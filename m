@@ -1,98 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795869449;
-	b=CHpWhoby2MvweNqnuQh1c+bbd2yCgpyPxUmYVxcLkAKOwk+wW2HFVwfI9m3kIeVpoVUt
-	 eMO23HdDuYjoceRWQHoZIYq4GDJfG04pI5aafwWlVs5bkvT1BvYsr6hFM6u5EPDpv3gvl
-	 jC29PVRBmHeRR4QE24FY9DmDMWRpCeeaPeqJ81n6k+RrwVtWkfoVtxEB9H4+cF3h+JPWm
-	 x2rJbSGHSlvQau/eQoET7TOgE5cCXr1msyQBcLXGSF3PgnRQUTdc5JykEK2rAIV6g2TG0
-	 n1v/Nflo4PgrO4xjEGpxdfDCsFoDp5i4Wj1TxHeTvBnKhe/nEMX/9LxwUJQdWGNmbcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795869449;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795874047;
+	b=IaQ9k8CjRVf0f1UYrrQMm5R5z9rF42zef31eqnD/7uWYMoPkrXi9h2n+Z/9b57qApher
+	 DLWgGCwWe31Uxglo+/atesn+440LH/BIMmTlFfvI/LqkDAwNEYt1usLlYDwX4wTsHr8XR
+	 yb2lsIkcX+fTGKI5HZqRf4ryaDQoN9kVXN0ZbrnTP6ApfvZXbN0F2n6ihKFySJImEk5cR
+	 gvSfI/aE3vO4J/zjJCPkTvq0UzpbopVOeyPOStSONyDJAd12lYz66eOev95muCHXB7xfn
+	 8BEmpFs1rWhuzww6uyagutLVCR/w0Km134/SxJxOhocF+glhwn/hBrTQq5N/0hn8hRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795874047;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=0RO3qiD5tktHmu7hVGvHm1czmbnEy6csWv+ixUNs694=;
-	b=gZXVhImbYvCbl6Nbel9PApoftKCmBT3WUMs9eTuvzqEwOgtWea9hV7nKiHuuu+lHm0W1
-	 vae3SpCZcBpljDQgLYlZ6jtoSotvGX4NHraNT3rlzx+rMpLGpODImR0mfDMh5yurEQ2I1
-	 83MpdhuSeAtH1pNwQ8zJWicKRWw3BkTt157z33ltUIzmZGZ9M/mhSyALSqiMBMEfcPaOc
-	 6KNpFsOOBo6Iz2sy4aEWVC9/LV7vg3ECBrK5eiyMATIjTe+fuNpm0XdBepBzfV4a0/Fiz
-	 375KYCrsl2ZfIjWbQda0HyoEjVqQ0DbvcWgPvlwcm1D9uEM0fhCk9K3O2J3AwS5jnCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9mX1XwkpZzZFlEfmqdehYAaIQV9Aq1Y+dGqXT/HOfNg=;
+	b=lLXUHBNnDKo0UmHidn9ngFsEOLve0sHaNlN4P3K0gM7b6kMadRb66UXIXiqiaR+XRhpi
+	 JUBELiNJP9FFowo8YIyPijDs55wY/V/8xosxySmf1Nj6UiNtMkHtx8j28tB83SGVBbn5G
+	 2oRlRiKQc05ts85bT5+wJdRO/k4+uKhWAh8nbA9bJiLZFUy0V28v93cT9oxKuzIIjgoND
+	 r7B3Gf63U3mccYNpgL4Kxrqz2/KACM1MdRH/gzH/151PsSYee6u6umx7jNGDi0h9nI+2T
+	 0h+TWaK1pI20DLZdU/Pp3/VCALtyPVPNOAyqZkMft27q6j4Of8IUJdpDv86ze0h6kfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtjWqBUi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi2hXA7x;
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12446606A31C
-	for <linux-usb@vger.kernel.org>; Sat, 28 Nov 2026 12:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12446606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C18606A31C
+	for <linux-usb@vger.kernel.org>; Sat, 28 Nov 2026 13:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C18606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtjWqBUi
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05b465cd1so8126795ad.3
-        for <linux-usb@vger.kernel.org>; Sat, 28 Nov 2026 04:37:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795869448; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UocybG9cDsLQTrsm/FHysZcKr69cQjlC6JQJr1QWjunPrMg5YOwZLjClHPSOX11z1g
-         tyV3lgEyFoVeXVJWwXYSajZh075yGrB7xKnjE8rR5XWiADnOzIAMtboo0Y3RU0X/s57V
-         AQq5ATx9Eq160W7rSNyE6zKLdElFTIGzcF25PZYZDckpClUgWaWz6H6TAvcDZX6fBmMH
-         K485P8MB49EhyNssQhevy7DAg1RDTnC3+EwjHI/KlrJ7V/QY2GWeStUFl3MGXIZaS5pX
-         JjdVGsyY3t3IDauodx4Dypki/DAFv+ogq0MK56mM1C6MpF1iZ+CubyUx26UpWzMQb/SB
-         rr5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=0RO3qiD5tktHmu7hVGvHm1czmbnEy6csWv+ixUNs694=;
-        fh=gezP7d7OmjBah3YfMQXOrXPDOa+CEXSexO289kwn9po=;
-        b=CzMMs2GsWe0QEMSCLE0fKoLvCmetWypGqh+ehKK0moJh6hkNBIivDZhl+XzKCs9I0m
-         2DIwt4PFZocKqj5dwQUDeWIG3+xvIsVJN46cIInCs5x7N1fOKNwY0qPRfN5f6i+VNV5n
-         yBd4++azAb228HNxViOdPEA9dctQcSz03W9O4arkjncGH5l3wzW+tD40uF1DPu32yuzC
-         Xh9I8Ye2cT87JzVvlt0jaZZrOh2HDpR5Xkq88DASSBIj7D1ZDyt2+3yQcmatsUnm2VMs
-         tLBU9smAdeWgQ5I5xaaSjrU7/lmp16udHaAgjXNVmCGZU9f+ZCEND00mLwjH8y1o52Jd
-         2t5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi2hXA7x
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c14a204305so6017977e87.3
+        for <linux-usb@vger.kernel.org>; Sat, 28 Nov 2026 05:54:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795869448; x=1796474248; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0RO3qiD5tktHmu7hVGvHm1czmbnEy6csWv+ixUNs694=;
-        b=HtjWqBUi/ObNpoi7wivwwM0GNQV72QiyyMkr1yL6NBbSTlQxsXMwBpoILtxzu6K+Pb
-         LLSgwBj6jrKQOAG02GJYQh19Si469jIkik1KYSbgIe3rLc8UyIACmw0s8quigOU6Ijvb
-         73Kddg7fq8SHTiIDQNPsL/B5fgw7d/Ppm6BBL1jzvapZ8NKSrLk6ds08BdNbNWNbLkjI
-         qp0y4BtaHoH9t/WJITSmGBiSCWXcmwcModSXGhziUihGtVDgzbptIhaAhKB4tQ91bJDI
-         UlLnXwM3NNqrJUBpJ6jNaWQ4IYxGFmoq3jZN07p2RHRrBPjtBmyTS+DVC/rnTR1mEe/Z
-         DveQ==
+        d=gmail.com; s=20260707; t=1795874045; x=1796478845; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9mX1XwkpZzZFlEfmqdehYAaIQV9Aq1Y+dGqXT/HOfNg=;
+        b=qi2hXA7x7wrRxNS2ksI35vF6o18iVAI3siMasQCM0/EIvffM/SgAi9ZV87TC+rfFl+
+         H5C/YM1XB9Qut/evinyE8MGbSoyucEesjeEw1HI7Ta739KwyxudLpTEblh6MIA3s+WR5
+         +M7pCyTPFnJvc1NOGc6orBtpamkbWmSz03k4L26GfbeDECZPji8MhwOt8zFRsURVKAls
+         5cLsXHTN4w4d3Pp/ShBy/VwZIzTV+kfNVMNj17HuUUMXbgKdKYPb+Gh4sqTWys+zQDN3
+         u8+76dz5XMoumQKDrnAt5S1X3nDr0XG9tn5EtHgTikDZ8poG9RP7jcRfkfIablVyqSj7
+         1P5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795869448; x=1796474248;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0RO3qiD5tktHmu7hVGvHm1czmbnEy6csWv+ixUNs694=;
-        b=b6DgVlNUKgRsRuBr4Hlg55mV0pso2+uJ8ZJn9RRctWDPpcHtdF3SNIcqWsa1my+aa8
-         u2SUlGNLRwJaSXzSMc6VntP3fHcvU69NLRYEXRU6xPCcCLVBFL/0brn/jU17DKi0AKqz
-         sx/jhyiXveoqRieDQjziO6sfGH+C0uyVMnl2l5HKYgy0ij5icz7ugyaOfYP4Rm749xvR
-         8LeoFRso1TkKnl0gteykME+3sxUFaPx2460R7Dzhx1vGLmU6o92psXfBfCvTQznVWuqY
-         IWcBhrUURzncEcMAe7+C0L7u2kkIfty/8OiZoRQexIQXmJHBMyGyqKymcDmEcQXeG+L0
-         d/Ng==
-X-Gm-Message-State: APuU4Z/bORoUgDBk+Znt0tPLdh/SlDabWSNsSKni8BBBOfj+d8lVySE2
-	BRVsXx4gKXvEwuxWzmg+imRX5SH+bQCtnH08rqE5+y4X3w7/PqDkBi+tFM8hqMlZEGORWL+ggoY
-	/FCpt9QR/B9Lb7vidB2337o/EhymbIiA=
-X-Gm-Gg: AZFdTZehvKLqQzFiQ4My9lrvlZ1lmZB5A195nSxo1W9Owy6MNLdg01aVHDrhNUU2fbM
-	a2a5TahgWCA3b2Oez7LW0L5nH0WadIaBZ8h1rTybB1YMJgiJRaFLfQA/NUkQFeTQejTVVkKzU3q
-	hV8vwp5HrDT4fhlkGvN4bh7l8fyZzwyGGTpUI0jS0Lw6XwW67l3RKWwc5EZntXDmER36RVy/QC3
-	7ERIytJRrh+DzO/D0EayLd5hhY8iwzEr7K4D96PiAodZmJQbl7GQ43gCEO/nq8ozIFArZ1868Zr
-	v+F6HjSIy5c5RBMha76Y9+hJ/faw+x4svT6bquADDdakQxQPJrZwQmO7+hAnLXc9lh2iXKvODUZ
-	qn3cW/BlfFbqnXga8m/i+WKd4MS5nreD/2hyVI9OHiQ67mgZlXR3+E0QrvCJNU2F6hLc=
-X-Received: by 2002:a17:902:db06:b0:2ef:efaa:17ae with SMTP id
- d9443c01a7336-2f03f1bacacmr250134215ad.71.1795869448227; Sat, 28 Nov 2026
- 04:37:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795874045; x=1796478845;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9mX1XwkpZzZFlEfmqdehYAaIQV9Aq1Y+dGqXT/HOfNg=;
+        b=Ruj01pz8L9Qt2HP1kO0nxJibfuARVP06jtdKKrHggBzOGXQZe6JPotgpaSEsNffsyY
+         lkK9Uu0MaFJVS/qq9IYkltVGMvH9IwmUlfTyxhyFlnxZUCNkXfYP4Oth+bj6tge0NKgj
+         clYZzElUKH3SQn6wS9aFk6I2UrJkR16xSS88ClNG7k0nJekgDWR+7S/KkEH68JxIPy1i
+         eTvEV4XRbSFz4Me/SYnRoyoyvuIlRJlWmtg1z14Lqx96Khcp0mfTyFGlEc0yrgjUHBAB
+         6vHA34u2nVyd0B01Th2R00SwTIOldnDslhRl5w82SCYbVWTnV619RMKVdK/CnLjoq3Bn
+         jSxw==
+X-Forwarded-Encrypted: i=1; AL+hErFKZlBYCY7k4RkE4eK5khppqGmPttYQ5wa/s1BdK0xnXlI0ZOYawMWx2V6tovGIghkziGKo1iUn7i0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//jRZh2REuQGx4Z5FXg6TFPVU4DRdqAUS7fitpJgA1np2aImAK
+	v1IJezpwod7obemkhKW+GymbXJYEVydqCSUxvdKDsLdzpILKrkLBGs5g
+X-Gm-Gg: AZFdTZeRhOL+Jpl3w8tenjXq/4pYF7ss7Z6Sk6jiNm5WQQoOwrqX5Jf4rtjSC+GzXUP
+	4wYP6I8vntkQXYBHPXwYfRyJT6iTToDU9ecrD/5UzN0dSHznt5VbuvPKMSdo/5zKSHMB6dDtZec
+	m7gfHigtv7JAyl6UN2S7C9E/LQQ9AoeS+/QrcJPkyc+ORzh8zrb5pC7n3OtY0GgGmUSmq8AE9ae
+	+7UMQEa1kz9i7BL8N1N/7jAA+3h+1UVxEUtJig/8KvkVl3zEoxxiGha96cX7t8CX0ZUkv7dmTNd
+	52w/9qqXEZvjJ3hYUHwSeMWaicBNFlwSMv7K/Pb9r8Ckd1TB4sFOIA8ix3g3DCz2sXiEXllWRH3
+	+gQ8ZkuMBzso5A03/XkDiLv3VsINl56Anj1GnpUorma00nmDXz1WZgvMD8oWeaI20NE3a4gHcET
+	/QLr/Cq7IsY53YueQk8z429aP4eDOeWFcvecDR5hZ+fbExAYMLWMgymIfioS4TlG0q+zPdNZ8pC
+	pLHXLDb1TMtu+D9ORcOTaBJxDvpWzKGQmXlXiaD7HZeB3VK34sDYVqbtcjYqUO2vVrd0aPfdm/t
+	ztcG8t5J0LgXU4JG86Od7ElNRs9LJuu+vVENerEPNuHKRrRcCw==
+X-Received: by 2002:a05:6512:239f:b0:5c1:5e33:6994 with SMTP id 2adb3069b0e04-5c1bc7ad610mr8583121e87.12.1795874044617;
+        Sat, 28 Nov 2026 05:54:04 -0800 (PST)
+Received: from hekasnap.home.hekalab.eu ([2a00:fd01:82a4:d100:34c4:da37:4e1c:e424])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff8bbdsm6725546e87.28.2026.11.28.05.54.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 05:54:04 -0800 (PST)
+Date: Sat, 28 Nov 2026 14:54:03 +0100
+From: Troels Vognbjerg <hekatombe@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Andreas Noever <andreas.noever@gmail.com>, Mika Westerberg <westeri@kernel.org>, 
+	Yehezkel Bernat <YehezkelShB@gmail.com>, Mario Limonciello <mario.limonciello@amd.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
+ router driver
+Message-ID: <awn29nfzVzPi-HDM@hekasnap.home.hekalab.eu>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,119 +108,51 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
- <20261125203211.76029bf0.michal.pecio@gmail.com> <CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
- <20261128064331.7324a947.michal.pecio@gmail.com>
-In-Reply-To: <20261128064331.7324a947.michal.pecio@gmail.com>
-From: Flavio Giacchetti <flv.giacchetti@gmail.com>
-Date: Sat, 28 Nov 2026 13:37:17 +0100
-X-Gm-Features: Aa3M54o2QT3QJIXfLvvkR3OOeoo-XJZUArKHTXl-P5Eh7Uw_Rs9h21sTLV6aurw
-Message-ID: <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
-Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
- audio probe on Fedora 7.3.4
-To: michal.pecio@gmail.com
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, 
-	regressions@lists.linux.dev, regressions@leemhuis.info, oneukum@suse.com, 
-	tiwai@suse.com, perex@perex.cz
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
 
-Hi Michal,
+On Tue, Nov 24, 2026 at 21:01:42 +0100, Konrad Dybcio wrote:
+[..]
+> +static int qcom_usb4_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
+> +{
+> +	struct qcom_usb4 *qcusb4 = typec_mux_get_drvdata(mux);
+> +	struct qcusb4_link_req req = { .usb4 = true };
+> +	struct typec_thunderbolt_data *tbt_data;
+> +	struct enter_usb_data *usb4_data;
+> +
+> +	guard(mutex)(&qcusb4->typec_lock);
+> +
+> +	if (state->alt && state->alt->svid == USB_TYPEC_TBT_SID) {
+> +		req.phy_submode = PHY_SUBMODE_TBT3;
+> +
+> +		tbt_data = state->data;
+> +
+> +		req.cable_max_gen = TBT_CABLE_SPEED(tbt_data->cable_mode);
+> +
+> +		if (FIELD_GET(TBT_CABLE_ACTIVE_PASSIVE, tbt_data->cable_mode)) {
+> +			req.active_cable = true;
+> +			req.cable_legacy_tbt3 = true;
+> +		}
+> +	} else if (state->mode == TYPEC_MODE_USB4) {
 
-I checked the historical kernel logs for both questions. The same X3
-(041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
-interface 1 on these Fedora kernels:
+While testing this series on an ASUS Zenbook A16 (UX3607OA), I ran
+into an issue with a USB type-c display using DP Alt Mode.
 
-  7.2.15-200.fc44: 4 boots
-  7.3.3-200.fc44: 10 boots
-  7.3.3-300.fc45: 6 boots
+TYPEC_MODE_USB4 and TYPEC_DP_STATE_C share the same integer value,
+causing a DP Alt Mode request to be interpreted as a USB4 request.
 
-I found no disconnect or re-enumeration of the X3 in those boot logs,
-and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
-was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
-high-speed comparison. I have not yet reproduced the failure on an
-upstream build or identified the first bad commit.
+Changing the above condition to
 
-In the meantime, would you and the ALSA maintainers consider a quirk in
-snd-usb-audio limited to 041e:3264? The setting I have been using is:
+	} else if (!state->alt && state->mode == TYPEC_MODE_USB4) {
 
-  options snd_usb_audio
-quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
-
-On Fedora 7.3.4, skip_clock_selector alone restored ALSA registration on
-two consecutive high-speed hot-plugs with cdc_acm still bound. The X3
-has one input on each of its three clock selectors. In the failing
-traces, control requests stopped completing shortly after ALSA rewrote
-the single-input selector 0x22. Adding skip_iface_setup also restored
-32-bit playback at 96 and 192 kHz on 7.3.4, verified in ALSA hw_params
-during playback.
-
-With both flags, the X3 also registered at 480 Mb/s and plays normally
-on my current Fedora 7.3.6 boot. The current playback endpoint
-advertises only 48 kHz, including for S32_LE, so I cannot confirm the
-96/192 kHz result on this boot. The flags address the probe failure on
-this unit. Whether it shares a cause with the xHCI warning is still
-open.
-
-Would it be useful to start with a device-specific skip_clock_selector
-patch, with skip_iface_setup considered separately once I can compare
-the rate tables on upstream builds? I can collect more traces or test
-a patch on this hardware. You can reach me directly at this address.
-
-Thanks,
-Flavio
+fixes the issue. The display works again with both USB-C ports.
 
 
+> +	} else {
+> +		/* Do nothing for e.g. DP altmode */
+> +		return 0;
+> +	}
 
-On Sat, 28 Nov 2026 06:43:31 +0100, Michal Pecio <michal.pecio@gmail.com> wrote:
-> On Thu, 26 Nov 2026 00:17:40 +0100, Flavio Giacchetti wrote:
-> > Yes. The earlier Fedora 7.3.3-300.fc45 logs show the X3 enumerating
-> > at high speed and cdc_acm binding to interface 1 as ttyACM0 without
-> > the rate-query errors. Audio worked.
->
-> I suggest investigating which change in 7.3.4 broke it. And try
-> upstream releases if possible, becauase no one here konws what code
-> actually goes into some downstream kernel.
->
-> If you got kernel sources from a distro git repository, it probably
-> still contains tags like v7.3.3, v7.3.4 or v7.4-rc4 created by Greg
-> K-H and Linus, so simply use them.
->
-> > The failure also reproduced with Fedora 7.3.5-300.fc45 and its stock
-> > USB and ALSA drivers, with a different known-good cable. At 480 Mb/s,
-> > the X3 disconnected and re-enumerated, then failed to answer USB audio
-> > sample-rate and mixer requests. On 7.3.4 the same high-speed failure
-> > also occurred with my experimental cdc-acm module loaded and the ACM
-> > interface unbound. Please disregard my IGNORE_DEVICE RFC as a fix.
-> >
-> > On the failing 7.3.5 run, the USB hub worker was blocked in
-> > usb_start_wait_urb -> usb_control_msg -> usb_get_string, called from
-> > get_term_name during snd_usb_create_mixer. A 30-second usbmon trace
-> > showed repeated endpoint-0 GET_DESCRIPTOR (string) and class
-> > control requests. For several requests, the next completion came
-> > about 5.12 s later with status -2 and zero bytes, consistent with
-> > cancellation after the timeout. In a separate 7.3.4 run, the Intel
-> > xHCI driver logged two "Event dma ... not part of TD" messages at
-> > disconnect.
->
-> You should *never* be seeing this message, that's a bug. May or may not
-> be related to other issues, hard to tell with the information at hand.
->
-> My best guess is that some innocent change in cdc-acm (or elsewhere?)
-> triggers a bug either in your device or in xhci-hcd, possibly related
-> to the whole disconnection SNAFU in v7.3. (Some of that should be fixed
-> in 7.4-rc4, not sure if 7.3 series backported it yet).
->
-> Did the device disconnect and reconnect on 7.3.3, by the way?
->
-> Did you use 7.2.x or earlier with this HW, any difference vs 7.3.3?
->
-> > I have not isolated a bad kernel commit or reproduced the issue on
-> > upstream mainline.
->
-> Officially, kernel.org only takess report of upstream kernel bugs.
-> People will often make exceptions when the bug's cause is clear and
-> reasonably believed to exist in upstream too, but this doesn't seem
-> to be one of those cases.
->
-> Regards,
-> Michal
+Regards,
+Troels
