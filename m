@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891284;
-	b=gGAJ9GqFtnu4nY7IEqr0yskpRTCEej4r9nCH+cSd1PCkmvMYuHLubkd4DH/9uSqEzAz6
-	 x/M37wfHqREvkXZtRlZu4r1xpDrBMGJMZCUK2azkZ+KvPfAugNQgg+ZISNCl3kVDVmUVe
-	 A+NrafK3WhmYHh7bC6IWzTjvPhO/D2qz0e4edydHtAChskGQuD1/qOi0ejbxIpMvfvM9b
-	 uOtX6bT6sHM8oULklFMH+BXl7xyB5Oi5TuUheyqbKF9MXlyLDrvRlhNoDIidN7/w9n9s+
-	 x4vuNmdvmTfPlwzcSs2vifdEc1axrm6ldiFeIRwm1XnzMG+MMA4NyvsM/qXcQVDskig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891284;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7SLjpcETWprEPrnlZI97xk7BIZVlOLvPOlZvCXVdau8=;
-	b=QubSCU9XNci7k+cwEQRo+eDRx1bOtNb14JbFe2GJvlZOucSdr38EUOtvNzcppUYTRQyB
-	 zbcgV5k4dXUhqblT4/MlNWGzYog3QnhdMej0yDe9hE5l3Ex8pCgun5M9CRA30IqLWkDHp
-	 qY0VLmbNDifDfr1miVEXpChtShsIC/TMJqT+QNNo4RxJSDY3mSbG+nf/B/b5PKIpsIsDH
-	 h8R79kf4qQDrnbx2Go2oFuhPmUQzP4OcW96KdUQhr6spcFqabYRkWpeTBQXu0H3fSDuQ1
-	 d9DN0iEKx4g7BNDQAgw8+qfIsdBaWBq5taQ68tN3m7nha/7AAYuYouAEWZDhtsfOeGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wQuFS2Go;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=IqnzBcj9;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795904467;
+	b=F58sjpwh/P5grJvNTNZC/9QFQS5ZAziXap0GmDCZ2QtKCCXC246Wufw8Io+F/jXEg6P+
+	 UBc16Sqfr/vhraE7DFdftA08f1n/xSoXfnGuyK+wkIOAp8gjnB/H+WJ6Ui3E06WbIq77q
+	 q0qq1yiWBfAgYwqwmyS2vljKdSuCyh2q2gdueI6GLIMTRoJUks0Ezj6h0A152F7RAgVEM
+	 2Frg9Labevt9OaDS2j5XH+/sLNRnZyjlV966KwgKGyIPi4tMyebnzR0gxiYAUHUcHXsvM
+	 7OtdihFg/1tXxapj330QOfrQzQml1zMChFx7O+0Y8+IcKXqphGBvFRk0U/GoG1A+6CA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904467;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=;
+	b=IMqp1u398g962QxX2FWXjwd+9LJvl5R/4qGDSBSA2rz/dw4QQzsTbkE00L3DSbi81R/v
+	 0EG1sO4Iiap6QaPNefEuPgRJnWQM5s9HEbInuU4Ei43somlX4LJe9wwvN9nqyqv9Gtlfd
+	 Ye0NRGRxP13N5MfmK6aWFKfXN93rd4Ewq8t1rp3OveILcIlr/4vda83t25m4lbHULvBg3
+	 VjW6oDywDlMmsra374mPAnp07ntu3n5ck3Rp4Twq9lwD7CFoPGvWEtGCvqWCpEv8JL+eB
+	 Pan5xng4uByUMi07BbyVgVObkCkgOFLkKoWCzAOglvTstHPIvBMQmvbsFkMvfQiqg2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqHYpPfR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFC8606A331;
+	Sat, 28 Nov 2026 22:21:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqHYpPfR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795904467;
+	b=fyMQi23p1pgzEOkqKWPFFAO/tKoySsyDHTJ0qFxT0rowByvc84Gr0NSyWwka1sKrB0+1
+	 mdH31fmgpWS1D+7G6ZKdJMTUbnBXkluwHCT59SRcoi044ZQEJblkaeXwpYHlN+uuejiRy
+	 2tuhrh0INYbbYmz+FT+K9ehPFqiPnDtUNrLxCvgg6kkdGEwRp1UiHVlTMAZBJrHvwIsuE
+	 nPNcMfjZ60x1TR//xRtIJNkjHJwFLvCrWIY3haPdxj/UvMt8372SAnc2n4nSOjvQ4O5AC
+	 uKwrYnr2fyY8Z81P2Ciss2W28nCTAl1miirShHK7QTV0tebsNXB9rVCq9eAxEzfl6WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795904467;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=;
+	b=LofOdYjdqY/cIPIyLzAqJeqrLPQ1nB/j0K7YpOR0Ni+70KPC//+s66F0gbVaiyWC+0gp
+	 QGoTjp7dBsK9sjLWA600nxa0ywRc6VxSLyeSlesh134qKeiFm5JqcKKsfnuuXf8qNVXKZ
+	 89tnF2ZW4WeaHrjhzNgBkBxwauUuehpTRlMp/zv0NJWkPefeCC6atFrXApYcDnmf8GVRe
+	 3hRtJlyLCV4ezLiN6pDPPUt9PXUdY270F9AkAgNdaWiSJqI+oVLcO/Cokiwe73GecOIIH
+	 C9JxQaiRcyXhkBSr9Y+ypQTRgrCrpb0B5kIqaBX06uul6DIiIeSZA25WO2eBVEgI7Tg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C11C606A31C;
-	Sat, 28 Nov 2026 18:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C11C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wQuFS2Go;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=IqnzBcj9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795891276;
-	bh=XU5qbBl58qaqxwK5GiB8Ijz5RbW0xulcr6DqCYinjos=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=wQuFS2GoYitWg0RBFGkC6OIQREvn83ybdoQmUaqN4yVMOw3alnS0d4+Y11cF0vnfs
-	 KwpEpFOQuV9ra2zhk99CaON/kG2izkbsT6cGLC64KuceQNdK5w14SJ8s13KimeC6ET
-	 2WJjqptUfRmbHn9IwiOwqLmKgENqIqwwFlzvG0+4p7XUChS6hk0Akeo7ziUyWh1eQT
-	 z/ytU6xoD3MC6dt3n6J4+3/UE3DfXEOrnNfLwZNPqL1ZSZ7ENGiIruQJJ3A7KeDDlw
-	 /q3xzPeFBj/ZjNCW7fSBb8zK87ykYB/AlsifTwPytRmJL3CYUVa5zpwSQGZo8Vnii8
-	 tV+BjULx/WcBA==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 6B8A749B56; Sat, 28 Nov 2026 18:41:16 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795891274;
-	bh=XU5qbBl58qaqxwK5GiB8Ijz5RbW0xulcr6DqCYinjos=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IqnzBcj9w/sUd4wjoxCB5sOCl6U2NOkV1dwebhq0GvMOAeyt99V5F5dWJmQ4TYtFt
-	 g00Sl1R6a0/5jT8tDfvLQ/pgvQ1dYES2GijEt2J0F9D97Op7BhuzpGArjL1JadNG71
-	 25+LYU63t5K1Ii/YyoyfUGZ6bqqusQe5XiSaqk9ANfca9HwvvL/JYNmOu21vFCwmlD
-	 Z4r1Nu3nk283hZStha0L1fsPkQ7ZYqBL/jnaIeJwD9zAHIEyxkd8AWy3UgPYO0Qkg7
-	 iRXLP41dcydCx0jE7y+BeDbTVZHT4ANVNSvoHLI9cqKFMLWhrxH3JC5YCPMiRNPJ0t
-	 arykHXiRfIOnQ==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 39F6549B51;
-	Sat, 28 Nov 2026 18:41:14 +0000 (UTC)
-Message-ID: <d7473321-1a7d-4af7-a01c-fd5b8efb5308@birger-koblitz.de>
-Date: Sat, 28 Nov 2026 19:41:13 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id A0CCD1F0089B;
+	Sat, 28 Nov 2026 22:21:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795904467;
+	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AqHYpPfR9P1AI0pstxphGrM3/rcLzQLNT2vly6wiQMxHspaSaHEOWZqglASFg49Tn
+	 q/zCNdr0pQzVLYAhnCUz7Enkxi9OgihGP+pvr6lhktxVlccNItJ2TKuuWzk3PZFC5v
+	 TNwJzoCqcqcdwOZo4SG/XEBAwwDiAHXdeUU52ah4LMgwrzyQtEKe83CEN8pfwSdszk
+	 2bAzuIGL8uPmm4uPZTfBsg3Gq9vUzBRA2J+sTjKx74qLZwbrztvsPkVcDwzetZE7ha
+	 WOTIDWDWFEq9+OPPRmrROHwNABDoyn/LjRf3vR5ryIcSIXaOV0d9Eh6x16l766d/xQ
+	 6wH5fBAeu/l5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2DE5B4E281;
+	Sat, 28 Nov 2026 22:21:06 +0000 (UTC)
+From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 22:21:06 +0000
+Subject: [PATCH] usb: gadget: aspeed_udc: validate pointers before
+ dereferencing in ast_udc_ep_enable()
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,46 +83,103 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- Benjamin Larsson <benjamin.larsson@genexis.eu>
-References: <20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de>
- <20261127-fcs-v1-1-0c4ede015bf5@birger-koblitz.de>
- <974f65ed-3738-4a79-a35b-3e19532dd055@lunn.ch>
-From: Birger Koblitz <mail@birger-koblitz.de>
-Content-Language: en-US
-In-Reply-To: <974f65ed-3738-4a79-a35b-3e19532dd055@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-b4-aspeed-udc-ep-enable-null-v1-1-26e41e0cd96b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANFTC2sC/yXMQQ7CIBAF0Ks0s3YSwQYbr2JcDPCrGIIExJg0v
+ XuxLt/mLVRRAipdhoUKPqGGV+pQh4HcQ9IdHHw36aM2SumJ7chSM+C5ecfIjCQ2glOLkc9mBoz
+ IacJIvcgFc/ju/fX2d232Cff+nbSuG7G2meeAAAAA
+X-Change-ID: 20261128-b4-aspeed-udc-ep-enable-null-76fee6aa38e4
+To: Neal Liu <neal_liu@aspeedtech.com>, Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Joel Stanley <joel@jms.id.au>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, linux-aspeed@lists.ozlabs.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904465; l=2602;
+ i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=hcvHTQ6F2wMbzfbaW5W4RNDZ0gjobLsb675NENMCyVI=;
+ b=iZhkV21Yfbx1j7MSGFdvPXTQLi07UpvoM8pSg3LLuRqgXMhIzxERGYTlj6fPzraKlhBB0Eoiz
+ abXiQewEZwcCyt9xVmEZ2Ofavc3f0iTdr7GD6k88enkjJIhwCdcwu74
+X-Developer-Key: i=takano32@gmail.com; a=ed25519;
+ pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
+X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
+ auth_id=1682
+X-Original-From: TAKANO Mitsuhiro <takano32@gmail.com>
+Reply-To: takano32@gmail.com
 Content-Transfer-Encoding: 7bit
 
-Hi Andrew,
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-On 28/11/2026 6:54 pm, Andrew Lunn wrote:
-> On Fri, Nov 27, 2026 at 07:36:26AM +0100, Birger Koblitz wrote:
->> Make reception of FCS on AX88179A configuration-dependent.
->>
->> In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
->> actually instructs the MAC to leave the FCS attached to the end of the
->> Ethernet frame when sent by the USB-adapter to the host.
-> 
-> Do you have any idea where the name comes from? Does it makes sense to
-> change it to something which indicates what it actually does?
-The name of the bit comes directly out of the proprietary driver
-from ASIX which has register names and names for the relevant bits.
-I was quite confused by the name because I had always assumed the
-opposite effect. Additionally, the fact that for the AX88279 it is a 
-required setting in order to receive complete frames for all frame sizes 
-modulo the padding did not help my understanding. Since it is in what 
-ASIX publishes, it is probably best to keep that name, even though it is 
-confusing. I hope the documentation in the commits will be sufficient to 
-make things clear to the readers. Access to a datasheet might be even 
-more enlightening, but public datasheets seem to have fallen out of 
-fashion...
+In ast_udc_ep_enable(), desc and ep are dereferenced in local variable
+initializers (usb_endpoint_maxp(desc), ep->udc, and usb_endpoint_num(desc))
+before checking whether _ep or desc is NULL. In addition, the error path
+calls EP_DBG(ep, ...), which dereferences ep->udc and ep->ep.name when
+AST_EP_DEBUG is enabled.
 
-Birger
+Check _ep and desc for NULL first, then derive ep, udc, maxpacket, and
+epnum. Since _ep is already verified non-NULL, the redundant !ep check
+after container_of() is also removed.
+
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+---
+Verification: compile-tested on x86_64 with CONFIG_COMPILE_TEST=y and
+CONFIG_USB_ASPEED_UDC=m (make W=1 drivers/usb/gadget/udc/aspeed_udc.o;
+0 warnings) and checked with scripts/checkpatch.pl --strict. Checked
+against linux-next (next-20261127) and lore.kernel.org for duplicates.
+Not runtime-tested on Aspeed hardware.
+
+The change and the changelog text were produced with an AI coding
+assistant (Gemini) working from the tree; I reviewed the diff and the
+reasoning, and I am responsible for the submission.
+---
+ drivers/usb/gadget/udc/aspeed_udc.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+index 10214232c..38817d99c 100644
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -341,16 +341,24 @@ static void ast_udc_stop_activity(struct ast_udc_dev *udc)
+ static int ast_udc_ep_enable(struct usb_ep *_ep,
+ 			     const struct usb_endpoint_descriptor *desc)
+ {
+-	u16 maxpacket = usb_endpoint_maxp(desc);
+-	struct ast_udc_ep *ep = to_ast_ep(_ep);
+-	struct ast_udc_dev *udc = ep->udc;
+-	u8 epnum = usb_endpoint_num(desc);
++	struct ast_udc_ep *ep;
++	struct ast_udc_dev *udc;
+ 	unsigned long flags;
+ 	u32 ep_conf = 0;
++	u16 maxpacket;
++	u8 epnum;
+ 	u8 dir_in;
+ 	u8 type;
+ 
+-	if (!_ep || !ep || !desc || desc->bDescriptorType != USB_DT_ENDPOINT ||
++	if (!_ep || !desc)
++		return -EINVAL;
++
++	ep = to_ast_ep(_ep);
++	udc = ep->udc;
++	maxpacket = usb_endpoint_maxp(desc);
++	epnum = usb_endpoint_num(desc);
++
++	if (desc->bDescriptorType != USB_DT_ENDPOINT ||
+ 	    maxpacket == 0 || maxpacket > ep->ep.maxpacket) {
+ 		EP_DBG(ep, "Failed, invalid EP enable param\n");
+ 		return -EINVAL;
+
+---
+base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
+change-id: 20261128-b4-aspeed-udc-ep-enable-null-76fee6aa38e4
+
+Best regards,
+--  
+TAKANO Mitsuhiro <takano32@gmail.com>
+
+
