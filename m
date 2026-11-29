@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956495;
-	b=2kt3rWV+fjzhLShpFHsp59W/JfdDd4sqxC5LpitXj3w4NL67RkXaZI01ujqk8CHTdYl0
-	 JRXJBdEj3mWuxUy7+Ib6xAi+USoEEk66OusKTulGU8XzjLMlOsZOd4m+EFn/mXve0LRWh
-	 OWRfOjyWGDsa5hgV6Exxy8t0PmmkXUiwKo4nhqIEKO4RFhCT6HGfZhM9mRNh33S2JiMb9
-	 XBSlygGAxydCtzAOhWcvPE1j+YByDTuw9P5njVzDcidWdSf8yeYX7qU5YOWu3GRQ6NjVY
-	 c1/CybwGRh8ax/IIJYe02MmKOrU3W4qbfvhKXZxBuOqokHbQIDKnaIH5iVQnCrrTl8w==
+	t=1795956563;
+	b=irQG4R19sV0QeNMEGFmGv9Gn9jkJPm03w9+6RtfrIBjdtCadlrG/S9MGPgp8R81tu2lw
+	 1+fPax/cScA/wO/ZyyOG6+gKNpIyECRQLkjs/LtUb2+1Ng4HxjYZ6mI45wv2WqqDAtiuk
+	 5GdPJTXRdOqL1Ku4pSfWLTG+Rhs0eoydZNFfARSa/pqRHoF8eq4wzat+oVC4osHzY7b+k
+	 yGhljuVq/B6uF1E4S1EOh1Xx0r8lml9s/DlQ2FMspiWK8jBWariQY3Sv19leE/fjziqTj
+	 bwVVRxMpBJ8DCDniI8+sjesZKxnasC1sJ2pw4DlsQq1hUXXx8Mr9KVcSCM8EC0wfXmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956495;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7HAVbwC73RpS4f7hb6/bPRP4oWjsl0RFz6emTTCATT0=;
-	b=BbOyAGJ73ZqaaLNCraSkM5raBBDZ5frKZr+lOHRgvZ2v1RPe/ECVEHxL+ixB/1iRlHSd
-	 Yp+6mTzUxPQWjBjUH+4I1s2E6purfiszdHRmlETo7EfIdqBze2aAbrFCfYPcCicDYYjBs
-	 /BexLkFXWpE7NcgeMPrlpcpSpEC29ZmpTNWtn306Xs7i96Y4Ez/fjS6/oxYKIwpIKLq7O
-	 KJPbfYbs4ZuOlNqr7Ga2EicwE3Mv1I3DZ8CGrJd0Dsw19liMqS/XJS2Iak9jKowdkP9xX
-	 x+J9eYZoNJlTHJ68Gnw+IGtEAFgkgP59LcwVCVaonwdcEj2gKPNNmItUTcNKiZhrRKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ov0mZlD8Lx28UhQeZtjoVhHyFOM6blLMk+u1DoGSiuY=;
+	b=Z3khxCzDBLgALJ+HvRucTFkqS44tNwiQAzQblu7sBk+jr1QEtVeBhMD3KmbZwsOJHdDU
+	 9wr1IcYao85HEE8CyB5BsAQf/D/mO+O8neBAYA2WXi1OeVvSUguAkPWlDxpF8mip/obZo
+	 uhf20hW3/Pdb3cPa5agsXPbnQhZioVLFx3ydNOzCZ1BRR1IdYgLt1bulKADrSGnUwwj5U
+	 ZCfQIuqP7xlw42zaVxnCwCCo64GJDxQybtW6D5yoRtcswrf+k87LMXb2mYElu7uGlrwnn
+	 g4pqHtTW6PIvR0lqBXbsYbIRaDv3Eb7+TLgZO/9Fp1tjQDfZ7tnbC3dNhX930zDhtCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Akur5znD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oi6RjQmQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97388606A31C
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 12:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8512606A31C;
+	Sun, 29 Nov 2026 12:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Akur5znD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D9A1F000C1;
-	Sun, 29 Nov 2026 12:48:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956495;
-	bh=7HAVbwC73RpS4f7hb6/bPRP4oWjsl0RFz6emTTCATT0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Akur5znD+88zDW3hb6l2ReWGLYsnn9QS6dKp8jI0g2SMLTfZkDyYH6yRloDd7z02u
-	 XwKv5RpXVzSKLT/Gjk8qu2MQSbXfMlqsU04nNAh6sCpUr7JV/NpRDDD4dsBtaNWLO4
-	 6ebOCeGtaqU+A7aT3KzN6flShofeUUPQfa0XJ7cycYUCdm8j8Z5MUSjFVLfgGR9E3d
-	 mNjD1BzgPXiGxu2rQT/Epg9dlMzMBNh3eiIWQpQ762JJyNdoKUBON+CMtcR7N6JeFc
-	 XgJ7YBmmZQP+vjVZ0KXuzTR92k/UWlX9rLScWPv5koiLN7g1dYiOLswWSIHkWhE60x
-	 Raa0yzoS3MM0A==
-Message-ID: <sashiko-outbox-239605@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oi6RjQmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58011F000C1;
+	Sun, 29 Nov 2026 12:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795956563;
+	bh=Ov0mZlD8Lx28UhQeZtjoVhHyFOM6blLMk+u1DoGSiuY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Oi6RjQmQw64aUU2MBh/N9j8S0nT7jdiub2qIOddpNoWzjPmbXFj9j21M9nCSM0T/I
+	 Tzrcn3QymQ8NDVQuENRvPWmzuAp6uTYe01/hL+kpqORvPZa84jHixPpENx8TLk8aH4
+	 D/JUMESqcQ6cw6HpE37Hzzm+/LlwWv4G4HbNIsbY=
+Date: Sun, 29 Nov 2026 13:49:20 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: macchacat@pm.me
+Cc: Breno Leitao <leitao@debian.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Slawomir Stepien <sst@poczta.fm>,
+	William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>,
+	linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org,
+	target-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
 Subject: Re: [PATCH RFC v2] configfs: don't lock the root inode in
  configfs_depend_item_unlocked()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haruka Amakawa" <macchacat@pm.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261129-configfs-depend-root-lock-v2-1-8e7210fac4f3@pm.me>
+Message-ID: <2026112916-bunkhouse-xerox-4ce3@gregkh>
 References: <20261129-configfs-depend-root-lock-v2-1-8e7210fac4f3@pm.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:48:14 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,32 +58,24 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-configfs-depend-root-lock-v2-1-8e7210fac4f3@pm.me>
 
-> From: Haruka Amakawa <macchacat@pm.me>
->=20
-> configfs_depend_item_unlocked() is meant to be called from configfs
-> callbacks. Directory operation callbacks such as ->make_group() run
-> with a directory inode locked by the VFS. When the target item lives in
-> another subsystem, configfs_depend_item_unlocked() additionally locks
-> the configfs root inode, so that the target subsystem cannot be
-> unregistered while it is looked up and the dependency is taken.
->=20
-> From such a callback, that nests the root inode lock inside a directory
-> inode lock. A rename() whose two parent directories are the configfs
-> root and a directory below it nests them the other way round:
-> lock_rename() locks both parents before the last components are looked
-> up and before vfs_rename() gets to fail, and lock_two_directories()
-> locks the ancestor first. f_tcm runs into this on mkdir of
-> [ ... ]
-> Reported-by: William Chuang <founder@logarcheon.com>
-> Closes: https://lore.kernel.org/all/20261117150358.8149-1-founder@logarch=
-eon.com/
-> Reported-by: syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0a48f6c8357c9da819
-> Signed-off-by: Haruka Amakawa <macchacat@pm.me>
+On Sun, Nov 29, 2026 at 09:38:55PM +0900, Haruka Amakawa via B4 Relay wrote:
+> @@ -1103,17 +1105,19 @@ static int configfs_depend_prep(struct configfs_dirent *sd,
+>  	return ret;
+>  }
+>  
+> -static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
+> -				   struct config_item *target)
+> +/* Caller must hold configfs_dirent_lock. */
+> +static int __configfs_do_depend_item(struct configfs_dirent *subsys_sd,
+> +				     struct config_item *target)
 
-Sashiko has reviewed this patch and found no issues.
+Mark this with __must_hold() please.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-configfs-d=
-epend-root-lock-v2-1-8e7210fac4f3@pm.me?part=3D1
+thanks,
+
+greg k-h
