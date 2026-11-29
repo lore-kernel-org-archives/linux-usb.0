@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973083;
-	b=TzOcn01oigNjfcd4nOWbnDkYhBTrGINyrMk1o7xqbG65H5kGJ7v2o2uRXYSQAOB1LD+8
-	 5NwUu7u8NCERUYgdQ3247BfCxGTjEETbPKNmYXOtPVed9MB7QMce+iUjV0RE69aui46Jv
-	 f7tIXI1DJy+E460IH2H8GrJySVhnyvbAFHiznOBDDCsfNAPTk1EVhJbkKuk3qGnK1Vl/I
-	 xvtDNfi1YhTJYjosbVg93SoId18nyhVMtofarvt3PpfGnd7hUEKTOCvbKGFgL7q02cjdh
-	 qEK9gsnfPuE8jEu6qMKlWy1ObPbb0YBhgTTpedUZKXH9OnhpLiaRF4oyzEuyxzCZqpg==
+	t=1795974133;
+	b=WmoQU0m6Io4VZ89wsDcTtE+ZiR35pC2cCMolYEwWuzE+xhsO8txEQXsT29c1nJVzPpfI
+	 /cYQsVTlFQTwOOk4/zeYBX/ZVgDVwouhEXmjsmeZsQ2PlvcvgZMyFBaTjjdB36C9HYufP
+	 YvUR/4EKyAZRM00ZHrOuqTtgltSXsXe19XKHbhZPJkL/6bb88wcQVG758MnDoJOJKAi+z
+	 tTBAoYZeQfAKfbHMe2g1BhQZoSaZu5E6d0+bV7t6iGGi7zLBL+YJ3DhDmroIKRReDoDt+
+	 SbfGZQiSL3R+LNFpna2uFOPJ0bBLXVCPuNzKSvd4gJJY18VdJgt+Pr6ApBLmSVmVIcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973083;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iUu2UvNy2qZLti0RzeJSyRF2lqSD/qa1bqO5FG9kl40=;
-	b=PJc65Xh53OxfEVS9uaFhRjm/jTJX4aKn6uLmoFrLLNjbMCBxO77IZk5LqCtZEBCnY+hO
-	 3sLvh255rhT8rA28xkYtfaCLP0v3bCtQYp20rnjng3DDfj2KQGbSFzxjQUzlOMs8S0z/I
-	 Ur+gBQ1fkpursIVDobf66139od4cBVuZvSv7lZosvt+FstvCSIF4W4DbH2CUd9SqOgMGj
-	 0l7JTJRXYQrSFie6vfSIncut8JMHll0wB6cgm+u/YanMoOqdr/X5QTrnkTxeykobJRThB
-	 4hQvtRDSu6jN9RcuPjOnY/Me66WjZemsStOhaPVLP3bd85xer4x/pKRnvREinxjz0bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974133;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=Q3t8HprQrpyBNIOP2x3E8vobvkpEHlkLgSBlUnLdH/c=;
+	b=2V4vGJPlnF2etf1DlrQoRSPGLqpUcIf+qqkDHl9Y6mtsr1vbDaFH3LCuFs2Ya08EdADK
+	 TpQokZGOIb8Gx8RZf/Jj+GaAIhSOev1gJvQFAH/piu/b+WLzgz8+F8ngHwgQqG+6/Wl38
+	 z3u6vCwpnoir4a/Ha8cr17Zom3EE32uFYSXkWYfpYAyE/HH5KSuC92WBP4Ly0UKbln5Ty
+	 ftkB3vrTQ8EkZF1INKykvoXziI/eYySwUz6gwleL5Z7fQQUb+B2VTRP6ZB8Td36F82vKd
+	 5+U9Vf9/sXMUr99TKe8RubzTJgWrQUdSo/YFb2v1O3TRhY37x1WEQwljmJcz1jPBQRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=YBSXNKPb;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=kL5thslI;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bwwz5Ifv;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D57606A323;
-	Sun, 29 Nov 2026 17:24:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D57606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4634606A31C;
+	Sun, 29 Nov 2026 17:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4634606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=YBSXNKPb;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=kL5thslI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795973081;
-	bh=DSMZOObxZivjQavPxIF3XrcVdstlQ1gn9WEV78Uac6w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YBSXNKPbtJVeGdMohNf1LXKsPlN4XWZqXhZQXo2bEl8ZZ1U6nPU/pL58lBEA7MCwb
-	 u9pX02fiyKUiBxbGEV9dR05abgxI0Bmr9sHHGzjXKRuAJrTHs7/ZvrooD7t55RdEBH
-	 7HpEFOC/P3oBJABK4ekM5EsQC3tjy2PGi7Hzq66cOpoufvnjfxv0f0mi2NNzAZ0IB1
-	 8arxuFVVZo0bdTjrBtsYOPjJ4ngy0C22y3HjyEpB6nvqwViBUUdJiFpvn+urzyedw3
-	 iq7kOlgnjitvnExJCLltjjwFev+NBJqUV+cVtxWJ85lVD1KVM9hohzNDOexeGprFTg
-	 2RPjbxl1aDO4Q==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 01D1149B6E; Sun, 29 Nov 2026 17:24:41 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795973080;
-	bh=DSMZOObxZivjQavPxIF3XrcVdstlQ1gn9WEV78Uac6w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kL5thslIrTJ0GY7R5EMSOfFN0MoXjRu65Q2qMs/sO0SpMmI5Wm/pDA8BDGb98XbXv
-	 uyhJMTRlaAYaB9/D3Oa8vAnnzVzZhCR5Y7SE+k01fq4XMffBmvxtPjyR2xo2fGaGuG
-	 allSivoeS2sWj94rhMtwFvXe41CXM5sJsRCd3+zIzJKZXPgLZ5G/IBPYGgK7hSecCJ
-	 WmUPP7Zv4B6ks/U5DwGFiPz6W+0MO7J5J217WdZMp9bxScQdPfBT6xP9NZyejHQwE0
-	 0qO0gyg7MnmkcQ9NzDUQPXIA/N7E26WINiMWxkF9hbetLr2loKsPXBWS1encHbBeWD
-	 beJIWBEgrWN8Q==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 001E649B46;
-	Sun, 29 Nov 2026 17:24:39 +0000 (UTC)
-Message-ID: <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 18:24:39 +0100
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bwwz5Ifv
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcvc05M71zMlGg;
+	Sun, 29 Nov 2026 18:42:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1795974128;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Q3t8HprQrpyBNIOP2x3E8vobvkpEHlkLgSBlUnLdH/c=;
+	b=bwwz5IfvzdrZuweJGyfCzoRLaXscaME7oBvsdwn/zULblDQxbZM6GmaVW4X7ecN6YihtSn
+	SGn+5bUNd0gtLOhlBqZQ/QQViNf1X7bTFFVweA2XIrco6LVEISwS51mBOVrzpoTrV6vDkR
+	q029f//9hIOdM44GZMDkGzvqOR7iot+ue9tvmSJaAHGMZGYKvrnPVTdA7USkEprpC+RjmY
+	56uIvHv1n1atQFX/2VSLbafTWvoXXDtjSkn35laMg/ZEnSTbyQNY5Km3+jj7oXSfzP7Eql
+	7b4qtcmrFlWK7ZAfRQGGpuuJvSrxvTFM6FqkfdMKePLsOBUWNPKXSJ2csgX22g==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] dt-bindings: extcon: ptn5150: Document CON_DET enable
+Date: Sun, 29 Nov 2026 18:41:59 +0100
+Message-ID: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,51 +73,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
- <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
- <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
-From: Birger Koblitz <mail@birger-koblitz.de>
-Content-Language: en-US
-In-Reply-To: <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: add32982ffd0c169fe2
+X-MBO-RS-META: 78sfqktenap3ee9gyw88dara9cm9j4pe
 
-Thanks Andrew for reviewing this!
+Document boolean property "nxp,con-det-enable", which selects whether the
+CON_DET signal is output on Pin 5 of the chip. Chip default is disabled,
+which is also the behavior when the property is not present.
 
-On 29/11/2026 4:48 pm, Andrew Lunn wrote:
->>   
->> +static bool ptp_enable;
->> +module_param(ptp_enable, bool, 0);
->> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
->> +
-> 
-> Module parameters are not liked. Is this needed? Why not always enable
-> it?
-I was not aware of that. I will enable PTP by default. That it disables 
-NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
-AX88179A for the extra PTP functionality, and on the AX88279 no impact 
-on the rest of the features whatsoever. PTP also does not cost any 
-resources when not in use.
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Chanwoo Choi <cw00.choi@samsung.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: MyungJoo Ham <myungjoo.ham@samsung.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+---
+V2: No change
+---
+ Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> 
->> @@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
->>   	}
->>   
->>   	ax88179_set_pm_mode(dev, false);
->> +
->>   	return 0;
-> 
-> Stray white space change.
-Oops, will fix.
-
-Birger
+diff --git a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+index 79f88b5f4e5cc..dc7af415e4dee 100644
+--- a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
++++ b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+@@ -45,6 +45,11 @@ properties:
+   connector:
+     $ref: /schemas/connector/usb-connector.yaml#
+ 
++  nxp,con-det-enable:
++    type: boolean
++    description:
++      Enable CON_DET output on pin 5.
++
+ required:
+   - compatible
+   - interrupts
+-- 
+2.53.0
 
