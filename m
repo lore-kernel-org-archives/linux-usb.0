@@ -1,63 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795967344;
-	b=5W2oLx6kuK2e471Q/2M9mmV27UUOYkWxhUkCZI9pXloSOYQm1nzTaCqe3t3WKzePg3EP
-	 DQhQIU5TSeWropfWd1Ke5hE4z1i+6//hh0TutTqx4VVWMxukgNX+aHUXDdMwK7iqbJK7V
-	 2vUXyohmGqBstXEFhUjfffXJS1ik4/a+BqG5b9fSUSKaPLAUF8FJHCAggFasXgrHeAELp
-	 xYffvhQ1O43h6WqZaQfoBDmORwMSydoe4nhh1HpJLjXPwM+0JFRuE49TAh2mK1kc952SA
-	 9Wi0c5Qa3QTIXzEpmS9amX9gcWPktaA+5Dh2BdrLGokU1T+kD5lZ97bpQOyiwlvtVcw==
+	t=1795969869;
+	b=XwjUeVLsSogV+j/VccGGzONqd2ONQlYJNNeye7bQ/4tk6coin2268mhC3BqzDqCXBS9t
+	 qoflzwD7CItkCEW1Basz0l/Jm/0162t9rAf+cAvD1lcmrGIlhm/dWFR+1qNAFhh5RijEy
+	 WOLyFSlTXqqWRetoG1m3YgRCp6TekbQ8pMX5hPbTC3LWfrart6de1LClujYxWaNysleA8
+	 iy6aPnDP+dQH24pIgCINqt26zBuFnHcktZWDqDcobwzE0S76k4ECJ5RlF2iMG9p+0L7dH
+	 eeLs5IHQSW7RS5pF6kCSevA2+RyVYNjJpONM0IEKBC35UX5kmvs5usUsYpO+CtCRrmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795967344;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=uPed5hIulrepuZzJu1COwE7f9jRJd7rJTkASXzMCjJ4=;
-	b=XPiUXJ3SuiEuqFZLUmyKEehi311EpJWXvJa/AutJBjXw4KE6BmraAHFzb0sX2wkDluzi
-	 FIguyWceq1jgfdLhqRksqVRKIoOBvezuftojoA6flprsQmUyxM6c715cI7DSUawJjYDl8
-	 DR5GPlspEvVGU9sYLFEvZ19dOk80m4LlhTmfyyceewhP0xyDsJpHTg6d6tWSh/rbIXu+y
-	 FKbWYO7yPTvAKQFLSLahSfdwvqaeDxdBDKQK468lmkjWo0W161jJp9VkwCm+u9Q8uX4vA
-	 9QC19xo3/W+UFmJ/BXdEm4aAnZU0jrxnF1q2L6gsVa414MLKu872zkUeV+Bn4ek6SGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969869;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=WkUX/91g46sv4KH2+x4+aE5awRem+PZiivgs01WRkOw=;
+	b=kgwyVDvfaJQ43vkkXnE/7CbtVl3rS34IxWIDhAYwe0jRt0PBoFXPpxB7jwPrnlU6NUMA
+	 kux8Cc1PIsTtxwwuKbZW2mYHP7A3U5HPaqjt8DfIv5Bg6nJGnu33Si1gJ7egfaPWqI6RL
+	 p5GaYVwYawJ4ChNT04X9BTKRExKNkYxgPuVnWEMAZB/VG2WHzdMPFmx7dwduhupSyUTys
+	 DmgfBOvR4C/Ws2HbmKXiZyvVZ7fiF2vlPZu/djokwvtI58EQLtmmGfkGpLv5Hs581ZX60
+	 JjsQ4k2nCz8Zvz7PyqXs2y3IBT4Gc5TO5htDSVE4w+Ix01m+rSoY70CSUEvX9Ikw6YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IOjOpEEg;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BK6K2Eme;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B55606A31C;
-	Sun, 29 Nov 2026 15:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B55606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B80E606A31C
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 16:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B80E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IOjOpEEg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=uPed5hIulrepuZzJu1COwE7f9jRJd7rJTkASXzMCjJ4=; b=IOjOpEEgYT8/SlgSN2oOBDfFAH
-	cmh4fp4jAHwggMxPv6pOtL+DJvCQbEshxnfTY0iKna8Ursg6ja3cjEkohek0r+1yxNlC7LZn8fPQl
-	CB6hHY3cwSjU1WiQ/V+NBwPf/9TPaWYWgVW+jUtKSrpZtH7r26oE5wHE+17clTg+1nGQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXh93-002AI7-AX; Sun, 29 Nov 2026 16:48:53 +0100
-Date: Sun, 29 Nov 2026 16:48:53 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Birger Koblitz <mail@birger-koblitz.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-Message-ID: <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
- <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BK6K2Eme
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566456082;
+	Mon, 30 Nov 2026 00:31:04 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: gregkh@linuxfoundation.org,
+	kuninori.morimoto.gx@renesas.com,
+	balbi@ti.com
+Cc: linux-usb@vger.kernel.org
+Subject: [PATCH] usb: renesas_usbhs: Stop an active host on removal
+Date: Mon, 30 Nov 2026 00:31:03 +0800
+Message-ID: <20261130-7242f82796-u58-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,59 +54,78 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22825523603a1kunmb26cf9f44a2da3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSUlLVk1IQxpPH0oYGk8dQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	JKVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=BK6K2EmeYlsMf2NOtZATDN72jJfRZa7SSRYZTlMupMbUBuR8lnE51MEKbXNrqi7Gl2+Kxamr1AtcfZm2LSjVD/XCeXXigCV4uVMnq39D0p5uYJ8jqaEjccpbKlSnNP6VdWeL59pqU9RxysQXMiKr+qoFO/eKFnBibNvz1f5Qa6w=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=WkUX/91g46sv4KH2+x4+aE5awRem+PZiivgs01WRkOw=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Nov 29, 2026 at 10:29:52AM +0100, Birger Koblitz wrote:
-> Adds a module parameter ptp_enable which allows to enable PTP
-> support in the module. The default is not to enable PTP as PTP
-> is not compatible with segmentation offload on the AX88179A.
-> 
-> Add PTP configuration when the module binds and when the link
-> comes up. Add ax88179a_get_ts_info() to show PTP support
-> in ethtool.
-> 
-> Add hooks into the TX and RX path to handle timestamps.
-> 
-> Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
-> ---
->  drivers/net/usb/ax88179a_devices.c | 149 +++++++++++++++++++++++++++++++++++--
->  1 file changed, 141 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-> index 69095110e70435806a99274c50d79e86016ec9a0..994e749ffaa2b5e2d7c1e1ec362bd55b9c882a86 100644
-> --- a/drivers/net/usb/ax88179a_devices.c
-> +++ b/drivers/net/usb/ax88179a_devices.c
-> @@ -4,16 +4,21 @@
->  #include <linux/phylink.h>
->  #include <linux/if_vlan.h>
->  #include "ax88179_lib.h"
-> +#include "ax88179a_ptp.h"
->  
->  static int ax88179a_reset(struct usbnet *dev);
->  
->  #define AX88279_EEPROM_LEN			0x4000
->  #define AX88179A_EEPROM_LEN			(32 * 20)
->  
-> +static bool ptp_enable;
-> +module_param(ptp_enable, bool, 0);
-> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
-> +
+The platform remove path drops the host controller reference without
+deregistering an active root hub. Disable hotplug work before teardown
+and stop the current host while its registers and power are still
+available.
 
-Module parameters are not liked. Is this needed? Why not always enable
-it?
+A failed usb_add_hcd() leaves no root hub. Skip host teardown in that
+case, as on a host that was never started.
 
-> @@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
->  	}
->  
->  	ax88179_set_pm_mode(dev, false);
-> +
->  	return 0;
+This issue was found by our static analysis tool under development.
 
-Stray white space change.
+Fixes: 034d7c13a79c ("usb: gadget: renesas_usbhs: add mod_host support")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/usb/renesas_usbhs/common.c   | 9 ++++++++-
+ drivers/usb/renesas_usbhs/mod_host.c | 3 +++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
->  }
->  
+diff --git a/drivers/usb/renesas_usbhs/common.c b/drivers/usb/renesas_usbhs/common.c
+index 22a5175dcceb..6e3c6891b6b4 100644
+--- a/drivers/usb/renesas_usbhs/common.c
++++ b/drivers/usb/renesas_usbhs/common.c
+@@ -811,7 +811,7 @@ static void usbhs_remove(struct platform_device *pdev)
+ 
+ 	dev_dbg(&pdev->dev, "usb remove\n");
+ 
+-	flush_delayed_work(&priv->notify_hotplug_work);
++	disable_delayed_work_sync(&priv->notify_hotplug_work);
+ 
+ 	/*
+ 	 * Explicitly free the IRQ to ensure the interrupt handler is
+@@ -821,6 +821,13 @@ static void usbhs_remove(struct platform_device *pdev)
+ 	 */
+ 	devm_free_irq(&pdev->dev, priv->irq, priv);
+ 
++	if (usbhs_mod_is_host(priv) > 0) {
++		usbhs_mod_call(priv, stop, priv);
++		usbhs_mod_change(priv, -1);
++		if (usbhs_get_dparam(priv, runtime_pwctrl))
++			usbhsc_power_ctrl(priv, 0);
++	}
++
+ 	usbhs_mod_remove(priv);
+ 	usbhs_fifo_remove(priv);
+ 	usbhs_pipe_remove(priv);
+diff --git a/drivers/usb/renesas_usbhs/mod_host.c b/drivers/usb/renesas_usbhs/mod_host.c
+index f7ef3a9f82a4..8caa17282061 100644
+--- a/drivers/usb/renesas_usbhs/mod_host.c
++++ b/drivers/usb/renesas_usbhs/mod_host.c
+@@ -1496,6 +1496,9 @@ static int usbhsh_stop(struct usbhs_priv *priv)
+ 	struct usbhs_mod *mod = usbhs_mod_get_current(priv);
+ 	struct device *dev = usbhs_priv_to_dev(priv);
+ 
++	if (!hcd->self.root_hub)
++		return 0;
++
+ 	/*
+ 	 * disable irq callback
+ 	 */
 
-	Andrew
+base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
+-- 
+2.43.0
+
