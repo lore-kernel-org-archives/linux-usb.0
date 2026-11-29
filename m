@@ -1,71 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938071;
-	b=KrRobYIl12rB0LnlFLPrieW3tO2X+acHYlx1af57fnFzQQue3bzOmWL8x54mQgCll+e7
-	 pXfu+0xvg1cYB+6oc/Zp5gTuFQIhtOQwCNiK8FaHvamJL+KBKy/epc1NAnlivEBPr9Jwv
-	 g/YgbOT7pgZZcoeub/5c4FLlaiF5UxZ82FBNJ2O9IIsM1s9LRCCxdleE3rSqPbljnMufo
-	 +I2ljBFvERi2TlnJpjFVTq/LWpAl7XDROIvTEcI5hukoYQNelzjcvz0dNWkT9LfCPh6/R
-	 bO9FRpQgSDYRtbqgXdDc3t1daavU0SH+sCoMMUF81w9YLe82OIDJJlSn3dJ/zRfnzZg==
+	t=1795938070;
+	b=swXopoMMPmYAj6OLGHTy/M2ThE45eB8+vbvHz4GvbF2DB0nuKxj2f9c0tjxbLJDkedcy
+	 XUnWD9kvf7H+a/3Dkk0DaPIUHlFSHxbpgDAcTE9F1zNSLBBMmNoQvrbxWz67+IMFEKXIw
+	 /i3dJM/fZXLpma4yRzuBTpbg8BEV2epx49NSmZnmSeMF3SCgrJSm1mPs55v5heMwHqBrR
+	 081kACmtDhGxMpn75mARTOV+YLmqzpUElT40Fr15gGMVpjm8MrkI4YtebbGima3HLobhd
+	 QDuooDxGNLV4DFwc3l3o2djLrn40ujyd67KKlXmg121/WPhWTCmEEiGKawMP36qh8ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938070;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=RIvv9Xo8rhqLffDoly73WbFLdKewAtB9oIEBfJDTTGQ=;
-	b=djGyFIqSljeY+2WBFazhUMmM1T2NXcbtZWRZ1NsFP57yuJ9EVmIQqZlwMkl+cWm8lfML
-	 P/f67nrXMESGBCN4fYadnbGu0iqni6xL+2NCqfaQbKV6TWLAVt8e9faiBFKjKodLaTCEp
-	 otYzvCebynJlRqf5osZnop79AM3sFAILh3SykqMnaLtLXbRuPyFzIC2XEl4TfeRLe85c8
-	 2mh3i+sRCRUTAd2OYUBLBw2KIrMobufBldqn7ALU/hMLbBH1LTgxTNF71jZAroXEs5krY
-	 Rkus65vmAapyeIf4Bow4bY2exTZT4GQQ3N43LZrys8UPF6UlJlqDeO9zE/mIJg48b6A==
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=6BV80jg0lVabNCwzbLnLic5Vhpq4X6U7VQMC349LHKM=;
+	b=UVX461AN+tcXsqnwx7yw2aZEpGj78FDCeebH+ctomfUXQSAVNQ+XGl4/tCKKnnWFQwNE
+	 Mmw+TrMWEChiTWtaDO+JzgZ1XMuDU5tAzmcXgrW9P/wNsnvGapegvFxpujegh8LYz3JeJ
+	 bJJ/DCT0tg2IWolTZR6q/qWoXn6fwnvp1ppq9Jw2UV1+R9LBtCRpR/qalBUQqwOXoQEaG
+	 vGGjCS6mPVujvHbCtnhxD2UxxIhqTWz1DliddvhANmyXULcl7xngCVnAvBf7w7iFs6vE4
+	 ucw8KrJDp+XItDOaDJ8qmaihXkNYpAzzML+T/IdljISs0TVBmI+qQMNd6J0qAyh3M8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=birger-koblitz.de;
 	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=o8+YsdNP;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=EkboYgqu;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z27sxsZ+;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wzLfH7MI;
 	arc=none smtp.remote-ip=23.88.97.239
 Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D09606A326;
-	Sun, 29 Nov 2026 07:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D09606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA75606A332;
+	Sun, 29 Nov 2026 07:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA75606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=o8+YsdNP;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=EkboYgqu
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z27sxsZ+;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wzLfH7MI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795938069;
-	bh=h+455+pcqQdbd2MpBD7PfPSgq7KdQcUEyoiiXcKiKjY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=o8+YsdNPerhjt/cKYrlJK+awXEArkoMTkxyfZSRAzTaXYe4Zsn4yDaoev57lOr9v7
-	 1XboZMCdM2NjuklvHumdHt1mQxtFrGlcBt4anE6nNUnEwPSDRVTFLCrhff+m002zfi
-	 5Exr8L/xZ4IPHCssQUESS5q5ELBhjCVMGiXn9wfT5lZvEIFD43nKH7HGFCzS/YAneS
-	 bZfSN8jk7jaJ+gF2qfPU2m1F1ARHwWY1VFxjvI8I93tSs6Vz7c1k2rcLzWOeAWUgy4
-	 FfbAIzLW7QHkDoBlU4+ThO0ItbwESqR9AurH7eZkViZ8LtgXyFP8AyRJyo/Ab1BE3c
-	 SOp2tLf7YwcIg==
+	s=default; t=1795938068;
+	bh=7EhMuWWyEtd9FkuwY0TrrdfIaAsR7yXe42FpvlJ7tys=;
+	h=From:Subject:Date:To:Cc:From;
+	b=z27sxsZ+Z1hZFFrEgL0/Ip4zqlmJAI7lOK0s1GX0FOIF/UpbFs9dzp53fHvMoU84g
+	 o7XJd6pePhUjkDz8/S3OrIA+glmjUY5V9LoSwRUd5mm6rQNjzK9D1EE8o0aJmtiQ4e
+	 dDTtCqobscYw6avJNXADrx6QwHspKIiTntNWpTdE/i8nhcsw3XcVRgEy2/cGCraB9J
+	 SNXhoOeJUm/6Ci5H611eQhvtO78g0odzJNIE+ivLhMLDcXxD1Ty45cmISADYD2pwZu
+	 KRpIOwDG2kNgyvYKzOhvO07AAG8jHseuV5Uze/dsvOPJGdKYf2oLsWz6umoiJm7fkY
+	 nJvTeVHFps9Cg==
 Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 08D0849B61; Sun, 29 Nov 2026 07:41:09 +0000 (UTC)
+	id 74B7749B5E; Sun, 29 Nov 2026 07:41:08 +0000 (UTC)
 X-Spam-Level: 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
 	s=default; t=1795938066;
-	bh=h+455+pcqQdbd2MpBD7PfPSgq7KdQcUEyoiiXcKiKjY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=EkboYgqutTURHWX0d1g7EJ++nZf4J0uoiVnTh1YEq7z1cxbW8fVRB5UwlTh2X3CNc
-	 vtrdUOoUBlkjo5zoYvpclYoxPOG89vz5e13Ru+oCmOQkSWs0s4rk/X76eiwmR/WcZA
-	 o/Tu0FRVwxYto4v2kGyxzKDHXQzxcFkBGZCxV/cdj0S/g+B+zb1a2Nqdl7E05ROMfa
-	 F390SSLyG+SCG3RpN8kWTFdDjxrQ0GmSvwJ6DRGbfsTmjVMbBa5OKxE9H9rMv9gKsX
-	 vVkPziO00x9s1G0TKCRqYwjTASAvXMDqfC20MYWkqDJBJbvWe2KjmMFeg24EjYP1OW
-	 YOD8fHWhIu1gg==
+	bh=7EhMuWWyEtd9FkuwY0TrrdfIaAsR7yXe42FpvlJ7tys=;
+	h=From:Subject:Date:To:Cc:From;
+	b=wzLfH7MIOa0RxRcIJg95hq+OPg7Z9NUfMr6IRJXUyEy9HJqkE2oEO1Z5ZSCyMxIs7
+	 11Kf/+YdEnCLwTZv3hRmwyIsWbukEWZYI8Qc/QuC9QyoDkbQmiuTLAYyuTHAH0L1EE
+	 cFZGhchC2d0Gbacqbu88Mrg4fnIKBVar1bpSbnJbcEKvFw0KBm/PCuJ9GWQBbOGHhJ
+	 wj5L/03GDW7l0XEXDhkyHgFjcJTPuftXkAdjrAFNbq/guyeGxkiON2dBq3Y271tRW3
+	 BFezN9sjjJfsOTFHZVgJ9cuvlUBHei6gLqaADs5GdTc0ooM/Ino1fWOD5YE170r9us
+	 zXE1rAcjGP2AQ==
 Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 57B3F49B52;
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 1944749B50;
 	Sun, 29 Nov 2026 07:41:06 +0000 (UTC)
 From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 08:40:57 +0100
-Subject: [PATCH net-next v2 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
+Subject: [PATCH net-next v2 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+Date: Sun, 29 Nov 2026 08:40:56 +0100
+Message-Id: <20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,9 +78,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fcs-v2-1-f60d6b105a15@birger-koblitz.de>
-References: <20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de>
-In-Reply-To: <20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de>
+X-B4-Tracking: v=1; b=H4sIAAjXC2sC/y3MQQrDIBCF4auEWXeKSmKgq96jZBF1TIYWU1RC2
+ uDdK9Ll4398JySKTAlu3QmRdk68hTrUpQO7zmEhZFc3KKG0lEqjtwlnb63p51E7J6E+35E8H01
+ 5QKCMgY4MUy0rp7zFT+N32fpfGpu0SxQobE+OhByMH+6G40IRn5t5cf5eHcFUSvkB9nzSwqgAA
+ AA=
+X-Change-ID: 20261126-fcs-afccb4a76dd1
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
@@ -88,60 +91,50 @@ Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
  Birger Koblitz <mail@birger-koblitz.de>
 X-Mailer: b4 0.14.2
 
-Make reception of FCS on AX88179A configuration-dependent.
-
-In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
-actually instructs the MAC to leave the FCS attached to the end of the
-Ethernet frame when sent by the USB-adapter to the host. This was
-tested for AX88179A as well as on the AX88772D, which behaves the same
-as the AX88179A in respect of this flag, as this refers to MAC
-functionality and the AX88772D is merely a AX88179A with a different
-integrated 100Mbit PHY.
-For the older AX88179, the behaviour does not change.
-
-For AX88279-based adapters, the flag must be set in order to receive
+The AX88179A-Chip family supports reception of the FCS
+at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
+flag in the USB-adapters RX-controls. For AX88279-based adapters,
+the flag has already been always set in order to receive
 complete frames, however, the FCS is not necessarily usable, as it
 is only part of the transferred up-to 8-byte padding area, and for
 some frame-lengths only 2 of the 4 bytes of the FCS are transferred
 to the host.
+    
+Note, that the AX_RX_CTL_DROPCRCERR flag has no influence on dropping
+of corrupt frames already by the USB adapter, even corrupt frames
+are always transferred to the host.
 
-The AX_RX_CTL_DROPCRCERR flag has no influence on dropping of corrupt
-frames already by the USB adapter.
+Add Add NETIF_F_RXFCS and NETIF_F_RXALL features for
+the AX88179A and take a trailing FCS into account for MTU
+verification when checking packet length in rx_fixup().
 
-Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
+Also add code rx_fixup() in order to Count dropped packets and those
+with incorrect checksum.
+    
+
+Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
 Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
 ---
- drivers/net/usb/ax88179_lib.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Changes in v2:
+- Do not clobber rxctl in ax88179_set_multicast(): read and update it
+- Use netdev_features_t for features in rx_fixup()
+- Do not include FCS trailer when NETIF_F_RXFCS not set
+- Count rx_errors together with crc_errors as per definition
+- Link to v1: https://lore.kernel.org/r/20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..6a0023e6153dc9286b49c3c6b5fe41532faa7a53 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -352,14 +352,19 @@ void ax88179_set_multicast(struct net_device *net)
- 	struct usbnet *dev = netdev_priv(net);
- 	u8 *m_filter = ((u8 *)dev->data);
- 	struct ax88179_data *data;
--	u16 rxctl = 0;
-+	u16 rxctl;
- 
- 	data = dev->driver_priv;
- 
--	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-+	rxctl = READ_ONCE(data->rxctl);
-+	rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-+		   AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-+
- 	if (data->ip_align)
- 		rxctl |= AX_RX_CTL_IPE;
--
-+	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-+	    data->chip_version != AX_VERSION_AX88179A)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	if (net->flags & IFF_PROMISC) {
- 		rxctl |= AX_RX_CTL_PRO;
- 	} else if (net->flags & IFF_ALLMULTI ||
+---
+Birger Koblitz (2):
+      net: usb: ax88179: Make receiving FCS on AX88179A configurable
+      net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
 
+ drivers/net/usb/ax88179_lib.c      | 11 ++++++---
+ drivers/net/usb/ax88179a_devices.c | 50 +++++++++++++++++++++++++++++++++-----
+ 2 files changed, 52 insertions(+), 9 deletions(-)
+---
+base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+change-id: 20261126-fcs-afccb4a76dd1
+
+Best regards,
 -- 
-2.47.3
+Birger Koblitz <mail@birger-koblitz.de>
 
