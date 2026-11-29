@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962668;
-	b=zaapxWI0ag+waanjYEAngNCTx2wKspe7IE+51rRTBiMVWRBRjEOYegFUU9ECChG31t1Q
-	 776rzK8VMBpN132fahWVIPwF3iB/LiZgO729szKkToTI/99Qk282RdR+DRNFqFsPf4Tgm
-	 ZVM+givoPAL71xChPjSWh0V10Apv24LKyULGLiqhiti5fw8d1Sxwd9iKHTBWHR3JXJLfV
-	 cMLsirwnJcgwlcQU5XrEtD+P38gFpCQxAwRWpldTuQAabiBHxoyt6YYyjm4NNvfm2Tt80
-	 4nHvxgIHuZ3+FmT4g7yJOvmLYNRaIoYMWM9FQXLc0YJ6Jt3aMJCl9lJqqCSnElovQnQ==
+	t=1795966114;
+	b=nq10jHImzDIvIETnvvGL53dMfFCMOjlVP+ogoqXUp9eDKXrnRt+Z2nhfCsYcnzsGAZXh
+	 vZkslEUjwxb0DTAss7fa2auIvj0cvYzPmUvtglqT3YBz5KYSaAATm5o+b7lGHcGwi4Ww4
+	 GsEIgOvRw15gL7wiVO/CCyKHGN/urygFgtdk45jeQlcZmQGv7c0/Juy44oQlM5gmyUyHK
+	 TDLcTv+tyOF7RUogKrr/gQsZTw3My2SEZ1GS9+6gE3HCI7VUJeJyTpOz6QxY2TzsVX9x3
+	 J6zZGjUwT2Ux2O9wc9k0DF6bNg89UnVg96oxYWAjxHSNtidOCncP/kmq4N8Bgxfbjag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962668;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
-	b=S+HoDRAs2KGYO3rh2ueppG4gTQga+NJ4nC4gDdsbgQiLFLCEPnnPB6YuJ9NIvpT2WxK0
-	 loxzmyXhPC7AvXMkjxrirMxYM4E3S9TDudhyOFlDl8ums2FzsgkXgL9XA6SZKB3YxGQF2
-	 /i9nezUQapCuXG4dbciVTnYxoi089OJoChoI6zI//nF0POSQB5/rv7WD/7fk2r/DsaYMa
-	 dyPI3fcwc7U3oxKGn+ebpis5xjtSzz6pT3NTX8erhtxCg2lqwU0LM3H1peYjOt3UkY9P1
-	 ZeKoZ2PcR+okp5ljecs+7nKqDS2P1uA5nvcHyrwgEPz1sZKhv8H6BcnGPaI4iEPmCPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966114;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=UptMRu1RmWWGPQetxrsG7WzvG1lhugSwidBghD9wZmw=;
+	b=ZwXs2YMACI4hzzV8D/qsIckjA5/zyX1KHNeCRNZh9U1A0ig6YAlKdtJD7lem89hyQHbC
+	 Cts6F41Izx+U6uXBHQ7UmZZ0/2xOZ+q80vJmSmAy75XPDtCbwQJXexfpoyngssujaFY0t
+	 2DaEOvL0Jyw5tTNrhBbev0avT4xGZUETmy+cBLEx/GyRZgVnvmNU2BlEBwAjCocsqEuUJ
+	 wQMNOws6gNEG0vUaiwcCPxZy8/wxofr60I/5/miDcb0CMLdTxmzept8PrSEwjRBW/tUT+
+	 SX21RonJaqvoibBdUhPx5iVLtdotMT8gRThIYC3dcQKSw+eiT0Z9Jy9jPJMGK9cCi9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njTX6rA6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D6C606A325
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 14:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D6C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAE0606A327
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 15:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921365696d9so68628846d6.1
-        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 06:31:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795962667; x=1796567467; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
-        b=S5MQvhxifajPlTvW9Gi4l85N+SVh3uXeyxZFBIBiVVXLI51YhX1JG9CIFXzhir9U+T
-         bBfMtJfv2zNwrSIvaotDMdsF9e3W+byyaex2Yab/F0TpMib5IIXTuq5BdAiBIytE2QKb
-         uGqqNkiPU3Q+YKP1558iQdp6ydVgL9vOYFd+40PoVl0FtYqYtMPVimul9OX3gQIEfxpy
-         hhUFYAXxP/rKereJTLqRvy6DUmuq23KCPzDHz+SVh7VkxEA9A4lEugQHWkMB1nJ8oID6
-         Tl7cfh/E0phf+TcPMIDfeSnmJn2ldrmYfEyvOY7ThqSx5el3K9xR21B+ljtUQzgl1K7x
-         VLYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795962667; x=1796567467;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
-        b=o5ufAlV/oNawGIr5jAU+GertwB9FbfYNSX8xqsVF2tkbixio/4pWTGp6WWnzvyZB1y
-         Ogfec1DKUSw7/Xcn6hW8VcgCpyxlEMkrTzNUrxFNRcc2JWDGZDX7d+VFsnCyWE+w0XlL
-         Vl2LpWG/wnhvjggd24n6sF+TAIKmozBAAxgSESyKHm7YvFYDiToeHnu0vfOzwQNxPF7S
-         HfCXpafRalBugCmCPnC0sS16e3OtKov588kNuDeFG2kUG7amW+mGg6bs5ZhPJzS08I4X
-         FRhqLmS4z8R0kUQta4U7K7bvfe9fviPabgMv8fXiUwpgUUrThBRYZWYV3FLNkY7LpjoC
-         1zBQ==
-X-Gm-Message-State: APuU4Z8UF+yam+d1LZ+XHjfByh9vNLQtTjsGUTeScEKGob9FIAiWKPeW
-	cmzt0vIZZtcIwoCQqVqlyD3HFt6tJWeSyiqrMGvGv+aHj4SfTng29THP3+Y+hPLzjhA=
-X-Gm-Gg: AZFdTZcC0VfZ2LjC3L1C33yjb07w09LLPXJQuJKbrGat2F7XRUL6ezFrhUBAei6O9pb
-	NnbqUdlOrb2hT1MWT/RAJVJvOzJLpYSKuWdUQuFoRxyxsUHlZVGA4h5njKn0WP7QYmUFlBk+8Ex
-	U86QVazR4V+XlTxn51jki9lAJj3d2psKj4+HhqcQXBfPhNn/tXEfkJ665lQdBFI72WrAA5vpOBC
-	aVoDQCwCyHU6EMnO5LNhcPEsPR0LwbwlsZjPC+BMBXcYbj250FiYUKLKj+ky+25hAymYSsqJRk+
-	41FXozGEDKc+IlZ+4AlHzAsjNArVn68SRDXJL5Gd/fXJWf4jzjBHHS7iein2GIoyzsymNh233Ni
-	kc1uLuWlUpzLdmNkjbT4wQlYdI+lcx+J7CRo4MGkyTQgs4kKyX5QPKeTnt8DtXTTQxc3V0I+9jK
-	EzDPEtD9xaEMCEfhAcRJZa2kbCbhuiHaFlNrPwmSYVS65p54uNrN5+Y+ku9spt8zXBzkCV/Wgy9
-	rn+fBpnTfJMuYqgcfykWzIbxF+vM+vl/K3d9EHWTVilY4b0uMJvTq5qO/+hkEBOho1yuNFyT4kR
-	4sramDqM19aDmkPt
-X-Received: by 2002:a05:6214:861f:b0:91e:7aca:9344 with SMTP id 6a1803df08f44-92134a78f39mr561458426d6.17.1795962666941;
-        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
-Received: from [192.168.56.1] (104.244.89.145.16clouds.com. [104.244.89.145])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm114520386d6.42.2026.11.29.06.31.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
-Message-ID: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
-Date: Sun, 29 Nov 2026 06:31:06 -0800 (PST)
-From: zhengzongmin <zhengzongmin8@gmail.com>
-To: linux-usb@vger.kernel.org, netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njTX6rA6
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 345D11F0089B
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 15:28:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795966114;
+	bh=UptMRu1RmWWGPQetxrsG7WzvG1lhugSwidBghD9wZmw=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=njTX6rA6zuxUKlrQO4k1h+puvssmscjXPk6pVTZdHPSKJreC+649wCuuaLn4xQvtC
+	 APVN+tN6RMlKTCxIgHIr3lOk0mKifH0JxM3x/aQeDgM6jY/Vj2gvi3KWbSRmAU200h
+	 zVcAx2jNFvSgd4B3rzITfnPI3iRaC1WCI53VUmCGdPgURkpK7Tv07ENqiBnqMiD5qi
+	 Xxt/kAcBOUqUZLX23dY8WElblJt0nBaKR+1RFQFQKGb0pQOQo3YIMQctgHOAbCTkLZ
+	 hexiIA5KS4QeAVUgDQKVylc/x4nHMakQLfkZb1EQmffFiqQNbM6/FARu/eRsg3vPHI
+	 vULhiVPm4Fkig==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 28A56240040F; Sun, 29 Nov 2026 15:28:34 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 222298] hid-steelseries-arctis kernel module not working for
+ SteelSeries Arctis 7 1038:12ad
+Date: Sun, 29 Nov 2026 15:28:33 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: im@averystrange.place
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: cc
+Message-ID: <bug-222298-208809-rxHq2phpx9@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222298-208809@https.bugzilla.kernel.org/>
+References: <bug-222298-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,53 +84,204 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-From: zhengzongmin <zhengzongmin8@gmail.com>
-Date: Sun, 29 Nov 2026 18:59:36 +0800
-Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222298
 
-hso_net_start_xmit() stashes an outgoing skb in odev->skb_tx_buf when
-hso_get_activity() returns -EAGAIN. Neither hso_net_close() nor
-hso_free_net_device() frees that skb, so when the device is brought
-down or disconnected before it resumes, the skb and its head buffer
-are permanently leaked. syzbot hit this with an IPv6 Router
-Solicitation packet allocated by ndisc_send_rs().
+im@averystrange.place changed:
 
-Free the stashed skb in both paths. dev_kfree_skb() is NULL-safe, so
-no extra check is needed, and clear the pointer afterwards.
+           What    |Removed                     |Added
+----------------------------------------------------------------------------
+                 CC|                            |im@averystrange.place
 
-Reported-by: syzbot+bf62ca9997f43d2fa521@syzkaller.appspotmail.com
-Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
+--- Comment #3 from im@averystrange.place ---
+It looks like this is specific to the Arctis 7, and is due to commit 7e749a=
+7.=20
+A message on the LKML has a potential fix -- I am running 7.3.6 with this p=
+atch
+and can confirm it fixes all issues I was seeing on the Arctis 7.  Essentia=
+lly,
+the driver is sending the connection message and the battery status message
+without a delay between them, and the receiver can't cope.  Combined with
+another bug that tries to report battery status even when the headset isn't=
+ on,
+the new driver simply doesn't work for this exact model.=20=20
+
+
+The aforementioned patch by Martin Oberleiter is found in the following LKML
+post: https://lkml.iu.edu/2610.3/13307.html=20
+
+Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
+Signed-off-by: Martin Oberleiter <martin.oberleiter@xxxxxxxxx>
 ---
- drivers/net/usb/hso.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+drivers/hid/hid-steelseries-arctis.c | 32 ++++++++++++++++++++++++++++++++
+1 file changed, 32 insertions(+)
 
-diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
-index 71caa37..2f46d51 100644
---- a/drivers/net/usb/hso.c
-+++ b/drivers/net/usb/hso.c
-@@ -726,6 +726,11 @@ static int hso_net_close()
- 	/* no longer running */
- 	clear_bit(HSO_NET_RUNNING, &odev->flags);
- 
-+	/* Release a packet stashed by hso_net_start_xmit() when the device
-+	 * was busy. Otherwise it leaks when the device is brought down. */
-+	dev_kfree_skb(odev->skb_tx_buf);
-+	odev->skb_tx_buf = NULL;
+diff --git a/drivers/hid/hid-steelseries-arctis.c
+b/drivers/hid/hid-steelseries-arctis.c
+index df61fa33d..7b83ff8a3 100644
+--- a/drivers/hid/hid-steelseries-arctis.c
++++ b/drivers/hid/hid-steelseries-arctis.c
+@@ -6,6 +6,7 @@
+* Copyright (c) 2026 Sriman Achanta
+*/
+
++#include <linux/completion.h>
+#include <linux/device.h>
+#include <linux/hid.h>
+#include <linux/kref.h>
+@@ -47,6 +48,7 @@ struct steelseries_device {
+bool battery_charging;
+
+spinlock_t lock;
++ struct completion connection_reply;
+bool removed;
+};
+
+@@ -101,16 +103,44 @@ static int steelseries_arctis_1_request_status(struct
+hid_device *hdev)
+return steelseries_send_output_report(hdev, data, sizeof(data));
+}
+
++#define STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS 100
 +
- 	hso_stop_net_device(odev->parent);
- 
- 	/* done */
-@@ -2357,6 +2362,11 @@ static void hso_free_net_device()
- 	if (hso_net->net)
- 		unregister_netdev(hso_net->net);
- 
-+	/* A stashed skb may survive hso_net_close() if the device was never
-+	 * brought up; make sure it is freed on the teardown path too. */
-+	dev_kfree_skb(hso_net->skb_tx_buf);
-+	hso_net->skb_tx_buf = NULL;
+static int steelseries_arctis_7_2018_request_status(struct hid_device *hdev)
+{
++ struct steelseries_device *sd =3D hid_get_drvdata(hdev);
+const u8 connection[] =3D { 0x06, 0x14 };
+const u8 battery[] =3D { 0x06, 0x18 };
++ unsigned long flags;
++ bool connected;
+int ret;
+
++ reinit_completion(&sd->connection_reply);
 +
- 	/* start freeing */
- 	for (i = 0; i < MUX_BULK_RX_BUF_COUNT; i++) {
- 		usb_free_urb(hso_net->mux_bulk_rx_urb_pool[i]);
--- 
-2.55.0.windows.3
+ret =3D steelseries_send_output_report(hdev, connection, sizeof(connection)=
+);
+if (ret)
+return ret;
+
++ /*
++ * A request that reaches the transmitter before it has answered the
++ * previous one is answered with that stale reply relabeled with the
++ * new command byte, so a "connected" (0x03) reply to 0x14 would read
++ * as 3% battery. With the headset off, the battery reply is 0. Only
++ * ask for the battery once the connection reply is in and says the
++ * headset is connected.
++ */
++ if (!wait_for_completion_timeout(&sd->connection_reply,
++ msecs_to_jiffies(STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS))) {
++ hid_dbg(hdev, "No connection status reply, skipping battery request\n");
++ return -ETIMEDOUT;
++ }
++
++ spin_lock_irqsave(&sd->lock, flags);
++ connected =3D sd->headset_connected;
++ spin_unlock_irqrestore(&sd->lock, flags);
++
++ if (!connected)
++ return 0;
++
+return steelseries_send_output_report(hdev, battery, sizeof(battery));
+}
+
+@@ -175,6 +205,7 @@ static void steelseries_arctis_7_2018_parse_status(stru=
+ct
+steelseries_device *sd
+case 0x14:
+/* 0x03 means that the headset is connected to the transmitter. */
+sd->headset_connected =3D data[2] =3D=3D 0x03;
++ complete(&sd->connection_reply);
+break;
+case 0x18:
+if (!sd->headset_connected)
+@@ -518,6 +549,7 @@ static int steelseries_arctis_probe(struct hid_device
+*hdev,
+sd->hdev =3D hdev;
+sd->info =3D info;
+spin_lock_init(&sd->lock);
++ init_completion(&sd->connection_reply);
+INIT_DELAYED_WORK(&sd->status_work, steelseries_status_timer_work_handler);
+
+ret =3D hid_hw_start(hdev, HID_CONNECT_DEFAULT);
+
+---
+base-commit: 720806515cb6921ab05caaa6f470f7054b56385e
+change-id: 20261029-arctis7-battery-1322f43fedce(In reply to tux_0xc0de from
+comment #2)
+> Hi,
+>=20
+> The Headset has been in use for 4 years now without any USB problems.
+>=20
+> The problem started 1-1=C2=BD month ago and looking at the kernel driver =
+tree it
+> looks like the hid_steelseries_arctis kernel module it was introduced as a
+> self contained driver not long ago matching the time when my headset star=
+ted
+> to have problems. Further, removing the LKM the problem goes away and the
+> USB driver stays in the kernel as an active driver.
+>=20
+> Thus, connecting the dots it looks like the introduction of
+> hid_steelseries_arctis driver module also introduced the problem maintain=
+ing
+> the hid_steelseries_arctis active in the kernel.
+>=20
+> /m
+>=20
+>=20
+>=20
+> Afsendt med Proton Mail sikker e-mail.
+>=20
+> fredag den 20. november 2026 kl. 11:38, skrev bugzilla-daemon@kernel.org
+> <bugzilla-daemon@kernel.org>:
+>=20
+> > https://bugzilla.kernel.org/show_bug.cgi?id=3D222298
+> >=20
+> > Micha=C5=82 Pecio (michal.pecio@gmail.com) changed:
+> >=20
+> >            What    |Removed                     |Added
+> >
+> -------------------------------------------------------------------------=
+---
+> >                  CC|                            |michal.pecio@gmail.com
+> >=20
+> > --- Comment #1 from Micha=C5=82 Pecio (michal.pecio@gmail.com) ---
+> > (In reply to tux_0xc0de from comment #0)
+> > > The problem is gone if not using LKM: hid_steelseries_arctis
+> > >
+> > > The problem has bee around for a while now (1-2 months) and is curren=
+tly
+> > > present in Arch Linux kernel version:
+> > >
+> > > ArchLinuxDesktopPC 7.3.4-arch1-2 #1 SMP PREEMPT_DYNAMIC Thu, 12 Nov 2=
+026
+> > > 20:11:37 +0000 x86_64 GNU/Linux
+> >=20
+> > Did it work in earlier kernels or is this new HW you got 2 months ago?
+> > If it worked, did the offending driver exist in earlier kernels?
+> >=20
+> > --
+> > You are receiving this mail because:
+> > You are on the CC list for the bug.
+> > You reported the bug.
+
+It looks like this is specific to the Arctis 7, and is due to commit 7e749a=
+7.=20
+A message on the LKML has a potential fix -- I am running 7.3.6 with this p=
+atch
+and can confirm it fixes all issues I was seeing on the Arctis 7.  Essentia=
+lly,
+the driver is sending the connection message and the battery status message
+without a delay between them, and the receiver can't cope.  Combined with
+another bug that tries to report battery status even when the headset isn't=
+ on,
+the new driver simply doesn't work for this exact model.=20=20
+
+
+The aforementioned patch by Martin Oberleiter is found in the following LKML
+post: https://lkml.iu.edu/2610.3/13307.html -- I can pull the patch file I
+created from the post (that I successfully applied to the 7.3.6 tree and ha=
+ve
+tested with positive results) if it helps.
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
