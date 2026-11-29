@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961868;
-	b=v3K4Y8iivAQV913l4fAeFKyXBYiyztT2lauWqw2j5LNREikephQ4C4T7pCd8m5Yp9v90
-	 ozN5CNGJX6HIBKCiODant4l4p0w9bWB50QVigA+ObK22hO6FQqluwXgklfkrmCOemFF+s
-	 Zl8rEdelO60YEaU6HnqxemTXJpJrS7Hgyl+eIFKTWRvNUwqr5MJFde7fOFN43NydBdIzx
-	 uW3VnsO1iTrPakmKyOsAvqx4DA4BaRgZQiyzPLmckNNawjaZCpFKaIKmqjckZWdEJZZgG
-	 TGbfEU1MowpS+7SCOadTce63mtG1+Ch9oAQUrG1ktsP7b8YOldoZSv41IMHePnQyqag==
+	t=1795962668;
+	b=zaapxWI0ag+waanjYEAngNCTx2wKspe7IE+51rRTBiMVWRBRjEOYegFUU9ECChG31t1Q
+	 776rzK8VMBpN132fahWVIPwF3iB/LiZgO729szKkToTI/99Qk282RdR+DRNFqFsPf4Tgm
+	 ZVM+givoPAL71xChPjSWh0V10Apv24LKyULGLiqhiti5fw8d1Sxwd9iKHTBWHR3JXJLfV
+	 cMLsirwnJcgwlcQU5XrEtD+P38gFpCQxAwRWpldTuQAabiBHxoyt6YYyjm4NNvfm2Tt80
+	 4nHvxgIHuZ3+FmT4g7yJOvmLYNRaIoYMWM9FQXLc0YJ6Jt3aMJCl9lJqqCSnElovQnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ajHUbW9qy3rSlms+r6YCUujSWyMYHZFoNC2Po+7bfbo=;
-	b=P48sJWNFUtXvHUh3nOPcQZtuH5nvKeRaG9mfut+sZ1wzKXBFC3iKXZgnuMXw+NiBVLF/
-	 C/3RRj7sorDEXE7EMHAtrZYIc28JnOj/LQe2BE7l0oYXiASEmE+V2cXUw4kVPuEuy3KIC
-	 c9AKby/ooyc6N+6bGn228PHxYhBV6NH07ucJ4C87VO8JdhvXRmkcn6Vawa49K5KdCutbd
-	 mG/Av1pUhWK8U6EMeWRAVTmYtcWLdO5p4HDFGSf3A36aScCR/3jjHU7wkm71a9GKEHodc
-	 knF/mMGlUZtaN5g9CUFOb65WnwyT0/2c3klKtKJhwSuCpzilOUCVg99/PupLCln6uXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962668;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+	b=S+HoDRAs2KGYO3rh2ueppG4gTQga+NJ4nC4gDdsbgQiLFLCEPnnPB6YuJ9NIvpT2WxK0
+	 loxzmyXhPC7AvXMkjxrirMxYM4E3S9TDudhyOFlDl8ums2FzsgkXgL9XA6SZKB3YxGQF2
+	 /i9nezUQapCuXG4dbciVTnYxoi089OJoChoI6zI//nF0POSQB5/rv7WD/7fk2r/DsaYMa
+	 dyPI3fcwc7U3oxKGn+ebpis5xjtSzz6pT3NTX8erhtxCg2lqwU0LM3H1peYjOt3UkY9P1
+	 ZeKoZ2PcR+okp5ljecs+7nKqDS2P1uA5nvcHyrwgEPz1sZKhv8H6BcnGPaI4iEPmCPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NP/lfqAG";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD35606A31C
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 14:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D6C606A325
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 14:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D6C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/lfqAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA46F1F000C1;
-	Sun, 29 Nov 2026 14:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795961867;
-	bh=ajHUbW9qy3rSlms+r6YCUujSWyMYHZFoNC2Po+7bfbo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NP/lfqAG4zoGH3+sgyFmxXqe6otasiIfNcx1bH12CLDe3h6nyQRQYShZZqNmbc6qS
-	 glUbG+4rgQzLbhb3ItdMImK+HxNgTI7iKRKSGAWPpQOunaE5v2fmqORT93prQt1+1e
-	 tGfNotY8TIUCLieOPbZqGGOq3qlHgRIBd78/wjc5y8tKjm9gK9Sk7/I8TWee7Ihcbg
-	 Rtabi77MwT5JE8NTUvesVyoDZNYIyU9qUQNwCggLpUUBrwxb2Jtp/0sr4pXUsUtlcZ
-	 erxLTrbzf8YEc45KHc5bCHkLgweLsIeScD1+170DgyVOEsWW1IpxkB3rswVO7htEWC
-	 jzX7k6CHOEGTg==
-Message-ID: <sashiko-outbox-239692@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_midi: restart IN transfers after
- SET_INTERFACE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaegyun Lee" <dreams200260@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261129140555.651497-1-dreams200260@gmail.com>
-References: <20261129140555.651497-1-dreams200260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 14:17:47 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921365696d9so68628846d6.1
+        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 06:31:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795962667; x=1796567467; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+        b=S5MQvhxifajPlTvW9Gi4l85N+SVh3uXeyxZFBIBiVVXLI51YhX1JG9CIFXzhir9U+T
+         bBfMtJfv2zNwrSIvaotDMdsF9e3W+byyaex2Yab/F0TpMib5IIXTuq5BdAiBIytE2QKb
+         uGqqNkiPU3Q+YKP1558iQdp6ydVgL9vOYFd+40PoVl0FtYqYtMPVimul9OX3gQIEfxpy
+         hhUFYAXxP/rKereJTLqRvy6DUmuq23KCPzDHz+SVh7VkxEA9A4lEugQHWkMB1nJ8oID6
+         Tl7cfh/E0phf+TcPMIDfeSnmJn2ldrmYfEyvOY7ThqSx5el3K9xR21B+ljtUQzgl1K7x
+         VLYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795962667; x=1796567467;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+        b=o5ufAlV/oNawGIr5jAU+GertwB9FbfYNSX8xqsVF2tkbixio/4pWTGp6WWnzvyZB1y
+         Ogfec1DKUSw7/Xcn6hW8VcgCpyxlEMkrTzNUrxFNRcc2JWDGZDX7d+VFsnCyWE+w0XlL
+         Vl2LpWG/wnhvjggd24n6sF+TAIKmozBAAxgSESyKHm7YvFYDiToeHnu0vfOzwQNxPF7S
+         HfCXpafRalBugCmCPnC0sS16e3OtKov588kNuDeFG2kUG7amW+mGg6bs5ZhPJzS08I4X
+         FRhqLmS4z8R0kUQta4U7K7bvfe9fviPabgMv8fXiUwpgUUrThBRYZWYV3FLNkY7LpjoC
+         1zBQ==
+X-Gm-Message-State: APuU4Z8UF+yam+d1LZ+XHjfByh9vNLQtTjsGUTeScEKGob9FIAiWKPeW
+	cmzt0vIZZtcIwoCQqVqlyD3HFt6tJWeSyiqrMGvGv+aHj4SfTng29THP3+Y+hPLzjhA=
+X-Gm-Gg: AZFdTZcC0VfZ2LjC3L1C33yjb07w09LLPXJQuJKbrGat2F7XRUL6ezFrhUBAei6O9pb
+	NnbqUdlOrb2hT1MWT/RAJVJvOzJLpYSKuWdUQuFoRxyxsUHlZVGA4h5njKn0WP7QYmUFlBk+8Ex
+	U86QVazR4V+XlTxn51jki9lAJj3d2psKj4+HhqcQXBfPhNn/tXEfkJ665lQdBFI72WrAA5vpOBC
+	aVoDQCwCyHU6EMnO5LNhcPEsPR0LwbwlsZjPC+BMBXcYbj250FiYUKLKj+ky+25hAymYSsqJRk+
+	41FXozGEDKc+IlZ+4AlHzAsjNArVn68SRDXJL5Gd/fXJWf4jzjBHHS7iein2GIoyzsymNh233Ni
+	kc1uLuWlUpzLdmNkjbT4wQlYdI+lcx+J7CRo4MGkyTQgs4kKyX5QPKeTnt8DtXTTQxc3V0I+9jK
+	EzDPEtD9xaEMCEfhAcRJZa2kbCbhuiHaFlNrPwmSYVS65p54uNrN5+Y+ku9spt8zXBzkCV/Wgy9
+	rn+fBpnTfJMuYqgcfykWzIbxF+vM+vl/K3d9EHWTVilY4b0uMJvTq5qO/+hkEBOho1yuNFyT4kR
+	4sramDqM19aDmkPt
+X-Received: by 2002:a05:6214:861f:b0:91e:7aca:9344 with SMTP id 6a1803df08f44-92134a78f39mr561458426d6.17.1795962666941;
+        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+Received: from [192.168.56.1] (104.244.89.145.16clouds.com. [104.244.89.145])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm114520386d6.42.2026.11.29.06.31.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+Message-ID: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
+Date: Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+From: zhengzongmin <zhengzongmin8@gmail.com>
+To: linux-usb@vger.kernel.org, netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,65 +92,55 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] usb: gadget: f_midi: use-after-free race in
-  f_midi_complete() [1]
---
+From: zhengzongmin <zhengzongmin8@gmail.com>
+Date: Sun, 29 Nov 2026 18:59:36 +0800
+Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
 
-commit e9b2887e99b3e3e822534d3a7636ce9d94ac700a
-Author: Jaegyun Lee <dreams200260@gmail.com>
+hso_net_start_xmit() stashes an outgoing skb in odev->skb_tx_buf when
+hso_get_activity() returns -EAGAIN. Neither hso_net_close() nor
+hso_free_net_device() frees that skb, so when the device is brought
+down or disconnected before it resumes, the skb and its head buffer
+are permanently leaked. syzbot hit this with an IPv6 Router
+Solicitation packet allocated by ndisc_send_rs().
 
-usb: gadget: f_midi: restart IN transfers after SET_INTERFACE
+Free the stashed skb in both paths. dev_kfree_skb() is NULL-safe, so
+no extra check is needed, and clear the pointer afterwards.
 
-This commit resets req->length on aborted IN requests in f_midi_complete()
-and schedules midi->work at the end of f_midi_set_alt() so IN transfers
-resume after SET_INTERFACE.
+Reported-by: syzbot+bf62ca9997f43d2fa521@syzkaller.appspotmail.com
+Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
+---
+ drivers/net/usb/hso.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-> diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/fu=
-nction/f_midi.c
-> index 28d2e9db2450d..3e71ccb173a3a 100644
-> --- a/drivers/usb/gadget/function/f_midi.c
-> +++ b/drivers/usb/gadget/function/f_midi.c
-> @@ -299,6 +299,8 @@ f_midi_complete(struct usb_ep *ep, struct usb_request=
- *req)
->  			/* We don't need to free IN requests because it's handled
->  			 * by the midi->in_req_fifo. */
->  			free_ep_req(ep, req);
-> +		} else if (ep =3D=3D midi->in_ep) {
-> +			req->length =3D 0;
->  		}
->  		return;
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can f_midi_complete() hit
-a use-after-free on req [1] when f_midi_disable() runs concurrently?
-
-When an IN request is queued, its pointer stays in midi->in_req_fifo.  On
-normal completion, the UDC driver drops its controller lock before calling
-usb_gadget_giveback_request(), and usb_ep_disable() does not wait for
-in-flight completion callbacks to finish:
-
-CPU0                                CPU1
-usb_gadget_giveback_request()
-  f_midi_complete()
-                                    f_midi_disable()
-                                      usb_ep_disable(midi->in_ep)
-                                      while (kfifo_get(&midi->in_req_fifo,
-                                                       &req))
-                                        free_ep_req(midi->in_ep, req)
-    req->length =3D 0;  <-- use-after-free
-    queue_work(..., &midi->work);
-
-If a disconnect or configuration change calls f_midi_disable() while an IN
-completion is entering f_midi_complete(), f_midi_disable() drains
-midi->in_req_fifo and frees req before f_midi_complete() writes to
-req->length and queues midi->work.
-
-[1] https://sashiko.dev/#/bug/linux-22a882f3-c221-4b3e-aa74-b2c3c35d00ab
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129140555.6514=
-97-1-dreams200260@gmail.com?part=3D1
+diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
+index 71caa37..2f46d51 100644
+--- a/drivers/net/usb/hso.c
++++ b/drivers/net/usb/hso.c
+@@ -726,6 +726,11 @@ static int hso_net_close()
+ 	/* no longer running */
+ 	clear_bit(HSO_NET_RUNNING, &odev->flags);
+ 
++	/* Release a packet stashed by hso_net_start_xmit() when the device
++	 * was busy. Otherwise it leaks when the device is brought down. */
++	dev_kfree_skb(odev->skb_tx_buf);
++	odev->skb_tx_buf = NULL;
++
+ 	hso_stop_net_device(odev->parent);
+ 
+ 	/* done */
+@@ -2357,6 +2362,11 @@ static void hso_free_net_device()
+ 	if (hso_net->net)
+ 		unregister_netdev(hso_net->net);
+ 
++	/* A stashed skb may survive hso_net_close() if the device was never
++	 * brought up; make sure it is freed on the teardown path too. */
++	dev_kfree_skb(hso_net->skb_tx_buf);
++	hso_net->skb_tx_buf = NULL;
++
+ 	/* start freeing */
+ 	for (i = 0; i < MUX_BULK_RX_BUF_COUNT; i++) {
+ 		usb_free_urb(hso_net->mux_bulk_rx_urb_pool[i]);
+-- 
+2.55.0.windows.3
