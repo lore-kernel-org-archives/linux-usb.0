@@ -1,71 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938071;
-	b=fatkCEnWvkAyq2v1i8crKDGXd4FyvqVCezHjD8FOyhqVBrk5EPPTzaFjJlMrC2DnvED8
-	 xSMU47ajlwi8J0K4sni0mNa2s/Pi5nFw0+y3EkI6SvxX661YamLz7PfEq/6fLGMbXLAL2
-	 Nt6Y4iuQdpAce+JSoLoAr1jCdlDNsXtDGtA1OHKJq++EPkgh8yxrhH4f2QG19xvpJDie5
-	 6E/ZCYW1JIwG2+KYFEtOQ/rK3ncbTKZgSYVcLRHytMO37H/ZQH3GLD5+LwxMbUhvv058l
-	 prAXg/zlS3mhxSvHaq/6Tsl19dpDQMRwyVjoi3y6qoepxE4B1IBGllk1blGOAJOL0nw==
+	t=1795943449;
+	b=tv+i74ZC5vQTYO9L7kBHRcZULXbrcwbe8ETNosg+uQWieymPDQAziJx1latQvqwGLKGx
+	 t8fC/APs3sHeXuWsa56tBo0Pl8kgZxOrjagDQ1Og2XtPaq8tXPwrLkFZwzp0UZ5H++M2S
+	 pZNFoV9nGWynpYSnLTgXe46xC/hEU3d1QCXQPHf845HlECtduP7NhXPwbSAM/aIHnZlDe
+	 f6it8bhjAU4dadt9SXslnQCApQY5cdTjGL+kalPplfY/1oWJxTGDl67g9KlRth4MROUcY
+	 EQhvj1q2q9XGMnkzo3o/zwgtde/y25MI6+tx2Q8cHV83ry/w/peORB41jRpw16Inc6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938071;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mE5w0LecptpqvR8cU3xiNtk0eUX08REsG4oZN2t1MyQ=;
-	b=vKNoL7qcArmQpjNNkWf+oNAbQvGY8WRqLn4GKUNfQjL37YSDkfdDgFf+ctvcx8WhDHIr
-	 2NINL7MoIZOhq6glI3DcwAwOmajM8d9m/Jbm1PBFY1a7w870WXQCIY+082olVLFDMmMmu
-	 1NkgX69IsZwUZEJEaIf4omIbzKfQLkjcjuSgDOjFI9DkOMxj+ueoh+LJ5LTP/8hmLvhNU
-	 BcrY5FwIko3rxdgtv9p42tYphC3K9qvfpDkw+8v/2xIkGRCBDsOOjKLdDx/zpbrchJ0vV
-	 HuSN74FfSSjfKKFTW80ejAZBrVJDAJ24HNJZQwEXzSgld4vqlSUMZ1BAlaO+B93k/WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943449;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7JphOwg1W/+QHkD3uHt6vx/Hl0Ist7v8DtHp5T4NZM4=;
+	b=Vh6Mf9Y/WvKuBiu29if8QUJvgYIKN5DduO31XgISRyqg/eOyb/iXLq/IiAIYyI59+B5F
+	 yevQWzmdEN19YScHon42eikpBJdZFgF21/raMJgcwlpQu/CZpPuTK9KGsEFX44Tws6D/j
+	 Ke0LhfTy6BhzJnNTBBSr4tUyCmjIugVfxXF8Cbmtc/CHaGXkrTA/LFs1kJvwU68DYCH1B
+	 M2dSsdYzGUuTI6qOQ6VKMmQwnRzm5G4jUQdRQMY9dGfs+dsweIj5AyxN2Y62tnMGhX2WH
+	 BT6ZrSSxi8DMoW+8161Y0DmYAS6S2xCO7jMJObdnJHFKqQXCzISsAzDjarN5NnThrvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=RayBBWjF;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=g+rA4ce7;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6t1SP8c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2491B606A33A;
-	Sun, 29 Nov 2026 07:41:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2491B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3A6606A323;
+	Sun, 29 Nov 2026 09:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=RayBBWjF;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=g+rA4ce7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795938069;
-	bh=ISxzDHdEJEpDht9Zogh5GarO5KSM5sirtb/MObK6im0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=RayBBWjFcwFdzAgIG7z13dVhlL0R3pgy1CoG2AR6Rb0/lPaBWOTsRH2shmHuQyPNB
-	 wFHvquLCP7H7EXr78nMPqqWgBX43TU79n60jRqszWgx/WJDT1pZJ/aF9GozjjJEWM2
-	 gtvpQOolfsmb5SwkAwsKAdTDv/cQmNChtwdbuhvaMnzvyxrJ5A1Pg7s+hsQdHDJNlr
-	 vP119wXjLbPBqxqlgd3Ku983RsECWwPZe21jJnUW9SkKMPofblK6zhAgwEdXeoXKp3
-	 541X5gQlxpOxXNzs/iw5hDjwGE+yMumjAenJ/y47aFKtBmMYexvMvO0427abvHOJxG
-	 Jts0sJumi+vVg==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 9D27349B64; Sun, 29 Nov 2026 07:41:09 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795938066;
-	bh=ISxzDHdEJEpDht9Zogh5GarO5KSM5sirtb/MObK6im0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=g+rA4ce7G8cuBXCAt63vQgCnxA2NdE/kP7HCaQtqxe0csTCm2TzvmSwcDilKcai8/
-	 4ay8Ln2pFgieUlPtcS5qgErHVRToWkaBy8fibgA8UJVvdOFKSRmUnY5GDUlbPOg0aa
-	 31HYxW+d8vhDm4rScAWGBPbMvk9yOpn5lbeiZmzxaKWc1ii5DSxFV23sttaeBtR/9O
-	 rzII/xJ7aEL0vZopM5nDkwSZttdwWb7Rnvu9/vdwPiRpNC7oPZ8K7oVUceOXL4aJuo
-	 vYwMZ4ISy/xb+6tP8TyuOgt7H+ySRMaoGkfU9RIaW4dZ0l+ivSq9k6ScUQwYwh+bP4
-	 ZfKCvoeItHMJg==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 9523949B55;
-	Sun, 29 Nov 2026 07:41:06 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 08:40:58 +0100
-Subject: [PATCH net-next v2 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6t1SP8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940341F00898;
+	Sun, 29 Nov 2026 09:10:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795943448;
+	bh=7JphOwg1W/+QHkD3uHt6vx/Hl0Ist7v8DtHp5T4NZM4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I6t1SP8c71kLu8Ota8fACgBjjti2dW5biki1aujzjWbZ00JP/vHDlGfeSKI3hGW/5
+	 KfFjF9PvlV7JNLTQpC/2VDKwvVbzslE2ReRlVhKzadK62OL40tI4H5Ziq5lIqeZCU4
+	 ETiAXq/Frj7dBX7TIZeNrfvDflQMlgT3pmVKU7njltLsHS/6Hv3pAzzQJ2nnr7G12c
+	 g6gi1l9JG6nDERGraqvQQrexSXbJPD4zOlujSkd+25TmfjlIUxh8QL1vFZp8L9XaZ8
+	 LqP/3Ovi6pIkXEj1SJAtlLcwCkOQjwKsAHYUUgGNJQxNsSMv30zT9QSOqDVu2oY6vD
+	 70EgRLfEqm0iw==
+Message-ID: <c7f3f408-dac6-400b-b669-327257c2db37@kernel.org>
+Date: Sun, 29 Nov 2026 10:10:42 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,155 +51,91 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: eliza-evk: Enable DisplayPort
+ over USB Type-C
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-usb@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+ Jessica Zhang <jesszhan0024@gmail.com>
+References: <20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com>
+ <20261127-eliza_evk_display-v2-1-e4223634aa2c@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-eliza_evk_display-v2-1-e4223634aa2c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fcs-v2-2-f60d6b105a15@birger-koblitz.de>
-References: <20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de>
-In-Reply-To: <20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
 
-Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-the AX88179A and take a trailing FCS into account for MTU
-verification when checking packet length in rx_fixup().
+On 27/11/2026 06:23, Vishnu Saini wrote:
+> The EVK routes DP0 to a USB Type-C connector driven by pmic_glink.
+> Enable MDSS and DP0, and describe the SBU path needed for DP alt mode.
+> 
+> An onsemi FSUSB43L10X on the EVK board routes the DP AUX pair to the
+> connector. Model it as a gpio-sbu-mux, with enable on TLMM 177, select
+> on TLMM 178, and L17B as its supply.
+> 
+> Wire the pmic_glink SBU port to the mux and mark it as both a mode and
+> orientation switch, so AUX follows the cable orientation.
+> 
+> Tested with a DP sink on the Type-C port in both cable orientations.
+> 
+> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+> ---
 
-Count dropped packets and those with incorrect FCS.
+DTS cannot be combined in this patchset and must be split. Don't mix
+patches from independent subsystems when you send something explicitly
+targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
 
-Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
- drivers/net/usb/ax88179a_devices.c | 50 +++++++++++++++++++++++++++++++++-----
- 1 file changed, 44 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-index 69095110e70435806a99274c50d79e86016ec9a0..21cf90d69f502ec2c5473b7fc1565290851bfeaf 100644
---- a/drivers/net/usb/ax88179a_devices.c
-+++ b/drivers/net/usb/ax88179a_devices.c
-@@ -717,10 +717,12 @@ static int ax88179a_mii_ioctl(struct net_device *net, struct ifreq *rq, int cmd)
- static int ax88179a_set_features(struct net_device *net, netdev_features_t features)
- {
- 	struct usbnet *dev = netdev_priv(net);
-+	struct ax88179_data *ax179_data;
- 	netdev_features_t changed;
- 	int ret;
- 	u8 tmp;
- 
-+	ax179_data = dev->driver_priv;
- 	changed = net->features ^ features;
- 
- 	ret = ax88179_set_features(net, features);
-@@ -780,6 +782,18 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
- 		if (ret < 0)
- 			return ret;
- 	}
-+
-+	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
-+		u16 rxctl = READ_ONCE(ax179_data->rxctl);
-+
-+		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-+			rxctl |= AX_RX_CTL_DROPCRCERR;
-+		else
-+			rxctl &= ~AX_RX_CTL_DROPCRCERR;
-+		WRITE_ONCE(ax179_data->rxctl, rxctl);
-+		ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
-+	}
-+
- 	return 0;
- }
- 
-@@ -852,8 +866,8 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 		    ax179_data->fw_version[2], ax179_data->fw_version[3]);
- 
- 	/* The AX88279 requires both the AX_RX_CTL_IPE and AX_RX_CTL_DROPCRCERR
--	 * bits set in AX_RX_CTL for creating correct RX-URBs. AX_RX_CTL_DROPCRCERR
--	 * is anyway set for all chips, make sure AX_RX_CTL_IPE is set via ip_align.
-+	 * bits set in AX_RX_CTL for creating correct RX-URBs. Make sure
-+	 * AX_RX_CTL_IPE is set via ip_align.
- 	 * Also configure eeprom access parameters.
- 	 */
- 	if (ax179_data->chip_version == AX_VERSION_AX88279) {
-@@ -894,6 +908,11 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 	dev->net->vlan_features = NETIF_F_SG | NETIF_F_IP_CSUM |
- 				  NETIF_F_IPV6_CSUM | NETIF_F_RXCSUM | NETIF_F_TSO;
- 
-+	if (ax179_data->chip_version == AX_VERSION_AX88179A) {
-+		dev->net->hw_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
-+		dev->net->vlan_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
-+	}
-+
- 	netif_set_tso_max_size(dev->net, 16384);
- 
- 	/* Enable Transmission of Link Speed byte in interrupt URB */
-@@ -1039,9 +1058,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 	pkt_end = 0;
- 	while (pkt_cnt--) {
- 		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
-+		netdev_features_t features = dev->net->features;
- 		u32 pkt_len_plus_padd;
-+		u32 fcs_trailer = 0;
- 		u32 pkt_len;
- 
-+		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-+			fcs_trailer = ETH_FCS_LEN;
-+
- 		pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
- 		pkt_len -= (ax179_data->ip_align ? 2 : 0);
- 		pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
-@@ -1050,10 +1074,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
- 			goto err;
- 
--		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
--		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
-+		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
-+		     !(features & NETIF_F_RXALL)) ||
-+		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
-+		    pkt_len < 2 + ETH_HLEN) {
- 			skb_pull(skb, pkt_len_plus_padd);
- 
-+			if (pkt_desc & AX179A_RX_PD_DROP)
-+				dev->net->stats.rx_dropped++;
-+
-+			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
-+				dev->net->stats.rx_crc_errors++;
-+				dev->net->stats.rx_errors++;
-+			}
- 			/* Next RX Packet Descriptor */
- 			pkt_desc_ptr++;
- 			continue;
-@@ -1063,6 +1096,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		if (!ax_skb)
- 			goto err;
- 
-+		if (!(features & NETIF_F_RXFCS))
-+			pkt_len -= fcs_trailer;
-+
- 		skb_put(ax_skb, pkt_len);
- 		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
- 		       pkt_len);
-@@ -1216,12 +1252,14 @@ static int ax88179a_reset(struct usbnet *dev)
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
- 
- 	/* Configure RX control register => start operation */
--	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
--		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-+	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
- 	if (ax179_data->ip_align)
- 		rxctl |= AX_RX_CTL_IPE;
- 	if (dev->net->flags & IFF_PROMISC)
- 		rxctl |= AX_RX_CTL_PRO;
-+	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-+	    ax179_data->chip_version == AX_VERSION_AX88279)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	WRITE_ONCE(ax179_data->rxctl, rxctl);
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
- 
-
--- 
-2.47.3
-
+Best regards,
+Krzysztof
