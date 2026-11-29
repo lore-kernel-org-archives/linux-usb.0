@@ -1,48 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960460;
-	b=TGmWsKMPw0iC22fl5NGGAV1b7naJpAm2fkT0vdCAb6z3Hpuy9jwN01As+u+GebV+H1XY
-	 BnR5n+sjJvXMa89rB3PxILS3p5QULZj7Ml9KVHNqNiLT/TA36tdD9d1614HWXE8bQbgtJ
-	 h5I7oDgySEPyIZW4wi+6qqoJoapi/5Q54lKwK3Aykkdk1i07gd7xuMyCNGU3DwxTVT8SJ
-	 bRcV0+fvZB9kug40I4UKgnpXl7qOpCyVtzEjYqx4xnQVnq8qOE+7+EELJ4CwAvW8mbLOl
-	 dW+U3FY+S9V1gtqNV9uQfkovQIr+QoTXRFz2UqWh3t55s7vN7NnvifPKAXRLQgF/pCw==
+	t=1795960564;
+	b=vQjLKpcEPnhGT0NirjKjEmUbTnnSFYnUHe6oX5s3uWZJp5cWfNtTqwJr+UTSD1a81iwF
+	 uP1gD2OwQT1gqZlZF4uQSERGVQKfovzacv3xVO8RzLfSdmZ9mjTkawJfOEMNfkjFBWTQU
+	 DeKdRC3N12RShDPFcjfibZXE/EM1DJpR1kddW/uBuxabMXgAUDODN48iKMV28ZxKZ1nHh
+	 UUn5ikO2mYHq/k3COr5aIyIaEM6S7isdxcYGJxdmxx09Gf7auoPDZETMwMXvOPuEYD6zU
+	 8BoVdQfZ0UeP5bxIpInEhqfYrkfsNhWiiagXndAeJtDdTkMTamQgc9JUAfHlWiAwEiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960460;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Aql3rUn+aDQsrTIlA+Q+12++ekO+O30ySYo2Ra4Dlx0=;
-	b=lXgQ7bCxMnIdmecoq5sbgU6Uy9mdedaxf5OpI3uM7MrenLvAkOwI84wUeM/lue41/3RF
-	 Gxw6eu9A7erI3OaU9sOHHThDNJtM62J7j981b18cX0SCI98ldrlW1cs9Sa75jAMwyv1Rz
-	 HDRRImpHKdCkJHqqqoO7o+eQFOmQLthURwDM1NV5BuwCCSPDp+Ns/iptEP1IK1rJi3zX7
-	 rD7hs3tApP+Fm43oC9mYNndl8UvwL9UuirF8mILXFuWk3lUqy7yTN10Nnl0+gcESpR1Eq
-	 a1O+o47UpN4T1NMhHwqVju20h3zCMT3S/rhvFMwGd+VF/Af2H/oQ8iqtMOM1mY8O2TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960564;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Hosqj9efXQFlQw1iVXYz86oVfrGd+qLlAbLYXM6uGow=;
+	b=2tVTTXs1egP09vxKYlL7XA4EJexDn/gzGdJQSBmbFXu8dlBd3wvWdyRSZFoB30bIR5b3
+	 s/IGBPIV1Oa697o9tPo8PaoJex1RPfa30rRETXadwBAQOaG96d6lTzqHZueeJr4wEMNb6
+	 0S+y52zWeMVzJI7AGHiSiosehTt37KNU/GQHLVQ0n6MHQxLWyHpvn1MsguJGdVhfZ7bAN
+	 vfotMCFa0c75KXyAe6CKaPzLZmrjrN3Qf3C336GF53IRWhqUMdTM1PcRlscmBQCk04FMl
+	 hn63h4GoXV1pprllYspY0eAs12MYf03lntv+ckiThMfGt1CVEySXZdfof4ZP/mbI4LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="e/Y4wmzu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBxxvN3R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80161606A323
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 13:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4E1606A33B
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 13:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e/Y4wmzu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6FF1F000C1;
-	Sun, 29 Nov 2026 13:54:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1795960460;
-	bh=Aql3rUn+aDQsrTIlA+Q+12++ekO+O30ySYo2Ra4Dlx0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e/Y4wmzuNOadGW1JDOvjyQSmQXSPmXhgqBuD/cmrBPWnIQPWtjq5KC/5STJm7+v1G
-	 VS7bzXIlYSbJ8E1uNtzgLbJAqg8gX2vE6DQYiGQ5xyRJIHp9cHthRnkenKLIIOj0+s
-	 i+ryQ/AVjqbsTMBVwXujbQspauWodSU8q4Z7IAOk=
-Date: Sun, 29 Nov 2026 14:54:15 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: linux-usb@vger.kernel.org, Christoph Jung <jung@codemercs.com>
-Subject: Re: [PATCH] USB: iowarrior: ignore short reports
-Message-ID: <2026112925-skipping-ditto-bada@gregkh>
-References: <20261128084355.721820-1-maoyixie.tju@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBxxvN3R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4AE51F00927;
+	Sun, 29 Nov 2026 13:56:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795960563;
+	bh=Hosqj9efXQFlQw1iVXYz86oVfrGd+qLlAbLYXM6uGow=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MBxxvN3RDejlrbYN2ZxSYa7jO23c8jQiVFPhOE+s8MYT16NIKKASGyR7/xAgC4XUL
+	 39y2Hlt83VAjIjoBQ8KYlDUSMxrnerBcatOuGZRB65fSadLQ7VhgYILnVwNAvVz2uu
+	 n5zfWSdU+yCnbLyTAS0HS3Ng+HGMNLqTZ59AUHZGahgbFvs3jiPIRwiOhXDXBTDxNM
+	 9S/Pb3TOGuW5EzIog/rgpcd5QfuLEA+sWqKdoSK2XPW+NZ1yKAqtof/MvdqBxN/HFj
+	 lzkzL+0UtBVAfhU8/2+BkxTRikiYb7D0akFEk41VlFi6nOSolzfcT6FdoZ6QhT4/dk
+	 WF7n4IlEk/fYw==
+Message-ID: <sashiko-outbox-239659@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] usb: gadget: f_tcm: complete the Bulk-Only Reset
+ status stage
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jaegyun Lee" <dreams200260@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261129134752.422736-2-dreams200260@gmail.com>
+References: <20261129134752.422736-1-dreams200260@gmail.com>
+ <20261129134752.422736-2-dreams200260@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 13:56:03 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,25 +60,85 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128084355.721820-1-maoyixie.tju@gmail.com>
 
-On Sat, Nov 28, 2026 at 04:43:55PM +0800, Maoyi Xie wrote:
-> iowarrior_callback() copies report_size bytes of the interrupt-in
-> buffer into the read queue. It never looks at urb->actual_length. After
-> a short report the bytes past actual_length are stale or uninitialized.
-> iowarrior_read() copies them to user space.
-> 
-> The vendor's datasheets describe only reports of a fixed length. Ignore
-> a report shorter than report_size.
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] usb: gadget: f_tcm: data race in usbg_bot_setup() and
+  bot_cmd_complete() [1]
+--
 
-To be safe, as you don't have the hardware, why not just make sure the
-buffer is set to 0 so if anything "leaks" it's not actual junk?  We've
-seen patches like this break things because drivers assume that they can
-handle these types of "errors" just fine.
+commit 8c8c2b026d0d7c87ed616a18a1d98e7e4805cec5
+Author: Jaegyun Lee <dreams200260@gmail.com>
 
-thanks,
+usb: gadget: f_tcm: complete the Bulk-Only Reset status stage
 
-greg k-h
+This commit validates the USB control request fields for
+US_BULK_RESET_REQUEST in usbg_bot_setup() and queues a zero-length status
+stage response on ep0.
+
+> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
+ction/f_tcm.c
+> index 2d74ca7c6d126..b213f57cb8296 100644
+> --- a/drivers/usb/gadget/function/f_tcm.c
+> +++ b/drivers/usb/gadget/function/f_tcm.c
+> @@ -466,6 +466,10 @@ static int usbg_bot_setup(struct usb_function *f,
+>  		return usb_ep_queue(cdev->gadget->ep0, cdev->req, GFP_ATOMIC);
+> =20
+>  	case US_BULK_RESET_REQUEST:
+> +		if (ctrl->bRequestType !=3D (USB_DIR_OUT | USB_TYPE_CLASS |
+> +					    USB_RECIP_INTERFACE) || w_value || w_length)
+> +			return -EINVAL;
+> +
+>  		bot_dequeue_req(fu->ep_in, fu->bot_req_in);
+>  		bot_dequeue_req(fu->ep_out, fu->bot_req_out);
+>  		bot_dequeue_req(fu->ep_in, fu->bot_status.req);
+> @@ -475,7 +479,9 @@ static int usbg_bot_setup(struct usb_function *f,
+>  		}
+> =20
+>  		bot_enqueue_cmd_cbw(fu);
+
+[Severity: High]
+This problem wasn't introduced by this patch, but can usbg_bot_setup() and
+bot_cmd_complete() race on fu->flags [1]?
+
+The USB gadget framework does not serialize ep0 setup callbacks against bulk
+endpoint completion callbacks across CPUs.  Both usbg_bot_setup() (and its
+call to bot_enqueue_cmd_cbw()) and bot_cmd_complete() perform unlocked
+read-modify-write updates on fu->flags:
+
+drivers/usb/gadget/function/f_tcm.c:bot_cmd_complete() {
+	...
+	fu->flags &=3D ~USBG_BOT_CMD_PEND;
+	...
+	ret =3D bot_submit_command(fu, req->buf, req->actual);
+	if (ret) {
+		...
+		fu->flags |=3D USBG_BOT_WEDGED;
+		bot_enqueue_cmd_cbw(fu);
+	} else if (fu->flags & USBG_BOT_WEDGED) {
+		fu->flags &=3D ~USBG_BOT_WEDGED;
+		usb_ep_clear_halt(fu->ep_in);
+	}
+}
+
+If an ep0 reset arrives while an ep_out CBW completion is running on another
+CPU, one update can clobber the other:
+
+CPU0                                CPU1
+usbg_bot_setup()                    bot_cmd_complete()
+                                      [read fu->flags]
+  [read fu->flags]
+  fu->flags &=3D ~USBG_BOT_WEDGED;      fu->flags &=3D ~USBG_BOT_CMD_PEND;
+  [write fu->flags]
+                                      [write fu->flags]  <-- lost update
+
+Losing an update to USBG_BOT_CMD_PEND or USBG_BOT_WEDGED can either
+double-queue the CBW request or leave USBG_BOT_CMD_PEND stuck set so that
+bot_enqueue_cmd_cbw() never queues another CBW.
+
+[1] https://sashiko.dev/#/bug/linux-7f1632bf-7fa1-4d1c-9f74-d3b84235cdd5
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129134752.4227=
+36-1-dreams200260@gmail.com?part=3D2
