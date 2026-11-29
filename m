@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961402;
-	b=MsMFpacegnGKDmOhSkBZh4xYPIy9NSXwsjue4pUkMXPRbkWdoWWTp3DLSsE9oG5ba1Uq
-	 rqEd72McYv3+/XO06MTxGOE8giiFyQyGjdnYvvUrMmWkDC42dfIOEbpIGZdX0FGydU09u
-	 K1Dn6xrEkWY8FpFiRtn0XCDf7a/ZRE/VHqq2cLyim45xUxp+70NT1z0LK17ZrRsjzQgUV
-	 1WUeROYl54i1HeTCHhO/KfKkU27bbN5GaVAVGW78m4qjLx70BP2b2eNhSTM5o7zfMTWpl
-	 qhbkYEk/We5ZKu0oNuBoPunu1o8YjIieP3FB/G4sU7uFHf+N8Tdijd5+1yXSEvfaGJg==
+	t=1795961868;
+	b=v3K4Y8iivAQV913l4fAeFKyXBYiyztT2lauWqw2j5LNREikephQ4C4T7pCd8m5Yp9v90
+	 ozN5CNGJX6HIBKCiODant4l4p0w9bWB50QVigA+ObK22hO6FQqluwXgklfkrmCOemFF+s
+	 Zl8rEdelO60YEaU6HnqxemTXJpJrS7Hgyl+eIFKTWRvNUwqr5MJFde7fOFN43NydBdIzx
+	 uW3VnsO1iTrPakmKyOsAvqx4DA4BaRgZQiyzPLmckNNawjaZCpFKaIKmqjckZWdEJZZgG
+	 TGbfEU1MowpS+7SCOadTce63mtG1+Ch9oAQUrG1ktsP7b8YOldoZSv41IMHePnQyqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961868;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8uac6Ntlt4rn3yiu2H3xNrQ0StxLcpmuSPNLALV4kLM=;
-	b=RHNDOVXYSn8oKuC4JDo/qiI6IlUxpNcYWX+4C4+8KvV3oir2ud9UjZrYyn96+AHOvlzT
-	 nHMPXt4ubgXfs9DhbgnAP55krw0yF2sExXvcDr8RmEkkMTl7KJf+VikNAU2DwsxmfE9aF
-	 QbWZK8hoVct3hikjKpeY0sFKW9xiMJQ644rO+RKSCDWSUzd71ah9j+vvih42B2gEc90eM
-	 hMDiudbXvLy/lVvu9O3NK0B8vaveJnpMM/+qqRbcwsW/yVrWCXk96rmrlA0VxcA61lqN2
-	 dmVnlwiR20U8SBsyT4Ege1oxjUXXh637T/856qZgxX8yaRC+jBVqCxyVzpUtBtW77wQ==
+	bh=ajHUbW9qy3rSlms+r6YCUujSWyMYHZFoNC2Po+7bfbo=;
+	b=P48sJWNFUtXvHUh3nOPcQZtuH5nvKeRaG9mfut+sZ1wzKXBFC3iKXZgnuMXw+NiBVLF/
+	 C/3RRj7sorDEXE7EMHAtrZYIc28JnOj/LQe2BE7l0oYXiASEmE+V2cXUw4kVPuEuy3KIC
+	 c9AKby/ooyc6N+6bGn228PHxYhBV6NH07ucJ4C87VO8JdhvXRmkcn6Vawa49K5KdCutbd
+	 mG/Av1pUhWK8U6EMeWRAVTmYtcWLdO5p4HDFGSf3A36aScCR/3jjHU7wkm71a9GKEHodc
+	 knF/mMGlUZtaN5g9CUFOb65WnwyT0/2c3klKtKJhwSuCpzilOUCVg99/PupLCln6uXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcMnWqdZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NP/lfqAG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A7B606A31C
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 14:10:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD35606A31C
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 14:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcMnWqdZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1169E1F00897;
-	Sun, 29 Nov 2026 14:10:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/lfqAG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA46F1F000C1;
+	Sun, 29 Nov 2026 14:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795961402;
-	bh=8uac6Ntlt4rn3yiu2H3xNrQ0StxLcpmuSPNLALV4kLM=;
+	s=k20260515; t=1795961867;
+	bh=ajHUbW9qy3rSlms+r6YCUujSWyMYHZFoNC2Po+7bfbo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KcMnWqdZ5EyPgXp+g9dwFSL6rHg8EEJPXTQvP2h55684BsA3AqYpEMeDrfLaWahEf
-	 q/jiFXpVN8wUusJSr1ZvD41MYDs+83XNHhiSV3z4vmExMbDRRYOCyjwMCZo+lPeXTA
-	 eQzBz2C5evk0Nfjzz894V4Zz2Mo67Nzj84jCBAuSulDAs15qFiq+XKIpQI/jGxZ6Mi
-	 ElImnU9m2EcnXkTP5GejRHAssQKocVKiNcy+2pdzjLfPVEVfdEe3MjZYseUGk9o3K8
-	 CLn7lJqfwBnjEv/SdxdhLwlV0AW+3zds1x36BYomot5w4iSJ3do0dSGYpSolAgXOyy
-	 vkiECUnXZh2xg==
-Message-ID: <sashiko-outbox-239687@kernel.org>
+	b=NP/lfqAG4zoGH3+sgyFmxXqe6otasiIfNcx1bH12CLDe3h6nyQRQYShZZqNmbc6qS
+	 glUbG+4rgQzLbhb3ItdMImK+HxNgTI7iKRKSGAWPpQOunaE5v2fmqORT93prQt1+1e
+	 tGfNotY8TIUCLieOPbZqGGOq3qlHgRIBd78/wjc5y8tKjm9gK9Sk7/I8TWee7Ihcbg
+	 Rtabi77MwT5JE8NTUvesVyoDZNYIyU9qUQNwCggLpUUBrwxb2Jtp/0sr4pXUsUtlcZ
+	 erxLTrbzf8YEc45KHc5bCHkLgweLsIeScD1+170DgyVOEsWW1IpxkB3rswVO7htEWC
+	 jzX7k6CHOEGTg==
+Message-ID: <sashiko-outbox-239692@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: midi2: do not repeat a MIDI 1.0 message at
- a request boundary
+Subject: Re: [PATCH] usb: gadget: f_midi: restart IN transfers after
+ SET_INTERFACE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jaegyun Lee" <dreams200260@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261129140209.547953-1-dreams200260@gmail.com>
-References: <20261129140209.547953-1-dreams200260@gmail.com>
+In-Reply-To: <20261129140555.651497-1-dreams200260@gmail.com>
+References: <20261129140555.651497-1-dreams200260@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 14:10:01 +0000
+Date: Sun, 29 Nov 2026 14:17:47 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,31 +60,64 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-> In MIDI 1.0 mode (altset 0) process_midi1_transmit() converts UMP data
-> from user space into USB-MIDI 1.0 packets through a per-cable byte
-> buffer (midi2->midi1_port[cable].buf/pending). process_midi1_byte()
-> returns true when the packet it just wrote filled the USB request
-> (req_buf_size - length <=3D 4) and the request was queued:
->=20
-> 	memcpy(req->buf + req->length, p, sizeof(p));
-> 	req->length +=3D sizeof(p);
-> 	...
-> 	if (midi2->info.req_buf_size - req->length <=3D 4) {
-> 		queue_request_ep_raw(req);
-> 		*req_p =3D NULL;
-> 		return true;
-> 	}
->=20
-> [ ... ]
->=20
-> Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) s=
-upport")
-> Cc: stable@vger.kernel.org
-> Assisted-by: ZCode:GLM-5.4
-> Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] usb: gadget: f_midi: use-after-free race in
+  f_midi_complete() [1]
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit e9b2887e99b3e3e822534d3a7636ce9d94ac700a
+Author: Jaegyun Lee <dreams200260@gmail.com>
+
+usb: gadget: f_midi: restart IN transfers after SET_INTERFACE
+
+This commit resets req->length on aborted IN requests in f_midi_complete()
+and schedules midi->work at the end of f_midi_set_alt() so IN transfers
+resume after SET_INTERFACE.
+
+> diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/fu=
+nction/f_midi.c
+> index 28d2e9db2450d..3e71ccb173a3a 100644
+> --- a/drivers/usb/gadget/function/f_midi.c
+> +++ b/drivers/usb/gadget/function/f_midi.c
+> @@ -299,6 +299,8 @@ f_midi_complete(struct usb_ep *ep, struct usb_request=
+ *req)
+>  			/* We don't need to free IN requests because it's handled
+>  			 * by the midi->in_req_fifo. */
+>  			free_ep_req(ep, req);
+> +		} else if (ep =3D=3D midi->in_ep) {
+> +			req->length =3D 0;
+>  		}
+>  		return;
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can f_midi_complete() hit
+a use-after-free on req [1] when f_midi_disable() runs concurrently?
+
+When an IN request is queued, its pointer stays in midi->in_req_fifo.  On
+normal completion, the UDC driver drops its controller lock before calling
+usb_gadget_giveback_request(), and usb_ep_disable() does not wait for
+in-flight completion callbacks to finish:
+
+CPU0                                CPU1
+usb_gadget_giveback_request()
+  f_midi_complete()
+                                    f_midi_disable()
+                                      usb_ep_disable(midi->in_ep)
+                                      while (kfifo_get(&midi->in_req_fifo,
+                                                       &req))
+                                        free_ep_req(midi->in_ep, req)
+    req->length =3D 0;  <-- use-after-free
+    queue_work(..., &midi->work);
+
+If a disconnect or configuration change calls f_midi_disable() while an IN
+completion is entering f_midi_complete(), f_midi_disable() drains
+midi->in_req_fifo and frees req before f_midi_complete() writes to
+req->length and queues midi->work.
+
+[1] https://sashiko.dev/#/bug/linux-22a882f3-c221-4b3e-aa74-b2c3c35d00ab
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129140209.5479=
-53-1-dreams200260@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129140555.6514=
+97-1-dreams200260@gmail.com?part=3D1
