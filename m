@@ -1,86 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987120;
-	b=nvgUaev6pd2xc9RumRODl+ZQNLTuQGPICgTrk1GdvMDa3CpWTeZ64o3SvEElaKaGLCOX
-	 eKvllNjWzUbMqMtYSYl7ydM+tVFh1LSnC3I0yUp5I+RRwN2l1bl/nrFF+28XSQVpk2stD
-	 YpRqwLz7GFegZ3lJ4bC0lsdvWyz6QHxWd3yI2ZFikXB0ZfiC/jD6pZUbOHZEYQVk/CB03
-	 WA+wx4KLw541BTreSDLPMC6dEXZKZGvLCPiDKvfqfrHPwAFFT0oqNf42dW2Rk7zn/CmxR
-	 owtmMrp5sYVH/eReB/uxIcrzE6LNA0/uhQ11ailKjeTPbdPzVlC6v0AZPx/tDHlzZwg==
+	t=1795994948;
+	b=AbIcjWjdUmDFJcFoxzSCuLvuzLcIjgbgSJG4LmEqMaHCGzmwFGHOx5OunJBiA1T9NKHb
+	 UX5hXxqJQF78LFZrxrLvrna74B8mvKSQasdRcgWdX7JIxeA76Mu3l+9tnmqBqkO5ov6ml
+	 1CoYXaZ/6VWVUWMkJhKtsJlZiOtBG4fC5qXzemFsWh6akx1/jutLoDk8Wjt9gzICvhcBo
+	 /fL0CKP8YG8fDALdUIg6B9+CC0rtmTYe3jby/reElOZKM0IQrTCCZJm37RIE7LkyoxpSz
+	 wE5D+pSu4LpEt/4XJgDJ6z4x0g6Twec1JRd/qESitYIuXK4QeBs9EPZlBP9ZwOvdi1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987120;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mf6U5GFZEQdI6xtwgB+OamfmsAdmAPqhfXbNs4FtiRs=;
-	b=0lXj7eLTVaGlF8fTQuY/kAEfKD90Mc1zhEAKSzoZHaBFzLKnUa/E1CnepyaAGkmzmpXS
-	 cGJTmnmo89CAKQ7F/yOQumMe5qUFn/HWHnVqSVtOwLvZ7a+W6rCXWfgkkE+p+AKbT4epu
-	 YbbIZd0uNytdrNvMOLETxWcnyImqV731flM8iY/FyKEyveLuHoCDfkTbJFIgLSM7rdFbV
-	 O6wVNLMw+WpcreRl4FIAgsp4UICTcuBnwH4no3fkpYP0CWWZ1njAMiEMy0/Lr3RlPB5h5
-	 awaCBdTdniOSTae1vTwrzUtrJWIJHEjnyAuetPTfEhGwiEwIj/tuT4FiiTgJ4oFdHNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+	b=iX65LoISjZaLGlIyyt2Y9vm+xCKnXMA40YL94GrIGLl4wtoC5FIj9mTGgUrw9QJnRR/k
+	 2ohOHGX2RZeHI38XK9fPOM6IQhK9A6sxkxy+hGwbkXfj3d1PVA7vFQxYywFCzAQziwLzo
+	 jorulw1TTsnCWSZyQZtvg9MtpASF+1EmCQiHo5+l/0F68wWLsDyofRnEcXtMtpl0s1/q0
+	 xovQmnLIBWTwjObHJRew4ZzoRzwER+oDhWtp5VNodBikU67XLq/40Dzi3tVvT38CwFexR
+	 +iuQMOl9NP0wj9MmTUcOH5d9gZBXLzLV6nOKoqSYPMFDVC04c3IbUXtc4zSE5hkgplQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CDJAAkXf;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mft/qfCK";
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C33606A33B;
-	Sun, 29 Nov 2026 21:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C33606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1299606A331
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 23:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1299606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CDJAAkXf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795987118; x=1827523118;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Dt+vNDpcckk8i2AV9X2seg5nxkvd/LGcJYycKSraHZk=;
-  b=CDJAAkXfI5/bBL+jxLE19cwyHexa6pduciGoXChjV9rak74tYRC6/wDO
-   fNVgQB7I/8F/dbN+ep03aGAfhk7L0aygrcfcxH+HGMGKbBSOZUinf+Jvc
-   hDo6KE9kCr9XvlQqYy9j32p9lKEl+2fXliMfPA275SxxjrDocDEsYNV7k
-   YZ9e8qxp/TAwssokdl/dAhbz6J/chO1EkzHYz4Fsg/dLQuYooQMhpEkpF
-   35rrdXcBLgUuOYNvtB/KDurl6u++Gl253Kzh4CdCPjg3Pd8xR6pFgjUA+
-   dUAzL5DUuLwJopFj1T+MovXMgUS7BhIO2aABL4G/Ia8yIDg9IfcgAEdSo
-   Q==;
-X-CSE-ConnectionGUID: EGOiIu7UQjCD4hltGalByA==
-X-CSE-MsgGUID: TLn5iYFGT5+Ni4uau2BkuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4742996"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4742996"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:18:37 -0800
-X-CSE-ConnectionGUID: c5MPrZ0NS3qvRscTLlqZxQ==
-X-CSE-MsgGUID: FYK0whDLThaI7GaWzs1sWg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13165234"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 13:18:35 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXmI3-00000001ZXF-25fy;
-	Sun, 29 Nov 2026 21:18:31 +0000
-Date: Mon, 30 Nov 2026 05:18:23 +0800
-From: kernel test robot <lkp@intel.com>
-To: Birger Koblitz <mail@birger-koblitz.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Birger Koblitz <mail@birger-koblitz.de>
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-Message-ID: <20261130050726.LLJ9oe3l-lkp@intel.com>
-References: <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mft/qfCK
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so3871581b3a.1
+        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795994947; x=1796599747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=Mft/qfCKE0R86crok0r+BPImDY+kWZu52kO229E5kzxTB7h+lId7m9wFMKHAPiiH6s
+         z7fWkjqVfQfWHejc6AK6wHfy4yODfayAyfR6V/gowjwk8ZkrLTJxvK0Cyl658LS/T5My
+         BcdvrByVLFg6Qkv0HmjnfNU6HqaGzA9tPWiYtonmCK+lG8BilvzNhUUmf3YOxopyHuTo
+         A1uevnty9/bd0hq32GQJYEFPzY5PeAM53rl/Fpm4Tw8eWpnEKcj0VN7kD1Aq+tZYKG5v
+         OpL0jv6ZX7G8jIkwR8U74etWCzDo3Z0mTcAWBCY9J08Ka67UYuJNouJNDIhLgE29Q4mu
+         fYoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795994947; x=1796599747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=AfAvTL/wxw/8mEUozLWPx6PMSgv9yVjaOAFhC62fW6KFOjUbJSAw5uqqwN4ne1/ir7
+         nImJ9ie1wNGCiaUmMpHHFiZpwrEf6dm+rB3a4Jx5JUrBLRAUEtpFV/6YQcnYyJEjE8cN
+         UjNZrE84E7CH+Gh05Huce8y0ExSuIkgtko00PXOAiE7JoXYtsAeGfB0Ir/LtTlpeC5aH
+         3aWtcvddnZXc44x73e1CdNn07BGIhwTz7llB0i/wC0sX1V6ooqn11IVNB2NgJdy555Vh
+         33Zeym1KSf1SKx5YQlIr6LsKo6WfCSlq48meOV9MI1OSryeYYNHttblF4EppM+pJEVxx
+         KHaQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmBMYbYR+46WuWxavQtzksxhcmLeBp+Vk5CdnoTapUn8IkxISf/B4CbF8S+HstmoReqQ4UPdoEwu4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TO6WRxMkKKzdOgHfF9E9qhemRFyy9PZafsqaNHKKmkLzLz3KR
+	qUNwBOf+vJuYejPxTULwZv2B5MvXy6gNFPqhHt/6kVHECcM1J93EhFJQIGL0WQnS
+X-Gm-Gg: AZFdTZfl16gZVRr4MGGVOycPmza/gHnepu8/unCPmcN81LUm8T3HKZehdi3Acyb2tv3
+	+FXRvmFt33ogDAWgM6lKRYjBhGZ0WOPNe/q3wMJ59FZKdVOD0pMaslfRdtyqt6FCpwntGEFmGOW
+	CfdM3DU5USYs2j0h67bk5dA958kFgr8biUM4bzbBXSBnk2sSK/uw90J+gXQHrFpryGdYcrVLVdn
+	J5oZcvwWI2BNN49RbcIohY5IXXVscez9+NmuKrnmuQ/8PeKMyIdzLMe60lMqDVWxkzuaE8Ldw8J
+	giFopmDHKeqUjiKqTPenZ/VIZ67bRjO+ninkBvNgsqaR6JyOwTKQ7cxEampWi8ifyMkDQhv5snx
+	o/dHxDpve2r5TYvF6WWmoqHm3G07P7XHIgCxX1XaFswh16UkiM7Q1VwdYoJHbbfoDvaZ5QJLs2s
+	N/zd32zh0EXOf3SrMqo7T1ACHCiukKGx3GX0Uy/rSG7d7oh2RaMb8aMS7uxvZQonHRPsBAeJPNR
+	thsHAGtUu40uWD2Fa0IYOf1Klok3RFRO2uWS6VGKG3eBMVPmlBwPS/l09QMz+ZpbATvTPJ1YAtj
+	TDjDMBGyx9opZVNLR8kgrxDe91ipQ5O9mJG4Kw==
+X-Received: by 2002:a05:6a21:e089:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-4014a17aa71mr37579473637.13.1795994947063;
+        Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm16505073a12.1.2026.11.29.15.29.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 15:29:05 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	sre@kernel.org,
+	heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	neil.armstrong@linaro.org,
+	abel.vesa@oss.qualcomm.com,
+	jishnu.prakash@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Mon, 30 Nov 2026 08:29:07 +0900
+Message-ID: <20261129232907.451-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
+References: <20261129134442.579-1-tvlad744@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,170 +108,48 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Birger,
+On Sun, Nov 29, 2026 at 03:44:36PM +0200, Vladyslav Tymoshchuk wrote:
+> Joonhoe, I dropped your Tested-by, as the queueing is new. Could you
+> check this version?
 
-kernel test robot noticed the following build warnings:
+Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with the series on a
+v7.3-based tree, a USB-C monitor (DisplayPort alt mode, MST, USB 2.0
+hub) and a charger, in s2idle:
 
-[auto build test WARNING on eb6d6c80d35449c27471b1874f13066c09a8964d]
+- Unplugging the monitor woke the system through the UCSI notification.
+  The notifications held back during suspend were passed on after the
+  tasks were restarted, to ucsi_glink, then to the altmode client, which
+  set the FSA4480 switch. No errors.
+- With the UCSI wakeup disabled, plugging the monitor in did not wake
+  the system, and the notifications were passed on after a power key
+  wakeup.
+- With only the qcom_battmgr wakeup enabled, plugging in a charger woke
+  the system.
+- Plugging the monitor in woke the system about 26 s later, when the
+  firmware sent the UCSI notification.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Birger-Koblitz/net-usb-ax88179-Add-PTP-data-structures-and-definitions/20261129-102950
-base:   eb6d6c80d35449c27471b1874f13066c09a8964d
-patch link:    https://lore.kernel.org/r/20261129-ptp-v1-3-8148c402beaf%40birger-koblitz.de
-patch subject: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261130/20261130050726.LLJ9oe3l-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130050726.LLJ9oe3l-lkp@intel.com/reproduce)
+A restart of the remote was not tested, so patch 1 was not exercised.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130050726.LLJ9oe3l-lkp@intel.com/
+The first run of the plug test hung in resume, and the watchdog reset
+the system; a second run was fine. This is not from the series. In the
+suspend before it, the monitor had been unplugged: pmic_glink_altmode
+passes HPD to the DP bridge only for DisplayPort notifications, and the
+firmware sent only a notification with the USB SVID, so the bridge kept
+reporting the sink as connected. My tree replays the last HPD state
+directly from .hpd_enable on resume (Yongxing Mou's pending patch [1]
+does it from a work item), and the DP detect this started kept retrying
+AUX until the 30 s hardware watchdog reset the system. The same resume
+also logged a USB PHY init timeout, which I see without the series as
+well. Without the series, the same stale state stalled a later resume in
+my tree for 33 s, with nothing plugged in. I'll send a fix for
+pmic_glink_altmode separately.
 
-All warnings (new ones prefixed by >>):
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
 
->> drivers/net/usb/ax88179a_devices.c:1182:18: warning: shift count >= width of type [-Wshift-count-overflow]
-    1182 |                 if (pkt_desc & AX179A_RX_PD_PTP) {
-         |                                ^~~~~~~~~~~~~~~~
-   drivers/net/usb/ax88179_lib.h:272:27: note: expanded from macro 'AX179A_RX_PD_PTP'
-     272 | #define AX179A_RX_PD_PTP                BIT(56)
-         |                                         ^~~~~~~
-   include/vdso/bits.h:7:26: note: expanded from macro 'BIT'
-       7 | #define BIT(nr)                 (UL(1) << (nr))
-         |                                        ^  ~~~~
-   1 warning generated.
+Thanks,
+Joonhoe
 
-
-vim +1182 drivers/net/usb/ax88179a_devices.c
-
-  1078	
-  1079	static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
-  1080	{
-  1081		struct ax88179_data *ax179_data = dev->driver_priv;
-  1082		struct sk_buff *ax_skb;
-  1083		u32 hdr_off, pkt_end;
-  1084		__le64 *pkt_desc_ptr;
-  1085		u16 vlan_tag;
-  1086		u16 pkt_cnt;
-  1087		u64 rx_hdr;
-  1088	
-  1089		/* SKB contents for AX179A-based chips:
-  1090		 *   <packet 1>
-  1091		 *   ...
-  1092		 *   <packet N>
-  1093		 *   <per-packet metadata entry 1>
-  1094		 *   ...
-  1095		 *   <per-packet metadata entry N>
-  1096		 *   <rx_hdr>
-  1097		 *
-  1098		 * where:
-  1099		 *   <packet N> contains pkt_len data bytes and padding:
-  1100		 *		2 bytes of IP alignment (optional, depends on AX_RX_CTL_IPE flag)
-  1101		 *		packet data received
-  1102		 *		optional padding to 8-bytes boundary
-  1103		 *   <per-packet metadata entry N> contains 8 bytes:
-  1104		 *		pkt_len and fields AX_RXHDR_*
-  1105		 *   <rx-hdr>	contains 8 bytes:
-  1106		 *		pkt_cnt and hdr_off (offset of <per-packet metadata entry 1>)
-  1107		 *
-  1108		 * pkt_cnt is number of entries in the per-packet metadata array.
-  1109		 */
-  1110	
-  1111		if (!skb || skb->len < sizeof(rx_hdr))
-  1112			goto err;
-  1113	
-  1114		/* RX Descriptor Header */
-  1115		skb_trim(skb, skb->len - sizeof(rx_hdr));
-  1116		rx_hdr = get_unaligned_le64((__le64 *)skb_tail_pointer(skb));
-  1117	
-  1118		/* Check these packets */
-  1119		hdr_off = FIELD_GET(AX179A_RX_DH_DESC_OFFSET, rx_hdr);
-  1120		pkt_cnt = rx_hdr & AX179A_RX_DH_PKT_CNT_MASK;
-  1121	
-  1122		/* Consistency check header position, frames with PTP timestamps
-  1123		 * have longer headers than normal frames, so check for minimum size
-  1124		 */
-  1125		if (hdr_off > skb->len - (pkt_cnt * sizeof(rx_hdr)))
-  1126			goto err;
-  1127	
-  1128		/* Make sure that the bounds of the metadata array are inside the SKB
-  1129		 * (and in front of the counter at the end).
-  1130		 */
-  1131		if (pkt_cnt * 8 + hdr_off > skb->len)
-  1132			goto err;
-  1133	
-  1134		/* Packets must not overlap the metadata array */
-  1135		skb_trim(skb, hdr_off);
-  1136	
-  1137		if (!pkt_cnt)
-  1138			goto err;
-  1139	
-  1140		/* Get the first RX packet descriptor */
-  1141		pkt_desc_ptr = (__le64 *)(skb->data + hdr_off);
-  1142	
-  1143		pkt_end = 0;
-  1144		while (pkt_cnt--) {
-  1145			u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
-  1146			u32 pkt_len_plus_padd;
-  1147			u32 pkt_len;
-  1148	
-  1149			pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
-  1150			pkt_len -= (ax179_data->ip_align ? 2 : 0);
-  1151			pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
-  1152	
-  1153			pkt_end += pkt_len_plus_padd;
-  1154			if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
-  1155				goto err;
-  1156	
-  1157			if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
-  1158			    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
-  1159				skb_pull(skb, pkt_len_plus_padd);
-  1160	
-  1161				/* Next RX Packet Descriptor */
-  1162				pkt_desc_ptr++;
-  1163				continue;
-  1164			}
-  1165	
-  1166			ax_skb = netdev_alloc_skb_ip_align(dev->net, pkt_len);
-  1167			if (!ax_skb)
-  1168				goto err;
-  1169	
-  1170			skb_put(ax_skb, pkt_len);
-  1171			memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
-  1172			       pkt_len);
-  1173	
-  1174			if (ax179_data->rx_checksum)
-  1175				ax88179a_rx_checksum(ax_skb, pkt_desc);
-  1176	
-  1177			if (pkt_desc & AX179A_RX_PD_VLAN) {
-  1178				vlan_tag = pkt_desc >> AX179A_RX_PD_VLAN_SHIFT;
-  1179				__vlan_hwaccel_put_tag(ax_skb, htons(ETH_P_8021Q), vlan_tag);
-  1180			}
-  1181	
-> 1182			if (pkt_desc & AX179A_RX_PD_PTP) {
-  1183				u64 ts_l = get_unaligned_le64(++pkt_desc_ptr);
-  1184				u64 ts_h = get_unaligned_le64(++pkt_desc_ptr);
-  1185	
-  1186				ax88179a_process_rx_ts(ax_skb, ts_l, ts_h);
-  1187			}
-  1188	
-  1189			usbnet_skb_return(dev, ax_skb);
-  1190			skb_pull(skb, pkt_len_plus_padd);
-  1191	
-  1192			/* Next RX Packet Header */
-  1193			pkt_desc_ptr++;
-  1194		}
-  1195	
-  1196		return 1;
-  1197	
-  1198	err:
-  1199		return 0;
-  1200	}
-  1201	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[1] https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/
