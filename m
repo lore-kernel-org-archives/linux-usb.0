@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795949590;
-	b=gZWOg5l7iBvepqFcIqA49YC4dvJ1eG16vQhkxi93DkTDWEkAupz49qNazi5WskMN0lkh
-	 nZaAPUZCTun5fvQAgAwNKcXR8AISBjGwim+29G+7hztDJVaTPUr9fw88TnhrMsF7W6+Ah
-	 GhMCJwd4NJvgAMOLUBXJXKjp40CPKjxIzhRw3BQ6KYle34zTPq+BQpB6SAi6AMSeydKj2
-	 7KFC8CYoEjg2V3KwhfhJzOaLrTvtPPBVXd3PW0fraH4WIq4H4G7/Tb/MLWn3N0boHRvLk
-	 gtOJ9/+YwjDUsAyHfrY+5vkcZYdVPZxeRW/BAxRMtqTE+Ho8b9IsuHEpmxjq2j1PlxA==
+	t=1795949601;
+	b=bkf72eiyD04a9rf39eVuFTE2h7bA889lKYwVeu5JIlx4eRpRBUMiv325k5JizI48/Yfn
+	 wZEg6kYvJjEZqxHzAf/CN+SQzzVbnJKb2mRhqDRrk5Yxm/80EVBxPPPG+gH9veJuL12FE
+	 eYh8O0eaYZ3vXTCpq/FsXFKaK4p3Yqzobb4izLSL6lX1VUIgAsyrA1k7qXMo0CtnuAhMu
+	 8PpfGegQnuVWqSB7Vp0AqWRmmdq150bf/RHnJf9vjzTFhicrRytC4OV5YSEXF6QjibnzF
+	 UPAcJLw2mae8Nluw8a/tXAWQgSpe7L70saL+ZRusTz+LdNAOHKt9jXmU8Kbfg6w6oCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BPaDnrShvYCbOQgGZg4B+0xFJM3ozVtRsquJ9sKNmGU=;
-	b=HHUOkoCd1u2ycJRvRZQbeIvjb6so+1M4M7d10KS3izGeaQDtUL5uJDQWngZes95XdGnK
-	 jTLcV2mIUuXz8YvCpKfEY24GJRY6WwvketncISeGL/Sv+fa3CpMXesyzbVLDSo0WHSEbl
-	 mDNkhtl/rHxo+x5KmwsC1zs3ivd1ZiXW3d9wzCdMZfDayKX6vduwkm0/3dXcmQ+EjOW5D
-	 NeDsU3wNzDzF9XVfRcg6gzTIoEF3g/sc5n33Sb5PDSZn8O6shLghbV7XmhxEhU8VVDKxX
-	 HhD7jDQzPMcpVJRE3SM+yMZmvWk7ek/OrVkkJOS2fFuVjUTXu2X601d6OHwIP0AI7BA==
+	bh=n+l9ZtCq+GUsP/usxwQB4mj+aFP0b5GXAjLUiEs6wMM=;
+	b=Vu7wXQLSBmWbBDiUMBbSmxyLrxaH45z+0/lI9pv1yT4FRCivbmQ1SniuS8JgkFrM9hd+
+	 jE3nYL38gThuJoPEvDgJUamqzJRbEkwqqNw0Lg8Oyz3SqswwT/FTJidY5Jq1utwzSr3sx
+	 8zPbrYkDrOD3YL6fuUinrldj+iDKDjW+DBJarh14J58hVyprtqZMWeC0yaUwiOFLLwhDe
+	 XpStF5MHQwUtozV/jy5B94tqNACarhhkCDa+js9S042HeWzmu7xBtmr63Avi2sLTj364r
+	 ZI+rD8NFkw7FAaBgGPZJvNsNhdkHdt3puv3X0KTg9HuzBrzouTsQdxF34AFeGGqv63A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHSrbOY;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKaTAZPz;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3EA606A31C
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 10:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3EA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CE2606A323
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 10:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3CE2606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGHSrbOY
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f269e335eso1112989785a.3
-        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 02:53:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKaTAZPz
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so82868836d6.0
+        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 02:53:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795949588; x=1796554388; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795949600; x=1796554400; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BPaDnrShvYCbOQgGZg4B+0xFJM3ozVtRsquJ9sKNmGU=;
-        b=TGHSrbOYYp7Mi6pJy38Qq5PpOFlqWKMFOfftQydhRaP5P5hXZ6NqOiHCUZqYi7Ed/N
-         inJRPgFVgjGONnfFtQE9fw4MFnC8vIXbF2WdiinuHbzMKNZmZ/LSZULruT3P1B/LprSj
-         xcftGKYMK9to6YEJstj8Njih77Hoowjs6vJFUDP168yiEt/F7fu4tdVCNTBQNoFT+qLh
-         5rLrYkLjZrq3ZyzM6Lt9Ru2z5yoebxh/X9WmrqyjdXwEAqETGoExML4b0oYgFQhEc8Q6
-         9inzss1mWdehQwPpzWrMV63Ev329GMPP/T5NZWelM31SbUiCdF4o+kX9n6P+m3HOa8UX
-         CNlA==
+        bh=n+l9ZtCq+GUsP/usxwQB4mj+aFP0b5GXAjLUiEs6wMM=;
+        b=oKaTAZPzifyovBHEV1ZiML98RnslGIC1LRHcbgkh0Z4lOCjiNywkQ9hiNwWNDqlbFR
+         WIPQl3kLmuIyBfwMNIgRI44/eFZj6UqaHTlLdeWa2haIXarmAdj4RVrrUajmOF29fSLu
+         lFM/Xcgem2Pf6jUrS6MSdX8nVViFKnjXQS0ozx6qvxuH6eMV+OgC0tYTsy05MbD4kIqB
+         QLnuozoaWFpZeelwaiuYRj+6fXQSpzeHB56UDLXQ6uhgBllokliSi0NshUlstKiyZ8GW
+         AzpuywgjtgAqGiJHMiemT9UMfEThsCitGgC8WGinuQHOt7LuAEXS/ILs25mbwF9rhYKS
+         ZB5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795949588; x=1796554388;
+        d=1e100.net; s=20260707; t=1795949600; x=1796554400;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BPaDnrShvYCbOQgGZg4B+0xFJM3ozVtRsquJ9sKNmGU=;
-        b=XA+6Rz1b7dncIgFj8mwOnXroOu/9aXWWHlnyRrl18D7gIQUFg5zWq+gTVDsdIDti2y
-         UglahauA61tqa1+PPdWAnLm9AWVW5v02oBqu9sqdRTOhp71/nFkXP6shheXkVmigQWkH
-         4DYfB2lI90RUTWO2RPEOsAN7YlsFMJjn0YYuW2m1ZA2W6nCAq+g3VDEpFRhIUBYpqhqJ
-         8VaeQ7NSiGvhuz3IlpuqU0X51BzWDI27ob86mUkxo2DXzINVAiLL9PVkzT8TxCK6iEqv
-         ofnn67vE8qHbQQ85U1gTStbSifq6906rm9Ottuz8xtLnWmB/xwOg+noCmV1kHeY7BlgW
-         rbmw==
-X-Forwarded-Encrypted: i=1; AL+hErFrhnti4e446smGeZL6lSJ0XXpN42RB2kiuGZ06xx2jItAgAkPQh/1txoeiUqPd9uXp/F1TdIAh10A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eJuoWFFOUKD8NDy37fId9ZMBGd5SwdFeHfkw+Nwu+QqZ5Csrv
-	V7+dH+MTU2ca1Eg6Zhl1qfoVt0k6y5JWbCIP/KtP5q9vjZSrRzPBZeCX
-X-Gm-Gg: AZFdTZefyJAySnWWsoU0GOGy/iPcbZx7U5/m4Kl9oOFlaExdcAg7EzJ/SM8FTCl+Sw0
-	nC474Lf/aKYeL74JEIZFIyWVssHJPYSTCcWVyygSv4HR4PUjwtTWo/Jz7tWhNLdeRkiOR/gnKBU
-	fDvQQWAaabtt4h7GRDT6rbSuIFCQouNx6HR7iO4YMyRQ+aXdrf40V0y+Y0cWUVLZdzhoFBJ5ofL
-	2prGGDzceGej+hOeF2Wr4QBCTvESd1WU/CBMgwNaRLjUsmnryxyeMolEIAcm2/Pb0zPV2M3WdmN
-	D4g3WIERwLSRnRhPJlBOriOch1X0nxz+CaAXziv+tyGUk8zJ/NV2hkJRW9yJyH6CxksJWsyiOOz
-	TZLb/7lkB3BwMJHKmmE7oD2HqLRDs4f3IcFtSi36yAjgBUzOPZ6MQiwgVcpo4JdBXQNE9DgWQTU
-	ZFLMKZfoPS09XPscdxWjqdtTWfjPv3TlbQFvJGni5h8MIzJaddIlZUoPaJKb/jub5awkNwIFcR4
-	a1l389mimn3SBEMuTFJ2UmSbhfnpSZhf1lcbuq4l58qXW/ZY8QrBonymozzs4OIhWnezDmYbXol
-	VqwwFhUkmg7Y7h7CqfW0ge6ngF4VPfDOB/7hyCJcG4XjdYN1u+QWUi8/S17xif6nd1yE7oqNtV2
-	P9v2tHezj/QMBlvyZ1iaTdzq7Jz2bR1TCOj4r47YDTY6fXf3E4tI=
-X-Received: by 2002:a05:620a:4485:b0:949:710e:2ccc with SMTP id af79cd13be357-949bab5beacmr4892071585a.77.1795949588543;
-        Sun, 29 Nov 2026 02:53:08 -0800 (PST)
+        bh=n+l9ZtCq+GUsP/usxwQB4mj+aFP0b5GXAjLUiEs6wMM=;
+        b=XcG/fGLefMeZZulGo/ErXv+c/ncSZrewzvFiqEUpXeHjxIi6z9tjvmwLyzNjQhL2tn
+         889Ja/2UkeAy0/6oKP5s1pf96LV/RSOD8jSbrNUqboPv9wVhhoxaf3+xfL7cU2NT+yDl
+         XFFfIztfbXbIcmjpqatZLecvwYWabIQTv8UDDecZoolR/OUnkKQtpVlQ2CwyxeCjd038
+         lwCjBxBDC8HvdG5SfKDYo36Vc0PvG8c4Z0FciqmoW+LY8A+9FA+hhXFoimhOAhZZISM6
+         s3TEAinQQjUmU9rohDilhLVKH7a+f2bbaVKxkUmQ2hqkvX08g2d2d4CeFXKcFwvg30dK
+         6O3g==
+X-Forwarded-Encrypted: i=1; AL+hErFz46JR0XREnzahzeLBsZQLPKXC7lHigv7GdJZ2WhR56anoTiHQKG7OGgz1UtDhjpYcZyQhBjmx4JM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9a/6Rk4eJXEXoCJxl/vKmY2IJk36HXSZkjYX5urm/b/1biDuIw
+	JQD9Db8I7nb1gmnY1sBcpjTl2xedtnsDtNygxVb//IoPlEUzJrY8i5fSE2noTm9nc7r1bw==
+X-Gm-Gg: AZFdTZfOo1vxBD7jCgRJYXl6swZC4CZ+NFvUmE7Eyhz+hqRBSwRMc0XEtH4k9wPXERD
+	2MsFgPy9mC2AY4GPyQJ56zq1C3zDbqTl3MSNjvCZ9MHcBli2uXduR0krG7wsJQzQOxR9zlQGtcW
+	KVPyQ6tyOwr7QXIRHM0HREbIo4imUw84xbG0hSh2a+klqwfyWtRFE5s8h/0e5PnskpnaLyVXbmv
+	1o72tdp5jEca1zPQdMYdhlx7JtoiH9/tNlT8+YCQjqkRuvQEGM69mj62qI9nIKtt2CL1l6El44Z
+	Xu2NmprK+bcQysbi0GxgTjLsnzP3ajV8Ssq8cTAirkIERLuwfys4atk10R7olYZrkZ5KFJcOrc0
+	QJpKN0Ym/Mu2fHio4qhabik3BBwog2sLRGyve5SZjZeVxkn+xkJLQSsYExfqxjvyt0BE0IurEc5
+	OtDk8XNtPd4jQF4XCkgIwtfDKFWTHMKpz/Xl6s0g3IPkOhT0TmjWI3cEePsiAQStFKND3L0W5l1
+	9CryI1vWHn/k3wJG/0g54FkLDC8talel1OefS5hl4jnFrSX3BbAGz17/kUBXtahHXH8ZAQrh3SA
+	Pf21P+eyC/vuJWgciL6pbDTlbx0/I2mTmARtw2GulkV7sUvMyWsbz6J0ko2CtKMJ7fPcII3dsiq
+	jVPmX8KgCY11mz2vNEzU+jyoP7lAQcgO1cC2bcqXL6SCmCkzZbw==
+X-Received: by 2002:a05:6214:2f12:b0:921:79ee:f626 with SMTP id 6a1803df08f44-92179eef6b3mr268498226d6.43.1795949599570;
+        Sun, 29 Nov 2026 02:53:19 -0800 (PST)
 Received: from zeppelin-x.local (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41a341sm2279831685a.37.2026.11.29.02.53.07
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm266406816d6.18.2026.11.29.02.53.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 02:53:07 -0800 (PST)
+        Sun, 29 Nov 2026 02:53:18 -0800 (PST)
 From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: [NOTE] usb: dwc3: qcom: .shutdown = dwc3_qcom_remove double-remove hazard on guest unbind during shutdown
-Date: Sun, 29 Nov 2026 05:53:07 -0500
-Message-ID: <179594958702.39790.7164177942155143370@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
+Subject: [FYI] X1E80100 (Surface Laptop 7 15") USB4 / tunnelled PCIe bring-up findings (usb_pipe clock, U2 stall, retimer scan drop, EL1 SMMU)
+Date: Sun, 29 Nov 2026 05:53:18 -0500
+Message-ID: <179594959805.39844.8246716936546308802@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -97,48 +97,74 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Thinh, Greg, Bjorn, and Konrad,
+Hi Bjorn, Konrad, Mika, and list,
 
-While bringing up an out-of-tree USB4 host router driver on a Snapdragon
-X Elite laptop (Linux v7.3.6 arm64), we hit a reproducible (3/3) PID 1
-kernel panic on reboot with a USB4 dock attached.
+Sharing a concise set of hardware-verified findings from bringing up
+USB4 (USB 3 + PCIe tunnelling + eGPUs) on a retail 15-inch Microsoft
+Surface Laptop 7 (microsoft,romulus15, X1E-80-100, retail UEFI
+175.361.235, Linux 7.3.6), extending Jim Martin's Glymur USB4 stack and
+building on birkskyum's Yoga Slim 7x work and Konrad's Hamoa USB4 PHY
+series.
 
-Scope note upfront: nothing in mainline Linux triggers this today. It
-requires a second driver that unbinds a bound dwc3-qcom device during
-system shutdown (which our USB4 host router driver initially did when
-tearing down its guest USB3 session). We have already fixed our USB4
-driver to skip device_release_driver() during shutdown, so this is
-purely a hardening note for dwc3-qcom in case it is useful upstream.
+Three X1E80100 USB4 findings that may matter for upstream X1E USB4 work:
 
-What happened:
+1. Unvoted router USB PIPE clock resets the SoC on USB3 tunnel enable
+   Enabling host router USB3 adapter 5 reset the laptop ~50 ms later
+   (2/2 runs) even with dwc3-qcom bound and awake.
+   GCC_USB4_0_PHY_USB_PIPE_CLK (0x9f0a4) and
+   GCC_USB4_1_PHY_USB_PIPE_CLK (0x2b0a4) clear their CLK_OFF status once
+   dwc3-qcom binds while their enable bit remains 0. Voting for the
+   router's usb_pipe clock before creating USB3 tunnels eliminates the
+   reset on both ports.
 
-1. dwc3-qcom wires .shutdown = dwc3_qcom_remove.
-2. When dwc3-qcom is re-bound as a guest after the USB4 router starts,
-   it sits later on devices_kset, so device_shutdown() invokes
-   dwc3_qcom_remove() on it *before* the USB4 router's .shutdown().
-3. dwc3_qcom_remove() tears down dwc3_qcom and clears
-   dev_set_drvdata(dev, NULL), while leaving dev->driver bound (normal
-   for Linux ->shutdown()).
-4. When the USB4 router's .shutdown() then called
-   device_release_driver() on the guest dwc3-qcom device, driver core
-   saw dev->driver still set and called dwc3_qcom_remove() a second time
-   with NULL drvdata, faulting at fffffffffffffff0 (-0x10) in PID 1:
+2. Tunnelled USB3 root link stalls in U2
+   SuperSpeed devices behind the dock enumerate cleanly, then time out
+   ~2 s later ("Failed to set U1 timeout to 0x0, error code -110") with
+   the root port stuck in U2. Disabling U2 via an xHCI quirk on the
+   tunnelled root port only (leaving downstream hubs and native links
+   unchanged) restores lossless SuperSpeed traffic after 30-35 s idle on
+   both ports.
 
-     Unable to handle kernel paging request at virtual address fffffffffffffff0
-     pc : dwc3_qcom_remove+0x28/0x168 [dwc3_qcom]
-       ...
-       device_shutdown / kernel_restart
-     Kernel panic - not syncing: Attempted to kill init!
+3. Host-side tb_retimer_scan() triggers ~0.2 s fresh-plug drops on
+   X1E80100 host router (05c6:0938)
+   About 4 in 10 fresh plugs (6/13 arrival sequences across both ports)
+   dropped the dock ~0.195 s after discovery and rediscovered ~0.5 s
+   later. Control-channel tracing showed the in-flight host sideband
+   transaction aborting with RC=1 NR=0 (-EIO) ~0.11 s into
+   tb_retimer_scan(), followed ~52 ms later by 0:2/0:3 unplug events.
+   Controlled A/B on one boot (AOOSTAR AG03, both ports):
+     - Stock host scan:                    2/6 dropped
+     - Host scan addressing index 1 only:  4/9 dropped
+     - Host scan skipped (dock scan kept): 0/10 dropped
+     - Host scan skipped + 1,490 ms delay: 0/11 dropped
+   Adding a QUIRK_NO_RETIMER_SCAN quirk for host router 05c6:0938 (where
+   the on-board PS8830 retimers are driven over I2C and report unknown
+   NVM format to USB4 scan anyway) gave 0/20 fresh-plug drops on both
+   ports (0/41 combined) and cut dock USB 3 bring-up from 2.45 s to
+   0.96 s while keeping dock-side retimer discovery working.
 
-Hardening thought:
+4. Hinge DesignWare iMSI-RX & retail EL1 PCIe SMMUv3 status
+   - Mapping tunnelled roots to GICv3 ITS at EL1 under Gunyah stalls the
+     ITS command queue on hot-unplug. Using DesignWare iMSI-RX
+     (msi0-msi7, with PARF_INT_ALL_MSI_DEV_0_7 included in
+     PARF_INT_ALL_MASK) on the hinge port works cleanly (verified with
+     amdgpu and NVIDIA R580 CUDA).
+   - Retail Surface UEFI 175.361.235 keeps PCIe SMMUv3 (0x15400000)
+     inaccessible at EL1 (0x02001506 SCM call is preboot-only), so
+     tunnelled endpoints have no IOMMU at EL1 and stay held unless the
+     administrator explicitly opts in.
 
-Guarding dwc3_qcom_remove() with `if (!qcom) return;` (or using a
-dedicated idempotent .shutdown callback) would make dwc3-qcom safe
-against any future driver-core or parent-triggered teardown running
-after ->shutdown().
+All verified register maps, ACPI IORT/SMMU audit, dock traces, and the
+alpha 25-patch series are public here:
+  - Facts & hardware receipts:
+    https://github.com/fidecastro/surface-laptop-7-15in-facts
+  - Alpha 25-patch kernel series (v0.1.1-alpha):
+    https://github.com/fidecastro/surface-laptop-7-usb4
+  - Userspace explicit EL1 eGPU helper (v0.2.0):
+    https://github.com/fidecastro/sl7-egpu
 
-Details:
-https://github.com/fidecastro/surface-laptop-7-15in-facts/blob/main/upstream-reports/dwc3-qcom-shutdown.md
+Happy to share additional traces or test ideas on hardware if useful for
+mainline X1E USB4 / Thunderbolt work.
 
 Best regards,
 Felipe Infante de Castro
