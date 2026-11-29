@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944498;
-	b=tGfl9IbBO/cBe7EXgTThiWULeEWmhlIYRPmLoeb8kZzaAfc7XvTzGTid+AzRz9DmjThS
-	 ImJOxLg9QmSusm/km1neVHKFXahFvF5n306rYR5SWrevGFjVh2r2cDvwJzTNM7oMCVubb
-	 o6eULz1MvjhnnrHLEmI57A+IYDZA+sFBiRoDmFxBnc9TxflodP7UlebTjnSgjI9Dk1yhF
-	 0Y4/De1Kzy5tbx4pvjl76WS3+ephDhpIXNvwmxzvXvQ2q2NlrsOWRwUrHb62uHVJZB6gD
-	 FwP2bFZroA19GrHj53GuD66HmJUu+GRCcTUcs6sCFzWsJcVqtjFQILc4hmICFJ76grA==
+	t=1795944606;
+	b=DYUs07WYWACCxlefn2r2dvKYKd+rf9FkTYzgfb1WWUL6JqP/wbFVitA5f2qRboI32r2v
+	 FY8oahda9T6YGxfKygKdCTCzEoeRWTuT8FuKOlr+7/+Pg7X7u9ociOYeazM3XIGgAlK3G
+	 CJ2NphU6TmWIdEgt5QPWsmoUyeQ7wqZX1/TfOjP9xCcbLlist3wKYS6LBmtA3VJoOxRVk
+	 ql+Ke9Eq5pF1pG1RY8gpKBlNLEPcFXmaGcfz5Trl1bfsQ5k5Mf8+W1POCj8Mugm8KsOsg
+	 WkkjTMU6LbsuIoDAAUjgUvH17O3hXnUHTyW5ZZTNb5dTa2wgQaeYQNla0swypFGQoWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944498;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2fVRrTCThMafC/EgxJNfZalmiOC8vzz3qqPmi34QV6s=;
-	b=Y9b6cIC7omboS/hsIhB+BpkraX3H0RyWNQuW/F/QlwHgYozmdQw7dGghxcCldkQmgyhf
-	 h5GPOliR3o2uQP9ltk1C2rQv+3LuviGPhtgYTDW3mNKHXd79mIxLXQ66WaxG0riVEOxwr
-	 rYjr7ddqES10mzY/RhEfgvdqaCWRYPksLC7i3aikQFZbAMb8R3ihTB2SUC1t21sLl4BrU
-	 8D00EwP+/+0GsKwcmFYeuGuafjGFi5siO31cPFnfKTJs/gzoSETPvPJAmgU7zP/tcMd3a
-	 e427FugEIFAiSJTwa5KdU6mJ1swrpzLZmarxURpFgkbx49CCT2ijdFOAViGRwxosgWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944606;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ueNBGPr6oilH6VdPb/tYsQvDIXYgAsgmLcG6DzomVS0=;
+	b=jy6klwONT/6VxG/VCG8i7J8YldfFYhHgaa40NmC65xgFq091qYkHZkQ8ZdxdG9RFsXwj
+	 8fD/irI9lk2hyLPMrzw1DlW5ysLiClLLL1rd49hIBJYQvq3bjdGMl31OAXt6z93gp+HjD
+	 Uk9o8SWSP0wGNJ5ZuLX/YCzIV/VvckuvRlCvi1eVFv2m3bQhBxbBuqBPcL5NvyQmGiBGv
+	 14KyHNCvG9oRyvWJ2G+jRvRCGhwqo5kWq074TL1iZ+W76jW3r2S/l5QLMZ1XtPD896h9O
+	 JHJ2P1heZJOGnL28dBmML/BmAGESqSIg6KEkvueCRs4LWUG6LAVy2bsX6rReil/FWrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="tfpss1J/";
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=GSfYtKj5;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E8B60A2618
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 09:28:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E8B60A2618
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e47347279so5731602f8f.1
-        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 01:28:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944497; x=1796549297;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2fVRrTCThMafC/EgxJNfZalmiOC8vzz3qqPmi34QV6s=;
-        b=h8iP32pM/8IFMwLCY1Cs4sk2+Bt3gbKp+YJS/jHrCMxiO0tnt8gdhjADelyN34eM4B
-         n8fJFwdOidL48kAGjUumjm3JunamRcSbm2iRoxB/WwyZCXzPu3NqQuS1OhQfdbJ19UdB
-         +NxOBhodlVogh5taaNPofhr2/x1lfbfCAX8ZkPpdWQXiHfP/0Cw//Gp48p+xK8Grwnih
-         9+iy7U721X9Wu7Y8WdAC3bqLquVnHn6FrFt/Y669bnbKYS+ILj6A7HxOEGYNapnfZJMv
-         9TtxsIFnr91xc5ZBh9dDSvkPx/dJfgPlLha5n7WNRryhtm46EjMJJM9IO62uxZfP8H51
-         s3OQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTnEvQhkzccjt9ohGCgc4DKuUwYDuiFrhdamnRftF1JHfYKy9o6ExWXolu267BIpckhj2risDkeXI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9did0RezmuKophUq1n/N7nVIKynSeMC8rm4U2VlaDPfk0W+F8o
-	PnQkxvVgc4BKXMO2KZpgqQ13TR9kc6T8ALm9flb1enUWiBBUXfeTvA5b
-X-Gm-Gg: AZFdTZfX1ISosT+C9R1r4YckSMhF8YWpzY7KncZ9iFgkD7nBzo1VUDbfKMJN1/tL2E0
-	L8HuO8o2ypCHfZe0UlBNQw/lvQ7RKZ6lmHcLQEa9Kzn5r6267CB7LhsGvmQ/yGbLkREFhYxLNUa
-	BP2Caj6h55JPapFZcEYWl2aoNKgq3NuDJt1eSuqL7s4FUyJI2koZoSrTBi3jr3DhsnkwKizbsJG
-	P6FNjn2LJxTpxgXPQpjDvCWesKpTmsw1jakyzJA2I2Ac3/MI1LvFwMCp2yeQyr81sCDYbQ/zw+3
-	pVtUBEE6G0taCGtA+QpLrguIqXmzeYdvKfleOHzqbJlVoM3eh0eJiHeQ/xHpKF6aCvJ+Uu+oLLU
-	m/lmTpUPQGuNDchIqmwGgrpgMscQkEnP3a0rmh0Q1EsCF2fuf+I73db/etuR+Xe8y1AvGbOdjEj
-	IICj3nLS1b6YjSnadN+N57/07VVtTpRoCOfzttronb/ng0fpb4jWZN+O8LhukMCkdPWN36IEEP2
-	v0IJqh7orsAshifBZQqk08RdW5RKGJWUx/sSnS1u0U0rl43YpmHg5nNbJFPr1V43NewTkOMwTNo
-	Is5bsYSFG+gfBzemE+VMNr/7A/OyUGmobjK7Gc2WI9qJ1SikQTyM0OBe58GDTTKMDwjPz4eiwx6
-	xCaqo50VxsKTnI+1oMFdB9RA6
-X-Received: by 2002:a05:6000:184d:b0:48c:7386:af18 with SMTP id ffacd0b85a97d-4abacfea55cmr64083369f8f.8.1795944496932;
-        Sun, 29 Nov 2026 01:28:16 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm60210765f8f.11.2026.11.29.01.28.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:28:16 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 7/9] dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add the T7 compatible
-Date: Sun, 29 Nov 2026 09:28:08 +0000
-Message-ID: <20261129092810.146043-8-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129092810.146043-1-tanure@linux.com>
-References: <20261129092810.146043-1-tanure@linux.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F57606A31C;
+	Sun, 29 Nov 2026 09:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F57606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=tfpss1J/;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=GSfYtKj5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795944604;
+	bh=Q2kLc/udRkOuzIwVl1s+HSwRCpVTvs/+AMbGtIWDpVk=;
+	h=From:Subject:Date:To:Cc:From;
+	b=tfpss1J/6B9lQGdAjJVUiJz886BhFdSegCp8Zh1ACQTJpCsPwVdiXj5kBe3bOws1a
+	 YfYk2GXn3AMHj7D8YX6Kto7/G5tv49arVKLCNWpw1wrSh8jhjo/q6B9chSgsmGG7Yt
+	 XYGw3L/aXFUgfPzZ2kYdpeShKKJ44aA4/9ty9W72skvHcdKlGdF/9K/Q7MaLlvrUMu
+	 ZPKn4QKSpZlWTnrPX+Y5dyhecNHK/lYGM1HOxUTz6Fa9C7hXynkJZuuLBuTVYtq3a7
+	 kUYQCRyx3lMNRBsVW/yBZwp2GbmZOrXT3ycwH10Z41nGcruOaog9tgJUoCW4ko5Zd4
+	 jabZ2a7sIWLLQ==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 066E449B5E; Sun, 29 Nov 2026 09:30:04 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795944603;
+	bh=Q2kLc/udRkOuzIwVl1s+HSwRCpVTvs/+AMbGtIWDpVk=;
+	h=From:Subject:Date:To:Cc:From;
+	b=GSfYtKj5Ak6rpLSjq5pAUW1RaiHrRsw55hc9V3AD4ZAzlWf75nc1Al6MpPo+TNF/G
+	 69Mjiw43FTzCbNCHUj0iLtYOZyvqmsNfXXsUZqRSvWd8kg6GEh1wzlFBxHPgf1LX3L
+	 7/jn9K0vNpswR6tWUTPQttqTD7IefZm5MZTBn/iT7AjlV7DUWYvb7nUSjc8BqBjsGz
+	 9BYL2OfrzLMbp73LzjqeAPEipGah9hFXd4vRVtH3NNEcEa7AbuJKWU8gZceSAk0yEg
+	 Xz+XYBwy3c3NbeT7l0vA45Yv3MRJTxf9804jwLTGN7K9k34PRIWSFR7i4oWn4+r74F
+	 Di5EwocZSIXfA==
+Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id E01FC49B52;
+	Sun, 29 Nov 2026 09:30:02 +0000 (UTC)
+From: Birger Koblitz <mail@birger-koblitz.de>
+Subject: [PATCH net-next 0/3] net: usb: ax88179: Add support for PTP
+Date: Sun, 29 Nov 2026 10:29:49 +0100
+Message-Id: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -97,102 +75,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAI3wC2sC/x3MTQqAIBBA4avErBN0QPu5SrQIG2s2JiohiHdPW
+ n7weBUSRaYE61Ah0suJH9+hxgHsffiLBJ/dgBKNUriIkIPQ1qKZ5CzRaehliOS4/JcNPGXhqWT
+ YW/sAGWAKyV8AAAA=
+X-Change-ID: 20261129-ptp-5cc2670802f5
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
+X-Mailer: b4 0.14.2
 
-The Amlogic T7 has the G12A USB3 + PCIe combo PHY, but it is not
-described, so its USB ports cannot run at SuperSpeed.
+The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
+the AX88772D, which shares the same MAC as the AX88179A and merely
+has a different 100MBit PHY and all versions of the AX88279 support PTP.
 
-The T7 PHY needs different settings, so it needs its own compatible. It
-also has a second reset, for its register interface. Its USB 3 lane is
-tuned through USB control registers outside the PHY range, so it takes
-them as a second register range.
+This adds a complete implementation of PTP for these devices. It was
+tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
+version of the AX88772D. It was cross-verified with an older version
+of the AX88179A.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
 ---
- .../phy/amlogic,g12a-usb3-pcie-phy.yaml       | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+Birger Koblitz (3):
+      net: usb: ax88179: Add PTP data structures and definitions
+      net: usb: ax88179: Add PTP Implementation
+      net: usb: ax88179: Enable PTP
 
-diff --git a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
-index 1a5a12adb72b..63ac68fe0efe 100644
---- a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
-@@ -14,9 +14,13 @@ properties:
-   compatible:
-     enum:
-       - amlogic,g12a-usb3-pcie-phy
-+      - amlogic,t7-usb3-pcie-phy
- 
-   reg:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: PHY registers
-+      - description: USB control registers
- 
-   clocks:
-     maxItems: 1
-@@ -26,11 +30,16 @@ properties:
-       - const: ref_clk
- 
-   resets:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: PHY reset
-+      - description: PHY register interface reset
- 
-   reset-names:
-+    minItems: 1
-     items:
-       - const: phy
-+      - const: apb
- 
-   "#phy-cells":
-     const: 1
-@@ -49,6 +58,29 @@ required:
-   - reset-names
-   - "#phy-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: amlogic,t7-usb3-pcie-phy
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+        resets:
-+          minItems: 2
-+        reset-names:
-+          minItems: 2
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 1
-+        resets:
-+          maxItems: 1
-+        reset-names:
-+          maxItems: 1
-+
- additionalProperties: false
- 
- examples:
-@@ -62,3 +94,13 @@ examples:
-           reset-names = "phy";
-           #phy-cells = <1>;
-     };
-+  - |
-+    phy@62000 {
-+          compatible = "amlogic,t7-usb3-pcie-phy";
-+          reg = <0x62000 0x2000>, <0x3a080 0x20>;
-+          clocks = <&ref_clk>;
-+          clock-names = "ref_clk";
-+          resets = <&phy_reset>, <&apb_reset>;
-+          reset-names = "phy", "apb";
-+          #phy-cells = <1>;
-+    };
+ drivers/net/usb/Kconfig            |   1 +
+ drivers/net/usb/Makefile           |   2 +-
+ drivers/net/usb/ax88179_lib.c      |  20 +-
+ drivers/net/usb/ax88179_lib.h      |  10 +-
+ drivers/net/usb/ax88179a_devices.c | 149 ++++++-
+ drivers/net/usb/ax88179a_ptp.c     | 845 +++++++++++++++++++++++++++++++++++++
+ drivers/net/usb/ax88179a_ptp.h     | 249 +++++++++++
+ 7 files changed, 1263 insertions(+), 13 deletions(-)
+---
+base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+change-id: 20261129-ptp-5cc2670802f5
+
+Best regards,
 -- 
-2.56.1
+Birger Koblitz <mail@birger-koblitz.de>
 
