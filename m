@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795914629;
-	b=gyuNIa1oB42TOG1iRY4HUUmObnZcw83HUPqMs7PIAEhpQxGyJbzRU91bryZPl5Tt2v2e
-	 XfK0o77mFLLYsr6fCfztpV5WE47inhT5m9estjH5d1E/M/hD7vV1PzuofevrjkeUopD+Y
-	 Tq5RkvuFBcRwrwkCP/W9epMFmCDrhvrFs+NIteGJU2fyZ/eHP0ygIq+AEtATfwSNSiTU1
-	 /8Ms6dePFZGm/7YU/NPx/34KIXW2CL1iTaTpAAZzGkO6EM4EkoM9JlDBi1x7stWTNnryQ
-	 1YEKei+QRNY0YDUL4gcS7RXV274OFET+zx8GU1zm3rAeHpzCeqORucD9QILcnofSiBg==
+	t=1795923404;
+	b=saCBMrbYFCeWWCpWxqm7jyYsIKs+f2VptC/XoTHIUMmoPavqiimfRc2vOJQ50G9g43OB
+	 9cavIPKTHzU/PxJvLfP9TBYSAFL7wiyZ1EBcrmgZjX1WgP6WjUo7kkEn+tXX6eGSVVQ3Z
+	 nXH5gKtDwCgy07GNmamtsocMtgUWOU7Gtk1n2tRm1QG0eicm3UH/pxjOsA858fZamzAuF
+	 rg6tGA5curApx8WAxTemQlcrVci7u6ipdxDjL4uNYvWO3bjDdl2WMIOHo1qv2iU9HCxIA
+	 cic6gCK2T0KSt6x/rb9W9EQsQij21LgosFAIoU3LisLMG6TYJ6LsuMbiBU+hwYwUnAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914629;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ALIMGmiWnlKhVaTSIv/hZbpJ3lG2a3RHl3KIyL4M68E=;
-	b=tin6+kd5C2elfkAD0G3qby3+GEttQwVixCTRD/Z0pMB0/1xvAq4l6smrAmBc/6UYPk/z
-	 DNJ62QUtsNAz7eNHq3HQOf9cm4hpcLNQ4K7beuhgWxW+Bz01iKIgpFJ2UlJ2dnZTzAcD7
-	 4s703FcyiVSHumNv79JrI8izApsaDesWUIaS0wEH60WU+yAZCsR+Fn46ILdseT8SQH2hJ
-	 ZzI9MFcX/s+iWfJGI2xKCX69MEnVT9noN7ARdWhPsx8D8Q1ky9jo+81MY+YWtI1ETLXtf
-	 gEho7mZDm/MO8AFQ7zJ9WH54vLgwhXlcjJnm0A4O8EX1n00SYOcSuWx6pjyuHIr7SxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795923404;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hBfuVaTnEmPjAUJ2lNEMTYNPAladq1B4ai9XwmzIsQE=;
+	b=XngOq29ucIqBmvddzaPdpL4t5CjE7BCDRAaIJDYjKpKFZxZRl1nodR1ufzmVYbucaEVM
+	 JnYmfBwgzZxDyjpwzKs5VvXHqYK9mBGy1chEFh78NxrD8VUn808im1yGfV3fziC1XAeLC
+	 G36c6jAaWlaNVCSMvT1eCfcDEKSGtCn1HphBpksH/kCPXdV1gObuaunxv5fbLyLoCGQxN
+	 MjqRH83cdmYt40aQtntrLPU4/1F3v2wJnoYFXjW77OYxwEkUj2wEy5ROQZfvrBgGM4vk9
+	 LucO8wYHd5X5rkGa11pYZbTRkDG+WVPwtfDIrwhKjpLbNyOtisg332811iSIPRnZIIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXahz1Mb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aq9/urGW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6BE606A31C
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 01:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931B9606A31C
+	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 03:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXahz1Mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E0B1F000C1;
-	Sun, 29 Nov 2026 01:10:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aq9/urGW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA1A61F000C1;
+	Sun, 29 Nov 2026 03:36:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795914629;
-	bh=ALIMGmiWnlKhVaTSIv/hZbpJ3lG2a3RHl3KIyL4M68E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jXahz1MbRoi3QSsaRPHDEVz9yq0wPV69B7ufdePAJnisl0bWYqAFkbE24PXLEiqLf
-	 FrcDbHp7mSnjthvUAFWyOIL7OjQheiN9DCAarnRceybe8iLZnWFuO9WFlizS8utOKX
-	 MKiK2iEDUHhkwT5CmrDKWr8nAJFt+0tM51FyL1eb2tQB2FiJKCZ1IO+Lg3xeo2zq0i
-	 Ib6AjO8aAxnSI1D6ezdYiZ266ZUDxyKcnBOXj6g3/Wm1sOXzJEuCzmH7cL/uM0M7oR
-	 hKm0NmmR7qObm+KTO+G4lEHpH1O9t2RrDtVfpPQgVzB96pCJl3tgSJauB6C9VLG6UH
-	 OFXu4jEWbk+GA==
-Message-ID: <sashiko-outbox-239203@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] configfs: don't lock the root inode in
- configfs_depend_item_unlocked()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: MacchaCat <macchacat@pm.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me>
-References: <20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 01:10:28 +0000
+	s=k20260515; t=1795923404;
+	bh=hBfuVaTnEmPjAUJ2lNEMTYNPAladq1B4ai9XwmzIsQE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=aq9/urGWcn01m6OnedQFYxaiF8/lrKBL9LOSB0PnQwu/BSBKdHaa1Hc0csS85HXjf
+	 nC6dlg1KIF/at5BvQKEEDbeVitgdtVQ2lwaY+TG6b+ohPcS09wovoFsSAEsIGxGV5f
+	 ddj8MQYvxVUp+cx9tuVRushmHvVw211OBPtK7GRSPNPdyUm5rUDnBLwxWkLlBjRoW8
+	 zxpytIljkZU9zA72UWXg8F/GpV9ZZJiIz0KrmEcsR83W11eDai1mzw65HNoIsewCsc
+	 YNrIqCyVgE/xKXuh2dXRZRKQ/IRwsF8vcSn9dtrlyhN2E4jGTRZcCAkPBkuUB4T00H
+	 2imUF0Uc0EoVQ==
+Message-ID: <af5f9b79-5386-4d0f-af10-d903f91c3c95@kernel.org>
+Date: Sat, 28 Nov 2026 21:36:45 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,32 +50,51 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
+ after resume on Ryzen 8700G (7.4-rc4)
+Content-Language: en-US
+To: =?UTF-8?Q?Achim_L=C3=B6bbert?= <aloebbert@gmx.de>,
+ Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: linux-usb@vger.kernel.org
+References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de> <bnvmvVhIQ2O8wiVp9S1lyw@gmx.de>
+ <20261127053524.GC953667@black.igk.intel.com> <k7uRJRaAQqmUmtg0ECqwWg@gmx.de>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <k7uRJRaAQqmUmtg0ECqwWg@gmx.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> From: MacchaCat <macchacat@pm.me>
->=20
-> configfs_depend_item_unlocked() is meant to be called from configfs
-> callbacks. Directory operation callbacks such as ->make_group() run
-> with a directory inode locked by the VFS. When the target item lives in
-> another subsystem, configfs_depend_item_unlocked() additionally locks
-> the configfs root inode, so that the target subsystem cannot be
-> unregistered while it is looked up and the dependency is taken.
->=20
-> From such a callback, that nests the root inode lock inside a directory
-> inode lock. A rename() whose two parent directories are the configfs
-> root and a directory below it nests them the other way round:
-> lock_rename() locks both parents before the last components are looked
-> up and before vfs_rename() gets to fail, and lock_two_directories()
-> locks the ancestor first. f_tcm runs into this on mkdir of
-> [ ... ]
-> Reported-by: William Chuang <founder@logarcheon.com>
-> Closes: https://lore.kernel.org/all/20261117150358.8149-1-founder@logarch=
-eon.com/
-> Reported-by: syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0a48f6c8357c9da819
-> Signed-off-by: MacchaCat <macchacat@pm.me>
+On 11/27/26 12:13, Achim Löbbert wrote:
+> On Friday, 27. November 2026 06:35:24 CET Mika Westerberg wrote:
+>> Hi,
+>>
+>>  From the dmesg you shared, the DP tunnel is up an running (you can also see
+>> that from by running tbtunnels from [1]). Why the graphics driver is not
+>> showing anything is beyond me. Depending on userspace, you may need to
+>> enable the outputs via xrandr.
+>>
+>> [1] https://github.com/intel/tbtools
+> 
+> Hi Mika,
+> many thanks for the tbtools, which I were not aware of until now.
+> Just installed them and now I have a much more detailed view on my USB4 setup
+> which should enable me to debug the issue locally. In case of success I will
+> report back here.
+> 
+> BR, Achim
 
-Sashiko has reviewed this patch and found no issues.
+A few ideas.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-configfs-d=
-epend-root-lock-v1-1-92d4b678e372@pm.me?part=3D1
+1) Can you force a modeset after resume?  You can do this with a CLI 
+tool like modetest if you don't have a drm master running.  Or you can 
+do it from your compositor (like kwin or mutter).
+
+If a modeset makes it work I'd guess we're missing an HPD event to 
+trigger all the GPU driver actions.  Maybe at the end of 
+tb_add_dp_resources()?  Or right after where it was placed in 
+tb_restore_children()?  Not sure.
+
+2) I guess I would say try drm.debug=0x106 and then let's see what 
+events show up during the resume cycle to confirm this too.
+
