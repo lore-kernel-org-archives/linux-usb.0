@@ -1,106 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005735;
-	b=tyN/wQvgAEWq6adacztbuVWxAucLDRlBJvWHrApAezBXTm+zSf0SCF0MFhGpWNy516sg
-	 qXcW0ruGTC2G6XKr1YkpRpPCQZKLtEVVGd6oChLvyZusEQCAOCS1co39lRrnDZpLYLeW/
-	 2WkRE+jKPoHOx9erMGHhYqJR8NGeZ0qBr7HQPjjI8u20TMjgEQ4pKH4pRcfpsRc2Q3jwt
-	 Ep0BuA6dVtChzrNHjmVmNQPZbcr16Ashe/sbGaxlB/glEEnGgtEbfZ2BmSsSL4F0dflWt
-	 w533Iyj/v0Qr1Ug6HFcGfY6o9WGZ0jLPg7j5923x+c12k5OWoAdlVX2j1QdWjUAPpZg==
+	t=1796007775;
+	b=a9MmyqnzOGwQaLtqYoAHtDGY1HXIPUaL6UUsrGqUtA8dDUYED16wbaignEghOFjYeMT4
+	 TrzE3WM5W9VRNPKHXUXkN68eKzgH9KpiYi7Hzl44ZGZcBq8NjPXuLUJ8Y1itlVFtSNBUP
+	 vts7JGmRDyd2IMciHZroFTo6E81J3TTyTn1lyCistWJDvayEKSaXi213mZOr7nD3QZwQ1
+	 VCviOluYFmO9Q6ItCQwAXz3cqnP62uQYO5xx2l5ghHHmkQDaQSD+FLQlfZVyFVykke8Rj
+	 Zgkey1Vwr7pGmgdibaUbAIR4NYVjCXK+kXLsPK5ovRDyJZ9BmCipERq2YnWyGJeRF+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005735;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hOGJafJYtVZQE9oHTFWYh4Ua2tEPpp68Z/oRIecqAx0=;
-	b=UN49lKwuSEiKGT5GarIabTrsVKkQqW3qEoNZMBjQpkMmdCy1cs8Ws15w5TN39BhndR3I
-	 2v3zAIEq/m0ySMnpRyVz8zLeCBQDTc8fBGkdDuRjlGBQl0A7lLU3vqXEwrlpd8UH/R3vP
-	 UxihrxldkDUQXAZIfqba55tW4EaGjaUfr/IXbbuAMC97xkBIvpFxWMsK2FbufzzvfYuSW
-	 2AOrbAjuuGdjZJ5iz9r/FPMfMQsYSpmWBR25mtZVk2sY6gedB7UVsPxxokejsoWntKRyM
-	 S20yFILUq9Wdfkgpxsj7U4fdGBeZVQH5+WCFzb5LC/+16WW4Qo8Lkh02gNlJnteDPYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007775;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=me6MiGKy5BfgFNFIC8FWZELahVACUupZ/wQPWKoJJIk=;
+	b=nOfAvo2MR2Q0Tixxz04XWfkPNibv6mvKHEZfGTHxPn31Jctz+NxPFHJGXuAmsdHU+SIE
+	 5cjGn+VECF0Gae9CmBoLjGllUEKc4WSyabjX9Ew1dXlc+oJ2z7vCVUhOCNxZGpz3SDzjA
+	 H2at2iKFUhOk05UQbV2glvzW1bDJITmV0CRuQKFxy2guiDzdddWi73P/KCKYR/iS8wO1q
+	 2hztKVx3UZZwImhFsrWSLYG/u2Fn1DJ44x40Q1y886lO0xWjRy+savM9trfIK4Rm3IGMU
+	 AVg+a2LMpKLcmNIR9WknldxQQ/HOF8Y90MXA0FBY0MdEaUmHXRySu9anbhPtp1NSY3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="k8j/odKO";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fj4HavSm;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C585606A31D;
-	Mon, 30 Nov 2026 02:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C585606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95839606A325
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 03:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95839606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796005734; x=1827541734;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3ps5lJxL8+mzju3DskaGXB03PBNLojiA07DtrjF4QN4=;
-  b=J3xipbou0lNOUHNNQt2UwyGEVkP3tBWSB6FG3xuPJb+ZQwKh+4PTnlV8
-   0IJ0qPuRu6ZzXwYXtW3ilkXnkdROCJp486w+sHHGx80WfaCoEIJ83jHEp
-   KJ7v5tnuPfIWPLerOUoWHz9hTA9RR96oRdMmkDBvLwLizMopsBLMj3rld
-   xmEFhdSOVSRu9bbGo7vPF7KtM3S1gWWQDDSYeo4PTek2gZr43cqZOlK2u
-   Bnol6aWP/xNt/zJRVE+1+6YU2Va9jNW/Onw1sR9sIuc8BLn6CQE8TVgx3
-   S6bL2X7KuEwGkQHt6t7fJB3JZhVT8Rc7fC6lACP1qb2rKQqKIeBsP1/JY
-   A==;
-X-CSE-ConnectionGUID: FUz4lI/6Qyqho2pRbXrhaw==
-X-CSE-MsgGUID: eJJjKnnGTSepwF/PfzQVOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4811893"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4811893"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:53 -0800
-X-CSE-ConnectionGUID: iDQHFH7VSumKrF8UdTUZhw==
-X-CSE-MsgGUID: ZCRqYLY2SHOIQInv9sSDjA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12688795"
-Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:45 -0800
-Date: Mon, 30 Nov 2026 10:28:38 +0800
-From: Zhenzhong Duan <zhenzhong.duan@intel.com>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH 16/17] driver core: Document trust admission and initrd
- authorization
-Message-ID: <awzfVpjr0UWk5PJD@gnr-sp-2s-612>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k8j/odKO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fj4HavSm
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0jrEr1138721
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 03:02:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=me6MiGKy5BfgFNFIC8FWZELa
+	hVACUupZ/wQPWKoJJIk=; b=k8j/odKOv+Zocp7ExE4O7Lm9E6jCmhNqE034ZaoK
+	pxApBLSI2U1aBFrX5UuxmAf4JDkLP6QL/MV9NxMK+SO5oqSyF0KBCi3c0ArJbwhG
+	YZ8dpUHIavSkfSswOFct8jz3HdyN73L09fJfW1edVHFtFAGN/STgdR2Bu9YsRuEC
+	sp3dCLEH4J8r46Dmm0Lh3qPZIz4WdWOQwUAep4wXQyxfwre0OQ7q04MZ5bS0ZkHX
+	NttNek+uJiZLDYDSFcKH/Dji4Obu0/o0ngvpimrbeQICm/kZwp/3q1HL7TUK9ocf
+	ZhxL5PumBvagE9MI7jO/+Jgq2zS3Z3KDxnbUe/rZi1gEaQ==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q634c7y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 03:02:53 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so9524370eec.0
+        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 19:02:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796007773; x=1796612573; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=me6MiGKy5BfgFNFIC8FWZELahVACUupZ/wQPWKoJJIk=;
+        b=Fj4HavSm4Q6UM34ePrFrq07qi3d9gRIhFGxfQc94EBPn3gXK24FyrjoLWbG5CuKTwH
+         QfiHYz1G4QHGX0D/s+fpcAaT1mSTS7Oc4swZGdU9M7xoWpYEm9uQJqwScTPmc7zsy6i/
+         RMk1rTgkIh2YpPe7d+BXve/IaM3eNFBxlNURQBp6kB7HoTUmvYKcYefpDz3OtvfZfuYG
+         2f8ImAFrvef+o95Q03TQjahxf/Cp1YQlkMXFmyzYCSx2ufTvgUJj2B5eHCqxV5xSTBin
+         YODLVBoMM+a+tJpMjyanTBYqDhjEFhC3fATUyrM84aX+vzo1fv+TfS70FdBjKCu1Hwr9
+         hVYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796007773; x=1796612573;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=me6MiGKy5BfgFNFIC8FWZELahVACUupZ/wQPWKoJJIk=;
+        b=LCgzgVM8djl/5Or1Je1io6xDOEooy3coCZDsFr0d/AoTigA2wIo7/pULXsCKY7eUnr
+         N0YfpInPLcZ1FkV830y522fKzUbgURQghnNwpE6NuCNRYDWRjaaJm9VtLOiAWXB4w5Pi
+         /KvdJRGHGuoXMDMVahpqfA9Bf+IDJLicVDGT+wfzSczQ8UuW0EKEPFff9/ngErFm9PLx
+         g67KFSCAhSn7t7ckEoMC+6gFuJ/+cnBRFOt37wg9sDZI7Xok6fLH9x7uh2t8UxHrAmG4
+         UGn6lAz6hFKg/lIBcz2Bv483ozFYfm3N5hkObXe3Mj43vyUZFGpbB4oPgCT0htBheoE+
+         d/Lg==
+X-Forwarded-Encrypted: i=1; AL+hErE9sZ0WSOZlFV5N+EkdMLRvVvoqtHf1oQgz0rKCRLuh+Dx2FNSFVnWHXmh1oWpyulLW0+t7k6vhsJ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VxsL3XwZ+a6NLQhODOHzw6aJdEGV3NS61yvUMoBFA+tPcYzI8
+	0v91meIISBy4Yx4ZjQyRMtqoIwfJfnGmOw/Zon3EqClViAb5KdY5jeIfAkm7pX7QJ8Qlq02cEG5
+	Q8woCwL6kbuFjl/7yrQmmhm5wzJT2Cy4o0dRR69N579+Fl0H997oxqsLw+fIV/uQsuBk5C6Q=
+X-Gm-Gg: AZFdTZdbF4YrHI1RU0u706nLsu+OQNonbYzNTsWwqsRPgHw5GRgjML73WfpRGFAESPf
+	tVoG5j1FdgtBlK09UNtLISW5CMZ0ErilscZghQVhLnAHtZ1CzqB2tg8YFXZdUVD/ndtuVU7EJZL
+	nxVFGiHEbezZ85cwoYOaSWoEAXVnKV3uQD78Ck1Ptm70zQqvHj9j+X6sns1eUicC4y3TEhiu259
+	qfH8j4IwlfjSaWl16aGRuFTqis9MltNhtQh1LmN7CQ4Ud3uaaxdEZY7kdBb45oyChk9QZeP7ijz
+	2V2X2diDhXe5+TaXCMyAR0UKc/RyauiMybizFpjyK56+nj3jK0foklNnIIEE6wlZulQPOGmM59A
+	dEq59ak70aUQGQ7pvxY/FoWPKyJUnZJKRGqStRfK58tLCw/GquVcCNeQSmdMHlK1D/9tkssuDtQ
+	8K4l6Gd8z1ksszQ9BiPIsfsMc=
+X-Received: by 2002:a05:7301:160e:b0:384:c1bd:aa5d with SMTP id 5a478bee46e88-386a87f00a6mr25350466eec.30.1796007772982;
+        Sun, 29 Nov 2026 19:02:52 -0800 (PST)
+X-Received: by 2002:a05:7301:160e:b0:384:c1bd:aa5d with SMTP id 5a478bee46e88-386a87f00a6mr25350454eec.30.1796007772518;
+        Sun, 29 Nov 2026 19:02:52 -0800 (PST)
+Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm79301519eec.1.2026.11.29.19.02.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:02:52 -0800 (PST)
+Date: Sun, 29 Nov 2026 19:02:50 -0800
+From: Peter Chen <peter.chen@oss.qualcomm.com>
+To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] usb: dwc3: qcom: Restore DP/DM wake IRQ trigger types
+ on unbind
+Message-ID: <awznWmBhOT9QL8-n@hu-petche-lv.qualcomm.com>
+References: <20261127050938.2150497-1-felipe.infante.de.castro@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -112,352 +124,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
+In-Reply-To: <20261127050938.2150497-1-felipe.infante.de.castro@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxMSBTYWx0ZWRfXxv+CJxq1HhHA
+ XJwkGTVAQ8WVA97ldUH+Y9OM+XFiF0hx5vrI3HoCtrQ7ljlIt1n2pa4xuTFpdcnsfU/iY/svF9X
+ UDs7CiR7qOUveBAndqleLordp2vAJUs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxMSBTYWx0ZWRfXxBaHWMKY31Mr
+ fp9ZEljgz05BOYiFcTriKrulLMu+mK8Ib5uZZlOWsT5RRPObAJ1CWUvVh+JCDEP16ahhAgVf0KN
+ yq0BIFqSwe0HNNuIlkCGPHFNBAHf4C7QvjXHrBxcKs4YqJB8aV4zw0h7L0FvXJUI0P2Mwt/xB8v
+ KTQXKXjbzrrGSqFUYSn00VLYdTKb/pP+nQ8xSNzj0MammBUdz36oWen/AVf8rWneXv4+proiQsK
+ 6bAtmMJMkEpKcav3owiVVInwzpa09xYEfOzxGvvQshrbnR4tZORmI2xarL+7W58l6QZxk+2SQqo
+ cOijcUfQztWN8gE3cSx9b/hrzr/9WBQPNkJBvxxSjPfnflGWsNq24WN2vdWzRtFS1xDBg8DnwKC
+ 2vWWAXcxLgQ0cItCA1jVdlSMJElef4fWz+41re59gm0/+5Gz8YM5CVTq0T6Z/RGug0UvMRpXBxP
+ uUeVxGjcllLuf7hWwCg==
+X-Proofpoint-ORIG-GUID: 0PHbPGUlOkW-kNJCfnsKN_iseEZ6pC__
+X-Authority-Analysis: v=2.4 cv=WtO+otfv c=1 sm=1 tr=0 ts=6b0ce75d cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=ZUu941lUSb75aaa9kKUA:9
+ a=CjuIK1q_8ugA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: 0PHbPGUlOkW-kNJCfnsKN_iseEZ6pC__
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300011
 
-On Thu, Nov 05, 2026 at 01:42:29PM +0200, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
+On 26-11-27 00:09:38, Felipe Infante de Castro wrote:
+> On suspend, dwc3_qcom_enable_wakeup_irq() sets the DP and DM high-speed
+> PHY interrupts to a single edge, chosen from the speed of the attached
+> device. The IRQ mapping outlives the driver, so after an unbind the
+> mapping keeps that single-edge type.
 > 
-> Policy agents and bus drivers need a shared definition of authorization,
-> commitment and active trust across boot and device lifetime.
+> On the next probe the interrupt is looked up again from the device tree,
+> which describes it as IRQ_TYPE_EDGE_BOTH. The lookup fails with a
+> trigger type mismatch against the existing mapping. Because the wake
+> interrupts are optional, probe still succeeds, but without the DP/DM
+> wake handlers, and USB wakeup is lost until the next boot.
 > 
-> Document the admission state machine and disabled-to-authorized initrd
-> sequence, including built-in probes and pending work. Explain DMA domain
-> preparation, binding restrictions, device replacement and current userspace
-> integration requirements. Distinguish attestation and containment from the
-> permission to bind a functional driver.
+> Record the trigger type of each DP/DM interrupt when it is requested and
+> restore it from a devres action. The action is registered after the
+> interrupts, so it runs while the driver still owns them. Unmapped
+> interrupts, unspecified types and types that already match are left
+> alone.
 > 
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> Seen on a Microsoft Surface Laptop 7 (x1e80100-microsoft-romulus15) on a
+> 7.3 kernel: after unbinding and rebinding a controller the dp_hs_phy_irq
+> and dm_hs_phy_irq handlers were absent from /proc/interrupts. With this
+> change they return on every rebind.
+> 
+> Fixes: 6895ea55c385 ("usb: dwc3: qcom: Configure wakeup interrupts during suspend")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+
+Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
+
+Peter
 > ---
->  .../driver-api/driver-model/device-trust.rst       | 294 +++++++++++++++++++++
->  Documentation/driver-api/driver-model/index.rst    |   1 +
->  2 files changed, 295 insertions(+)
+> Changes in v3:
+> - Renamed the new fields to dp_hs_phy_irq_type and dm_hs_phy_irq_type,
+>   to match the existing dp_hs_phy_irq and dm_hs_phy_irq (Peter Chen).
+> - Added Cc: stable (Peter Chen).
+> - Sent inline; v1 and v2 went out as attachments.
 > 
-> diff --git a/Documentation/driver-api/driver-model/device-trust.rst b/Documentation/driver-api/driver-model/device-trust.rst
-> new file mode 100644
-> index 0000000000000..1013784daeaca
-> --- /dev/null
-> +++ b/Documentation/driver-api/driver-model/device-trust.rst
-> @@ -0,0 +1,294 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +============
-> +Device trust
-> +============
-> +
-> +Device trust controls how the kernel uses a device. It does not verify the
-> +device's identity or firmware. Driver core tracks the requested policy,
-> +permission to bind, and active trust level separately.
-> +
-> +Policy and active trust
-> +=======================
-> +
-> +The writable ``trust_policy`` attribute accepts ``default``, ``disabled``,
-> +``adversary``, or ``full``. The bus may set the initial policy; otherwise it
-> +starts as ``default``. Boot options can override it for all devices, a
-> +named driver, or an individual device. See `Boot policy`_ for precedence.
-> +
-> +The read-only ``trust`` attribute reports the active trust level:
-> +
-> +``DEVICE_TRUST_DISABLED`` (``disabled``)
-> +  There is no active driver setup or binding. The requested policy decides
-> +  whether a later bind is allowed.
-> +
-> +``DEVICE_TRUST_ADVERSARY`` (``adversary``)
-> +  The kernel treats the device as potentially malicious. The bus and DMA
-> +  layers must enforce the restrictions needed to operate it.
-> +
-> +``DEVICE_TRUST_FULL`` (``full``)
-> +  The device uses the normal privileges allowed by the bus and DMA policy.
-> +
-> +Policy resolution
-> +=================
-> +
-> +A bus can implement ``bus_type::trust_resolve`` to choose the active level
-> +from the device, candidate driver, and requested policy. For ``default``,
-> +it may use topology or firmware information. Other policies must resolve
-> +to the matching level or fail.
-> +
-> +The callback must not enable the device or grant DMA access. Those steps
-> +belong in setup callbacks, after resolution and before probe.
-> +
-> +Without this callback, ``default`` and ``full`` resolve to
-> +``DEVICE_TRUST_FULL``, and ``adversary`` to ``DEVICE_TRUST_ADVERSARY``.
-> +Explicit ``disabled`` blocks binding. The bus remains responsible for
-> +enforcing the chosen level's restrictions.
-> +
-> +Admission and policy writes
-> +===========================
-> +
-> +Authorization is userspace's choice of adversary or full for a disabled
-> +device. Commitment happens when the kernel accepts a policy and operating
-> +level, before starting driver setup. Both limit later policy changes.
-> +
-> +The states below are internal; they are not additional sysfs values.
-> +``P`` is the requested policy and ``L`` is the committed operating level.
-> +
-> +.. list-table:: Admission states
-> +   :header-rows: 1
-> +   :widths: 25 40 35
-> +
-> +   * - State
-> +     - Meaning
-> +     - Policy writes
-> +   * - SELECTABLE
-> +     - The device has not been authorized or committed.
-> +     - Any policy is allowed. Selecting disabled enters WAITING.
-> +   * - WAITING
-> +     - Policy is disabled - no operating level is committed.
-> +     - Choose adversary or full to enter AUTHORIZED(P).
-> +   * - AUTHORIZED(P)
-> +     - Userspace has chosen adversary or full from WAITING.
-> +     - The policy cannot change, even before setup begins.
-> +   * - COMMITTED(P, L)
-> +     - The kernel has accepted P and L for setup.
-> +     - Neither the policy nor the operating level can change.
-> +
-> +Bus defaults and boot options set the initial state: disabled starts in
-> +WAITING; other policies start in SELECTABLE. Driver boot rules apply later,
-> +when a matching driver attempts to bind. They may still replace this
-> +initial state, including WAITING, unless a per-device boot entry or a
-> +successful policy write takes precedence.
-> +
-> +Userspace cannot move WAITING back to SELECTABLE by writing ``default``.
-> +Choosing adversary or full from WAITING locks that policy immediately.
-> +
-> +After boot initialization, the state transitions are::
-> +
-> +  SELECTABLE ----select disabled----> WAITING
-> +      |                                 |
-> +      |                             authorize
-> +      |                           adversary/full
-> +      |                                 |
-> +      |                                 v
-> +      |                            AUTHORIZED(P)
-> +      |                                 |
-> +      +------ permitted resolution -----+
-> +                       |
-> +                       v
-> +                 COMMITTED(P, L)
-> +
-> +Binding and device lifetime
-> +============================
-> +
-> +A manual bind that reaches WAITING returns ``-EPERM`` before driver or DMA
-> +setup. Automatic matching skips the rejected driver and tries the next
-> +candidate. Repeated rejected attempts leave the policy writable for later
-> +authorization.
-> +
-> +Active trust stays at L through DMA setup, probe, operation, removal, and
-> +``bus_type::dma_cleanup``. It returns to disabled only after cleanup ends.
-> +
-> +The state lasts for the device object's lifetime, including the switch
-> +from initrd to the root filesystem. Unbinding and rebinding a registered
-> +device does not reset it. A removed device cannot be registered again; a
-> +new object starts with bus and boot policy.
-> +
-> +A driver can claim a USB interface before it is registered. The claim fails
-> +if the interface's own policy is disabled. A driver rule and other claims
-> +are admitted when the interface is registered, and a refusal then releases
-> +the claim. The policy of a claimed interface cannot be changed, and
-> +registration does not admit it while ``drivers_autoprobe`` is disabled.
-> +
-> +Boot policy
-> +===========
-> +
-> +Built-in drivers can probe before userspace starts. Use boot options to
-> +set their initial policy. All three options accept default, disabled,
-> +adversary, and full.
-> +
-> +``device_trust.default=`` sets policy for all devices. If omitted or set
-> +to default, it preserves bus policy. Other values replace bus policy,
-> +including topology and removability defaults. The last valid value wins;
-> +invalid values are reported and ignored.
-> +
-> +``device_trust=`` sets policy for individual devices::
-> +
-> +  device_trust=pci:0000:01:00.0=adversary,pci:0000:02:00.0=disabled
-> +
-> +Each entry is ``<bus>:<device>=<policy>``. Names must match
-> +``/sys/bus/<bus>/devices/<device>`` exactly. The first colon separates the
-> +bus name; later colons are part of the device name. Names cannot contain
-> +whitespace, control characters, commas, equals signs, or double quotes.
-> +Wildcards are not supported.
-> +
-> +A device entry overrides driver rules, the global setting, and bus policy,
-> +regardless of option order. Explicit default asks the bus or generic
-> +resolver to choose a level, even if the global setting is disabled. The
-> +last entry for a device wins. If the option is repeated, the last valid
-> +list replaces all earlier lists. A malformed list is ignored in full,
-> +with a warning.
-> +
-> +``device_trust.driver=`` sets policy by driver name::
-> +
-> +  device_trust.driver=pci:e1000=disabled,pci:nvme=full
-> +
-> +Each entry is ``<bus>:<driver>=<policy>``. Use exact names from
-> +``/sys/bus/<bus>/drivers/<driver>``, not module names or aliases. The name
-> +restrictions and list handling are the same as for device entries. The
-> +two lists are independent. Driver rules cover built-in drivers, modules,
-> +and hotplug.
-> +
-> +The first bind attempt with a matching driver rule applies it before
-> +resolution and setup. It overrides bus and global defaults, including
-> +global disabled. It cannot override a per-device entry, any successful
-> +sysfs policy write, or an existing authorization or commitment. It applies
-> +only once per device object, even if resolution or setup fails.
-
-In a corner case, if two drivers matching a device, first failed probe and
-next driver inherits a policy that was chosen for a different driver.
-E.g., device_trust.driver=pci:drvA=full,pci:drvB=adversary
-
-drvB's policy is ignored, and drvB runs at FULL instead of the ADVERSARY level
-it was configured for.
-
-Do we allow driver policy outlive beyong that driver's binding lifetime.
-
-Thanks
-Zhenzhong
-
-> +
-> +After a disabled driver rule applies, rejected probes and driver changes
-> +leave the device in WAITING until userspace authorizes it. Before any rule
-> +applies, a driver with no matching rule may still bind. Use global or
-> +per-device disabled to block every driver.
-> +
-> +For example, an initrd can hold all devices except one needed at boot::
-> +
-> +  device_trust.default=disabled device_trust=pci:0000:00:01.0=full
-> +
-> +Include exceptions for every device and supplier needed to reach the
-> +initrd and perform attestation. These exceptions allow operation before
-> +fresh initrd attestation. Unlisted devices stay disabled even if their
-> +bus would normally choose adversary or full.
-> +
-> +Global and per-device rules apply before device registration. Buses that
-> +need policy earlier call ``device_trust_init()`` after setting the bus,
-> +name, and initial policy. PCI does this during discovery, before header
-> +fixups, ACS setup, and IOMMU configuration. PCI applies topology and
-> +removability defaults only to default policy. A child's explicit boot
-> +entry overrides inherited policy. Driver rules wait until a candidate
-> +driver is known and cannot change these earlier discovery choices.
-> +
-> +All boot rules remain available for newly discovered devices. Reapplying
-> +initialization to an already registered device does not reset its state.
-> +These options are not runtime controls or proof of hardware identity.
-> +Disabled blocks early binding and allows later authorization. Adversary
-> +and full permit early binding without fresh initrd attestation.
-> +
-> +DMA containment
-> +===============
-> +
-> +Disabled blocks driver binding, not DMA that hardware starts on its own.
-> +The bus and IOMMU must provide containment while a device waits for
-> +authorization.
-> +
-> +For PCI devices whose policy is disabled or adversary at discovery, the
-> +IOMMU core selects a strict translated default domain for the whole group.
-> +AMD domain selection and Intel bypass checks apply the same restriction.
-> +This prepares a disabled device for later adversary authorization without
-> +granting permission to bind. Later full authorization may keep these
-> +restrictions. PCI does not record the ATS capability of such a device, even
-> +after a later full authorization, and sets ACS Translation Blocking for it
-> +where the path supports it.
-> +
-> +Adversary does not require an IOMMU. Without an IOMMU group, or with IOMMU
-> +support compiled out, binding uses the platform's normal DMA configuration.
-> +Adversary policy alone does not provide DMA isolation.
-> +
-> +Binding does not check the IOMMU domain. Neither a driver rule nor a sysfs
-> +policy write reconfigures it, so a policy selected after discovery may
-> +bind with an identity or deferred-invalidation domain. Select the policy
-> +with ``device_trust=`` or ``device_trust.default=`` for it to apply at
-> +discovery. Outside PCI, discovery does not select a domain. Changing a
-> +group's domain type through sysfs is not checked against trust. A setup
-> +failure after commitment leaves the chosen mode fixed; it cannot fall back
-> +to full.
-> +
-> +Adversarial IOMMU mappings that are not aligned to IOMMU pages need an
-> +active SWIOTLB bounce-buffer pool. Low-memory x86 systems may need
-> +``swiotlb=force`` to keep this pool available. Without it, mappings can fail
-> +even after the driver binds.
-> +
-> +Drivers marked ``driver_managed_dma`` bypass the kernel DMA API's default
-> +domain handling and must provide their own DMA containment. Drivers that
-> +do not use DMA need no domain.
-> +
-> +Initrd attestation sequence
-> +===========================
-> +
-> +For a device that uses normal driver attachment, such as a PCI function:
-> +
-> +1. Boot with ``device_trust.default=disabled`` to hold all devices, or
-> +   ``device_trust=pci:0000:01:00.0=disabled`` to hold one. Add exceptions
-> +   needed to reach the initrd and provide DMA containment while waiting.
-> +   ``device_trust.driver=pci:e1000=disabled`` can instead hold a known
-> +   driver; global disabled also covers other drivers. Disabled attempts
-> +   remain in WAITING, including attempts by built-in drivers.
-> +2. In the initrd, control probing and attest the current device through a
-> +   transport that works without its functional driver. Keep policy disabled
-> +   during verification and preparation. Leave it disabled if verification
-> +   fails or is unavailable. Removal or replacement invalidates the result;
-> +   a reused bus address is not proof of identity. Repeat attestation if a
-> +   reset or preparation step invalidates the evidence.
-> +3. Once all checks and preparation are complete, write adversary or full
-> +   to ``trust_policy``. This locks the choice and allows binding.
-> +4. Request binding through ``drivers_probe`` or another attach path. The
-> +   kernel commits the operating level before setup. Retries keep the same
-> +   policy and level. An attachment deferred before the driver's probe
-> +   callback returns ``-EAGAIN``; retry later. A successful write does not
-> +   guarantee that a driver bound, so check the device's ``driver`` link.
-> +
-> +Queued or concurrent probes may start as soon as step 3 completes, before
-> +step 4. Evidence must still be valid when authorizing the device.
-> +Boot exceptions that permit adversary or full allow early operation
-> +without fresh initrd attestation.
-> +
-> +The kernel interface provides neither an attestation transport nor a verifier.
-> +
-> +Driver use and independent properties
-> +=====================================
-> +
-> +Drivers read active trust with ``device_get_trust_level()`` or
-> +``device_is_adversarial()``. They may cache it while bound, but must not
-> +change requested policy or treat trust as proof of other security
-> +properties. Use the adversary check for features such as peer-to-peer DMA,
-> +device memory, PASID/SVA, or paths that bypass the DMA API. General DMA
-> +containment belongs in bus and IOMMU code.
-> +
-> +Discovery code uses ``device_policy_is_adversarial()`` to check requested
-> +policy before binding or after unbind. This helper does not resolve
-> +default policy or report active trust.
-> +
-> +Code that needs the level fixed for the device's lifetime can use
-> +``device_get_committed_trust_level()``. It returns disabled before
-> +commitment and the fixed level afterwards, including after failed setup
-> +or unbind. It does not permit operation while unbound.
-> +
-> +Trust does not describe transport protection, TDISP T=1/RUN, link
-> +encryption, private MMIO, verified evidence, or access to private versus
-> +shared memory. T=1 can use either adversary or full. In particular,
-> +``force_dma_unencrypted()`` describes DMA addressability and must not be
-> +derived from trust.
-> +
-> +Policy writes cannot revoke authorization or switch an operating device
-> +between adversary and full. Stopping it requires a separate procedure to
-> +quiesce the driver, tear down DMA, and contain the device on its bus.
-> diff --git a/Documentation/driver-api/driver-model/index.rst b/Documentation/driver-api/driver-model/index.rst
-> index abeb4b36636b6..af547cd13b2c4 100644
-> --- a/Documentation/driver-api/driver-model/index.rst
-> +++ b/Documentation/driver-api/driver-model/index.rst
-> @@ -9,6 +9,7 @@ Driver Model
->     bus
->     design-patterns
->     device
-> +   device-trust
->     devres
->     driver
->     overview
+> Changes in v2:
+> - Resent with an empty mail body.
+> - Added the Fixes tag suggested by the Sashiko review.
 > 
+>  drivers/usb/dwc3/dwc3-qcom.c | 38 +++++++++++++++++++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> index a260841..548d69b 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom.c
+> @@ -65,6 +65,8 @@ struct dwc3_qcom_port {
+>  	int			dp_hs_phy_irq;
+>  	int			dm_hs_phy_irq;
+>  	int			ss_phy_irq;
+> +	unsigned int		dp_hs_phy_irq_type;
+> +	unsigned int		dm_hs_phy_irq_type;
+>  	enum usb_device_speed	usb2_speed;
+>  };
+>  
+> @@ -473,6 +475,7 @@ static int dwc3_qcom_setup_port_irq(struct dwc3_qcom *qcom,
+>  		if (ret)
+>  			return ret;
+>  		qcom->ports[port_index].dp_hs_phy_irq = irq;
+> +		qcom->ports[port_index].dp_hs_phy_irq_type = irq_get_trigger_type(irq);
+>  	}
+>  
+>  	if (is_multiport)
+> @@ -488,6 +491,7 @@ static int dwc3_qcom_setup_port_irq(struct dwc3_qcom *qcom,
+>  		if (ret)
+>  			return ret;
+>  		qcom->ports[port_index].dm_hs_phy_irq = irq;
+> +		qcom->ports[port_index].dm_hs_phy_irq_type = irq_get_trigger_type(irq);
+>  	}
+>  
+>  	if (is_multiport)
+> @@ -540,6 +544,38 @@ static int dwc3_qcom_find_num_ports(struct platform_device *pdev)
+>  	return DWC3_QCOM_MAX_PORTS;
+>  }
+>  
+> +static void dwc3_qcom_restore_irq_type(struct device *dev, int irq, unsigned int type)
+> +{
+> +	int ret;
+> +
+> +	if (!irq || !type || irq_get_trigger_type(irq) == type)
+> +		return;
+> +
+> +	ret = irq_set_irq_type(irq, type);
+> +	if (ret)
+> +		dev_warn(dev, "failed to restore IRQ %d trigger type %#x: %d\n",
+> +			 irq, type, ret);
+> +}
+> +
+> +static void dwc3_qcom_restore_wake_irq_types(void *data)
+> +{
+> +	struct dwc3_qcom *qcom = data;
+> +	int i;
+> +
+> +	/*
+> +	 * The IRQ mappings survive unbind. Put their firmware triggers back
+> +	 * before devres frees the handlers or the next probe can lose them.
+> +	 */
+> +	for (i = 0; i < qcom->num_ports; i++) {
+> +		struct dwc3_qcom_port *port = &qcom->ports[i];
+> +
+> +		dwc3_qcom_restore_irq_type(qcom->dev, port->dp_hs_phy_irq,
+> +					   port->dp_hs_phy_irq_type);
+> +		dwc3_qcom_restore_irq_type(qcom->dev, port->dm_hs_phy_irq,
+> +					   port->dm_hs_phy_irq_type);
+> +	}
+> +}
+> +
+>  static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *pdev)
+>  {
+>  	bool is_multiport;
+> @@ -555,7 +591,7 @@ static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *p
+>  			return ret;
+>  	}
+>  
+> -	return 0;
+> +	return devm_add_action_or_reset(qcom->dev, dwc3_qcom_restore_wake_irq_types, qcom);
+>  }
+>  
+>  static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_role)
 > -- 
-> 2.56.0
+> 2.56.1
 > 
+
+-- 
+
+Thanks,
+Peter Chen
