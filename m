@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030404;
-	b=DvWlxqE+e9fUNkaLugwm5iDVleg4FHV9YqWq78rBybRw1/CEnKcpTPaaiUgyGLVZKkwd
-	 hLE8tILOtMrKkH7khi9cHkwZGCkl+ptT1FlATU1ei0HLPGLGIQ7VpVNtD5UQ4s7uL9XQQ
-	 y3cMUmkChE/dQdtfzR1YNbfnCKfJi193w50L/bsGeJCk7GQxhDY65Dh82xFkO5F6szH/W
-	 ABXD9hoD56Tmq3YcGSiSJUeSvZ+fUgYXu8qOdyfC2CQnPfdVyC0auSbjPZY3gsFHlTULG
-	 2cY/+B54yYBnoWj2uJqdkZy9monBq7TlFc+AfR7JmSv7rrtxQqcyBLaR2m953u9Vwig==
+	t=1796031020;
+	b=KVUvJRjBD6f2QEDD62ZC+DmZozVUhhTYyZCmBuUgn3D6/hn1/0V+99D5Eh3ZHNg0ub+s
+	 8zrSPD77XfAV1NVgX6Zmb5So2bNREPaakwkUrevGajVSJ3iXbzK1mxFkb5YTRfNFOSZv/
+	 XLm+/3BOWO1+0s9zEo5UTfW7tVbrvVzTMp5k2t8qwt91JIZvuq/dIPrZ9dJKYvfMPkduX
+	 1qhM74vRtkOu8RdO02b113b4/d2jtFUDxjULTUe5ZHcKEuAjtXKTTK9crqu2wqDdplWGe
+	 sghziQ4wxWfIDseLYebelxnVa/TU38CHRYtJvFjDz4j3oIMepCzDOiHTiMMpMDSpO5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031020;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aJPc0OGvlJyW4DW/sOrmBSM5lEOCntsDIklmmaksRZ8=;
-	b=SNdor9q5MbixP6+cLeBip6o4dEBzyk/yCaglj6WEQSoNMYgKbNbQMBYKtf2j3cWt+Qp+
-	 RN4mGzeXZ59rtIB5pPYmHByAju0JXzrQ8ugHxVjlm/5r+mbeWC3UrPiUObe/02aOtqQlE
-	 J2MWdo+d2eLCBCxy9ClEzZhZatI5RVrFHl+fKRDEPuuJOalqjYkqwLzx+8moB7b893Hj+
-	 LPThVJOWy7hAzx9p6Lhkl+39MWnpnjqUmg8qtBB0AVbRj5+n6nraumAi16Ve8NAhP7oDy
-	 Kt0qQBH9vvqCBf021U242UzU7rYtdG082Qj25+n6U0AAMyHAS4xNTPA0efiMJJzNY5A==
+	bh=XKn3nRtTvXqpjnVUObos/d0YtpVVaFaqTA7DubGHxkE=;
+	b=r5AITryu4RKgGYGz6jBZ+0E/0rRdDPwlQGhwVvC8mrNoC0nLXz1VvxMAYOq7789ACjQ+
+	 0w8+B5dJri+jtNgn3B6u2q9I/5UCzGhjQVYrobdagEMw2y79umw0GO06sIT6rdPox5zd+
+	 nFejgYpY/t15b5ecZLLv40A9+FTebYcqulhJ4Vu1zrPR6xNENgHU1fKmXz0jYTe57gtq6
+	 yJ8URG82n1xDX3HtXV/ePBQ2EKahpDFiEMUwY2I+aMS0C+7pY5YneZfInwlvpxy7xBWRO
+	 Meyv7K/V1QWaskWShlIHipj+3DRdNu4r0/A89lFBZUtQo583ItvbKM2QgHS9dRYkt/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at3nBZeW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlO5adM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2AC606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 09:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644D6606A33C
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 09:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at3nBZeW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827B01F000C1;
-	Mon, 30 Nov 2026 09:20:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZlO5adM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93AC11F00897;
+	Mon, 30 Nov 2026 09:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796030404;
-	bh=aJPc0OGvlJyW4DW/sOrmBSM5lEOCntsDIklmmaksRZ8=;
+	s=k20260515; t=1796031019;
+	bh=XKn3nRtTvXqpjnVUObos/d0YtpVVaFaqTA7DubGHxkE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=at3nBZeWcaFFB6rFCHbW6n/yajYn8TrWxRggGDmA28ui5So9mossA1Xe57Vd6cxEM
-	 Hhf5snq24sRKtEP0mUhf/hEQ14WdwKxuqAlP82EcZWjR+PO1g36OGSOqjowXLHFsO1
-	 PVUwBxSKVn64l/lMEyyCmqg9cea+6Uu53nq6yJBJBGYphKavati0dX8nGBiUZwvQTO
-	 9n3Lb2Gs3XuFazguw0CPvvLW5QMiV0gmUVzGhQJ6mWFJ1tLNc+PML8rz9+7HzS2VMf
-	 OAUiQHnNJvemppM8DxRErQ0j8mgOOgpyc3niG3L/lcfc+/UvA8a9pTph9rloxoYuNa
-	 p/HYo6BiWqsvg==
-Message-ID: <sashiko-outbox-240773@kernel.org>
+	b=oZlO5adMzIE/tr2d4zLk+U222+F5/b+aF7Ivc0roRprdAA2Wh6tskRNU9eR5yGnUm
+	 QnBzKKurOoC92aSupKNHIjSu3Sqmp9WkqTeGlb0FQGR725PW8T4caOvueBaHVT6GRZ
+	 VUmDVESpygy2lvpdwGZiknrGvVBahA0f+If6pKqE1gmdju1vA2rJbl2eFwAEcNEx++
+	 MNtUQDHBlaEI+dhNkDqWeNReLA3LRFcPvQ0ihJoB0q9eNCaHoJSkmr28cjkr3kXRJo
+	 LRNT4WnSR/L3dWaojtbf2RnVjEDPbI/RCitBAUmJB/K4WhUyl4NToZl0+F+jhgnjeG
+	 nS/FIRtDig7GQ==
+Message-ID: <sashiko-outbox-240775@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: serial: f81534: fix write urb reuse while still in
- flight
+Subject: Re: [PATCH net-next 1/3] net: usb: ax88179: Add PTP data structures
+ and definitions
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+To: "Birger Koblitz" <mail@birger-koblitz.de>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130090037.24537-1-25031212351@stu.xidian.edu.cn>
-References: <20261130090037.24537-1-25031212351@stu.xidian.edu.cn>
+In-Reply-To: <20261129-ptp-v1-1-8148c402beaf@birger-koblitz.de>
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-1-8148c402beaf@birger-koblitz.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 09:20:04 +0000
+Date: Mon, 30 Nov 2026 09:30:19 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,76 +63,46 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] USB: serial: f81534: race on tx_empty in
-  f81534_submit_writer() stalls TX
+- [Medium] net: usb: ax88179: 32-bit shift overflow in AX179A_RX_PD_PTP
+  BIT(56)
 --
 
-commit e5c172675a1d26c17159432b9b68ed3d9a834936
-Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+commit b639231242b9a5584ff7eca0b050d1ec24065223
+Author: Birger Koblitz <mail@birger-koblitz.de>
 
-USB: serial: f81534: fix write urb reuse while still in flight
+net: usb: ax88179: Add PTP data structures and definitions
 
-This commit tracks whether the bulk-out write URB is active so that it is
-only reused after its completion handler runs.
+This commit adds a PTP pointer to ax88179_data, defines PTP-related registe=
+rs
+and RX descriptor flags, and introduces 32-bit USB register write support.
 
-> diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
-> index 8fc60c4d61660..13bd29d5075b5 100644
-> --- a/drivers/usb/serial/f81534.c
-> +++ b/drivers/usb/serial/f81534.c
+> diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
+> index 401c0bed3d28b..0a73111c0211b 100644
+> --- a/drivers/net/usb/ax88179_lib.h
+> +++ b/drivers/net/usb/ax88179_lib.h
 
 [ ... ]
 
-> @@ -517,12 +518,22 @@ static int f81534_submit_writer(struct usb_serial_p=
-ort *port, gfp_t mem_flags)
->  	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
->  		return 0;
+> @@ -261,11 +263,13 @@
+>  #define AX179A_RX_PD_L3_IP		0x20
+>  #define AX179A_RX_PD_L3_IP6		0x40
 > =20
-> +	/*
-> +	 * The TX_EMPTY token only tells that the device drained its
-> +	 * transmitter; the urb may still be owned by the HCD.
-> +	 */
-> +	if (test_and_set_bit(0, &port_priv->write_urb_active)) {
-> +		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
-> +		return 0;
-> +	}
+> +#define AX179A_RX_PD_HDR_CRC_ERR	BIT(7)
+>  #define AX179A_RX_PD_VLAN		BIT(10)
+>  #define AX179A_RX_PD_RX_OK		BIT(11)
+>  #define AX179A_RX_PD_DROP		BIT(31)
+>  #define AX179A_RX_PD_LEN		GENMASK(30, 16)
+>  #define AX179A_RX_PD_VLAN_SHIFT		0x20
+> +#define AX179A_RX_PD_PTP		BIT(56)
 
 [Severity: Medium]
-Can clearing and restoring F81534_TX_EMPTY_BIT around the write_urb_active
-check race with f81534_write_usb_callback() and stall TX?
+Should AX179A_RX_PD_PTP use BIT_ULL(56) or BIT_U64(56) instead of BIT(56)?
 
-f81534_submit_writer() drops port->lock before testing tx_empty and
-write_urb_active.  If a caller finds write_urb_active set while the
-in-flight URB completes on another CPU, both paths can exit without
-submitting the next transfer:
-
-CPU0                                  CPU1
-f81534_submit_writer()
-  test_and_clear_bit(..., &tx_empty)
-  test_and_set_bit(..., &write_urb_active)
-    /* returns 1, already active */
-                                      f81534_write_usb_callback()
-                                        clear_bit(..., &write_urb_active)
-                                        f81534_submit_writer()
-                                          test_and_clear_bit(..., &tx_empty)
-                                            /* sees 0, returns 0 */
-  set_bit(..., &tx_empty)
-  return 0;                           <-- data stranded in write_fifo
-
-With no URB in flight and no further TX_EMPTY notification coming from the
-device, queued data remains stuck in port->write_fifo.
-
-Conversely, if f81534_write() -> f81534_submit_writer() clears
-F81534_TX_EMPTY_BIT and is interrupted before test_and_set_bit() by a
-bulk-in completion receiving F81534_TOKEN_TX_EMPTY, the interrupt handler
-sets F81534_TX_EMPTY_BIT, claims write_urb_active, and submits the URB.
-When the interrupted context resumes, it sees write_urb_active set and
-calls set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty) while the new
-transfer is active, allowing f81534_write_usb_callback() to submit the
-following URB before the device transmitter has drained.
-
-Checking and updating tx_empty and write_urb_active under port->lock would
-avoid both races.
+BIT() shifts an unsigned long, so on 32-bit architectures BIT(56) overflows
+a 32-bit shift count, triggering a -Wshift-count-overflow compiler warning
+(or build failure with CONFIG_WERROR) and failing to match bit 56 of the
+64-bit RX packet descriptor.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130090037.2453=
-7-1-25031212351@stu.xidian.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-ptp-v1-0-8=
+148c402beaf@birger-koblitz.de?part=3D1
