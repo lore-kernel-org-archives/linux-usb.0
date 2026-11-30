@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796020340;
-	b=akcOwGwKmyMZdl2gxrQcPkkt/H/f7keuj+w7CahCDrn4ooIvjuS/K1YfSnkl/1zXamNS
-	 RTYflDC+OobNbO+lRIxuiRA9DdVfMV39Fsyhk+Pavc+4AfwvJ9WvtiyBdcg3lRucta6nS
-	 fh2VjlcM50OvqQl1ZST2snfq03Pt29n7Wzz54cMEzLvcx6nXNHAM3VXOhkJ2saIRobnUf
-	 wp0plrO60Fm1nsO63DhOkK7eydFMQLW8KgFMRfY81UI16VxWYBQRIp4dFZiCqfqsSo6M5
-	 iGjLKWXziMPxyd+aU3sTuRX6JbxkgOnWY8nkxxe+wOPE2r7tMZNmLhndbx58Z28cEpA==
+	b=Xl0FkZP6lS3g2VWXP2/eT5zlsDWfPwHoNKp+NUpcejQeyNLAHreHj4oPOPmVral+0zVs
+	 kwvl80WkiW1mno0Qv87bfr4k3wbLfx0pT+w7O7hHNT1phtdfQXjvowQryN1bABG75RJZe
+	 dBxFIS9hibbdso7sQ5spW/EqBJV1ar3HSDp1EAtXavnFdwqGX/A6jeKdv02DElYS9JDG4
+	 nviWUXprfY2vJS6a5BHvdcpoz4RneTsKM0ljuEmPyZqZS4x+l8v4Kt6211qhrdIf4t1Yu
+	 IPgwtYoZFtWqsBubaa4M1in30KDSMM8hmS5kQ/zPnZXLdtw2Q6s6TwBPNmzdiT13Phg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796020340;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=+jN0VcdpvLekZruacmIw0jXDrzU60lSohURpZVwtWFI=;
-	b=W4zqOTGo3r+OPZdZSVF9p4wxzgywrRPT6P0S6CXy1+1H/OqYzF2DpPzXnK4lIDtKXG34
-	 QTF+alCExjaQjXtbW/92XKWtFwXmIGo7TQAn7ghAkVFvG5XwQbvITPSrF8yjMScltaG/x
-	 AXzvvJlxgM9/ZjspXoP7k426UzYzV34LgzXqaYg3Dk1tzhVchNZzukTb2oAZOUkNueAYo
-	 DNhOnJVCrEjhTl+gVxI5xURhcndyeIhYx9TQGVJ/7RLoD1pL1A4ydwUINe9t2X2jFggg/
-	 LDBvUsuIJRQQeAH9tI2LytojmvQiWQ033UGfRJ8wfjXHDBR5MnIaWIGdaMzLk1hG7qw==
+	bh=jTGZo+A13x9aUmLMQ6XF5iZaXpmtQqAHKbn1YmHDK8g=;
+	b=uRvaEhwLKrFBAEzq+FAOw2r2596sXRba37Dx948K8Yy4NcfKy8MJdupz8qa/N0WSmujj
+	 yEGmXRu68bS8Mg62gQ7Xpm27cDFDGUS5tyRhUO1mVGp3PXr7CCUoBSRhAyOOGufliICVY
+	 bEo497OaQPCTTYctQ/n/uCFwBLU5Kqnb0ingClchzvU6RMZh8K/jFCg6S0PbmLF5mxwz+
+	 PbDhWJ+EFjHWvsMY0B9UA/Ioa1cKUIVCB7Mk4RRBfYeBYy98RD7Jb2Yx+rwjeJGDHe2fg
+	 hQyvhW+GmoA4mVNSb5oWDnAp7lMkv4q4vvCTEMbSiRhZQzMcvj7c+A2uN7LO9xP6lRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fAHS6DEt;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=qKtBF0X0;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920C0606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6AD606A685;
 	Mon, 30 Nov 2026 06:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920C0606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C6AD606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fAHS6DEt
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU6VRrZ43113307, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=qKtBF0X0
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU6VR6b83113301, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796020287; bh=+jN0VcdpvLekZruacmIw0jXDrzU60lSohURpZVwtWFI=;
+	t=1796020287; bh=jTGZo+A13x9aUmLMQ6XF5iZaXpmtQqAHKbn1YmHDK8g=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=fAHS6DEtYQHRDJYaO5SMA693dMu8vFv3+12xbVcpaivicg84CA0uNYTZVzWunRt6e
-	 Zd6nT9LYWQ76XtrJOfrNa56NtbY2xJSXiFVWyqlhc/N2W7sx10IpgOuXlq5K78DqZp
-	 xBt6r6UpapWgN95EhV01Hqir2kz4nAPrvOLRc4ADyD7vEypVeGz3h7jb+4s8U8EQwo
-	 3YtmXKrJclT9Fs3wTKqyuq5A4EUBiSEPnJVwawE50aBWQbV0Bc5x2qMM+zhv1l4ld1
-	 U95dEV0HR4qet7MwxaBpr3iABmUkEDC64WX53KfL/RPBgwt+O7Fj4SRTZ+rh6SwEbb
-	 2pT16CK66oYXA==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU6VRrZ43113307
+	b=qKtBF0X0rXtqrdIKQCvN2VJ6b1H9MjHTtXm0MSOs9/OourMWNWDcP/8tja8S8uuAZ
+	 kLO5VxFXs9IfqHQH3KJm/YZhQVxKaPdZax9BjLCRbCmJXPZQ7s7kra/Lxiv8llK7Yn
+	 8pxpBiGJY+tHDjHIt0iYqF+NDxQ0bFN4iDmXdfQ5IAvY/FCAuMKd8ARPHY1qxuYCMr
+	 X1uAcpHdB/vqsWNBDSvurYkr+CpbkB9DiQOGijTJkjY9omcsmVf9LTiUMBBG6/oN//
+	 CSPRpzAYrKVghu1uN2/2YDaAp+y2RB0fa2L+fCdr02HzlM56MFdURRPPT6LCnlQ49A
+	 AWcER9HsI8p/g==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU6VR6b83113301
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Mon, 30 Nov 2026 14:31:27 +0800
 Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 14:31:28 +0800
+ 15.2.2562.56; Mon, 30 Nov 2026 14:31:27 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
  RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 14:31:27 +0800
+ 15.2.2562.56; Mon, 30 Nov 2026 14:31:26 +0800
 Received: from fc44.realtek.com.tw (172.22.241.7) by
  RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Mon, 30 Nov 2026 14:31:27 +0800
+ 15.2.2562.56 via Frontend Transport; Mon, 30 Nov 2026 14:31:26 +0800
 From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 To: <davem@davemloft.net>, <kuba@kernel.org>
 CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v10 07/12] r8152: accept PLA and USB firmware blocks for RTL8157 and RTL8159
-Date: Mon, 30 Nov 2026 14:31:18 +0800
-Message-ID: <20261130063123.2408-8-nic_swsd@realtek.com>
+Subject: [PATCH net-next v10 04/12] r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
+Date: Mon, 30 Nov 2026 14:31:15 +0800
+Message-ID: <20261130063123.2408-5-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261130063123.2408-1-nic_swsd@realtek.com>
 References: <20261130063123.2408-1-nic_swsd@realtek.com>
@@ -84,42 +84,221 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-rtl8152_is_fw_mac_ok() has no RTL_VER_16 or RTL_VER_17 case, so any
-RTL_FW_PLA or RTL_FW_USB block in the firmware for these chips fails
-the check and the whole image is rejected with "check PLA firmware
-failed" or "check USB firmware failed".
+The flow-control setup that limits pause frames was incomplete or
+missing on several chips:
 
-Add both versions with the same layout as RTL_VER_14: 16 break points
-and USB_BP2_EN as the enable register.
+- RTL8156A (VER_10/11): r8156_init() skipped them, so the FC timer and
+  FLOW_CTRL_PATCH_OPT setup that the FC_PATCH_TASK toggle in
+  rtl8156_enable() depends on was never done.
+- RTL8157/RTL8159 (VER_16/17): no limit on the number of pause packets
+  was programmed, so they could keep sending pause frames
+  indefinitely.
 
-Fixes: a51e171e176c ("r8152: Add firmware upload capability for RTL8157/RTL8159")
+Collect the per-family sequence into rtl_fc_pause_pkt_en() and call it
+for all of them.
+
+- VER_10/11: the FC timer + FLOW_CTRL_PATCH_OPT sequence that
+  RTL8153B (VER_09) already runs from its pre_fw/post_fw hooks,
+  applied directly instead.
+
+- VER_12/13/15: the sequence r8156_init() already ran, moved here
+  unchanged.
+
+- VER_16/17: limit pause packets with the new PLA_PAUSE_LIMIT register
+  instead of the FW patch. The datasheet gives a fixed count per link
+  speed, reproduced here by a log2-ratio computation. Because the
+  count follows the negotiated speed, this family is called from
+  rtl8156_enable() rather than from init.
+
+  SLOT_EN in PLA_RCR is cleared as well, which these chips did not do
+  before. With SLOT_EN clear, a pause frame is sent each time the
+  pause timer expires, which is what the pause limit relies on. The
+  clear is idempotent, so running it on every enable is harmless.
+
+  The speed decode covers every rate the driver advertises. With no
+  rate bit set, i.e. link down or a rate the driver does not
+  advertise (500 or 1250 Mbit/s), pause limiting is disabled rather
+  than programmed from a guessed speed.
+
+In r8156_init(), split AUTO_SPEEDUP clearing from the flow-control FW
+patch; it still applies to RTL8156B only.
+
+Fixes: 195aae321c82 ("r8152: support new chips")
+Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
 Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 ---
- drivers/net/usb/r8152.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/usb/r8152.c | 128 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 113 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index 7e553652f97ec..3e16d0f832bc3 100644
+index 1517753f843ef..e58b010c734ad 100644
 --- a/drivers/net/usb/r8152.c
 +++ b/drivers/net/usb/r8152.c
-@@ -4904,6 +4904,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
- 			max_bp = 8;
- 			break;
- 		case RTL_VER_14:
-+		case RTL_VER_16:
-+		case RTL_VER_17:
- 			fw_reg = 0xf800;
- 			bp_ba_addr = PLA_BP_BA;
- 			bp_en_addr = USB_BP2_EN;
-@@ -4932,6 +4934,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
- 		case RTL_VER_13:
- 		case RTL_VER_14:
- 		case RTL_VER_15:
-+		case RTL_VER_16:
-+		case RTL_VER_17:
- 			fw_reg = 0xe600;
- 			bp_ba_addr = USB_BP_BA;
- 			bp_en_addr = USB_BP2_EN;
+@@ -87,6 +87,7 @@
+ #define PLA_MTPS		0xe615
+ #define PLA_TXFIFO_CTRL		0xe618
+ #define PLA_TXFIFO_FULL		0xe61a
++#define PLA_PAUSE_LIMIT		0xe61e
+ #define PLA_RSTTALLY		0xe800
+ #define PLA_CR			0xe813
+ #define PLA_CRWECR		0xe81c
+@@ -293,6 +294,10 @@
+ #define MTPS_JUMBO		(12 * 1024 / 64)
+ #define MTPS_DEFAULT		(6 * 1024 / 64)
+ 
++/* PLA_PAUSE_LIMIT */
++#define PAUSE_LIMIT_EN		BIT(3)
++#define PAUSE_LIMIT_MASK	0xf0
++
+ /* PLA_RSTTALLY */
+ #define TALLY_RESET		0x0001
+ 
+@@ -5961,6 +5966,105 @@ static void r8152b_enter_oob(struct r8152 *tp)
+ 			   RCR_APM | RCR_AM | RCR_AB);
+ }
+ 
++static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
++{
++	int log2_ratio, ratio;
++	u16 num_pause_pkts;
++	u32 ocp_data;
++
++	switch (tp->version) {
++	case RTL_VER_10:
++	case RTL_VER_11:
++		ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER,
++			       CTRL_TIMER_EN | (1000 / 8));
++
++		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_CTRL,
++				  FLOW_CTRL_PATCH_OPT);
++
++		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
++		break;
++	case RTL_VER_12:
++	case RTL_VER_13:
++	case RTL_VER_15:
++		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
++
++		ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_CPCR, FLOW_CTRL_EN);
++
++		/* enable fc timer and set timer to 600 ms. */
++		ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER,
++			       CTRL_TIMER_EN | (600 / 8));
++
++		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL);
++		if (!(ocp_data & DACK_DET_EN))
++			ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_CTRL,
++					  FLOW_CTRL_PATCH_2);
++
++		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
++		break;
++	case RTL_VER_16:
++	case RTL_VER_17:
++		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
++
++		num_pause_pkts = 0xa;
++		ratio = 10000;
++
++		if (speed & _10bps) {
++			ratio /= 10;
++		} else if (speed & _100bps) {
++			ratio /= 100;
++		} else if (speed & _1000bps) {
++			ratio /= 1000;
++		} else if (speed & _2500bps) {
++			ratio /= 2500;
++		} else if (speed & _5000bps) {
++			ratio /= 5000;
++		} else if (speed & _10000bps) {
++			ratio /= 10000;
++		} else {
++			/* Link down, or a rate the driver does not advertise
++			 * (500 or 1250 Mbit/s). Disable the limit; the next
++			 * link up programs it again.
++			 */
++			dev_dbg(&tp->intf->dev,
++				"No known link speed (0x%04x), pause limit disabled\n",
++				speed);
++			ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_PAUSE_LIMIT,
++					  PAUSE_LIMIT_EN);
++			break;
++		}
++
++		log2_ratio = ilog2(ratio);
++		num_pause_pkts -= log2_ratio;
++
++		/* Round ratio up to the next power of two if it is
++		 * more than halfway there. Floating-point is avoided
++		 * by rewriting ratio > 1.5 * 2^log2_ratio as
++		 * 2 * ratio > 3 * 2^log2_ratio.
++		 */
++		if (2 * ratio > 3 * (1 << log2_ratio))
++			num_pause_pkts--;
++
++		/* At most 2^num_pause_pkts pause packets would be sent.
++		 *
++		 *  10 Mbit/s -> 2^0
++		 * 100 Mbit/s -> 2^3
++		 *   1 Gbit/s -> 2^7
++		 * 2.5 Gbit/s -> 2^8
++		 *   5 Gbit/s -> 2^9
++		 *  10 Gbit/s -> 2^10
++		 */
++		ocp_word_w0w1(tp, MCU_TYPE_PLA, PLA_PAUSE_LIMIT,
++			      PAUSE_LIMIT_MASK | PAUSE_LIMIT_EN,
++			      num_pause_pkts << 4);
++
++		ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_PAUSE_LIMIT,
++				  PAUSE_LIMIT_EN);
++		break;
++	default:
++		break;
++	}
++}
++
+ static int r8153_pre_firmware_1(struct r8152 *tp)
+ {
+ 	int i;
+@@ -6404,6 +6508,10 @@ static int rtl8156_enable(struct r8152 *tp)
+ 	r8153_set_rx_early_size(tp);
+ 
+ 	speed = rtl8152_get_speed(tp);
++
++	if (tp->version >= RTL_VER_16)
++		rtl_fc_pause_pkt_en(tp, speed);
++
+ 	rtl_set_ifg(tp, speed);
+ 
+ 	if (tp->version >= RTL_VER_16)
+@@ -8490,22 +8598,12 @@ static void r8156_init(struct r8152 *tp)
+ 
+ 	usb_enable_lpm(tp->udev);
+ 
+-	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_15) {
+-		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
+-
+-		ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_CPCR, FLOW_CTRL_EN);
+-
+-		/* enable fc timer and set timer to 600 ms. */
+-		ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER, CTRL_TIMER_EN | (600 / 8));
+-
+-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL);
+-		if (!(ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL) & DACK_DET_EN))
+-			ocp_data |= FLOW_CTRL_PATCH_2;
+-		ocp_data &= ~AUTO_SPEEDUP;
+-		ocp_write_word(tp, MCU_TYPE_USB, USB_FW_CTRL, ocp_data);
++	if (tp->version < RTL_VER_16)
++		rtl_fc_pause_pkt_en(tp, 0);
+ 
+-		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
+-	}
++	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_15)
++		/* Disable Auto Speed up */
++		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_FW_CTRL, AUTO_SPEEDUP);
+ 
+ 	r8156_mac_clk_spd(tp, true);
+ 
 -- 
 2.34.1
 
