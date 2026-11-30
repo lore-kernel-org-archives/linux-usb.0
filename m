@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=88.198.106.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035716;
-	b=O0fo5Q2L6MDEC8sZxB80sS5wYCiCWyHg2UyvMn3qL+A285WdpFtgA5NGlpeJQGBklOE4
-	 a0TpMU4Y1m6malKaqVW3UjEIugC4KzokGyWnkc0CQiwHYdcPKDr6ljYvSFfJJ77W3KPei
-	 v2eEiowzSkWwW0FdeTACqn4AZWbiQDWYa/5YUOahHMRXNNz04mccmqblnLW3XSxHWtz6G
-	 S23Xn8qjW6vq5EBoD9tuVmp2elaT2BUukVhFJlzfsqlUIuB8iatA9/qv3q43HGmtbc9Mi
-	 S8lM8f1/dZIlvvmQltuZM5FNO1fu8jvGnJIticFCwlVpXstLb7L45NrskRQA/v6QsTw==
+	t=1796036278;
+	b=h2LCe8ygre+sMvh+fY2o1VRKpM3Zv9o+DZg7oHymQjmb48YXC7U8T8mSth13VtHvQ0Nt
+	 /yrg0eZvvBzJRMF7RKqtoxovrTWcfYYqdqXd1lIvR1yaI+Imn8ItrmnceLzBVydMFIiQ1
+	 C99q6K0v3alDfWSTrZekCoYGvquXroc/1qZHGcntThlNyMtOPSIAE0c86gG6/j2OWWkmu
+	 waOfezCj6yX3FnFeFxL3mmH9R1GFXfEQxBpAu3vjdiyqQ40vsOQTyCrXhTle40wzzdixA
+	 vqMmqztb2kbEcx/8cCATIpAUnqJvxCiG/8rrOisxILgk7JngjUoKoCJ5SpZ1GSOjGuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035716;
-	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:
-	 X-Portuna-Sender-IP:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Content-Language:To:Cc:From:Subject:Organization:
-	 Content-Type:Content-Transfer-Encoding:X-Antivirus:
-	 X-Antivirus-Status;
-	bh=uowxyHgIZ4L3SFJVuGDUxFTPaoJA+UHh/AAlOIbLfqs=;
-	b=gjnLkvUWcmR/C4a++baf4O1hWAi5+mHcsyO7QKBSclsLn0Iyi/sOP5aIb1DKbYGjJt0o
-	 Ajvmi58jPXFB1AT7QoRyAY1XVabSjLOr8EC5vmsubAM0XcSbj1H3gYDvQp7sE0Vciv+bB
-	 m9MZUVJ2+lXnaXV59S2E6jcHCEUqNEHoklE3UBCwKnZODx+pEJfri/5xqzl5RzsxuTsMH
-	 g4Z14qRbXfC8yb6ZMx3hlitmjiUVyvJYWQI4mZAqMVReWOItPbTacw17mE3MXiPpbH1l4
-	 4kG07i6tkCZOomUEi1z8oq3ZEadeG+k3oUG3f76Hcq2le9fXAD3uJZ2wsZ6Aee7Ei/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
+	b=oc8OFjWaJp1kt+OheFiI/Qfi2lWQQz1J3+2G23PRiHPVsx2ViVHPsrJ2Jlwy3UIPQgA8
+	 vOvDAmHA4yc42XMpDatJMeMc6Vda/d6Z1ln2m28EJnI4FVL7LuBbD6LBxQOsTfOlP/8BI
+	 DK4IlkI2WemgwohteY/zmzuzJfDwxpQ6W0lHdyW2A1qmnbQob3dmIQSLXCOY4vHQvVSVi
+	 Sk29EEZz53p0lsREUnap6O8CF6FB6Xjn7LIYTCqiR1t0RCxPD2x0idtv8IpXQ4t6Y0mR2
+	 p+SNwiogQh+/fwm59/rL/xhyEqoxYrF5Tav485AV9hGNtRSa8pJz8MaywZADM/XIKBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=physiothierbach.de;
-	spf=pass smtp.mailfrom=physiothierbach.de;
-	dkim=pass header.d=physiothierbach.de header.i=@physiothierbach.de header.a=rsa-sha256 header.s=vwp0004 header.b=AZVCSzrd;
-	arc=none smtp.remote-ip=88.198.106.46
-Received: from evergreen.verwaltungsportal.de (evergreen.verwaltungsportal.de [88.198.106.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eyad/c+u";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B877F606A31C;
-	Mon, 30 Nov 2026 10:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B877F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=physiothierbach.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=physiothierbach.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8706A606A32C
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 10:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8706A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=physiothierbach.de header.i=@physiothierbach.de header.a=rsa-sha256 header.s=vwp0004 header.b=AZVCSzrd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=
-	physiothierbach.de; h=content-transfer-encoding:content-type
-	:content-type:organization:subject:subject:from:from:to:reply-to
-	:mime-version:date:date:message-id; s=vwp0004; t=1796035699; bh=
-	6r+/CTqSLwvlT3lNa5d0C9dHB/Lq8YjGWIY+m6WByrU=; b=AZVCSzrdky1oEO/e
-	qmDniiaMdsG8z4AarjwnlDz6pRD1JUdWfNfB0dh0/kbiv3YdqZLbgJa/++a2E+W/
-	2tzncDf0psnPcYbqAVP6a+08MbsYsUOXa5ykK417HKaUnADEmrp7NbL0oD/Key1f
-	NDxq8DrKiYlepNRZH00rK1KUouY=
-X-Virus-Scanned: amavis at evergreen.verwaltungsportal.de
-Received: from sslmailpool.verwaltungsportal.de ([127.0.0.1])
- by localhost (evergreen.verwaltungsportal.de [127.0.0.1]) (amavis, port 10026)
- with ESMTP id uovQvV3L3jS9; Mon, 30 Nov 2026 11:48:19 +0100 (CET)
-X-Portuna-Sender-IP: 84.188.29.149
-Received: from [192.168.178.18] (p54bc1d95.dip0.t-ipconnect.de [84.188.29.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (3072 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	(Authenticated sender: k.fussmann@physiothierbach.de)
-	by sslmailpool.verwaltungsportal.de (Postfix) with ESMTPSA;
-	Mon, 30 Nov 2026 11:48:19 +0100 (CET)
-Message-ID: <b7f5d722-00bf-4d09-8905-b0070df96469@physiothierbach.de>
-Date: Mon, 30 Nov 2026 11:48:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyad/c+u
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb606491faso53688375e9.3
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 02:57:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796036276; x=1796641076; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
+        b=eyad/c+ueYLPYqrXhx/uSz17q7UAdy6eXQ1NTU0/VUNVeu7nQJ4TF/qpGFUG3HYBJ4
+         FTFOatMuoQI/q5AvfPVC8I+JLPc6HPB7L8YmomqKcq4eb94GbuHPL0OE2laxM81z5mjx
+         k9VuIvBPLGincTqPgu2VPhygGRNvSPkXYE2MMZjhGNzrg0dA8u+2xyWeiKblZrJGsVGr
+         jv4kC8nkNuiDPJO+ii25g0agZrE/Y/a6WaN77ukABsrykqnBPFhM9dAkL0dSH3daFurg
+         HkZsjlB89uV3bs1Uw6MsLulEIzeCCM3YaIjF1UqqDPfKf258W2mtBQoLWwwY6Smqb8TE
+         nv6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036276; x=1796641076;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
+        b=1FfS51hNQaNIcWO0JlXRkidrUZt8iU9ANbS24SlMbnuCxOEIm79eFWTF7zVrUm+8RN
+         FCfb5L398W/8XQUqcsm09EG0VrcjqkXIZMyHuEmHLcqQyvwUlknr/npOSJWkTdRSFIV1
+         qtwcPRJri2nCfL0eI4k1VUql5ZU2eJBg2E1kr5iX7HxLT14P3TxPQylblRiONeWIeD89
+         3IxHEXOY5AHjQzms6R/T2iY55xgaG4EH3NiKTKMVyblSkmkIGMc8GfYjbLHKMcxgxJuw
+         xLAoqIsOs97NTcFZ9jz6VcwV+lXdkglMXPr5SCXo8e/2841n8lMx3z8eWcrEsl+0zkdp
+         P9Fg==
+X-Forwarded-Encrypted: i=1; AL+hErEla/fKKbfgbQSX7z7VsYE33Bl0mob50BTApxV+9V2FrAVU/zzcjPXwe7OPhp0RnIAflC941Iv6BiU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sBnG/G8bIQ6PrSakkLn44T8Jky32Y9Ptwy9TrgYEfPQiFPE0X
+	hJhUNGVAUxsn9FrBu1rWI4f00CGymYtPi4qNi9b98Ez3Xuu++jcxfFCO
+X-Gm-Gg: AZFdTZccjhVjWNKL8cveAvVepEkZqvVXX6e8/ep/qmewJD0vjhoLnHM0Dp4p9VonJsp
+	eZEZI8SROcrtpG7M/qd1++L8Q+rVnWwQwZRDiYwx74uDW9esSbyfGR4Ob1olwB6ch5vixdtPFP7
+	+vCpaTmRfb8n907Taxy1Mis4YXP98GAjzJOwsTe22KsfrgO711KBdCWAZsIbuKpXUzNOT3rEhfg
+	6yu/F+uRe911MSEd4Ezcgonl20fiBy+aVrX+9iYjQkE2l3UQxyzUAwMiXI6F4GI5zdWIZYEOlmM
+	YBwNaaL+dL/OAgp41zn19HWYnXU4OqZfeFn4AWIgXN/fi44OkedyDw6DAQlRBVVEaja0kywODnt
+	2NS5Pfq6ojtxidEYmo48UOmkcAYrCJFxH5P5XyUouQ02BTiC/9DjfskVqWXtEFk18Lf4Gybdleo
+	MvBjnaQXN6JHg56/sLu27MiPID1zFsAAKqNK+3bCtBCXJoYoo3hcZAbH6TDK7WOTsYzRNwM1rPU
+	j8+KHpherQxYlVMavvMM1cot/D94WZiTwtahcf/YRUhelN59F5eHG3V7lkkK5WaoPSEVr7vCr//
+	BG3rJdLry6PXgS9BOK7A00yqPMbLIrgB89pdSPw=
+X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr662722265e9.14.1796036275686;
+        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8960068fsm372314855e9.4.2026.11.30.02.57.54
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:57:53 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Mika Westerberg
+ <mika.westerberg@linux.intel.com>, linux-acpi@vger.kernel.org, "Chia-Lin
+ Kao (AceLan)" <acelan.kao@canonical.com>, Alan Stern
+ <stern@rowland.harvard.edu>
+Subject: Re: [PATCH v3] USB: hub: call ACPI _PRR reset during port
+ power-cycle on enumeration failure
+Message-ID: <20261130115753.5cb59dd2.michal.pecio@gmail.com>
+In-Reply-To: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
+References: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -66,161 +102,252 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: k.fussmann@physiothierbach.de
-Content-Language: de-DE
-To: Mika Westerberg <westeri@kernel.org>,
- Yehezkel Bernat <YehezkelShB@gmail.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- Andreas Noever <andreas.noever@gmail.com>
-From: Karl Fussmann CFO <k.fussmann@physiothierbach.de>
-Subject: thunderbolt_net: packets with IP total length 227-230 are dropped
- (rx_crc_errors) on host-to-host USB4 links
-Organization: Therapiezentrum M. Thierbach
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Antivirus: Avast (VPS 261130-0, 30.11.2026), Outbound message
-X-Antivirus-Status: Clean
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Tue, 03 Nov 2026 00:08:43 -0600, Mario Limonciello wrote:
+> Some USB-connected devices (e.g. MT7925 Bluetooth on Dell laptops) expose
+> their hardware reset line via an ACPI Power Resource for Reset (_PRR)
+> rather than relying solely on VBUS cycling for recovery.  When the reset
+> GPIO gets stuck low the device stops responding on USB; a VBUS power-cycle
+> alone cannot recover it because the chip remains in reset regardless of
+> VBUS state.
 
-on thunderbolt_net host-to-host (XDomain) links we see packets with an
-IP total length of 227 to 230 bytes being dropped. All other lengths
-we tested are delivered without loss. TCP, UDP and ICMP are affected
-alike. The drops show up as rx_crc_errors on the receiving interface;
-the kernel log stays silent.
+Could this be the widely-known "onboard Bluetooth fails to enumerate
+causing boot delays" issue affecting many different machines?
 
-It is easy to reproduce with ping between two directly connected
-hosts:
+> Add usb_acpi_port_prr_reset() in usb-acpi.c that, given a hub device and
+> one-based port number, looks up the port's ACPI companion handle, evaluat=
+es
+> _PRR to obtain the power-resource reference, and then calls _RST on that
+> reference to toggle the reset line.  The function is a no-op if the port
+> has no ACPI handle or no _PRR method, so it is safe to call unconditional=
+ly
+> for every port.
+>=20
+> Wire it into hub_port_connect() during the mid-retry VBUS power-cycle
+> (at (PORT_INIT_TRIES-1)/2 iterations), calling usb_acpi_port_prr_reset()
+> *after* VBUS goes off and *before* VBUS comes back on.  The ordering is
+> critical: on the tested hardware the ACPI _RST method (MBTR._RST) drives
+> BT_RST low for 200 ms then high again.  If _RST is called after VBUS is
+> already restored the GPIO pulse races with device enumeration starting on
+> the live bus; the device begins asserting USB signals while still held in
+> reset and enumeration fails.  Performing the reset while the port is
+> de-powered ensures the GPIO pulse completes fully before the device is
+> given power and time to initialise.
+>=20
+> After VBUS is restored, add an msleep(100) conditional on _PRR._RST having
+> succeeded.  USB 2.0 spec =C2=A77.1.7.3 (Fig. 7-29) mandates a minimum of =
+100 ms
+> between VBUS power-on and the first reset signalling for power settling.
+> On root hubs, hub_power_on_good_delay() returns bPwrOn2PwrGood * 2 with
+> no minimum floor; on the tested xHCI root hub bPwrOn2PwrGood =3D 10, yiel=
+ding
+> only 20 ms =E2=80=94 well below the spec minimum.  (External hubs already=
+ enforce
+> a 100 ms minimum via hub_power_on_good_delay().)  When _PRR._RST has been
+> exercised the device must also complete its full power-on sequence (GPIO
+> de-assertion, internal oscillator start, firmware load) before USB
+> enumeration begins.  The 100 ms sleep enforces the spec minimum and gives
+> the device adequate settling time.
+>=20
+> Tested on a Dell laptop with MT7925 Bluetooth (idVendor=3D0489,
+> idProduct=3De139) whose BT_RST GPIO was stuck low.  With this fix the
+> device recovers autonomously at boot without requiring a G3
+> (mechanical power-off) cycle.  The relevant dmesg sequence:
+>=20
+>   [    1.448491] usb 3-10: new high-speed USB device number 4 using xhci_=
+hcd
+>   [    6.813942] usb 3-10: device descriptor read/64, error -110
+>   [   22.685978] usb 3-10: device descriptor read/64, error -110
+>   [   22.901715] usb 3-10: new high-speed USB device number 5 using xhci_=
+hcd
+>   [   28.317963] usb 3-10: device descriptor read/64, error -110
+>   [   44.189949] usb 3-10: device descriptor read/64, error -110
+>   [   44.294065] usb usb3-port10: attempt power cycle
+>   [   44.872709] usb 3-10: new high-speed USB device number 6 using xhci_=
+hcd
+>   [   44.888293] usb 3-10: New USB device found, idVendor=3D0489, idProdu=
+ct=3De139, bcdDevice=3D 1.00
+>   [   44.888318] usb 3-10: Manufacturer: MediaTek Inc.
+>=20
+> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+> Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+> Link: https://patch.msgid.link/20260706080117.3754550-1-acelan.kao@canoni=
+cal.com
+> Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
+> ---
+> This was sent last cycle but got no feedback except for my review comment.
+> I think we should bring it forward this cycle.
+>=20
+> Changes from v2:
+> * Rebase on 7.4-rc1
+> * Link to v2: https://lore.kernel.org/linux-usb/20260706080117.3754550-1-=
+acelan.kao@canonical.com/
+> ---
+>  drivers/usb/core/hub.c      | 14 ++++++++++
+>  drivers/usb/core/usb-acpi.c | 68 +++++++++++++++++++++++++++++++++++++++=
+++++++
+>  drivers/usb/core/usb.h      |  3 ++
+>  3 files changed, 85 insertions(+)
+>=20
+> diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+> index 199d3f535a891..72da7aea94cc4 100644
+> --- a/drivers/usb/core/hub.c
+> +++ b/drivers/usb/core/hub.c
+> @@ -5621,11 +5621,25 @@ static void hub_port_connect(struct usb_hub *hub,=
+ int port1, u16 portstatus,
+> =20
+>  		/* When halfway through our retry count, power-cycle the port */
+>  		if (i =3D=3D (PORT_INIT_TRIES - 1) / 2) {
+> +			int prr_reset;
+> +
+>  			dev_info(&port_dev->dev, "attempt power cycle\n");
+>  			usb_hub_set_port_power(hdev, hub, port1, false);
+>  			msleep(2 * hub_power_on_good_delay(hub));
+> +			prr_reset =3D usb_acpi_port_prr_reset(hdev, port1);
+>  			usb_hub_set_port_power(hdev, hub, port1, true);
+>  			msleep(hub_power_on_good_delay(hub));
+> +			/*
+> +			 * USB 2.0 spec =C2=A77.1.7.3 requires at least 100 ms
+> +			 * between VBUS power-on and the first reset for power
+> +			 * settling.  hub_power_on_good_delay() on an xHCI root
+> +			 * hub returns bPwrOn2PwrGood * 2 with no minimum floor,
+> +			 * which can be as little as 20 ms.  When _PRR _RST was
+> +			 * also exercised the device must complete its power-on
+> +			 * sequence before enumeration; enforce the spec minimum.
+> +			 */
 
-   for s in $(seq 194 206); do
-       ping -n -q -c 400 -i 0.01 -W 1 -M do -s $s <peer> | tail -2
-   done
+Nothing xHCI-specific about it. It seems hub_power_on_good_delay()
+used to enforce this, but that has been disabled on root hubs for some
+reason by 90d28fb53d4a5 without updating this caller.
 
-Result on one link, both directions, 400 echoes per size and run:
+If next iteration resets the port before 100ms passes then it's a USB
+spec violation in all cases, not only for this device, isn't it? And
+I suspect that nobody who reaches this point would mind an extra 80ms
+of delay by default - this is not a "fast path".
 
-   ping -s    IP length   7.3.6 (1st)   7.0.14-30     7.3.6 (2nd)
-   194-198    222-226     0 lost        0 lost        0 lost
-   199-202    227-230     1599/1600,    1600/1600,    1599/1600,
-                          1598/1600     1600/1600     1599/1600
-   203-206    231-234     0 lost        0 lost        0 lost
+Was the delay seen to make a difference for this device?
 
-For 7.0.14-30 both ends of the link were booted into that kernel, so
-this does not look like a regression between 7.0 and 7.3. The two
-kernels also come from different bases (see Setup): the 7.0 kernel is
-Ubuntu-based, the 7.3 kernel is built from the upstream stable
-branch.
+Regards,
+Michal
 
-The practical impact: TCP segments of these lengths need
-retransmissions, and a lost segment is often lost again on
-retransmit, so connections stall for seconds to minutes while the RTO
-backs off. In our case this breaks the Ceph monitor quorum, because
-the monitors regularly exchange 176-byte TCP payloads (IP length 228).
-
-Setup
------
-- 7 identical hosts: GMKtec NucBox K11, AMD Ryzen 9 8945HS,
-   BIOS 1.04 (2026-05-14).
-- Both USB4 host routers per host are used: AMD "Pink Sardine"
-   USB4/Thunderbolt NHI #1/#2 [1022:1668] and [1022:1669] (PCI c9:00.5,
-   c9:00.6), generation 4, retimer 0x7fea:0x1032.
-- The hosts are cabled as a ring of 7 host-to-host USB4 links
-   (thunderbolt_net, MTU 65520, IPv4 forwarding, OSPF via FRR).
-- Kernels: Proxmox VE 7.3.6-1-pve (also seen on 7.3.5-1-pve), which
-   according to Proxmox is built directly from the upstream stable
-   branch on kernel.org rather than from the Ubuntu kernel, and
-   7.0.14-30-pve, which is still Ubuntu-based. We have not tested a
-   plain kernel.org build or current mainline ourselves.
-- Module parameters are the defaults: thunderbolt asym_threshold=45000,
-   bw_alloc_mode=Y, clx=Y, dma_credits=14, dprx_timeout=12000,
-   host_reset=Y, start_icm=N, xdomain=Y; thunderbolt_net e2e=Y.
-- Default qdisc fq_codel, no tc filters.
-
-Single-segment test
--------------------
-We also used a small test tool (Python, standard library only; we can
-send it): a TCP client with TCP_NODELAY sends one message of N bytes
-and waits for a 1-byte reply before the next one, and records per
-message whether tcpi_total_retrans increased. A UDP sender with DF
-sends datagrams that the receiver verifies. Packet captures confirmed
-one segment per message with the intended length. Results on 7.3.6-1,
-6 paths (4 direct links in both directions, 2 forwarded via one
-intermediate host), 100 messages per size, payload pattern
-(random/fixed) and path:
-
-   TCP payload   IP length          affected (retransmit or no
-                                    reply within 3 s)
-   168-174       220-226            0 / 8400
-   175           227                116 / 1200
-   176           228                150 / 1200
-   177           229                158 / 1200
-   178           230                152 / 1200
-   179-184, 96, 512                 0 / 9600
-
-   UDP, IP length 227-230: 254 of 4800 datagrams lost (5.3 %)
-   UDP, IP length 222-226 and 231-234: 0 of 10800 lost
-   No datagram arrived corrupted.
-
-281 of the 576 affected TCP messages got no reply within 3 s; the
-capture shows up to 10 transmissions of the same segment.
-
-With both ends on 7.0.14-30 the same test on one link gave, for IP
-length 227-230: TCP 116/800 and 104/800 affected (7.3.6: 66/800 and
-80/800), UDP 19/800 and 34/800 lost (7.3.6: 37/800 and 38/800);
-all other lengths 0.
-
-An earlier UDP sweep over IP total lengths 44-9028 bytes (one
-datagram per size, 14 link directions) showed losses only at 227 and
-229. We found no second affected length range up to about 9000 bytes.
-
-Observations
-------------
-- All links and both directions are affected, on both host routers.
-- Random and fixed payload behave the same in the single-segment test
-   (274/2400 vs. 302/2400 affected TCP messages).
-- Echoes of the same size sent back to back (ping) are lost almost
-   every time. Datagrams of the affected sizes interleaved with other
-   sizes at 5 ms spacing are lost in about 5 % of cases, and an
-   already lost TCP segment is lost again much more often than a first
-   transmission. So the sequence of frames seems to matter, not only
-   the length. We do not know why.
-- On 5 of 6 paths the loss times of the affected UDP datagrams cluster
-   with a period of about 200 ms.
-- Disabling TSO, GSO, tx-checksumming and scatter-gather at runtime on
-   all interfaces did not change the loss (52-minute A/B/A run).
-- CLx should not be involved, since tb_port_clx_supported() returns
-   false for XDomain ports.
-- With the 14-byte Ethernet header and the 12-byte thunderbolt_net
-   frame header the affected frames are 253 to 256 bytes long. We do
-   not know whether this is related to 256-byte boundaries in the
-   USB4 transport; we only mention it as an observation.
-
-We are happy to run more tests: a current mainline kernel, e2e=N,
-debug options, or patches.
-
-Thanks,
-Karl Fussmann
-
--- 
-THERAPIEZENTRUM M. THIERBACH
-
-Standort Neue Mühle           Standort Königs Wusterhausen
-Zernsdorfer Str. 14           Heinrich-Heine-Str. 58
-15711 Königs Wusterhausen     15711 Königs Wusterhausen
-
-Tel- 03375 - 214 02 61        Tel. 03375 - 290 833
-
-                 www.physiothierbach.de
-
-Hinweise:
-
-Diese Nachricht und jeder übermittelte Anhang beinhaltet vertrauliche Informationen und ist nur für die Personen oder das Unternehmen bestimmt, an welche sie tatsächlich gerichtet ist. Sollten Sie nicht der Bestimmungsempfänger sein, weisen wir Sie darauf hin, dass die Verbreitung, das (auch teilweise) Kopieren sowie der Gebrauch der empfangenen E-Mail und der darin enthaltenen Informationen gesetzlich verboten ist und gegebenenfalls Schadensersatzpflichten auslösen kann. Sollten Sie diese Nachricht aufgrund eines Übermittlungsfehlers erhalten haben, bitten wir Sie den Sender unverzüglich hiervon in Kenntnis zu setzen.
-
-Sicherheitswarnung: Bitte beachten Sie, dass das Internet kein sicheres Kommunikationsmedium ist. Obwohl wir im Rahmen unseres Qualitätsmanagements und der gebotenen Sorgfalt Schritte eingeleitet haben um einen Computervirenbefall weitestgehend zu verhindern, können wir wegen der Natur des Internets das Risiko eines Computervirenbefalls dieser E-Mail nicht ausschliessen.
-
-Bei den genannten Standorten handelt es sich um einzelne, unabhängige Unternehmen innerhalb einer Kooperation. Bitte wenden Sie sich, im Fall von Fragen, an das jeweils für Sie zuständige Unternehmen.
-
-
--- 
-Diese E-Mail wurde von Avast-Antivirussoftware auf Viren geprüft.
-www.avast.com
+> +			if (prr_reset =3D=3D 0)
+> +				msleep(100);
+>  		}
+>  	}
+>  	if (hub->hdev->parent ||
+> diff --git a/drivers/usb/core/usb-acpi.c b/drivers/usb/core/usb-acpi.c
+> index 489dbdc96f94a..bb1b5e8cdc15e 100644
+> --- a/drivers/usb/core/usb-acpi.c
+> +++ b/drivers/usb/core/usb-acpi.c
+> @@ -142,6 +142,74 @@ int usb_acpi_set_power_state(struct usb_device *hdev=
+, int index, bool enable)
+>  }
+>  EXPORT_SYMBOL_GPL(usb_acpi_set_power_state);
+> =20
+> +/**
+> + * usb_acpi_port_prr_reset - issue an ACPI _PRR reset on a hub port
+> + * @hdev: USB device belonging to the usb hub
+> + * @port1: port number (one-based)
+> + *
+> + * Some devices expose their hardware reset line via an ACPI Power Resou=
+rce for
+> + * Reset (_PRR).  When such a device fails to enumerate (e.g. because th=
+e reset
+> + * GPIO is stuck low), the USB power-cycle alone is not enough; the firm=
+ware
+> + * reset path must also be exercised.
+> + *
+> + * This function evaluates _PRR on the port's ACPI companion to obtain t=
+he
+> + * power-resource reference and then calls _RST on that resource to togg=
+le the
+> + * reset line.  It is intended to be called alongside the mid-retry VBUS
+> + * power-cycle already performed by hub_port_connect().
+> + *
+> + * Returns 0 on success, -ENODEV if the port has no ACPI handle or no _P=
+RR
+> + * method, or a negative error code on failure.
+> + */
+> +int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1)
+> +{
+> +	acpi_handle port_handle;
+> +	struct acpi_buffer buffer =3D { ACPI_ALLOCATE_BUFFER, NULL };
+> +	union acpi_object *pkg, *ref;
+> +	acpi_status status;
+> +	int ret =3D 0;
+> +
+> +	port_handle =3D usb_get_hub_port_acpi_handle(hdev, port1);
+> +	if (!port_handle)
+> +		return -ENODEV;
+> +
+> +	if (!acpi_has_method(port_handle, "_PRR"))
+> +		return -ENODEV;
+> +
+> +	status =3D acpi_evaluate_object(port_handle, "_PRR", NULL, &buffer);
+> +	if (ACPI_FAILURE(status)) {
+> +		dev_dbg(&hdev->dev, "port%d: _PRR evaluation failed: %s\n",
+> +			port1, acpi_format_exception(status));
+> +		return -ENODEV;
+> +	}
+> +
+> +	pkg =3D buffer.pointer;
+> +	if (!pkg || pkg->type !=3D ACPI_TYPE_PACKAGE || pkg->package.count !=3D=
+ 1) {
+> +		dev_dbg(&hdev->dev, "port%d: _PRR returned unexpected object\n",
+> +			port1);
+> +		ret =3D -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	ref =3D &pkg->package.elements[0];
+> +	if (ref->type !=3D ACPI_TYPE_LOCAL_REFERENCE || !ref->reference.handle)=
+ {
+> +		dev_dbg(&hdev->dev, "port%d: _PRR element is not a reference\n",
+> +			port1);
+> +		ret =3D -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	status =3D acpi_evaluate_object(ref->reference.handle, "_RST", NULL, NU=
+LL);
+> +	if (ACPI_FAILURE(status)) {
+> +		dev_dbg(&hdev->dev, "port%d: _RST evaluation failed: %s\n",
+> +			port1, acpi_format_exception(status));
+> +		ret =3D -EIO;
+> +	}
+> +
+> +out:
+> +	kfree(buffer.pointer);
+> +	return ret;
+> +}
+> +
+>  /**
+>   * usb_acpi_add_usb4_devlink - add device link to USB4 Host Interface fo=
+r tunneled USB3 devices
+>   *
+> diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
+> index a9b37aeb515be..4d3dc3bd881b2 100644
+> --- a/drivers/usb/core/usb.h
+> +++ b/drivers/usb/core/usb.h
+> @@ -211,7 +211,10 @@ extern int usb_acpi_register(void);
+>  extern void usb_acpi_unregister(void);
+>  extern acpi_handle usb_get_hub_port_acpi_handle(struct usb_device *hdev,
+>  	int port1);
+> +extern int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1);
+>  #else
+>  static inline int usb_acpi_register(void) { return 0; };
+>  static inline void usb_acpi_unregister(void) { };
+> +static inline int usb_acpi_port_prr_reset(struct usb_device *hdev,
+> +					  int port1) { return -ENODEV; }
+>  #endif
+>=20
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20260706080117.3754550-1-acelan.kao@canonical.com
+>=20
+> Best regards,
+> -- =20
+> Mario Limonciello <superm1@kernel.org>
+>=20
