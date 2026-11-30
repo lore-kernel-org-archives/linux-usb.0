@@ -1,83 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029534;
-	b=J6ajmbls18vepQa4DRPHftZLD1ujvnULgohXMGZypPJ8DthQwQ0wxFV/WbrAU814QSVP
-	 uOUatjAqtYwdVhOFAqzSiAvSKax5pS2Xol5P5XAZ6FuN82QYHn+yxyaIv2qgBCnQlMk2d
-	 MnrSZ44Y5MmPUiavzzivlde4TiPI/2DBZl0snQkJVsHLLH+UztLlpkQh++S0gUDHazNWc
-	 4bHmrhzneazbzMiqAAz96RXEPa0qIUcBJoH3amP9q0y7KG42VGL2Zj9dSxTjjFIhq9+tC
-	 jT5qsNkiBiYbaRZCvgwSsmVNvKuPgdHuYf48B4SGodS/iHWheul1O5mJLG1pnijMJRw==
+	t=1796029708;
+	b=sxf6BVi6JNmQZa1/WWoiqIGkvHAodl/wtcjg7DMSWxtXw5jYn8q3n2S9l9DfAkILe9Nk
+	 1tCOwCcpxONNhSTFYcGMw+vCESt/jw/IlIZwQjd+I/F7rvnAzu20dJhnLBcqTUYv5mo/G
+	 v/HBBoP+TYXSFK7NjJSSML2wS5OLNoUtdweJEbcdbtRH4Gtl8kPw/rmnasKYD5WY/Noq2
+	 t8R4lTyeKqmHNI17LJ3c7JBi0+Nph5ASs5ZF3fowH6HieBvG98m+O8k96U6LfhAVhvyrs
+	 CuSrD/qJ1Qd2VVzbA0vWAEbMtfV5E4aAakCE4nacxfNiVH5Nl8xjTm3ntsGHfX5Iruw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-	b=LcLyCjWcIqFkOVKIU5dhZDWAds6lOUghw568TlG2sqrMCaDh0jJfNJKGfF2COTdVTRFR
-	 790kPQ9kpfEpXV2Ir30xflAZHlPu2L9+FBjeYEeGA1MTOqk9D3cXiEZ8rKzxAXsjKusaR
-	 itOCBS3csOb5Ey8reS0On7YBniadn6lM052NB5jODC+ZA+iZWwh8VqqDWCyjt0/o9MsMO
-	 EcoRdsEi/JrCZIaY/USdas6Zq7uE6tfYBbWMUG+SvSHhbABDWc6HuFil9ZEZYL9uOAB4S
-	 7TMAjOxzrDTxnCYAh6aAnRwZf2+MXodPSWji5EO5Wtzj+OwhfMtwA5rRcuGXpql5Jmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aLs9LNZRlkEYl8j6UagRKxTgzWVWWBbx50TycLahuUY=;
+	b=KZmvq2fOSRtbUSUGLgadKPHyswkYSNSptZFCTnpmQnT9f22sHwP0RAzOeXkhTPPRkqPM
+	 Z0cvV74EeSnJINGg3Yy37uSrpxalbU3Dwy8uHeyK12ccthqUDLPL/teF08Kl7iTSE0EZ7
+	 ndJwikIGsIXGJVI/GLNnmE4Rs48tW8FCfBCypEDXjCMqx4wv3cA7oD6Q4bH8FHj/lcBmA
+	 gNBPOpSrJ9PIy/oy6lZBx3v/9zMxQ1MomeNiaYN19eUi/VUDohT7R/PYXjG5S97E2nRCE
+	 HSZG1to7k5k/3NAiL22vLGr6ToyyU4XBhvMRJVj5mWsc5vwPnE/qUWa5Mt+yIUh/L0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TodxY/nG";
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B3606A31C;
-	Mon, 30 Nov 2026 09:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C85606A325
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C85606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TodxY/nG
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1636376766b.2
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 01:08:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796029534; x=1827565534;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-  b=D65MgCRlJKrVlkWafXaXQdxvaBEnfNzWgc16Q63lzjoq3hNBMYIh2llk
-   ac4nxCgYvhm9ktM0ihxfnvDbACdWKdstG4Icbm/YcLBoJsJGWYyf9QKTF
-   ISjwz1tUxU7RY/91lkpHBZ27Ph4e3Ti0ABTvoXtja29EQ+1KEV9INttyu
-   FA43yvIhTDehy7RaZosdNP3DiuPssISarcD2j1YIX2HUtU5tQLjZsmVDY
-   KRXHueP5no0Alc02pgVjF0NtBvuO3nyfRjoSF3QYwVjw4j7ArlMLKfgOm
-   Di2TMSazsS4AKT6RRYazHFYJqNib5l8Z5vcCWHujv3MsS9+N+yldUgex+
-   Q==;
-X-CSE-ConnectionGUID: TukKxLTJQA2kdtDpVZpvUQ==
-X-CSE-MsgGUID: qddk7G3/RzS37GvhiOkG+Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4839492"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4839492"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:33 -0800
-X-CSE-ConnectionGUID: 3RG7P5OlTraiFQ8OSgn16w==
-X-CSE-MsgGUID: 2q33vE3nSjGK5XBXNb8IPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13205778"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:31 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 7952111FBCC;
-	Mon, 30 Nov 2026 11:05:38 +0200 (EET)
-Date: Mon, 30 Nov 2026 11:05:38 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] usb: misc: usbio: validate endpoint maxpacket sizes
- in usbio_probe()
-Message-ID: <aw08Yowm9UFW7jNf@kekkonen.localdomain>
-References: <20261125222828.1452483-1-elkin@google.com>
- <20261125222828.1452483-3-elkin@google.com>
+        d=gmail.com; s=20260707; t=1796029706; x=1796634506; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aLs9LNZRlkEYl8j6UagRKxTgzWVWWBbx50TycLahuUY=;
+        b=TodxY/nG7qVkl5G1aSpNJXxj9Jbv4NnrXrBcy73KR+7wxPbVN+964Bg4k55AA22rw7
+         7YHjNO3mA6dkzQU5daMjGky59Rv2BjXNA+855AISKP/ODFf4NlRMZZ8EHW8NmwLRtR9l
+         3t1JAJWm4Dtp/j8PhsREmltDU7kLaHQPM/nm+EA0UwKjj86EYJe4zTAS5JZZXjdPKAk6
+         a+UCNzMHZZFGO3Fyh+253x9yPV//PZ3g7jbhEWWQ+VhfY1D6idrE8g5yOUIwC2cRoknD
+         HInqzSyTo2xqD/d3MpyPXT+oRpOpy0/+MQ+N99K7jlEX8cFYKCxJB8+MpRGNxb4AeMXU
+         rgOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796029706; x=1796634506;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aLs9LNZRlkEYl8j6UagRKxTgzWVWWBbx50TycLahuUY=;
+        b=ZJywzUuHHplRnxRooE1Hy1UM2ghfWHh51EmhhDSMwQDTeNMk6cmofHMLRS1F5vS8EB
+         +rj9MiPogNiLutQ5U42DdaBeXJl4eZ3d9mPNApKYgh0QT0JpaIcAj6AlCX7D4EVro3IH
+         5CWU5XOaib2hjPe2WqjooA/xIiY0UJZ4NbdPS0oXqkEoqt1eYI9URtapMsbfgQ9lleoN
+         Ehq3UlrA3oE9r6BN7HpAheI4EN1tZl5sv9JhUF8rnShCGfTBKAwVmWkwOpD9auItH1qX
+         dtatr6SvOTvtxeVblHL1m25Bm8AijloUykWt2mG/k2oIkg8DJvLJ0XT014dBHgKReILA
+         ks0Q==
+X-Forwarded-Encrypted: i=1; AL+hErH+EqzAQI8bk0Am+znjInBtNY89vlyBwMOsw9A1ng69271+iJ/zOlvXn0kJ+hB5q7R7EYbwuzPIRxk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bqDvHviCZhoAJVKKgqP1OiovMY/jWHuMZWWhtqG0FTAy637WT
+	NnYmj57rd0Dnb+r6yU9JiD9XXXLFo+5M5c+sIEWNTj7GztkARytFUV2F
+X-Gm-Gg: AZFdTZdeEKzCekrlswPlNGsHBal+iV5yJ6r+EVmW9/mJEXiRSC5lWGitD9fW3GhQcSq
+	JLxhhwMuTDI7ZD/k06NPQ4hNGx00F+SpVVz6eaF/eh6qbKLlgnJKK51pWHnp22AAl2CCOTFd9d8
+	qSq8kMAxPmwO+XFBRGtpcUdNNn7hzXtr16FL0tUMV2m5vwaNFikN5a81U61QHecJb9C56a3jAol
+	+HizwbRMfl99KdDwZapX+tb2Vqbf1LyQXynxE/ous/Nk83L8ntZRWyBbGU5fBdGJdS6XoJzfa+O
+	8k33BqBfDedRd+SWFGXqH+WhOO4BgQ5CpHmkhw1JNjBbT+rMJEGnQpxJ6G9KmUXEzFX+7Ix8pih
+	njIlorW6kIewMAahwBAh85XqrLdz4tRanYVXQp9LljwhA7pzcB1bxLxJ4oY7qiJf6P6LfeeCiBi
+	ury+eGG14gB0BPGwthnNEhtV+Ce60fx0DBghW/2pAXpKKWTKf9ktFqiTCKTNlPPA0SS8Olj1aq4
+	xi0fQP8Wf/DaCQ2qWiyDuh6eytWYE2/NbbmmTDx7r3JeUYSlxM+4IY3997DzgUM+kKUD4eHytzy
+	rH65fuH7f+g4uXt5UqfxiJP26Ows1Ycxd5KYGcc=
+X-Received: by 2002:a17:907:3cb:b0:c51:40e:847c with SMTP id a640c23a62f3a-c513a84ab4emr1634539066b.23.1796029706178;
+        Mon, 30 Nov 2026 01:08:26 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm65464539f8f.8.2026.11.30.01.08.25
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Mon, 30 Nov 2026 01:08:26 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:08:29 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 02/10] xhci: check for halted host before accessing virt
+ devices in xhci_check_args()
+Message-ID: <20261130100829.6eab5258.michal.pecio@gmail.com>
+In-Reply-To: <20261127121755.281420-3-mathias.nyman@linux.intel.com>
+References: <20261127121755.281420-1-mathias.nyman@linux.intel.com>
+	<20261127121755.281420-3-mathias.nyman@linux.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -87,68 +98,90 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125222828.1452483-3-elkin@google.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Elkin,
+On Fri, 27 Nov 2026 14:17:47 +0200, Mathias Nyman wrote:
+> xhci_resume() may halt and reset xHC. It then frees all virt devices
+> without holding xhci->lock, before the host is reinitialized and
+> started again.
 
-On Wed, Nov 25, 2026 at 10:28:28PM +0000, Elkin Cruz wrote:
-> usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-> USB descriptor maxpacket sizes without verifying that each buffer can
-> hold its packet header. A malformed USB descriptor with a smaller
-> maxpacket size causes unsigned underflow in length checks and buffer
-> overflows in usbio_ctrl_msg() and usbio_bulk_msg().
+It seems it could take this lock, if debugfs_remove() is factored out.
+
+> xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
+> for a halted host after it has dereferenced the virt device.
 > 
-> Reject devices whose control or bulk endpoint maxpacket sizes are
-> smaller than sizeof(struct usbio_ctrl_packet) or
-> sizeof(struct usbio_bulk_packet), respectively.
-
-I'd use another error code to signal this, e.g. -EIO or -ENXIO. -ENODEV
-really says there's no device, and in this case the device is there (but
-happens to be behaving somehow badly).
-
+> If an URB is submitted while the virt devices are freed, this can lead
+> to a NULL pointer dereference, or a use-after-free of a virt device
+> whose rings and contexts were already freed.
 > 
-> Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
->  drivers/usb/misc/usbio.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-> index 6142a32c18a9..c9f22b600333 100644
-> --- a/drivers/usb/misc/usbio.c
-> +++ b/drivers/usb/misc/usbio.c
-> @@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  
->  	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
->  	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-> +	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-> +		return -ENODEV;
->  	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
->  	if (!usbio->ctrlbuf)
->  		return -ENOMEM;
-> @@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->txbuf_len = 63;
->  	else
->  		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-> +	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
->  	if (!usbio->txbuf)
-> @@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->rxbuf_len = 63;
->  	else
->  		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-> +	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
->  	if (!usbio->rxbuf)
+> This is possible during runtime resume. Userspace can allow a device
+> opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
+> still submit URBs to it.
 
--- 
+Interesting, is usbfs supposed to allow this?
+
+It seems the main mechanism preventing submission to suspended devices
+is udev->can_submit, which is only tested by usb_hcd_link_urb_to_ep()
+after a lot of HCD code has already executed and (somehow) survived.
+
 Regards,
+Michal
 
-Sakari Ailus
+> Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
+> set under xhci->lock by xhci_halt() before the virt devices are freed,
+> and cleared only when xhci_start() starts the host again.
+> 
+> Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
+> Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+> ---
+>  drivers/usb/host/xhci.c | 18 +++++++++++++++---
+>  1 file changed, 15 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+> index 6e0729a07e5f..b3df40f22d55 100644
+> --- a/drivers/usb/host/xhci.c
+> +++ b/drivers/usb/host/xhci.c
+> @@ -1514,6 +1514,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+>  	}
+>  
+>  	xhci = hcd_to_xhci(hcd);
+> +
+> +	/*
+> +	 * Check halted before touching virt devices. Resume halts the host and
+> +	 * frees all virt devices without xhci->lock if it needs to be reset.
+> +	 */
+> +	if (xhci->xhc_state & XHCI_STATE_HALTED)
+> +		return -ENODEV;
+> +
+>  	if (check_virt_dev) {
+>  		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
+>  			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
+> @@ -1529,9 +1537,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+>  		}
+>  	}
+>  
+> -	if (xhci->xhc_state & XHCI_STATE_HALTED)
+> -		return -ENODEV;
+> -
+>  	return 1;
+>  }
+>  
+> @@ -4132,7 +4137,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+>  	if (ret <= 0 && ret != -ENODEV)
+>  		return;
+>  
+> +	/* Halted host returns -ENODEV before virt device is checked */
+> +	if (!udev->slot_id || !xhci->devs[udev->slot_id])
+> +		return;
+> +
+>  	virt_dev = xhci->devs[udev->slot_id];
+> +	if (virt_dev->udev != udev)
+> +		return;
+> +
+>  	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
+>  	trace_xhci_free_dev(slot_ctx);
+>  
+> -- 
+> 2.43.0
+> 
