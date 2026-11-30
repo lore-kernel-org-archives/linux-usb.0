@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036278;
-	b=h2LCe8ygre+sMvh+fY2o1VRKpM3Zv9o+DZg7oHymQjmb48YXC7U8T8mSth13VtHvQ0Nt
-	 /yrg0eZvvBzJRMF7RKqtoxovrTWcfYYqdqXd1lIvR1yaI+Imn8ItrmnceLzBVydMFIiQ1
-	 C99q6K0v3alDfWSTrZekCoYGvquXroc/1qZHGcntThlNyMtOPSIAE0c86gG6/j2OWWkmu
-	 waOfezCj6yX3FnFeFxL3mmH9R1GFXfEQxBpAu3vjdiyqQ40vsOQTyCrXhTle40wzzdixA
-	 vqMmqztb2kbEcx/8cCATIpAUnqJvxCiG/8rrOisxILgk7JngjUoKoCJ5SpZ1GSOjGuQ==
+	t=1796036271;
+	b=G5wPC68C5G1SebWm9gaiDgaREoASTzEJsIS1OdBlPwytjmxGQzTOAccTTCzUwn3CCn9c
+	 QLAn2O0lpVsLLekUyWKm35TyY++ZFHfPKRyLbhBL1klR7dM+XyAskXMzL/1Jdupf0J2Zs
+	 DmP+4uWd/fK6WpEQmBhV6GQE/brlFv+P0wXQDXzfO6dRZKWLPfBXcZ18xxpocKsNw+jD+
+	 yI+7KI2IMea6wqB07C55AFKMTauVAiaUj13rmY/wwMN5pjprPcZE2cPcc5XnmnJgjEyAS
+	 hlGFG97l5Pv0Kq4XJh3U1tqsZGEUTHhuVPzGNNg1ODUm/pP4JMZKFNe38DgUnG9yKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036278;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-	b=oc8OFjWaJp1kt+OheFiI/Qfi2lWQQz1J3+2G23PRiHPVsx2ViVHPsrJ2Jlwy3UIPQgA8
-	 vOvDAmHA4yc42XMpDatJMeMc6Vda/d6Z1ln2m28EJnI4FVL7LuBbD6LBxQOsTfOlP/8BI
-	 DK4IlkI2WemgwohteY/zmzuzJfDwxpQ6W0lHdyW2A1qmnbQob3dmIQSLXCOY4vHQvVSVi
-	 Sk29EEZz53p0lsREUnap6O8CF6FB6Xjn7LIYTCqiR1t0RCxPD2x0idtv8IpXQ4t6Y0mR2
-	 p+SNwiogQh+/fwm59/rL/xhyEqoxYrF5Tav485AV9hGNtRSa8pJz8MaywZADM/XIKBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036271;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=J+yDxdJggCRqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=;
+	b=U+X1QN6JgY21k5Eju6VD/S3u4eAhQR8KogAyD8N3cJ7/QpbBHjU7m0JyDcurVlvoVj9q
+	 qgOdFLGBsEaEJhlnKUVlFiW7j+1ZN5BEPdyqpgSGHq2oF9EqRGzRkHDx9oLqJpexpcGlp
+	 aoWddi5d5wiBdytoD/Yw2fElEb8v+M4xDjFArZ9bi8fDP+xnP/L70PPhk6d5dRs1DQ0of
+	 37tXh+HpU4sMYrQT5vUNxqIOZvQCuiMXT/nLiIxhtfAyTVxVcRRKsI4+0009Mthg5wDeg
+	 ZIVFmlk7M9OqyWBK6fxGiS3OsoDm7CUc6Ub1JtKOa1DF7EmQaTqhK9PJi625DioMuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eyad/c+u";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8706A606A32C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 10:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8706A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyad/c+u
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb606491faso53688375e9.3
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 02:57:57 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E4A0606A327;
+	Mon, 30 Nov 2026 10:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036276; x=1796641076; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-        b=eyad/c+ueYLPYqrXhx/uSz17q7UAdy6eXQ1NTU0/VUNVeu7nQJ4TF/qpGFUG3HYBJ4
-         FTFOatMuoQI/q5AvfPVC8I+JLPc6HPB7L8YmomqKcq4eb94GbuHPL0OE2laxM81z5mjx
-         k9VuIvBPLGincTqPgu2VPhygGRNvSPkXYE2MMZjhGNzrg0dA8u+2xyWeiKblZrJGsVGr
-         jv4kC8nkNuiDPJO+ii25g0agZrE/Y/a6WaN77ukABsrykqnBPFhM9dAkL0dSH3daFurg
-         HkZsjlB89uV3bs1Uw6MsLulEIzeCCM3YaIjF1UqqDPfKf258W2mtBQoLWwwY6Smqb8TE
-         nv6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036276; x=1796641076;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-        b=1FfS51hNQaNIcWO0JlXRkidrUZt8iU9ANbS24SlMbnuCxOEIm79eFWTF7zVrUm+8RN
-         FCfb5L398W/8XQUqcsm09EG0VrcjqkXIZMyHuEmHLcqQyvwUlknr/npOSJWkTdRSFIV1
-         qtwcPRJri2nCfL0eI4k1VUql5ZU2eJBg2E1kr5iX7HxLT14P3TxPQylblRiONeWIeD89
-         3IxHEXOY5AHjQzms6R/T2iY55xgaG4EH3NiKTKMVyblSkmkIGMc8GfYjbLHKMcxgxJuw
-         xLAoqIsOs97NTcFZ9jz6VcwV+lXdkglMXPr5SCXo8e/2841n8lMx3z8eWcrEsl+0zkdp
-         P9Fg==
-X-Forwarded-Encrypted: i=1; AL+hErEla/fKKbfgbQSX7z7VsYE33Bl0mob50BTApxV+9V2FrAVU/zzcjPXwe7OPhp0RnIAflC941Iv6BiU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sBnG/G8bIQ6PrSakkLn44T8Jky32Y9Ptwy9TrgYEfPQiFPE0X
-	hJhUNGVAUxsn9FrBu1rWI4f00CGymYtPi4qNi9b98Ez3Xuu++jcxfFCO
-X-Gm-Gg: AZFdTZccjhVjWNKL8cveAvVepEkZqvVXX6e8/ep/qmewJD0vjhoLnHM0Dp4p9VonJsp
-	eZEZI8SROcrtpG7M/qd1++L8Q+rVnWwQwZRDiYwx74uDW9esSbyfGR4Ob1olwB6ch5vixdtPFP7
-	+vCpaTmRfb8n907Taxy1Mis4YXP98GAjzJOwsTe22KsfrgO711KBdCWAZsIbuKpXUzNOT3rEhfg
-	6yu/F+uRe911MSEd4Ezcgonl20fiBy+aVrX+9iYjQkE2l3UQxyzUAwMiXI6F4GI5zdWIZYEOlmM
-	YBwNaaL+dL/OAgp41zn19HWYnXU4OqZfeFn4AWIgXN/fi44OkedyDw6DAQlRBVVEaja0kywODnt
-	2NS5Pfq6ojtxidEYmo48UOmkcAYrCJFxH5P5XyUouQ02BTiC/9DjfskVqWXtEFk18Lf4Gybdleo
-	MvBjnaQXN6JHg56/sLu27MiPID1zFsAAKqNK+3bCtBCXJoYoo3hcZAbH6TDK7WOTsYzRNwM1rPU
-	j8+KHpherQxYlVMavvMM1cot/D94WZiTwtahcf/YRUhelN59F5eHG3V7lkkK5WaoPSEVr7vCr//
-	BG3rJdLry6PXgS9BOK7A00yqPMbLIrgB89pdSPw=
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr662722265e9.14.1796036275686;
-        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8960068fsm372314855e9.4.2026.11.30.02.57.54
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:57:53 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Mario Limonciello <superm1@kernel.org>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=J+yDxdJggC
+	RqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=; b=DW3+ZaVOz33EwcJ1yZa+gND07q
+	8K4jeMV+GPYVdcevrXgfVjwb2xRFFGvxOuk+jVdpoNaFXIQ73mw9Vjzy87nZ+6yF
+	zxTprvbappJ2DdEtkq46pF8n8LgRMsFGd/qTAYj6JoRXyijh/lhX4UkhrlwUiSGZ
+	8ycfxB4SpkFj/TtCY=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkD2GwKgVg1rv9loAg--.4110S2;
+	Mon, 30 Nov 2026 18:57:36 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, "Rafael J.
- Wysocki" <rafael@kernel.org>, Mika Westerberg
- <mika.westerberg@linux.intel.com>, linux-acpi@vger.kernel.org, "Chia-Lin
- Kao (AceLan)" <acelan.kao@canonical.com>, Alan Stern
- <stern@rowland.harvard.edu>
-Subject: Re: [PATCH v3] USB: hub: call ACPI _PRR reset during port
- power-cycle on enumeration failure
-Message-ID: <20261130115753.5cb59dd2.michal.pecio@gmail.com>
-In-Reply-To: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
-References: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while active
+Date: Mon, 30 Nov 2026 18:57:35 +0800
+Message-Id: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,252 +58,158 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkD2GwKgVg1rv9loAg--.4110S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW7Jr1rpa
+	yY93y5tFWDXr4293ZxJr40vF1Yyw4kAF9rGFy8K3ySyr1aq34rKayIkwn0vFyFg3srJ34a
+	vFZ0vrWUGa1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8kb1UUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wACsN
 
-On Tue, 03 Nov 2026 00:08:43 -0600, Mario Limonciello wrote:
-> Some USB-connected devices (e.g. MT7925 Bluetooth on Dell laptops) expose
-> their hardware reset line via an ACPI Power Resource for Reset (_PRR)
-> rather than relying solely on VBUS cycling for recovery.  When the reset
-> GPIO gets stuck low the device stops responding on USB; a VBUS power-cycle
-> alone cannot recover it because the chip remains in reset regardless of
-> VBUS state.
+kobil_write() splits a command block into interrupt-out URBs of at most
+the endpoint packet size and submits the same port interrupt-out URB in
+a loop, sleeping 24 ms between submissions. The completion handler is
+empty, so nothing guarantees that the previous transfer has finished
+before the URB is reused.
 
-Could this be the widely-known "onboard Bluetooth fails to enumerate
-causing boot delays" issue affecting many different machines?
+A device may delay or NAK a packet, in which case the URB stays active
+and the next usb_submit_urb() call triggers a "URB submitted while
+active" warning, after which the packet is silently dropped. The driver
+also rewrites the transfer buffer and length of an URB that may still be
+in flight.
 
-> Add usb_acpi_port_prr_reset() in usb-acpi.c that, given a hub device and
-> one-based port number, looks up the port's ACPI companion handle, evaluat=
-es
-> _PRR to obtain the power-resource reference, and then calls _RST on that
-> reference to toggle the reset line.  The function is a no-op if the port
-> has no ACPI handle or no _PRR method, so it is safe to call unconditional=
-ly
-> for every port.
->=20
-> Wire it into hub_port_connect() during the mid-retry VBUS power-cycle
-> (at (PORT_INIT_TRIES-1)/2 iterations), calling usb_acpi_port_prr_reset()
-> *after* VBUS goes off and *before* VBUS comes back on.  The ordering is
-> critical: on the tested hardware the ACPI _RST method (MBTR._RST) drives
-> BT_RST low for 200 ms then high again.  If _RST is called after VBUS is
-> already restored the GPIO pulse races with device enumeration starting on
-> the live bus; the device begins asserting USB signals while still held in
-> reset and enumeration fails.  Performing the reset while the port is
-> de-powered ensures the GPIO pulse completes fully before the device is
-> given power and time to initialise.
->=20
-> After VBUS is restored, add an msleep(100) conditional on _PRR._RST having
-> succeeded.  USB 2.0 spec =C2=A77.1.7.3 (Fig. 7-29) mandates a minimum of =
-100 ms
-> between VBUS power-on and the first reset signalling for power settling.
-> On root hubs, hub_power_on_good_delay() returns bPwrOn2PwrGood * 2 with
-> no minimum floor; on the tested xHCI root hub bPwrOn2PwrGood =3D 10, yiel=
-ding
-> only 20 ms =E2=80=94 well below the spec minimum.  (External hubs already=
- enforce
-> a 100 ms minimum via hub_power_on_good_delay().)  When _PRR._RST has been
-> exercised the device must also complete its full power-on sequence (GPIO
-> de-assertion, internal oscillator start, firmware load) before USB
-> enumeration begins.  The 100 ms sleep enforces the spec minimum and gives
-> the device adequate settling time.
->=20
-> Tested on a Dell laptop with MT7925 Bluetooth (idVendor=3D0489,
-> idProduct=3De139) whose BT_RST GPIO was stuck low.  With this fix the
-> device recovers autonomously at boot without requiring a G3
-> (mechanical power-off) cycle.  The relevant dmesg sequence:
->=20
->   [    1.448491] usb 3-10: new high-speed USB device number 4 using xhci_=
-hcd
->   [    6.813942] usb 3-10: device descriptor read/64, error -110
->   [   22.685978] usb 3-10: device descriptor read/64, error -110
->   [   22.901715] usb 3-10: new high-speed USB device number 5 using xhci_=
-hcd
->   [   28.317963] usb 3-10: device descriptor read/64, error -110
->   [   44.189949] usb 3-10: device descriptor read/64, error -110
->   [   44.294065] usb usb3-port10: attempt power cycle
->   [   44.872709] usb 3-10: new high-speed USB device number 6 using xhci_=
-hcd
->   [   44.888293] usb 3-10: New USB device found, idVendor=3D0489, idProdu=
-ct=3De139, bcdDevice=3D 1.00
->   [   44.888318] usb 3-10: Manufacturer: MediaTek Inc.
->=20
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-> Link: https://patch.msgid.link/20260706080117.3754550-1-acelan.kao@canoni=
-cal.com
-> Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
-> ---
-> This was sent last cycle but got no feedback except for my review comment.
-> I think we should bring it forward this cycle.
->=20
-> Changes from v2:
-> * Rebase on 7.4-rc1
-> * Link to v2: https://lore.kernel.org/linux-usb/20260706080117.3754550-1-=
-acelan.kao@canonical.com/
-> ---
->  drivers/usb/core/hub.c      | 14 ++++++++++
->  drivers/usb/core/usb-acpi.c | 68 +++++++++++++++++++++++++++++++++++++++=
-++++++
->  drivers/usb/core/usb.h      |  3 ++
->  3 files changed, 85 insertions(+)
->=20
-> diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-> index 199d3f535a891..72da7aea94cc4 100644
-> --- a/drivers/usb/core/hub.c
-> +++ b/drivers/usb/core/hub.c
-> @@ -5621,11 +5621,25 @@ static void hub_port_connect(struct usb_hub *hub,=
- int port1, u16 portstatus,
-> =20
->  		/* When halfway through our retry count, power-cycle the port */
->  		if (i =3D=3D (PORT_INIT_TRIES - 1) / 2) {
-> +			int prr_reset;
-> +
->  			dev_info(&port_dev->dev, "attempt power cycle\n");
->  			usb_hub_set_port_power(hdev, hub, port1, false);
->  			msleep(2 * hub_power_on_good_delay(hub));
-> +			prr_reset =3D usb_acpi_port_prr_reset(hdev, port1);
->  			usb_hub_set_port_power(hdev, hub, port1, true);
->  			msleep(hub_power_on_good_delay(hub));
-> +			/*
-> +			 * USB 2.0 spec =C2=A77.1.7.3 requires at least 100 ms
-> +			 * between VBUS power-on and the first reset for power
-> +			 * settling.  hub_power_on_good_delay() on an xHCI root
-> +			 * hub returns bPwrOn2PwrGood * 2 with no minimum floor,
-> +			 * which can be as little as 20 ms.  When _PRR _RST was
-> +			 * also exercised the device must complete its power-on
-> +			 * sequence before enumeration; enforce the spec minimum.
-> +			 */
+Wait for the URB to complete before submitting the next chunk, stop
+sending the block when the transfer fails or times out, and do not
+restart the interrupt-in URB unless the block has been sent. Bail out
+if the port was disconnected while waiting, since the private data may
+already have been freed.
 
-Nothing xHCI-specific about it. It seems hub_power_on_good_delay()
-used to enforce this, but that has been disabled on root hubs for some
-reason by 90d28fb53d4a5 without updating this caller.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-If next iteration resets the port before 100ms passes then it's a USB
-spec violation in all cases, not only for this device, isn't it? And
-I suspect that nobody who reaches this point would mind an extra 80ms
-of delay by default - this is not a "fast path".
+---
+v2:
+- Check urb->status and stop sending the block when the transfer fails
+  or the URB is killed (for example at close).
+- Only restart the interrupt-in URB once the block has been sent.
+- Bail out if the port was disconnected while waiting.
 
-Was the delay seen to make a difference for this device?
+Note that kobil_write() already sleeps between chunks (msleep), so the
+completion wait does not introduce a new requirement on the calling
+context.
+---
+ drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 3 deletions(-)
 
-Regards,
-Michal
-
-> +			if (prr_reset =3D=3D 0)
-> +				msleep(100);
->  		}
->  	}
->  	if (hub->hdev->parent ||
-> diff --git a/drivers/usb/core/usb-acpi.c b/drivers/usb/core/usb-acpi.c
-> index 489dbdc96f94a..bb1b5e8cdc15e 100644
-> --- a/drivers/usb/core/usb-acpi.c
-> +++ b/drivers/usb/core/usb-acpi.c
-> @@ -142,6 +142,74 @@ int usb_acpi_set_power_state(struct usb_device *hdev=
-, int index, bool enable)
->  }
->  EXPORT_SYMBOL_GPL(usb_acpi_set_power_state);
-> =20
-> +/**
-> + * usb_acpi_port_prr_reset - issue an ACPI _PRR reset on a hub port
-> + * @hdev: USB device belonging to the usb hub
-> + * @port1: port number (one-based)
-> + *
-> + * Some devices expose their hardware reset line via an ACPI Power Resou=
-rce for
-> + * Reset (_PRR).  When such a device fails to enumerate (e.g. because th=
-e reset
-> + * GPIO is stuck low), the USB power-cycle alone is not enough; the firm=
-ware
-> + * reset path must also be exercised.
-> + *
-> + * This function evaluates _PRR on the port's ACPI companion to obtain t=
-he
-> + * power-resource reference and then calls _RST on that resource to togg=
-le the
-> + * reset line.  It is intended to be called alongside the mid-retry VBUS
-> + * power-cycle already performed by hub_port_connect().
-> + *
-> + * Returns 0 on success, -ENODEV if the port has no ACPI handle or no _P=
-RR
-> + * method, or a negative error code on failure.
-> + */
-> +int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1)
-> +{
-> +	acpi_handle port_handle;
-> +	struct acpi_buffer buffer =3D { ACPI_ALLOCATE_BUFFER, NULL };
-> +	union acpi_object *pkg, *ref;
-> +	acpi_status status;
-> +	int ret =3D 0;
-> +
-> +	port_handle =3D usb_get_hub_port_acpi_handle(hdev, port1);
-> +	if (!port_handle)
-> +		return -ENODEV;
-> +
-> +	if (!acpi_has_method(port_handle, "_PRR"))
-> +		return -ENODEV;
-> +
-> +	status =3D acpi_evaluate_object(port_handle, "_PRR", NULL, &buffer);
-> +	if (ACPI_FAILURE(status)) {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR evaluation failed: %s\n",
-> +			port1, acpi_format_exception(status));
-> +		return -ENODEV;
-> +	}
-> +
-> +	pkg =3D buffer.pointer;
-> +	if (!pkg || pkg->type !=3D ACPI_TYPE_PACKAGE || pkg->package.count !=3D=
- 1) {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR returned unexpected object\n",
-> +			port1);
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	ref =3D &pkg->package.elements[0];
-> +	if (ref->type !=3D ACPI_TYPE_LOCAL_REFERENCE || !ref->reference.handle)=
+diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
+index 4a622cf8e6ae..59fa951e34b8 100644
+--- a/drivers/usb/serial/kobil_sct.c
++++ b/drivers/usb/serial/kobil_sct.c
+@@ -105,6 +105,7 @@ struct kobil_private {
+ 	int filled;  /* index of the last char in buf */
+ 	int cur_pos; /* index of the next char to send in buf */
+ 	__u16 device_type;
++	struct completion write_done;
+ };
+ 
+ static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
+@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
+ 	priv->filled = 0;
+ 	priv->cur_pos = 0;
+ 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
++	init_completion(&priv->write_done);
+ 
+ 	switch (priv->device_type) {
+ 	case KOBIL_ADAPTER_B_PRODUCT_ID:
+@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+ 
+ static void kobil_write_int_callback(struct urb *urb)
  {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR element is not a reference\n",
-> +			port1);
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	status =3D acpi_evaluate_object(ref->reference.handle, "_RST", NULL, NU=
-LL);
-> +	if (ACPI_FAILURE(status)) {
-> +		dev_dbg(&hdev->dev, "port%d: _RST evaluation failed: %s\n",
-> +			port1, acpi_format_exception(status));
-> +		ret =3D -EIO;
-> +	}
-> +
-> +out:
-> +	kfree(buffer.pointer);
-> +	return ret;
-> +}
-> +
->  /**
->   * usb_acpi_add_usb4_devlink - add device link to USB4 Host Interface fo=
-r tunneled USB3 devices
->   *
-> diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-> index a9b37aeb515be..4d3dc3bd881b2 100644
-> --- a/drivers/usb/core/usb.h
-> +++ b/drivers/usb/core/usb.h
-> @@ -211,7 +211,10 @@ extern int usb_acpi_register(void);
->  extern void usb_acpi_unregister(void);
->  extern acpi_handle usb_get_hub_port_acpi_handle(struct usb_device *hdev,
->  	int port1);
-> +extern int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1);
->  #else
->  static inline int usb_acpi_register(void) { return 0; };
->  static inline void usb_acpi_unregister(void) { };
-> +static inline int usb_acpi_port_prr_reset(struct usb_device *hdev,
-> +					  int port1) { return -ENODEV; }
->  #endif
->=20
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20260706080117.3754550-1-acelan.kao@canonical.com
->=20
-> Best regards,
-> -- =20
-> Mario Limonciello <superm1@kernel.org>
->=20
++	struct usb_serial_port *port = urb->context;
++	struct kobil_private *priv = usb_get_serial_port_data(port);
++
++	complete(&priv->write_done);
+ }
+ 
+ 
+@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		}
+ 
+ 		todo = priv->filled - priv->cur_pos;
++		result = 0;
+ 
+ 		while (todo > 0) {
+ 			/* max 8 byte in one urb (endpoint size) */
+@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 			port->interrupt_out_urb->transfer_buffer_length = length;
+ 
+ 			priv->cur_pos = priv->cur_pos + length;
++			reinit_completion(&priv->write_done);
+ 			result = usb_submit_urb(port->interrupt_out_urb,
+ 					GFP_ATOMIC);
+-			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
++			if (result) {
++				dev_err(&port->dev,
++					"%s - failed to send write URB: %d\n",
++					__func__, result);
++				break;
++			}
++
++			/* Do not reuse the URB before the transfer has completed. */
++			if (!wait_for_completion_timeout(&priv->write_done,
++					msecs_to_jiffies(KOBIL_TIMEOUT))) {
++				usb_kill_urb(port->interrupt_out_urb);
++				result = -ETIMEDOUT;
++				break;
++			}
++
++			/*
++			 * The port may have been disconnected while waiting, in
++			 * which case the private data may already have been freed.
++			 */
++			if (port->serial->disconnected)
++				return count;
++
++			result = port->interrupt_out_urb->status;
++			if (result) {
++				dev_dbg(&port->dev,
++					"%s - write URB status: %d\n",
++					__func__, result);
++				break;
++			}
++
+ 			todo = priv->filled - priv->cur_pos;
+ 
+ 			if (todo > 0)
+@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		priv->cur_pos = 0;
+ 
+ 		/* start reading (except TWIN and KAAN SIM) */
+-		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
+-				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
++		if (result != -ENOENT &&
++		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
++		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
+ 			result = usb_submit_urb(port->interrupt_in_urb,
+ 					GFP_ATOMIC);
+ 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
+-- 
+2.34.1
+
