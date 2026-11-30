@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077194;
-	b=m2wapO7b1Du+NUkO34cyABPOeMd+30GJE7n2rsHXw2j9jbc14YEffUD1cgPlmrVgxNkR
-	 Op9R2XM/t+Adrj/knEPbpvC7RYCqUXhi07blOBjzQ+/RnTWI1/s5GXIB+Zw3EaWRfAriN
-	 cBKYvY78AoVSTfmtM6Pnh1YDODML95fsT83tTIkOUcGjXdUWz/q17pK1wJRlJqINWoxCV
-	 UKk3gM81IrbziN7a9npMe3gekWJQcbhQ1K5i/uxrTNa1eRQbme/uTLYora1cQq5PjbZcD
-	 6zCh3VO29sxIlI+eivLNGOlG7CTSzwqCLPzXEGGe0ExNrm07Tt2f1c4jcgiArys1W/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077194;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
-	b=Blf8WJMidC2IrUYITXrLIyVBPblde3s0QImz9R3+hwo9Kly9DtO+z3kBqn3IPcSr2xPj
-	 YX04bZZvy8F7WcelfBODCzewWI9WOIryp7HW4qLK9ECcVcMFxLlLJ2JqGvtajhzSVNicA
-	 CZ3+TiasP+ZOQetGa2zUQZVd56NY8GsiKNkwd8blfHvqxbpjgLu3cEvOUnCpA0kDQaICu
-	 MBjO/LfE7xjt0mtMxmuZByD732p8WOvY7e+Vc6nlP+dbLK+aeNFQ0SLS8+nUsJup/1zxw
-	 TgJQb/wojz2Xof55KNS+sizJMHwB/rDI9uVJCh00AsdlTuSWIouXd+iuUY+bf/A2K6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077633;
+	b=KkoQS3b18B9XwR1fTMkVltQYxBOJIjmaAKMOYjUOkH7jn+9CM32XZ2Yo7NSzmoiLYyak
+	 nfjHHad/hKNreBmE6vWLhPvLn6S2J7xhYyUpE1oZsdJGWWcH1+vP51/oklg55fYD9Xfst
+	 ROrxRw17Op4dFMaD516zrh7CS/vdhWsIf2G9VOzmlB4gqfiEZ6T0ZMvoeu2K7vtvQFJfN
+	 AMmhgjCHcPMrU+qdMRnrl/8ViwtAQAPI9UTUNLvtNkPNaZ97elqszCUrcDUQ6OajFujVf
+	 WPs5JuMf8HB5KpPs6swa0pcZaskaCk+LcnxgX3bEYriytMQi/9qKWOEkpxxjXNmxJcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077633;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	b=HRQxAeEV/eiNBZEgNCTp9JY/t8NtDEUYT76ow/ugpWPWg9Z1duPzVlFcHaQEv70NDtIc
+	 OnDrzgzPmKSptqDN/yA61rn+rzt0Y8z0Gu57uvhzWYlDyubJqj70ilF+VItK7Qbt/3Gfv
+	 9f1d9ZjFOq05QucYci4FkD+plkeR/pZsZI18sL+ZB3nez67fDwdxX1uUZOYjZ5srNj8w/
+	 HTEbHS19ciDvjYG+tLAgNyxT59hLZf2CZ8rqaiBg6gRF/Fc7ljAoKiorL0/tczgOtival
+	 fJqQzCSsa98gU0x4TBFBy+G+z2ofKlSV0AOsFYD1rSBwutVhytxxmeMOZd70VnYho8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAFD606A336;
+	Mon, 30 Nov 2026 22:27:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796077632;
+	b=l1KSxo+w4D5Nvs4zvqQYj98F/tQ2YbAYJGfg2X9YA9DWcUYr/AClpdXLUVKX7KCUFu+D
+	 vxdrrR/mG/gwsVYnQuaao1SZOXaO5eKJM5P1WvasqZq94ZwRJYtYvoTe+XylpNOjYKObc
+	 j45C4EFCyE2gBRGIFZ9mQUFYL+IOpJnD7G4MCNHLZlc61rRgLUwQTBrZzKplhG+CCdiBh
+	 Fr1aTw0+j5A59zgJUXwBjXDlsnGJBNamwFdWoljs02lUUdCZmvh2iIpV/X4+4CCYytKXs
+	 UN7T+79/P1SKLUwRK42S2omSXY7ikDCoCFPDhG/1/W4X/0ZJ/KBBlGHqH/udz0zBm8g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796077632;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	b=cGsHIe9KhGl6QeXHFe40pdN88GsUQOhjTre8ksOObc2LNYuDWeEmGsqG3ovh+yBxKhl/
+	 BZDrDahH75dGq6o96xy5+XrBDspwbLSJfs+QURmhdW9xjw7WZBrIncxEdshQsAhUrM79O
+	 0GH+m4tOAaty+bc0s9ypnD2/jarUZXpzfeSBqNkdyE/a1L9LfwmBiAFh28hgA2CLnR2vr
+	 iybHASTTSMXZ5phm/1Tk+ZjrFpo4XUF2GsHg553uUHzK2xcGjPxkLHWa+UZQnw4u1Q8sh
+	 KfE6SD5WgFSmWLGjECTDacjZADPS0DcD7totxAWdkpvQs4RvXmLbBBxSFtajCLD9EMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79A5606A325;
-	Mon, 30 Nov 2026 22:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A79A5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 55C49409F7;
-	Tue,  1 Dec 2026 09:19:48 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796077188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
-	b=smh582oeL6gy/SCUL+GumhtDmrmTcCVn9k+ciSmHsw0VlsyJ4FWfRHwequ508/X5BPAk2c
-	KfBMIXXFKxbDHk2iGE5GwkMSMxOFm0Ay3ymCtJ5pxiO9XjF5HBshp6icbUD33DP56YNt23
-	XS/gY/qVpK1tdOJcPbYwHtpPBt9dG41HPnYaiGFJXiQGRd/iBSqnb6H2UZV/2xSceMK5wq
-	ODn4YgbcJGNHFkb2YNVV4820ZAsEYgloHW3iMNwA2yeC0LZM3iCWE2c6Ox5JVPfN9WFbCm
-	cOmsOD91Twr1TepRlwDyFOZVLvIegGJMttLByZBFU15CDGJmetO7MY7AOuxAeA==
-Message-ID: <8ce9de46ee10587971e73c285c0e90e95ce74e92.camel@d-silva.org>
-Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733
- support
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 09:19:48 +1100
-In-Reply-To: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-5-alastair@d-silva.org>
-	 <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	by smtp.kernel.org (Postfix) with ESMTPS id 7281B1F0089B;
+	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796077632;
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=fe5EkThdfKNgDxP26Xoop74pEQHOuAQo7Z2jUPgPdL20quRH05PKWw8/Su91mRL+F
+	 PmYvFjugHnMC5oF4dDvUC8DQY4/DbHD0I7Ra9FgRKeDJuA5AuaH0thHP+Gce98oz+5
+	 4QK5wnStyPGIGOxRbfj5zTv+j5J8NMDtKEGDe5xfTmSyPD12maowEO9vWGHQvBRgtv
+	 6baVOJIagYouailhuVt91cTpLW7KjPeHtuACqcTfb0CE/PQwX19kPuQe+xvQ1QrUUX
+	 a538BxT0IVYEvO7F+lUtokRZJfyZpnKqZhcaQgXixvStYjiYj42NPGu3CnJitYFtWB
+	 h5gvXxn+IwVWA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05BA24EA0E;
+	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org, 
+ linux@roeck-us.net
+Cc: badhri@google.com, shufan_lee@richtek.com, linux-usb@vger.kernel.org, 
+ phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: typec: tcpm: restart DRP toggling on Ra/Open in
+ TOGGLING
+Date: Mon, 30 Nov 2026 22:26:59 +0000
+Message-Id: <20261130222659.37286-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,50 +88,108 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077619; l=4051;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=9Z8nBwuB1zW4ozK+k2wk3A0sClbSTvQ1HSrJdcMNBjs=;
+ b=KcOHes/v53ASlZxtQry+gvbOGB6jSGrUfLtQHsFKK7U3Kp+v4WU1BP4ZhWGHmzzYSKKFWz8uj
+ aH7dNNsBDRdAlqONEorKTIEJa8I+57kTyyxxdlXPTrKgUuofrASGhMH
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, 2026-11-30 at 08:25 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
->=20
-> On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.or=
-g> wrote:
-> > Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 =
-out
-> > of reset and SIDDQ while any PHY is active.
->=20
-> This overlaps with my A733 USB PHY v2 [1], which adds the same
-> compatible and of_match entry.
->=20
-> My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
-> Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
-> doesn't include that early clear.
->=20
-> On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
-> warm boots with a separate local PHY tuning change, and 1/31 without
-> it. The early clear had no failures in 60 warm and 10 cold boots.
-> I haven't established why the order matters, and the comparison
-> within the interleaved run wasn't conclusive.
->=20
-> My driver patch has Manivannan's Reviewed-by, and the binding has
-> Krzysztof's Acked-by.
->=20
-> Would it make sense to base your changes on my v2 and keep both the
-> early SIDDQ clear and your PHY0 handling? I can test the combined
-> code on my A7Z.
->=20
-> [1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pe=
-drosa@gmail.com
->=20
-> Thanks,
-> Vinicius
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Hi Vinicius,
+When a DRP port using a TCPCI controller such as RT1711H/RT1715 or its
+ETEK ET7303/ET7304 compatible silicon is connected via an e-marked
+USB-C cable (for example to a USB-C PD charger whose own port is
+temporarily open), the TCPC can stop DRP toggling during its Rp phase
+upon detecting a single Ra pull-down, reporting CC_STATUS with
+LOOKING4CONNECTION=0, CONNECTRESULT=0 (Rp), and (Ra, Open) or (Open, Ra).
 
-I re-tested on the OrangePi 4 Pro and confirmed USB1 works with
-`RST_USB_PHY0` asserted (`0x02003300 =3D 0x0`) and PHY0 `SIDDQ` set
-(`0x04100410 =3D 0x00034818`). My earlier `needs_phy0_siddq` workaround is
-not needed.
+In _tcpm_cc_change(), case TOGGLING only transitions out of TOGGLING
+for source (Rd), sink (Rp), audio accessory (Ra+Ra), and debug accessory
+(Rd+Rd / Rp+Rp) states. (Ra, Open) and (Open, Ra) fall through with no
+state change and no call to tcpm_start_toggling(). Because the TCPC has
+already exited hardware toggling, the port remains stuck presenting
+static Rp: PD chargers never see Rd and never source VBUS, and
+subsequent USB host connections fail to enumerate until another
+TCPC_CMD_LOOK4CONNECTION command is issued. (fusb302 already avoids this
+internally by restarting toggling in fusb302_handle_togdone_src() on
+unexpected CC states.)
 
-I will drop patch 4/9 and base v3 directly on your v2 series.
+In _tcpm_cc_change(), under port->lock, when port->state is TOGGLING
+on a TYPEC_PORT_DRP port and the reported CC state is (Ra, Open) or
+(Open, Ra), restart DRP toggling starting in Rd via
+tcpm_start_toggling(port, TYPEC_CC_RD). Starting the next cycle in Rd
+lets an attached PD source detect Rd and apply VBUS instead of
+immediately re-triggering Rp+Ra. If tcpm_start_toggling() fails (for
+example on a transient bus error), fall back to SNK_UNATTACHED so the
+state machine does not remain stuck in TOGGLING with hardware toggling
+stopped.
 
---=20
-Alastair D'Silva
+Per TCPCI Rev 2.0 Table 4-15, while LOOKING4CONNECTION=1 the CC1/CC2
+fields report Open/Open (00b), never Ra, so (Ra, Open) and (Open, Ra)
+cannot false-trigger while a TCPCI controller is still toggling.
+
+The wedged (Ra, Open) failure mode was observed on an MT6789 smartphone
+using an ETEK ET7303 TCPC (RT1711H/RT1715 compatible) with Anker and
+Apple USB-C PD chargers over e-marked C-to-C cables.
+
+Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Changes in v2:
+- Move recovery from rt1711h_irq() in tcpci_rt1711h.c into
+  _tcpm_cc_change() case TOGGLING in tcpm.c, serializing all TCPC writes
+  under port->lock via tcpm_start_toggling(port, TYPEC_CC_RD).
+- Fall back to SNK_UNATTACHED if tcpm_start_toggling() fails.
+- Update Fixes tag to f0690a25a140 and add stable@vger.kernel.org to Cc
+  (per Heikki Krogerus).
+
+v1 (withdrawn):
+https://lore.kernel.org/r/20261126003308.48940-1-iasnezhkov@gmail.com
+
+Testing note:
+- Regression-tested on an MT6789 smartphone with ETEK ET7303/RT1715
+  (tcpci_rt1711h without driver-local recovery) across 10 USB-C
+  PD/PPS, Type-C, and USB host attach/detach cycles in both
+  orientations with no regressions.
+- The wedged CC_STATUS=0x01 (LOOKING4CONNECTION=0, Rp, Ra/Open)
+  failure mode was directly captured in ET7303 I2C registers on the
+  same board.
+
+Found and drafted with an AI coding assistant.
+
+ drivers/usb/typec/tcpm/tcpm.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index bf7fd63..91a7296 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -6624,6 +6624,14 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
+ 			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
+ 		else if (tcpm_port_is_debug_sink(port) || tcpm_port_is_sink(port))
+ 			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
++		else if (port->port_type == TYPEC_PORT_DRP &&
++			 ((port->cc1 == TYPEC_CC_RA &&
++			   port->cc2 == TYPEC_CC_OPEN) ||
++			  (port->cc1 == TYPEC_CC_OPEN &&
++			   port->cc2 == TYPEC_CC_RA))) {
++			if (!tcpm_start_toggling(port, TYPEC_CC_RD))
++				tcpm_set_state(port, SNK_UNATTACHED, 0);
++		}
+ 		break;
+ 	case CHECK_CONTAMINANT:
+ 		/* Wait for Toggling to be resumed */
+-- 
+2.54.0 (Apple Git-157)
+
+
