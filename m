@@ -1,113 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037868;
-	b=Qa+hqW5KmwDoWwyqgROswKAnRGjjzlsJH6kiRpbM9FLd4t51HqoQGPrWXN8aaEZ6Nwzs
-	 48uY60sh6i4cmQQ3DH1ETVS7XiE0O+pxFw/lDx4nhxoDxkwlX0C72cqykQ40pGzJdNt5C
-	 raFEEpnZIPf0s7kYPO2ufCeeAleOjZX/oLIt6tDxtM/4qQRNKyPdA/fJ3LSGVQX2gpY+c
-	 tG7jF1+/PClLhNAVyeNNAUU67QSoObmrBfxLMAM9vdwBcjBB5tc5xHwvF5QqypRBTRegM
-	 CC4iwVVXXFGfr5NlcmojvitvOH08yYsRl7iIXxTncMJdxdVjdPfqYOvCKxPp//dxldQ==
+	t=1796037874;
+	b=lXa5R6l3YKTl6geg6Il9ISdA+bAHFMAFnsI2kz6sZHak8YDtsiO4kdUX8QaVH5uQvtPJ
+	 VZ8gq54IxyYeXwlLS9OvrU6Vi+F0E2wpp3Jt0jOvkAD0WPEJxVBPeSPi4asdGkZmgmuEn
+	 tkAAIt9nW/GK3NKOzDXTl8QscsWnn7+YmEh06g24ZNDRYEG/LE2KDtQvYqoW6KVC/6Hm5
+	 bWpbQBzxVXZ/SgpUOEWQukIdsu8z4ri9upnGlCZrWHINdBW3XrzFLvxElMLF9PPkmsT54
+	 MT9jalvTYdmpq5T2TEccTOTcJGN5NhwxidDR7t7vfKWFmSyhOiM+kOPcA5sg0Fz5CZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-	b=rMvDu1FOKZrlwyCBoUdQufWUBLDRGvGgkaLwihelBxp48PCsniqWMsAifcK2F2C+VoHN
-	 7XkH/5ZDH8yhgbloDEsFwosMRFI6Wyd2PF7MYmtVlhdvjURL9tTA/YekwOhRqaaKNqHuK
-	 nZhI6ZE9x+EDFt76SHtIKd56B0HpJDuXpcGrq9l60XhtChfyPoBV8GVFd3PgIT075BtiM
-	 qwgUoxBsp6KvmKj4lWo4p9A7pwna6DqOBi/Ow1n7ATad+8mSOSwZT5K35oFxuzU+Ms3JJ
-	 OfnSJU/NtoQNthSb8/8HMEsYmvHZG1tTfdTwaFpwJu4glz6YFrMTEH9wZczl1o5+Rzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037874;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=IrtfKdZfT3GB1Z9rughShGi0BIcajbXHVidZ0DiSdgk=;
+	b=stfteB5soIk4qC90sP113pI5pghKW+pWHzzrSRC7t6zvR771qlpmq8zTPj9pQHHnKgpC
+	 oLuNkOw9XlDS6QMDUGCI076WCG0Su3TQlWap1ZbdbwKLVnMsKfOHdQdrkx8/KNwdnSVQi
+	 0J2XcTgdWzPeAg2EVopym2NuWlATEJx7ksl/6hUmA3NblNRZfQbYO+qM1idrYxate64vd
+	 xotsBVo74x9G4Pnd0mJzvY9wNjlOk4//m4nGFMTp7JHgG4fNIBjiI+lq0MKgqC9kJSjA8
+	 Jbtt2sQt2zbXozPIuVCvWiyGZqYLbCuANgOvhoSIF65UucQT0Z/geA/sujIEApqql6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k5ODd73Z;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBKzWARl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0FC7606A320
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 11:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0FC7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DA606A31C
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 11:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k5ODd73Z
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso5753809e0c.0
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 03:24:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037867; x=1796642667; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=k5ODd73ZsVeVa3TCoweimz9ft+vrxxaHRaIzYY7Qg/MlIEdPTMJdMeF5u5eXBl6D5T
-         ++no0zmv9v3IfkDF1ZYhhs42d4It1if3AVR5P4JM3ij0YjCTzSz+ayZHxRqgY5L9Uj+j
-         SvaCGUoDO63rPjwHcrxnAq93jX8JiBox3QN2lecBQPdwKaee5d4+ha/1CxpDhPcNgHPy
-         8lQ1Lb/Pf723lgkO7sNY+bTH+WWYyP6a6X75DzAezYBBXZucqLwCmCrwaC3yx55GrmDd
-         gIpE3QkcOpkgnoocQzNea7gvatZG49F3t/swqTjiPD8lY2AkI1LW2ZNbyfqiUBPYuGOZ
-         YCfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037867; x=1796642667;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=kdqtXKVOOFjBeo0fsy0K7dYhTS70DSR9lQwuPGmBxIqtcy/pBWQDc+kNONL90Zzuy+
-         KTdfYnx8W28uIpkvblGl4nE4KG2FwO0bzZb7i943/qartnsnzj+tMzpXp82qaTO79EPK
-         bxZDJXM5jTR+EekPSGc0JcJi7lc6wYIvzAbRsLwUzgAxTlUW7k3m4cd3EzsLiRGsikfs
-         jIcLfi+rLS6jdfUI0xa2B8HxtyOKgfI3YlDM29jrI76NtBu39CPCKWkp0vNbSJoEwpwe
-         pukLJcq8g+uY3oi3GDELOfJhCnqfBNdcYFS7l6BRqaeP7GGh1ctjO+9IDR+ol465oKHz
-         BaJg==
-X-Forwarded-Encrypted: i=1; AL+hErHCbfMK+rDmOczBd8S2uLD0bDdkPh1jgyUP139ouMoBOa2o/HGnxP/dy1Qv7P7lq0xzshecnp721D4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+92bvGsOPRYvS0eXoHTFmY1LDazt7Ablj0afQzztwMVyiS7mPY
-	YieOahizsoTI3D+R0QnZOKB7Djg8xjRjHxVqe7ykdj5RL0dZQqYrWVy/
-X-Gm-Gg: AZFdTZeZvqLzYuVbzyWyf/AR747qvaNBP0oM/YzIralBYnRlZChX6kk8gJF3s2nAowB
-	//KRdceK68IPnfY4HfTQQo26qhZM1EY4B/nmtyhiI8nutZ9sYFKu9CSZvkGEijYSqyLHwkNA2kN
-	SkgxBbQPB23rXK7Quz+mTd7auWP4vECpdVzxYemWVjUCdkxo3OwjSrgySE+e9nxR+MB9ULh1aVG
-	OlLweKMpBiHX6yxp0IKSg/DpP0Dav6zVo3Z1OMmV4XBFo2FqU8o57k0PbYvRiqKb7PO5WBUgNUz
-	bIh1skOIy2Qk6JPF8y3LXXm2DjWGyqOSlVBoCbJMxhNpDkZjFzivskMKjV6tnu3hx4X5V1BU1bS
-	NRH0Kv6SFecsKWcjtMloA6hogUTFtlGvxlEZYHffhkV9FM0dXfoqWT2Hjv6cZ0aTzdsnTL9mHZR
-	Br2fnBCmQxzdcnkumRjltXA2VIWPJHRj3VARISf2JHsWqlZtleRM5LByzD7Aoh7FUob4Dgde75/
-	a4xwHfZ0RX8DXibnLL1agilzlu7PoCin8LmtfwAake3MQLbtmN4OoyCZXOZ5KiBOMuCLaKg4876
-	+Fbtef/9vYyyPkU5KigVuwkxmhWufY+JbXV9bgJ/fHiy+5skZrOTD6fMZFW8fsxM7XpgGPWEwgB
-	Ay+uvASDfwDPeF9RYDUS6mSz3YeGqE9EN5DhiGlESJpYahgYwcVSKPvLnYinwa6mQBOaMwQ==
-X-Received: by 2002:a05:6122:4d08:b0:5ea:a1ad:6376 with SMTP id 71dfb90a1353d-5ee8adf13e9mr21512136e0c.1.1796037866718;
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:ea7b:56e6:1aaf:485f])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b6641d6sm32480880e0c.17.2026.11.30.03.24.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
-Date: Mon, 30 Nov 2026 08:24:08 -0300
-Message-ID: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-2-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBKzWARl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CAA1F0092B;
+	Mon, 30 Nov 2026 11:24:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796037874;
+	bh=IrtfKdZfT3GB1Z9rughShGi0BIcajbXHVidZ0DiSdgk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TBKzWARlYk0AF7ZCszsaP5AQtdAYl6jV3pA20ztUNsVceNcJXsDnXu508n1kbuREk
+	 jSjELs8T6+6Xxcx+mjiYYdxfYjW8iZuhj9YhWUKIDbaAE+3l7eiS4zY9rXwDghup/v
+	 j5OQQ3qHK6gKmovsvqMBr3GadkYdxlg2jcZHIq7MoCg+5esC5riqNwTUdEKmoZ2xhw
+	 GcOrwLXbngg1NVrqXNw0nsUzD1PGP1REkrfF6OEt3HaaH0PFvCWHxTvUgbME72AZYq
+	 Kn5mFrArnt/81yyiUyktKZ+EenusiCZTdO1pNei4Mz1IbamjVRB9Q59mM75wTGNsu8
+	 cqPcZDFHukPJA==
+Message-ID: <sashiko-outbox-240948@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while
+ active
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
+References: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:24:33 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,29 +59,217 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Alastair,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] usb: serial: kobil_sct: sleeping in non-sleeping tty write
+  kobil_write()
+- [High] usb: serial: kobil_sct: missing locking in kobil_write() across
+  sleeps
+- [High] usb: serial: kobil_sct: use-after-free of priv on disconnect in
+  kobil_write()
+- [Medium] usb: serial: kobil_sct: wrong error check in kobil_write()
+--
 
-On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> to the two PHY reference clocks.
+commit 89c1739659514782646132d4f7382206a453d236
+Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-My A733 PHY binding v2 [1] already adds this compatible with the D1
-fallback, and Krzysztof acked it. Your patch adds the same compatible
-without the fallback and requires a third clock.
+USB: serial: kobil_sct: fix URB submitted while active
 
-On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-left enabled by firmware, so this doesn't establish that the clock
-is unnecessary.
+This commit adds a completion to wait for each interrupt-out URB chunk to
+finish in kobil_write() before submitting the next chunk or restarting the
+interrupt-in URB.
 
-Is there a manual reference or a test showing that the PHY needs
-this clock explicitly? Could we keep the D1 fallback when combining
-the binding changes, if it's still appropriate?
+> diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sc=
+t.c
+> index 4a622cf8e6aed..59fa951e34b8e 100644
+> --- a/drivers/usb/serial/kobil_sct.c
+> +++ b/drivers/usb/serial/kobil_sct.c
+> @@ -105,6 +105,7 @@ struct kobil_private {
+>  	int filled;  /* index of the last char in buf */
+>  	int cur_pos; /* index of the next char to send in buf */
+>  	__u16 device_type;
+> +	struct completion write_done;
+>  };
 
-[1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
+[ ... ]
 
-Thanks,
-Vinicius
+> @@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+> =20
+>  static void kobil_write_int_callback(struct urb *urb)
+>  {
+> +	struct usb_serial_port *port =3D urb->context;
+> +	struct kobil_private *priv =3D usb_get_serial_port_data(port);
+> +
+> +	complete(&priv->write_done);
+>  }
+> =20
+> =20
+> @@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct=
+ usb_serial_port *port,
+>  		}
+> =20
+>  		todo =3D priv->filled - priv->cur_pos;
+> +		result =3D 0;
+> =20
+>  		while (todo > 0) {
+>  			/* max 8 byte in one urb (endpoint size) */
+> @@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struc=
+t usb_serial_port *port,
+>  			port->interrupt_out_urb->transfer_buffer_length =3D length;
+> =20
+>  			priv->cur_pos =3D priv->cur_pos + length;
+> +			reinit_completion(&priv->write_done);
+>  			result =3D usb_submit_urb(port->interrupt_out_urb,
+>  					GFP_ATOMIC);
+
+[Severity: High]
+Can concurrent kobil_write() callers race while one thread sleeps in
+wait_for_completion_timeout() or msleep()?
+
+In N_TTY, tty_send_xchar() (via TCXONC ioctl) invokes tty->ops->write()
+under tty->atomic_write_lock without taking ldata->output_lock, while echo
+output in commit_echoes() -> __process_echoes() -> tty_put_char() invokes
+tty->ops->write() under ldata->output_lock without taking
+tty->atomic_write_lock:
+
+CPU0                              CPU1
+kobil_write()
+  priv->filled +=3D count
+  while (todo > 0)
+    priv->cur_pos +=3D length
+    reinit_completion(&priv->write_done)
+    usb_submit_urb(interrupt_out_urb)
+    wait_for_completion_timeout()
+                                  kobil_write()
+                                    priv->filled +=3D count
+                                    while (todo > 0)
+                                      memcpy(interrupt_out_buffer,
+                                             priv->buf + priv->cur_pos, ...)
+                                      priv->cur_pos +=3D length
+                                      reinit_completion(&priv->write_done)
+                                      usb_submit_urb(interrupt_out_urb)
+                                        <-- URB submitted while active
+
+Because priv->filled and priv->cur_pos are not reset until the loop ends
+and no lock serializes access to priv or port->interrupt_out_urb, a second
+caller sees the complete-block threshold already met and enters the send
+loop.  It overwrites port->interrupt_out_buffer, reinitializes
+priv->write_done, resubmits port->interrupt_out_urb while it is still
+active, and advances priv->cur_pos past priv->filled and KOBIL_BUF_LENGTH,
+causing an out-of-bounds read from priv->buf[].
+
+> -			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, re=
+sult);
+> +			if (result) {
+> +				dev_err(&port->dev,
+> +					"%s - failed to send write URB: %d\n",
+> +					__func__, result);
+> +				break;
+> +			}
+> +
+> +			/* Do not reuse the URB before the transfer has completed. */
+> +			if (!wait_for_completion_timeout(&priv->write_done,
+> +					msecs_to_jiffies(KOBIL_TIMEOUT))) {
+> +				usb_kill_urb(port->interrupt_out_urb);
+> +				result =3D -ETIMEDOUT;
+> +				break;
+> +			}
+
+[Severity: High]
+Can waiting for URB completion here sleep in atomic context?
+
+struct tty_operations documents that write() must not sleep, and commit
+191252837626 ("USB: kobil_sct: fix non-atomic allocation in write path")
+switched usb_submit_urb() in kobil_write() to GFP_ATOMIC because tty write
+paths can be called from atomic context (for example, line disciplines
+such as gsmld_write() calling tty->ops->write() under spin_lock_irqsave(),
+or usb_console_write()).  Previously, single-chunk writes on USBTWIN and
+KAAN SIM returned without sleeping, whereas kobil_write() now blocks in
+wait_for_completion_timeout() and usb_kill_urb() on every chunk and still
+calls msleep(24) after the URB has completed.  Should subsequent chunks be
+submitted asynchronously from kobil_write_int_callback() instead?
+
+> +
+> +			/*
+> +			 * The port may have been disconnected while waiting, in
+> +			 * which case the private data may already have been freed.
+> +			 */
+> +			if (port->serial->disconnected)
+> +				return count;
+
+[Severity: High]
+Can kobil_write() still access priv after kobil_port_remove() has freed it
+on disconnect?
+
+When a caller invokes tty->ops->write() without holding tty->ldisc_sem
+(such as spk_ttyio_out() or serport_serio_write(), or a line-discipline
+write work item after tty_port_close() clears port->port.tty),
+tty_port_tty_vhangup() does not block usb_serial_disconnect():
+
+CPU0                              CPU1
+kobil_write()
+  wait_for_completion_timeout(&priv->write_done, ...)
+                                  usb_serial_disconnect()
+                                    usb_serial_port_poison_urbs(port)
+                                      kobil_write_int_callback()
+                                        complete(&priv->write_done)
+                                    device_del(&port->dev)
+                                      ...
+                                        kobil_port_remove()
+                                          kfree(priv)
+    /* wakes up in __wait_for_common() */
+    spin_lock_irq(&priv->write_done.wait.lock)
+      <-- use-after-free
+
+Because write_done is embedded in struct kobil_private,
+wait_for_completion_timeout() touches priv->write_done after complete()
+allows disconnect to free priv, before reaching the
+port->serial->disconnected check.  In addition, if disconnect happens
+while wait_for_completion_timeout() times out or during msleep(24),
+execution either breaks past the port->serial->disconnected check or loops
+back and dereferences priv->buf, priv->filled, priv->cur_pos, and
+priv->device_type after priv has been freed.
+
+> +
+> +			result =3D port->interrupt_out_urb->status;
+> +			if (result) {
+> +				dev_dbg(&port->dev,
+> +					"%s - write URB status: %d\n",
+> +					__func__, result);
+> +				break;
+> +			}
+> +
+>  			todo =3D priv->filled - priv->cur_pos;
+> =20
+>  			if (todo > 0)
+> @@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct=
+ usb_serial_port *port,
+>  		priv->cur_pos =3D 0;
+> =20
+>  		/* start reading (except TWIN and KAAN SIM) */
+> -		if (priv->device_type =3D=3D KOBIL_ADAPTER_B_PRODUCT_ID ||
+> -				priv->device_type =3D=3D KOBIL_ADAPTER_K_PRODUCT_ID) {
+> +		if (result !=3D -ENOENT &&
+> +		    (priv->device_type =3D=3D KOBIL_ADAPTER_B_PRODUCT_ID ||
+> +		     priv->device_type =3D=3D KOBIL_ADAPTER_K_PRODUCT_ID)) {
+>  			result =3D usb_submit_urb(port->interrupt_in_urb,
+>  					GFP_ATOMIC);
+>  			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, res=
+ult);
+
+[Severity: Medium]
+Should this check !result instead of result !=3D -ENOENT before restarting
+port->interrupt_in_urb?
+
+When usb_submit_urb() fails, wait_for_completion_timeout() sets result =3D
+-ETIMEDOUT, or port->interrupt_out_urb->status reports a transfer error
+other than -ENOENT (such as -EPROTO, -EPIPE, or -ECONNRESET), result !=3D
+-ENOENT is still true.  kobil_write() then submits port->interrupt_in_urb
+even though sending the block failed, and if kobil_close() ran while
+kobil_write() was in msleep(24) or timed out, this restarts the
+self-resubmitting interrupt_in_urb on a closed port.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130105735.2628=
+6-1-25031212351@stu.xidian.edu.cn?part=3D1
