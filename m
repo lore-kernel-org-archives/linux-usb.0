@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014000;
-	b=pAC5JTQE6wFt8kFXNMnuOhppgEmL5XF6u2M98spD0tLMQgvsACvkepHjntLy1TaynFWi
-	 J6eFnwxLiqh8NIXnejqSr+YhYe0P/N2Hm4ltguSW+STkCQF3qvlrtdJekWtkj+KNMQOnD
-	 DJ07Np6rrMxfyl+zy6pLb+DSTrscJ+FAsw+fFiIcb8U3J0ilP65vIAtB3RTdZisCbPQXr
-	 h4hM+epyprqhMqzBw29bPk3ZxwNIyiHHK+tQsUygmfiLXPcfB7KsQR59Heh5lL1kEypdV
-	 /Fy+ZAePwU8amwkBqfOc9+oCNOs4rNzk1E7niIwyjkKRuCIJ2YKl6UnqSjc4aohUh3A==
+	t=1796015936;
+	b=Is1vQlo4xp1o3EkdMXqL/2fjn3OvivBvImF9+IVOYit+ilb088qO9rO4MlEhi0f55Zlg
+	 F2VSI7MpID2WNR5Oz5eRywzHYfd2KPMrJqJ9868hY6xDvgMzRA2m/pcMBrnJJ/R4H5uDB
+	 lfPLh+nnLEsN3ym2kN3RuKeH+/PoQKZyOW1WjRzE4mgQ72ihNDhO+yE6IOBX/y7pMqTCk
+	 d316dhoKbjgr5OSO0UCtXDi/7sFRJm+xXm63FiRervIp3gM/0L4lGXexxYxMovhx6f0xq
+	 9y1NhjrO94zOKcVumMyJdHXThvreWaodqUuRxN+uXoOzYSVy4gz/KkoqUrGfIaFwJ3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014000;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cpdG0mSpKTZ0EVhNHD+rfCMzo64E9n7p4NX/OTtWNjM=;
-	b=rUABQ+wBvYG9f+JOUI83W/6qjlmUuqrue02fN9darmOV1iFam6UaMBUMJguz5hCKUZua
-	 3NRyLO4PkbFYwnbNxy9fmmgUh1t3GZWG0sxZX1EcJuFRvhUbqum0tUHnckoU94xdEQ9bE
-	 wYcH2Anu/81mo4gFcRGfG9In2CJduY5lA565x60YEbJHfkgZ0lxKPMZRIzRB+kXy2zPk9
-	 ILXLdblpJuWoe7A88XAvERM+cF19ZpSBgquxvq9vqXg4JulB+VRHjgiw/YxZ6kBmg7k7u
-	 YRgeXmzIVKSbTY2A6LpjjfYEgnUFICC/G++xTALz+JEgX3es8vTU6pphTolUXQy6GmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015936;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1cWiS8a+ofvBspm5MTsRZBtlHnE06r8jqcmF/a92o+Y=;
+	b=pedVrdgcWIFxLP7v4/3xv+MW+cSkNRa7pF2a2ElGefYra6+79NeE4CTV6tN1Bmaoajf4
+	 WtjhNZryMjogigJlT0fQ/URsNYFqtfI+Mxkhlt5YUiCdKMlUaoSDF9Q5AtGGlL1dDUBJh
+	 aPqo+QAtciTpEKFuL12XAYDM/F6gAjSXYzcvpzYQ/stwVPbKEXx39aDdLZxjKcZE+HXb2
+	 UGe5selnd1F6rSeKodCYr5j8DXF+hrq908CziiUU/zs9TIT9+fK7sPN1z2PKFEjOG+hzu
+	 NSAxYMdHvEFs0fkImlsnlAB9h7bOGzmWH7o3pBV1iqGtSolR4V+Owd1NupZSes/wJLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT7mybEJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=seLDYZCt;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="aB/WFlv5";
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE65606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 04:46:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C785606A32C;
+	Mon, 30 Nov 2026 05:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C785606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT7mybEJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2511F00896;
-	Mon, 30 Nov 2026 04:46:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796013999;
-	bh=cpdG0mSpKTZ0EVhNHD+rfCMzo64E9n7p4NX/OTtWNjM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DT7mybEJztiivVnl1+j+M9iXgvCpwWlBZhmSlB08+XRSYyFVudKuhyN/lDZcMqyN8
-	 LfQxUmXpZ9+OWABh67jpRQ/mOasIDpnaffSV9+aUFNOALMGgSnsUd/IaTbGY0NFQQr
-	 5WZrC65fFkJkhihuoZjdcpYqan7lO1qTjCxzQ8EIkUzC8l6B6BwCU/rWHXnUYyUm15
-	 JpzfaqkjnKioininwjJzHD98yD1aJgab8jElqM1ZuVUaVtv30yC8fs9NrfB7hz0cU1
-	 /NwKdmvLJ5exVrVczVfgBjMJzbXHMXc4x/UYxIFT/D5fNAtZwvzE3iACi1KGLdD2zM
-	 eUchjfeWDZ/NQ==
-Message-ID: <sashiko-outbox-240360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weihong Guan" <weihong.guan@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130044249.178335-1-weihong.guan@gmail.com>
-References: <20261130044249.178335-1-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 04:46:39 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=seLDYZCt;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=aB/WFlv5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796015928;
+	bh=OBPiT8+RqCRFmd+ZeVKdMdV6YwnXI4golnET9D66j3E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=seLDYZCtH9XthAjUII1+cQ2T+gjQsXyN9ypa2P5FxlSox25W7JrI6Hmqgy2bnu/4v
+	 axBmIijfy47L+rZsfDSssphWlbjyW7G577fpN3u62A3NvrmSFa20jEe48CqvUX3Z6y
+	 +oBgKDACmeKJEZlaULb1sb1wiZsowuxyn2l/FGaLGIxOr3j+GZP0SM8bBWF/Ia9ZW5
+	 bHNnH4ix20c3HJVamKXN2kzTjGXAisFePINrgQ1wsIYUujArQezn92Uzx0AhAO6yrR
+	 SstCuTqzAEawPjT/xJAf7e8rLfdBzSrBMl6Rd9BWs3G6H421tuDZXvIUKXW/AavjqE
+	 auPj947iUK53w==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 2826749B6F; Mon, 30 Nov 2026 05:18:48 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796015927;
+	bh=OBPiT8+RqCRFmd+ZeVKdMdV6YwnXI4golnET9D66j3E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=aB/WFlv5SIUY1gh4blv9qwo1jGmTWoYc8pZRu9nUT5WVZJIFpLT/IoQCdXKs6mewD
+	 LbzxpRLybJAiT5KrKZuH3wZoR4LmCph5EOWDXxOcXVWY7esJgV7tgL4vsNQzsdVWyb
+	 HZusnm+VANvk8Ak5LpOEkwb3fI0tQK3lsdhR1xLnFH+kv3hEPnySQqm18JosHxJXUb
+	 lu888XVxWF1DCz9dtojh8UyzAGmzMHxkXqVW8P5YSElxcaRbb6aucAfA/OU63w9j/z
+	 NzFzrfDyD3vIayIDWrX54YfVBRKWbl2SxBiNlSsdkEpPd1cXwEtsFPyeYMkvVVAF4W
+	 jIWzBZBMiC6tw==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 2769E48A08;
+	Mon, 30 Nov 2026 05:18:47 +0000 (UTC)
+Message-ID: <fdd8ca3e-6645-4cd0-adac-bf81186a4d05@birger-koblitz.de>
+Date: Mon, 30 Nov 2026 06:18:46 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,35 +72,59 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/3] net: usb: ax88179: Add PTP Implementation
+To: Manuel Ebner <manuelebnerli@mailbox.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-2-8148c402beaf@birger-koblitz.de>
+ <b566b5c43c755cb5316fcf004795ad483395011c.camel@mailbox.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <b566b5c43c755cb5316fcf004795ad483395011c.camel@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> The WCH CH347F (1a86:55de) presents its two UARTs as CDC ACM
-> interfaces whose descriptors advertise only line coding
-> (bmCapabilities 0x02), yet it carries out SEND_BREAK: on (0xffff)
-> then off (0) drives a BREAK on the UART. Since 66aad7d8d3ec ("usb:
-> cdc-acm: return correct error code on unsupported break"), cdc-acm
-> refuses TIOCSBRK on such a device with -EOPNOTSUPP, so
-> tcsendbreak() fails.
->=20
-> The CH343 had the same trouble and got MISSING_CAP_BRK in
-> 14ae24cba291 ("usb: cdc-acm: Restore CAP_BRK functionnality to
-> CH343"). Give the CH347F the same quirk. Match its control
-> interfaces by class: its interface 4 is vendor-specific (SPI, I2C,
-> JTAG), and a plain USB_DEVICE() entry has cdc-acm probe it and fail.
->=20
-> Tested on a CH347F EVT board, each UART wired to a CH583 whose
-> serial bootloader is entered by a BREAK: without the quirk
-> tcsendbreak() fails with -EOPNOTSUPP on both ttyACMs; with it the
-> BREAK reaches the CH583 every time on either UART, and the
-> bootloader's test suite passes on each, 61 of 61.
->=20
-> Fixes: 66aad7d8d3ec ("usb: cdc-acm: return correct error code on unsuppor=
-ted break")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5.5
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Hi Manuel,
 
-Sashiko has reviewed this patch and found no issues.
+thanks for reviewing!
+On 29/11/2026 7:31 pm, Manuel Ebner wrote:
+>> +++ b/drivers/net/usb/ax88179a_ptp.c
+>> @@ -0,0 +1,845 @@
+>> +// SPDX-License-Identifier: GPL-2.0-or-later
+>> +
+>> +#include <linux/ptp_clock_kernel.h>
+>> +#include <linux/net_tstamp.h>
+> 
+> Sort headers alphabetically.
+Will do.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130044249.1783=
-35-1-weihong.guan@gmail.com?part=3D1
+>> +static int ax88179a_ptp_adjfine(struct ptp_clock_info *ptp, long scaled_ppm)
+>> +{
+>> +	long ppb = scaled_ppm_to_ppb(scaled_ppm);
+>> +	struct ax88179a_ptp *ax88179a_ptp;
+>> +	struct ax88179_data *ax179_data;
+>> +	bool neg_adj = false;
+>> +	u32 new_addend_val;
+>> +	u64 adjust_val;
+>> +	int ret = 0;
+>> +
+>> +	ax88179a_ptp = ptp_to_dev(ptp);
+>> +	ax179_data  = ax88179a_ptp->ax179_data;
+> Here's a double" "^^.
+Will fix.
+
+> 
+> Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
+> 
+> Thanks
+>   Manuel
+Thanks a lot!
+   Birger
