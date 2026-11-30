@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029259;
-	b=YSfVLCTYMZmB6MNtTb3oiBUAOv2c4sS9BAjhnU7vYQvyPqaa1/3kOqA7i/kYKYTMq1ko
-	 ByY1hMcvAoefZGhLe4XvLf+8FVKEZBiC3jxCN2k+5kHrugPSmUJ7YOaxOjpaBfROfADIG
-	 ZxenWyqUEhu90k3r0xL02DSBsjbS3wP3UDw8Ac6bdm7Jm761Y3eNWPEU27beZvW6GTZCN
-	 rj2gX+HqAJPOfAd7DLlVJ+iF0lmDC9hpamu3Gv6neCtEQ8qUlzV9aT5QJyD+GucK0YhzZ
-	 MVe5pwNB67XooYtDK8IamkQcFb63qgSaAkEiqxcIyUv3ciqGrBk69WA2qwilCJEUDDQ==
+	t=1796029534;
+	b=J6ajmbls18vepQa4DRPHftZLD1ujvnULgohXMGZypPJ8DthQwQ0wxFV/WbrAU814QSVP
+	 uOUatjAqtYwdVhOFAqzSiAvSKax5pS2Xol5P5XAZ6FuN82QYHn+yxyaIv2qgBCnQlMk2d
+	 MnrSZ44Y5MmPUiavzzivlde4TiPI/2DBZl0snQkJVsHLLH+UztLlpkQh++S0gUDHazNWc
+	 4bHmrhzneazbzMiqAAz96RXEPa0qIUcBJoH3amP9q0y7KG42VGL2Zj9dSxTjjFIhq9+tC
+	 jT5qsNkiBiYbaRZCvgwSsmVNvKuPgdHuYf48B4SGodS/iHWheul1O5mJLG1pnijMJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029259;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3mHVq4NeUyQBMEFcKY+eOWW2566pEcsN5r8g6JekWbk=;
-	b=cBfYCOiwVaWclwhdsXDq50Sm2sxwkn/Qz9USX1I/KcZtjl7WiM87skVwOW08FDfCb97E
-	 bQ9AEY/lELLEPXXFb4nUifEbbhm7yc99x687hOiIiv4KFTYEDbhjuTPPEGLxxaAVLJ0mN
-	 FV0xTiG0PmOANe4BAJXcuEVCdzbo7OolfKkl2wVXzHT1n9vtSxAOFPUQVO/24IlltgLLD
-	 m5Paluk1XHd/B90wzVjL7TsBShXFi9hHKa1Xags/Yiv48STZBDfCyiD4n9NKaZVmuKvvE
-	 67YrN+snUFTHwn0h5EdKzGWBcxZVYSISGstKqp9N22kWoAJQveuJ66H333xa26fGB1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029534;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
+	b=LcLyCjWcIqFkOVKIU5dhZDWAds6lOUghw568TlG2sqrMCaDh0jJfNJKGfF2COTdVTRFR
+	 790kPQ9kpfEpXV2Ir30xflAZHlPu2L9+FBjeYEeGA1MTOqk9D3cXiEZ8rKzxAXsjKusaR
+	 itOCBS3csOb5Ey8reS0On7YBniadn6lM052NB5jODC+ZA+iZWwh8VqqDWCyjt0/o9MsMO
+	 EcoRdsEi/JrCZIaY/USdas6Zq7uE6tfYBbWMUG+SvSHhbABDWc6HuFil9ZEZYL9uOAB4S
+	 7TMAjOxzrDTxnCYAh6aAnRwZf2+MXodPSWji5EO5Wtzj+OwhfMtwA5rRcuGXpql5Jmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2914C606A31C;
-	Mon, 30 Nov 2026 09:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2914C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B3606A31C;
+	Mon, 30 Nov 2026 09:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3mHVq4NeUy
-	QBMEFcKY+eOWW2566pEcsN5r8g6JekWbk=; b=bfOBk/LY+Z9W4aMXD8DX21inJs
-	c7fpb/cIfQcDzjo1UObjPgCWTfWUoLi8xKyW/8pq7QTo9SpQgsUkyIr4X79Ale2F
-	YEFlhMOw4fxv4F6SJYKQTNwp4fYLFIzvoxRYmYEu24eYQ1jcYlX18PKL/+iTleDk
-	3nti9p+FByo5QxzhA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCGjwI2Ow1rUstnAg--.23350S2;
-	Mon, 30 Nov 2026 17:00:39 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] USB: serial: f81534: fix write urb reuse while still in flight
-Date: Mon, 30 Nov 2026 17:00:37 +0800
-Message-Id: <20261130090037.24537-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796029534; x=1827565534;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
+  b=D65MgCRlJKrVlkWafXaXQdxvaBEnfNzWgc16Q63lzjoq3hNBMYIh2llk
+   ac4nxCgYvhm9ktM0ihxfnvDbACdWKdstG4Icbm/YcLBoJsJGWYyf9QKTF
+   ISjwz1tUxU7RY/91lkpHBZ27Ph4e3Ti0ABTvoXtja29EQ+1KEV9INttyu
+   FA43yvIhTDehy7RaZosdNP3DiuPssISarcD2j1YIX2HUtU5tQLjZsmVDY
+   KRXHueP5no0Alc02pgVjF0NtBvuO3nyfRjoSF3QYwVjw4j7ArlMLKfgOm
+   Di2TMSazsS4AKT6RRYazHFYJqNib5l8Z5vcCWHujv3MsS9+N+yldUgex+
+   Q==;
+X-CSE-ConnectionGUID: TukKxLTJQA2kdtDpVZpvUQ==
+X-CSE-MsgGUID: qddk7G3/RzS37GvhiOkG+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4839492"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4839492"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:33 -0800
+X-CSE-ConnectionGUID: 3RG7P5OlTraiFQ8OSgn16w==
+X-CSE-MsgGUID: 2q33vE3nSjGK5XBXNb8IPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13205778"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:31 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 7952111FBCC;
+	Mon, 30 Nov 2026 11:05:38 +0200 (EET)
+Date: Mon, 30 Nov 2026 11:05:38 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Elkin Cruz <elkin@google.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] usb: misc: usbio: validate endpoint maxpacket sizes
+ in usbio_probe()
+Message-ID: <aw08Yowm9UFW7jNf@kekkonen.localdomain>
+References: <20261125222828.1452483-1-elkin@google.com>
+ <20261125222828.1452483-3-elkin@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,120 +87,68 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkCGjwI2Ow1rUstnAg--.23350S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrWxtF4xKF13Zry8ur48WFg_yoW5Kry8pF
-	Z0gay5tFWDJa12krn8JF4Svr1rC3WrZFy7Wa47K3yYvryaya43Ka4vk34Yyr4ktr97urZI
-	yF4jyrWDCrWUJwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
-	W8JbIYCTnIWIevJa73UjIFyTuYvjxU4WSoDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sMQkx5LgABs6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125222828.1452483-3-elkin@google.com>
 
-The driver uses the device's TX_EMPTY notification as the only gate for
-reusing the single bulk-out urb.  That notification only tells that the
-device transmitter has drained; it does not guarantee that the host has
-retired the previous transfer, which is completed asynchronously.
+Hi Elkin,
 
-When a TX_EMPTY block is received while the tty layer is submitting the
-next transfer, the block is parsed in the bulk-in completion handler and
-f81534_submit_writer() submits the same urb again:
+On Wed, Nov 25, 2026 at 10:28:28PM +0000, Elkin Cruz wrote:
+> usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
+> USB descriptor maxpacket sizes without verifying that each buffer can
+> hold its packet header. A malformed USB descriptor with a smaller
+> maxpacket size causes unsigned underflow in length checks and buffer
+> overflows in usbio_ctrl_msg() and usbio_bulk_msg().
+> 
+> Reject devices whose control or bulk endpoint maxpacket sizes are
+> smaller than sizeof(struct usbio_ctrl_packet) or
+> sizeof(struct usbio_bulk_packet), respectively.
 
-  URB 00000000f03a9f3b submitted while active
-  WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
-  ...
-  f81534_submit_writer
-  f81534_process_read_urb
-  ...
-  f81534_submit_writer
-  f81534_write
+I'd use another error code to signal this, e.g. -EIO or -ENXIO. -ENODEV
+really says there's no device, and in this case the device is there (but
+happens to be behaving somehow badly).
 
-usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
-rewritten while the controller may still be using it.
+> 
+> Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+>  drivers/usb/misc/usbio.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
+> index 6142a32c18a9..c9f22b600333 100644
+> --- a/drivers/usb/misc/usbio.c
+> +++ b/drivers/usb/misc/usbio.c
+> @@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+>  
+>  	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
+>  	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
+> +	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
+> +		return -ENODEV;
+>  	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
+>  	if (!usbio->ctrlbuf)
+>  		return -ENOMEM;
+> @@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+>  		usbio->txbuf_len = 63;
+>  	else
+>  		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
+> +	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
+> +		return -ENODEV;
+>  
+>  	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
+>  	if (!usbio->txbuf)
+> @@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+>  		usbio->rxbuf_len = 63;
+>  	else
+>  		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
+> +	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
+> +		return -ENODEV;
+>  
+>  	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
+>  	if (!usbio->rxbuf)
 
-Track whether the write urb is in flight and only reuse it after the
-completion handler has run.  A TX_EMPTY notification received while a
-transfer is pending is kept and the completion handler submits the next
-transfer as soon as the urb is available.
-
-Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/usb/serial/f81534.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
-index 8fc60c4d6166..13bd29d5075b 100644
---- a/drivers/usb/serial/f81534.c
-+++ b/drivers/usb/serial/f81534.c
-@@ -159,6 +159,7 @@ struct f81534_port_private {
- 	struct work_struct lsr_work;
- 	struct usb_serial_port *port;
- 	unsigned long tx_empty;
-+	unsigned long write_urb_active;
- 	spinlock_t msr_lock;
- 	u32 baud_base;
- 	u8 shadow_mcr;
-@@ -517,12 +518,22 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
- 	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
- 		return 0;
- 
-+	/*
-+	 * The TX_EMPTY token only tells that the device drained its
-+	 * transmitter; the urb may still be owned by the HCD.
-+	 */
-+	if (test_and_set_bit(0, &port_priv->write_urb_active)) {
-+		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
-+		return 0;
-+	}
-+
- 	urb = port->write_urbs[0];
- 	f81534_prepare_write_buffer(port, port->bulk_out_buffers[0]);
- 	urb->transfer_buffer_length = F81534_WRITE_BUFFER_SIZE;
- 
- 	result = usb_submit_urb(urb, mem_flags);
- 	if (result) {
-+		clear_bit(0, &port_priv->write_urb_active);
- 		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
- 		dev_err(&port->dev, "%s: submit failed: %d\n", __func__,
- 				result);
-@@ -1270,6 +1281,9 @@ static void f81534_process_read_urb(struct urb *urb)
- static void f81534_write_usb_callback(struct urb *urb)
- {
- 	struct usb_serial_port *port = urb->context;
-+	struct f81534_port_private *port_priv = usb_get_serial_port_data(port);
-+
-+	clear_bit(0, &port_priv->write_urb_active);
- 
- 	switch (urb->status) {
- 	case 0:
-@@ -1287,8 +1301,10 @@ static void f81534_write_usb_callback(struct urb *urb)
- 	default:
- 		dev_dbg(&port->dev, "%s - nonzero urb status: %d\n",
- 				__func__, urb->status);
--		break;
-+		return;
- 	}
-+
-+	f81534_submit_writer(port, GFP_ATOMIC);
- }
- 
- static void f81534_lsr_worker(struct work_struct *work)
 -- 
-2.34.1
+Regards,
 
+Sakari Ailus
