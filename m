@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047259;
-	b=K7Pfxly4XRnGOaZr3+a58jLgQPBlnClnvZAVxHzLsrQB3R1kNzwOGaVaceJyIcY7Kh2w
-	 ILBO4B/78ONy5X14uGNJdqSST82xuwLJJNVvPGUL2cXql2EQZpwERzL1iugYzJFEbul1c
-	 tMe+iljrmeMq7fOnn67enlzKZUlylUwH8f//6kuIiwvFQC7yCiFSC3qVLChhGnoRAfK4g
-	 nvadCK8j/MPuQ5IXta8qQ2O9gY9C84eWbIVXlOU/x9C26PLsOPV8lGLg39FgaFiHTlcT0
-	 n53wKcN6C25cOb9OXFa2NH/4AjyJGwmoyeG4X7peMrAOAnFGMt3h/PrqIXOYcRY0urw==
+	t=1796047336;
+	b=MJbpGhNjUaPFYKItIPCsTK7tufTg+gFT+/P3Rn6SQjAQ14qy+jG+dO3z1XRs02mz6Ld1
+	 /AhSMCTxg/9FWUxzv55Q3lGy9Yfgu1HmdY96pl2x+nDCHp+rUKBUEi523g9c6oeELrWdM
+	 9yHSEm54lao4eZSAz8/15/ULJTUfKIJ5kTOqUuZfL55tfmlZX+mUqO96EfEGxE9e8j88V
+	 utbeJa52loXAQxBrz9mp66UEHCkJYO338YVGMh0kZpBI/FFUsaxrEyRiEw0bSmABVUeWv
+	 pT4herUm/3+o1a2PRKRT+M4pG83N3stzwvj5w/fAup5t8teCu2fQYGMYboKG7uM+onQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047259;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hyEuEHhxo822qqbjauD5VocVs3FJhrIo0cUst0BxapU=;
-	b=HyizP9wr7a+Yyr4952LM0uGzLqu56SrHdp5Fp1PeIt673Cfc9GYUXGN+0TnLKyZTl//x
-	 JA/o8qz5K9Br+G+E0VZqBLrjdGnShJVW1KQbDmS338Rzb1kIPhuzokVT+I106ZY9M/Whl
-	 KiE5XvFi6Gm7zybPsi/cgjb9WFlZNAeW8aWH0NoCrUbbeVi8gZhTitBmkylN/r0m6llbW
-	 SIlgVyUAz2bSGyjEDkBf8ScTiWjcRsRo77TpUOLvrXx4aX8xg8ARgKm+EO74rzA4qdsNy
-	 1QTww4UoGPPdt9MLX3D1QZbO1EauRybzxZSM8GjpVO+o4nqb4ItWfTdw6ttvBReoDVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ThXlqGrS5LW063f3NyLU3yWgt/NRyb6VpxZA2lOnl8E=;
+	b=m0gSgHqF7P0UgDg7wLGfSH7YE00N170UBI/rAqE+CB+s4B+jr+sKAwAKPZFKBfeK0og6
+	 qZ5BrzDu5TqYYdtnVw33mk45WpFm26NKUfTg81EeKBIeZTLVYNwJ6/5WCXkEQ/FOd8z1D
+	 QLBeMleKKM8tON5xSImFjszRFP+NH7TwKYWFnVbMsYMAmRFIjsb6CNpeGAWS9NzhIRr7B
+	 DkgJVkqnsPnqTiWsYkqLqWwBKg6cksLtKQEt3P+tZlYj8tB3w/IOntAWvl63nJkShYMfF
+	 10GcBp7eBvAn0qu/oH4uyB0i04FRKCa11NHFhyGaawATPumV36QnBOjagHcWaZkZNnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C5eGsrxE;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="FRFw/ZoM";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091A3606A320;
-	Mon, 30 Nov 2026 14:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 091A3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412A0606A320
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 14:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412A0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C5eGsrxE
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FRFw/ZoM
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso105318355e9.1
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 06:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796047260; x=1827583260;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hyEuEHhxo822qqbjauD5VocVs3FJhrIo0cUst0BxapU=;
-  b=C5eGsrxEf7OcYt4k86Bl+2MsbMZFhYe4tr120KnTgU4Zu3IvXeso5RXn
-   RIARmohIWAxerTxZ3xHuCSRh+nWJ+ndiA9Pl2HgCuj+HbmF6ZBadT+vpO
-   v3CGNlbj2rdPI0q0mrtMYHsa1czpZc8EZFyklwnU0IwlyeZJoVs8N80Ln
-   hVSEh65TgE0jHRGhPNAWUpjOHecVNsjyO+fPvIoHhVOdVhsxNCvSofZj/
-   W4c+bxfiGhUMaeVDOs1MHnmL2AvB5bD3sYynKw3iEZ3aSugLymv8qoszZ
-   nOVvVBUryxDNccEjsI9CtIv4OjGrqwpw7fcMypRvB4axh3u0osQHr1jCi
-   A==;
-X-CSE-ConnectionGUID: qRHNikwhSiyPojsWYwMUfA==
-X-CSE-MsgGUID: jDn1eWUVS6qEziA6AVFSXQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4843275"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4843275"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:00:59 -0800
-X-CSE-ConnectionGUID: apfsJwkwSsyo5FfHkqf72A==
-X-CSE-MsgGUID: W+Hr8v9tS3mNZnl0ZBal3g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13072811"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:00:57 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id AEB7799; Mon, 30 Nov 2026 15:00:55 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:00:55 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: tcpci_rt1711h: unmask alerts before
- registering the port
-Message-ID: <aw2Bl7FBj0iViwTv@black.igk.intel.com>
-References: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
+        d=linaro.org; s=google; t=1796047334; x=1796652134; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ThXlqGrS5LW063f3NyLU3yWgt/NRyb6VpxZA2lOnl8E=;
+        b=FRFw/ZoMn4wj4kyI7lNV7H1tAIkSFW1UnloZNqqI8qD0I9qB1wgnXi447xXER+Iquh
+         DfAixxTxdVLyHl++52bIIUFmrzUUxHSd45aWeR+2qf2INHoR3zoAwFUkEGEXtHxj6vwV
+         KHsrfWRymYxa35yHeqds5UIUq3vYwN1tTBioBOJAak3qHqSoNavQ8OD/C3KMX6o/7slI
+         IihF42xUN13rGONRzgrSB55+SBXVRqn5w7/6ngAZk4byPzqFr7G52Ad2Vz3vKnDSK7nq
+         MkVLNbTP0nWKCMWEIM7luROLYzTrHLZiRzG9qYiKAZr/d1VuxiAv2Xc9cfMUyXwfcQ5O
+         Y6tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047334; x=1796652134;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ThXlqGrS5LW063f3NyLU3yWgt/NRyb6VpxZA2lOnl8E=;
+        b=vj1CgcKl03HKDwIo/mWUbO4L46Bb3gdA4AGUvSRbXioj5IlUefiSWdO3FU1bBirsjG
+         KAZETWSHMBFWBkPopLgQX4PbNQkZ8qVqFXradCsO9BYOjrAUiNBjfOu5mpAPGiyyl2xf
+         hNghRNNE69DBEV4I38YdL440QBJs+QEDHry86ekGbUE56XSi9wbdidyqZgbVm91yy7gT
+         DBE2lFwmeIJzzE9iXWTav4uaSiRiKO1MQDmrUf/MsFiM9MiKfKTc0UYvYk1IoZyu90+i
+         jp2vdh5cuZcdK4W/F9kShA+t6IRdfgKjbEMMewH4UjxJgh6VTgThJ2sc4qGJua1Hog6V
+         wR3Q==
+X-Forwarded-Encrypted: i=1; AL+hErHhwKD6TT6De+yt7tF2R8+1fo6YCb1OxYqRfISabzJwtkbPT50ExRfp/6WkLnTCubuB92SJJKphUiE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lDqSFa+kJBjNNSgpyZFvfZGeNUj+BZrP4rPh7clF1ySlYwjmw
+	a9yjSTCUcEa9FUCYMwnidGjvvNJtgGJ0VW8qolnanDIIm0DRFF3PxerTtQHp/PhcPQamyMTSHlt
+	Yq4TdoDI=
+X-Gm-Gg: AZFdTZel7NggqyQOq7/a7gXP9bxouY6PilNPXF9CfsqZ3epoNyXo3oBrWdf8UJXqvDn
+	/flIxFo5v5jGAR1rGcQy4mEiBHtCd1McIThMqYO7ciH8/3zEyxh+gitF+PX5RfbOzm8f/FPdLHT
+	zPKW6b4krSumuKYMIaSpKrArRKzyOKlWAB4PG+wZ9tEoyyN8MvfCFTR9V5JueQi66TrWK+1CN7X
+	3TGC5iJJvu896/ZMuWAcWU9HZ6XG24zd8XdXOgv+45TwBQ+QUGOWjIqWTfEa+1Q8SwZGF1h3Rsu
+	9R0DexNsOX4BjEZqPb2O6OvzeYU8Wu1V7ICpLfASkJ/BTGZ3Y+yj83i6rjn1n4ehNV1eZnIM3ZO
+	vjrBilibwyp3IfWuZb5n5a5zqr98LTL4R9QjesqfmL2pex02HLs7P81kpCo61mDHms6Z1D/1iLx
+	IzCiyTnF2aZiMc/ntDa05AzIqTBv0fMxGcEY4T6rK8hVWSLcPRwCEmbRN5wxZYvJC+4cEgU64pc
+	dISNxyboQLOcC8JZLuiznz779Xhot/KT96B+S+HivN802gnYtWEtZrG2u8mPmTU+nZVsEJBNcoL
+	KwS1t1I4Hd2GlKPMnydMdod+bK95qgHjKjR9lvs2EKXNtC6AFI7gouYKIOHPgDy+m07HsTG0h3p
+	D3gluQKLav44qUbrcBZe5orIcklHfWA==
+X-Received: by 2002:a05:600c:3b83:b0:4b7:6b96:e431 with SMTP id 5b1f17b1804b1-4bb88822242mr770078515e9.28.1796047332712;
+        Mon, 30 Nov 2026 06:02:12 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:948b:c4c5:28da:e887? ([2a01:e0a:106d:1080:948b:c4c5:28da:e887])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm974873225e9.3.2026.11.30.06.02.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 06:02:12 -0800 (PST)
+Message-ID: <33024059-b814-4dfc-a78c-30f3311ee007@linaro.org>
+Date: Mon, 30 Nov 2026 15:02:11 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,80 +94,90 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 3/4] usb: typec: qcom-pmic-typec: switch to SNK_ONLY
+ before DISABLE when disabling port
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Guenter Roeck <linux@roeck-us.net>,
+ Casey Connolly <casey.connolly@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
+References: <20261125-topic-tcpm-qcom-fixes-v2-0-6fede9a69f6f@linaro.org>
+ <20261125-topic-tcpm-qcom-fixes-v2-3-6fede9a69f6f@linaro.org>
+ <a2cc4fe3-ae83-4f77-8f28-e38a4ec66417@linaro.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <a2cc4fe3-ae83-4f77-8f28-e38a4ec66417@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 04:50:59PM -0300, Vinicius Pedrosa wrote:
-> rt1711h_probe() masks all alerts before tcpci_register_port() and only
-> writes the real mask after devm_request_threaded_irq(). TCPM starts
-> looking for a partner several milliseconds after the registration
-> returns.
+On 11/30/26 13:57, Bryan O'Donoghue wrote:
+> On 25/11/2026 11:04, Neil Armstrong wrote:
+>> Disabling it straight from DRP mode can trigger an over-voltage fault on
+>> the VBUS boost, so switch it first to sink only mode for 2ms, then present
+>> neither Rp nor Rd, so a connected partner detects a detach in a safe way.
+>>
+>> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+>> ---
+>>   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 10 ++++++++++
+>>   1 file changed, 10 insertions(+)
+>>
+>> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+>> index 710acdb9689b..f125ac722e8b 100644
+>> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+>> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+>> @@ -705,6 +705,16 @@ static void qcom_pmic_typec_port_disable(struct pmic_typec *tcpm)
+>>   {
+>>       struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
+>> +    /*
+>> +     * Disabling the Type-C block straight from DRP mode can trigger
+>> +     * a VBUS boost over-voltage fault, so go through sink only mode first.
+>> +     */
+>> +    regmap_write(pmic_typec_port->regmap,
+>> +             pmic_typec_port->base + TYPEC_MODE_CFG_REG,
+>> +             EN_SNK_ONLY);
+>> +
+>> +    usleep_range(2000, 3000);
+>> +
+>>       /* Present neither Rp nor Rd, so a connected partner detects a detach */
+>>       regmap_write(pmic_typec_port->regmap,
+>>                pmic_typec_port->base + TYPEC_MODE_CFG_REG,
+>>
 > 
-> The ET7304 (RT1715 compatible) does not latch a CC status change in
-> TCPC_ALERT while its mask bit is clear, and setting the bit later does
-> not bring it back. If the partner shows up before the mask is written,
-> CC_STATUS has the Rd but no alert is pending. TCPM stays in
-> SRC_UNATTACHED and VBUS stays off until the cable is replugged.
+> Needs a Fixes:
 > 
-> On a Radxa Cubie A7Z (Allwinner A733) with PREEMPT_RT, a source-only
-> port and a sink attached at boot, 6 of 12 boots ended like that. In each
-> of them the mask write finished after TCPM started driving Rp, and in
-> each of the other six it finished before. With this change 0 of 12
-> failed.
+> Then add
 > 
-> Write the mask right before the registration, so the setup before it
-> still runs masked, and drop the write after the interrupt request. The
-> interrupt is still requested after the registration. It is level
-> triggered, so an alert raised in between is handled once it is requested.
-> 
-> Fixes: d6b82dafd17d ("usb: typec: tcpci_rt1711h: Unmask alert interrupts to fix functionality")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+In fact it enhances the previous patch, so I'll squash it.
 
-> ---
-> I only had the ET7304 on a Cubie A7Z. RT1711H and RT1715 are untested.
-> 
->  drivers/usb/typec/tcpm/tcpci_rt1711h.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpci_rt1711h.c b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> index 0581659763a..635ea9aa8fc 100644
-> --- a/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> +++ b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> @@ -337,6 +337,15 @@ static int rt1711h_probe(struct i2c_client *client)
->  	chip->data.set_vbus = rt1711h_set_vbus;
->  	chip->data.set_vconn = rt1711h_set_vconn;
->  	chip->data.start_drp_toggling = rt1711h_start_drp_toggling;
-> +
-> +	/*
-> +	 * Unmask alerts before TCPM starts looking for a partner. The ET7304
-> +	 * does not latch CC changes in ALERT while its mask bit is clear.
-> +	 */
-> +	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
-> +	if (ret < 0)
-> +		return ret;
-> +
->  	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
->  	if (IS_ERR_OR_NULL(chip->tcpci))
->  		return PTR_ERR(chip->tcpci);
-> @@ -352,11 +361,6 @@ static int rt1711h_probe(struct i2c_client *client)
->  	if (ret < 0)
->  		return ret;
->  
-> -	/* Enable alert interrupts */
-> -	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
-> -	if (ret < 0)
-> -		return ret;
-> -
->  	enable_irq_wake(client->irq);
->  
->  	return 0;
-> -- 
-> 2.43.0
-> 
-
--- 
-heikki
+Thanks,
+Neil
