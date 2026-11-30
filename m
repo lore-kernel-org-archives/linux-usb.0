@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054662;
-	b=GgSpyNUtXxjdXn7tz7spTN/UaTmzf7PKmQP5QO8rVlZ0eYc99cghqPrpyC+kmT8Cn5fo
-	 1itGrKGjhkaiNfqctVDmTeZwzT/ZZlJTVIyx0jrfThvbROttQjodBWhdbMiP9OFrh2Hc1
-	 FbmacFCbmWYSymLrAnzCrs9B0rl+XQpbT/8bL8/QnnkG/3CLG47fYRWFeOAUElBr5IiJp
-	 RJqrbWspaWA4lJNqRgopIU8UzlWTvTtUAkQeeJ8eIQ7gUg7pKorWgm2uNuegXTJEbt3xo
-	 XCulCP2NWRtj7k+Fg5n2qTZRhmfQeysXLU4OL6VkDghEprVG2erHq5MWu6ZcmsdzUqw==
+	t=1796054663;
+	b=Ro2msnOSPpo7rTzjnW8bF/sSC6jBN5joCDrVe5/Sl62WtX/wBu2yLNolsXeeZPE1Ezpx
+	 5m2ll+O3QUxCGxdX4n3RAB4IXYLoHl1N/gV5CcBjFzmI4dVSNs95j9PuzSPNVzkhVx6j2
+	 jNbD0DNFbjTBQg2n+XM91M8MIaBU7tXsaKk8JT5HoEG+BC8unet7y7HX1Clk6dfeHKffq
+	 KwAGN6IdwxYM/4poSWl7Kl6SrtWU96baPUhHrJA/t1JJ+Rldr+PbKnB5JkkJgXCGM10Df
+	 DVml1ZfInmnp74FoB8CyWNb3Eb/bqz++bgl9UDoNVBmZAq5PaSRqgxv4lY1eCxZu1gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054663;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=x8KYxT5EQw/oj6Nd5fPyPFkGoWiQjPfcY3C7w+QDghY=;
-	b=GgnUKQ1N7tcKPMqvsf378MrIxesXHPn7pMmhmhLZC4GnOS5uENyjWnb4RGkbh4Jix75q
-	 cufJ3fHgMqFZKbNefmNi0VY+RBBFT42wxH0ujgaaZZqCNrZ8fD4HrFQvkJCSia7ffJZnd
-	 edH36Pk3xdDJJQD7GMZju6CZREQhKDN01WGAU0rZ2A4QafHbNBv/2iFp/ZoK6kN751WlJ
-	 8Jg0vv43kxqZSuNySQaLq3HLjXJ0Agc4H7RbIPA1NrV3mZQL66hBqmarT1kW8qANfIgAH
-	 wH/inuxESbd08yBwAMKzssTIjCZPaB2VO1EQrni76u6IvrZZriiGO/6ZR15D1zUcSSw==
+	bh=zZK+eZQf6vQzlY2bt9hSqz03A8meZde7Y38fn7RQi8M=;
+	b=VQcnXjzi0vbk3liMVwKesIC+K5JWJhvfcu5UuxiO+nJAmKv6VvUut7Q84Ff9IH4nK5zG
+	 l04QLMp96pEvCgThyYNqGBZj6+I3N+oHNbo5/rurVPENwZyMIOWeTWViTsncjnkEKgHhV
+	 qtPIV81fENxWWZf0/Lx4AnKCuOGk/zO9vwNi3QaxwNDZDE/oTrN+BKn/l70U06jyaDGwb
+	 fe20SiYOgaEoc6lC1URuzpU1sVRfYmPApcxq2lL1nRy9jJDz6BdR0o7tfg2titueoiaTc
+	 tBOr6FR8NwRJApNkXd4SCXbXvx616hPn3JnG6lfjTmaII2eGVn9FBfnkm3OFau1pQyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T+7WTyUj;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x3flZZCw;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8417C606A336
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 16:04:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8417C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F37606A682
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 16:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F37606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T+7WTyUj
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1892934366b.2
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 08:04:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x3flZZCw
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso1586242966b.3
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 08:04:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796054661; x=1796659461; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x8KYxT5EQw/oj6Nd5fPyPFkGoWiQjPfcY3C7w+QDghY=;
-        b=T+7WTyUjqwPYcNiEIL4Bsg0ckCkjikSwVtFDR50urtyIVf+2BwEHp6SPtCZ3RXbn7u
-         akTRTjEsbgHjc2fuRxPMpdlk4dTrn9ZD24KckwO/SaL6uUJZ7EoruvQPSjOgoFC0eKqW
-         8Uab7ndo+aRHLb1AwU91xxZTXZEtETh3vc0vq1LEl4fIRYXR4TL3KX7BiixIh8uezI+n
-         wZ9lrpJd4WfV2lRPVOym+jq730E5+q2K1CWHEeCMw2K5/ox+ZXOt7Zk1b0J3WK64Zq99
-         xv94WN60J2XC2cgBLFWHIherIaUFrPP2AsONT+qLnmF3ugL4NDy6QpuXdFKMn1mqq+I9
-         Uddg==
+        bh=zZK+eZQf6vQzlY2bt9hSqz03A8meZde7Y38fn7RQi8M=;
+        b=x3flZZCw+I5vDMkyJi74fVRNEUKN9E5BTDae5V+7UCNEVjTuFEw+R6fkq/xFsFWoR9
+         hcdCoG3SAc3QvKjfMfG/c+taNMbnyavbqZ9IwL6y48zWk7Hdol20g0pNZ1VUoYsTNC15
+         fLWrBS/jOAxSmJBOKSgT6h1J3fZ4JjW3S7MthIdZnv5MxIq1rzewSMrgW55mnruARKuJ
+         bwJWLCrf6zKNHNl6rd9BST/b2Phmfz1nMbzLzn4+/IiFu3b8RvTsbSl9WOngryRMgJUp
+         jqJs0ZgEhwQX2AclOJqmVqPqCJK8tTNUw81hOp4o7smqlG3LZiEwiAL5abDxStz0aTRo
+         qpaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796054661; x=1796659461;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x8KYxT5EQw/oj6Nd5fPyPFkGoWiQjPfcY3C7w+QDghY=;
-        b=SLMynZJBhvBfGh+VmYXjWWectDNGsDn2DekCg8T7U1OKasgxsEyY+ySIL8i6WaDl/P
-         43+SLl8eydomnX42GvvceUXtnwYKgKd3SxmpcDy2/eLc7o/qEK4CdRRvnvwSjh1Ytojk
-         F+vlI3doTogPeqMlZktB0fHawMv4A9SfA+6EOAJ65msocUzjQX2/6QrtYlJGFmfqIvZJ
-         VAHX7a5tICgmwpEKeRuVoff4Fd/i9xUZ1wAqOwQyv8KJWAwA5ycWQOLGbIruZHhaf27A
-         HFhMdBZASkqlWanqYwtftTBjdV9oZBuA1/lrFDPDxkr6a5UA1jt4qC3EaiDHlR3gatiT
-         B/Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHwDHbAKemCWqNz1MgE9vEUMMfmORQXEUP5IuAUL+HbvJR6tPeQN741d9YsePSV97RbDsWpXXMWjUU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rt97Eza89ryMoJGw20yGOQhF5rfU11I+cnxfDNOpsOeK7gTvg
-	vYOvTZSIk2sSXhCz99TKM4I40nRsA9aou9+bOLAQMkc8Cv0/gGbhRWhPY7SDdmUAcHI=
-X-Gm-Gg: AZFdTZdb1zRFJf42IF9Mp3NkprE50RN9jvMtfx0iT0ZnpBrNds/UlbQtqFfllwdQCfA
-	BgpGwqbEipzg+whfBOcNfNzsKoEGHCyWwK2f5oz1C70GKktJxrv8NhfgcnMB3fZBQbTQmeUb9Nm
-	66XmH/3nsh6MhZtkTtV7+z64x8Om65d8xr1M1WelBqS68FvmZpiuCswmI8vA5QkBsHtloSjMvxp
-	Ww3kNdh/WQE3g5ImcT5CyFDdi25qWCmSf/z7+wROEM5lm7IM39hA5Bk9b18HJWM0Ayh04ZjrOwp
-	+n3TYP1rd20NaAhrVTocdb+Dz4SwKItfNCbgYrhcQj5WRD6/fLFnTk1B6YrV3+D6h575MEoHuzR
-	Fhjq8KCJ1VYHBVRiGIU5z3nRPmBl7QlwHx0fugYlc0hxO59CXU/J3abbjMuO3pf8i8+hvrIeMT9
-	JRprqH920UHhaEkrvgN1JqgHvm+KUoltNxu8sAHWp9AXmVEGdKEccrr1AfatP88n4eEfPl99nj5
-	Zwh0U9+iJfQ2LYYj0JW0IlcGZKOg1KtmEIWBHJPoSrtc9gNtygHz46Tf+xLZRUhmUZ7lT4rUbqP
-	ZZggBi26YwAfzds8qt5B2Gz98lygM5ImCUavLs0U8BZokDkA385LYk2D07DS+bkvEdCSyIoypQ0
-	ohUo2oWUb7ySyJkFx9g==
-X-Received: by 2002:a17:907:a4cb:b0:c4c:ddd1:cffa with SMTP id a640c23a62f3a-c513ab48b7emr2575722966b.29.1796054660432;
-        Mon, 30 Nov 2026 08:04:20 -0800 (PST)
+        bh=zZK+eZQf6vQzlY2bt9hSqz03A8meZde7Y38fn7RQi8M=;
+        b=f1zTdQXb46yvkmx/XdVCisjKocP6E1/v5h1YcoRg+6Do9Zia/k9+ySKEWDQ9yjjLrK
+         +0oAPFVtL+vPviVATNDzH/3j6DIMy4GO3tsosIXJnPmZHAvrMPSsF+tl2gfOizFpf495
+         3J95Br7YaCcrEkoxQxbVP50YK8BRvYNBqOW89/9Lu5UStpBtqGN4kqSPkvGgBRN7YPeK
+         BUS4mqWGv8Mt2THpy4wPP3tzKppGXt+GEBAWLs1DE8bO/ykEpTImkSOUtVNN/Nhg6C1y
+         tSoxVbtz8UcitmBJuYJ7DBGkMnSlZzGm/uzy2fjoHt7TDQlKA3I0xwytjw2BTr5wlVMW
+         zJhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhMepzXO6XOlrThqMPG6U/sDWbYEtEyoP5O2mHiBrH3SXZ0mH/lIXcrPQv4AxNvyv1yePZg6SGFc4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nUBtDjbHWo0YqEPC37/7KFAMRURlF3cKqX1dkU3caoU4FVZ3N
+	eB/t17cEKlgXCeedd+HEg16RqtrsMsQo5rW908YqqigNH2TSBcvEfMMh7L61hzHxdCM=
+X-Gm-Gg: AZFdTZcax13GyBE49m8cZzzqMAx+2A6ZnviuUl3Ww1mPf49ibAQsUCmDSM6eNmnVOEN
+	eO/U+DWeYu1HRpdIluvJ/8nz2e3f1+8q6i2pI/Cp6nODeuuQCLV1vNtOBxd8abR96Ar6tIaLmJe
+	g/UPaBC9giHNt3mUiM5/Qhld6dx/DzHc/PLBmQeVd8leFIDvF/gHZbs5nPRmaz2msfwh0pQ1VJV
+	OdcIWSxUCH918j7T2/mJXqfautE1vZM8kX3KFzfGSnYhk0wd7mry0TlXutZ6BLq6H3WrZ/CoXUP
+	WPj8tbNTxd+5ljJGuHooMULQ07xRxh+3m5Ntxv7CWk64pLHIBWj7TGb+laE2G3suWxz487DlvW5
+	9IyKXKRBBOOwsxN7KmhqQ81ohxagd5vWX43Pvhs7Lx5vVR+lhbJSktNqDTUVAmRM06OJ5AaSd/S
+	mo2CjuTwuXYipCqmiA8u9qymdpKSHiUWPsxbshXJ8fvPFHrgteI6+LiOMYfzMDTo3Yz332trRGe
+	UBM4a3+DO1LgJ1gGoPvt14uhlbZ6YMSNISklfhzGsIVziXebLkjZlQyIwC8eUNp8TFJv4cvZhiY
+	IKuY51Tbb5acPRSb5HdcnPVeeK0gubgbbPR/vYgGMhowepGj5ienuHzocg3X2+YJ680eUFpoeYV
+	RrIPmXT/P+WiNxsFQIA==
+X-Received: by 2002:a17:907:d01:b0:c51:8f06:99c0 with SMTP id a640c23a62f3a-c518f06aa3dmr1704720666b.25.1796054661131;
+        Mon, 30 Nov 2026 08:04:21 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 30 Nov 2026 08:04:20 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 30 Nov 2026 16:03:59 +0000
-Subject: [PATCH v3 1/4] usb: typec: tcpm/tcpci_maxim: fix invalid wait
- context
+Date: Mon, 30 Nov 2026 16:04:00 +0000
+Subject: [PATCH v3 2/4] usb: typec: tcpm/tcpci_maxim: init wakeup before
+ irq
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-max77759-wait-v3-1-1ee9034dd228@linaro.org>
+Message-Id: <20261130-max77759-wait-v3-2-1ee9034dd228@linaro.org>
 References: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 In-Reply-To: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -111,92 +111,56 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-Lockdep reports the following with CONFIG_PROVE_RAW_LOCK_NESTING=y:
+max_tcpci_probe() requests the TCPC interrupt before it initialises
+the wakeup source of the device. Since the interrupt is level
+triggered, an already asserted alert can trigger the interrupt handler
+before devm_device_init_wakeup() is called. Its pm_wakeup_event() does
+nothing while the device has no wakeup source, so the wakeup event of
+such an early interrupt is not recorded, meaning the system is then not
+prevented from suspending for PD_ACTIVITY_TIMEOUT_MS while handling
+that alert.
 
-    [ BUG: Invalid wait context ]
-    swapper/0/0 is trying to lock:
-    (&dev->power.lock){-...}-{3:3}, at: pm_wakeup_dev_event+0x38/0x80
-    other info that might help us debug this:
-    context-{2:2}
-    locks held by swapper/0/0: 0, on CPU#0
-    Call trace:
-     _raw_spin_lock_irqsave+0x60/0x98
-     pm_wakeup_dev_event+0x38/0x80
-     max_tcpci_isr+0x2c/0x58 [tcpci_maxim]
-     __handle_irq_event_percpu+0xc4/0x4d8
-     handle_irq_event+0x4c/0x100
-     handle_level_irq+0xe8/0x188
+When the driver unbinds, devres works in reverse order and in this case
+removes the wakeup source before it frees the interrupt, which leaves a
+similar window.
 
-max_tcpci_isr() calls pm_wakeup_event(), which acquires two spinlocks
-(spinlock_t): dev->power.lock and the lock of the device's wakeup
-source. On PREEMPT_RT, spinlock_t turns into a sleeping lock. Since the
-interrupt is requested with IRQF_ONESHOT, max_tcpci_isr() is never
-force-threaded and runs in hard irq context even on PREEMPT_RT. Taking
-a sleeping lock in hard irq context is invalid, triggering the lockdep
-report above.
-
-Move pm_wakeup_event() to the interrupt thread max_tcpci_irq() instead.
-Drop max_tcpci_isr() altogether, since its chip->port check is already
-duplicated in max_tcpci_irq(), and request the interrupt without a
-primary handler.
-
-Note: Moving pm_wakeup_event() to the interrupt thread doesn't allow
-the system to suspend before the event is reported:
-suspend_device_irqs() uses synchronize_irq() to wait for the interrupt
-thread to finish, and pm_wakeup_pending() is checked after
-suspend_device_irqs() returns. Once suspend_device_irqs() has armed the
-wake interrupt, the interrupt core reports the wakeup itself and
-doesn't call the driver's handlers.
+Call devm_device_init_wakeup() before devm_request_threaded_irq(), so
+that the wakeup source exists for as long as the interrupt handler can
+run.
 
 Fixes: 6f413b559f86 ("usb: typec: tcpci_maxim: Chip level TCPC driver")
 Cc: stable@vger.kernel.org
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/usb/typec/tcpm/tcpci_maxim_core.c | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ drivers/usb/typec/tcpm/tcpci_maxim_core.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-index a19f52515429..6e202171f57a 100644
+index 6e202171f57a..2bb306b6b1f9 100644
 --- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
 +++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-@@ -411,6 +411,8 @@ static irqreturn_t max_tcpci_irq(int irq, void *dev_id)
- 	irqreturn_t irq_return = IRQ_HANDLED;
- 	int ret;
- 
-+	pm_wakeup_event(chip->dev, PD_ACTIVITY_TIMEOUT_MS);
-+
- 	if (!chip->port)
- 		return IRQ_HANDLED;
- 
-@@ -430,18 +432,6 @@ static irqreturn_t max_tcpci_irq(int irq, void *dev_id)
- 	return irq_return;
- }
- 
--static irqreturn_t max_tcpci_isr(int irq, void *dev_id)
--{
--	struct max_tcpci_chip *chip = dev_id;
--
--	pm_wakeup_event(chip->dev, PD_ACTIVITY_TIMEOUT_MS);
--
--	if (!chip->port)
--		return IRQ_HANDLED;
--
--	return IRQ_WAKE_THREAD;
--}
--
- static int max_tcpci_start_toggling(struct tcpci *tcpci, struct tcpci_data *tdata,
- 				    enum typec_cc_status cc)
- {
-@@ -538,7 +528,7 @@ static int max_tcpci_probe(struct i2c_client *client)
+@@ -528,16 +528,16 @@ static int max_tcpci_probe(struct i2c_client *client)
  
  	chip->port = tcpci_get_tcpm_port(chip->tcpci);
  
--	ret = devm_request_threaded_irq(&client->dev, client->irq, max_tcpci_isr, max_tcpci_irq,
-+	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL, max_tcpci_irq,
++	ret = devm_device_init_wakeup(chip->dev);
++	if (ret)
++		return dev_err_probe(chip->dev, ret, "Failed to init wakeup\n");
++
+ 	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL, max_tcpci_irq,
  					(IRQF_TRIGGER_LOW | IRQF_ONESHOT), dev_name(chip->dev),
  					chip);
  	if (ret < 0)
+ 		return ret;
+ 
+-	ret = devm_device_init_wakeup(chip->dev);
+-	if (ret)
+-		return dev_err_probe(chip->dev, ret, "Failed to init wakeup\n");
+-
+ 	return 0;
+ }
+ 
 
 -- 
 2.56.1.839.g22a8290db9-goog
