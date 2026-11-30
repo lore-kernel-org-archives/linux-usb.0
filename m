@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045563;
-	b=lObq2Lw3iSqobr3CWSmbAl/uOLVhDTUhOQA6Uz81fvBRcx9JHDmy+z189rAPoAxWXAro
-	 WQ5/2tLh0fL8YGRXGJeqjnp/3e8N1K/DiLDq8iuEaR+3lGRQv88up/9SEBiObh5OiGI/m
-	 E3BDFH6fdYv6XlH9NJ4zGmI9F3v+iKXbgJ7YWPhEtTrL9u/OGb20p2v6rZSP019WsbwH7
-	 8dS6NjlysmB4VD1KGCcixZ3TIUbDCIUxJdMJLojgrm+amf8sB4n0+w7py35LfWPZxDL2L
-	 QwqavVc7xLnncfrQGG+8n86A3I9SrFgB4HsjncC4iyNFXoXKtl28xSuRxK1KujfmWaQ==
+	t=1796045723;
+	b=Q026lgxfNy2n787cM2ytK6LwYB/+OiZD1aZx3Oew933cxJEnf63DyfVBXM0tgZEhDB6u
+	 k99fmwE1zAVQJcCyDuHKWTsLVcybe7o0L8dJeigDOtJJRlpob88m3SJqcHNm5FNTzDtdu
+	 QzycvDIWIOws8VCF97X1qW5XMbvJnVwGpNK89/NnlhxtCQNXFDVXaLa1XAoAcEAvJztYD
+	 k0kkznR6HmJ/hvSxgnX9Je/eqJNiPvw9c84wdi79fR3LUn4CxQhqcOO6JW0Oy4vB16uZR
+	 A4O8nrI8o1yTdTOqoLqUX5CkQy9IEkgnNhBbl7ox2ZSINp5kXSworjsa+kg3RqSm3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045563;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7sVhzEjYG+C4W5PMZHKN4dLR2c0H4N21gdEeKRvmUgc=;
-	b=GDIIzkN07QWviXpgpBz6WXGVBkpOXHta+vdq3tgASVM6CVfoa0jw0cz24kQLYqCWDosi
-	 M+Jw3NKLc91B+Zp37URz2u0vExzr2EZGTAYTXXF2d7Z0fluqvaeBIgNeXd29jjOCG1OTj
-	 kz2cgFUAL5v2AKloLhTrW8KZqmJUt0lv2Acl/SW3FfJEfGyBZ5167H+Up95zFDg0AWOU5
-	 dzp9isLGosbMSFHtKZaCURqgZHueRZNaZNGslNe6WAAJ3xiJkWr2Owr2WRADOpwiRqCZr
-	 WxaXyahT0MjLHKQ9IOiiqDC3ZfJkQFJan70U/VeSSkpT4r0Q7jQu0s6fTb0D9KbqZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
+	b=tUsn3wrwuJuSlmn49KymuegRedf6Sf7KhewVpJKv0Amcey1fE66rz0PlUescUgzsld7D
+	 C1SosGOJ0Bpuf4aDdsLb0JbVlCzcTITjjEcMRTzOvoVLoo8MsQjw5w3t2alawPgW6Bl/I
+	 bdEef/cv27V55t9JJS+gdruY6rhstJLo5ejXDQuaX5OtUCvwty2p6Ddox/hULjd8rDKjC
+	 fJakRG7o5BdPW3NFyM9qqF/6YSc4hETHDrbHy9ARwxMEsGxWmtxTtOqjaJjkT9oNTNF66
+	 nhXv778ISJ8SkWUSHlUbO1Io5KftS3yWX8oFxX2SL1l8ntadvNPTkeGZlL7BNeWVViw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brBtha77;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=omGBn6Cg;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F24606A320;
-	Mon, 30 Nov 2026 13:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F24606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A482606A320
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 13:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A482606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brBtha77
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=omGBn6Cg
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso825421866b.2
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 05:35:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796045563; x=1827581563;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7sVhzEjYG+C4W5PMZHKN4dLR2c0H4N21gdEeKRvmUgc=;
-  b=brBtha77fA4Yx50q7fqZjEt4J8LQUlobomsJDhViMA7GWhwZyB57jGEj
-   MVRIfFMP62bZ6KjdffVH58Rf5A5b65iaZCyG7MWa/Ob42Ag//tFqQ+qx6
-   14J4+f5ql/yDN3f3VnXqyeoNrmhf3lglRfy6/TlepEqxCOZQspR/UCRsZ
-   ylfbOZv2B1cJfm+3sqWikjSPEX2BWg+9WLP1EKquZFxJhmB8h9Wiyg4ap
-   ndZqnA9GF4Xj3QHXbr+Z2c7qQwOLHXFXFEgMs2RFzSWKgGgkd1LfkAfVz
-   PBd64TRhTpJWSgun3ezJo0pRN6KUDMZdVYUE/sgcfUPJxc3zVwIlOsRqI
-   w==;
-X-CSE-ConnectionGUID: mBC6rTNBQJSNOCx+koGuuQ==
-X-CSE-MsgGUID: s9K3gjyHQOaiA7BCoPqkgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4896074"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4896074"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:32:42 -0800
-X-CSE-ConnectionGUID: GInyfcdvRP2UeSlWp6BgRA==
-X-CSE-MsgGUID: TXU8XdLDS9mfLUA2Zb3Www==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="14693059"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa011.fm.intel.com with ESMTP; 30 Nov 2026 05:32:41 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 1CD1999; Mon, 30 Nov 2026 14:32:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:32:40 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Lee Youngjoon <getfeus@gmail.com>
-Cc: Pengyu Luo <mitltlatltl@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 2/2] usb: typec: ucsi: gaokun: Defer missing USB
- events per connector
-Message-ID: <aw16-NmvMODVHYbQ@black.igk.intel.com>
-References: <CA+m4KrA14J-3ovbau1EGjvwc1R4Maya3wzqD+n-_khotDhcRFQ@mail.gmail.com>
- <CA+m4KrBqx-_TmWWcoGrYVpGwspxkxWXZ8eOmrT4kfHZECN117A@mail.gmail.com>
+        d=linaro.org; s=google; t=1796045720; x=1796650520; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
+        b=omGBn6CgLKQmga0BdHwTwhVTIQEV4EUs8bwLcu+q1+khy8199bXSP1bwETOmSy3+7z
+         L8fi11vc4pjIf1Q41MRpbOZRZ1bLSX3k9RSfILN16809pRbPtx260+2Nbgw2aZIeFa/m
+         dDVzZdiGTXWvNHKghXgoaCD0G9t9nBJgydakCycfW/K1CwHOKXKzlYOjtLUMs+TA9Z5H
+         Vn/3RrXoRjHLVFSGqR2YAZZ+kHA214n4PUFals65hxnxwgXMM+GGlRvgmYTNKpo4C5JI
+         AmFxqNYjNlHRgA3QMLO4xoUIQEcneWWbJ9e3NIcc5G6EWuCyTrhv6GwUaiIiJiR3CK6o
+         VxGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045720; x=1796650520;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tpaHlMzljkmeg7X7ijUoHjY7N8V+3p5Ib0i9u4lzA2Y=;
+        b=EFDxBhipl52xN42ZLPkjY0tkIIJqCcuikA0sKzfpholBN8oi5cw0Zd2Cesp7ljcVHV
+         Ovax7BrDlcxUbuIA7FbyZ5uEe0VPCoT5dZLpzsMNELBHKuze6dp50WPoRbzWjsZZaTfq
+         49Pbx+6OvznWiKMquaJAGOtHS7TYJH/DsQX/5ocV5IamIx47oxRTfhDcAm08ba9tzTHf
+         L+WA+3DzLjHtZWGJ7qFv2+obzxNdRtWIjhB8Z0X+jSmnvtB3z6HyoMm2C9dKFhGE7QUv
+         oS9d5J4Ztbps/sdxAR+05JBGTGIlCY7WeaxjIxYvSZ6OF6hW3VmDcfDKOika9PP9LGp4
+         txDA==
+X-Forwarded-Encrypted: i=1; AL+hErH5486PWnL2PglTpjXMuPGV/zgZQ/tQXBTtXcTqIHV8QEYykclgFQqrH1gsZ6kuxpqBcMAqHNh7cnk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yxpHUMVXr3F40VLmO23Hl5wBdQp4wm97r9MgRJ1wvusRGY1+g
+	kUrrZYQurBmF6c35Fnw74dxFepnQiWQE4Uhwis0ZCzGEd112FISjvTtPBvx5UYKW9zU=
+X-Gm-Gg: AZFdTZcz9YTXpwgLt1BIYILOrg2ZRTAbk31Lec4PYfqbGCIw4he1+Gxjpg1rsu8+13g
+	UrW9dWBYYYruVRCC+KQ40f/ZB9mF5ptCOPAoMx8JVk7wepMMa26kkgB6E8WguHxzMiZk5j3AHSu
+	6siTDjaAHVC0dbiJ4SbdFzfo/tdwO8VEW5IT3LVkQ1Yt7IA/8JhDJPBZjjVkoyZIJyEYT+hW9Kg
+	mIDtdjcNh1xoTuZYgMha6cro70MMsO7VFfcjNdK65mPboQiWJl+Njs0dSZmEn8KAjB6SPQ8fefM
+	r8ND7T/LhTGtdqdBg97zv/eZDRqf5D7g18ap/IHg41ppRi94INxG9eIJg0donwH/hEjIJ29VmV9
+	MpwZWkvU68Aq0958+NUGx0ItflnYSmRQWxr93G38NWc/rqCQQXVRQfGYi658PKLniGqD2o+cVEA
+	UouqAprBDfGEjsRqVDWRWwz38WrDnmqDmc5KoEw5TAmOx+Z2AFeLfpmBsy7ARQ5+2Y7x2mvFWxY
+	ZK2aZJixxWPHqfGhNxCWgezpJTAzHZKAEagNVPkjMCma8KTyH86bWgtQEGzyNEUTihX6AqNVCtc
+	zH2/mdiWBe+U86kiHjPiyJNjdRbYZ0KzCA==
+X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id a640c23a62f3a-c519ac70721mr1663450266b.48.1796045720348;
+        Mon, 30 Nov 2026 05:35:20 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b00117dsm1153240966b.80.2026.11.30.05.35.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:35:19 -0800 (PST)
+Message-ID: <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
+Subject: Re: [PATCH v2 4/4] usb: typec: tcpm/tcpci_maxim: only complain
+ about vbus when sourcing
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Badhri Jagan Sridharan	
+ <badhri@google.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
+ Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, Amit
+ Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
+	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Date: Mon, 30 Nov 2026 13:35:35 +0000
+In-Reply-To: <aw1uKNpHqBP62jeF@black.igk.intel.com>
+References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
+	 <20261125-max77759-wait-v2-4-9914b985c00b@linaro.org>
+	 <aw1uKNpHqBP62jeF@black.igk.intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,240 +108,41 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+m4KrBqx-_TmWWcoGrYVpGwspxkxWXZ8eOmrT4kfHZECN117A@mail.gmail.com>
 
-On Thu, Nov 26, 2026 at 01:32:03AM -0600, Lee Youngjoon wrote:
-> The EC IRQ thread dispatches both connector and USB events through a
-> blocking notifier. Waiting in the connector callback holds up the IRQ
-> thread that would deliver the USB event. The first USB event also
-> completes every port's wait, and those completions are never rearmed.
-> 
-> Schedule the existing two-second fallback on a freezable workqueue and
-> return from the notifier. Track each connector independently. A USB
-> update cancels only the matching fallback. A newer connector change
-> moves its deadline even if the older worker is already running.
-> 
-> Serialize mode updates and acknowledgments from the two paths. Stop
-> notifications and drain per-port work before unregistering UCSI.
-> 
-> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+Hi Heikki,
 
-This needs CC stable as well.
+On Mon, 2026-11-30 at 13:38 +0100, Heikki Krogerus wrote:
+> On Wed, Nov 25, 2026 at 12:16:58PM +0000, Andr=C3=A9 Draszik wrote:
+> > get_vbus_regulator_handle() logs a spurious "Failed to get vbus
+> > regulator handle" error during probe and stores the ERR_PTR in
+> > chip->vbus_reg even when sourcing VBUS is not requested.
+> >=20
+> > During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
+> > false) before the PMIC charger providing the vbus regulator has probed
+> > (the charger's power supply waits for the TCPM power supply), or on
+> > sink-only boards without a vbus regulator. Sink-only operation does not
+> > need the vbus regulator, and max_tcpci_set_vbus() already ignores
+> > regulator lookup failures when source is false.
+> >=20
+> > Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
+> > return the error from get_vbus_regulator_handle() silently, and log an
+> > error in max_tcpci_set_vbus() only when sourcing is requested.
+> >=20
+> > Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for s=
+etting charger mode")
+> > Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+>=20
+> Not for stable?
 
-Thanks,
+AFAIU, Fixes: commits get ported to stable if they apply cleanly, while
+cc:stable is asking maintainers to do more work to ensure it backports,
+i.e. deal with conflicts.
 
-> ---
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 99 ++++++++++++---------
->  1 file changed, 58 insertions(+), 41 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> index d4c66de48..9b51b60b2 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> @@ -8,9 +8,10 @@
->  #include <drm/bridge/aux-bridge.h>
->  #include <linux/auxiliary_bus.h>
->  #include <linux/bitops.h>
-> -#include <linux/completion.h>
->  #include <linux/container_of.h>
-> +#include <linux/jiffies.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/notifier.h>
->  #include <linux/of.h>
->  #include <linux/platform_data/huawei-gaokun-ec.h>
-> @@ -19,13 +20,15 @@
->  #include <linux/usb/typec_altmode.h>
->  #include <linux/usb/typec_dp.h>
->  #include <linux/usb/typec_mux.h>
-> -#include <linux/workqueue_types.h>
-> +#include <linux/workqueue.h>
-> 
->  #include "ucsi.h"
-> 
->  #define EC_EVENT_UCSI	0x21
->  #define EC_EVENT_USB	0x22
-> 
-> +#define USB_EVENT_TIMEOUT	(2 * HZ)
-> +
->  #define GAOKUN_CCX_MASK		GENMASK(1, 0)
->  #define GAOKUN_MUX_MASK		GENMASK(3, 2)
-> 
-> @@ -77,7 +80,9 @@ struct gaokun_ucsi_reg {
->  } __packed;
-> 
->  struct gaokun_ucsi_port {
-> -	struct completion usb_ack;
-> +	struct delayed_work usb_fallback;
-> +	unsigned long usb_fallback_deadline;
-> +	bool usb_fallback_pending;
->  	spinlock_t lock; /* serializing port resource access */
-> 
->  	struct gaokun_ucsi *ucsi;
-> @@ -102,6 +107,7 @@ struct gaokun_ucsi {
->  	struct gaokun_ucsi_port *ports;
->  	struct device *dev;
->  	struct delayed_work work;
-> +	struct mutex usb_lock; /* serialize EC mode and PAN operations */
->  	struct notifier_block nb;
->  	u16 version;
->  	u8 num_ports;
-> @@ -330,56 +336,63 @@ static void gaokun_ucsi_handle_usb_mode(struct
-> gaokun_ucsi_port *port)
->  	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
->  }
-> 
-> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
-> +static void gaokun_ucsi_usb_event(struct gaokun_ucsi *uec)
->  {
-> +	struct gaokun_ucsi_port *port;
->  	int num;
-> 
-> -	if (!uec->ucsi->connector) { /* slow to register */
-> -		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
-> +	guard(mutex)(&uec->usb_lock);
-> +	if (!READ_ONCE(uec->ucsi->connector))
->  		return;
-> -	}
-> 
-> -	num = gaokun_ucsi_refresh(uec, expected);
-> -	if (!num && expected == GAOKUN_UCSI_NO_PORT_UPDATE)
-> +	num = gaokun_ucsi_refresh(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> +	if (!num)
->  		gaokun_ec_ucsi_pan_ack(uec->ec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> -	else if (num > 0)
-> -		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
-> +	if (num <= 0)
-> +		return;
-> +
-> +	port = &uec->ports[num - 1];
-> +	gaokun_ucsi_handle_usb_mode(port);
-> +	port->usb_fallback_pending = false;
-> +	cancel_delayed_work(&port->usb_fallback);
->  }
-> 
-> -/*
-> - * When inserting, 2 UCSI events(connector change) are followed by USB events.
-> - * If we received one USB event, that means USB events are not blocked, so we
-> - * can complelte for all ports, and we should signal all events.
-> - */
-> -static void gaokun_ucsi_complete_usb_ack(struct gaokun_ucsi *uec)
-> +static void gaokun_ucsi_usb_fallback(struct work_struct *work)
->  {
-> -	struct gaokun_ucsi_port *port;
-> -	int idx = 0;
-> +	struct gaokun_ucsi_port *port =
-> +		container_of(to_delayed_work(work), struct gaokun_ucsi_port, usb_fallback);
-> +	struct gaokun_ucsi *uec = port->ucsi;
-> +	unsigned long now;
-> 
-> -	while (idx < uec->num_ports) {
-> -		port = &uec->ports[idx++];
-> -		if (!completion_done(&port->usb_ack))
-> -			complete_all(&port->usb_ack);
-> +	guard(mutex)(&uec->usb_lock);
-> +	if (!port->usb_fallback_pending || !READ_ONCE(uec->ucsi->connector))
-> +		return;
-> +
-> +	/* A newer connector notification may have moved the deadline. */
-> +	now = jiffies;
-> +	if (time_before(now, port->usb_fallback_deadline)) {
-> +		mod_delayed_work(system_freezable_wq, &port->usb_fallback,
-> +				 port->usb_fallback_deadline - now);
-> +		return;
->  	}
-> +
-> +	port->usb_fallback_pending = false;
-> +	if (gaokun_ucsi_refresh(uec, port->idx) > 0)
-> +		gaokun_ucsi_handle_usb_mode(port);
->  }
-> 
-> -/*
-> - * USB event is necessary for enabling altmode, the event should follow
-> - * UCSI event, if not after timeout(this notify may be disabled somehow),
-> - * then force to enable altmode.
-> - */
-> -static void gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
-> +static void gaokun_ucsi_queue_usb_fallback(struct gaokun_ucsi *uec,
-> unsigned int num)
->  {
->  	struct gaokun_ucsi_port *port;
-> 
-> -	if (idx < 0 || idx >= uec->num_ports)
-> +	if (!num || num > uec->num_ports || !READ_ONCE(uec->ucsi->connector))
->  		return;
-> 
-> -	port = &uec->ports[idx];
-> -	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
-> -		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
-> -		gaokun_ucsi_usb_notify_ind(uec, idx);
-> -	}
-> +	guard(mutex)(&uec->usb_lock);
-> +	port = &uec->ports[num - 1];
-> +	port->usb_fallback_deadline = jiffies + USB_EVENT_TIMEOUT;
-> +	port->usb_fallback_pending = true;
-> +	mod_delayed_work(system_freezable_wq, &port->usb_fallback, USB_EVENT_TIMEOUT);
->  }
-> 
->  static int gaokun_ucsi_notify(struct notifier_block *nb,
-> @@ -391,8 +404,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
-> 
->  	switch (action) {
->  	case EC_EVENT_USB:
-> -		gaokun_ucsi_complete_usb_ack(uec);
-> -		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> +		gaokun_ucsi_usb_event(uec);
->  		return NOTIFY_OK;
-> 
->  	case EC_EVENT_UCSI:
-> @@ -402,7 +414,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
-> 
->  		ucsi_notify_common(uec->ucsi, cci);
->  		if (UCSI_CCI_CONNECTOR(cci))
-> -			gaokun_ucsi_handle_no_usb_event(uec, UCSI_CCI_CONNECTOR(cci) - 1);
-> +			gaokun_ucsi_queue_usb_fallback(uec, UCSI_CCI_CONNECTOR(cci));
-> 
->  		return NOTIFY_OK;
-> 
-> @@ -437,7 +449,7 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
->  		ucsi_port->ccx = USBC_CCX_NONE;
->  		ucsi_port->idx = i;
->  		ucsi_port->ucsi = uec;
-> -		init_completion(&ucsi_port->usb_ack);
-> +		INIT_DELAYED_WORK(&ucsi_port->usb_fallback, gaokun_ucsi_usb_fallback);
->  		spin_lock_init(&ucsi_port->lock);
->  	}
-> 
-> @@ -523,6 +535,7 @@ static int gaokun_ucsi_probe(struct auxiliary_device *adev,
->  	uec->version = UCSI_VERSION_1_0;
->  	uec->nb.notifier_call = gaokun_ucsi_notify;
-> 
-> +	mutex_init(&uec->usb_lock);
->  	INIT_DELAYED_WORK(&uec->work, gaokun_ucsi_register_worker);
-> 
->  	ret = gaokun_ucsi_ports_init(uec);
-> @@ -548,10 +561,14 @@ static void gaokun_ucsi_remove(struct
-> auxiliary_device *adev)
->  	int i;
-> 
->  	disable_delayed_work_sync(&uec->work);
-> -	if (uec->registered) {
-> +	if (uec->registered)
->  		gaokun_ec_unregister_notify(uec->ec, &uec->nb);
-> +
-> +	for (i = 0; i < uec->num_ports; i++)
-> +		disable_delayed_work_sync(&uec->ports[i].usb_fallback);
-> +
-> +	if (uec->registered)
->  		ucsi_unregister(uec->ucsi);
-> -	}
-> 
->  	for (i = 0; i < uec->num_ports; ++i)
->  		typec_mux_put(uec->ports[i].typec_mux);
+This here is just getting rid of a log message, for which I didn't think
+stable would strictly be required.
 
--- 
-heikki
+What do you think, should I explicitly add it?
+
+
+Cheers,
+Andre'
