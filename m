@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051680;
-	b=wN9lO5kZHum/qxAliWRP6FDdhLSuNjVwBeJoLLZQuFzmi/ZP6+/Z1+kaMa7FmBp7I7yq
-	 PYZnlcemWUGqMKPcya9Kr/sDY3ZYbJBcL73Oe4sb9qZb8LtipoiNGTWhAjYR+vdGhwGdz
-	 IjZuZqVkADgUdCb3IZr1zXbcBjdYbTjLyq6fBiF+rbJ59l4QwNy2i1CAdDFTZ+QIe3Hb9
-	 iw1hj2WmbZ8C1zJ7a/izMwlwVl9yaFrcJkx/y8edHVy82rLwQKhB0cBnMZ13u5szp11mW
-	 T5yz0wKpLdSGfgB4Tn2r0KrjNnyKtgVwCpNJj8Yh6HqXL4TtTsIXtPHUmygv15xZyYw==
+	t=1796052498;
+	b=mERFsUuNWcuOpZUp6FCnWHoTP+AycPB/fOR8mOVWTHm6NBla1481mcF3C3gUbcqR9rZ0
+	 9szlRJnzQAtGOVPpm2TBVGtKkkXjIKJEdITQTqgwAAnFJ2ny6jD1HjMDJYB0XxWwkl0pd
+	 9WO/N9dWSF4GGJjBEFEj7UpvdbXN+bRU2mPkwfr7gGv0eia2WMSBpcz5/4ZLlQ3CyudJc
+	 Tpt9rvGun/qbCI/h+p0+32HAP2WqSjkSv4Zmg63VBowJ3hnjVVksVIyhQbRlhWEsm6oms
+	 qV/4beKqNGlWJcJ8+HEla1AdcWpjzA4UNXHYlmstkuB1JsTTxr7i4gYqWwZvZBvVErw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=NeggT3IgkXeDJxhfobXtYJ0dSg1jaB8RdTvDbAzppEs=;
-	b=NPqWmEdMKe6YPzKO5WwMk2ou3dvLybohs3QZkYUkfVfI5Uqd/RSZXEA1PzY1sSrnig0C
-	 DgLZdvodIE10RebzW6etOn1a6ce3tJc/GdwISHDRcmZLu2genrUecjQ6eYfZcP2UjqYBl
-	 JtKIqM1dskH+wVNmWvPefyiW0Gz2W4+SzvrfMhC1uGU5ZRmzJA7BvMbauo66YlYFx4nf9
-	 djbQ5CAZv734t29z7rLdJtwDVwE3sZLag+JGIi8pVRYb2bcc8BIs7+AQJSzqc6ByiwJKv
-	 Ak4NePKct07BZfmqG5f05D2y+YOcRKrCBysYmHJNd/jiaX/cbOltvSfZtBQERYTwxUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052498;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=R+Saybbu6bsku3qjE/p93vUCjdTyJj1A3s3hDYSWIwo=;
+	b=UGFbhYZid1ygE71CaPfhd6h7VBS8+YM5Z7377nxSe5NqDNM3A7m3ecmK6yzmHX1u2DLh
+	 HjSlvbVPc78yHV28JL4FPvuRjTuqSEpNgxZZPGKlWs5lCTeRN6MJ8vjc8vRP6bJeaYUmP
+	 TEBwU2PyF4u4Ij0TMBWxzAzJO6TN01G5BSV1YGKVLOh52KvQ0vs6V8nVUS5A3T7TIgWXL
+	 8FU4SRmSGfsPmI6ShMkixpXgwPp/tuaeUPyOLWtsHwjc9dAqwG3zanlw7/Er8oPKZwdI+
+	 HhwqioGriAowgBp5/ydPRMfmxh6hbDQkgigrYFBaGLIuX2OyVMNYNtaFquYM0aXf0AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="pP/WTGKj";
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEHx38W2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF21C606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 15:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF21C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1989606A335;
+	Mon, 30 Nov 2026 15:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=pP/WTGKj
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55c38cdd5b7so104642671cf.2
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 07:14:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796051679; x=1796656479; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NeggT3IgkXeDJxhfobXtYJ0dSg1jaB8RdTvDbAzppEs=;
-        b=pP/WTGKjGZtq4aLw3zkl7My/OypsjLUiyGuEjcqMR2VpkGkTIHdizZZSk0CL1WtpRV
-         4v+LrPqMLqZkxMHPjdleVqFMg9WB7XkVZjQQgzqhdWSnOZaThc+vqk4FPFmoTpyvhLCf
-         3xiHVVuIbInlLnOhf4zqsLKH2MIkuM1GP6/UNr2RA1BD4FR3qw+rQI98HESLVPP45ew0
-         mHiNyMYIr7qEJHmm0y14RAfTHtXmxo1pJ1fCIVnbujt/jBPuAO7f5KrF4OBQLXW9jQGf
-         ujoEGC0u50928Jw+szFZHVtTA74goLqwIgCklTHjR1tfRKIHPzZOHOJc00q2ptKuvcdg
-         8mPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051679; x=1796656479;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NeggT3IgkXeDJxhfobXtYJ0dSg1jaB8RdTvDbAzppEs=;
-        b=xYcEgnYD/pu113UjhaNGlCCVMzidXJ3U6dzJuWH4ck/8ccPA5h0wSmEflcmc1dFjd2
-         uXVTeq7Nj1vF8i26j/NitCG7Y4aEYSaAcuYb+KXnDABT5bdNmwHd8kBzXsQCm/oc4BkS
-         /cLqHs24huWBPkny/TeOqBKi7tx1jgi0ZUiJ604GpmkR2ty+tPQnxaqEDTdmpoX4mdWq
-         CW+1F+asKo2u7q+6MgD4FK4IizXTq2kDbQAl0nGuEt5LsQAD7X/v5539v0IiiCTab3/t
-         vDa/XaSWqPFGNaStvwIRKuylOY+6+i3CEvUmqQwvn4U/h8lq7uQqPTDsFIUuvRtftqja
-         PwKw==
-X-Forwarded-Encrypted: i=1; AL+hErFK7N4Xo46X0ZFfmZFGrIBvGno+2tyvlIa+3wsobXiTtuJuBVbU3UWgptyhkHT+L2tLPJkS0zv7kcE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dBBhVS17H036Iic2WFjpQtLfaiIv6nROIzajvIeb3QiHZseKL
-	Rd+L64ayOnw8xOiUH1t7EGZrvJ1YveVqJN1wUIhhqTttSQHIwb0h2nmfGFRRCmn/UTowZOf6OuV
-	uD3s=
-X-Gm-Gg: AZFdTZcLboAi196SFxX4HuOW50ES5L17rt7436uPMxtrrbZiaxNAD3FEP8J7T9uegIi
-	y3qZJwM9jFM3ecW0B75xkbG+MQeWRaPRm3HF+P1YcRxONkMNLRWuz2MlRWGufMXUTdaB+tvozKU
-	+gkE7XiaXak0C318mx3AwTvHCjv6lcu5idj6KwvPu2ZeVtM+LxHLYwq1oCbWf5EI6tIt5yWf4jK
-	U/MODhJUzSqcLuJmUfIbby5hRw/z7hrcgIUmpDqwXmn1IuzVvF1pCL6M1SpZiibtNRqEnc+xnfZ
-	ugqfMtY3uHPDVayST4QsfdcK9/icDR3mB+J9wA3iQHBXhnXXxeTlf7v+Oau6cnPDh43iGwz5EEw
-	qRzx8cbmiTlOsvpDwTt2coPmJArjIByRpyLeiko84Z23KvRPH6OH/Xn7jC9GG/TDdJWAFOqtUbg
-	UsKUKNoxLgrusULjMjArKgExYAcx55erl+EXQYgBNGxw0v03Lk6gC1ws/FhnWOS1JGeZUW0a4bt
-	uRup4ewDDml1mB5WSL/mu/cLk23vs51yuaRzkX90OWmkd8fKjfKiBIWDto/RDMI6UznqPF7A2eA
-	5nvtXU7wFnF8RiqeaLkcmFYMBjGXhge3DX3ykedk9kY5mn8=
-X-Received: by 2002:ac8:5dce:0:b0:55d:3721:8733 with SMTP id d75a77b69052e-55d76a5a9cemr647129231cf.33.1796051678555;
-        Mon, 30 Nov 2026 07:14:38 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7887b610sm280016651cf.23.2026.11.30.07.14.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:14:37 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:14:35 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	gregkh@linuxfoundation.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 02/10] xhci: check for halted host before accessing virt
- devices in xhci_check_args()
-Message-ID: <60bf8567-efb1-49aa-afc9-efb148117a88@rowland.harvard.edu>
-References: <20261127121755.281420-1-mathias.nyman@linux.intel.com>
- <20261127121755.281420-3-mathias.nyman@linux.intel.com>
- <20261130100829.6eab5258.michal.pecio@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEHx38W2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B751F00899;
+	Mon, 30 Nov 2026 15:28:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052498;
+	bh=R+Saybbu6bsku3qjE/p93vUCjdTyJj1A3s3hDYSWIwo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SEHx38W2Yo71wD0A/cUXb8CBSEG2kSU4yeE9UHUx25LVhoJBZuOAriVMdNcCs6GF4
+	 AphoXgr8AEikWS6bz2WVYsIzru5caZswtEzSKChJnAc88V7t62fVyPb9fLFpnJ63v7
+	 70mFuI64JNB71kW34zgVUHASxMi3D3OwUESpTjnivrT76iDR03CxV4ox36k36m1aEC
+	 SzwlFK4xJKZ15WVoJjYxqn7Rmg9km+jSO7UVdzG5PksRTsLx8qhAsGS7yeCkNlG3+3
+	 NXOydPfnktXwPjhdiQwarkXUuN+SeOEX4k+x3I3/Df/0lgtj68B51oX7WT8yz3cKBa
+	 9JrtILdHcBYDA==
+Subject: Re: [PATCH] USB: hso: fix skb leak on device close and teardown
+From: netdev-bot+sashiko@kernel.org
+To: zhengzongmin8@gmail.com
+Cc: linux-usb@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Mon, 30 Nov 2026 15:28:17 +0000
+Message-ID: <179605249757.3146.4073347231353749717@kernel.org>
+In-Reply-To: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
+References: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,52 +61,244 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130100829.6eab5258.michal.pecio@gmail.com>
 
-On Mon, Nov 30, 2026 at 10:08:29AM +0100, Michal Pecio wrote:
-> On Fri, 27 Nov 2026 14:17:47 +0200, Mathias Nyman wrote:
-> > xhci_resume() may halt and reset xHC. It then frees all virt devices
-> > without holding xhci->lock, before the host is reinitialized and
-> > started again.
-> 
-> It seems it could take this lock, if debugfs_remove() is factored out.
-> 
-> > xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
-> > for a halted host after it has dereferenced the virt device.
-> > 
-> > If an URB is submitted while the virt devices are freed, this can lead
-> > to a NULL pointer dereference, or a use-after-free of a virt device
-> > whose rings and contexts were already freed.
-> > 
-> > This is possible during runtime resume. Userspace can allow a device
-> > opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
-> > still submit URBs to it.
-> 
-> Interesting, is usbfs supposed to allow this?
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-That is a debatable point.
+Critical: 0 · High: 1 · Medium: 0 (2) · Low: 3 (1)
 
-Part of the problem is that suspend/resume are not protected by any 
-particular lock, so it's not possible for usbfs to synchronize URB 
-submission with PM transitions.  On the other hand, usbfs could fairly 
-easily prevent URBs from being submitted to devices after the 
-USBDEVFS_ALLOW_SUSPEND ioctl has been handled until either 
-USBDEVFS_FORBID_SUSPEND or an actual resume -- in other words, whenever 
-ps->suspend_allowed is set.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In fact, just such a change was recently posted for 
-USBDEVFS_SETINTERFACE.  Adding the same thing to other usbfs ioctls is 
-easy; the main problem is selecting which ioctls should have it.
+- [High] The new free of odev->skb_tx_buf in hso_net_close()
+  (drivers/net/usb/hso.c:731-732) is not synchronized with hso_resume()…
+- [Low] The patch fixes a syzbot-reported skb leak that every stable
+  kernel with this driver has, but it has no Fixes: tag and no Cc:…
+- [Low] The comment added in hso_free_net_device() (lines 2365-2366) says
+  a stashed skb "may survive hso_net_close() if the device was never…
+- [Low] Both new free sites (hso_net_close() line 731 and
+  hso_free_net_device() line 2367) release a packet that was never…
 
-> It seems the main mechanism preventing submission to suspended devices
-> is udev->can_submit, which is only tested by usb_hcd_link_urb_to_ep()
-> after a lot of HCD code has already executed and (somehow) survived.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but hso_resume()
+  can lose the stashed skb.
+- [Medium] This problem wasn't introduced by this patch, but stashing an
+  skb leaves a runtime-PM reference held after the interface goes down.
+- [Low] This problem wasn't introduced by this patch, but hso_resume()
+  (line 3064) tests `hso_net->flags & IFF_UP`.
 
-This is because the lack of more explicit locking makes 
-usb_hcd_link_urb_to_ep() the only place where the core can perform 
-this test correctly, i.e., without races.  (At least, that's what I 
-remember -- it's been a while since I looked at this.)
+--
 
-Alan Stern
+USB: hso: fix skb leak on device close and teardown
+
+This patch frees the skb that hso_net_start_xmit() stashes in skb_tx_buf
+when hso_get_activity() returns -EAGAIN. The free is added to both
+hso_net_close() and hso_free_net_device(), to fix a syzbot-reported leak
+of an IPv6 Router Solicitation skb.
+
+> Reported-by: syzbot+bf62ca9997f43d2fa521@syzkaller.appspotmail.com
+> Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
+
+[Severity: Low]
+Should this have a Fixes: tag and Cc: stable? The logic in
+hso_net_start_xmit() that stashes the skb without ever freeing it seems
+to come from the original driver commit:
+
+Fixes: 72dc1c096c70 ("HSO: add option hso driver")
+
+Also, the "USB: hso:" subject prefix doesn't follow the netdev convention
+for drivers/net/usb/. Would "net: usb: hso:" fit the net tree better?
+
+> diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
+> index 71caa3764b239..2f46d51269d0a 100644
+> --- a/drivers/net/usb/hso.c
+> +++ b/drivers/net/usb/hso.c
+> @@ -726,6 +726,11 @@ static int hso_net_close(struct net_device *net)
+>  	/* no longer running */
+>  	clear_bit(HSO_NET_RUNNING, &odev->flags);
+>  
+> +	/* Release a packet stashed by hso_net_start_xmit() when the device
+> +	 * was busy. Otherwise it leaks when the device is brought down. */
+> +	dev_kfree_skb(odev->skb_tx_buf);
+> +	odev->skb_tx_buf = NULL;
+
+[Severity: High]
+Can this free race with hso_resume(), which also uses this skb?
+
+By the time hso_net_start_xmit() stashes the skb, hso_get_activity() has
+already scheduled async_get_intf:
+
+hso_get_activity() {
+	if (hso_dev->usb->state == USB_STATE_SUSPENDED) {
+		if (!hso_dev->is_active) {
+			hso_dev->is_active = 1;
+			schedule_work(&hso_dev->async_get_intf);
+		}
+	}
+	...
+}
+
+That worker calls usb_autopm_get_interface(). This runtime-resumes the
+device and runs hso_resume(), which holds neither RTNL nor any driver
+lock:
+
+hso_resume() {
+	...
+			if (hso_net->flags & IFF_UP) {
+				...
+				if (hso_net->skb_tx_buf) {
+					...
+					hso_net_start_xmit(hso_net->skb_tx_buf,
+							   hso_net->net);
+					hso_net->skb_tx_buf = NULL;
+				}
+	...
+}
+
+hso_net_close() runs under RTNL only, and it doesn't cancel or flush
+async_get_intf. Clearing HSO_NET_RUNNING before the free doesn't help
+against a resume that has already passed the IFF_UP check.
+
+One possible interleaving:
+
+kworker (hso_resume)               ndo_stop (hso_net_close)
+passes flags & IFF_UP check
+loads hso_net->skb_tx_buf
+                                   clear_bit(HSO_NET_RUNNING, ...)
+                                   dev_kfree_skb(odev->skb_tx_buf)
+                                   odev->skb_tx_buf = NULL
+hso_net_start_xmit(skb)
+  memcpy(..., skb->data, skb->len)
+  dev_kfree_skb(skb)
+
+Wouldn't that read the freed skb (and send its contents in the bulk-OUT
+URB), and then free it a second time?
+
+The reverse order also looks possible. hso_net_start_xmit() frees the
+skb inside hso_resume(). Before hso_resume() sets skb_tx_buf to NULL,
+hso_net_close() loads the stale pointer and frees it again.
+
+hso_resume() also reads skb_tx_buf twice without READ_ONCE(). If the
+second read happens after close has stored NULL, hso_net_start_xmit()
+gets a NULL skb and dereferences skb->data.
+
+Before this patch, the same race could only leak the skb.
+hso_free_interface() cancels async_get_intf before the teardown free, so
+close looks like the main trigger.
+
+Does this free need to be serialized with hso_resume()? For example, both
+paths could take and clear the pointer under a lock. Another option is to
+flush async_get_intf and synchronize with runtime resume in ndo_stop.
+
+[Severity: Low]
+This isn't a bug, but dev_kfree_skb() is consume_skb(). That means
+drop_monitor and the skb tracepoints see this untransmitted packet as
+normally consumed. hso_net_start_xmit() already returned NETDEV_TX_OK
+for it, and net->stats.tx_dropped isn't incremented here either.
+
+Would kfree_skb() or kfree_skb_reason(), plus a tx_dropped increment,
+report the drop correctly? The new free in hso_free_net_device() has the
+same issue.
+
+[Severity: Medium]
+This is a pre-existing issue, but discarding the stashed skb here leaves
+the runtime PM reference taken for it still held. When the skb was
+stashed, hso_get_activity() set is_active = 1, and async_get_intf called
+usb_autopm_get_interface().
+
+For the net hso_device, the only matching hso_put_activity() is in
+write_bulk_callback(). That runs only when a TX URB completes, and it
+returns early if HSO_NET_RUNNING is clear:
+
+write_bulk_callback() {
+	...
+	if (!odev || !test_bit(HSO_NET_RUNNING, &odev->flags)) {
+		...
+		return;
+	}
+	...
+	hso_put_activity(odev->parent);
+	...
+}
+
+Here the skb is freed without being submitted, and hso_resume() skips the
+port once RUNNING is cleared. Does is_active then stay at 1, with the
+interface's autopm usage count still raised, so the modem can't
+autosuspend while the interface is down? This free would be a natural
+place to balance it.
+
+> +
+>  	hso_stop_net_device(odev->parent);
+>  
+>  	/* done */
+> @@ -2357,6 +2362,11 @@ static void hso_free_net_device(struct hso_device *hso_dev)
+>  	if (hso_net->net)
+>  		unregister_netdev(hso_net->net);
+>  
+> +	/* A stashed skb may survive hso_net_close() if the device was never
+> +	 * brought up; make sure it is freed on the teardown path too. */
+> +	dev_kfree_skb(hso_net->skb_tx_buf);
+> +	hso_net->skb_tx_buf = NULL;
+
+[Severity: Low]
+Can a device that was never brought up have a stashed skb here?
+
+skb_tx_buf is only set in hso_net_start_xmit(). The stack calls that only
+on an up interface. hso_resume() calls it only when HSO_NET_RUNNING is
+set, and that bit is set in hso_net_open(). netdev_priv is zeroed at
+allocation, and hso_net_open() also sets skb_tx_buf to NULL.
+
+If the device was up, unregister_netdev() runs ndo_stop. So
+hso_net_close() has already freed and cleared the pointer before this
+point.
+
+Is this hunk effectively a no-op? Could the comment be reworded to match
+the driver's actual lifecycle?
+
+[Severity: Medium]
+This is a pre-existing issue, but can hso_resume() still lose the stashed
+skb, so that neither of the new frees sees it?
+
+hso_resume() sets skb_tx_buf to NULL unconditionally after it calls
+hso_net_start_xmit(). hso_get_activity() returns -EAGAIN for any state
+other than USB_STATE_CONFIGURED:
+
+	if (hso_dev->usb->state != USB_STATE_CONFIGURED)
+		return -EAGAIN;
+
+Suppose a disconnect marks the device NOTATTACHED while resume is in
+progress. hso_net_start_xmit() then stashes the same skb again:
+
+	if (hso_get_activity(odev->parent) == -EAGAIN) {
+		odev->skb_tx_buf = skb;
+		return NETDEV_TX_OK;
+	}
+
+hso_resume() then overwrites the only reference with NULL, and the skb
+leaks. Would clearing the field before the call avoid this?
+
+	skb = hso_net->skb_tx_buf;
+	hso_net->skb_tx_buf = NULL;
+	hso_net_start_xmit(skb, hso_net->net);
+
+[Severity: Low]
+This is a pre-existing issue, but the hso_resume() check that guards the
+drain of skb_tx_buf masks the driver's flags word with a netdev flag:
+
+	if (hso_net->flags & IFF_UP) {
+
+hso_net->flags holds bit indices, and the comment above HSO_NET_RUNNING
+says "use *_bit operations on it. (bit indices not values.)". The check
+works only because IFF_UP (0x1) happens to equal BIT(HSO_NET_RUNNING).
+Should it be test_bit(HSO_NET_RUNNING, &hso_net->flags) instead?
+
+> +
+>  	/* start freeing */
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/6b0c372a.1800fd7e.25977e.57fb%40mx.google.com
