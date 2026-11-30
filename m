@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.90
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.93
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796032319;
-	b=FiWQTLzuEAXHzxTVi1X5U6HFwQOkUn/rVPzR/YIPOt0jjWQKSKIMLFPUoPqWAWB/b/Mq
-	 YS1p+dzsIp9kVTYfcCAKBB1Nam9482BjzXJFAAR1OtbrNo/b19Q7wjV62u/WmC3WKcu8E
-	 BzajNbEJUBn9Z4rUWWlD5cGyMN6t0iQCszxQs6mJNFt6KT0nSF2pZEt2yB+H3XmULkaBQ
-	 895/xDO3qr/gumYwX49p5oUMb9sYp0aUjlm9E87nEVH8HMr/0BpjbQQAbYnqSWBKmxHlf
-	 jSExaaCHTwnxFLKxCueJrSY47Jt0OaF8u+WJmNzDCeA/8uHe4HESPVyF1d+IIru0ojA==
+	t=1796032321;
+	b=BC57L6df4hGQgen3Xe/42igKUvACxvGgJlNPr6CCRMohazHCCHs2Jh7WWEtdb9ZxCJoj
+	 1fmnATnPWbpao3z/hVR7xeHDGQLifkTr0+QA/kAIYr7ffVWBxS/a5HAK2VCramc7NWHJp
+	 4+gegDFpOdH9RnurptmQEst4KR9bU0R4qkvv7F0ijiktKVfqfcP74sL5zbWSi79VbKWo+
+	 OScODwwu404IHINLiDSIpyMjg4GM4FmXnZ+eLpabNuzW3oEdpgUrWfpf09zQ1TQZb/p5g
+	 5sBlO38FUq7lg0CxxX+O45+YWC4wbPPMvrcftpdLXe3XPVKEH+53/Y1rdJqna3YW1dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032321;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=57dzpxKkXt7r9aimiSitwtipQ/ouwx5Nzh8YrTQG+eE=;
-	b=k4xhZZKE0jqa/GVe2UkHiz2ycqP1goc9dJ0oDziRbUKCMVQE8sfMghF3Nfh6YgEUWN/m
-	 RsmBU/3pjKC4kZtuP5Rq3PZwfDfFaQ4P0dkdH/apLsZ03fZEZnazo6PF4OhlpirgX08hy
-	 /pi81S+zypk/tjJoNFGNc1bDUdmkOyP3wktfHgrtdkZUs7LkvswQjOwaPQZTNUR5zWslk
-	 p190Iyqg70LupYPPpp1zjV7yR1dhUuTBAvnPUiDigZZXrl0cRWBnfXLJqo4dNc5EMS/Ve
-	 QKM7ndwAKYGS9LKlLjemFSO88h06zeQT0FtNZfVmDWZu8b5qN4y8EuAgRbmzqEOt7CA==
+	bh=T0lec4/WAMz4mW5YofCl5q5Ihhiumc61B6kc8UZYrIk=;
+	b=ej+4vEkjjX40Y3l16UUd3U2gPHmmMbhaFIkAmdTGHjTpNl78l1g8R2EiCY8LucC0g7r2
+	 TXd61wsh+1buxFND6HuLt23rUwSAg1yPqqSlTbadZpX0T5wbX6upIkL4eLpI6Q2vPSKqJ
+	 Vn1ydVPCsU3GcDpZ4/vbouzM8vfECevWzTmL9cAisB9nWLnOPJBkUdov0s1gwabrGtMWX
+	 CeeYLl3qRAG5zRk3x5AL6LnS7WYigj9g+uAXq5bms63fQ/B1I5Od9nTovQ/6lMcN/G4ip
+	 A2zWRuBFi7BTFtj5TUHIJ6nffKQNc+xP1QXfPIMxuJIkgBxebx8bgntlpXIRKNFvW2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=axiado.com;
 	spf=pass smtp.mailfrom=axiado.com;
-	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=bcRNjObl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.90
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11020090.outbound.protection.outlook.com [52.101.193.90])
+	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=hFyyfCl1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.93
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11020093.outbound.protection.outlook.com [52.101.193.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD2C60A262C;
-	Mon, 30 Nov 2026 09:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD2C60A262C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AFF606A685;
+	Mon, 30 Nov 2026 09:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2AFF606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=axiado.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axiado.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=bcRNjObl
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=hFyyfCl1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tXFiupfghIQ1PCEHJviko8XgH0hCpPzkhE8g8+05mnmbn5JN9mpTae+dJoMmzArldLRPaMxpoH4LIMCpu/BsyDNYgGWjWiROCpwfH/YVWxBFj+q7ZKG6ke8RU452IJNW3T54lHDbNoym70iPj0xmGzzU1hnWK0rq7gnhVZvZ3qeu5Ev2VPAWk2kaEhLIRkTJaakkzCFCs8B3KItQWJlp8tkyp+VvO01vfhHzxN2mdM8UMjyrJ2b/P9bm87AgVKInC2pJGrIIfgnlkZuIIepOiXCtwOEfNyMtrhp8ZmO94MFFkCE/7YNC8hpDIsVdADOvUbLBmoikhxUw8scjrfOjdQ==
+ b=htW4kzG6RtPTI9OmihCbW6ZcUue//mDYrNTje/PDix3zKFyM6PkfwNMeA+VXseF3hL2vQrmfSdrdDkn0/Y0U/2SrHi1Pa/B7gFuHkcgEvmqjDfS0KzSmmLWyWoFC+TKQjQfn7lvbPjruRJneSc8UWN1q3/QOdkpMiohQdkMFe55uLNmNzwITt6mx4xqkiEM8s8HevXJV7yf40yr5yvvE2RPRwozjGA6TtI3mMfJQeFQQlPo1PMaLWRmL1g57XtccfmC78aE8rgCoX/EhvuGycgp6sK7FQ2RML1WcI1K2Uw3Y4gnhYC+qtOmMuiSCMdKOKZ6oOTQSF1zv0i7CoR2egw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=57dzpxKkXt7r9aimiSitwtipQ/ouwx5Nzh8YrTQG+eE=;
- b=Q+9cbdVPeSB16uB3Bc3Ty7fvSGlon2O81Sn38gx75On/L9yhIzrE16ghAGZcXJYoPRXqNv/d0QJaBBuVs0EaTs4OiKmwQ1w1GnUjb1Jf0yg3DEF5Sig/nWirfateoCucht2rRnR+Sat9I+e4PflHouKXCjrHcukJFsagOH7i7KSLGWmevTT0q0qi2UpfvxeuqWdZ2QJ1obUv/pP6iRatGZRUMIhpjbiiU8BcqIV18Pq9mCeeiY7svFlnNVWV+n0yapsLWbHtvSBW1dO7PKNFwR10CHkHSsdTgKHEAI651eg5FH5NMs7s6MmZ4iT35wk3dL44/MoAumNIfjp8T0CkOw==
+ bh=T0lec4/WAMz4mW5YofCl5q5Ihhiumc61B6kc8UZYrIk=;
+ b=ydvb8hn57VgWAcvICngwtnWWPS9vzQk9RAmcLyp6u1DaYEVYf3U4gOewiAaeD/KvYLy/hzJXky1z94Zive9stUbq0pRKCKy+lNlqF9BMWUvBpuFgaKKA8OOLwyShv+UYoqOucUqJtGi6I2RabFMcoLYyowgFewUvA7YSgUoU0hMTRPrAfNQlqtVhEQ9Dskm7+9lR3VQ7nmLuOlTRz6vBmtriP/vB0qlejmeeujHyBHeykRkyuzOnN3JCvA2+/fk/axrkaIUkfwFAoD6ZqaW+8I2GdIdBvpZ4IHJmQNL7MgeX4NX81baanBmHvc0UEyURrNb1F+M1mjXmgMUERv/52g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  64.62.143.114) smtp.rcpttodomain=axiado.com smtp.mailfrom=axiado.com;
  dmarc=none action=none header.from=axiado.com; dkim=none (message not
@@ -62,17 +62,17 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=57dzpxKkXt7r9aimiSitwtipQ/ouwx5Nzh8YrTQG+eE=;
- b=bcRNjOblxxHHYN/ubbfab8dC3G6sx7G6b3+DbHJkAXFTXyDKWuB0wDpg9y6XRCsRyu+YMKIVdTeQnv/AyMA3rAsCiG0+rY0nRejRnNjZcwPBOsca2vRszoruxZB+DkSL504myx7H2B71D+CxvUhR/MdQExksOUNEkeGW+FW7c3cmgrUdr2zjBcT9E4z8pphLCNjEJ4BQlVVXTV10vHKajybwgWRWCRPpZECH6Ew5V41tmYUnXnBDaEAP2evHIDgSqdCjBwdJiu7zuxv1DN6Up6OMy0UmJ23QlJr7Kb44D5+wMtOanQ/T+eskSqAX823Ni+F2ooUxop6XCBNj99QVmQ==
-Received: from CYXPR02CA0076.namprd02.prod.outlook.com (2603:10b6:930:ce::14)
- by MW3PR18MB3627.namprd18.prod.outlook.com (2603:10b6:303:5c::16) with
+ bh=T0lec4/WAMz4mW5YofCl5q5Ihhiumc61B6kc8UZYrIk=;
+ b=hFyyfCl1HJ3CvKXgU+AhZ4VbkGcOMuHBLHMnEEeGNRlLPkolRXqPDs635ocr06+qpbsMJGhmWXP+AlNKEcL6sjLd+oK2QQZQBotBkXGqspWJAvtdE+rwm/iaE1kMIYAlEtraw40TMo4FuwJkIHez0pTL1Ga0nfGjVfiuBYUMSNpUOt+E8OfEeS4NhrO63OibvjXOKqFwv+bCPuNEEj/m9aAGnpEhXCtvDs0dCp+3d4RZE6xZwL3wB8C8danP05/DKpXyTSoIEonUKB74uTKMJDXd5iE1MJ9CYvB+hRqkiCRod/I9p1wDZT4W5ZjbHKKhOSvLFIiyFbFY2XGYw84WoQ==
+Received: from BN1PR13CA0025.namprd13.prod.outlook.com (2603:10b6:408:e2::30)
+ by CH4PR18MB6261.namprd18.prod.outlook.com (2603:10b6:610:22e::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 09:51:51 +0000
-Received: from MWH0EPF000DD311.namprd05.prod.outlook.com
- (2603:10b6:930:ce:cafe::6c) by CYXPR02CA0076.outlook.office365.com
- (2603:10b6:930:ce::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:51:53 +0000
+Received: from BN3PEPF00022BBB.namprd04.prod.outlook.com
+ (2603:10b6:408:e2:cafe::31) by BN1PR13CA0025.outlook.office365.com
+ (2603:10b6:408:e2::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
  30 Nov 2026 09:51:51 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
@@ -81,16 +81,16 @@ Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
  designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
  client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
 Received: from smtp.corp.axiado.com (64.62.143.114) by
- MWH0EPF000DD311.mail.protection.outlook.com (10.167.249.9) with Microsoft
+ BN3PEPF00022BBB.mail.protection.outlook.com (10.167.248.122) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
  via Frontend Transport; Mon, 30 Nov 2026 09:51:51 +0000
 Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTP id A0F8F40BFE10;
+	by smtp.corp.axiado.com (Postfix) with ESMTP id 7305540BFE0F;
 	Mon, 30 Nov 2026 01:51:50 -0800 (PST)
 From: Petar Stepanovic <pstepanovic@axiado.com>
-Date: Mon, 30 Nov 2026 01:51:51 -0800
-Subject: [PATCH v7 6/6] usb: gadget: udc: crg: Add core driver and build
- integration
+Date: Mon, 30 Nov 2026 01:51:50 -0800
+Subject: [PATCH v7 5/6] usb: gadget: udc: crg: Add gadget and endpoint
+ operations
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,7 +102,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-axiado-ax3000-usb-device-controller-v7-6-f240b1418955@axiado.com>
+Message-Id: <20261130-axiado-ax3000-usb-device-controller-v7-5-f240b1418955@axiado.com>
 References: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
 In-Reply-To: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
 To: Prasad Bolisetty <pbolisetty@axiado.com>, 
@@ -117,43 +117,42 @@ Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
  Krutik Shah <krutikshah@axiado.com>, 
  Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796032309; l=48988;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796032309; l=112823;
  i=pstepanovic@axiado.com; s=20250916; h=from:subject:message-id;
- bh=3mu/byujA1oWlgsYi1o4P4f0/rJnTDShZbRGe01VHkQ=;
- b=7V8/aMCtMClqY5XByDhj9JaMrrPF3XUzhjpYUuPhSBkEZfxhwaRqKPo8z2tShXFzPKUE1YNoN
- nAm2uQi5ikcCrXVxvdDSAJNSegLbfWjCnUvCN2ox9Znpx/vjMMLkRmt
+ bh=Y63t52gQcGTtj5RqbVeFNGknU0ue6sYtBoukDkPOb1Y=;
+ b=N/+Nbb21NhXdN7OCapZL0fKx43D8DmXWyyenWM1AvLYD4kQiH9WODjCsOPZDT+nv5mYaUT8e6
+ qUxCZQ7Lhd8DtLHyO4ypLCN4/U/ZQUxJpou+9HrYwOJdSokvQidniZ4
 X-Developer-Key: i=pstepanovic@axiado.com; a=ed25519;
  pk=70f1UJOGT9U11ZK6o+ENXtv0I5wBE3e+Y9YWODzRsdI=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD311:EE_|MW3PR18MB3627:EE_
-X-MS-Office365-Filtering-Correlation-Id: 977d36dd-a1d2-434e-3ee6-08df4ec78f05
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBB:EE_|CH4PR18MB6261:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e57069b-bff5-48ec-1981-08df4ec78f3e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|7416014|376014|23010399003|82310400026|10067099003|56012099006|5023799004|261022105027099003|261022113327099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261009223327099003|261009221227099003|261009220027099003|261009221727099003|18002099003|22082099003|6133799003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026135527099003|261026121527099003|261102123227099003|261026140227099003|261026130827099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261022115727099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|18002099003|22082099003|5023799004|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	gdr76+DuIOnCjsxoQmJvOWbX3r2v/94zIEbt1KCc9GqoGyT0u1EfIs1/NrTc4zMfCUUxDyNAcuF5dxtt0PfPjrI9JtT8j3vPRDZHyOQq1x77fGICWDJD13Nk8yFv+0N0VUR0+9yQEJsBRrZowufED4Dl7GIh19RrbvelQNiMCp17gV4nkOozCb4a63gs0x6CI/22U1LmQnNKRPGP7CKet325cP/qF7HnYtsmokN6o8I9Q4LmwmIXWm3qhYcHDypumE7iOwqy6UAR3p+Qu/z0kZCOILulySy7ii5yxt1IoImCjPJzKPzKfjZB0JWxlrqdyhJbF2ZCqnrY+9DUSuc27sou+aLdwAAyFx1vndPCVnA7IVOz9/Y3h4BMpe/0rMLxFrOXgne0g8SbQwwaLwj1Uq7+0jY0b50CcI0+POT/pST+7bvlx0vGu+HCDg3Q4M3qt5RVbkFcYtVWM7++sTDh9npZ8nOEVqL+pS1KfbhsnGH1eIZUYT4qe8eqKKw2Tkm+Zpq+rJriIS8vH1k23neW1R/yKST6YHs01Yz1w4s7cqPYBOBelusVxJv+vYc7KacRMM1oWKtsroopurVrp5rkuAVXUBy7qQIj4xrTtLqhKYgosZvy9Ty+/5Bo2er2LllXFly7dyUL9ggXKFrb1GZRr14UdJwA1Bm+kB6azcPPWEiwm3zv6J5OE8Gz8oncEzxFAM2O55SWam7usL6JrUyKNA==
+	35O3HiuGZPcQr6gumlyl1ErDBp6M7d/HH5D/kh9Ur/Ad7f8mIyrLITe1W2otvNPov+0GnuQ4u3ortmlmv9Wnd6BQ+XKtVBJ28yxT88KJdcCXNJX5OD5dikzDHg5Gz9NYANL5xZnUGpahrgy74K+VTpWIPFydhRCFxF88vnd8AamWhPkZHKb9BGjZAtR4v7vb8dlxTHAHjBx2ZYvYh61l+FPRrmcJlkqHp4fb569ZUHYAxizdYivs4DyfVvYKIegXWosrfNJMF9Lpt/LoNt9/FhlHRbwacHc/XxljLRWUOR3Ib7zSfD/mx6yowT+1hBMg1J6tini0+tWrQp8k1AK6/tWirj8SK99l1KIuzKnhRgZA2Eg3TzW6zzj7KLFECUNTwERF0ZbMlNQVbhmFH/OHG+PIEzLWktELig/aZ87ir7pmUC+Z+QFjhspj7gS7yYF1K6Zz59hho9KMbVlTxj8ZVhBNKjfuIl80ydDtOEYlSlgjQWQ56C+JksHsnrI0n7xL2Ki0lFk5EQ87NmkycP959SG+5Y04uucSJ6eoqwsh0/121fi2eA9nHqlvko1iOnyid4F4c52SPRconNXpD2qLD/jsz00WAdZlCVp2eteJIkXRBHo409UwkwMJUBZAkPxNtwKj7cnCsk5YXAlssxINH4RtV7z3dM+1XJyHbLB1WmUNATm6r+naJTPSkTl7X6bFtqfAqfL/rZ0ZZ0fmGmFnmw==
 X-Forefront-Antispam-Report:
-	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(5023799004)(261022105027099003)(261022113327099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009223327099003)(261009221227099003)(261009220027099003)(261009221727099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1102;
+	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026135527099003)(261026121527099003)(261102123227099003)(261026140227099003)(261026130827099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261022115727099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(18002099003)(22082099003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	eDCo+5U5Eal5koeNmrpWC7thd1mRcJ43OM+S2Wc7/5Z1PphmvzGJrNeA9SpCoqjFOkUh57QR5AobsOL27+5nf5YnoQFjQt2EKGURM1hLRhE+/I2Kc0mgXoPe+hwZdOjxw3e3EjtOETmGnMemJzxv5WDWl/8o93EQ0C9ceB1HnXGqUbb7PFDk/tWbjgMjJ8zJqPXsAzC9Yza2WjS2SWr4kTZ6tGjhN3w7HugzGv9b4y3EDCVnJfkVue3M0pAZRByZsK4S2ueS4ZIs0BHnSBXv44Ve6dhDkGYyx6VoLXriZmyMfQBOvLrREKPvYdzD4ZOykwkJp81EwWxQdLsZ1D2aelzhek6AYCtZTFU2uVljjRFQ73mDv+KEgDHrLFG72jLOWcxl1fwic/vmXMRce3U1u23Lmua6ZsFRnWq0nNiv+39AnsowbujKiyoObzud0VVw
+	zaL0W/ilYx98x+UWzx7LS2Cqd6I2fdtuovpy6nVXdsRsj20nl2beVGoCFq8QUlvf25fuTknPo+NFM/232pywmtOhEW1X1kR9RlD4tCW18/VezKMOb8QONoiL3keaWEXRTnhdY54W2Niiz68qvAlhwmo8GN7zNhb2lfiYKPycacMzk8Qrpz8EgDlskbWzLUlQMSEUC3xcShQanmmPwkGQINcmOO5FUXh1cowq/IrgHnNWyWG+5Q8ey0z5uy71LL+Ls2h5Ag2PJ1cs9Nzpud6jkVgGl+0vlhIqE+u9EWf1QlT2quLAK+60RNb9/dsBwifAtUldKabeQAXTlzZm9JHzOgNheqafx9iPp8kDpumB2UUCSn1/mRT6a6RXSBQfBI+EiFwpiMeGo8Zd5vYPb2V5zOLrnVXNOD8tuNdyOk5zLPDfEx78TywN6pHMTt7tTeUm
 X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:51.3717
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:51.6899
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 977d36dd-a1d2-434e-3ee6-08df4ec78f05
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e57069b-bff5-48ec-1981-08df4ec78f3e
 X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MWH0EPF000DD311.namprd05.prod.outlook.com
+	BN3PEPF00022BBB.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR18MB3627
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR18MB6261
 
-This patch introduces the core probe/remove functions for the Axiado
-AX3000/AX3005 UDC driver, and wires up the directory into the build
-system via Kconfig and Makefile.
+This patch implements the gadget and endpoint operations for the
+Axiado AX3000/AX3005 UDC driver.
 
 Co-developed-by: Krutik Shah <krutikshah@axiado.com>
 Signed-off-by: Krutik Shah <krutikshah@axiado.com>
@@ -163,78 +162,16 @@ Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
 Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
 Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
 ---
- drivers/usb/gadget/udc/Kconfig            |    2 +
- drivers/usb/gadget/udc/Makefile           |    1 +
- drivers/usb/gadget/udc/crg/Kconfig        |   16 +
- drivers/usb/gadget/udc/crg/Makefile       |    9 +
- drivers/usb/gadget/udc/crg/crg-udc-core.c | 1489 +++++++++++++++++++++++++++++
- 5 files changed, 1517 insertions(+)
+ drivers/usb/gadget/udc/crg/crg-udc-gadget.c | 3532 +++++++++++++++++++++++++++
+ drivers/usb/gadget/udc/crg/crg-udc-trace.c  |    9 +
+ 2 files changed, 3541 insertions(+)
 
-diff --git a/drivers/usb/gadget/udc/Kconfig b/drivers/usb/gadget/udc/Kconfig
-index 7ddbc2606686..72a5a8a04982 100644
---- a/drivers/usb/gadget/udc/Kconfig
-+++ b/drivers/usb/gadget/udc/Kconfig
-@@ -421,6 +421,8 @@ source "drivers/usb/gadget/udc/aspeed-vhub/Kconfig"
- 
- source "drivers/usb/gadget/udc/cdns2/Kconfig"
- 
-+source "drivers/usb/gadget/udc/crg/Kconfig"
-+
- #
- # LAST -- dummy/emulated controller
- #
-diff --git a/drivers/usb/gadget/udc/Makefile b/drivers/usb/gadget/udc/Makefile
-index 1b9b1a4f9c57..227d2a0b525b 100644
---- a/drivers/usb/gadget/udc/Makefile
-+++ b/drivers/usb/gadget/udc/Makefile
-@@ -38,3 +38,4 @@ obj-$(CONFIG_USB_ASPEED_UDC)	+= aspeed_udc.o
- obj-$(CONFIG_USB_BDC_UDC)	+= bdc/
- obj-$(CONFIG_USB_MAX3420_UDC)	+= max3420_udc.o
- obj-$(CONFIG_USB_CDNS2_UDC)	+= cdns2/
-+obj-$(CONFIG_USB_CRG_UDC)	+= crg/
-diff --git a/drivers/usb/gadget/udc/crg/Kconfig b/drivers/usb/gadget/udc/crg/Kconfig
+diff --git a/drivers/usb/gadget/udc/crg/crg-udc-gadget.c b/drivers/usb/gadget/udc/crg/crg-udc-gadget.c
 new file mode 100644
-index 000000000000..7167c4943389
+index 000000000000..02f0dc47f9a4
 --- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/Kconfig
-@@ -0,0 +1,16 @@
-+# SPDX-License-Identifier: GPL-2.0
-+config USB_CRG_UDC
-+	tristate "Corigine / Axiado USB Device Controller"
-+	depends on USB_GADGET
-+	depends on HAS_DMA
-+	depends on ARCH_AXIADO || COMPILE_TEST
-+	help
-+	  Say Y here to support the USB device controller found on Axiado AX3000
-+	  and AX3005 SoCs, which is based on the Corigine USB 3.1 IP.
-+
-+	  This controller supports High-Speed and SuperSpeed.
-+
-+	  Say "y" to link the driver statically, or "m" to build a
-+	  dynamically linked module called "crg-udc.ko".
-+
-+	  If unsure, say N.
-diff --git a/drivers/usb/gadget/udc/crg/Makefile b/drivers/usb/gadget/udc/crg/Makefile
-new file mode 100644
-index 000000000000..96b209fb59fc
---- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/Makefile
-@@ -0,0 +1,9 @@
-+# SPDX-License-Identifier: GPL-2.0
-+
-+# define_trace.h needs to know how to find our trace header
-+CFLAGS_crg-udc-trace.o		:= -I$(src)
-+
-+obj-$(CONFIG_USB_CRG_UDC)	+= crg-udc.o
-+
-+crg-udc-y			:= crg-udc-core.o crg-udc-ring.o crg-udc-ep0.o crg-udc-gadget.o
-+crg-udc-$(CONFIG_TRACING)	+= crg-udc-trace.o
-diff --git a/drivers/usb/gadget/udc/crg/crg-udc-core.c b/drivers/usb/gadget/udc/crg/crg-udc-core.c
-new file mode 100644
-index 000000000000..9177f5532db7
---- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/crg-udc-core.c
-@@ -0,0 +1,1489 @@
++++ b/drivers/usb/gadget/udc/crg/crg-udc-gadget.c
+@@ -0,0 +1,3532 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Axiado AX3000/AX3005 USB Device Controller driver.
@@ -242,1488 +179,3546 @@ index 000000000000..9177f5532db7
 + * Copyright (c) 2019 Corigine Inc.
 + * Copyright (c) 2021-2026 Axiado Corporation.
 + */
-+#include <linux/clk.h>
-+#include <linux/err.h>
++#include <linux/gfp.h>
++#include <linux/highmem.h>
 +#include <linux/interrupt.h>
 +#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+#include <linux/reset.h>
++#include <linux/jiffies.h>
 +#include <linux/slab.h>
 +
 +#include "crg-udc.h"
++#include "crg-udc-trace.h"
 +
-+static int crg_gadget_irq_init(struct platform_device *pdev,
-+			       struct crg_gadget_dev *crg_udc);
-+static void crg_udc_phy_exit(void *data);
-+static void crg_udc_recovery_work(struct work_struct *work);
-+static int crg_udc_reset(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+			 bool preserve_enabled);
-+static int crg_udc_finish_gadget_stop(struct crg_gadget_dev *crg_udc);
-+static void crg_udc_reset_queues(struct crg_gadget_dev *crg_udc,
-+				 bool preserve_enabled);
++/* Forward declarations for functions used before their definition. */
++static int crg_udc_epcx_setup(struct crg_udc_ep *udc_ep);
++static struct crg_transfer_trb *crg_udc_epcx_get_dqptr(struct crg_udc_ep *ep,
++						      u8 *cycle);
++static int crg_udc_epcx_set_dqptr(struct crg_udc_ep *ep,
++				  struct crg_transfer_trb *trb, u8 cycle);
++static int crg_udc_queue_trbs(struct crg_udc_ep *udc_ep_ptr,
++			      struct crg_udc_request *udc_req_ptr, bool b_isoc,
++			      u32 xfer_ring_size, u32 num_trbs_needed,
++			      u64 buffer_length);
++static int crg_udc_reinit(struct crg_gadget_dev *crg_udc, bool notify_reset);
++static bool crg_udc_sg_advance(struct crg_udc_request *udc_req, u32 bytes);
++static bool crg_udc_sg_current(struct crg_udc_request *udc_req, dma_addr_t *dma,
++			       u32 *len);
++static int crg_udc_sg_init(struct crg_udc_request *udc_req);
++static int crg_udc_validate_ep_desc(struct crg_udc_ep *udc_ep,
++				    const struct usb_endpoint_descriptor *desc);
++static bool is_request_dequeued(struct crg_gadget_dev *crg_udc,
++				struct crg_udc_ep *udc_ep,
++				struct crg_event_trb *event);
++static void crg_udc_stop_error_ep(struct crg_gadget_dev *crg_udc, u8 dci,
++				   int status);
 +
-+static int crg_udc_alloc_ep_rings(struct crg_gadget_dev *crg_udc)
++static int crg_gadget_get_frame(struct usb_gadget *g)
 +{
-+	int i;
-+
-+	/*
-+	 * Preallocate two disjoint rings per endpoint. Endpoint enable and
-+	 * controller recovery can run in atomic context.
-+	 */
-+	for (i = 0; i < CRG_NUM_EP_CX; i++) {
-+		struct crg_buffer_info *ring = &crg_udc->udc_ep[i].tran_ring_alloc;
-+		size_t len = (i ? CRG_UDC_BULK_EP_TD_RING_SIZE :
-+			      CRG_UDC_CONTROL_EP_TD_RING_SIZE) *
-+			     sizeof(struct crg_transfer_trb);
-+
-+		if (i == 1)
-+			continue;
-+
-+		ring->cpu_addr = dma_alloc_coherent(crg_udc->dev, 2 * len,
-+						    &ring->dma_addr, GFP_KERNEL);
-+		if (!ring->cpu_addr)
-+			return -ENOMEM;
-+		ring->len = 2 * len;
-+	}
-+
-+	return 0;
-+}
-+
-+static void crg_udc_select_transfer_rings(struct crg_gadget_dev *crg_udc)
-+{
-+	int i;
-+
-+	/*
-+	 * Transfer events identify TRBs by DMA address. After confirmed
-+	 * quiescence, use the other bank for the next session so a completion
-+	 * for the previous bank cannot match a new request. Keep the selected
-+	 * bank if a rebuild failed before RUN was set. Reusing a bank from
-+	 * older sessions relies on the halt/reset and event-ring clear.
-+	 */
-+	if (crg_udc->transfer_rings_live) {
-+		crg_udc->transfer_ring_bank = !crg_udc->transfer_ring_bank;
-+		crg_udc->transfer_rings_live = false;
-+	}
-+
-+	for (i = 0; i < CRG_NUM_EP_CX; i++) {
-+		struct crg_udc_ep *ep = &crg_udc->udc_ep[i];
-+		struct crg_buffer_info *alloc = &ep->tran_ring_alloc;
-+		u32 len = alloc->len / 2;
-+		u32 offset = crg_udc->transfer_ring_bank ? len : 0;
-+		void *addr;
-+
-+		if (!alloc->cpu_addr)
-+			continue;
-+
-+		addr = (u8 *)alloc->cpu_addr + offset;
-+		if (ep->tran_ring_info.cpu_addr == addr)
-+			continue;
-+
-+		ep->tran_ring_info.cpu_addr = addr;
-+		ep->tran_ring_info.dma_addr = alloc->dma_addr + offset;
-+		ep->tran_ring_info.len = len;
-+		ep->first_trb = NULL;
-+		ep->last_trb = NULL;
-+		ep->enq_pt = NULL;
-+		ep->deq_pt = NULL;
-+	}
-+}
-+
-+static void crg_udc_gadget_release(struct device *dev)
-+{
-+	struct crg_gadget_dev *crg_udc;
-+
-+	crg_udc = container_of(dev, struct crg_gadget_dev, gadget.dev);
-+	kfree(crg_udc);
-+}
-+
-+static int crg_udc_wait_command(struct crg_gadget_dev *crg_udc,
-+				unsigned int timeout_us)
-+{
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	u32 status, ctrl;
-+
-+	if (readl_poll_timeout_atomic(&uccr->cmd_control, ctrl,
-+				      !(ctrl & CRG_U3DC_CMD_CTRL_ACTIVE),
-+				      1, timeout_us)) {
-+		dev_dbg(crg_udc->dev, "command timed out\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	status = FIELD_GET(CRG_U3DC_CMD_CTRL_STATUS_MASK, ctrl);
-+	if (status) {
-+		dev_dbg(crg_udc->dev, "command failed with status %u\n", status);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Called with udc_lock held after asserting RUN for a staged INIT_EP0. */
-+int crg_udc_finish_staged_ep0(struct crg_gadget_dev *crg_udc)
-+{
-+	int ret;
-+
-+	ret = crg_udc_wait_command(crg_udc, 10000);
-+	if (!ret)
-+		crg_udc->init_ep0_pending = false;
-+	return ret;
-+}
-+
-+int crg_udc_issue_command(struct crg_gadget_dev *crg_udc,
-+			  enum crg_cmd_type type, u32 param0, u32 param1)
-+{
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	u32 tmp;
-+	bool running;
-+
-+	running = !!(readl(&uccr->control) & CRG_U3DC_CTRL_RUN);
-+	/* Only INIT_EP0 may be staged while the controller is stopped. */
-+	if (!running && type != CRG_CMD_INIT_EP0)
-+		return -ESHUTDOWN;
-+	if (crg_udc->init_ep0_pending)
-+		return -EBUSY;
-+
-+	/*
-+	 * A previous command may still be active after a timeout. Wait for it
-+	 * before reusing the command registers while RUN is set.
-+	 */
-+	tmp = readl(&uccr->cmd_control);
-+	if (tmp & CRG_U3DC_CMD_CTRL_ACTIVE) {
-+		if (!running)
-+			return -EBUSY;
-+		if (readl_poll_timeout_atomic(&uccr->cmd_control, tmp,
-+					      !(tmp & CRG_U3DC_CMD_CTRL_ACTIVE),
-+					      1, 10000))
-+			return -ETIMEDOUT;
-+	}
-+	/* Ensure that everything is written before issuing new command */
-+	dma_wmb();
-+
-+	writel(param0, &uccr->cmd_param0);
-+	writel(param1, &uccr->cmd_param1);
-+
-+	tmp = CRG_U3DC_CMD_CTRL_ACTIVE |
-+	      FIELD_PREP(CRG_U3DC_CMD_CTRL_TYPE_MASK, type);
-+	writel(tmp, &uccr->cmd_control);
-+
-+	if (!running) {
-+		crg_udc->init_ep0_pending = true;
-+		return 0;
-+	}
-+
-+	return crg_udc_wait_command(crg_udc, 1000);
-+}
-+
-+static void crg_udc_clk_disable(void *data)
-+{
-+	clk_disable_unprepare(data);
-+}
-+
-+/*
-+ * Stop the controller and wait for pending event writes before resetting it.
-+ * Corigine USB 3.1 DRD v1.5, sections 8.3.3 and 8.3.4: Controller Halted
-+ * requires Controller Idle, at which point queued events have reached the
-+ * event ring. Discard those events when rebuilding the ring after reset.
-+ */
-+static int crg_udc_soft_reset(struct crg_gadget_dev *crg_udc, bool atomic)
-+{
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	u32 ctrl, val;
-+	int ret;
-+
-+	ctrl = readl(&uccr->control);
-+	ctrl &= ~(CRG_U3DC_CTRL_RUN | CRG_U3DC_CTRL_INT_EN |
-+		  CRG_U3DC_CTRL_SYSERR_EN | CRG_U3DC_CTRL_SWRST);
-+	writel(ctrl, &uccr->control);
-+
-+	if (atomic)
-+		ret = readl_poll_timeout_atomic(&uccr->status, val,
-+					       val & CRG_U3DC_STATUS_DEV_CTRL_HALT,
-+					       10, 10000);
-+	else
-+		ret = readl_poll_timeout(&uccr->status, val,
-+					val & CRG_U3DC_STATUS_DEV_CTRL_HALT,
-+					10, 10000);
-+	if (ret) {
-+		dev_err(crg_udc->dev, "controller halt timed out before reset\n");
-+		return ret;
-+	}
-+
-+	writel(ctrl | CRG_U3DC_CTRL_SWRST, &uccr->control);
-+	if (atomic)
-+		ret = readl_poll_timeout_atomic(&uccr->control, val,
-+					       !(val & CRG_U3DC_CTRL_SWRST), 10, 10000);
-+	else
-+		ret = readl_poll_timeout(&uccr->control, val,
-+					!(val & CRG_U3DC_CTRL_SWRST), 10, 10000);
-+	if (ret)
-+		dev_err(crg_udc->dev, "software reset timed out\n");
-+	else
-+		crg_udc->init_ep0_pending = false;
-+
-+	return ret;
-+}
-+
-+/*
-+ * Stop bus-master DMA with new submissions blocked. This can sleep.
-+ * An asserted SoC reset is a fallback when halting or SWRST times out.
-+ */
-+static int crg_udc_quiesce_hw(struct crg_gadget_dev *crg_udc)
-+{
-+	int ret;
-+
-+	if (crg_udc->hw_reset_asserted || !crg_udc->hw_dma_armed)
-+		return 0;
-+	if (!crg_udc->uccr)
-+		return -ENODEV;
-+
-+	ret = crg_udc_soft_reset(crg_udc, false);
-+	if (!ret) {
-+		WRITE_ONCE(crg_udc->hw_dma_armed, false);
-+		return 0;
-+	}
-+
-+	if (!crg_udc->rst)
-+		return ret;
-+
-+	ret = reset_control_assert(crg_udc->rst);
-+	if (!ret) {
-+		crg_udc->hw_reset_asserted = true;
-+		WRITE_ONCE(crg_udc->hw_dma_armed, false);
-+		crg_udc->init_ep0_pending = false;
-+	}
-+
-+	return ret;
-+}
-+
-+/*
-+ * The caller holds udc_lock. The hard IRQ only reads registers while an
-+ * interrupt source is enabled. Mask both sources and flush the write before
-+ * allowing software reset or a sleeping reset-control operation.
-+ */
-+u32 crg_udc_set_irq_mask(struct crg_gadget_dev *crg_udc, u32 mask)
-+{
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
 +	unsigned long flags;
-+	u32 old_mask, ctrl;
++	int frame = -ESHUTDOWN;
 +
-+	/* A recovery path can try to restore IRQs while unbind is starting. */
-+	if (!crg_udc->async_callbacks)
-+		mask = 0;
-+
-+	raw_spin_lock_irqsave(&crg_udc->irq_lock, flags);
-+	old_mask = crg_udc->irq_mask;
-+	if (old_mask != mask) {
-+		ctrl = readl(&uccr->control);
-+		ctrl = (ctrl & ~CRG_U3DC_CTRL_IRQ_MASK) | mask;
-+		writel(ctrl, &uccr->control);
-+		readl(&uccr->control);
-+		crg_udc->irq_mask = mask;
-+	}
-+	raw_spin_unlock_irqrestore(&crg_udc->irq_lock, flags);
-+
-+	return old_mask;
-+}
-+
-+/* Stop the IRQ and other scheduling paths before draining these workers. */
-+static void crg_udc_cancel_work(struct crg_gadget_dev *crg_udc)
-+{
-+	cancel_delayed_work_sync(&crg_udc->port_retry_work);
-+	cancel_work_sync(&crg_udc->recovery_work);
-+	cancel_work_sync(&crg_udc->udc_reset_work);
-+}
-+
-+static void crg_udc_free_resources(struct crg_gadget_dev *crg_udc)
-+{
-+	unsigned long flags;
-+	int i, ret;
-+
-+	/* Prevent new IRQ work before synchronizing and disabling workers. */
 +	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc->shutting_down = true;
++	if (!crg_udc->gadget_stopping && !crg_udc->shutting_down &&
++	    !crg_udc->resetting && !crg_udc->controller_recovering &&
++	    !crg_udc->suspended)
++		frame = FIELD_GET(CRG_U3DC_MFINDEX_FRAME_MASK,
++				  readl(&crg_udc->uccr->mfindex));
 +	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+	if (crg_udc->irq >= 0)
-+		synchronize_irq(crg_udc->irq);
-+	disable_delayed_work_sync(&crg_udc->port_retry_work);
-+	disable_work_sync(&crg_udc->recovery_work);
-+	disable_work_sync(&crg_udc->udc_reset_work);
-+	if (crg_udc->irq >= 0) {
-+		devm_free_irq(crg_udc->dev, crg_udc->irq, crg_udc);
-+		crg_udc->irq = -1;
-+		crg_udc->gadget.irq = 0;
-+	}
-+
-+	if (crg_udc->status_req) {
-+		kfree(crg_udc->status_req->usb_req.buf);
-+		crg_udc_free_request(&crg_udc->udc_ep[0].usb_ep,
-+				     &crg_udc->status_req->usb_req);
-+		crg_udc->status_req = NULL;
-+	}
-+
-+	ret = crg_udc_quiesce_hw(crg_udc);
-+	if (ret) {
-+		crg_udc->dma_quiesce_failed = true;
-+		/*
-+		 * Retain potentially live DMA mappings and coherent allocations.
-+		 * A platform with detachable DMA translations must isolate the
-+		 * master independently before tearing down its DMA domain.
-+		 */
-+		dev_crit(crg_udc->dev,
-+			 "DMA stop failed (%d); retaining allocations, platform isolation required\n",
-+			 ret);
-+		return;
-+	}
-+	crg_udc->dma_quiesce_failed = false;
-+	crg_udc_release_quarantine(crg_udc);
-+
-+	for (i = 0; i < CRG_RING_NUM; i++) {
-+		struct crg_udc_event *udc_event = &crg_udc->udc_event[i];
-+
-+		if (udc_event->event_ring.cpu_addr) {
-+			dma_free_coherent(crg_udc->dev,
-+					  udc_event->event_ring.len,
-+					  udc_event->event_ring.cpu_addr,
-+					  udc_event->event_ring.dma_addr);
-+			udc_event->event_ring.cpu_addr = NULL;
-+			udc_event->event_ring.dma_addr = DMA_MAPPING_ERROR;
-+			udc_event->event_ring.len = 0;
-+			udc_event->evt_dq_pt = NULL;
-+		}
-+		if (udc_event->erst.cpu_addr) {
-+			dma_free_coherent(crg_udc->dev, udc_event->erst.len,
-+					  udc_event->erst.cpu_addr,
-+					  udc_event->erst.dma_addr);
-+			udc_event->erst.cpu_addr = NULL;
-+			udc_event->erst.dma_addr = DMA_MAPPING_ERROR;
-+			udc_event->erst.len = 0;
-+			udc_event->p_erst = NULL;
-+		}
-+	}
-+
-+	if (crg_udc->ep_cx.cpu_addr) {
-+		dma_free_coherent(crg_udc->dev, crg_udc->ep_cx.len,
-+				  crg_udc->ep_cx.cpu_addr,
-+				  crg_udc->ep_cx.dma_addr);
-+		crg_udc->ep_cx.cpu_addr = NULL;
-+		crg_udc->ep_cx.dma_addr = DMA_MAPPING_ERROR;
-+		crg_udc->ep_cx.len = 0;
-+		crg_udc->p_epcx = NULL;
-+	}
-+
-+	for (i = 0; i < CRG_NUM_EP_CX; i++) {
-+		struct crg_udc_ep *udc_ep = &crg_udc->udc_ep[i];
-+		struct crg_buffer_info *alloc = &udc_ep->tran_ring_alloc;
-+
-+		if (alloc->cpu_addr) {
-+			dma_free_coherent(crg_udc->dev, alloc->len,
-+					  alloc->cpu_addr, alloc->dma_addr);
-+			*alloc = (struct crg_buffer_info){};
-+			udc_ep->tran_ring_info.cpu_addr = NULL;
-+			udc_ep->tran_ring_info.dma_addr = DMA_MAPPING_ERROR;
-+			udc_ep->tran_ring_info.len = 0;
-+			udc_ep->first_trb = NULL;
-+			udc_ep->last_trb = NULL;
-+			udc_ep->enq_pt = NULL;
-+			udc_ep->deq_pt = NULL;
-+		}
-+	}
++	return frame;
 +}
 +
-+static int crg_udc_init_hw(struct crg_gadget_dev *crg_udc)
++static int crg_gadget_pullup(struct usb_gadget *g, int is_on)
 +{
-+	struct device *dev = crg_udc->dev;
-+	struct reset_control *rst;
-+	int ret;
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	unsigned long flags;
++	int ret = 0;
 +
-+	crg_udc->clk = devm_clk_get_optional(dev, NULL);
-+	if (IS_ERR(crg_udc->clk))
-+		return dev_err_probe(dev, PTR_ERR(crg_udc->clk),
-+				     "failed to get clock\n");
-+
-+	ret = clk_prepare_enable(crg_udc->clk);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable clock\n");
-+
-+	ret = devm_add_action_or_reset(dev, crg_udc_clk_disable, crg_udc->clk);
-+	if (ret)
-+		return ret;
-+
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst),
-+				     "failed to get reset\n");
-+	crg_udc->rst = rst;
-+
-+	crg_udc->phy = devm_phy_optional_get(dev, NULL);
-+	if (IS_ERR(crg_udc->phy))
-+		return dev_err_probe(dev, PTR_ERR(crg_udc->phy),
-+				     "failed to get phy\n");
-+
-+	ret = phy_init(crg_udc->phy);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to init phy\n");
-+
-+	ret = phy_power_on(crg_udc->phy);
-+	if (ret) {
-+		phy_exit(crg_udc->phy);
-+		return dev_err_probe(dev, ret, "failed to power on phy\n");
-+	}
-+
-+	return devm_add_action_or_reset(dev, crg_udc_phy_exit, crg_udc->phy);
-+}
-+
-+static void crg_udc_phy_exit(void *data)
-+{
-+	struct phy *phy = data;
-+
-+	phy_power_off(phy);
-+	phy_exit(phy);
-+}
-+
-+static int crg_udc_probe(struct platform_device *pdev)
-+{
-+	unsigned long flags = 0;
-+	int ret;
-+	int i;
-+	struct crg_gadget_dev *crg_udc;
-+	const struct crg_udc_priv *priv;
-+
-+	priv = device_get_match_data(&pdev->dev);
-+	if (!priv)
-+		return -ENODEV;
-+
-+	crg_udc = kzalloc_obj(*crg_udc);
-+	if (!crg_udc)
-+		return -ENOMEM;
-+	usb_initialize_gadget(&pdev->dev, &crg_udc->gadget,
-+			      crg_udc_gadget_release);
-+
-+	crg_udc->dev = &pdev->dev;
-+	crg_udc->irq = -1;
-+	/* Probe errors can call free_resources() before hardware init. */
-+	spin_lock_init(&crg_udc->udc_lock);
-+	raw_spin_lock_init(&crg_udc->irq_lock);
-+	init_waitqueue_head(&crg_udc->teardown_wait);
-+	INIT_LIST_HEAD(&crg_udc->dma_quarantine);
-+	INIT_WORK(&crg_udc->udc_reset_work, crg_udc_reset_work);
-+	INIT_WORK(&crg_udc->recovery_work, crg_udc_recovery_work);
-+	INIT_DELAYED_WORK(&crg_udc->port_retry_work, crg_udc_port_retry_work);
-+
-+	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-+	if (ret) {
-+		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-+		if (ret) {
-+			dev_err(&pdev->dev, "no usable DMA mask\n");
-+			goto err_free_resources;
-+		}
-+	}
-+
-+	ret = crg_udc_init_hw(crg_udc);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	crg_udc->ep0_desc.bLength = USB_DT_ENDPOINT_SIZE;
-+	crg_udc->ep0_desc.bDescriptorType = USB_DT_ENDPOINT;
-+	crg_udc->ep0_desc.bEndpointAddress = 0;
-+	crg_udc->ep0_desc.bmAttributes = USB_ENDPOINT_XFER_CONTROL;
-+	crg_udc->ep0_desc.wMaxPacketSize = cpu_to_le16(64);
-+
-+	crg_udc->u12_forbidden = priv->quirks & CRG_QUIRK_DIS_U1U2_ENTRY;
-+	crg_udc->u12_initiate_forbidden = priv->quirks &
-+					  CRG_QUIRK_DIS_U1U2_INITIATION;
-+	crg_udc->reinit_ep0_on_bus_reset = priv->quirks &
-+					   CRG_QUIRK_REINIT_EP0_ON_RESET;
-+
-+	platform_set_drvdata(pdev, crg_udc);
-+
-+	crg_udc->gadget.ops = &crg_gadget_ops;
-+	crg_udc->gadget.ep0 = &crg_udc->udc_ep[0].usb_ep;
-+	INIT_LIST_HEAD(&crg_udc->gadget.ep_list);
 +	/*
-+	 * The controller supports up to SuperSpeed. Honour the standard
-+	 * "maximum-speed" property to cap it; default to the hardware
-+	 * maximum when the property is absent.
++	 * The core can call ->disconnect() as soon as pullup(0) returns.
++	 * Return the requests even if hardware stop required quarantine.
 +	 */
-+	crg_udc->gadget.max_speed = usb_get_maximum_speed(&pdev->dev);
-+	/* Hardware only supports Full-, High-, and SuperSpeed. */
-+	switch (crg_udc->gadget.max_speed) {
++	if (!is_on) {
++		ret = crg_udc_stop_gadget(crg_udc);
++		if (!ret)
++			trace_crg_udc_pullup(false);
++		return ret;
++	}
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (crg_udc->shutting_down || crg_udc->controller_recovering ||
++	    (!crg_udc->gadget_stopping &&
++	     (crg_udc->resetting || crg_udc->controller_faulted))) {
++		ret = -ESHUTDOWN;
++		goto out;
++	}
++	if (crg_udc->gadget_stopping) {
++		ret = crg_udc_restart_gadget(crg_udc, &flags);
++		if (ret)
++			goto out;
++	} else if (crg_udc->stopped_needs_reset) {
++		if (crg_udc->suspended) {
++			ret = -EBUSY;
++			goto out;
++		}
++		ret = crg_udc_recover(crg_udc, &flags, false);
++		if (ret)
++			goto out;
++	}
++
++	crg_udc->pullup_on = true;
++	if (!crg_udc->suspended) {
++		ret = crg_udc_set_pullup(crg_udc, true);
++		if (ret)
++			crg_udc->pullup_on = false;
++	}
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	if (!ret)
++		trace_crg_udc_pullup(true);
++	return ret;
++}
++
++static int crg_gadget_set_remote_wakeup(struct usb_gadget *g, int set)
++{
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	unsigned long flags;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	crg_udc->u2_rwe = !!set;
++	g->wakeup_armed = !!set;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++	return 0;
++}
++
++static int crg_gadget_set_selfpowered(struct usb_gadget *g, int set)
++{
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	unsigned long flags;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	g->is_selfpowered = !!set;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++	return 0;
++}
++
++static void crg_udc_set_speed(struct usb_gadget *gadget,
++			      enum usb_device_speed speed)
++{
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(gadget);
++
++	switch (speed) {
 +	case USB_SPEED_FULL:
 +	case USB_SPEED_HIGH:
 +	case USB_SPEED_SUPER:
 +		break;
 +	case USB_SPEED_LOW:
-+		crg_udc->gadget.max_speed = USB_SPEED_FULL;
++		speed = USB_SPEED_FULL;
 +		break;
 +	default:
-+		crg_udc->gadget.max_speed = USB_SPEED_SUPER;
++		speed = gadget->max_speed;
 +		break;
 +	}
-+	crg_udc->max_speed = crg_udc->gadget.max_speed;
-+	crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
-+	crg_udc->gadget.name = KBUILD_MODNAME;
-+	crg_udc->gadget.sg_supported = true;
-+	crg_udc->gadget.wakeup_capable = true;
-+	crg_udc->connected = 0;
-+	crg_udc->dev_addr = 0;
-+
-+	crg_udc->mmio_virt_base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(crg_udc->mmio_virt_base)) {
-+		ret = dev_err_probe(&pdev->dev,
-+				    PTR_ERR(crg_udc->mmio_virt_base),
-+				    "failed to map registers\n");
-+		goto err_put_gadget;
-+	}
-+
-+	/* set controller device role */
-+	writel((readl(crg_udc->mmio_virt_base + CRG_UDC_MODE_REG) |
-+		CRG_UDC_ROLE_DEVICE),
-+	       crg_udc->mmio_virt_base + CRG_UDC_MODE_REG);
-+	for (i = 0; i < CRG_RING_NUM; i++) {
-+		crg_udc->uicr[i] = crg_udc->mmio_virt_base + CRG_UICR_OFFSET +
-+				   i * CRG_UICR_STRIDE;
-+	}
-+	crg_udc->uccr = crg_udc->mmio_virt_base + CRG_UCCR_OFFSET;
-+
-+	/* Initialize endpoint objects before reset, DMA setup or any IRQ. */
-+	crg_udc_init_ep_info(crg_udc);
-+
-+	ret = crg_udc_alloc_ep_rings(crg_udc);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	ret = crg_udc_reset(crg_udc, &flags, false);
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	crg_udc_clear_portpm(crg_udc);
-+
-+	ret = crg_udc_reset_data_struct(crg_udc);
-+	if (ret) {
-+		dev_err(crg_udc->dev, "crg_udc_reset_data_struct error\n");
-+		goto err_free_resources;
-+	}
-+
-+	ret = crg_udc_init_ep0(crg_udc);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	crg_udc->udc_ep[0].desc = &crg_udc->ep0_desc;
-+	/* Release the reset gate only after EP0 and all event rings exist. */
-+	crg_udc->resetting = false;
-+
-+	ret = crg_gadget_irq_init(pdev, crg_udc);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	ret = usb_add_gadget(&crg_udc->gadget);
-+	if (ret)
-+		goto err_free_resources;
-+
-+	return 0;
-+
-+err_free_resources:
-+	crg_udc_free_resources(crg_udc);
-+err_put_gadget:
-+	platform_set_drvdata(pdev, NULL);
-+	usb_put_gadget(&crg_udc->gadget);
-+	return ret;
++	crg_udc->max_speed = min(speed, gadget->max_speed);
 +}
 +
-+static void crg_udc_remove(struct platform_device *pdev)
++static int crg_gadget_start(struct usb_gadget *g,
++			    struct usb_gadget_driver *driver)
 +{
-+	struct crg_gadget_dev *crg_udc = platform_get_drvdata(pdev);
-+	unsigned long flags;
-+	u32 tmp;
-+
-+	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc->shutting_down = true;
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+
-+	/* The gadget core calls pullup(0) before the disconnect callback. */
-+	usb_del_gadget(&crg_udc->gadget);
-+	crg_udc_free_resources(crg_udc);
-+
-+	/* Do not access registers while the external reset is asserted. */
-+	if (!crg_udc->hw_reset_asserted && !crg_udc->dma_quiesce_failed) {
-+		tmp = readl(crg_udc->mmio_virt_base + CRG_UDC_MODE_REG) & ~0x1;
-+		writel(tmp, crg_udc->mmio_virt_base + CRG_UDC_MODE_REG);
-+	}
-+
-+	platform_set_drvdata(pdev, NULL);
-+	usb_put_gadget(&crg_udc->gadget);
-+}
-+
-+static void crg_udc_shutdown(struct platform_device *pdev)
-+{
-+	struct crg_gadget_dev *crg_udc = platform_get_drvdata(pdev);
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
 +	unsigned long flags;
 +	int ret;
 +
 +	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc->pullup_on = false;
-+	crg_udc->shutting_down = true;
-+	crg_udc->resetting = true;
-+	crg_udc->device_state = USB_STATE_ATTACHED;
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+	if (crg_udc->irq >= 0)
-+		synchronize_irq(crg_udc->irq);
-+	crg_udc_cancel_work(crg_udc);
-+
-+	/* Reset and gadget stop may own the registers across a lock drop. */
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->controller_recovering &&
-+			    !crg_udc->gadget_stop_active &&
-+			    !crg_udc->gadget_callbacks_active && !crg_udc->queueing,
-+			    crg_udc->udc_lock);
-+	crg_udc_recovery_begin(crg_udc);
-+	if (!crg_udc->hw_reset_asserted)
-+		crg_udc_set_vbus_detect(crg_udc, false);
-+	spin_unlock_irq(&crg_udc->udc_lock);
-+
-+	ret = crg_udc_quiesce_hw(crg_udc);
-+	if (ret)
-+		dev_crit(crg_udc->dev, "cannot stop DMA during shutdown: %d\n", ret);
-+
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	crg_udc->dma_quiesce_failed = !!ret;
-+	if (!ret)
-+		crg_udc_release_quarantine(crg_udc);
-+	/* Return queued requests even if DMA buffers must be quarantined. */
-+	crg_udc_reset_queues(crg_udc, true);
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->gadget_callbacks_active, crg_udc->udc_lock);
-+	crg_udc_recovery_end(crg_udc);
-+	spin_unlock_irq(&crg_udc->udc_lock);
-+}
-+
-+static int crg_udc_suspend(struct device *dev)
-+{
-+	struct crg_gadget_dev *crg_udc = dev_get_drvdata(dev);
-+	unsigned long flags;
-+	bool notify_disconnect;
-+	int i, ret;
-+
-+	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	if (crg_udc->gadget_stop_active ||
-+	    crg_udc->controller_recovering || crg_udc->shutting_down ||
-+	    crg_udc->external_reset_pending ||
-+	    crg_udc->endpoint_recovery_pending ||
-+	    (crg_udc->hw_reset_asserted && !crg_udc->gadget_stopping)) {
-+		ret = -EBUSY;
-+		goto unlock;
++	if (crg_udc->shutting_down || crg_udc->suspended ||
++	    crg_udc->controller_recovering ||
++	    (!crg_udc->gadget_stopping &&
++	     (crg_udc->resetting || crg_udc->controller_faulted))) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EBUSY;
 +	}
 +	if (crg_udc->gadget_stopping) {
-+		ret = (crg_udc->hw_dma_armed ||
-+		       crg_udc->dma_quiesce_failed ||
-+		       crg_udc->gadget_callbacks_active ||
-+		       crg_udc->queueing) ? -EBUSY : 0;
++		ret = crg_udc_restart_gadget(crg_udc, &flags);
++	} else {
++		ret = crg_udc_program_speed(crg_udc);
 +		if (!ret)
-+			crg_udc->suspended = true;
-+		goto unlock;
++			crg_udc_set_vbus_detect(crg_udc, true);
 +	}
-+
-+	crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc->suspend_recovery_result = -EINPROGRESS;
-+	crg_udc->suspended = true;
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+
-+	if (crg_udc->irq >= 0)
-+		synchronize_irq(crg_udc->irq);
-+	crg_udc_cancel_work(crg_udc);
-+
-+	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->controller_recovering &&
-+			    !crg_udc->gadget_callbacks_active && !crg_udc->queueing,
-+			    crg_udc->udc_lock);
-+	if (crg_udc->gadget_stopping || crg_udc->shutting_down) {
-+		ret = -EBUSY;
-+		goto failed;
-+	}
-+
-+	/*
-+	 * Return requests before disconnect callbacks can free them. Keep
-+	 * usb_ep.enabled visible until the function drivers disable their
-+	 * endpoints. A failed halt leaves DMA mappings in quarantine.
-+	 */
-+	notify_disconnect = crg_udc->connected || crg_udc->bus_reset_pending;
-+	crg_udc->connected = false;
-+	crg_udc->bus_reset_pending = false;
-+	/* Use completed recovery or leave a pending reset to the worker. */
-+	ret = crg_udc->suspend_recovery_result;
-+	if (ret == -EINPROGRESS || (ret && !crg_udc->external_reset_pending))
-+		ret = crg_udc_recover(crg_udc, &flags, notify_disconnect);
-+	/* Endpoint disable can start a giveback while reset drops udc_lock. */
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->gadget_callbacks_active, crg_udc->udc_lock);
-+	if (notify_disconnect && !crg_udc->gadget_stopping &&
-+	    !crg_udc->shutting_down)
-+		crg_udc_notify_disconnect(crg_udc, &flags);
-+
-+	/* Disconnect drops udc_lock and may race with gadget teardown. */
-+	if (crg_udc->gadget_stopping || crg_udc->shutting_down) {
-+		ret = ret ?: -EBUSY;
-+		goto failed;
-+	}
-+	if (notify_disconnect)
-+		for (i = 2; i < CRG_NUM_EP_CX; i++)
-+			crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
-+	crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
-+	if (ret) {
-+		dev_err(crg_udc->dev, "suspend controller reset failed: %d\n", ret);
-+		goto failed;
-+	}
-+	goto unlock;
-+
-+failed:
-+	crg_udc->suspended = false;
-+	crg_udc_kick_reset_work(crg_udc);
-+unlock:
 +	if (!ret)
-+		crg_udc->suspend_complete = true;
++		crg_udc->gadget_driver = driver;
 +	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
 +	return ret;
 +}
 +
-+static int crg_udc_resume(struct device *dev)
++static int crg_gadget_stop(struct usb_gadget *g)
 +{
-+	struct crg_gadget_dev *crg_udc = dev_get_drvdata(dev);
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	unsigned long flags;
++	int i, ret;
++
++	ret = crg_udc_stop_gadget(crg_udc);
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	crg_udc->gadget_driver = NULL;
++	for (i = 2; i < CRG_NUM_EP_CX; i++)
++		crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return ret;
++}
++
++static int crg_gadget_wakeup(struct usb_gadget *g)
++{
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	unsigned long flags;
++	u32 portsc;
 +	int ret = 0;
 +
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	/* A gadget stopped while suspended deferred its hardware cleanup. */
-+	if (crg_udc->suspend_complete && crg_udc->gadget_stopping &&
-+	    !crg_udc->controller_recovering && !crg_udc->shutting_down &&
-+	    crg_udc->hw_dma_armed)
-+		ret = crg_udc_finish_gadget_stop(crg_udc);
-+
-+	crg_udc->suspend_complete = false;
-+	crg_udc->suspended = false;
-+	if (!crg_udc->gadget_stopping) {
-+		if (crg_udc->shutting_down || crg_udc->resetting)
-+			ret = -ESHUTDOWN;
-+		else if (crg_udc->gadget_driver && crg_udc->pullup_on)
-+			ret = crg_udc_set_pullup(crg_udc, true);
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (!crg_udc_gadget_ready(crg_udc)) {
++		ret = -ESHUTDOWN;
++		goto out;
 +	}
-+	spin_unlock_irq(&crg_udc->udc_lock);
++	if (!crg_udc->connected || g->speed > USB_SPEED_HIGH) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
++	if (!crg_udc->u2_rwe) {
++		ret = -EACCES;
++		goto out;
++	}
++
++	portsc = readl(&uccr->portsc);
++	if (FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, portsc) !=
++	    CRG_U3DC_PORTSC_PLS_U3) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	portsc &= ~(CRG_U3DC_PORTSC_W1C_MASK | CRG_U3DC_PORTSC_PLS_MASK);
++	portsc |= CRG_U3DC_PORTSC_LWS;
++	writel(portsc, &uccr->portsc);
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
 +	return ret;
 +}
 +
-+/* Program the speed limit while the controller is stopped. */
-+int crg_udc_program_speed(struct crg_gadget_dev *crg_udc)
++static void crg_gadget_async_callbacks(struct usb_gadget *g, bool enable)
 +{
-+	u32 cfg, speed;
-+
-+	switch (crg_udc->max_speed) {
-+	case USB_SPEED_FULL:
-+		speed = CRG_U3DC_CFG0_MAXSPEED_FS;
-+		break;
-+	case USB_SPEED_HIGH:
-+		speed = CRG_U3DC_CFG0_MAXSPEED_HS;
-+		break;
-+	case USB_SPEED_SUPER:
-+		speed = CRG_U3DC_CFG0_MAXSPEED_SS;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	cfg = readl(&crg_udc->uccr->config0);
-+	cfg &= ~CRG_U3DC_CFG0_MAXSPEED_MASK;
-+	cfg |= FIELD_PREP(CRG_U3DC_CFG0_MAXSPEED_MASK, speed);
-+	writel(cfg, &crg_udc->uccr->config0);
-+
-+	return 0;
-+}
-+
-+int crg_udc_reset_data_struct(struct crg_gadget_dev *crg_udc)
-+{
-+	int i;
-+	int ret;
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	u32 val;
-+
-+	crg_udc->ep0_state = EP0_STATE_IDLE;
-+
-+	val = readl(&uccr->control);
-+	val &= (~(CRG_U3DC_CTRL_INT_EN | CRG_U3DC_CTRL_RUN));
-+	writel(val, &uccr->control);
-+
-+	ret = crg_udc_program_speed(crg_udc);
-+	if (ret)
-+		return ret;
-+
-+	crg_udc_select_transfer_rings(crg_udc);
-+
-+	for (i = 0; i < CRG_RING_NUM; i++) {
-+		ret = crg_udc_init_event_ring(crg_udc, i);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = crg_udc_init_device_context(crg_udc);
-+	if (ret)
-+		return ret;
-+
-+	if (!crg_udc->status_req) {
-+		struct usb_request *req;
-+
-+		req = crg_udc_alloc_request(&crg_udc->udc_ep[0].usb_ep,
-+					    GFP_ATOMIC);
-+		if (!req)
-+			return -ENOMEM;
-+
-+		crg_udc->status_req =
-+			container_of(req, struct crg_udc_request, usb_req);
-+	}
-+
-+	/* other hw ops */
-+	return 0;
-+}
-+
-+static void crg_gadget_handle_interrupt(struct crg_gadget_dev *crg_udc)
-+{
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	unsigned long flags = 0;
-+	u32 tmp_status;
-+	int ret;
++	struct crg_gadget_dev *crg_udc = gadget_to_udc(g);
++	unsigned long flags;
 +
 +	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (!enable)
++		crg_udc_set_irq_mask(crg_udc, 0);
++	crg_udc->async_callbacks = enable;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
 +
-+	/*
-+	 * A reset started on another CPU owns the controller registers and
-+	 * the event rings until it has rebuilt them. It drops udc_lock while
-+	 * polling SWRST and during givebacks, so this handler can get in.
-+	 */
-+	if (crg_udc->resetting || crg_udc->suspended ||
-+	    crg_udc->shutting_down || crg_udc->gadget_stopping ||
-+	    crg_udc->controller_recovering) {
-+		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	/* Also cover unbind paths that skip pullup(0). */
++	if (!enable)
++		crg_udc_stop_gadget(crg_udc);
++}
++
++struct usb_request *crg_udc_alloc_request(struct usb_ep *_ep, gfp_t gfp_flags)
++{
++	struct crg_udc_request *udc_req_ptr;
++
++	udc_req_ptr = kzalloc_obj(*udc_req_ptr, gfp_flags);
++
++	if (!udc_req_ptr)
++		return NULL;
++
++	udc_req_ptr->usb_req.dma = DMA_MAPPING_ERROR;
++	INIT_LIST_HEAD(&udc_req_ptr->queue);
++
++	trace_crg_udc_alloc_request(
++		container_of(_ep, struct crg_udc_ep, usb_ep), udc_req_ptr);
++
++	return &udc_req_ptr->usb_req;
++}
++
++int crg_udc_build_td(struct crg_udc_ep *udc_ep_ptr,
++		     struct crg_udc_request *udc_req_ptr)
++{
++	int status = 0;
++	struct crg_gadget_dev *crg_udc = udc_ep_ptr->crg_udc;
++	u32 num_trbs_needed;
++	u64 buffer_length;
++
++	if (udc_req_ptr->trbs_needed) {
++		/* If this is called to complete pending TRB transfers
++		 * of previous Request
++		 */
++		buffer_length = udc_req_ptr->buff_len_left;
++		num_trbs_needed = udc_req_ptr->trbs_needed;
++	} else {
++		buffer_length = udc_req_ptr->usb_req.length;
++		if (udc_req_ptr->bounce && udc_req_ptr->bounce->sgt.nents)
++			num_trbs_needed = crg_udc_count_trbs_sg(udc_req_ptr);
++		else
++			num_trbs_needed = crg_udc_count_trbs_linear(
++				udc_req_ptr->bounce ? udc_req_ptr->bounce->dma : 0,
++				buffer_length);
++		if (!num_trbs_needed && buffer_length)
++			return -EINVAL;
++		if (!num_trbs_needed)
++			num_trbs_needed = 1;
++	}
++
++	if (usb_endpoint_xfer_control(udc_ep_ptr->desc))
++		status = crg_udc_queue_ctrl(udc_ep_ptr, udc_req_ptr,
++					    num_trbs_needed);
++	else if (usb_endpoint_xfer_isoc(udc_ep_ptr->desc))
++		status = crg_udc_queue_trbs(udc_ep_ptr, udc_req_ptr, true,
++					    CRG_UDC_ISOC_EP_TD_RING_SIZE,
++					    num_trbs_needed, buffer_length);
++	else if (usb_endpoint_xfer_bulk(udc_ep_ptr->desc))
++		status = crg_udc_queue_trbs(udc_ep_ptr, udc_req_ptr, false,
++					    CRG_UDC_BULK_EP_TD_RING_SIZE,
++					    num_trbs_needed, buffer_length);
++	else
++		/* interrupt endpoint */
++		status = crg_udc_queue_trbs(udc_ep_ptr, udc_req_ptr, false,
++					    CRG_UDC_INT_EP_TD_RING_SIZE,
++					    num_trbs_needed, buffer_length);
++
++	if (!status) {
++		udc_req_ptr->td_pending = true;
++		if (!usb_endpoint_xfer_control(udc_ep_ptr->desc))
++			crg_udc_knock_doorbell(crg_udc, udc_ep_ptr->dci);
++	}
++
++	return status;
++}
++
++void crg_udc_clear_portpm(struct crg_gadget_dev *crg_udc)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	u32 tmp;
++
++	tmp = readl(&uccr->u3portpmsc);
++
++	tmp &= (~CRG_U3DC_U3PORTPM_U1IEN);
++	FIELD_MODIFY(CRG_U3DC_U3PORTPM_U1TMOUT_MASK, &tmp, 0);
++	tmp &= (~CRG_U3DC_U3PORTPM_U2IEN);
++	FIELD_MODIFY(CRG_U3DC_U3PORTPM_U2TMOUT_MASK, &tmp, 0);
++
++	writel(tmp, &uccr->u3portpmsc);
++
++	crg_udc->feature_u1_enable = 0;
++	crg_udc->feature_u2_enable = 0;
++}
++
++/* HALTED endpoints may hold requests for CLEAR_FEATURE(ENDPOINT_HALT).
++ * STOPPED endpoints may accept a requeue only after STOP_EP has been
++ * confirmed for a dequeue or isochronous error.
++ * Neither state may publish new TRBs until RUNNING again.
++ * Called with udc_lock held.
++ */
++static bool crg_udc_ep_can_queue(struct crg_udc_ep *ep)
++{
++	if (ep->nuking)
++		return false;
++
++	if (ep->ep_state == EP_STATE_RUNNING)
++		return true;
++
++	if (ep->dci == 0)
++		return false;
++
++	if (ep->ep_state == EP_STATE_HALTED)
++		return true;
++
++	return ep->ep_state == EP_STATE_STOPPED && ep->dequeue_paused;
++}
++
++static bool crg_udc_data_ep_current(struct crg_udc_ep *ep, u32 generation,
++				    u32 event_generation)
++{
++	struct crg_gadget_dev *udc = ep->crg_udc;
++
++	return crg_udc_gadget_ready(udc) && !udc->port_reset_pending &&
++	       !udc->bus_reset_pending && !ep->halt_failed && !ep->nuking &&
++	       ep->desc && ep->generation == generation &&
++	       udc->udc_event[0].generation == event_generation;
++}
++
++static void crg_udc_retry_pending_trbs(struct crg_udc_ep *ep)
++{
++	u32 ring_size = ep->last_trb - ep->first_trb + 1;
++
++	ep->tran_ring_full = !crg_udc_room_on_ring(ep->crg_udc, ring_size,
++						  ep->first_trb, ep->enq_pt, ep->deq_pt);
++	if (!ep->tran_ring_full && crg_udc_queue_pending_trbs(ep))
++		ep->tran_ring_full = true;
++}
++
++/* Called after DMA stops, before discarding published TRBs. */
++static void crg_udc_defer_trb_reuse(struct crg_udc_ep *ep)
++{
++	struct crg_gadget_dev *udc = ep->crg_udc;
++	struct crg_udc_event *event = &udc->udc_event[0];
++	u32 pending = crg_udc_pending_event_count(event);
++
++	if (pending) {
++		ep->trb_reuse_after = event->dequeued + pending;
++		__set_bit(ep->dci, &udc->deferred_trb_retries);
++	}
++}
++
++void crg_udc_retry_deferred_trbs(struct crg_gadget_dev *udc)
++{
++	unsigned long pending = udc->deferred_trb_retries;
++	unsigned int dci;
++
++	for_each_set_bit(dci, &pending, CRG_NUM_EP_CX) {
++		struct crg_udc_ep *ep = &udc->udc_ep[dci];
++
++		if (!crg_udc_gadget_ready(udc))
++			return;
++		if (!test_bit(dci, &udc->deferred_trb_retries))
++			continue;
++		/* The target is at most one event ring ahead of the consumer. */
++		if ((s32)(udc->udc_event[0].dequeued - ep->trb_reuse_after) < 0)
++			continue;
++		__clear_bit(dci, &udc->deferred_trb_retries);
++		if (!udc->port_reset_pending && !udc->bus_reset_pending &&
++		    ep->desc && !ep->halt_failed && ep->ep_state == EP_STATE_RUNNING)
++			crg_udc_retry_pending_trbs(ep);
++	}
++}
++
++static void crg_udc_resume_paused_ep(struct crg_udc_ep *ep, u32 generation,
++				      u32 event_generation)
++{
++	if (!crg_udc_data_ep_current(ep, generation, event_generation) ||
++	    ep->ep_state != EP_STATE_STOPPED || !ep->dequeue_paused)
 +		return;
-+	}
 +
-+	tmp_status = readl(&uccr->status);
++	ep->dequeue_paused = false;
++	ep->ep_state = EP_STATE_RUNNING;
++	crg_udc_retry_pending_trbs(ep);
++	/* A giveback while retrying may have stopped this endpoint again. */
++	if (crg_udc_data_ep_current(ep, generation, event_generation) &&
++	    ep->ep_state == EP_STATE_RUNNING && ep->deq_pt != ep->enq_pt)
++		crg_udc_knock_doorbell(ep->crg_udc, ep->dci);
++}
 +
-+	if (tmp_status & CRG_U3DC_STATUS_SYS_ERR) {
-+		writel(CRG_U3DC_STATUS_SYS_ERR, &uccr->status);
-+		crg_udc_handle_system_error(crg_udc, &flags);
-+		goto unlock;
-+	}
++static int crg_udc_skip_td(struct crg_udc_ep *ep, struct crg_udc_request *req)
++{
++	struct crg_transfer_trb *next = req->last_trb + 1;
++	u8 cycle;
++	int ret;
 +
-+	if (tmp_status & CRG_U3DC_STATUS_EINT) {
-+		int i;
++	if (next == ep->last_trb)
++		next = ep->first_trb;
++	cycle = next > ep->enq_pt ? ep->pcs ^ 1 : ep->pcs;
++	ret = crg_udc_epcx_set_dqptr(ep, next, cycle);
++	if (ret)
++		return ret;
 +
-+		writel(CRG_U3DC_STATUS_EINT, &uccr->status);
++	crg_udc_defer_trb_reuse(ep);
 +
-+		for (i = 0; i < CRG_RING_NUM; i++) {
-+			u32 generation = crg_udc->udc_event[i].generation;
++	/* Earlier TDs may still have completion events to process. */
++	if (list_is_first(&req->queue, &ep->queue))
++		crg_udc_advance_dequeue_pt(ep);
++	return 0;
++}
 +
-+			ret = crg_udc_process_event_ring(crg_udc, i, &flags);
-+			/*
-+			 * The event handlers drop udc_lock, so a reset may have
-+			 * started (resetting) or already completed and rebuilt
-+			 * the rings (generation) while they ran. Either way
-+			 * tmp_status and the checks below are stale.
-+			 */
-+			if (unlikely(crg_udc->resetting || crg_udc->suspended ||
-+				     crg_udc->shutting_down ||
-+				     generation != crg_udc->udc_event[i].generation)) {
-+				spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+				return;
-+			}
-+			if (ret)
-+				dev_err(crg_udc->dev,
-+					"process event ring error: %d\n", ret);
++static int crg_udc_ep_dequeue(struct usb_ep *_ep, struct usb_request *_req)
++{
++	struct crg_udc_ep *udc_ep_ptr;
++	struct crg_gadget_dev *crg_udc;
++	struct crg_uccr __iomem *uccr;
++	struct crg_udc_request *udc_req = NULL;
++	struct crg_udc_request *iter;
++	struct crg_transfer_trb *pause_pt;
++	enum crg_ep_state old_ep_state;
++	u32 tmp;
++	u8 dci, cycle;
++	u32 generation;
++	unsigned long flags;
++	u32 event_generation;
++	int ret;
++
++	if (!_ep || !_req)
++		return -EINVAL;
++
++	udc_ep_ptr = container_of(_ep, struct crg_udc_ep, usb_ep);
++	crg_udc = udc_ep_ptr->crg_udc;
++	uccr = crg_udc->uccr;
++	dci = udc_ep_ptr->dci;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	list_for_each_entry(iter, &udc_ep_ptr->queue, queue) {
++		if (&iter->usb_req == _req) {
++			udc_req = iter;
++			break;
 +		}
 +	}
 +
-+	crg_udc_finish_reconnect(crg_udc, &flags);
-+	crg_udc_retry_deferred_trbs(crg_udc);
-+unlock:
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-+}
-+
-+/*
-+ * Primary handler only checks whether the shared interrupt belongs to the
-+ * controller. All controller work, including reset polling, runs in the
-+ * threaded handler and therefore never busy-waits in hard IRQ context.
-+ */
-+static irqreturn_t crg_udc_common_irq(int irq, void *dev)
-+{
-+	struct crg_gadget_dev *crg_udc = dev;
-+	struct crg_uccr __iomem *uccr = crg_udc->uccr;
-+	irqreturn_t ret = IRQ_NONE;
-+	u32 pending = 0;
-+
-+	raw_spin_lock(&crg_udc->irq_lock);
-+	if (crg_udc->irq_mask & CRG_U3DC_CTRL_INT_EN)
-+		pending |= CRG_U3DC_STATUS_EINT;
-+	if (crg_udc->irq_mask & CRG_U3DC_CTRL_SYSERR_EN)
-+		pending |= CRG_U3DC_STATUS_SYS_ERR;
-+	if (pending && (readl(&uccr->status) & pending))
-+		ret = IRQ_WAKE_THREAD;
-+	raw_spin_unlock(&crg_udc->irq_lock);
-+
-+	return ret;
-+}
-+
-+static irqreturn_t crg_udc_irq_thread(int irq, void *dev)
-+{
-+	struct crg_gadget_dev *crg_udc = dev;
-+
-+	crg_gadget_handle_interrupt(crg_udc);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int crg_gadget_irq_init(struct platform_device *pdev,
-+			       struct crg_gadget_dev *crg_udc)
-+{
-+	int irq;
-+	int ret;
-+
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	/*
-+	 * IRQF_ONESHOT keeps this (level-triggered) line masked until
-+	 * crg_udc_irq_thread() has cleared the status bits, which is the
-+	 * correct pairing for IRQF_SHARED with a threaded handler.
-+	 */
-+	ret = devm_request_threaded_irq(&pdev->dev, irq, crg_udc_common_irq,
-+					crg_udc_irq_thread,
-+					IRQF_SHARED | IRQF_ONESHOT, "crg_udc",
-+					crg_udc);
-+	if (ret) {
-+		dev_err(crg_udc->dev, "request of irq%d failed\n", irq);
-+	} else {
-+		crg_udc->irq = irq;
-+		crg_udc->gadget.irq = irq;
++	if (!udc_req) {
++		ret = -EINVAL;
++		goto out;
++	}
++	if (crg_udc->shutting_down || crg_udc->suspended ||
++	    crg_udc->resetting || crg_udc->controller_recovering ||
++	    crg_udc->gadget_stopping || crg_udc->endpoint_recovery_pending ||
++	    crg_udc->deferred_system_error ||
++	    udc_ep_ptr->nuking || udc_ep_ptr->ep_state == EP_STATE_DISABLED) {
++		/* The pending teardown will give back this queued request. */
++		ret = 0;
++		goto out;
++	}
++	if (dci == 0) {
++		/* The abort schedules recovery on hardware failure. */
++		if (crg_udc->port_reset_pending || crg_udc->bus_reset_pending ||
++		    crg_udc_abort_ep0_for_setup(crg_udc) == -ESHUTDOWN)
++			crg_udc_schedule_endpoint_recovery(crg_udc);
++		ret = 0;
++		goto out;
++	}
++	if (crg_udc->port_reset_pending || crg_udc->bus_reset_pending) {
++		ret = 0;
++		goto out;
++	}
++	if (udc_ep_ptr->halt_failed) {
++		ret = -EIO;
++		goto recover;
 +	}
 +
++	old_ep_state = udc_ep_ptr->ep_state;
++	event_generation = crg_udc->udc_event[0].generation;
++	generation = udc_ep_ptr->generation;
++
++	if (udc_req->cancel_pending) {
++		ret = 0;
++		goto out;
++	}
++	if (!udc_req->first_trb) {
++		/* No published TD, including between TDs of a large request. */
++		crg_udc_req_done(udc_ep_ptr, udc_req, -ECONNRESET);
++		if (crg_udc_data_ep_current(udc_ep_ptr, generation, event_generation) &&
++		    udc_ep_ptr->ep_state == EP_STATE_RUNNING)
++			crg_udc_retry_pending_trbs(udc_ep_ptr);
++		ret = 0;
++		goto out;
++	}
++
++	/*
++	 * RUN=0 quiesces endpoint DMA but prevents STOP_EP / SET_TR_DQPTR.
++	 * Give the request back without touching the stopped hardware ring.
++	 * Force a full controller rebuild before RUN can be asserted again.
++	 */
++	if (!(readl(&uccr->control) & CRG_U3DC_CTRL_RUN)) {
++		ret = readl_poll_timeout_atomic(&uccr->ep_running, tmp,
++					      !(tmp & BIT(dci)), 10, 10000);
++		if (ret)
++			goto recover;
++		crg_udc->stopped_needs_reset = true;
++		crg_udc_req_done(udc_ep_ptr, udc_req, -ECONNRESET);
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return 0;
++	}
++
++	/* A stopped ring may still contain published requests. */
++	if (old_ep_state == EP_STATE_STOPPED && !udc_ep_ptr->dequeue_paused) {
++		ret = -EBUSY;
++		goto recover;
++	}
++
++	if (old_ep_state == EP_STATE_RUNNING) {
++		ret = crg_udc_issue_command(crg_udc, CRG_CMD_STOP_EP,
++						BIT(dci), 0);
++
++		if (ret)
++			goto recover;
++	}
++
++	ret = readl_poll_timeout_atomic(&uccr->ep_running, tmp,
++					 !(tmp & BIT(dci)), 10, 10000);
++	if (ret)
++		goto recover;
++	if (old_ep_state == EP_STATE_RUNNING) {
++		udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++		udc_ep_ptr->dequeue_paused = true;
++	}
++
++	pause_pt = crg_udc_epcx_get_dqptr(udc_ep_ptr, &cycle);
++	if (!pause_pt) {
++		ret = -EIO;
++		goto recover;
++	}
++
++	if (crg_udc_is_pointer_less_than(pause_pt, udc_req->first_trb,
++					 udc_ep_ptr)) {
++		crg_udc_squeeze_xfer_ring(udc_ep_ptr, udc_req);
++		/* Give back the cancelled request BEFORE scheduling the tail:
++		 * its callback may add/remove requests, and dropping udc_lock
++		 * while traversing the old list is unsafe.
++		 */
++		crg_udc_req_done(udc_ep_ptr, udc_req, -ECONNRESET);
++	} else if (udc_req->last_trb &&
++		   crg_udc_is_pointer_less_than(udc_req->last_trb, pause_pt,
++						udc_ep_ptr)) {
++		/* The pending event owns the actual length and TRB reclamation. */
++		udc_req->cancel_pending = true;
++	} else {
++		ret = crg_udc_skip_td(udc_ep_ptr, udc_req);
++		if (ret)
++			goto recover;
++		udc_req->usb_req.actual =
++			crg_udc_actual_before(udc_ep_ptr, udc_req, pause_pt);
++		crg_udc_req_done(udc_ep_ptr, udc_req, -ECONNRESET);
++	}
++
++	if (old_ep_state == EP_STATE_RUNNING)
++		crg_udc_resume_paused_ep(udc_ep_ptr, generation, event_generation);
++
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return 0;
++
++recover:
++	/*
++	 * A gadget may hold its own lock across dequeue. Leave requests
++	 * mapped and let the worker reset the controller and give them back.
++	 */
++	dev_err(crg_udc->dev, "EP%d dequeue failed (%d); scheduling recovery\n",
++		dci, ret);
++	udc_ep_ptr->dequeue_paused = false;
++	udc_ep_ptr->halt_failed = true;
++	udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++	crg_udc_schedule_endpoint_recovery(crg_udc);
++	ret = 0;
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
 +	return ret;
 +}
 +
-+/* Invalidate the old software session before dropping udc_lock. */
-+static void crg_udc_reset_session(struct crg_gadget_dev *crg_udc)
++/* endpoint operations */
++
++/* udc_lock is held, but a teardown owner can confirm DMA idle outside it. */
++static bool crg_udc_dma_quiesce_unconfirmed(const struct crg_gadget_dev *crg_udc)
 +{
-+	crg_udc->resetting = true;
-+	crg_udc->bus_reset_generation++;
-+	crg_udc->bus_reset_pending = false;
-+	crg_udc->external_reset_pending = false;
-+	crg_udc->endpoint_recovery_pending = false;
-+	crg_udc->restart_after_reset = false;
-+	crg_udc->deferred_port_events = 0;
-+	crg_udc->deferred_trb_retries = 0;
-+	crg_udc->deferred_system_error = false;
-+	crg_udc->portsc_on_reconnecting = false;
-+	crg_udc->setup_fn_call_back = NULL;
-+	crg_udc->set_tm = 0;
-+	crg_udc->udc_ep[0].generation++;
-+	crg_udc->pending_setup_valid = false;
++	return crg_udc->dma_quiesce_failed ||
++	       (crg_udc->resetting && READ_ONCE(crg_udc->hw_dma_armed));
 +}
 +
-+static void crg_udc_reset_queues(struct crg_gadget_dev *crg_udc,
-+				 bool preserve_enabled)
++static int crg_udc_ep_disable(struct usb_ep *ep)
 +{
-+	int i;
++	struct crg_udc_ep *udc_ep;
++	struct crg_gadget_dev *crg_udc;
++	struct crg_ep_cx *p_ep_cx;
++	struct crg_uccr __iomem *uccr;
++	unsigned long flags;
++	u32 running;
++	int ret;
 +
++	if (!ep)
++		return -EINVAL;
++	udc_ep = container_of(ep, struct crg_udc_ep, usb_ep);
++	crg_udc = udc_ep->crg_udc;
++	if (udc_ep->dci == 0)
++		return 0;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	/* A completion callback must not restart disable during giveback. */
++	if (udc_ep->nuking) {
++		ret = -EBUSY;
++		goto out;
++	}
++	if (udc_ep->configuring) {
++		ret = -EBUSY;
++		goto out;
++	}
++	if (udc_ep->ep_state == EP_STATE_DISABLED)
++		goto drain;
++	/* A reset owner will stop DMA. Detach requests without issuing MMIO. */
++	if (crg_udc->resetting || crg_udc->controller_recovering)
++		goto disable;
++
++	uccr = crg_udc->uccr;
++	/* The disable attempt owns this endpoint until DMA is quiescent. */
++	udc_ep->ep_state = EP_STATE_STOPPED;
++	udc_ep->dequeue_paused = false;
++	writel(BIT(udc_ep->dci), &uccr->ep_enable);
++	/*
++	 * Wait once for each hardware state, with a bounded timeout. DWC3's
++	 * delayed-stop retry uses a controller-specific SETUP event which CRG
++	 * does not currently have. An asynchronous retry must not outlive
++	 * usb_ep_disable() while Gadget owns the original request buffers.
++	 */
++	ret = readl_poll_timeout_atomic(&uccr->ep_enable, running,
++					!(running & BIT(udc_ep->dci)), 10, 10000);
++	if (ret)
++		goto disable_failed;
++	/* A cleared enable bit alone does not prove DMA is idle. */
++	ret = readl_poll_timeout_atomic(&uccr->ep_running, running,
++					!(running & BIT(udc_ep->dci)), 10, 10000);
++	if (ret)
++		goto disable_failed;
++
++	/* Endpoint DMA is stopped: mappings can now be released. */
++	crg_udc_defer_trb_reuse(udc_ep);
++disable:
++	udc_ep->disable_failed = false;
++	udc_ep->halt_failed = false;
++	udc_ep->dequeue_paused = false;
++	udc_ep->generation++;
++	udc_ep->ep_state = EP_STATE_DISABLED;
++	udc_ep->tran_ring_full = false;
++
++drain:
++	udc_ep->desc = NULL;
++	udc_ep->comp_desc = NULL;
++	if (!crg_udc_dma_quiesce_unconfirmed(crg_udc) && crg_udc->p_epcx) {
++		p_ep_cx = &crg_udc->p_epcx[udc_ep->dci - 2];
++		memset(p_ep_cx, 0, sizeof(*p_ep_cx));
++	}
++
++	/* crg_udc_req_done() drops the lock during giveback. All endpoint
++	 * state has to be finalized before that can happen.
++	 */
++	crg_udc_ep_nuke(udc_ep, -ESHUTDOWN);
++	udc_ep->usb_ep.enabled = false;
++	ret = 0;
++	goto out;
++
++disable_failed:
++	/*
++	 * usb_ep_disable() may be called with IRQs disabled, and a gadget may
++	 * release its requests as soon as this call returns. A background
++	 * reset alone cannot make the outstanding DMA buffers safe to free.
++	 * Block the endpoint first, then quiesce the entire controller now.
++	 */
++	udc_ep->disable_failed = true;
++	udc_ep->halt_failed = true;
++	dev_err(crg_udc->dev,
++		"EP%d disable failed (%d); attempting controller reset\n",
++		udc_ep->dci, ret);
++
++	ret = crg_udc_recover_endpoints(crg_udc, &flags);
++	if (ret && udc_ep->ep_state == EP_STATE_DISABLED && !udc_ep->nuking &&
++	    list_empty(&udc_ep->queue))
++		udc_ep->usb_ep.enabled = false;
++
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return ret;
++}
++
++static int crg_udc_ep_enable(struct usb_ep *ep,
++			     const struct usb_endpoint_descriptor *desc)
++{
++	struct crg_udc_ep *udc_ep;
++	struct crg_gadget_dev *crg_udc;
++	size_t len;
++	unsigned long flags;
++	u32 ring_size, param0;
++	int ret;
++
++	if (!ep || !desc || desc->bDescriptorType != USB_DT_ENDPOINT)
++		return -EINVAL;
++	udc_ep = container_of(ep, struct crg_udc_ep, usb_ep);
++	if (udc_ep->dci == 0)
++		return 0;
++	crg_udc = udc_ep->crg_udc;
++
++	if (usb_endpoint_xfer_bulk(desc))
++		ring_size = CRG_UDC_BULK_EP_TD_RING_SIZE;
++	else if (usb_endpoint_xfer_isoc(desc))
++		ring_size = CRG_UDC_ISOC_EP_TD_RING_SIZE;
++	else if (usb_endpoint_xfer_int(desc))
++		ring_size = CRG_UDC_INT_EP_TD_RING_SIZE;
++	else
++		return -EINVAL;
++	len = ring_size * sizeof(struct crg_transfer_trb);
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (!crg_udc_gadget_ready(crg_udc) ||
++	    crg_udc->bus_reset_pending || crg_udc->port_reset_pending) {
++		ret = -ESHUTDOWN;
++		goto out;
++	}
++	if (udc_ep->nuking || udc_ep->configuring ||
++	    udc_ep->disable_failed ||
++	    udc_ep->ep_state != EP_STATE_DISABLED) {
++		ret = -EBUSY;
++		goto out;
++	}
++	udc_ep->configuring = true;
++	udc_ep->desc = desc;
++	udc_ep->comp_desc = ep->comp_desc;
++	ret = crg_udc_validate_ep_desc(udc_ep, desc);
++	if (ret)
++		goto err;
++
++	/* Rings are allocated at probe, outside the atomic enable path. */
++	if (!udc_ep->tran_ring_info.cpu_addr ||
++	    udc_ep->tran_ring_info.len < len) {
++		ret = -ENOMEM;
++		goto err;
++	}
++
++	udc_ep->first_trb = udc_ep->tran_ring_info.cpu_addr;
++	udc_ep->last_trb = udc_ep->first_trb + ring_size - 1;
++	memset(udc_ep->first_trb, 0, len);
++	dma_wmb();
++	crg_udc_setup_link_trb(udc_ep->last_trb, true,
++				 udc_ep->tran_ring_info.dma_addr);
++	udc_ep->enq_pt = udc_ep->first_trb;
++	udc_ep->deq_pt = udc_ep->first_trb;
++	udc_ep->pcs = 1;
++	udc_ep->tran_ring_full = false;
++	ret = crg_udc_epcx_setup(udc_ep);
++	if (ret)
++		goto err;
++	param0 = BIT(udc_ep->dci);
++	ret = crg_udc_issue_command(crg_udc, CRG_CMD_CONFIG_EP, param0, 0);
++	if (ret)
++		goto err;
++
++	udc_ep->generation++;
++	/* usb_ep.maxpacket must reflect the descriptor actually configured. */
++	udc_ep->usb_ep.maxpacket = usb_endpoint_maxp(desc);
++	udc_ep->wedge = false;
++	udc_ep->halt_failed = false;
++	udc_ep->disable_failed = false;
++	udc_ep->dequeue_paused = false;
++	udc_ep->usb_ep.enabled = 1;
++	udc_ep->ep_state = EP_STATE_RUNNING;
++	udc_ep->configuring = false;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return 0;
++
++err:
++	udc_ep->desc = NULL;
++	udc_ep->comp_desc = NULL;
++	udc_ep->configuring = false;
++	/* Keep the preallocated ring for a later retry. */
++	udc_ep->ep_state = EP_STATE_DISABLED;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return ret;
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return ret;
++}
++
++void crg_udc_ep_nuke(struct crg_udc_ep *udc_ep, int status)
++{
++	struct crg_udc_request *req;
++
++	/*
++	 * A giveback may re-enter ep_nuke() via disable or reset. The outer
++	 * drain still owns all originally queued requests, so do not nest it.
++	 * Also reject new queue/enable operations until the drain is finished.
++	 */
++	if (udc_ep->nuking)
++		return;
++
++	udc_ep->nuking = true;
++	while (!list_empty(&udc_ep->queue)) {
++		req = list_first_entry(&udc_ep->queue,
++				       struct crg_udc_request, queue);
++		crg_udc_req_done(udc_ep, req, status);
++	}
++	udc_ep->nuking = false;
++	if (udc_ep->clear_enabled_on_nuke) {
++		udc_ep->clear_enabled_on_nuke = false;
++		udc_ep->usb_ep.enabled = false;
++	}
++}
++
++/* The CPU page list stays intact even if dma_map_sgtable() merges entries. */
++static size_t crg_udc_copy_bounce_pages(struct crg_udc_bounce *bounce,
++				       struct usb_request *req, size_t len)
++{
++	bool to_bounce = bounce->dir == DMA_TO_DEVICE;
++	struct sg_mapping_iter miter;
++	struct page *page;
++	unsigned int sg_flags = to_bounce ? SG_MITER_FROM_SG : SG_MITER_TO_SG;
++	size_t done = 0;
++
++	if (req->num_sgs)
++		sg_miter_start(&miter, req->sg, req->num_sgs,
++			       SG_MITER_ATOMIC | sg_flags);
++
++	list_for_each_entry(page, &bounce->pages, lru) {
++		size_t count = min_t(size_t, PAGE_SIZE, len - done);
++		size_t offset = 0;
++		void *vaddr;
++
++		if (!count)
++			break;
++
++		vaddr = kmap_local_page(page);
++		if (req->num_sgs) {
++			while (offset < count && sg_miter_next(&miter)) {
++				size_t chunk = min(miter.length, count - offset);
++
++				if (to_bounce)
++					memcpy(vaddr + offset, miter.addr, chunk);
++				else
++					memcpy(miter.addr, vaddr + offset, chunk);
++				miter.consumed = chunk;
++				offset += chunk;
++			}
++			sg_miter_stop(&miter);
++		} else {
++			if (to_bounce)
++				memcpy(vaddr, req->buf + done, count);
++			else
++				memcpy(req->buf + done, vaddr, count);
++			offset = count;
++		}
++		kunmap_local(vaddr);
++
++		done += offset;
++		if (offset != count)
++			break;
++	}
++	return done;
++}
++
++static int crg_udc_bounce_map_pages(struct device *dev,
++				   struct crg_udc_bounce *bounce,
++				   struct usb_request *req, gfp_t gfp)
++{
++	unsigned int nr_pages = DIV_ROUND_UP_ULL(req->length, PAGE_SIZE);
++	size_t remaining = req->length;
++	struct scatterlist *sg;
++	unsigned int i;
++	int ret;
++
++	if (bounce->dir == DMA_FROM_DEVICE)
++		gfp |= __GFP_ZERO;
++	ret = sg_alloc_table(&bounce->sgt, nr_pages, gfp);
++	if (ret)
++		return ret;
++
++	for_each_sgtable_sg(&bounce->sgt, sg, i) {
++		size_t len = min_t(size_t, remaining, PAGE_SIZE);
++		struct page *page = alloc_page(gfp);
++
++		if (!page)
++			return -ENOMEM;
++
++		list_add_tail(&page->lru, &bounce->pages);
++		sg_set_page(sg, page, len, 0);
++		remaining -= len;
++	}
++
++	if (bounce->dir == DMA_TO_DEVICE &&
++	    crg_udc_copy_bounce_pages(bounce, req, req->length) != req->length)
++		return -EINVAL;
++
++	return dma_map_sgtable(dev, &bounce->sgt, bounce->dir, 0);
++}
++
++static int crg_udc_bounce_map_ep0(struct device *dev,
++				 struct crg_udc_bounce *bounce,
++				 struct usb_request *req, gfp_t gfp)
++{
++	bounce->buf = kzalloc(req->length, gfp);
++	if (!bounce->buf)
++		return -ENOMEM;
++
++	if (bounce->dir == DMA_TO_DEVICE)
++		memcpy(bounce->buf, req->buf, req->length);
++
++	bounce->dma = dma_map_single(dev, bounce->buf, bounce->len, bounce->dir);
++	return dma_mapping_error(dev, bounce->dma) ? -EIO : 0;
++}
++
++int crg_udc_bounce_map_request(struct crg_udc_ep *udc_ep,
++			       struct crg_udc_request *udc_req,
++			       enum dma_data_direction dir, gfp_t gfp)
++{
++	struct device *dev = udc_ep->crg_udc->dev;
++	struct usb_request *req = &udc_req->usb_req;
++	struct crg_udc_bounce *bounce;
++	int nents, ret;
++
++	if (!req->length)
++		return 0;
++	if (udc_req->bounce)
++		return -EBUSY;
++
++	/* CPU copies require buffers the UDC is allowed to access. */
++	if (req->sg_was_mapped || req->dma_mapped)
++		return -EOPNOTSUPP;
++	if (req->num_sgs) {
++		if (!req->sg)
++			return -EINVAL;
++		nents = sg_nents_for_len(req->sg, req->length);
++		if (nents < 0 || nents > req->num_sgs)
++			return -EINVAL;
++	} else if (!req->buf) {
++		return -EINVAL;
++	}
++
++	bounce = kzalloc(sizeof(*bounce), gfp);
++	if (!bounce)
++		return -ENOMEM;
++	INIT_LIST_HEAD(&bounce->pages);
++	bounce->dir = dir;
++	bounce->len = req->length;
++	udc_req->bounce = bounce;
++
++	if (udc_ep->dci)
++		ret = crg_udc_bounce_map_pages(dev, bounce, req, gfp);
++	else
++		ret = crg_udc_bounce_map_ep0(dev, bounce, req, gfp);
++
++	if (ret) {
++		crg_udc_unmap_request(udc_ep, udc_req, 0);
++		return ret;
++	}
++
++	bounce->mapped = true;
++	return 0;
++}
++
++static int crg_udc_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
++			    gfp_t gfp_flags)
++{
++	struct crg_udc_request *udc_req_ptr;
++	struct crg_udc_ep *udc_ep_ptr;
++	struct crg_gadget_dev *crg_udc;
++	enum dma_data_direction dma_data_dir;
++	const struct usb_endpoint_descriptor *desc;
++	unsigned long flags;
++	int status;
++	bool is_sg;
++	u8 setup_tag = 0;
++	enum crg_setup_status setup_status = WAIT_FOR_SETUP;
++	u32 generation = 0;
++
++	if (!_ep || !_req)
++		return -EINVAL;
++
++	udc_req_ptr = container_of(_req, struct crg_udc_request, usb_req);
++	udc_ep_ptr = container_of(_ep, struct crg_udc_ep, usb_ep);
++	crg_udc = udc_ep_ptr->crg_udc;
++	is_sg = _req->num_sgs != 0 && _req->length != 0;
++
++	if (is_sg && !_req->sg)
++		return -EINVAL;
++	if (_req->stream_id)
++		return -EOPNOTSUPP;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	/*
++	 * A completion callback for an aborted EP0 transfer may requeue the
++	 * same request. Reject EP0 requests while the previous control
++	 * transfer is being aborted or EP0 is in an error state. EP0 becomes
++	 * available again only after the new SETUP has been accepted and
++	 * the EP0 transfer ring has been successfully reinitialized.
++	 */
++	if (udc_ep_ptr->dci == 0 && crg_udc->ep0_state != EP0_STATE_IDLE) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -ECONNRESET;
++	}
++	if (!udc_ep_ptr->first_trb || !_req->complete ||
++	    (_req->length && !is_sg && !_req->buf) ||
++	    !list_empty(&udc_req_ptr->queue)) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EINVAL;
++	}
++	/*
++	 * pullup(false) stops RUN without necessarily changing the EP
++	 * generation. Do not accept requests into a stopped USB session.
++	 */
++	if (!crg_udc_gadget_ready(crg_udc) ||
++	    crg_udc->bus_reset_pending || crg_udc->port_reset_pending) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -ESHUTDOWN;
++	}
++	if (!udc_ep_ptr->desc) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EINVAL;
++	}
++	desc = udc_ep_ptr->desc;
++	if (udc_ep_ptr->halt_failed ||
++	    !crg_udc_ep_can_queue(udc_ep_ptr) ||
++	    udc_ep_ptr->configuring) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -ESHUTDOWN;
++	}
++	setup_tag = crg_udc->setup_tag;
++	if (udc_ep_ptr->dci == 0)
++		setup_status = crg_udc->setup_status;
++	generation = udc_ep_ptr->generation;
++
++	if (usb_endpoint_xfer_control(udc_ep_ptr->desc) && is_sg) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EOPNOTSUPP;
++	}
++
++	if (usb_endpoint_xfer_control(udc_ep_ptr->desc) && !_req->length) {
++		if (crg_udc->setup_status == SETUP_PKT_PROCESS_IN_PROGRESS) {
++			/* Only a control request without DATA needs STATUS now. */
++			crg_udc_clear_req_container(udc_req_ptr);
++			crg_udc->setup_status = STATUS_STAGE_XFER;
++			status = crg_udc_build_ep0_status(udc_ep_ptr, false,
++						 -EINPROGRESS, udc_req_ptr, 0, 0);
++			if (status)
++				crg_udc->setup_status = SETUP_PKT_PROCESS_IN_PROGRESS;
++			spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++			return status;
++		}
++		/* A zero-length DATA stage still needs a DATA-stage TRB. */
++		if (crg_udc->setup_status != DATA_STAGE_XFER &&
++		    crg_udc->setup_status != DATA_STAGE_RECV) {
++			spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++			return -EINVAL;
++		}
++	}
++
++	if (usb_endpoint_xfer_control(udc_ep_ptr->desc)) {
++		if (crg_udc->setup_status == DATA_STAGE_XFER) {
++			dma_data_dir = DMA_TO_DEVICE;
++		} else if (crg_udc->setup_status == DATA_STAGE_RECV) {
++			dma_data_dir = DMA_FROM_DEVICE;
++		} else {
++			spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++			return -EINVAL;
++		}
++	} else {
++		dma_data_dir = usb_endpoint_dir_in(udc_ep_ptr->desc) ?
++				       DMA_TO_DEVICE :
++				       DMA_FROM_DEVICE;
++	}
++	crg_udc->queueing++;
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++	crg_udc_clear_req_container(udc_req_ptr);
++
++	status = crg_udc_bounce_map_request(udc_ep_ptr, udc_req_ptr,
++					   dma_data_dir, gfp_flags);
++	if (status)
++		goto out_queueing;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (udc_ep_ptr->desc != desc || !udc_req_ptr->usb_req.complete ||
++	    !list_empty(&udc_req_ptr->queue) ||
++	    !crg_udc_gadget_ready(crg_udc) ||
++	    crg_udc->bus_reset_pending || crg_udc->port_reset_pending ||
++	    udc_ep_ptr->configuring || udc_ep_ptr->halt_failed ||
++	    !crg_udc_ep_can_queue(udc_ep_ptr) ||
++	    udc_ep_ptr->generation != generation ||
++	    (udc_ep_ptr->dci == 0 &&
++	     (crg_udc->ep0_state != EP0_STATE_IDLE ||
++	      crg_udc->setup_status != setup_status ||
++	      crg_udc->setup_tag != setup_tag))) {
++		status = -ESHUTDOWN;
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		goto unmap;
++	}
++
++	_req->status = -EINPROGRESS;
++	_req->actual = 0;
++
++	/* A halted or temporarily stopped endpoint may accept requests,
++	 * but no TRBs may be published until it resumes.
++	 */
++	if (udc_ep_ptr->ep_state != EP_STATE_RUNNING ||
++	    test_bit(udc_ep_ptr->dci, &crg_udc->deferred_trb_retries)) {
++		status = 0;
++	} else if (!list_empty(&udc_ep_ptr->queue)) {
++		struct crg_udc_request *tail;
++
++		tail = list_last_entry(&udc_ep_ptr->queue,
++				       struct crg_udc_request, queue);
++		status = (!tail->all_trbs_queued ||
++			  udc_ep_ptr->tran_ring_full) ? 0 :
++			 crg_udc_build_td(udc_ep_ptr, udc_req_ptr);
++	} else if (udc_ep_ptr->tran_ring_full) {
++		status = 0;
++	} else {
++		status = crg_udc_build_td(udc_ep_ptr, udc_req_ptr);
++	}
++
++	if (udc_ep_ptr->dci && (status == -ENOSPC || status == -EBUSY)) {
++		udc_ep_ptr->tran_ring_full = true;
++		status = 0;
++	}
++	if (!status) {
++		list_add_tail(&udc_req_ptr->queue, &udc_ep_ptr->queue);
++		goto out_locked;
++	}
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++unmap:
++	crg_udc_unmap_request(udc_ep_ptr, udc_req_ptr, 0);
++out_queueing:
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++out_locked:
++	crg_udc->queueing--;
++	if ((crg_udc->gadget_stopping || crg_udc->suspended ||
++	     crg_udc->shutting_down) && !crg_udc->queueing)
++		wake_up(&crg_udc->teardown_wait);
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++	return status;
++}
++
++static int crg_udc_ep_set_halt(struct usb_ep *_ep, int value)
++{
++	struct crg_udc_ep *udc_ep_ptr;
++	int status;
++	unsigned long flags = 0;
++	struct crg_gadget_dev *crg_udc;
++
++	if (!_ep)
++		return -EINVAL;
++
++	udc_ep_ptr = container_of(_ep, struct crg_udc_ep, usb_ep);
++	crg_udc = udc_ep_ptr->crg_udc;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (!udc_ep_ptr->desc) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EINVAL;
++	}
++	/*
++	 * A previous HALT/STOP failure retained the queue for DMA safety.
++	 * Do not reject the HALT retry merely because requests remain queued.
++	 */
++	if (value && !udc_ep_ptr->halt_failed &&
++	    usb_endpoint_dir_in(udc_ep_ptr->desc) &&
++	    !list_empty(&udc_ep_ptr->queue)) {
++		dev_err(crg_udc->dev, "set_halt: list not empty\n");
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EAGAIN;
++	}
++
++	status = crg_udc_ep_halt(udc_ep_ptr, value, 1, &flags);
++
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++	return status;
++}
++
++static int crg_udc_ep_set_wedge(struct usb_ep *_ep)
++{
++	struct crg_udc_ep *udc_ep_ptr;
++	bool was_wedged;
++	int status;
++	unsigned long flags = 0;
++	struct crg_gadget_dev *crg_udc;
++
++	if (!_ep)
++		return -EINVAL;
++
++	udc_ep_ptr = container_of(_ep, struct crg_udc_ep, usb_ep);
++	crg_udc = udc_ep_ptr->crg_udc;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++
++	if (!udc_ep_ptr->desc) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EINVAL;
++	}
++
++	/* Like set_halt(), do not cancel queued IN requests.  A failed
++	 * HALT/STOP may be retried even though its queue remains populated.
++	 */
++	if (!udc_ep_ptr->halt_failed &&
++	    usb_endpoint_dir_in(udc_ep_ptr->desc) &&
++	    !list_empty(&udc_ep_ptr->queue)) {
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		return -EAGAIN;
++	}
++
++	was_wedged = udc_ep_ptr->wedge;
++	udc_ep_ptr->wedge = true;
++	status = crg_udc_ep_halt(udc_ep_ptr, 1, 1, &flags);
++	if (status)
++		udc_ep_ptr->wedge = was_wedged;
++
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++
++	return status;
++}
++
++static int crg_udc_epcx_setup(struct crg_udc_ep *udc_ep)
++{
++	struct crg_gadget_dev *crg_udc = udc_ep->crg_udc;
++	const struct usb_endpoint_descriptor *desc = udc_ep->desc;
++	const struct usb_ss_ep_comp_descriptor *comp_desc = udc_ep->comp_desc;
++	u8 dci = udc_ep->dci;
++	struct crg_ep_cx *epcx = &crg_udc->p_epcx[dci - 2];
++	enum crg_ep_type ep_type;
++	u16 maxburst = 0;
++	u8 maxstreams = 0;
++	u16 maxsize;
++	u32 dw;
++
++	/* corigine gadget dir should be opposite to host dir */
++	if (usb_endpoint_dir_out(desc))
++		ep_type = usb_endpoint_type(desc) + EP_TYPE_INVALID2;
++	else
++		ep_type = usb_endpoint_type(desc);
++
++	maxsize = usb_endpoint_maxp(desc) & 0x07ff;
++
++	if (crg_udc->gadget.speed >= USB_SPEED_SUPER) {
++		if (!comp_desc)
++			return -EINVAL;
++		maxburst = comp_desc->bMaxBurst;
++
++		if (usb_endpoint_xfer_bulk(udc_ep->desc))
++			maxstreams = comp_desc->bmAttributes & 0x1f;
++
++	} else if ((crg_udc->gadget.speed == USB_SPEED_HIGH ||
++		    crg_udc->gadget.speed == USB_SPEED_FULL) &&
++		   (usb_endpoint_xfer_int(udc_ep->desc) ||
++		    usb_endpoint_xfer_isoc(udc_ep->desc))) {
++		if (crg_udc->gadget.speed == USB_SPEED_HIGH)
++			maxburst = usb_endpoint_maxp_mult(desc) - 1;
++		if (maxburst == 0x3) {
++			dev_err(crg_udc->dev, "invalid maxburst\n");
++			maxburst = 0x2;
++		}
++	}
++
++	/* fill ep_dw0 */
++	dw = 0;
++	FIELD_MODIFY(EP_CX_LOGICAL_EP_NUM_MASK, &dw, udc_ep->dci / 2);
++	FIELD_MODIFY(EP_CX_INTERVAL_MASK, &dw, desc->bInterval);
++	if (maxstreams) {
++		dev_err(crg_udc->dev, "maxstream=%d is not expected\n",
++			maxstreams);
++	}
++	epcx->dw0 = cpu_to_le32(dw);
++
++	/* fill ep_dw1 */
++	dw = 0;
++	FIELD_MODIFY(EP_CX_EP_TYPE_MASK, &dw, ep_type);
++	FIELD_MODIFY(EP_CX_MAX_PACKET_SIZE_MASK, &dw, maxsize);
++	FIELD_MODIFY(EP_CX_MAX_BURST_SIZE_MASK, &dw, maxburst);
++	epcx->dw1 = cpu_to_le32(dw);
++
++	/* fill ep_dw2 */
++	dw = lower_32_bits(udc_ep->tran_ring_info.dma_addr) &
++	     EP_CX_TR_DQPT_LO_MASK;
++	FIELD_MODIFY(EP_CX_DEQ_CYC_STATE_MASK, &dw, udc_ep->pcs);
++	epcx->dw2 = cpu_to_le32(dw);
++
++	/* fill ep_dw3 */
++	dw = upper_32_bits(udc_ep->tran_ring_info.dma_addr);
++	epcx->dw3 = cpu_to_le32(dw);
++	/* Ensure that epcx is updated */
++	dma_wmb();
++	return 0;
++}
++
++/* Read the next hardware TRB and its cycle after endpoint DMA has stopped. */
++static struct crg_transfer_trb *crg_udc_epcx_get_dqptr(struct crg_udc_ep *ep,
++						      u8 *cycle)
++{
++	struct crg_ep_cx *epcx = &ep->crg_udc->p_epcx[ep->dci - 2];
++	struct crg_transfer_trb *trb;
++	u64 addr;
++	u32 low;
++
++	dma_rmb();
++	low = le32_to_cpu(epcx->dw2);
++	addr = ((u64)le32_to_cpu(epcx->dw3) << 32) |
++	       (low & EP_CX_TR_DQPT_LO_MASK);
++	if (addr != (dma_addr_t)addr)
++		return NULL;
++	trb = crg_udc_tran_trb_dma_to_virt(ep, addr);
++	if (!trb)
++		return NULL;
++
++	*cycle = FIELD_GET(EP_CX_DEQ_CYC_STATE_MASK, low);
++	if (trb == ep->last_trb) {
++		*cycle ^= FIELD_GET(TRB_LINK_TOGGLE_CYCLE_MASK, le32_to_cpu(trb->dw3));
++		trb = ep->first_trb;
++	}
++	return trb;
++}
++
++static int crg_udc_epcx_set_dqptr(struct crg_udc_ep *udc_ep,
++				  struct crg_transfer_trb *trb, u8 cycle)
++{
++	struct crg_gadget_dev *crg_udc = udc_ep->crg_udc;
++	u8 dci = udc_ep->dci;
++	struct crg_ep_cx *epcx;
++	u32 dw;
++	dma_addr_t dqptaddr;
++	u32 cmd_param0;
++
++	if (dci < 2 || dci >= CRG_NUM_EP_CX) {
++		dev_err(crg_udc->dev, "invalid DCI %u for dequeue pointer\n", dci);
++		return -EINVAL;
++	}
++
++	epcx = &crg_udc->p_epcx[dci - 2];
++	dqptaddr = crg_udc_tran_trb_virt_to_dma(udc_ep, trb);
++
++	if (dqptaddr == DMA_MAPPING_ERROR)
++		return -EINVAL;
++
++	/* fill ep_dw2 */
++	dw = lower_32_bits(dqptaddr) & EP_CX_TR_DQPT_LO_MASK;
++	FIELD_MODIFY(EP_CX_DEQ_CYC_STATE_MASK, &dw, cycle);
++	epcx->dw2 = cpu_to_le32(dw);
++
++	/* fill ep_dw3 */
++	dw = upper_32_bits(dqptaddr);
++	epcx->dw3 = cpu_to_le32(dw);
++
++	cmd_param0 = BIT(udc_ep->dci);
++	/* Ensure that dqptr is updated */
++	dma_wmb();
++
++	return crg_udc_issue_command(crg_udc, CRG_CMD_SET_TR_DQPTR, cmd_param0, 0);
++}
++
++void crg_udc_free_request(struct usb_ep *_ep, struct usb_request *_req)
++{
++	struct crg_udc_request *udc_req_ptr;
++
++	if (!_ep || !_req)
++		return;
++
++	udc_req_ptr = container_of(_req, struct crg_udc_request, usb_req);
++
++	trace_crg_udc_free_request(container_of(_ep, struct crg_udc_ep, usb_ep),
++				   udc_req_ptr);
++
++	/* A queued request is returned through its completion callback. */
++	if (!list_empty(&udc_req_ptr->queue) || udc_req_ptr->bounce) {
++		struct crg_udc_ep *ep = container_of(_ep, struct crg_udc_ep, usb_ep);
++
++		dev_err_ratelimited(ep->crg_udc->dev, "freeing active request on %s\n",
++				    _ep->name);
++		return;
++	}
++
++	kfree(udc_req_ptr);
++}
++
++static int crg_udc_queue_trbs(struct crg_udc_ep *udc_ep_ptr,
++			      struct crg_udc_request *udc_req_ptr, bool b_isoc,
++			      u32 xfer_ring_size, u32 num_trbs_needed,
++			      u64 buffer_length)
++{
++	struct crg_gadget_dev *crg_udc = udc_ep_ptr->crg_udc;
++	struct crg_transfer_trb *p_xfer_ring = udc_ep_ptr->first_trb;
++	struct crg_transfer_trb *enq_pt = udc_ep_ptr->enq_pt;
++	struct usb_request *usb_req = &udc_req_ptr->usb_req;
++	/* Plan the whole TD before touching hardware-visible TRBs. */
++	struct {
++		dma_addr_t dma;
++		u32 len;
++	} plan[32];
++	struct crg_udc_request sg_cursor = {
++		.bounce = udc_req_ptr->bounce,
++		.sg = udc_req_ptr->sg,
++		.sg_index = udc_req_ptr->sg_index,
++		.sg_offset = udc_req_ptr->sg_offset,
++	};
++	u64 remaining = buffer_length;
++	u32 num_trbs_ava, count, i;
++	u32 td_trbs, td_size, td_bytes, td_done = 0;
++	u32 td_start_offset = usb_req->length - buffer_length;
++	bool need_zlp = false;
++	bool is_sg = udc_req_ptr->bounce && udc_req_ptr->bounce->sgt.nents;
++	u8 original_pcs = udc_ep_ptr->pcs;
++
++	if (!udc_ep_ptr->usb_ep.maxpacket)
++		return -EINVAL;
++
++	if (!b_isoc && usb_req->zero && usb_req->length &&
++	    !(usb_req->length % udc_ep_ptr->usb_ep.maxpacket))
++		need_zlp = true;
++
++	if (!num_trbs_needed)
++		return -EINVAL;
++
++	/* TD_SIZE is five bits. A request may span multiple 32-TRB TDs. */
++	td_trbs = min_t(u32, num_trbs_needed, ARRAY_SIZE(plan));
++	num_trbs_ava = crg_udc_room_on_ring(crg_udc, xfer_ring_size,
++					    p_xfer_ring, udc_ep_ptr->enq_pt,
++					    udc_ep_ptr->deq_pt);
++
++	if (num_trbs_ava < td_trbs) {
++		if (b_isoc)
++			return -EBUSY;
++		trace_crg_udc_no_room_on_ring(
++			"deferring TRBs to next doorbell");
++		count = num_trbs_ava;
++		need_zlp = false;
++	} else {
++		count = td_trbs;
++	}
++
++	if (!count) {
++		/* There really is no room, not a malformed SG list. */
++		udc_ep_ptr->tran_ring_full = true;
++		return -ENOSPC;
++	}
++
++	/* Preflight all buffers, including every SG boundary.  No request SG
++	 * state or hardware ring state changes if any entry is invalid.
++	 */
++	if (is_sg && !sg_cursor.sg && crg_udc_sg_init(&sg_cursor))
++		return -EINVAL;
++
++	for (i = 0; i < count; i++) {
++		dma_addr_t dma;
++		u32 len, sg_len = 0;
++
++		if (is_sg) {
++			if (!crg_udc_sg_current(&sg_cursor, &dma, &sg_len) ||
++			    !sg_len || dma_mapping_error(crg_udc->dev, dma))
++				return -EINVAL;
++			len = min_t(u64, remaining,
++					min_t(u32, sg_len,
++						crg_udc_trb_chunk_len(dma, remaining)));
++		} else {
++			if (remaining)
++				return -EINVAL;
++			dma = 0;
++			len = crg_udc_trb_chunk_len(dma, remaining);
++		}
++
++		if (!len && remaining)
++			return -EINVAL;
++		if (is_sg && !crg_udc_sg_advance(&sg_cursor, len))
++			return -EINVAL;
++
++		plan[i].dma = dma;
++		plan[i].len = len;
++		remaining -= len;
++	}
++
++	/* All validation is complete.  The following loop cannot fail; the
++	 * first TRB's cycle bit is published last, after the complete TD.
++	 */
++	td_bytes = buffer_length - remaining;
++	remaining = buffer_length;
++	for (i = 0; i < count; i++) {
++		u32 trb_len = plan[i].len;
++		bool chain_bit = i != count - 1;
++		bool ioc = !chain_bit;
++		bool short_pkt = usb_endpoint_dir_out(udc_ep_ptr->desc);
++
++		remaining -= trb_len;
++		td_done += trb_len;
++		td_size = crg_udc_td_size(td_bytes, td_done,
++					  udc_ep_ptr->usb_ep.maxpacket, !chain_bit);
++
++		if (b_isoc) {
++			crg_udc_setup_trb(
++				enq_pt, trb_len, plan[i].dma, td_size,
++				i == 0 ? (original_pcs ^ 1) : udc_ep_ptr->pcs,
++				i == 0 ? TRB_TYPE_XFER_DATA_ISOCH :
++					 TRB_TYPE_XFER_NORMAL,
++				short_pkt, chain_bit, ioc, false, 0,
++				i == 0, 0, i == 0, 0);
++		} else {
++			bool azp = ioc && !chain_bit && !remaining && need_zlp;
++
++			crg_udc_setup_trb(
++				enq_pt, trb_len, plan[i].dma, td_size,
++				i == 0 ? (original_pcs ^ 1) : udc_ep_ptr->pcs,
++				TRB_TYPE_XFER_NORMAL, short_pkt, chain_bit, ioc,
++				false, 0, false, 0, 0, azp);
++		}
++
++		trace_crg_udc_queue_trb(udc_ep_ptr, enq_pt);
++		enq_pt++;
++
++		if (enq_pt == udc_ep_ptr->last_trb) {
++			dma_wmb();
++			le32p_replace_bits(&enq_pt->dw3, udc_ep_ptr->pcs,
++					   TRB_CYCLE_BIT_MASK);
++			udc_ep_ptr->pcs ^= 1;
++			enq_pt = udc_ep_ptr->first_trb;
++		}
++	}
++
++	dma_wmb();
++	le32p_replace_bits(&udc_ep_ptr->enq_pt->dw3, original_pcs,
++			   TRB_CYCLE_BIT_MASK);
++
++	/* Commit request bookkeeping only after publishing the whole TD. */
++	udc_req_ptr->first_trb = udc_ep_ptr->enq_pt;
++	udc_req_ptr->td_start_offset = td_start_offset;
++	udc_ep_ptr->enq_pt = enq_pt;
++	udc_ep_ptr->tran_ring_full = count == num_trbs_ava;
++	udc_req_ptr->buff_len_left = remaining;
++	udc_req_ptr->td_pending = true;
++	udc_req_ptr->trbs_needed = remaining ? num_trbs_needed - count : 0;
++	if (!remaining)
++		udc_req_ptr->all_trbs_queued = true;
++	if (is_sg) {
++		udc_req_ptr->sg = sg_cursor.sg;
++		udc_req_ptr->sg_index = sg_cursor.sg_index;
++		udc_req_ptr->sg_offset = sg_cursor.sg_offset;
++	}
++
++	if (udc_ep_ptr->enq_pt == udc_ep_ptr->first_trb)
++		udc_req_ptr->last_trb = udc_ep_ptr->last_trb - 1;
++	else
++		udc_req_ptr->last_trb = udc_ep_ptr->enq_pt - 1;
++
++	return 0;
++}
++
++static int crg_udc_reinit(struct crg_gadget_dev *crg_udc, bool notify_reset)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	struct crg_udc_ep *ep;
++	u32 i, irq_mask, tmp;
++	int ret;
++
++	if (crg_udc->shutting_down || crg_udc->gadget_stopping ||
++	    crg_udc->suspended)
++		return -ESHUTDOWN;
++	if (crg_udc->controller_recovering)
++		return -EBUSY;
++	irq_mask = crg_udc_set_irq_mask(crg_udc, 0);
++	crg_udc_recovery_begin(crg_udc);
++
++	/* A newer bus reset invalidates any already-running reset worker. */
++	crg_udc->bus_reset_generation++;
++	crg_udc->bus_reset_pending = notify_reset;
++	crg_udc->deferred_trb_retries = 0;
++	/* Invalidate EP0 mappings belonging to the old bus state. */
++	crg_udc->udc_ep[0].generation++;
 +	crg_udc->setup_status = WAIT_FOR_SETUP;
-+	crg_udc->device_state = USB_STATE_ATTACHED;
-+	crg_udc->dev_addr = 0;
++	crg_udc->device_state = USB_STATE_RECONNECTING;
 +	crg_udc->port_reset_pending = false;
 +
-+	crg_udc->udc_ep[0].desc = NULL;
-+	crg_udc->udc_ep[0].ep_state = EP_STATE_DISABLED;
++	/*
++	 * The controller datasheet defines EP Enabled only in bits 31:2
++	 * (RW1C). Bits 1:0 are reserved and may read as nonzero (bit 0
++	 * stayed set on AX3000), so neither write them nor wait for them
++	 * to clear when disabling endpoints before DMA cleanup.
++	 */
++	tmp = readl(&uccr->ep_enable) & GENMASK(31, 2);
++	writel(tmp, &uccr->ep_enable);
++	if (readl_poll_timeout_atomic(&uccr->ep_enable, tmp,
++				      !(tmp & GENMASK(31, 2)), 10, 10000)) {
++		/* Still DMA-visible: only SWRST can safely release these TRBs. */
++		dev_err(crg_udc->dev,
++			"bus reset: EP_ENABLE did not clear (0x%x)\n", tmp);
++		crg_udc->resetting = true;
++		ret = -ETIMEDOUT;
++		goto out;
++	}
 +
-+	/* Data endpoint contexts start at DCI 2. DCI 1 has no queue. */
++	/*
++	 * Disabling an endpoint does not itself prove that DMA stopped.
++	 * Before unmapping any requests, verify every data endpoint is idle.
++	 */
++	if (readl_poll_timeout_atomic(&uccr->ep_running, tmp,
++					      !(tmp & GENMASK(CRG_NUM_EP_CX - 1, 2)),
++					      10, 10000)) {
++		dev_err(crg_udc->dev,
++			"bus reset: EP_RUNNING did not clear (0x%x)\n", tmp);
++		crg_udc->resetting = true;
++		ret = -ETIMEDOUT;
++		goto out;
++	}
++
++	/*
++	 * No callbacks until every endpoint has been marked inactive.  When
++	 * notifying composite, keep usb_ep.enabled and descriptors intact:
++	 * its ->disable() callbacks must still reach usb_ep_disable().
++	 */
 +	for (i = 2; i < CRG_NUM_EP_CX; i++) {
-+		struct crg_udc_ep *ep = &crg_udc->udc_ep[i];
-+
++		ep = &crg_udc->udc_ep[i];
 +		ep->generation++;
-+		ep->desc = NULL;
-+		ep->comp_desc = NULL;
-+		ep->tran_ring_full = false;
++		ep->ep_state = EP_STATE_DISABLED;
 +		ep->halt_failed = false;
 +		ep->disable_failed = false;
 +		ep->dequeue_paused = false;
-+		ep->ep_state = EP_STATE_DISABLED;
++		ep->tran_ring_full = false;
++		if (!notify_reset) {
++			ep->desc = NULL;
++			ep->comp_desc = NULL;
++		}
 +	}
 +
 +	for (i = 2; i < CRG_NUM_EP_CX; i++)
 +		crg_udc_ep_nuke(&crg_udc->udc_ep[i], -ESHUTDOWN);
-+	crg_udc_ep_nuke(&crg_udc->udc_ep[0], -ESHUTDOWN);
-+
-+	/* Preserve Gadget's endpoint state through all givebacks. */
-+	if (!preserve_enabled)
++	if (!notify_reset)
 +		for (i = 2; i < CRG_NUM_EP_CX; i++)
 +			crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
++
++	/*
++	 * Givebacks release udc_lock. A system suspend/shutdown may have
++	 * taken ownership of the controller during that window.
++	 */
++	if (crg_udc->suspended || crg_udc->shutting_down || crg_udc->resetting) {
++		ret = -ESHUTDOWN;
++		goto out;
++	}
++	/* A gadget disconnect may have stopped RUN during giveback. */
++	if (crg_udc->stopped_needs_reset) {
++		ret = -ECONNRESET;
++		goto out;
++	}
++
++	/* EP0 is reinitialized after the event ring has been drained. */
++	if (crg_udc->dev_addr != 0) {
++		u32 param0 = FIELD_PREP(CRG_CMD2_0_DEV_ADDR_MASK, 0);
++
++		if (crg_udc_issue_command(crg_udc, CRG_CMD_SET_ADDR,
++					  param0, 0)) {
++			/* Cleanup must still run, but no new transfers may start. */
++			crg_udc->resetting = true;
++			ret = -EIO;
++			goto out;
++		}
++		crg_udc->dev_addr = 0;
++	}
++
++	crg_udc_clear_portpm(crg_udc);
++	crg_udc_set_irq_mask(crg_udc, irq_mask);
++	ret = 0;
++out:
++	crg_udc_recovery_end(crg_udc);
++	return ret;
 +}
 +
-+static int crg_udc_reset(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+			 bool preserve_enabled)
++int crg_udc_set_pullup(struct crg_gadget_dev *crg_udc, bool is_on)
 +{
-+	int ret;
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	u32 val;
++	int ret = 0;
++
++	if (is_on) {
++		if (crg_udc->controller_faulted || crg_udc->resetting ||
++		    crg_udc->controller_recovering || crg_udc->bus_reset_pending ||
++		    crg_udc->endpoint_recovery_pending || crg_udc->deferred_system_error ||
++		    crg_udc->shutting_down || crg_udc->gadget_stopping ||
++		    crg_udc->suspended || !crg_udc->async_callbacks)
++			return 0;
++		if (crg_udc->stopped_needs_reset)
++			return -ESHUTDOWN;
++		/* Capture port events that arrive while INIT_EP0 runs. */
++		val = readl(&uccr->config1);
++		val |= (CRG_U3DC_CFG1_CSC_EVENT_EN |
++			CRG_U3DC_CFG1_PEC_EVENT_EN |
++			CRG_U3DC_CFG1_PPC_EVENT_EN |
++			CRG_U3DC_CFG1_PRC_EVENT_EN |
++			CRG_U3DC_CFG1_PLC_EVENT_EN |
++			CRG_U3DC_CFG1_CEC_EVENT_EN);
++		writel(val, &uccr->config1);
++
++		crg_udc_set_irq_mask(crg_udc, crg_udc->init_ep0_pending ? 0 :
++				     CRG_U3DC_CTRL_IRQ_MASK);
++		val = readl(&uccr->control);
++		val |= CRG_U3DC_CTRL_RUN;
++		crg_udc->hw_dma_armed = true;
++		crg_udc->transfer_rings_live = true;
++		writel(val, &uccr->control);
++
++		/* The next command would overwrite the staged command's status. */
++		if (crg_udc->init_ep0_pending)
++			ret = crg_udc_finish_staged_ep0(crg_udc);
++		if (!ret) {
++			crg_udc_set_irq_mask(crg_udc, CRG_U3DC_CTRL_IRQ_MASK);
++			crg_udc->link_restart_retried = false;
++			return 0;
++		}
++		dev_err(crg_udc->dev, "staged INIT_EP0 failed: %d\n", ret);
++		crg_udc->stopped_needs_reset = true;
++	}
 +
 +	crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc_reset_session(crg_udc);
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-+	ret = crg_udc_soft_reset(crg_udc, true);
-+	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-+	if (ret)
-+		return ret;
++	val = readl(&uccr->control);
++	writel(val & ~CRG_U3DC_CTRL_RUN, &uccr->control);
++	return ret;
++}
 +
-+	crg_udc->hw_dma_armed = false;
-+	crg_udc->dma_quiesce_failed = false;
-+	crg_udc_release_quarantine(crg_udc);
-+	crg_udc_clear_portpm(crg_udc);
-+	crg_udc_reset_queues(crg_udc, preserve_enabled);
++void crg_udc_set_vbus_detect(struct crg_gadget_dev *crg_udc, bool enable)
++{
++	u32 val = readl(crg_udc->mmio_virt_base + CRG_UDC_VENDOR_REG);
++
++	if (enable)
++		val |= CRG_UDC_VBUS_DETECT;
++	else
++		val &= ~CRG_UDC_VBUS_DETECT;
++
++	writel(val, crg_udc->mmio_virt_base + CRG_UDC_VENDOR_REG);
++}
++
++static bool crg_udc_sg_advance(struct crg_udc_request *udc_req, u32 bytes)
++{
++	struct scatterlist *sg = udc_req->sg;
++	unsigned int i = udc_req->sg_index;
++
++	while (bytes) {
++		u32 len;
++
++		if (!sg || i >= udc_req->bounce->sgt.nents)
++			return false;
++
++		len = sg_dma_len(sg);
++		if (!len || udc_req->sg_offset == len) {
++			sg = sg_next(sg);
++			i++;
++			udc_req->sg_offset = 0;
++			continue;
++		}
++
++		len -= udc_req->sg_offset;
++		if (bytes < len) {
++			udc_req->sg_offset += bytes;
++			bytes = 0;
++			break;
++		}
++
++		bytes -= len;
++		sg = sg_next(sg);
++		i++;
++		udc_req->sg_offset = 0;
++	}
++
++	udc_req->sg = sg;
++	udc_req->sg_index = i;
++	return true;
++}
++
++static bool crg_udc_sg_current(struct crg_udc_request *udc_req, dma_addr_t *dma,
++			       u32 *len)
++{
++	struct scatterlist *sg = udc_req->sg;
++
++	while (sg && udc_req->sg_index < udc_req->bounce->sgt.nents &&
++	       !sg_dma_len(sg)) {
++		sg = sg_next(sg);
++		udc_req->sg_index++;
++		udc_req->sg_offset = 0;
++	}
++	udc_req->sg = sg;
++
++	if (!sg || udc_req->sg_index >= udc_req->bounce->sgt.nents)
++		return false;
++
++	if (udc_req->sg_offset >= sg_dma_len(sg))
++		return false;
++
++	*dma = sg_dma_address(sg) + udc_req->sg_offset;
++	*len = sg_dma_len(sg) - udc_req->sg_offset;
++	return true;
++}
++
++static int crg_udc_sg_init(struct crg_udc_request *udc_req)
++{
++	struct scatterlist *sg;
++	unsigned int i;
++
++	for_each_sgtable_dma_sg(&udc_req->bounce->sgt, sg, i) {
++		if (sg_dma_len(sg)) {
++			udc_req->sg = sg;
++			udc_req->sg_index = i;
++			udc_req->sg_offset = 0;
++			return 0;
++		}
++	}
++
++	return -EINVAL;
++}
++
++static void crg_udc_bounce_unmap(struct device *dev,
++				struct crg_udc_bounce *bounce)
++{
++	if (!bounce->mapped)
++		return;
++
++	if (bounce->buf)
++		dma_unmap_single(dev, bounce->dma, bounce->len, bounce->dir);
++	else
++		dma_unmap_sgtable(dev, &bounce->sgt, bounce->dir, 0);
++}
++
++static void crg_udc_bounce_free(struct crg_udc_bounce *bounce)
++{
++	struct page *page, *next;
++
++	list_for_each_entry_safe(page, next, &bounce->pages, lru) {
++		list_del(&page->lru);
++		__free_page(page);
++	}
++	sg_free_table(&bounce->sgt);
++	kfree(bounce->buf);
++	kfree(bounce);
++}
++
++/* Call only after hardware can no longer access the retained mappings. */
++void crg_udc_release_quarantine(struct crg_gadget_dev *crg_udc)
++{
++	struct crg_udc_bounce *bounce, *next;
++
++	list_for_each_entry_safe(bounce, next, &crg_udc->dma_quarantine,
++				 quarantine) {
++		list_del(&bounce->quarantine);
++		crg_udc_bounce_unmap(crg_udc->dev, bounce);
++		crg_udc_bounce_free(bounce);
++	}
++}
++
++void crg_udc_unmap_request(struct crg_udc_ep *udc_ep,
++			   struct crg_udc_request *udc_req, size_t received)
++{
++	struct crg_udc_bounce *bounce = udc_req->bounce;
++	struct usb_request *req = &udc_req->usb_req;
++
++	if (!bounce)
++		return;
++
++	udc_req->bounce = NULL;
++	crg_udc_bounce_unmap(udc_ep->crg_udc->dev, bounce);
++	if (bounce->dir == DMA_FROM_DEVICE && received) {
++		size_t len = min(received, bounce->len);
++
++		if (bounce->buf) {
++			memcpy(req->buf, bounce->buf, len);
++		} else {
++			size_t copied = crg_udc_copy_bounce_pages(bounce, req, len);
++
++			if (copied != len) {
++				req->status = -EFAULT;
++				req->actual = copied;
++			}
++		}
++	}
++	crg_udc_bounce_free(bounce);
++}
++
++static int crg_udc_validate_ep_desc(struct crg_udc_ep *udc_ep,
++				    const struct usb_endpoint_descriptor *desc)
++{
++	const struct usb_ss_ep_comp_descriptor *comp = udc_ep->comp_desc;
++	u16 maxpacket = usb_endpoint_maxp(desc);
++
++	if (usb_endpoint_xfer_control(desc) || !maxpacket ||
++	    maxpacket > CRG_MAX_PACKET_SIZE)
++		return -EINVAL;
++
++	if (crg_udc_index2dci(desc->bEndpointAddress) != udc_ep->dci)
++		return -EINVAL;
++
++	if (usb_endpoint_xfer_bulk(desc) && comp && usb_ss_max_streams(comp))
++		return -EOPNOTSUPP;
++
++	if (usb_endpoint_xfer_isoc(desc) && desc->bInterval == 0)
++		return -EINVAL;
++
++	if (udc_ep->crg_udc->gadget.speed >= USB_SPEED_SUPER) {
++		if (!comp || comp->bMaxBurst > 15)
++			return -EINVAL;
++		if (usb_endpoint_xfer_isoc(desc) &&
++		    ((comp->bmAttributes & 0x3) > 2))
++			return -EINVAL;
++	} else if (udc_ep->crg_udc->gadget.speed == USB_SPEED_HIGH) {
++		if (desc->bInterval > 16 && (usb_endpoint_xfer_int(desc) ||
++					     usb_endpoint_xfer_isoc(desc)))
++			return -EINVAL;
++		if (usb_endpoint_xfer_isoc(desc) &&
++		    usb_endpoint_maxp_mult(desc) > 3)
++			return -EINVAL;
++	} else if (udc_ep->crg_udc->gadget.speed == USB_SPEED_FULL) {
++		if (maxpacket > 64 && !usb_endpoint_xfer_isoc(desc))
++			return -EINVAL;
++		if (usb_endpoint_xfer_isoc(desc) && maxpacket > 1023)
++			return -EINVAL;
++	}
++
 +	return 0;
 +}
 +
-+/* Called in process context with udc_lock held and submissions blocked. */
-+static int crg_udc_finish_gadget_stop(struct crg_gadget_dev *crg_udc)
++static bool crg_udc_vbus_connected(struct crg_gadget_dev *crg_udc)
 +{
-+	int ret;
-+
-+	crg_udc_recovery_begin(crg_udc);
-+	spin_unlock_irq(&crg_udc->udc_lock);
-+	ret = crg_udc_quiesce_hw(crg_udc);
-+	if (ret)
-+		dev_err(crg_udc->dev,
-+			"cannot stop DMA during gadget teardown: %d\n", ret);
-+
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	crg_udc->dma_quiesce_failed = !!ret;
-+	crg_udc->controller_faulted = !!ret;
-+	if (!ret) {
-+		if (!crg_udc->hw_reset_asserted)
-+			crg_udc_set_vbus_detect(crg_udc, false);
-+		crg_udc_release_quarantine(crg_udc);
-+	}
-+	/* Function drivers can inspect usb_ep.enabled during disconnect. */
-+	crg_udc_reset_queues(crg_udc, true);
-+	crg_udc_recovery_end(crg_udc);
-+	return ret;
++	return !!(readl(&crg_udc->uccr->portsc) & CRG_U3DC_PORTSC_PP);
 +}
 +
-+/*
-+ * The UDC core serializes pullup, async-callback and stop operations.
-+ * Return requests before disconnect or unbind can free their storage.
-+ */
-+int crg_udc_stop_gadget(struct crg_gadget_dev *crg_udc)
++static void crg_ep_struct_setup(struct crg_gadget_dev *crg_udc, u32 dci,
++				const char *name)
 +{
-+	int ret;
++	struct crg_udc_ep *ep = &crg_udc->udc_ep[dci];
 +
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	crg_udc->gadget_stop_active = true;
-+	crg_udc->link_restart_retried = false;
-+	if (crg_udc->suspend_complete)
-+		goto stopped_suspended;
-+	if (crg_udc->gadget_stopping) {
-+		/* A previous stop or a failed restart can leave DMA armed. */
-+		wait_event_lock_irq(crg_udc->teardown_wait,
-+				    !crg_udc->controller_recovering &&
-+				    !crg_udc->gadget_callbacks_active,
-+				    crg_udc->udc_lock);
-+		if (!crg_udc->hw_dma_armed) {
-+			crg_udc->gadget_stop_active = false;
-+			wake_up(&crg_udc->teardown_wait);
-+			spin_unlock_irq(&crg_udc->udc_lock);
-+			return 0;
-+		}
-+		goto quiesce;
++	ep->dci = dci;
++
++	if (ep->dci > 1) {
++		strscpy_pad(ep->name, name, sizeof(ep->name));
++		ep->usb_ep.name = ep->name;
++
++		ep->usb_ep.caps.type_iso = 1;
++		ep->usb_ep.caps.type_bulk = 1;
++		ep->usb_ep.caps.type_int = 1;
++		if (ep->dci % 2)
++			ep->usb_ep.caps.dir_out = 1;
++		else
++			ep->usb_ep.caps.dir_in = 1;
++		usb_ep_set_maxpacket_limit(&ep->usb_ep, CRG_MAX_PACKET_SIZE);
++	} else {
++		strscpy(ep->name, "ep0", sizeof(ep->name));
++		ep->usb_ep.name = ep->name;
++		ep->usb_ep.maxpacket = 512;
++		ep->usb_ep.caps.type_control = 1;
++		ep->usb_ep.caps.dir_in = 1;
++		ep->usb_ep.caps.dir_out = 1;
 +	}
-+	if (!crg_udc->controller_recovering && crg_udc->hw_dma_armed)
-+		crg_udc_set_pullup(crg_udc, false);
-+	else
-+		crg_udc_set_irq_mask(crg_udc, 0);
-+	crg_udc->gadget_stopping = true;
-+	crg_udc->pullup_on = false;
-+	crg_udc_reset_session(crg_udc);
-+	spin_unlock_irq(&crg_udc->udc_lock);
 +
-+	if (crg_udc->irq >= 0)
-+		synchronize_irq(crg_udc->irq);
-+	crg_udc_cancel_work(crg_udc);
++	ep->usb_ep.ops = &crg_udc_ep_ops;
++	ep->crg_udc = crg_udc;
 +
-+	spin_lock_irq(&crg_udc->udc_lock);
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->controller_recovering &&
-+			    !crg_udc->gadget_callbacks_active && !crg_udc->queueing,
-+			    crg_udc->udc_lock);
-+quiesce:
-+	if (crg_udc->suspend_complete)
-+		goto stopped_suspended;
-+	ret = crg_udc_finish_gadget_stop(crg_udc);
-+	goto out;
-+
-+stopped_suspended:
-+	/* Suspend already stopped transfers and drained the endpoint queues. */
-+	if (!crg_udc->gadget_stopping) {
-+		crg_udc->gadget_stopping = true;
-+		crg_udc->pullup_on = false;
-+		crg_udc_reset_session(crg_udc);
-+	}
-+	ret = 0;
-+out:
-+	/* Drain givebacks that started during hardware quiesce. */
-+	wait_event_lock_irq(crg_udc->teardown_wait,
-+			    !crg_udc->gadget_callbacks_active, crg_udc->udc_lock);
-+	crg_udc->connected = false;
-+	crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
-+	crg_udc->gadget_stop_active = false;
-+	wake_up(&crg_udc->teardown_wait);
-+	spin_unlock_irq(&crg_udc->udc_lock);
-+
-+	usb_gadget_set_state(&crg_udc->gadget, USB_STATE_NOTATTACHED);
-+	return ret;
++	INIT_LIST_HEAD(&ep->queue);
++	if (ep->dci > 1)
++		list_add_tail(&ep->usb_ep.ep_list, &crg_udc->gadget.ep_list);
 +}
 +
-+/* Called with udc_lock held and IRQ and queue entry blocked. */
-+static int crg_udc_deassert_reset(struct crg_gadget_dev *crg_udc,
-+				  unsigned long *flags)
-+{
-+	int ret;
-+
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-+	ret = reset_control_deassert(crg_udc->rst);
-+	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-+	if (!ret)
-+		crg_udc->hw_reset_asserted = false;
-+	return ret;
-+}
-+
-+static int crg_udc_rebuild_after_stop(struct crg_gadget_dev *crg_udc)
-+{
-+	void __iomem *mode = crg_udc->mmio_virt_base + CRG_UDC_MODE_REG;
-+	int ret;
-+
-+	writel(readl(mode) | CRG_UDC_ROLE_DEVICE, mode);
-+	crg_udc_clear_portpm(crg_udc);
-+	ret = crg_udc_reset_data_struct(crg_udc);
-+	if (!ret)
-+		ret = crg_udc_init_ep0(crg_udc);
-+	if (!ret) {
-+		crg_udc_set_vbus_detect(crg_udc, true);
-+		crg_udc->stopped_needs_reset = false;
-+		crg_udc->resetting = false;
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * The gadget core serializes start and pullup with stop. Keep the IRQ and
-+ * queue paths gated by gadget_stopping while the external reset may sleep.
-+ */
-+int crg_udc_restart_gadget(struct crg_gadget_dev *crg_udc,
-+			   unsigned long *flags)
-+{
-+	int i, ret;
-+
-+	if (crg_udc->suspended)
-+		return -EBUSY;
-+
-+	crg_udc_recovery_begin(crg_udc);
-+	/*
-+	 * A previous teardown or failed reconstruction may have left DMA
-+	 * armed. Retry quiescing it before releasing any retained mappings.
-+	 */
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-+	ret = crg_udc_quiesce_hw(crg_udc);
-+	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-+	crg_udc->dma_quiesce_failed = !!ret;
-+	if (ret)
-+		goto out;
-+
-+	crg_udc_release_quarantine(crg_udc);
-+	if (crg_udc->shutting_down) {
-+		ret = -ESHUTDOWN;
-+		goto out;
-+	}
-+	if (crg_udc->hw_reset_asserted) {
-+		ret = crg_udc_deassert_reset(crg_udc, flags);
-+		if (ret)
-+			goto out;
-+	}
-+	if (crg_udc->shutting_down) {
-+		ret = -ESHUTDOWN;
-+		goto out;
-+	}
-+	ret = crg_udc_rebuild_after_stop(crg_udc);
-+	if (ret)
-+		goto out;
-+
-+	for (i = 2; i < CRG_NUM_EP_CX; i++)
-+		crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
-+	crg_udc->gadget_stopping = false;
-+out:
-+	/* A failed restart can leave DMA idle but VBUS detection enabled. */
-+	if (ret && !crg_udc->hw_dma_armed && !crg_udc->dma_quiesce_failed &&
-+	    !crg_udc->hw_reset_asserted && !crg_udc->shutting_down)
-+		crg_udc_set_vbus_detect(crg_udc, false);
-+	crg_udc->controller_faulted = !!ret;
-+	crg_udc_recovery_end(crg_udc);
-+	return ret;
-+}
-+
-+/*
-+ * Run the optional reset in process context after the atomic SWRST path
-+ * has returned the requests and quarantined any DMA-visible mappings.
-+ */
-+static int crg_udc_recover_external(struct crg_gadget_dev *crg_udc,
-+				     unsigned long *flags)
-+{
-+	int ret;
-+
-+	crg_udc->external_reset_pending = false;
-+	crg_udc_recovery_begin(crg_udc);
-+	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-+	if (crg_udc->irq >= 0)
-+		synchronize_irq(crg_udc->irq);
-+	ret = reset_control_assert(crg_udc->rst);
-+	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-+	if (ret)
-+		goto out;
-+
-+	crg_udc->hw_reset_asserted = true;
-+	crg_udc->hw_dma_armed = false;
-+	crg_udc->init_ep0_pending = false;
-+	crg_udc->dma_quiesce_failed = false;
-+	crg_udc_release_quarantine(crg_udc);
-+
-+	if (crg_udc->shutting_down || crg_udc->gadget_stopping) {
-+		ret = -ESHUTDOWN;
-+		goto out;
-+	}
-+	ret = crg_udc_deassert_reset(crg_udc, flags);
-+	if (ret)
-+		goto out;
-+	if (crg_udc->shutting_down || crg_udc->gadget_stopping) {
-+		ret = -ESHUTDOWN;
-+		goto out;
-+	}
-+	ret = crg_udc_rebuild_after_stop(crg_udc);
-+out:
-+	if (ret)
-+		crg_udc->bus_reset_pending = false;
-+	crg_udc->controller_faulted = !!ret;
-+	crg_udc_recovery_end(crg_udc);
-+	return ret;
-+}
-+
-+static int crg_udc_restart_link(struct crg_gadget_dev *crg_udc,
-+				bool notify_reset)
-+{
-+	if (!crg_udc->async_callbacks || !crg_udc->gadget_driver)
-+		return 0;
-+
-+	crg_udc->restart_after_reset = true;
-+	if (notify_reset) {
-+		crg_udc->bus_reset_pending = true;
-+		crg_udc_kick_reset_work(crg_udc);
-+	}
-+	return crg_udc_restart_if_pending(crg_udc);
-+}
-+
-+int crg_udc_restart_if_pending(struct crg_gadget_dev *crg_udc)
-+{
-+	int ret;
-+
-+	if (!crg_udc->restart_after_reset || !crg_udc_gadget_ready(crg_udc) ||
-+	    crg_udc->bus_reset_pending || crg_udc->reset_callback_active ||
-+	    crg_udc->disconnect_callback_active)
-+		return 0;
-+
-+	crg_udc->restart_after_reset = false;
-+	ret = crg_udc_set_pullup(crg_udc, true);
-+	if (ret && !crg_udc->link_restart_retried) {
-+		/* Rebuild and retry once if the staged INIT_EP0 failed. */
-+		crg_udc->link_restart_retried = true;
-+		crg_udc_schedule_endpoint_recovery(crg_udc);
-+	}
-+	return ret;
-+}
-+
-+static void crg_udc_recovery_work(struct work_struct *work)
++void crg_udc_reset_work(struct work_struct *work)
 +{
 +	struct crg_gadget_dev *crg_udc =
-+		container_of(work, struct crg_gadget_dev, recovery_work);
++		container_of(work, struct crg_gadget_dev, udc_reset_work);
++	struct usb_gadget_driver *driver;
 +	unsigned long flags;
-+	int ret;
++	u32 generation;
++	int i, ret;
 +
 +	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-+	if (crg_udc->controller_recovering || crg_udc->gadget_callbacks_active ||
-+	    crg_udc->reset_callback_active ||
-+	    crg_udc->suspended || crg_udc->shutting_down || crg_udc->gadget_stopping)
++	if (crg_udc->resetting || crg_udc->controller_recovering ||
++	    crg_udc->shutting_down || crg_udc->gadget_stopping ||
++	    crg_udc->suspended || crg_udc->gadget_callbacks_active)
 +		goto unlock;
-+
-+	if (crg_udc->endpoint_recovery_pending) {
-+		/* A deferred SYS_ERR owns the disconnect notification and reset. */
-+		if (crg_udc->deferred_system_error && !crg_udc->resetting)
-+			crg_udc_handle_system_error(crg_udc, &flags);
-+		else
-+			crg_udc_recover_endpoints(crg_udc, &flags);
-+		goto unlock;
++	generation = crg_udc->bus_reset_generation;
++	/* A pending system error consumes the reset notification as disconnect. */
++	driver = crg_udc->bus_reset_pending && crg_udc->async_callbacks &&
++		 !crg_udc->deferred_system_error ? crg_udc->gadget_driver : NULL;
++	if (driver) {
++		crg_udc->reset_callback_active = true;
++		spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++		usb_gadget_udc_reset(&crg_udc->gadget, driver);
++		spin_lock_irqsave(&crg_udc->udc_lock, flags);
 +	}
 +
-+	if (!crg_udc->external_reset_pending)
-+		goto unlock;
++	if (driver && generation == crg_udc->bus_reset_generation &&
++	    crg_udc->bus_reset_pending) {
++		/*
++		 * DMA was stopped by crg_udc_reinit() before scheduling this work.
++		 * Some gadget functions do not call usb_ep_disable() when reset.
++		 * Finalize these endpoints under the lock and generation check;
++		 * calling usb_ep_disable() after unlocking would let a newer
++		 * reset reuse the endpoint before the disable operation.
++		 */
++		for (i = 2; i < CRG_NUM_EP_CX; i++) {
++			struct crg_udc_ep *ep = &crg_udc->udc_ep[i];
++			struct crg_ep_cx *epcx;
 +
-+	ret = crg_udc_recover_external(crg_udc, &flags);
-+	if (ret) {
-+		if (ret != -ESHUTDOWN)
-+			dev_err(crg_udc->dev, "external reset recovery failed: %d\n", ret);
-+		goto unlock;
++			if (ep->ep_state != EP_STATE_DISABLED ||
++			    !ep->usb_ep.enabled)
++				continue;
++
++			dev_warn(crg_udc->dev,
++				 "EP%d remained enabled after gadget reset\n", i);
++			epcx = &crg_udc->p_epcx[i - 2];
++			ep->generation++;
++			ep->desc = NULL;
++			ep->comp_desc = NULL;
++			ep->tran_ring_full = false;
++			ep->halt_failed = false;
++			ep->disable_failed = false;
++			ep->dequeue_paused = false;
++			memset(epcx, 0, sizeof(*epcx));
++			/*
++			 * The controller disabled this endpoint and drained the
++			 * requests; reflect that in the USB core's enabled flag.
++			 */
++			crg_udc_ep_clear_enabled(ep);
++		}
++		if (!crg_udc->resetting)
++			crg_udc->bus_reset_pending = false;
 +	}
 +
-+	crg_udc_restart_link(crg_udc, crg_udc->bus_reset_pending);
++	/*
++	 * Keep port reset events deferred through endpoint cleanup, not just
++	 * through the gadget callback. Replay after clearing the guard.
++	 */
++	if (driver)
++		crg_udc->reset_callback_active = false;
++	if (crg_udc->resetting || crg_udc->suspended || crg_udc->shutting_down ||
++	    crg_udc->gadget_stopping || crg_udc->controller_recovering)
++		goto kick_recovery;
++
++	if (crg_udc->deferred_system_error) {
++		crg_udc_handle_system_error(crg_udc, &flags);
++		goto kick_recovery;
++	}
++	if (crg_udc->deferred_port_events || crg_udc->port_reset_pending) {
++		ret = crg_udc_handle_port_status(crg_udc, &flags);
++		if (ret) {
++			if (ret != -ECONNRESET)
++				dev_err(crg_udc->dev,
++					"deferred port status failed: %d\n", ret);
++			goto kick_recovery;
++		}
++	}
++	ret = crg_udc_restart_if_pending(crg_udc);
++	if (!ret)
++		crg_udc_finish_reconnect(crg_udc, &flags);
++
++kick_recovery:
++	if (crg_udc->bus_reset_pending || crg_udc->external_reset_pending ||
++	    crg_udc->endpoint_recovery_pending)
++		crg_udc_kick_reset_work(crg_udc);
 +unlock:
 +	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
 +}
 +
 +/*
-+ * Called with udc_lock held. Keep the entire controller reconstruction
-+ * serialized, not just the SWRST register poll. In particular, request
-+ * callbacks drop udc_lock, allowing stop/suspend and IRQs to re-enter.
++ * Called with udc_lock held from the port IRQ or its retry worker.
++ * The old bus-reset path may have failed to quiesce endpoint DMA.  Never
++ * unmap requests or restart RUN based on a failed EP_ENABLE/EP_RUNNING
++ * poll; SWRST must succeed and rebuild all rings first.
++ *
++ * A successful full reset invalidates the current PORTSC snapshot/event
++ * ring, so callers must stop processing that event (-ECONNRESET).
 + */
-+int crg_udc_recover(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+		    bool preserve_enabled)
++static int crg_udc_recover_port_failure(struct crg_gadget_dev *crg_udc,
++					unsigned long *flags, bool notify_reset)
 +{
 +	int ret;
 +
-+	if (crg_udc->controller_recovering || crg_udc->shutting_down ||
-+	    crg_udc->gadget_stopping || crg_udc->hw_reset_asserted)
++	if (crg_udc->controller_recovering || crg_udc->suspended ||
++	    crg_udc->shutting_down || !crg_udc->gadget_driver)
++		return -ESHUTDOWN;
++
++	ret = crg_udc_recover_link(crg_udc, flags, notify_reset);
++	return ret ?: -ECONNRESET;
++}
++
++/* PRC is W1C at detection, not a completion notification. */
++#define CRG_PORT_RESET_RETRY_MS 50
++#define CRG_PORT_RESET_MAX_RETRIES 40
++
++void crg_udc_port_retry_work(struct work_struct *work)
++{
++	struct crg_gadget_dev *crg_udc =
++		container_of(to_delayed_work(work), struct crg_gadget_dev,
++			     port_retry_work);
++	unsigned long flags;
++	int ret;
++
++	spin_lock_irqsave(&crg_udc->udc_lock, flags);
++	if (!crg_udc->port_reset_pending && !crg_udc->deferred_port_events)
++		goto out;
++	if (crg_udc->resetting || crg_udc->suspended ||
++	    crg_udc->shutting_down || !crg_udc->pullup_on ||
++	    !crg_udc->gadget_driver || !crg_udc->async_callbacks)
++		goto out;
++	/* A port timeout must not erase a pending disconnect notification. */
++	if (crg_udc->deferred_system_error) {
++		crg_udc_kick_reset_work(crg_udc);
++		goto out;
++	}
++	/* Reset work replays deferred events after the callback. A controller
++	 * reconstruction is different: retry once its register state is stable.
++	 */
++	if (crg_udc->controller_recovering || crg_udc->reset_callback_active ||
++	    crg_udc->gadget_callbacks_active ||
++	    (crg_udc->portsc_on_reconnecting && !crg_udc_is_event_rings_empty(crg_udc))) {
++		mod_delayed_work(system_wq, &crg_udc->port_retry_work,
++				 msecs_to_jiffies(CRG_PORT_RESET_RETRY_MS));
++		goto out;
++	}
++	if (crg_udc->port_reset_pending &&
++	    crg_udc->port_reset_retry_count++ >= CRG_PORT_RESET_MAX_RETRIES) {
++		bool notify_reset = crg_udc->bus_reset_pending ||
++				    crg_udc->device_state == USB_STATE_CONFIGURED;
++
++		dev_err(crg_udc->dev,
++			"port reset did not become ready; resetting controller\n");
++		ret = crg_udc_recover_port_failure(crg_udc, &flags,
++						   notify_reset);
++		if (ret != -ECONNRESET)
++			dev_err(crg_udc->dev,
++				"port-reset recovery returned %d\n", ret);
++		goto out;
++	}
++	ret = crg_udc_handle_port_status(crg_udc, &flags);
++	if (!ret)
++		crg_udc_finish_reconnect(crg_udc, &flags);
++	else if (ret != -ECONNRESET)
++		dev_dbg(crg_udc->dev, "port reset poll: %d\n", ret);
++out:
++	spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
++}
++
++static void crg_udc_disconnect_link(struct crg_gadget_dev *crg_udc,
++				    unsigned long *flags)
++{
++	bool notify = crg_udc->connected || crg_udc->bus_reset_pending;
++
++	crg_udc->connected = false;
++	crg_udc->bus_reset_pending = false;
++	crg_udc->pending_setup_valid = false;
++	crg_udc->device_state = USB_STATE_ATTACHED;
++	crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
++	if (notify)
++		crg_udc_notify_disconnect(crg_udc, flags);
++}
++
++void crg_udc_handle_system_error(struct crg_gadget_dev *crg_udc,
++				 unsigned long *flags)
++{
++	u32 generation = crg_udc->udc_event[0].generation;
++
++	/* Keep the gate set across the disconnect callback's lock drop. */
++	crg_udc->deferred_system_error = true;
++	if (crg_udc->reset_callback_active || crg_udc->gadget_callbacks_active)
++		return;
++
++	dev_err(crg_udc->dev, "controller system error\n");
++	crg_udc_disconnect_link(crg_udc, flags);
++	if (crg_udc->resetting || crg_udc->suspended || crg_udc->shutting_down ||
++	    crg_udc->gadget_stopping || crg_udc->controller_recovering ||
++	    generation != crg_udc->udc_event[0].generation)
++		return;
++
++	crg_udc_recover_link(crg_udc, flags, false);
++}
++
++static u32 crg_udc_read_port_status(struct crg_gadget_dev *crg_udc)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	u32 status = readl(&uccr->portsc);
++
++	trace_crg_udc_portsc(status);
++	writel(status & CRG_U3DC_PORTSC_W1C_MASK, &uccr->portsc);
++	if (status & CRG_U3DC_PORTSC_PRC) {
++		/* A SETUP seen after this reset belongs to the new session. */
++		crg_udc->pending_setup_valid = false;
++		if (!crg_udc->port_reset_pending)
++			crg_udc->port_reset_retry_count = 0;
++		crg_udc->port_reset_pending = true;
++	}
++
++	return status;
++}
++
++int crg_udc_handle_port_status(struct crg_gadget_dev *crg_udc,
++			       unsigned long *flags)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	bool was_connected = crg_udc->connected;
++	u32 portsc_val;
++	u32 tmp;
++	u32 speed;
++	int ret;
++
++	if (crg_udc->resetting || crg_udc->suspended || crg_udc->shutting_down ||
++	    crg_udc->gadget_stopping)
++		return -ESHUTDOWN;
++
++	if (crg_udc->portsc_on_reconnecting &&
++	    !crg_udc_is_event_rings_empty(crg_udc))
++		goto retry_port_status;
++
++	portsc_val = crg_udc_read_port_status(crg_udc);
++	/* Preserve acknowledged events until callbacks or SYS_ERR finish. */
++	if (crg_udc->reset_callback_active || crg_udc->gadget_callbacks_active ||
++	    crg_udc->controller_recovering || crg_udc->deferred_system_error) {
++		crg_udc->deferred_port_events |=
++			portsc_val & CRG_U3DC_PORTSC_W1C_MASK;
++		crg_udc_kick_reset_work(crg_udc);
++		goto retry_port_status;
++	}
++
++	portsc_val |= crg_udc->deferred_port_events;
++	crg_udc->deferred_port_events = 0;
++	crg_udc->portsc_on_reconnecting = false;
++
++	/* Process link changes before any disconnect path can reset the UDC. */
++	if (portsc_val & CRG_U3DC_PORTSC_PLC) {
++		tmp = readl(&uccr->portsc);
++		if (FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, tmp) == 0xf) {
++			tmp &= ~CRG_U3DC_PORTSC_W1C_MASK;
++			FIELD_MODIFY(CRG_U3DC_PORTSC_PLS_MASK, &tmp, 0x0);
++			tmp |= CRG_U3DC_PORTSC_LWS;
++			writel(tmp, &uccr->portsc);
++		}
++	}
++
++	/* Retry even when no new W1C event was raised: PRC describes when
++	 * the reset was detected, not when PED becomes ready.
++	 */
++	if (crg_udc->port_reset_pending) {
++		tmp = readl(&uccr->portsc);
++		if (tmp & CRG_U3DC_PORTSC_PRC) {
++			dev_dbg(crg_udc->dev, "PRC is still set\n");
++		} else if (tmp & CRG_U3DC_PORTSC_PR) {
++			/* first port status change event for port reset */
++			dev_dbg(crg_udc->dev,
++				"PRC is not set, but PR is set\n");
++		} else {
++			if (FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, tmp) != 0 ||
++			    !(tmp & CRG_U3DC_PORTSC_PED)) {
++				dev_dbg(crg_udc->dev, "portsc=0x%x no PED\n",
++					tmp);
++				goto prc_done;
++			}
++
++			switch (FIELD_GET(CRG_U3DC_PORTSC_SPEED_MASK, tmp)) {
++			case CRG_U3DC_PORTSC_SPEED_SSP:
++				speed = USB_SPEED_SUPER_PLUS;
++				break;
++			case CRG_U3DC_PORTSC_SPEED_SS:
++				speed = USB_SPEED_SUPER;
++				break;
++			case CRG_U3DC_PORTSC_SPEED_HS:
++				speed = USB_SPEED_HIGH;
++				break;
++
++			case CRG_U3DC_PORTSC_SPEED_FS:
++				speed = USB_SPEED_FULL;
++				break;
++
++			case CRG_U3DC_PORTSC_SPEED_LS:
++				speed = USB_SPEED_LOW;
++				break;
++			default:
++				speed = USB_SPEED_UNKNOWN;
++				goto prc_done;
++			}
++
++			/* All prerequisites are met; the deferred reset is consumed. */
++			crg_udc->port_reset_pending = false;
++
++			if (crg_udc->device_state >= USB_STATE_DEFAULT ||
++			    crg_udc->device_state == USB_STATE_RECONNECTING) {
++				/*
++				 * A single enumeration commonly involves two
++				 * bus resets (an initial one, then another
++				 * after SET_ADDRESS before SET_CONFIGURATION).
++				 * By the second reset device_state is already
++				 * USB_STATE_ADDRESS, which is >= DEFAULT but
++				 * has no active configuration to tear down.
++				 * Only notify composite when a configuration
++				 * was actually active: otherwise this races
++				 * with the SET_CONFIGURATION that's about to
++				 * arrive, since the deferred work below can
++				 * run after fsg_set_alt() has already raised
++				 * its own FSG_STATE_CONFIG_CHANGE exception
++				 * and reset_config()'s ->disable() would
++				 * overwrite that exception's argument back to
++				 * NULL before the function's thread consumes
++				 * it, silently skipping the real enable.
++				 */
++				bool was_configured = crg_udc->bus_reset_pending ||
++					crg_udc->device_state == USB_STATE_CONFIGURED;
++				bool notify_reset = was_configured &&
++					crg_udc->async_callbacks &&
++					crg_udc->gadget_driver;
++				int reinit_ret;
++
++				reinit_ret = crg_udc_reinit(crg_udc, notify_reset);
++				if (reinit_ret) {
++					dev_err(crg_udc->dev,
++						"bus reset reinit failed: %d\n",
++						reinit_ret);
++					/* SWRST is required before releasing DMA buffers.
++					 * Do not resume processing the stale port event.
++					 */
++					if (reinit_ret == -ETIMEDOUT ||
++					    reinit_ret == -EIO)
++						return crg_udc_recover_port_failure(
++							crg_udc, flags, notify_reset);
++					return reinit_ret;
++				}
++				crg_udc_kick_reset_work(crg_udc);
++			}
++
++			crg_udc->gadget.speed = speed;
++
++			ret = crg_udc_update_ep0_maxpacketsize(crg_udc);
++			if (ret) {
++				dev_err(crg_udc->dev,
++					"failed to configure EP0 maxpacket: %d\n", ret);
++				return crg_udc_recover_port_failure(
++					crg_udc, flags,
++					crg_udc->bus_reset_pending ||
++					crg_udc->device_state == USB_STATE_CONFIGURED);
++			}
++
++			crg_udc->connected = 1;
++
++			if (crg_udc->device_state < USB_STATE_RECONNECTING)
++				crg_udc_enable_setup(crg_udc);
++		}
++	}
++prc_done:
++	/* handle Port Reset end */
++
++	/* Port-enable and power changes can also complete initialization. */
++	if (portsc_val & (CRG_U3DC_PORTSC_CSC |
++			 CRG_U3DC_PORTSC_PEC |
++			 CRG_U3DC_PORTSC_PPC)) {
++		tmp = readl(&uccr->portsc);
++		if ((tmp & (CRG_U3DC_PORTSC_CCS | CRG_U3DC_PORTSC_PP)) ==
++		    (CRG_U3DC_PORTSC_CCS | CRG_U3DC_PORTSC_PP)) {
++			/* A reset may have started since the first PORTSC read. */
++			if (crg_udc->port_reset_pending ||
++			    (tmp & (CRG_U3DC_PORTSC_PR | CRG_U3DC_PORTSC_PRC)))
++				goto csc_done;
++			if (FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, tmp) != 0 ||
++			    (!(tmp & CRG_U3DC_PORTSC_PED)))
++				goto csc_done;
++
++			switch (FIELD_GET(CRG_U3DC_PORTSC_SPEED_MASK, tmp)) {
++			case CRG_U3DC_PORTSC_SPEED_SSP:
++				speed = USB_SPEED_SUPER_PLUS;
++				break;
++			case CRG_U3DC_PORTSC_SPEED_SS:
++				speed = USB_SPEED_SUPER;
++				break;
++			case CRG_U3DC_PORTSC_SPEED_HS:
++				speed = USB_SPEED_HIGH;
++				break;
++
++			case CRG_U3DC_PORTSC_SPEED_FS:
++				speed = USB_SPEED_FULL;
++				break;
++
++			case CRG_U3DC_PORTSC_SPEED_LS:
++				speed = USB_SPEED_LOW;
++				break;
++			default:
++				speed = USB_SPEED_UNKNOWN;
++				goto csc_done;
++			}
++			crg_udc->gadget.speed = speed;
++
++			ret = crg_udc_update_ep0_maxpacketsize(crg_udc);
++			if (ret) {
++				dev_err(crg_udc->dev,
++					"failed to configure EP0 maxpacket: %d\n", ret);
++				return crg_udc_recover_port_failure(
++					crg_udc, flags,
++					crg_udc->bus_reset_pending ||
++					crg_udc->device_state == USB_STATE_CONFIGURED);
++			}
++
++			crg_udc->connected = 1;
++
++			if (crg_udc->device_state < USB_STATE_RECONNECTING)
++				crg_udc_enable_setup(crg_udc);
++
++		} else if ((portsc_val & (CRG_U3DC_PORTSC_CSC |
++					  CRG_U3DC_PORTSC_PPC)) &&
++			   (!(tmp & CRG_U3DC_PORTSC_CCS) ||
++			    !(tmp & CRG_U3DC_PORTSC_PP))) {
++			bool cable_connected;
++			int ccs_drop_ignore = 0;
++
++			if ((FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, tmp) == 0x0) &&
++			    (FIELD_GET(CRG_U3DC_PORTSC_SPEED_MASK, tmp) <
++			     CRG_U3DC_PORTSC_SPEED_SS)) {
++				ccs_drop_ignore = 1;
++				dev_err(crg_udc->dev, "ccs glitch detect on HS/FS!\n");
++			}
++
++			cable_connected = crg_udc_vbus_connected(crg_udc);
++			/* A missing port-power bit overrides the HS/FS CCS glitch rule. */
++			if (!cable_connected)
++				ccs_drop_ignore = 0;
++			if (ccs_drop_ignore)
++				goto csc_done;
++
++			/*
++			 * A transient drop with VBUS present can carry a reset
++			 * notification forward. Physical disconnect consumes it.
++			 */
++			if (!cable_connected ||
++			    (was_connected && crg_udc->connected &&
++			     !crg_udc->bus_reset_pending)) {
++				u32 generation = crg_udc->udc_event[0].generation;
++
++				crg_udc_disconnect_link(crg_udc, flags);
++				if (crg_udc->resetting || crg_udc->suspended ||
++				    crg_udc->shutting_down || crg_udc->gadget_stopping ||
++				    crg_udc->controller_recovering ||
++				    generation != crg_udc->udc_event[0].generation)
++					return -ECONNRESET;
++
++				if (crg_udc->connected)
++					goto csc_done;
++
++				cable_connected = crg_udc_vbus_connected(crg_udc);
++			}
++
++			if (cable_connected) {
++				bool notify_reset = crg_udc->bus_reset_pending;
++
++				crg_udc->connected = false;
++				crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
++				crg_udc->pending_setup_valid = false;
++				ret = crg_udc_reinit(crg_udc, notify_reset);
++				if (ret == -ETIMEDOUT || ret == -EIO)
++					return crg_udc_recover_port_failure(
++						crg_udc, flags, notify_reset);
++				if (ret)
++					return ret;
++				crg_udc_kick_reset_work(crg_udc);
++			} else {
++				dev_dbg(crg_udc->dev,
++					"cable disconnected, rst controller\n");
++				/* Keep RUN and port interrupts enabled for the next cable. */
++				crg_udc_recover_link(crg_udc, flags, false);
++				return -ECONNRESET;
++			}
++		}
++	}
++csc_done:
++retry_port_status:
++	/* PED can become ready after PRC was acknowledged, without another IRQ. */
++	if ((crg_udc->port_reset_pending || crg_udc->deferred_port_events) &&
++	    !crg_udc->resetting && !crg_udc->shutting_down &&
++	    !crg_udc->suspended && !crg_udc->gadget_stopping &&
++	    crg_udc->pullup_on && crg_udc->gadget_driver &&
++	    crg_udc->async_callbacks)
++		mod_delayed_work(system_wq, &crg_udc->port_retry_work,
++				 msecs_to_jiffies(CRG_PORT_RESET_RETRY_MS));
++	return 0;
++}
++
++/*
++ * A giveback drops udc_lock; its callback can reset, stall, or replace
++ * the control transfer. Never advance an old EP0 transaction afterwards.
++ */
++static void crg_udc_ep0_complete_if_current(struct crg_gadget_dev *crg_udc,
++					    struct crg_udc_ep *ep, u32 generation,
++					    u32 event_generation, u8 setup_tag,
++					    enum crg_setup_status setup_status,
++					    unsigned long *flags)
++{
++	if (!crg_udc_gadget_ready(crg_udc) || crg_udc->bus_reset_pending ||
++	    crg_udc->port_reset_pending ||
++	    crg_udc->device_state == USB_STATE_RECONNECTING ||
++	    crg_udc->ep0_state != EP0_STATE_IDLE ||
++	    ep->ep_state != EP_STATE_RUNNING || ep->nuking || !ep->desc ||
++	    !usb_endpoint_xfer_control(ep->desc) ||
++	    ep->generation != generation ||
++	    crg_udc->udc_event[0].generation != event_generation ||
++	    crg_udc->setup_tag != setup_tag ||
++	    crg_udc->setup_status != setup_status)
++		return;
++
++	crg_udc_ep0_req_complete(ep, flags);
++}
++
++int crg_udc_handle_xfer_event(struct crg_gadget_dev *crg_udc,
++			      struct crg_event_trb *event, unsigned long *flags)
++{
++	u32 dw3 = le32_to_cpu(event->dw3);
++	u8 dci = FIELD_GET(EVE_TRB_ENDPOINT_ID_MASK, dw3);
++	u16 comp_code =
++		FIELD_GET(EVE_TRB_COMPL_CODE_MASK, le32_to_cpu(event->dw2));
++	struct crg_udc_ep *udc_ep_ptr;
++	struct crg_udc_request *udc_req_ptr;
++	struct crg_transfer_trb *trb;
++	bool trbs_dequeued = false;
++	u32 ep_generation, event_generation;
++	enum crg_setup_status setup_status = WAIT_FOR_SETUP;
++	u8 setup_tag = 0;
++	u32 residual;
++
++	if (dci >= CRG_NUM_EP_CX || dci == 1)
++		return -EINVAL;
++
++	udc_ep_ptr = &crg_udc->udc_ep[dci];
++	ep_generation = udc_ep_ptr->generation;
++	event_generation = crg_udc->udc_event[0].generation;
++	if (dci == 0) {
++		setup_tag = crg_udc->setup_tag;
++		setup_status = crg_udc->setup_status;
++	}
++	/* Recovery owns the mappings while DMA state is uncertain. */
++	if (crg_udc->endpoint_recovery_pending || crg_udc->deferred_system_error ||
++	    crg_udc->port_reset_pending ||
++	    udc_ep_ptr->halt_failed || udc_ep_ptr->nuking)
++		return 0;
++	if (!udc_ep_ptr->first_trb ||
++	    crg_udc_get_ep_state(crg_udc, dci) == EP_STATE_DISABLED)
++		return -ENODEV;
++
++	/* EP0 transfer events from an abort must not affect the new ring. */
++	if (dci == 0 && crg_udc->ep0_state != EP0_STATE_IDLE)
++		return 0;
++
++	if (comp_code != CMPL_CODE_STOPPED &&
++	    comp_code != CMPL_CODE_STOPPED_LENGTH_INVALID &&
++	    comp_code != CMPL_CODE_DISABLED &&
++	    comp_code != CMPL_CODE_DISABLED_LENGTH_INVALID &&
++	    comp_code != CMPL_CODE_HALTED &&
++	    comp_code != CMPL_CODE_HALTED_LENGTH_INVALID &&
++	    comp_code != CMPL_CODE_SETUP_TAG_MISMATCH) {
++		/*
++		 * Only live requests may advance the transfer-ring dequeue
++		 * pointer. EP0 data and status requests both track their TRBs.
++		 */
++		if (list_empty(&udc_ep_ptr->queue) ||
++		    is_request_dequeued(crg_udc, udc_ep_ptr, event))
++			return 0;
++
++		crg_udc_update_dequeue_pt(event, udc_ep_ptr);
++	}
++
++	switch (comp_code) {
++	case CMPL_CODE_SUCCESS:
++		trb = crg_udc_tran_trb_dma_to_virt(
++			udc_ep_ptr,
++			(u64)le32_to_cpu(event->dw0) |
++				((u64)le32_to_cpu(event->dw1) << 32));
++		if (!trb || list_empty(&udc_ep_ptr->queue))
++			break;
++
++		/*
++		 * A control transfer has separate data-stage and status-stage
++		 * TRBs.  The status request is an internal zero-length request
++		 * and its successful completion must not go through
++		 * crg_udc_build_td().  Doing that attempts to queue another
++		 * control TD while the status request is already on the EP0
++		 * software queue, leaving it stuck in -EINPROGRESS.  The next
++		 * SETUP then sees a non-empty queue and enumeration fails.
++		 */
++		if (FIELD_GET(TRB_TYPE_MASK, le32_to_cpu(trb->dw3)) ==
++		    TRB_TYPE_XFER_STATUS_STAGE) {
++			udc_req_ptr = list_first_entry(&udc_ep_ptr->queue,
++						       struct crg_udc_request,
++						       queue);
++			if (dci == 0) {
++				udc_req_ptr->usb_req.actual = 0;
++				trbs_dequeued = true;
++				crg_udc_req_done(udc_ep_ptr, udc_req_ptr, 0);
++				crg_udc_ep0_complete_if_current(crg_udc, udc_ep_ptr,
++						 ep_generation, event_generation,
++						 setup_tag, setup_status, flags);
++			} else {
++				dev_err(crg_udc->dev,
++					"status-stage TRB on endpoint %u\n",
++					dci);
++			}
++			break;
++		}
++
++		if (!FIELD_GET(TRB_CHAIN_BIT_MASK, le32_to_cpu(trb->dw3))) {
++			udc_req_ptr = list_first_entry(&udc_ep_ptr->queue,
++						       struct crg_udc_request,
++						       queue);
++			trbs_dequeued = true;
++			udc_req_ptr->td_pending = false;
++
++			udc_req_ptr->usb_req.actual = udc_req_ptr->usb_req.length -
++						     udc_req_ptr->buff_len_left;
++			residual = FIELD_GET(EVE_TRB_TRAN_LEN_MASK, le32_to_cpu(event->dw2));
++			if (residual <= udc_req_ptr->usb_req.actual)
++				udc_req_ptr->usb_req.actual -= residual;
++
++			if (udc_req_ptr->all_trbs_queued || udc_req_ptr->cancel_pending) {
++				if (dci)
++					crg_udc_advance_dequeue_pt(udc_ep_ptr);
++				crg_udc_req_done(udc_ep_ptr, udc_req_ptr,
++						udc_req_ptr->cancel_pending ? -ECONNRESET : 0);
++
++				if (dci == 0)
++					crg_udc_ep0_complete_if_current(crg_udc, udc_ep_ptr,
++						 ep_generation, event_generation,
++						 setup_tag, setup_status, flags);
++			} else if (dci) {
++				/* The next TD can only be published once the ring runs. */
++				udc_req_ptr->first_trb = NULL;
++				udc_req_ptr->last_trb = NULL;
++			} else if (crg_udc_gadget_ready(crg_udc)) {
++				int ret;
++
++				ret = crg_udc_build_td(udc_ep_ptr, udc_req_ptr);
++				if (ret == -ENOSPC || ret == -EBUSY) {
++					/* A previous TD completed, but this next TD
++					 * could not yet be published. Retry later.
++					 */
++					udc_ep_ptr->tran_ring_full = true;
++				} else if (ret) {
++					udc_req_ptr->usb_req.actual =
++						udc_req_ptr->usb_req.length -
++						udc_req_ptr->buff_len_left;
++					crg_udc_req_done(udc_ep_ptr, udc_req_ptr,
++							 ret);
++				}
++			}
++		}
++		break;
++
++	case CMPL_CODE_SHORT_PKT:
++		if (list_empty(&udc_ep_ptr->queue))
++			break;
++
++		udc_req_ptr = list_first_entry(&udc_ep_ptr->queue,
++					       struct crg_udc_request, queue);
++		trb = crg_udc_tran_trb_dma_to_virt(
++			udc_ep_ptr,
++			(u64)le32_to_cpu(event->dw0) |
++			((u64)le32_to_cpu(event->dw1) << 32));
++		if (!trb)
++			break;
++
++		residual = FIELD_GET(EVE_TRB_TRAN_LEN_MASK,
++				     le32_to_cpu(event->dw2));
++		udc_req_ptr->usb_req.actual =
++			crg_udc_actual_before(udc_ep_ptr, udc_req_ptr, trb) +
++			FIELD_GET(TRB_TRANSFER_LEN_MASK,
++					  le32_to_cpu(trb->dw2)) -
++			min_t(u32, residual,
++			      FIELD_GET(TRB_TRANSFER_LEN_MASK,
++						le32_to_cpu(trb->dw2)));
++		udc_req_ptr->usb_req.actual = min(udc_req_ptr->usb_req.actual,
++						    udc_req_ptr->usb_req.length);
++
++		/*
++		 * Advance past the completed request before giveback drops
++		 * udc_lock and a completion callback can modify the queue.
++		 */
++		trbs_dequeued = true;
++		crg_udc_advance_dequeue_pt(udc_ep_ptr);
++		if (udc_req_ptr->cancel_pending)
++			crg_udc_req_done(udc_ep_ptr, udc_req_ptr, -ECONNRESET);
++		else if (udc_req_ptr->usb_req.short_not_ok &&
++		    usb_endpoint_dir_out(udc_ep_ptr->desc))
++			crg_udc_req_done(udc_ep_ptr, udc_req_ptr, -EREMOTEIO);
++		else
++			crg_udc_req_done(udc_ep_ptr, udc_req_ptr, 0);
++		if (dci == 0)
++			crg_udc_ep0_complete_if_current(crg_udc, udc_ep_ptr,
++						 ep_generation, event_generation,
++						 setup_tag, setup_status, flags);
++		break;
++
++	case CMPL_CODE_PROTOCOL_STALL:
++	case CMPL_CODE_TRB_STALL:
++		if (dci) {
++			crg_udc_stop_error_ep(crg_udc, dci, -EPIPE);
++			break;
++		}
++		if (!list_empty(&udc_ep_ptr->queue)) {
++			udc_req_ptr = list_first_entry(&udc_ep_ptr->queue,
++						       struct crg_udc_request,
++						       queue);
++			crg_udc_req_done(udc_ep_ptr, udc_req_ptr, -EPIPE);
++		}
++		crg_udc->setup_status = WAIT_FOR_SETUP;
++		break;
++
++	case CMPL_CODE_SETUP_TAG_MISMATCH:
++		/*
++		 * EP0 SETUP changes are serialized by the SETUP event handler.
++		 * When a new SETUP arrives, crg_udc_abort_ep0_for_setup() stops
++		 * EP0, gives back the old request, resets the EP0 ring, and then
++		 * accepts the new SETUP. A SETUP_TAG_MISMATCH event generated
++		 * afterwards therefore belongs to the aborted control transfer.
++		 *
++		 * Do not complete the current EP0 request or change setup_status
++		 * here: doing so could operate on the new control transfer and
++		 * recreate the EP0 queue/state race this path is intended to avoid.
++		 */
++		if (dci == 0) {
++			dev_dbg(crg_udc->dev,
++				"ignoring stale EP0 SETUP_TAG_MISMATCH\n");
++			break;
++		}
++
++		/* This completion code is meaningful only for EP0. */
++		dev_warn(crg_udc->dev,
++			 "SETUP_TAG_MISMATCH on non-EP0 endpoint %u\n", dci);
++		break;
++
++	case CMPL_CODE_BABBLE_DETECTED_ERR:
++	case CMPL_CODE_DATA_BUFFER_ERR:
++	case CMPL_CODE_INVALID_STREAM_TYPE_ERR:
++	case CMPL_CODE_RING_UNDERRUN:
++	case CMPL_CODE_RING_OVERRUN:
++	case CMPL_CODE_EVENT_RING_FULL_ERR:
++	case CMPL_CODE_ISOCH_BUFFER_OVERRUN:
++	case CMPL_CODE_USB_TRANS_ERR:
++	case CMPL_CODE_TRB_ERR:
++	default:
++		/* Unknown codes are not proof that endpoint DMA has stopped. */
++		dev_err(crg_udc->dev, "transfer error, completion code 0x%x\n",
++			comp_code);
++		if (dci == 0) {
++			int ret;
++
++			/* EP0 must stop DMA before completing a failed transfer. */
++			if (!list_empty(&udc_ep_ptr->queue)) {
++				udc_req_ptr = list_first_entry(&udc_ep_ptr->queue,
++							       struct crg_udc_request,
++							       queue);
++				if (udc_req_ptr->usb_req.status == -EINPROGRESS)
++					udc_req_ptr->usb_req.status = -EIO;
++			}
++			ret = crg_udc_abort_ep0_for_setup(crg_udc);
++			if (ret)
++				dev_err(crg_udc->dev,
++					"failed to stop EP0 after transfer error: %d\n",
++					ret);
++		} else {
++			crg_udc_stop_error_ep(crg_udc, dci, -EIO);
++		}
++		break;
++
++	case CMPL_CODE_STOPPED:
++	case CMPL_CODE_STOPPED_LENGTH_INVALID:
++	case CMPL_CODE_HALTED:
++	case CMPL_CODE_HALTED_LENGTH_INVALID:
++	case CMPL_CODE_DISABLED:
++	case CMPL_CODE_DISABLED_LENGTH_INVALID:
++		break;
++	}
++
++	/* A completed TD frees room, but this event may also have published
++	 * the next TD and filled the ring again.  Recompute from the current
++	 * pointers: unconditionally clearing tran_ring_full loses that state.
++	 */
++	if (trbs_dequeued && dci && udc_ep_ptr->ep_state == EP_STATE_RUNNING &&
++	    crg_udc_data_ep_current(udc_ep_ptr, ep_generation, event_generation))
++		crg_udc_retry_pending_trbs(udc_ep_ptr);
++
++	return 0;
++}
++
++static bool crg_udc_setup_deferred(const struct crg_gadget_dev *crg_udc)
++{
++	return crg_udc->port_reset_pending || crg_udc->bus_reset_pending ||
++	       crg_udc->reset_callback_active ||
++	       crg_udc->deferred_system_error || crg_udc->portsc_on_reconnecting;
++}
++
++static void crg_udc_save_setup(struct crg_gadget_dev *crg_udc,
++			       const struct usb_ctrlrequest *setup, u8 setup_tag)
++{
++	crg_udc->pending_setup = *setup;
++	crg_udc->pending_setup_tag = setup_tag;
++	crg_udc->pending_setup_valid = true;
++}
++
++static void crg_udc_dispatch_setup(struct crg_gadget_dev *crg_udc,
++				   struct usb_ctrlrequest *setup, u8 setup_tag,
++				   unsigned long *flags)
++{
++	struct crg_udc_ep *ep0 = &crg_udc->udc_ep[0];
++
++	/* A completed control transfer can leave old TRBs on the ring even
++	 * after its software queue becomes empty. A new SETUP aborts those
++	 * TRBs: stop and reinitialize EP0 before accepting another request.
++	 */
++	if (crg_udc->setup_status != WAIT_FOR_SETUP ||
++	    crg_udc->ep0_state != EP0_STATE_IDLE ||
++	    ep0->ep_state != EP_STATE_RUNNING ||
++	    !list_empty(&ep0->queue) || ep0->enq_pt != ep0->deq_pt ||
++	    ep0->tran_ring_full) {
++		/* Do not submit TRBs if STOP_EP failed. */
++		if (crg_udc_abort_ep0_for_setup(crg_udc))
++			return;
++	}
++
++	/* An EP0 giveback can race with an IRQ deferring a newer SETUP. */
++	if (crg_udc->pending_setup_valid || crg_udc_setup_deferred(crg_udc) ||
++	    crg_udc->device_state == USB_STATE_RECONNECTING)
++		return;
++	if (crg_udc->gadget_callbacks_active) {
++		/* Resume through reset work when the last callback returns. */
++		crg_udc_save_setup(crg_udc, setup, setup_tag);
++		return;
++	}
++
++	crg_udc_handle_setup_pkt(crg_udc, setup, setup_tag, flags);
++}
++
++void crg_udc_finish_reconnect(struct crg_gadget_dev *crg_udc,
++			      unsigned long *flags)
++{
++	struct usb_ctrlrequest setup;
++	u8 tag;
++	int ret;
++
++	if (!crg_udc_gadget_ready(crg_udc) || crg_udc->reset_callback_active ||
++	    crg_udc->gadget_callbacks_active || crg_udc->deferred_system_error ||
++	    (crg_udc->device_state != USB_STATE_RECONNECTING &&
++	     !crg_udc->pending_setup_valid) ||
++	    !crg_udc_is_event_rings_empty(crg_udc))
++		return;
++
++	if (crg_udc->portsc_on_reconnecting &&
++	    crg_udc_handle_port_status(crg_udc, flags))
++		return;
++
++	if (!crg_udc_gadget_ready(crg_udc) || !crg_udc->connected ||
++	    crg_udc_setup_deferred(crg_udc) || !crg_udc_is_event_rings_empty(crg_udc))
++		return;
++
++	if (crg_udc->device_state == USB_STATE_RECONNECTING) {
++		ret = crg_udc_prepare_for_setup(crg_udc);
++		if (ret) {
++			if (ret != -EBUSY && ret != -ECONNRESET)
++				dev_err(crg_udc->dev,
++					"failed to prepare EP0 after reset: %d\n", ret);
++			return;
++		}
++	}
++
++	/* EP0 preparation can give back a request with udc_lock dropped. */
++	if (!crg_udc_gadget_ready(crg_udc) || !crg_udc->connected ||
++	    crg_udc->gadget_callbacks_active || crg_udc_setup_deferred(crg_udc) ||
++	    !crg_udc->pending_setup_valid ||
++	    !crg_udc_is_event_rings_empty(crg_udc))
++		return;
++
++	setup = crg_udc->pending_setup;
++	tag = crg_udc->pending_setup_tag;
++	crg_udc->pending_setup_valid = false;
++	crg_udc_dispatch_setup(crg_udc, &setup, tag, flags);
++}
++
++int crg_udc_handle_event(struct crg_gadget_dev *crg_udc,
++			 struct crg_event_trb *event, unsigned long *flags)
++{
++	int ret;
++
++	trace_crg_udc_event_trb(event);
++
++	switch (FIELD_GET(EVE_TRB_TYPE_MASK, le32_to_cpu(event->dw3))) {
++	case TRB_TYPE_EVT_PORT_STATUS_CHANGE:
++		if (crg_udc->suspended || crg_udc->resetting ||
++		    crg_udc->shutting_down || crg_udc->gadget_stopping)
++			return -ESHUTDOWN;
++		if (crg_udc->device_state == USB_STATE_RECONNECTING) {
++			/* Record reset before reading later SETUPs from the ring. */
++			crg_udc->deferred_port_events |= crg_udc_read_port_status(crg_udc) &
++							CRG_U3DC_PORTSC_W1C_MASK;
++			crg_udc->portsc_on_reconnecting = true;
++			break;
++		}
++		/* 1.Port Reset  2.Port Connection Change 3.Port Link Change */
++		ret = crg_udc_handle_port_status(crg_udc, flags);
++		if (ret)
++			return ret;
++
++		break;
++	case TRB_TYPE_EVT_TRANSFER:
++		if (crg_udc->device_state < USB_STATE_RECONNECTING) {
++			dev_err(crg_udc->dev,
++				"Xfer compl event rcved when dev state=%d !\n",
++				crg_udc->device_state);
++			break;
++		}
++
++		ret = crg_udc_handle_xfer_event(crg_udc, event, flags);
++		if (ret)
++			return ret;
++		break;
++	case TRB_TYPE_EVT_SETUP_PKT: {
++		struct usb_ctrlrequest setup;
++		u32 dw0 = le32_to_cpu(event->dw0);
++		u32 dw1 = le32_to_cpu(event->dw1);
++		u8 setup_tag;
++
++		BUILD_BUG_ON(sizeof(struct usb_ctrlrequest) != 8);
++		setup.bRequestType = dw0 & 0xff;
++		setup.bRequest = (dw0 >> 8) & 0xff;
++		setup.wValue = cpu_to_le16((dw0 >> 16) & 0xffff);
++		setup.wIndex = cpu_to_le16(dw1 & 0xffff);
++		setup.wLength = cpu_to_le16((dw1 >> 16) & 0xffff);
++
++		setup_tag = FIELD_GET(EVE_TRB_SETUP_TAG_MASK,
++				      le32_to_cpu(event->dw3));
++		if (!crg_udc_gadget_ready(crg_udc))
++			break;
++		if (crg_udc->device_state == USB_STATE_RECONNECTING ||
++		    crg_udc->gadget_callbacks_active ||
++		    crg_udc_setup_deferred(crg_udc) || crg_udc->pending_setup_valid) {
++			/* Retain the latest SETUP until EP0 and the gadget are ready. */
++			crg_udc_save_setup(crg_udc, &setup, setup_tag);
++			break;
++		}
++		if (crg_udc->connected)
++			crg_udc_dispatch_setup(crg_udc, &setup, setup_tag, flags);
++
++		break;
++	}
++	default:
++		dev_dbg(crg_udc->dev, "unexpected TRB_TYPE = 0x%lx",
++			FIELD_GET(EVE_TRB_TYPE_MASK, le32_to_cpu(event->dw3)));
++		break;
++	}
++
++	return 0;
++}
++
++/*
++ * Invoke the bound gadget driver's ->disconnect() callback, if any.
++ *
++ * The gadget disconnect callback may be called in interrupt context.
++ * Release only udc_lock while keeping local IRQs disabled.
++ */
++void crg_udc_notify_disconnect(struct crg_gadget_dev *crg_udc,
++			       unsigned long *flags)
++{
++	struct usb_gadget_driver *driver = crg_udc->gadget_driver;
++
++	/* Report link loss even when there is no gadget callback. */
++	usb_gadget_set_state(&crg_udc->gadget, USB_STATE_NOTATTACHED);
++
++	if (!crg_udc->async_callbacks || !driver || !driver->disconnect)
++		return;
++
++	/*
++	 * The unbind path disables async callbacks and synchronizes the IRQ
++	 * before freeing the gadget driver. Keep this pointer across unlock.
++	 */
++	crg_udc->disconnect_callback_active = true;
++	crg_udc_callback_enter(crg_udc);
++	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
++	driver->disconnect(&crg_udc->gadget);
++	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
++	crg_udc->disconnect_callback_active = false;
++	crg_udc_callback_exit(crg_udc);
++	crg_udc_restart_if_pending(crg_udc);
++}
++
++int crg_udc_ep_halt(struct crg_udc_ep *udc_ep_ptr, int halt, int ignore_wedge,
++		    unsigned long *flags)
++{
++	struct crg_gadget_dev *crg_udc = udc_ep_ptr->crg_udc;
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	enum crg_ep_state ep_state;
++	bool reset_seq_only = false;
++	bool recovering;
++	int do_halt, ret;
++	u32 param0;
++	u32 tmp;
++
++	if (!crg_udc_gadget_ready(crg_udc))
++		return -ESHUTDOWN;
++	if (!udc_ep_ptr->desc) {
++		dev_err(crg_udc->dev, "NULL desc\n");
++		return -EINVAL;
++	}
++	/* Failed disable is only recoverable by disable retry or reset. */
++	if (udc_ep_ptr->disable_failed)
++		return -ESHUTDOWN;
++
++	if (usb_endpoint_xfer_isoc(udc_ep_ptr->desc)) {
++		dev_err(crg_udc->dev, "Isoc ep, halt not supported\n");
++		return -EOPNOTSUPP;
++	}
++
++	if (udc_ep_ptr->dci == 0) {
++		/* EP0 stalls with a STATUS-stage TRB, not SET_HALT. */
++		if (!halt)
++			return -EOPNOTSUPP;
++
++		return crg_udc_set_ep0_halt(crg_udc);
++	}
++
++	/* A giveback can drop udc_lock while ep_nuke() still owns requests.
++	 * Never resume DMA until the entire cancellation drain is finished.
++	 */
++	if (udc_ep_ptr->nuking && !halt)
 +		return -EBUSY;
 +
-+	crg_udc_recovery_begin(crg_udc);
-+	ret = crg_udc_reset(crg_udc, flags, preserve_enabled);
-+	if (ret) {
-+		crg_udc->controller_faulted = true;
-+		crg_udc->dma_quiesce_failed = crg_udc->hw_dma_armed;
-+		crg_udc_reset_queues(crg_udc, preserve_enabled);
-+		/* Stop or shutdown may have taken over during polling or giveback. */
-+		if (crg_udc->dma_quiesce_failed && crg_udc->rst &&
-+		    !crg_udc->gadget_stopping && !crg_udc->shutting_down)
-+			crg_udc->external_reset_pending = true;
-+	}
-+	if (!ret && !crg_udc->shutting_down && !crg_udc->gadget_stopping)
-+		ret = crg_udc_reset_data_struct(crg_udc);
-+	if (!ret && !crg_udc->shutting_down && !crg_udc->gadget_stopping)
-+		ret = crg_udc_init_ep0(crg_udc);
-+	if (!ret && (crg_udc->shutting_down || crg_udc->gadget_stopping))
-+		ret = -ESHUTDOWN;
++	/* Keep the stopped ring owned by the active dequeue or error recovery. */
++	if (udc_ep_ptr->dequeue_paused)
++		return -EBUSY;
 +
-+	crg_udc->controller_faulted = !!ret;
-+	crg_udc->resetting = !!ret;
-+	if (!ret)
-+		crg_udc->stopped_needs_reset = false;
-+	crg_udc_recovery_end(crg_udc);
++	/* A failed halt cannot be cleared until DMA is safely stopped. */
++	if (udc_ep_ptr->halt_failed && !halt)
++		return -EIO;
++	recovering = udc_ep_ptr->halt_failed;
++
++	ep_state = crg_udc_get_ep_state(crg_udc, udc_ep_ptr->dci);
++
++	if (ep_state == EP_STATE_DISABLED)
++		return 0;
++
++	if (ep_state == EP_STATE_HALTED) {
++		if (halt != 0)
++			return 0;
++
++		/* want unhalt an halted ep */
++		if (udc_ep_ptr->wedge && !ignore_wedge) {
++			do_halt = -1;
++			reset_seq_only = true;
++		} else {
++			do_halt = 0;
++		}
++
++	} else {
++		/* ep state == running or stopped */
++		if (halt != 0) {
++			/* want halt a running ep */
++			do_halt = 1;
++		} else {
++			/* reset a running ep */
++			do_halt = 0;
++			reset_seq_only = true;
++		}
++	}
++
++	trace_crg_udc_ep_halt(udc_ep_ptr, do_halt == 1, udc_ep_ptr->wedge);
++
++	param0 = BIT(udc_ep_ptr->dci);
++	if (do_halt == 1) {
++		/* Stop hardware DMA before updating the ring or giving back. */
++		ret = crg_udc_issue_command(crg_udc, CRG_CMD_SET_HALT,
++					    param0, 0);
++		if (!ret)
++			ret = readl_poll_timeout_atomic(&uccr->ep_running, tmp,
++							       !(tmp & param0), 10, 10000);
++		if (ret) {
++			/* The controller might still own the mapped buffers. */
++			udc_ep_ptr->halt_failed = true;
++			udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++			dev_err(crg_udc->dev,
++				"EP%d halt failed (%d); DMA mappings retained\n",
++				udc_ep_ptr->dci, ret);
++			return ret;
++		}
++		udc_ep_ptr->halt_failed = false;
++		udc_ep_ptr->dequeue_paused = false;
++
++		if (recovering || crg_udc->gadget.speed >= USB_SPEED_SUPER) {
++			crg_udc_defer_trb_reuse(udc_ep_ptr);
++			udc_ep_ptr->deq_pt = udc_ep_ptr->enq_pt;
++			udc_ep_ptr->tran_ring_full = false;
++		}
++		udc_ep_ptr->ep_state = EP_STATE_HALTED;
++		/*
++		 * A failed stop retained old DMA mappings even at HS/FS.
++		 * After a confirmed retry, all those requests can be given back.
++		 */
++		if (recovering || crg_udc->gadget.speed >= USB_SPEED_SUPER)
++			crg_udc_ep_nuke(udc_ep_ptr, -ECONNRESET);
++	} else if (do_halt == 0) {
++		/* clearing ep halt state */
++		/* reset sequence number */
++		if (crg_udc_issue_command(crg_udc, CRG_CMD_RESET_SEQNUM, param0,
++					  0))
++			return -EIO;
++
++		if (!reset_seq_only) {
++			struct crg_transfer_trb *resume = udc_ep_ptr->enq_pt;
++			u8 cycle = udc_ep_ptr->pcs;
++
++			/* The stopped hardware can be partway through a live TD. */
++			if (udc_ep_ptr->deq_pt != udc_ep_ptr->enq_pt) {
++				resume = crg_udc_epcx_get_dqptr(udc_ep_ptr, &cycle);
++				if (!resume) {
++					ret = -EIO;
++					goto clear_halt_failed;
++				}
++			}
++
++			/* Clear halt for a halted EP. */
++			/* NOTE: we must CLEAR_HALT first,
++			 * then SET_TR_DQPTR
++			 */
++			ret = crg_udc_issue_command(crg_udc,
++						    CRG_CMD_CLEAR_HALT, param0, 0);
++			if (ret)
++				goto clear_halt_failed;
++			ret = crg_udc_epcx_set_dqptr(udc_ep_ptr, resume, cycle);
++			if (ret)
++				goto clear_halt_failed;
++		}
++
++		udc_ep_ptr->wedge = 0;
++		udc_ep_ptr->ep_state = EP_STATE_RUNNING;
++
++		/* Recalculate ring space after clearing HALT. */
++		udc_ep_ptr->tran_ring_full =
++			!crg_udc_room_on_ring(crg_udc,
++				udc_ep_ptr->last_trb - udc_ep_ptr->first_trb + 1,
++				udc_ep_ptr->first_trb, udc_ep_ptr->enq_pt,
++				udc_ep_ptr->deq_pt);
++
++		/* Requests queued during HALT have DMA mappings but no TRBs.
++		 * Build them before notifying the resumed controller.
++		 */
++		if (!list_empty(&udc_ep_ptr->queue)) {
++			u32 generation = udc_ep_ptr->generation;
++
++			ret = crg_udc_queue_pending_trbs(udc_ep_ptr);
++			if (ret == -ENOSPC || ret == -EBUSY)
++				udc_ep_ptr->tran_ring_full = true;
++			else if (ret)
++				return ret;
++
++			/* Pending-request giveback can drop udc_lock. */
++			if (!crg_udc_gadget_ready(crg_udc) ||
++			    crg_udc->port_reset_pending || crg_udc->bus_reset_pending ||
++			    udc_ep_ptr->halt_failed ||
++			    udc_ep_ptr->generation != generation ||
++			    udc_ep_ptr->ep_state != EP_STATE_RUNNING ||
++			    !udc_ep_ptr->desc)
++				return -ESHUTDOWN;
++			if (udc_ep_ptr->deq_pt != udc_ep_ptr->enq_pt)
++				crg_udc_knock_doorbell(crg_udc, udc_ep_ptr->dci);
++		}
++	} else {
++		/* wedged EP deny CLEAR HALT */
++		dev_dbg(crg_udc->dev, "wedged EP deny CLEAR HALT dci = %d\n",
++			udc_ep_ptr->dci);
++		/* reset sequence number */
++		if (reset_seq_only &&
++		    crg_udc_issue_command(crg_udc, CRG_CMD_RESET_SEQNUM, param0,
++					  0))
++			return -EIO;
++	}
++
++	return 0;
++
++clear_halt_failed:
++	/*
++	 * The dequeue pointer is untrustworthy, or CLEAR_HALT may have
++	 * taken effect. Retain the DMA mappings until recovery stops DMA.
++	 */
++	udc_ep_ptr->halt_failed = true;
++	udc_ep_ptr->dequeue_paused = false;
++	udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++	dev_err(crg_udc->dev, "EP%d unhalt failed (%d); scheduling recovery\n",
++		udc_ep_ptr->dci, ret);
++	crg_udc_schedule_endpoint_recovery(crg_udc);
 +	return ret;
 +}
 +
-+/* Called with udc_lock held for recovery of a live USB session. */
-+int crg_udc_recover_link(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+			 bool notify_reset)
++enum crg_ep_state crg_udc_get_ep_state(struct crg_gadget_dev *crg_udc, int dci)
 +{
++	struct crg_udc_ep *udc_ep_ptr;
++
++	/*
++	 * DCI 0 is ep0; DCI 1 is unused in the Corigine ep-context layout
++	 * (ep contexts start from DCI 2 for ep1in/ep1out). This is why the
++	 * ep-context array is indexed as p_epcx[dci - 2] elsewhere.
++	 */
++	if (dci < 0 || dci >= CRG_NUM_EP_CX || dci == 1)
++		return EP_STATE_DISABLED;
++
++	udc_ep_ptr = &crg_udc->udc_ep[dci];
++
++	return udc_ep_ptr->ep_state;
++}
++
++u32 crg_udc_index2dci(u16 index)
++{
++	if (index == 0)
++		return 0;
++
++	return (index & USB_ENDPOINT_NUMBER_MASK) * 2 +
++	       ((index & USB_DIR_IN) ? 0 : 1);
++}
++
++int crg_udc_init_device_context(struct crg_gadget_dev *crg_udc)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	int ret;
++	u32 buff_length;
++	dma_addr_t mapping;
++
++	/* ep0 is not included in ep contexts in crg udc */
++	buff_length = (CRG_NUM_EP_CX - 2) * sizeof(struct crg_ep_cx);
++
++	if (!crg_udc->ep_cx.cpu_addr) {
++		crg_udc->ep_cx.cpu_addr = dma_alloc_coherent(
++			crg_udc->dev, buff_length, &mapping, GFP_ATOMIC);
++		if (!crg_udc->ep_cx.cpu_addr) {
++			ret = -ENOMEM;
++			return ret;
++		}
++	} else {
++		mapping = crg_udc->ep_cx.dma_addr;
++	}
++
++	crg_udc->p_epcx = crg_udc->ep_cx.cpu_addr;
++	crg_udc->ep_cx.len = buff_length;
++	crg_udc->ep_cx.dma_addr = mapping;
++	memset(crg_udc->p_epcx, 0, buff_length);
++	/*
++	 * Ensure the endpoint contexts are initialized before making their
++	 * DMA address visible to the controller.
++	 */
++	dma_wmb();
++	/* hw ops DCBAPLO DCBAPHI */
++	writel(lower_32_bits(crg_udc->ep_cx.dma_addr), &uccr->dcbaplo);
++	writel(upper_32_bits(crg_udc->ep_cx.dma_addr), &uccr->dcbaphi);
++
++	return 0;
++}
++
++void crg_udc_init_ep_info(struct crg_gadget_dev *crg_udc)
++{
++	int i;
++
++	/* udc_ep[0] is reserved */
++	crg_ep_struct_setup(crg_udc, 0, NULL);
++
++	for (i = 1; i < CRG_NUM_EP_CX / 2; i++) {
++		char name[14];
++
++		snprintf(name, sizeof(name), "ep%din", i);
++		crg_ep_struct_setup(crg_udc, i * 2, name);
++		snprintf(name, sizeof(name), "ep%dout", i);
++		crg_ep_struct_setup(crg_udc, i * 2 + 1, name);
++	}
++}
++
++static bool is_request_dequeued(struct crg_gadget_dev *crg_udc,
++				struct crg_udc_ep *udc_ep,
++				struct crg_event_trb *event)
++{
++	struct crg_udc_request *udc_req;
++	u32 trb_pt_lo = le32_to_cpu(event->dw0);
++	u32 trb_pt_hi = le32_to_cpu(event->dw1);
++	u64 trb_addr = (u64)trb_pt_lo | ((u64)trb_pt_hi << 32);
++	struct crg_transfer_trb *trb_pt;
++
++	if (list_empty(&udc_ep->queue))
++		return true;
++
++	trb_pt = crg_udc_tran_trb_dma_to_virt(udc_ep, trb_addr);
++	if (!trb_pt)
++		return true;
++
++	/* The transfer event handler consumes the queue head only. Do not
++	 * accept an event for a later request and attribute it to the head.
++	 */
++	udc_req = list_first_entry(&udc_ep->queue, struct crg_udc_request, queue);
++	if (trb_pt == udc_req->first_trb || trb_pt == udc_req->last_trb)
++		return false;
++
++	return !(crg_udc_is_pointer_less_than(trb_pt, udc_req->last_trb,
++						      udc_ep) &&
++		 crg_udc_is_pointer_less_than(udc_req->first_trb, trb_pt,
++						     udc_ep));
++}
++
++void crg_udc_knock_doorbell(struct crg_gadget_dev *crg_udc, int dci)
++{
++	u32 tmp;
++	struct crg_uccr __iomem *uccr;
++
++	uccr = crg_udc->uccr;
++	/* Ensure everything is written before notifying the HW */
++	dma_wmb();
++
++	tmp = FIELD_PREP(CRG_U3DC_DB_TARGET_MASK, dci);
++	writel(tmp, &uccr->doorbell);
++
++	trace_crg_udc_doorbell(crg_udc, dci);
++}
++
++/*
++ * Complete a request and give it back to the gadget layer via the
++ * standard usb_gadget_giveback_request() helper.
++ *
++ * Must be called with udc_lock held and interrupts disabled.
++ *
++ * The request's ->complete() callback must not sleep. crg_udc_req_done() drops
++ * udc_lock before the giveback and re-acquires it before returning.
++ * Callers therefore cannot assume state protected by udc_lock is
++ * unchanged across this call.
++ */
++void crg_udc_req_done(struct crg_udc_ep *udc_ep,
++		      struct crg_udc_request *udc_req, int status)
++{
++	struct crg_gadget_dev *crg_udc = udc_ep->crg_udc;
++
++	if (likely(udc_req->usb_req.status == -EINPROGRESS))
++		udc_req->usb_req.status = status;
++
++	trace_crg_udc_request_giveback(udc_ep, udc_req);
++
++	list_del_init(&udc_req->queue);
++
++	/*
++	 * Only published payloads can still be owned by the DMA master.
++	 * Move the mapping off the request before giving it back. No CPU
++	 * access to the bounce pages is allowed while they are quarantined.
++	 */
++	if (crg_udc_dma_quiesce_unconfirmed(crg_udc) && udc_req->bounce &&
++	    udc_req->first_trb) {
++		list_add_tail(&udc_req->bounce->quarantine,
++			      &crg_udc->dma_quarantine);
++		udc_req->bounce = NULL;
++		udc_req->usb_req.status = -ESHUTDOWN;
++		udc_req->usb_req.actual = 0;
++	} else {
++		crg_udc_unmap_request(udc_ep, udc_req, udc_req->usb_req.actual);
++	}
++
++	if (udc_req->usb_req.complete) {
++		crg_udc_callback_enter(crg_udc);
++		spin_unlock(&crg_udc->udc_lock);
++		usb_gadget_giveback_request(&udc_ep->usb_ep, &udc_req->usb_req);
++		spin_lock(&crg_udc->udc_lock);
++		crg_udc_callback_exit(crg_udc);
++	}
++}
++
++/*
++ * A transfer error must stop hardware DMA before giving requests back.
++ * Keep the endpoint blocked if the stop command fails, so callers cannot
++ * queue more TRBs while old requests still own DMA mappings.
++ */
++static void crg_udc_stop_error_ep(struct crg_gadget_dev *crg_udc, u8 dci,
++				   int status)
++{
++	struct crg_uccr __iomem *uccr = crg_udc->uccr;
++	struct crg_udc_ep *udc_ep_ptr = &crg_udc->udc_ep[dci];
++	struct crg_udc_request *req = NULL;
++	u32 generation = udc_ep_ptr->generation;
++	u32 event_generation = crg_udc->udc_event[0].generation;
++	bool isoc, already_paused;
++	u32 tmp;
 +	int ret;
 +
-+	if (crg_udc->controller_recovering || crg_udc->shutting_down ||
-+	    crg_udc->gadget_stopping || crg_udc->suspended ||
-+	    crg_udc->hw_reset_asserted)
-+		return -EBUSY;
++	if (crg_udc->resetting || !udc_ep_ptr->desc ||
++	    udc_ep_ptr->ep_state == EP_STATE_DISABLED)
++		return;
 +
-+	notify_reset = notify_reset && crg_udc->async_callbacks &&
-+		       crg_udc->gadget_driver && !crg_udc->reset_callback_active;
-+	crg_udc->connected = false;
-+	crg_udc->gadget.speed = USB_SPEED_UNKNOWN;
-+	ret = crg_udc_recover(crg_udc, flags, notify_reset);
-+
-+	if (crg_udc->shutting_down || crg_udc->gadget_stopping)
-+		return ret;
-+
-+	if (ret) {
-+		dev_err(crg_udc->dev, "link recovery failed: %d\n", ret);
-+		if (crg_udc->external_reset_pending)
-+			crg_udc->bus_reset_pending = notify_reset;
-+		return ret;
++	/* Preserve the transfer status through endpoint or controller recovery. */
++	if (!list_empty(&udc_ep_ptr->queue)) {
++		req = list_first_entry(&udc_ep_ptr->queue,
++				       struct crg_udc_request, queue);
++		if (req->usb_req.status == -EINPROGRESS)
++			req->usb_req.status = req->cancel_pending ? -ECONNRESET : status;
 +	}
 +
-+	return crg_udc_restart_link(crg_udc, notify_reset);
-+}
++	isoc = usb_endpoint_xfer_isoc(udc_ep_ptr->desc);
++	already_paused = isoc && udc_ep_ptr->dequeue_paused;
++	if (udc_ep_ptr->ep_state != EP_STATE_HALTED && !already_paused) {
++		/* Block queues while stopping, including on command failure. */
++		udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++		udc_ep_ptr->dequeue_paused = false;
++		ret = crg_udc_issue_command(crg_udc,
++				isoc ? CRG_CMD_STOP_EP : CRG_CMD_SET_HALT,
++				BIT(dci), 0);
++		if (ret)
++			goto stop_failed;
++	}
 +
-+/* A full endpoint recovery also invalidates the gadget configuration. */
-+int crg_udc_recover_endpoints(struct crg_gadget_dev *crg_udc,
-+			      unsigned long *flags)
-+{
-+	bool notify_reset = !crg_udc->disconnect_callback_active &&
-+			    (crg_udc->device_state == USB_STATE_CONFIGURED ||
-+			     crg_udc->bus_reset_pending ||
-+			     crg_udc->gadget_callbacks_active);
++	ret = readl_poll_timeout_atomic(&uccr->ep_running, tmp,
++					 !(tmp & BIT(dci)), 10, 10000);
++	if (ret)
++		goto stop_failed;
 +
-+	if (crg_udc->suspended) {
-+		bool bus_reset_pending = crg_udc->bus_reset_pending;
-+		int ret;
++	/* The controller is no longer reading request buffers. */
++	udc_ep_ptr->halt_failed = false;
++	if (isoc) {
++		struct crg_transfer_trb *pause;
++		u8 cycle;
 +
-+		/*
-+		 * Suspend can be waiting for the callback that called
-+		 * ep_disable(). Give back its requests synchronously. Keep
-+		 * pullup and disconnect notification under suspend's control.
-+		 */
-+		ret = crg_udc_recover(crg_udc, flags, true);
-+		if (!crg_udc->gadget_stopping && !crg_udc->shutting_down) {
-+			crg_udc->bus_reset_pending = bus_reset_pending;
-+			/* -EBUSY means another path still owns the controller. */
-+			if (ret != -EBUSY)
-+				crg_udc->suspend_recovery_result = ret;
++		pause = crg_udc_epcx_get_dqptr(udc_ep_ptr, &cycle);
++		if (!pause || !req || !req->last_trb) {
++			ret = -EIO;
++			goto stop_failed;
 +		}
-+		return ret;
++		if (crg_udc_is_pointer_less_than(req->last_trb, pause, udc_ep_ptr)) {
++			crg_udc_advance_dequeue_pt(udc_ep_ptr);
++		} else {
++			ret = crg_udc_skip_td(udc_ep_ptr, req);
++			if (ret)
++				goto stop_failed;
++		}
++
++		/* Let the completion callback requeue while the endpoint is paused. */
++		udc_ep_ptr->dequeue_paused = true;
++		crg_udc_defer_trb_reuse(udc_ep_ptr);
++		crg_udc_req_done(udc_ep_ptr, req, status);
++		if (!already_paused)
++			crg_udc_resume_paused_ep(udc_ep_ptr, generation, event_generation);
++		return;
 +	}
 +
-+	return crg_udc_recover_link(crg_udc, flags, notify_reset);
++	crg_udc_defer_trb_reuse(udc_ep_ptr);
++	udc_ep_ptr->deq_pt = udc_ep_ptr->enq_pt;
++	udc_ep_ptr->tran_ring_full = false;
++	udc_ep_ptr->ep_state = EP_STATE_HALTED;
++
++	crg_udc_ep_nuke(udc_ep_ptr, -ECONNRESET);
++
++	return;
++
++stop_failed:
++	udc_ep_ptr->halt_failed = true;
++	udc_ep_ptr->dequeue_paused = false;
++	udc_ep_ptr->ep_state = EP_STATE_STOPPED;
++	dev_err(crg_udc->dev, "failed to stop EP%u after transfer error: %d\n",
++		dci, ret);
++	crg_udc_schedule_endpoint_recovery(crg_udc);
 +}
 +
-+static const struct crg_udc_priv crg_udc_data = {
-+	.quirks = CRG_UDC_QUIRKS_DEFAULT,
++void crg_udc_clear_req_container(struct crg_udc_request *udc_req_ptr)
++{
++	udc_req_ptr->buff_len_left = 0;
++	udc_req_ptr->trbs_needed = 0;
++	udc_req_ptr->all_trbs_queued = 0;
++	udc_req_ptr->td_pending = false;
++	udc_req_ptr->cancel_pending = false;
++	udc_req_ptr->first_trb = NULL;
++	udc_req_ptr->last_trb = NULL;
++	udc_req_ptr->td_start_offset = 0;
++	udc_req_ptr->sg = NULL;
++	udc_req_ptr->sg_index = 0;
++	udc_req_ptr->sg_offset = 0;
++}
++
++const struct usb_ep_ops crg_udc_ep_ops = {
++	.enable = crg_udc_ep_enable,
++	.disable = crg_udc_ep_disable,
++	.alloc_request = crg_udc_alloc_request,
++	.free_request = crg_udc_free_request,
++	.queue = crg_udc_ep_queue,
++	.dequeue = crg_udc_ep_dequeue,
++	.set_halt = crg_udc_ep_set_halt,
++	.set_wedge = crg_udc_ep_set_wedge,
 +};
 +
-+static const struct of_device_id of_crg_udc_match[] = {
-+	{ .compatible = "axiado,ax3000-udc", .data = &crg_udc_data },
-+	{ },
++const struct usb_gadget_ops crg_gadget_ops = {
++	.get_frame = crg_gadget_get_frame,
++	.wakeup = crg_gadget_wakeup,
++	.set_remote_wakeup = crg_gadget_set_remote_wakeup,
++	.set_selfpowered = crg_gadget_set_selfpowered,
++	.pullup = crg_gadget_pullup,
++	.udc_start = crg_gadget_start,
++	.udc_stop = crg_gadget_stop,
++	.udc_set_speed = crg_udc_set_speed,
++	.udc_async_callbacks = crg_gadget_async_callbacks,
 +};
-+MODULE_DEVICE_TABLE(of, of_crg_udc_match);
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(crg_udc_pm_ops, crg_udc_suspend,
-+				crg_udc_resume);
-+
-+static struct platform_driver crg_udc_driver = {
-+	.probe = crg_udc_probe,
-+	.remove = crg_udc_remove,
-+	.shutdown = crg_udc_shutdown,
-+	.driver = {
-+		.name = KBUILD_MODNAME,
-+		.of_match_table = of_crg_udc_match,
-+		.pm = pm_sleep_ptr(&crg_udc_pm_ops),
-+	},
-+};
-+module_platform_driver(crg_udc_driver);
-+
-+MODULE_AUTHOR("Axiado Corporation");
-+MODULE_DESCRIPTION("Axiado AX3000/AX3005 USB Device Controller");
-+MODULE_LICENSE("GPL");
+diff --git a/drivers/usb/gadget/udc/crg/crg-udc-trace.c b/drivers/usb/gadget/udc/crg/crg-udc-trace.c
+new file mode 100644
+index 000000000000..ee091708dbe0
+--- /dev/null
++++ b/drivers/usb/gadget/udc/crg/crg-udc-trace.c
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Axiado AX3000/AX3005 USB Device Controller driver.
++ * Trace Support.
++ *
++ * Copyright (c) 2021-2026 Axiado Corporation.
++ */
++#define CREATE_TRACE_POINTS
++#include "crg-udc-trace.h"
 
 -- 
 2.34.1
