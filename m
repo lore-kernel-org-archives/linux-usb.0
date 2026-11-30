@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050744;
-	b=PZofmwbqkGSL+8kJimWZ7rm2o8Oo2wdTjFsdsgQB7ff7RU628qxAJoRjGlYY4q0Q2Isx
-	 jZotDmDXJKuSBiurpLON0NmIR4m6v1x1GPXWKTgmVkff5H+jgHumGeRdgl0io7jFHTgvD
-	 g4PrXcRWllsnu6JnfOdL9UIr/jgxHB/3epGovoU09klJJ2VyNYYrNAYB0DXgMbI2PfLTM
-	 CGdHptOSsXPaROSbcPK2iayhOl86RYJVqzCUfFe+H53Y7w8aul4cooSe68tTKXc4F9GUa
-	 QdvElsRxHPwwq8Pe94Q+AswZzp5zEAe5Xko66pT1ka0zeDpORF1WpoKgVX3nwXDh0Aw==
+	t=1796050900;
+	b=tp8g6KjFOibUNBFeiOtMWpNPLhl80KzsBOwMbAcx9c9NdHz+HumZyNkImIF4Zs9NBnBs
+	 v5HFFdyrY4bCHD/d3hcogSXOVo+rQvAvRRkdgTsylYM3oQfbynaO5PoU+Rqzq2ks/rJ3H
+	 lBqYpjiBAiIK1D2XY2Bkq1QgX5cT1KcBKIJwaSsv2GCkrAnhT35SV4Ixu7yQHDHidAPxh
+	 6TBYxMHM/Kdf1zPNm6cH63C/gX1FkCe2k9hV8jBLykScub3cy3oFHbJn9HrkE+csLii8N
+	 cHzkXyTnB5PBv/uB9gmLK/3Dhm8uTDmEAdArnoG9z6dAK0cCsbI6TOdu8iVlpBrnixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BmBMRFI/Q7mjDar/Ybs7Hgfc7deOZ4lI1edCY0R+hMk=;
-	b=o5S9vcoDRSD43rH6bb14jffKUhpXkq9WY+ILhlUVqDRIPls0UTjx6aWPDQTiJwiyPYGH
-	 RIpm6tNGmeY+zs/cU1fi0hunI6L/UXkaNnD8SNOCarGvrPuJL+00jz1A7jC23ioWaS+QI
-	 +vdrwBKkCVMJ5XQkVoqXBf67YQ13P++7DA9mVnXQe+0wsiChCs2RDKUwPrKpnZuS/rRc0
-	 JHVemGtoLYyHgoWIFbNYsXMltPUvwiRTY0CYry54dz2J20dWMLJz4BhGNQXYeUZXfEK0a
-	 3A/GoP4LI6+DJPX+4RhQ1Ah19KbF1/pB++MRw9Q8LkFyEbKa8s1jmxxT6Q+YoVEVGhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050900;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=khF6m3T3BL/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=;
+	b=CMTqtFj7pvFJLuFNl70xAydTS67B9q2vxRkCarGvs8hJcFOla9I1LbgbeDNWX04QYIdI
+	 ZU7Oc1wGfENkEs/d3bWXBDDd4Q9fU2t34JQpE0X09e83lQMvKoovJ+y5hOR7ZJBhmdjaB
+	 ZBmvrkHDpmO02cSqHDT3qvkL3YM4KcenXfXNJUGKpxF0+1tYFUHFaG2rA/v7kGpyJxcHy
+	 KjC9RKTgwud7TkbDy/STe/z6Otr7DTMvepl4NR2vyJe/7hb558OkBg8cQYeLVs3lRvUSF
+	 /nN9gdWw/ztR/KkuzHAsCiwpOPRfKDk7SemoIZl1/PPyIF1TFyBszt8WOJ1C31k3KtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLJELTR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2AC606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 14:59:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLJELTR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1911F00897;
-	Mon, 30 Nov 2026 14:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050744;
-	bh=BmBMRFI/Q7mjDar/Ybs7Hgfc7deOZ4lI1edCY0R+hMk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BtLJELTRNdwLlmpkX9n+OdGMkjkL9x1aXzL7NNdCbABP5xpVbGAZh9jCoyAekHYJc
-	 sLd6INOQhrAoMoK9gPxQgK9rR8wOT/isKF2qlolhofllh9RlqU26rwbV8Z+vXuQvom
-	 taB+3tryQeEGFgB7uxWNxHTDKqYj2Ytz7KYXY2BhbiW2St1zu4XG+dXiLStLSEzZyF
-	 e5gn+J4eUvPDMAPpKtK/TDDNsI7W7sKHpW2M6zYpNZk1ccfJRPe+VAVTHJjJn4sfEI
-	 bCnZpCNseqSotlaOh5DyL32aj9sCgfXPuumWkpwwYyw0ZcsLd4XWzEBX8BO4pafajd
-	 zbZY6Cbz6cN5Q==
-Message-ID: <sashiko-outbox-241453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: dwc2: Skip HCD PHY setup when a role switch is
- used
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chen-Yu Yeh" <chenyou910331@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130144132.619573-1-chenyou910331@gmail.com>
-References: <20261130144132.619573-1-chenyou910331@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:59:03 +0000
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5BDE606A31C;
+	Mon, 30 Nov 2026 15:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BDE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=khF6m3T3BL
+	/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=; b=xKv5MqeMhWYTgFQGeqa+dcjolb
+	IGZD5vU3wXC2G+s0m55Lt/zC7IyPphlQ2Fa2uoFAgFGdBPkISiagJBCNXKP6t1Pg
+	YqUANgNx9LbzT7OjVAG6L78hwAE7noB/q+RIdzTJSK80SJnmxCbrStuoFSBhcx+i
+	meeFXfKWmI0NNmuGs=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmrgG+jw1r0n1pAg--.23397S2;
+	Mon, 30 Nov 2026 23:01:19 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb resubmission at open
+Date: Mon, 30 Nov 2026 23:01:17 +0800
+Message-Id: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,123 +57,73 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkCmrgG+jw1r0n1pAg--.23397S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ary7trWDWry5tw47GFykZrb_yoW8Zr43pF
+	Z8trWYkFZ8trsIyws8JrsrZa45Can7tF9xZFyxX39IvFnxXw4fKw12grZxtrnxtrWFkryj
+	qFsrtr4UCa90krJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUsg4SUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9reqAAAsy
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: dwc2: missing Signed-off-by trailer in commit message
-  above tearline
-- [High] usb: dwc2: skipping HCD PHY setup in dwc2_hcd_init() without
-  DRD phy_set_mode()
---
+A port that has been throttled keeps TI_READ_URB_STOPPED across close as
+the read urb state is never reset.
 
-commit c46a379897b380450cfb9fdaa8a88e3e6943d4dc
-Author: Chen-Yu Yeh <chenyou910331@gmail.com>
+During the next open(), ti_set_termios() is called before the port has
+been started and would therefore restart the read urb, which is then
+submitted a second time at the end of open():
 
-> usb: dwc2: Skip HCD PHY setup when a role switch is used
->
-> When a USB role switch is registered, dwc2_drd_init() sets the PHY mode
-> according to the default role. Later in probe, dwc2_hcd_init() calls
-> usb_add_hcd(), which initializes the PHY again and unconditionally sets
-> it to host mode. This overrides the role chosen at boot.
->
-> With role-switch-default-mode =3D "peripheral", the controller is forced
-> into device mode while the PHY is left in host mode, so the gadget is
-> never enumerated by the remote host:
->
->   phy phy-3000000.syscon:phy@48.0: set mode 6    <- dwc2_drd_init()
->   phy phy-3000000.syscon:phy@48.0: set mode 5    <- usb_add_hcd()
->   phy phy-3000000.syscon:phy@48.0: set mode 1    <- usb_add_hcd()
->
-> Set skip_phy_initialization when a role switch is present, so the DRD
-> code is the only place that sets the PHY mode. This is safe because
-> dwc2_lowlevel_hw_enable() already initializes and powers on the PHY
-> earlier in probe. Without a role switch, the behaviour is unchanged.
->
-> Tested on Milk-V Duo 256M (SG2002). Besides the "set mode" messages,
-> the PHY state was read from the USB PHY control register 0x03000048:
-> 0x3c0 means the ID is overridden to device, 0x142 means the ID is
-> overridden to host with VBUS enabled.
->
-> 1) role-switch-default-mode =3D "peripheral", Duo connected to a PC
->
->    Before this patch:
->      set mode 6, 5, 1
->      0x03000048 =3D 0x142
->      the PC does not see any gadget
->
->    After this patch:
->      set mode 6
->      0x03000048 =3D 0x3c0
->      the PC sees the g_ether gadget:
->      ID 0525:a4a2 Netchip Technology, Inc. Linux-USB Ethernet/RNDIS Gadget
->
-> 2) role-switch-default-mode =3D "host", Duo on the IO board, USB stick
->    plugged in before boot
->
->    After this patch:
->      set mode 1
->      0x03000048 =3D 0x142
->      usb 1-1: new high-speed USB device number 2 using dwc2
->      hub 1-1:1.0: 4 ports detected
->      usb 1-1.1: new high-speed USB device number 3 using dwc2
->      sda: sda1 sda2 sda3 sda4
->    Unplugging and replugging the stick enumerates it again at high
->    speed.
->
-> 3) Role changes through sysfs, same setup as 1), three rounds
->
->      echo host:   set mode 1, 0x03000048 =3D 0x142
->      echo device: set mode 6, 0x03000048 =3D 0x3c0, UDC "configured"
->      echo device while already in device: set mode 6, 0x3c0
->      echo none:   0x03000048 =3D 0x3c0 (default role)
->
-> 4) dr_mode =3D "host" without usb-role-switch, Duo on the IO board
->    (regression test, role_sw is NULL so nothing is skipped)
->
->      set mode 5, 1 (still set by usb_add_hcd())
->      0x03000048 =3D 0x142
->      /sys/class/usb_role/ is empty
->      hub and USB stick enumerated at high speed, sda1-sda4 present
+	URB 00000000b0fe02b4 submitted while active
+	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0x14c5/0x1790
+	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
 
-[Severity: High]
-The Signed-off-by trailer was placed below the --- separator and was
-stripped when the patch was applied, leaving the commit message without a
-Signed-off-by line.
+The failed submit also leaves the read urb running after open() returns
+and, as the port is never marked initialized, close() will not kill it.
 
-> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-> index 40ab50538334a..98d3b110769e2 100644
-> --- a/drivers/usb/dwc2/hcd.c
-> +++ b/drivers/usb/dwc2/hcd.c
-> @@ -5334,6 +5334,16 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg)
->  	if (!IS_ERR_OR_NULL(hsotg->uphy))
->  		otg_set_host(hsotg->uphy->otg, &hcd->self);
-> =20
-> +	/*
-> +	 * With a role switch, the PHY mode is set by the dwc2 DRD code
-> +	 * according to the role. Without this flag, usb_add_hcd() would
-> +	 * set the PHY to host mode and override the role chosen at boot.
-> +	 * Skipping is safe because dwc2_lowlevel_hw_enable() already
-> +	 * initializes and powers on the PHY.
-> +	 */
-> +	if (hsotg->role_sw)
-> +		hcd->skip_phy_initialization =3D 1;
-> +
->  	/*
->  	 * Finish generic HCD initialization and start the HCD. This function
->  	 * allocates the DMA buffer pool, registers the USB bus, requests the
+Fix this by resetting the read urb state before termios is applied so
+that the read urb is only submitted once, after the port has been
+started.
 
-[Severity: High]
-Does setting hcd->skip_phy_initialization leave hsotg->phy without any mode
-configured when hsotg->role_sw is used?
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org	# 2.6.12
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/usb/serial/ti_usb_3410_5052.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-In this tree, the prerequisite patch adding phy_set_mode() calls to
-drivers/usb/dwc2/drd.c is not present: dwc2_ovr_init() and
-dwc2_drd_role_sw_set() only update GOTGCTL and call dwc2_force_mode(), and
-__dwc2_lowlevel_hw_enable() only calls phy_init() and phy_power_on().
-Bypassing usb_phy_roothub_set_mode() in usb_add_hcd() causes a regression
-where phy_set_mode() is never called on hsotg->phy for either host or
-peripheral mode, leaving PHYs that rely on .set_mode unconfigured.
+diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
+index b3f00e315815..c71f1feac588 100644
+--- a/drivers/usb/serial/ti_usb_3410_5052.c
++++ b/drivers/usb/serial/ti_usb_3410_5052.c
+@@ -653,6 +653,12 @@ static int ti_open(struct tty_struct *tty, struct usb_serial_port *port)
+ 	if (mutex_lock_interruptible(&tdev->td_open_close_lock))
+ 		return -ERESTARTSYS;
+ 
++	/*
++	 * The read urb is only submitted after the port has been started;
++	 * make sure termios processing below does not restart it.
++	 */
++	tport->tp_read_urb_state = TI_READ_URB_RUNNING;
++
+ 	tport->tp_msr = 0;
+ 	tport->tp_shadow_mcr |= (TI_MCR_RTS | TI_MCR_DTR);
+ 
+-- 
+2.34.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130144132.6195=
-73-1-chenyou910331@gmail.com?part=3D1
