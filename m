@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043446;
-	b=jWxLFkm05JcfPtgn0oBe5gWNRLk3lXJMr5Z37EV3j/CnxNAS8ijF6byGEd2qQzc4itEd
-	 pwEBOrVpiR72z28VPPG4maKJr/ws9GKZ7ThXg8wfRGwVUyo3mPiWk+zQYWFxDK4ZDItLe
-	 Po+MnSyQ0Gej8QzjLo5Y6nrMKzI5BZ40wi66fiDxVkSwzvHjAMSh+YUOwZr3EbF2rPyal
-	 8air34ah1ISaZAI9mAhWR6G9uy1mNHmJIBEvYGrKZGLhIgLGrvfZabUF8srD81nkzpo78
-	 CTeZo/Utww0DcJFRRRnOrREHmuMztyIGnEiddZjvvBGeoMa2xQo4blZK5YaBlBvgMFA==
+	t=1796043481;
+	b=jFrccfiO8fqWCjmJb5iautVTWrbYNlZ/P1NqACOyZ9B5S4579MyBXI7ZwqIs6k7pzyOU
+	 apVWVnIosZFfU/wutNo1mBILmim2ISEAIlCy1HTrLxwvsdZ5+32dEPDvCb1JChMJ/si+f
+	 uLfJuCIZZECy/OIhk0MjWRDgypizRjIIThxyZDYHAOqBIMfuzVk1ICA+pByX4OG9mkkx7
+	 4AX6ru4LqJc0PWh9KcieOGOsJCCX5QtaRkbqdSNjUAd7Z1x2pEgtph2tXGmDeZRicyHvC
+	 juuIuxIo4EfzMTNP4UVkfl8miSdUIdZIE3lPHlJ1bADrwfshj55PrPJVTHeFECllsOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043481;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
-	b=aXgoDfwtXm94dADkDDPbYSjEQ0o9YHWW5AEGE59/AyDiupjfSYq6efpVh+CfDx92BA04
-	 7Y3BzNek6NlKYg1H9C8WyXm4H1DY/TAxPIBdRBY4fslH2Ai3pCzqSCq9ZS88OqcrkzZoo
-	 5Ue05reAIrrd/UCe0X0g2vzVCMAmTKIePZKf+3L+R7Ox2c/t5ZMN0aJLv7y4RfdggiaLk
-	 ZS5UVf7J6zKA0DHaEJiT4UpuM++fuLKvUpMFr0DqkGsDUMi0EImqiD/spy10rdtCU5PWS
-	 vS9LuUGyui0BCwaklBhDagNlTedbvcGfiylB3kqPgKJxDdpvyJgBOTNSpKIt9zPiZxA==
+	bh=rqob6+KgtfXwzlePLtlpSPsmJrsggF0mcIs7xw3L/64=;
+	b=yeEkkXmOGkVMySAPMxU+YkQecNLkgsyHhCwoU6SnfxdjC0o22i4OyPZn2BP35J/JuG6e
+	 2lZPW0kYDOtiQa3cntBnpJmpYe5F4ckm1Cc23frap4X5JuE2IXTpCJH/iNG2P5bVLxaYj
+	 G55+iM/hPgix9WXa6WMCS4JtUChGa+qdGkhhEyU31iPNc78QLc1QuUKv2CkIv5aKpLI3C
+	 l6R3BY65cHBajm25UHLelHc0uFfVpJmFLdzay0oXh35AFtYTKSta3B3s7OM3Y83zIDyTE
+	 ZbhtXfQ3UvG0Rq5hhQRXYsn7CjqFFDcGOVrPO7xPEpXCRw0asCMaGHBnNnLyoRKdafA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UVO4tHgl;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="kz/X2QuF";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371DB606A690
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 12:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 371DB606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF26606A32A
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 12:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF26606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UVO4tHgl
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so133034545e9.1
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 04:57:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kz/X2QuF
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso93861385e9.3
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 04:58:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043445; x=1796648245; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043479; x=1796648279; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
-        b=UVO4tHglkJYFzzBIVyQY6Y2v0uVW40TPar7SrLrVsVfqt5reRpcHWg6ubjLnAlhOo6
-         daMXRel+oji164zQeZEwqkyYwJ7wdpE1/+Ht5+OduPQsoW8cDIzGZaBry64JZwhy9fTT
-         wqJWeFmNW88JSWhUt/3UL+XRy+j6KA5d0uo14N4PAWcN7Pfikppk0nId5PgVxI38Qgqj
-         lIr3Yu5+YoWsw0JsHxehegKv85/qHL401BCXQjNuk4tvHFL48fc2r9oZfKDh4pO4/LQE
-         Y/C/MOK0TSPH1Qg3i+qacqTaDFUWS1F7yLZrcYDDIeQR1i/s3mQv2Wbcka3+uFw1Nz+F
-         2toA==
+        bh=rqob6+KgtfXwzlePLtlpSPsmJrsggF0mcIs7xw3L/64=;
+        b=kz/X2QuFosNR9xo+2HG6rcHus1Ppp70eeeFCwFkMhApGHi6bWNOMdUgOLDkFxldygV
+         G9LahwW3H5HhcmActGTdK8HHJIQ+wVx8SgfbOVLJwWDeHSu2rX9p8B7/ybAu8xkrb8+1
+         5NCB0+Q9rPcpq+UK+wkxlOROtGMPizepEwBMEzTMYeMJcgpGTtlrgMm75smT+luKpcR3
+         JeV+Jjgl2275n2jFQm+0z8KsUWmYFFviYN6vhyvhBGHM1LpHLbLGLonMZmZF4MiEJS+0
+         MRR1aiMtp2ebcgKtIKiYaz1IYp68pcAEBsO4jpWWm/VcP4M2nPEompi/KwFez4bCC/RR
+         yR+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043445; x=1796648245;
+        d=1e100.net; s=20260707; t=1796043479; x=1796648279;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
-        b=O4huwLUOOQ80zzbhYR0oIqYHOohLudk9/ArcRoazGb1YskxVAm1FRbzkKy1owu+TXe
-         O+OqznW07OdQ5wggNYRkgyauKWD0j5UFszQk43b3mG3YaPSHG10Eap6b8NDj3RzCd7gY
-         fFsyVKeaXS4vNDqraY11VWDEa+hmG2EsttkCuRRejnimjrtbX97C+6u21X48p5+a8sbh
-         PTaiY/7dOsqK3aq7TsJFT963d6DgnQFFlEZH+SWasiFxOXOrW4gzyVMvbNlLxCU7NiRl
-         m6ccv6BENZc15VyMVJMkfuQvwODxmJxh9cihl1DHtYkaOX/oT+VgKM+RXaq1dqjwnb3l
-         FrOg==
-X-Forwarded-Encrypted: i=1; AL+hErGTkW8+X+UxZbgUdi095S9AKdOlKRSEb02xGWaN2xqGAOrfDkGPo1cxEOL9ItFz1i/CE7KTrdGQZOg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5hc0oKbenAxar+Kcu1L+PnhNS2jaxnAu10qSThf7x/VOXFKan
-	R9sv87uWhwrMFWdOWNJn/L1F41S6Hgvkqd9GoI1jgknHVMn4uzBcDW/A/Yq8aT3V17U=
-X-Gm-Gg: AZFdTZdjNyxhdKTLiyZKqvq7YfAEEgONP8nZ+EjowbeGHnh3oFTAMD080fxubtfRi3d
-	XZANy2cY3T+WoK03ckT1I+3ThuRa4fXvpEMOa33+BOLQr3PbKS4iHyG0oBT1m/s0hLJrh4diYvo
-	eqTQzOXSikYOGhzhqynHOGc7jDWGldDIMbubM3yhALQMXYn0PkxeLh35NRx6+h3k2pMIkXFIJ3l
-	b+dVnAUHldlVTy7DjST46GjHY51Vg18pIamQx1QAC/KQmUDsdOR5yOPDRnSn2mOxQto6i591JHu
-	rnynykalNvulfhx/9KqUQ7eHXSY/cq5ZZ4uapFHCGIbNtBVIKK84VfFz1yacvl/HSVd0oXM7MUO
-	bMm7C0gQg7rKn9HNLGpayAFsq9oTK4K+Q/JsXcBvGWjAGNcxOytTE+RBp3s9tHd4JSYYGSXbw6t
-	lBCqfRf3wAdeXRghG5C4OwNtCB5puou4SYVkiEmlklKvHWEVDf2u2mF/cK5JzidwYA9vJ+P6s4H
-	FOynFIG1bO+zJ8I+v3FKgfMiqaBLq4oWwZnZkzM8BFwo77uRI9vU1agmvaGKX/TcaAB+4CfTKiR
-	0Qs9YKaSQZcVMnsbvvaGFMjoqGGdb5SzrY6nhKLbIi4=
-X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr714235495e9.15.1796043444653;
-        Mon, 30 Nov 2026 04:57:24 -0800 (PST)
+        bh=rqob6+KgtfXwzlePLtlpSPsmJrsggF0mcIs7xw3L/64=;
+        b=ORyLwRgkSijOKQaH1F4AM5Pm3irPITmMLr9DWxD6b8WUtwfCf/03jJCoJe6jao8W5H
+         uTjqMcOXzQlL0hYfuLunOKHiqY+Lch66XbyoTiGQQ7YCnLKRU1nyw0D9ayZ2Z/40Xc4x
+         Ib6TvCNCAmfDS9+jIWvEFsb9/fbO2+RDgVo0hcRvBwx9X99jC2PJ40Pvjqiy4uQilQ+e
+         CzMEdcdnKhg4fY3K70IeMYPfPH3TwY8wEC9OldQ2Fh1vi5UihdARqz+y2HEm3nO+J1vu
+         Ppi1bmK7+EvPsUi040ZuMPNgqeUWBnrLRCNiovyABJ77PQiQeH5jstLUacH2uegR92A5
+         W4Eg==
+X-Forwarded-Encrypted: i=1; AL+hErE5x7La13S28Q6t38beeXYpaZDRt9pYuIMWt1jTbGvkk4av4XVGqd9WWNkt/3llltrnnWLjyJhJcsY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VVdzNE6DsMk8J1M5LuLMWXrMBJg0ky7/LAFT/pmDThrhl+q7h
+	jxuTadtErMMEbBugBZSlFc4EL6a4r///XL9qIULB32FGnRDsUh7S4JYi4qFxsA7SPn8=
+X-Gm-Gg: AZFdTZcYY66wYf+LmkSLhhYY3+DH/+FBVNsjX/wBSZqLfjepDiHGY3b3NZ0ilpxMJ21
+	6GGyq5NqbZlvJsvQ3ylWZQ5VKQjbrhnQqOasN5TSx1JjkVZ02ZYwsXZPhxc8LO0m9QIdxTvBBcg
+	4fLu9xTmGh7BwCyba3JARX4jITOAFNekPjUTwQ1vE0hcTyjrZSVv4dlGRkr1NIkxosCIbG2BVGo
+	Xz3RQ7yKMESr4OVgIpJghqL6nZLqJB24BXwIIgF83bF9KcW9Y5HNAZ80xY0TnRFpP5+n+QGpq83
+	RPuRRrlnldpGW+zY91sCViRZSz0FMB9XsjDmNP52Dw77+cdCtmoszfUiPWiw2sCNKw498k6cqQj
+	oCHY4LEGsJn5HWmlCSPPzQvKDczyez/2BEYoNg/46IfzHB+G9eq0hV8Ykv3ISrLHslX3gmfHDi4
+	Qn8MNf235Kg0+zVEPGOV2IXdALemdpK8vj3AjT2Lqp4LwvtxdE3uDlVFbWCFDi64t+f8xNN7Aaq
+	wTyg5Hxu8b1ROcm6gtsYLsiafFxhCaNH2H6rDBCsZ2NrEo4obYuLd1wkSW+3v4zUaOMOX60dAk8
+	TpP4MLJ/hbPHsgJScdUzhpp53v5RFvbhyuLuVLPGS2jKAJbSvAEsmjUOeHxl8NU=
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr766716155e9.9.1796043479048;
+        Mon, 30 Nov 2026 04:57:59 -0800 (PST)
 Received: from [192.168.0.167] ([109.78.87.255])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm921488755e9.10.2026.11.30.04.57.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm633536115e9.0.2026.11.30.04.57.58
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 04:57:24 -0800 (PST)
-Message-ID: <a2cc4fe3-ae83-4f77-8f28-e38a4ec66417@linaro.org>
-Date: Mon, 30 Nov 2026 12:57:23 +0000
+        Mon, 30 Nov 2026 04:57:58 -0800 (PST)
+Message-ID: <036dc7f1-51e6-44b9-996a-f458a1279723@linaro.org>
+Date: Mon, 30 Nov 2026 12:57:57 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -91,8 +91,8 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] usb: typec: qcom-pmic-typec: switch to SNK_ONLY
- before DISABLE when disabling port
+Subject: Re: [PATCH v2 4/4] usb: typec: qcom-pmic-typec: detach the port on
+ probe
 To: Neil Armstrong <neil.armstrong@linaro.org>,
  Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -100,48 +100,49 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
  Casey Connolly <casey.connolly@linaro.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
 References: <20261125-topic-tcpm-qcom-fixes-v2-0-6fede9a69f6f@linaro.org>
- <20261125-topic-tcpm-qcom-fixes-v2-3-6fede9a69f6f@linaro.org>
+ <20261125-topic-tcpm-qcom-fixes-v2-4-6fede9a69f6f@linaro.org>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261125-topic-tcpm-qcom-fixes-v2-3-6fede9a69f6f@linaro.org>
+In-Reply-To: <20261125-topic-tcpm-qcom-fixes-v2-4-6fede9a69f6f@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 25/11/2026 11:04, Neil Armstrong wrote:
-> Disabling it straight from DRP mode can trigger an over-voltage fault on
-> the VBUS boost, so switch it first to sink only mode for 2ms, then present
-> neither Rp nor Rd, so a connected partner detects a detach in a safe way.
+> The Type-C block may have been left attached by the bootloader, force a
+> detach longer than tPDDebounce so the partner and TCPM start from a known
+> state.
 > 
 > Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 10 ++++++++++
->   1 file changed, 10 insertions(+)
+>   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 11 +++++++++++
+>   1 file changed, 11 insertions(+)
 > 
 > diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index 710acdb9689b..f125ac722e8b 100644
+> index f125ac722e8b..a33903fedfb7 100644
 > --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
 > +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -705,6 +705,16 @@ static void qcom_pmic_typec_port_disable(struct pmic_typec *tcpm)
->   {
->   	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
+> @@ -803,6 +803,17 @@ int qcom_pmic_typec_port_probe(struct platform_device *pdev,
+>   	tcpm->port_stop = qcom_pmic_typec_port_stop;
+>   	tcpm->port_disable = qcom_pmic_typec_port_disable;
 >   
 > +	/*
-> +	 * Disabling the Type-C block straight from DRP mode can trigger
-> +	 * a VBUS boost over-voltage fault, so go through sink only mode first.
+> +	 * The Type-C block may have been left attached by the bootloader,
+> +	 * force a detach longer than tPDDebounce so the partner and TCPM
+> +	 * start from a known state.
 > +	 */
 > +	regmap_write(pmic_typec_port->regmap,
 > +		     pmic_typec_port->base + TYPEC_MODE_CFG_REG,
-> +		     EN_SNK_ONLY);
+> +		     TYPEC_DISABLE_CMD);
 > +
-> +	usleep_range(2000, 3000);
+> +	msleep(200);
 > +
->   	/* Present neither Rp nor Rd, so a connected partner detects a detach */
->   	regmap_write(pmic_typec_port->regmap,
->   		     pmic_typec_port->base + TYPEC_MODE_CFG_REG,
+>   	return 0;
+>   }
+>   
 > 
 
-Needs a Fixes:
++Fixes:
 
-Then add
+Then
 
 Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
