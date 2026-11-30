@@ -1,86 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053397;
-	b=epYZGu4Mtd9f8w1cCFC2nZ+oXDvgE0kxYWYyl1o74hEUpmK2aMsfym1IGH3gGlXfL3/8
-	 8JOzTgm7A4G5+oAKZkTZXk8Pfw6K9KVKWM1OLnifxyhIkiEPdyYNrVzm1slMpyPWMalZV
-	 MrgosD4wsxxpSn5O3K0uWfLC20k5XE3cpYBmbQZj/qjDsi94ZmIjBMg/Z3n15768PlxZl
-	 w36aIhWXS7JuaYtKxarSBJIqFK6yRm5MQETOAaVrfgZj/oo6Ouo8S4SA6q5vqz3XelJMA
-	 w+51i0O8ALHXnk01cFGeSL2MJOyZgcVFMdvtLOb0AJJiQxpHNquvAqhfS1TPJ7ydJeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053397;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
-	b=yHpu+6rHwZl9qI98umTeY/2zDcQU60A0iBiQKKAwlZ4xmZBKpyXJ0SufeureYF+D4uOt
-	 +j3BJ846iEx0DnsSJ9/sRu7ajceyM+pxPtTrC8Cd8oo+mtbbXqV0AcuiNebUe/00KvVyI
-	 6ibPRj1t6FkIPHZe2aaXQSgjU8GDqhEnEKou0SO3BLOaLsFChB/2pk3qG+Z1R9n+R9dXA
-	 N7i3kgYf/I/ur3Wd5qAGD031N25qygRj4vy5F8MLrsp4kf0uc43wU6H3RHSVLxAUkXDAJ
-	 2pu77hd2oz7mSHEgyZToWilgz4VsbfRMj61n+GQuhtbbBZaqU4I9oeSi3aUHzFZoBgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99944606A31C;
-	Mon, 30 Nov 2026 15:43:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796053397;
-	b=efg5lSwjvPxzUUV4tKjvut3IwgVmNIeiAo1kn7yO62dFjdFbkRFNzKLyTrwXmBqEZahh
-	 UDKPHubNa/JbHHzviHmnr13iyP7EzMqxVeFoDqfn7toH1AFfFMGK4aMLzR3g07hz0WDSq
-	 Mzm2rzeAb61IKEXIXoOz42HP4ntdtnxQc27DQNGdob9QxSk/3H2ZnWqI99LP5XrYY4R3Z
-	 RIiF3bX17KpDL9gm2PENErjeDK7RJ3qIs4l98HhL5v+v1JhYeqePJQfyky7Ajp08hSaHk
-	 UrVrBIidcp/K2Ku9yN4yFaQT+jjdiD1Rt+piI6Aknd7kNJd9pVpIc371uIzs13YEeEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796053397;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
-	b=DjQ7uhxJWzyq55z/pme+TyFe0fCSPr75nERtKreE/meB6FtOMBwpjYak9uoqsjLoHI9W
-	 e+M2FmaU/EWMjqFeGNfcjxrguBrjhgpJ8AExf15gaMbe+Yvma9yd4ckrwYSU989372jAa
-	 kqGjbGEzniHXUisQafveVHvcO1gha+nB/9ezk3wAsQOFwVzDVL4oULQaTjDSN05VQuguv
-	 WzLvDbgxHNsBSSl/dODuHOjXbxjfVTUnzZsdFQW9ZMRpypfz+/AfAnqytpYlGAKewoD6x
-	 0g7z9SEymoYKcEJOeVN6lkWaRM6OWjQ+Po+giZafTJu2pZYXgFD/mKiT5ttzp9GFVzQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053847;
+	b=t0wFxuKl7vpe8h3G8u26UqwJ5NW9ouACS53C7J+yN6d95M0VfG5CfFW6MYHP5kvAJgbK
+	 F5q3cm6pklVFUDgyyTDnQGiIcy3vKjW4BYJ6FtsvgDmdoTeTNNH6cBzJ6qz7dUBUo4uB1
+	 44+pZ7swbxZD+hWJvWfeGqxefUuftiR/2SHPJO7bfQBNtRDNvIz+AUlyY4U0kBL5qCKn4
+	 uth1rK7uu9QW07OTEne+FHveL7KDIgRRp9t0qU0orOosaY+LfcwJm/EMscc9QF/d4ZDym
+	 M8SL3Zj4R5p+Dct1/ZvSiG1qZ1+3ze+qbIxDe652MloQYAeMU+m3Yyx1E8A+de5pYaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053847;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
+	b=UpluUxifORgAUS5bXNhx4uRNMJtFMlo08Puh9MiQqdMz+ckjTAkutQCzTVtXqymK+f7T
+	 qjYXTbQtjt1jRur9jrYaAEqdbCLLZThfjNz8hzwOs+cW7QeuW1bxeV65p1AnBR5sTYZPo
+	 apIR3RjD/8w44aR5IomppC0s36cZXIlbJUzS36KQxgqbrNR6FsGAtDIqY8OAozEPmzBqw
+	 6NyRNg4yYdGuOwniUvnMhEEMdaWDNxAqrPEf8DRugKF8ZqCBZNJ5shac34CiJxq7YfLpc
+	 xOclvl+FRGdF2kFOUjBGjKmIc2CLoAzVlqBMkxDiiYFJuBdamb2mLQJ1TQw8s4H9R4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q04weosk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=22NbcSyt;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8389C1F00923;
-	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053397;
-	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=TudfQ1iZurgdFBSDTNFx4aGWirDIqkzp/1+bwL+9sR3nt2e5oGoMlTMAZLMPlACmz
-	 1rwCjwHuLSNVMHdqWMwXCK2W4qJJHWak8T3EX0c2hfFzrOqsVCcfA74We+ELOtf6ta
-	 NiWR8l9MOA4Rz6NqNEFG+AlQJxbmr1hIwN3RDfQWryq4oiG5n7ZSUCJlwcpQg2mKQl
-	 94aX3w5kBepLYEvCJiwoH8pGyw7h58lArGsZIcI7TxXIK94sv2wLXffXMTlY5tCCIE
-	 heVj9no0FKnfBd3bsbh1NPQddJ143PVa7Rrlbw8UDxXIg6biAF7NRLe6Kws5hv4zdq
-	 jbqX+tOokzGYQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1432C4E934;
-	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
-Cc: hdegoede@redhat.com, sven@kernel.org, j@jannau.net, 
- Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-Date: Mon, 30 Nov 2026 15:43:06 +0000
-Message-Id: <20261130154304.90482-3-iasnezhkov@gmail.com>
-In-Reply-To: <20261130154304.90482-1-iasnezhkov@gmail.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A80606A31C
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 15:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A80606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q04weosk;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=22NbcSyt
+Date: Mon, 30 Nov 2026 16:50:42 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796053845;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
+	b=Q04weoskDjeyrQkFB/yNoPmjskClbcjf2MLa5hg9IYy5W9H2gvDfffCiL5TBndqI1Txv8z
+	Pd3i9ufWbkC31bnc6NTCUJ7z2lrooeGyi2s6KOxrc7PlM252FL0PrBEAY4mjQn2LgGYfME
+	M25D5pk8S9dpdJOMv3akFSbmYXAnBTup6e9/jgmfMWcb6Gl7BXGRrDcDE8cyBymejzck7e
+	9Y2/+fagJ7j8skAYxXvbf/ySHP3TXXc85ZEfJBDNkuPz+fd/eRH4eKsXQDBQA8DsdekExA
+	PTkrWYVP/7A9GTYvLZ3uGGryLj0TDIv2HCD8Q9sxvocDA9r4eVLnbIq1FivA/A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796053845;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
+	b=22NbcSytU+P/QKZSiEo2tBwCB/6SrcV+F9E+9gvIpV5Hpk7Efj3L/2K5Vz0HvkP2BZcLJn
+	I07j2b/yznVuzgBg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Juan Yescas <jyescas@google.com>,
+	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
+	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v2 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
+ vbus when sourcing
+Message-ID: <20261130155042.X_WiOm-k@linutronix.de>
+References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
+ <20261125-max77759-wait-v2-4-9914b985c00b@linaro.org>
+ <aw1uKNpHqBP62jeF@black.igk.intel.com>
+ <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
+ <aw2Ys_-rHqdv_rMZ@black.igk.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,123 +86,24 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053384; l=3149;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=qXzjBP76llt9RP0PtElyV4OoBYbjVPNqnTxyLr5UEE0=;
- b=AvrsZ9lSpDiEDOmnAmtoIOVGx1S6aFPX3m7nH+bg/+thjmi7C6tQsA6vR3FlnIxx5xtC9vjX+
- Xpy+hEkyuBQBE8IUmylLHXd4wAtoasoOiR/5NrXpK5PsHNrm/Xi4Ge/
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reply-To: iasnezhkov@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <aw2Ys_-rHqdv_rMZ@black.igk.intel.com>
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+On 2026-11-30 16:39:31 [+0100], Heikki Krogerus wrote:
+> If you disagree, and think that the Cc stable line is unnecessary,
+> then you need to update the kernel documentation. You can explain why
+> the Cc stable line is not necessary in the commit message for the
+> patch where you update the documention.
 
-usb_role_switch_set_role() and usb_role_switch_get_role() check
-sw->registered outside sw->lock, while usb_role_switch_unregister()
-clears sw->registered without acquiring sw->lock.
+The official documentation states that you should Cc: stable@=E2=80=A6 for
+patches which should end up in a stable kernel and the Fixes: tag helps
+to figure which kernels are effected.
 
-A consumer can observe sw->registered == true, be preempted before
-acquiring sw->lock, and still invoke sw->set() or sw->get() after
-usb_role_switch_unregister() has returned and the provider driver has
-torn down its state. Likewise, an in-flight callback already holding
-sw->lock is not drained before usb_role_switch_unregister() returns.
+In reality patches get backported even without the Cc: stable@.
+Therefore people might drop it but
+Documentation/process/stable-kernel-rules.rst states that a 'stable tag'
+should be added.
 
-Move the sw->registered check inside sw->lock in both
-usb_role_switch_set_role() and usb_role_switch_get_role(), clear
-sw->registered under sw->lock in usb_role_switch_unregister() so new
-callbacks are rejected and in-flight callbacks finish before teardown
-proceeds, and document the lock-ordering contract on
-usb_role_switch_unregister().
-
-Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Changes in v3:
-- Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
-- Move the AI coding assistant note below ---.
-
-Found and drafted with an AI coding assistant.
-
- drivers/usb/roles/class.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
-index edec139..ce23e95 100644
---- a/drivers/usb/roles/class.c
-+++ b/drivers/usb/roles/class.c
-@@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
- 	if (IS_ERR_OR_NULL(sw))
- 		return 0;
- 
--	if (!sw->registered)
--		return -EOPNOTSUPP;
--
- 	mutex_lock(&sw->lock);
-+	if (!sw->registered) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
- 
- 	ret = sw->set(sw, role);
- 	if (!ret) {
-@@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
- 		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
- 	}
- 
-+out:
- 	mutex_unlock(&sw->lock);
- 
- 	return ret;
-@@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
-  */
- enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
- {
--	enum usb_role role;
-+	enum usb_role role = USB_ROLE_NONE;
- 
--	if (IS_ERR_OR_NULL(sw) || !sw->registered)
-+	if (IS_ERR_OR_NULL(sw))
- 		return USB_ROLE_NONE;
- 
- 	mutex_lock(&sw->lock);
-+	if (!sw->registered)
-+		goto out;
- 
- 	if (sw->get)
- 		role = sw->get(sw);
- 	else
- 		role = sw->role;
- 
-+out:
- 	mutex_unlock(&sw->lock);
- 
- 	return role;
-@@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
-  * @sw: USB Role Switch
-  *
-  * Unregister switch that was registered with usb_role_switch_register().
-+ * Callers must not hold locks acquired by the switch's ->set() or ->get()
-+ * callbacks.
-  */
- void usb_role_switch_unregister(struct usb_role_switch *sw)
- {
- 	if (IS_ERR_OR_NULL(sw))
- 		return;
-+	mutex_lock(&sw->lock);
- 	sw->registered = false;
-+	mutex_unlock(&sw->lock);
- 	if (dev_fwnode(&sw->dev))
- 		component_del(&sw->dev, &connector_ops);
- 	device_unregister(&sw->dev);
--- 
-2.54.0 (Apple Git-157)
-
-
-
+Sebastian
