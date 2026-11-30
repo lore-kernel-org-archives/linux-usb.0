@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032805;
-	b=YBp+ceUKMx78/W5PaD7o2lFRUTBlWo3lecgwO/c41FUvNTMUC/mUNXSQIyICjh23+qS3
-	 WQbsmNznAYkdgUcunT1wAbWmRnngbKuZKp+t+AH0cSFaPMWRwGHpEglDU/pSeB5DBXz94
-	 pWTbEDzEzPMZm88/sf0qwMBP4UKLo8KI3LJT3bznNAZAQFCOI4XYXCSyJ4sf1q9AZJOnQ
-	 qR4JJb3Oas7+C9OfKbvUd5QC54VbSW4nMf6rfxqlkCqfAnEamomoHAoHE+FolQ1EBVjn9
-	 Yy5tisFm6gJojJT+L3XzhkOj26yAR4jq1G/8+nVkuq1lOAG5UulHSHV4Ofik7v8E4pQ==
+	t=1796033727;
+	b=umCS1/pL1rpPqbWSiAZaNkIlFCNSyHTLmY+wdJM1qA/K0dk0HUXFBHwlSmNxBR7J6Bmq
+	 qTzcW0ptT0bFCFs0K/hMMEIIRxSNejk9mmJss7yGODyqUzQM6OOmq6dRXNV4wB45MYhQo
+	 6VmFMjCLJvbZ7LsxL/DrDlS/TLIjDDmNjmYMxGW+d5e1Pw/rDMVhPkVPz5R+1xcbB9jpA
+	 3tvY4xABiBeDhLuQ/jNsY8vI8psuW1udJXOt5ZW9UGwXT9vR7EzGU4WY0kR2XnuY6oAa0
+	 8IJ9dR0kbiZs+gdbND8Q8dUincP9/tH3IbL9l+6DdK3mQWEeadbxPC34cOsk7l7+P7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032805;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=r9VBV8AzkqW7Jlaxy1z8nMMr8UJc7xT2TY2Fg2KarU0=;
-	b=ye8DhO8xsfjsLwLETWpq4qhqoNKCGkhjHVMRao/bk1pTNNZp6gv8nuxg3iyJiv0n7isi
-	 yqeyyvmn4VL0Od1XPQA4fIG2HHM3b6eI4RZTi41D2dD2FfsAquxS39M+bblHBI12JP6Wa
-	 ifjaa8xBFy9fv+hFdqzF7U1APgrEwoi1Tu1AYDnud99yx4AkIhAHi/O/fwIs5eV4BmLy/
-	 VvO0T5BniSx+u53C8rnw0udwVP6K5e7Gy67S0sM3R8cFnE+X6ptChQk8bX3BXE/OKxK9p
-	 lA5p3xeilNNTFoSSE6Kd4o7zeVvMOkA+wKmd1akitGL1+ohEugSCsgUB7dP9D9pg5oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033727;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=podDcgyf5QLrhlz/zCKHvTEUR8VwRhcO4rhlAxKhVnM=;
+	b=hLBpPF9XagZeUkuCdXZ4Wbr1r0Ng1dHQA16Ffga81uKMXVolDOkWEoG3BQdGB8sgB4uD
+	 x6ZlR3V+11g4Jm5Wn5h8okUgS0Te8M5D99vL6VG0ylS8gZ6Ph/SXEj0QXb2ytDT8ZH9B9
+	 44BXCOlCl9/DTvRyMA9pR7TktNIXPJiEUUWOV/6b9xU2IGx3n07s6QUdt/8vtM1x4kaMr
+	 h/9WW4rWsR79kZ9m+M5pCMHW9F2QrMuMr+/FhZd1sju1eyxwBsk/o2HZjcF4WnmcIMq0F
+	 q5aG4FesbGfvxj422wWRSl9Sxuf6THMdhxP1QJhNhlsK+AgIbOr/gjNm3VFJ5ZpS7JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F89B606A31C;
-	Mon, 30 Nov 2026 10:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F89B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=r9VBV8Azkq
-	W7Jlaxy1z8nMMr8UJc7xT2TY2Fg2KarU0=; b=0fNct6Bjc4nt0n6M1rdxK3h9BS
-	YdSjv+003+kIzY34XfIcnseTxbbubbBOLqEmomtQ2aK/TPxWroxKuXCjbg/e7oUr
-	CUctxfM0EBtaql246OqHD3DFEGQKJrBt/5DbKa3weYO4U450VydTil4Ibk6p7oZJ
-	VqffYEavRfCArhqXQ=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmTgQYSQ1r96ZoAg--.51002S2;
-	Mon, 30 Nov 2026 17:59:53 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] USB: serial: kobil_sct: fix URB submitted while active
-Date: Mon, 30 Nov 2026 17:59:51 +0800
-Message-Id: <20261130095951.7095-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLo6styM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA74606A320
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 10:15:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLo6styM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A791F000C1;
+	Mon, 30 Nov 2026 10:15:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033726;
+	bh=podDcgyf5QLrhlz/zCKHvTEUR8VwRhcO4rhlAxKhVnM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PLo6styMNWSlYRhffBaMrXATVUwkFPET53ohK5sp5QoxbjyoDNZpfjVYUqbuLbEzm
+	 YeEPq3EPUVfCBspyZW3cVzCDr1XH7S03dA73fVgoF5RMnMNtzbHfzbrdWMXowEjSJB
+	 m3cQOozvFFSROPc1V5sz5qZSzqY8DiSmAI7X/WoLMElFFXTLROuiCRpZSwKIIMbMxM
+	 WpU7CDnbKNdvZ1m5B7sKSYRCnUoHP1D0bmc4oDYYIYMVZIIxof7nh9XW/P/XWL5lNo
+	 B4/U/xE39rPLcvD5uj8a7SjlZjbFx3rM2/w9u6hbFgwJQ8JcG7xzrET4yFaa6ULFYo
+	 0yE6gdOmwOq5w==
+Message-ID: <sashiko-outbox-240835@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] USB: serial: kobil_sct: fix URB submitted while active
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261130095951.7095-1-25031212351@stu.xidian.edu.cn>
+References: <20261130095951.7095-1-25031212351@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 10:15:25 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,109 +58,165 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmTgQYSQ1r96ZoAg--.51002S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW5Cw18pF
-	WYg3y5tFWDXrsFgFnxJr4jvF1Yvw4kAFy7GFy7K3y3Zr43t3WSka4Skw1avry5K3srJryS
-	vFWqyFW5G3yUC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0njj3UUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sMQkyYmgAAsu
 
-kobil_write() splits a command block into interrupt-out URBs of at most
-the endpoint packet size and submits the same port interrupt-out URB in
-a loop, sleeping 24 ms between submissions. The completion handler is
-empty, so nothing guarantees that the previous transfer has finished
-before the URB is reused.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] usb: serial: kobil_sct: sleeping in non-sleeping tty write
+  kobil_write()
+- [High] usb: serial: kobil_sct: missing locking in kobil_write() across
+  sleeps
+- [High] usb: serial: kobil_sct: use-after-free of priv in kobil_write()
+  on disconnect
+- [Medium] usb: serial: kobil_sct: unchecked urb->status and errors in
+  kobil_write()
+--
 
-A device may delay or NAK a packet, in which case the URB stays active
-and the next usb_submit_urb() call triggers a "URB submitted while
-active" warning, after which the packet is silently dropped. The driver
-also rewrites the transfer buffer and length of an URB that may still be
-in flight.
+commit 4bb7c45b6bb59969ecfdd3b8714328e15e165214
+Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-Wait for the URB to complete before submitting the next chunk and stop
-sending the block if submission fails or the transfer times out.
+USB: serial: kobil_sct: fix URB submitted while active
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/usb/serial/kobil_sct.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+This commit adds a completion to wait for each interrupt-out URB transfer
+to finish before reusing the URB for the next chunk in kobil_write().
 
-diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
-index 4a622cf8e6ae..a614a5cc0230 100644
---- a/drivers/usb/serial/kobil_sct.c
-+++ b/drivers/usb/serial/kobil_sct.c
-@@ -105,6 +105,7 @@ struct kobil_private {
- 	int filled;  /* index of the last char in buf */
- 	int cur_pos; /* index of the next char to send in buf */
- 	__u16 device_type;
-+	struct completion write_done;
- };
- 
- static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
-@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
- 	priv->filled = 0;
- 	priv->cur_pos = 0;
- 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
-+	init_completion(&priv->write_done);
- 
- 	switch (priv->device_type) {
- 	case KOBIL_ADAPTER_B_PRODUCT_ID:
-@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
- 
- static void kobil_write_int_callback(struct urb *urb)
- {
-+	struct usb_serial_port *port = urb->context;
-+	struct kobil_private *priv = usb_get_serial_port_data(port);
-+
-+	complete(&priv->write_done);
- }
- 
- 
-@@ -311,9 +317,23 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 			port->interrupt_out_urb->transfer_buffer_length = length;
- 
- 			priv->cur_pos = priv->cur_pos + length;
-+			reinit_completion(&priv->write_done);
- 			result = usb_submit_urb(port->interrupt_out_urb,
- 					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
-+			if (result) {
-+				dev_err(&port->dev,
-+					"%s - failed to send write URB: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
-+			/* Do not reuse the URB before the transfer has completed. */
-+			if (!wait_for_completion_timeout(&priv->write_done,
-+					msecs_to_jiffies(KOBIL_TIMEOUT))) {
-+				usb_kill_urb(port->interrupt_out_urb);
-+				break;
-+			}
-+
- 			todo = priv->filled - priv->cur_pos;
- 
- 			if (todo > 0)
--- 
-2.34.1
+> diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sc=
+t.c
+> index 4a622cf8e6aed..a614a5cc02308 100644
+> --- a/drivers/usb/serial/kobil_sct.c
+> +++ b/drivers/usb/serial/kobil_sct.c
+> @@ -105,6 +105,7 @@ struct kobil_private {
+>  	int filled;  /* index of the last char in buf */
+>  	int cur_pos; /* index of the next char to send in buf */
+>  	__u16 device_type;
+> +	struct completion write_done;
+>  };
+> =20
+>  static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
+> @@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *p=
+ort)
+>  	priv->filled =3D 0;
+>  	priv->cur_pos =3D 0;
+>  	priv->device_type =3D le16_to_cpu(serial->dev->descriptor.idProduct);
+> +	init_completion(&priv->write_done);
+> =20
+>  	switch (priv->device_type) {
+>  	case KOBIL_ADAPTER_B_PRODUCT_ID:
+> @@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+> =20
+>  static void kobil_write_int_callback(struct urb *urb)
+>  {
+> +	struct usb_serial_port *port =3D urb->context;
+> +	struct kobil_private *priv =3D usb_get_serial_port_data(port);
+> +
+> +	complete(&priv->write_done);
+>  }
 
+[Severity: Medium]
+Should kobil_write_int_callback() or kobil_write() check urb->status
+before sending the remaining chunks?
+
+Completing priv->write_done unconditionally means that if a transfer fails
+or kobil_close() kills port->interrupt_out_urb (completing it with
+-ENOENT), kobil_write() treats the chunk as sent and keeps submitting
+port->interrupt_out_urb (and then port->interrupt_in_urb) after close.
+Also, when usb_submit_urb() fails or wait_for_completion_timeout() times
+out, kobil_write() breaks out of the loop, resets priv->filled =3D 0, and
+returns count as if the whole block succeeded.
+
+> @@ -311,9 +317,23 @@ static int kobil_write(struct tty_struct *tty, struc=
+t usb_serial_port *port,
+>  			port->interrupt_out_urb->transfer_buffer_length =3D length;
+> =20
+>  			priv->cur_pos =3D priv->cur_pos + length;
+> +			reinit_completion(&priv->write_done);
+>  			result =3D usb_submit_urb(port->interrupt_out_urb,
+>  					GFP_ATOMIC);
+> -			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, re=
+sult);
+> +			if (result) {
+> +				dev_err(&port->dev,
+> +					"%s - failed to send write URB: %d\n",
+> +					__func__, result);
+> +				break;
+> +			}
+> +
+> +			/* Do not reuse the URB before the transfer has completed. */
+> +			if (!wait_for_completion_timeout(&priv->write_done,
+> +					msecs_to_jiffies(KOBIL_TIMEOUT))) {
+> +				usb_kill_urb(port->interrupt_out_urb);
+> +				break;
+> +			}
+> +
+>  			todo =3D priv->filled - priv->cur_pos;
+> =20
+>  			if (todo > 0)
+
+[Severity: High]
+Can kobil_write() sleep in wait_for_completion_timeout() and
+usb_kill_urb() inside the tty write callback?
+
+tty_operations->write may not sleep (note the GFP_ATOMIC passed to
+usb_submit_urb() right above, added in 191252837626 ("USB: kobil_sct: fix
+non-atomic allocation in write path")).  Callers such as gsmld_write()
+invoke tty->ops->write() under spin_lock_irqsave(&gsm->tx_lock, flags),
+and usb_console_write() calls serial->type->write() from atomic printk
+context, so blocking on priv->write_done sleeps in atomic context.
+Subsequent chunks should be submitted asynchronously from
+kobil_write_int_callback().
+
+[Severity: High]
+What prevents a concurrent kobil_write() caller from entering this loop
+while the first caller is blocked in wait_for_completion_timeout()?
+
+tty_operations->write can run in parallel, for example when
+tty_send_xchar() (taking tty->atomic_write_lock) runs concurrently with
+N_TTY commit_echoes() -> __process_echoes() -> tty_put_char() (taking
+ldata->output_lock).  Because priv->filled and priv->cur_pos are only
+reset after the while (todo > 0) loop finishes, a second caller sees the
+complete-block threshold already met and enters the loop while the URB is
+in flight:
+
+CPU0                                  CPU1
+kobil_write()
+  reinit_completion(&priv->write_done)
+  usb_submit_urb(interrupt_out_urb)
+  wait_for_completion_timeout(...)
+                                      kobil_write()
+                                        memcpy(interrupt_out_buffer, ...)
+                                        priv->cur_pos +=3D length
+                                        reinit_completion(&priv->write_done)
+                                        usb_submit_urb(interrupt_out_urb)
+                                          <-- submitted while active
+
+Because todo is local while priv->cur_pos is shared, concurrent iterations
+also advance priv->cur_pos past KOBIL_BUF_LENGTH and read out of bounds
+from priv->buf[].
+
+[Severity: High]
+Can usb_serial_disconnect() free priv while kobil_write() is still blocked
+on priv->write_done?
+
+CPU0                                  CPU1
+kobil_write()
+  wait_for_completion_timeout(
+    &priv->write_done, ...)
+                                      usb_serial_disconnect()
+                                        usb_serial_port_poison_urbs(port)
+                                          kobil_write_int_callback()
+                                            complete(&priv->write_done)
+                                        device_del(&port->dev)
+                                          ...
+                                            kobil_port_remove()
+                                              kfree(priv)
+  /* wakes in do_wait_for_common() */
+  spin_lock_irq(&priv->write_done.wait.lock)
+  todo =3D priv->filled - priv->cur_pos <-- use-after-free
+
+An active write holds tty->ldisc_sem, which pins struct usb_serial, but it
+does not prevent device_del(&port->dev) from unbinding the port device and
+freeing priv in kobil_port_remove() as soon as usb_poison_urb() completes
+port->interrupt_out_urb.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130095951.7095=
+-1-25031212351@stu.xidian.edu.cn?part=3D1
