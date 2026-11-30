@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031252;
-	b=sA/5z6yNHsbEb2u9J00pgjylyNvT/yaFmxtb0fxdDD2uqCKkyIYTDqIhfl/qgVKfeS8j
-	 9Wh7mOkgDY1bTjSvWpfA8EjUmGw7s8PL6BBlZAA+AE8BLuLaeMCDnebiDF8i/Ayi4Xlor
-	 qIHAMmnryRlFXgujv391FOf2UEwfXRDAKfvQCZIyCBUQe77+9udNX9oHsfRYi7eDarTSc
-	 G+ScDqBhBwA7Fcc5056gXO6sTifbNB01QmUdxs7ZutoFNfAACtpPraHK2iA4d5ZSSQ237
-	 sCPKdE87Zs+IYCMCdUN41xkItYPE1AEKNYsfGUsjISYz4jxNdfaVdjkDLHUL8nP0yow==
+	t=1796032252;
+	b=URoWd0KQPjgmn3Ngc7Yc3cTPOEupTvUMJEJ6wqGt6FoH+6iLk1rdJ8E058BULH2ZqCsB
+	 0Lvrbw1f8Jub8ORKFdoH344/HxHXGlC7CJ6tm4TnXrMgKAW8DC8OguOIjCaT6P61NUXvH
+	 WBXc5nTfcGjx5iVS3LVUL9pc9GbY4L+9PpcDojWO6Ncw2x5GmbLWPPaHz5hXjEMWgX7E/
+	 uTkyevISBwt7YecuOv1355vzSyqlAGMj+Nu96pmCDo/Zj8XqUILlJWp1enuSvH3CNYwNi
+	 XEoDXSey8WMSGLuQYs8ufbrVroTIQrK5+rU95/i/ow2DTtuJd3pmMqg42Co4+PD1ETA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-	b=30nYNSal5dfN72rOiYAUg0hw9PUPo5I2EzWBRic/eotBWlDYwOZEDVehDxei01qaY+xo
-	 J7i7qnczSEKjxfi7eZ/N30uLEuoUaDs515S1h1ATWuE33X9VrJ5Iiq6IXJgFnHdHU8PYv
-	 7PtRizf4CT6eD8lFKHp8gjcql4NrvrYS+/1orvMDtRNyULrKISX/LnuHVj3sac+pHTnOX
-	 G1t+M0nAH33RU3mJ+Omw23vQBibyJkcQqxBaGL870d3XIqwBpLKvO1kkC2UbkH0O5RV7K
-	 94YOgCePtmFH8skipH1vVNhZ7KH6cAUHcf0S9CnEi/HC3084HDzNYgp88MQB9hVlGlA==
+	bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+	b=buXPLq9INU6oxvPv70T/WhLdwU4p731eGMnXhVoGcqWM3A73dgdt71nwTrEwg3Whalds
+	 Jir8EBKeLGoHL01pfeeBvIP31OOLqFu2a/hE8f+SzPgyWcbV+6UvSb9InY8YWe86a3VKC
+	 EqAru46h0/Uaax9vX+XiBzXBFO4WSV7Pvaos6R1O5WfbuXMDzs8DS0shhE480MfgI8c1W
+	 nB0G6x/rIGcr3JshXN+/69pidbyyGgI+dfvSXaUM5rL6HsXEks2ChxQ+ELXB2JkAvEgod
+	 a9nSgy6NGaYvc08Jifjwrc4ak+iY9lCNndHkQUWIZT8GgXBkasnbtI5PQq0f3PPVY1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvrdIeuV;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvsT7Tcu;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D91E606A683
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 09:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D91E606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEB7606A6B8
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 09:50:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEB7606A6B8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvrdIeuV
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cde5a7d79b0so5204435a12.2
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 01:34:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvsT7Tcu
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386cf1041cdso9074946eec.0
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 01:50:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796031251; x=1796636051; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796032251; x=1796637051; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-        b=BvrdIeuVLzjWM6pFE52v1m16wA4Mo2gkZEP+ygvcHGYy0X9SwqLe3h2xe2ZOp0bRwI
-         yRAP2hoL+P32K9eAyd50Mh659BLcFZ0sadVxHa/iGK0ZJ8lxos1huY08CvzZCgJRoStB
-         LLcQx9iTRiHl3Z43qpE06/Kt34KRwZvJ0Ix+TIMxV49vhB+rpd61OiChWZXJ2Vw4o6pm
-         4wLaN59Rn5riOEDe7x4L/bmylFJtzazUXmXaT/llOApqtFj4FrWBgkncYcHW4hGhSd3G
-         Gzrln9omMcWWI3D8VFhrlQAiymYbz3kNqWP28QXI2LuvpEiTyd5IP7z4xkFe7IU8VJgw
-         oZaw==
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=nvsT7TcuGaEwNeeJkgt2stoPae8Rl/+Nw5kHVNuZoPhoHI+8wJRh+CNbLUePajuLk+
+         V5LRnvNjZUw/HMpFS3RzI/XuAYVY8s1HM7Dj8yh/ql4FQ5sOrmG5+lMAAezgwsANiQYL
+         CzLQeP80EmGlHtAKQFBgK1H/dWn0diF/2cu2akghmjQlOYx6B1JxrjvBUPbfLQfsJYMm
+         V8WzHT3PmcmxtmWc+iZ9VKjK3U0ug7vswFByyCHq41nnGWhLmSbR1/C305PZtnc392Aa
+         2X4rkeSWNe5uy2JeBl3xDdtY0MRnAQolD+Y3MIV+9INCHfb11cmWWmHkNDYk+69jvLa/
+         Bkog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031251; x=1796636051;
+        d=1e100.net; s=20260707; t=1796032251; x=1796637051;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-        b=i+qIBsy3RGz3SvotI9ABl4AkeEiwgWlTcSTUsKTJhQDZmZDmOYOyzx63husgkPyoxU
-         GAkz3v8Lde4zsaAlh0gY5A2UknF0SQ6Hr8TZEJXAO5NZJcvr42cm91Q0dT4RSu0LYCbE
-         bJwTx+lvXMEO2F1Tq7Nvyhfqoj43jjV1vNpPkUh8LrC1MPoIWD5lNqUH9K9lSfqki7Nr
-         NiF5KIcdiu5q6GNzos5emj54et3iq8cWpp0YhAQmx5cy2DlJomZL0NN7jVUMt/DRKm9w
-         f4js+cM5Vn9ItvyjAf/S7wKaiAkeXhXI5AlkQgj832kPUFC6Utfsa/WwLnPaqZmP/A6e
-         E6YA==
-X-Forwarded-Encrypted: i=1; AL+hErHtvCNODDgNRTBWVFW5vb88Av8LawDvAlcs9gMuQG5haO5y4eWlNdCs05b/jMmwBf5FZRYMD5q0zE8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+j5dPNiDIw/cL3OeLdD0Y6j/nCDC2PvNs8ajTa52/96XiO/Y0B
-	5onPSN4G1N5djilwDXLAigOHpeOB3z+yuXD8UjneQx5wvLwyDv9PUuQ+
-X-Gm-Gg: AZFdTZduHLYsQ+hU8Lhd/sw+vAjfQHvk9Zl218Q3Shkwx8F16owvKjR7EeAKmkkUom+
-	3vnEsuLUyvk6nKRRMXweIlKKlTVKzHfywIDLvJ8hWFvs91huVvhgS6mGrwA1sp+hKwC2uv6wIpB
-	j7MH3bGzAYKKCQV3Ji9hPedhY3qStu17FWsq5HkQaB4SlLYn+mruIdf9Kh//WVdbsQ36Ccco0nu
-	lcGUxoiAIcWrJyBsFzVkgcspGWfkj1/bJ1AUT2iKr137dDNuKNAosJMUCvSb0JGl1RJ+ndOoab7
-	yNyxW2L2Zqq1Fg+PR4EC4BP47QzK/I5vyOojw5I2eQ7aVKOWPdJR6qZRoFAu1NcmeK2P0bEPVf2
-	ztpDLe0MJtkizqJkD8I6yXUJSUR5herFIAnBj81rWw+Es1yePrDm759I+riwGEAk1MN7or7Sy+t
-	AXpLTRjcR60nMz/5eBdzBcnfNLh1SkdhcWyBakPLFUSnC6ZsteFllbdoacMq9G6uSUtNzWapmCo
-	6iYaP8yHY/KVDPWZL4reOUcGkHS72URMYIUKpKMqClV9C9s7cFWOdiu6mNFNObDhaCTkrRtBcAe
-	8bANs07sKnziDnxW9YHFeM30omF21GBNGFGnC4zPErvdgH4TuEkinsqMUW0fL1OY3Yufk4h7nTJ
-	j8VuvBNI=
-X-Received: by 2002:a17:90b:4a4f:b0:3ab:1e1c:837f with SMTP id 98e67ed59e1d1-3b41c93542dmr33519285a91.47.1796031250465;
-        Mon, 30 Nov 2026 01:34:10 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm54953442a91.2.2026.11.30.01.34.08
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=yC/J3NQV1ZwCBecIMZaaOJvWD/TvBWf0Iea97q9obBZsWYh7m/6tmvdDVuXxIVWUow
+         BMtfr/+nc5YXhEs6ea2CflGnOfqIS4BlhhV7eb+sf24V4iTec0VNrHq9jkoKM2jMZIGk
+         k1O/nsYpElIbpIWieEp+8j6ymfNe1BNu/on1w5+ZZC58qR5LXqoiuYynO9QCYyeGlF6J
+         ytgsGx1dkD25/WMOtiBVIOQwdnl8FN91+0N3QrDtKi15xcsl+F1RGKK8duy6av2wCdR/
+         pPtGrzftz1W2bcM/9xScYlU5QfB3D9K/3bJ3NsUM9osZB8GE1KW5tU3Cw045z9Dt2aZq
+         5TtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJatxCaZlUyUJrqzlaM/1hOYIZKxFOSSAaZDV8SHP7cR6ik2KotpWNy3m/7rnMdHPYjNS6lYfXa3o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+SwcsyGb5jmYSOfuvzAEgu1UxMyMdaPo4j6emNshJhJYmUWSN
+	NKsn70X8aULlkmd7jQkHzGMcU4h5OeQ8QRaPZoZQMTCT3rn6RrMoLY5tsMXbMsM=
+X-Gm-Gg: AZFdTZeRMzm4A7is03/uf75AjMBHZ/8n7/Gady0+NzC7eXmzHrXd5bIzVSH7KY3n430
+	wLwrywbebeJowkEJXQkbCt/zRQWymVCVuIzdeQyf7SvHaIw8in+Gx4PW1+JIfhisj0alPxglf/5
+	5+l3RXsOxhC9sAdiisCksz7xTSnNGnUxltDPSYZBAmUbkiND88a9YViT+7cvJQn365kDGWHohmK
+	rgsKHuLmQzR7E+/zaZUw2cNnWuYQ1UioPojNBIZ4CbAhr8MmABuI5g1gXfOeedaNNetDAGknzXh
+	r5XvFi0zDbuCpIuS3Qvr+/xNaWo034sIoZbpDi/ixyzhWD4I1OFcVI3c+/oZA9VNDjnt38nDAyM
+	TUjmicWFK87qGAjC8gbOdtIRmomUV+hzzt/RPlLhPsC0OHNjaI8iYXXYeFGmHADlMAPCqh9XP25
+	I+FLZyHyVXvl5mp8G5wKCTGz/5QAwAhiarg4VqkBi7RM/y+reHx6IEwoILWuAl7kDTopkihr02L
+	MoqKdUMEqNTW0CdgJSDpXuax5CHchdHO0gTf851sDgnIJT0/ruA26Oh6wrJA0lld95+Xb4oAQNS
+	vRHFhT7CNMZK+LCPXZXu25UjxDuh0xq83VrSV3KXFrnttNq/oOdXXVCnPUMuwumG
+X-Received: by 2002:a05:7300:ce11:b0:361:167c:2364 with SMTP id 5a478bee46e88-3856f148c9emr34495936eec.8.1796032250725;
+        Mon, 30 Nov 2026 01:50:50 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.64.11])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm41157859eec.2.2026.11.30.01.50.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:34:09 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Haruka Amakawa <macchacat@pm.me>
-Cc: Breno Leitao <leitao@debian.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Slawomir Stepien <sst@poczta.fm>,
-	William Chuang <founder@logarcheon.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3] configfs: don't lock the root inode in configfs_depend_item_unlocked()
-Date: Mon, 30 Nov 2026 17:34:05 +0800
-Message-ID: <20261130093405.837082-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
-In-Reply-To: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
-References: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
+        Mon, 30 Nov 2026 01:50:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: atharvatiwarilinuxdev@gmail.com
+Cc: gregkh@linuxfoundation.org,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH v2] usb: acpi: Get correct location data for Apple macs
+Date: Mon, 30 Nov 2026 04:50:44 -0500
+Message-ID: <20261130095044.1504-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261123062519.11531-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261123062519.11531-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -107,26 +100,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 09:56:21PM +0900, Haruka Amakawa wrote:
-> - Not tested: a depend racing with configfs_register_subsystem() or
->   configfs_unregister_subsystem() of the target subsystem.
+Hi,
 
-I ran the same tests on arm64 (QEMU/KVM on a Raspberry Pi 5,
-PROVE_LOCKING + KASAN, hung task timeout 30s), configfs-next
-2e0fad9d2eae with and without this patch.
+Can I get an update on this, please?
 
-Without the patch, the tpgt_1 mkdir/rmdir loop against the rename()
-loop stops after the first mkdir. lockdep says nothing, and after 30s
-the hung task detector reports both tasks, one in
-configfs_depend_item_unlocked() and one in lock_two_directories().
-
-With the patch, 60 seconds gives 2468 mkdirs and 4414 rename() calls,
-and there are no lockdep, hung task, KASAN or WARNING reports.
-rmdir of functions/tcm.usb0 still returns -EBUSY while tpgt_1 exists
-and works after it is removed. The configfs selftest passes 25/25,
-and the syzbot reproducer for 8c0a48f6c8357c9da819 runs with no
-lockdep report.
-
-I did not test the register/unregister race either.
-
-Tested-by: Lin Tzu Yang <rongh7426@gmail.com>
+Thanks,
+Atharva
