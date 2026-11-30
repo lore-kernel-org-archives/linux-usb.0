@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049701;
-	b=otanW0LWxdcoYUASD8fhgm1E8CohAwiyIljVmRCKUWVdWbv6jWxpSPLsp/g3hNfC2OSb
-	 RTpl9MGpJTpcjCBqQq736QQ3BvF6tgLjy75xcgJwNPJ/s8B0BCGlw41ZqnfZP56bD/JpA
-	 eSTRU9fOZzpBTalSdQPX7VAU33u0rvhSYKaEVWi7S/VEKoNz9C2DmyHTM1lC0jhQZAKxL
-	 6wcsOlftflk1BpOaNJtZLvZnwXPN0dBExmJYpi/YoshPtmTm49GHkub/+AunmVEK2gCC1
-	 pJA2bd1Y5SIkahPWCMMR2sTMLwt72tWdWyAysYe8xwpf9VG6G4t0gLTqPjeMED+GgQw==
+	t=1796050132;
+	b=Cra5H5z+cd1mPpp9FmAqB+U9L5gi/ZDXbivZfR1Q+Mqfx1pXk3qYIOPYpxCDAzJGOFdc
+	 aZTmE3AG8ZyFXfiQUCk+GyMbzhApBwphbcuid1T6gmuC03k4n1weACtdJw5jdweCtj/Hh
+	 hPy6Ju9aBwh+J8/Vt8uJ63UDCI+eP4TCa4sOmgx0R72IFDD3oeh0/32Ho7oCddBULSSwF
+	 D5rZGjW2ieQ3lJMEm2uSUssjOzJ2ijQ2xItjg+ajfWo4bLN/8R3sM2kFmzUaqlyDuKO5u
+	 cSbQdhXbTcF1vEkm+ltg4O5PiyLlycotDlQ1LfVQ7U7ml7CbizZRK9fTXam0uGw9CSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z5F0VOVx3A7YGEAzu8GaDJrNslTAAHgr84b1qa2Breg=;
-	b=sCvDJwx8KjijGVEHFQu5/SNee1G6a+2XI63Jlx7sjXHCBWdgjjdy4Maa4zDDVRvN63Xx
-	 S7jGoa8doHs2dbqkQL8uxlYkInOmoV8JiTRuGfSeSiH8L4wo417FkZbtmP9/yui2+Wd+c
-	 STYfBbgpDQJKpDGHFBEuMQ+wYTnozCguHlkUm53r5Mi1LcZz0o4f0Lutl0ED4IujdnogM
-	 dCwOJFwnlLfBzZStPIUWUywETWqoVrxDu1f3qnvJKflU8yr88RxG1i52UjZuvA8pPdxhx
-	 VCWzJk/4UkIxRwUrryh1rMt28fpWwvMaxUNH0EZN8EbKvz4Y9mVaJTPpCNeeWbeaJDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050132;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nJPZSI7Y+UfYvzoUAqmS1fO7GJtZttEKmeRAXehAULU=;
+	b=ss0x/uFVl/eS0aiBP0tMAb1rMB8Gw9X/fiEHMfnhmqeiaUI8ez+j5DFQc9NMQP38+3Sa
+	 ctY90oFYaE6DJ47+SoFMrog+M+1gO1jiBqmK6M/KLEayF6wTI1Wqs8m5QqACZ3whkIKHA
+	 mKL05/GytjfYmnrjicrWZj9mWTrL06hnXWxkpEkeku8GBzDWSTB7NIR4yVulMvoPhraKo
+	 gJo0Ewz1NmtkbwmgwNlj1YYL6zqHdSlA5uaV3mIEBCzC26B4ABc7F8yq9R9nFIof5ogO9
+	 9wPlrJxK7n+t3d0H5hwsMjFkgz2CGhZX1UVLAnNNy8n/hJj9VinwOuKVq9+Zbhms/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUM4YqsR;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HtSy2i3G;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76129606A325
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 14:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76129606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E2606A31C;
+	Mon, 30 Nov 2026 14:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958E2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUM4YqsR
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b083afebe4so1466504a91.0
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 06:41:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HtSy2i3G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796049701; x=1796654501; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z5F0VOVx3A7YGEAzu8GaDJrNslTAAHgr84b1qa2Breg=;
-        b=dUM4YqsRcce4qpr2DdDnppOpZxRXuhhlxMkM611RACTtTxEqLzGplAmmu/LycF52ha
-         c7YY7oXMy3i9eMsuMQxVAUuo/ywvGnQG4y5+/nCnNSJlU+nF9isN+z3GFHeo/+Q58AQa
-         fLs5WIti7LnEsIiWzZUrvtsDgZ+XIO/ADRg0rDniQrxXNeFusUcU0fdGOvO/aoT1f9C4
-         NCrfCcC+qTaBA5f6dk55IKXcj51g3k8nFK+pBnxm0ceyYM23NdyrsCh6cRSBc88xCAVo
-         MqkRgrotSCQY8CDzTcl+yZoyfRiXhlyUiS+vxwjUmTkvZPwJ9Fejm/V2ETxirXxc3ZF/
-         i7fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049701; x=1796654501;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z5F0VOVx3A7YGEAzu8GaDJrNslTAAHgr84b1qa2Breg=;
-        b=ZG1pYd5swi60XvC3YNOPrrcSOkYmyp0ouJrg6x+GvJQdydS9Bq04eXiCdKd8oq0QD3
-         rqe01MwQ8cBg4RsoGWVQfoP6lUVuiH0lXrwDLqeM8NjSMoOSh/10cLqpTv10PuYbYjra
-         VzHeCKef5hlHL51GwTNvmFZ0eN/sQwIlW7kbpFSN00yft4CYPkuEXekXZ/KWb0+TdqCM
-         VR6XOke+4c6AP6/EqSWYFePD2GFsaNiQ9VLy25Zv1gFn5SKOafmyg6HPO8vBSyMdrb3K
-         fAa0f+CQkZPwE34s/HKNmoPtGTe11PWDy8SUbMl6ZpIKaYA0UN7i9/D4lJSe6RJ4gGG0
-         QHlg==
-X-Forwarded-Encrypted: i=1; AL+hErEyEepazfRWbpvx+2jhNTBYlZWzWTiqYuzAvffqg0yPR2r+PYu3qRBcX0H6G+se9pWt+8YpnbMzsrY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p4dABSduMT5+8lKzzfXzcJe1jBWfe3RQBUeRe8uIVBbnVe2E8
-	Pwv3kOB7yd3DunYWSXsq+itUj03zSBmm479zvTaA/rRgcpy5/oVmhJeqGhBPS1DE
-X-Gm-Gg: AZFdTZcxllN721DvMuMFb1irpr5DK7SOsf1MrqPDhfxQVh1/Q5hrnieRe/cWhEFld2J
-	K0UG+XcMg7hnnTlQDiFPL+mtD4RkCM5qKQOGMa7A7jze49YVn7BI/lpqAPQHCXgKl4daLZeBeVL
-	64LnTE/wpRIqAJIe26+JLLm/27nzaq/70NYLC8xjGPsmqfN2ZR2pCDYo3FFU9brLCssmsD3SK5Q
-	NUwkxp2NycajC2uNCKptyS6RrohgX+cSih83cbqGq5frAeqQ2l/dqfpuTKF8ZUy2HF59iXRscGI
-	VB0RCtD6QWBr+UnrH52W631bKmPskx1HLX9jTzhy4pCXvEoZ+k2dlnzlbcT4in4WxKXzAD7Aa//
-	Te8Xr5o+qnmwfdHJ4s6H+0MgIrFS3fHQbgA4C3GDM2+9tsynfBfnCLAlYhgwhBWXnF7XvNygYI4
-	9KxXs1wKa+eq2lfS2OEnmVhF0Pi6lJgMtePQcwDx6fWtrZS7le0u15RmkOZfZVFFLgLpbPRBz5X
-	jaICmDTAfXH6EvjK+zySMIp4cfrWEefawbxrZqoJLNsLxptliRPGdptGe6xdbE0eMlOtYl/pxCo
-	2BRdtPGm4uPQLjh9pkTE3o6c5VeqjPuLXy12Q4U3QszNvJR3bCpjOMzjYgrYUju9mjac2SLsMIR
-	D5rPI+uMZtTQFFj09joXlu+HAb/LxsKNElw==
-X-Received: by 2002:a17:90b:17cd:b0:3b4:9d6:5be1 with SMTP id 98e67ed59e1d1-3b41c93b187mr54647407a91.4.1796049700618;
-        Mon, 30 Nov 2026 06:41:40 -0800 (PST)
-Received: from chenyou.. ([140.116.39.229])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm55726664a91.11.2026.11.30.06.41.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:41:39 -0800 (PST)
-From: Chen-Yu Yeh <chenyou910331@gmail.com>
-To: hminas@synopsys.com,
-	gregkh@linuxfoundation.org
-Cc: inochiama@gmail.com,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sophgo@lists.linux.dev,
-	Chen-Yu Yeh <chenyou910331@gmail.com>
-Subject: [PATCH] usb: dwc2: Skip HCD PHY setup when a role switch is used
-Date: Mon, 30 Nov 2026 22:41:32 +0800
-Message-ID: <20261130144132.619573-1-chenyou910331@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796050132; x=1827586132;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nJPZSI7Y+UfYvzoUAqmS1fO7GJtZttEKmeRAXehAULU=;
+  b=HtSy2i3GNnvu+LkEt0m3VDxwfEvyKRLS6LPCZHPGu9lsX5mZA4t9eDki
+   avvbpTnSZJS8v0OHaXHoBOrFhfIk8aXSmH75fq5Ub7tnaz7NNRnO64xPH
+   PUua7Z/yyjmdJHqUvcQ+ms1z2iTs8bB0iR6s714HysYnj48jE56MBrGbk
+   RICDMgasnKZTOMGqSfGQFutDAhjBDF+622RhRPiIILksWY1P9fLuV1Usu
+   eV221aum8RYFXw5gA3uJSpDvzQysI/2Xu+HW55dRBi1zbTdNcD6BKbdBO
+   usiiBfGHYbXvLvA1UraWbXXQ3351xuCY08+4+JkRIAm2Cda10nDogcNXp
+   g==;
+X-CSE-ConnectionGUID: AOAezeK/QJqKrwKC4A7m6Q==
+X-CSE-MsgGUID: qoUM9/HGQTGaRdLNt5iMQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4771785"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4771785"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:48:51 -0800
+X-CSE-ConnectionGUID: wt1P4OZSTPiBWdZ7/LmDmA==
+X-CSE-MsgGUID: GW6W0cK3R2ibqJ7mRlsz0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13089604"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:48:50 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id B400D98; Mon, 30 Nov 2026 15:48:48 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:48:48 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	ChiYuan Huang <cy_huang@richtek.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: rt1719: unregister the port on probe error
+Message-ID: <aw2M0CuT7RIzZpqE@black.igk.intel.com>
+References: <20261130120511.2139502-1-congnt264@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,150 +81,61 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130120511.2139502-1-congnt264@gmail.com>
 
-When a USB role switch is registered, dwc2_drd_init() sets the PHY mode
-according to the default role. Later in probe, dwc2_hcd_init() calls
-usb_add_hcd(), which initializes the PHY again and unconditionally sets
-it to host mode. This overrides the role chosen at boot.
+On Mon, Nov 30, 2026 at 07:05:11PM +0700, Cong Nguyen wrote:
+> If rt1719_init_attach_state() or rt1719_irq_init() fails, the probe
+> error path puts the role switch but never unregisters the typec port,
+> or a partner that rt1719_init_attach_state() may have registered.
+> 
+> Unregister the partner and the port in the error path.
+> 
+> Fixes: 25d29b980912 ("usb: typec: rt1719: Add support for Richtek RT1719")
 
-With role-switch-default-mode = "peripheral", the controller is forced
-into device mode while the PHY is left in host mode, so the gadget is
-never enumerated by the remote host:
+Please CC stable.
 
-  phy phy-3000000.syscon:phy@48.0: set mode 6    <- dwc2_drd_init()
-  phy phy-3000000.syscon:phy@48.0: set mode 5    <- usb_add_hcd()
-  phy phy-3000000.syscon:phy@48.0: set mode 1    <- usb_add_hcd()
+Thanks,
 
-Set skip_phy_initialization when a role switch is present, so the DRD
-code is the only place that sets the PHY mode. This is safe because
-dwc2_lowlevel_hw_enable() already initializes and powers on the PHY
-earlier in probe. Without a role switch, the behaviour is unchanged.
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+>  drivers/usb/typec/rt1719.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/rt1719.c b/drivers/usb/typec/rt1719.c
+> index 354ecb25e976..6e1049167188 100644
+> --- a/drivers/usb/typec/rt1719.c
+> +++ b/drivers/usb/typec/rt1719.c
+> @@ -902,13 +902,13 @@ static int rt1719_probe(struct i2c_client *i2c)
+>  	ret = rt1719_init_attach_state(data);
+>  	if (ret) {
+>  		dev_err(&i2c->dev, "Failed to init attach state (%d)\n", ret);
+> -		goto err_role_put;
+> +		goto err_unreg_port;
+>  	}
+>  
+>  	ret = rt1719_irq_init(data);
+>  	if (ret) {
+>  		dev_err(&i2c->dev, "Failed to init irq\n");
+> -		goto err_role_put;
+> +		goto err_unreg_port;
+>  	}
+>  
+>  	fwnode_handle_put(fwnode);
+> @@ -917,6 +917,9 @@ static int rt1719_probe(struct i2c_client *i2c)
+>  
+>  	return 0;
+>  
+> +err_unreg_port:
+> +	typec_unregister_partner(data->partner);
+> +	typec_unregister_port(data->port);
+>  err_role_put:
+>  	usb_role_switch_put(data->role_sw);
+>  err_fwnode_put:
+> -- 
+> 2.25.1
+> 
 
-Tested on Milk-V Duo 256M (SG2002). Besides the "set mode" messages,
-the PHY state was read from the USB PHY control register 0x03000048:
-0x3c0 means the ID is overridden to device, 0x142 means the ID is
-overridden to host with VBUS enabled.
-
-1) role-switch-default-mode = "peripheral", Duo connected to a PC
-
-   Before this patch:
-     set mode 6, 5, 1
-     0x03000048 = 0x142
-     the PC does not see any gadget
-
-   After this patch:
-     set mode 6
-     0x03000048 = 0x3c0
-     the PC sees the g_ether gadget:
-     ID 0525:a4a2 Netchip Technology, Inc. Linux-USB Ethernet/RNDIS Gadget
-
-2) role-switch-default-mode = "host", Duo on the IO board, USB stick
-   plugged in before boot
-
-   After this patch:
-     set mode 1
-     0x03000048 = 0x142
-     usb 1-1: new high-speed USB device number 2 using dwc2
-     hub 1-1:1.0: 4 ports detected
-     usb 1-1.1: new high-speed USB device number 3 using dwc2
-     sda: sda1 sda2 sda3 sda4
-   Unplugging and replugging the stick enumerates it again at high
-   speed.
-
-3) Role changes through sysfs, same setup as 1), three rounds
-
-     echo host:   set mode 1, 0x03000048 = 0x142
-     echo device: set mode 6, 0x03000048 = 0x3c0, UDC "configured"
-     echo device while already in device: set mode 6, 0x3c0
-     echo none:   0x03000048 = 0x3c0 (default role)
-
-4) dr_mode = "host" without usb-role-switch, Duo on the IO board
-   (regression test, role_sw is NULL so nothing is skipped)
-
-     set mode 5, 1 (still set by usb_add_hcd())
-     0x03000048 = 0x142
-     /sys/class/usb_role/ is empty
-     hub and USB stick enumerated at high speed, sda1-sda4 present
-
----
-This is the fix for the boot role problem you mentioned in the cover
-letter of "[PATCH 0/4] usb: dwc2: Add USB DRD support on CV1800 Series
-SoC" [1] and asked me to send [2]. It applies on top of that series.
-
-It also needs the fix for the inverted is_host check in patch 2/4
-("usb: dwc2: drd: Sync the generic PHY mode with role requests"),
-which sashiko-bot reported and you agreed to fix in the next
-version [3]. In dwc2_drd_init(), v1 has:
-
-	if (hsotg->role_sw_default_mode != USB_DR_MODE_UNKNOWN)
-		is_host = hsotg->dr_mode == USB_DR_MODE_HOST;
-	else
-		is_host = hsotg->role_sw_default_mode == USB_DR_MODE_HOST;
-
-All the tests above were run with the two branches swapped:
-
-	if (hsotg->role_sw_default_mode != USB_DR_MODE_UNKNOWN)
-		is_host = hsotg->role_sw_default_mode == USB_DR_MODE_HOST;
-	else
-		is_host = hsotg->dr_mode == USB_DR_MODE_HOST;
-
-Until now the inverted check was hidden, because usb_add_hcd() set the
-PHY to host mode right after. With this patch but without that fix,
-role-switch-default-mode = "host" on the IO board gives:
-
-  set mode 6
-  0x03000048 = 0x3c0
-  usb 1-1: new full-speed USB device number 2 using dwc2
-  usb 1-1: not running at top speed; connect to a high speed hub
-  usb 1-1.1: new full-speed USB device number 3 using dwc2
-  usb 1-1.1: not running at top speed; connect to a high speed hub
-
-The controller is forced to host by dwc2_ovr_init(), but the PHY is in
-device mode, so devices only come up at full speed. With the fix, the
-same setup runs at high speed (test 2 above).
-
-With this patch, role-switch-default-mode in the DT takes effect at
-boot. About the Duo 256M DTS: you offered to add it if it defaults to
-host [2], and I replied that I would prefer peripheral [5]. Now that
-both defaults work at boot, I will leave the choice between
-"peripheral" and "host" to you, since you know this platform better.
-Either way, the DTS change will go as a separate patch, not mixed with
-the USB patches [4]. I am happy to send it, or you can add it with your
-DTS patch, whichever you prefer.
-
-[1] https://lore.kernel.org/all/20261110070627.217946-1-inochiama@gmail.com/
-[2] https://lore.kernel.org/all/av2M-6w1u5mOyqDM@inochi.infowork/
-[3] https://lore.kernel.org/all/avLHFUl6S3BUOqeI@inochi.infowork/
-[4] https://lore.kernel.org/all/2e878ad2-1a20-4ee7-8460-64e0d9774ff5@kernel.org/
-[5] https://lore.kernel.org/all/CAKspUh+LLonm90ywMGrRUcsLDE+Axw64qjs0OtDB_ySUsrPPQw@mail.gmail.com/
-
-Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
----
- drivers/usb/dwc2/hcd.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index d5275cd658d4..4425596e6eb6 100644
---- a/drivers/usb/dwc2/hcd.c
-+++ b/drivers/usb/dwc2/hcd.c
-@@ -5321,6 +5321,16 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg)
- 	if (!IS_ERR_OR_NULL(hsotg->uphy))
- 		otg_set_host(hsotg->uphy->otg, &hcd->self);
- 
-+	/*
-+	 * With a role switch, the PHY mode is set by the dwc2 DRD code
-+	 * according to the role. Without this flag, usb_add_hcd() would
-+	 * set the PHY to host mode and override the role chosen at boot.
-+	 * Skipping is safe because dwc2_lowlevel_hw_enable() already
-+	 * initializes and powers on the PHY.
-+	 */
-+	if (hsotg->role_sw)
-+		hcd->skip_phy_initialization = 1;
-+
- 	/*
- 	 * Finish generic HCD initialization and start the HCD. This function
- 	 * allocates the DMA buffer pool, registers the USB bus, requests the
 -- 
-2.43.0
-
+heikki
