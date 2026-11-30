@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049080;
-	b=zNbdgvwiUCGv3xTBk4EvNSb9CHZRAzjqgZgBmrjPclVYEidv3wKESjiPSUwTQHruKw5d
-	 bZU2ICZqqP59jV7wlVx/vQG8t9DDQo05NdJMZN2xu/jWRlNY/omCjxlh+4sZo5BG6AgII
-	 S4NYcDhyxe5VjgJHo4dihjS4cZP38nSWPYa8TCnk1lqvuKSp37wtnPUjf5NpJY8T+eaNZ
-	 WX+e0SxeZ6kmzLjV5iP9V2j8vBzLuSL39x/VrB+XW4MJvP5Ax06HMBkU5vjrB/RjSp7ET
-	 ZROhpk6VMcJuMmnYH7WgI8VIoV976Gg6w+VMj6sS1tXi5R/WesS3Iy825gXJIh7DqiQ==
+	t=1796049100;
+	b=LIY0IugM/VaX2dvYBhfIFgGFcSR5J82P+2EokIVckjRTuiVtzaK8sGdln39rTGcbxBMo
+	 UkHepdpkPvajU2msCPeZTFfw9G64Rqe2JR9+7ZvcLNEPo5immzIjd9nYcffIYIEkxfCyz
+	 uEAvZv5wrdOeeZASq5+c8joPfONzQxa2IV7kMzAYNzG+ueZSnL6p3N+3gbaRcbx+oFw+/
+	 szUJZWn9J6WXXIktdCaY8Pp5IHn1TW/AS70Fw+vlpJauDVeq0V1YpAE0WBc4286FXNvsp
+	 961+v2VOxgOjAPYXnb59hdGl043R+E6fR9JWWWZjZguRv+98xF0JmAdf1qw9w6iZXXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049080;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B3FO3BbaOKx/awtfTkYikrOrIGG7Vxt4Wh8L+06Lh8M=;
-	b=3sYjKbWPRhLeyRBohWd7uTpgiCfFG2lHpH52VjfqNRTfpKdfMjwQNtBbd93w+qzfngkA
-	 gGwKgqglTTpDRivu54hMlv40xx1GX/v1hXf9eky+gcuQh9ZEzDmOmrcNbElu5D/fOSsVZ
-	 3z7MpzLyced8MuUtSd/XMSHeAxsINZphKvC8BWKGaFEiy4+VrwCQz2X4I7LM5TFjC7Xog
-	 xwTEdSFTvNycD8cjAXLTajbzkDzubftWp1FNeTbeG+zvDk8VWs6+DTa2lrKaUDO9jH1H+
-	 iiN6IhqxjCIocpEqK/I0R3GdopdL4dPDqDR5dcJ3X3wLEfCIQczljTinEArl+59MnDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049100;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rejmHCNiKas/EMRxC6mGxTTQb5mQ1+Db8bvw8eyHuxI=;
+	b=3iYRrRJJ8ZX0Hwe71IeExUgLMgTH9b2dj1SXd27sfD3oXToQv085w2RIXDqwtyg0Ywxl
+	 AgQqiXrDHftQArdqRGu4HWMebEPmB0K3NRyrQUOFFt3hxEy4he926L8+PzkCB5r0mzhHB
+	 Cj0/mPuGqkqe016qJSImOhN1yn6tGlKKaL1Xhl9pg3K6MbGq4h3jEI09fK5SeaZKnFcRL
+	 xItZzm/gqvIwFs7A2eiGnT0XVry/7SKUheLErqJy+NqqTfrazJVoXZ4oJd+pimfPnpu29
+	 NAoWQTLdAgF9wWRl4Buv6JQwrNkIFdGD4Lm3axswHZt90+rjkxb+BcrsQ1+7GvV6wLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFuj3fXi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jdJ+ioYN;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FE6606A320
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 14:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BFD606A31C;
+	Mon, 30 Nov 2026 14:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BFD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFuj3fXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340E81F00896;
-	Mon, 30 Nov 2026 14:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049080;
-	bh=B3FO3BbaOKx/awtfTkYikrOrIGG7Vxt4Wh8L+06Lh8M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AFuj3fXi8lldLUy22wzXIKutl3lhXCdnCgNNS7HaXwjCWAs47unkqdO6uHnwX0kjz
-	 eQCJU55IngSms0bFp+xjGmMCFPq/1rRkhir7OMGSRVivNYL9tkAwvdVHhPci4RdQ9T
-	 0lgKyEUWhBUz60ilWyd4G4Xdskybl9aea1VTXRcJW/cP08Kd1WB2cHojzRitOwL8X2
-	 CQoVM9UCKyTDImgzbp3MQrAlhYcze9eqY02fK3wEYxnrJqsXOJPhrAr8AfaKG0ZEgC
-	 9UA8UbL6FDZQNVtYcbpN0lk60GAvesXNzOHjyg7SO4XViPeQtEByeGYrtX2S6DrvJH
-	 u4h4c95hB1o/g==
-Message-ID: <sashiko-outbox-241392@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: hso: fix skb leak on device close and teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: zhengzongmin <zhengzongmin8@gmail.com>, linux-usb@vger.kernel.org
-In-Reply-To: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
-References: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:31:19 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jdJ+ioYN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796049100; x=1827585100;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rejmHCNiKas/EMRxC6mGxTTQb5mQ1+Db8bvw8eyHuxI=;
+  b=jdJ+ioYNFxMtrBKAh6ohC1DdGWGUPEo9gYokQKrwv7lM1Tm7eFneCAUx
+   /PAZCPhFLW/RgaZSskYWXu+nm5jwbF0/6NPATugiF1lLslYd23rwz/EPs
+   t7QTSaun5/jJUku5cbwvlG6r/4kfnmGk3Ze92wzHg2yvxA+Q+KC1bWROR
+   0cQQBlGV+ewGVVyMiB5r0iCgCQYDkbgxKxbhGcgkK82dieKTI5cLqZl/K
+   9tmAA4vAoPTcL4i3JqNOHp28CrX2VUHVtHJtXGIYbFtVQbR+JEFk7mjwJ
+   bAmgvR//JCZhc0eAWXsWwtxSodJiNozuCuCsTXXQmif3FMWwoznxHggIU
+   w==;
+X-CSE-ConnectionGUID: 3nbRh6B2RhOdLOv5xF8M1g==
+X-CSE-MsgGUID: AkAiu9w6QpuSA1NnhzHE8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4883423"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4883423"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:31:39 -0800
+X-CSE-ConnectionGUID: 7H5ohB1aQdihalvGI6h9MQ==
+X-CSE-MsgGUID: +xZlvIP6SQSwvhthxwZf2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12977770"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 06:31:37 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 62CC998; Mon, 30 Nov 2026 15:31:36 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:31:36 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: memoriaru@foxmail.com
+Cc: linux-usb@vger.kernel.org, badhri@google.com,
+	gregkh@linuxfoundation.org, stable@vger.kernel.org
+Subject: Re: [PATCH usb v4] usb: typec: tcpm: exempt Soft Reset from the SOP'
+ MessageID duplicate check
+Message-ID: <aw2IyJVORX2mavpJ@black.igk.intel.com>
+References: <tencent_443620EAE95525A375BB2D8A653406630A07@qq.com>
+ <awBIRnc9lBkdVhEK@black.igk.intel.com>
+ <1795204201.patch.tcpm-v4@foxmail.com>
+ <tencent_39EF7AC456CEB2270310851AD0ECB4891206@qq.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,94 +83,35 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_39EF7AC456CEB2270310851AD0ECB4891206@qq.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] USB: hso: race between hso_net_close() and hso_resume() on
-  skb_tx_buf
-- [Low] USB: hso: missing Fixes trailer for skb_tx_buf leak fix
---
+On Sat, Nov 28, 2026 at 03:17:00PM +0800, memoriaru@foxmail.com wrote:
+> From: Zhang Hewei <memoriaru@foxmail.com>
+> 
+> Hi Heikki,
+> 
+> Gentle ping on this one -- I understand things are busy.
+> 
+> Two small follow-ups from my side:
+> 
+> 1. Greg's patch bot pointed out that the v4 patch mail lacked a version
+>    changelog below the "---" line; that feedback is valid and I'll
+>    include one in the next revision.
+> 
+> 2. On scope: the responder-side SOP' Soft Reset handling still cannot
+>    tell which channel the reset arrived on (tcpm_pd_handle_msg() has no
+>    SOP* type parameter), so a complete fix is a slightly larger series
+>    than the current one-liner. Happy to prepare that, or a rebased
+>    minimal v5 with the changelog added -- whichever you prefer. If you
+>    would rather pick this up internally, that works for me too.
 
-commit 3d6f9f23f19489f009b13c37018dd2945051ad93
-Author: zhengzongmin <zhengzongmin8@gmail.com>
+It sounds like this patch needs more work. Please take your time,
+and prepare a complete solution.
 
-> USB: hso: fix skb leak on device close and teardown
->
-> hso_net_start_xmit() stashes an outgoing skb in odev->skb_tx_buf when
-> hso_get_activity() returns -EAGAIN. Neither hso_net_close() nor
-> hso_free_net_device() frees that skb, so when the device is brought
-> down or disconnected before it resumes, the skb and its head buffer
-> are permanently leaked. syzbot hit this with an IPv6 Router
-> Solicitation packet allocated by ndisc_send_rs().
->
-> Free the stashed skb in both paths. dev_kfree_skb() is NULL-safe, so
-> no extra check is needed, and clear the pointer afterwards.
->
-> Reported-by: syzbot+bf62ca9997f43d2fa521@syzkaller.appspotmail.com
-> Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
+Thanks,
 
-[Severity: Low]
-Should this bug fix include a Fixes: tag for the commit that introduced
-skb_tx_buf stashing:
-
-  Fixes: 72dc1c096c70 ("HSO: add option hso driver")
-
-> diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
-> index 71caa3764b239..2f46d51269d0a 100644
-> --- a/drivers/net/usb/hso.c
-> +++ b/drivers/net/usb/hso.c
-> @@ -726,6 +726,11 @@ static int hso_net_close(struct net_device *net)
->  	/* no longer running */
->  	clear_bit(HSO_NET_RUNNING, &odev->flags);
-> =20
-> +	/* Release a packet stashed by hso_net_start_xmit() when the device
-> +	 * was busy. Otherwise it leaks when the device is brought down. */
-> +	dev_kfree_skb(odev->skb_tx_buf);
-> +	odev->skb_tx_buf =3D NULL;
-
-[Severity: High]
-Can freeing odev->skb_tx_buf here race with hso_resume() and cause a
-use-after-free and double free?
-
-When hso_get_activity() returns -EAGAIN during transmit, it schedules
-async_get_intf to resume the USB interface.  hso_resume() runs under the
-USB device PM lock without holding rtnl_lock or any lock shared with
-hso_net_close(), and only clears skb_tx_buf after hso_net_start_xmit()
-has transmitted and freed it:
-
-drivers/net/usb/hso.c:hso_resume() {
-    ...
-			if (hso_net->flags & IFF_UP) {
-				/* First transmit any lingering data,
-				   then restart the device. */
-				if (hso_net->skb_tx_buf) {
-					dev_dbg(&iface->dev,
-						"Transmitting"
-						" lingering data\n");
-					hso_net_start_xmit(hso_net->skb_tx_buf,
-							   hso_net->net);
-					hso_net->skb_tx_buf =3D NULL;
-				}
-    ...
-}
-
-If the interface is brought down while async_get_intf (or system resume)
-is running hso_resume(), both paths can consume the same skb:
-
-CPU0                                CPU1 (kworker / async_get_intf)
-                                    hso_resume()
-                                      if (hso_net->flags & IFF_UP)
-                                        skb =3D hso_net->skb_tx_buf
-hso_net_close()
-  clear_bit(HSO_NET_RUNNING, ...)
-  dev_kfree_skb(odev->skb_tx_buf)
-  odev->skb_tx_buf =3D NULL
-                                        hso_net_start_xmit(skb, ...)
-                                          memcpy(..., skb->data, skb->len)
-                                            <-- use-after-free
-                                          dev_kfree_skb(skb)
-                                            <-- double free
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b0c372a.1800fd7e.2=
-5977e.57fb@mx.google.com?part=3D1
+-- 
+heikki
