@@ -1,84 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053398;
-	b=al0rqnrHmnAAkJ2D0Ih0suxVj4DGqcS7Xv/EkS40y8wJtDAW7I87ebrS0VA8gnPLBcPp
-	 SK3ML+4BMSl80htd6paRDQfnbTQnMGVa5XrsKzQ5RGC5gpJGcrHZHjXXUpULTuNpeEdMO
-	 gXIgaPYMYqdRVCBBEaGuK/mnr2J7431GPxCHUL8GhnA0tNPHAadc1EBxrH87cKsWEiWol
-	 TZend8R/TWVqpTZQAN0F4teBfag7O9Q9xW5P9ff0cLATnLPBszfEF0u93RvNG0Up+MPrb
-	 ZDBTOyWaRsvEZVCsj5ZmdYqbb9L19qQLxiwH7R+uwzgTVH7Pony0epvhkDGz4tkKOfA==
+	t=1796053397;
+	b=epYZGu4Mtd9f8w1cCFC2nZ+oXDvgE0kxYWYyl1o74hEUpmK2aMsfym1IGH3gGlXfL3/8
+	 8JOzTgm7A4G5+oAKZkTZXk8Pfw6K9KVKWM1OLnifxyhIkiEPdyYNrVzm1slMpyPWMalZV
+	 MrgosD4wsxxpSn5O3K0uWfLC20k5XE3cpYBmbQZj/qjDsi94ZmIjBMg/Z3n15768PlxZl
+	 w36aIhWXS7JuaYtKxarSBJIqFK6yRm5MQETOAaVrfgZj/oo6Ouo8S4SA6q5vqz3XelJMA
+	 w+51i0O8ALHXnk01cFGeSL2MJOyZgcVFMdvtLOb0AJJiQxpHNquvAqhfS1TPJ7ydJeQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053397;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
-	b=jwRObiyIF/Vlvm57wT9NTiC3XFevh/3NHJdk1AYIin7Jg5K2t6KcJLmY3FbAF8i+n4Yt
-	 YBrGKzc58pRFs9ro3S+FAJ0DYyrMcfBpOi28iuW/+qwR319W4g1YoWP3IbUSPg+SNRDS0
-	 IMpOUBfJ9fWXirqr+PNW7OfCpVshnhxyYtyqxsopIzqo1BLPVpEXhmUqH8M7ZHXNbjxd0
-	 Ohviy+8zCSW+5/A5r7rKTdz/sTQ6BqiaMbjD6TjdPhPhP+a0df1wJRSU+nMcu/ZrXRud2
-	 bYPa8tPXK+7oN9NwDqCvceG16RYAgIwgQvC6lpUdXq/Vnei6b4dV4yM/z3Uno78ZwwQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	b=yHpu+6rHwZl9qI98umTeY/2zDcQU60A0iBiQKKAwlZ4xmZBKpyXJ0SufeureYF+D4uOt
+	 +j3BJ846iEx0DnsSJ9/sRu7ajceyM+pxPtTrC8Cd8oo+mtbbXqV0AcuiNebUe/00KvVyI
+	 6ibPRj1t6FkIPHZe2aaXQSgjU8GDqhEnEKou0SO3BLOaLsFChB/2pk3qG+Z1R9n+R9dXA
+	 N7i3kgYf/I/ur3Wd5qAGD031N25qygRj4vy5F8MLrsp4kf0uc43wU6H3RHSVLxAUkXDAJ
+	 2pu77hd2oz7mSHEgyZToWilgz4VsbfRMj61n+GQuhtbbBZaqU4I9oeSi3aUHzFZoBgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaz4ivKj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84D606A335;
-	Mon, 30 Nov 2026 15:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99944606A31C;
+	Mon, 30 Nov 2026 15:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaz4ivKj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796053398;
-	b=rck0tIh2bgf+bwYhb3WBknIGrOP1rtfgvsPSMSbeIc0DBmcqVQ1wVcyHkK4KL6QbTg8t
-	 sIIpAXPyzSQhpNPlOKk0dn/fk+5AodX5P/WIkiFdOxS3UZPsLKVrYypigt9O7puvHb1x6
-	 a7h2SLpkoSqekBbLjog4TfwpktjJPa0ID16J1ADQgRUwIUplg8r4P4mHiSnQ55Ejg86Rh
-	 lJEEfoVGzEBxTyDeReoRDywTfcxV7qAyUP81FZZXdBZAjK5aF3mPIE9cxKH9aGBmsFcHE
-	 DGih8CPJfhBHMi93mHMN68Dbk8FlJG4lRmJbfczJQ5eNI7HJB3ILk07QiUSXlGD59yQ==
+	t=1796053397;
+	b=efg5lSwjvPxzUUV4tKjvut3IwgVmNIeiAo1kn7yO62dFjdFbkRFNzKLyTrwXmBqEZahh
+	 UDKPHubNa/JbHHzviHmnr13iyP7EzMqxVeFoDqfn7toH1AFfFMGK4aMLzR3g07hz0WDSq
+	 Mzm2rzeAb61IKEXIXoOz42HP4ntdtnxQc27DQNGdob9QxSk/3H2ZnWqI99LP5XrYY4R3Z
+	 RIiF3bX17KpDL9gm2PENErjeDK7RJ3qIs4l98HhL5v+v1JhYeqePJQfyky7Ajp08hSaHk
+	 UrVrBIidcp/K2Ku9yN4yFaQT+jjdiD1Rt+piI6Aknd7kNJd9pVpIc371uIzs13YEeEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796053398;
+	c=relaxed/relaxed; t=1796053397;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
-	b=aGxpGd5ABjEI2TwgPFw+5AfwEuR6AjFdc59pH2vXD3yBRrboZgGfnSi+wCeFm/hgfW4F
-	 VQdUEgqvrxauL+ht5ml37xUNw/VMRjH5BwjBmtSazoGH9xWr7dQMGQ7C7wMCFhGON/fk0
-	 hgasJIfQdneTjCy6sekcWkneoUQOSPpDIJn6iV1daQI9fxtr42yig0BlUNI237V24zDSV
-	 eIdQgL8af1Z7dQ7lQZEbI7dVwiTQUTvZcQs/AhIfl/pVpdCpSw2xukYU1tRMlMdwzw3FC
-	 G8CdDk2XrWY01//5Ppz0t+wM4ez0A9kSx5lBEwsC4AO0EgyoV3D/crYNtbC4AKWc9og==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	b=DjQ7uhxJWzyq55z/pme+TyFe0fCSPr75nERtKreE/meB6FtOMBwpjYak9uoqsjLoHI9W
+	 e+M2FmaU/EWMjqFeGNfcjxrguBrjhgpJ8AExf15gaMbe+Yvma9yd4ckrwYSU989372jAa
+	 kqGjbGEzniHXUisQafveVHvcO1gha+nB/9ezk3wAsQOFwVzDVL4oULQaTjDSN05VQuguv
+	 WzLvDbgxHNsBSSl/dODuHOjXbxjfVTUnzZsdFQW9ZMRpypfz+/AfAnqytpYlGAKewoD6x
+	 0g7z9SEymoYKcEJOeVN6lkWaRM6OWjQ+Po+giZafTJu2pZYXgFD/mKiT5ttzp9GFVzQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64D0A1F008A0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8389C1F00923;
 	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053398;
-	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=Eaz4ivKj48EAse09IF5u1RRdOkXS29Qpc8A46nLpcQWO1n7jf1JimVGZpRbeLXrzy
-	 7botQQaSQLnKeT28nZn3vyavB2kJTQHn2osLVS5Ag08QOmUq32G1I6h0KObr5qm1Or
-	 y7wgEwrRvghbjOksNzNBj5KZ+vOVdBn5jhKLZp2JYn2AX3oQ3PITlkmcohd/8027xx
-	 5hibPOoSMd7x2NnnyKHDJcFMkH2egTB0v4a1Obyai+AlKzQYQybRLlDQsBQEW3LJYa
-	 9R6YFIpF3ZstGGLTnQd0SMG9t/iEyGgWWK0qJ6bu+Nhw1fBZgUJRnDYBm0tOItU971
-	 Bb2+Xlzr5nyFg==
+	s=k20260515; t=1796053397;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=TudfQ1iZurgdFBSDTNFx4aGWirDIqkzp/1+bwL+9sR3nt2e5oGoMlTMAZLMPlACmz
+	 1rwCjwHuLSNVMHdqWMwXCK2W4qJJHWak8T3EX0c2hfFzrOqsVCcfA74We+ELOtf6ta
+	 NiWR8l9MOA4Rz6NqNEFG+AlQJxbmr1hIwN3RDfQWryq4oiG5n7ZSUCJlwcpQg2mKQl
+	 94aX3w5kBepLYEvCJiwoH8pGyw7h58lArGsZIcI7TxXIK94sv2wLXffXMTlY5tCCIE
+	 heVj9no0FKnfBd3bsbh1NPQddJ143PVa7Rrlbw8UDxXIg6biAF7NRLe6Kws5hv4zdq
+	 jbqX+tOokzGYQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD1204E8FA;
-	Mon, 30 Nov 2026 15:43:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1432C4E934;
+	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
 From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
 To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
 Cc: hdegoede@redhat.com, sven@kernel.org, j@jannau.net, 
  Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev, linux-usb@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] usb: roles: serialize unregister against callbacks
- and fix dwc3-apple lock order
-Date: Mon, 30 Nov 2026 15:43:04 +0000
-Message-Id: <20261130154304.90482-1-iasnezhkov@gmail.com>
+Subject: [PATCH v3 2/2] usb: roles: serialize registered checks and
+ unregister under sw->lock
+Date: Mon, 30 Nov 2026 15:43:06 +0000
+Message-Id: <20261130154304.90482-3-iasnezhkov@gmail.com>
+In-Reply-To: <20261130154304.90482-1-iasnezhkov@gmail.com>
+References: <20261130154304.90482-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -89,57 +91,122 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053384; l=1678;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053384; l=3149;
  i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=d2ZDepTNZmQRkZnxdH4a8NuPvWjareGiWDiBzmhfD7M=;
- b=AmHksLtslT8RY1vRPxc52Jb6s/9TcLSMK2DCxJsy5vYVDHktHYIzzELW5Vt1xQbw2YyBaCqEj
- 6Yt9428Oc0JAn2uhwGcBIlZjfRwVwWnkvP8Ul21JTiWgOo1EMWGydJZ
+ bh=qXzjBP76llt9RP0PtElyV4OoBYbjVPNqnTxyLr5UEE0=;
+ b=AvrsZ9lSpDiEDOmnAmtoIOVGx1S6aFPX3m7nH+bg/+thjmi7C6tQsA6vR3FlnIxx5xtC9vjX+
+ Xpy+hEkyuBQBE8IUmylLHXd4wAtoasoOiR/5NrXpK5PsHNrm/Xi4Ge/
 X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
  pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
 X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
  auth_id=1643
 X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This two-patch v3 series fixes the race between
-usb_role_switch_unregister() and concurrent usb_role_switch_{get,set}_role()
-callbacks without introducing an ABBA lock-order inversion in callers:
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-1. Move usb_role_switch_unregister() outside appledwc->lock in
-   dwc3_apple_remove(), the only in-tree caller holding a mutex taken by
-   its role switch callbacks.
-2. Serialize sw->registered checks and teardown under sw->lock in
-   drivers/usb/roles/class.c and document the locking contract on
-   usb_role_switch_unregister().
+usb_role_switch_set_role() and usb_role_switch_get_role() check
+sw->registered outside sw->lock, while usb_role_switch_unregister()
+clears sw->registered without acquiring sw->lock.
 
+A consumer can observe sw->registered == true, be preempted before
+acquiring sw->lock, and still invoke sw->set() or sw->get() after
+usb_role_switch_unregister() has returned and the provider driver has
+torn down its state. Likewise, an in-flight callback already holding
+sw->lock is not drained before usb_role_switch_unregister() returns.
+
+Move the sw->registered check inside sw->lock in both
+usb_role_switch_set_role() and usb_role_switch_get_role(), clear
+sw->registered under sw->lock in usb_role_switch_unregister() so new
+callbacks are rejected and in-flight callbacks finish before teardown
+proceeds, and document the lock-ordering contract on
+usb_role_switch_unregister().
+
+Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
 Changes in v3:
-- Add Cc: stable@vger.kernel.org to both patches (per Heikki Krogerus).
-- Move the AI coding assistant note below the --- line in both patches.
-- Link to v2: https://lore.kernel.org/r/20261126005318.71705-1-iasnezhkov@gmail.com
-
-Changes in v2:
-- Audited all 15 in-tree usb_role_switch_unregister() callers and
-  confirmed drivers/usb/dwc3/dwc3-apple.c is the sole caller holding a
-  lock also acquired by ->set()/->get().
-- Added patch 1/2 fixing dwc3_apple_remove() before patch 2/2 takes
-  sw->lock in usb_role_switch_unregister().
-- Documented the lock-ordering requirement in the kerneldoc of
-  usb_role_switch_unregister().
-- Link to v1: https://lore.kernel.org/r/20261125234825.94733-1-iasnezhkov@gmail.com
+- Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
+- Move the AI coding assistant note below ---.
 
 Found and drafted with an AI coding assistant.
 
-Ilia Snezhkov (2):
-  usb: dwc3: apple: unregister role switch outside appledwc->lock
-  usb: roles: serialize registered checks and unregister under sw->lock
+ drivers/usb/roles/class.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
- drivers/usb/dwc3/dwc3-apple.c |  4 ++--
- drivers/usb/roles/class.c     | 19 ++++++++++++++-----
- 2 files changed, 16 insertions(+), 7 deletions(-)
-
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index edec139..ce23e95 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+ 	if (IS_ERR_OR_NULL(sw))
+ 		return 0;
+ 
+-	if (!sw->registered)
+-		return -EOPNOTSUPP;
+-
+ 	mutex_lock(&sw->lock);
++	if (!sw->registered) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
+ 
+ 	ret = sw->set(sw, role);
+ 	if (!ret) {
+@@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+ 		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
+ 	}
+ 
++out:
+ 	mutex_unlock(&sw->lock);
+ 
+ 	return ret;
+@@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
+  */
+ enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+ {
+-	enum usb_role role;
++	enum usb_role role = USB_ROLE_NONE;
+ 
+-	if (IS_ERR_OR_NULL(sw) || !sw->registered)
++	if (IS_ERR_OR_NULL(sw))
+ 		return USB_ROLE_NONE;
+ 
+ 	mutex_lock(&sw->lock);
++	if (!sw->registered)
++		goto out;
+ 
+ 	if (sw->get)
+ 		role = sw->get(sw);
+ 	else
+ 		role = sw->role;
+ 
++out:
+ 	mutex_unlock(&sw->lock);
+ 
+ 	return role;
+@@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
+  * @sw: USB Role Switch
+  *
+  * Unregister switch that was registered with usb_role_switch_register().
++ * Callers must not hold locks acquired by the switch's ->set() or ->get()
++ * callbacks.
+  */
+ void usb_role_switch_unregister(struct usb_role_switch *sw)
+ {
+ 	if (IS_ERR_OR_NULL(sw))
+ 		return;
++	mutex_lock(&sw->lock);
+ 	sw->registered = false;
++	mutex_unlock(&sw->lock);
+ 	if (dev_fwnode(&sw->dev))
+ 		component_del(&sw->dev, &connector_ops);
+ 	device_unregister(&sw->dev);
 -- 
 2.54.0 (Apple Git-157)
+
 
 
