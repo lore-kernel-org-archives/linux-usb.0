@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041153;
-	b=hTp5aUYRT12qZGcuAPs12GU3SOqAbIN3bKI5NsUeOdPdSW8ZvhvuRIBTFK3faG6m9h9M
-	 Tkj+Xudbwq+zHNq2kxGClU/sCKTag0FHWDKsEbBPtTvpykE4qTpv/F4SDTl4y25umNHdy
-	 4NiqiX28ZpnpryjsTOyW1STqPdv/5oy47yDPBKAo5DBOgL9/CUk/9etSHecFa1XvCcpzP
-	 BMdtuDHu6mdgN5rGkGPNgg02MRdierIOtzwVqhHDGTYFhxFoL8MMBAdt3Xh0UEICxzCEE
-	 HpiSdXBdVA/mfw9mvsrSWdqwi8ohPDC4O0hDG8QVvn/abpgL+nc0ZDo2thfebBsVWcw==
+	t=1796041348;
+	b=QmtOkmyq23IyH04TgR3w25i+JLSwdP1/sYuovStD3Td1dD8zBP38Q0uZCD0OreKtD0yo
+	 3/wBCbjMglHAvXOkEr7RfFNwfn2RSUMMgGRor2KeODihguOU6s1Me+g6zAbtJvvbbM8Wq
+	 i7zU06Pyy83tw1E0QxeOTg/QSWHYFbC6SFO/wOHTwSoVT0R6rJXRiUwSPVD3loTAFSjjt
+	 8ja4y40HDFlLJ1PhcB8aenAInCeSIdS6dEEtYiMJe7ZVErDVtJIA4PswBMXhBYAWk+vi4
+	 FP/MffoNjZU9ZtmmD+83IAtr2LKBRt298mlexnHFU9M1agnlAhiSWfSKCEK61PmtwuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041153;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aun3qAWGfRMv1/g1sXVW+d6BATCPseY1cVLweWCMfyY=;
-	b=RT3s5ra5GPXrb+0WxEnxcsnpFSWFR8/SUlWFm5lZYBbL8U5v+E1u3iQW7CwO+5mRkF+z
-	 HSXxKPtjna5ULhazhR6qEavrdke/w2rLgUyi8PP92hCPdkpQBCHWxo+C/Hbfi+jnzRNVN
-	 Xtj7XjOS0ewp1NBOpdAaxiPte+Ewk7jxaKrMB6eJhxPMbJHBkmh5gV4YnLfD748B1sr69
-	 AN1N6LoaWoj2AFfxep6jrZbPf2G4VUB4/02Ug0uZCzVnOODVMyEStQpUxXM3k6OIM4aQn
-	 uUY+3RJUE+ZF2ij4Ym3D5GDexA7ezyLZ2ulT+OfNRvRwQn1OD+8WlsRkJR/qJjXy/cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041348;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SjLxnGfirGJlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=;
+	b=gqhFqsPeLbVO10ChOH+ZB9f+AceNacKpwQ/lMII6bb3efCF9klHfiqfwja4WTrIPPUXx
+	 Nf9HoSc5nalkg60WDYtOGoXgAJfTFQ4SViRIkSDuoAUnn9gZhH5g5dBP8JxXCecbLfDK8
+	 DgRmU0M/JHnLWtpv2dbJ9t6+1p8p1GxosHWx8pm0D7UM+Va6+yIofL+QdthUqCYxbkx2L
+	 X6k3Nx8inytsnJRNMQ2JK0Xeh/lmmfHoftW8Gw1OOPjDvXZje7g1f3N0jY7xP313L6z96
+	 XzksNtOJcvKu4S3c5Qm8m9Mf0gZF54Q9ENpjItU7n5E8XS0DI1S9zS8+xoVdPiPEiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b7jBj/Zd";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5DB606A31C;
-	Mon, 30 Nov 2026 12:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5DB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b7jBj/Zd
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 282D5606A31C;
+	Mon, 30 Nov 2026 12:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282D5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796041153; x=1827577153;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=aun3qAWGfRMv1/g1sXVW+d6BATCPseY1cVLweWCMfyY=;
-  b=b7jBj/ZdfJ1dpgQclS7m4wUOrwpgrfbMf2jRnvimJ/72gq+ZtaHlCD7x
-   6q5P7VN7Qkyp4rHDLOmRkU70Cm2fA2wjBwhx5e4Hhl+4eKGMLBMVSDtjz
-   FopFqC6cxajQg69TAg5N/Ss3fdbuLtNEzg2c589pV5y5X843X3hLeR4eq
-   7V4FYYEUhYKS/dJe8L3peLdUOGRgG6+/Lij0+8dJ7oyHGDaqRpmwQDywg
-   ix4PJTr6SQ1k4nRFtwNBVpAE7Q3CGUS/wpn2IT15Y7cLUU77r4RluYAIA
-   nXjDEEJP14grZQj4awc8cfnX+SBXDbdNYf3C3uxDFSEOGsUyHFjHn1bYG
-   A==;
-X-CSE-ConnectionGUID: wh5azN3bSJ+4AybIl7rD8Q==
-X-CSE-MsgGUID: GJa9suyhSY27L7MiD+IuYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872535"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4872535"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:19:13 -0800
-X-CSE-ConnectionGUID: LmvjCgKPRLWJuc2dxXA3+g==
-X-CSE-MsgGUID: UdCVjd8qSKa0AKjPK5pENw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13296040"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 04:19:11 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E5FA598; Mon, 30 Nov 2026 13:19:09 +0100 (CET)
-Date: Mon, 30 Nov 2026 13:19:09 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Igor Paunovic <royalnet026@gmail.com>, linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] usb: typec: tcpm: unregister stale partner sink
- capabilities
-Message-ID: <aw1pvZJnzDf48qIU@black.igk.intel.com>
-References: <20261125-topic-tcpm-core-fixes-v2-0-aede2a3471f4@linaro.org>
- <20261125-topic-tcpm-core-fixes-v2-2-aede2a3471f4@linaro.org>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=SjLxnGfirG
+	JlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=; b=r+vHRUfpmQlxVcG+u/CHBPEvJU
+	DcFiWvafOhGur/DODSJzJd89UblQQE10z2Xwm9MXghz3A4oVu3kk7bqCWh74uCNV
+	+2m6kM/ZfFHv4gqBvkV++NzCRMcsAjWPYYZSwS/2UbtkTXwu4HEfedFDmSWYkxE6
+	6iBwuQbE8Z+u8rmms=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGagB2ag1r8jJpAg--.54497S2;
+	Mon, 30 Nov 2026 20:22:15 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: opticon: fix use-after-free in write completion
+Date: Mon, 30 Nov 2026 20:22:13 +0800
+Message-Id: <20261130122213.11578-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,54 +58,89 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-topic-tcpm-core-fixes-v2-2-aede2a3471f4@linaro.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBGagB2ag1r8jJpAg--.54497S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF1xJFyfZryDGr17CrWxJFb_yoW8KFW7pF
+	W3KFWqkFyDtr1ak3Z8Aw4fZF1ruwsrJFy7Cr92g34Yvr1aqw1FyFy0q3s0kFZ8GF92yFZI
+	qw1qq3yUGa45KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0bzstUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9q2nwAAst
 
-On Wed, Nov 25, 2026 at 11:40:18AM +0100, Neil Armstrong wrote:
-> tcpm_register_sink_caps() registers a new "sink-capabilities" device
-> under the partner USB PD object every time a Sink_Capabilities message
-> is received, but the previously registered one is only removed on
-> detach.
-> 
-> sink_cap_done is cleared on Hard Reset, so the sink capabilities are
-> queried and registered again on the same partner: registering a second
-> device with the same name under the same parent fails, and the stale
-> capabilities stay exposed in sysfs.
-> 
-> Unregister the previous capabilities before registering the new ones.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 8203d26905ee ("usb: typec: tcpm: Register USB Power Delivery Capabilities")
-> Assisted-by: LLM
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+The write URBs are anchored in a per-port anchor that is embedded in
+the driver's private data, but the anchor is never drained when the
+port is removed.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+The close callback does kill the anchored URBs, but it runs before the
+line discipline is released: tty_release() calls ->close() before
+tty_ldisc_release(), and some line disciplines (e.g. ppp) call
+tty->ops->write() directly from their transmit path.  A write
+submitted after the close callback has drained the anchor will
+therefore remain in flight until the port is removed, where the
+deferred giveback of the URB accesses the already freed private data:
 
-> ---
->  drivers/usb/typec/tcpm/tcpm.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index 20e18bca649e..d0abe8100742 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -3559,6 +3559,11 @@ static int tcpm_register_sink_caps(struct tcpm_port *port)
->  	struct usb_power_delivery_capabilities_desc caps = { };
->  	struct usb_power_delivery_capabilities *cap;
->  
-> +	if (port->partner_sink_caps) {
-> +		usb_power_delivery_unregister_capabilities(port->partner_sink_caps);
-> +		port->partner_sink_caps = NULL;
-> +	}
-> +
->  	if (!port->partner_pd)
->  		port->partner_pd = usb_power_delivery_register(NULL, &desc);
->  	if (IS_ERR(port->partner_pd))
-> 
-> -- 
-> 2.34.1
-> 
+    BUG: KASAN: slab-use-after-free in usb_anchor_suspend_wakeups
+    Write of size 4 at addr ...
+    ...
+    usb_anchor_suspend_wakeups
+    __usb_hcd_giveback_urb
+    ...
+    Freed by task 11:
+    ...
+    usb_serial_device_remove
+    ...
+    kfree
 
+Fix this by killing any anchored URBs in port_remove() before freeing
+the private data, as is already done by the garmin_gps driver.  The
+completion handler also queues the port work, which
+usb_serial_disconnect() cancelled before removing the port, so cancel
+the work again before returning.
+
+Fixes: e6421583953f ("USB: serial: opticon: stop all I/O on close()")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+v2:
+- Cancel the port work queued by the completion handler: it is
+  queued after usb_serial_disconnect() cancelled it and could
+  otherwise outlive the port.
+
+ drivers/usb/serial/opticon.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/usb/serial/opticon.c b/drivers/usb/serial/opticon.c
+index 152dfc901cd8..3477faff1e24 100644
+--- a/drivers/usb/serial/opticon.c
++++ b/drivers/usb/serial/opticon.c
+@@ -368,6 +368,12 @@ static void opticon_port_remove(struct usb_serial_port *port)
+ {
+ 	struct opticon_private *priv = usb_get_serial_port_data(port);
+ 
++	usb_kill_anchored_urbs(&priv->anchor);
++	/*
++	 * Killing the anchored URBs may have run the completion handler,
++	 * which queues the port work after usb_serial_disconnect() cancelled it.
++	 */
++	cancel_work_sync(&port->work);
+ 	kfree(priv);
+ }
+ 
 -- 
-heikki
+2.34.1
+
