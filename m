@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020407;
-	b=b19QZj13pyA2cH0tDpIpkKs8QCcFQrtGV/4gXDpGHlRb2PQdNfkj0blBbo9yZrzs4fta
-	 Ur7hOfJWU5HSKeXnTAmud5D/6VBn6ssBUP4GIBiXIGuJaTtif46Vvjy+zkK9rz2BCMda2
-	 hIYhYG5hlJYvWjJhozUhdAlEPvGpYWaz4wW+VKyHRWPc4qaiFJrpzbSD4h4MHiF3hHRnK
-	 hjoCqBnD/AHmupsJMq1K0guYfPHEUlIo+lhsE4rwqYcrRo9uyvF25KMOwmARZMNXilb3T
-	 Ym/zcodRNR8lR0aANSysIrckRU6LmHv7s+p2fEhbRfXpMFkgEwLGSKBStXrnqh23yOg==
+	t=1796020526;
+	b=QKFaLtJ4Kx9JxtkOEt0q7SehKJ2uQr/IPPlCk60LYL05ArQiRsLXX4LyO+VYHlcye33i
+	 hgf5hS9AbODl0e1LwCdS19lUVC+6eIpm1ArqNAHSmIIilGdU0lrYLpPFKh0nLkau3bnpc
+	 M1boDUH51pVNoGdqWLZ26G45uqDbhZRzvvrOu3DGlwONOeQncu1bUrdFU+M9xcCm2w8XX
+	 gYXJ7WQJ0+kHZKzJSXWdWGEXkuuHMneQKEnV/DCF1PZNw/j8zs4LbZUCSwS6cc54yVUiM
+	 eB1nLbtbyB62tg5S726c2sjdm4Sc6JE0ZWkPxnVDBW8eAGAEssmo4Nizn0Sjv84nQHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020407;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=DKbLFV481urgGtgUriL+Vd503axkScYgde+2sR8ohzQ=;
-	b=nPThUCWwQUv/wRh+G7MfyuVA2XkZwdCEVs/QlByEI50dYB1KCk+cD59ezuKjYcudsfrM
-	 It2f+a6OzgTeZNlvm9OJiuzG9Pz3w+DOcJtasHrrRd60jWME9I7lmk3JwKpelhIM/CG6K
-	 KaBPypxAgDWDI06WAduhRWA1KpGDrZQfj3RjV71eqo5NvJ1qJWzctBN9z03r4zEWZNPEJ
-	 E/TemRsVUJR5QwY46mSlaaF57DYxeWrSkT+sUmdhZxsuk/5FJP3+f9C6Urv8VZcTkqqDn
-	 CrSfm2zgC+J4STn3c4/PGz60pnZ0Mg0Wwkp+O8iVojot3f3WlZW5F6vCjT/3ZiFhFPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020526;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=L9E5l8dUBSuMlYwJkvvsopifiifcG2np3IhvglOgH7SusFQpSFcDcyj9Iq6alO648Rgx
+	 uprC0QM5AwlQJr+JNZqIiuYrXMRLG96WitPAF6Mwg0oRSkQ5dqvzGfQQGTRT5JVCSb/i2
+	 kM4E3pVuL0UjqrasHCdJqlgz9KyTRfhMb70URKoj8r20qunOUqLy5vCduPlzNQwd8SmXR
+	 Iqi/Y6HCbTlXmQGLKTwbapEvVmJEWM4PUvJMpTtO0FLgcDpnEy+ZGEx437dO0q6FCJGl/
+	 KeXhLemK0nrfbOL7C+ClurEhNESI91j9HH34aejfyrglYJ7Lk6Mxezh9XgftxCfi5zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IBfNRBRS;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eitg3pkm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AE1606A32D;
-	Mon, 30 Nov 2026 06:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71AE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0DE606A31C;
+	Mon, 30 Nov 2026 06:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IBfNRBRS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796020408; x=1827556408;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=DKbLFV481urgGtgUriL+Vd503axkScYgde+2sR8ohzQ=;
-  b=IBfNRBRSz4uN1ywt6FavQCuUD34rsau8Y/A6FkqCrMOQih9I0WzDP6NR
-   L1JbtIP2VDExy0lWMTaKt7P7bbqCiKaT13DUQ6qQcN6HAAgTBKxaJcrk1
-   1xGn+ek66+yIknxyfLZQZE/YRYR4JwKNr+V3rhwSHG2pyxlD89oxv6ggn
-   +cRTrlJx5A9iRbovoVOgsdeKkfgFj4xDG28/eVQebcy8fYo6Xarj+F/Q4
-   Q9mACTp1zmHIFkxj9ezMAJjL3TkgFAtO9lA995c5CEINUoNXSYEEZ8EOj
-   HCzkrw7XILHkKI5eufLVUIgIkD+BCfAw3B4vS8mO7ohsh3PupY3+nkpYH
-   g==;
-X-CSE-ConnectionGUID: sZipWXNMQgeuqLEqz6cQDg==
-X-CSE-MsgGUID: N0o3+eDKQ9OH7VEkOsvNfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4743253"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4743253"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:33:27 -0800
-X-CSE-ConnectionGUID: MRLwYU1iTzmVLPTzF9bFEQ==
-X-CSE-MsgGUID: dWyDMWBKSqyTbmEJq38v5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13173013"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa007.fm.intel.com with ESMTP; 29 Nov 2026 22:33:25 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 051BD98; Mon, 30 Nov 2026 07:33:24 +0100 (CET)
-Date: Mon, 30 Nov 2026 07:33:24 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Marco Sousa <marcomsousa@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org, westeri@kernel.org, bhelgaas@google.com,
-	lukas@wunner.de, rafael@kernel.org, superm1@kernel.org,
-	Shyam-sundar.S-k@amd.com
-Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp
- hot-add causes D3cold->D0 failure and hard hang
-Message-ID: <20261130063324.GG953667@black.igk.intel.com>
-References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
- <20261126064837.GK191152@black.igk.intel.com>
- <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eitg3pkm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B801A1F00896;
+	Mon, 30 Nov 2026 06:35:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796020526;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Eitg3pkm19PspFA8c9Tvz9vdVPgnOLhYdd+ZtaBZ6Ntb4PmzfGhBFfNuxiA0IQ9nM
+	 aFrKvX2ElzU9fzM3sNuyJ2+pHefMBXUebbxs9BY982PZkouEsLkOSDKrLVda3xGU2M
+	 97vgxkywAMDkmgU7lL+fJxky2//tMijdxW0jfDNyjk/8PNQwyQovs2aVdwNZ/D0va6
+	 mOkOxmUVGfd/hCvNge1xU0cQylxGysmTMKUBPYpQS8vZ8bJ1D3XqpB9iVrgF9BEbv0
+	 gh7cNQ4tZFfMql1epc4Js7XE8AQT8kY3wcLhHhM9LPK7Nd8CVoQPl+NMYr9kUeCX2P
+	 8sBiG237KK5lQ==
+From: netdev-bot+sinfo@kernel.org
+To: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
+ nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+ edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ mail@birger-koblitz.de
+Subject: Re: [PATCH net-next v10 00/12] r8152: refactor and extend
+ RTL8157/8159 support
+Date: Mon, 30 Nov 2026 06:35:25 +0000
+Message-ID: <179602052529.3305.10493189210590665690@kernel.org>
+In-Reply-To: <20261130063123.2408-1-nic_swsd@realtek.com>
+References: <20261130063123.2408-1-nic_swsd@realtek.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,54 +64,22 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
 
-Hi,
+Hi!
 
-On Sat, Nov 28, 2026 at 08:55:43AM +0100, Marco Sousa wrote:
-> Hi Mika,
-> 
-> Thanks for the quick reply!
-> 
-> 1. BIOS version:
->    Confirmed, UM5606WA.321 (built 2025-10-14, published 2025-11-20 on
-> ASUS Support) is the latest official BIOS for the ASUS Zenbook S 16
-> UM5606WA.
-> 
-> 2. ACPI dump & _DSD check:
->    I captured an acpidump (MSDM stripped) and extracted the relevant
->    INTGPPC_ SSDT ASL blocks and attached both to Bug 222327:
->      https://bugzilla.kernel.org/show_bug.cgi?id=222327
-> 
->    Quick summary of what is in SSDT "INTGPPC_" for GPP0 (0000:00:01.1)
->    and NHI0 (0000:c6:00.5):
->    - \_SB.PCI0.GPP0 (and GPP1) has all four _DSD UUIDs:
->      * fdf06fad-f744-4451-bb64-ecd792215b10:
-> FundamentalDeviceResetTriggeredOnD3ToD0 = 1
->      * 6211e2c0-58a3-4af3-90e1-927a4e0c55a4: HotPlugSupportInD3 = 1
->      * efcc06cc-73ac-4bc3-bff0-76143807c389: ExternalFacingPort = 1, UID = 0
->      * daffd814-6eba-4d8c-8a91-bc9bbf4aa301: usb4-host-interface =
-> \_SB.PCI0.GPPC.NHI0, usb4-port-number = 1
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This looks correct to me.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
->      * _S0W returns \P4D3 (0x04 / D3cold), _PRW returns {0x1A, 0x04},
->        _PR0/_PR3 = PWRS (dummy PW3S flag).
->    - \_SB.PCI0.GPPC.XHC3.RHUB.PRT2 (and XHC4) also has usb4-host-interface
->      pointing to NHI0 (and NHI1).
->    - \_SB.PCI0.GPPC.NHI0 (and NHI1) has NO _DSD block at all; _S0W returns
->      \G5D3 (0x04), _PRW returns {0x1A, 0x00} (comment says {0x1A, 0x04}),
->      and _PS3 calls CpmSendPmeTurnOff(0, 1, 1) + \_SB.ALIB(0x14, 1).
->    - \_GPE._L1A exists and emits Notify(..., 0x02) on GPPC, NHI0/1,
->      XHC0/3/4, GPP0/1, and SWUS. However, in Linux
->      /sys/firmware/acpi/interrupts/gpe1A shows:
->        0  EN  enabled  unmasked
->      — GPE 0x1A never fires when tb_tunnel_pci() activates 0:5 <-> 2:9
->      while 0000:00:01.1 is in D3cold.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-I do remember that some AMD systems had similar issue? That the hotplug/PME
-GPE did not trigger. Not sure if that was fixed on the BIOS side. Anyways
-let's wait for the AMD folks to chime in.
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
