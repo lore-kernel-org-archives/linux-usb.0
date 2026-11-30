@@ -1,76 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051148;
-	b=g6G22umdA8JHnbkYV/kaWgU61or0mV6ZlKWo/zlE72Jsm9soQGT2Cit55FbW5JTEGVhA
-	 D9L/ozgQ94oN3br4lz2VFkqfPbPkqZAS68nh9FsJNVemhVndv9NBYNvLnl+48n4WSXiBK
-	 xNVEyuZDJ0/VQ4PUlePrUcaztCbiWjKGR+k1cwXPGGnvmXm11basKYAq5jzc5lCwmwuXZ
-	 IEwrhc/DuOA1AEm7hqlHYlPH2NsRdkJoO02338vd9NDYwOU9TziMxfDpGO+pvDVuo1q1K
-	 7LGA3sUQjDZTPaNt8FIr4dom+fAOUNYlqUDgSL9FbF7Rkp4y7mGSmM0DI7Ar9yCmq4A==
+	t=1796051388;
+	b=mM37hgGeRlJ7UjVgu0pOqnPQgW4qoHKbRGjJBWckMl2V8vq/Hg6ifolTrwH+Ea9DKusb
+	 v3OpXOVKcNdp+LlBNgu1f46KGHbrOLxhW4wMRGgoXb7oUjXsVJXOxb7sRKNc24Q4dRZ90
+	 J8/V3fyN1UquttIJn3X8UuOIdf9LLTNdoVBHci3I0NmMqQsLDS8pThFJxBDqIr6LAMY6D
+	 9zMsVCNDFkl69ukOvfICfEeQjsGx+BB5TKtYdp+SrjBqLmWoEho6uvEDxSKZNTU8OvVjB
+	 fngooAgwCb30FMXk512R0LWLMk7nAM26LE+OXUSA4JzrjckkuU/rJxpr16+gaNQsL8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051148;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uHPsReKDLtWijnhpGtH7lQlFSu/uPHVOvvbQonCrNsA=;
-	b=oifQ12mvFeyGHbbjY/D5yWO9PT4EEjrxudAJh6XGxOwpbylXrvbpX/ZDusLCGnMya9Em
-	 7/vetrVQq+HtCBtb57egUBhex3znAwwr5fo49BJ45Oqh8Pj4fWXlfLco42NvNvSX/k7a5
-	 uAyaaxDf2/suU2pL/CbFNVXDBskI3aVb9h91qUdK2GHqogmbiP7vbUak7Z4SICIAJd1vw
-	 IkArKgDxbCP3dPdO1ulRVv7EdaJS2OqwehfXbItO6ltpUP6sySNbQzODiqrvFSTkcILAV
-	 FatE/cWbIPVpH6k9wDOL3A9owOSlvzKpNcCJUtkK+LhcL2ZKwmAPWOb0Zu4rSyDYY7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051388;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0BK/n0As/rIcymLLvD6wz27eLaRprq6coi/6q6ACd8A=;
+	b=ii+jR9MnpxTYhbnd8E1vMX/s+B3Z6Xn7sqMODg9DZRSZLF1LiK/1mEjKQ2FLI2bW1Kks
+	 ul3IHgpsl+riEAH13ys709LbHWfbIfXULkmegMPEFEdkByy3x8ZNAXvs2uvwbtiUFFF8t
+	 dXmwJRVskYud5f6jmOHYCPO7B9QuEyCJ0mWvZQFrk4rxtIr0bgrOY/ZvORUSrQamhjjR/
+	 ijbVucOB5zX2BDL8H03In9pkAfraAab3FBpMNLRf38REDKWbT5cXyGjYuUfdqOE9T3LRy
+	 YXad/2vBP6gBgjHXrO0MBZ2pRUYqpHLKUNtA43jCeYzCv/4B03PmK18UU7+WsTHaq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="F/jKhS1p";
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLs9UqeC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBADD606A320;
-	Mon, 30 Nov 2026 15:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBADD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192BD606A327
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 15:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F/jKhS1p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796051148; x=1827587148;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uHPsReKDLtWijnhpGtH7lQlFSu/uPHVOvvbQonCrNsA=;
-  b=F/jKhS1pJeYNlA3/lwkdgn9A6WMMP8grZJnluY92aJ8BoOauOwLG20Hv
-   OW2GW++C6eW4Lc4gjqytU3JhOC+eTWeakaov2dxPtQjBOLPi30wFsidoW
-   gb/rY4sN/XLbo2hcv2B+1bdoxizQOROEa33pCDJL3czMu5AeFy5CEtxq4
-   SHQMF+4vhAW/9wkuJSg4jq9GxSJxe6pXcYgnHrRkvHPrXpsz2dk3C1Dr9
-   Dvqiur2oUT9w/J8lHpb9Yzwo2M6Hw+YWsNXCSgMWwc/CBWDbQGWsHeH4A
-   XLlxQizIQEKw57627sbBLar+kmdzfmMnbDWrPP6BB2jU3tAxGaBXn1Czm
-   Q==;
-X-CSE-ConnectionGUID: cKkjnsdSRZapNw1Id2OWFQ==
-X-CSE-MsgGUID: xA1oPw0XRMCnu/A5ecQfkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4799864"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4799864"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:05:43 -0800
-X-CSE-ConnectionGUID: Tyjlmx+ITzewGNAy7bcC5Q==
-X-CSE-MsgGUID: k0qgnlptQiaR30ayIRmqSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12805353"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 30 Nov 2026 07:05:42 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 79C9F98; Mon, 30 Nov 2026 16:05:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 16:05:40 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: hd3ss3220: select REGMAP_I2C
-Message-ID: <aw2QxOWoWxPUANdX@black.igk.intel.com>
-References: <20261130125841.77570-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLs9UqeC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05C61F0089A;
+	Mon, 30 Nov 2026 15:09:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051387;
+	bh=0BK/n0As/rIcymLLvD6wz27eLaRprq6coi/6q6ACd8A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LLs9UqeCbAxCd+iGHrM8qy++ovTuybUPp+VHLAvnneOCmNqM+uxXHBAeussrjiRLW
+	 eXIw1bJaP/8aNb4I49nWzqVahNO9Flr4dzVhHMHmrwI7NGwYL1bHjaLN1Xz0njjMk3
+	 inPvFBrVWF3M8iTqXGgW9OeZ2ihpHJuT/epse13vmlVa7ZwX2AYiwyvZUYImZgxuts
+	 XwYqf+S7DPEYv67/qbrNksNd3LFmulTZY8Gy8uQ8y5fUqmyVyuCUFgmZO4vGrfCYUR
+	 RX4jkG4lIePAkikWlfZRCAgj/KJZxNZ7G8xOS+FWi9q5Jfn7HlMYy3R8FDjcdeX/1w
+	 vu7zw/ijHfQnw==
+Message-ID: <sashiko-outbox-241474@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb
+ resubmission at open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+References: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 15:09:47 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -79,51 +59,36 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130125841.77570-1-hppiscas@163.com>
 
-On Mon, Nov 30, 2026 at 08:58:41PM +0800, Pengpeng Hou wrote:
-> hd3ss3220.c initializes an I2C regmap using devm_regmap_init_i2c(),
-> but TYPEC_HD3SS3220 does not select REGMAP_I2C. The driver can
-> therefore be enabled without the required register-transport
-> implementation and fail to build.
-> 
-> Select REGMAP_I2C so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+> A port that has been throttled keeps TI_READ_URB_STOPPED across close as
+> the read urb state is never reset.
+>=20
+> During the next open(), ti_set_termios() is called before the port has
+> been started and would therefore restart the read urb, which is then
+> submitted a second time at the end of open():
+>=20
+> 	URB 00000000b0fe02b4 submitted while active
+> 	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0=
+x14c5/0x1790
+> 	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
+>=20
+> The failed submit also leaves the read urb running after open() returns
+> and, as the port is never marked initialized, close() will not kill it.
+>=20
+> Fix this by resetting the read urb state before termios is applied so
+> that the read urb is only submitted once, after the port has been
+> started.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org	# 2.6.12
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-Why no CC stable?
+Sashiko has reviewed this patch and found no issues.
 
-Thanks,
-
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
-> 
->  drivers/usb/typec/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/typec/Kconfig b/drivers/usb/typec/Kconfig
-> index 2f80c27..98c7aa2 100644
-> --- a/drivers/usb/typec/Kconfig
-> +++ b/drivers/usb/typec/Kconfig
-> @@ -81,6 +81,7 @@ config TYPEC_HD3SS3220
->  	tristate "TI HD3SS3220 Type-C DRP Port controller driver"
->  	depends on I2C
->  	depends on USB_ROLE_SWITCH
-> +	select REGMAP_I2C
->  	help
->  	  Say Y or M here if your system has TI HD3SS3220 Type-C DRP Port
->  	  controller driver.
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
-
--- 
-heikki
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130150117.7301=
+-1-25031212351@stu.xidian.edu.cn?part=3D1
