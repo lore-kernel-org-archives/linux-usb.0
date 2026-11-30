@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001446;
-	b=YfW3PrgT9jfdEzSRf6FBpJ9dk9om3tAEEiYFulo6AWflinafQv4lAYNjJ3BNNILYYQms
-	 T5e3yDyS60Ss43fhE9MaXb4K6b/M5iCG1zKTQOvNk2z/fugF2S2r1jRZccstNlp2fHBuI
-	 4PWkn/tr37GNZpaqZ5loFl/4Sn8FArGuQgxkuW+QJ4A2sLXwqHhYFbcKsbqhXYyGc2yda
-	 yFXW0AbkB91KdX/JgRsRybjLtBpHsSj2nANBOvsxLoZUYb3mbFWavxsSfUCjR8ADdf3lO
-	 Z/wCbIlF9HULK2Mme49jL+wQG2ydpDXJeg9VKZljiVhPP2z5p7IxGhHK+x+DBEzJ+/g==
+	t=1796001455;
+	b=rJGyHbA2cTS96Jwwqg121Kpa9YAKrvzhrJ7Up+hF0pkQHsQ1g84Iq4PQ3zHxuTnUiR31
+	 YpEbjcORdqo5FEfX6owUos/4hxegwTlgRKTmlJnscvm74pT5SowcXXxlFQjBpPOk1W5rk
+	 wusI6LYEMHaNtXcahLS4vIr3T0WK8Bejed/RLY/aBNzjMSmY+i9cRbw1rxszvdnvv+b8u
+	 vLSzaIRL46HLtA759ZapbvyUk1hCn+QkA58QxragmRipZCCcRjRE0dTZjEnASoDwAypW0
+	 QgCKjKbnYPb/9VroeGncpR2AtNosV2JjdKmSiqRgSr3rPutli+rt84RWQxQTdU5i0Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=U6tzSj1/P5iXU1kBSHnFjBFUraHUOoVujFRLFdbKJt8=;
-	b=41Nx2akGxxD/Jz8mQ6QJAWa8tsxXiGuAgPwQysQYmfwb9BvYb3TWi6gs7mocE6xPe4Kw
-	 GfcGa3XGVAcJkxv8xHP0Z/53w05UuNWh4tHENTsxvJYKe94MOEApYstaEgfZqF/HHD9Dl
-	 PVW/0K9QggCgw39VFcojxEU8R0jNc3DdrUcA0C/0QPLG0KiUniz1GyuFNilHC9kuOwZkP
-	 +AbzrXCdCwjUlwKyCKrGNctc7KxT9/FYWwQ+6BJwgrMg6QBmHzgwwGJzXZHpCt2UYXtMK
-	 YR284jKslHWc/KZ3i7BL5/CN4A5Hbmc4EQ7h17K9sW2f626Q5dMHu79aLfYWty+GZ5g==
+	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=;
+	b=VTVf0zvKYGykj19DW860vk3dXUqf+MvovCZ7p0D26pbpv03HQ/4LdbpOlHWpLnEoMmuE
+	 qyFeYqn43qkWJP3YWWgGQi5muSW84/H6bQRH+u3S4c0OwPXj+fBAmQcnjevsXzJNeyp0R
+	 NRaA8EChNWZT/vm8zgv+iuro1UOXwGw4EuRddzQ/3an+jYL8MqmzgiC0kMBZBlM+1HLo6
+	 at9b8j/4PgxmznglC6T/7E/AFi88IYGBGRVeoDye7aD8I44NIxtmwlS1/PaYrM1Wm1vWy
+	 GRS22oS7FiyY64qkp+e1qFvPUl7jIA8ohZjsS5nyi4Q30XjomK/hpkO8gsLXDIfSHYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=vT1D+Yl+;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=MjCFQwxX;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02417606A333;
-	Mon, 30 Nov 2026 01:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02417606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810F3606A32F;
+	Mon, 30 Nov 2026 01:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810F3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=vT1D+Yl+
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=MjCFQwxX
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 75A20411A9;
-	Mon, 30 Nov 2026 12:17:18 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 5546444BB3;
+	Mon, 30 Nov 2026 12:17:24 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001438;
+	t=1796001444;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=U6tzSj1/P5iXU1kBSHnFjBFUraHUOoVujFRLFdbKJt8=;
-	b=vT1D+Yl+KBlWHF6X2wAM73AA/0vckvs0wqMJzgJ7svLYCik4mi9HE00ILN2FCjvwHR6B+e
-	uxD74Ht+OSnvXEy4DARhnTQJl6VwRT9yygEUVPdW16slxt1ea6gYQGXxhmC5EcLCosi23A
-	4u1k9lHDWng4ZLztN/x0PYPdmM7R9p1jMiDBRZ5d3kEB2HCGFSB/+Z/MBi57zgYXKceLfj
-	hkk9o0BlcQkLiMECqpFnJ+U3GGUen/judYMjCgNaSRVLShbWrhmBCfdquJ/uy6U+NPO91F
-	IQEKBjc/Dcq2rWSsDOJEGIyvCvfhuJjRVICYrI+yn1oKh5mZX1Dii4EZ87xSsg==
-X-GPT-Reason: legitimate; the email content is a technical software
-	patch (Linux kernel dts) that directly aligns with the personal/business
-	identity of the sender (alastair@d-silva.org) and the recipient
-	(alastair@d-silva.org); there are no phishing indicators, no suspicious
-	URLs, and the subject line clearly describes a specific technical
-	update; the message is a standard peer-to-peer or self-sent technical
-	correspondence with no marketing or scam elements.
+	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=;
+	b=MjCFQwxX1bg/ikXAlyzUEBj/jdqcy5gyIbnnpkF8Ym87fFrIPR0Oq2AKAJcKwDf1jdRHYm
+	iTmySSxmKnyV3DVXK3sfOyIzNCog99wboNAlOc1APuFfAYBJmOZ0QGY+hm45Ixl9vBK31I
+	bvGL6UnZ6PNN/Ah60zhnHvPG0HV0OcuoCoqbCqr0DbVOYaJjwJ7jihtxvpOmAD2xkbHvn9
+	PE510XSTfNUABcblVfv7FwommyFKOFPpqNpfBmXVK4BxFfgQ0djZ2yvhVabQxIRcoYH8cr
+	kG3sMgP07Ph1SITtch7QzxJ5TDh0jGOkLZnrua2Dp43yUOZrzZnF+Zk8nln4Mg==
+X-GPT-Reason: legitimate; the email is a technical patch submission
+	for a Linux kernel (arm64: dts: allwinner) which aligns perfectly
+	with the personal/professional mailbox of alastair@d-silva.org;
+	the sender domain (d-silva.org) matches the recipient domain, indicating
+	a trusted internal or personal communication; there are no phishing
+	indicators, no malicious URLs, and the content is a standard technical
+	"Signed-off-by" contribution.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -79,9 +79,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 8/9] arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
-Date: Mon, 30 Nov 2026 12:16:22 +1100
-Message-ID: <20261130011623.3475209-9-alastair@d-silva.org>
+Subject: [PATCH v2 9/9] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
+Date: Mon, 30 Nov 2026 12:16:23 +1100
+Message-ID: <20261130011623.3475209-10-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
 References: <20261130011623.3475209-1-alastair@d-silva.org>
@@ -96,37 +96,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the USB1 VBUS regulator (PM5) and enable usbphy, ehci1, and ohci1 on
-the Radxa Cubie A7S.
+Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
+Radxa Cubie A7Z.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-index 98a878a2d739..c9d980dd7616 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -59,6 +59,17 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0_sys>;
- 	};
- 
-+	/* SGM2576 current-limited VBUS switch for the USB-A 2.0 port */
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		compatible = "regulator-fixed";
-+		regulator-name = "usb1-vbus";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&reg_vcc5v0_sys>;
-+		gpios = <&r_pio 1 5 GPIO_ACTIVE_HIGH>; /* PM5 */
-+		enable-active-high;
-+	};
-+
- 	reg_vcc5v0_sys: regulator-vcc5v0-sys {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vcc5v0-sys";
-@@ -100,6 +111,10 @@ &cpu7 {
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..b5dd25981a5f 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -102,6 +102,10 @@ &cpu7 {
  	cpu-supply = <&reg_dcdc3>;
  };
  
@@ -137,7 +119,7 @@ index 98a878a2d739..c9d980dd7616 100644
  &hosc {
  	clock-frequency = <26000000>;
  };
-@@ -129,6 +144,10 @@ &mmc0 {
+@@ -117,6 +121,10 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -146,15 +128,14 @@ index 98a878a2d739..c9d980dd7616 100644
 +};
 +
  &pio {
- 	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
- 	vcc-pc-supply = <&reg_cldo5>;
-@@ -331,3 +350,8 @@ &uart0 {
+ 	/* VCC-IO */
+ 	vcc-pb-supply = <&reg_swout2>;
+@@ -347,3 +355,7 @@ &uart0 {
  	pinctrl-0 = <&uart0_pb_pins>;
  	status = "okay";
  };
 +
 +&usbphy {
-+	usb1_vbus-supply = <&reg_usb1_vbus>;
 +	status = "okay";
 +};
 -- 
