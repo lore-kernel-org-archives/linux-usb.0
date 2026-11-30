@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040777;
-	b=KUk6MHBiJ2fCil/06VlneAsx5JnZYa4KgxEEyBAl2wZfiWqSlMb/XtkTKTmXMwl25RV7
-	 2VXFzhXO462iousktcXPJPapi+Vdw592n8kZnOmANSJ3YJ9bSsIznlV8/9dEI+D3eVXaS
-	 Tvk4zgR+QLhns6JXXtiXo7eOP9+YTeF2/wQ99aMmBKuyo7HH8b5jrsUpUr9XLjiwLWU+c
-	 YS3B8l8T9xbNYLk6LV2X6q0+8bk6TsXn8hILAVXsfSJ9QS0NVa7bBs54O3di5CESmfUnh
-	 keMuz3eGzWNXBNZ69VarIssfgsL29qxNmwa2H92IH4xaUmUtJ5DjLAKXWDu9hNVVufw==
+	t=1796041055;
+	b=yXuvndJBCxNmmDxRmLNZlNG4LOCsWcH+KuCLfjmwY2gbg89s2fypF6IyOBrvBGXlRpWQ
+	 2DoPn1H3AXQI7r6Zfi4AEQOzkesaONyQKDdeDka1Th+o6KGvJtijVVAebReHEyMEdfg3P
+	 3qWZiCAKdLtiVtBUhqTBPba76GnPvY+nY7NoL3QkN6/5phQcZd1sqxZiBXaA+SZBAWZmI
+	 ucK1mW/vSg9tGgaxenKhB0ojdRaMa+qIsZQP599QgdVTRvg6tPIe8qItdPjPULDU2yJJc
+	 iehtByqJ+zZISd8kYAlDIr8QMdHkbdJ7drJgC9hHTlsojL1qrsgxLm8wnc4bRMsi6jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040777;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RrF6FJT5S/aQ69gePD9W+7XEACTxQCKYa6Ures0eY7Q=;
-	b=nj+T6y6rtaX1toIAkdK4hAdIswAAnXR2zmmRmM0jE1sSlYO2UVDMKqqfdC0scwMVQNcO
-	 Sialtwk/T70ImN/DLbOCHcfUDJME/oqLnX5ubpOHE4KdQdyhmw9L2EKWDeW4xBfOHShFQ
-	 wC+0UjivZOcrXfflAOxed8lWrJtiYftYdWqs60jDImy4gBz1XAD7WxV1yn1iv17AOoKKH
-	 6derkj+nIjorfnkVoKtTfiKjxT3jfb70xJAtqufFQPc2avWvOQZqiImx6bpj9imqy5kKr
-	 5WwS4L+98kJ7wHuFcDHa/bF/9iLvN+jzsetJ3jVOLX+1p4B0GffYd4Fnqe2Fvd0oIcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041055;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EHNP7O7/Bl8oPHtrlC2odrp84UhAhvuV5p7M4wq4um8=;
+	b=5dcwB9AUlma2doaFwQ4MYNuogQUT2l4JLokMpPnl3/ajL5bLgt3OE8ua2gZj3MWInqUC
+	 KfbdVMzAcg8GenwaSXDnM8UPRwY381diz1SLXorqwlczsGhJ6J2b91MxsWMMvFa/M5b8/
+	 MQZ0ozwyOG5iAjomRmfEtYRa4U2xrgFpzKx+m/4h10nDhZ1ktTvQHjugcqujDhrXcb7bf
+	 E1JWsz/D2LkRIOYXy8ArlV+p5B0wgGQYTBoz6B8q38tBWQEQQ6q+BATDXm0dJfRqQjas+
+	 CNAXd/BCe+8RKBudnwIiwVCsflOuFX4+lbCZZ+QTOa4L3e6M9wv0lf32amFt4PEj3nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avor6Vsp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJm9Vpzu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D524606A320
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 12:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58867606A325;
+	Mon, 30 Nov 2026 12:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avor6Vsp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF421F00896;
-	Mon, 30 Nov 2026 12:12:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJm9Vpzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932F51F000C1;
+	Mon, 30 Nov 2026 12:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040777;
-	bh=RrF6FJT5S/aQ69gePD9W+7XEACTxQCKYa6Ures0eY7Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Avor6Vsp4YJLx+Zp9+zdLch53rGnFmJICWhNYa7lsxLHxoza+sHSmiufUrmugfJdE
-	 yKI3gzhbOgex3ee1ppjWRQN6CpR0RqZpTvytbbjZrTisocay51m1ZQlpv62Op52sqp
-	 ta8n/CWAn2L94a1/Kq1eUJOkJhFdX/0OLHn2mrvWzpA2grdvmyO2zwgabr9IRwPmg8
-	 PN4uGrR58jYTM6E+vekOz7oCpW7ajY8iEAUtn46Dx4eMJmmDXC0+hu3HWXga0JSn/6
-	 yDKX4eN9OsNYG7n6afDuFgmML5LYEI5Z2RLTZLgufs2iy1IWJp1qTooiLBMrzxrtd+
-	 4mmy75qzhhZ4A==
-Message-ID: <sashiko-outbox-241034@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: rt1719: unregister the port on probe error
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130120511.2139502-1-congnt264@gmail.com>
-References: <20261130120511.2139502-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:12:56 +0000
+	s=k20260515; t=1796041054;
+	bh=EHNP7O7/Bl8oPHtrlC2odrp84UhAhvuV5p7M4wq4um8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DJm9VpzuMikx8LMzmqB8w8rytdG302/UV15SB315KyQhkj2CwD+N1iYLJKXrOOXPQ
+	 /gBZ8eDRsrrEpVSxJcs371cEg9njxUjAfMokmxauqre440d8gGQR9rlEJJXoCksHDG
+	 mbva68Zm8XcZ6mseUSmBmdsrFNT4IX8nPx4b4Ch21Ppyq3wwrUyHtum67chK8UsSBe
+	 A5cZ30jqybxXxm2mMb1XzJDgtrxGu7sVI07u43l/H0jT8/ViMo3prkRa5HE0Hd11D2
+	 s2YBcNRzT1gqE8V9J/958FRiNdxNtvPyP+vH4PfQWGMzuuYKiot88A4ppoJJN7qNsq
+	 UewsHp6p9L2oA==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xY0K4-00000003RLf-0LMW;
+	Mon, 30 Nov 2026 13:17:32 +0100
+Date: Mon, 30 Nov 2026 13:17:32 +0100
+From: Johan Hovold <johan@kernel.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v3 0/3] USB: serial: kobil_sct: fix write path races
+Message-ID: <aw1pXPpznn7xBScv@hovoldconsulting.com>
+References: <20261130120548.8509-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,73 +61,41 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130120548.8509-1-25031212351@stu.xidian.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] usb: typec: rt1719: missing typec_unregister_partner() in
-  rt1719_remove() [1]
---
+On Mon, Nov 30, 2026 at 08:05:45PM +0800, YuanZhe Liu wrote:
+> This series fixes the write path of the KOBIL USB serial driver.
+> 
+> Patch 1 waits for each interrupt-out chunk to complete instead of reusing
+> the URB while it is still active, and stops sending on errors.
+> 
+> Patch 2 serializes concurrent writers so that the transmit buffer cannot
+> be corrupted and the URB cannot be resubmitted by a second caller.
+> 
+> Patch 3 moves the chunked block transmission to a work item so the tty
+> write path no longer sleeps and the port private data cannot be freed
+> while the driver is waiting on a transfer.
+> 
+> ---
+> v3:
+> - Restart the interrupt-in URB only when the whole block was sent.
+> - Add a patch to serialize concurrent writes.
+> - Add a patch to move the block transmission to a work item.
+> 
+> v2:
+> - Check urb->status and stop sending the block when the transfer fails
+>   or the URB is killed.
+> - Only restart the interrupt-in URB once the block has been sent.
+> - Bail out if the port was disconnected while waiting.
 
-commit 97cefb05ede16f2e4a6fcca7a0875563a9bef265
-Author: Cong Nguyen <congnt264@gmail.com>
+Please stop this. You have been submitting a new revision every hour for
+something which appears to have been all LLM generated and not tested at
+all.
 
-usb: typec: rt1719: unregister the port on probe error
+Make sure to mention when you submit patches how an issue was found and
+how it has been tested.
 
-This commit unregisters the Type-C partner and port in the rt1719_probe()
-error path when rt1719_init_attach_state() or rt1719_irq_init() fails.
-
-> diff --git a/drivers/usb/typec/rt1719.c b/drivers/usb/typec/rt1719.c
-> index 354ecb25e9764..6e10491671886 100644
-> --- a/drivers/usb/typec/rt1719.c
-> +++ b/drivers/usb/typec/rt1719.c
-> @@ -902,13 +902,13 @@ static int rt1719_probe(struct i2c_client *i2c)
->  	ret =3D rt1719_init_attach_state(data);
->  	if (ret) {
->  		dev_err(&i2c->dev, "Failed to init attach state (%d)\n", ret);
-> -		goto err_role_put;
-> +		goto err_unreg_port;
->  	}
-> =20
->  	ret =3D rt1719_irq_init(data);
->  	if (ret) {
->  		dev_err(&i2c->dev, "Failed to init irq\n");
-> -		goto err_role_put;
-> +		goto err_unreg_port;
->  	}
-> =20
->  	fwnode_handle_put(fwnode);
-> @@ -917,6 +917,9 @@ static int rt1719_probe(struct i2c_client *i2c)
-> =20
->  	return 0;
-> =20
-> +err_unreg_port:
-> +	typec_unregister_partner(data->partner);
-> +	typec_unregister_port(data->port);
->  err_role_put:
->  	usb_role_switch_put(data->role_sw);
->  err_fwnode_put:
-
-[Severity: High]
-This problem wasn't introduced by this patch, but should rt1719_remove()
-also call typec_unregister_partner(data->partner) before
-typec_unregister_port(data->port) [1]?
-
-drivers/usb/typec/rt1719.c:rt1719_remove() {
-	struct rt1719_data *data =3D i2c_get_clientdata(i2c);
-
-	typec_unregister_port(data->port);
-	usb_role_switch_put(data->role_sw);
-}
-
-If the driver is unbound while a partner is attached,
-typec_unregister_port() does not unregister child partner devices.  That
-leaks data->partner and its parent port reference, and leaves the
-partner's identity pointer dangling into the devm-allocated
-data->partner_ident after data is freed.
-
-[1] https://sashiko.dev/#/bug/linux-941d9ed6-54ec-4766-95d5-3e81c4e2961f
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130120511.2139=
-502-1-congnt264@gmail.com?part=3D1
+Johan
