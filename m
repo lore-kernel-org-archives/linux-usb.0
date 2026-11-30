@@ -1,92 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044220;
-	b=07JwxG/GLuLQYh6veoYBy4gXXmuD0INsvXQb+yCjkBel23ivqGtMkBlMy4Yz9oBDBTsA
-	 +Q9l8BRFEJ4EddW+PP5n5bVgNX3fm5VHZH3YaTmj7BrzJdHBb92HXYJ4Tp9ZhBHRYviDY
-	 Qiev3YSVfI19aR3sWaFXFXfI/ZDCJG1iq5kCsAcP6PaVkYNV2kCXPikRLy5zRIqSH6dYv
-	 l/06m61iQyLTwpvMcNsu8vLLxb3y0g8AX7XsDR+iPrTcDFdiQcCsR9Sf7hxkmrepThR2h
-	 qzwltp6EqwT4WCwsUuOoalRHpNaIod4EPlCyGmq4vQMIuUezBkAaHQn/Sf5eaNULNDQ==
+	t=1796044408;
+	b=lyYcjUJuNFke/sgG3kWQdRuA4fWtTazPbpnPfXTvIjA5VDJWOgHWLN19I8wncAZ03cJH
+	 4kOuEGThlZsFJDuuRBlF9UbfMuO2O/rBR1o0pon+KHQv7pnjwgLIr0FRcoRbUw6dp9bpT
+	 mJO8UBk25f8O531FaGkLaj5gcKGt8lst5ZjsPfD7ZUXa/qIecBLkh9UoN1CfWAxOvpNvZ
+	 1Jiff5P76wHVhrDyKl84XbsnHa55IfaP8cc41FYPBKSNgGiUhAQ0oZ6F77+1XCfl7KLp3
+	 Ob6KqtRDoGLradtZ00jnMUWZpEX+i+O08YPEZQE9kTpuV2bfaj5xiAxHsm+nOinzkqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-	b=AhkQWT6QHMP0s3ei28w5B3ruJPsuH54ims76u6NI/tZa4zcEmIcnbrNW74TjLEZ34dC+
-	 7ib2TyRnHeCwX6es7ceG+WogTyuxx7/2SCIvDeBtfKwc8mRU0/H50sf8pMeh6TcdfaFP0
-	 1g9D8rrjaExJxeVmd8BAoOUYRq3uX0wGLMiYAuVO64JWrhya/yeW8WtPmMIebBhqojSTT
-	 1BJb3qQXM09X9VfbpDz9TNUw9ywd19K4c8IqqIt3zP+36/TcbAfBY66C/yYAB53wPWpr3
-	 DlDCDL26jsoXzrWyrrzQlYYFXSrtGJRqzPln1P99SGY4shbThFT6ec6Yqnl/9dULEWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044408;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=kpRfwi/OLlisQ8AVlQNlkEyqz4jJyoQ95GjuBJeCEeE=;
+	b=JqxJpHs128We6DN5cd+wYCQdBWnIm29tuTVZvkd7964Uib64HQ5Qv2btDX5aD0DhVleI
+	 vu93c8qsOK56tnWR+txJVxQnlQD9eLF1VtIMXeeAqjt0AtlgBV/NtwgU5iyoPTg2mS65C
+	 6nwZBQLhJ6MaTJwQXviH/z8O5G/K1TvyF1TdWVpSckgZAY4+al4XyAh4NeC5GovrNay3c
+	 IvWxVRRF8HdUDOB+4cN3p17hNOd/ZNtu+LsEXF1w6LeGaTDym45hZKseYfYKkzNxZBtVl
+	 Nr4HG1AQr2JiW3/EmbUbuoIlMeWgmGUh67kOdJVE2vhJ+a9P4Xy5129xKYNnrsyTHbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1bqdFqA;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kz081QSx;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42019606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 13:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42019606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DFB606A329
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 13:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DFB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1bqdFqA
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386ab9ab619so15470730eec.1
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 05:10:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kz081QSx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044219; x=1796649019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-        b=B1bqdFqASML6oxJ62nX/F+8DBG9eIb8gAIUQFKF1o2g45PGwZ8Z6oPsYkA+ha9mgtf
-         F5wvwefG3FAL/ozzppIxte1LPOpOGrT/vVrCybVqBcAg+nHGXA8R2r4aK2RyV0C1D3JZ
-         83lL36G1e6ul8BtcJ2uhsALDa6QlOzDonvSFJbT+RNLS94aTztYjZWtbBDCMgRRcskJ+
-         2Y918YZzjqfNTnBGSE8X149TuQPRPcaCKsTBJ9ECUpqWOGPpFPfyVtAxBwpUVYzDXV3g
-         NQDYZpJcBqrgEZh6RqrVJgGgWCct4IiWCjk6fxqpbNfQPAH9HoPdYL86fT4UmxeIcMu4
-         ZenQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044219; x=1796649019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-        b=PVIWoAKxdtucyEoodERudVe6rXykNgnWZu6y9y2Lmix4IfzmPIFJpvglCajOkGnCNP
-         TmTYxRKAgu9tb97M4PdANdDS9fiTfCfbnuK1GzCQ08VegE5Gu3w8Ml6DiXceBpzsLszb
-         4yWpZdO+I/HA8Pt3sSFyEKS5BNIw34STsA051s2+D0Ka6HmfNs/UCy7INxIjThacHAAV
-         va/J6QcgwGgERBZ//kvvMonVJTHOSI81GS9kqMekG81RujstYj39sFMFOVJWSs2Sy7Tu
-         hMpaOK7DEJktggXjLGOYSGLt5Ra+D5KYNVXMHm09JVRrE2j8uWg/Dcalz9ND+7Y/rs16
-         sLdg==
-X-Forwarded-Encrypted: i=1; AL+hErEt8RFJU1AiRNY+Lj7KhsMcmUpcCDeZtXUpUphHgcbGpGMV7P0od8r7qr9d4ewFygaHLST6Xyv3WR0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OFP29QSRq/jU+OFyGo4FUgrnpEJdycWWa5QKyVzWTPbt8Ps7r
-	hZFLongCID5bN9qdUD0u88Uop+lC/BM3tXMxRL0BZbKEexoxDpLGgxUDTk7j3A==
-X-Gm-Gg: AZFdTZcqwk/z4HH5TT2t3BTv84eRl3A1MPTipVc+u1cvGgb2ypxDet2myasu78q6PvY
-	Q4xQZ3xvxNeWlCk1hoSgBl6u/Xuw9jPDNIez7F/mKhUSbJ4+5Y6/JBW7Le67VvtXV6r1SxdWycd
-	5jkHnZlfyF5bN+WuUDTjeOa0qqyId5XhJIMKNrp+vJTkrKz6kY+jz1ZMq5s+M+pgDfwVv8ceNtg
-	R/KUO7nQULm70VelpCulLkwUgZHZcl+l+4LhmnBJZDwz6ZVeJUAPAp47j5EIdv6VmSgvNa2HF85
-	nHAECH2yaEgRzvrixBntU/MEOrEKyKz7zGS69xgXON24zdjSpLe6tWInKmB7kCw55AfXpuG77pM
-	MAfhQdfN0CfVcxRzYQY8dNUl/XuQsDqE311WNktNRwMKiqTZHFZu8XRF9fu1un5KbL0Rw3cC4DP
-	9PYN2oWo6Ukiox+6uFt9aUA1iE8RMsLKL3ydhaR5pFxjB9oq9JLWagjfB7SNUPyFXfvotR7swKp
-	hvUX7RnHpqtfhV+e8dNdzyr/vXqTqXKEmRd3LD44GjL+KM2CExFbUNFSiCj36hkOKAOt92d6vYH
-	Wrhl99bxLcFpA7eZR2bpTIgKVzHatwcGktpWDp7LfDkThlU=
-X-Received: by 2002:a05:7301:6405:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-38570254ec3mr36560742eec.22.1796044218883;
-        Mon, 30 Nov 2026 05:10:18 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm170035534eec.3.2026.11.30.05.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:10:17 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: gadget: udc: renesas_usb3: disable runtime PM on probe error
-Date: Mon, 30 Nov 2026 20:10:12 +0700
-Message-Id: <20261130131012.2347007-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796044408; x=1827580408;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=kpRfwi/OLlisQ8AVlQNlkEyqz4jJyoQ95GjuBJeCEeE=;
+  b=Kz081QSxu9QxNTZLVbKBebo+gjwT79IKNy7zcCOHwNmYamLBVNP68JrD
+   liPSXEyCAb3Ajm8KwIWSArJgM7bQbesRCBsfarfEu5RiNVCrp+Qj3OkPa
+   fuZxt0k2VhEWTBqpYnNm2BcvdD/CrMJhD85VOA1Cf7dEgKJxIHqorQVyU
+   LkOVbEJBSfHaZ2CsnYC9vPYX5a7pFkacYw0FOxCl6mBMhbg2xAFAIfjta
+   kJX7Ki11DqF1nIU6bmtIaoS+Xp99ULCK3BozFI2GKusTI2Wjn5IAMdhAt
+   RFbVfIbuCLES23C6AVLm8v+0ZC84Q3xEkNsJTMv1DRgAfaTTJqlYJIElM
+   Q==;
+X-CSE-ConnectionGUID: ejA6j1+RRhKEnGXHGhNBrw==
+X-CSE-MsgGUID: SuoB35mISQSBckqhUWf+aQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4875581"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4875581"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:13:28 -0800
+X-CSE-ConnectionGUID: 23gx34bVQoCGnO+xpjt9jg==
+X-CSE-MsgGUID: E5ZqP+G8QyuCeUPuEfCpkA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12929648"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa007.jf.intel.com with ESMTP; 30 Nov 2026 05:13:27 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 7B76D99; Mon, 30 Nov 2026 14:13:25 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:13:25 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: tcpci_rt1711h: restart DRP toggling on
+ Ra/Open in TOGGLING
+Message-ID: <aw12dbOO58mgThkm@black.igk.intel.com>
+References: <20261126003308.48940-1-iasnezhkov@gmail.com>
+ <sashiko-outbox-234503@kernel.org>
+ <54727A64-1EE7-4976-B702-74AE116CAE84@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,33 +82,27 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <54727A64-1EE7-4976-B702-74AE116CAE84@gmail.com>
 
-renesas_usb3_probe() calls pm_runtime_enable() before
-usb_add_gadget_udc(). If usb_add_gadget_udc() or device_create_file()
-fails, probe returns without calling pm_runtime_disable(), so the
-enable stays unbalanced and a later probe of the device can warn.
+On Thu, Nov 26, 2026 at 02:37:32PM +0800, Ilia Snezhkov wrote:
+> Please disregard this v1 patch.
+> 
+> On further self-review I noticed two defects with restarting DRP toggling directly from rt1711h_irq():
+> 1. The unlocked TCPC_ROLE_CTRL read-modify-write across usleep_range(500, 1000) races with TCPM state transitions under port->lock, and an I2C failure after clearing TCPC_ROLE_CTRL_DRP can leave toggling disabled with TCPC_ALERT_CC_STATUS already cleared.
+> 2. tcpc_presenting_rd() is dead after verifying TCPC_ROLE_CTRL_DRP is set (and the case TOGGLING check is in _tcpm_cc_change(), not tcpm_cc_change()).
+> 
+> I will re-evaluate handling this under TCPM serialization before sendin a v2. Apologies for the noise.
 
-Call pm_runtime_disable() at err_reset, as renesas_usb3_remove() does.
+Note, Sashiko drops everybody from CC. It's possible that some
+maintainers haven't seen your comment.
 
-Fixes: d998844016b2 ("usb: gadget: udc: renesas_usb3: should call pm_runtime_enable() before add udc")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/usb/gadget/udc/renesas_usb3.c | 1 +
- 1 file changed, 1 insertion(+)
+When you prepare v2, please CC also stable if this really is a fix.
 
-diff --git a/drivers/usb/gadget/udc/renesas_usb3.c b/drivers/usb/gadget/udc/renesas_usb3.c
-index 0ebea52cbf2f..22d9839ce4cc 100644
---- a/drivers/usb/gadget/udc/renesas_usb3.c
-+++ b/drivers/usb/gadget/udc/renesas_usb3.c
-@@ -2966,6 +2966,7 @@ static int renesas_usb3_probe(struct platform_device *pdev)
- 	usb_del_gadget_udc(&usb3->gadget);
- 
- err_reset:
-+	pm_runtime_disable(&pdev->dev);
- 	reset_control_assert(usb3->usbp_rstc);
- 
- err_add_udc:
+Oh, and no top-posting on the list.
+
+Cheers,
+
 -- 
-2.25.1
-
+heikki
