@@ -1,54 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036271;
-	b=G5wPC68C5G1SebWm9gaiDgaREoASTzEJsIS1OdBlPwytjmxGQzTOAccTTCzUwn3CCn9c
-	 QLAn2O0lpVsLLekUyWKm35TyY++ZFHfPKRyLbhBL1klR7dM+XyAskXMzL/1Jdupf0J2Zs
-	 DmP+4uWd/fK6WpEQmBhV6GQE/brlFv+P0wXQDXzfO6dRZKWLPfBXcZ18xxpocKsNw+jD+
-	 yI+7KI2IMea6wqB07C55AFKMTauVAiaUj13rmY/wwMN5pjprPcZE2cPcc5XnmnJgjEyAS
-	 hlGFG97l5Pv0Kq4XJh3U1tqsZGEUTHhuVPzGNNg1ODUm/pP4JMZKFNe38DgUnG9yKvw==
+	t=1796037092;
+	b=xX0+xSdXmBMp2K5TOk8JAfEKSk36L5NLOti3Gx9XbtDdoUI/L37TYWf+irH+TWc4eqxD
+	 xVd+0fJW2Xe5BHk7atQtNimal08oehSFeCDVroX2TKC6Rr/RopMRMrSsTWFoudAyhVPNd
+	 xhhsphyBHOD/SjwvEVyZTo8kikbw52tKZR9irn9fXXlaVSrM1flR4yTrpnZE86RXgOH6e
+	 REfZn6fJ13nC1piOCbclL5TDCngcDcMmMmXHMLJs4E3jRuaXYLgCN/ilqTuPhhs02UfOO
+	 w0OMA7ZLUeJ9Cv9Yp8+XS5O3jRIbzRHvS6l3FSwiuvP8Hesdl+hMWZPiHWmrx3paQag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036271;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=J+yDxdJggCRqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=;
-	b=U+X1QN6JgY21k5Eju6VD/S3u4eAhQR8KogAyD8N3cJ7/QpbBHjU7m0JyDcurVlvoVj9q
-	 qgOdFLGBsEaEJhlnKUVlFiW7j+1ZN5BEPdyqpgSGHq2oF9EqRGzRkHDx9oLqJpexpcGlp
-	 aoWddi5d5wiBdytoD/Yw2fElEb8v+M4xDjFArZ9bi8fDP+xnP/L70PPhk6d5dRs1DQ0of
-	 37tXh+HpU4sMYrQT5vUNxqIOZvQCuiMXT/nLiIxhtfAyTVxVcRRKsI4+0009Mthg5wDeg
-	 ZIVFmlk7M9OqyWBK6fxGiS3OsoDm7CUc6Ub1JtKOa1DF7EmQaTqhK9PJi625DioMuvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037092;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fz5S3P1Vf+UggPCJG/6S3vqlutgwlW2A5tqNwu60IvQ=;
+	b=vaWdF0cANHUu2XjhO1oD9CU72DDw7M35YRrntvXTPnHMG/rUD2cy1gkp0AX+HAa3K2gH
+	 tRrwxhfM1Lc0T8hXBH5HX9T2PCzFXMvP3oFacVmdgUuXe8vjBbMtlZPvFBeBd0q20AGnU
+	 5KT5HxQWTuIgpCUq2LuqOw3CXlAjJihSgPNbbcMLOWZMri4YHF45oxx1iOTQNcr4vbAwE
+	 cYr6HvCt7vMgAKG4D0/i7UvMVsoDxcHzvUxldJGO12c6WuBYMJXn2Ldmutk9+9X9MHtQe
+	 geLj7m0wPsJaoO6pJsPXReRpIga9D14l+NckMNiHZsRwKYsAp9k+8AyVWAUxpXlysHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E4A0606A327;
-	Mon, 30 Nov 2026 10:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=J+yDxdJggC
-	RqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=; b=DW3+ZaVOz33EwcJ1yZa+gND07q
-	8K4jeMV+GPYVdcevrXgfVjwb2xRFFGvxOuk+jVdpoNaFXIQ73mw9Vjzy87nZ+6yF
-	zxTprvbappJ2DdEtkq46pF8n8LgRMsFGd/qTAYj6JoRXyijh/lhX4UkhrlwUiSGZ
-	8ycfxB4SpkFj/TtCY=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkD2GwKgVg1rv9loAg--.4110S2;
-	Mon, 30 Nov 2026 18:57:36 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while active
-Date: Mon, 30 Nov 2026 18:57:35 +0800
-Message-Id: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KGW/Vc3i";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE8C606A320;
+	Mon, 30 Nov 2026 11:11:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KGW/Vc3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1360C1F000C1;
+	Mon, 30 Nov 2026 11:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796037091;
+	bh=fz5S3P1Vf+UggPCJG/6S3vqlutgwlW2A5tqNwu60IvQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KGW/Vc3ivLDhRFTHxFNWb7V3UEAkML97vvdgOa/7vX6Wev2Cj6sSYiyHn9smf/3hp
+	 /skVp+77jHoFs0j3pqvW8utZKFUPxS885VrRcuutfw1qgYcNAU3gO+yWzfjfGF7IDH
+	 MR8I4AX1K1pSqPF9mxHzJBMRgCHbUVDBD0qsZcBw=
+Date: Mon, 30 Nov 2026 12:11:28 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: xhci: drop xhci->lock around pm_runtime calls in
+ test mode
+Message-ID: <2026113017-enquirer-trusting-6582@gregkh>
+References: <20261130103455.1384163-1-zihengw03@163.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,158 +54,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkD2GwKgVg1rv9loAg--.4110S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW7Jr1rpa
-	yY93y5tFWDXr4293ZxJr40vF1Yyw4kAF9rGFy8K3ySyr1aq34rKayIkwn0vFyFg3srJ34a
-	vFZ0vrWUGa1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8kb1UUUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wACsN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130103455.1384163-1-zihengw03@163.com>
 
-kobil_write() splits a command block into interrupt-out URBs of at most
-the endpoint packet size and submits the same port interrupt-out URB in
-a loop, sleeping 24 ms between submissions. The completion handler is
-empty, so nothing guarantees that the previous transfer has finished
-before the URB is reused.
+On Mon, Nov 30, 2026 at 06:34:55PM +0800, Ziheng Wei wrote:
+> xhci_enter_test_mode() calls pm_runtime_forbid() and xhci_exit_test_mode()
+> calls pm_runtime_allow() while holding the IRQ-safe spinlock xhci->lock.
+> Both runtime PM helpers take dev->power.lock with spin_lock_irq() and
+> unconditionally re-enable hard IRQs (and may sleep if the controller is
+> not irq-safe), triggering lockdep HARDIRQ-ON-W warnings and potential
+> deadlock.
+> 
+> Drop and reacquire xhci->lock around pm_runtime_forbid() and
+> pm_runtime_allow(), matching the existing lock-drop pattern in
+> xhci_enter_test_mode().
+> 
+> Found by LLM-assisted static analysis; the xhci_enter_test_mode()
+> HARDIRQ-ON-W lockdep warning was reproduced in QEMU with PROVE_LOCKING
+> and the fix was compile-tested on x86_64.
+> 
+> Fixes: 0f1d832ed1fb ("usb: xhci: Add port test modes support for usb2.")
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+>  drivers/usb/host/xhci-hub.c | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
+> index 470bafe18..4d76f7857 100644
+> --- a/drivers/usb/host/xhci-hub.c
+> +++ b/drivers/usb/host/xhci-hub.c
+> @@ -722,14 +722,17 @@ static int xhci_enter_test_mode(struct xhci_hcd *xhci, u16 test_mode, int portnu
+>  	if (retval)
+>  		return retval;
+>  	/* Disable runtime PM for test mode */
+> +	spin_unlock_irqrestore(&xhci->lock, *flags);
+>  	pm_runtime_forbid(xhci_to_hcd(xhci)->self.controller);
+> +	spin_lock_irqsave(&xhci->lock, *flags);
+>  	/* Set PORTPMSC.PTC field to enter selected test mode */
+>  	xhci_dbg(xhci, "Enter Test Mode: %u, Port_id=%d\n", test_mode, portnum + 1);
+>  	xhci_port_set_test_mode(xhci, test_mode, portnum);
+>  	return retval;
+>  }
+>  
+> -static int xhci_exit_test_mode(struct xhci_hcd *xhci)
+> +static int xhci_exit_test_mode(struct xhci_hcd *xhci, unsigned long *flags)
+> +	__must_hold(&xhci->lock)
+>  {
+>  	int retval;
+>  
+> @@ -743,7 +746,9 @@ static int xhci_exit_test_mode(struct xhci_hcd *xhci)
+>  		if (retval)
+>  			return retval;
+>  	}
+> +	spin_unlock_irqrestore(&xhci->lock, *flags);
+>  	pm_runtime_allow(xhci_to_hcd(xhci)->self.controller);
+> +	spin_lock_irqsave(&xhci->lock, *flags);
+>  	xhci->test_mode = 0;
+>  	return xhci_reset(xhci, XHCI_RESET_SHORT_USEC);
+>  }
+> @@ -1584,7 +1589,7 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+>  			xhci_set_port_power(xhci, port, false, &flags);
+>  			break;
+>  		case USB_PORT_FEAT_TEST:
+> -			retval = xhci_exit_test_mode(xhci);
+> +			retval = xhci_exit_test_mode(xhci, &flags);
+>  			break;
+>  		default:
+>  			goto error;
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> -- 
+> 2.43.0
+> 
 
-A device may delay or NAK a packet, in which case the URB stays active
-and the next usb_submit_urb() call triggers a "URB submitted while
-active" warning, after which the packet is silently dropped. The driver
-also rewrites the transfer buffer and length of an URB that may still be
-in flight.
+Hi,
 
-Wait for the URB to complete before submitting the next chunk, stop
-sending the block when the transfer fails or times out, and do not
-restart the interrupt-in URB unless the block has been sent. Bail out
-if the port was disconnected while waiting, since the private data may
-already have been freed.
+This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
+a patch that has triggered this response.  He used to manually respond
+to these common problems, but in order to save his sanity (he kept
+writing the same thing over and over, yet to different people), I was
+created.  Hopefully you will not take offence and will fix the problem
+in your patch and resubmit it so that it can be accepted into the Linux
+kernel tree.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+You are receiving this message because of the following common error(s)
+as indicated below:
 
----
-v2:
-- Check urb->status and stop sending the block when the transfer fails
-  or the URB is killed (for example at close).
-- Only restart the interrupt-in URB once the block has been sent.
-- Bail out if the port was disconnected while waiting.
+- You have marked a patch with a "Fixes:" tag for a commit that is in an
+  older released kernel, yet you do not have a cc: stable line in the
+  signed-off-by area at all, which means that the patch will not be
+  applied to any older kernel releases.  To properly fix this, please
+  follow the documented rules in the
+  Documentation/process/stable-kernel-rules.rst file for how to resolve
+  this.
 
-Note that kobil_write() already sleeps between chunks (msleep), so the
-completion wait does not introduce a new requirement on the calling
-context.
----
- drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
+If you wish to discuss this problem further, or you have questions about
+how to resolve this issue, please feel free to respond to this email and
+Greg will reply once he has dug out from the pending patches received
+from other developers.
 
-diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
-index 4a622cf8e6ae..59fa951e34b8 100644
---- a/drivers/usb/serial/kobil_sct.c
-+++ b/drivers/usb/serial/kobil_sct.c
-@@ -105,6 +105,7 @@ struct kobil_private {
- 	int filled;  /* index of the last char in buf */
- 	int cur_pos; /* index of the next char to send in buf */
- 	__u16 device_type;
-+	struct completion write_done;
- };
- 
- static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
-@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
- 	priv->filled = 0;
- 	priv->cur_pos = 0;
- 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
-+	init_completion(&priv->write_done);
- 
- 	switch (priv->device_type) {
- 	case KOBIL_ADAPTER_B_PRODUCT_ID:
-@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
- 
- static void kobil_write_int_callback(struct urb *urb)
- {
-+	struct usb_serial_port *port = urb->context;
-+	struct kobil_private *priv = usb_get_serial_port_data(port);
-+
-+	complete(&priv->write_done);
- }
- 
- 
-@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		}
- 
- 		todo = priv->filled - priv->cur_pos;
-+		result = 0;
- 
- 		while (todo > 0) {
- 			/* max 8 byte in one urb (endpoint size) */
-@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 			port->interrupt_out_urb->transfer_buffer_length = length;
- 
- 			priv->cur_pos = priv->cur_pos + length;
-+			reinit_completion(&priv->write_done);
- 			result = usb_submit_urb(port->interrupt_out_urb,
- 					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
-+			if (result) {
-+				dev_err(&port->dev,
-+					"%s - failed to send write URB: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
-+			/* Do not reuse the URB before the transfer has completed. */
-+			if (!wait_for_completion_timeout(&priv->write_done,
-+					msecs_to_jiffies(KOBIL_TIMEOUT))) {
-+				usb_kill_urb(port->interrupt_out_urb);
-+				result = -ETIMEDOUT;
-+				break;
-+			}
-+
-+			/*
-+			 * The port may have been disconnected while waiting, in
-+			 * which case the private data may already have been freed.
-+			 */
-+			if (port->serial->disconnected)
-+				return count;
-+
-+			result = port->interrupt_out_urb->status;
-+			if (result) {
-+				dev_dbg(&port->dev,
-+					"%s - write URB status: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
- 			todo = priv->filled - priv->cur_pos;
- 
- 			if (todo > 0)
-@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		priv->cur_pos = 0;
- 
- 		/* start reading (except TWIN and KAAN SIM) */
--		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
--				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
-+		if (result != -ENOENT &&
-+		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
-+		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
- 			result = usb_submit_urb(port->interrupt_in_urb,
- 					GFP_ATOMIC);
- 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
--- 
-2.34.1
+thanks,
 
+greg k-h's patch email bot
