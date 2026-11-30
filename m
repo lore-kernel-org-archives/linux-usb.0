@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796072826;
-	b=sOMH2zqd+IDnMHqcTK8uFMwJjKeun4i74IwJ32dWz5CEzhAdODklNQDho0z7eXPHrBdZ
-	 exDl+WJ36ObcaS2sYIQxfS5Zw11kODt3mjuOcXRaWOgGNpRnTCAumXzHeuihKsHjV9Qhm
-	 w4YJE9x9bK/Xikd024PrtlUD5Z7BOQJ8EOGrVJ5qkhpQCONEQIjovqQXdx5x26UVs6SfV
-	 S70A6QiPTV8iRf13jXFX4jDs+9kmf7RPPLT5EXJ9iEUMTqOlEKPjNwiTX+V62TajPOoxx
-	 phz14K7z2oxMGRU7TV+YYIYEtUSSSypUhLrhQ4Q6/KZ0fyJcILloYKh3g7lZV1kUxRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072826;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=M9ubesfJZWX8YP60NOpQ0VqJAy29smW5NJwBsb8xniI=;
-	b=WqVy12j6PeOfKGtHl9FxVfQdLED4WeSEf9+Gjus6lMB3OaDXAVdq9kpzZ5BltdN3qP9l
-	 oKP0k5zAzac/QB8IBgW/w/di9zPRXvUo/Vy6PH4qbeiJmtKxbTQ+/DwcBOo+NUTVspZ50
-	 aqOqBfas2lffaOi2qqda/PJhVf4hhwyrf/ZF68dkmYPi7zstEnMXtClSW8f6lG9RXAnH2
-	 QsAuZaJ4kWy7aEBSSXBXGQfBkhk4AUuLICF+Fu4HlnM7y8AYMWS5HeNtpLugg60Unx0Dn
-	 Il+4Wui9vPZU6v6xstdbTs7yzgAI0whWh8598lY3RAOGmpqjb/LFYjiFK145jOjlKnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zqwqVjuB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.1
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013001.outbound.protection.outlook.com [40.93.201.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796073409;
+	b=jqULxCtTIfhLNWX8WTIQLsZRS0XhMZwECRAvrWOGLr+S5AvlptOPUrSedrJ77OO9qPmA
+	 yrcYnSUyoJBLOd2eZsvVCIhMzPT0EuKPaBEk09p/BboQQ86AQrZmThJ53cCZOpBzyJCg1
+	 oJqBIRxW+fEAA2ZV0q+7H6CiMhnB0xUnnoTJEPZTbEI/lz1d1AsjaPFOW3XfPfoKad0IZ
+	 /dJYY2qWyZ2StTQyd1llIoFRqfdDPXUiUcu8/7Vaa+Q0Dx6/UZ2T2ay5VtrYfSLtTFvSo
+	 95kHv879XxasZEDj/Kdi+3h5PQD8b/N+5/kydVQ/DeX4A6GnaYj60WxtLEt9ajSwJxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=N+0bh09KFPBPnxqltQzL8qjXJkXL1+KIH3yrN+Dr/oM=;
+	b=dR7QbiwPIwT21QHKDnkBu7yJeW77gP013OJHHnhdddPdQCM6q5mtctNducq6B9R+Ovrl
+	 Dc5//fZVMyQiJjR0zDR7358JgmoV6RVfq4pIZuOysW7VXiapNJb5nvZau1mGhoVhsvKKQ
+	 s2whiwZp+ODvtvLGX80Z0zBqmt3nEIxTfXRvdcUrlMflQpI9V32cxFMq0Zb1LSje9ED28
+	 ff+2rCu8zcWZ4zbqImO2oDgV/uECJ1E0d2/E+0R/x094wanUPBRf3J+2dqs+qbA0CsWPb
+	 5IvyN8n81CH6KgQ4uddJGU8VxSOhSBKurPYSomrANkAywJ/jfRGggX5DHbngCI48f/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m21SaOP8;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E25606A32D;
-	Mon, 30 Nov 2026 21:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA49606A31A
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 21:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA49606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zqwqVjuB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OAkgnPP/0+/GeXJ/IlwOeu6GMKXHxSUC2l0nW3PHG3HJVQCKj3Nb78U0dQeEEG+0zwfqvViffFdAxjSs+akZaLzPLKYuc3GGdvD/xG4lFBWy3pdzS1g/7VA+cz6w3OOOw+WYrIhgsxN9NqI7aqkQCOlRiKU8dVqicE414rcfteVc87bqlVkdggiN+j1okMPgYSBxRItQFm2RM7tw7v39Ymj+zSki20G9jzUcV4jhwJp/ihhJ7ax9PlX6EcSBpb3I13gRYL8QMs37cBgHRBPPtDHtomVqxjG/H+LbpFyp+I85mFwzbWCxqlJJZE1qobvHgClQMZcYp5Xtcdn4BhidiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M9ubesfJZWX8YP60NOpQ0VqJAy29smW5NJwBsb8xniI=;
- b=euKoZ3VRoue5dvrUGgtmxoR45l2r8LerxyUlvZJUBUQTKFOzsHzWqoWHI3CkeXRSRidb3KwIO5qBSscZYgZirTO+bEv5BS5b1Nc/HzPiGdlO/E+vbVhxFQrWACXo2RIh13uYu+j+wuVRifpw6+fiHytdSSTnpp8+0gNN7WzJPivJIdBLzDUSpAWh9ISPJ7QMEOE3EoBCZm0an+YYqzH+OjWC7XTo/wtalfTKOdsjAYJdE+WdC7zwHJBRUYIAY1DHHCXjuHUNu5iTh6JX+S3jEPTqF9r/oTNw7LdqUh8fRwm388VasMX5KobG4W7tDxfsh7A+cLozUbAPN87/wRxTsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M9ubesfJZWX8YP60NOpQ0VqJAy29smW5NJwBsb8xniI=;
- b=zqwqVjuBC6dX9pVhO8hUppqDG+c0jWHFa6mDRZaNBmx4AOl2sZzXQRHZmLEMj7hfW1nfy381wyX9+61+Zt7WZZMcIbT9JvffiSWbuffpe+MCiZ/Nk9lM62qUfO17KM0ZU1MRoR+K1mor6GmVyEXAJ5KD2lQgZPH/vz637GT2N1I=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
- by LV1PR12MB863539.namprd12.prod.outlook.com (2603:10b6:408:515::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 21:07:03 +0000
-Received: from PH7PR12MB9174.namprd12.prod.outlook.com
- ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
- ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 21:07:03 +0000
-Message-ID: <61c472de-b94a-4d7e-84d9-f15165d40f28@amd.com>
-Date: Mon, 30 Nov 2026 15:07:00 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: thunderbolt_net: packets with IP total length 227-230 are dropped
- (rx_crc_errors) on host-to-host USB4 links
-Content-Language: en-US
-To: Mika Westerberg <mika.westerberg@linux.intel.com>,
- Karl Fussmann CFO <k.fussmann@physiothierbach.de>
-Cc: Mika Westerberg <westeri@kernel.org>,
- Yehezkel Bernat <YehezkelShB@gmail.com>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, Andreas Noever <andreas.noever@gmail.com>,
- Sanath S <Sanath.S@amd.com>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-References: <b7f5d722-00bf-4d09-8905-b0070df96469@physiothierbach.de>
- <20261130124602.GK953667@black.igk.intel.com>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <20261130124602.GK953667@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DS1PR04CA0017.namprd04.prod.outlook.com
- (2603:10b6:8:243::19) To PH7PR12MB9174.namprd12.prod.outlook.com
- (2603:10b6:510:2ed::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m21SaOP8
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5126505cb3so1482945566b.0
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 13:16:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796073407; x=1796678207; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=N+0bh09KFPBPnxqltQzL8qjXJkXL1+KIH3yrN+Dr/oM=;
+        b=m21SaOP8Sb4kACSuaxV4Mm77vtrE6WXWgnZtBujIdhKkUIqHezEtJdOeoKQG56+ydl
+         KSZuT6ARsUeSCjcgGVCAyPhMm9//KB1BHDWxq28HYtfCpOQxr+nce6hRvBnnkck2Xw8s
+         uxfrTActXk5o6Hg2kSSAFPNomGuOVn3XaySQPY7zffVd7Ee/H0XK4GBEC3Vg91tDrw9R
+         WO6STIyy++7FY4xVK5bcknYKmFEFj3uxsw9QHXBDaswnzEVVOcnCnZcJobUd/qUqQpy3
+         NvFjdbsTclbOZgpDPpL1Gl7L9o7bTkRE79RAeDg5KbghzCPJmpWq0Jh25pQe4NzZZafp
+         spIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796073407; x=1796678207;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N+0bh09KFPBPnxqltQzL8qjXJkXL1+KIH3yrN+Dr/oM=;
+        b=Az0wejplxB3vGEPz61MonO38pYmFCNgS46xS8uDQCn5VrTNLbGYeK418wmVvYAjYHI
+         QmzOV1BqYwh300HE7FUtd8cEDFY/HH2gkkl1ZGlXGGPdUDtl6GiCeFw3jc6AC3vc8pHy
+         OMGHtTuP2BtaRkiJPjo5B4JatOm5i4hQgyidNhx7QiBZAkhOXNaC3wuS/W5QONpe+HEE
+         uCrOL4xCrpU5MKs+gU2TSoCBAsqOn5IjUYvxtjWPcU1dL4f/pmtvBgiUoF7bXHpx3Ksh
+         V/PnPBLIq0r9iQOGfQT9omsnnNNNV/wM89VJBU9b75z7yLJrCgsyuKvhu/0rd8WvJC+K
+         UH4Q==
+X-Gm-Message-State: APuU4Z+igv4fANoyIUQx5dtmRtngJ4HYHVCYXOCMWAdSjXD1MrT54b0T
+	kdgab/rmogbK6n6fYBnSSz9bptuWqkzVPSLiW5Nsc0kucSJhaq6s9Ow3
+X-Gm-Gg: AZFdTZdY8iqdfX3x9KeahLE/3/YMD7TTxYcwHACjhWWlDufPrMhWvx+11o0+LPstkGW
+	t0kWloUF4uuIkL7hQnIdnQTrPmkXTIbDqQ7lFJ6F2Z4pL/LBXhLUca90fLfsTnwxl7M4nUbQLiH
+	YpSvpgz8JWxAY5lViOlsbUdYMaC9acj2yMShZaugf3ioM3Wrs+5tdTIeoZ5Vj6FiamrQvQ5Lxha
+	ZmP1XEbX9lj1REgiSKMP80UjZ+7S36jPK0NQttBTBXLHpYGjSpb/Zgkbc8d9PV+PFxmb8iYeMKz
+	B0oEoHGLc2xWXJL4esibS5w8JE8MoRHgbdmlTN3wSUlAUOMDq/gFrb+QcoQtnTbvBu7WgLdezQF
+	2QSxNLVZJqN6HbhanVq4Q7yTFul28QAwxJvbDq+DogRlmRJd00245jMESpM9MerqenHzDjX7QuL
+	EQeRZCwaaeemGLc5H520oEknBUsbKfKmJ9z//LeuGqMhelRUCmbSvdmkRSY58pcfdj/q7hg3ieX
+	h1QXCiiZ+fOOadFmJ7rFLS8xw43OO06a7YyK2s4pJc9SajzaExzBFF0FP/UrBPxEN6l/Y+Mu+gJ
+	f2vJAUfHoi1JTj0GNAoxdo+W1Mn/HTLsHZBOpzth5nZyOWROdqgM610SZUAq5HVOVj8BWnTUt+1
+	U1gn/mpHCFlrB7RYScXrOAmMACOvXGUFK1SSRT7yR
+X-Received: by 2002:a17:907:1c81:b0:c3f:7e8:235d with SMTP id a640c23a62f3a-c513a4b0ca4mr2767269566b.5.1796073406894;
+        Mon, 30 Nov 2026 13:16:46 -0800 (PST)
+Received: from smtpclient.apple (77-252-232-254.static.ip.netia.com.pl. [77.252.232.254])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc2d97sm1175335966b.59.2026.11.30.13.16.46
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 13:16:46 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,201 +89,234 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|LV1PR12MB863539:EE_
-X-MS-Office365-Filtering-Correlation-Id: bfc84b9b-6bfb-4913-b722-08df4f25e202
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|10067099003|56012099006|260925022911599003|260925021311599003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|22082099003|18002099003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	zVkU4gRebf+ej0oZXOUNsecw8Vrz6IRKeqmkHoHMU5bDqfKT3hTRQgcKVcy3IDWOMfqHQ/+Han4lWVpIRvk+ZqxaX2UgzSV0bbMPV2Q6wFoXQXls/uqd8uyabvBpw2jsnVo9dkIJgLLmhz3UqNCP0g+C02KcC7AHWECDlI482mlPVVf3l+1hRSU8S1/jkY7SqJHR25EDUn0IHtuWQAfcl42aDrdorMUrGWY0PQ6jrySyK60LwYznJY1e2Dmz27AMqxfDhM1yZkTvdTSt2ub93zM/nxYP7UdpGGj21zSyQgJwufsU2usSeeN/q5bEt7ihfrIWwIRmyKw2jXshFm627cz/saJAUQxcAsngDskwIYVouNUj/LC99VnmhGpaRgh6HWE2B2t5INTQU7rtrY/J7zOWcDKmwdgEgt+Nq1t4l1CT/Xre/WX1fqTXt+MAz4p+gY6KT3AGO6wb1HFX6fRaCNBoGVcT3CSAVXvtCf0bQk3DW6rinZKbyLwu7leZFexIXxT/Arc4XFv3nIMA/ycDStE5P6rXcz8/KHluEQkIN809k9DM2ZAYsHgvJqs0F2NSlJkenu2+AnqUMeyOeFIfSkXTeo6LQZYSRFjjjkWTjIPKk8mNzRJR+FwoSLqxqTaBNXiEfb5jAU0LPJFg5/UPJJ0cbLmYmGjly295UyVUoAE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?clR5bE1IdU52YngrSWFlL0grUWdua1NrSm5kcS80UUR5TDBRWlk1VGd2eTYw?=
- =?utf-8?B?SlkzY2FLTk54cE1QcC9QRjUwYnM2NTh1dGl0UWxkRG13YnBEUEFHNmVVY1VO?=
- =?utf-8?B?Y3JjSXQ5YS9DdDFYbXluaU5sc1dyQk41S1IxVzUxcnRPVWxRbzF0WU9CK1hE?=
- =?utf-8?B?UWhaVnJsdVJ0NXppTk0xa0xVYU5zek9IL0U4YThPUEUwcE1KTlJGM0JITEw2?=
- =?utf-8?B?bjVXd28yclJ4U25RUktCZ3JCald4L0N6NTNBbWJ2UDR3ZUJ5Z3NHWmxLUTc1?=
- =?utf-8?B?Zzlma3NCVjlXVXFMd3N5eURHZnlPa3pnQm85d0c1dlRTSVlZSHJsSUVHRzlR?=
- =?utf-8?B?WmxqL213VytOK0tId1NIYWdnclJjS25ESlZIQlNodGU3STdLdzBwQkZ6eXJl?=
- =?utf-8?B?cWVKVHY0d0V3T2svQ0xDbVZTQ0xsY0ZOdC9xeWx5a2xxWHQ2REM0bDhCaEZL?=
- =?utf-8?B?NGMvcXNiYzQxRGc4UEhHem1FbTNpdGh0c3ltanBtYWp1THNzSDVqVkVTdnNh?=
- =?utf-8?B?YkFSN0tJVndKeVpINE1VTjZGYUNFUEFqcE9xN2tKV0d5UnRmeGo2K2RXOTBs?=
- =?utf-8?B?RXlaeGxtNnNZeTU4SnhoUkprN3YrWVdzenRBQk5ES3B5elZ3b1VnV3k1N2dU?=
- =?utf-8?B?Q1VSaENXTHhSWUczeHhWWHNxN0JwWFNRMThiMzFhUlIvWFcrRnVFTzZIcEJZ?=
- =?utf-8?B?d0E4SGticXFmdjlaTVlPR2Y1bXRiVlE2VXJMWjVHdnVHWlppc0o3OTg1UG9E?=
- =?utf-8?B?Z1hqYWRRK2pDaGFmUVdYTXBJZmY4UUFkNkVvcjltU25GZmZraUxmZjQ0QjEx?=
- =?utf-8?B?RGZNTnJ5YzN5SW5qbDF2YkhDUWdGdHltM2JMZWRLa3Z4NXdVRWJvMDQ0QmRs?=
- =?utf-8?B?WFJoemRqY2c0T2VVYjZ4dDB2NmpiUEU1VDdBYnNRb2NIZEZyK2FRRy9SSDZN?=
- =?utf-8?B?eDgyT1VOdzVhTFZab1ZPZ01qOE15ZDRucGpEaVdTQXZNVEU1VXkvU3dHbFpi?=
- =?utf-8?B?dFJRNXpzakcySnpaMnNTVnluVW5nSk5rQStTMWZEbE5Vc2E1YVdXdGI3WU01?=
- =?utf-8?B?OFZ0d0MyL1NmbTU4OUtGcUxjOTJRbmJ0a1NMckNOdWJCN3RNTmg1aitYWlhR?=
- =?utf-8?B?TWZJWlpMdkt2MERrd200WElNREhERk4yQ0ZROWI1MW9QRU1KTjFCWFJqcUpa?=
- =?utf-8?B?emYycXNaSThRRk9mNllkRHhkWHFHYzZMOWFDSHpodWR0NlowVVFjK2cwZXRy?=
- =?utf-8?B?d0tZVWg5ZGt2SE9BMzJPdWFVbDVnUGZxUm80Z0hzbnhGaGJaYW1UNENxbmRG?=
- =?utf-8?B?TklvaVJsUFV1MmxKWVdCZXVZSXZETmNPYTBCcVJLalh2NmY0Y3VWTlN1eHVP?=
- =?utf-8?B?SDY2eTlobkRyYVpBeGhFSjAwek95ZEN1UjhUMEZXL25nQmEvRzZCRTZRd1pB?=
- =?utf-8?B?cCt3TldJbEpFbXhnSzlCQmI4QTNQbS9SVGZMQUVhRU43aEMzcEd2ZWFlYUpT?=
- =?utf-8?B?cW9pZHFDcE1VUVBsRUFxQzlrbVhEUzJjQ1JMa1RWR1JMQXAwaWJtdTV4ZWpZ?=
- =?utf-8?B?YmttQ21HOGhaWGViMklnNjIwR0RDTnBGY1ZEWnNUUmJjR0FOV2d0SEc5bHJt?=
- =?utf-8?B?MTFEUkFPUVEyWlgrQm56WHZwZld1N25sbjJnSXBHUmx0MnlkU2pGS2lRSXo3?=
- =?utf-8?B?SUkxbG5wSG9YMnNYdmVZakQ0Z2MwZmY5U1RNTGhXQ0RydkNaSTVzaGpnaDlr?=
- =?utf-8?B?WEwzQWN6eGFHWTI5dXRZcGZhaHBKU0RybTkxRzNjMEVpbjIxMHRHd2dtTmhI?=
- =?utf-8?B?dzRXZHBzVGtnR0QzT1BJcWxkMG9xSFh6aDd2eHFZWmxtczFqU05IZkYxc0ZU?=
- =?utf-8?B?ZjZ4TDYxMDRmWjJORkpmZzVGYTFxNVZJY0txRUNiRHJrUUZvbGxVMU0yMita?=
- =?utf-8?B?enR1RklES2FQS0kwYm1KNkdkUUU5ZFVOcFQ0Z0dDTytVcFhqSmxLRjhSU3Vm?=
- =?utf-8?B?Q2dHNm5kdk5nUEhCblN2a1I0emloL3VqK3BZTW9YRWpKN0FEbnJvWXEvK1dC?=
- =?utf-8?B?b3RtdG92QWhvdURxWlpBdytnQXpKa3V4WTBIN2wzSFpWM2hyR1ZiY2lUVC9P?=
- =?utf-8?B?Ti96Ny82MWlmM1VTSnBuQVlEYkVhMHVlTk9xcnBLa2hyWUxRWm5Ydjg2Y1Rh?=
- =?utf-8?B?SjhxVXRBQTR5YVg5YlhJUnZ6cTZ3akFCdkVJL1paeFFvelJ6VDdFRjlLT28y?=
- =?utf-8?B?MzE1UWhHK3lDV1VuTmk5LzhEbk9qUEhLa05kTGk0SUNkZGtYOUFockY5aDdT?=
- =?utf-8?B?bVlMYkhEaFFlL0ZtQytPdWc3YzJNWGJhMEorRFNZY2NmNFJXMnlxQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfc84b9b-6bfb-4913-b722-08df4f25e202
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:07:03.5735
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3n3U6DC6QYTaSgXi1kZKvs7PaVl9cRb5oSqX7k/HriTQjOEEXc1BT8U/geHsbdW90beVhYAo8oYFSUYjKCR6PA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB863539
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.31\))
+Subject: Re: thunderbolt: eGPU enclosure (HP Omen Accelerator GA1-10)
+ disconnects ~1s after authorization on Alder Lake-P TB4 (Newline OPS), works
+ on Windows
+From: Piotr Szmitkowski <pszmitkowski@gmail.com>
+In-Reply-To: <20261130054343.GE953667@black.igk.intel.com>
+Date: Mon, 30 Nov 2026 22:16:35 +0100
+Cc: linux-usb@vger.kernel.org,
+ Andreas Noever <andreas.noever@gmail.com>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <F273B90D-D44E-4390-B135-6FE37A927918@gmail.com>
+References: <23EBA1B2-A14E-4EE8-8CB1-FDEA2147AC86@gmail.com>
+ <20261130054343.GE953667@black.igk.intel.com>
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+X-Mailer: Apple Mail (2.3901.300.31)
+
+By all means,
+
+=
+https://tb-collector.1500100.xyz/r/20261130-183248-b857bcf4/archive.tar.gz=
 
 
+I=E2=80=99ve conducted several runs, using live cd of Fedora and Cachy, =
+you can find them all here:
+https://tb-collector.1500100.xyz
 
-On 11/30/26 06:46, Mika Westerberg wrote:
+Let me know if I can improve report to help.
+
+Yes, it=E2=80=99s vibe coded silly, but=E2=80=A6 in love and war=E2=80=A6=20=
+
+
+Pozdrawiam,
+Piotr Szmitkowski
+pszmitkowski@gmail.com
+
+
+> On 30 Nov 2026, at 06:43, Mika Westerberg =
+<mika.westerberg@linux.intel.com> wrote:
+>=20
 > Hi,
-> 
-> On Mon, Nov 30, 2026 at 11:48:19AM +0100, Karl Fussmann CFO wrote:
+>=20
+> On Sun, Nov 29, 2026 at 09:56:08PM +0100, Piotr Szmitkowski wrote:
 >> Hi,
->>
->> on thunderbolt_net host-to-host (XDomain) links we see packets with an
->> IP total length of 227 to 230 bytes being dropped. All other lengths
->> we tested are delivered without loss. TCP, UDP and ICMP are affected
->> alike. The drops show up as rx_crc_errors on the receiving interface;
->> the kernel log stays silent.
->>
->> It is easy to reproduce with ping between two directly connected
->> hosts:
->>
->>    for s in $(seq 194 206); do
->>        ping -n -q -c 400 -i 0.01 -W 1 -M do -s $s <peer> | tail -2
->>    done
->>
->> Result on one link, both directions, 400 echoes per size and run:
->>
->>    ping -s    IP length   7.3.6 (1st)   7.0.14-30     7.3.6 (2nd)
->>    194-198    222-226     0 lost        0 lost        0 lost
->>    199-202    227-230     1599/1600,    1600/1600,    1599/1600,
->>                           1598/1600     1600/1600     1599/1600
->>    203-206    231-234     0 lost        0 lost        0 lost
->>
->> For 7.0.14-30 both ends of the link were booted into that kernel, so
->> this does not look like a regression between 7.0 and 7.3. The two
->> kernels also come from different bases (see Setup): the 7.0 kernel is
->> Ubuntu-based, the 7.3 kernel is built from the upstream stable
->> branch.
->>
->> The practical impact: TCP segments of these lengths need
->> retransmissions, and a lost segment is often lost again on
->> retransmit, so connections stall for seconds to minutes while the RTO
->> backs off. In our case this breaks the Ceph monitor quorum, because
->> the monitors regularly exchange 176-byte TCP payloads (IP length 228).
->>
->> Setup
->> -----
->> - 7 identical hosts: GMKtec NucBox K11, AMD Ryzen 9 8945HS,
->>    BIOS 1.04 (2026-05-14).
->> - Both USB4 host routers per host are used: AMD "Pink Sardine"
->>    USB4/Thunderbolt NHI #1/#2 [1022:1668] and [1022:1669] (PCI c9:00.5,
->>    c9:00.6), generation 4, retimer 0x7fea:0x1032.
->> - The hosts are cabled as a ring of 7 host-to-host USB4 links
->>    (thunderbolt_net, MTU 65520, IPv4 forwarding, OSPF via FRR).
->> - Kernels: Proxmox VE 7.3.6-1-pve (also seen on 7.3.5-1-pve), which
->>    according to Proxmox is built directly from the upstream stable
->>    branch on kernel.org rather than from the Ubuntu kernel, and
->>    7.0.14-30-pve, which is still Ubuntu-based. We have not tested a
->>    plain kernel.org build or current mainline ourselves.
->> - Module parameters are the defaults: thunderbolt asym_threshold=45000,
->>    bw_alloc_mode=Y, clx=Y, dma_credits=14, dprx_timeout=12000,
->>    host_reset=Y, start_icm=N, xdomain=Y; thunderbolt_net e2e=Y.
->> - Default qdisc fq_codel, no tc filters.
->>
->> Single-segment test
->> -------------------
->> We also used a small test tool (Python, standard library only; we can
->> send it): a TCP client with TCP_NODELAY sends one message of N bytes
->> and waits for a 1-byte reply before the next one, and records per
->> message whether tcpi_total_retrans increased. A UDP sender with DF
->> sends datagrams that the receiver verifies. Packet captures confirmed
->> one segment per message with the intended length. Results on 7.3.6-1,
->> 6 paths (4 direct links in both directions, 2 forwarded via one
->> intermediate host), 100 messages per size, payload pattern
->> (random/fixed) and path:
->>
->>    TCP payload   IP length          affected (retransmit or no
->>                                     reply within 3 s)
->>    168-174       220-226            0 / 8400
->>    175           227                116 / 1200
->>    176           228                150 / 1200
->>    177           229                158 / 1200
->>    178           230                152 / 1200
->>    179-184, 96, 512                 0 / 9600
->>
->>    UDP, IP length 227-230: 254 of 4800 datagrams lost (5.3 %)
->>    UDP, IP length 222-226 and 231-234: 0 of 10800 lost
->>    No datagram arrived corrupted.
->>
->> 281 of the 576 affected TCP messages got no reply within 3 s; the
->> capture shows up to 10 transmissions of the same segment.
->>
->> With both ends on 7.0.14-30 the same test on one link gave, for IP
->> length 227-230: TCP 116/800 and 104/800 affected (7.3.6: 66/800 and
->> 80/800), UDP 19/800 and 34/800 lost (7.3.6: 37/800 and 38/800);
->> all other lengths 0.
->>
->> An earlier UDP sweep over IP total lengths 44-9028 bytes (one
->> datagram per size, 14 link directions) showed losses only at 227 and
->> 229. We found no second affected length range up to about 9000 bytes.
->>
->> Observations
->> ------------
->> - All links and both directions are affected, on both host routers.
->> - Random and fixed payload behave the same in the single-segment test
->>    (274/2400 vs. 302/2400 affected TCP messages).
->> - Echoes of the same size sent back to back (ping) are lost almost
->>    every time. Datagrams of the affected sizes interleaved with other
->>    sizes at 5 ms spacing are lost in about 5 % of cases, and an
->>    already lost TCP segment is lost again much more often than a first
->>    transmission. So the sequence of frames seems to matter, not only
->>    the length. We do not know why.
->> - On 5 of 6 paths the loss times of the affected UDP datagrams cluster
->>    with a period of about 200 ms.
->> - Disabling TSO, GSO, tx-checksumming and scatter-gather at runtime on
->>    all interfaces did not change the loss (52-minute A/B/A run).
->> - CLx should not be involved, since tb_port_clx_supported() returns
->>    false for XDomain ports.
->> - With the 14-byte Ethernet header and the 12-byte thunderbolt_net
->>    frame header the affected frames are 253 to 256 bytes long. We do
->>    not know whether this is related to 256-byte boundaries in the
->>    USB4 transport; we only mention it as an observation.
->>
->> We are happy to run more tests: a current mainline kernel, e2e=N,
->> debug options, or patches.
-> 
-> I tried to reproduce on my Intel hardware following your steps on v7.4-rc5
-> but no packets were dropped. This suggest to me that it may be related to
-> AMD hardware so I'm adding the AMD experts here to comment.
+>>=20
+>> An HP Omen Accelerator eGPU enclosure (Thunderbolt 3) connects to the
+>> Thunderbolt 4 controller of an Alder Lake-P OPS module, is authorized
+>> successfully, and is then disconnected again about one second later.
+>> The cycle repeats every ~3 seconds, so the PCIe tunnel never stays up
+>> and the GPU never appears in lspci. The same enclosure, cable and =
+port
+>> work correctly under Windows on the same machine.
+>>=20
+>> =3D=3D Hardware =3D=3D
+>> System:   Newline Interactive Inc, product "OPS" (OPS slot-in PC =
+module
+>>          for an interactive display), board "AlderLake"
+>> CPU:      12th Gen Intel Core i7-1260P (Alder Lake-P)
+>> BIOS:     Insyde, version 104, 10/11/2023
+>>          (no Thunderbolt options exposed in the BIOS setup)
+>> TB host:  00:0d.3 Alder Lake-P Thunderbolt 4 NHI #1
+>>          00:0d.0 Alder Lake-P Thunderbolt 4 USB Controller
+>>          00:07.0 / 00:07.3 Alder Lake-P Thunderbolt 4 PCIe Root Ports
+>> Retimer:  vendor=3D0x8087 device=3D0x15ee (host-side, 0-0:3.1)
+>> Device:   HP GA1-10-Accelerator (Thunderbolt 3), vendor=3D0xf0 =
+device=3D0xa66
+>> Link:     rx/tx 20 Gb/s =3D 1 lane * 20 Gb/s (as reported by boltctl;
+>>          one would expect 2 lanes)
+>> Security: domain0 security level "user", IOMMU enabled, bolt policy =
+iommu
+>>=20
+>> =3D=3D Software =3D=3D
+>> Distro:   Bazzite 45.20261125 (Kinoite, Fedora 45 based, rpm-ostree)
+>> Kernel:   7.3.5-ogc3.1.fc45.x86_64 (distribution kernel with extra =
+patches;
+>>          see "Open questions" below)
+>> bolt:     boltd, auto-authorization via policy iommu
+>> Extra kernel command line tried (no change in behaviour):
+>>  pcie_ports=3Dnative =
+pci=3Drealloc,assign-busses,hpbussize=3D0x33,hpmemsize=3D
+>> 128M,hpiosize=3D4K,pcie_bus_perf
+>> fwupd:    no firmware updates available (System Firmware, USB4 =
+Retimer)
+>>=20
+>> =3D=3D What happens =3D=3D
+>> 1. Device is plugged in (enclosure powered), kernel logs:
+>>     thunderbolt 0-3: new device found, vendor=3D0xf0 device=3D0xa66
+>>     thunderbolt 0-3: HP GA1-10-Accelerator
+>> 2. boltd authorizes it:
+>>     auto-auth: authorization successful (status: authorized, flags: =
+0)
+>> 3. About one second later the device is gone:
+>>     thunderbolt 0000:00:0d.3: 0:4: failed to reach state TB_PORT_UP. =
+Ignoring
+>> port...
+>>     thunderbolt 0-0:3.1: new retimer found, vendor=3D0x8087 =
+device=3D0x15ee
+>>     thunderbolt 0-0:3.1: retimer disconnected
+>>     thunderbolt 0-3: device disconnected
+>> 4. The sequence repeats roughly every 3 seconds.
+>>=20
+>> Excerpt of kernel log (unfiltered log attached/below):
+>>=20
+>>  [161788.075715] thunderbolt 0000:00:0d.3: 0:4: failed to reach state
+>> TB_PORT_UP. Ignoring port...
+>>  [161788.319956] thunderbolt 0-0:3.1: new retimer found, =
+vendor=3D0x8087 device=3D
+>> 0x15ee
+>>  [161788.503106] thunderbolt 0-0:3.1: retimer disconnected
+>>  [161788.506150] thunderbolt 0-3: device disconnected
+>>  [161789.842062] thunderbolt 0-3: new device found, vendor=3D0xf0 =
+device=3D0xa66
+>>  [161789.842067] thunderbolt 0-3: HP GA1-10-Accelerator
+>>  (repeats)
+>>=20
+>> boltd log for the same cycle:
+>>  connected -> auto-auth ok -> authorize: finished: ok (status: =
+authorized)
+>>  -> disconnected (about 1 s later)
+>>=20
+>> =3D=3D Debug log of one cycle (thunderbolt dynamic debug enabled) =3D=3D=
 
-That hardware has been stable a while, and you're the first person I've 
-heard about this. My initial thought would be hardware issue.  And not 
-necessarily a single system issue (since you said same thing across 7 
-identical systems - GMKtec NucBox K11, AMD Ryzen 9 8945HS).
+>> Device: Thunderbolt 3 switch 8086:1578 (TB version 2, NVM 25.0), HP =
+GA1-10.
+>> Timeline, relative to the hotplug event on port 0:3:
+>>=20
+>>  701.986  0:3 hotplug: is connected, link is up (state: 2)
+>>  702.564  new device found, vendor=3D0xf0 device=3D0xa66, NVM version =
+25.0
+>>  702.559  3: current link speed 20.0 Gb/s, symmetric, single lane
+>>  702.566  0:4: is connected, link is not up (state: 1), retrying...
+>>   ... (10 retries, ~104 ms apart)
+>>  703.606  0:4: failed to reach state TB_PORT_UP. Ignoring port...
+>>  703.610  0:3: reading NVM authentication status of retimers
+>>  703.850  0-0:3.1: new retimer found, vendor=3D0x8087 device=3D0x15ee
+>>  703.850  0:3: disabling sideband transactions
+>>  703.951  0:9 <-> 3:6 (PCI): activating; PCIe Down/Up paths: =
+activation
+>> complete
+>>  703.959  3:1: xHCI connected / 3: xHCI connect request
+>>  704.017  acking hot unplug event on 0:3          (~60 ms after xHCI =
+connect)
+>>  704.017  0-0:3.1: retimer disconnected
+>>  704.017  0:3: switch unplugged -> PCI tunnel deactivated
+>>  704.020  0-3: device disconnected
+>>=20
+>> Observations:
+>> - The PCIe tunnel is set up successfully and completes activation. =
+The
+>>  unplug is reported by the device side (hot unplug on 0:3) roughly 60 =
+ms
+>>  after the "xHCI connect request" to the device and about 70 ms after =
+the
+>>  PCIe tunnel finished activating.
+>> - The second lane (adapter 0:4) never leaves the "connecting" state, =
+so the
+>>  link stays a single 20 Gb/s lane and lane bonding is not possible.
+>> - The drop does NOT depend on authorization or on the PCIe tunnel. =
+During
+>>  early boot (initrd, before boltd runs, device unauthorized, no =
+tunnel)
+>>  the same sequence happens:
+>>    [    3.635187] thunderbolt 0-3: new device found, vendor=3D0xf0 =
+device=3D0xa66
+>>    [    4.679682] thunderbolt 0000:00:0d.3: 0:4: failed to reach =
+state
+>> TB_PORT_UP. Ignoring port...
+>>    [    4.935086] thunderbolt 0-0:3.1: new retimer found, =
+vendor=3D0x8087 device
+>> =3D0x15ee
+>>    [    5.097336] thunderbolt 0-0:3.1: retimer disconnected
+>>    [    5.114747] thunderbolt 0-3: device disconnected
+>> - In every cycle (authorized or not) the link drops about 100-170 ms =
+after
+>>  "new retimer found" (retimer scan on port 0:3: "reading NVM
+>>  authentication status of retimers", "disabling sideband =
+transactions").
+>>  Examples: 4.935 -> 5.097, 7.812 -> 7.917, 13.392 -> 13.553,
+>>  30.297 -> 30.464, 33.138 -> 33.283, 35.934 -> 36.102.
+>>  When a tunnel was attempted, the PCIe activation sometimes also =
+failed
+>>  with "PCIe Down path activation failed: -107" (device already gone).
+>> - boltd (0.9.11, security level "user", "force power support: no") =
+shows
+>>  the same loop; one authorization even failed with status auth-error
+>>  because the device vanished while the authorize write was in =
+progress
+>>  ("authorize: finished: FAIL (status: auth-error ...)"), and in one =
+cycle
+>>  the device state went "authorized -> unknown" right before =
+disconnecting.
+>> - So the xHCI connect request and the PCIe tunnel look like =
+bystanders;
+>>  the trigger seems to be the retimer enumeration / sideband access on
+>>  this platform, or whatever the enclosure does at that moment.
+>> - The device is an Alpine Ridge-class TB3 device (8086:1578, NVM =
+25.0).
+>> - The same enclosure works under Windows on the same machine and =
+port.
+>> - Enclosure works on M1 Mac
+>>=20
+>> =3D=3D sysfs snapshot (/sys/bus/thunderbolt/devices) =3D=3D
+>>  0-0 (host router):  vendor INTEL, device Gen12, generation 4 (USB4),
+>>                      authorized 1
+>>  0-3 (enclosure):    vendor HP, device GA1-10-Accelerator, generation =
+3,
+>>                      authorized 0, rx_lanes 1, tx_lanes 1,
+>>                      rx_speed 20.0 Gb/s, tx_speed 20.0 Gb/s
+>>  lspci with the enclosure gone shows no devices behind the =
+Thunderbolt
+>>  root ports 00:07.0 / 00:07.3 (bus ranges 01-33 and 34-66 are empty).
+>>  lspci -vvnn (full output available) shows on both root ports: AER
+>>  status clean (UESta/CESta empty), DPC not triggered (DpcSta =
+Trigger-),
+>>  link down (DLActive-), 2.5 GT/s x4 capability. So no PCIe-level =
+errors
+>>  are recorded; the failure looks confined to the Thunderbolt link =
+layer.
+>>  Note: with pcie_aspm=3Doff the firmware's "ASPM L1 Enabled" setting =
+is
+>=20
+> Can you please try with the mainline and drop all non-standard command =
+line
+> options especially pcie_aspm=3Doff which in fact disables your whole =
+native
+> PCIe support. Just keep "thunderbolt.dyndbg=3D+p" and then repro and =
+share
+> full dmesg?
 
-Are these high quality USB4 cables you're using?  Or could they be 
-cheapo ones?  Is the retimer firmware up to date with what the OEM provides?
+
