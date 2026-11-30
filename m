@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075056;
-	b=G5cnhaF6DHm/8nHo+T0jyv6GmPl4WDheCKiYvGT/kckwl9zWqyuPGjTVT0pF2ekPtscl
-	 5Qxg6gSKFkSrjfm/YXeFdq441VytCRyjOZHiD63xFEsFKKKRYtBXLbspGCe+MdNmbNvdR
-	 dnJQfHIgxcY4uIclikJu2r7pBPb6RRK8inZ3JQ614V6iDycM5tf04Ddfpcp5Eu5sQ0JBi
-	 RoWKZcWDwaHZfvEXxGelORmEIvq1ye/hqlS92EcsCURQqv5FTNWfg/WkthO4l1rhKPKoM
-	 XeuFizWQuQmngeKEHtTiGfphIpYhok9HyfIinDejF+lfaW9/dr16arIm466lZVKyzPQ==
+	t=1796077194;
+	b=m2wapO7b1Du+NUkO34cyABPOeMd+30GJE7n2rsHXw2j9jbc14YEffUD1cgPlmrVgxNkR
+	 Op9R2XM/t+Adrj/knEPbpvC7RYCqUXhi07blOBjzQ+/RnTWI1/s5GXIB+Zw3EaWRfAriN
+	 cBKYvY78AoVSTfmtM6Pnh1YDODML95fsT83tTIkOUcGjXdUWz/q17pK1wJRlJqINWoxCV
+	 UKk3gM81IrbziN7a9npMe3gekWJQcbhQ1K5i/uxrTNa1eRQbme/uTLYora1cQq5PjbZcD
+	 6zCh3VO29sxIlI+eivLNGOlG7CTSzwqCLPzXEGGe0ExNrm07Tt2f1c4jcgiArys1W/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075056;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zbXzvqnSdchxWjoBi9SRsWMvCZQv0bbQEVZpJ+DzjcM=;
-	b=RPiM9qGItsjB80gUPAWXNcEcIoRR8wFgTTUCG6z1DBTagW5VOsXXCe/F3027wrY77XgD
-	 oErAe4i9W8CfKTYer3ru9zcsjqwQCX8HXzRfQm8sEekLMud08o5IDs5j19Uf35C1oUUUa
-	 JqUdobRdIX1ReD92xtaGhWdRxePy0cCDSsdAkJf8bSoIXRoi6sPQuqPmzmOVWeHthSp/U
-	 M7v5R5AYaRJZBOr5XQhvUcCcoQHW5F7ZbAhAprorfWPLvnRxlrqXTDIVpMKBTqm/kIg2m
-	 H4adoV9+AED9quYkSfOuoqNw9k+W3fibPEzm2iz4wZGCQPE4oUWu/jqW8dBl8Zax98A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077194;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
+	b=Blf8WJMidC2IrUYITXrLIyVBPblde3s0QImz9R3+hwo9Kly9DtO+z3kBqn3IPcSr2xPj
+	 YX04bZZvy8F7WcelfBODCzewWI9WOIryp7HW4qLK9ECcVcMFxLlLJ2JqGvtajhzSVNicA
+	 CZ3+TiasP+ZOQetGa2zUQZVd56NY8GsiKNkwd8blfHvqxbpjgLu3cEvOUnCpA0kDQaICu
+	 MBjO/LfE7xjt0mtMxmuZByD732p8WOvY7e+Vc6nlP+dbLK+aeNFQ0SLS8+nUsJup/1zxw
+	 TgJQb/wojz2Xof55KNS+sizJMHwB/rDI9uVJCh00AsdlTuSWIouXd+iuUY+bf/A2K6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icyvDhJo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488D4606A31A
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 21:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79A5606A325;
+	Mon, 30 Nov 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A79A5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icyvDhJo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101E01F00897;
-	Mon, 30 Nov 2026 21:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075056;
-	bh=zbXzvqnSdchxWjoBi9SRsWMvCZQv0bbQEVZpJ+DzjcM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=icyvDhJoA9zd1Q/JXo/jrz0o5NVnh36Y1VrZ4przAmy8umLh7gwhJtW3vsfuoZBiy
-	 R1P39z7MDbDg8MMmmT/+DokCIWytm6thLHpXkdgGJqvllaOb8rz1oIS97QDavhoJ0Q
-	 p74fedKE7BvOs+HiY6ofXejBoGaDInumRU5UKAomotB+hmTkcRhhFwi4bZMjNNBHKA
-	 DxKqJj6grlsV1hXLRS9pC6xHQGkdf2GmXtzaAZ5fNDM4st6bLDRlAT8biMdam3UtjG
-	 HrCyFCf6f6ecWIlpyj6fysJkFkerECsLKL2DLqW6qT0rPOgllrW7wwD4TyBbvhq744
-	 0r+d9XtDLziHA==
-Message-ID: <sashiko-outbox-242037@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: configfs: fix OOB read on ext_prop type
- toggle
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tanuj Sharma" <ertanuj96@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130212459.85640-1-ertanuj96@gmail.com>
-References: <20261130212459.85640-1-ertanuj96@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 55C49409F7;
+	Tue,  1 Dec 2026 09:19:48 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796077188;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
+	b=smh582oeL6gy/SCUL+GumhtDmrmTcCVn9k+ciSmHsw0VlsyJ4FWfRHwequ508/X5BPAk2c
+	KfBMIXXFKxbDHk2iGE5GwkMSMxOFm0Ay3ymCtJ5pxiO9XjF5HBshp6icbUD33DP56YNt23
+	XS/gY/qVpK1tdOJcPbYwHtpPBt9dG41HPnYaiGFJXiQGRd/iBSqnb6H2UZV/2xSceMK5wq
+	ODn4YgbcJGNHFkb2YNVV4820ZAsEYgloHW3iMNwA2yeC0LZM3iCWE2c6Ox5JVPfN9WFbCm
+	cOmsOD91Twr1TepRlwDyFOZVLvIegGJMttLByZBFU15CDGJmetO7MY7AOuxAeA==
+Message-ID: <8ce9de46ee10587971e73c285c0e90e95ce74e92.camel@d-silva.org>
+Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733
+ support
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 09:19:48 +1100
+In-Reply-To: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-5-alastair@d-silva.org>
+	 <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:44:15 +0000
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,138 +103,51 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: gadget: configfs: OOB read and page overflow in
-  ext_prop_type_store()
-- [Medium] usb: gadget: configfs: zero-size krealloc() in
-  ext_prop_type_store()
-- [Medium] usb: gadget: configfs: race and UAF on data buffer in
-  ext_prop_type_store()
---
+On Mon, 2026-11-30 at 08:25 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.or=
+g> wrote:
+> > Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 =
+out
+> > of reset and SIDDQ while any PHY is active.
+>=20
+> This overlaps with my A733 USB PHY v2 [1], which adds the same
+> compatible and of_match entry.
+>=20
+> My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
+> Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
+> doesn't include that early clear.
+>=20
+> On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
+> warm boots with a separate local PHY tuning change, and 1/31 without
+> it. The early clear had no failures in 60 warm and 10 cold boots.
+> I haven't established why the order matters, and the comparison
+> within the interleaved run wasn't conclusive.
+>=20
+> My driver patch has Manivannan's Reviewed-by, and the binding has
+> Krzysztof's Acked-by.
+>=20
+> Would it make sense to base your changes on my v2 and keep both the
+> early SIDDQ clear and your PHY0 handling? I can test the combined
+> code on my A7Z.
+>=20
+> [1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pe=
+drosa@gmail.com
+>=20
+> Thanks,
+> Vinicius
 
-commit 369cb44f3d37f1e467b4fc47f9afd4f859e6fcdf
-Author: Tanuj Sharma <ertanuj96@gmail.com>
+Hi Vinicius,
 
-usb: gadget: configfs: fix OOB read on ext_prop type toggle
+I re-tested on the OrangePi 4 Pro and confirmed USB1 works with
+`RST_USB_PHY0` asserted (`0x02003300 =3D 0x0`) and PHY0 `SIDDQ` set
+(`0x04100410 =3D 0x00034818`). My earlier `needs_phy0_siddq` workaround is
+not needed.
 
-This commit reallocates and zero-fills ext_prop->data in
-ext_prop_type_store() when toggling an extended property from a binary or
-32-bit type to a Unicode type.
-
-> diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-> index 568b2a0a6df81..5ba45da8e6b89 100644
-> --- a/drivers/usb/gadget/configfs.c
-> +++ b/drivers/usb/gadget/configfs.c
-> @@ -1311,9 +1311,24 @@ static ssize_t ext_prop_type_store(struct config_i=
-tem *item,
->  	    ext_prop->type =3D=3D USB_EXT_PROP_BE32) &&
->  	    (type =3D=3D USB_EXT_PROP_UNICODE ||
->  	    type =3D=3D USB_EXT_PROP_UNICODE_ENV ||
-> -	    type =3D=3D USB_EXT_PROP_UNICODE_LINK))
-> +	    type =3D=3D USB_EXT_PROP_UNICODE_LINK)) {
-> +		if (ext_prop->data) {
-> +			char *new_data;
-> +			size_t new_len =3D ext_prop->data_len << 1;
-> +
-> +			new_data =3D krealloc(ext_prop->data, new_len,
-> +					    GFP_KERNEL);
-
-[Severity: Medium]
-What happens if ext_prop->data is non-NULL while ext_prop->data_len is 0?
-
-Writing a single newline or NUL byte in ext_prop_data_store() while the
-type is USB_EXT_PROP_BINARY decrements len to 0, allocates a 1-byte buffer
-for ext_prop->data, and sets ext_prop->data_len to 0.  Toggling the type
-to USB_EXT_PROP_UNICODE then calls krealloc(ext_prop->data, 0, GFP_KERNEL),
-which frees ext_prop->data and returns ZERO_SIZE_PTR.  Because
-ZERO_SIZE_PTR is non-NULL, ext_prop->data is set to ZERO_SIZE_PTR with
-ext_prop->data_len still 0, and fill_ext_prop() ->
-usb_ext_prop_put_unicode() later writes the 2-byte UTF-16LE terminator at
-offset data_len - 2 (-2), corrupting dwPropertyDataLength in the
-descriptor buffer.
-
-> +			if (!new_data) {
-> +				if (desc->opts_mutex)
-> +					mutex_unlock(desc->opts_mutex);
-> +				return -ENOMEM;
-> +			}
-> +			memset(new_data + ext_prop->data_len, 0,
-> +			       ext_prop->data_len);
-> +			ext_prop->data =3D new_data;
-> +		}
->  		ext_prop->data_len <<=3D 1;
-
-[Severity: Medium]
-Can reallocating ext_prop->data here race with ext_prop_data_show()?
-
-ext_prop_data_show() reads ext_prop->data_len, ext_prop->type, and
-ext_prop->data without taking desc->opts_mutex:
-
-CPU0                                  CPU1
-ext_prop_type_store()                 ext_prop_data_show()
-  mutex_lock(desc->opts_mutex)
-  new_data =3D krealloc(ext_prop->data,
-                      new_len, ...)
-    /* frees old ext_prop->data */
-                                        memcpy(page, ext_prop->data, len)
-                                          <-- use-after-free
-  ext_prop->data =3D new_data
-
-Even if krealloc() does not move the buffer, updating ext_prop->data_len
-before ext_prop->type lets a concurrent ext_prop_data_show() see the
-doubled ext_prop->data_len with the old binary ext_prop->type, skipping
-len >>=3D 1 and reading past the allocation.  In addition, both in-tree
-callers of usb_os_desc_prepare_interf_dir() (ncm_alloc_inst() and
-rndis_alloc_inst()) leave desc->opts_mutex as NULL, allowing two
-concurrent ext_prop_type_store() calls to pass the same ext_prop->data
-pointer to krealloc().
-
-> -	else if ((ext_prop->type =3D=3D USB_EXT_PROP_UNICODE ||
-> +	} else if ((ext_prop->type =3D=3D USB_EXT_PROP_UNICODE ||
->  		   ext_prop->type =3D=3D USB_EXT_PROP_UNICODE_ENV ||
->  		   ext_prop->type =3D=3D USB_EXT_PROP_UNICODE_LINK) &&
->  		   (type =3D=3D USB_EXT_PROP_BINARY ||
-
-[Severity: High]
-Does this still allow an out-of-bounds read and page overflow when
-transitioning through USB_EXT_PROP_UNICODE_MULTI?
-
-When ext_prop->type is already USB_EXT_PROP_UNICODE, ext_prop_data_store()
-allocates only len + 1 bytes for ext_prop->data while setting
-ext_prop->data_len to (len << 1) + 2:
-
-drivers/usb/gadget/configfs.c:ext_prop_data_store() {
-    ...
-	new_data =3D kzalloc(len + 1, GFP_KERNEL);
-	if (!new_data)
-		return -ENOMEM;
-	memcpy(new_data, page, len);
-    ...
-	if (ext_prop->type =3D=3D USB_EXT_PROP_UNICODE ||
-	    ext_prop->type =3D=3D USB_EXT_PROP_UNICODE_ENV ||
-	    ext_prop->type =3D=3D USB_EXT_PROP_UNICODE_LINK)
-		ext_prop->data_len =3D (len << 1) + 2;
-    ...
-}
-
-If userspace writes len bytes while the type is USB_EXT_PROP_UNICODE and
-then changes the type to USB_EXT_PROP_UNICODE_MULTI (or cycles 1 -> 7 ->
-3), neither branch in ext_prop_type_store() runs.  ext_prop->data remains
-len + 1 bytes while ext_prop->data_len remains (len << 1) + 2, so
-ext_prop_data_show() does not halve len and copies (len << 1) + 2 bytes
-from a (len + 1)-byte slab buffer.
-
-If userspace then transitions 1 -> 7 -> 3 -> 1, krealloc() grows the
-(len + 1)-byte buffer to (len << 2) + 4 bytes, but memset() only zeroes
-the upper half starting at (len << 1) + 2, leaving bytes [len + 1 ..
-(len << 1) + 1] uninitialized when ext_prop_data_show() reads them.
-Repeating the cycle (or writing more than 2048 bytes before toggling 3 ->
-1 -> 7) also grows ext_prop->data_len past PAGE_SIZE, causing
-memcpy(page, ext_prop->data, len) in ext_prop_data_show() to overflow the
-configfs page buffer.
+I will drop patch 4/9 and base v3 directly on your v2 series.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212459.8564=
-0-1-ertanuj96@gmail.com?part=3D1
+Alastair D'Silva
