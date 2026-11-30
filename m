@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053847;
-	b=t0wFxuKl7vpe8h3G8u26UqwJ5NW9ouACS53C7J+yN6d95M0VfG5CfFW6MYHP5kvAJgbK
-	 F5q3cm6pklVFUDgyyTDnQGiIcy3vKjW4BYJ6FtsvgDmdoTeTNNH6cBzJ6qz7dUBUo4uB1
-	 44+pZ7swbxZD+hWJvWfeGqxefUuftiR/2SHPJO7bfQBNtRDNvIz+AUlyY4U0kBL5qCKn4
-	 uth1rK7uu9QW07OTEne+FHveL7KDIgRRp9t0qU0orOosaY+LfcwJm/EMscc9QF/d4ZDym
-	 M8SL3Zj4R5p+Dct1/ZvSiG1qZ1+3ze+qbIxDe652MloQYAeMU+m3Yyx1E8A+de5pYaw==
+	t=1796054191;
+	b=VnKKAP5wjKnZiLs4VzupHClfJP9qFMKdPfMH79LtoGU56voWJySO5++HZZoI/2KQFqvd
+	 X5HZRZODr5zgaPH1nwdgn3Rcg5l7FpHgCbpMfG1ga9e2ecb1EYWF7gFPaxR0B3gyLaybB
+	 6xK5HBGCVz0RFKsAxLejHLy1R98hx7nN/9nPTl9BIWSToCfbS1f0jw4tJl9cFU3+1V7kD
+	 VMgSkOdwefXTL9Fzaf5wavghyP23aCeJs0C02kmE7PgviZ0D3RZPJrUPhie1BtrkIGNPK
+	 mncOAW3xmVrglzSew4fvcEuTamarJvsxu5yPH9FXmmaZQZ2jsPGL/W7QZu3PaqlWcNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053847;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
-	b=UpluUxifORgAUS5bXNhx4uRNMJtFMlo08Puh9MiQqdMz+ckjTAkutQCzTVtXqymK+f7T
-	 qjYXTbQtjt1jRur9jrYaAEqdbCLLZThfjNz8hzwOs+cW7QeuW1bxeV65p1AnBR5sTYZPo
-	 apIR3RjD/8w44aR5IomppC0s36cZXIlbJUzS36KQxgqbrNR6FsGAtDIqY8OAozEPmzBqw
-	 6NyRNg4yYdGuOwniUvnMhEEMdaWDNxAqrPEf8DRugKF8ZqCBZNJ5shac34CiJxq7YfLpc
-	 xOclvl+FRGdF2kFOUjBGjKmIc2CLoAzVlqBMkxDiiYFJuBdamb2mLQJ1TQw8s4H9R4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054191;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=wj3IMyu6YzIBJlpvjoUKUjKTTGY/ms80JMpLTwYQZFc=;
+	b=Tmw/kMGtU35SaX6gj7t/uLhr6H/LFDLcwKnXAKHayUTABkvmpwrqUxnsws0/qnChBCTS
+	 lMpTDOKXRfTCjIXWNpqMuQ92BMk7jpWaSqN1tDMbZAngIsCg3mzdJFFEFQ0s4FPv70Bah
+	 duICDHLtDq4sQvhIRE1m329OjFAw9InUkaekSl/aCNkuTP02Nhi/d4SeKrZD1O3hhGyuS
+	 cULUBa1OmMpuxjGynVoJVAcEXgJ+6tOUSGXjt06QNByOunJ5sh2cobKsv2gwhXF0gYrIz
+	 jlq90HnbJ/seW/aKziPS6yWbXYph04s3qtutrOJInD0tdGLnR1Zw/Vc39PI72n9OopQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q04weosk;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=22NbcSyt;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohWcldc6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A80606A31C
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 15:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A80606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A034D606A31C
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 15:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Q04weosk;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=22NbcSyt
-Date: Mon, 30 Nov 2026 16:50:42 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796053845;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
-	b=Q04weoskDjeyrQkFB/yNoPmjskClbcjf2MLa5hg9IYy5W9H2gvDfffCiL5TBndqI1Txv8z
-	Pd3i9ufWbkC31bnc6NTCUJ7z2lrooeGyi2s6KOxrc7PlM252FL0PrBEAY4mjQn2LgGYfME
-	M25D5pk8S9dpdJOMv3akFSbmYXAnBTup6e9/jgmfMWcb6Gl7BXGRrDcDE8cyBymejzck7e
-	9Y2/+fagJ7j8skAYxXvbf/ySHP3TXXc85ZEfJBDNkuPz+fd/eRH4eKsXQDBQA8DsdekExA
-	PTkrWYVP/7A9GTYvLZ3uGGryLj0TDIv2HCD8Q9sxvocDA9r4eVLnbIq1FivA/A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796053845;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BAuq+wVwBH9znyGGJYQGJ+8Ndcp7os2rO5ZZwHL3s6Q=;
-	b=22NbcSytU+P/QKZSiEo2tBwCB/6SrcV+F9E+9gvIpV5Hpk7Efj3L/2K5Vz0HvkP2BZcLJn
-	I07j2b/yznVuzgBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Juan Yescas <jyescas@google.com>,
-	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
-	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v2 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
- vbus when sourcing
-Message-ID: <20261130155042.X_WiOm-k@linutronix.de>
-References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
- <20261125-max77759-wait-v2-4-9914b985c00b@linaro.org>
- <aw1uKNpHqBP62jeF@black.igk.intel.com>
- <feb397b6850f0b25c5fb1304f20bdbb0bb73cd5d.camel@linaro.org>
- <aw2Ys_-rHqdv_rMZ@black.igk.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohWcldc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B831F00919;
+	Mon, 30 Nov 2026 15:56:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054191;
+	bh=wj3IMyu6YzIBJlpvjoUKUjKTTGY/ms80JMpLTwYQZFc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ohWcldc6d9SjT69BQmxU7js23gz9RJqd+tJopJ1TLuQd5Il9DAbIUUqq8uxfgtC+M
+	 vKTd9uBTJXZfsKBl+1BCCFf527fULNh2bvpKnptV66pYqg5RH1bvaBMG0ZLQ0/OlLt
+	 BF6+0FourAaDj+wcV2JX7tq5Ywve8easeIiOUW2pT+cZkaz9h35WdXHcnQS30gdir7
+	 W6tsmYoNuiey1IBy3gO2sAQZfdMwPLt90dNuOGEcwbHk842dfIN2zLGnGTZfQAKC4i
+	 /kTxxG5dVnpNXkZCaqQYpNcRudnLvoojSkFhKF93kZaVqH+iwiPCK6aeGDgDSrUFHL
+	 06N4VEhrzzo9g==
+Message-ID: <sashiko-outbox-241524@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 0/2] usb: roles: serialize unregister against
+ callbacks and fix dwc3-apple lock order
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ilia Snezhkov" <iasnezhkov@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261130154304.90482-1-iasnezhkov@gmail.com>
+References: <20261130154304.90482-1-iasnezhkov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 15:56:30 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,25 +59,9 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <aw2Ys_-rHqdv_rMZ@black.igk.intel.com>
 
-On 2026-11-30 16:39:31 [+0100], Heikki Krogerus wrote:
-> If you disagree, and think that the Cc stable line is unnecessary,
-> then you need to update the kernel documentation. You can explain why
-> the Cc stable line is not necessary in the commit message for the
-> patch where you update the documention.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-The official documentation states that you should Cc: stable@=E2=80=A6 for
-patches which should end up in a stable kernel and the Fixes: tag helps
-to figure which kernels are effected.
-
-In reality patches get backported even without the Cc: stable@.
-Therefore people might drop it but
-Documentation/process/stable-kernel-rules.rst states that a 'stable tag'
-should be added.
-
-Sebastian
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130154304.9048=
+2-1-iasnezhkov@gmail.com
