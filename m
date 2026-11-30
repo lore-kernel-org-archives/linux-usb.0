@@ -1,135 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035054;
-	b=yMdgZC2VnQIu5P2+RU//a/DfqgtcQvy83+sF/UOGdJtqoKvJmWVBf71dPOPy+NOIKUNr
-	 hrmeYaWFSxQbbaUqOb4MW/USpozS/xtI9fLPXeGNjDKEi/h7KVaUnpU0v0Ukd9Mdtv06z
-	 hI2ojn1q5MnDeHysY4bX3PSmrFy4jsG7IUg/IeMy2LgD8ksrkWnsEh07VBb/bQfVGbOVj
-	 +RsKBYLemxLPYh1CE1SJCOMO/IA/GrqaTWIEhNpDvN/R6eO5fBMmsshOOjVB4EWKnVM5f
-	 X5IlXdzL6gDYfZzkpbQv6mCwKo50cKUPicDUi4ayuDc+Qybl/pRRhMuXlNqHGycG6Wg==
+	t=1796035205;
+	b=QXGcqjs6pTsaCrYXrVGJWybUbOBpmWI2rGv/2Zp0UjcgSxV3HI2GGYpNQGKsR6eHo9qr
+	 9T19grnewDvvsrphl+hJZ2jyGZawLf097DF+PWDPhJC0UoZrmUv7w6w7frUm39nIMLpmh
+	 XiIR2UKUdG5/v2ubYGVCiOPodJXDkbx67XicIwtxxShh/nEPgCJAQty6GFcWfLEZU0L1l
+	 QX7Frf2Zdlb5qtvSD3UwEtabFLUkbTXgHSjjRF3t7tQGvRdkMVw/V0Y2Q5TgXYHhHofQX
+	 OpeLWn2ffN7n6yzvx1NDmImROCurEtHHVU/l20YZK4c++L9BnNC8QUdcrC+3Sr8gdEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
-	b=AK8q1ISTDnOJ+7+PnsjiOeBCXkXXot09xOrQZlXisgB5QZnPLUGMOPMUhpN3zWZKX6gP
-	 O5eMUYxrwT5AyE7eNgfrAZTrN3bI7X2R7S7DFJKac3jeUzNYvvdbLJlLCzMgT2kmmUkjq
-	 lEHrVIvsu80ohSEw+9/ro/luAee33v9z3kd/kAFnxkhg3ujM81EJgJQiUkj/7YRt4a7Z5
-	 hCL+Hb55iQTPXgTCJ0uBvRpid7f6mlthTtvMtcYjFt4Cm+yteGVzJEXKQfkhCrqTWF6Uu
-	 rcvsc2bdkCmjg8o5ZTrJ1KgOt0vgaKWkvhVWJSPJ7XmXHiZ1z/BMUDBYJZ7FJq+Kpcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035205;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PPobk+KTQdBmb1Cacr/NbZjil7l9T9U/B3GK1a1+8GY=;
+	b=3IVv8M7jsfLPYYdFbU3TUOgSZWm4i+apU6Hc1qZvzIHVr+5EbrIZySP0Pt4pVSGTM+sI
+	 twYHp9zQjF+8Ib4wz0gbd938W1TPghhpagiMzxt2PrWXo3NDybpETGuCNOJnj3s4j4NMB
+	 IBCmqP8ynFrSsFZQ0GQRpgc9mg8Gm+OGHtF/Raqw8SlkTLeQWrccY+x5xJFUcO+CH8scK
+	 y+rphFEAcJTIo7HDWOOsfwKIdmcGNwCWqGRTAhN4uPRQKZsnMMu/V8wJ0nxIctN2BC5Zk
+	 HMijz53Z70Pj3Kl77/OjjqPApBlDbp3/hG/YzpJXZoZNzDy/s2DG9c2m4KirYGc/YRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4E0606A692
-	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 10:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4E0606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso94639055e9.0
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 02:37:33 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B15606A334;
+	Mon, 30 Nov 2026 10:40:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B15606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035052; x=1796639852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
-        b=BYI+omzHkVFM/G5Z64YbRQFULtQJ3Mcwr13+yvEctRTDcKHZNnh+FYP2jhnw3ATwXT
-         BiDYHImI/DCrx8EM5T5fSw9anqoP8s7HFa8OhzRuA/IM60VhQe5LBa7jSREPTnnmQbKS
-         MpTTs3Edqfh6tpQtQEjtH6ux8IEvf9NtSCv/4p+03zzpUo2scb6w6OY9sSqD855kvvK4
-         6oRtsIYA9QR+bbF3oDXdqhyyFvhv2LSL8+t1OK7xHpk/WLF2X9h9nR10MNwRKo3qhg6X
-         lUK5zy9asGEH4zXqdCPsSZ7c8sel0Y48GICv17O5Z9Q0RjaP2BLHyfGGflFcwdgpZ3W+
-         QnRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035052; x=1796639852;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
-        b=a1TXQDBweUfEbk6jB7nSJ+uchKhcNiknkvrT1LKqqb2LKllq4gH6qvCP190/hlEpTp
-         OI2AHcXyzNoTcDvI2PwR39VmlU6aX0pYe/OIf+8iywgtbgof7VxmUekVzFpzgWjgkWrq
-         mGo9W0FOkqeEXgLqLygCnW7lcP/5Jgg4w95ND9fBdphEtCHN/soa0S1fOtzVlWTQgyi3
-         Gcv6o4GrsvPLqNi1qvoGGoo1oMKu13uRdPGwWZHTMqzfkKnHwD27fhAoqn/l9FPFJbFH
-         R/wsK+LJip8s+FbXLVmzBnsOITCImfJj9kDt/fWx5oPoAjV4SPs12nwanfwHk8PCDL8B
-         D5xA==
-X-Forwarded-Encrypted: i=1; AL+hErEu1EvhTY5WrehudmNzua+3pDJIapRVIIKhVvR5d0kzyT5mhZD11d/aGJ1vJa78lpmcc2ojhZD41a4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zQ0iK7nBCTw/jbdV1PDCrTldYIbGjP8+yLr9zpgWG2YIwTGwV
-	NjyYGFOik46pEkafcbZPKL1v9htTSJ1MR3NvGO9T8mwOsGAbxWXBOEnN
-X-Gm-Gg: AZFdTZeKWx5FmTbvDBPVml61Hqh62I7Ue5O5X/F4B3DUrSuljUNzZZ1lY9HDf0HTAZP
-	1lr9Aeb4v0Ip8sJclPCb8EA/ALKIdHUOhkDg+LsJgVBV6KDMfG5PSal1qqTaJ3COOZL/NbokEgd
-	popbi6CP2rgrKksi2RRoGmpZFWz0Q9826JkOG4FluKKugjFmhHGjUJ1qS7sk5heoofakP0FPATh
-	pJ+aQct2Pdd/UVEiNmrwFeoxukvawGTqLNIQ3ZqNWZKbTBoFNS5//Pc6Tr9Ocb99j4GdTQ62g8m
-	ilGP9o3ScKFAGM9BOHe6a4NIInzuzGIN2MhVpOu1jjlgHBVsroXFn0jQkil3io6kQGPEe8eenlr
-	QUnyC12HkPx6ojVsssUtBczyrCIq0sSW2Z81eigSuODrL6W00FTtPOol3QLQIiUOZtlu0JgfbQj
-	SIgxrNrjUTslP5qZ7cRBGDwdIFVDPXyQ6dChNE8iMBjAOySrNPv7ldyAaMkFGcHt0tbyxeofWk5
-	9Bd+l+k7wcfBlyzYXbEFzhMzBoigZTWGDrdh/d5zg95lMmUT8RFN6d+C1pA1nbny3NQnRVx3pwl
-	6i21GXGPb3oZUMaeTvI0Fzgz4SA=
-X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr750895615e9.10.1796035051785;
-        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
-Received: from flare5 ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906817ccsm578500775e9.5.2026.11.30.02.37.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Georgi Djakov <djakov@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=PPobk+KTQd
+	Bmb1Cacr/NbZjil7l9T9U/B3GK1a1+8GY=; b=5ErWSr1vECYAzwh/FBY8Wk20Gg
+	jarl1mcNA4Q9hNDNTAfjA6Gp+CGW8B02bbBjAGvPumPPkVFaCHS5PcpgyPZb/V3e
+	ZXKAa9033T01tIOzO/cVNFqofZ/qrlzToRdfqi5Ra8aDeR1r2QaY1azGBK/7soY9
+	Vot3WvxDm93LDRRD0=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkB2fP93Ug1r_itoAg--.45508S2;
+	Mon, 30 Nov 2026 18:39:53 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-scsi@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
-Date: Mon, 30 Nov 2026 10:37:15 +0000
-Message-ID: <20261130103715.791471-1-lightofmysoul@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
-References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com> <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com> <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com> <20261127231445.3623202-1-lightofmysoul@gmail.com> <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: f81534: fix write urb reuse while still in flight
+Date: Mon, 30 Nov 2026 18:39:50 +0800
+Message-Id: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -140,21 +59,150 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkB2fP93Ug1r_itoAg--.45508S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrWxtF4xKF13Zry8ur48WFg_yoWruF47pF
+	WDKay3tFykJr4aqrsxJF42vF4Fkwn5Xr9rW347K39xZFy3Jry5Ka4FkryjyrWUJr97uFWS
+	kF4jyFWUC34UAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxUc038UUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wAAsP
 
-On Mon, Nov 30, 2026 at 09:40:08AM +0100, Konrad Dybcio wrote:
-> Do we know if all of these revisions shipped in production?
+The driver uses the device's TX_EMPTY notification as the only gate for
+reusing the single bulk-out urb.  That notification only tells that the
+device transmitter has drained; it does not guarantee that the host has
+retired the previous transfer, which is completed asynchronously.
 
-1. The vendor firmware has r00-r22 and r25 devicetree overlays.
-   The bootloader selects the highest one that is not above
-   the board id.
-2. My headset was bought very early. Its board id is 24, so r22 is
-   selected.
-3. The r25 overlay was added in a firmware update (I610UEU2AZCI),
-   about half a year after the headset release.
+When a TX_EMPTY block is received while the tty layer is submitting the
+next transfer, the block is parsed in the bulk-in completion handler and
+f81534_submit_writer() submits the same urb again:
 
-So, I assume that only two versions of the headset were sold: the
-initial one with the Sony panels (rev22 overlay) and rev25 with the
-Samsung panels. I do not have a rev25 headset to confirm it.
+  URB 00000000f03a9f3b submitted while active
+  WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
+  ...
+  f81534_submit_writer
+  f81534_process_read_urb
+  ...
+  f81534_submit_writer
+  f81534_write
 
-Best regards,
-Stanislav
+usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
+rewritten while the controller may still be using it.
+
+Take the write urb from port->write_urbs_free under port->lock before
+consuming the notification, and leave the notification pending when the
+urb is still in flight.  The completion handler releases the urb and
+submits the pending transfer.
+
+Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+v2: Use the existing write_urbs_free bitmap instead of a driver-private
+    flag, and decide under port->lock whether to consume the TX_EMPTY
+    notification.
+---
+ drivers/usb/serial/f81534.c | 40 +++++++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
+index 8fc60c4d6166..60ff4c9eff81 100644
+--- a/drivers/usb/serial/f81534.c
++++ b/drivers/usb/serial/f81534.c
+@@ -506,16 +506,25 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 	/* Check is any data in write_fifo */
+ 	spin_lock_irqsave(&port->lock, flags);
+ 
+-	if (kfifo_is_empty(&port->write_fifo)) {
+-		spin_unlock_irqrestore(&port->lock, flags);
+-		return 0;
+-	}
++	if (kfifo_is_empty(&port->write_fifo))
++		goto unlock;
+ 
+-	spin_unlock_irqrestore(&port->lock, flags);
++	/*
++	 * The TX_EMPTY notification only tells that the device drained its
++	 * transmitter; the write urb may still be owned by the HCD.  Keep the
++	 * notification pending in that case and let the completion handler
++	 * submit the transfer.
++	 */
++	if (!test_and_clear_bit(0, &port->write_urbs_free))
++		goto unlock;
+ 
+ 	/* Check H/W is TXEMPTY */
+-	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
+-		return 0;
++	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty)) {
++		set_bit(0, &port->write_urbs_free);
++		goto unlock;
++	}
++
++	spin_unlock_irqrestore(&port->lock, flags);
+ 
+ 	urb = port->write_urbs[0];
+ 	f81534_prepare_write_buffer(port, port->bulk_out_buffers[0]);
+@@ -523,7 +532,11 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 
+ 	result = usb_submit_urb(urb, mem_flags);
+ 	if (result) {
++		spin_lock_irqsave(&port->lock, flags);
++		set_bit(0, &port->write_urbs_free);
+ 		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
++		spin_unlock_irqrestore(&port->lock, flags);
++
+ 		dev_err(&port->dev, "%s: submit failed: %d\n", __func__,
+ 				result);
+ 		return result;
+@@ -531,6 +544,10 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 
+ 	usb_serial_port_softint(port);
+ 	return 0;
++
++unlock:
++	spin_unlock_irqrestore(&port->lock, flags);
++	return 0;
+ }
+ 
+ static u32 f81534_calc_baud_divisor(u32 baudrate, u32 clockrate)
+@@ -1270,6 +1287,11 @@ static void f81534_process_read_urb(struct urb *urb)
+ static void f81534_write_usb_callback(struct urb *urb)
+ {
+ 	struct usb_serial_port *port = urb->context;
++	unsigned long flags;
++
++	spin_lock_irqsave(&port->lock, flags);
++	set_bit(0, &port->write_urbs_free);
++	spin_unlock_irqrestore(&port->lock, flags);
+ 
+ 	switch (urb->status) {
+ 	case 0:
+@@ -1287,8 +1309,10 @@ static void f81534_write_usb_callback(struct urb *urb)
+ 	default:
+ 		dev_dbg(&port->dev, "%s - nonzero urb status: %d\n",
+ 				__func__, urb->status);
+-		break;
++		return;
+ 	}
++
++	f81534_submit_writer(port, GFP_ATOMIC);
+ }
+ 
+ static void f81534_lsr_worker(struct work_struct *work)
+-- 
+2.34.1
+
