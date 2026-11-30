@@ -1,82 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042767;
-	b=cSDOtZAPp03BbsUMVf94h9Xwy5N42upMfA5tq7jN4EuVeEybcCDpd99m4IeRRGku3K+n
-	 k3YPKdXls+YRxg+gA6ldmtYppBEkIfEjKqKVefRLnKQ+5bhOlsxJ1vkTHc1vkSqHKXbpy
-	 JUv48KH3SaS665iEtXWe1i5mR0kSx/VNvE22OU7wRludIPyivxYXb3V2R9zsyWYwW3HcR
-	 J1XRgtP1cSP0ISp5TqZaQTkZQnBzb9mshxO2gYSDj4UNynU/EcruOXrQZxYG1Vzm72Wom
-	 JLUy7ZYOpSjj4uEULwOsB6vO8Agst7XRCjPEMaXvvqqWBEve9c6r9c8km7BFSfII3Vw==
+	t=1796043296;
+	b=iIPDX+K3BGTev/qdSnE4xIKTFyTsvEyfy+xpJNkUB4wuNwlj/Id/pzPEwveS5jGEM6KE
+	 1hu9lZlZHl9iPnSkv2/z7fAkEaccQQP/EFh8p1IDKrXlABIUApUIn8ZrDl3nMLSIHKBd7
+	 Gmql4zrl88TYTP2MK4iIM51+iNLqUv68Yk4QMVMdZ9KhryEPCaWlQPWrv/5DzJIa72sb1
+	 77c4ut/uPZ+hbpD56UoUdkL4Lq73rc8C1DoGQDv92naUmeSlo4x/IOPHwLcevscle8evb
+	 Tf9jw2gFcG9ZDvj77kfIfabHd6FFwNdHXWDRjW9fegrfI62Qi8IFU+zxEOxN4R5tqwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042767;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=5xlscE8pCQAWvP22Mw2ajnVczjJEBY+NXL2oaqV+nqY=;
-	b=L5hPLMw7W38GAW/V+OMHaESW5xgXgNUlXIexJGs4f7EvolVzACF/saT1xm0JEErZ8nVQ
-	 ipgBVl6peoh3AA1TVjRqvJjkffyBQ9A7dVYaKcLRAd24NgSNi/XdaHN/9SCRjwL96VP5Y
-	 BSD71O5gbGuldXEEbOcMivr96cDZyyCObXoCFC66A7zAS5CJWpxg2MYB9p8di8ul+bTx/
-	 CIobqsH7/a0j7IZ2KJZztenCAwB06bCEKCmJSHQbd7+zHMi7Fb9yT7r+yYf18mDC/BHw8
-	 XA4XtbRnMNnuXreO7qtq0JRan6cfU3fzAG1vR63kr0zn6vhSktA4tndH/GDjty+wFCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dc5mkhLUMsWQPff/MF7T70mQJWFqKYFXxsJ/ZOAk4io=;
+	b=ANfBhx+NqT41FuJkaEDn2TgMsxRIKJDfYfNfUE8nJ3XfE6uPKmqwOTlWwFFhmvN2g0/y
+	 XD1y51I4cJZGsDkxQB3Wdsk9ag3adQcCPpUJSvGfFYWjiaL9VufoifyjX6s7FXn9DfR56
+	 /aJkHLwL1FYtuvqGqoh8gEZ9R5+kw1x/SNzG0xH0E8AcZCmNSmF2TMqDZ7S9Tdnakl1kb
+	 W41IMxRN5tWBMOXAhYxjtU3tCPWYAWQOks+pCzsKj14g0SvRQjF1jypiPivrnc+zS7HMs
+	 2Crza56cYvw3hQ7DTD5yhdf6p3P9yB3jf+4BKg5miVmsaKgE0cWkKPUUfV2s7XvJqug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z3FJMmvy;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E262fDd/";
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BEA606A31C;
-	Mon, 30 Nov 2026 12:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BEA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC52606A329
+	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 12:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC52606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z3FJMmvy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E262fDd/
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso6795511a91.0
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 04:54:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796042767; x=1827578767;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=5xlscE8pCQAWvP22Mw2ajnVczjJEBY+NXL2oaqV+nqY=;
-  b=Z3FJMmvyliV0Bpzmij/vyEwFyHiYU6GQz/lv8c8oE0vYK7hv8NoT+woi
-   Q6uLS4w9QweP8kNaVOH+wqzTgFZ24g8DPm5FloUAYA20iW3i6cAExCoYJ
-   9OsRja0RI99yrTqjH6LEpJpK3JdkfWMI15nduByLyhZUAjiW/XBpI6LVj
-   eNyMlsW/lYoBlWNVhophbpvcdllma5dkzZXgTcsO+cTmpmLtFZ/zdiar8
-   Tab/5bYiMy5ScfQKYu7Wswvl6ZcopJYXSYeo6OlLRIlcIQJ+bKqVog+jJ
-   G+Aw1NXndv5DZmFZR8n/YKFOoKyNxs4SfoVjMAMFoDUPzETbdKPMwCD8a
-   Q==;
-X-CSE-ConnectionGUID: DQrMYBksROSNEdg4KHBM8Q==
-X-CSE-MsgGUID: r0XIpGxATaK6WeA+r9Zj/Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4869173"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4869173"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:46:06 -0800
-X-CSE-ConnectionGUID: XyRggHkyQpWa8RZAudICkg==
-X-CSE-MsgGUID: FbZ2HVcvRx6AHWFGYjkk0Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13249743"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa007.fm.intel.com with ESMTP; 30 Nov 2026 04:46:04 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id BB5A999; Mon, 30 Nov 2026 13:46:02 +0100 (CET)
-Date: Mon, 30 Nov 2026 13:46:02 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Karl Fussmann CFO <k.fussmann@physiothierbach.de>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>, netdev@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796043295; x=1796648095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dc5mkhLUMsWQPff/MF7T70mQJWFqKYFXxsJ/ZOAk4io=;
+        b=E262fDd/ECT2l1idnbHZIJmuAf6RNYpjxUqKUEZtS52vy7KeabqlwEMD9KhW6q6y74
+         bX3HjzxOShZYecBaEP8xapAcwYSXqSRt3O/bEpVGg/Kug9FMGYEfVfn48UBqzeDnLRrA
+         +o6ADK4AGs35x572CZwYlkyB5xyasUFWsx1GF3b0IRr/2z2GrJwYnUWOgX4e5Gekd3KD
+         CdjDFaYm6O3dDoF1C23jSTSvNNwE2frXDQKElBgPNW3f0alE8L0mcRiB47qibQpfqneE
+         1WwSQrv+V39QHB9IMTinaq5cerqg8oIFzq/B33Yyv8sCjSsMgxG5XFp/n4qj97wz3kUj
+         +NOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043295; x=1796648095;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dc5mkhLUMsWQPff/MF7T70mQJWFqKYFXxsJ/ZOAk4io=;
+        b=fr+4mTkTpOaZmOrHq0vLncxJcp1zhfpXkwW2wv/rvLfJwRelktzyXM23qqJjN2arRA
+         G/1Udid1P2hbqWB67M9C0b3F2ka5gziREa5bNmSjlng7unxOW9NzQjQGEfhU5f6K9M4Y
+         pp0BWKxl+Rou+AJMBPfjKdZe36M1ceNGG7WaqeDhegqanYTe4xi0Q6jr1on7R2+W69kA
+         VeLVnn60ckJtCvDAxOkR1mP+7GixdeuuZECWjoHQ0Qd8KS/+bEW/7Hc4wQKXutw0iJJf
+         Th7yDN5vxLljKo0gEzoYTtkXT3C/0BvF3rTwZBn92nXqc7UpZNzb+YfnJDzAL4f3Z3pa
+         I0Iw==
+X-Forwarded-Encrypted: i=1; AL+hErEKbg/i6GMjbzA4Rm6tP5L4XhVUBxUX47O8IC0QawxezR8HR1omw4wcD2NWf4d/IRpe6edN/zIXsNk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UKmiphWbE+Azz/U3gl0c0/8a40hI472xEebrlIvVT5lCR5Kb6
+	AJl7kt3ScrmKNK644ynQFSHDMGYQ4+06uQ9GE+oub9jWdDl+OSibslKO
+X-Gm-Gg: AZFdTZc3yPi66xmN4WwL9TvuBzKsLAvzFkkBnTEIJcM0V7jA6FBFT4iaLJG1R3Aqoge
+	NBWr1niDaxge/jgfq/J5/eCkLLHupZWYbhdlCDt+aK9liPyzWDVEzdcmhEHXwlDNCkLWeZ2bW/4
+	nZ2yD4fPdC7UBJHZgAKIzrJzRwsVelt03En5G4uDv3uYPAjdOZmcM+9eJM1NXpHjwFj1Rb7EaKr
+	wQ3VA1yFa340AF5e9TgK/IIgsjHOn8HEh/NTiOBu0U0V9LxTpA/StePQIPy13Q/504PnB8Y4evx
+	cjELFdU9D4yY0D4YLC/DZsSqpkWTUiwQzHnjNJ5SdiQIDFQbkldv1ECWBw5OrIPco6p32fIEPGx
+	hTeIVs07dMEq0uCMcfJJcZaIpPudUpBiV+MvA/anyye9JKnFHSPNLuJD/Lii5pur/i2oII+0m+9
+	NDASdQaEcake10JbizfwbY2cJIno1YZv4ZZO/RGfesUevsgOfyRWioLL47eye9wknhmMCXT7+RK
+	5qdHpszTT8RWcYFyIKODkvlfo92iJPjoGjNbIJodWMR0DlONV9zGv4fHk/XYHV7q3HwtDZIk08Z
+	2wFvMHOmBoH5fmt8sFHBjqP6G7lrqjSfzirivmjzLfrcDGWAsS09uWwtWSq9cXaJkREG
+X-Received: by 2002:a17:90b:35c3:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b41c959689mr33222109a91.42.1796043294952;
+        Mon, 30 Nov 2026 04:54:54 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm39458384a91.0.2026.11.30.04.54.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:54:54 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Roger Quadros <rogerq@kernel.org>,
 	linux-usb@vger.kernel.org,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Sanath S <Sanath.S@amd.com>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>
-Subject: Re: thunderbolt_net: packets with IP total length 227-230 are
- dropped (rx_crc_errors) on host-to-host USB4 links
-Message-ID: <20261130124602.GK953667@black.igk.intel.com>
-References: <b7f5d722-00bf-4d09-8905-b0070df96469@physiothierbach.de>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: typec: tipd: cancel the poll work on probe error
+Date: Mon, 30 Nov 2026 19:54:48 +0700
+Message-Id: <20261130125448.2300198-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,130 +96,34 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <b7f5d722-00bf-4d09-8905-b0070df96469@physiothierbach.de>
 
-Hi,
+In polling mode tps6598x_probe() queues wq_poll and then tests ret. If
+the connect() callback failed earlier, ret still holds that error, so
+probe jumps to err_disconnect with the poll work queued. Nothing cancels
+it before the devm-allocated tps is freed.
 
-On Mon, Nov 30, 2026 at 11:48:19AM +0100, Karl Fussmann CFO wrote:
-> Hi,
-> 
-> on thunderbolt_net host-to-host (XDomain) links we see packets with an
-> IP total length of 227 to 230 bytes being dropped. All other lengths
-> we tested are delivered without loss. TCP, UDP and ICMP are affected
-> alike. The drops show up as rx_crc_errors on the receiving interface;
-> the kernel log stays silent.
-> 
-> It is easy to reproduce with ping between two directly connected
-> hosts:
-> 
->   for s in $(seq 194 206); do
->       ping -n -q -c 400 -i 0.01 -W 1 -M do -s $s <peer> | tail -2
->   done
-> 
-> Result on one link, both directions, 400 echoes per size and run:
-> 
->   ping -s    IP length   7.3.6 (1st)   7.0.14-30     7.3.6 (2nd)
->   194-198    222-226     0 lost        0 lost        0 lost
->   199-202    227-230     1599/1600,    1600/1600,    1599/1600,
->                          1598/1600     1600/1600     1599/1600
->   203-206    231-234     0 lost        0 lost        0 lost
-> 
-> For 7.0.14-30 both ends of the link were booted into that kernel, so
-> this does not look like a regression between 7.0 and 7.3. The two
-> kernels also come from different bases (see Setup): the 7.0 kernel is
-> Ubuntu-based, the 7.3 kernel is built from the upstream stable
-> branch.
-> 
-> The practical impact: TCP segments of these lengths need
-> retransmissions, and a lost segment is often lost again on
-> retransmit, so connections stall for seconds to minutes while the RTO
-> backs off. In our case this breaks the Ceph monitor quorum, because
-> the monitors regularly exchange 176-byte TCP payloads (IP length 228).
-> 
-> Setup
-> -----
-> - 7 identical hosts: GMKtec NucBox K11, AMD Ryzen 9 8945HS,
->   BIOS 1.04 (2026-05-14).
-> - Both USB4 host routers per host are used: AMD "Pink Sardine"
->   USB4/Thunderbolt NHI #1/#2 [1022:1668] and [1022:1669] (PCI c9:00.5,
->   c9:00.6), generation 4, retimer 0x7fea:0x1032.
-> - The hosts are cabled as a ring of 7 host-to-host USB4 links
->   (thunderbolt_net, MTU 65520, IPv4 forwarding, OSPF via FRR).
-> - Kernels: Proxmox VE 7.3.6-1-pve (also seen on 7.3.5-1-pve), which
->   according to Proxmox is built directly from the upstream stable
->   branch on kernel.org rather than from the Ubuntu kernel, and
->   7.0.14-30-pve, which is still Ubuntu-based. We have not tested a
->   plain kernel.org build or current mainline ourselves.
-> - Module parameters are the defaults: thunderbolt asym_threshold=45000,
->   bw_alloc_mode=Y, clx=Y, dma_credits=14, dprx_timeout=12000,
->   host_reset=Y, start_icm=N, xdomain=Y; thunderbolt_net e2e=Y.
-> - Default qdisc fq_codel, no tc filters.
-> 
-> Single-segment test
-> -------------------
-> We also used a small test tool (Python, standard library only; we can
-> send it): a TCP client with TCP_NODELAY sends one message of N bytes
-> and waits for a 1-byte reply before the next one, and records per
-> message whether tcpi_total_retrans increased. A UDP sender with DF
-> sends datagrams that the receiver verifies. Packet captures confirmed
-> one segment per message with the intended length. Results on 7.3.6-1,
-> 6 paths (4 direct links in both directions, 2 forwarded via one
-> intermediate host), 100 messages per size, payload pattern
-> (random/fixed) and path:
-> 
->   TCP payload   IP length          affected (retransmit or no
->                                    reply within 3 s)
->   168-174       220-226            0 / 8400
->   175           227                116 / 1200
->   176           228                150 / 1200
->   177           229                158 / 1200
->   178           230                152 / 1200
->   179-184, 96, 512                 0 / 9600
-> 
->   UDP, IP length 227-230: 254 of 4800 datagrams lost (5.3 %)
->   UDP, IP length 222-226 and 231-234: 0 of 10800 lost
->   No datagram arrived corrupted.
-> 
-> 281 of the 576 affected TCP messages got no reply within 3 s; the
-> capture shows up to 10 transmissions of the same segment.
-> 
-> With both ends on 7.0.14-30 the same test on one link gave, for IP
-> length 227-230: TCP 116/800 and 104/800 affected (7.3.6: 66/800 and
-> 80/800), UDP 19/800 and 34/800 lost (7.3.6: 37/800 and 38/800);
-> all other lengths 0.
-> 
-> An earlier UDP sweep over IP total lengths 44-9028 bytes (one
-> datagram per size, 14 link directions) showed losses only at 227 and
-> 229. We found no second affected length range up to about 9000 bytes.
-> 
-> Observations
-> ------------
-> - All links and both directions are affected, on both host routers.
-> - Random and fixed payload behave the same in the single-segment test
->   (274/2400 vs. 302/2400 affected TCP messages).
-> - Echoes of the same size sent back to back (ping) are lost almost
->   every time. Datagrams of the affected sizes interleaved with other
->   sizes at 5 ms spacing are lost in about 5 % of cases, and an
->   already lost TCP segment is lost again much more often than a first
->   transmission. So the sequence of frames seems to matter, not only
->   the length. We do not know why.
-> - On 5 of 6 paths the loss times of the affected UDP datagrams cluster
->   with a period of about 200 ms.
-> - Disabling TSO, GSO, tx-checksumming and scatter-gather at runtime on
->   all interfaces did not change the loss (52-minute A/B/A run).
-> - CLx should not be involved, since tb_port_clx_supported() returns
->   false for XDomain ports.
-> - With the 14-byte Ethernet header and the 12-byte thunderbolt_net
->   frame header the affected frames are 253 to 256 bytes long. We do
->   not know whether this is related to 256-byte boundaries in the
->   USB4 transport; we only mention it as an observation.
-> 
-> We are happy to run more tests: a current mainline kernel, e2e=N,
-> debug options, or patches.
+Cancel the poll work at err_disconnect, as tps6598x_remove() does.
 
-I tried to reproduce on my Intel hardware following your steps on v7.4-rc5
-but no packets were dropped. This suggest to me that it may be related to
-AMD hardware so I'm adding the AMD experts here to comment.
+Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/usb/typec/tipd/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+index 02539378ffed..991d42e35777 100644
+--- a/drivers/usb/typec/tipd/core.c
++++ b/drivers/usb/typec/tipd/core.c
+@@ -1928,6 +1928,8 @@ static int tps6598x_probe(struct i2c_client *client)
+ 	return 0;
+ 
+ err_disconnect:
++	if (!client->irq)
++		cancel_delayed_work_sync(&tps->wq_poll);
+ 	tps6598x_disconnect(tps, 0);
+ err_unregister_port:
+ 	tps->data->unregister_port(tps);
+-- 
+2.25.1
+
