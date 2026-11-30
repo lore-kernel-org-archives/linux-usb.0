@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054664;
-	b=eUe1XzC/gKL8kg+WATfvXVL6p/HnTKqdpRwWo8gboWkaZ/NF4yaC8u/TTNETZupsMJ0C
-	 A5p3ak/R1foXdLA7hs41sheS73zrp0erbBhbbBi6ZAbiwPsx3l+BLGOucqsWEIz+Up1py
-	 8usjUrfRsWVa+iB4F3QRtafQ71htzglrZsCkz4HsZsAZoniM6wHyrJ6L/oZ/Vp7lJc/eD
-	 h24KqO3QHUktWM5QD/d51Q3Oi5stCcaIMxAvdEPe2VwcaMae3IQ6KOuF7OIcrwQMDyrS6
-	 LrP0o8AtcJlGmsTuWARgnm+i9Prq8QajMTOpksAwNG/uGtBXqldtJHejtSouwqQeALA==
+	t=1796054665;
+	b=LIwkE38v3JIZhquWUD0S9NykCseX16PcQ66g0dsx9WFlXec9NXoVZWFLavMmZWPP8fQG
+	 lxN8W1Pi0c9BFfXlgIZi9NUetvMEhGlbPs0nUAnQI86eWnJ1gMZq74qrCLiVvuyH2WzAK
+	 RUJnJEhDJlVqteJbQYKPiFjXJWA7XsAitcaAtdLu+mxSRe6AQaBWLxX+eDhK2EMfsJnGP
+	 2WTEfXQ69GqJYj23e5qWVY5yRCduIJipCHKZvIDx4bxNzA/kqgzetcYi751ic1Cm6j63r
+	 n2NaH6Pu3YJAkh4CKlG0Lm/CzlI30IBpHZQEYYSt55FzgWKHzrGexYB0XyY/uEc8BrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Em498X8Ln+/gg1fmhlUC02tvbsmO+oCEpmZbie3QPac=;
-	b=0R7c5DJYDZrWWo8YPaje+2GMjsbf9tmxYDBOjLjwgyQ/gb5LHszcn12Zfw10kTPFUvq9
-	 k6zPOSvhs1ZtdwAWYj1ho3oE32xms7p1YfQE+LpWDZ/oSaAdvg8Tjm894ZY3juFo14PS9
-	 uCMH4MSuvR51lXx14weBW1ByZhnNkuXEOMA79tnKHiHuff9Nb2WLq+Tmrsr51MdOruPdu
-	 p/w/GvWArX6hzraDY2c9XmOqopFEtztKWnHa0SjC2leAjENGU/dzHYDrkVuDOYideu/NQ
-	 6obOhlXx3oc7vH+wDB7cuk+xbffkGB7rgP3LlHp0RO5h9+rX/D411RRWrMwcT/D+8dg==
+	bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
+	b=lraekpiqNQosH8optl2bNpoLirDX4cTrtw3ylSRWRsdjG2MFsQ9hEibxmvar2oHBajf8
+	 /8TzcUvEaI+llcNO81KdI9l96GQyUWnkQSyAK+hI6JO7tjk8cWifpPu2Xb9mGX5aqujS6
+	 7Dl7VKElwpXFHOXK9mefGHjANwgmSVe+juwpxUuY91UrEJI3RuE7JTb2W++6La79/jRWL
+	 az3Vrd/+H5cw7gPP8xUUK1vrkiuH7gHEScEWdAs+7w1AMzgXWAseHCpct2Y8xcqaKIUI1
+	 jBZuR2lXcjXkSL+j+MhTcXVFbvAwxJzAXji27mhpRbRL7ufwBTyaVrwvwwnI9r6Ezlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jq3dAKpk;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a3t5qnCv;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CCE606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DA3606A332
 	for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CCE606A33D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DA3606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jq3dAKpk
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5118deebcfso1601350666b.1
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a3t5qnCv
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c50ac25cdd4so1322570466b.1
         for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 08:04:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796054662; x=1796659462; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796054663; x=1796659463; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Em498X8Ln+/gg1fmhlUC02tvbsmO+oCEpmZbie3QPac=;
-        b=jq3dAKpkf6eLvBBYz1fG4SK5iQXYvirI5uJK9mDNahg4GY7ps2Cpb+sQaPSSh2ANNd
-         afnBr/zgcVIHW4ID2+KU6j8DbcfXD8pK2fMmPlr+v62w+jTKLQ9DXZXa4DW0Fj+qdiQJ
-         ynYKk6AvO/5O0p1GYIh2j/CkxatZsruotNUFWTXDkwm8xy+TwcrO36zhXLtiV9B9oJmr
-         JoTF7Amjz/TwCPgIO+8T3JdPtlC8NVf/u1yIgSpv9N6sDgmdLKII+KE/c6+yjQGxwjg8
-         ego57JlZdKlolSKcnxBvWv2puXkAX67QJzWCZVSKn6w9e0dJ5SPeqadZUksF7Wj9PFim
-         obsA==
+        bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
+        b=a3t5qnCvqNOfOjt8HN6M4PZibqdTJbZ22ePfW+adiEM7jx5xvh/CkHdNM9zPrDN391
+         9QOpQ5hL4zAbkdQPNa7KhqgXDry5o/ogJqrb1H/vmUdqFskqdSeFfEzFYqz9zaITbJif
+         u/Z8B78nkZNokn2WR+cbyf0KgX3qV1QkZIiuPKW3eFlmqA3XRDL9EEcwKkD1BqSO3KLz
+         u829d8bv8dbmIqhd2c6Fy4pHQ3Zj6zQ6NURfJcx4tRlV6MlHjCIR/wS4JUdi8h0FvtcA
+         P6jrvd9/LECWmhl86s2A+vWCk4zN8RphHqAV5lIQ4I2m0UYS1ldU/pVbOZifkzttxqyz
+         dmqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054662; x=1796659462;
+        d=1e100.net; s=20260707; t=1796054663; x=1796659463;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Em498X8Ln+/gg1fmhlUC02tvbsmO+oCEpmZbie3QPac=;
-        b=ktExUw6Z/NfedzQcDqJuG6UePQw2uFkmQvfDmaAnisxCS9bTKEjhhNqJnHPjLClcdA
-         pkfa5frTr5SnzVfkQbGrGA7s18FHJkQbHoeDekEtfRcxhqBiJckwcSvBeXj+uDCGG9DT
-         GKhf4JvuXdnzFMzcUVGp5g2/xjvqN+zlVbblO/miDJPw+CPZH9H40lFE8S8S/yi48YhB
-         Hz8hSVgqHwmn2D8E36O2xYuNz/lQbBuAkixwVutEyP3mQdZgG0LUlYzN5hDzk37OamMn
-         fAkc+5HHlEf7ozaZ01V5ugP42sNQaxpOZdIAJQJQVIiVtGJBAOmD1vafCD7E118+wzVN
-         5kLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyXJaid8XkEN575+pqbSebpHlBWmS8f1zzae03p5zuqCxDT01xKE6NgD0ud3/3Zzi7bKDNUBccZOM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ES/+FMN+UIv6hwDjrEuVwkY6Rhz79u3B5BjIv9C4TJIrFavyg
-	XE4ulXiIu33HS/YldlbwlfZXGrYlmSF0LW3ouhS4kSKipXRakyg1iHqK2EruZt3gvkA=
-X-Gm-Gg: AZFdTZcauL/2C+c85kD6ScaWKWr6yHpEk/pkwW+Xdr63o5IrYFMBH1vR63nElnqXObo
-	C24i1X/F1PCWDDhC2fptWXEWbWG+iu3gFuMrZL815wAbyRGdYug/anxuuI1Epvm3bDBsz+FW4VW
-	yZp46R5ToOcCTZ229BiYfTEMJY+XZDBqXQcOPEN4ZjMrIVTWaOjTicNdeaREPSzEauf1N9eapo1
-	E12cD6EIolYq8shWRovAO3P53eZWtPvYk4UuX7OeiggnuR4rgFD8TJVK+l5wlno3jO2qp5TSXJf
-	Di7hAU3Eb9/cd5w3wE5iO+QD2WnF1PVco3KTX2tSomw+VECBYDAr+jy5yb6gqDijhXemWa4dR/x
-	qbdm8LxMq7O3WWAwCXewmenhDlgWimrQpxJ0u8PuA2rHu/i4ee41UdZS74b+VQp8GggliUkf/nu
-	UvpdxSc7NqYStzF+X8NBmrRrBU6MG/q24ZpKepJBX1DNTA7HnVKcfdWZUM2hwojw9+yU2uzrBkx
-	wKZKIZP5vbS+MBgamgPs2i+H9asgRoGAExuB6FFxOmiK6sZPqynrWfa3ZRQgmgn2wVfIymlRyFK
-	jFAqYhgENQgq1PH/Q+aoeJKOgzaXc15DEvgkzVR5vccDuGR33scSzaSQFtm8WaN/hjiXaLqpfIM
-	+4D/DOjvlMFyYgHn+qQ==
-X-Received: by 2002:a17:907:3f20:b0:c29:4fcb:2886 with SMTP id a640c23a62f3a-c51d34ed7ecmr931296966b.39.1796054661841;
-        Mon, 30 Nov 2026 08:04:21 -0800 (PST)
+        bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
+        b=z9gnQeSbrxl3snRUN94gBQunE6D66w/VYBU+sDAHhvmd8mvecTI1bvVlxZxbx/Hcnz
+         pLjpAXOLS7vyMspFhJQMJGJ4HujVeqJ8G/alajN563wnHDx/lreDDLj94/VQWI1qoAoS
+         AsKEyA9X6Dv+tXPrqKih+Ef85D4FdVER6oYtuogvU63nMZDfuX2TIPbrG2AArz3X1dCA
+         S+7tAsxpeeClfVeBjENNQO7ms0KeZpf6KKaKLTmsecAwQse7RVZrFq91f+5nrtlSdpSz
+         TtyUhJN4l0OdoFeJe6+3J5WsbFlOIY2ACXzZ87OTFPjI+0nsvUJRXFt3TK7zugd2VlHt
+         obgw==
+X-Forwarded-Encrypted: i=1; AL+hErFP49taGvBJNomzdKWli4yXPSRDt743iv7ILn8Zo/yXC9grY7qh5k0cc2ILBXiMMn9jjotRI56LSFQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/158MKsvwPUpMP6uUUReGcN8KmVzSoal+UcQcdRLNyhv3AyRSL
+	Eyk07EdIYSr7P9PbAqKH34bNYngYUqIe5iZp2UFnkgr+2lQzWaMPSMsC3vAbB2JDXvQ=
+X-Gm-Gg: AZFdTZeGp38qidoosegNj1tvDoOz2HlMaLBhRWME1FkOAs6SqdMBLkrIwEfY7zcgEQ4
+	8XgB/QYax0lYHDL+Fi4HKcCjyUnNLEu2XFwLstb4Sg6phVdVsIT5xxMeaze4bfCW0PMVzYkUl19
+	ZJi1UVAYAP4XhMR1KBYA3256Vo7GHmm90i7KXQUyH/505/H4NzQ1ew6webl08xd2pVcrY+ggxcu
+	gmkJKnNR91fdGNqFO82wp9wUErchBiY2hR3kLeQHyaBV+74yDB1ijyyCOTdcl6IhC6KVh1j3oPl
+	AVOPncAtk14E/kk5L748nNZnZh+WRCOGuSWStuasPc5Z7lU7df9nsJyf43G5NFGyn6drFDNZSPo
+	BMjluIzjkqFbIPM7DCO6cn25jtjXADHm7cpIGk5MhsRBm32wvNeL7RBPevkguwxj8IAr5tbNwLM
+	cFgUMDc5TXL13YSy23zGTNOqzWjfGma0SJdMnlwE1RENbN+47aBZlzkBUN9r0xWzc15cW3CBAp1
+	/e7mWvXFIa1Z8FnhFgyIjH7GvVrNrpaJyzcLnUvGB9XjbPpmrBVqhOPoUwWew3H5ZxL6vjwfAAL
+	2873p11BqP/zXY1Q+iH7TQljwDRIPTjkneZr6YJY8VfFAsCMB2CmTAyohDyZ5Rc78uXldT1Wx1a
+	47CDo6063Z2z4H6aUnA==
+X-Received: by 2002:a17:906:b195:b0:c4d:4be1:4197 with SMTP id a640c23a62f3a-c513aabb595mr2016621866b.41.1796054662675;
+        Mon, 30 Nov 2026 08:04:22 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:04:21 -0800 (PST)
+        Mon, 30 Nov 2026 08:04:22 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 30 Nov 2026 16:04:01 +0000
-Subject: [PATCH v3 3/4] usb: typec: tcpm/tcpci_maxim: fix vbus regulator
- UAF on unbind
+Date: Mon, 30 Nov 2026 16:04:02 +0000
+Subject: [PATCH v3 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
+ vbus when sourcing
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-max77759-wait-v3-3-1ee9034dd228@linaro.org>
+Message-Id: <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
 References: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 In-Reply-To: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -111,86 +111,80 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-Unbinding the tcpci_maxim driver triggers a use-after-free in
-regulator_disable() if the driver has acquired the vbus regulator:
+get_vbus_regulator_handle() logs a spurious "Failed to get vbus
+regulator handle" error during probe and stores the ERR_PTR in
+chip->vbus_reg even when sourcing VBUS is not requested.
 
-    Unable to handle kernel paging request at virtual address
-    006b6b6b6b6b6bb7
-    pc : regulator_lock_recursive+0x20/0x218
-    lr : regulator_lock_dependent+0x198/0x2c0
-    Call trace:
-     regulator_lock_recursive+0x20/0x218 (P)
-     regulator_lock_dependent+0x198/0x2c0
-     regulator_disable+0x4c/0x100
-     max_tcpci_set_vbus+0x70/0x108 [tcpci_maxim]
-     tcpci_set_vbus+0x44/0x100 [tcpci]
-     tcpm_reset_port+0x13c/0x288 [tcpm]
-     tcpm_unregister_port+0x70/0x120 [tcpm]
-     tcpci_unregister_port+0x24/0x68 [tcpci]
-     max_tcpci_unregister_tcpci_port+0x18/0x30 [tcpci_maxim]
-     devm_action_release+0x1c/0x30
+During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
+false) before the PMIC charger providing the vbus regulator has probed
+(the charger's power supply waits for the TCPM power supply), or on
+sink-only boards without a vbus regulator. Sink-only operation does not
+need the vbus regulator, and max_tcpci_set_vbus() already ignores
+regulator lookup failures when source is false.
 
-max_tcpci_set_vbus() obtains chip->vbus_reg lazily via
-devm_regulator_get_exclusive(). When the regulator is acquired after
-max_tcpci_probe() has queued max_tcpci_unregister_tcpci_port() with
-devm_add_action_or_reset(), devres releases resources in reverse order
-and frees the regulator handle before max_tcpci_unregister_tcpci_port()
-unregisters the port and max_tcpci_set_vbus() accesses chip->vbus_reg.
-
-Switch to regulator_get_exclusive() and register a devres cleanup action
-for regulator_put() before tcpci_register_port(), so the port is
-unregistered and tcpm_reset_port() disables VBUS before the regulator
-handle is released.
+Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
+return the error from get_vbus_regulator_handle() silently, and log an
+error in max_tcpci_set_vbus() only when sourcing is requested.
 
 Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
 Cc: stable@vger.kernel.org
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/usb/typec/tcpm/tcpci_maxim_core.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/usb/typec/tcpm/tcpci_maxim_core.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-index 2bb306b6b1f9..2e6a8906fb32 100644
+index 2e6a8906fb32..736d01694745 100644
 --- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
 +++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-@@ -209,8 +209,7 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
+@@ -208,15 +208,16 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
+ 
  static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
  {
- 	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
--		chip->vbus_reg = devm_regulator_get_exclusive(chip->dev,
--							      "vbus");
-+		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
- 		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
- 			dev_err(chip->dev,
- 				"Failed to get vbus regulator handle\n");
-@@ -221,6 +220,14 @@ static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
+-	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+-		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
+-		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+-			dev_err(chip->dev,
+-				"Failed to get vbus regulator handle\n");
+-			return -ENODEV;
+-		}
+-	}
++	struct regulator *reg;
++
++	if (chip->vbus_reg)
++		return 0;
+ 
++	reg = regulator_get_exclusive(chip->dev, "vbus");
++	if (IS_ERR(reg))
++		return PTR_ERR(reg);
++
++	chip->vbus_reg = reg;
  	return 0;
  }
  
-+static void max_tcpci_put_vbus_regulator(void *data)
-+{
-+	struct max_tcpci_chip *chip = data;
-+
-+	if (!IS_ERR_OR_NULL(chip->vbus_reg))
-+		regulator_put(chip->vbus_reg);
-+}
-+
- static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, bool source, bool sink)
+@@ -224,7 +225,7 @@ static void max_tcpci_put_vbus_regulator(void *data)
  {
- 	struct max_tcpci_chip *chip = tdata_to_max_tcpci(tdata);
-@@ -514,6 +521,11 @@ static int max_tcpci_probe(struct i2c_client *client)
- 	chip->data.cable_comm_capable = true;
- 	chip->data.attempt_vconn_swap_discovery = max_tcpci_attempt_vconn_swap_discovery;
+ 	struct max_tcpci_chip *chip = data;
  
-+	ret = devm_add_action_or_reset(&client->dev,
-+				       max_tcpci_put_vbus_regulator, chip);
-+	if (ret)
-+		return ret;
+-	if (!IS_ERR_OR_NULL(chip->vbus_reg))
++	if (chip->vbus_reg)
+ 		regulator_put(chip->vbus_reg);
+ }
+ 
+@@ -244,7 +245,12 @@ static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, boo
+ 		 * Regulator is not necessary for sink only applications. Return
+ 		 * success in cases where sink mode is being modified.
+ 		 */
+-		return source ? ret : 1;
++		if (!source)
++			return 1;
 +
- 	max_tcpci_init_regs(chip);
- 	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
- 	if (IS_ERR(chip->tcpci))
++		dev_err(chip->dev, "Failed to get vbus regulator: %pe\n",
++			ERR_PTR(ret));
++		return ret;
+ 	}
+ 
+ 	if (source) {
 
 -- 
 2.56.1.839.g22a8290db9-goog
