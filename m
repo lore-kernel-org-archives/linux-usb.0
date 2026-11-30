@@ -1,104 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994948;
-	b=AbIcjWjdUmDFJcFoxzSCuLvuzLcIjgbgSJG4LmEqMaHCGzmwFGHOx5OunJBiA1T9NKHb
-	 UX5hXxqJQF78LFZrxrLvrna74B8mvKSQasdRcgWdX7JIxeA76Mu3l+9tnmqBqkO5ov6ml
-	 1CoYXaZ/6VWVUWMkJhKtsJlZiOtBG4fC5qXzemFsWh6akx1/jutLoDk8Wjt9gzICvhcBo
-	 /fL0CKP8YG8fDALdUIg6B9+CC0rtmTYe3jby/reElOZKM0IQrTCCZJm37RIE7LkyoxpSz
-	 wE5D+pSu4LpEt/4XJgDJ6z4x0g6Twec1JRd/qESitYIuXK4QeBs9EPZlBP9ZwOvdi1Q==
+	t=1796001394;
+	b=VQGAoAH+s0A7fGa5Jb8DRwN6E5lJuvhwRisHueVijYgWK85LpLP6/xP9Pkzr1um/ch2b
+	 5WmaaxTkUM7ujoP0oJSTtyLmR3uMm46D4rIJ6Cc+WAlGR8j/0jonYwaW5W6avCfdjA2G5
+	 TDtmv0ZKvlXquXXHLEBeYEyBf/Duhmg8brVH94jtjAQjqy6NFSrmERyCefYp3ZNMzjn0v
+	 gbWmdUqy1ujuL3MSrCVc2J37YcEhJ0ztWZknNZYnMBVNAZhMmNS+ECIT5fNMLnoDDHM2l
+	 0L6aBRKg1rIGBS754ETVvWFcAT1NwTYM7y2+rrA9tTeIjWU3bfxIaI/0OZKS7ZLHJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994948;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-	b=iX65LoISjZaLGlIyyt2Y9vm+xCKnXMA40YL94GrIGLl4wtoC5FIj9mTGgUrw9QJnRR/k
-	 2ohOHGX2RZeHI38XK9fPOM6IQhK9A6sxkxy+hGwbkXfj3d1PVA7vFQxYywFCzAQziwLzo
-	 jorulw1TTsnCWSZyQZtvg9MtpASF+1EmCQiHo5+l/0F68wWLsDyofRnEcXtMtpl0s1/q0
-	 xovQmnLIBWTwjObHJRew4ZzoRzwER+oDhWtp5VNodBikU67XLq/40Dzi3tVvT38CwFexR
-	 +iuQMOl9NP0wj9MmTUcOH5d9gZBXLzLV6nOKoqSYPMFDVC04c3IbUXtc4zSE5hkgplQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001394;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o5LZNE4fiBkeMkoxCFa8jccOvAEXYST9+DgdSWAde2s=;
+	b=VfMGZDI1qYMmsexHb2wSI0QXOAngomXqZ8SSI3RFlUCwHjdsoR5r+9Pub7PeEV/8dEi8
+	 AqJu97ncuzVgH2f3WQVaKJYboifsaVyUlMWoacQOjK27+GKJWICWvGeOJzKeQ1bxXYWz1
+	 n6W1yPE3wfliAStlGlfIL86edY4E16hllTABVewq6TcbJoAx5FEDa6H2MWTDRpBeSMrJr
+	 q3iWM7W7v2ItFlGQPWl+3T2Z9KXfOIUyywZwASmt+oeVRG3ui/m5sV4DEYQXmBLSe6O9Y
+	 j3/Y7ph0sZkvpOuqAO95WjB5WsUG7rqbm+DNRw0X41i4dsHbF5GbRz3+F2jh80hfw2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mft/qfCK";
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=tFDnJNWD;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1299606A331
-	for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 23:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1299606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC65606A325;
+	Mon, 30 Nov 2026 01:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CC65606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mft/qfCK
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so3871581b3a.1
-        for <linux-usb@vger.kernel.org>; Sun, 29 Nov 2026 15:29:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994947; x=1796599747; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-        b=Mft/qfCKE0R86crok0r+BPImDY+kWZu52kO229E5kzxTB7h+lId7m9wFMKHAPiiH6s
-         z7fWkjqVfQfWHejc6AK6wHfy4yODfayAyfR6V/gowjwk8ZkrLTJxvK0Cyl658LS/T5My
-         BcdvrByVLFg6Qkv0HmjnfNU6HqaGzA9tPWiYtonmCK+lG8BilvzNhUUmf3YOxopyHuTo
-         A1uevnty9/bd0hq32GQJYEFPzY5PeAM53rl/Fpm4Tw8eWpnEKcj0VN7kD1Aq+tZYKG5v
-         OpL0jv6ZX7G8jIkwR8U74etWCzDo3Z0mTcAWBCY9J08Ka67UYuJNouJNDIhLgE29Q4mu
-         fYoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994947; x=1796599747;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-        b=AfAvTL/wxw/8mEUozLWPx6PMSgv9yVjaOAFhC62fW6KFOjUbJSAw5uqqwN4ne1/ir7
-         nImJ9ie1wNGCiaUmMpHHFiZpwrEf6dm+rB3a4Jx5JUrBLRAUEtpFV/6YQcnYyJEjE8cN
-         UjNZrE84E7CH+Gh05Huce8y0ExSuIkgtko00PXOAiE7JoXYtsAeGfB0Ir/LtTlpeC5aH
-         3aWtcvddnZXc44x73e1CdNn07BGIhwTz7llB0i/wC0sX1V6ooqn11IVNB2NgJdy555Vh
-         33Zeym1KSf1SKx5YQlIr6LsKo6WfCSlq48meOV9MI1OSryeYYNHttblF4EppM+pJEVxx
-         KHaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmBMYbYR+46WuWxavQtzksxhcmLeBp+Vk5CdnoTapUn8IkxISf/B4CbF8S+HstmoReqQ4UPdoEwu4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TO6WRxMkKKzdOgHfF9E9qhemRFyy9PZafsqaNHKKmkLzLz3KR
-	qUNwBOf+vJuYejPxTULwZv2B5MvXy6gNFPqhHt/6kVHECcM1J93EhFJQIGL0WQnS
-X-Gm-Gg: AZFdTZfl16gZVRr4MGGVOycPmza/gHnepu8/unCPmcN81LUm8T3HKZehdi3Acyb2tv3
-	+FXRvmFt33ogDAWgM6lKRYjBhGZ0WOPNe/q3wMJ59FZKdVOD0pMaslfRdtyqt6FCpwntGEFmGOW
-	CfdM3DU5USYs2j0h67bk5dA958kFgr8biUM4bzbBXSBnk2sSK/uw90J+gXQHrFpryGdYcrVLVdn
-	J5oZcvwWI2BNN49RbcIohY5IXXVscez9+NmuKrnmuQ/8PeKMyIdzLMe60lMqDVWxkzuaE8Ldw8J
-	giFopmDHKeqUjiKqTPenZ/VIZ67bRjO+ninkBvNgsqaR6JyOwTKQ7cxEampWi8ifyMkDQhv5snx
-	o/dHxDpve2r5TYvF6WWmoqHm3G07P7XHIgCxX1XaFswh16UkiM7Q1VwdYoJHbbfoDvaZ5QJLs2s
-	N/zd32zh0EXOf3SrMqo7T1ACHCiukKGx3GX0Uy/rSG7d7oh2RaMb8aMS7uxvZQonHRPsBAeJPNR
-	thsHAGtUu40uWD2Fa0IYOf1Klok3RFRO2uWS6VGKG3eBMVPmlBwPS/l09QMz+ZpbATvTPJ1YAtj
-	TDjDMBGyx9opZVNLR8kgrxDe91ipQ5O9mJG4Kw==
-X-Received: by 2002:a05:6a21:e089:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-4014a17aa71mr37579473637.13.1795994947063;
-        Sun, 29 Nov 2026 15:29:07 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm16505073a12.1.2026.11.29.15.29.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:29:05 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	sre@kernel.org,
-	heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	neil.armstrong@linaro.org,
-	abel.vesa@oss.qualcomm.com,
-	jishnu.prakash@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=tFDnJNWD
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 5DB5C411A9;
+	Mon, 30 Nov 2026 12:16:23 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796001383;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=o5LZNE4fiBkeMkoxCFa8jccOvAEXYST9+DgdSWAde2s=;
+	b=tFDnJNWDfdCH8xyEWHJ55HLWBWaAtYhQmZXYv0N9X3GM/7HIeebZ0K4oAK6PhanFOC7K1f
+	D2RQjkAbuQJDhumHWe/WJi612lN8B8KlZTr9RXY46Z9w0gF+xrm2awjJiNF/ilQigBsoDf
+	A+CoH1OIzqzINvLmOAwvw74mH0PVH+qscogaCytgqXTas2HP4VHNP5tNPbSLsuP9Mz9TS7
+	6YTZd0G/o7ZciAxyjh+lh+IpABX3VoofXI+jPWJG5emg78SeJB2muzXeckR+/vJqNX08gY
+	eNZJLxYJOO2ckG+qyu6hFm1o5RUfXkTPlC5I5NAeyagiaqOoDnv/YNilhgoTlQ==
+X-GPT-Reason: legitimate; the message is a technical software patch
+	submission for the Linux kernel; the mailbox (alastair@d-silva.org)
+	aligns with the sender identity (Alastair D'Silva) and the content
+	describes specific hardware driver updates for Allwinner A733
+	SoC; the inclusion of lore.kernel.org links and technical diff
+	summaries confirms a standard open-source development workflow;
+	there are no signs of marketing, phishing, or urgency.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Mon, 30 Nov 2026 08:29:07 +0900
-Message-ID: <20261129232907.451-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
-References: <20261129134442.579-1-tvlad744@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 0/9] Add Allwinner A733 USB 2.0 host support
+Date: Mon, 30 Nov 2026 12:16:14 +1100
+Message-ID: <20261130011623.3475209-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -108,48 +90,70 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 03:44:36PM +0200, Vladyslav Tymoshchuk wrote:
-> Joonhoe, I dropped your Tested-by, as the queueing is new. Could you
-> check this version?
+This series adds USB 2.0 host support (USB PHY, EHCI, and OHCI) for the
+Allwinner A733 (sun60i-a733) SoC and enables USB1 on the Xunlong OrangePi
+4 Pro and Radxa Cubie A7A, A7S, and A7Z. USB 3.0 (DWC3, u2phy, ComboPHY)
+is left for a separate series.
 
-Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with the series on a
-v7.3-based tree, a USB-C monitor (DisplayPort alt mode, MST, USB 2.0
-hub) and a charger, in s2idle:
+Expected result: the A733 USB 2.0 PHY, EHCI, and OHCI host controllers
+probe without clk_ignore_unused, enable the USB1 VBUS regulator where
+present, and enumerate USB 2.0 devices with full DMA transfers.
 
-- Unplugging the monitor woke the system through the UCSI notification.
-  The notifications held back during suspend were passed on after the
-  tasks were restarted, to ucsi_glink, then to the altmode client, which
-  set the FSA4480 switch. No errors.
-- With the UCSI wakeup disabled, plugging the monitor in did not wake
-  the system, and the notifications were passed on after a power key
-  wakeup.
-- With only the qcom_battmgr wakeup enabled, plugging in a charger woke
-  the system.
-- Plugging the monitor in woke the system about 26 s later, when the
-  firmware sent the UCSI notification.
+Tested v1 on the Xunlong OrangePi 4 Pro with a USB 2.0 hub and a SanDisk
+Ultra Fit flash drive (up to 32.0 MiB/s sequential reads via dd). The Radxa
+Cubie A7A, A7S, and A7Z board patches are compile- and dtbs_check-tested
+from their published schematics.
 
-A restart of the remote was not tested, so patch 1 was not exercised.
+Changes since v1 (https://lore.kernel.org/r/20261127100808.2292229-1-alastair@d-silva.org):
+- Drop the CCU patch marking mbus-msi-lite2 as CLK_IS_CRITICAL (Daniel Golle).
+- Pass CLK_MBUS_MSI_LITE2 directly in ehci0/ohci0/ehci1/ohci1, allow 5
+  EHCI clocks and 4 OHCI clocks in the bindings for A733, and increase
+  EHCI_MAX_CLKS to 5 in ehci-platform (Daniel Golle).
+- Enable USB 2.0 host on Radxa Cubie A7A, A7S, and A7Z.
 
-The first run of the plug test hung in resume, and the watchdog reset
-the system; a second run was fine. This is not from the series. In the
-suspend before it, the monitor had been unplugged: pmic_glink_altmode
-passes HPD to the DP bridge only for DisplayPort notifications, and the
-firmware sent only a notification with the USB SVID, so the bridge kept
-reporting the sink as connected. My tree replays the last HPD state
-directly from .hpd_enable on resume (Yongxing Mou's pending patch [1]
-does it from a work item), and the DP detect this started kept retrying
-AUX until the 30 s hardware watchdog reset the system. The same resume
-also logged a USB PHY init timeout, which I see without the series as
-well. Without the series, the same stale state stalled a later resume in
-my tree for 33 s, with nothing plugged in. I'll send a fix for
-pmic_glink_altmode separately.
+Prerequisites (on top of linux-next next-20261125):
+- arm64: dts: allwinner: add Radxa Cubie A7A board (and A733 SoC)
+  https://lore.kernel.org/r/20261126172253.1097838-1-andre.przywara@arm.com
+- arm64: dts: allwinner: add Radxa Cubie A7S board
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+- arm64: dts: allwinner: add Radxa Cubie A7Z board
+  https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.pedrosa@gmail.com
+- arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
 
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+Alastair D'Silva (9):
+  dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
+  dt-bindings: usb: generic-{ehci,ohci}: Add Allwinner A733
+  usb: ehci-platform: Increase EHCI_MAX_CLKS to 5
+  phy: allwinner: sun4i-usb: Add Allwinner A733 support
+  arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+  arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
 
-Thanks,
-Joonhoe
+ .../phy/allwinner,sun50i-a64-usb-phy.yaml     |  24 ++++
+ .../devicetree/bindings/usb/generic-ehci.yaml |  17 ++-
+ .../devicetree/bindings/usb/generic-ohci.yaml |   5 +-
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  24 ++++
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |  24 ++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  12 ++
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  31 +++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  86 +++++++++++++
+ drivers/phy/allwinner/phy-sun4i-usb.c         | 119 +++++++++++++-----
+ drivers/usb/host/ehci-platform.c              |   2 +-
+ 10 files changed, 310 insertions(+), 34 deletions(-)
 
-[1] https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/
+
+base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+-- 
+2.53.0
+
