@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117768;
-	b=TnDgZ5J0qNCefqgESk0VD7gcqkU+7hkPpQvZalgbHdZ65WnvYvGylskdBrWEeE7cQeou
-	 nYZKY2ZBF0OYx1nG/1MIvdsqaLJ8b4ziWtUj+apIRgfvYmZV8rvuRDR02CJXVv4ZPjLqn
-	 1eNbYqKyOM4nwEyP1PscN75p32xm9d46Wnc/M/0se09CHgKUHgUr0jmuh9jq338QAN0ly
-	 wISnk6NOVSSbfvdQ7yQA8xhvF+KXeH/1U/pktcWP0j6cmYqbds2Hlyf0lD3DZuo+f4Mwa
-	 r3phrE7kStGrPnOmMylitF7VGqwD6co22BYFi2+vqg2nV6WKdy2Dudtc52v2RZu3zow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117768;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+X91mUpseCgYO0R7im+qrIZZnZQdizMUvUSymazc4g4=;
-	b=k//5FdCylmd+rTRXbOPdre1x4kNIl1FXQTcHlCCYTPUmCnZtZy5L2pKwIqgizzoK76nY
-	 49yPM1awW0xRNz55kobzCvWpXmUVSxlmujwW+T+V/fyuhyc4zGswt3RQ0545L9GqFtXUo
-	 IjloabJoJs+IvLEF4DrV+UUyfcjx5Pk7xAJSRee/Evu3Q4IrUQv1GSWAXpx3heBKuY41G
-	 dLc7/wAgO2be1YCySdJt+La4Bo67sqCoc7idKmblNR+2Nl0jQxl2Cgc98KGK2aw7dXN3K
-	 K3iGWXccJ0iEoefb3zzsBqWn+Uv3rEGsw9dJ8ww0j5U0MLB1Lifc78TehQXfnC+uGew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCZ0tyef;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796119758;
+	b=oWP0UGPPYznpUefTwwAViO/KO1h5yCXd7ZEcdXwpXYZvcC5VLBiEnDJkhRYEIUbDQeRh
+	 QrdKZyP/gjoSOucoAujSx628FCCQDk3C2oKYGrIgFPuppXLswt7BAfbrVDWuIDt1olU97
+	 k+l57OLE/eIhbteUi+k5DBgyfsTIwzw9Wpb9H1fiavk+AaGQbyjRKP0QOTk0EgWzyA/C2
+	 YFXYpRwo1dwlwtEDyfTulWrInd9mTrA2WqbMs0xz1nKxxXG6YB1CXoGfsBxZJ2MG1VIXG
+	 fJF1D4d20t5ulO4aTnKshDvfqIEa5sTWGj6xokqwSN9oPQkUDgPwEJceIc4Ghu9tYXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119758;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=sB+hY0+tcleHXDcsZyuITTAiyKza5QtR5z63DRgtCRqh/5Tc++9M8Sxatnee0+p5V17t
+	 KwWzLevqANoYUZgGmpJZn8Wiguu3UoyXVohceYeEBz1o5wqeRkAr2ycE1DuG5ejfL8c0j
+	 PcmRBIqQB2J0+HBiyaOKvL/qeffRE3Zit7KkAdjp4IFBDIvHByRo2tYmxLzLoQ4ALvVhU
+	 JdaGKESbIlADgy1GzHk0jvoX42BA/OgzkJlLPe0epN8rqgPkvpE/ZJrD5ZVUnSl1UMfwX
+	 nD410Ax6LywH4pjI1sb2ualdZDIhpCEaoRt5weJGaeTQ7yReBzLr5KXk8VoLqDrhxPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F64C606A320;
-	Tue,  1 Dec 2026 09:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BDB606A32C;
+	Tue,  1 Dec 2026 10:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BDB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCZ0tyef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B201F000C1;
-	Tue,  1 Dec 2026 09:36:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117768;
-	bh=+X91mUpseCgYO0R7im+qrIZZnZQdizMUvUSymazc4g4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TCZ0tyef9FTkBPIni2JuqxHeUmC4kyZgHvDv5yakNT+QkVZmf4P3ma06+QV4Y2yEF
-	 f7pZwPv/G8A58XgO2QbUCtbEON9ETQblVKqPLzuFquKxeMFZZ9kKTEbPwhU/1afBe7
-	 h81qeXiduhI8PlFA4A5dsAblbXozPkaaZ+BhqcWzG0/du5ry0Z094RlTo95jknMgIG
-	 uguYJIUoJh/ayhi41MzlMAxEauyIrKurzFlLNyB54qSLs/r2B52Bso/XfnISVgFM7H
-	 UpTtc+cFpEklcl9lnRBBhchFd1LfTufGyW2Pp2CtR3HhIzk17VS6hHL+Hvqf67ev/N
-	 So0uwRZbnNgFQ==
-Message-ID: <sashiko-outbox-242988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: chipidea: stop asynchronous work before
- destroying roles
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Yang" <xu.yang_2@oss.nxp.com>
-Cc: linux-usb@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261201092430.2212461-1-xu.yang_2@oss.nxp.com>
-References: <20261201092430.2212461-1-xu.yang_2@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
+	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
+	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
+	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
+	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
+	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
+	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
+	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
+	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
+	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
+	cv=none;
+	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
+	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
+	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
+	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
+	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
+Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
+Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
+ driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
+ <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
+ Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
+ <mathias.nyman@intel.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
+	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
+	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 11:09:14 +0100
+In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
+	 <20261130053428.253765-7-alastair@d-silva.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:36:07 +0000
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,97 +106,37 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: chipidea: stale OTG event flags and teardown race in
-  ci_hdrc_otg_destroy()
---
-
-commit 2edcac291a5d2ee72c3e18a7f2116a86d7b33779
-Author: Xu Yang <xu.yang_2@nxp.com>
-
-usb: chipidea: stop asynchronous work before destroying roles
-
-This commit reorders role teardown to disable power_lost_work and stop OTG
-interrupts, FSM processing, and ci->work before destroying the gadget and
-host roles.
-
-> diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
-> index fecc7d7e2f0d7..ec11056dddfaf 100644
-> --- a/drivers/usb/chipidea/otg.c
-> +++ b/drivers/usb/chipidea/otg.c
-> @@ -264,12 +264,21 @@ int ci_hdrc_otg_init(struct ci_hdrc *ci)
->   */
->  void ci_hdrc_otg_destroy(struct ci_hdrc *ci)
->  {
-> -	if (ci->wq)
-> -		destroy_workqueue(ci->wq);
-> +	disable_irq(ci->irq);
-> +	if (disable_work_sync(&ci->work)) {
-> +		ci->id_event =3D false;
-> +		ci->b_sess_valid_event =3D false;
-> +		/* Balance disable_irq_nosync() performed in ci_otg_queue_work() */
-> +		enable_irq(ci->irq);
-> +	}
+On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
+> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
+>=20
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  drivers/phy/allwinner/Kconfig            |  12 ++
+>  drivers/phy/allwinner/Makefile           |   1 +
+>  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
+>  3 files changed, 245 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
+>=20
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
+g
+> index 7518c4b5c379..f8dc4931378b 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
+>  	help
+>  	  Enable this to support the SerDes ComboPHY controller on
+>  	  Allwinner A733 SoCs.
 > +
-> +	if (ci_otg_is_fsm_mode(ci))
-> +		ci_hdrc_otg_fsm_remove(ci);
-> =20
->  	/* Disable all OTG irq and clear status */
->  	hw_write_otgsc(ci, OTGSC_INT_EN_BITS | OTGSC_INT_STATUS_BITS,
->  						OTGSC_INT_STATUS_BITS);
-> -	if (ci_otg_is_fsm_mode(ci))
-> -		ci_hdrc_otg_fsm_remove(ci);
-> +	if (ci->wq)
-> +		destroy_workqueue(ci->wq);
-> +	enable_irq(ci->irq);
->  }
+> +config PHY_SUN60I_U2PHY
+> +	tristate "Allwinner A733 USB 2.0 PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && COMMON_CLK && OF
+> +	depends on RESET_CONTROLLER
 
-[Severity: Medium]
-Can ci_hdrc_otg_destroy() leave ci->id_event or ci->b_sess_valid_event set
-when re-enabling ci->irq, causing a hardirq storm during role teardown?
+Drop the dependency on RESET_CONTROLLER, this is only needed for reset
+controller drivers. The consumer API functions have stubs.
 
-ci->id_event and ci->b_sess_valid_event are only cleared when
-disable_work_sync() cancels a pending work item, and hw_write_otgsc() does
-not clear cable->enabled until after disable_work_sync() returns:
-
-1. In OTG FSM mode, ci_otg_fsm_work() only clears ci->id_event when the
-   state machine remains in OTG_STATE_A_IDLE.  If a completed work run
-   transitioned to OTG_STATE_A_WAIT_VRISE, ci->id_event is still true when
-   disable_work_sync() returns false.
-2. disable_irq(ci->irq) does not block extcon notifications via
-   ci_cable_notifier() -> ci_irq() -> ci_irq_handler(), which can still
-   see cable->enabled =3D=3D true and set ci->id_event or
-   ci->b_sess_valid_event before hw_write_otgsc() runs:
-
-CPU0                              CPU1
-ci_hdrc_otg_destroy()
-  disable_irq(ci->irq)
-  disable_work_sync(&ci->work)
-                                  ci_cable_notifier()
-                                    ci_irq(ci)
-                                      ci_otg_irq(ci)
-                                        ci->id_event =3D true
-                                        ci_otg_queue_work(ci)
-  hw_write_otgsc(...)
-  enable_irq(ci->irq)
-ci_hdrc_gadget_destroy()
-  <hardirq>
-    ci_irq_handler()
-      if (ci->id_event || ...)
-        ci_otg_queue_work(ci)
-        return IRQ_HANDLED;       <-- skips ci_role(ci)->irq(ci), IRQ storm
-
-Because ci->work is now disabled, queue_work() in ci_otg_queue_work()
-always returns false and immediately calls enable_irq(ci->irq), while
-ci_irq_handler() returns IRQ_HANDLED before calling ci_role(ci)->irq(ci)
-to clear the device or host interrupt status.
-
-Calling ci_hdrc_otg_fsm_remove() and hw_write_otgsc() before
-disable_work_sync(&ci->work), and clearing ci->id_event and
-ci->b_sess_valid_event unconditionally afterwards, would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201092430.2212=
-461-1-xu.yang_2@oss.nxp.com?part=3D1
+regards
+Philipp
