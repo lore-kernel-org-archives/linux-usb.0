@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107568;
-	b=unrrWXxyNz2IQk9xEr26/GP9lUUEbMk23iLe6kfupe5LVkjXP17e5b3T3yCfVS78cQ1z
-	 5W6zb963HJoWgAONdU0DmNhitrfhGI3EHEwfxY5jwEEzPo9SzdkgMyP5gnsgy3Pjes+li
-	 hjeHtiH5S/aM75v/nlgLWWeh9W/udG7clTok47PPg/CLmxJVvJ7OkkfH4qWHeo+Dftpm4
-	 YoFTXVzcbxgGX30Jz6NveftO/478Hu+jqf4CI14y7iJKUKeuyMIa9CDvltjcecIl8dZwl
-	 Tq/eghTWPABSlkilSA6tJl6Um3G3WA7ip/5B50skLPmqWrdenaYW6PXAapahzKxuqww==
+	t=1796107569;
+	b=c3VS+lwPiQCqMZXrhIHbKZgXiUufkTgthe5etNefME32/bTlBy7Xv86dwST7Cd1ehu6T
+	 NrhpZh1daMdx9pFT8raXPD7hBYJeC5EyxhHR4e7/Amx29KuCOJNXR0x2ybgbe0BUumpdE
+	 E3J9q4SODiAnB/dTET3kpHmGJAxaVu6UetN+fJDAJVoHH//F0Ug8HZQ/+phjB7yaVRPm5
+	 5JVKpx6JD7ifDw/0SlIGpYA9KbfAiZBthP6jHWo0eygK8f4zuJijwV2lvX6wsNnygfFXj
+	 VtJnwQrBVxJRUobbKs2ubmLqgL+Wclrc/X75n7txM2JH61lEyXEQcs+evI8SsoGFF8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107569;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yeMEGpYUmyjzjAu+7HNsiykeRE5Z3SULuf3DMjXHV/w=;
-	b=cpec9P96gdm/dCdtFLD6qP/Qg+edjwpN+5+/m7AbcQrTpZZIEIt85ZnL05Ja14unwJcH
-	 U5XAVb+lRR1+hT6sJXJd/TMu1Y5Vo8ZIE5x+A3PS+Wr3+84iAYx5MB2TY6/Uv0hgaXIQk
-	 VcbLDcGlAPPVwPUkkpAkVVP/rbRcwvkObbgRKKUt8tkM/xA3NlaHAtzXHkCYMWUsSaug3
-	 1QoV30MvJ3ep/7Pmi8VlNz4kRnQf+aD6ZUCdjCv/8l9XUpN+t37iDrF/5SW4D83IXB7Qk
-	 Pr977syfCC5YuNaf2mubgBTZ2cS/h8gN8Y/dUtbIEyXxXnzQyzqgI59N/E010ipZjxQ==
+	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
+	b=pRq3FH7J6MeUxPr27L2GFAubd6bo38aTP+jCzf31UCgG+/NrEW7JPPq5vkOQSEvsLKjI
+	 F8jCLLTJes6Cj6N4WzjJ6TXWuOqJxUUXqqaT29xv7+Ufu8vmKL8LMBvie/L8sME7FvKDC
+	 59pXALCBpO+C6/NMZoafLv3+K06XkibWPkh4l8I6m8/j8Lsjt9V1en2weOzKGJ1odt6eP
+	 G8VhUUmTBDFYhrtIVSM6hDB10JXdG3+Ikym5WPVUkjjP+KcaR5wzFqWxtmWDHb53a2G/n
+	 TUW/YIKgbcFwtHeDXfSfanICQZAYbWA25BFGeAXBg3EPaX5AbRmOQ1TciTTsyOhW+8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cg8q3AFo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GrZWZW/g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276D0606A31A;
-	Tue,  1 Dec 2026 06:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4623606A325;
+	Tue,  1 Dec 2026 06:46:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cg8q3AFo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED20C1F0089C;
-	Tue,  1 Dec 2026 06:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrZWZW/g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1DC21F0089F;
+	Tue,  1 Dec 2026 06:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107567;
-	bh=yeMEGpYUmyjzjAu+7HNsiykeRE5Z3SULuf3DMjXHV/w=;
+	s=k20260515; t=1796107569;
+	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cg8q3AFohsHmvOgSGTVizlhqa3ZUVqQDi2rcjNSmHw+4R7KG5B7DDoZEYlXUMe9WM
-	 vLdTgJnlnzL6wmNINqPIkLJmXn+3+KsTFFYnX1D3TYCbRk1yrO3mOuI11NofLsSz8S
-	 9PZiuSQi58536eyV3J8PNbQiiatnnHAqVmAahmgE4MNHtoqh6E+cglzsFSuqF+Cl7N
-	 cr7sqEZnxEyL87+lDcWf+W2BOGbOm7LTQhV1YayI9yPwYNweWPFqA145FqmD7J4HXX
-	 IJfIkw2HV9UB2O8M2m+NIqB7Iz/+OgSKZSDJHGUGEZ0XoqGptsZWOakAQKJz/8llc3
-	 LfULGeE9p5qKQ==
-Subject: Re: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68 and
- QFN100 package variants
+	b=GrZWZW/gpag3fNQpXr0Jhj9MkxSpybDqLCaqzBxPQeGnwaRYQzLliZc0UWLrdPsuR
+	 GyM627zKOpIYt4KgsegeIHtR6NkHjjfdnRmIAhCMj5Lit87y0v2PP07OoNJvUs6QWz
+	 /Kq4aQ0IS49KJ02NH4saoJwVVxOWyBlmRMf09e0KWGqdNUaE+3AgBLm/U3PJZOFRXF
+	 ceVE4L13vTXUYUMXpWonRXoxbtiRkpwMIYaWOQl6ExXMjjGw1YQbR+kgCjOlLb6PV/
+	 eLEqZS5w9T/QxDXKtuVWlI68GQCM8OaBf6HleCkitlhii/5G/nTjqFAkU373NWsx5U
+	 8XSj8v78/WHQg==
+Subject: Re: [PATCH net-next v10 10/12] r8152: split r8157_hw_phy_cfg into
+ RTL8157 and RTL8159 variants
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Tue, 01 Dec 2026 06:46:06 +0000
-Message-ID: <179610756648.3146.1576349652810734708@kernel.org>
-In-Reply-To: <20261130063123.2408-9-nic_swsd@realtek.com>
-References: <20261130063123.2408-9-nic_swsd@realtek.com>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 06:46:08 +0000
+Message-ID: <179610756830.3146.6173554703500982932@kernel.org>
+In-Reply-To: <20261130063123.2408-11-nic_swsd@realtek.com>
+References: <20261130063123.2408-11-nic_swsd@realtek.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -65,92 +65,84 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch silently changes which firmware every existing
-  QFN100 RTL8159 user loads, and the commit message does not explain the…
+- [Low] r8159_hw_phy_cfg() (drivers/net/usb/r8152.c,
+  RTL_VER_17_QFN68/QFN100 case) adds two PHY register writes that have…
 
 --
 
-r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
+r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
 
-This splits RTL_VER_17 into RTL_VER_17_QFN68 and RTL_VER_17_QFN100. The
-package is detected by reading PLA_PKG_DET in __rtl_get_hw_ver(), and
-parts that cannot be identified are rejected. It also selects a new
-rtl8159-2.fw image for QFN100 and adds a QFN68-only u2phy backup-restore
-write in r8157_init().
+This commit splits r8157_hw_phy_cfg() into r8157_hw_phy_cfg() for
+RTL_VER_16 and a new r8159_hw_phy_cfg() for RTL_VER_17_QFN68/QFN100.
+Each function gets its own copy of the shared prologue and epilogue. It
+also changes the EEE handling for RTL8159, adds new RTL8159 PHY tuning
+parameters, and adds sram2_set_bits()/sram2_clr_bits() helpers.
 
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index 3e16d0f832bc3..103d8430da424 100644
+> index a16e7d0257f2a..392b7015f4925 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
 
 [ ... ]
 
-> @@ -10223,9 +10253,12 @@ static int rtl_fw_init(struct r8152 *tp)
->  	case RTL_VER_16:
->  		rtl_fw->fw_name		= FIRMWARE_8157_1;
->  		break;
-> -	case RTL_VER_17:
-> +	case RTL_VER_17_QFN68:
->  		rtl_fw->fw_name		= FIRMWARE_8159_1;
->  		break;
-> +	case RTL_VER_17_QFN100:
-> +		rtl_fw->fw_name		= FIRMWARE_8159_2;
-> +		break;
->  	default:
->  		break;
->  	}
+> @@ -8372,22 +8459,35 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
+>  		sram_write_w0w1(tp, 0x81ae, 0xff00, 0x0f00);
+>  		sram_write_w0w1(tp, 0x81b9, 0xff00, 0xb900);
+>  		/* normal link TX filter */
+> -		sram2_write_w0w1(tp, 0x83b0, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83c5, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83da, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83ef, 0x0e00, 0);
+> +		sram2_clr_bits(tp, 0x83b0, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83c5, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83da, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83ef, 0x0e00);
+> +
+> +		ocp_reg_w0w1(tp, 0xbf38, 0x01f0, 0x0160);
+> +		ocp_reg_w0w1(tp, 0xbf3a, 0x001f, 0x0014);
 
-[Severity: Medium]
-This changes the firmware that existing QFN100 RTL8159 users load. Before
-this patch every 0x2020 chip became RTL_VER_17, so QFN100 parts loaded
-rtl8159-1.fw. After it, QFN100 requests rtl8159-2.fw, and nothing falls
-back to rtl8159-1.fw.
+[Severity: Low]
+What are these two writes to 0xbf38 and 0xbf3a in r8159_hw_phy_cfg()
+for? They have no comment, and the driver doesn't touch either register
+before this patch, so this isn't code moved from somewhere else.
 
-The commit message only says:
+The commit message lists the new RTL8159 parameters as:
 
-    QFN100 uses a different firmware image from QFN68, so rtl_fw_init()
-    selects rtl8159-2.fw for it and keeps rtl8159-1.fw for QFN68.
+    Newly added PHY tuning parameters for RTL8159:
+    - shorten CLKS latency
+    - CMP_Timer on MP_Timer=333
+    - spdchg_pga1_lpf_cap
+    - ENET PLL jitter improvement
 
-RTL8159 firmware loading has been in the tree since commit a51e171e176c
-("r8152: Add firmware upload capability for RTL8157/RTL8159"). Released
-kernels have therefore been applying rtl8159-1.fw to QFN100 parts.
+Neither write fits any item on that list. Because they follow the
+"normal link TX filter" sram2 block with no comment of their own, it is
+hard to tell which feature they belong to.
 
-Was that harmful on QFN100? If so, this patch fixes a user-visible bug.
-Should the commit message then describe the symptom and carry a Fixes:
-tag?
+Could a comment be added here, and could the commit message mention
+them?
 
-This also adds a dependency on a new linux-firmware blob. If the blob is
-missing, rtl8152_request_firmware() only warns:
+> +		/* shorten CLKS latency */
+> +		ocp_reg_clr_bits(tp, 0xbf28, BIT(14) | BIT(13));
+> +		ocp_reg_clr_bits(tp, 0xbf2c, BIT(15) | BIT(14));
+> +		/* CMP_Timer on MP_Timer=333
+> +		 * GPHY OCP 0xbf28 bit[0] = 0x1
+> +		 * GPHY OCP 0xbf28 bit[6:1] = 0x3
+> +		 * GPHY OCP 0xbf28 bit[12:7] = 0x3
+> +		 */
+> +		ocp_reg_w0w1(tp, 0xbf28, 0x1fff, 0x0187);
+> +		ocp_reg_w0w1(tp, 0xbf2a, 0x3f, 0x03);
 
-	if (rc) {
-		rtl_fw->fw = ERR_PTR(rc);
-
-		dev_warn(&tp->intf->dev,
-			 "unable to load firmware patch %s (%ld)\n",
-			 rtl_fw->fw_name, rc);
-	}
-
-Commit a51e171e176c says the RTL8159 needs its PHY firmware to work at
-speeds above 5GBit. A QFN100 user who upgrades the kernel without
-rtl8159-2.fw installed goes from having a PHY firmware patch to having
-none, and only sees a warning in the log. Can that drop links above 5G
-on QFN100?
-
-Could the commit message mention the new rtl8159-2.fw requirement and
-whether it is already in linux-firmware? If rtl8159-1.fw was not harmful
-on QFN100, would a fallback to it be worth adding when rtl8159-2.fw
-cannot be loaded?
+[Severity: Low]
+A related question about the 0xbf2a write: the "CMP_Timer on
+MP_Timer=333" comment above it only describes the bitfields of 0xbf28.
+Is the 0xbf2a write part of the CMP_Timer setting, or something else?
+If it is part of it, could the comment also describe 0xbf2a bit[5:0]?
 
 [ ... ]
 
