@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796158494;
-	b=V6ERDMaq3pirGvIp5bvuiUs9x8lIfFBX/F9lZln5z8eZW4dVF2UVzGedRUrEJ0BVWbL8
-	 5m+2Q1gOGtu764+3DesurIc4H8GTXpCkmNda+M0y6hNJUERfHDALt64t+lQUVCB0L9T+B
-	 atIqYU6b9TkpgSPEAt4uD9h5zLgJ+WtFLVFHIgm3h7O+86KTyWVwsZipvAkK6n86oCYCV
-	 1a8ifwDeBpTQ1pN0TUplnvHdD+w89tmFMM8v3oKfHs+O0xuc4jWZN/sn34T1ciFmx7Ylc
-	 xuS7y7wkO3BukAc0Jeih1UhWjjD7wquf6FIfv6BKfKP1EE+95tEWseQTN8zBC+fE7dQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158494;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796158515;
+	b=o/ypVWNfO8GtvgJ21+KVc/BjUDPggPszEt1Wt26cKYRY45m4/8VSglzwy2k5HJKwu/1l
+	 85ej1RjdwF3HeunHRsCN7g1h2erolEm8eS2wyXPv7USx1B99p/nSvd2BRSzDkYekIbhxv
+	 w+KZ9ait7aD7z25KXKKx556sp64gSSthpGL1Kf8vRavyMJ+Qiwp+Sib8FsoGnhr64Qp7g
+	 DVEZ3O3Jh7R8I2E5MoKVQ8tZZfBh7iylI0OhixsSa0W8bR800u+TDNu2yqr44qvpSYh32
+	 3F5EzW6vgS5tnAzTwgpYNdEsLYjM4WUT+eYiPOCpwK0agkO63LSikbXsRSgPud176og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xvTFzykb0w9oS0ccQVzhkGXYFDQVKfqlDpDAqiTweLo=;
-	b=UhCK3sCHJMYiv2G5w8R+b/h0TZuRHfSxS+lHuL/hzyQl83u7W2MpzpcUTxLqJvH1KMpd
-	 Zc4okU4xgJvKxei1OQ9IJIufJ5SiCGqT5gkRTfGf4DrxJE+HKwv5v2tLR7j3v+GOT1US0
-	 Hq64EJf/ZlRT63qtoMezrczwx+zjYkBsTIoZn26T64NZ2mleEPpNQw2PA2C57QfxevAgc
-	 Vy5xB4/sIyhhZp0WikDQP1asyxpZ8XFGE+3ybVNdfEPBEa6HT+Wg8ry0Zxq9C+p0ohoff
-	 32KlBBtV1XuKOkGUs0oZdL6m9aM8CpETCpIzU6VDWGi/tr8BrACyC1ZK71tyRM1zsPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=trailofbits.com;
-	spf=pass smtp.mailfrom=trailofbits.com;
-	dkim=pass header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=GpckA+wS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
+	b=E7WFgbJGCsiiK8qMwiK7iq4/Pq7I+ZltYXgxbb7VhXU+5lWw8NXE4/t7PzUwuzuS5ZLz
+	 V7B6iZWaMoc1naB3zrIbnNJeQqiHo1M2+CMqwJJxKb7jtqw+yhk0Gj6DAAzPMAadc0Pt3
+	 obPBm2O0Tp/iN7ROrLVZQe4pAe990qwQoOUrCwx45vBzVhQ28faUnH0KOUiPcqP8kd3oV
+	 HjG50BfPMyKnyFlhRIi0BLwt+LnHiIDtqgw+mo3UYt3R6ua3e14IzdXHR9JMVutyw+pjz
+	 q5+dYufXnxQhcPIPl8Eg6sISKuQg+AFbZtOFmWXqLgMzNG37u3byAPMPSw7PuIvz28w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=A0peCnH1;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F196606A31A
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 20:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F196606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=trailofbits.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trailofbits.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30766606A320
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 20:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30766606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=GpckA+wS
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so129096045e9.0
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 12:54:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796158492; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ezYJSOKFmNs3gQNz93uUSv0SDyO5BKrvXQFn2hY59p//776yrqY468IA8Yg0Y58UXq
-         eOtffq/iuLBYm4n6tJkVEk6tWYVTSOUo2baUEF8POaSzZIFaghmrA0HGmtH2rwkruxAH
-         4149zyPK0AbvEs3/mqFdf0yn1UI+1EKxOFd5ArkPGVqhD/v8++81oje/orafCfxUWzxp
-         CoqTIFlVmdngE8U7eyATHjVfKtl0i2ONJXIeSLmQu65BHn9DefpC+UgqZLuOqmnWs64A
-         cprcqe0xrO/nzhfDjzuisMiyV/1dOzQ2kn3m6Mc/VZcXDc62+jSNdA3MUCP9WrbM3uYv
-         77Zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xvTFzykb0w9oS0ccQVzhkGXYFDQVKfqlDpDAqiTweLo=;
-        fh=xrpCjpm65XkjGpheuyIwiN5jQLaHN9M9ApkeVm7tbyw=;
-        b=rxtPryfbAgg7D8Fr9Rkx8FS+RxmBk3X5Hl9ewFzmHx0H0lw6kPsbgQOFNYeJsf181G
-         RuFWjQBp8xJWvfnh99O56h8fWxTb4WCIVP3JldwoZ350amvkScZpgBGHi26Ii/uSkSFZ
-         AeZOShXL2Jzo+gQPS7kO2M2awXCsBNDkOEFXZJkp9/S+cjpxgeEuD6vc/p/4tFUCeuCA
-         HhdDXs6bcSEa0SnFR764HRSpZvakVEkY9Lv1pzGOOTKC66QWxL9AUsB2LvXSHqxwxmXV
-         oUU6xU/syJAwF3cDzit7J1cmXIX/k59OOgE0+YVXKARHb0EBf14U6LcLSxq2SEB6xhzb
-         zExQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=A0peCnH1
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-53644ab1f7bso104721751cf.3
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 12:55:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=trailofbits.com; s=google; t=1796158492; x=1796763292; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=rowland.harvard.edu; s=google; t=1796158514; x=1796763314; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xvTFzykb0w9oS0ccQVzhkGXYFDQVKfqlDpDAqiTweLo=;
-        b=GpckA+wSNhGpBwLqhN/fVFVZzwRxY1YLT+GzG8S8MqK/lWJoImWFKpttfdAISh57g9
-         BAA06yqEMvq5H8PjhUw8DbIbyNVbgmrbsGgUV+Ja+vd89BiTGYFnv2Qd4Lelz6H+wjYl
-         Qxc6l9FDmVQTUDqmTTNKhQCP7uCtoUh00n6EIpJEtilYs26nKsx25iHacrzaGT1OSG4z
-         NLlJw2pJ2zaVOcx+3QuLZago1/Oy0XWnlaLbh78UstQoW+0MqkAmqqL3Gbe6lAvKjKNM
-         ozGYk/xJogB+nYSsy24aT3DLA5t/4GXl0sUhNeEKx9I7DnX8S5vACmHpkwHbFEjwoYnE
-         6Mcg==
+        bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
+        b=A0peCnH12sEMvje1iVmYQm6H9gr6wDOwjHQsvGHThtM/O0Nz3b+N/rWqgAoUkAXoD4
+         w1BoQ7np/ILKMd8HYH+oZ6ERVAMx79y7yNMi7P6pvroCfo/QOd1yeSxnyIUWc0MYDIom
+         y2hhTNDymwjm8UY3umboh/4Ys9RMnur/C2GYOcqWHZYI8ni61sErAtdjQCWQmRQ7Pghz
+         CkQKTJhArvh7xyHfZIGZTQ7obgPe6CgNZ+gqvyrN4/ojTJCFA24gN3p0pG8MdDtXX2ai
+         +xsyjhYO4bRugTisEIDX7CJwh0up5HMp2DKa9lKVkkh55FwR50vw7QT3G3qbRh/I/TIL
+         UaqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158492; x=1796763292;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796158514; x=1796763314;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xvTFzykb0w9oS0ccQVzhkGXYFDQVKfqlDpDAqiTweLo=;
-        b=AZIeWAOw0HYR0V1dZeHailzlUStsX4XgIHnf9Ecqh9qowW3YCuENQNjZfhOII+Nfyd
-         HLWw+XJkh2dGg74hb8fVEkrcXjzAMpQPVCKX4vVCDzmtilOyCDSS5M+gcyaeOlc+5LRM
-         TOEM1WZqy+e7BojdP95BmHPUlwpARAppgodZFPHZSPCkH3YgvEoQA2aKoF0AoiCe9tK0
-         B1wfLOtxPnuuUC3RfALWfydlNXSRZXJHHA0R2jDSM0zukm0QN99KuCsUB+sYPqyn0XhS
-         UnUn5sbE5xf0l2JA8PyUyVfuBvAwW/qQ24gyhAmTR9FyNcM3ekjdTkDXUYcTytTXL20c
-         uzBA==
-X-Forwarded-Encrypted: i=1; AL+hErGf1RyIt2uFgbQn09iC3COkQQzgdLxnURUCaUk8I05812MR+PTBNsXM9gv3iixelDFjKENxKngTCZc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+T5y6LQxVGXnmONWD8ZewlJchO3baQhhUANCYfe4w9AYzrX+KW
-	GfBJz0plaHciz5CCMbgUHJDmZzIIv1QZSyhF6BaY7ZaVPGTnYqQ1XE+q17/AQBCC4dk+7Ivpe79
-	+agtbGxlRoBV9A0eziCUX4eY3ojdIh++VFV/RPF0098Zb3KMFFG7r3Sc=
-X-Gm-Gg: AZFdTZeVdukHBa/jH522vEK93jbgfTXssmhXjnQON5z0odzjjQJOeLT8XnunSqvD8qf
-	ELFzTPXU4LBUMTStGDll1kzLWIVOtOHzb6tJWWJOAgTt3i888ac/l7lfn29N5jTCOzZPJpTDVQh
-	EjAkW+/777+kbKdCea6XjVaBlTHus/IkrHEVscjQFdkmN3S6TCAPZUOSHSSX7kq7ow6MeaA5AHQ
-	bCRai2LHHqcifq5dnjBDvsM7W46cc88fwCwr7s34W3l+FR81MOVrSlZxwf4ewpGBzzI0NFftuxe
-	kIo0TKrVV0l9qIckZw7pCvVgmhBdbKRxKLpY4TvtAEgg/rxcdEVBcJ/sfKxkSbLbDFYQ4peessI
-	DCkH4DALRVK3PYZgyiu7Mp6/mev87lk6LaPR2peZELp0CDCSjImljVxV1ouUfdwFMmzfbbvA0Kq
-	eDR0fsmM1r0wJAzFu6QRdC4Yztbw==
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id
- 5b1f17b1804b1-4bb888147b7mr768643495e9.14.1796158492190; Tue, 01 Dec 2026
- 12:54:52 -0800 (PST)
+        bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
+        b=MDfE/+5ueAPNt4sL6YmM36qm2Puv48lClfLpdW0RZEL+zqpM5BSBbUY1GR37SkA9S2
+         ZLQGHF6+UQV+YZlFaEIzmEVyC8r+QxPj1Jpz+FMZ5pT+CzYEfQtNnLDxlWJvnitWZw7I
+         FDloKm6Ab1QQ5wNdLqbsFyO2eGDsmWYm9HGZRVHksghpESXNT+odtIe9mOjQ5HnQx5w2
+         ovIw6xe9AzlN+9hh14mxSrKN5KM5V7fTFqNFYDgOXvsQDRXv5rWaxQjkJFuiEVzbj/7U
+         OMA/Tp27OSN4Cger8+q9WIn+SylCw3Aq4m0z7bRSx7pKBqws3h+dP6IxQj8+DrYre5z+
+         XGdA==
+X-Forwarded-Encrypted: i=1; AL+hErFcLE1YkF/gPV8YKYNlbup0KEQ1/q76dJP96EQPp+GKecxnzkbho4xBDUQwlIMrP0RxzrTbAVVTVIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xUHKsJ1ttJH55B0hqjHOn9ozgbwbXRYhK6SyyP0eM++RDfPQM
+	ga4mPw5yRHOJW54r1L1h5OUiePLd97Q15fsNhJOpElfVNCGa7/o0kBVXNhiiRHR8Ag==
+X-Gm-Gg: AZFdTZdm6YxJRHjw1ORKR/2onbt7P4QOlgT85JVw71TKJpqhex/iMHBHdj2PB01zqFe
+	8rC4FgJfFRvN+EfmW3kUgIJnuAkK2cbD6HGwqT3A0Id9G5EDGST/Vn+jswCfXME4ZTTqGvRVXx9
+	hsN7LFB4NoefLSVlsCbZKVnhpnXTxOkCIT0zLfUsVZX+c37TrYxEVWl2vLkCgGnTYbv4LVGFgPG
+	uu9hx61PTLyXoc9PPjSRrzduH4Gi5BcSp80w1i1I41jmGgy7/BkTFN1L7+o++9c4ggrxR6oTaXL
+	nO0gmXGtmanchy0SXgxSjRZPzTT4guhC6vRc1n6HYyI4mcWcwydtE47ytx8od58Jl5ChkAbxDzv
+	bHoOUBSfnvInTiRH/BduA86VaeCI17mVKnczIvRXtPlUDuGsOEnoeBUB8rUJXeRCrhNJykebRZ9
+	EaOw4k2o4i3bWxwDFSGyZgaH/NViF/+oDeDehxWGdckVqjIsKVNMExsTTOi3KqSXDvV6XEek92p
+	kZuuS+9QiBQ2hIVwRXD14n15hUgA/Lurrn+8JZ7DOaRL2PmbYAZ7Jru14jYHt+bkgTfw4eWriJA
+	ftLu8jUrtZSlZiuF3D3k6eiBJgs4
+X-Received: by 2002:a05:622a:5984:b0:55d:2fba:6e79 with SMTP id d75a77b69052e-55d76a4ffa0mr709387471cf.34.1796158513878;
+        Tue, 01 Dec 2026 12:55:13 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213479655asm330998686d6.4.2026.12.01.12.55.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 12:55:13 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:55:10 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Artem Dinaburg <artem@trailofbits.com>
+Cc: lihaofeng@kylinos.cn, gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
+	linux-kernel@vger.kernel.org, 13266079573@163.com
+Subject: Re: [PATCH] usb: storage: shuttle_usbat: clamp device-reported read
+ length
+Message-ID: <5e690176-2e2c-4166-af06-9a35ff190173@rowland.harvard.edu>
+References: <20260822194728.4151923-1-lihaofeng@kylinos.cn>
+ <20261201202442.32470.17876.05-usbat-length-followup@trailofbits.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,56 +99,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201202438.32470.9674.04-xhci-sg-length-patch@trailofbits.com>
- <c6093548-fa5e-4869-8847-68f00eae4607@rowland.harvard.edu>
-In-Reply-To: <c6093548-fa5e-4869-8847-68f00eae4607@rowland.harvard.edu>
-From: Artem Dinaburg <artem@trailofbits.com>
-Date: Tue, 1 Dec 2026 15:54:14 -0500
-X-Gm-Features: Aa3M54pU8ho0n1JcJyxwpTVnPb0pZxK1hB36zhlO2SPp_S1bSlAyvcKCDHg9mYo
-Message-ID: <CAP3zxaBwizYujUrijKYc4juwrFQ4aYkjLDsq5JxVk2Z+85qA8A@mail.gmail.com>
-Subject: Re: [PATCH] usb: xhci: reject bulk transfers beyond mapped scatterlists
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: mathias.nyman@intel.com, gregkh@linuxfoundation.org, 
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201202442.32470.17876.05-usbat-length-followup@trailofbits.com>
 
-Hi Alan,
+On Tue, Dec 01, 2026 at 03:24:46PM -0500, Artem Dinaburg wrote:
+> On Sun, Aug 23, 2026 at 03:47:28AM +0800, Haofeng Li wrote:
+> > +		/* Device-controlled; clamp to the command buffer to avoid OOB DMA */
+> > +		if (len > scsi_bufflen(srb))
+> > +			len = scsi_bufflen(srb);
+> 
+> I rediscovered this issue independently, with AI assistance, and was
+> glad to see there was already a patch for it. In my opinion it would be
+> better to report a transport error here instead of silently reading a
+> part of the response:
+> 
+> 		if (len > scsi_bufflen(srb))
+> 			return USB_STOR_TRANSPORT_ERROR;
+> 
+> Combined with other bugs, this one can lead to kernel code execution,
+> so it would be good to get it applied. It has had no response since
+> August, is not in mainline (19cc08c1a6a6) or usb-next as of today, and
+> still applies to usb-next with an offset.
+> 
+> The patch could carry:
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
 
-Thanks for the quick review!
+Sometimes things just get overlooked; there have been an awful lot of 
+patches submitted in the last few months.
 
-You're right, usb_submit_urb() is a better place for this check, and
-it covers every HCD instead of just xHCI. I'll prepare and test a v2
-patch that moves the check there.
+Okay, if you want to submit a new patch for this (perhaps giving credit 
+to Haofeng for his earlier discovery), go right ahead.  This time I 
+won't ignore it.
 
-Thanks,
-Artem Dinaburg
-
-On Tue, Dec 1, 2026 at 3:43=E2=80=AFPM Alan Stern <stern@rowland.harvard.ed=
-u> wrote:
->
-> On Tue, Dec 01, 2026 at 03:24:40PM -0500, Artem Dinaburg wrote:
-> > A bulk or interrupt URB can request more bytes than its mapped
-> > scatterlist covers. count_sg_trbs_needed() counts only the mapped
-> > entries, but xhci_queue_bulk_tx() queues TRBs until the requested lengt=
-h
-> > is reached. After the final entry it continues from the last DMA addres=
-s
-> > and length, so the controller transfers data outside the mapping.
-> >
-> > A USB device can cause this mismatch.
-> >
-> > Reject the mismatch in the existing counting pass, before
-> > prepare_transfer() changes the ring. This also rejects an SG URB with n=
-o
-> > mapped entries.
->
-> Why are you trying to fix this by modifying the xhci-hcd driver?  In
-> theory the same thing could happen to any HCD.
->
-> This possible error should be handled in the USB core, in
-> usb_submit_urb().  That routine already has a section specifically for
-> checking transfers that use scatter-gather; it's the perfect place to
-> add your check.
->
-> Alan Stern
+Alan Stern
