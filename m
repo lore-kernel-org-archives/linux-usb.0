@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107408;
-	b=06cxypr0Zm6tWP/62YX4DkHDl5Nm0l5K4vX64o6kKR5VpgK2OfbOf3Px60UWczKEOb0Y
-	 C4m9xMXGhYst4EHcgjjYLdNBZB7CTLRLqbcq+Rh5n+l2p+vV8RSTxg6Dfv8KVtZGsJQB9
-	 eJmL1zDQ5UsZpeS7vgcZmAY9NsfmpzDbJcw9Q7+XK+X9cdGc/zBnIyDX/HKE2ftF960fA
-	 bBPPAaOh47NmjVQq7G6E65OXyYAFwvDNH44nuKlRRDKlmCQN8HyA8LXGJ9HY5rnvvo4go
-	 mAQ8ODgosGX2UO1Pa8LxQMmYLorM/xQv6025YR66yVTj9eSeMREa62DqiQXnQvbBZIQ==
+	t=1796107561;
+	b=SaQJAj+40tlAVgAsqCvvCtjEN84etWazFY/2c2W0LR5BX0WPZJG2uUUxtdw8N/KrTeYG
+	 sSPDyGKvC1xqJw1IiZ/hiGta4yc1mxrOfxBT5Q/VZuPu0ihk/041QFrGI08sPHOom8vBC
+	 bt+T1XpcQ2XCTAEeSjA9T7Ax6tRCT67ixvxKRWTaopXjyasL8SuxcX/2egtyZTgEWbOzI
+	 0s8r4n2PrXKO/tUWLvees7t2SDTUB2NuLTNYv96/P3dR76OkknCpoxO7/aEOhDdtKJ/bA
+	 B2r1iH12dnviTZQu3mT/ws6xjC5hIICtAMruD6SfrLf5LvevCz+oAHn59gIg7X6KK7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
-	b=aBGaac5SkAD2xvxzNK49yz7iriuudtAcWZ15ZeWn7syU//YShSqfQf/OZwJSTgjGodAQ
-	 CY03v2yT+YDMucFwrxVWOf9VfJcb9OkX3S7Txn5GromG+zAdV1QwxRglgYSEJXRSWAzFz
-	 U20hUHWMFuw9aSwgKJwLzF8p6loGoHviyOJ4NTUFlJCAcbxq4snr1S4mVPvkB/d6oN1OR
-	 gQeZI7a300t/z+aVsvl/4ENSxQGNTmhyNWkdI1kufehr9E7Jtm1l0o8ONEJYdfuBLZYFo
-	 +gXvtQRx+r33Tq8FXX64tfhj8xB1sHy5KnqcmINWgpcTP1DTCjJftjE8AgcRa1Ndyrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107561;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=LksaI8OQABOXQu0EvX/MT1N4REPXHQTmDjvsG5lTpL0=;
+	b=SLCD4FzHJ52OaGyQv/g8WXWACVYRrnzH+GoOyT4uiRLJQV+zeUAgKWk3aPxGg0LJXCIR
+	 P/CdDcTFAY/caCg8WPmPjKtiKqBNibuIuRiPrMoy4uAqIzchpznZfjvrxjGmMtPlJ/boZ
+	 5SADFq7Ucq5+aywutX3CWvWpJPnYb0fUes+6kG5m+2gDlxd/uijhL+cnh4R0koOsbBcy6
+	 WScjWWTKUurjgJw3LTX8z7kI0RcVi3qGRTYhYDY+EszOUW7p5POWrkYTGF94ac9TwPHZ/
+	 KzJHUWnXfeaBex5NEitVhUHtD9lgXXpRfVuBdc6x/332kl7eheyy6eMlB13yarourGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aKi945/A";
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZFjzv/ui";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D614C606A325
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 06:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D614C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490F7606A31A;
+	Tue,  1 Dec 2026 06:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKi945/A
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3ac78f4c10bso4983950a91.1
-        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 22:43:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796107407; x=1796712207; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
-        b=aKi945/AScYDVy3+1l1VIN7gDhztsYBeI2LVeD3Z6yVoXpRbKJb459fG0LmOTtKOv1
-         e0uawFNUUKCOkAU9MgsNUtgI0dba9l31Wv2tJmKb/7ACASLA/D6KZNAlvxrHzBSxcNxH
-         GM/esFxCmfcW9u1xwoHgZT7oktAYe9m1x8H74TOnrvPXXl6TefxZlYlRGQJ2V1xz3HTM
-         g/CF2eIcrWSf3+1YdYFGq6OtUqVMbs6eWQ2KLt4AMkDdsmmhL/yMkar43/2ccNuGNSaU
-         r7xTqXLN2louLcvnYZZFsLh1zCHxGtcczIqgH0lD/yfsvo17LFsn6rM1/UM4CpV4+3aD
-         Iq7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107407; x=1796712207;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Qa0LYa4FLTwwxCyxETgN7vq3i07mu5npdXAqOD8OsmA=;
-        b=CdhTTadqmfS5sLvr74f0td8pYxn4tBrW2U8Qka+/aNOs1m626ebdHOIjKvv+Xrkyzi
-         vHPzC+5xkDPC6v9F+oZcsCbwedUdl37Ry3nlgxQBqXgb4LFba7olxn49CO4VJjEx7gz3
-         iTAytK/UblYsOZ9LZOXgYHeU/lBf2WJ/T+G7slFsqGNSM9XA3F5Ff68kJ5TY6RufwpN7
-         sqmSCQjTatEuUNPufF99/VwQNKpey0BoaAn85yyWvXB8ggd7p1SP0fU+fCHp5mY2eSWk
-         F8LNv8EZcSSywEtzainOPzNGlInY95Bbt8OMmstpfhJrLv91kSf7nbLZzD7buuUVw5lC
-         LuEg==
-X-Forwarded-Encrypted: i=1; AL+hErG3QeX0fMcvexwNSWeP/GqRpiukrgTc6/gjZXBALf+x+rCnet+JedTxuAHZ8YH9IpLGUbTQ8xVcCPU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pSNCIET+7JNb+PoU2sKy8L53fP58An1/BJ2PPSqRhauXboHKr
-	F+T26/CTc+oeSO5RThXDT/0qfrlmc2TmTk8Z13zA/3aVvAyZyS7fCL0O
-X-Gm-Gg: AZFdTZfkRCx1yQB2XF1Y0Thl4HGgogU5wLwQb/+LgGMxd1WCOzGaj1dwZc8RvLQ4y34
-	l+oforb25vKZQAEiNS08vVVzWQgomEu7MwK1wqmqDean0Jr+yCLOf7lwfnQ2JNdzHXrnWBKeWvz
-	+cqCD8eAdakUKOlRhWKQv+c5S9imEgmxYWTpNiuLcfLHizIau91oq/YU64cWK+CD9gMMiTPzPwX
-	gHyTMz1ELFgO/zwx4Qz+0ZSw2Q41cSx2imru2GipehGoy+H/Hqtr8GAV1b8r3h/E79Se2F3CMdz
-	6b43HrrCdcQKL3abPzPuLJgenGijDirvNdcdKgQBqDUBs6qFqomPKerj9zwVmd2tF+zLlHy4fts
-	Ec6zgg4h6Hbzx2P7PiWs8IYZRtAC6SRfI56LUvZhRcbUYrGAPZIZC9smSMiEWQKK1y1t2duisPv
-	zxTur0G0BHZJlJtPBJ2Nkxu7rif+NsfofCcvo/97rqaK7PaLRnmnu4Mm60WgK5rh9jKhVx3Va8x
-	0oZulXpBqfPo7uzVJXzYP6NX45rN12fNMEq63p0CM06t8ZIjNtrj7IGYanZaEDCW0yVTp3dJSkj
-	UmGX86hjqiw4fE5OrHWtFZGN9w==
-X-Received: by 2002:a17:90b:2651:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b55c8aa5f7mr6815990a91.63.1796107407283;
-        Mon, 30 Nov 2026 22:43:27 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41aab4729sm55808728a91.0.2026.11.30.22.43.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:43:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:43:12 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: =?utf-8?B?6JGJ5a645L2R?= <chenyou910331@gmail.com>, 
-	hminas@synopsys.com, gregkh@linuxfoundation.org
-Cc: inochiama@gmail.com, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, sophgo@lists.linux.dev
-Subject: Re: [PATCH] usb: dwc2: Skip HCD PHY setup when a role switch is used
-Message-ID: <aw5r2RUIMrAfGTo9@inochi.infowork>
-References: <20261130144132.619573-1-chenyou910331@gmail.com>
- <CAKspUhKS8=PAEsDjjWeH9eyZ4vD1KYyS6vP_m6NpKTULtZfsRA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFjzv/ui
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981F01F00893;
+	Tue,  1 Dec 2026 06:45:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796107560;
+	bh=LksaI8OQABOXQu0EvX/MT1N4REPXHQTmDjvsG5lTpL0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZFjzv/uii6LhgrJBvu0we2kNS5XYlGeErqDBaFlNM2OhmBbEdZcMSrE2DvQTHYjFl
+	 RBl6fM3q6w9nejMC1X7SoChbmbFkGPUKSSiLkZZETOjyWdCrKzQkxRVKvhupZSwjg6
+	 /sphgcOdT/l0GA997E8XP8FFg9A3ys6wFL5vi+q1+wW/tlq9xr37eTt63JZhXHTMKV
+	 DAL8i/XoFdgjWmaMh40vooXiLBnktEX8SISJfPhsP/lkwHrGhkmRZF6WgYrnhupODo
+	 JzvyO0PtSz+8Z/a6w7mS0QWHudAw/lH9yA1hdQuxmZAZeIuIpZSRoqx0pr6Jw/eyvl
+	 vSDTctu6TajLA==
+Subject: Re: [PATCH net-next v10 01/12] r8152: fix
+ RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+From: netdev-bot+sashiko@kernel.org
+To: hsu.chih.kai@realtek.com
+Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
+ nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+ edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ mail@birger-koblitz.de
+Date: Tue, 01 Dec 2026 06:45:59 +0000
+Message-ID: <179610755909.3146.3939644612327951020@kernel.org>
+In-Reply-To: <20261130063123.2408-2-nic_swsd@realtek.com>
+References: <20261130063123.2408-2-nic_swsd@realtek.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,42 +64,139 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKspUhKS8=PAEsDjjWeH9eyZ4vD1KYyS6vP_m6NpKTULtZfsRA@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 01:38:29PM +0800, 葉宸佑 wrote:
-> On Mon, Nov 30, 2026 at 02:59:03PM +0000, sashiko-bot@kernel.org wrote:
-> > - [High] usb: dwc2: missing Signed-off-by trailer in commit message
-> >   above tearline
-> 
-> Right. I wrote the notes for Inochi into the commit message itself, so
-> my Signed-off-by ended up below the "---" line and is dropped by git am.
-> I will fix this in v2.
-> 
-> > - [High] usb: dwc2: skipping HCD PHY setup in dwc2_hcd_init() without
-> >   DRD phy_set_mode()
-> 
-> This patch depends on Inochi's series [1]. Its patch 2/4 makes
-> dwc2_drd_init() and dwc2_drd_role_sw_set() call phy_set_mode().
-> Without that series, skipping the HCD PHY setup leaves the PHY mode
-> unset, so this patch must not be applied on its own. I only mentioned
-> the dependency below the "---" line. In v2, I will state it in the
-> commit message itself.
-> 
-> Greg, please do not apply this version.
-> 
-> Inochi, would you like to carry this patch in v2 of your series? That
-> would keep the dependency in one place. Otherwise, I will send v2 of
-> this patch on top of your v2 once it is out.
-> 
-> [1] https://lore.kernel.org/all/20261110070627.217946-1-inochiama@gmail.com/
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Please treat it as a separated fix. This is a dangerous thing that
-I have dropped in my patch. This semantic change needs some check
-from DWC2 expert. As you know, the DWC3 has similar change, but it
-is not merged.
+Low priority / nit picks for your consideration:
 
-Regards,
-Inochi
+- [Low] The commit message of "r8152: fix
+  RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings" lists register…
+- [Low] One patch bundles independent register fixes for different chip
+  generations, tied to three Fixes: commits years apart, plus a cleanup.
+
+--
+
+r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+
+This patch changes the shared rtl8156_up() and rtl8156_down() paths to
+apply several register settings from the datasheet to RTL8156, RTL8156B,
+RTL8157 and RTL8159. It changes the version gating for PLA_RCR1,
+USB_SPEED_OPTION and PLA_MCU_SPDWN_EN, and adds Clear_SDR setup. It also
+sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry and uses different
+PLA_RMS/PLA_MTPS values for RTL8157/RTL8159.
+
+> Several settings the datasheet requires for these chips were either
+> missing or gated on the wrong version range in the shared
+> rtl8156_up()/rtl8156_down():
+>
+> - PLA_RCR1 BIT(3) must be cleared on up for all of them. It was
+>   cleared only for RTL_VER_16 and later, so RTL8156/RTL8156B never
+>   reached it.
+
+[ ... ]
+
+> - Entering OOB needs PLA_BDC_CR's ALDPS_PROXY_MODE and PLA_OOB_CTRL's
+>   DIS_MCU_CLROOB. Only r8152b_enter_oob() and r8153_enter_oob() set
+>   them; the RTL8156 family down path set NOW_IS_OOB alone.
+
+[ ... ]
+
+> Fixes: 195aae321c82 ("r8152: support new chips")
+> Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+> Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+
+[Severity: Low]
+This isn't a bug, but could the commit message say what users see when
+these settings are missing?
+
+Each bullet names a register bit or value that the datasheet requires.
+None of them describes a failure, for example:
+
+  - RX not working
+  - WoL or OOB wake failing
+  - the wrong link or USB speed after ifdown/ifup or suspend
+  - a power-state problem
+
+Because of the Fixes: 195aae321c82 tag, this patch will go to stable trees
+back to 2021. It also changes behaviour on RTL8156/RTL8156B, which have
+shipped for years:
+
+  rtl8156_up() now clears PLA_RCR1 BIT(3) for RTL_VER_10 through
+  RTL_VER_15.
+
+  rtl8156_down() now sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on close
+  and on system suspend, for every chip that uses this path.
+
+Without a description of the symptom, how can maintainers and stable
+backporters judge how urgent this is, or check that the fix works?
+
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 4815235e8e730..d00cc911ae135 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+
+[ ... ]
+
+> @@ -6860,6 +6860,23 @@ static void rtl8156_up(struct r8152 *tp)
+>  	if (tp->version < RTL_VER_16)
+>  		r8153_u2p3en(tp, true);
+>  
+> +	switch (tp->version) {
+> +	case RTL_VER_13:
+> +	case RTL_VER_15:
+> +		/* Enable Clear_SDR */
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
+> +		break;
+> +	case RTL_VER_16:
+> +	case RTL_VER_17:
+> +		/* Enable Clear_SDR */
+> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
+> +		/* Clear SDR bit */
+> +		ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(15));
+> +		break;
+> +	default:
+> +		break;
+> +	}
+
+[Severity: Low]
+Would it make sense to split this into one patch per chip generation?
+
+This switch puts two fixes side by side:
+
+  - the RTL8156B Clear_SDR setting (RTL_VER_13/RTL_VER_15), which goes
+    back to 195aae321c82 from 2021
+  - the RTL8157/RTL8159 setting (RTL_VER_16/RTL_VER_17), which goes back
+    to fd3c7d080df5 and ad2a55b63b41 from 2026
+
+RTL_VER_16 and RTL_VER_17 do not exist at 195aae321c82. The Fixes:
+195aae321c82 tag sends this patch to exactly those older stable trees,
+where it would not apply or build as is.
+
+rtl8156_down() has the same mix. There, the new PLA_RMS 1526 and PLA_MTPS
+10K values apply only to RTL_VER_16/RTL_VER_17.
+
+The PLA_MCU_SPDWN_EN change in rtl8156_up() and rtl8156_down() has only
+this justification:
+
+  "PLA_MCU_SPDWN_EN is not used by RTL8157/RTL8159, so stop managing
+  it on up/down for them."
+
+No harm is stated, so it reads as a cleanup inside a fix tagged for
+stable.
+
+With one RTL8156/RTL8156B fix (Fixes: 195aae321c82) and one
+RTL8157/RTL8159 fix (Fixes: fd3c7d080df5 and ad2a55b63b41), each could go
+to the right trees and be bisected or reverted on its own.
+
+A split would not remove all backport work. The baseline also uses the
+ocp_word_set_bits()/ocp_word_clr_bits() style helpers from d16133f177fea6,
+so an RTL8156-only fix would still need some manual backporting. The
+conflicts would be smaller, though.
+
+These Fixes-tagged changes also sit in a series with net-next feature work
+such as UPS enablement and function splits.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130063123.2408-1-nic_swsd%40realtek.com
