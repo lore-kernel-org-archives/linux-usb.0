@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093090;
-	b=f3uYMmDr2jny1GhMjsWdq6npkdxS4Z0ieq1CDPSKIWUqH5S5QWiDkR23BU4Li5QQWd4h
-	 taPka+5rlGnR34S3Ggrfm/eFzGBDp3V7mXXT5xb7+FP8WT6yUX4WAZQzXC7jD00a36po9
-	 oEZ9hIyNcrPJ3d66XtvefsNOR+FiA28r5GaNibMJf2R9bUkgRc2v09dranXVxEO83Z7rY
-	 RqjD9ASErZmLJLkyOxmk4bZZeN6X/HRi9dEcomk0kfa3Gx/GsLba+uc798FP+kmFl5k8r
-	 c1yLioAZ9bxJaE9cw230wrTGg+XqA9ny/bB0vVgVNRxWMiOSAd6YM2G11f3QKEIJwCg==
+	t=1796093461;
+	b=iowju7qo1AFE3Ue3kPDzmzhLvuTny310j5ZSKJCHJqQTh2htS7wGvywr8AbrPmpDkDpo
+	 HQE/jlxLnY7LT/X8WFWamWpXt8azLWsZIX2p6GCX6n5SrezqBwtRxfy/CSmx6A4nhJ0WI
+	 FFklghPKM7J40HI+FKbJwJE95sSTC3eIv4IerZHVO274OSVzqX1KQspGgLgIg7O46rSn5
+	 ztd5K33/ElPVpadqYnL4RWrtSJ3ihCZXQKX/ZVyQ5hSbkw1776ZJtB3v8x0rN0aICfQ/T
+	 IpH0lptVM5ARrR9nLzLxwqR79lZxSOjTYwuBsq/5g4LxQVEa2CxZkFpCuxleihnNK3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
-	b=NtCPb1G7iYtlsOPmVU6DByYyjuFN/djOonB0f9xPsjD1eBmBmuHs2D1fItz3tVk2At/Z
-	 BP2S2msfHJ7ZN7t3MB+74LrZpyonl1/BTkGRNlry+XEbd4Ra6fefTB/sCDVjJHtQxuYlM
-	 hM2g84PZZFjrNi1SUrMIQswtkxZSfLKHZnd1h0vbjmmF7sEtg13yyvlPaizba+kZYtvf8
-	 o0ZJn2fWxt0Y3RtHopwXnprRiGQAZWl8Cm+/WycIFnXdTXawuOsTrbZ7mb8mp9BLHUkEJ
-	 Kh8kvBQMKrr7HAd1c8MPKc0wwI8dQVExYtwPU+ujXezekVXaR/02U28VfRIARvh0I/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093461;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=C1ShPaPNanoi5cVCa1iwEFeARvZZEvBbJIEemsZ8k6M=;
+	b=U/tmYyFM/AysoUjCrm3YHBTW3+VZbLKk/d1x0CURlxzh+zXakhHG7sIb4+P5Y0Nsl4qe
+	 gdplXO+EpURTGAedvVwQ1qQ0b7Dgjz9bVE2de2pppBpc098cFrHRCqHKRwbRHcl4Scvbu
+	 NlE148zzIzRcqRuTGPlpryJW2SauPg9jsm9aWLxwM04o2H+p40Co3zLfpwTHuHsE6zsNu
+	 ZV/WU+QtI3vuYx+paSgRbN7bq3+nd7BQtT3Qs7iO4PHtOENPn5qGJnH+ypROaueBxYddn
+	 e31OgFPLHSoUNMtGA+6qDzFnlZ3abR6Il/IJ9i6trpFthRiXy9wYcSxXBAcr/QZQnOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1uVkk6J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967A4606A32A;
-	Tue,  1 Dec 2026 02:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE10606A31A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 02:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA11B1F00897;
-	Tue,  1 Dec 2026 02:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1uVkk6J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB0B1F00898;
+	Tue,  1 Dec 2026 02:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093090;
-	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=feBBxYlEQFEPwcNrpinaRDC9cXZnDyRip7SzRiIX6hkgDKL9oTm5JyTqhEh5SagjR
-	 zzWeZRg8UOLwoHmIydaYOOv9gOA8lZBPEmIByOd/zsuUq433ZR8SPAG0nu/aV/1+n/
-	 iyZrmP2Np8Y9XjzC4okZWSjJtkPkJy+VI7soyzRdNWc9jtSNtlg00/MX2WI8HL9Yrq
-	 JKBU97rPgOP86HzvNHA4RxREHFTiXgwxhx500Ur/hjTrM+mXW2I3zO6YF6kqH8unoP
-	 GNXQScXBuab/1GCeeCWrlXu/GDiZLEllorGTVKZDAT2QKSp8QacuzVGIEC/LdvhBVZ
-	 p7GCu/sWolFfQ==
-Date: Mon, 30 Nov 2026 20:44:47 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jon Hunter <jonathanh@nvidia.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org, Thierry Reding <treding@nvidia.com>,
-	Wayne Chang <waynec@nvidia.com>
-Subject: Re: [PATCH v2 03/12] dt-bindings: usb: tegra-xudc: Add Tegra238 XUDC
- support
-Message-ID: <20261201024447.GA3994443-robh@kernel.org>
-References: <20261116-tegra-usb-v2-0-42efc03a9700@nvidia.com>
- <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
+	s=k20260515; t=1796093460;
+	bh=C1ShPaPNanoi5cVCa1iwEFeARvZZEvBbJIEemsZ8k6M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J1uVkk6Ju0hul85LcNoUgZPT4Qj115eABgJNODOH0Ohn9/t8euyUIdKIQaFjlRV9d
+	 56HMuhb3+zlrEyHSIcUpJrdnxgFAXzwHA0YFTOEDNhl8bFaOZ5YHPmHELtqQw1GgLr
+	 y7+T5ucW7LCV7xmd/l1rhWMeUM96LzT8Eh5bcec8WP9Uw61nVzpPeYYXspFMBK7CFo
+	 zAb9jmGZAZo3Ea44YG3wpkxVeUcjRv0FYR5aIX3Djqt4ip5TWZBU/sydHGhL0EmWqU
+	 v2XZcUDn7ujARgRWzg5aV2zghJL/JhbgDkypMt6YCSCZm1Y012nZEXOIXD2djz3O3j
+	 6fNXXePXTno1w==
+Message-ID: <sashiko-outbox-242395@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 0/2] usb: gadget: u_ether: fix out-of-bounds read in
+ get_ether_addr
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Liu Chao" <liuc63@xiaopeng.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+References: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 02:51:00 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -65,61 +59,9 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
 
-On Mon, Nov 16, 2026 at 03:24:00PM +0000, Jon Hunter wrote:
-> Add a compatible string for the Tegra238 XUDC device. The Tegra238 XUDC
-> is similar to that found on the Tegra234 device but only supports 3 USB2
-> and 3 USB3 PHYs compared to the 4 USB2 and 4 USB3 PHYs on the Tegra234.
-> The XUDC binding only defines which of the available PHYs is used by the
-> XUDC controller and the Tegra XUSB pad controller binding [0] defines
-> the PHYs that are available.
-> 
-> Unlike the other supported SoCs, Tegra238 controls the XUDC resets
-> directly instead of using power domains. Describe and require the
-> device and SuperSpeed resets for Tegra238, and keep power domains
-> required for the other SoCs.
-> 
-> [0] Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-padctl.yaml
-> 
-> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
-> ---
->  .../devicetree/bindings/usb/nvidia,tegra-xudc.yaml | 35 ++++++++++++++++++++--
->  1 file changed, 33 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> index c6e661e8915c..99a6322eaceb 100644
-> --- a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> +++ b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> @@ -23,6 +23,7 @@ properties:
->            - nvidia,tegra186-xudc # For Tegra186
->            - nvidia,tegra194-xudc # For Tegra194
->            - nvidia,tegra234-xudc # For Tegra234
-> +          - nvidia,tegra238-xudc # For Tegra238
->  
->    reg:
->      minItems: 2
-> @@ -73,6 +74,16 @@ properties:
->    iommus:
->      maxItems: 1
->  
-> +  resets:
-> +    items:
-> +      - description: XUSB device controller reset
-> +      - description: XUSB SuperSpeed reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: xusb_dev
-> +      - const: xusb_ss
+Sashiko has reviewed this 2-patch series and found no issues.
 
-Drop 'xusb_'. That's redundant.
-
-With that,
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
-Rob
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201024415.3340=
+593-1-liuc63@xiaopeng.com
