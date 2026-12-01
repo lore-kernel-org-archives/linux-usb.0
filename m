@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166758;
-	b=3q0oM6hD0NBLxBjfPfwhiCJUzuTGVL15c+MqicfUmsJzbUCqRrz9ChMl7y0DfeCdZSPs
-	 BgVGOXSbvZQ0U+FgrLoaERstOPxXjCSLSZsrA/vvAcGY61ptir9IBrawWZdBiIyhxmLJz
-	 QteoXfe0iZTDvIEyrkrOHlFX5v9+3vz0fXzOmXw+dFGJbpGtU8VXF1rWS7kYkxijhrj7/
-	 JEI6gbRrBzmSDx/MKe+04wyQDVMeRRoCflRYdEKJtAIUF5u/8FO0tHqiCa7PM0zoV+Pnh
-	 NSpoUJJj0xVaLlaoTHGhN4vsHj+Md2YLTat1/CGThna5lujw6L7a7KKvFcHs+xTqNtg==
+	t=1796166971;
+	b=D+Lw1gtxr6vWto0wFaKYafdkCwIGCC18h8sUIpzZWwRALjFV9CE8BjFCcuL9XzQMgd68
+	 RcjHLGiC0EeRDH9c9Dy/tIMcx0snARL2nXTcWsnHoDoPfm8/4o40MsfLnNuZ0kla6OAdd
+	 PmOxjKvZpRhn8HX3E7ZbWVOL/I2KF4ldYWaVQMzqLterqtmUwpu8EgFbhXmxh8Dud+Eb6
+	 UUG5tlshNqBnQNI+oc6f8ITBlu2Kb3nc2rT1Gy22TNnqz2h22KJKoZHJ19WrLrG2gKGs5
+	 R9h7hojLexC3F2459eWEWs4TJhaCnJB9JwRfc1yhlGjmyeyejHL7X1uokBe2P96qhaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166971;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VLwLq1EXBGezNuDOKfbZO8yHgeZ1175RkuFJvYt+IF4=;
-	b=lOoWr0VpES1dVseR/Kt9O4toE0jGy5GDUSOcUqO/7p+/KzPj/lB+iy2jSym0AbZelYQG
-	 FVaHOCYVzsmURlIrRDDlql3DQGikA8wkTKYscmL43vbx8fIKmA1iGL4rcEH8XJuaNV54Q
-	 QtUDlDX6wrbHaSNpAJ0n5nBEei3dKwUEEs4aFsTPpjCnSfmblkOZewyo+cF28eP45xO22
-	 K1kI+TcNG1PzVw3JJjf2qne/lF03I4pMN9v4B0rGCwACghXF+WinoEss9QRPWsvdCb26M
-	 iXEgCxlc6gagfyHIyvMK1E2dwzDeP8ERExegtRRJ7HmTJEoZB6oFaoSy8ixaogPvz8A==
+	bh=e5+URidSXuWaWveKlKZA0fptR6deiGlCSIowAAZztxM=;
+	b=g380pUko7wlNh1tujXwGsCMB3jqQ3oWAmEZ09BrqU4gfk1DtNxiUTack2KOmIhmWwKwX
+	 D+bzZdBNZPvfL/IVE+MZhLbaMv6O61qAXty7s2LQTYFisTP9PDDnd2FTnxZL5GoQODdje
+	 58kZHuR+6TQdRMbblPX+RPgGPFc7TuLH2M9CS/GnVcQnpZtrDJXmCYqMYaesnx5vw/Q1y
+	 RfTxRC/mPyMZMCPhi+z56oTAc2WtnWjdYEgXZWmHtLJyqmB+XeNDBI0FKnkrZurjkFlKl
+	 0DR2m2+Sf4GvcwbLvxvsHzj0SQdNNbKj+AY9nHgQ3SN2VCkzunKwQVYF29kBD0lJNTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H3/4Ty5B";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpOshoJV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD81606A331
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5171606A31A;
+	Tue,  1 Dec 2026 23:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3/4Ty5B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E2301F0089B;
-	Tue,  1 Dec 2026 23:12:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpOshoJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234041F000C1;
+	Tue,  1 Dec 2026 23:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166758;
-	bh=VLwLq1EXBGezNuDOKfbZO8yHgeZ1175RkuFJvYt+IF4=;
+	s=k20260515; t=1796166971;
+	bh=e5+URidSXuWaWveKlKZA0fptR6deiGlCSIowAAZztxM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H3/4Ty5BSMUOkJvUAjhLYS80nK1RfV7WFwBRgEcDKZw7xiTYn/dQRKwv9QzjTu6dh
-	 vAsYVfAikh2a0wsnuQNfNrZuutT/mk8uNU9+kZ9vUlE7TsuWgP1Up9bRhC721VVvqy
-	 xaELAYNYsC8NanM8BwC/qoY6XV9Nu9hKhwbTOULmQV6GlmGLl/e9XAsSDoYcxXGW21
-	 IEM6OGXaohtBF0LFVS+cfnz4L38ZZ5MHLK7UGAc+m3XMN+ZFSFABFFRnvfu4Jg9LBr
-	 sucHkF2WS7peuPrTzUfOQA+FWlyQ/hrVBCBV1r7dB0axybMWZDME4WrWhgU53yMTxD
-	 g1OSk+ZwIU7wg==
-Message-ID: <sashiko-outbox-244374@kernel.org>
+	b=EpOshoJVTkEbQwS0S06BTvGyvV6cV95vpG4/AKsC2kRgR/AUOmWa15Ik9hz1JSGSA
+	 c3NwFOokYD8RI5d9gpXoVu3rcdtUuIhGDslrCQ4gOtepk/wJGUhtNLLhWk4r9HXEH4
+	 X7hQiTd8A0vlo7TyDngMOGnGAleuc14/C/hXpHRVqu9/vK1OEE7jHsipMPFcLaMkqr
+	 QRvubAn/y/VXNTOnfYHmJCzBSL0gLFq/NNpFXh0HSCrKoPvjSl54kdXF1vMO74PquV
+	 RV7MJsU5Jam0A5NH0aWKMrZsyVlXwo2ugbZC0hgFZMjvnljGvHlQjViQoTpSgDiZM2
+	 qPp6pu+cGceLw==
+Message-ID: <sashiko-outbox-244376@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: gadget: raw_gadget: fix ep0 request leak on
- unbind
+Subject: Re: [PATCH v8 3/4] ALSA: usb-audio: qcom: tag sideband endpoints
+ before ring allocation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: hanzhijian1991@gmail.com
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261201173001.3141592-1-hanzhijian1991@gmail.com>
-References: <20261124012837.2071714-1-hanzhijian1991@gmail.com>
- <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
- <20261201173001.3141592-1-hanzhijian1991@gmail.com>
+To: "Wesley Cheng" <wesley.cheng@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20261201-16k_offload_v1_b4-v8-3-aad08c457d7e@oss.qualcomm.com>
+References: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
+ <20261201-16k_offload_v1_b4-v8-3-aad08c457d7e@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 23:12:38 +0000
+Date: Tue, 01 Dec 2026 23:16:10 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,153 +61,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: raw_gadget: NULL deref and UAF on dev->req in
-  raw_process_ep0_io()
-- [Low] usb: gadget: raw_gadget: reply notes in changelog and missing
-  Fixes trailer
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: xhci: xhci_sideband_add_endpoint() rejects existing
+  ep->ring too early
 --
 
-commit 4ca9a08e6a4e33547f611152d2201e23e273cbdf
-Author: Zhijian Han <hanzhijian1991@gmail.com>
+commit b9ffa7500ce27332d8a4a070f26d4eaeefa92e40
+Author: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
 
-> usb: gadget: raw_gadget: fix ep0 request leak on unbind
->=20
-> You're right, thanks. I re-checked the syzbot console log: it never
-> prints "failed to queue connect event", so the reproducer does not hit
-> the raw_queue_event() failure path my previous patch targeted. That
-> path is also effectively unreachable: USB_RAW_EVENT_CONNECT is the
-> first event ever queued for a freshly bound device, so
-> raw_event_queue_add() can only fail there under OOM.
->=20
-> The actual leak: the reproducer unbinds and rebinds the dummy_udc
-> driver through sysfs. When the UDC is bound again, gadget_bind() runs
-> a second time and overwrites dev->req, leaking the request allocated
-> by the first bind =E2=80=94 gadget_unbind() never releases it.
->=20
-> This patch releases dev->req in gadget_unbind(), while the gadget and
-> its ep0 are still valid. (A similar fix was previously tested on
-> syzbot for the same bug report; #syz test is currently disabled
-> upstream, so I could not attach a fresh result.)
->=20
-> gadget_bind() allocates an ep0 request and stores it in dev->req, but
-> gadget_unbind() never releases it. The request is only freed by
-> dev_free(), which runs when the last reference to the raw_gadget device
-> is dropped. When the UDC is unbound and then bound again (e.g. via
-> sysfs), gadget_bind() is called a second time and overwrites dev->req
-> with a newly allocated request, leaking the old one.
->=20
-> syzbot reproduces this by unbinding/rebinding the dummy_udc driver
-> through sysfs while running a raw-gadget instance: each re-bind leaks
-> a 128-byte dummy_hcd request.
->=20
-> Free the request in gadget_unbind() instead, while the gadget and its
-> ep0 are still valid. Dequeue the request first if an ep0 transfer is
-> still in flight.
->=20
-> Reported-by: syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dd83b3c49738aea97c0e5
-> Signed-off-by: Zhijian Han <hanzhijian1991@gmail.com>
+ALSA: usb-audio: qcom: tag sideband endpoints before ring allocation
 
-[Severity: Low]
-The first three paragraphs of the commit message look like conversational
-reply notes that belong below the "---" tearline rather than in the
-changelog.  Also, should this include a Fixes tag?
+This commit moves the xhci_sideband_add_endpoint() calls in
+enable_audio_stream() ahead of snd_usb_endpoint_prepare() so endpoint
+transfer rings are allocated with ep->no_pool_alloc set, and rejects
+adding sideband endpoints that already have a transfer ring allocated.
 
-  Fixes: f2c2e717642c ("usb: gadget: add raw-gadget interface")
+> diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sid=
+eband.c
+> index d28ff17411661..30c058a5988f2 100644
+> --- a/drivers/usb/host/xhci-sideband.c
+> +++ b/drivers/usb/host/xhci-sideband.c
+> @@ -225,6 +225,8 @@ EXPORT_SYMBOL_GPL(xhci_sideband_notify_ep_ring_free);
+>   * After an endpoint is added the sideband client can get the endpoint t=
+ransfer
+>   * ring buffer by calling xhci_sideband_endpoint_buffer()
+>   *
+> + * The endpoint must be added before its transfer ring is allocated.
+> + *
+>   * Return: 0 on success, negative error otherwise.
+>   */
+>  int
+> @@ -255,7 +257,7 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
+>  	 * and let this function add the endpoint and allocate the ring buffer
+>  	 * with the smallest common DMA mask
+>  	 */
+> -	if (sb->eps[ep_index] || ep->sideband)
+> +	if (sb->eps[ep_index] || ep->sideband || ep->ring || ep->new_ring)
+>  		return -EBUSY;
 
-> diff --git a/drivers/usb/gadget/legacy/raw_gadget.c b/drivers/usb/gadget/=
-legacy/raw_gadget.c
-> index 4febf8dac7ca5..aedc7a305cc41 100644
-> --- a/drivers/usb/gadget/legacy/raw_gadget.c
-> +++ b/drivers/usb/gadget/legacy/raw_gadget.c
-> @@ -328,8 +328,30 @@ static int gadget_bind(struct usb_gadget *gadget,
->  static void gadget_unbind(struct usb_gadget *gadget)
->  {
->  	struct raw_dev *dev =3D get_gadget_data(gadget);
-> +	struct usb_request *req;
-> +	unsigned long flags;
-> +	bool queued;
-> =20
->  	set_gadget_data(gadget, NULL);
-> +
-> +	spin_lock_irqsave(&dev->lock, flags);
-> +	req =3D dev->req;
-> +	dev->req =3D NULL;
-> +	queued =3D dev->ep0_urb_queued;
-> +	spin_unlock_irqrestore(&dev->lock, flags);
-> +
-> +	/*
-> +	 * Free the ep0 request allocated in gadget_bind(). If the UDC is
-> +	 * re-bound to this driver, a new gadget_bind() call would otherwise
-> +	 * overwrite dev->req and leak the previous request. Do it here,
-> +	 * while the gadget and its ep0 are still valid.
-> +	 */
-> +	if (req) {
-> +		if (queued)
-> +			usb_ep_dequeue(gadget->ep0, req);
-> +		usb_ep_free_request(gadget->ep0, req);
-> +	}
+[Severity: Medium]
+Can checking ep->ring here cause enable_audio_stream() to fail with
+-EBUSY when an old transfer ring is still present before
+snd_usb_endpoint_prepare() replaces it?
 
-[Severity: High]
-Can clearing and freeing dev->req in gadget_unbind() cause a NULL pointer
-dereference or use-after-free in raw_process_ep0_io()?
+For example, when QUIRK_FLAG_IFACE_SKIP_CLOSE is set, closing a stream
+skips switching back to altsetting 0 and leaves ep->ring allocated until
+the next snd_usb_endpoint_prepare() deselects and re-enables the
+altsetting:
 
-gadget_unbind() sets dev->req =3D NULL without clearing dev->gadget or
-changing dev->state, and raw_process_ep0_io() checks !dev->gadget under
-dev->lock without checking !dev->req:
-
-drivers/usb/gadget/legacy/raw_gadget.c:raw_process_ep0_io() {
+sound/usb/endpoint.c:snd_usb_endpoint_close() {
     ...
-	if (!dev->gadget) {
-		dev_dbg(dev->dev, "fail, gadget is not bound\n");
-		ret =3D -EBUSY;
-		goto out_unlock;
-	}
-    ...
-	dev->req->buf =3D data;
-	dev->req->length =3D io->length;
-	dev->req->zero =3D usb_raw_io_flags_zero(io->flags);
-	dev->ep0_urb_queued =3D true;
-	spin_unlock_irqrestore(&dev->lock, flags);
-
-	ret =3D usb_ep_queue(dev->gadget->ep0, dev->req, GFP_KERNEL);
+	if (!--ep->iface_ref->opened &&
+		!(chip->quirk_flags & QUIRK_FLAG_IFACE_SKIP_CLOSE))
+		endpoint_set_interface(chip, ep, false);
     ...
 }
 
-If a SETUP packet set ep0_in_pending or ep0_out_pending before unbind, a
-subsequent USB_RAW_IOCTL_EP0_WRITE or USB_RAW_IOCTL_EP0_READ call passes
-all checks in raw_process_ep0_io() and dereferences dev->req while it is
-NULL.
-
-In addition, raw_process_ep0_io() drops dev->lock with ep0_urb_queued =3D
-true before calling usb_ep_queue() and later calls usb_ep_dequeue()
-outside dev->lock when interrupted:
-
-CPU0                                  CPU1
-raw_process_ep0_io()
-  spin_lock_irqsave(&dev->lock, ...)
-  dev->ep0_urb_queued =3D true;
-  spin_unlock_irqrestore(&dev->lock, ...)
-                                      gadget_unbind()
-                                        spin_lock_irqsave(&dev->lock, ...)
-                                        req =3D dev->req;
-                                        dev->req =3D NULL;
-                                        queued =3D dev->ep0_urb_queued;
-                                        spin_unlock_irqrestore(&dev->lock, =
-...)
-                                        usb_ep_dequeue(gadget->ep0, req);
-                                        usb_ep_free_request(gadget->ep0, re=
-q);
-  usb_ep_queue(..., dev->req, ...)  <-- NULL or freed request
-
-Because req has not been queued to ep0 yet when gadget_unbind() runs,
-usb_ep_dequeue() returns -EINVAL and usb_ep_free_request() frees req while
-CPU0 is about to queue it (or while CPU0 is waiting in
-wait_for_completion_interruptible() and then calls usb_ep_dequeue() with
-dev->req).
+Because enable_audio_stream() now calls xhci_sideband_add_endpoint()
+before snd_usb_endpoint_prepare(), starting a second offloaded stream on
+such a device (or on a device whose altsetting 0 defines the endpoint)
+sees the existing ep->ring and fails with -EBUSY, even though
+snd_usb_endpoint_prepare() is about to free and reallocate that ring.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201173001.3141=
-592-1-hanzhijian1991@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-16k_offloa=
+d_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com?part=3D3
