@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796165804;
-	b=ChJW+wXhh7pjBkch5wQCuFoaIvl1KOCKj5coLmoc7Nec62iMO9saMt43+dr44SJ6+VVH
-	 qc0Oj83SBRbRL4yIDOOO9/LNaAGRew3S/hCaou8i0t5xvOfuMDdjFKSawDW+UeelHHuqj
-	 9Rvk/BMgm6S+//ee8bWBr6r1APkNIhOT+gfMbNCWekrgGviKZvhkWFJYBCmXnUuUjtNTS
-	 Vd6ixm8Vn1RCWxMwhOwy0eASGJ/nx/8Ni6LrvO8kO6QwrDXyeS2caGS5w7HhE+usg3mHQ
-	 NAXvfm5OnQikQLU4jWcezTOnqSutmTDn6CqM8iXl08Wuwau4r1AQYwnPLQNF7KGUyNg==
+	b=vkYgJrt7WueyuzeWr3pR2roKxSnkng7ySwbbmI23c6SZrqIIbhBZEQWSWOMrg8z26E6p
+	 81iYTwr9LKao2WoWWw/BMJ/c4YqSQM81af7DuQoyI+Nw2LrzMBt+dYWQ/utmKM1n/DL4u
+	 Zk+Rd87EO/w0oECMccOkEQ4WMNdIhFU/HAc0VHsa0lFjAMZ6G2B2SR1fFgjmfawOO2E3X
+	 DvZV4rlprIuOdtOkG/uVk2FNb2ITr2LtYJ72eokzf+VbiW6ZIxjeDNuyIFotVhgZqMTBA
+	 LNMZxH5yFs+1EAlVNjJiETV9SxPHDshp0kihbK5YkLuloxywvbDGwMAocirjbvkoJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796165804;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -16,96 +16,96 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=mSQ2bPKWBoBEtClS1//vRO6VTzmzEE4exdu+ma0kTac=;
-	b=ylScbMjYI5Ui4Tw1b9I3ebsnEgUHuyaEgKzauo8mP0fHfgmh0ZuvLos5LzRA0cLMoL0h
-	 4XNa8TDaGKsMHCxMpZ75XT/53C29uRqZuV/8zDz+z4JcZ+cm7uyJCcui5XsqHMN60cbVc
-	 626VDpNTZm0dRZuXn+Rviw9sSgVaev4i2+qBz2RsfhNojQCHjczjUCdgfKBLy/lsOtnWp
-	 l5Q7aMXFF9PWFZayKJFRx3R0dGknuVhTPl97XLsKcRBZaaE+j8QOYZGo1VNINcTDVX7kg
-	 +z0fu623EoCimXmBgEDdN9nKjCCCF1EoGDYwzP4EtDxY4T146R9TVK6TNONRDNsPtmw==
+	bh=g+IPbwFF9tgHKxljjn4TBHtkTDUIixMGY4vWnrpJ0ww=;
+	b=jr6b9vKahSN26FakF0sDsEDrztqWo2AzFDM+oKiFVwXY30SeX0BiIdWsGEG2B7Y6cT9A
+	 I8wAQKWQ1FusZa5GXCR3Iijgm9gZaHV72zfgq9sOy8WuGm0RVGg2M5Oify+DIl99g6qRU
+	 oNvHmDKNiYWnchleFw/GHUboJlq9Idqh4NhX7Z38K4W02djGhOX7QogUJGsiM6mXYx7gV
+	 BSX8Ec7VC3A7k/GBtKGdkPoS+EKmUx3SeRLcEdryxiJPnBrfTOuZO53F329se5WnNqA4i
+	 0btXS0vPfwMN6w9GPZfcGCzxeZOHfLbvucHl63mEibHut7jlsCnb7tBn0M3B/nKoV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="QA/P2nQe";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GO7AAx6m;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PgVSYU+K;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cQvUF2Ez;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2DD606A323
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 22:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2DD606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9DD606A322
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 22:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D9DD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QA/P2nQe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GO7AAx6m
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PgVSYU+K;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cQvUF2Ez
 Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1J12C72540451
-	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 22:56:42 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1J11YF2540421
+	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 22:56:43 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mSQ2bPKWBoBEtClS1//vRO6VTzmzEE4exdu+ma0kTac=; b=QA/P2nQe2e50ZdGi
-	4cJg+ORWdMlqmrv8P2NuygLqLOY5fKlbwAcYNjtm8Wit3FtyJKVmUC9Uqyjja8Hl
-	gBCEbrSicng0xdS0KOeNszem0hLVbIxiqwNp3u0lAAGYSsApvSGoz1xSpcRxXEy5
-	/moUERnqJ5N8EWKw0wgT2fVgczZ7Aks/4JGOEOK521Oa+SourEZIo4LfwXvaRkFA
-	DSeiLPT3dhLOnXoaodUwpAqBaKP0/4zzcpPQd7wxGpbPIauts9RvZWLG77252EGQ
-	Mdu4LCV0F7M5xAq+xn3BRSfJNSfSkToxe5etOJuhc1I/EAUWDZB0/FkDnyGGxvzR
-	SBwQXg==
+	g+IPbwFF9tgHKxljjn4TBHtkTDUIixMGY4vWnrpJ0ww=; b=PgVSYU+KW7x/GrOU
+	ChcmpirvOsWSM2HHLPXLxTsL9FzOJjb1aWjFGpE63MQbMh1ND6ux4LHYSHmAiDZq
+	1FSTNJHaEqNwprzg1ck/wjMXCVPjzFFU+Dnv29RIouoSa661tlHtqbdnragikTDX
+	5x9lk2Grf9Ywx6UVW+1TnWJcUdJ50s6jNCc7mmGLwgRjqQk2yrNE5HMqgRt0gONd
+	5TlqXWytA1rvBDzT3lkUWJIbQjDBNb0163NgaJ2eRyhbuxk40ebnS3cziPVnFq8C
+	caM0Qc03rwW9JI+VG2soAKCr5IUvdljj2o7sGrbKKQoKURoNxNfiUir59uR9ipea
+	bme45A==
 Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja29vh9gf-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja29vh9gh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 22:56:42 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b55f4f3bb8so7933376c88.0
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 14:56:42 -0800 (PST)
+	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 22:56:43 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5bbce6a34so1449906c88.1
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 14:56:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796165802; x=1796770602; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796165803; x=1796770603; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mSQ2bPKWBoBEtClS1//vRO6VTzmzEE4exdu+ma0kTac=;
-        b=GO7AAx6mhVpv5sA9FxNuoaVK+wX3vggMh1FTjNUpLWVoU92Jv4yL8dkhI5b2qLnNQQ
-         8svW4/Y+6CFRQ7rhwMUfi2P7eyH5jZSP5I9XNLsIe7FUCGPYQk4tuutw0GUTWPAgUsxF
-         or1FbAZt5FPYpEPQMGvXPI9oYGRYCRwHk6XzptNTp0/ROUOzLRlRPTKXDdLauPauelvG
-         h1qWosZZIs2mRRjJssGhSKTA8xLj6vkpmogovUJPcfWpGpv/YLjSrtHC7Wnb5SEw+caM
-         ZyCNLxxTPYAYM8aBnN2nJLsIhbhj6AenFkc4v9Ou0BMcufNPQXYsH+BbSSvFdlEIaa6B
-         ZBZQ==
+        bh=g+IPbwFF9tgHKxljjn4TBHtkTDUIixMGY4vWnrpJ0ww=;
+        b=cQvUF2EzMIQOVLinNnReb+DxCnps++USnzRTRYm3nj/ZaGqNdYzY/qNLP8C9GlCz0v
+         zQQk9lcZ+IChhSAVtRznu2XTTwzidDVli3mdbCJi4JpwmCc4cuP6OLrwdy35LbnVJOZ1
+         +XDi1VDHG+dIaLDsS7V0rBTcNZjfbRj8X3ESXh9E8jbcqRlNae2d9JeNg6aHbzMs0p4x
+         5IcvLDR0Fl8FshkWZA+wXmNePJdJg1IwvSWm2H/fArxP/e+qgziojIJfgqKhNkosciY5
+         7q3XpNCnplMI0C4eEd39ZDjov0+fPDJIPj61/xNqlcmnlOOnW6G0clYXWt2V7oYmYUbn
+         femw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796165802; x=1796770602;
+        d=1e100.net; s=20260707; t=1796165803; x=1796770603;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mSQ2bPKWBoBEtClS1//vRO6VTzmzEE4exdu+ma0kTac=;
-        b=LNNnaF+12CnqNk3YPebAr8tOa5MHP004zl/sICwFbok/D7UW3mTTqWotnspZH1yCzF
-         Zos39TfeBpXwXXgWkhNPWCmEBH60PmB1EIfIkJldCkTgejyO5keTrd4PI2b6nFbIl4DG
-         HZW+WNezYs8FZhEZGvKv2qGA+nylgF+I+qJky5duRScTD5FpS/ofSeQWgTEbKyNghBvb
-         bzj54ksrDI8XzrKRrUMKx0fEuY4ejRX7A2JOPFTcPQ15O4k1lqlapXTJjMGXLdFL6sg3
-         7wrOcs4wXyfh67Je/SGi+opQh1/QFJ1T5eyxYi8T3H3Mt6f19QHvOJLIa8IU0noePZ2O
-         mbaA==
-X-Gm-Message-State: APuU4Z9HcxO4qLkmC6ndBSmttdWnekCypp5P+c7T7FGt6dsxtizyNpUK
-	/v0o/qzjvXBCFcxW83Khwh0JdmsfLjuO27asD5xvziqMaXnXJvZE4YHUIO8Wkc11gIMIKFq5oCb
-	kufDsY4/0xDDEF3CxAaqkVkpfTeuXt0NLdXG2RZZUgNGq75Hcighqj9TCP70gjEY=
-X-Gm-Gg: AZFdTZcMJzEz2ac2nUOOTtJAW4GVSaQhSa67EBkO+c7YK3TA+qDK+k30FrTGoe2fgNQ
-	HcE8d6ADs+7kG44JR5f9/ppP0uD3xEC/7HBeZUly0kbJhtDIEWRlO1HyJEfnpYSSl1LkkPWG3cf
-	+qt+asca8D+i0xZD3iP7lgOeVgR/SwI5aNyp/nFCwPzcxs6ZONofQ7KwisGKIEGJMqErWpAeWi2
-	weNDaw4LwTmfDQAKCha12HFxAZjrkwB20ZpGlh4MhQuSpBtdEN2UnEjF5qn7pNSy3RRzm41U84M
-	YgM3FAKRk7ZyBo2WNPj5CX+S8p30gZ30iecOWHDqyUD4AWDUB/e7yvqwAyi/GGnkzz66xVWhxFl
-	MEVYfVJTDmok9SPCCfNxe0V7fkbkUEN9dXEsKyDCseGS0C4Cz3q0nOzokOFe2vspdANjbUXf62K
-	+YKTYtJpGnmvU1M0TQvSJDLI9GVw==
-X-Received: by 2002:a05:701b:4552:10b0:1b5:31ed:e26c with SMTP id a92af1059eb24-1b55689b23dmr34226063c88.18.1796165801853;
-        Tue, 01 Dec 2026 14:56:41 -0800 (PST)
-X-Received: by 2002:a05:701b:4552:10b0:1b5:31ed:e26c with SMTP id a92af1059eb24-1b55689b23dmr34226047c88.18.1796165801343;
-        Tue, 01 Dec 2026 14:56:41 -0800 (PST)
+        bh=g+IPbwFF9tgHKxljjn4TBHtkTDUIixMGY4vWnrpJ0ww=;
+        b=byJahifbY16tLM0vW/Q992WHKXNe4q24ZZ4pepuAwihczMtYy4kt7IMEWFkP/7kUPV
+         BJ9JKw4uOU+cHIRdOkQUZZmW85dfuQkyOkJWahX1SnwcHLqcW13P8GzwMAFssrXKvPsc
+         +0slseh2xMfv120EDRHT5QYaI7NLBv9x0+H362quVx9JMGA4ma/zEmmz0YSCHbsMm3wI
+         /wdWE4cZ7uh7HKS3+rx1T59bgS+o9lVdQP79jcdcwCZ/56Xpq6VRHYmJ5/7m0I5XpySS
+         TChZHiqob7/0ykn5/eLs0akjYdOmS5K7mLIHOm9OLH2Q9qWsNO9ljmekurnnJKp88Aul
+         Q7Ag==
+X-Gm-Message-State: APuU4Z8mGD4LoQz3fIVGW37w17weqY2jmX0FK0fbjkOVTpkezcEFyupj
+	GAZwkb8QdnZ38eHZ6jZM0yrh2qb4hK2CzKa0jWf2BO+fEatHhPs+wXCILxRUQAGN0XlImOX0tUM
+	CjS7FPBmSIDb/y8QbwAzcRJAncBxPZlrnESTlhngoHzJM46y+HmBhdBzQxSfw2nUxpCzN9r4=
+X-Gm-Gg: AZFdTZdPNibyLg/hYCk8O21zedvipO2SIUCNEBzMVHcUibJgf608DYLi5ojMnweqk5p
+	5RorykBOKbjRXMiU5I6VXPmCjPQ246V6cxMw/AigXrwFMKVwP+f0zcvy4sHZ3oZ9Fm2Mvm0/Wlt
+	LExCeESrxLMwT55wFgONYN6UJ/IIOE4WQG7EEkVDkf6ElWY2rWBVr8W0uIpjZy0zBY6D5Fr1fUr
+	oFKkGbh5oH0FZYYGhXqLdJu/VBA3QeDVsO0MWaF2rMxm2Xwiauc3/6WBww4J1twJrOCbrhsYiAj
+	wvzrhD3VMVwyE1hKYgAVSzqt1mJa3FP6dPKwKK5Nsw7W2sXRmSsCvESt7usQTLlGG6T4NhEUNCF
+	wii9uHsTVpmLV+E41yNV3vb32+2cZxMLmeEBpEQr/RJgpqzPIlI8zY+eDzKL7y+5OPP62PMZPga
+	Z1tVMho4SmX65p7ig+K+2lXn77OQ==
+X-Received: by 2002:a05:7022:f902:10b0:1b5:c472:7e83 with SMTP id a92af1059eb24-1b5c4727eadmr937153c88.11.1796165802789;
+        Tue, 01 Dec 2026 14:56:42 -0800 (PST)
+X-Received: by 2002:a05:7022:f902:10b0:1b5:c472:7e83 with SMTP id a92af1059eb24-1b5c4727eadmr937112c88.11.1796165802129;
+        Tue, 01 Dec 2026 14:56:42 -0800 (PST)
 Received: from hu-wcheng-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm85585069c88.3.2026.12.01.14.56.40
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm85585069c88.3.2026.12.01.14.56.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 01 Dec 2026 14:56:41 -0800 (PST)
 From: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 14:56:36 -0800
-Subject: [PATCH v8 1/4] usb: xhci: sideband: fix ring sg table for sub-page
- TRB segments
+Date: Tue, 01 Dec 2026 14:56:37 -0800
+Subject: [PATCH v8 2/4] usb: xhci: Allocate sideband ring segments with
+ dma_alloc_coherent()
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-16k_offload_v1_b4-v8-1-aad08c457d7e@oss.qualcomm.com>
+Message-Id: <20261201-16k_offload_v1_b4-v8-2-aad08c457d7e@oss.qualcomm.com>
 References: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
 In-Reply-To: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
 To: Mathias Nyman <mathias.nyman@intel.com>,
@@ -126,26 +126,27 @@ To: Mathias Nyman <mathias.nyman@intel.com>,
         Michal Pecio <michal.pecio@gmail.com>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-sound@vger.kernel.org,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Mathias Nyman <mathias.nyman@linux.intel.com>
 X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX8uUDUm+kt4aq
- 7oWDJ+8Tmf4PegaLlNEfZZHwsshlUCXGVParAA+PecCUfZijOsCLRmxRYkzHYRUQGw5Q8qUPtV1
- 8C2YGeRH59184bcodi3DNjahVNm1EPx1wTTNgpZcMFKl3EwpMwaU3nGt9ok5USW00QYxD9LsdD/
- r2euM8vujsdb7Swh9qVuZlcH4VA5SGE1T62NrVOCZ3lDjLPpLcy5LcNiSyT6fl6nYCrIOcFPU9O
- NBrsoutjp50ly91Hpey+UOITI/Iao3EoatChPFz5T4Ax1DOJEEj7aRFDPs5bpcoyPUAizxCgFQt
- ofbtSRZKgJIA4ELMtPdqt/JizRPWfScA5z5JZYyOgYrU0BwX8C+eWx/gecpHHjM8Y+ZherZw4SC
- oGUJjQYJObY0bEvdnpiqEVIzvoNxvpxqSRQHNScrD+6VqOlV5+iafaLR81SHAePa7nvwjTcdvvN
- PivtpscTPoPjlVnnnDQ==
-X-Proofpoint-ORIG-GUID: NyP-DZ8kCRAy1IxGV6xuNNU_IvzpzYO8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX5TyHwKVmgs8F
- NeFYE7M5Im+PcMx1tdK6HqNEUKs6CRzxgDExKH5Ov9Rjr6JF0Voa6qpOTywr/ghAuUuZ+BMqKYR
- 0nZAfGhm7bzRh9mBtQ4lV2ffVHTBkEc=
-X-Proofpoint-GUID: NyP-DZ8kCRAy1IxGV6xuNNU_IvzpzYO8
-X-Authority-Analysis: v=2.4 cv=JvFkP84C c=1 sm=1 tr=0 ts=6b0f50aa cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX+YTRpmSQtHZU
+ 8eZKuaodUYnOZbXBNuzMTwRe/XxgsEbKx9SV9ewtTJo+HDkPoYHVqWs78IiGk/CkJDGnOrGuaaw
+ QkGRDCql9zJuZzkS+wIXi5lo27aEH/G5GuLf40oqp3VAhMh1b7F+SVyUvyfnMp9LCx5/j9Urkkp
+ njTkYWvx839HXaSE4RkBbh4mZEOLYdYrxfcpI7OIJ7p8uwDHvZL10Qlb8a/epoiunhkYHjK4q/Y
+ 0La5TCsbivy/CQsKq0yV2v33qmibh4ucplF7pFMhBAUxQAi27KPqMeM3YSw/WNWlI8mDatLY1PZ
+ 3Y7pPnOrKSxa3B+bineKX33lov5XuwImUl9synZ3vKFWiTDt0EtATBDDHOQPjfXqw6ndq+wd9ps
+ Z9PlVWRcyD0rgLHpTsbSG/WSRk9J2iASFzyfiC6hd86/hMjNWrpW4XguHwFg56hNjO/keB8Bngv
+ 8zd1D32qzVsrdBiV53Q==
+X-Proofpoint-ORIG-GUID: eJ6BOPv-R33g50OQaAeQYIMKErllfe2g
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfXw8bOtM69kH5N
+ 5/7ipCrOFxRDuRZTk89fTnyVdD8Zd3GKca2FO5gDLCJcw0ROD0YlPuLiEc5lgUwmkKD2yytNPDL
+ AkAbHXwG5kwIEnn7eNuXX21ygD22hMw=
+X-Proofpoint-GUID: eJ6BOPv-R33g50OQaAeQYIMKErllfe2g
+X-Authority-Analysis: v=2.4 cv=JvFkP84C c=1 sm=1 tr=0 ts=6b0f50ab cx=c_pps
  a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=zbI7ttHqI6kfeEXDPioA:9 a=QEXdDO2ut3YA:10
+ a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=nWl6AVmGdCTSMJhUO_gA:9 a=QEXdDO2ut3YA:10
  a=Fk4IpSoW4aLDllm1B1p-:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
@@ -156,144 +157,338 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010091
 
-xhci_ring_to_sgtable() populated its sg_table via dma_get_sgtable()
-per segment and sg_alloc_table_from_pages(), both of which only
-operate at whole PAGE_SIZE granularity. Since TRB_SEGMENT_SIZE (4096)
-can be smaller than PAGE_SIZE, these helpers describe a full page for
-each ring segment on larger-PAGE_SIZE kernels (16K/64K), and cannot
-correctly represent segments that share the same physical page.
+Ring segments are normally allocated from a shared DMA pool sized and
+aligned to TRB_SEGMENT_SIZE (4096 bytes). On kernels built with a
+larger PAGE_SIZE (e.g. 16K or 64K page arches), multiple segments can
+share the same physical page.
 
-Build the sg_table directly instead: allocate one sg entry per ring
-segment with sg_alloc_table(), and fill each entry explicitly with
-sg_set_page() using the segment's own page, TRB_SEGMENT_SIZE as the
-length, and offset_in_page() for the exact intra-page offset. Walk the
-table with for_each_sg() so this also works for chained sg tables.
+A sideband client that maps a ring buffer directly via the IOMMU
+(which operates at page granularity) would then also expose any other
+ring segment sharing that page, as well as the dma_pool bookkeeping
+kept in free blocks, to the entity handling the offloaded endpoints.
 
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
+Add a no_pool_alloc flag for endpoints and rings, which has the ring
+segments allocated with dma_alloc_coherent() instead of from
+xhci->segment_pool. Coherent allocations are page aligned, so each of
+these segments gets a page of its own. When PAGE_SIZE is larger than
+TRB_SEGMENT_SIZE, xhci_sideband_add_endpoint() sets the flag for the
+endpoint, and xhci_sideband_create_interrupter() requests it for the
+secondary event ring. Normal (non-offloaded) endpoints, and kernels
+using 4K pages, are unaffected, as they keep allocating from
+xhci->segment_pool.
+
+xHCI still owns and frees these rings once the endpoint has been
+dropped or the slot disabled. All of the ring free paths run in
+sleepable context, except for xhci_free_dev(), which frees the virt
+device while holding xhci->lock with interrupts disabled, where
+dma_free_coherent() can't be used. Detach these rings while holding the
+lock, after the slot is disabled, and free them once it is released.
+
+Since xHCI never queues transfers to a sideband ring, refuse ring
+expansion for these rings.
+
+Suggested-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
 ---
- drivers/usb/host/xhci-sideband.c | 80 ++++++++++++++++++++++------------------
- 1 file changed, 45 insertions(+), 35 deletions(-)
+ drivers/usb/host/xhci-mem.c      | 63 ++++++++++++++++++++++++++++++----------
+ drivers/usb/host/xhci-sideband.c |  9 +++++-
+ drivers/usb/host/xhci.c          | 13 +++++++++
+ drivers/usb/host/xhci.h          |  5 +++-
+ 4 files changed, 73 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index 6f7712f95033..35a7166aa974 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -8,68 +8,78 @@
-  * Author: Mathias Nyman
+diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
+index 75577f441cdd..d280023ecbce 100644
+--- a/drivers/usb/host/xhci-mem.c
++++ b/drivers/usb/host/xhci-mem.c
+@@ -26,10 +26,15 @@
+  *
+  * Section 4.11.1.1:
+  * "All components of all Command and Transfer TRBs shall be initialized to '0'"
++ *
++ * If no_pool_alloc is set, the segment is allocated with dma_alloc_coherent()
++ * instead of from the segment pool. Coherent allocations are page aligned, so
++ * the segment then has a page of its own.
   */
+ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
+ 					       unsigned int max_packet,
+ 					       unsigned int num,
++					       bool no_pool_alloc,
+ 					       gfp_t flags)
+ {
+ 	struct xhci_segment *seg;
+@@ -40,7 +45,11 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
+ 	if (!seg)
+ 		return NULL;
  
-+#include <linux/dma-mapping.h>
- #include <linux/usb/xhci-sideband.h>
--#include <linux/dma-direct.h>
+-	seg->trbs = dma_pool_zalloc(xhci->segment_pool, flags, &dma);
++	if (no_pool_alloc)
++		seg->trbs = dma_alloc_coherent(dev, TRB_SEGMENT_SIZE, &dma, flags);
++	else
++		seg->trbs = dma_pool_zalloc(xhci->segment_pool, flags, &dma);
++
+ 	if (!seg->trbs) {
+ 		kfree(seg);
+ 		return NULL;
+@@ -50,7 +59,10 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
+ 		seg->bounce_buf = kzalloc_node(max_packet, flags,
+ 					dev_to_node(dev));
+ 		if (!seg->bounce_buf) {
+-			dma_pool_free(xhci->segment_pool, seg->trbs, dma);
++			if (no_pool_alloc)
++				dma_free_coherent(dev, TRB_SEGMENT_SIZE, seg->trbs, dma);
++			else
++				dma_pool_free(xhci->segment_pool, seg->trbs, dma);
+ 			kfree(seg);
+ 			return NULL;
+ 		}
+@@ -62,10 +74,15 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
+ 	return seg;
+ }
  
- #include "xhci.h"
+-static void xhci_segment_free(struct xhci_hcd *xhci, struct xhci_segment *seg)
++static void xhci_segment_free(struct xhci_hcd *xhci, struct xhci_segment *seg,
++			      bool no_pool_alloc)
+ {
+ 	if (seg->trbs) {
+-		dma_pool_free(xhci->segment_pool, seg->trbs, seg->dma);
++		if (no_pool_alloc)
++			dma_free_coherent(xhci_to_hcd(xhci)->self.sysdev,
++					  TRB_SEGMENT_SIZE, seg->trbs, seg->dma);
++		else
++			dma_pool_free(xhci->segment_pool, seg->trbs, seg->dma);
+ 		seg->trbs = NULL;
+ 	}
+ 	kfree(seg->bounce_buf);
+@@ -81,7 +98,7 @@ static void xhci_ring_segments_free(struct xhci_hcd *xhci, struct xhci_ring *rin
  
- /* sideband internal helpers */
-+static struct page *
-+xhci_segment_to_page(struct device *dev, struct xhci_segment *seg)
+ 	while (seg) {
+ 		next = seg->next;
+-		xhci_segment_free(xhci, seg);
++		xhci_segment_free(xhci, seg, ring->no_pool_alloc);
+ 		seg = next;
+ 	}
+ }
+@@ -334,7 +351,7 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
+ 	struct xhci_segment *prev;
+ 	unsigned int num = 0;
+ 
+-	prev = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, flags);
++	prev = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, ring->no_pool_alloc, flags);
+ 	if (!prev)
+ 		return -ENOMEM;
+ 	num++;
+@@ -343,7 +360,8 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
+ 	while (num < ring->num_segs) {
+ 		struct xhci_segment	*next;
+ 
+-		next = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, flags);
++		next = xhci_segment_alloc(xhci, ring->bounce_buf_len, num,
++					  ring->no_pool_alloc, flags);
+ 		if (!next)
+ 			goto free_segments;
+ 
+@@ -369,8 +387,9 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
+  * Set the end flag and the cycle toggle bit on the last segment.
+  * See section 4.9.1 and figures 15 and 16.
+  */
+-struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
+-				  enum xhci_ring_type type, unsigned int max_packet, gfp_t flags)
++static struct xhci_ring *__xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
++					   enum xhci_ring_type type, unsigned int max_packet,
++					   bool no_pool_alloc, gfp_t flags)
+ {
+ 	struct xhci_ring	*ring;
+ 	int ret;
+@@ -382,6 +401,7 @@ struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
+ 
+ 	ring->num_segs = num_segs;
+ 	ring->bounce_buf_len = max_packet;
++	ring->no_pool_alloc = no_pool_alloc;
+ 	INIT_LIST_HEAD(&ring->td_list);
+ 	ring->type = type;
+ 	if (num_segs == 0)
+@@ -398,6 +418,12 @@ struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
+ 	return NULL;
+ }
+ 
++struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
++				  enum xhci_ring_type type, unsigned int max_packet, gfp_t flags)
 +{
-+	struct sg_table sgt;
-+	struct page *page;
-+
-+	/*
-+	 * Remapped coherent memory is in the vmalloc area, where
-+	 * vmalloc_to_page() finds the page for any offset into the allocation.
-+	 * dma_get_sgtable() could describe the buffer from the start of its
-+	 * allocation instead.
-+	 */
-+	if (is_vmalloc_addr(seg->trbs))
-+		return vmalloc_to_page(seg->trbs);
-+
-+	if (dma_get_sgtable(dev, &sgt, seg->trbs, seg->dma, TRB_SEGMENT_SIZE))
-+		return NULL;
-+
-+	page = sg_page(sgt.sgl);
-+	sg_free_table(&sgt);
-+
-+	return page;
++	return __xhci_ring_alloc(xhci, num_segs, type, max_packet, false, flags);
 +}
 +
- static struct sg_table *
- xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
+ void xhci_free_endpoint_ring(struct xhci_hcd *xhci,
+ 		struct xhci_virt_device *virt_dev,
+ 		unsigned int ep_index)
+@@ -419,8 +445,12 @@ int xhci_ring_expansion(struct xhci_hcd *xhci, struct xhci_ring *ring,
+ 	if (num_new_segs == 0)
+ 		return 0;
+ 
++	if (ring->no_pool_alloc)
++		return -EINVAL;
++
+ 	new_ring.num_segs = num_new_segs;
+ 	new_ring.bounce_buf_len = ring->bounce_buf_len;
++	new_ring.no_pool_alloc = false;
+ 	new_ring.type = ring->type;
+ 	ret = xhci_alloc_segments_for_ring(xhci, &new_ring, flags);
+ 	if (ret)
+@@ -1488,7 +1518,8 @@ int xhci_endpoint_init(struct xhci_hcd *xhci,
+ 
+ 	/* Set up the endpoint ring */
+ 	virt_dev->eps[ep_index].new_ring =
+-		xhci_ring_alloc(xhci, 2, ring_type, max_packet, mem_flags);
++		__xhci_ring_alloc(xhci, 2, ring_type, max_packet,
++				  virt_dev->eps[ep_index].no_pool_alloc, mem_flags);
+ 	if (!virt_dev->eps[ep_index].new_ring)
+ 		return -ENOMEM;
+ 
+@@ -2305,7 +2336,8 @@ static int xhci_setup_port_arrays(struct xhci_hcd *xhci, gfp_t flags)
+ }
+ 
+ static struct xhci_interrupter *
+-xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, gfp_t flags)
++xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, bool no_pool_alloc,
++		       gfp_t flags)
  {
-+	struct device *dev = xhci_to_hcd(sb->xhci)->self.sysdev;
- 	struct xhci_segment *seg;
--	struct sg_table	*sgt;
--	unsigned int n_pages;
--	struct page **pages;
--	struct device *dev;
--	size_t sz;
-+	struct sg_table *sgt;
-+	struct scatterlist *sg;
-+	struct page *page;
- 	int i;
- 
--	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
--	sz = ring->num_segs * TRB_SEGMENT_SIZE;
--	n_pages = PAGE_ALIGN(sz) >> PAGE_SHIFT;
--	pages = kvmalloc_objs(struct page *, n_pages);
--	if (!pages)
-+	seg = ring->first_seg;
-+	if (!seg)
+ 	struct device *dev = xhci_to_hcd(xhci)->self.sysdev;
+ 	struct xhci_interrupter *ir;
+@@ -2322,7 +2354,7 @@ xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, gfp_t flags)
+ 	if (!ir)
  		return NULL;
  
- 	sgt = kzalloc_obj(*sgt);
--	if (!sgt) {
--		kvfree(pages);
-+	if (!sgt)
- 		return NULL;
--	}
+-	ir->event_ring = xhci_ring_alloc(xhci, segs, TYPE_EVENT, 0, flags);
++	ir->event_ring = __xhci_ring_alloc(xhci, segs, TYPE_EVENT, 0, no_pool_alloc, flags);
+ 	if (!ir->event_ring) {
+ 		xhci_warn(xhci, "Failed to allocate interrupter event ring\n");
+ 		kfree(ir);
+@@ -2370,7 +2402,8 @@ void xhci_add_interrupter(struct xhci_hcd *xhci, unsigned int intr_num)
  
--	seg = ring->first_seg;
--	if (!seg)
--		goto err;
--	/*
--	 * Rings can potentially have multiple segments, create an array that
--	 * carries page references to allocated segments.  Utilize the
--	 * sg_alloc_table_from_pages() to create the sg table, and to ensure
--	 * that page links are created.
--	 */
--	for (i = 0; i < ring->num_segs; i++) {
--		dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
--				TRB_SEGMENT_SIZE);
--		pages[i] = sg_page(sgt->sgl);
--		sg_free_table(sgt);
--		seg = seg->next;
-+	if (sg_alloc_table(sgt, ring->num_segs, GFP_KERNEL)) {
-+		kfree(sgt);
-+		return NULL;
+ struct xhci_interrupter *
+ xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
+-				  u32 imod_interval, unsigned int intr_num)
++				  u32 imod_interval, unsigned int intr_num,
++				  bool no_pool_alloc)
+ {
+ 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+ 	struct xhci_interrupter *ir;
+@@ -2381,7 +2414,7 @@ xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
+ 	    intr_num >= xhci->max_interrupters)
+ 		return NULL;
+ 
+-	ir = xhci_alloc_interrupter(xhci, segs, GFP_KERNEL);
++	ir = xhci_alloc_interrupter(xhci, segs, no_pool_alloc, GFP_KERNEL);
+ 	if (!ir)
+ 		return NULL;
+ 
+@@ -2512,7 +2545,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
+ 	if (!xhci->interrupters)
+ 		goto fail;
+ 
+-	xhci->interrupters[0] = xhci_alloc_interrupter(xhci, 0, flags);
++	xhci->interrupters[0] = xhci_alloc_interrupter(xhci, 0, false, flags);
+ 	if (!xhci->interrupters[0])
+ 		goto fail;
+ 
+diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
+index 35a7166aa974..d28ff1741166 100644
+--- a/drivers/usb/host/xhci-sideband.c
++++ b/drivers/usb/host/xhci-sideband.c
+@@ -135,6 +135,7 @@ sideband_stop_endpoint_sync(struct xhci_sideband *sb, unsigned int ep_index,
+ 
+ 	if (remove) {
+ 		ep->sideband = NULL;
++		ep->no_pool_alloc = false;
+ 		/* endpoint is removed, not running is not an error */
+ 		ret = 0;
  	}
+@@ -257,6 +258,11 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
+ 	if (sb->eps[ep_index] || ep->sideband)
+ 		return -EBUSY;
  
--	if (sg_alloc_table_from_pages(sgt, pages, n_pages, 0, sz, GFP_KERNEL))
--		goto err;
-+	for_each_sg(sgt->sgl, sg, sgt->orig_nents, i) {
-+		page = xhci_segment_to_page(dev, seg);
-+		if (!page)
-+			goto err;
++	/*
++	 * The rings are mapped for the offload entity, so on kernels with pages
++	 * larger than a ring segment, give each segment a page of its own.
++	 */
++	ep->no_pool_alloc = PAGE_SIZE > TRB_SEGMENT_SIZE;
+ 	ep->sideband = sb;
+ 	sb->eps[ep_index] = ep;
  
--	kvfree(pages);
-+		sg_set_page(sg, page, TRB_SEGMENT_SIZE, offset_in_page(seg->trbs));
-+		seg = seg->next;
+@@ -417,7 +423,8 @@ xhci_sideband_create_interrupter(struct xhci_sideband *sb, int num_seg,
+ 
+ 	sb->ir = xhci_create_secondary_interrupter(xhci_to_hcd(sb->xhci),
+ 						   num_seg, imod_interval,
+-						   intr_num);
++						   intr_num,
++						   PAGE_SIZE > TRB_SEGMENT_SIZE);
+ 	if (!sb->ir)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 7f0d34c465f8..915fc1a637c8 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -4064,6 +4064,7 @@ static int xhci_discover_or_reset_device(struct usb_hcd *hcd,
+  */
+ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ {
++	struct xhci_ring *no_pool_rings[EP_CTX_PER_DEV] = {};
+ 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+ 	struct xhci_virt_device *virt_dev;
+ 	struct xhci_slot_ctx *slot_ctx;
+@@ -4103,9 +4104,21 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	xhci_disable_slot(xhci, udev->slot_id);
+ 
+ 	spin_lock_irqsave(&xhci->lock, flags);
++	/*
++	 * Rings not allocated from the segment pool are freed with
++	 * dma_free_coherent(), which can't be called with interrupts disabled.
++	 */
++	for (i = 0; i < EP_CTX_PER_DEV; i++) {
++		if (virt_dev->eps[i].ring && virt_dev->eps[i].ring->no_pool_alloc) {
++			no_pool_rings[i] = virt_dev->eps[i].ring;
++			virt_dev->eps[i].ring = NULL;
++		}
 +	}
+ 	xhci_free_virt_device(xhci, virt_dev, udev->slot_id);
+ 	spin_unlock_irqrestore(&xhci->lock, flags);
  
- 	/*
--	 * Save first segment dma address to sg dma_address field for the sideband
--	 * client to have access to the IOVA of the ring.
-+	 * Save the first segment DMA address for the sideband client. The returned
-+	 * table is metadata and must not be passed to dma_map_sg().
- 	 */
- 	sg_dma_address(sgt->sgl) = ring->first_seg->dma;
++	for (i = 0; i < EP_CTX_PER_DEV; i++)
++		xhci_ring_free(xhci, no_pool_rings[i]);
+ }
  
- 	return sgt;
+ int xhci_disable_slot(struct xhci_hcd *xhci, u32 slot_id)
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 6201b6b24252..f3a292cd8c3a 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -711,6 +711,7 @@ struct xhci_virt_ep {
+ 	bool			use_extended_tbc;
+ 	/* set if this endpoint is controlled via sideband access*/
+ 	struct xhci_sideband	*sideband;
++	bool			no_pool_alloc;
+ };
  
- err:
--	kvfree(pages);
-+	sg_free_table(sgt);
- 	kfree(sgt);
- 
- 	return NULL;
+ enum xhci_overhead_type {
+@@ -1382,6 +1383,7 @@ struct xhci_ring {
+ 	unsigned int		stream_id;
+ 	unsigned int		num_segs;
+ 	unsigned int		bounce_buf_len;
++	bool			no_pool_alloc;
+ 	enum xhci_ring_type	type;
+ 	u32			old_trb_comp_code;
+ 	struct radix_tree_root	*trb_address_map;
+@@ -1870,7 +1872,8 @@ void xhci_free_port_bw_ctx(struct xhci_hcd *xhci,
+ 		struct xhci_container_ctx *ctx);
+ struct xhci_interrupter *
+ xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
+-				  u32 imod_interval, unsigned int intr_num);
++				  u32 imod_interval, unsigned int intr_num,
++				  bool no_pool_alloc);
+ void xhci_remove_secondary_interrupter(struct usb_hcd
+ 				       *hcd, struct xhci_interrupter *ir);
+ void xhci_skip_sec_intr_events(struct xhci_hcd *xhci,
 
 -- 
 2.43.0
