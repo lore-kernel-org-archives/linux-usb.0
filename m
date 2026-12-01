@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161521;
-	b=T3vxqXx3JLNZjgs/1h9Yw9P7mjrkYJ4Rlc9LzMDGFvesTuf/QaQqH9+aPIZMIobmCamd
-	 d9uB3f0Sq+Y0YIx5Z979qLluK+DU7GLd8Qsjckkb8neSsJvPcl85VjJg5Yczt7mJfVMaM
-	 ie7by8pXRscLQedwEWQ7PpMjCsnGkD8dICjS4rI8hSiDZrOoAJykIXhvym23dprVqsN2P
-	 CK0AAz9Rm1iA/2uKSyi/TXkCjCjtj7thMcNvzWW8buV7ai+zgcfrIa4+uBt5035Rk5/5k
-	 2hSH6ZgouZBUlY6xZ0TzP1wdN8YWGZNY88bQvtnUy3QoA+k3iUdSxsXEIAMzBEGCNAQ==
+	t=1796161810;
+	b=2SFEA8hArhEZNKRJawDqnXSSuyA8bP5QR+Pamtk+C8yw/htRp/7YgAk87XQJeEvbmoQR
+	 xeFChQN8B9i2KPvDYiD8IS/QFJzMbkPP66NSPWanbOKL+i4GPz5xhOrLA/ldF6OIk/Ttp
+	 Q5y+2IEC6uy/5VC0IJEOayXUcz+u/hOzqDpimtIdMHDtmjMorqyHnInzChudZf6JMbEpY
+	 FvUAFYE1xQX1v5gA7c7kMUYKjNfPE/YlAgiAJDfZxmteJ//72vq2TvWchbZkCC7fXOVlF
+	 PtyqS8l/mRsX7yEW4KJuX4meawh0+r6XB6VarJ8/apVQQNRAdlfzfO4xnC4mJkN9luA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161810;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yuynsYHqJ5FofM0b1iBmJNZlgg+GwQZFeXM/dlUy8no=;
-	b=HNH47OeeHViKAMetLE4NQnfm2hQZCpKNQZj46/xEST0dxR4UKUD6EQhF1cXdA61ssUvG
-	 BVt9LiEhRNP45cVnu1p2LuQB6P7mTcoeYAkmLufV4LP40OwpAaBrQabQJSX/SB2XVHdkl
-	 nHTC1MWH4JWHAuHrCDYPPWvPb0X3QcJCGsJePuPFByIfXXfsULSNlRqPhLmItD7xKfeoB
-	 MMIoUqakky4WEs2jdCDOiBaMvPJHgZwT3DCxxgjTKerg3Fi5fadhiJ10CgzqGBsDQ7H0y
-	 mkFXjBCfwt+P2qf/kmMcSkQNNrbXdTLywkD861IJmMw/w/bSSXgLHpRVr4ugS5t7VJQ==
+	bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+	b=UHVDttrFt5ZhcJWifHx8V7gcLy/CbkvfKrQ54IqwZ77l5J1BvYI9jajMBn+DAYzRmvba
+	 GKxBnoQmZLQ7DKsLz7sN3fuAaMPffXeAc/lTW4WHgkKsMRHkOYfMdUbpQjVsltFx5S0Kq
+	 Fqqg09m9IWfAxFv1A7TLQ+hpPY3tdbHlmXxOMHIsIuy84Ga28SZnwsJh2QeIRgbQqIN/6
+	 xp1FLHgTTrlDZ6uEBJ77guIPrUz7AAbUBD6cxJNdzbjYwEIWVVkak/qhI2oa0yE/YBIOJ
+	 eoV/AhLxsBGJjx2HIGjU0gDc10tA6nzDcJjAamZ7edZXwlhYq/jgGKdY/DWRG8E31kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVfJAGPi;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A010D606A32E
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 21:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A010D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EB1606A320
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 21:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EB1606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVfJAGPi
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso5700990f8f.1
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 13:45:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so110694015e9.2
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 13:50:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796161519; x=1796766319; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796161809; x=1796766609; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yuynsYHqJ5FofM0b1iBmJNZlgg+GwQZFeXM/dlUy8no=;
-        b=WVfJAGPi1EGv80SLho/djqJfRjYiJqaQYuAOORb9jnEdhxjsACae9ITsSu6z7QV/SG
-         AJNLLyQDQcDTTsTgNivbtktBAKheaANzDNH12QSWhXl9Q5U7ImAVzv2daWnQ1/EWaEwz
-         7Kd1O+4IkRwv7KJ5Rfk+YUztT5aNxIXhn/xqINOoTFHpYnSJhvbWXn6ZFGjJdgIaUXzu
-         fqM+D9KGBiHiNeoIK0JbH9m8sKbcmHJDNOIiZlPRgTPQxK35Xm2qqj2sfncBhOt7c+MN
-         UjJi9egpSJWrlHdQDC2EriuCWVDcYK3Q3ZYV0RtJaqE59ueb53HCurjg3G5krFatxRPr
-         jUhw==
+        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+        b=KxxYGlfjKHfDtwnVA6vDwytyD9VLL+WnX6WzryZuAqavR+QEFHl3XCU/WHfPHa0aTh
+         cD6KvYZZH0xjbWie+J7Y8NCrViR/Jq13szS7UX87AWjXcpDQDqKiXjeVa5XZUcBOqBAX
+         w9viLrDSnecD7PHyg4ixryIitXpXMQz50TajfvTFr33CvXAbJwZjfQDHM2J6jyUaTEH5
+         kobKNuwnS2P/GU2a5G6ujzeUVA7pG73ZCh0Wu7dlf79nT60zzTNzLEV1kcsSUBuZWcNM
+         uWh5vo4dMTttqqhYH9zpkPVQBfGTQrG741goqRAR6vWWLY1rVq+/WkeNAVnkF/1KGQnz
+         dA/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796161519; x=1796766319;
+        d=1e100.net; s=20260707; t=1796161809; x=1796766609;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yuynsYHqJ5FofM0b1iBmJNZlgg+GwQZFeXM/dlUy8no=;
-        b=1V57JRPcCR1IBhGxoPZVe3FBrRClxQWMVXTBaS4BRxgGVVyEGbWGnYGYfsLhzDzhlo
-         LUInVux/l+iN8voD0mtBVWVizTDNn6C6eCs3qHpZsvUjfLsuFU7AKnkqniLohlE/WSkx
-         +DWjsC127wpKo1HgbCSWkBs/7y2rrRz3LKeas+YfMln0GBArGSG9CcBEDkTRCb++fZGg
-         9u1x4dN9hvLGk9nkxVr0Bmh6ZU/e1gALrm30Jzsu2/pZZes5sepDbGpGj+rxZ43dvizn
-         AL037ncvQIrV6R/m5EFmimw7phVrO1IIV3OgoIP0JUCnCg5/1OldSyN+9iZXPjnbRFef
-         kaVw==
-X-Forwarded-Encrypted: i=1; AL+hErGM8ANLxsHc80PyrdwKEVPihl5nzr3Ztui/GxnKbegyFUVJcXp3zVtevZi7vuCSPcB7UStiUQuPFic=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CzRMV+jRW79QJRTEpFHocY6b0m4PBjdO+eOdhoW01/Xp/DTAy
-	J9bryD6HZbG9MhCsP8VHFgiKThxARKza7HoQ4IudGA9/lH1eWd4pDkCB
-X-Gm-Gg: AZFdTZebbBX/Rq7LCpk3cCdY/zyHK/3wSOb1ds6ylnF/XTjOQkLi+FYbDMdvbjKHq3B
-	Lh1oFc/LG69+j7w8yQKihMxFyD5ajHZTe/aG7QtMK8+9PYaOq8crhOeBbDN4ZKdGetSF6//WXOb
-	wOXxsA1PavQLV8ncdZKxN/GMJitLAdu9/xEEVaa3RRMF0PNSDNRLUjkpkUcg4JcG7UqWULxA8/y
-	nY2YYTdVaVXBn3QU7KjyP9NqTnTUHQC8y2ycwmz3GZN1bANODkjiLoEvGYWg3hs8tFaQLx1GmQB
-	4my0jGDkl1PZJ5lUtodZh59Qs0hFjKiizqjABrF2nWXp7/y/LYm8wobCotwrq4fG+DGqWDfXAa3
-	T3zrduYm9bcEmcSc0F5cChVjeHCKG93Xm3hVi7DfBzLaeCsMF6Cq51sMstbi/yR7hEa+rT9L9y6
-	e7NtRDfOS4aNGrMEyFbjT6jHxEa8hy2+RrRnZ+/szP51Wee8dVyHcAuzbipUmAIHxACQwDtSbjq
-	xUpIS2ig9gXqFBUP1LHCZES4DKbMXfCkUZHf2xWWrAPRhS4h3Qqpe4rFTGcTGHX7zW/xwMrqclR
-	ffZElU1vm4+QaXwZFsAuOQ6WX/Fxmsi5jxdXBg==
-X-Received: by 2002:a05:6000:2893:b0:4a9:6c58:1799 with SMTP id ffacd0b85a97d-4aa56c442f6mr85439625f8f.13.1796161518940;
-        Tue, 01 Dec 2026 13:45:18 -0800 (PST)
+        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+        b=VOtNj4GCmf5yoFCQ0BBcc6xbk1zzKig6GEq2gF4j1BeJC5/gjLadN60pTQkpOgJt2g
+         Wpxbml0pPq6Iet80u1JNUm0Pdv4LLU2Re9xUbb4fNkaOAh/FhiFn5D60SgzEqbLOqzBg
+         ndE3V6dS01C81wVYxLpZhYzeuo6AXwbNxomWfrp9K0sTEHLOpZnQaGNVW7Ri/2luM802
+         MoxJQUVf7/QK3EHrzWmsVsxILrHWBKWOhddLaGwlUGc/UUULzb+Bo2LT/wsMdGa8RGJX
+         HQ0ZTu/ZWL2Iu1ugjYnLq5UBo0SjVxjCe4Qma7O2bbcdpceJ9PDOMrykg02hyePiKMgQ
+         p9pQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDro09glP2tlqdGw2ip3QG2wLNCLKqDSw7dfEJZRWwAtWUmj3ajVLLNQKgcYra+BZL2HgnK7dDpak=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zdncMw4dXrvkjzVCBJq3ry9lfzWdvchjtp5KcKRM//rspuPRS
+	DaIy76JyH+LaM/vlQYnBaNRJ5wk7B+YLnGXSL+KTHyLLV8HFpXWJHj2J
+X-Gm-Gg: AZFdTZe4F40e0Xn4fJqD83EQyO/UCOGKYF5QLbKyOt/mKrRrJSZ4izrcFS7s4GS2Od+
+	g71B3ohW7J6HPwHbvgyd5fvPi5++QUy9YuvwT0iJVCkGXpOlx8P+aj1srTMQHok733y5YjHPoVn
+	ERfyuGiw/w3HXLvwqPTbcR/dhZdQUyXoKj+3ijASPUdWWBpdH7MVcndCN4tXjEaX5LKUQqUJmqT
+	F/x+kHGycseIuLNHntI+JkwndVwxWB8zOSzj8Xdiw+8HGF/srnC0eRaraH8o71mdeM1nvegixoU
+	lQJ+lReWHoLlVBbMOaUEBJap1pCpQh/DI81KQu1UQ9aUnHrFAZWWT8k8Z38CiKOm7pukN4wvNp4
+	i43csEEN0DCXfW543eQOsxclDuZKMEiAqg41IZigr46Z/fanAriA/QVGd7F++5tBFOAzDuyFNwp
+	mNgJQYpSFCoj8yu+bt2vFVhVaO0eV9KNhqoqIkDPsFuKkQMtrpU2RCUvryP+DzteHIzLWhfcPEz
+	uwJfpMLR+mJf9BMNRjgKeoFZ9iNLWm8yFEhaCOLwX/0GU6avqfvRdK2Y+b/G42cfMwBdQOBkC6K
+	MHlGQPxid5un2jUkIzOEThGQLdI6tzWOrOSjLg==
+X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr724154915e9.26.1796161808855;
+        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
 Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm70604357f8f.7.2026.12.01.13.45.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1411313915e9.11.2026.12.01.13.50.08
         (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Tue, 01 Dec 2026 13:45:18 -0800 (PST)
-Date: Tue, 1 Dec 2026 22:45:21 +0100
+        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
+Date: Tue, 1 Dec 2026 22:50:12 +0100
 From: Michal Pecio <michal.pecio@gmail.com>
-To: Artem Dinaburg <artem@trailofbits.com>
-Cc: mathias.nyman@intel.com, stern@rowland.harvard.edu,
- gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
+To: Munique Feitoza <muniquefeitoz4@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: xhci: reject bulk transfers beyond mapped
- scatterlists
-Message-ID: <20261201224521.11feb037.michal.pecio@gmail.com>
-In-Reply-To: <20261201202438.32470.9674.04-xhci-sg-length-patch@trailofbits.com>
-References: <20261201202438.32470.9674.04-xhci-sg-length-patch@trailofbits.com>
+Subject: Re: [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI
+ controller on resume
+Message-ID: <20261201225012.35ce8d72.michal.pecio@gmail.com>
+In-Reply-To: <179614798712.33165.6390246372882963885@gmail.com>
+References: <179614798712.33165.6390246372882963885@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,19 +102,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue,  1 Dec 2026 15:24:40 -0500, Artem Dinaburg wrote:
-> A bulk or interrupt URB can request more bytes than its mapped
-> scatterlist covers. count_sg_trbs_needed() counts only the mapped
-> entries, but xhci_queue_bulk_tx() queues TRBs until the requested length
-> is reached. After the final entry it continues from the last DMA address
-> and length, so the controller transfers data outside the mapping.
+On Tue, 01 Dec 2026 14:59:47 -0300, Munique Feitoza wrote:
+> On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
+> 1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CRS)
+> with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
+> reinitialization:
 > 
-> A USB device can cause this mismatch.
+>   xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
+> 
+> Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
+> so xhci_resume() performs a clean host controller reset directly instead
+> of failing CMD_CRS first.
 
-Which one and how exactly?
+That makes little difference besides reducing log noise.
 
-That's a driver bug, albeit one which could conceivably
-be triggered by a nonconforming device.
+Can we know that no such chip is able to resume properly and this
+change won't break systems which work?
+
+Please check if commit 555040535119 (in mainline since v7.4-rc4)
+solves this - it has fixed similar issues on other AMD chipsets.
 
 Regards,
 Michal
