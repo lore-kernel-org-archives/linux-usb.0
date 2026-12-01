@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796145457;
-	b=0VSV3Xr1XqozPRmgYOL/heOjqjcjSaI+1DSR9x4rADbg8uebVHe9s5sM6dBhM1DHJByk
-	 kiWIo/y2+KoWEzsvyvc6Dpwki518J0A/7TXAwmeQCqxsTBtNm3rXvPs002jP0kx7mSEXF
-	 /jNKmZR/dZdEtkMH7Z4Auw+nwbDJA7iPsWKpoJwGLaSEojSf3QEZmACDmGUDfytmvMVkt
-	 ji542D+lH1U7vQynWsNVcDZVdche3/TlAV0RuXDurH2ztuEdk+EryrRY4bauBhxApqg04
-	 ITHI9c6njSluSJo/Foyt4l1RQD25WPoxOqKPkqy+YFXP7qSQEjznhKjXJikjQ+bSfog==
+	b=zUHje1bgVbT7a7mV8SGbtAxWQQN8bcGHXNwm34HrGI3rfpgJJO8B3vs5Qe+YFtPLIfFo
+	 OYgDZ6yAlMeIbWBAerLylgeTsQ45Ylz6MekV9zL1VOZ0g6GGIbZATV/uFcbLFV1ZEOE57
+	 IqPtszn9zGfKxVcoz+42BBopWogmEBQXGRsAyP+sYpMhl8tvTCS1XGKDk0bju1TLgfdxO
+	 xutqQ4zKVUhT6qhBwUkQ5xrJiFAFEMfyWL5kQsZ45g5RQ/lgf/Id4MFSTtaqLLkZgRtHv
+	 2EsTGwTb+4RowzTsJtrP54HJY+ZbdTrEIAISPNKlgFJ8bE3RYiutokUOEG6AKwv5DMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796145457;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
 	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Jkvu+WL+sUTs9MfKTRQT9i5cNn0grWD/1U4cG54rYok=;
-	b=h5X1qKTiPYXYX+wMh8IYAdE8vlRy9vHTwDm0tyobswaxdueY4ZYLhvxC1Ejh6JSeCGwS
-	 Vyem63KBPDLvV4NbhhsXgGSHHMzPlV3WrthvesMkufYoxwkM7RvsZrUBDQ9v0+sdh2GCI
-	 D7O6iPruNJ3jzr/zs3CfXT4Qm/WvAnQiSiz1nMD+PCHuMZD1tEJ0UVQB4cml63CyZkdVM
-	 1sXVUSEIaheyf6rMNwVFEYAA53+eQbZikJYOwZoftKUyeIyaFAmVoKSAaoRllqY1j2dNy
-	 gn91qtYwhZZDZuhns75br5YPKfx1NzFu/vQmPFMS335eF+K0VffJHl2u5NqRqHbr4Mg==
+	bh=uao3PTONP140ko1YHvzaBkFQkUYynJ6Jl8ueNkE7UxQ=;
+	b=UKEk6/wZL6wMELvW2AP6EXES9t/Mljcqfl2lKiodrqa9Nf4Gi0GIhuS3xCTzEuXVhZtO
+	 ykmt1GmC+PMMai7p5sPiY9PP4aS0CugEqoh6zDvUgZ74dbf5TUjvOe2KwDdPu8IfRm6jV
+	 AohFtF4ri52P9OpIufdwiR/tfPs4MAaP6QjF08XYf3WRR3Hi+mQQP3N/7oxer+neIt/2A
+	 aJaF/SxJzsQCoyp7BgS9kjPOkxarceMsNurGTjimXaXIkPmqhQsiWxxeifjjlx7O961tq
+	 oumoI8vkn4PdpDI94VVJo7UYP8VnKxOx8WFwxhrFQM/RbYDySGbOrP6LKPxd1MrBRpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=birger-koblitz.de;
 	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Vy2CsMNd;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z7ZPdwH3;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=ZHzwrd9w;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=HbBALe9M;
 	arc=none smtp.remote-ip=23.88.97.239
 Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D59E606A320;
-	Tue,  1 Dec 2026 17:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D59E606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D61C606A322;
+	Tue,  1 Dec 2026 17:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D61C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Vy2CsMNd;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z7ZPdwH3
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=ZHzwrd9w;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=HbBALe9M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
 	s=default; t=1796145455;
-	bh=55Z1oNXmEc27Dw4ChoGksQlGTGCCqVMWi3bOfNGgwVs=;
+	bh=OEjeOUmQa73pMi+E4UuF+XYmefmY6tW7DZBWtEoaLac=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Vy2CsMNdwpadvOWd5baxaIJTTSnLzFA85UcSN/pHXKaGBRfswlwYzWwKt0vo6rZf+
-	 msvach5TbMW41b/A2c1iaNur+qbkb+L9rVWZlaVDtUGrSW0wBMfZ07YCVKyHJW7Ziw
-	 5I4URwwmMALoqYrjqPnDMjzfhpHpeq2Pxy3M2WXWIExd6DMs7f29EXB2/OjX4RfF6w
-	 emg9wECJD4SI3V4PdQ5ep2KDEN6wsqeVu5ZqvDJ0bRO7jNvvXaBn42BNjnlWFu82T8
-	 1Q3yQZjbxJdO8dR0LPFBmauCBE+cGB4Rzj4ySEGpimBsazFM6oOaV/d/yUXdB5gP+6
-	 scyhWo0o3k7kw==
+	b=ZHzwrd9wJw79+WW3vh2xYK7zn/VcsGNK8Xc+TtUCoeqR9a8t7jZoBuj6Ua+XPMjmc
+	 jRuNZPTmS0mWDwEMBQU4oGP8hL08N9wSWFoyuMGDPwp1BCr35rtFmcGMMxK+5TRhgZ
+	 dTbCRoUci8jqOsh0+GELj4tLazpew0VmHVCj3FFJNDo9WirE2/YdI1CxNsopTV8MPY
+	 IMMKINkED1tw+6qjD2DHOaJPCAv1sftN+zX4Ph1NX+FodsX3wS0G0IpszaH0umE4wH
+	 RZkOX/8Rn7DbZS4oS1Ba42M67TL7RGUOoI+zZ1xllHIi2A5G5hmnakkVM5EA/9ZJVf
+	 Yjbj4R6Y461lA==
 Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 0B85E4A261; Tue,  1 Dec 2026 17:17:35 +0000 (UTC)
+	id C3C5D4A26E; Tue,  1 Dec 2026 17:17:35 +0000 (UTC)
 X-Spam-Level: 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
 	s=default; t=1796145454;
-	bh=55Z1oNXmEc27Dw4ChoGksQlGTGCCqVMWi3bOfNGgwVs=;
+	bh=OEjeOUmQa73pMi+E4UuF+XYmefmY6tW7DZBWtEoaLac=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=z7ZPdwH3NqlVhdQknAuxFupUdt8hNcwd+B+T8UFYJFYTMo5yJTcDFPr1RsopLZ5+W
-	 ansiiIMibQI8sJaxQbKg/0DXgnYedtSGGJZPyTmZ7FYQELo7nLyth9RrtWn/DY7xLB
-	 TcDkZ0fasUQKy/11oWCN6+9Sn2izfHhAUF0iT4EIs3xrk7FcIewIAn60ABCkHqWsgW
-	 cdFiYMqPFW3LnB1vbqsC1cz7wJi/JvWmTXeCMFRX8bKwk0S1cYLwP5sMdv8EBCe2c3
-	 XH6Tk95lKJ9zrUaI0RbEqs6quYYCj8lhHqXai8Y+/STDSN/bsIfVQwEI6RM/DlY39B
-	 hs/a/bU0RfBAA==
+	b=HbBALe9MeG7ptZzL3rATzStiKEjbD2HK7sRlH/t1az2rMxm4GC11Zcb1Haw8f+s+k
+	 FKpZj0A7zqkg5qLTbyDXkRNt3wCgdvzm09z9FpdQz0BPN0fLGZXgqy9wb/tJZfthrJ
+	 bUCh5R9/5CBHZ7yZYaEwT5zHrvlHhi7b8X5WQsfvEYf54yYM0fsQVmcvTkudMF+UMi
+	 Pr0LAJf6zrWvvxaS8J4IzsQYiwk4suYFPbLsM7jCXmq9jDAKAdNjmhuAKzo8uKPH2S
+	 mjL1ZKqtjBpR2ZfwCZb2SCWE4AwyQonQ1mIEaXmFfi0U/MoLA/imwb+2d6TPzQRZN1
+	 nDiqGcl7k+4oQ==
 Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 061D14A25D;
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 435A04A25F;
 	Tue,  1 Dec 2026 17:17:34 +0000 (UTC)
 From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Tue, 01 Dec 2026 18:17:29 +0100
-Subject: [PATCH net-next v3 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
+Date: Tue, 01 Dec 2026 18:17:30 +0100
+Subject: [PATCH net-next v3 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,7 +77,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
+Message-Id: <20261201-fcs-v3-2-6c355917b17e@birger-koblitz.de>
 References: <20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de>
 In-Reply-To: <20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -88,62 +88,144 @@ Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
  Birger Koblitz <mail@birger-koblitz.de>
 X-Mailer: b4 0.14.2
 
-Make reception of FCS on AX88179A configuration-dependent.
+Add NETIF_F_RXFCS and NETIF_F_RXALL features for
+the AX88179A and take a trailing FCS into account for MTU
+verification when checking packet length in rx_fixup().
 
-In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
-actually instructs the MAC to leave the FCS attached to the end of the
-Ethernet frame when sent by the USB-adapter to the host. This was
-tested for AX88179A as well as on the AX88772D, which behaves the same
-as the AX88179A in respect of this flag, as this refers to MAC
-functionality and the AX88772D is merely a AX88179A with a different
-integrated 100Mbit PHY.
-For the older AX88179, the behaviour does not change.
-
-For AX88279-based adapters, the flag must be set in order to receive
-complete frames, however, the FCS is not necessarily usable, as it
-is only part of the transferred up-to 8-byte padding area, and for
-some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-to the host.
-
-The AX_RX_CTL_DROPCRCERR flag has no influence on dropping of corrupt
-frames already by the USB adapter.
+Count dropped packets and those with incorrect FCS.
 
 Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
+Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
 Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
 ---
- drivers/net/usb/ax88179_lib.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/net/usb/ax88179a_devices.c | 52 +++++++++++++++++++++++++++++++++-----
+ 1 file changed, 46 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..353b3a74793084085c42c1068caf5922e0681ad3 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -352,14 +352,22 @@ void ax88179_set_multicast(struct net_device *net)
+diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+index 69095110e70435806a99274c50d79e86016ec9a0..04d8f37bc7ebef3f2e530cb41f403dca9d0dd7d7 100644
+--- a/drivers/net/usb/ax88179a_devices.c
++++ b/drivers/net/usb/ax88179a_devices.c
+@@ -717,10 +717,12 @@ static int ax88179a_mii_ioctl(struct net_device *net, struct ifreq *rq, int cmd)
+ static int ax88179a_set_features(struct net_device *net, netdev_features_t features)
+ {
  	struct usbnet *dev = netdev_priv(net);
- 	u8 *m_filter = ((u8 *)dev->data);
- 	struct ax88179_data *data;
--	u16 rxctl = 0;
-+	u16 rxctl;
++	struct ax88179_data *ax179_data;
+ 	netdev_features_t changed;
+ 	int ret;
+ 	u8 tmp;
  
- 	data = dev->driver_priv;
++	ax179_data = dev->driver_priv;
+ 	changed = net->features ^ features;
  
--	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-+	if (data->chip_version >= AX_VERSION_AX88179A) {
-+		rxctl = READ_ONCE(data->rxctl);
-+		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-+			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-+	} else {
-+		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+ 	ret = ax88179_set_features(net, features);
+@@ -780,6 +782,20 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
+ 		if (ret < 0)
+ 			return ret;
+ 	}
++
++	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
++		u16 rxctl = READ_ONCE(ax179_data->rxctl);
++
++		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
++			rxctl |= AX_RX_CTL_DROPCRCERR;
++		else
++			rxctl &= ~AX_RX_CTL_DROPCRCERR;
++		WRITE_ONCE(ax179_data->rxctl, rxctl);
++		ret = ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
++		if (ret < 0)
++			return ret;
 +	}
- 	if (data->ip_align)
++
+ 	return 0;
+ }
+ 
+@@ -852,8 +868,8 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+ 		    ax179_data->fw_version[2], ax179_data->fw_version[3]);
+ 
+ 	/* The AX88279 requires both the AX_RX_CTL_IPE and AX_RX_CTL_DROPCRCERR
+-	 * bits set in AX_RX_CTL for creating correct RX-URBs. AX_RX_CTL_DROPCRCERR
+-	 * is anyway set for all chips, make sure AX_RX_CTL_IPE is set via ip_align.
++	 * bits set in AX_RX_CTL for creating correct RX-URBs. Make sure
++	 * AX_RX_CTL_IPE is set via ip_align.
+ 	 * Also configure eeprom access parameters.
+ 	 */
+ 	if (ax179_data->chip_version == AX_VERSION_AX88279) {
+@@ -894,6 +910,11 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+ 	dev->net->vlan_features = NETIF_F_SG | NETIF_F_IP_CSUM |
+ 				  NETIF_F_IPV6_CSUM | NETIF_F_RXCSUM | NETIF_F_TSO;
+ 
++	if (ax179_data->chip_version == AX_VERSION_AX88179A) {
++		dev->net->hw_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
++		dev->net->vlan_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
++	}
++
+ 	netif_set_tso_max_size(dev->net, 16384);
+ 
+ 	/* Enable Transmission of Link Speed byte in interrupt URB */
+@@ -1039,9 +1060,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 	pkt_end = 0;
+ 	while (pkt_cnt--) {
+ 		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
++		netdev_features_t features = dev->net->features;
+ 		u32 pkt_len_plus_padd;
++		u32 fcs_trailer = 0;
+ 		u32 pkt_len;
+ 
++		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
++			fcs_trailer = ETH_FCS_LEN;
++
+ 		pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
+ 		pkt_len -= (ax179_data->ip_align ? 2 : 0);
+ 		pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
+@@ -1050,10 +1076,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
+ 			goto err;
+ 
+-		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
+-		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
++		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
++		     !(features & NETIF_F_RXALL)) ||
++		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
++		    pkt_len < 2 + ETH_HLEN + fcs_trailer) {
+ 			skb_pull(skb, pkt_len_plus_padd);
+ 
++			if (pkt_desc & AX179A_RX_PD_DROP)
++				dev->net->stats.rx_dropped++;
++
++			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
++				dev->net->stats.rx_crc_errors++;
++				dev->net->stats.rx_errors++;
++			}
+ 			/* Next RX Packet Descriptor */
+ 			pkt_desc_ptr++;
+ 			continue;
+@@ -1063,6 +1098,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 		if (!ax_skb)
+ 			goto err;
+ 
++		if (!(features & NETIF_F_RXFCS))
++			pkt_len -= fcs_trailer;
++
+ 		skb_put(ax_skb, pkt_len);
+ 		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
+ 		       pkt_len);
+@@ -1216,12 +1254,14 @@ static int ax88179a_reset(struct usbnet *dev)
+ 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
+ 
+ 	/* Configure RX control register => start operation */
+-	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+-		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
++	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+ 	if (ax179_data->ip_align)
  		rxctl |= AX_RX_CTL_IPE;
--
-+	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-+	    data->chip_version != AX_VERSION_AX88179A)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	if (net->flags & IFF_PROMISC) {
+ 	if (dev->net->flags & IFF_PROMISC)
  		rxctl |= AX_RX_CTL_PRO;
- 	} else if (net->flags & IFF_ALLMULTI ||
++	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
++	    ax179_data->chip_version == AX_VERSION_AX88279)
++		rxctl |= AX_RX_CTL_DROPCRCERR;
+ 	WRITE_ONCE(ax179_data->rxctl, rxctl);
+ 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+ 
 
 -- 
 2.47.3
