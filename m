@@ -1,51 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121385;
-	b=qeu+tNz1LsdhWXWsaPqY/pdM6xdgXeEQCcn6y+n2OW7ylWstmL+kRvyt3eyWXc8MJIlz
-	 XXnvVK5V2typ/1FDQ76sFp4UfVY9EXl+GRCrWJUHvU+OpjleiOiTjhpFeDPykFz+I7jca
-	 72V0Ce0vxYshmS46jGZdSTNcrjlg4La3XwqBSn4X/GpAur41cDhL4dW8Q7fb6Mp66cunr
-	 MllUfy0fJWKvc9h2h2nar4sbdprjIItgKszea1iQv41dhjRoIgFxLYhgR71AKQzPl9VUV
-	 n6oXOMtvP4MXeFokvP3+GVtYCZmPjKORdoIKziBG1VnWTmCN5QqEzb51vV7M7qsedtg==
+	t=1796121688;
+	b=lZikTe2haO1XiNRKNEA1Cl5GFo6hv0VzlxtIHrKldtsI3mOrbQ7PHy943rKvLLaUBG+2
+	 Q/hvg54jntEuTpEUd9uHhjpL1IMJxWxwx7m+3guSAXGGwDygJ+E2ZReMTKi4C/4Bp7BBT
+	 4rRBkVU/SOdyNl+0s0yqXQaYAcSACwxO24cbQriBnA5F/xKv2jBloyOErnZcmXAACE+LS
+	 YA4/Tmsk9LDmpX+DdWPAMj7tMDV0LL2dlxqg6V6VmZuDcGAK/HUHAjCAPS7kOF5kPdtBl
+	 swY838O6OqcgVASqWizrGsm5MxQZtWLh8c28jdgO4vOL+j6ZSdhS26xG4Gbf8Te6lxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121385;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nAc2USzrEn33KeNfKLg+b/WlubZEtGul21VTPzTZ6QQ=;
-	b=aM9IELTThHfMU0dU3uZoWbaYKFVibGLT2j+2DDIl7SYCUU24GVHIAbYhsDbRfSyd0JXK
-	 iW9qOGKjRoj3XxpvrsXAQazURJEP1EGEjkEk+lXS2ahb8Zd4qrYq//4ywZ4uk4h28MNUb
-	 ZccQUlsA4EcNX6CjERBKg1i1AN4m+JRq32MB7hiYww9wzpTNi9NJVJ4Y3kLgMoksnAPpu
-	 wcYf203yEXjJ8FO/3x4Zfz5VQvPteuv6hE+Vvx/UilVkptR230Q5PIQ+tgUcTNL9HDGUL
-	 4Jl6uNkX/wnyG4/JKdskPMTasrqBhr0Gu8np67ZekLHUgiZzE7VbtR+F1dNsO0soOXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121688;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=sR1aIgiCnRcmZW3QgFD0GKCVAvaC1F8uCTcxTSHbUyM=;
+	b=g0Y+ELUXODqn8v24DdQ2qxJx2IAJOuOfigXnWcRmpKx3p+waJyIGqjynY2Qdus/tfUDt
+	 Tg+IvUqGRs8ohb0sURzAvKfV0LXwEGbaTLGbEfqvGNWc45ioHcVZwR17PtiObysfZasvI
+	 gNB+H5iyfE9HT0k9heyXurKTfy8KlFozY1wr5lNmersa2lNE8+zxLgk/QxWlehkqGjZYJ
+	 Sq4Ns+nIbqodBnP2dKwXqKw34R/AgM0DN7Y5Cizuy74Aks9f0QOwdvH+kUg75xDXGwiN4
+	 P2YU7Yi/KX7Uo70xg6Tikfz4FTw6mv6id53e2YhhaOz7/5KC00Vn6DOywRMijcevovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yc/SV5k1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="YO//s0vG";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CA7606A32C;
-	Tue,  1 Dec 2026 10:36:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69888606A333
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 10:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69888606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yc/SV5k1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2391F00899;
-	Tue,  1 Dec 2026 10:36:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796121385;
-	bh=nAc2USzrEn33KeNfKLg+b/WlubZEtGul21VTPzTZ6QQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=yc/SV5k1XDS2j2L+1d8YkXsB1xKk3wZHgD0rlihd2m3smCQae6r8VBJKGGoyUcbWR
-	 Gel0CToWKzemxqrD/IhzVl9xNQ8jY+QFPXDOHOQgHocrEjPHb3EoL7O2FT2XFd7i0q
-	 t9NpQXSasY70JjrQ1pp3Ip3nXBaLPxVUbk2PSFgs=
-Date: Tue, 1 Dec 2026 11:36:22 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH 17/19] usb: renesas_usbhs: unlink the URB if it is not
- queued
-Message-ID: <2026120111-doorway-t-shirt-f071@gregkh>
-References: <20261027-llm-usb-v1-0-b9751ddb9c7c@linuxfoundation.org>
- <20261027-llm-usb-v1-17-b9751ddb9c7c@linuxfoundation.org>
- <sashiko-outbox-186834@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YO//s0vG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sR
+	1aIgiCnRcmZW3QgFD0GKCVAvaC1F8uCTcxTSHbUyM=; b=YO//s0vGcsV/x5CyMV
+	mXF6UHKP3tXzsFkYwUzhqPZjDiA8zIYvJdKvT/fc1FZ9P1goVJ5t8YnJeJzMTjAn
+	g20z3mQs90UkCm4PRR3U++65PfG+V8ohIt9AlIC4GHzpUVXfEs40ugDvW9OuCoyW
+	zRzzGnIFJwzUth3JLU/kqey2w=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3X8bSow5rBggYLw--.15394S2;
+	Tue, 01 Dec 2026 18:39:15 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	haoxiang_li2024@163.com,
+	X.Xie@freescale.com,
+	arnd@arndb.de,
+	leoyang.li@nxp.com,
+	balbi@ti.com,
+	sebastian@breakpoint.cc
+Cc: linux-usb@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH] usb: gadget: fsl_qe_udc: Fix gadget lifetime and probe resource leaks
+Date: Tue,  1 Dec 2026 18:39:11 +0800
+Message-Id: <20261201103911.3309038-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -55,98 +67,110 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-186834@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X8bSow5rBggYLw--.15394S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48Gw4DGrW5JFWfWw4kJFb_yoW5ZF1DpF
+	WkGayUtrWUAFWvva17Ar1kZ3WFyws7tryxKr4xKFWxZ3WrX34xXr1Utr1ayFW8XFW8uF42
+	qanrK3WrtFZ7ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U16wtUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7RR8HGsOo9RQhAAA3f
 
-On Tue, Oct 27, 2026 at 03:27:21PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
-> - [High] usb: renesas_usbhs: new_udev leak in usbhsh_urb_enqueue() on queue push error
-> --
-> 
-> commit 3025db27a621582451ab2718c744f405f863e1c5
-> Author: Josef Bacik <josef@toxicpanda.com>
-> 
-> usb: renesas_usbhs: unlink the URB if it is not queued
-> 
-> This commit fixes usbhsh_urb_enqueue() to unlink the URB from its endpoint
-> and detach the pipe when queueing fails, preventing list corruption and pipe
-> use count leaks on enqueue errors.
-> 
-> > diff --git a/drivers/usb/renesas_usbhs/mod_host.c b/drivers/usb/renesas_usbhs/mod_host.c
-> > index 0652525d06fec..bdec4eaf34027 100644
-> > --- a/drivers/usb/renesas_usbhs/mod_host.c
-> > +++ b/drivers/usb/renesas_usbhs/mod_host.c
-> > @@ -987,7 +987,7 @@ static int usbhsh_urb_enqueue(struct usb_hcd *hcd,
-> >  		if (!new_udev) {
-> >  			ret = -EIO;
-> >  			dev_err(dev, "device attach failed\n");
-> > -			goto usbhsh_urb_enqueue_error_not_linked;
-> > +			goto usbhsh_urb_enqueue_error_unlink;
-> >  		}
-> >  	}
-> >  
-> > @@ -1020,14 +1020,22 @@ static int usbhsh_urb_enqueue(struct usb_hcd *hcd,
-> >  		ret = usbhsh_dcp_queue_push(hcd, urb, mem_flags);
-> >  	else
-> >  		ret = usbhsh_queue_push(hcd, urb, mem_flags);
-> > +	if (ret < 0) {
-> > +		usbhsh_pipe_detach(hpriv, usbhsh_ep_to_uep(ep));
-> > +		goto usbhsh_urb_enqueue_error_unlink;
-> > +	}
-> >  
-> > -	return ret;
-> > +	return 0;
-> >  
-> >  usbhsh_urb_enqueue_error_free_endpoint:
-> >  	usbhsh_endpoint_detach(hpriv, ep);
-> >  usbhsh_urb_enqueue_error_free_device:
-> >  	if (new_udev)
-> >  		usbhsh_device_detach(hpriv, new_udev);
-> > +usbhsh_urb_enqueue_error_unlink:
-> 
-> [Severity: High]
-> Can jumping directly to usbhsh_urb_enqueue_error_unlink when
-> usbhsh_dcp_queue_push() or usbhsh_queue_push() fails leak the newly attached
-> new_udev slot in hpriv->udev[] and leave a dangling pointer in
-> new_udev->usbv?
-> 
-> When the first URB is submitted to a newly connected device at address 0,
-> usbhsh_urb_enqueue() allocates new_udev via usbhsh_device_attach(), which
-> claims a slot in hpriv->udev[] and sets new_udev->usbv = usbv.
-> 
-> Next, usbhsh_endpoint_attach() attaches ep0's struct usbhsh_ep to the device
-> returned by usbhsh_device_get():
-> 
-> drivers/usb/renesas_usbhs/mod_host.c:usbhsh_device_get() {
-> 	...
-> 	/* if it is device0, return it */
-> 	if (0 == usb_pipedevice(urb->pipe))
-> 		return usbhsh_device0(hpriv);
-> 	...
-> }
-> 
-> Because the device is still at address 0, ep0's endpoint is linked onto
-> udev0 rather than new_udev.
-> 
-> If usbhsh_dcp_queue_push() or usbhsh_queue_push() then fails, jumping to
-> usbhsh_urb_enqueue_error_unlink skips usbhsh_urb_enqueue_error_free_endpoint
-> and usbhsh_urb_enqueue_error_free_device. When enumeration later aborts and
-> usbhsh_endpoint_disable() runs for ep0, it only sees udev0 and calls
-> usbhsh_device_detach(hpriv, udev0), which returns early without detaching
-> new_udev:
-> 
-> drivers/usb/renesas_usbhs/mod_host.c:usbhsh_device_detach() {
-> 	...
-> 	if (0 == usbhsh_device_number(hpriv, udev))
-> 		return;
-> 	...
-> }
-> 
-> Should this error path jump to usbhsh_urb_enqueue_error_free_endpoint (which
-> also calls usbhsh_pipe_detach() if a pipe is attached) or otherwise ensure
-> new_udev is detached?
+qe_udc_config() allocates an endpoint parameter block in MURAM.
+However, failures in qe_udc_probe() free the controller without
+releasing this block.
 
-This review is correct, I'll go fix this up.
+Furthermore, usb_add_gadget_udc_release() drops the gadget
+reference on registration failure, potentially invoking
+qe_udc_release() before probe has finished unwinding. This can
+result in a NULL pointer dereference in complete(), use-after-free
+and double free. A similar lifetime issue exists on removal.
 
-greg k-h
+Initialize the gadget immediately after qe_udc_config() succeeds
+and register it separately using usb_add_gadget(). Release the
+initial gadget reference only after the remaining resources have
+been cleaned up on probe failure and removal.
+
+Found it by self-developed static analysis tool. Compile-test
+passed.
+
+Fixes: 3948f0e0c999 ("usb: add Freescale QE/CPM USB peripheral controller driver")
+Fixes: d77c1198666d ("usb: gadget: fsl_qe_udc: convert to new style start/stop")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+ drivers/usb/gadget/udc/fsl_qe_udc.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/fsl_qe_udc.c b/drivers/usb/gadget/udc/fsl_qe_udc.c
+index 603c77ff129f..bca063882863 100644
+--- a/drivers/usb/gadget/udc/fsl_qe_udc.c
++++ b/drivers/usb/gadget/udc/fsl_qe_udc.c
+@@ -2461,14 +2461,14 @@ static int qe_ep_config(struct qe_udc *udc, unsigned char pipe_num)
+ static void qe_udc_release(struct device *dev)
+ {
+ 	struct qe_udc *udc = container_of(dev, struct qe_udc, gadget.dev);
+-	int i;
++	struct completion *done = udc->done;
+ 
+-	complete(udc->done);
+ 	cpm_muram_free(cpm_muram_offset(udc->ep_param[0]));
+-	for (i = 0; i < USB_MAX_ENDPOINTS; i++)
+-		udc->ep_param[i] = NULL;
+ 
+ 	kfree(udc);
++
++	if (done)
++		complete(done);
+ }
+ 
+ /* Driver probe functions */
+@@ -2493,6 +2493,8 @@ static int qe_udc_probe(struct platform_device *ofdev)
+ 		return -ENOMEM;
+ 	}
+ 
++	usb_initialize_gadget(&ofdev->dev, &udc->gadget, qe_udc_release);
++
+ 	udc->soc_type = (unsigned long)device_get_match_data(&ofdev->dev);
+ 	udc->usb_regs = of_iomap(np, 0);
+ 	if (!udc->usb_regs) {
+@@ -2579,8 +2581,7 @@ static int qe_udc_probe(struct platform_device *ofdev)
+ 		goto err4;
+ 	}
+ 
+-	ret = usb_add_gadget_udc_release(&ofdev->dev, &udc->gadget,
+-			qe_udc_release);
++	ret = usb_add_gadget(&udc->gadget);
+ 	if (ret)
+ 		goto err5;
+ 
+@@ -2614,7 +2615,7 @@ static int qe_udc_probe(struct platform_device *ofdev)
+ err2:
+ 	iounmap(udc->usb_regs);
+ err1:
+-	kfree(udc);
++	usb_put_gadget(&udc->gadget);
+ 	return ret;
+ }
+ 
+@@ -2637,9 +2638,8 @@ static void qe_udc_remove(struct platform_device *ofdev)
+ 	unsigned int size;
+ 	DECLARE_COMPLETION_ONSTACK(done);
+ 
+-	usb_del_gadget_udc(&udc->gadget);
++	usb_del_gadget(&udc->gadget);
+ 
+-	udc->done = &done;
+ 	tasklet_disable(&udc->rx_tasklet);
+ 
+ 	if (udc->nullmap) {
+@@ -2679,6 +2679,8 @@ static void qe_udc_remove(struct platform_device *ofdev)
+ 
+ 	iounmap(udc->usb_regs);
+ 
++	udc->done = &done;
++	usb_put_gadget(&udc->gadget);
+ 	/* wait for release() of gadget.dev to free udc */
+ 	wait_for_completion(&done);
+ }
+-- 
+2.25.1
+
