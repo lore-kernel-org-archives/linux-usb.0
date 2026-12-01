@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122632;
-	b=hbMjWH9wvblhsWnm1aI95vcJqAyd3FXW+iZcJJa9GQaeia3tdxHxzN4HztCn2lmiB7ck
-	 xjRO6+GhVTp0GkvMCeXH2hUVK7SkgHo+XZ8SWb+HiZSkWJ0Mc2SqxlLwjPzpYLomdg+1R
-	 4aFp8rVBufOUskt5N/Av5cS6idgt7t82Euppug9mOFlBYs4eneg/1ux6zWX6GzIpuyo/z
-	 Be7AJJUfkCArqk5/Z1jW9yPFCPLaXb41v6Nu52NC1zAluUqRDRKpHDTU2zTUyK+sHsmfs
-	 OOyWcRvgvVeyLW+VRZD3QqJAy7HWQGeEMQMiQMvw77J21NCu7BJNDoqgaASXvyJJYkQ==
+	t=1796123517;
+	b=m/72Xz948UNLOhzN04iGSLEbnPr0XzViZBL11aduaZPDRkDCKvlV/Y/l1LbkMT+dPMX9
+	 Hyxu3nDDiFa6LMIPp4SPBT5yKcVvyic8iwuEpHbhwvpWLc63fv008Ag5buJsp1HBqie0C
+	 2jD+3/bW/FmSndnWq7MmIBrpADQX5WAG/b19jtdU42nvR3SBHnWKw066KIxJx5m0ytXcb
+	 787QfFADlYMHdaLixq+2i9pcnF+FM3FGoZxQUr89O4x0eam1kxYv5ZCHegSAa63PuNfn8
+	 j3OX0mBuSyo1ZfERj6CNliv3pjcEqFVQRffEE3lXT+LnD5q7xxYQYIoOnDYtp4f2wHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122632;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jqlFFBBI/Yf/reBwk6ebFRp7L3XfXvahvQOMh6BBE0c=;
-	b=O+z2knMb8AEDsSfPwLfMorUurHgz4JwDe+by4pVWIrVUQd7PoTkydOckK+mIloqjJNB2
-	 FuNECoJUQtnt35dLs7IfjkGlDR7hqUggVToGrJ+DY4jdjRSaDlZsqd147uT5x3dvHJKOT
-	 Q/NefdAulBpN+TME82lxlHQHSuFln8hrHcYqlbe6CkVS8Mvjktoi38sFTyKrzP1ScyXoB
-	 gE/Lm9oU3aut3ne8DO4PQoQDEc0NnfnoWHUI/RmDflHI4w1Vi0Z0ze754p/KHNPMW+n3a
-	 6loP9nq60Q/y7ls8AJK9caP16orxnJwV+HeRvtZR2XAzakvsPPbDBAfltkEGDFxM7qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123517;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=KLPw3zyOvc5fx4FJfU/lloxAFE/T0CcRZML0z6ALfRc=;
+	b=Ptxt9pduImsPCyx5zno5YTd1rcHg9usQJw4Lhrh4s7woWg88bDLzkwcVfwtqO0T02URz
+	 37fku6BjDEH66HIuuUn1W6f9hwFcmPeWKCBYuv9WRaC0DlEyvgdG5vuTRT6GtUXwT6FVA
+	 KvI6XaYxeDRymPXa99sJ1iOuOmT5Sp30FU1bJkElibf7sdK3xKz5jzlFUfUhoB0ryoBgw
+	 9Rih2AG+CAeruhbvh7bA3rN0ChLDWjChOijXVNbzMYPQ27mtYcC1rWrz+dkKebkg7kMj+
+	 x35pgAcFOWIrc7TutBYfGoqkBCW43Ncm4n/ChllV+KRIDlcoasfy4M04R2diwSbQo7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFsnP7tg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE45606A31A;
-	Tue,  1 Dec 2026 10:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2218A606A32A;
+	Tue,  1 Dec 2026 11:11:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2218A606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFsnP7tg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B191F00893;
-	Tue,  1 Dec 2026 10:57:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796122632;
-	bh=jqlFFBBI/Yf/reBwk6ebFRp7L3XfXvahvQOMh6BBE0c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lFsnP7tgu1FpmwVo3MiNwXstRGRlfNuogCvueVLqYdUwLEMYN9g2hk6NWOg7WR+6I
-	 +lDl5kasHIohiInUIFzeXyqIRGMB5S3T2QKdEUq1dE8Nl+TerGT7UhOThI5D6tafuS
-	 mPqGKIh23BUf0sLb17Jp9BqxC+gaYqS83MQxOP5I=
-Date: Tue, 1 Dec 2026 11:57:09 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Amit Sunil Dhamne <amitsd@google.com>
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	linux-kernel@vger.kernel.org,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	stable <stable@kernel.org>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 12/19] usb: typec: tcpci: don't act on unread alerts
-Message-ID: <2026120112-payer-mascot-0528@gregkh>
-References: <20261027-llm-usb-v1-0-b9751ddb9c7c@linuxfoundation.org>
- <20261027-llm-usb-v1-12-b9751ddb9c7c@linuxfoundation.org>
- <d1557c0a-e82a-4eb6-bc91-d8106e1961f2@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV298Rz49Kv;
+	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796123498;
+	bh=gKpM+lk4FRvgG15LnigoYyISFgFucZJPo0c8qR/IOzM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L3YbvA1wQCzh+I3yYOSumifzrXaxItiaG/gK+ADFbvFMSDFUSAJGBP7+yr9oiENWT
+	 7ltumRm3/iRz7kpwM51Z22ZCPITd0W4HiLZjSL5a2VlnBLlFou/4tUQWGQFEqCUhFt
+	 6RjEyhmlpNRQVpgVdpsnd2AtP8mw81kXqTayey64Zf3R4/bU7WaKZ7H9aK1qtHy2E8
+	 mtP/p8R3M7HtzNgOf7rWI6bgaLUzduYI779u3VDzZGYJ7OuTmpmfED+MzHwe4l0QM/
+	 hbaRAjJW64hCiU9ZQ9h0XW9trahU8QSFMhOkvUfxnFALMSaf1pax25uyPNNGA54lkb
+	 NzJTa3nvPYHnw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV1R6Gz43KS;
+	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdyrS0Qd4z8v4Z;
+	Tue,  1 Dec 2026 12:11:36 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6734E5FA43;
+	Tue,  1 Dec 2026 12:11:27 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <ff4ee037-699f-4397-a9bc-d7db84143d62@leemhuis.info>
+Date: Tue, 1 Dec 2026 12:11:25 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,48 +79,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d1557c0a-e82a-4eb6-bc91-d8106e1961f2@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
+ audio probe on Fedora 7.3.4
+To: Takashi Iwai <tiwai@suse.de>, Flavio Giacchetti <flv.giacchetti@gmail.com>
+Cc: michal.pecio@gmail.com, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org, regressions@lists.linux.dev, oneukum@suse.com,
+ tiwai@suse.com, perex@perex.cz
+References: 
+ <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
+ <20261125203211.76029bf0.michal.pecio@gmail.com>
+ <CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
+ <20261128064331.7324a947.michal.pecio@gmail.com>
+ <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
+ <87mrqpz4bu.wl-tiwai@suse.de>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <87mrqpz4bu.wl-tiwai@suse.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179612348785.425345.5752844431557606732@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 6734E5FA43
+X-NC-CID: ST7lNNjYu6yGGCHBL5C5+iI5DFDp9bZdoqOBqFGoX7WiGEtER8I=
 
-On Mon, Nov 02, 2026 at 02:23:57PM -0800, Amit Sunil Dhamne wrote:
-> > +/*
-> > + * An edge triggered ALERT# does not fire again while an alert is pending, so
-> > + * don't give up after one failed transfer. No alert if it cannot be read.
-> > + */
-> > +static u16 tcpci_read_alert(struct tcpci *tcpci)
-> > +{
-> > +	u16 status;
-> > +	int i;
-> > +
-> > +	for (i = 0; i < 3; i++)
-> > +		if (!tcpci_read16(tcpci, TCPC_ALERT, &status))
-> > +			return status;
+On 12/1/26 11:24, Takashi Iwai wrote:> On Sat, 28 Nov 2026 13:37:17 +0100,
+> Flavio Giacchetti wrote:
+>>
+>> I checked the historical kernel logs for both questions. The same X3
+>> (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
+>> interface 1 on these Fedora kernels:
+>>
+>>   7.2.15-200.fc44: 4 boots
+>>   7.3.3-200.fc44: 10 boots
+>>   7.3.3-300.fc45: 6 boots
+>>
+>> I found no disconnect or re-enumeration of the X3 in those boot logs,
+>> and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
+>> was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
+>> high-speed comparison. I have not yet reproduced the failure on an
+>> upstream build or identified the first bad commit.
+>>
+>> In the meantime, would you and the ALSA maintainers consider a quirk in
+>> snd-usb-audio limited to 041e:3264? The setting I have been using is:
+>>
+>>   options snd_usb_audio
+>> quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
 > 
-> Retrying immediately on a transient bus failure is unlikely to help. Add a
-> small delay before retrying. Please keep in mind the Type-C/PD deadlines
-> when selecting a delay value.
+> If that improves the situation, then why not.
+Still: Flavio, could you please check if 7.4 is still affected and
+bisect? I fear we are papering over a problem that affects other
+use-cases, too.
 
-And what are those deadlines, 25–195 microseconds?  I'll put in a short
-delay here and see if that does anything...
-
-> > +
-> 
-> Please add some error log here to indicate consecutive alert read failures.
-
-Really?  We don't want the kernel log to be spammed by broken hardware.
-What is an error here going to help with?  I'll put in a debugging
-message, but that should be all that is needed.
-
-> > -		/* Read complete, clear RX status alert bit */
-> > +rx_done:
-> 
-> Worth logging when you're dropping RX packets (due to ret!=0) given that the
-> tcpc has already sent a GoodCRC.
-
-Ok, will add a debug log message here too.
-
-thanks,
-
-greg k-h
+Ciao, Thorsten
