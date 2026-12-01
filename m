@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147900;
-	b=IFHs2jC2ZX93DwDphWUXrcWYx26A/H6bxIks0nnO1vO51mAmG7OhJrZ8gwyDA0FuS5Cx
-	 KbS4xviCXvoLSFju0zjqEkL85tcrR53MVbeTo+WUrC+zQPXx/TtIM07BmvWfVoJX34WXG
-	 xcp/x266pe9pEI3BSPu5njFCy1cyVAf3Gs+35FfmFA1ZGaP+wccMYln7W1sU2eiAHrcXA
-	 3Giw4sLtdZwxO7e88+UIcI/7JMDs0TPg2a3AOFRQEBieMoyyNY1LoxhfDRubgA6+w8R3G
-	 6UyeHxpPcPznT6KabQbYtZMSj6flzLDNQcUyhtM8cIY+s2k4MXVBN3YGOH9jFywX7uQ==
+	t=1796147992;
+	b=1liNg2sMJus1Lw0rtC4j+pFi5K7WnYgFfCzAxoNyuG4Np+o28+tELB7VspytVFcBmy+o
+	 XzgtpJ/7X2Uv0wtRfhOZ2EoogNKyjfBxPakgfgawU41Gc2QrlNoAVNlwYk4fkRbJMQRj+
+	 CSMPOmBT1j2C1LhsmhNvFdQQVvPSVRoerC+p9pOANNqt45PlHV5QwwjBh8RQbNBtX0rDa
+	 cB/BLKJ4lODOwFOxvU9MMwaDEVwD7pRh6dUIuSHyaWlRj4P4OmsbLXfUBicaMQG0YaM+f
+	 8s1ymymiIM8X16wJ8ZvVqLRHUOO8NDqLQjRRIfoBrOvzfMn53ZN85oeE41rEva3QE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147900;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Xe19ZJIUKSRT1m6sOCLtV16DOjDFIEmUIpru9b7xKJQ=;
-	b=ym3gpmIRw9bWiJ1B3OYEmlafXfcRSLexDHIuSpQtFyd0gjvg9Uqa9K83kiK6Ga8f16lP
-	 wYNXMxEVjoYoJLAngylYTy2/YH3PAzn27VxbCjCUH9thEorSNZmQif+OFJLZvzzL9l3F2
-	 7U0hL+SbtRfusna0gB43U7nU/xpY+MKhILqeJCy9rL6ID34Z+XY4y80oPaldfqlmeak5O
-	 QagCCFQ+lMXx9RVhGgu3O4yxIuiSSdt/VD8M1y9vJ/YrHdlB3B1kDWJx3ayoXVMq1I8Of
-	 u1apAps2WBgDyRWiBJkK77g5RaAXthy7hrqQddp7NFuuOXbpEinh218QtOBm0mXkznw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147992;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=fL+yf8C/POnPHBe/R2UlUnIHn2Lattjj8H8sEUNOyuM=;
+	b=n7JYfNeqET6la9Hgno8XwhbAsHv9tg0T2+JRLemVSeS4tslVxaajvOJDHvWu3436o4qu
+	 pIFYZ7Og6AZS5xa0wHAFljGKycunSNUpbvd2Jf+3pmmdVDRrUV6UpRZRj2HMXOk58J6Gd
+	 pQm25Ni0k6X6zZYvNQQhZFvE0c7kCfR2UQgSi1vQhwMsFnAlB7N2iRiNA4pbIq9p4Wu0w
+	 95w7kfe/B5i09wK/T/xGrkEamhclu4kYXDtlHZGBwnKlAHapmtcxpO1YTMvK02WKYHPkH
+	 zeZIuedjKA57Pp6heju4u2b4Q9xJauSvXd+CC0hnHTvhxuG2hdTRG0NK26P9X9JCJFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=packett.cool;
-	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh;
-	arc=none smtp.remote-ip=95.215.58.55
-Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wh35UulE;
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBF4606A325
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 17:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBF4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E695606A31A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 17:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E695606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh
-X-Envelope-To: linux-usb@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/74EB8mnnnmMnfHZCM+jZVfaqjV388LTtcLZN+jXiDA=;
- c=simple/simple; d=packett.cool;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796147896; v=1; x=1796752696;
- b=Lr66HLxhLW2s0lz8amkn40IJxG8wNWJSjI22YusbAjSsX8azUl693b1dwEQ6G6g/BUa21BHM
- ZKq8oDrtS4ywQgRN3Dw6fFL3VzTW1i/qJZktD3X+rGPh1ZXBmj2nwnMie7D8efqQJg+XCWMvPDC
- UOhW9FOSjU5Md+PpMwc5gA5/4CxKCWgQyQZWxCjboVZ+Qh1Esepw3Iyzqi4rty/yKXsG/t6dGqu
- Mte03tTt0wx4JFDOHbVBDSLrCtDryLh5y1QKzJupunVGmjq9wKXQVGgbgSdgdDWCAAMqFEmYYUE
- T/xXxk6gX8TWM6yHzfN4+sJEUeVEaJCrFXx/fVg0fLeqQ==
-X-Envelope-To: linux-usb@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 273f106e7cea212e;
-	Tue, 01 Dec 2026 17:58:16 +0000
-X-Mizu-Trace-ID: 273f106e7cea212e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8ce228b8-b148-4454-866f-64099c34e9ac@packett.cool>
-Date: Tue, 1 Dec 2026 14:58:08 -0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wh35UulE
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-77bf892b496so4292796137.0
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 09:59:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796147991; x=1796752791; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fL+yf8C/POnPHBe/R2UlUnIHn2Lattjj8H8sEUNOyuM=;
+        b=wh35UulEXIVUSztpntOexb6xuYaO7aM5WpjMmQYwS7gE9iDo/77csRNbGaIt6J6RPW
+         lOd8o+zlPEiXqBYTohrUedHhHr6hvvYseSyWQYki7DG3AKMzqRe+GQY02mBv9NQ/j9cB
+         BJFAcO2C09AC6mE4ZQy1J2gI1/Xrw1BOUJ/NPjdgSpeCNzL7wJa37WR+nmCCy+uL+Ze4
+         P1mHcOn8n8UPV09pRooXWfDyXp+BmgB+jsdxFKWWe/ZgwpaTejUPVKRaCoW8eLif6eWn
+         6vXOLlj6cat6KafS30WLSzCbwGvOw1Q6cJ1RAPF5CJ68DgA4og7sXV5GxcO774OSaHJv
+         waPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796147991; x=1796752791;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fL+yf8C/POnPHBe/R2UlUnIHn2Lattjj8H8sEUNOyuM=;
+        b=DHAv1a6r8vc3LrTzAYw+eqnNAShLgipNx0remw+Z9c6yJKiywWICZuGdbptmjBju4Y
+         F8ZKoWexrZXnBPidGB7X/4dST1cdeavD5vaqAqr1MDe08OkCnWPIWWPvNpeKxsMAgYPK
+         fyz/LRtG9pRAwmts553aRhBSvEWRpojU5a9bwZiNTyCUT2G4nLRq2Zdm4d4VaAqcHg6E
+         JOOlPn4EeMJgzQtbwA/++1yQSSnAgecvaiWwE7GqDMynNcH+HqOcR4s+zY65XDVYYlu7
+         jR9yZGyixUijPff/1FFaXAgVB4gB/go5ex2AkNWEUgp10yp0diGMGOfMBk7JH7jDNN2f
+         tO+Q==
+X-Gm-Message-State: APuU4Z+FkXVcJmIpw49n1QKr5JM/9gOC+TqMZKOMNid9Ac22xzg9l0wK
+	MCKaTEA5rDDGgY9NZp0H7nVpZgSl8ZBi9i99k07BG64/zr0bNPZEwWX+e5mvgyTpwPs=
+X-Gm-Gg: AZFdTZfWcKSsc5e7orWObV3Oy2wCVcXCB2U5bnkS0eLer2jPkjqbQlqiNGAtyHeMrCz
+	gQITn+Sy9O3tU03l4cj9MHfz9UiPnDup+q00Y8mw59ZqVOsKG20EGgqtC3//R0pWaeRJJm5GnXV
+	bXnMG60AdQOkDXIsN8SNBx6KLL5B5SUYSK+5hUpohMNyJVTvE/ppBaLm/x5wKk8L2NXjEZOrXmU
+	Daetgl2W/h0em7alN2BeIKXATHseeIS8SGoXyQoHLS8KFHK02hPaBMJ19ymnVCgYBLe4DO+Va2o
+	ZO1mTrMD9zfF/AjXiZPBumX5QZwASsSHq5KF4ge06vrv1/P69F6haQc4z1UuNZrvpNfdDMGT2eZ
+	Wj3M1Pqtc6y21kWkexWTjEGHEMqlHIr3kuBpaS3zHrnlat9RtDSpFL2bTHnjKoPuc8xTv4Jfb6h
+	9zftjCKWp2jKkq5q1XRyk0Ws/sb/DOjU7v8YpzJ3oDR7PGR0z2P6kJ85cOfr/LxIftdncYtwHaq
+	knCTFJWoBJVztTWiFEHms7/KFvtnaRLkdZ1SnYsVnbe7IZkesimUVySftxtG3cWOtoou+VWGEsi
+	lXvXeoQyB/72JlF9DYutl6SP9hZPtGPU85u4jhgWIzrVzIgA/exrqrSws3Jm6O5MQg==
+X-Received: by 2002:a05:6102:448b:b0:7d2:cb94:b177 with SMTP id ada2fe7eead31-7d73957a1ffmr23904239137.17.1796147991389;
+        Tue, 01 Dec 2026 09:59:51 -0800 (PST)
+Received: from [192.168.1.11] ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99ef5ab0a98sm4265758241.0.2026.12.01.09.59.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:59:51 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject:
+ [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI controller on resume
+Date: Tue, 01 Dec 2026 14:59:47 -0300
+Message-ID: <179614798712.33165.6390246372882963885@gmail.com>
+X-Mailer: git-send-email 2.56.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,86 +98,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
- connected device speed
-To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
- Jack Pham <jack.pham@oss.qualcomm.com>,
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
- Peter Chen <peter.chen@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
- <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
-Content-Language: en-US
-From: Val Packett <val@packett.cool>
-In-Reply-To: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-Hi,
+On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
+1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CRS)
+with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
+reinitialization:
 
-On 11/30/26 2:41 PM, Krishna Kurapati wrote:
-> In host mode the actual transfer speed is not known at probe time. The
-> DDR interconnect bandwidth has historically been voted at the maximum
-> (SuperSpeed) value unconditionally, wasting power when only a
-> Full/High-Speed device is attached.
->
-> Add a USB notifier that fires on USB_DEVICE_ADD / USB_DEVICE_REMOVE for
-> devices directly attached to the DWC3 root hub.  On addition, inspect
-> all USB 3.x root-hub ports via xhci_portsc_readl(). If at least one
-> SuperSpeed connection is active, vote SS bandwidth, otherwise vote HS
-> bandwidth. On removal, drop the vote back to the idle/unknown level.
->
-> [..]
-> @@ -749,8 +828,12 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
->   			qcom->current_role = USB_ROLE_DEVICE;
->   	}
->   
-> -	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
-> +	if (qcom->current_role == USB_ROLE_HOST) {
-> +		qcom->host_nb.notifier_call = dwc3_qcom_host_notifier;
-> +		usb_register_notify(&qcom->host_nb);
-> +	}
->   
-> +	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
->   	qcom->dwc.dev = dev;
->   	probe_data.dwc = &qcom->dwc;
->   	probe_data.res = &res;
-> [..]
+  xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
 
-Seems like it might be registering with a NULL function ptr or something?
+Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
+so xhci_resume() performs a clean host controller reset directly instead
+of failing CMD_CRS first.
 
-CONFIG_DEBUG_NOTIFIERS's `!func_ptr_is_kernel_text(nb->notifier_call)` 
-check fires when busses are probed upon booting:
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+ drivers/usb/host/xhci-pci.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-
-[   17.606811] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
-[   17.606825] ------------[ cut here ]------------
-[   17.606826] Invalid notifier called!
-[   17.606833] WARNING: kernel/notifier.c:80 at 
-notifier_call_chain+0x80/0x1b0, CPU#0: kworker/0:0/10
-[   17.607029] CPU: 0 UID: 0 PID: 10 Comm: kworker/0:0 Tainted: G     W  
-          7.4.0-rc5-next-20261130-uwu+ #250 PREEMPT(full)
-[   17.607034] Tainted: [W]=WARN
-[   17.607035] Hardware name: Dell Inc. Latitude 7455/0FK7MX, BIOS 
-2.13.0 09/19/2025
-[   17.607037] Workqueue: events_freezable __dwc3_set_mode
-[   17.607045] pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS 
-BTYPE=--)
-[   17.607091] Call trace:
-[   17.607093]  notifier_call_chain+0x80/0x1b0 (P)
-[   17.607097]  blocking_notifier_call_chain+0x4c/0x80
-[   17.607100]  usb_notify_add_bus+0x28/0x40
-[   17.607105]  usb_register_bus+0x88/0xb8
-[   17.607111]  usb_add_hcd+0x144/0x4b0
-[   17.607115]  xhci_plat_probe+0x4f4/0x6f0
-
-...
-
-
-Thanks,
-~val
+diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
+index e278db940a5834..bde0ef21c055ab 100644
+--- a/drivers/usb/host/xhci-pci.c
++++ b/drivers/usb/host/xhci-pci.c
+@@ -88,6 +88,7 @@
+ #define PCI_DEVICE_ID_AMD_PROMONTORYA_3			0x43ba
+ #define PCI_DEVICE_ID_AMD_PROMONTORYA_2			0x43bb
+ #define PCI_DEVICE_ID_AMD_PROMONTORYA_1			0x43bc
++#define PCI_DEVICE_ID_AMD_500_SERIES_XHCI		0x43ec
+ 
+ #define PCI_DEVICE_ID_ATI_NAVI10_7316_XHCI		0x7316
+ 
+@@ -335,6 +336,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+ 	if (pdev->vendor == PCI_VENDOR_ID_AMD && pdev->device == 0x43f7)
+ 		xhci->quirks |= XHCI_DEFAULT_PM_RUNTIME_ALLOW;
+ 
++	if (pdev->vendor == PCI_VENDOR_ID_AMD &&
++	    pdev->device == PCI_DEVICE_ID_AMD_500_SERIES_XHCI)
++		xhci->quirks |= XHCI_RESET_ON_RESUME;
++
+ 	if ((pdev->vendor == PCI_VENDOR_ID_AMD) &&
+ 		((pdev->device == PCI_DEVICE_ID_AMD_PROMONTORYA_4) ||
+ 		(pdev->device == PCI_DEVICE_ID_AMD_PROMONTORYA_3) ||
+-- 
+2.56.1
 
