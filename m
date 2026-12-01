@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107564;
-	b=hd5Xyiz08tiMzimI9ZeM/Z+hA/hdZcw4/jNSvEvAR7d4kmcsu+BfGyQ+1L7XQecH+zTw
-	 yVqhby1TNn737b91zg7aCSVJ3U9sAD2DUEr17hKNmoHMPqFBw8SKfq6PE0zxuS3Oq4ewj
-	 3nVjtJts48/GJUoTvyfJiFIN1GvCtl/Zfmqz+jFe0ExbfobkmKbxQN7zKAoHFtgsxc0vP
-	 uzq6dU+J64OcCnkV8jVnk8LeCz1n6hLMa6L2ELjWhJtqcGvlb/ZnCooMd4Tg3LdUrhYwp
-	 4BRAmAFrgrKSFgfuCrJsUApPeVDUe7N6AHnNsCxp9KAU+VTSb3SfIXO6QmpSU/s7wvQ==
+	t=1796107568;
+	b=unrrWXxyNz2IQk9xEr26/GP9lUUEbMk23iLe6kfupe5LVkjXP17e5b3T3yCfVS78cQ1z
+	 5W6zb963HJoWgAONdU0DmNhitrfhGI3EHEwfxY5jwEEzPo9SzdkgMyP5gnsgy3Pjes+li
+	 hjeHtiH5S/aM75v/nlgLWWeh9W/udG7clTok47PPg/CLmxJVvJ7OkkfH4qWHeo+Dftpm4
+	 YoFTXVzcbxgGX30Jz6NveftO/478Hu+jqf4CI14y7iJKUKeuyMIa9CDvltjcecIl8dZwl
+	 Tq/eghTWPABSlkilSA6tJl6Um3G3WA7ip/5B50skLPmqWrdenaYW6PXAapahzKxuqww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107568;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TVloMuxzHCsQzjHCuW5NgGy4VaRKTUICmZCCnzhf0O8=;
-	b=xA/uuLGonWNBoVppf0WcCAnb4EN8odsLlZ3yBX7B24M+tWcgwYTfGf3au3SKxbbkbvfv
-	 lRAnLLNrNkm3t/DPnmxrGUO7RKY2pzJlP5sizOUlX95GzrJQ259IAE4oBJU06qNmjA8oU
-	 dFSR12Ud7hPgSsYoGPOEXbZ78v+boowD7YIZ2kQyCgbSSCVo2Yo1QKrmzkJHCZ8Zi8p0p
-	 Zq89+S3vMI5NBr1QBiuZ0za6Xu/547aoeVDcA7DY96a1riyJov8xONuWB83eJOOcfoB5Z
-	 6Bh6QXbBkCB83q1lpVRJSqDUlf4QUsq4lL1pJu0lvywhwM+8dgTqBZMB3KYkIYGhAeA==
+	bh=yeMEGpYUmyjzjAu+7HNsiykeRE5Z3SULuf3DMjXHV/w=;
+	b=cpec9P96gdm/dCdtFLD6qP/Qg+edjwpN+5+/m7AbcQrTpZZIEIt85ZnL05Ja14unwJcH
+	 U5XAVb+lRR1+hT6sJXJd/TMu1Y5Vo8ZIE5x+A3PS+Wr3+84iAYx5MB2TY6/Uv0hgaXIQk
+	 VcbLDcGlAPPVwPUkkpAkVVP/rbRcwvkObbgRKKUt8tkM/xA3NlaHAtzXHkCYMWUsSaug3
+	 1QoV30MvJ3ep/7Pmi8VlNz4kRnQf+aD6ZUCdjCv/8l9XUpN+t37iDrF/5SW4D83IXB7Qk
+	 Pr977syfCC5YuNaf2mubgBTZ2cS/h8gN8Y/dUtbIEyXxXnzQyzqgI59N/E010ipZjxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BS8jzlbl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cg8q3AFo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CB6606A32F;
-	Tue,  1 Dec 2026 06:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276D0606A31A;
+	Tue,  1 Dec 2026 06:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BS8jzlbl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652F01F0092C;
-	Tue,  1 Dec 2026 06:46:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cg8q3AFo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED20C1F0089C;
+	Tue,  1 Dec 2026 06:46:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107564;
-	bh=TVloMuxzHCsQzjHCuW5NgGy4VaRKTUICmZCCnzhf0O8=;
+	s=k20260515; t=1796107567;
+	bh=yeMEGpYUmyjzjAu+7HNsiykeRE5Z3SULuf3DMjXHV/w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BS8jzlblZE63zlsbmjWEfomKzw01a7hNJElc/vdaonLEwOqwh1oF1Av/ldM1Q3uqN
-	 5F2BE78LlSJOZcwWClnOZWZXzpi/9DCMii/jVJIKM55CmTGNTJTicWSYkNwHwdlv3x
-	 xVMYJ320ho2jyz1s3mQXqClJc6Gv0vJYEiljDzuvHdQLd0zA8Wo5S7+kBCuRYbTD9d
-	 JkFIiHxUXEXjkQlYhiBCygDKvVGbpiCp0jcwSSkl7+sNvWUohQdAes3h+GW4ssfk9T
-	 v8Bgjy3Sj80/vYyL/ziEl1fyev0+fhWTs5GI02APs/e1QOehVs8ZGu6FPqbPtzwxad
-	 HiTmDoeA4zlsQ==
-Subject: Re: [PATCH net-next v10 03/12] r8152: add rtl8157_change_mtu() for
- RTL8157 and RTL8159
+	b=cg8q3AFohsHmvOgSGTVizlhqa3ZUVqQDi2rcjNSmHw+4R7KG5B7DDoZEYlXUMe9WM
+	 vLdTgJnlnzL6wmNINqPIkLJmXn+3+KsTFFYnX1D3TYCbRk1yrO3mOuI11NofLsSz8S
+	 9PZiuSQi58536eyV3J8PNbQiiatnnHAqVmAahmgE4MNHtoqh6E+cglzsFSuqF+Cl7N
+	 cr7sqEZnxEyL87+lDcWf+W2BOGbOm7LTQhV1YayI9yPwYNweWPFqA145FqmD7J4HXX
+	 IJfIkw2HV9UB2O8M2m+NIqB7Iz/+OgSKZSDJHGUGEZ0XoqGptsZWOakAQKJz/8llc3
+	 LfULGeE9p5qKQ==
+Subject: Re: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68 and
+ QFN100 package variants
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Tue, 01 Dec 2026 06:46:02 +0000
-Message-ID: <179610756295.3146.364025230887269469@kernel.org>
-In-Reply-To: <20261130063123.2408-4-nic_swsd@realtek.com>
-References: <20261130063123.2408-4-nic_swsd@realtek.com>
-X-sashiko-severity: Low
+Date: Tue, 01 Dec 2026 06:46:06 +0000
+Message-ID: <179610756648.3146.1576349652810734708@kernel.org>
+In-Reply-To: <20261130063123.2408-9-nic_swsd@realtek.com>
+References: <20261130063123.2408-9-nic_swsd@realtek.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -65,54 +65,94 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit is tagged with two Fixes: tags (fd3c7d080df5 for
-  RTL8157 and ad2a55b63b41 for RTL8159), so it will be picked up for…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch silently changes which firmware every existing
+  QFN100 RTL8159 user loads, and the commit message does not explain the…
 
 --
 
-r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
+r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
 
-This commit adds rtl8157_change_mtu() for RTL8157 and RTL8159. The new
-helper programs PLA_MTPS from the configured MTU: max_pkt_size / 64,
-with a 10K minimum and a cap of 0xff. Before this, these chips used the
-fixed MTPS_JUMBO from rtl8156_change_mtu(). rtl8156_up() now calls
-tp->rtl_ops.change_mtu(), so each chip uses its own helper.
+This splits RTL_VER_17 into RTL_VER_17_QFN68 and RTL_VER_17_QFN100. The
+package is detected by reading PLA_PKG_DET in __rtl_get_hw_ver(), and
+parts that cannot be identified are rejected. It also selects a new
+rtl8159-2.fw image for QFN100 and adds a QFN68-only u2phy backup-restore
+write in r8157_init().
 
-> RTL8157 and RTL8159 used rtl8156_change_mtu(), which programs a fixed
-> MTPS_JUMBO. Per the datasheet they need an MTPS scaled from the
-> configured MTU instead: max_pkt_size / 64, at least 10K and capped
-> at 0xff.
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 3e16d0f832bc3..103d8430da424 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
 
-[Severity: Low]
-This patch has two Fixes: tags, so it will likely be picked up for
-stable. Could the commit message say what actually goes wrong on RTL8157
-and RTL8159 with the old fixed MTPS_JUMBO (12 * 1024 / 64 = 0xc0)?
+[ ... ]
 
-The only reason given is the datasheet. The message names no symptom
-and no affected MTU range. It also doesn't say whether the problem was
-seen on hardware or found by reading the datasheet.
+> @@ -10223,9 +10253,12 @@ static int rtl_fw_init(struct r8152 *tp)
+>  	case RTL_VER_16:
+>  		rtl_fw->fw_name		= FIRMWARE_8157_1;
+>  		break;
+> -	case RTL_VER_17:
+> +	case RTL_VER_17_QFN68:
+>  		rtl_fw->fw_name		= FIRMWARE_8159_1;
+>  		break;
+> +	case RTL_VER_17_QFN100:
+> +		rtl_fw->fw_name		= FIRMWARE_8159_2;
+> +		break;
+>  	default:
+>  		break;
+>  	}
 
-It may also be worth stating that this changes the value for normal
-MTUs, not only for jumbo frames. In rtl8157_change_mtu(), the default
-MTU of 1500 gives:
+[Severity: Medium]
+This changes the firmware that existing QFN100 RTL8159 users load. Before
+this patch every 0x2020 chip became RTL_VER_17, so QFN100 parts loaded
+rtl8159-1.fw. After it, QFN100 requests rtl8159-2.fw, and nothing falls
+back to rtl8159-1.fw.
 
-    max_pkt_size = mtu_to_size(1500) = 1500 + 18 + 4 = 1522
-    ocp_data = max_t(u32, 1522, 10 * 1024) / 64 = 0xa0
+The commit message only says:
 
-So at the default MTU, PLA_MTPS drops from 12K to 10K. The new value
-stays below the old 0xc0 until the MTU reaches roughly 12266. Above
-that it is larger than before, and it hits the 0xff cap for MTUs near
-max_mtu.
+    QFN100 uses a different firmware image from QFN68, so rtl_fw_init()
+    selects rtl8159-2.fw for it and keeps rtl8159-1.fw for QFN68.
 
-Without the user-visible impact, a stable backporter can't easily tell
-two cases apart. Does the bug only affect frames above 12K? Or is
-lowering MTPS for standard MTUs also intended and safe to backport?
+RTL8159 firmware loading has been in the tree since commit a51e171e176c
+("r8152: Add firmware upload capability for RTL8157/RTL8159"). Released
+kernels have therefore been applying rtl8159-1.fw to QFN100 parts.
+
+Was that harmful on QFN100? If so, this patch fixes a user-visible bug.
+Should the commit message then describe the symptom and carry a Fixes:
+tag?
+
+This also adds a dependency on a new linux-firmware blob. If the blob is
+missing, rtl8152_request_firmware() only warns:
+
+	if (rc) {
+		rtl_fw->fw = ERR_PTR(rc);
+
+		dev_warn(&tp->intf->dev,
+			 "unable to load firmware patch %s (%ld)\n",
+			 rtl_fw->fw_name, rc);
+	}
+
+Commit a51e171e176c says the RTL8159 needs its PHY firmware to work at
+speeds above 5GBit. A QFN100 user who upgrades the kernel without
+rtl8159-2.fw installed goes from having a PHY firmware patch to having
+none, and only sees a warning in the log. Can that drop links above 5G
+on QFN100?
+
+Could the commit message mention the new rtl8159-2.fw requirement and
+whether it is already in linux-firmware? If rtl8159-1.fw was not harmful
+on QFN100, would a fallback to it be worth adding when rtl8159-2.fw
+cannot be loaded?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130063123.2408-1-nic_swsd%40realtek.com
