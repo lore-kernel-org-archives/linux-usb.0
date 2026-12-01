@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124234;
-	b=dpEoffTsUC921TrTXkR7i6Ky1t5IhhX01QU41W8bOi9RlV0q6vIsDXINuYrcLp+gaY0t
-	 2cPnhm3OoC1tFcy4w+4JSygbi6/wNYHfyaAX/ueHZ5/1GIkh+bce4iaqveVtDj2PB+zDm
-	 x+hvGRtfTFaRxPB5JD3urqqxEMg4lTX1Yaz4k7Ivbpr/JEgRFjpQQmm4V6tV0XYFMVSOe
-	 tpSNEdnKisJUN0yzZHB08LDw75vM6/x/SoeUgWHlEm9pMwnjqOHCM5sBwDhsefHSCadgx
-	 p5hSqpkGslWEU7BsvJsGLeXmw6sOzvsTmZ5lZZIArkvfOUbt0LCz498OJoR2+r0yUXQ==
+	t=1796125045;
+	b=lIA3wSOoKXQFceX0JVpQexCvxaYGfQWvABjezlv5dXbwCcxVFI5/DlaT4CTKnv3tm10W
+	 zILeTtXtKGC1C0XnmUBF+5MRq3iKzTG+2FB7w3obqBOjSSnacF7zzjM44Nd+AgsLskynO
+	 BPEhVV6Z5ySY9VynYbMnIgGxCoDlWRIvgVJtsWttiHpNwJjpIW68+6cYbTDsIAi9aRqSm
+	 vYqfV6pogf3eBpGRYINGVG6yoTm9HYN4W7Vuml9q1IeuG42OCytEykaUd/kuXojmAW9LZ
+	 MKqFoCpuxCgeqL7oZoJ8AKqvlKkXvBZEBkwUcABPqQZ6W+/DJJCMZ/XLrzs9xQ15ATQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124234;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QNLGvCdCGaSGm9F943PeGT4U05HR/VUzwcTCybMHMR8=;
-	b=VneMSCbN6kz9xYXtHX3eXktq335mQZq/wEggXSG8VgXWmxtxhb0eu6bkpaXJPB5eFGod
-	 AspWAJnqdh/jhVCd5Er1ZIsACGMvF4i0+G98ugRh8ayEif/Lmz3VNThs2bfgPDFKDM/6z
-	 ESWueEP+0IrOd/Qd3YIZ0V+Wrk4Kuc5/ToJbpnu2d6s+J7w08bxNun7KS9NPt/8+1nxoN
-	 UgXz8/S5bw0TjOmjaDsucQZmK78HMCuBbv3Qwny3LnQbKlJx34wcz/oKpFhyqUVC6YtGY
-	 GBVLBibOMO4xzCmnswk0cJOo9oV/sm22/gsl3FGagRDJAd+Wge4fRy2y67v/HNfV4xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125045;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ouDeIiGwCxkALCSew/AP5B4hKIdmkA7HAyeM1Z3foUg=;
+	b=kZwAsd2IZOCzMl4oncjp2KMmBLujYaCozNhYr+VK7kqy7RpJ1YmHvXxcmuZyMv9THRzE
+	 6yKLtRS3F1nzlgBswIjje/6ZA0EUp5OsTdKw8YnbiCCIFTyHhnNkzoNMWdw21wRqu2Hbg
+	 PZhIn40wLKYMAimmysZCIKHp+knFs17xJ8FfuHIp9LnH1pR11pG1Vrq5mag3pZw59YeWm
+	 XjwOK4fJcwej1hcV6aL0uy3NjQ2R/ibm4PXihTQ6CulrjCJFo23XPMpocIBKEx2TwGwyP
+	 Gho8QlN1e5DASaSUuQLOFOu6fagIf2sPNSdUwYC0EaG1GvXL6sYAvEZ3gZ5i93eggBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KIHe7kDU;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVw0q3aL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B7C606A31A
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 11:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B7C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766B1606A32E;
+	Tue,  1 Dec 2026 11:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KIHe7kDU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796124234; x=1827660234;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=QNLGvCdCGaSGm9F943PeGT4U05HR/VUzwcTCybMHMR8=;
-  b=KIHe7kDUFO4Tw85/4ivZnxfje+i4UF2lHV5JqMMYCpLNrysUriZ0ngRj
-   Z+inKH0cNkPZS5YbJnJKHDE82L6b7KeiK411ydfYCLqgFtQ94Q3JZiQEg
-   8AU2kCPb/TKp9jsPjVbbvMvKOlvUk7H7spV6ULQjGjaVoUhNC7OQfDDQO
-   nWfZCDGBtM9/tOLg/VYKjNZp/uyZf6KVTHeQlD5AZVxSBX4s9aZOFuhNz
-   jDjyMizHW15X/O2T5F8D5CoVYvq12Be9MF9ZJ2HcfU5uVx5IU+gCk8Q6G
-   XAJRHfRV1IKuQmT+HHVq3ef+g3OQcV6FLH8MwkL0Y+OHQEHCYhuRn5084
-   A==;
-X-CSE-ConnectionGUID: xTkswBqBSsesbM10k3mNEQ==
-X-CSE-MsgGUID: 0HmspwE+TTCVXULNVRdrGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4880708"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4880708"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:23:53 -0800
-X-CSE-ConnectionGUID: m87jEMc5SNiOEA6+Vs0RmA==
-X-CSE-MsgGUID: GUccULKrSZ6JiJi75S5v2g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13375440"
-Received: from amilburn-desk.amilburn-desk (HELO [10.245.244.253]) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:23:51 -0800
-Message-ID: <de60f8b5-2468-4721-8810-b0886f3591de@linux.intel.com>
-Date: Tue, 1 Dec 2026 13:23:48 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVw0q3aL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 193B71F00893;
+	Tue,  1 Dec 2026 11:37:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796125044;
+	bh=ouDeIiGwCxkALCSew/AP5B4hKIdmkA7HAyeM1Z3foUg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VVw0q3aLa8sCSdy98R/dh0Ey1ed6cvqsVBGJx+j/Nkk0cxr6Z4xyzs348YS3H00dw
+	 FfWUlFKb+ssrYH/veWYwuPnIk44FAcr5srimHMXtPZ3TfY2MrW8rvbJGb71V5pdUfo
+	 k5ZJrfBokHT3C+//bN8HrTzrQMX5vEREKfMQMZpU=
+Date: Tue, 1 Dec 2026 12:37:20 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: James Clark <jjc@jclark.com>, Alan Stern <stern@rowland.harvard.edu>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Johan Hovold <johan@kernel.org>, Bastien Nocera <hadess@hadess.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+Message-ID: <2026120143-earplugs-cyclic-e886@gregkh>
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+ <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,39 +63,41 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/10] xhci: check for halted host before accessing virt
- devices in xhci_check_args()
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-References: <20261127121755.281420-1-mathias.nyman@linux.intel.com>
- <20261127121755.281420-3-mathias.nyman@linux.intel.com>
- <20261130100829.6eab5258.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261130100829.6eab5258.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
 
-On 11/30/26 11:08, Michal Pecio wrote:
-> On Fri, 27 Nov 2026 14:17:47 +0200, Mathias Nyman wrote:
->> xhci_resume() may halt and reset xHC. It then frees all virt devices
->> without holding xhci->lock, before the host is reinitialized and
->> started again.
+On Tue, Dec 01, 2026 at 11:43:35AM +0100, Thorsten Leemhuis wrote:
+> On 11/7/26 03:36, James Clark wrote:> onboard_usb_dev breaks the rule
+> that a driver must not return
+> > -EPROBE_DEFER from its probe after it has registered child devices (see
+> > commit fbc35b45f9f6 ("Add documentation on meaning of -EPROBE_DEFER")).
+> > Its USB device driver sets generic_subclass, so the generic probe runs
+> > first and registers the device's interfaces. onboard_dev_usbdev_probe()
+> > then returns -EPROBE_DEFER until the platform device for the onboard
+> > device has probed. On the BeagleY-AI, this results in a probe loop,
+> > which has broken booting since commit f918e3804498 ("arm64: enable
+> > HAVE_SHARED_GPIOS for all ARM64 platforms").
 > 
-> It seems it could take this lock, if debugfs_remove() is factored out.
-> 
+> Is this patch still in somebody's to-review queue? It fixes a 7.4-rc1
+> regression (the BeagleY-AI stopped booting for James since
+> 8bc063641cebf9, which was authored by Matthias Kaehlcke), so it would be
+> good to get this fixed before -rc6, as Linus by then wants all known
+> regressions to be fixed.
 
-It could maybe right now, but longterm plan is to split vdev freeing into
-a locked vdev 'unlink' that removes it from xhci->devs array, and maybe clears
-some other things like slot_id, and, a separate unlocked free part to do the
-actual memory freeing and dma unmapping.
+This says it fixes an issue from 6.0, and isn't tagged for stable, which
+is why it is way down my review queue.
 
-This would allow the qcom sideband to allocate and free the the ring buffer
-using dma_alloc_coherent() and dma_free_coherent(), needed to fix their page size
-issues.
+This "regression" is quite old and so really doesn't belong in -final,
+right?
 
-Thanks
-Mathias
+> Or is a quick revert a better option? Or was this fixed already, and I
+> just missed this? Or is everybody busy or afk, so we should ask Linus to
+> pull this straight from the list?
 
+No, there should not be a rush to resolve an issue that has been present
+since October 2022, we can take our time here :)
+
+thanks,
+
+greg k-h
