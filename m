@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155141;
-	b=IGFp77Tri6265OvWVIMyU5JH7EXclBTh1ItiSCYZM984t+MSFLN/dzPxwqgpO7NBAFze
-	 WkGvJ4Yu/E3UKAN4mHnYpVh9a3Puc38TIkztG+EwYpO3XIH1Zr3fLolVz3NQH/SbC4fXY
-	 XqEIP+NIEOx2615mA96MkDLnk3kkYVAwqjKROzigkhrzLHw9YMxjAoCqbjmkS4XJMJAT8
-	 gpO81QUokd/yLYiCPFPNvbI1z4a4ij0KK44VCm1u1EQzKZomY1FfmG1tX4YnMo6Pv0Unz
-	 j8G3N/5IYGAw0tVAaGAnrSL6isHnYYB2QclMVWrzkYLfw1j8FFAzGD5mvj9Q85iT3VA==
+	t=1796155171;
+	b=5VJ685M6v+lcP4TbKKdCbjsKWS549RHqO3zjRJC/xD3e0XWiUBcf3V0UZs8XPCHkhWTi
+	 MoTjXVhYUQlaCfV7LBkhCYx0a9zO5ZLvZ2H9XM5pKKN7neZHmBOuIXUF1n1IJtVuA/NDw
+	 vbrK4F2+gMiipWNJGXuxRnE5x9WWQIOO0E3Fxd2WLKTlmnrN+zNelnxJREnza+aaEC0G1
+	 AdRIl1WLlsi9z103Wok9290h2n3qgsK+mALtaxgsuPXrpmnWCY4BHKjFHtC2IaZC+W3BV
+	 5wKIccHlvhnZQQpFYO7DIzI7Iff1YqUqFYaeRCV01kzBQOEd46EmIusNieEIEP2o8pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155141;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=JkEELkZVRu0OFganUYrSUU+dgC3a+N7TVXfTblrUXOo=;
-	b=vSc8s1dxG7lHmGdGBIyFvphd+PH9bfoGGKbrK/hnWkm3oUeJouOU5LzL1zoGF+yop6Nn
-	 DUNvF6hLuc5U4Ujm4aAgaRaHBFsMfhc7xWDsGds2lsRIjW0GuCIAA1GRYSu0kiMnAGAym
-	 UKzlfZAHljhIMlDEflCjUuJ56Xjw4jmvN3wkzIHO5LSwKbaB9D3QL+6+ybhAVsC6/KWS6
-	 UYMH0+sT66FLQ7CjBSCTn/MascmU5YXvRVt4HRrIXV+ymIcdloqMpF1EUOA19vM0IVhQ0
-	 p6v5BqJGPlocjITLvuKjATmp8FROI+qBTWt4vyRwQ34gR2eoJNnN76f1Y8+9Os1nnTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155171;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8Sc9c+SsxclPUyIEdtVZUz4lr3y2QZmra7tNExOXPpg=;
+	b=C08MNdOQkFysF/lAkpdL3nPyPsgC1ASemI920r4cM2RQNFLqzgI+Giff1SK+4tUT9HOF
+	 pz98jOWJ+epth2AK1quCrLG68XD89uWaNhWo/ggUKDKIp8gAdwip1OwHvaf9aRBXrf9aQ
+	 8OIFaz5EnrK/h7fDiVsTl1Iha7ZeLq0CzamASLcgMJFubjla/wCfUrormz8/v1tIsmqeo
+	 v2pDBY0iia9jAZFm0suQ9zCbwU5borEBLBalj1Xq6Lhz+IVXtzSpJvO5PfNpjcIMgfhZg
+	 3Rcb3pCpYtqMcvW4FQ7zP24kTAz0twiVz6wjOQPnlICGR+gWmj1hQs21VMqg4k8fNdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=SnGfrDxl;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjW9WYjO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A522D606A320
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 19:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A522D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56375606A31A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 19:59:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=SnGfrDxl
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f20c3aaa5so996286385a.2
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 11:59:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796155140; x=1796759940; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JkEELkZVRu0OFganUYrSUU+dgC3a+N7TVXfTblrUXOo=;
-        b=SnGfrDxlvsiTbNBD7rVwYBn74uQnDb0/FhOAazjY8KwC8cQAr+LbZd9FIJoJpa6UVD
-         KrWQSjLDwdbwDwaWs69YIz7gZ268GZ9HZfuvgZo/oAh29JM13s3yrvlHdH/mI0rkZM8J
-         O0zGNMEkppFrmTIY4pnS3enW0Wb5ewd/sWMcNZavPKzc9Bvf5eeK+d1MNtqEn8vpOTqc
-         IH2VFsSwAVjSIp9dxpDYrBmsGfpFHbhxSzTchNAZ32eTaAM2FUxUo1cO67ViKZ/yO/KK
-         576VwBUbC2FLpm+d7+lloW2Hi2M3P2w0KTGre9Y9P+51vkvMXbDNd+d/Ax7i7Dhgv7yu
-         w4Vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155140; x=1796759940;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JkEELkZVRu0OFganUYrSUU+dgC3a+N7TVXfTblrUXOo=;
-        b=tYB+6MO/3LBJ+7a+9aQgukYqOUCCJp5eG3rqH8JLOWcJm1fd7IhShlTlqXGPF4yJPg
-         lUzxVLrGkUixOpltuNn6ASLLGANp6dH5oAu3vfLuUqvkPZ8IpL9B7vNqKxx/Q8wuMQV+
-         +ROsJLv5Uxt8xc/9c12STWgtjt3Skx1pNG2+/2pznpNmkycA6cQGNf710Kk+MlsNQ9HY
-         mC5GKrm5vQmxvfVLT4T2C3IhopbcWPYp2BXumqSwUkm+Xg+0OiQ9ZR5kKEW7zOg1Xh3l
-         TBvdnsVQX1IxTEbhm/u6mJk0HChx0rsagbEJ577AUDo+F3cRg+wosUMs1Yn/Grfl03hf
-         eGsA==
-X-Gm-Message-State: APuU4Z/cK7NEAw7PUeuDygdhzOlnVwYZJUvP1Hy0zApi4rIYXchVZIeT
-	4Zll7ECt6sGmrm2dwlaEtKq7XWsBH+ECrJP84acIrRCOwOVC89ADZRppQNlrRuvE+w==
-X-Gm-Gg: AZFdTZeSsXsrkkWO896YjLcmjWuzRiDbt3wgLEOy2G4ChB9VepWG4LERGcWAG5Hfn/h
-	5lMCcdl+5g0mG7ZR36Pammo4csFuIBLxeYPZw3/ETZIY5KFRDABZuKfZ/wQSwA6MsCdA7U2y+rr
-	L59dFH3yeywBh1nBcbZU/pxMDbJsyKplpFUBG9E6qlMaiy9Rorf3FUw3kFGrO4B3Kb4Li3X5QSE
-	Vl+anU0K4Y7CRBRBt7JfkjgvQwPQzj75isOIqS0vl8bFFND69/c7cs0Tk/2ef93XtIddEf6qiVM
-	jI/Nu23xkvyW69qxQtT8OMXupY2qLVo2G1vd+KBa34FZB+zbRguxkeTTiJbW7bRWwZQYMpkPtCv
-	cDm7Bni3mzaR9y0NAiomd6zZOyM2sFte7N/R9vUK1qBzkvy+keMSwjrgOID+GRVMOGP2xSr1pDr
-	ybfU4VvbN1mMZexHkcBUEiJxep/3djzPaNT2kmGa/AUrd5cRMvF1N1xMVKTJxrLxx2TQnwEgG/G
-	2Zf3do0d3hpSTRW6fU0U6T9nXWmWNYFx4L3w2ftN7zTrBPmedG0MDXlvBo4boCVd3QN6f4W9F0d
-	uNdNTGGRJcUwD7o1KHRKm6jp+KN1
-X-Received: by 2002:a05:620a:2a0a:b0:93f:43a4:a47e with SMTP id af79cd13be357-949bab1dadamr7432947185a.43.1796155139594;
-        Tue, 01 Dec 2026 11:58:59 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3f5c31sm2915271885a.30.2026.12.01.11.58.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:58:59 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:58:56 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Yunus =?iso-8859-1?Q?Temu=E7in?= <ytemucin16@gmail.com>
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [BUG] USB: CP2102 bulk-IN repeatedly delivers identical payload
-Message-ID: <94a5fd4b-a951-412f-b988-99bbfd7244c4@rowland.harvard.edu>
-References: <CAHMHJS4jsDFmLjkbaQPgus0YbxX8vSFX=SuJoLZNxn=jQ7A6XA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjW9WYjO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED56B1F000C1;
+	Tue,  1 Dec 2026 19:59:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796155171;
+	bh=8Sc9c+SsxclPUyIEdtVZUz4lr3y2QZmra7tNExOXPpg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=BjW9WYjOu8wqtemjdPLCnyQTRs/cBmPfvCq2v7yWEDWqsGcnvPq/6ZV9EEo8Pswn4
+	 Mvbc3iuzK0MJObGfG2bz10c76rjH0b1/qeLMkzVRQcbkYhfx51juZP8ct39teeS3dn
+	 HVwbFNa23754zFas8o5bChZAZerMYkXcEcN1/L7xBN/f6Ut+S9XaCus493ZyCqvNay
+	 ByGQgzjh41mYbzwvpX98/FaqXqjyDz3zPdP4bVb/CcMUYhDFx+K9n4UoLNCpkDmwsd
+	 NLyCStIwknqV6ZNjwsblFm4IYPJq+jsYfz7RDYMa8OfZbqyr04BtblRnk2e096bS/N
+	 wZdbd+muyaUFw==
+Message-ID: <4e9adf36-e10a-44d2-8dc4-562120784824@kernel.org>
+Date: Tue, 1 Dec 2026 13:59:30 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,23 +51,133 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
+ after resume on Ryzen 8700G (7.4-rc4)
+Content-Language: en-US
+To: =?UTF-8?Q?Achim_L=C3=B6bbert?= <aloebbert@gmx.de>,
+ Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: linux-usb@vger.kernel.org
+References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de> <jU4MgKwjSN-5DTiSBlBysA@gmx.de>
+ <286e5547-70f8-4275-9777-1a723dbcb388@kernel.org>
+ <f0s1LFlpRC-3qBMJpJGffw@gmx.de>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <f0s1LFlpRC-3qBMJpJGffw@gmx.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHMHJS4jsDFmLjkbaQPgus0YbxX8vSFX=SuJoLZNxn=jQ7A6XA@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 05:40:42PM +0000, Yunus Temu�in wrote:
-...
-> Has this pattern of successful Bulk IN completions carrying identical
-> data been observed before? What host-side evidence would help
-> distinguish device-side retransmission or stale buffering from host
-> controller completion behavior? The captures are from usbmon, so
-> physical DATA0/DATA1 and ACK are unavailable.
+On 12/1/26 13:17, Achim Löbbert wrote:
+> On Tuesday, 1. Dezember 2026 18:36:24 CET Mario Limonciello wrote:
+>> On 12/1/26 11:24, Achim Löbbert wrote:
+>>> On Tuesday, 1. December 2026 15:53:25 CET Mario Limonciello wrote:
+>>>> On 12/1/26 08:45, Achim Löbbert wrote:
+>>>>> Hi Mario,
+>>>>>
+>>>>> On Tuesday, 1. December 2026 05:29:52 CET Mario Limonciello wrote:
+>>>>> [...]
+>>>>>
+>>>>>> Can you have a try with this patch to force replug events?  I think it
+>>>>>> should help on top of Mika's other inline patch.  Whether it should be
+>>>>>> a
+>>>>>> quirk or some other form can be up for discussion.  Let's see if the
+>>>>>> concept works.
+>>>>>
+>>>>> Thanks for the patch and the bug description, which summarizes it very
+>>>>> well. I applied the patch together with Mika's patch against 7.4-rc5 and
+>>>>> rebuilt. I also deactivated my hook script using
+>>>>>
+>>>>> sudo chmod -x /etc/elogind/system-sleep/99-bolt-wake.sh
+>>>>>
+>>>>> and added 'log_buf_len=1M' on kernel command line to log more sleep
+>>>>> cycles.
+>>>>>
+>>>>> Attached dmesg log now shows two suspend/resume cycles with following
+>>>>> results:
+>>>>>
+>>>>> #1: PC resumes after 1st keypress and remote ssh to it works. U3225QE
+>>>>> wakes up from powersaving, but a screen image is shown only after
+>>>>> another
+>>>>> 2nd keypress. Seen this before with my hook script, and that's what the
+>>>>> for loop is for: to prevent to return to elogind too early before DP-2
+>>>>> is
+>>>>> actually connected.
+>>>>>
+>>>>> #2: PC resumes, ssh works again, screen comes up from power saving, but
+>>>>> stays black again, unfortunately. But after waiting several (>10)
+>>>>> minutes, another keypress might still turn it on and unlock screen is
+>>>>> displayed.
+>>>>>
+>>>>> Another observation: with the latest patches, DP-2 status now always
+>>>>> shows
+>>>>> connected, even in case of black screen, for which it  showed
+>>>>> disconnected
+>>>>> before the patch.
+>>>>> $ for i in /sys/class/drm/card0-DP-*/status; do echo "$i: $(cat $i)";
+>>>>> done
+>>>>> /sys/class/drm/card0-DP-1/status: disconnected
+>>>>> /sys/class/drm/card0-DP-2/status: connected
+>>>>> /sys/class/drm/card0-DP-3/status: disconnected
+>>>>> /sys/class/drm/card0-DP-4/status: disconnected
+>>>>> /sys/class/drm/card0-DP-5/status: disconnected
+>>>>> /sys/class/drm/card0-DP-6/status: disconnected
+>>>>>
+>>>>> Confusing results. Certainly some race condition is involved.
+>>>>> Would be happy to assist with further testing.
+>>>>>
+>>>>> BR, Achim
+>>>>
+>>>> Confusing results indeed.  But I think this is at least the right
+>>>> direction.
+>>>>
+>>>> To rule out a race with a compositor; can you stop all userspace that
+>>>> holds DRM master and work from a VT while testing?
+>>>>
+>>>> Then the kernel should be lighting up all the displays and we shouldn't
+>>>> have to worry about anything induced by races.
+>>>
+>>> Good idea: service display-manager (sddm/wayland) deleted from run-level
+>>> default, reboot, with everything else unchanged. Text mode VTs only, no
+>>> GUI.
+>>>
+>>> To enter sleep, on the console this was executed 5 times:
+>>> $ echo mem | sudo tee /sys/power/state
+>>> wait until U3225QE enters power saving state, then press a key to wake up:
+>>>
+>>> Text mode console screen comes up immediately, turns black exactly once
+>>> for 2 seconds each time, then comes up solid without any further issues.
+>>>
+>>> 2 more times 'sudo tee /sys/power/state' printed "device or resource busy"
+>>> and sleep mode S3 was not entered, no clue why. But wanted to mention in
+>>> case there is something peculiar in the log.
+>>>
+>>> Log attached with 5 suspend/resume cycles
+>>
+>> OK so now with compositor out of the picture it sounds like what I would
+>> expect happens.  Basically it forces the plug event after resume and
+>> everything works fine.  I don't think the patch as I shared it is what
+>> we should be putting in.
+> 
+> Agreed, because of see below.
+> 
+>> The surprising part to me is that it was visible before the the black
+>> screen.  Is this consistent every single time?  Or just some cycles it
+>> happens?
+> 
+> In case you referred to this (just to avoid misunderstandings):
+>>> Text mode console screen comes up immediately, turns black exactly once
+>>> for 2 seconds each time, then comes up solid without any further issues.
+> Consistent: 2 second black console screen happened every of the 5 times with
+> Mika's and your patch applied (Log tb-resume-bug-dmesg.8.txt sent earlier).
+> 
+>> With just Mika's inline patch and no compositor/userspace running is it
+>> a failure rate when there is a black screen vs not?
+> The 2 second black console screen did not occur at all while trying 10 times
+> with Mika's patch only. Log tb-resume-bug-dmesg.9.txt attached, with ~3
+> cycles, but I tested more than 10 cycles without 2s black screen showing up.
 
-If there are no errors reported by the host (you didn't post the kernel 
-log so we can't tell if any error messages appeared there, but the 
-usbmon trace doesn't show any transmission errors), then the 
-retransmissions are almost certainly caused by something on the device, 
-not on the host.
+If it's working 100% of the time with just Mika's patch that sounds like 
+the preferred approach to me.
 
-Alan Stern
+Any remaining black screen issues sound like they would be caused by 
+userland then, no?
+
