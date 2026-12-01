@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147667;
-	b=bFK/CeBB/QFQnl/O8rpvk8dHZkRg0SNgFcgnZgR05IZXB1QKaF36jo0OkzBcMRFJ+L5D
-	 QqgzIAzPQYiAXEnRMuhWjaiFoCXKrWWxz6Ap2dL3tzDAe3I+jTrIy5uS7nDoEHirzT1GX
-	 vQ1NhSQ8ZlPXtlmR8m98yfiwgS5F0EhGQ6+ZvLDzyp5OjRHyPZ+QNRyAkd2Hqg0dYtLLV
-	 eGZwvy6UrwFmL/aQHY4Z8e6g0Ha5kQolTDOsxdMkAJG9g5kiweimLH/X9fem+wdQnOV/e
-	 ulr1dxKJi4TFq9poOzehgB7EB0VhpGFk4srn96Fb155qGWB7YEpKGYon6G4zvOimbqg==
+	t=1796147900;
+	b=IFHs2jC2ZX93DwDphWUXrcWYx26A/H6bxIks0nnO1vO51mAmG7OhJrZ8gwyDA0FuS5Cx
+	 KbS4xviCXvoLSFju0zjqEkL85tcrR53MVbeTo+WUrC+zQPXx/TtIM07BmvWfVoJX34WXG
+	 xcp/x266pe9pEI3BSPu5njFCy1cyVAf3Gs+35FfmFA1ZGaP+wccMYln7W1sU2eiAHrcXA
+	 3Giw4sLtdZwxO7e88+UIcI/7JMDs0TPg2a3AOFRQEBieMoyyNY1LoxhfDRubgA6+w8R3G
+	 6UyeHxpPcPznT6KabQbYtZMSj6flzLDNQcUyhtM8cIY+s2k4MXVBN3YGOH9jFywX7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147667;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sCqtQFXVjmUUyxh1yh4GT2mzaURoMhPo8Jkzkrm1Z6s=;
-	b=yfDva1JRtjFeimZl/K2oD1m3qsptVnbmQ7/Z5GdXqQ/j0GHifpVN4kjiEe5ACb8LSs0u
-	 ufaRduw/921JlPzH/imeaCWm8p2N4rNajy2fHNfDjP6plZAoK99qyg5JlkXTlFtwbEcz0
-	 CYI6cchRkX1FIIHGr1xRvvlLdJiUy0IIhKwbupTPlTx5TG2m4OAHTIj3bGVaXOKQ2Suwi
-	 lhQLoe2btz1rno+CVamszZvS4gtaTQZrM7EJhkfQFJg2qohgjmyG6LP1OwXtwYUWkm/VV
-	 ZGXgl/FauzPM0cc/z8HHmfLwAPJ1duOhnuIvPoLFC4jCBifgBXxkOzn8rG48KIilYzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147900;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xe19ZJIUKSRT1m6sOCLtV16DOjDFIEmUIpru9b7xKJQ=;
+	b=ym3gpmIRw9bWiJ1B3OYEmlafXfcRSLexDHIuSpQtFyd0gjvg9Uqa9K83kiK6Ga8f16lP
+	 wYNXMxEVjoYoJLAngylYTy2/YH3PAzn27VxbCjCUH9thEorSNZmQif+OFJLZvzzL9l3F2
+	 7U0hL+SbtRfusna0gB43U7nU/xpY+MKhILqeJCy9rL6ID34Z+XY4y80oPaldfqlmeak5O
+	 QagCCFQ+lMXx9RVhGgu3O4yxIuiSSdt/VD8M1y9vJ/YrHdlB3B1kDWJx3ayoXVMq1I8Of
+	 u1apAps2WBgDyRWiBJkK77g5RaAXthy7hrqQddp7NFuuOXbpEinh218QtOBm0mXkznw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FxHpBg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh;
+	arc=none smtp.remote-ip=95.215.58.55
+Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8919E606A31A;
-	Tue,  1 Dec 2026 17:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBF4606A325
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 17:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBF4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FxHpBg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C291F000C1;
-	Tue,  1 Dec 2026 17:54:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147667;
-	bh=sCqtQFXVjmUUyxh1yh4GT2mzaURoMhPo8Jkzkrm1Z6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B/FxHpBgjgQCjCuX+VhloMhK/Fk4ur1A+BN4pV0Va0YHUZ2aldkuqJ3fDrr0xqnkR
-	 OaySbxVWMCgv0ZJ9eb1zA0dSqwixmtQGMGDax/Dov4eZFl2W1Q0GDeTc+hFOzQlaCp
-	 09QANnoSB+rBNwBieDuenYEG4OqMgFYQoJOC8E2t3S6QTOpyYVxc8F4o6zG1v+AGGp
-	 HMg7gML29vZDDcGMnLbYHafSgYz8w0YVN4ZEoACyNPQeK/ZWNs+FXomT5WCtBJvgFH
-	 E97JhlUmy4NF2E5RMYrWVMpsSZ9NF/N5jm/C8WSuzI4rg8XGvW+OwYpSDj3Mu4722+
-	 XFxVNxsWhIS6g==
-Message-ID: <sashiko-outbox-243913@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 5/7] virtio-usb: add per-port role query support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Igor Skalkin" <igor.skalkin@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, linux-usb@vger.kernel.org, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <967ac79f8a1bbd88f1e0edeb85d90f5f138e2be8.1796144390.git.igor.skalkin@oss.qualcomm.com>
-References: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com>
- <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
- <967ac79f8a1bbd88f1e0edeb85d90f5f138e2be8.1796144390.git.igor.skalkin@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 17:54:26 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh
+X-Envelope-To: linux-usb@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/74EB8mnnnmMnfHZCM+jZVfaqjV388LTtcLZN+jXiDA=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796147896; v=1; x=1796752696;
+ b=Lr66HLxhLW2s0lz8amkn40IJxG8wNWJSjI22YusbAjSsX8azUl693b1dwEQ6G6g/BUa21BHM
+ ZKq8oDrtS4ywQgRN3Dw6fFL3VzTW1i/qJZktD3X+rGPh1ZXBmj2nwnMie7D8efqQJg+XCWMvPDC
+ UOhW9FOSjU5Md+PpMwc5gA5/4CxKCWgQyQZWxCjboVZ+Qh1Esepw3Iyzqi4rty/yKXsG/t6dGqu
+ Mte03tTt0wx4JFDOHbVBDSLrCtDryLh5y1QKzJupunVGmjq9wKXQVGgbgSdgdDWCAAMqFEmYYUE
+ T/xXxk6gX8TWM6yHzfN4+sJEUeVEaJCrFXx/fVg0fLeqQ==
+X-Envelope-To: linux-usb@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 273f106e7cea212e;
+	Tue, 01 Dec 2026 17:58:16 +0000
+X-Mizu-Trace-ID: 273f106e7cea212e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8ce228b8-b148-4454-866f-64099c34e9ac@packett.cool>
+Date: Tue, 1 Dec 2026 14:58:08 -0300
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,138 +59,87 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
+ connected device speed
+To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+ Jack Pham <jack.pham@oss.qualcomm.com>,
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+ Peter Chen <peter.chen@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
+ <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] virtio-usb: cancel_work_sync() on uninitialized work in
-  virtio_usb_probe()
-- [Medium] virtio-usb: NULL vudc dereference in
-  virtio_usb_dc_event_process()
-- [Low] virtio-usb: missing role_vq_base initialization to -1 in
-  virtio_usb_probe()
---
+Hi,
 
-commit c902648ce4ee2501024b60058b6032945e43427a
-Author: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
-
-virtio-usb: add per-port role query support
-
-This commit adds a role command/event virtqueue pair and a synchronous
-VIRTIO_USB_CMD_ROLE_GET query to resolve each port's role during probe
-when both host_role and device_role are negotiated.
-
-> diff --git a/drivers/usb/virtio_usb/controller.c b/drivers/usb/virtio_usb=
-/controller.c
-> index b463513b2da4e..9f875a127f67b 100644
-> --- a/drivers/usb/virtio_usb/controller.c
-> +++ b/drivers/usb/virtio_usb/controller.c
-[ ... ]
-> @@ -120,12 +121,12 @@ static int virtio_usb_probe(struct virtio_device *v=
-dev)
-> =20
->  	/* Only allocate/negotiate the virtqueue triplets this instance
->  	 * actually needs: HOST_* only exists when host_role is negotiated,
-> -	 * DEV_* only when device_role is negotiated. A pure single-role
-> -	 * instance therefore has exactly VIRTIO_USB_VQ_HOST_MAX (3) or
-> -	 * VIRTIO_USB_VQ_DEV_MAX (3) virtqueues, not a fixed layout - queues
-> -	 * that don't exist on the wire must not be created, since a peer
-> -	 * with no host-role VP has no host command/event/data queues to
-> -	 * negotiate at all.
-> +	 * DEV_* only when device_role is negotiated, ROLE_* only when both
-> +	 * roles are negotiated. A pure single-role instance therefore has
-> +	 * exactly VIRTIO_USB_VQ_HOST_MAX (3) or VIRTIO_USB_VQ_DEV_MAX (3)
-> +	 * virtqueues, not a fixed layout - queues that don't exist on the
-> +	 * wire must not be created, since a peer with no host-role VP has
-> +	 * no host command/event/data queues to negotiate at all.
->  	 */
->  	vusb->host_vq_base =3D -1;
->  	vusb->dev_vq_base =3D -1;
-
-[Severity: Low]
-Should vusb->role_vq_base also be initialized to -1 here?  The kernel-doc
-for struct virtio_usb documents @role_vq_base as -1 when the role queue
-pair is absent, but on a single-role device it stays 0 from devm_kzalloc().
-
-[ ... ]
-
-> @@ -189,6 +200,47 @@ static int virtio_usb_probe(struct virtio_device *vd=
-ev)
->  		goto on_error;
->  	}
-> =20
-> +	if (vusb->host_role && vusb->device_role) {
-> +		rc =3D virtio_usb_rsw_init(vusb);
-> +		if (rc) {
-> +			dev_err(&vdev->dev,
-> +				"%s virtio_usb_rsw_init() error(%d)\n",
-> +				__func__, rc);
-> +			goto on_error;
-> +		}
+On 11/30/26 2:41 PM, Krishna Kurapati wrote:
+> In host mode the actual transfer speed is not known at probe time. The
+> DDR interconnect bandwidth has historically been voted at the maximum
+> (SuperSpeed) value unconditionally, wasting power when only a
+> Full/High-Speed device is attached.
+>
+> Add a USB notifier that fires on USB_DEVICE_ADD / USB_DEVICE_REMOVE for
+> devices directly attached to the DWC3 root hub.  On addition, inspect
+> all USB 3.x root-hub ports via xhci_portsc_readl(). If at least one
+> SuperSpeed connection is active, vote SS bandwidth, otherwise vote HS
+> bandwidth. On removal, drop the vote back to the idle/unknown level.
+>
+> [..]
+> @@ -749,8 +828,12 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+>   			qcom->current_role = USB_ROLE_DEVICE;
+>   	}
+>   
+> -	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
+> +	if (qcom->current_role == USB_ROLE_HOST) {
+> +		qcom->host_nb.notifier_call = dwc3_qcom_host_notifier;
+> +		usb_register_notify(&qcom->host_nb);
 > +	}
+>   
+> +	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
+>   	qcom->dwc.dev = dev;
+>   	probe_data.dwc = &qcom->dwc;
+>   	probe_data.res = &res;
+> [..]
 
-[Severity: Medium]
-Can jumping to on_error from virtio_usb_rsw_init() or
-virtio_usb_rsw_get_role() below run cancel_work_sync() on uninitialized
-work structs?
+Seems like it might be registering with a NULL function ptr or something?
 
-virtio_usb_find_vqs() has already populated vusb->vqueues[i].vqueue, but
-INIT_WORK() for vq_host_data_rx_work, vq_host_evt_work,
-vq_dev_data_rx_work, and vq_dev_event_work does not run until after the
-role query loop.  On failure, on_error calls virtio_usb_remove(), whose
-queue stop callbacks call cancel_work_sync() on those uninitialized
-work_structs and trigger WARN_ON(!work->func) in __flush_work().
+CONFIG_DEBUG_NOTIFIERS's `!func_ptr_is_kernel_text(nb->notifier_call)` 
+check fires when busses are probed upon booting:
 
-> +
-> +	/* Resolve every port's role. With only one role negotiated, every
-> +	 * port unambiguously has that role. With both negotiated, query
-> +	 * each port's actual role individually via virtio_usb_rsw_get_role(), =
-since
-> +	 * it is otherwise ambiguous (host|device).
-> +	 */
-> +	for (i =3D 0; i < vusb->nports; i++) {
-> +		if (vusb->host_role && !vusb->device_role) {
-> +			vusb->vports[i].role =3D VIRTIO_USB_ROLE_HOST;
-> +		} else if (vusb->device_role && !vusb->host_role) {
-> +			vusb->vports[i].role =3D VIRTIO_USB_ROLE_DEVICE;
-> +		} else {
-> +			u32 status, role;
-> +
-> +			status =3D virtio_usb_rsw_get_role(vusb, i, &role);
-> +			if (status !=3D VIRTIO_USB_S_OK) {
-> +				dev_err(&vdev->dev, "%s status(%d)\n", __func__,
-> +					status);
-> +				rc =3D -EIO;
-> +				goto on_error;
-> +			}
-> +			if (role !=3D VIRTIO_USB_ROLE_HOST &&
-> +			    role !=3D VIRTIO_USB_ROLE_DEVICE) {
-> +				dev_err(&vdev->dev, "%s port%d wrong role %d\n",
-> +					__func__, i, role);
-> +				rc =3D -EIO;
-> +				goto on_error;
-> +			}
-> +			vusb->vports[i].role =3D role;
-> +		}
-> +	}
 
-[Severity: Medium]
-With both host_role and device_role negotiated, can a device event
-referencing a host-role port cause a NULL pointer dereference on vudc in
-virtio_usb_dc_event_process()?
+[   17.606811] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[   17.606825] ------------[ cut here ]------------
+[   17.606826] Invalid notifier called!
+[   17.606833] WARNING: kernel/notifier.c:80 at 
+notifier_call_chain+0x80/0x1b0, CPU#0: kworker/0:0/10
+[   17.607029] CPU: 0 UID: 0 PID: 10 Comm: kworker/0:0 Tainted: G     W  
+          7.4.0-rc5-next-20261130-uwu+ #250 PREEMPT(full)
+[   17.607034] Tainted: [W]=WARN
+[   17.607035] Hardware name: Dell Inc. Latitude 7455/0FK7MX, BIOS 
+2.13.0 09/19/2025
+[   17.607037] Workqueue: events_freezable __dwc3_set_mode
+[   17.607045] pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS 
+BTYPE=--)
+[   17.607091] Call trace:
+[   17.607093]  notifier_call_chain+0x80/0x1b0 (P)
+[   17.607097]  blocking_notifier_call_chain+0x4c/0x80
+[   17.607100]  usb_notify_add_bus+0x28/0x40
+[   17.607105]  usb_register_bus+0x88/0xb8
+[   17.607111]  usb_add_hcd+0x144/0x4b0
+[   17.607115]  xhci_plat_probe+0x4f4/0x6f0
 
-Ports assigned VIRTIO_USB_ROLE_HOST here skip virtio_usb_dc_init(),
-leaving vusb->vports[i].vudc NULL while virtio_usb_dc_event_populate()
-still populates the shared device event queue.  Unlike
-virtio_usb_hc_evt_process_one(), virtio_usb_dc_event_process() only
-bounds-checks port_id against vusb->nports before dereferencing vudc:
+...
 
-drivers/usb/virtio_usb/device.c:virtio_usb_dc_event_process() {
-	...
-	vudc =3D vusb->vports[port_id].vudc;
-	driver =3D vudc->driver;
-	...
-}
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796144390.gi=
-t.igor.skalkin@oss.qualcomm.com?part=3D5
+Thanks,
+~val
+
