@@ -1,106 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796146575;
-	b=mQq6WgXSVlTQ6aTXD7a437tSfTEilakY9Zqzyw/dAKF8I/ppjrZBMIkFdYXXtt3htyrW
-	 6ZVZNCX2Oztoonlin9QZ8qDSYrpl7SYpMxULoP90aqwVjO89wkNfQhyWs7/SKcAQ1GqK2
-	 /qlo131QC6vt2KW8POGCDZfAiO2wMZbw7NQphqIeb3TbiwcK57sRVIefLo+GxZ3QjFTA0
-	 ARk1lK5HPfaTa4jQxLW7e+BGA2iT6UR/ZjxF0bQKXziSS0qNY4x0L4iGOCZOpawhAD/cD
-	 FaCvt8XS/FcWvVVm7bHcxrpI0HBIKwtUzWqJdlsyZKVxxuH1TSm9sPAi9l8FZ/C8Utg==
+	b=L6e6LYjASBKVvBUHf9Ve8QzDLdbWW3D+wimsTfdhBZzYvPoQLWeWxzWjzBnQ3msHLkL/
+	 goPuHeLitmUkF2BYO9FX+7I0BVuhxU9V5wSLv5xnGGKVmzOlELfWuup4SiSSpzhyoUfTC
+	 tqKTIAbHcnN3Lq9PXXTtFvYSwDNvElI14FUlW5Ru0Cbp6c4sEXisKhz17iEtFWBJ+Us4G
+	 0w+v6zaaxY/SmHBCaY7nHn9WOB0F7wbY90php2RRTutCwJZuhC0O913Kg2hBcB1HePD9A
+	 wGnoT1U1RV6gO6dsys8zC/kBxuT5se8pbCKGYVHFqAd5oGAtk+aTdjTeOXLBH7curNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796146575;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=TtUVm8IiIJE7CQNWKmOB0qvsNfpuHbfzL6NdHd8kWQ4=;
-	b=phi//nmRa1xKV2HBPnXU4mKs0Brqnqd4fPNXA2dDUKs4Bw182exUgZFaQUV1GWlumAcv
-	 P8Z5NHZOt8VoBAv9uBdE8Egphz5XKPiMfkhyxZHYjy0qhJZfXGGJC4eXRK40XZdkcT3Hm
-	 udK/UheZlv3YGTPRelJEbNnyWQepIBhTUjvqkU3Oik1tYjm8+s5Wy9D7sPp2rR47vmIh7
-	 8LUpRWsopD08eDGcZQD9JNd2DfEjpjgSBmhSyVbI/z0WDnT90s11PpoKRfYDXyX8kUMZa
-	 HVjUHfdHLXBWadcZUxgmQe04kHNnASkLoBwMikGwzd2QMlLr4bPZpWhjru+3HV2jHFw==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=L7B1JKtyWJaYpp0tIhjO1V+P+3D9dw98w4TB5mYVyPg=;
+	b=qFDbNngjjSPvCckg+yG0Q3q8GfNXTcq1IOQmvHimbEL/2J1NnjiCUpRmHBoJxYxjiiNc
+	 nUfHj2E4qMkD7ZgHk52kI+cXKaz57h4RcDpP/gHbU9pjHBS7cyWcj1W0KiiUMlPCa3+Eg
+	 DY+6GNXV/s/6JtV/1wXHo4WlJGDswfScxFVyYWlx7sh10LXWYsWlQRCGTJk+Ze+bPDz/C
+	 rD9tqzSVu1ZY5hJiKghB6oXfasAHB4EF3zCwJnOvjAwaQpKuDlzPDgeLfgMftf+7sUVdt
+	 u7yv3aHSm2a07G8f+/Jm8tHiFs5CCwfiddjOc09KON45+q9ZWoLHApnwlKG4lZSyWDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H9nbzy8c;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LYTKeWwJ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h0hFFvTJ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Le30dlaW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69052606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6B9606A6AC
 	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 17:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69052606A688
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6B9606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H9nbzy8c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LYTKeWwJ
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6e132347293
-	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 17:36:14 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h0hFFvTJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Le30dlaW
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6usM2101053
+	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 17:36:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=TtUVm8IiIJE
-	7CQNWKmOB0qvsNfpuHbfzL6NdHd8kWQ4=; b=H9nbzy8cocdHFUqNei8p6oETdbc
-	tsYFBKy1DyMSLHKh5VpdDyDTeroDDWNMZ8HLTBDzVrLOI8/aOPxzGGMuwOEr9rYo
-	9KUkJhD16XWf6rpSAEaVJcBJna91FFXCwgGpAd5o/NJ8LcmxRrOKaj0nxVNMm6qN
-	iFNnOXEhFG2EE6n9RtLkeyhoamVp07J9J6Mb1BrzpHemwKNuL5/hD31D/Wmmphgg
-	FytzToBZOKIcNKLfMnXyuwNQCQvXbmcAoKWb2Iznm/jZX69w0fQB6xRHSapJqCzV
-	js+H1G/P7W4EKvESb8S3FHsi9I235b7hr6r1ORrqsa9JkyEE47gETwrTPWw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadjrs8-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=L7B1JKtyWJa
+	Ypp0tIhjO1V+P+3D9dw98w4TB5mYVyPg=; b=h0hFFvTJkagRd3f9+lsBQdOwcdc
+	JtqBulsZ0LTQMDL5hdWd/z/EGFQ0FEdpY8+Vpm9sMGN5/K2IVRiGTyfiRY+Tn+C3
+	Aa1fKsDnAnrS6tV5GMVyXaHvPQDJ47C8Z1b7opshPitubhW5ettZfgeZ8WEaqPXb
+	6B1c1JwqCWrrUYPJw3lHm1RN/U7cz2iNuuMR1HeDLYC2buCmotHJSWUENfD2wEZQ
+	eQAOHpRWre5POZBFDJTnrtrnb7eo5+mLXGlp47jPHGhxHCYzG1jvXDPQoIA26GpO
+	gQy4zL+0HepFJHVZe018r3seU+BDjib9zXVtxM5sGCY+XD4zujfoWvN8Y4Q==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qn4u6vw-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 17:36:13 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2373e9b4so1407567185a.1
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 09:36:13 -0800 (PST)
+	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 17:36:12 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99e109028b4so7421220241.3
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 09:36:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=oss.qualcomm.com; s=google; t=1796146572; x=1796751372; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TtUVm8IiIJE7CQNWKmOB0qvsNfpuHbfzL6NdHd8kWQ4=;
-        b=LYTKeWwJ+UN9F3xcvPbW3HsDhY6Jsh2GznvQQQSD4l5+ZJj6Tc3oW/J+rL+TIi48K0
-         /UOghKjYA46bIwIOB8mV0KPcuCjw+vAzo1DCxnK5Et48GiWUT/9Z0HTfJfTTF3NTKAu1
-         NbltLo3Vnv4iko0ZXUT8EAX7lXtTeGE14tlQeLBmqf4kzR9wk7fwOM26nn5gJLDrmfl3
-         FuVVC74rDcEaCwY1JtvlsWgKD1+3efaeoB0PLOhgpzVQW78/uGVw6BpTZMEEC1b2Q8RJ
-         t0j4+uCIMjBzvhuGZ7BBBsLlch813mM+ffYRy+QDreX+qBbdutXUKRBKYWHk4yotWYl0
-         rl5A==
+        bh=L7B1JKtyWJaYpp0tIhjO1V+P+3D9dw98w4TB5mYVyPg=;
+        b=Le30dlaWuO4G2sZ4F54rkWIxFNrehS3EBauwEZYWz1o7mo1ChXSydfZXTP/CoL9nli
+         iKwcMfwMV8UHtK9hi++mmRfW3QY2MCiOCRj820iLwLCJI40U0DQCqHM1dUqiU0Xijr8P
+         6370VZnUCfnh7C/fpIKwQjpXq03QMzFvHKZyV60FFSDyZOVve+mp+7qbUamgd4pHxjkQ
+         MkOmLxuiX5K2OvihdBpoD+YUfT1D61nURyw+xz+LrsVKxxRKRson1QeVmBL0VwujzuWn
+         Kk8x3KsydEXSIUpy+TKkgqYn1f+pLNr+BUYYoC6I7gvRXcMVWKHyPAChj1wnO6w+IHf6
+         gcQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796146572; x=1796751372;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TtUVm8IiIJE7CQNWKmOB0qvsNfpuHbfzL6NdHd8kWQ4=;
-        b=rnteos0IijVVT2pAzAitM3JqfXuOHxZPyBKFe801ZKSIqrwAvEunPSBAM2yhIeQ27d
-         gvu6U0lMm/hLDIm5LkBfsb8mUwapTqhyvTRe6LFowYcmRYw+IGUCOBCy9KlV8TueWOTI
-         qWm/VMllDFy4Q6126eQsFLHBrWSV3waYI5LE/lR6aLY51XqrwUU+tJcOB/TVVqMx11YM
-         M8oOku1//rivOHZrp+9khg2gne0uRdZlqQCiyQ+WVZub87SUzSPvzS/vmfypGeqzh1U3
-         LEewPqvsr4fxGdWL2OkKyk/xdlKcyUB3L2A1gIL5lslvgsZara+3JQWY8k5zMnCC8Cd8
-         6uIA==
-X-Forwarded-Encrypted: i=1; AL+hErF32HRznNlN2MJfFv853BqJGCmsdXDhNJnPIxgCdUpZ6OW1cjXWE6QQ0dsToGEZBQIG0EFapkzJU2A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OF3Y9kdbxoiDioJaYS52GOAZLzv+sW2s6J7FyzlgaPVBy578h
-	KvcOIF5/5+H6h6jI+8ProJpu7I9+WoyoLPMTFXkduAU4yG+alq+QrNPiG2akv/UQD6sPxmlqyGz
-	J4TCkxTW59IRk8URMMJt/0SZc+HNY+ll2VnoUDcUrfU30oznBQbyZ5eXXK+J4QYY=
-X-Gm-Gg: AZFdTZcZ1gghuksFcWo8MW51xg5Xj/8bhnvR/w9yxyCVTe52jHI/zw/SUBLoZsYbCyO
-	UoOPa9ofT763HpTFtxnhCPfLQ24PdJ2lqdZh0eU5+Inu956kBjWJy9/09T4kyHTiUlHbUsgFaET
-	fePpUEHYXu39wlPHit7NR0YtYYka2VVOmvS1R1YUVb4vkM72QN8DgP4tboCu7oVNFdZp/hTCsfm
-	twlSvBt4+UCSUZcx/0LSBFPL+olIvQgLKbZOR0kWFFrIqylLdmSbO8kkTyCwUMVdlqfZiK5w2tJ
-	HfKnwEnyvZCouOSQhQcYZ+RXeraK5DtplxyMdykX3tcl1P3IDQAUhuxuCm5e5UuNEOUBownTuS8
-	TX2XJ/4CixJC4jxs60loMqs0t0kvKfOsavvqTaQLHIRis8cRomvFx5GHFtMX1NDVSnUgeBmewSr
-	lxfF7N
-X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6862592685a.30.1796146572307;
-        Tue, 01 Dec 2026 09:36:12 -0800 (PST)
-X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6862585085a.30.1796146571767;
-        Tue, 01 Dec 2026 09:36:11 -0800 (PST)
+        bh=L7B1JKtyWJaYpp0tIhjO1V+P+3D9dw98w4TB5mYVyPg=;
+        b=T/MhbKI7uoPWIo7VD/zaieVTafsgxTra8NINM4NgkRV9oHjtmit2U5yRUl+VPsb289
+         2D5x68pCJhzJ4f9UzT+JmqHllFWYEeb0BFj+zaOTDdZHOhb/UItGI+/d10RhzsvnKIp8
+         kmlWeGZopnWATAoiSenKhj7WgO3KqLujo0VGoChPmOZg2kwKdZJKat1C4zGcEvwWGHyz
+         TltSAQzFglegYz4I4t3GEiugxNOtTCYdTSW+Ag1LWJljWMM5lPNw/wFMFDwDgecYQtgG
+         Hc6ZYlEIGUmSfstr1QtIfa5KCnBfVLKIWPwB1czb8/SCEAjCBKqoSxlXUv6VG33L5qag
+         2ipw==
+X-Forwarded-Encrypted: i=1; AL+hErGCAzq8wMOC1hgUon4xw/DU42Q+a50ZfnTnpy4ZYoDhn4OcrQpo5bzT2TCQEuOPk6YTfoft1wRLLII=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BoPufex1N+3jK+18y9TN1D7t43XKf1zIA/S4ubZxZ7J1uSlFu
+	g76VkD8dhdgg7YCNzex0h6vB/O4+Km6Lm8KhfWW6O63qZknk7HKf/guhhgRCkjOMzNi7B/KIF7p
+	twUA5UDFTRe5rB1Qm3dJ1HCM5isjAbukPPVElnnaUeBGzr7LX55y5h7KTu/Sa6hw=
+X-Gm-Gg: AZFdTZfnVVvBm/ht+zzGh3FxbPFBBzX7ZmNTIQi6jldHIM+oeylH8sib40GOELo6Ja+
+	ga3FFLJC7O+MzaCRbuAxq5HX4hD95+ZOh2qnKc8kATN/9kDtowIBxZPKztRgZVOrPYn5wFop2NE
+	R0kqIGfrWnEKi3B6oSXCV3+5GOFEuHcB5hPkLeQgkFS+ucXGV0zAoYqRloZjBfnw1a2u7TIMlwT
+	2XXtsQSpKIyDZaQT0bNaUd2CYzaTEj0WOZRFs2NvQY8MC1hXGoZy/cPPLaMywE77BomMV66qTI4
+	gViTZ+UWzFjRA1hAw3cbNvpFbJQXJdPFRGRn7FPsK9heVw5WfYr5/saAqpOjSixKH/ijUXSevJw
+	p5W+ghbc+THNbDwbOBfwRR5FBgV35OTv+qlSyHdssijazC4D2lX+Xu7UGtaodhsD1sz3Y4bSEGV
+	9ljDiz
+X-Received: by 2002:a05:6102:14a3:b0:7d2:c903:515d with SMTP id ada2fe7eead31-7d7393ae1e1mr28536555137.7.1796146570877;
+        Tue, 01 Dec 2026 09:36:10 -0800 (PST)
+X-Received: by 2002:a05:6102:14a3:b0:7d2:c903:515d with SMTP id ada2fe7eead31-7d7393ae1e1mr28536482137.7.1796146569996;
+        Tue, 01 Dec 2026 09:36:09 -0800 (PST)
 Received: from QCOM-WFsSr66Fqw.qualcomm.com ([212.136.9.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm339386455e9.0.2026.12.01.09.36.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm339386455e9.0.2026.12.01.09.36.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:36:11 -0800 (PST)
+        Tue, 01 Dec 2026 09:36:09 -0800 (PST)
 From: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
 To: "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
         Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -113,9 +113,9 @@ Cc: virtualization@lists.linux.dev, linux-usb@vger.kernel.org,
         Trilok Soni <trilok.soni@oss.qualcomm.com>,
         Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
         Igor Skalkin <igor.skalkin@oss.qualcomm.com>
-Subject: [RFC PATCH v2 7/7] virtio-usb: support a guest UDC name prefix from the bind event
-Date: Tue,  1 Dec 2026 18:35:36 +0100
-Message-ID: <6a4a46f93c39f4e6de4d81d62e41521b478772a9.1796144390.git.igor.skalkin@oss.qualcomm.com>
+Subject: [RFC PATCH v2 6/7] virtio-usb: add host/device role switch support
+Date: Tue,  1 Dec 2026 18:35:35 +0100
+Message-ID: <c139d48a347eaa45c4b6cadb1a71ec0e4c77463b.1796144390.git.igor.skalkin@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
 References: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com> <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
@@ -129,166 +129,1251 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: LtIj2dwR4VOQSR-h8reB_kkbzcQO52_A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX9Mq18lLvkrNP
- iqBSSl5RrKfI0lELgnkhMd57UV2FKdhN1y0k8pnCu7M0J0KcMLGNl9+dv6E9hfwFWH5WO97nGqv
- sDUnCd1fJxxY1K03NA9DdJvW675fI7Dw0pHjGIwv8Tcd0tXGsP5lQJ2s2zkPCduWde29jtN5XdX
- L1OInLOO5hFSMmv4kcqDq0X0xgB3ZNeu/q1prVqqkUr9i+R7IBfTBGVO0XDBglMa+mZDf0Mjl8O
- keeCVkcsyMOvvUDsk6CzF8rZpYu2qt9CGRb5wXW/ZHrSs0/qKJU1L8Ws7YJKNVa+wlMkYGd2kLj
- b7N5Gn56dvHlrCAUfP30vGu+u4T1TAhg1hbuPbc1fUsxQJcVMtfJlrRY6DwNP0b/OuhTqWghL/Q
- SfTYsW/DXGZm5Ptr9VXIdevvTTWcw8zfvyRmC6LJOjiR2D8txxifT+P+/l2eQLPBQxLineaOx45
- PUzJlfj3+eYtQF7EQig==
-X-Proofpoint-ORIG-GUID: LtIj2dwR4VOQSR-h8reB_kkbzcQO52_A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX7MSDOTvxNYPK
- eWSEupTigLa4Feagvc0b4WQl3mIPgJXMxAtaFmUEtXC63echpGqSjFjSqhOkYgMXwr2iGl9ejZJ
- CRMFJdSuTHYDMHmx1sn0FF3BC/ts7pI=
-X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0f058d cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX+9NkmVzdrKWy
+ KIMb+uBQStgTz+Ngtf8wYI/F8fY6pth90eCSUHCaIOsyem5CyWHMvE8tcMlUGPX2/KakHUzla89
+ x8sXVccZX7/4pq+EVnEoeTvuG9AhfsinytkxsM4Fl4vQGdg7lqqiP7qMde6uiJjiyQdgwJbQoQT
+ q66UqGmt4DWLA5l+9ZiFz0BoSuHffklj9mtflvEDRLGJaguhHEounBuuj1qIvuji/Fp7FAtNw0D
+ l4ncdmfjbJsb0WEN1OtUJRg70pkKrOjRQiEK+90G7yR2HFEmavL4J2ZFXwmIdDbBSTzWeP3wn50
+ CBvhgNzqNuRnZGe+Fra6ioR+ELIsC4A9jx1N8DsxKHG0rJslhaYXPmNd2LF4w8tl0htbbuu8VqK
+ v8mweHfDlW8+DXu3lxdfjXNoc7/87lVpw9XX5B5mwEtdxuo04TglIfez6IQVGUg8gWaONQj/p4c
+ wjlzX21KHUqPoOyJpJA==
+X-Authority-Analysis: v=2.4 cv=JoBkP84C c=1 sm=1 tr=0 ts=6b0f058c cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=CuinUPPoDi4M3SHEpdwA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=H-k_g9NV3VHAMnKWahcA:9 a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX6iF4O+Dg+7xo
+ s6ebN8/NL7FqznWCpAPVJIRYJiq2lFZN3VaeRXKzJ2PhOMOZfvxDYn+IkXHgY8KJ0S9JBig3Vdf
+ Gt9h4K07Qvq041yXy6gJkHTD/AniS4w=
+X-Proofpoint-GUID: DGvhmTg-BJertd4cn5NWjkZwYKMNnJA4
+X-Proofpoint-ORIG-GUID: DGvhmTg-BJertd4cn5NWjkZwYKMNnJA4
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010070
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 clxscore=1015
+ phishscore=0 suspectscore=0 spamscore=0 bulkscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010070
 
-Let the host backend supply a name prefix for a port's UDC parent
-platform_device via the bind event, instead of always using the
-generic GADGET_NAME. When present, the prefix is used verbatim as
-the parent device's name and the gadget name becomes
-"<prefix>_p<port>"; when empty, behavior is unchanged.
+Add support for ports that can switch between the host and device
+roles at runtime. This is a device-driven role switch, not USB
+On-The-Go: there is no HNP/SRP, ID pin or OTG descriptor involved.
+
+Negotiate VIRTIO_USB_F_SWITCH_ROLE during probe (only valid together
+with both host and device roles), extend virtio_usb_rsw_get_role() to
+also report each port's supported roles (is_dual_role), and register a
+USB Role Switch class device per dual-role port so userspace can
+observe and control the port's role.
+
+A role write is sent to the device as VIRTIO_USB_CMD_ROLE_SET
+carrying the target role. The command is idempotent: the device
+completes the whole transition before it replies, and replies OK
+without doing anything if the port is already in the requested role.
+So the switch is done synchronously in the role switch set callback:
+send ROLE_SET, even if the cached role already matches, then read the
+role back with ROLE_GET and follow it. A ROLE_SET error is returned
+to the caller. The role is read back in that case too: after a
+timeout or a signal the device may still have switched, and the
+guest must follow the role the device reports.
+
+The device also sends VIRTIO_USB_EVT_ROLE_CHANGE, both when the role
+was switched on the host side and as an echo of a guest request. The
+event goes through the same ROLE_GET resync, which does nothing if the
+role did not change. A per-port mutex held over the whole transition
+serializes guest requests and events. Events for an invalid port or
+for a port without a role switch are ignored.
+
+A port's HCD and root hub only exist while the port is in host role,
+so they are created or torn down when the resync finds a new role.
+A per-port vhc_lock protects the vhc pointer against the host event
+worker, which may run concurrently with the role switch.
+
+Whether a port is dual-role is decided at probe time, where the role
+switch is registered based on it, and is not changed by a later
+ROLE_GET. vport->rsw is set before the role switch is registered, as
+the set callback may run as soon as it is. On remove, the role
+switches are unregistered and the role event work is cancelled first,
+so a switch in progress cannot create or destroy an HCD after the
+queues are stopped or the host VPs are torn down.
+
+Role commands now go through the common, timeout-protected
+virtio_usb_cmd_send_sync() path instead of the role code's own
+completion wait, so a stalled device can no longer block the event
+worker forever. A started flag keeps queue notify callbacks from
+scheduling work before probe has finished or after remove has begun,
+and the device event queue is now populated before
+virtio_device_ready().
+
+The event queues are populated, and the device notified, before
+started is set. The device may deliver a pending event right away -
+e.g. PORT_CONNECTED for a device already plugged at boot - and its
+notification is dropped while started is false. With EVENT_IDX the
+device is not asked to notify again until the used ring is consumed,
+so later events would go unnoticed as well. Probe therefore runs the
+host, device and role event workers once after setting started.
 
 Signed-off-by: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
 ---
- drivers/usb/virtio_usb/device.c | 47 +++++++++++++++++++++++++++------
- include/uapi/linux/virtio_usb.h |  4 ++-
- 2 files changed, 42 insertions(+), 9 deletions(-)
+ drivers/usb/virtio_usb/Kconfig       |   4 +-
+ drivers/usb/virtio_usb/controller.c  | 118 +++++--
+ drivers/usb/virtio_usb/controller.h  |  31 +-
+ drivers/usb/virtio_usb/device.c      |   8 +
+ drivers/usb/virtio_usb/host.c        | 104 +++++-
+ drivers/usb/virtio_usb/role_switch.c | 502 ++++++++++++++++++++++-----
+ drivers/usb/virtio_usb/role_switch.h |  19 +-
+ 7 files changed, 660 insertions(+), 126 deletions(-)
 
-diff --git a/drivers/usb/virtio_usb/device.c b/drivers/usb/virtio_usb/device.c
-index 0d44cb1dce6e..d6fc1cc19713 100644
---- a/drivers/usb/virtio_usb/device.c
-+++ b/drivers/usb/virtio_usb/device.c
-@@ -1481,11 +1481,26 @@ static int virtio_usb_dc_get_endpoint_info(struct virtio_usb_dc *vudc)
- 	return rc;
+diff --git a/drivers/usb/virtio_usb/Kconfig b/drivers/usb/virtio_usb/Kconfig
+index 0cc5df26151c..c89b88da8c34 100644
+--- a/drivers/usb/virtio_usb/Kconfig
++++ b/drivers/usb/virtio_usb/Kconfig
+@@ -3,11 +3,13 @@
+ config USB_VIRTIO
+ 	tristate "Virtio USB controller support"
+ 	depends on VIRTIO && USB && USB_GADGET
++	select USB_ROLE_SWITCH
+ 	help
+ 	  This driver supports the virtio USB device, a paravirtualized
+ 	  dual-role USB controller. Each port of the device acts either
+ 	  as a USB host controller port or as a USB device controller
+-	  (UDC).
++	  (UDC), and a dual-role port can be switched between the two
++	  roles at runtime through the USB role switch class.
+ 
+ 	  To compile this driver as a module, choose M here: the module
+ 	  will be called virtio-usb.
+diff --git a/drivers/usb/virtio_usb/controller.c b/drivers/usb/virtio_usb/controller.c
+index 9f875a127f67..b0ce6b70c0b1 100644
+--- a/drivers/usb/virtio_usb/controller.c
++++ b/drivers/usb/virtio_usb/controller.c
+@@ -9,8 +9,8 @@
+ #include <linux/virtio_ids.h>
+ 
+ #include "controller.h"
+-#include "host.h"
+ #include "device.h"
++#include "host.h"
+ #include "role_switch.h"
+ #include "vq_common.h"
+ 
+@@ -81,6 +81,14 @@ static int virtio_usb_validate(struct virtio_device *vdev)
+ 		return -EINVAL;
+ 	}
+ 
++	if ((!(virtio_has_feature(vdev, VIRTIO_USB_F_HOST)) ||
++	     !(virtio_has_feature(vdev, VIRTIO_USB_F_DEVICE))) &&
++	    virtio_has_feature(vdev, VIRTIO_USB_F_SWITCH_ROLE)) {
++		dev_err(&vdev->dev,
++			"role switching requires both (host and device) roles support\n");
++		return -EINVAL;
++	}
++
+ 	return 0;
  }
  
--static int virtio_usb_dc_parent_create(struct virtio_usb_dc *vudc)
-+static int virtio_usb_dc_parent_create(struct virtio_usb_dc *vudc,
-+				       const unsigned char *udc_prefix)
- {
-+	size_t prefix_len;
-+	char *parent_name;
- 	int rc;
+@@ -119,6 +127,12 @@ static int virtio_usb_probe(struct virtio_device *vdev)
+ 	if (virtio_has_feature(vdev, VIRTIO_USB_F_DEVICE))
+ 		vusb->device_role = 1;
  
--	vudc->pdev = platform_device_alloc(GADGET_NAME, vudc->port);
-+	prefix_len = strnlen((const char *)udc_prefix,
-+			     VIRTIO_USB_UDC_NAME_PREFIX_MAX);
-+	if (prefix_len) {
-+		parent_name = kasprintf(GFP_KERNEL, "%.*s", (int)prefix_len,
-+					(const char *)udc_prefix);
-+	} else {
-+		parent_name = kstrdup(GADGET_NAME, GFP_KERNEL);
-+	}
-+	if (!parent_name)
-+		return -ENOMEM;
++	if (virtio_has_feature(vdev, VIRTIO_USB_F_SWITCH_ROLE))
++		vusb->switch_role = 1;
 +
-+	vudc->pdev = platform_device_alloc(parent_name, vudc->port);
-+	kfree(parent_name);
- 	if (!vudc->pdev)
- 		return -ENOMEM;
- 
-@@ -1568,6 +1583,7 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
- 	switch (le32_to_cpu(evt->code)) {
- 	case VIRTIO_USB_EVT_DEV_BIND: {
- 		u8 max_speed;
-+		size_t udc_prefix_len;
- 
- 		if (vudc->registered) {
- 			dev_err(&vusb->vdev->dev,
-@@ -1594,7 +1610,8 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
- 			break;
++	dev_info(&vdev->dev, "%s nports %d (h_role %d dev_role %d)\n", __func__,
++		 vusb->nports, vusb->host_role, vusb->device_role);
++
+ 	/* Only allocate/negotiate the virtqueue triplets this instance
+ 	 * actually needs: HOST_* only exists when host_role is negotiated,
+ 	 * DEV_* only when device_role is negotiated, ROLE_* only when both
+@@ -210,20 +224,45 @@ static int virtio_usb_probe(struct virtio_device *vdev)
  		}
- 		if (!vudc->pdev) {
--			rc = virtio_usb_dc_parent_create(vudc);
-+			rc = virtio_usb_dc_parent_create(
-+				vudc, bind_evt->udc_name_prefix);
+ 	}
+ 
++	if (vusb->device_role) {
++		INIT_WORK(&vusb->vq_dev_event_work, virtio_usb_dc_event_work);
++		INIT_WORK(&vusb->vq_dev_data_rx_work, virtio_usb_dc_data_work);
++
++		/* Populate the shared device event queue before telling the
++		 * backend we are ready, so a DEV_CONNECTED event can never
++		 * race ahead of the driver having posted receive buffers.
++		 */
++		rc = virtio_usb_dc_event_populate(vusb);
++		if (rc) {
++			dev_err(&vdev->dev,
++				"%s virtio_usb_dc_event_populate() error(%d)\n",
++				__func__, rc);
++			goto on_error;
++		}
++	}
++
++	virtio_device_ready(vdev);
++
+ 	/* Resolve every port's role. With only one role negotiated, every
+ 	 * port unambiguously has that role. With both negotiated, query
+-	 * each port's actual role individually via virtio_usb_rsw_get_role(), since
+-	 * it is otherwise ambiguous (host|device).
++	 * each port's actual role - and, if switch_role is negotiated,
++	 * whether the port supports switching - individually via
++	 * virtio_usb_rsw_get_role(), since a port's own role is otherwise ambiguous
++	 * (host|device).
+ 	 */
+ 	for (i = 0; i < vusb->nports; i++) {
++		vusb->vports[i].vusb = vusb;
++		spin_lock_init(&vusb->vports[i].vhc_lock);
++
+ 		if (vusb->host_role && !vusb->device_role) {
+ 			vusb->vports[i].role = VIRTIO_USB_ROLE_HOST;
+ 		} else if (vusb->device_role && !vusb->host_role) {
+ 			vusb->vports[i].role = VIRTIO_USB_ROLE_DEVICE;
+ 		} else {
+-			u32 status, role;
++			u32 status, role, supported_role;
+ 
+-			status = virtio_usb_rsw_get_role(vusb, i, &role);
++			status = virtio_usb_rsw_get_role(vusb, i, &role,
++							 &supported_role);
+ 			if (status != VIRTIO_USB_S_OK) {
+ 				dev_err(&vdev->dev, "%s status(%d)\n", __func__,
+ 					status);
+@@ -238,9 +277,27 @@ static int virtio_usb_probe(struct virtio_device *vdev)
+ 				goto on_error;
+ 			}
+ 			vusb->vports[i].role = role;
++			vusb->vports[i].is_dual_role =
++				supported_role &
++				(1UL << VIRTIO_USB_F_SWITCH_ROLE);
++
++			if (vusb->vports[i].is_dual_role &&
++			    !vusb->switch_role) {
++				dev_err(&vdev->dev,
++					"%s port%d switch_role not supported\n",
++					__func__, i);
++				rc = -EIO;
++				goto on_error;
++			}
+ 		}
+ 	}
+ 
++	for (i = 0; i < vusb->nports; i++)
++		dev_info(&vdev->dev,
++			 "%s port[%d] VIRTIO_USB_F_%s is_dual_role %s\n",
++			 __func__, i, vusb->vports[i].role ? "DEVICE" : "HOST",
++			 vusb->vports[i].is_dual_role ? "TRUE" : "FALSE");
++
+ 	if (vusb->host_role) {
+ 		INIT_WORK(&vusb->vq_host_data_rx_work, virtio_usb_hc_rx_work);
+ 		INIT_WORK(&vusb->vq_host_evt_work, virtio_usb_hc_evt_work);
+@@ -269,13 +326,9 @@ static int virtio_usb_probe(struct virtio_device *vdev)
+ 		}
+ 	}
+ 
+-	if (vusb->device_role) {
+-		INIT_WORK(&vusb->vq_dev_data_rx_work, virtio_usb_dc_data_work);
+-		INIT_WORK(&vusb->vq_dev_event_work, virtio_usb_dc_event_work);
+-
+-		for (i = 0; i < vusb->nports; i++) {
+-			if (vusb->vports[i].role != VIRTIO_USB_ROLE_DEVICE)
+-				continue;
++	for (i = 0; i < vusb->nports; i++) {
++		if (vusb->vports[i].is_dual_role ||
++		    vusb->vports[i].role == VIRTIO_USB_ROLE_DEVICE) {
+ 			rc = virtio_usb_dc_init(vusb, i);
  			if (rc) {
- 				dev_err(&vusb->vdev->dev,
- 					"Failed to create UDC parent device\n");
-@@ -1603,8 +1620,18 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
- 				break;
+ 				dev_err(&vdev->dev,
+@@ -284,17 +337,27 @@ static int virtio_usb_probe(struct virtio_device *vdev)
+ 				goto on_error;
  			}
  		}
--		vudc->gadget.name =
--			kasprintf(GFP_KERNEL, "%s_%d", GADGET_NAME, port_id);
-+		udc_prefix_len =
-+			strnlen((const char *)bind_evt->udc_name_prefix,
-+				VIRTIO_USB_UDC_NAME_PREFIX_MAX);
-+		if (udc_prefix_len) {
-+			vudc->gadget.name = kasprintf(
-+				GFP_KERNEL, "%.*s_p%d", (int)udc_prefix_len,
-+				(const char *)bind_evt->udc_name_prefix,
-+				port_id);
-+		} else {
-+			vudc->gadget.name = kasprintf(GFP_KERNEL, "%s_%d",
-+						      GADGET_NAME, port_id);
-+		}
- 		if (!vudc->gadget.name) {
- 			rc = -ENOMEM;
- 			kfree(vudc->veps);
-@@ -1627,7 +1654,6 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
- 			break;
- 		}
+-		rc = virtio_usb_dc_event_populate(vusb);
+-		if (rc) {
+-			dev_err(&vdev->dev,
+-				"%s virtio_usb_dc_event_populate() error(%d)\n",
+-				__func__, rc);
+-			goto on_error;
+-		}
+ 	}
  
--		//vudc->gadget.dev.init_name = gadget_name;
- 		vudc->gadget.dev.parent = &vudc->pdev->dev;
- 		rc = usb_add_gadget_udc(&vudc->pdev->dev, &vudc->gadget);
- 		if (rc) {
-@@ -1770,11 +1796,16 @@ int virtio_usb_dc_event_populate(struct virtio_usb *vusb)
- {
- 	struct virtio_usb_queue *evt_queue =
- 		&vusb->vqueues[vusb->dev_vq_base + VIRTIO_USB_VQ_EVENT_IDX];
-+	size_t evt_size;
- 	struct virtio_usb_event *events;
- 	int rc;
+-	virtio_device_ready(vdev);
++	if (vusb->host_role && vusb->device_role)
++		if (virtio_usb_rsw_sysfs_init(vusb))
++			goto on_error;
  
--	events = virtio_usb_events_alloc(vusb, evt_queue,
--					 sizeof(struct virtio_usb_dev_event));
-+	evt_size = max_t(size_t, sizeof(struct virtio_usb_dev_event),
-+			 sizeof(struct virtio_usb_dev_setup_event));
-+	evt_size = max_t(size_t, evt_size,
-+			 sizeof(struct virtio_usb_dev_bind_event));
++	WRITE_ONCE(vusb->started, true);
++	/* The event queues are populated, and the device notified, before
++	 * started is set. An event the device delivers in that window has
++	 * its notification dropped by the notify callback, and with
++	 * EVENT_IDX no further notification follows until the used ring is
++	 * drained. Run the event workers once so it is not lost.
++	 */
++	if (vusb->host_role)
++		schedule_work(&vusb->vq_host_evt_work);
++	if (vusb->device_role)
++		schedule_work(&vusb->vq_dev_event_work);
++	if (vusb->rsw)
++		schedule_work(&vusb->rsw->event_process_work);
 +
-+	events = virtio_usb_events_alloc(vusb, evt_queue, evt_size);
++	dev_info(&vdev->dev, "%s returns %d\n", __func__, rc);
+ 	return rc;
  
- 	if (!events)
- 		return -ENOMEM;
-diff --git a/include/uapi/linux/virtio_usb.h b/include/uapi/linux/virtio_usb.h
-index 238052b4f0a9..d3199cbd7d10 100644
---- a/include/uapi/linux/virtio_usb.h
-+++ b/include/uapi/linux/virtio_usb.h
-@@ -193,6 +193,8 @@ struct virtio_usb_dev_ep_info {
- #define VIRTIO_USB_EVT_DEV_RESUME 5
- #define VIRTIO_USB_EVT_DEV_UNBIND 6
+ on_error:
+@@ -314,6 +377,20 @@ static void virtio_usb_remove(struct virtio_device *vdev)
+ 	struct virtio_usb *vusb = vdev->priv;
+ 	int i;
  
-+#define VIRTIO_USB_UDC_NAME_PREFIX_MAX 64
++	/* Stop queue-driven workers from scheduling new activity. */
++	WRITE_ONCE(vusb->started, false);
 +
- struct virtio_usb_dev_event {
- 	__le32 code; /* VIRTIO_USB_EVT_DEV_XXX */
- 	__le16 port; /* Device ID */
-@@ -204,7 +206,7 @@ struct virtio_usb_dev_bind_event {
- 	__le32 code; /* VIRTIO_USB_EVT_DEV_BIND */
- 	__le16 port; /* Device ID */
- 	__u8 max_speed; /* enum usb_device_speed */
--	__u8 padding[9];
-+	__u8 udc_name_prefix[VIRTIO_USB_UDC_NAME_PREFIX_MAX];
++	/* Before the queues stop and the host VPs go away: a role switch
++	 * in progress, from sysfs or from a ROLE_CHANGE event, may still
++	 * create or destroy an HCD. started is already false, so the
++	 * event work cannot be scheduled again; the role command queue is
++	 * still running, so a role command it waits for completes or
++	 * times out.
++	 */
++	virtio_usb_rsw_sysfs_deinit(vusb);
++	if (vusb->rsw)
++		cancel_work_sync(&vusb->rsw->event_process_work);
++
+ 	for (i = 0; i < vusb->nvqs; i++)
+ 		vusb->vqueues[i].stop(vusb, &vusb->vqueues[i]);
+ 
+@@ -335,6 +412,7 @@ static void virtio_usb_remove(struct virtio_device *vdev)
+ static const unsigned int virtio_usb_features[] = {
+ 	VIRTIO_USB_F_HOST,
+ 	VIRTIO_USB_F_DEVICE,
++	VIRTIO_USB_F_SWITCH_ROLE,
  };
  
- /* VIRTIO_USB_EVT_DEV_SETUP */
+ static const struct virtio_device_id id_table[] = {
+diff --git a/drivers/usb/virtio_usb/controller.h b/drivers/usb/virtio_usb/controller.h
+index 6f39e4c5a4aa..d58cc09ee8fc 100644
+--- a/drivers/usb/virtio_usb/controller.h
++++ b/drivers/usb/virtio_usb/controller.h
+@@ -19,8 +19,9 @@
+ struct virtio_usb_hc_vp;
+ /* Forward declaration - full definition in device.h */
+ struct virtio_usb_dc;
+-/* Forward declaration - full definition in role_switch.h */
++/* Forward declaration - full definitions in role_switch.h */
+ struct virtio_usb_rsw;
++struct virtio_usb_port_rsw;
+ 
+ #define VIRTIO_USB_VQ_COMMAND_IDX 0
+ #define VIRTIO_USB_VQ_EVENT_IDX 1
+@@ -32,14 +33,35 @@ struct virtio_usb_rsw;
+ 
+ /**
+  * struct virtio_usb_port - Per-virtual-port state.
++ * @vusb: VirtIO usb device this port belongs to.
++ * @is_dual_role: True if this port supports dynamic role switching.
+  * @role: Role of this port (VIRTIO_USB_ROLE_HOST or _DEVICE).
++ * @vhc_lock: Protects @vhc against concurrent role-switch init/deinit
++ *            while the host event-processing worker is reading it, and
++ *            protects @pending_evt and @pending_evt_mask. Only guards the
++ *            pointer itself: the sleeping work of virtio_usb_hc_vp_init()
++ *            and virtio_usb_hc_vp_deinit() (devm_kzalloc(), usb_add_hcd(),
++ *            usb_remove_hcd()) happens outside this lock.
+  * @vhc: Host controller - non-NULL when role is HOST.
++ * @pending_evt: Latest host port event per leaf port that arrived while
++ *               @vhc was NULL. On a switch to host role the device may
++ *               report the port as connected before the role switch path
++ *               has installed @vhc; virtio_usb_hc_vp_init() replays these
++ *               when it does.
++ * @pending_evt_mask: Bitmask of the valid @pending_evt slots.
+  * @vudc: Device controller - non-NULL when role is DEVICE.
++ * @rsw: Per-port role-switch state - non-NULL when is_dual_role.
+  */
+ struct virtio_usb_port {
++	struct virtio_usb *vusb;
++	bool is_dual_role;
+ 	unsigned int role;
++	spinlock_t vhc_lock;
+ 	struct virtio_usb_hc_vp *vhc;
++	struct virtio_usb_host_port_event pending_evt[VIRTIO_USB_VP_MAX_PORTS];
++	unsigned long pending_evt_mask;
+ 	struct virtio_usb_dc *vudc;
++	struct virtio_usb_port_rsw *rsw;
+ };
+ 
+ /**
+@@ -64,6 +86,9 @@ struct virtio_usb_port {
+  *               virtio_usb_rsw_get_role(), since with both host_role and
+  *               device_role negotiated a port's own role is otherwise
+  *               ambiguous.
++ * @switch_role: flag indicating support for dynamically switching roles
++ * @started: True once probe() has finished bringing up every VP - guards
++ *           notify callbacks against running before setup is complete.
+  * @vq_host_data_rx_work: Kernel work draining the host data queue, shared
+  *                        across every host-role VP.
+  * @vq_host_evt_work: Kernel work draining the host event queue, shared
+@@ -79,13 +104,15 @@ struct virtio_usb {
+ 	struct virtio_device *vdev;
+ 	struct virtio_usb_queue *vqueues;
+ 	struct virtio_usb_port *vports;
+-	unsigned int nports;
++	u32 nports;
+ 	u32 nvqs;
+ 	bool host_role;
+ 	bool device_role;
+ 	int host_vq_base;
+ 	int dev_vq_base;
+ 	int role_vq_base;
++	bool switch_role;
++	bool started;
+ 	struct work_struct vq_host_data_rx_work;
+ 	struct work_struct vq_host_evt_work;
+ 	struct work_struct vq_dev_data_rx_work;
+diff --git a/drivers/usb/virtio_usb/device.c b/drivers/usb/virtio_usb/device.c
+index af82a0e7e27e..0d44cb1dce6e 100644
+--- a/drivers/usb/virtio_usb/device.c
++++ b/drivers/usb/virtio_usb/device.c
+@@ -1644,6 +1644,8 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
+ 		break;
+ 	}
+ 	case VIRTIO_USB_EVT_DEV_DISCONNECTED: {
++		pr_info("%s port_id %d VIRTIO_USB_EVT_DEV_DISCONNECTED\n",
++			__func__, port_id);
+ 		if (vudc->driver && vudc->driver->disconnect)
+ 			vudc->driver->disconnect(&vudc->gadget);
+ 		if (vudc->registered)
+@@ -1676,16 +1678,19 @@ static void virtio_usb_dc_event_process(struct virtio_usb_event *event)
+ 		break;
+ 	}
+ 	case VIRTIO_USB_EVT_DEV_RESET: {
++		pr_info("%s VIRTIO_USB_EVT_DEV_RESET\n", __func__);
+ 		if (driver)
+ 			usb_gadget_udc_reset(&vudc->gadget, driver);
+ 		break;
+ 	}
+ 	case VIRTIO_USB_EVT_DEV_SUSPEND: {
++		pr_info("%s VIRTIO_USB_EVT_DEV_SUSPEND\n", __func__);
+ 		if (driver && driver->suspend)
+ 			driver->suspend(&vudc->gadget);
+ 		break;
+ 	}
+ 	case VIRTIO_USB_EVT_DEV_RESUME: {
++		pr_info("%s VIRTIO_USB_EVT_DEV_RESUME\n", __func__);
+ 		if (driver && driver->resume)
+ 			driver->resume(&vudc->gadget);
+ 		break;
+@@ -1968,6 +1973,9 @@ static void virtio_usb_dc_evt_notify_cb(struct virtqueue *vqueue)
+ {
+ 	struct virtio_usb *vusb = vqueue->vdev->priv;
+ 
++	if (!READ_ONCE(vusb->started))
++		return;
++
+ 	schedule_work(&vusb->vq_dev_event_work);
+ }
+ 
+diff --git a/drivers/usb/virtio_usb/host.c b/drivers/usb/virtio_usb/host.c
+index b072c32ac0ee..27b45774b105 100644
+--- a/drivers/usb/virtio_usb/host.c
++++ b/drivers/usb/virtio_usb/host.c
+@@ -1116,6 +1116,10 @@ void virtio_usb_hc_rx_work(struct work_struct *work)
+ 	spin_unlock_irq(&dataq->lock);
+ }
+ 
++static void
++virtio_usb_hc_port_event_apply(struct virtio_usb_hc_vp *vhcd_vp,
++			       const struct virtio_usb_host_port_event *evt);
++
+ /**
+  * virtio_usb_hc_vp_init() - Initialize the host controller for one VP.
+  * @vusb:    VirtIO USB device
+@@ -1126,6 +1130,7 @@ void virtio_usb_hc_rx_work(struct work_struct *work)
+  */
+ int virtio_usb_hc_vp_init(struct virtio_usb *vusb, unsigned int vp_idx)
+ {
++	struct virtio_usb_port *vport = &vusb->vports[vp_idx];
+ 	struct virtio_usb_hc_vp *vhcd_vp;
+ 	unsigned int i;
+ 	int rc;
+@@ -1151,13 +1156,26 @@ int virtio_usb_hc_vp_init(struct virtio_usb *vusb, unsigned int vp_idx)
+ 	for (i = 0; i < VIRTIO_USB_VQ_HOST_MAX; i++)
+ 		vhcd_vp->hcqs[i] = &vusb->vqueues[vusb->host_vq_base + i];
+ 
+-	/* Install into the port before add_hcd so vhcd_vp->vusb is set */
+-	vusb->vports[vp_idx].vhc = vhcd_vp;
++	/* Install into the port before add_hcd so vhcd_vp->vusb is set.
++	 * Replay any port event that arrived before this, under the same
++	 * lock, so that it is applied before any event that sees vhc.
++	 * hs/ss do not exist yet, so the replay only sets port status;
++	 * the hub driver reads it when usb_add_hcd() registers the root
++	 * hub.
++	 */
++	spin_lock(&vport->vhc_lock);
++	vport->vhc = vhcd_vp;
++	for_each_set_bit(i, &vport->pending_evt_mask, VIRTIO_USB_VP_MAX_PORTS)
++		virtio_usb_hc_port_event_apply(vhcd_vp, &vport->pending_evt[i]);
++	vport->pending_evt_mask = 0;
++	spin_unlock(&vport->vhc_lock);
+ 
+ 	/* Add HCDs first so hs/ss are valid before any PORT_CONNECTED event */
+ 	rc = virtio_usb_add_hcd(vusb, vhcd_vp);
+ 	if (rc) {
++		spin_lock(&vusb->vports[vp_idx].vhc_lock);
+ 		vusb->vports[vp_idx].vhc = NULL;
++		spin_unlock(&vusb->vports[vp_idx].vhc_lock);
+ 		return rc;
+ 	}
+ 
+@@ -1173,7 +1191,11 @@ int virtio_usb_hc_vp_init(struct virtio_usb *vusb, unsigned int vp_idx)
+  */
+ int virtio_usb_hc_vp_deinit(struct virtio_usb *vusb, unsigned int vp_idx)
+ {
+-	struct virtio_usb_hc_vp *vhcd_vp = vusb->vports[vp_idx].vhc;
++	struct virtio_usb_hc_vp *vhcd_vp;
++
++	spin_lock(&vusb->vports[vp_idx].vhc_lock);
++	vhcd_vp = vusb->vports[vp_idx].vhc;
++	spin_unlock(&vusb->vports[vp_idx].vhc_lock);
+ 
+ 	if (!vhcd_vp)
+ 		return 0;
+@@ -1186,7 +1208,9 @@ int virtio_usb_hc_vp_deinit(struct virtio_usb *vusb, unsigned int vp_idx)
+ 	vhcd_vp->ss = NULL;
+ 	vhcd_vp->hs = NULL;
+ 
++	spin_lock(&vusb->vports[vp_idx].vhc_lock);
+ 	vusb->vports[vp_idx].vhc = NULL;
++	spin_unlock(&vusb->vports[vp_idx].vhc_lock);
+ 	return 0;
+ }
+ 
+@@ -1202,9 +1226,6 @@ static void virtio_usb_hc_evt_process_one(struct virtio_usb_event *uevent)
+ 	struct virtio_usb_host_port_event *evt;
+ 	unsigned int vp_idx, port_id;
+ 	struct virtio_usb_hc_vp *vhcd_vp;
+-	struct virtio_usb_hc_port *port;
+-	struct usb_hcd *hcd = NULL;
+-	unsigned long iflags;
+ 
+ 	evt = (struct virtio_usb_host_port_event *)virtio_usb_event_buf(uevent);
+ 	vp_idx = le32_to_cpu(evt->vp_idx);
+@@ -1226,16 +1247,55 @@ static void virtio_usb_hc_evt_process_one(struct virtio_usb_event *uevent)
+ 		return;
+ 	}
+ 
++	/* vhc can be concurrently init/deinit'd by a role switch
++	 * (virtio_usb_rsw_event_process() runs on its own workqueue) -
++	 * vhc_lock protects only the pointer read itself; the vhcd_vp it
++	 * points to remains valid for as long as we hold a reference to
++	 * it here, since virtio_usb_hc_vp_deinit() only clears the
++	 * vports[vp_idx].vhc pointer under the same lock, it does not
++	 * free vhcd_vp itself (devm-managed, freed at device teardown).
++	 */
++	spin_lock(&vusb->vports[vp_idx].vhc_lock);
+ 	vhcd_vp = vusb->vports[vp_idx].vhc;
+ 	if (!vhcd_vp) {
+-		dev_err_ratelimited(
+-			&vusb->vdev->dev,
+-			"virtio_usb: PORT event vp_idx %u not host-role, ignoring\n",
+-			vp_idx);
++		/* No HCD (yet): on a switch to host role the device can
++		 * report the port before the role switch path has created
++		 * it. Keep the latest event per port for
++		 * virtio_usb_hc_vp_init() to replay.
++		 */
++		vusb->vports[vp_idx].pending_evt[port_id] = *evt;
++		__set_bit(port_id, &vusb->vports[vp_idx].pending_evt_mask);
++		spin_unlock(&vusb->vports[vp_idx].vhc_lock);
++		dev_dbg(&vusb->vdev->dev,
++			"PORT event vp_idx %u port %u before HCD, deferred\n",
++			vp_idx, port_id);
+ 		return;
+ 	}
++	spin_unlock(&vusb->vports[vp_idx].vhc_lock);
+ 
+-	port = &vhcd_vp->ports[port_id];
++	virtio_usb_hc_port_event_apply(vhcd_vp, evt);
++}
++
++/**
++ * virtio_usb_hc_port_event_apply() - Update a root hub port from an event.
++ * @vhcd_vp: host controller of the event's VP
++ * @evt: VIRTIO_USB_EVT_HOST_PORT_CONNECTED or _DISCONNECTED, validated
++ *
++ * Polls the root hub only if the HCD for the port's speed exists; when
++ * called from virtio_usb_hc_vp_init() before the HCDs are added, the
++ * hub driver reads the port status when the root hub is registered.
++ *
++ * Context: Any context.
++ */
++static void
++virtio_usb_hc_port_event_apply(struct virtio_usb_hc_vp *vhcd_vp,
++			       const struct virtio_usb_host_port_event *evt)
++{
++	struct virtio_usb_hc_port *port;
++	struct usb_hcd *hcd = NULL;
++	unsigned long iflags;
++
++	port = &vhcd_vp->ports[le32_to_cpu(evt->port)];
+ 
+ 	spin_lock_irqsave(&port->lock, iflags);
+ 	switch (le32_to_cpu(evt->code)) {
+@@ -1315,10 +1375,12 @@ static void virtio_usb_hc_evt_process_one(struct virtio_usb_event *uevent)
+  * @work: kernel work item embedded in struct virtio_usb.
+  *
+  * The host event queue is shared across all host-role VPs and its VP
+- * may not even exist yet at probe time (e.g. a dual-role instance
+- * where every port currently reports device role), so events are
+- * drained and processed here, in process context, rather than
+- * directly inside the interrupt-context notify callback.
++ * may not even exist yet (or may be concurrently torn down by a
++ * role switch), so events are drained and processed here, in process
++ * context, instead of directly inside the interrupt-context notify
++ * callback - this lets virtio_usb_hc_evt_process_one() safely take
++ * vhc_lock without needing an atomic-context-safe primitive on the
++ * writer side (virtio_usb_hc_vp_init()/_deinit() sleep).
+  *
+  * Context: Process context.
+  */
+@@ -1358,7 +1420,11 @@ static void virtio_usb_hc_dataq_stop_cb(struct virtio_usb *vusb,
+ 	cancel_work_sync(&vusb->vq_host_data_rx_work);
+ 
+ 	for (vp_idx = 0; vp_idx < vusb->nports; vp_idx++) {
+-		struct virtio_usb_hc_vp *vhcd_vp = vusb->vports[vp_idx].vhc;
++		struct virtio_usb_hc_vp *vhcd_vp;
++
++		spin_lock(&vusb->vports[vp_idx].vhc_lock);
++		vhcd_vp = vusb->vports[vp_idx].vhc;
++		spin_unlock(&vusb->vports[vp_idx].vhc_lock);
+ 
+ 		if (!vhcd_vp)
+ 			continue;
+@@ -1429,6 +1495,9 @@ static void virtio_usb_hc_evt_notify_cb(struct virtqueue *vqueue)
+ {
+ 	struct virtio_usb *vusb = vqueue->vdev->priv;
+ 
++	if (!READ_ONCE(vusb->started))
++		return;
++
+ 	schedule_work(&vusb->vq_host_evt_work);
+ }
+ 
+@@ -1458,6 +1527,9 @@ static void virtio_usb_host_data_notify_cb(struct virtqueue *vqueue)
+ {
+ 	struct virtio_usb *vusb = vqueue->vdev->priv;
+ 
++	if (!READ_ONCE(vusb->started))
++		return;
++
+ 	schedule_work(&vusb->vq_host_data_rx_work);
+ }
+ 
+diff --git a/drivers/usb/virtio_usb/role_switch.c b/drivers/usb/virtio_usb/role_switch.c
+index 50b5d645abf4..84387d20b96c 100644
+--- a/drivers/usb/virtio_usb/role_switch.c
++++ b/drivers/usb/virtio_usb/role_switch.c
+@@ -7,11 +7,341 @@
+ 
+ #include <linux/mutex.h>
+ #include "controller.h"
++#include "host.h"
+ #include "role_switch.h"
+ #include "vq_common.h"
+ 
++// for usb_role enum from include/linux/usb/role.h
++static const char * const role_switch_role_names[] = {
++	"USB_ROLE_NONE", "USB_ROLE_HOST", "USB_ROLE_DEVICE"
++};
++
++/**
++ * virtio_usb_rsw_role_set() - Ask the device to put a port into a role.
++ * @vusb: VirtIO USB device.
++ * @port_id: Dual-role port.
++ * @role: Target role, VIRTIO_USB_ROLE_HOST or VIRTIO_USB_ROLE_DEVICE.
++ *
++ * ROLE_SET is idempotent: the device performs the whole transition before it
++ * replies, and replies OK without doing anything if the port is already in
++ * @role.
++ *
++ * Context: Process context.
++ * Return: 0 on success, -errno on failure.
++ */
++static int virtio_usb_rsw_role_set(struct virtio_usb *vusb, u32 port_id,
++				   u32 role)
++{
++	struct virtio_usb_role_set *request;
++	struct virtio_usb_cmd *cmd;
++	int rc;
++
++	cmd = virtio_usb_cmd_alloc(sizeof(*request),
++				   sizeof(struct virtio_usb_cmd_status),
++				   GFP_KERNEL);
++	if (!cmd)
++		return -ENOMEM;
++
++	request = virtio_usb_cmd_request(cmd);
++	request->hdr.code = cpu_to_le32(VIRTIO_USB_CMD_ROLE_SET);
++	request->hdr.port = cpu_to_le32(port_id);
++	request->role = cpu_to_le32(role);
++	cmd->msg.queue = vusb->rsw->oqs[VIRTIO_USB_VQ_COMMAND_IDX];
++
++	rc = virtio_usb_cmd_send_sync(vusb, NULL, NULL, cmd);
++	if (rc)
++		pr_err("%s port %u: virtio_usb_cmd_send_sync() error %d\n",
++		       __func__, port_id, rc);
++
++	return rc;
++}
++
++/**
++ * virtio_usb_rsw_sync_locked() - Bring a port in line with the device's role.
++ * @vusb: VirtIO USB device.
++ * @port_id: Dual-role port.
++ *
++ * Reads the port's role from the device and, if it differs from the cached
++ * one, creates or destroys the port's HCD accordingly. Used both after a
++ * guest ROLE_SET and for a ROLE_CHANGE event; if the role did not change it
++ * does nothing, so handling the same transition twice is harmless.
++ *
++ * Whether the port is dual-role is fixed at probe time and not updated
++ * here: the role switch was registered based on it, and is unregistered
++ * on remove regardless of what the device reports later.
++ *
++ * Context: Process context, vport->rsw->lock held.
++ * Return: 0 on success, -errno on failure.
++ */
++static int virtio_usb_rsw_sync_locked(struct virtio_usb *vusb, u32 port_id)
++{
++	struct virtio_usb_port *vport = &vusb->vports[port_id];
++	u32 status, role, supported_role, old_role = vport->role;
++	int rc;
++
++	lockdep_assert_held(&vport->rsw->lock);
++
++	status = virtio_usb_rsw_get_role(vusb, port_id, &role, &supported_role);
++	if (status != VIRTIO_USB_S_OK) {
++		pr_err("%s port %u: virtio_usb_rsw_get_role status %d\n",
++		       __func__, port_id, status);
++		return -EIO;
++	}
++	if (role != VIRTIO_USB_ROLE_HOST && role != VIRTIO_USB_ROLE_DEVICE)
++		return -EIO;
++
++	/* A port's usb_hcd/root hub is only supposed to exist while that
++	 * port is actually in host role - it's immediately visible to the
++	 * rest of the kernel (lsusb, udev, ...) the moment usb_add_hcd()
++	 * runs, unlike the device-role side's vudc, which stays dormant
++	 * and kernel-invisible until a later BIND event. So, unlike vudc
++	 * (already unconditionally pre-allocated for every dual-role
++	 * port at probe time, regardless of its current role - see
++	 * virtio_usb_probe()), vhc must be created/destroyed dynamically,
++	 * exactly at the moment a port's role actually changes.
++	 */
++	if (role != old_role && role == VIRTIO_USB_ROLE_HOST) {
++		rc = virtio_usb_hc_vp_init(vusb, port_id);
++		if (rc) {
++			pr_err("%s virtio_usb_hc_vp_init() port=%u error(%d)\n",
++			       __func__, port_id, rc);
++			/* Leave vport->role at its old value: reporting a
++			 * host role with no working HCD behind it would be
++			 * worse than not switching at all.
++			 */
++			return rc;
++		}
++	} else if (role != old_role && old_role == VIRTIO_USB_ROLE_HOST) {
++		virtio_usb_hc_vp_deinit(vusb, port_id);
++	}
++
++	WRITE_ONCE(vport->role, role);
++	if (role != old_role)
++		pr_info("%s port %u: the new role (%s) is set\n", __func__,
++			port_id,
++			role == VIRTIO_USB_ROLE_DEVICE ?
++				"VIRTIO_USB_ROLE_DEVICE" :
++				"VIRTIO_USB_ROLE_HOST");
++
++	return 0;
++}
++
++static int vusb_set_role_cb(struct usb_role_switch *sw, enum usb_role role)
++{
++	struct virtio_usb_port *vport = usb_role_switch_get_drvdata(sw);
++	struct virtio_usb_port_rsw *vport_rsw = vport->rsw;
++	int rc, sync_rc;
++	u32 target;
++
++	pr_info("%s set_role to %s\n", __func__, role_switch_role_names[role]);
++
++	switch (role) {
++	case USB_ROLE_HOST:
++		target = VIRTIO_USB_ROLE_HOST;
++		break;
++	case USB_ROLE_DEVICE:
++		target = VIRTIO_USB_ROLE_DEVICE;
++		break;
++	default:
++		/* A virtio-usb port is always either host or device. */
++		return -EINVAL;
++	}
++
++	/* The device completes the transition before it answers ROLE_SET,
++	 * so do the whole switch here, under the port lock: a concurrent
++	 * request or ROLE_CHANGE event waits for it and then sees the new
++	 * role. ROLE_SET is sent even if the cached role already matches,
++	 * so a role change whose event was lost is picked up here too.
++	 *
++	 * Resync even if ROLE_SET failed: on a timeout or a signal the
++	 * device may still have switched (or be about to), and the cached
++	 * role and the HCD must follow what the device actually reports.
++	 * Report the ROLE_SET error to the caller in that case.
++	 */
++	mutex_lock(&vport_rsw->lock);
++	rc = virtio_usb_rsw_role_set(vport_rsw->vusb, vport_rsw->port_id,
++				     target);
++	sync_rc =
++		virtio_usb_rsw_sync_locked(vport_rsw->vusb, vport_rsw->port_id);
++	mutex_unlock(&vport_rsw->lock);
++
++	return rc ? rc : sync_rc;
++}
++
++static enum usb_role vusb_get_role_cb(struct usb_role_switch *sw)
++{
++	struct virtio_usb_port *vport = usb_role_switch_get_drvdata(sw);
++
++	switch (READ_ONCE(vport->role)) {
++	case VIRTIO_USB_ROLE_HOST:
++		return USB_ROLE_HOST;
++	case VIRTIO_USB_ROLE_DEVICE:
++		return USB_ROLE_DEVICE;
++	default:
++		return USB_ROLE_NONE;
++	}
++}
++
++static void virtio_usb_rsw_event_process(struct virtio_usb_event *event)
++{
++	struct virtio_usb *vusb = event->vusb;
++	struct virtio_usb_role_event *evt = virtio_usb_event_buf(event);
++	u32 port_id = le32_to_cpu(evt->port);
++	struct virtio_usb_port *vport;
++	int rc;
++
++	if (le32_to_cpu(evt->code) != VIRTIO_USB_EVT_ROLE_CHANGE) {
++		pr_err("%s wrong event code %d\n", __func__,
++		       le32_to_cpu(evt->code));
++		return;
++	}
++
++	if (!vusb->vports || port_id >= vusb->nports) {
++		pr_err("%s port %u invalid (nports=%u)\n", __func__, port_id,
++		       vusb->nports);
++		return;
++	}
++	vport = &vusb->vports[port_id];
++
++	/* A role switch only exists for ports that support switching (see
++	 * virtio_usb_rsw_sysfs_init()); a ROLE_CHANGE for any other port is
++	 * a backend bug - ignore it rather than dereferencing NULL.
++	 */
++	if (!vport->rsw || !vport->rsw->sw) {
++		pr_err("%s ROLE_CHANGE for non-switchable port %u\n", __func__,
++		       port_id);
++		return;
++	}
++
++	pr_info("%s port %u VIRTIO_USB_EVT_ROLE_CHANGE\n", __func__, port_id);
++
++	/* Either a device-initiated switch, or the echo of a guest ROLE_SET
++	 * that vusb_set_role_cb() has already handled.
++	 */
++	mutex_lock(&vport->rsw->lock);
++	rc = virtio_usb_rsw_sync_locked(vusb, port_id);
++	mutex_unlock(&vport->rsw->lock);
++	if (rc)
++		pr_err("%s port %u: sync error %d\n", __func__, port_id, rc);
++}
++
++/**
++ * virtio_usb_rsw_event_work() - role event queue receive worker.
++ * @work: Kernel work to handle event completion.
++ *
++ * Context: Process context.
++ */
++static void virtio_usb_rsw_event_work(struct work_struct *work)
++{
++	struct virtio_usb_rsw *rsw =
++		container_of(work, struct virtio_usb_rsw, event_process_work);
++	struct virtio_usb_queue *evtq = rsw->oqs[VIRTIO_USB_VQ_EVENT_IDX];
++
++	virtio_usb_evt_work(evtq, virtio_usb_rsw_event_process);
++}
++
++/**
++ * virtio_usb_rsw_event_populate() - Add events to the role event queue.
++ * @vusb: VirtIO USB device.
++ *
++ * Context: Any context.
++ * Return: 0 on success -errno on failure.
++ */
++static int virtio_usb_rsw_event_populate(struct virtio_usb *vusb)
++{
++	struct virtio_usb_queue *evt_queue =
++		vusb->rsw->oqs[VIRTIO_USB_VQ_EVENT_IDX];
++	struct virtio_usb_event *events;
++
++	events = virtio_usb_events_alloc(vusb, evt_queue,
++					 sizeof(struct virtio_usb_role_event));
++	if (!events)
++		return -ENOMEM;
++
++	return virtio_usb_events_populate(events);
++}
++
++/**
++ * virtio_usb_rsw_sysfs_deinit() - Unregister the per-port role switches.
++ * @vusb: VirtIO USB device.
++ *
++ * Must run before the host VPs are torn down: unregistering waits for a
++ * vusb_set_role_cb() in progress, which may create or destroy a port's HCD,
++ * and no new one can start afterwards.
++ *
++ * Context: Process context.
++ */
++void virtio_usb_rsw_sysfs_deinit(struct virtio_usb *vusb)
++{
++	if (!vusb->vports)
++		return;
++
++	for (int i = 0; i < vusb->nports; ++i) {
++		struct virtio_usb_port *vport = &vusb->vports[i];
++
++		/* Only what was actually registered: a probe failure before
++		 * virtio_usb_rsw_sysfs_init() leaves rsw NULL, a failed or
++		 * earlier deinit leaves sw NULL.
++		 */
++		if (!vport->rsw || !vport->rsw->sw)
++			continue;
++
++		usb_role_switch_unregister(vport->rsw->sw);
++		vport->rsw->sw = NULL;
++		kfree(vport->rsw->sysfs_name);
++		vport->rsw->sysfs_name = NULL;
++	}
++}
++
++static int rsw_vport_init(struct virtio_usb *vusb, int port_id)
++{
++	struct device *dev = &vusb->vdev->dev;
++	struct virtio_usb_port *vport = &vusb->vports[port_id];
++	struct virtio_usb_port_rsw *vport_rsw = vport->rsw;
++	struct usb_role_switch_desc desc = { 0 };
++
++	/* Reuse the devm allocation of an earlier probe of this device. */
++	if (!vport_rsw) {
++		vport_rsw = devm_kzalloc(dev, sizeof(*vport_rsw), GFP_KERNEL);
++		if (!vport_rsw)
++			return -ENOMEM;
++		mutex_init(&vport_rsw->lock);
++	}
++
++	vport_rsw->vusb = vusb;
++	vport_rsw->port_id = port_id;
++	vport_rsw->sysfs_name = kasprintf(GFP_KERNEL, "port%u", port_id);
++
++	desc.name = vport_rsw->sysfs_name;
++	desc.set = vusb_set_role_cb;
++	desc.get = vusb_get_role_cb;
++	desc.driver_data = vport;
++	desc.fwnode = NULL;
++	desc.allow_userspace_control = true;
++
++	/* vusb_set_role_cb() can be called as soon as the switch is
++	 * registered, so vport->rsw must already be set.
++	 */
++	vport->rsw = vport_rsw;
++	vport_rsw->sw = usb_role_switch_register(dev, &desc);
++	if (IS_ERR(vport_rsw->sw)) {
++		int rc = PTR_ERR(vport_rsw->sw);
++
++		dev_err(dev, "port%u: usb_role_switch_register() failed: %d\n",
++			port_id, rc);
++		vport_rsw->sw = NULL;
++		kfree(vport_rsw->sysfs_name);
++		vport_rsw->sysfs_name = NULL;
++		vport->rsw = NULL;
++		return rc;
++	}
++
++	return 0;
++}
++
+ int virtio_usb_rsw_init(struct virtio_usb *vusb)
+ {
++	int rc;
+ 	struct virtio_usb_rsw *rsw =
+ 		devm_kzalloc(&vusb->vdev->dev, sizeof(*rsw), GFP_KERNEL);
+ 	unsigned int i;
+@@ -24,9 +354,35 @@ int virtio_usb_rsw_init(struct virtio_usb *vusb)
+ 	for (i = 0; i < VIRTIO_USB_VQ_ROLE_MAX; i++)
+ 		rsw->oqs[i] = &vusb->vqueues[vusb->role_vq_base + i];
+ 
+-	mutex_init(&rsw->lock);
+-	init_completion(&rsw->completion);
++	INIT_WORK((struct work_struct *)&rsw->event_process_work,
++		  virtio_usb_rsw_event_work);
++
++	rc = virtio_usb_rsw_event_populate(vusb);
++	if (rc)
++		return rc;
++
++	return 0;
++}
+ 
++int virtio_usb_rsw_sysfs_init(struct virtio_usb *vusb)
++{
++	int i, rc;
++
++	for (i = 0; i < vusb->nports; i++)
++		if (vusb->vports[i].is_dual_role) {
++			/* Skip if still registered - probe may be retried
++			 * after a Virtio reset and the role switch device
++			 * persists across retries. Calling
++			 * usb_role_switch_register() again would return
++			 * -EEXIST from device_register(). If it was
++			 * unregistered, register it again.
++			 */
++			if (vusb->vports[i].rsw && vusb->vports[i].rsw->sw)
++				continue;
++			rc = rsw_vport_init(vusb, i);
++			if (rc)
++				return rc;
++		}
+ 	return 0;
+ }
+ 
+@@ -37,55 +393,72 @@ void virtio_usb_rsw_deinit(struct virtio_usb *vusb)
+ 	if (!rsw)
+ 		return;
+ 
+-	/* Wake potential role command waiters before releasing role objects. */
+-	complete_all(&rsw->completion);
+-
++	/*
++	 * The role switches are already unregistered by
++	 * virtio_usb_rsw_sysfs_deinit(), and event_process_work is already
++	 * cancelled, both earlier in virtio_usb_remove().
++	 */
+ 	vusb->rsw = NULL;
+ }
+ 
++/**
++ * virtio_usb_rsw_evt_notify_cb() - role event virtqueue notification callback
++ * @vqueue: Underlying event virtqueue.
++ *
++ * This callback function is called upon a vring interrupt request from the
++ * device.
++ *
++ * Context: Interrupt context.
++ */
++static void virtio_usb_rsw_evt_notify_cb(struct virtqueue *vqueue)
++{
++	struct virtio_usb *vusb = vqueue->vdev->priv;
++
++	if (!READ_ONCE(vusb->started) || !vusb->rsw)
++		return;
++
++	schedule_work(&vusb->rsw->event_process_work);
++}
++
+ /* Send a role command and get a response.
+  *
+  * The function is implemented as synchronous. Design pattern is
+  * virtio_can.c/virtio_can_send_ctrl_msg()
+  */
+-u32 virtio_usb_rsw_get_role(struct virtio_usb *vusb, int port_id, u32 *role)
++u32 virtio_usb_rsw_get_role(struct virtio_usb *vusb, int port_id, u32 *role,
++			    u32 *supported_role)
+ {
+-	struct scatterlist sg_out, sg_in, *sgs[2] = { &sg_out, &sg_in };
+-	struct virtqueue *vq =
+-		vusb->rsw->oqs[VIRTIO_USB_VQ_COMMAND_IDX]->vqueue;
+-	unsigned int len;
++	struct virtio_usb_role_cmd_hdr *hdr;
++	struct virtio_usb_role_info *resp;
++	struct virtio_usb_cmd *cmd;
+ 	u32 status = VIRTIO_USB_S_ERR_INTERNAL;
++	int rc;
+ 
+-	struct role_get_msg {
+-		struct virtio_usb_role_cmd_hdr cmd_hdr;
+-		struct virtio_usb_role_info cmd_role;
+-	} *msg = kzalloc(sizeof(*msg), GFP_KERNEL);
+-
+-	if (!msg)
++	cmd = virtio_usb_cmd_alloc(sizeof(*hdr), sizeof(*resp), GFP_KERNEL);
++	if (!cmd)
+ 		return status;
+ 
+-	msg->cmd_hdr.code = cpu_to_le32(VIRTIO_USB_CMD_ROLE_GET);
+-	msg->cmd_hdr.port = cpu_to_le32(port_id);
+-	sg_init_one(&sg_out, &msg->cmd_hdr, sizeof(msg->cmd_hdr));
+-	sg_init_one(&sg_in, &msg->cmd_role, sizeof(msg->cmd_role));
++	hdr = virtio_usb_cmd_request(cmd);
++	hdr->code = cpu_to_le32(VIRTIO_USB_CMD_ROLE_GET);
++	hdr->port = cpu_to_le32(port_id);
++	cmd->msg.queue = vusb->rsw->oqs[VIRTIO_USB_VQ_COMMAND_IDX];
+ 
+-	mutex_lock(&vusb->rsw->lock);
++	virtio_usb_cmd_ref(cmd);
+ 
+-	if (virtqueue_add_sgs(vq, sgs, 1u, 1u, msg, GFP_ATOMIC)) {
+-		pr_err("%s virtqueue_add_sgs error\n", __func__);
+-		goto exit;
+-	}
++	rc = virtio_usb_cmd_send_sync(vusb, NULL, NULL, cmd);
+ 
+-	if (!virtqueue_kick(vq)) {
+-		pr_err("%s virtqueue_kick error\n", __func__);
+-		goto exit;
++	if (rc) {
++		pr_err("%s virtio_usb_cmd_send_sync() error %d\n", __func__,
++		       rc);
++		virtio_usb_cmd_unref(cmd);
++		return status;
+ 	}
+ 
+-	while (!virtqueue_get_buf(vq, &len) && !virtqueue_is_broken(vq))
+-		wait_for_completion(&vusb->rsw->completion);
+-
+-	status = le32_to_cpu(msg->cmd_role.status.code);
+-	*role = le32_to_cpu(msg->cmd_role.role);
++	resp = virtio_usb_cmd_response(cmd);
++	status = le32_to_cpu(resp->status.code);
++	*role = le32_to_cpu(resp->role);
++	*supported_role = le32_to_cpu(resp->supported_role);
++	virtio_usb_cmd_unref(cmd);
+ 
+ 	if (*role != VIRTIO_USB_ROLE_HOST && *role != VIRTIO_USB_ROLE_DEVICE) {
+ 		pr_err("%s - wrong role (%d)\n", __func__, *role);
+@@ -96,71 +469,32 @@ u32 virtio_usb_rsw_get_role(struct virtio_usb *vusb, int port_id, u32 *role)
+ 				"VIRTIO_USB_ROLE_DEVICE");
+ 	}
+ 
+-exit:
+-	kfree(msg);
+-	mutex_unlock(&vusb->rsw->lock);
+ 	return status;
+ }
+ 
+-static void virtio_usb_rsw_cmd_notify_cb(struct virtqueue *vqueue)
+-{
+-	struct virtio_usb *vusb = vqueue->vdev->priv;
+-
+-	if (!vusb->rsw)
+-		return;
+-
+-	complete(&vusb->rsw->completion);
+-}
+-
+-static void virtio_usb_rsw_cmdq_stop_cb(struct virtio_usb *vusb,
+-					struct virtio_usb_queue *vq)
+-{
+-	unsigned long flags;
+-
+-	if (!vusb->rsw || !vq->vqueue)
+-		return;
+-
+-	/*
+-	 * Wake sleepers in role synchronous command paths so they can
+-	 * observe started=false and exit.
+-	 */
+-	complete_all(&vusb->rsw->completion);
+-
+-	spin_lock_irqsave(&vq->lock, flags);
+-	virtqueue_disable_cb(vq->vqueue);
+-	spin_unlock_irqrestore(&vq->lock, flags);
+-}
+-
+ static void virtio_usb_rsw_evtq_stop_cb(struct virtio_usb *vusb,
+ 					struct virtio_usb_queue *vq)
+ {
+-	unsigned long flags;
+-	u32 length;
+-	void *buf;
+-
+-	if (!vq->vqueue)
+-		return;
+-
+-	/* The role event queue is not populated yet at this stage (no
+-	 * VIRTIO_USB_F_SWITCH_ROLE negotiation, no ROLE_CHANGE events),
+-	 * so this only has to make sure del_vqs() finds the ring empty.
++	/*
++	 * Now that virtio_usb_rsw_get_role()/virtio_usb_rsw_role_set() go
++	 * through the common, timeout-protected virtio_usb_cmd_send_sync()
++	 * instead of blocking indefinitely on virtqueue_is_broken(), it's
++	 * safe to cancel event_process_work directly here, same as every
++	 * other role's own evtq stop callback.
+ 	 */
+-	spin_lock_irqsave(&vq->lock, flags);
+-	virtqueue_disable_cb(vq->vqueue);
+-	while ((buf = virtqueue_get_buf(vq->vqueue, &length)))
+-		;
+-	spin_unlock_irqrestore(&vq->lock, flags);
++	virtio_usb_evt_drain_stop_cb(
++		vq, vusb->rsw ? &vusb->rsw->event_process_work : NULL);
+ }
+ 
+ const struct virtio_usb_vq_desc role_vqueues[VIRTIO_USB_VQ_ROLE_MAX] = {
+ 	[VIRTIO_USB_VQ_COMMAND_IDX] = {
+-		.callback = virtio_usb_rsw_cmd_notify_cb,
++		.callback = virtio_usb_cmd_notify_cb,
+ 		.name = "virtusb-role-cmd",
+-		.process = NULL,
+-		.stop = virtio_usb_rsw_cmdq_stop_cb,
++		.process = virtio_usb_cmd_process_cb,
++		.stop = virtio_usb_cmdq_stop_cb,
+ 	},
+ 	[VIRTIO_USB_VQ_EVENT_IDX] = {
+-		.callback = NULL,
++		.callback = virtio_usb_rsw_evt_notify_cb,
+ 		.name = "virtusb-role-evt",
+ 		.process = NULL,
+ 		.stop = virtio_usb_rsw_evtq_stop_cb,
+diff --git a/drivers/usb/virtio_usb/role_switch.h b/drivers/usb/virtio_usb/role_switch.h
+index e3c8031686c3..13b270f315c6 100644
+--- a/drivers/usb/virtio_usb/role_switch.h
++++ b/drivers/usb/virtio_usb/role_switch.h
+@@ -8,18 +8,31 @@
+ #ifndef VIRTIO_USB_ROLE_SWITCH_H
+ #define VIRTIO_USB_ROLE_SWITCH_H
+ 
++#include <linux/usb/role.h>
+ #include "controller.h"
+ 
+ int virtio_usb_rsw_init(struct virtio_usb *vusb);
++int virtio_usb_rsw_sysfs_init(struct virtio_usb *vusb);
++void virtio_usb_rsw_sysfs_deinit(struct virtio_usb *vusb);
+ void virtio_usb_rsw_deinit(struct virtio_usb *vusb);
+ u32 virtio_usb_rsw_get_role(struct virtio_usb *vusb, int port_id,
+-			    u32 *role);
++			    u32 *role, u32 *supported_role);
+ 
+-struct virtio_usb_rsw {
++struct virtio_usb_port_rsw {
+ 	struct virtio_usb *vusb;
++	/* Serializes role transitions of this port (guest ROLE_SET and
++	 * ROLE_CHANGE events); protects the port's role and HCD lifecycle.
++	 */
+ 	struct mutex lock;
+-	struct completion completion;
++	struct usb_role_switch *sw;
++	char *sysfs_name;
++	int port_id;
++};
++
++struct virtio_usb_rsw {
++	struct virtio_usb *vusb;
+ 	struct virtio_usb_queue *oqs[VIRTIO_USB_VQ_ROLE_MAX];
++	struct work_struct event_process_work;
+ };
+ 
+ extern const struct virtio_usb_vq_desc role_vqueues[VIRTIO_USB_VQ_ROLE_MAX];
 -- 
 2.49.0
 
