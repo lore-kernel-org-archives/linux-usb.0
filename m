@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120335;
-	b=HaDBiYGa85bKBIxWodCBGhjPOUO+/QnMpayAif8gX3VhQvqj0GjMoGCZVpnSy1DhicrA
-	 5UW4voxrBWoqjoX6ydRN84R3iUeWPS4G9A3RJHufowiYgnOtesqRksD9zLf8intBojWfY
-	 V5Nqkwm2VPnkQj9r9aqCU7X8TUHY6k7Et8nULqJsT3lY53lhX6LTDd10Q3CVGZ3EaxQRG
-	 fkGcVIg2x7t3Yx4pJdgn06knvHf1QN7tY30JFpJfRT2lZcm9B7G8hoRq+zCZpfOAC/3ub
-	 15wVF1KitMYZnZIPUC3opiVOn1fspmT8aMM37QR5Zd1Scs/1jGx+BkHifZjvp6QXv1A==
+	t=1796120526;
+	b=woTCwCyEPj5PUkKVmo4BLGE7MESd63M83MQYnYGJ67lY+wVOwA6a5l6gZNsyuboXvgvF
+	 TcJbWQYswtZsLDkBD+sI397ot11dv/XqdRI06jaxDQF3EUPAVabG1cnYv7FqQQcTJVSLu
+	 IC5wCMZquETy89ZKD1uxUfOU5Ka58er+7ubtPSxZh8CeStlhdQocRb8Jg7J2bHH7vqJ2B
+	 7PBuyXgFsN2ZrOJ/ERm7yfDRkZWtGsdwyWH62eIErVNqejKaNCpxmQo/mNGidT7znnUww
+	 sLnA2OApt3mAJKOAxbr+ieLnr+tGcsktzXHRdFme62639mf1Nu5/swUxAIhst/xD1Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120335;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=XlS1iS3xUk5ppXVXebpeVFunXemGPI5HL6Hk6ZC3q9u04xquB4vulN1hHF5g2X6Uf1iw
-	 ihvm2nMXOXfEaGBVExCJRNrCOVfZbTjHLFIDd/El/FeFyynroYMzm7twkd37Pf9exPq8t
-	 tfCpZuiwCUOjJLh6eaynKWhxgWoGWQlkcSpPJgQit927d5tj4xB0gx/AXH4TKR6xmHb2H
-	 yEFWQn/Y5P7wHLPwOpogNeyfaRXWmtwzvM+6joWAg5+iWtwg4K2C0mlRvllAZWKWRBNcn
-	 DibbpCqB8SMNKFRaXYPfUeU0oMB32BsRdzP+/0NeChlKcuw1qM65uBe/VyfvzeEpPQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+	b=IbYUrqfZr49n7nJ8IJaXbhCg7/Tb1MCwRtUF3XsLRrTFAGlN9eJeqIeK4alWrjz5PeyX
+	 h2mX+ydkt9k9b19Fh62VgqFYXBfBp+/YvcLWdt0x5sT+Vbo4m5ra72jby8mNPQM3mAulI
+	 GebP9VoYiwlDu6rYhlSLgonItnY+7UCSArRASIGPFEVoxA5kAJPEFIT4U+V9IfssNFc8r
+	 B+bsEzpnLtz3hUdsL0Y0005N7y0l5izkElZmxOb59a0nJg6OcZ1CnduFpor0lt7mR+cvQ
+	 /ynuwUjRJbew96mIXQSbG4Dq2kVnLDm+sW0UvsxYjciNI14uGgFfQZ0AjkqUT0lIjIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAhLtHUi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bwNyPgHG;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DE8606A31A;
-	Tue,  1 Dec 2026 10:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1278606A325
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 10:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1278606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAhLtHUi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2C1F00897;
-	Tue,  1 Dec 2026 10:18:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120335;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lAhLtHUis7HGUUPfEWaGPRcPsq3/fDMOL1dGXuFdBDGrX4y0z4GJL2Mb97Qy+anDl
-	 fKDugtLZcGmm5CyfBfnORYud6JBh5f3ppD7CHK6zonI4RD9bC8PqVbFwR8JjBCx1lc
-	 15MGWH8XbM9fJVWEUXKzONcCLTc3yHC1TTeAuCsdDtyZt1bGNfYGK1jIzcRccUAyWW
-	 7VPt2FN2esnJ4Ug88hWgeJnQ4hw5zcYRDdi8/Mg53cGViolYr4s26C3Ln75dkZqExS
-	 ubxbq6lfvg1FKxENhwNb2ftrb0SJFoIZq+dJBmdcYmntpo9j2lRGi2YK8MIeRzNNRY
-	 Tty5LceLGzXhg==
-From: netdev-bot+sinfo@kernel.org
-To: Yannick =?utf-8?q?M=C3=BCller?= <mail@ynnk.dev>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: hso: fix use-after-free after failed tty open
-Date: Tue, 01 Dec 2026 10:18:54 +0000
-Message-ID: <179612033434.3305.13685457274572639061@kernel.org>
-In-Reply-To: <20261201101336.164922-1-mail@ynnk.dev>
-References: <20261201101336.164922-1-mail@ynnk.dev>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bwNyPgHG
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso61212715e9.0
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 02:22:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796120524; x=1796725324; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+        b=bwNyPgHGJRFh3Feerxny9GaJjSfPCh7wBZZuE4uq5AX1rI1RG6sk36yOQ3JmpQOgl1
+         N5o2cH+CYIes3PXzRezouIXMa6L5f5DSECp3/XdvUaE28bHjvtsTlQOJo933BBQlxor1
+         2BLCvJSGMOZh+pdwsgIRUzadzgZAyo53tV6lfexOstILSwl1k+AfWnoF+7WYlbQahhMe
+         1bAakA/HTg9wXQLZK2+EklQpUAfo5omFMaCrF8jOp9yrYHWWEiycLEnbo2f4Jgso1nSY
+         U7Ykoz7wUbB9fcIxWeSeM1H7vs8ahpJcjoNhtvCtJknhNcYq6vQC0IF4J1qWnjQXyizt
+         scew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796120524; x=1796725324;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+        b=w7I0mNJnqyqKsh8/qBJWUpI/rmfd6Pa/TSepUm9u7kkswG3ysMsVS/lT6zH5QXGwS1
+         jDoTdaqRqGIjS9HonfQGE4KzUfMYliUlODYhJREMJwdJxE0QMbCyd3fwa+K2B2r7Ncu+
+         h3K9hlXQfTtMF7YJjHcAj1rb+r7jFtO2PlfX75IlA4KhdBcY/sDx/+JsWQzf8XQdkQUu
+         jo/36NdYWGvL6pAR3HUZ7XxJuJR+SIoHXwqEFwLmX/kYTbwbAO9LERfrusrjITRsDUxF
+         nCwbWz8t1baBHVpu2BEdk09/Gr6xty+L3me+J3Hu+k82a44BZJx4LpXN9UCBLmZXou0d
+         tuUw==
+X-Gm-Message-State: APuU4Z9Cenmm7Y+F1uNn1fI+t6sk5XXf/63XKGDeE0a1/HB9JDA0lsrP
+	o0Gs8NHH3po5a13HWTZuii8fTLEYKR4wvjarABewCk6RTzoRh9wzNjSjw+AZvLjpRIk=
+X-Gm-Gg: AZFdTZeP6TRJXIhCUf9TFZ61Xfb3bZC2ewrOjxd4YyQdz/fNEzLsJRhbO1JTMV6bOGR
+	BrHVvuUvAuqy6SFYEFRGso+aG7mSBw8Ze8ZcoieDsNTiXfMYyCAzLM9nTKap1RB1ZjTckUdy9y5
+	3xx1pd59m9nj8HeeJqecRbfeH00/F2vb3TkpDt/lRccblrCzUPknXY6MbUDGqEKpxFsbdy7gv7W
+	pOF0s/6rUkX/cN/ydOTYr7QrpXcJBuxFsSpQe6Fj2rEabjjh2U4XFeGHAMG/PbPIYyerYxI50d+
+	3fF1jolevGOfqnDeVGQ1rPQpRN9yee1aFtJijjxO7bmzIkscYV1GK6xxprDaPJYQuae8nDQbb3Q
+	9DW5TI+PypFLOd+6X5gytfgubxMA0w+ihEb0XSAicKYEQi1b0MUM5Uw5N1whFgLMv2CFXJxRjpb
+	qD9muetFBE7i4TdTQlQP4yWp4xoefNWpqKu9BupAFLLibLru1ZjPiUUpSvOa5tebUneNC4RhfGe
+	gH4cyen6HssopgV2NzCKJK40HYgCohX5tS6mc8A5thgHEyMjXTdUU9iBqTGg7ZJYKrM6WIkMyU+
+	YdQIhaONEKE403SuPAnm+w2L4jeq4DCXewTNGrHAuzhJnMabGC7A6YfrPeEObjFhj6w/JXE=
+X-Received: by 2002:a05:600c:a4b:b0:4a1:dade:f049 with SMTP id 5b1f17b1804b1-4bb88806292mr756804635e9.15.1796120524200;
+        Tue, 01 Dec 2026 02:22:04 -0800 (PST)
+Received: from ?IPV6:2a02:3033:283:5140:36b9:1786:9f13:ae3c? ([2a02:3033:283:5140:36b9:1786:9f13:ae3c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm342149335e9.4.2026.12.01.02.22.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 02:22:03 -0800 (PST)
+Message-ID: <167bad89-c402-488b-af2d-24799cab1c2f@suse.com>
+Date: Tue, 1 Dec 2026 11:22:02 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,26 +90,38 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] USB: cdc-acm: restore the line coding after a
+ reset-resume
+To: Piotr Kubik <piotr@kubik.pl>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Francesco Lavra <francescolavra@interfree.it>, stable@vger.kernel.org
+References: <20261120171809.1494779-1-piotr@kubik.pl>
+ <51674f53-673c-4115-af66-c0fae252fcd3@suse.com>
+ <76f74f5f-11c5-4a25-839e-f3c5f0273c68@kubik.pl>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <76f74f5f-11c5-4a25-839e-f3c5f0273c68@kubik.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi!
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On 30.11.26 20:34, Piotr Kubik wrote:
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> To keep the driver consistent, I can add a macro next to
+> acm_set_line(), something like:
+> 
+> #define __acm_set_line(acm, line) \
+>      __acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
+> 
+> and use it in acm_reset_resume(). Is that fine with you?
+Hi,
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+that is an excellent suggestion. Thank you for keeping the driver
+consistent. Could you send a patch?
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+	Regards
+		Oliver
+
