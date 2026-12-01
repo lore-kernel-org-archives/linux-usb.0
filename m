@@ -1,55 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167408;
-	b=nuxp5MWbdE7OfEPPIFiLH47LNUHyD7NiXkXwZc4tk5x24OeHDM0hHptUYROhAzz8c5tT
-	 PVw6oqlBmyBPK3QzBfhzArgA7Cl97BKsnIYWh/ZkzbN2MqjDiDaukBqP1lwftDOCnSRAs
-	 pp/+tCk2vxkMKDPilRKyqTsdNn4sEIAQACVCIYjNVwsMykW2fhavtvV/7/FmhtFV1Fbcm
-	 Vm6UgrWv+qEcM0IPSHo9lN/Sl91fnL+lKcw5Ep56B6Vn33oPqnUcARaNBoN9zQ7Yx2JU8
-	 T/jmBOxR9EdumTDzs1oYBMdd4mXFugnjDH/k4CRFUec080Nwdf4bqvIzxYZxcLh8+pw==
+	t=1796168255;
+	b=3LAc1qOf0GA9Vt+0XniLkNHFdcQJmXfFC1rHRBif8XFD019wt7YzhUgSYGxca5KuG7hs
+	 8v6S4hvVR9nGnYhvrBe0Y3+9WeznU4/+Y+OAp9HqC4GTsfHD13xV3fdQoUuT6AHfQfnVx
+	 a+WvPtHuhhn6CKOB0xRIbZ6ypnWNDUhH7iNOq3BJhK9vKn5HwKGlKYie+1ROn7hADu6CS
+	 9ooaUmVx6q2HXZRT9/vCbROuPhUNQtGiSXfLLyCMJRDD8r1IuDPkxLlHrDVG88U/PHWwd
+	 bcJzzhRC0SnNvkbsUdUnWd4g/IBeqEhRmg8bUcPDJgoEUQL3emfeKy1bG2Tcd4ewdmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167408;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k3S4FYCodjnA37ZxeHhFjBO8TV7W6ZAnxgS1FN9bZ98=;
-	b=HhWFImns0LiFVqWfrKtAI/4Z5XWcpSHuNvDD5KEbh6V9/3JGAUO4DDkaYoZ/+M0fQlwm
-	 UoYplAoS/fE2gtbxxDXLWBdZxnwjOh1ut3g2PhsqY4l6+JhButwm3SxofxqDOMAq8jT2H
-	 ZKulVfndotog1S3QkDKt6g+5r8jYyNx/PnT8CdffwIy6Xlde5eqRm28G3DdZh+jGhjJCt
-	 TQwkwG8Hbkwsuq3XZNXzYLg/fPXslGRmcjVXkH4MRJ/tY8eB6sZcTmeELSawBepaM9rbo
-	 CI0m9o/EbazZY/Rc6qhCFP7oa1+f/fFYotLkT4HOuEzNz/qFAWP485IrpCfoJRiAxcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168255;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=ZFZKEBkI9wfTYIBu9d3p5BMK8p4Ig4mx3uDGOzrhmUw=;
+	b=4tinyCWAdOhDSxi3rsXFIXN0RvRk8oZdzNSVwBrL97bpcJIjzK77ie46lvxaZAM+cn4z
+	 PytkLTI9J6RvATT55WDrz53ETNvcjQhU0yOHwYPk6uOntD887c5jepP9a7nxAEksTw8HR
+	 5LgsBNjrdXN878KGLwlUai5uGubwthcas0ZcTp7gPZiT3HoV1qfhM/vjzPGJSrW83zrGW
+	 FvaOV0VHsQU2AmhXcCcE7bXGUrwIQE3/xX3ymg+oXGfHWPBz3RJ1hxI5QBwYZVD6w+ikS
+	 CyYtJWGHAWJQ8Yxo/a72Zwfnhj2r6sObI4ket0SGUO4QnU9KwqzrDsU8PSk1pfuVv/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grQTGp0+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obpk5Hll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A6A606A31A
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA965606A31A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grQTGp0+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D635B1F00897;
-	Tue,  1 Dec 2026 23:23:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obpk5Hll
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 9723F1F00893
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167407;
-	bh=k3S4FYCodjnA37ZxeHhFjBO8TV7W6ZAnxgS1FN9bZ98=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=grQTGp0+y+ZMikpW8A5p6V9EchXRN/6CbEMz68DAg4NEE465TzoUreh/Lrz0t3s38
-	 u2tNxg+I5mIHSrn7fZsGjtzQGqBVZ2FOLHWEaDj3/9wV91IhpKgmp4RMe4UQ1+1zOd
-	 hExVcu6z4TZsmqEVRaC79tDypHjmBuzGsbYG2HxidIZoRewVa5DO+ShP5aaIbGFNdZ
-	 +6JAY3jegyH1PDyhULojsGJzfAh4AJrqENhohN1nsq80Vn/Cn+B03RhbDbF1Qb/6PG
-	 qIiXWg3svDT8Y8/8XzaIrZT4d1rs+O3L97Cu/n3PUDwovOgUhKkGBxWa7ih5EQQQXF
-	 i7VMXmKtlyBeA==
-Message-ID: <sashiko-outbox-244379@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: cdc-acm: Restore CAP_BRK functionality to CH9102
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UGV0ciBLcmFjw61r?= <petrkr@petrkr.net>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261202-fix-ch9102-break-v1-1-ff254915e57d@petrkr.net>
-References: <20261202-fix-ch9102-break-v1-1-ff254915e57d@petrkr.net>
-Content-Type: text/plain; charset=utf-8
+	s=k20260515; t=1796168255;
+	bh=ZFZKEBkI9wfTYIBu9d3p5BMK8p4Ig4mx3uDGOzrhmUw=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=obpk5HlliOOAB1xga8oR1CwLrOm49ZYiGHnsFGFHZMVnnUXmE+cNP9VTCBNZ3S9yB
+	 +cAfHcwFoIbvZFMLM6ePVlR0+0uRD8vHt9f2d5BXfItLDmEz8o9d0JPFxMll55OLfP
+	 xf55drEEnjPZ+VIUfHY4EGnp9MZtE+hu+74ftk2jV7goZfk60ll3/RdA7iAi0GtHbO
+	 dc3EF5HyAnJon+YfcCKMKULyLDRzSMw1AZMoUhtJn6GdVQp8ABB0onT4/AyBdAJgWa
+	 up/6+aVemipmC9EEUcTExz2djtB1NksNM63T07mKn4MMZ9la4rXaynqzZzYEUkqFDa
+	 eKOkkk28gaiFw==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 92D49240040E; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 222328] xhci: ASMedia ASM2142/ASM3142 [1b21:2142] skips
+ transfer event for bulk TRB before link TRB -> UVC stream (Elgato 4K X, 10
+ Gbps) stalls with "not part of TD"
+Date: Tue, 01 Dec 2026 23:37:35 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: drastic-vivid-7557@shy.email
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-222328-208809-pecRiq1STX@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222328-208809@https.bugzilla.kernel.org/>
+References: <bug-222328-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 23:23:27 +0000
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,23 +83,39 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-> From: Petr Krac=C3=ADk <petrkr@petrkr.net>
->=20
-> Like the CH343, the CH9102 (1a86:55d4) does not advertise
-> CAP_BRK. Apply the existing MISSING_CAP_BRK quirk to restore
-> communication with DS2480B 1-Wire adapters.
->=20
-> Tested successfully with DigiTemp and OWServer on Linux 6.12.117.
->=20
-> Fixes: 66aad7d8d3ec5 ("usb: cdc-acm: return correct error code on unsuppo=
-rted break")
-> Cc: stable@kernel.org
->=20
-> Signed-off-by: Petr Krac=C3=ADk <petrkr@petrkr.net>
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222328
 
-Sashiko has reviewed this patch and found no issues.
+--- Comment #7 from drastic-vivid-7557@shy.email ---
+Tested attachment 311645 ("A more complete fix"), and it still works.
+
+Kernel: 7.3.5-ogc3.1.fc45 (Bazzite / OGC), rebuilt from the same tree and
+config with only this patch.
+Probe shows the new quirk set on the ASM3142 [1b21:2142]:
+  xhci_hcd 0000:04:00.0: hcc params 0x0200ef80 hci version 0x110 quirks
+0x0008000000800010
+
+ffmpeg v4l2 capture, 10 s per mode, Elgato 4K X plugged directly into the
+ASM3142 port:
+
+Elgato at 5 Gbps (0fd9:009c):
+  NV12  1920x1080@60 : 588 frames (58.8 fps)
+  MJPEG 3840x2160@60 : 567 frames in 9.7 s (~58 fps)
+  NV12  3840x2160@30 : 283 frames in 9.7 s (~29 fps)
+
+Elgato at 10 Gbps (0fd9:009b), after a replug:
+  NV12  1920x1080@60 : 587 frames (58.7 fps)
+  NV12  3840x2160@60 : 559 frames (55.8 fps)
+  MJPEG 3840x2160@60 : 568 frames in 9.7 s (~58.5 fps)
+
+"not part of TD": 0 for the whole boot. No other xhci errors.
+
+More than happy to be credited, My name is Alfie Frost & my email address is
+alfie@nightmail.uk.
+
+Thanks again!
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-fix-ch9102=
--break-v1-1-ff254915e57d@petrkr.net?part=3D1
+You are receiving this mail because:
+You are watching the assignee of the bug.=
