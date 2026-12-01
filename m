@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796106751;
-	b=I8PXA786atcRNmFOJc9HHsEcNyHCc26L8WIrPMqeJlTarwCn1PGzRvVKa+LCB6YWdeKU
-	 pwdjyMz8qc50mRpZHAf6WikFNFdj06jcyX9Ihc0OkuwkCP00bfBI2uZmJ8OgYYIsLb/zZ
-	 xt1md9PYLaHZlfnVsebliEYb7QzIfYhsvf97nO0aC2wJ4a0Yyc+NPBPx69RxEmD8g52n4
-	 e9sqL28Ood6dRbrz8uiM1zepGO7ffUc8Ac6ODLC/0kozmMA9v+khsoL2GjqTM1zEVBJTH
-	 3JQu1WOPZEDE1o7iDQRSmeZGkkTyljLHFsOXw5kQp7Yv68KOyAlUvbhstT3I8yMQ9hA==
+	b=ujK+RLelFtQ406eC6h9eC9XRI4UD4bfNtfFdahDuycccexoByUd0zEe+Qw0N7qbyKqoH
+	 9D/+To99K6Jsi3XDUZ4Q/3yuiR5H9rJWvJfEo4w4vVv8HUQfVi+cRH6hvEK8YR5hd86Zf
+	 6uinaid6nY1apjZMm6VkAQcbOTvWt6NL1qlMzXxF9RFWMjEw9Ukhb1ij9y8OFg97yjEvt
+	 oIBtwWCY8XpuX7RjmXKG7iUiz6DuE7cCMTMWaJwiooRB4Y9NJsCKQNygYsjMSPngNq0qE
+	 68XYZDcxF645aDoCkI1TCIkikU1Po5uJiIJ9wXar61ZFEdkQvpePctym3z0aNQ+d8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796106751;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jf0EGZpBdB37mYwN5LOyfW1JmkqL/X+xQJmVUs8qS6g=;
-	b=1HavtToLWfXliFuBiOxv4KeEOmzuFm+Vwv15U8EVJs/4hPQOeJYiKsmYFJ5zRlD6URKW
-	 +xIGYqJOMSVuqdf84B5QdACCuUDd8eIvcvmavoxx1UV2PxcmnDEyLOHQt7Nu90zyk7YSg
-	 s1zcCRQ3IOq1g7TyJ54sl1PoShsoUgBGSuA8iw446XB+/zkMfxeFrBZm60gvuhK5jGMBb
-	 2VvVEArFdlVyMzsdHIf64NONTJrPdjUlTtxJqEfzcJwAO92ZUdHcWAfY/ZCvZoj9g0Yg3
-	 PBjIXDNbOEXkMdFVlsAkLN9426yCk206d0rtvPY9YG6GFIjJOMPR1YOWHLoJPSPDLWg==
+	bh=/yNWRky9IArCaa0qo1wjmceXVS26eLtSOLVM7QlTMXw=;
+	b=QwYD4lLh2TH+12tq7KSzGXpfkt80eTPaWm/ID4bu4apm+0Qz7ESE1CHGYspLs0InL494
+	 ut/iedGL0brkBSZD0k+nnxr1iZoJ1VnnQAyeqPU1g2Kl7liY6aBqTa3xM5dIgVljUc8Oj
+	 JrnKwkG4sNqg1U/2xxxR7T0qjOY0iyjsw3R6P2NC680SHUBCI93MB7QDe5eBbYaLqwei5
+	 aOgTF+uxYdpVqg9RPfV3zYBdMRBVE2d9yOyNYny0r/9Om3Ds6+7SYtcrxJ65IDJ0QZBfE
+	 /FX/avWKOSxuT9g6pHNAiYOU8FqpXJ6xMAkjDoJQHzVYqvtaqDoWPiwSRTskSO6VdiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="no/oPXiw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXPUtqpY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CD2606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 06:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F878606A331
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 06:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=no/oPXiw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919101F00898;
-	Tue,  1 Dec 2026 06:32:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXPUtqpY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB861F0089B;
+	Tue,  1 Dec 2026 06:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106750;
-	bh=jf0EGZpBdB37mYwN5LOyfW1JmkqL/X+xQJmVUs8qS6g=;
+	s=k20260515; t=1796106751;
+	bh=/yNWRky9IArCaa0qo1wjmceXVS26eLtSOLVM7QlTMXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=no/oPXiwb6DR/Z91hUaNj0ix6kc+ZdjrEGwMdk77v7KB4x4eth4m8gI/SZty7uhFN
-	 zzxyfRO+H2MbJtrx+aPb0w/t0a4FmuE6NPF79trSyjgIrGWfYB+fJP9zEppZhkVFqU
-	 9h9SCKR8ggQvqntXPFeNe7pp83sA7XrwWcG0eGqmLO892rDPfzo27nKytJH0YnJT0q
-	 eyq+XXHzPcyOfInkM7YS0bK4GD3ZlybDnXuaBnoZAgg0o7ZMtL7/gcIu2i12sHmfTC
-	 9yeX3w7wb8S7ZSmQHzZuQo7Ft8EG66Lu59h9HhN1mAg4IrcPM/EJbAbsFz24CykJPA
-	 T6Jd2RYcu+2nQ==
-Message-ID: <sashiko-outbox-242714@kernel.org>
+	b=ZXPUtqpY2FMjbuwr+QdW50mMZe6QDWVANWiLyb2fKIyff29odpJ/KQ85Wtu/TOlfr
+	 h+BacxEhGTOGkkQZ27FeRC5Xj0HitaUwDjT3mII9r85nHzHpXq1pJERIDn0CHI3mVk
+	 8E0wsub7Ae2Z4dF4yHI5BZScwywaO1LpkgrRDEa6jZXtvbnKjN97zIGPsuoplnI+C4
+	 AVsEUgW0KQ53qLXaH9FauDuQsqQabI8L/1qkNZ7Xhn6kmsttdRBROfKXVF6bWF/Mj8
+	 tm4ESTicJu7aAIdlxLmFEMVhmof66iNnMUOF1EP0dRM86xDWSg7iTYseH9JW9dwSQn
+	 J+/eZ04AdNixg==
+Message-ID: <sashiko-outbox-242715@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v10 12/12] r8152: enable UPS for RTL8157 and
- RTL8159 QFN68
+Subject: Re: [PATCH net-next v10 00/12] r8152: refactor and extend
+ RTL8157/8159 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chih Kai Hsu" <hsu.chih.kai@realtek.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261130063123.2408-13-nic_swsd@realtek.com>
+In-Reply-To: <20261130063123.2408-1-nic_swsd@realtek.com>
 References: <20261130063123.2408-1-nic_swsd@realtek.com>
- <20261130063123.2408-13-nic_swsd@realtek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Tue, 01 Dec 2026 06:32:30 +0000
@@ -61,189 +60,14 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] r8152: PCUT_STATUS cleared before r8157_ups_en(tp, false) in
-  r8157_init()
-- [Medium] r8152: PLA registers accessed before r8157_ups_en() on
-  runtime resume
-- [Medium] r8152: unrecoverable RTL8152_INACCESSIBLE latch in
-  r8157_ups_en()
---
+Sashiko has finished reviewing this 12-patch series:
 
-commit c10e0bfa00a1dd7f7d30bc58798ee583928fdb60
-Author: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+- Patches 1-11: no issues found.
+- Patch 12 ("r8152: enable UPS for RTL8157 and RTL8159 QFN68"): 3
+  potential issues (3 Medium)
 
-r8152: enable UPS for RTL8157 and RTL8159 QFN68
-
-This commit adds r8157_ups_en(), updates r8156_ups_flags() with per-speed
-EEE and speed flags, and enables UPS on runtime suspend and resume for
-RTL8157 and RTL8159 QFN68.
-
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index b9586c30c04dd..0fb6dfe4abf56 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-
-[ ... ]
-
-> @@ -4496,6 +4534,58 @@ static void r8156_ups_en(struct r8152 *tp, bool en=
-able)
->  	}
->  }
-> =20
-> +static void r8157_ups_en(struct r8152 *tp, bool enable)
-> +{
-> +	u32 ocp_data;
-> +	int ret;
-> +
-> +	if (enable) {
-> +		r8156_ups_flags(tp);
-> +
-> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
-> +				  UPS_EN | USP_PREWAKE | PHASE2_EN);
-> +
-> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_MISC_2,
-> +				  UPS_FORCE_PWR_DOWN);
-> +	} else {
-> +		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
-> +				  UPS_EN | USP_PREWAKE);
-> +
-> +		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_MISC_2,
-> +				  UPS_FORCE_PWR_DOWN);
-> +
-> +		ocp_data =3D ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
-> +		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-> +			return;
-> +
-> +		if (ocp_data & PCUT_STATUS) {
-> +			ret =3D read_poll_timeout(ocp_read_word, ocp_data,
-> +						test_bit(RTL8152_INACCESSIBLE,
-> +							 &tp->flags) ||
-> +						(ocp_data & BACKUP_RESTRORE),
-> +						200, 20000, false, tp,
-> +						MCU_TYPE_USB, USB_GPHY_CTRL);
-> +			if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-> +				return;
-> +
-> +			if (ret) {
-> +				rtl_set_inaccessible(tp);
-> +				dev_err(&tp->intf->dev,
-> +					"backup-restore timed out\n");
-> +				return;
-> +			}
-
-[Severity: Medium]
-As reported by Jakub Kicinski on v7 [1], can latching RTL8152_INACCESSIBLE
-here leave the interface permanently unusable after a runtime resume?
-
-When read_poll_timeout() times out during rtl8152_runtime_resume() ->
-rtl8157_runtime_enable(tp, false) -> r8157_ups_en(tp, false), the error is
-not returned to the PM core and no USB reset is queued, while
-rtl8152_resume() skips its usb_reset_device() fallback when runtime_resume
-is true:
-
-drivers/net/usb/r8152.c:rtl8152_resume() {
-    ...
-	if (!runtime_resume && test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-		usb_reset_device(tp->udev);
-    ...
-}
-
-Every subsequent r8152_control_msg() then returns -ENODEV before reaching
-usb_queue_reset_device(), so nothing clears RTL8152_INACCESSIBLE until the
-device is replugged or reset externally.
-
-> +
-> +			/* clear USB fw_ver_reg */
-> +			ocp_write_byte(tp, MCU_TYPE_USB, USB_FW_USB_VER, 0);
-> +
-> +			tp->rtl_ops.hw_phy_cfg(tp);
-> +
-> +			rtl8152_set_speed(tp, tp->autoneg, tp->speed,
-> +					  tp->duplex, tp->advertising);
-> +		}
-> +	}
-> +}
-> +
->  static void r8153_power_cut_en(struct r8152 *tp, bool enable)
->  {
->  	if (enable)
-> @@ -4654,9 +4744,28 @@ static void rtl8157_runtime_enable(struct r8152 *t=
-p, bool enable)
->  		r8153b_u1u2en(tp, false);
->  		r8157_u2p3en(tp, false);
->  		rtl_runtime_suspend_enable(tp, true);
-> +
-> +		switch (tp->version) {
-> +		case RTL_VER_16:
-> +		case RTL_VER_17_QFN68:
-> +			r8157_ups_en(tp, true);
-> +			break;
-> +		default:
-> +			break;
-> +		}
->  	} else {
->  		r8153_queue_wake(tp, false);
->  		rtl_runtime_suspend_enable(tp, false);
-> +
-> +		switch (tp->version) {
-> +		case RTL_VER_16:
-> +		case RTL_VER_17_QFN68:
-> +			r8157_ups_en(tp, false);
-> +			break;
-> +		default:
-> +			break;
-> +		}
-
-[Severity: Medium]
-Should r8157_ups_en(tp, false) run before r8153_queue_wake(tp, false) and
-rtl_runtime_suspend_enable(tp, false), matching rtl8153b_runtime_enable(),
-rtl8153c_runtime_enable(), and r8157_init()?
-
-Calling r8153_queue_wake(tp, false) and rtl_runtime_suspend_enable(tp,
-false) first accesses MCU_TYPE_PLA registers while UPS is still active and
-before r8157_ups_en(tp, false) waits for BACKUP_RESTRORE after a power cut,
-so the writes clearing UPCOMING_RUNTIME_D3 and LINK_OFF_WAKE_EN and
-restoring tp->saved_wolopts can be ignored or overwritten by the restored
-suspend-time snapshot.
-
-> +
->  		r8157_u2p3en(tp, true);
->  		if (tp->udev->speed >=3D USB_SPEED_SUPER)
->  			r8153b_u1u2en(tp, true);
-> @@ -9148,7 +9257,7 @@ static void r8157_init(struct r8152 *tp)
->  	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
-> =20
->  	r8157_power_cut_en(tp, false);
-> -	r8156_ups_en(tp, false);
-> +	r8157_ups_en(tp, false);
->  	r8153_queue_wake(tp, false);
->  	rtl_runtime_suspend_enable(tp, false);
-
-[Severity: Medium]
-Does r8157_power_cut_en(tp, false) clear PCUT_STATUS before
-r8157_ups_en(tp, false) can check it?
-
-drivers/net/usb/r8152.c:r8157_power_cut_en() {
-    ...
-	} else {
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT, PWR_EN);
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_MISC_0, PCUT_STATUS);
-		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_MISC_2, BIT(1));
-	}
-}
-
-Because PCUT_STATUS in USB_MISC_0 is cleared on the preceding line, the
-if (ocp_data & PCUT_STATUS) block in r8157_ups_en(tp, false) is never
-entered from r8157_init().  When re-initializing via r8157_init() after a
-UPS power cut (such as on rtl8152_reset_resume()), RTL_VER_16 skips waiting
-for BACKUP_RESTRORE, and neither RTL_VER_16 nor RTL_VER_17_QFN68 clears
-USB_FW_USB_VER, causing rtl8152_fw_mac_apply() to see the surviving version
-register and skip reloading the lost USB firmware patch.
-
-[1] https://lore.kernel.org/r/20261021005214.1255071-1-kuba@kernel.org
+A detailed review has been sent as a separate reply to patch 12.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130063123.2408=
--1-nic_swsd@realtek.com?part=3D12
+-1-nic_swsd@realtek.com
