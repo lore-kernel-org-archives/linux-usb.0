@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105455;
-	b=uEettvVJkvspDEmhu/JCnjIvbw+OV5l/f+DM+NuHuWkMRUEssaqAt1omrVURfg/1/6CE
-	 +58cZBWODoNm3pOnKZZ6uDfi5bEXTV9yp9YyxptqpZITUJQcsla6hFESxxIdPhvw6OcTe
-	 1J6xX6peCKsy1WqDq1xIU3Y2Nyr+8L4XEiIN/Oo+RfX7+nIwWx0vMEexilb5d3ZcrPT4O
-	 AGnv0NjezIBtCRuUdix1sZvcstNaJ5ssCE1XL8+KcGoJezrdzKYTErfETHGAE3EB8nU/t
-	 8/NvEhLHcUObU51O6UZV4LfmGaqsZtxRerrk6tiVTJhEUHKZAzaS9OAibKsi2pQx0/A==
+	t=1796106120;
+	b=4myVXQM8F0UJ5ZAprudP7sXC2lEildqJC16/g5Jwynj2xCIWUnnozPAACTf97yUmq3Es
+	 jojETJP2y0NZWRczksx6YINFTyG9GFz4Gxk/9ABaRpZbTZjvKJxe6WzG4vYZAvLwhDCT/
+	 GQOwZKeykRuKRvP5y86sMV/bKLAXEcRbHxQT+/aBHb1WsONT0+69aa+gC7Yh1tLWvMwSP
+	 B+sZZHL2UVf0FKK5A81ShsajthVjDDpA2SOWXGMQocxzY0eyp1RKMrsE0L5EV4efblRFO
+	 UpWROrTpLNQE0SoCOsE9CTG4OpAv9X4au6AApLmWxwifEhlM6GYZgk4qK5+BLmy9SOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105455;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M42i6pSdk7LkVprIc2HFKXOaVl8RHgwZrkzQqWWyznc=;
-	b=Hf9Iqn0bdEPKF4QwU0Opgz3gXWTxtk2BIAmN7h3XwNDhwJg7F9Zr8dLXd4CqAXJdoEN/
-	 xhjEd/me1BKnqPmzsTuLo3BKJgVt06MNgSKfma267WbeOCWBOCOkb+wWEu6X/1XdW4svL
-	 XbsD1ckA5c+0mu/3362liiAO59gUzGTKBiGApuoZcyaZSPVHMKqLTWWebHlGvRbbK8Q+q
-	 I3fwUELURSA5ami0k3W7bVd46PpTo5AqihQvy3VpCdWEkcuzePPVVt3joYjGhAaimZeXi
-	 /G8hauAaJC7gnZ1MGPh6WBegKHTLcbNaHnSQFoX3ULCZuiM56nWmgKLZtBKyGR9erGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wr+2tCVmc9xb/Je76QbsIVK9poYVDRByMxY0EaLcr3Y=;
+	b=IFk7GErT3aK0T8CBlmqPW04c4OwqZZItA8pIKVxuQROO202dLWdzW5TpXcwiDTA2tcIR
+	 tW6AgU+IqCtpzAhnl2+sBxKbf0dRZr1mixs+HPF3zxeI0FlHihohaTWdl2H3fuyKJ9R1e
+	 GXGUf/qinI7rXJcHIaX7u/gI+I9TmqSzqjHOTBamOrmk6f+L5FOAyWQhTL30/zHvIsM1F
+	 4+nm2F/exxpzrRBa1B7N5u9AI5M9QD6o/Lv/CkWnbjDYNwrnRpvPbU2XRjLClkyZCgs5E
+	 Apl8kxDeSOvC1zfZcFGIoMgL90scvTbdilfOZL3vwUECxbG9NOUAOxSYFNGlFRpIsgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lWMR/yzt";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlz4luck;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A77606A31A;
-	Tue,  1 Dec 2026 06:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B6E606A31A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 06:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B6E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lWMR/yzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 542CB1F000C1;
-	Tue,  1 Dec 2026 06:10:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796105455;
-	bh=M42i6pSdk7LkVprIc2HFKXOaVl8RHgwZrkzQqWWyznc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lWMR/yztg6Inq6VtVeV5mMlkeDJM9P3i+ek7dvzeW6Uovom+lEL3P1V3nWb5X0aPz
-	 e0Y/2Z1mC/8vdqu84fkGsIfBJIA+yVoCZG8SiYf14Mm4Ex7F333+JW4hEVCytbg+ys
-	 3zS824MkkKzl0c2GKv7fRO0InRbFWh6X/j5fO0yM=
-Date: Tue, 1 Dec 2026 07:10:52 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, khtsai@google.com,
-	fangxy@xiaopeng.com, Randy Dunlap <rdunlap@infradead.org>,
-	dbrownell@users.sourceforge.net, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH v7 2/2] usb: gadget: u_ether: fix out-of-bounds read in
- get_ether_addr
-Message-ID: <2026120115-unaudited-tweak-1f3d@gregkh>
-References: <20261201024415.3340593-1-liuc63@xiaopeng.com>
- <20261201024415.3340593-3-liuc63@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlz4luck
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f269e335eso1303421985a.3
+        for <linux-usb@vger.kernel.org>; Mon, 30 Nov 2026 22:22:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796106119; x=1796710919; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wr+2tCVmc9xb/Je76QbsIVK9poYVDRByMxY0EaLcr3Y=;
+        b=Vlz4luckf9Y69k1Zi/gF2reZlPfzYRFkNbm3adPcGcy0RtSJalMoU1CVbzdnRbnSup
+         IDjzqWzhTfSv/iB9WnrKMr39nRxXiwBIDCT12oinIMTMaV70Na073x1r/iYpmhHMI6DY
+         4JH4rrbt+bjPJ4bXPxiQl6notigrj615zpKFgA3iWJdv7vzPB9HUM1GFjHRLxIg89tpt
+         liwC74W5Mcsdw7U2mdRq3jFujKXDQWic+2jpGtkFOoCb/zUyY+qbt16IDDNV9jCRYeMc
+         65v9mpLs7fGVYMHXso6He4K5IPUxXTloUIj9DEMdVYJOqjEhmkOmeXVBIhuLA4WFfTrP
+         Uz7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796106119; x=1796710919;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wr+2tCVmc9xb/Je76QbsIVK9poYVDRByMxY0EaLcr3Y=;
+        b=I4UsQzIHInkDnGMtDEuNwtetwwV71gcB+ixZU8vo2B6CYWBEk7tl4TN7Yhe3eDs4YM
+         CzbZSM8dcPX4RzM7gU18czdwTx440uBHA90PAnK28GseQYW659Xsj9TjAhJggYmjzoS9
+         +PBkQQlOLNMvwPBIDyL5ppkSsBz2bCDS+cGsd0SpklnlELGqCgj+zRCTxjz7/DkH+7n5
+         GsV5aVqA79ZW/ZWAsXCAeDV37xvEivEcyN48QyCgcIiXHv1gwHsdRRbxKcF90UsC7qKM
+         UTBg/oZas7lcrRqpTUFuFQL4Buj38a7esmN0m81JFHNMhwMEJ9Zijfd2zemYAg8qptfm
+         bc1A==
+X-Forwarded-Encrypted: i=1; AL+hErHxMV7Sjt5u1m5y2qiZTK6Yhmn+bvS4nmtwAwW/Indff8rOzNotT6sQAgSzNolqJRDxEo781Q32oVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z826T1vmfmFLWnNJ/034ziDEP5/4AmDgDDAp1/SzCEK2OIuUKMt
+	WUUSs2BomRZS/Iueey7We0HhmJCIAaLfauIHC027vTG7/Zvl7N4acTWh
+X-Gm-Gg: AZFdTZco4XUQ+y9+48bjNYJ+sCO3ci1gBO/2dhkr/wsU3sAEuhCDBUhog+l1Ss3gaSm
+	/FCnsXAc8dYzsLppeDiIbDJOsYbnqiGsQPNgKrNLsojvclk45/WRncD7odTL2ed3rgUoMPAbFh4
+	kQ8dyFqb/FDsEs/EPHUcsiNcDrk4vfZ6XsDP/PGHnMUVTf5PTk4cIxK9mkh90aElCuWT4unhP1V
+	QejqZRhdv3VWcCJPib579hUGeknSTuZOQ1+pV09D3lQRmF0OFdCTotmlq2hobILukKfqGMkmaYf
+	gDTiPNhcjrBmSnORZsBto2z1kytT2C3vrjFT5+3O7PEIxAyz6+0Yx5CPR0cS4NQ4/ZE9rhYAlh8
+	HqsqaJVZllDD2gXcFDQm2X9IilStdjUmXJ19k9WT5AXsFBNXMp0eVu1/ytTjzoOfzdal5jda4vw
+	Lhpt/Wtug4R2Fpn0pH8CJsKfHvUBEtqbl0xuY3gksX6lE/+6p8knPXMeXwcdu7JcwfLNWu1V2a8
+	7jPcW3j4qUXHOWQ1J+ffquVv+h3WDGg4pAkrEPcY9zB5btpp9MhaUwTu2FgvRqZntr3AtZ54Syz
+	Pr1iiscgvKl4eLr5hkibvSliZa027iRjnu41fZPi1fNzVj/DLpLYQAB5wLy/4wY+J+Lnij+bPUg
+	xiNHUSSYH1V/hagHbR84qF2GlEQ0r/1XellAoONHPQ2XeGr8=
+X-Received: by 2002:a05:620a:1725:b0:93e:f931:a886 with SMTP id af79cd13be357-949bab0ee9bmr6806669985a.57.1796106119323;
+        Mon, 30 Nov 2026 22:21:59 -0800 (PST)
+Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0189dbcesm1698986085a.13.2026.11.30.22.21.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:21:58 -0800 (PST)
+From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Birk Skyum <birk.skyum@pm.me>,
+	Mika Westerberg <westeri@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [RFC DNM PATCH 00/15] Qualcomm USB4 host router
+Date: Tue,  1 Dec 2026 01:21:55 -0500
+Message-ID: <20261201062155.1264654-1-felipe.infante.de.castro@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,213 +100,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201024415.3340593-3-liuc63@xiaopeng.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 10:44:15AM +0800, Liu Chao wrote:
-> get_ether_addr() walks the MAC address string with a fixed six iteration
-> loop, calling hex_to_bin() twice per iteration, and never checks for the
-> terminating NUL.  A short string therefore makes it read past the end of
-> the buffer.  The dev_addr and host_addr module parameters of the legacy
-> gadget drivers are copied into their own kmalloc'ed buffer by
-> param_set_charp(), so the overrun crosses a slab boundary and KASAN
-> reports it at insmod time:
-> 
->   # insmod g_ether.ko dev_addr=ab
+On Tue, Nov 24, 2026 at 09:01:29PM +0100, Konrad Dybcio wrote:
+> Said state machine is an attempt to tame the delicate clock setup,
+> which if we don't get perfectly right results in the machine hard-
+> crashing. More on that in the big comment at the top of the driver.
 
-Hey, don't do that and all will be fine :)
+Hi Konrad,
 
-One can argue, this isn't a real issue at all, right?  You did something
-foolish as root and boom, things blew up.
+One data point on that from Hamoa, in case it is useful when the driver
+gets there.
 
-> 
->   BUG: KASAN: slab-out-of-bounds in get_ether_addr+0x1ec/0x230
->   Read of size 1 at addr ffff888009f91f53 by task insmod/70
->   ...
->    get_ether_addr+0x1ec/0x230
->    gether_set_dev_addr+0x6b/0x180
->    eth_bind+0xfd/0x3b0 [g_ether]
->    composite_bind+0x1bb/0x7b0
->    gadget_bind_driver+0x229/0xb00
->   ...
->   Allocated by task 70:
->    __kmalloc_noprof+0x1d1/0x4a0
->    param_set_charp+0x4a/0x220
->    parse_args+0x267/0x5c0
->    load_module+0x4f6a/0x6600
->   ...
->   The buggy address is located 0 bytes to the right of
->    allocated 19-byte region [ffff888009f91f40, ffff888009f91f53)
-> 
-> Besides reading past the end of the string, the loop ignores what
-> hex_to_bin() returns: it yields -1 for a character that is not a hex
-> digit, and that value is shifted and OR'ed into dev_addr unchecked, so a
-> malformed address can be accepted as a valid one and the interface comes
-> up with an address that nobody asked for:
-> 
->   # insmod g_ether.ko dev_addr=aazz:cc:dd:ee:ff
->   # cat /sys/class/net/usb0/address
->   aa:ff:cc:dd:ee:ff
-> 
-> The configfs dev_addr and host_addr attributes of the ECM, EEM, NCM,
-> RNDIS and subset functions reach the same parser through
-> gether_set_dev_addr() and gether_set_host_addr().  Their store handler
-> passes the whole configfs buffer on, so an overrun there stays inside the
-> same object and is never reported, but a malformed address is silently
-> accepted all the same.
-> 
-> Replace the open coded loop with parse_mac_pton() for the delimited
-> notations and hex2bin() for the raw one, and keep the existing
-> eth_random_addr() fallback for everything both of them reject.
-> parse_mac_pton() checks the minimum length and every digit before writing
-> anything to dev_addr, and hex2bin() stops at the first character that is
-> not a hex digit, which the NUL terminator is, so neither reads past the
-> end of the string.
-> 
-> The notations that keep working are the byte pair ones, ':' and '.', in
-> any mixture, and the separator-less "aabbccddeeff".  What stops working
-> is the Cisco notation "aabb.ccdd.eeff" and irregular groupings such as
-> "123456:789abc", which the old loop only accepted because it skipped a
-> delimiter wherever it happened to find one.  Supporting them would need
-> a parser per grouping, so such input is now rejected.
-> 
-> Neither of the two should be missed: they are historical notations that
-> are rarely met these days, and the commit that introduced the loop never
-> said that it accepted them.  That commit only explains that it resolves
-> a FIXME by adding module parameters for stable addresses, so skipping a
-> delimiter wherever one happens to turn up reads as a simplification of
-> the parser rather than as support for non-standard formats.
-> 
-> How a rejected address is reported depends on the caller.  The configfs
-> attributes of the ECM, EEM, NCM, RNDIS and subset functions go through
-> gether_set_dev_addr() and gether_set_host_addr(), which return -EINVAL,
-> so the store fails and the attribute keeps its previous value: writing
-> "aabb.ccdd.eeff" to dev_addr used to succeed and now fails.  The legacy
-> module parameters call the same two setters but silently ignore their
-> error, so the interface keeps the random address that
-> gether_setup_name_default() picked when it was created, with nothing in
-> the log to say why the requested address was not used.  Make
-> get_ether_addr() warn once, inside its caller-supplied branch, when
-> both parsers reject the string, so the user sees which address was
-> rejected and that a random one is in use; the default case of no
-> address given stays silent.  Also document the accepted formats in
-> the configfs ABI files of all five functions.
-> 
-> Select GENERIC_NET_UTILS so that parse_mac_pton() is built in.
-> 
-> The loop is older than the git history.  It was introduced by the
-> commit 331a2d82bcaf ("[PATCH] USB: ethernet/rndis gadget address params")
-> from v2.6.7 in drivers/usb/gadget/ether.c, and commit 2b3d942c4878 ("usb
-> ethernet gadget: split out network core") copied it into u_ether.c.
-> That commit predates the git conversion and only resolves in the
-> historic tree history.git, so the Fixes: tag points at the start of the
-> official git era, commit 1da177e4c3f4 ("Linux-2.6.12-rc2"), and the
-> commit that actually introduced the loop is named here in prose.
+On a Surface Laptop 7 15" (x1e80100-microsoft-romulus15) the SoC resets
+about 50 ms after the host router's USB3 adapter is enabled (2 of 2
+runs, either port) unless the router's USB pipe clock has a vote:
+GCC_USB4_0_PHY_USB_PIPE_CLK (0x9f0a4) and GCC_USB4_1_PHY_USB_PIPE_CLK
+(0x2b0a4). With dwc3-qcom bound and awake their CLK_OFF bit is already
+clear while the enable bit is still 0, so the status alone looks fine.
+Voting for the clock before the USB3 path is enabled removes the reset
+on both ports.
 
-This wall of text is insane.  Please delete it all and just write it on
-your own without a LLM.
+This is on an out-of-tree stack (Jim Martin's Glymur driver extended to
+X1E80100), not on your series, so take it as a hardware observation
+only. USB3 and PCIe tunnels both run on that stack on this laptop.
 
+[..]
+> It requires
+> loadable firmware which will be posted to linux-firmware soon.
 
-> 
-> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-> ---
-> v7: as Andy suggested, place the warning once inside get_ether_addr(),
->     at the tail of the if (str) block, and revert both gether_set_dev_addr()
->     and gether_set_host_addr() to their pre-v6 plain early-return form; drop
->     the unreferenced Link: trailer from the commit message.
-> v6: correct the commit message: the legacy module parameters do not go
->     through gether_setup_name() (it has no callers), they go through
->     gether_set_dev_addr() and gether_set_host_addr(), which return -EINVAL
->     and leave the random address picked at setup in place; make both setters
->     warn when get_ether_addr() rejects an address the caller supplied,
->     leaving the no-address default silent; amend the five configfs ABI notes
->     to say the raw notation matches at the beginning of the input, trailing
->     characters are ignored, and the address must be unicast and not
->     all-zero.
-> v5: no driver code change.  Describe the configfs behaviour accurately
->     (a rejected address fails the store with -EINVAL and keeps the old
->     value), name all five functions that use the parser, document the
->     accepted formats in their configfs ABI files, restore a Fixes: tag
->     for 1da177e4c3f4 ("Linux-2.6.12-rc2") while keeping the real
->     introducing commit in prose, and say "minimum length" where v4 said
->     "length".
-> v4: pick up Andy's Reviewed-by; name 331a2d82bcaf from v2.6.7 as the
->     commit that introduced the loop and note that it only resolves in
->     history.git; record that the notations being dropped are historical
->     and were never documented as supported.  No code change.
-> v3: fall back to hex2bin() so that the separator-less notation keeps
->     working, as suggested by Andy; drop the Fixes tag, the loop predates
->     the git history.
-> v2: rework on top of parse_mac_pton(), add the KASAN report and the
->     malformed address example, select GENERIC_NET_UTILS, drop Cc: stable
->     and the Reviewed-by.
-> Link: https://lore.kernel.org/all/20261117090110.3263592-3-liuc63@xiaopeng.com/
-> 
->  .../ABI/testing/configfs-usb-gadget-ecm       |  9 ++++++++-
->  .../ABI/testing/configfs-usb-gadget-eem       |  9 +++++++++
->  .../ABI/testing/configfs-usb-gadget-ncm       |  8 ++++++++
->  .../ABI/testing/configfs-usb-gadget-rndis     |  9 +++++++++
->  .../ABI/testing/configfs-usb-gadget-subset    |  9 +++++++++
->  drivers/usb/gadget/Kconfig                    |  1 +
->  drivers/usb/gadget/function/u_ether.c         | 20 +++++++++----------
->  7 files changed, 54 insertions(+), 11 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/configfs-usb-gadget-ecm b/Documentation/ABI/testing/configfs-usb-gadget-ecm
-> index 732101ca9d0b..77fec9086ced 100644
-> --- a/Documentation/ABI/testing/configfs-usb-gadget-ecm
-> +++ b/Documentation/ABI/testing/configfs-usb-gadget-ecm
-> @@ -17,4 +17,11 @@ Description:
->  			      - MAC address of device's end of this
->  				Ethernet over USB link
->  
-> -
-> +		host_addr and dev_addr accept a MAC address as six byte
-> +		pairs separated by ':' or '.', in any mixture
-> +		(aa:bb:cc:dd:ee:ff, aa.bb.cc.dd.ee.ff), or as twelve
-> +		hexadecimal digits with no separator (aabbccddeeff) at the
-> +		beginning of the input.  Trailing characters are ignored.
-> +		The address must be unicast and not all-zero.  Anything
-> +		else is rejected: the write fails with EINVAL and the
-> +		attribute keeps its previous value.
+Will that include the Hamoa router firmware, or Glymur only for now?
 
-This all is assumed, no need to add this, right?
+I can test on this laptop (two USB4 ports, PS8830 retimers) whenever a
+version of the series covers Hamoa, and report back.
 
-> @@ -686,19 +686,19 @@ static int eth_stop(struct net_device *net)
->  static int get_ether_addr(const char *str, u8 *dev_addr)
->  {
->  	if (str) {
-> -		unsigned	i;
-> +		bool valid;
->  
-> -		for (i = 0; i < 6; i++) {
-> -			unsigned char num;
-> +		/* Try the delimited formats first */
-> +		valid = parse_mac_pton(str, dev_addr, ".:");
-> +		if (valid && is_valid_ether_addr(dev_addr))
-> +			return 0;
->  
-> -			if ((*str == '.') || (*str == ':'))
-> -				str++;
-> -			num = hex_to_bin(*str++) << 4;
-> -			num |= hex_to_bin(*str++);
-> -			dev_addr [i] = num;
-> -		}
-> -		if (is_valid_ether_addr(dev_addr))
-> +		/* Fall back to the raw format */
-> +		valid = hex2bin(dev_addr, str, ETH_ALEN) == 0;
-> +		if (valid && is_valid_ether_addr(dev_addr))
->  			return 0;
-> +
-> +		pr_warn("rejected ethernet address %s, using random\n", str);
+One correction to my mail of 29 November [1]: the time I gave there for
+dock USB3 bring-up with the host retimer scan skipped (2.45 s to
+0.96 s) did not reproduce when I measured again (1.36 s to 1.22 s). The
+drop counts in that mail stand.
 
-dev_err()?
+[1] https://lore.kernel.org/all/179594959805.39844.8246716936546308802@gmail.com/
 
-Why not be just more strict here and if the size is not ok, fail then?
-This should be a very simple "parser".
-
-thanks,
-
-greg k-h
+Thanks,
+Felipe
