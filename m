@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093068;
-	b=NBZOb7VsJhzRj3CeXX1z682EaAe04mj0C7IokFUcLSupAYDWSgIAwnDPdu40iQqOygpR
-	 WKtLX7FuUDn48ihUx6l1lhCJsvEMxsIcYgfv+ZJrvFdrwH2UCnA3uqlQ2X3iEXnvH/BKR
-	 yiEjRfMpZdn/n8QoZTn/m7TaHtgMiOQjUhdEpivOdukKiP4XYy8rgpF2cBb9OeWKJI78Q
-	 Xp3OcxIr1LsJY09rHb95LEzqZfN5ELWXsWtcgSm5dlcfUuEgRMZzSu0c2nUPl45ybv/eT
-	 BVo8nJQNT9ady7aAmS1tTqjqt9uzcBK6Y87rbXiVcRh6Ly1h4MkD5HL9S6dAbXcMxeg==
+	t=1796093090;
+	b=f3uYMmDr2jny1GhMjsWdq6npkdxS4Z0ieq1CDPSKIWUqH5S5QWiDkR23BU4Li5QQWd4h
+	 taPka+5rlGnR34S3Ggrfm/eFzGBDp3V7mXXT5xb7+FP8WT6yUX4WAZQzXC7jD00a36po9
+	 oEZ9hIyNcrPJ3d66XtvefsNOR+FiA28r5GaNibMJf2R9bUkgRc2v09dranXVxEO83Z7rY
+	 RqjD9ASErZmLJLkyOxmk4bZZeN6X/HRi9dEcomk0kfa3Gx/GsLba+uc798FP+kmFl5k8r
+	 c1yLioAZ9bxJaE9cw230wrTGg+XqA9ny/bB0vVgVNRxWMiOSAd6YM2G11f3QKEIJwCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093068;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DzrItx6NoSF/1LoIiVNbWf1qXSzbXRN3Elf0jBwBTN8=;
-	b=D765+tCZK20BCdlQPCTXVZi/cMUMGIO15S3gfYpxL3LyCCexBD0w9VO7N0vZUKnuR6eM
-	 /ycjd16/KTLASTiliHDHGdSsHwIFUaa7h6XsK7nO6k8qLqC1fjm4rVG9VIDHAyDAo1TcJ
-	 T84KKrkf7ekJ6N4nzHvfuPXRw8M6DY9H23dOsz9txl1Zjamv9RHNrgbREaRa47XtVb/mA
-	 Jdm17lR9LSN+R9kN8e4zvVSDtK8ww2ysfikT8VAbiRBq/t5yY5O5LTyfFxhYGVQQbq97t
-	 b8Pn+0c+/LPtvEziVrBlGtsyc94YBWFaUbOefC+jJvL2eI482SptjlLfzzheRgu3UHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093090;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
+	b=NtCPb1G7iYtlsOPmVU6DByYyjuFN/djOonB0f9xPsjD1eBmBmuHs2D1fItz3tVk2At/Z
+	 BP2S2msfHJ7ZN7t3MB+74LrZpyonl1/BTkGRNlry+XEbd4Ra6fefTB/sCDVjJHtQxuYlM
+	 hM2g84PZZFjrNi1SUrMIQswtkxZSfLKHZnd1h0vbjmmF7sEtg13yyvlPaizba+kZYtvf8
+	 o0ZJn2fWxt0Y3RtHopwXnprRiGQAZWl8Cm+/WycIFnXdTXawuOsTrbZ7mb8mp9BLHUkEJ
+	 Kh8kvBQMKrr7HAd1c8MPKc0wwI8dQVExYtwPU+ujXezekVXaR/02U28VfRIARvh0I/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PkVmzPc2;
-	arc=none smtp.remote-ip=115.124.28.76
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4ECB606A320;
-	Tue,  1 Dec 2026 02:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4ECB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967A4606A32A;
+	Tue,  1 Dec 2026 02:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PkVmzPc2
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796093058; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DzrItx6NoSF/1LoIiVNbWf1qXSzbXRN3Elf0jBwBTN8=;
-	b=PkVmzPc29mZeRewOHIl7dsAvlUY6KlchofbXRN3DnbbbiD5p2yt63gyDK4ybHA9GJTkCQjp4Hs65KXobuokNfBFO92YirVnNb6sO6lIrW4S75ox95rJXFMrYCiuzRexymWgI24O5AxKzLtUz4FzS5NerMKlJVLHts/j+8wZ4hdQ=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07562523|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0202665-0.000761907-0.978972;FP=14699035143787875824|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=15;RT=15;SR=0;TI=SMTPD_---.kDtpeY0_1796093055;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kDtpeY0_1796093055 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 10:44:17 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
-	"Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Andy Shevchenko" <andriy.shevchenko@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Eric Dumazet" <edumazet@kernel.org>,
-	"Jakub Kicinski" <kuba@kernel.org>,
-	"Paolo Abeni" <pabeni@redhat.com>,
-	"Simon Horman" <horms@kernel.org>,
-	khtsai@google.com,
-	fangxy@xiaopeng.com,
-	"Randy Dunlap" <rdunlap@infradead.org>,
-	dbrownell@users.sourceforge.net,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH v7 0/2] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
-Date: Tue,  1 Dec 2026 10:44:13 +0800
-Message-ID: <20261201024415.3340593-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA11B1F00897;
+	Tue,  1 Dec 2026 02:44:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796093090;
+	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=feBBxYlEQFEPwcNrpinaRDC9cXZnDyRip7SzRiIX6hkgDKL9oTm5JyTqhEh5SagjR
+	 zzWeZRg8UOLwoHmIydaYOOv9gOA8lZBPEmIByOd/zsuUq433ZR8SPAG0nu/aV/1+n/
+	 iyZrmP2Np8Y9XjzC4okZWSjJtkPkJy+VI7soyzRdNWc9jtSNtlg00/MX2WI8HL9Yrq
+	 JKBU97rPgOP86HzvNHA4RxREHFTiXgwxhx500Ur/hjTrM+mXW2I3zO6YF6kqH8unoP
+	 GNXQScXBuab/1GCeeCWrlXu/GDiZLEllorGTVKZDAT2QKSp8QacuzVGIEC/LdvhBVZ
+	 p7GCu/sWolFfQ==
+Date: Mon, 30 Nov 2026 20:44:47 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jon Hunter <jonathanh@nvidia.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org, Thierry Reding <treding@nvidia.com>,
+	Wayne Chang <waynec@nvidia.com>
+Subject: Re: [PATCH v2 03/12] dt-bindings: usb: tegra-xudc: Add Tegra238 XUDC
+ support
+Message-ID: <20261201024447.GA3994443-robh@kernel.org>
+References: <20261116-tegra-usb-v2-0-42efc03a9700@nvidia.com>
+ <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,84 +66,60 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
 
-Rework of
+On Mon, Nov 16, 2026 at 03:24:00PM +0000, Jon Hunter wrote:
+> Add a compatible string for the Tegra238 XUDC device. The Tegra238 XUDC
+> is similar to that found on the Tegra234 device but only supports 3 USB2
+> and 3 USB3 PHYs compared to the 4 USB2 and 4 USB3 PHYs on the Tegra234.
+> The XUDC binding only defines which of the available PHYs is used by the
+> XUDC controller and the Tegra XUSB pad controller binding [0] defines
+> the PHYs that are available.
+> 
+> Unlike the other supported SoCs, Tegra238 controls the XUDC resets
+> directly instead of using power domains. Describe and require the
+> device and SuperSpeed resets for Tegra238, and keep power domains
+> required for the other SoCs.
+> 
+> [0] Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-padctl.yaml
+> 
+> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+> ---
+>  .../devicetree/bindings/usb/nvidia,tegra-xudc.yaml | 35 ++++++++++++++++++++--
+>  1 file changed, 33 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
+> index c6e661e8915c..99a6322eaceb 100644
+> --- a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
+> +++ b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
+> @@ -23,6 +23,7 @@ properties:
+>            - nvidia,tegra186-xudc # For Tegra186
+>            - nvidia,tegra194-xudc # For Tegra194
+>            - nvidia,tegra234-xudc # For Tegra234
+> +          - nvidia,tegra238-xudc # For Tegra238
+>  
+>    reg:
+>      minItems: 2
+> @@ -73,6 +74,16 @@ properties:
+>    iommus:
+>      maxItems: 1
+>  
+> +  resets:
+> +    items:
+> +      - description: XUSB device controller reset
+> +      - description: XUSB SuperSpeed reset
+> +
+> +  reset-names:
+> +    items:
+> +      - const: xusb_dev
+> +      - const: xusb_ss
 
-  [PATCH v6] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
-  https://lore.kernel.org/all/20261128080722.1469508-1-liuc63@xiaopeng.com/
+Drop 'xusb_'. That's redundant.
 
-following Andy's reply on the v6 2/2 thread: 1/2 prepares a parse_mac_pton()
-helper in lib/net_utils.c, 2/2 uses it in get_ether_addr().
+With that,
 
-The two patches belong to different trees: 1/2 touches lib/ and should go via
-netdev or -mm, 2/2 is for the USB tree.  2/2 depends on 1/2, so it can only be
-applied once 1/2 has reached Linus' tree.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Changes since v6:
-  - 2/2: as Andy suggested, consolidate the "rejected address, using random"
-    warning into a single pr_warn inside get_ether_addr(), at the tail of
-    the if (str) block; the two setters go back to their plain pre-v6 form
-    (no warn at their call sites, no per-caller string, and the enclosing
-    if (str) makes the NULL default path silent by construction)
-  - 2/2: drop the unreferenced Link: trailer from the commit message
-  - 1/2: unchanged
-
-Changes since v5:
-  - 2/2: correct the commit message so that the legacy module parameters
-    are described via their real call path (gether_set_dev_addr() and
-    gether_set_host_addr()); add a warning on a rejected caller-supplied
-    address; amend the five configfs ABI notes to say the raw notation
-    matches at the beginning of the input, trailing characters are ignored,
-    and the address must be unicast and not all-zero
-
-Changes since v4:
-  - no driver code change; only documentation and the commit messages
-  - 1/2: reword the parse_mac_pton() kernel-doc to say at least
-    MAC_ADDR_STR_LEN characters, only the first MAC_ADDR_STR_LEN checked
-  - 2/2: describe the configfs behaviour, name all five functions, restore
-    a Fixes: tag for 1da177e4c3f4 ("Linux-2.6.12-rc2") keeping the real
-    introducing commit in prose, and say "minimum length"
-
-Changes since v3:
-  - no code change, only the log of 2/2 changed; name 331a2d82bcaf from
-    v2.6.7 as the commit that introduced the loop; pick up the Reviewed-by
-
-Changes since v2:
-  - 1/2: pick up Andy's Reviewed-by, no code change
-  - 2/2: keep the separator-less notation "aabbccddeeff" working by
-    falling back to hex2bin() when parse_mac_pton() does not match
-  - 2/2: spell out in the log which notations stop being accepted
-
-Changes since v1:
-  - rework the fix on top of parse_mac_pton() as suggested by Andy instead
-    of open coding the bounds checks in get_ether_addr()
-  - add the KASAN report and the malformed address example
-  - select GENERIC_NET_UTILS for USB_U_ETHER
-
-One user visible effect remains: the Cisco notation "aabb.ccdd.eeff" and
-irregular groupings such as "123456:789abc" are no longer parsed.  A
-configfs store then fails with -EINVAL and keeps the previous value, while
-the legacy module parameters keep the random address set up earlier and,
-with this version, log a single warning naming the rejected address.
-
-Liu Chao (2):
-  lib/net_utils: allow mac_pton() to take a custom delimiter
-  usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
-
- .../ABI/testing/configfs-usb-gadget-ecm       |  9 ++++++++-
- .../ABI/testing/configfs-usb-gadget-eem       |  9 +++++++++
- .../ABI/testing/configfs-usb-gadget-ncm       |  8 ++++++++
- .../ABI/testing/configfs-usb-gadget-rndis     |  9 +++++++++
- .../ABI/testing/configfs-usb-gadget-subset    |  9 +++++++++
- drivers/usb/gadget/Kconfig                    |  1 +
- drivers/usb/gadget/function/u_ether.c         | 20 +++++++++----------
- include/linux/hex.h                           |  7 ++++++-
- lib/net_utils.c                               | 19 +++++++++++++++---
- 9 files changed, 76 insertions(+), 15 deletions(-)
-
-
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
--- 
-2.50.1
-
+Rob
