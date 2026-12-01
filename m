@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162947;
-	b=QLuzB97gvwBtZpuiUKvgXKYkB6cnq66ajrw9yjWgo/Q7Z9rs9JFu2AWYa5xDKHUP/DPW
-	 d0XNr7tTtjChMc2tcytUUy6A291zjf9ed74voZKqwP33BEJrxZE6YLY/zhCnYU2bKIGxx
-	 btAB3PXwA2RmiQsElnoy7Qa20GBxjvNOBSaC9Xch0pHoRRIiN/qt9+3c2UM/3/bUrPibj
-	 mskI1M+DI3OlcRGPOKiVTEQLVTOym4/KDUxebpyAcDXuRilTXaiCy3+0w2/tEml/dwXzX
-	 w0z6BBN27oYJJPPggN6+LBG4P/Bk0tbG1rIENfCAU+KMbY3drLfluqMdBxeAL9Wt2kQ==
+	t=1796162948;
+	b=N4+PiBB0K3Uvi/AVZEW22uBI8Oj1BF/snDBWI/sVguHOB5SlE43gXJu67tVooghueeI1
+	 JSNj1I9qi26e3M0yxG9u4Pdik+/kM+oOOMcBhzM08PSQFYTOfobKk/uHk5/Z4JN09TLGX
+	 u0m6Fncr1AlDIDS1cdUC5JPlmAK5eYg/dUf3rkvu27o17lee4rrJL5mdi1ekRW37upmU1
+	 ziUwRx03T/UiPbeKbWapE6uB2bRTGfP2kLjBIIfBj3th3yhV5WilvhAACilTwSDj3HWHt
+	 vBTfKqG9Xbx9t9mMlCd//KglxzYwFmS5HZ3XL8u+1IFYQjLvhKo5/TkIqs5ZuVgYlkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162948;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=6XYk7w/lgJ9riUEF2LBjoUsllOfCCZqaPuXqoHBuWug=;
-	b=AGCzXwONIuukho3yuIlv/XiIFtQHdRkrBzqQhoyQVsvASCAeqXhTP7Y/0zoZDcAjd0TX
-	 bQebAAC71LWPiF/imoXLTjal5su5L9q5DE7lPnUXeykKvu04K/dcbyE1ZQ5h4Xc0CQ+nW
-	 v8vPlhW8fYam59BChA0JsROKhnbZnFz9mUhxj4UyAW4EYFuQY4StrBvzreawaBcqTfd4S
-	 vdUy+QpPEVRNMjtTemi0hDCSkdf8EEwemm79oDh/1JSrt4733im/wkexa1DVyV8zNYjg7
-	 zavXc/db57rlBanXJJoNTIu8BVA/IFIxRgegYH0C5eOB3DezBWWW456s27iJGoB2R2g==
+	bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
+	b=gu+CuXo6JuNkYnBBneMbXUGX/x3ic9wtPt8s5A57JUuM9NqUfFvtKFgxoT2ioH/dNsne
+	 RtOAi/OcDNDPugjEd7SRYTmvC63s3AovQLemlXwCixY3BThbQlHmInIWbfxZqfkQCI6m8
+	 M4aDeewg/NJ9n5P/hCqtUW+Rwv7hojqjjfMQBEf5aARfghRluklhJdRwFKnB14tazbO6i
+	 lmJ61SIlTKEarzQ0FP5qc5mCdeXH3402L1rr4cKbUF82cx27D6f9OuiKG6bOobnoX58Co
+	 NNz1HYLYThJv4cMq1rAGAXtf1PGB6Ug23Tyb1OSWKABEzpkX89B6h+6oRujkVKk+M0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mSL38Cgi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XiMkOUMr;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jVwpNEMC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZRUDip0;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F162606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846F9606A68C
 	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 22:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F162606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846F9606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mSL38Cgi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XiMkOUMr
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Jesfr3566481
-	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 22:09:06 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jVwpNEMC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZRUDip0
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JfQUZ1711465
+	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 22:09:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6XYk7w/lgJ9riUEF2LBjoUsllOfCCZqaPuXqoHBuWug=; b=mSL38CgioV9TH/6E
-	sW7+vMq/PhETo9phmSnK+ZrLznPtgtYhUxS8Lv70Vdma+PzRzhbv2L0F6x+Xq7NP
-	ScCCcO/JnBHxXMIPtXoVnVuQh6x6NRZCs9PH7m0J6ck0L9xz5phIPik1iTsgr+3F
-	ylAL2NbLdA0EZAYMVDOXwKjLQ3W7Jqo7Icca22WA/xWRRuS1i7l1Vh7jCuxVmTHJ
-	hnEM9qaQqSqctt/Me2iXB2oslb9yBL0e99XCrcO2QOV2y1/PLd8tWQXNZJoUsKBF
-	eqx+qylUpQvbnHlKvCFFxnAfuFafibcz1YLyRbB3xZWY2XtxXmRVAiT66n/RpR9q
-	yOc1sQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4ky8f8g-1
+	ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=; b=jVwpNEMCJ7b8rGWe
+	YVaeKi19rZcKb1o+jqaGbpR/ZD5oiVxjByqceZkopm4N5xUklO4LY0Ym9I68kNSb
+	MK/mJIaB+PC6YTIuJkxLFRBT6HZWx2eT2V3C0A7zqIdiLNO78y8wXWaAcNdilElK
+	ig5G5cq5BtNyufnYZ7lE9xfgXml06WyJtSGQ+6OdNJh7CeaWHEIJrwzjo5WRa3tD
+	3nhT4l9Bdl6Q2kiPvZurbrl8I43Xx0iXyqI47lgJYzizwYpM+HRMRLQT/n4vbnML
+	hL/ZRAsR0asP6RKXHyQjxXlKim0v1rHQrF+4VafKgY/dML4E+SwA0E1w37rQre7n
+	eMbtDA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m90f95-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
 	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 22:09:06 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so11647212eec.0
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386177b0516so5218004eec.1
         for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 14:09:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=oss.qualcomm.com; s=google; t=1796162946; x=1796767746; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6XYk7w/lgJ9riUEF2LBjoUsllOfCCZqaPuXqoHBuWug=;
-        b=XiMkOUMrw1cogdXYvJ06dZtkcuyhdzzF1s82ADNmk6DFoeiCBL5o57JhYvIx3DnbY2
-         dkUyKNVXYGHl8AkA5IOY6GoDX1qHb6R+6wTw0h806h9/eVeIwBRzp4Lf4WP8C+evVXEN
-         IL1LjDw1I4y9/EUytWRGQ4MOSsKoyrOTtozu/4U0cnnvVGAj5fOkDQo2x0ykGEtMcjwu
-         DL7iHuYysXIwZOZFUQNpAPat+HABh1+5SKsk9+azzY7vCzHz7XvQrQc8Kp/ogURhyhxX
-         e0v7Ps1YZr2HAOrTSbW7hYxjKmMAdtWm5olLa+2UPl678As7t8sloZmFPE2+z+VlMsjj
-         oPOA==
+        bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
+        b=hZRUDip0ry8r+BqxCyjGEp6lc7d6V3RrcQ2wL3yj25UGeW5Lmrh28I/6jaY5KL2b3/
+         6P+Wx3gzC9a6O/AautWFfrlmbhB6l7bu6Os3L+2GoemZDSGYrrPgeCCnfRgBAzSjaM9K
+         6HOTIdw0d7BzdkjTXMyBY3L0kGtQ0dCYg13PaTqWx8ZoQ0Zumz/aHL+CNpf2INYtV0xk
+         450Nlu9SEunjwNOyAdfQA5QiBz0ORJmu5sWLiWthRBSWqJho96FeJqkn3BHaJc2Oas8A
+         PW7/H/YTSyff6nj459FRPZB0t8GIzKOwIqnFy6TwOFt90J3+zUYchjPn9tEATu0iudnK
+         wVEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796162946; x=1796767746;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6XYk7w/lgJ9riUEF2LBjoUsllOfCCZqaPuXqoHBuWug=;
-        b=ehphjjKEuYZf5xOidTdYuF0zh2kuVqWxBcBMkqL4DLkJveL8Cbs5oW46nhGzJquWGc
-         fhrcxafkhepGy8vQUj44x4M7XeXfc1iIim6NS/+pChjn3r0B5AENHUFcuGUE4DraHMYB
-         Cyeh9N66t16Rrb/z221bvz7oDJFEgsgpB+2V5JUdtXsIk9kxjCFllIoz5kHHH/Skf6+a
-         uZW/htYecKHs0GIwf3GG39PVJ0b8Cns1EXM3RQYrXaclIMSlATX/Eub9u56jDWvwpu+h
-         k6v7PQmzmG0xuWZZw7Y1aAgm3haZA5NgePHhxk3/xX74lezvgLVMmLxM+MVJy5RxYrs6
-         kStQ==
-X-Gm-Message-State: APuU4Z8aKEQdhZODQEtgob+76Req6gxB2JFmLVKPgRXGTASZQsuozsNy
-	sBBNv5pQXTGU+N8yEBxbqfYCYTBygPnZPIJ0RHv6AbBmJxGZ7rhWPxa5aTfwoOKTxcHm3DRymIq
-	nB0M5x14nbbQODs3lIJd/a6w1e5MUXRyh4918g5kYNM3sf69U1p58Thbv1mkpx4o=
-X-Gm-Gg: AZFdTZeEb3GkjTYgWkIs5PcZEJNDIsSW5fa9dL0M3aPKrQcvFguf/ArxiRSeOtjnyVA
-	gp8E2My70AFkQ7M/x6w8PNa21u1Z65VajWZVLkqWQ8kbP58XVr0QLWug0zCiBoVFTd/Hhdtfuv7
-	hTkA/WrN0i7E6DYKjnNIRb0iGhQ32v3eManRHE7ud/yoBKjcyCeMRTT0xhK/gRsrXsozmaKG2p9
-	Ev/5h0U0QNuOAXmJ9WOeH0ErQGobFKbVAemzTy/0s4foCnUaRCEoeDZ1kLxFVNaLFTzI99XNIJ5
-	Pnsf1/4U1NFDspzv7jdgiGaPzFZlIFGZI6mSzZrY9G4tIoFGn7SxgxfNQexPB+sXHtqHxVVNxHm
-	tqjAQpOkbsPygaZctvL48yf4lnnso4GIYmWXu+cS5Ik/0Jp8vtlE9OQsg64Q4nCI0B0nA7NnHz7
-	GwYjpeV16vjZTQw3MR3GR0np1a
-X-Received: by 2002:a05:7300:ce81:b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-384b3986ee5mr43670965eec.8.1796162945114;
+        bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
+        b=VWwnXDT7eWer8/IovOG1Z2SQhB6CUX38LgZlTHiX8jlvmxkVgW4pebIvaeDW6d3R88
+         R5ADrUDdVeNtvm4ti7kHSz92v/LFkzeQYrnyD5+iy73gRog0G6X9Eg3+og/FTTIMCi1M
+         aoWF37vEZfTCLUgI5f/u+Ava5+JqL3Qc9ci/dbKXBbwSOacMWebz0om1qS62Y5cyfvSc
+         Tw1Y0Kkhd9syN0qsOHuRYiRytHywj8lRLZVpN0eCGZTT8DmAnPyN8Kw4qLjx0axIpTMQ
+         im7wsut0VZB5f309hUdikdmg10kIKG3Dpft+acntcjUxgk9zpBTqp7ekTspMouRWxG+j
+         /TVA==
+X-Gm-Message-State: APuU4Z8aHOPIypadBOBBVdzu5dx3H9s0c7gvBFujJ9yVVFBGVBhFNak1
+	/i1y67U1ndQwhrn0HECAkR30I9/2JJeUCIpvCPgN/R2gHZ3uXVldXAcmxotbQ58xarg9QPr11Cf
+	phea6FcLYELPNqjWDhw1PT5aX++55kDupoJ6VzM6d6+B5FqUtqKSNCyjETH4woxo=
+X-Gm-Gg: AZFdTZcHTouognwaz0qTM3OEFeQ3eOUVA+a3xMISDNffcyVMNcJLNbws+3xMFZg5nLN
+	LtstP6yNo4nvL6BO+sZP6v0/AfSOVPSmFCBQxPUNmofsyYZVCKDNdSZtmlaa/AHup9yTSfLduAx
+	ruf326tzyGcr80PJpVB3gX5Quljd5+49dOQFlgr1Rps405Mi8+kej81cyfU+1Mqk8DG9NnKfSfr
+	64o79jaAa1xsHU6HbcNpFO3lMqq2NHVTzsSOEDuB73aHimGHcyATrnfoslG+WKswH1FZ/HVC0Rd
+	UDTujk5czaEYxhpvjewzvOIka8Z0uk2XvqbgD+Bi4HufP3HG6ro/tj7dwP++PyY1QM9+UjVGvtA
+	2zx5t/d0Qljh3579NJIo4fI1yQfBrwPusg05Y0ngx+p7Dam0VdjrjY2d+gJ9ri1vd7XQaYeCp11
+	jdklXN3Q/16WYv/zqPua3d+Zz5
+X-Received: by 2002:a05:7301:dd94:b0:36c:9afe:fcd8 with SMTP id 5a478bee46e88-3856f559cfemr35704272eec.30.1796162946044;
+        Tue, 01 Dec 2026 14:09:06 -0800 (PST)
+X-Received: by 2002:a05:7301:dd94:b0:36c:9afe:fcd8 with SMTP id 5a478bee46e88-3856f559cfemr35704246eec.30.1796162945403;
         Tue, 01 Dec 2026 14:09:05 -0800 (PST)
-X-Received: by 2002:a05:7300:ce81:b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-384b3986ee5mr43670922eec.8.1796162944324;
-        Tue, 01 Dec 2026 14:09:04 -0800 (PST)
 Received: from hu-wcheng-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm38279881eec.27.2026.12.01.14.09.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm38279881eec.27.2026.12.01.14.09.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:09:03 -0800 (PST)
+        Tue, 01 Dec 2026 14:09:05 -0800 (PST)
 From: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 14:09:01 -0800
-Subject: [PATCH v7 2/4] usb: xhci: Allocate sideband ring segments with
- dma_alloc_coherent()
+Date: Tue, 01 Dec 2026 14:09:02 -0800
+Subject: [PATCH v7 3/4] ALSA: usb-audio: qcom: tag sideband endpoints
+ before ring allocation
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-16k_offload_v1_b4-v7-2-ad9ddad2530d@oss.qualcomm.com>
+Message-Id: <20261201-16k_offload_v1_b4-v7-3-ad9ddad2530d@oss.qualcomm.com>
 References: <20261201-16k_offload_v1_b4-v7-0-ad9ddad2530d@oss.qualcomm.com>
 In-Reply-To: <20261201-16k_offload_v1_b4-v7-0-ad9ddad2530d@oss.qualcomm.com>
 To: Mathias Nyman <mathias.nyman@intel.com>,
@@ -126,634 +126,334 @@ To: Mathias Nyman <mathias.nyman@intel.com>,
         Michal Pecio <michal.pecio@gmail.com>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-sound@vger.kernel.org,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Mathias Nyman <mathias.nyman@linux.intel.com>
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>
 X-Mailer: b4 0.13.0
-X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0f4582 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX3kuctbCLoTZX
+ JbaUbYBLciwD/J32105r3rzLbs8/ncyDSmvz72WUZwPdG8dP2cj5n5FnaDUHiD4EDYAu9RpEpGg
+ Fypv1l1p8ye4LCjraI7Mq53SzGbcvADEvLP4gqZFuNxNB2LvjuTwTr5SsAZNL89qiXiiTdKD1o/
+ aue/ByBHAsSZl4D2ejpCqFKB8eF5GPogXTfJXBbzVRdUDP3mfU6VaJ43OEFyReqduqo8rsHq/gb
+ ioyfOda8F4Y4aPEcKczoE1zFCfmP4EPiJ31c1ojts9KF11XAauUSWCxHUsRN8//+y18+qLgXeEH
+ 27Eqnt1zQ1/2m3w+0nfDfED3UloCB8i7A7tyeBrObwQmoCW9UGLskcEDA8Y/JrAQHnih+XQH2IE
+ Nu17SFEDt55Bx0B1Xi9QhtfAdr/D1V9g1qUe5MSWPrDZEaECdEbnaHJwLX0srYPv+6Yor98EmV4
+ Yb8DZybhGVdotkIk1HQ==
+X-Authority-Analysis: v=2.4 cv=S/ZMU4sP c=1 sm=1 tr=0 ts=6b0f4582 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=6jL1ECGt2jAszDDGoBMA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX2cSVrxbavoKH
- yHxIxEJjT1zA6MPf4DXC/Ln5qYZq2H3T977E88R0Cm5W+ir0659eU9MiTQ0/O+Wv5/icE367xUq
- Ma2qo0IxLvZizUz6zp4DKuSg7ZRAvBM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfXzQMLYszk0SJQ
- Sq+gO7ZyXUVH4qE4jxFikPljSM1TyEnruGmIvDz9ENZV6uXlD+YSA5J2wraQZiyq58+tB40jdjw
- yuYmWvpCl83UVQSE2rdqYP8QEoxIXxsuo+yebOfeVf3EPpNy9DfG8vpbmsx1HbbY4JRirpaDOAO
- AVAyAjaCrHTpmVz/c5Ec3Y1E76+F++kdiXtS+vU5HQO/gTnxP2Ct4LYKmEOMuYtELOM1U3R8yPE
- 4JdMSJb3UkC9MMAusx0zg/K+x5LJc48CJFzBFKrw9AoF8hiSGf+fXJVCbS5z5+laJAXsCiO+s6Q
- sNuv+SeV1BWotuByeWKYYsmGNjR8yZgInBCZSyUQ+vVBYFCj//Pta/4MIButEqCseYf/abOrQTx
- K0tRbgfs6J27loEn/nzsOmFIdGv2IT7m27HS5n46nyXWR/cIvlSGE/x3yDz1tjIsP1tHWgNuAZf
- cl/oS+JkdR1Dp/uOqNQ==
-X-Proofpoint-ORIG-GUID: R8fROudK_bznXEJFV9L29wYqicKn8Ny5
-X-Proofpoint-GUID: R8fROudK_bznXEJFV9L29wYqicKn8Ny5
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=qIinn66zJS-xtNAvlrIA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX9Eq6vs9OttI/
+ ZfQO2MueLPyMPHaYGOvEIVw1M2nHh6zgvdy61gztoE0sZW70rf4unLBYyZykyGSBIA24NvtxjnL
+ mjNf1EnIZFryTqQI/YPmhU8aubKtuMg=
+X-Proofpoint-ORIG-GUID: hrCK8a2H6flsiIiaaL_9WoYWqck8Rqb-
+X-Proofpoint-GUID: hrCK8a2H6flsiIiaaL_9WoYWqck8Rqb-
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010088
+ priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ bulkscore=0 spamscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010088
 
-Ring segments are normally allocated from a shared DMA pool sized and
-aligned to TRB_SEGMENT_SIZE (4096 bytes). On kernels built with a
-larger PAGE_SIZE (e.g. 16K or 64K page arches), multiple segments can
-share the same physical page.
+On kernels with a PAGE_SIZE larger than TRB_SEGMENT_SIZE,
+xhci_endpoint_init() allocates the ring segments of endpoints that have
+already been tagged via xhci_sideband_add_endpoint() with
+dma_alloc_coherent() instead of from the shared xhci->segment_pool, so
+the buffer reported to the ADSP over QMI is guaranteed to come from a
+page of its own.
 
-A sideband client that maps a ring buffer directly via the IOMMU
-(which operates at page granularity) would then also expose any other
-ring segment sharing that page, as well as the dma_pool bookkeeping
-kept in free blocks, to the entity handling the offloaded endpoints.
+xhci_sideband_add_endpoint() must therefore run before the endpoint's
+transfer ring is first allocated (i.e. before snd_usb_endpoint_prepare()
+triggers xhci_endpoint_init()) for that allocation to apply. Move the
+xhci_sideband_add_endpoint() calls out of uaudio_endpoint_setup() and
+into enable_audio_stream(), before snd_usb_endpoint_prepare() is called
+for the data and sync endpoints, and unwind them on the new error paths.
 
-Add a no_pool_alloc flag for endpoints and rings, which has the ring
-segments allocated with dma_alloc_coherent() instead of from
-xhci->segment_pool. Coherent allocations are page aligned, so each of
-these segments gets a page of its own. When PAGE_SIZE is larger than
-TRB_SEGMENT_SIZE, xhci_sideband_add_endpoint() sets the flag for the
-endpoint, and xhci_sideband_create_interrupter() requests it for the
-secondary event ring. Normal (non-offloaded) endpoints, and kernels
-using 4K pages, are unaffected, as they keep allocating from
-xhci->segment_pool.
+Now that its only caller tags the endpoint before the ring exists, have
+xhci_sideband_add_endpoint() return -EBUSY if the endpoint already has a
+transfer ring, so a sideband client that adds the endpoint too late gets
+an error instead of a ring that silently came from the shared pool.
 
-xHCI still owns and frees these rings once the endpoint has been
-dropped or the slot disabled. All of the ring free paths run in
-sleepable context, except for xhci_free_dev(), which frees the virt
-device while holding xhci->lock with interrupts disabled, where
-dma_free_coherent() can't be used. Detach these rings while holding the
-lock, after the slot is disabled, and free them once it is released.
+At that point in the setup sequence dev->ep_in[]/ep_out[] are not yet
+populated, since the endpoint's altsetting has not been activated, so
+usb_pipe_endpoint() cannot be used to find the usb_host_endpoint. Add
+uaudio_find_host_endpoint(), which resolves it directly from the
+interface's altsetting descriptor table instead.
 
-Since xHCI never queues transfers to a sideband ring, refuse ring
-expansion for these rings.
-
-Suggested-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
 ---
- b-audio: qcom: Free QMI handle   | 258 +++++++++++++++++++++++++++++++++++++++
- drivers/usb/host/xhci-mem.c      |  63 +++++++---
- drivers/usb/host/xhci-sideband.c |   9 +-
- drivers/usb/host/xhci.c          |  13 ++
- drivers/usb/host/xhci.h          |   5 +-
- 5 files changed, 331 insertions(+), 17 deletions(-)
+ drivers/usb/host/xhci-sideband.c  |   4 +-
+ sound/usb/qcom/qc_audio_offload.c | 158 ++++++++++++++++++++++++++++----------
+ 2 files changed, 119 insertions(+), 43 deletions(-)
 
-diff --git a/b-audio: qcom: Free QMI handle b/b-audio: qcom: Free QMI handle
-new file mode 100644
-index 000000000000..333a0b576c5e
---- /dev/null
-+++ b/b-audio: qcom: Free QMI handle	
-@@ -0,0 +1,258 @@
-+
-+                   SSUUMMMMAARRYY OOFF LLEESSSS CCOOMMMMAANNDDSS
-+
-+      Commands marked with * may be preceded by a number, _N.
-+      Notes in parentheses indicate the behavior if _N is given.
-+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
-+
-+  h  H                 Display this help.
-+  q  :q  Q  :Q  ZZ     Exit.
-+ ---------------------------------------------------------------------------
-+
-+                           MMOOVVIINNGG
-+
-+  e  ^E  j  ^N  CR  *  Forward  one line   (or _N lines).
-+  y  ^Y  k  ^K  ^P  *  Backward one line   (or _N lines).
-+  f  ^F  ^V  SPACE  *  Forward  one window (or _N lines).
-+  b  ^B  ESC-v      *  Backward one window (or _N lines).
-+  z                 *  Forward  one window (and set window to _N).
-+  w                 *  Backward one window (and set window to _N).
-+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.
-+  d  ^D             *  Forward  one half-window (and set half-window to _N).
-+  u  ^U             *  Backward one half-window (and set half-window to _N).
-+  ESC-)  RightArrow *  Right one half screen width (or _N positions).
-+  ESC-(  LeftArrow  *  Left  one half screen width (or _N positions).
-+  ESC-}  ^RightArrow   Right to last column displayed.
-+  ESC-{  ^LeftArrow    Left  to first column.
-+  F                    Forward forever; like "tail -f".
-+  ESC-F                Like F but stop when search pattern is found.
-+  r  ^R  ^L            Repaint screen.
-+  R                    Repaint screen, discarding buffered input.
-+        ---------------------------------------------------
-+        Default "window" is the screen height.
-+        Default "half-window" is half of the screen height.
-+ ---------------------------------------------------------------------------
-+
-+                          SSEEAARRCCHHIINNGG
-+
-+  /_p_a_t_t_e_r_n          *  Search forward for (_N-th) matching line.
-+  ?_p_a_t_t_e_r_n          *  Search backward for (_N-th) matching line.
-+  n                 *  Repeat previous search (for _N-th occurrence).
-+  N                 *  Repeat previous search in reverse direction.
-+  ESC-n             *  Repeat previous search, spanning files.
-+  ESC-N             *  Repeat previous search, reverse dir. & spanning files.
-+  ESC-u                Undo (toggle) search highlighting.
-+  ESC-U                Clear search highlighting.
-+  &_p_a_t_t_e_r_n          *  Display only matching lines.
-+        ---------------------------------------------------
-+        A search pattern may begin with one or more of:
-+        ^N or !  Search for NON-matching lines.
-+        ^E or *  Search multiple files (pass thru END OF FILE).
-+        ^F or @  Start search at FIRST file (for /) or last file (for ?).
-+        ^K       Highlight matches, but don't move (KEEP position).
-+        ^R       Don't use REGULAR EXPRESSIONS.
-+        ^W       WRAP search if no match found.
-+ ---------------------------------------------------------------------------
-+
-+                           JJUUMMPPIINNGG
-+
-+  g  <  ESC-<       *  Go to first line in file (or line _N).
-+  G  >  ESC->       *  Go to last line in file (or line _N).
-+  p  %              *  Go to beginning of file (or _N percent into file).
-+  t                 *  Go to the (_N-th) next tag.
-+  T                 *  Go to the (_N-th) previous tag.
-+  {  (  [           *  Find close bracket } ) ].
-+  }  )  ]           *  Find open bracket { ( [.
-+  ESC-^F _<_c_1_> _<_c_2_>  *  Find close bracket _<_c_2_>.
-+  ESC-^B _<_c_1_> _<_c_2_>  *  Find open bracket _<_c_1_>.
-+        ---------------------------------------------------
-+        Each "find close bracket" command goes forward to the close bracket 
-+          matching the (_N-th) open bracket in the top line.
-+        Each "find open bracket" command goes backward to the open bracket 
-+          matching the (_N-th) close bracket in the bottom line.
-+
-+  m_<_l_e_t_t_e_r_>            Mark the current top line with <letter>.
-+  M_<_l_e_t_t_e_r_>            Mark the current bottom line with <letter>.
-+  '_<_l_e_t_t_e_r_>            Go to a previously marked position.
-+  ''                   Go to the previous position.
-+  ^X^X                 Same as '.
-+  ESC-M_<_l_e_t_t_e_r_>        Clear a mark.
-+        ---------------------------------------------------
-+        A mark is any upper-case or lower-case letter.
-+        Certain marks are predefined:
-+             ^  means  beginning of the file
-+             $  means  end of the file
-+ ---------------------------------------------------------------------------
-+
-+                        CCHHAANNGGIINNGG FFIILLEESS
-+
-+  :e [_f_i_l_e]            Examine a new file.
-+  ^X^V                 Same as :e.
-+  :n                *  Examine the (_N-th) next file from the command line.
-+  :p                *  Examine the (_N-th) previous file from the command line.
-+  :x                *  Examine the first (or _N-th) file from the command line.
-+  :d                   Delete the current file from the command line list.
-+  =  ^G  :f            Print current file name.
-+ ---------------------------------------------------------------------------
-+
-+                    MMIISSCCEELLLLAANNEEOOUUSS CCOOMMMMAANNDDSS
-+
-+  -_<_f_l_a_g_>              Toggle a command line option [see OPTIONS below].
-+  --_<_n_a_m_e_>             Toggle a command line option, by name.
-+  __<_f_l_a_g_>              Display the setting of a command line option.
-+  ___<_n_a_m_e_>             Display the setting of an option, by name.
-+  +_c_m_d                 Execute the less cmd each time a new file is examined.
-+
-+  !_c_o_m_m_a_n_d             Execute the shell command with $SHELL.
-+  |XX_c_o_m_m_a_n_d            Pipe file between current pos & mark XX to shell command.
-+  s _f_i_l_e               Save input to a file.
-+  v                    Edit the current file with $VISUAL or $EDITOR.
-+  V                    Print version number of "less".
-+ ---------------------------------------------------------------------------
-+
-+                           OOPPTTIIOONNSS
-+
-+        Most options may be changed either on the command line,
-+        or from within less by using the - or -- command.
-+        Options may be given in one of two forms: either a single
-+        character preceded by a -, or a name preceded by --.
-+
-+  -?  ........  --help
-+                  Display help (from command line).
-+  -a  ........  --search-skip-screen
-+                  Search skips current screen.
-+  -A  ........  --SEARCH-SKIP-SCREEN
-+                  Search starts just after target line.
-+  -b [_N]  ....  --buffers=[_N]
-+                  Number of buffers.
-+  -B  ........  --auto-buffers
-+                  Don't automatically allocate buffers for pipes.
-+  -c  ........  --clear-screen
-+                  Repaint by clearing rather than scrolling.
-+  -d  ........  --dumb
-+                  Dumb terminal.
-+  -D xx_c_o_l_o_r  .  --color=xx_c_o_l_o_r
-+                  Set screen colors.
-+  -e  -E  ....  --quit-at-eof  --QUIT-AT-EOF
-+                  Quit at end of file.
-+  -f  ........  --force
-+                  Force open non-regular files.
-+  -F  ........  --quit-if-one-screen
-+                  Quit if entire file fits on first screen.
-+  -g  ........  --hilite-search
-+                  Highlight only last match for searches.
-+  -G  ........  --HILITE-SEARCH
-+                  Don't highlight any matches for searches.
-+  -h [_N]  ....  --max-back-scroll=[_N]
-+                  Backward scroll limit.
-+  -i  ........  --ignore-case
-+                  Ignore case in searches that do not contain uppercase.
-+  -I  ........  --IGNORE-CASE
-+                  Ignore case in all searches.
-+  -j [_N]  ....  --jump-target=[_N]
-+                  Screen position of target lines.
-+  -J  ........  --status-column
-+                  Display a status column at left edge of screen.
-+  -k [_f_i_l_e]  .  --lesskey-file=[_f_i_l_e]
-+                  Use a lesskey file.
-+  -K  ........  --quit-on-intr
-+                  Exit less in response to ctrl-C.
-+  -L  ........  --no-lessopen
-+                  Ignore the LESSOPEN environment variable.
-+  -m  -M  ....  --long-prompt  --LONG-PROMPT
-+                  Set prompt style.
-+  -n  -N  ....  --line-numbers  --LINE-NUMBERS
-+                  Don't use line numbers.
-+  -o [_f_i_l_e]  .  --log-file=[_f_i_l_e]
-+                  Copy to log file (standard input only).
-+  -O [_f_i_l_e]  .  --LOG-FILE=[_f_i_l_e]
-+                  Copy to log file (unconditionally overwrite).
-+  -p [_p_a_t_t_e_r_n]  --pattern=[_p_a_t_t_e_r_n]
-+                  Start at pattern (from command line).
-+  -P [_p_r_o_m_p_t]   --prompt=[_p_r_o_m_p_t]
-+                  Define new prompt.
-+  -q  -Q  ....  --quiet  --QUIET  --silent --SILENT
-+                  Quiet the terminal bell.
-+  -r  -R  ....  --raw-control-chars  --RAW-CONTROL-CHARS
-+                  Output "raw" control characters.
-+  -s  ........  --squeeze-blank-lines
-+                  Squeeze multiple blank lines.
-+  -S  ........  --chop-long-lines
-+                  Chop (truncate) long lines rather than wrapping.
-+  -t [_t_a_g]  ..  --tag=[_t_a_g]
-+                  Find a tag.
-+  -T [_t_a_g_s_f_i_l_e] --tag-file=[_t_a_g_s_f_i_l_e]
-+                  Use an alternate tags file.
-+  -u  -U  ....  --underline-special  --UNDERLINE-SPECIAL
-+                  Change handling of backspaces.
-+  -V  ........  --version
-+                  Display the version number of "less".
-+  -w  ........  --hilite-unread
-+                  Highlight first new line after forward-screen.
-+  -W  ........  --HILITE-UNREAD
-+                  Highlight first new line after any forward movement.
-+  -x [_N[,...]]  --tabs=[_N[,...]]
-+                  Set tab stops.
-+  -X  ........  --no-init
-+                  Don't use termcap init/deinit strings.
-+  -y [_N]  ....  --max-forw-scroll=[_N]
-+                  Forward scroll limit.
-+  -z [_N]  ....  --window=[_N]
-+                  Set size of window.
-+  -" [_c[_c]]  .  --quotes=[_c[_c]]
-+                  Set shell quote characters.
-+  -~  ........  --tilde
-+                  Don't display tildes after end of file.
-+  -# [_N]  ....  --shift=[_N]
-+                  Set horizontal scroll amount (0 = one half screen width).
-+                --file-size
-+                  Automatically determine the size of the input file.
-+                --follow-name
-+                  The F command changes files if the input file is renamed.
-+                --incsearch
-+                  Search file as each pattern character is typed in.
-+                --line-num-width=N
-+                  Set the width of the -N line number field to N characters.
-+                --mouse
-+                  Enable mouse input.
-+                --no-keypad
-+                  Don't send termcap keypad init/deinit strings.
-+                --no-histdups
-+                  Remove duplicates from command history.
-+                --rscroll=C
-+                  Set the character used to mark truncated lines.
-+                --save-marks
-+                  Retain marks across invocations of less.
-+                --status-col-width=N
-+                  Set the width of the -J status column to N characters.
-+                --use-backslash
-+                  Subsequent options use backslash as escape char.
-+                --use-color
-+                  Enables colored text.
-+                --wheel-lines=N
-+                  Each click of the mouse wheel moves N lines.
-+
-+
-+ ---------------------------------------------------------------------------
-+
-+                          LLIINNEE EEDDIITTIINNGG
-+
-+        These keys can be used to edit text being entered 
-+        on the "command line" at the bottom of the screen.
-+
-+ RightArrow ..................... ESC-l ... Move cursor right one character.
-+ LeftArrow ...................... ESC-h ... Move cursor left one character.
-+ ctrl-RightArrow  ESC-RightArrow  ESC-w ... Move cursor right one word.
-+ ctrl-LeftArrow   ESC-LeftArrow   ESC-b ... Move cursor left one word.
-+ HOME ........................... ESC-0 ... Move cursor to start of line.
-+ END ............................ ESC-$ ... Move cursor to end of line.
-+ BACKSPACE ................................ Delete char to left of cursor.
-+ DELETE ......................... ESC-x ... Delete char under cursor.
-+ ctrl-BACKSPACE   ESC-BACKSPACE ........... Delete word to left of cursor.
-+ ctrl-DELETE .... ESC-DELETE .... ESC-X ... Delete word under cursor.
-+ ctrl-U ......... ESC (MS-DOS only) ....... Delete entire line.
-+ UpArrow ........................ ESC-k ... Retrieve previous command line.
-+ DownArrow ...................... ESC-j ... Retrieve next command line.
-+ TAB ...................................... Complete filename & cycle.
-+ SHIFT-TAB ...................... ESC-TAB   Complete filename & reverse cycle.
-+ ctrl-L ................................... Complete filename, list all.
-diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
-index 75577f441cdd..d280023ecbce 100644
---- a/drivers/usb/host/xhci-mem.c
-+++ b/drivers/usb/host/xhci-mem.c
-@@ -26,10 +26,15 @@
-  *
-  * Section 4.11.1.1:
-  * "All components of all Command and Transfer TRBs shall be initialized to '0'"
-+ *
-+ * If no_pool_alloc is set, the segment is allocated with dma_alloc_coherent()
-+ * instead of from the segment pool. Coherent allocations are page aligned, so
-+ * the segment then has a page of its own.
-  */
- static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
- 					       unsigned int max_packet,
- 					       unsigned int num,
-+					       bool no_pool_alloc,
- 					       gfp_t flags)
- {
- 	struct xhci_segment *seg;
-@@ -40,7 +45,11 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
- 	if (!seg)
- 		return NULL;
- 
--	seg->trbs = dma_pool_zalloc(xhci->segment_pool, flags, &dma);
-+	if (no_pool_alloc)
-+		seg->trbs = dma_alloc_coherent(dev, TRB_SEGMENT_SIZE, &dma, flags);
-+	else
-+		seg->trbs = dma_pool_zalloc(xhci->segment_pool, flags, &dma);
-+
- 	if (!seg->trbs) {
- 		kfree(seg);
- 		return NULL;
-@@ -50,7 +59,10 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
- 		seg->bounce_buf = kzalloc_node(max_packet, flags,
- 					dev_to_node(dev));
- 		if (!seg->bounce_buf) {
--			dma_pool_free(xhci->segment_pool, seg->trbs, dma);
-+			if (no_pool_alloc)
-+				dma_free_coherent(dev, TRB_SEGMENT_SIZE, seg->trbs, dma);
-+			else
-+				dma_pool_free(xhci->segment_pool, seg->trbs, dma);
- 			kfree(seg);
- 			return NULL;
- 		}
-@@ -62,10 +74,15 @@ static struct xhci_segment *xhci_segment_alloc(struct xhci_hcd *xhci,
- 	return seg;
- }
- 
--static void xhci_segment_free(struct xhci_hcd *xhci, struct xhci_segment *seg)
-+static void xhci_segment_free(struct xhci_hcd *xhci, struct xhci_segment *seg,
-+			      bool no_pool_alloc)
- {
- 	if (seg->trbs) {
--		dma_pool_free(xhci->segment_pool, seg->trbs, seg->dma);
-+		if (no_pool_alloc)
-+			dma_free_coherent(xhci_to_hcd(xhci)->self.sysdev,
-+					  TRB_SEGMENT_SIZE, seg->trbs, seg->dma);
-+		else
-+			dma_pool_free(xhci->segment_pool, seg->trbs, seg->dma);
- 		seg->trbs = NULL;
- 	}
- 	kfree(seg->bounce_buf);
-@@ -81,7 +98,7 @@ static void xhci_ring_segments_free(struct xhci_hcd *xhci, struct xhci_ring *rin
- 
- 	while (seg) {
- 		next = seg->next;
--		xhci_segment_free(xhci, seg);
-+		xhci_segment_free(xhci, seg, ring->no_pool_alloc);
- 		seg = next;
- 	}
- }
-@@ -334,7 +351,7 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
- 	struct xhci_segment *prev;
- 	unsigned int num = 0;
- 
--	prev = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, flags);
-+	prev = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, ring->no_pool_alloc, flags);
- 	if (!prev)
- 		return -ENOMEM;
- 	num++;
-@@ -343,7 +360,8 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
- 	while (num < ring->num_segs) {
- 		struct xhci_segment	*next;
- 
--		next = xhci_segment_alloc(xhci, ring->bounce_buf_len, num, flags);
-+		next = xhci_segment_alloc(xhci, ring->bounce_buf_len, num,
-+					  ring->no_pool_alloc, flags);
- 		if (!next)
- 			goto free_segments;
- 
-@@ -369,8 +387,9 @@ static int xhci_alloc_segments_for_ring(struct xhci_hcd *xhci, struct xhci_ring
-  * Set the end flag and the cycle toggle bit on the last segment.
-  * See section 4.9.1 and figures 15 and 16.
-  */
--struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
--				  enum xhci_ring_type type, unsigned int max_packet, gfp_t flags)
-+static struct xhci_ring *__xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
-+					   enum xhci_ring_type type, unsigned int max_packet,
-+					   bool no_pool_alloc, gfp_t flags)
- {
- 	struct xhci_ring	*ring;
- 	int ret;
-@@ -382,6 +401,7 @@ struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
- 
- 	ring->num_segs = num_segs;
- 	ring->bounce_buf_len = max_packet;
-+	ring->no_pool_alloc = no_pool_alloc;
- 	INIT_LIST_HEAD(&ring->td_list);
- 	ring->type = type;
- 	if (num_segs == 0)
-@@ -398,6 +418,12 @@ struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
- 	return NULL;
- }
- 
-+struct xhci_ring *xhci_ring_alloc(struct xhci_hcd *xhci, unsigned int num_segs,
-+				  enum xhci_ring_type type, unsigned int max_packet, gfp_t flags)
-+{
-+	return __xhci_ring_alloc(xhci, num_segs, type, max_packet, false, flags);
-+}
-+
- void xhci_free_endpoint_ring(struct xhci_hcd *xhci,
- 		struct xhci_virt_device *virt_dev,
- 		unsigned int ep_index)
-@@ -419,8 +445,12 @@ int xhci_ring_expansion(struct xhci_hcd *xhci, struct xhci_ring *ring,
- 	if (num_new_segs == 0)
- 		return 0;
- 
-+	if (ring->no_pool_alloc)
-+		return -EINVAL;
-+
- 	new_ring.num_segs = num_new_segs;
- 	new_ring.bounce_buf_len = ring->bounce_buf_len;
-+	new_ring.no_pool_alloc = false;
- 	new_ring.type = ring->type;
- 	ret = xhci_alloc_segments_for_ring(xhci, &new_ring, flags);
- 	if (ret)
-@@ -1488,7 +1518,8 @@ int xhci_endpoint_init(struct xhci_hcd *xhci,
- 
- 	/* Set up the endpoint ring */
- 	virt_dev->eps[ep_index].new_ring =
--		xhci_ring_alloc(xhci, 2, ring_type, max_packet, mem_flags);
-+		__xhci_ring_alloc(xhci, 2, ring_type, max_packet,
-+				  virt_dev->eps[ep_index].no_pool_alloc, mem_flags);
- 	if (!virt_dev->eps[ep_index].new_ring)
- 		return -ENOMEM;
- 
-@@ -2305,7 +2336,8 @@ static int xhci_setup_port_arrays(struct xhci_hcd *xhci, gfp_t flags)
- }
- 
- static struct xhci_interrupter *
--xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, gfp_t flags)
-+xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, bool no_pool_alloc,
-+		       gfp_t flags)
- {
- 	struct device *dev = xhci_to_hcd(xhci)->self.sysdev;
- 	struct xhci_interrupter *ir;
-@@ -2322,7 +2354,7 @@ xhci_alloc_interrupter(struct xhci_hcd *xhci, unsigned int segs, gfp_t flags)
- 	if (!ir)
- 		return NULL;
- 
--	ir->event_ring = xhci_ring_alloc(xhci, segs, TYPE_EVENT, 0, flags);
-+	ir->event_ring = __xhci_ring_alloc(xhci, segs, TYPE_EVENT, 0, no_pool_alloc, flags);
- 	if (!ir->event_ring) {
- 		xhci_warn(xhci, "Failed to allocate interrupter event ring\n");
- 		kfree(ir);
-@@ -2370,7 +2402,8 @@ void xhci_add_interrupter(struct xhci_hcd *xhci, unsigned int intr_num)
- 
- struct xhci_interrupter *
- xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
--				  u32 imod_interval, unsigned int intr_num)
-+				  u32 imod_interval, unsigned int intr_num,
-+				  bool no_pool_alloc)
- {
- 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
- 	struct xhci_interrupter *ir;
-@@ -2381,7 +2414,7 @@ xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
- 	    intr_num >= xhci->max_interrupters)
- 		return NULL;
- 
--	ir = xhci_alloc_interrupter(xhci, segs, GFP_KERNEL);
-+	ir = xhci_alloc_interrupter(xhci, segs, no_pool_alloc, GFP_KERNEL);
- 	if (!ir)
- 		return NULL;
- 
-@@ -2512,7 +2545,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
- 	if (!xhci->interrupters)
- 		goto fail;
- 
--	xhci->interrupters[0] = xhci_alloc_interrupter(xhci, 0, flags);
-+	xhci->interrupters[0] = xhci_alloc_interrupter(xhci, 0, false, flags);
- 	if (!xhci->interrupters[0])
- 		goto fail;
- 
 diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index 35a7166aa974..d28ff1741166 100644
+index d28ff1741166..30c058a5988f 100644
 --- a/drivers/usb/host/xhci-sideband.c
 +++ b/drivers/usb/host/xhci-sideband.c
-@@ -135,6 +135,7 @@ sideband_stop_endpoint_sync(struct xhci_sideband *sb, unsigned int ep_index,
- 
- 	if (remove) {
- 		ep->sideband = NULL;
-+		ep->no_pool_alloc = false;
- 		/* endpoint is removed, not running is not an error */
- 		ret = 0;
- 	}
-@@ -257,6 +258,11 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
- 	if (sb->eps[ep_index] || ep->sideband)
+@@ -225,6 +225,8 @@ EXPORT_SYMBOL_GPL(xhci_sideband_notify_ep_ring_free);
+  * After an endpoint is added the sideband client can get the endpoint transfer
+  * ring buffer by calling xhci_sideband_endpoint_buffer()
+  *
++ * The endpoint must be added before its transfer ring is allocated.
++ *
+  * Return: 0 on success, negative error otherwise.
+  */
+ int
+@@ -255,7 +257,7 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
+ 	 * and let this function add the endpoint and allocate the ring buffer
+ 	 * with the smallest common DMA mask
+ 	 */
+-	if (sb->eps[ep_index] || ep->sideband)
++	if (sb->eps[ep_index] || ep->sideband || ep->ring || ep->new_ring)
  		return -EBUSY;
  
-+	/*
-+	 * The rings are mapped for the offload entity, so on kernels with pages
-+	 * larger than a ring segment, give each segment a page of its own.
-+	 */
-+	ep->no_pool_alloc = PAGE_SIZE > TRB_SEGMENT_SIZE;
- 	ep->sideband = sb;
- 	sb->eps[ep_index] = ep;
- 
-@@ -417,7 +423,8 @@ xhci_sideband_create_interrupter(struct xhci_sideband *sb, int num_seg,
- 
- 	sb->ir = xhci_create_secondary_interrupter(xhci_to_hcd(sb->xhci),
- 						   num_seg, imod_interval,
--						   intr_num);
-+						   intr_num,
-+						   PAGE_SIZE > TRB_SEGMENT_SIZE);
- 	if (!sb->ir)
- 		return -ENOMEM;
- 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 7f0d34c465f8..915fc1a637c8 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4064,6 +4064,7 @@ static int xhci_discover_or_reset_device(struct usb_hcd *hcd,
-  */
- static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
- {
-+	struct xhci_ring *no_pool_rings[EP_CTX_PER_DEV] = {};
- 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
- 	struct xhci_virt_device *virt_dev;
- 	struct xhci_slot_ctx *slot_ctx;
-@@ -4103,9 +4104,21 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	xhci_disable_slot(xhci, udev->slot_id);
- 
- 	spin_lock_irqsave(&xhci->lock, flags);
-+	/*
-+	 * Rings not allocated from the segment pool are freed with
-+	 * dma_free_coherent(), which can't be called with interrupts disabled.
-+	 */
-+	for (i = 0; i < EP_CTX_PER_DEV; i++) {
-+		if (virt_dev->eps[i].ring && virt_dev->eps[i].ring->no_pool_alloc) {
-+			no_pool_rings[i] = virt_dev->eps[i].ring;
-+			virt_dev->eps[i].ring = NULL;
-+		}
-+	}
- 	xhci_free_virt_device(xhci, virt_dev, udev->slot_id);
- 	spin_unlock_irqrestore(&xhci->lock, flags);
- 
-+	for (i = 0; i < EP_CTX_PER_DEV; i++)
-+		xhci_ring_free(xhci, no_pool_rings[i]);
+ 	/*
+diff --git a/sound/usb/qcom/qc_audio_offload.c b/sound/usb/qcom/qc_audio_offload.c
+index b7e17b14feb3..7e8bafd124b0 100644
+--- a/sound/usb/qcom/qc_audio_offload.c
++++ b/sound/usb/qcom/qc_audio_offload.c
+@@ -941,6 +941,40 @@ static void uaudio_dev_release(struct kref *kref)
+ 	wake_up(&dev->disconnect_wq);
  }
  
- int xhci_disable_slot(struct xhci_hcd *xhci, u32 slot_id)
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 6201b6b24252..f3a292cd8c3a 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -711,6 +711,7 @@ struct xhci_virt_ep {
- 	bool			use_extended_tbc;
- 	/* set if this endpoint is controlled via sideband access*/
- 	struct xhci_sideband	*sideband;
-+	bool			no_pool_alloc;
- };
++/**
++ * uaudio_find_host_endpoint() - look up usb_host_endpoint for a snd_usb_endpoint
++ * @subs: usb substream owning the target snd_usb_endpoint
++ * @endpoint: sync or data snd_usb_endpoint to resolve
++ *
++ * usb_pipe_endpoint() resolves via dev->ep_in[]/ep_out[], which are only
++ * populated after usb_set_interface() activates the endpoint's altsetting.
++ * Look the endpoint up directly in that altsetting before preparation instead.
++ *
++ * Return: matching usb_host_endpoint, or NULL if not found.
++ */
++static struct usb_host_endpoint *
++uaudio_find_host_endpoint(struct snd_usb_substream *subs,
++			  struct snd_usb_endpoint *endpoint)
++{
++	struct usb_host_interface *alt;
++	struct usb_interface *iface;
++	int i;
++
++	iface = usb_ifnum_to_if(subs->dev, endpoint->iface);
++	if (!iface)
++		return NULL;
++
++	alt = usb_altnum_to_altsetting(iface, endpoint->altsetting);
++	if (!alt)
++		return NULL;
++
++	for (i = 0; i < alt->desc.bNumEndpoints; i++)
++		if (alt->endpoint[i].desc.bEndpointAddress == endpoint->ep_num)
++			return &alt->endpoint[i];
++
++	return NULL;
++}
++
+ /**
+  * enable_audio_stream() - enable usb snd endpoints
+  * @subs: usb substream
+@@ -948,6 +982,7 @@ static void uaudio_dev_release(struct kref *kref)
+  * @channels: number of channels
+  * @cur_rate: sample rate
+  * @datainterval: interval
++ * @card_num: uadev index
+  *
+  * Opens all USB SND endpoints used for the data interface.  This will increment
+  * the USB SND endpoint's opened count.  Requests to keep the interface resumed
+@@ -958,8 +993,9 @@ static void uaudio_dev_release(struct kref *kref)
+ static int enable_audio_stream(struct snd_usb_substream *subs,
+ 			       snd_pcm_format_t pcm_format,
+ 			       unsigned int channels, unsigned int cur_rate,
+-			       int datainterval)
++			       int datainterval, unsigned int card_num)
+ {
++	struct usb_host_endpoint *data_ep = NULL, *sync_ep = NULL;
+ 	struct snd_pcm_hw_params params;
+ 	struct snd_usb_audio *chip;
+ 	struct snd_interval *i;
+@@ -987,42 +1023,75 @@ static int enable_audio_stream(struct snd_usb_substream *subs,
+ 	snd_usb_autoresume(chip);
  
- enum xhci_overhead_type {
-@@ -1382,6 +1383,7 @@ struct xhci_ring {
- 	unsigned int		stream_id;
- 	unsigned int		num_segs;
- 	unsigned int		bounce_buf_len;
-+	bool			no_pool_alloc;
- 	enum xhci_ring_type	type;
- 	u32			old_trb_comp_code;
- 	struct radix_tree_root	*trb_address_map;
-@@ -1870,7 +1872,8 @@ void xhci_free_port_bw_ctx(struct xhci_hcd *xhci,
- 		struct xhci_container_ctx *ctx);
- struct xhci_interrupter *
- xhci_create_secondary_interrupter(struct usb_hcd *hcd, unsigned int segs,
--				  u32 imod_interval, unsigned int intr_num);
-+				  u32 imod_interval, unsigned int intr_num,
-+				  bool no_pool_alloc);
- void xhci_remove_secondary_interrupter(struct usb_hcd
- 				       *hcd, struct xhci_interrupter *ir);
- void xhci_skip_sec_intr_events(struct xhci_hcd *xhci,
+ 	ret = snd_usb_hw_params(subs, &params);
+-	if (ret < 0)
+-		goto put_suspend;
++	if (ret < 0) {
++		snd_usb_autosuspend(chip);
++		return ret;
++	}
++
++	CLASS(snd_usb_lock, pm)(chip);
++	if (pm.err < 0) {
++		ret = pm.err;
++		goto detach_ep;
++	}
++
++	data_ep = uaudio_find_host_endpoint(subs, subs->data_endpoint);
++	if (!data_ep) {
++		dev_err(&subs->dev->dev, "data ep # %d not found\n",
++			subs->data_endpoint->ep_num);
++		ret = -ENODEV;
++		goto detach_ep;
++	}
++
++	ret = xhci_sideband_add_endpoint(uadev[card_num].sb, data_ep);
++	if (ret < 0) {
++		dev_err(&subs->dev->dev,
++			"failed to add data ep to sideband: %d\n", ret);
++		goto detach_ep;
++	}
+ 
+-	if (!atomic_read(&chip->shutdown)) {
+-		CLASS(snd_usb_lock, pm)(chip);
+-		if (pm.err < 0) {
+-			ret = pm.err;
+-			goto detach_ep;
++	if (subs->sync_endpoint) {
++		sync_ep = uaudio_find_host_endpoint(subs, subs->sync_endpoint);
++		if (!sync_ep) {
++			dev_err(&subs->dev->dev, "sync ep # %d not found\n",
++				subs->sync_endpoint->ep_num);
++			ret = -ENODEV;
++			goto remove_data_ep;
+ 		}
+ 
+-		if (subs->sync_endpoint) {
+-			ret = snd_usb_endpoint_prepare(chip, subs->sync_endpoint);
+-			if (ret < 0)
+-				goto detach_ep;
++		ret = xhci_sideband_add_endpoint(uadev[card_num].sb, sync_ep);
++		if (ret < 0) {
++			dev_err(&subs->dev->dev,
++				"failed to add sync ep to sideband: %d\n", ret);
++			goto remove_data_ep;
+ 		}
+ 
+-		ret = snd_usb_endpoint_prepare(chip, subs->data_endpoint);
++		ret = snd_usb_endpoint_prepare(chip, subs->sync_endpoint);
+ 		if (ret < 0)
+-			goto detach_ep;
+-
+-		dev_dbg(uaudio_qdev->data->dev,
+-			"selected %s iface:%d altsetting:%d datainterval:%dus\n",
+-			subs->direction ? "capture" : "playback",
+-			subs->cur_audiofmt->iface, subs->cur_audiofmt->altsetting,
+-			(1 << subs->cur_audiofmt->datainterval) *
+-			(subs->dev->speed >= USB_SPEED_HIGH ?
+-			BUS_INTERVAL_HIGHSPEED_AND_ABOVE :
+-			BUS_INTERVAL_FULL_SPEED));
++			goto remove_sync_ep;
+ 	}
+ 
++	ret = snd_usb_endpoint_prepare(chip, subs->data_endpoint);
++	if (ret < 0)
++		goto remove_sync_ep;
++
++	dev_dbg(uaudio_qdev->data->dev,
++		"selected %s iface:%d altsetting:%d datainterval:%dus\n",
++		subs->direction ? "capture" : "playback",
++		subs->cur_audiofmt->iface, subs->cur_audiofmt->altsetting,
++		(1 << subs->cur_audiofmt->datainterval) *
++		(subs->dev->speed >= USB_SPEED_HIGH ?
++		BUS_INTERVAL_HIGHSPEED_AND_ABOVE :
++		BUS_INTERVAL_FULL_SPEED));
++
+ 	return 0;
+ 
++remove_sync_ep:
++	if (sync_ep)
++		xhci_sideband_remove_endpoint(uadev[card_num].sb, sync_ep);
++remove_data_ep:
++	xhci_sideband_remove_endpoint(uadev[card_num].sb, data_ep);
+ detach_ep:
+ 	snd_usb_hw_free(subs);
+-
+-put_suspend:
+ 	snd_usb_autosuspend(chip);
+ 
+ 	return ret;
+@@ -1140,20 +1209,12 @@ uaudio_endpoint_setup(struct snd_usb_substream *subs,
+ 
+ 	memcpy(ep_desc, &ep->desc, sizeof(ep->desc));
+ 
+-	ret = xhci_sideband_add_endpoint(uadev[card_num].sb, ep);
+-	if (ret < 0) {
+-		dev_err(&subs->dev->dev,
+-			"failed to add data ep to sec intr: %d\n", ret);
+-		ret = -ENODEV;
+-		goto exit;
+-	}
+-
+ 	sgt = xhci_sideband_get_endpoint_buffer(uadev[card_num].sb, ep);
+ 	if (!sgt) {
+ 		dev_err(&subs->dev->dev,
+ 			"failed to get data ep ring address: %d\n", ret);
+ 		ret = -ENODEV;
+-		goto remove_ep;
++		goto exit;
+ 	}
+ 
+ 	pg = sg_page(sgt->sgl);
+@@ -1177,8 +1238,6 @@ uaudio_endpoint_setup(struct snd_usb_substream *subs,
+ 
+ clear_pa:
+ 	mem_info->dma = 0;
+-remove_ep:
+-	xhci_sideband_remove_endpoint(uadev[card_num].sb, ep);
+ exit:
+ 	return ret;
+ }
+@@ -1519,14 +1578,10 @@ static int prepare_qmi_response(struct snd_usb_substream *subs,
+ 		uaudio_iommu_unmap(MEM_XFER_RING,
+ 				   IOVA_MASK(resp->xhci_mem_info.tr_sync.iova),
+ 				   PAGE_SIZE, PAGE_SIZE);
+-		xhci_sideband_remove_endpoint(uadev[card_num].sb,
+-			usb_pipe_endpoint(subs->dev, subs->sync_endpoint->pipe));
+ 	}
+ drop_data_ep:
+ 	uaudio_iommu_unmap(MEM_XFER_RING, IOVA_MASK(resp->xhci_mem_info.tr_data.iova),
+ 			   PAGE_SIZE, PAGE_SIZE);
+-	xhci_sideband_remove_endpoint(uadev[card_num].sb,
+-			usb_pipe_endpoint(subs->dev, subs->data_endpoint->pipe));
+ 
+ 	return ret;
+ }
+@@ -1637,11 +1692,30 @@ static void handle_uaudio_stream_req(struct qmi_handle *handle,
+ 		ret = enable_audio_stream(subs,
+ 					  map_pcm_format(req_msg->audio_format),
+ 					  req_msg->number_of_ch, req_msg->bit_rate,
+-					  datainterval);
++					  datainterval, pcm_card_num);
+ 
+-		if (!ret)
++		if (!ret) {
+ 			ret = prepare_qmi_response(subs, req_msg, &resp,
+ 						   info_idx);
++			if (ret < 0) {
++				struct xhci_sideband *sb = uadev[pcm_card_num].sb;
++
++				if (subs->sync_endpoint) {
++					ep = usb_pipe_endpoint(subs->dev,
++							       subs->sync_endpoint->pipe);
++					if (ep)
++						xhci_sideband_remove_endpoint(sb, ep);
++				}
++
++				ep = usb_pipe_endpoint(subs->dev,
++						       subs->data_endpoint->pipe);
++				if (ep)
++					xhci_sideband_remove_endpoint(sb, ep);
++
++				disable_audio_stream(subs);
++			}
++		}
++
+ 		if (ret < 0) {
+ 			guard(mutex)(&chip->mutex);
+ 			subs->opened = 0;
 
 -- 
 2.43.0
