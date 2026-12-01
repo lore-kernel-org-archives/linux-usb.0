@@ -1,118 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130059;
-	b=YlnXbQqP0ODLpSilfEl03G3fzetIP4diBwysakHEjccmUMLvwYPUcCTYYkh7hnwX66iJ
-	 dt1jG+jC8TFRBpmLfdM0HiujUn0kTeKjsalySJF8/3zjEVGjf4h3IffoSYVNX1eaTlW0N
-	 VWexkvkTiZyCWgvV9jlPwwJvMBSnfq/cH5jB0Hb0IX9kyNoHV1ozjNbfZRSxigwB5U2S6
-	 g3853Yak3vN1C6KRSoaIhNnhOLTT3R7FvHKIfVq5rg1JAVv0eAthOTmva+nEUWBgh3wdh
-	 MzBepRhb/v/vOD/W64AsrCWaz7WT2DJn7g/XB/3V6nHXB2Hn8FjoSgGLRvQM4qUcicw==
+	t=1796130975;
+	b=GqHFuxF/RnM9fYJ7vSl1BmQgTuuIYcp9frxDq1+V3YBnZMoCZJnhEo4tOpXqIxzqhCWQ
+	 vSGG6l9H8M9aDMLu/n0KcDhNjkIw+1ytuyxRHS9W+rlUIwbqPVaQiv74JdbGYBa2x66n6
+	 /53spokSOdex2IV3dBXyllIx5c9dnHSIpd7WiSTh8Z+L9oV0bAed9VsnafdSLBQ0WIFC1
+	 paIfPGZ19Oa2GTUZX9BRq+FN+2ofqZQJjLhBYVFT4qzsi0HUZhKivmWZa0d09vAtEC6Kx
+	 OD+oRrOifvbSDlngHMJWoVN3g38Sd0jc3n9ByiNW0/oqOKSehEYi3WaOPl25fy8CxBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130059;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=1dWuUIX0Z2URcXqY2h5fC6ycobxWFlL8y7LaT0Sbjws=;
-	b=0kUdTWRyuuXuh9hCqJCYiADeG5nwuloUaoKHitDco3QJkkwalgQN8ceXyytmRN9AvEoC
-	 c9NBKDmCVXEJGUg5SOtJCFwd/7BH6QkY/1c7NW14g4raYAdxugt65i0Ep3JS8/cqM4MFv
-	 t2dSutbKP3s9pAWPvJ1MAoDEhxVkg0dUzUA59u/0V6PwA5MsqqLLdNWwj6ElygnlDLgne
-	 ryt2N/CwpyRqRGvaDUDUMQiEs2Z1xwWqHeKAd8JUkCXNGLPAz6RHjP6LN8mivT2p7rz3X
-	 a7P50Yb2NKSkiUBLhOQcUQyllUuNOtTnH28Brvkr63SyPUnNCINt5Bq2c+S7u7Kqb/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130975;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=IAS6kWqOPghx70oR0+R5/5O3ZzyKdbTAzi7H1QXmvTU=;
+	b=0cXPc+zXuH1xl3YeNIKC+JwkPPrnBdtVv+JSizvJ70r61T2Y6BSf1GboLl9biQ3DYyfs
+	 4c+WZLp+aVabnPhbIlw6TZL7t/zGV9xdKv2Tu/+G/ubi7LsfeMjDgZsHx2BgkbYRnKQgy
+	 wqkOfq2bXGJpAat5N0s2SZ7XgVe9Lz2b09nk/+TTiUREiL+5tXLOzqPOUduSbbI71cKmw
+	 p7QbUgIK87fWYW7S3lF1mG+oBcsB+kshnJMEZ1RTBqFXEUEse7AOPN7xR5vYfBcwyxVXm
+	 5OWu3PkSNuCQ9DALFyKjLvGoPyUaFA5xQbucQc3KJ3yox7xrVu+VqW0n3Xt0xeOzTjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNH+8yXD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FrFCEDsF;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Zeg0jezb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YqOB0Rs6;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BMwSTJEk;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895CB606A320;
-	Tue,  1 Dec 2026 13:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 895CB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA76F606A32A
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 13:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA76F606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNH+8yXD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FrFCEDsF;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Zeg0jezb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YqOB0Rs6
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6CE991F835;
-	Tue,  1 Dec 2026 13:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796130056; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1dWuUIX0Z2URcXqY2h5fC6ycobxWFlL8y7LaT0Sbjws=;
-	b=zNH+8yXDzylXJG/+OvXl34GugCCqSP/HhL5Gb1znxQClWeIdMLh5SvMUO2C3xFZlL2B9fh
-	i7emjDXuYMABukU8zUKXQiDWyWV8+rkf7wtyIMmKmuKrftxbgfToZHXddmkkNRW6uvFFag
-	3q+6J3lTXifMjDVHn8zAs6p/QbOt0rc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796130056;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1dWuUIX0Z2URcXqY2h5fC6ycobxWFlL8y7LaT0Sbjws=;
-	b=FrFCEDsFwuG/Cw/6sIIstC4qquyyr8slAPyaKw9QkQRQz/7DbZMrhJsaqMEmwAZZl7R0Im
-	Xvr/UMwMbz0r9gCg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796130055; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1dWuUIX0Z2URcXqY2h5fC6ycobxWFlL8y7LaT0Sbjws=;
-	b=Zeg0jezbTeK8Bjs2X3s9hai0XEvaeQojyPYd9vhH7Cd5WMvQaZxNDUVB3J1v6LN1t/FuGW
-	TwZZdNpYjMVq9RtnSN2Ju2xJ1DqXBZTnsF2mVh1AmHaAzz6WBsDJkBqLYduD3i+BLmD8ju
-	uXAiWbr9fIHBi/SpFQQtC1gGMxJAQDU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796130055;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1dWuUIX0Z2URcXqY2h5fC6ycobxWFlL8y7LaT0Sbjws=;
-	b=YqOB0Rs6/JcGrk38KpuuQT5oYpkdII+AE/4SAE6oMTcBH/araopR4sbGWq6J71IBMFzona
-	K3BP3VDOcuE5REBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2C55F133F6;
-	Tue,  1 Dec 2026 13:00:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id VQsyAgfFDmtGcQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 13:00:55 +0000
-Date: Tue, 01 Dec 2026 14:00:54 +0100
-Message-ID: <87fqwhyx2x.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Flavio Giacchetti <flv.giacchetti@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	regressions@lists.linux.dev,
-	regressions@leemhuis.info,
-	oneukum@suse.com,
-	tiwai@suse.com,
-	perex@perex.cz
-Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB audio probe on Fedora 7.3.4
-In-Reply-To: <20261201133002.3ca8e13a.michal.pecio@gmail.com>
-References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
-	<20261125203211.76029bf0.michal.pecio@gmail.com>
-	<CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
-	<20261128064331.7324a947.michal.pecio@gmail.com>
-	<CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
-	<87mrqpz4bu.wl-tiwai@suse.de>
-	<20261201133002.3ca8e13a.michal.pecio@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BMwSTJEk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=IA
+	S6kWqOPghx70oR0+R5/5O3ZzyKdbTAzi7H1QXmvTU=; b=BMwSTJEklA1dfRgomI
+	2Xgew8k29ezmvjTPMss4UWAfZYdPq7boqdqccaDi6iZtqsGLGVP90eM5vKWZJfmp
+	g3GUnwes83SJFvxDPpvgr2b9GFSDovjB7pWxHm7ZhjfHZjDCM/0rtGOWPf0xr0qN
+	PtnfYmTivx6NBgFmRGyN1s5p4=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC33z5ayA5rXTmJJQ--.10181S2;
+	Tue, 01 Dec 2026 21:15:08 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	johan@kernel.org,
+	u.kleine-koenig@baylibre.com,
+	balbi@ti.com
+Cc: linux-usb@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH 0/3] usb: gadget: fsl_udc: Fix resource management
+Date: Tue,  1 Dec 2026 21:14:58 +0800
+Message-Id: <20261201131501.3418743-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -121,84 +63,39 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,gmail.com,vger.kernel.org,lists.linux.dev,leemhuis.info,suse.com,perex.cz];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgC33z5ayA5rXTmJJQ--.10181S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZFWxJrykJw1Utw45JFyxXwb_yoWfKFg_ua
+	yFgFy7Wr13Jasa9Fy2ka1fAFW8WF4UJ34DGF1DKrWSkFWxtF15XF1vkrWavr43Za1DArn5
+	Cws7Aw4fuw1xAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xREHq2JUUUUU==
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7RynR2sOyFyhsQAA3w
 
-On Tue, 01 Dec 2026 13:30:02 +0100,
-Michal Pecio wrote:
-> 
-> On Tue, 01 Dec 2026 11:24:21 +0100, Takashi Iwai wrote:
-> > On Sat, 28 Nov 2026 13:37:17 +0100,
-> > Flavio Giacchetti wrote:
-> > > 
-> > > Hi Michal,
-> > > 
-> > > I checked the historical kernel logs for both questions. The same X3
-> > > (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
-> > > interface 1 on these Fedora kernels:
-> > > 
-> > >   7.2.15-200.fc44: 4 boots
-> > >   7.3.3-200.fc44: 10 boots
-> > >   7.3.3-300.fc45: 6 boots
-> > > 
-> > > I found no disconnect or re-enumeration of the X3 in those boot logs,
-> > > and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
-> > > was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
-> > > high-speed comparison. I have not yet reproduced the failure on an
-> > > upstream build or identified the first bad commit.
-> > > 
-> > > In the meantime, would you and the ALSA maintainers consider a quirk in
-> > > snd-usb-audio limited to 041e:3264? The setting I have been using is:
-> > > 
-> > >   options snd_usb_audio
-> > > quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;  
-> > 
-> > If that improves the situation, then why not.
-> 
-> Because it was apparently never necessary, until an unknown and most
-> likely unrelated change caused some problems nobody understands.
-> Unless 22247f502468 is somehow responsible, this bug is practically
-> guranteed not to be a your problem:
-> 
-> git log --oneline v7.3.3..v7.3.4 sound/usb/
-> 2a66353afb99 ALSA: ua101: Bound packet copies by the PCM buffer size
-> 22247f502468 ALSA: usb-audio: Bound packet copies by the PCM buffer size
-> 43baee8a998b ALSA: line6: Handle period elapsed calls outside the locks
-> b732d57875d8 ALSA: usb-audio: Skip sample-rate read-back on PreSonus AudioBox USB
-> 60a352da1064 ALSA: usb-audio: Fix missing sample-rate control for PreSonus AudioBox USB
-> 658109ba3930 ALSA: usb-audio: Add mic resolution quirk for Logitech Webcam C200
+This series reworks resource cleanup during probe and removal in the
+Freescale USB2 gadget driver.
 
-Aha, I thought Flavio's suggestion was something that isn't directly
-related with the regression but an improvement in general for that
-device, but if it's about the recent regression, it's a different
-story, of course.
+The cleanup review also found that an error path in struct_udc_setup()
+frees coherent DMA memory with kfree(). Patch 1 handles this separately.
+
+Patch 1 fixes the DMA queue head cleanup in struct_udc_setup().
+Patch 2 fixes the gadget lifetime and resource leaks on probe failure.
+Patch 3 moves IRQ registration after resource allocation and before the
+queue head address is written to the controller.
+
+Compile-test passed.
+
+Wanhui Fu (3):
+  usb: gadget: fsl_udc: Fix incorrect freeing of DMA queue heads
+  usb: gadget: fsl_udc: Fix gadget lifetime and probe resource leaks
+  usb: gadget: fsl_udc: Register IRQ after allocating controller
+    resources
+
+ drivers/usb/gadget/udc/fsl_udc_core.c | 99 ++++++++++++++++-----------
+ 1 file changed, 58 insertions(+), 41 deletions(-)
 
 
-Takashi
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+-- 
+2.25.1
+
