@@ -1,64 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127195;
-	b=lrj+QtBsu8cq2/9gjk38NLYcGto2E/qezJ7DxYT/p47Ue8fN5pSqOXkvcJHgJdwPeQW7
-	 nAb09QQopnuOXvFHL4beE0Psx4T2iIEhMHTYYlunCe1cNKoBCquHeekd+tPooN8ioylAL
-	 ch+zFEvntQ+GXHgDxqIo+cHPdJRI61jOMjo/TSpEL6m1sGHedhMrWcV5gzC4nmKUfKi+V
-	 I9Zf0zhQdaTOoZr3UnGWjdPSJpvoSd/jJxtPkKk2C4rIty2STb0kuGCWHQFaOe6JDAHnh
-	 /v9kf/qSUQNu9wpZFN3uTVe8pw8ufXWzKQtoUDa258kkXkkH06doZsfknBjpGKzaqlg==
+	t=1796127350;
+	b=vnSEb8J5xATIyu8HHfN04EyrnZgobAGIXgCdxG/gWxE8ZbeXmIEQkpY3BNWsES3EsHL5
+	 W5DXQb2KLPV1LqEoPlyz0kK+RAegM1UajMhtAY4HT5YCJmE7xrNSUjw3NRSsCLOuXfAH6
+	 UbsrgjnG8W4WdHvOQbWX0Q59kWogb6x4HsAvSdqxHtr4IlF3nN49kV5zHtKBLW7F1U4ux
+	 fy2jPAA81fbY8aox7d53GMOfsREd1W+lRwRrBqZ+VV7ubb2Y72gZZ5sHtxKuNVCrqmuoM
+	 upLtN157n+JlcU2nF/Dw9BJglalr+wOOI2Etixw9S1b3X4ZfuoEc8E1/0bL6y+hrlJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127195;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=uxnFlnql5C3KnnWgjMVPETEYuG8GfORVzJsyY8AXGso=;
-	b=rjCYxaFOYrUZQ1KVjrvQgOatj3N8V1j3qUrUEtI+anhxLySty6+3p1yClk/UrVs98K6B
-	 0UfExEjvquSnqQkPeZtjF2VkM7KJZyj/xbxRLhfBomdi9ByjuWsW6aNs5sLCJ63amdFhv
-	 i12nvMGEzSnQiOwxnyQuCErY55zaNDWc9Tn9ik1ah6PJ81NUNfaxSwXaRZ8JQuzLIHMi6
-	 RNfH0vlP84ohWx6ZC9on0iiO4U99+qYSKAEuHLPilC/o/N6w6/lSY08w1U3ixfaHzTlhY
-	 IO2zPN3qHJ7o+v9beR+y3TFX+kYc7XyZctqlwJ/5tlvU6hpdkE7hgssfl4Ja6mg4Zzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127350;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=+Ywgh09XDY+weyIlcZzZWwfgdlUIhQeIr+NYnJFLvJg=;
+	b=nzV0d3WBMnysufP/zXOWQhoEBzYN9u/U4/8tbIyVDiS/c548Nf8Df/Yk8KRsAeZFPoVM
+	 wovTYj+SO8USwjnUMNYoNwQpF6PDtflnIe1VpgqvyW01AJI4Wju64+KzEUdgYQSe4RilZ
+	 uKEhY7aZ4U1+HWeb5LilD6V5/ErHOw1GD6Jl1PJ3kOxTQvckJuIfc28jfrchC19Jc5K4R
+	 PymAJOXi2Q4U8tPSTAengb8kJ1iCgxhpvmhGgfC9bTQCPuT8ZWafzm+A4ZY/rflYzduK0
+	 WvbrvbrivPrEDhCe2Iq8umAiB5i4IsTUkt+QXCgPFr7MWZIT4SshUcPVvfwE8aZZAnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=bW75hoMv;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=RcUaqZoT;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E25606A329
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 12:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E25606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6421606A320;
+	Tue,  1 Dec 2026 12:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6421606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=bW75hoMv
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 090C010E4D3;
-	Tue, 01 Dec 2026 13:12:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796127182;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=uxnFlnql5C3KnnWgjMVPETEYuG8GfORVzJsyY8AXGso=;
-	b=bW75hoMv+acLwmtAVymYNIxKWh2MZb7XL3nQnX+JnVpq4tVYpS20HNmQenWNTWFeZWTFXG
-	4TsrkCUvzqeKo/EQWUgHpQB/jF41n8E85hIHqfBFsG50e7SjS0BnQNFgfiYyhB4YKEhgnJ
-	10eTdmKy4Z233PPprA/DMOMWbG1CgmDgbvH39Ei5/p52AX0jerEXe52Bg91tJh18w6oWP3
-	x8gUmfOr770z2Mp6XguZ1zzPHiutU3/k375+jr4LaSYjO68enm1BdEEIoJudATwoiL9sKR
-	ehCgcXJAfWck+oVc6tQbJR4tNOiC0RHBvXlfMLgJaR1DsSxopjdMZnQJ0fgVyQ==
-Date: Tue, 1 Dec 2026 13:12:56 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: Greg KH <greg@kroah.com>, cip-dev@lists.cip-project.org,
-	Pavel Machek <pavel@nabladev.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Ulrich Hecht <uli@fpond.eu>,
-	Yongchao Wu <yongchao.wu@autochips.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 5.10.y-cip] usb: cdns3: gadget: fix state inconsistency
- on gadget init failure
-Message-ID: <aw65yAwnicbSFB0m@duo.ucw.cz>
-References: <20261127-cip-cdns3-510c-v1-1-56e5faa149b9@certik.com>
- <2026112729-zips-gargle-7886@gregkh>
- <awn_K39uYLTg9DWv@duo.ucw.cz>
- <CAFaZ9eqp+wcnP=phoPmyBoeZQP5mfMw9ZDODwSJqkNb6_hxSZw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=RcUaqZoT
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B1CEvYV2031887, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796127297; bh=+Ywgh09XDY+weyIlcZzZWwfgdlUIhQeIr+NYnJFLvJg=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=RcUaqZoT1UMCB2UKV8MupZYxXiZu70oDxZ0zGQF8fZ3iGT9ZtfK5ieyG5KCM4CNdM
+	 /WbEbLNT7m0fFyA/m73U+abMtqNMHBbx6hVOuL4CYwuUh6X6Fr0oJT4zWs+rk9s8K9
+	 Nf+3l4SEbxGKDoHpKqzoNBArAegydGHJDXyroWJ73IqhS7hwjjtDSzYeIM7aEdhBBe
+	 jJsHT+Iovi8OCSBCDaLjcLpReBcaq/CiYJlFuQwem+S/WbRJvwXgGHhOi0xgqaWq3a
+	 F6JKt/5OhL2ngTTagNwHLf1U4RZluv+AFQGuC/zGVdERThi5hUW5dF8O3FMPoAXf1r
+	 Be184yny5fbNA==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B1CEvYV2031887
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 20:14:57 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 20:14:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Tue, 1 Dec 2026 20:14:56 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
+	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
+	<mail@birger-koblitz.de>
+Subject: RE: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68 and
+ QFN100 package variants
+Thread-Topic: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68
+ and QFN100 package variants
+Thread-Index: AQHdgJRv2l31rPsGPE2GuqrSFtBDmLdHOAIAgADgMcA=
+Date: Tue, 1 Dec 2026 12:14:56 +0000
+Message-ID: <f3359c643cb245acadae6af46af3ac7b@realtek.com>
+References: <20261130063123.2408-9-nic_swsd@realtek.com>
+ <179610756648.3146.1576349652810734708@kernel.org>
+In-Reply-To: <179610756648.3146.1576349652810734708@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,65 +89,74 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="AaWokJTu7dyBA7Rx"
-Content-Disposition: inline
-In-Reply-To: <CAFaZ9eqp+wcnP=phoPmyBoeZQP5mfMw9ZDODwSJqkNb6_hxSZw@mail.gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
 
-
---AaWokJTu7dyBA7Rx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-Hi!
-
-> > Could you share some kind of motivation / background why are you doing
-> > this? Do you have product using -cip? Or is it just AI advertising?
-> >
-> > There will still be 5.10-stable releases, no? This is not -cip
-> > specific, so I'd preffer this to go there.
->=20
-> Fair question. No product on -cip, and nothing to advertise. I'm a
-> security researcher, and I've been going through security fixes that
-> reached mainline and the newer stable trees but never made it to the
-> older ones downstreams still build on.
-
-Thanks for answers!
-
-> I was sending the 5.10 ones to stable, but Greg said on stable@ earlier
-> today that 5.10.y has had its final -rc and won't take anything more.
-> That's why I moved them to -cip, since that's where 5.10 keeps going.
->=20
-> If these aren't useful for CIP, just say so and I'll stop sending
-> them
-
-Ok, let me take a look. It looks like we'll need to start
-self-mainintaining 5.10.
-
-I'll review your patches, and likely we'll apply them.
-
-But I'll ask two things:
-
-a) only backport fixes for bad bugs. "user can gain root"
-counts. "random data corruption" counts. "root can crash machine" or
-"bad dts can result in memory leak"... lets ignore these.
-
-b) write one or two lines in the footer why the bug is bad. "malicious
-machine on local LAN can crash system" would be good explanation.
-
-Thanks and best regards,
-								Pavel
-
---AaWokJTu7dyBA7Rx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaw65yAAKCRAw5/Bqldv6
-8mOrAJ95Pg335sgVCr9lMhX6OBB1Lkv1KQCfWzF68js32W4J9Gs7bRwBYGkaiLM=
-=4XON
------END PGP SIGNATURE-----
-
---AaWokJTu7dyBA7Rx--
+PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
+ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
+IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
+bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
+c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
+QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
+biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
+dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
+bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
+IFRoaXMgcGF0Y2ggc2lsZW50bHkgY2hhbmdlcyB3aGljaCBmaXJtd2FyZSBldmVyeSBleGlzdGlu
+Zw0KPiAgIFFGTjEwMCBSVEw4MTU5IHVzZXIgbG9hZHMsIGFuZCB0aGUgY29tbWl0IG1lc3NhZ2Ug
+ZG9lcyBub3QgZXhwbGFpbiB0aGXigKYNCj4gDQo+IC0tDQo+IA0KPiByODE1Mjogc3BsaXQgUlRM
+X1ZFUl8xNyBpbnRvIFFGTjY4IGFuZCBRRk4xMDAgcGFja2FnZSB2YXJpYW50cw0KPiANCj4gVGhp
+cyBzcGxpdHMgUlRMX1ZFUl8xNyBpbnRvIFJUTF9WRVJfMTdfUUZONjggYW5kIFJUTF9WRVJfMTdf
+UUZOMTAwLg0KPiBUaGUgcGFja2FnZSBpcyBkZXRlY3RlZCBieSByZWFkaW5nIFBMQV9QS0dfREVU
+IGluIF9fcnRsX2dldF9od192ZXIoKSwgYW5kDQo+IHBhcnRzIHRoYXQgY2Fubm90IGJlIGlkZW50
+aWZpZWQgYXJlIHJlamVjdGVkLiBJdCBhbHNvIHNlbGVjdHMgYSBuZXcgcnRsODE1OS0yLmZ3DQo+
+IGltYWdlIGZvciBRRk4xMDAgYW5kIGFkZHMgYSBRRk42OC1vbmx5IHUycGh5IGJhY2t1cC1yZXN0
+b3JlIHdyaXRlIGluDQo+IHI4MTU3X2luaXQoKS4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZl
+cnMvbmV0L3VzYi9yODE1Mi5jIGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMgaW5kZXgNCj4gPiAz
+ZTE2ZDBmODMyYmMzLi4xMDNkODQzMGRhNDI0IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvbmV0
+L3VzYi9yODE1Mi5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMNCj4gDQo+IFsg
+Li4uIF0NCj4gDQo+ID4gQEAgLTEwMjIzLDkgKzEwMjUzLDEyIEBAIHN0YXRpYyBpbnQgcnRsX2Z3
+X2luaXQoc3RydWN0IHI4MTUyICp0cCkNCj4gPiAgICAgICBjYXNlIFJUTF9WRVJfMTY6DQo+ID4g
+ICAgICAgICAgICAgICBydGxfZnctPmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTdfMTsN
+Cj4gPiAgICAgICAgICAgICAgIGJyZWFrOw0KPiA+IC0gICAgIGNhc2UgUlRMX1ZFUl8xNzoNCj4g
+PiArICAgICBjYXNlIFJUTF9WRVJfMTdfUUZONjg6DQo+ID4gICAgICAgICAgICAgICBydGxfZnct
+PmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTlfMTsNCj4gPiAgICAgICAgICAgICAgIGJy
+ZWFrOw0KPiA+ICsgICAgIGNhc2UgUlRMX1ZFUl8xN19RRk4xMDA6DQo+ID4gKyAgICAgICAgICAg
+ICBydGxfZnctPmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTlfMjsNCj4gPiArICAgICAg
+ICAgICAgIGJyZWFrOw0KPiA+ICAgICAgIGRlZmF1bHQ6DQo+ID4gICAgICAgICAgICAgICBicmVh
+azsNCj4gPiAgICAgICB9DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gVGhpcyBjaGFuZ2Vz
+IHRoZSBmaXJtd2FyZSB0aGF0IGV4aXN0aW5nIFFGTjEwMCBSVEw4MTU5IHVzZXJzIGxvYWQuIEJl
+Zm9yZSB0aGlzDQo+IHBhdGNoIGV2ZXJ5IDB4MjAyMCBjaGlwIGJlY2FtZSBSVExfVkVSXzE3LCBz
+byBRRk4xMDAgcGFydHMgbG9hZGVkDQo+IHJ0bDgxNTktMS5mdy4gQWZ0ZXIgaXQsIFFGTjEwMCBy
+ZXF1ZXN0cyBydGw4MTU5LTIuZncsIGFuZCBub3RoaW5nIGZhbGxzIGJhY2sgdG8NCj4gcnRsODE1
+OS0xLmZ3Lg0KPiANCj4gVGhlIGNvbW1pdCBtZXNzYWdlIG9ubHkgc2F5czoNCj4gDQo+ICAgICBR
+Rk4xMDAgdXNlcyBhIGRpZmZlcmVudCBmaXJtd2FyZSBpbWFnZSBmcm9tIFFGTjY4LCBzbyBydGxf
+ZndfaW5pdCgpDQo+ICAgICBzZWxlY3RzIHJ0bDgxNTktMi5mdyBmb3IgaXQgYW5kIGtlZXBzIHJ0
+bDgxNTktMS5mdyBmb3IgUUZONjguDQo+IA0KPiBSVEw4MTU5IGZpcm13YXJlIGxvYWRpbmcgaGFz
+IGJlZW4gaW4gdGhlIHRyZWUgc2luY2UgY29tbWl0IGE1MWUxNzFlMTc2Yw0KPiAoInI4MTUyOiBB
+ZGQgZmlybXdhcmUgdXBsb2FkIGNhcGFiaWxpdHkgZm9yIFJUTDgxNTcvUlRMODE1OSIpLiBSZWxl
+YXNlZA0KPiBrZXJuZWxzIGhhdmUgdGhlcmVmb3JlIGJlZW4gYXBwbHlpbmcgcnRsODE1OS0xLmZ3
+IHRvIFFGTjEwMCBwYXJ0cy4NCj4gDQo+IFdhcyB0aGF0IGhhcm1mdWwgb24gUUZOMTAwPyBJZiBz
+bywgdGhpcyBwYXRjaCBmaXhlcyBhIHVzZXItdmlzaWJsZSBidWcuDQo+IFNob3VsZCB0aGUgY29t
+bWl0IG1lc3NhZ2UgdGhlbiBkZXNjcmliZSB0aGUgc3ltcHRvbSBhbmQgY2FycnkgYSBGaXhlczoN
+Cj4gdGFnPw0KPiANCj4gVGhpcyBhbHNvIGFkZHMgYSBkZXBlbmRlbmN5IG9uIGEgbmV3IGxpbnV4
+LWZpcm13YXJlIGJsb2IuIElmIHRoZSBibG9iIGlzIG1pc3NpbmcsDQo+IHJ0bDgxNTJfcmVxdWVz
+dF9maXJtd2FyZSgpIG9ubHkgd2FybnM6DQo+IA0KPiAgICAgICAgIGlmIChyYykgew0KPiAgICAg
+ICAgICAgICAgICAgcnRsX2Z3LT5mdyA9IEVSUl9QVFIocmMpOw0KPiANCj4gICAgICAgICAgICAg
+ICAgIGRldl93YXJuKCZ0cC0+aW50Zi0+ZGV2LA0KPiAgICAgICAgICAgICAgICAgICAgICAgICAg
+InVuYWJsZSB0byBsb2FkIGZpcm13YXJlIHBhdGNoICVzICglbGQpXG4iLA0KPiAgICAgICAgICAg
+ICAgICAgICAgICAgICAgcnRsX2Z3LT5md19uYW1lLCByYyk7DQo+ICAgICAgICAgfQ0KPiANCj4g
+Q29tbWl0IGE1MWUxNzFlMTc2YyBzYXlzIHRoZSBSVEw4MTU5IG5lZWRzIGl0cyBQSFkgZmlybXdh
+cmUgdG8gd29yayBhdA0KPiBzcGVlZHMgYWJvdmUgNUdCaXQuIEEgUUZOMTAwIHVzZXIgd2hvIHVw
+Z3JhZGVzIHRoZSBrZXJuZWwgd2l0aG91dA0KPiBydGw4MTU5LTIuZncgaW5zdGFsbGVkIGdvZXMg
+ZnJvbSBoYXZpbmcgYSBQSFkgZmlybXdhcmUgcGF0Y2ggdG8gaGF2aW5nIG5vbmUsDQo+IGFuZCBv
+bmx5IHNlZXMgYSB3YXJuaW5nIGluIHRoZSBsb2cuIENhbiB0aGF0IGRyb3AgbGlua3MgYWJvdmUg
+NUcgb24gUUZOMTAwPw0KPiANCj4gQ291bGQgdGhlIGNvbW1pdCBtZXNzYWdlIG1lbnRpb24gdGhl
+IG5ldyBydGw4MTU5LTIuZncgcmVxdWlyZW1lbnQgYW5kDQo+IHdoZXRoZXIgaXQgaXMgYWxyZWFk
+eSBpbiBsaW51eC1maXJtd2FyZT8gSWYgcnRsODE1OS0xLmZ3IHdhcyBub3QgaGFybWZ1bCBvbg0K
+PiBRRk4xMDAsIHdvdWxkIGEgZmFsbGJhY2sgdG8gaXQgYmUgd29ydGggYWRkaW5nIHdoZW4gcnRs
+ODE1OS0yLmZ3IGNhbm5vdCBiZQ0KPiBsb2FkZWQ/DQoNClRoZSBRRk42OCBpbWFnZSBoYXMgbm90
+IGJlZW4gdmFsaWRhdGVkIG9uIFFGTjEwMC4gVGhlcmUgaXMgbm8gZmFsbGJhY2sNCnRvIGl0LiBJ
+ZiBydGw4MTU5LTIuZncgY2Fubm90IGJlIGxvYWRlZCwgdGhlIGRyaXZlciB3YXJucyBhbmQgY29u
+dGludWVzDQp3aXRob3V0IFBIWSBmaXJtd2FyZSwgYXMgZm9yIGFueSBvdGhlciBtaXNzaW5nIGlt
+YWdlLg0KDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtw0K
+PiBodHRwczovL25ldGRldi1haS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAy
+NjExMzAwNjMxMjMuMjQwOC0xLQ0KPiBuaWNfc3dzZCU0MHJlYWx0ZWsuY29tDQoNCkJlc3QgUmVn
+YXJkcywNCkNoaWgtS2FpDQo=
