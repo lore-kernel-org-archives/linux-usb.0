@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154123;
-	b=g+kYXHxE3bOsNKbFAikPYVKUseYSQ41flDtqKxUgH1glqDmr47mtGb75IJJumvnRFt2T
-	 7WXEqynFnxJuE4gl6GqFit7p/xt3dcyot7Xrbwa8XqGkgRsXlZbwSD7ZFeOpEXx5v865M
-	 jOs3Ixrt1EbwDtTAMLnpoRBOohrodeJPwnxcYPT7DHJkLxafjsaqVz8/+xA88CyaKhzbN
-	 OYm6K3TSh8ApnqtuF4qG/iHdNCCH0pTDyQZbe/APYCVjkz97dqkuWVyTKUE/vLGMHW2Uo
-	 +KEkol1FIsLFT13OcmFSMwIBvAPmSdDAsfHEAnBYy2vH9orCnv+akNhDByplIxM84HQ==
+	t=1796154128;
+	b=zoM3j4iByNKHdclfNis3974wV5NLOS1LqcQXXhHQOzzHQBwnSvHwnhMSW3XlZRuwXrvS
+	 5UoakCo89vX89UgsnoCtKEK5uPJ9/uDG8W0iaVhgsLRKBdYdYkTQkCESTnIqFjYpTU4aV
+	 gQ8HQpr7+ijWk0UA2etcSFYWlQZfHcXP33eW4mmI4aYPNaiJYSClU42/fsAWVpSBZeuTJ
+	 gUVHjdGSmh6fgILMJq8rXkvPOHhCIsq8bbXDVbylxZIkQvplIfr9PoNkBeX85nQEDF7Fu
+	 b3pbq2hrGMUWGOQPIkByTubaG9fHu3nT4pEGciU9oWNoTREbati0ZamCquiNvBlaUDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154128;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5OGtbslmxV2cDr3m02NIEkpNuA4Qfvdo1Bssp/05mc4=;
-	b=MiZiD4zeXNtlsSqPOJq7H3IQBlwe2GAHyi3LAeZYa6daiGNQ0I7RTMjaOfOFf9fK1li/
-	 A0RwcKsjc9bLe8DsfaqQO3tXfHkVvn2KcFI0wt/2vQzY3fAmErFGHPahZ+1BEGYNPPTeq
-	 5ZZbmnLb2af7HSRlBSZcYj5MVZRfu3riTuTCJ+rhjbnWiX2cT/s+6yYm5sFSvWZtWjtMp
-	 4Ei08LGbkCvKeDOF28mYteAl1jPteKjDchYlFitpCBK6lWjWpORomOAEzfSn/uiYK+6+G
-	 aSlVJtfdohJ+0LSrqUA+zbjA9QwGbjPOzX3ZwyatUCF3KRzGjCy8D+MUo70Wiqu116Q==
+	bh=b4AVHeBdj3YTe1MXDYChrarSfdhw75kl4MRTthL/f1s=;
+	b=OJ+THozixBGW634uNnjPcYAgs+yrvAJ67ef2uvB+z0cuQNqYf1B0YXdwGn3OrzcueGqp
+	 PB76hTN32ALudoUQGv4Rvhfqtic8unSXah3ogbzbd9hJKUgZtCoEFxFuzO+Z+0CzAtsL2
+	 2//8S+aP6njWvVVrAxNVP6Q4zQggwcHt+vp/3HqzFWtyndMf9pugAFFPkYfoRAcFfP+9/
+	 /KtoxxY0b/smUTqoQbEZ6NThLV41B15sn9YKShbEivVUNCykgTIhfNbV9SjIbHXowKPs4
+	 +b9XCFkNnyqFKW8THau7Hdd96hd0T/2lH5IZtAOeGx93vwTK3FLelzJla4DtvAuGcnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="dD9rw/yv";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qdxj0kmF;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B53606A32C
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 19:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B53606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E38606A331
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 19:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E38606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dD9rw/yv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qdxj0kmF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796154123; x=1827690123;
+  t=1796154128; x=1827690128;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=5OGtbslmxV2cDr3m02NIEkpNuA4Qfvdo1Bssp/05mc4=;
-  b=dD9rw/yvNYbzePlDwG6KQL0hXFlL2UJHjX9RhBrLwTkYpSXRKjgTBBli
-   lMwzUloM6dFsSL7fJpmyg2LBhEhH+vKq1ThAZ6UtLnjezT2i8bkYft0H9
-   yW/qVDW1G0okj+W1c5j4zudwtgCJYB/jU3umrXoY/Mx7JzhdNcWKxwPEk
-   wNKpcfF6n3/1zLDyFM/I9wsisZ7Owh8j3lgSuKFFAwzT3267U/bfOCg9H
-   y9RANKfQXvRJTBhrsVuKMYWJKSHWx9jhE7UquMiNgL/jp73LYUwINURSb
-   bacz7iz239cIlhj3WzX90+9YK+WIOghzQQ6KylNdYvwgBIS8rxSCO/LXk
-   Q==;
-X-CSE-ConnectionGUID: 4DyMbrq7ThCkmS5JjoS0iA==
-X-CSE-MsgGUID: dsI2tkqHQ+ueRlet0WgSog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5049031"
+  bh=b4AVHeBdj3YTe1MXDYChrarSfdhw75kl4MRTthL/f1s=;
+  b=Qdxj0kmFukTO8G31C7uzkdA4j2nMiGQhLz0/uTfr/lPiNplmvURAa4Xe
+   /H+qBOELTucxbt5kYTbYoJbAo6eZAOh6KnUaKWHA4nw6vMj34dmkWL6vy
+   1znmwsVocjRNYWKCY57uyf3gh3NAkPvpTv7gD+gj9wcU3YXrYWE9LV/cT
+   livexkBK6lxYrbPP/OSYRd6AoBWFMRQ2bSX254zOXIQvgqqRHgBkBkAUi
+   F68SrGsUGg1zS4poE9nvm+H3qHH/oP50o/VCsfP7zXOfJIUHLkNtmLjAM
+   a+AmXgxJ9rAsEoFAfXSskIxcFhz+Ffn0kFs/hls8q3wmP0NrGcd9wVOrw
+   w==;
+X-CSE-ConnectionGUID: P2vgwShTS166EUqKoMauRw==
+X-CSE-MsgGUID: 43FHjoiMTly1P9q8k2ytBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5049045"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5049031"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:42:02 -0800
-X-CSE-ConnectionGUID: KEVeyiPST2ig36M1mgL63g==
-X-CSE-MsgGUID: ANWMxyAORKWJeKHV2XQrAQ==
+   d="scan'208";a="5049045"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:42:07 -0800
+X-CSE-ConnectionGUID: C2nwwlCBR5S6YGd0cANVtg==
+X-CSE-MsgGUID: fHjJCCDNQCevsG0Z4lVJRQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13702917"
+   d="scan'208";a="13818655"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 01 Dec 2026 11:42:01 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 11:42:06 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1058)
-	id BE9AE98; Tue, 01 Dec 2026 20:42:00 +0100 (CET)
+	id 727DF9D; Tue, 01 Dec 2026 20:42:05 +0100 (CET)
 From: Niklas Neronin <niklas.neronin@linux.intel.com>
 To: mathias.nyman@linux.intel.com
 Cc: linux-usb@vger.kernel.org,
 	Niklas Neronin <niklas.neronin@linux.intel.com>
-Subject: [PATCH 1/7] usb: xhci: simplify xhci_get_input_control_ctx()
-Date: Tue,  1 Dec 2026 20:41:28 +0100
-Message-ID: <20261201194134.265480-2-niklas.neronin@linux.intel.com>
+Subject: [PATCH 4/7] usb: xhci: split Configure Endpoint and Evaluate Context handling
+Date: Tue,  1 Dec 2026 20:41:31 +0100
+Message-ID: <20261201194134.265480-5-niklas.neronin@linux.intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
 References: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
@@ -84,238 +84,433 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xhci_get_input_control_ctx() returns NULL if the container context is not
-an input context, so every caller carries its own error handling for that
-case.
+xhci_configure_endpoint() handles both Configure Endpoint and Evaluate
+Context commands, selected through the 'ctx_change' parameter.
 
-That case cannot happen at runtime. A container's type is set once at
-allocation by xhci_alloc_container_ctx() and never changes. Every context
-passed to this helper is a 'virt_dev' or command 'in_ctx', which is always
-allocated as XHCI_CTX_TYPE_INPUT. A wrong type can only come from a driver
-bug, not from hardware or user input.
+While the two commands share some infrastructure, they have different
+requirements, queue different command TRBs, and handle different
+completion codes. As a result, xhci_configure_endpoint() contains
+command-specific branching throughout its setup and completion paths.
+The completion status handling is also split into separate helper
+functions.
 
-Replace the NULL return with WARN_ON_ONCE() so that misuse produces a
-backtrace pointing at the bad caller, and remove the error handling from
-all callers.
+Separate the Evaluate Context path into a dedicated xhci_evaluate_context()
+helper and fold the command completion handling into the respective command
+submission functions. This removes the 'ctx_change' parameter, reduces
+command specific branching while making the Configure Endpoint and
+Evaluate Context flows easier to follow.
+
+Evaluate Context no longer goes through the XHCI_EP_LIMIT_QUIRK.
+Evaluate Context only modifies the Slot and EP0 contexts, which
+xhci_count_num_new_endpoints() and xhci_count_num_dropped_endpoints()
+ignore, so this accounting was always a no-op for it.
+Software bandwidth checking was already skipped for Evaluate Context.
+
+Add separate xhci_evaluate_context and xhci_evaluate_context_ctrl_ctx
+trace events, so that Evaluate Context commands are no longer traced as
+Configure Endpoint.
+
+The resulting code is smaller and more closely reflects the distinct
+semantics of the two xHCI commands.
 
 Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
 ---
- drivers/usb/host/xhci-mem.c  |  7 +---
- drivers/usb/host/xhci-ring.c |  6 +--
- drivers/usb/host/xhci.c      | 79 +-----------------------------------
- 3 files changed, 5 insertions(+), 87 deletions(-)
+ drivers/usb/host/xhci-trace.h |  10 ++
+ drivers/usb/host/xhci.c       | 262 ++++++++++++++++------------------
+ 2 files changed, 132 insertions(+), 140 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
-index 75577f441cdd..3ccc9f7404b7 100644
---- a/drivers/usb/host/xhci-mem.c
-+++ b/drivers/usb/host/xhci-mem.c
-@@ -512,12 +512,9 @@ void xhci_free_port_bw_ctx(struct xhci_hcd *xhci,
- 	kfree(ctx);
- }
+diff --git a/drivers/usb/host/xhci-trace.h b/drivers/usb/host/xhci-trace.h
+index 724cba2dbb78..9b3f45743aa9 100644
+--- a/drivers/usb/host/xhci-trace.h
++++ b/drivers/usb/host/xhci-trace.h
+@@ -446,6 +446,11 @@ DEFINE_EVENT(xhci_log_slot_ctx, xhci_configure_endpoint,
+ 	TP_ARGS(ctx)
+ );
  
--struct xhci_input_control_ctx *xhci_get_input_control_ctx(
--					      struct xhci_container_ctx *ctx)
-+struct xhci_input_control_ctx *xhci_get_input_control_ctx(struct xhci_container_ctx *ctx)
- {
--	if (ctx->type != XHCI_CTX_TYPE_INPUT)
--		return NULL;
--
-+	WARN_ON_ONCE(ctx->type != XHCI_CTX_TYPE_INPUT);
- 	return (struct xhci_input_control_ctx *)ctx->bytes;
- }
++DEFINE_EVENT(xhci_log_slot_ctx, xhci_evaluate_context,
++	TP_PROTO(struct xhci_slot_ctx *ctx),
++	TP_ARGS(ctx)
++);
++
+ DECLARE_EVENT_CLASS(xhci_log_ctrl_ctx,
+ 	TP_PROTO(struct xhci_input_control_ctx *ctrl_ctx),
+ 	TP_ARGS(ctrl_ctx),
+@@ -471,6 +476,11 @@ DEFINE_EVENT(xhci_log_ctrl_ctx, xhci_configure_endpoint_ctrl_ctx,
+ 	TP_ARGS(ctrl_ctx)
+ );
  
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index a1fa188680f5..53e1e9a59f14 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -1700,12 +1700,8 @@ static void xhci_handle_cmd_config_ep(struct xhci_hcd *xhci, int slot_id)
- 	virt_dev = xhci->devs[slot_id];
- 	if (!virt_dev)
- 		return;
--	ctrl_ctx = xhci_get_input_control_ctx(virt_dev->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "Could not get input context, bad type.\n");
--		return;
--	}
- 
-+	ctrl_ctx = xhci_get_input_control_ctx(virt_dev->in_ctx);
- 	add_flags = le32_to_cpu(ctrl_ctx->add_flags);
- 
- 	/* Input ctx add_flags are the endpoint index plus one */
++DEFINE_EVENT(xhci_log_ctrl_ctx, xhci_evaluate_context_ctrl_ctx,
++	TP_PROTO(struct xhci_input_control_ctx *ctrl_ctx),
++	TP_ARGS(ctrl_ctx)
++);
++
+ DECLARE_EVENT_CLASS(xhci_log_ring,
+ 	TP_PROTO(struct xhci_ring *ring),
+ 	TP_ARGS(ring),
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index fc1b0a6b0429..9688c5986a40 100644
+index 9688c5986a40..d2ca031cff70 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1580,12 +1580,7 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
+@@ -1535,9 +1535,8 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+ 	return 1;
+ }
  
- 		command->in_ctx = vdev->in_ctx;
- 		ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
--		if (!ctrl_ctx) {
--			xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--					__func__);
--			ret = -ENOMEM;
--			break;
--		}
-+
- 		/* Set up the modified control endpoint 0 */
- 		xhci_endpoint_copy(xhci, vdev->in_ctx, vdev->out_ctx, 0);
+-static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+-		struct usb_device *udev, struct xhci_command *command,
+-		bool ctx_change, bool must_succeed);
++static int xhci_evaluate_context(struct xhci_hcd *xhci, struct usb_device *udev,
++				 struct xhci_command *command, bool must_succeed);
  
-@@ -1929,12 +1924,6 @@ int xhci_drop_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
- 	in_ctx = xhci->devs[udev->slot_id]->in_ctx;
- 	out_ctx = xhci->devs[udev->slot_id]->out_ctx;
- 	ctrl_ctx = xhci_get_input_control_ctx(in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return 0;
--	}
+ /*
+  * Full speed devices may have a max packet size greater than 8 bytes, but the
+@@ -1592,8 +1591,7 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
+ 		ctrl_ctx->add_flags = cpu_to_le32(EP0_FLAG);
+ 		ctrl_ctx->drop_flags = 0;
+ 
+-		ret = xhci_configure_endpoint(xhci, vdev->udev, command,
+-					      true, false);
++		ret = xhci_evaluate_context(xhci, vdev->udev, command, false);
+ 		/* Clean up the input context for later use by bandwidth functions */
+ 		ctrl_ctx->add_flags = cpu_to_le32(SLOT_FLAG);
+ 		break;
+@@ -2096,106 +2094,6 @@ static void xhci_zero_in_ctx(struct xhci_hcd *xhci, struct xhci_virt_device *vir
+ 	}
+ }
+ 
+-static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
+-		struct usb_device *udev, u32 *cmd_status)
+-{
+-	int ret;
 -
- 	ep_index = xhci_get_endpoint_index(&ep->desc);
- 	ep_ctx = xhci_get_ep_ctx(xhci, out_ctx, ep_index);
- 	/* If the HC already knows the endpoint is disabled,
-@@ -2019,11 +2008,6 @@ int xhci_add_endpoint(struct usb_hcd *hcd, struct usb_device *udev,
- 	virt_dev = xhci->devs[udev->slot_id];
- 	in_ctx = virt_dev->in_ctx;
- 	ctrl_ctx = xhci_get_input_control_ctx(in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return 0;
--	}
- 
- 	ep_index = xhci_get_endpoint_index(&ep->desc);
- 	/* If this endpoint is already in use, and the upper layers are trying
-@@ -2091,11 +2075,6 @@ static void xhci_zero_in_ctx(struct xhci_hcd *xhci, struct xhci_virt_device *vir
- 	int i;
- 
- 	ctrl_ctx = xhci_get_input_control_ctx(virt_dev->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return;
--	}
- 
- 	/* When a device's add flag and drop flag are zero, any subsequent
- 	 * configure endpoint command will leave that endpoint's state
-@@ -2809,11 +2788,6 @@ static int xhci_reserve_bandwidth(struct xhci_hcd *xhci,
- 		old_active_eps = virt_dev->tt_info->active_eps;
- 
- 	ctrl_ctx = xhci_get_input_control_ctx(in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return -ENOMEM;
--	}
- 
- 	for (i = 0; i < 31; i++) {
- 		if (!EP_IS_ADDED(ctrl_ctx, i) && !EP_IS_DROPPED(ctrl_ctx, i))
-@@ -2981,12 +2955,6 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
- 	virt_dev = xhci->devs[udev->slot_id];
- 
- 	ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
--	if (!ctrl_ctx) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return -ENOMEM;
--	}
- 
- 	if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK) &&
- 			xhci_reserve_host_resources(xhci, ctrl_ctx)) {
-@@ -3106,12 +3074,6 @@ int xhci_check_bandwidth(struct usb_hcd *hcd, struct usb_device *udev)
- 
- 	/* See section 4.6.6 - A0 = 1; A1 = D0 = D1 = 0 */
- 	ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
+-	switch (*cmd_status) {
+-	case COMP_COMMAND_ABORTED:
+-	case COMP_COMMAND_RING_STOPPED:
+-		xhci_warn(xhci, "Timeout while waiting for configure endpoint command\n");
+-		ret = -ETIME;
+-		break;
+-	case COMP_RESOURCE_ERROR:
+-		dev_warn(&udev->dev,
+-			 "Not enough host controller resources for new device state.\n");
 -		ret = -ENOMEM;
--		goto command_cleanup;
--	}
- 	ctrl_ctx->add_flags |= cpu_to_le32(SLOT_FLAG);
- 	ctrl_ctx->add_flags &= cpu_to_le32(~EP0_FLAG);
- 	ctrl_ctx->drop_flags &= cpu_to_le32(~(SLOT_FLAG | EP0_FLAG));
-@@ -3421,13 +3383,6 @@ static void xhci_endpoint_reset(struct usb_hcd *hcd,
- 
- 	/* config ep command clears toggle if add and drop ep flags are set */
- 	ctrl_ctx = xhci_get_input_control_ctx(cfg_cmd->in_ctx);
--	if (!ctrl_ctx) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		xhci_free_command(xhci, cfg_cmd);
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		goto cleanup;
--	}
- 
- 	xhci_setup_input_ctx_for_config_ep(xhci, cfg_cmd->in_ctx, vdev->out_ctx,
- 					   ctrl_ctx, ep_flag, ep_flag);
-@@ -3650,12 +3605,6 @@ static int xhci_alloc_streams(struct usb_hcd *hcd, struct usb_device *udev,
- 		return -ENOMEM;
- 
- 	ctrl_ctx = xhci_get_input_control_ctx(config_cmd->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		xhci_free_command(xhci, config_cmd);
--		return -ENOMEM;
--	}
- 
- 	/* Check to make sure all endpoints are not already configured for
- 	 * streams.  While we're at it, find the maximum number of streams that
-@@ -3812,12 +3761,6 @@ static int xhci_free_streams(struct usb_hcd *hcd, struct usb_device *udev,
- 	ep_index = xhci_get_endpoint_index(&eps[0]->desc);
- 	command = vdev->eps[ep_index].stream_info->free_streams_command;
- 	ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
--	if (!ctrl_ctx) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return -EINVAL;
--	}
- 
- 	for (i = 0; i < num_eps; i++) {
- 		struct xhci_ep_ctx *ep_ctx;
-@@ -4384,12 +4327,7 @@ static int xhci_setup_device(struct usb_hcd *hcd, struct usb_device *udev,
- 
- 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->in_ctx);
- 	ctrl_ctx = xhci_get_input_control_ctx(virt_dev->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
+-		/* FIXME: can we allocate more resources for the HC? */
+-		break;
+-	case COMP_BANDWIDTH_ERROR:
+-	case COMP_SECONDARY_BANDWIDTH_ERROR:
+-		dev_warn(&udev->dev,
+-			 "Not enough bandwidth for new device state.\n");
+-		ret = -ENOSPC;
+-		/* FIXME: can we go back to the old state? */
+-		break;
+-	case COMP_TRB_ERROR:
+-		/* the HCD set up something wrong */
+-		dev_warn(&udev->dev, "ERROR: Endpoint drop flag = 0, "
+-				"add flag = 1, "
+-				"and endpoint is not disabled.\n");
 -		ret = -EINVAL;
--		goto out;
+-		break;
+-	case COMP_INCOMPATIBLE_DEVICE_ERROR:
+-		dev_warn(&udev->dev,
+-			 "ERROR: Incompatible device for endpoint configure command.\n");
+-		ret = -ENODEV;
+-		break;
+-	case COMP_SUCCESS:
+-		xhci_dbg_trace(xhci, trace_xhci_dbg_context_change,
+-				"Successful Endpoint Configure command");
+-		ret = 0;
+-		break;
+-	default:
+-		xhci_err(xhci, "ERROR: unexpected command completion code 0x%x.\n",
+-				*cmd_status);
+-		ret = -EINVAL;
+-		break;
 -	}
-+
- 	/*
- 	 * If this is the first Set Address since device plug-in or
- 	 * virt_device realloaction after a resume with an xHCI power loss,
-@@ -4570,13 +4508,6 @@ static int __maybe_unused xhci_change_max_exit_latency(struct xhci_hcd *xhci,
- 
- 	/* Attempt to issue an Evaluate Context command to change the MEL. */
- 	ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
--	if (!ctrl_ctx) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		xhci_free_command(xhci, command);
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		return -ENOMEM;
+-	return ret;
+-}
+-
+-static int xhci_evaluate_context_result(struct xhci_hcd *xhci,
+-		struct usb_device *udev, u32 *cmd_status)
+-{
+-	int ret;
+-
+-	switch (*cmd_status) {
+-	case COMP_COMMAND_ABORTED:
+-	case COMP_COMMAND_RING_STOPPED:
+-		xhci_warn(xhci, "Timeout while waiting for evaluate context command\n");
+-		ret = -ETIME;
+-		break;
+-	case COMP_PARAMETER_ERROR:
+-		dev_warn(&udev->dev,
+-			 "WARN: xHCI driver setup invalid evaluate context command.\n");
+-		ret = -EINVAL;
+-		break;
+-	case COMP_SLOT_NOT_ENABLED_ERROR:
+-		dev_warn(&udev->dev,
+-			"WARN: slot not enabled for evaluate context command.\n");
+-		ret = -EINVAL;
+-		break;
+-	case COMP_CONTEXT_STATE_ERROR:
+-		dev_warn(&udev->dev,
+-			"WARN: invalid context state for evaluate context command.\n");
+-		ret = -EINVAL;
+-		break;
+-	case COMP_INCOMPATIBLE_DEVICE_ERROR:
+-		dev_warn(&udev->dev,
+-			"ERROR: Incompatible device for evaluate context command.\n");
+-		ret = -ENODEV;
+-		break;
+-	case COMP_MAX_EXIT_LATENCY_TOO_LARGE_ERROR:
+-		/* Max Exit Latency too large error */
+-		dev_warn(&udev->dev, "WARN: Max Exit Latency too large\n");
+-		ret = -EINVAL;
+-		break;
+-	case COMP_SUCCESS:
+-		xhci_dbg_trace(xhci, trace_xhci_dbg_context_change,
+-				"Successful evaluate context command");
+-		ret = 0;
+-		break;
+-	default:
+-		xhci_err(xhci, "ERROR: unexpected command completion code 0x%x.\n",
+-			*cmd_status);
+-		ret = -EINVAL;
+-		break;
 -	}
+-	return ret;
+-}
+-
+ static u32 xhci_count_num_new_endpoints(struct xhci_hcd *xhci,
+ 		struct xhci_input_control_ctx *ctrl_ctx)
+ {
+@@ -2928,13 +2826,8 @@ int xhci_usb_endpoint_maxp(struct usb_device *udev,
+ 	return usb_endpoint_maxp(&host_ep->desc);
+ }
  
- 	xhci_slot_copy(xhci, command->in_ctx, virt_dev->out_ctx);
- 	spin_unlock_irqrestore(&xhci->lock, flags);
-@@ -5302,12 +5233,6 @@ int xhci_update_hub_device(struct usb_hcd *hcd, struct usb_device *hdev,
+-/* Issue a configure endpoint command or evaluate context command
+- * and wait for it to finish.
+- */
+-static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+-		struct usb_device *udev,
+-		struct xhci_command *command,
+-		bool ctx_change, bool must_succeed)
++static int xhci_configure_endpoint(struct xhci_hcd *xhci, struct usb_device *udev,
++				   struct xhci_command *command, bool must_succeed)
+ {
+ 	int ret;
+ 	unsigned long flags;
+@@ -2964,7 +2857,8 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+ 				xhci->num_active_eps);
  		return -ENOMEM;
+ 	}
+-	if ((xhci->quirks & XHCI_SW_BW_CHECKING) && !ctx_change &&
++
++	if ((xhci->quirks & XHCI_SW_BW_CHECKING) &&
+ 	    xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
+ 		if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK))
+ 			xhci_free_host_resources(xhci, ctrl_ctx);
+@@ -2978,14 +2872,8 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+ 	trace_xhci_configure_endpoint_ctrl_ctx(ctrl_ctx);
+ 	trace_xhci_configure_endpoint(slot_ctx);
  
- 	ctrl_ctx = xhci_get_input_control_ctx(config_cmd->in_ctx);
--	if (!ctrl_ctx) {
--		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
--				__func__);
--		xhci_free_command(xhci, config_cmd);
--		return -ENOMEM;
--	}
+-	if (!ctx_change)
+-		ret = xhci_queue_configure_endpoint(xhci, command,
+-				command->in_ctx->dma,
+-				udev->slot_id, must_succeed);
+-	else
+-		ret = xhci_queue_evaluate_context(xhci, command,
+-				command->in_ctx->dma,
+-				udev->slot_id, must_succeed);
++	ret = xhci_queue_configure_endpoint(xhci, command, command->in_ctx->dma,
++					    udev->slot_id, must_succeed);
+ 	if (ret < 0) {
+ 		if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK))
+ 			xhci_free_host_resources(xhci, ctrl_ctx);
+@@ -2994,18 +2882,47 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+ 				"FIXME allocate a new ring segment");
+ 		return -ENOMEM;
+ 	}
++
+ 	xhci_ring_cmd_db(xhci);
+ 	spin_unlock_irqrestore(&xhci->lock, flags);
  
- 	spin_lock_irqsave(&xhci->lock, flags);
- 	if (hdev->speed == USB_SPEED_HIGH &&
+ 	/* Wait for the configure endpoint command to complete */
+ 	wait_for_completion(command->completion);
+ 
+-	if (!ctx_change)
+-		ret = xhci_configure_endpoint_result(xhci, udev,
+-						     &command->status);
+-	else
+-		ret = xhci_evaluate_context_result(xhci, udev,
+-						   &command->status);
++	switch (command->status) {
++	case COMP_COMMAND_ABORTED:
++	case COMP_COMMAND_RING_STOPPED:
++		xhci_warn(xhci, "Timeout while waiting for configure endpoint command\n");
++		ret = -ETIME;
++		break;
++	case COMP_RESOURCE_ERROR:
++		dev_warn(&udev->dev, "Not enough host controller resources for new device state.\n");
++		ret = -ENOMEM;
++		break;
++	case COMP_BANDWIDTH_ERROR:
++	case COMP_SECONDARY_BANDWIDTH_ERROR:
++		dev_warn(&udev->dev, "Not enough bandwidth for new device state.\n");
++		ret = -ENOSPC;
++		/* FIXME: can we go back to the old state? */
++		break;
++	case COMP_TRB_ERROR:
++		dev_warn(&udev->dev, "ERROR: Endpoint drop flag = 0, add flag = 1, and endpoint is not disabled.\n");
++		ret = -EINVAL;
++		break;
++	case COMP_INCOMPATIBLE_DEVICE_ERROR:
++		dev_warn(&udev->dev, "ERROR: Incompatible device for endpoint configure command.\n");
++		ret = -ENODEV;
++		break;
++	case COMP_SUCCESS:
++		xhci_dbg_trace(xhci, trace_xhci_dbg_context_change,
++			       "Successful Endpoint Configure command");
++		break;
++	default:
++		xhci_err(xhci, "ERROR: unexpected command completion code 0x%x.\n",
++			 command->status);
++		ret = -EINVAL;
++		break;
++	}
+ 
+ 	if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK)) {
+ 		spin_lock_irqsave(&xhci->lock, flags);
+@@ -3021,6 +2938,78 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+ 	return ret;
+ }
+ 
++static int xhci_evaluate_context(struct xhci_hcd *xhci, struct usb_device *udev,
++				 struct xhci_command *command, bool must_succeed)
++{
++	int ret;
++	unsigned long flags;
++
++	if (!command)
++		return -EINVAL;
++
++	spin_lock_irqsave(&xhci->lock, flags);
++
++	if (xhci->xhc_state & XHCI_STATE_DYING) {
++		spin_unlock_irqrestore(&xhci->lock, flags);
++		return -ESHUTDOWN;
++	}
++
++	trace_xhci_evaluate_context_ctrl_ctx(xhci_get_input_control_ctx(command->in_ctx));
++	trace_xhci_evaluate_context(xhci_get_slot_ctx(xhci, command->in_ctx));
++
++	ret = xhci_queue_evaluate_context(xhci, command, command->in_ctx->dma, udev->slot_id,
++					  must_succeed);
++	if (ret < 0) {
++		spin_unlock_irqrestore(&xhci->lock, flags);
++		return -ENOMEM;
++	}
++
++	xhci_ring_cmd_db(xhci);
++	spin_unlock_irqrestore(&xhci->lock, flags);
++
++	wait_for_completion(command->completion);
++
++	switch (command->status) {
++	case COMP_COMMAND_ABORTED:
++	case COMP_COMMAND_RING_STOPPED:
++		xhci_warn(xhci, "Timeout while waiting for evaluate context command\n");
++		ret = -ETIME;
++		break;
++	case COMP_PARAMETER_ERROR:
++		dev_warn(&udev->dev, "WARN: xHCI driver setup invalid evaluate context command.\n");
++		ret = -EINVAL;
++		break;
++	case COMP_SLOT_NOT_ENABLED_ERROR:
++		dev_warn(&udev->dev, "WARN: slot not enabled for evaluate context command.\n");
++		ret = -EINVAL;
++		break;
++	case COMP_CONTEXT_STATE_ERROR:
++		dev_warn(&udev->dev, "WARN: invalid context state for evaluate context command.\n");
++		ret = -EINVAL;
++		break;
++	case COMP_INCOMPATIBLE_DEVICE_ERROR:
++		dev_warn(&udev->dev, "ERROR: Incompatible device for evaluate context command.\n");
++		ret = -ENODEV;
++		break;
++	case COMP_MAX_EXIT_LATENCY_TOO_LARGE_ERROR:
++		/* Max Exit Latency too large error */
++		dev_warn(&udev->dev, "WARN: Max Exit Latency too large\n");
++		ret = -EINVAL;
++		break;
++	case COMP_SUCCESS:
++		xhci_dbg_trace(xhci, trace_xhci_dbg_context_change,
++			       "Successful evaluate context command");
++		break;
++	default:
++		xhci_err(xhci, "ERROR: unexpected command completion code 0x%x.\n",
++			 command->status);
++		ret = -EINVAL;
++		break;
++	}
++
++	return ret;
++}
++
+ static void xhci_check_bw_drop_ep_streams(struct xhci_hcd *xhci,
+ 	struct xhci_virt_device *vdev, int i)
+ {
+@@ -3097,8 +3086,7 @@ int xhci_check_bandwidth(struct usb_hcd *hcd, struct usb_device *udev)
+ 		}
+ 	}
+ 
+-	ret = xhci_configure_endpoint(xhci, udev, command,
+-			false, false);
++	ret = xhci_configure_endpoint(xhci, udev, command, false);
+ 	if (ret)
+ 		/* Callee should call reset_bandwidth() */
+ 		goto command_cleanup;
+@@ -3677,8 +3665,7 @@ static int xhci_alloc_streams(struct usb_hcd *hcd, struct usb_device *udev,
+ 			changed_ep_bitmask, changed_ep_bitmask);
+ 
+ 	/* Issue and wait for the configure endpoint command */
+-	ret = xhci_configure_endpoint(xhci, udev, config_cmd,
+-			false, false);
++	ret = xhci_configure_endpoint(xhci, udev, config_cmd, false);
+ 
+ 	/* xHC rejected the configure endpoint command for some reason, so we
+ 	 * leave the old ring intact and free our internal streams data
+@@ -3783,8 +3770,7 @@ static int xhci_free_streams(struct usb_hcd *hcd, struct usb_device *udev,
+ 	/* Issue and wait for the configure endpoint command,
+ 	 * which must succeed.
+ 	 */
+-	ret = xhci_configure_endpoint(xhci, udev, command,
+-			false, true);
++	ret = xhci_configure_endpoint(xhci, udev, command, true);
+ 
+ 	/* xHC rejected the configure endpoint command for some reason, so we
+ 	 * leave the streams rings intact.
+@@ -4522,9 +4508,7 @@ static int __maybe_unused xhci_change_max_exit_latency(struct xhci_hcd *xhci,
+ 			"Set up evaluate context for LPM MEL change.");
+ 
+ 	/* Issue and wait for the evaluate context command. */
+-	ret = xhci_configure_endpoint(xhci, udev, command,
+-			true, true);
+-
++	ret = xhci_evaluate_context(xhci, udev, command, true);
+ 	if (!ret) {
+ 		spin_lock_irqsave(&xhci->lock, flags);
+ 		virt_dev->current_mel = max_exit_latency;
+@@ -5291,11 +5275,9 @@ int xhci_update_hub_device(struct usb_hcd *hcd, struct usb_device *hdev,
+ 	 * evaluate context command.
+ 	 */
+ 	if (xhci->hci_version > 0x95)
+-		ret = xhci_configure_endpoint(xhci, hdev, config_cmd,
+-				false, false);
++		ret = xhci_configure_endpoint(xhci, hdev, config_cmd, false);
+ 	else
+-		ret = xhci_configure_endpoint(xhci, hdev, config_cmd,
+-				true, false);
++		ret = xhci_evaluate_context(xhci, hdev, config_cmd, false);
+ 
+ 	xhci_free_command(xhci, config_cmd);
+ 	return ret;
 -- 
 2.50.1
 
