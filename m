@@ -1,111 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139315;
-	b=s+9eJ2/Cfk/0dfMH/zu1wNg8IXSbnsOocZPfq/G4W1RHE+GDUPZogbNPtyGdOwuYRwnn
-	 OdKpvi/fI1hFcWBh2q0VVra7q02tD1DYF4/olB0IPZIWloqSU3WhG+bKH+6rb+O2SV7o7
-	 zxm15eyOmuX2+SMSEnJuF0laLe9nvh1p3JkQZ5iaLDn7TtYQQZm5ao7T0QUYwVhPWKQHd
-	 Zqo49ZFpvhL0eoFyZ3IvX20gnVDerChcUD7iMWrUjdcB1W2IlBPZv6bJ3vjmz3VvKMBZy
-	 2uRKq0BCgIoqF7ERsDkopYLGO7Xh3PgBqS6cxWkn6nILfoZdjKZ6wvucfJfrUR8XAAQ==
+	t=1796143564;
+	b=dF9HugzrP3u1iNT0IVb+8ZkMTiTwMhbMyGBP3CEs4fEtsYYnKnIbPLLZyGeypp9ZXvFI
+	 YL+9Mx9lOUQPKxUZmvajYTK1LQzRdk6a33tl5H0qR/SRL92m6J6mxUEvxlLb8u1IQq/Z0
+	 mCqAF5P+KMm4WlIy3/q60UGvcXX2rzg3I9wDfBZiI89W1N9QB/hVPWPn0PLUmADSN8xAL
+	 i6q3rUICp9OLQS/eKo43oowL/XNNk9qMmLbCxwVjJSXvXzGD9TVlnzkFCNpYVGc62tdfE
+	 MetJdAlcwC69MiI6VzCX5nKXecYi7RAy4Lci0Wq7XGQcOTmK+26CQ2s6igRBLzQUjpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139315;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AzCX8RH1H4U7bMOWQO9HIQuWekyAM01tdNvWDmtE4yw=;
-	b=zfck5/ulzpEgZZVuadqpbs6ewBNQubnRCiJPZ0HuFIPGk6nLjrJG6tgT4TFhouGnlfQF
-	 KeWwAYMafXSPL0SX0nEfYUZzaLXcFEyHNQ2YtftBdCJ7It3evbbEaUQrG/wzS3UJ3Uzbn
-	 5eH1l87NZVvI9LqidjRdsr04HQzImT/A1DO4L7Z4ZpNkGhCiCW+BXDTObJuPeJwLHy9Lg
-	 zC5lsp//9HBU2gBhJnyaT1LxhbqXquWWnLQXRf2TPeQB2VePdtk2BkeSZBc1WdZpqasyS
-	 DnS74mXLe0m4ceTKA/xaVLmMYEV7NG32UaNyBYucgOYPoYkQJi5O+H+2gYLMZwANoxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143564;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=BeairSs33npi6s1VZyNayamkqOQuIeooEg3ZuFBj5VY=;
+	b=teQkx/VBSFCXIsnGgLmgPC+/fjB36Q1tZALrw7josZP/rd3oev+9+6hhV82ZbbZidrnN
+	 UADItgSpJthrYwxOXi3AgjJIo2kl3nBK3gHvgkKHU+DR/h+qzUri+stWz7eB6vp9RvqCk
+	 MoXHBphxrzMF3f2wxFtlt/82Cu/HkmhVZ0n2vk8/Y0RzK3iXn3orPqppQW4+Jlrz2uzSi
+	 oW7khkTsj6kh1tbt0Cauj2N7MmdnuGQusNnRU8R7q5hHfNktcbddz+PgCgQ275yBd3fxI
+	 0gSmJC1sg5pVOw8ZqX+u3r1tuZFKjyUfE2xh+Osis4tBbKSklPJ7JFO2dxFgSsvKYOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="XqI437j/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jrU3vq7m;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=kubik.pl;
+	spf=pass smtp.mailfrom=kubik.pl;
+	arc=none smtp.remote-ip=213.239.133.39
+Received: from mail-e618.seohost-mail.eu (mail-e618.seohost-mail.eu [213.239.133.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C47606A322
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 15:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C47606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XqI437j/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jrU3vq7m
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6ikC1996642
-	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 15:35:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AzCX8RH1H4U7bMOWQO9HIQuWekyAM01tdNvWDmtE4yw=; b=XqI437j/wGzsbV4b
-	xuaH1B6jt9Ct0D9oh8X0EHXrBNdXMKixABOUUWhtKwSL3GS9C9IHM66N3MicCkSE
-	uQCK62RLnYSBGrHuoi2A9f4Is/XtbIdVHX314531Kfi+na2U+F4wCDATqdLFXNCy
-	dE5dwJ3ZYbVULZjt58CzO81A2E1r63f7FSniZv39REaa/B9qn/POxBxXhsw3GPp6
-	iEzq4RXZuO2Jns9926POHEpF/+XTa5wTE9vKtQpKiHgvWLCTruq1g6VKtd+vnteJ
-	otVACBA5SEeX/h9l+YMH6TvKBIuHVUewtJGOOeMvxaNOunzqJOPs94I4Qop7r7ye
-	vkCLtQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbm0gd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 15:35:13 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94965dfec53so112135985a.1
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 07:35:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796139313; x=1796744113; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AzCX8RH1H4U7bMOWQO9HIQuWekyAM01tdNvWDmtE4yw=;
-        b=jrU3vq7mZMzQWrL0elz9TUwMVTH8z7tNwq0VTd44BcbdUsbneOQ83svK482HGHISM1
-         q9qtishoeQJWfItTYTGiAHO+nbJOxZvyV9Wn+hDFJ6eDE2jNKEwSC3yoD4jr6Q7a0cQK
-         53vCE7svhMBYldtDzWAcm2zoNFY55SkToz43Rk3oTR72uo+snP0rDNX/5C1n7HU78Wgn
-         kveXJKtwEbyvVM8WOccbQT3wL0zowkVvymJE2lc5GiR2/hVT0cbRPKuAxpNwhFkiKcZC
-         Cuy1uPzSh5ayFYUqt6vKWKwgPNeA5Gb2Wznfmr9TUkjATM47ZMQAV1mOtA+GoBDEKtMp
-         JZGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139313; x=1796744113;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AzCX8RH1H4U7bMOWQO9HIQuWekyAM01tdNvWDmtE4yw=;
-        b=GakvvBeXa1O+cPj6CxcGCE1BBn3ZTncDei4nxbkeu4Tnd3fYFOR+a6z2yAvy6VcXe1
-         vXHIRllHGjFcaRjiF/gC9jZijHjk19sDoZksjBEhuidAwUns4RW/mRCA4A4ArvcDDrDB
-         H/EmefNA12cJVc0QEsHiSQGJLDm/QkR8V7RfXlPknNjZ/Z8gZ1RDbLI6VC/GQEec6LsS
-         yznegXXUlWP5RXGC6JN5pJK9t/191nzXYZNNsxvWbfFA3hrDV91+fj06d4/dsdj2Qu00
-         8nY1X/wMHh1YNPupIo1qZ94UseswmjGQkG/FSu88TyrD5sBAuzFe8w5o6Q0EOhPFB+qw
-         mY1A==
-X-Forwarded-Encrypted: i=1; AL+hErELb/2iLcT5IevCZBQ4irO7rka7q4kwDfR5lSsg3z89AYttGgMS7yRCIgUbRrUi//4meGGITTE1xwc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Tm76WBSYuzXwdayDZlnEPSB7bbqNwOs5RQVhB6tGFN1JWXvu4
-	umdiW92U9CeH3qtBHVUjGtT3xGo8KSzKOTRDlfTPlZ3GiMpqCYwNo56uHbqCKx6+D2VFGnQETQB
-	vO4XzE0hXhVOUjmKZ9RFEkIyl2qo/IW42C0wAG7zEqEdMv6u8tjH4Y9416+8l5sQPK390KMM=
-X-Gm-Gg: AZFdTZcE1kbeb1rwm5c/1nhltnRfu2UiXSkoO7cpaJ0yjQhwqK0YrKG2bfhiveNJhLr
-	ede96EBOey3AU1wV9VC38gGoFLNOOiNYYQ2mqcjWvdRYp9pLja6dkyJnQmGfkaV5t5ovsQCciAE
-	VeTW9ecqHqbCwab68g26tmTeY9QHSWJy/5ZJtZcOVEw2lpencq61TEwkbp0S6p80eCcogQF1nVj
-	KT1xLOZiHi7jn33L0kE50A2dw7YmAnA6VxvEeRRFKNL7cV7IOn7jE4zBdSnM5Oa7LieXTCobr3+
-	8ulD3xSjDO5qhwFpn7+ftH/onsuqfZbeb+hFni6TXfjIWIyZWxca4YXy4p5bpCRB5jTb2qvDeHH
-	aYlwMF/fEr6IyT9cDkWI5WgG3D4alKC0wCxpz8hgKBfwI8v9FQpEnuesyQu3u3/J7kGd2+A==
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr6798316785a.4.1796139312677;
-        Tue, 01 Dec 2026 07:35:12 -0800 (PST)
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr6798310785a.4.1796139311936;
-        Tue, 01 Dec 2026 07:35:11 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b03723bsm1255190266b.87.2026.12.01.07.35.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:35:11 -0800 (PST)
-Message-ID: <39a8f015-48b0-4841-aea0-94945b8934da@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 16:35:09 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A6F606A31A;
+	Tue,  1 Dec 2026 16:46:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A6F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
+Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
+	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <piotr@kubik.pl>)
+	id 1xYQzJ-00000007KgX-46j4;
+	Tue, 01 Dec 2026 17:45:53 +0100
+From: Piotr Kubik <piotr@kubik.pl>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>
+Cc: Piotr Kubik <piotr@kubik.pl>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Francesco Lavra <francescolavra@interfree.it>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: restore the line coding after a reset-resume
+Date: Tue,  1 Dec 2026 17:45:34 +0100
+Message-ID: <20261201164534.340923-1-piotr@kubik.pl>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -115,85 +56,193 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC DNM PATCH 00/15] Qualcomm USB4 host router
-To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-Cc: Birk Skyum <birk.skyum@pm.me>, Mika Westerberg <westeri@kernel.org>,
-        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261201062155.1264654-1-felipe.infante.de.castro@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201062155.1264654-1-felipe.infante.de.castro@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0ee931 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=RU27Sf32yozNDqohChkA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX6DfICGIRRTxO
- 5VQFWe96bUUBR9lGp+Eh04LckoAoMfN/HJ//KMDOFGzevtIzxmhrqsvosZ+1gRxJ/NCv4Uhi4y2
- /Db3wLDgUOuoTXhZosALjUoHTyWZTDA=
-X-Proofpoint-GUID: DO6bm0Cb3LZ0fpcbY8UMcfRzDYbZmrRo
-X-Proofpoint-ORIG-GUID: DO6bm0Cb3LZ0fpcbY8UMcfRzDYbZmrRo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX7UceYAeSnrPj
- 2YIE0GqR99/YIn+F2uKF+2E+rsR/yEpvt+ciKi6UFDQNZNlQ3+7Cn9a6srLDy1JFQKdZyAewstA
- jvq0wzD4nOXwTrb56S8GoWfJOAXYYB7d3cThOFZXActqg9evfUyKw9ZpN93nEsDyBv6hJsJzpse
- POpqi9K+UCN4yq+UDHmYVdnQ5F04XuTfVN3BkQcz3TDmwMuihuLQD251P6jxWzCXiWd+v8BK0ij
- mRWleNu42uwOV1HNKUcgiP6hbkPCB4i4GK7j1IidG8LftCRAOh0HNi4k0A8PaK21nE81itQ2M//
- A+Wv2z2hhCHfYowrNbxRC+XOQ8d4xzW/hWL1cwEXssN9xaZ+zpCbvjqJmy7aP2ANeAoMpwqR68b
- 4TKqh1GG/oDw2uF01ZlEL7jo8/9ELNsnwRhIQHSozEsmNylStlNLGNabgByrFjZa9UTjhqYAEu7
- SP268hwTQK8QDlMegKA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010061
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: piotr@kubik.pl
 
-On 12/1/26 7:21 AM, Felipe Infante de Castro wrote:
-> On Tue, Nov 24, 2026 at 09:01:29PM +0100, Konrad Dybcio wrote:
->> Said state machine is an attempt to tame the delicate clock setup,
->> which if we don't get perfectly right results in the machine hard-
->> crashing. More on that in the big comment at the top of the driver.
-> 
-> Hi Konrad,
-> 
-> One data point on that from Hamoa, in case it is useful when the driver
-> gets there.
-> 
-> On a Surface Laptop 7 15" (x1e80100-microsoft-romulus15) the SoC resets
-> about 50 ms after the host router's USB3 adapter is enabled (2 of 2
-> runs, either port) unless the router's USB pipe clock has a vote:
-> GCC_USB4_0_PHY_USB_PIPE_CLK (0x9f0a4) and GCC_USB4_1_PHY_USB_PIPE_CLK
-> (0x2b0a4). With dwc3-qcom bound and awake their CLK_OFF bit is already
-> clear while the enable bit is still 0, so the status alone looks fine.
-> Voting for the clock before the USB3 path is enabled removes the reset
-> on both ports.
+A device that loses power during system suspend comes back at its
+power-on line coding. With USB persist, the USB core then resets the
+device and calls acm_reset_resume(), but acm->line still holds the line
+coding that the driver sent last. acm_tty_set_termios() sends
+SET_LINE_CODING only when the termios differ from acm->line, so an open
+with the same settings sends nothing. The port then runs at the wrong
+rate until the termios change or the device is probed again.
 
-Some clocks have hardware controls + the status reporting on pipe-
-derived clocks is sometimes hit and miss
+Send the cached line coding from acm_reset_resume() of the last
+interface to resume, which acm->susp_count shows, before acm_resume()
+restarts the URBs. The USB core calls reset_resume for each interface in
+the order of the configuration descriptor, so the control interface is
+not always the last one. Send it with __acm_set_line(), a new variant of
+acm_set_line() without the autopm reference, because reset_resume also
+runs in a runtime resume of the device, where usb_autopm_get_interface()
+would wait for that same resume and never return. Ignore the result, as
+acm_probe() does, because a device without USB_CDC_CAP_LINE need not
+support the request.
 
-> This is on an out-of-tree stack (Jim Martin's Glymur driver extended to
-> X1E80100), not on your series, so take it as a hardware observation
-> only. USB3 and PCIe tunnels both run on that stack on this laptop.
->
-> [..]
->> It requires
->> loadable firmware which will be posted to linux-firmware soon.
-> 
-> Will that include the Hamoa router firmware, or Glymur only for now?
+I saw the fault on my workstation while using serial consoles.
+Claude Code agent (Opus 5.5) traced the cause to the cached
+acm->line and wrote the first draft of this patch and this commit message.
+It also wrote and ran the test: a QEMU guest with the adapter passed
+through, and a USB power cut while the guest was in S3.
+Three other Claude instances reviewed the patch, the message and the test
+record. I reviewed the patch and I understand the change.
 
-Both are now merged in linux-firmware.
+Fixes: a91b0c502285 ("cdc_acm: add reset_resume method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Piotr Kubik <piotr@kubik.pl>
+---
 
-> I can test on this laptop (two USB4 ports, PS8830 retimers) whenever a
-> version of the series covers Hamoa, and report back.
+Notes:
+    Changes in v3:
+    - Send the request with a new __acm_set_line() macro, next to
+      acm_set_line(), instead of a direct __acm_ctrl_msg() call (Oliver
+      Neukum). acm_set_line() itself takes an autopm reference, which waits
+      without end in a runtime reset-resume; the v2 thread has the test.
+    - Commit message: name __acm_set_line().
+    
+    Changes in v2:
+    - Send the line coding from the last interface to resume, which
+      acm->susp_count shows, instead of from the control interface, which
+      need not resume last (Oliver Neukum).
+    - Commit message: describe the interface order.
+    
+    v2: https://lore.kernel.org/all/20261120171809.1494779-1-piotr@kubik.pl/
+    v1: https://lore.kernel.org/all/20261119122842.3611681-1-piotr@kubik.pl/
+    
+    v3 changes only the source text: objdump -d of cdc-acm.o (x86_64, W=1)
+    is identical for v2 and v3. The tests below ran with v2.
+    
+    Reproduced and tested on v7.4-rc3 in a QEMU 10.0.13 q35 guest. The v2
+    runs used f11fe7603df0, the usb-linus head of 2026-11-19; three of the
+    runs without the patch used mainline 20eef29b7c84, which has the same
+    cdc-acm.c. The guest runs (TCG, qemu-xhci) with a WCH CH344 quad UART
+    (1a86:55d5) passed through from the host. Port 0 is wired to a 115200
+    8N1 console that answers a carriage return with a 24-byte login prompt.
+    The guest holds the port open and suspends to RAM. While the guest is
+    suspended, the host cuts VBUS of the hub port of the adapter for 3 s and
+    then wakes the guest, which reset-resumes the adapter. The host's own
+    cdc-acm binds the adapter between the power cut and the wakeup, so the
+    adapter is at 9600 or at its power-on line coding when the guest
+    resumes. The patch applies without offset to usb-linus 3a8ea89f0189 of
+    2026-11-30, whose cdc-acm.c adds only device IDs.
+    
+    Without this patch: the read after the resume returns 1 byte and no
+    prompt, and usbmon shows no SET_LINE_CODING after the resume (4 runs).
+    With v2: the read returns the prompt, and usbmon shows one
+    SET_LINE_CODING per port, with the cached line coding of that port
+    (2 runs, one with an extra dev_info() in acm_reset_resume()). On the
+    CH344 each control interface resumes before its data interface; the
+    extra print shows that the data interface, the last one, sends the
+    request, in S3 and in a runtime resume.
+    
+    Also with v2: a runtime resume with the RESET_RESUME quirk set for the
+    adapter sends the line coding once per port and completes. Without a
+    power cut the CH344 keeps its line coding, so the unpatched driver
+    shows no fault in that case.
+    
+    Build: make W=1 drivers/usb/class/cdc-acm.o gives no warnings.
+    checkpatch.pl --strict reports one check, "Macro argument reuse 'line'",
+    for __acm_set_line(). It reports the same check for acm_set_line(), and
+    sizeof does not evaluate its operand.
+    
+    Not tested:
+    - a device whose control interface resumes after its data interface
+    - a reset-resume of a single port that lost power: in the guest the
+      reset-resume came from the xHCI reinit ("root hub lost power or was
+      reset")
+    - a device that rejects SET_LINE_CODING (no USB_CDC_CAP_LINE)
+    - a device with a combined control and data interface
+    - this patch on bare metal; the fault itself was seen on a 6.12 host
+      after S3
+    - a port that is open during a runtime reset-resume
 
-I have the exact same laptop at hand, but I'll gladly accept your
-testing when that's ready!
+ drivers/usb/class/cdc-acm.c | 42 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 35 insertions(+), 7 deletions(-)
 
-Konrad
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 666969ffd194..12cf4ad22c26 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -108,15 +108,11 @@ static void acm_release_minor(struct acm *acm)
+  * Functions for ACM control messages.
+  */
+ 
+-static int acm_ctrl_msg(struct acm *acm, int request, int value,
+-							void *buf, int len)
++static int __acm_ctrl_msg(struct acm *acm, int request, int value,
++			  void *buf, int len)
+ {
+ 	int retval;
+ 
+-	retval = usb_autopm_get_interface(acm->control);
+-	if (retval)
+-		return retval;
+-
+ 	retval = usb_control_msg(acm->dev, usb_sndctrlpipe(acm->dev, 0),
+ 		request, USB_RT_ACM, value,
+ 		acm->control->altsetting[0].desc.bInterfaceNumber,
+@@ -126,9 +122,23 @@ static int acm_ctrl_msg(struct acm *acm, int request, int value,
+ 		"%s - rq 0x%02x, val %#x, len %#x, result %d\n",
+ 		__func__, request, value, len, retval);
+ 
++	return retval < 0 ? retval : 0;
++}
++
++static int acm_ctrl_msg(struct acm *acm, int request, int value,
++			void *buf, int len)
++{
++	int retval;
++
++	retval = usb_autopm_get_interface(acm->control);
++	if (retval)
++		return retval;
++
++	retval = __acm_ctrl_msg(acm, request, value, buf, len);
++
+ 	usb_autopm_put_interface(acm->control);
+ 
+-	return retval < 0 ? retval : 0;
++	return retval;
+ }
+ 
+ /* devices aren't required to support these requests.
+@@ -145,6 +155,8 @@ static inline int acm_set_control(struct acm *acm, int control)
+ 
+ #define acm_set_line(acm, line) \
+ 	acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
++#define __acm_set_line(acm, line) \
++	__acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
+ #define acm_send_break(acm, ms) \
+ 	acm_ctrl_msg(acm, USB_CDC_REQ_SEND_BREAK, ms, NULL, 0)
+ 
+@@ -1739,10 +1751,26 @@ static int acm_resume(struct usb_interface *intf)
+ static int acm_reset_resume(struct usb_interface *intf)
+ {
+ 	struct acm *acm = usb_get_intfdata(intf);
++	bool last;
+ 
+ 	if (tty_port_initialized(&acm->port))
+ 		tty_port_tty_hangup(&acm->port, false);
+ 
++	spin_lock_irq(&acm->write_lock);
++	last = acm->susp_count == 1;
++	spin_unlock_irq(&acm->write_lock);
++
++	/*
++	 * The device can lose its line coding, for example when it loses
++	 * power during system suspend, and acm_tty_set_termios() sends the
++	 * line coding only when it differs from acm->line. Send it from the
++	 * last interface to resume, before acm_resume() restarts the URBs.
++	 * In a runtime resume of the device, an autopm reference here would
++	 * wait for this resume and never return.
++	 */
++	if (last)
++		__acm_set_line(acm, &acm->line);
++
+ 	return acm_resume(intf);
+ }
+ 
+
+base-commit: f11fe7603df07fbb9fa02b0d385c1696c87a6dab
+-- 
+2.55.0
+
