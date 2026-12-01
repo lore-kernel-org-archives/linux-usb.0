@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115454;
-	b=jVVA+TQPuB7pE2JJnaNRTnQCltBjuaywRS6dWByIiuF77Cyj19IEIbCo+evaaWtIzB9s
-	 DIvQbax6P4ebWx41FS6eepwRRRP3ss8B/1yC2MY8rlqQv8uGpgybJH/kjvl5ewr4sRUzT
-	 pAiON3v77PrZZWjiHSxDG1N3rnDHQbuFLdDvLIhH7hpgQI9VBlgt5lkKSpKZgGlhjhUzG
-	 fIIR4MxMvhBoSPCjjLZbAJJ1UL6adwGF+ms10ax8lYyFH0hnMTW2CtOWnUAoUTqc3k/Tx
-	 N9VYv86TjySWiJ3nkD4fdTEiL4FdmhEAZtqHU1N9OInOVxnfhs6SSDXwchNpXSXo2cw==
+	t=1796115659;
+	b=OABRADcLfUKyBakd62zIoeKwOSnfNOr3KJIwAbL4oR6yyx/Lvk5nXuKw5vXgjvfpT4Eb
+	 0tKR5f++r6oX2+REmqrgXjGWs4VC1OU/mZssR/lk5phaJkYe3jaaSwSdwByN+x9kcCA2n
+	 TQbu8N3VbpT1ktZmHoCmSoZb9Kc0K7HzXcOc+vJNZG1XRjcVSNd7HpB3hkGDCHFwQQL7U
+	 MHu3cNWRzr1aS6cdodUboihqbUTS5fboIs0XAJA6Q7NYdhbS61cvX18cUZYF7j6H/SAgc
+	 jqAKd+spt9mBIIaV0SzxTles6ffICug8kr1CV59y9KUCow1+/FDWo5Mg/16pIOB4kLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115454;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hXB5C9b2DG/juvvmmF22gt125huwQd6KVEYdidO/dN0=;
-	b=hIWR64LGmB0Wwxq/Ms8eyKvAPko/OCNCBDU4SdoFstoNGTvOkmbIR+e5aNy28kRRib/w
-	 2XvCpuA3KK8CziqUzU1R++4XeFqaLMh2dfsVJVY7y/uLdOwC/9mlBcKDkoa8n4rLY1fxG
-	 cqtSvBvasWxLEOKmpwr9wc8LiZo2GT+ykr7pROhRBztzB5ONLgHjKIJaBaW8ULlPiWv3+
-	 5zz7Yg6grF2ngmvWNfc2E6b+sQHE1nvLHCJAN8WQ0qIb9fJzhM7i2dKw2Z6okGV5p2UW3
-	 Wv6/4APwWCR7mReMnAEerxf2m7j21ErQ/QSc6xYEAECFfWz2XWkwDPsM9Oj6k0ERX5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115659;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jK3aHy88h7+WPJupcGdNEF8CFB+cfFvHxBEc3kivttc=;
+	b=yoSP6U3dM7XbGVqVliexN14nkZiNF+2LA9GAaXzL/iwGuPSiZP4E+JJZKGfbZB9aeHzU
+	 7nY1WcUbyqjvrAog0dfLJRFUBnMiM4leAS5CR7S7uI0aQIrzEqwinIFUZcZ5cjOzFyu7j
+	 Hz2pFFLdrzeL1m34iyt9EZl+B++ZdH+SQuhhCjVjZQgogxc6I0FCHKcJfBjqfYQLGy3OF
+	 /HU1Ubo0JDdsDc1rvAxmYfjXZ/2O49TZUedYAFBHp+7fD4uAHr0xqr6Fv1HPgOYe1KX5B
+	 8XYBFj7L7CLaXF8d8RatD9oYXxtnQjo43cyYVpe6F08YPHeW8/ANhZ6vJuoEzLTUIZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9M206oE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FZW/B9sx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67AF606A31A;
-	Tue,  1 Dec 2026 08:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C56E606A325
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 09:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9M206oE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885621F00925;
-	Tue,  1 Dec 2026 08:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZW/B9sx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487F21F000C1;
+	Tue,  1 Dec 2026 09:00:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115454;
-	bh=hXB5C9b2DG/juvvmmF22gt125huwQd6KVEYdidO/dN0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A9M206oELlRdvCZotebzno0cZN6nD0SxkONVeWQ1ZGcqtZ+zsWFPTDQiYUYmI518p
-	 KOJoadIWxeSQDBdcQx80MZ7jdGRDF/rLXZtUEbXTYxRrxzcIkcC9o7KcNCS1Zc9ezO
-	 FgldeAuR1H+T96kZAB6erMkjEjMcEcnsKQ2mzWMKg680mdZkeeq50cpKEYk6TVeSwU
-	 JvIPp41nIsdSQJbyN+LcLMZFK0xFKCrL11KC65lZlMI4/4B4sMA/Rmk4AdOOautXdv
-	 U9lEwFOCkP2f6biPciJd9ERvEKA+sL3gyxNVspk+S2fKchpmPum1EEHGlKekgj2Vx7
-	 Eq+vWkfmTOUWQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xYJg4-00000003l8B-1DoB;
-	Tue, 01 Dec 2026 09:57:32 +0100
-Date: Tue, 1 Dec 2026 09:57:32 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Adam Simonelli <adamsimonelli@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] USB: serial: visor: add vendor/device IDs for
- PalmSource devices from inf file
-Message-ID: <aw6L_BO--MXECwbp@hovoldconsulting.com>
-References: <20261128001557.452362-1-adamsimonelli@gmail.com>
+	s=k20260515; t=1796115658;
+	bh=jK3aHy88h7+WPJupcGdNEF8CFB+cfFvHxBEc3kivttc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FZW/B9sx2WyHOdO/YZwBQlSZhKeSUgD5q81dbL1KxXD/bzytGicmd5L2DApg7FOWm
+	 lP3bKESCOLYu/BUpkHae4vHCH9iIvIO+3XB1kBiPWyDK8PivVkabemKY7+iqqkrfFf
+	 S8Ch3KEYfr35FO9Z+/uOT1Jj6WvESUbdMZaJnfy61sX0Hm/x3HyngiUY/gRUcF2BCz
+	 3qfz9hRPaVOVakzSaai7Sf4TjKA9icrFdBU2lnXKYMYWjm3Dro0nsPd0Y0QO1cNLte
+	 fFVn5/VxGUWZru5uS1n4SWrr1pa61+22n95uTejIytplQ5rKutXghlveGVuzDA/kzi
+	 Chh7OS2utGBPQ==
+Message-ID: <sashiko-outbox-242904@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix
+ IRQ storm
+Reply-To: sashiko-reviews@lists.linux.dev
+To: jianfeng.gao@intel.com
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+References: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 09:00:57 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,36 +59,107 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128001557.452362-1-adamsimonelli@gmail.com>
 
-On Fri, Nov 27, 2026 at 07:15:57PM -0500, Adam Simonelli wrote:
-> PalmUSBD.inf from Palm Desktop 6.2's driver defines two PalmSource 'devices'.
-> 
-> Vendor ID 0x13e8 in the inf file indicates PalmSource as the vendor.
-> 
-> PALMSOURCE_DEVICE_1_ID (0x0600) appears to indicate PalmOS 6.0 Cobalt. No
-> devices were actually released with PalmOS Cobalt, but a development ROM from
-> a Tungsten T3 made its way onto the Internet. This ROM can now be loaded and
-> booted into RAM on a T3, which once loaded, the T3 now presents this deviceid.
-> 
-> PALMSOURCE_DEVICE_2_ID (0xff00) is also defined in the .inf file, but there is
-> no known device or ROM with this id for PalmSource.
-> 
-> Signed-off-by: Adam Simonelli <adamsimonelli@gmail.com>
-> ---
-> Changes since v1:
->  * Fix compile error when changing from 
->    PALMSOURCE_DEVICES_2_ID to PALMSOURCE_DEVICE_2_ID
-> Changes since v2:
->  * Add note for what changed in v2
-> Changes since v3:
->  * Fix up commit message
-> Changes since v4:
->  * Don't handle PALMSOURCE_DEVICE_2_ID
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: typec: tipd: unbalanced disable_irq() on error in
+  tps6598x_resume()
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] usb: typec: tipd: shared IRQ line globally disabled in
+  tps6598x_suspend() [1]
+--
 
-Applied with a slightly edited commit message.
+commit bad1fa24a640cc758aca2387c46de94a7477d077
+Author: JianFeng Gao <jianfeng.gao@intel.com>
 
-Johan
+usb: typec: tipd: mask interrupt across suspend to fix IRQ storm
+
+This commit disables client->irq unconditionally in tps6598x_suspend() and
+re-enables it in tps6598x_resume() to prevent an interrupt storm when the
+parent I2C controller suspends while tps->wakeup is false.
+
+> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+> index 67471c363a687..28a4f60629dfa 100644
+> --- a/drivers/usb/typec/tipd/core.c
+> +++ b/drivers/usb/typec/tipd/core.c
+> @@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct=
+ device *dev)
+>  	struct i2c_client *client =3D to_i2c_client(dev);
+>  	struct tps6598x *tps =3D i2c_get_clientdata(client);
+> =20
+> -	if (tps->wakeup) {
+> +	/*
+> +	 * Mask the interrupt before the parent I2C controller is suspended:
+> +	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
+> +	 * whose register reads then fail with -ESHUTDOWN, producing an
+> +	 * interrupt storm until the noirq phase globally disables interrupts.
+> +	 */
+> +	if (client->irq)
+>  		disable_irq(client->irq);
+
+[Severity: High]
+This problem wasn't introduced by this patch, but calling
+disable_irq(client->irq) here globally masks a shared interrupt line at the
+interrupt controller [1].  Because the driver requests client->irq
+with IRQF_SHARED, masking the line across suspend starves any other devices
+sharing the IRQ during their suspend sequence and prevents them from waking
+the system.
+
+> +
+> +	if (tps->wakeup)
+>  		enable_irq_wake(client->irq);
+> -	} else if (tps->reset) {
+> +	else if (tps->reset)
+>  		gpiod_set_value_cansleep(tps->reset, 1);
+> -	}
+> =20
+>  	if (!client->irq)
+>  		cancel_delayed_work_sync(&tps->wq_poll);
+> @@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct =
+device *dev)
+> =20
+>  	if (tps->wakeup) {
+>  		disable_irq_wake(client->irq);
+> -		enable_irq(client->irq);
+>  	} else if (tps->reset) {
+>  		gpiod_set_value_cansleep(tps->reset, 0);
+>  		msleep(TPS_SETUP_MS);
+>  	}
+> =20
+> +	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
+> +	if (client->irq)
+> +		enable_irq(client->irq);
+
+[Severity: Medium]
+Can an early error return in tps6598x_resume() leave client->irq disabled?
+
+Before reaching enable_irq(client->irq), tps6598x_resume() returns early if
+tps6598x_check_mode() or tps->data->init() fails:
+
+drivers/usb/typec/tipd/core.c:tps6598x_resume() {
+	ret =3D tps6598x_check_mode(tps);
+	if (ret < 0)
+		return ret;
+
+	if (ret =3D=3D TPS_MODE_PTCH) {
+		ret =3D tps->data->init(tps);
+		if (ret)
+			return ret;
+	}
+	...
+}
+
+In particular, when tps->wakeup is false and tps->reset is present,
+tps6598x_suspend() now disables client->irq and asserts reset, and
+tps6598x_resume() runs tps6598x_check_mode() over I2C while the chip is
+still held in reset before de-asserting tps->reset.  When that read (or any
+resume I2C transfer) fails, client->irq stays disabled so Type-C events are
+no longer serviced, and later suspend cycles call disable_irq() again and
+increase the disable depth.
+
+[1] https://sashiko.dev/#/bug/linux-c47210b1-54f4-4549-9e9f-d91fbab89bb8
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201084650.3697=
+134-1-jianfeng.gao@intel.com?part=3D1
