@@ -1,115 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120664;
-	b=1mPngf1+pAxcufN4KIR1Rs7+1M8M3m0QAxnfY0LlueWa8RmG7q5Ms2RKC7HSFvFAwvzy
-	 YSoJZUwbBXILjuna8YoiGpPiooJEwfoh23GgXBp8kqLJNRmrZtP9rkzKru75tPEaS7ycx
-	 11oCp6Y51RYINBuxuyokWgZETR3pHRfdai/al/QKCvU/uObJLZWThvc4alpmMmmEtpYMr
-	 gYEKIvbeokQmyc0zHv9G/Xj73JzN7zskTyJXXDxCTuKc2EgZtTPytH/+lEFXkSYBHvIsj
-	 zxnE9/wVZmsUJ11/utwH+W9Ry83jE6CNWwyNw9sFYaDh2WStkiKQ5Ws7ihUeNnxncMw==
+	t=1796121385;
+	b=qeu+tNz1LsdhWXWsaPqY/pdM6xdgXeEQCcn6y+n2OW7ylWstmL+kRvyt3eyWXc8MJIlz
+	 XXnvVK5V2typ/1FDQ76sFp4UfVY9EXl+GRCrWJUHvU+OpjleiOiTjhpFeDPykFz+I7jca
+	 72V0Ce0vxYshmS46jGZdSTNcrjlg4La3XwqBSn4X/GpAur41cDhL4dW8Q7fb6Mp66cunr
+	 MllUfy0fJWKvc9h2h2nar4sbdprjIItgKszea1iQv41dhjRoIgFxLYhgR71AKQzPl9VUV
+	 n6oXOMtvP4MXeFokvP3+GVtYCZmPjKORdoIKziBG1VnWTmCN5QqEzb51vV7M7qsedtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120664;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
-	b=ZQNpDaKlYGXdS1SydtT0cmZwaqG6hjrp6GLpsJDc2BWru8UVTUqHct8XyD5VVjAUYF2o
-	 rIJlzvI/wSQth0ZJ3LrHJKmUlKui6QTElk4j8UKfkHrG751j+gh6S9fPJJXkYze97R7Pd
-	 zyHpfJpfvLghik6tozHRiD3gktrdtcL/B7hEbRufaR/pQfIUcgV1rWTwEQTKk5nEwxv8R
-	 lOFKtqp5yd5CRT7Z7EUpiUZHz9tF2VOOTzTUd8xz2ChbwWWZKRft9yErXvwMDMZp5UqCx
-	 t7Os3FUfksNYzEX+lWJU4K7cE9gmYUYgQp+WtdzoQe3324kX9oqPGdote6qZvrWWMdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121385;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nAc2USzrEn33KeNfKLg+b/WlubZEtGul21VTPzTZ6QQ=;
+	b=aM9IELTThHfMU0dU3uZoWbaYKFVibGLT2j+2DDIl7SYCUU24GVHIAbYhsDbRfSyd0JXK
+	 iW9qOGKjRoj3XxpvrsXAQazURJEP1EGEjkEk+lXS2ahb8Zd4qrYq//4ywZ4uk4h28MNUb
+	 ZccQUlsA4EcNX6CjERBKg1i1AN4m+JRq32MB7hiYww9wzpTNi9NJVJ4Y3kLgMoksnAPpu
+	 wcYf203yEXjJ8FO/3x4Zfz5VQvPteuv6hE+Vvx/UilVkptR230Q5PIQ+tgUcTNL9HDGUL
+	 4Jl6uNkX/wnyG4/JKdskPMTasrqBhr0Gu8np67ZekLHUgiZzE7VbtR+F1dNsO0soOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="vA23+/gG";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="vA23+/gG";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yc/SV5k1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5D5606A32D;
-	Tue,  1 Dec 2026 10:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5D5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CA7606A32C;
+	Tue,  1 Dec 2026 10:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA23+/gG;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA23+/gG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 626D322304;
-	Tue,  1 Dec 2026 10:24:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
-	b=UA6msm+ZCqMExn27SI/YAjzN+5tSPEEpms6E58UvpKwq99fuC6LGT/PrM7CXw6zKT2o/VF
-	3kZ+YsBJ2Ff0WLv6VrbPnWWnlCAmtP2AXZxXV8X7i3AAXtoznNS7bOLHG0GyS6FHslw0xi
-	gZg4Tm4KfQa9U4qFhZKSIpcQK4ce8Rc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120662;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
-	b=vA23+/gGQNWQP51H/ReUKospNyC/PbBOvQLOA/2ADlYTR1jRWji4NH8wIiEoGKmIzj39GT
-	qc/g5ybSV7X8zzBw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
-	b=UA6msm+ZCqMExn27SI/YAjzN+5tSPEEpms6E58UvpKwq99fuC6LGT/PrM7CXw6zKT2o/VF
-	3kZ+YsBJ2Ff0WLv6VrbPnWWnlCAmtP2AXZxXV8X7i3AAXtoznNS7bOLHG0GyS6FHslw0xi
-	gZg4Tm4KfQa9U4qFhZKSIpcQK4ce8Rc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120662;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
-	b=vA23+/gGQNWQP51H/ReUKospNyC/PbBOvQLOA/2ADlYTR1jRWji4NH8wIiEoGKmIzj39GT
-	qc/g5ybSV7X8zzBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1F14D134E9;
-	Tue,  1 Dec 2026 10:24:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id wybCOlWgDmtjSgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 10:24:22 +0000
-Date: Tue, 01 Dec 2026 11:24:21 +0100
-Message-ID: <87mrqpz4bu.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Flavio Giacchetti <flv.giacchetti@gmail.com>
-Cc: michal.pecio@gmail.com,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	regressions@lists.linux.dev,
-	regressions@leemhuis.info,
-	oneukum@suse.com,
-	tiwai@suse.com,
-	perex@perex.cz
-Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB audio probe on Fedora 7.3.4
-In-Reply-To: <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
-References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
-	<20261125203211.76029bf0.michal.pecio@gmail.com>
-	<CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
-	<20261128064331.7324a947.michal.pecio@gmail.com>
-	<CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yc/SV5k1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2391F00899;
+	Tue,  1 Dec 2026 10:36:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796121385;
+	bh=nAc2USzrEn33KeNfKLg+b/WlubZEtGul21VTPzTZ6QQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=yc/SV5k1XDS2j2L+1d8YkXsB1xKk3wZHgD0rlihd2m3smCQae6r8VBJKGGoyUcbWR
+	 Gel0CToWKzemxqrD/IhzVl9xNQ8jY+QFPXDOHOQgHocrEjPHb3EoL7O2FT2XFd7i0q
+	 t9NpQXSasY70JjrQ1pp3Ip3nXBaLPxVUbk2PSFgs=
+Date: Tue, 1 Dec 2026 11:36:22 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org
+Subject: Re: [PATCH 17/19] usb: renesas_usbhs: unlink the URB if it is not
+ queued
+Message-ID: <2026120111-doorway-t-shirt-f071@gregkh>
+References: <20261027-llm-usb-v1-0-b9751ddb9c7c@linuxfoundation.org>
+ <20261027-llm-usb-v1-17-b9751ddb9c7c@linuxfoundation.org>
+ <sashiko-outbox-186834@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -118,63 +54,99 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,vger.kernel.org,lists.linux.dev,leemhuis.info,suse.com,perex.cz];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-186834@kernel.org>
 
-On Sat, 28 Nov 2026 13:37:17 +0100,
-Flavio Giacchetti wrote:
+On Tue, Oct 27, 2026 at 03:27:21PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
+> - [High] usb: renesas_usbhs: new_udev leak in usbhsh_urb_enqueue() on queue push error
+> --
 > 
-> Hi Michal,
+> commit 3025db27a621582451ab2718c744f405f863e1c5
+> Author: Josef Bacik <josef@toxicpanda.com>
 > 
-> I checked the historical kernel logs for both questions. The same X3
-> (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
-> interface 1 on these Fedora kernels:
+> usb: renesas_usbhs: unlink the URB if it is not queued
 > 
->   7.2.15-200.fc44: 4 boots
->   7.3.3-200.fc44: 10 boots
->   7.3.3-300.fc45: 6 boots
+> This commit fixes usbhsh_urb_enqueue() to unlink the URB from its endpoint
+> and detach the pipe when queueing fails, preventing list corruption and pipe
+> use count leaks on enqueue errors.
 > 
-> I found no disconnect or re-enumeration of the X3 in those boot logs,
-> and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
-> was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
-> high-speed comparison. I have not yet reproduced the failure on an
-> upstream build or identified the first bad commit.
+> > diff --git a/drivers/usb/renesas_usbhs/mod_host.c b/drivers/usb/renesas_usbhs/mod_host.c
+> > index 0652525d06fec..bdec4eaf34027 100644
+> > --- a/drivers/usb/renesas_usbhs/mod_host.c
+> > +++ b/drivers/usb/renesas_usbhs/mod_host.c
+> > @@ -987,7 +987,7 @@ static int usbhsh_urb_enqueue(struct usb_hcd *hcd,
+> >  		if (!new_udev) {
+> >  			ret = -EIO;
+> >  			dev_err(dev, "device attach failed\n");
+> > -			goto usbhsh_urb_enqueue_error_not_linked;
+> > +			goto usbhsh_urb_enqueue_error_unlink;
+> >  		}
+> >  	}
+> >  
+> > @@ -1020,14 +1020,22 @@ static int usbhsh_urb_enqueue(struct usb_hcd *hcd,
+> >  		ret = usbhsh_dcp_queue_push(hcd, urb, mem_flags);
+> >  	else
+> >  		ret = usbhsh_queue_push(hcd, urb, mem_flags);
+> > +	if (ret < 0) {
+> > +		usbhsh_pipe_detach(hpriv, usbhsh_ep_to_uep(ep));
+> > +		goto usbhsh_urb_enqueue_error_unlink;
+> > +	}
+> >  
+> > -	return ret;
+> > +	return 0;
+> >  
+> >  usbhsh_urb_enqueue_error_free_endpoint:
+> >  	usbhsh_endpoint_detach(hpriv, ep);
+> >  usbhsh_urb_enqueue_error_free_device:
+> >  	if (new_udev)
+> >  		usbhsh_device_detach(hpriv, new_udev);
+> > +usbhsh_urb_enqueue_error_unlink:
 > 
-> In the meantime, would you and the ALSA maintainers consider a quirk in
-> snd-usb-audio limited to 041e:3264? The setting I have been using is:
+> [Severity: High]
+> Can jumping directly to usbhsh_urb_enqueue_error_unlink when
+> usbhsh_dcp_queue_push() or usbhsh_queue_push() fails leak the newly attached
+> new_udev slot in hpriv->udev[] and leave a dangling pointer in
+> new_udev->usbv?
 > 
->   options snd_usb_audio
-> quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
+> When the first URB is submitted to a newly connected device at address 0,
+> usbhsh_urb_enqueue() allocates new_udev via usbhsh_device_attach(), which
+> claims a slot in hpriv->udev[] and sets new_udev->usbv = usbv.
+> 
+> Next, usbhsh_endpoint_attach() attaches ep0's struct usbhsh_ep to the device
+> returned by usbhsh_device_get():
+> 
+> drivers/usb/renesas_usbhs/mod_host.c:usbhsh_device_get() {
+> 	...
+> 	/* if it is device0, return it */
+> 	if (0 == usb_pipedevice(urb->pipe))
+> 		return usbhsh_device0(hpriv);
+> 	...
+> }
+> 
+> Because the device is still at address 0, ep0's endpoint is linked onto
+> udev0 rather than new_udev.
+> 
+> If usbhsh_dcp_queue_push() or usbhsh_queue_push() then fails, jumping to
+> usbhsh_urb_enqueue_error_unlink skips usbhsh_urb_enqueue_error_free_endpoint
+> and usbhsh_urb_enqueue_error_free_device. When enumeration later aborts and
+> usbhsh_endpoint_disable() runs for ep0, it only sees udev0 and calls
+> usbhsh_device_detach(hpriv, udev0), which returns early without detaching
+> new_udev:
+> 
+> drivers/usb/renesas_usbhs/mod_host.c:usbhsh_device_detach() {
+> 	...
+> 	if (0 == usbhsh_device_number(hpriv, udev))
+> 		return;
+> 	...
+> }
+> 
+> Should this error path jump to usbhsh_urb_enqueue_error_free_endpoint (which
+> also calls usbhsh_pipe_detach() if a pipe is attached) or otherwise ensure
+> new_udev is detached?
 
-If that improves the situation, then why not.
-Could you work on a patch and submit for upstreaming?
+This review is correct, I'll go fix this up.
 
-
-Takashi
+greg k-h
