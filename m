@@ -1,169 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146268;
-	b=JS9gJoxIRAznYtNN2fTY7PF4FV1fycyINlowT3gWZ6TDy9qPFbMfTIvHsjW5JOyRKR2f
-	 1+A4jN6Y3pEnlqD+6nnvjNXrpgBmdavoFpuavBcTW8i9TMY27P1ikcqeBqmm9hZTzOgqV
-	 Cj8pP1Ua1mf2/NPrlTOobiDVsHTgYsXQ2f6izpel588rFr6hUepT7OUB7Nc1E/DEF4hbN
-	 2r4AcuXpZUtwgJKX5Zd4+Y4m5CXh0e6jrNhA7Ju91yNfarNuO0Ya6W9ctjdkkQvUTPnxs
-	 Cuz5dR1qLR7spgsnWtscG8w3TjUMfBypkoJ0mnA1gTzUGM1LuNK0hAQbCi0cpxPtYkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146268;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
-	b=5e2nPHktCtwsALxirNclvUVYt/7+B24vYdUfTfbx2zqV7xP7jIgvyDK2ogJzOFUg/gAw
-	 aWWnmSbgY81eIpmt27IPJY1V246vX10D32ACxEyRCOWL44WrTWsiD5g9m5CY+Y0D+K3YB
-	 oEXjClkv9x/b/JLoaHM0xbMTFcCxutgYI5VQw1/SN0vfYdh89v+DBicB7w13AutWSPsdz
-	 KXIxAkkigb0snPFD+HE6uQfgyewPPpLk15hNj9AsjnU1aP37o1QS/fYp9sdgx9GlqSY2i
-	 zM12iYQ1wePZk7Wp0uqkru5SC5wl+xT+2HlO9CHXniwqj1FxCAWxZUQKnhluPIEhRMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.jp;
-	spf=pass smtp.mailfrom=outlook.jp;
-	dkim=pass header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=Y2HAZB7w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.6
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010006.outbound.protection.outlook.com [52.103.66.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796146561;
+	b=wF6QtDUk4x+LYIo/8UlxJlJCPOG81Fu23dUu3e20dAgIEPveFdjidrdqqlku0ITNBxh1
+	 KnHJxUgZi85bAj0QToQ+LbhTxmWsLEiiS4uuBfhTSTwXWZAETRRd6kjN2HAKDno3w18LX
+	 M6yXKVdeDWyx+Jbv5Us4S2r50zrKeJ5GkgLEDsmOuBhdVuV3YPlVUdxS1U5KSfR5DFRHK
+	 0Vf9joxjlhJws/HHcno9uxT0y9dAnZBFXimYkToy0e+HSPRtreCpIiHWTm5INMeuUL8Pa
+	 YWiG1PxTJDRj5PgAXfuxbCwivUTnfStgQo6PYYDRjd9i1FM2rqIi/Yno/f5qojnR/uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146561;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UNoGqrX6L1eFr2fNyeF+tW8mlYlgvo2C/oITZD/jjrY=;
+	b=A/4f9vTGGq9H6hodou2qHI3zavFiKACaAkrYdMNmWpP4l+CyZsPr6HXPNcmr6sKsZG0Y
+	 UspF0uIptqgsi+pb1DIWQSzuboB4IMvqor5LeSdyMk2PhEc/aDzAEI4XhQVhqx6vMqWjO
+	 gGah4uR34xtid3B/CE4rI2fSUqLhMwVTfG9heTCW0MB9ESUGJk03XOS5Y/lHVfHvoikTz
+	 QJ7lmMga6LvmHPWAMWSWyy3pKAeXhXrNFhHfpdfYjAWjY9ScGgglVqp2IJy7TPY7yGZMz
+	 Xwmy3tgKVZGn8BlO2X3906EPuzFAGEAv8Il8WaBU+VjMmKxpg1hFBfx0dnWk+gv8GiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IsS3NZM5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OpAS2bSO;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DDD0606A31A;
-	Tue,  1 Dec 2026 17:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DDD0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B329E606A320
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 17:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B329E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=Y2HAZB7w
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aMm77dluie7zjyY30/YWuM25fcrksQ7/tr68Gu03vsYdxHXGGuJdi0VqdJoEYJ4rgL3k2uhHusesWZYlF7ow63jSBc8jajXRWKtI28X/4YsJ5A7brvKNUXmtn1pfFxejh2hgBN+NEwyihvMLKo0p13nbdByBSqMUFIkPXPmxKI/q7tWJAAKwfRVL+rT1aT/11QrZ0pPcYwc2Zd+JJubNnAsGdyVuThmZ23KfZKfOXqJ4M9pBCldv6vwtjzApHfpM25SDWwhkSafQ7qLXszRld1RlKhX+QHbPoXzXbb/kYvaVZ4BewT+ACLRqHBtluw2fsk1F7yUzDd4VRm0CUtVgIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
- b=a2F86Cods6tvuZEHwRfGucYRG7g97PWwi7m8ATy88gnCkLsCFhkhDoi3Kb4YuhaSPUwSLrNSaz9gNghVVWBe4D5hFgcMq9ouqdYwVqfPt98gwaBuTiLYKfe1PljfuA8DBVV/cp+dXyQUwb7byqvEPInosH01cYZM1cspu+oNAT8GitvNEUdw1D9ZDiWrvB+yCGq6F+s+cT/nro5AsJuzFzvAEd/PSjXR3oranoZZQeIcpoOlVEjMzkWauE7l1+oPvMJsiC8K8evpGIw2666I03dXeU8dsgO93x/7EM8TO+sYrvH6GCWmhzC2qTftDLk96HAVDZLC7Q+PsLfPtIi0rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
- b=Y2HAZB7w7iP31ARhSSOWm9H7hbr9jKZO2GdWmut9nGmux7XkkH1amcELyjpnzr5BDc0qUFz6opwoexzhXI+9b3LyxmSNwxf297ZG0I6zjRgUwmujZXQ9ttjZS4rk08xIoYUXYEXP/r2zSID+qpK5ssO1DfOh2hsUzMEDURIWCtfn9cNEwamVHSgv4NMwkOS7bro7f9luq/Ph5oUXo5pMtIIe4wGk4QpgDj8nv3KWV14cpOKY+EVsBIghQaIQCZrX4O4xX8F8NpSqmWOagvNRNzwaYkkejBvWgcSBXo2dzpHKtlV3916IauoT6WcnrjvBOniqQ0qlJYuLZtrw2I/6NQ==
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- (2603:1096:604:388::11) by TYYPR01MB7760.jpnprd01.prod.outlook.com
- (2603:1096:400:118::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:31:01 +0000
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b]) by OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:31:01 +0000
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-CC: syzbot <syzbot@kernel.org>, "syzkaller-bugs@googlegroups.com"
-	<syzkaller-bugs@googlegroups.com>, Aleksandr Nogikh <nogikh@google.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Michael Grzeschik
-	<mgr@kernel.org>, Neill Kapron <nkapron@google.com>, "Frank.Li@nxp.com"
-	<Frank.Li@nxp.com>, "hhhuuu@google.com" <hhhuuu@google.com>,
-	"kees@kernel.org" <kees@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "meatuni001@gmail.com"
-	<meatuni001@gmail.com>, "panjunzhong@linux.spacemit.com"
-	<panjunzhong@linux.spacemit.com>, "syzbot@lists.linux.dev"
-	<syzbot@lists.linux.dev>, "xu.yang_2@nxp.com" <xu.yang_2@nxp.com>
-Subject: Re: [PATCH] usb: gadget: uvc: check endpoint enabled state in
- uvcg_video_enable()
-Thread-Topic: [PATCH] usb: gadget: uvc: check endpoint enabled state in
- uvcg_video_enable()
-Thread-Index: AQHdgbm7fgim+DcMV0CcP1K7nhgBGQ==
-Date: Tue, 1 Dec 2026 17:31:01 +0000
-Message-ID: <20261201173031.51356-1-tkdkei@outlook.jp>
-References: <8fff0312-bd04-44e4-8df3-b60d3bc849bf@mail.kernel.org>
- <2026112056-smite-glowing-bed5@gregkh>
-In-Reply-To: <2026112056-smite-glowing-bed5@gregkh>
-Accept-Language: en-US, ja-JP
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS7PR01MB14363:EE_|TYYPR01MB7760:EE_
-x-ms-office365-filtering-correlation-id: 20db1f22-f598-4088-bfe9-08df4fd0de52
-x-microsoft-antispam:
- BCL:0;ARA:14566002|4140399003|25010399006|24021099003|19110799012|8060799015|8062599012|31061999003|38102599003|41001999006|25031999004|15080799012|12121999013|1602099012|10035399007|40105399003|52005399003|102099032|4302099013|3412199025|440099028|26104999009;
-x-microsoft-antispam-message-info:
- =?utf-8?B?NlVsYjNTZHZnbE1MTTVxL3Y0YVZhVURabU1ldWpsYWlGVTJpaUJVQW1NUEQr?=
- =?utf-8?B?UHRoZnNIb2JIRWVTa1lPK1grbGlBTTMwV2g1eTRpZnArTHJKMlZFUlg1a0cv?=
- =?utf-8?B?QXJqeHRtZmpXYlhwSG1XVi9wWkJvL1dQWDJSZzcyc2pXVzFrNVhrdEExOGlz?=
- =?utf-8?B?dUgxc1hhWkloQkZEaHplQ1Y3c3FqYXVXZ2ptVFlZekZGQk1IOWhQL2ZGd29q?=
- =?utf-8?B?S2p5N0NMMW5Ub1VabzhwQ2p6SXpvWU9kai8xaWgvaVRuS25iazdURFJHbVJv?=
- =?utf-8?B?N0JvVjRtSlVZb2g3cGZLeHVVc2p4TnRKNnpSVWpIbHNGb2w2Y0o5M2RNNUhk?=
- =?utf-8?B?WjFDUUFYckVoeE5PajdXcW5ENWIrWXIzTDh5VVk5TVpLVjBheVdNS015QTZz?=
- =?utf-8?B?SjFjdndIWHByenkzK0ZjZ3FrOHJLSm9HdUpTZFk0NFgzLy9xK20rdE43dDlB?=
- =?utf-8?B?czFXR1FzM0cxQVpSMTdXallzOGFYZG5SSDZzaUMrWlIxVlpTdVVvcEpDcDdp?=
- =?utf-8?B?NXdtZVBtd0JDTldPMVcrL2xWMnJ4b1Qra3RFbnJVa3BUT0tWWGN3aHdtZ3c0?=
- =?utf-8?B?S1lia0lYWFFpQm9tYzFnV1BQVkd3aW8xZUYzdFhCNzZGeGhPQUZsWWdkOW1k?=
- =?utf-8?B?TytZV0Y0eDRqTy8rSWV6ajd4T0UxSEpBUTJCQ0tucy9iU05Xc2JKNGI3cXE1?=
- =?utf-8?B?K296YTVlT25oVWVTYXNtTEExYTdDRHVDZ3RucGthNmYzS1Z6N0RwOWF1MVRL?=
- =?utf-8?B?d1QxcGo5cGFIYXorUWlvbjBSSkFIbEUxZFNicjZnZjlRK3dMR3gySlExUStF?=
- =?utf-8?B?VnVPVW5UNUF2U3BmcWJaSFlvMEpwQkh3Vjh6ZEQ0cDQyTXBvRUZ0am5ESkFn?=
- =?utf-8?B?ejVuNDJFc2tJa1FrOC96ZE10V21XeElwM1Q1cVdZWENZaGU5WXFURFR2YXRh?=
- =?utf-8?B?a1o3Nnd1NXZtYk1yUllCYVBBWVpSLzJWbEtVcXZ0emt3U2YyajZIUHhjNEQ5?=
- =?utf-8?B?UHJEQ1BKdnJ6bGF0OUtUZ2NhY2VYLzU0L0huVkRSMDJHZmRycTNxb1RHUzlN?=
- =?utf-8?B?S0pYWGdWYnlJSnErcFVSN1FCRnN6UlNjYXlaL3hlaVdXcjdnZ1UrMko4SE93?=
- =?utf-8?B?NUQ5aElIbGVJRkNvbGpsMGtSYWNPa1dHeU9XblJLTkozRmg0K2dmZG40UkdU?=
- =?utf-8?B?WS9oT2crVjNHMi9ZZWFYQnhlS3FnVlhyc0huMVBHZDR1SFJibm1wWlpROGh1?=
- =?utf-8?B?ck9YaDhzOTduTHdhVmtraHplb3pqVXA2eWQrTHV4V3J2YmRLZUZyZUF6NXh4?=
- =?utf-8?B?WnRBM1dIU1VKcUlDaEUxNGRFOVVFbUpCSFhYQmd2NHBtZmk3K29YTXZ1MVBa?=
- =?utf-8?B?MXpTc1paeGpXRTFqZ1V4NE1aU2oyZWdKTXV4YXYwUzd3MXAvTXpPZGFpbHll?=
- =?utf-8?B?RUVROTdZQ3dyd3BwV0RKS2dPWEhuNmhUcWdtMmF0ZzNCUWJhRU1wN21TMkNH?=
- =?utf-8?Q?BSR83E=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?WXFNK2RqRFE3SEE5TTZQVmwxdkNsc2hBSWVQdndTOXVDSHpHWE9FV1IyUE9I?=
- =?utf-8?B?aWNyT295bEIrbEFucFRHNHFoVS9jcU1LL0hVbmo3Q3lPMnAxcnNGLytxUWxj?=
- =?utf-8?B?LytNbXZoZUFEOFVlQlZhelNraGI0TjgwYlFmNmVFbmFrMmFRa1JPdURWRlhQ?=
- =?utf-8?B?bU1KVENaZGRRNlM2WGlUdkQrYVVEcGNQemtReTBWNjNyVHovRG5ZYWpMaTlG?=
- =?utf-8?B?bGVjQWZENTBXTDhYeFRkYStHL29nS1VpODNDMG9GcVZYOHNobHowek5kYVUw?=
- =?utf-8?B?QjhEQVVFV3VkYVMyZ0xXMW9lMUhQM04vWHQ1NmJhaUpKQ1Y0R0NadWpETTZW?=
- =?utf-8?B?dnhXU3dNckMvZ0lhSDNqeWZNS0dMSmI0T1BwOWFibTBRV1ArbWFhQml6MkN6?=
- =?utf-8?B?RzA2NEEzZDFFQXR3cU5yWXpLdktrSFlOZXlkcHVrcldrcWduMnZ5NzBRczJR?=
- =?utf-8?B?Mkg1Y1ZqRkZHUlZveGROOU85L1VSUzE5REtRazdaREdKbzYzTEZYdjVENW03?=
- =?utf-8?B?OFRnWm9ndk81TkRTMnlLQXhFK3Y1OXRRY0dmdWh3TTFoVTBjMkcxTHM2M3lW?=
- =?utf-8?B?ZkhTRWYwR1Qxbm1yUFhyU3VJblp0YUVUZnoyTjB3OHRGY2FPUXBXOUVBQ2JZ?=
- =?utf-8?B?a1lpTmY3SFB1M1VFeXlVUmNUdSsyNlBDOWs4STNIZ25XcDdpakVPbFZ0SjB2?=
- =?utf-8?B?QzgzZ0N3MmMrWk9NNllucGN4eFQvMTlqZjBweHFicERLTXR1UkxtVENCazlM?=
- =?utf-8?B?N2JuV3htQzJMeXBzbHlUMTRmUlJZb04rVEtJMUZmSTlkSTM1WmlLZlcwSFNj?=
- =?utf-8?B?MTFPbHBUYjBpYzlFWXhXdENFd2Q4MnRaSEk4RzF1aU5WbE44cjZKS1c4UDJS?=
- =?utf-8?B?UWpwQUVVcjkxRkpPdjEyUUVmNkNBaDdQN0k1NHc2YjNEeDFXaEFyRzF5Lytk?=
- =?utf-8?B?b2x1TGw3Y05TVXNEK0RWVnZ5NncvU0prZ0U5cVo0TEFENWpab1ZlSXMyZFZy?=
- =?utf-8?B?RWZodFZEY0tnL0txdlFrNDh0dDNPZ3YvelV2cEdzZkx3NUtSdURidUZocjlz?=
- =?utf-8?B?b0ZMMTU1RGJVeFJXa2d4L21iR1g4UkdwRVNlV1F3YXhQdWpPaWZ1MW8xTlJV?=
- =?utf-8?B?eTJTTFo0cCtZVEJvYVc0ZTl5VjRxeTdiUFdTamRabWJ2R3RJT3k2UXpIZy9L?=
- =?utf-8?B?bzdzbU1nRXoxcDFMVG1LYWxsZHVwYnZiNUsvdUhnb0NCUEx6cVNKeDcycVpY?=
- =?utf-8?B?N0RvMVFLTi9ENmtZWmNBWkozNVVGMjM1Y3B3LzZUZW5rZFBMalB3d3krbE1F?=
- =?utf-8?B?SUlrZDB0VzJRdFBscE5OQnJuNExYRWNhTjRDOVlBcWNyVGNLT1BuMGRHcXpG?=
- =?utf-8?B?OFBxOS93UnZrWkVYOVBSejNrTUJnVjJWaFJkQkhCSDZTeFZ0dlBQUVlhN0tF?=
- =?utf-8?B?eE90SnEwWVh4RGFDamY4YjBHMC8vQzI3dE1Fc2lidDRQZ1VTSTNNK3BYSXpL?=
- =?utf-8?B?WFRQV1NPVXpDYnhSZDUxSFc1eWVhNHUrTGhyWkFkTzZZa1NCeHM5YjlSZUhP?=
- =?utf-8?B?RmF0amMyKzM4Ty9lSlNhSm1DVUpKRzVDWkV5ZDFXbVI4eGZSRFBQZmtPZ2F4?=
- =?utf-8?B?RTJMRFRrNmdaTFFsekovN1BpY3RrWUtGYXg3YWVLNDFQeWtGY2tuWGpNV3A2?=
- =?utf-8?B?dFJqbTNZUmtBUVhiQVpJNGJrVjJJR00vWUp2bDgwenRnME8vT0NXTVJuU1cy?=
- =?utf-8?B?dGtERi9xZ215UEdxMHkya0F5cjRiWUtIMlpsblpyaWxDN0Nxc3BXdm9YbDdZ?=
- =?utf-8?Q?brQnRRu+b0HZo1ewWVsMq4PnBO1ea2o3wrGbs=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <34B24A4E9E00FF4FA8ECB2C658C2482E@jpnprd01.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IsS3NZM5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OpAS2bSO
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1H2qjJ2263371
+	for <linux-usb@vger.kernel.org>; Tue, 1 Dec 2026 17:36:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=UNoGqrX6L1e
+	Fr2fNyeF+tW8mlYlgvo2C/oITZD/jjrY=; b=IsS3NZM5gfug9OLJLrIvqBAOirw
+	k1utdfqzRTcyZisMeo1nyR6c8zIZ4RQba1vD/vUj9kANvzcxyzrca/Vc3tYZ3Fal
+	Qp89ay1QBiuMW9gJu3QVcdTnAl0obQ9OHBqQQtDrRknVE/Ltj3/wQH2pQk4ajaVu
+	zSY7ujjJnQe7dIoTe9fQ5u4B+FZaL+iSDMAXfmIVbvHczwLHI9uTm3H2wVpIYTfE
+	2Brl51aTB3Gr3ZvcL5YbFT0htTTvVpQcegJxd716dmdL9afcNMdNbxiGaR4/WHZA
+	xlAZuuU/G61J9X0Cb93yu11ndWNUTouP2+5m+NEwSUzSIaKwu8Wv+plB5cg==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja29vg5g8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 17:35:59 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2ef6a9f18so6876124137.2
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 09:35:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796146559; x=1796751359; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UNoGqrX6L1eFr2fNyeF+tW8mlYlgvo2C/oITZD/jjrY=;
+        b=OpAS2bSO5arhfsBHB1vnAtkLIdYDb4UkwPh+vV9S7sa77ziAk37C3aZPhXqqOzgj55
+         Kh5iPmVoz7FOzpYmirZVv1UmuQiBdkj3Zp5pMkzHN1YN6NgJuQRwiSjHQ+afI9NDq+ud
+         JKGGXD7iYnj+DMtUZSiQXVqzjxWVnWtaXaPdXOHNIk9X87fb/7njH6RkBehjXuPULi33
+         6LH+JseGyXDe3deOAPtAo0cighPnrOYONAKUtScEQ0bzEqwijU9Ti5D3tPvGrl7pw+GY
+         T+WOjEMgL7kiSaLRJx5QCzn8K4UcBIrJelFFEsYgKcDwLdqsEcngqv/6UAWKTukONaoV
+         jaSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796146559; x=1796751359;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UNoGqrX6L1eFr2fNyeF+tW8mlYlgvo2C/oITZD/jjrY=;
+        b=KSibuolmWdR4b9QhIhs7sunhs7RW5Wxdbf+RBqiN1q52lbdhR/dYnd/Zr9ebedByE9
+         H9ZPNtR8TPrwvS0thw7QjGQgkgje2kBnBSZhAD4juF/+WUEsn6NrBViXB6h91j4RlCaj
+         HhZ3Qq8b6PdWRUpiYXs+rpB7MbofyBmFIQsXs7v5s/TkCINuHSwiu7Vp5zhk7grUbqN+
+         pfhK106xTNvlLvO1QxvAE9wx9vSo86vcvWqpnR2LdvY8NI5TgtUhE4jEzoKku3BUQWPe
+         HYDR8R83dkTC7RlQO1rDhIoSYMtuYYOiCRTQWJqNp2mE7nYTHkJFzmrEKYDxXxmdRUw3
+         on1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHiP8fao6qVunN+l6lNIFQehx0bluLfKLQZsdU/ibP0QaqoS+QOAy15LqHNzBhQCwBx9MUPiA618rQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Y0o34CsQGGktih5whWFI4lemQSOWMOqOBzmoWFdThdICvIwSX
+	rY/SIZQH1jbOTS0/1iz17PFQZykhPNltcEWVKLFk46sTphiOxVXsH/ls9hufogyFXQ2NyIuaxDX
+	DCAvW/MVOLQHnx7fYdM6/JZla9cA6R5rFd06uht6hPfEYHbMOrABkFUi0aQtJQl4=
+X-Gm-Gg: AZFdTZcObK56SRI6OuV+ph3LElnY/fRv7OJOa9iEV8tDAqp/4Ou/ipxdWjoH2jQMzZK
+	jSyYJvYXjHjdOEAQP73y+wHIK0AgEEoRnr1NAe9lzyk0NWHoTQ1afzyVCx16QJBjLyHjCyqb7cM
+	74BtLrHI6iw5DF5aL6dC6fONhsBJNUIAEBgqYIHcLALhayZuSmLLovxUgfLVH5sw/bHH7Idie5b
+	ZYgG0nfXiGgoFQ0uVLObtVVP8/SpIHLzOJBnmiPHGvBU7mWsRrIpXAL5JWPLRCwFVqRzYK3ljPF
+	0DT2JpnWrEq8HpDgQOfGDwNxN8JutGLq/lXOz+7v8iA9Tp2PFuBFoQF8IIsFM+5ZD+PUaxEY9mX
+	NwDbxrMg6PuCTITKA6NKLKWlcTnDTEVr/HXtIMDFU4SsqFIhF56diCtVzqLAnoyWt+HjC+EP+ya
+	HKkLP0
+X-Received: by 2002:a05:6102:54a1:b0:7c2:7a0:ae28 with SMTP id ada2fe7eead31-7d73966dae9mr25580373137.30.1796146558621;
+        Tue, 01 Dec 2026 09:35:58 -0800 (PST)
+X-Received: by 2002:a05:6102:54a1:b0:7c2:7a0:ae28 with SMTP id ada2fe7eead31-7d73966dae9mr25580328137.30.1796146558074;
+        Tue, 01 Dec 2026 09:35:58 -0800 (PST)
+Received: from QCOM-WFsSr66Fqw.qualcomm.com ([212.136.9.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm339386455e9.0.2026.12.01.09.35.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:35:56 -0800 (PST)
+From: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: virtualization@lists.linux.dev, linux-usb@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Eugenio Perez <eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Vasilii Ianikeev <vasilii.ianikeev@oss.qualcomm.com>,
+        Aiswarya Cyriac <aiswarya.cyriac@oss.qualcomm.com>,
+        Anton Yakovlev <anton.yakovlev@oss.qualcomm.com>,
+        Trilok Soni <trilok.soni@oss.qualcomm.com>,
+        Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+        Igor Skalkin <igor.skalkin@oss.qualcomm.com>
+Subject: [RFC PATCH v2 0/7] virtio-usb: add dual-role virtio USB driver
+Date: Tue,  1 Dec 2026 18:35:29 +0100
+Message-ID: <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com>
+References: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -173,50 +128,192 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS7PR01MB14363.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20db1f22-f598-4088-bfe9-08df4fd0de52
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:31:01.1373
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB7760
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX1C/r9U8GYt9A
+ fXseB8dxkfRBMuUBoqctYo0tgDmftfi1dvLqZgLKni4lOwYtQrAVQYUSliPVRv8+gj2Smg0ev7r
+ bWiTkC5pQcjLx9nlnOrXmnECVfmdQcvZZT90jDWWB1QpMjj6wosZL563yDdaXHEwUyXkXVAWrfg
+ 1SdM5nfUpf9cygoDaMLppQAzVsqe4zyo6vZWohaZ02Z8wReqSVGElgC+f8TQ19IoZUgW43AanKq
+ qrPrQx9DxI8M8rbzBUHIZOc/aOD01ua1YFVCk1NQJ6I0fWgn93oy5nAi/utkI/QDoz13aeGQYhS
+ woTVE69F5kz/pasvYOgyPqPnj4RPP8ptOBe9NsD51LyYrC7LWDmEQ+wEpmUOYhg2Wq6JwLdq370
+ Q82uNCkYUVp/PfbP7UfPsvDhAAxorFkAXU4WhHFspfJQsKqiSyUBaySYdBojtEVBAtnSRw4cwTu
+ SqlMQbNEEaYYxGvI0Kw==
+X-Proofpoint-ORIG-GUID: 4bfjiBiwBs9YaCbqdS6M2ALTwP08EWwn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX1B3VELUpViKT
+ Dqi+JvaRaQWW6PaV7WXdMW+pc41E+/pQ9l4o4o5XLqGM/XUqMk7EMN20hHnvbbaH9vThPoPGFBD
+ /QM5Ic+GOb99JdiqCuH+gLzCimboprc=
+X-Proofpoint-GUID: 4bfjiBiwBs9YaCbqdS6M2ALTwP08EWwn
+X-Authority-Analysis: v=2.4 cv=JvFkP84C c=1 sm=1 tr=0 ts=6b0f057f cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=baISRJ5csSEsXvGxrioA:9 a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 adultscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010070
 
-T24gRnJpLCBOb3YgMjAsIDIwMjYgYXQgMDk6NDA6MTEgKzAxMDAsIEdyZWcgS3JvYWgtSGFydG1h
-biB3cm90ZToKPiA+ICsJaWYgKHV2Yy0+c3RhdGUgPT0gVVZDX1NUQVRFX1NUUkVBTUlORykKPiA+
-ICsJCXJldHVybiAwOwo+ID4gKwo+ID4gKwlpZiAodXZjLT5zdGF0ZSAhPSBVVkNfU1RBVEVfQ09O
-TkVDVEVEKQo+ID4gKwkJcmV0dXJuIC1FTk9ERVY7Cj4KPiBXaGF0IHByZXZlbnRzIHRoZSBzdGF0
-ZSBmcm9tIGNoYW5naW5nIHJpZ2h0IGFmdGVyIHlvdSBjaGVjayBpdD8KCkkgdGVzdGVkIG9uZSBz
-dWNoIGludGVybGVhdmluZyB3aXRoIHRoZSBjaGFuZ2VzIGluIHRoaXMgcGF0Y2ggb24gYQpSYXNw
-YmVycnkgUGkgQ000IChkd2MyLCA3LjAuMC0xMDI0LXJhc3BpKSBhbmQgYW4gQXZhb3RhIEExCiht
-dXNiLWhkcmMsIDcuMy4xLWVkZ2Utc3VueGk2NCkuIEVhY2ggdGVzdCBtb2R1bGUgaGFkIGEgdGVt
-cG9yYXJ5CjMwLXNlY29uZCBwYXVzZSBiZXR3ZWVuIHV2Y19mdW5jdGlvbl9zZXR1cF9jb250aW51
-ZSgpIGFuZCB0aGUgZmluYWwKdXZjLT5zdGF0ZSA9IFVWQ19TVEFURV9TVFJFQU1JTkcgaW4gdXZj
-X3Y0bDJfc3RyZWFtb24oKS4gQWZ0ZXIgdGhlIGhvc3QKc2VsZWN0ZWQgc3RyZWFtaW5nIGFsdCAx
-IGFuZCBTVFJFQU1PTiByZWFjaGVkIHRoZSBwYXVzZSwgYSBzZXBhcmF0ZQp1c2Vyc3BhY2UgdGFz
-ayB3cm90ZSAiZGlzY29ubmVjdCIgdG8gdGhlIGJvdW5kIFVEQydzIHNvZnRfY29ubmVjdAphdHRy
-aWJ1dGUuIEJvdGggYm9hcmRzIGxvZ2dlZCB0aGlzIG9yZGVyOgoKICBVVkNfUkFDRV9XSU5ET1df
-T1BFTiBzdGF0ZT0xIGVwX2VuYWJsZWQ9MQogIHV2Y19mdW5jdGlvbl9kaXNhYmxlKCkKICBVVkNf
-UkFDRV9XSU5ET1dfQkVGT1JFX0FTU0lHTiBzdGF0ZT0wIGVwX2VuYWJsZWQ9MAogIFVWQ19SQUNF
-X1dJTkRPV19BRlRFUl9BU1NJR04gc3RhdGU9MiBlcF9lbmFibGVkPTAKClN0YXRlIDAgaXMgRElT
-Q09OTkVDVEVEIGFuZCBzdGF0ZSAyIGlzIFNUUkVBTUlORy4gVGhlIGZpbmFsIGFzc2lnbm1lbnQK
-b3Zlcndyb3RlIHRoZSBkaXNjb25uZWN0IHN0YXRlIHdoaWxlIHRoZSBlbmRwb2ludCBzdGF5ZWQg
-ZGlzYWJsZWQuClRoYXQgYXNzaWdubWVudCBwcmVkYXRlcyB0aGlzIHBhdGNoLCBidXQgdGhlIG5l
-dyBlYXJseSBTVFJFQU1JTkcgcmV0dXJuCndvdWxkIHJlcG9ydCBzdWNjZXNzIG9uIGEgbGF0ZXIg
-VklESU9DX1NUUkVBTU9OIHdoaWxlIHRoZSBzdGFsZSBzdGF0ZQpwZXJzaXN0cy4gSSBoYXZlIG5v
-dCBtZWFzdXJlZCB0aGF0IGxhdGVyIGlvY3RsLgoKVGhlIGNvbXBvc2l0ZSBkaXNjb25uZWN0IHBh
-dGggY2FsbHMgdXZjX2Z1bmN0aW9uX2Rpc2FibGUoKSB1bmRlcgpjZGV2LT5sb2NrLCB3aGlsZSB0
-aGUgaW9jdGwgaG9sZHMgdmlkZW8tPm11dGV4LiBUaGUgbGF0dGVyIGRvZXMgbm90CnNlcmlhbGl6
-ZSB0aGUgc3RhdGUgY2hlY2sgYW5kIGZpbmFsIHRyYW5zaXRpb24gd2l0aCBkaXNjb25uZWN0LgoK
-VGhlIHBhdXNlIGZvcmNlZCB0aGlzIG9yZGVyaW5nIGFuZCBpcyBub3QgcGFydCBvZiB0aGUgcHJv
-cG9zZWQgY2hhbmdlLgpUaGUgc3RhdGUtdHJhbnNpdGlvbiB0cmlhbHMgZGlkIG5vdCBlbnRlciB0
-aGUgb3JpZ2luYWwgTlVMTCBlcC0+ZGVzYwpwYXRoIG9yIG1lYXN1cmUgdGhlIHJhY2UncyBuYXR1
-cmFsIGZyZXF1ZW5jeS4gVGhlIHRlc3QgbW9kdWxlcyBhbHNvCmNhcnJpZWQgYSBzZXBhcmF0ZSBp
-c29jaHJvbm91cyBwYXlsb2FkIGJvdW5kIGZpeCBmb3IgdGhlIDMyMHgxODAgWVVZVgpzdHJlYW07
-IGl0IGRvZXMgbm90IGNoYW5nZSB0aGlzIHN0YXRlIHRyYW5zaXRpb24uCgpKb3NlZiBCYWNpaydz
-IHNlcGFyYXRlIFtQQVRDSCAwOC8xOV0gYWxzbyBhZGRyZXNzZXMgdGhpcyBPb3BzOgpodHRwczov
-L2xvcmUua2VybmVsLm9yZy9yLzIwMjYxMDI3LWxsbS11c2ItdjEtOC1iOTc1MWRkYjljN2NAbGlu
-dXhmb3VuZGF0aW9uLm9yZwoKVGhhbmtzLApLZWlzdWtlCg==
+This series adds a driver for the virtio USB device: a dual-role
+paravirtualized USB controller. Each port of the device is either a
+USB host controller port, backed by a per-port HS+SS usb_hcd pair, or
+a USB device controller (UDC). Dual-role ports can switch between the
+two roles at runtime, and the switch is exposed through the USB role
+switch class. This is a device-driven role switch, not USB OTG:
+there is no HNP/SRP, ID pin or OTG descriptor involved.
+
+The device is described in the virtio-usb specification proposal,
+currently at RFC v3 on virtio-comment:
+
+  https://lore.kernel.org/virtio-comment/20260611130826.287372-1-vasilii.ianikeev@oss.qualcomm.com/T/
+
+This series is an RFC because the specification is still under
+review. The protocol header in patch 2 follows spec RFC v3.
+
+The driver was tested against two device backends: a proprietary one
+and one based on QEMU. The QEMU backend is currently under review and
+will be sent upstream soon.
+
+Series layout:
+
+ - 1/7 syncs the device ID (49) from the virtio specification into
+   virtio_ids.h. The driver does not build without it.
+ - 2/7 adds the protocol header and the driver skeleton.
+ - 3/7 and 4/7 add the host and the device role.
+ - 5/7 adds the per-port role query, which is needed when the device
+   offers both roles.
+ - 6/7 adds runtime host/device role switching.
+ - 7/7 lets the device supply a name prefix for a port's UDC.
+
+Changes since v1:
+
+ - Marked as RFC, since the specification is still under review.
+ - Rebased onto v7.4-rc5. The virtio_ids.h patch is now part of the
+   series (1/7).
+ - Series restructured: v1 6/8 ("rework endpoint lifecycle to an
+   async split-phase state machine") and v1 7/8 ("add SuperSpeed
+   device-role support") are folded into the device role patch
+   (4/7). The OTG patches are renamed to "per-port role query" (5/7)
+   and "host/device role switch" (6/7).
+ - checkpatch, sparse and kernel-doc cleanups throughout.
+
+ [2/7] protocol header and skeleton
+ - uapi enums converted to explicit #defines.
+ - OTG naming replaced by role naming: VIRTIO_USB_VQ_ROLE_*,
+   VIRTIO_USB_CMD_ROLE_GET/SET, struct virtio_usb_role_set carrying
+   the target role, struct virtio_usb_role_info,
+   VIRTIO_USB_EVT_ROLE_CHANGE.
+ - Host port event field port_id renamed to port.
+ - VIRTIO_USB_SPEED_WIRELESS dropped; VIRTIO_USB_USB_SPEED_SUPER
+   renamed to VIRTIO_USB_SPEED_SUPER.
+ - uapi header relicensed from BSD-3-Clause to GPL-2.0-or-later
+   WITH Linux-syscall-note, like the rest of the driver.
+
+ [3/7] host role
+ - The cmd_timeout_ms module parameter is removed; the command
+   timeout is the constant VIRTIO_USB_CMD_TIMEOUT_MS (1 s).
+ - Each data submission gets a tag from a per-device 64-bit counter,
+   and HOST_CANCEL refers to that tag instead of the URB address,
+   which could match a reused allocation.
+ - Fixed a race where dequeue ran before the URB was on the data
+   virtqueue: the HOST_CANCEL matched nothing on the device, so the
+   URB was never cancelled. Dequeue now only records the cancel, and
+   enqueue sends it once the URB is queued.
+ - skip_phy_initialization is now also set on the SuperSpeed HCD.
+
+ [4/7] device role
+ - Folds in v1 6/8: an explicit endpoint state machine, with
+   workqueues and a pending request queue, so that the
+   usb_ep_ops/usb_gadget_ops callbacks never sleep. No gadget core
+   change is needed.
+ - Folds in v1 7/8: max_speed is taken from the BIND event, EP0
+   maxpacket is set for SS/SSP, and the SS endpoint companion
+   descriptor is validated and sent with EP_ENABLE.
+ - DEV_CANCEL uses a per-submission tag instead of the request
+   address.
+ - Fixed the same early-cancel race as on the host side. A stale
+   cancel is dropped if the request has completed and been queued
+   again.
+ - ep_queue() on a halted endpoint returns the error without giving
+   the request back, which avoids recursion with gadget drivers that
+   resubmit from their completion handler.
+ - Events with non-zero reserved padding are rejected.
+ - UNBIND flushes the endpoint work before freeing the endpoints
+   (use-after-free fix).
+
+ [5/7] per-port role query (was: OTG role query)
+ - otg.c/otg.h renamed to role_switch.c/role_switch.h, otg_* to
+   virtio_usb_rsw_*, is_otg to is_dual_role.
+ - The ROLE_* queues are created only when both roles are
+   negotiated.
+
+ [6/7] host/device role switch (was: OTG role-switching)
+ - Role switches work in both directions from the guest. The role
+   switch set callback sends ROLE_SET with the target role, then
+   reads the role back with ROLE_GET and follows it, even if
+   ROLE_SET failed. v1 could only request device-to-host,
+   asynchronously, and carried no target role.
+ - ROLE_CHANGE events and guest requests share one resync path,
+   serialized by a per-port mutex.
+ - Host port events that arrive before the HCD is installed are
+   stored per port and replayed once it is. v1 dropped them.
+ - On remove, the role switches are unregistered and the role event
+   work is cancelled before the queues are stopped.
+ - Probe runs the event workers once after setting started, so
+   events delivered during probe are not lost.
+
+ [7/7] UDC name prefix
+ - No functional change.
+
+v1: https://lore.kernel.org/all/20260924160907.145405-1-igor.skalkin@oss.qualcomm.com/
+
+Aiswarya Cyriac (3):
+  virtio-usb: add protocol header and skeleton dual-role driver
+  virtio-usb: add host role (USB Host Controller) support
+  virtio-usb: add device role (USB Device Controller) support
+
+Igor Skalkin (4):
+  uapi: virtio_ids: reserve ID for virtio USB device
+  virtio-usb: add per-port role query support
+  virtio-usb: add host/device role switch support
+  virtio-usb: support a guest UDC name prefix from the bind event
+
+ MAINTAINERS                          |   10 +
+ drivers/usb/Kconfig                  |    2 +
+ drivers/usb/Makefile                 |    1 +
+ drivers/usb/virtio_usb/Kconfig       |   15 +
+ drivers/usb/virtio_usb/Makefile      |    9 +
+ drivers/usb/virtio_usb/controller.c  |  437 ++++++
+ drivers/usb/virtio_usb/controller.h  |  185 +++
+ drivers/usb/virtio_usb/device.c      | 2055 ++++++++++++++++++++++++++
+ drivers/usb/virtio_usb/device.h      |  126 ++
+ drivers/usb/virtio_usb/host.c        | 1555 +++++++++++++++++++
+ drivers/usb/virtio_usb/host.h        |  244 +++
+ drivers/usb/virtio_usb/role_switch.c |  502 +++++++
+ drivers/usb/virtio_usb/role_switch.h |   40 +
+ drivers/usb/virtio_usb/vq_common.c   |  747 ++++++++++
+ drivers/usb/virtio_usb/vq_common.h   |  163 ++
+ include/uapi/linux/virtio_ids.h      |    1 +
+ include/uapi/linux/virtio_usb.h      |  321 ++++
+ 17 files changed, 6413 insertions(+)
+ create mode 100644 drivers/usb/virtio_usb/Kconfig
+ create mode 100644 drivers/usb/virtio_usb/Makefile
+ create mode 100644 drivers/usb/virtio_usb/controller.c
+ create mode 100644 drivers/usb/virtio_usb/controller.h
+ create mode 100644 drivers/usb/virtio_usb/device.c
+ create mode 100644 drivers/usb/virtio_usb/device.h
+ create mode 100644 drivers/usb/virtio_usb/host.c
+ create mode 100644 drivers/usb/virtio_usb/host.h
+ create mode 100644 drivers/usb/virtio_usb/role_switch.c
+ create mode 100644 drivers/usb/virtio_usb/role_switch.h
+ create mode 100644 drivers/usb/virtio_usb/vq_common.c
+ create mode 100644 drivers/usb/virtio_usb/vq_common.h
+ create mode 100644 include/uapi/linux/virtio_usb.h
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.49.0
+
