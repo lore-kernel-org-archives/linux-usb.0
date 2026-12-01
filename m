@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161810;
-	b=2SFEA8hArhEZNKRJawDqnXSSuyA8bP5QR+Pamtk+C8yw/htRp/7YgAk87XQJeEvbmoQR
-	 xeFChQN8B9i2KPvDYiD8IS/QFJzMbkPP66NSPWanbOKL+i4GPz5xhOrLA/ldF6OIk/Ttp
-	 Q5y+2IEC6uy/5VC0IJEOayXUcz+u/hOzqDpimtIdMHDtmjMorqyHnInzChudZf6JMbEpY
-	 FvUAFYE1xQX1v5gA7c7kMUYKjNfPE/YlAgiAJDfZxmteJ//72vq2TvWchbZkCC7fXOVlF
-	 PtyqS8l/mRsX7yEW4KJuX4meawh0+r6XB6VarJ8/apVQQNRAdlfzfO4xnC4mJkN9luA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161810;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796161979;
+	b=tcfhIEeAqcNtRlujfSSsCDqFO6613dN6uWCTRDSdq6Wb8xMyxIWU6RqMWWS55bsLDfAj
+	 g9hY2mC+UMFei+7lD1KpRhZQOM3wg2eFKd4uVQFZYnuP7OLTScHccoI8soqPMBJ3RZuGd
+	 pqwBVcd2/jG02U8mcLksIoDX1uiiLo9SPnh9QiQhuyR8R3WH+/eYWS35gRQQq6n9F44Mj
+	 YqL4K8oswNVKjznQlf2ejNS2rKqhfmVAA0w3Gy3G0la5Pjl42CMdO7Ia6dC34MRfeQ7CT
+	 GMM3k+ylYs3JA9SQ607vNmkaa1a79R406xlf1mF3oFu2QlrF80xT+eVUmDcM3nj9AMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-	b=UHVDttrFt5ZhcJWifHx8V7gcLy/CbkvfKrQ54IqwZ77l5J1BvYI9jajMBn+DAYzRmvba
-	 GKxBnoQmZLQ7DKsLz7sN3fuAaMPffXeAc/lTW4WHgkKsMRHkOYfMdUbpQjVsltFx5S0Kq
-	 Fqqg09m9IWfAxFv1A7TLQ+hpPY3tdbHlmXxOMHIsIuy84Ga28SZnwsJh2QeIRgbQqIN/6
-	 xp1FLHgTTrlDZ6uEBJ77guIPrUz7AAbUBD6cxJNdzbjYwEIWVVkak/qhI2oa0yE/YBIOJ
-	 eoV/AhLxsBGJjx2HIGjU0gDc10tA6nzDcJjAamZ7edZXwlhYq/jgGKdY/DWRG8E31kQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+	b=ynyCFlPH9e9NjD6cB1nSljJYhGS9cIFPNZ/Vn9U06gel+HwWa1mFyYvKXRtGeYuB/wlh
+	 x/oERdys6QlAbmdqHzyf5zV3X9KMhuDi/2QyJuC7uqsPihdBGjKdM1LGmjjaQezTlRaoC
+	 taDoaf3BUz+e1qF2X4RJVERruLBZicYVG5vSg93bJmolNPGN7+VTJAeQUDapiQlQEtx9V
+	 mpcDicUwrK2eIdqFbDQZgee7ysFjdN2gcd8FZA1sb2n/t3KzZ96pY/a6J+UI7hmNgsKEa
+	 zKj9ubsyGVycd3j5yg0EC4HIPXmhbNRmpGXhdO1rVq4xfL3GKkEg8j1dgUoBllIAQqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EB1606A320
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 21:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EB1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBDD606A320
+	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 21:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABBDD606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so110694015e9.2
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 13:50:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso1258747a12.1
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 13:52:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796161977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jnEFOoCSG0a2zNq+Aw+MNU8EzPon2abfWHs1KfgPSMDXApsXgyTANyapAg4MZm1lhE
+         kRNikI+1Z/OcFrfKWUKJn47hxUPf8NNYuXL7M2TtvVGB8sdVcG/aMR3BC+lIWk3SvSvY
+         h069zlSsFCVkfc+33quUPMECmcUU3ppEKpB/kPf2PztPcFRETpWQRmDzNIs4K10VkytX
+         EzT1V7xXBJ3s7wW69Nl+6nU0uRe2zae6i8xnc07+ys9wE+vF928tzk4sWnjtkvP+jwh7
+         5AGbGRfxPrX9XCtXXOlcvhNnuTEPswDzAtShExH3+zEBzy//KWq9g9hx95WnlJRBWwOP
+         gsdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        fh=TZ5+NOdkxbJTW+efHud/uW8sIuHUSUUNkbTrh/ZHhEk=;
+        b=Hqalc6QtmdTe+HBMekXMDedxnlJOFrS2k5oBhZsqiW1/F1APoEorIsKloaXYe61bW8
+         Jfs5kxKqFHL+uIGAxq4VD9QOMajTlJhsMgH4dDKmER49womsvgugHKdPG9yEsdkDVrsS
+         Z5+FgAGc/QTpkEL56eMVX0nE8KuxMhMHvS9Oic31qqFRy3tZcmr9CcoDYltbX3/jCLuL
+         C6EL+vByU2PTBAAwSrru4VjAwTriDYO7eBIAqAUwM/SvDWlrohgyUWIMGgAprIvYZmq4
+         9HL70vkdpvyMfu5WhM9XQSY1fBGleySoOeQLRtjt1lLtjGWd3b1LMOICD484o5MhbcXe
+         33Fg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796161809; x=1796766609; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796161977; x=1796766777; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-        b=KxxYGlfjKHfDtwnVA6vDwytyD9VLL+WnX6WzryZuAqavR+QEFHl3XCU/WHfPHa0aTh
-         cD6KvYZZH0xjbWie+J7Y8NCrViR/Jq13szS7UX87AWjXcpDQDqKiXjeVa5XZUcBOqBAX
-         w9viLrDSnecD7PHyg4ixryIitXpXMQz50TajfvTFr33CvXAbJwZjfQDHM2J6jyUaTEH5
-         kobKNuwnS2P/GU2a5G6ujzeUVA7pG73ZCh0Wu7dlf79nT60zzTNzLEV1kcsSUBuZWcNM
-         uWh5vo4dMTttqqhYH9zpkPVQBfGTQrG741goqRAR6vWWLY1rVq+/WkeNAVnkF/1KGQnz
-         dA/Q==
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=Nzgw0SaEe5ik9X9ohEdrLeDE+x7buJ+fdJp4teH2tJMlnvlBjQNWdM5xGwyB0nGhKf
+         Hs0KY0OIbS3u/SAfJQUrxejj6TulrTPDKFwmh5jbLVictLmf6ZbFLi4dWdGdI+JLbizU
+         24WMemzOCv9BQYycqG5ae6Abxf/OhHtR7Pp/g01UIig28eF7Jyh8lBYpKW2EpgLudTZU
+         wfiminuepSEEEoOS9xuhzUW07uLlwIcf8UsT4MqJlgZxgQhPtWz0vYAE3mLrTTThCW+E
+         dz4xF6ZdGjc2gveVplCjLpT8q8F/5z+ZAeuEA8PiJYG4V6dUTDQzQ9EBP4nBRb7JrCUB
+         yU5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796161809; x=1796766609;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796161977; x=1796766777;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-        b=VOtNj4GCmf5yoFCQ0BBcc6xbk1zzKig6GEq2gF4j1BeJC5/gjLadN60pTQkpOgJt2g
-         Wpxbml0pPq6Iet80u1JNUm0Pdv4LLU2Re9xUbb4fNkaOAh/FhiFn5D60SgzEqbLOqzBg
-         ndE3V6dS01C81wVYxLpZhYzeuo6AXwbNxomWfrp9K0sTEHLOpZnQaGNVW7Ri/2luM802
-         MoxJQUVf7/QK3EHrzWmsVsxILrHWBKWOhddLaGwlUGc/UUULzb+Bo2LT/wsMdGa8RGJX
-         HQ0ZTu/ZWL2Iu1ugjYnLq5UBo0SjVxjCe4Qma7O2bbcdpceJ9PDOMrykg02hyePiKMgQ
-         p9pQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDro09glP2tlqdGw2ip3QG2wLNCLKqDSw7dfEJZRWwAtWUmj3ajVLLNQKgcYra+BZL2HgnK7dDpak=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zdncMw4dXrvkjzVCBJq3ry9lfzWdvchjtp5KcKRM//rspuPRS
-	DaIy76JyH+LaM/vlQYnBaNRJ5wk7B+YLnGXSL+KTHyLLV8HFpXWJHj2J
-X-Gm-Gg: AZFdTZe4F40e0Xn4fJqD83EQyO/UCOGKYF5QLbKyOt/mKrRrJSZ4izrcFS7s4GS2Od+
-	g71B3ohW7J6HPwHbvgyd5fvPi5++QUy9YuvwT0iJVCkGXpOlx8P+aj1srTMQHok733y5YjHPoVn
-	ERfyuGiw/w3HXLvwqPTbcR/dhZdQUyXoKj+3ijASPUdWWBpdH7MVcndCN4tXjEaX5LKUQqUJmqT
-	F/x+kHGycseIuLNHntI+JkwndVwxWB8zOSzj8Xdiw+8HGF/srnC0eRaraH8o71mdeM1nvegixoU
-	lQJ+lReWHoLlVBbMOaUEBJap1pCpQh/DI81KQu1UQ9aUnHrFAZWWT8k8Z38CiKOm7pukN4wvNp4
-	i43csEEN0DCXfW543eQOsxclDuZKMEiAqg41IZigr46Z/fanAriA/QVGd7F++5tBFOAzDuyFNwp
-	mNgJQYpSFCoj8yu+bt2vFVhVaO0eV9KNhqoqIkDPsFuKkQMtrpU2RCUvryP+DzteHIzLWhfcPEz
-	uwJfpMLR+mJf9BMNRjgKeoFZ9iNLWm8yFEhaCOLwX/0GU6avqfvRdK2Y+b/G42cfMwBdQOBkC6K
-	MHlGQPxid5un2jUkIzOEThGQLdI6tzWOrOSjLg==
-X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr724154915e9.26.1796161808855;
-        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1411313915e9.11.2026.12.01.13.50.08
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
-Date: Tue, 1 Dec 2026 22:50:12 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Munique Feitoza <muniquefeitoz4@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI
- controller on resume
-Message-ID: <20261201225012.35ce8d72.michal.pecio@gmail.com>
-In-Reply-To: <179614798712.33165.6390246372882963885@gmail.com>
-References: <179614798712.33165.6390246372882963885@gmail.com>
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=BG5R4+9rsArw+soN9QGIgBmBPfswOZMudB0v1yFui3nGtrHeDZg4axnzPgMRrI7vDj
+         LV+j1KAXW5sD6ZyTKn1EO+YO240HIM9YNkjavXoBP8A37lKRfGLlnffpD1BkDZiRpGb+
+         BoCECMyHLYKayssNRMyda0OFckQjZsd4JUbc7CxJrft3nzdsWyYiCgw5/y1Zeeat13/K
+         TlP3SachXnR2nXTQPkxLtlOS9iIDMNIb3a+R0aLABvZxrfh48JszfWnQPukB4s422TGK
+         BZBVJg4DwEI0qc7lXW6LpU/bl1XBRh0K2x5VJolv+5rSVZBxJM5BOMlk28Rp9kJLE4Q8
+         3s6Q==
+X-Forwarded-Encrypted: i=1; AL+hErH7Wbj3tGx+phB6U3utyO6BsLocu3otYwH9AL818XPxRYY2vcewj9mZx9RIxdHGGKpXUGG+rxX06qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9skuE99iV9LLOHWozm3Noa6V8UdLFKNftKLsf4tRVCal5rjJYX
+	biiRXvZwBWOWNwscXj9Xp5vAzAbFFRtYIICdee95Js7la6mFho4SZwIjXB2MKgyp2RdSIjhwBd5
+	rSra7g6ZH9D+9KVrBRPq/s/B8uEJ4tWc=
+X-Gm-Gg: AZFdTZdjXkfwZY353WTU68ODMH3CL3N3PFwmjYAvB68cYVlTZlDa3i9lFJfzofS63w0
+	4P1FHhVpyrKcLT0MEfhKX3z0vdFFqNPLFeH7XZn1cgt1DaeyRXoNpDvZkjQJXy23IozJS/tlpel
+	gLG5Bf2HXTc25v3Tm4LhF/62ZmvOREWjB150hbCrjkn7CiMuxT+kgyyU9Bwu9Y6DoSlHDWc5khb
+	aNPjgSSQEue2mCfIZBAi37algo5689AohQZHxU7L1urx4DNB0LKRwPcZUR0vHIbvVifGc+k5aYz
+	plxpL8WyWLeeIUw8j2YUfSrWxRGvRDCGsAy0xmnRj/CbMbObQeqmck8PonDWuvKpyM5vnEyw8hW
+	QpfZIlArVBEHeSJxBsm4lfwT0th0eVPATsVulS1aaVvspxdFwmh/5G+UF33h8r2Z/L6doAQ==
+X-Received: by 2002:a05:6402:5411:b0:6b5:7fe8:5275 with SMTP id
+ 4fb4d7f45d1cf-6ba37ec7ca1mr28699721a12.38.1796161976826; Tue, 01 Dec 2026
+ 13:52:56 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,28 +104,114 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
+ <20261126064837.GK191152@black.igk.intel.com> <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
+ <20261130063324.GG953667@black.igk.intel.com> <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+In-Reply-To: <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+From: Marco Sousa <marcomsousa@gmail.com>
+Date: Tue, 1 Dec 2026 22:52:45 +0100
+X-Gm-Features: Aa3M54qabnhh33_xPnVi_SA9KJwH2jRdJXkLqwUL5wVR0NePC0NvDdb7TZch7uU
+Message-ID: <CAHRsBfbuFpGKgvWpbZ2Mq=ZqK3uiKCuA_1-d6uRkk0F5AjLuxA@mail.gmail.com>
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
+ causes D3cold->D0 failure and hard hang
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, linux-usb@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, westeri@kernel.org, 
+	bhelgaas@google.com, lukas@wunner.de, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 01 Dec 2026 14:59:47 -0300, Munique Feitoza wrote:
-> On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
-> 1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CRS)
-> with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
-> reinitialization:
-> 
->   xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
-> 
-> Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
-> so xhci_resume() performs a clean host controller reset directly instead
-> of failing CMD_CRS first.
+Hi Mario,
 
-That makes little difference besides reducing log noise.
+On Mon, Nov 30, 2026 at 05:23:14PM -0600, Mario Limonciello wrote:
+> So in talking to Shyam offline and looking at some tickets the wake
+> sequence should be coming through PCIEXP_WAKE_STS which AFAICT we are
+> not using.
+>
+> - ACPICA's fixed-event table has five entries and bit 14 is not one of
+> them, so acpi_ev_fixed_event_detect() ignores it. An SCI raised from it
+> is reported unhandled.
+> - The bit is only cleared in acpi_hw_clear_acpi_status() on S3
+> transitions. Nothing touches it in S0 or s2idle.
+> - acpi_s2idle_wake() validates wakeups with
+> acpi_any_fixed_event_status_set(), which also ignores it, so a PCIe wake
+> delivered this way during s2idle is treated as spurious.
+>
+> Can you please try this attached patch with dyndbg=3D"file
+> drivers/pci/pci-acpi.c +p" in place?
 
-Can we know that no such chip is able to resume properly and this
-change won't break systems which work?
+Thank you for putting this patch together so quickly!
 
-Please check if commit 555040535119 (in mainline since v7.4-rc4)
-solves this - it has fixed similar issues on other AMD chipsets.
+I applied it on top of 7.3.6-arch1 and tested a clean cold boot with the
+HP Thunderbolt Dock G4 attached, my local userspace workaround disabled,
+and pci_acpi.dyndbg=3D+p + thunderbolt.dyndbg=3D+p active (verified =3Dp in
+/proc/dynamic_debug/control).
 
-Regards,
-Michal
+Two findings from the test:
+
+1. FADT bit 14 (ACPI_FADT_PCI_EXPRESS_WAKE) is 0 on ASUS BIOS UM5606WA.321:
+   In my acpidump FACP/FADT:
+     Flags: 0x002085BD -> PCIEXP_WAK Bits Supported (V4) : 0
+   So as-written, pci_acpi_pciexp_wake_init() would return early at
+   `if (!(acpi_gbl_FADT.flags & ACPI_FADT_PCI_EXPRESS_WAKE)) return 0;`.
+
+   To still test whether hardware raises PCIEXP_WAKE_STS anyway, I
+   bypassed that FADT check for this test build and logged initial PM1
+   bits at init + entry into pci_acpi_pciexp_wake_work_fn():
+     [ 1.776092] PCI/ACPI: FADT flags=3D0x2085bd (PCI_EXPRESS_WAKE=3D0),
+init PCIEXP_WAKE_STS=3D0 DIS=3D0
+     [ 1.776096] PCI/ACPI: FADT PCI_EXPRESS_WAKE=3D0; installing handler
+anyway for test
+
+2. Even with the handler installed and PCIEXP_WAKE_DIS=3D0, PCIEXP_WAKE_STS
+   never fired on PCIe tunnel activation, and 0000:00:01.1 stayed in D3cold=
+:
+
+     [ 6.279613] thunderbolt 0000:c6:00.5: created link from 0000:00:01.1
+     [ 6.289707] thunderbolt 0000:c6:00.5: 0: resetting
+     [ 6.289763] pcieport 0000:00:01.1: pciehp: Slot(0): Link Down
+     [ 6.289847] pcieport 0000:00:01.1: pciehp: Slot(0): Card not present
+     [ 6.321349] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [ 9.615016] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
+     [ 9.617022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D0
+     [ 9.617168] pcieport 0000:00:01.1: power state changed by ACPI to D0
+     [ 9.618007] pcieport 0000:00:01.2: power state changed by ACPI to D0
+     [ 9.643022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D3co=
+ld
+     [ 9.768020] pcieport 0000:00:01.2: power state changed by ACPI to D3co=
+ld
+     [ 9.769013] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [10.688216] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
+     [10.689508] thunderbolt 0000:c6:00.5: PCIe Down path activation comple=
+te
+     [10.690798] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+
+   Notably:
+   - At 9.615 s, GPE 0x1A (\_GPE._L1A) DID fire once (gpe1A counter =3D 1)
+     when the dock's USB2 hub woke xhci_hcd 0000:c6:00.3 (XHC3), briefly
+     waking 0000:00:01.1 to D0 (9.617 s) and back to D3cold (9.769 s) =E2=
+=80=94
+     about 1 second BEFORE tb_tunnel_pci() activated 0:5 <-> 2:9 (PCI).
+   - At 10.688-10.690 s when 0:5 <-> 2:9 (PCI) activated:
+     * Zero calls to pci_acpi_pciexp_wake_work_fn() / no PCIEXP_WAKE_STS SC=
+I.
+     * gpe1A stayed at 1 (did not fire again).
+     * IRQ 33 (0000:00:01.1 PCIe PME, pciehp) stayed at 1 (from 6.289 s).
+     * /sys/bus/pci/devices/0000:00:01.1/power_state remained D3cold,
+       0000:01:00.0 did not enumerate, and igc (enp96s0) remained absent.
+   - Counters after boot:
+       sci: 62, sci_not: 4, gpe1A: 1 (EN enabled unmasked), gpe10: 61
+
+I attached the full sanitized boot log to Bug 222327 as well.
+
+I have the test kernel build tree ready here, so I can quickly rebuild
+and test any follow-up debug print (e.g. polling PM1_STS / 0000:00:01.1
+PMCSR/PME or GPE/FCH registers) or v2 patch!
+
+Thanks,
+Marco
