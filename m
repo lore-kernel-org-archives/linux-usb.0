@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227861;
-	b=bxN3xwjqMbf/nF06L3HdidVbLHc6NE5XULAsGJEFVWM/Wu4U7juaB23oV7bOgPJcxWoj
-	 Heo0aNa+VhSSwxZfjsCbuJIcqKwEdmxV7XR9USOtMmPPvF8HBjZ1iJsVloGay6rqUdqfi
-	 NxIfpkqLwwToWiKUnDf1EHEFXtxAogETbXpNOzpWlu+jMG7IGaRT6mgSgE4edyDtNVyk6
-	 V7C9adYkvEZq8nkStHPz9Hw5qdu1fF7y2W5+wJ/irDuF8yk0e/jcSgf/hl27yfE8BWPvG
-	 SX46ZDBzNnt2enh/bUO7JfHNsNYSkhivXm5JZG3Vh+sGuTcQCaUeScIhuMHKyYh1uLw==
+	t=1796227884;
+	b=rsTfXD5gX3S/zLg2TNezRTTBSvIuBup1Oaj3rCALYsWiX+N1fqZjJncdV1wBqF4HDC4E
+	 0oOJjiwwcwqjracWf2IVtF466sZPGM9HYe4cqbVvIhb/w+ZXvnEE/V4Y54dvAAk3owsRx
+	 cjXMbT8nbgc231okbyBQrhnJsKl1CdAhdpwbd+NufhFI7d/ouXg4I0FQIcwjtpKGxbdSK
+	 2N2JRrGoCn4Z+5B/0aYzSc/pv4VwmYOownkyJgAQKeQO2/5wiCLG9YK+aM1jRcq7N7zTV
+	 J5AJrR1RBSH3Y3TjxcwfPM3ewNbQvo9EqVveEQHrw5c0QGPRu3HWB7+vlK4S5jM6caA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227884;
 	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
 	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
 	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
@@ -16,42 +16,42 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=pPFWRajInUOk+dszMYPqzZqzwslFW/ic8TbRNyLAHTQ=;
-	b=qvHi/lC7lvLSsOQbCqAomwPnz+R1ntKEqYS0J7TSO3KKYKpNt558k6Tc6tVZEty0HB7R
-	 kmlIzER7+tu82ihlN1ezRY+8G1HM+cQZGUNxjvYAOv/kaAuid/qZz9zH1EM8RtVUonNxh
-	 yN/OkUXkgQTBLWw7uRFQlC2NLLdqNseDFdzQl5P1QjnekAKHeIY449EZlXozp6lD/wVyF
-	 ubLDkSl5rIS3Cq1C6ka47BOwrDV8VrUJCeZeEjspHUBhuub9548FuYMowhL1qbS9vcXUL
-	 A0piX7H9aFDotW14Pn1OrTsvmktOeCqgIpoD6wid76kPiQzyVgOlJ1ktrLsYkNnUCow==
+	bh=rkRYfXb0AAhVNmm0YwsNYJS+I/0f/rWEGD8eR98boHE=;
+	b=P12A6wAlsrBGtFarR+37EsK/Heo5pX0HXDt2PcybPWODRCYvNHaAMJS0fMWLeUefBfWE
+	 grV9yYEfCxWBqLfgZYXfbjoTf0oi5P4gCL9ahQPyQ8ADBIfbFrqDC+BQmFdijwV858Vww
+	 XhmUDbLs055plSMcA2nsxWtNJd/e5QhjOwm5xUka44LIt5i5LKRY3dzZNLlgxs4ozJiVF
+	 gItHUKW1aCwZYe5WTRFNFnjNuAJJWJ3JB131KzyXOXpStCkE9FunbWkcWMGrcwWcsjDbe
+	 hikALg/wNC5MyPHZ4J0WsewV2FdgvrMP03CX4nWxpvjrZps6ie0S6B4sjTX9m9sr5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhZhKpEA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj6JvSQp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83421606A331
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 16:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C64606A329
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhZhKpEA
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 202BF1F00893
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 16:11:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj6JvSQp
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 992091F00896
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227861;
-	bh=pPFWRajInUOk+dszMYPqzZqzwslFW/ic8TbRNyLAHTQ=;
+	s=k20260515; t=1796227883;
+	bh=rkRYfXb0AAhVNmm0YwsNYJS+I/0f/rWEGD8eR98boHE=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=YhZhKpEAE12hH0ApG+tNhl4xGI7eh9ZlLQ721271JcLLmxr2zqJ/n5opsCmUUU/dF
-	 Q3/XSGeXB3ZNi1MyVrtZ6rsMhbLss73Cd+QlVPnAXYjHjBPns0p/9x2bWywlRxbQ+S
-	 PRS5DqiVPlTVbBF+Y5xrOKet07/MzlDjiBVZdDXWNlpCqoxUwT/qjPK/66VfLr2rUW
-	 gPVPtilvzteFCOEcAYnjA4iHFLbhP8HeNEmQxO4jAplUXDDKDbMM5+pqHCympsPwrs
-	 eDPcwaqA+hFcHen4pcoraIUPZu/XefzX4FqcpHgWs8cgCYO5Sz0aI8e4yiYOo5j+57
-	 DYTdDmW3IPpkw==
+	b=Qj6JvSQplYc4TK4K7GRoDsO3ym6CV+LCJaOQxC0Y3reY1ZBS448kG5l3Z9D1L6V11
+	 NlBRlhpBG9pPTQInfINpFOPKjV3Wj949idtOF+HLEjODYqvb7kMjGM6mI65HARd9JU
+	 uh1VZwLaX6EWIR4qVqbsJ2Z8YRD7hbGX2XOl/Xje/B30cugFdcmM3+ACLH1gLc8e3g
+	 a7cswrD3OL+NAzhUWxsiw6M3JNT5asYXyjvGkmCwf3x6hhXHFAXOeslfgGarDapd1G
+	 1ZdSJLav6FkHGApTAO9dDwubNvECs7Jp+sXP5pHRD07kiFTfUXe4KNASe+LljTCkrR
+	 Omhdnt0grnpsw==
 Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 1C23D240040C; Wed,  2 Dec 2026 16:11:01 +0000 (UTC)
+	id 8F969240040E; Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
 From: bugzilla-daemon@kernel.org
 To: linux-usb@vger.kernel.org
 Subject: [Bug 222348] xhci: dbc: permanent "failed to queue trbs" wedge after
  254 TRBs (commit 7ee645963075 never advances dep->ring->dequeue)
-Date: Wed, 02 Dec 2026 16:11:00 +0000
+Date: Wed, 02 Dec 2026 16:11:23 +0000
 X-Bugzilla-Reason: None
 X-Bugzilla-Type: changed
 X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
@@ -67,7 +67,7 @@ X-Bugzilla-Priority: P3
 X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
 X-Bugzilla-Flags: 
 X-Bugzilla-Changed-Fields: attachments.created
-Message-ID: <bug-222348-208809-Ym7FFJdf6K@https.bugzilla.kernel.org/>
+Message-ID: <bug-222348-208809-wEZG9bPkQQ@https.bugzilla.kernel.org/>
 In-Reply-To: <bug-222348-208809@https.bugzilla.kernel.org/>
 References: <bug-222348-208809@https.bugzilla.kernel.org/>
 Content-Type: text/plain; charset="UTF-8"
@@ -86,10 +86,10 @@ MIME-Version: 1.0
 
 https://bugzilla.kernel.org/show_bug.cgi?id=3D222348
 
---- Comment #3 from Matthew (mcboyle1865@gmail.com) ---
-Created attachment 311649
-  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311649&action=3Dedit
-patch
+--- Comment #4 from Matthew (mcboyle1865@gmail.com) ---
+Created attachment 311650
+  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311650&action=3Dedit
+patch  2
 
 --=20
 You are receiving this mail because:
