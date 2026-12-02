@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226591;
-	b=qeGwCBeruSI82+WfG6uwAw3ApevwoSTjkWKkDQnJxeHE34vXNPXkRpBW5hvVLdTwkBT0
-	 TN2TY93ISWMRBaoZyYs3qdGRQsaj6WATb2+qQ8UTxUdbL+ysQHdO08ihIDuq48Qf2BJfZ
-	 zapJJGQYbOphMWq/vqtSKEDnW40il6YCKE4kiOQQestKKVP+JisdnTUIA36plaqC5Te3Z
-	 grZo/T0ADBz4zGNA05bsMUQXJTGNEUPxJTzBzpTrqQ5q69jye+qUAKMuv7UH/dOkrs6dv
-	 VZY8nAp0cXvEtI4xeSVjT3ABaNvJk16kxHGXCDUYiF3ZJyVJBQ8sHzN9iT2q4hSN3Bw==
+	t=1796226882;
+	b=lC+dFX3p3ACJByXQ42CjsOnmO8CTzu+fMV0O3zpCaiSuUdZvdb0MYjfOkvyp0lyxFGZj
+	 uEa93FlsTXdEHS2wZFMbbL3mo9Q/du6LAVLBUiJLN97uJzCjN+PM39StwHxVu8K4U2Gd1
+	 34mMxg7A9B9FVXcVgOmjvxyfSmcm/cTY628vEK8dgSXAgKe4/pYBjVslsZka0hb1nBcr+
+	 NowlKxyL3Fqu2Dv02yEiPUI8LsEbZgl9zrVDSACnFeaMfyG4z5QtA/Nt4rvJ3HBESCTDo
+	 k69ZnwmarqoMNWjQOSMF107XR9BYVTvAXYC6D8dZN/G/Ae6QArZAOqF2ZFxakJOYFwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226591;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iPfTvew+t/hZ68BL3A1uA1WYlHcgeWxA1ELNPgddJFA=;
-	b=Xkv/7ls0wheSJLkAsXMSPiH9yKPbTSIe3iCZKNQlEIbq/te4QV1piNX/BdnoZ0DPYQ7i
-	 yvZZBoUIXC82lk+Bi9DXaS9rA0rbRCKqcShHno/yUQcPkdHEuL62VIXvK2r4efGWlhk9b
-	 CyqaXoTT53PFG/h/5vKDMZ4eazuTcLSZRfbScI9GoB7FmZrsfI9QnluHA+Vl7IiJqM07D
-	 h3Cv0gAAT5EI3iuILrokMsc9Ma8svhKqjHS+qseb8+/NL9ucJHlB3LixvFnYU7/u01+uh
-	 Nrd+d3IpJqO9yZ0g8XPcRrh8QCtczEvTmYJaxzjr3EiXs+r03SufY0/TJxgPvwN17YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226882;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Zly3EjH6kjqbPOenYhLDUg70RxXwk3Gxo0Mtrt4gLBQ=;
+	b=WqME7zidh/9iyOU7ffKq7Q7UxrQVZAYkk1hIL8iwx3iRRE1pXac84udlNpsJW30+/xCT
+	 HbDD9msEfsGRyIRZ7jvs7hBJ4BKSNGYXTAv7Rma3DDeWxOpzXPBJ3Zah5aub0XN3GLn24
+	 jFX/QfM9JfL7iAv/I59pT8EHGoWfMt40fsxvWRrNlEkiBZLoD0G5PXR4emVqXqGLYN6v+
+	 14WDzS2VjIZvc1278aq38lSSIr3CWv717KzlG+h7q3gDDv2VVZnn3c84K3kby1PeXSv/W
+	 0Gccr+cJl3ls4K/0E8TzRpau36mQzijWO8hh3ogFA1WhBoih2W27QcidpMhcv9fnFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHZ39aRh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b82BOK2b;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="jkmDMi/1";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DD5606A322
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 15:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA9D606A680
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 15:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA9D606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHZ39aRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A72D1F000C1;
-	Wed,  2 Dec 2026 15:49:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796226590;
-	bh=iPfTvew+t/hZ68BL3A1uA1WYlHcgeWxA1ELNPgddJFA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LHZ39aRhv4/4mbyyjUf+qoPqOGTFnq3UpOEMGz9yAp0fleFyB5nlGZRFC2/O/NFyB
-	 +TyxXXjlq6TUk7gIGqIDOcnY4pwnPMF1fkeakRJ77wkIJPz4LFF7PRhwOKgHkPa+SS
-	 lGKtHyX7KgUfzmKXXK6oMoXRQWL6XlpG//SofhU3Z+4Ew3gOOZxe8cAeS0Sp8A0boM
-	 Z47DtLqhh9NMF5sBIj7aLAiYi+D3zTJ1V1zT7A0rI1SpDgPbvQ4ZlRqIKDqV7VhuYG
-	 Ujy5VLhTNMt7tvKl37XxJVvvZcpiwQIqkDRHJUWcPPWnaQ0OsJ4RoVLgTQkEMAj8/Z
-	 ZJG+oIPkFf0WQ==
-Message-ID: <sashiko-outbox-246151@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: phy: Link consumers to the PHY device in the devm
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Ferrari" <loreferro01@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261202153345.165581-1-loreferro01@gmail.com>
-References: <20261202153345.165581-1-loreferro01@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:49:50 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b82BOK2b;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jkmDMi/1
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQCob948793
+	for <linux-usb@vger.kernel.org>; Wed, 2 Dec 2026 15:54:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Zly3EjH6kjqbPOenYhLDUg70RxXwk3Gxo0Mtrt4gLBQ=; b=b82BOK2bqh+Hqmon
+	G6JwV4BgMZr20adO9qehNL3UXcOgNszSUku9G7uyKY/S16dklR+mkcSwumztVZAe
+	UepwWUJZdZ+U/QRKtaw6+SAzRYNuCvm9xTcxuegtnyhcROGfMEL4TNzlBTBL37GI
+	opIFwRdByP/1POmMxBhfTCYUX0+vRxDzXZHMHpByjVmyuGuN2wLTbtI8jTM+33eA
+	pzG1rZ9mk2rEBp5S0AU2sES2G84VxpAG+0EfnrzmOt5P9RfFS9LF5OPHYnwN2Z2c
+	TYIWmvFa5jUf/EWn2CQ0LvunYmmsm7DPU96qlmzFmi46aOGrkfVXD8yiyo6p/DNv
+	Ok/rew==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahwjs78u-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 15:54:41 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495f7e03b9so136249485a.2
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 07:54:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796226880; x=1796831680; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zly3EjH6kjqbPOenYhLDUg70RxXwk3Gxo0Mtrt4gLBQ=;
+        b=jkmDMi/1gRReZ9cbGwW0M2Plqfacu/uglzkF8Cx1pLgnUqnSgd0/qzIygE8yijqXAA
+         hk+atSq8mE33pQlphnnc10QfZGpcdcqE7641yChcvxVtIXKXMLJ8FyarGkC/xYcOyTKH
+         3Ui/P/RraHs8+qm5/zmIkmZBRMU2q3PtNznb4/R1sS8DcsDV1bc8Kvb8fuN+zbUVxWPc
+         4tDPb6bTdZO7XxQo2GnEcg8sxK0VOSZd1kZtixOOLQqKA0xZbJBXYiFzg2zUkCKcTARK
+         jL/DXh+LM4HqVMrF3UqbxNVAUHlfA2snGoAcfw77yyO+fCY+KLcADDjJcYj1lGiqZ/RM
+         HFzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226880; x=1796831680;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zly3EjH6kjqbPOenYhLDUg70RxXwk3Gxo0Mtrt4gLBQ=;
+        b=vXzsalM7TkdSljhHjagh2emBMoBSK3IccBBDFlbH+kBQMHRAfVt2Ksvc8Fuhb4UJ4t
+         j7Ei+luk0MKz6GCuaPVg85D8OjMmCiL/ApCqelm7FxHKtVVZwsAjWMxn1k/wbWKd1pbA
+         3ymyHeV64RYqe2w4+7wOvdM6GUndToh5vm58oI0ny3+Hcw46KFQX/YetFC2h34/xI8Aa
+         EkQCtgsrw8wOqmh4SfcXGXsLSDLaX27Y+lX9wtQXdfEvEJTKBRQsqbNFHzqifHhNSqfh
+         h4A5g9RlcRCJv72nWq9dByKGkz7p+rwTQwQZVn/vwgovLOGFx0LVOHEcXWEr8VYaiGy7
+         5VBw==
+X-Gm-Message-State: APuU4Z/X6BHEaujr5rV5D4Q/sezaU2zsxcZtq184a1HUjjbJw7DvFRLl
+	H8op6Cu7+15n+iSF+XgdlOlCy0vm/JKXwcaR5u86A076ttsPjUcMa/1kIaA5TM+2ewL/AggfCtp
+	SszhHnmYieizhN6XkayMXPrU3oz9ktWKCN1nRM6MG2avpbvG3jJ8UZh3vQY1LGS4=
+X-Gm-Gg: AZFdTZfi3z0ykMJ5Vv3IJTFpl/vbq0vhxWK/SB6UgXP/n2ZF3et/5E1CIpf/iDBl0LN
+	/9LOARRS+cHvS8KpQ9EJ5hNHQzTIZLKq9eIIoh2Wf6lc3EIPOKy/l//L42y5thK/WaN9RDgoHz5
+	/bNc17hIi0z1Z5zxZudeUDBqfGoyW68PeqLwutzgLRuaFyF1yiCofw3u+1QNzCRoXMNZ03Suf7c
+	q8SZhsiDsOOOMvCDnJ+DWFyITMk/Ag15zjxAQvqVVrJOQs7hAjx1Y/dWBslbnKWgy8nnplp8+Rb
+	kMHUM+N7gWzEy+CxxCQexn4tcnwE0jwUHfOvRebWfafGMCK1NURk0qa++c+NnKMEQWs7zlOTjdl
+	xagQsQjrmPxgyYeR7sluHCJW9b51/e7BSgl17c/RFc9MsWkTV1rZcS4lz8w7BHvpZTQb3Pw==
+X-Received: by 2002:a05:620a:7f9:b0:94a:3a7c:f21d with SMTP id af79cd13be357-94a3a7cf24emr2210893385a.1.1796226880478;
+        Wed, 02 Dec 2026 07:54:40 -0800 (PST)
+X-Received: by 2002:a05:620a:7f9:b0:94a:3a7c:f21d with SMTP id af79cd13be357-94a3a7cf24emr2210888085a.1.1796226879973;
+        Wed, 02 Dec 2026 07:54:39 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e8ad0sm16416701a12.18.2026.12.02.07.54.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:54:38 -0800 (PST)
+Message-ID: <d0c790ce-defc-4f5a-b443-332c136f4d01@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 16:54:36 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,190 +112,70 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] clk: qcom: gcc-shikra: Use retention for USB power
+ domains
+To: Akash Kumar <akash.kumar@oss.qualcomm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: j6jJamI8nEjNeNvu-8XXZ7uXBOgVikcr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MyBTYWx0ZWRfX6cIMWbkIM12b
+ gyfqrQCu4T+0eujPCj4paDOPBnogTe95Mk4UbXp/b+s+Geatf3la9LVBIOe/hwE2+qjyXAv9xeW
+ Uknm7OxuIBHBUxvyjv8m3C3qsGaT9JE=
+X-Proofpoint-GUID: j6jJamI8nEjNeNvu-8XXZ7uXBOgVikcr
+X-Authority-Analysis: v=2.4 cv=JLuuIMKb c=1 sm=1 tr=0 ts=6b103f41 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=EVpmFBKafh4NfMgf9iQA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MyBTYWx0ZWRfX15YiqRPMa0Uo
+ CXXefqCgrP3QRhCBzVb6UdKs5NQMX1xp54M5pZVGzcoVFXRK1qxJqn1j0H1mgRYUhnXDO+thLzX
+ DOwlcOJ6arpESic63UN7fck1NZjfSCZPNKoeoKoAG5Y+0CDbX+zv2p16c6J7vGmdVbnuZ0a666J
+ vJUbhiWBiqlwat3Y9tnaeR34XCzHiqKR8ClgWxFnz6HmwkcAmPkb4vnf2pyZfwr+OI2Wo4WHZ9E
+ qbRSXOrr3kAl+nZhbNsqJNOpLjDv1CNiLe8bTv2zSR2Fp9/uXGbnluwBdo5iyrUuK+oSW4q/i8n
+ RBxGU3MpuA5uW7Nkw93QBCuqxVqEHBsYhG7bEQqH9yQJX795y5ykvXxh1DZjlmjD+SKBhqzcMDx
+ 6eO05fmNPaXxEWKyc1ARUCGK9hVl2BSulZm0RtYPG11dRw1xB5Hp0qfGGy+MLAxPcVoL0AkuYtP
+ 9djbyH9L/2u86YXtBwQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0 clxscore=1015
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020063
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: phy: self-deadlock on unbind or probe error via
-  usb_phy_link_consumer()
-- [High] usb: phy: broken managed link to phy_class device in
-  usb_phy_link_consumer()
-- [Medium] usb: phy: race between phy_lock release and
-  usb_phy_link_consumer() on unbind
---
+On 11/17/26 6:08 PM, Akash Kumar wrote:
+> The USB subsystem does not expect to lose its state on suspend:
+> 
+>   xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS 0x401, Reinit
+>   usb usb1: root hub lost power or was reset
+> 
+> To maintain state during suspend, the relevant GDSCs need to stay in
+> retention mode, like they do on other similar SoCs. Change the mode to
+> PWRSTS_RET_ON to fix.
+> 
+> Fixes: 01cf3e27824d ("clk: qcom: Add Global clock controller support on Qualcomm Shikra SoC")
+> Signed-off-by: Akash Kumar <akash.kumar@oss.qualcomm.com>
+> ---
 
-commit 914be83c8acbaf1276d7d528190fab249213209d
-Author: Lorenzo Ferrari <loreferro01@gmail.com>
+As a workaround:
 
-usb: phy: Link consumers to the PHY device in the devm helpers
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-This commit adds a managed device link (DL_FLAG_AUTOREMOVE_CONSUMER) from
-the consumer device to the PHY device in devm_usb_get_phy() and
-devm_usb_get_phy_by_node() so that the consumer is unbound before the PHY
-driver releases struct usb_phy.
-
-> diff --git a/drivers/usb/phy/phy.c b/drivers/usb/phy/phy.c
-> index 5a9b9353f343d..6e0f21f9a6b0a 100644
-> --- a/drivers/usb/phy/phy.c
-> +++ b/drivers/usb/phy/phy.c
-> @@ -346,6 +346,20 @@ static void devm_usb_phy_release2(struct device *dev=
-, void *_res)
->  	usb_put_phy(res->phy);
->  }
-> =20
-> +/*
-> + * The struct usb_phy belongs to the PHY driver, which usually allocates=
- it
-> + * with devm and frees it on unbind. Link the consumer to the PHY device=
- so
-> + * that the driver core unbinds the consumer, and thus drops its referen=
-ce,
-> + * before the PHY driver goes away. The link is dropped when the consume=
-r is
-> + * unbound, together with the devres entry holding the reference.
-> + */
-> +static void usb_phy_link_consumer(struct device *dev, struct usb_phy *ph=
-y)
-> +{
-> +	if (!device_link_add(dev, phy->dev, DL_FLAG_AUTOREMOVE_CONSUMER))
-> +		dev_dbg(dev, "failed to create device link to %s\n",
-> +			dev_name(phy->dev));
-> +}
-
-[Severity: High]
-Does calling device_link_add() with DL_FLAG_AUTOREMOVE_CONSUMER here break
-consumers when phy->dev is a class device that never binds to a driver
-through the driver core?
-
-In tegra_xusb_setup_usb_role_switch(), port->usb_phy.dev is set to a
-generic struct phy class device created by phy_create() (with a dummy
-dev->driver pointer), so phy->dev->links.status remains DL_DEV_NO_DRIVER:
-
-drivers/phy/tegra/xusb.c:tegra_xusb_setup_usb_role_switch() {
-    ...
-	port->usb_phy.dev =3D &lane->pad->lanes[port->index]->dev;
-	port->usb_phy.dev->driver =3D port->dev.driver;
-    ...
-	err =3D usb_add_phy_dev(&port->usb_phy);
-    ...
-}
-
-When tegra_xusb_init_usb_phy() in xhci-tegra (or tegra_xudc_phy_get() in
-tegra-xudc) probes, devm_phy_optional_get() first creates a
-DL_FLAG_STATELESS link to &phy->dev, and devm_usb_get_phy_by_node() then
-calls usb_phy_link_consumer() on the same pair of devices.
-device_link_add() finds the existing stateless link and upgrades it to
-DL_FLAG_MANAGED without setting DL_FLAG_AUTOREMOVE_CONSUMER, while
-device_link_init_status() sees supplier->links.status =3D=3D DL_DEV_NO_DRIV=
-ER
-and initializes link->status to DL_STATE_DORMANT instead of
-DL_STATE_CONSUMER_PROBE.
-
-When the consumer finishes probing, device_links_driver_bound() hits
-WARN_ON(link->status !=3D DL_STATE_CONSUMER_PROBE).  If probe later fails or
-defers, or if the consumer is unbound, the managed reference is never
-dropped (because DL_FLAG_AUTOREMOVE_CONSUMER was not set on the upgraded
-link) and the leaked link stays in DL_STATE_DORMANT permanently, causing
-device_links_check_suppliers() to reject all subsequent probe or rebind
-attempts of the USB controller with -EPROBE_DEFER.
-
-[ ... ]
-
-> @@ -466,6 +481,7 @@ struct usb_phy *devm_usb_get_phy(struct device *dev, =
-enum usb_phy_type type)
->  	if (!IS_ERR(phy)) {
->  		*ptr =3D phy;
->  		devres_add(dev, ptr);
-> +		usb_phy_link_consumer(dev, phy);
->  	} else
->  		devres_free(ptr);
-> =20
-
-[Severity: High]
-Can this cause a self-deadlock on unbind or probe error for glue drivers
-that register and consume their own usb_phy_generic platform device?
-
-In mtk_musb_probe() (and similarly sunxi_musb_probe() and
-ci_hdrc_pci_probe()), the driver calls usb_phy_generic_register(), which
-registers a platform device under platform_bus, and then passes its own
-device to devm_usb_get_phy():
-
-drivers/usb/musb/mediatek.c:mtk_musb_probe() {
-    ...
-	glue->usb_phy =3D usb_phy_generic_register();
-	if (IS_ERR(glue->usb_phy))
-		return dev_err_probe(dev, PTR_ERR(glue->usb_phy),
-				"fail to registering usb-phy\n");
-
-	glue->xceiv =3D devm_usb_get_phy(dev, USB_PHY_TYPE_USB2);
-    ...
-}
-
-Because glue->usb_phy->dev is not a child of the glue device,
-usb_phy_link_consumer() creates a managed link with the glue device as
-consumer and glue->usb_phy->dev as supplier.  When the glue driver is
-unbound, device_remove() runs before device_links_driver_cleanup() removes
-the link:
-
-device_release_driver_internal(&pdev->dev, ...)
-  device_lock(&pdev->dev)
-  __device_release_driver(&pdev->dev, ...)
-    device_remove(&pdev->dev)
-      mtk_musb_remove(pdev)
-        usb_phy_generic_unregister(glue->usb_phy)
-          ...
-            __device_release_driver(&usb_phy->dev, NULL)
-              device_links_unbind_consumers(&usb_phy->dev)
-                device_release_driver_internal(&pdev->dev, ...)
-                  device_lock(&pdev->dev)  <-- deadlocks on self
-    ...
-    device_links_driver_cleanup(&pdev->dev)
-
-Likewise, if mtk_musb_probe() fails after devm_usb_get_phy() and calls
-usb_phy_generic_unregister() in its error path while the link is still in
-DL_STATE_CONSUMER_PROBE, device_links_unbind_consumers() calls
-wait_for_device_probe() and blocks forever waiting for the current probe
-to finish.
-
-[ ... ]
-
-> @@ -563,6 +580,9 @@ struct  usb_phy *devm_usb_get_phy_by_node(struct devi=
-ce *dev,
->  err1:
->  	spin_unlock_irqrestore(&phy_lock, flags);
-> =20
-> +	if (!IS_ERR(phy))
-> +		usb_phy_link_consumer(dev, phy);
-> +
->  err0:
-> =20
->  	return phy;
-
-[Severity: Medium]
-Can the PHY driver still unbind between dropping phy_lock and calling
-device_link_add() in usb_phy_link_consumer(), both here and in
-devm_usb_get_phy()?
-
-CPU0                                  CPU1
-devm_usb_get_phy_by_node()
-  spin_lock_irqsave(&phy_lock, ...)
-  phy =3D __of_usb_find_phy(node)
-  try_module_get(...)
-  get_device(phy->dev)
-  spin_unlock_irqrestore(&phy_lock, ...)
-                                      __device_release_driver(phy->dev)
-                                        device_links_busy(phy->dev)
-                                        device_remove(phy->dev)
-                                          usb_remove_phy(phy)
-                                        device_unbind_cleanup(phy->dev)
-                                          devres_release_all(phy->dev)
-                                            /* frees struct usb_phy */
-  usb_phy_link_consumer(dev, phy)
-    device_link_add(dev, phy->dev, ...)  <-- use-after-free on phy
-
-Because no device link exists yet when phy_lock is released, a concurrent
-unbind of the PHY driver on CPU1 can pass device_links_busy() and free the
-devm-allocated struct usb_phy before CPU0 calls device_link_add().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202153345.1655=
-81-1-loreferro01@gmail.com?part=3D1
+Konrad
