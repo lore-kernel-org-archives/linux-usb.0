@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203312;
-	b=0RVK5huXKGEqaoqL/FrFaiSxqh1pFjvJVkO3zfOGR/YCLSR/yQPbvSPEFj4AQelTVT/x
-	 N8pn9hkAk9P6n+Y1Gk9I31feqdnFtP45Rx38ial9vV2up1nMJCFR5vEM+VyALm9JEfpdP
-	 ZjUg1TSl9/WrAlnRDPKndFFwuNAM4pesse5J4ReUxP6s3WmdTl0DP/7+RZJn+119jcZ44
-	 q9fWneSejySww7KDxT71YjJgFWorzFwWITem4hgQ6pz6q+JNusI8CWmlqxZk3d14A0dwn
-	 K/xzXyJ/QNHR5lcyLsdmUSf7sIB487rpW/i8rgPEfcbyHJC6X3diABIJ5b1C3CS1doQ==
+	t=1796204738;
+	b=pe7lausANOnTZsEGXcZPQk4WuPs1ESYfw+T93/MLSIec7o8lyUXg3+ii7GIkeAFXZZt/
+	 szLTPfFwVIuYtShzJTxn8Z99GKlp/kDEeopLcyKjvP3IHSxFlYHYqfl4RNAjEulz2jlUd
+	 9SjyfqveU89WR3qkBY81oTun/sFkW3FneMAOm5NPHeIiIVEAdgVoqcAqNd/t2AI1e38gk
+	 a53NVZ3bWyzu7235vfKKi702Tg1t/dlrIEBZCKkRxJujFqMYd+UZvmEopypk0B5tMnQT4
+	 It47VNRfQkbQzjGJqAjPqqPjTvBrUtLs0rNdop12/qegxnhz+C/dqG8Fm7kdE5WhsIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203312;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TKtRsiTh4Ppj+Vz2aUUN9Anx/Rca6HJXvlWRoFEbMYQ=;
-	b=1Krbm7N+DQTfSt2xztT8VRzYDKnSwP6a5TRzaJYxh93QQXFvEVSu7w+9uv86iXHWCmzo
-	 kJcYi5hDCZW836cQx6NdLGPsO28aaR9jK6skwBc1eshBSf7fXTDODdV1/Nd53Bg1kQwFd
-	 ztCH23lNLiTo1CGzwjyU/ZiFHMT2KiPggsTMsS/eYE8dG+t7yx2UAlPJROOFgxG2hW776
-	 hDwweHmyf6OXragmzIAOIQUBCLEovx5j5Pc866cHBMFVSEHvfuJFgEHXeWwn5b25xTbOV
-	 TmFeEWYPK23OAS77SDQkhDRlaZpDaX7cWlOYfDzzPdApcio2poBVCLFoqULBbixdbBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=QCGaPL7NRnxAjZBiVtp5rbpYcAcm2HAxrmeg7yoMk7o=;
+	b=DAncsCi/+C4uWwmqknUp1qLsP0hWnZrzFadFzVP6KX12rOnZ9tghbME7U0Vm1221DoCD
+	 O7loQ29Z2/dWVUjqLjQdw2MpHeDBgTeJzwLlxZVYPH5zrx0YujNxSbEmAdwnmhFEiiDoP
+	 5++XPYP+N1yAeXtoNdwzR1C80R+9HIawI+McZ3iT9F2VY6fFjZhaVh8DX1sIVe5/wluwU
+	 S4txTqnZr718qUgm/HCvRzCX7CuMqcTaw6wuR+46i71+RBwEDGQkvpvO6bp6iflKr+Pab
+	 IvvuD3XRFuPuGvT+zSxwm7VRphr7ogc2KoJwB0HJyKPbsYMzKJ1D119MzKhiOxeJhjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv9EdWfK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GlmYAcYP;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818C2606A32E
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 09:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02F0606A322
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 09:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D02F0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv9EdWfK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792F31F000C1;
-	Wed,  2 Dec 2026 09:21:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203311;
-	bh=TKtRsiTh4Ppj+Vz2aUUN9Anx/Rca6HJXvlWRoFEbMYQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cv9EdWfKL10WTnReiGN5JTvD0u7Imk2AWmvgtJKGY9Hp2/buGa+UkDf8s4kD7Vyji
-	 TyebSN8MV4yXqBgMkoEcsHmFTGE5gj7AgF7GtwMHppkBRIDrPf4VQrizben+j2DCC4
-	 VntegWAjv/+C2ClBu0fRiiR4veuWavhkWnctbW0WFbBFw+69Ohga/ytK+QBsVSWby0
-	 YLv+cB+wnZrx3FgecUbKOhje3k3YXcy5CGwY8grKaKX0komFHybvmWWJjcxS/9JG/4
-	 +6NLnAQgBHRJ4l/l2BGRYgZLoBGa84xGRsso25ELCzBqJZf3nP87EJLEY3fdYb1MG6
-	 5tKKG3CHrOpdw==
-Message-ID: <sashiko-outbox-245289@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: xhci: Work around the ASM3142 bulk UVC bug
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Pecio" <michal.pecio@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261202101200.726fc9e3.michal.pecio@gmail.com>
-References: <20261202101200.726fc9e3.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:21:51 +0000
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GlmYAcYP
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so132365965e9.2
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 01:45:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796204736; x=1796809536; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QCGaPL7NRnxAjZBiVtp5rbpYcAcm2HAxrmeg7yoMk7o=;
+        b=GlmYAcYPXkB/D+iPsPl2TNddxYuGqAXqYNuAogBfoAvdlsZceQO6JrlFX09kinLccg
+         uuTL3i1K5Ny6FwJ8WYf0gg5o0uXQTiL9KxQt2ztZeoJPPkJD/EktFugqFP2KEpuAku8H
+         8R4Z+xfxl9nJcQPq/CHOOqpuTU8ZcTbLsa+bKCwilBFmK1keATYR+RJ76AeCCe+vMIeq
+         K5QVT41yQVSEknb3vZgigFO06V7NUWpGrWYZJ8y6JJlri6p9aJsSocON5DPLl8uERF0O
+         ihJ8WOmZLsEpE7WnRPuOrgLTh2FRRJRHND80eUudecRXwVbDKazQ3ck+kBIuy1XhSTPY
+         OP+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204736; x=1796809536;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QCGaPL7NRnxAjZBiVtp5rbpYcAcm2HAxrmeg7yoMk7o=;
+        b=wopaSBQO3iJE6/LkidmKPnlgMmZdET5rH2pSXMAAT6MarU/Bt1aV8/ExS+q5Ux/hPY
+         epur4zi2Ii2PsAWfGpHhztg6fJz1aJjNvYSBVlsuZc+frPenpV9HZaMFw+WmWz0kpZ8F
+         pELQBumLK5U5rQwPBvJqcuMNAB1a0JEhA1gIdI9wDQlZwcdHtCSVx5tMvzMzP0oKycfA
+         vGIF3BCulIgEinsFDh69F9EhqLbYEdHciPFQA7pg3+8FBFBa13WsdJ0JGEaWMO/+hiBN
+         EG6vAj7K3yAqM8n79fj2Ml35aYLJGbxaUmn7P2GY+bFC2D9A4PSJ4EJFloEQPa5vbRAD
+         IknA==
+X-Gm-Message-State: APuU4Z+SA8vhbHxKDguID2qPrwT/dY3DiejFaD1pTHTxyufRy73a18wQ
+	Vnp8NFrmCZRqwUnngiYzGG51Z1IKY8qNuWk4t/F5NhVWABo5d9ylpqOUhdAzce73u4Hy9jgXoCu
+	NsCOS
+X-Gm-Gg: AZFdTZcLlac00mQW3W+TqAS/wQAc8/IeFl9A/kAP52e5BKNqRGjVxj2K8ZD9R4H8pEo
+	dSRE9RCiF4PVoeSH7wUzKBLOxZzwiGlvR5JJUAn1o2bHvXgWM1iEp35cWfrDBGJivtHDnNpqoEO
+	ZuUOHBM8btMjeQW3Ko+iVmUbCpmcnu6SZ/TxMuEPX+RyifTD0gOsMsHgsLNGn5S8/KZYFyNLwm7
+	zAF8zkZ7YYJCQvbMFRrUOubqEdyk/q6qiEnBl9AsM92PxNFmO+mj74TwMdrMOLbzNBIkIdywoPT
+	yJRdDKLM+zjtfvlDtqYDCjB5E/x2xK0mqTDvrIM0KBxYznJx5xS1f07LMK3BG3Lzim1JGgssLLq
+	WQ7pJLMcz3Idv6szS8jG+nUAH5yVedCd3ojqMd9GF+7+3ZKef+88cn0xCQfurUoqjSkO8InkgSV
+	GJF2sTedHmpQSoFW0jpckR39SiqcZWY4J9CV/ORe+6A6/lqZfORkHm3axk973sbw9P+aMEEFUUF
+	+97F981t/AvYjP5qjhHJvfSkgyPeflyhhJflhGBRhnSsAnhHM14J5EACTNiRXhGw7e82Rfs9vTk
+	dIp8PsT33mbpiz5/yBwP50KOKQUQbhyzl38k3r+lNiOp5vzr1GmofA0LIpJ613wgBjZ2ba8=
+X-Received: by 2002:a05:600c:4f4a:b0:4bb:6752:8413 with SMTP id 5b1f17b1804b1-4bb8880015bmr898287945e9.8.1796204736105;
+        Wed, 02 Dec 2026 01:45:36 -0800 (PST)
+Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442995sm1144528325e9.2.2026.12.02.01.45.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:45:35 -0800 (PST)
+Message-ID: <8a699e57-f1ce-4de3-9813-66f4848231f3@suse.com>
+Date: Wed, 2 Dec 2026 10:45:33 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,72 +90,35 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] usb: xhci: command queueing cleanups
+To: Niklas Neronin <niklas.neronin@linux.intel.com>,
+ mathias.nyman@linux.intel.com
+Cc: linux-usb@vger.kernel.org
+References: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: xhci: skipped TRB loop for zero-length URBs in
-  xhci_queue_bulk_tx()
---
 
-commit 771a636094579efceb79700d7566c1836f19f8ac
-Author: Michal Pecio <michal.pecio@gmail.com>
 
-usb: xhci: Work around the ASM3142 bulk UVC bug
+On 01.12.26 20:41, Niklas Neronin wrote:
+> This series cleans up xHCI command construction and queueing, removes
+> some command-specific special cases, and simplifies the Configure
+> Endpoint / Evaluate Context paths.
+> 
+> The final patch removes the command ring reservation for so-called
+> "must succeed" commands. There does not appear to be a documented
+> requirement for reserving command ring space for these commands, and a
+> full command ring already prevents further command progress. Removing
+> the reservation also eliminates the stream allocation limit that
+> depended on it.
+UAS uses this in the block error handling path. What happens if
+we reset a device with streams still active?
 
-This commit adds the XHCI_NO_LINK_AFTER_TD quirk for ASMedia 2142/3142
-controllers to prepend a No-Op TRB in xhci_queue_bulk_tx() when a bulk TD
-would end right before a segment Link TRB or start on one.
+	Regards
+		Oliver
 
-> diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-> index 7ccd89a4b9951..9230db6f8bc2c 100644
-> --- a/drivers/usb/host/xhci-ring.c
-> +++ b/drivers/usb/host/xhci-ring.c
-> @@ -3700,6 +3700,20 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_=
-t mem_flags,
->  		addr =3D (u64) urb->transfer_dma;
->  		block_len =3D full_len;
->  	}
-> +
-> +	if (xhci->quirks & XHCI_NO_LINK_AFTER_TD) {
-> +		/*
-> +		 * Prepend a No-Op if our TD would end before a Link TRB, or if
-> +		 * previous TD failed to prevent this and the HW bug may occur.
-> +		 * FIXME: multi-segment TD and/or TD shortened by alignment.
-> +		 */
-> +		if (last_trb_on_seg(ring->enq_seg, ring->enqueue + num_trbs) ||
-> +		    last_trb_on_seg(ring->enq_seg, ring->enqueue)) {
-> +			num_trbs++;
-> +			first_trb =3D false;
-> +		}
-> +	}
-> +
->  	ret =3D prepare_transfer(xhci, xhci->devs[slot_id],
->  			ep_index, urb->stream_id,
->  			num_trbs, urb, 0, mem_flags);
-> @@ -3723,6 +3737,10 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_=
-t mem_flags,
->  	start_cycle =3D ring->cycle_state;
->  	send_addr =3D addr;
-> =20
-> +	if (!first_trb)		/* see XHCI_NO_LINK_AFTER_TD */
-> +		queue_trb(xhci, ring, true, 0, 0, TRB_INTR_TARGET(0),
-> +				TRB_TYPE(TRB_TR_NOOP) | (ring->cycle_state ^ TRB_CYCLE));
-> +
->  	/* Queue the TRBs, even if they are zero-length */
->  	for (enqd_len =3D 0; first_trb || enqd_len < full_len;
->  			enqd_len +=3D trb_buff_len) {
-
-[Severity: High]
-Does setting first_trb =3D false skip the TRB loop completely for a
-zero-length URB (full_len =3D=3D 0)?
-
-When first_trb is false and full_len is 0, only the TRB_TR_NOOP is queued:
-no TRB_NORMAL with TRB_IOC is emitted, and td->end_trb and td->end_seg are
-left NULL on a TD already linked into ep_ring->td_list.  The URB will never
-complete, and the next transfer event or URB dequeue on the ring will hit a
-NULL pointer dereference in trb_in_td() -> dma_in_range() ->
-trb_to_pos(td->end_seg, td->end_trb).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202101200.726f=
-c9e3.michal.pecio@gmail.com?part=3D1
