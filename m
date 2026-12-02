@@ -1,112 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196791;
-	b=tvBus+YlpS2dkNDBXBJblRJY2m8EBYr2Gm47An3/YMj+m1370q0q+gvXljNBsoc1QB3Z
-	 RKMivFF4TwXVx7TR0dgkvql44KQ8XSkmdcilb601N2SHuOoifAlC06N7XXrIxb9/5wYIp
-	 BwaQpw/WtLiYB+ruuf3Gz7DMu436OMyj9QM34hruDhiTyTZb7XUktz71E/3F7loc2xXby
-	 OT7tmw7iA7RHJcqElgIFKpsFniBKehlX+ThlF0OX+emBTEzOtCv7GAetMu4QtxeL8JlU0
-	 mwkHe0Enn1bVNL+hBddgmstoG+lB/YnkbrPFjHfVzVAAAd3sQf+8pwnN/CWcVgG9+Lg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1N7og2GqKUhhSLYad5ARdQr94rAhDM1BnmnCiwBxHoU=;
-	b=oQIZpR4Drjm81HYSZwtIP4G6uTKDnHtd+ENzQWHADANxrDnn4OhvUD1yRMyiN6iffR1y
-	 YwT6XDDGDQnuaCUR9ZhCwBpCg2M20BPfA7xYB5Hr+4bbExAs9Xa31W4LD/2gSmMr5jml4
-	 LJxPlvNY0ASgNMf8FLQ7BrOiGktuwrDFN+dl0dGf2k0HluKtwlTzqiA6Vt6q/x6vbUc4V
-	 mSYya3GlOGAaGvHCclaQ3D/MKP2iG8/3F2FPSff/9G8l6O7bjVJ2nsSfu7PeGbCo/CZdF
-	 1yvdHXURTxajXkgxmcL7THVgca1MFhik9+wYDew4s+yGWn1Mu1/tseYjW5UCxdmI0AA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y1z7F1Uo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JhsCxv1+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796197223;
+	b=yxU1kJShtUunPBCOx8/tA1DuLLnb8Yqm2N6CutRhejjev6WrKyqUX+Cv++ZyYVxduJUk
+	 JnULNMv7vtFtQbho3It+hLAtvEHQehDRvHpv0Y5CKUlyMusuDWLPCI+xDZimp0JSWDq/a
+	 rkY7aDPxKCSZWFRlq9XShHt+GYksNeyzS4R7hRzhXs0hHDG/bltTfvdiUJ0g9UZG4rwl0
+	 ROKCfB+2xVxTN4ZDCRBOujq0FcYweCt2M56nzctDvwmY2S8bkt0IU1bpOsotUwRV40Hvg
+	 vwnfQCW9mJt4k4WStqRa9Fr/w5sErOlNoq6lQdoFMgrcavWFIFVO0/FGd27drWSpa3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RbkWts+y57zzBYVJthuCHBTz6Fsgw4p36h45xzAkE1A=;
+	b=mwpniDwIrApEBJ9QhSHP0GXE/iD5v00h9R2/mRrvaXAN7QE+/wsxvR7cOQv3SPO0jQ26
+	 ofVpDrudtYkNKtw7FOQdiMa0Gy9SaRUNXA9yOeGZNUm+rY5sJIs08SesTUd6skJy6riOZ
+	 56KC5cDPhXeNpyEEaQobGVNK4Gk/J28aUImuQ8IjzFl3Km7NPUEXuYe5Fy+MfPNhxXFxD
+	 5RRQsXKaMcdIo5s3hWFk5cCcJRbzltFbzs7rJFh7z6kC2FTmOOU9ndlcOW/avUoqZ2url
+	 6Ggmre2R2kQHNBM+c1+e32IAk02YYkm+HpOjAlKhfV7jLz2p4LggFzOxcdTd3j3TgVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cU1fegsN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A0E606A323
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 07:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A0E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AE5606A323
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 07:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85AE5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y1z7F1Uo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JhsCxv1+
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p6LU2382915
-	for <linux-usb@vger.kernel.org>; Wed, 2 Dec 2026 07:33:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1N7og2GqKUhhSLYad5ARdQr94rAhDM1BnmnCiwBxHoU=; b=Y1z7F1UotElgwUVN
-	CyvUyh2V7woK/4OXLokz5p/utYXY9FoqhZEe5cfBaNRb1HnFkwAGyT1OqZ24GKsp
-	EqvU5XNRzExLA+qaH89AL5UROjv/VSDtn+I/nBOpM0GyiZota2TdVs2zm+sVDKE3
-	g9yw1zpRZ+X84SOaFvVNKEqLHqJtZw/bXvtAme0sheMTzmB+ugdMkTKANyqRDUh5
-	soiDSCqGlkP0xr5Cv95XOqm7RED2VTac45yhDGuTdkewHi9JEqL23S8ipoD8kCnh
-	zx0L3IZyvgDsmH80ZTLFAx6jy+Bfm21jkV4jph/LbsIyu1UvSveUZf8QptW2ujwt
-	gUEc1Q==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja5p9j3k4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 07:33:09 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0291cc0f2so163481445ad.2
-        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 23:33:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cU1fegsN
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so19098903a12.2
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 23:40:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796197222; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TNGVWgtmsqw+ZMCjM5dHu7XwtnBcEB7lu1LdyU6f3V75FcGz3JlHEnsO0vstI1CP9J
+         A3Kuvrnay5ej0b8hedY/HgYfwHc7uN8g7c/2arIBPleK5/7nWYwdHxkU812dnQnLBwBu
+         qTJz8/NeW/BKUCOKT7RNAIuhepjK8GjWyuFhPD/K5jy9x1v0parEqnZa6VmArdARW+7T
+         XmP0dechS7rfhlFw8oaf1D7ytd5ma1f3CxZ8zcxgco90aRkHncDBM9gBm4NpYyYzY6Ax
+         YyI4ErbbnyyQQvg9kaKuC6IC2DmN774VB0IR/a8AU8ghjhpFfRCEoQR4vBhIUCR04kXv
+         NAeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:mime-version:from:dkim-signature;
+        bh=RbkWts+y57zzBYVJthuCHBTz6Fsgw4p36h45xzAkE1A=;
+        fh=A8/YkY0cDw2RIuwoBgBC5wALsGzaAqU0v9kC1Szr2wE=;
+        b=D4CspbtkVM4ShU2A5suoDxv8A1FXHwuYh9SKjGcGFjYpyi8MWNFUrIxUNJU/PewLZR
+         zdUdnJ7DDMXHj1Bk+mdYrx38JS/Q+xM1sabhPpwvwBdq04j1HVhAGEUzRdcgzql50KpD
+         tPTn9OM7dp/CnC5G2bcgnUFGXGRfuWznAaH9kvlJ/524pFtRNn1C7tmg6bM1ZMTD2vWM
+         xHKHjxKid1gjE2KsNp3rdCahu2xoDp+thE+e8Rl4mC4IaBGHzWFtSoG7SqH+M31HiK+t
+         Oq1OozecWzyP/sLl8KGhIxpubGPg+QYmcJAOS+TVARP991ZyOqikuCfzc7n5But1xF6S
+         EA+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796196789; x=1796801589; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1N7og2GqKUhhSLYad5ARdQr94rAhDM1BnmnCiwBxHoU=;
-        b=JhsCxv1+6+9A8PSXRzx4NfvK6FiHA2XdRYZmw+8HdiTcIoCE/B+eccnZgM8lA6v1JH
-         eq1CF4YW5TrwLpTAe9YUjNzQWCgh5DoN1EmvY8+ePYw7189mGjq4IhLKw+H0VIAnG97Z
-         geEX5UIt6dUsNIh7Rx0lNzVsXomKZoGjx2TbBlJF7hsQ6V08hTAvzK6VJxIFnjolA4LT
-         BU+1WC9HzCDGCxo5k0ij2sEyabXtgi45tsiwZISjMD2MtdFi6Nb9zXEoqFa+P6xodxsC
-         uFKSQeqOAEt+l2FhfjogHNY8WRL2PpszODAJqWYv3Pq4ed/z5QHKMWjjrlH2tVOOvlOt
-         Xwzg==
+        d=gmail.com; s=20260707; t=1796197222; x=1796802022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:mime-version:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RbkWts+y57zzBYVJthuCHBTz6Fsgw4p36h45xzAkE1A=;
+        b=cU1fegsN2ZVQh5nJL3SHaNJptxIYXgKTZXNXVG7/0wXG/L64hhVfDRnbYr+Z7cYG2p
+         8BFYHGtC3vn4oRFecfrsQIDKcWJIclZFIjYGtLY97QI5bYiVRDfIBaNyQrdVfpIzhwdE
+         G8h5j48xcCJzBJLKGW/p1zzQayM6yOvf/xgMHob+kneLqt5uqqMSzx++1TsTpKnVMDla
+         5di03AHaMGFt4neziuSuAnO86bdj6lHqg6Tco26SG3bwTDQpTSZX2Jvp22JHgeFEvmwB
+         +jip29fu7zrh79Y5tuntedXQO2tISJmYLNiGFjfq3/VAIR5Yh6ANn2bAPdcgasmr5i+w
+         ZGJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196789; x=1796801589;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1N7og2GqKUhhSLYad5ARdQr94rAhDM1BnmnCiwBxHoU=;
-        b=AecNmbDQFOlWqdN5Cfnhzp5J8ygOqMxAuusQRxB9jUd46enF0Q2rRoxKLyxfktcr1V
-         VwvIg8JalbnZSOCQfdIMGSMfEQhwUXukc0wnjSwdFn++A6xojwVzlC1WzzFVbyJ/O11U
-         FUOt2p99eupi7OWerPuU0bWAD7rgwbcdRYIWGaMrM5GOmav5vezxIduG6OInUdw/SByi
-         pmlllEX6+h2FGCNYlDIqLtLM9jWPHDmC08uz/1XJt+vMP8gT6U8zBhyAqc9GhOaSH18N
-         qPVY1VUJDrBIQl5PT12onRybcGDpdeRLpvcP4peGCZ68BVukZIu0nIJ1/RxYSt5oAv85
-         u8og==
-X-Forwarded-Encrypted: i=1; AL+hErGofJaqvn22tGOyglorv+ncDa9k8ReRQ/NkpXVLg07+xV0O4XRFPvJgDEv5rnrB59M1KJTXAFLdB4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UDed76UrWvqfP7QbAwsk0ZS8Ze41IcTNfsjFr9xo6ogmJncC7
-	3y5zTtVpqSRpifyGOmoEtGgN+WTioLkTaXywnHiCgwLN7l++IHq1r+J1TgHh9/0WRkWGW2xTSbg
-	/E2b3HMuXHR47STMT9ajjlzdx4hrlA31taxeRjSwr+MvbXLPXuQmZGijqrMackGs=
-X-Gm-Gg: AZFdTZewJb9SFCdlWZi8B8kVdM2UzkNhtzc4RPxuXda+8l7GMDC1KEsNVemqosmx2FV
-	BuDESEqAFyOwl5ydwv3WhU9mOLqDjmeiLAVwtAOxgdW3pP81jb8LwK4yFnVThXS1ILitRyF6xGL
-	cJusMRoJgYfh2JkpGldwFQklAPa8IB34IFqKq0z5aDthuSU8LSv+zQnV+MSDyTJbJfdfKMOMlbe
-	8jtPmAsRyze97MSdSLJvneUFWaDnul2R0SDi+JuU2089xcKNBhgTDtrRr5TQwqwdM2Ao1+7e+ZC
-	A40WGpN+FB2jOno6jCCgWLu0rxbXhVAuM5hTtMUg+wW+bXWSAdKa7jFhfcikyrIAQ4ZkVM8q4X6
-	UsiNqtap29xRhptvBmuMwUDJFLwvswYIlilyH1z+xgovswkH7n73rK37iIWJKYoMCV1f41g8uYt
-	w=
-X-Received: by 2002:a17:902:f54c:b0:2f0:25ea:8fbe with SMTP id d9443c01a7336-2f03efb104cmr433009405ad.7.1796196789390;
-        Tue, 01 Dec 2026 23:33:09 -0800 (PST)
-X-Received: by 2002:a17:902:f54c:b0:2f0:25ea:8fbe with SMTP id d9443c01a7336-2f03efb104cmr433008965ad.7.1796196788720;
-        Tue, 01 Dec 2026 23:33:08 -0800 (PST)
-Received: from [10.217.216.99] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42b1sm195064165ad.17.2026.12.01.23.33.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 23:33:08 -0800 (PST)
-Message-ID: <2ee344d6-dd3a-4dbf-b0ed-3120e2b54a33@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 13:02:58 +0530
+        d=1e100.net; s=20260707; t=1796197222; x=1796802022;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:mime-version:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RbkWts+y57zzBYVJthuCHBTz6Fsgw4p36h45xzAkE1A=;
+        b=YsH52G1aSqUkSbHIypL+Jad+0wuSOLpmpuJeRGPhYMh+QQOgiB6nPeBLiiivy1ET0b
+         wivlVz6c8YABtbgSdS8PaADzaQc9/5n+Tg7ZQyaT0wKJsXXCNDAlrDcgL0mC21N2DH4x
+         JcKg7wFnfklbZJCjET7UYEOzb7MGAT+qoLunbDiR2KBl+naFvlxuW+iRvqNRKWr95H3u
+         LG6zBtx2gJEucstrBdOGe+uafYmiewPDat13MLHLaeBXp5txzvxTRYN2iZIo5kYPQcX6
+         qBNBg0FG8lyRldaEqj5JIRwo0uwhL66jkJsuzvu6QMAWXT9/jEhceLGMMx6wOMYrRqx5
+         ngJw==
+X-Forwarded-Encrypted: i=1; AL+hErHAxUttanVqVRVDXpobEvLEYMBlNwd9UiJKIb9gL187+GkmMmGJxjqq79/oGorAfnRSlkda0qH9cbc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/a9fhL8uBVgFuX4abP8EtO43LjbInwq2HF8nopcoakawwa2V8a
+	QVRpTbQ+A9SKwjsDJFQSho+1mQrDNBHX7FcxVZs/O0QTCU0kAYndNaUUhal9oOWtW98Z/qNxshV
+	Mbv65aGBsa7d/I46McAQSNHG+zzNC3CZ16f1T
+X-Gm-Gg: AZFdTZddRT40mhGetLn1IbcTOSMSvON/3TkHIQVi8sVvoa/svhNG3xTwMZbpbf5p0Yq
+	27afY3KvrcLjJmV835rPAVk/efpIwTISWZ85i4qSwSsOZcpqkk5JxYZWZYeErksquxn27F6eTCW
+	zobjkhCzAJTfBtdIuP2bp7ANi9AXEq5c1S5RwmNM35Op28Oi4FQ24wCwVf9L6P3fUs4T4xlvNuo
+	sq9AOGwvfZSKeC+oWzGjFHG1mRdlWGm88h+kjWxdBcdlSxcGlGUfpFO5wWn+D2e3niTIFoxsNFq
+	SQa0lQYtpkIgJ9qSrCMQdalalSvUOAf/Q2MIdqBxJfS3/HDt9SNUZlUEtDLvFQmkK1zbpcU4GRN
+	4xhfD2HB6KiarI8bFgwUgIA2mNhkQh3gPdmS0BTBFuyfJ2O2soegudHfjkZAg0dY4PQJi
+X-Received: by 2002:a05:6402:42d6:b0:6ba:eb4c:aa6f with SMTP id
+ 4fb4d7f45d1cf-6baeb4caad2mr20739660a12.10.1796197221666; Tue, 01 Dec 2026
+ 23:40:21 -0800 (PST)
+Received: from 844359873254 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 1 Dec 2026 23:40:19 -0800
+From: Marco Sousa <marcomsousa@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,79 +107,93 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/8] clk: qcom: gcc-shikra: Register set_hwmode_dev
- callback for USB, PCIe GDSCs
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-pci@vger.kernel.org
-References: <20261127-usb-pcie-gdsc-suspend-v1-0-485a08ffdc6f@oss.qualcomm.com>
- <20261127-usb-pcie-gdsc-suspend-v1-4-485a08ffdc6f@oss.qualcomm.com>
-Content-Language: en-US
-From: Taniya Das <taniya.das@oss.qualcomm.com>
-In-Reply-To: <20261127-usb-pcie-gdsc-suspend-v1-4-485a08ffdc6f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Ft6QbGrq c=1 sm=1 tr=0 ts=6b0fc9b6 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=KJZPgLzwd5gOjotcJNsA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyOSBTYWx0ZWRfX/r1krm1lWqOS
- wJGcXOPlqEUjfCfindaOXp82spIkQhJfTcxwqZRBH5VRPLyaMGiQ7rrSk5BcnolKMxueJqLBrWb
- v+qk2ggnW8FMG/Khc48/Rxr8R97HlQ4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyOSBTYWx0ZWRfX/jO8CwZGOEyP
- fmmOGJU8hvl20uR2I/dJOrAfQ52Rc0G/WO07Ik48WZkhFgsom6MNLcwk8Vw62EXM0sEHumE9nIe
- yWgEUO3fAkGvtEjeJOoDEcIuCh3yscx9mgBYUQIx5n2vPSfSNsYzGQ0mWeejt7Zb4qltt5IOfik
- suLVLkqC+zTK0i8ePb+TG99QFwq/WycEC9nRKAZiTplPr/13CBjg3dX3Ob2vMsF2im7FHAVpC9F
- sgATVKVIDdgBs8qb0JqVCo/Y2oKDZgauu9sdGpUHEQ7wm9jXD6M8BRjaf0r33MzSgBMmOvQTCLJ
- QUA0xCYV3Zewcg7aFB4LfeX2QCRryLtabAjMO+kuTFeFfnuC/IT3dBsw2eU8HWDRWSnLYHahTzq
- S0rCFukp5nzWQk2AjPMHI4Y/ILjUxkiWfMvKOqGLge6XpU8DTgZPux1Ost8fbFXmIvBocL1sxYJ
- ywP6zTqCA50r5MWz5HA==
-X-Proofpoint-ORIG-GUID: X_s4Aj6QQAJumBs7FIOi-FXKw-DolTJP
-X-Proofpoint-GUID: X_s4Aj6QQAJumBs7FIOi-FXKw-DolTJP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 malwarescore=0 adultscore=0 suspectscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020029
+In-Reply-To: <aw9EXuqWwJitZ8Ku@wunner.de>
+References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
+ <20261126064837.GK191152@black.igk.intel.com> <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
+ <20261130063324.GG953667@black.igk.intel.com> <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+ <CAHRsBfbuFpGKgvWpbZ2Mq=ZqK3uiKCuA_1-d6uRkk0F5AjLuxA@mail.gmail.com> <aw9EXuqWwJitZ8Ku@wunner.de>
+Date: Tue, 1 Dec 2026 23:40:19 -0800
+X-Gm-Features: Aa3M54rE4eHKYAPb07l87CCfudk23Op9Yeu6s-99Rdfq8O0Et9IeojZRTNhVfHY
+Message-ID: <CAHRsBfa7kHpw0Xqujg+uqWk4OsQWVEjUt+zog_n2pFiSn2gN6A@mail.gmail.com>
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
+ causes D3cold->D0 failure and hard hang
+To: lukas@wunner.de
+Cc: superm1@kernel.org, mika.westerberg@linux.intel.com, westeri@kernel.org, 
+	linux-usb@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-pm@vger.kernel.org, bhelgaas@google.com, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com, Alexander.Kovacs@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Lukas,
 
+On Tue, Dec 01, 2026 at 11:04:14PM +0100, Lukas Wunner wrote:
+> On Tue, Dec 01, 2026 at 10:52:45PM +0100, Marco Sousa wrote:
+> >    - At 9.615 s, GPE 0x1A (\_GPE._L1A) DID fire once (gpe1A counter =3D=
+ 1)
+> >      when the dock's USB2 hub woke xhci_hcd 0000:c6:00.3 (XHC3), briefl=
+y
+> >      waking 0000:00:01.1 to D0 (9.617 s) and back to D3cold (9.769 s) =
+=E2=80=94
+> >      about 1 second BEFORE tb_tunnel_pci() activated 0:5 <-> 2:9 (PCI).
+>
+> In drivers/pci/pcie/portdrv.c, pcie_portdrv_probe() calls
+> pm_runtime_set_autosuspend_delay() with 100, which sets the default
+> delay to 100 msec before the port can runtime suspend.  This can be
+> changed from user space via the power/autosuspend_delay_ms knob in
+> the PCIe port's sysfs directory.
+>
+> Does increasing the timeout to > 1 sec avoid the issue?  Maybe it
+> just takes longer for the tunnel to be established and the PCI adapter
+> to see the link go up.
+>
+> It may be necessary to enforce a higher minimum delay in that case.
 
-On 11/27/2026 12:27 AM, Jagadeesh Kona wrote:
-> Register gdsc_set_hw_stay_on as set_hwmode_dev callback for USB & PCIe
-> GDSCs to allow the USB & PCIe consumer drivers to keep the GDSC ON based on
-> the requirement in USB host mode and PCIe non-D3 cold usecases.
-> 
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/gcc-shikra.c | 3 +++
->  1 file changed, 3 insertions(+)
+I just tested this on stock 7.3.6-arch1-2 with power/autosuspend_delay_ms
+set to 5000 on 0000:00:01.1 (with pci-acpi.c and thunderbolt dyndbg
+enabled and my local workaround paused) by hot-unplugging the dock for
+~20 s so everything entered D3cold, then hot-replugging it:
 
-Reviewed-by: Taniya Das <taniya.das@oss.qualcomm.com>
+  [329.041949] pcieport 0000:00:01.1: pciehp: Slot(0): Link Down
+  [329.045050] pcieport 0000:00:01.1: pciehp: Slot(0): Card not present
+  [329.063469] pcieport 0000:00:01.1: PME: Spurious native interrupt!
+  [329.165023] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
+  [329.385055] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D3cold
+  [347.587035] thunderbolt 0000:c6:00.5: power state changed by ACPI to D3c=
+old
+  -- replug --
+  [367.049141] thunderbolt 0000:c6:00.5: power state changed by ACPI to D0
+  [368.549082] thunderbolt 0-2: HP Thunderbolt Dock G4
+  [368.933030] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
+  [369.160038] usb 5-1: new high-speed USB device number 14 using xhci_hcd
+  [370.193830] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
+  [370.194462] thunderbolt 0000:c6:00.5: PCIe Down path activation complete
+  [370.195088] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
 
--- 
+Result with autosuspend_delay_ms=3D5000:
+- 0000:00:01.1 stayed in D3cold the entire time after replug; 0000:01:00.0
+  and igc (enp96s0) never enumerated.
+- Notably, gpe1A did NOT fire on replug at all (stayed at 1 from early
+  boot). 0000:c6:00.5 (NHI0) and 0000:c6:00.3 (XHC3) woke from D3cold
+  directly (they sit behind internal bridge 0000:00:08.3 which stays in
+  D0), while 0000:00:01.1 (a Root Port itself in D3cold) never woke at
+  all.
+- Also even on boot, relying on autosuspend_delay_ms to bridge an
+  incidental gpe1A wake from XHC3 would still break for manual boltd
+  authorization (user taking >5 s) or PCIe-only USB4 devices without a
+  USB hub.
+
+Given that Mario confirmed his own Zen 5 system also omits FADT bit 14,
+and 0000:00:01.1 never gets a wake event when tb_tunnel_pci() activates
+0:5 <-> 2:9 (PCI) from D3cold:
+1. Would it make sense for drivers/thunderbolt (e.g. tb_tunnel_pci()
+   when activating a host PCIe tunnel) to pm_request_resume() the linked
+   PCIe Root Port (already discovered via usb4-host-interface in
+   tb_acpi_add_link())?
+2. Separately, when a Root Port in D3cold is runtime-resumed only inside
+   pci_pm_suspend(), should pciehp avoid kicking off a hot-add
+   concurrently with device_suspend ("PM: parent 0000:00:01.1 should not
+   be sleeping")?
+
 Thanks,
-Taniya Das
-
+Marco
