@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233342;
-	b=VgBBvKFtipY7MQRUwFj6efHFI5qj+GgpkViCNShiNOtKCYegj3nd3YbO85Yrd2KvchX+
-	 fabX3qBXJjYYua87dY4yWGO04857KXSDdSr0Zr0hyOopyFtToVFrjpXCF1wQNvrlu/hzz
-	 jH7+OWgreImaFFnW/xJu51C9kj3NoJ0bQGQ6es2K5ulh1yQUrA3eRo6MwL5VPD56Hihov
-	 MRKCHaIEuBWMCBloXengBhZ3bPqwpoOz7atKzzfzIQCLm9CvdCfKUfsGSw8i2RLD8Y8gV
-	 PETGP1SIzFtZzHcvJnLa3aPgdkm1BYWasIZ+LbLOoS6ZGR4fjM8gHhLjF6WP96XBiJg==
+	t=1796233374;
+	b=XT6oJa2PQWov7YQeAGiwq8h9blFZz8TC+UsUZDwExpeBZU/7zcM9FkggCJQDzaGzGxn2
+	 qxh7dW4XzMJZdxlfQ97hMDk2lOItZlJqh/OgU9cGb5/ayn4t3fij9i1UUSRn6a5eqH2GN
+	 a/+S897pNyckBSulgy8WYYaSANf307PvWkRiDjMLXkwmp5dihr7QKVsLwJFJ8g8Km40nu
+	 JAIGRf+uyj8pNWUnW8leoymc2te2dfpLq49amSbFYtQ1n6BnyqXcbGoU6B4kIlubjr5to
+	 1pEt9zDv9W2p8m6HFD9He0a6GpRhYlXokWHkufDXuJojj8onFM3uuxTiCpivhkIo6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233374;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Np15mfR3xJbPMLP+758IVxKyW9CqFNOhRZ4LXV67MEA=;
-	b=KfEjW4UDb5KxYnEUb8sHVefeztXcPe3T69gU5rcS2nqmc/e5lY2vyCimpEwsbKhF1NA7
-	 TTOH8CwKXChsrdzx3hUK6w62ZRL12+V5hSUOxCaniXW5IzyfXoyy8q4mdJ+O3m4FizogQ
-	 l/Lowz3MVmTDnbsf/B+rUFBzPK8cK+lTG+MSB93G0TwHQBbcptQIRgInbvIQIAPo0gHew
-	 B2gOyIkVnLOS7cGxiK/edIARXRmrnfITugOKhft4EiD9kNBscgoDy/LzSEj4+lHjmpvk3
-	 S5vMDr1apqsMEa7GkHVZTKrh2sCN4Bxq60yDWzyr9vsnKiQcOLHGMfYfnfK6U0bTMRw==
+	bh=F1M35vtW8VlLrTSM7LWxe3dZMggREGszQvf/UkjNlPM=;
+	b=yx6OL0oIskTQneSQUqhCBMSaYihWUXjXpQNaDxmyhjoYtJ/S6I0gs61Cs4svbG3Mu/Yr
+	 094/lXmwpojweUTRuLHw0EtmYNkF6D6DzT6/G+NU+Z3Vg4M6G/fT0y8V5ZDn3tYCBgVXN
+	 LCOTyXxVqp2IEl8vF1ad0TSPLJYxipEWg07MAmrKa0tFQ6DOfAE+dKoZPE0yr8tOFtWkr
+	 /0NhB2ArU6G9aPJMLcCGhPoafVVgzryxjq68CNM2UdGdvbE0LpegYO2FAqCNMBwRab6Qa
+	 3akY8KxF4PTvhyvslPN28uEJVF96/9/jUi/pts2/iZGztasTCNfx8nwtoQX3B2WmnjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPOMzjEY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRFS8I0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780FA606A322
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 17:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F33606A32C
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 17:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPOMzjEY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E531F000C1;
-	Wed,  2 Dec 2026 17:42:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRFS8I0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2631F00893;
+	Wed,  2 Dec 2026 17:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233342;
-	bh=Np15mfR3xJbPMLP+758IVxKyW9CqFNOhRZ4LXV67MEA=;
+	s=k20260515; t=1796233373;
+	bh=F1M35vtW8VlLrTSM7LWxe3dZMggREGszQvf/UkjNlPM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NPOMzjEY1lG+6Tn6dt+Il6u2of6qocx+JbqMbUlZO5/W4LON+ZLlENvdGcv1yZ+Hb
-	 t5uT4aM7h4ZpjHYuSs2f2KYDKD3N7tf/WegJzr0f8ZAlegCKPWppneEPrqTc9U2JXc
-	 nop1orC3iVuxwmc9fxu5BDn5ARVoh7hmhwg+neH8HRd9kmQzPhE4KcbeRDdt87FFKi
-	 KHuBVMY9+MAblyrwd/FIHYnPkM7kkbPvqgn7Vzl+K81j+R5In37rFtK+HU8LGrkFqq
-	 5eQAuW2KGrpW8eKMcWcge3NNvnhSe82VMDOtfvELeZ6A7dgmIdNWh4HplU/XUYaHME
-	 iti6khwmLmv0A==
-Message-ID: <sashiko-outbox-246368@kernel.org>
+	b=KRFS8I0xggyIrTkgRgk9FlYB+saPibfbrzcYLVzUzCS0eFsrg7DeAtCy/HRvjXkFl
+	 zTabIVt9PB+sg2y56LquC2uGwaUdydmpOQXUwyRx9STyM89WgrTx5vtfXxiwB0kN2X
+	 rbbSDuMpkt2vx9v7kPubEUUhKbvUZaW4CvxpzCOQbB1ch9NZUDYokaqvJydf+Mlvl6
+	 kNHtKRvBHkEgUSHD9HgdikjvuGGeFHSY+LZnmre4UkRLHwS5OXhAuUj2bcuCMZuP07
+	 ScFiLXc8MvNLwdIkWMC4vSDpjzrjfOYeyL9bs/86kNwLTjU69KuOiKZ0uzLLBucRxS
+	 Wsfr3O7iothZw==
+Message-ID: <sashiko-outbox-246369@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: typec: rt1719: unregister the partner on remove
+Subject: Re: [PATCH v2] usb: typec: rt1719: unregister the port on probe
+ error
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cong Nguyen" <congnt264@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261202173436.3634770-1-congnt264@gmail.com>
-References: <20261202173436.3634770-1-congnt264@gmail.com>
+In-Reply-To: <20261202173427.3634324-1-congnt264@gmail.com>
+References: <20261202173427.3634324-1-congnt264@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:42:21 +0000
+Date: Wed, 02 Dec 2026 17:42:52 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,12 +60,11 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-> typec_unregister_port() does not unregister a partner registered by the
-> driver, so rt1719_remove() leaks it. The devm-managed IRQ is also still
-> live after remove() returns, and its handler can register a new partner
-> on the unregistered port.
+> If rt1719_init_attach_state() or rt1719_irq_init() fails, the probe
+> error path puts the role switch but never unregisters the typec port,
+> or a partner that rt1719_init_attach_state() may have registered.
 >=20
-> Disable the IRQ and unregister the partner in remove().
+> Unregister the partner and the port in the error path.
 >=20
 > Cc: stable@vger.kernel.org
 > Fixes: 25d29b980912 ("usb: typec: rt1719: Add support for Richtek RT1719")
@@ -73,5 +73,5 @@ Precedence: list
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202173436.3634=
-770-1-congnt264@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202173427.3634=
+324-1-congnt264@gmail.com?part=3D1
