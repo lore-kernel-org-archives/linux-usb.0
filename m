@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245483;
-	b=xdH97LrlHU+cMNG6aULnc6rQMvcFNtGhto0K9sxv3juA2L1mzrVBEe5AJEXRPQ7jqOca
-	 8Zvp9L30ofIsJVOaKma4h5X9M3gGndyK8VKzV8AqD7qK555kIqsp4o4yGWk6UcPj8qJgV
-	 ZAcO1E0E9xulAcYZ9idtOE9xBYqLqOEFRrg8CAlXzMM0Hyh7WXp4i7BXCqlw0S4e2eVry
-	 f+7i4Xv5tBHfL2i+dlEpcw531kRTv7/3lHzgJAdfFYWUhB9Mdg1pOBlFsRK2hvWtAKlwX
-	 kQkCe0lDp6GITL40xwzLiA6/T0A3kG4fDUmWwQ2TRIBSGZ63/X3zmuOoGmwbu/8iCnw==
+	t=1796245755;
+	b=Q9PCRTlxdJeG4YzyPi5VgMlOD/vod/Dp0AQcAzUecGBCG91F0yEC12efP5YSDCs8BFwT
+	 rJhJV+EWOrWFBf7P2US47oF2INWYY/7JaQeLHswgzTsQ4v6HzWCNag+LldYrSHAw3OuhC
+	 QewKdvo6+hwhnCMZ8IORQf048an54QEO1qvCTvi0SRG0tG/CpBotbMpV8DD2gUqRabRbD
+	 5qlPyuORmW+KDes0zARRS01EEq9Ib40Be/7MGIg0kICC9CUtS/I8kZMbFGq70YCPRkF/1
+	 2HQerZJt+V9NFGDTo6oCS2J1XYVZB68asr62Sx65H3Fd12OV3q17I2CUoeKnCbgMOxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
-	b=MFz7HRKJ3Ju37ZaAZXMW0pXO05Uq9AiMKSKWk4Lf5y2PWh+NWYC/nVLkWiW3mNHDwoNj
-	 +WiYVx/Z0GbzdSAlz3jFmNc6gOhkKgUtHYLIuuX1zdAqdD72y4aAt1iK/xU2SP533C/lc
-	 FJqPlEFo2O1f7PKj8xUXongV3IeUo5p7TAUoa/d1bl5ZviO36iiHqarNGbRpKcJ/0QFMN
-	 Q1eloiXaQbsPty6aL+HylrRif4Ypfnfo0GIUp9mz9qpFTQKE/iCBX1zMXn4DL2GmUBv0/
-	 19B6e7FVObHVty+dQnW7t2p9/jdrwBqKLzJZyNaTeCNAyaqQFXQH8QPpI9VDCAj/yRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245755;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eVv//j+y11pFv5m29aaVVFRgFaUTzbGhl/mDNdsB2jI=;
+	b=isaqfPLnrWSBQOfZSEGI7C7BiW0X+2SPFXXXnckO1bYFifwEDyBucj6uJznHEBaNqpW9
+	 opYCfUyBTFVpXfIOdcgIFW/Y/kUFOF8Ze8xcAbPudCaIF4WefQu3c58oq0Tu1uLKybWda
+	 7QzZnn5CEeFLzsbDXOodEvx6WGIiTJC+6mkyUQS1wY331CUmxaChccf+SsWkYVflGA+jo
+	 YXIy8kOeKgBRR3PtUD02D28cy4zWLg/IwgqppUJMH4CQuxkD1ig9iZJoBYXMHtmeNTZ5n
+	 Bi9GAvrCkybqDnRMCtdKlAwKds7ovN08GwQ2tKiFCHuVCLNuFnXfVPR7wRi+McY4ACg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5zg1Qp6;
-	arc=none smtp.remote-ip=74.125.225.136
-Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s;
+	arc=none smtp.remote-ip=95.215.58.14
+Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D2E60A382E
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 21:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D2E60A382E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568C5606A32C
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 21:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568C5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5zg1Qp6
-Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bbaf2d4996so21258845e9.1
-        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 13:04:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245480; x=1796850280; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
-        b=h5zg1Qp6zbX0kcCHujRQ7kXny1MBu9amdEV392ZXEtFfpfx2juVAGi1ge1QQww67IB
-         j+YhUyaJR11MuG/9YLU5PyoDhq9Y1/SD0ZhOXA25uH5XoK9Ge6503a607YO+69s4qL/G
-         ELl0JIUSFqf7IxxswbByrphibwT9AGo4hTDc9mfcMSgJfoMhvQZFwCOyUtGu+6dKp6S/
-         qb3vhSSJQaI7mk++/zh2YAf/3dkNOx+UPbaXHF3QEgZa5sZTuvTWem/mjExN/vkxO0tm
-         P+8FZZnHDqWC48ngUMETC+qaFt9LDq0NRYjAg4mq18sYfVY4N5W3UlYy/1YOu+seGXj6
-         MLjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245480; x=1796850280;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
-        b=qqmczdkSqyX11ga/LtwFGeEsIrtrQ9ka2QLhzgwe6x5bTMgrdkkq1hakaCC+qIoRTc
-         aeuc6xT9rjJ30m9UsPgaSpS9qsoZ56k4krRbN2hi7Oqg1G/dycH5uRFkI8opIpAEvQRW
-         8N08ko0b5SS9KQQGXcMxIvBZQXzB3wTOP8ZZ9//55FSaLKsCpdiHu+Xr2qIzMPlskVlE
-         2orMMkQzRj8Huw7yH49kUcsxoyVQFMzZ7U/twHLfC98oyB04ZWT4wkfPu5Pm7afCNgv4
-         eQ1mVmvgPIFsVvGOskY0bcr0z3M/r24ZpDss6zj2ba6SGBA3gqQU/ceJHs05DylvwW7z
-         l5bQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVVQiclbuzMO4UDcPvfvgQySMFqrbQ2D/iRlIgFpuAptP9xSVRrdfJ39m00mXdGlLe6rgjo5q7iF8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YL5clZzZeIjaNjK7ywsaZXhagiwqMAqBljnHksy/nut8YMCNx
-	JTZJNDiDcsn8Uj1Dn84el3gRUNmWBBKu4fUGZrKM4Yszp2oTjaVEjI5R
-X-Gm-Gg: AZFdTZdKi/c2ZoF3ZS4uH16f+sKxe3GTsfnf85hMB7MJDhn5LVSdRgiCREDrbmM8uIo
-	ei70+c7ehn4wYS9UHvxW96j5lwKxyvm+cLbFYk3VzyKSMjkyxdXI9e+T0yg0M5rESwqxX5to01+
-	fQ6z7Z3WTPm2RcJEO8W9Hx47aaU6gjWLRWTkucDRaNrHbupVLQuspFFZQ+mZ8W+bXrb8pnNgZGl
-	nO2qVtU3CAM2Kirk57R/ST2MLPbCWrLYVd2rfzWQLZCQ3QoWhwn+WJbxQZlHnYjod7Fsr84aLol
-	u464Ow68SLGR5AbHH+s1BH/swT6ZfLM0MtXE4gbc3FeWdWMd9Of9ehTCLWly88J2dEde6P4G+Xo
-	smy7b7oEMrnJJGQjm7D7jCOA0RQ3GeuuBvMHdnR/ow7C43xxvu6vpLXBAfjSbjX3jzj8ik3kUS7
-	wDaT1rUawFePEB6kl2SHXaHzTn/Lp5LzjNbYJAOtMUFnPMjUn0UH3gbtKUDVESqA96a4sNHqvye
-	tZLIm7lN8kxzk/GcZIzn8B5E9oHpkv/sXd8XAqmuL92w2k8JSkV6oZ5H41jyodoQJaisoUnnDIx
-	ZKU/Czpgk8iNe3HhjJM8n5akkw3t94M=
-X-Received: by 2002:a05:600c:8906:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bba60ea355mr414083845e9.12.1796245480087;
-        Wed, 02 Dec 2026 13:04:40 -0800 (PST)
-Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm14796775e9.12.2026.12.02.13.04.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:04:39 -0800 (PST)
-From: Timo Joannin <timo.joannin@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Oliver Neukum <oneukum@suse.com>,
-	=?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
-	Greg Suarez <gpsuarez2512@gmail.com>,
-	Gui-Dong Han <hanguidong02@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Timo Joannin <timo.joannin@gmail.com>,
-	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-Subject: [PATCH] usb: cdc-wdm: fix double submission of URB
-Date: Wed,  2 Dec 2026 22:04:31 +0100
-Message-ID: <20261202210431.242596-1-timo.joannin@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s
+X-Envelope-To: linux-usb@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pu9oUytOFD9iwleR9LoXpvK8IadPRVjcVKjLObYbbTM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796245746; v=1; x=1796850546;
+ b=SZWtXe3sLw3dDLSphDYyiOUZtYE9EyDAmbEugv9nEs80SaXBvVf1PcHuyBHnHdca8Spsii8g
+ weJ2LQtZULe/1yOW7/F3txqDRn10b1FPWa0nRVX87XE8yozbEj1z4oBsAZ05qteOQyBOZNt2BJm
+ SCqwIDqqfTrT3bgbYdFzAgnY=
+X-Envelope-To: linux-usb@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cfbaf85b202e57dd;
+	Wed, 02 Dec 2026 21:09:05 +0000
+X-Mizu-Trace-ID: cfbaf85b202e57dd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b393463a-c80d-4a3d-97d0-52219fecbccf@linux.dev>
+Date: Wed, 2 Dec 2026 21:09:04 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,75 +58,92 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+ <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
+ <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+ <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+ <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Syzbot found a bug where "URB submitted while active".
-This is because service_outstanding_interrupt() doesn't check whether
-WDM_RESPONDING is already set and allows it to resubmit an already
-active URB triggering the warning.
+On 02.12.2026 18:05, Birger Koblitz wrote:
+> Hi Vadim,
+> 
+> On 02/12/2026 4:12 pm, Vadim Fedorenko wrote:
+>> On 29/11/2026 17:24, Birger Koblitz wrote:
+>>> Thanks Andrew for reviewing this!
+>>>
+>>> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
+>>>>> +static bool ptp_enable;
+>>>>> +module_param(ptp_enable, bool, 0);
+>>>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
+>>>>> +
+>>>>
+>>>> Module parameters are not liked. Is this needed? Why not always enable
+>>>> it?
+>>> I was not aware of that. I will enable PTP by default. That it disables 
+>>> NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
+>>> AX88179A for the extra PTP functionality, and on the AX88279 no impact on the 
+>>> rest of the features whatsoever. PTP also does not cost any resources when 
+>>> not in use.
+>>
+>> Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
+>> timestamps are requested?
+>> This is a deceptively simple question. There are actually 3 sides to this:
+> - Is it possible for the driver to change features and are they then picked up? 
+> I investigated a bit and that appears doable: drivers can update their features 
+> and just call netdev_update_features().
+> Features like NETIF_F_SG/NETIF_F_TSO are then handled dynamically when treating 
+> SKBs.
+> - Then there is the question of whether the driver can enable/disable PTP in 
+> order to have NETIF_F_SG/NETIF_F_TSO or not. This is a bit more unpractical, 
+> because it requires a reset of the device to activate different firmware options 
+> and including power-cycling the internal PHY.
+> My understanding is that it is the PHY doing the timestamping and then the MAC 
+> and USB interface handle the timestamps coming from the PHY. Cycling the PHY is 
+> definitely necessary, without it, no timestamps are generated. There is already 
+> a fallback in ax88179a_bind() which kicks in when PTP setup for some reason 
+> fails (e.g. because the firmware version of the dongle is too low):
+> /* Disable PTP functionality again and cycle PHY to take effect */
+> ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+> ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
+>          msleep(50);
+> So that is not very practical, but doable.
+> 
+> - The third part is I believe the tricky one. Timestamps are requested when you 
+> send PTP frames and ask for timestamps in the socket. In practice, you use ptp4l 
+> and bind it to a network interface. If this does not have a PTP clock, it will 
+> never ask for timestamps. So the driver needs to set up the PTP clock even if 
+> not providing timestamping. I believe this works, because the firmware options 
+> are for the timestamping functionality, not the clock. When an skb is sent it 
+> then carries the SKBTX_HW_TSTAMP. So basically out of tx_fixup we have to ask 
+> for a reset of the device with subsequent link-down/up that takes a couple of 
+> seconds and may have network manager and company kick in.
+> I believe that to be impractical, but maybe there are better ideas.
 
-An earlier attempt to check responding in service_outstanding_interrupt()
-was reverted in commit 1607830dadee
-("Revert "usb: cdc-wdm: close race between read and workqueue""),
-because wdm_int_callback() left WDM_RESPONDING stuck at 1 while
-the driver wasn't responding,
-and service_outstanding_interrupt() decremented desc->resp_count
-before checking the WDM_RESPONDING bit.
+Well, technically timestamps are requested once .ndo_hwtstamp_set() called with
+tx/rx configuration which enables timestamper.
 
-In wdm_int_callback check the desc->resp_count before setting
-the WDM_RESPONDING bit so that when desc->resp_count >= 1,
-we leave WDM_RESPONDING unchanged.
-In service_outstanding_interrupt() bail if WDM_RESPONDING is set
-before decrementing desc->resp_count.
+But if this actually needs PHY reset, then yes, I agree, it might be
+impractical. But I would consult with vendor whether it's actually needed, or
+it's just implemented this way to be sure that driver doesn't expect timestamps
+before it's actually enabled in HW.
 
-Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
-Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
-Signed-off-by: Timo Joannin <timo.joannin@gmail.com>
----
-Compile tested only, there is no C reproducer
-for this issue, and #syz test is still down.
 
- drivers/usb/class/cdc-wdm.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
-index 7556c0dac908..87de4e7e0196 100644
---- a/drivers/usb/class/cdc-wdm.c
-+++ b/drivers/usb/class/cdc-wdm.c
-@@ -252,7 +252,6 @@ static void wdm_int_callback(struct urb *urb)
- {
- 	unsigned long flags;
- 	int rv = 0;
--	int responding;
- 	int status = urb->status;
- 	struct wdm_device *desc;
- 	struct usb_cdc_notification *dr;
-@@ -311,10 +310,10 @@ static void wdm_int_callback(struct urb *urb)
- 	}
- 
- 	spin_lock_irqsave(&desc->iuspin, flags);
--	responding = test_and_set_bit(WDM_RESPONDING, &desc->flags);
--	if (!desc->resp_count++ && !responding
-+	if (!desc->resp_count++
- 		&& !test_bit(WDM_DISCONNECTING, &desc->flags)
--		&& !test_bit(WDM_SUSPENDING, &desc->flags)) {
-+		&& !test_bit(WDM_SUSPENDING, &desc->flags)
-+		&& !test_and_set_bit(WDM_RESPONDING, &desc->flags)) {
- 		rv = usb_submit_urb(desc->response, GFP_ATOMIC);
- 		dev_dbg(&desc->intf->dev, "submit response URB %d\n", rv);
- 	}
-@@ -491,6 +490,10 @@ static int service_outstanding_interrupt(struct wdm_device *desc)
- {
- 	int rv = 0;
- 
-+	/* don't submit or consume interrupt if URB already active */
-+	if (test_bit(WDM_RESPONDING, &desc->flags))
-+		goto out;
-+
- 	/* submit read urb only if the device is waiting for it */
- 	if (!desc->resp_count || !--desc->resp_count)
- 		goto out;
--- 
-2.56.1
+> 
+> Cheers,
+>    Birger
 
