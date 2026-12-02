@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.127
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224188;
-	b=Q430w8iRjp42UUFFqyOgr8V+/fXvc+0HcYKNtR4fs1kiblml5/woQt24J3oi31g05/mh
-	 unJyuQghGviv1WtQoAPpLLf3dliv5okf4LBbnvWDA0hr6VZiRTalGnbtj3TTtXMadbSyK
-	 lg4uICNBlx8QM20+gSTjSL7Z2rdOv082POs8ghZOh23MQKjLkTyxM348pfTSbQHF8AztC
-	 6V10cldmI3yY2rwG1pFp8/UkrVIHUhnh/zvMmtNxRXaNZAgei+nkglSEDyyo4WOO/xoBQ
-	 8pUoyctuSRk+hjzipBjl6tnNsKfAHMaFe3ev2BWXxIx4IR1Jd4ScfSgA1izCbeVUBmw==
+	t=1796224338;
+	b=fiHUWaybDYD0jDcNC3U6NPzUBUSHlmiaWE6f7aUbJIIRevDYSJT1s5TFdhP/XdeO8Nlb
+	 7NA91AlJmq5kDHXm5RQhlmPbJ+I5zKT3XaYBs9DnV+oFLO9dFbrwDSvaO9uHawFcynuS4
+	 eLKLdDyL92jKGFic5KjaQSVQJGRa8vqZrfZeH9Du+XPChk+gHcaUm0rBvNJRQpR8obGA9
+	 fVntUl0ZFg6aOsAIuGbZV1SiwBJS9GxehjcIH6gDbc7slFK3VycktE6Jn7myULOXx7NYZ
+	 kHWnwg/m8stx70Pw5u9s33Zsw3is5fjj6KP6+dFNWQQW0K6I8bYHHWq1PGqlvdo/jEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=lhl7Elybel+Rg1H4QW5gQHMwnwJEIDje4ikbDfyFrCI=;
-	b=xpYkttuA0cBWAyQsFeNK74wLM573+g2QXRBs4Bd+lQHu8hb4SX0IWPhnEcXbw7omLIoL
-	 Pr71wTCSSLgRgBoo2MuVBc4ZDAjqgvEMkJ/DzqVKG1Tle+Tb5/f/TLjK5K2rjZODdWQIk
-	 xg3S6JswcUzENK1AtXXqxkzq+Lk5YL4tEpKrceLjHWb+W0oh/KrxJBFO04HVzIS6c9dP3
-	 AflR8RFXbJ+I6wcuMNd12UKn6QZQjBlJXV3lwgaa7KFVJXIJSmwWN0ZSKfa5QW9d9tK6m
-	 wsnzNoxnolGWnJ6FXh4Gd1DbMF48g0g5xrk/+OnZ1Y0kdMsc8grkiWmybmoBY78/mgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224338;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=86UntKuCnPZ84FC9uQgjKdkmSzfvrtmo0xXtw2XfUlA=;
+	b=RUKwTalsWp1Ww1KX1mMXEQZhbKgWRbxu6r/6oERbW45O6MvKZhW2Q2m1cIYhR/fhAElQ
+	 eIGAQkjHfwDYt8AVBt9ph9rYXXuQ4E6+3TMrkycb1BILi43VrqIz7wt9oSxXaylStsz0D
+	 t0Xyury7qkEDuZJbDK27RV0ihvAH0YxwsrIJ2fKXqn/8HDf9uiWktbm0qtgog1qINUtqd
+	 Tzm7LPo3EAqHD5lU5tK1zGlCo7sBmM8o4xacQ4Oymr4rOxa+cLyMWHf2r0G6AQhP1CGQ9
+	 oLrgTQBslKPNwufV6dqFZwoCCkqg7VGLMPecwwaLKkO3BmgOy4Ztmf1eiwbc5B7rWbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=iKfPHzyP;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XyssoNCg;
+	arc=none smtp.remote-ip=95.215.58.127
+Received: from mta1.migadu.com (out-127.mta1.migadu.com [95.215.58.127])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D81606A339
-	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 15:09:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48D81606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBD0606A322
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 15:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DBD0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=iKfPHzyP
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55e18e70eb3so9754151cf.2
-        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 07:09:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796224186; x=1796828986; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lhl7Elybel+Rg1H4QW5gQHMwnwJEIDje4ikbDfyFrCI=;
-        b=iKfPHzyPlE8wT2lY3MX+lqMMqFDcngckNkSaIDyWPSLih8oPlSELDHiiDSb7l0BerW
-         6xJMk1sSVq6dZNvVX4nnRcRTwGaZ6jZSH/JMTtJL+DqMkTR7becW347hmhCyXVSkad0Z
-         braIyJDWcgBz/ovaSzsNVRpbGrKtOXxFBHAvmZeoehNNu68PjYS4kGs7S94w6QyclMK7
-         mgf7Zx2290Phk9Ir43neT7K+b0oQw+q3cCUII1QcLB/oc6LcbI7K3G7/joOwCEgWufN+
-         cjsNhW2eAQnX6T2XoitydvBAzS2Z3JzaJTUQA4VKl+QJA/pjSsgTV5rskDLiuju2xYKh
-         YfLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224186; x=1796828986;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lhl7Elybel+Rg1H4QW5gQHMwnwJEIDje4ikbDfyFrCI=;
-        b=1PoTAfKGpV6cjiTm7gHSRkt/VAeEEfoc9scRAU7slGogAShsERnU2qbJL4PZcihmY8
-         Psk59GEdmpH/ezOg6zncFgJg7ZAN9+iiCyj6gML4BGQNlb/tAyXyzOnk7tl+yI6kA66X
-         NRspsI4XTmcWtzZ6JOglaJjzmHWlFh7+z+/D8nUefwM9Gy9+ZfFAITOa4dmz7ogpeZ0e
-         AKfhxjHFTABt2f9L10sKlijr31bH8btJbiArnzr3GUiN5Y6NmWjdgtx2oexIZUp1qO8A
-         G2ltORXeWDIaX+uWcrKq8QkKZO3BxsOXxi5ydNJtkWDurhQWFoaWbU5pBNhI9idpE/dk
-         AqaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtGNHkFQ5znSHBTnWjpYBPsmrqcPMw/hJ03lAi99Si0s+Lbx0f5BKJc1lU2AiYvGcB3eE5o9UAvwU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Gj8alK6kbKS4lAVX7c4QacGKdHLD3yXNe2d87TreZERl6+DqP
-	jAdGsrA0OPLpixtslu95U5vSSaygXrL8V3BmqIaiKbMJ6ShzzoTe1vDKVn2wZT/YUQ==
-X-Gm-Gg: AZFdTZdYsD1tT6MlaTluarmNHR/1qjCz4o+IFvbITcIN0l1E8c8sU4MvHFonLo00fcx
-	bH/hXJMhYGypkpEWEh3R6Y/W9n2pIYU/+QXrpyDPgRenu0p26BiDm2OZE4qEncLNv+O9DhWhYxp
-	IYMnhkxsEhb/ZI9gdaPP4yP374s78IGtMFbFKUBDlboISzyHHU7205MCQzphq8pXyju+Q0Yhnqb
-	ifTTuYDXh5sYr1UlgUS08Bf39nXbqCTbruIhBk4YJeorQWf9bqwOd5Ll2vKAM569sXHA7Q/6TXU
-	5p932yz0v8CigMduXB5sfxwjIql2j5C0p5yzrhYAuPocIw8n66nDE+jQQ9XWNijAv3GuDz1YJ9V
-	eZby6WsjixGevsaTKcoznZWQ3KSAT0UYpdFvBw1WR6CYVyL2LzzaY+cKtxkzA87J2b0lIUpWvZt
-	mTxWcLKth/PsHTcFe+NCDp+oE0wG8IGrnK2bbUFtNheKFdywuIku2629PofBCmADuvcrew+Q59M
-	OUXlKJXaD8UfmzAStNNyZ73iV7PRfyDH+zchfopWldivscxrGjtuf69i5txR2IboL+tNjNsMy0V
-	dJwbNN4J6BFNxlJlTZMnahiKtg0wJo8dludLjucudKJzaw==
-X-Received: by 2002:ac8:5d08:0:b0:536:5c86:cfd8 with SMTP id d75a77b69052e-55d76a27b13mr744304701cf.12.1796224186241;
-        Wed, 02 Dec 2026 07:09:46 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889ea4csm338622981cf.26.2026.12.02.07.09.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:09:45 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:09:43 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Artem Dinaburg <artem@trailofbits.com>
-Cc: gregkh@linuxfoundation.org, lihaofeng@kylinos.cn, 13266079573@163.com,
-	linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: storage: shuttle_usbat: reject oversized
- device-reported read length
-Message-ID: <fa628b4b-f1d1-4408-b137-f7592714831a@rowland.harvard.edu>
-References: <20261202024441.52639-1-artem@trailofbits.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XyssoNCg
+X-Envelope-To: linux-usb@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3gTu3QWd7WX9BowLAgfQkkM2oaR1Ctti9NsNG6rr1qY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796224335; v=1; x=1796829135;
+ b=XyssoNCgvVoP5nH/0+JZgnAqZj1pvB2J+vfnR3ezll1jDPiuPlvrQolYICjNQOJvkL+VUSgO
+ TgzSeui8QbY+jRjaJKALSFzhTLxwr6tI/jjaPie6gsXMQv3/iGyAhxB7BJNM90U/Vc6u1JIIzIo
+ lPphHgD6tFe4ldJr5nnNZhmc=
+X-Envelope-To: linux-usb@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 26ae7c5928ea3ff1;
+	Wed, 02 Dec 2026 15:12:15 +0000
+X-Mizu-Trace-ID: 26ae7c5928ea3ff1
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+Date: Wed, 2 Dec 2026 15:12:10 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,60 +58,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202024441.52639-1-artem@trailofbits.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+ <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
+ <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:44:41PM -0500, 'Artem Dinaburg' via USB Mass Storage on Linux wrote:
-> For device-to-host commands other than READ_10 and READ_CD,
-> usbat_hp8200e_transport() reads the response length from the device's
-> ATA LBA_ME and LBA_HI registers and passes it to usbat_read_block()
-> without comparing it to scsi_bufflen(srb). A device that reports more
-> data than the command buffer holds makes the transfer run past the end
-> of the buffer.
+On 29/11/2026 17:24, Birger Koblitz wrote:
+> Thanks Andrew for reviewing this!
 > 
-> Fail the command with a transport error in that case instead of reading
-> the response.
-> 
-> Haofeng Li found this first and posted a patch that clamps the length
-> instead (see Closes).
-> 
-> Found and fixed with AI assistance.
-> 
-> Reported-by: Haofeng Li <lihaofeng@kylinos.cn>
-> Closes: https://lore.kernel.org/r/20260822194728.4151923-1-lihaofeng@kylinos.cn
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
-> ---
-> Sent as a new patch with Alan Stern's go-ahead; Haofeng's has had no
-> replies since August:
-> https://lore.kernel.org/r/5e690176-2e2c-4166-af06-9a35ff190173@rowland.harvard.edu
-> 
-> Tested on mainline 19cc08c1a6a6 in QEMU (q35, KASAN) with an emulated
-> HP 8200e: an oversized reported length now fails the command with a
-> transport error and no oversized bulk-IN is issued; a well-behaved
-> device still answers INQUIRY, TEST UNIT READY and READ CAPACITY. Built
-> with W=1 on mainline and usb-next.
+> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
+>>> +static bool ptp_enable;
+>>> +module_param(ptp_enable, bool, 0);
+>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
+>>> +
+>>
+>> Module parameters are not liked. Is this needed? Why not always enable
+>> it?
+> I was not aware of that. I will enable PTP by default. That it disables 
+> NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
+> AX88179A for the extra PTP functionality, and on the AX88279 no impact 
+> on the rest of the features whatsoever. PTP also does not cost any 
+> resources when not in use.
 
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
+timestamps are requested?
 
->  drivers/usb/storage/shuttle_usbat.c | 3 +++
->  1 file changed, 3 insertions(+)
 > 
-> diff --git a/drivers/usb/storage/shuttle_usbat.c b/drivers/usb/storage/shuttle_usbat.c
-> index 563a2beeeb44..35129e82612c 100644
-> --- a/drivers/usb/storage/shuttle_usbat.c
-> +++ b/drivers/usb/storage/shuttle_usbat.c
-> @@ -1673,6 +1673,9 @@ static int usbat_hp8200e_transport(struct scsi_cmnd *srb, struct us_data *us)
->  		else
->  			len = *status;
->  
-> +		/* The device reports the length; don't overrun the buffer */
-> +		if (len > scsi_bufflen(srb))
-> +			return USB_STOR_TRANSPORT_ERROR;
->  
->  		result = usbat_read_block(us, scsi_sglist(srb), len,
->  			                                   scsi_sg_count(srb));
-> -- 
-> 2.55.0
+>>
+>>> @@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface 
+>>> *intf, pm_message_t message)
+>>>       }
+>>>       ax88179_set_pm_mode(dev, false);
+>>> +
+>>>       return 0;
+>>
+>> Stray white space change.
+> Oops, will fix.
+> 
+> Birger
+> 
+
