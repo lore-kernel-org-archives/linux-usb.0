@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168255;
-	b=3LAc1qOf0GA9Vt+0XniLkNHFdcQJmXfFC1rHRBif8XFD019wt7YzhUgSYGxca5KuG7hs
-	 8v6S4hvVR9nGnYhvrBe0Y3+9WeznU4/+Y+OAp9HqC4GTsfHD13xV3fdQoUuT6AHfQfnVx
-	 a+WvPtHuhhn6CKOB0xRIbZ6ypnWNDUhH7iNOq3BJhK9vKn5HwKGlKYie+1ROn7hADu6CS
-	 9ooaUmVx6q2HXZRT9/vCbROuPhUNQtGiSXfLLyCMJRDD8r1IuDPkxLlHrDVG88U/PHWwd
-	 bcJzzhRC0SnNvkbsUdUnWd4g/IBeqEhRmg8bUcPDJgoEUQL3emfeKy1bG2Tcd4ewdmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168255;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=ZFZKEBkI9wfTYIBu9d3p5BMK8p4Ig4mx3uDGOzrhmUw=;
-	b=4tinyCWAdOhDSxi3rsXFIXN0RvRk8oZdzNSVwBrL97bpcJIjzK77ie46lvxaZAM+cn4z
-	 PytkLTI9J6RvATT55WDrz53ETNvcjQhU0yOHwYPk6uOntD887c5jepP9a7nxAEksTw8HR
-	 5LgsBNjrdXN878KGLwlUai5uGubwthcas0ZcTp7gPZiT3HoV1qfhM/vjzPGJSrW83zrGW
-	 FvaOV0VHsQU2AmhXcCcE7bXGUrwIQE3/xX3ymg+oXGfHWPBz3RJ1hxI5QBwYZVD6w+ikS
-	 CyYtJWGHAWJQ8Yxo/a72Zwfnhj2r6sObI4ket0SGUO4QnU9KwqzrDsU8PSk1pfuVv/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obpk5Hll;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796170618;
+	b=YeGssx4Eepi8q5IkXgf3DVq1zADDkBb+u65GP79QM7DXdsJ79943GHgsw+upW1C8yRC8
+	 NoHYzeHGfm5dXeu+biXkdkOG7kN4SosYWbZfpz0DaQIkLFS5jPMxFtLEEKcZ5GhkqmIKD
+	 gjxTaUi8+NKn4r5Lr75nGQ8ISK5Ehw0gE0Mu8fG2bvT2iJ1n61+r+b1feZ+4WxsuJfw/u
+	 j4rZONHkfANLUUMlQOsc3jj1vekutYB+ru3EWfQD4xr5PQXORcGvLszH8lLdLcTH1NMbd
+	 jGl9up5HMHq0iccCWcAoygsNE3363lb9xkNP2ZIcrg0fh8XfI7UZwmi9Z2ho3g6AlFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6byqvagRBmUQ54FvSJdHnr5eCN5h9TawSe7g131DaHQ=;
+	b=YJ93pp9aF0BgPv1nKSuBmH7AL2v8q0rZBmfzf9mHXR84Yw+KJBH9T0lVVDJ8lxwJP4L0
+	 PIrDyt/Oja0LTAjtQKNTQsZZ3gsohuR6ny5mpdbX7NvC3pJfnUDqAsE02iAUoEC6SebaP
+	 vqdLRHtZ4uHRWe2UphZM4dPQUPdstWDyQWWJ/jjksw/bUvCo19tJriYXgyUjtr/OlXXcf
+	 Xfzk4OTPXkz3X9W3jIbUrw5Gs/rojf+QNqKUrkyO91M//eqkLUBmHnpos7yWHdjnJVllO
+	 VhYs5E0+2Deap2KkfkZtpjixS1XBxlYos3YUW1jYMDv/JsHvOuu4vcBnF96Z2OI6k8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EP99qlV6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA965606A31A
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E2B606A322
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 00:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E2B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obpk5Hll
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 9723F1F00893
-	for <linux-usb@vger.kernel.org>; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796168255;
-	bh=ZFZKEBkI9wfTYIBu9d3p5BMK8p4Ig4mx3uDGOzrhmUw=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=obpk5HlliOOAB1xga8oR1CwLrOm49ZYiGHnsFGFHZMVnnUXmE+cNP9VTCBNZ3S9yB
-	 +cAfHcwFoIbvZFMLM6ePVlR0+0uRD8vHt9f2d5BXfItLDmEz8o9d0JPFxMll55OLfP
-	 xf55drEEnjPZ+VIUfHY4EGnp9MZtE+hu+74ftk2jV7goZfk60ll3/RdA7iAi0GtHbO
-	 dc3EF5HyAnJon+YfcCKMKULyLDRzSMw1AZMoUhtJn6GdVQp8ABB0onT4/AyBdAJgWa
-	 up/6+aVemipmC9EEUcTExz2djtB1NksNM63T07mKn4MMZ9la4rXaynqzZzYEUkqFDa
-	 eKOkkk28gaiFw==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 92D49240040E; Tue,  1 Dec 2026 23:37:35 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-usb@vger.kernel.org
-Subject: [Bug 222328] xhci: ASMedia ASM2142/ASM3142 [1b21:2142] skips
- transfer event for bulk TRB before link TRB -> UVC stream (Elgato 4K X, 10
- Gbps) stalls with "not part of TD"
-Date: Tue, 01 Dec 2026 23:37:35 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: USB
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: drastic-vivid-7557@shy.email
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222328-208809-pecRiq1STX@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222328-208809@https.bugzilla.kernel.org/>
-References: <bug-222328-208809@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EP99qlV6
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so5782722a91.0
+        for <linux-usb@vger.kernel.org>; Tue, 01 Dec 2026 16:16:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796170617; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nCfxw4Hl9T5Ui9E1YAIm/IRu1txC86R6fheXtUX8iyMW6tT+YkR/D2tZBbc5GtZKZx
+         YGNUE6nD5zMwCcIvI8fEvQEL4xyKtcO0YXWmdDMwG/bw31q7ZrsHj1Kf9QJGzYsCwujM
+         ub5AltS0a7nwgS9VESAmzu75VrbjwvHnXUzBdq9U4clcFs6C4oumizYSALiGxkpMP48C
+         J3PlESMofpyERjQ7KLKluQE3Q1RDoGhe+bn3jBsMzrlPgT1OblnW/gYGpil9lMyZAisc
+         XigSKdq0RV5GSLbHPFkBuSFqqpbH0s38VJhKQh38dvmKjLSJ3x7hQbTvw0lsGOIuRz5Q
+         cNLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6byqvagRBmUQ54FvSJdHnr5eCN5h9TawSe7g131DaHQ=;
+        fh=IiBm+GnyaxYwgRdS9HcYrG1nMgSLgd2+uSRmLCvsGqU=;
+        b=kinCHqVALwTeVR3mctGGaQgnrjavtlkadxYtMA5tL/IL4zYd2izvhIrZMofnuzIg/0
+         8ZI1jlGk059T/Brc3EOBkLnrJQO6gWqDyyNUiTThAyF7VWmsnQ+UnX9J2QM1MDOEqvlI
+         BnmPycuEW7LWtGu9OSluSWGzJoOVofndwpN/4UVg46vvhZTl5fx3dCaIE6To6dU6rDbK
+         dkeB0Ido6UP4DLBph34Vp3sRPvpaiCQXoMn29YXb8GS4/ZWxbqFxQvxzsp6juq2UdU6t
+         txekC1v5jUKkQ8xpl2N1Dk4LFiIW0Z+Micce+16RHDVAKSq+Grfl0Q3uNX620O+OTDJ4
+         76Mw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796170617; x=1796775417; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6byqvagRBmUQ54FvSJdHnr5eCN5h9TawSe7g131DaHQ=;
+        b=EP99qlV6GbHKqGAZx2W1F/7ttpJj25xz971Xgrmq4sDILV4u9YMSuCBA71wcUZektK
+         EFS1sRxtoLCs+touWoLjkgpfTvQYcGxteR2HFWwvj2UItrWXAgp+wxUVADF1BqcMJLbh
+         l+mgk7glXXWy33+NjUGuOGbpEnFa/nRzepSw4Ou+5E+0uBFY1jZckvwwoemzTd43GQDr
+         cxrx7QIkCpyQShfdrG5Aff9W5CJVuMJvRF8zm5UBgB7D71d9SMyBNzVwiYkE2GF0dcE4
+         h0lS/vpcm82mvK1zTPdWkIQLHTDWlb77d/t5GELLNFAcXPoyzKWco2M6xEWPdw7Phnfd
+         IzJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796170617; x=1796775417;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6byqvagRBmUQ54FvSJdHnr5eCN5h9TawSe7g131DaHQ=;
+        b=nN0KcxLsPkndemO0t9YIrh9dpUt68wfGVtgQ2dAfqF+To8wZXmt30tEt+9QApvUg7k
+         GpJYiVfADnWd6d/1Yidjyfm+OMMiFyiBBLsJDiYUNYT6DKC2+Njflxcd2Fryw1I+5m9p
+         Gj/AlFr5Z71tberX3a0cLY+ovsKQ/gdbf4R9veWw/szT6n/hqi909aIiygDmkf1jIeqw
+         Bv2+/3myW93zmHdBn2rxRR6yWQ6aLu197eHVtzkQFUQjHAB6pCcplrY1fcOq75IzWNTf
+         Q9JpdlFI/amP64PeKBKCIqzQzBvGX/YaIUmXTRxgdQgWl5h0VFDVU7dY8pt/hztpk1KC
+         RidA==
+X-Forwarded-Encrypted: i=1; AL+hErGHv5tPIXsZQjDAGbNktGWHtTFViG9HwPVqZM7TVLJjkbaXIUIwrB6+RenMBHtgPhFJ+5y0WIFn/VM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/F79O9G+oQJWdXAIGV3RoiaEcEMAXMjYcna5lxrxsaXv86dff1
+	51e/kyfIsZ90tQxpHJWBZFMZ3WYMd/i0w/tqGFFz3x6j4/n99V5/0fxhi9gPcATjyKynPhrVTJx
+	d49bWILTFQqY5YvyVYmUaDey37oCcFBQ=
+X-Gm-Gg: AZFdTZeV3ms18PbUF95WJFbMbVHm2eH1n99dDmj+WZ1opOchsil8ePvwlHsYskzQOf2
+	R2U6RpKDcjtJp2sKRWg0N/WYtzVqDmqpFIXmM9WMoRRcBltwSzaoBcad6ggOhjXT+3yNbrW7J1R
+	Qc9iA4b6HPxGu+v0Icq+n6f2uiOUb0/9D/3GF6Y7aRraOLPeHaWBq5r7TzZNRmt1xusEFjSvibY
+	nxCyczpaftdEEqe+JvrFSpOsiXP01Eg0omky8S9+ckKwum+XNxC8j/KPCc5uWpgpExgTD7KOtYj
+	8FUZaHgeWG7fecoBAYcJ9qzlItP8BtUccLrap4CyMjGIQjDvGdh9cvEE9IgCJAVAb8LYgP1/nhY
+	8NpwhPSntxyYAl8TxgQ+ljUSBL84b5cxYt10M8quVs1cEyteHMkIfIhDwnJMw68qFJ1ii+zM=
+X-Received: by 2002:a17:90b:248e:b0:3b5:29e:11a8 with SMTP id
+ 98e67ed59e1d1-3b5029e13e8mr17569984a91.8.1796170616620; Tue, 01 Dec 2026
+ 16:16:56 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,38 +104,63 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <179614798712.33165.6390246372882963885@gmail.com> <20261201225012.35ce8d72.michal.pecio@gmail.com>
+In-Reply-To: <20261201225012.35ce8d72.michal.pecio@gmail.com>
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+Date: Tue, 1 Dec 2026 21:16:45 -0300
+X-Gm-Features: Aa3M54rFzJsGlqjmFJ-2268pktHfXBR9tA0hEOSyUt2o1CfS6VjQvyCvnabyKzk
+Message-ID: <CANA1Db=rrXS3gK0c9MnBFbJvDmYU1aEXV6HQ80+N852DjJh2Gw@mail.gmail.com>
+Subject: Re: [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI controller
+ on resume
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222328
+Hi Michal,
 
---- Comment #7 from drastic-vivid-7557@shy.email ---
-Tested attachment 311645 ("A more complete fix"), and it still works.
+I tested commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
+ownership")
+cherry-picked onto v7.4-rc1 on this AMD A520 system (0000:02:00.0, 1022:43e=
+c).
 
-Kernel: 7.3.5-ogc3.1.fc45 (Bazzite / OGC), rebuilt from the same tree and
-config with only this patch.
-Probe shows the new quirk set on the ASM3142 [1b21:2142]:
-  xhci_hcd 0000:04:00.0: hcc params 0x0200ef80 hci version 0x110 quirks
-0x0008000000800010
+After an s2idle suspend/resume cycle (rtcwake -m freeze -s 5), the controll=
+er
+resumed cleanly with no "xHC error in resume, USBSTS 0x411, Reinit" error.
 
-ffmpeg v4l2 capture, 10 s per mode, Elgato 4K X plugged directly into the
-ASM3142 port:
+So commit 555040535119 already resolves the root cause on 1022:43ec as well=
+.
+Please drop this patch. Thank you for pointing me to it!
 
-Elgato at 5 Gbps (0fd9:009c):
-  NV12  1920x1080@60 : 588 frames (58.8 fps)
-  MJPEG 3840x2160@60 : 567 frames in 9.7 s (~58 fps)
-  NV12  3840x2160@30 : 283 frames in 9.7 s (~29 fps)
+Best regards,
+Munique
 
-Elgato at 10 Gbps (0fd9:009b), after a replug:
-  NV12  1920x1080@60 : 587 frames (58.7 fps)
-  NV12  3840x2160@60 : 559 frames (55.8 fps)
-  MJPEG 3840x2160@60 : 568 frames in 9.7 s (~58.5 fps)
-
-"not part of TD": 0 for the whole boot. No other xhci errors.
-
-More than happy to be credited, My name is Alfie Frost & my email address is
-alfie@nightmail.uk.
-
-Thanks again!
-
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+On Tue, Dec 1, 2026 at 6:50=E2=80=AFPM Michal Pecio <michal.pecio@gmail.com=
+> wrote:
+>
+> On Tue, 01 Dec 2026 14:59:47 -0300, Munique Feitoza wrote:
+> > On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
+> > 1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CR=
+S)
+> > with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
+> > reinitialization:
+> >
+> >   xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
+> >
+> > Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
+> > so xhci_resume() performs a clean host controller reset directly instea=
+d
+> > of failing CMD_CRS first.
+>
+> That makes little difference besides reducing log noise.
+>
+> Can we know that no such chip is able to resume properly and this
+> change won't break systems which work?
+>
+> Please check if commit 555040535119 (in mainline since v7.4-rc4)
+> solves this - it has fixed similar issues on other AMD chipsets.
+>
+> Regards,
+> Michal
