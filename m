@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796243268;
-	b=A9vCFs675JDqIYMD7oCtSE/IOn5/jNNFWSlCTB7Fw728mFnmIGDOwbrbOYfBfeST+Wnc
-	 7Hn0xMqzkw/5IRavBPfxYQukEKzJgi+hqM4u5FlqyIGUQp4frJO5/rjf7NAHQRIuuvuVo
-	 /MIPLq/wa+fyYlfx3s9uVhG4FJxHAEj3XLvZ0Yc7fshyZxkYNLWzgPXO6jymzw70uskqM
-	 7OGB+xh7mEATorqM2nTksedi2byq6Fj/6pDb1pVjKIqRJvvk7FuzvExNQM1dhbt+jobN0
-	 Hzt7EDIx4Y1sb1UqxEoyve8PY3+AwbT3iOKodTQ7vzG2UcFBZ5iO3I3/SdJtt4iEgFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243268;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wzSpSJEZPTWambCm9K2MUKCRTBIOiIVAWy+AnEbP46E=;
-	b=K7rVQp04Q4oVtwaP3ZDC1E6WQHjDkip61Z0QMIxtvyqHZCCrY/s6PVH/99IT8SamMdyi
-	 9Pf/l39Ystc78c5bXmx/g8QGO8RpprF2Ah71m3IHHdyigpyzHt3f0eY7IZDKHzsE33thE
-	 JGQx2bI0xovdWAPOFBP1fH/GDo0PaAFhJ4vF0OZk7qo4/CwMxemWa+COGvwF+PNgdJI5X
-	 4kjXBOqjmQVxHuMtcgEUwHRRksMYVvz5kL97JmBZ/bEEOhUZL1kT/EkqnLfej52fQ9m2h
-	 3F0WvNZwGqCbNdF3k9+1LLI9tLPbxDY0o+0Q42Nu0zaM5yO+e65HoHiGUc0nZ7L6ELw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Hc8LDl0a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.28
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012028.outbound.protection.outlook.com [52.101.66.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245483;
+	b=xdH97LrlHU+cMNG6aULnc6rQMvcFNtGhto0K9sxv3juA2L1mzrVBEe5AJEXRPQ7jqOca
+	 8Zvp9L30ofIsJVOaKma4h5X9M3gGndyK8VKzV8AqD7qK555kIqsp4o4yGWk6UcPj8qJgV
+	 ZAcO1E0E9xulAcYZ9idtOE9xBYqLqOEFRrg8CAlXzMM0Hyh7WXp4i7BXCqlw0S4e2eVry
+	 f+7i4Xv5tBHfL2i+dlEpcw531kRTv7/3lHzgJAdfFYWUhB9Mdg1pOBlFsRK2hvWtAKlwX
+	 kQkCe0lDp6GITL40xwzLiA6/T0A3kG4fDUmWwQ2TRIBSGZ63/X3zmuOoGmwbu/8iCnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245483;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
+	b=MFz7HRKJ3Ju37ZaAZXMW0pXO05Uq9AiMKSKWk4Lf5y2PWh+NWYC/nVLkWiW3mNHDwoNj
+	 +WiYVx/Z0GbzdSAlz3jFmNc6gOhkKgUtHYLIuuX1zdAqdD72y4aAt1iK/xU2SP533C/lc
+	 FJqPlEFo2O1f7PKj8xUXongV3IeUo5p7TAUoa/d1bl5ZviO36iiHqarNGbRpKcJ/0QFMN
+	 Q1eloiXaQbsPty6aL+HylrRif4Ypfnfo0GIUp9mz9qpFTQKE/iCBX1zMXn4DL2GmUBv0/
+	 19B6e7FVObHVty+dQnW7t2p9/jdrwBqKLzJZyNaTeCNAyaqQFXQH8QPpI9VDCAj/yRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5zg1Qp6;
+	arc=none smtp.remote-ip=74.125.225.136
+Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD86606A322;
-	Wed,  2 Dec 2026 20:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD86606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D2E60A382E
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 21:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D2E60A382E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Hc8LDl0a
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v3mHYjfZuj+di4PWzwxLmPeKEMitbjFV4nnWgOYTBruAfiZjLedDg7phBlx/g4SKFXB57dVU5J9ZqORiVBu++IvRTVZhA0x8fIGkRyfKXEZ8NcxBPW24a2xP9immLgVYx/B1StMMk806JLozsvIlQ+uCILieWZp8cuuK9Foexe9xAmWHN7Lex1cXw3SvSLRhnnc47wl7yts7qaZ/GhsvXka+aOk8okPNNHewSk/zlzLDQHqARTJ1bQ0myTH9V7fQoJNIPDBX+7Xl/hec0x3fpBEwLAxE2bC7qzd4XqhyY+pt5bifGFrdhBJFhpExbpzIRx0jFaLGS+t8TLVlQNFiag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wzSpSJEZPTWambCm9K2MUKCRTBIOiIVAWy+AnEbP46E=;
- b=J750BUogk6Yk/0Odyt/wjgF5EeukuPspFDKKsMD/pBKzvo37emZdPd50Xw/H3RLG0KXyzJ7qRTmqFsJNsnd0Ox5HC6kYvgBs2HXejh6mGBCCmj+s4/+AJuC7wKRlKkjOg9VUZybAYQSaR2ZZ1eRkVfLJaV1QgSksZOpFHqQqC+3flVhGFB7SIecx0dz+ozRnkXmPIYNDdFJXOCLgoXg3vRbhgAjFRamoG/55q20I2AwgGkNwyslPygXGiPATAxbiItWw81xSsZM/7vnJ4U4CpB9z8mNSxjab206PmbbbEk2KLwH8qT0hwbwA8EzUhgv6qQtzcChdJSaTgF1L52kEnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wzSpSJEZPTWambCm9K2MUKCRTBIOiIVAWy+AnEbP46E=;
- b=Hc8LDl0agb00lTTe9S+0LvqYX+ZX1Qrz1ZBbs8iYfcM/sN09iNhEutBxTQeuZfjNgcokyeeWejoduVaeyJPDEfhM24T8lHoMngLtSd0SPlGGpNNiTbdI0aAsLGf1uMjVo7Pw+/vSNoPe2Y7ChgGq5o+81gx8So5RymDjiOhbqbTuXQFhHCCp24wcK8EcRjImCPR7DF2WvubKIpA0/xKTMQOWWs/jNYL9Wyrd7GZHd68alala74PsCnl9hWwJ1GUNSV39oQ7LY/QKiFS57/KLND7aTKU7tcEMwx9fXYbeyg37s8JCiUox5VyVW2DIp+MRwixb8GofQQH/lKG9vEKMIw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by CPH1PFA6FB18329.eurprd04.prod.outlook.com (2603:10a6:388::3d2) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 20:27:44 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:27:44 +0000
-Date: Wed, 2 Dec 2026 14:27:34 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Prasanth R <ragaprasanth@gmail.com>
-Cc: Peter Chen <peter.chen@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, linux-usb@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: chipidea: ci_hdrc_imx: link to usbmisc to fix NULL
- deref on unbind
-Message-ID: <axB_Ng1bKQ0pg4RA@SMW015318>
-References: <20261202082820.3764321-1-ragaprasanth@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202082820.3764321-1-ragaprasanth@gmail.com>
-X-ClientProxiedBy: PH0PR07CA0011.namprd07.prod.outlook.com
- (2603:10b6:510:5::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5zg1Qp6
+Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bbaf2d4996so21258845e9.1
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 13:04:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796245480; x=1796850280; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
+        b=h5zg1Qp6zbX0kcCHujRQ7kXny1MBu9amdEV392ZXEtFfpfx2juVAGi1ge1QQww67IB
+         j+YhUyaJR11MuG/9YLU5PyoDhq9Y1/SD0ZhOXA25uH5XoK9Ge6503a607YO+69s4qL/G
+         ELl0JIUSFqf7IxxswbByrphibwT9AGo4hTDc9mfcMSgJfoMhvQZFwCOyUtGu+6dKp6S/
+         qb3vhSSJQaI7mk++/zh2YAf/3dkNOx+UPbaXHF3QEgZa5sZTuvTWem/mjExN/vkxO0tm
+         P+8FZZnHDqWC48ngUMETC+qaFt9LDq0NRYjAg4mq18sYfVY4N5W3UlYy/1YOu+seGXj6
+         MLjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245480; x=1796850280;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4XYRFmB3aM4IEEMS+C6Qjyy0Zds56tcsF6ict1geDT4=;
+        b=qqmczdkSqyX11ga/LtwFGeEsIrtrQ9ka2QLhzgwe6x5bTMgrdkkq1hakaCC+qIoRTc
+         aeuc6xT9rjJ30m9UsPgaSpS9qsoZ56k4krRbN2hi7Oqg1G/dycH5uRFkI8opIpAEvQRW
+         8N08ko0b5SS9KQQGXcMxIvBZQXzB3wTOP8ZZ9//55FSaLKsCpdiHu+Xr2qIzMPlskVlE
+         2orMMkQzRj8Huw7yH49kUcsxoyVQFMzZ7U/twHLfC98oyB04ZWT4wkfPu5Pm7afCNgv4
+         eQ1mVmvgPIFsVvGOskY0bcr0z3M/r24ZpDss6zj2ba6SGBA3gqQU/ceJHs05DylvwW7z
+         l5bQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVVQiclbuzMO4UDcPvfvgQySMFqrbQ2D/iRlIgFpuAptP9xSVRrdfJ39m00mXdGlLe6rgjo5q7iF8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YL5clZzZeIjaNjK7ywsaZXhagiwqMAqBljnHksy/nut8YMCNx
+	JTZJNDiDcsn8Uj1Dn84el3gRUNmWBBKu4fUGZrKM4Yszp2oTjaVEjI5R
+X-Gm-Gg: AZFdTZdKi/c2ZoF3ZS4uH16f+sKxe3GTsfnf85hMB7MJDhn5LVSdRgiCREDrbmM8uIo
+	ei70+c7ehn4wYS9UHvxW96j5lwKxyvm+cLbFYk3VzyKSMjkyxdXI9e+T0yg0M5rESwqxX5to01+
+	fQ6z7Z3WTPm2RcJEO8W9Hx47aaU6gjWLRWTkucDRaNrHbupVLQuspFFZQ+mZ8W+bXrb8pnNgZGl
+	nO2qVtU3CAM2Kirk57R/ST2MLPbCWrLYVd2rfzWQLZCQ3QoWhwn+WJbxQZlHnYjod7Fsr84aLol
+	u464Ow68SLGR5AbHH+s1BH/swT6ZfLM0MtXE4gbc3FeWdWMd9Of9ehTCLWly88J2dEde6P4G+Xo
+	smy7b7oEMrnJJGQjm7D7jCOA0RQ3GeuuBvMHdnR/ow7C43xxvu6vpLXBAfjSbjX3jzj8ik3kUS7
+	wDaT1rUawFePEB6kl2SHXaHzTn/Lp5LzjNbYJAOtMUFnPMjUn0UH3gbtKUDVESqA96a4sNHqvye
+	tZLIm7lN8kxzk/GcZIzn8B5E9oHpkv/sXd8XAqmuL92w2k8JSkV6oZ5H41jyodoQJaisoUnnDIx
+	ZKU/Czpgk8iNe3HhjJM8n5akkw3t94M=
+X-Received: by 2002:a05:600c:8906:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bba60ea355mr414083845e9.12.1796245480087;
+        Wed, 02 Dec 2026 13:04:40 -0800 (PST)
+Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm14796775e9.12.2026.12.02.13.04.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:04:39 -0800 (PST)
+From: Timo Joannin <timo.joannin@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Oliver Neukum <oneukum@suse.com>,
+	=?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
+	Greg Suarez <gpsuarez2512@gmail.com>,
+	Gui-Dong Han <hanguidong02@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Timo Joannin <timo.joannin@gmail.com>,
+	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Subject: [PATCH] usb: cdc-wdm: fix double submission of URB
+Date: Wed,  2 Dec 2026 22:04:31 +0100
+Message-ID: <20261202210431.242596-1-timo.joannin@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,110 +100,75 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|CPH1PFA6FB18329:EE_
-X-MS-Office365-Filtering-Correlation-Id: be9d6bb7-9a15-4336-28dc-08df50b2b8b4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|19092799006|261102123227099003|56012099006|261028144727099003|10067099003|261022105027099003|261026140227099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info:
-	CCGI9R5LQJOKqpomoLqY+UgQYkYkRfYfxpJUy+she5NkERkyI41w/5pKtBhDYprFm4tSGgR6zp0GTPO8JpHcuHa3WtwcBKRjBUqHDjskWyZXN8vBiKuOkxRdQF1h7/78lBmexou9LSUMNINhqJhAzgBzEKcLvTzWojFqIiNoCocfsKsz0sq8T5oyfYB+DcT03dZcRL5sPOK1zfsoEA8zw+jFUteOFyQY17FCWqrD1FVl5jsHBfkbUojNEmU/Vf7a+5iTwPCYWxQNCIAJm3cSPRo2KR+SCPRwvoYRXv5LBL0AIJNg/P1BJCcG5MR1T7Cek/YavVNU9pa95T5By09D+i5jjUIHUOcb4dsq46VKEkyVd6P7/IvV0ePK5qp1i76D44B1WHU4P2wPg/Gdt8OOfYnGkaK9xD9TOGcqmb1gKb/8VSQVX073ukTt5gKleIq7tqlJYDSyRI4x1QzpgVtL8U+fRtygwQ3qdnmbmsMVwsmxIgpdTpcFW66hid2/HbCOq9OtrMpgq1ktm535mQLyQ+9enL+vf+/M4/wAzA7AfhRuvHxIUfN7ysgNZBVKi1UnWAUJevezdM9iC12TiQsHPBPqZ9g+M0OA/WMB/2Jh+9il/3RuwMZACirs+jyB/A6Bgv7WLZ6C5ycqWBEBsY4i2JsSLcZfOTV3m2qvdjUpkQI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(19092799006)(261102123227099003)(56012099006)(261028144727099003)(10067099003)(261022105027099003)(261026140227099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?mQNOMucXSqx5zz8Kypm6GfG6aPsUXBRXwYFGdngcl2qFWREoYp92O+eScFPK?=
- =?us-ascii?Q?OIfUIWPmMXcJxX+IQwkXwlBsVeIMN+6DTjKHRmN/KtceGed0MfI4oujOrWLE?=
- =?us-ascii?Q?8cLRNQ66N5su3OjzRtuKTGGmLD/0Kws4lUZ3gcwg81+Y+K4KZ8hhKIaLTQrO?=
- =?us-ascii?Q?XBBVhzC8Os3Vl7PQBf8reRvwh7IL6RLYiYxjqvrS7qEyzDots3RZ+rj+kVqF?=
- =?us-ascii?Q?B0kpxS7pojA5cBsPt7hWPHx6CxAd3QlWvFdQQJuk7Vzj0wyKCq6XHVn2AJtB?=
- =?us-ascii?Q?C9PlWMZgo425gf1CrT0q8A1faw/BjCVGFgXNvQ6juivwUu1wIXwrOeDMIHe6?=
- =?us-ascii?Q?fI5246mtuhXd9+ddB2f5jj7EqXLpmyPRNBKN5N4Bjp0h/Ch5i+8lPIV2Pw0V?=
- =?us-ascii?Q?Sm2HLRzV53QZ9rwjR6ddd+37GVCYy9SyoWGv5Du3MU4YYdYDidf52ewDpMWR?=
- =?us-ascii?Q?6MdKA0y/+tm6BxVZgMHQTyWiinrAacSu/oBPuG3q1MfaXy+H9uWDiWmfPIa7?=
- =?us-ascii?Q?k3BkzbBE4sXDXRsttF1oW7GapejQH5ovZPIx7XvEjiSQ1+l4fpDXpLcaThGw?=
- =?us-ascii?Q?73W74/jO03lZHrxV6AxARUBqVpv8zrvhN+0MAiP26xBrZn07jen5fK5yJyJO?=
- =?us-ascii?Q?YbzPH5EFfPIyyMXTJLSjhXDTNaWNnKI0irY90U4VEt0UpbtTBYJ/6TLaZscS?=
- =?us-ascii?Q?fzto1c6T1XM6Et8QMgekkD38c5ggASVvVIxzqyHKTHRQr/mE68osv0Jv/rUA?=
- =?us-ascii?Q?OonvrNwlG65lcbHVO29SaYBOLathqylGtz6l5DDJMpbDphqmUYqbZDg90B2w?=
- =?us-ascii?Q?aayWAzjDpxd/obzg6yy4EuEwjczso+Yl4ZcS/+p6KwxH7I78c+ALufalR1m1?=
- =?us-ascii?Q?L8VclUP3Q9AtBfyUwtnlnnTpGix7UQ0PniqzPr9VjBBcrARKH8bIbfTRxaAm?=
- =?us-ascii?Q?+lmIJ9DLZaHA858LRNUSe3DhfexGkRvE+bTi/0+GPwLyO6Spc7zEfjTqglrT?=
- =?us-ascii?Q?A/X0NmbOZDktFWBpNHfxvSMPcAHr57qwNGauY4Dz2h+bfIrHngA++REPDh7w?=
- =?us-ascii?Q?akH+vjBDGelk1VsNl9yRyKFAjn1JhHm8eBbOfE9mQzoANFpDDs9YdR0PQ7ZT?=
- =?us-ascii?Q?vi9hvDzuLJh3HIAfuREvp1xv5OldVbRkldq5nbIhkp5ME+gV8xI6FVBykdKc?=
- =?us-ascii?Q?F9Xx5b8Fuwh2mU/Ow/XXSmbMe5M0APIQtivpbVxneSiADv3R5oi634vFcKNm?=
- =?us-ascii?Q?rRXJEt3SfZWbZIOAp9qx6+SlymwTGg9QHvqlmbdcs/LyhZNyKFUgbYJ3VN4p?=
- =?us-ascii?Q?pqAIYrjNqUgqjUMR0OxdaZcgKnNYl5BSne+SV2s7prTt7hTs4FtUdP0v758w?=
- =?us-ascii?Q?qjpoDLa2UfKuWGUsDdIGjTv4u1nIRFpwDCF2ABzb2ED1JQAp41vmP8nkmZy8?=
- =?us-ascii?Q?a4H6sDVEWNLxS8VU6udJ0RqRcFzhW9nxz4pAvh2BYpjqGbSnsvTS9OIzXTWF?=
- =?us-ascii?Q?VphFNdvERgdojfcz19rhaIPO9hiGhsV2LhnhG4Q2K+AVpUMFDK03JFJjxm8Q?=
- =?us-ascii?Q?8HjPW1+J6u+RzHHAqvoHEdT+Che4HjHi/EgKEfYDk+db+qNdFUYPuCEJDBJZ?=
- =?us-ascii?Q?z0V24T+kB6pXlLaItDthw2+Fwokil9s35G7rjbt8IDCNKSEH3OiMdp84jVvQ?=
- =?us-ascii?Q?7rkX/QSLBFf7qV+bBj5oRx6Lr6krkavpD5GtgVHSExf6vlv9qRtZkF8+IiKO?=
- =?us-ascii?Q?4w5qWTlye4TQ482qGh6WtOo57owyj1ONQh2+p45EPfH1u8cBQgtV?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be9d6bb7-9a15-4336-28dc-08df50b2b8b4
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:27:44.5110
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3C+WqaPy+YmQoVo4P2vx3ZUcqxq4A39mEm4C8Az1Vw5oFSSQHwVyAAIczll2CBvpEWBBn9cHhWxM9RI5sZ2ponSY/M6l9QI2a/St0VYZDVw7Hd6tbYVFKTmk/Vg6P+R+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPH1PFA6FB18329
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 05:28:20PM +0900, Prasanth R wrote:
-> ci_hdrc_imx uses the usbmisc driver data in suspend and resume, but
-> nothing keeps usbmisc bound. After usbmisc is unbound, its driver data
-> is NULL and the next resume crashes. On the i.MX6Q SABRE-SD, with the
-> USB host port runtime suspended:
->
->   echo 2184800.usbmisc > /sys/bus/platform/drivers/usbmisc_imx/unbind
->   echo 2184200.usb > /sys/bus/platform/drivers/imx_usb/unbind
->
->   BUG: KASAN: null-ptr-deref in imx_usbmisc_resume+0x34/0x2b4
->   Read of size 4 at addr 0000000c
->
-> Add a device link from the controller to usbmisc, so unbinding usbmisc
-> unbinds the controller first.
->
-> Fixes: e14db48dfcf3 ("usb: chipidea: imx: add runtime power management support")
->
-> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
-> ---
+Syzbot found a bug where "URB submitted while active".
+This is because service_outstanding_interrupt() doesn't check whether
+WDM_RESPONDING is already set and allows it to resubmit an already
+active URB triggering the warning.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+An earlier attempt to check responding in service_outstanding_interrupt()
+was reverted in commit 1607830dadee
+("Revert "usb: cdc-wdm: close race between read and workqueue""),
+because wdm_int_callback() left WDM_RESPONDING stuck at 1 while
+the driver wasn't responding,
+and service_outstanding_interrupt() decremented desc->resp_count
+before checking the WDM_RESPONDING bit.
 
-> Tested on the i.MX6Q SABRE-SD with KASAN: no crash after the fix,
-> and both USB ports bind again after usbmisc is bound again.
-> Suspend to RAM and resume still work.
->
-> I used an AI assistant (Claude) to find this and write the change.
->
->  drivers/usb/chipidea/ci_hdrc_imx.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/drivers/usb/chipidea/ci_hdrc_imx.c b/drivers/usb/chipidea/ci_hdrc_imx.c
-> index 282314eea..af5485e1d 100644
-> --- a/drivers/usb/chipidea/ci_hdrc_imx.c
-> +++ b/drivers/usb/chipidea/ci_hdrc_imx.c
-> @@ -170,6 +170,12 @@ static struct imx_usbmisc_data *usbmisc_get_init_data(struct device *dev)
->  	}
->  	data->dev = &misc_pdev->dev;
->
-> +	/* Keep usbmisc bound while this controller uses it */
-> +	if (!device_link_add(dev, &misc_pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER)) {
-> +		put_device(&misc_pdev->dev);
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +
->  	/*
->  	 * Check the various over current related properties. If over current
->  	 * detection is disabled we're not interested in the polarity.
-> --
-> 2.34.1
->
->
+In wdm_int_callback check the desc->resp_count before setting
+the WDM_RESPONDING bit so that when desc->resp_count >= 1,
+we leave WDM_RESPONDING unchanged.
+In service_outstanding_interrupt() bail if WDM_RESPONDING is set
+before decrementing desc->resp_count.
+
+Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
+Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
+Signed-off-by: Timo Joannin <timo.joannin@gmail.com>
+---
+Compile tested only, there is no C reproducer
+for this issue, and #syz test is still down.
+
+ drivers/usb/class/cdc-wdm.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 7556c0dac908..87de4e7e0196 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -252,7 +252,6 @@ static void wdm_int_callback(struct urb *urb)
+ {
+ 	unsigned long flags;
+ 	int rv = 0;
+-	int responding;
+ 	int status = urb->status;
+ 	struct wdm_device *desc;
+ 	struct usb_cdc_notification *dr;
+@@ -311,10 +310,10 @@ static void wdm_int_callback(struct urb *urb)
+ 	}
+ 
+ 	spin_lock_irqsave(&desc->iuspin, flags);
+-	responding = test_and_set_bit(WDM_RESPONDING, &desc->flags);
+-	if (!desc->resp_count++ && !responding
++	if (!desc->resp_count++
+ 		&& !test_bit(WDM_DISCONNECTING, &desc->flags)
+-		&& !test_bit(WDM_SUSPENDING, &desc->flags)) {
++		&& !test_bit(WDM_SUSPENDING, &desc->flags)
++		&& !test_and_set_bit(WDM_RESPONDING, &desc->flags)) {
+ 		rv = usb_submit_urb(desc->response, GFP_ATOMIC);
+ 		dev_dbg(&desc->intf->dev, "submit response URB %d\n", rv);
+ 	}
+@@ -491,6 +490,10 @@ static int service_outstanding_interrupt(struct wdm_device *desc)
+ {
+ 	int rv = 0;
+ 
++	/* don't submit or consume interrupt if URB already active */
++	if (test_bit(WDM_RESPONDING, &desc->flags))
++		goto out;
++
+ 	/* submit read urb only if the device is waiting for it */
+ 	if (!desc->resp_count || !--desc->resp_count)
+ 		goto out;
+-- 
+2.56.1
+
