@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206271;
-	b=jqQrdHQ3Mn/3v28rV6eYBk2MGsZYMO3DhGaVOQNPR+iY0Zw1KM8JPYd4nUV8Rq1eXhBI
-	 AoD2Fhid7nkKOkY4czs/gBk9kTyxcevT6Rd9Y8j8QSKIemptAF51AXYiQXCSzqXlcmhlq
-	 wM3m1ivIfGD80Or4VFoJYUsVrYvr1FCbSXn8XJU56GcuJakcQH43wzVt08MUsywyXrzkr
-	 6LCaa7weWbyEZQVu7hjzYlvZymLKCmLuBsNmnRfwxWpgWbzycVpbIbC3benoCmRSDcHP0
-	 f+nAbEZ036+SQxQGntXuZ7EJM0jtOpj/VDRvVFfJpjE43/2mFnhS3azlPLWRGG1dvPw==
+	t=1796206517;
+	b=cIRrr4Zbe5Jp8ovm5SiC8I9R8ZA4DX37dXg0ziw9+tESI7FgC6iu1OToBc2gbBN7ICtc
+	 RhEuUMhVEhG9Erl+4Sss/7DNKnozzsUZTfiRzNQzlzLQ7Hspa8604tgYxjTJjlO9xmLNV
+	 PXBzB5a4cj2WGtY6Ee70Jgn+AeT0jPNTTxwPTSSB6t3t9P7RIHEhDPeUfDzUxDHb6BJs4
+	 3KPS+EKhNTURRe+jkzLe1DnJLmRHk6/4ljOJ/Y917CdKQ5mN6XRiYEyaqxwXkE14Pv73y
+	 oB+d8KIHyuyGt8KNJMpCXXPnk7Q1nAPYq5liFUWYOGURnBiaAHP9+7erT7DCVb92dAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206271;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=tuBZgOzZhwkZERIhteRVm/EoENwCxuGVZT4DGG0KnCA=;
-	b=Fhw8OHqWWDfqMkSwFhVtKtoMumNSSTYwn7sAOWZAiFSxOoIpsaW77QYTrFyVit9eZBvj
-	 2zj4msgOnAVwg+Dl/H2mzTyFF2nIKuuwTDwqYPVRQPl6L1Sg5oPij25vTUtYwNGq5o9ge
-	 Q+56hsNDYU9W+9iJlQwOUdHN9/rza2n4ERdRpT+xFgORn3ozO2FfRVz6VFm8PTJ9EknVY
-	 SErfI9ym81uUnP11z+6RkSU8u/i1eMcaw7IolGhVDBe8hCSb/jXZrsHEWlj6WKyYLiSDG
-	 theTWSWJLpiAMFZAvDwxn8nkyRzzE5PSxudbNRnvHIJ1O9OYlmkeioMubPn6ax1tEBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206517;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=n0Nc/GWe5UX2ppVs4T1safe3OfwwY82vQbFOCsF1knA=;
+	b=TPriQNDahg2bCXTGLTxDhtqAPH8fcJNGqyk2zx9jSuxlwaqioc8n6iGa6baEmhb5Guhd
+	 vRFEkbR6Xunp/NZVCNHsp5fzbdOa93WdQcd+bTX8iOEmxHZREmq+OPcJT0AhafTyxQuPJ
+	 OynRvwPtia/1enKtMrYEqdpnWbNd8YOOHDMs/fdzrWMvls0sU2YftdaKvuNgTMqzsiOY3
+	 jV3AFpTeRzBAC1wjAoJ+SmBsx/5yl9MceER8LUB3X8MFZ8Sk7qsQsYPoJFAQ+RO1+BWXK
+	 p9Pny9B/iNBrXtpaRPEb+K9OPBvPWP3mmAq+g3OgnQTLZDzMU9hQByioYfD5vV1meQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDnRxZQN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC3B60A5BCD;
-	Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC3B60A5BCD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7151A606A68A
+	for <linux-usb@vger.kernel.org>; Wed,  2 Dec 2026 10:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh4WW2z45n4;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796206240;
-	bh=1dh3s0BHd1Ih4FUoV3js23g+mj1Sd825yYUVZyhqnmc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VJwDRjith/ustDQZr7zqb7qSh4kiN1Ra4DUAWtAauE+m/SjLj7I3EdedmXsZyiL9m
-	 CH/H7Zd/VaXV6ILLmSUskNNl4MqZNkjbHQ9iSqvTYTojEjIG8b8toA2Q6rE+81skAG
-	 iy3mjjEi2p8l1V9z0FfAuhIkTPrn4Zcti9cWYO9IuQNbtOUHpP/AoSQs5mnUtN+lB7
-	 oN2BgquUzXddITknqc7POQTINOBk9BAxFSJ9hlKnvLb+R+BklL5QJa/Qd0h1yrFMyN
-	 tAxF44iXcIZqbHhWoDHsOuZ3+XZ5ZUO8BIi2gxlInqR/v25SF/FXzxO3/SUqMnI3Wb
-	 duDRuWSqXpYXg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh3mctz4DQq;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jfYRf5159z8sgw;
-	Wed,  2 Dec 2026 11:10:38 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396E15F9D2;
-	Wed,  2 Dec 2026 11:10:32 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info>
-Date: Wed, 2 Dec 2026 11:10:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDnRxZQN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17A71F00925;
+	Wed,  2 Dec 2026 10:15:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206517;
+	bh=n0Nc/GWe5UX2ppVs4T1safe3OfwwY82vQbFOCsF1knA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DDnRxZQN1Rces6z6Bq/CGAJhvjj5dCOG91jVsHO2jxFimoZVGO9br+T0mxpy7Y/pT
+	 Tjm+LmU5b/zkfwW9VfMQmkdqAWpJLAJ6SRNn/OkQOGj4cammVzX/bcla8hgW5Iz89A
+	 S/xZ1HG+ofWwfv01w88zNruda05q4mE0JfZN9x1HtLynSUhhxCDbhyrl3prOpIlnGa
+	 XaJym9P6D98DQrOlYl/+frxu+Q0rR4C7qr7wWm0VtR2xeEvrNIOrd9RL686wyhdrLT
+	 Z3UihtpwVMJG1svS4yGnLh6vnY8dcy0MM8PjCGnmpOf40GBkVZ32TkcfqgGnJki4NN
+	 L1BTrjVizLz8g==
+Message-ID: <sashiko-outbox-245409@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: hso: fix use-after-free after failed tty open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?WWFubmljayBNw7xsbGVy?= <mail@ynnk.dev>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261201101336.164922-1-mail@ynnk.dev>
+References: <20261201101336.164922-1-mail@ynnk.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:15:16 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,53 +58,100 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
- after the device is configured
-To: James Clark <jjc@jclark.com>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
- Matthias Kaehlcke <mka@chromium.org>, Johan Hovold <johan@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bastien Nocera <hadess@hadess.net>, Arnd Bergmann <arnd@arndb.de>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>,
- Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
- regressions@lists.linux.dev
-References: <cover.1794018128.git.jjc@jclark.com>
- <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
- <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
- <2026120143-earplugs-cyclic-e886@gregkh>
- <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
- <20261201115842.3173386-1-jjc@jclark.com>
- <2026120147-snuff-praying-afca@gregkh>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <2026120147-snuff-praying-afca@gregkh>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179620623285.800880.4385033503100878381@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 396E15F9D2
-X-NC-CID: qCoKpFAGaM9HKXJ9R//oG3yhREiXYj79/2Eme2oz9/+ByeMH/Z0=
 
-On 12/1/26 13:41, Greg Kroah-Hartman wrote:> On Tue, Dec 01, 2026 at
-06:58:42PM +0700, James Clark wrote:
->> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
->>> See "On the BeagleY-AI, this results in a probe loop, which has broken
->>> booting since commit f918e3804498 [...]" quoted above, which is a
->>> 7.4-rc1 commit.
->>
->> That's right. The bug in onboard_usb_dev is old, but the regression is
->> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
->> because of f918e3804498.
->>
->> Maybe the best solution at this point is to revert f918e3804498.
-> 
-> That's fine with me, it's not a USB patch :)
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] net: usb: hso: active serial URBs not killed in
+  hso_free_interface() [1]
+--
 
-James, given that we get closer to -rc6 and you seem to known how to
-submit patches, could you be so kind to submit such a revert?
+commit 6069581307322cf466dfc112f9e4e7a8b3902bd1
+Author: Yannick M=C3=BCller <mail@ynnk.dev>
 
-Ciao, Thorsten
+net: hso: fix use-after-free after failed tty open
+
+This commit takes the serial device reference when binding tty->driver_data
+in hso_serial_open() rather than after hso_start_serial_device() succeeds,
+so that a failed initial open does not drop the probe reference in
+hso_serial_cleanup().
+
+> diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
+> index 71caa3764b239..9d43e573d3478 100644
+> --- a/drivers/net/usb/hso.c
+> +++ b/drivers/net/usb/hso.c
+> @@ -1250,7 +1250,11 @@ static int hso_serial_open(struct tty_struct *tty,=
+ struct file *filp)
+>  	hso_dbg(0x1, "Opening %d\n", serial->minor);
+> =20
+>  	/* setup */
+> -	tty->driver_data =3D serial;
+> +	if (tty->driver_data !=3D serial) {
+> +		/* The tty holds a reference until hso_serial_cleanup(). */
+> +		kref_get(&serial->parent->ref);
+> +		tty->driver_data =3D serial;
+> +	}
+>  	tty_port_tty_set(&serial->port, tty);
+> =20
+>  	/* check for port already opened, if not set the termios */
+> @@ -1265,8 +1269,6 @@ static int hso_serial_open(struct tty_struct *tty, =
+struct file *filp)
+>  		if (result) {
+>  			hso_stop_serial_device(serial->parent);
+>  			serial->port.count--;
+> -		} else {
+> -			kref_get(&serial->parent->ref);
+>  		}
+>  	} else {
+>  		hso_dbg(0x1, "Port was already open\n");
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can disconnecting an open
+serial port leave in-flight URBs active when the final reference is dropped=
+ in
+hso_serial_cleanup() [1]?
+
+When an interface is torn down while a serial port is open,
+hso_free_interface() sets serial->parent->usb_gone =3D 1 and drops the probe
+reference without calling hso_stop_serial_device():
+
+drivers/net/usb/hso.c:hso_free_interface() {
+	...
+			serial =3D dev2ser(serial_table[i]);
+			tty_port_tty_hangup(&serial->port, false);
+			mutex_lock(&serial->parent->mutex);
+			serial->parent->usb_gone =3D 1;
+			mutex_unlock(&serial->parent->mutex);
+			cancel_work_sync(&serial_table[i]->async_put_intf);
+			cancel_work_sync(&serial_table[i]->async_get_intf);
+			hso_serial_tty_unregister(serial);
+			kref_put(&serial->parent->ref, hso_serial_ref_free);
+	...
+}
+
+When userspace then closes the hung-up TTY, hso_serial_close() sees usb_gone
+set and skips hso_stop_serial_device():
+
+drivers/net/usb/hso.c:hso_serial_close() {
+	...
+	if (serial->port.count <=3D 0) {
+		serial->port.count =3D 0;
+		tty_port_tty_set(&serial->port, NULL);
+		if (!usb_gone)
+			hso_stop_serial_device(serial->parent);
+		tasklet_kill(&serial->unthrottle_tasklet);
+	}
+	...
+}
+
+hso_serial_cleanup() then drops the final serial->parent->ref, and
+hso_free_serial_device() and hso_free_shared_int() call usb_free_urb() and
+kfree() on active URBs and transfer buffers that were never killed via
+usb_kill_urb(), triggering a WARN_ON in usb_free_urb() and a use-after-free
+when those URBs complete.
+
+[1] https://sashiko.dev/#/bug/linux-138610c9-94b5-4a04-b8c0-02e4a533d28f
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201101336.1649=
+22-1-mail@ynnk.dev?part=3D1
