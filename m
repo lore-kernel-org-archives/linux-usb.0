@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354691;
-	b=qOwCJXznSno/NKk0NWPHFzTkTftIb5Dymyt1qzl6+L6QItI+BqsllLeE+nXDfE+tqm3B
-	 vwwMdEgHFOtR1ld2ojCsZapj7UpfTiM9lWNk43L3CdjJVhx319imukM3dV4j6bcoMNFKZ
-	 ALZ18W5PvdEyQTxHDErIyiz6Q1tS0hVidlaomxxgkP9yhSQb8L0CzXj9JlvoMX/h9ppwi
-	 HNw/uJDcGRaQdwTPWL0RZlb896scTk/h8t+k93CPe43O3ooZpPgIBl3msJNWXnUJTR9kC
-	 7CK3JjvL7aZc9PATTGH/zlwHoGkYO78yamns+mddQsVdsck8qCqK0jicgfmtIicxtiw==
+	t=1796354701;
+	b=Cqvz1PR3YdqjJx/12jfoGINopgIQUSshvUgShPc8n3rZRznl5YVaa/5wypnFlZLDXIow
+	 zvkYsnWm19h+ic8DnWnaB5vL/pt3Y5E6iNTszkb4cMyxiuzKeacZYkxiEEREikNEfsdSN
+	 muyLR7pPEYlFxa+AKU4DRu1GK60IbzIAVVJu96d6I5IpxiQUtnYcz1/k56P2Qn7GBULfH
+	 GKoLV/AD7PvkWxWwkSpqKM8i8vMqBfsXvOs6T8PGgZh+LSoNiASGu5n+SLy3Fd/cxxoa7
+	 t/vgXQY/EJdiorhQ+UL0EXXM084AVvywuoyh86PkyCADJfKQjMvLiY5SOY2HrJtZNJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354701;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bCOwgh1fcspKYRFyBFDxocliBuPD5shcns6B++TK2ao=;
-	b=RbOYcb5vvRFMGU0oxFAqBpfaSEa5rFiwMUgEtI/qmcvM+GIK9UcnxQYuSdhApkMVEbV0
-	 OTTwOpjvL0lc54wBz9ZQb/vY7kbnDMgMdIq/5oMw9sUbKoQ26iuTJEA1VkGFSI30r7xGg
-	 G35EZFrldMkoOtTnDkX1I77A4k1GXpALYIxyb0XGpa4wg2yK66zRgbZHZVy0yOPFXafJW
-	 1mQzBoLsnIEh7M+lfkKfMAwmFJQVyuTPzd3F0a24bSiFcYo+bs2axCrDfRr9SAw129kdd
-	 hOEIQCm5ObTEP+7T1zkvhH/NnMMcTpsUtyoZI8O2GOJc1Hx3U9ybLR3kaW2Af/LitCw==
+	bh=3ZqN5N1/lBb8B8X+Q3cWf7GJ6ZWsO6pZbcff9acR67U=;
+	b=lfQNpHGXtK9i97ry4q+NMYi5+A2ikdM27paxktnpW101TdZMfCONpwn84/xqSa5GvMS0
+	 oSJx0FTWn7I+4KO0AjYvcYoXOHqqFrY+twwif5JItq2ZtgIMpkAZKd0TJeCOY5OfT6VZJ
+	 qWL2B/OHC/Obmz/EAXKiFmjDiY0Effi82WtYFJzIuOt41f83dgKZIllHHj6id8e9UDBd/
+	 5QM4hAfBb1x2JgLsxd4PgLGYH5wehKQU0v3oXBemafdOzM98MII8JhcoFx93e/952o7Ee
+	 gMFKt7ipi7VKsIdoLBRAT4/QczLSC3KDdsA1PWdi4XMtEiT6EsgOFCDPsyHnxtS70FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1NxV7LIE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V0jSIXck;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6500B606A322;
-	Fri,  4 Dec 2026 03:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57D8606A32C;
+	Fri,  4 Dec 2026 03:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1NxV7LIE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C652E1F00897;
-	Fri,  4 Dec 2026 03:24:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V0jSIXck
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54FDA1F000C2;
+	Fri,  4 Dec 2026 03:24:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354691;
-	bh=bCOwgh1fcspKYRFyBFDxocliBuPD5shcns6B++TK2ao=;
+	s=korg; t=1796354701;
+	bh=3ZqN5N1/lBb8B8X+Q3cWf7GJ6ZWsO6pZbcff9acR67U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=1NxV7LIEMA9r9TQ2I3JVZj1UqtX8Sgueh9c1nCnNcVPMdqeNzqqGlD6g+wED6UdPz
-	 jOWzCPbWOJFTLpXw6WvAxnPHkIwLA1a5jxGW4J41rtDjUJwJCzPFepNLVEZUnu//0r
-	 UO7pAEieroC88CfHDlSz1g2/Juf225TMFHo9qQJ0=
-Date: Thu, 3 Dec 2026 19:36:34 +0100
+	b=V0jSIXckiyWc9NVKnNHG6YF8/W+XwAQ4lPU86xLmzeVa2bvlzMYRVuXip0O/nAiNh
+	 bJEzmmyHWW5EK0tp4qf3gOO99ED8kS0SoBA+yzlWam29V6p2OTUcYXRZOhZyfEs7rI
+	 M/b/8verbeQ1j2gZGPNB+2dZoEo0bw4SqP2Ef3lk=
+Date: Thu, 3 Dec 2026 20:01:15 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: fabricioakio@gmail.com
+To: Yu Zhang <yuz08559@gmail.com>
 Cc: Neill Kapron <nkapron@google.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	Brian Ellis <brianellis@gotenna.com>, Ai Chao <aichao@kylinos.cn>,
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>,
-	Prashanth K <prashanth.k@oss.qualcomm.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: gadget: u_serial: Free the console request
- only once it is back
-Message-ID: <2026120341-trifle-eardrum-2a1e@gregkh>
-References: <20261125-u-serial-console-dequeue-v3-0-b47f6e401dc1@gmail.com>
- <20261125-u-serial-console-dequeue-v3-2-b47f6e401dc1@gmail.com>
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: gadget: f_ecm: serialize notification state with
+ a spinlock
+Message-ID: <2026120306-enviably-corncob-662a@gregkh>
+References: <20261121114154.30274-1-yuz08559@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,136 +57,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-u-serial-console-dequeue-v3-2-b47f6e401dc1@gmail.com>
+In-Reply-To: <20261121114154.30274-1-yuz08559@gmail.com>
 
-On Wed, Nov 25, 2026 at 12:05:27PM -0300, Fabricio Akio via B4 Relay wrote:
-> From: Fabricio Akio <fabricioakio@gmail.com>
+On Sat, Nov 21, 2026 at 09:41:54PM +1000, Yu Zhang wrote:
+> ecm_do_notify() guards re-entry only with an atomic_read() of
+> notify_count, then fills ecm->notify_req, does atomic_inc() and
+> usb_ep_queue().  This check-fill-inc-queue sequence is not atomic and
+> runs from three contexts that share no lock: ecm_notify_complete(),
+> ecm_open()/ecm_close() (netdev up/down via u_ether) and ecm_set_alt().
 > 
-> gs_console_disconnect() frees the console request right after
-> usb_ep_dequeue(), which is asynchronous: the controller, dwc3 here,
-> gives a queued request back from usb_ep_disable() in
-> gserial_disconnect(), after it was freed. __gs_console_push() also
-> queues the request with cons->lock dropped, so a disconnect in that
-> window frees a request still being queued. An idle request is dequeued
-> too, which dwc3 reports as "request ... was not queued" at each
-> disconnect.
+> When the completion handler decrements notify_count to 0 and re-enters
+> ecm_do_notify(), a concurrent ecm_close()/ecm_set_alt() can observe
+> notify_count == 0 in the window between the atomic_dec() and the next
+> atomic_inc(), and queue the same ecm->notify_req a second time.  The
+> request is then added to the endpoint queue twice (list_add corruption),
+> and notify_state is updated concurrently.
 > 
-> Track whether the request is out in a console flag, cons->busy, under
-> cons->lock, instead of in req->length, which the driver may not examine
-> while the request is queued. Queue the request under a second lock,
-> cons->tx_lock, which the disconnect also takes, so that a disconnect
-> waits for a queue in progress; cons->lock stays dropped across
-> usb_ep_queue(), since the controller may print from inside it into
-> gs_console_write(). The controller may also complete a tty write from
-> inside it, and gs_write_complete() takes port_lock, so
-> gserial_disconnect() disconnects the console after dropping port_lock,
-> holding a reference on it. On disconnect, the console gives the request
-> up and frees it only if idle. A busy request, now orphaned, is freed by
-> its completion, and holds a reference on the console until then, so
-> that the console outlives it after gs_console_exit().
-> __gs_console_push() is folded into gs_console_work(), its only caller,
-> which holds tx_lock across the push.
+> struct f_ecm has carried a FIXME about this missing locking.  The sibling
+> f_ncm already serializes the identical state machine with a per-instance
+> spinlock.  Do the same in f_ecm: take ecm->lock across the is_open update
+> and ecm_notify() in open/close/set_alt and across the state update in
+> ecm_notify_complete(), dropping it only around usb_ep_queue().
 > 
-> The disconnect no longer dequeues: in gserial_disconnect(),
-> usb_ep_disable() follows and gives the request back. gs_console_exit()
-> drops the unsent output and, with no disconnect under way to give it
-> back, dequeues a request still queued itself.
-> 
-> Fixes: fe1ea63ad806 ("usb: gadget: u_serial: reimplement console support")
-> Fixes: e5990469943c ("usb: gadget: u_serial: Avoid spinlock recursion in __gs_console_push")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> Signed-off-by: Yu Zhang <yuz08559@gmail.com>
 > ---
->  drivers/usb/gadget/function/u_serial.c | 196 ++++++++++++++++++++++++++-------
->  1 file changed, 154 insertions(+), 42 deletions(-)
+> v2:
+>  - Take ecm->lock with guard()/scoped_guard() in ecm_open(), ecm_close(),
+>    ecm_set_alt() and ecm_notify_complete() instead of explicit
+>    spin_lock()/spin_unlock() pairs (Greg Kroah-Hartman).  The lock is
+>    still dropped around usb_ep_queue() in ecm_do_notify(), as f_ncm does,
+>    because the completion can run before usb_ep_queue() returns.  No
+>    change to what is protected.
+>  - Sent as a new thread.
+> v1: https://lore.kernel.org/all/20261026060031.60582-1-yuz08559@gmail.com/
 > 
-> diff --git a/drivers/usb/gadget/function/u_serial.c b/drivers/usb/gadget/function/u_serial.c
-> index 1f0110ea7f6a..e4698209bb57 100644
-> --- a/drivers/usb/gadget/function/u_serial.c
-> +++ b/drivers/usb/gadget/function/u_serial.c
-> @@ -29,6 +29,7 @@
->  #include <linux/kthread.h>
->  #include <linux/workqueue.h>
->  #include <linux/kfifo.h>
-> +#include <linux/kref.h>
->  #include <linux/serial.h>
+>  drivers/usb/gadget/function/f_ecm.c | 20 ++++++++++++++++----
+>  1 file changed, 16 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/function/f_ecm.c b/drivers/usb/gadget/function/f_ecm.c
+> --- a/drivers/usb/gadget/function/f_ecm.c
+> +++ b/drivers/usb/gadget/function/f_ecm.c
+> @@ -59,9 +59,8 @@ struct f_ecm {
+>  	atomic_t			notify_count;
+>  	bool				is_open;
 >  
->  #include "u_serial.h"
-> @@ -109,10 +110,20 @@ static DEFINE_SPINLOCK(serial_port_lock);
->  struct gs_console {
->  	struct console		console;
->  	struct work_struct	work;
-> +	/*
-> +	 * Held across usb_ep_queue(), so that gs_console_disconnect() can wait
-> +	 * for a queue in progress. lock is not, since the controller may print
-> +	 * from inside usb_ep_queue() into gs_console_write(). Never taken
-> +	 * under port_lock: the controller may also complete a tty write from
-> +	 * inside usb_ep_queue(), and gs_write_complete() takes port_lock.
-> +	 */
+> -	/* FIXME is_open needs some irq-ish locking
+> -	 * ... possibly the same as port.ioport
+> -	 */
+> +	/* protects the notification state machine */
 
-What is held?  This lock?  Please use normal kernel doc formatting to be
-explicit.
+what state machine?
 
-> +	spinlock_t		tx_lock;
->  	spinlock_t		lock;
->  	struct usb_request	*req;
-> +	bool			busy;
-
-Why place a bool here in the middle of these?  You now have a hole in
-this structure, right?
-
-And you have a lock, a state, and a kref.  Are you sure you need them
-all?  Why can't the reference count work on its own?
-
->  	struct kfifo		buf;
->  	size_t			missed;
-> +	struct kref		kref;
+> +	spinlock_t			lock;
 >  };
 >  
->  /*
-> @@ -998,46 +1009,73 @@ static struct tty_driver *gs_tty_driver;
+>  static inline struct f_ecm *func_to_ecm(struct usb_function *f)
+> @@ -414,7 +413,11 @@ static void ecm_do_notify(struct f_ecm *
+>  	event->wIndex = cpu_to_le16(ecm->ctrl_id);
 >  
->  #ifdef CONFIG_U_SERIAL_CONSOLE
->  
-> +static void gs_console_release(struct kref *kref)
-> +{
-> +	struct gs_console *cons = container_of(kref, struct gs_console, kref);
+>  	atomic_inc(&ecm->notify_count);
 > +
-> +	kfifo_free(&cons->buf);
-> +	kfree(cons);
-> +}
-> +
->  static void gs_console_complete_out(struct usb_ep *ep, struct usb_request *req)
->  {
->  	struct gs_console *cons = req->context;
-> +	bool push = true;
-> +	bool orphaned;
+> +	/* ecm_notify_complete() can run before usb_ep_queue() returns */
+> +	spin_unlock(&ecm->lock);
+
+What locked this?  Must it be grabbed before this function is called?
+If so, please use __must_hold()
+
+>  	status = usb_ep_queue(ecm->notify, req, GFP_ATOMIC);
+> +	spin_lock(&ecm->lock);
+
+And now it's locked again?
+
+>  	if (status < 0) {
+>  		atomic_dec(&ecm->notify_count);
+>  		DBG(cdev, "notify --> %d\n", status);
+> @@ -438,6 +441,8 @@ static void ecm_notify_complete(struct u
+>  	struct usb_composite_dev	*cdev = ecm->port.func.config->cdev;
+>  	struct usb_cdc_notification	*event = req->buf;
 >  
+> +	guard(spinlock)(&ecm->lock);
+> +
 >  	switch (req->status) {
->  	default:
->  		pr_warn("%s: unexpected %s status %d\n",
->  			__func__, ep->name, req->status);
-> -		fallthrough;
-> +		break;
 >  	case 0:
->  		/* normal completion */
-> -		spin_lock(&cons->lock);
-> -		req->length = 0;
-> -		schedule_work(&cons->work);
-> -		spin_unlock(&cons->lock);
->  		break;
->  	case -ECONNRESET:
->  	case -ESHUTDOWN:
->  		/* disconnect */
->  		pr_vdebug("%s: %s shutdown\n", __func__, ep->name);
-> +		push = false;
->  		break;
->  	}
+>  		/* no fault */
+> @@ -588,7 +593,8 @@ static int ecm_set_alt(struct usb_functi
+>  		 * follow another (if the first is in flight), and instead
+>  		 * just guarantee that a speed notification is always sent.
+>  		 */
+> -		ecm_notify(ecm);
+> +		scoped_guard(spinlock, &ecm->lock)
+> +			ecm_notify(ecm);
+>  	} else
+>  		goto fail;
+>  
+> @@ -653,6 +659,8 @@ static void ecm_open(struct gether *geth
+>  
+>  	DBG(ecm->port.func.config->cdev, "%s\n", __func__);
+>  
+> +	guard(spinlock)(&ecm->lock);
 > +
-> +	spin_lock(&cons->lock);
+>  	ecm->is_open = true;
+>  	ecm_notify(ecm);
 
-guard() please.  Everywhere.  llms don't know about them, but you do :)
-
-thanks.
-
-greg k-h
+so this function also needs __must_hold(), right?
