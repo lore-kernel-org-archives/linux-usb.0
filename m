@@ -1,64 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355003;
-	b=j8F89xhJn+05wXwPtzM9rPGP60OE9/AX+n0XbGZkbMyXC6VCUizkCgb7muAiUmydg62T
-	 0TQunSK4C8tAVY8gZLZ4ZIzm7ORIxhHbR7B/30tUnMo23F9nl8p2OdDh+iOhez2rpdoKh
-	 qFmeqTyeHaJ9nnLCShujodzOM14aGia3z7+4ym2lhlNY2B4A3j8rpE2SyhKh25lkTBNmR
-	 P+0qbjA+xEjdj6mkQeyYQhlYQSy/ZgbfxXJKU9rH2MZX/ihVMCkrjqUL7WQvkZoffnwPg
-	 Jld/QmL6xzDhvug/fYlld/0tyP8dHyKoal/H+YBJgO5geKoqIUNYxTr7g/YHll9Bjvg==
+	t=1796355010;
+	b=oxKVqs9dQ+QpfmRca288LQX2lIoh5xr2mGt2s30MNav2HmZ6XVBgm8y9+eVa+Le6A8p9
+	 Yhdgn/0E547KEXtH22RWOxA4mrG+e/1kFzKvqEM7flS7P/qJats9EOvAQcxiRcnTwqLhA
+	 2Jg/30rMTkul5IoCT8r/LoXi3A6JBmp6Jnve2AfLRuQpy/LQbqkQeYq0pqQ8lIFHzszpa
+	 XRsVbGt3UfL3gtiucdab+4jIxjcwrYYhhsGnT7/G07tfV93WoLIjsnyCooC8WYVGRN448
+	 IDWyDVd3gSFEMyTaRRJIuQ65L3lGwf6w7ZbJU6VsFArtzPixGC0CfryjO+FcAkMBzGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355010;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
-	b=THX+HD4S+nt4lwRE5xKMieZ1ia4D0F6HEhTBzQXGgAXL5LVpfMQ1VZQ/wmVT6+K1jxQ1
-	 Nw5YqJIwBgVz0Ft9vPIGtd8GwdotYL40C91sn4E5RP7kUbSNdY1YCe4RNCFWUyBfb2p0Y
-	 gMJyVsIvewrcZnkvgqX7ufirLUr119mWpsrq70NWL6Rdn5AJe1ek9lyAFU763vfon9jY+
-	 xP7tMoQpMWTorpRtHck68iGN3kZSmh9mSLHp+40RN+PKVQhwqaGxMT6w2xmE9HMWe2X8d
-	 7bBwyhiUtJ6wET0J99otiWz+TBcphHEPu1yHV+vUQWjT/edPQ8Ks/6caUzm2IOUqt3A==
+	bh=tdLchS5TFC0hhl3d03mLf4uAzAYsT6CUdNO29SiGnPk=;
+	b=1oI7pZcmOM0SCkIEpniVk+mo33mYTfIT4od+hYltLylMoKIbk6tsovAjA4dYyowz5sFd
+	 zVfzBAJwv6sToSxCJMG9+LiZUztuNyK237OUNI5bHKfzmusi+Tp56oTp7PDC3WaukjJch
+	 1qwKxR3CDsGLSaySenRM+5IWUJIMcRzjxBAjh8uChAUDJCNNxoafqXn23umA+v2xIC+mc
+	 L+GbuQFgVc6xeY7QF/RWOFLgMZNMMa7swYv5ArzOruDWRx0QQsgD3fIskHiKCbSiPeJec
+	 2zId778aTPEUL3rRwt4Rkjp74Vnf39Sw3LXvFcWjRtnnO0bFU01lN93mmn+jyB9oN5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pkF112v9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A09A606A32C;
-	Fri,  4 Dec 2026 03:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E273606A32D;
+	Fri,  4 Dec 2026 03:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtSoTMdv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02281F000CE;
-	Fri,  4 Dec 2026 03:30:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pkF112v9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CB51F000CE;
+	Fri,  4 Dec 2026 03:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355003;
-	bh=re1+8k/w9c2T1TdWo40Ug0rwCa909iLW5ZWDCO/rEyw=;
+	s=korg; t=1796355010;
+	bh=tdLchS5TFC0hhl3d03mLf4uAzAYsT6CUdNO29SiGnPk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rtSoTMdvqAhYk7ha1NCLLiG81CIOvA+WtdL5/T2E+u7mxmW/uI90SpIFYW5qbJR1v
-	 W27e8lquMce/ciepw3ApEcobxLwQQMlKZOC08RVNMsDg8Ox1sqIdDwF0SkZQ8op7Yh
-	 22rK9tulH5O1CBjaLy+2LdFppJUo5dsGuXgTGmgE=
-Date: Thu, 3 Dec 2026 22:12:00 +0100
+	b=pkF112v9I48W5a3uuUawFc5am03mD22v+Mk7ybFPO9u/SOt1UcXAoBWp3AnU3ZMTa
+	 RboOOYscqT9l4JHZBNxJrYf2sqVHRS2lpO/I8kQ99/PZmHcOcv9ONqw+r7DgaTxEXF
+	 Z5OBIis632HtaM1d8e4kv3dYU6GJScjRpuCMniOo=
+Date: Thu, 3 Dec 2026 22:12:38 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Neal Gompa <neal@gompa.dev>,
-	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	Fabio Estevam <festevam@gmail.com>
-Subject: Re: [PATCH 0/3] usb: dwc3: Let glue drivers override all dwc3
- properties
-Message-ID: <2026120339-urology-thaw-c27f@gregkh>
-References: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
+To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2] usb: dwc3: qcom: Add support to skip phy management
+ by USB core
+Message-ID: <2026120323-autopilot-skater-d134@gregkh>
+References: <20261126-xhci-skip-phy-init-v2-v2-1-004f9c5597e5@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,26 +56,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1795559405.git.Thinh.Nguyen@synopsys.com>
+In-Reply-To: <20261126-xhci-skip-phy-init-v2-v2-1-004f9c5597e5@oss.qualcomm.com>
 
-On Tue, Nov 24, 2026 at 10:59:13PM +0000, Thinh Nguyen wrote:
-> struct dwc3_properties duplicates fields of struct dwc3, and glue
-> drivers can only set two of them. Define it from struct dwc3 with
-> struct_group_tagged() and replace the properties value in struct
-> dwc3_probe_data with a fixup_properties() hook. The hook runs after the
-> DT properties are read, so glue drivers can set properties that DT does
-> not provide, or override DT values.
+On Thu, Nov 26, 2026 at 10:05:56PM +0530, Krishna Kurapati wrote:
+> DWC3 driver does manage phys itself sufficiently for Qualcomm platforms.
+> If xhci-skip-phy-init is not set, the HCD core does a phy_init and phy_
+> exit is done only when roothub is being destroyed. Due to this, during
+> system suspend in host mode, although phy_exit is done by DWC3 core, the
+> init_count on phy is never down to zero since HCD core also did an init.
+> consequently causing phy's exit routine to not be called. Hence, add
+> support to skip phy management by USB core.
 > 
-> I used AI tools to help review the code and polish the commit messages.
+> Some Exynos platforms still do rely on USB core for phy_calibrate calls,
+> hence disable USB core management for Qualcomm platforms only.
 > 
+> Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> ---
+> Initially, a patch was sent adding software_node properties [1]. But it
+> was causing a bootup issue as mentioned in [2]. Hence a revert was sent
+> to fix it [3]. This patch uses a different approach as opposed to adding
+> sofware node properties and was tested on sm8750 mtp.
 > 
-> Thinh Nguyen (3):
->   usb: dwc3: Group glue-overridable properties in struct dwc3
->   usb: dwc3: Move sysdev selection and clamp out of dwc3_get_properties()
->   usb: dwc3: Allow glue drivers to override all dwc3_properties
+> Changes in v2:
+> - Rebased on top of Thinh's latest patch series [4]
+> - Removed Thinh's ACK since code changes are different in this version
 
-No longer applies to my usb-testing tree, can you rebase and resend?
-
-thanks,
-
-greg k-h
+Doesn't apply to my tree as Thinh's series did not apply either :(
