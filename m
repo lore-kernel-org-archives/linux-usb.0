@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354716;
-	b=HjmW+PGMU8VTEP/8Jpa114IPAWX2mTsROTuGdYyxOPG+rqhHgbyOo2sQyO1KHg3pQW5w
-	 bAs+0hkYgS4UyTQe2d8bjTJYBXlJ0s2nMeyOE+L4BUNVIOVn4jTYxJ8uL22x9xPzcq0iE
-	 79nA7SjaK1mX+dvF23XSGmVkvDpNCW6IXpQNNlUFQs6++cTPQaB7+AQRoA76rOMiWILtR
-	 1DFXYQGibtyTSSfw1cmcDflgQWwwIf5A6RKOWUopA1XQKFHz/ApC6pYH3iCPVy1vAvVmL
-	 YecgaF/O3qLejVqKLso5bVebO7o9z1W8qFpDJ1/Da5Gm8XX/7ebRhOAMjpKaLWwTELw==
+	t=1796354723;
+	b=C3WVnvaE/c8ng9A/l+CFuPkAl5HvkjBwvT3T5dpZskhEK9fxlRA2FfFT7VlX2ru4aXyE
+	 qOqI3RyYzCUqSKMQ4myW4CzduNJz4WMA/U9/8Lag+s4ZRClOpBvr9TPnPTn3lE21HTZCU
+	 f4Qh662zyrDBhItAvuyditizF512FSvZ3/p3jNdeKtgOfYPjEkYIQttu/J2yWleeaQdro
+	 Hta0iuy/qiNgvZoDtH/JLDHbcN+0zshmyFLXvQanmxomVC6HBpT500QrXDY8uzGdlmAnd
+	 fBrPSwOGm1UeXeqHCfmRZmdx8aoxryCRtsAvtLABlwn6ltmR4UlXAwcBDnffdqdaKOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354723;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wGgKxAnRuKi9hTHSTyUBUj3Vn/2Nelco+Ls9dBA4ons=;
-	b=RI+QiGNFS6ASn6etr6GXyW9vTcxbhPjja6P7EE+z/zpEksAGskvBzErSmBaFHADy2T6O
-	 By6euW97FPWDOswLmwV8ssTSeF8RxMLwkkQTsfaTEVrPsAqds+Nn9ugVW/J7GsN0Q022E
-	 zR/pumFdHaKC+eYPiovGGJt3sk6x5t0rROakWVuNrrbBZug+BSrcGQLPf0uJyasH+Srpp
-	 AdFVioi6e+DjciY1J8awg5Ka+/rBGHcJ3XeeUkIJXXZdOX6Gu+otpGLPcCZELktL0IDXw
-	 kRNAzjWiy0Q3D+dXyV2ZceUGC3UsnPOXHo/46AGfPkgfwMbdNndVVaM208veN42DWaQ==
+	bh=LRNKyl35jYJypGJYZu/Gz7jx9h+qFxJQIya1eWZDjEA=;
+	b=Ltihz84YQq7MYbwUMkWvECHztXEy5ZdEQ4/cUPoiXPMxJckbZzs1W4m9PZmoaMdd39oX
+	 Ov+nYkLoqGHoQyEc0cD/ORSI0aTNZIW5N7ytIoP8s8WY6Qnd5kMffYvkix1t45c2jVyjU
+	 1NsXYLe9u1ECR4cK74+cHfF5QRuGHmVjGoFFzB5M2jWXUyYXTZaCwBdPG3+QMiVlYIPkn
+	 1XrqRn+4lK3Fa7I6LISoUS7hYztbsUH/79XI9lm1XJ1LuXZ/QWHFo5ePYs0UpWG6XqZnf
+	 AxXAuWCg1w9kgJSFmP3CuSwRz23p2ikL4BZ8AfxQP1uR036ncHFAxbCzBG9xNg+nB5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2hSxsTi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBDiJnAp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D0B606A330;
-	Fri,  4 Dec 2026 03:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0968606A322;
+	Fri,  4 Dec 2026 03:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2hSxsTi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6E81F000C2;
-	Fri,  4 Dec 2026 03:25:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBDiJnAp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42AAE1F000C2;
+	Fri,  4 Dec 2026 03:25:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354715;
-	bh=wGgKxAnRuKi9hTHSTyUBUj3Vn/2Nelco+Ls9dBA4ons=;
+	s=korg; t=1796354722;
+	bh=LRNKyl35jYJypGJYZu/Gz7jx9h+qFxJQIya1eWZDjEA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R2hSxsTi7jpKTjlMIpIjIdSKQTe60aZ6FqA19L+0q/5hagOF99ZAgZ+n5Wozs2q/7
-	 tofJarTVFTCA9xzcUUO3iAUyM+DPmIWy6vfg2xnkCv/UiCkvxjYgNAqX3kkgDx8/Bv
-	 c6Wk9OWxWkppeWDbLWU2BbIas5MI3nLxkofUDNvg=
-Date: Thu, 3 Dec 2026 20:08:12 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: hanzhijian1991@gmail.com
-Cc: andreyknvl@gmail.com, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
-Subject: Re: [PATCH v4] usb: gadget: raw_gadget: fix ep0 request leak on
- unbind
-Message-ID: <2026120352-dimmed-coat-6660@gregkh>
-References: <20261124012837.2071714-1-hanzhijian1991@gmail.com>
- <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
- <20261201173001.3141592-1-hanzhijian1991@gmail.com>
+	b=eBDiJnApmTewt+UO9L7tpmbiILCU7BD1PA5AemPI4tkF87A9UK+N4Ry1ZErcSzxnB
+	 +J4c/xy7M/x27OGQeiC1ss3ha3kBExmRKZ4OvsXKgwnfgROmuNETAx+kkJy9Aurwwg
+	 9tWJpgXXCRyDrBf+ghFKcQET5qPbezMr5tL9pjJM=
+Date: Thu, 3 Dec 2026 20:08:59 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: getfeus@gmail.com
+Cc: Pengyu Luo <mitltlatltl@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] usb: typec: ucsi: gaokun: Defer missing USB
+ events per connector
+Message-ID: <2026120349-animation-eatable-adb1@gregkh>
+References: <CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com>
+ <CA+m4KrCZuQg5s==m8C5HPOJcT9ZzB0LhnEkbWBgP2+1NeunXSw@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,22 +59,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201173001.3141592-1-hanzhijian1991@gmail.com>
+In-Reply-To: <CA+m4KrCZuQg5s==m8C5HPOJcT9ZzB0LhnEkbWBgP2+1NeunXSw@mail.gmail.com>
 
-On Wed, Dec 02, 2026 at 07:03:02AM +0800, hanzhijian1991@gmail.com wrote:
-> From: Zhijian Han <hanzhijian1991@gmail.com>
+On Mon, Nov 30, 2026 at 05:42:48AM -0800, getfeus@gmail.com wrote:
+> The EC IRQ thread dispatches both connector and USB events through a
+> blocking notifier. Waiting in the connector callback holds up the IRQ
+> thread that would deliver the USB event. The first USB event also
+> completes every port's wait, and those completions are never rearmed.
 > 
-> You're right, thanks. I re-checked the syzbot console log: it never
-> prints "failed to queue connect event", so the reproducer does not hit
-> the raw_queue_event() failure path my previous patch targeted. That
-> path is also effectively unreachable: USB_RAW_EVENT_CONNECT is the
-> first event ever queued for a freshly bound device, so
-> raw_event_queue_add() can only fail there under OOM.
+> Schedule the existing two-second fallback on a freezable workqueue and
+> return from the notifier. Track each connector independently. A USB
+> update cancels only the matching fallback. A newer connector change
+> moves its deadline even if the older worker is already running.
+> 
+> Serialize mode updates and acknowledgments from the two paths. Stop
+> notifications and drain per-port work before unregistering UCSI.
+> 
+> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
 
-What is this in the changelog for?
+Does not match the "From:" line :(
 
-Delete this whole thing and write it on your own, no LLM at all.
-
-thanks,
-
-greg k-h
