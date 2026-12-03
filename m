@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299453;
-	b=wSjfN8MgC0YsatXmgufsYaq/bOMI48VLp+Hv014RXa7mPEYrY3QPTzM0CMXodUTgfBmy
-	 ElkQORMIG/a6+rbmlS1lAlOAoHSCIBiwBLMUk5YBvsypboZTQmn5WehBWQBJuOHP91hiQ
-	 oFeV09Ia9QDrokN/OBbss3kELEwpTfwhTqea6TEbmiP98K/fqZ9crqxVoSlR7Fdy5FusN
-	 cgXIK5KVe2p8CgVQJNbfRRgMtmHvIa7lsxnIoqoEtzDX43S6N1eqdMUp/dKCHdte2JTqB
-	 dLx6GVGc6pcrsFhnZJas2c/PBvGX0zdzyeOY+QLmjDUSvZCx1ZAFA5reLkg2te01RyA==
+	t=1796299468;
+	b=iCTnURKTIkEetSXscckfWUV6liQ/HTpWzWd5aYODQfVnAyO9wwv+c0TAV19jc9YGvV+X
+	 +As1davYex3XAZvmimm/r0HZuzYVVCsuN3AC3W9lx+J+yT3I7gi94SiPL8CDHCpGUWaxc
+	 aMhRS6GcXay93kE3uYPfSF7dV1NdCpwt8YEG3L5gRfSsJUMEtdW2po6hsKKHICAQ075ZU
+	 BwhOG++pCIxK7I4uqsI83ZBk0Aaf3w0QraNGpQnVU6MkZAYzwwW0MoIm/zuDlsNyv8mWe
+	 IqrUw91vSKcTLWvsybKuYh/+0bMbxiVKBROd7q4UoMavO4jVcLGzRXziaDNC3BPB4Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
-	b=UH6w02xdrnkiCDTYtJRVJqcpYhviu5SlNi8V8GXvzcpohC+rldxmExkMtChZN8Yttto3
-	 MH1ZwYb16kwILA3xLJ3LX2aKQr4seCXCGJJOFP1SLkjQ3GXxt2FeZbHZDeNiMovLWTIn1
-	 Ao2pY7HPS9O1X+U9ipGoXxzn8CURaYDKr4NuskWH3ARB2MspEOYY+OO+7Z960Y99h2S6Z
-	 Y+QDc3UyuxXhzSVPdDAJzMfvyUKXA3IHyH6X3/AORFjEf1CUR9/Zfk9bwTEIfPrUv1tKd
-	 g8QMoPAZ9FkeiMeJbX5cCTd/X+2Wz3phMnK1A1wLjpzRROZH4fLqk+X3VUD8s2gYIbw==
+	bh=yzzw/V7grN8jZc8lzn6DA77xmE2zrOZZVKyOm9TQrkY=;
+	b=aKjxRAWFbYSPHNOW1Zkx0XtJPStpWVzxSHrQoSpPjbndxWWrl9GEZO1+V/eWoikdAVpI
+	 rYOIjvIe/WtEX+CY58+RVmRXgD3g/nltRyl3FcovIr5x+2uYfA+eawmzdC/I1kmSwH6Ig
+	 gRmH5QEDBCY688Dy6x79UGSBHwtyIFEzlINmZgActZMdTXGAU4VpNptpgfCC2XgsHNuu+
+	 FbUrtYJVOLW61w8HPjnVIcYdspP8Rva5NfgAiIUVffFOVdq5nr336FRxeHf/Vfx9W6ryy
+	 YmA5vr4cK2kQ9YzBpqp0UdXXXaMf623M1pgybyi6t0rOQprUQYz21FZPkP2RUiJ5IpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z42ZoHPJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN20O7K+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12159606A322;
-	Thu,  3 Dec 2026 12:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F84606A695;
+	Thu,  3 Dec 2026 12:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z42ZoHPJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C531F008A0;
-	Thu,  3 Dec 2026 12:04:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN20O7K+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FA41F000C1;
+	Thu,  3 Dec 2026 12:04:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299452;
-	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
+	s=k20260515; t=1796299468;
+	bh=yzzw/V7grN8jZc8lzn6DA77xmE2zrOZZVKyOm9TQrkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z42ZoHPJKopFxN5Qxv770u1r2b4NVKFdwJP4EbpeQQvMPakDq8o8832esbZGgLSxV
-	 Dz/pRVHcnGHz3CUOJDB+VPglzZWSVbKdhefsqw/Ko8AE78Js1Mcy+6aBwxE9pHM4u3
-	 ZCjrzChQ8ULMubbkEMGQH5wm6VQXtU3mrAOdu5+mf/J+lSK13FzvWoEr4++zQmFw73
-	 arGxAxELTQWu+aAdBvCkvrMNiuHHMcb3iyU/sqsNIz0w81izaOD8jYIy0KTvq6cVP+
-	 I8Kw+X4uyUnT0LYdqoLsDZzJtVQeSWDVecKDBx5IZEnfgKfGO2iwagTucae53iOF/q
-	 6DIlgQC5TxCZg==
+	b=fN20O7K+h59oD9ggHa64vkBGIb8ECcRZShHg0Eej5MciRwMsEwUbNEMEr2b2stJAC
+	 4WJB6y6kkEQ7IUcsZC+2KYcxV7PCAZLYVgdhcPA8w4WVc6X0AH5BNqSPIp1AVQKmaF
+	 UGnwF5zmUwwotGyS2+4bswZ+9r8jJrAbsO1m/rh8tyoU4lBtSI/8okG/3jgE7mP3a+
+	 4uVB2gtf7qF+N18fAn9Xt+SKGgKf00DmcaQjs/rwt2/ZskW+5ssRYVGMftTTYB7IlV
+	 INNDPaCB1cOm1IbAfX+j5g2Krh1R8m43HGS3vcR4AJfh8TWGpv78i9+hRHEPpmcrPX
+	 9F66Ho4imRFuQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -100,10 +100,11 @@ Cc: linux-kernel@vger.kernel.org,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 04/33] USB: serial: Register USB drivers with their owning module
-Date: Thu,  3 Dec 2026 14:03:26 +0200
-Message-ID: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v5 09/33] ALSA: usb-audio: Release interface claims when probe fails
+Date: Thu,  3 Dec 2026 14:03:31 +0200
+Message-ID: <20261203-device-trust-core-v5-9-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,68 +123,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The USB-serial core allocates each USB driver on behalf of its serial
-module, which deregisters and frees it during module exit. Registering
-through usb_register() instead identifies the USB-serial core as its
-owner, so a module reference does not retain the driver's allocation.
+If the first control-interface probe fails after claiming streaming or
+MIDI interfaces, freeing the card leaves those claims behind. Module
+unload can then race with registration of the claimed interfaces and
+leave dangling driver pointers.
 
-Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-Keep the module name separate from the USB driver name so built-in drivers
-also link to the correct module.
+Release auxiliary claims when discarding a newly created card. Preserve
+them when a failed secondary probe leaves an existing card in use.
 
-Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/serial/usb-serial.c | 4 +++-
- include/linux/usb/serial.h      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ sound/usb/card.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..ccbd0875339a 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-  * @owner: owning module
-  * @name: name of the usb_driver for this set of @serial_drivers
-+ * @mod_name: name of the module containing the serial drivers
-  * @id_table: list of all devices this @serial_drivers set binds to
-  *
-  * Registers all the drivers in the @serial_drivers array, and dynamically
-@@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  */
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
- 				  struct module *owner, const char *name,
-+				  const char *mod_name,
- 				  const struct usb_device_id *id_table)
- {
- 	int rc;
-@@ -1559,7 +1561,7 @@ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers
+diff --git a/sound/usb/card.c b/sound/usb/card.c
+index 59979b793fe9..56ebdd61f72e 100644
+--- a/sound/usb/card.c
++++ b/sound/usb/card.c
+@@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
+ 		atomic_dec(&chip->active);
+ 		if (!chip->num_interfaces) {
+ 			usb_audio_disconnect_components(chip);
++			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
++				struct usb_interface *iface = dev->actconfig->interface[i];
++
++				if (iface->dev.driver == &usb_audio_driver.driver &&
++				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
++					usb_driver_release_interface(&usb_audio_driver, iface);
++			}
+ 			snd_card_free(chip->card);
  		}
  	}
- 
--	rc = usb_register(udriver);
-+	rc = usb_register_driver(udriver, owner, mod_name);
- 	if (rc)
- 		goto err_free_driver;
- 
-diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
-index 5866f19d3c7b..fcfd0e26e0ff 100644
---- a/include/linux/usb/serial.h
-+++ b/include/linux/usb/serial.h
-@@ -321,9 +321,11 @@ struct usb_serial_driver {
- 	container_of(d, struct usb_serial_driver, driver)
- 
- #define usb_serial_register_drivers(serial_drivers, name, id_table) \
--	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, id_table)
-+	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, \
-+				      KBUILD_MODNAME, id_table)
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
- 				  struct module *owner, const char *name,
-+				  const char *mod_name,
- 				  const struct usb_device_id *id_table);
- void usb_serial_deregister_drivers(struct usb_serial_driver *const serial_drivers[]);
- void usb_serial_port_softint(struct usb_serial_port *port);
 
 -- 
 2.56.1
