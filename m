@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289403;
-	b=Xc0t3GmMp7ldsz7UtviewHvhRSwxJiUbCkowVELA0fRn05KDGOxsGrL65JZyRtApWERI
-	 /J8xVFIdysPaJeS7RcYLFALXY2R+j2CrYT0oqYDMAuHHf/8u6NVzrFhegsVbzKYjY2JNJ
-	 Scp1VuR7GzDw5K6aF237yZZSsMB8ybRT0fK3XJH2q30Y4wq3xJ+HSSaxG/rXco5roLkoW
-	 GUOlXF4ctO49ToM1WR/fxdQe5F0VcxPGh+iDDHFkHC/W3Fl1A0N9yvIkbUw7coyY9SMAT
-	 2ezQquJPtS96h9D0z7sC/ZkiSwReg2obzw+QENJI23wyGQ0WOCexZlzwRJB5yNHtPdQ==
+	t=1796289705;
+	b=sLViifK/zaYi20fbLl5MSlwF4AizmaN5CxlLUMmoyJcc5Zj17d+ZeNm/qbik1zl0Slry
+	 qZlhjCkMUm8rmRoYFkE69EBOC9ipsrVdDl+aOM3fUIjMCJEGiepvnvT/jAZ4JK+YrEoIX
+	 aMBlr2O6WmSnGsR+WsscbE8OLONudruKUm+yTYodxA0Dm3BrstL2nkEgaFkSmvk/OgHLW
+	 ntEzZF1qLGkJ9M3XV6wa7EwWaJY8Z4/AESUXe++ygS674HvAn5l8bPaSlaBZp3jV7hzid
+	 Dtpq4ned2s03WkBsvL5hidOYGNwJlK4F8LSsg1GokTvgPXOP7tnt9ZZwlc0ahZsCBTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289403;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=jm3Mg9UAwczngtdpfSHZ7CfrDSiU3yPvh684UMvxG0Q=;
-	b=JjtsxZoJqnUReKiGY3htNVFPl9u7mA9Aoh2QJWYTuw1H0Z61/wLFTsHPweIffL7CcFvg
-	 Lzr5SFIzIM9zmm/E67JFBy2KuV5c0uhretMbipbC0xzl2OPpQzDsTVl2ikpg22vp9U9V3
-	 YSZ9DLhjQHPkBC2VCdFB1rzFJSta/BagONAvmRZkwbbzWbB1LfFSIMMYucdqPcEa19idQ
-	 1v64xcXyfME4Lc0U7qQRWs3VZreUZsombLMFx8K0+Deal+0pJ5gDhan4n7/nNEo6we0ah
-	 533fVqi/LOjXmWLAJGsgeeoixQVzneN5HErZH0wksA1ZaBB6sdzpEXV91yv5NMZv4hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+	b=zUO3ukrKrsBk1+3Y8Ey6uUBaWUCAKUSSszN1TGMBzxgtV3V6ezmyHLbg9kMUDp7KpBbd
+	 WhXn6/XvxE8MPKXIhOS1eMYe7D3WOFTOgSAPCDXCYfXkj78QjrFZ4HBLht8TCwpLk9ibr
+	 wQ5sCw3jCtEDj9Uhy5r0Q+ASU8t0jyUDiy/ycyOGYqvZng+KlpGLo+SfYVYG+y4yw9zpP
+	 R88F4wqlF49jtAM7gvNl02zantmPYLM1LtwMCgXYb/3swPay+DPV03Eag8rpJ6tZQtrKC
+	 c819yrD/v51ambgujeIh9JMZbCrJqalm5LBUQGlQujElTDWAezrKuM18WuTMXzyPmbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mE3NCOP+;
+	arc=none smtp.remote-ip=74.125.225.136
+Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812B3606A699
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 09:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812B3606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-7033e26cb19so3885369eaf.0
-        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 01:16:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113CC606A32F
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 09:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113CC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mE3NCOP+
+Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bbaf1ae076so19959835e9.0
+        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 01:21:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796289703; x=1796894503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+        b=mE3NCOP+Fyw5dPIONseCM2C/sa68Huh6PToNR9kBeVVKwj0GvjBUtwS7SbOsXropiG
+         ZYeVy0WGEgkJ2bPhqrNlPwUtOsJ2qquvqVnnhvt+QoalYUb0j52dZtxPw+dJk8ABxOmY
+         UKwjuv0zHHV5jVdfjE8JXF8akSlh12erWXhG4Tv+aPhZQNZy/f9i5COGVe/9l5TY+z0N
+         u7oNRXAGP2S/Af7bCVSIgsUpDbtmq+fGQkIWVs6u5STwXGK51DVZBczv9w18kpyxtXpG
+         pIlY2t4dQJP765/zqipV/SXHhUnQg3op/SUpr0ClXNB4rly8KC5F7+CCsl0qeLOCAAPQ
+         C3fw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289401; x=1796894201;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jm3Mg9UAwczngtdpfSHZ7CfrDSiU3yPvh684UMvxG0Q=;
-        b=bIR8gKrfwEcFSuO5u0ipueM/PYo+HWURFZOCnlMgnxnYL5Zdu/YO4Ts9aEDHAuRr6R
-         44IRhHAAfzi0rBzvS3wwdwmN5XSx6/2atXjjqQezxBa5/SSNu0wgAyOLvol1+EQMnlhP
-         stgubgsSWult18o7HxZgXfp9qofmX7d2s6DaaSDkxuYHjAukDNdCDM8nllS4sxH+7M9P
-         BxvRqsW2J/DKVut/cuV4b9BuZuEd6yK25UFAX3myeUwfFTr/uQiXbnmsF7TvBx4LmhcP
-         8xC9VO+8P9dIHKHI8ZnmfounDjcc72b9MaIn9YVbsCdO18YFgjRFFfiVr6a+dYbFM7KP
-         2FbA==
-X-Forwarded-Encrypted: i=1; AL+hErFWftdnT4NcOS2NemKRzMJCCoF1gpPdW21pZLko1zkNURbqKLEwtpSG0Vdtev4QjrBGURrDm1TsleU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UQZe/BQIjPiQJEQiQJ7Jut8NC6UeKOxYGeViBNEOKceQIFnaV
-	X338xhdJgfTwsj/3aAUKBgS9wTwG6Zp0Ixux+yJyNm8LF+zmTWFuuqVRS/LyTdPjtg+Pd+qLUC1
-	Puk5z8wPSBZhzmWTBDdEZY++Hn7+nFdgPLh4DnWIOHPpSOD1yznT89Ol7Cr8=
+        d=1e100.net; s=20260707; t=1796289703; x=1796894503;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+        b=KiYhdG4NfQp7GYrPbxWcBf46udA89GEQ4PYZhokld0PMqpwldlQFJ0+jHYQI9RYPwE
+         Wu0/N9nePye+FjhpMyB+CwnzkqEEenvl95Qlnv+elVjr2BiyWqAWgq+dmekWtXrrdvpP
+         x+LM0hBLRfgm/z4KhNQztATi2z+dP+FjwDgMvJME324KcfX6eClvV7mN+FSyYeXepBql
+         Ll9q80XNEZWc1h3vJlJt5heNrE+QZuvjjzx9O7NrvJVk8ALtrVqiQh8OZAarjrGo0s3r
+         hPKbDd5JCN34aq59QhMp3hpdqz9K//R9t0ADJQFCyErPa4qmiU0QyqFpgdFtbmdwGyU+
+         8AuQ==
+X-Forwarded-Encrypted: i=1; AL+hErHyMyPph8QsT79WGyLNe7+pB2g9sLWPgs7B2CRWumwayOxzO3s3MR2PruLaAUs7CdZWadbjhqksmkg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4ZrePi8kwJJvoOaAB/iX6szawLTk9mrk1iCh+arcIHFTq/RYr
+	F1pMx3ge8RxPjCNukYPU/ls0MiSEaI+ArWTQA4YFSdh2nkL3ea905+69
+X-Gm-Gg: AZFdTZcMsWjKqUE+42xUFNmHHq7LDOraxXnsKWlRHWyCFF9xm+84x3U5MMVt5VdyX1y
+	bvcMPoO039jtYDMSUekEDmHgSgyWV2Qu3fex7j0bP0nAheF6mAV8Y/hAMe3/W1cXU2ITOtmqXxX
+	9w6coQU+LmyszaRxEXcH7BJyettWYNOEIRGxPQayCITd6r6yzdslZdCHUhzKsuA1EusXQptZaDv
+	FofkmCdD58DMFiC72lBRFbaBlRuTqhLs8n355IjvSS+HjJ+APV3YlTcw1mPWhz6o0SY9EmnjI1M
+	m7ADaCijtFsIrHkARGV1TQ5hFWZdFeph+JN36zHcOzZX5sh3z2+GFkS2JakxNsrPkrNXhMS+DIn
+	O/HE2o0GVsmYQlXovhngsAHvQtCRWC9+Zs/Qe6TjMKyniDO8S/Bn7bXLWHj8qEZCJWrpfAfZRVV
+	Iu8iChjFVWFB53d4BYeCMj/rSVPXqVhRuBJfA7pNQ090fs0vjZWxH66ld/2wfvBhxBOP46Hdc9B
+	sMVbG0eIKOxWYsH6mL7hQCZEGqJgso1qGOhyvf1A5G9m3uTbK0/2z6e95eCUfKeHLMfxsBlf4of
+	kmd27Ncv5B6OkL2yMqfo2AlyiTH2fmg=
+X-Received: by 2002:a05:600c:a0b:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bb8882432bmr835442275e9.25.1796289703222;
+        Thu, 03 Dec 2026 01:21:43 -0800 (PST)
+Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm78657105f8f.26.2026.12.03.01.21.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:21:42 -0800 (PST)
+From: Timo Joannin <timo.joannin@gmail.com>
+To: oneukum@suse.com
+Cc: bjorn@mork.no,
+	gpsuarez2512@gmail.com,
+	gregkh@linuxfoundation.org,
+	hanguidong02@gmail.com,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com,
+	timo.joannin@gmail.com
+Subject: Re: [PATCH] usb: cdc-wdm: fix double submission of URB
+Date: Thu,  3 Dec 2026 10:21:36 +0100
+Message-ID: <20261203092136.247497-1-timo.joannin@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <73cba3ca-f937-4588-9a00-28d178b4f76f@suse.com>
+References: <73cba3ca-f937-4588-9a00-28d178b4f76f@suse.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,210 +103,25 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:61b:b0:71b:7deb:6526 with SMTP id
- 006d021491bc7-71b7deb6b35mr26108446eaf.19.1796289401579; Thu, 03 Dec 2026
- 01:16:41 -0800 (PST)
-Date: Thu, 03 Dec 2026 01:16:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b113379.3ba11d86.1c9c77.004a.GAE@google.com>
-Subject: [syzbot] [usb?] memory leak in build_fu_desc
-From: syzbot <syzbot+da5ce3f4a00c8cbe0d4e@syzkaller.appspotmail.com>
-To: a0yami@mailbox.org, christophe.jaillet@wanadoo.fr, 
-	gregkh@linuxfoundation.org, kaf@nwlink.com, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, nkapron@google.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi Oliver,
 
-syzbot found the following issue on:
+Thanks for your reply.
 
-HEAD commit:    3f963696da44 Merge tag 'media/v7.4-3' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12652e6d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=a4bc392f8c76896d
-dashboard link: https://syzkaller.appspot.com/bug?extid=da5ce3f4a00c8cbe0d4e
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=152ea9d5580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14581e73580000
+> Are you sure we can divorce testing and setting the bit?
+> It seems to me that this leaves the race open the open way
+> round.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/ffe6560d5a4f/disk-3f963696.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e09d84a380b1/vmlinux-3f963696.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/f8a6bfadef06/bzImage-3f963696.xz
+Yes I believe we can divorce testing and setting the bit
+in service_outstanding_interrupt(). I verified and every
+path entering service_outstanding_interrupt() holds
+the desc->iuspin lock throughout the test_bit(),
+desc->resp_count decrement and the set_bit() sequence.
+And every other path that sets WDM_RESPONDING (wdm_int_callback()
+and wdm_rxwork()) also holds desc->iuspin.
 
-AI-generated root cause summary:
-In drivers/usb/gadget/function/f_uac2.c, in_feature_unit_desc and
-out_feature_unit_desc are stored as global static pointers rather than
-per-instance fields of struct f_uac2. When multiple uac2 function instances are
-bound (such as two uac2 functions in one USB gadget configuration or across
-multiple gadgets), subsequent calls to afunc_bind() allocate new descriptors via
-build_fu_desc() and overwrite these global pointers without freeing the previous
-allocations. As a result, the earlier instances' uac2_feature_unit_descriptor
-objects become unreferenced and are leaked when afunc_unbind() later frees only
-the most recently stored pointers. Additionally, sharing these unsynchronized
-global pointers across instances allows interleaved or concurrent bind/unbind
-operations across gadgets to trigger NULL-pointer dereferences, use-after-free,
-or double-free errors.
+Does that seem valid to you, or did you refer to another path?
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=da5ce3f4a00c8cbe0d4e
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+da5ce3f4a00c8cbe0d4e@syzkaller.appspotmail.com
-
-BUG: memory leak
-unreferenced object 0xffff888111d43640 (size 32):
-  comm "syz.0.18", pid 5970, jiffies 4294944041
-  hex dump (first 32 bytes):
-    12 24 06 05 01 0f 00 00 00 00 00 00 00 00 00 00  .$..............
-    00 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc f0b3e9e9):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __do_kmalloc_node mm/slub.c:5530 [inline]
-    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
-    _kmalloc_noprof include/linux/slab.h:995 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    build_fu_desc+0x3f/0x70 drivers/usb/gadget/function/f_uac2.c:773
-    afunc_bind+0x1414/0x16a0 drivers/usb/gadget/function/f_uac2.c:1062
-    usb_add_function+0xca/0x270 drivers/usb/gadget/composite.c:333
-    configfs_composite_bind+0x667/0x9b0 drivers/usb/gadget/configfs.c:1803
-    gadget_bind_driver+0xed/0x3a0 drivers/usb/gadget/udc/core.c:1671
-    call_driver_probe drivers/base/dd.c:629 [inline]
-    really_probe+0x12f/0x3a0 drivers/base/dd.c:707
-    __driver_probe_device+0xe9/0x1a0 drivers/base/dd.c:869
-    driver_probe_device+0x28/0xf0 drivers/base/dd.c:899
-    __driver_attach drivers/base/dd.c:1300 [inline]
-    __driver_attach+0x10e/0x210 drivers/base/dd.c:1240
-    bus_for_each_dev+0xb8/0x120 drivers/base/bus.c:383
-    bus_add_driver+0x24c/0x2b0 drivers/base/bus.c:782
-    driver_register+0xb1/0x140 drivers/base/driver.c:174
-    usb_gadget_register_driver_owner+0x69/0xe0 drivers/usb/gadget/udc/core.c:1761
-    gadget_dev_desc_UDC_store+0x153/0x1e0 drivers/usb/gadget/configfs.c:300
-    flush_write_buffer fs/configfs/file.c:207 [inline]
-    configfs_write_iter+0x10d/0x1a0 fs/configfs/file.c:229
-
-BUG: memory leak
-unreferenced object 0xffff888111d43da0 (size 32):
-  comm "syz.0.18", pid 5970, jiffies 4294944041
-  hex dump (first 32 bytes):
-    12 24 06 06 02 0f 00 00 00 00 00 00 00 00 00 00  .$..............
-    00 0b 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc cc648ab8):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __do_kmalloc_node mm/slub.c:5530 [inline]
-    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
-    _kmalloc_noprof include/linux/slab.h:995 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    build_fu_desc+0x3f/0x70 drivers/usb/gadget/function/f_uac2.c:773
-    afunc_bind+0x143b/0x16a0 drivers/usb/gadget/function/f_uac2.c:1067
-    usb_add_function+0xca/0x270 drivers/usb/gadget/composite.c:333
-    configfs_composite_bind+0x667/0x9b0 drivers/usb/gadget/configfs.c:1803
-    gadget_bind_driver+0xed/0x3a0 drivers/usb/gadget/udc/core.c:1671
-    call_driver_probe drivers/base/dd.c:629 [inline]
-    really_probe+0x12f/0x3a0 drivers/base/dd.c:707
-    __driver_probe_device+0xe9/0x1a0 drivers/base/dd.c:869
-    driver_probe_device+0x28/0xf0 drivers/base/dd.c:899
-    __driver_attach drivers/base/dd.c:1300 [inline]
-    __driver_attach+0x10e/0x210 drivers/base/dd.c:1240
-    bus_for_each_dev+0xb8/0x120 drivers/base/bus.c:383
-    bus_add_driver+0x24c/0x2b0 drivers/base/bus.c:782
-    driver_register+0xb1/0x140 drivers/base/driver.c:174
-    usb_gadget_register_driver_owner+0x69/0xe0 drivers/usb/gadget/udc/core.c:1761
-    gadget_dev_desc_UDC_store+0x153/0x1e0 drivers/usb/gadget/configfs.c:300
-    flush_write_buffer fs/configfs/file.c:207 [inline]
-    configfs_write_iter+0x10d/0x1a0 fs/configfs/file.c:229
-
-BUG: memory leak
-unreferenced object 0xffff888111d43800 (size 32):
-  comm "syz.0.19", pid 5981, jiffies 4294944049
-  hex dump (first 32 bytes):
-    12 24 06 05 01 0f 00 00 00 00 00 00 00 00 00 00  .$..............
-    00 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc f0b3e9e9):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __do_kmalloc_node mm/slub.c:5530 [inline]
-    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
-    _kmalloc_noprof include/linux/slab.h:995 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    build_fu_desc+0x3f/0x70 drivers/usb/gadget/function/f_uac2.c:773
-    afunc_bind+0x1414/0x16a0 drivers/usb/gadget/function/f_uac2.c:1062
-    usb_add_function+0xca/0x270 drivers/usb/gadget/composite.c:333
-    configfs_composite_bind+0x667/0x9b0 drivers/usb/gadget/configfs.c:1803
-    gadget_bind_driver+0xed/0x3a0 drivers/usb/gadget/udc/core.c:1671
-    call_driver_probe drivers/base/dd.c:629 [inline]
-    really_probe+0x12f/0x3a0 drivers/base/dd.c:707
-    __driver_probe_device+0xe9/0x1a0 drivers/base/dd.c:869
-    driver_probe_device+0x28/0xf0 drivers/base/dd.c:899
-    __driver_attach drivers/base/dd.c:1300 [inline]
-    __driver_attach+0x10e/0x210 drivers/base/dd.c:1240
-    bus_for_each_dev+0xb8/0x120 drivers/base/bus.c:383
-    bus_add_driver+0x24c/0x2b0 drivers/base/bus.c:782
-    driver_register+0xb1/0x140 drivers/base/driver.c:174
-    usb_gadget_register_driver_owner+0x69/0xe0 drivers/usb/gadget/udc/core.c:1761
-    gadget_dev_desc_UDC_store+0x153/0x1e0 drivers/usb/gadget/configfs.c:300
-    flush_write_buffer fs/configfs/file.c:207 [inline]
-    configfs_write_iter+0x10d/0x1a0 fs/configfs/file.c:229
-
-BUG: memory leak
-unreferenced object 0xffff888111d43820 (size 32):
-  comm "syz.0.19", pid 5981, jiffies 4294944049
-  hex dump (first 32 bytes):
-    12 24 06 06 02 0f 00 00 00 00 00 00 00 00 00 00  .$..............
-    00 0b 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc cc648ab8):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __do_kmalloc_node mm/slub.c:5530 [inline]
-    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
-    _kmalloc_noprof include/linux/slab.h:995 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    build_fu_desc+0x3f/0x70 drivers/usb/gadget/function/f_uac2.c:773
-    afunc_bind+0x143b/0x16a0 drivers/usb/gadget/function/f_uac2.c:1067
-    usb_add_function+0xca/0x270 drivers/usb/gadget/composite.c:333
-    configfs_composite_bind+0x667/0x9b0 drivers/usb/gadget/configfs.c:1803
-    gadget_bind_driver+0xed/0x3a0 drivers/usb/gadget/udc/core.c:1671
-    call_driver_probe drivers/base/dd.c:629 [inline]
-    really_probe+0x12f/0x3a0 drivers/base/dd.c:707
-    __driver_probe_device+0xe9/0x1a0 drivers/base/dd.c:869
-    driver_probe_device+0x28/0xf0 drivers/base/dd.c:899
-    __driver_attach drivers/base/dd.c:1300 [inline]
-    __driver_attach+0x10e/0x210 drivers/base/dd.c:1240
-    bus_for_each_dev+0xb8/0x120 drivers/base/bus.c:383
-    bus_add_driver+0x24c/0x2b0 drivers/base/bus.c:782
-    driver_register+0xb1/0x140 drivers/base/driver.c:174
-    usb_gadget_register_driver_owner+0x69/0xe0 drivers/usb/gadget/udc/core.c:1761
-    gadget_dev_desc_UDC_store+0x153/0x1e0 drivers/usb/gadget/configfs.c:300
-    flush_write_buffer fs/configfs/file.c:207 [inline]
-    configfs_write_iter+0x10d/0x1a0 fs/configfs/file.c:229
-
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+Timo Joannin
