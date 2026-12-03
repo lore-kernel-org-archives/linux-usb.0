@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356000;
-	b=NSYhWBDhN1RGUEHbjk9c8WNI13/2q+8357NzPXyA1yXmGpMerOzDJYTIFa5dVh8LKKuw
-	 stHexSRHaHGkzpk7YzzhNCXRYI+ZW2qvvhdiL9v096A8NAWbmzKOD/u4oUJRT1rzpkeLb
-	 FhDHiLLS9ObgAQ2fguvqNqe8+fbjhVHVdoCDFPGQL2F00/WiWLT++M4HvfcVBILwsTt9+
-	 dP2EhW87YBj20/j4c06mZkOnIU2l37NDFLfIP3UeHIRwu6NutD9wjRtNk6lBkmrsVAzIa
-	 0kvDj7/fg51Yf9zPIecxRKwQWB/fP+el5U/2zJ9zPwKkH3qivp5GQkUsExJ7faYKvxQ==
+	t=1796356007;
+	b=xw0mUjBqjbwZ74vOxWowggms6gX0AKuUox21qG1F0qIA4fY3CMH/X2PU/WAUVwzNZtWm
+	 y5kczTlcfJ3mEQzDNFbzJkTRCjOK63WQ18iRpkoHGdjXABy7ZkD5mVz1LivnrP6dCxMoG
+	 xt/hxO6HS85GGNB9JTFETcV7o4EepHMvbp1Gb1tMO065pnNj+c2ZFh4A4BEhDC+rmvEVM
+	 /QmKnfQ5qzxfQocqQBKotme4wHE3czHlEsOrLF4+txURYUcRoVmXhr9pNlu0AaB8+4VUZ
+	 t2/aLCO++CQ5wu6OUBu/PF+RO7UvQ1UtVmJ6jZ4xO1gG16O18LPgtM1HcflbrkBr5wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356007;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/p7GWFPqaRvsISPoyuuu8fuef6iuhwRTfspcX/xZxLQ=;
-	b=jVdQRIscZQS8sN1AOIVrXC7xwuD+/R8j1n1pD0aSQGdSpP0KVV5nwwMsoDz60xaMBqAP
-	 OqYkq0zWFaxjNBsyAMikTgyqlEWXhJ3FuGjuk6Ljjq9AbmixKqRPrC7bvtTqYsUiY617D
-	 4QzgbQrYfzfbdqc7/5U3945GKPknKuDzapZcKYhnGpZcKmM0iXkR6bfFNhcesp+pr+GL0
-	 dhkFlmem3YzYd2QkFVxdE6r8AFCjkUiZkHUScX7xnTMKk0cdkwAhiUO3bUsfwGjW2GVZX
-	 xRcCqxhjKXjd8FRZ8OQQqv5Hs4PTZm/by9RNE+vj8UXDqSf+P32UR+NjorHWptgpWjQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8zXTCHCb3JySYptaegvHZiOwXj/UUavmEOP3QeCiDJg=;
+	b=HeIvl/sLgCh6jBTem5R2tWkPPlzHxtd0OwpeegNXLV7lrkA84bDT2tPBcxKsKbKZvNcq
+	 Y6GrPye1vBYSLCFVAcgLyYGwYwOcz7Yni7ftC1VzuSPX6lmkBoq4MRmPAujXqscEEeLWC
+	 nSc+E7Z3MOVkHKoQJ5R61G1JDH3p8ejmzdYh8GqkpjBF+ZK7cwgRlr/3Lp4bcc10+sei1
+	 0TTcVjAHUIc0eX+M6T43uhyoEjEdJSfJgNwWxedwebMdrrw9zk5FFBozgkvj6hMgT0GZ9
+	 7yHjV1JHR5eriuXPprCJimG4C4ZlRSTenSwy/oKyUToXk05Jdk2jJ458sYtEJjZcW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gR+wPFNe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw1iA0aw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862ED606A32F
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 03:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE014606A322;
+	Fri,  4 Dec 2026 03:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gR+wPFNe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918CE1F0092C;
-	Fri,  4 Dec 2026 03:46:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw1iA0aw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149801F000C2;
+	Fri,  4 Dec 2026 03:46:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796356000;
-	bh=/p7GWFPqaRvsISPoyuuu8fuef6iuhwRTfspcX/xZxLQ=;
+	s=korg; t=1796356007;
+	bh=8zXTCHCb3JySYptaegvHZiOwXj/UUavmEOP3QeCiDJg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gR+wPFNe3ANQVVp2PIKgmG0BmxSDP9bm/hk7WK9yE+LUfGnMEFveyVHbnGGmTM0cq
-	 BpGX/DIS1kUlu8bz/j1c+bgvszvzb/oCZW4zwbI5ZwKjtGE06MJgLOJgKl7U1HawUk
-	 7xS2xE3+Tqghy+X0sAshztI1Z6fNHrv64ygTMuy4=
-Date: Thu, 3 Dec 2026 23:05:46 +0100
+	b=jw1iA0awed/zZcq67R6ZTGPPY/lrS1VqgxeCVMWO4Rh2Xgk4W9kjDdJKNP5qtFC0k
+	 PvppY+BmR0eImUSakbpFHPu0l6jfRoWEuonIfeeQoB/1Qd2yMF5FMkmO/VgeHL2Ndc
+	 zod9wZR1uIt+ElJgHzZhgcxcaB35/uIsZmUWAzec=
+Date: Thu, 3 Dec 2026 23:07:31 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Badhri Jagan Sridharan <badhri@google.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Juan Yescas <jyescas@google.com>,
-	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH 0/2] usb: typec: tcpci: report BC1.2 current limit in
- tcpci_maxim
-Message-ID: <2026120331-conceded-kerchief-79b8@gregkh>
-References: <20261125-tcpci-maxim-bc12-v1-0-656e01201efb@linaro.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: tcpci_rt1711h: unmask alerts before
+ registering the port
+Message-ID: <2026120314-untitled-chase-ae6b@gregkh>
+References: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,46 +56,77 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125-tcpci-maxim-bc12-v1-0-656e01201efb@linaro.org>
+In-Reply-To: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
 
-On Wed, Nov 25, 2026 at 02:04:10PM +0000, André Draszik wrote:
-> Hi,
+On Thu, Nov 26, 2026 at 04:50:59PM -0300, Vinicius Pedrosa wrote:
+> rt1711h_probe() masks all alerts before tcpci_register_port() and only
+> writes the real mask after devm_request_threaded_irq(). TCPM starts
+> looking for a partner several milliseconds after the registration
+> returns.
 > 
-> These two patches allow Maxim TCPCI (MAX33359 / MAX77759) ports to
-> report their BC1.2 current limit when attached to a non-PD Rp-default
-> source:
+> The ET7304 (RT1715 compatible) does not latch a CC status change in
+> TCPC_ALERT while its mask bit is clear, and setting the bit later does
+> not bring it back. If the partner shows up before the mask is written,
+> CC_STATUS has the Rd but no alert is pending. TCPM stays in
+> SRC_UNATTACHED and VBUS stays off until the cable is replugged.
 > 
-> - Add an optional get_current_limit callback to struct tcpci_data.
-> - Report the Maxim TCPCI BC1.2 current limit from vendor register
->   BC_STATUS1.
+> On a Radxa Cubie A7Z (Allwinner A733) with PREEMPT_RT, a source-only
+> port and a sink attached at boot, 6 of 12 boots ended like that. In each
+> of them the mask write finished after TCPM started driving Rp, and in
+> each of the other six it finished before. With this change 0 of 12
+> failed.
 > 
-> Tested on Pixel 6 (Oriole) with SDP, CDP, and DCP attach and hot-plug
-> as well as USB-C PD.
+> Write the mask right before the registration, so the setup before it
+> still runs masked, and drop the write after the interrupt request. The
+> interrupt is still requested after the registration. It is level
+> triggered, so an alert raised in between is handled once it is requested.
 > 
-> Cheers
-> Andre'
-> 
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
+> Fixes: d6b82dafd17d ("usb: typec: tcpci_rt1711h: Unmask alert interrupts to fix functionality")
+> Cc: stable@kernel.org
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 > ---
-> André Draszik (2):
->       usb: typec: tcpci: add get_current_limit callback
->       usb: typec: tcpm/tcpci_maxim: report BC1.2 current limit
+> I only had the ET7304 on a Cubie A7Z. RT1711H and RT1715 are untested.
 > 
->  drivers/usb/typec/tcpm/tcpci.c            | 12 ++++++++++++
->  drivers/usb/typec/tcpm/tcpci_maxim.h      |  8 ++++++++
->  drivers/usb/typec/tcpm/tcpci_maxim_core.c | 25 +++++++++++++++++++++++++
->  include/linux/usb/tcpci.h                 |  5 +++++
->  4 files changed, 50 insertions(+)
-> ---
-> base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
-> change-id: 20261125-tcpci-maxim-bc12-49a0ffb71d26
+>  drivers/usb/typec/tcpm/tcpci_rt1711h.c | 14 +++++++++-----
+>  1 file changed, 9 insertions(+), 5 deletions(-)
 > 
-> Best regards,
+> diff --git a/drivers/usb/typec/tcpm/tcpci_rt1711h.c b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> index 0581659763a..635ea9aa8fc 100644
+> --- a/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> +++ b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> @@ -337,6 +337,15 @@ static int rt1711h_probe(struct i2c_client *client)
+>  	chip->data.set_vbus = rt1711h_set_vbus;
+>  	chip->data.set_vconn = rt1711h_set_vconn;
+>  	chip->data.start_drp_toggling = rt1711h_start_drp_toggling;
+> +
+> +	/*
+> +	 * Unmask alerts before TCPM starts looking for a partner. The ET7304
+> +	 * does not latch CC changes in ALERT while its mask bit is clear.
+> +	 */
+> +	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
+>  	if (IS_ERR_OR_NULL(chip->tcpci))
+>  		return PTR_ERR(chip->tcpci);
+> @@ -352,11 +361,6 @@ static int rt1711h_probe(struct i2c_client *client)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	/* Enable alert interrupts */
+> -	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	enable_irq_wake(client->irq);
+>  
+>  	return 0;
 > -- 
-> André Draszik <andre.draszik@linaro.org>
+> 2.43.0
 > 
 > 
 
