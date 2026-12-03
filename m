@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355822;
-	b=rInu11Wrw2AGRYuGgVvBZt0j4EE6pHDs1tkTBgpj6OHG/EPMV2S9MYhKqlu5R7Csv1Gz
-	 92nbuHGjFzN9xs/pd1n3GHDPdOl6BrtmBe7SC0pCevUTejNKv0DcGExbxokwYTndM1JOV
-	 1c2j7CTnSzY8cwzOrtW48jZ1XoQQedvqSWEll1g8vip4IpfRQRo1lXTYFUA4DaSXkKxPo
-	 Fe4woQed7azJ3LgdxflpyU77W3WYiuHxLfbSwsKhDf733LZ6AuNYVFNT7N0zwL5HqJ576
-	 9C8ZRQs4qZ6NEGwn/0IRkiCefySg8pge1nVR4bFm2LRC9LfyGLVjdwH0DwZ6Onyddrw==
+	t=1796355993;
+	b=AzpBbZFeZrPEeEDByOyxbcgZDyZlTOeEEKxh6tyk71b2RBY6SRJaUXetfzOeiKE2gj+g
+	 w8ehRSoxCo4tqhiy0VfldbxpACX2ZcNA9Q9ADc61OZnbfCQ/DpbVYpsZe/4RAY2l5eLh1
+	 6WR5eaXMD67U1IbR2GLBsz0lJyCrSLMCjscW7zow21I7+uvO0zR9hfSxRemuWG1AhbUX3
+	 NypgDMbyiuRCxbkOa3g44+hvGrklKh8JiGSDhdski+mWQI4AZw+GfhkrixUAmDxUapAPX
+	 PzsQrBQN5PrQ3eT7Y9y2xkYjbBGoZFCpUNXUmtw3YT0fR8tsW7/kWe5mKH+7GWqoV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355993;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
-	b=zsyp++oaoIMGQukq0mTB9zIhVwz9PgJ4QeXOcTQ0NhRPHlpxRgM6NzLipIw9cOyLbnsz
-	 xF0h92wu147fdAVfMdDFE/6SeH0kn9J10lkM8MpF09hwVZwxLtFEjfPrJarHZCIkAiuDG
-	 DVNFsYZAAZ7f0jc9jYE23/smujiDmVC+X96fS8JzPSK2+aXRb4s741p1K4of1W430KxLt
-	 S7+Dkr0abzgPgas7ZoUwF6LbAz/w+6AVKR655CcFxsDC+YJAaSuH2Kti7JQ0OgRgcDZ65
-	 lM8I7GLuVdhujjbfSj0N2Kpk/NfDxTekSOe1HYZoAeLc5CnBxCmEgqY7Ah9IES7pDgg==
+	bh=ozAUsFWxUByjluc2spFTWIdIUlGQB+n/Fi9/qiGzP1g=;
+	b=pWbjQllFjhfr94vg7HSIKkRkWQw6HqJLd5Jn0CzNbyKTGG3wENCDJJUwkEh9jxMZPjGf
+	 jmayv0pX1MHHVGEkDBpOZRYEFUDaNNR3W0KMw4Mk/PSdXQ+HJU9NYwsIvZPMcmWOFbPnV
+	 P1XO0COxGoNznusvCbCbOOA7zjkog0qwf4CXL+roLOqPSKD2DXrReZqu6lTVX5yXYLu2q
+	 EuhD5hjPUCkV8yzZ1oXsYenCork89lGg1SraANWdv9ijjE1KwZjxXu7wCQOj+6T2V92aL
+	 VpMUj/sB4e5Ah0/AJ3NOu7+J/p2xEwUUmTKMz4ku1r6YJyzXPQemGMWfhRkS3uUidWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q2gKM86n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308B1606A322;
-	Fri,  4 Dec 2026 03:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72511606A322;
+	Fri,  4 Dec 2026 03:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C4C1F000CE;
-	Fri,  4 Dec 2026 03:43:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q2gKM86n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2341F000C2;
+	Fri,  4 Dec 2026 03:46:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355821;
-	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
+	s=korg; t=1796355993;
+	bh=ozAUsFWxUByjluc2spFTWIdIUlGQB+n/Fi9/qiGzP1g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WWeh7xq6mhaTNrDprlSefoZ++445AgIOdK9iS6piR+hDV+eva8+aqwlHKwsr5PacO
-	 pKTtX1votPP5ffVwaFSv/tz0+FnaXTWuoO9phV2InKg8rSvMCaUmVu9Gsl5kOFzkj9
-	 eZS9vrt4QQ9xi8hOO4vy8l26OgiF7GwJwUwIgaZ8=
-Date: Thu, 3 Dec 2026 22:52:26 +0100
+	b=q2gKM86nJ/QzNoysiGY50A/gwyG5Bf1QlNRJDr6x/uQYDWGv0Y5YnRO+/tgQy7qIa
+	 Xv/XtRom3znwZ5ZEzu4+V98QVai/WLSsWgiirdSL3WcBUcaU0QtWiWbe6H69OS37v+
+	 b2x2Q/3O2+M0g8qUT6d/T2jutng7UyoY8CQ5lrQQ=
+Date: Thu, 3 Dec 2026 23:03:03 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Elson Serrao <elson.serrao@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: Sasha Finkelstein <k@chaosmail.tech>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Peter Chen <peter.chen@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH v10 3/7] usb: misc: qcom_eud: add per-path High-Speed PHY
- control
-Message-ID: <2026120309-papyrus-dipper-1f68@gregkh>
-References: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
- <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Alyssa Milburn <amilburn@zall.org>
+Subject: Re: [PATCH v9 2/3] usb: typec: tipd: Factor out i2c specifics
+Message-ID: <2026120341-couch-resigned-069c@gregkh>
+References: <20261121-tipd-ace3-v9-0-9a2f1327a330@chaosmail.tech>
+ <20261121-tipd-ace3-v9-2-9a2f1327a330@chaosmail.tech>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,253 +62,726 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
+In-Reply-To: <20261121-tipd-ace3-v9-2-9a2f1327a330@chaosmail.tech>
 
-On Mon, Nov 23, 2026 at 10:28:43AM -0800, Elson Serrao wrote:
-> EUD hardware can support multiple High-Speed USB paths, each routed
-> through its own PHY. The active path is selected in hardware via the
-> EUD_PORT_SEL register. As a High-Speed hub, EUD requires access to
-> the High-Speed PHY associated with the active path. To support this
-> multi-path capability, the driver must manage PHY resources on a
-> per-path basis, ensuring that the PHY for the currently selected
-> path is properly initialized and powered.
+On Sat, Nov 21, 2026 at 02:07:21PM +0100, Sasha Finkelstein wrote:
+> From: Alyssa Milburn <amilburn@zall.org>
 > 
-> This patch restructures the driver to implement per-path PHY management.
-> The driver now powers the appropriate PHY based on the selected and
-> enabled UTMI path, ensuring correct operation when EUD is enabled.
+> Make the core driver more bus-agnostic to prepare for SPMI variants of
+> the tipd chip
 > 
-> Historically, EUD appeared to work on single-path systems because the
-> USB controller kept the PHY initialized. However, EUD is designed to
-> operate independently of the USB controller and therefore requires
-> explicit PHY control for proper operation.
-> 
-> Reviewed-by: Peter Chen <peter.chen@kernel.org>
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
+> Signed-off-by: Alyssa Milburn <amilburn@zall.org>
+> Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
+> Reviewed-by: Sven Peter <sven@kernel.org>
 > ---
->  Documentation/ABI/testing/sysfs-driver-eud |   3 +-
->  drivers/usb/misc/qcom_eud.c                | 129 ++++++++++++++++++++-
->  2 files changed, 130 insertions(+), 2 deletions(-)
+>  drivers/usb/typec/tipd/Kconfig    |   8 +-
+>  drivers/usb/typec/tipd/Makefile   |  11 +-
+>  drivers/usb/typec/tipd/core.c     | 230 +++++++-------------------------------
+>  drivers/usb/typec/tipd/i2c.c      | 107 ++++++++++++++++++
+>  drivers/usb/typec/tipd/tps6598x.h | 123 ++++++++++++++++++++
+>  5 files changed, 281 insertions(+), 198 deletions(-)
 > 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-eud b/Documentation/ABI/testing/sysfs-driver-eud
-> index fb927a003596..f20b82b5a38a 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-eud
-> +++ b/Documentation/ABI/testing/sysfs-driver-eud
-> @@ -20,7 +20,8 @@ Description:
->  		  primary   - Primary USB port
->  		  secondary - Secondary USB port
+> diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
+> index b82715293072..c87cbe6109ca 100644
+> --- a/drivers/usb/typec/tipd/Kconfig
+> +++ b/drivers/usb/typec/tipd/Kconfig
+> @@ -1,9 +1,13 @@
+> +config TYPEC_TPS6598X_CORE
+> +	tristate
+> +	select USB_ROLE_SWITCH
+> +	select POWER_SUPPLY
+> +
+>  config TYPEC_TPS6598X
+>  	tristate "TI TPS6598x USB Power Delivery controller driver"
+>  	depends on I2C
+> -	select POWER_SUPPLY
+>  	select REGMAP_I2C
+> -	select USB_ROLE_SWITCH
+> +	select TYPEC_TPS6598X_CORE
+>  	help
+>  	  Say Y or M here if your system has TI TPS65982 or TPS65983 USB Power
+>  	  Delivery controller.
+> diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
+> index aa439f80a889..c741bf44f52f 100644
+> --- a/drivers/usb/typec/tipd/Makefile
+> +++ b/drivers/usb/typec/tipd/Makefile
+> @@ -1,6 +1,9 @@
+>  # SPDX-License-Identifier: GPL-2.0
+> -CFLAGS_trace.o			:= -I$(src)
+> +CFLAGS_trace.o				:= -I$(src)
 >  
-> -		Writing any other value returns -EINVAL.
-> +		Writing any other value returns -EINVAL. Writing a port
-> +		not supported on the current platform returns -EOPNOTSUPP.
->  
->  		The attribute is writable only while EUD is disabled.
->  		Writing it while EUD is enabled returns -EBUSY. Reading
-> diff --git a/drivers/usb/misc/qcom_eud.c b/drivers/usb/misc/qcom_eud.c
-> index 3e4647acd5aa..037b074318a5 100644
-> --- a/drivers/usb/misc/qcom_eud.c
-> +++ b/drivers/usb/misc/qcom_eud.c
-> @@ -11,6 +11,8 @@
->  #include <linux/kernel.h>
->  #include <linux/module.h>
+> -obj-$(CONFIG_TYPEC_TPS6598X)	+= tps6598x.o
+> -tps6598x-y			:= core.o
+> -tps6598x-$(CONFIG_TRACING)	+= trace.o
+> +obj-$(CONFIG_TYPEC_TPS6598X_CORE)	+= tps6598x-core.o
+> +tps6598x-core-y				:= core.o
+> +tps6598x-core-$(CONFIG_TRACING)		+= trace.o
+> +
+> +obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
+> +tps6598x-y				:= i2c.o
+> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+> index 02539378ffed..6c953e4a66d5 100644
+> --- a/drivers/usb/typec/tipd/core.c
+> +++ b/drivers/usb/typec/tipd/core.c
+> @@ -9,11 +9,9 @@
+>  #include <linux/i2c.h>
+>  #include <linux/acpi.h>
+>  #include <linux/gpio/consumer.h>
+> -#include <linux/module.h>
 >  #include <linux/of.h>
-> +#include <linux/of_graph.h>
-> +#include <linux/phy/phy.h>
->  #include <linux/platform_device.h>
->  #include <linux/slab.h>
->  #include <linux/sysfs.h>
-> @@ -40,26 +42,84 @@ static const char * const eud_port_names[] = {
->  	"secondary",
->  };
+>  #include <linux/power_supply.h>
+>  #include <linux/regmap.h>
+> -#include <linux/interrupt.h>
+>  #include <linux/usb/typec.h>
+>  #include <linux/usb/typec_altmode.h>
+>  #include <linux/usb/typec_dp.h>
+> @@ -92,30 +90,6 @@ struct tps6598x_rx_identity_reg {
+>  	struct usb_pd_identity identity;
+>  } __packed;
 >  
-> +struct eud_path {
-> +	struct eud_chip		*chip;
-> +	struct phy		*phy;
-> +	u8			num;
-> +};
-> +
->  struct eud_chip {
->  	struct device			*dev;
->  	struct usb_role_switch		*role_sw;
->  	void __iomem			*base;
-> +	struct eud_path			*paths[EUD_MAX_PORTS];
->  	phys_addr_t			mode_mgr;
->  	unsigned int			int_status;
->  	int				irq;
->  	bool				enabled;
->  	bool				usb_attached;
-> +	bool				phy_enabled;
->  	u8				port_idx;
->  };
+> -/* TPS_REG_USB4_STATUS */
+> -struct tps6598x_usb4_status_reg {
+> -	u8 mode_status;
+> -	__le32 eudo;
+> -	__le32 unknown;
+> -} __packed;
+> -
+> -/* TPS_REG_DP_SID_STATUS */
+> -struct tps6598x_dp_sid_status_reg {
+> -	u8 mode_status;
+> -	__le32 status_tx;
+> -	__le32 status_rx;
+> -	__le32 configure;
+> -	__le32 mode_data;
+> -} __packed;
+> -
+> -/* TPS_REG_INTEL_VID_STATUS */
+> -struct tps6598x_intel_vid_status_reg {
+> -	u8 mode_status;
+> -	__le32 attention_vdo;
+> -	__le16 enter_vdo;
+> -	__le16 device_mode;
+> -} __packed;
+> -
+>  /* Standard Task return codes */
+>  #define TPS_TASK_TIMEOUT		1
+>  #define TPS_TASK_REJECTED		3
+> @@ -144,83 +118,6 @@ static const char *const modes[] = {
+>  /* Unrecognized commands will be replaced with "!CMD" */
+>  #define INVALID_CMD(_cmd_)		(_cmd_ == 0x444d4321)
 >  
-> +static int eud_phy_enable(struct eud_chip *chip)
-> +{
-> +	struct phy *phy;
-> +	int ret;
-> +
-> +	if (chip->phy_enabled)
-> +		return 0;
-> +
-> +	phy = chip->paths[chip->port_idx]->phy;
-> +
-> +	ret = phy_init(phy);
-> +	if (ret) {
-> +		dev_err(chip->dev, "Failed to initialize USB2 PHY for port %u: %d\n",
-> +			chip->port_idx, ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = phy_power_on(phy);
-> +	if (ret) {
-> +		dev_err(chip->dev, "Failed to power on USB2 PHY for port %u: %d\n",
-> +			chip->port_idx, ret);
-> +		phy_exit(phy);
-> +		return ret;
-> +	}
-> +
-> +	chip->phy_enabled = true;
-> +
-> +	return 0;
-> +}
-> +
-> +static void eud_phy_disable(struct eud_chip *chip)
-> +{
-> +	struct phy *phy;
-> +
-> +	if (!chip->phy_enabled)
-> +		return;
-> +
-> +	phy = chip->paths[chip->port_idx]->phy;
-> +
-> +	phy_power_off(phy);
-> +	phy_exit(phy);
-> +	chip->phy_enabled = false;
-> +}
-> +
->  static int enable_eud(struct eud_chip *priv)
+> -struct tps6598x;
+> -
+> -struct tipd_data {
+> -	irq_handler_t irq_handler;
+> -	u64 irq_mask1;
+> -	size_t tps_struct_size;
+> -	bool no_mode_control;
+> -	void (*remove)(struct tps6598x *tps);
+> -	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
+> -	void (*unregister_port)(struct tps6598x *tps);
+> -	void (*trace_data_status)(u32 status);
+> -	void (*trace_power_status)(u16 status);
+> -	void (*trace_status)(u32 status);
+> -	int (*apply_patch)(struct tps6598x *tps);
+> -	int (*init)(struct tps6598x *tps);
+> -	int (*switch_power_state)(struct tps6598x *tps, u8 target_state);
+> -	bool (*read_data_status)(struct tps6598x *tps);
+> -	bool (*read_power_status)(struct tps6598x *tps);
+> -	int (*reset)(struct tps6598x *tps);
+> -	int (*connect)(struct tps6598x *tps, u32 status);
+> -};
+> -
+> -struct tps6598x {
+> -	struct device *dev;
+> -	struct regmap *regmap;
+> -	struct mutex lock; /* device lock */
+> -	u8 i2c_protocol:1;
+> -
+> -	struct gpio_desc *reset;
+> -	struct typec_port *port;
+> -	struct typec_partner *partner;
+> -	struct usb_pd_identity partner_identity;
+> -	struct usb_role_switch *role_sw;
+> -	struct typec_capability typec_cap;
+> -
+> -	struct power_supply *psy;
+> -	struct power_supply_desc psy_desc;
+> -	enum power_supply_usb_type usb_type;
+> -
+> -	int wakeup;
+> -	u32 status; /* status reg */
+> -	u32 data_status;
+> -	u16 pwr_status;
+> -	struct delayed_work	wq_poll;
+> -
+> -	const struct tipd_data *data;
+> -};
+> -
+> -struct cd321x_status {
+> -	u32 status;
+> -	u32 pwr_status;
+> -	u32 data_status;
+> -	u32 status_changed;
+> -	struct usb_pd_identity partner_identity;
+> -	struct tps6598x_dp_sid_status_reg dp_sid_status;
+> -	struct tps6598x_intel_vid_status_reg intel_vid_status;
+> -	struct tps6598x_usb4_status_reg usb4_status;
+> -};
+> -
+> -struct cd321x {
+> -	struct tps6598x tps;
+> -
+> -	struct tps6598x_dp_sid_status_reg dp_sid_status;
+> -	struct tps6598x_intel_vid_status_reg intel_vid_status;
+> -	struct tps6598x_usb4_status_reg usb4_status;
+> -
+> -	struct typec_altmode *port_altmode_dp;
+> -	struct typec_altmode *port_altmode_tbt;
+> -
+> -	struct typec_mux *mux;
+> -	struct typec_mux_state state;
+> -
+> -	struct cd321x_status update_status;
+> -	struct delayed_work update_work;
+> -	struct usb_pd_identity cur_partner_identity;
+> -};
+> -
+>  static enum power_supply_property tps6598x_psy_props[] = {
+>  	POWER_SUPPLY_PROP_USB_TYPE,
+>  	POWER_SUPPLY_PROP_ONLINE,
+> @@ -1135,11 +1032,12 @@ static int tps6598x_check_mode(struct tps6598x *tps)
+>  	return -ENODEV;
+>  }
+>  
+> -static const struct regmap_config tps6598x_regmap_config = {
+> +const struct regmap_config tps6598x_regmap_config = {
+>  	.reg_bits = 8,
+>  	.val_bits = 8,
+>  	.max_register = 0x7F,
+>  };
+> +EXPORT_SYMBOL_GPL(tps6598x_regmap_config);
+>  
+>  static int tps6598x_psy_get_online(struct tps6598x *tps,
+>  				   union power_supply_propval *val)
+> @@ -1787,28 +1685,14 @@ static void cd321x_remove(struct tps6598x *tps)
+>  	cancel_delayed_work_sync(&cd321x->update_work);
+>  }
+>  
+> -static int tps6598x_probe(struct i2c_client *client)
+> +int tipd_init(struct tps6598x *tps)
 >  {
+> -	const struct tipd_data *data;
+> -	struct tps6598x *tps;
+>  	struct fwnode_handle *fwnode;
+>  	bool patch_loaded = false;
+>  	u32 status;
+>  	u32 vid = 0;
 >  	int ret;
 >  
-> -	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
-> +	ret = eud_phy_enable(priv);
+> -	data = i2c_get_match_data(client);
+> -	if (!data)
+> -		return -EINVAL;
+> -
+> -	tps = devm_kzalloc(&client->dev, data->tps_struct_size, GFP_KERNEL);
+> -	if (!tps)
+> -		return -ENOMEM;
+> -
+> -	mutex_init(&tps->lock);
+> -	tps->dev = &client->dev;
+> -	tps->data = data;
+> -
+>  	tps->reset = devm_gpiod_get_optional(tps->dev, "reset", GPIOD_OUT_LOW);
+>  	if (IS_ERR(tps->reset))
+>  		return dev_err_probe(tps->dev, PTR_ERR(tps->reset),
+> @@ -1816,10 +1700,6 @@ static int tps6598x_probe(struct i2c_client *client)
+>  	if (tps->reset)
+>  		msleep(TPS_SETUP_MS);
+>  
+> -	tps->regmap = devm_regmap_init_i2c(client, &tps6598x_regmap_config);
+> -	if (IS_ERR(tps->regmap))
+> -		return PTR_ERR(tps->regmap);
+> -
+>  	if (!device_is_compatible(tps->dev, "ti,tps25750")) {
+>  		ret = tps6598x_read32(tps, TPS_REG_VID, &vid);
+>  		if (ret < 0 || !vid) {
+> @@ -1829,13 +1709,6 @@ static int tps6598x_probe(struct i2c_client *client)
+>  		}
+>  	}
+>  
+> -	/*
+> -	 * Checking can the adapter handle SMBus protocol. If it can not, the
+> -	 * driver needs to take care of block reads separately.
+> -	 */
+> -	if (i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
+> -		tps->i2c_protocol = true;
+> -
+>  	if (tps->data->switch_power_state) {
+>  		ret = tps->data->switch_power_state(tps, TPS_SYSTEM_POWER_STATE_S0);
+>  		if (ret)
+> @@ -1872,7 +1745,7 @@ static int tps6598x_probe(struct i2c_client *client)
+>  	 * with existing DT files, we work around this by deleting any
+>  	 * fwnode_links to/from this fwnode.
+>  	 */
+> -	fwnode = device_get_named_child_node(&client->dev, "connector");
+> +	fwnode = device_get_named_child_node(tps->dev, "connector");
+>  	if (fwnode)
+>  		fw_devlink_purge_absent_suppliers(fwnode);
+>  
+> @@ -1898,14 +1771,14 @@ static int tps6598x_probe(struct i2c_client *client)
+>  			goto err_unregister_port;
+>  		ret = tps->data->connect(tps, status);
+>  		if (ret)
+> -			dev_err(&client->dev, "failed to register partner\n");
+> +			dev_err(tps->dev, "failed to register partner\n");
+>  	}
+>  
+> -	if (client->irq) {
+> -		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
+> +	if (tps->irq) {
+> +		ret = devm_request_threaded_irq(tps->dev, tps->irq, NULL,
+>  						tps->data->irq_handler,
+>  						IRQF_SHARED | IRQF_ONESHOT,
+> -						dev_name(&client->dev), tps);
+> +						dev_name(tps->dev), tps);
+>  	} else {
+>  		dev_dbg(tps->dev, "no IRQ specified, using polling mode\n");
+>  		INIT_DELAYED_WORK(&tps->wq_poll, tps6598x_poll_work);
+> @@ -1916,13 +1789,12 @@ static int tps6598x_probe(struct i2c_client *client)
 >  	if (ret)
->  		return ret;
+>  		goto err_disconnect;
 >  
-> +	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
-> +	if (ret) {
-> +		eud_phy_disable(priv);
-> +		return ret;
-> +	}
-> +
->  	writel(EUD_ENABLE, priv->base + EUD_REG_CSR_EUD_EN);
->  	writel(EUD_INT_VBUS | EUD_INT_SAFE_MODE,
->  			priv->base + EUD_REG_INT1_EN_MASK);
-> @@ -76,6 +136,8 @@ static int disable_eud(struct eud_chip *priv)
->  		return ret;
+> -	i2c_set_clientdata(client, tps);
+>  	fwnode_handle_put(fwnode);
 >  
->  	writel(0, priv->base + EUD_REG_CSR_EUD_EN);
-> +	eud_phy_disable(priv);
-> +
+>  	tps->wakeup = device_property_read_bool(tps->dev, "wakeup-source");
+> -	if (tps->wakeup && client->irq) {
+> -		devm_device_init_wakeup(&client->dev);
+> -		enable_irq_wake(client->irq);
+> +	if (tps->wakeup && tps->irq) {
+> +		devm_device_init_wakeup(tps->dev);
+> +		enable_irq_wake(tps->irq);
+>  	}
+>  
+>  	return 0;
+> @@ -1944,15 +1816,14 @@ static int tps6598x_probe(struct i2c_client *client)
+>  
+>  	return ret;
+>  }
+> +EXPORT_SYMBOL_GPL(tipd_init);
+>  
+> -static void tps6598x_remove(struct i2c_client *client)
+> +void tipd_remove(struct tps6598x *tps)
+>  {
+> -	struct tps6598x *tps = i2c_get_clientdata(client);
+> -
+> -	if (!client->irq)
+> +	if (!tps->irq)
+>  		cancel_delayed_work_sync(&tps->wq_poll);
+>  	else
+> -		devm_free_irq(tps->dev, client->irq, tps);
+> +		devm_free_irq(tps->dev, tps->irq, tps);
+>  
+>  	if (tps->data->remove)
+>  		tps->data->remove(tps);
+> @@ -1967,29 +1838,26 @@ static void tps6598x_remove(struct i2c_client *client)
+>  	if (tps->reset)
+>  		gpiod_set_value_cansleep(tps->reset, 1);
+>  }
+> +EXPORT_SYMBOL_GPL(tipd_remove);
+>  
+> -static int __maybe_unused tps6598x_suspend(struct device *dev)
+> +int tipd_suspend(struct tps6598x *tps)
+>  {
+> -	struct i2c_client *client = to_i2c_client(dev);
+> -	struct tps6598x *tps = i2c_get_clientdata(client);
+> -
+>  	if (tps->wakeup) {
+> -		disable_irq(client->irq);
+> -		enable_irq_wake(client->irq);
+> +		disable_irq(tps->irq);
+> +		enable_irq_wake(tps->irq);
+>  	} else if (tps->reset) {
+>  		gpiod_set_value_cansleep(tps->reset, 1);
+>  	}
+>  
+> -	if (!client->irq)
+> +	if (!tps->irq)
+>  		cancel_delayed_work_sync(&tps->wq_poll);
+>  
 >  	return 0;
 >  }
+> +EXPORT_SYMBOL_GPL(tipd_suspend);
 >  
-> @@ -131,6 +193,10 @@ static ssize_t port_store(struct device *dev, struct device_attribute *attr,
->  	if (port < 0)
->  		return port;
+> -static int __maybe_unused tps6598x_resume(struct device *dev)
+> +int tipd_resume(struct tps6598x *tps)
+>  {
+> -	struct i2c_client *client = to_i2c_client(dev);
+> -	struct tps6598x *tps = i2c_get_clientdata(client);
+>  	int ret;
 >  
-> +	/* Check if the corresponding path is available */
-> +	if (!chip->paths[port])
-> +		return -EOPNOTSUPP;
-> +
->  	/* Port selection must be done before enabling EUD */
->  	if (chip->enabled)
->  		return -EBUSY;
-> @@ -228,8 +294,54 @@ static void eud_role_switch_release(void *data)
->  	usb_role_switch_put(chip->role_sw);
+>  	ret = tps6598x_check_mode(tps);
+> @@ -2003,25 +1871,22 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
+>  	}
+>  
+>  	if (tps->wakeup) {
+> -		disable_irq_wake(client->irq);
+> -		enable_irq(client->irq);
+> +		disable_irq_wake(tps->irq);
+> +		enable_irq(tps->irq);
+>  	} else if (tps->reset) {
+>  		gpiod_set_value_cansleep(tps->reset, 0);
+>  		msleep(TPS_SETUP_MS);
+>  	}
+>  
+> -	if (!client->irq)
+> +	if (!tps->irq)
+>  		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
+>  				   msecs_to_jiffies(POLL_INTERVAL));
+>  
+>  	return 0;
 >  }
+> +EXPORT_SYMBOL_GPL(tipd_resume);
 >  
-> +static int eud_init_path(struct eud_chip *chip, struct device_node *np)
+> -static const struct dev_pm_ops tps6598x_pm_ops = {
+> -	SET_SYSTEM_SLEEP_PM_OPS(tps6598x_suspend, tps6598x_resume)
+> -};
+> -
+> -static const struct tipd_data cd321x_data = {
+> +static const struct tipd_data tipd_cd321x_data = {
+>  	.irq_handler = cd321x_interrupt,
+>  	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
+>  		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
+> @@ -2042,7 +1907,7 @@ static const struct tipd_data cd321x_data = {
+>  	.connect = cd321x_connect,
+>  };
+>  
+> -static const struct tipd_data tps6598x_data = {
+> +static const struct tipd_data tipd_tps6598x_data = {
+>  	.irq_handler = tps6598x_interrupt,
+>  	.irq_mask1 = TPS_REG_INT_POWER_STATUS_UPDATE |
+>  		     TPS_REG_INT_DATA_STATUS_UPDATE |
+> @@ -2061,7 +1926,7 @@ static const struct tipd_data tps6598x_data = {
+>  	.connect = tps6598x_connect,
+>  };
+>  
+> -static const struct tipd_data tps66993_data = {
+> +static const struct tipd_data tipd_tps66993_data = {
+>  	.irq_handler = tps6598x_interrupt,
+>  	.irq_mask1 = TPS_REG_INT_DATA_STATUS_UPDATE |
+>  		     TPS_REG_INT_PLUG_EVENT,
+> @@ -2079,7 +1944,7 @@ static const struct tipd_data tps66993_data = {
+>  	.connect = tps6598x_connect,
+>  };
+>  
+> -static const struct tipd_data tps25750_data = {
+> +static const struct tipd_data tipd_tps25750_data = {
+>  	.irq_handler = tps25750_interrupt,
+>  	.irq_mask1 = TPS_REG_INT_POWER_STATUS_UPDATE |
+>  		     TPS_REG_INT_DATA_STATUS_UPDATE |
+> @@ -2098,33 +1963,14 @@ static const struct tipd_data tps25750_data = {
+>  	.connect = tps6598x_connect,
+>  };
+>  
+> -static const struct of_device_id tps6598x_of_match[] = {
+> -	{ .compatible = "ti,tps6598x", &tps6598x_data},
+> -	{ .compatible = "ti,tps66993", &tps66993_data},
+> -	{ .compatible = "apple,cd321x", &cd321x_data},
+> -	{ .compatible = "ti,tps25750", &tps25750_data},
+> -	{}
+> -};
+> -MODULE_DEVICE_TABLE(of, tps6598x_of_match);
+> -
+> -static const struct i2c_device_id tps6598x_id[] = {
+> -	{ .name = "tps6598x", .driver_data = (kernel_ulong_t)&tps6598x_data },
+> -	{ }
+> -};
+> -MODULE_DEVICE_TABLE(i2c, tps6598x_id);
+> -
+> -static struct i2c_driver tps6598x_i2c_driver = {
+> -	.driver = {
+> -		.name = "tps6598x",
+> -		.pm = &tps6598x_pm_ops,
+> -		.of_match_table = tps6598x_of_match,
+> -	},
+> -	.probe = tps6598x_probe,
+> -	.remove = tps6598x_remove,
+> -	.id_table = tps6598x_id,
+> +const struct tipd_data *tipd_hw_variants[] = {
+> +	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
+> +	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
+> +	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
+> +	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
+>  };
+> -module_i2c_driver(tps6598x_i2c_driver);
+> +EXPORT_SYMBOL_GPL(tipd_hw_variants);
+>  
+>  MODULE_AUTHOR("Heikki Krogerus <heikki.krogerus@linux.intel.com>");
+> -MODULE_LICENSE("GPL v2");
+> -MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Driver");
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Core Functions");
+> diff --git a/drivers/usb/typec/tipd/i2c.c b/drivers/usb/typec/tipd/i2c.c
+> new file mode 100644
+> index 000000000000..a51fc6c39771
+> --- /dev/null
+> +++ b/drivers/usb/typec/tipd/i2c.c
+> @@ -0,0 +1,107 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Driver for TI TPS6598x USB Power Delivery controller family
+> + *
+> + * Copyright (C) The Asahi Linux Contributors
+> + */
+> +
+> +#include <linux/i2c.h>
+> +#include <linux/module.h>
+> +#include <linux/regmap.h>
+> +
+> +#include "tps6598x.h"
+> +
+> +static int tps6598x_probe_i2c(struct i2c_client *client)
 > +{
-> +	struct device_node *controller_node;
-> +	struct eud_path *path;
-> +	u32 path_num;
+> +	enum tipd_hw_variant variant;
+> +	const struct tipd_data *data;
+> +	struct tps6598x *tps;
 > +	int ret;
 > +
-> +	ret = of_property_read_u32(np, "reg", &path_num);
-> +	if (ret) {
-> +		/* Legacy DT uses 'ports' node without 'reg' property; treat as path 0 */
-> +		if (of_node_name_eq(np, "ports"))
-> +			path_num = 0;
-> +		else
-> +			return dev_err_probe(chip->dev, ret, "unexpected child node '%s'\n",
-> +					     np->name);
-> +	}
+> +	variant = (enum tipd_hw_variant)(uintptr_t)i2c_get_match_data(client);
+> +	if (!variant || variant >= TIPD_VARIANT_MAX)
+> +		return -EINVAL;
+> +	data = tipd_hw_variants[variant];
 > +
-> +	if (path_num >= EUD_MAX_PORTS)
-> +		return dev_err_probe(chip->dev, -EINVAL, "invalid path number: %u (max %d)\n",
-> +				     path_num, EUD_MAX_PORTS - 1);
-> +
-> +	path = devm_kzalloc(chip->dev, sizeof(*path), GFP_KERNEL);
-> +	if (!path)
+> +	tps = devm_kzalloc(&client->dev, data->tps_struct_size, GFP_KERNEL);
+> +	if (!tps)
 > +		return -ENOMEM;
 > +
-> +	path->chip = chip;
-> +	path->num = path_num;
+> +	mutex_init(&tps->lock);
+> +	tps->dev = &client->dev;
+> +	tps->data = data;
+> +	tps->irq = client->irq;
 > +
-> +	controller_node = of_graph_get_remote_node(np, 0, -1);
-> +	if (!controller_node)
-> +		return dev_err_probe(chip->dev, -ENODEV,
-> +				     "failed to get controller node for path %u\n", path_num);
+> +	tps->regmap = devm_regmap_init_i2c(client, &tps6598x_regmap_config);
+> +	if (IS_ERR(tps->regmap))
+> +		return PTR_ERR(tps->regmap);
 > +
-> +	path->phy = devm_of_phy_get_by_index(chip->dev, controller_node, 0);
-> +	of_node_put(controller_node);
+> +	/*
+> +	 * Checking can the adapter handle SMBus protocol. If it can not, the
+> +	 * driver needs to take care of block reads separately.
+> +	 */
+> +	if (i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
+> +		tps->i2c_protocol = true;
 > +
-> +	if (IS_ERR(path->phy))
-> +		return dev_err_probe(chip->dev, PTR_ERR(path->phy),
-> +				     "failed to get PHY for path %d\n", path_num);
+> +	ret = tipd_init(tps);
 > +
-> +	chip->paths[path_num] = path;
+> +	if (ret == 0)
+> +		i2c_set_clientdata(client, tps);
 > +
-> +	return 0;
+> +	return ret;
 > +}
 > +
->  static int eud_probe(struct platform_device *pdev)
->  {
-> +	struct device_node *np = pdev->dev.of_node;
->  	struct eud_chip *chip;
->  	struct resource *res;
->  	int ret;
-> @@ -258,7 +370,22 @@ static int eud_probe(struct platform_device *pdev)
->  		return -ENODEV;
->  	chip->mode_mgr = res->start;
->  
-> +	for_each_child_of_node_scoped(np, child) {
-> +		ret = eud_init_path(chip, child);
-> +		if (ret)
-> +			return ret;
-> +	}
+> +static void tps6598x_remove_i2c(struct i2c_client *client)
+> +{
+> +	struct tps6598x *tps = i2c_get_clientdata(client);
 > +
-> +	/* Primary path is mandatory. Secondary is optional */
-> +	if (!chip->paths[0])
-> +		return dev_err_probe(chip->dev, -ENODEV, "primary path not found\n");
+> +	tipd_remove(tps);
+> +}
 > +
->  	chip->port_idx = readl(chip->base + EUD_REG_PORT_SEL) & EUD_PORT_SEL_MASK;
-> +	if (!chip->paths[chip->port_idx]) {
-> +		dev_info(chip->dev, "secondary path not available, falling back to primary\n");
-> +		chip->port_idx = 0;
-> +		writel(chip->port_idx, chip->base + EUD_REG_PORT_SEL);
-> +	}
+> +static int __maybe_unused tps6598x_suspend(struct device *dev)
+> +{
+> +	struct tps6598x *tps = dev_get_drvdata(dev);
+> +
+> +	return tipd_suspend(tps);
+> +}
+> +
+> +static int __maybe_unused tps6598x_resume(struct device *dev)
+> +{
+> +	struct tps6598x *tps = dev_get_drvdata(dev);
+> +
+> +	return tipd_resume(tps);
+> +}
+> +
+> +static const struct dev_pm_ops tps6598x_pm_ops = {
+> +	SET_SYSTEM_SLEEP_PM_OPS(tps6598x_suspend, tps6598x_resume)
+> +};
+> +
+> +static const struct of_device_id tps6598x_of_match[] = {
+> +	{ .compatible = "ti,tps6598x", (void *)TIPD_VARIANT_TPS6598X},
+> +	{ .compatible = "ti,tps66993", (void *)TIPD_VARIANT_TPS66993},
+> +	{ .compatible = "apple,cd321x",  (void *)TIPD_VARIANT_CD321X},
+> +	{ .compatible = "ti,tps25750",  (void *)TIPD_VARIANT_TPS25750},
+> +	{}
+> +};
+> +MODULE_DEVICE_TABLE(of, tps6598x_of_match);
+> +
+> +static const struct i2c_device_id tps6598x_id[] = {
+> +	{ .name = "tps6598x", .driver_data = (kernel_ulong_t)TIPD_VARIANT_TPS6598X },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, tps6598x_id);
+> +
+> +static struct i2c_driver tps6598x_i2c_driver = {
+> +	.driver = {
+> +		.name = "tps6598x",
+> +		.pm = &tps6598x_pm_ops,
+> +		.of_match_table = tps6598x_of_match,
+> +	},
+> +	.probe = tps6598x_probe_i2c,
+> +	.remove = tps6598x_remove_i2c,
+> +	.id_table = tps6598x_id,
+> +};
+> +module_i2c_driver(tps6598x_i2c_driver);
+> +
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("TI TPS6598x USB Power Delivery Controller Driver");
+> diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
+> index 11ab58ba9a18..5af575d18354 100644
+> --- a/drivers/usb/typec/tipd/tps6598x.h
+> +++ b/drivers/usb/typec/tipd/tps6598x.h
+> @@ -8,6 +8,10 @@
 >  
->  	chip->irq = platform_get_irq(pdev, 0);
->  	if (chip->irq < 0)
+>  #include <linux/bits.h>
+>  #include <linux/bitfield.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/power_supply.h>
+> +#include <linux/usb/typec.h>
+> +#include <linux/usb/typec_mux.h>
+>  
+>  #ifndef __TPS6598X_H__
+>  #define __TPS6598X_H__
+> @@ -273,4 +277,123 @@
+>  #define TPS_65981_2_6_INTEVENT_LEN             8
+>  #define TPS_65987_8_INTEVENT_LEN               11
+>  
+> +enum tipd_hw_variant {
+> +	TIPD_VARIANT_INVALID = 0,
+> +	TIPD_VARIANT_CD321X,
+> +	TIPD_VARIANT_TPS6598X,
+> +	TIPD_VARIANT_TPS66993,
+> +	TIPD_VARIANT_TPS25750,
+> +	TIPD_VARIANT_MAX,
+> +};
+> +
+> +struct tps6598x;
+> +
+> +struct tipd_data {
+> +	irq_handler_t irq_handler;
+> +	u64 irq_mask1;
+> +	size_t tps_struct_size;
+> +	bool no_mode_control;
+> +	void (*remove)(struct tps6598x *tps);
+> +	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
+> +	void (*unregister_port)(struct tps6598x *tps);
+> +	void (*trace_data_status)(u32 status);
+> +	void (*trace_power_status)(u16 status);
+> +	void (*trace_status)(u32 status);
+> +	int (*apply_patch)(struct tps6598x *tps);
+> +	int (*init)(struct tps6598x *tps);
+> +	int (*switch_power_state)(struct tps6598x *tps, u8 target_state);
+> +	bool (*read_data_status)(struct tps6598x *tps);
+> +	bool (*read_power_status)(struct tps6598x *tps);
+> +	int (*reset)(struct tps6598x *tps);
+> +	int (*connect)(struct tps6598x *tps, u32 status);
+> +};
+> +
+> +struct tps6598x {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct mutex lock; /* device lock */
+> +	int irq;
+> +	u8 i2c_protocol:1;
+> +
+> +	struct gpio_desc *reset;
+> +	struct typec_port *port;
+> +	struct typec_partner *partner;
+> +	struct usb_pd_identity partner_identity;
+> +	struct usb_role_switch *role_sw;
+> +	struct typec_capability typec_cap;
+> +
+> +	struct power_supply *psy;
+> +	struct power_supply_desc psy_desc;
+> +	enum power_supply_usb_type usb_type;
+> +
+> +	int wakeup;
+> +	u32 status; /* status reg */
+> +	u32 data_status;
+> +	u16 pwr_status;
+> +	struct delayed_work	wq_poll;
+> +
+> +	const struct tipd_data *data;
+> +};
+> +
+> +/* TPS_REG_USB4_STATUS */
+> +struct tps6598x_usb4_status_reg {
+> +	u8 mode_status;
+> +	__le32 eudo;
+> +	__le32 unknown;
+> +} __packed;
+> +
+> +/* TPS_REG_DP_SID_STATUS */
+> +struct tps6598x_dp_sid_status_reg {
+> +	u8 mode_status;
+> +	__le32 status_tx;
+> +	__le32 status_rx;
+> +	__le32 configure;
+> +	__le32 mode_data;
+> +} __packed;
+> +
+> +/* TPS_REG_INTEL_VID_STATUS */
+> +struct tps6598x_intel_vid_status_reg {
+> +	u8 mode_status;
+> +	__le32 attention_vdo;
+> +	__le16 enter_vdo;
+> +	__le16 device_mode;
+> +} __packed;
+> +
+> +struct cd321x_status {
+> +	u32 status;
+> +	u32 pwr_status;
+> +	u32 data_status;
+> +	u32 status_changed;
+> +	struct usb_pd_identity partner_identity;
+> +	struct tps6598x_dp_sid_status_reg dp_sid_status;
+> +	struct tps6598x_intel_vid_status_reg intel_vid_status;
+> +	struct tps6598x_usb4_status_reg usb4_status;
+> +};
+> +
+> +struct cd321x {
+> +	struct tps6598x tps;
+> +
+> +	struct tps6598x_dp_sid_status_reg dp_sid_status;
+> +	struct tps6598x_intel_vid_status_reg intel_vid_status;
+> +	struct tps6598x_usb4_status_reg usb4_status;
+> +
+> +	struct typec_altmode *port_altmode_dp;
+> +	struct typec_altmode *port_altmode_tbt;
+> +
+> +	struct typec_mux *mux;
+> +	struct typec_mux_state state;
+> +
+> +	struct cd321x_status update_status;
+> +	struct delayed_work update_work;
+> +	struct usb_pd_identity cur_partner_identity;
+> +};
+> +
+> +extern const struct tipd_data *tipd_hw_variants[];
+> +extern const struct regmap_config tps6598x_regmap_config;
+> +
+> +int tipd_init(struct tps6598x *tps);
+> +void tipd_remove(struct tps6598x *tps);
+> +int tipd_suspend(struct tps6598x *tps);
+> +int tipd_resume(struct tps6598x *tps);
+> +
+>  #endif /* __TPS6598X_H__ */
+> 
 > -- 
-> 2.34.1
+> 2.56.1
 > 
 > 
 
-This patch doesn't apply to my usb-testing branch.  Can you rebase and
-resend?
+Does not apply to my usb-testing branch.  Can you rebase and resend and
+address the sashiko issue as well?
 
 thanks,
 
