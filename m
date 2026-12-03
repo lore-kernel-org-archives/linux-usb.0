@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294350;
-	b=SmW+M6DXACl1nCr49Kq7HqEVv7JUVNbTCsxxV84g1PHdKF+BIjWFcHpgeJyFc/b5/he2
-	 bhwo3nMQ7HUyG8Nma76EzZrAnEUO8Bf2aWekA64x1DrVb26PYQaoZpTC9mKpZcNm1k9Rz
-	 68QOpbuUtAQbxUPPnYJpPzApoVf0u32/M1qwvbYwV2KsnefGliETnEUbGGnSPqifqCuQ5
-	 ON9iHwsXa0P1yCIZN35/jd6Jwc7+waB98cA3bsjXqZxmKln05CBL1NcdQRBO5+1G0XbId
-	 Dw7kv3H92iZ3JMO7Sk5NC//MKtO2IsgvtjRXHlTkfK5su/IFWN1N64hZmWKpBUsBJDw==
+	t=1796294940;
+	b=iqYJehpZflADW5FT59vp7JayvbGoTTpXDD7dFLC2Wfv+ZsbaKfKGouginSf+ZkYP0/vJ
+	 0skzuXACZOU3+p7+mFLRa4antJ5n19m6qHdrr3or7E38u4I/Kbr1dkE1uWnxs0F4sPrSc
+	 g14f9fzZ6MJKmK4kHO+e/bBiSghDrbUYB89l/fmYrUhNIKo7Wi5VMZmrd0oEQ5s1E/0IS
+	 NypQMSx6JgfVNYx5TbHSt7eYqeL09cU4MZgNu8F1VhvBgqCv6EaYLGA8bV19P7cqop5F7
+	 p+WZb2pf2DneN7T+HbIh/JB9eYKSUUT17xe5r4qY95WUZ6pmPQlnKVC96IiwUsNOUvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RJoBYIIR6VwWTI6kTwQPS8Ck6AAKx1wxKTcph0RXD/8=;
-	b=wDRTM4ZLwZkeiUXOZ4ohre48L08mu1nYs6DrQ0+W2AnLSply5fpjCI1KgnJk7hxkqZWP
-	 a8yFEiXPNz3gfqs59U76kmtqPc2/eomGEpgg92v53C073xyfeXqBEsKbskImnmskTmlOs
-	 ZwrSfVNhc7k9goeoUMcw56c59jJE+GxfscmhoS9tXGrOCqiLPyEXxU/hR8C3Q+aur61gG
-	 XK8728nCDqbs9dIuWKpyZVT//dHWUZm3jJJzwP7SoS80HHUMdAb9L0pev7jk+idiyH0eR
-	 nI5yaciImFW9vySUt1Pb95Mj3eTJLOI2Ysb8jDfCvTl1y0YWz5Iw2ADQnYAFqO5858g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294940;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
+	b=p9CZM3+W4WoR/8zP+o6h/f5no2IXzCcav1k2nznq3oduBWqUx7bt5oCB/Mp5Ab9HDXi2
+	 QfQVbjh4trs4gMsVxXI8NxLNzNm2v+FX2fC/kGEFmfCnsDXM+U0RBug6frtzSfsTYA6kh
+	 PCBNLRBQjxgmQtyOmaZ2IbURov7eQBfNU2M7wvJskYN+JoI9OYglsZS/61VzDvBUYdQ82
+	 RmOuxMTlctBJeQbMi6KDMpAlqf4WVIZAkfy1BPLGDXNmMGM0Xib8Vvnlu8dZ7fZGclOZT
+	 IXcbrcQhPg82VNOlGL9c9iRCvfdvrRxeSrMefTVrfcsRPNidalGufddJsQDYOOViOjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txn6t6nG;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D7B606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 10:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D7B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15358606A32C;
+	Thu,  3 Dec 2026 10:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15358606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txn6t6nG
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4aa5833c263so13471889f8f.2
-        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 02:39:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294348; x=1796899148; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RJoBYIIR6VwWTI6kTwQPS8Ck6AAKx1wxKTcph0RXD/8=;
-        b=txn6t6nGMz2ydQGeQgFVwdyEVZ74nKWysJCnc2Zk5Z1BQxwFA99qQ1tFVrFEE49IgK
-         DQQCg2Sg98cCKuwlWAzKSw5yLk2ZNZerXHsQSftXeD10tE4ciCBDhB6k+ZZ/BXvGDuYU
-         9dEscpmfZk2oE+ItvXf3waCqnr3uk96kDAyS1X22ixS2X3BiXRxMfnxKaiUb5RP2CgkJ
-         EiHVCYV+StOT7cavvBULfgjbFtuxCOgjOjDo9MqA/CSK8YKEosXR0A+kc1gP+XTZeS2s
-         DkqWT68ieYXE0U5aNygxqu8rtQuzjLkJ8Fv+RfqSEl52mFwM35JVNIvtTA4GtyrDIDRU
-         HWDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294348; x=1796899148;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RJoBYIIR6VwWTI6kTwQPS8Ck6AAKx1wxKTcph0RXD/8=;
-        b=v5UI3+DHf/EoTPHpJYyMLBIJrRX3qz2n6Quq+CnxwkMrcUiCbEliEjKsQNCyeNxVV6
-         Yjqm1YHUVifGm2XyZa/QE7t8VZpGupIJwhY2Wd8jL56Rvphe9JgaFXBxy6AFDbI0fNoB
-         eSw1UeQyigvqsf1GTrcmrlcung/88QFkTlhXIajaSxagPVGPtP8S7wkx+viB2A1QWnWG
-         Nd8u5WBZNbyA5a0dDCeWGm2wNDFxRWuJQ7IL0oU/CiLDvToroSU0z3NKJuWjHDyeKr8V
-         M+C+SKouhA0hntk/qyxwrNqepJR43cbdOny19l1Nq3Ed7SAC0LAn+rcWQ2H0p2w38biD
-         EtxA==
-X-Forwarded-Encrypted: i=1; AL+hErFimujUh3O6uWAiY2xddxYKkaFo6nVjaIYSqTqO4XLmzcbds7nrg9o1tHR98ngpESp8PFlBfQ2Q5rQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hmO6pAY+BaklTZlPSIE0mso7bUY1bWzkP9bvWjqD1SLRFEqoO
-	Y/tMs7Wn1UAUgEaiIZ8fk9rGPJPX3n/u+LnWymM1xJKBe4dPBIiZQFQt
-X-Gm-Gg: AZFdTZcOjGYOUTo2mZWsKYGOhCl1RvDkhqqoIEsuGOrU2GyHkh4g5vq49yZuvmuPruA
-	PXDlJZploUkhz66dvCxsKDX5anPjztumb+42XqhMTfJ0uhsrERE4Hw1RBa0ILl0I8rzpacqjovt
-	mhvg8nyWZtM9Jtsnmtv8y4TOSRZUBu0gMeReOst4RnrPwo+mI2H8wrD1co0gRUPHeXAAKLpNLsk
-	10NELYNoUDb35juZFQ54U8UeE8wahtL+7EGIZmybKBb4gRmCUlOo2YvqMrlPN5aV4k8KXEUjsCR
-	VN+DPFhkWUSb0lz/hSCkb4fYxGh6uuYwPyxRv+RQKVYH/YnbV+V5TaNESQzL+sXs1RNwE8zs/OE
-	iNOlbXcu9XbyT9woYu3UR+N8wSFpdIazfhc2Dj8JwOYJJWditx9qEcb7gGqJAlhJ8lCocntX8t8
-	T6CqMJZ/bulIptg5MBvT7kwMx7wS3LMBg2fjB8/fwcOEuF2p+YGthNdDS51hlN/h0PO/lA7ldu2
-	1PZBrW4kyGmjN/Jxl4zMHp1cIVcQML7lYsJ46VfV6YjkaoLoOHBYRaMHbuV0u8R/S8yRErNjyTT
-	pRLjR9FDCzm8GVh2BlrdW6taXJ0pOFsZ7KtJ
-X-Received: by 2002:a05:6000:2881:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4b80908279fmr48564889f8f.50.1796294348125;
-        Thu, 03 Dec 2026 02:39:08 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm8992564f8f.57.2026.12.03.02.39.07
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Thu, 03 Dec 2026 02:39:07 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:39:10 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Riley Wagner <riwiwa00@gmail.com>
-Cc: mathias.nyman@intel.com, linux-usb@vger.kernel.org,
- gregkh@linuxfoundation.org, stable@vger.kernel.org, "Mario Limonciello
- (AMD)" <superm1@kernel.org>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: Re: [PATCH] usb: xhci: pci: do not perform Soft Retry on AMD 500
- series chipset host
-Message-ID: <20261203113910.158311b0.michal.pecio@gmail.com>
-In-Reply-To: <20261120121357.1e1a0ce4.michal.pecio@gmail.com>
-References: <20261117193300.25897-1-riwiwa00@gmail.com>
-	<20261120121357.1e1a0ce4.michal.pecio@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796294941; x=1827830941;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
+  b=f4oK2X7ctJAcCK3LaBq9zj/pwZEkbRyQ6AAdmGyixLhPUwonER8aegEZ
+   GDkf7H+6loCiKpoN5lBSKw6zGmYVle09rlg4C5EgpeFT+klqWgNqhpZks
+   1ZDzGLAiJ1Etlw52OoQyJ/C4mTkhK87Cc0zvMQlA0x/liM6cs7XwZvUFM
+   1O/Y1RJD3Nsw7yYoy1HBX5bl8Jx1qO9Z3PLmtMOSOrwg7fwl4W4Ir4zJd
+   AgGeskCOVoX87SrhHQDxgGY3KdG31YQDPigmuFGdR2Ge+SWhZsRUNhZK0
+   Ib4tpuFxlqN/u/zh96u/pjJmjlZiSzFrdoo2x7AV1HQdA/qwUhpfIHsA/
+   A==;
+X-CSE-ConnectionGUID: 5wuEheyLTT2v1PyxuMoEyA==
+X-CSE-MsgGUID: iLP1KvqLRASNh3qkZB5y6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5149495"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5149495"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:00 -0800
+X-CSE-ConnectionGUID: VazRgu4AQ6mquRXCrJjuVA==
+X-CSE-MsgGUID: FiJAKyFOSjqwn5MxTED1fg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13915171"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:48:57 -0800
+Message-ID: <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
+Date: Thu, 3 Dec 2026 12:48:55 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,66 +72,91 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: Fwd: [PATCH] usb: xhci: dbc: advance transfer ring dequeue
+ pointer on completion
+To: matthew Boyle <mcboyle1865@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Niklas Neronin <niklas.neronin@linux.intel.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
+References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
+ <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
+ <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-A bit late, but an update from me:
-
-On Fri, 20 Nov 2026 12:13:57 +0100, Michal Pecio wrote:
-> What if it's not connected to the root hub? Is this important?
-
-It is, of course, important for full-speed, because Soft Retries are not
-performed behind TTs. But at high-speed, hubs make no difference.
-
-> IIRC that's the same HW bug which broke some high-speed Realtek WiFi
-> dongle and caused Soft Retry to be disabled in multiple variants of
-> Promontory chipsets. I actually obtained that WiFi dongle (long after
-> the fact) and reproduced the issue - it happens when a device fails
-> the first URB and it gets retried. Most HCs handle this normally, but
-> Promontory generates no transfer events and later fails Stop Endpoint
-> with Context State Error and the endpoint is "halted".
-
-It's Ralink, not Realtek, for example RT5370.
- 
-> And I think I have seen similar issues on other ASMedia HCs in case of
-> disconnection and repeated retries and endpoint resets. OTOH, in other
-> cases this controllers perform retries correctly.
-
-Affects all three Gen-2 and Gen-2x2 HCs I tried, but not the Gen-1
-ASM1042. Newer Gen-2x2 AMD chipsets are likely affected too, I guess.
-
-But the problem is something else than just "the first URB on the
-endpoint". I have a reproducible case (full-speed bulk, no TT) where
-multiple URBs complete and then Soft Retry produces no event.
-
-The bug must be something else, maybe "no event if the retry fails".
-That would be hard to deal with. I have no better solution for now.
-
-> > diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-> > --- a/drivers/usb/host/xhci-pci.c
-> > +++ b/drivers/usb/host/xhci-pci.c
-> > @@ -88,6 +88,7 @@
-> >  #define PCI_DEVICE_ID_AMD_PROMONTORYA_3			0x43ba
-> >  #define PCI_DEVICE_ID_AMD_PROMONTORYA_2			0x43bb
-> >  #define PCI_DEVICE_ID_AMD_PROMONTORYA_1			0x43bc
-> > +#define PCI_DEVICE_ID_AMD_500_SERIES_XHCI		0x43ee  
+On 12/2/26 18:32, matthew Boyle wrote:
+> Good Morning,
+> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+> tracking") removed ring->num_trbs_free and switched
+> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+> free space from ring->enqueue and ring->dequeue.
 > 
-> I think "PROMONTORY_19" or "PROM19" would be better for consistency
-> with other entries (see also: commit 9e896b4a48c4).
+> However, DbC transfer rings never updated ring->dequeue on transfer
+> completion; previously only ring->num_trbs_free was incremented in
+> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+> the start of the single-segment ring while ring->enqueue advances.
+> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+> fails permanently with -EBUSY ("failed to queue trbs").
+
+nice catch, thanks
+
 > 
-> And isn't 1022:43ec another PROM19 ID?
-> Does anyone know if 400-series or PROM21 have the same bug?
+> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
+> wraparound and call it in dbc_handle_xfer_event() before giving back
+> completed and stale stalled requests (while dbc->lock is still held,
+> before completion callbacks can re-queue new TRBs).
 
-It's likely that lots of chipsets are affected, so IMO it does make
-sense to add more PROM19 IDs or at least use a naming pattern which
-readily extends to more IDs in the future.
+The transfer event contains the dequeue TRB DMA address, how about setting
+the ring->dequeue directly based on it instead.
 
-Or match all by (vendor_id == AMD && subvendor == ASMEDIA), because
-that seems to be a pattern with those chipsets.
+Does this work for you:
 
-> Adding some AMD people...
+diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+index 48ee6a4f9e1c..a9c011194cd8 100644
+--- a/drivers/usb/host/xhci-dbgcap.c
++++ b/drivers/usb/host/xhci-dbgcap.c
+@@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
+  	/* Match the pending request: */
+  	list_for_each_entry(r, &dep->list_pending, list_pending) {
+  		if (r->trb_dma == event->trans_event.buffer) {
++			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
+  			req = r;
+  			break;
+  		}
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 7ccd89a4b995..bc9a162617dd 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -85,7 +85,7 @@ dma_addr_t xhci_trb_virt_to_dma(struct xhci_segment *seg,
+  	return seg->dma + (segment_offset * sizeof(*trb));
+  }
+  
+-static union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
+  				       dma_addr_t dma,
+  				       struct xhci_segment **match_seg)
+  {
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 6201b6b24252..42cc7e592ccd 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1963,6 +1963,8 @@ void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
+  void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
+  unsigned int count_trbs(u64 addr, u64 len);
+  unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg, dma_addr_t dma,
++				struct xhci_segment **match_seg);
+  void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
+  void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
+  			      struct xhci_interrupter *ir,
 
-Still interested to hear any thoughts or suggestions.
-
-Regards,
-Michal
+   
+Thanks
+Mathias
