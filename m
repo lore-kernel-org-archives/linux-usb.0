@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300618;
-	b=pz0lfjRN7+lWsMQ/jJI9k3yOD6yKOtgdad+A4ywH4TgMdFXtJqJ0f6yDG6zUuxW2m1oE
-	 nKnjklTtCCvIWMfy0KJugJVEbBpnIVSGDRuVh/l1rNOICp+zxvnqVv/9SY5U5JZCG9Lqj
-	 yXOp+ooie7cGgZBSISJ5uR09dDLuGVFu9PuR197ZiMfbG6Gx4uqWZfirljAGX8VzvWQPH
-	 gsMBJqRbT7pnLClb+HhO1dEQ1u2SQgKORDSEYgLvFYCWitDxzihjqCKiVABYtsddBlWxN
-	 xWBGSmfa37AVwWqpdz//6D9x8Kdp0nhMIKxQzwa5dEyJt3crqlsnaJGDxk7gjqnw2Rg==
+	t=1796301129;
+	b=tBviOB8o82srFcKw/92zQUvAqSGH1vn55bvVsjL26Mbk3sYE4loq1E62ls8AoIS/8Bvb
+	 E5f2FBCCaG+058MWBaKTHatRZ+joHSRvOTimwILF8raehMWrlHUAebkPH8ruttbHgqqqQ
+	 nnZDEHFcc/R3ZBWCDadbqmUxFFKSUjrVVAPk83mwHlJkOdXtkrSGrSOvBULvIIazW4yS8
+	 NHopaOGFp0edYGKDncQMfuej1DARDt+jEs5Gjsd4BvtNACMEkt9d0D+mh6q0kg4bfzTCu
+	 Iwvbypkp5Dfy0NcF7wtWTGL+3MW+BKD5rsL4387DdO3gka1yV4aT/cU5HNYDIGnC3ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301129;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VLExobosV0+jnPDr5KR4qnJ2ArOnILvdfxUnpMEGFpg=;
-	b=rKCkZ/k3Dpvw48BN5t4gSINZjz6C0zYjd8UkmsuAgrmD3pS/re4dvFpaYJJHZHdhsNdF
-	 2l+Oeih4zIRSYK92k1DjUG6nZbYVDUkX2+6Lks+oFfiSFfY7eg2g3UiUY/zW1E6ap8389
-	 mYgrIFkAIoqxntpb+yXnljzvSTJ1zmp4xsnMfkg8Mq20HMP3Ze9mnF7mhokP514cY2h9D
-	 UuhyLSJ+d6YnlZKj0qgzw/ucc0HP9G9lcAjOBBSP61jCB6+mdXBGAOeqvzaGj7MJJLRqr
-	 qgm/KRl9dAjFJYEqZ1hk2xAUgOc2vCRjIZRj/GuBBSacByYIcb0Du8Fem9FXL4Ce6SQ==
+	bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
+	b=fltsanCSf+QPKzWud32Ie9QeVEg3QVaFJgmseDOK3GSuIuxCBHjAN5BAdwGb1LLowyPs
+	 7Rvhva+2zX46VgFj0tyw3ZJPcl2OdBohc70/xeadeyvQMybFiqlansMHeG1ZjCiqnkUzC
+	 E4gi/bZWcENDE0lIcM9HHmAVomKoTqpPkMeQtMjZN3RoheDIdMx2SY7P94lQQpx4EhvtL
+	 90hVddLnlAU//AwDKs35b0vT/wKcEfLAHHUKjA1EnL+AOuWfBWXyjmpRnEBAIbvkPyvdM
+	 OJA97yRZ2YOpHwoKxWWx6djqqv2bdCb/WbcTAJo9l1r27MB7amKf7ywS65CFL+fzquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eXwWmsZf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C5606A32D
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 12:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542C5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E18E606A32F;
+	Thu,  3 Dec 2026 12:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E18E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eXwWmsZf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796300618; x=1827836618;
+  t=1796301128; x=1827837128;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=VLExobosV0+jnPDr5KR4qnJ2ArOnILvdfxUnpMEGFpg=;
-  b=eXwWmsZfP/CWLDaLZd5TKuC/XyJqESaN09FBN+PhXWnHo9pXpw/krVFm
-   vLVm9JB9HHvIrLc/35l5qkEzfufJm23J/44NmIgFAtZJ591y2kPypkeTf
-   kKMzmnl5kz9FEvtsZTRpOQVBYtvYAfQWrREdsAbsdz37D0qZ4Gn+k7IIT
-   8/xmEpjAaySKpETiS4Wt872nby+n39bS1wnbRufaCxfQbl2/TOHJEDQHn
-   Qj+o6N92+IuRnlypxmJQZdissXP8t/5DBpHPSlby2p490t6Eb6uOG1Dkg
-   9U4Ywu2WhxfRgFEAdbh/ry4jhLihFyA1OFtnDXCi7p/p4XJJuU7YOAjxv
-   w==;
-X-CSE-ConnectionGUID: LRCqVZ3nQfy6oDCwuqy/3g==
-X-CSE-MsgGUID: HHtRYBkfQ1SHkZhAJQUmSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5161628"
+  bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
+  b=ATWcu4ETlXSOtkFWXyJy7BQyeh480wEgEC0nYyu+TLv9Q5qrzN3L9F3J
+   k0CWJ7u3N9OsLfyR/svE2wpjhCKmLJddHTm7wTatw5hK4e7nalWmQuFPY
+   uQ8NNWXB9XYEWFkCPPEBK91S4cCabw84uZAS7TaeeZo6mVrOY71xfizW+
+   KRL3FMSPyu9Vz9zhG+vZV+fU4kuR/9NY6tQIlnrdlqxUXsMtGprsi6m5A
+   hEzfPJKVGPzZQE+jQl/GA4g/s3g4Iz99PnJGDP5FcujgOI5XRU0h2wVAQ
+   I2igGRAjKuIfTIepZjID6V2nJnR7Ls+tSFELO27U+4YTc4wNT6657Jc1k
+   g==;
+X-CSE-ConnectionGUID: V790D0u1Q6qAcXn7O4i/UA==
+X-CSE-MsgGUID: gDcEGTBwRDmiDBmWQF+flQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5162204"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5161628"
+   d="scan'208";a="5162204"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:23:05 -0800
-X-CSE-ConnectionGUID: eLDctTGcQn2tISru6gpwXQ==
-X-CSE-MsgGUID: +HFjEheLRF2paBOBVaEujw==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:08 -0800
+X-CSE-ConnectionGUID: meh9aruxR52m2CJXMj0rlA==
+X-CSE-MsgGUID: MK8Y8xbxQmu4VHeCVlKjlQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14306721"
+   d="scan'208";a="14308124"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:23:03 -0800
-Message-ID: <c5d7d8e2-3ad1-457b-ac6a-72377b2f9cb7@linux.intel.com>
-Date: Thu, 3 Dec 2026 14:23:00 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:07 -0800
+Message-ID: <a9848931-c991-44bf-bcef-a5741c1164d3@linux.intel.com>
+Date: Thu, 3 Dec 2026 14:32:04 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,68 +73,77 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: xhci: Work around the ASM3142 bulk UVC bug
-To: Michal Pecio <michal.pecio@gmail.com>,
- Mathias Nyman <mathias.nyman@intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org
-References: <20261202101200.726fc9e3.michal.pecio@gmail.com>
- <20261202113051.7587a314.michal.pecio@gmail.com>
+Subject: Re: [PATCH] usb: xhci: dbc: advance transfer ring dequeue pointer on
+ completion
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: matthew Boyle <mcboyle1865@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Niklas Neronin <niklas.neronin@linux.intel.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
+ <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
+ <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
+ <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
+ <20261203120504.59ff2fca.michal.pecio@gmail.com>
 Content-Language: en-US
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261202113051.7587a314.michal.pecio@gmail.com>
+In-Reply-To: <20261203120504.59ff2fca.michal.pecio@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 12:30, Michal Pecio wrote:
-> ASM3142 occasionally generates no event for a single-TRB bulk TD which
-> is directly followed by a Link TRB. This affects USB3 UVC devices and
-> makes them stop streaming within a few seconds with logs like:
+On 12/3/26 13:05, Michal Pecio wrote:
+> On Thu, 3 Dec 2026 12:48:55 +0200, Mathias Nyman wrote:
+>> On 12/2/26 18:32, matthew Boyle wrote:
+>>> Good Morning,
+>>> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+>>> tracking") removed ring->num_trbs_free and switched
+>>> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+>>> free space from ring->enqueue and ring->dequeue.
+>>>
+>>> However, DbC transfer rings never updated ring->dequeue on transfer
+>>> completion; previously only ring->num_trbs_free was incremented in
+>>> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+>>> the start of the single-segment ring while ring->enqueue advances.
+>>> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+>>> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+>>> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+>>> fails permanently with -EBUSY ("failed to queue trbs").
+>>
+>> nice catch, thanks
+>>
+>>>
+>>> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
+>>> wraparound and call it in dbc_handle_xfer_event() before giving back
+>>> completed and stale stalled requests (while dbc->lock is still held,
+>>> before completion callbacks can re-queue new TRBs).
+>>
+>> The transfer event contains the dequeue TRB DMA address, how about setting
+>> the ring->dequeue directly based on it instead.
+>>
+>> Does this work for you:
+>>
+>> diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+>> index 48ee6a4f9e1c..a9c011194cd8 100644
+>> --- a/drivers/usb/host/xhci-dbgcap.c
+>> +++ b/drivers/usb/host/xhci-dbgcap.c
+>> @@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
+>>    	/* Match the pending request: */
+>>    	list_for_each_entry(r, &dep->list_pending, list_pending) {
+>>    		if (r->trb_dma == event->trans_event.buffer) {
+>> +			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
+>>    			req = r;
+>>    			break;
+>>    		}
 > 
->    Event dma 0xffe5e000 for ep 6 comp_code 1 not part of TD at ffd0cfe0 - ffd0cfe0
->    Event dma 0xffe5e010 for ep 6 comp_code 1 not part of TD at ffd0cfe0 - ffd0cfe0
->    Event dma 0xffe5e020 for ep 6 comp_code 1 not part of TD at ffd0cfe0 - ffd0cfe0
->    Event dma 0xffe5e030 for ep 6 comp_code 1 not part of TD at ffd0cfe0 - ffd0cfe0
+> Not familiar with DBC, but I suspect you actually want:
 > 
-> Only one line appears if the Link TRB toggles cycle; it seems that the
-> HC fails to toggle its cycle state and stops processing queued TDs, but
-> it ignores cycle of the first TRB in the segment and produces an event.
-> If subsequent TRBs are stale and match the wrong cycle state, the whole
-> ring is executed again - reliably triggered by keeping 2 URBs queued.
-> 
-> Regardless of cycle issues, the first event is always bogus - a canary
-> pattern written to the transfer buffer survives, while canary of the TD
-> which was passed silently is fully overwritten (short transfers appear
-> to mitigate this bug). The link target seems treated as chained to the
-> completed prior TD, although no chain bits exist anywhere on the ring.
+> ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, &ring->deq_seg);
 
-Could there have a been old chain bit set from previous cycle due to
-splitting last TD over the link? Does giving the Link TRB to HW immediately
-after the last TRB help? i.e. always call inc_enq_past_link() .
+Yes, that would be more future proof.
 
-I noticed that the buffer in that last TRB ended at exactly 64k boundary,
-and was also max packet aligned. Was this true for all those cases where
-event is lost?
+Right now it doesn't matter as dbc uses one segment rings
 
-> 
-> The bug doesn't affect drivers that only keep one URB queued at a time,
-> even if xhci-hcd is patched to call inc_enq_past_link() after queuing.
-> It seems to be triggered by fetching a TRB with current cycle from the
-> next segment. Keeping 800 URBs queued in advance and skipping ringing
-> the doorbell doesn't help, it looks like an internal race.
-> 
-> Multi-TRB TDs are also affected if they end before a link, but chained
-> links in multi-TRB TDs are handled correctly, including cycle toggle.
-> 
-> It seems this can be avoided by ensuring that no TD ends before a link.
-> If that's about to happen, insert a No-Op TRB to shift the TD one slot
-> forward so that it ends in the next segment. No solution exists yet for
-> cases when TD fragment alignment shortens the TD. If we fail to stop
-> the bug, prevent execution of stale URBs by adding a No-Op before the
-> next TD so that 2nd TRB of the segment can't be stale.
-
-Would force-splitting a TD over the link TRB then be an option?
-Requires original 'last' TRB buffer size to be over a max packet.
+Checking return value =! NULL before assigning ring->dequeue would also be good
 
 Thanks
 Mathias
