@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354571;
-	b=qaOTzbsSiO1btRVnQpWNgOOGadkouSCPLAz+AjL4/6aROyyWaMDYpdEuqmfL/XykGy6X
-	 bGItvBdyzkkjVocRNUvl4Z7PWU/WYGfaOPgTbPhyulf4+cMOQSAJHaZk9m1Ap7pBrhwoU
-	 VdKAvI4UooysR6ry6wMuMIR9s3Zrtv5iJCjBzVSNkJK0fJxeSX/YQMqFRJAO3MoGDrNp4
-	 PM+lPOpnS+Hx5y2W3W/wrAsOl+Db4O/Megewi/j7yxvRvcs+iPoyTDZxgvFbNZWuLRdmF
-	 Q2uL60lW3MLyuQvD8O40YYo98QquIOBkGuxVOI1C4fAv4SXkib7WYfnfJ0D9laUIQKQ==
+	t=1796354579;
+	b=k8DHmxpp6c2hnrMjI2rnEJZZDfKDCWrr0iAyJu16hcEfEf7Ke53v3EjGWK2uOEHbWcg1
+	 8RG8Xqz5bhd5Ak0JC5inIDjkTVvvnq21TeEDA1jD5bW5gaPl4unPWOAe6GUuiflI2l9Ah
+	 qx0B4b1CEkCmE9j+T8ppcRbenIR3gRschIjINnSAoIG7beNWkFRzcsBoVYTKSvE/ghLeO
+	 2uol33lm5/i9yTB73x36YIYo0XG9GsuWoWayIK0hR/2EJRQuzlT4L6OX7sCM0iMBNdnzg
+	 d92pYhhpjGz3yvQyl4K/vq1NlLzZZLEjl+BBeBx5oXfJf2hx1Oqq/vGsdnSxRIJdibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354579;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iPolqXbYjQ0w0B033yAyB9E2dSwWsE35OM8WoRDW5Vc=;
-	b=kpT6umnZK3Ue2Q254pgnqiaMc+ZCm31PGP7WPDs2fJXQm/t/PEfaSDpMSsRyHFO8nPgn
-	 GVUp9ou3TA3b+qKQvhHv6nSgYrzehS1jc8i9nOo/GOTMqqQrgp9YTmwFopVJ0bMHvR4nK
-	 N5o631dKty1H0t6VfSfYimdFj/HETsr+hs7I72v+aVzWFMK9oJLQ+OE6YJqg3MxVABWSv
-	 9yBFJ+wqen4oNoucwkVa1hwmMnM+nZK23DfAMiomrvYvZ5QKj3pb4MyZihNudO/vQzrDZ
-	 1LqGIIs461AZ/F1nWyzhrHoL+hNDqPWCtHtV7lasHqcwb5RIKe/pwOdQW2OhPZTRBtA==
+	bh=QQxITyk/RDrZesiBIHjgY3OA70zqoWhxWGsstpnisNY=;
+	b=jRgpBK+ZKG8OxQf5dbW+5vcEdPq6SL2NW9yHAZePblHdzZo64LMgI0oM8xJy0DiN7jmo
+	 z3cJqwkSEoFNfm7xadUhFFiktVCfgc2RCSsktbgAtC8YURSwd3sP8Pav8i6b3XTxBwwXf
+	 VYK/WVMBQhMj5Ug/9F/yf0lIZ91Q7CX0S/f9JZD7i88KkbFRMvGGxlZuB4NtxE+rPTzHm
+	 IVH5knWnIBu981XaI7Tjiq6jEfk2FFYKPJpSkZ76O4sKzI+/XQrl31eZkXjFGdRVtRNZC
+	 d7KPRwkVjrn+AZdqYnS78xtMtBLiTVhd56bdIRyd3fGmdqLRVtrkG/ypyppuHh+PE0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8RkHWch;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bReYK3KR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6E3606A32C;
-	Fri,  4 Dec 2026 03:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB0B606A32D;
+	Fri,  4 Dec 2026 03:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8RkHWch
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203F41F000CE;
-	Fri,  4 Dec 2026 03:22:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bReYK3KR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB611F000C2;
+	Fri,  4 Dec 2026 03:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354571;
-	bh=iPolqXbYjQ0w0B033yAyB9E2dSwWsE35OM8WoRDW5Vc=;
+	s=korg; t=1796354579;
+	bh=QQxITyk/RDrZesiBIHjgY3OA70zqoWhxWGsstpnisNY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N8RkHWchu8dYwp/+p7GJp4tcjS5X2twu10C+6jSbLIfu49oaiPnLtS1ov88X64OEI
-	 GCOB7y8X3+IWxfJ7DUV5g5uiSOPsb6bUzXS4oyUgrpsMaXHwKQq9tpul5Ur+ZnBfOV
-	 cEq4alAy0cZslQozjElna47aSZzBCi+CHMUw7PxU=
-Date: Thu, 3 Dec 2026 18:36:44 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Ayush Yaduvanshi <ayush37735@gmail.com>
-Cc: michal.pecio@gmail.com, thomas@winischhofer.net,
+	b=bReYK3KRmzlNqeZhEFE16nmDPjpo3IJNs5R3ytxEbTKgz3rbXsBr5QGxNbam6BhM9
+	 7zPkfqhQeF0glLyQiN9irWcd526nHZHtnEwUfOrWGKQ0gqtCYmYRh1KJdIhEN6W0Vo
+	 ejIEXxGrJtHWu+D/VrucakPf48AWuMp7H7x3NPT8=
+Date: Thu, 3 Dec 2026 18:37:24 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: Thomas Winischhofer <thomas@winischhofer.net>,
 	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] USB: sisusbvga: avoid prolonged initialization on
- failure
-Message-ID: <2026120304-remindful-pueblo-105d@gregkh>
-References: <20260907074308.109603-1-ayush37735@gmail.com>
+	syzbot+109061940215dd4b011e@syzkaller.appspotmail.com
+Subject: Re: [PATCH] usb: sisusbvga: stop early init on the first failed
+ transfer
+Message-ID: <2026120354-evacuee-scalping-fa24@gregkh>
+References: <20260923150754.31652-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,29 +57,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260907074308.109603-1-ayush37735@gmail.com>
+In-Reply-To: <20260923150754.31652-1-ngocthang2710.1999@gmail.com>
 
-On Mon, Sep 07, 2026 at 01:13:08PM +0530, Ayush Yaduvanshi wrote:
-> The USB core holds minor_rwsem while invoking a USB character
-> device's open callback. Avoid retrying graphics-device initialization
-> from open() and fail probe when early initialization fails.
+On Wed, Sep 23, 2026 at 10:07:53PM +0700, Nguyen Ngoc Thang wrote:
+> sisusb_probe() initializes the graphics device from within the hub's
+> enumeration work, i.e. with the parent hub's device lock held.
+> sisusb_do_init_gfxdevice() accumulates errors with "ret |=" and keeps
+> going after a failed transfer. If the device does not answer, every
+> remaining transfer sits out its full timeout (5s, retried 6 times), so
+> probe holds the hub lock for ~30s per access and about 10 minutes in
+> total. Anything that needs that lock, such as usbdev_open() and
+> usbdev_ioctl() on the root hub, is blocked for the duration and trips the
+> hung task detector.
 > 
-> Also stop sisusb_do_init_gfxdevice() after the first failed request.
-> Continuing initialization after a failed USB request causes additional
-> synchronous transfers and their retries against an unresponsive device.
+> Return on the first error instead. Also fold the three identical BAR
+> setup sequences into a helper and the leading magic writes into a table.
+> The sequence of accesses is unchanged when the device responds.
 
-When you say "also" that implies there should be multiple patches.
-Please split this up into a patch series.
+When you say "also" that means you need multiple patches.
 
-> v2:
-> Stop sisusb_do_init_gfxdevice() after the first failed USB request and
-> treat early initialization failure in probe() as a probe failure.
-> Remove the initialization retry from sisusb_open().
-> 
-> The exact v2 patch was tested by syzbot using the reported reproducer,
-> and the reproducer did not trigger the reported hang.
+> Reproduced with a raw-gadget device (0711:0550, six bulk endpoints that
+> never complete I/O) on dummy_hcd: opening the root hub blocked for 603s
+> before, 29s after.
 
-v2 stuff goes below the --- line, right?  Please fix this up.
+That's fine, you are giving the system a broken device, you get a broken
+system :)
 
 thanks,
 
