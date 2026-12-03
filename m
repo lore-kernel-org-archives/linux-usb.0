@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796260331;
-	b=GTvup08FKTpO17wgzZazklVG9EpZPpIsW9GwZThUSeH0NeTnJ5VHwYZOrpyM4jM8AFKO
-	 TM0shIJOIlYvbj/lt2DJbgCZ4z48tN45bOkn0sRjspZ/iYYZE345kwtdgnmdNKyhkMeEf
-	 gpDampe3p+aJpSFZedTuV19Lh9pegxCp8DRcTMT3JbhQokDwNpyFed4TBN9s1yR+NpMZS
-	 lLErjbo0jIaDjwV1QOonBPSlGHYCvhhqAbjXVqy2TMkhvbLhhg+YikYXkEdNcGGn+j/W4
-	 MJNr0hxs6Vay7HdsP7jhG/yCJCFtLHIOVbch1apLlpQvsx7mfDAGLg6jUdgQKt+7VHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Il79FhVud1YkTMIedF483X3vr6tUcvHlXNQp3a/mNlw=;
-	b=cz7CvPe6/cGPykhIMSme2nneFIlKvIxX1+JM4GezdWqiGnRROksEa0tBv7H98JhxTuvf
-	 fFyifln2G8uYMXviBQtB+AADRxbA3d498Y5ixB+Agp88U+KRF1eZwYwnleNtlo22Yx4fL
-	 ZEDRL94t8Yb9NyrU5zPmvuAjxtcfqo/Iobh7MCHkv47AV1YQfhZ6P1zgTNEW5kK35P+jY
-	 T9j9dj1EbkNfYbEZHem74kqdkg0X6lay+ouaGeurOtILm8JEhHtpIjlGJeMOE99DFQkSG
-	 zv+3EFc7K1xMVCLf2YYyb0VnbAooOWJkf0awBa4LqFwGC+RErNvUHR9Y9AA/Ci29OxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cC8vPbJ7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796263706;
+	b=W0jTgj69OUzycnO8aw9DlRHX1QVzSYPAdjLzTqLtzr7N2mYNKNWZeXJLYOHs7cOJoVwi
+	 89tfpKJoXN1uFzpVV6sQbaZNDkT3BKYfz+hDT3t0kh5eJW+2Q/vQMf2mw8ezZB8STjusj
+	 k53xF/WaLHwtkhv6mDBzhLRmXUTXLittUfN2lciyxGPqIzhtaC8BXV13bOvOLV2ud8cbW
+	 tEe7NUCUiZ7Y+n0xSYaObtbhOe2BbunJcws4Y0wT3Uv5pRefTEY3jw5ylQd7qIMG0I50w
+	 c/785ukhR//ak/edQQuAlgH/PVaCdHlX8EbcVuoaYeJE3GVDazEnwaG6S4yL+Cp9Ebw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263706;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	b=FKDrmgN5WKQT13t+KTIW0s4XlKaWLpEoQX/bn1mp0iD2YmPUzFrPsIjA4gbJohQ4f7Qp
+	 GX95+ZdjtWCx75RA2aPXIHL3EdvqzkpBmOZMzwxOTba88B1EKnFsI8R3aIC2Y3lcKkbsD
+	 G5yvlLd4UN53U6gSjC4keN8nccsbxEv7tzglWpJWXLHqqDI7Qe0gCXlvrfm2sFsQWTIrg
+	 xXQAIWbbuortWzqaPlMat7GkxpoOMG0chsqCPfErJbghKtGc+Zl6FOqZhRbJxikIkGLjA
+	 ZuLXAEycymfgQ/AGQlOpbbzjs9wLOt0A466WLB0RNOZpxjLLRiQ6a22D3n4Kz4sL5hQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C3F606A32C
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 01:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C3F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F005606A32C
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 02:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F005606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cC8vPbJ7
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so7535306f8f.0
-        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 17:12:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796260329; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P5Kwqi1UUb9sgHddlLs3cj7IKXQdF7gUsUPkDk/100fFBU2Pd49o7nK+y5JUgxNTF1
-         imN6/3w6fsqLILlaZsQ5n2HMNdRrqYqh9TqXu6WpnMOTvsoVklaOir259Z5nNckyp+ms
-         kfMtXHCAq3jzx9u4RVjtZYSGI/5DGj7YPV6o4ayjCx0PGQDJ0jkv5aE0fTZBnQJS0wyv
-         OF+gaRQIMqlcdiIxRK0ew31W3equfY87Y3L17DUHDuW2Z4an0jpysewpM98iD3sD/Lsl
-         Zi9ZiHH+UzHHVXZOQ6q+UpR4Ux8jwl1NaVunnhqlFlLmS+RtZSmISoTJdUYS83KUfUtr
-         utbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Il79FhVud1YkTMIedF483X3vr6tUcvHlXNQp3a/mNlw=;
-        fh=/XafWwXInU6xSAMitUKTVJtcnn7zkW/jx5Qszu7SSug=;
-        b=Q3iBJJTT4295+MESe796Nt0ey3JjvN9zj2D2kj0kxhn3sZZOwcEIKmk1FE2T8ZbM1e
-         uTqe7IOI6Hj2zvgde03Z6lI3NKNKJlqqPzYxUVmVAOyE3q2KnP8NdU0/9f1qq4baf2rP
-         bbtKJPMUAAs3XJMl8BM4OcONmH/zNDrsysZS1POR24E8eBP3W++QyFKm2d9p12j8DZSp
-         Z3P1uuLurNnW3N0oxVS9iIEm7b3ETww0gmHsflor21a9ZNSXhBf0KL03zWttCUm+2F9f
-         jaRmKxSb5Bb5SbXnn/WupVvCPyW7KUaPNSJfLAuU4ZfItk+1JYw+80hcSdCU9HLKIPR6
-         A66A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796260329; x=1796865129; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Il79FhVud1YkTMIedF483X3vr6tUcvHlXNQp3a/mNlw=;
-        b=cC8vPbJ7WcOeoi8c8GyxlUrIJyot5Pn3jj9kvmYA9A+72Rqp9MswsLIUU0bBxrZTKG
-         atfFL1i8m+pKJG6vnyI/9ky6sMBxqjXYzx55PWzU40IhkWE0V/3uwL33hKNCugrH3G5t
-         1EZuLFWbJYcD4/oT3z7bDzl7+70JljpBO4CTPNe4mRgL1n4zDZbQQsviTvHWVtTfpge+
-         2firzLkTTpB2Sd6V+7wG3nNQFGYF7qqWYqNB7s8OEZJjlQmaR3QFePm7yibe1Djldt30
-         o7TpfSVsxiX+cwptD1jn1kAY5ITzhgGfCexVSfhOPCjY6jM91UH7vVXf8luJjgQ/YM5D
-         QBgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796260329; x=1796865129;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Il79FhVud1YkTMIedF483X3vr6tUcvHlXNQp3a/mNlw=;
-        b=xUxh3hhBkccHzAqDTKZAvyeLrBzGZwAjzeSffbzwD2g+0/vXSpwatg90XgAatzwrGz
-         h3mkulggzkK8Uy4bKY4emD+YnvYFJO20XpO1jHLiLe6lAeiVwZg/Eoh3jlYAd3Lf2a2/
-         6j8b2vWxWxzshBHYDJlnxVW2f8yC/PfdfvABlRN+Yt2cLc0eFPDB9qtxAUTVozHDH1mK
-         U175r9YNBFxUq1mTdr73Qw58dk+75LvbVBjIPThocpE0LRXkhs4GsPYL0eCEewAVOL9X
-         rh6Z3JM8d4MMnPMZjzAPKKyInADbGyIoaMIWErIC27D/9LAXOBskI7x0INBlxhXtzVSz
-         m9Eg==
-X-Gm-Message-State: APuU4Z/mfv0Ezs4i2/wqCWJ3Zc5XPlJY1+IZ4kqBlwNpGdaXm9hzxY/l
-	8M5Z4VID1/IfVKD8K6/brUaxcaMqO2SFbgcseXwwCKa0S6etEPnlwCdQA0nBnNPW15TBlBkr951
-	abk4IvXVem4Fj8OxxjTBixCU79xiWh978BR4V6aYd
-X-Gm-Gg: AZFdTZeSP9i5vUvHgT7uA4JUnT3CuTY22prO+3Zb5OW7xCHNS0pb6/CD5GGtNk4Wewf
-	EmaZWXVjF2xemdh+U4KJQFxsyZS+5ODzPk+8ZG72Oud5xOXoa12KT2Zj8ZOCYR5kE9jgOWLzTQw
-	anTiOv55eK38YgwS6UhJgl4juofS765c5KbTNJAS+YRgFHxzkq5N0jZywTKOX69M/lFJIVdIObE
-	oq0N3aHfLJcGkhx35PWwdWXJ1jI7tmNAiOTQKboQey8CKj6PGbedhB6o+LEtNdihzDjChj38Da/
-	Nsvj2MDVnlqDvEh6kazO7ByGkNq0v6lwk4GVMBu3TbIoFjUQerXni77Mm/FmAUK/5IfmCI1Fn8A
-	fqywRuhl6W9IaO2kZ1/pmmtTHTjuv4H/jAU1F3O2kVGHE+UTdccEA2i/GZSCAeoqKTXycJvtUyh
-	Vlix30hEbaX/Hl
-X-Received: by 2002:a05:6000:4a03:b0:4ae:f6b2:9fa4 with SMTP id
- ffacd0b85a97d-4aef6b2a3b1mr69446461f8f.47.1796260328953; Wed, 02 Dec 2026
- 17:12:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796263700; bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jKdNF+wxmsrUF/9CSA3hB61WO2/4dgO3seEAgdN1KeyYnZiHn4XU1wFQ0Z0USu8ZJ
+	 h9QN+zuhDI7VrC2jtpyIJu48/eUCyBQUM06MW0whOFTTEFpVhlO5AASbsFYt7BW/1o
+	 PflzwaDY0iYrr1A6gHF8cXN3mkQyown4DDfUhOYI=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: Mu+Hfrw4jSMCskG3LciT+tEvOqKSFt3hMD/53FsOydrYS1mobHmaQB82SedfTZ
+	 xeDI65aODkvZcRHa/enT1Zhin2gSuH5h+7siTsIUyS5NdINkp9XaaBpYkXbNjIxxiFmJ5MPPrHJqI
+	 RE6OhkeedvDH5lMIr/0ZG9ojCm/IksqKshZYtjFmuN/E1j6BhAbeM+SdBn7ATWdBr7DG/MskaFQLA
+	 THOBeAuVu59JFpH/V4hrI41E3SybTL2iG8SD3VSodmRTE7XJCiyirrg6V3rwWs++TFFQhTMm8vcOM
+	 gkEm3Ir2P11M8xN1I+SegM8Swa2EKbFuKysv6MnSSi7a1kmCLP7+PJKobiWZ0zjqGjES6QWIOZ1LF
+	 nS1NldTi4Tq1QtDkjZYNrelIQgFz9cC8VZ6fMsgdRL9mhx8xxy0K+V8tyfuNPBWhmc/QW29/778Z/
+	 dlUYHQDyM0EHmQS6Em7rIO6/qFjv7xatwgTD+hMX/JDxa2UgQR9i20mncJhQ19Ghn9CENsOpZbgVs
+	 lnmuGqPcRYnItxCK6fya+/LameZv6gQ36qdyZkjUabUxb/nHRuGpmhvIW0zYjyPR/WM1MgDJQNB5v
+	 5XcKtEC5s7zmPFhDFqLAWhzcoPtRVqjBdcf1kB7mKMoXRtrd5B6kXPUAY8iofju5pOK/3E+/Qa2wF
+	 DtKEFJuVLp9lZe9OPcg1ky29hGrhUu+/rGjPfCOoSa5SYoWIQpLd+KqUeLNWLDAmDPE0QU/xpPFZ6
+	 cGcITghJWbREesctz+81hMBSjZEBfh+YJtLFoSEh0ypC0JLHIF7IRyXHiyPmX9idKuZILzy2KxtjW
+	 weZXKDZrPABLwWwYsxD3IBcTbJzPjM45Tbje60Eshzy21J5CtvdB/Dylp8J9yRmEosBnVVZfHMdBT
+	 OSTeElpRcAENTVOoqnexQoAFOud54zPcO4er1ytqyhrmGyETj1Mfp5rLpBcJ/68nG9N3+Bf8o8O23
+	 /hjJCZWu/1gSBalbtNPkzt0igWrl/p/TBGU/tDHlUgSbKuePvCgbbDODgDNdunSDF0nIsG7HyGrO2
+	 p7fUluWsUGlMXeGk1ixYuR+oxzXQAokcCfY5EnudJ4wydzXEVd9NQyzF7pFL2nxo8c+fER3mQJlPG
+	 Eyo=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?Um9iIEhlcnJpbmc=?=" <robh@kernel.org>, "=?utf-8?B?TGludXMgV2FsbGVpag==?=" <linusw@kernel.org>
+Cc: "=?utf-8?B?U3RlcGhlbiBCb3lk?=" <sboyd@kernel.org>, "=?utf-8?B?QnJpYW4gTWFzbmV5?=" <bmasney+clk@redhat.com>, "=?utf-8?B?SmVyb21lIEJydW5ldA==?=" <jbrunet+clk@baylibre.com>, "=?utf-8?B?S3J6eXN6dG9mIEtvemxvd3NraQ==?=" <krzk+dt@kernel.org>, "=?utf-8?B?Q29ub3IgRG9vbGV5?=" <conor+dt@kernel.org>, "=?utf-8?B?SGVpa28gU3R1ZWJuZXI=?=" <heiko@sntech.de>, "=?utf-8?B?UGhpbGlwcCBaYWJlbA==?=" <p.zabel@pengutronix.de>, "=?utf-8?B?RWxhaW5lIFpoYW5n?=" <zhangqing@rock-chips.com>, "=?utf-8?B?TGVlIEpvbmVz?=" <lee@kernel.org>, "=?utf-8?B?QmFydG9zeiBHb2xhc3pld3NraQ==?=" <brgl@kernel.org>, "=?utf-8?B?UmljaGFyZCBDb2NocmFu?=" <richardcochran@gmail.com>, "=?utf-8?B?VWxmIEhhbnNzb24=?=" <ulfh@kernel.org>, "=?utf-8?B?QW5kaSBTaHl0aQ==?=" <andi.shyti@kernel.org>, 
+	"=?utf-8?B?R3JlZyBLcm9haC1IYXJ0bWFu?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>, "=?utf-8?B?SmlzaGVuZyBaaGFuZw==?=" <jszhang@kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgV3U=?=" <david.wu@rock-chips.com>, "=?utf-8?B?UmFmYWVsIEouIFd5c29ja2k=?=" <rafael@kernel.org>, "=?utf-8?B?RGFuaWVsIExlemNhbm8=?=" <daniel.lezcano@kernel.org>, "=?utf-8?B?WmhhbmcgUnVp?=" <rui.zhang@intel.com>, "=?utf-8?B?THVrYXN6IEx1YmE=?=" <lukasz.luba@arm.com>, 
+	"=?utf-8?B?TWF4aW1lIENoZXZhbGxpZXI=?=" <maxime.chevallier@bootlin.com>, "=?utf-8?B?TWF4aW1lIENvcXVlbGlu?=" <mcoquelin.stm32@gmail.com>, "=?utf-8?B?QWxleGFuZHJlIFRvcmd1ZQ==?=" <alexandre.torgue@foss.st.com>, "=?utf-8?B?Vmlub2QgS291bA==?=" <vkoul@kernel.org>, "=?utf-8?B?TmVpbCBBcm1zdHJvbmc=?=" <neil.armstrong@linaro.org>, "=?utf-8?B?TWFuaXZhbm5hbiBTYWRoYXNpdmFt?=" <mani@kernel.org>, "=?utf-8?B?VGhpbmggTmd1eWVu?=" <Thinh.Nguyen@synopsys.com>, "=?utf-8?B?SmFlaG9vbiBDaHVuZw==?=" <jh80.chung@samsung.com>, "=?utf-8?B?U2hhd24gTGlu?=" <shawn.lin@rock-chips.com>, "=?utf-8?B?bGludXgtY2xr?=" <linux-clk@vger.kernel.org>, "=?utf-8?B?ZGV2aWNldHJlZQ==?=" <devicetree@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bWZk?=" <mfd@lists.linux.dev>, "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgtcG0=?=" <linux-pm@vger.kernel.org>, "=?utf-8?B?bGludXgtaTJj?=" <linux-i2c@vger.kernel.org>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgtbW1j?=" <linux-mmc@vger.kernel.org>, "=?utf-8?B?bGludXgtc3RtMzI=?=" <linux-stm32@st-md-mailman.stormreply.com>, "=?utf-8?B?bGludXgtcGh5?=" <linux-phy@lists.infradead.org>, "=?utf-8?B?bGludXgtdXNi?=" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,32 +71,40 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261202220649.4142702-1-jthies@google.com> <sashiko-outbox-246687@kernel.org>
-In-Reply-To: <sashiko-outbox-246687@kernel.org>
-From: Jameson Thies <jthies@google.com>
-Date: Wed, 2 Dec 2026 17:11:56 -0800
-X-Gm-Features: Aa3M54qVnihwQExzzHZk3yyOXrJlravAgWvjNyPvGapH9XDt4ZG3domtY_Ymomk
-Message-ID: <CAMFSARcBEKisH-HhHNuDNcuU_HEk5rxy0OANMye2jrQZ2suopw@mail.gmail.com>
-Subject: Re: [PATCH v1] usb: typec: ucsi: Enable notifications before
- registering connectors
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 10:08:16 +0800
+X-Priority: 3
+Message-ID: <tencent_CFD1DAAFB52980E65FA63981748425801305@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	<20261202164130.GA3326332-robh@kernel.org>
+In-Reply-To: <20261202164130.GA3326332-robh@kernel.org>
+X-QQ-mid: xmsezb41-0t1796263696tlqvvevjc
 
-> [Severity: Low]
-> Should this bug fix include a Fixes: tag for the commit that introduced
-> the ucsi_init() registration sequence:
->
->   Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+SGksCgo+IE9uwqBUaHUswqBPY3TCoDIyLMKgMjAyNsKgYXTCoDEyOjExOjA1QU3CoCswODAw
+LMKgQ3VuaGFvwqBMdcKgdmlhwqBCNMKgUmVsYXnCoHdyb3RlOgo+ID7CoEZyb206wqBDdW5o
+YW/CoEx1wqA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gPsKgCj4gPsKgU3VwcG9ydMKgUkszNTcy
+wqBwaW5tdXgswqBiaWFzLMKgZHJpdmUtc3RyZW5ndGgswqBhbmTCoFNjaG1pdHTCoGNvbnRy
+b2xzLgo+ID7CoEVuYWJsZcKgaW5wdXTCoGJ1ZmZlcnPCoGR1cmluZ8KgbXV4wqBjaGFuZ2Vz
+wqBmb3LCoHRoZcKgUkdNSUnCoHJlY2VpdmXCoGNsb2Nrcy4KPiA+wqAKPiA+wqBTaWduZWQt
+b2ZmLWJ5OsKgQ3VuaGFvwqBMdcKgPDE1Nzk1Njc1NDBAcXEuY29tPgo+ID7CoC0tLQo+ID7C
+oMKgZHJpdmVycy9waW5jdHJsL3BpbmN0cmwtcm9ja2NoaXAuY8KgfMKgMjMwwqArKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKystCj4gPsKgwqBkcml2ZXJzL3BpbmN0cmwv
+cGluY3RybC1yb2NrY2hpcC5owqB8wqDCoMKgMcKgKwo+ID7CoMKgMsKgZmlsZXPCoGNoYW5n
+ZWQswqAyMzDCoGluc2VydGlvbnMoKykswqAxwqBkZWxldGlvbigtKQo+IAo+IAo+ID7CoEBA
+wqAtNDI5Niw2wqArNDUwMyw3wqBAQMKgc3RhdGljwqBjb25zdMKgc3RydWN0wqBwaW5jb25m
+X29wc8Kgcm9ja2NoaXBfcGluY29uZl9vcHPCoD3CoHsKPiA+wqDCoAo+ID7CoMKgc3RhdGlj
+wqBjb25zdMKgc3RydWN0wqBvZl9kZXZpY2VfaWTCoHJvY2tjaGlwX2JhbmtfbWF0Y2hbXcKg
+PcKgewo+ID7CoMKgIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAsZ3Bpby1iYW5rIsKg
+fSwKPiA+wqArIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAscmszNTcyLWdwaW8tYmFu
+ayLCoH0sCj4KPiBUaGlzIG5vdyB3YXJucyBhcyB1bmRvY3VtZW50ZWQgaW4gbGludXgtbmV4
+dCBiZWNhdXNlIHRoZSBHUElPIGJpbmRpbmcKPiBjaGFuZ2UgaGFzIG5vdCBiZWVuIHBpY2tl
+ZCB1cC4KClNvcnJ5IGFib3V0IHRoYXQuIEknbGwgcmVzZW5kIHRoZSBSSzM1NzIgR1BJTyBi
+aW5kaW5nIHBhdGNoIHJpZ2h0IGF3YXkuCgpCZXN0IHJlZ2FyZHMsCkN1bmhhbyBMdQo=
 
-I'll add a Fixes tag in v2.
-
-> [Severity: Medium]
-> Can ucsi_connector_change() observe ucsi->ntfy with
-> UCSI_ENABLE_NTFY_CONNECTOR_CHANGE set while ucsi->connector is still
-> NULL?
-
-This is a good catch, I'll address this in v2.
-
-- Jameson
