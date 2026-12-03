@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355814;
-	b=XJsI4GUfBpUQl+9NnTekU+o0NoELpzqsqGex8iyEriVR6SAIIcvwvR7l6mZJzEdY+/Q9
-	 q2p4ixTPWsffKY3m8hq+49C8dmmGJXPVYTjNS/a+XY3EA1zGsHDyJGpzec06MSq3fy/WB
-	 GJhJ5XqOx4nI61+TW1SBthNxDgBFL1PvbJaiScfiimucZ2l6PK5rEJdr4Y598bitbZ8X3
-	 jlNJ+NDtd/Z/x4elOxA3OsVRtxYLuJkYojRrG4MjW6eoxWucZXqCzbCk8inmO1YeYJ42M
-	 5m+7pGHOrEhIkvf6ctykoBwAbrO+3A2pAuB/5XNne56UgmvCNtvaujZfSuSD7VfWZVQ==
+	t=1796355822;
+	b=rInu11Wrw2AGRYuGgVvBZt0j4EE6pHDs1tkTBgpj6OHG/EPMV2S9MYhKqlu5R7Csv1Gz
+	 92nbuHGjFzN9xs/pd1n3GHDPdOl6BrtmBe7SC0pCevUTejNKv0DcGExbxokwYTndM1JOV
+	 1c2j7CTnSzY8cwzOrtW48jZ1XoQQedvqSWEll1g8vip4IpfRQRo1lXTYFUA4DaSXkKxPo
+	 Fe4woQed7azJ3LgdxflpyU77W3WYiuHxLfbSwsKhDf733LZ6AuNYVFNT7N0zwL5HqJ576
+	 9C8ZRQs4qZ6NEGwn/0IRkiCefySg8pge1nVR4bFm2LRC9LfyGLVjdwH0DwZ6Onyddrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355822;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BnmTfmYF43x/Kl6EhTWQOyKM3kd9B65CQmOrIh2yFnY=;
-	b=0hfhiRwm09mzjQJD/X/daWbl4HMmr/6CIgav4L/uayopFmClvoF51omEkGMHTFng1+Gq
-	 wniXjrFkgBsf8XNXe7p+qSrID1cwTVlreDqhcLpsGTHAPI6PbMnc+w5w/4paPq11K38fr
-	 g+wQvwF2vWWXFrbBS9enrbOu1CAAIsqLnwHB8Xmr+khPAuC4UHIu6mUevKDvPrpY1LblP
-	 ysneUfQsnNxYy0WBfJpfpmFFzG2BVikkmGGsGlUuhTb0ahJLIbrnLJuhXFr4j6ToML6aP
-	 BmCHuRHHTBZQYVcwcgTlGj9lLE2Mh68PF7jfGCI5/Azc95YLWp3bI4s118VSOzxg1Qw==
+	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
+	b=zsyp++oaoIMGQukq0mTB9zIhVwz9PgJ4QeXOcTQ0NhRPHlpxRgM6NzLipIw9cOyLbnsz
+	 xF0h92wu147fdAVfMdDFE/6SeH0kn9J10lkM8MpF09hwVZwxLtFEjfPrJarHZCIkAiuDG
+	 DVNFsYZAAZ7f0jc9jYE23/smujiDmVC+X96fS8JzPSK2+aXRb4s741p1K4of1W430KxLt
+	 S7+Dkr0abzgPgas7ZoUwF6LbAz/w+6AVKR655CcFxsDC+YJAaSuH2Kti7JQ0OgRgcDZ65
+	 lM8I7GLuVdhujjbfSj0N2Kpk/NfDxTekSOe1HYZoAeLc5CnBxCmEgqY7Ah9IES7pDgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryezXTwt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83C7606A322
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 03:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308B1606A322;
+	Fri,  4 Dec 2026 03:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryezXTwt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD68D1F000C2;
-	Fri,  4 Dec 2026 03:43:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C4C1F000CE;
+	Fri,  4 Dec 2026 03:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355814;
-	bh=BnmTfmYF43x/Kl6EhTWQOyKM3kd9B65CQmOrIh2yFnY=;
+	s=korg; t=1796355821;
+	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ryezXTwtSoGmhiCNRSx1JOppENvMYojMZsJAvJieH9nvgJsJLZfBdxYqkEocCudM+
-	 UvsmE6GVkcj4l7xBW2hu8qSd8Xa1SeSLRI54IpjXod183g28VV+22KlqUr2+huSH+b
-	 SW/4KaPT3hLyefnYwPgO5otX8gB4ktc75MpCslJY=
-Date: Thu, 3 Dec 2026 22:51:05 +0100
+	b=WWeh7xq6mhaTNrDprlSefoZ++445AgIOdK9iS6piR+hDV+eva8+aqwlHKwsr5PacO
+	 pKTtX1votPP5ffVwaFSv/tz0+FnaXTWuoO9phV2InKg8rSvMCaUmVu9Gsl5kOFzkj9
+	 eZS9vrt4QQ9xi8hOO4vy8l26OgiF7GwJwUwIgaZ8=
+Date: Thu, 3 Dec 2026 22:52:26 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shuai Liu <847807867@qq.com>
-Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
-	syzbot+592c653b056459925299@syzkaller.appspotmail.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: uac1_legacy: fix double-close of sound
- device files
-Message-ID: <2026120350-turbine-dividend-01a7@gregkh>
-References: <20261123134853.1589732-1-847807867@qq.com>
- <tencent_574ADC21A5DB586EE40F9BE6714DC5382609@qq.com>
+To: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Peter Chen <peter.chen@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: Re: [PATCH v10 3/7] usb: misc: qcom_eud: add per-path High-Speed PHY
+ control
+Message-ID: <2026120309-papyrus-dipper-1f68@gregkh>
+References: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
+ <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,111 +64,253 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_574ADC21A5DB586EE40F9BE6714DC5382609@qq.com>
+In-Reply-To: <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
 
-On Tue, Nov 24, 2026 at 04:34:55PM +0800, Shuai Liu wrote:
-> syzbot reports:
+On Mon, Nov 23, 2026 at 10:28:43AM -0800, Elson Serrao wrote:
+> EUD hardware can support multiple High-Speed USB paths, each routed
+> through its own PHY. The active path is selected in hardware via the
+> EUD_PORT_SEL register. As a High-Speed hub, EUD requires access to
+> the High-Speed PHY associated with the active path. To support this
+> multi-path capability, the driver must manage PHY resources on a
+> per-path basis, ensuring that the PHY for the currently selected
+> path is properly initialized and powered.
 > 
->   VFS: Close: file count is 0 (f_op=snd_ctl_f_ops)
->   kernel BUG at fs/open.c
->   ...
->   Call Trace:
->    filp_flush+0x...
->    filp_close+0x...
->    gaudio_close_snd_dev
->    gaudio_cleanup
->    f_audio_bind
->    usb_add_function
+> This patch restructures the driver to implement per-path PHY management.
+> The driver now powers the appropriate PHY based on the selected and
+> enabled UTMI path, ensuring correct operation when EUD is enabled.
 > 
-> gaudio_close_snd_dev() closes the control/playback/capture device
-> files but does not clear the file pointers afterwards, so it is not
-> idempotent.  gaudio_cleanup() is invoked both from the f_audio_bind()
-> failure path and from f_audio_free().  When a bind attempt fails after
-> gaudio_setup() has opened the sound device files (e.g. because
-> usb_ep_autoconfig() cannot find an isochronous endpoint), the files
-> get closed while audio_opts->bound stays true and the stale file
-> pointers remain set.  A subsequent bind of the same function instance
-> skips gaudio_setup() and closes the already freed struct files again,
-> triggering the file count corruption check in filp_flush().
+> Historically, EUD appeared to work on single-path systems because the
+> USB controller kept the PHY initialized. However, EUD is designed to
+> operate independently of the USB controller and therefore requires
+> explicit PHY control for proper operation.
 > 
-> Make gaudio_close_snd_dev() clear the file pointer (and the PCM
-> substream) after each close, and reset audio_opts->bound to false on
-> the bind failure path so that a subsequent bind reopens the sound
-> devices instead of reusing stale ones.
-> 
-> Verified with a QEMU setup (dummy UDC provides no isochronous
-> endpoints, so every bind fails): without the patch the second bind
-> attempt hits "VFS: Close: file count is 0 ... kernel BUG at
-> fs/open.c"; with the patch ten consecutive bind attempts complete
-> cleanly.
-> 
-> Reported-by: syzbot+592c653b056459925299@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=592c653b056459925299
-> Fixes: f3a3406b3f56 ("usb: gadget: f_uac1: convert to new function interface with backward compatibility")
-> Signed-off-by: Shuai Liu <847807867@qq.com>
+> Reviewed-by: Peter Chen <peter.chen@kernel.org>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
 > ---
-> Changes in v2:
->  - add Fixes tag: f3a3406b3f56 converted f_uac1 to the new function
->    interface and made gaudio_cleanup() run on every bind failure and
->    instance free, which opened the double-close window fixed here
->    (before that commit gaudio_setup()/gaudio_cleanup() were module
->    init/exit and could only run once).
+>  Documentation/ABI/testing/sysfs-driver-eud |   3 +-
+>  drivers/usb/misc/qcom_eud.c                | 129 ++++++++++++++++++++-
+>  2 files changed, 130 insertions(+), 2 deletions(-)
 > 
->  drivers/usb/gadget/function/f_uac1_legacy.c |  1 +
->  drivers/usb/gadget/function/u_uac1_legacy.c | 14 +++++++++++---
->  2 files changed, 12 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
-> index 7c8d60c7e87d1..56b9cf8fbe92e 100644
-> --- a/drivers/usb/gadget/function/f_uac1_legacy.c
-> +++ b/drivers/usb/gadget/function/f_uac1_legacy.c
-> @@ -790,6 +790,7 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+> diff --git a/Documentation/ABI/testing/sysfs-driver-eud b/Documentation/ABI/testing/sysfs-driver-eud
+> index fb927a003596..f20b82b5a38a 100644
+> --- a/Documentation/ABI/testing/sysfs-driver-eud
+> +++ b/Documentation/ABI/testing/sysfs-driver-eud
+> @@ -20,7 +20,8 @@ Description:
+>  		  primary   - Primary USB port
+>  		  secondary - Secondary USB port
 >  
->  fail:
->  	gaudio_cleanup(&audio->card);
-> +	audio_opts->bound = false;
->  	return status;
->  }
+> -		Writing any other value returns -EINVAL.
+> +		Writing any other value returns -EINVAL. Writing a port
+> +		not supported on the current platform returns -EOPNOTSUPP.
 >  
-> diff --git a/drivers/usb/gadget/function/u_uac1_legacy.c b/drivers/usb/gadget/function/u_uac1_legacy.c
-> index 01016102fa172..f074804bba59a 100644
-> --- a/drivers/usb/gadget/function/u_uac1_legacy.c
-> +++ b/drivers/usb/gadget/function/u_uac1_legacy.c
-> @@ -259,18 +259,26 @@ static int gaudio_close_snd_dev(struct gaudio *gau)
+>  		The attribute is writable only while EUD is disabled.
+>  		Writing it while EUD is enabled returns -EBUSY. Reading
+> diff --git a/drivers/usb/misc/qcom_eud.c b/drivers/usb/misc/qcom_eud.c
+> index 3e4647acd5aa..037b074318a5 100644
+> --- a/drivers/usb/misc/qcom_eud.c
+> +++ b/drivers/usb/misc/qcom_eud.c
+> @@ -11,6 +11,8 @@
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+> +#include <linux/of_graph.h>
+> +#include <linux/phy/phy.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/slab.h>
+>  #include <linux/sysfs.h>
+> @@ -40,26 +42,84 @@ static const char * const eud_port_names[] = {
+>  	"secondary",
+>  };
 >  
->  	/* Close control device */
->  	snd = &gau->control;
-> -	if (snd->filp)
-> +	if (snd->filp) {
->  		filp_close(snd->filp, NULL);
-> +		snd->filp = NULL;
+> +struct eud_path {
+> +	struct eud_chip		*chip;
+> +	struct phy		*phy;
+> +	u8			num;
+> +};
+> +
+>  struct eud_chip {
+>  	struct device			*dev;
+>  	struct usb_role_switch		*role_sw;
+>  	void __iomem			*base;
+> +	struct eud_path			*paths[EUD_MAX_PORTS];
+>  	phys_addr_t			mode_mgr;
+>  	unsigned int			int_status;
+>  	int				irq;
+>  	bool				enabled;
+>  	bool				usb_attached;
+> +	bool				phy_enabled;
+>  	u8				port_idx;
+>  };
+>  
+> +static int eud_phy_enable(struct eud_chip *chip)
+> +{
+> +	struct phy *phy;
+> +	int ret;
+> +
+> +	if (chip->phy_enabled)
+> +		return 0;
+> +
+> +	phy = chip->paths[chip->port_idx]->phy;
+> +
+> +	ret = phy_init(phy);
+> +	if (ret) {
+> +		dev_err(chip->dev, "Failed to initialize USB2 PHY for port %u: %d\n",
+> +			chip->port_idx, ret);
+> +		return ret;
 > +	}
->  
->  	/* Close PCM playback device and setup substream */
->  	snd = &gau->playback;
-> -	if (snd->filp)
-> +	if (snd->filp) {
->  		filp_close(snd->filp, NULL);
-> +		snd->filp = NULL;
-> +		snd->substream = NULL;
+> +
+> +	ret = phy_power_on(phy);
+> +	if (ret) {
+> +		dev_err(chip->dev, "Failed to power on USB2 PHY for port %u: %d\n",
+> +			chip->port_idx, ret);
+> +		phy_exit(phy);
+> +		return ret;
 > +	}
+> +
+> +	chip->phy_enabled = true;
+> +
+> +	return 0;
+> +}
+> +
+> +static void eud_phy_disable(struct eud_chip *chip)
+> +{
+> +	struct phy *phy;
+> +
+> +	if (!chip->phy_enabled)
+> +		return;
+> +
+> +	phy = chip->paths[chip->port_idx]->phy;
+> +
+> +	phy_power_off(phy);
+> +	phy_exit(phy);
+> +	chip->phy_enabled = false;
+> +}
+> +
+>  static int enable_eud(struct eud_chip *priv)
+>  {
+>  	int ret;
 >  
->  	/* Close PCM capture device and setup substream */
->  	snd = &gau->capture;
-> -	if (snd->filp)
-> +	if (snd->filp) {
->  		filp_close(snd->filp, NULL);
-> +		snd->filp = NULL;
-> +		snd->substream = NULL;
+> -	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
+> +	ret = eud_phy_enable(priv);
+>  	if (ret)
+>  		return ret;
+>  
+> +	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
+> +	if (ret) {
+> +		eud_phy_disable(priv);
+> +		return ret;
 > +	}
+> +
+>  	writel(EUD_ENABLE, priv->base + EUD_REG_CSR_EUD_EN);
+>  	writel(EUD_INT_VBUS | EUD_INT_SAFE_MODE,
+>  			priv->base + EUD_REG_INT1_EN_MASK);
+> @@ -76,6 +136,8 @@ static int disable_eud(struct eud_chip *priv)
+>  		return ret;
 >  
+>  	writel(0, priv->base + EUD_REG_CSR_EUD_EN);
+> +	eud_phy_disable(priv);
+> +
 >  	return 0;
 >  }
+>  
+> @@ -131,6 +193,10 @@ static ssize_t port_store(struct device *dev, struct device_attribute *attr,
+>  	if (port < 0)
+>  		return port;
+>  
+> +	/* Check if the corresponding path is available */
+> +	if (!chip->paths[port])
+> +		return -EOPNOTSUPP;
+> +
+>  	/* Port selection must be done before enabling EUD */
+>  	if (chip->enabled)
+>  		return -EBUSY;
+> @@ -228,8 +294,54 @@ static void eud_role_switch_release(void *data)
+>  	usb_role_switch_put(chip->role_sw);
+>  }
+>  
+> +static int eud_init_path(struct eud_chip *chip, struct device_node *np)
+> +{
+> +	struct device_node *controller_node;
+> +	struct eud_path *path;
+> +	u32 path_num;
+> +	int ret;
+> +
+> +	ret = of_property_read_u32(np, "reg", &path_num);
+> +	if (ret) {
+> +		/* Legacy DT uses 'ports' node without 'reg' property; treat as path 0 */
+> +		if (of_node_name_eq(np, "ports"))
+> +			path_num = 0;
+> +		else
+> +			return dev_err_probe(chip->dev, ret, "unexpected child node '%s'\n",
+> +					     np->name);
+> +	}
+> +
+> +	if (path_num >= EUD_MAX_PORTS)
+> +		return dev_err_probe(chip->dev, -EINVAL, "invalid path number: %u (max %d)\n",
+> +				     path_num, EUD_MAX_PORTS - 1);
+> +
+> +	path = devm_kzalloc(chip->dev, sizeof(*path), GFP_KERNEL);
+> +	if (!path)
+> +		return -ENOMEM;
+> +
+> +	path->chip = chip;
+> +	path->num = path_num;
+> +
+> +	controller_node = of_graph_get_remote_node(np, 0, -1);
+> +	if (!controller_node)
+> +		return dev_err_probe(chip->dev, -ENODEV,
+> +				     "failed to get controller node for path %u\n", path_num);
+> +
+> +	path->phy = devm_of_phy_get_by_index(chip->dev, controller_node, 0);
+> +	of_node_put(controller_node);
+> +
+> +	if (IS_ERR(path->phy))
+> +		return dev_err_probe(chip->dev, PTR_ERR(path->phy),
+> +				     "failed to get PHY for path %d\n", path_num);
+> +
+> +	chip->paths[path_num] = path;
+> +
+> +	return 0;
+> +}
+> +
+>  static int eud_probe(struct platform_device *pdev)
+>  {
+> +	struct device_node *np = pdev->dev.of_node;
+>  	struct eud_chip *chip;
+>  	struct resource *res;
+>  	int ret;
+> @@ -258,7 +370,22 @@ static int eud_probe(struct platform_device *pdev)
+>  		return -ENODEV;
+>  	chip->mode_mgr = res->start;
+>  
+> +	for_each_child_of_node_scoped(np, child) {
+> +		ret = eud_init_path(chip, child);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	/* Primary path is mandatory. Secondary is optional */
+> +	if (!chip->paths[0])
+> +		return dev_err_probe(chip->dev, -ENODEV, "primary path not found\n");
+> +
+>  	chip->port_idx = readl(chip->base + EUD_REG_PORT_SEL) & EUD_PORT_SEL_MASK;
+> +	if (!chip->paths[chip->port_idx]) {
+> +		dev_info(chip->dev, "secondary path not available, falling back to primary\n");
+> +		chip->port_idx = 0;
+> +		writel(chip->port_idx, chip->base + EUD_REG_PORT_SEL);
+> +	}
+>  
+>  	chip->irq = platform_get_irq(pdev, 0);
+>  	if (chip->irq < 0)
 > -- 
-> 2.43.0
+> 2.34.1
+> 
 > 
 
-Does not apply to my usb-testing branch.  Can you rebase and resend?
+This patch doesn't apply to my usb-testing branch.  Can you rebase and
+resend?
 
 thanks,
 
