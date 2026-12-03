@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282810;
-	b=nnjjNz3HGs6o8IbPtd3EjVGPVNM9vtGKa2jvAkDAgTuY4zIa+6+82HnOuNEH7LloWdFU
-	 WSBuwroJg8TSYRjNlq6NPdGS/PBRFBGuTiZv3+5ZC4trwCAknegWzYvXvJwP1f83C+DAg
-	 N0dtiQMvof2X9xuOPHZc72IgztPmv0PdUTIo3BMIDyH3t3cTW1G2ptDkTPGTbYRXp1L5d
-	 Nh0xQvkM5boTJfUDA4ErAMbvQFuTXIJI8ICpVXT987+5STuvFPqF+OBCytAY2OBGmayzd
-	 lBmCbBeifXnHvgjFoHfHNOoF3OA9FGnRK2JX+L+p81adWMYLhVsgo/74HHhvJd5TvEA==
+	t=1796284257;
+	b=NM0cWPJxEY4FMnMYObCOGjEXjOdfgG3Ehn/AHu1s/eKHzR/ob8LsJb8XNu52uUNXgYlL
+	 j9XZy0rp5URXP7nA42jDijdQcxQuRlvgQl2FnXLwAEIhusePIo3lhRA+0CV9ocH8JcHt9
+	 pVsCyfepbJRGvngREvgyRWX5At2lnyYD0qwEBE8gv5Yd8Oy/eR57+Biepy/Iw4nRThB/R
+	 b3LZtTqkk0gWk9dbQmMYitw4toSfc1IeQ4+bN78351Sz+F/KtJ6K/13GU1t1dahdtYp4s
+	 mdZp132TFNt/ZKcq66av47tFhvvKI+AC+kAisV3IDfM+W0qhIsUL9MLG437TIakB2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282810;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=9lGD8fTsnj+2EVLhb1EgHOs4rq9mNF3IxegfgZCu1cU=;
-	b=jiPf00/2Kpg4MLv3vgOPJyspaJ8DukrfXPhe6+CNjhhVCXcjYQBrU0X6cFdWCTLHnozG
-	 f5K0tY+x5wowmI3r6YZurN8CiAxU6vY1muI40VjPfy75RAiEL/3QbqV+1Z9LALGot/iWa
-	 /XPD28+0lb6m+VfVSjOFnVefuWhgGEbR6Wx2iEJ//I7tALH9XvkPqRCKW13cjyA+JtwcW
-	 3zxE6YmiqeW+8eKS5pY1qM+95aXutNcG2uRSA0CLWGZJNX55P62jDFPMDYJ+PMzQyyYJC
-	 lfYSJweEl1T4zePLhVZJ+Pk+JOp+BnvH1z1NGY8TVi6kjrfxJ/TkOsE/bSg//02m9UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284257;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=q5B08eLM+zO5NOj1lHNOTYaq5U0XcUtjuhdZ5bC2ENI=;
+	b=yznQ8GwHCyJYBpUOytrKbEiX37vETCHuU9btZGwTi26zzPoaofomIVrlflnIB31he66O
+	 i4mDWYtzCvtDSYqVvYMsWSlwGQ1Oz3cWauiDGIvbsQKT2AE4wxp/+wEfF5Bzemmv6rMo3
+	 AAWmsgxBaObav9SqHD9RMuHQLZnQoUfp7LYKlSmc9+gl1JJJmHUNk2aEYq5weT1ggyTUo
+	 lyH/OzzxKOd7dwc0XIzy6CiXE+gCNN4d5OJkC/t0R079jUtdRe88LIhYV6MvdrFcl6klq
+	 Xqjya00FXOcJ7cdybGU/lNxAfcq/yFQrFD/POv96TmXvcMYXd/Ic9kpaQJnEy3zH84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FagfC+Sq;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F214C606A32C;
-	Thu,  3 Dec 2026 07:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F214C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 15:26:47 +0800
-Received: from mail.aspeedtech.com (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 3 Dec 2026 15:26:47 +0800
-From: Joe Wang <joe_wang@aspeedtech.com>
-To: TAKANO Mitsuhiro <takano32@gmail.com>
-CC: Neal Liu <neal_liu@aspeedtech.com>, Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Joel Stanley
-	<joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen
-	<ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-usb@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] usb: gadget: aspeed_udc: validate pointers before dereferencing in ast_udc_ep_enable()
-Date: Thu, 3 Dec 2026 15:26:47 +0800
-Message-ID: <20261203072647.3026031-1-joe_wang@aspeedtech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261128-b4-aspeed-udc-ep-enable-null-v1-1-26e41e0cd96b@gmail.com>
-References: <20261128-b4-aspeed-udc-ep-enable-null-v1-1-26e41e0cd96b@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E3D606A322
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 07:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E3D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FagfC+Sq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 77CB5C2AC52
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 07:51:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2ACB6604ED;
+	Thu,  3 Dec 2026 07:50:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C2B1411EA19FE;
+	Thu, 03 Dec 2026 08:50:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796284254; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=q5B08eLM+zO5NOj1lHNOTYaq5U0XcUtjuhdZ5bC2ENI=;
+	b=FagfC+Sqj5DbCsO4oQgYzCi6DLZoOIuVMzwIupd9/dWu4XJ7+Qifb7YH3IPmi3mxS3Rl07
+	9JvdGD+YszOluxipV2O5wgTjAqHiAoOO8fVrO+fJ9p9Y1/+M47C9iitx/60HXdiIo/L7uj
+	G6DEHTKMcwC96qjj7cBtGPxDi4VeeTp2wmUQVtpiaAVQn6qWLIcRMjnJyMb3EUuheVN7Yk
+	S6oOgJ1P/dCzYY6m79l/30Mty/JlI5dpU6YHK1TZvIwVj/quL4OzIPZXQjBN37YmRuO93k
+	u+3IlPd8E24zr7tAzav5QmqR1mB03BeNcU3QSyf6R1YX1/tyBMfdT918Psvy4Q==
+Date: Thu, 3 Dec 2026 08:50:52 +0100
+From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: linux-usb@vger.kernel.org, Mathias Nyman <mathias.nyman@intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: Re: [PATCH] usb: xhci-plat: mvebu: restore MBus windows on resume
+Message-ID: <axEfRZo_9xN1lABq@windsurf>
+References: <20261203053651.928611-1-rosenp@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,27 +67,35 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203053651.928611-1-rosenp@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Takano,
+On Wed, Dec 02, 2026 at 09:36:51PM -0800, Rosen Penev wrote:
+> The Armada 375/38x xHCI reaches DRAM through MBus decoding windows in
+> its second register block. They are only programmed from ->init_quirk()
+> at probe time. On boards that lose SoC power in suspend-to-RAM, the
+> windows read back as zero on resume, so the controller has no path to
+> memory and its DMA fails.
+> 
+> The AHCI and mvneta drivers on the same SoCs already reprogram their
+> windows on resume. Do the same here by using the existing MBus setup
+> as ->resume_quirk(), which xhci_plat_resume_common() calls before
+> xhci_resume(). Reprogramming is idempotent, so it is also safe when
+> power was kept.
+> 
+> Fixes: 973747928514 ("usb: host: xhci-plat: add support for the Armada 375/38x XHCI controllers")
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 
-> In ast_udc_ep_enable(), desc and ep are dereferenced in local variable
-> initializers (usb_endpoint_maxp(desc), ep->udc, and usb_endpoint_num(desc))
-> before checking whether _ep or desc is NULL. In addition, the error path
-> calls EP_DBG(ep, ...), which dereferences ep->udc and ep->ep.name when
-> AST_EP_DEBUG is enabled.
+Seems reasonable, so:
 
-Thanks for the patch, but I don't think this change is needed.
+Reviewed-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 
-ast_udc_ep_enable() is only reached through ep->ops->enable(), and the
-only caller of that is usb_ep_enable() in udc/core.c. usb_ep_enable()
-already dereferences ep (ep->enabled) before the call, and it returns
--EINVAL with a WARN if ep->desc is NULL or its maxpacket is 0, so _ep
-and desc can never be NULL by the time ast_udc_ep_enable() runs.
+Thanks!
 
-Because of that there is no NULL dereference to fix here, and the
-Fixes: tag does not apply.
-
-Thanks,
-Joe Wang
+Thomas
+-- 
+Thomas Petazzoni, co-owner and CEO, Bootlin
+Embedded Linux and Kernel engineering and training
+https://bootlin.com
