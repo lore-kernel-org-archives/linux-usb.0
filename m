@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323037;
-	b=uYV+c/wk5pMIB0dgKU8mv+TtSkzMYuIdudKfFQ0RjkfR7xaTmlbayoz+jts+2lknBkO2
-	 GQyk+7BilqGC1ThKyEJbHHzyQbEODOl5BNLpEB5IPUAwAWcyZYRIUbJnshQ6lJXJkFwOz
-	 Qj8AFvFhTt2PLx+kmPJyUKVsTcBMQFEP2bMOczJUXvoZdcf9Mr4U+ISJa6Bnwm5JRKv0X
-	 Cc8eGVX8yBEwKAjUObQ3dgkNaXQZoh0ASkKcUZb1D4kl5+ztC+20qopguzDHuWhPtwtUp
-	 MGsupIF70GdjuNkBjA38uZQBzb3ZRjIxSGZdLhDpxd0fh7Fe9Eyac6EXmQqxnkPNB4g==
+	t=1796323530;
+	b=3xXKnYL7A6CjbBd5L14rFl0ob/fWDz9jW08wPWFrp5r4P4HW7s6t7vXYYBJ78jtMap4c
+	 6ZQk5lBSISHuXHcA0uxkm4Fy4EqUZA6Nnf0xD3dbEeplrXE3n1tW7z1STQJQYtjHJ1WF6
+	 +v1ftwkWcgOeA0a2ljJ37e4oWWtQVsaofwt6dMFcFIO/cHQieWxbZAKTFQqLPTCjR4cDX
+	 Me5efo7NUprOlfa7eSAEXNyrlG3kk77yvxzAyWbhohdgz1ltLzV3SnvHkwaK9lm5HtSCn
+	 1r/vhzsnJ0CGo7YXTSnlILW3ptslydX3jshXOkf1MxouCQXysSGpfuvsQwEsOPQAxIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323037;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ohDDn14YSOKWx5iIvRJD8e6YIfjHV5YO0IDKi5zfiDk=;
-	b=lckXbg0067i0cp2vSAQGmbUUdDW0jkynotrXIa7deI+Emzl2P9uopnXfegWdMKEsgi4J
-	 XyakMw0bxI8NI2dfruHU8xo/2izAo3t5GshEQB99N2PhBbgVKWlTVBBxDlU45zRbCaLjV
-	 RHuX7fUjFQ17icLh9TkuGAkWrXLjIVhAxaW0tuOMID56ryWCD3zFm/vDG/vcxgXyTihp+
-	 smoqWMT5p2lekUnyVBxkznoJeUk5E8AYvdvAJsByic7OrXRYr/BoycaQ7uhLO+1VMht7A
-	 pv+xwYD1tWCnDrh5aFR7+5V9gv7Wl6yRj8CMzJJsNkHHh7bSMed2BMFJ2jMu96cYQ1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Hw65RcX/g6esuUNZMbKp0oOzz8YwnSA9Q/NaiO+nCDw=;
+	b=pkTbQy0mhE6UDU/oFDvOQVernaR45dhanUXyosY9WUxM9gs3vCKyFp/DH1+QKWD+Xn54
+	 s7tkz2NLi7qI1jVgpqBemn8/s8f2JY/aI/8eVZn60vywb302xQB2K16YiNHjm12GGtJic
+	 JNcsLJ4QlFNKidXAnGFDNyUsB3NuW/YYOYQILsfi2fqKG7gcNvI2i6j5XsRma8x1Fr1mD
+	 yzioxw9ocizDFlNyk7TOUxxg1+JRwd6x680xuTkAbKrdke3SfI7dgkD9r0b89yp731Nie
+	 kO7kroSCmGkZgqOwytI+4RHGTfLUf3Ct+lgp9sWNZzssN5auekNZE5TWinzbxSlD/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MG5jdpUL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpGk0dHe;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34508606A32D
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 18:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3C6606A333
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 18:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3C6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MG5jdpUL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12E01F000C1;
-	Thu,  3 Dec 2026 18:37:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323036;
-	bh=ohDDn14YSOKWx5iIvRJD8e6YIfjHV5YO0IDKi5zfiDk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MG5jdpULfHn8fVYf/hGMWXhOnqElJU0ebh0KIh7bXE2NGUqw3x2gVgENR6n8zJwdt
-	 0DBq/JuSoUQMqReDk9kjj6plJMsIx/DFmux1zu6hmOL7oJ4qFGIGk9rsg7Gj7tksfc
-	 wDUA9pF41vbX4f0BaEnvP3VWAhoaFJdeRemiKjas1e9Xv7aX05hbg9l3cWMgg+gEsa
-	 SWQojYtsIqCAv4mQfqN1u3tc95qqUZU2Z1je42WrXAtC1uWvkHaUxX+GsLKoWxJIHS
-	 b3mqrcDRBKrG0IPR50FyMSXSmajVziiZDvhKSqdylVHKPh1/s2ajpTVYGbgpEs2sLU
-	 YGgTnHAZlPO8g==
-Message-ID: <sashiko-outbox-248403@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] thunderbolt: Always generate the host router UUID
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261203-thunderbolt-v1-1-347b359ad963@amd.com>
-References: <20261203-thunderbolt-v1-1-347b359ad963@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:37:16 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpGk0dHe
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb606491faso449545e9.3
+        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 10:45:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796323528; x=1796928328; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hw65RcX/g6esuUNZMbKp0oOzz8YwnSA9Q/NaiO+nCDw=;
+        b=RpGk0dHeKp3JcN7QOATj63Cx2SgZEWQucV7pi0tn1G+SOnEf9Px3PW5lpbwM83puW7
+         MGCr7yjSdlw182UsjbaWQ8hAkm8qeG/+0vobft7wcdQKccerYXJk+42QYbCqL08wdRRl
+         WE+sjOLr6+tgfW+JZKopVOqf+L2f9xmEkplC3NPgkfGeSo09lOXPiqK+JL2nJzpEINTx
+         nZDrQEuJxVvkqPBBv0O/8ojZ1HRQVrzs/PGP84u7qFNkVoDBroP4LPz5YvX9UlKFlnbu
+         RJwRyQkqGMBYu5CG7hRbQl1cu4Tk3/jPecOLmMlSIUxuJlt+gKUm4mtKfVJ9Gt0yDjHT
+         69Nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796323528; x=1796928328;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Hw65RcX/g6esuUNZMbKp0oOzz8YwnSA9Q/NaiO+nCDw=;
+        b=PWHGgW2RTGktegddcEJQQLZ9ODwBwOgD9u3wZz6KfA6mFmD04nxrJSWkm85P4BSZSy
+         UBAOHGjIUezwDuTtqSRxrUOeyiyR1pDFWJ3UG/IWR0htOoyG5yRseJws1J3Tu7puD6Q8
+         eEj2E3fj0AeTSvCDrpTGASHrWEZVRz7R2GuHZoyySsMKB7NuaJb830GMkEsFNQ68I5o0
+         nuWrjohAOCWR0MiJx+v14KQR5B+1sMFlOOvs2LOjlcAgBtZJEssaUZjzUM8kS9tIEAjN
+         neZbCUMHGmPIezMRg7vWgXNw+pVZNuag03VuVA+0KuXbFWyRRJeVsvKtp2jkguWWnCgS
+         Xxuw==
+X-Gm-Message-State: APuU4Z+91NtXzsgis0kZgeygQtKnutkF8In5eBIaLubleYYy3JljKUA7
+	aGMvg0FXpMIkVyepW5EFS8MW1jJ+b0wPc13FPsPKwwJ5HQxvbptCu9ZO
+X-Gm-Gg: AZFdTZeuDoFxIrvK+Zr8THFqvxadtY8PzPXfH6EVmyVRdHM/MIhouoYuHAB5YOIn/sU
+	8wUbKGXcJaXNWK+7gfWiXyMRs68M1hLOXbPgySlqkfHp6c2GKUKQCIDQvvrVbQyJys6jz5L7vm/
+	YCeKXiZA+MvQvsizOVsh0ATcxSau2cUJ7drXx8X6RQtkQRYz9OqGmmaMp6EMaRZDFLpfwlRkjm4
+	6N/wdJGPx/yi69B/pUoQ/WWm8WbH4cZUJP/s3WRvFXesPCWI8Jq9hJJmVhB6PmarIl7do4xeID+
+	UU8k9BpZkrdgIDCZriLIyxZP02Q9z17kTbM3h5V59+GHnUahu5zOMi7mUt/azp35aeVtNRoyAnu
+	jk0W87SiCB+61JWbTVJtN/VuTLwEdzn2SxGrpTiV8yLFJnjsKz1FsCgB6iVwD3+9UXlmTCz5iRy
+	fCmlXQXDX7ktj9KCCmpTxTONFANjWFzjZzWJ5kyY+s5xRZCqs3T539sGY79lqERpsfMHfn4wLZC
+	LiblyRqvP7qQnTovGD9ytllA9gTeM5VA3tJpdyXZMXoTKZkOAQyxjHQLIPyJp02cfohq/UE2Spk
+	A3f0kLTKxN7V/RNHMAegFEd+3awCLXBsFtrM5w==
+X-Received: by 2002:a05:600c:4e0d:b0:4a5:e6fd:65e5 with SMTP id 5b1f17b1804b1-4bb88922a67mr833197085e9.31.1796323527942;
+        Thu, 03 Dec 2026 10:45:27 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm97711325e9.5.2026.12.03.10.45.27
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 03 Dec 2026 10:45:27 -0800 (PST)
+Date: Thu, 3 Dec 2026 19:45:30 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Paul Menzel <pmenzel@molgen.mpg.de>, Wen
+ Xiong <wenxiong@linux.ibm.com>
+Cc: linux-usb@vger.kernel.org, linux-pci@vger.kernel.org
+Subject: [RFC PATCH] usb: pci-quirks: Reset stubborn xHCI controllers
+Message-ID: <20261203194530.5d382b9e.michal.pecio@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,105 +93,69 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] thunderbolt: tb_switch_set_uuid() randomizes ICM host router
-  UUIDs
-- [Medium] thunderbolt: random host UUID breaks ICM NVM auth status
-  cache and PM
-- [Medium] thunderbolt: random host sw->uuid breaks unique_id ABI and
-  tbnet MACs
---
+TUSB7340 has been reported to get stuck and refuse to halt after
+kexec; at least in one case problems turned out to begin already
+in xhci_shutdown() routine before kexec. Issuing a PCI function
+reset to the chip was reported to restore operation.
 
-commit a31a94f0079a9a603cbe4c84d45d8948d7a02f23
-Author: Mario Limonciello <mario.limonciello@amd.com>
+I obtained a PCIe card with TUSB7340 and found that problems are
+not limited to kexec - ordinary reboot also triggers halt error
+(seen over netconsole) if a busy device like keyboard (opened by
+the kernel's VT) or a network interface (brought up) is present.
+Some chips don't seem to appreciate halting mid-operation.
 
-thunderbolt: Always generate the host router UUID
+The issue is also triggered by my BIOS if a keyboard is connected.
+The BIOS doesn't halt xHCI chips used for legacy USB support at
+all (USBSTS shows EINT | PCD), and when the booting kernel tries
+to halt a TUSB7340, the chip locks up as usual.
 
-This commit changes tb_switch_set_uuid() to generate a random UUID for host
-routers instead of deriving it from the router UID or link controller
-registers, while keeping the existing derivation for device routers.
+All chips also get IOMMU faults on USB port connection if I patch
+quirk_usb_handoff_xhci() not to halt them after the handoff and
+blacklist xhci-hcd, but faulting addresses belong to a reserved
+area so that's OK, at least in my BIOS. Good luck.
 
-> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> index 8899fea713ac2..6cedaf5351bd9 100644
-> --- a/drivers/thunderbolt/switch.c
-> +++ b/drivers/thunderbolt/switch.c
-> @@ -2872,7 +2872,17 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
->  	if (sw->uuid)
->  		return 0;
-> =20
-> -	if (tb_switch_is_usb4(sw)) {
-> +	if (!tb_route(sw)) {
-> +		/*
-> +		 * USB4 spec requires the Domain UUID to be generated
-> +		 * according to ISO/IEC 9834-8 so never derive it from the
-> +		 * host router UID. The UID is not guaranteed to be unique
-> +		 * either (it can be left unprogrammed) and if two hosts end
-> +		 * up with the same UUID the inter-domain link is mistaken
-> +		 * for a loop and lanes are never bonded.
-> +		 */
-> +		generate_random_uuid((u8 *)uuid);
-> +	} else if (tb_switch_is_usb4(sw)) {
+All things considered, it seems that when an xHCI chip is in the
+"running" state (power-on default is "halted") and it refuses to
+stop, it's better to take this seriously and give it a good kick.
+This allows my TUSB7340 to work even after being used by BIOS:
 
-[Severity: High]
-Does this randomize sw->uuid on ICM host routers where icm->set_uuid is
-NULL?
+pci 0000:08:00.0: xHCI HW did not halt within 32000 usec status = 0x18
+pci 0000:08:00.0: Function reset, status 0
+pci 0000:08:00.0: quirk_usb_early_handoff+0x0/0x680 took 138097 usecs
+xhci_hcd 0000:08:00.0: xHCI Host Controller
 
-On Falcon Ridge, Alpine Ridge, Titan Ridge, and Maple Ridge controllers,
-icm_start() calls tb_switch_add() with sw->uuid unset, so
-tb_switch_set_uuid() now generates a new UUID on every probe and power
-cycle.
+Reported-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Link: https://lore.kernel.org/linux-usb/fb68e15d-b8f2-42ac-aa65-0d9fedcfcdbd@molgen.mpg.de/
+Reported-by: Wen Xiong <wenxiong@linux.ibm.com>
+Link: https://lore.kernel.org/linux-usb/20261001222527.11742-1-wenxiong@linux.ibm.com/
+Suggested-by: Wen Xiong <wenxiong@linux.ibm.com>
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+---
+ drivers/usb/host/pci-quirks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-When host NVM authentication fails in nvm_authenticate_host_dma_port(),
-nvm_set_auth_status() caches the failure under sw->uuid before power
-cycling.  After re-probe with a new UUID, nvm_get_auth_status() in
-tb_switch_add_dma_port() misses the cache and skips post_nvm_auth().
-
-That permanently leaks the PCIe root port runtime PM reference taken by
-nhi_pci_start_dma_port(), hides the failure status in nvm_authenticate,
-and leaks the nvm_auth_status_cache entry.
-
-Under ICM, tb_xdp_handle_request() also answers XDomain UUID_REQUEST with
-tb->root_switch->uuid, which now disagrees with firmware's xd->local_uuid
-and makes tb_xdp_properties_response() return ERROR_UNKNOWN_DOMAIN.
-Guarding this branch with !tb_switch_is_icm(sw) avoids affecting ICM.
-
-[Severity: Medium]
-Can generating a fresh random sw->uuid across power cycles break
-__nvm_get_auth_status() lookups on ICM host routers?
-
-__nvm_get_auth_status() keys nvm_auth_status_cache by sw->uuid, so both
-immediate and deferred host NVM authentication failures lose their cached
-status after dma_port_power_cycle() re-enumerates the router with a new
-UUID.
-
-This leaves nvm_authenticate_show() reporting 0x0, leaks the cached
-nvm_auth_status entry, and leaks the PCIe root port runtime PM reference
-from nhi_pci_start_dma_port().  Storing the software connection manager
-Domain UUID separately on struct tb would avoid touching ICM host UUIDs.
-
-[Severity: Medium]
-Should the random Domain UUID be kept separate from sw->uuid so host
-router unique_id and thunderbolt-net MAC addresses stay stable across
-boots?
-
-unique_id_show() exposes sw->uuid directly as
-/sys/bus/thunderbolt/devices/<domain>-0/unique_id, which now changes on
-every boot and driver reload.  That contradicts
-Documentation/ABI/testing/sysfs-bus-thunderbolt, which documents unique_id
-as hardware-register or DROM/UID derived and is not updated here.
-
-In addition, tb_scan_xdomain() copies tb->root_switch->uuid into
-xd->local_uuid, and tbnet_generate_mac() hashes it for the thunderbolt-net
-MAC address.  Randomizing sw->uuid causes those MAC addresses to change on
-every boot, breaking persistent MAC-based network configuration.
-
-Because only tb_scan_xdomain() and tb_xdp_handle_request() use the host
-Domain UUID for inter-domain traffic, storing a dedicated Domain UUID on
-struct tb would preserve both the documented unique_id ABI and stable
-thunderbolt-net MACs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-thunderbol=
-t-v1-1-347b359ad963@amd.com?part=3D1
+diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
+index 1dbfd697a582..ba30ac74ab30 100644
+--- a/drivers/usb/host/pci-quirks.c
++++ b/drivers/usb/host/pci-quirks.c
+@@ -1253,10 +1253,14 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
+ 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_HALT, 1,
+ 			XHCI_MAX_HALT_USEC, 125);
+ 	if (timeout) {
++		int ret;
++
+ 		val = readl(op_reg_base + XHCI_STS_OFFSET);
+ 		dev_warn(&pdev->dev,
+ 			 "xHCI HW did not halt within %d usec status = 0x%x\n",
+ 			 XHCI_MAX_HALT_USEC, val);
++		ret = pci_reset_function(pdev);
++		dev_warn(&pdev->dev, "Function reset, status %d\n", ret);
+ 	}
+ 
+ iounmap:
+-- 
+2.48.1
