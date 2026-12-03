@@ -1,112 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299544;
-	b=gh8Khdc8b1uV83eNh4D2YdQ/ZCbwzDnZBWsZthPZNmSxsfLgQIF70mQVrO/+qE8uDCRj
-	 P5MakKSOZjVJPw6lnzTMmEgEv7PDluryp69E3/eTemVVDqRrshYUh/FKKoHyazrxNH6IB
-	 ZdJ2M5GVdyNwqH9kN4637ZLsDVT+9nVnCdCQMpjuLTmCl2RmLTWBGJneeqiB8DBAgCRZB
-	 1LaoLz9CC+3izjZK2CoY5GpILHAbS5z8MzqGNvoBwfKmWRWFa3HZ5NcQ6A0FSUdBWa1Yp
-	 +Ihw7tHV53DddbfrWsOJGJGEBUrfTUOYxMNBsKNVWpb97cyBKPpoClTGRqXVB+VYCRQ==
+	t=1796300177;
+	b=c57TaxFPNkScXVxAScHD4OmxVFM22vw+tCVwn9c6pZZ1hpd9JOhlx/tQasrGqmRvIiuQ
+	 RRiRXn4NyhXLklGj3pTjrR1e8mZJjC+d/m2JMyUNk/a0ctldNO9Kmw95LylvHldjF10jK
+	 ixdTZnaPprUwAsaeOBWfPaQJtP8CqHuWZg/JZrWjPevRC1zqEOZql7b+02UnH7yzxnvuz
+	 8VP0y3oG/9GX6x4C43MpEdcAoTN+S5qvIKv1rUPsCBpcaKz7Cj5xoZ4gS7eEAyz9pJGBQ
+	 GBXZY03rDo8WY+8W9UZHOE0A5pgzOZDutvt8gPca1793IJBZPclfQC0D8tloNILMrtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299544;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zBmomprg9B8+nnHliueMx/5EJWN5l3PjORaVQ5ayKas=;
-	b=obra4rCwGTfKRdmZC8smTijKJx5on9WbrMRb+bbwmkwo+N1PH4Bvl7Rkyc68SbwWhNzo
-	 Chz8QJ7N9s0gKMNjTEsJqUHuu4S+ERt0j90glX/DzP4G6j4mITKLheEwofk+HAWxlZpfJ
-	 5PSGOAurHlpS836QXgVqx+7Gqu7XKhz2MM4NpQO6rdDOvVq4mzFqSz1MohJza6msYwhIb
-	 vSuf56zGqJGgeAsM/WvogcZSin5L/r5s91HH3mnYjyA18KIbfRwV1Ksyon2tdmGvwH8RQ
-	 J4jjm0qdqjMS4wZzWd3tsHnfQh8WQ69VPIrz2HSBUnbnS1RFW5xhUT77a8LtXROvKug==
+	bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+	b=xVcuWLs+Xj/GByPToO9X0WV5O/udqCak7N5MjFzpTuL830q3jW9okLgjTWp+Vikve2e+
+	 RVbNr6fAMbOeFHWs7nMWKLE9Q7ThFC4TfAyOD1Aa4Z3aIPZKR6XHudkQBtorjLXca2T3C
+	 V0tPZyH5IWk9jIQ4Sd2OUe3R3MhajzNKYCGJf4Oq+pGdiDoyTBpBzACOZEEbJLvMSgI0x
+	 bhEG6vTb4agJd/9GGFBixMrZx0Vw8J7ApmeuL/UcE4EkM6GKVjpWDljuEqfzu/dHj2UkM
+	 FjjkuolJQE+7PLbSPJX/hKShVjn99vWIKSBe1mfSbc3Ju0djlsdT32nBSq6Fzf5zhyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xb/DGlSV";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0p9Dd/Py";
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A19B606BCEE;
-	Thu,  3 Dec 2026 12:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2EC606A698
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 12:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2EC606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb/DGlSV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47EB21F0089F;
-	Thu,  3 Dec 2026 12:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299544;
-	bh=zBmomprg9B8+nnHliueMx/5EJWN5l3PjORaVQ5ayKas=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xb/DGlSVLXhIbsaqvlRNOIMGdBUAoz2dzwLGa4Op0Bq64SBO3JW88wlPCNsleh6oO
-	 CLGSfj5NRtjavzucNCmt+Afsbc7UVX8qTa0PgmKLm9OI0hb54Cq/IhlfLVb14cynl7
-	 fIZ3NOzMT5KZAe6r2pEjz/IuuP44IQ4bfA//dWANUq61dsjB8Jcd/Iws0d6ZKDNkiy
-	 ht+NnC7zb9a0L7NS93oof354r82Gcqwpe4kKBW7twEA61caVa2TJc9J679w9JP0p7V
-	 +4mSOe51MVXp6GpbE4/MmUeOtk6/R8FmQUXLdVvRJjy781Zw1jXyvVU3KDYr8hPC55
-	 ebhWF4idNxIOQ==
-From: Leon Romanovsky <leon@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0p9Dd/Py
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bb5b21feccso29349785e9.1
+        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 04:16:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796300175; x=1796904975; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+        b=0p9Dd/Pyk1qCazTbtgpdfxc7ThnjBLLMIQhAGEbSthlVj4byjESc3b6TxC0zQbJaRY
+         NUyUwIRHmsQLhDZHUN1B++9vpnlHqxEOJ5RCdYI6iIxvfdc4MhmM34NSQRQpIMB3yG1g
+         rSAMHg9SzBFPpodSPYvd+RB7+w6zCXOT5SQRGtTaWmRy2D6Rr7peSH1ctQF6QPqzyQ31
+         o5hHUSOQMoV/vEi10xWF1stq08lTRKfHkj2y4N7+sswvnxsjXHgpjQ9tMzE3+ktiHy5o
+         ekLQa91g/lyAhgXjclbnA/KYKO5Ouve/GtVzAMYbTaBtMcYO/0CjLTKm71OVT3QQSGzF
+         UADg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796300175; x=1796904975;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+        b=KszhPYIfJOxW4NhlGoCtaeGW959/2ufIeIwnYP/AKpgtg8iZ4hAO0lZpU03YqQCiso
+         QYjNm4zXwvpNff1Wm9p93juXdtMBc0D68ZzQsBlIhVEvOVAh1l56zTmlWGxSBES1eyoM
+         vFz1h2NVnke6n95loTurqO4NWScVmtzQXwim5uD02fRWHfO29N5pC7ZNy/o1uNadjxei
+         QW6iqi5SCsOKEiMmmB2PX8S5qUWuELf6vRT2buGLR94gPBbnzBODUAFBVPh/Ya9EHR9c
+         5RxFUaxhjwqeUiWtgDqCdf3jo/E3c+Pnt+4DXgOURXDjCTaESLzSUpOsHlYlysEJGfxj
+         2ggA==
+X-Forwarded-Encrypted: i=1; AL+hErF3GtULFMOM5DRJb2l8/s6IM2fm2hvRejHpthTP2brcnHHYBRxaN2fKbrtpIc0k9W+wIPhUTGqc+vI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gGZqmYhzb2CfuCpr1ULnyeAhOBlJefsi/ZGdq+6I/cb9895iT
+	4bmdUJpVSwqAFkcL9MM+RKK/JiSWFG/CBvinzyafyPGvTDnMXM0i4wEI
+X-Gm-Gg: AZFdTZf8LFd6zcE+xsKVKmjdpV/gcK+wp0IrrAg9ZX6a129nfcm6ZizP34xsdc4BH++
+	GDQ+aGmnsmsyfzPIAgnHkyKXoViYUf+GVQyXRJLU7YkvI7O/1H50ZTiQpUvxTLTobjPJdUdvj/P
+	rmmodoVmIUBSOZCXRc1+4nshjH2uKHy1cGm+CB0BwKfSRWkwfKyvbSc0Ze85Xjen3qF/RAgF7sD
+	QtneiDtLNsprYWo15Og19QqjprL2CDqpWpeBoOROJGf5g5ksa2ifL2q8jLCJl0sc/1RrjoUmm/B
+	WCZVZuuM6Pnt6cy9jLAla5e6JdpEyIDS/lNCUQ4zYy7z57yE2w0zp27y5BwS7x1GGsU+DNqlUlg
+	r/SGVAmB61VkvqdIOFdqCeduo7syE80dnXx6P2NVZ6melFEHkImAGMNKYYI2ylys8AKbM8GxeCB
+	Nsdtoh9hDhvdwqorWDhXumgwHEWWlwFO+xPASxX5ZlVfaRDDUf61fEtB48X1H8inhXSZ1A1FmL3
+	x4S/mlcRB+34VXEl93X57Ov7M4gd9sJABELZS9sLIPIaDaoQqCs6ku4m9SiYJrn409OYxBJq5Hk
+	vCgQGAe/Ow61lfwxYPzpiL0zQJ9MENU=
+X-Received: by 2002:a05:600c:6296:b0:4bb:c0b7:6caa with SMTP id 5b1f17b1804b1-4bbc0b76d2emr265741505e9.7.1796300175043;
+        Thu, 03 Dec 2026 04:16:15 -0800 (PST)
+Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm288847515e9.1.2026.12.03.04.16.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:16:14 -0800 (PST)
+From: Timo Joannin <timo.joannin@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
+	Oliver Neukum <oneukum@suse.com>
+Cc: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
+	Greg Suarez <gpsuarez2512@gmail.com>,
+	Gui-Dong Han <hanguidong02@gmail.com>,
 	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 33/33] USB: Authorize devices through device trust
-Date: Thu,  3 Dec 2026 14:03:55 +0200
-Message-ID: <20261203-device-trust-core-v5-33-485cc6eddd46@nvidia.com>
+	linux-kernel@vger.kernel.org,
+	Timo Joannin <timo.joannin@gmail.com>,
+	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Subject: [PATCH v2] usb: cdc-wdm: fix double submission of URB
+Date: Thu,  3 Dec 2026 13:15:57 +0100
+Message-ID: <20261203121557.249197-1-timo.joannin@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,323 +100,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-From: Leon Romanovsky <leonro@nvidia.com>
+Syzbot found a bug where "URB submitted while active".
+This is because service_outstanding_interrupt() doesn't check whether
+WDM_RESPONDING is already set and allows it to resubmit an already
+active URB triggering the warning.
 
-USB authorization can configure a device and expose its interfaces. With
-generic trust enabled, that must wait until the device driver has been
-admitted, otherwise configuration bypasses policy.
+An earlier attempt to check responding in service_outstanding_interrupt()
+was reverted in commit 1607830dadee
+("Revert "usb: cdc-wdm: close race between read and workqueue""),
+because wdm_int_callback() left WDM_RESPONDING stuck at 1
+and service_outstanding_interrupt() decremented desc->resp_count
+before checking the bit
 
-Keep authorization, attachment and the configuration result under the
-device lock so concurrent requests cannot report each other's failures.
-Allow configuration retries after failure while preserving authorization
-and any active configuration. Retain the existing flow on legacy boots.
+In wdm_int_callback check the desc->resp_count before setting
+the WDM_RESPONDING bit so that when desc->resp_count >= 1,
+we leave WDM_RESPONDING unchanged.
+In service_outstanding_interrupt() bail if WDM_RESPONDING is set
+before decrementing desc->resp_count.
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
+Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
+Signed-off-by: Timo Joannin <timo.joannin@gmail.com>
 ---
- Documentation/ABI/testing/sysfs-bus-usb | 13 +++++++++++
- Documentation/usb/authorization.rst     | 26 ++++++++++++++++++++++
- drivers/usb/core/driver.c               | 10 +++++----
- drivers/usb/core/generic.c              |  2 +-
- drivers/usb/core/hub.c                  | 39 +++++++++++++++++++++++++++------
- drivers/usb/core/message.c              |  7 ++++--
- drivers/usb/core/sysfs.c                |  2 +-
- drivers/usb/core/trace.h                |  2 +-
- drivers/usb/core/usb.c                  |  6 +++++
- include/linux/usb.h                     | 12 +++++-----
- 10 files changed, 98 insertions(+), 21 deletions(-)
+Changes in v2:
+- Add comment in service_outstanding_interrupt()
+explaining that we're protected by the desc->iuspin
+spinlock for the test_bit(), desc->resp_count decrement
+and set_bit() sequence.
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-usb b/Documentation/ABI/testing/sysfs-bus-usb
-index 62e326710ef5..dbe70c481e7c 100644
---- a/Documentation/ABI/testing/sysfs-bus-usb
-+++ b/Documentation/ABI/testing/sysfs-bus-usb
-@@ -33,6 +33,19 @@ Description:
- 		drivers, non-authorized one are not.  By default, wired
- 		USB devices are authorized.
- 
-+		With device trust enabled at boot, a device that is not
-+		authorized by default starts with the "blocked" trust policy
-+		(see sysfs-devices-trust). Writing 1 requests the "unrestricted" policy
-+		if the policy is blocked, then binds and configures the device.
-+		Configuration errors leave authorization granted. If setup failed
-+		and no configuration remains, write 1 again to retry, or select a
-+		configuration through bConfigurationValue after driver admission.
-+		Writing 1 preserves an existing configuration. Finding no suitable
-+		configuration remains successful authorization without setup.
-+		Writing 0 deconfigures it without changing its committed trust
-+		level. Without trust boot options, the existing authorization
-+		flow is unchanged.
-+
- What:		/sys/bus/usb/drivers/.../new_id
- Date:		October 2011
- Contact:	linux-usb@vger.kernel.org
-diff --git a/Documentation/usb/authorization.rst b/Documentation/usb/authorization.rst
-index cc419a11ffc4..062b2c614d0e 100644
---- a/Documentation/usb/authorization.rst
-+++ b/Documentation/usb/authorization.rst
-@@ -92,6 +92,32 @@ can fake descriptors and device info. Don't trust that. You are
- welcome.
- 
- 
-+Device trust
-+------------
-+
-+Without device trust boot options, USB authorization is unchanged. With
-+device trust enabled, authorization uses the policy described in
-+Documentation/driver-api/driver-model/device-trust.rst. A device that the
-+authorized_default setting does not authorize starts with the "blocked"
-+trust policy and reads 0 in "authorized". Boot device rules can replace
-+this initial policy.
-+
-+Writing 1 to "authorized" for such a device requests the "unrestricted" policy and
-+binds the device, which configures it. To operate it as an adversary,
-+enable trust policy writes at boot, for example with
-+``device_trust.default=bus``, and write "adversarial" to its
-+"trust_policy" attribute before writing 1. The choice is fixed for the life
-+of the device: writing 0 deconfigures it, and a later 1 configures it again
-+at the same trust level.
-+
-+Configuration errors leave authorization granted. If setup failed and no
-+configuration remains, write 1 again to retry, or use "bConfigurationValue"
-+to select a configuration after the device driver has been admitted.
-+Writing 1 preserves an existing configuration. As before, failure to choose
-+a suitable configuration is not an authorization error; an explicit
-+"bConfigurationValue" selection remains available.
-+
-+
- Interface authorization
- -----------------------
- 
-diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index 80f4d2644023..0eb35e64b770 100644
---- a/drivers/usb/core/driver.c
-+++ b/drivers/usb/core/driver.c
-@@ -335,7 +335,7 @@ static int usb_probe_interface(struct device *dev)
- 	if (usb_device_is_owned(udev))
- 		return error;
- 
--	if (udev->authorized == 0) {
-+	if (!usb_device_authorized(udev)) {
- 		dev_info(&intf->dev, "Device is not authorized for usage\n");
- 		return error;
- 	} else if (!usb_interface_authorized(intf)) {
-@@ -1350,8 +1350,7 @@ static int usb_resume_device(struct usb_device *udev, pm_message_t msg)
- 	if (udev->state == USB_STATE_NOTATTACHED)
- 		goto done;
- 
--	/* Can't resume it if it doesn't have a driver. */
--	if (udev->dev.driver == NULL) {
-+	if (!udev->dev.driver && !device_trust_enabled()) {
- 		status = -ENOTCONN;
- 		goto done;
- 	}
-@@ -1366,7 +1365,10 @@ static int usb_resume_device(struct usb_device *udev, pm_message_t msg)
- 	if (udev->quirks & USB_QUIRK_RESET_RESUME)
- 		udev->reset_resume = 1;
- 
--	udriver = to_usb_device_driver(udev->dev.driver);
-+	if (udev->dev.driver)
-+		udriver = to_usb_device_driver(udev->dev.driver);
-+	else
-+		udriver = &usb_generic_driver;
- 	if (udriver->generic_subclass)
- 		status = usb_generic_driver_resume(udev, msg);
- 	if (status == 0 && udriver->resume)
-diff --git a/drivers/usb/core/generic.c b/drivers/usb/core/generic.c
-index a48994e11ef3..bcfc01eefd09 100644
---- a/drivers/usb/core/generic.c
-+++ b/drivers/usb/core/generic.c
-@@ -242,7 +242,7 @@ int usb_generic_driver_probe(struct usb_device *udev)
- 	/* Choose and set the configuration.  This registers the interfaces
- 	 * with the driver core and lets interface drivers bind to them.
- 	 */
--	if (udev->authorized == 0)
-+	if (!usb_device_authorized(udev))
- 		dev_info(&udev->dev, "Device is not authorized for usage\n");
- 	else {
- 		c = usb_choose_configuration(udev);
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 372bd6368cc9..c94539b0c697 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2773,7 +2773,8 @@ int usb_new_device(struct usb_device *udev)
- int usb_deauthorize_device(struct usb_device *usb_dev)
- {
- 	usb_lock_device(usb_dev);
--	if (usb_dev->authorized == 0)
-+	if (!usb_dev->authorized &&
-+	    (!device_trust_enabled() || !usb_dev->config_error))
- 		goto out_unauthorized;
- 
- 	usb_dev->authorized = 0;
-@@ -2787,17 +2788,41 @@ int usb_deauthorize_device(struct usb_device *usb_dev)
- 
- int usb_authorize_device(struct usb_device *usb_dev)
- {
-+	bool attach;
- 	int result = 0, c;
- 
- 	usb_lock_device(usb_dev);
--	if (usb_dev->authorized == 1)
--		goto out_authorized;
-+	if (device_policy_is_blocked(&usb_dev->dev)) {
-+		result = device_trust_set_policy_locked(&usb_dev->dev,
-+							DEVICE_TRUST_POLICY_UNRESTRICTED);
-+		if (result)
-+			goto out_unlock;
-+	}
-+
-+	attach = device_trust_enabled() && !usb_dev->dev.driver;
-+	if (!attach && usb_dev->authorized == 1 &&
-+	    (!device_trust_enabled() || !usb_dev->config_error ||
-+	     usb_dev->actconfig))
-+		goto out_unlock;
- 
- 	result = usb_autoresume_device(usb_dev);
- 	if (result < 0) {
- 		dev_err(&usb_dev->dev,
- 			"can't autoresume for authorization: %d\n", result);
--		goto error_autoresume;
-+		goto out_unlock;
-+	}
-+
-+	if (attach) {
-+		usb_dev->authorized = 1;
-+		usb_dev->config_error = 0;
-+		result = device_attach_locked(&usb_dev->dev);
-+		if (result <= 0) {
-+			if (result >= 0)
-+				result = -ENODEV;
-+		} else {
-+			result = usb_dev->config_error;
-+		}
-+		goto out_autosuspend;
- 	}
- 
- 	usb_dev->authorized = 1;
-@@ -2816,10 +2841,10 @@ int usb_authorize_device(struct usb_device *usb_dev)
- 	}
- 	dev_info(&usb_dev->dev, "authorized to connect\n");
- 
-+out_autosuspend:
- 	usb_autosuspend_device(usb_dev);
--error_autoresume:
--out_authorized:
--	usb_unlock_device(usb_dev);	/* complements locktree */
-+out_unlock:
-+	usb_unlock_device(usb_dev);
- 	return result;
- }
- 
-diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-index 534f8e645a85..17ce694bb7da 100644
---- a/drivers/usb/core/message.c
-+++ b/drivers/usb/core/message.c
-@@ -2081,7 +2081,7 @@ static int usb_set_configuration_internal(struct usb_device *dev, int configurat
-  * channels are available independently; and choosing between open
-  * standard device protocols (like CDC) or proprietary ones.
-  *
-- * Note that a non-authorized device (dev->authorized == 0) will only
-+ * Note that a non-authorized device (see usb_device_authorized()) will only
-  * be put in unconfigured mode.
-  *
-  * Note that USB has an additional level of device configurability,
-@@ -2115,7 +2115,7 @@ static int usb_set_configuration_internal(struct usb_device *dev, int configurat
- 	struct usb_hcd *hcd = bus_to_hcd(dev->bus);
- 	int n, nintf;
- 
--	if (dev->authorized == 0 || configuration == -1)
-+	if (!usb_device_authorized(dev) || configuration == -1)
- 		configuration = 0;
- 	else {
- 		for (i = 0; i < dev->descriptor.bNumConfigurations; i++) {
-@@ -2128,6 +2128,9 @@ static int usb_set_configuration_internal(struct usb_device *dev, int configurat
- 	}
- 	if ((!cp && configuration != 0))
- 		return -EINVAL;
-+	if (cp && device_trust_enabled() &&
-+	    device_get_trust_level(&dev->dev) == DEVICE_TRUST_BLOCKED)
-+		return -EPERM;
- 
- 	/* The USB spec says configuration 0 means unconfigured.
- 	 * But if a device includes a configuration numbered 0,
-diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-index b8974e9db3a2..189fb917b81e 100644
---- a/drivers/usb/core/sysfs.c
-+++ b/drivers/usb/core/sysfs.c
-@@ -728,7 +728,7 @@ static ssize_t authorized_show(struct device *dev,
- 			       struct device_attribute *attr, char *buf)
- {
- 	struct usb_device *usb_dev = to_usb_device(dev);
--	return sysfs_emit(buf, "%u\n", usb_dev->authorized);
-+	return sysfs_emit(buf, "%u\n", usb_device_authorized(usb_dev));
- }
- 
- /*
-diff --git a/drivers/usb/core/trace.h b/drivers/usb/core/trace.h
-index 903e57dc273a..42f9cfcd8b0f 100644
---- a/drivers/usb/core/trace.h
-+++ b/drivers/usb/core/trace.h
-@@ -27,7 +27,7 @@ DECLARE_EVENT_CLASS(usb_core_log_usb_device,
- 		__entry->speed = udev->speed;
- 		__entry->state = udev->state;
- 		__entry->bus_mA = udev->bus_mA;
--		__entry->authorized = udev->authorized;
-+		__entry->authorized = usb_device_authorized(udev);
- 	),
- 	TP_printk("usb %s speed %s state %s %dmA [%s]",
- 		__get_str(name),
-diff --git a/drivers/usb/core/usb.c b/drivers/usb/core/usb.c
-index 2559a180fdee..180f4d797b10 100644
---- a/drivers/usb/core/usb.c
-+++ b/drivers/usb/core/usb.c
-@@ -748,6 +748,12 @@ struct usb_device *usb_alloc_dev(struct usb_device *parent,
- #endif
- 
- 	dev->authorized = usb_dev_authorized(dev, usb_hcd);
-+	if (device_trust_enabled()) {
-+		if (!dev->authorized)
-+			dev->dev.trust_policy = DEVICE_TRUST_POLICY_BLOCKED;
-+		dev->authorized = 1;
-+	}
-+	device_trust_init(&dev->dev);
- 	trace_usb_alloc_dev(dev);
- 	return dev;
- }
-diff --git a/include/linux/usb.h b/include/linux/usb.h
-index 9399c816b367..34ee4d6f91c1 100644
---- a/include/linux/usb.h
-+++ b/include/linux/usb.h
-@@ -617,11 +617,8 @@ struct usb3_lpm_parameters {
-  * @persist_enabled:  USB_PERSIST enabled for this device
-  * @reset_in_progress: the device is being reset
-  * @have_langid: whether string_langid is valid
-- * @authorized: policy has said we can use it;
-- *	(user space) policy determines if we authorize this device to be
-- *	used or not. By default, wired USB devices are authorized.
-- *	WUSB devices are not, until we authorize them from user space.
-- *	FIXME -- complete doc
-+ * @authorized: USB authorization flag; trust policy may also restrict use,
-+ *	see usb_device_authorized().
-  * @authenticated: Crypto authentication passed
-  * @tunnel_mode: Connection native or tunneled over USB4
-  * @usb4_link: device link to the USB4 host interface
-@@ -756,6 +753,11 @@ struct usb_device {
- 
- #define to_usb_device(__dev)	container_of_const(__dev, struct usb_device, dev)
- 
-+static inline bool usb_device_authorized(const struct usb_device *udev)
-+{
-+	return udev->authorized && !device_policy_is_blocked(&udev->dev);
-+}
-+
- static inline struct usb_device *__intf_to_usbdev(struct usb_interface *intf)
- {
- 	return to_usb_device(intf->dev.parent);
+Compile tested only, there is no C reproducer
+for this issue, and #syz test is still down.
 
+ drivers/usb/class/cdc-wdm.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 7556c0dac908..d49cb8d74128 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -252,7 +252,6 @@ static void wdm_int_callback(struct urb *urb)
+ {
+ 	unsigned long flags;
+ 	int rv = 0;
+-	int responding;
+ 	int status = urb->status;
+ 	struct wdm_device *desc;
+ 	struct usb_cdc_notification *dr;
+@@ -311,10 +310,10 @@ static void wdm_int_callback(struct urb *urb)
+ 	}
+ 
+ 	spin_lock_irqsave(&desc->iuspin, flags);
+-	responding = test_and_set_bit(WDM_RESPONDING, &desc->flags);
+-	if (!desc->resp_count++ && !responding
++	if (!desc->resp_count++
+ 		&& !test_bit(WDM_DISCONNECTING, &desc->flags)
+-		&& !test_bit(WDM_SUSPENDING, &desc->flags)) {
++		&& !test_bit(WDM_SUSPENDING, &desc->flags)
++		&& !test_and_set_bit(WDM_RESPONDING, &desc->flags)) {
+ 		rv = usb_submit_urb(desc->response, GFP_ATOMIC);
+ 		dev_dbg(&desc->intf->dev, "submit response URB %d\n", rv);
+ 	}
+@@ -491,6 +490,13 @@ static int service_outstanding_interrupt(struct wdm_device *desc)
+ {
+ 	int rv = 0;
+ 
++	/* Don't submit or consume interrupt if URB already active
++	 * Safe to separate test_bit() and set_bit() because
++	 * we're protected by the desc->iuspin spinlock
++	 */
++	if (test_bit(WDM_RESPONDING, &desc->flags))
++		goto out;
++
+ 	/* submit read urb only if the device is waiting for it */
+ 	if (!desc->resp_count || !--desc->resp_count)
+ 		goto out;
 -- 
 2.56.1
 
