@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269343;
-	b=cujU7efys1S33Zn+dRo5xfyTJKRfvQV+R82Y2XHZBFj0iU1tmQT/VI6TBX50k69RtR43
-	 EvPq/eE0h5q6rCTGGMtGNcWEPDPBPhgrsOHg3z1vRSBQAwMQ92oyiGJO0XvFuBG+94hSI
-	 8h9j3FsB+gft5ANV4pAE37w/DofA10I0ZXz6gLvdVFj1zfAWD6Gqi956y6XFmdv/tpAIF
-	 oCBoHRfm9+JHejjX6J6RMr+6cQdfnmr+DnqPtyG6KDD6zp+BI9Nu74eVedGdxi/WmswQb
-	 yUM8hUXsRNCVmGu+hYQ+HA2QCqKrxOrPHsLCITJBqXCqRQ44dYS9TMCSN8+OIW1N7Jg==
+	t=1796269733;
+	b=r7uJyD1FF0AJ4k5rc7mpm46yP8ME8285fz+T/RZgZQ++/rMOaIwcXna8xjMYKfjbtx66
+	 wIUeR9RsQ+D8ygR3ZQJUOYjprAVbwP+627NzY5RcFp4PNvHj+PXKdTrDw78cU2w+6qkLR
+	 ZE9Zor8zmf2OScy1xeRCtVBqCZjNhgRJw00AWqbsa7AQV9HkQAxuWf0KIHZ+Ydihdki9P
+	 zy9gckXe4iRlWvxrtWMv6obh85A5yZpzOVCU18Yl10cG4/YFrLJ+w4fN2/y62Dn6N8Lia
+	 ETrx8He9jeWZKXV5+hp8aEAw36uYCKYJ/aDy8oZdy60RpWdDzXvGaxUuIedYIGYCQsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269343;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TBzGGZ5TTE312wTmp6dS22pMQDUOX+QCC/l1P4TKuB4=;
-	b=dQVfDX9OWUhlbNmJ8yjY6+CJql/S6KzodRoN8A9qKETfz7jdOMq1lU0GlNhC7V/KdTdw
-	 liZmjFC7tt3zWemokxYfjXOJLSNdlH3oihAK6ys4gQTCwXMCCSTLeS5e9uhMeLd/YMGvv
-	 +C7vKFrZ3yzG1rgODBTOQuyAIGjjxlOQn5qiofuiLPNzanZGFrSo4/YiLonqntJOiRc1c
-	 B4FM7nrnKC6NRSA2ILOEfhM1KAphKKRpu4hpQ661Pe+8g2NpjblJjogEV7n64jjuXKOgD
-	 dsBYvWhEfHTz7J5GRsLy22t+yW0yFdeLFqAZQgxmxlwlWnMRvtxBp8+UOxGCiEd3k1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269733;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	b=WWh3oEgK8zW5iGe0Yiine12H/2xKo5FjptdCZv5D/8+r37eO9m9XhH8V2PwQXRiWaYWf
+	 DSUfVd1CZHucWa+IERP8BzdzAkZG9XwSOm7yo6F6bRK0agXEmgQBMqCoKbeL9yaibw/FU
+	 HvqdexEBtJ+6B0eDq5fbWbsPlxqlO6lEOENsJwsqseBWxQL286TN+ui7DnhK++1y20YT6
+	 5YNpEayJTVQF2bEeOdavcjt+20I69qhIKyEgQtWte6ScRGZH/sK+Hyuvw10Eg9JgQL8ER
+	 KmU8pNmOcI0ZQ2x8M2cYZg74AMAuejQYP3A/qxpD7/oBHApWJHKafe+mMckWZJf2/dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9MvuXIq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64578606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 03:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EB0606A685;
+	Thu,  3 Dec 2026 03:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9MvuXIq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5EC1F000C1;
-	Thu,  3 Dec 2026 03:42:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EE51F00898;
+	Thu,  3 Dec 2026 03:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269343;
-	bh=TBzGGZ5TTE312wTmp6dS22pMQDUOX+QCC/l1P4TKuB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h9MvuXIq57V9SGmiLhouA07IRNSIBCUwcOs7UcFsuN2qnqwxO9MgqyJWiPMh2K8/D
-	 sWhaSsSVqOLFl59jocQxD2SigEe3eX1N3oUtmOIcxZmu9uYdK5z/6AW9S0xmAdR0sR
-	 I8NvAsDlEz3z4A6ABalyXvkkebAZg5NdocnM+NK61e1Hs8ruY+Wzs2tVCSlOPSBkA/
-	 khh8zni+27tObNqjQmfw25hA4A4lgr9BHgpAjvZNvKqkPfifuYWQMYt81ndY/Svs8r
-	 HVK7maBQyrU+3Vg8nfyIkA2SiCGWk3YlBajuDJ7UEmnRrolGqSW7alWZzvRA1r5zZy
-	 vtOoJVeynCrtw==
-Message-ID: <sashiko-outbox-247105@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: appledisplay: validate interrupt report length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengpeng Hou" <pengpeng@iscas.ac.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261203033948.60708-1-pengpeng@iscas.ac.cn>
-References: <20261203033948.60708-1-pengpeng@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:42:22 +0000
+	s=k20260515; t=1796269732;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RRI46APvJzyPiBDg0E6O8IrNnPpI/8CL3DbnpCOII0CQOYpMODAKmqgCsPSM0W2fZ
+	 i0BG08TJ9QJxUGXtnu+6ed7IMdAMfNkBUFPbf1c+FkQMumpCY1GnJSgx+BL6b/Isb2
+	 fKnegralP/Z7OwfLbkE0wlC5fyVRji0QxGgD86L+A34ryfspiCRvvyR+ngSgF6ZgjW
+	 fohM+zfD33AtEmO3Gj69UAebyw+JO/s+S+N1v/XtvtvgpCE0dpjcfcA1Rwbnvss/tZ
+	 46pxB1LAtUr5/VI0BeQwP8p3RU70uw5UMzOHHLMZLjBQYvhukYuzfz4+qS0XorrHiT
+	 otfHdTO/jZArQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Akash Kumar <akash.kumar@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-shikra: Use retention for USB power domains
+Date: Wed,  2 Dec 2026 21:48:21 -0600
+Message-ID: <179626972577.564856.10860094564185181006.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+References: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,16 +66,28 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-> A successful interrupt completion does not guarantee that both bytes of
-> the report were transferred. Resubmit a short URB without interpreting
-> the buffer as a button event.
->=20
-> Fixes: 069e8a65cd79 ("[PATCH] Driver for Apple Cinema Display")
-> Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-Sashiko has reviewed this patch and found no issues.
+On Tue, 17 Nov 2026 22:38:30 +0530, Akash Kumar wrote:
+> The USB subsystem does not expect to lose its state on suspend:
+> 
+>   xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS 0x401, Reinit
+>   usb usb1: root hub lost power or was reset
+> 
+> To maintain state during suspend, the relevant GDSCs need to stay in
+> retention mode, like they do on other similar SoCs. Change the mode to
+> PWRSTS_RET_ON to fix.
+> 
+> [...]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203033948.6070=
-8-1-pengpeng@iscas.ac.cn?part=3D1
+Applied, thanks!
+
+[1/1] clk: qcom: gcc-shikra: Use retention for USB power domains
+      commit: fa1dd94e3c296a13b7fa3a85fa1b99533a50d21c
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
