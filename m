@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355407;
-	b=LbgtTAnZqjG1rE8q76xVzaJeu4wTfitEh0VJ1f0ei/acGGIbzd9r/su937rswRHZa22g
-	 pp1mjzhec77lk1qxtwf8AFeBb3G14BRVDFODnVB3OfzhnSJV4uVIdUSGMpgkaxzUB2eHE
-	 F1xm0eSQg7yiT47c8vW0Zn4aK6DeoKDMia34L2N6WFV8cMq2nB2ikL/rqixe9cYpZKp8M
-	 nBSyct/ZM8nbu8PlVx0YixxKWhoaEuNGzrvYbDnvVFQTuOPXsssoJW9Orvv/H6xrwBvMU
-	 7V54kEIfVWkmQp8NrtVrnlHbZcv0JI9hlAsplVo4vwxUFOYHjLPwZ5VDjAPdJ1rzLAQ==
+	t=1796355415;
+	b=Z11GxfeuTXLNZ67UHAztEkYrOS6BkcIG/aiFL9p7IggBpoIkKWgPtFHw4AvJzxH1a9il
+	 3S42UYdJbIB3v/iwFxp3H8baCIk21mvbxE80ZH8XE7EdlkOpYJk0jD5Wt5/BpgpWt7U2I
+	 U8+L8qCNpzA2uxqKO2ILmA7UmOoEwNi+rLkWkdcCOvZ1hTDlLYwKxr1bY5Dyn5ty7/91H
+	 cH0F18UFDvDxlCA2HQmXI5toAGMXkguDCQ8vyvI93FYgOM0MWO5zLaZrnMseRdUCKUQTc
+	 ftTmhknRs5xU7GaITsNr6nD2kl/vqZOh5sCIS++bIEpanh1AeR08t26eeRKLrbKrwSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355415;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
-	b=4JjzFvviXU9TcCC2p9rmkf85GcP5WycIzhlDfyVNo1HGhms9ce+PWvJxDKJZ2po7npj8
-	 vkH0qAobYLidGwaaJMvYcysWeRD4ljUJPFTl4onmMAfKNJ3CVgCbZSd4ByHPFVD7g6OsF
-	 HvkLhEEZ6BZJ5KFpefCugB+K9c2nWAYwd1kzrHLxXCaGLXET7STCAslI11+K/vY5IVtpc
-	 cLDJ/7uZD2h91VmaNH2aPiz/Eyly5AlwrewiY1B/E0NdSafen9FvdgU61o6ZsuRDsD3uV
-	 R0Zvw2sDinnOAaGK0K5q2ijtJwF7KKoEIuWfIeQEwNjO0SHwVJBLmXgY90hsZQWUcQw==
+	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
+	b=PC+XzYhhtjVdgpuN4y00uAuNL6G+3KXgPa/fxUKL235ZdWdMIR8+bqedNiXiagFu/25D
+	 OdNSrCMuwKNC9uV+oqPaqvPTZ+5ES7Jf279frfFZrDx0q31G3vlHCMvr4ohU7S0qynt8X
+	 I+LBvBUENTIPdoSlD7dk6lkjPcaZHolhlp7TgEyfaRla3DF9DGGJFm0NGa2No507MIjnW
+	 tw3/gJM4W4dLkuODn/eBgnG3VwheWpdZZlSRPJv1hmsTliz/ZwmmrZXeLQKi7aCerxD5s
+	 z+kx9vtK7zlJ5Cei9Ucp77hqWDQSFM0OPWqM/l0B2wBGXwFWs3OhcGxINiuM+EurLmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D888E606A33F;
-	Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64779606A689;
+	Fri,  4 Dec 2026 03:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00933;
-	Fri,  4 Dec 2026 03:36:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D95F1F00897;
+	Fri,  4 Dec 2026 03:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355407;
-	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	s=korg; t=1796355415;
+	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kXfCnOVkgVnzUXHB3APz7zPMlhIaepUpglUB3Shsm+CGCl5vPeUs6jiF+WBsEtitQ
-	 zt7/Nm8eCj5sHjumx2x5rd820Vy0lzCRJhiUHq4TipzIiCMfVNE32LtQFNrhCXhpcr
-	 Q8qp0bhc6uPJHwZkEKJJiWzWQAWv75F3SfRCOiRo=
-Date: Thu, 3 Dec 2026 22:41:05 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Kyle Tso <kyletso@google.com>
-Cc: badhri@google.com, heikki.krogerus@linux.intel.com,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
- and pd_list arrays
-Message-ID: <2026120344-remission-sixth-d367@gregkh>
-References: <20261013081549.2375441-1-kyletso@google.com>
+	b=GvDjU3OltK2e2VLeaelSgzEIB4VL/w0SePwnBn3vCcuvUrgUaZAPLaBCtFDdReOS6
+	 xoHNgyr9fafvu246V0qocrcMl72s/I1+U7Eg31ClJ+7k8Zs86nDrQCOnq/4/3XVHcM
+	 8rxtTI0UWQHk+fsIH1LTUdReWDwoGvrvgODI00I4=
+Date: Thu, 3 Dec 2026 22:42:15 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-usb@vger.kernel.org, linux-sh@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: r8a66597-hcd: fix buffer overflow on odd-length
+ FIFO reads
+Message-ID: <2026120307-fanning-pursuable-6333@gregkh>
+References: <20261005212823.55737-1-kmehltretter@gmail.com>
+ <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,85 +59,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261013081549.2375441-1-kyletso@google.com>
+In-Reply-To: <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
 
-On Tue, Oct 13, 2026 at 08:15:49AM +0000, Kyle Tso wrote:
-> select_usb_power_delivery_show() iterates through port->pds (via the
-> pd_get() callback) and tcpm_find_pd_data() iterates through
-> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
-> allocates only port->pd_count entries for each array, and
-> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
-> both loops read and dereference one entry past the end:
+On Tue, Oct 13, 2026 at 07:07:54PM +0200, John Paul Adrian Glaubitz wrote:
+> Hi Greg,
 > 
->   Unable to handle kernel paging request at virtual address
->   adacafaea9a8ac1a
->   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
->   pc : select_usb_power_delivery_show+0xa4/0x110
->   lr : select_usb_power_delivery_show+0x90/0x110
->   Call trace:
->    select_usb_power_delivery_show+0xa4/0x110
->    dev_attr_show+0x38/0x74
->    sysfs_kf_seq_show+0xb4/0x130
->    kernfs_seq_show+0x44/0x54
->    seq_read_iter+0x158/0x4ec
->    kernfs_fop_read_iter+0x68/0x1bc
->    vfs_read+0x230/0x2c0
->    ksys_read+0x78/0xe8
->    __arm64_sys_read+0x1c/0x2c
->    invoke_syscall+0x58/0x118
->    el0_svc_common+0xb4/0xf4
->    do_el0_svc+0x24/0x80
->    el0_svc+0x2c/0x90
->    el0t_64_sync_handler+0x68/0xb4
->    el0t_64_sync+0x1a4/0x1a8
+> On Mon, 2026-10-05 at 23:28 +0200, Karl Mehltretter wrote:
+> > An external R8A66597 (pdata->on_chip is not set) is read through a 16-bit
+> > FIFO port. r8a66597_read_fifo() rounds the byte count up to whole words
+> > and passes that word count to ioread16_rep(), which stores two bytes for
+> > every word. For an odd byte count the last word puts one byte more into
+> > the buffer than packet_read() asked for. When the data ends at the end of
+> > the URB's transfer buffer, that byte is written behind the buffer.
+> > 
+> > Enumerating a device is enough to trigger it. The USB core reads the
+> > configuration descriptor header into a 9-byte kmalloc() buffer and the
+> > driver stores 10 bytes. An SH7785LCR board booted with slub_debug=FZPU
+> > reports:
+> > 
+> >   [kmalloc Redzone overwritten] 0x820c4229-0x820c4229 @offset=553. First byte 0x9 instead of 0xcc
+> >   BUG kmalloc-32 (Not tainted): Object corrupt
+> >   Allocated in usb_get_configuration+0x12c/0x11d8 age=51 cpu=0 pid=10
+> >   Object   820c4220: 09 02 20 00 01 01 00 80 fa 09 cc cc cc cc cc cc
+> > 
+> > Odd-sized HID report descriptors are overrun in the same way. Without
+> > slab debugging the byte ends up in the unused tail of a kmalloc() object.
+> > A transfer buffer that is embedded in a larger object has the byte after
+> > it overwritten.
+> > 
+> > Section 2.8.5 of the R8A66597 datasheet tells software to discard the
+> > excess byte of the last 16-bit FIFO read when DTLN is odd. Read only the
+> > whole words into the buffer. Read the last word into a temporary and
+> > store only its first byte. Use ioread16_rep() for that word as well, so
+> > that the byte is taken in the same byte order as the words before it.
+> > 
+> > Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+> > Closes: https://lore.kernel.org/linux-sh/3bd32eaf159db61ed1d423e1d52a869b3689c682.camel@physik.fu-berlin.de/
+> > Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+> > Assisted-by: LLM
+> > Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> > ---
+> > 
+> > v2:
+> > - Simplify the handling of the last byte as suggested by Geert: no count
+> >   variable, len & 1, and a plain byte store instead of a 1-byte memcpy().
+> > - Reword the commit message and add the SLUB report from Adrian's board.
+> > - Add Adrian's Tested-by. It was given for v1. The FIFO accesses are the
+> >   same in v2, only the copy of the last byte changed.
+> > 
+> > v1: https://lore.kernel.org/r/20261002213225.27834-1-kmehltretter@gmail.com/
+> > 
+> > Adrian tested v1 on an SH7785LCR board. I tested v2 on a custom QEMU
+> > model of the board with 32-bit and 29-bit kernels and slub_debug=FZPU.
+> > Both report the overflow without the patch and not with it.
+> > 
+> >  drivers/usb/host/r8a66597.h | 11 +++++++++--
+> >  1 file changed, 9 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/host/r8a66597.h b/drivers/usb/host/r8a66597.h
+> > --- a/drivers/usb/host/r8a66597.h
+> > +++ b/drivers/usb/host/r8a66597.h
+> > @@ -179,8 +179,15 @@ static inline void r8a66597_read_fifo(struct r8a66597 *r8a66597,
+> >  			       len & 0x03);
+> >  		}
+> >  	} else {
+> > -		len = (len + 1) / 2;
+> > -		ioread16_rep(fifoaddr, buf, len);
+> > +		ioread16_rep(fifoaddr, buf, len / 2);
+> > +
+> > +		if (len & 1) {
+> > +			u16 tmp;
+> > +
+> > +			/* Keep the byte order of the string read above. */
+> > +			ioread16_rep(fifoaddr, &tmp, 1);
+> > +			((u8 *)buf)[len - 1] = *(u8 *)&tmp;
+> > +		}
+> >  	}
+> >  }
+> >  
 > 
-> Allocate one extra, zeroed entry for both arrays so that they are
-> always NULL-terminated.
-> 
-> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
-> Cc: stable@kernel.org
-> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
-> Signed-off-by: Kyle Tso <kyletso@google.com>
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> ---
->  drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index d721baef5210..8f4e10ec6d66 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -8376,14 +8376,21 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
->  		}
->  	}
->  
-> -	port->pds = devm_kcalloc(port->dev, port->pd_count, sizeof(struct usb_power_delivery *),
-> +	/*
-> +	 * Allocate one extra entry for each array to keep them NULL-terminated.
-> +	 * select_usb_power_delivery_show() iterates through port->pds (via the
-> +	 * pd_get callback) until it finds a NULL entry. Similarly,
-> +	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
-> +	 * NULL entry.
-> +	 */
-> +	port->pds = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct usb_power_delivery *),
->  				 GFP_KERNEL);
->  	if (!port->pds) {
->  		ret = -ENOMEM;
->  		goto put_capabilities;
->  	}
->  
-> -	port->pd_list = devm_kcalloc(port->dev, port->pd_count, sizeof(struct pd_data *),
-> +	port->pd_list = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct pd_data *),
->  				     GFP_KERNEL);
->  	if (!port->pd_list) {
->  		ret = -ENOMEM;
-> -- 
-> 2.56.0.385.gd3acb90ef8-goog
-> 
+> Are you going to pick this up through your tree or shall I pick this up through
+> the sh-linux tree?
 
-Does not apply to my usb-testing branch, can you rebase and resend and
-keep the reviewed-by lines?
-
-thanks,
-
-greg k-h
+I'll grab it now, thanks.
