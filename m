@@ -1,42 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796285729;
-	b=AxayO5F7pkKmvfW5Yn7oh9O6lFHA2y/SXjRcm5bJ2Y3xx7UXTWT675FCJ78CltWXLal6
-	 TSUP0RuKVq4/Bj6DfdeYfGiu/XdYwFH74Pkxh0y+UIweTyo6L6L9hnjyLdWwef46luxhI
-	 /IlNPqi7cQEi/MKyGUBiqe+rJj8+XeVKblPOFyXEFZm8CbrHhoKly9hDhVGcYF4AkvcgG
-	 Qr9B5U/3G3Tf9EEIzMERP92MT8afexw5nisweGGFcsasvNb/8/bIXOfDu1Luh0JElXTFe
-	 Glf7LYvwEKJSVlKOgRYynTEdl9EXGahxDPfGJRhDRKmg/AhMmSdEI8uoDDLnq+Pc3Pw==
+	b=NaNVGdeGVyG38nT3J8L77DzDB9/jxW/im6JWixq/Fn+AqdiWCwgw4/hSks//1Ish1wHQ
+	 RCqAnSRmT9hOhOhVCiUJELPPxJ2aeQ4vEksU9FqWt70kFVuD8pEXOI2EQQo9AkOxSNsbT
+	 9iU2B7npRqltH/hzmS+j+faeAP7hR0szSFEkdtIkKk/ZpC/2PWW87us4OBZ69DkjXRRwG
+	 nkzXiJZKJePW9wlBdHTAEDiQGX8HYHUjtg+O1lvWT7DvsDwc0UCYbTC4w8YJIgm6nhxC2
+	 UH0pLgihNRWfuRk7okcp6A4vKf6iFPhVpmVFIOU5CM9JFgfVPl9kxq0QQ4nIuS5ejlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796285729;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=7uvrHt2o+UAeE6t71wy29YGdWXR0dfVdY44naa5vjn4=;
-	b=O2ZOIKfWpf/M/sjjfNERw7IptdR1oagwRwZb3OX4K0AKg5cPK1S0VcbaPUkBqixDvrLt
-	 63K9Ip824n5eFeRHyUhAPlB1eBM8l2FJYS7CChRb81qUvQ7xxUQofJAxvrShx2EuGuJ/s
-	 yow8sdYO/jfUTbp6wtn79eHlYxl9eaSvHnKTyLH19Iqyhqg6cmhghkviMPtoglsoRXBR2
-	 ZjNk2GrC0gXELNZ8gJjp1zoPohYWNFaj/07uw9d2Xf3MvlOHKUcP3BI3YX+7OfJQzuqB6
-	 si5WJadmdmJdPOE+nWFPPg89vcZomVfw84jyP9TYLiD/QLgq3m3jXNJgAZRAx0q8E+Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=gCXIf471ReC/G1CbkfdFqOxJwYv14FIVtIDPOYwRSCQ=;
+	b=vFpDB5ptjSoNnTNfWoFEFstlmnbgdlUkdqnjgF+urRbhRTFN3wmsT175bGtjqSw1nLN4
+	 R/HcFw/v9u3pMkldxmHVc5IJn8T8WHVAUwfa46U98yhHNW/59dXOzmZTLOOoEZdndTbzM
+	 M2Cg4SVJPojVJjGP1WLDyGES7JwnSkqLaBAfuW9tQaKXxlqT7IQXqRKqLToiXVzMdva97
+	 O9DaOZ1ndZuticNf/GhNQAQyvqibH3RT+38nB4jskfQ9n5Fk/xcbvrjPxHOmhA1ld9nzL
+	 WvSuZ7QlYqLcmuia565ZnW8QdSvChN+qd2HRPuVscDr0b009+aGfsgQ+FLkdVAzuSjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=QSIAfVX0;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=TcDKQBgK;
 	arc=none smtp.remote-ip=217.74.67.75
 Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58E2606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5841606A32D
 	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 08:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58E2606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5841606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=QSIAfVX0
+	dkim=pass (1024-bit key, unprotected) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=TcDKQBgK
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Thu,  3 Dec 2026 09:15:18 +0100 (CET)
+	Thu,  3 Dec 2026 09:15:24 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: gregkh@linuxfoundation.org,
 	bigeasy@linutronix.de,
@@ -44,10 +45,12 @@ To: gregkh@linuxfoundation.org,
 Cc: Slawomir Stepien <sst@poczta.fm>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] usb: gadget: remove legacy g_target and its f_tcm hooks
-Date: Thu,  3 Dec 2026 09:15:02 +0100
-Message-ID: <20261203081505.1336691-1-sst@poczta.fm>
+Subject: [PATCH 3/3] usb: gadget: f_tcm: call attach/detach directly instead of through callbacks
+Date: Thu,  3 Dec 2026 09:15:05 +0100
+Message-ID: <20261203081505.1336691-4-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203081505.1336691-1-sst@poczta.fm>
+References: <20261203081505.1336691-1-sst@poczta.fm>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,68 +62,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1796285720; bh=7uvrHt2o+UAeE6t71wy29YGdWXR0dfVdY44naa5vjn4=;
+	t=1796285725; bh=gCXIf471ReC/G1CbkfdFqOxJwYv14FIVtIDPOYwRSCQ=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=QSIAfVX0xrBcDVCg0Hx02u3jcB86IAp7+cMBf5VSfoGfj11/sl9BxC4l7cjVVC+Ij
-	 R+NfhmicPBFr5a4/rvIMg/zTrc9vxyDrB72OGAftbzzqAsblNzzwNO/sNw9g4lblJt
-	 Qt/1/QZwPBJ+B5VjYi6YEP+XWixQMuKnRZ9xb69Y=
+	b=TcDKQBgK/E5V7q/jLKgv/6yLM3b/g5wluF7WMjvYtnGyFkG5Tmw06/KL0z3rAlJib
+	 b++tixgyXf6LK1dJIOpjI9yRqIUbZfZXAQ12wOUZIY6w482fknXxV23HLauhIvc6Oh
+	 UQjtOVuOCOfDZCDcwTBELrDM6ATy7uz98CtYO7wc=
 
-This series removes the legacy g_target gadget driver (tcm_usb_gadget)
-and the f_tcm code that existed only to support it, as discussed on v1
-of the f_tcm TPG fixes:
+struct f_tcm_opts carried tcm_register_callback and
+tcm_unregister_callback so that the legacy g_target driver could
+register and unregister its own composite driver when a TPG was
+enabled or disabled. As u_tcm.h noted, they were meant to go away
+together with that driver.
 
-  https://lore.kernel.org/all/2026112324-trailside-hanky-1986@gregkh/
+Only the configfs implementations are left, so fold them into
+usbg_attach() and usbg_detach() and remove the pointers. Attaching
+cannot fail any more, so make usbg_attach() return void.
 
-g_target is the only user of the dependent-module handling in f_tcm,
-which pins the module with try_module_get()/module_put() while a TPG
-exists, and of the tcm_register_callback/tcm_unregister_callback hooks.
-The same gadget can be built with the configfs TCM function, which has
-been available since v4.5. Patch 1 shows the equivalent configfs setup.
-No defconfig enables CONFIG_USB_GADGET_TARGET.
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
+---
+ drivers/usb/gadget/function/f_tcm.c | 41 ++++++-----------------------
+ drivers/usb/gadget/function/u_tcm.h | 10 -------
+ 2 files changed, 8 insertions(+), 43 deletions(-)
 
-1. Remove the g_target driver.
-2. Drop the dependent-module support (has_dep, dependent,
-   try_module_get()/module_put()).
-3. Call usbg_attach()/usbg_detach() directly instead of through the
-   callbacks, and remove them from struct f_tcm_opts.
-
-This applies on top of the f_tcm TPG lifetime fixes (v2), which have not
-been merged yet:
-
-  https://lore.kernel.org/all/20261123142513.204652-1-sst@poczta.fm/
-
-The base-commit and prerequisite-patch-id lines below identify that v2
-series. The two series together apply cleanly to usb-next.
-
-Tested on top of v2 with dummy_hcd, KASAN and lockdep:
-- link the function before the TPG exists;
-- rmdir of an enabled, bound TPG;
-- recreate the TPG and rebind;
-- rmdir of functions/tcm.0 while a TPG exists (-EBUSY).
-No new warnings.
-
-AI assistance: these patches, the changelogs and this cover letter were
-written with Claude (claude-opus-5-5), which also ran the tests above.
-
-Slawomir Stepien (3):
-  usb: gadget: legacy: remove the tcm_usb_gadget (g_target) driver
-  usb: gadget: f_tcm: drop dependent-module support
-  usb: gadget: f_tcm: call attach/detach directly instead of through
-    callbacks
-
- drivers/usb/gadget/function/f_tcm.c        |  81 +++-------
- drivers/usb/gadget/function/u_tcm.h        |  20 +--
- drivers/usb/gadget/legacy/Kconfig          |  12 --
- drivers/usb/gadget/legacy/Makefile         |   2 -
- drivers/usb/gadget/legacy/tcm_usb_gadget.c | 173 ---------------------
- 5 files changed, 22 insertions(+), 266 deletions(-)
- delete mode 100644 drivers/usb/gadget/legacy/tcm_usb_gadget.c
-
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-prerequisite-patch-id: 19bf9bc67cbbdcbaa7414733bb961f376fe0e847
-prerequisite-patch-id: 7f7d6361238d694c8229831d2e123e38d56c6f29
-prerequisite-patch-id: 607e018c2241a10807fcc29ac4152bce400f2170
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 8f405f0a5cbd..bcd9a60589c5 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1806,20 +1806,17 @@ static struct configfs_attribute *usbg_wwn_attrs[] = {
+ 	NULL,
+ };
+ 
+-static int usbg_attach(struct usbg_tpg *);
++static void usbg_attach(struct usbg_tpg *);
+ static void usbg_detach(struct usbg_tpg *);
+ 
+ static int usbg_enable_tpg(struct se_portal_group *se_tpg, bool enable)
+ {
+ 	struct usbg_tpg  *tpg = container_of(se_tpg, struct usbg_tpg, se_tpg);
+-	int ret = 0;
+ 
+ 	if (enable)
+-		ret = usbg_attach(tpg);
++		usbg_attach(tpg);
+ 	else
+ 		usbg_detach(tpg);
+-	if (ret)
+-		return ret;
+ 
+ 	tpg->gadget_connect = enable;
+ 
+@@ -2616,20 +2613,20 @@ static void tcm_free_inst(struct usb_function_instance *f)
+ 	kfree(opts);
+ }
+ 
+-static int tcm_register_callback(struct usb_function_instance *f)
++static void usbg_attach(struct usbg_tpg *tpg)
+ {
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
++	struct f_tcm_opts *opts = container_of(tpg->fi, struct f_tcm_opts,
++					       func_inst);
+ 
+ 	mutex_lock(&opts->dep_lock);
+ 	opts->can_attach = true;
+ 	mutex_unlock(&opts->dep_lock);
+-
+-	return 0;
+ }
+ 
+-static void tcm_unregister_callback(struct usb_function_instance *f)
++static void usbg_detach(struct usbg_tpg *tpg)
+ {
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
++	struct f_tcm_opts *opts = container_of(tpg->fi, struct f_tcm_opts,
++					       func_inst);
+ 
+ 	mutex_lock(&opts->dep_lock);
+ 	opts->can_attach = false;
+@@ -2639,26 +2636,6 @@ static void tcm_unregister_callback(struct usb_function_instance *f)
+ 	unregister_gadget_item(opts->func_inst.group.cg_item.ci_parent->ci_parent);
+ }
+ 
+-static int usbg_attach(struct usbg_tpg *tpg)
+-{
+-	struct usb_function_instance *f = tpg->fi;
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+-
+-	if (opts->tcm_register_callback)
+-		return opts->tcm_register_callback(f);
+-
+-	return 0;
+-}
+-
+-static void usbg_detach(struct usbg_tpg *tpg)
+-{
+-	struct usb_function_instance *f = tpg->fi;
+-	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+-
+-	if (opts->tcm_unregister_callback)
+-		opts->tcm_unregister_callback(f);
+-}
+-
+ static int tcm_set_name(struct usb_function_instance *f, const char *name)
+ {
+ 	struct f_tcm_opts *opts = container_of(f, struct f_tcm_opts, func_inst);
+@@ -2696,8 +2673,6 @@ static struct usb_function_instance *tcm_alloc_inst(void)
+ 	mutex_init(&opts->dep_lock);
+ 	opts->func_inst.set_inst_name = tcm_set_name;
+ 	opts->func_inst.free_func_inst = tcm_free_inst;
+-	opts->tcm_register_callback = tcm_register_callback;
+-	opts->tcm_unregister_callback = tcm_unregister_callback;
+ 
+ 	config_group_init_type_name(&opts->func_inst.group, "",
+ 			&tcm_func_type);
+diff --git a/drivers/usb/gadget/function/u_tcm.h b/drivers/usb/gadget/function/u_tcm.h
+index 93d3deb9a408..c882acba8d3d 100644
+--- a/drivers/usb/gadget/function/u_tcm.h
++++ b/drivers/usb/gadget/function/u_tcm.h
+@@ -32,16 +32,6 @@ struct f_tcm_opts {
+ 	struct mutex			dep_lock;
+ 	bool				ready;
+ 	bool				can_attach;
+-
+-	/*
+-	 * Callbacks to be removed when legacy tcm gadget disappears.
+-	 *
+-	 * If you use the new function registration interface
+-	 * programmatically, you MUST set these callbacks to
+-	 * something sensible (e.g. probe/remove the composite).
+-	 */
+-	int (*tcm_register_callback)(struct usb_function_instance *);
+-	void (*tcm_unregister_callback)(struct usb_function_instance *);
+ };
+ 
+ #endif /* U_TCM_H */
 -- 
 2.56.1
 
