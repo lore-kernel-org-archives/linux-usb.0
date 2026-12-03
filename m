@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354708;
-	b=2oHLWYblFGu9OjnX+u91BEx3hJw2ClH+mwGeGyC3LAa+VFY8mpYh9fL5eA5RrWHuLHUO
-	 M3i47STPzIfbig2X1VO223ciFlOxDzaSJCtdcsoviZ+bNW5rsrZXmV1E6fBbvanBYIW0A
-	 nnByabx/4Qq5Tg51k+S6BgByxNDq8Q7tub7SONMrk8gWizHae56/hGtWhRhsHLmIHHIRd
-	 dKSAZnqaPc13pgNgrvuYuVsOLa/3heGOz/6etmZjp1T0MpFZxEULPTU7fTO2DNnSVyzwV
-	 TfUQ/GyGf6Fuv4CAQoPDVqYm2sdoe/ujHVDpKy6lJqdba1z4AN5IB7JgGOXWMFY/wtQ==
+	t=1796354716;
+	b=HjmW+PGMU8VTEP/8Jpa114IPAWX2mTsROTuGdYyxOPG+rqhHgbyOo2sQyO1KHg3pQW5w
+	 bAs+0hkYgS4UyTQe2d8bjTJYBXlJ0s2nMeyOE+L4BUNVIOVn4jTYxJ8uL22x9xPzcq0iE
+	 79nA7SjaK1mX+dvF23XSGmVkvDpNCW6IXpQNNlUFQs6++cTPQaB7+AQRoA76rOMiWILtR
+	 1DFXYQGibtyTSSfw1cmcDflgQWwwIf5A6RKOWUopA1XQKFHz/ApC6pYH3iCPVy1vAvVmL
+	 YecgaF/O3qLejVqKLso5bVebO7o9z1W8qFpDJ1/Da5Gm8XX/7ebRhOAMjpKaLWwTELw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354716;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SUJdxQRzF2c/XRI/9gcrhSxpxIgS7843QDyX0U4P6d0=;
-	b=DyJV2QjxnzG8D/35HeFx8+pUAu/oVCRMPg34XHLwfcs2hBJ/Gm0bPCj+WfR6voqCLzwy
-	 tb047U3VBrrhbuoZhZMvEu3rBl59KiuVZRzr0XSxrho5VnGu6yXENbznBkoLIt/wbYGeg
-	 XiOxI+1DNog/Aybyi9nswX2jufGWTas7EhiQ6qrqTi7jdtemqsyXKO8Iioyv48NuVAlEJ
-	 Yzt8+svT23OvT90ezz6v1oKEiXyBgPLNbuGlLeCW7pGmgqq+Jpakmlpwdy5js90R8j/FN
-	 GV1MhFCat5uz4OoSTgR40si/G9hXWtMrAq1zdiylpUpOeKIfCqoG7z1AADKsDH/Hhxg==
+	bh=wGgKxAnRuKi9hTHSTyUBUj3Vn/2Nelco+Ls9dBA4ons=;
+	b=RI+QiGNFS6ASn6etr6GXyW9vTcxbhPjja6P7EE+z/zpEksAGskvBzErSmBaFHADy2T6O
+	 By6euW97FPWDOswLmwV8ssTSeF8RxMLwkkQTsfaTEVrPsAqds+Nn9ugVW/J7GsN0Q022E
+	 zR/pumFdHaKC+eYPiovGGJt3sk6x5t0rROakWVuNrrbBZug+BSrcGQLPf0uJyasH+Srpp
+	 AdFVioi6e+DjciY1J8awg5Ka+/rBGHcJ3XeeUkIJXXZdOX6Gu+otpGLPcCZELktL0IDXw
+	 kRNAzjWiy0Q3D+dXyV2ZceUGC3UsnPOXHo/46AGfPkgfwMbdNndVVaM208veN42DWaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aUJmyOoe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2hSxsTi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6306B606A32C;
-	Fri,  4 Dec 2026 03:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D0B606A330;
+	Fri,  4 Dec 2026 03:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aUJmyOoe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E371F000C2;
-	Fri,  4 Dec 2026 03:25:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R2hSxsTi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6E81F000C2;
+	Fri,  4 Dec 2026 03:25:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354708;
-	bh=SUJdxQRzF2c/XRI/9gcrhSxpxIgS7843QDyX0U4P6d0=;
+	s=korg; t=1796354715;
+	bh=wGgKxAnRuKi9hTHSTyUBUj3Vn/2Nelco+Ls9dBA4ons=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aUJmyOoeqWcmLBUD0uo68VSZVOypr52P6dmK8xw9Kp7bLDYgF/SAUmZBkCu+8mjzG
-	 xRzB+x5rFT2UymSVTEKElRkTNx8+wyGx+Mersv21u8RSImDx80yegzfo1xeKDOI5sz
-	 ldLpST8covMSpqzUCVdVwK91Ng8pMPHV+3xR4OJk=
-Date: Thu, 3 Dec 2026 20:05:09 +0100
+	b=R2hSxsTi7jpKTjlMIpIjIdSKQTe60aZ6FqA19L+0q/5hagOF99ZAgZ+n5Wozs2q/7
+	 tofJarTVFTCA9xzcUUO3iAUyM+DPmIWy6vfg2xnkCv/UiCkvxjYgNAqX3kkgDx8/Bv
+	 c6Wk9OWxWkppeWDbLWU2BbIas5MI3nLxkofUDNvg=
+Date: Thu, 3 Dec 2026 20:08:12 +0100
 From: Greg KH <gregkh@linuxfoundation.org>
-To: Liu Junyuan <2058432396@qq.com>
-Cc: nkapron@google.com, linux-usb@vger.kernel.org,
+To: hanzhijian1991@gmail.com
+Cc: andreyknvl@gmail.com, linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] usb: gadget: udc: handle NULL request in tracepoint
-Message-ID: <2026120326-woozy-pushiness-9181@gregkh>
-References: <tencent_A0751604ACAD2E3AE803C9A9CE8FB0E1BC06@qq.com>
+	syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
+Subject: Re: [PATCH v4] usb: gadget: raw_gadget: fix ep0 request leak on
+ unbind
+Message-ID: <2026120352-dimmed-coat-6660@gregkh>
+References: <20261124012837.2071714-1-hanzhijian1991@gmail.com>
+ <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
+ <20261201173001.3141592-1-hanzhijian1991@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,74 +59,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_A0751604ACAD2E3AE803C9A9CE8FB0E1BC06@qq.com>
+In-Reply-To: <20261201173001.3141592-1-hanzhijian1991@gmail.com>
 
-On Mon, Nov 30, 2026 at 08:59:53PM +0800, Liu Junyuan wrote:
-> usb_ep_alloc_request() passes a NULL request to
-> trace_usb_ep_alloc_request() when ep->ops->alloc_request() fails.
-> The udc_log_req tracepoint assumes req is non-NULL and dereferences
-> req->length, causing a NULL pointer dereference.
+On Wed, Dec 02, 2026 at 07:03:02AM +0800, hanzhijian1991@gmail.com wrote:
+> From: Zhijian Han <hanzhijian1991@gmail.com>
+> 
+> You're right, thanks. I re-checked the syzbot console log: it never
+> prints "failed to queue connect event", so the reproducer does not hit
+> the raw_queue_event() failure path my previous patch targeted. That
+> path is also effectively unreachable: USB_RAW_EVENT_CONNECT is the
+> first event ever queued for a freshly bound device, so
+> raw_event_queue_add() can only fail there under OOM.
 
-How can that request fail?
+What is this in the changelog for?
 
-> 
-> Make the tracepoint handle req == NULL so allocation failures can still
-> be recorded safely.
-> 
-> Reported-by: syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=2a7ce560c30c4ca3bc22
-> Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
-> Signed-off-by: Liu Junyuan <2058432396@qq.com>
-> ---
-> Changes in v2:
-> - Use a space-separated full name in From and Signed-off-by.
-> - Keep tracing allocation failures and make the tracepoint NULL-safe
->   instead of returning early from usb_ep_alloc_request().
-> 
->  drivers/usb/gadget/udc/trace.h | 30 +++++++++++++++++++++---------
->  1 file changed, 21 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
-> index fa3e6ddf0a12..bcf89b5693db 100644
-> --- a/drivers/usb/gadget/udc/trace.h
-> +++ b/drivers/usb/gadget/udc/trace.h
-> @@ -239,15 +239,27 @@ DECLARE_EVENT_CLASS(udc_log_req,
->  	),
->  	TP_fast_assign(
->  		__assign_str(name);
-> -		__entry->length = req->length;
-> -		__entry->actual = req->actual;
-> -		__entry->num_sgs = req->num_sgs;
-> -		__entry->num_mapped_sgs = req->num_mapped_sgs;
-> -		__entry->stream_id = req->stream_id;
-> -		__entry->no_interrupt = req->no_interrupt;
-> -		__entry->zero = req->zero;
-> -		__entry->short_not_ok = req->short_not_ok;
-> -		__entry->status = req->status;
-> +		if (req) {
-> +			__entry->length = req->length;
-> +			__entry->actual = req->actual;
-> +			__entry->num_sgs = req->num_sgs;
-> +			__entry->num_mapped_sgs = req->num_mapped_sgs;
-> +			__entry->stream_id = req->stream_id;
-> +			__entry->no_interrupt = req->no_interrupt;
-> +			__entry->zero = req->zero;
-> +			__entry->short_not_ok = req->short_not_ok;
-> +			__entry->status = req->status;
-> +		} else {
-> +			__entry->length = 0;
-> +			__entry->actual = 0;
-> +			__entry->num_sgs = 0;
-> +			__entry->num_mapped_sgs = 0;
-> +			__entry->stream_id = 0;
-> +			__entry->no_interrupt = 0;
-> +			__entry->zero = 0;
-> +			__entry->short_not_ok = 0;
-> +			__entry->status = 0;
-> +		}
-
-Isn't there a macro in the trace subsystem to set the whole entry to 0
-automatically, instead of being forced to open-code it all?
+Delete this whole thing and write it on your own, no LLM at all.
 
 thanks,
 
