@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354610;
-	b=5iv7h45GbsGDw9i8pMeQDFTeJLfmFk2wrdUbaaN6/+l0QkjaWrj9OA/KsLoMoRNCg+2C
-	 GiXN5YxjnOtv6UsA2Nfb2meSPubefSfxLzzeKlDfEcBL+xLag5VlvLXGcyuym8im3YqfO
-	 gbKlsV/TuTVoyq6OGMiOv0lP0WuA3sQM27LT4fBfrQJCzms++3fJpQY8vdnhMQlHZKDuj
-	 gt38wFeSXpSpmGhJU6kjqhFRXr4V3vb9jYrBLFsxVrJzTzWAxqzG+58kMXx+bXVR1ZGs0
-	 HbPxrR/5+CskzpbdsDU/VIR5yDUOHf5eKWnT6Tvp8oDufgPwzAPrXF/OSQyDSJrjSEw==
+	t=1796354626;
+	b=imjtrmzNHKb/6WjLQP8XZFfDIwdNHKX4C6wOWoqusebrZSYrUhKk210KtlVT4q00lsGC
+	 F+oY4/dVs11t1cKvBIu7VL2riQ4YMO+XFB2juybLDvNEbBIoHKfeluJytY040eD69KsF4
+	 Oc2sotJ18pHI74qzZS/CklYnbH6Gu75RorBbIYaTiZlcrM/ExWNLHqRcHFeeTR5EMHyw0
+	 n7ZZ4rNXux2rOTQzvy0BVQRCQU0YdFkdxVgjNa+dfgF4vMNFKyMwlKs1qh5sGAaXzwEDU
+	 VMlCZJuc9NuBOydbYexDxhML9JSua/J7ufig+b5iiwn++rjJ1+HqK7Bcc4d74BXM73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354626;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	b=A5owl8nF0B9opyXLs+2AglwG42vo4N1qvkq6HboRqO8k5nsGy3hVJt/B2E3VDkfBnSse
-	 iifouJCB03aXVyjxIZh8MMQUHuVBgHuKN4KCJipndEwdq79p4wAxCGWZ5iS8yGRmfPYWi
-	 U97c7XNNlw13O+NAUMEjEiXV0LS4KUp+QYM9N9CoKroW+gzArvzun4ESgrEnvy/FFVuye
-	 D/VMii9toewMC4Djye3SMq/LeT1d7mdCxeW3hUmQLoLgthnGRueA6nUvgCnbbWp6MOitg
-	 FJHyTJe4JMxjKo4vX5FhO3iG/nsVUANIJmy0r24TPQPg8GpgJm7iQ+WdwhfIp8NJ6zA==
+	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
+	b=jLO1B2QR1REAaNSt8SXxDF0mXaMLzMSoPnK2K9YvdpDUHP+WeUQddBBgkegQOik3SqBx
+	 Xx0PdP90zYukTXMruth++AjgbaSbSkNHAhVqmu5eeL5F+qlZNQsaYac4feHhgIP4w4eWA
+	 Hdv5WlRj5FmNchAThoRfBs3o1UC6HVyr/kRBbz5UC2aSsFjUkBCdcHzCXrEPm6neSCF+v
+	 AFewH7UIPVif+yZR5rHG/eyH3iGBmMTh7fkPSBjgOhDqwpKefqGiXs+u+fH4jQWseQUQ0
+	 ibTZh4j1uhH5gawyXeoc3nQfc7ch53d2Toyb8ea0VNrqp/rGrFJZ9AeSs9NDPAgCYBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A1D606A322;
-	Fri,  4 Dec 2026 03:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B603F606A336;
+	Fri,  4 Dec 2026 03:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A421F000C2;
-	Fri,  4 Dec 2026 03:23:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778A81F00934;
+	Fri,  4 Dec 2026 03:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354610;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
+	s=korg; t=1796354626;
+	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DvL7FsGPUXMkK8UKmvKptcrLdNtDCP0c7QsekvmxYPcajxSLP22r4uRMNe6gx77Os
-	 xs3cDIXzByXHHdeXcGFuWrc+muZu6hBdKjBZOsi6bXhfZVUh4RWDzAW0iMQbobdWd2
-	 hI+kKC+TZrirVPdS6YwqUkaIJrDVolFDwkp/XKbU=
-Date: Thu, 3 Dec 2026 18:51:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Benjamin Bara <benjamin.bara@skidata.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Jon Nettleton <jon@solid-run.com>,
-	Mikhail Anikin <mikhail.anikin@solid-run.com>,
-	Yazan Shhady <yazan.shhady@solid-run.com>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v10 03/11] dt-bindings: usb: cypress,hx3: make peer-hub
- property optional
-Message-ID: <2026120339-capillary-undergrad-5959@gregkh>
-References: <20260928-rzg2-sr-boards-v10-0-91752ea39cbc@solid-run.com>
- <20260928-rzg2-sr-boards-v10-3-91752ea39cbc@solid-run.com>
- <20261102191628.GA834063-robh@kernel.org>
+	b=E12h11OfzI19jqs+NG4Ra+OtbnoeZ19kGeXavz/R0TboSH29kKozPq2Q8L8cZbi+a
+	 nzM4KNYSQXqq28YMf4UFeMw6o+xem+EMOFJBM3uIWqNZYwxsh4SMbJ/WxPV4wNGbi9
+	 BoLe26GnS8knI+r83ihyOuoXBfn6hnAsLw219oBA=
+Date: Thu, 3 Dec 2026 18:56:57 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: rafael@kernel.org, johan@kernel.org, david.m.ertman@intel.com,
+	iweiny@kernel.org, leon@kernel.org, ojeda@kernel.org,
+	boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
+	lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+	tmgross@umich.edu, daniel.almeida@collabora.com, tamird@kernel.org,
+	acourbot@nvidia.com, work@onurozkan.dev, igor.korotin@linux.dev,
+	bhelgaas@google.com, kwilczynski@kernel.org,
+	markus.probst@posteo.de, driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH 6/7] rust: usb: remove the disconnect() callback
+Message-ID: <2026120344-mongoose-preset-ee7b@gregkh>
+References: <20261112005455.1224352-1-dakr@kernel.org>
+ <20261112005455.1224352-7-dakr@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,25 +65,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261102191628.GA834063-robh@kernel.org>
+In-Reply-To: <20261112005455.1224352-7-dakr@kernel.org>
 
-On Mon, Nov 02, 2026 at 01:16:28PM -0600, Rob Herring wrote:
-> On Mon, Sep 28, 2026 at 07:33:54PM +0200, Josua Mayer wrote:
-> > Cypress HX3 Hubs are combined USB-2.0 and USB-3.0 devices, and should be
-> > described by one node per speed and linked by peer-hub property.
-> > 
-> > It is however possible to install this Hub to a USB-2.0-only host, in
-> > which case the USB-3.0 peer has no place in device-tree.
-> > 
-> > Remove peer-hub from required properties.
-> > 
-> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Josua Mayer <josua@solid-run.com>
-> > ---
-> >  Documentation/devicetree/bindings/usb/cypress,hx3.yaml | 1 -
-> >  1 file changed, 1 deletion(-)
+On Thu, Nov 12, 2026 at 01:53:00AM +0100, Danilo Krummrich wrote:
+> The driver model uses native Rust lifetimes to let driver data retain
+> device resources and an Interface<Bound> reference for the duration of
+> the binding. Both remain accessible from the destructor, so a separate
+> disconnect() callback is no longer needed.
 > 
-> Applied for 7.4-rc as the .dts change has already been applied, and 
-> Greg seems a bit behind.
+> Remove usb::Driver::disconnect() and document that device teardown
+> belongs in Drop or PinnedDrop.
+> 
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-thanks!
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
