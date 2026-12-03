@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355415;
-	b=Z11GxfeuTXLNZ67UHAztEkYrOS6BkcIG/aiFL9p7IggBpoIkKWgPtFHw4AvJzxH1a9il
-	 3S42UYdJbIB3v/iwFxp3H8baCIk21mvbxE80ZH8XE7EdlkOpYJk0jD5Wt5/BpgpWt7U2I
-	 U8+L8qCNpzA2uxqKO2ILmA7UmOoEwNi+rLkWkdcCOvZ1hTDlLYwKxr1bY5Dyn5ty7/91H
-	 cH0F18UFDvDxlCA2HQmXI5toAGMXkguDCQ8vyvI93FYgOM0MWO5zLaZrnMseRdUCKUQTc
-	 ftTmhknRs5xU7GaITsNr6nD2kl/vqZOh5sCIS++bIEpanh1AeR08t26eeRKLrbKrwSA==
+	t=1796355814;
+	b=XJsI4GUfBpUQl+9NnTekU+o0NoELpzqsqGex8iyEriVR6SAIIcvwvR7l6mZJzEdY+/Q9
+	 q2p4ixTPWsffKY3m8hq+49C8dmmGJXPVYTjNS/a+XY3EA1zGsHDyJGpzec06MSq3fy/WB
+	 GJhJ5XqOx4nI61+TW1SBthNxDgBFL1PvbJaiScfiimucZ2l6PK5rEJdr4Y598bitbZ8X3
+	 jlNJ+NDtd/Z/x4elOxA3OsVRtxYLuJkYojRrG4MjW6eoxWucZXqCzbCk8inmO1YeYJ42M
+	 5m+7pGHOrEhIkvf6ctykoBwAbrO+3A2pAuB/5XNne56UgmvCNtvaujZfSuSD7VfWZVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355814;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
-	b=PC+XzYhhtjVdgpuN4y00uAuNL6G+3KXgPa/fxUKL235ZdWdMIR8+bqedNiXiagFu/25D
-	 OdNSrCMuwKNC9uV+oqPaqvPTZ+5ES7Jf279frfFZrDx0q31G3vlHCMvr4ohU7S0qynt8X
-	 I+LBvBUENTIPdoSlD7dk6lkjPcaZHolhlp7TgEyfaRla3DF9DGGJFm0NGa2No507MIjnW
-	 tw3/gJM4W4dLkuODn/eBgnG3VwheWpdZZlSRPJv1hmsTliz/ZwmmrZXeLQKi7aCerxD5s
-	 z+kx9vtK7zlJ5Cei9Ucp77hqWDQSFM0OPWqM/l0B2wBGXwFWs3OhcGxINiuM+EurLmQ==
+	bh=BnmTfmYF43x/Kl6EhTWQOyKM3kd9B65CQmOrIh2yFnY=;
+	b=0hfhiRwm09mzjQJD/X/daWbl4HMmr/6CIgav4L/uayopFmClvoF51omEkGMHTFng1+Gq
+	 wniXjrFkgBsf8XNXe7p+qSrID1cwTVlreDqhcLpsGTHAPI6PbMnc+w5w/4paPq11K38fr
+	 g+wQvwF2vWWXFrbBS9enrbOu1CAAIsqLnwHB8Xmr+khPAuC4UHIu6mUevKDvPrpY1LblP
+	 ysneUfQsnNxYy0WBfJpfpmFFzG2BVikkmGGsGlUuhTb0ahJLIbrnLJuhXFr4j6ToML6aP
+	 BmCHuRHHTBZQYVcwcgTlGj9lLE2Mh68PF7jfGCI5/Azc95YLWp3bI4s118VSOzxg1Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryezXTwt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64779606A689;
-	Fri,  4 Dec 2026 03:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83C7606A322
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 03:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D95F1F00897;
-	Fri,  4 Dec 2026 03:36:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryezXTwt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD68D1F000C2;
+	Fri,  4 Dec 2026 03:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355415;
-	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
+	s=korg; t=1796355814;
+	bh=BnmTfmYF43x/Kl6EhTWQOyKM3kd9B65CQmOrIh2yFnY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GvDjU3OltK2e2VLeaelSgzEIB4VL/w0SePwnBn3vCcuvUrgUaZAPLaBCtFDdReOS6
-	 xoHNgyr9fafvu246V0qocrcMl72s/I1+U7Eg31ClJ+7k8Zs86nDrQCOnq/4/3XVHcM
-	 8rxtTI0UWQHk+fsIH1LTUdReWDwoGvrvgODI00I4=
-Date: Thu, 3 Dec 2026 22:42:15 +0100
+	b=ryezXTwtSoGmhiCNRSx1JOppENvMYojMZsJAvJieH9nvgJsJLZfBdxYqkEocCudM+
+	 UvsmE6GVkcj4l7xBW2hu8qSd8Xa1SeSLRI54IpjXod183g28VV+22KlqUr2+huSH+b
+	 SW/4KaPT3hLyefnYwPgO5otX8gB4ktc75MpCslJY=
+Date: Thu, 3 Dec 2026 22:51:05 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-usb@vger.kernel.org, linux-sh@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: r8a66597-hcd: fix buffer overflow on odd-length
- FIFO reads
-Message-ID: <2026120307-fanning-pursuable-6333@gregkh>
-References: <20261005212823.55737-1-kmehltretter@gmail.com>
- <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
+To: Shuai Liu <847807867@qq.com>
+Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	syzbot+592c653b056459925299@syzkaller.appspotmail.com,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: gadget: uac1_legacy: fix double-close of sound
+ device files
+Message-ID: <2026120350-turbine-dividend-01a7@gregkh>
+References: <20261123134853.1589732-1-847807867@qq.com>
+ <tencent_574ADC21A5DB586EE40F9BE6714DC5382609@qq.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,88 +58,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
+In-Reply-To: <tencent_574ADC21A5DB586EE40F9BE6714DC5382609@qq.com>
 
-On Tue, Oct 13, 2026 at 07:07:54PM +0200, John Paul Adrian Glaubitz wrote:
-> Hi Greg,
+On Tue, Nov 24, 2026 at 04:34:55PM +0800, Shuai Liu wrote:
+> syzbot reports:
 > 
-> On Mon, 2026-10-05 at 23:28 +0200, Karl Mehltretter wrote:
-> > An external R8A66597 (pdata->on_chip is not set) is read through a 16-bit
-> > FIFO port. r8a66597_read_fifo() rounds the byte count up to whole words
-> > and passes that word count to ioread16_rep(), which stores two bytes for
-> > every word. For an odd byte count the last word puts one byte more into
-> > the buffer than packet_read() asked for. When the data ends at the end of
-> > the URB's transfer buffer, that byte is written behind the buffer.
-> > 
-> > Enumerating a device is enough to trigger it. The USB core reads the
-> > configuration descriptor header into a 9-byte kmalloc() buffer and the
-> > driver stores 10 bytes. An SH7785LCR board booted with slub_debug=FZPU
-> > reports:
-> > 
-> >   [kmalloc Redzone overwritten] 0x820c4229-0x820c4229 @offset=553. First byte 0x9 instead of 0xcc
-> >   BUG kmalloc-32 (Not tainted): Object corrupt
-> >   Allocated in usb_get_configuration+0x12c/0x11d8 age=51 cpu=0 pid=10
-> >   Object   820c4220: 09 02 20 00 01 01 00 80 fa 09 cc cc cc cc cc cc
-> > 
-> > Odd-sized HID report descriptors are overrun in the same way. Without
-> > slab debugging the byte ends up in the unused tail of a kmalloc() object.
-> > A transfer buffer that is embedded in a larger object has the byte after
-> > it overwritten.
-> > 
-> > Section 2.8.5 of the R8A66597 datasheet tells software to discard the
-> > excess byte of the last 16-bit FIFO read when DTLN is odd. Read only the
-> > whole words into the buffer. Read the last word into a temporary and
-> > store only its first byte. Use ioread16_rep() for that word as well, so
-> > that the byte is taken in the same byte order as the words before it.
-> > 
-> > Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> > Closes: https://lore.kernel.org/linux-sh/3bd32eaf159db61ed1d423e1d52a869b3689c682.camel@physik.fu-berlin.de/
-> > Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> > Assisted-by: LLM
-> > Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-> > ---
-> > 
-> > v2:
-> > - Simplify the handling of the last byte as suggested by Geert: no count
-> >   variable, len & 1, and a plain byte store instead of a 1-byte memcpy().
-> > - Reword the commit message and add the SLUB report from Adrian's board.
-> > - Add Adrian's Tested-by. It was given for v1. The FIFO accesses are the
-> >   same in v2, only the copy of the last byte changed.
-> > 
-> > v1: https://lore.kernel.org/r/20261002213225.27834-1-kmehltretter@gmail.com/
-> > 
-> > Adrian tested v1 on an SH7785LCR board. I tested v2 on a custom QEMU
-> > model of the board with 32-bit and 29-bit kernels and slub_debug=FZPU.
-> > Both report the overflow without the patch and not with it.
-> > 
-> >  drivers/usb/host/r8a66597.h | 11 +++++++++--
-> >  1 file changed, 9 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/usb/host/r8a66597.h b/drivers/usb/host/r8a66597.h
-> > --- a/drivers/usb/host/r8a66597.h
-> > +++ b/drivers/usb/host/r8a66597.h
-> > @@ -179,8 +179,15 @@ static inline void r8a66597_read_fifo(struct r8a66597 *r8a66597,
-> >  			       len & 0x03);
-> >  		}
-> >  	} else {
-> > -		len = (len + 1) / 2;
-> > -		ioread16_rep(fifoaddr, buf, len);
-> > +		ioread16_rep(fifoaddr, buf, len / 2);
-> > +
-> > +		if (len & 1) {
-> > +			u16 tmp;
-> > +
-> > +			/* Keep the byte order of the string read above. */
-> > +			ioread16_rep(fifoaddr, &tmp, 1);
-> > +			((u8 *)buf)[len - 1] = *(u8 *)&tmp;
-> > +		}
-> >  	}
-> >  }
-> >  
+>   VFS: Close: file count is 0 (f_op=snd_ctl_f_ops)
+>   kernel BUG at fs/open.c
+>   ...
+>   Call Trace:
+>    filp_flush+0x...
+>    filp_close+0x...
+>    gaudio_close_snd_dev
+>    gaudio_cleanup
+>    f_audio_bind
+>    usb_add_function
 > 
-> Are you going to pick this up through your tree or shall I pick this up through
-> the sh-linux tree?
+> gaudio_close_snd_dev() closes the control/playback/capture device
+> files but does not clear the file pointers afterwards, so it is not
+> idempotent.  gaudio_cleanup() is invoked both from the f_audio_bind()
+> failure path and from f_audio_free().  When a bind attempt fails after
+> gaudio_setup() has opened the sound device files (e.g. because
+> usb_ep_autoconfig() cannot find an isochronous endpoint), the files
+> get closed while audio_opts->bound stays true and the stale file
+> pointers remain set.  A subsequent bind of the same function instance
+> skips gaudio_setup() and closes the already freed struct files again,
+> triggering the file count corruption check in filp_flush().
+> 
+> Make gaudio_close_snd_dev() clear the file pointer (and the PCM
+> substream) after each close, and reset audio_opts->bound to false on
+> the bind failure path so that a subsequent bind reopens the sound
+> devices instead of reusing stale ones.
+> 
+> Verified with a QEMU setup (dummy UDC provides no isochronous
+> endpoints, so every bind fails): without the patch the second bind
+> attempt hits "VFS: Close: file count is 0 ... kernel BUG at
+> fs/open.c"; with the patch ten consecutive bind attempts complete
+> cleanly.
+> 
+> Reported-by: syzbot+592c653b056459925299@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=592c653b056459925299
+> Fixes: f3a3406b3f56 ("usb: gadget: f_uac1: convert to new function interface with backward compatibility")
+> Signed-off-by: Shuai Liu <847807867@qq.com>
+> ---
+> Changes in v2:
+>  - add Fixes tag: f3a3406b3f56 converted f_uac1 to the new function
+>    interface and made gaudio_cleanup() run on every bind failure and
+>    instance free, which opened the double-close window fixed here
+>    (before that commit gaudio_setup()/gaudio_cleanup() were module
+>    init/exit and could only run once).
+> 
+>  drivers/usb/gadget/function/f_uac1_legacy.c |  1 +
+>  drivers/usb/gadget/function/u_uac1_legacy.c | 14 +++++++++++---
+>  2 files changed, 12 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
+> index 7c8d60c7e87d1..56b9cf8fbe92e 100644
+> --- a/drivers/usb/gadget/function/f_uac1_legacy.c
+> +++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+> @@ -790,6 +790,7 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+>  
+>  fail:
+>  	gaudio_cleanup(&audio->card);
+> +	audio_opts->bound = false;
+>  	return status;
+>  }
+>  
+> diff --git a/drivers/usb/gadget/function/u_uac1_legacy.c b/drivers/usb/gadget/function/u_uac1_legacy.c
+> index 01016102fa172..f074804bba59a 100644
+> --- a/drivers/usb/gadget/function/u_uac1_legacy.c
+> +++ b/drivers/usb/gadget/function/u_uac1_legacy.c
+> @@ -259,18 +259,26 @@ static int gaudio_close_snd_dev(struct gaudio *gau)
+>  
+>  	/* Close control device */
+>  	snd = &gau->control;
+> -	if (snd->filp)
+> +	if (snd->filp) {
+>  		filp_close(snd->filp, NULL);
+> +		snd->filp = NULL;
+> +	}
+>  
+>  	/* Close PCM playback device and setup substream */
+>  	snd = &gau->playback;
+> -	if (snd->filp)
+> +	if (snd->filp) {
+>  		filp_close(snd->filp, NULL);
+> +		snd->filp = NULL;
+> +		snd->substream = NULL;
+> +	}
+>  
+>  	/* Close PCM capture device and setup substream */
+>  	snd = &gau->capture;
+> -	if (snd->filp)
+> +	if (snd->filp) {
+>  		filp_close(snd->filp, NULL);
+> +		snd->filp = NULL;
+> +		snd->substream = NULL;
+> +	}
+>  
+>  	return 0;
+>  }
+> -- 
+> 2.43.0
+> 
 
-I'll grab it now, thanks.
+Does not apply to my usb-testing branch.  Can you rebase and resend?
+
+thanks,
+
+greg k-h
