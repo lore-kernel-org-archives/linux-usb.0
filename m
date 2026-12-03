@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355400;
-	b=dE0DnOHpWm1OHYjgIkLvRpXe72SoWgl53HkerN/kEsW4+ChSxlkzorkCBfB+z51b4AVw
-	 wu2/2dV+kXp/LT2hrY5BQv7iMKU0qSqJdY0VOIoZecLgTcFHnkVMhEWuAcdlU7YnhK7ih
-	 NyVcAEijXYCrc+cGFEr09z0SmOKHf8DkEvIXHsCYp4Oe0jip1m9mZdqGIocrANOKcSMjY
-	 W70kH/mQjSYQVGImslF0K7x5ljiBGrYaWFT+VR9SEBIebW41op12Tf2UA7TFoVGFhxnP9
-	 d7BW/t1tyXSYlO5YDkMA+wgvOqtOpDjFqkM0SP50iOqLlxcCryvleOCfyoX+ugg/NHw==
+	t=1796355407;
+	b=LbgtTAnZqjG1rE8q76xVzaJeu4wTfitEh0VJ1f0ei/acGGIbzd9r/su937rswRHZa22g
+	 pp1mjzhec77lk1qxtwf8AFeBb3G14BRVDFODnVB3OfzhnSJV4uVIdUSGMpgkaxzUB2eHE
+	 F1xm0eSQg7yiT47c8vW0Zn4aK6DeoKDMia34L2N6WFV8cMq2nB2ikL/rqixe9cYpZKp8M
+	 nBSyct/ZM8nbu8PlVx0YixxKWhoaEuNGzrvYbDnvVFQTuOPXsssoJW9Orvv/H6xrwBvMU
+	 7V54kEIfVWkmQp8NrtVrnlHbZcv0JI9hlAsplVo4vwxUFOYHjLPwZ5VDjAPdJ1rzLAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355407;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dra5CaSH66qFR/6IcA+kXUbmrpWu5kYKbeHlu+RR2m0=;
-	b=YQyISQwXUvVWi/Xa6sGRo/v3nbfkHVejkvqQwUDC+KEoCV8rRZRyhVylKdCvmxbrQBnx
-	 0SuQZWhWFXQfJvQozIU8RpJO2F5LMlWVFtAkGGWe9kCF+dAtuzcQJE6EpdicqiIvsqBb2
-	 /UsBWu0/CRSpadDiW++50cuCXH8M0Ov2Pqg9D77HoVR4CuN0Y2646u1zK0Fs2gn90sVBh
-	 tKzhPsBE0UFQM8TysgmJYxvSBviACAKSO3sxEsIS6y502XeVXAjxMioqs8s40Em3HG3si
-	 8kye2oedNxpslyoR1A4gUJTmwSln8gF/e0/0D/iC78mize/l5T2IlOxZHW6akliAGzg==
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
+	b=4JjzFvviXU9TcCC2p9rmkf85GcP5WycIzhlDfyVNo1HGhms9ce+PWvJxDKJZ2po7npj8
+	 vkH0qAobYLidGwaaJMvYcysWeRD4ljUJPFTl4onmMAfKNJ3CVgCbZSd4ByHPFVD7g6OsF
+	 HvkLhEEZ6BZJ5KFpefCugB+K9c2nWAYwd1kzrHLxXCaGLXET7STCAslI11+K/vY5IVtpc
+	 cLDJ/7uZD2h91VmaNH2aPiz/Eyly5AlwrewiY1B/E0NdSafen9FvdgU61o6ZsuRDsD3uV
+	 R0Zvw2sDinnOAaGK0K5q2ijtJwF7KKoEIuWfIeQEwNjO0SHwVJBLmXgY90hsZQWUcQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhLwBHeT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC670606A32D;
-	Fri,  4 Dec 2026 03:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D888E606A33F;
+	Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhLwBHeT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68411F000C2;
-	Fri,  4 Dec 2026 03:36:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXfCnOVk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABB31F00933;
+	Fri,  4 Dec 2026 03:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355400;
-	bh=dra5CaSH66qFR/6IcA+kXUbmrpWu5kYKbeHlu+RR2m0=;
+	s=korg; t=1796355407;
+	bh=ky1oPijr3MnhheKXMEO7YdyT1o+eyqrXQmeHwlOATEw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KhLwBHeT5B7guLoBUuHc5RNVAiQT1tUoixARdt+aqU5x3CPUJy0i8SX9K1D9OAdsN
-	 K0/8w/2puQ+ajJmsME7bx6ldZuZatJjCa+BHQiuqepJZFpLJLuTT1tSW08N6U9zMDH
-	 yC2aeV1W9hxCuw+WaaDkHEV0A+3SlhZufJZRSjJE=
-Date: Thu, 3 Dec 2026 22:36:00 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Amber Kao <ite_pd@ite.com.tw>
-Cc: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
-	Yaode Fang <Yaode.Fang@ite.com.tw>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
- IT885x series support
-Message-ID: <2026120343-despair-undercut-6eaf@gregkh>
-References: <20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw>
- <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
+	b=kXfCnOVkgVnzUXHB3APz7zPMlhIaepUpglUB3Shsm+CGCl5vPeUs6jiF+WBsEtitQ
+	 zt7/Nm8eCj5sHjumx2x5rd820Vy0lzCRJhiUHq4TipzIiCMfVNE32LtQFNrhCXhpcr
+	 Q8qp0bhc6uPJHwZkEKJJiWzWQAWv75F3SfRCOiRo=
+Date: Thu, 3 Dec 2026 22:41:05 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Kyle Tso <kyletso@google.com>
+Cc: badhri@google.com, heikki.krogerus@linux.intel.com,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
+ and pd_list arrays
+Message-ID: <2026120344-remission-sixth-d367@gregkh>
+References: <20261013081549.2375441-1-kyletso@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,92 +57,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
+In-Reply-To: <20261013081549.2375441-1-kyletso@google.com>
 
-On Thu, Sep 24, 2026 at 05:56:36PM +0800, Amber Kao wrote:
-> Add compatible strings for the ITE IT527x series and for the IT8855,
-> IT8856 and IT8857. All parts run the same UCSI firmware codebase as the
-> IT8851 and are software compatible with it, so they are described as
-> fallbacks to "ite,it8851".
+On Tue, Oct 13, 2026 at 08:15:49AM +0000, Kyle Tso wrote:
+> select_usb_power_delivery_show() iterates through port->pds (via the
+> pd_get() callback) and tcpm_find_pd_data() iterates through
+> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
+> allocates only port->pd_count entries for each array, and
+> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
+> both loops read and dereference one entry past the end:
 > 
-> The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
-> connectors, the other variants drive one.
+>   Unable to handle kernel paging request at virtual address
+>   adacafaea9a8ac1a
+>   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
+>   pc : select_usb_power_delivery_show+0xa4/0x110
+>   lr : select_usb_power_delivery_show+0x90/0x110
+>   Call trace:
+>    select_usb_power_delivery_show+0xa4/0x110
+>    dev_attr_show+0x38/0x74
+>    sysfs_kf_seq_show+0xb4/0x130
+>    kernfs_seq_show+0x44/0x54
+>    seq_read_iter+0x158/0x4ec
+>    kernfs_fop_read_iter+0x68/0x1bc
+>    vfs_read+0x230/0x2c0
+>    ksys_read+0x78/0xe8
+>    __arm64_sys_read+0x1c/0x2c
+>    invoke_syscall+0x58/0x118
+>    el0_svc_common+0xb4/0xf4
+>    do_el0_svc+0x24/0x80
+>    el0_svc+0x2c/0x90
+>    el0t_64_sync_handler+0x68/0xb4
+>    el0t_64_sync+0x1a4/0x1a8
 > 
-> Signed-off-by: Amber Kao <ite_pd@ite.com.tw>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Allocate one extra, zeroed entry for both arrays so that they are
+> always NULL-terminated.
+> 
+> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
+> Cc: stable@kernel.org
+> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
+> Signed-off-by: Kyle Tso <kyletso@google.com>
+> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 > ---
->  .../devicetree/bindings/usb/ite,it8851.yaml        | 34 +++++++++++++++++-----
->  1 file changed, 27 insertions(+), 7 deletions(-)
+>  drivers/usb/typec/tcpm/tcpm.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
 > 
-> diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> index defd431aba97..fccdc1504a5b 100644
-> --- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> +++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> @@ -4,22 +4,37 @@
->  $id: http://devicetree.org/schemas/usb/ite,it8851.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index d721baef5210..8f4e10ec6d66 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -8376,14 +8376,21 @@ static int tcpm_fw_get_caps(struct tcpm_port *port, struct fwnode_handle *fwnode
+>  		}
+>  	}
 >  
-> -title: ITE IT8851/IT8853 USB Type-C Power Delivery Controller
-> +title: ITE USB Type-C Power Delivery Controllers
+> -	port->pds = devm_kcalloc(port->dev, port->pd_count, sizeof(struct usb_power_delivery *),
+> +	/*
+> +	 * Allocate one extra entry for each array to keep them NULL-terminated.
+> +	 * select_usb_power_delivery_show() iterates through port->pds (via the
+> +	 * pd_get callback) until it finds a NULL entry. Similarly,
+> +	 * tcpm_find_pd_data() iterates through port->pd_list until it finds a
+> +	 * NULL entry.
+> +	 */
+> +	port->pds = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct usb_power_delivery *),
+>  				 GFP_KERNEL);
+>  	if (!port->pds) {
+>  		ret = -ENOMEM;
+>  		goto put_capabilities;
+>  	}
 >  
->  maintainers:
->    - Jeson Yang <jeson.yang@ite.com.tw>
->    - Amber Kao <amber.kao@ite.com.tw>
-> -description:
-> -  The ITE IT8851 is an I2C-based USB Type-C Power Delivery (PD) controller
-> -  supporting one Type-C port.
-> -  The IT8853 is the two-port variant sharing the same programming interface.
-> +
-> +description: |
-> +  ITE IT885x and IT527x I2C-based USB Type-C Power Delivery controllers.
-> +  The later parts are software compatible with the IT8851 and use it as a
-> +  fallback.
-> +
-> +  The IT885x family covers the IT8851, IT8853, IT8855, IT8856 and IT8857.
-> +  The IT527x family covers the IT5271, IT5272, IT5273 and IT5274.
-> +
-> +  The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
-> +  connectors, the other variants drive one.
->  
->  properties:
->    compatible:
->      oneOf:
->        - const: ite,it8851
->        - items:
-> -          - const: ite,it8853
-> +          - enum:
-> +              - ite,it5271
-> +              - ite,it5272
-> +              - ite,it5273
-> +              - ite,it5274
-> +              - ite,it8853
-> +              - ite,it8855
-> +              - ite,it8856
-> +              - ite,it8857
->            - const: ite,it8851
->  
->    reg:
-> @@ -63,7 +78,12 @@ allOf:
->          properties:
->            compatible:
->              contains:
-> -              const: ite,it8853
-> +              enum:
-> +                - ite,it5272
-> +                - ite,it5274
-> +                - ite,it8853
-> +                - ite,it8856
-> +                - ite,it8857
->      then:
->        properties:
->          connector@1: false
-> 
+> -	port->pd_list = devm_kcalloc(port->dev, port->pd_count, sizeof(struct pd_data *),
+> +	port->pd_list = devm_kcalloc(port->dev, port->pd_count + 1, sizeof(struct pd_data *),
+>  				     GFP_KERNEL);
+>  	if (!port->pd_list) {
+>  		ret = -ENOMEM;
 > -- 
-> 2.53.0
-> 
+> 2.56.0.385.gd3acb90ef8-goog
 > 
 
-No longer applies to my usb-testing branch.  Can you rebase and resend?
+Does not apply to my usb-testing branch, can you rebase and resend and
+keep the reviewed-by lines?
 
 thanks,
 
