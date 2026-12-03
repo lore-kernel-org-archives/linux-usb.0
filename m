@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354723;
-	b=C3WVnvaE/c8ng9A/l+CFuPkAl5HvkjBwvT3T5dpZskhEK9fxlRA2FfFT7VlX2ru4aXyE
-	 qOqI3RyYzCUqSKMQ4myW4CzduNJz4WMA/U9/8Lag+s4ZRClOpBvr9TPnPTn3lE21HTZCU
-	 f4Qh662zyrDBhItAvuyditizF512FSvZ3/p3jNdeKtgOfYPjEkYIQttu/J2yWleeaQdro
-	 Hta0iuy/qiNgvZoDtH/JLDHbcN+0zshmyFLXvQanmxomVC6HBpT500QrXDY8uzGdlmAnd
-	 fBrPSwOGm1UeXeqHCfmRZmdx8aoxryCRtsAvtLABlwn6ltmR4UlXAwcBDnffdqdaKOA==
+	t=1796354730;
+	b=NlYOtM9BQPwn0QsVh3XCv96XL90VXd/Pz6wVNtswwghZ271fuHO0RkHBVvQHmUM0hBGM
+	 p8XrAnBnUE8CL+PA70cQRe544eUc99a/WtvBXTI5X/VTvMnF5SbdQuS5EiVpv7fl9GOn8
+	 gdiwCaC3MnJgEavoqe0fcs89cHmPnRj+qar/OIbzGIlmj5kIa0c8L4/zxSNbl68l8jUTr
+	 FsE1/GglxLWrzde8L6GVGnTgqHr+HuElOONQ9dta5MqSYCCK2osiYzMFgJjeWNMPlYYTq
+	 PcmeMPWFaCHxZE4OVWR/WEbnmpSrugnUSptUB80ddUJdGZcVgkj9HCGSbhurtxGPykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354730;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LRNKyl35jYJypGJYZu/Gz7jx9h+qFxJQIya1eWZDjEA=;
-	b=Ltihz84YQq7MYbwUMkWvECHztXEy5ZdEQ4/cUPoiXPMxJckbZzs1W4m9PZmoaMdd39oX
-	 Ov+nYkLoqGHoQyEc0cD/ORSI0aTNZIW5N7ytIoP8s8WY6Qnd5kMffYvkix1t45c2jVyjU
-	 1NsXYLe9u1ECR4cK74+cHfF5QRuGHmVjGoFFzB5M2jWXUyYXTZaCwBdPG3+QMiVlYIPkn
-	 1XrqRn+4lK3Fa7I6LISoUS7hYztbsUH/79XI9lm1XJ1LuXZ/QWHFo5ePYs0UpWG6XqZnf
-	 AxXAuWCg1w9kgJSFmP3CuSwRz23p2ikL4BZ8AfxQP1uR036ncHFAxbCzBG9xNg+nB5A==
+	bh=hbciqH72CEz0qS17B5eMyOri3CJJhqKhG+kysE5jCRU=;
+	b=PFpfbMrcOLUc9FUNtvlJjekXz4EAl+geXsKmhGZud/8tGg0k0J8emDF8RrMiKO/eJGTQ
+	 CAaIF2ItPuFcCibXRSVHeEE7pjMqfv1BUhZ+CPgqj7tXh4OQS5llDAIYGDhQ0DVGa8Lxx
+	 V+xOEjja5rxtdVvvnOySZYxPOX/lGV2aZTussNoukgoYpKr+p8J5KuZSS2Mxhe3CLOmFl
+	 15Q56NXBC1G232dxgJEZMYaxIhA2W2vcYlHPKnWmpEW+n6a8O2huEIxaRFKxgL8JV9iWA
+	 /jfJBdz8spj7wV+aOkxx+UfWfU1LrvX4G1/i5fLAxyNsgWk4QKs4b4GcQkntv05EG4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBDiJnAp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JVcuG7uO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0968606A322;
-	Fri,  4 Dec 2026 03:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE2A606A32C;
+	Fri,  4 Dec 2026 03:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBDiJnAp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42AAE1F000C2;
-	Fri,  4 Dec 2026 03:25:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JVcuG7uO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D218F1F00933;
+	Fri,  4 Dec 2026 03:25:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354722;
-	bh=LRNKyl35jYJypGJYZu/Gz7jx9h+qFxJQIya1eWZDjEA=;
+	s=korg; t=1796354730;
+	bh=hbciqH72CEz0qS17B5eMyOri3CJJhqKhG+kysE5jCRU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eBDiJnApmTewt+UO9L7tpmbiILCU7BD1PA5AemPI4tkF87A9UK+N4Ry1ZErcSzxnB
-	 +J4c/xy7M/x27OGQeiC1ss3ha3kBExmRKZ4OvsXKgwnfgROmuNETAx+kkJy9Aurwwg
-	 9tWJpgXXCRyDrBf+ghFKcQET5qPbezMr5tL9pjJM=
-Date: Thu, 3 Dec 2026 20:08:59 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: getfeus@gmail.com
-Cc: Pengyu Luo <mitltlatltl@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] usb: typec: ucsi: gaokun: Defer missing USB
- events per connector
-Message-ID: <2026120349-animation-eatable-adb1@gregkh>
-References: <CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com>
- <CA+m4KrCZuQg5s==m8C5HPOJcT9ZzB0LhnEkbWBgP2+1NeunXSw@mail.gmail.com>
+	b=JVcuG7uOXu+4Dv4BZBI432VshSGE7APzW4qkMmRzQZPN7sGpZ5+YEmGk4/hvNqg9d
+	 YpdDmvp0pk+C2/TUaYnEL1ZWb31hqvO6N6fkyhka4OWJcWxgcNcg4sQoUg2vcrwt6r
+	 NSgwZiHkkuvYFOp+0fiS7hyWu+6NsFckhd/qybso=
+Date: Thu, 3 Dec 2026 20:09:48 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] usb: phy: twl6030: initialize lock and work
+ before registering comparator
+Message-ID: <2026120337-pyramid-spending-42a4@gregkh>
+References: <20261127133923.1452-1-luob87709@gmail.com>
+ <20261127133923.1452-2-luob87709@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,25 +56,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CA+m4KrCZuQg5s==m8C5HPOJcT9ZzB0LhnEkbWBgP2+1NeunXSw@mail.gmail.com>
+In-Reply-To: <20261127133923.1452-2-luob87709@gmail.com>
 
-On Mon, Nov 30, 2026 at 05:42:48AM -0800, getfeus@gmail.com wrote:
-> The EC IRQ thread dispatches both connector and USB events through a
-> blocking notifier. Waiting in the connector callback holds up the IRQ
-> thread that would deliver the USB event. The first USB event also
-> completes every port's wait, and those completions are never rearmed.
+On Fri, Nov 27, 2026 at 09:39:22PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
+> twl6030_usb_probe() publishes &twl->comparator via
+> omap_usb2_set_comparator() before initializing twl->lock,
+> twl->set_vbus_work, and twl->get_status_work. If the OMAP USB2 PHY
+> invokes twl6030_set_vbus() in that window, schedule_work() operates on
+> an uninitialized work_struct.
 > 
-> Schedule the existing two-second fallback on a freezable workqueue and
-> return from the notifier. Track each connector independently. A USB
-> update cancels only the matching fallback. A newer connector change
-> moves its deadline even if the older worker is already running.
+> Initialize twl->lock and the work items before calling
+> omap_usb2_set_comparator().
 > 
-> Serialize mode updates and acknowledgments from the two paths. Stop
-> notifications and drain per-port work before unregistering UCSI.
+> Found by static code audit.
 > 
-> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+> Fixes: 0e98de67bacb ("usb: otg: make twl6030_usb as a comparator driver to omap_usb2")
+> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+> ---
+>  drivers/usb/phy/phy-twl6030-usb.c | 10 ++++------
+>  1 file changed, 4 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/usb/phy/phy-twl6030-usb.c b/drivers/usb/phy/phy-twl6030-usb.c
+> index 9bfcb2c..b28a94b 100644
+> --- a/drivers/usb/phy/phy-twl6030-usb.c
+> +++ b/drivers/usb/phy/phy-twl6030-usb.c
+> @@ -355,15 +355,16 @@ static int twl6030_usb_probe(struct platform_device *pdev)
+>  	twl->comparator.set_vbus	= twl6030_set_vbus;
+>  	twl->comparator.start_srp	= twl6030_start_srp;
+>  
+> +	spin_lock_init(&twl->lock);
+> +	INIT_WORK(&twl->set_vbus_work, otg_set_vbus_work);
+> +	INIT_DELAYED_WORK(&twl->get_status_work, twl6030_status_work);
+> +
+>  	ret = omap_usb2_set_comparator(&twl->comparator);
+>  	if (ret == -ENODEV) {
+>  		dev_info(&pdev->dev, "phy not ready, deferring probe");
+>  		return -EPROBE_DEFER;
+>  	}
+>  
+> -	/* init spinlock for workqueue */
+> -	spin_lock_init(&twl->lock);
+> -
+>  	err = twl6030_usb_ldo_init(twl);
+>  	if (err) {
+>  		dev_err(&pdev->dev, "ldo init failed\n");
+> @@ -372,9 +373,6 @@ static int twl6030_usb_probe(struct platform_device *pdev)
+>  
+>  	platform_set_drvdata(pdev, twl);
+>  
+> -	INIT_WORK(&twl->set_vbus_work, otg_set_vbus_work);
+> -	INIT_DELAYED_WORK(&twl->get_status_work, twl6030_status_work);
+> -
+>  	status = request_threaded_irq(twl->irq1, NULL, twl6030_usbotg_irq,
+>  			IRQF_TRIGGER_FALLING | IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+>  			"twl6030_usb", twl);
+> -- 
+> 2.51.0.windows.1
+> 
+> 
 
-Does not match the "From:" line :(
-
+Please test on the real hardware first.
