@@ -1,60 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278108;
-	b=fGBppLXnVI0mhsoPqBiVysrWbLfDMye26dXdCk/uPsHBe6R4sZFLw1dI37+BYJtAa5Q+
-	 rGpsUdBFsS6+Qsf6NTZJ6ilO/VqntDeYaP+2ykYtollvBoygvIatiQ1JB3tUw5OW7e+6e
-	 2O+KDjOn4yfi8GSB5fKuZtJJpDKIpGHjTRpvTnLu9XRqSNONzXPAaQnLXQwmpHB3LmSM1
-	 +/hP8V8BihfAqTXfOqKLorCPsZ3o6XbG7DjgxEVsGaL9qytaLPyTA0JPgw0qjUzeexRkr
-	 AkSzEm+lvfusLDFQ4qc28ZH/1NI6RiKspMqpcS1QMWwx8Db/ODCvSdQ+UgNex06a98Q==
+	t=1796278134;
+	b=U1h8zyNmKThE5sygdLUkgfPLWEORPPMZeX1oJ83vcwKKQNdPHpCukDXa0sLQFiEukp9D
+	 y1DmIxg1LUDHp7cOWOpFAM0mgiaZW1NtmVkZ5M6p5p9Xi2dGEj+yds/BZ0CVbtniKqls8
+	 HiGw2zOTXj/E/wHeF+PdO8BfC4iqq4Oe5DYSIB/E3kbeZoh7Ojolgk0k3rZ9eJkbAUvZv
+	 ayf9iHmfr+GV+Lfh1rHnJiZfaL5REUVLRnZrmLBFra8AYVRNngn2NpKvhoxnRUWD9FY6c
+	 PyfNeiapgOS7dFXaPy+1BT+j7MWtuTu3gp69YM6NUERLeOKR56jLAYKu5nmNAics7Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278108;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
-	b=g3XC9Tw4iZpQy0O55rJ/IDsZLkdII7diLK0U8DzW4HL02HJBmjqXXNhcJZxikJ4rHviz
-	 9KC/8DbMvQsD0LDUGkqf2W8KM6V9OwRlNB1FizpNrnIwLbl1tdZ/sH8HDCm+TwCYqpdvE
-	 nGhG8xzMOADdimJi/sqY7CjVkjUSJO80l2GoyT4Jcmo3UO7Uy96y+80YoakSUqLv+A7/W
-	 IBesMrc+CSftXVDnSWHBRLgdhRxxyjSuwF3nihOiMcNnaM/4FBRFp/gi9gjCm3c0j8QNd
-	 gHFUbRosZOJZjTaqr+aptiw3dj/hOX1z38cYNFZYNZOuZ1wTGOL141KQK2VTN6VmLDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278134;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=Ot6dN3/oRXE0q8BrVqMM3bLfcc5ZXcO8+CUGRNy4UOc=;
+	b=GW/4tNcjOYfQWCBufchbFLjCiQMbhEJySeD7QBdYGue4L1OJ+ubM64WlNGQru+hbkIPW
+	 gM3HBMTJ9lrIWk2E6+RaTWO2YBEr59YVJGlT/tIWjXz3OXPf3X+tAM5xzRgR/+Rhc0RDz
+	 G7z9sG29FjiZzM+MC+bxpCjlaeyoWW5A3ET3x21OrQ2ZhGjtHYvvWij03tXF91bSGGbh6
+	 +PqN+fiBuCNeGtoviiMaBIy9e4n3HowGOi9oZA8/JQUNqTFpZBQBTRvy4NADQG+v6iGyD
+	 tuX/gi3zO7fY5Ho/PbuPmpl9rOnh1WHoJ2CBTU7NXMEliHgytO/4AJNC8FP0VLd9ikg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmSWtJmL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D1C606A322;
-	Thu,  3 Dec 2026 06:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795B3606A322
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 06:08:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1941F00893;
-	Thu,  3 Dec 2026 06:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmSWtJmL
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 0E9661F00898
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 06:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796278108;
-	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jiBIdaJHjzSBdrE1YONtJYHPgc9O0MTAgkHFcfA4pnhZIxg4kLs4ynGvCUOKkMUr+
-	 vU7dd+JU17OQjzMzyqrHBzkGnfZmpsPYsiq/BxVA0jhs8WELDo/vO04au6raC8UMo7
-	 ENKFPpywxbDpyRnlnWpoikM6KN9dEEeXGGwY2ZHPMVqO6UsuRzUD9Me0N0L+MrLxRj
-	 VNQAPR3SGMEmTmwOfdidViX2pCWR2ge37XqSOgmZSMkv/0YBK/qS9pwgg5gbNbFC4I
-	 H8tSqn6KKAEFldvnpbxMKoyfSjt6fRK58H3CSzjEbX6LnrzFxoDsX0rD6Tcm2KLfJ2
-	 ejsmusSrmfsQg==
-Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
- set_rx_mode()
-From: netdev-bot+sashiko@kernel.org
-To: m.yary16@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, oneukum@suse.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 06:08:26 +0000
-Message-ID: <179627810686.3146.17258058159289526658@kernel.org>
-In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
-References: <20261202060513.660741-1-m.yary16@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796278134;
+	bh=Ot6dN3/oRXE0q8BrVqMM3bLfcc5ZXcO8+CUGRNy4UOc=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=TmSWtJmL2RFEWPiQvS+rg4E/F4scauA1pZm7YrMDsWFj21UOozQQzK6y5X4Yn9t8P
+	 0ZmeJsZN3uTnskp3qGMDrNht3Va6a/SpvNHa1o+pJkbtq1Vq6oSiTfInwmn7xuRWBv
+	 irdYT8PxBJbpXw410rxgNsg/d6qXzKeA3QrI/gjVMnsCjX8wqyA/t/aQiqIRDoArdT
+	 /+ys9l64Xa5H6gclXZBh2sO9bof2BJu9LSjdaX4m3Xix0t3T3bHktt+ByYZGmvitMs
+	 tld1GP0gD2tS0YyqzvYNkVqZmeXp6tqPvbBIPYWBgqHHNv21qs+NI/8TjNUnHVFtCV
+	 3e1baAQwyDhlg==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 01AC4240040E; Thu,  3 Dec 2026 06:08:54 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 222298] hid-steelseries-arctis kernel module not working for
+ SteelSeries Arctis 7 1038:12ad
+Date: Thu, 03 Dec 2026 06:08:53 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: billtran1632001@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: cc
+Message-ID: <bug-222298-208809-eoLcjGbaHr@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222298-208809@https.bugzilla.kernel.org/>
+References: <bug-222298-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -65,125 +84,36 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222298
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Tr=E1=BA=A7n Nam Tu=E1=BA=A5n (billtran1632001@gmail.com) changed:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+           What    |Removed                     |Added
+----------------------------------------------------------------------------
+                 CC|                            |billtran1632001@gmail.com
 
-- [Medium] On weakly ordered CPUs this fix can still lose an rx-mode
-  update, because only the reader side of the bit handoff has a barrier.
+--- Comment #4 from Tr=E1=BA=A7n Nam Tu=E1=BA=A5n (billtran1632001@gmail.co=
+m) ---
+(In reply to im from comment #3)
+> It looks like this is specific to the Arctis 7, and is due to commit
+> 7e749a7.  A message on the LKML has a potential fix -- I am running 7.3.6
+> with this patch and can confirm it fixes all issues I was seeing on the
+> Arctis 7.  Essentially, the driver is sending the connection message and =
+the
+> battery status message without a delay between them, and the receiver can=
+'t
+> cope.  Combined with another bug that tries to report battery status even
+> when the headset isn't on, the new driver simply doesn't work for this ex=
+act
+> model.=20=20
+>=20=20=20
+>=20
+> The aforementioned patch by Martin Oberleiter is found in the following L=
+KML
+> post: https://lkml.iu.edu/2610.3/13307.html
 
---
+That seems to have fix the issue on my end.
 
-usbnet: don't lose rx mode updates that arrive during set_rx_mode()
-
-This patch changes usbnet_deferred_kevent() to clear EVENT_SET_RX_MODE
-with test_and_clear_bit() before it calls the minidriver's set_rx_mode().
-Before this, the bit was cleared after set_rx_mode() returned, and that
-could wipe a request made while set_rx_mode() was sleeping in a control
-transfer.
-
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 97a30dd22c545..74c100c0f0467 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
-
-[ ... ]
-
-> @@ -1295,7 +1293,7 @@ usbnet_deferred_kevent(struct work_struct *work)
->  	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
->  		__handle_link_change(dev);
->  
-> -	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
-> +	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
->  		__handle_set_rx_mode(dev);
-
-[Severity: Medium]
-
-The commit message says:
-
-  test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
-  netdev flags only after the bit is cleared.
-
-Is a barrier on the reader side enough on weakly ordered architectures?
-It seems to need a matching barrier on the writer side. The writer,
-usbnet_defer_kevent(), sets the bit with a plain set_bit():
-
-drivers/net/usb/usbnet.c:usbnet_defer_kevent() {
-	set_bit (work, &dev->flags);
-	if (!usbnet_going_away(dev)) {
-		if (!schedule_work(&dev->kevent))
-	...
-}
-
-Nothing orders the earlier store to the state that set_rx_mode() reads
-before this set_bit(). The dev_mc_add() path is one example:
-
-dev_mc_add()
-  __dev_mc_add()
-    __hw_addr_add_ex()
-      list_add_tail_rcu(&ha->list, &list->list);
-      __hw_addr_count_inc(list);
-    __dev_set_rx_mode()
-      usbnet_set_rx_mode()
-        usbnet_defer_kevent()
-          set_bit(EVENT_SET_RX_MODE, &dev->flags);
-
-All of this runs under netif_addr_lock_bh(). A lock acquire does not
-order the count store before the later set_bit().
-
-On the reader side, usbnet_cdc_update_filter() reads the state without
-the addr lock:
-
-drivers/net/usb/cdc_ether.c:usbnet_cdc_update_filter() {
-	...
-	if (net->flags & IFF_PROMISC)
-		cdc_filter |= USB_CDC_PACKET_TYPE_PROMISCUOUS;
-	if (!netdev_mc_empty(net) || (net->flags & IFF_ALLMULTI))
-		cdc_filter |= USB_CDC_PACKET_TYPE_ALL_MULTICAST;
-	...
-}
-
-Suppose the kevent is already running, so PENDING has been cleared.
-Could this sequence happen on arm64 or POWER?
-
-CPU0                               CPU1 (kevent running)
-__hw_addr_count_inc(list)
-set_bit(EVENT_SET_RX_MODE)
-  (visible before count store)
-                                   test_and_clear_bit(EVENT_SET_RX_MODE)
-                                     sees and clears the bit
-                                   usbnet_cdc_update_filter()
-                                     netdev_mc_empty() sees old count
-schedule_work() succeeds,
-kevent requeued
-                                   rerun: EVENT_SET_RX_MODE is clear,
-                                   __handle_set_rx_mode() is skipped
-
-If so, the SET_ETHERNET_PACKET_FILTER request with ALL_MULTICAST for the
-first multicast address would never be sent. That is the same lost update
-this patch is meant to fix, and it would affect cdc_ether, cdc_ncm and
-int51x1.
-
-If schedule_work() fails because the work is still pending, ordering
-holds. The fully ordered test_and_set_bit() on PENDING in queue_work()
-pairs with the worker's barrier, so the gap seems limited to the case
-where the kevent is already running. This can't happen on x86.
-
-The IFF_PROMISC and IFF_ALLMULTI paths from the bridge scenario call
-netdev_info() in __dev_set_promiscuity() and __dev_set_allmulti(). That
-probably adds a full barrier as a side effect, so the mc list path looks
-like the main remaining case.
-
-Would adding smp_mb__before_atomic() before the set_bit() in
-usbnet_defer_kevent() (or in usbnet_set_rx_mode()) pair with the barrier
-in test_and_clear_bit() and close this gap?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202060513.660741-1-m.yary16%40gmail.com
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
