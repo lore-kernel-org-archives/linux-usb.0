@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327803;
-	b=hVBHzOQ7uVWnZ7fLIvgxFYDqDP2B9Q1fmnmNvW0IgxW78CoLRzt6r6fV5cXEUGXFvaSt
-	 xJLvLgkn58UGAv4MXhGb7Onqd2Or8XVQCOUuBAfgpFr0iOiN0SrKnrCjd30iGm9yIaz5u
-	 q6UETfspq6XjYh97PptD3+L4d7xGQCVjTHzFL2EtEs48iE3PB1SByxytRLS07deV0Gyjo
-	 MYsQbcAtTfVSsL5vWgjBvZo772IE6vDCw7Prcyan2Vmg+EAq1UD2Qq50ZmUKpupo3XAU2
-	 KXIVLFMB+HtvPG43/83sSFaDduSPjH5nNbonGVV2nIjgIdfyhW8UYgmGUCsM+68ln8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KwwLpnPJb060ZaVrV71Boy4crYtW5D4LJ6CaDyKMttI=;
-	b=gu/qvyIW5zqF6RBpojHFItO7uUeVfJ5hnRAaJ9NUgb9H54w7U4mcA0ymeRB83wLFONaI
-	 LGx9X4GrI7iXJUuvQq8dVaeibRhgw3ss3tBqHClPSqnARDNFxpRXy6X/DvaxX1jY3zm0y
-	 sWWsxAxqTDJc3Ld9/XjiL+1FNBwo14+dp8OVouAxyxouZ/HLoHHnSHtHqoO3IdE3A22Ha
-	 tvrOq8fu/CkmC53uQrg+EHJ7hVptz0KrZ1Z2pp2ULlReyjiO571Ydn8g+H69Buc4C7qBu
-	 6xmBRla50gw/6A6vTUB1wBnPIrv+5oe72kjnBIq+iiLSIHC4vqwVSUXdgdc0zdlYP2w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQMiEH7O;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796331063;
+	b=jBKSDXX5vIaISftqyf+AkGJb/H3xlGZcfds1EUHLmHj/fJVPDBjDaxMlH4N/IFJy4yg0
+	 toeR01H28zwmnpyYqQofyxgeIL38rE4p1aDRxuGLANMOrchir2blDer2fchAXYW1FQ6ji
+	 2nbM+GuA2oKmhbFrbjRKpP2mA5BA1o+Qo3/u1FdOiW/2Guawj7xYT8F78CkPeQ81CS8L9
+	 2SzdKXj6dblpRJHugzNbeYiTIA/guFERRYksL3/JnWzmuqHvadDm7SVTRKyV6OtzcSlpf
+	 suGrbwsvTvSn6W2wE1eieoW11bAVXW+XDqw1N6YzaB+VKBUzxzNf/Zikx4xI3AhY/lA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331063;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=pC1nAKSTJbGcKwdNCuYCImzaU3kzEkq19qFmuGG/sjbcFehkrOsbWYLcoiqqSsq0zQ6u
+	 Rk1lMkFz9GzcYSO96lUV2LLqLgZvz9em+/daNkDGcy+wSwZX5PSZe/j3bcrZr+9BXMXOm
+	 0V1QKEx2tvvBGb/mhiw2Y/dKCdDeB8kC4CJ4zwKvJVZ/t4ESv63RZFxyAP91XpfUcLy59
+	 /Z9LGGhEX0BiiEIRmR7SV/JyVnkVxYSeR/ic7o+WKvTzbagDEVhTUsqxmy0aFp/M9CpL0
+	 ZDGzXxrt3D6Bj3fg03GfXCDPPozRIuzoPykYiKwOBfE+vd0l9FTfs2KnpYWGHGUzGuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC023606A32C
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 19:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A2F606A322;
+	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQMiEH7O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710321F00931;
-	Thu,  3 Dec 2026 19:56:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796331063;
+	b=oQkHMAWG97DTMMdkB6qUK/0zOuEfnLFLSoFIzKcz+SIUZY/3PjvOEhbZKgbq/PvFtMye
+	 tOBDUPpScvPq9yj1KaNT6j0cqFmuakGgLPEiyaJMYHeVE+F1YNEUv4hd3EwbjyVQn7GeZ
+	 lqk49dapdvQ2o9JbFi1pUoGDOsjBYotTsY2rKP2oKFtftZvVp+DWRkXDL+iUQguKNUaN8
+	 Rmqp4MR8CiQe0H+/eUOdcwstXX8zf8loF4SeBr5FiqLbvv0188Mb1fAG1jKhD0QcEU701
+	 70NcsMB8QtFBNLJSRbs9REtWbOHXOTm+EFOewegjm3QTDytRDYMg6FVQHdke3iFtVAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796331063;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=ny1wZARj8QIipSOT432o3+IbKbRm3rSybXpUDwuSRZce8YgYDZh8+uF5waK3dD5ULaYm
+	 W6r+p9wzru2u6C7TD0ow2TeLUPNhKyIOcGFkkdH0Fv84ChcdjYBHdQoFjpDiSDnYsAOfi
+	 Whi6TL5yivmsJwuhOHp+v3OCzml2qnlm53h/PvhCrnlPmg0f4nHdl5TXv+HscdZwROhsF
+	 JNWhOVwIpCIo5JCQJ1JU2aQZo9M/lmKzFOyrGZg5ZFeP4M+AK5HBVHckTvvPCHAOTnMEE
+	 5Hebwh4kSmRos1kaeUhssaUoifAUS0+84/qF0i1tIWI2fg8GM3NldkA6cn4Mhp5AY8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C62CF1F000CE;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327803;
-	bh=KwwLpnPJb060ZaVrV71Boy4crYtW5D4LJ6CaDyKMttI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CQMiEH7Oz1UP8b+17rj/PAsAzgJM3BLHLEW/aNrbKTMFKpo8iC4tYrIp1wL7oFKVD
-	 5FEX7bm18C12cjmbirENJxRC/X3wV73Rt0ISGcgOmb1ATRcyl5a4ITU4bUZeDyXpiD
-	 3rbz8TGzT2oc0KAOyHe6BMWbSCz4gfGDbfheC2Md1MAx9tbZrN5418tADfzv5xAGWg
-	 q7LDK8KQM8oNvnIOxM9VLGRU2hsUXTOCeucaSGLZMIn0FbJnNF2Xn4El4vVAsLTcbb
-	 lVJLHZo5MNLl0uI5hXN9vgXB6riQj+MQxyyvapk5nqTAtAFsCl6u+qMYcn2D2A+FHV
-	 J+W74mKUocLqg==
-Message-ID: <sashiko-outbox-248576@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: serial: cp210x: add ID for Kamstrup 1900 MHz
- frontend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bruno Thomsen" <bruno.thomsen@gmail.com>, linux-usb@vger.kernel.org
-In-Reply-To: <20261203195406.11600-1-bruno.thomsen@gmail.com>
-References: <20261203195406.11600-1-bruno.thomsen@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:56:43 +0000
+	s=k20260515; t=1796331063;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Rps+MKda8FXy37INMsN2uYluPHZM2VZ8LjE2YWHesEJghWdi9Tz6fGHFnV05ozQdX
+	 mNqH0g5DOEgm19ExFARbvX8LlFBXSgoKKVfs4dldSmnCSsFtmcHOmjF2LgMrn4Hzac
+	 vL5Vv/mw09p9OwvpYFnUSrdJ4pRe9qhfesSCeMkCgX+rBvGHaw8wNim/BA94JpP7mK
+	 3vwIti4cmUS140v/nXZKUP9kS0ibFVNgRKSXS4avyZqqMLmOjfo7BDk9MFS5MvOMn0
+	 b0CrBlWHSg6+LYCQMkyHowUmTRci+dAYHXD3Heeh38sTexu9Q30Bp2SyTrv8X/p1OP
+	 zuuqv2eHIA3rA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 553164FAFA;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH 0/4] Fix the USB hub description on Kobol Helios64
+Date: Thu, 03 Dec 2026 20:50:58 +0000
+Message-Id: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,17 +82,64 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADLWEWsC/x3MSwqAMAwA0atI1gba+kG9irioNtpAUWlUBPHuF
+ pdvMfOAUGQS6LIHIl0svK0JOs9g8nZdCNklg1Gm1kYV6OsSTxlxtmc4MJATpMqN1BSubSsLKdw
+ jzXz/03543w8J5I7uZAAAAA==
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anand Moon <linux.amoon@gmail.com>
+Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1305; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=AsYo/g3/4l8CHMmMXvPybZwgXT8oKTv3TKA7j6xgh4c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC14yvTEvSkLgUfnDp0bhYCYFVWk05akG39rIYXxO/t
+ rlw2p6nHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6/YxMlx0nSISZhO40vjf
+ gQUJoQl3ulat8swS+Sgpp1GprrBpMgPDH94yoTrDCVvdwleXPI/P2Xj+QU9pRO+a/wHSS36sfOG
+ cwAQA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-> The Kamstrup 1900 MHz RF frontend module for Wirepas 5G Mesh (DECT NR+)
-> networks uses a CP2102N to bridge the UART of its nRF9151 to USB.
->=20
-> Previous RF frontend modules (444 MHz and 870 MHz) used the built-in
-> USB of the EFM32 Giant Gecko and are not handled by this driver.
->=20
-> Signed-off-by: Bruno Thomsen <bruno.thomsen@gmail.com>
+The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
+of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
+half only, and describes the USB-A connectors as child nodes, which the
+USB core has taken for hard-wired devices since v6.9.
 
-Sashiko has reviewed this patch and found no issues.
+Patches 1 and 2 extend the vl817 binding; patch 3 needs them only for
+dtbs_check. VL815 gets no onboard_usb_dev entry: the board has no reset
+GPIO and keeps the hub supply on. Patch 4 is independent.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203195406.1160=
-0-1-bruno.thomsen@gmail.com?part=3D1
+Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
+nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
+fault LED blinks on panic.
+
+---
+Igor Velkov (4):
+      dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+      dt-bindings: usb: vialab,vl817: Add VL815
+      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
+      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
+
+ .../devicetree/bindings/usb/vialab,vl817.yaml      |  25 ++-
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
+ 2 files changed, 179 insertions(+), 18 deletions(-)
+---
+base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
