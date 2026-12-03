@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272812;
-	b=GAEp8osAAPmTOb/IvZ4PpYkYlkTiUj42iFgr7Lxke8n5t74OJr0RlyoRhC/yXiecVLyK
-	 doQ+5bN5AmIzNs+DX/ZKNmiG7U+WqtssByAiuno3pgP/Wl3r/he9LNbU6rlDqOtHv9VyB
-	 21X+00pRu+T3uGTJS7MxRqwZ9ZZRWyXzI95846W5TV+iWRHZ8fRug0Bi7xbCSXCl01xRL
-	 jQ/YnL+JPuX7sFt0lc+VQ1gXIHXsilPZ3BkMw49Wo5ayfmV/jT505ksmsSW/rzkNEIXl4
-	 kpnMMPbR/b2v93YKcluf4AVXItwzdzJX+KDGbqNwpafLaLkUYRpXEBI6Wm6ShIu71mg==
+	t=1796276215;
+	b=bRIVcif/DAf5EXtnBjUNqTQWRp+yZcPdJPmFxBWUEYY1YPqjC6QLuPk37cmHFPgYyy7H
+	 c3KvKmBsPyokv88WKvXfy0g27uEbTTnA1/WTBokJ83DhrovmcsnaBApQDWhaZmoBDWFAd
+	 NSqwLW4l95u8nzmKcPjjXh7NFIVT3UFManRw/+b5cby0BWEG8ZOcl7SeqaGBe2hhyx+YX
+	 xkglfhzw7nVOFxmeqMLkGHPWlFHlaPGsqAzdvDFgrx/UNHbywFISAaXO5lp/4v93oDzy/
+	 b4P3zO0Dx+aVW8JBQRa51O3Y6kY1RByBgVNZbsA6yObczLfO/s3QEKEQpxbokI32Wpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272812;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=fTilOXWnu/Uog9ywsJ6xmlmutaa9/Co5VXU0xEgr9sA=;
-	b=FTgiI8KF34nRxyMKPTOdFe5FSNt1/PByf607DQjsMmWTCfigEOxmL1srvNAvQdGm5WCg
-	 mL49JMkX5upIiIkkXF8ihPDkPWhDgmGqYG2xKi59aNDauTbkfy+CLCZ+N1bOY7hrqQTOw
-	 D7kID5DpKaCz2WJM4QH9yQUfwYrYvoVIgSK7dvqqa0ml85KEELrWOPAIymFb/DhwdAVoU
-	 5gUMHVVqbWn64wV8RPFxRsSOoz/krWggjmlQq8gV5a7GQMwHoI4vDbPKZRQAlXUWru1SI
-	 Ri3b7fmTswaxhdHbv8igPP/F/dJ+FwqJhcxgVQCDSru0SQrWEmZNoY49mmk0w4Ju5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276215;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gqO9yTj6WZs5GbnD1iknt6s4wvQR4jmsTn+YvG5yBfo=;
+	b=wChfqcwF03yTlpQwPZg5DHIsoybM1XUQaWDJHo+mrVu6YTTb54ADmzChgLXhKIunSpvU
+	 4pv1/aLlf18QNFxdF4dgS0Gm8zksSinYWOveGPXTDDKEKkUJ1cxBCsQNNRLyVUbbvNNc6
+	 ooFYRRK8TgB/NgLVbRMAGmTHP1XWOVPqx1d5SuZAEGqBSmV/4hQyTEzqXSlS6nPYGnalA
+	 tloURIZtt0GPqst7LrE3owgQJtFjgkTRW/uiIsY/QYEGGxatGykvW/ALKxUeRMaDKdoYD
+	 myYwElbxf3Tucyi4mZvL8uU259w/OZxQPclTERXzvt7ZffH8MIMPAONUt+TQ82IfLTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPWeIHTq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J9nuM3Z4;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B277B606A322;
-	Thu,  3 Dec 2026 04:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4041606A32C
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 05:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4041606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPWeIHTq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E33E1F00896;
-	Thu,  3 Dec 2026 04:40:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272812;
-	bh=fTilOXWnu/Uog9ywsJ6xmlmutaa9/Co5VXU0xEgr9sA=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jPWeIHTqLjOFAZt1NvSb+M39TsZuaBWMs6fDgQBv/Axb3bW9kVF3zTJfUow1EYj3C
-	 eopAg56KJbprfaKpXAo0hRJgHdhJMayGKE+qVIcQaBFjl/J++6Zx4GiU/I+WBNw9iw
-	 AIte45Z1wVm5DSy6XPlownBN0hxdELImiMw4Y/Hjo9ZTAtycXykwQhrQTyqRxkhpNd
-	 N1d0wZXoZkrtEvPG/4vVJTAJfF7qgzqy/mzgODntNOkAxcNVYvHK4mR0AtvAehbLBq
-	 XPdSHipsSXp8kctjYDg/oLHleFB1M+RGkJe3279PqHe+qoEzF/WtjuhnOOilmzhZbX
-	 qM2NRg4KP91vw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 348513808236;
-	Thu,  3 Dec 2026 04:40:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J9nuM3Z4
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so8777980b3a.3
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 21:36:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796276214; x=1796881014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gqO9yTj6WZs5GbnD1iknt6s4wvQR4jmsTn+YvG5yBfo=;
+        b=J9nuM3Z4Kf66/IJZfhHDIWKiqlTYfO7d+ph0LynFRqTqKghE/Om0fKB5umiGnA09na
+         S8anSJoSs5mR2Aa0Ktpgx8GwBpdJRYHd+yAA30vYxk2cVsvNr7ogrppcvMaTetBMmzPL
+         lr9T4Qq5GmnKLzHf037ZEgRwYY0YcuZJPcAPWEYdA1fh7e19/OqQYDaUEeyAPhNGflBo
+         TDftiN83ssyXOpKkEhG9JvTOIBUyvj1LqtSP+lVCtTDozVvcYUAvu4kc48W0iM4df4/h
+         x1C03v6GMkrGxbZpdyAiSs/2ZJinUalYr5YYDVj+4aMbWY2anlUzjX68qcUe69+AevS9
+         OKxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796276214; x=1796881014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gqO9yTj6WZs5GbnD1iknt6s4wvQR4jmsTn+YvG5yBfo=;
+        b=uznfEiz9YU4CsQZbzxkXFUMBN+30bbJgWKBdDeC0nzLfSc118tDDr3b5FkPblLe5NO
+         ErQkomWx8tmStUr5FX+03U5/pPPE+fmOJrkovAK9ed61ogohodQ+iq9XaD/qpc6+fFgu
+         qX9Q2p45M2Yz82qJjM2eieV5H0/cxkMWLCMa/jUAcsLsdA7hB07MYIItZyJyBxRxsf4S
+         ku0ZWYLT9XyTsiz7qL/n1o5ArF5EXqzYUe6F565f5WCU1bKI8qTF7tadA6+EfGwwUS/t
+         xXqdsUV6L0LOl6iAlZ+/GNcXrTr7g+eXmjvEsso2UypbanfkkNvJznASfE69iRD9/2zl
+         cHhg==
+X-Gm-Message-State: APuU4Z+S1YTIMTrlgJzpZfrphGu6//wy+RqtMmMcxeSpxHmuENgfx43A
+	Q7C8VI6OLg0BIWNQHVTfKOcGeEL0Ph8J9cls5zUS01WkjXL2HiZdRmqlFEJXKA==
+X-Gm-Gg: AZFdTZeEXchrHZlk9XWClOwCv428jy5l4chmOo86Ih6SSbGQwOLOTb/OP2LxBT5iCvo
+	heEPlhqOaKfUoX7VIky3pac5DJeSkOD7KbpPGk1GxGRV5p3pg4vtQTUOZ2nnlDh/nxY7XsV3QEk
+	wFvCl6mXnUdALEPiCdZQxaKNOI3J0fbdPaadWNMsFLRNqKYWF1FPeGic3u2Ic4ZfP4zI0GCtaBW
+	aawbzy16O+M71A7H9BPfclJSvJ2OWigApfSexr0HzWlpjScHxh1imtltq8VHeYVoFp3OGo2R8g1
+	MxKQAG3pEU4iy0RyqCicPe1VBVfOYNxvbkW4z+YE4sUZ0x1T17jLQdRlsW4AevQetacJ8ErMkaC
+	S/2qcPZ2ifOP5YjjoP0pjrqh3GNxi4q0mcVBNS3IKAaWmEerK6JoaxRnwIh2OvQe3WQOSQGbKd7
+	LZqYAnzLgtWUqi6fZ7oB9MPeQnIu6yR1McaFNezIsjK/zasGT2hfO2ej+yqUSjAJ8JiwfN1VNDb
+	nvwLPQYMqy9Jf4ipYm8pJyy8QWQJRhQGFzltrEo0tffhLrW1YDDdDEuyoyTUoPff7zkLSeQJ05K
+	UrMBOHDOKlH/NHcXx911jf28Tw2v0k1kGOTk9Eh5Ws05/sfk+CoTHJUJna5YcAb0Vyw5Sq8XQRz
+	oWYr1rCqY5fvM1I8RlgOgxQ7WydKOVm1fFIudyVO6W1bj1sZW1J2wn68Aw8/Z9OJxrciZbY8FMR
+	uwOQ==
+X-Received: by 2002:a05:6a00:2356:b0:8dc:a40f:d084 with SMTP id d2e1a72fcca58-8dca40fd488mr1438588b3a.54.1796276214084;
+        Wed, 02 Dec 2026 21:36:54 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87334890csm23191158b3a.33.2026.12.02.21.36.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 21:36:53 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: [PATCH] usb: xhci-plat: mvebu: restore MBus windows on resume
+Date: Wed,  2 Dec 2026 21:36:51 -0800
+Message-ID: <20261203053651.928611-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -54,48 +97,37 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3] net: usb: aqc111: Fix rx/tx_fixup issues
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179627281074.2359732.11182503244536656534.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:10 +0000
-References: <20261124-aqc111-v3-1-10f2c124d808@birger-koblitz.de>
-In-Reply-To: <20261124-aqc111-v3-1-10f2c124d808@birger-koblitz.de>
-To: Birger Koblitz <mail@birger-koblitz.de>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, linux-usb@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hello:
+The Armada 375/38x xHCI reaches DRAM through MBus decoding windows in
+its second register block. They are only programmed from ->init_quirk()
+at probe time. On boards that lose SoC power in suspend-to-RAM, the
+windows read back as zero on resume, so the controller has no path to
+memory and its DMA fails.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The AHCI and mvneta drivers on the same SoCs already reprogram their
+windows on resume. Do the same here by using the existing MBus setup
+as ->resume_quirk(), which xhci_plat_resume_common() calls before
+xhci_resume(). Reprogramming is idempotent, so it is also safe when
+power was kept.
 
-On Tue, 24 Nov 2026 18:14:07 +0100 you wrote:
-> The MAC supported by the aqc111 driver is very similar
-> to the AX88179A. During the development of the driver for
-> the AX88179A, the following issues in endianness, respectively
-> alignment-handling were found, which are also present in the aqc111 driver:
->  CHECK   drivers/net/usb/aqc111.c
-> drivers/net/usb/aqc111.c:1094:34: warning: incorrect type in argument 1 (different base types)
-> drivers/net/usb/aqc111.c:1094:34:    expected restricted __le64 const [usertype] *p
-> drivers/net/usb/aqc111.c:1094:34:    got unsigned long long [usertype] *
-> drivers/net/usb/aqc111.c:1122:45: warning: incorrect type in argument 1 (different base types)
-> drivers/net/usb/aqc111.c:1122:45:    expected restricted __le64 const [usertype] *p
-> drivers/net/usb/aqc111.c:1122:45:    got unsigned long long [usertype] *[assigned] pkt_desc_ptr
-> drivers/net/usb/aqc111.c:1235:22: warning: incorrect type in assignment (different base types)
-> drivers/net/usb/aqc111.c:1235:22:    expected unsigned long long [usertype]
-> drivers/net/usb/aqc111.c:1235:22:    got restricted __le64 [usertype]
-> 
-> [...]
+Fixes: 973747928514 ("usb: host: xhci-plat: add support for the Armada 375/38x XHCI controllers")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/usb/host/xhci-plat.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Here is the summary with links:
-  - [net-next,v3] net: usb: aqc111: Fix rx/tx_fixup issues
-    https://git.kernel.org/netdev/net-next/c/c764ad541424
-
-You are awesome, thank you!
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index 6fd595f81a30..94ab45c10c16 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -114,6 +114,7 @@ static int xhci_plat_start(struct usb_hcd *hcd)
+ #ifdef CONFIG_OF
+ static const struct xhci_plat_priv xhci_plat_marvell_armada = {
+ 	.init_quirk = xhci_mvebu_mbus_init_quirk,
++	.resume_quirk = xhci_mvebu_mbus_init_quirk,
+ };
+ 
+ static const struct xhci_plat_priv xhci_plat_marvell_armada3700 = {
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1
 
