@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=176.34.35.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256606;
-	b=r4Szts4GlJYLg56hPb2EOg0o39kIoPofZwLtTKqEPIjWZLyPFXS8hXDVPVWdukrD8Nms
-	 3pXyfIKJr0BDCQLQ1EaHdjioc/XsA9A8A1PG3r3Zh1OtpCIm1XmI9bG8I+r97fHwAZrbB
-	 u0yN8bf1PlhyyCa29YkIXkGhyBmO8cBwqyIBcEsbbSBt/C882d70TQNskGtE1b+y0oMm0
-	 mtlqdmIUCeSAvRXSbEXTt4KHSc/DNjxk5YGo9A8nrOLc5C76/K9iFaHj/azAM4dKyKrVO
-	 3WM7YnqM8vLhCyOkF4PBgXkvSc0//mD1Qlso3PImTwBEZXpTvX3RPNN2G/kcuLMyAXw==
+	t=1796257219;
+	b=Ze29V5JB8330bOH5AnReOd6i5adVjMhc2QOp5lHXdmfhAaY/IFb/JsM7So8cp8P7XiRE
+	 heYIYtllCeS8uB0/RPWd7wF5DBL8wxieXad4XTW3p/QgaWHJvJW+aeRrTX04CSvYaxp8d
+	 gMNwktMkmO6/HqAmx6RvEZTtif1VVCnTQB8j1A00ZeQsh1t/hHXJKTnym2qpnPETTL9SQ
+	 Qgh1tVL/BmNu8L0hnp+b1e9WHcPP9Lp4q6bHgDSVqqoDFfaU9oiv2z6gvWh+Chcpz3+ge
+	 C1Ezp2Z0oVt6q6wLY4JzyXFhn3eyFW9mxt5fQ7mpJy+QO1o0ipdJzES5CbOQ/IhEbsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256606;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
-	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
-	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
-	bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
-	b=EKvfIzaJnqLUSxtQBDPETN9YxuPGD/lYXdidKDQiiiNB3l/Kk5Tv/5HDfrF595hf9mxc
-	 9lcHQjt+p21AGm1duIjXu4aZtDL9K/CW4PMhJrjGydbBCFjtitU9Vbji/f8Kn6IVQeJut
-	 ees0zTwGiL48JaqMWr50dbs2W4gRWIaPksunkGDPOTYRXOl5TtCz285mQfu1Gxz27z6JQ
-	 einZTDulKfYR2XI89X9YVPVWxlrnp2gf7extIwggIv4P8nLkGThIuohORPDOv6LAxsOPE
-	 u/2cVMaBvryN7pnxnFeRUUD2oA1bpb7nmk9kJLZafiwJ+jlnHxRdxLyCNpCZSh29Hew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
+	b=uNVCHAM/n2FXBLflfk+Unljyt/w6GWXbrrMfumJEcZJEXE0dzt5CtPZP/K2YrXoLIld0
+	 xgESvlRMGwkGl5Kr+DOcFGkGCoXDg3DYZDT0GraDpVBzJM2rs5+qYFSZoBCpi9IBq+jQo
+	 QQd9FVL8tNpxxGcgsQ0b2w2fwGq8jkEfJFL7XcadPFjzLBCZDyH60V2in2AiUjxku6nG6
+	 8yeiGoWCDDjdtcZKnN9UUN6+r8jClFwK+5tSPdMPFDqFWgpPp4H8WdBxbj6Zb8K+1hLtB
+	 /Igk3LWV4tpD0ssNIrXJ0r36xC49+a3jxikI+HOmKDCNG5G+bQHr7H02m9x0oSDaHww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=fc-seminar-online.jp;
-	spf=pass smtp.mailfrom=blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net;
-	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=vB0Crl0A;
-	arc=none smtp.remote-ip=176.34.35.251
-Received: from blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net (blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net [176.34.35.251])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv8s2SXf;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685B2606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 00:10:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685B2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fc-seminar-online.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AAA606A32C
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 00:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AAA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=vB0Crl0A
-Received: by blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net (ESMTPstandard, from userid 0)
-	id 4jfw456Npgz29; Thu,  3 Dec 2026 00:09:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
- h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
- List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
- sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
- bcc: bcc: mime-version: content-type: content-transfer-encoding:
- content-id: content-id: content-description: content-description:
- resent-date: resent-date: resent-from: resent-from: resent-sender:
- resent-sender: resent-to: resent-to: resent-cc: resent-cc:
- resent-message-id: resent-message-id: in-reply-to: in-reply-to:
- references: references: list-id: list-id: list-help: list-help:
- list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
- list-post: list-post: list-owner: list-owner: list-archive: list-archive;
- q=dns/txt; s=tps-dkim; t=1796256313; x=1796285113;
- bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
- b=vB0Crl0AG3cFgINhty29tZDzRM5ZutfPvI4YVyClwWxCy5kO9RLvEkam/Q+hlObkHRv2xvKVm
- Er35TklQFvOrJivZ5XCyPyj46EkiDBIeob7V+0Reu3yW6u3BdP+E89dJwuSA4VoDzEMMU7J2bRs
- yFSED9YAIpDGE+W89IGes6rQxD7rZGO0Kq4TWuNjMhbdgboUH7Amgz7CSAsE9iflIliAUAmaCN0
- IH/1pawjg3tKOnIOg2eRWH32zaEhYzmCddB04rUVAKdlX/QoMZS2Q/mY3IzbMzScJkmIZ3v4d06
- JTvs6v059xaZkf7nijR2CsynwpgtIP1vDRsjb9p/szdg==
-Content-Transfer-Encoding: base64
-X-Listid: Publication-36896253b911413c89e97f1659583260
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv8s2SXf
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386ab9ab619so20853627eec.1
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 16:20:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796257218; x=1796862018; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
+        b=Fv8s2SXftmEn1xJcqhesyMa8SMdsVgidGpStNRMrEV4vio+M4DvqqzjgKYGbcS5U1L
+         JKTXsejxTFFDqyFRnk5Mx7rZ3ziqd14iVXbeXygR6ErcfCsZu6kFi9Ko6ZDL1jisMQsm
+         cjcUd4SMsv3DTqJmtjlYusG4bwafQlZfEg4dFGLpvUXiIaR8azVHxlxMRq11nOBCfrkI
+         F/OaRMctHsaTd/k1L7B8DMQcHxOfV50/8fUEJm0o9e9eUjSAu+hPUWDS3QRiAuwH0jrt
+         y8/mukQwTnxV7Srrg6GadL5FTnc/0y+ldXfjdjTdDRZNTP5BwYqRHQyQ/QKZLNC2lHs6
+         XLLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796257218; x=1796862018;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
+        b=iz/d/gXS02RBIPXkFpDlw1IbSc9cBeU5QHuxNpP5fVCMRK+KUdKUPZySO4ARDOVDrm
+         kKfLXB3dw9ZRqM/9jFh694BacR/CidO6cD/4NMOfK9Cl7HB2n0dFSEtaztCkoBPRhZtz
+         JhGy8gE39wJBi7pQu6rVhYjjqpxh4/gDUPNz8UFnYZsqaipazx1/fVu/w85YDhSfKgUc
+         Erq+bwLMx8YH25jLrrR4EkdSxXx8D2lmsehrTV2CYgT/fZWvRn3u7q8DuIZhxjOlzqqq
+         O/mJe16v95XfVDlzSGN/cBwWoHINnmJ+CBK20HGH98j6fLipeFCQTkudBYZnSjKd2fJU
+         gAFg==
+X-Gm-Message-State: APuU4Z+8hR1/9uRI55tkzX5efJ2ZTaMfjaBEjOFMAUBN8KypWDMILi2Q
+	O1gomr5tfCxhzHfuCwQmQks/iTAM3GhgmyOskXpMH+LwmYAyTjmeTqzf
+X-Gm-Gg: AZFdTZcGyGJaPhxxPWDj+2lsnJNINOK5hgNN1dipq2GT7Ql4Qq1oLEz2qxLpXIgaYlN
+	Kcxv/l31ThBj68OInsDGq6wEGF3izHLGQMhrCnMyhkZg9XzkpnqmjeLZmIb6wSBPeU7R16SBhu3
+	3AD4xleQfl9WGHxlTNuTArwrmFxTTXXodN04jnx+bO6uMq0FiOupvbxwiCPjKg5UIVuwv1Gu0TL
+	z8KhAsIKcnErRs+fcdcANb5Q8DpBs7jY/W20GATqZk27fALYpF08CuEEotQv+m2b/R652NoMdHW
+	xK+NEPHAUB5/nlsgpYGhEzhdgGe1WbTLO5odnhisL74v5pEsHNP6WXcV3wIuPEvrIEbWZjn5rqG
+	1YlrSzDp7b7eobb2X6uwDcxg3vHsBKKaFUiJjJseHsN6PPmyCdlLioXjOU4U5ZCnuDJCwpE7Rr9
+	hVXBer33zVnz66KuPFzrFZLPcjGcEm8++WKDDqA7H6Bv7jXq8JGSsr5bE4oaOHUhIbogMcDOVD3
+	tjsPPBotwKG64++DWc2doNvOgy08/KJkNXZZ14UbeShx3Y1wux0RgYpEhzv6K/55ULnCth8H60X
+	hwW/BVUFT4pLH4uD3SxpobYpPoIdcPSAoVRxjVUAUFYvS2wZvNrkZiw9Y5K27MVuqaNs6qXjRZ4
+	eJPYEk4SGVn4dvTE+SlS6qx1yUa6Jtwnc3LIE9cyAhVC5HuDPLRVjiK3oDQ==
+X-Received: by 2002:a05:7301:7e07:b0:36f:9d8:4a33 with SMTP id 5a478bee46e88-38570e21c39mr43411701eec.31.1796257217934;
+        Wed, 02 Dec 2026 16:20:17 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm104921440eec.1.2026.12.02.16.20.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 16:20:17 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: gregkh@linuxfoundation.org,
+	Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jaegyun Lee <dreams200260@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: f_printer: take dev->lock on copy_from_user() failure
+Date: Thu,  3 Dec 2026 09:20:08 +0900
+Message-Id: <20261203002008.1704433-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026112917-starship-petty-26cf@gregkh>
+References: <2026112917-starship-petty-26cf@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -65,70 +100,113 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-X-Ip-Auth:
- 53bude27dn437eaa70628e1b0ea2c39c7f0x26c4f92cb310ib44efbbl-9c32070b281c
-From: =?UTF-8?B?5bCx5Yq056e76KGM5pSv5o+05LqL5qWtIOiqrA==?=
- =?UTF-8?B?5piO5Lya?= <info@fc-seminar-online.jp>
-To: linux-usb@vger.kernel.org
-Subject: =?UTF-8?B?6Zqc5a6z6ICF44Gu5bCx5Yq044KS5pSv5o+044CC?=
- =?UTF-8?B?5paw6KaP6ZaL5qWt44OR44O844OI44OK44O85Yuf?= =?UTF-8?B?6ZuG?=
-Message-ID: <1cUWVfWde5uDHEI476ewMk-1796256191178@fc-seminar-online.jp>
-Date: Thu, 03 Dec 2026 00:03:11 +0000
-Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-44CACuOAgOW6leWgheOBhOekvuS8mumcgOimgeOBqOOAgeWFrOeahOe1puS7mOOBq+WfuuOBpeOB
-jwrjgIDlronlrprnmoTlj47nm4rjg6Ljg4fjg6vjgpLjgoLjgaQK44CACuOAgOWOmuWKtOecgeio
-seiqjeWPryDjgIzlsLHlirTnp7vooYzmlK/mj7TjgI3kuovmpa3jga4K44CA5paw6KaP6ZaL5qWt
-44OR44O844OI44OK44O844KS5Yuf6ZuG44GX44Gm44GE44G+44GZ44CCCuOAgArjgIAK44CA4peH
-77yR44Ko44Oq44Ki77yR5LyB5qWt5qeY6ZmQ5a6a44Gu44Ko44Oq44Ki44OR44O844OI44OK44O8
-5Yi244Go44Gq44KK44G+44GZ4peHCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gJzli5/pm4bjgqjjg6rjgqLjgJwK44CA44CA44CA5YyX5rW36YGT77yP6Z2S5qOu55yM77yP5bKp
-5omL55yM77yP5a6u5Z+O55yM77yP56eL55Sw55yM77yP5bGx5b2i55yM77yP56aP5bO255yMCuOA
-gOOAgOOAgOiMqOWfjuecjO+8j+agg+acqOecjO+8j+e+pOmmrOecjO+8j+WfvOeOieecjO+8j+WN
-g+iRieecjO+8j+adseS6rOmDve+8j+elnuWliOW3nQoK44CA44CA44CA5paw5r2f55yM77yP5a+M
-5bGx55yM77yP55+z5bed55yM77yP56aP5LqV55yM77yP5bGx5qKo55yM77yP6ZW36YeO55yM77yP
-6Z2Z5bKh55yM77yP5oSb55+l55yMCgrjgIDjgIDjgIDkuInph43nnIzvvI/mu4vos4DnnIzvvI/k
-uqzpg73lupzvvI/lpKfpmKrlupzvvI/lhbXluqvnnIzvvI/lkozmrYzlsbEK44CA44CA44CA6bOl
-5Y+W55yM77yP5bO25qC555yM77yP5bKh5bGx55yM77yP5bqD5bO255yM77yP5bGx5Y+j55yMCgrj
-gIDjgIDjgIDlvrPls7bnnIzvvI/pppnlt53nnIzvvI/mhJvlqpvnnIzvvI/pq5jnn6XnnIwK44CA
-44CA44CA56aP5bKh55yM77yP5L2Q6LOA55yM77yP6ZW35bSO55yM77yP54aK5pys55yM77yP5aSn
-5YiG55yM77yP5a6u5bSO55yM77yP6bm/5YWQ5bO277yP5rKW57iE55yMCuOAgArilI/ilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIEK4pSDIOWOmuWKtOecgeioseiqjeWPr+S6i+alreOAgO+8oDEy
-LzExKOmHkSkgWm9vbemWi+WCrArilJfilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK44CACuOA
-gOOAgOOAgOOAgOOAgCAgICDiiJLjgIDvvJHjgqjjg6rjgqLvvJHkvIHmpa0g6ZmQ5a6a44CA4oiS
-CuOAgArjgIDjgIDjgIDjgIDjgIDjgIDlpKfkurrjga7nmbrpgZTpmpzlrrPjga7lg43jgY/jgpLm
-lK/mj7TjgZnjgosK44CAIOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAjOODh+OCo+ODvOOCreOD
-o+ODquOCoiBJVOOCqOOCreOCueODkeODvOODiOOAjQrjgIAK44CA44CA44CA44CA44CA44CAIOaW
-sOimj+mWi+alreODkeODvOODiOODiuODvOWLn+mbhuiqrOaYjuS8mgrjgIDjgIDjgIDjgIDjgIBo
-dHRwczovL2RlY29ib2NvLWZjLmpwL2RjYXJlZXItaXQvCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gIAg44CA44CA4oCVIOaPkOS+myDigJUK44CA44CA44CA44CA44CA44CAIOOAgOODh+OCs+ODnOOC
-s+ODmeODvOOCueagquW8j+S8muekvgrjgIAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQrjgIAK44CACuOAgOOBhOOBpOOCguOBiuS4luip
-seOBq+OBquOCiuOBvuOBmeOAggrjgIDjgIAK44CA5Y6a5Yq055yB6KqN5Y+v44Gu44CM5bCx5Yq0
-56e76KGM5pSv5o+05LqL5qWt44CN44GuCuOAgOaWsOimj+mWi+alreODkeODvOODiOODiuODvOOC
-kuWLn+mbhuOBmeOCiwrjgIAK44CA44Kq44Oz44Op44Kk44Oz6Kqs5piO5Lya44Gu44GU5qGI5YaF
-44Gr44Gk44GN44GU6YCj57Wh5beu44GX5LiK44GS44G+44GX44Gf44CCCuOAgArjgIAK44CA5pys
-5LqL5qWt44Gv44CB5YWs55qE57Wm5LuY44Gr5Z+644Gl44GP5a6J5a6a55qE44Gq5Y+O55uK44Oi
-44OH44Or44GoCuOAgOekvuS8mumcgOimgeOBruaLoeWkp+OBqOWItuW6puOBruaUr+OBiOOBq+OC
-iOOCiuOAgQrjgIDmma/msJflpInli5Xjga7lvbHpn7/jgpLlj5fjgZHjgavjgY/jgYTjgajjgZXj
-gozjgabjgYTjgb7jgZnjgIIK44CACuOAgArjgIDnibnliKXjgarmpa3nlYzntYzpqJPjga/kuI3o
-poHjgafjgIHmnKrntYzpqJPjgYvjgonjgafjgoLlronlv4PjgZfjgaYK44CA44K544K/44O844OI
-44GE44Gf44Gg44GR44KL44K144Od44O844OI5L2T5Yi244KS44GU55So5oSP44GX44Gm44GK44KK
-44G+44GZ44CCCgrjgIDoqbPntLDjga/jgZPjgaHjgonvvJ7jgIBodHRwczovL2RlY29ib2NvLWZj
-LmpwL2RjYXJlZXItaXQvCuOAgArjgIAK44CA5Lit6ZW35pyf44Gn6IWw44KS5o2u44GI44Gm5Y+W
-44KK57WE44KB44KL44CB5paw44Gf44Gq44OT44K444ON44K544KS44GK5o6i44GX44Gu5pa544Gv
-CuOAgOOBnOOBsuOBk+OBruapn+S8muOBq+OCquODs+ODqeOCpOODs+iqrOaYjuS8muOCkuOBlOim
-luiBtOOBj+OBoOOBleOBhOOAggrjgIAK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSBCuOAgOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAgEZD6Kqs5piO5Lya5LqL5YuZ5bGACuOA
-gOmbu+ipse+8mjAxMjAtODg5LTg1OQrjgIDkvY/miYDvvJrmnbHkuqzpg73kuK3lpK7ljLrpioDl
-uqc3LTEzLTYK4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV
-4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCVCuOAgOacrOODoeOD
-vOODq+OBruOBlOS4jeimgeOBquaWueOBq+OBr+Wkp+WkieOBlOi/t+aDkeOCkuOBiuOBi+OBkeOB
-hOOBn+OBl+OBvuOBl+OBn+OAggrjgIDkuIvoqJjjgqLjg4njg6zjgrnjgojjgorjgIHjgYrmiYvn
-tprjgY3jgpLjgYrpoZjjgYTjgYTjgZ/jgZfjgb7jgZnjgIIK44CA4pSX44CAaHR0cHM6Ly9kZWNv
-Ym9jby1mYy5qcC9tYWlsLwrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK
+In printer_write(), dev->lock is dropped before copy_from_user().
+When copy_from_user() fails, the error path returns the request to
+dev->tx_reqs without retaking dev->lock:
+
+	spin_unlock_irqrestore(&dev->lock, flags);
+
+	if (copy_from_user(req->buf, buf, size)) {
+		list_add(&req->list, &dev->tx_reqs);
+		mutex_unlock(&dev->lock_printer_io);
+		return bytes_copied;
+	}
+
+dev->lock_printer_io only serializes userspace I/O calls and does not
+protect dev->tx_reqs from tx_complete(), which concurrently appends
+completed requests to the same list under dev->lock from UDC giveback.
+
+Reproduced on dummy_hcd with one thread streaming writes to
+/dev/g_printer0 while another writes from a PROT_NONE buffer to make
+copy_from_user() fail:
+
+[   40.986249][    C1]  slab kmalloc-128 start ffff888024617600 pointer offset 88 size 128
+[   40.986284][    C1] list_add corruption. next->prev should be prev (ffff88802afa9170), but was ffff888024ee6d58. (next=ffff888024617658).
+[   40.986774][    C1] ------------[ cut here ]------------
+[   40.986779][    C1] kernel BUG at lib/list_debug.c:29!
+[   40.986795][    C1] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+[   40.990506][    C1] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   40.991508][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   40.992428][    C1] RIP: 0010:__list_add_valid_or_report+0xf0/0x1a0
+[   40.993076][    C1] Code: 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 a6 00 00 00 49 8b 54 24 08 4c 89 e1 48 c7 c7 a0 bc 66 8c e8 31 46 a3 fc 90 <0f> 0b 48 89 f7 48 89 34 24 e8 72 7e 17 fd 48 8b 34 24 48 b8 00 00
+[   40.994976][    C1] RSP: 0018:ffffc900001f8c10 EFLAGS: 00010086
+[   40.995575][    C1] RAX: 0000000000000075 RBX: ffff888024617e10 RCX: 0000000000000102
+[   40.996356][    C1] RDX: 0000000000000000 RSI: ffffffff81a10b90 RDI: 0000000000000005
+[   40.997138][    C1] RBP: ffff88802afa9000 R08: ffffffff81a092f1 R09: 0000000000000000
+[   40.997917][    C1] R10: ffffffff8fcfa1ab R11: 0000000000000000 R12: ffff888024617658
+[   40.998695][    C1] R13: ffff888024617e58 R14: ffff888024617660 R15: ffff88802afa9170
+[   40.999474][    C1] FS:  0000000000000000(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
+[   41.000346][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   41.000995][    C1] CR2: 0000561c51e97730 CR3: 0000000050d84000 CR4: 0000000000350ef0
+[   41.001767][    C1] Call Trace:
+[   41.002107][    C1]  <IRQ>
+[   41.002392][    C1]  tx_complete+0x16d/0x340
+[   41.002839][    C1]  dummy_timer+0x19a3/0x35c0
+[   41.003308][    C1]  ? find_held_lock+0x2b/0x80
+[   41.003781][    C1]  ? find_held_lock+0x2b/0x80
+[   41.004255][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   41.004747][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
+[   41.005337][    C1]  __hrtimer_run_queues+0x17f/0xa00
+[   41.005859][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   41.006358][    C1]  hrtimer_run_softirq+0x1c9/0x360
+[   41.006872][    C1]  handle_softirqs+0x20e/0x9e0
+[   41.007359][    C1]  __irq_exit_rcu+0x184/0x240
+[   41.007829][    C1]  irq_exit_rcu+0x9/0x30
+[   41.008262][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   41.008823][    C1]  </IRQ>
+[   41.009121][    C1]  <TASK>
+[   41.009413][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   41.010011][    C1] RIP: 0010:pv_native_safe_halt+0x1e/0x30
+[   41.010581][    C1] Code: 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 0f 1f 44 00 00 eb 0c 0f 1f 44 00 00 0f 00 2d 29 f8 15 00 0f 1f 44 00 00 fb f4 <c3> cc cc cc cc 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 90 90 90 90
+[   41.012330][    C1] RSP: 0018:ffffc9000047fdf8 EFLAGS: 00000202
+[   41.012855][    C1] RAX: 0000000000011ba1 RBX: ffff8880404b0000 RCX: ffffffff8bd63249
+[   41.013541][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+[   41.014227][    C1] RBP: ffffed1008096000 R08: 0000000000000001 R09: ffffed100fdc6825
+[   41.014906][    C1] R10: ffff88807ee3412b R11: 0000000000000001 R12: dffffc0000000000
+[   41.015591][    C1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+[   41.016279][    C1]  ? ct_kernel_exit+0x1d9/0x240
+[   41.016705][    C1]  default_idle+0xe/0x20
+[   41.017086][    C1]  default_idle_call+0x6c/0xb0
+[   41.017505][    C1]  do_idle+0x3c1/0x5c0
+[   41.017866][    C1]  ? __pfx_do_idle+0x10/0x10
+[   41.018281][    C1]  ? _raw_spin_unlock_irq_enable+0x120/0x160
+[   41.018806][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
+[   41.019272][    C1]  cpu_startup_entry+0x4f/0x60
+[   41.019691][    C1]  start_secondary+0x21d/0x2d0
+[   41.020122][    C1]  ? __pfx_start_secondary+0x10/0x10
+[   41.020585][    C1]  common_startup_64+0x13e/0x158
+[   41.021034][    C1]  </TASK>
+[   41.021301][    C1] Modules linked in:
+[   41.021644][    C1] ---[ end trace 0000000000000000 ]---
+
+Take dev->lock with scoped_guard() around list_add(&req->list,
+&dev->tx_reqs) on the copy_from_user() failure path.
+
+Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+Changes in v2:
+- Use scoped_guard(spinlock_irqsave, &dev->lock) as requested by Greg.
+- Clarify that dev->lock_printer_io does not serialize against tx_complete().
+
+ drivers/usb/gadget/function/f_printer.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+index 10eeeed..2bf3e5b 100644
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -665,7 +665,8 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+ 		spin_unlock_irqrestore(&dev->lock, flags);
+ 
+ 		if (copy_from_user(req->buf, buf, size)) {
+-			list_add(&req->list, &dev->tx_reqs);
++			scoped_guard(spinlock_irqsave, &dev->lock)
++				list_add(&req->list, &dev->tx_reqs);
+ 			mutex_unlock(&dev->lock_printer_io);
+ 			return bytes_copied;
+ 		}
