@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309437;
-	b=LAjNOgXe74rqWqXH1eLGE2yyz1jQoynCAwvvMIDakNsQo5KFe5WZO6lzXhck3zsmaW+q
-	 vBxdoq/1t/vJRyA4MI4OHGOFraD2U8tTLORsxhblnQAjbQoAxQFKPFc9lmDgxm5vNuFND
-	 kYErjiaNboHs62RcA75la7DcqNNyo/QLubG7so2za2eNdcfDEZrjrotsXMza2PkxTp0QR
-	 4Bq8M4iupRrcLr/2QlYHZYy2LFxtjlGG1bFEO1c/qLov9jdDcn2wEtqDK7dLAxZnJHreC
-	 HGMQVZAzm9jxffvl+ARG2mWKjX9Y6lfbUsJUWQNTvk+fcd4m39defvm45RzxTrf5C3Q==
+	t=1796309654;
+	b=OIdSp5wlzTXkGGmu+9xXqjkSHDhV4faCRBC9ZkZfRHGl6gM0yrYe3OSTP2JPbnq2E/aM
+	 Z0EQ+aSVxx0Yy4K3Ry8FBFOkK2xKZKYtyHLEbPpv2Nn9UaQnuH++e1qxzXPNaMnfJDv5p
+	 UQGuWcD6W52wWJKdk02Xyl6rFiH5bpTKDbwsuzG0+odLUzhek/U7O2mWJMeCzGtCb4wZc
+	 U1RBq0pbuGjM+FxLUEw2qRcMv4tAVkYQStsi3osjtB7KK6KuvTPHjB2KJGhsvvxk86WKc
+	 gx9Njxwq7NfMzFB8/qAUEqvMhJRIC2T0NosdnO7IgiOVmRYMlr00leu480+lFsHhofQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309654;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=W1ZEP0ndmVw7pq5H0DgsbojFq99kK8Ap9r9noPkcxas=;
-	b=ei0wTQRjADzMGkzlr160mK4MynJP1tFyBpU4+1+EM92V69fb3jHWZedmDuS1cEyqucjv
-	 gXxfGgms6RyXpIVqkUtFtyBEjei2YZZwNEp0HOIxoLF+fEfSPst/LdodFYbs6gtHcc3H8
-	 uxVRXKBWVW0iocz56nqWldme7YnQpBAAGNWEBLDdYynSLuyKgjndtCwNUCo1jmWdP2UEQ
-	 cc1NEPLjiXGvYJ1YP5mHs6C4FI9xKZLE44IX7r+BoObiXePcdKSMam2cXs/Qwkq+GSReo
-	 OnggJIfOpQFABfeJOOeFI4hacXCC3lCUOkVugFy00wengljxkqg3RX5hMpwyeZBxrXw==
+	bh=c230qD7u4RkzC/dnLuSs5keydjW/rJSyNk4/PTV2sf0=;
+	b=tif7je70xRDYmn2Qcg5+17B7SRGaEnvh2HIG5cJJzVxzz2/ayyVurshHeRmd5Ro/JDsF
+	 3ecrHcTp53cZaPJbJAiT+JqzI5tbwVHk9PimYfS1XdV5GbA6lN+L76jd4hqM4lqPL3WBK
+	 dwFy0MBiKwwGR1OOIsnfczZK8deGCJaboRhtwvTm/aAlUIbcBtdYZZL/KfS+AdGgil97P
+	 KyQsJO/g+/e+pqkIn3AmlfLGX254c4dv5XdenP3E3H8TZPYR33tkbTbKvkD53/qytlYuT
+	 XewQX+ABT2GbjGFRD4zop7jjw9BNjb0dj73aiI3tucTIpWlH30L3FJrzVV6bRvhj5cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgjPyMFz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4u9XRCz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6797A606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 14:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D66D606A322
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 14:54:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgjPyMFz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B061F000C1;
-	Thu,  3 Dec 2026 14:50:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4u9XRCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0889F1F00893;
+	Thu,  3 Dec 2026 14:54:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309437;
-	bh=W1ZEP0ndmVw7pq5H0DgsbojFq99kK8Ap9r9noPkcxas=;
+	s=k20260515; t=1796309654;
+	bh=c230qD7u4RkzC/dnLuSs5keydjW/rJSyNk4/PTV2sf0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KgjPyMFzVnjdYyeey+7C+4jB5n+qgAMJ5kTtQJSSgVmoUwyUGxeY93NQJtz/RJnp+
-	 Il+sc+OF6b61JF/mZKhRJf9IR2ve4qSN0x2XVafFvsNipfG+UduNTmSSEFOyCBypHs
-	 ayoZzVROaf6BtzagUJbFIJTGBnFYdgSzatoWQFhTBK3LqdQmdtubtTtkbdyqqNnlqp
-	 bRCS7lE2iJj5sguntQn/9JsPmA2hrGPAL39tm+rLg/ycI/ky0WfsjYOaOPGw77jD2r
-	 a7swiwk/PvBnd167zBkBCwA2ockPbL0+lGtyajDJlHEd0oHxJ74tVUhLr6KBOHFPr0
-	 BZ696PzzHukYQ==
-Message-ID: <sashiko-outbox-248018@kernel.org>
+	b=l4u9XRCzGE31fdSgUQiG+ge7uT7+m1Pd5cEW6GyLCsVSxnWnfNberxwIZByhECeYl
+	 5RRx2wav3Q30Vfwu5yH9bbglgwFb6Snrz597W5iq4tLahVlV4J/mikLWTsjX+cIRjv
+	 b3Qo95w5T4r7plMS76Tp3bwITaFyG0/r6RX8l1TG9dO1wWL9GW+6qOXBFH41SvO2ML
+	 UKkjIbwXPMtGHN33Tjt60gwvGs5z/Ipdk3bwOD3mx34fmeYGjYg1OE2S6yR3ft+JBU
+	 0ujZ8MBHkEmkPNH66EQQDlQOqmyrQfcyIaSO2JloR3qepgs1PfLfPmHrk9NKyAHhYS
+	 xE3pyusO33J1Q==
+Message-ID: <sashiko-outbox-248024@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/12] usb: xhci: rework USB3 PORTPMSC macros
+Subject: Re: [PATCH v3 12/12] usb: xhci: rename PORTSC field macros to xHCI
+ spec abbreviations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Niklas Neronin" <niklas.neronin@linux.intel.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261203144244.1680587-6-niklas.neronin@linux.intel.com>
+In-Reply-To: <20261203144244.1680587-13-niklas.neronin@linux.intel.com>
 References: <20261203144244.1680587-1-niklas.neronin@linux.intel.com>
- <20261203144244.1680587-6-niklas.neronin@linux.intel.com>
+ <20261203144244.1680587-13-niklas.neronin@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:50:36 +0000
+Date: Thu, 03 Dec 2026 14:54:13 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,64 +63,45 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] usb: xhci: PORTPMSC comments omit reserved values claimed in
-  commit message
+- [Low] usb: xhci: leftover (HIRDM) and (BESLD) comment suffixes in
+  xhci-port.h
 --
 
-commit 566b043ef88e37f2c0ec0cdfe002e8e9bd68833e
+commit ede0c330cbe2f7e6299b961bb18175f88934c294
 Author: Niklas Neronin <niklas.neronin@linux.intel.com>
 
-usb: xhci: rework USB3 PORTPMSC macros
+usb: xhci: rename PORTSC field macros to xHCI spec abbreviations
 
-This commit replaces PORT_U1_TIMEOUT() and PORT_U2_TIMEOUT() with
-GENMASK() masks and FIELD_MODIFY(), and updates the USB3 PORTPMSC
-register comments in xhci-port.h.
+This commit renames the remaining driver-specific PORTSC field macros in
+xhci-port.h and their users to their xHCI specification abbreviations,
+and drops the now-redundant abbreviation suffixes from bitfield comments.
 
-> - document the valid, reserved and infinite U1/U2 Timeout values
+> diff --git a/drivers/usb/host/xhci-port.h b/drivers/usb/host/xhci-port.h
+> index 3cb28394be3fd..46975524a7fea 100644
+> --- a/drivers/usb/host/xhci-port.h
+> +++ b/drivers/usb/host/xhci-port.h
 
 [ ... ]
 
-> diff --git a/drivers/usb/host/xhci-port.h b/drivers/usb/host/xhci-port.h
-> index 40e403a46b20e..fc87d4cacfbe5 100644
-> --- a/drivers/usb/host/xhci-port.h
-> +++ b/drivers/usb/host/xhci-port.h
-> @@ -116,16 +116,19 @@
->  /* We mark duplicate entries with -1 */
->  #define DUPLICATE_ENTRY ((u8)(-1))
-> =20
-> -/* Port Power Management Status and Control - port_power_base bitmasks */
-> -/* Inactivity timer value for transitions into U1, in microseconds.
-> - * Timeout can be up to 127us.  0xFF means an infinite timeout.
-> +/* USB3 Port Power Management Status and Control (PORTPMSC) 5.4.9.1 */
-> +/*
-> + * bits 7:0 - U1 Timeout, inactivity timer value for transitions into U1.
-> + * Timeout can be 0 to 127us, in 1us increments and 0xff is infinite tim=
-eout.
-> + */
-> +#define PORT_U1_TIMEOUT_MASK	GENMASK(7, 0)
-> +/*
-> + * bits 15:8 - U2 Timeout, inactivity timer value for transitions into U=
-2.
-> + * Timeout can be 0 to 65024us, in 256us increments and 0xff is infinite=
- timeout.
+> @@ -169,9 +169,9 @@
+>   * Fields are only defined for eUSB2v2 ports (HCC2_E2V2C =3D 1),
+>   * otherwise the whole register is RsvdP.
 >   */
-> -#define PORT_U1_TIMEOUT(p)	((p) & 0xff)
-> -#define PORT_U1_TIMEOUT_MASK	0xff
-> -/* Inactivity timer value for transitions into U2 */
-> -#define PORT_U2_TIMEOUT(p)	(((p) & 0xff) << 8)
-> -#define PORT_U2_TIMEOUT_MASK	(0xff << 8)
-> -/* Bits 24:31 for port testing */
-> +#define PORT_U2_TIMEOUT_MASK	GENMASK(15, 8)
+> -/* bits 3:0 - Rx Data Rate (RDR) */
+> +/* bits 3:0 - Rx Data Rate */
+>  #define PORT_RDR_MASK           GENMASK(3, 0)
+> -/* bits 7:4 - Tx Data Rate (TDR) */
+> +/* bits 7:4 - Tx Data Rate */
+>  #define PORT_TDR_MASK           GENMASK(7, 4)
+>  /* bits 31:8 - RsvdP */
 
 [Severity: Low]
-The commit message says the comments document the reserved U1/U2 Timeout
-values, but neither comment mentions reserved values.  In xHCI 5.4.9.1,
-values 0x80 to 0xfe are reserved for U1 Timeout, while U2 Timeout has no
-reserved encodings since 0x00 through 0xfe cover 0 to 65024us.
-
-Should the U1 Timeout comment note that 0x80 to 0xfe are reserved, or
-should the commit message be updated to match the comments?
+Should the (HIRDM) and (BESLD) suffixes on the PORT_HIRDM_MASK and
+PORT_BESLD_MASK comments right below in the USB2 PORTHLPMC section also
+be dropped?  Their macro names already use those spec abbreviations, so
+keeping them leaves the comment cleanup stated in the commit message
+incomplete.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203144244.1680=
-587-1-niklas.neronin@linux.intel.com?part=3D5
+587-1-niklas.neronin@linux.intel.com?part=3D12
