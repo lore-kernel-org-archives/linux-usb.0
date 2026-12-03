@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258926;
-	b=gFawZsI42qNW2Sdz7J8SXLKhNrv+q9IDOJdYEuhDQy1YBBENRZse3ft/nK98NydAemAh
-	 heaR+FWMDSImIAU4vDqjSagMAL6OIYuAFGW3tv+OO033b8JzVYmz9zSCXtVjTKHt6v6dD
-	 /yICZIsQS6+An45juKZouED1oH/wrmVkzXey/PK7Ylx6T8UC9+LWpFtja8vmaav5N7ngV
-	 qcEPoFcgohMmTr8z9rpfveHrqjGUWwR7UkXWEURHP24MVRHkK2MPHOk+qZk5tdTouB5EE
-	 TWjqMI/B4zSI1yo75WojIzTxnm7TK0gsQVoSsmCQscQfgyhRMRYX2icP8d2riEj/7IA==
+	t=1796258932;
+	b=u/H8I8bxWBTLa6/vxbMnRP5uohdoZjBOx4qN5TCZLgt802uJDB5ilAeBewTfFV1wur+m
+	 cimc2IfUNgIq7xpe8NoworlMTy0ixOL5LvnwBx6tgq1dunZWDdqQH96F6/ZdfsCgxt1lB
+	 VsH1pEWTmtn4bjG8Phs6HJ6B3UY1yZdQbALHp8J6HNvTpkQg1A0oHH4fH6bBT5lyfZsgO
+	 nAz9/xn/nMu5yqRf9JbDNjtnWoQAt7A1qCkrWyndneIGB0wQfeO7vJ0OYDwkgOhpsYSyn
+	 g2/VLUCgGsZE+nUrHUuM1SrdeotfRUgsqZAkdW6VHsg2pxEipRA09eEBm1HL9fqg0Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258932;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Gcx2CjIbDWO64rv6+H9NO4+B1StCp0BmAA8xaV1YvAc=;
-	b=lA5FM14bYqtJIoadLKV7DN96w19YtVvwGxVzaLkmTHvp1tWV9XzjnZIzimPkT7ngVVko
-	 aKILB55cY4pLTqWGt01afqinSOuuwW0Dy7hZTkoXihDjkk5/lMohcJrN8wRUSvCZWjxyb
-	 nDUZ4a3kwE+6IeC0lV6HZazvw8YYSuB6ZAZyAoL2nP/ILGhZNvjhfw6q7egyFacZiI0DE
-	 W1pfmqO9QddibyUnuq7Fe5RRK7PeUsP/KRvrA/Fn+9KBK4gx0C+34LzrLc/ep77AUuyKO
-	 JCwdX+lpZDMHaCA/TJTAvE40mxAQxsnrcj98mYREeHby729jh8N/myMzyqhZ6VasSqg==
+	bh=acsD355jsPdh8TdTQBNiKgt8e1YQHwJi6awBi0snayU=;
+	b=bW8EKOZjVnGjfYD+o9xOMBpAgbz/EZIUVQLONFYLqugF2hie7rW4olumUkPvgofUJIz5
+	 nZCpR+PR+9lISdM7rUgcvfhqoxR7itinny1l3hgwihThvlxoI8w6CK5McVYEzQgzlGvk2
+	 +cWvG63MZ88CD7wdTtuUDe04uvZPKchocr+WsXKaMZqA+kXozPf/D0xIFgr08OXRZk3Io
+	 uVdxLJV/U1/gudipFyBiAXBVQe8QIHJdboTIAaNSzEAAhmwhI4EGq8f7p8h28fgH5olvd
+	 M/WDPLxYrHbB34tv0T23QDUluKqCP+zj+WUFjWXXNrech/C4bf3mRByEwVG3YKHl+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5C9606A32C
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 00:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF5C9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF50F606A32D
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 00:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF50F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2af4c8d00so4304783c88.0
-        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 16:48:45 -0800 (PST)
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5adf7eacdso3684443c88.1
+        for <linux-usb@vger.kernel.org>; Wed, 02 Dec 2026 16:48:51 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796258925; x=1796863725;
+        d=1e100.net; s=20260707; t=1796258931; x=1796863731;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gcx2CjIbDWO64rv6+H9NO4+B1StCp0BmAA8xaV1YvAc=;
-        b=u3DtIUSsZoMacsC0Bu8H+X+ZnnA6LoE3kd7Yar+zjJ4og4Jb3C1sD3KZkvqYdLFrd9
-         Z/26+8emMik9sAZ2Q75OGctn0N9Yjb9gMF8/5OKDH8XcbRbw3ymw66FiJrpvstn2oWZF
-         ZHYcKC5H9USL9ae9U0iwYacb4ncB01tG46CwJAYTl5If8qwx5+dkhPLjAmfG/h01n8fa
-         YBkzMxsgakmlOYvzMj9eq4/HQaAV/wIK656guKlNQMGn3KvPVxVHLAPQ4qbZREKqybeA
-         Uzx9T/JZ5EUXCvPEEJPSrWl+IDEymR1i/GBJUaq4zSFGgnGv8fid0fqGgaWA256Dkjbi
-         /heQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPvBxGNa2RVJ3R61E1buYduHawrhY4yQiULFuDCJZm6wks8DCHgve+ClkIuvVVihSiuZL6Q2wsTtE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uMvhQ1M7sUUW4vLAQGZg+r9OEfL+kpEVvD6+1y4tKWwSbbLE7
-	ohY8PWJHDyRVKey1DkJwEEj0AcGDaaE6vgvH8whsdfkOytc5ht8bqp4r
-X-Gm-Gg: AZFdTZflZannXCF03/hhhp/E2+OtxaKWmWFKXE6ABePs8AWLAc95b7yT7JTDeOEvsE8
-	FI9DCUxEbmjSwXwf0zMH4tLsc7oVF4NxGtgX6D08qn+n9r/XVtUpBjCVyDJdOjYakGnATYF2r6q
-	XukHH9TT29h0J1wOTqaYwopYt8Kr987q7ddXBKLgNBKDx//LrkE8RneCdJgbY0HEO37XbbxaeJ3
-	FmP55nZs83gjNebR0CcpAfG9iNQPe3y7SooKNu3bluBnyDlO/KY1Pk24IhYnDNHywkHNYGEWzMA
-	22Ay+RvynNs9h49ZsBh2i9I6+KfLnDueJHYzK/NMl4qZDtNzIJmRJCVVm8YuQXNwo+iMTaCJiWw
-	ILuIaZb9kbeq5ADNARBa7tL4e3uuDBKyingoJkXsdM2bCjBpX7DwefaP9f6B2JMYvu36ztGsGqg
-	tvpBZJcY5XsXg2S1SzZrqaaNJlIpPMiJBNr1YQWCWyK94DTGeLybYFGKEmyU1N/JhPWBWHca7Rh
-	rE53BH6DCgb5UOZMcJIap3xfYM+jsrV9Yg9VTAs4J8KSiLwIqgytP9n8GO6l/6DxM9weYRSyhAz
-	tz6XJysrDwqtMHZJnmuap+lEuc7ksNx6B5kKeRwdUsd2S7gN4bQ=
-X-Received: by 2002:a05:7022:297:20b0:1b5:c3a5:3f5 with SMTP id a92af1059eb24-1b5c3a507cdmr5086709c88.10.1796258924864;
-        Wed, 02 Dec 2026 16:48:44 -0800 (PST)
+        bh=acsD355jsPdh8TdTQBNiKgt8e1YQHwJi6awBi0snayU=;
+        b=JC1DokLXcDXSBPLbx4FxamE8kB+PyKTHLqwHuEBP8kHhKvG8rIb5nVCKpmc75tTp4k
+         COeZMJrAGgFsruySkhy0PNO7IY0jH0/FRLhtgQfwJl/hSlpKR4+3ssMQ2YFgT4kvySid
+         ZBESayHoMAM0/GouSL/S129s4t9L/9dcI3EAa6m/sQo4owYyamq/wk+SNfR/0bLJudu4
+         LEFyY1ABwNuRJ33NAPlQh261CQ7AnMQC7CZ+WXdH8tOwpQNVQO7ijp6IAHjYbS5h601z
+         1oT+rC4FsbaSp9PwCZmWXIcpGo6WqgdkfFv1CjhzzSAPwjqgXMs+aeBzb7SB0DFiPj3h
+         Phog==
+X-Forwarded-Encrypted: i=1; AL+hErERJmy0AHSJLNnjm0E4/5+UTDHFsy6IIOEHXY6iFCnFx5vjEYXUIt3ScbsoQFPj2pB51jl0zA3PgUM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0bUGk6E5ORt9T82eeBdR4Q/guFU2WMqoIMXB6Bz5hPJQNCu+M
+	T3xYOBjLD8CSTWd9E2LXPw6Jov63S69rLxQlYXY3kv+kXJYvOrUW6aFX
+X-Gm-Gg: AZFdTZeV6g3vau06EUZHqRWR8e4KS93q3lTihZaoUl3/U031o5J+e9fWd/BzsqazG9E
+	JJDSYVH9qmwB9jnBWB1fP0SUjVOA54fWy7S1PXUryFYXTOIPvFMGCyOB0f5xUzDxMz+bO7CgZuu
+	wPBBQdgMQsNitWMlz74oNt/J4Rc3X3AQk2gh3IPf0Ulrap95pcRVr0Xf4ue/+3Kq6IkYZ5KQhRU
+	SvwZG4na+u3cL2mozmmoblWMPqEIAWtm5/pFGagbb9ZGExpbr4EMJVhJy9RSVLPjbDOreh/zAZ6
+	IWV0L/fsELsif5ZL6uilQPYNw0F2PyWXr26DqmIBFhQ3Q5QOEAZiSWW8nhjGsJ7rk9PcDiYO/TY
+	TrL+rIjcFkrFWIMliKDej/voVW5qbDQIHzFr80pieFd/GcjiQJlPclNnesseh3a4rN9tvRCfcXV
+	opn5/+QdtJxSzup05TjO9WtQxlm0eA97KXLYWbeplEEwQvL5hUHcntoUJAMz70JUMVt+P8+avbt
+	qTBbt4Y4b1AyDNg/tR7SZqgtMBDa0JyeuFRzl5WnSD6nKdjGivT48tKIntn9VOZLsdwR+WN1iHG
+	1R/LAF2h6ZIZ5ufgaIIt36RVqt5HhMdxxhWH/rBRbT1gB/G/i0w=
+X-Received: by 2002:a05:7022:b051:20b0:1b4:e533:ff50 with SMTP id a92af1059eb24-1b556912ca9mr45889424c88.40.1796258930682;
+        Wed, 02 Dec 2026 16:48:50 -0800 (PST)
 Received: from 1.0.0.127.in-addr.arpa ([2602:feda:f390:d9f:513b:a385:56d0:4afb])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm95288870c88.1.2026.12.02.16.48.42
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm95288870c88.1.2026.12.02.16.48.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:48:44 -0800 (PST)
+        Wed, 02 Dec 2026 16:48:50 -0800 (PST)
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 To:
  Greg KH <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>
 Cc: Oliver Neukum <oneukum@suse.com>, oliver@neukum.org,
  Hans de Goede <hansg@kernel.org>, linux-usb@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject:
- [PATCH v4 1/3] usb: core: Fix use-after-free in anchor wakeup protocol
-Date: Thu, 03 Dec 2026 08:48:41 +0800
-Message-ID: <179625892172.5518.14385252300460150856@kylinos.cn>
+Subject: [PATCH v4 2/3] usb: core: Close anchor capture-to-increment race in
+ URB giveback
+Date: Thu, 03 Dec 2026 08:48:47 +0800
+Message-ID: <179625892787.5518.125698105951512215@kylinos.cn>
 In-Reply-To: <179625891568.5518.7782041808979544421@kylinos.cn>
 References: <179625891568.5518.7782041808979544421@kylinos.cn>
 Content-Type: text/plain; charset="utf-8"
@@ -88,146 +88,110 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Drivers embed struct usb_anchor in private structures and free them
-once usb_wait_anchor_empty_timeout() returns non-zero (for example,
-xpad_disconnect() frees xpad->irq_out_anchor).
+__usb_hcd_giveback_urb() reads urb->anchor at entry but only calls
+usb_anchor_suspend_wakeups() after DMA unmapping and usbmon hooks.
+If another thread unanchors the URB during that window, the anchor
+can become empty with suspend_wakeups =3D=3D 0, allowing a waiter to
+return and free the anchor before the giveback increments
+suspend_wakeups and later calls usb_anchor_resume_wakeups().
 
-Two races allow a waiter to return and free the anchor while an URB
-giveback still touches anchor->wait:
-
-1. usb_anchor_resume_wakeups() decrements suspend_wakeups and calls
-   wake_up(&anchor->wait) without holding anchor->lock. A waiter can
-   observe suspend_wakeups =3D=3D 0 and free the anchor before wake_up()
-   runs.
-
-2. usb_wait_anchor_empty_timeout() evaluates usb_anchor_check_wakeup()
-   without holding anchor->lock, so it can observe an empty urb_list
-   while __usb_unanchor_urb() has not yet finished wake_up() and
-   released anchor->lock.
-
-Take anchor->lock via guard(spinlock_irqsave) in
-usb_anchor_check_wakeup() and usb_anchor_resume_wakeups(). Keep
-__usb_anchor_check_wakeup() for callers that already hold anchor->lock,
-and annotate both it and __usb_unanchor_urb() with __must_hold() and
-lockdep_assert_held().
-
-syzbot reported this race repeatedly:
-
-	BUG: KASAN: use-after-free in register_lock_class+0xe6a/0x1120 kernel/lockin=
-g/lockdep.c:1336
-	[...]
-	__wake_up_common_lock+0xb4/0x130 kernel/sched/wait.c:136
-	usb_anchor_resume_wakeups drivers/usb/core/urb.c:958 [inline]
-	usb_anchor_resume_wakeups+0xbe/0xe0 drivers/usb/core/urb.c:951
-	__usb_hcd_giveback_urb+0x2df/0x5c0 drivers/usb/core/hcd.c:1674
-
-	Freed by task 3889:
-	[...]
-	kfree+0x173/0x390 mm/slab.c:3786
-	xpad_disconnect+0x1cb/0x530 drivers/input/joystick/xpad.c:1905
+Add usb_unanchor_urb_and_suspend_wakeups() to re-check urb->anchor,
+increment suspend_wakeups, and unanchor the URB under a single
+anchor->lock critical section. If a concurrent unanchor won the race,
+return NULL so the giveback does not touch the anchor.
 
 Fixes: 6ec4147e7bdb ("usb-anchor: Delay usb_wait_anchor_empty_timeout wake up=
  till completion is done")
-Fixes: 51a2f077c44e ("USB: introduce usb_anchor")
-Reported-by: syzbot+7f5e98b052c766f47f68@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/r/00000000000090170a0614431f47@google.com
-Reported-by: syzbot+59d3714b44d79d02f944@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/r/00000000000038435e05e9f94cd4@google.com
 Cc: stable@vger.kernel.org
 Cc: Alan Stern <stern@rowland.harvard.edu>
 Cc: Oliver Neukum <oliver@neukum.org>
 Cc: Hans de Goede <hansg@kernel.org>
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- drivers/usb/core/urb.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ drivers/usb/core/hcd.c |  5 ++---
+ drivers/usb/core/urb.c | 25 +++++++++++++++++++++++++
+ drivers/usb/core/usb.h |  1 +
+ 3 files changed, 28 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
+index 8e8a5f59b319..0d7ee6b625bc 100644
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -1630,7 +1630,7 @@ int usb_hcd_unlink_urb (struct urb *urb, int status)
+ static void __usb_hcd_giveback_urb(struct urb *urb)
+ {
+ 	struct usb_hcd *hcd =3D bus_to_hcd(urb->dev->bus);
+-	struct usb_anchor *anchor =3D urb->anchor;
++	struct usb_anchor *anchor;
+ 	int status =3D urb->unlinked;
+=20
+ 	urb->hcpriv =3D NULL;
+@@ -1641,8 +1641,7 @@ static void __usb_hcd_giveback_urb(struct urb *urb)
+=20
+ 	unmap_urb_for_dma(hcd, urb);
+ 	usbmon_urb_complete(&hcd->self, urb, status);
+-	usb_anchor_suspend_wakeups(anchor);
+-	usb_unanchor_urb(urb);
++	anchor =3D usb_unanchor_urb_and_suspend_wakeups(urb);
+ 	if (likely(status =3D=3D 0))
+ 		usb_led_activity(USB_LED_EVENT_HOST);
+=20
 diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
-index ae0d61b5081f..5ecde5dc613e 100644
+index 5ecde5dc613e..d1d7ed6e9950 100644
 --- a/drivers/usb/core/urb.c
 +++ b/drivers/usb/core/urb.c
-@@ -6,6 +6,7 @@
- #include <linux/module.h>
- #include <linux/string.h>
- #include <linux/bitops.h>
-+#include <linux/cleanup.h>
- #include <linux/slab.h>
- #include <linux/log2.h>
- #include <linux/kmsan.h>
-@@ -139,19 +140,30 @@ void usb_anchor_urb(struct urb *urb, struct usb_anchor =
-*anchor)
- }
- EXPORT_SYMBOL_GPL(usb_anchor_urb);
+@@ -15,6 +15,8 @@
+ #include <linux/usb/hcd.h>
+ #include <linux/scatterlist.h>
 =20
--static int usb_anchor_check_wakeup(struct usb_anchor *anchor)
-+static int __usb_anchor_check_wakeup(struct usb_anchor *anchor)
-+	__must_hold(&anchor->lock)
- {
-+	lockdep_assert_held(&anchor->lock);
++#include "usb.h"
 +
- 	return atomic_read(&anchor->suspend_wakeups) =3D=3D 0 &&
- 		list_empty(&anchor->urb_list);
- }
+ #define to_urb(d) container_of(d, struct urb, kref)
 =20
--/* Callers must hold anchor->lock */
-+static int usb_anchor_check_wakeup(struct usb_anchor *anchor)
+=20
+@@ -197,6 +199,29 @@ void usb_unanchor_urb(struct urb *urb)
+ }
+ EXPORT_SYMBOL_GPL(usb_unanchor_urb);
+=20
++/*
++ * Atomically unanchor @urb and increment anchor->suspend_wakeups.
++ * Returns the anchor to pass to usb_anchor_resume_wakeups(), or NULL
++ * if @urb was already unanchored concurrently.
++ */
++struct usb_anchor *usb_unanchor_urb_and_suspend_wakeups(struct urb *urb)
 +{
++	struct usb_anchor *anchor;
++
++	anchor =3D urb->anchor;
++	if (!anchor)
++		return NULL;
++
 +	guard(spinlock_irqsave)(&anchor->lock);
-+	return __usb_anchor_check_wakeup(anchor);
++	if (likely(anchor =3D=3D urb->anchor)) {
++		atomic_inc(&anchor->suspend_wakeups);
++		__usb_unanchor_urb(urb, anchor);
++		return anchor;
++	}
++
++	return NULL;
 +}
 +
- static void __usb_unanchor_urb(struct urb *urb, struct usb_anchor *anchor)
-+	__must_hold(&anchor->lock)
- {
-+	lockdep_assert_held(&anchor->lock);
-+
- 	urb->anchor =3D NULL;
- 	list_del(&urb->anchor_list);
- 	usb_put_urb(urb);
--	if (usb_anchor_check_wakeup(anchor))
-+	if (__usb_anchor_check_wakeup(anchor))
- 		wake_up(&anchor->wait);
- }
+ /*-------------------------------------------------------------------*/
 =20
-@@ -835,7 +847,7 @@ void usb_kill_anchored_urbs(struct usb_anchor *anchor)
- 			usb_put_urb(victim);
- 			spin_lock_irq(&anchor->lock);
- 		}
--		surely_empty =3D usb_anchor_check_wakeup(anchor);
-+		surely_empty =3D __usb_anchor_check_wakeup(anchor);
+ static const int pipetypes[4] =3D {
+diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
+index a9b37aeb515b..362bfda497cc 100644
+--- a/drivers/usb/core/usb.h
++++ b/drivers/usb/core/usb.h
+@@ -20,6 +20,7 @@ extern int usb_create_ep_devs(struct device *parent,
+ 				struct usb_host_endpoint *endpoint,
+ 				struct usb_device *udev);
+ extern void usb_remove_ep_devs(struct usb_host_endpoint *endpoint);
++extern struct usb_anchor *usb_unanchor_urb_and_suspend_wakeups(struct urb *u=
+rb);
 =20
- 		spin_unlock_irq(&anchor->lock);
- 		cpu_relax();
-@@ -874,7 +886,7 @@ void usb_poison_anchored_urbs(struct usb_anchor *anchor)
- 			usb_put_urb(victim);
- 			spin_lock_irq(&anchor->lock);
- 		}
--		surely_empty =3D usb_anchor_check_wakeup(anchor);
-+		surely_empty =3D __usb_anchor_check_wakeup(anchor);
-=20
- 		spin_unlock_irq(&anchor->lock);
- 		cpu_relax();
-@@ -930,8 +942,9 @@ void usb_anchor_resume_wakeups(struct usb_anchor *anchor)
- 	if (!anchor)
- 		return;
-=20
-+	guard(spinlock_irqsave)(&anchor->lock);
- 	atomic_dec(&anchor->suspend_wakeups);
--	if (usb_anchor_check_wakeup(anchor))
-+	if (__usb_anchor_check_wakeup(anchor))
- 		wake_up(&anchor->wait);
- }
- EXPORT_SYMBOL_GPL(usb_anchor_resume_wakeups);
-@@ -1005,7 +1018,7 @@ void usb_scuttle_anchored_urbs(struct usb_anchor *ancho=
-r)
- 					    struct urb, anchor_list);
- 			__usb_unanchor_urb(victim, anchor);
- 		}
--		surely_empty =3D usb_anchor_check_wakeup(anchor);
-+		surely_empty =3D __usb_anchor_check_wakeup(anchor);
-=20
- 		spin_unlock_irqrestore(&anchor->lock, flags);
- 		cpu_relax();
+ extern void usb_enable_endpoint(struct usb_device *dev,
+ 		struct usb_host_endpoint *ep, bool reset_toggle);
 --=20
 2.32.0
 
