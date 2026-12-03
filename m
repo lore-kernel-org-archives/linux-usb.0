@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299408;
-	b=mU1Y3+SiO7fE7k1PnRf9MJtuA1menydA4900iod+gOLODy6OYmSTXaDsha4oZtL39g1R
-	 U4+Qgv5kMZWkqnkNbeIYYTIc3xeDSsWcIGStieWXUXbXPpuDQt0fKK7njZs7pL5KcqMaW
-	 KMsz8YQkREQZecfn8hP1Gp22dCOh156yrMuBws+XeAixJN+eP/oGO0NViFkqvk5s8GhML
-	 NuM1/s6L0ZfgPfVrMqL3zLfUsw9SVuYxW/m+cNYEcJZvA6zgoQlRu4RzVREJuaxeD9Kw2
-	 D3B2E1zwxqxAVxLpqQ4ErpHbVd2vU1v0y0kMXHswMHoFuNqMOL5w8zA262ZgclUbGhQ==
+	t=1796299443;
+	b=azDEb6Jfh2RDGyYjWmb4kuWDmqzEVlQOiRin1ytOrgWdBXJHVpjxgU1osHdKXi+aNYwN
+	 xfrMHqJbLPI+mLRfPT+d5m9bBGtpejicLRelHoWrUqy/7jkqusVpng1yWLDe9xQvr9nyr
+	 M4aIEu5z3ukZpC9D+RbY+rgNS/87IvZQ7WxwnQ8fOi4/h9klMEVzDA51xTJvq1EXow+4g
+	 6sbkCWT9gDN7FDiQZLmPtLK+BGx9Q4dYmfmL6FgACcfpSr7Wb9A07V0O4n6o0ubDPcr4U
+	 DdsxD7C7xVBvwaqp0yH20W7SWKquoXHZef5ZjkOUwat3QtpnscNE1qm1vXMgncw9V5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299408;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jtIWJfTBrIUDMvHJcQj6FW9ft4n46eweYZK/0PFxLhM=;
-	b=DLH0TsQ+SNNy6YBWLo3fjdGAldFflJfZjv0GAyYiJ0b/qKUI3eq9kln1kZiwtSgYtLc6
-	 ff5C0qFnBo/wwKa+g1/flk+CbxFmWyuY4MatVhDKHtbRHPlauTbH5LwYNzGvCZdMXsawg
-	 3Hafi9GGdqDVjR+0qSlXLuFSF+2eiw85zz1K3KgLIoCRG/a0Ix9fm4ITKTSDQNF8Huqhl
-	 pvIYzMoG3rHirJo6UwU/h9eALhRxFLZ1zQ8jC9Jybow5hPFKqPRMNWZW4/lq0fhPEBY1p
-	 dtbqBBHcGfuB63AS5aqf4Wjqn5EZMZ5crkmE0GlpYsCcXSnwcHCySwTF1b6qrQSxAYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299443;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	b=KrVtC/BnJjFPwAlfiTlqVvP2E9LOAS0PuuHIXuJ/PU6aEsgNDd4q3OEqD3XVyZy+zYV8
+	 EUn+HIH19Vz5aHNw5yyXefr//oC8AWPkTrJuPfuwyebsEENiC9HS+3T7nvhaqFWfg96Ef
+	 VEvzblExfZrWL3ywoohAOe19p0pgQPTiqGkqjtu+L4UWpQBtdcw2+NosugRdjUWtmzxeF
+	 JIG1IA9fAhgfAX97bOmn+VuDi3fRc+YlrCj+TlPOOdgcW28WLhfEeGKJVXD2sBgzssgvN
+	 Y27QjUfCKtwPjEb5Zqb1rYpdbO/Wh/Y/8vDpoGmtRTQkV+E6c7iaZUcny9RpeTSq4Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jq4tomgm;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE79D606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 12:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE79D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B521F606A337;
+	Thu,  3 Dec 2026 12:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jq4tomgm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796299407; x=1827835407;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=jtIWJfTBrIUDMvHJcQj6FW9ft4n46eweYZK/0PFxLhM=;
-  b=Jq4tomgm7P5Qiz6fQVnU6fe3o5CCjhKVTjhuPZ/utiDlwaoC5btCRuE/
-   OKHSHxSntr1NX9gmy82En/fXUwTsnANb9o36LN8m9QWDfn/ue5jTBi9BO
-   aCmT2GCXcoE6IEWVRVJeHCBrorNh3WBVqgKGpgS5Yi9HnDd2fMgXa5KG1
-   3XEsCdgftnMClELP/ABvAurpwp9zRPWfkK+HPSjhst3oUWjAmsjovpXzF
-   krOhYZXpkAdLdqlyH4c9x85AiT18n+zWxXwBnE4+1KM13AeIMnD3bn1AT
-   MO6pW8oS1PwiIaSfOYQjqTta3MpeLc132pLuo3f+OjvEUwyQttL8iRP3u
-   g==;
-X-CSE-ConnectionGUID: 7VWAL820R0aBWn4u6DAheQ==
-X-CSE-MsgGUID: ZjrDKNcpQUaB+sIm9nsQVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5229201"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5229201"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:03:19 -0800
-X-CSE-ConnectionGUID: 1DPZFkgPTJuVc4KD3CIrog==
-X-CSE-MsgGUID: gNrLdwxkR92cgDRow7hJGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15766921"
-Received: from nneronin-mobl1.ger.corp.intel.com (HELO [10.94.250.215]) ([10.94.250.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:03:18 -0800
-Message-ID: <9cfb3c17-1ab1-4950-b405-b6674e40a702@linux.intel.com>
-Date: Thu, 3 Dec 2026 14:03:10 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865EB1F000C1;
+	Thu,  3 Dec 2026 12:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299443;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	h=From:To:Cc:Subject:Date;
+	b=KZBSsx8D9na6AJsD6egPJCqiQnvyBlvYAc9F3yzcsC6uqSsfk3yUB1ZzaBAGSO2E3
+	 J63ZwjwKmFQRxAYT3dydguJRaBJV5V9ywSk07FIF4UbzoigRfMIetz42tkr5HzCPLI
+	 /346wzHz1MaqUm4uNWpf+xP4cgRMA99KmCSYkboSG76+apk5d6GL9CmS4Hzef/BKoH
+	 //kei37eVQ/wvpVtjtXmiJjncYumrlWqGRHjzkmX13gY0M56WIzrMwBsTFOSWI33iT
+	 fcj12oic7JdQbedFwCnmjYnvWbuyuT5ZuQBfv/eRy2N3+tka0KlH5phkJVMDnyUjyH
+	 YXPfKD3ScZ31A==
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>
+Cc: linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v5 00/33] driver core: Authorize device trust before driver binding
+Date: Thu,  3 Dec 2026 14:03:22 +0200
+Message-ID: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,73 +115,197 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] usb: xhci: command queueing cleanups
-To: Oliver Neukum <oneukum@suse.com>, mathias.nyman@linux.intel.com
-Cc: linux-usb@vger.kernel.org
-References: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
- <8a699e57-f1ce-4de3-9813-66f4848231f3@suse.com>
-Content-Language: en-US
-From: "Neronin, Niklas" <niklas.neronin@linux.intel.com>
-In-Reply-To: <8a699e57-f1ce-4de3-9813-66f4848231f3@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20260915-device-trust-core-12934e618489
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
+Device trust policies need to precede driver setup, including manual
+attachment, so userspace can authorize devices before they operate.
 
+This series introduces device trust policy, authorization, and lifetime
+commitment. Authorization does not reconfigure ATS capabilities or replace
+IOMMU domains selected during discovery and further ATS and IOMMU integration
+will follow in a separate series.
 
-On 02/12/2026 11.45, Oliver Neukum wrote:
-> 
-> 
-> On 01.12.26 20:41, Niklas Neronin wrote:
->> This series cleans up xHCI command construction and queueing, removes
->> some command-specific special cases, and simplifies the Configure
->> Endpoint / Evaluate Context paths.
->>
->> The final patch removes the command ring reservation for so-called
->> "must succeed" commands. There does not appear to be a documented
->> requirement for reserving command ring space for these commands, and a
->> full command ring already prevents further command progress. Removing
->> the reservation also eliminates the stream allocation limit that
->> depended on it.
-> UAS uses this in the block error handling path. What happens if
-> we reset a device with streams still active?
-> 
-It is handled, the reset frees them.
+The table below tries to summarize the possible kernel command line
+options and system behavior after that:
 
-uas_free_streams() ignores the return value. After a failed free,
-'ep->streams' stays set and the xhci endpoint keeps EP_HAS_STREAMS.
-Every path that follows tears the endpoints down anyway:
+Command line                        Initial behavior
+----------------------------------  ---------------------------------------
+No device_trust options             General: existing driver binding.
+                                    PCI: existing ACPI/topology
+                                      restrictions.
+                                    USB: existing authorized sysfs flow.
 
-Reset:
- usb_reset_and_verify_device()
-  hub_port_reset()
-   xhci_discover_or_reset_device()
-    xhci_free_stream_info()
+device_trust.default=bus            General: use each bus's initial policy.
+                                    PCI: keep the platform classification
+                                      and its restrictions; device rules
+                                      can replace it.
+                                    USB: devices and interfaces denied by
+                                      USB defaults wait for authorization
+                                      before binding.
 
-Alt setting change:
- usb_set_interface()
-  usb_hcd_alloc_bandwidth()
-   xhci_check_bandwidth()
-    xhci_check_bw_drop_ep_streams()
-     xhci_free_stream_info()
+device_trust.default=blocked        General: block driver binding until
+                                      authorization.
+                                    PCI: restrict every device from
+                                      discovery; authorization does not
+                                      revisit domain and ATS decisions.
+                                    USB: leave devices and interfaces
+                                      unbound until authorized.
 
-Unbind:
- usb_unbind_interface()
-  usb_free_streams()
-  usb_set_interface()
+device_trust.default=adversarial    General: allow adversarial binding.
+                                    PCI: restrict every device as
+                                      adversarial.
+                                    USB: allow adversarial binding,
+                                      overriding USB authorization
+                                      defaults.
 
-Disconnect:
- usb_disconnect()
-  xhci_free_dev()
-   xhci_free_virt_device()
-    xhci_free_stream_info()
+device_trust.default=unrestricted   General: allow unrestricted binding;
+                                      freeze trust policy changes.
+                                    PCI: replace the platform
+                                      classification; removable devices
+                                      lose their DMA restrictions.
+                                    USB: authorize devices and interfaces
+                                      regardless of USB defaults.
 
-xhci prints a warning in the reset and alt setting cases,
-but the streams are freed.
+device_trust=...                    General: matching rules select policy;
+or device_trust.driver=...            unmatched devices stay blocked.
+without an explicit default         PCI: rules replace the platform
+                                      classification; a device rule of
+                                      bus resolves to unrestricted.
+                                    USB: matching rules select device or
+                                      interface policy.
 
-As far as I can tell, the only way the streams survive until
-disconnect is if the command ring is stuck and no commands are
-completed, reservation would not change that.
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+Changes in v5:
+- When several drivers match a device, reject a later candidate whose
+  device_trust.driver= rule conflicts with the policy fixed by the first
+  candidate's rule or commitment, instead of binding it against its rule.
+- Add KUnit cases and documentation for multiple candidate drivers.
+- Shorten device-trust.rst.
+- Rename the device trust policy default to bus everywhere.
+- Link to v4: https://patch.msgid.link/20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com
 
-Thanks,
-Niklas
+Changes in v4:
+- Documentation, commit messages e.t.c
+- Don't fail BT device initialization if WiFI USB claim fails/
+- Rename "adversary" to "adversarial" as was agreed at the beginning.
+- Added new patch to drain usbfs during disconnect.
+- Added another new patch to reject usbfs connect requests for
+  unregistered interfaces.
+- Link to v3: https://patch.msgid.link/20261118-device-trust-core-v3-0-d655875c4bfb@nvidia.com
+
+Changes in v3:
+- Rewrote all commit messages
+- Split USB patches to smaller chunks
+- Introduced special device attach function which works only in
+  untrusted mode
+- Remove the special PHY -EBUSY IRQ handling.
+- Clarify that further ATS and IOMMU integration follows separately.
+- Link to v2: https://patch.msgid.link/20261109-device-trust-core-v2-0-3b12d9a9f861@nvidia.com
+
+Changes in v2:
+- Replace the serio and PHY attachment conversions with
+  device_driver_attach_unrestricted(), restricted to device_trust.default=unrestricted.
+- Add USB authorization on top of device trust: export
+  device_trust_set_policy() and convert the USB authorized attributes.
+- Documentation and commit messages fixes
+- Small USB patches rewrote and split
+- Link to v1: https://patch.msgid.link/20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com
+
+---
+Leon Romanovsky (33):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      net: phy: Use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+      driver core: Introduce a generic device trust level
+      driver core: Expose device trust authorization interfaces
+      driver core: Accept device trust policy on the kernel command line
+      driver core: Accept device trust policy by driver name
+      driver core: Expose committed device trust level
+      driver core: Cover trust authorization and binding with KUnit
+      driver core: Document trust admission and initrd authorization
+      PCI: Use device trust for platform restrictions
+      iommu: Use device trust for DMA restrictions
+      driver core: Allow driver attachment with the device lock held
+      USB: Retain the result of configuration requests
+      USB: Authorize interfaces through device trust
+      USB: Authorize devices through device trust
+
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |   14 +
+ Documentation/ABI/testing/sysfs-bus-usb            |   18 +
+ Documentation/ABI/testing/sysfs-devices-trust      |   37 +
+ Documentation/admin-guide/kernel-parameters.txt    |   37 +
+ .../driver-api/driver-model/device-trust.rst       |  266 ++
+ Documentation/driver-api/driver-model/index.rst    |    1 +
+ Documentation/usb/authorization.rst                |   37 +
+ MAINTAINERS                                        |    2 +
+ drivers/base/Makefile                              |    2 +-
+ drivers/base/base.h                                |   58 +
+ drivers/base/bus.c                                 |    9 +-
+ drivers/base/core.c                                |   52 +-
+ drivers/base/dd.c                                  |  192 +-
+ drivers/base/test/Makefile                         |    1 +
+ drivers/base/test/device-trust-test.c              | 2609 ++++++++++++++++++++
+ drivers/base/trust.c                               |  543 ++++
+ drivers/bluetooth/btusb_main.c                     |   55 +-
+ drivers/cdx/cdx.c                                  |    2 +-
+ drivers/input/gameport/gameport.c                  |   22 +-
+ drivers/input/serio/serio.c                        |   29 +-
+ drivers/iommu/amd/iommu.c                          |    3 +-
+ drivers/iommu/dma-iommu.c                          |   14 +-
+ drivers/iommu/intel/iommu.c                        |   14 +-
+ drivers/iommu/iommu.c                              |    9 +-
+ drivers/net/phy/phy_device.c                       |   28 +-
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |    2 +
+ drivers/pci/ats.c                                  |    4 +-
+ drivers/pci/pci.c                                  |    5 +-
+ drivers/pci/probe.c                                |   18 +-
+ drivers/pci/quirks.c                               |    7 +-
+ drivers/pnp/card.c                                 |   12 +-
+ drivers/usb/core/devio.c                           |   12 +-
+ drivers/usb/core/driver.c                          |  118 +-
+ drivers/usb/core/generic.c                         |    2 +-
+ drivers/usb/core/hub.c                             |   42 +-
+ drivers/usb/core/message.c                         |  104 +-
+ drivers/usb/core/sysfs.c                           |    9 +-
+ drivers/usb/core/trace.h                           |    2 +-
+ drivers/usb/core/usb.c                             |    6 +
+ drivers/usb/core/usb.h                             |    7 +-
+ drivers/usb/serial/usb-serial.c                    |    4 +-
+ include/linux/device.h                             |   21 +
+ include/linux/device/bus.h                         |   10 +
+ include/linux/device/trust.h                       |   54 +
+ include/linux/pci.h                                |   18 +-
+ include/linux/usb.h                                |   25 +-
+ include/linux/usb/serial.h                         |    4 +-
+ sound/usb/card.c                                   |    7 +
+ 48 files changed, 4331 insertions(+), 216 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
+change-id: 20260915-device-trust-core-12934e618489
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
+
