@@ -1,51 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354588;
-	b=ugyGQTyQy9Kjjwbo/DiTkfqSg61z/kvnzsGJpzDnQk2WWB2C98tSDVsDQDPkutBcLiut
-	 CN9+wYDVY95D0cWtuBH3cWzkBFavFkXNz3cdsOCuTEaePyOP5Lyk8cLebULaHEKpfnzS3
-	 qLHooQb6bRmLlDE2vYh7lGthbA0rwSCfGjdbrKjUJFcFSAuORYYypClF26exH339DZGrK
-	 GDzwNV03kIlobzsk4N3tNPgB3ZjXbvlgervu/lo4rwhD+7jDCEmBlTJSEXGTbjw1nMJ0O
-	 IN7lSgIqXjx49QKej3jYd7h561qUzOECLPSUcy7B3IiaWZ8wLJ7aGsaIAZQvpm4akwA==
+	t=1796354601;
+	b=C0mquOcmqaevO0tuYRHdBCpEExJ5RuloZL75Qt2t+CmABofMDWUu7PWllL+E8RDlGoo2
+	 BwVZpHbRM/4vFnXS3RjMUJUPM4Dx8dziZDuJT0zLrQF/CIrY7BD+4IufqxTLmezPbK0Hk
+	 G22t2shGBTot8VDGteBhu2NDzsL/ISLv3YitQKHq/kHX0aDTE5BCajbIyjUvy326R9f9S
+	 g5xUtaQHNkeuD9ruCtq1tdBkkc9bOYDfy8UnnOJKZz9Qtlg0Eth3D2lncDNjUiQcpkuES
+	 O1ZheIVJNrA3+EAZOC5th5XgXbTiFFI0odwRBXpvd1A15nToF1n0a4upwcL34tUL48Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNoKFY96Tkilewy1dncF5etjOL3XPQ+WkEWFhrkBoUo=;
-	b=c6OmoteNI77xK0GJDB9FM7SviG0Y6GnZP+Oni8HPH4gXbkXZz0nFIN3w2aId2O/S220k
-	 01xqqeGd7m15PxMAY8XeXZbeEMNHcLenTyV507kp+I4GRdX4n2DPHXMpsIILwIBmbbhJc
-	 2Q2sOtdM5q2sGZabT9zzzDdEhSxV3Qm4eTUx2DEUCFTZZCukJgCz7Vt8mY0tbc8D6S2bF
-	 pwb7JinHE8VZdpQxXpbKRaW+ijXdVAMG1Rbk015vkQV1wj9pKMh0Q4MeAn6NuJX5HwuIS
-	 OG4Rz95CTQQnnYu9v3oRfxpv/QnaEsY6L6wKwiucodTrY32UU0/D3CAMiGTcoOycBnw==
+	bh=Dvia8DZymqTwZjNQn4D642W9uXFgkYr5yGNh4lp1IxI=;
+	b=WWbMH8h3+Kw6/OpA0csNbTPfak2bptpngjgOQMxwSV1l1qW+Wihcrweq8nIwcNI+HlEQ
+	 F+Y96ObYhw+8j3718W06NYuU/mhqBg1AgtpzIgbZoFkOHt1dhDH1aUKz6Uqz03z1+v4RC
+	 qH1rRtUjGYNtF4nBWduTPd0sYEJY3D8HH6UcaCx79DPmLZZp0NdNTXno3ZMOMflAd8jrB
+	 I+oZyg4f8+WCdRruRBSJaYBZDH6Roepks5O87sMGzlFyXpcbffy4mKxrnucVpdG42SqK0
+	 S/Zpl+5dnA7nKIk/8765p8GjyIlNEDclQ3Eg9svc+hF0r1kNKxyDbsQPW6785G4d00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8ZOjYau;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw2LFmzX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2197606A322;
-	Fri,  4 Dec 2026 03:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015CF606A32D;
+	Fri,  4 Dec 2026 03:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8ZOjYau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37F81F000C2;
-	Fri,  4 Dec 2026 03:23:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw2LFmzX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0629A1F000C2;
+	Fri,  4 Dec 2026 03:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354588;
-	bh=wNoKFY96Tkilewy1dncF5etjOL3XPQ+WkEWFhrkBoUo=;
+	s=korg; t=1796354600;
+	bh=Dvia8DZymqTwZjNQn4D642W9uXFgkYr5yGNh4lp1IxI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K8ZOjYauorethxyibqbC8lRN4ElYiR6ALCqhmGCr14qDstI2Pc6M04KiI/FkE9TNd
-	 iycC8RGPX8dT96hmAreByrffEZs22Oj4jfBOJ5G64v80A8STy/zbUmGuS8y/Nlt9Qt
-	 HkHeG3zVVfeqrp3qkZpYa4Vcsj7KimFTWkK8FGPY=
-Date: Thu, 3 Dec 2026 18:47:52 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Yuming Hu <huyuming@kylinos.cn>
-Cc: hminas@synopsys.com, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Thinh.Nguyen@synopsys.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] USB: dwc2: shut down the wakeup timer before removing
- the HCD
-Message-ID: <2026120333-strategic-drowsily-1cef@gregkh>
-References: <20261124024516.2621743-1-huyuming@kylinos.cn>
+	b=Vw2LFmzXardasZ97N8qXIxhj8bdjsm5fDtnsKx66H371xsDHuTtXVP+Vvs/uW6gNB
+	 wT/EV1ZkgHwrFCX7S1Jt9Y69Q6TPmdZSg8u7L1eAvH6Andf/MMpSOcEYDwvXdALnIb
+	 M+Szzcw43WctjfriFeiFOXC7ta6tBUhPhcGqAiZk=
+Date: Thu, 3 Dec 2026 18:49:19 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: admin@roadbobek.com
+Cc: Bin Liu <b-liu@ti.com>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Hans de Goede <hansg@kernel.org>, Felipe Balbi <balbi@ti.com>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>, linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] usb: musb: sunxi: Assert reset before deasserting
+ on init
+Message-ID: <2026120358-doorbell-isolation-91c8@gregkh>
+References: <20261123-usb-sunxi-reset-fix-v2-0-4e51d3a64964@roadbobek.com>
+ <20261123-usb-sunxi-reset-fix-v2-1-4e51d3a64964@roadbobek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,48 +68,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124024516.2621743-1-huyuming@kylinos.cn>
+In-Reply-To: <20261123-usb-sunxi-reset-fix-v2-1-4e51d3a64964@roadbobek.com>
 
-On Tue, Nov 24, 2026 at 10:45:16AM +0800, Yuming Hu wrote:
-> The wakeup timer is armed from hardirq context (WKUPINT, 71 ms) and its
-> callback dwc2_wakeup_detected() ends up calling
-> usb_hcd_resume_root_hub(hsotg->priv) when the port is suspended.
+On Mon, Nov 23, 2026 at 06:54:07AM +0000, Bobek Brzeczyszczykiewicz via B4 Relay wrote:
+> From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 > 
-> dwc2_hcd_remove() invokes usb_remove_hcd() and clears hsotg->priv before
-> it reaches dwc2_hcd_release(), where fd772af9512c ("USB: dwc2: shut down
-> wakeup timer before freeing HCD state") performs the
-> timer_shutdown_sync().  If the timer expires inside that window, or its
-> callback is in flight while hsotg->priv is being cleared,
-> dwc2_hcd_rem_wakeup() passes the NULL hcd to
-> usb_hcd_resume_root_hub(), which dereferences it without a NULL check
-> and oopses in softirq context.
+> When a bootloader such as U-Boot (for example with
+> CONFIG_USB_MUSB_HOST=y) initializes MUSB and boots Linux without
+> stopping USB first, the controller reset line is already deasserted at
+> probe time.
 > 
-> Shut the timer down before usb_remove_hcd(), so that an in-flight
-> callback always observes a valid hsotg->priv and any later rearm attempt
-> is ignored by the timer core.  The timer_shutdown_sync() call in
-> dwc2_hcd_release() is idempotent and keeps covering the probe error
-> path.
+> In that case reset_control_deassert() in sunxi_musb_init() is a no-op
+> and stale MUSB register state persists across boot. On Allwinner A33,
+> MUSB stays wedged in a_wait_bcon with DevCtl=0x99, Power=0xf0, and a
+> frozen Frame counter even across hot-unplug and replug.
 > 
-> Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuming Hu <huyuming@kylinos.cn>
+> Request exclusive reset control via devm_reset_control_get_exclusive()
+> and assert glue->rst briefly before deasserting it when
+> SUNXI_MUSB_FL_HAS_RESET is set so MUSB starts cleanly.
+> 
+> Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
+> 
+> Fixes: 132e23775779 ("usb: musb: sunxi: Add support for musb controller in A31 SoC")
+> Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 > ---
->  drivers/usb/dwc2/hcd.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+>  drivers/usb/musb/sunxi.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-> index 2e1927dfa..0d6549832 100644
-> --- a/drivers/usb/dwc2/hcd.c
-> +++ b/drivers/usb/dwc2/hcd.c
-> @@ -5377,6 +5377,14 @@ void dwc2_hcd_remove(struct dwc2_hsotg *hsotg)
->  	if (!IS_ERR_OR_NULL(hsotg->uphy))
->  		otg_set_host(hsotg->uphy->otg, NULL);
+> diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
+> index a17b1c150626..5f63d519237b 100644
+> --- a/drivers/usb/musb/sunxi.c
+> +++ b/drivers/usb/musb/sunxi.c
+> @@ -9,6 +9,7 @@
+>   */
 >  
-> +	/*
-> +	 * Shut down the wakeup timer before the HCD is removed: its callback
-> +	 * reaches usb_hcd_resume_root_hub(hsotg->priv), which must never see
-> +	 * hsotg->priv == NULL.  The call in dwc2_hcd_release() is idempotent
-> +	 * and still covers the probe error path.
+>  #include <linux/clk.h>
+> +#include <linux/delay.h>
+>  #include <linux/err.h>
+>  #include <linux/extcon.h>
+>  #include <linux/io.h>
+> @@ -239,6 +240,8 @@ static int sunxi_musb_init(struct musb *musb)
+>  		goto error_sram_release;
+>  
+>  	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags)) {
+> +		reset_control_assert(glue->rst);
+> +		usleep_range(10, 20);
 
-llms love to put huge comments where they are not needed, like here.
-Be sane please.
+fsleep()?
+
+And check the result of reset_control_assert()?
+
+thanks,
+
+greg k-h
