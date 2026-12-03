@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.195.24.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312996;
-	b=dFnYYocrYB5/vmqdGrAAPf7Adq9i5axwLt4XuCFlVB5tOyE6ZhODgXqsme7iWosytQni
-	 M9T0AaKIlnYN62KQ05Krf5TrEbli6ng9GHjDR+AJyYhSKFq/Rx9sSwZ5p1mifGJygtymh
-	 VVYQOdTx1bONpjUkvK1lVRu1VKfuZxT/ApuEH3W1CsJd7DPY8ODmhH79TagXFMKr5YCZE
-	 Zfs02DIr9pzFwAwzO4D/IE99KC7TeNQta/0eFW4wGLK7cRvqj2we4DWWiuVcWpPTmT8sd
-	 KbRlbi06kQQVKOZADFsL96MGlm0dkk5YTZkhO6PVygq84W/AdRazRk+bixGAwcs2dpw==
+	t=1796314135;
+	b=K0ojnGsZdp/19+FSBnKZykoLvNZYIJYgu08kZ7lxVPg6Ax8dIyzINGarmysYVUYuNL26
+	 Wp84KN/9zuG9QW/lDzTvKyAcgZobtmwyeHEPX/rHsHA4AitYFsq9DHALNYTnevgRCsbYy
+	 LLFVQXLSvo7Fb0mi+I3j3FpkekwUh7kWSB5yZ4ASpFk8RzeXAwcU7sRZru3wM0jUmrdyl
+	 rijRx5YV45dd/UVQL8o5UO1zYXUSYCkfT4zmrjfo66HtyCt6Rx2wySs4zzX/WgEYFaTYy
+	 SkxQAIARJG7HnT2dwWVOajXP4osWMGcHbKu/Sr1rl+dtk6glMrdjx5QW9XgtJdcXxeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312996;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status;
-	bh=Z1M+9pGdhZlvYfcjp4jtoH3FnNR7tq7ayZP+qG98RqI=;
-	b=FV4uIZEJys1zkmC+eJKl5+g4UBQEuk+S8dCgA/9pjB8coDrRqf8Wm8UXQ5le0xMgMHOP
-	 Cbo6AVzZvLhdYxNPSqTwLzjk1W7l7A5jxrz3ycvGek0ooP5uVQ8+N7cADgjbOtIwUfaVt
-	 TpFe2Oi0a/li5sxPvTECHfjPM1/LXUWMikTbtj66dAyhrOQ+jz4Vr3hOb98lt1tCDswaz
-	 sWYJxN7cugZESNO5KZWZ2XtOKS0ubpiQFJ+OonBwly40fdFzzjAro1KOjIXPkzfSFsHym
-	 iXukDBSNikBlWM1snNGfoes4v+crXJxR+dVZbSkUlo67V1XaqubkLacqJ5V/rUbAI5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314135;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=lH7IRw42H1j8mip7nE7h9GtiHdVdyZUA2GOCs6YRkI8=;
+	b=0dp3T7Cmifwg6XaAqbp0WB1d48GB99V3t8FMpRXKmIUwr0fglWGAiDWZRIs6vukzND/j
+	 9T/1PDmdNy8M0bHZf2l9slxSAUJ/413OIpI9KcAGcgHbji/Egsx2+tt1u6JDw0R60jD/X
+	 xwMz3yFNkOHFdZF6g+n5HgPBw63rozEX2f2jCOm79LBTWoV0qImYIpW7iook1kfUYX9vs
+	 wdCrhxruPmctVsYM7rovEvSmM/bA0GcvjHo/7CHQb4aRVYm1ELeSMi9o2M1+jRyEq7NVb
+	 orjuhCjat9gWq79MEN82p8ofGkYgjs0sSC2IyOWPEisjofGhr8l1PFq939hjuDZ+7Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=autochips.com;
-	spf=pass smtp.mailfrom=autochips.com;
-	arc=none smtp.remote-ip=45.195.24.36
-Received: from mail-m2436.xmail.ntesmail.com (mail-m2436.xmail.ntesmail.com [45.195.24.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAvb8Rta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CD9606A322
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 15:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9CD9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
-Received: from H20F120008.autochips.inc (unknown [223.244.89.246])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 57009df73;
-	Thu, 3 Dec 2026 23:49:44 +0800 (GMT+08:00)
-From: Yongchao Wu <yongchao.wu@autochips.com>
-To: Peter Chen <peter.chen@kernel.org>,
-	Pawel Laszczak <pawell@cadence.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Roger Quadros <rogerq@kernel.org>,
-	linux-usb@vger.kernel.org,
-	Yongchao Wu <yongchao.wu@autochips.com>
-Subject: [PATCH] usb: cdns3: gadget: fix missing ZLP for ep0 data transfer
-Date: Thu,  3 Dec 2026 23:49:39 +0800
-Message-ID: <20261203154939.1039614-1-yongchao.wu@autochips.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF76606A322
+	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 16:08:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAvb8Rta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE741F000C1;
+	Thu,  3 Dec 2026 16:08:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314135;
+	bh=lH7IRw42H1j8mip7nE7h9GtiHdVdyZUA2GOCs6YRkI8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kAvb8RtaWgpZqWmUQGL5XYJXvJtthaX5Sq3aq+3cWHzuZHeELm/ZmcEQcNHdmR2jf
+	 uEVE0jti/KzG3lu00+/n2kvYJdzgDVrIpnZlL8Pxhu0uLV5nGEHWtXId/DyjGC+Mei
+	 B9QyEMG90FeBn6VSLYr0MB0FOAPodFjh7VnGkegcSjObvxpHhi6VjMDEHPirEGuOU9
+	 U6DHlIovGIl46l703L7UipTKKBC/TvVeBf+QUB53D0ifkWzhBY/djfS6XDp11mdzI1
+	 NHEvW6JJVQYG6p4sgaMtUFXp2sPCO+fqVRvUtXWbNdQF+fgar+oehJ78agDNywmOJm
+	 C9v+cyxT1TnmA==
+Message-ID: <sashiko-outbox-248177@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: cdns3: gadget: fix missing ZLP for ep0 data
+ transfer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yongchao Wu" <yongchao.wu@autochips.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261203154939.1039614-1-yongchao.wu@autochips.com>
+References: <20261203154939.1039614-1-yongchao.wu@autochips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 16:08:53 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -52,44 +59,19 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa23c98ec5f03a8kunm94de82d71cc27
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGh8ZVktLTUNPTEhPGhgdTFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
-	tJT09PSFVKS0tVSkJLS1kG
 
-When an ep0 data stage IN response is an exact multiple of maxpacket
-and shorter than wLength, the queued zero-length TRB is never processed
-because the data TRB lacks TRB_CHAIN, causing continuous IN-NAK until
-the host times out. Set TRB_CHAIN on the data TRB to chain it with the
-following ZLP TRB.
+> When an ep0 data stage IN response is an exact multiple of maxpacket
+> and shorter than wLength, the queued zero-length TRB is never processed
+> because the data TRB lacks TRB_CHAIN, causing continuous IN-NAK until
+> the host times out. Set TRB_CHAIN on the data TRB to chain it with the
+> following ZLP TRB.
+>=20
+> Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
 
-Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
----
- drivers/usb/cdns3/cdns3-ep0.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Sashiko has reviewed this patch and found no issues.
 
-diff --git a/drivers/usb/cdns3/cdns3-ep0.c b/drivers/usb/cdns3/cdns3-ep0.c
-index e29989d57..23ca1bb1f 100644
---- a/drivers/usb/cdns3/cdns3-ep0.c
-+++ b/drivers/usb/cdns3/cdns3-ep0.c
-@@ -42,7 +42,8 @@ static void cdns3_ep0_run_transfer(struct cdns3_device *priv_dev,
- 	priv_ep->trb_pool[0].length = cpu_to_le32(TRB_LEN(length));
- 
- 	if (zlp) {
--		priv_ep->trb_pool[0].control = cpu_to_le32(TRB_CYCLE | TRB_TYPE(TRB_NORMAL));
-+		priv_ep->trb_pool[0].control = cpu_to_le32(TRB_CYCLE | TRB_CHAIN |
-+		    TRB_TYPE(TRB_NORMAL));
- 		priv_ep->trb_pool[1].buffer = cpu_to_le32(TRB_BUFFER(dma_addr));
- 		priv_ep->trb_pool[1].length = cpu_to_le32(TRB_LEN(0));
- 		priv_ep->trb_pool[1].control = cpu_to_le32(TRB_CYCLE | TRB_IOC |
-
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203154939.1039=
+614-1-yongchao.wu@autochips.com?part=3D1
