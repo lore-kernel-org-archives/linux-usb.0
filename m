@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356007;
-	b=xw0mUjBqjbwZ74vOxWowggms6gX0AKuUox21qG1F0qIA4fY3CMH/X2PU/WAUVwzNZtWm
-	 y5kczTlcfJ3mEQzDNFbzJkTRCjOK63WQ18iRpkoHGdjXABy7ZkD5mVz1LivnrP6dCxMoG
-	 xt/hxO6HS85GGNB9JTFETcV7o4EepHMvbp1Gb1tMO065pnNj+c2ZFh4A4BEhDC+rmvEVM
-	 /QmKnfQ5qzxfQocqQBKotme4wHE3czHlEsOrLF4+txURYUcRoVmXhr9pNlu0AaB8+4VUZ
-	 t2/aLCO++CQ5wu6OUBu/PF+RO7UvQ1UtVmJ6jZ4xO1gG16O18LPgtM1HcflbrkBr5wA==
+	t=1796356149;
+	b=ZS9VZr3Ntk1ai2QHiHKRQo8L2nsTSm3eZlSFEwogNpCsKtJHmyZf5j8D2HoIBbah9IQr
+	 Sb/vdDhfBs4icI7VLJKAUFbEfLogyQhAj+nOjOQommokRaQagwxcFnRGImdAz8iV9Eipp
+	 wngEDgmlwSe4Z/qGO1YOcenGSYJnqjgJN3PPdTgcx2olOti9VILSkKPVFUMCnXgqURibC
+	 tFkUqbXS08/sE58yFT5lkU5Gdu+ayGEeVcYQGBu+DJEEQ9eh4whxj026zzAIUAf3dEvET
+	 kFX9vRL90OFyq7IsVt7JPVDHAdH922J227m08Nr3xlVe7Bf1ooPnmhr6C+XYMwPwW0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356149;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8zXTCHCb3JySYptaegvHZiOwXj/UUavmEOP3QeCiDJg=;
-	b=HeIvl/sLgCh6jBTem5R2tWkPPlzHxtd0OwpeegNXLV7lrkA84bDT2tPBcxKsKbKZvNcq
-	 Y6GrPye1vBYSLCFVAcgLyYGwYwOcz7Yni7ftC1VzuSPX6lmkBoq4MRmPAujXqscEEeLWC
-	 nSc+E7Z3MOVkHKoQJ5R61G1JDH3p8ejmzdYh8GqkpjBF+ZK7cwgRlr/3Lp4bcc10+sei1
-	 0TTcVjAHUIc0eX+M6T43uhyoEjEdJSfJgNwWxedwebMdrrw9zk5FFBozgkvj6hMgT0GZ9
-	 7yHjV1JHR5eriuXPprCJimG4C4ZlRSTenSwy/oKyUToXk05Jdk2jJ458sYtEJjZcW5Q==
+	bh=ySU0zTHshVt37EEGcAvZW5KyJtlmRAVhtXNjUM6+oIs=;
+	b=yxfSZxrN6c8px9KLVr2brRJugj+E4V7ol/P4IAvMAVUL2E3ojDb4JgJW2AW4KMKsmLOB
+	 y0zbmBiC68EmYGCVq4T+sDbs+maEImB+KzKNyw3rJPclpcJppROpCEaQi036Pe3aaSlc9
+	 dBi94W2u8QnCfffUx+RJzsJqXs5xU3hJkmsbyvdd/ND1DTnaUBRTxU4mIBaK1rweWldd8
+	 zWuhpdL1uEa2peXGNbjxxxw/1NQzEjWO5NbXPP1emZSwZo/27v7uziYEgs72mSwIAbX7R
+	 iS/mD9CxNDkp+FR6xXDh8qWY2l7kbY71bgGSrz3x558aklsRObknymtii8m3rfOlSLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw1iA0aw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bhxjq/Ox";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE014606A322;
-	Fri,  4 Dec 2026 03:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DC6606A322;
+	Fri,  4 Dec 2026 03:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jw1iA0aw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149801F000C2;
-	Fri,  4 Dec 2026 03:46:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhxjq/Ox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275C81F000C2;
+	Fri,  4 Dec 2026 03:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796356007;
-	bh=8zXTCHCb3JySYptaegvHZiOwXj/UUavmEOP3QeCiDJg=;
+	s=korg; t=1796356148;
+	bh=ySU0zTHshVt37EEGcAvZW5KyJtlmRAVhtXNjUM6+oIs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jw1iA0awed/zZcq67R6ZTGPPY/lrS1VqgxeCVMWO4Rh2Xgk4W9kjDdJKNP5qtFC0k
-	 PvppY+BmR0eImUSakbpFHPu0l6jfRoWEuonIfeeQoB/1Qd2yMF5FMkmO/VgeHL2Ndc
-	 zod9wZR1uIt+ElJgHzZhgcxcaB35/uIsZmUWAzec=
-Date: Thu, 3 Dec 2026 23:07:31 +0100
+	b=bhxjq/OxiIeYMUCRRSwi/h7pKxnDHAHVs9B4MH4XYMj5bDb63kqzSh0u0Oj8oIOar
+	 cUR/fi8Lcqv2VeSuD/G9ubG+udrg0Ivt9Mv9kxriVLY5U9mNBa+F2lzP1ftXekq03k
+	 csdtw5RoTar9L9oVvoEjdKBZLlxXjuucKeL+fa4c=
+Date: Thu, 3 Dec 2026 23:10:42 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Piotr Kubik <piotr@kubik.pl>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Francesco Lavra <francescolavra@interfree.it>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: tcpci_rt1711h: unmask alerts before
- registering the port
-Message-ID: <2026120314-untitled-chase-ae6b@gregkh>
-References: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v3] USB: cdc-acm: restore the line coding after a
+ reset-resume
+Message-ID: <2026120333-wriggly-stowaway-0e69@gregkh>
+References: <20261201164534.340923-1-piotr@kubik.pl>
+ <500fbfc0-f9f3-412c-bcb5-978f341b8eff@suse.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,80 +59,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
+In-Reply-To: <500fbfc0-f9f3-412c-bcb5-978f341b8eff@suse.com>
 
-On Thu, Nov 26, 2026 at 04:50:59PM -0300, Vinicius Pedrosa wrote:
-> rt1711h_probe() masks all alerts before tcpci_register_port() and only
-> writes the real mask after devm_request_threaded_irq(). TCPM starts
-> looking for a partner several milliseconds after the registration
-> returns.
+On Wed, Dec 02, 2026 at 11:39:54AM +0100, Oliver Neukum wrote:
 > 
-> The ET7304 (RT1715 compatible) does not latch a CC status change in
-> TCPC_ALERT while its mask bit is clear, and setting the bit later does
-> not bring it back. If the partner shows up before the mask is written,
-> CC_STATUS has the Rd but no alert is pending. TCPM stays in
-> SRC_UNATTACHED and VBUS stays off until the cable is replugged.
 > 
-> On a Radxa Cubie A7Z (Allwinner A733) with PREEMPT_RT, a source-only
-> port and a sink attached at boot, 6 of 12 boots ended like that. In each
-> of them the mask write finished after TCPM started driving Rp, and in
-> each of the other six it finished before. With this change 0 of 12
-> failed.
-> 
-> Write the mask right before the registration, so the setup before it
-> still runs masked, and drop the write after the interrupt request. The
-> interrupt is still requested after the registration. It is level
-> triggered, so an alert raised in between is handled once it is requested.
-> 
-> Fixes: d6b82dafd17d ("usb: typec: tcpci_rt1711h: Unmask alert interrupts to fix functionality")
-> Cc: stable@kernel.org
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> ---
-> I only had the ET7304 on a Cubie A7Z. RT1711H and RT1715 are untested.
-> 
->  drivers/usb/typec/tcpm/tcpci_rt1711h.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpci_rt1711h.c b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> index 0581659763a..635ea9aa8fc 100644
-> --- a/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> +++ b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-> @@ -337,6 +337,15 @@ static int rt1711h_probe(struct i2c_client *client)
->  	chip->data.set_vbus = rt1711h_set_vbus;
->  	chip->data.set_vconn = rt1711h_set_vconn;
->  	chip->data.start_drp_toggling = rt1711h_start_drp_toggling;
-> +
-> +	/*
-> +	 * Unmask alerts before TCPM starts looking for a partner. The ET7304
-> +	 * does not latch CC changes in ALERT while its mask bit is clear.
-> +	 */
-> +	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
-> +	if (ret < 0)
-> +		return ret;
-> +
->  	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
->  	if (IS_ERR_OR_NULL(chip->tcpci))
->  		return PTR_ERR(chip->tcpci);
-> @@ -352,11 +361,6 @@ static int rt1711h_probe(struct i2c_client *client)
->  	if (ret < 0)
->  		return ret;
->  
-> -	/* Enable alert interrupts */
-> -	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
-> -	if (ret < 0)
-> -		return ret;
-> -
->  	enable_irq_wake(client->irq);
->  
->  	return 0;
-> -- 
-> 2.43.0
-> 
+> On 01.12.26 17:45, Piotr Kubik wrote:
+> > A device that loses power during system suspend comes back at its
+> > power-on line coding. With USB persist, the USB core then resets the
+> > device and calls acm_reset_resume(), but acm->line still holds the line
+> > coding that the driver sent last. acm_tty_set_termios() sends
+> > SET_LINE_CODING only when the termios differ from acm->line, so an open
+> > with the same settings sends nothing. The port then runs at the wrong
+> > rate until the termios change or the device is probed again.
+> > 
+> > Send the cached line coding from acm_reset_resume() of the last
+> > interface to resume, which acm->susp_count shows, before acm_resume()
+> > restarts the URBs. The USB core calls reset_resume for each interface in
+> > the order of the configuration descriptor, so the control interface is
+> > not always the last one. Send it with __acm_set_line(), a new variant of
+> > acm_set_line() without the autopm reference, because reset_resume also
+> > runs in a runtime resume of the device, where usb_autopm_get_interface()
+> > would wait for that same resume and never return. Ignore the result, as
+> > acm_probe() does, because a device without USB_CDC_CAP_LINE need not
+> > support the request.
+> > 
+> > I saw the fault on my workstation while using serial consoles.
+> > Claude Code agent (Opus 5.5) traced the cause to the cached
+> > acm->line and wrote the first draft of this patch and this commit message.
+> > It also wrote and ran the test: a QEMU guest with the adapter passed
+> > through, and a USB power cut while the guest was in S3.
+> > Three other Claude instances reviewed the patch, the message and the test
+> > record. I reviewed the patch and I understand the change.
+> > 
+> > Fixes: a91b0c502285 ("cdc_acm: add reset_resume method")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Piotr Kubik <piotr@kubik.pl>Acked-by: Oliver Neukum <oneukum@suse.com>
 > 
 
-Does not apply to my usb-testing branch.  Can you rebase and resend?
-
-thanks,
-
-greg k-h
+Can you put your acked-by on a new line please?
