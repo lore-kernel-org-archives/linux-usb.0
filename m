@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308115;
-	b=oVc15HXFyN/OrR3d8UGEY/W5qippaKoi+IMOZaxD/zq3E8sjveyZQJN5zfmGvk9Tgrcd
-	 SzxeyCqu1us24MSeq6IUYIdNzoE82zx3P5MAZv0BoLAV7Oe1YzvIQnX5/xnQ/2yulNrlk
-	 VGawZ3wAIUN/0VPDUAsdsB+C8Z3aBU1GTu0fHwSSTFJ2crUxd2cngdxAc5A182SRhZwKB
-	 tb2p7v8nnooSUhwYJPeXFtilDx4YsQCs8MHb7dDzC6VyPmCVwnfM/5Ts6h8eyhxrqLzX6
-	 oKD9WYPoM/bu3nX/qIDfm4tIDJte0lJvVJzjL0iIzGQzWqyrmARi+Zaowvk83iEi2uQ==
+	t=1796308281;
+	b=PCc+Gf/iGzEd1G4V8HuLgKL8CN2YpqKszXR2yy5xULeLFTbQ69w/mV26GL+rWiL298l3
+	 aARH3TeHb9yogEG9WdH95GKMdjAfXQbD2jpM1jOXGHAFJx1Gun6FQqqr7hsOWdmAoqLMb
+	 4HwsV1OatZ0a+VXU9pnTZtHXvPLIqF/4Tx2aD5lpqXUkLt1FO4Mc6A6EW1NYYT4MnbnCW
+	 ai6wdP1EujwWzSP7CeQFJYeKGZbUGCcInyoOt/2c0vz0sTAwp7l8+D0QIj7LQahOn2zwg
+	 /Wc95/T2SOfwft3R2U9zEaENuU2W+hYDx7u4FwHm9gfnZ4NMWoyxPDPyF3TjhBfsjCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308115;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=tyE3Exk0ZsarKrVUQI3qDDgDmFlSYFKBdyBlvXDT4sw=;
-	b=ZqxwbkvbU78FEK8E+C5fnGsaoNuFclCKzyyJpZoX+Hgxk8iyFNNTIa2+l2XlZx0HTuVc
-	 zFaKgo/5yOfs1XfZHWyzCISCtjXfiqFcZpR+26nrYMEjvjyRcIREJi0pvVNhMv/lRRE3T
-	 hWDq9hv+vRQdrTBZW4akiK6vUSspDIvsZ+vBUJrFM5Q0/+zG69cxtLoLMXIoHI7afeBtR
-	 olUcybbUSoWyVf3dX7mPD8CrMJu50vCiLBNZngB2Q090elU/oLXRW9NhGQ8a9rmiFY8Z5
-	 X14d3LrGyO2s98Yum6keH388hZ74OS9u/+8X8HN2hN3auR7rKCXdL+/RyVFoyv01zDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308281;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DAHNEgLHGh+iLDCOY34/sBl3YKReDLNeam4rEG/Nn3Q=;
+	b=iqIXNS47dK3SKR7BGPkIVzmCK/n5VeMRSk4TTJzBbKodH8bi21kxw8M2cfZ1w7WnDSm9
+	 xR6+fDsLxxJKDf4fbu5GOaW10Rxrjf3Z0DrNr8kIlk3j5miLpPQluyj7dW2eyIoEls/GV
+	 p5sJnogTjooqrxzciAam+/oN9cuSgQ/6f/KMfpA9PxmwYMD37BukwPqUyqAHhjMW2Y+32
+	 /rwck7rRgSY3AJP+dNXKUdGtMdqbq9UI/Sg5rE/pXA9LaXHW1tEqMQjZmPqb4od9okyib
+	 PVQWrLJILqNo0DIwYfAzSribxk+SOA4inUYO1YE30tGtu7ZjfkJomQxfy+dcnXlCFBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Byfq7PKh;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD89nr2D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979D6606A32F
-	for <linux-usb@vger.kernel.org>; Thu,  3 Dec 2026 14:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979D6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AFB606A32D;
+	Thu,  3 Dec 2026 14:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Byfq7PKh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796308115; x=1827844115;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=tyE3Exk0ZsarKrVUQI3qDDgDmFlSYFKBdyBlvXDT4sw=;
-  b=Byfq7PKhZx1miUKfgnvQyY/TF7vqlTm2nG68KCVTyL5PTBEYBoi5FKMe
-   emgx20gK2iTgTc5PegX8lWny9Qi7py7IE6L40U36tAfakLYP8neXcJHKE
-   GMEkgsvGQlH4x0Eg9ENKWhpgYF4nB+BcZtT66cnMqvwUO3S0YRf4qmP9c
-   d/Begja1+dVpcQiN0/7l0U3/ri3KX5WLGjXG5UIUsuupUfjHioVxgokG+
-   Aqpo39zWeyjK/V/y21bUFe7v9uMgkCdZ1kV6Vr+0qcd7ST8SHk1HEFnjJ
-   xj6wwZMDlv+bzg7PujGxOOnBpCE5t08BVX+hJLIkNr+LpAZJvy3eDTzse
-   Q==;
-X-CSE-ConnectionGUID: KW7Aa1aRTuuOsOzn1cK4tQ==
-X-CSE-MsgGUID: EbrIaOiYQm+eLTLcyaSJmw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5281007"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5281007"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:28:34 -0800
-X-CSE-ConnectionGUID: lqzc7W1fQq6CnzX5EXNrwQ==
-X-CSE-MsgGUID: HKZUwea2R+yhZEbzR+QfMw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="14211601"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 06:28:33 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 17BA598; Thu, 03 Dec 2026 15:28:32 +0100 (CET)
-Date: Thu, 3 Dec 2026 15:28:32 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>
-Cc: Mario Limonciello <superm1@kernel.org>, linux-usb@vger.kernel.org
-Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
- after resume on Ryzen 8700G (7.4-rc4)
-Message-ID: <20261203142832.GA953667@black.igk.intel.com>
-References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de>
- <f0s1LFlpRC-3qBMJpJGffw@gmx.de>
- <4e9adf36-e10a-44d2-8dc4-562120784824@kernel.org>
- <aKbuJz1YRx2cKPx0izq_OQ@gmx.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD89nr2D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F4A1F00925;
+	Thu,  3 Dec 2026 14:31:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308280;
+	bh=DAHNEgLHGh+iLDCOY34/sBl3YKReDLNeam4rEG/Nn3Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FD89nr2D6tT9ycgH1doTKoTLgLcP7JmHvhYjMWbTpc8hwhGOk8Jfgzaz99enqsLTF
+	 0r41Dztjr5HCeZSM34M7jUi2FKUE2ZnOs2o+Ha0PozXCDkKWEKtyzXL/PjZZ3kHcRd
+	 B8BEhaKzKf9PvJ6TfQolZCLZ5HQ68pt4IjQInBXxR8jmJxBztZa0BovgOftw4cFIko
+	 yCsc/OqKkrSlbwXEaDa49q62npXfG8VgnI7o+0V/tZamX/duf1Ygtbv/eZgq30FcBV
+	 MdlRlk8bBMoP8UZhmkeYtqNZU8t5mIl58rwMcRkxcKCn1hyi+JZz6s1F3SiWitwmxE
+	 5nDODu3C3n0wA==
+Message-ID: <sashiko-outbox-247973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] usb: gadget: midi2: serialize the IN endpoint
+ transmit path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jaegyun Lee" <dreams200260@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20261203135832.3396094-1-dreams200260@gmail.com>
+References: <20261203135832.3396094-1-dreams200260@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:31:20 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,70 +59,76 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aKbuJz1YRx2cKPx0izq_OQ@gmx.de>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: gadget: midi2: unbounded IRQ-off tx_lock hold in
+  f_midi2_tx_run()
+--
 
-On Wed, Dec 02, 2026 at 09:40:42AM +0100, Achim Löbbert wrote:
-> On Tuesday, 1. December 2026 20:59:30 CET Mario Limonciello wrote:
-> > If it's working 100% of the time with just Mika's patch that sounds like
-> > the preferred approach to me.
-> 
-> Agreed.
-> 
-> > Any remaining black screen issues sound like they would be caused by
-> > userland then, no?
-> 
-> After the console test I think so as well.
-> 
-> Many thanks to Mika and you for your time, effort and expertise!
+commit 4c531e02ef82b71c676e76246bc9dc99b92503af
+Author: Jaegyun Lee <dreams200260@gmail.com>
 
-Thanks for testing. I wonder if you can still give the below a go because I
-noticed an issue with the latest changes in my tree on Intel at least. So
-the below patch on top of my next branch here:
+usb: gadget: midi2: serialize the IN endpoint transmit path
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/log/?h=next
+This commit adds a per-endpoint spinlock (tx_lock) and work item (tx_work)
+to serialize IN endpoint transmission with request allocation and teardown,
+and defers transmission from IN completion handlers to system_highpri_wq.
 
-Also it would be good if Mario could try on AMD as well just to make sure
-this does not break them (should be same flow for all and I don't see why
-it would break something but you never know). There is small side-effect
-that DP tunnels may be created bit earlier but that should not matter.
+> diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/f=
+unction/f_midi2.c
+> index 75036d4d60b35..8f34204a620c7 100644
+> --- a/drivers/usb/gadget/function/f_midi2.c
+> +++ b/drivers/usb/gadget/function/f_midi2.c
 
-diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-index 10fca534ff78..c27490b626c9 100644
---- a/drivers/thunderbolt/tb.c
-+++ b/drivers/thunderbolt/tb.c
-@@ -3166,6 +3166,8 @@ static void tb_restore_children(struct tb_switch *sw)
- 	if (tb_enable_tmu(sw))
- 		tb_sw_warn(sw, "failed to restore TMU configuration\n");
- 
-+	tb_add_dp_resources(sw);
-+
- 	tb_switch_configuration_valid(sw);
- 
- 	tb_switch_for_each_port(sw, port) {
-@@ -3223,15 +3225,15 @@ static int tb_resume_noirq(struct tb *tb, bool hibernate)
- 	tb_free_invalid_tunnels(tb);
- 	tb_free_unplugged_children(tb->root_switch);
- 	tb_free_unplugged_xdomains(tb->root_switch);
--	tb_restore_children(tb->root_switch);
- 
- 	if (hibernate) {
- 		tb_disconnect_and_release_dp(tb);
--		tb_add_dp_resources(tb->root_switch);
- 		tb_switch_exit_redrive(tb->root_switch);
- 		usb3_delay = true;
- 	}
- 
-+	tb_restore_children(tb->root_switch);
-+
- 	/* Re-create our tunnels now */
- 	list_for_each_entry_safe(tunnel, n, &tcm->tunnel_list, list) {
- 		/*
--- 
-2.53.0
+[ ... ]
 
+> @@ -1052,6 +1054,26 @@ static void process_midi1_transmit(struct f_midi2 =
+*midi2)
+>  	}
+>  }
+> =20
+> +static void f_midi2_tx_run(struct f_midi2_usb_ep *usb_ep)
+> +{
+> +	unsigned long flags;
+> +
+> +	if (!usb_ep->usb_ep)
+> +		return;
+> +
+> +	spin_lock_irqsave(&usb_ep->tx_lock, flags);
+> +	if (usb_ep->ep)
+> +		process_ump_transmit(usb_ep->ep);
+> +	else
+> +		process_midi1_transmit(usb_ep->card);
+> +	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
+> +}
+
+[Severity: High]
+Can holding usb_ep->tx_lock with IRQs disabled across the entire transmit
+loop in f_midi2_tx_run() cause an indefinite IRQ-off stall?
+
+In altset 0, process_midi1_transmit() runs an unbounded loop draining four
+bytes per snd_ump_transmit() call and continues without queueing a request
+when a UMP packet does not convert to MIDI 1.0 (such as a Utility message).
+
+A concurrent writer in snd_rawmidi_kernel_write1() can refill the buffer
+faster than the loop drains it, keeping local IRQs off indefinitely and
+triggering an RCU stall or hard lockup while f_midi2_stop_eps() busy-spins
+on tx_lock.
+
+Even with valid streaming traffic, f_midi2_ep_in_complete() and
+f_midi2_midi1_ep_in_complete() call put_empty_request() without taking
+tx_lock, so cross-CPU completions can keep both transmit loops spinning
+with IRQs disabled for the duration of sustained streaming.
+
+Separately, f_midi2_stop_eps() holds ep_in->tx_lock across
+f_midi2_drop_reqs(ep_out) for the unrelated OUT endpoint, and
+f_midi2_start_eps() holds it across f_midi2_alloc_ep_reqs() while
+allocating up to 32 requests.
+
+Bounding the work done per tx_lock hold and re-queueing tx_work when more
+data remains would avoid holding IRQs off indefinitely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135832.3396=
+094-1-dreams200260@gmail.com?part=3D1
