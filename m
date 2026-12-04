@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352813;
-	b=xJJDHc8LUKFhXZ8Vr0lG90wDeLG98nduE0xDyEoS36RZ/zZxDbnrlsFcJm7GPrmbfJoa
-	 jqGEeIYaNe+uT5bkX9Z473eNAU1oNcDv0YgbOjWrQkTunOBXNDA047MUhOLdgzbDb2ri2
-	 EYBBSqryXLPCm3a0IvbCzHtaoGRdgdIvzfW4vjqg/1z9Odk+IRRrfQajvmeb1Js+uaS/q
-	 qqHy9SrdEPMiqs3m7BmAPTBRx6r5jttP//q8qBnHKk9LqkjWZWvJpEieUqby37c0dfSYK
-	 wBXD+gB2BACsDbtfxfuFlDVdanYAG6uyvOue1XxrwCSXReK+fE3+n30jPXU9M2erm4A==
+	t=1796353844;
+	b=a546QzRzCGMPS+ZcY0utPn4Fj3mDIIVz1TEIzfMsoljZAkNPA7dt6TrqV2TszphFrKy6
+	 53cOJVvPTa1DnGG1/uCVGfveSdmT/gkgiWR6oxWCIf+ak/QisU4yLWRo/Q+sU5YoU2g01
+	 fiqVGkqdlymoG3gJdHxh6uVaRagdsWKQdn8BEKmXGlKHDJKBUcN8p5d5umSCBumFqDUAT
+	 /Frf0uxWaVuKUXTXjfCyfMS4l4iBjlh/I3pj5wPh7BvipdKT5Hw48/o0aDeRoE/2I0Cem
+	 rEUd2CIH96wKF6z4nYVKSKGJazTt6aZlxWmTQSZ5SD2bEgRxSMiBSv5ZNDIU7aOQj7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352813;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m+gASP8T47BuCl/b95EldwkjjZoBClaIs5avCLWlnhE=;
-	b=fOiDi26f4lhc/+Q05oE66aZHldTFCTKcUHxkDOiZOsdPjZBtRaF9/Zqgmu1R2nYlx6pS
-	 mPz5gLgLrcQEBq49jGpbENKZUaRYzYeDxy/+GAzZSdWFnp0nKgwfsbeovdC7nnlAioxNP
-	 DGa/YYSJzOemKyPk3CmOK41KkpDeKqm5VKWMt8XXyM9hK5b5GOQG7iRxwEFLEDluj2oyu
-	 JRAFZaCbBYRQUPoslTPkcXMXU6TOe97uPlkCkb9lstbXeJ9WAwSbwMTG42g/yL8MlZLNt
-	 9ST3AFLV5vHJ+UbdMjLfmUMfRjPZR1fmzTCQULx/aHiCh2hqrx6bqak9VhTtJrAW6WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353844;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0MklKzH3CWdYn5nYEHclb2c86rzZH/lnmGSO7bq1NB0=;
+	b=Zb+grnYTppgoDdCtizht3mD1JyrAL1UE2Co66XKMqYaXm7n5KMjrC84tUQJY8oLLyKwS
+	 5kurL/Xd5VG8n2+lnBwvjtt9DBKf43HzEcGQU/hIf8D3kIe7dKl71rIeHXzwnxnX2MgS7
+	 5tZhex8FLnwiNzy7UQvt9oZfg133JsZn6XlFvK7Gm5XqJl64fofq/Lxw1WC/9e3WKTN1N
+	 rpfCXNbpsJvfE4mh5+d7ShyjP/88SbdI6ya5sqkz+so17mj+XdH/KiqCL6uBvNaLDaosO
+	 PTtWBGm19GKErp/gDo3cHW2/WnFB8p5A/pyq5oasSZucLdT/GOCmJw5TzUvkrEw1GuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UaBycRn2;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi9+HG79;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2352C606A330
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 02:53:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2352C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACA4606A322;
+	Fri,  4 Dec 2026 03:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UaBycRn2
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso334117a91.2
-        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 18:53:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796352812; x=1796957612; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m+gASP8T47BuCl/b95EldwkjjZoBClaIs5avCLWlnhE=;
-        b=UaBycRn2pq3wvGCXoCulHFzNS6JAFPTUeeqZ4iS842QxNV1jT1o5CIzGINHELK7hTZ
-         yCdb3YjAa/NID2CZfCCqOl0Cliy0kuW7mhx39kgbfG4UIEUqu6haFn/OLxDjdWLBF+MB
-         vcPnDccMvRnEIH55RFgrIP46O3VNgJSKBM2nY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796352812; x=1796957612;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m+gASP8T47BuCl/b95EldwkjjZoBClaIs5avCLWlnhE=;
-        b=AhVH9C3XsKm8NlaIHsn0N+NNuNOS3PV/m40NgJuD3gPYto/y9t3oMXcdd6a7o/8reb
-         7HOKKbarxichh0jkG5Qhnf0B8nydaQfXGnp0EflDmJN/OajImHQ06eqa0zz6JfwZSBjh
-         KAp1XUBCgu/Tan7WSgtgQgKF6fSi62w9NrIFVCLtyx2d4olTfsWfVbQd6OTXSpdx2A+L
-         R4NsKAlaeYmEcGHmp6j0rvAxsp7x5QytC1Qpda6S+tkDY07qmmmGodjKZbEzI2IDp5Jq
-         TR5YdtJQQcVdBOfquUdW6gBmn0D5PQqD/Kk0uHnfyQ1hDuFVMPv65OQ460HKMQySUuld
-         kKZw==
-X-Forwarded-Encrypted: i=1; AL+hErGlVxiwAeoVDBE612y0eE5Yd8Y3GxM6NENBFQX3XgwlZ4hLPN7KMFb+VBusoePSCoxW19FKGBHCnUk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sAymJaqDBc0VDqW7NbaIY4b9cpuxSZzvDpEx06iM3vu+Wmgs1
-	AqoLe7UVgyXLoiUI+1lD05b8FNy/F9xyS3fIHTp0+5eJS8rR5+LsAx+4J1QAqBjW1g==
-X-Gm-Gg: AZFdTZfKi3TvKXbCwdfOSK2M2Ql0mibot8gLzadJvGUc+aZ/z3wpHeuQKW6fhA5jWyJ
-	k+Kfb54YR+ZD9zvdNd4uCR0Si6QIyRfBxui469r5MMddOWmRJ8/iKUubJseHEJJNTU6zlHMyjCq
-	C4udeMvZY7nNfYD+mnKICUd5Qc+9rcSYieW9qUbvyk4oKgf0cAhA6WPK8/37g/5S4eN9rajxkGz
-	b2oTYA8KOUME9hvlKC41Ps+P43gIGXW85Coz9klusi5pks/QCcknI+7EqRj/hhTJve1pXuBW95E
-	/pProXVUjY1zY2ursiiXPbTjNbLNlkSFeHAxxyPqnPlWWQdU9a2/jk5K+HYBbojt+o02OloYU8h
-	K9YpXVTIdhaWyr0vyEM09BIUYrOr4VdkiRXXFoLeMKxWS/OhCdL2+eId6+bAIboXiFHL1oJYxeW
-	IqaKgkZcbeYDf678LoXOIAg9E54+8tS4dC27eIkJ9TW6BXv7WNtNaHBv7uJEDG3O5aJ4Q2CcJRm
-	IVjy70c51Xi8I8PH+X6ddTo533SKOk+eU6KbGOsrkd8D7OEscjakY1Gn9rfm7/Z5/r1CqTdvpGY
-	XGZWv/Zv2mQLgkaemaNWynbK+07paORXeEmaCXu4vLFEWr5F8oNXNLa8Fs0=
-X-Received: by 2002:a17:90b:5242:b0:3ad:a462:f07f with SMTP id 98e67ed59e1d1-3b5e0697a0fmr515079a91.45.1796352812278;
-        Thu, 03 Dec 2026 18:53:32 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:baaf:2341:c22:c17a])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8de13391da3sm529578b3a.43.2026.12.03.18.53.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 18:53:31 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	Johan Hovold <johan@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>
-Subject: [PATCH 4/4] usb: of: Check compatible string of device node
-Date: Fri,  4 Dec 2026 10:52:42 +0800
-Message-ID: <20261204025243.807657-5-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261204025243.807657-1-wenst@chromium.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi9+HG79
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B531F000CE;
+	Fri,  4 Dec 2026 03:10:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796353844;
+	bh=0MklKzH3CWdYn5nYEHclb2c86rzZH/lnmGSO7bq1NB0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xi9+HG79Ab5XdnvIA8NlhD5QH+Yojit+jn/6T5uv6ILtJEQqMIyx0aNd1i474HBoo
+	 UDESO2LjTAGSHm2N29c/qTZUrmoJ1kFnCGqLEnbyLhhm3+hG+ii79K1BcDBb9NbCE4
+	 mOUclKZZ0A2+cHd5u6lP1AEzUP3pu0SnDSFARTHdG9NkNeUCsfylZcCt+WD9ctrEOm
+	 I59SOML8O+uTUunDDIo3EUCxyk8p+42O3JUFwmKYPG7djXqoYPwE0pdQ48KOm0Kx9x
+	 n+u7PRjW1SS4whSwX9A+1eGESvkFAuQa3dh7O88HlNE2dSskhEX28KJJRIvjSVAHQ/
+	 Yrt1SXM3JdROA==
+Message-ID: <sashiko-outbox-249023@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] usb: of: Use raw port numbers for root hub OF
+ lookups
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chen-Yu Tsai" <wenst@chromium.org>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204025243.807657-3-wenst@chromium.org>
 References: <20261204025243.807657-1-wenst@chromium.org>
+ <20261204025243.807657-3-wenst@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:10:43 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,123 +60,110 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Currently the USB core finds and associates a device node for a USB
-device solely based on the USB hub's downstream port number. There is
-no check if the compatible string is a USB one, or if it matches the
-vendor and product ID from the USB descriptor.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: of: UAF/NULL deref race via ledtrig-usbport and
+  xhci_mem_cleanup()
+--
 
-Check the compatible string of each new USB device and warn if there
-is a mismatch. This is done immediately after the USB device IDs are
-announced. This should help folks working with onboard USB devices trying
-to figure out power sequencing races due to incorrect port assignments.
+commit c57789cc567b11752bfc353db0a9b7f2d4d5b418
+Author: Chen-Yu Tsai <wenst@chromium.org>
 
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
----
- drivers/usb/core/hub.c |  3 +++
- drivers/usb/core/of.c  | 46 ++++++++++++++++++++++++++++++++++++++++++
- drivers/usb/core/usb.h |  8 ++++++++
- 3 files changed, 57 insertions(+)
+usb: of: Use raw port numbers for root hub OF lookups
 
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index ceb57009af07..bb89fb86daf5 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2666,6 +2666,9 @@ int usb_new_device(struct usb_device *udev)
- 	/* Announce the device identity */
- 	announce_device_ids(udev);
- 
-+	/* Check if associated device node is compatible */
-+	usb_of_check_device_compatible(udev);
-+
- 	/* Tell the runtime-PM framework the device is active */
- 	pm_runtime_set_active(&udev->dev);
- 	pm_runtime_get_noresume(&udev->dev);
-diff --git a/drivers/usb/core/of.c b/drivers/usb/core/of.c
-index 47e5428fc8d4..5e10841eb093 100644
---- a/drivers/usb/core/of.c
-+++ b/drivers/usb/core/of.c
-@@ -7,12 +7,19 @@
-  * Copyright (C) 2017 Johan Hovold <johan@kernel.org>
-  */
- 
-+#include <linux/dev_printk.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
-+#include <linux/sprintf.h>
-+#include <linux/types.h>
- #include <linux/usb.h>
- #include <linux/usb/hcd.h>
- #include <linux/usb/of.h>
- 
-+#include <asm/byteorder.h>
-+
-+#include "usb.h"
-+
- static int usb_of_find_raw_port(struct usb_device *hub, int port1)
- {
- 	if (!hub->parent)
-@@ -211,3 +218,42 @@ usb_of_get_interface_node(struct usb_device *udev, u8 config, u8 ifnum)
- 	return NULL;
- }
- EXPORT_SYMBOL_GPL(usb_of_get_interface_node);
-+
-+/**
-+ * usb_of_check_device_compatible() - check USB device node compatible string
-+ * @udev: USB device
-+ *
-+ * Check if the device node associated with @udev has the correct compatible.
-+ */
-+void usb_of_check_device_compatible(struct usb_device *udev)
-+{
-+	struct device_node *np = udev->dev.of_node;
-+	u16 vid, pid;
-+	char buf[20];
-+
-+	/* root hubs use the host controller's node and don't have USB compatibles */
-+	if (!udev->parent)
-+		return;
-+
-+	if (!np)
-+		return;
-+
-+	/* compatible string is not required */
-+	if (!of_property_present(np, "compatible"))
-+		return;
-+
-+	vid = le16_to_cpu(udev->descriptor.idVendor);
-+	pid = le16_to_cpu(udev->descriptor.idProduct);
-+
-+	snprintf(buf, sizeof(buf), "usb%x,%x", vid, pid);
-+	if (of_device_is_compatible(np, buf))
-+		return;
-+
-+	/* binding says leading zeros must be suppressed, but some made it in. */
-+	snprintf(buf, sizeof(buf), "usb%04x,%04x", vid, pid);
-+	if (of_device_is_compatible(np, buf))
-+		return;
-+
-+	dev_warn(&udev->dev, "%pOF: compatible string does not match expected usb%x,%x\n",
-+		 np, vid, pid);
-+}
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index 0601460c0e72..68554432c516 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -218,3 +218,11 @@ static inline void usb_acpi_unregister(void) { };
- static inline int usb_acpi_port_prr_reset(struct usb_device *hdev,
- 					  int port1) { return -ENODEV; }
- #endif
-+
-+#ifdef CONFIG_OF
-+void usb_of_check_device_compatible(struct usb_device *udev);
-+#else
-+static inline void usb_of_check_device_compatible(struct usb_device *udev)
-+{
-+}
-+#endif
--- 
-2.56.1.915.g69d5ec7298-goog
+This commit adds a usb_of_find_raw_port() helper to remap root hub port
+numbers via usb_hcd_find_raw_port_number() and uses it in
+usb_of_get_device_node() and usb_of_get_connect_type(), removing the
+open-coded remapping from usb_alloc_dev().
 
+> diff --git a/drivers/usb/core/of.c b/drivers/usb/core/of.c
+> index a040fae5710be..47e5428fc8d4c 100644
+> --- a/drivers/usb/core/of.c
+> +++ b/drivers/usb/core/of.c
+> @@ -9,15 +9,25 @@
+> =20
+>  #include <linux/of.h>
+>  #include <linux/of_graph.h>
+> +#include <linux/usb.h>
+> +#include <linux/usb/hcd.h>
+>  #include <linux/usb/of.h>
+> =20
+> +static int usb_of_find_raw_port(struct usb_device *hub, int port1)
+> +{
+> +	if (!hub->parent)
+> +		return usb_hcd_find_raw_port_number(bus_to_hcd(hub->bus), port1);
+> +
+> +	return port1;
+> +}
+> +
+>  /**
+>   * usb_of_get_device_node() - get a USB device node
+>   * @hub: hub to which device is connected
+> - * @port1: one-based index of port
+> + * @port1: one-based index of hub port
+>   *
+>   * Look up the node of a USB device given its parent hub device and one-=
+based
+> - * port number.
+> + * hub port number.
+>   *
+>   * Return: A pointer to the node with incremented refcount if found, or
+>   * %NULL otherwise.
+> @@ -25,13 +35,19 @@
+>  struct device_node *usb_of_get_device_node(struct usb_device *hub, int p=
+ort1)
+>  {
+>  	struct device_node *node;
+> +	int raw_port;
+>  	u32 reg;
+> =20
+> +	if (!hub->dev.of_node)
+> +		return NULL;
+> +
+> +	raw_port =3D usb_of_find_raw_port(hub, port1);
+
+[Severity: Medium]
+Can usb_of_find_raw_port() trigger a use-after-free or NULL pointer
+dereference on xhci->usb{2,3}_rhub.ports when usb_of_get_device_node()
+races with usb_remove_hcd()?
+
+Previously usb_of_get_device_node() only read hub->dev.of_node, which
+stays valid until the last struct device reference is dropped.  Calling
+usb_hcd_find_raw_port_number() reaches into xHCI driver state that
+xhci_mem_cleanup() frees and clears during HCD teardown while the root
+hub device can still be pinned by a bus_for_each_dev() walk:
+
+CPU0                              CPU1
+usbport_trig_activate()
+  usb_for_each_dev()
+    bus_for_each_dev()
+      usbport_trig_add_port()
+        kzalloc_obj(...)
+                                  usb_remove_hcd()
+                                    usb_disconnect(&rhdev)
+                                      ...
+                                        klist_del(&dev->p->knode_bus)
+                                    usb_stop_hcd(hcd)
+                                      xhci_stop()
+                                        xhci_mem_cleanup()
+                                          kfree(xhci->usb2_rhub.ports)
+                                          kfree(xhci->hw_ports)
+        usbport_trig_port_observed()
+          usb_of_get_device_node()
+            usb_of_find_raw_port()
+              xhci_find_raw_port_number()
+                rhub->ports[port1 - 1]->hw_portnum
+                  <-- use-after-free
+
+bus_for_each_dev() holds only a struct device reference without
+device_lock() or xhci->mutex, and bus_remove_device() uses non-waiting
+klist_del(), so usb_remove_hcd() can proceed to xhci_mem_cleanup()
+before usbport_trig_port_observed() runs.  Since
+xhci_find_raw_port_number() dereferences rhub->ports[port1 - 1] without
+locking or a NULL check, this causes a use-after-free read or a NULL
+pointer dereference once xhci_mem_cleanup() clears the pointers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204025243.8076=
+57-1-wenst@chromium.org?part=3D2
