@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372984;
-	b=KaC8hXZkquecfivtV6/TUhc7n676mNjUbHGrj14wsyJonTNRGNe+nrsAjkAQN1aqV5z4
-	 a+VT6h0/gy8K4GIEORZheL+drOlCyytm27q8DrholP+WU1DUZErSVtiLrft5LZbitm3mT
-	 h9wDVgO0JWn71+CLZ32sDLPKVvlfXUxTrWwT8YVLeQGMJa56b+F6K7j9CFvAuQata9jc2
-	 IuEyxmj1g0L1RhVSJdE1zurVZ2iju9GBeqDWv4i9ahvxXLrbbJwI+y+BRgH7K6qLUeVQN
-	 vG8RD8bUtW1YtISLDBhliwc8beEbJk3oMaJT1mBNVZ34FVV9u4UzsEq651eJU/9TkMw==
+	t=1796373681;
+	b=vPC6kd1l5SSyyp69RjjDgK0FJEEzXKjGSaWb3lA5qQLBBlqN77bTY7Y/FmaRIChV4sRO
+	 /qhjjWgFg9+ogRGFrvQC1zm4TWGQ3MAhr+HHw/TiDwYm9WGsPW8hYJepwRCccH4Fd8c3i
+	 ja3G12jKedRaWzqUARzp+2PNUi3waEbie6DSVxwu60L6JzC7Us/WhThy8ck1G6urgPdtc
+	 haaVZ8D5CHU6hXVuOqx/b8mNvJ8uNp7i3zxj/n5gBA8VCDqIsCbsi/C4+Nnc7iRrIPL74
+	 7ojLzp5EzJtEZnZG0VdbP7ew7/2WxT0ESwkGIt6gJLKbQZ7Auip0UXmdiO7H3IAV2qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372984;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=GRr8OkAMEjNg4p5dhcFL3gAkGVWz0FwCCA1mIWVC0F4=;
-	b=IuwwC/kQ/Yil+2ky5Vb1WNldbf5fgRXQzH56irNZSKjmEF6csGPdi3fWIkAzcOoStPxY
-	 igN39sLeJ/cdGOgrN6buT8R/bhPPO2I5OTRTCUq3AeWLWww9thEpjgIj3bDz/XtadWekL
-	 rrETSWLeDKvgmh8SN3S2Wi4l9pLB4S3G7sQNkO0c3sZ8Hxt7CbOCCMEy1TvDtk7ru4GPT
-	 qcOm0vktRPmUNarK0kcGfAxv627AO/VCnJltdfcmmeeh3RN5WlM+5RIyzCJJXf7U3qwNZ
-	 QnNrCQdOFPRdLVp/NRyJbbWw9BEBBU7fEwBzsQkjTfTuIHh9foMTrPN6tOD47ATaxBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373681;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OLNUuP5Y1aEdZUH3rn8CboMJMgAGT2C785owWkk1Qck=;
+	b=4dxn0/gPyMTikpZTTn2UdM9T5BpMfJpDAZISA2H3CDC/je3jwulIRqq5Iuu8jcQQmlBS
+	 qVvrS2eQNMTyQzgpismlHU6NTTQIEU7hvd2HA10i0crYkmf7z+LIZPR25TqOse5HyKRB/
+	 vrIe5lwQg6Qhae8MkKcWzDs/ARbvtDhFVaaMReVlyHjZj6lBbQCFFc6gsUzmb0li0pCkz
+	 iA3k4RHkJBaN6sO2AbFUr9rar+m4T12MIioR9XQ0IEyWv7ltWeZxTu+eB0U+mL908aUwO
+	 6T5CFU2cnwoqU2C40uGZzmVE35X0a+81ZeeXbLA6XcutjTvnvZCsmq9LnsUv+yEXsQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g+punIAR;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmXAInvM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF326606A334
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 08:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF326606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF34606A69E
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 08:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g+punIAR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796372984; x=1827908984;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=GRr8OkAMEjNg4p5dhcFL3gAkGVWz0FwCCA1mIWVC0F4=;
-  b=g+punIARajlw7axJIvDdKYnZ3plj1iMMZehNQ627qo9IorxeQzASMx9s
-   cG3t2QrsQZJ9XQaK40jVkH/dqzAQtGVRw3kJr3FT52S/86t/pEsp2jWSG
-   3yxQUNFTF4G1PBp4RBgc+aFj8pnoJCvIPr+f6OyABzTrSrxSux7h8gSCc
-   JwgojchA22IQ9ne3lkLQWvG4oQPqKJ0RpE+teRj4KhjzFGaABfbCrGgdA
-   IIG5tc96+qRyZ8zo5YfLOlmOH1iWXgADLOAvPS5mal9AhJvRXX4mZc4RX
-   Q3483p+LbcN91GVRJFkU6tEX+oEYQo0JJ6uVlLgrWuvl5JeSRD1joxALZ
-   g==;
-X-CSE-ConnectionGUID: 6RX6s9wRS8Cy4yg7FOH98Q==
-X-CSE-MsgGUID: 4FMU8ZvwTdCwyq3qEuatrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5361333"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5361333"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 00:29:43 -0800
-X-CSE-ConnectionGUID: kn05PW02SOGINzB4O8V8bw==
-X-CSE-MsgGUID: xmqu4XGGT+6ZRaER0K74YA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13856014"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 04 Dec 2026 00:29:42 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id A222C98; Fri, 04 Dec 2026 09:29:40 +0100 (CET)
-Date: Fri, 4 Dec 2026 09:29:40 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>,
-	linux-usb@vger.kernel.org
-Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
- after resume on Ryzen 8700G (7.4-rc4)
-Message-ID: <20261204082940.GE953667@black.igk.intel.com>
-References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de>
- <f0s1LFlpRC-3qBMJpJGffw@gmx.de>
- <4e9adf36-e10a-44d2-8dc4-562120784824@kernel.org>
- <aKbuJz1YRx2cKPx0izq_OQ@gmx.de>
- <20261203142832.GA953667@black.igk.intel.com>
- <dfa014e9-01fe-44b0-a2a6-404c308b5b2b@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmXAInvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF651F000C2;
+	Fri,  4 Dec 2026 08:41:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796373681;
+	bh=OLNUuP5Y1aEdZUH3rn8CboMJMgAGT2C785owWkk1Qck=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fmXAInvM3akVSIo6bubQHLpYONppP12KtqWBrD2H2nmEI7r+gPZGCLTBS0kJTKxBt
+	 TLGMmMuvhmY5cqwpFXOnKg5NQ3/LFjveDvfOsN3RbWaHLpXfZR0xPfhrxko4zKELfo
+	 aSIVek+fWYGot/Z/EgH8JMJ9l6nphLUa/dSDofdPRp/SXw8hE4pzwnK7mzWrVdeQUw
+	 WSZ5K6FBrFIHBxfT9GNxDI9xvDbZwGQ5ff9uYTVL+mT4Ba34pXIiGRfXFu+BPivtZV
+	 r3TBh+TZC7ifBtdeXBbkaTg5UwfN5XjnTA5QzwIyTz0BQU8U6bcUb3SSR+apI4m26+
+	 k5JzqOLlgq1iw==
+Message-ID: <sashiko-outbox-249414@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] USB: dwc2: shut down the wakeup timer before
+ removing the HCD
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuming Hu" <huyuming@kylinos.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261204082801.1382976-1-huyuming@kylinos.cn>
+References: <20261124024516.2621743-1-huyuming@kylinos.cn>
+ <20261204082801.1382976-1-huyuming@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:41:19 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,78 +60,32 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <dfa014e9-01fe-44b0-a2a6-404c308b5b2b@kernel.org>
 
-Hi,
+> The wakeup timer is armed from hardirq context (WKUPINT, 71 ms) and its
+> callback dwc2_wakeup_detected() ends up calling
+> usb_hcd_resume_root_hub(hsotg->priv) when the port is suspended.
+>=20
+> dwc2_hcd_remove() invokes usb_remove_hcd() and clears hsotg->priv before
+> it reaches dwc2_hcd_release(), where fd772af9512c ("USB: dwc2: shut down
+> wakeup timer before freeing HCD state") performs the
+> timer_shutdown_sync().  If the timer expires inside that window, or its
+> callback is in flight while hsotg->priv is being cleared,
+> dwc2_hcd_rem_wakeup() passes the NULL hcd to
+> usb_hcd_resume_root_hub(), which dereferences it without a NULL check
+> and oopses in softirq context.
+>=20
+> Shut the timer down before usb_remove_hcd(), so that an in-flight
+> callback always observes a valid hsotg->priv and any later rearm attempt
+> is ignored by the timer core.  The timer_shutdown_sync() call in
+> dwc2_hcd_release() is idempotent and keeps covering the probe error
+> path.
+>=20
+> Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuming Hu <huyuming@kylinos.cn>
 
-On Thu, Dec 03, 2026 at 11:25:10AM -0600, Mario Limonciello wrote:
-> On 12/3/26 08:28, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Wed, Dec 02, 2026 at 09:40:42AM +0100, Achim Löbbert wrote:
-> > > On Tuesday, 1. December 2026 20:59:30 CET Mario Limonciello wrote:
-> > > > If it's working 100% of the time with just Mika's patch that sounds like
-> > > > the preferred approach to me.
-> > > 
-> > > Agreed.
-> > > 
-> > > > Any remaining black screen issues sound like they would be caused by
-> > > > userland then, no?
-> > > 
-> > > After the console test I think so as well.
-> > > 
-> > > Many thanks to Mika and you for your time, effort and expertise!
-> > 
-> > Thanks for testing. I wonder if you can still give the below a go because I
-> > noticed an issue with the latest changes in my tree on Intel at least. So
-> > the below patch on top of my next branch here:
-> > 
-> >    https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/log/?h=next
-> > 
-> > Also it would be good if Mario could try on AMD as well just to make sure
-> > this does not break them (should be same flow for all and I don't see why
-> > it would break something but you never know). There is small side-effect
-> > that DP tunnels may be created bit earlier but that should not matter.
-> > 
-> > diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-> > index 10fca534ff78..c27490b626c9 100644
-> > --- a/drivers/thunderbolt/tb.c
-> > +++ b/drivers/thunderbolt/tb.c
-> > @@ -3166,6 +3166,8 @@ static void tb_restore_children(struct tb_switch *sw)
-> >   	if (tb_enable_tmu(sw))
-> >   		tb_sw_warn(sw, "failed to restore TMU configuration\n");
-> > +	tb_add_dp_resources(sw);
-> > +
-> >   	tb_switch_configuration_valid(sw);
-> >   	tb_switch_for_each_port(sw, port) {
-> > @@ -3223,15 +3225,15 @@ static int tb_resume_noirq(struct tb *tb, bool hibernate)
-> >   	tb_free_invalid_tunnels(tb);
-> >   	tb_free_unplugged_children(tb->root_switch);
-> >   	tb_free_unplugged_xdomains(tb->root_switch);
-> > -	tb_restore_children(tb->root_switch);
-> >   	if (hibernate) {
-> >   		tb_disconnect_and_release_dp(tb);
-> > -		tb_add_dp_resources(tb->root_switch);
-> >   		tb_switch_exit_redrive(tb->root_switch);
-> >   		usb3_delay = true;
-> >   	}
-> > +	tb_restore_children(tb->root_switch);
-> > +
-> >   	/* Re-create our tunnels now */
-> >   	list_for_each_entry_safe(tunnel, n, &tcm->tunnel_list, list) {
-> >   		/*
-> 
-> Yeah; I don't expect this causes any problems for AMD.
+Sashiko has reviewed this patch and found no issues.
 
-Okay good.
-
-> Can you send it to the list as a regular patch and CC dri-devel and
-> amd-gfx@lists.freedesktop.org lists too?  Display team can include it in
-> promotion testing.
-
-Sure but let's wait for Achim to test so we know if it still solves the
-ASMedia issue.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204082801.1382=
+976-1-huyuming@kylinos.cn?part=3D1
