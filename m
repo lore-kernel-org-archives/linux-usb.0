@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381902;
-	b=0WYjFHUpPY0l6jyGh948A/7qVI6BXhAW0U2Mw5FdJ04p38gUiZkMPyPbfKrhFAwXz2E/
-	 d/b4qdNBAhgU6XG2mVHNOGVQxEPraMZdZThTyXpUNPye/KX4pJ8+vue2iOya1pSZpqgjg
-	 EbHyq6w1I5C7kV14vjmPgiQS8+Q84KUnOvUtSAIoq/vskztIW2qT/GN5NMW1CXCPSodAr
-	 sMe3m9FAY8UOMU00p6lH/M5/v5DIPZv3JnTbm2Cfin7GNdXJu/020XGgDYOQCvzvgXLn1
-	 N5EByx22/XQvAVAIlx9oouF4QlIvU1kwj+mub5RnUtJI3Za3KQXRqOjVHjKXHe4BNaw==
+	t=1796382017;
+	b=hvfPdRMg2qveLvhB3VyJsdBw6n459R16d/xDBkXD/kBr8QZIiT5LHLtfIIb502l3UDdv
+	 baHyPct/h2+VgVhYI008AoRgDKxSQeVHJGq4QaSoqz7yAAbSRJQBYqGLX1s6B4t8i08b7
+	 dn/w0HcgM3efMFYoHtDJrX3m6N0MtAJXcXKJCSATYYLOaXkaOLqjXkyHsL5GJdnY9EuD6
+	 L5UGG7BCJmhGs2arecFZJ3q9QGm+rtwuPV0SgLOOGadadrmbKGy2Fc+17jFuXkoxjfWNp
+	 HOXUkuwy00WDLK8xK3GDiHgF1FZigvqzahyJ1gq7G6KMewDsKngiOePhxNrMnx9GrvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z4b1cVOZq7KwxiDENh/MJLx+zof6Q3j+mQX6WSgUk2Y=;
-	b=TPKSIAQiTFC7kL4jJO94AkSWocvRArEeFBFt9Uy9yGEJvPeHZZnw6xnxpHYWrxpZAZD9
-	 2/XOx6s1xJT05ZpOquxi1cvZUu0o2fa4pNmzTh5C734O0dqaMX4y+i8XE/URIqS9Np2HA
-	 9Wn92P4RgEu7WwlF9CYgDU2fjsqATBfkwXBsZmUZtXwG9qFvNvmu4sBzULjvdA8dp0Nq9
-	 9GvUr5636mGsagwiLvWi6FsV+pB2Qcs4d2ssZQadxd6kFKwh+SNyYObyDbH995zasukyy
-	 POFCf6Uc4GqcM6P6HoM43BxRmsSLIQxyV5gmJIbvAm/ASq8zOnCJ9ryOCTxtvuoVqeA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=7C9sJgIzweVRUQSwzSFpjAERPm8KSGkHCDI8x636WeE=;
+	b=1h7cADgtQd4HzYKg7Wo4jxi6UkRVYh1NwsQSEn6w2FAQi/AF14X/5Ug8AtOq0nvKjWMl
+	 SAWZXTMaIIzu/DZRDDIof4gJm47bIB1xu7a9q70PaC6Hz/9yYrBwcx3CDmRKCtNr3UU09
+	 wu6Ar9GqXg09aFRoazmsxNbXahlU9zzBx1uRJHx8L/H6pLFYUjyHTrXVzOlZtS3YaSoCC
+	 2thmoA7863duJEa0mArpwiPw3LNCNjEz3oidnoGR3L/a9f5OlOeW5r6YR1jDD1R45vYdm
+	 RySRvHJcW3+AjQkdkOxTvuxIKl/EIefgdISbSXlj/go9RPwQs8xMKXUj+Z5xtaSiXNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="M/r163zQ";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qrivoOTM;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1BC606A337
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 10:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D1BC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF64606A322
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 11:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CF64606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M/r163zQ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so6485195e9.2
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 02:58:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qrivoOTM
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c513a854320so93738166b.0
+        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 03:00:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381900; x=1796986700; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z4b1cVOZq7KwxiDENh/MJLx+zof6Q3j+mQX6WSgUk2Y=;
-        b=M/r163zQaa6LM4rkcxK9o7d4Of0aJt3RjedqBdMeCxNnUsGbYbUeqknd7RTL9jCv9u
-         JvwpOL5JikBSbx3K7xS9Lf6ilmCdZ/4YlhZkW4NYvv9xok2bV4m/Rcl22tnC+XxI2VN0
-         ZXzclvY0XonDF1MZcYYrD3j10tDwigLIbx4BNwjDHDwDKLvaB6DaYzaPMhV719/72wCW
-         K1D7SWptQJMhfY20DCjfVsz4yhcDij8c4xS1bC5W0iFrXKPmAWct8e9z+cl6G16vppPL
-         neSrONyi+oHjI0ZhwuSzagSFcVKbqCx9dWnV1zUF+Tt6iY5RyRQYn6cooo4xuNvGyghA
-         sdBQ==
+        d=linaro.org; s=google; t=1796382015; x=1796986815; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7C9sJgIzweVRUQSwzSFpjAERPm8KSGkHCDI8x636WeE=;
+        b=qrivoOTMR91kUSU4OtifavhNOcyJQ4H1oXCjM2nuQULWmHV+VBGIACxjZKti74y/d0
+         EtlBO8Ml5+DL6APbP/I1BBYKnijoaXVOhlkakY56ez1RFh3UFaiSPhk1zRty7PKLGQ1L
+         pJHF44wWjmQKEQ9xC7ZaPXsNm1Hgc0kuD/tJX3iVn326rpclAwOvrBSUgm3JzsLBCJZ0
+         hD+/MtvaRtiatynuJyQhofwWJQjtwHdTMGZ2xWbxrY6xRk/SmxWRCZn6DBjmRzjW4ghM
+         uDnR0aIMVKxFnQfwovp7vZ61hIthuKUllS/zVMUEe1QM2KbCusW6Db+rJkE5jSOV7L0K
+         CECg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381900; x=1796986700;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z4b1cVOZq7KwxiDENh/MJLx+zof6Q3j+mQX6WSgUk2Y=;
-        b=qzIGGczlKu9pBgolIRL9pT14ZH5kgVJ2Dr+SsXa+T0+QEegBWDinoqKs7MCcgblJC2
-         f/aBZcM/hYsLfQShYNfSDgeq4sJPaRk/lWITkTG2co7NTrPke0o+406VLU4YSIrqw0Nx
-         zhIvpeV51qlxhVZfP9DMeNaY8vH7sx+whmHergVYsFouMND47eQ7ZhbPW1mBcj7Qqorl
-         /u41W791uYp+8Stld4RF5KzQyMik6pTQWQujH+hq4+YWlz48X9LLaFc0EDDtcaR5lXRJ
-         wX+oJNnduw8NXb+aErsukp8BGhKZTV8kHjULqvbL7U2Bs0a3hm22RuLGlyYEBmvIISqz
-         bTwQ==
-X-Forwarded-Encrypted: i=1; AL+hErF41wjGOvM+doj6FLqKYR+Lzuwj97s5GQNk7i+y7HWOBVOKVKPsjZ/tM1sjJ3lG51LEkvuLuKQgn1I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lKDPssdlBLdsNSUxFUfpvSjoN2rnUFxLrLgX/a5PGCy05ANZ8
-	Fa8Ug9UHGm/uML9kVuDooAMjq5B7nDIy8LTyfKPxUzW20Oy7ZZLOtMaU+A1mkA==
-X-Gm-Gg: AZFdTZc86gBvKA+ajzjdrTKmM+AQ5XIalsjUo0yFvg4P3j24Ungv7dakSD2zAPJsNFc
-	H19mw9IAEuqZ6i9BNQgxF6kOmJYxe4tiAH7evJk/PlUGt0fI8wqQ2ylMi663MoMkx11BWYsnjWY
-	hZrFLrhDqSyRlLqegj0WX32WpLzykoRZTZReAp0iyDWeqxQR5pPFXasogjxsUEgTGrgVV5RwqUq
-	QYgNrq5sNzTaPUxMO2XAg7KJrTmd3j+9iLlnXZdivWKeF7BDyM2E3aKpdkBvpNxaARuwyY/tcXw
-	BmgSlK3tC7pmIk4uls4m7NLRu7tK4yskZ5d6KPqVQqXfSPVMIJE4j0NS0EgBcUY30NHuZz+87X3
-	3wpf5Lwkx6yb5vIP/qQ4oW3A80y/cmY98TaACzCkIWeFPf9sAiQhnTSBxY9DF1OhLMvaaqBIYht
-	jRjegeTvLJM5kGv76PVTKekFSIKvwUuY8kAhWDbvEQClWDX3KVQyLFELluMRn++KySCxXAvYJa+
-	qqrKRCUHeiTG6PbjgFR5N78UJHWSAQu7fzJVmwQmAhdCYbBNk1ZRrtgswjZIz3t+M6kAyhNfIkZ
-	Hnni2VasRKZzDbMfVkabTilaPZmo+PR+xobA
-X-Received: by 2002:a05:600c:3d9a:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bbeb6eede6mr29810495e9.3.1796381899990;
-        Fri, 04 Dec 2026 02:58:19 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm139298015e9.15.2026.12.04.02.58.19
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 04 Dec 2026 02:58:19 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:58:23 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Henry Tseng <henrytseng@qnap.com>
-Cc: Mathias Nyman <mathias.nyman@intel.com>, Mathias Nyman
- <mathias.nyman@linux.intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 0/2] xhci: handshake timeout overrun and configure
- endpoint hang on device disconnect
-Message-ID: <20261204115823.04daaa91.michal.pecio@gmail.com>
-In-Reply-To: <20261127101730.70717-1-henrytseng@qnap.com>
-References: <20260930101752.15794-1-henrytseng@qnap.com>
-	<20261127101730.70717-1-henrytseng@qnap.com>
+        d=1e100.net; s=20260707; t=1796382015; x=1796986815;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7C9sJgIzweVRUQSwzSFpjAERPm8KSGkHCDI8x636WeE=;
+        b=rVTFefQUdpAtfFyCBiwVr8U2a1oGkHgI8PbYiHI6U3qUw0zIiZ6qCwcQa2U3SScJW0
+         Kj0+6tTTUIXWhAe5VTlw3dcKP9gXKUJAq/XLkyOfXXGCXXMezShzG6J1+hhmXZOGKlLD
+         BlS+MxZJygT4V5mNBuYMKnXmGRHJD8ABTi1duSqgXylT801FSBDHOJhXQdZ0UEHQDNZm
+         zd8z90HJorzz+e1TMFBJS2BEuEQoyXxUbyLrlGFlIqpcYZURHPx9zo10eiExyMZa2hvl
+         jzhzZhE466JcRduJ1l+QDaH67nW+MMJKXaSIYXVfNHZMipu4NAeYed/0d3BykLK2MbTL
+         HLJw==
+X-Forwarded-Encrypted: i=1; AL+hErEky/kfBHwdTk3jDmTh3IkkX+JTDcWyU9tFo/uZNB+zIjpXzMnHORMW9SIu3/Mp9JNNlJ5dRgRM9ic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8USWYwryVXR31X3jPzz4BlNIbi67uWpQtb2BlQmKQpSN6DM+oW
+	vH9m7flGh80JaiROq4yFbpCG6Vpk4Choyvuwyh7JOA4MH+TPFXBBAchePRwtcAXj4kg=
+X-Gm-Gg: AZFdTZeSRJhK1Agg9uF1DO37Zf1BzpEHZ8ZY3lRC4G7J03z5mh0VA6+NIbgmYRQrtLV
+	toLLf8PviKeEQAd2heOIrf3o/BM8RzcHy2BLFmx0DpvLhEv9k61NIx7auDNwFVu6+k3GkT4s2fq
+	o9L9hoRiguSFKgbQbaY/gLfUka7Q7tGK6rxxFq1IRl3FjU9cEx9HtUFg4RWXoLeCO7YGqqMOszD
+	zGbtRuehxRhcoMWbfR3fjqWAs454jnKRdfRUhid9ncqDaJDudbjvOYvcPAJ5dxhqJnE25oDn7hs
+	heY3jMERZQt36YHajwZStEJO+Wbq+KHTXK2o7ATItAFxoaRyZpQkvBevJRLdqiNQb+1hBax40pW
+	tLkRJq2JUflMfPcsDNmV7Y3QFJonGkxPDZ5RJ3ScanJXWbpQ25cjk7z6M8mOgKXEYQfGbJihp+r
+	cwj/1C1LfjwjEmHStGN8vlSn8aESY/nBrLGaUZPfF9NLIkjCbkJkALDsZ0HnTQvLX7sS/BgJtNn
+	zc0RmBCueovfAg2TjeSkoKAhlQjCsdd1eRBO69RH+ZL+pL7IbQciT0wnSzA6DsMyz/TVWrlgJOa
+	Ue/k5cTNVc4kPKimWu+LEZKZp+/ut0gPlGIM+DlUnxoiE3RJ6Ox6wUBHKJoRfxI5YP/QjPg8GRn
+	KKSTJ7ibz0ZoHmNNgNA==
+X-Received: by 2002:a17:907:1b1b:b0:c49:9231:5518 with SMTP id a640c23a62f3a-c52621ffa60mr126016766b.21.1796382014729;
+        Fri, 04 Dec 2026 03:00:14 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3eb9ebsm100725666b.47.2026.12.04.03.00.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:00:14 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Fri, 04 Dec 2026 11:00:13 +0000
+Subject: [PATCH v2] usb: typec: tcpm/tcpci_maxim: report BC1.2 current
+ limit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,65 +92,159 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-tcpci-maxim-bc12-v2-1-3c8ccacc9bdd@linaro.org>
+X-B4-Tracking: v=1; b=H4sIADydEmsC/32NQQ6CMBBFr0Jm7ZjORGp05T0Mi1KnMIlQ0hKCI
+ dzdygFcvpf89zfIklQy3KsNkiyaNY4F+FSB793YCeqrMLBhS8Q1zn7yioNbdcDWE+Pl5kwI7ZV
+ ebKHMpiRB1yP5bAr3mueYPsfDQj/7J7YQGrS1FUNsSEL7eOvoUjzH1EGz7/sX716tl7EAAAA=
+X-Change-ID: 20261125-tcpci-maxim-bc12-49a0ffb71d26
+To: Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
+ linux-usb@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 
-On Fri, 27 Nov 2026 18:17:21 +0800, Henry Tseng wrote:
-> On Wed, 30 Sep 2026 18:17:50 +0800, Henry Tseng <henrytseng@qnap.com> wrote:
-> > This series addresses two problems found while debugging an AMD Raven
-> > USB 3.1 xHCI (1022:15e0) that gets declared dead when a USB storage
-> > enclosure is unplugged. During teardown a command fails to complete,
-> > aborting the command ring also fails, and the whole host is declared
-> > dead, taking unrelated devices on other root ports down with it:
-> > 
-> >   xhci_hcd 0000:0c:00.3: Command timeout, USBSTS: 0x00000010 PCD
-> >   xhci_hcd 0000:0c:00.3: Abort command ring
-> >   xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
-> >   xhci_hcd 0000:0c:00.3: xHCI host controller not responding, assume dead
-> >   
-> 
-> Hi Mathias,
-> 
-> Gentle ping on this series. A short summary, since the thread got long:
-> 
-> On an AMD Raven xHCI (1022:15e0), unplugging a QNAP TL-D800C enclosure
-> leaves the Configure Endpoint command that drops a hub's endpoints
-> during teardown incomplete. The command ring abort then fails and the
-> host is declared dead, taking down devices on other root ports too.
-> It only happens when the command is issued after the root port
-> disconnect, deconfiguring the same hubs while still connected works.
-> 
-> Since Disable Slot follows right after and disables all endpoints of
-> the slot anyway (xHCI 4.8.3), the idea is to skip this Configure
-> Endpoint for disconnected devices. Michal saw no side effects on his
-> hosts when it is omitted before Disable Slot.
-> 
-> v1 decided this from the roothub port state, but as Michal pointed
-> out, that can miss the case where the link comes back before
-> xhci_check_bandwidth() runs. For v2 I'd like to check
-> udev->state == USB_STATE_NOTATTACHED instead. usb_disconnect() sets
-> it on the device and its children before the command is issued, and
-> it doesn't change back.
+Maxim TCPCI (MAX33359/MAX77759) ports attached to a non-PD source
+advertising Rp-default always report a 500 mA current limit, even when
+connected to a CDP or DCP source that can supply 1500 mA, and still
+report 500 mA when no charging source is detected.
 
-This should work, AFAICT usb_disconnect() is the only path in USB core
-which destroys configured devices, and it works as you described.
+Commit 9d44cf247e7d ("usb: typec: tcpci_maxim: implement
+get_current_limit") returns a hardcoded 500 mA workaround instead of
+reading the hardware BC1.2 charger detection result in CHGTYP[1:0] of
+vendor register BC_STATUS1 (0x87). On MAX77759, BC1.2 detection is
+enabled by reset default (ChgDetEn in BC_CTRL1 0x8f resets to 1); on
+Pixel 6 attached to a CDP host, BC_CTRL1 reads 0x81 and BC_STATUS1
+reads 0x02 (CDP).
 
-USB_STATE_NOTATTACHED has the advantage of being immune to brief
-disconnections and not dependent on new v7.3 functionality, so easier
-to backport if necessary.
+Replace the hardcoded 500 mA return in max_tcpci_get_current_limit()
+with a read of TCPC_VENDOR_BC_STATUS1, returning 500 mA for SDP,
+1500 mA for CDP and DCP, and 0 otherwise or on read error (matching the
+tcpci_data::get_current_limit kerneldoc). Note that compared to the
+hardcoded workaround, boards where firmware explicitly disables BC1.2
+detection (or where detection has not completed yet) now receive 0 mA
+instead of 500 mA.
 
-Disadvantage: slower to respond, if somebody deconfigures manually
-while also pulling the plug. I suspect this is less likely to occur in
-practice than transient loss of link.
+Drop the broad workaround comment above max_tcpci_get_current_limit():
+BC1.2 detection comes from the TCPC itself (as documented for
+tcpc_dev::get_current_limit), not the USB stack, so only the SDP case
+depends on USB enumeration. Keep a focused comment on CHGTYP_SDP and
+return 500 mA (matching fusb302) because TCPM queries
+get_current_limit() on entering SNK_DISCOVERY and SNK_READY and has no
+conduit from the USB stack to report enumerated limits later.
 
-> Would that work for you, and if so, would you prefer the check in
-> xhci_check_bandwidth() or in usb_hcd_alloc_bandwidth() in USB core?
+Tested on Pixel 6 (MAX77759) with SDP (BC_STATUS1=0x01, 500 mA), CDP
+(0x02, 1500 mA), and DCP (0x3b, 1500 mA) attach and hot-plug.
 
-Probably in xhci-hcd: this ability to omit bandwidth reconfiguration
-in certain cases is xHCI-specific, even if xhci-hcd is the only HCD
-using these function now (and possibly forever, but who knows).
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Rebased onto gregkh-usb/usb-testing (d6ed2c3c5bb6) as a single patch
+now that tcpci_data::get_current_limit and the initial tcpci_maxim
+500 mA stub have landed there.
+---
+Changes in v2:
+- Rebased onto gregkh-usb/usb-testing (d6ed2c3c5bb6).
+- Dropped v1 patch 1/2 ("usb: typec: tcpci: add get_current_limit
+  callback"), superseded by commit 29bef51f3cf0 ("usb: typec: tcpci:
+  implement get_current_limit").
+- Updated v1 patch 2/2 (now the sole patch) to replace the hardcoded
+  500 mA workaround added by commit 9d44cf247e7d ("usb: typec:
+  tcpci_maxim: implement get_current_limit") in place, keeping the
+  0 mA return on CHGTYP_NOT_ATTACHED or read error, and updated the
+  commit message accordingly.
+- Dropped Heikki's Acked-by from v1 due to the changed baseline and
+  commit message.
+- Link to v1: https://lore.kernel.org/r/20261125-tcpci-maxim-bc12-v1-0-656e01201efb@linaro.org
+---
+ drivers/usb/typec/tcpm/tcpci_maxim.h      |  8 +++++++
+ drivers/usb/typec/tcpm/tcpci_maxim_core.c | 36 +++++++++++++++++++++----------
+ 2 files changed, 33 insertions(+), 11 deletions(-)
 
-I think core maintainers wouldn't want to deal with this hack.
+diff --git a/drivers/usb/typec/tcpm/tcpci_maxim.h b/drivers/usb/typec/tcpm/tcpci_maxim.h
+index b314606eb0f6..8290201f8ae3 100644
+--- a/drivers/usb/typec/tcpm/tcpci_maxim.h
++++ b/drivers/usb/typec/tcpm/tcpci_maxim.h
+@@ -10,6 +10,14 @@
+ #define VENDOR_CC_STATUS2                       0x85
+ #define CC1_VUFP_RD0P5                          BIT(1)
+ #define CC2_VUFP_RD0P5                          BIT(5)
++
++#define TCPC_VENDOR_BC_STATUS1                  0x87
++#define CHGTYP                                  GENMASK(1, 0)
++#define CHGTYP_NOT_ATTACHED                     0
++#define CHGTYP_SDP                              1
++#define CHGTYP_CDP                              2
++#define CHGTYP_DCP                              3
++
+ #define TCPC_VENDOR_FLADC_STATUS                0x89
+ 
+ #define TCPC_VENDOR_CC_CTRL1                    0x8c
+diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+index d6a4fce3c80d..6d966a6fc3cf 100644
+--- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
++++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+@@ -5,6 +5,7 @@
+  * MAXIM TCPCI based TCPC driver
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/interrupt.h>
+ #include <linux/i2c.h>
+ #include <linux/kernel.h>
+@@ -485,18 +486,31 @@ static bool max_tcpci_attempt_vconn_swap_discovery(struct tcpci *tcpci, struct t
+ 	return true;
+ }
+ 
+-/*
+- * This callback is used by the TCPM to determine the current limit to set when
+- * Rp-def is advertised on the CC pins. The actual current limit comes from
+- * other subsystems such as the USB gadget/host stack (USB 2.0/USB 3.2) and
+- * BC1.2. As a workaround, report the USB 2.0 current limit of 500 mA to enable
+- * charging when the device is connected to a non-PD source advertising Rp-def.
+- * This can be removed once a mechanism for the USB core to communicate the
+- * current limit to this driver is implemented.
+- */
+-static int max_tcpci_get_current_limit(struct tcpci *tcpci, struct tcpci_data *tdata)
++static int max_tcpci_get_current_limit(struct tcpci *tcpci,
++				       struct tcpci_data *tdata)
+ {
+-	return 500;
++	struct max_tcpci_chip *chip = tdata_to_max_tcpci(tdata);
++	u8 status;
++	int ret;
++
++	/* Returns 0 if BC1.2 detection is disabled or has not finished yet. */
++	ret = max_tcpci_read8(chip, TCPC_VENDOR_BC_STATUS1, &status);
++	if (ret < 0)
++		return 0;
++
++	switch (FIELD_GET(CHGTYP, status)) {
++	case CHGTYP_SDP:
++		/*
++		 * Assume a configured USB 2.0 device until the USB stack can
++		 * report enumerated SDP limits to TCPM.
++		 */
++		return 500;
++	case CHGTYP_CDP:
++	case CHGTYP_DCP:
++		return 1500;
++	default:
++		return 0;
++	}
+ }
+ 
+ static void max_tcpci_unregister_tcpci_port(void *tcpci)
 
-Regards,
-Michal
+---
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
+change-id: 20261125-tcpci-maxim-bc12-49a0ffb71d26
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
