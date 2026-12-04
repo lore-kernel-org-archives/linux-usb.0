@@ -1,77 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358124;
-	b=NZbhxjJUMXHN12jogD/Y/zLIbtFfRjLDJFcVwdUHngPqTnmh4VyPjc0ZDNTmL2bPcEJb
-	 RoS8kMloHfTxTF5fOzzJb0qC4h4yMwtkjU+tvoZKHsG30dbWd1xOU0dwb4yNc5s+Cl+4j
-	 JUJn7QuSWdl7ILuR7sG7iRvrJTnR1Ee20psWv/WzneODYSskJ/iknsqevpZ9Fsp0kwRvg
-	 Lm8/GIguLJVE8Yci1nZaTV2MNVLrN6g/c+LcBl5IwkFIzvMaFX7piAfYwX3PzQnYUD6tH
-	 tPOWFpcfFJfs0i5WdSol4U++VydwFGh7vVdt4NtlXW/rdxJn8tTwiv7MXNk4ZtbjrXA==
+	t=1796363459;
+	b=q5ScoAHN9UwQJXl+Gkm2D/tJZaGfmTTmhhZgreghGaslHuRN1E+63wrY4reqATRTvFRZ
+	 4H6psjpdpSv8YAGNpLaIGMnIsdnd/HUrmEHmLAbLszZKhWk6RNIQFfw6lbaXnzhxCk6Rj
+	 3c3pPwBMEGEiAl2pOk2Xi/zKE4qromLuJkALb4XkWIqBSMkAE35/qnHPZEr/rL9uFa9XL
+	 AJG9yxkO6Ln0i5jNEjyGH6lmSkupqd7oDNHvXpy2KlTnf6lAj5hjnuYKs4d6Ea8pJnoky
+	 qEMK9EeOuIaP4bScMwU7sMaUAOrkJAFsApIGDkQQZXlvmbyAlKcdCn6T1J4LzN0/Bkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358124;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363459;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3ESZTnbEwrfcqU0Ev9Wmyrr+3me1p29j8r/Xt4mvv/I=;
-	b=rZnjQnkB+u4jlzlVRP/8Z9kudf7xWFwwvEwQO1cmXkaE32dBWOHO43Xe3jmZFk7LUmbk
-	 45iOYYlfvr4+vNubbssGrn92JKADbZQIQ9zDThJ311gzo8Qf2QR3MIakt4E89NtWuhPe9
-	 xvWB0oBE0wpHvYsShywtu9E+xMC1L6s8KQriJ5u1f13UANP0CQFhh44VK1ZerykNw30FV
-	 2KGhK/4jVOAqxKh8HT8d6sgYRFWU33LdiiaWAqgtZxmoPx0thsGyYLUsaleknxPDjXFAO
-	 JHq+oxpQgsYBAZLNfCc/3VjiFGsscPZtyl+xjPWqV5DeZFAbkcy/0Lst/BwHU4jVbIg==
+	bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+	b=1aNgVM0/QFUj5SzdSvCgMhIEY/f5C1zA7wqQ6z3aVpQKpfzmSutlMXHYxJtYr3IU9aib
+	 NqaqOgBZBMUnkLjbctW6kzptEMofbUyheY2lwWDMV6iVT15KU1i8cmGXRGP+mxTvXWvc/
+	 8943lg8AELvZqWBWse/mc0/5E4M6tn1B0OQ7+jXfeuuB7229QdYeVsnb0IWkI3XSUU8fF
+	 3AoqB2njtzjbSE/AI0idk+hV0RVZWA8DlU9hozT3SOuhGKdkN9U32cvUlKDGYejOamBAw
+	 VhQsOoy/L6244Q1AvHeLrTGH0VD1CwFqvg2IWI10Fg6IGMtEgev+JCK4S/oZ/ejwAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ifDKG86O;
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCIDxql;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420CE606A683
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 04:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 420CE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E0A606A68E
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 05:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E0A606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ifDKG86O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796358120; bh=3ESZTnbEwrfcqU0Ev9Wmyrr+3me1p29j8r/Xt4mvv/I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ifDKG86OMs84R/ZZL17UlEksz9mivOAxay8zGxAEJ1SiwvjnXWTFMPEo0E90TsWbG
-	 TXDYjtdJLYs9D6eIHoihOyVojMApCd/heecPBH1P5ildLIe9AqM5gHKL2yn+FvmwIm
-	 teBArYASQq2VxE4kX3rMh5uaUj3eUj7PgFw/8Xe8=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 57AAD6E9; Fri, 04 Dec 2026 12:21:58 +0800
-X-QQ-mid: xmsmtpt1796358118thydfcbeg
-Message-ID: <tencent_7BDFB140C96F352DE2CE8A094C9CB81F4B0A@qq.com>
-X-QQ-XMAILINFO: NmYPxqSo4aXvjEoQl1w/CZnQf67A/uovGH6h+xylF6Y1hTwVOXBzbyhfzYDg81
-	 d1j06ey4r4wAIpt1tHgKJtnLRdv0oOwRezogZdOgmy8Yr3HZbTfTWAF7r2kEO8TIhqulsuA+QqxW
-	 c7dtrB+Y5dTNxAyFzg1w2v3CIUXS2TYUlerbYH+8A444gNcbq4BT16uSeGiZQg40i+LUR7SlUWhK
-	 1if5zzvK2AFbidtu+4M8Hnd7Bjlf8BceFqWaU14z+lj9muwlOghyqTyijBYPkcO5Z0jA5fFdRazo
-	 RQIMzeMI1F7Oji9RSIBzI6uaWSvV+S5s5xtv6S2ZN0mSWQdtG0mvdl9yxekm1/4hutfssC/CjknY
-	 hO4kayeyzFt3pHZmrrIq+tKIObGniDX0Rr5eR1I1DZukyrNj5pmfRmSON9jVSlOpbd6vDws5+Mx2
-	 IOoLKQZ04rasZCa9oy1n1sy5jRr/lROfHC4LtmxEXmI0AwkP3JNrXa9yQW9wew+QTBMqFhP07meZ
-	 GOGvDjxMZty7BvStruNmNkhR5rmOkFX/v7q/OCxiQBSdTBMUg57rENLKJLzqMtuXJPmKvJ9po5cS
-	 UbXvl1wcKaMzSVdvKuv0llJ6yasUvvimSS0TyDzyHSF13zx1m3LC6luLrYbRzEdnEUeJE2HAbBF0
-	 niApKdgmF8Su/Mv9jWjmX2LVx+HCaeNmjOwrVpDxN738/RsfOxigzrpJafxzKWie7ZQv8HXX4942
-	 zEVaxpn8lcn+YMw7OQEgSqHfNnVxygDhe+5Okz6hrTEOmXwOkzcDUV5yJ0aLHcUYlJiDnUhJokna
-	 C17e7yWCKXXyDv5MU+gNkh8M77b1ADrFF37juwlOZrN1dNSKFSEseq2SN2fNLqDaPaLM/ae19Ne2
-	 0BmLOQo+Cci6fIIDXtG9fM+rzelwiXfkCGgVT8i2F5cDBWdY/OGlMLsGyELDaDqte5nttKWaQRo3
-	 rRYP+Ty0eBdsJJjhzFY9xd+ulCNqW0nrkXJxCz6jfDprEdjk+0KefpfJJ6AxdsfgCyIhHTq4SRfj
-	 +hoXG38BFcWfNBMWOG2KlGhI97/304WU3fRu1PVQepn5GvbP4Ir0MiE4NZ8N+ASkDXw189jg==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCIDxql
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso210741f8f.2
+        for <linux-usb@vger.kernel.org>; Thu, 03 Dec 2026 21:50:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796363457; x=1796968257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+        b=axCIDxqlwSRz8j7m7Xo4UmcKgi2/mKMNQpaG5yHvKWATtkL3tauFi2bdcoymioEZW0
+         r02KTQikJuNyHygAxiM3rItPn+W57B++DODCoWYwvd0WGqTxmCzdQ9KLe6ygadJpsqhH
+         fr9nSsgTlbRDpUstGGEtq1uJh4jKWYVfL2cr6KLOYE2axDZOyvQveGNWED4uMKD2aOLA
+         vTCLBTdHw5zMdy+LOQzZS0T6jFoJ2Ri6ScIykG1baxFP75YP+klJJi33H+zPiFI/RKbg
+         L2ubr/pXGdPPpHgPFpu468yDAgnXX9wAPqwW3EXvD+YqYOjXE+R6lXPiKxmr/eemIWsq
+         IZKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363457; x=1796968257;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sfdtX+AMk0GV0DFugLCQwp2uj2b2EuXXPOZwDXZXvyA=;
+        b=PgjSLRoq5DpsHvbDFVzTtJC7YNKi1uLsfpZ1kEbBF/9ka+VhCXpkfyHGGkCq0X3vZx
+         j7F3B6SN7d5Fybu73AL6nCcsN4NVGN2ZabzhZwbNAQSa8sbDecHNCFAaAYkd7OUN+C4/
+         RY8vco9m2vossbUP/x1sAIC/C584dTifpYbzt7grsOYm3zQ1bYlGdZay2KusrH9YGIDC
+         Fo9SpzdJyjfaAThEumARr34IKHUBJtcFIsOJ7YjZ/N7EeI8Xkdv7Pz/LOJwfKCf2dXtm
+         ikN6xGHjtILQLXSM35KL42PzdiJpOQJ2Y/oUCVoQE2qv+7f/gys8T+CV4OsmTYjyJgv9
+         yJtA==
+X-Gm-Message-State: APuU4Z9tT0Y1C95/5T0atnbTMPu0HfP0dpAc7HW+A8c9pdfKT3I8UTrb
+	2CAQDTOz8z8EbF86hQU1iL7tcdEtbW1k7HKXUwkA0aYg4YH9HKyoQIFc
+X-Gm-Gg: AZFdTZevyim6wc2wNFsIu7x+OCm13eB/cvnRqNxikzfSlvBheFATt8DdbLcUFPNJS4t
+	3wAbASvixHl0tDdgbZhLBdRcFP4t1P1vQzGt+P6F9Zp2KCrxM6ILPPmfI7Al/snZc27A4utiLlO
+	qGMaHK7TAl37Tfq/PFREb5dEYuQorYMkM7tBvv9fzplp8sxGhHmpp/+QtodsvIc0VF4NGYf/TOD
+	9V+dqsV6K/i4nKoBDmF1EfoRJiljcWEnGUR9uoggDsOtVvXtLhdbYh8Iq7S2w6VDvW6L7IBweep
+	oF4SFtCt0K6H8Ps9XGT/DCAOpDT/5dgc40vzF1YQg41iilDt6k+9iXh2jr6XXcAFZOnTWCgXSQs
+	v1cL/TAl5HkLLcA7E9IKxaHutOM5iX6cNvx8ATv69Zyo3JYvhWVzWbVQqqA0VWLwiKgKbXmOPmf
+	MztjYzq8ECoULKpMoz9aUXg4dXcw+hUBBDRwWeCRtbZJ7HQtsLgNgnauTHsDEQ8aNhUUkaUvnmQ
+	MzoEq4NUvxDt/oJDmpyfgJWeoJek0Lwv+LxoAeDfl8w8jd3LSEGkfc/QASm3YR6d/VEahHl63Ei
+	emangu9iLcUyy8t4ljA5a6mDe/wjHzeOd/B45ROvqE7MHfO3q3cESMk/BNQVa5iIILo7oXFhHv2
+	ZrQxIINLaT4cF6L/oGqOpUw==
+X-Received: by 2002:a05:6000:4a08:b0:48e:bf0:30f with SMTP id ffacd0b85a97d-4d1ea1d6039mr1706371f8f.34.1796363456990;
+        Thu, 03 Dec 2026 21:50:56 -0800 (PST)
+Received: from Raghu007.. (sgyl-44-b2-v4wan-174108-cust110.vm6.cable.virginm.net. [80.1.81.111])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm3392911f8f.37.2026.12.03.21.50.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:50:56 -0800 (PST)
+From: Palla Raghunath <raghunathpalla.0209@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	syzbot+592c653b056459925299@syzkaller.appspotmail.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: uac1_legacy: fix double-close of sound device files
-Date: Fri,  4 Dec 2026 12:21:58 +0800
-X-OQ-MSGID: <20261204042158.840155-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026120350-turbine-dividend-01a7@gregkh>
-References: <tencent_574ADC21A5DB586EE40F9BE6714DC5382609@qq.com> <2026120350-turbine-dividend-01a7@gregkh>
+Cc: linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>,
+	=?UTF-8?q?Micha=C5=82=20Nazarewicz?= <mina86@mina86.com>,
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Brigham Campbell <me@brighamcampbell.com>,
+	linux-kernel-mentees@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com,
+	raghunathpalla.0209@gmail.com
+Subject: Re: [PATCH v2] usb: gadget: f_fs: fix use-after-free of ffs_dev in ffs_free_inst()
+Date: Fri,  4 Dec 2026 05:50:55 +0000
+Message-Id: <20261204055055.42724-1-raghunathpalla.0209@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026120350-conjuror-width-14d5@gregkh>
+References: <20261120230711.14330-1-raghunathpalla.0209@gmail.com> <2026120350-conjuror-width-14d5@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,24 +108,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+On Thu, Dec 03, 2026 at 11:16:58PM +0100, Greg Kroah-Hartman wrote:
+> Isn't this fixed cleaner by:
+> 	https://lore.kernel.org/r/20261120210616.2293426-1-shuangpeng.kernel@gmail.com
+>
+> If not, please resend and explain why that commit does not fix this
+> issue.
 
-Please drop this patch.
+I don't think it does. They are two different bugs on two different
+objects.
 
-It turns out commit ba4bbac98e65c ("usb: gadget: f_uac1_legacy: fix
-double close of the ALSA devices") by Vasileios Almpanis, already in
-your tree, fixes the same root cause for a sibling syzbot instance
-(extid df868600fe111c5ff79f): it makes gaudio_close_snd_dev()
-idempotent by clearing the filp/substream/card pointers after each
-close, and the bind failure path now resets audio_opts->bound only
-when that bind actually opened the devices. That fully covers the
-double-close window this patch addressed, and my syzbot dashboard
-instance is already marked "Patched".
+Shuangpeng's patch is about struct ffs_data. ffs_func_unbind() drops
+its reference with functionfs_unbind() and then still takes
+ffs->eps_lock, so the patch moves functionfs_unbind() to the end. It
+only changes ffs_func_unbind().
 
-I based v2 on 7.4-rc4, which predates that commit, and missed it
-during the overlap check. Sorry for the noise, and thanks for taking
-the time to look at it.
+This one is about struct ffs_dev. In the syzbot report the freed object
+was allocated in ffs_alloc_inst() and freed from ffs_free_inst():
 
-Best regards,
-Shuai Liu
+  Freed by task 17408:
+   _ffs_free_dev drivers/usb/gadget/function/f_fs.c:4336 [inline]
+   ffs_free_inst+0x233/0x2c0 drivers/usb/gadget/function/f_fs.c:4152
 
+ffs_free_inst() drops ffs_dev_lock between ffs_release_dev() and
+_ffs_free_dev(), and the dev is still on ffs_devices in that window. A
+mount with the same name can pick it up through ffs_acquire_dev(), and
+the umount later writes to the freed dev in ffs_closed().
+
+No gadget bind or unbind is involved. ffs_func_unbind() isn't in the
+syzbot report, and my reproducer only races configfs mkdir/rmdir of
+the function against mount/umount of functionfs, without ever binding
+a UDC. Shuangpeng's patch doesn't touch ffs_free_inst(), so that window
+is still there with it applied.
+
+I'll resend v2 with this explanation below the --- line.
+
+thanks,
+Raghunath
