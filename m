@@ -1,81 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385923;
-	b=2RrJ3EeVvzMY+o/HZcdz/V1stD9ZBKDgAv3g0ZSNpQ6+U75+O7ciIrJNov6LzNpxf9Xz
-	 VJ60X7xoqUX9+1PHvCpgI2GexSqoJ+SSybwFprL6sTmMTfeqFpEQBGTxatAschzD5H61g
-	 O6HRTzSgzkaelI8I+EFi8woKiMNaj8jywzn8drFPmYdEy/1N/cXPIWerXxvyY5hMFosva
-	 jVjOtTA4b06AvCs1E9nullPoZkKFMf6OQ3KNBvDumbXy3/uLGxtyWX4uFRSjdJUWnffPv
-	 BEVYwanAi/qf75PZIzd5TfeJYzDb2g0Cstlz/Use96ZcNYBqm9l90SZGEfEkThgxcqg==
+	t=1796386148;
+	b=NbVk0C3LkHJqpI+TgtbSEHLiOf0CM4x/7x3ws/7LBSmn19+iYGMkY0j31xMzx+MOWF9k
+	 6fQpzWNtoUeVpMo2L/HorrZAjjXABnNa/2vTVvUHl9HF5Zk8Z6gVduAk95nsJ1T0YEMYA
+	 MEw9WL8zaaxIVkSH4RCEhp2A9n6NxBkyt+FTVgaGOQoyYllvbkYTIpy5uMvvT+DVc7003
+	 RRC5aU00L1WrEl7L9l9LQK4aOX6H0qX+meg1xo+7q7CfL0tEI4iR5q8H28Y/APwpPxuWy
+	 7vGrulmpzjjdEUpfNvGb1SjGiJkPF24Ad5s97b2Lbg207EkmPa6P1ATC2yg1gNVI9Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386148;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Gmrx7vvtJk0jmwtb8gWhn3NECbcT1ZJn9qqrbPS9IzQ=;
-	b=Q7LEdAaBUdr15vEwAbz7VYKQShpd6/igI/5wP4zlBMqrZCLA5gmuvJa5vTepMlgkjUIb
-	 vZb3i7+e9MzwjxgtuKUkYUPEZy8SkMQtX8VOe0WbsvkunItVOwKngjCV7IQqgKFimFXWE
-	 MVGq/4Kgld3jgqqX+8Qg6+fwATOLjrVLLZaJaGGU2KosZ8NGb+pDd++3HOxFn25t9nIHy
-	 iQWpp52DqGBB5Lma/rlP/DssXJ94IpLXic6qlsULOiThzuUuPMcKsgt+pS8M0vCtETSms
-	 dnVZDNzprKqOxjTBHf8HRfzonDmAtMpEwui4uL5eQMkP8aYQo9uLZ0ztklulBUJszkw==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=5OeDhiEDZQSsAxry1UGlbTsbt8f56qL0tsP1aN7Cb1o=;
+	b=X7fXludg5kloLQhIBVTfmMlSbzF0q80YuuNjttlkxiP+iX1NAKmkqso3E8Tb6XR0VkaJ
+	 fnvc48RDDeeQjLU8/I49+o+IsILgumXiihMtJZq9w5ioyYOwj0yptkd1qa2A1RS6yLHps
+	 1aCWfcK3eA3YqvEJ9ITjV5huA1N0IH3fCLn8oXsGTLVS32PcXHTr8Z/gdfOPSXUskQOxo
+	 jU1WFCNVcrgaeYmPDe1w7/8jHK6iMZEhQ7nb/zrePCejmKmRRR+KUzz27UP1FnD2dAtJT
+	 mat3WUCoBzOtU7fGxicHKWDpPgZeMGkmTQWSAAMTb39Nkl+HSpmYQIh3v9wklL+Raog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DiP6O/bf";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDrsXTYM;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296A7606A330;
-	Fri,  4 Dec 2026 12:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 296A7606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D0606A32C;
+	Fri,  4 Dec 2026 12:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8D0606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DiP6O/bf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LDrsXTYM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796385924; x=1827921924;
+  t=1796386147; x=1827922147;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Gmrx7vvtJk0jmwtb8gWhn3NECbcT1ZJn9qqrbPS9IzQ=;
-  b=DiP6O/bfTl+046LbiHybEhMCqo6ESHKToqqeh4knyl/t6zpt1oBGkarZ
-   0A2USwloH+NVZRZsW1MiL20VVz1QcdMSaGIr0K9NkP5GSBfrin1FeTn7s
-   cRzCpcrCpVFHFXeeuTfSIM88ozKOOjsO5GOFcpjj10NF4OIuDOtmn/JGv
-   1urJnqOQ7DOaPVIBTo8lOr2Z1tF+LZNeESYoh57rQMu9RF2Jp2dVm4yZS
-   J1C+l9VgA/3gHjiqw+wmWCiJuxnlb/OMgoKicPr0df7+oMDCe1woEYlry
-   aia0Ti/4nWPp94xWcFZLB83HnroEQ3R0wmuQZH9wDk8yyccp0bDZCTH8U
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=5OeDhiEDZQSsAxry1UGlbTsbt8f56qL0tsP1aN7Cb1o=;
+  b=LDrsXTYM8k9F/mNNvbkg+dK2xnwagoZXE+oLBNS+45uADMPa7PBxCSgT
+   aEQqac1kbIe1tkgrzuPp3Ma6vMbkQeNWZdf0tXpkvjipZYSD8CdIzA39Y
+   tTtgx34VzFTfwbe+6otiJ+dWULLkfjhztyuBIImlM0DN9nglRGeQIkiyL
+   88PNbd7TuWGZfH/wWt9rl0J3RNTnuVvMcZRSnXudx0TPZcnbma/uQ+ZqA
+   I+mn3Qy1yPii0ZrZ4A8LN6jT8Pa6wl4P5LDaOMh0IezRJMLnv+KYTBTKc
+   aMqu8MyaVr4tfUPK8LmtYZ9P9t46J/xuLuskbibHp9LlZxC6zY49f95xG
    g==;
-X-CSE-ConnectionGUID: yNd00aIuS+2eS1tfnPVq8w==
-X-CSE-MsgGUID: FnTR+RMFRHK4UJ4UADNwwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5383758"
+X-CSE-ConnectionGUID: XuGZDgIHS9ycWEUvr5H96g==
+X-CSE-MsgGUID: JoMjjBMUShO//Qg6rUB/bg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5366712"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5383758"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:05:23 -0800
-X-CSE-ConnectionGUID: OUuiJpjFTvejKmEPQoWhHQ==
-X-CSE-MsgGUID: uvV0rIA0TWiOvCCCnex0Bg==
+   d="scan'208";a="5366712"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:09:07 -0800
+X-CSE-ConnectionGUID: tjDvusOfQU6mnsffEjzTlw==
+X-CSE-MsgGUID: o24XsEI6TH++ZablxIQ9KQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13971668"
+   d="scan'208";a="14354922"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa004.fm.intel.com with ESMTP; 04 Dec 2026 04:05:21 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 04 Dec 2026 04:09:03 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 9446498; Fri, 04 Dec 2026 13:05:19 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:05:19 +0100
+	id 7AC2A98; Fri, 04 Dec 2026 13:09:02 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:09:02 +0100
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
-	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-Message-ID: <axKsf5RiFT5nsi48@black.igk.intel.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
- <20261130154304.90482-3-iasnezhkov@gmail.com>
- <axKRdxbxbLXY5ytH@black.igk.intel.com>
- <179638309350.28131.17575846917506392240@gmail.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Juan Yescas <jyescas@google.com>,
+	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
+	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
+ vbus when sourcing
+Message-ID: <axKtXpv8D7fpi1S-@black.igk.intel.com>
+References: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
+ <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,31 +91,93 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <179638309350.28131.17575846917506392240@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
 
-On Fri, Dec 04, 2026 at 08:18:13PM +0900, Ilia Snezhkov wrote:
-> Hi Heikki,
+On Mon, Nov 30, 2026 at 04:04:02PM +0000, André Draszik wrote:
+> get_vbus_regulator_handle() logs a spurious "Failed to get vbus
+> regulator handle" error during probe and stores the ERR_PTR in
+> chip->vbus_reg even when sourcing VBUS is not requested.
 > 
-> On Fri, Dec 04, 2026 at 11:09:59AM +0100, Heikki Krogerus wrote:
-> > Sorry, I failed to notice this before, but with guard(mutex) you can
-> > avoid adding the label.
+> During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
+> false) before the PMIC charger providing the vbus regulator has probed
+> (the charger's power supply waits for the TCPM power supply), or on
+> sink-only boards without a vbus regulator. Sink-only operation does not
+> need the vbus regulator, and max_tcpci_set_vbus() already ignores
+> regulator lookup failures when source is false.
 > 
-> Thanks for the review. While preparing v4, I noticed that Keisuke
-> Tsukuda's earlier series fixing the same race was already applied to
-> usb-testing as:
+> Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
+> return the error from get_vbus_regulator_handle() silently, and log an
+> error in max_tcpci_set_vbus() only when sourcing is requested.
 > 
->   2480026d552e ("usb: dwc3: apple: unregister role switch before taking lock")
->   3fa9acc765d2 ("usb: roles: wait for callbacks on unregister")
-> 
-> I am dropping this duplicate series. If you would still like a
-> follow-up patch on top of usb-testing converting
-> usb_role_switch_{set,get}_role() to guard(mutex) and documenting the
-> lock-ordering contract on usb_role_switch_unregister(), I am happy to
-> send one.
+> Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: André Draszik <andre.draszik@linaro.org>
 
-Ah, no worries, it's not a biggie.
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+
+> ---
+>  drivers/usb/typec/tcpm/tcpci_maxim_core.c | 26 ++++++++++++++++----------
+>  1 file changed, 16 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> index 2e6a8906fb32..736d01694745 100644
+> --- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> +++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> @@ -208,15 +208,16 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
+>  
+>  static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
+>  {
+> -	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+> -		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
+> -		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+> -			dev_err(chip->dev,
+> -				"Failed to get vbus regulator handle\n");
+> -			return -ENODEV;
+> -		}
+> -	}
+> +	struct regulator *reg;
+> +
+> +	if (chip->vbus_reg)
+> +		return 0;
+>  
+> +	reg = regulator_get_exclusive(chip->dev, "vbus");
+> +	if (IS_ERR(reg))
+> +		return PTR_ERR(reg);
+> +
+> +	chip->vbus_reg = reg;
+>  	return 0;
+>  }
+>  
+> @@ -224,7 +225,7 @@ static void max_tcpci_put_vbus_regulator(void *data)
+>  {
+>  	struct max_tcpci_chip *chip = data;
+>  
+> -	if (!IS_ERR_OR_NULL(chip->vbus_reg))
+> +	if (chip->vbus_reg)
+>  		regulator_put(chip->vbus_reg);
+>  }
+>  
+> @@ -244,7 +245,12 @@ static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, boo
+>  		 * Regulator is not necessary for sink only applications. Return
+>  		 * success in cases where sink mode is being modified.
+>  		 */
+> -		return source ? ret : 1;
+> +		if (!source)
+> +			return 1;
+> +
+> +		dev_err(chip->dev, "Failed to get vbus regulator: %pe\n",
+> +			ERR_PTR(ret));
+> +		return ret;
+>  	}
+>  
+>  	if (source) {
+> 
+> -- 
+> 2.56.1.839.g22a8290db9-goog
+> 
 
 -- 
 heikki
