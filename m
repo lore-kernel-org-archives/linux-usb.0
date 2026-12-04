@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392429;
-	b=BbFLs3CNFcp++JDyJCB9Z09vhVth7LlDKF9O7/De3k4nAJCdHxKUtC2Shq6y0fetcXqL
-	 8V8VCxdDC6L/Qhj4D+GNGNv7dE6PKuHiiF0Q6mOBj9jEB6oVtYtIqndU6fouTY7F6FG1I
-	 +J7Ne6zxvWAjGnlMRwC9DbkpSjIfVn3+lYRN7dIb1gDE2Z46PEOaOihF/yqbl/OReDEAJ
-	 OiVSIpgswwHb8uXNPkWTcC4oZkYawWZ5i+n7C6Pk5c5A6WBVXiRmCBzqbxWH8Wafa+cWU
-	 aZlX8D/1C0xY2HSgOw+/xB9ydLTGgRdJA0HtlZZx9OiwaDDiI7DhLX8AVvanMNiFkrw==
+	t=1796392480;
+	b=uxhpEysmf/BZ8UzDXfguM4cg1mg9MfnZxCdK7QYZos5nmv4EhwlYnKQ6mlWIUgpwYOLr
+	 2rSByfA6I5/rFLanQZy748i2splFW0C8+Byq+6U5E1j7LvCEXRv+SO/2DTmj7iVBF9KUD
+	 YotRZFojbm1kwmgwOxjhFTRvsp4wIKjBqYGmGrjsn9QRX4pEMhBUZjoXFiyIq6m6b/+B5
+	 wFBVf45yHayZcSJJQmDm7jFMqX19K/ct5os+vZC3h4woQesuZQ0gDIoiq3Of3AOvVFgn0
+	 39/+SfxSM5xjgcAaxAcGtg95t7gumj5pl+iX3zAYwmqPqFplo5GQvQhQ+pB3mEnZdmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392480;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=AFC7RY6DtiLAvAmBt/eGS9DtIHpo8/KIA241VwFsQoA=;
-	b=ewTIHGIEmyUbYTprTj2Ors7mRZKoZVAU9P5zYOTx7w+OQQk1pby627zW8b76F6dkLB0u
-	 ZNAoftZ6Fc4iDKDLBEEnu8D2ieWfdgJWOISpf9u6YZzEqkG3PCa7zF1NeDOGJYZfnnwa1
-	 hBaaLkuSGFknwDnJFCm/F+b3YXsNXdcGC+kSG+ai0vUUMYxMXDuJdqOOP+2u01EWcY4R8
-	 IJaRPM3ZPgF252wRNTiT3a0NEGf2k5pr9FTqZoADoDE7CZjL/0ZZuWX9bmQg/6H5xs3gA
-	 k75RGaMw4AymUNm5LAUJbswKpxujZwiRog5A05H1MAH/k25+WN/YVh4g19jhIhFDtZA==
+	bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
+	b=FvHh8loNidSL8AQ5uwCl2ppYWl/A7CpEot3MUZNRSJMdPS46BL3zUYBWfo6PX+NJ6xr9
+	 C2Y/6y13hO23a3grjTVMPfGPOd0WCD8w5/X7CpxiZ5TZe9PTRCLLxMKRJz5qwiOgC354f
+	 P/6mA5DDQEMjVjasxbEsC4t5id8TYClMKloeSE8OaiZt0R965cvJoDbEZV0GyTxb9EGN3
+	 ojSzoVcrAEgM/3soLy7LVjGHwSBdtzNidMsWo8o1ZSVRE223nIn9Y1jtNu2PUQ8KDR/DK
+	 mMl1Yg/FYLQcbMNymUeF0s5d5EtCPTEZurht3tjCFaRSD6uy6gGLalrmN1QY7kRUyhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=csTQxm4O;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E6D606A333
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 13:53:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E6D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0DE606A681;
+	Fri,  4 Dec 2026 13:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0DE606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=csTQxm4O
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796392429; x=1827928429;
+  t=1796392480; x=1827928480;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=AFC7RY6DtiLAvAmBt/eGS9DtIHpo8/KIA241VwFsQoA=;
-  b=csTQxm4Ois5P9d9h0UhB3LL9lOf7WFSdA5QUsyCPScZoXfArs4i7Zbkv
-   6+pJAy/ycb1tYPPTl/Mj53is2gxuiey2+3f9wAmlqS2QziwcFtc0yEj55
-   VaY7CFqRGk9U6WeXn2rZ06YUhGM3qcdgq2gNt3W+KV74U6PsM1USf5Xsc
-   UB18t0ax8xQKKB3j8LKSN23oFvhT5BS/yML+E0N+CTq+xB2NQtdi8vfAj
-   2yNNHuZzwpFJ3tYEIeCYBBp/7NolQRJoQLJkYBZoTQtWLtc+ulfg+pBVz
-   GaPTLS0aE17XbJ4tkMMcIqdd9xJiGzh0f84SkVUu9CvW8YERqeIcYP41r
+  bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
+  b=FjatKdSVpJyRiGygz0DsGSUwp2DI9IbRi9OFwAqlkquV4LEOq2CeHmvI
+   8oeeQmx1fyOdsdg4CZqwy4BPQcXQvo1wWk9RlOFDyvB1C28pnrnHye3i7
+   56x6TH8xkq4reGYlyngnFCnPCnOFndWkO7+5uerhBYHTxw1dJlKDQDQxn
+   3hs/BqTUxzvbPe4ZDOHhbN/AOQHMU4yGxMrmrHVzvXCcS7kajkNcThw/k
+   t0jl4NhSFlF9sOA7INuEFPxmLWO+6iGyUgpQOmOuvlVdIuXJnT/SF9Jqt
+   p1mi4KSzfeuphZTh7V7Vnq0N2dcv14U20xUJ8XXP/jCm0+jVP8gYqiVkh
    g==;
-X-CSE-ConnectionGUID: mEJC3LijTQmiQYhBo/L65Q==
-X-CSE-MsgGUID: dJL92cwoS0ibL7FNgT4Aeg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5391062"
+X-CSE-ConnectionGUID: 1T2k6vIyTWCxSSNXFrZ+FA==
+X-CSE-MsgGUID: ClPUkNwAR0mn1FF2u5/Emg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5289675"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5391062"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:53:48 -0800
-X-CSE-ConnectionGUID: a/kFHvNiSbasehlJqzvVyA==
-X-CSE-MsgGUID: qgW2uIN2SvWFlmGyAmJYRQ==
+   d="scan'208";a="5289675"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:54:39 -0800
+X-CSE-ConnectionGUID: 6XsFg+4/T0e5yKGCpvhUAw==
+X-CSE-MsgGUID: 2z+9342QT6ieubAgZKbrzw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15731909"
+   d="scan'208";a="14204003"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 04 Dec 2026 05:53:47 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 04 Dec 2026 05:54:37 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id DF8EF98; Fri, 04 Dec 2026 14:53:45 +0100 (CET)
-Date: Fri, 4 Dec 2026 14:53:45 +0100
+	id 61BE698; Fri, 04 Dec 2026 14:54:36 +0100 (CET)
+Date: Fri, 4 Dec 2026 14:54:36 +0100
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	Praveen Kumar Thuppa <pthuppa@qti.qualcomm.com>
-Subject: Re: [PATCH] usb: typec: ucsi: Do not override an active alternate
- mode with USB mode
-Message-ID: <axLF6V34k3Qfltha@black.igk.intel.com>
-References: <20261203-sm8750-dp-issue-v1-1-a519848958ad@oss.qualcomm.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: hd3ss3220: select REGMAP_I2C
+Message-ID: <axLGHLbErGlc0AYY@black.igk.intel.com>
+References: <20261203033012.56278-1-hppiscas@163.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,74 +82,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-sm8750-dp-issue-v1-1-a519848958ad@oss.qualcomm.com>
+In-Reply-To: <20261203033012.56278-1-hppiscas@163.com>
 
-Hi,
-
-On Thu, Dec 03, 2026 at 12:13:10AM +0530, Krishna Kurapati wrote:
-> From: Praveen Kumar Thuppa <pthuppa@qti.qualcomm.com>
+On Thu, Dec 03, 2026 at 11:30:12AM +0800, Pengpeng Hou wrote:
+> HD3SS3220 initializes an I2C regmap in probe. Select REGMAP_I2C so that
+> enabling the driver also builds the transport that provides that
+> initialization.
 > 
-> ucsi_partner_change() switches the port to USB mode whenever the
-> connector status reports a USB partner. An alternate mode can be entered
-> through a path other than the UCSI alternate mode negotiation, for example
-> pmic glink altmodedriver that programs muxes from firmware events. UCSI
-> does not know about such an alternate mode, so a partner change handled
-> after it is up takes the muxes back to USB.
+> The issue was found by our static-analysis tool and manually reviewed.
 > 
-> On SM8750, when the Qualcomm PMIC GLINK altmode driver enters DisplayPort,
-> the USB mode update from ucsi switches the wcd939x-usbss mux, which carries
-> the DisplayPort AUX lines, away from DisplayPort shortly after the hotplug
-> handling has read the sink capabilities and EDID successfully. The next AUX
-> read times out with -110 and link training never runs.
+> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+
+> ---
+> Changes since v1:
+> Mark the fix for stable, as Heikki requested.
+> Previous version: https://lore.kernel.org/r/20261130125841.77570-1-hppiscas@163.com
 > 
-> The check cannot be done in UCSI or in the driver that entered the altmode,
-> as neither knows what the other did. It is done in the mux layer, where the
-> state is applied. Record in struct typec_mux_dev whether the last state
-> accepted by the set callback was an alternate mode, and add
-> mux_set_unless_altmode and set_mode_unless_altmode, which behave like
-> typec_mux_set and typec_set_mode but leave mux devices that are in an alt
-> mode untouched and report success for them. Use the latter for the USB
-> mode update in ucsi_partner_change(). This also applies to alt modes that
-> UCSI entered itself: a later USB mode update from a partner change no
-> longer takes them back to USB. Any other accepted state clears the record.
+> Codex assisted with patch preparation and the changelog.
+> Current review: Codex (Assisted-by: gpt 5).
+> Static review only; this revision was not built.
 > 
-> Hold a per mux device mutex around the set() callback and the update of the
-> record, so that the check cannot interleave with an alternate mode entry
-> coming from another path. Give every mutex its own lockdep class, muxes
-> such as wcd939x-usbss forward a state to a downstream mux from their set
-> callback and must be able to nest.
+>  drivers/usb/typec/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> Ports without an active alternate mode get the same states and error
-> handling as before; the set() calls are now serialized per mux
-> device.
+> diff --git a/drivers/usb/typec/Kconfig b/drivers/usb/typec/Kconfig
+> index 2f80c2792dbdaf8bc7e161924326eb9230569a76..98c7aa25545b69157f86e21f5aea14f6ae2b1a6d 100644
+> --- a/drivers/usb/typec/Kconfig
+> +++ b/drivers/usb/typec/Kconfig
+> @@ -81,6 +81,7 @@ config TYPEC_HD3SS3220
+>  	tristate "TI HD3SS3220 Type-C DRP Port controller driver"
+>  	depends on I2C
+>  	depends on USB_ROLE_SWITCH
+> +	select REGMAP_I2C
+>  	help
+>  	  Say Y or M here if your system has TI HD3SS3220 Type-C DRP Port
+>  	  controller driver.
 > 
-> Signed-off-by: Praveen Kumar Thuppa <pthuppa@qti.qualcomm.com>
-> Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-
-There's something wrong with the flow of things here. It sounds like
-the PPM on this system is not aware of the connector state when this
-pmic alt mode driver handles the mode entry. That would be really bad
-situation, because the PPM really should always know the connector
-state.
-
-On most systems UCSI is not taking care of the actual mode entry. It
-only reports what ever the PPM/FW says. So it really should not matter
-if something else, like the pmic alt mode driver, actually enters the
-altmode. In that case the UCSI driver should just get the appropriate
-connector change event telling what has happened.
-
-It is then up to the mux layer/drivers to know how to handle the
-information that's coming from UCSI - filter/ignore it when the pmic
-driver has already told to switch to DP (or what ever) mode, or only
-get the commands from the UCSI (don't program the muxes from pmic alt
-mode driver at all).
-
-So why is the PPM not getting the information about the mode entry
-when the pmic alt mode driver has taken care of that?
-
-Which component is the PPM on this platform?
-
-Thanks,
+> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 
 -- 
 heikki
