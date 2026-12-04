@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392480;
-	b=uxhpEysmf/BZ8UzDXfguM4cg1mg9MfnZxCdK7QYZos5nmv4EhwlYnKQ6mlWIUgpwYOLr
-	 2rSByfA6I5/rFLanQZy748i2splFW0C8+Byq+6U5E1j7LvCEXRv+SO/2DTmj7iVBF9KUD
-	 YotRZFojbm1kwmgwOxjhFTRvsp4wIKjBqYGmGrjsn9QRX4pEMhBUZjoXFiyIq6m6b/+B5
-	 wFBVf45yHayZcSJJQmDm7jFMqX19K/ct5os+vZC3h4woQesuZQ0gDIoiq3Of3AOvVFgn0
-	 39/+SfxSM5xjgcAaxAcGtg95t7gumj5pl+iX3zAYwmqPqFplo5GQvQhQ+pB3mEnZdmA==
+	t=1796392805;
+	b=N7oc1kRzwHd9VzJ3pLcnPSJIye+35rDIHbACHPaMNA1AqcuBj1VgjnADMcRhfgtIwdyA
+	 RlFDmGdjfviQNpNGuONP5HBFrGKf/o5EQ5ceFu4XK1kcAp/WUxM1nYmCh4Lu4xzJh87RW
+	 QosRgcveiMFEh9THVAm7WMkqXrJhxAcLE79c/HoouLn4rhiLB8kO8inqgJBoPzfXDSCGG
+	 4cGnV+WrhKf9t2Fh1ts3sq3CTVyMGft5X1UdsBXPTl0tYFxPOsR3O3zTvXqRXzaYwTVtZ
+	 E+DRt2Mnq0NSRGzZjY3ZIS3gtJhX5ak5n8ZEH7McnqbdrSxEiGadRQN/3mX75EsW9IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392480;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
-	b=FvHh8loNidSL8AQ5uwCl2ppYWl/A7CpEot3MUZNRSJMdPS46BL3zUYBWfo6PX+NJ6xr9
-	 C2Y/6y13hO23a3grjTVMPfGPOd0WCD8w5/X7CpxiZ5TZe9PTRCLLxMKRJz5qwiOgC354f
-	 P/6mA5DDQEMjVjasxbEsC4t5id8TYClMKloeSE8OaiZt0R965cvJoDbEZV0GyTxb9EGN3
-	 ojSzoVcrAEgM/3soLy7LVjGHwSBdtzNidMsWo8o1ZSVRE223nIn9Y1jtNu2PUQ8KDR/DK
-	 mMl1Yg/FYLQcbMNymUeF0s5d5EtCPTEZurht3tjCFaRSD6uy6gGLalrmN1QY7kRUyhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392805;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vLLTkl5BNT1EWjBgi8nIenoLVT71xvCIYTCpUt/PA74=;
+	b=sfqkTJfIZXhB//IGzcoONpCtU5Twi8mROWGlEsfD6vpw2w4on9u5nz/M1eFe4a5A5/s4
+	 t5a/NeU7rWduiFsEmn48s/di152DKwziW3GigFNgYJAli5pIs9hBlT0Sg2TAnEkDL5ktS
+	 jqQ2o0/SG/w2+liV3/VUjV+sS//cWNN6EqkknZtUH+KmDv4OecTOVPCwsoAChTFgLbQGh
+	 uyjCEj8iKh3MFxIo3huwgG/cwbrdoPrLHgK5gBWX1NQbamGJVjLFxiVptQ0ZHA0JFPZFC
+	 QcSz4c7rPMDNePUtJF1xO/XdficJmg2YKw16Ll/xeGVkGH6ipYP5qhvxy1crg+6ucLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZnsvnCC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0DE606A681;
-	Fri,  4 Dec 2026 13:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0DE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE62606A688;
+	Fri,  4 Dec 2026 14:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjatKdSV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796392480; x=1827928480;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1SHykuOC2gw+xtHWWbpJLYL4PQwM6MWl2vYGLFYT/Rc=;
-  b=FjatKdSVpJyRiGygz0DsGSUwp2DI9IbRi9OFwAqlkquV4LEOq2CeHmvI
-   8oeeQmx1fyOdsdg4CZqwy4BPQcXQvo1wWk9RlOFDyvB1C28pnrnHye3i7
-   56x6TH8xkq4reGYlyngnFCnPCnOFndWkO7+5uerhBYHTxw1dJlKDQDQxn
-   3hs/BqTUxzvbPe4ZDOHhbN/AOQHMU4yGxMrmrHVzvXCcS7kajkNcThw/k
-   t0jl4NhSFlF9sOA7INuEFPxmLWO+6iGyUgpQOmOuvlVdIuXJnT/SF9Jqt
-   p1mi4KSzfeuphZTh7V7Vnq0N2dcv14U20xUJ8XXP/jCm0+jVP8gYqiVkh
-   g==;
-X-CSE-ConnectionGUID: 1T2k6vIyTWCxSSNXFrZ+FA==
-X-CSE-MsgGUID: ClPUkNwAR0mn1FF2u5/Emg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5289675"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5289675"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:54:39 -0800
-X-CSE-ConnectionGUID: 6XsFg+4/T0e5yKGCpvhUAw==
-X-CSE-MsgGUID: 2z+9342QT6ieubAgZKbrzw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14204003"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 04 Dec 2026 05:54:37 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 61BE698; Fri, 04 Dec 2026 14:54:36 +0100 (CET)
-Date: Fri, 4 Dec 2026 14:54:36 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: hd3ss3220: select REGMAP_I2C
-Message-ID: <axLGHLbErGlc0AYY@black.igk.intel.com>
-References: <20261203033012.56278-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZnsvnCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF7B1F0092C;
+	Fri,  4 Dec 2026 14:00:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392804;
+	bh=vLLTkl5BNT1EWjBgi8nIenoLVT71xvCIYTCpUt/PA74=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CZnsvnCC3+LtbGA9IjofD5sLtiiLeQ2peRURv/BIjZt1bcbdj+sTa8Bw4r64NvaMo
+	 87Pk54/wDEO31uemVsqM52Fw5qRq99nb50iQfjZUQ1sSVqns3fd/uEwhODrGhx+Q75
+	 QDpFW7REyK6j/SloZFD1bxsb0EqaGXqh7miIGPumUIFAsgVKBeEJP5izmdqsRK3vi4
+	 OVP2CI01ZLu9wN5P80Xb5J62n0dj4sUHygWPj6VqTXh4ZSHW3rLqluQi7LILWyAO0a
+	 XjmkwvKd8+TCqKrXiYpcSdNSbgqzKg2+r4k6B+xzI8wF3X/2BdCGypFGzEpzB4o8qg
+	 AuUtsk8qygMGw==
+Date: Fri, 4 Dec 2026 08:00:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Message-ID: <20261204140001.GA2776069-robh@kernel.org>
+References: <20261125083736.50606-1-minda.chen@starfivetech.com>
+ <20261125083736.50606-2-minda.chen@starfivetech.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,47 +63,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203033012.56278-1-hppiscas@163.com>
+In-Reply-To: <20261125083736.50606-2-minda.chen@starfivetech.com>
 
-On Thu, Dec 03, 2026 at 11:30:12AM +0800, Pengpeng Hou wrote:
-> HD3SS3220 initializes an I2C regmap in probe. Select REGMAP_I2C so that
-> enabling the driver also builds the transport that provides that
-> initialization.
+On Wed, Nov 25, 2026 at 04:37:34PM +0800, Minda Chen wrote:
+> Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
+> controllers which are not connected to a USB PHY. Each of them is
+> connected through a PHY adapter to a port of an xHCI controller that
+> is exported to the server host over PCIe. The adapter has its own
+> register region that software has to program.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> Describe the adapter register region as an optional second "reg"
+> entry and add "reg-names". The DRD controllers keep a single
+> register region.
 > 
-> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-
+> The adapter is only present on the device-only controllers, so
+> restrict dr_mode to "peripheral" when the adapter region is described.
+> 
+> Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
 > ---
-> Changes since v1:
-> Mark the fix for stable, as Heikki requested.
-> Previous version: https://lore.kernel.org/r/20261130125841.77570-1-hppiscas@163.com
+>  .../bindings/usb/starfive,jhb100-dwc3.yaml    | 37 ++++++++++++++++++-
+>  1 file changed, 35 insertions(+), 2 deletions(-)
 > 
-> Codex assisted with patch preparation and the changelog.
-> Current review: Codex (Assisted-by: gpt 5).
-> Static review only; this revision was not built.
-> 
->  drivers/usb/typec/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/typec/Kconfig b/drivers/usb/typec/Kconfig
-> index 2f80c2792dbdaf8bc7e161924326eb9230569a76..98c7aa25545b69157f86e21f5aea14f6ae2b1a6d 100644
-> --- a/drivers/usb/typec/Kconfig
-> +++ b/drivers/usb/typec/Kconfig
-> @@ -81,6 +81,7 @@ config TYPEC_HD3SS3220
->  	tristate "TI HD3SS3220 Type-C DRP Port controller driver"
->  	depends on I2C
->  	depends on USB_ROLE_SWITCH
-> +	select REGMAP_I2C
->  	help
->  	  Say Y or M here if your system has TI HD3SS3220 Type-C DRP Port
->  	  controller driver.
-> 
-> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> index fbabe99e9d5c..3ebf39616bd1 100644
+> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> @@ -10,17 +10,50 @@ maintainers:
+>    - Minda Chen <minda.chen@starfivetech.com>
+>  
+>  description:
+> -  The USB DRD controller on JHB100 BMC SoC.
+> +  The USB DRD controllers and the USB device-only controllers on the
+> +  JHB100 BMC SoC. The device-only controllers are not connected to a USB
+> +  PHY. Each one is connected through a PHY adapter to an xHCI port that
+> +  is exported to the server host.
+>  
+>  allOf:
+>    - $ref: snps,dwc3-common.yaml#
+> +  - if:
+> +      required:
+> +        - reg-names
+> +      properties:
+> +        reg-names:
+> +          contains:
+> +            const: adapter
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        dr_mode:
+> +          const: peripheral
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +        reg-names:
+> +          maxItems: 1
 
--- 
-heikki
+Most of this isn't needed. If reg-names doesn't contain adapter, then 
+the size can only be 1 entry. If it does, then the size can only be 2 
+entries. So the only part of the then/else needed is 'dr_mode'.
+
+Rob
