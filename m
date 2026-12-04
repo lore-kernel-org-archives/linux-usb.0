@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378950;
-	b=Ur2qBvsJhCRwPoS2FU/a2KORAo7hiBuB8NHviqda2SuBCNGJ8/xOc0MVQC+ehMPlM7Y7
-	 Zg1wHtGMAbUPEF8gVaXnS9ZzGiP2Qe41EXOQJTGJgpRO7t45tu0GxDdNdwZRmEvc4P0J1
-	 EnPYZY3i3F0nmroThVgOjSg5hLZhn3DkLDkG6wXB7+RiLYiUhE3vpfP4SqAoUeks+ZEss
-	 ZmanD4H84+ghR9XFlXLA/IVbyjmHuB/6jSY6pv+y/zXcTHLg3l+VC8Lh8KvV4ETHChIkK
-	 bE8jEcpeNcdndMU55mPLMrlX7sbI9A7JoaJZ4OkOTHQqdkg6nxNuK3QZt+34xB59AMA==
+	t=1796379004;
+	b=i9r5MmrJ3ARiu/4iblRBtGdHWat/qlreMEQk28DZ/9mfho0jaFzFb3Ln1MEu1D8FAwDQ
+	 9d4cJ+kWYXa2i6LHLPBEldFJLArAoaweogiJQ6LcvN4XwUBaR6HE1SGSg4D6MxdYBVJ0T
+	 eEODa6d4fzjq+NEOSkvE6ARfC+Rv0ANRYjyAw6ycEbDZpRyM0IRNupsULm+VaftUxJ1cL
+	 2yeuC+hj04X6at8f3XARye324z113/rkPENxPlc2zGLayhjRujT7mEuAfhKL8glXaZ4DG
+	 APjs5JVxowsDj6JjbE77OqJDJAZRz0eSBSw6A2H5Xtm4TWPAgfPXgBK8CV+TmJwby9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j0DZLXa8gzXwy/KIRZu/XTXM9BMoUaCyXQ+odhDjd8U=;
-	b=ZKVkgK5iK9KS13CuaZM0wxAubuW6cVv3jJ7F47rq/McER6eVk5RIB7NIN2O3HeaymLTi
-	 X3A+Xid9w1Tg0vvYxBOg2Zz+z+0Y76Tkix8UbqFR9xEl3htYa6Gcck4mOSNRRkkh8VWNu
-	 UBL7eyl0unNzoQ03hKxLTYj/vA4Qe8urgVjw48/zLiEQziu2+SmO4UStvwqIJxattyVXE
-	 aZDuhLVJnXlZvllnWQ3zzA2TsKUHkxP2B2LX+DFq/5URbEVp6yXO54UHcQ0E5n6tZpnNE
-	 uMcbHbr2nUUylVYhqIKX1Byvd7AgiTeiYuUTP3zdsQv8lQxUqVynq+ebX9oPrDzeamQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379004;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
+	b=39CZ1msL5uWKykz5GS9EAarY3qi6ZsiH5d4EEFTFmrssZ4YJMdnMK2zhTa7s309tps/z
+	 csZJp91VbJuUaPMk5GTanuNrBz4O4d2nLIpKqww7i1hVKtmLjraMRVLF5vzl6AlgmvvkZ
+	 Rus8UUIvWJaVY9ElQFfIaEVG3zYNeq3Tz1RF1b7dhx3UdPiWUg4Oq3T4l/4L+a6DsdCxc
+	 9cblhB8haxmyu2rt5dYRw3wtXWCsVuUKDtlUz8/aUYNoNO390X+anTQS7iHFfuZU2zJv6
+	 ErqGayWJ6yuzlkashVZG/0O2TdLR4mzcEKYON06/cjS++9P/a5rNq7bHTqDd+SnDj5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRjVTt3W;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC2C606A32F
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 10:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC2C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2C3606A32C;
+	Fri,  4 Dec 2026 10:10:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F2C3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRjVTt3W
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so1228191eec.1
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 02:09:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378949; x=1796983749; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j0DZLXa8gzXwy/KIRZu/XTXM9BMoUaCyXQ+odhDjd8U=;
-        b=xRjVTt3WKCJZS5Ky82XVGSnx6oJD0jGYTC4B2ZkErXXpS6JHBFDk3jt86bhX2TvRVS
-         aa9NZIqG2XkPi6KLSQ5eTOUvrfaT5x66gPxuMKzCqyhBpIVezBdEYlFeb3aEEf7W9Uc+
-         wAk0xGZAgCGZnHWGU06YrGpTPdWK5EpJZpO5tKrO5aCXgaAULsAfyClT0wjttBHvBuLE
-         kEnL67/qforS47VmWrxNc9wTax08VWQcMFFM2XlKPnsBTkmKK0ovkAt7iTqsW0E1p3p3
-         NnaLLPuDxbURnSyGEnKctDqkdEBFx+C/iaXJC5ZpuaWOk48nE2yXlzp8wpbJO1Y+Yuh1
-         kbuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378949; x=1796983749;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j0DZLXa8gzXwy/KIRZu/XTXM9BMoUaCyXQ+odhDjd8U=;
-        b=gGjmOV1gJondM1F1D3jHB4bOiHUaiiK5UqbO0jfPQIw6US/Mwa2KlYBnYAnJPUHQhb
-         fqGfJH/spiXTZYpRp9h4vBzuVJNNR01BWQw8pjDnoKH7hr8B9rM9TQHJP+/ymGLzmZ9b
-         4b1pSpIvjcUkLCxaHPLfbRYDAwEOActlJDbKSlOR+KqApr5C+Bk8HIYBmpbrBk3QfXRq
-         mBcu8z58D8/3jvEthzL0LE63AnkbHDqT+han93VUMIAxGVOk/yyMBj487QKFSmU2NFqY
-         AS4o6CHGS6DYG4F0olQznA2/I9tfMVtaji7dNjt5RP3iQ41I9dg08TwKEb3BOO9685Re
-         mj6A==
-X-Forwarded-Encrypted: i=1; AL+hErFR6qSVNY0mzKD7IfCLeHewOzsvhaZU0xmgxEprHSfDzbmityIDwG1QC1YysYlI0yPSsZzLPdMbOdo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9S61jDaUVBo87VmpQ54ozVQD0hFmVVebhrDLODHXbN1XKy8iBk
-	b2KCH2ssOmlESmWWSxsJD6PxvKdfWwfSCvqUGwiYsP5L8bWlmI7Z2Yby
-X-Gm-Gg: AZFdTZd7Xj93Z6lnSixdpLhGNP3oUVzUlaodjopLe8yObIXf9vINXlUo8XG6I78+YmY
-	8WCn0YFyJmXN7OSMFYPRrqDmeGDfoBU00LsRZl8SASCet3Fgk7NEjUQ4isUD5gBk+K5zyyw7hbx
-	MBkvsyF47oSCR8ZD22n2eY07HVBud1fCU7cGQvJ2L2NqzsTNf+ygE83hLCdbb4uBOZ4sWSRaagg
-	NCnqC7WAX9DGjrYsTOCHvzaNunpQvKt7rOrTAYQWrSYjDvr0MYQXWdqk2nCSj81d3D4lEmaRfya
-	2FKcojTrHNUbZWOmsN7LSBkWMsOhdrHSvMZFcq6pAU/34uUUvq4HjWREXDjWBISWMgSheDzrLAX
-	qA5NFGua2fMtW40QaPk9+/XAsKTJSj3QTvD2HChYSRYXHOvk3xYZekz8OE4oyCzy0qTEH4ITTvF
-	79qDFxivyCRQzDcFP0TqfSjudzC0i8ew2a5pOx5kCvKaglJ1+yJaRAkH+uNKJp0fbi1L3XrXI8O
-	t5+9VY2+8rH4yD5FgSPwFVu64BsmWoFhvZEaPt6EtPD/6oPgSEnZ/17VTtih20jGcZLQtV7SuPg
-	agee6VTjwXsfZ+7hG1wj220aqYGe9AtkHxg5unUlwJqFJNVCEIDaTyOSfG6WoNDPUtrkDHlk31x
-	7ZOGsBeLzR60yukJ+Ss7KxPwI374yjkNdjkDXmbtNriCyazVVPxKhfGSiNK51ZwVsb5KPJQ==
-X-Received: by 2002:a05:693c:881b:10b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-3875211c1a9mr1731377eec.24.1796378948852;
-        Fri, 04 Dec 2026 02:09:08 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:8d94:d81a:c8e8:49d9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm6358648eec.15.2026.12.04.02.09.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:09:08 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: typec: tcpci_rt1711h: unmask alerts before registering the port
-Date: Fri,  4 Dec 2026 07:08:47 -0300
-Message-ID: <20261204100847.45323-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796379004; x=1827915004;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
+  b=EVkUY2atFYtP6PQbUO35GyykMRo3ggajHFrBz79nvA34Wr49/uNEqZev
+   7XH8KZfwVc9vXmX5WtjZkg0UyHFsxmMtszQzaTTg4QVNlil1jo04Thqko
+   UiTz3pgoUqKCBADic7t3oKRrFL4EHzwJORDmb/+PdSrX9xjP/FadSXy+f
+   6ywSseZhEseO4af3tr2BLNRu2TVReEaUKyoN2X5l4FmjPkfVUQRO7uc93
+   axPYpV0CVtQNUFM4M286lMsRJ3RY5Zon/5bdlEl9pS/U821/DbjpYXyef
+   UlsyNoldqhRjTieeCh3O9xuKog3fJfftrqItUF/wqM4cBC6kdtQUbygtp
+   Q==;
+X-CSE-ConnectionGUID: 5S/URsHWRFqQokq6hkcVFw==
+X-CSE-MsgGUID: 2lUvIIAHR9+j8bGd2Ix+vA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374459"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5374459"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:10:03 -0800
+X-CSE-ConnectionGUID: uDXNhtHOTxi8/xP041Ed6Q==
+X-CSE-MsgGUID: fbuOnoc0RGOFKYaW6QTJPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14620088"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa010.fm.intel.com with ESMTP; 04 Dec 2026 02:10:01 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 55BDF98; Fri, 04 Dec 2026 11:09:59 +0100 (CET)
+Date: Fri, 4 Dec 2026 11:09:59 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: iasnezhkov@gmail.com
+Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
+	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
+ unregister under sw->lock
+Message-ID: <axKRdxbxbLXY5ytH@black.igk.intel.com>
+References: <20261130154304.90482-1-iasnezhkov@gmail.com>
+ <20261130154304.90482-3-iasnezhkov@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,74 +83,130 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130154304.90482-3-iasnezhkov@gmail.com>
 
-rt1711h_probe() masks all alerts before tcpci_register_port() and only
-writes the real mask after devm_request_threaded_irq(). TCPM starts
-looking for a partner several milliseconds after the registration
-returns.
+On Mon, Nov 30, 2026 at 03:43:06PM +0000, Ilia Snezhkov via B4 Relay wrote:
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+> 
+> usb_role_switch_set_role() and usb_role_switch_get_role() check
+> sw->registered outside sw->lock, while usb_role_switch_unregister()
+> clears sw->registered without acquiring sw->lock.
+> 
+> A consumer can observe sw->registered == true, be preempted before
+> acquiring sw->lock, and still invoke sw->set() or sw->get() after
+> usb_role_switch_unregister() has returned and the provider driver has
+> torn down its state. Likewise, an in-flight callback already holding
+> sw->lock is not drained before usb_role_switch_unregister() returns.
+> 
+> Move the sw->registered check inside sw->lock in both
+> usb_role_switch_set_role() and usb_role_switch_get_role(), clear
+> sw->registered under sw->lock in usb_role_switch_unregister() so new
+> callbacks are rejected and in-flight callbacks finish before teardown
+> proceeds, and document the lock-ordering contract on
+> usb_role_switch_unregister().
+> 
+> Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+> ---
+> Changes in v3:
+> - Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
+> - Move the AI coding assistant note below ---.
+> 
+> Found and drafted with an AI coding assistant.
+> 
+>  drivers/usb/roles/class.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+> index edec139..ce23e95 100644
+> --- a/drivers/usb/roles/class.c
+> +++ b/drivers/usb/roles/class.c
+> @@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+>  	if (IS_ERR_OR_NULL(sw))
+>  		return 0;
+>  
+> -	if (!sw->registered)
+> -		return -EOPNOTSUPP;
+> -
+>  	mutex_lock(&sw->lock);
+> +	if (!sw->registered) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
 
-The ET7304 (RT1715 compatible) does not latch a CC status change in
-TCPC_ALERT while its mask bit is clear, and setting the bit later does
-not bring it back. If the partner shows up before the mask is written,
-CC_STATUS has the Rd but no alert is pending. TCPM stays in
-SRC_UNATTACHED and VBUS stays off until the cable is replugged.
+Sorry, I failed to notice this before, but with guard(mutex) you can
+avoid adding the label.
 
-On a Radxa Cubie A7Z (Allwinner A733) with PREEMPT_RT, a source-only
-port and a sink attached at boot, 6 of 12 boots ended like that. In each
-of them the mask write finished after TCPM started driving Rp, and in
-each of the other six it finished before. With this change 0 of 12
-failed.
+        guard(mutex)(&sw->lock);
 
-Write the mask right before the registration, so the setup before it
-still runs masked, and drop the write after the interrupt request. The
-interrupt is still requested after the registration. It is level
-triggered, so an alert raised in between is handled once it is requested.
+	if (!sw->registered)
+		return -EOPNOTSUPP;
 
-Fixes: d6b82dafd17d ("usb: typec: tcpci_rt1711h: Unmask alert interrupts to fix functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
----
-v2: rebase on usb-testing, as Greg asked. The context in probe() changed
-    (cable_comm_capable); the diff is otherwise the same.
-    v1: https://lore.kernel.org/r/20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com/
+>  	ret = sw->set(sw, role);
+>  	if (!ret) {
+> @@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+>  		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
+>  	}
+>  
+> +out:
+>  	mutex_unlock(&sw->lock);
 
- drivers/usb/typec/tcpm/tcpci_rt1711h.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Then just drop that mutex_unlock().
 
-diff --git a/drivers/usb/typec/tcpm/tcpci_rt1711h.c b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-index 0fc583077078..a5688876a06a 100644
---- a/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-+++ b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
-@@ -338,6 +338,15 @@ static int rt1711h_probe(struct i2c_client *client)
- 	chip->data.set_vconn = rt1711h_set_vconn;
- 	chip->data.start_drp_toggling = rt1711h_start_drp_toggling;
- 	chip->data.cable_comm_capable = true;
-+
-+	/*
-+	 * Unmask alerts before TCPM starts looking for a partner. The ET7304
-+	 * does not latch CC changes in ALERT while its mask bit is clear.
-+	 */
-+	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
-+	if (ret < 0)
-+		return ret;
-+
- 	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
- 	if (IS_ERR_OR_NULL(chip->tcpci))
- 		return PTR_ERR(chip->tcpci);
-@@ -353,11 +362,6 @@ static int rt1711h_probe(struct i2c_client *client)
- 	if (ret < 0)
- 		return ret;
- 
--	/* Enable alert interrupts */
--	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
--	if (ret < 0)
--		return ret;
--
- 	enable_irq_wake(client->irq);
- 
- 	return 0;
+>  	return ret;
+> @@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
+>   */
+>  enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+>  {
+> -	enum usb_role role;
+> +	enum usb_role role = USB_ROLE_NONE;
+>  
+> -	if (IS_ERR_OR_NULL(sw) || !sw->registered)
+> +	if (IS_ERR_OR_NULL(sw))
+>  		return USB_ROLE_NONE;
+>  
+>  	mutex_lock(&sw->lock);
+> +	if (!sw->registered)
+> +		goto out;
+>  
+>  	if (sw->get)
+>  		role = sw->get(sw);
+>  	else
+>  		role = sw->role;
+>  
+> +out:
+
+The same here.
+
+Thanks,
+
+>  	mutex_unlock(&sw->lock);
+>  
+>  	return role;
+> @@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
+>   * @sw: USB Role Switch
+>   *
+>   * Unregister switch that was registered with usb_role_switch_register().
+> + * Callers must not hold locks acquired by the switch's ->set() or ->get()
+> + * callbacks.
+>   */
+>  void usb_role_switch_unregister(struct usb_role_switch *sw)
+>  {
+>  	if (IS_ERR_OR_NULL(sw))
+>  		return;
+> +	mutex_lock(&sw->lock);
+>  	sw->registered = false;
+> +	mutex_unlock(&sw->lock);
+>  	if (dev_fwnode(&sw->dev))
+>  		component_del(&sw->dev, &connector_ops);
+>  	device_unregister(&sw->dev);
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
+> 
+
 -- 
-2.43.0
-
+heikki
