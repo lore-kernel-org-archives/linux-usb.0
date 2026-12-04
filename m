@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.78
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.113
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796347930;
-	b=L3Y9AgfP8zaNCBZgbwwMnILAp8TjMU3WSC6iI6aMxNmNZuNA+F+NDbUWOKMr2WuFQhXg
-	 tB/k7C/bKcitVkL02ljL6OOru9Pm9fIuHKGWEA/QTZYfb0TS5OQKWRmkA+4L4cBjeOR3s
-	 BeVJa7lhL2gLYyF7H5T1b5r/IC0k87WWLjTSoyQiBqrbJZqtJhW6yFImaLY114HiFkIQi
-	 AFcJGuX49HDUks/566cinqV5SToL7fFcLW/kc4gT1eCu7D9y/U3njd2AVABI+Pm0/tD8L
-	 WZQ5boV3aRmdUWVK6mjugbp/W/Px6E8jogKtEbcA/KvQcw2QaHRiPgvHWfHpxM6V6+Q==
+	t=1796347931;
+	b=tMBrDanRq+vuwnsR1U+byJCbBaV2UYJJfEHHgU1L/MDMIFgFCSpqBAP9lYnMpUVv4eVh
+	 hs9hKgUGF56VY/i6httsrxPL4rJhHvJMV9qsQtcBu8/RlJgLx84E712FaItDW/R6AXuEC
+	 Pe31MJZ1gy8BP8QqDrZIjqYgHSuXHbEg3pKM3cm1xYkJzRhH/C4O5EfK5No8r1AmHgoAx
+	 DSEXQgdatRGD4C8flS9PW0p/d/RQZdh0zDujulRNLtQs7IESLTE2Eti79ozMn//9N088I
+	 6ZsdyMg6hjJOONG4oAlg2ijBbzWxTFvvAsQM1FKiUw+0m1E9tbCavnNodR9wmbHltYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347931;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uJjKqjUYtUqwMwoa7fEOa3zeQzXSFZ/wHEwKDdNhXi4=;
-	b=4HA21sVjgpczfnL9UIIrEyvctYeaT7E7+cPhZA6+SZPTvOcWSEBuMnREUUNB6kPL4fBG
-	 LlS8mtrcumraVv0B91Ue6K5WX+sAqJdDUqGM2tBiZhfd+c5T1CnjzxnGxQlSUlJZkzjoj
-	 jWTeUgwAZ1/AYRK+bEJp2NUnb16Fbje9pPgytECcnWxI7BQHLEQpNV+SUfC3dGF5+i0SV
-	 6sWGo8fjsa75SKrX7sD6G9j7eYst7pqZoRb5J0grTqkpZmRTEtB7E2LUNcsGBfwVt4//t
-	 OqA7FaamreZkMzAdE6eyxgOA7Bv+72h7p1a9N1TNSqT7H+Y0IVdyhtLkF+nsi7Jb8Xg==
+	bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
+	b=T2CxFIwQOs1epJwmPFxm46LI2ZPPpUoN40yH67agKiH5IlUf4GgFtmYu+R7tjurlxzT1
+	 swPyem6Lz7QslpiufEHgWz754Ani6R4ePGpJcdFA0fSIoLADot71NaBFaca8d0IuxjDN4
+	 9xU6Gp8/xOKwsXMKSM7+QwTsDZhmCgsy1uhMw4xtgNrJbe8EqnHYamAU0pv8hC0wnG8Zp
+	 Yoqj5s6j4z0QTGIoXN26hUmlP25ZEUQa8uoSXGAwH3JoOT7lFZ0W6sy3+FWJXekdj1MVT
+	 np53dRsR9XDw5/7Wc9kv5NvUt2k5u4LK4QNz+j7GhTmocgPBe1ZdcfNMYueYMXycPgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=axiado.com;
 	spf=pass smtp.mailfrom=axiado.com;
-	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=svmebddi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.78
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022078.outbound.protection.outlook.com [40.107.209.78])
+	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=u8CdtBhi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.113
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11022113.outbound.protection.outlook.com [52.101.43.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF74606A685;
-	Fri,  4 Dec 2026 01:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF74606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B81A606A6A5;
+	Fri,  4 Dec 2026 01:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B81A606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=axiado.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axiado.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=svmebddi
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=u8CdtBhi
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hijhyzO0oZgMrMnLizObJDowL9uq8ICe5bK2NoQCMA3XZ5y+xXYkIW9A9oPFjMYE3zuL7gWIO9eVoNxgQeBctrM9bbo1mJKTmqaJFR6vSDNik49uH18gDb3BMiveN7BCGYfYzRVbGlqpn92CJiKflXOEqj+QUvaVEJT34sRK/piL20z2PRYZNPfJ221zvZSjHa0mnYoKXdIfY9pzYqGzPL4dOmylQk+1dLnhBOu65JPFl45UT2GMSEylkz4WtK1r9PMSBOLJZKbNiJMBC1v4snxow5WFOdFiIpWAM/F3nteRtyJtQX99BQyXTQzpieahAg9B+J3tz1HNZiujBPYdmw==
+ b=HECZ5bfckOGDkoVUkoMOtsX3G2miglKnbJ7HWitXcG46e2smDxduAJZcBjnEPiPl8pznx3cjQwtcWDiZkdhX+Ne48IDpHoGcUQ84u7Ncrog82V05zk0VdZ7uLoju9jMqOXLQkgjO81cJiKoXFASwf2xza4mKc5AUJHsOc9hcIczIHDKDMFaQP5a3DxF0OWWmGtLGmQwa1ELgj1OopGCalLgb5ZO8m18+jdhJDARnPezToDxs5jA/vWLVcMT5dO+Lk6rYnSiDUPJinsJBHy7Yrh1I08IzMps5DzN4i8WjGHMDKRVEY5PNmecPcRmteZkjODda7WofvOVnCGkVod+l0g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uJjKqjUYtUqwMwoa7fEOa3zeQzXSFZ/wHEwKDdNhXi4=;
- b=u/35bo81wYczudb9cghJJp63QaOQR+yU5+MKcd+alefJ0PXEtHlGnfm2B2YSjfrKnMrueBwWtrs4skHCDeOnAf5ky/bNYWGV1Hks+vHQKllJ+56wd3WX3hl4nwFtX7HzgjXiwLvlriwcWpsYN/D/gI9GQEMIKETX3I1NNDP5+zqb+v+U3spE5rMu73bP4DCAMAOz0o0s+4d0oimuZ7VHZBVrczRt0Kp3W/8dfgZZvhm7BKl5ic4g2VaSNR3Mx507Ipo50mQUHrGgP9lDor4EfAdR7IG/D3FcwL7Zsg8QBtsGR7YFTzfor2hAXxc2w5s+qz4VAXJG14HdQ1Kl1udhHw==
+ bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
+ b=sf+MuEZumDrYcr862EscLJ+ifTbvHwOO6hvjlj6lSo/Q/sti9e+s83lIQAt0aES7Qv5Y9tCf2cX42wRnzUs6+QyunA3XDlrlZd89ENk+ribmZDh8WcupjqnuTwiNc6bQtNSFggKvV8uUgpE2hEr0Rci7TdacDEf0PoAtB3AAW1ThprS/qNPL06UuSxa7UZ+G+GVQnajWJD92ao59d1BA5iBNBL+qGefasnSe4B+6XLV/R7dKCU7yBNMwR5mYLF9kEubo6F2rWCQ0Vg390KNigUeTSev8cQPixdgWY5Er09/Gz3rltU6bRDfJLPjXYz7CLVbbU85xOaSLo+NoK48l3A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  64.62.143.114) smtp.rcpttodomain=axiado.com smtp.mailfrom=axiado.com;
  dmarc=none action=none header.from=axiado.com; dkim=none (message not
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uJjKqjUYtUqwMwoa7fEOa3zeQzXSFZ/wHEwKDdNhXi4=;
- b=svmebddi3gILaeYW67R79zaXqU8sKRlqn29i2oBotELpANMnrFUvX7/PnrACqdduaHdVUA+f4rOnwLDcGZRKJBHCxSEaoElGn1qId/1UZcP27/NoxFHPMHMWibnrw4eiLwHkJBUVcg/iMSTxThBvYSC4248m5gUtgwhRdf2XjcWoP4Ax/Dj7sxtiyiGZe9joG+SBDQwT2prRuYH9ha+woJ8IBT4ed6qVZ3JOAkSXifOv1o6ZfSnVdJReiGTfbrvOAU1/Y6j4Sbfif0I5QCo7WJ4b+hZ1UJAjFaODq1SRn6d+vVxDYSzzXm3cCoykSogEMXiJchrc05wATB+6O9Fwqg==
-Received: from CH0P221CA0005.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:11c::13)
- by MN6PR18MB5543.namprd18.prod.outlook.com (2603:10b6:208:475::18) with
+ bh=r9hOykBkhOueIuyzShhwit+wRE86eBEnGHUCnGaULng=;
+ b=u8CdtBhi68K+KrKaNUJ4Rp2CuG23GC+Do0YM7FziN/xT1rLP78ZHD2qm5bQC98hPltp6BTz1dL4FKF9EvhhypSCVgcF6N6qb5Fjd9EDwattwh7kQxDJBTrfU3NvkOD3PRgkH0OR/M3CbxEE6mqVlU5vaPAi56N3K+XPKi29lJCM4JpNaPSpbIdtQs7PS39Jn5aglKrFYPLrjFS0/pTzjWlMglPedMXm2yZ1dL174MqQj+pq8ccXay0bGZ+UAweyiH6KvM+3YbXP5wU+JwKPqcN9DBj0JNZ2ody+M2YZzhv5OT+UWZoY3gMdMiuvbepnU2/gYYKg8QeafnIChew6qSQ==
+Received: from DM6PR07CA0128.namprd07.prod.outlook.com (2603:10b6:5:330::20)
+ by MW4PR18MB5063.namprd18.prod.outlook.com (2603:10b6:303:1ba::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 01:32:02 +0000
-Received: from DM3PEPF000265C1.namprd03.prod.outlook.com
- (2603:10b6:610:11c:cafe::4a) by CH0P221CA0005.outlook.office365.com
- (2603:10b6:610:11c::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 01:32:02 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 01:32:03 +0000
+Received: from DSM2EPF0000000C.namprd02.prod.outlook.com
+ (2603:10b6:5:330:cafe::a0) by DM6PR07CA0128.outlook.office365.com
+ (2603:10b6:5:330::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Fri, 4
+ Dec 2026 01:32:03 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=axiado.com;
@@ -81,16 +81,16 @@ Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
  designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
  client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
 Received: from smtp.corp.axiado.com (64.62.143.114) by
- DM3PEPF000265C1.mail.protection.outlook.com (10.167.23.182) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 4 Dec 2026 01:32:01 +0000
+ DSM2EPF0000000C.mail.protection.outlook.com (10.167.23.6) with Microsoft SMTP
+ Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via
+ Frontend Transport; Fri, 4 Dec 2026 01:32:02 +0000
 Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTP id 697E94186B59;
+	by smtp.corp.axiado.com (Postfix) with ESMTP id 757C04186B5A;
 	Thu,  3 Dec 2026 17:32:01 -0800 (PST)
 From: Petar Stepanovic <pstepanovic@axiado.com>
-Date: Thu, 03 Dec 2026 17:31:55 -0800
-Subject: [PATCH v8 2/6] usb: gadget: udc: crg: Add hardware definitions and
- structs
+Date: Thu, 03 Dec 2026 17:31:56 -0800
+Subject: [PATCH v8 3/6] usb: gadget: udc: crg: Add ring and transfer
+ management
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,7 +102,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-axiado-ax3000-usb-device-controller-v8-2-d5ff04febd4d@axiado.com>
+Message-Id: <20261203-axiado-ax3000-usb-device-controller-v8-3-d5ff04febd4d@axiado.com>
 References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
 In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
 To: Prasad Bolisetty <pbolisetty@axiado.com>, 
@@ -117,43 +117,42 @@ Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
  Krutik Shah <krutikshah@axiado.com>, 
  Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347921; l=44612;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347921; l=23214;
  i=pstepanovic@axiado.com; s=20250916; h=from:subject:message-id;
- bh=Fr9cOUAPXe4CZ3dAs5LO2x6OwxTEvtH0wwPU8knVnw8=;
- b=0j/Z5uY2eIug3qZyRGLU5tX/sGzuek+oBlyPzoO7vLjfHICTqYgR3DAoM+PwdICkA/Tz+WZ1/
- XimN2SgF7mXCVtKP78c201pysW8CT2cDlYhLWtSyNS7WASqhgfe+G7v
+ bh=myr7My0j6IAxUka1Sni5rIwSao1uuvZnrXUvE1hcukk=;
+ b=C5ImWjWyrxg274QqvPObXg1SLxnbZGv0ENc0C4q74aWA77FI4U5jsXxMt8hqNgC5Ygym6zCY1
+ 75hqC+aX/cyAqNXD8R6+LLvtAEZ/lYg1Wh1TzyxXoORLDpsz7ai5um7
 X-Developer-Key: i=pstepanovic@axiado.com; a=ed25519;
  pk=70f1UJOGT9U11ZK6o+ENXtv0I5wBE3e+Y9YWODzRsdI=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265C1:EE_|MN6PR18MB5543:EE_
-X-MS-Office365-Filtering-Correlation-Id: 27928186-2c6a-47ed-b1bb-08df51a66590
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000C:EE_|MW4PR18MB5063:EE_
+X-MS-Office365-Filtering-Correlation-Id: 985396e9-62df-4949-b4fb-08df51a665c4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|376014|1800799024|23010399003|7416014|5023799004|6133799003|261009223327099003|261009220027099003|261009221227099003|261009223027099003|261009221727099003|3023799007|18002099003|22082099003|56012099006|10067099003|261026140227099003|261022075727099003|261022113327099003|261026121527099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261021123027099003;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|10067099003|56012099006|261022105027099003|261022075727099003|261028144727099003|261022113327099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261009223027099003|261009221227099003|21046099003|22082099003|18002099003|5023799004|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	1uaJVbDwHZVGvo4p2VR/pACkhn4q5E4FMiRelX3AwknPV9xNUMqaV4IjS7iCVfCOJMC9KGS6XopJmX2bFcPfoHFKbmzR4JQzXnFI40zYmxig7oYiqxey5GRRNzzwheyPoLTeEwHYJEcVfqT/5MaGYsDSlQkJrTHbyEXEGxd89Geo0d3TAraC6eHdSwuA08a6JAvizZeeUWsbaXtjdlZeIt5z/teyaJ99FVVpwtXsrkOON520alp5MDzY3IBRjRLF3Rh9cg1Us1q5DYPZu28kUPnC4+9puobbV8XKbfjxV3KbDAU1Y9s9p8508l6kKYupXPWv7SWjgsr7IvgEH/D4azuZnurm1xvvmT32AC2VehJ0Zffd1gY8VMnK0X1OhBxhwh33RlPZQ71yYudcwN30hB51OH+S0wG0moKDxwVfhfDGb1qaYRnk1qDH/kLo1dr8DKFTsjoMxQI3eHD9ukRJfrEt8MYFsOATiz1tqRnT3dciiCtmQ+zxfZG4t6w/Btz+JLPeTeYvgdCR0peGdVhpwl6J7GdrDZTaVQOhnQ4w9DwEbkhc6wyKz8FxRuaEjvAASxmhkFXEjTilCDUcNOfFUl4CqylkGC3SVHoI8Tv57MjH6HJ0zaALahYvc/T+3cOOnxjQ2gwwyN1CGVxJ7PjpDPHtud/zB4hGImJscK+fxpnRA6Q9PyCziwqzXcbM5VwAli4J9GWA6vGiHRW123Mc6w==
+	gKZKRXGuKX9zbge0I9GQpHLauchYZkCHEQSfERkCw1fOH6IYiW5n+PaYm6suXZkwV7YBmSn7PKTWHAN9aYMZDvVINhW0iZ9Ded6lIrNwcNrVF4QrCqYKNDzOY2BeY1KHglQ7j3ISl0Cj78nYe4Evx/eduVNd/N1a5OrGvm/2Ox5HoR/fZMi8sgNMkcO9qrXxNq/yZblhNsimynffJh/cu1hzXx+/GF4z6XJgNiYPmhYtlHjVAY7gdrw1zecalXcBvTDxNo+lmjZq43hKcaiTT4DvChLLWUhawAEQ5noOnQIqGjH7mCoPKKD3fqaXuf4TKcecJ4aGifAj8/w5TYZr6TxuNdi9a0CTmNKvBmoFbXP02Hl+Dst/2Zrm9HRacainIHkernAzZhgyK+ZQLpIByCmHHOSrlkqZYhkc8mIv/lMpb11+efaPw4LksRRcDSz/XMtif+5ORxoI9fwig2lqQUGXnWHrRvtJ1f0EOx8vQ2zeLp9jrX6makRn7AqfOcRh/X8wEH/Us1cHGUGlT9b9YzcWw30WjZK4pGqX+HJhPmRHgstRMHq2YBXewedmCjX4k6iViA/lfcWGjVMeLeUClIRsVEXpvqjKT07JP2c2M0jb/npP8nSDK+fvBtjf9+axoUtdTJ1ucDyoUkjjGQo7Gtk9rRIrZL3f4tZ9024YyO3FIjE/WlYoe7124NimrMwkwMvtzMuRNi9/GlpvgjRBJA==
 X-Forefront-Antispam-Report:
-	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(1800799024)(23010399003)(7416014)(5023799004)(6133799003)(261009223327099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009221727099003)(3023799007)(18002099003)(22082099003)(56012099006)(10067099003)(261026140227099003)(261022075727099003)(261022113327099003)(261026121527099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1102;
+	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261028144727099003)(261022113327099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261009223027099003)(261009221227099003)(21046099003)(22082099003)(18002099003)(5023799004)(6133799003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	IHdQfD4Vb+paNuTR0QbVSSr3y6IPqql0mwv9hZuLU4sDR/auAQelGcedPQrt/PymlvZdNPg/X3q9oShaTpxhKg6NO+2gKTsCW7e+hKvtod0siKCw5bCQ6doALI93+N6i+CPJvf9+fcq+l533nDmGpFsbTZCOGWqzH12wC0DHUdaYpZ7e+5pX7pjtuUsDZpK0zWdYhoh8+Q1owqA9O4LkzaiSFejjEwHop+XlXwta1BWG4PXfRVk0VNnUZVQFp50TT+EOaDwpPRrnLYK1kR2xPJJhYjAjA9lIyE4dkP4WStBSMiAynTOekoA9fWyAOTCF/ScLiVzN+8NVEFq8MCwc7CjWTszLMt1QMGz1L64zede0DWM4AdgfSZemBHcU8zcqN7g5Uo7RgMLzoxpQSo1FvcJxiI6hi3JNZXw+cUSdymrQFvYJH5BCcw6QH19UxaHN
+	ZV+1c9JrF+bUMABnK+Kk5O2I4hAMaVDnJBT9J3qrjvHeTsPs4z2Szq0YplE7t0rf5H12SGaxfR7KtmnfNCeccAYahdr77v+uVN4XSWBamLlq6yD7/uG5fLquJaYluUMEsxbe1A4c13DwvB1ETUjQJuPlgqZHpyG25Rv82aL+Uih+YBjPP5/WdF/TIh8vcV5mihVafMxieqcrY2tG50+0hHyjHGW2MfOTCbBbqcSXQIJk4+mtJMmP25hFG/yI9R1O8+Wi5mBc8lLmV97giqsS4sK12rICtkWGLLw+hBFlr0piV0onUo7pWgC/K521q4Us2CLcMWbvXJKDgVN/mYKp2PwXR5wXgjgHTzoFa/D7Gu1DtfPvqIsH/xHZOKlrSa6zt0fRFu9melfoUd/Xxqqcg8HGV8r217TUfAcbJc5D1sFeJbNUvYpIHC8phIRxUsWg
 X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 01:32:01.9041
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 01:32:02.0818
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27928186-2c6a-47ed-b1bb-08df51a66590
+X-MS-Exchange-CrossTenant-Network-Message-Id: 985396e9-62df-4949-b4fb-08df51a665c4
 X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DM3PEPF000265C1.namprd03.prod.outlook.com
+	DSM2EPF0000000C.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR18MB5543
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR18MB5063
 
-This patch introduces the hardware definitions, register offsets, and
-fundamental data structures for the Axiado AX3000/AX3005 USB Device
-Controller driver.
+This patch introduces the memory management and ring buffer logic
+(TRBs and event rings) required by the Axiado AX3000/AX3005 UDC.
 
 Co-developed-by: Krutik Shah <krutikshah@axiado.com>
 Signed-off-by: Krutik Shah <krutikshah@axiado.com>
@@ -163,1286 +162,740 @@ Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
 Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
 Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
 ---
- MAINTAINERS                                |   1 +
- drivers/usb/gadget/udc/crg/crg-udc-debug.h | 143 +++++
- drivers/usb/gadget/udc/crg/crg-udc-trace.h | 164 +++++
- drivers/usb/gadget/udc/crg/crg-udc.h       | 937 +++++++++++++++++++++++++++++
- 4 files changed, 1245 insertions(+)
+ drivers/usb/gadget/udc/crg/crg-udc-ring.c | 725 ++++++++++++++++++++++++++++++
+ 1 file changed, 725 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1bf0408e00f3..a3bbf6a752a2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4669,6 +4669,7 @@ M:	Prasad Bolisetty <pbolisetty@axiado.com>
- L:	linux-usb@vger.kernel.org
- S:	Supported
- F:	Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
-+F:	drivers/usb/gadget/udc/crg/
- 
- AYANEO PLATFORM EC DRIVER
- M:	Antheas Kapenekakis <lkml@antheas.dev>
-diff --git a/drivers/usb/gadget/udc/crg/crg-udc-debug.h b/drivers/usb/gadget/udc/crg/crg-udc-debug.h
+diff --git a/drivers/usb/gadget/udc/crg/crg-udc-ring.c b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
 new file mode 100644
-index 000000000000..f73c60a79ade
+index 000000000000..6b2f0d2e781e
 --- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/crg-udc-debug.h
-@@ -0,0 +1,143 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
++++ b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
+@@ -0,0 +1,725 @@
++// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Axiado AX3000/AX3005 USB Device Controller driver.
-+ * Debug/trace decode helpers.
 + *
-+ * Copyright (c) 2021-2026 Axiado Corporation.
-+ */
-+
-+#ifndef __CRG_UDC_DEBUG_H
-+#define __CRG_UDC_DEBUG_H
-+
-+#include "crg-udc.h"
-+
-+static inline const char *crg_udc_trb_type_string(u32 type)
-+{
-+	switch (type) {
-+	case TRB_TYPE_XFER_NORMAL:
-+		return "Normal";
-+	case TRB_TYPE_XFER_DATA_STAGE:
-+		return "Data Stage";
-+	case TRB_TYPE_XFER_STATUS_STAGE:
-+		return "Status Stage";
-+	case TRB_TYPE_XFER_DATA_ISOCH:
-+		return "Isoch";
-+	case TRB_TYPE_LINK:
-+		return "Link";
-+	case TRB_TYPE_NO_OP:
-+		return "No-Op";
-+	case TRB_TYPE_EVT_TRANSFER:
-+		return "Transfer Event";
-+	case TRB_TYPE_EVT_CMD_COMPLETION:
-+		return "Command Completion Event";
-+	case TRB_TYPE_EVT_PORT_STATUS_CHANGE:
-+		return "Port Status Change Event";
-+	case TRB_TYPE_EVT_MFINDEX_WRAP:
-+		return "MFINDEX Wrap Event";
-+	case TRB_TYPE_EVT_SETUP_PKT:
-+		return "Setup Packet Event";
-+	default:
-+		return "Reserved";
-+	}
-+}
-+
-+static inline const char *crg_udc_cmpl_code_string(u32 code)
-+{
-+	switch (code) {
-+	case CMPL_CODE_INVALID:
-+		return "Invalid";
-+	case CMPL_CODE_SUCCESS:
-+		return "Success";
-+	case CMPL_CODE_DATA_BUFFER_ERR:
-+		return "Data Buffer Error";
-+	case CMPL_CODE_BABBLE_DETECTED_ERR:
-+		return "Babble Detected";
-+	case CMPL_CODE_USB_TRANS_ERR:
-+		return "USB Transaction Error";
-+	case CMPL_CODE_TRB_ERR:
-+		return "TRB Error";
-+	case CMPL_CODE_TRB_STALL:
-+		return "Stall";
-+	case CMPL_CODE_INVALID_STREAM_TYPE_ERR:
-+		return "Invalid Stream Type";
-+	case CMPL_CODE_SHORT_PKT:
-+		return "Short Packet";
-+	case CMPL_CODE_RING_UNDERRUN:
-+		return "Ring Underrun";
-+	case CMPL_CODE_RING_OVERRUN:
-+		return "Ring Overrun";
-+	case CMPL_CODE_EVENT_RING_FULL_ERR:
-+		return "Event Ring Full";
-+	case CMPL_CODE_STOPPED:
-+		return "Stopped";
-+	case CMPL_CODE_STOPPED_LENGTH_INVALID:
-+		return "Stopped - Length Invalid";
-+	case CMPL_CODE_ISOCH_BUFFER_OVERRUN:
-+		return "Isoch Buffer Overrun";
-+	case CMPL_CODE_PROTOCOL_STALL:
-+		return "Protocol Stall";
-+	case CMPL_CODE_SETUP_TAG_MISMATCH:
-+		return "Setup Tag Mismatch";
-+	case CMPL_CODE_HALTED:
-+		return "Halted";
-+	case CMPL_CODE_HALTED_LENGTH_INVALID:
-+		return "Halted - Length Invalid";
-+	case CMPL_CODE_DISABLED:
-+		return "Disabled";
-+	case CMPL_CODE_DISABLED_LENGTH_INVALID:
-+		return "Disabled - Length Invalid";
-+	default:
-+		return "Unknown";
-+	}
-+}
-+
-+static inline const char *crg_udc_decode_portsc(char *str, size_t size,
-+						u32 portsc)
-+{
-+	scnprintf(str, size, "0x%08x, PLS: %lu, Speed: %lu, %s%s%s%s",
-+		 portsc, FIELD_GET(CRG_U3DC_PORTSC_PLS_MASK, portsc),
-+		 FIELD_GET(CRG_U3DC_PORTSC_SPEED_MASK, portsc),
-+		 (portsc & CRG_U3DC_PORTSC_CCS) ? "CCS " : "",
-+		 (portsc & CRG_U3DC_PORTSC_PED) ? "PED " : "",
-+		 (portsc & CRG_U3DC_PORTSC_PR) ? "PR " : "",
-+		 (portsc & CRG_U3DC_PORTSC_PP) ? "PP " : "");
-+
-+	return str;
-+}
-+
-+static inline const char *crg_udc_decode_trb(char *str, size_t size,
-+					     struct crg_transfer_trb *trb)
-+{
-+	u32 dw2 = le32_to_cpu(trb->dw2);
-+	u32 dw3 = le32_to_cpu(trb->dw3);
-+	u32 type = FIELD_GET(TRB_TYPE_MASK, dw3);
-+
-+	scnprintf(str, size,
-+		  "type: %s, len: %lu, cycle: %lu, chain: %lu, ioc: %lu",
-+		  crg_udc_trb_type_string(type),
-+		  FIELD_GET(TRB_TRANSFER_LEN_MASK, dw2),
-+		  dw3 & TRB_CYCLE_BIT_MASK ? 1UL : 0UL,
-+		  dw3 & TRB_CHAIN_BIT_MASK ? 1UL : 0UL,
-+		  dw3 & TRB_INTR_ON_COMPLETION_MASK ? 1UL : 0UL);
-+
-+	return str;
-+}
-+
-+static inline const char *crg_udc_decode_event_trb(char *str, size_t size,
-+						   struct crg_event_trb *trb)
-+{
-+	u32 dw2 = le32_to_cpu(trb->dw2);
-+	u32 dw3 = le32_to_cpu(trb->dw3);
-+	u32 type = FIELD_GET(EVE_TRB_TYPE_MASK, dw3);
-+
-+	scnprintf(str, size, "type: %s, cmpl: %s, len: %lu, dci: %lu",
-+		  crg_udc_trb_type_string(type),
-+		  crg_udc_cmpl_code_string(
-+			  FIELD_GET(EVE_TRB_COMPL_CODE_MASK, dw2)),
-+		  FIELD_GET(EVE_TRB_TRAN_LEN_MASK, dw2),
-+		  FIELD_GET(EVE_TRB_ENDPOINT_ID_MASK, dw3));
-+
-+	return str;
-+}
-+
-+#endif /* __CRG_UDC_DEBUG_H */
-diff --git a/drivers/usb/gadget/udc/crg/crg-udc-trace.h b/drivers/usb/gadget/udc/crg/crg-udc-trace.h
-new file mode 100644
-index 000000000000..672a719a041b
---- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/crg-udc-trace.h
-@@ -0,0 +1,164 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Axiado AX3000/AX3005 USB Device Controller driver.
-+ * Trace support header file.
-+ *
-+ * Copyright (c) 2021-2026 Axiado Corporation.
-+ */
-+
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM crg-udc
-+
-+#undef TRACE_SYSTEM_VAR
-+#define TRACE_SYSTEM_VAR crg_udc
-+
-+#if !defined(__CRG_UDC_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define __CRG_UDC_TRACE_H
-+
-+#include <linux/types.h>
-+#include <linux/tracepoint.h>
-+#include <linux/usb/ch9.h>
-+#include "crg-udc.h"
-+#include "crg-udc-debug.h"
-+
-+#define CRG_MSG_MAX 200
-+
-+DECLARE_EVENT_CLASS(crg_udc_log_enable_disable, TP_PROTO(int set), TP_ARGS(set),
-+		    TP_STRUCT__entry(__field(int, set)),
-+		    TP_fast_assign(__entry->set = set;),
-+		    TP_printk("%s", __entry->set ? "enabled" : "disabled"));
-+
-+DEFINE_EVENT(crg_udc_log_enable_disable, crg_udc_pullup, TP_PROTO(int set),
-+	     TP_ARGS(set));
-+
-+TRACE_EVENT(crg_udc_no_room_on_ring, TP_PROTO(char *msg), TP_ARGS(msg),
-+	    TP_STRUCT__entry(__string(text, msg)),
-+	    TP_fast_assign(__assign_str(text);),
-+	    TP_printk("%s", __get_str(text)));
-+
-+TRACE_EVENT(crg_udc_ep_halt,
-+	    TP_PROTO(struct crg_udc_ep *udc_ep, u8 halt, u8 wedge),
-+	    TP_ARGS(udc_ep, halt, wedge),
-+	    TP_STRUCT__entry(__string(name, udc_ep->usb_ep.name)
-+				     __field(u8, halt) __field(u8, wedge)),
-+	    TP_fast_assign(__assign_str(name); __entry->halt = halt;
-+			   __entry->wedge = wedge;),
-+	    TP_printk("%s: %s%s", __get_str(name),
-+		      __entry->halt ? "halted" : "cleared",
-+		      __entry->wedge ? " (wedged)" : ""));
-+
-+TRACE_EVENT(crg_udc_portsc, TP_PROTO(u32 portsc), TP_ARGS(portsc),
-+	    TP_STRUCT__entry(__field(u32, portsc)),
-+	    TP_fast_assign(__entry->portsc = portsc;),
-+	    TP_printk("%s",
-+		      crg_udc_decode_portsc(__get_buf(CRG_MSG_MAX), CRG_MSG_MAX,
-+					    __entry->portsc)));
-+
-+TRACE_EVENT(crg_udc_doorbell, TP_PROTO(struct crg_gadget_dev *crg_udc, int dci),
-+	    TP_ARGS(crg_udc, dci),
-+	    TP_STRUCT__entry(__string(name, crg_udc->udc_ep[dci].usb_ep.name)
-+				     __field(int, dci)),
-+	    TP_fast_assign(__assign_str(name); __entry->dci = dci;),
-+	    TP_printk("%s, dci %d", __get_str(name), __entry->dci));
-+
-+DECLARE_EVENT_CLASS(
-+	crg_udc_log_ctrl, TP_PROTO(struct usb_ctrlrequest *ctrl), TP_ARGS(ctrl),
-+	TP_STRUCT__entry(__field(u8, bRequestType) __field(u8, bRequest)
-+				 __field(u16, wValue) __field(u16, wIndex)
-+					 __field(u16, wLength)),
-+	TP_fast_assign(__entry->bRequestType = ctrl->bRequestType;
-+		       __entry->bRequest = ctrl->bRequest;
-+		       __entry->wValue = le16_to_cpu(ctrl->wValue);
-+		       __entry->wIndex = le16_to_cpu(ctrl->wIndex);
-+		       __entry->wLength = le16_to_cpu(ctrl->wLength);),
-+	TP_printk("%s", usb_decode_ctrl(__get_buf(CRG_MSG_MAX), CRG_MSG_MAX,
-+					__entry->bRequestType,
-+					__entry->bRequest, __entry->wValue,
-+					__entry->wIndex, __entry->wLength)));
-+
-+DEFINE_EVENT(crg_udc_log_ctrl, crg_udc_ctrl_req,
-+	     TP_PROTO(struct usb_ctrlrequest *ctrl), TP_ARGS(ctrl));
-+
-+DECLARE_EVENT_CLASS(
-+	crg_udc_log_trb,
-+	TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-+	TP_ARGS(udc_ep, trb),
-+	TP_STRUCT__entry(__string(name, udc_ep->usb_ep.name)
-+				 __field(struct crg_transfer_trb *, trb)
-+					 __dynamic_array(char, decoded,
-+							 CRG_MSG_MAX)),
-+	TP_fast_assign(__assign_str(name); __entry->trb = trb;
-+		       crg_udc_decode_trb(__get_dynamic_array(decoded),
-+					  CRG_MSG_MAX, trb);),
-+	TP_printk("%s: trb %p, %s", __get_str(name), __entry->trb,
-+		  __get_str(decoded)));
-+
-+DEFINE_EVENT(crg_udc_log_trb, crg_udc_queue_trb,
-+	     TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-+	     TP_ARGS(udc_ep, trb));
-+
-+TRACE_EVENT(
-+	crg_udc_event_trb, TP_PROTO(struct crg_event_trb *trb), TP_ARGS(trb),
-+	TP_STRUCT__entry(__field(struct crg_event_trb *, trb)
-+				 __dynamic_array(char, decoded, CRG_MSG_MAX)),
-+	TP_fast_assign(__entry->trb = trb;
-+		       crg_udc_decode_event_trb(__get_dynamic_array(decoded),
-+						CRG_MSG_MAX, trb);),
-+	TP_printk("trb %p, %s", __entry->trb, __get_str(decoded)));
-+
-+DECLARE_EVENT_CLASS(
-+	crg_udc_log_request,
-+	TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_udc_request *udc_req),
-+	TP_ARGS(udc_ep, udc_req),
-+	TP_STRUCT__entry(
-+		__string(name, udc_ep->usb_ep.name) __field(
-+			struct usb_request *, request) __field(void *, buf)
-+			__field(unsigned int, actual) __field(unsigned int,
-+							      length)
-+				__field(int, status) __field(dma_addr_t, dma)
-+					__field(int, zero) __field(int,
-+								   short_not_ok)
-+						__field(int, no_interrupt)),
-+	TP_fast_assign(__assign_str(name); __entry->request = &udc_req->usb_req;
-+		       __entry->buf = udc_req->usb_req.buf;
-+		       __entry->actual = udc_req->usb_req.actual;
-+		       __entry->length = udc_req->usb_req.length;
-+		       __entry->status = udc_req->usb_req.status;
-+		       __entry->dma = udc_req->usb_req.dma;
-+		       __entry->zero = udc_req->usb_req.zero;
-+		       __entry->short_not_ok = udc_req->usb_req.short_not_ok;
-+		       __entry->no_interrupt = udc_req->usb_req.no_interrupt;),
-+	TP_printk(
-+		"%s: req: %p, buf: %p, length: %u/%u, status: %d, dma: %pad, %s%s%s",
-+		__get_str(name), __entry->request, __entry->buf,
-+		__entry->actual, __entry->length, __entry->status,
-+		&__entry->dma, __entry->zero ? "Z" : "z",
-+		__entry->short_not_ok ? "S" : "s",
-+		__entry->no_interrupt ? "I" : "i"));
-+
-+DEFINE_EVENT(crg_udc_log_request, crg_udc_alloc_request,
-+	     TP_PROTO(struct crg_udc_ep *udc_ep,
-+		      struct crg_udc_request *udc_req),
-+	     TP_ARGS(udc_ep, udc_req));
-+
-+DEFINE_EVENT(crg_udc_log_request, crg_udc_free_request,
-+	     TP_PROTO(struct crg_udc_ep *udc_ep,
-+		      struct crg_udc_request *udc_req),
-+	     TP_ARGS(udc_ep, udc_req));
-+
-+DEFINE_EVENT(crg_udc_log_request, crg_udc_request_giveback,
-+	     TP_PROTO(struct crg_udc_ep *udc_ep,
-+		      struct crg_udc_request *udc_req),
-+	     TP_ARGS(udc_ep, udc_req));
-+
-+#endif /* __CRG_UDC_TRACE_H */
-+
-+/* This part must be outside header guard. */
-+
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH .
-+
-+#undef TRACE_INCLUDE_FILE
-+#define TRACE_INCLUDE_FILE crg-udc-trace
-+
-+#include <trace/define_trace.h>
-diff --git a/drivers/usb/gadget/udc/crg/crg-udc.h b/drivers/usb/gadget/udc/crg/crg-udc.h
-new file mode 100644
-index 000000000000..d6cc8641be28
---- /dev/null
-+++ b/drivers/usb/gadget/udc/crg/crg-udc.h
-@@ -0,0 +1,937 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
 + * Copyright (c) 2019 Corigine Inc.
 + * Copyright (c) 2021-2026 Axiado Corporation.
 + */
-+
-+#ifndef CRG_UDC_H
-+#define CRG_UDC_H
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
++#include <linux/sched.h>
 +#include <linux/scatterlist.h>
-+#include <linux/types.h>
-+#include <linux/wait.h>
-+#include <linux/workqueue.h>
 +
-+#include <linux/usb/ch9.h>
-+#include <linux/usb/gadget.h>
-+
-+#define CRG_UCCR_OFFSET 0x2400
-+#define CRG_UICR_OFFSET 0x2500
-+#define CRG_UICR_STRIDE 0x20
-+
-+/* Corigine USB 3.1 device core register layout. */
-+struct crg_uccr {
-+	u32 capability;
-+	u32 resv0[3];
-+
-+	u32 config0;
-+	u32 config1;
-+	u32 resv1[2];
-+
-+	u32 control;
-+	u32 status;
-+	u32 dcbaplo;
-+	u32 dcbaphi;
-+	u32 portsc;
-+	u32 u3portpmsc;
-+	u32 u2portpmsc;
-+	u32 u3portli;
-+
-+	u32 doorbell;
-+	u32 mfindex;
-+	u32 ptmctrl;
-+	u32 resv3[5];
-+
-+	u32 ep_enable;
-+	u32 ep_running;
-+	u32 resv4[2];
-+
-+	u32 cmd_param0;
-+	u32 cmd_param1;
-+	u32 cmd_control;
-+	u32 resv5[1];
-+
-+	u32 odb_capability;
-+	u32 resv6[3];
-+	u32 odb_config[8];
-+
-+	u32 debug0;
-+};
-+
-+struct crg_uicr {
-+	u32 iman;
-+	u32 imod;
-+	u32 erstsz;
-+	u32 resv0;
-+
-+	u32 erstbalo;
-+	u32 erstbahi;
-+	u32 erdplo;
-+	u32 erdphi;
-+};
-+
-+/* config0/config1 registers */
-+#define CRG_U3DC_CFG0_MAXSPEED_MASK GENMASK(3, 0)
-+#define CRG_U3DC_CFG0_MAXSPEED_FS 1
-+#define CRG_U3DC_CFG0_MAXSPEED_HS 3
-+#define CRG_U3DC_CFG0_MAXSPEED_SS 4
-+#define CRG_U3DC_CFG0_MAXSPEED_SSP 5
-+
-+#define CRG_U3DC_CFG1_CSC_EVENT_EN BIT(0)
-+#define CRG_U3DC_CFG1_PEC_EVENT_EN BIT(1)
-+#define CRG_U3DC_CFG1_PPC_EVENT_EN BIT(3)
-+#define CRG_U3DC_CFG1_PRC_EVENT_EN BIT(4)
-+#define CRG_U3DC_CFG1_PLC_EVENT_EN BIT(5)
-+#define CRG_U3DC_CFG1_CEC_EVENT_EN BIT(6)
-+
-+#define CRG_U3DC_CFG1_U3_ENTRY_EN BIT(8)
-+#define CRG_U3DC_CFG1_L1_ENTRY_EN BIT(9)
-+#define CRG_U3DC_CFG1_U3_RESUME_EN BIT(10)
-+#define CRG_U3DC_CFG1_L1_RESUME_EN BIT(11)
-+#define CRG_U3DC_CFG1_INACTIVE_PLC_EN BIT(12)
-+#define CRG_U3DC_CFG1_U3_RESUME_NORESP_PLC_EN BIT(13)
-+#define CRG_U3DC_CFG1_U2_RESUME_NORESP_PLC_EN BIT(14)
-+
-+#define CRG_U3DC_CFG1_SETUP_EVENT_EN BIT(16)
-+
-+/* control register */
-+#define CRG_U3DC_CTRL_RUN BIT(0)
-+#define CRG_U3DC_CTRL_STOP 0
-+#define CRG_U3DC_CTRL_SWRST BIT(1)
-+#define CRG_U3DC_CTRL_INT_EN BIT(2)
-+#define CRG_U3DC_CTRL_SYSERR_EN BIT(3)
-+#define CRG_U3DC_CTRL_IRQ_MASK (CRG_U3DC_CTRL_INT_EN | CRG_U3DC_CTRL_SYSERR_EN)
-+#define CRG_U3DC_CTRL_EWE BIT(10)
-+#define CRG_U3DC_CTRL_KP_CNCT BIT(11)
-+
-+/* status register */
-+#define CRG_U3DC_STATUS_DEV_CTRL_HALT BIT(0)
-+#define CRG_U3DC_STATUS_SYS_ERR BIT(2)
-+#define CRG_U3DC_STATUS_EINT BIT(3)
-+
-+/* portsc register */
-+#define CRG_U3DC_PORTSC_CCS BIT(0)
-+#define CRG_U3DC_PORTSC_PED BIT(1)
-+#define CRG_U3DC_PORTSC_PP BIT(3)
-+#define CRG_U3DC_PORTSC_PR BIT(4)
-+#define CRG_U3DC_PORTSC_PLS_MASK GENMASK(8, 5)
-+#define CRG_U3DC_PORTSC_PLS_U3 3
-+
-+#define CRG_U3DC_PORTSC_SPEED_MASK GENMASK(13, 10)
-+#define CRG_U3DC_PORTSC_SPEED_FS 0x1
-+#define CRG_U3DC_PORTSC_SPEED_LS 0x2
-+#define CRG_U3DC_PORTSC_SPEED_HS 0x3
-+#define CRG_U3DC_PORTSC_SPEED_SS 0x4
-+#define CRG_U3DC_PORTSC_SPEED_SSP 0x5
-+
-+#define CRG_U3DC_PORTSC_LWS BIT(16)
-+#define CRG_U3DC_PORTSC_CSC BIT(17)
-+#define CRG_U3DC_PORTSC_PEC BIT(18)
-+#define CRG_U3DC_PORTSC_PPC BIT(20)
-+#define CRG_U3DC_PORTSC_PRC BIT(21)
-+#define CRG_U3DC_PORTSC_PLC BIT(22)
-+#define CRG_U3DC_PORTSC_CEC BIT(23)
-+#define CRG_U3DC_PORTSC_WCE BIT(25)
-+#define CRG_U3DC_PORTSC_WDE BIT(26)
-+#define CRG_U3DC_PORTSC_WPR BIT(31)
-+
-+#define CRG_U3DC_PORTSC_W1C_MASK                                           \
-+	(CRG_U3DC_PORTSC_CSC | CRG_U3DC_PORTSC_PEC | CRG_U3DC_PORTSC_PPC | \
-+	 CRG_U3DC_PORTSC_PRC | CRG_U3DC_PORTSC_PLC | CRG_U3DC_PORTSC_CEC)
-+
-+/* mfindex register */
-+#define CRG_U3DC_MFINDEX_CURRENT_MASK GENMASK(17, 4)
-+#define CRG_U3DC_MFINDEX_FRAME_MASK GENMASK(17, 7)
-+
-+/* ptmctrl register */
-+#define CRG_U3DC_PTMCTRL_ISOCH_DELAY_MASK GENMASK(13, 0)
-+
-+/* u3portpmsc */
-+#define CRG_U3DC_U3PORTPM_U1TMOUT_MASK GENMASK(7, 0)
-+#define CRG_U3DC_U3PORTPM_U2TMOUT_MASK GENMASK(15, 8)
-+#define CRG_U3DC_U3PORTPM_FLA BIT(16)
-+#define CRG_U3DC_U3PORTPM_U1IEN BIT(20)
-+#define CRG_U3DC_U3PORTPM_U2IEN BIT(21)
-+#define CRG_U3DC_U3PORTPM_U1AEN BIT(22)
-+#define CRG_U3DC_U3PORTPM_U2AEN BIT(23)
-+
-+#define CRG_U3DC_U3PORTPM_U1U2TMOUT_MASK GENMASK(31, 24)
-+
-+/* u2portpmsc */
-+#define CRG_U3DC_U2PORTPM_RJ_TH_MASK GENMASK(3, 0)
-+#define CRG_U3DC_U2PORTPM_DS_TH_MASK GENMASK(7, 4)
-+#define CRG_U3DC_U2PORTPM_LPM_EN BIT(8)
-+#define CRG_U3DC_U2PORTPM_RJ_TH_EN BIT(9)
-+#define CRG_U3DC_U2PORTPM_DS_EN BIT(10)
-+#define CRG_U3DC_U2PORTPM_SLP_EN BIT(11)
-+#define CRG_U3DC_U2PORTPM_LPM_FACK BIT(12)
-+#define CRG_U3DC_U2PORTPM_L1_AEX BIT(13)
-+#define CRG_U3DC_U2PORTPM_H_B_MASK GENMASK(19, 16)
-+#define CRG_U3DC_U2PORTPM_RWE BIT(20)
-+#define CRG_U3DC_U2PORTPM_TM_MASK GENMASK(31, 28)
-+
-+/* doorbell register */
-+#define CRG_U3DC_DB_TARGET_MASK GENMASK(4, 0)
-+
-+/* odb registers */
-+#define CRG_U3DC_ODBCFG_2N_OFFSET_MASK GENMASK(9, 0)
-+#define CRG_U3DC_ODBCFG_2N_SIZE_MASK GENMASK(12, 10)
-+#define CRG_U3DC_ODBCFG_2N1_OFFSET_MASK GENMASK(25, 16)
-+#define CRG_U3DC_ODBCFG_2N1_SIZE_MASK GENMASK(28, 26)
-+
-+/* command control register */
-+#define CRG_U3DC_CMD_CTRL_ACTIVE BIT(0)
-+#define CRG_U3DC_CMD_CTRL_IOC_EN BIT(1)
-+#define CRG_U3DC_CMD_CTRL_TYPE_MASK GENMASK(7, 4)
-+#define CRG_U3DC_CMD_CTRL_STATUS_MASK GENMASK(19, 16)
-+
-+/* interrupt register / IMAN bits */
-+#define CRG_U3DC_IMAN_INT_PEND BIT(0)
-+#define CRG_U3DC_IMAN_INT_EN BIT(1)
-+
-+/* erdp bits */
-+#define CRG_U3DC_ERDPLO_EHB BIT(3)
-+
-+/* command parameters: init EP0 */
-+#define CRG_CMD0_0_DQPTRLO_MASK GENMASK(31, 4)
-+#define CRG_CMD0_0_DCS_MASK BIT(0)
-+
-+/* command parameters: update EP0 */
-+#define CRG_CMD1_0_MPS_MASK GENMASK(31, 16)
-+
-+/* command parameters: set address */
-+#define CRG_CMD2_0_DEV_ADDR_MASK GENMASK(7, 0)
-+
-+#define CRG_UDC_MODE_REG 0x20fc
-+#define CRG_UDC_ROLE_DEVICE 0x1
-+
-+#define CRG_UDC_VENDOR_REG 0x210c
-+#define CRG_UDC_VBUS_DETECT BIT(26)
-+
-+/*
-+ * Device-visible data structures. The controller reads and writes these
-+ * over DMA, so the layouts and field encodings below are fixed by the
-+ * hardware in the same way as the register definitions above.
-+ */
-+
-+/* Transfer and event TRB types */
-+enum crg_trb_type {
-+	TRB_TYPE_RSVD = 0,
-+	TRB_TYPE_XFER_NORMAL,
-+	TRB_TYPE_RSVD2,
-+	TRB_TYPE_XFER_DATA_STAGE,
-+	TRB_TYPE_XFER_STATUS_STAGE,
-+	TRB_TYPE_XFER_DATA_ISOCH,
-+	TRB_TYPE_LINK,
-+	TRB_TYPE_RSVD7,
-+	TRB_TYPE_NO_OP,
-+
-+	TRB_TYPE_EVT_TRANSFER = 32,
-+	TRB_TYPE_EVT_CMD_COMPLETION = 33,
-+	TRB_TYPE_EVT_PORT_STATUS_CHANGE = 34,
-+	TRB_TYPE_EVT_MFINDEX_WRAP = 39,
-+	TRB_TYPE_EVT_SETUP_PKT = 40,
-+};
-+
-+/* Event TRB completion codes */
-+enum crg_trb_cmpl_code {
-+	CMPL_CODE_INVALID = 0,
-+	CMPL_CODE_SUCCESS,
-+	CMPL_CODE_DATA_BUFFER_ERR,
-+	CMPL_CODE_BABBLE_DETECTED_ERR,
-+	CMPL_CODE_USB_TRANS_ERR,
-+	CMPL_CODE_TRB_ERR,
-+	CMPL_CODE_TRB_STALL,
-+	CMPL_CODE_INVALID_STREAM_TYPE_ERR = 10,
-+	CMPL_CODE_SHORT_PKT = 13,
-+	CMPL_CODE_RING_UNDERRUN,
-+	CMPL_CODE_RING_OVERRUN,
-+	CMPL_CODE_EVENT_RING_FULL_ERR = 21,
-+	CMPL_CODE_STOPPED = 26,
-+	CMPL_CODE_STOPPED_LENGTH_INVALID = 27,
-+	CMPL_CODE_ISOCH_BUFFER_OVERRUN = 31,
-+
-+	CMPL_CODE_PROTOCOL_STALL = 192,
-+	CMPL_CODE_SETUP_TAG_MISMATCH = 193,
-+	CMPL_CODE_HALTED = 194,
-+	CMPL_CODE_HALTED_LENGTH_INVALID = 195,
-+	CMPL_CODE_DISABLED = 196,
-+	CMPL_CODE_DISABLED_LENGTH_INVALID = 197,
-+};
-+
-+/* Endpoint type encoding in the endpoint context */
-+enum crg_ep_type {
-+	EP_TYPE_INVALID = 0,
-+	EP_TYPE_ISOCH_OUTBOUND,
-+	EP_TYPE_BULK_OUTBOUND,
-+	EP_TYPE_INTR_OUTBOUND,
-+	EP_TYPE_INVALID2,
-+	EP_TYPE_ISOCH_INBOUND,
-+	EP_TYPE_BULK_INBOUND,
-+	EP_TYPE_INTR_INBOUND,
-+};
-+
-+/* crg_transfer_trb dw2 fields */
-+#define TRB_TRANSFER_LEN_MASK GENMASK(16, 0)
-+#define TRB_TD_SIZE_MASK GENMASK(21, 17)
-+#define TRB_INTR_TARGET_MASK GENMASK(31, 22)
-+
-+/* crg_transfer_trb dw3 fields */
-+#define TRB_CYCLE_BIT_MASK BIT(0)
-+#define TRB_LINK_TOGGLE_CYCLE_MASK BIT(1)
-+#define TRB_INTR_ON_SHORT_PKT_MASK BIT(2)
-+#define TRB_NO_SNOOP_MASK BIT(3)
-+#define TRB_CHAIN_BIT_MASK BIT(4)
-+#define TRB_INTR_ON_COMPLETION_MASK BIT(5)
-+#define TRB_APPEND_ZLP_MASK BIT(7)
-+#define TRB_BLOCK_EVENT_INT_MASK BIT(9)
-+#define TRB_TYPE_MASK GENMASK(15, 10)
-+#define DATA_STAGE_TRB_DIR_MASK BIT(16)
-+#define TRB_SETUP_TAG_MASK GENMASK(18, 17)
-+#define STATUS_STAGE_TRB_STALL_MASK BIT(19)
-+#define STATUS_STAGE_TRB_SET_ADDR_MASK BIT(20)
-+#define ISOC_TRB_FRAME_ID_MASK GENMASK(30, 20)
-+#define ISOC_TRB_SIA_MASK BIT(31)
-+
-+struct crg_transfer_trb {
-+	__le32 dw0;
-+	__le32 dw1;
-+	__le32 dw2;
-+	__le32 dw3;
-+};
-+
-+/* crg_event_trb dw2 fields */
-+#define EVE_TRB_TRAN_LEN_MASK GENMASK(16, 0)
-+#define EVE_TRB_COMPL_CODE_MASK GENMASK(31, 24)
-+
-+/* crg_event_trb dw3 fields */
-+#define EVE_TRB_CYCLE_BIT_MASK BIT(0)
-+#define EVE_TRB_TYPE_MASK GENMASK(15, 10)
-+#define EVE_TRB_ENDPOINT_ID_MASK GENMASK(20, 16)
-+#define EVE_TRB_SETUP_TAG_MASK GENMASK(22, 21)
-+
-+struct crg_event_trb {
-+	__le32 dw0;
-+	__le32 dw1;
-+	__le32 dw2;
-+	__le32 dw3;
-+};
-+
-+/* crg_ep_cx dw0 fields */
-+#define EP_CX_LOGICAL_EP_NUM_MASK GENMASK(6, 3)
-+#define EP_CX_INTERVAL_MASK GENMASK(23, 16)
-+
-+/* crg_ep_cx dw1 fields */
-+#define EP_CX_EP_TYPE_MASK GENMASK(5, 3)
-+#define EP_CX_MAX_BURST_SIZE_MASK GENMASK(15, 8)
-+#define EP_CX_MAX_PACKET_SIZE_MASK GENMASK(31, 16)
-+
-+/* crg_ep_cx dw2 fields */
-+#define EP_CX_DEQ_CYC_STATE_MASK BIT(0)
-+#define EP_CX_TR_DQPT_LO_MASK GENMASK(31, 4)
-+
-+struct crg_ep_cx {
-+	__le32 dw0;
-+	__le32 dw1;
-+	__le32 dw2;
-+	__le32 dw3;
-+};
-+
-+struct crg_erst {
-+	/* 64-bit event ring segment address */
-+	__le32 seg_addr_lo;
-+	__le32 seg_addr_hi;
-+	__le32 seg_size;
-+	/* Set to zero */
-+	__le32 rsvd;
-+};
-+
-+/* command type */
-+enum crg_cmd_type {
-+	CRG_CMD_INIT_EP0 = 0,
-+	CRG_CMD_UPDATE_EP0_CFG = 1,
-+	CRG_CMD_SET_ADDR = 2,
-+	CRG_CMD_SEND_DEV_NOTIFICATION = 3,
-+	CRG_CMD_CONFIG_EP = 4,
-+	CRG_CMD_SET_HALT = 5,
-+	CRG_CMD_CLEAR_HALT = 6,
-+	CRG_CMD_RESET_SEQNUM = 7,
-+	CRG_CMD_STOP_EP = 8,
-+	CRG_CMD_SET_TR_DQPTR = 9,
-+	CRG_CMD_FORCE_FLOW_CONTROL = 10,
-+	CRG_CMD_REQ_LDM_EXCHANGE = 11,
-+};
-+
-+#define CRG_MAX_PACKET_SIZE 1024
-+
-+#define CRG_ERST_SIZE 1
-+#define CRG_EVENT_RING_SIZE 256
-+#define CRG_NUM_EP_CX 32
-+
-+/*
-+ * Cap on events drained per udc_lock acquisition in crg_udc_process_event_ring().
-+ * Command polling and crg_udc_reset()'s hardware-reset poll both run from
-+ * crg_udc_handle_event() with udc_lock held, so without a cap a busy event
-+ * ring could keep the lock, and local IRQs, held for as long as events
-+ * keep arriving.
-+ */
-+#define CRG_EVENT_RING_BATCH 32
-+
-+#define CRG_UDC_TRB_MAX_BUFFER_SIZE 65536
-+#define CRG_UDC_CONTROL_EP_TD_RING_SIZE 16
-+#define CRG_UDC_BULK_EP_TD_RING_SIZE 1024
-+/* Leave room for a 32-TRB isochronous TD, the Link TRB and an empty slot. */
-+#define CRG_UDC_ISOC_EP_TD_RING_SIZE 64
-+#define CRG_UDC_INT_EP_TD_RING_SIZE 8
-+
-+#define CRG_UDC_U1_TIMEOUT_VAL 0x70
-+#define CRG_UDC_U2_TIMEOUT_VAL 0x70
-+
-+enum crg_ep_state {
-+	EP_STATE_DISABLED = 0,
-+	EP_STATE_RUNNING = 1,
-+	EP_STATE_HALTED = 2,
-+	EP_STATE_STOPPED = 3
-+};
-+
-+/* control-transfer setup state machine */
-+enum crg_setup_status {
-+	WAIT_FOR_SETUP = 0,
-+	SETUP_PKT_PROCESS_IN_PROGRESS,
-+	DATA_STAGE_XFER,
-+	DATA_STAGE_RECV,
-+	STATUS_STAGE_XFER,
-+	STATUS_STAGE_RECV,
-+};
-+
-+/* interrupt-on-completion moderation rate (in TRBs) per endpoint type */
-+enum {
-+	CRG_UDC_BULK_EP_INTERRUPT_RATE = 5,
-+	CRG_UDC_ISOC_EP_INTERRUPT_RATE = 1,
-+};
-+
-+struct crg_buffer_info {
-+	void *cpu_addr;
-+	dma_addr_t dma_addr;
-+	u32 len;
-+};
-+
-+struct crg_sel_value {
-+	u16 u2_pel_value;
-+	u16 u2_sel_value;
-+	u8 u1_pel_value;
-+	u8 u1_sel_value;
-+};
-+
-+/* May outlive the request if hardware still owns its DMA addresses. */
-+struct crg_udc_bounce {
-+	struct list_head quarantine;
-+	struct list_head pages;
-+	struct sg_table sgt;
-+	void *buf;
-+	dma_addr_t dma;
-+	size_t len;
-+	enum dma_data_direction dir;
-+	bool mapped;
-+};
-+
-+struct crg_udc_request {
-+	struct usb_request usb_req;
-+	struct list_head queue;
-+	struct crg_udc_bounce *bounce;
++#include "crg-udc.h"
++
++void crg_udc_advance_dequeue_pt(struct crg_udc_ep *udc_ep)
++{
++	struct crg_udc_request *udc_req;
++
++	/* The completed request remains at the queue head until giveback. */
++	if (!list_empty(&udc_ep->queue)) {
++		udc_req = list_first_entry(&udc_ep->queue,
++					   struct crg_udc_request, queue);
++		if (!list_is_last(&udc_req->queue, &udc_ep->queue)) {
++			udc_req = list_next_entry(udc_req, queue);
++			if (udc_req->first_trb) {
++				udc_ep->deq_pt = udc_req->first_trb;
++				return;
++			}
++		}
++	}
++
++	udc_ep->deq_pt = udc_ep->enq_pt;
++}
++
++unsigned int crg_udc_count_trbs_linear(dma_addr_t addr, u64 len)
++{
++	unsigned int num_trbs = 0;
++
++	while (len) {
++		u32 chunk = crg_udc_trb_chunk_len(addr, len);
++
++		if (!chunk)
++			return 0;
++		num_trbs++;
++		addr += chunk;
++		len -= chunk;
++	}
++
++	return num_trbs;
++}
++
++unsigned int crg_udc_count_trbs_sg(struct crg_udc_request *udc_req)
++{
 +	struct scatterlist *sg;
-+	unsigned int sg_index;
-+	u32 sg_offset;
-+	u64 buff_len_left;
-+	u32 trbs_needed;
-+	struct crg_transfer_trb *first_trb;
-+	struct crg_transfer_trb *last_trb;
-+	/* Bytes queued in TDs that completed before the current TD. */
-+	u32 td_start_offset;
-+	bool all_trbs_queued;
-+	/* A TD has been published and its completion event is outstanding. */
-+	bool td_pending;
-+	/* Hardware passed this TD, but its completion is still pending. */
-+	bool cancel_pending;
-+};
++	u64 remaining = udc_req->usb_req.length;
++	unsigned int i;
++	unsigned int num_trbs = 0;
 +
-+struct crg_udc_ep {
-+	struct usb_ep usb_ep;
++	for_each_sgtable_dma_sg(&udc_req->bounce->sgt, sg, i) {
++		dma_addr_t addr;
++		u64 len;
 +
-+	struct crg_buffer_info tran_ring_alloc;
-+	struct crg_buffer_info tran_ring_info;
-+	struct crg_transfer_trb *first_trb;
-+	struct crg_transfer_trb *last_trb;
++		if (!sg_dma_len(sg))
++			continue;
++		if (!remaining)
++			break;
 +
-+	struct crg_transfer_trb *enq_pt;
-+	struct crg_transfer_trb *deq_pt;
-+	u8 pcs;
++		len = min_t(u64, sg_dma_len(sg), remaining);
++		addr = sg_dma_address(sg);
++		while (len) {
++			u32 chunk = crg_udc_trb_chunk_len(addr, len);
 +
-+	char name[10];
-+	u8 dci;
-+	struct list_head queue;
-+	const struct usb_endpoint_descriptor *desc;
-+	const struct usb_ss_ep_comp_descriptor *comp_desc;
-+	bool tran_ring_full;
-+	bool configuring;
-+	/* HALT/STOP did not confirm DMA stopped; keep requests mapped. */
-+	bool halt_failed;
-+	/* A failed disable must not be recovered by SET_HALT/CLEAR_HALT. */
-+	bool disable_failed;
-+	/* STOP_EP completed; giveback callbacks may queue without publishing
-+	 * TRBs until the owner of the pause resumes the endpoint.
-+	 */
-+	bool dequeue_paused;
-+	/* Keep giveback callbacks from repopulating a queue being drained. */
-+	bool nuking;
-+	bool clear_enabled_on_nuke;
-+	u32 generation;
-+	/* Event dequeue counter that must be reached before reusing TRBs. */
-+	u32 trb_reuse_after;
-+	struct crg_gadget_dev *crg_udc;
++			if (!chunk)
++				return 0;
++			num_trbs++;
++			addr += chunk;
++			len -= chunk;
++			remaining -= chunk;
++		}
++	}
 +
-+	enum crg_ep_state ep_state;
-+
-+	bool wedge;
-+};
-+
-+#define CRG_RING_NUM 1
-+
-+struct crg_udc_event {
-+	struct crg_buffer_info erst;
-+	struct crg_erst *p_erst;
-+	struct crg_buffer_info event_ring;
-+	struct crg_event_trb *evt_dq_pt;
-+	/* Changed on every ring reinitialization under udc_lock. */
-+	u32 generation;
-+	u32 dequeued;
-+	u8 ccs;
-+	struct crg_event_trb *evt_seg0_last_trb;
-+};
-+
-+enum crg_ep0_state {
-+	EP0_STATE_IDLE = 0,
-+	EP0_STATE_ABORTING,
-+	EP0_STATE_ERROR,
-+};
-+
-+struct crg_gadget_dev {
-+	void __iomem *mmio_virt_base;
-+	struct crg_uccr __iomem *uccr;
-+	struct crg_uicr __iomem *uicr[CRG_RING_NUM];
-+
-+	/* udc_lock device lock */
-+	spinlock_t udc_lock;
-+	/* Serialize hard IRQ register reads with masking and controller reset. */
-+	raw_spinlock_t irq_lock;
-+	u32 irq_mask;
-+
-+	struct device *dev;
-+	struct clk *clk;
-+	struct phy *phy;
-+	struct reset_control *rst;
-+	bool hw_reset_asserted;
-+	bool dma_quiesce_failed;
-+	bool external_reset_pending;
-+	/* Endpoint command failure needs SWRST and giveback in process context. */
-+	bool endpoint_recovery_pending;
-+	/* Set RUN after composite drops the pre-reset configuration. */
-+	bool restart_after_reset;
-+	/* Keep the retry limit across resets until the link starts or stops. */
-+	bool link_restart_retried;
-+	/* INIT_EP0 was staged with RUN clear and its status is unverified. */
-+	bool init_ep0_pending;
-+	/* Set when DMA addresses are programmed; cleared by a confirmed reset. */
-+	bool hw_dma_armed;
-+	bool transfer_ring_bank;
-+	bool transfer_rings_live;
-+	/* A failed reset/reconstruction prevents all new controller activity. */
-+	bool controller_faulted;
-+	bool gadget_stopping;
-+	bool gadget_stop_active;
-+	wait_queue_head_t teardown_wait;
-+	unsigned int queueing;
-+	struct list_head dma_quarantine;
-+
-+	struct usb_gadget gadget;
-+	struct usb_gadget_driver *gadget_driver;
-+	/* Speed selected for the currently bound gadget driver. */
-+	enum usb_device_speed max_speed;
-+
-+	int irq;
-+
-+	struct usb_endpoint_descriptor ep0_desc;
-+
-+	struct crg_udc_ep udc_ep[CRG_NUM_EP_CX];
-+	/* Do not reuse cancelled TD slots while their events can still be read. */
-+	unsigned long deferred_trb_retries;
-+	struct crg_buffer_info ep_cx;
-+	struct crg_ep_cx *p_epcx;
-+
-+	struct crg_udc_event udc_event[CRG_RING_NUM];
-+
-+	struct crg_udc_request *status_req;
-+	/* Protected by udc_lock, remains set during a data-stage giveback. */
-+	bool status_req_callback_pending;
-+	struct crg_sel_value sel_value;
-+	void (*setup_fn_call_back)(struct crg_gadget_dev *a);
-+
-+	enum crg_setup_status setup_status;
-+	/* EP0 rejects new requests while the previous control transfer is
-+	 * being aborted and its completion callbacks are being given back.
-+	 */
-+	enum crg_ep0_state ep0_state;
-+
-+	u8 device_state;
-+	u16 dev_addr;
-+	u8 setup_tag;
-+	u8 set_tm;
-+	/* Latest SETUP event received before post-reset EP0 initialization. */
-+	struct usb_ctrlrequest pending_setup;
-+	u8 pending_setup_tag;
-+	bool pending_setup_valid;
-+
-+	bool connected;
-+	bool pullup_on;
-+	bool async_callbacks;
-+	/*
-+	 * Set while crg_udc_reset() has udc_lock dropped and is polling for
-+	 * SWRST to clear. Checked by crg_udc_ep_queue() so a request queued
-+	 * on another endpoint during that window is rejected instead of
-+	 * being built into a ring and doorbell-rung while the controller is
-+	 * still mid-reset.
-+	 */
-+	bool resetting;
-+	/* Device lifecycle gates held across IRQ and reset-work callbacks. */
-+	bool suspended;
-+	/* The suspend path has quiesced hardware and returned requests. */
-+	bool suspend_complete;
-+	bool shutting_down;
-+	/* Result of endpoint recovery while suspend drains active callbacks. */
-+	int suspend_recovery_result;
-+	/* RUN was stopped while an endpoint still had DMA-visible TRBs. */
-+	bool stopped_needs_reset;
-+	/* Covers SWRST, callback giveback, and context/EP0 reconstruction. */
-+	bool controller_recovering;
-+	/* Quiesced hardware; composite still needs to disable its endpoints. */
-+	bool bus_reset_pending;
-+	/* Invalidates an older reset worker after a newer reset/disconnect. */
-+	u32 bus_reset_generation;
-+	/* Serialize the gadget reset callback against new port recovery. */
-+	bool reset_callback_active;
-+	bool disconnect_callback_active;
-+	/* External gadget callbacks may drop udc_lock and invoke ep_disable(). */
-+	unsigned int gadget_callbacks_active;
-+	/* Keep the failed session blocked until recovery takes ownership. */
-+	bool deferred_system_error;
-+	/* A recovered or failed session still owes the gadget a disconnect. */
-+	bool disconnect_pending;
-+	/* W1C port events acknowledged while that callback was running. */
-+	u32 deferred_port_events;
-+	/* PRC was acknowledged before the port had a valid enabled link. */
-+	bool port_reset_pending;
-+	/* Retry acknowledged PRC when no further port change IRQ arrives. */
-+	struct delayed_work port_retry_work;
-+	u8 port_reset_retry_count;
-+
-+	bool u2_rwe;
-+	bool feature_u1_enable;
-+	bool feature_u2_enable;
-+
-+	bool portsc_on_reconnecting;
-+	bool u12_forbidden;
-+	bool u12_initiate_forbidden;
-+	bool reinit_ep0_on_bus_reset;
-+
-+	/* Deliver reset notifications and resume deferred EP0 reconnects. */
-+	struct work_struct udc_reset_work;
-+	/* Controller recovery may need to drain the IRQ before asserting reset. */
-+	struct work_struct recovery_work;
-+};
-+
-+/*
-+ * Caller must hold udc_lock. These helpers describe the current USB session;
-+ * they do not replace endpoint, SETUP-tag, or generation validation.
-+ */
-+static inline bool crg_udc_session_ready(const struct crg_gadget_dev *udc)
-+{
-+	return !udc->controller_faulted && !udc->resetting &&
-+	       !udc->controller_recovering && !udc->endpoint_recovery_pending &&
-+	       !udc->deferred_system_error && !udc->disconnect_pending &&
-+	       !udc->shutting_down && !udc->gadget_stopping && !udc->suspended &&
-+	       udc->pullup_on && !udc->stopped_needs_reset;
++	return remaining ? 0 : num_trbs;
 +}
 +
-+static inline bool crg_udc_gadget_ready(const struct crg_gadget_dev *udc)
++static dma_addr_t event_trb_virt_to_dma(struct crg_udc_event *udc_event,
++					struct crg_event_trb *event)
 +{
-+	return crg_udc_session_ready(udc) && udc->gadget_driver &&
-+	       udc->async_callbacks;
++	dma_addr_t dma_addr = 0;
++	unsigned long seg_offset;
++
++	if (!udc_event || !event)
++		return DMA_MAPPING_ERROR;
++
++	if ((void *)event < udc_event->event_ring.cpu_addr ||
++	    (void *)event >=
++		    udc_event->event_ring.cpu_addr + udc_event->event_ring.len)
++		return DMA_MAPPING_ERROR;
++
++	seg_offset = (void *)event - udc_event->event_ring.cpu_addr;
++	dma_addr = udc_event->event_ring.dma_addr + seg_offset;
++
++	return dma_addr;
 +}
 +
-+/* Keep usb_ep_disable() in the driver until the last giveback returns. */
-+static inline void crg_udc_ep_clear_enabled(struct crg_udc_ep *ep)
++int crg_udc_init_event_ring(struct crg_gadget_dev *crg_udc, int index)
 +{
-+	if (ep->nuking)
-+		ep->clear_enabled_on_nuke = true;
-+	else
-+		ep->usb_ep.enabled = false;
++	struct crg_uicr __iomem *uicr = crg_udc->uicr[index];
++	struct crg_udc_event *udc_event = &crg_udc->udc_event[index];
++
++	int ret;
++	u32 buff_length;
++	dma_addr_t mapping;
++	bool erst_allocated = false;
++
++	buff_length = CRG_ERST_SIZE * sizeof(struct crg_erst);
++	if (!udc_event->erst.cpu_addr) {
++		udc_event->erst.cpu_addr = dma_alloc_coherent(
++			crg_udc->dev, buff_length, &mapping, GFP_ATOMIC);
++
++		if (!udc_event->erst.cpu_addr)
++			return -ENOMEM;
++		erst_allocated = true;
++	} else {
++		mapping = udc_event->erst.dma_addr;
++	}
++
++	udc_event->erst.len = buff_length;
++	udc_event->erst.dma_addr = mapping;
++	udc_event->p_erst = udc_event->erst.cpu_addr;
++
++	buff_length = CRG_EVENT_RING_SIZE * sizeof(struct crg_event_trb);
++	if (!udc_event->event_ring.cpu_addr) {
++		udc_event->event_ring.cpu_addr = dma_alloc_coherent(
++			crg_udc->dev, buff_length, &mapping, GFP_ATOMIC);
++
++		if (!udc_event->event_ring.cpu_addr) {
++			ret = -ENOMEM;
++			goto err_free_erst;
++		}
++	} else {
++		mapping = udc_event->event_ring.dma_addr;
++	}
++
++	udc_event->event_ring.len = buff_length;
++	udc_event->event_ring.dma_addr = mapping;
++	/* Invalidate event handlers which dropped udc_lock during reset. */
++	udc_event->generation++;
++	udc_event->dequeued = 0;
++	udc_event->evt_dq_pt = udc_event->event_ring.cpu_addr;
++
++	udc_event->evt_seg0_last_trb =
++		(struct crg_event_trb *)(udc_event->event_ring.cpu_addr) +
++		(CRG_EVENT_RING_SIZE - 1);
++
++	udc_event->ccs = 1;
++
++	udc_event->p_erst->seg_addr_lo =
++		cpu_to_le32(lower_32_bits(udc_event->event_ring.dma_addr));
++	udc_event->p_erst->seg_addr_hi =
++		cpu_to_le32(upper_32_bits(udc_event->event_ring.dma_addr));
++	udc_event->p_erst->seg_size = cpu_to_le32(CRG_EVENT_RING_SIZE);
++	udc_event->p_erst->rsvd = cpu_to_le32(0);
++	/* Ensure that event ring is updated */
++	dma_wmb();
++	/* clear the event ring, to avoid hw unexpected ops
++	 * because of dirty data
++	 */
++	memset(udc_event->event_ring.cpu_addr, 0, buff_length);
++
++	/* Ensure that event ring is clear before programming
++	 * ERSTBA/ERSTSZ/ERDP
++	 */
++	dma_wmb();
++
++	crg_udc->hw_dma_armed = true;
++	writel(CRG_ERST_SIZE, &uicr->erstsz);
++	writel(lower_32_bits(udc_event->erst.dma_addr), &uicr->erstbalo);
++	writel(upper_32_bits(udc_event->erst.dma_addr), &uicr->erstbahi);
++	writel(lower_32_bits(udc_event->event_ring.dma_addr) |
++		       CRG_U3DC_ERDPLO_EHB,
++	       &uicr->erdplo);
++	writel(upper_32_bits(udc_event->event_ring.dma_addr), &uicr->erdphi);
++
++	writel((CRG_U3DC_IMAN_INT_EN | CRG_U3DC_IMAN_INT_PEND), &uicr->iman);
++	/* Interrupt moderation: 4000 * 250ns = 1ms */
++	writel(4000, &uicr->imod);
++	return 0;
++
++err_free_erst:
++	/* Only free what this call allocated; a pre-existing erst is owned
++	 * by an earlier successful init and released by crg_udc_free_resources().
++	 */
++	if (erst_allocated) {
++		dma_free_coherent(crg_udc->dev, udc_event->erst.len,
++				  udc_event->erst.cpu_addr,
++				  udc_event->erst.dma_addr);
++		udc_event->erst.cpu_addr = NULL;
++	}
++	return ret;
 +}
 +
-+/*
-+ * TD Size is the number of USB packets remaining in this TD after this TRB,
-+ * not the number of TRBs left. See Corigine USB 3.1 device spec, 8.2.2.
-+ * A partially consumed packet is counted until the last TRB of the TD.
-+ */
-+static inline u32 crg_udc_td_size(u32 td_bytes, u32 bytes_through_trb,
-+				  u32 maxpacket, bool last_trb)
++static bool is_event_ring_x_empty(struct crg_gadget_dev *crg_udc, int index)
 +{
-+	u32 packets;
++	struct crg_event_trb *event;
++	struct crg_udc_event *udc_event;
 +
-+	if (last_trb || !td_bytes)
++	udc_event = &crg_udc->udc_event[index];
++	if (udc_event->evt_dq_pt) {
++		event = (struct crg_event_trb *)udc_event->evt_dq_pt;
++
++		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
++			      le32_to_cpu(event->dw3)) != udc_event->ccs)
++			return true;
++	}
++
++	return false;
++}
++
++bool crg_udc_is_event_rings_empty(struct crg_gadget_dev *crg_udc)
++{
++	int i;
++
++	for (i = 0; i < CRG_RING_NUM; i++)
++		if (!is_event_ring_x_empty(crg_udc, i))
++			return false;
++	return true;
++}
++
++/* Snapshot the events visible to software while udc_lock is held. */
++u32 crg_udc_pending_event_count(struct crg_udc_event *udc_event)
++{
++	struct crg_event_trb *event = udc_event->evt_dq_pt;
++	u8 ccs = udc_event->ccs;
++	u32 pending;
++
++	if (!event)
 +		return 0;
 +
-+	packets = DIV_ROUND_UP(td_bytes, maxpacket) -
-+		  bytes_through_trb / maxpacket;
-+	return min(packets, 31U);
++	for (pending = 0; pending < CRG_EVENT_RING_SIZE; pending++) {
++		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
++			      le32_to_cpu(READ_ONCE(event->dw3))) != ccs)
++			break;
++		if (event == udc_event->evt_seg0_last_trb) {
++			event = udc_event->event_ring.cpu_addr;
++			ccs ^= 1;
++		} else {
++			event++;
++		}
++	}
++
++	return pending;
 +}
 +
-+/*
-+ * Controller recovery and bus-reset reinitialization use the same gate.
-+ * Call these with udc_lock held at the outermost operation.
-+ */
-+static inline void crg_udc_recovery_begin(struct crg_gadget_dev *udc)
-+{
-+	udc->controller_recovering = true;
-+}
-+
-+/*
-+ * Called under udc_lock. Never run composite reset concurrently with
-+ * ->setup(), ->disconnect() or a request completion callback.
-+ * A callback can also defer reconnect before a SETUP event arrives.
-+ */
-+static inline void crg_udc_kick_reset_work(struct crg_gadget_dev *udc)
-+{
-+	if (udc->gadget_callbacks_active || udc->reset_callback_active ||
-+	    udc->controller_recovering || udc->shutting_down ||
-+	    udc->gadget_stopping || udc->suspended)
-+		return;
-+
-+	if (udc->endpoint_recovery_pending || udc->external_reset_pending)
-+		schedule_work(&udc->recovery_work);
-+	else if (udc->async_callbacks && udc->gadget_driver &&
-+		 (udc->disconnect_pending ||
-+		  (!udc->resetting &&
-+		   (udc->bus_reset_pending || udc->deferred_system_error ||
-+		    udc->portsc_on_reconnecting ||
-+		    (udc->connected && !udc->port_reset_pending &&
-+		     (udc->device_state == USB_STATE_RECONNECTING ||
-+		      udc->pending_setup_valid))))))
-+		schedule_work(&udc->udc_reset_work);
-+}
-+
-+static inline void crg_udc_recovery_end(struct crg_gadget_dev *udc)
-+{
-+	udc->controller_recovering = false;
-+	if (udc->gadget_stopping || udc->shutting_down || udc->suspended)
-+		wake_up(&udc->teardown_wait);
-+	if (udc->endpoint_recovery_pending || udc->external_reset_pending ||
-+	    udc->disconnect_pending)
-+		crg_udc_kick_reset_work(udc);
-+}
-+
-+/* Called with udc_lock held. Leave DMA-visible memory owned by the worker. */
-+static inline void crg_udc_schedule_endpoint_recovery(struct crg_gadget_dev *udc)
-+{
-+	udc->endpoint_recovery_pending = true;
-+	crg_udc_kick_reset_work(udc);
-+}
-+
-+static inline void crg_udc_callback_enter(struct crg_gadget_dev *udc)
-+{
-+	udc->gadget_callbacks_active++;
-+}
-+
-+static inline void crg_udc_callback_exit(struct crg_gadget_dev *udc)
-+{
-+	udc->gadget_callbacks_active--;
-+	if ((udc->gadget_stopping || udc->suspended || udc->shutting_down) &&
-+	    !udc->gadget_callbacks_active)
-+		wake_up(&udc->teardown_wait);
-+	crg_udc_kick_reset_work(udc);
-+}
-+
-+/* Shared prototypes */
-+int crg_udc_build_ep0_status(struct crg_udc_ep *udc_ep_ptr, bool default_value,
-+			      u32 status, struct crg_udc_request *udc_req_ptr,
-+			      u8 set_addr, u8 stall);
-+/*
-+ * Abort the current EP0 control transfer when a new SETUP packet arrives.
-+ *
-+ * A SETUP packet is allowed to abort any in-progress control transfer. Do
-+ * not defer the new SETUP until the old transfer completes: doing so leaves
-+ * the old request on the EP0 software queue and subsequent gadget requests
-+ * are rejected as "queue not empty".
-+ *
-+ * The controller's EP0 ring is reinitialized at the ring start, making all
-+ * TRBs belonging to the aborted control transfer stale. The new SETUP is
-+ * then handled immediately with a fresh setup tag.
-+ */
-+int crg_udc_abort_ep0_for_setup(struct crg_gadget_dev *crg_udc);
-+int crg_udc_enable_setup(struct crg_gadget_dev *crg_udc);
-+void crg_udc_ep0_req_complete(struct crg_udc_ep *udc_ep_ptr,
-+			      unsigned long *flags);
-+int crg_udc_prepare_for_setup(struct crg_gadget_dev *crg_udc);
-+int crg_udc_set_ep0_halt(struct crg_gadget_dev *crg_udc);
-+int crg_udc_update_ep0_maxpacketsize(struct crg_gadget_dev *crg_udc);
-+void crg_udc_handle_setup_pkt(struct crg_gadget_dev *crg_udc,
-+			      struct usb_ctrlrequest *setup_pkt, u8 setup_tag,
-+			      unsigned long *flags);
-+int crg_udc_init_ep0(struct crg_gadget_dev *crg_udc);
-+int crg_udc_queue_ctrl(struct crg_udc_ep *udc_ep_ptr,
-+		       struct crg_udc_request *udc_req_ptr,
-+		       u32 num_of_trbs_needed);
-+void crg_udc_advance_dequeue_pt(struct crg_udc_ep *udc_ep);
-+unsigned int crg_udc_count_trbs_linear(dma_addr_t addr, u64 len);
-+unsigned int crg_udc_count_trbs_sg(struct crg_udc_request *udc_req);
-+int crg_udc_init_event_ring(struct crg_gadget_dev *crg_udc, int index);
-+bool crg_udc_is_event_rings_empty(struct crg_gadget_dev *crg_udc);
-+u32 crg_udc_pending_event_count(struct crg_udc_event *udc_event);
 +bool crg_udc_is_pointer_less_than(struct crg_transfer_trb *a,
 +				  struct crg_transfer_trb *b,
-+				  struct crg_udc_ep *udc_ep);
++				  struct crg_udc_ep *udc_ep)
++{
++	if (!a || !b || !udc_ep->first_trb || !udc_ep->last_trb)
++		return false;
++	if (b > a && (udc_ep->enq_pt >= b || udc_ep->enq_pt < a))
++		return true;
++	if (b < a && (udc_ep->enq_pt >= b && udc_ep->enq_pt < a))
++		return true;
++	return false;
++}
++
 +int crg_udc_process_event_ring(struct crg_gadget_dev *crg_udc, int index,
-+			       unsigned long *flags);
++			       unsigned long *flags)
++{
++	struct crg_event_trb *event;
++	struct crg_udc_event *udc_event;
++	struct crg_uicr __iomem *uicr = crg_udc->uicr[index];
++	u32 val;
++	dma_addr_t erdp;
++	int ret;
++	u32 generation;
++	unsigned int processed = 0;
++
++	if (!uicr)
++		return -ENODEV;
++
++	/* Do not touch the interrupter while the controller is resetting. */
++	if (unlikely(crg_udc->resetting))
++		return 0;
++
++	val = readl(&uicr->iman);
++	val |= CRG_U3DC_IMAN_INT_PEND;
++	writel(val, &uicr->iman);
++
++	udc_event = &crg_udc->udc_event[index];
++	generation = udc_event->generation;
++	/* Suspend drains this IRQ before it halts the controller. */
++	while (udc_event->evt_dq_pt && !crg_udc->suspended) {
++		event = (struct crg_event_trb *)udc_event->evt_dq_pt;
++
++		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
++			      le32_to_cpu(event->dw3)) != udc_event->ccs)
++			break;
++		/* Read the payload only after observing device ownership. */
++		dma_rmb();
++
++		ret = crg_udc_handle_event(crg_udc, event, flags);
++		/* The giveback callback may release the lock and reset the ring. */
++		if (unlikely(generation != udc_event->generation ||
++			     crg_udc->resetting))
++			return 0;
++		if (ret == -ECONNRESET) {
++			/* The disconnect path rebuilt and reprogrammed the ring. */
++			return 0;
++		}
++		if (ret < 0)
++			dev_dbg(crg_udc->dev, "failed to process event: %d\n",
++				ret);
++
++		/* Consume malformed events so they cannot pin the ring head. */
++		if (event == udc_event->evt_seg0_last_trb) {
++			udc_event->ccs = udc_event->ccs ? 0 : 1;
++			udc_event->evt_dq_pt = udc_event->event_ring.cpu_addr;
++		} else {
++			udc_event->evt_dq_pt++;
++		}
++		udc_event->dequeued++;
++
++		/*
++		 * udc_event state is only re-read from crg_udc, never cached
++		 * across this drop, so releasing and reacquiring the lock
++		 * here is safe and lets other udc_lock users, and this CPU's
++		 * other interrupts, make progress during a busy event ring.
++		 */
++		if (++processed % CRG_EVENT_RING_BATCH == 0) {
++			erdp = event_trb_virt_to_dma(udc_event,
++						     udc_event->evt_dq_pt);
++			if (!dma_mapping_error(crg_udc->dev, erdp)) {
++				writel(upper_32_bits(erdp), &uicr->erdphi);
++				writel(lower_32_bits(erdp) |
++					       CRG_U3DC_ERDPLO_EHB,
++				       &uicr->erdplo);
++			}
++			/* A busy ring may never be empty despite passing a reuse point. */
++			if (crg_udc->deferred_trb_retries)
++				crg_udc_retry_deferred_trbs(crg_udc);
++			spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
++			cond_resched();
++			spin_lock_irqsave(&crg_udc->udc_lock, *flags);
++			if (unlikely(generation != udc_event->generation ||
++				     crg_udc->resetting))
++				return 0;
++		}
++	}
++
++	/* update dequeue pointer */
++	erdp = event_trb_virt_to_dma(udc_event, udc_event->evt_dq_pt);
++	if (dma_mapping_error(crg_udc->dev, erdp))
++		return -EINVAL;
++	writel(upper_32_bits(erdp), &uicr->erdphi);
++	writel(lower_32_bits(erdp) | CRG_U3DC_ERDPLO_EHB, &uicr->erdplo);
++
++	return 0;
++}
++
 +/* This function will go through the list of the USB requests for the
 + * given endpoint and schedule any unscheduled trb's to the xfer ring
 + */
-+int crg_udc_queue_pending_trbs(struct crg_udc_ep *udc_ep_ptr);
-+void crg_udc_retry_deferred_trbs(struct crg_gadget_dev *udc);
++int crg_udc_queue_pending_trbs(struct crg_udc_ep *udc_ep_ptr)
++{
++	struct crg_udc_request *req;
++	struct crg_gadget_dev *crg_udc = udc_ep_ptr->crg_udc;
++	u32 generation = crg_udc->udc_event[0].generation;
++	u32 ep_generation = udc_ep_ptr->generation;
++	int ret;
++
++restart:
++	/* A giveback can reset/disable the endpoint while udc_lock is dropped. */
++	if (!crg_udc_gadget_ready(crg_udc) || crg_udc->port_reset_pending ||
++	    crg_udc->bus_reset_pending || !udc_ep_ptr->desc ||
++	    udc_ep_ptr->halt_failed || udc_ep_ptr->nuking ||
++	    test_bit(udc_ep_ptr->dci, &crg_udc->deferred_trb_retries) ||
++	    udc_ep_ptr->ep_state != EP_STATE_RUNNING)
++		return 0;
++
++	list_for_each_entry(req, &udc_ep_ptr->queue, queue) {
++		if (req->all_trbs_queued)
++			continue;
++
++		/* A large request must finish its current TD before the next
++		 * TD (or the next USB request) can be submitted: the event
++		 * handler uses all_trbs_queued to complete the USB request.
++		 */
++		if (req->td_pending)
++			return 0;
++
++		ret = crg_udc_build_td(udc_ep_ptr, req);
++		if (ret == -ENOSPC || ret == -EBUSY)
++			return ret;
++		if (ret) {
++			dev_err(crg_udc->dev,
++				"failed to build pending transfer: %d\n", ret);
++			/* Giveback removes req and drops udc_lock: callbacks can
++			 * remove or free every saved request-list iterator.
++			 */
++			crg_udc_req_done(udc_ep_ptr, req, ret);
++			if (generation != crg_udc->udc_event[0].generation ||
++			    ep_generation != udc_ep_ptr->generation)
++				return 0;
++			goto restart;
++		}
++
++		if (udc_ep_ptr->tran_ring_full || !req->all_trbs_queued)
++			return 0;
++	}
++	return 0;
++}
++
 +/* num_trbs here is the size of the ring. */
 +u32 crg_udc_room_on_ring(struct crg_gadget_dev *crg_udc, u32 num_trbs,
 +			 struct crg_transfer_trb *p_ring,
 +			 struct crg_transfer_trb *enq_pt,
-+			 struct crg_transfer_trb *dq_pt);
++			 struct crg_transfer_trb *dq_pt)
++{
++	u32 capacity, enq_idx, dq_idx;
++
++	/* One slot is the Link TRB and one data slot remains unused. */
++	if (num_trbs < 3 || !p_ring || !enq_pt || !dq_pt)
++		return 0;
++
++	capacity = num_trbs - 1;
++	/* Never dereference a pointer derived from an invalid/stale event. */
++	if ((unsigned long)enq_pt < (unsigned long)p_ring ||
++	    (unsigned long)dq_pt < (unsigned long)p_ring ||
++	    (unsigned long)enq_pt >= (unsigned long)(p_ring + capacity) ||
++	    (unsigned long)dq_pt >= (unsigned long)(p_ring + capacity)) {
++		WARN_ON_ONCE(1);
++		return 0;
++	}
++
++	enq_idx = enq_pt - p_ring;
++	dq_idx = dq_pt - p_ring;
++	if (enq_idx == dq_idx)
++		return capacity - 1;
++
++	/* Data slots strictly between enqueue and dequeue, modulo Link. */
++	return (dq_idx + capacity - enq_idx) % capacity - 1;
++}
++
 +void crg_udc_setup_datastage_trb(struct crg_transfer_trb *p_trb, dma_addr_t dma,
 +				 u8 pcs, u32 transfer_length, u32 td_size,
-+				 bool ioc, bool chain, bool azp, u8 dir, u8 setup_tag);
++				 bool ioc, bool chain, bool azp, u8 dir, u8 setup_tag)
++{
++	u32 tmp;
++
++	p_trb->dw0 = cpu_to_le32(lower_32_bits(dma));
++	p_trb->dw1 = cpu_to_le32(upper_32_bits(dma));
++
++	/* TRB_Transfer_Length
++	 * For USB_DIR_OUT, this field is the number of data bytes expected
++	 * from xhc. For USB_DIR_IN, this field is the number of data bytes
++	 * the device will send.
++	 */
++	tmp = 0;
++	FIELD_MODIFY(TRB_TRANSFER_LEN_MASK, &tmp, transfer_length);
++	FIELD_MODIFY(TRB_TD_SIZE_MASK, &tmp, td_size);
++	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
++	p_trb->dw2 = cpu_to_le32(tmp);
++
++	tmp = 0;
++	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
++	FIELD_MODIFY(TRB_INTR_ON_SHORT_PKT_MASK, &tmp, 1);
++	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, ioc);
++	FIELD_MODIFY(TRB_CHAIN_BIT_MASK, &tmp, chain);
++	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, TRB_TYPE_XFER_DATA_STAGE);
++	FIELD_MODIFY(TRB_APPEND_ZLP_MASK, &tmp, azp);
++	FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, dir);
++	FIELD_MODIFY(TRB_SETUP_TAG_MASK, &tmp, setup_tag);
++
++	/* Publish ownership only after the TRB payload is visible. */
++	dma_wmb();
++	p_trb->dw3 = cpu_to_le32(tmp);
++}
++
 +void crg_udc_setup_link_trb(struct crg_transfer_trb *link_trb, bool toggle,
-+			    dma_addr_t next_trb);
++			    dma_addr_t next_trb)
++{
++	u32 dw = 0;
++
++	link_trb->dw0 = cpu_to_le32(lower_32_bits(next_trb));
++	link_trb->dw1 = cpu_to_le32(upper_32_bits(next_trb));
++	link_trb->dw2 = cpu_to_le32(0);
++
++	FIELD_MODIFY(TRB_TYPE_MASK, &dw, TRB_TYPE_LINK);
++	if (toggle)
++		FIELD_MODIFY(TRB_LINK_TOGGLE_CYCLE_MASK, &dw, 1);
++	else
++		FIELD_MODIFY(TRB_LINK_TOGGLE_CYCLE_MASK, &dw, 0);
++
++	/* Publish ownership only after the link address is visible. */
++	dma_wmb();
++	link_trb->dw3 = cpu_to_le32(dw);
++}
++
 +void crg_udc_setup_status_trb(struct crg_gadget_dev *crg_udc,
 +			      struct crg_transfer_trb *p_trb,
 +			      struct usb_request *usb_req, u8 pcs, u8 set_addr,
-+			      u8 stall);
++			      u8 stall)
++{
++	u32 tmp, dir = 0;
++
++	/* There are some cases where crg_udc_setup_status_trb() is called with
++	 * usb_req set to NULL.
++	 */
++	p_trb->dw0 = cpu_to_le32(0);
++	p_trb->dw1 = cpu_to_le32(0);
++
++	tmp = 0;
++	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
++	p_trb->dw2 = cpu_to_le32(tmp);
++
++	tmp = 0;
++	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
++	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, 1);
++	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, TRB_TYPE_XFER_STATUS_STAGE);
++
++	dir = (crg_udc->setup_status == STATUS_STAGE_XFER) ? 0 : 1;
++	FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, dir);
++
++	FIELD_MODIFY(TRB_SETUP_TAG_MASK, &tmp, crg_udc->setup_tag);
++	FIELD_MODIFY(STATUS_STAGE_TRB_STALL_MASK, &tmp, stall);
++	FIELD_MODIFY(STATUS_STAGE_TRB_SET_ADDR_MASK, &tmp, set_addr);
++
++	/* Publish ownership only after the TRB payload is visible. */
++	dma_wmb();
++	p_trb->dw3 = cpu_to_le32(tmp);
++}
++
 +void crg_udc_setup_trb(struct crg_transfer_trb *p_trb, u32 xfer_len,
 +		       dma_addr_t xfer_buf_addr, u8 td_size, u8 pcs,
 +		       u8 trb_type, bool short_pkt, bool chain_bit,
 +		       bool intr_on_compl, bool b_setup_stage, u8 usb_dir,
-+		       bool b_isoc, u16 frame_id, bool sia, bool azp);
++		       bool b_isoc, u16 frame_id, bool sia, bool azp)
++{
++	u32 tmp;
++
++	p_trb->dw0 = cpu_to_le32(lower_32_bits(xfer_buf_addr));
++	p_trb->dw1 = cpu_to_le32(upper_32_bits(xfer_buf_addr));
++
++	tmp = 0;
++	FIELD_MODIFY(TRB_TRANSFER_LEN_MASK, &tmp, xfer_len);
++	FIELD_MODIFY(TRB_TD_SIZE_MASK, &tmp, td_size);
++	FIELD_MODIFY(TRB_INTR_TARGET_MASK, &tmp, 0);
++
++	p_trb->dw2 = cpu_to_le32(tmp);
++
++	tmp = 0;
++	FIELD_MODIFY(TRB_CYCLE_BIT_MASK, &tmp, pcs);
++	FIELD_MODIFY(TRB_INTR_ON_SHORT_PKT_MASK, &tmp, short_pkt);
++	FIELD_MODIFY(TRB_CHAIN_BIT_MASK, &tmp, chain_bit);
++	FIELD_MODIFY(TRB_INTR_ON_COMPLETION_MASK, &tmp, intr_on_compl);
++	FIELD_MODIFY(TRB_APPEND_ZLP_MASK, &tmp, azp);
++	FIELD_MODIFY(TRB_TYPE_MASK, &tmp, trb_type);
++
++	if (b_setup_stage)
++		FIELD_MODIFY(DATA_STAGE_TRB_DIR_MASK, &tmp, usb_dir);
++
++	if (b_isoc) {
++		FIELD_MODIFY(ISOC_TRB_FRAME_ID_MASK, &tmp, frame_id);
++		FIELD_MODIFY(ISOC_TRB_SIA_MASK, &tmp, sia);
++	}
++
++	/* Publish ownership only after the TRB payload is visible. */
++	dma_wmb();
++	p_trb->dw3 = cpu_to_le32(tmp);
++}
++
 +void crg_udc_squeeze_xfer_ring(struct crg_udc_ep *udc_ep_ptr,
-+			       struct crg_udc_request *udc_req_ptr);
++			       struct crg_udc_request *udc_req_ptr)
++{
++	struct crg_transfer_trb *trb = udc_req_ptr->first_trb;
++	struct crg_udc_request *next_req;
++	u8 new_pcs, clear_pcs;
++
++	if (!trb)
++		return;
++
++	/* Rewind the producer to the cancelled request.  These TRBs and
++	 * everything queued after them will be discarded and rebuilt.
++	 */
++	new_pcs = FIELD_GET(TRB_CYCLE_BIT_MASK, le32_to_cpu(trb->dw3));
++	clear_pcs = new_pcs;
++	while (trb != udc_ep_ptr->enq_pt) {
++		/* Zero is not always invalid: after a wrap the consumer
++		 * expects cycle 0.  Invalidate each slot for its cycle pass.
++		 */
++		le32p_replace_bits(&trb->dw3, clear_pcs ^ 1,
++				   TRB_CYCLE_BIT_MASK);
++		trb++;
++		if (trb == udc_ep_ptr->last_trb) {
++			trb = udc_ep_ptr->first_trb;
++			clear_pcs ^= 1;
++		}
++	}
++
++	udc_ep_ptr->enq_pt = udc_req_ptr->first_trb;
++	udc_ep_ptr->pcs = new_pcs;
++	udc_ep_ptr->tran_ring_full = false;
++	/* Do not overwrite the Link TRB: a previous active TD may still
++	 * require its cycle/chain bits to traverse the ring.
++	 */
++	dma_wmb();
++
++	/* Invalidate the bookkeeping of ALL subsequent requests before
++	 * attempting to rebuild any: rebuilding may stop when space runs out.
++	 * The caller gives back the cancelled request before rebuilding.
++	 */
++	next_req = udc_req_ptr;
++	list_for_each_entry_continue(next_req, &udc_ep_ptr->queue, queue) {
++		next_req->usb_req.status = -EINPROGRESS;
++		next_req->usb_req.actual = 0;
++		crg_udc_clear_req_container(next_req);
++	}
++}
++
 +struct crg_transfer_trb *crg_udc_tran_trb_dma_to_virt(struct crg_udc_ep *udc_ep,
-+						    dma_addr_t address);
++						    dma_addr_t address)
++{
++	dma_addr_t offset;
++	struct crg_transfer_trb *trb_virt;
++
++	if (lower_32_bits(address) & 0xf)
++		return NULL;
++
++	offset = address - udc_ep->tran_ring_info.dma_addr;
++	if (unlikely(offset >= udc_ep->tran_ring_info.len))
++		return NULL;
++	offset = offset / sizeof(struct crg_transfer_trb);
++	trb_virt = udc_ep->first_trb + offset;
++	if (unlikely(trb_virt > udc_ep->last_trb))
++		return NULL;
++	return trb_virt;
++}
++
 +dma_addr_t crg_udc_tran_trb_virt_to_dma(struct crg_udc_ep *udc_ep,
-+					struct crg_transfer_trb *trb);
++					struct crg_transfer_trb *trb)
++{
++	unsigned long offset;
++	int trb_idx;
++	dma_addr_t dma_addr = 0;
++
++	trb_idx = trb - udc_ep->first_trb;
++	if (unlikely(trb_idx < 0 || trb > udc_ep->last_trb))
++		return DMA_MAPPING_ERROR;
++
++	offset = trb_idx * sizeof(*trb);
++	if (unlikely(offset >= udc_ep->tran_ring_info.len))
++		return DMA_MAPPING_ERROR;
++	dma_addr = udc_ep->tran_ring_info.dma_addr + offset;
++	return dma_addr;
++}
++
 +void crg_udc_update_dequeue_pt(struct crg_event_trb *event,
-+			       struct crg_udc_ep *udc_ep);
-+u32 crg_udc_trb_chunk_len(dma_addr_t dma, u64 remaining);
++			       struct crg_udc_ep *udc_ep)
++{
++	u32 deq_pt_lo = le32_to_cpu(event->dw0);
++	u32 deq_pt_hi = le32_to_cpu(event->dw1);
++	u64 dq_pt_addr = (u64)deq_pt_lo | ((u64)deq_pt_hi << 32);
++	struct crg_transfer_trb *deq_pt;
++
++	deq_pt = crg_udc_tran_trb_dma_to_virt(udc_ep, dq_pt_addr);
++	if (!deq_pt)
++		return;
++
++	/*
++	 * The reported dequeue pointer can be the Link TRB itself, so wrap
++	 * before advancing: last_trb is the final entry of the ring buffer
++	 * and last_trb + 1 is outside the coherent allocation.
++	 */
++	if (deq_pt == udc_ep->last_trb)
++		deq_pt = udc_ep->first_trb;
++	else
++		deq_pt++;
++
++	if (deq_pt == udc_ep->last_trb ||
++	    FIELD_GET(TRB_TYPE_MASK, le32_to_cpu(deq_pt->dw3)) == TRB_TYPE_LINK)
++		deq_pt = udc_ep->first_trb;
++
++	udc_ep->deq_pt = deq_pt;
++}
++
++u32 crg_udc_trb_chunk_len(dma_addr_t dma, u64 remaining)
++{
++	u32 boundary = CRG_UDC_TRB_MAX_BUFFER_SIZE -
++		       (lower_32_bits(dma) & (CRG_UDC_TRB_MAX_BUFFER_SIZE - 1));
++
++	return min_t(u64, remaining, boundary);
++}
++
 +u32 crg_udc_actual_before(struct crg_udc_ep *udc_ep,
 +			  struct crg_udc_request *udc_req,
-+			  struct crg_transfer_trb *pause);
-+/*
-+ * command related ops
-+ */
-+int crg_udc_issue_command(struct crg_gadget_dev *crg_udc,
-+			  enum crg_cmd_type type, u32 param0, u32 param1);
-+int crg_udc_finish_staged_ep0(struct crg_gadget_dev *crg_udc);
-+int crg_udc_stop_gadget(struct crg_gadget_dev *crg_udc);
-+int crg_udc_restart_gadget(struct crg_gadget_dev *crg_udc,
-+			   unsigned long *flags);
-+void crg_udc_release_quarantine(struct crg_gadget_dev *crg_udc);
-+int crg_udc_program_speed(struct crg_gadget_dev *crg_udc);
-+int crg_udc_reset_data_struct(struct crg_gadget_dev *crg_udc);
-+int crg_udc_recover(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+		    bool preserve_enabled);
-+int crg_udc_recover_link(struct crg_gadget_dev *crg_udc, unsigned long *flags,
-+			 bool notify_reset);
-+int crg_udc_recover_endpoints(struct crg_gadget_dev *crg_udc,
-+			      unsigned long *flags);
-+struct usb_request *crg_udc_alloc_request(struct usb_ep *_ep, gfp_t gfp_flags);
-+int crg_udc_build_td(struct crg_udc_ep *udc_ep_ptr,
-+		     struct crg_udc_request *udc_req_ptr);
-+void crg_udc_clear_portpm(struct crg_gadget_dev *crg_udc);
-+void crg_udc_ep_nuke(struct crg_udc_ep *udc_ep, int status);
-+void crg_udc_free_request(struct usb_ep *_ep, struct usb_request *_req);
-+u32 crg_udc_set_irq_mask(struct crg_gadget_dev *crg_udc, u32 mask);
-+int crg_udc_set_pullup(struct crg_gadget_dev *crg_udc, bool is_on);
-+void crg_udc_reset_work(struct work_struct *work);
-+void crg_udc_port_retry_work(struct work_struct *work);
-+void crg_udc_set_vbus_detect(struct crg_gadget_dev *crg_udc, bool enable);
-+int crg_udc_bounce_map_request(struct crg_udc_ep *udc_ep,
-+			       struct crg_udc_request *udc_req,
-+			       enum dma_data_direction dir, gfp_t gfp);
-+/* Unmap and free the private bounce buffer after hardware DMA stops. */
-+void crg_udc_unmap_request(struct crg_udc_ep *udc_ep,
-+			   struct crg_udc_request *udc_req, size_t received);
-+int crg_udc_handle_port_status(struct crg_gadget_dev *crg_udc,
-+			       unsigned long *flags);
-+int crg_udc_handle_xfer_event(struct crg_gadget_dev *crg_udc,
-+			      struct crg_event_trb *event, unsigned long *flags);
-+void crg_udc_finish_reconnect(struct crg_gadget_dev *crg_udc,
-+			      unsigned long *flags);
-+void crg_udc_handle_system_error(struct crg_gadget_dev *crg_udc,
-+				 unsigned long *flags);
-+int crg_udc_restart_if_pending(struct crg_gadget_dev *crg_udc);
-+int crg_udc_handle_event(struct crg_gadget_dev *crg_udc,
-+			 struct crg_event_trb *event, unsigned long *flags);
-+/*
-+ * Invoke the bound gadget driver's ->disconnect() callback, if any.
-+ *
-+ * The gadget disconnect callback may be called in interrupt context.
-+ * Release only udc_lock while keeping local IRQs disabled.
-+ */
-+void crg_udc_notify_disconnect(struct crg_gadget_dev *crg_udc,
-+			       unsigned long *flags);
-+int crg_udc_ep_halt(struct crg_udc_ep *udc_ep_ptr, int halt, int ignore_wedge,
-+		    unsigned long *flags);
-+enum crg_ep_state crg_udc_get_ep_state(struct crg_gadget_dev *crg_udc, int dci);
-+u32 crg_udc_index2dci(u16 index);
-+int crg_udc_init_device_context(struct crg_gadget_dev *crg_udc);
-+void crg_udc_init_ep_info(struct crg_gadget_dev *crg_udc);
-+void crg_udc_knock_doorbell(struct crg_gadget_dev *crg_udc, int dci);
-+/*
-+ * Complete a request and give it back to the gadget layer via the
-+ * standard usb_gadget_giveback_request() helper.
-+ *
-+ * Must be called with udc_lock held and interrupts disabled.
-+ *
-+ * The request's ->complete() callback must not sleep. crg_udc_req_done() drops
-+ * udc_lock before the giveback and re-acquires it before returning.
-+ * Callers therefore cannot assume state protected by udc_lock is
-+ * unchanged across this call.
-+ */
-+void crg_udc_req_done(struct crg_udc_ep *udc_ep,
-+		      struct crg_udc_request *udc_req, int status);
-+void crg_udc_clear_req_container(struct crg_udc_request *udc_req_ptr);
++			  struct crg_transfer_trb *pause)
++{
++	struct crg_transfer_trb *trb = udc_req->first_trb;
++	u64 actual = udc_req->td_start_offset;
++	u32 guard = 0;
++	u32 max_iter;
 +
-+#define CRG_QUIRK_DIS_U1U2_ENTRY BIT(0)
-+#define CRG_QUIRK_DIS_U1U2_INITIATION BIT(1)
-+#define CRG_QUIRK_REINIT_EP0_ON_RESET BIT(2)
++	if (!trb || !pause || !udc_ep->last_trb)
++		return 0;
++	max_iter = udc_ep->last_trb - udc_ep->first_trb + 1;
 +
-+#define CRG_UDC_QUIRKS_DEFAULT                                      \
-+	(CRG_QUIRK_DIS_U1U2_ENTRY | CRG_QUIRK_DIS_U1U2_INITIATION | \
-+	 CRG_QUIRK_REINIT_EP0_ON_RESET)
++	while (trb != pause && trb != udc_ep->enq_pt && guard++ < max_iter) {
++		u32 len;
 +
-+struct crg_udc_priv {
-+	u32 quirks;
-+};
++		/*
++		 * Wrap here rather than after the increment below: pause can
++		 * be the Link TRB, and jumping straight from last_trb - 1 to
++		 * first_trb would step over it and sum the whole ring.
++		 */
++		if (FIELD_GET(TRB_TYPE_MASK, le32_to_cpu(trb->dw3)) ==
++		    TRB_TYPE_LINK) {
++			trb = udc_ep->first_trb;
++			continue;
++		}
++		len = FIELD_GET(TRB_TRANSFER_LEN_MASK, le32_to_cpu(trb->dw2));
++		actual += len;
++		trb++;
++	}
 +
-+extern const struct usb_gadget_ops crg_gadget_ops;
-+extern const struct usb_ep_ops crg_udc_ep_ops;
-+#define gadget_to_udc(g) (container_of(g, struct crg_gadget_dev, gadget))
-+
-+#endif /* CRG_UDC_H */
++	return min_t(u64, actual, udc_req->usb_req.length);
++}
 
 -- 
 2.34.1
