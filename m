@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387426;
-	b=wX/NbAIC0s2hdL3AI943dErOjOoc4XiMTqdcUuXevVo7Tkok/x1EghWCYznTTj/PyTmZ
-	 TlRzu7TeQjMRoSWxXzo5lAss1vS6p0IUtUhgVFVohhPDxdbPM2/iQs2klsOU//PmYCVNR
-	 7mvuXWuAVC/QIjAzAeaF+ALDd3I096KxK45hXXBhNorGHsBs2pRyfmwDEQWmIz3Rex9c0
-	 j+Rhy4QFAXkbhtoubzabdvEOApzvp8zB6aYai2Z65/d/FyGXhAFQJdakA4dNoEW26eEzX
-	 MTv/wRLinBrxnKydpC5Fxd+SHzmvgPdz8cyUJSHx8OFxggLPC0SkRhyVguvYO7leKfA==
+	t=1796387996;
+	b=Iw88crc5rh0/XwQXYlUVi7Qm32JaeIZojM3Eu8bCXvNbUjxfov45HLpi4JiBu8DnEmX3
+	 A39A9lJI3kQ1BbkbEK1Dce4MiSF/Y1F+PafLE4mFY3AYfs7rQ9tIZo5zT4xOSE4UbJcNl
+	 mqrPdJ20J97Ol7mkwBUTU8DCMZRvCTKiYDww+8BQ2rV6+k9mHXU1Hz5Y0SxpKvfXsleDl
+	 wiu6u3YtbSof1OAhCJkdoAAbw6m1NSj83hgRisvMmzMXw6lkuq85G24JSyRmIDydcG4L1
+	 NQZt4oXZx9w151z+odYsxO97/u2OH7rmSHhCsW6c7Pjihp+NcSUxAEGEHHos9rfUOqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387996;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
-	b=YDHsKsh0Cqk40PwOF3p71D7Lu0pxQ3R13LPtrYGipQZzeUKXHoZ2Vbbvkl3SqhG8+cp9
-	 lIag0TkO490+/n6KVMqjUJ2fdoSij7EmXY9tcoA+4qRg2fEwSPBPdaIK95rY1iip4kvQL
-	 agupbQXVc0vOM/8knJY34CM11hIuoz+QLLPtQAsi6LZBBjPZgDdbi9N0wQkwboXSHEnyP
-	 YulBSRWpHLGsz+EclQ/yeQslkssnZS4ye3LlSuOborUI0CXsyOoGz7NFM1od74nL9MsYU
-	 kiFNOKcBPlWJK6DX0SOF/ehC0jpqu0CuSADEXhC5Niah92I0FtjJq+EhERDvcpfjVyA==
+	bh=SpwSkkiSPe1OJIvp/JcyTNJfTtYGfjEy5/HtfOJdgRY=;
+	b=A1+KseBTpBnsgYtwoLfVXt+J/t8JKxMc2lZzDy3GxjNJ3iUyM8qMzLp00zvFVcGgPG55
+	 +PcJulW90KKwIE1tBvXTRagBG0V3S1oDY/NwPZoNSjVmu2OB/krgmJO+lvIfpXxHFzWVi
+	 1efY9O5SUci+ZiShaN/xQReWnJj4eHnwW59vDusbR6MXztPLfbH2Gnf4V7jTQv+4hnOmF
+	 28CjKpwA1Fg8gfzofzfDtBk8hN65zE1S9tn9Lnm/RmKJ0sURQQ/IhkWluzTl0dapGc5Zm
+	 u7kYPch9fvNgnU6Aedfs21coV8SadQnZ9o5yBFBYoU6jRNgNtBWmLhGlXgDN5zyZ43Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fo2r6cX7;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E36606A322;
-	Fri,  4 Dec 2026 12:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E36606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E7E606A33C;
+	Fri,  4 Dec 2026 12:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E7E606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fo2r6cX7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387426; x=1827923426;
+  t=1796387995; x=1827923995;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
-  b=D9aDuzmI7jOkr67gTb0N2W5Ae5vW4o7hfvJZ36//NR4a8+55bCrtuD8n
-   Nz4/+tNSvsKWahJDtIhiqa0E9K93CFzBEnEyw7eM70q0LOOaVnAul6ou7
-   uBq8StbzAH8muXeJ/M9sq57yqkvgfTAxgfQnXilvtrL8Tl2RIuEwkJqir
-   TGb95ulT+iVJh1PgQRJlzxYG8EPgY/3AVBlI1zVI3LIA1FnEm0Pf3OHHj
-   WqYExSQObrwm7ZkoWJRfJaUr652i8KQKWmr/eomj5mZ9DplY4f3NWXjww
-   +CozEkO6ATffUqHN2rsvEwFdfv0R9wHrdIs7pX39VBBToEQiqnjXT8nkE
-   A==;
-X-CSE-ConnectionGUID: 1fCFPz6FT3qQP0e2JGHejw==
-X-CSE-MsgGUID: EGOK81CaQlya/Ifzgpxx8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5341365"
+  bh=SpwSkkiSPe1OJIvp/JcyTNJfTtYGfjEy5/HtfOJdgRY=;
+  b=Fo2r6cX74Hw8FQ90QphPY0emsENpfiVaPUb5WIQ/UvmRXGQOxZ6Zl4YG
+   fzSgnGO88Ra58kPkdEp/IOtCImlwkutCBn2HmDhifLagTd+i6SrWZyM1i
+   6Y0qrac7EYNoF5BTtgd8NNBT787IMgODh0mecY+1fGPGhl9QTKfDKVVCy
+   Ng2j6OmVIXpbGt4vDR5OHkHfI9U4aGAvLrITGvu//TJ3lsn7/TjGvJh/a
+   SLQ1n9JoiIshX/JZlUQS6p6Ow4mGL2VoitLb5cF0ds9d+uJ42e2KMVcc4
+   rnv4Fum7UKYZmeOy60xj5oxxdb6iUySUg38r/RiDsbqJI9KP1N1tUv8Va
+   w==;
+X-CSE-ConnectionGUID: yxF+GicvQd6nBe+sY/Dsfw==
+X-CSE-MsgGUID: sncwgrLzS9i9B4UGlHx+TA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5271541"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5341365"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:30:25 -0800
-X-CSE-ConnectionGUID: N+pMHgwyTFaIhnI/2vqQ1w==
-X-CSE-MsgGUID: 4r50EUZfRyOVXZn/GitrZQ==
+   d="scan'208";a="5271541"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:27:31 -0800
+X-CSE-ConnectionGUID: GYZuyc+rQgmVIqILxB5aKw==
+X-CSE-MsgGUID: Guf7UeK8S7m2a/2xuCeBeQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14076110"
+   d="scan'208";a="13869189"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa002.jf.intel.com with ESMTP; 04 Dec 2026 04:30:24 -0800
+  by orviesa008.jf.intel.com with ESMTP; 04 Dec 2026 04:27:30 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 12DA198; Fri, 04 Dec 2026 13:30:23 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:30:23 +0100
+	id 1F80C98; Fri, 04 Dec 2026 13:27:29 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:27:29 +0100
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: jianfeng.gao@intel.com
+To: Cong Nguyen <congnt264@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Li Yifan <yifan2.li@intel.com>
-Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix
- IRQ storm
-Message-ID: <axKyXwO8yBzy8c5M@black.igk.intel.com>
-References: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+	Roger Quadros <rogerq@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: tipd: do not fail probe on a connect()
+ error in polling mode
+Message-ID: <axKxsV2ik-JF1uAR@black.igk.intel.com>
+References: <20261201042142.3169367-1-congnt264@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,88 +84,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+In-Reply-To: <20261201042142.3169367-1-congnt264@gmail.com>
 
-On Tue, Dec 01, 2026 at 04:46:50PM +0800, jianfeng.gao@intel.com wrote:
-> From: JianFeng Gao <jianfeng.gao@intel.com>
+On Tue, Dec 01, 2026 at 11:21:42AM +0700, Cong Nguyen wrote:
+> In polling mode tps6598x_probe() queues wq_poll and then tests ret,
+> which still holds the error from the connect() callback. Probe fails
+> with the poll work queued, and nothing cancels it before the
+> devm-allocated tps is freed.
 > 
-> When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled because
-> disable_irq() was gated inside the "if (tps->wakeup)" branch.
+> In IRQ mode a failed connect() is only logged, because
+> devm_request_threaded_irq() overwrites ret. Test ret only for the IRQ
+> request, so polling mode behaves the same and never fails probe after
+> queueing the work.
 > 
-> During hibernation the parent I2C (designware) adapter suspends right
-> after the child's freeze callback, so with the IRQ still enabled and the
-> type-C line still asserted, tps6598x_interrupt() keeps re-firing. Its
-> register reads now fail with -ESHUTDOWN, the handler bails with
-> event1/event2 == 0 and returns IRQ_NONE, so the line is never acked and
-> the handler loops, flooding the log with "failed to read ..." errors
-> until the noirq phase finally masks interrupts.
-> 
-> Mask the interrupt unconditionally in suspend and re-enable it in resume,
-> keeping enable_irq()/disable_irq() balanced. The wake-source arming stays
-> conditional on tps->wakeup.
-> 
-> Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Li Yifan <yifan2.li@intel.com>
-> Signed-off-by: Li Yifan <yifan2.li@intel.com>
-> Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
-> Tested-by: Munirah Izyani Mohammad Amin <munirah.izyani.mohammad.amin@intel.com>
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> ---
+> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 
-Where is the changelog? This should be v6 or v7.
+LGTM, but please Cc stable.
 
 Thanks,
 
->  drivers/usb/typec/tipd/core.c | 18 ++++++++++++++----
->  1 file changed, 14 insertions(+), 4 deletions(-)
+> ---
+> Changes in v2:
+> - Do not cancel the poll work in the error path. Test ret only for the
+>   IRQ request, so a failed connect() is not fatal in polling mode, as in
+>   IRQ mode (Sashiko review of v1).
+> 
+>  drivers/usb/typec/tipd/core.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
 > 
 > diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-> index 02539378ffed..aba000a36a06 100644
+> index 02539378ffed..9b0a50076507 100644
 > --- a/drivers/usb/typec/tipd/core.c
 > +++ b/drivers/usb/typec/tipd/core.c
-> @@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct device *dev)
->  	struct i2c_client *client = to_i2c_client(dev);
->  	struct tps6598x *tps = i2c_get_clientdata(client);
->  
-> -	if (tps->wakeup) {
-> +	/*
-> +	 * Mask the interrupt before the parent I2C controller is suspended:
-> +	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
-> +	 * whose register reads then fail with -ESHUTDOWN, producing an
-> +	 * interrupt storm until the noirq phase globally disables interrupts.
-> +	 */
-> +	if (client->irq)
->  		disable_irq(client->irq);
-> +
-> +	if (tps->wakeup)
->  		enable_irq_wake(client->irq);
-> -	} else if (tps->reset) {
-> +	else if (tps->reset)
->  		gpiod_set_value_cansleep(tps->reset, 1);
-> -	}
->  
->  	if (!client->irq)
->  		cancel_delayed_work_sync(&tps->wq_poll);
-> @@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
->  
->  	if (tps->wakeup) {
->  		disable_irq_wake(client->irq);
-> -		enable_irq(client->irq);
->  	} else if (tps->reset) {
->  		gpiod_set_value_cansleep(tps->reset, 0);
->  		msleep(TPS_SETUP_MS);
+> @@ -1906,6 +1906,8 @@ static int tps6598x_probe(struct i2c_client *client)
+>  						tps->data->irq_handler,
+>  						IRQF_SHARED | IRQF_ONESHOT,
+>  						dev_name(&client->dev), tps);
+> +		if (ret)
+> +			goto err_disconnect;
+>  	} else {
+>  		dev_dbg(tps->dev, "no IRQ specified, using polling mode\n");
+>  		INIT_DELAYED_WORK(&tps->wq_poll, tps6598x_poll_work);
+> @@ -1913,9 +1915,6 @@ static int tps6598x_probe(struct i2c_client *client)
+>  				   msecs_to_jiffies(POLL_INTERVAL));
 >  	}
 >  
-> +	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
-> +	if (client->irq)
-> +		enable_irq(client->irq);
-> +
->  	if (!client->irq)
->  		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
->  				   msecs_to_jiffies(POLL_INTERVAL));
+> -	if (ret)
+> -		goto err_disconnect;
+> -
+>  	i2c_set_clientdata(client, tps);
+>  	fwnode_handle_put(fwnode);
+>  
 > -- 
-> 2.34.1
+> 2.25.1
 
 -- 
 heikki
