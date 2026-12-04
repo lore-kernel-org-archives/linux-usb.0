@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354755;
-	b=PMleH0v4DLbDH2iJC2ij8XjY/KaQixqO8VX+40xGrgLxFWTQ+RXkCOKrmsSCoX6YzTVq
-	 X+zQR+CNs+RYfDd+th/He9VVBZ18si8M+sK1UuGZjR05kJu+eMDa5JCug1barc2pgO3SQ
-	 DI6pS+4tMdvnuYoeg/yQj+t16eq7e5oDCP0QsJRDCAB0Wa3X8tTP35KmE8oJv8to8IUi/
-	 iZm8Caz1LCmbV0BLuFf3klZP9Y9huA+i8sKPHXYzOQqewW3B2L3aNXzmceC4nGOpu3bco
-	 1rv3Yov3rxcKrKAMdgK5WC5daMyadmRO16utAbvTI1RhQkTft6pfZsNamKb6sXNlCfA==
+	t=1796354808;
+	b=Pr2VNG6WYeav/rR0Qnbi5f7RwlqyUjd+x8TEcn6PvlrCPbLDMf/oY00uwcyUrKTBLfJR
+	 ol/DoYl9sbhIJbVG6rI2rZacvgL8WCAZfhw7nQPz74bPqGSfQs1e4fRRVGwE1yp0iS0cW
+	 xSptldwRX6yGb2J7oqY1diLxVfcH/6fbXZNCbbZ1jvTdJ7N2UpMC+Hlc4ErX7THnejcpz
+	 9GOiq1yWaPYOt1YuLPJPtXvi0jZmL+ClbPOUtveI+naxMykbHSmli7FZ8TVih8cbQZcED
+	 4vamZqaLV/cWHNNB+Zxzht/MBHlp0bGp/rQPrZ7bNQr+ohmrRPrWy0le7OVGDf34hgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354755;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0qH88u7RR9OzBLtMAzGsnuOcpgFoJzGw+9S8+DPmpZo=;
-	b=e6loQpiuJqr4OrYmRk6t30b0CzC7J87Pxf3cO7dSZZMduTbHxEs0gk7KcS+GW1Jpb8vi
-	 NUx85RG7ZKSt11bSR+toQ36T8WQZPyq3AkXQ8l09AUBXcELpwatc4gNhEhJ6e8LKPljoD
-	 jicmFOPfy/EHIkEqTtXB67CcvtDAg/xwDSepOeYCHOd4nlGWpYlccHd4bum50K3cG62Mr
-	 F6yYeDaug0NU9WIIRXxhjV1YikI1q/yU/mQvzhkFU6pE8CmchXZwlvon780NmmXbGItuf
-	 xikmEnryHEX5bXAB/6/EkorXtvrA8U6kIb1ubSv8rXW2HCb7TaHJ6ZGDDxd+EcSuvOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354808;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ceD7OG0AlDvhjxWaR7nCZj1gzs1DL3j/O1SmZnBcU1w=;
+	b=YyjDiq7FV4KR6mPN5EG26sch53gNZvJAtRZizoZ0TMlNkZUwQd7FKr9p/jv6DycVVghf
+	 E6m/4qC+eFWZLvdke6YtC+hmjttHQNvGaNPtD3SDBGjlMab3dpj4mDj8thX0eHN0i7b4Q
+	 ZE2jG8miXQtATLbHp0BvRrr0BuwzVvgJIS1chuOpG4H4LZdQuBTNQmLcIML+g15gSZB2v
+	 q/CYUnmciNJDqOoauWtVC++ro6gubfKC02Ylg0EMt1yR2CK8xivLCJGbWkRR32luTCMDm
+	 dozQOaUedMZGUa1HQxmj59PGoiHnOSEuAEOdA3yQk22zk08y3WbaN6nggmwVmpPbohw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cnqqvBn6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHEZXYBJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5078606A322;
-	Fri,  4 Dec 2026 03:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30144606A322
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 03:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cnqqvBn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C4E1F000CE;
-	Fri,  4 Dec 2026 03:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354755;
-	bh=0qH88u7RR9OzBLtMAzGsnuOcpgFoJzGw+9S8+DPmpZo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cnqqvBn6c1NlphneJzuwyTQzsnX5fCxFbfQrw127Dg7rHBCeYgnljhDIAgAS48z7E
-	 GB9a2/Jd6dbSqvNNzm3BVslKJfyjHbxPg7hoBy5lwISbnDkS9L6ng6JmfurLS+I/7k
-	 1q1sFPb25VAXvrv4j97M8ZFCp8+T+p+x6R8VLZcs=
-Date: Thu, 3 Dec 2026 20:26:11 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: AceLan Kao <acelan.kao@canonical.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Benson Leung <bleung@chromium.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Pooja Katiyar <pooja.katiyar@intel.com>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Johan Hovold <johan@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] usb: typec: ucsi: recover from silent PPM completion
- in sync_control
-Message-ID: <2026120303-whoops-catty-c010@gregkh>
-References: <20260901022754.3102934-1-acelan.kao@canonical.com>
- <CAMz9Wg9NDqcZgVobYRDD5OFHe-28xX4X4w5wfq05DJL1U-fRkw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHEZXYBJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C0D1F000CE;
+	Fri,  4 Dec 2026 03:26:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354807;
+	bh=ceD7OG0AlDvhjxWaR7nCZj1gzs1DL3j/O1SmZnBcU1w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WHEZXYBJnQrIltkv61XpOi0cVi9s5yQhcU5JH4ESpb6EKNAdwVjm5HXG+dxtlOqeC
+	 RfeGh9n9v+VfhfMK6QNzJqGY8VRq/3sQD8UMNjvyIBYYhm0n0rGa0qVGuclDpzVMAl
+	 iq1I7PRb34Vk9ztb8UraPSq6BW0adGfx7mfiu4ESkUT4PHnN2HVdtRwnB17FU1Jcbx
+	 iI3dCFeTsg0j6mbXhz8UgAzK9xeGX6NMkrfxA3nU5nzcWczLBmT75rSvT1OO/AKY6n
+	 eABi9K32UqzyZsc0meEkuOozvGxBqk/soCQsM+LHDFu5PjqCmf/eqAk0yQF9RKz6Oj
+	 XC5k7ovLG0qww==
+Message-ID: <sashiko-outbox-249045@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usbip: vudc: check ep0->req_queue before
+ list_last_entry() in get_gadget_descs()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ziheng Wei" <zihengw03@163.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261204031417.1758713-1-zihengw03@163.com>
+References: <20261204031417.1758713-1-zihengw03@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:26:47 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,16 +59,25 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMz9Wg9NDqcZgVobYRDD5OFHe-28xX4X4w5wfq05DJL1U-fRkw@mail.gmail.com>
 
-On Thu, Oct 01, 2026 at 11:25:53AM +0800, AceLan Kao wrote:
-> A gentle ping
+> get_gadget_descs() drops udc->lock to invoke udc->driver->setup(),
+> reacquires the lock, and unconditionally calls list_last_entry() on
+> &ep0->req_queue. If setup() did not queue a request or the queue was
+> emptied while the lock was released, list_last_entry() computes an
+> invalid struct vrequest pointer from the list head, leading to memory
+> corruption in list_del() and usb_gadget_giveback_request().
+>=20
+> Check list_empty(&ep0->req_queue) after reacquiring udc->lock and return
+> -EPROTO if no request is queued.
+>=20
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+>=20
+> Fixes: ea6873a45a22 ("usbip: vudc: Add SysFS infrastructure for VUDC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Please rebase and resend.
+Sashiko has reviewed this patch and found no issues.
 
-thanks,
-
-greg k-h
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204031417.1758=
+713-1-zihengw03@163.com?part=3D1
