@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380459;
-	b=0J+DOY1u+/p2q2LJKKklWK0OuIRVKxi6flykaBEYI14B4sZLGzescqBmbTjxN/Z3qsTp
-	 xY7wk2qHhJS8fkBIu2EmXOwh2xLS26Y2uDGicoksr8oOCjuW2DaNgE5beu/bi85KIZg5h
-	 MeAq54bpt2IVzyAZIY3NU8PcTIoOZ0a8toObRqSaldk6HK1dzNfqKlO57e/zsYeMjv7vF
-	 7eJ8Yxe/Q3iNiEHozKAB6eCMZs18FLL2bWx4IFbhr7eGDLamxuOWdRwZlrouRfaTiG3qH
-	 WNz9M0+texF33jtDO01xQqTibpAqFDHacX7BQ0+jc3cIOBLxA0irz9J4IRWpsXD2STg==
+	t=1796381657;
+	b=htAQxTkrcFKj9OyzRDcx5ULcasJu06A2w87lWfyNyAFFMlvbdYwrtq6YGw4od4j3/52E
+	 ZlL3WlRqgkCylrkVMjVgmvovEq0C0NZutvpD8/AkROQuXN9Vfow+aBsjkPBdZ0EZz5qGw
+	 sezeNabzPL4TixWfOnQUtVtIgePYOV5uicJew202Nu41nT8qWCbNc0FzYNR46QIBhWtcU
+	 L/QiR+giLFBCnjVIo33OJ5jI03eRVi7dwZMc04KrBqyqaECDnUNcg0G+7MNSfqdLPakn+
+	 HLHcqPOSrF4uSvNB4OLTRrTATD5h3KiT4yPNbNtAGKjFKuBE5JXkHYosqBGj6oruZfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380459;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
-	b=rlQs2znXfntrCh+7A6kNz8I9L5cncUjc7Co8yOCPfgn0HxtLRjA1kWDL/qReNXAgDO0o
-	 I3f0jfVw7plGa2i35J+oaIB6XdOJWew6BAT7Kd2xTQSLoPfWZ7jPVBUjwPH+15hd+EOiR
-	 9/e9QOk5gHlqfCSitCJxOCc1BQgh1SjCOVfHz04QmCyPGr5uwNrOtxREGcY6KVG4CdPL7
-	 tfpkCoO7K+wdbIr0X5bk/Npc7239QMyafQAXlmu9U/rUkyt3Vt36PDsaUMmEU+5GlCmUH
-	 SLlyY705b+L+ANglZ1JN5cJtG5Fh7u2by+kuowcrZErdBnqy2VM5EAWezUNscz+kvFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381657;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=tao/jy0i27SdaunH+Xtaw1th9mDsya3mMSoEUbzF/yM=;
+	b=dFO2LPKGAiNMlV5dwoZ5GtlyRdiOu4lQViM++45BsOJZ9QjPYuajgxweWR2D2R3wurUN
+	 4f/Gw42BJYJGDxOW4SE0uxgvnjD0SSoHxzD75k4/+3vQVENyJ0rvRmjENCHbPtcDI1ayB
+	 EoQ+rEt1UfmvNBuVahZqTtYYqr4ZTsjgWWODqVDt3nvNRP03TW+0f/ftZ68KYRRZaot2H
+	 qCpLEmAfdApbgg8kgc2kWP8983G8fJG/vcytkq3cI3+NjZqKPLJbzxtHpfwGrfAAMmZQW
+	 iF0zgl3kVbKMNWjaytH+QxnLKCL/s34CEJjWrZ4zBIfSibpW817JxVjgWFbPAWHeb8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chaosmail.tech;
-	spf=pass smtp.mailfrom=chaosmail.tech;
-	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg;
-	arc=none smtp.remote-ip=77.81.229.115
-Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTciEUxH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5A7606A6BA;
-	Fri,  4 Dec 2026 10:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE5A7606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F46606A334
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 10:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg
-Received: by chaosmail.tech (Postfix) id C5F161C3130;
-	Fri, 04 Dec 2026 10:33:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
-	s=mail; t=1796380440;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
-	b=l70GbpOgpIs+fylF7gqaIk1KubCjVUm8tXnohKAx3v5zpYWUh/TJ6JkIeZAstzCJKKHnri
-	WJJsPkuNaR9Dh+HPP1Y80lXUMU3Lb4NQXMJ6g0xsHPNU6o0YDEVJDKiGvDnJz0flN5UJKE
-	+rHT325caVsZ0t1jlpLU5mQH0OGuM3s=
-From: Sasha Finkelstein <k@chaosmail.tech>
-Date: Fri, 04 Dec 2026 11:33:58 +0100
-Subject: [PATCH v10 2/2] usb: typec: tipd: Add sn201202x support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTciEUxH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2F11F0092C;
+	Fri,  4 Dec 2026 10:54:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796381657;
+	bh=tao/jy0i27SdaunH+Xtaw1th9mDsya3mMSoEUbzF/yM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NTciEUxHenTg0A309rjMaYXT9/fS7Gpbg9Jjt9ckH3Rx8J6C/cMlat0J14SmWX0qw
+	 Pair6FFEYa1gq/saxJHaWrekYSRvnQX0aFjLOV3v2bxJBisSoqcoC0oRdMtlt+dQre
+	 58YqtaSWkJDtwPvRmuq6GijMpq5Qmy+N47V2WJDIt52EttspWEilib6FJs2lxrL00n
+	 otevJWXHvhIHaak9zo1mORXDKJdEWd9dryrpT8Dxon2RlxpE2RxNEOU7jFcEUd1qVn
+	 +Qrn7i1aBTNLY3dXC5mR1fhruRtYKM4QnwD+JJroxJuT1PEO0K6kTZZizT5CAu61d2
+	 aqOJRtrRvTSJw==
+Message-ID: <sashiko-outbox-249640@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] usb: gadget: uvc: allow userspace to send status
+ packets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keisuke Tsukuda" <tkdkei@outlook.jp>
+Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
+In-Reply-To: <20261204102506.98205-1-tkdkei@outlook.jp>
+References: <20261204102506.98205-1-tkdkei@outlook.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:54:16 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,479 +59,194 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-tipd-ace3-v10-2-1b85a2c8501d@chaosmail.tech>
-References: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-In-Reply-To: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
- Alyssa Milburn <amilburn@zall.org>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=13157;
- i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
- bh=Nhv35U59AuF/0Re+JNXRIPGLnqRIuDC2pO8/L59qA4c=;
- b=468lQflq/yNW9NvGkq4I+mPaX5hJ35LhKd+oZ6FVAIPtr7HA5lRnbcWn+776rW+tJR4mE0ybC
- Ftrh4xyS96QD74/giAcUrn3XcyHgwyW1XNt0vMg/GXY73qm3dWWS/vo
-X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
- pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
 
-Add support for sn201202x (aka ACE3), a tipd variant that uses a very
-similar register map, that is exposed over a "logical register"
-interface on the SPMI bus.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] usb: gadget: uvc: stale interrupt_ep->desc on SuperSpeed
+  reconnect
+- [Medium] usb: gadget: uvc: non-extensible UVCIOC_SEND_STATUS UAPI and
+  no completion
+- [Medium] usb: gadget: uvc: unbind hangs on status_ready without
+  disabling interrupt_ep
+- [Medium] usb: uvc: uvc_function_set_alt() skips config_ep_by_speed()
+  on stale desc
+- [Medium] usb: gadget: uvc: uvc_function_unbind() waits without
+  disabling interrupt_ep
+--
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Co-developed-by: Alyssa Milburn <amilburn@zall.org>
-Signed-off-by: Alyssa Milburn <amilburn@zall.org>
-Reviewed-by: Sven Peter <sven@kernel.org>
-Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
----
- MAINTAINERS                       |   1 +
- drivers/usb/typec/Makefile        |   1 +
- drivers/usb/typec/tipd/Kconfig    |  13 ++
- drivers/usb/typec/tipd/Makefile   |   3 +
- drivers/usb/typec/tipd/core.c     |  22 +++
- drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
- drivers/usb/typec/tipd/tps6598x.h |   9 ++
- 7 files changed, 352 insertions(+)
+commit 740d5c5287a2ae908ef90a9a8ab7b974a03848e7
+Author: Keisuke Tsukuda <tkdkei@outlook.jp>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0d035cea83ed..9a3fbebda5a3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2766,6 +2766,7 @@ F:	drivers/soc/apple/*
- F:	drivers/spi/spi-apple.c
- F:	drivers/spmi/spmi-apple-controller.c
- F:	drivers/usb/dwc3/dwc3-apple.c
-+F:	drivers/usb/typec/tipd/spmi.c
- F:	drivers/video/backlight/apple_dwi_bl.c
- F:	drivers/watchdog/apple_wdt.c
- F:	include/dt-bindings/interrupt-controller/apple-aic.h
-diff --git a/drivers/usb/typec/Makefile b/drivers/usb/typec/Makefile
-index abe59dfd003d..69b1ee98fff1 100644
---- a/drivers/usb/typec/Makefile
-+++ b/drivers/usb/typec/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_TYPEC)		+= altmodes/
- obj-$(CONFIG_TYPEC_TCPM)	+= tcpm/
- obj-$(CONFIG_TYPEC_UCSI)	+= ucsi/
- obj-$(CONFIG_TYPEC_TPS6598X)	+= tipd/
-+obj-$(CONFIG_TYPEC_SN201202X)	+= tipd/
- obj-$(CONFIG_TYPEC_ANX7411)	+= anx7411.o
- obj-$(CONFIG_TYPEC_FUSB15201)	+= fusb15201.o
- obj-$(CONFIG_TYPEC_HD3SS3220)	+= hd3ss3220.o
-diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
-index c87cbe6109ca..9b45b0549708 100644
---- a/drivers/usb/typec/tipd/Kconfig
-+++ b/drivers/usb/typec/tipd/Kconfig
-@@ -14,3 +14,16 @@ config TYPEC_TPS6598X
- 
- 	  If you choose to build this driver as a dynamically linked module, the
- 	  module will be called tps6598x.ko.
-+
-+config TYPEC_SN201202X
-+	tristate "TI SN201202x USB Power Delivery controller support"
-+	depends on SPMI
-+	select REGMAP
-+	select TYPEC_TPS6598X_CORE
-+	help
-+	  Say Y here to enable support for SN201202x, a TPS6598x variant
-+	  that uses SPMI as a host bus, and is found on Apple devices starting
-+	  from the M3 series.
-+
-+	  If you choose to build this driver as a dynamically linked module, the
-+	  module will be called sn201202x.ko.
-diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
-index c741bf44f52f..6f5ebc1e1a5f 100644
---- a/drivers/usb/typec/tipd/Makefile
-+++ b/drivers/usb/typec/tipd/Makefile
-@@ -7,3 +7,6 @@ tps6598x-core-$(CONFIG_TRACING)		+= trace.o
- 
- obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
- tps6598x-y				:= i2c.o
-+
-+obj-$(CONFIG_TYPEC_SN201202X)		+= sn201202x.o
-+sn201202x-y				:= spmi.o
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 69e0f1f9b496..92fd4bc363fd 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -1981,11 +1981,33 @@ static const struct tipd_data tipd_tps25750_data = {
- 	.connect = tps6598x_connect,
- };
- 
-+static const struct tipd_data tipd_sn201202x_data = {
-+	.irq_handler = cd321x_interrupt,
-+	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_PLUG_EVENT,
-+	.tps_struct_size = sizeof(struct sn201202x),
-+	.no_mode_control = true,
-+	.remove = cd321x_remove,
-+	.register_port = cd321x_register_port,
-+	.unregister_port = cd321x_unregister_port,
-+	.trace_data_status = trace_cd321x_data_status,
-+	.trace_power_status = trace_tps6598x_power_status,
-+	.trace_status = trace_tps6598x_status,
-+	.init = cd321x_init,
-+	.read_data_status = cd321x_read_data_status,
-+	.read_power_status = tps6598x_read_power_status,
-+	.reset = cd321x_reset,
-+	.switch_power_state = cd321x_switch_power_state,
-+	.connect = cd321x_connect,
-+};
-+
- const struct tipd_data *tipd_hw_variants[] = {
- 	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
- 	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
- 	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
- 	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
-+	[TIPD_VARIANT_SN201202X] = &tipd_sn201202x_data,
- };
- EXPORT_SYMBOL_GPL(tipd_hw_variants);
- 
-diff --git a/drivers/usb/typec/tipd/spmi.c b/drivers/usb/typec/tipd/spmi.c
-new file mode 100644
-index 000000000000..8c6c97b0b3e2
---- /dev/null
-+++ b/drivers/usb/typec/tipd/spmi.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <linux/interrupt.h>
-+#include <linux/of_device.h>
-+#include <linux/of_irq.h>
-+#include <linux/regmap.h>
-+#include <linux/spmi.h>
-+
-+#include "tps6598x.h"
-+
-+#define tps_to_sn(tps) container_of_const((tps), struct sn201202x, cd.tps)
-+
-+static int regmap_sn201202x_select_reg(struct spmi_device *sdev, u8 reg)
-+{
-+	int err;
-+	u8 val;
-+	bool warned = false;
-+	int attempts = 5;
-+	struct tps6598x *tps = spmi_device_get_drvdata(sdev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	if (reg >= 0x80) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	reinit_completion(&sn->select_completion);
-+	err = spmi_register_zero_write(sdev, reg);
-+	if (err)
-+		return err;
-+
-+	if (!wait_for_completion_timeout(&sn->select_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	while (--attempts) {
-+		err = spmi_register_read(sdev, 0, &val);
-+		if (err)
-+			return err;
-+		if (val == (reg | 0x80)) {
-+			if (!warned) {
-+				dev_warn(tps->dev,
-+					 "Got interrupt but selection not complete?\n");
-+				warned = true;
-+			}
-+			msleep(20);
-+			continue;
-+		}
-+		if (val == reg)
-+			return 0;
-+		return -EIO;
-+	}
-+
-+	return -EIO;
-+}
-+
-+static int regmap_sn201202x_read(void *context,
-+				 const void *reg, size_t reg_size,
-+				 void *val, size_t val_size)
-+{
-+	int err;
-+	unsigned int offset = 0x20;
-+	size_t len;
-+	u8 addr;
-+
-+	if (reg_size != 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	if (val_size > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)reg;
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (val_size) {
-+		len = min_t(size_t, val_size, 16);
-+		err = spmi_ext_register_read(context, offset, val, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		val += len;
-+		val_size -= len;
-+	}
-+
-+	return 0;
-+}
-+
-+static int regmap_sn201202x_write(void *context, const void *data,
-+				  size_t count)
-+{
-+	int err = 0;
-+	unsigned int offset = 0xa0;
-+	size_t len;
-+	u8 addr;
-+
-+	if (count < 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)data;
-+	data += 1;
-+	count -= 1;
-+
-+	if (count > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (count) {
-+		len = min_t(size_t, count, 16);
-+		err = spmi_ext_register_write(context, offset, data, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		data += len;
-+		count -= len;
-+	}
-+
-+	return err;
-+}
-+
-+static irqreturn_t sn201202x_irq(int irq, void *data)
-+{
-+	struct completion *c = data;
-+
-+	complete(c);
-+	return IRQ_HANDLED;
-+}
-+
-+static const struct regmap_bus regmap_sn201202x = {
-+	.read				= regmap_sn201202x_read,
-+	.write				= regmap_sn201202x_write,
-+	.reg_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+	.val_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+};
-+
-+static struct regmap *__devm_regmap_init_sn201202x(struct spmi_device *sdev,
-+						   const struct regmap_config *config,
-+						   struct lock_class_key *lock_key,
-+						   const char *lock_name)
-+{
-+	return __devm_regmap_init(&sdev->dev, &regmap_sn201202x, sdev, config,
-+				  lock_key, lock_name);
-+}
-+
-+#define devm_regmap_init_sn201202x(dev, config)				\
-+	__regmap_lockdep_wrapper(__devm_regmap_init_sn201202x, #config,	\
-+				dev, config)
-+
-+static const struct of_device_id sn201202x_of_match[] = {
-+	{ .compatible = "apple,sn201202x", (void *)TIPD_VARIANT_SN201202X},
-+	{}
-+};
-+
-+static int sn201202x_probe(struct spmi_device *device)
-+{
-+	const struct of_device_id *match;
-+	const struct tipd_data *data;
-+	struct sn201202x *sn;
-+	struct tps6598x *tps;
-+	int irq_select, irq_sleep, irq_wake;
-+	int ret;
-+
-+	match = of_match_device(sn201202x_of_match, &device->dev);
-+	if (!match)
-+		return -EINVAL;
-+	data = tipd_hw_variants[(enum tipd_hw_variant)(uintptr_t)match->data];
-+
-+	sn = devm_kzalloc(&device->dev, data->tps_struct_size, GFP_KERNEL);
-+	if (!sn)
-+		return -ENOMEM;
-+	sn->sdev = device;
-+	tps = &sn->cd.tps;
-+
-+	mutex_init(&tps->lock);
-+	tps->dev = &device->dev;
-+	tps->data = data;
-+
-+	tps->irq = of_irq_get_byname(device->dev.of_node, "irq");
-+	if (tps->irq <= 0)
-+		return tps->irq ?: -EINVAL;
-+	irq_select = of_irq_get_byname(device->dev.of_node, "select");
-+	if (irq_select <= 0)
-+		return irq_select ?: -EINVAL;
-+	irq_sleep = of_irq_get_byname(device->dev.of_node, "sleep");
-+	if (irq_sleep <= 0)
-+		return irq_sleep ?: -EINVAL;
-+	irq_wake = of_irq_get_byname(device->dev.of_node, "wake");
-+	if (irq_wake <= 0)
-+		return irq_wake ?: -EINVAL;
-+
-+	init_completion(&sn->select_completion);
-+	init_completion(&sn->sleep_completion);
-+	init_completion(&sn->wake_completion);
-+
-+	ret = devm_request_irq(&device->dev, irq_select, sn201202x_irq,
-+			       0, NULL, &sn->select_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_sleep, sn201202x_irq,
-+			       0, NULL, &sn->sleep_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_wake, sn201202x_irq,
-+			       0, NULL, &sn->wake_completion);
-+	if (ret)
-+		return ret;
-+
-+	spmi_device_set_drvdata(device, tps);
-+	tps->regmap = devm_regmap_init_sn201202x(device, &tps6598x_regmap_config);
-+	if (IS_ERR(tps->regmap))
-+		return PTR_ERR(tps->regmap);
-+
-+	ret = spmi_command_wakeup(device);
-+	if (ret)
-+		return ret;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	ret = tipd_init(tps);
-+	if (ret)
-+		if (!spmi_command_sleep(device))
-+			wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+	return ret;
-+}
-+
-+static void sn201202x_remove(struct spmi_device *device)
-+{
-+	struct tps6598x *tps = spmi_device_get_drvdata(device);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	tipd_remove(tps);
-+	reinit_completion(&sn->sleep_completion);
-+	if (!spmi_command_sleep(sn->sdev))
-+		wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+}
-+
-+static int __maybe_unused sn201202x_resume(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	reinit_completion(&sn->wake_completion);
-+	err = spmi_command_wakeup(sn->sdev);
-+	if (err)
-+		return err;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+	return tipd_resume(tps);
-+}
-+
-+static int __maybe_unused sn201202x_suspend(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	err = tipd_suspend(tps);
-+	if (err)
-+		return err;
-+	reinit_completion(&sn->sleep_completion);
-+	err = spmi_command_sleep(sn->sdev);
-+	if (err)
-+		goto out_resume;
-+	if (!wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100)))
-+		dev_err(dev, "Waiting for sleep complete irq timed out");
-+
-+	return 0;
-+
-+out_resume:
-+	tipd_resume(tps);
-+	return err;
-+}
-+
-+MODULE_DEVICE_TABLE(of, sn201202x_of_match);
-+
-+static const struct dev_pm_ops sn201202x_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(sn201202x_suspend, sn201202x_resume)
-+};
-+
-+static struct spmi_driver sn201202x_driver = {
-+	.driver = {
-+		.name = "sn201202x",
-+		.pm = &sn201202x_pm_ops,
-+		.of_match_table = sn201202x_of_match,
-+	},
-+	.probe = sn201202x_probe,
-+	.remove = sn201202x_remove,
-+};
-+module_spmi_driver(sn201202x_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("TI SN201202x USB Power Delivery Controller Driver");
-diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
-index 5af575d18354..a411392deb39 100644
---- a/drivers/usb/typec/tipd/tps6598x.h
-+++ b/drivers/usb/typec/tipd/tps6598x.h
-@@ -283,6 +283,7 @@ enum tipd_hw_variant {
- 	TIPD_VARIANT_TPS6598X,
- 	TIPD_VARIANT_TPS66993,
- 	TIPD_VARIANT_TPS25750,
-+	TIPD_VARIANT_SN201202X,
- 	TIPD_VARIANT_MAX,
- };
- 
-@@ -388,6 +389,14 @@ struct cd321x {
- 	struct usb_pd_identity cur_partner_identity;
- };
- 
-+struct sn201202x {
-+	struct cd321x cd;
-+	struct completion select_completion;
-+	struct completion sleep_completion;
-+	struct completion wake_completion;
-+	struct spmi_device *sdev;
-+};
-+
- extern const struct tipd_data *tipd_hw_variants[];
- extern const struct regmap_config tps6598x_regmap_config;
- 
+usb: gadget: uvc: allow userspace to send status packets
 
--- 
-2.56.1
+This commit adds the UVCIOC_SEND_STATUS ioctl and its 32-bit compat handler
+so userspace can queue raw status packets on the optional VideoControl
+interrupt endpoint.  It preallocates a single status request, serializes
+queueing with endpoint enable and disable, propagates usb_ep_enable()
+errors, and waits for any pending request during unbind.
 
+> diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/fun=
+ction/f_uvc.c
+> index c7ce2ce1d5db5..6cf76134853fb 100644
+> --- a/drivers/usb/gadget/function/f_uvc.c
+> +++ b/drivers/usb/gadget/function/f_uvc.c
+
+[ ... ]
+
+> @@ -305,14 +342,20 @@ uvc_function_set_alt(struct usb_function *f, unsign=
+ed interface, unsigned alt)
+> =20
+>  		if (uvc->enable_interrupt_ep) {
+>  			uvcg_info(f, "reset UVC interrupt endpoint\n");
+> +			spin_lock_irqsave(&uvc->status_ep_lock, flags);
+>  			usb_ep_disable(uvc->interrupt_ep);
+> +			spin_unlock_irqrestore(&uvc->status_ep_lock, flags);
+> =20
+>  			if (!uvc->interrupt_ep->desc)
+>  				if (config_ep_by_speed(cdev->gadget, f,
+>  						       uvc->interrupt_ep))
+>  					return -EINVAL;
+> =20
+> -			usb_ep_enable(uvc->interrupt_ep);
+> +			spin_lock_irqsave(&uvc->status_ep_lock, flags);
+> +			ret =3D usb_ep_enable(uvc->interrupt_ep);
+> +			spin_unlock_irqrestore(&uvc->status_ep_lock, flags);
+> +			if (ret)
+> +				return ret;
+>  		}
+
+[Severity: High]
+Can propagating the error from usb_ep_enable() here fail SET_CONFIGURATION
+when reconnecting at SuperSpeed after a Full-Speed or High-Speed session?
+
+On UDCs whose ep->ops->disable() does not clear usb_ep->desc (such as cdnsp
+and tegra-xudc), uvc->interrupt_ep->desc remains non-NULL after disconnect,
+so config_ep_by_speed() is skipped and uvc->interrupt_ep->comp_desc stays
+NULL.  During usb_ep_enable(), cdnsp_get_endpoint_max_burst() dereferences
+NULL comp_desc->bMaxBurst, while __tegra_xudc_ep_enable() returns -EINVAL
+which now aborts uvc_function_set_alt() and fails enumeration.  Calling
+config_ep_by_speed() unconditionally, as uvc->video.ep already does, avoids
+both failures.
+
+[ ... ]
+
+> @@ -391,8 +435,11 @@ uvc_function_disable(struct usb_function *f)
+>  	uvc->state =3D UVC_STATE_DISCONNECTED;
+> =20
+>  	usb_ep_disable(uvc->video.ep);
+> -	if (uvc->enable_interrupt_ep)
+> +	if (uvc->enable_interrupt_ep) {
+> +		spin_lock_irqsave(&uvc->status_ep_lock, flags);
+>  		usb_ep_disable(uvc->interrupt_ep);
+> +		spin_unlock_irqrestore(&uvc->status_ep_lock, flags);
+> +	}
+>  }
+
+[Severity: Medium]
+Should uvc_function_disable() also clear uvc->interrupt_ep->desc (and
+comp_desc) after disabling the endpoint?
+
+Because core usb_ep_disable() and UDC drivers such as tegra-xudc and dwc2
+leave usb_ep->desc populated, a multi-configuration gadget that shares the
+same hardware endpoint across configurations can re-enable interrupt_ep
+with the previous configuration's stale descriptor, or fail at SuperSpeed
+with a stale NULL comp_desc.  This matches the issue fixed for f_ecm and
+f_rndis in commit e5b5da96da50 ("usb: gadget: fix wrong endpoint desc").
+
+[ ... ]
+
+> @@ -1076,6 +1145,15 @@ static void uvc_function_unbind(struct usb_configu=
+ration *c,
+>  	uvc->control_req =3D NULL;
+>  	kfree(uvc->control_buf);
+>  	uvc->control_buf =3D NULL;
+> +	if (uvc->status_req) {
+> +		/* Endpoint disable returns pending requests before unbind. */
+> +		wait_for_completion(&uvc->status_ready);
+> +		kfree(uvc->status_req->buf);
+> +		usb_ep_free_request(uvc->interrupt_ep, uvc->status_req);
+> +		uvc->status_req =3D NULL;
+> +		/* The same function object may be bound again. */
+> +		complete(&uvc->status_ready);
+> +	}
+
+[Severity: Medium]
+Can wait_for_completion(&uvc->status_ready) hang forever here if an
+in-flight setup request re-enables uvc->interrupt_ep during configfs
+unbind?
+
+Unlike legacy usb_remove_function(), configfs purge_configs_funcs() invokes
+f->unbind() without calling f->disable().  On UDCs that do not implement
+udc_async_callbacks or set gadget->irq (such as tegra-xudc and
+renesas_usb3), an in-flight setup callback can run between
+usb_gadget_disconnect_locked() and gi->unbind =3D 1:
+
+CPU0 (unbind)                     CPU1 (EP0 setup / userspace)
+gadget_unbind_driver()
+  usb_gadget_disconnect_locked()
+    uvc_function_disable()
+                                  configfs_composite_setup()
+                                    uvc_function_set_alt()
+                                      usb_ep_enable(interrupt_ep)
+  configfs_composite_unbind()
+    gi->unbind =3D 1
+    purge_configs_funcs()
+      uvc_function_unbind()
+                                  uvc_function_send_status()
+                                    try_wait_for_completion(&status_ready)
+                                    usb_ep_queue(interrupt_ep, status_req)
+        wait_for_completion(&vdev_release_done)
+        wait_for_completion(&status_ready)  <-- hangs forever
+
+Because usb_gadget_udc_stop_locked() cannot run until uvc_function_unbind()
+returns, status_req is never completed and unbind wedges in uninterruptible
+sleep while holding configfs and gadget device locks.
+
+[Severity: Medium]
+Should uvc_function_unbind() explicitly disable uvc->interrupt_ep under
+uvc->status_ep_lock before waiting on uvc->status_ready?
+
+On UDCs such as musb (where musb_gadget_pullup() defers pullup disable to
+delayed work without stopping setup IRQs) and chipidea (where
+isr_setup_packet_handler() drops ci->lock before driver->setup() and
+ci_udc_pullup(0) does not synchronize IRQs), a concurrent setup request can
+re-enable uvc->interrupt_ep after usb_gadget_disconnect_locked(), allowing
+UVCIOC_SEND_STATUS to queue status_req while uvc_function_unbind() waits
+for the V4L2 device to close.  Calling usb_ep_disable(uvc->interrupt_ep)
+under status_ep_lock after wait_for_completion(&vdev_release_done) cancels
+any pending request before wait_for_completion(&uvc->status_ready).
+
+> diff --git a/include/uapi/linux/usb/g_uvc.h b/include/uapi/linux/usb/g_uv=
+c.h
+> index 8d7824dde1b2f..cfe290b3063a6 100644
+> --- a/include/uapi/linux/usb/g_uvc.h
+> +++ b/include/uapi/linux/usb/g_uvc.h
+> @@ -38,5 +38,8 @@ struct uvc_event {
+>  };
+> =20
+>  #define UVCIOC_SEND_RESPONSE		_IOW('U', 1, struct uvc_request_data)
+> +#define UVCIOC_SEND_STATUS		_IOW('U', 2, struct uvc_request_data)
+> +
+> +#define UVC_STATUS_MAX_PACKET_SIZE	16
+> =20
+>  #endif /* __LINUX_USB_G_UVC_H */
+
+[Severity: Medium]
+Should UVCIOC_SEND_STATUS use a dedicated extensible struct instead of
+reusing struct uvc_request_data?
+
+struct uvc_request_data uses a signed __s32 length specifically for
+UVCIOC_SEND_RESPONSE's EP0 stall convention and has no flags or reserved
+fields for future extensions without adding another ioctl.  Exporting
+UVC_STATUS_MAX_PACKET_SIZE as 16 also locks the driver's current hardcoded
+wMaxPacketSize into permanent UAPI, even though UVC status packets can
+exceed 16 bytes if made configurable.
+
+In addition, uvc_function_status_complete() currently discards req->status
+without notifying userspace, so callers that receive -EBUSY while a host
+(such as an idle Linux 6.16+ uvcvideo host) is not polling the interrupt
+endpoint have no event-driven signal to resend the latest control value.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204102506.9820=
+5-1-tkdkei@outlook.jp?part=3D1
