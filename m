@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352135;
-	b=qiUT889/O8i6E2TgECxf1F1NFPrd3ZLAxdE3dZvweyQuydeT9GgPFAEVbhBW2JRRIrlI
-	 fHI78A+5r4WzegptOoEDsQdDSgOuO7/tC8DJBl2mv/r9v2+izJyOZ2xL3SIs9quGTa3AW
-	 SseAQk82xd6dpGjYwn+gYbmf9DdN19EFuM6hLOUctkVvNYpumBzKEruFUMGkZloMvC0Fu
-	 InPvk0zGBIyAtwwXHd+2hlVbm3thC939YVSDusPPpKmx9zq0s7VdLyGZqRNr2hkakkpHY
-	 1b5vs1tstlihZZSKRmIVQY7N/XQ1X3lSsl7J9zqL/kQ9oIZclAHv8M+AaPgW01V3ajQ==
+	t=1796352336;
+	b=rbkLOoSgXDXIWwld+lE5WyhhIKz5AlYnRT8juYYefDktQfwWNLXmlhVoSEZ5c/JowQpP
+	 rJsCzIGfVh9yJ64xdXeikiXFvn6OamfImrHKpUHfUYWkNfGeJDcFiFH1I0VxXYr1rsGYf
+	 bTkno77iGE4rq1NAmcAxNN0tmOr1BD8/IJ3MiNuiK/1fazkDhgaf9p8XXEldrkfFmbXOh
+	 /4zTFUMS/3+iqlYxsj4pnggowMAxOtb/CO2LHNKUSWBe7Oq41XLoQ4dTttGtflyIPul0C
+	 T1FrU5YyZe/yp5VcECmUIBVLsAdgCqfOFsZvETE5MXpJbOghNydaF/Ax8JmywuafQJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352336;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=54aWUNBZ23RU9ASZOdYVKFXUx/q2w/Wgh63BIgIIdTs=;
-	b=39W+96+7dp+UvS24nA6XkbGg+ApZ7t7wPqv4h3gNkDZT3T7SYhjNw+ejuEXCaMAlqMH4
-	 tYe4tFxGcxEwfi4QecVPpZg6eGYizLFOLueXByLNFxQPTxi6568bbNpSAWGkMg87rnspw
-	 US8SNibOu/xWsZHFoOqDGFbWSonvOvqUkhtZ5utGVPr59z366EPnG8F5pYJf3OHWRExaQ
-	 jr6HCMaWe16qs3ChJRJw6BdReIX/EVUmBV555ZWKshe2KFc37ixHjUUMH6qUqyOmU3XuA
-	 W9pnidCPLsoy6b5Qqp8Kbjgn3ItMyPtXfn4TbSwuyXUGmZU2P8MWQ1BYEeL8arT+L1A==
+	bh=Bwo82/shibUBtR8S1hdHmbkqpX8rvAZ2pi2vU6KyrnE=;
+	b=1SmBShm/r8QdRzQHeQ9LFv9az9pQHyOJ54apvJS5Zwo1hwET+mn5teoPTnSl6v1v/Hzl
+	 xygwwFKV+xhe6Ss4V49+gsaC7euLAi/NqRhF6PuYGzZe8IA3kxhx0q15jpnZPQOadpmOK
+	 FwHbw9Knb1wplt0Gu5rWYiWlK3kPUcfosatOxjk7ZxyUwerdFfqxCjbT07hx0ux+XOSdU
+	 bjMI2SZMh6ftUSaG1tBm0WDUc4eDgSTo953nl39pn/+OqbNR9hYJ3+1+iExJlofZ+ITxB
+	 AAwi8YxPpskXEfbXJ5AZuS3wmQgipgB/FhXbnU+DSZrD9g7SnKELxUUz145TKDov4EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxohPw4M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giXSl4BO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B6F606A322
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 02:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA02606A322
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 02:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxohPw4M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF971F000C2;
-	Fri,  4 Dec 2026 02:42:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giXSl4BO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 348961F000C2;
+	Fri,  4 Dec 2026 02:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352134;
-	bh=54aWUNBZ23RU9ASZOdYVKFXUx/q2w/Wgh63BIgIIdTs=;
+	s=k20260515; t=1796352336;
+	bh=Bwo82/shibUBtR8S1hdHmbkqpX8rvAZ2pi2vU6KyrnE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mxohPw4Mszbu3nLqjrtcmDhJ5hhlAhjSYJuhxPmCyODKBGC6BVxinG7Cq1M9whFig
-	 o+jdW5FxA/DdhbbuZJFlaGv8/hpKGiqX8HdapBBoV3nJ52xj54eppNIZApRS63r4Dp
-	 awFJpHoJ92bhW07nD45FPmn5PCZ8TQVEHlpUAJDMi+oACH7/9H+1mkqaPcEFixl/lm
-	 SwEusiY9su7euTjfF5yOE6o44u8hD/Yf1UTvEEsd/UCgsHRPGdQXK9AGlxf7JLtRWf
-	 Nj9CtQiVO60FyKPz8lonByQ92aV2Vj2VdIxgX79IfGPujt/pb8UHbygx+YVM014Jw+
-	 hXrYQ+Jk8VQBw==
-Message-ID: <sashiko-outbox-248999@kernel.org>
+	b=giXSl4BOzdoV9qzhmwi81SDMWRaUcw6fQJzvriz6UtGqeUqTTHVs0KlGy5qJYgBlM
+	 UWvSXesJHDhh6yZeouL7sy2qO4c29SkGIJpqQkOyg6+nslZEcUocWiSxRg2NUFq1UY
+	 UmE04PPK8Vl7eP2o3ZNfcgfgVcvQ3793+g1tKIqRcYqZvtFS+blLR81yQ9ErhuCc9y
+	 RrB7LYpyq3OrQQ7KHxGCyJiqVQDucRSNvJxZfPIGRk+XhXgNye6o5SW0SKyKGpXVZc
+	 qMyEKyzSlf3so08wmjvmkhtCYiMJubF3O0XT0sYOaz0ObswCqXI1kBEeVjxY6wd2na
+	 /Oz2cAXIA1CKw==
+Message-ID: <sashiko-outbox-249004@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: cdc-wdm: use IS_REACHABLE(CONFIG_WWAN) for WWAN
- integration
+Subject: Re: [PATCH] usb: dwc3: qcom: use IS_REACHABLE(CONFIG_USB) for hub
+ speed lookup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pengpeng Hou" <hppiscas@163.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179635067938.74470.13828888520339747814@163.com>
-References: <179635067938.74470.13828888520339747814@163.com>
+In-Reply-To: <179635104069.74470.7311513117268429199@163.com>
+References: <179635104069.74470.7311513117268429199@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:42:14 +0000
+Date: Fri, 04 Dec 2026 02:45:35 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,35 +62,63 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] usb: cdc-wdm: Fixes trailer cites 89212e160b81 instead of
-  04d2b7553708
+- [Low] usb: dwc3: qcom: unnecessary usbcore dependency in gadget-only
+  builds
 --
 
-commit 8de670fa59d2b74b89301b5fc0288be89ca5484e
+commit 8d368bc1212d1c6dd44f3c214755c23434636cce
 Author: Pengpeng Hou <hppiscas@163.com>
 
-> USB: cdc-wdm: use IS_REACHABLE(CONFIG_WWAN) for WWAN integration
->
-> A modular CDC WDM driver skips its WWAN port integration when the WWAN
-> core is also a module. Both components are linkable in that combination.
->
-> Use IS_REACHABLE so known port types can register with WWAN. Keep the
-> checks for unknown types and unsuccessful registration.
->
-> The issue was found by our static-analysis tool and manually reviewed.
->
-> Fixes: 89212e160b81 ("net: wwan: Fix WWAN config symbols")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+usb: dwc3: qcom: use IS_REACHABLE(CONFIG_USB) for hub speed lookup
+
+This commit replaces #ifdef CONFIG_USB with #if IS_REACHABLE(CONFIG_USB)
+around the usb_hub_find_child() call in dwc3_qcom_read_usb2_speed() in
+both the normal and legacy Qualcomm DWC3 glue drivers.
+
+> diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-=
+qcom-legacy.c
+> index 189f5447aa786..47a0f717fd53e 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
+> @@ -328,7 +328,7 @@ static enum usb_device_speed dwc3_qcom_read_usb2_spee=
+d(struct dwc3_qcom *qcom, i
+>  	 */
+>  	hcd =3D platform_get_drvdata(dwc->xhci);
+> =20
+> -#ifdef CONFIG_USB
+> +#if IS_REACHABLE(CONFIG_USB)
+>  	udev =3D usb_hub_find_child(hcd->self.root_hub, port_index + 1);
+>  #else
+>  	udev =3D NULL;
+> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> index a2608416e04ec..6501c00090c88 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom.c
+> @@ -240,7 +240,7 @@ static enum usb_device_speed dwc3_qcom_read_usb2_spee=
+d(struct dwc3_qcom *qcom, i
+>  	 */
+>  	hcd =3D platform_get_drvdata(dwc->xhci);
+> =20
+> -#ifdef CONFIG_USB
+> +#if IS_REACHABLE(CONFIG_USB)
+>  	udev =3D usb_hub_find_child(hcd->self.root_hub, port_index + 1);
+>  #else
+>  	udev =3D NULL;
 
 [Severity: Low]
-Should the Fixes tag cite 04d2b7553708 ("usb: cdc-wdm: Fix check for WWAN")
-instead?
+Does this add an unnecessary module dependency on usbcore.ko in
+gadget-only DWC3 builds?
 
-Commit 89212e160b81 ("net: wwan: Fix WWAN config symbols") only renamed
-the Kconfig symbols and did not touch drivers/usb/class/cdc-wdm.c.  Because
-#ifdef CONFIG_WWAN was introduced by the later commit, stable backports
-targeting the earlier one would not match the diff context.
+When CONFIG_USB=3Dm, CONFIG_USB_DWC3=3Dm, CONFIG_USB_DWC3_GADGET=3Dy, and
+CONFIG_USB_DWC3_QCOM=3Dm, both modules now reference usb_hub_find_child()
+even though DWC3 host support is compiled out and dwc->xhci is always
+NULL, preventing them from loading without usbcore.ko in an initramfs.
+
+Guarding the lookup with IS_ENABLED(CONFIG_USB_DWC3_HOST) ||
+IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE), matching dwc3_host_init() in
+drivers/usb/dwc3/core.h, avoids pulling in usbcore.ko in gadget-only
+builds while Kconfig still guarantees CONFIG_USB is reachable.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635067938.74470.=
-13828888520339747814@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635104069.74470.=
+7311513117268429199@163.com?part=3D1
