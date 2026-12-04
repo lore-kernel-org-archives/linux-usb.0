@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367501;
-	b=YZ4x2DRg5DjXDweA3I9/r5CyZ/lpSC82vN0s7HyzIdVFV3SrFE7+DCnzb3CtL2wEI4nW
-	 tQi61PFIqHwrS2IaulhHA+diq6bnEi7ZrGFDnNl7h9/eN0ZfVbHqsYXTVXl/3y4EVzwoz
-	 3d6iV8Blch0fNCwQT47iwbWpMeqm2B3ugsJiOqGdHmvPzpeOShrOfGQZs1k/HVgKnCBT/
-	 Z9vOLQUBOH1PZALV3PMC4sNyV0fAw82+/hDfpoEtidPN/f0I2OjO5r2snbdfWVvdNm7UZ
-	 CkxRKVkE0887ByWB8aSX6z+boaC1bBF4r9rSEcthkJB+/OAkbLa/r1lPnHc/aiS0Pzw==
+	t=1796367652;
+	b=i6vlC1m70ONuL5Z3uRGAfq85T2ktMfS0xl09Agab7vBel79wxXG7/xyQjza5oUkoS0VG
+	 DZ/Z39csYq5iBoJIjvX7OiLpRp+o9BIi3e7o3dLNfIqgrUj5oZDgYGxzyCou4S0FdNWE4
+	 toQKXwTko2tFE6NboARVpj6A7E4fw+ndyqnTxA9KWvOl2Dq4C30YMiVLS1DHpWau3zODf
+	 YUTzXo1OKmQN/FGw66iI6NJAR/GtN+KKp4bVl4l3r4PYwalrdBFn0+Vfp3YlZ5wkPJtLe
+	 5FSGwzrAts/j+QlpLxKZICGfjqBvSBN/cmKBC7QxCXX+VQ6FsPCF5cNqeA9vhPe7Tbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367501;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dHhHimZi0Go1gacZr09miYoHNl8lmE4yRIV0LR22MJY=;
-	b=Al3sHgutPNIhdb+IzqKdfLy/0YoqWYmG73+9610GBBMjnWj26JuD80KeVr2fWdHvtSyK
-	 p2utOJtzegMBN7ORwo2HpvY9pcWN02QRBOL0tuy08AHCka7gFOOJpaeOo8sW1QuPgdwZI
-	 0jSmQTJgaVWHRPWuG0VA2b8ZhRfSJ58rc/yTkdtJxFOTuZQqqyNqtBJJtiIZDcWsezRgI
-	 Izdt/Z6lz0Mt6elI9fq6fsGLL7bzp3C2kWLNZS/9YmBmNaSDpynN+l449Wc/SKv4a1rrp
-	 cwjr/+zkwU49ukUuYzhDgg6/43G30LRUTOxhBdZFsCWtCwSmdH2nooScPqrunFZEhCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367652;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qQ4pgaAsje//Gw0Bava2X6cmSTq2VhcEb3KA45Hfw1o=;
+	b=ggfcE9GOfAXThqg24NpDg3eqYjzDJ0dBJZehSA6aemVyhA6mJswpjYnsXEgJ2iCXPvKC
+	 WpkE5S+4KsRINLwFrbufpBfoj5jMstDujQIysxvkkRkO726MFN4lb2De56e1sF5C+o+cA
+	 Kvj3SliV2jdkfu8r3A2mZ9Y57WTdt11Qjfz3VZ2PLqYYG5X/r6KiNJxPHL67GU85iKd2F
+	 w9QLQj4hut8gSIWK3L3w85PLPgiLMDX4ykbAYvRSpUP0cbLAMfh6vGcYJrokWifiSqZ4r
+	 gQGVe7kX3iinJMKsbWryCQLyZ1qpCdQxJsnQ98Wu6czXVvcYuWFw5emKxRtxZ0gTxPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHj1eRXC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCSTrUpO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F95E606A322;
-	Fri,  4 Dec 2026 06:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10297606A33E
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 07:00:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHj1eRXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D1A1F000CE;
-	Fri,  4 Dec 2026 06:58:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCSTrUpO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFFFA1F000C2;
+	Fri,  4 Dec 2026 07:00:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796367501;
-	bh=dHhHimZi0Go1gacZr09miYoHNl8lmE4yRIV0LR22MJY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nHj1eRXCBgl+7C4fzccFUAi5R/MKbs0Mi5tPveeiokuJAB8WEU3ZxCGvuP6aaOuBC
-	 oeVLRJssg07nIpphq++40wr4SiOCbfltSpDFCtA75EpUiwMY0vGeTp1aqK/uWoSXD4
-	 vpeOjhdsUN4RQeWXXubNHDPsaXuasF6VYh7m+hxcO9i/nBI+9MvhDqT3YmlI3lZrxp
-	 kW3UjZ7fZcM3NZHRpmBLSjRSQNkcUfqpbnuvgayZyS6YyV2hC7jaKUZ6BKyjh+mWNp
-	 zEic0Rkk1fyV36dVx0QqqgJCy/KzEN3AFeGZc17FIPUk33L/iSs5oSl8+mbzevmnrw
-	 621Ac+v8lxoYg==
-Message-ID: <sashiko-outbox-249268@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
- maintainer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amber Kao" <ite_pd@ite.com.tw>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
-References: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
- <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:58:20 +0000
+	s=k20260515; t=1796367651;
+	bh=qQ4pgaAsje//Gw0Bava2X6cmSTq2VhcEb3KA45Hfw1o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TCSTrUpOkQoVRTMSDk9MNLYG4ZgXrGJjmg3NW3hvPlLgQaCL9pTKrEwad9I01Dl4G
+	 eCO+zZe1h9j7JCaWoXe0o+tAcen1lAGEaYfDnu9lqdTGSLbpiO2M/xF7zOp8FELZKF
+	 cA8EPEojKMrQPxdfHAMpyYAskMkE7ojKccPnA1uZgOYtvngXtqktSKpjHsMPuHfPyz
+	 MwI+cpGq34YgPs7VuyDf+xXcwWHe/QyeIdI1CCbAJpuGOA3673R7quDTq/Lb/cZHWS
+	 c1ES2DEcwzNVjffAj5xMZiDYUebCxZINIGLNHXRwaF0JBWMcYAbV/BWOg/L/zn08ib
+	 cbMLjaB+7sw+A==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xZNHl-00000005RWh-1qn5;
+	Fri, 04 Dec 2026 08:00:49 +0100
+Date: Fri, 4 Dec 2026 08:00:49 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Bruno Thomsen <bruno.thomsen@gmail.com>
+Cc: linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH] USB: serial: cp210x: add ID for Kamstrup 1900 MHz
+ frontend
+Message-ID: <axJlIVOuS4iQKJ62@hovoldconsulting.com>
+References: <20261203195406.11600-1-bruno.thomsen@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,44 +60,20 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203195406.11600-1-bruno.thomsen@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: usb: ite,it8851: maintainer email conflicts with
-  MAINTAINERS
---
+On Thu, Dec 03, 2026 at 08:54:06PM +0100, Bruno Thomsen wrote:
+> The Kamstrup 1900 MHz RF frontend module for Wirepas 5G Mesh (DECT NR+)
+> networks uses a CP2102N to bridge the UART of its nRF9151 to USB.
+> 
+> Previous RF frontend modules (444 MHz and 870 MHz) used the built-in
+> USB of the EFM32 Giant Gecko and are not handled by this driver.
+> 
+> Signed-off-by: Bruno Thomsen <bruno.thomsen@gmail.com>
 
-commit 9e4e3808cdf51cbf15632269902efbd2754cdd9f
-Author: Amber Kao <ite_pd@ite.com.tw>
+Applied, thanks.
 
-dt-bindings: usb: ite,it8851: Add Amber Kao as maintainer
-
-This commit adds Amber Kao to the maintainers list in the ITE USB Type-C
-Power Delivery controller binding.
-
-> diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Docu=
-mentation/devicetree/bindings/usb/ite,it8851.yaml
-> index 91e9e1824b078..370d6f7dced3b 100644
-> --- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> +++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> @@ -8,6 +8,7 @@ title: ITE USB Type-C Power Delivery Controllers
->
->  maintainers:
->    - Jeson Yang <jeson.yang@ite.com.tw>
-> +  - Amber Kao <ite_pd@ite.com.tw>
-
-[Severity: Low]
-Should this email address match the existing MAINTAINERS entry for this
-binding, which lists Amber Kao <amber.kao@ite.com.tw>?
-
-With no .mailmap entry linking the two addresses, scripts/get_maintainer.pl
-processes MAINTAINERS first and deduplicates by name in email_inuse(), so
-ite_pd@ite.com.tw is silently dropped when querying this file.
-
-Either this binding should use amber.kao@ite.com.tw, or MAINTAINERS (and
-.mailmap if the old address is retired) should be updated to
-ite_pd@ite.com.tw.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ucsi-itepd=
--it527x-v4-0-0aa4ee23c790@ite.com.tw?part=3D3
+Johan
