@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417522;
-	b=lcXXigfJCGX2PUPydNE9MBNIOI9Ny73w9XJ6set5WrxWFFAp+bhpE+oIyxiZNiyiRQgX
-	 xGsVbRamD3beVr5QpOddc8f/HPT12d5ct97ROZ0H++IuAeQTw9NhNRS/2AdJL7UQ3Q+21
-	 Uy3vEn6OR60a3XzbJRKLCbMHrvv8/x4qrmdmfACNHeuC4MrsN2DECYZdLBFuq+5Qopif1
-	 uhE8JXSgh2Y1yuPkAq8nBNnH4hJGLqRUIDbhnZkL4cbPzmLj3/+qUM6m457P3st7/vgJ5
-	 SPVW6RPq7Zh/AVt2jatYiajo9yv5cKd0VZ+jhzkwISZXVZxDLmjWLWTR3DgiFS2HsCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-	b=WDTckct6xUFNzioRqBxytkSAZSil9FZBAB7D+EZ7yUdnXRrMbD3ktZXLUBRJwtdUiInq
-	 h64ijtlE2H+CqmA4m93xiVTGtDgpYi49KJ5mXh7C087jAv652tBC8Yb/qAL0lzxFiuvwZ
-	 woZO1RjpzNp6uPTtAbQHs8+J3zQsykU/OuF2AeU+kWnDXjmMi9rzc2QcjTTK1kuEOhGKJ
-	 nl6jKYySa2GRcIxex8BCqP527CNblMdIoqiqLcCHYcYK0aCPpGdyAStyy0xfmQ4vHt7sU
-	 qTNwA7fXrRP5O2bAI0A9ydUXZ2inDSYunqYBhmI6EafdkEzf/VnAXWaXg2OP5I77NHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796418238;
+	b=fllOL246YmTCBKbW8eKUcBhHCEz789aGr/YTqpx3OJ+LYbchavJuehaYQidYbYCqQAb3
+	 I0QLh+SXR+3/YpcfokvnbzGMYn4M+0YtBODkQy7LVpkw9ZlImgz+uLFEputhx4xZgmmCA
+	 ZRFVm5uqx3/5RZ/9CFaxPpgGJsF3i3MTCz3uZAjgsRS9IypE7IiCc74bce5aNIaOlMzBy
+	 2Zd+T+1gi9gdjzOJayzkaF2IRHPDBCHHZqzcaUikik873L5RfYsVA0ZHqEmcZRKfr3xty
+	 e6Dk+I/RqVFm5eJUur059rRPGX9amv4eoRcu+MnyP0ECng3N/ICP+hi6JhE6Cn8SNPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418238;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
+	b=2583cxjJLekYPB9cuR3oPon2+IJfe9V87mE44GgsWOwE2aWeDb8zkEGpbCDeWKKRrBjs
+	 6XXb7O1ZZsQNXhAdKvzWcLGlM4Jb+zNNvpihgA6X0cl9HHsfw9HOhgbzF/8oKe1cImX7O
+	 SPIQ3sLges4usajKGrnLtPLZCKibIM92LkK1ShBsdE7w2ZUVY+vimvTAuDpfOGozuBQBd
+	 eId20IXdDu9HwIR9hCQORM+GM8ta31WfPCsQ0FLnF2nnNzl9yNBDTdtXueIvJdaBlqkt5
+	 v6+9TtR+srM9bF6lkvBztSuzC5hlDKo2vZbZphR7rH1zfERN7XMj4/XuJun1dnHHqmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="nsv/ffD9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010035.outbound.protection.outlook.com [52.101.201.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8A3606A684
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 20:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8A3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A674606A322;
+	Fri,  4 Dec 2026 21:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A674606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so2353333eec.1
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 12:52:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417521; x=1797022321; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=G3rZbbbyoEc29JHbNSLsmPdrgGFzGRExRbLKNopTIFL7KT7UEB0kzN0mDdCGzltayN
-         /v5hGOzwbcrIXOKGgqVqVE5n1tvE9UvTrDB0WWM7NIHL7s00YbbkxsynWmRpGFglTbDc
-         eG2xW/6A/krBxlYkKq1Yb3JS7ojRiTlTm9LWroyL+dqSqFM7dpTXW+YFNQSnz8CFZMUQ
-         faZewudtyD3yoHKG/A7imAkVou7oiatCfRwJQlFvcvxFm4BaQvFtjbOcrVj2eUJJRthu
-         IG4Q3vLq80fAqytgN5ZRn8e1dYIDWL2rBEEAD++/Ij4YcOrOG5bwwvEfTDPIQO93N0ek
-         cBmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417521; x=1797022321;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=CTsPi0UU6rXQJhEEoo9/GJtPNN4mFsz4rM1LP1dS9yW7dYHxJy/OG35H1tyaCVJzzA
-         fdvq4zEioXiwiyeuNrxvicSQFtOlQ84gAdm4uKic5bzqI8O0nFDKY4HfQso3sa7aYgXT
-         tVh1KN6wtOM3mzfKX2QD037JwkXAnM8aIiyHdnR/1ekYlPNeFbsEN2N48SBaTQ9xtk69
-         4vguEAo063gQE4y9QVEnS3Erly2GSgydve54BPekbibLVlihjmMSdB+8wmZ7Pcsr0lda
-         3aHsrjV/NNJlDmPWqwz657vfiZOXyaAlFn1D0lCVcx0NV7bQjSN7vGnsnNzyYdWGDGFY
-         8evA==
-X-Forwarded-Encrypted: i=1; AL+hErGIJ5d2qCZQkny3PMZYtHk9vA2/84f9V1vqBCS9M4deJwDHrUypEi+eBQsn+X1ZA3tQRDSlxAc7yPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8KNBD9S+1b4NfiyvTorRlBRtfPAmkcOpRBrvLDI7XvtTo8Imn
-	9xH2LgBLcUd9fAWAb0igDx3icE1QAzya1x77JG4sYtlB6blVvo8PelHMfdTMxDglxwDobUb30IL
-	Eag==
-X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f797:b0:386:636f:c25e
- with SMTP id 5a478bee46e88-3875215507bmr2909874eec.12.1796417520791; Fri, 04
- Dec 2026 12:52:00 -0800 (PST)
-Date: Fri,  4 Dec 2026 20:51:38 +0000
-In-Reply-To: <20261204205138.874599-1-elkin@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nsv/ffD9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VfuOy7M7m2BwJiFBVee7Jz16jl2Rj8OhqDxo3JIwzNwOeHcXWGUtgRbBADLKHxk0GWOl82t/SuCrlPn+vhK+LRNbVyeNpfGvuzfItOmX9/mfm9hUdUiCqiruApRxCTltppc1uVZStrjEu7sQgCEvXvlF6wzubvyUfUoFszZqQEd4LKP+MHJHU58ACa/fN+Aik2T9Wj2fM0hhRlei7RDQjVXT1SDF9dPQ2T2iJA3W+6LotOIlUdJMeSZiBfDUppusov+L0dNia/sX4HiG6dKUcR4GgLuzWeh2jez595AsZA1x1dX90YdN5LooTLDoFwplPIqw7DusiFvI+neU3vTixQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
+ b=r8/1wGpBnCyAnXb6r4babSVJRqu8z95hqDg0PNa7YTdwCflhXUTA3Z5jqow03EqUPvABbOkp1Dx4lhxnJjxLHY78/SLfelNENIIgR5F7tM9HPadVwRfdWu+F4NWhEclTRENCu5jmhOhjO0HfF1C+YahEhTJ8r2YsoOXP4AsTuBJeW2GxSSJose5KFKHUy0ZWgDfZX3bTzE9FfLd8T5yx+3qFRws2yIub9McbjYlyN03/Atway2Vu4FaXtyFvnfQsKQpBqdUPw9eEujxccZlC5bbafsOy5OHPOFPZcqq51vGHGsoiwjJUj6Z3jUqqD2V8oNamxD9Y7f0VeVRjBmDRcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
+ b=nsv/ffD9vN5NFia8ldEL9KXXSW48L6xJbX4cOYdztnHJVVYPKTBBtN4/eMfDcN4QVyGfuOzMt9SjUNCvt41A2QE/rlujrnoCIG3T62wU6ABOB6mOtq3US9o0qB9HFUh4kWJBZpxX8CvdtU1w8WW5QbneC5ohBwVAIyxZZaolDms=
+Received: from CH3P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::35)
+ by BN5PR12MB9463.namprd12.prod.outlook.com (2603:10b6:408:2a9::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 21:01:28 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:1e8:cafe::27) by CH3P220CA0007.outlook.office365.com
+ (2603:10b6:610:1e8::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 21:01:28 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:01:28 +0000
+Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 15:01:27 -0600
+From: Mario Limonciello <mario.limonciello@amd.com>
+Date: Fri, 4 Dec 2026 15:01:22 -0600
+Subject: [PATCH v2] thunderbolt: Always generate the USB4 host router UUID
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,67 +98,139 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204205138.874599-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204205138.874599-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: misc: usbio: validate endpoint maxpacket sizes in usbio_probe()
-From: Elkin Cruz <elkin@google.com>
-To: Hans de Goede <hansg@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
+X-B4-Tracking: v=1; b=H4sIACEqE2sC/22Nyw6CMBBFf4XM2po+FISV/2FYtHQqY6Q1bSEaw
+ r8LuHV5knPPnSFhJEzQFDNEnChR8CvIQwFdr/0dGdmVQXJZCskVy/3oLUYTnpk5U1fOyIvSJYd
+ 18Yro6L3Xbu2P02ge2OUtsRk9pRziZ7+bxOb9L0+CCaZOlVHnWtu6VFc92GMXBmiXZfkCzQ+/L
+ 7YAAAA=
+X-Change-ID: 20261203-thunderbolt-fb97fb283a60
+To: Andreas Noever <andreas.noever@gmail.com>, Mika Westerberg
+	<westeri@kernel.org>, Yehezkel Bernat <YehezkelShB@gmail.com>
+CC: Sanath S <sanath.s@amd.com>, <linux-usb@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Mario Limonciello <mario.limonciello@amd.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|BN5PR12MB9463:EE_
+X-MS-Office365-Filtering-Correlation-Id: 01a0a5a2-e7f4-4df6-ce6b-08df5249c3c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|261102123227099003|56012099006|260925021311599003|10067099003|260925022911599003|260925021911599003|261026121527099003|261021135927099003|261028144727099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|18002099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	0EariIpWxkaO1vUjf+pTmQcFcseDcpXBRpQGj6TKmeKCzlPdxmUbaNKPeoZlyAn1525IOPSnYQNnEqQIjjCqAU4ZMg9BYO2oeydIuCiRvd5KzZB0nGYsyEMU+PT5OED51jrqMp77Vb4L9wevyyPyHvG2XQi26PT62EMUetgDF/Q+muhCn4XlsNJAaCgHhOwyIJ8G9vpIMSJeMAKm6O+lhphYFUIzJ4JtcE0rQNpXZPtu60do4eRuOPhoaHupN+3uOim3le4/C13cJHhW9136NPMB3D6ok5zhBxdWJxoHJ0h8KmR2ra7fEGCbnKF8X3V7O87+pncnWC0WoeRLVYRnF61p+hkv0FQEmv3pL0Z3fqzbmoeu13O7FvxKXwkpODNE6ePv1AEqoopb9nD6x3zHRygab2Rmuk8u0BcfoDbPADIWQFXWPNG2jcaFcYGPTWVOpXfnPBc1NFmGc7BI1hnjnxkMF/t3fJcDIt2THdDL33CqAU3LAzgxNrLrQ+1LKbffNHm2QgRHv6SYHXIKXrrk/ro9XmJmrh09E5glUrdeAdvH9tFk1ss6R/gxSxZhUFXBsUbv2DmCD6yetewzAI1PIxCfRbxcKybeXgFGjyKDaOJERd7Fd7NbUrrllgE1StYIlPS+26om/CGncJQ+jUvR+QogEcl5zJO7HtAxwT/AWZw=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(261102123227099003)(56012099006)(260925021311599003)(10067099003)(260925022911599003)(260925021911599003)(261026121527099003)(261021135927099003)(261028144727099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	2nwNulvNjgtVV9KMurEoBwY6H058Joc7XY7ZmhEwbp/nSp9GAsI8YqPzUpAhyrIlKc4koPOoCen4Z6lDCX6/pSWoSkkNi0Lqa7+MK0ZX9LRRf9PjlnUHORl0cF4R0Zlp9Yo5HukKUJsxWVE+IxQffXo0X/PHL/Lab/Lk3S+ns90SHm7Y26sbl5ybs2JHqhjIcAdTDLfjZ3eiSlNRDqR1GXdR9p19+FYAEso7VNH8xxFD3ONRxbE4dTwJwiOlf6xrSo5ZUJPmBg+CUGmc9qNWaWW1htPY6lDfmyNh1eqX581tA5oTe+c2pijEEkZ52xtWV7B5n6SXW4nKTYaudGashawHCZBV1heInmFRwcf8zZpqLD9Ws5/R113fPlbm3JZnJhbfEzkHdWMkUEZx4/O0mqeRS2Xst+xBB9rCfngwxKEoEHsV2xv/jeulnNiqhOz5
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:01:28.0321
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 01a0a5a2-e7f4-4df6-ce6b-08df5249c3c7
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE947.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9463
 
-usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-USB descriptor maxpacket sizes without verifying that each buffer can
-hold its packet header. A malformed USB descriptor with a smaller
-maxpacket size causes unsigned underflow in length checks and buffer
-overflows in usbio_ctrl_msg() and usbio_bulk_msg().
+The software connection manager derives the UUID of a USB4 host router
+from its UID with the upper two words filled with ones to match what
+ICM does. The USB4 spec however requires the Domain UUID used in
+inter-domain communication to be generated according to ISO/IEC 9834-8,
+and the host router UID is not guaranteed to be unique either.
 
-Reject devices with -EIO when control or bulk endpoint maxpacket sizes
-are smaller than sizeof(struct usbio_ctrl_packet) or
-sizeof(struct usbio_bulk_packet), respectively.
+If the IDs are not unique then when two of these hosts are connected
+together each side sees its own UUID in the inter-domain UUID response,
+treats the link as a loop and never bonds the lanes, which caps the
+host-to-host link at a single lane.
 
-Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
+Always generate a random UUID for USB4 host routers instead. ICM never
+manages USB4 host routers so the ICM compatibility argument does not
+apply to them. Device routers and non-USB4 host routers (including
+those managed by ICM) keep their existing UUID so their unique_id stays
+stable across boots and matches what ICM reports.
+
+As a side effect the host router unique_id in sysfs and the MAC address
+generated by thunderbolt-net (derived from the local Domain UUID) now
+change every time a USB4 domain is probed. Update the ABI documentation
+accordingly.
+
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 ---
- drivers/usb/misc/usbio.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changes in v2:
+- Only randomize the UUID of USB4 host routers. ICM-managed and other
+  non-USB4 host routers keep their existing UUID (Sashiko)
+- Document in the sysfs ABI that the USB4 host router unique_id is
+  random and changes every time the domain is probed (Sashiko)
+- Note in the commit message that the thunderbolt-net MAC address of
+  USB4 hosts now changes on every probe
+- Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
+---
+ Documentation/ABI/testing/sysfs-bus-thunderbolt |  4 ++++
+ drivers/thunderbolt/switch.c                    | 21 +++++++++++++++++----
+ 2 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-index 6142a32c18a9..0d08d75139de 100644
---- a/drivers/usb/misc/usbio.c
-+++ b/drivers/usb/misc/usbio.c
-@@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+index 4c954cb6b5e41..f0f7302613267 100644
+--- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
++++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+@@ -192,6 +192,10 @@ Description:	This attribute contains unique_id string of this device.
+ 		newer hardware) or based on UID from the device DROM.
+ 		Can be used to uniquely identify particular device.
  
- 	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
- 	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-+	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-+		return -EIO;
- 	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
- 	if (!usbio->ctrlbuf)
- 		return -ENOMEM;
-@@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->txbuf_len = 63;
- 	else
- 		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-+	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
++		For USB4 host routers this is a randomly generated
++		Domain UUID as required by the USB4 specification and
++		it changes every time the domain is probed.
++
+ What:		/sys/bus/thunderbolt/devices/.../nvm_version
+ Date:		Sep 2017
+ KernelVersion:	4.13
+diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+index 8899fea713ac2..a693cf123e71b 100644
+--- a/drivers/thunderbolt/switch.c
++++ b/drivers/thunderbolt/switch.c
+@@ -2873,10 +2873,23 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
+ 		return 0;
  
- 	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
- 	if (!usbio->txbuf)
-@@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->rxbuf_len = 63;
- 	else
- 		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-+	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
- 
- 	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
- 	if (!usbio->rxbuf)
--- 
-2.56.1.987.g2ec0ab4260-goog
+ 	if (tb_switch_is_usb4(sw)) {
+-		ret = usb4_switch_read_uid(sw, &sw->uid);
+-		if (ret)
+-			return ret;
+-		uid = true;
++		if (!tb_route(sw)) {
++			/*
++			 * USB4 spec requires the Domain UUID to be
++			 * generated according to ISO/IEC 9834-8 so never
++			 * derive it from the host router UID. The UID is
++			 * not guaranteed to be unique either (it can be
++			 * left unprogrammed) and if two hosts end up with
++			 * the same UUID the inter-domain link is mistaken
++			 * for a loop and lanes are never bonded.
++			 */
++			generate_random_uuid((u8 *)uuid);
++		} else {
++			ret = usb4_switch_read_uid(sw, &sw->uid);
++			if (ret)
++				return ret;
++			uid = true;
++		}
+ 	} else {
+ 		/*
+ 		 * The newer controllers include fused UUID as part of
+
+---
+base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
+change-id: 20261203-thunderbolt-fb97fb283a60
+
+Best regards,
+--  
+Mario Limonciello <mario.limonciello@amd.com>
 
