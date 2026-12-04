@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376860;
-	b=uerk5ExscVsRL8IGuTpu3zkRjeO+otDGT78W0EAukCU0FSQ+oIMqk16+Ye+nsAtdNbil
-	 aLHNIB+1R+VNPHRqE811NT7gvKxX3fiTUI6yNjhQWnO520IQaicuziQyHmF8LsPdWJ84y
-	 6EqT4BK6on32bA25N0/aQPcj7P9MX44tfyiIKNJotZxOs0dQvpmmzD9Pv20cZ8M+nE+1q
-	 dYvmbkDk5yAP/uzPYxi51GtvljhrxrYygFMC5gQofkx8kj2HIeqQ04XWIh8e84kFf7K2q
-	 FCfr+GKE28gSK4hO1WtuhfKmjWXHpqpSUTz+9KJ1jn5UWpPX3DRkuEsAhjJ/ydw/Erw==
+	t=1796377412;
+	b=MtnxwrYI58Fb5igtHli2HaiTuwZ7Sd3izcHnC899qEU12Lmgo1zq09DY1tg28s3tzViM
+	 a0HK2RhEHpHs1MMn3/BjM0YW5i33Z57e9N7KyFu0c/YdNHZDspK+QNl9VlfYH1cT5mKW6
+	 Yie0lOI2Co5la3HzUccWcFciKjR9zeaEBHYwMvzpHJR07nEbxBweGYQCLQp1jlXMSOQdu
+	 QHxbOEwZzRd8Ebd3VfbWk/CZto/kT+HfwoJlttiTrfeL7ug1w6RzXT8vC7krRBa7MOyl9
+	 QETQ8BgMHj5Fgkvjb7PqD/AW3TSQMn//mzmUrSvBpatuBP6Pb0gagVG4MrKeQWO2ifw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tniD0uDPP/YZA8ZETG2PX7XsIsQznuGMZXFxj/YzBVQ=;
-	b=yQdlDASld0wMGvyNm1LrDZDHPAbZyUnxkJN4vF6ZlhF87hZCX4R8TaeWi3HFpU6vVGKm
-	 bU4Pki9t7U1H4JsAlZV8RA9Fo5zAOJw0NVQOeGuqRhF2kAC15HVlvkMLZHagCQ+S7W9uG
-	 UW4KOfQt9MClrqaKtyFCgMVv8aWpDTtHNff+bX2nz0yNGbb2nipPubjbOgPLK814BBkih
-	 QhidyJXURnFWQlilKwiqslGEbutr0YeSzMgE7z3vVUdcDb0lbNteqSriFZmzDP6WEyyFM
-	 eAMvVCLwIZ27ZbHy6q245QGx3vVBCyeOzCVTidOvnxMKynrcxf4OuqT7fKNx6GwAiJA==
+	bh=lW/X2qfn1ePFMhwGxwB4BMoJYVqJWBiaJXKa6ajFhMw=;
+	b=3D/CU1oy3ya0W06T4UR5mZdh7cvHCMFqaOqb7+L+LLvkKPZMGU+81XhMlagepu8vmVXs
+	 WPsxx86ItsLK/jrneILmqvf4piCASTHaygokTjm3V51SeXrMjnAriGDz853o9W4sr/tQU
+	 HpQD8bqZcr4hG3sofNBBRGmXoFHMpBXGSNEuVdDtuRlPuuowG6gsOU4lsrFYxAfmV4sOj
+	 LJ+rWq8R21gBwQt1xeT9SPfwXRgpn7xkabZM7v7vrsgjvaolI2j5+T6nh563sjzF+AiNE
+	 iglnE1146H6mgVENhnQrva1UECRdN5I7pVKzph+/litjpVY8WFX51UheuNXlZS2+Tvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H8vTaj/W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XU0q65+T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F089606A682
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 09:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B116606A32C
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 09:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H8vTaj/W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E6F1F00934;
-	Fri,  4 Dec 2026 09:34:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XU0q65+T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 211391F000CE;
+	Fri,  4 Dec 2026 09:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376860;
-	bh=tniD0uDPP/YZA8ZETG2PX7XsIsQznuGMZXFxj/YzBVQ=;
+	s=k20260515; t=1796377412;
+	bh=lW/X2qfn1ePFMhwGxwB4BMoJYVqJWBiaJXKa6ajFhMw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H8vTaj/Wf5S5p8UWXvhtxxY4emj3wuIjX0UH/zjEm6usgJo94BPD5HH0+w7/ZlzwY
-	 +aF20+APsXt6WgabGN0JCWOCL5g+EsFJVy/jbaKN2KkMZqAPEyn9uuPsDxdZ6CXgPH
-	 sXMLA7yjqqeKv83zlMar1loA6swXsRMW3StE3hwGDNiXx+yDocryGzj44uYCryK0iH
-	 krhCzy0/h+JY6KzoDlv5rgCec8E9rPJRpTrw4V5zkD+/7UfgTc5prswbWpzxQlPudT
-	 t9QSvEF8vSq2ng02j6WSpUJYhhdj3nSUx8MQZQTfsVTzyrZnTCwqRHuuGD6oNRi6eu
-	 2fMj3tKSNR0bw==
-Message-ID: <sashiko-outbox-249518@kernel.org>
+	b=XU0q65+TDYbIF9Dpy4Ra/6I5U77HknqEcPHRN7LEzOWTt3foIJ9tWFBclXBQE1pHL
+	 OZR/5tKatU1IFND7Az89tpgVH60A0R3sat74DTF06U+RcIgUijQJA1iMecJMn2710j
+	 Ibx1EuUd0OagVlJp+fHOBdBN8GBJkRt0psUWSHtnkcZPIXq0CQnj6pZyy7d/eZw/Va
+	 Jesa4cVSXIWqbyW17maqm0R2Lx2w7OqJZA4NFY43ozI+vyQYUgYbRyTvx3sTA2rhgQ
+	 7hJHRRipQo1IPKGFpyh4RE/yWlWXmPD1WoDbbWwzf1T5iiNS6VlyOIwoQ+lh+N9kiT
+	 EnkANTNTjaU7Q==
+Message-ID: <sashiko-outbox-249535@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: typec: tcpm: Fix out-of-bounds read of the pds
- and pd_list arrays
+Subject: Re: [PATCH] usb: musb: mediatek: Release the usb_phy before
+ unregistering it
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyle Tso" <kyletso@google.com>
+To: "Lorenzo Ferrari" <loreferro01@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261204092129.3276973-1-kyletso@google.com>
-References: <20261204092129.3276973-1-kyletso@google.com>
+In-Reply-To: <20261204092947.272427-1-loreferro01@gmail.com>
+References: <20261204092947.272427-1-loreferro01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:34:20 +0000
+Date: Fri, 04 Dec 2026 09:43:31 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,30 +60,35 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-> select_usb_power_delivery_show() iterates through port->pds (via the
-> pd_get() callback) and tcpm_find_pd_data() iterates through
-> port->pd_list until they find a NULL entry. However, tcpm_fw_get_caps()
-> allocates only port->pd_count entries for each array, and
-> tcpm_port_register_pd() fills all of them. Without a NULL terminator,
-> both loops read and dereference one entry past the end:
+> mtk_musb_probe() registers a usb_phy_generic platform device and then
+> takes a reference to it with devm_usb_get_phy(). mtk_musb_remove() and
+> the probe error paths unregister that device by hand, which unbinds the
+> phy-generic driver and frees the struct usb_phy, but the devm reference
+> is only dropped later, when devres runs. devm_usb_phy_release() then
+> calls usb_put_phy() on freed memory, which dereferences
+> x->dev->driver->owner with a NULL driver. This happens whenever musb-mtk
+> is unbound or removed, and when its probe fails after
+> devm_usb_get_phy().
 >=20
->   Unable to handle kernel paging request at virtual address
->   adacafaea9a8ac1a
->   Internal error: Oops: 0000000096000004 [#1] PREEMPT SMP
->   pc : select_usb_power_delivery_show+0xa4/0x110
->   lr : select_usb_power_delivery_show+0x90/0x110
->   Call trace:
->    select_usb_power_delivery_show+0xa4/0x110
->    dev_attr_show+0x38/0x74
-> [ ... ]
-> Fixes: cd099cde4ed2 ("usb: typec: tcpm: Support multiple capabilities")
+> Let devres do both steps, in the right order. Register the unregistration
+> of the usb_phy_generic device as a devm action right after creating it,
+> before devm_usb_get_phy(). devres releases resources in reverse order, so
+> the reference is dropped first and the device is unregistered afterwards.
+>=20
+> This is the same fix as the one posted for the sunxi glue, where Rajan
+> Yadav also pointed out that mediatek.c has the same problem.
+>=20
+> Fixes: 0990366bab3c ("usb: musb: Add support for MediaTek musb controller=
+")
 > Cc: stable@vger.kernel.org
-> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> Signed-off-by: Kyle Tso <kyletso@google.com>
+> Reported-by: Rajan Yadav <rajanyadav0307@gmail.com>
+> Link: https://lore.kernel.org/all/20261110-musb-sunxi-unbind-v1-0-d821584=
+fc4a4@gmail.com/
+> Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+> Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204092129.3276=
-973-1-kyletso@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204092947.2724=
+27-1-loreferro01@gmail.com?part=3D1
