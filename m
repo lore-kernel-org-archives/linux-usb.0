@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419325;
-	b=ED/1JqBBcdJJdSOGelTME1EkbF6lKppakYDd3DDLekkiwMV0kTRS+Gfum4T/y4BY7gaT
-	 e6RbRo68neTqbXa9etnKSl23l50chejxh2oXCdG82erV30Wzk5bLj+h6R+ly3sRcnsEPt
-	 3564+3StBiEkLyh8UiOWOFFk1akEAvV/lwZUqU67+Wp6kuexwkfrtcRUAhbtP0a8yHX5N
-	 9Gk4jQ0caRbibRM6mA9+az2QKP0vHdZSTy3mU/KoSnmZR9b5RRpmQp6o67MoAB0LJ5WuH
-	 bb7CVOyKTRcQme00Pvj3kKP1v7gUsGoEGb52FdXyo9Sd/axjv3z73uEa1qX9quTKsVQ==
+	t=1796419602;
+	b=DldwfImVp7IJ2Dqydq9/201m/7QnrEEva9HZMTU6W4g2/3Aef3bGiTXqTIWjqbHkb2SV
+	 1bjx6g179HW3bByG3FCkQM1R6y+DfiCk8Sr3xXXXpgReKLiQMLx2q4guBLxyk+6B4bzL+
+	 fsyCX3+TuPFMwUJswUsjeyvrO/JcsLEItOt8io37qfD0XKVh22//tG20yGYPLcTB+epYL
+	 zE+MF+cAACg89X9JcN16pHkZ4oyaqYA8w91R05hRi/vvai5NnaCpSPF5E4EKnoXoouyvS
+	 dC0KHXaHm5R3nh9Ld9mvg2m4Y3EkDld9WiNasTyU2FhNZ8uuXq0mNnd3rmZ04BPsrLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419325;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bddV7hWOZvRHscQZKyOagDpabJm/cz1Z/LAKerKW3tM=;
-	b=L+9RgFjIucTGLTLPHmOdl+yZ9SMEGazEe+TqSdrQvGdjXZ3py+bibrx6vXEaLJCfg9+3
-	 HcfmcIUdkIhKIE7kMj4EIoS6aIpwKhW8J0kmsezXvpKdbJjibaFq8EPVF8u51Yp1rJOjj
-	 OL7SWGfgjKoDB3e/eeb5oiz2sH2n8vVOyXqbuxUqpLPFaxSvcNTUBoFaP0LLG7gXSABQB
-	 UmV2DTra+k2KnGQWqBEKwg/20kIIfLmE1M+hy6ya3oYTzPRp6dSM1rSx3Itwx7/NjlSQV
-	 o/cNcIil1IZ9QGIn80pbxU1pHMh1kzWcAgpYT6knVFwZUV9vCL3wQBgLXpuLKtRXZ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419602;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SSk4H8HuWe4cIo8C9iS2HeORX0DXINxagUchG3HXgy4=;
+	b=CKw0gK/Ly2hPoQOvjsf9N7vxWqUcPtHuBd+T5FxCBqntPXKw9YWzate6KkTZMkluQUFD
+	 YVV02uwF0S9sKb0Rxe47MIt+ZYKInWZ4yJTupyqo5uap//sL/szT6e+MssJmxPZ0VTq/k
+	 ZbhKHu57xnXO9p0GBcfEnoiRoRgNd6TfzUX6tBsDWlLoIeMNygw4gzcVwjwLKw94Wr5Ok
+	 hLne48neTvosMAtPBfbtzQaGeErQ/okKzEF01AkA8oQL3/tUyt5sTWbScSE+3UqZQLQOf
+	 LigLfJAwd6JetBgdHDTlPcUll/QvsefljrqFyyonPukgibz7v1QEMtb7c0vkwQt9SgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=v9hQRd9x;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=qhlD+N6k;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6qA9NgJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF33606A332;
-	Fri,  4 Dec 2026 21:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF33606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E30606A322
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 21:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=v9hQRd9x;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=qhlD+N6k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796419323;
-	bh=SBu7bEf4gHaFo6wDkwKcdVWhGQNrpAPDANHNNZjFdig=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=v9hQRd9xWnhHDrqt1IXMACD6U4SzJNYFsLFJqyMgJB/ZHdjNI/g9Wbxd6hAzc5bJm
-	 +TJ7+nFfz2G1WdeS8hNg+DoxabuRfJK88HNR3gbZDK7wSv//TKSYbfhm3lQBx4YYup
-	 F7ZmqjW7xv6+RAOWriIx9whCoGFj3WKnxU1fsVOBIj5N2VWTvCshGYlu4OEvYtUmnQ
-	 FkPVS+fumNkhkR3dKxN8VqCfNrFd+D0xE9FG/HUCJ+dHCvkwqsj8j3fjfFORyDcW/G
-	 UUdKOuHquXTG5ZEy6Y+CnHLpUtagKwr+u5iovidAXzzPA+7mr6lX6EwCquqFziJ9XN
-	 S1IeJKlFtv6uQ==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 0B24A4A2C1; Fri,  4 Dec 2026 21:22:03 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796419321;
-	bh=SBu7bEf4gHaFo6wDkwKcdVWhGQNrpAPDANHNNZjFdig=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qhlD+N6kSsNKdvyCOJsX9m/JI0086MkGzUmTqcGbHMjBs9qpLbmHKp/INuO0xwige
-	 bBmP9dMalpIEXqafhIuLJe5fBZudBmFFHBBU0cQbnnXBVdwNWbZbbzdBbGZDAV4/0k
-	 ULoUWpOwI+SAcajaHYl69z5gISA/MsmpdiCjnLM6zXs1q7Gr4qmwaA7FSQi4WQICvj
-	 qsaFZM81XU6Dyg6dVh+AJqKB4IQX/Vt6ngzlQlyewLnu19DBC1nXFMcgkpmI6KhbG4
-	 kXVCmXuMNfnG+WNGvVYiYAxU7SVi/VCLMBnaFj6VrfTgxnVmYDIq1v01YphSGOeiP2
-	 EkphhRegKtU8g==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 4C2244A2B5;
-	Fri,  4 Dec 2026 21:22:01 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Fri, 04 Dec 2026 22:21:44 +0100
-Subject: [PATCH net-next v4 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6qA9NgJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78AE1F00936;
+	Fri,  4 Dec 2026 21:26:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796419601;
+	bh=SSk4H8HuWe4cIo8C9iS2HeORX0DXINxagUchG3HXgy4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f6qA9NgJht+hYsFrRVBF6H9d55oO68NKixGQkjDk5E/3X4J9Pi1Hz73YDaFEpYT3m
+	 CTdAkbfOsM689Rc3F8P5/MVtOxV05Eoi/vBO9PWi0EgDM5pd+tPkowMq6Ds4P+lGft
+	 sPbg9I+Kh2QNU3nz/V7iJS/SMSpJpduSIDsU+g9GHRXCld41gfBCpRE9Yqa2dhUOau
+	 O+4n64kpzB35aC0I63p393slx8jNq2uKr56UnYO/XT2g/7jpAHFoBvDQehIKmjwAHb
+	 Ak2QOtDkuatnwhtbTx2ZXszBGSLl49EC8aNx/gglLtogqRcDuJOzym4Vxh6q1EWkh/
+	 gLAYD9QOuX9hw==
+Message-ID: <sashiko-outbox-250691@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] thunderbolt: Always generate the USB4 host router
+ UUID
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mario Limonciello" <mario.limonciello@amd.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
+References: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 21:26:41 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,201 +59,128 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fcs-v4-2-32773b612c81@birger-koblitz.de>
-References: <20261204-fcs-v4-0-32773b612c81@birger-koblitz.de>
-In-Reply-To: <20261204-fcs-v4-0-32773b612c81@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
 
-Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-the AX88179A and take a trailing FCS into account for MTU
-verification when checking packet length in rx_fixup().
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] thunderbolt: tb_switch_set_uuid() randomizes ICM USB4 host
+  router UUIDs
+- [Medium] thunderbolt: random host sw->uuid breaks unique_id ABI and
+  tbnet MACs
+- [Low] thunderbolt: missing Fixes trailer for commit b04079837b20
+--
 
-Count dropped packets and those with incorrect FCS.
+commit 09c89cff7b2498cf0c5bd0ab40a343cf56fb1578
+Author: Mario Limonciello <mario.limonciello@amd.com>
 
-Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
-Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
- drivers/net/usb/ax88179_lib.c      |  4 ++-
- drivers/net/usb/ax88179_lib.h      |  1 +
- drivers/net/usb/ax88179a_devices.c | 53 +++++++++++++++++++++++++++++++++++---
- 3 files changed, 53 insertions(+), 5 deletions(-)
+> thunderbolt: Always generate the USB4 host router UUID
+>
+> The software connection manager derives the UUID of a USB4 host router
+> from its UID with the upper two words filled with ones to match what
+> ICM does. The USB4 spec however requires the Domain UUID used in
+> inter-domain communication to be generated according to ISO/IEC 9834-8,
+> and the host router UID is not guaranteed to be unique either.
+>
+> If the IDs are not unique then when two of these hosts are connected
+> together each side sees its own UUID in the inter-domain UUID response,
+> treats the link as a loop and never bonds the lanes, which caps the
+> host-to-host link at a single lane.
+>
+> Always generate a random UUID for USB4 host routers instead. ICM never
+> manages USB4 host routers so the ICM compatibility argument does not
+> apply to them. Device routers and non-USB4 host routers (including
+> those managed by ICM) keep their existing UUID so their unique_id stays
+> stable across boots and matches what ICM reports.
+>
+> As a side effect the host router unique_id in sysfs and the MAC address
+> generated by thunderbolt-net (derived from the local Domain UUID) now
+> change every time a USB4 domain is probed. Update the ABI documentation
+> accordingly.
+>
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 273c5946e16a159f5f392b822942e0d393d5075f..dc32660a2335935bc99776b68a5fd7604fa98728 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -356,6 +356,7 @@ void ax88179_set_multicast(struct net_device *net)
- 
- 	data = dev->driver_priv;
- 
-+	mutex_lock(&data->rx_ctl_mutex);
- 	if (data->chip_version >= AX_VERSION_AX88179A) {
- 		rxctl = READ_ONCE(data->rxctl);
- 		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-@@ -397,8 +398,9 @@ void ax88179_set_multicast(struct net_device *net)
- 	}
- 
- 	WRITE_ONCE(data->rxctl, rxctl);
-+	mutex_unlock(&data->rx_ctl_mutex);
- 	ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
--				2, 2, &data->rxctl);
-+				2, 2, &rxctl);
- }
- 
- int ax88179_set_features(struct net_device *net, netdev_features_t features)
-diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
-index 401c0bed3d28b4b94f0a0cad7509cd7087ef0639..a9e688424c1299f17d777b573db53c1ea81fdbfe 100644
---- a/drivers/net/usb/ax88179_lib.h
-+++ b/drivers/net/usb/ax88179_lib.h
-@@ -292,6 +292,7 @@ enum ax_chip_version {
- 
- struct ax88179_data {
- 	struct mutex medium_status_mutex;  /* protect AX_MEDIUM_STATUS_MODE */
-+	struct mutex rx_ctl_mutex;  /* protect AX_RX_CTL */
- 	u8  eee_enabled;
- 	u8  eee_active;
- 	u16 rxctl;
-diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-index 78a804203202f7741eb62efd10c19253043a3708..9137f790ddaa61f6f741ba3f59ab24628bbd92af 100644
---- a/drivers/net/usb/ax88179a_devices.c
-+++ b/drivers/net/usb/ax88179a_devices.c
-@@ -601,7 +601,9 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
- 		mode |= AX_MEDIUM_JUMBO_EN;
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_MEDIUM_STATUS_MODE, 2, mode);
- 
-+	mutex_lock(&ax179_data->rx_ctl_mutex);
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
-+	mutex_unlock(&ax179_data->rx_ctl_mutex);
- 	mutex_unlock(&ax179_data->medium_status_mutex);
- 
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
-@@ -717,10 +719,12 @@ static int ax88179a_mii_ioctl(struct net_device *net, struct ifreq *rq, int cmd)
- static int ax88179a_set_features(struct net_device *net, netdev_features_t features)
- {
- 	struct usbnet *dev = netdev_priv(net);
-+	struct ax88179_data *ax179_data;
- 	netdev_features_t changed;
- 	int ret;
- 	u8 tmp;
- 
-+	ax179_data = dev->driver_priv;
- 	changed = net->features ^ features;
- 
- 	ret = ax88179_set_features(net, features);
-@@ -780,6 +784,24 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
- 		if (ret < 0)
- 			return ret;
- 	}
-+
-+	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
-+		u16 rxctl;
-+
-+		mutex_lock(&ax179_data->rx_ctl_mutex);
-+		rxctl = READ_ONCE(ax179_data->rxctl);
-+		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-+			rxctl |= AX_RX_CTL_DROPCRCERR;
-+		else
-+			rxctl &= ~AX_RX_CTL_DROPCRCERR;
-+		WRITE_ONCE(ax179_data->rxctl, rxctl);
-+		ret = ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
-+		mutex_unlock(&ax179_data->rx_ctl_mutex);
-+
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	return 0;
- }
- 
-@@ -852,8 +874,8 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 		    ax179_data->fw_version[2], ax179_data->fw_version[3]);
- 
- 	/* The AX88279 requires both the AX_RX_CTL_IPE and AX_RX_CTL_DROPCRCERR
--	 * bits set in AX_RX_CTL for creating correct RX-URBs. AX_RX_CTL_DROPCRCERR
--	 * is anyway set for all chips, make sure AX_RX_CTL_IPE is set via ip_align.
-+	 * bits set in AX_RX_CTL for creating correct RX-URBs. Make sure
-+	 * AX_RX_CTL_IPE is set via ip_align.
- 	 * Also configure eeprom access parameters.
- 	 */
- 	if (ax179_data->chip_version == AX_VERSION_AX88279) {
-@@ -894,6 +916,9 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 	dev->net->vlan_features = NETIF_F_SG | NETIF_F_IP_CSUM |
- 				  NETIF_F_IPV6_CSUM | NETIF_F_RXCSUM | NETIF_F_TSO;
- 
-+	if (ax179_data->chip_version == AX_VERSION_AX88179A)
-+		dev->net->hw_features |= NETIF_F_RXFCS | NETIF_F_RXALL;
-+
- 	netif_set_tso_max_size(dev->net, 16384);
- 
- 	/* Enable Transmission of Link Speed byte in interrupt URB */
-@@ -1039,9 +1064,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 	pkt_end = 0;
- 	while (pkt_cnt--) {
- 		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
-+		netdev_features_t features = dev->net->features;
- 		u32 pkt_len_plus_padd;
-+		u32 fcs_trailer = 0;
- 		u32 pkt_len;
- 
-+		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-+			fcs_trailer = ETH_FCS_LEN;
-+
- 		pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
- 		pkt_len -= (ax179_data->ip_align ? 2 : 0);
- 		pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
-@@ -1050,10 +1080,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
- 			goto err;
- 
--		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
--		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
-+		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
-+		     !(features & NETIF_F_RXALL)) ||
-+		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
-+		    pkt_len < 2 + ETH_HLEN + fcs_trailer) {
- 			skb_pull(skb, pkt_len_plus_padd);
- 
-+			if (pkt_desc & AX179A_RX_PD_DROP)
-+				dev->net->stats.rx_dropped++;
-+
-+			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
-+				dev->net->stats.rx_crc_errors++;
-+				dev->net->stats.rx_errors++;
-+			}
- 			/* Next RX Packet Descriptor */
- 			pkt_desc_ptr++;
- 			continue;
-@@ -1063,6 +1102,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		if (!ax_skb)
- 			goto err;
- 
-+		if (!(features & NETIF_F_RXFCS))
-+			pkt_len -= fcs_trailer;
-+
- 		skb_put(ax_skb, pkt_len);
- 		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
- 		       pkt_len);
-@@ -1221,6 +1263,9 @@ static int ax88179a_reset(struct usbnet *dev)
- 		rxctl |= AX_RX_CTL_IPE;
- 	if (dev->net->flags & IFF_PROMISC)
- 		rxctl |= AX_RX_CTL_PRO;
-+	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-+	    ax179_data->chip_version == AX_VERSION_AX88279)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	WRITE_ONCE(ax179_data->rxctl, rxctl);
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
- 
+[Severity: Low]
+This looks like a bug fix for USB4 host-to-host inter-domain links when
+host router UIDs are not unique.  Should this include:
 
--- 
-2.47.3
+  Fixes: b04079837b20 ("thunderbolt: Add initial support for USB4")
 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentat=
+ion/ABI/testing/sysfs-bus-thunderbolt
+> index 4c954cb6b5e41..f0f7302613267 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> @@ -192,6 +192,10 @@ Description:	This attribute contains unique_id strin=
+g of this device.
+>  		newer hardware) or based on UID from the device DROM.
+>  		Can be used to uniquely identify particular device.
+> =20
+> +		For USB4 host routers this is a randomly generated
+> +		Domain UUID as required by the USB4 specification and
+> +		it changes every time the domain is probed.
+
+[Severity: Medium]
+Can the sysfs unique_id ABI break be avoided by storing a separate
+Domain UUID on struct tb instead of overwriting tb->root_switch->uuid?
+
+unique_id_show() exposes sw->uuid as unique_id, so randomizing it breaks
+stability across boots for tools like boltd, fwupd, and udev.  In the
+software connection manager, only tb_scan_xdomain() and
+tb_xdp_handle_request() use it for inter-domain traffic.
+
+Also, tbnet_generate_mac() hashes xd->local_uuid and calls
+eth_hw_addr_set() without setting NET_ADDR_RANDOM, so thunderbolt-net
+MACs now change on every probe while still reporting a permanent
+address.
+
+This ABI text is also inaccurate for ICM-managed Intel USB4 hosts (Tiger
+Lake, Alder Lake, Raptor Lake, Meteor Lake), where icm_icl_set_uuid()
+populates sw->uuid from PCI config registers.
+
+[ ... ]
+
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index 8899fea713ac2..a693cf123e71b 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
+> @@ -2873,10 +2873,23 @@ static int tb_switch_set_uuid(struct tb_switch *s=
+w)
+>  		return 0;
+> =20
+>  	if (tb_switch_is_usb4(sw)) {
+> -		ret =3D usb4_switch_read_uid(sw, &sw->uid);
+> -		if (ret)
+> -			return ret;
+> -		uid =3D true;
+> +		if (!tb_route(sw)) {
+> +			/*
+> +			 * USB4 spec requires the Domain UUID to be
+> +			 * generated according to ISO/IEC 9834-8 so never
+> +			 * derive it from the host router UID. The UID is
+> +			 * not guaranteed to be unique either (it can be
+> +			 * left unprogrammed) and if two hosts end up with
+> +			 * the same UUID the inter-domain link is mistaken
+> +			 * for a loop and lanes are never bonded.
+> +			 */
+> +			generate_random_uuid((u8 *)uuid);
+
+[Severity: High]
+Does this break XDomain discovery and Thunderbolt-IP networking on
+ICM-managed USB4 host routers such as Intel Maple Ridge?
+
+Contrary to the commit message, icm_probe() manages several Intel USB4
+host controllers, and Maple Ridge 2C/4C leaves icm->set_uuid NULL.  In
+icm_start(), sw->uuid is still NULL when tb_switch_add() reaches
+tb_switch_set_uuid(), so it now assigns a random UUID on every probe.
+
+Under ICM, icm_tr_xdomain_connected() sets xd->local_uuid from firmware,
+while tb_xdp_handle_request() replies to UUID_REQUEST with the random
+tb->root_switch->uuid.  Peer PROPERTIES_REQUEST packets then fail with
+ERROR_UNKNOWN_DOMAIN and tbnet_handle_packet() drops Thunderbolt-IP.
+
+Checking !tb_switch_is_icm(sw) here and scoping the commit message and
+ABI doc to software connection manager USB4 hosts would avoid this
+regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-thunderbol=
+t-v2-1-fc467b34c03c@amd.com?part=3D1
