@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379004;
-	b=i9r5MmrJ3ARiu/4iblRBtGdHWat/qlreMEQk28DZ/9mfho0jaFzFb3Ln1MEu1D8FAwDQ
-	 9d4cJ+kWYXa2i6LHLPBEldFJLArAoaweogiJQ6LcvN4XwUBaR6HE1SGSg4D6MxdYBVJ0T
-	 eEODa6d4fzjq+NEOSkvE6ARfC+Rv0ANRYjyAw6ycEbDZpRyM0IRNupsULm+VaftUxJ1cL
-	 2yeuC+hj04X6at8f3XARye324z113/rkPENxPlc2zGLayhjRujT7mEuAfhKL8glXaZ4DG
-	 APjs5JVxowsDj6JjbE77OqJDJAZRz0eSBSw6A2H5Xtm4TWPAgfPXgBK8CV+TmJwby9A==
+	t=1796379612;
+	b=EU9nkEBq9zQJ+ttEbk0ivJu79z5Tph7IIlbirH3psh4LNfSmRdLIvYXPB8EOOSOEqESv
+	 n1bJMA42VcFabWeD0leFr2d9tvKHN1vZ3Mn7mG6i9woexCWmjd8+ClMPC2xmOxILJ0bkY
+	 FJMR8ULVSTlO+viI1xuMB75Jde6BcdmzFaKetZABCIFJVWeT47skbecrLSnZGfF3YKnJD
+	 /6pJGtUkFrx1EUKlIU8wy3tqnN7VQFfksFGGiPaAonBDROQyF87MhyhvpQPfWgll3UqDG
+	 GIkm4IjQWaIZ+BWGhr9kF/ivgYRFmExbxh/S4+RcRsUkDruYEbSiiYSxi7t39Pz/+EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379004;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-	b=39CZ1msL5uWKykz5GS9EAarY3qi6ZsiH5d4EEFTFmrssZ4YJMdnMK2zhTa7s309tps/z
-	 csZJp91VbJuUaPMk5GTanuNrBz4O4d2nLIpKqww7i1hVKtmLjraMRVLF5vzl6AlgmvvkZ
-	 Rus8UUIvWJaVY9ElQFfIaEVG3zYNeq3Tz1RF1b7dhx3UdPiWUg4Oq3T4l/4L+a6DsdCxc
-	 9cblhB8haxmyu2rt5dYRw3wtXWCsVuUKDtlUz8/aUYNoNO390X+anTQS7iHFfuZU2zJv6
-	 ErqGayWJ6yuzlkashVZG/0O2TdLR4mzcEKYON06/cjS++9P/a5rNq7bHTqDd+SnDj5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+	b=a4XuCTPUQN5SamJ63sidML4EAkO504Iz1hFlegLnogGOEksCU6r2dVdAui70QUZ7OvJL
+	 UtJxypyi4Or26JlPvy2XmR6Ei2fWy/fwYD7+RoU0ggdAzYIWC91BaplJnVvtX1DRzX4L6
+	 Xem5WTxm5PtzeuRhacR7SYwlruuJncDjsaE3qNw0YZis7mYIYZFw0yquSHfX44w3Jii9Y
+	 tQnyOclOveEH0E/RIo5wuqGnAIBZTsD1EwMaczzewFMIryJ49pWhLwBEkbV87H2tEKRQv
+	 g2uFhMNrLnHql0AwllzGyTJhfVWUeTVwtEyFHzCTIDc1X8wF/xd+5qi0356LpwWMsEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVGVVSxh;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2C3606A32C;
-	Fri,  4 Dec 2026 10:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F2C3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF7B606A330
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 10:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF7B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVGVVSxh
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb606491faso2652865e9.3
+        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 02:20:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796379004; x=1827915004;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-  b=EVkUY2atFYtP6PQbUO35GyykMRo3ggajHFrBz79nvA34Wr49/uNEqZev
-   7XH8KZfwVc9vXmX5WtjZkg0UyHFsxmMtszQzaTTg4QVNlil1jo04Thqko
-   UiTz3pgoUqKCBADic7t3oKRrFL4EHzwJORDmb/+PdSrX9xjP/FadSXy+f
-   6ywSseZhEseO4af3tr2BLNRu2TVReEaUKyoN2X5l4FmjPkfVUQRO7uc93
-   axPYpV0CVtQNUFM4M286lMsRJ3RY5Zon/5bdlEl9pS/U821/DbjpYXyef
-   UlsyNoldqhRjTieeCh3O9xuKog3fJfftrqItUF/wqM4cBC6kdtQUbygtp
-   Q==;
-X-CSE-ConnectionGUID: 5S/URsHWRFqQokq6hkcVFw==
-X-CSE-MsgGUID: 2lUvIIAHR9+j8bGd2Ix+vA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374459"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5374459"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:10:03 -0800
-X-CSE-ConnectionGUID: uDXNhtHOTxi8/xP041Ed6Q==
-X-CSE-MsgGUID: fbuOnoc0RGOFKYaW6QTJPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14620088"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa010.fm.intel.com with ESMTP; 04 Dec 2026 02:10:01 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 55BDF98; Fri, 04 Dec 2026 11:09:59 +0100 (CET)
-Date: Fri, 4 Dec 2026 11:09:59 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: iasnezhkov@gmail.com
-Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
-	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-Message-ID: <axKRdxbxbLXY5ytH@black.igk.intel.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
- <20261130154304.90482-3-iasnezhkov@gmail.com>
+        d=gmail.com; s=20260707; t=1796379610; x=1796984410; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+        b=fVGVVSxh+qvylWWp25gTLVV1jMD7LBZDEO+60q4NTOoFlWRL03Jk5LYYmNL/2QAjc5
+         EX8n7d9mHakb+dz5d5DMNybEw8OlmAfW73XCzkqhkQsv2qvRxhUEjAm2wzI6Q+mddUza
+         1sPmfN6KXZh7yiV15g+7PAyVb7ZY6RtI2H52x3diN5UXXwIDek+A4h5pGFA+itV6fk8L
+         ogHEWpBfE4xrTiZ8UbcCne350Z3o5sxCe2mukWTtEX2p3OEV6v8qwwx+CZtDHjGDCwYm
+         ZndnoqohftzbPMO0a7zWO5Lxp4qMdQIPRGsh1hZH9i4hQBtBEG2jcG6AU7hsYqfpzeMl
+         X3Bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796379610; x=1796984410;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+        b=oryD6rjtiEzUgcAtYZ4zc+Kd6J3BCjFm1+HSE46NpXOUhy2WsDFm+cCWY5B9ffe1QG
+         UkMs3lYXn5BZ5lJBhvRjI1pA35rMHd90OaV1cR1uEEqi3VnNINtloxd4FBqCewHQ0uqT
+         2DlB3KHBXNaakcBsLeKy+cvnmXwPLOmENUM08NjZefaZ/LRvPpipsFb0KTXAe533zmTb
+         z2OsW8p+7B6dQjExp9ehFM2GjKdc7X/3d6CeY1Pm54El+/FGKWlDC/DrKAG93ByEgWhn
+         WyFAjykQSZjgPS0jNGJ31g/1/SwFqc138j4UcE1xmTNcRTRecgQpAlF3qMoxGtCb5lcG
+         IgOw==
+X-Forwarded-Encrypted: i=1; AL+hErHwE/CN8YKM/3zMR053JTQN/yQ8gFJkN9tKQ71/na3FY1eHuHJHumggKTQmQCpl+p3ub+GXiPZviHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8U3MCqMwu9sWw3B6pz0nQwez7HTq25UUwOETh2P+PVaAzglvV/
+	TV5Ne2f7xfvBYYokKi7zM9dPyA8RT6pAPZE+1fAkhFxtYTwg7bFohwVA
+X-Gm-Gg: AZFdTZf8Fj1kQlQ2TKPxys6dmTpKJyNCLwdaBhk5zbx8piJUY/5X85HyzHhErJkf5Na
+	Yr6D/zwGM9P/fZ+KuVT+F1+s2DHjL1LUUDs7M6WXr2pgejIQ0vpKzbZml3+OXOilUyZMhTTCku6
+	s6jMPxzHmFjfrWTlskebt6E3gNs1Soq9uOo54l1iZu5+QwURAL97Y68dSmpzU8pkVLlc5PGbTTl
+	p3KFWK6pU5/6Emy51T23nDxMibk8aXCbUot1x0nk0Cx5/VdWhYPl0+jKdCewE2PCQuzke1SnWaZ
+	2JnoSUl7VWn80ZS/TsfUT2Ttw2nB7ix/JBdwPi/IH2rkeQaDXR4bc1fwDj1gShSWODpfzBw4Pb5
+	VYB+sHHKZVWFzX47Ek+C4zEipFEEiYgINjiZWtl0ptFK5VJX+h7I4m4fnjk2uzClh8Le+ySZCC/
+	HSxpWSNLGq6tF58Jy0fLqh5HyooxgAccMtN+l9xyWBfe/tjvOjobkleruFKarVSA1aEuVUK6bOK
+	dyjH7XRkYft0bh4N0dTViFXxIGMGrrIz/A9kkauiTUpGydr/3fMcz2E5IbrD8udLPXVjWL6ZApT
+	xkq2UNYkzJ/LL+7X8M3gcrqppvD2SmD3lX/aSg==
+X-Received: by 2002:a05:600d:82e1:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bbeb8eece0mr28761835e9.30.1796379609865;
+        Fri, 04 Dec 2026 02:20:09 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6f0085sm32875495e9.4.2026.12.04.02.20.08
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 04 Dec 2026 02:20:09 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:20:11 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Pengfei Lv <lvpengfei20@huawei.com>
+Cc: Alan Stern <stern@rowland.harvard.edu>, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, xuhaiyang5@hisilicon.com, xuetao09@huawei.com,
+ caiyadong@huawei.com, suzhuangluan@hisilicon.com
+Subject: Re: [PATCH v4] usb: core: hub: Re-guess ep0 maxpacket size after
+ reset
+Message-ID: <20261204112011.663f9028.michal.pecio@gmail.com>
+In-Reply-To: <bbc753f4-4120-4274-85cb-a4e1e987156a@rowland.harvard.edu>
+References: <20261109093935.2634235-1-lvpengfei20@huawei.com>
+	<20261110033038.2882473-1-lvpengfei20@huawei.com>
+	<bbc753f4-4120-4274-85cb-a4e1e987156a@rowland.harvard.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,130 +102,139 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130154304.90482-3-iasnezhkov@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 03:43:06PM +0000, Ilia Snezhkov via B4 Relay wrote:
-> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+On Mon, 16 Nov 2026 13:56:08 -0500, Alan Stern wrote:
+> On Tue, Nov 10, 2026 at 11:30:38AM +0800, Pengfei Lv wrote:
+> > Per USB 2.0 spec section 5.5.3, the ep0 maxpacket size is fixed for
+> > all device speeds except full-speed devices, where it can be 8, 16,
+> > 32, or 64 bytes and can only be determined by reading the device
+> > descriptor.  During initial enumeration the USB core guesses 64 bytes
+> > for full-speed devices; after reading the descriptor, the real value
+> > is stored in udev->ep0.desc.wMaxPacketSize and applied to hardware by
+> > usb_ep0_reinit().
+> > 
+> > Commit ff33299ec8bb ("USB: core: Fix race by not overwriting
+> > udev->descriptor in hub_port_init()") guarded the ep0 maxpacket guess
+> > block with "if (initial)", so on the reset path the guess is skipped
+> > and the host keeps using the value from the previous enumeration.  If
+> > a buggy full-speed device responds with one 8-byte packet and NAKs
+> > all further polling, the HC doesn't recognize a short transfer but
+> > keeps polling for the rest of the descriptor till unlink, and the
+> > device cannot be re-enumerated.
+> > 
+> > This was observed in production on a 6.6 LTS kernel with a full-speed
+> > USB banking token (bMaxPacketSize0 = 8) in a virtual-machine USB
+> > passthrough scenario; the reset re-enumeration hangs 100% of the time
+> > after the VM issues USBDEVFS_RESET.  The device is not strictly
+> > compliant (it should continue answering IN tokens), but this class of
+> > USB banking token is widely deployed in enterprise environments, and
+> > the regression breaks a configuration that previously worked.
+> > 
+> > The 18-byte GET_DESCRIPTOR that runs after SET_ADDRESS (wLength=18)
+> > is unaffected: the device sends the full 18 bytes as 8 + 8 + 2, and
+> > the final 2-byte packet is always a short packet regardless of
+> > maxpacket.  This is why the device completes initial enumeration yet
+> > hangs on reset re-enumeration.
+> > 
+> > Fix this by removing the "if (initial)" guard so that the ep0
+> > maxpacket size is re-guessed on every reset, and by calling
+> > usb_ep0_reinit() right after the maxpacket size is re-guessed so that
+> > the re-guessed value is applied to hardware before the GET_DESCRIPTOR
+> > data stage.
+> > 
+> > Fixes: ff33299ec8bb ("USB: core: Fix race by not overwriting udev->descriptor in hub_port_init()")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Pengfei Lv <lvpengfei20@huawei.com>
+> > 
+> > ---
+> > 
+> > v4: Per further review by Alan Stern, move the usb_ep0_reinit() call
+> > to right after the ep0 maxpacket re-guess block.  Each layer does the
+> > right thing on its own side.
+> > 
+> > v3: https://lore.kernel.org/linux-usb/20261109093935.2634235-1-lvpengfei20@huawei.com/
+> > ---  
 > 
-> usb_role_switch_set_role() and usb_role_switch_get_role() check
-> sw->registered outside sw->lock, while usb_role_switch_unregister()
-> clears sw->registered without acquiring sw->lock.
+> Pending other comments by Michal Pecio:
 > 
-> A consumer can observe sw->registered == true, be preempted before
-> acquiring sw->lock, and still invoke sw->set() or sw->get() after
-> usb_role_switch_unregister() has returned and the provider driver has
-> torn down its state. Likewise, an in-flight callback already holding
-> sw->lock is not drained before usb_role_switch_unregister() returns.
-> 
-> Move the sw->registered check inside sw->lock in both
-> usb_role_switch_set_role() and usb_role_switch_get_role(), clear
-> sw->registered under sw->lock in usb_role_switch_unregister() so new
-> callbacks are rejected and in-flight callbacks finish before teardown
-> proceeds, and document the lock-ordering contract on
-> usb_role_switch_unregister().
-> 
-> Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-> ---
-> Changes in v3:
-> - Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
-> - Move the AI coding assistant note below ---.
-> 
-> Found and drafted with an AI coding assistant.
-> 
->  drivers/usb/roles/class.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
-> index edec139..ce23e95 100644
-> --- a/drivers/usb/roles/class.c
-> +++ b/drivers/usb/roles/class.c
-> @@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  	if (IS_ERR_OR_NULL(sw))
->  		return 0;
->  
-> -	if (!sw->registered)
-> -		return -EOPNOTSUPP;
-> -
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
+> Acked-by: Alan Stern <stern@rowland.harvard.edu>
 
-Sorry, I failed to notice this before, but with guard(mutex) you can
-avoid adding the label.
+FYI, the xHCI bug Sashiko complained about should be fixed by
+e214556a001a in usb-linus, so this patch is expected to work now.
+I gave both patches a quick test and they don't seem to trigger
+anything weird, though I would still suggest testing them on any
+hardware and LTS kernels you care about, just in case.
 
-        guard(mutex)(&sw->lock);
+Regards,
+Michal
 
-	if (!sw->registered)
-		return -EOPNOTSUPP;
-
->  	ret = sw->set(sw, role);
->  	if (!ret) {
-> @@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
->  	}
->  
-> +out:
->  	mutex_unlock(&sw->lock);
-
-Then just drop that mutex_unlock().
-
->  	return ret;
-> @@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
->   */
->  enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
->  {
-> -	enum usb_role role;
-> +	enum usb_role role = USB_ROLE_NONE;
->  
-> -	if (IS_ERR_OR_NULL(sw) || !sw->registered)
-> +	if (IS_ERR_OR_NULL(sw))
->  		return USB_ROLE_NONE;
->  
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered)
-> +		goto out;
->  
->  	if (sw->get)
->  		role = sw->get(sw);
->  	else
->  		role = sw->role;
->  
-> +out:
-
-The same here.
-
-Thanks,
-
->  	mutex_unlock(&sw->lock);
->  
->  	return role;
-> @@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
->   * @sw: USB Role Switch
->   *
->   * Unregister switch that was registered with usb_role_switch_register().
-> + * Callers must not hold locks acquired by the switch's ->set() or ->get()
-> + * callbacks.
->   */
->  void usb_role_switch_unregister(struct usb_role_switch *sw)
->  {
->  	if (IS_ERR_OR_NULL(sw))
->  		return;
-> +	mutex_lock(&sw->lock);
->  	sw->registered = false;
-> +	mutex_unlock(&sw->lock);
->  	if (dev_fwnode(&sw->dev))
->  		component_del(&sw->dev, &connector_ops);
->  	device_unregister(&sw->dev);
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
-> 
-
--- 
-heikki
+> >  drivers/usb/core/hub.c | 48 +++++++++++++++++++++---------------------
+> >  1 file changed, 24 insertions(+), 24 deletions(-)
+> > 
+> > diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+> > index 199d3f535a89..e3d8ee3271cb 100644
+> > --- a/drivers/usb/core/hub.c
+> > +++ b/drivers/usb/core/hub.c
+> > @@ -4969,33 +4969,33 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
+> >  	}
+> >  	oldspeed = udev->speed;
+> >  
+> > -	if (initial) {
+> > -		/* USB 2.0 section 5.5.3 talks about ep0 maxpacket ...
+> > -		 * it's fixed size except for full speed devices.
+> > +	/* USB 2.0 section 5.5.3 talks about ep0 maxpacket ...
+> > +	 * it's fixed size except for full speed devices.
+> > +	 */
+> > +	switch (udev->speed) {
+> > +	case USB_SPEED_SUPER_PLUS:
+> > +	case USB_SPEED_SUPER:
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(512);
+> > +		break;
+> > +	case USB_SPEED_HIGH:		/* fixed at 64 */
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > +		break;
+> > +	case USB_SPEED_FULL:		/* 8, 16, 32, or 64 */
+> > +		/* to determine the ep0 maxpacket size, try to read
+> > +		 * the device descriptor to get bMaxPacketSize0 and
+> > +		 * then correct our initial guess.
+> >  		 */
+> > -		switch (udev->speed) {
+> > -		case USB_SPEED_SUPER_PLUS:
+> > -		case USB_SPEED_SUPER:
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(512);
+> > -			break;
+> > -		case USB_SPEED_HIGH:		/* fixed at 64 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > -			break;
+> > -		case USB_SPEED_FULL:		/* 8, 16, 32, or 64 */
+> > -			/* to determine the ep0 maxpacket size, try to read
+> > -			 * the device descriptor to get bMaxPacketSize0 and
+> > -			 * then correct our initial guess.
+> > -			 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > -			break;
+> > -		case USB_SPEED_LOW:		/* fixed at 8 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(8);
+> > -			break;
+> > -		default:
+> > -			goto fail;
+> > -		}
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > +		break;
+> > +	case USB_SPEED_LOW:		/* fixed at 8 */
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(8);
+> > +		break;
+> > +	default:
+> > +		goto fail;
+> >  	}
+> >  
+> > +	usb_ep0_reinit(udev);
+> > +
+> >  	speed = usb_speed_string(udev->speed);
+> >  
+> >  	/*
+> > -- 
+> > 2.34.1
+> >   
