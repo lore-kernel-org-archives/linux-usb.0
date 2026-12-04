@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383134;
-	b=yBEjdcjY6c0bXSYM6Fe0A1od+o7BKXkwN7EfVGzvBRxILEdewzdD8QLyePRku7hq371J
-	 nHqXBidVbtmfxPdykpTlUjE22qd+qb5wTgkToJeH2P0CxrZGzKFnHScTWHtVhrJi5aEBG
-	 aONf96+2bBLWiCf3jvJPccUP+ZD3xrIl7GFY4YVaGAaaV+gik94z/RjBHgu6pWpTEQ1CV
-	 E5qdcPIeblduV2NCLN062mYdDLPvIsStv8+m/dpWyVNRMfaFr1EPs4i4RJDqWjecgisgn
-	 gGN7nIrpQ1NIyyHmevrgNXzJ/5dTg6yrAi0GJkEQvzNNs6QCp/FNnksSaR24pfU2cVA==
+	t=1796383648;
+	b=KQuKpaEkT93aSZ9JhLTKhDyS0n8gRHZhI+7y+Z3Oi2v/KikK9ny4soEoYJaHTgxQW03C
+	 +XmQCqq8v0qzHEEKovWyO8sn3S38kyPZ+yQvzivr6VTd+gp9jxfs2lV3XiGOMZ50Ce2D6
+	 06cg6yEfJPUYNC5MH67zKNBI5FzHjNQMMEYFGtxD4TciqZ/mEOtlWlAawSsdYi08OXvQL
+	 zE6nXnBZYswJCKfwbyjIpnSX8266+wkc7d1k1xxm9v5lgzdCealmIthXTVUDQljYLsaR4
+	 3phkOEvE9ZPZCMEnjyXBAqTDle2T5P6JtED8ROrFur8gUnSxFZJf4aWXHJ+rsv4TeTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID;
-	bh=HBJZ3DdGPcKv9/z1O8mIL0HCYR3h5+tb6UhdzOkpuSs=;
-	b=ZM9O0EwO2uUYnbFcaJBGfBjqLzsCbDXy1aXbLYjPIr3zczzVw4v6MWp5jrKkEr84VT4M
-	 tn2UUTWpIj+oPJduK+owUfX2DvzBYOgfOzOPsFlDyvP4fzKNisTQqvvWx+Bk92Qjvgr92
-	 9joU8mAWBJBqKXi9HTbZUhreyB0yO8XUuZxniREB5qMRHZL6lAXnX26PeCGlbxf0o5IZc
-	 wpBXprjd06cZELOU9cSAAPswu3jqmMEnotjjFtD13XbcmIhGpxeQ5JFykb379lZ2FR1YN
-	 qMw1hylZUHohFeP1Cpj1NesslSvD/BwO23vIn5YyU5GRGcAmBDyOs1pXhKg5t3g5eSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383648;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=HILSAc9J9R1C01S081FJrAxS7N/Sc9QTWqkZ6ssYo4s=;
+	b=Xv1QkWVUWHGgVCoLHtLhL1oozoq0wcfk63BhDD55OsDJ/+1KG+3zj44mAGPwltCROQgH
+	 gG1g3IjaHxYAKWjRU/oumTQ1nGp30oVO1G6SZlctBNfiFIwekCXo4ok3TjVtHg6mOZujo
+	 Vniiiph6fnGV8ScfWaMnFDEmm5hwse5oloaBEffYtux1pUstrPh0DcdOXunstBM4wEmDY
+	 U7s9nASZiukwlPn5RdsMAbdQAfmHV4ocbCWYCRf3jLjYfSgvOngi1AuQBB1RMa4a617MS
+	 F9oyuJ/VMKmhCa3ULrH0ReaXR6MF2BQm2xZRRNDlk+7id6/haXy6ZqExQuBf7k2tbbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcoIekRp;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx2yyQS2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF98606A332
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 11:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF98606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8332606A32C
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 11:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcoIekRp
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1390214c88.1
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 03:18:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383133; x=1796987933; darn=vger.kernel.org;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HBJZ3DdGPcKv9/z1O8mIL0HCYR3h5+tb6UhdzOkpuSs=;
-        b=FcoIekRpbc9FWL+bi/mSCjmsX4wBBox06ZoUW6B8cpx9ZLotWB4Qhw/S2xoGMidkPW
-         XxCenFqlf4Y1+bb9m7s9ubSVgkwBSrJhk+ng2xYl5nf5I8YFX2pUmuQCPFhosAQfzGVz
-         AlaQ4PUVqoeeOyIJpXQasuTaJ6lmIfcSx3wwHb89m8G28C1x2FkU+LtqmKjoxhvF/8Ae
-         IMfZjKT2vo11LtNfa3qJAh0UIxquxA5PY6l0vQh3OjH4MZ1XxW17hhbXDqrXkKuJWbRs
-         hnbRn1oTONXe1gXt15z5gGU3PD9nEt85hKyQJD+HRM1t3pKf08ecgJDove2IHh6gyaif
-         XfTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383133; x=1796987933;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HBJZ3DdGPcKv9/z1O8mIL0HCYR3h5+tb6UhdzOkpuSs=;
-        b=ClqX3GRs1BIUCfbFWd10wZARhvk3v3EtDy+zVrHA4FvrrcRYhPtCQZgidDzfKKEgPX
-         kqXDsEXGW+Fd1D3Go4mBromQqzdEzOCFsxYWPn7WrqIwoEqBO2y4NR6ci26Pj/Y1Phqt
-         2bRNayGN9z6tIS8ubfw/PNarcte3HRoLaA2Fd7f2BH6LzHIecf9s7A3kHTLNM1kZR2rj
-         VI7q5P4dv+mRmLSriImdFWkcwCIMWCiYpKLbIfoho/a/T7k5w/1ZcY1czTn8tCRoQsuh
-         dCp2vOuDDKoJ+A2u0FTqMpsyGZ4mfuDr44YOLlhSloNpgh2mJvqx0mcrU293A4SSm1Yc
-         oTVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpmijj0BDgydoCQrNzNYk+mbt/Zy0dt9gV9PoNlChqyFgZyixme3mKkM0bduxDv8xyAo0y9surtVo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sUqG9x+s4eYsF1prQsPpvHXxH7nXNLwh4oyjo9MmFc7zNS4Ov
-	9ArksbkrUm6cUqAL2yrS3wP+RF1GyCB7yCzBlDEnf/Fa1ELpj7/76gWjMaPhJ32bivvgYp9Q
-X-Gm-Gg: AZFdTZcnQPorX+4YZ5P6Eow7+vx6q1bSzx+2Xw6KeK41Ha8xZ1ynYb4cfu7s7sc0jU2
-	FTDuGQsj4JftL+0CrCpaBcdUWH6sONDuz/PaO6Szuv/NU+U5bjmiFwecvc7WKTp9CexwQh7XWgb
-	X7Kks7B19/NBf/eE1gcB2fV9RzVKcyk6tDMPReAfCTYsdHDhFZzP7mcyE5Sa04V3VPRDB7BxOGE
-	91XO2gz7sm/TkjQQuC/1YFQY380rJZqgXwpK8u9eVbROot5eV54rFWFxdLo5BxlLH9AjrlboPvu
-	1hEXGptmlsNaMQ/sKfCamMxxi0jSTEmEbWFh+DWeIHBv9lNY7G0UbnKkxb+IrObKUZeuFDoUgfQ
-	H3KhuMda2VUG++EqMULBuhx3ZHA3zmOfAdw9QjvorrqaKAumAmkB2zNg5G54eYaXAfQBcAeFqpL
-	NzemAtZsKYPBouT+Ppo84u4NZea8jIe7qZSrWsGu1R01SM9CPPv5guMuhrl2oHFvyF5CcVJEveR
-	lmpjU6AQKNXboGX56s8Ppg2LdSwGuVW0c7xv6UvufuWf77Q6SIVrM+KYdLBKZWqsBy8KYJtADos
-	2LHeYxxATdC00SAVVM8lOIu9No2HE/IdzRFUsg831L+twQ1GLiViyOrKok0F8JuSHW7Mud43ZNs
-	ZQlpbZq4fR2QsnCgOQxszgIp5HpeZiTeCq24GC9QV0+VwSkWqnW5te/D1NQrN
-X-Received: by 2002:a05:7022:b1d0:10b0:141:5281:8a41 with SMTP id a92af1059eb24-1b5d70c4758mr1597499c88.9.1796383133157;
-        Fri, 04 Dec 2026 03:18:53 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2400:2410:bf75:9000:c54f:a0e0:45c9:4914])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm6607939c88.7.2026.12.04.03.18.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:18:51 -0800 (PST)
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
- j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-In-Reply-To: <axKRdxbxbLXY5ytH@black.igk.intel.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
- <20261130154304.90482-3-iasnezhkov@gmail.com>
- <axKRdxbxbLXY5ytH@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 20:18:13 +0900
-Message-ID: <179638309350.28131.17575846917506392240@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx2yyQS2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5671F000C2;
+	Fri,  4 Dec 2026 11:27:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796383648;
+	bh=HILSAc9J9R1C01S081FJrAxS7N/Sc9QTWqkZ6ssYo4s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xx2yyQS2lklPGJgYfgbbxNsqRCkpTES37RXvem+2qcaf0Lp6bzdznUr9pJTsPtDsk
+	 C6pXWuwSEcCPfigYKN0TVvWIzoc32es57r13wu3xNUVoYUKdLG7HF62kyjLIdT4zIh
+	 OVtPZJzaV5V+/adZQMnr4I163cwfEg7Lqtf3QNAPQiz+qo8s7KWpFCYIXjlt/l9zjW
+	 10kwUl0C9EqqwiGv2RojZxutf3BE29ZRVCJ61pWPwYzRulM3z3FjL/8ZEZak4TOZbo
+	 85BG1alCRkYtIu+HXcy+Py7oRcATy9korW4W/92sYqQedxLcPc2MOgV3NppsITnJ5Y
+	 xNhsrZD45pqdQ==
+Message-ID: <sashiko-outbox-249675@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] usb: gadget: f_fs: fix UAF read in INTERFACE_REVMAP
+ ioctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jaegyun Lee" <dreams200260@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <179638268904.917654.4905537541576241323@gmail.com>
+References: <2026120308-corset-mushroom-abb1@gregkh>
+ <179638268904.917654.4905537541576241323@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 11:27:28 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,24 +61,71 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Hi Heikki,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: gadget: f_fs: unlocked ffs->func writes race with
+  ffs_ep0_ioctl()
+--
 
-On Fri, Dec 04, 2026 at 11:09:59AM +0100, Heikki Krogerus wrote:
-> Sorry, I failed to notice this before, but with guard(mutex) you can
-> avoid adding the label.
+commit 749233c5ed0afea8fa48c7272c8471cf26bafee9
+Author: Jaegyun Lee <dreams200260@gmail.com>
 
-Thanks for the review. While preparing v4, I noticed that Keisuke
-Tsukuda's earlier series fixing the same race was already applied to
-usb-testing as:
+usb: gadget: f_fs: fix UAF read in INTERFACE_REVMAP ioctl
 
-  2480026d552e ("usb: dwc3: apple: unregister role switch before taking lock")
-  3fa9acc765d2 ("usb: roles: wait for callbacks on unregister")
+This commit takes ffs->eps_lock around the ffs->func check and
+ffs_func_revmap_intf() walk in ffs_ep0_ioctl(), and protects the
+ffs->func =3D NULL store in ffs_func_unbind() with the same lock.
 
-I am dropping this duplicate series. If you would still like a
-follow-up patch on top of usb-testing converting
-usb_role_switch_{set,get}_role() to guard(mutex) and documenting the
-lock-ordering contract on usb_role_switch_unregister(), I am happy to
-send one.
+> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
+tion/f_fs.c
+> index 59afa7f2bce45..8bb49407c728b 100644
+> --- a/drivers/usb/gadget/function/f_fs.c
+> +++ b/drivers/usb/gadget/function/f_fs.c
+> @@ -689,8 +689,8 @@ static long ffs_ep0_ioctl(struct file *file, unsigned=
+ code, unsigned long value)
+>  	long ret;
+> =20
+>  	if (code =3D=3D FUNCTIONFS_INTERFACE_REVMAP) {
+> -		struct ffs_function *func =3D ffs->func;
+> -		ret =3D func ? ffs_func_revmap_intf(func, value) : -ENODEV;
+> +		guard(spinlock_irqsave)(&ffs->eps_lock);
+> +		ret =3D ffs->func ? ffs_func_revmap_intf(ffs->func, value) : -ENODEV;
+>  	} else if (gadget && gadget->ops->ioctl) {
+>  		ret =3D gadget->ops->ioctl(gadget, code, value);
+>  	} else {
 
-Best regards,
-Ilia
+[Severity: Medium]
+Can unlocked writes to ffs->func in ffs_func_disable() and
+ffs_func_set_alt() still race with ffs_ep0_ioctl() and cause a NULL
+pointer dereference?
+
+Removing the local func snapshot causes ffs->func to be evaluated twice
+under ffs->eps_lock, assuming that lock excludes all writers.  However,
+only ffs_func_unbind() was updated to hold ffs->eps_lock; both
+ffs_func_disable() and ffs_func_set_alt() still write ffs->func right
+after dropping ffs->eps_lock.
+
+During a USB disconnect or bus reset, ffs_func_disable() can clear
+ffs->func concurrently with an ioctl(FUNCTIONFS_INTERFACE_REVMAP):
+
+CPU0                              CPU1
+ffs_ep0_ioctl()
+  guard(spinlock_irqsave)(&ffs->eps_lock)
+  ffs->func !=3D NULL
+                                  ffs_func_disable()
+                                    spin_unlock_irqrestore(&ffs->eps_lock)
+                                    ffs->func =3D NULL
+  ffs_func_revmap_intf(ffs->func, ...)
+    func->interfaces_nums         <-- NULL pointer dereference
+
+If the compiler reloads ffs->func for the call to ffs_func_revmap_intf()
+(or inside an inlined copy), dereferencing func->interfaces_nums crashes
+with a NULL pointer dereference.  ffs_func_set_alt() has the same data
+race on ffs->func during configuration or altsetting changes.
+
+Updating ffs->func while ffs->eps_lock is already held in
+ffs_func_disable() and ffs_func_set_alt() would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179638268904.917654=
+.4905537541576241323@gmail.com?part=3D1
