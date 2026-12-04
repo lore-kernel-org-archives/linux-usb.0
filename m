@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396248;
-	b=ONDRUXbMY0UD3N6BQ/q+WPWRvMnxneRVy/CH8nKj7YFirqEakL+cf/5klMrofcnlp4Dc
-	 Q+tAjDD86SLGLtwAJgBd/xD9VmCvHjfYdwnm07DNY2G6Cp0A2TB268GUU9nofVUT2hACa
-	 DwyuL/ulOzzs64BmiOvT6u3yKxcbi/rTk74PRJJBrP+fq7BBpQ8AjR2hswTTgGfFwgkzJ
-	 g9itz11a1OW8d8ahWcphDYHl8McBGevfVKvFHUL6NIC0NkuQ0Jm7QWFfSNC5WoOAfm7BQ
-	 e/mVt5/bDumJWmvcy8BwaHjONlnTqU9QdVDjM6QZpSodCnOkwq/mZZiK7KuiHdi9Ccw==
+	t=1796401059;
+	b=XXXFCehnxNbjSRBoM2j69SrupMmUU0BBjtXXZzYRFMu38ESUT9jNSMMfkD+ikuGGLRAh
+	 J3kw3rosSF3YwQcTb+RQMjyn3ruRvg4ZFxos9KrsDriL6xt/61IC9s/nex26/6sQCnrGA
+	 V2iVTutc4gzpzxsdXjkrU4gNXCxN0/Z4w8BwXFgssQrZyjMkOHgTwBo40CU1+91deIKhe
+	 hIqzFrYTN7jbxqUrnZc8ICfkLkQcJbuT3cpirrdioojUR3nR5lU0FFyFpRFuY8qxumzbI
+	 Z6hPBdcXxVQf8L0sFkQzdsfXIPLUMcJOXIf+7QmMwNg7szEIlClr61XrIEIEwg/ag2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-	b=oBwc48vJOYh9NWOh7Eq2qzaC7oa5AYTgS7gcde6RCCIgDcM2w3ljvU6K5xBfeCinTVZH
-	 GQbiqbBDF36HPBHTPoRVqCO4vDLrp4gMYBgyiHU1yM5ufo0s03WBUG5OVbcXgU2krLXIO
-	 cfxvqa9RiHm9hT75AymbnWB5/oBc8jfBuLo8tEC1+SJDPmM+ezqYl6/MG9Dws7xNPwWgQ
-	 hIiyKwW+SYUdiFfLY9Gn3FO8cUdYUF7UIrFMUuMqSUWOKiaPTd20QTE3pMn6YtOcTGx6V
-	 Kmw3vIl4PLHnH+DV5DoP94N7BP8ZplY9bx5Jn0+J41pVwBNsAFCh0r5TKgiyeZjHOpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401059;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9K16X0tGWHfi5shXWzqBuZSPpwzvBpOBflYizCJJ9FQ=;
+	b=dlMoybqarTrG/mpYULc3U3F/yjUs8mVtFd8CihkRuDfKFJsONDun5mEd2/iQPA81Eogt
+	 kABCbpEYxkBd9m9Hn9Vc6ZxobbPO1AumYMdRroX18VGC6rK9jzW+Xu7ljIMltF9B+SzFr
+	 G8UPeINtqzEh/d6UVEhg6Q+w++WB3dumVEBjnVrLTi2RoRXGQjaMIniz04q6pOSlWnzMz
+	 9ljGSxaWSmfTeYov8reVzTjyFspoH8/9m3XI0cWhnGfvQqjEHz3lh9jOzu8HtVIkztz04
+	 18N2MBS5Mnl5wzbx0aqnAoYFsoOUkd/bFYXlec6c6z449b1WrWpqEef3omC86a3QUjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g3OIHb+Y;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C69606A33F
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 14:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C69606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB79D606A32D
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 16:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB79D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so9615226d6.0
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 06:57:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g3OIHb+Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796396246; x=1797001046; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-        b=Hly0+ZD3LLuvV27z4N+KER6vqdPelVqNBD34lIH2M1BweNOE0ZmtcIK9nxPwwrBaxq
-         AHpn5iIaiL8DxWAQ+OfTdcCVPG5nO9y89qjYePKX4BDhKmVKMReez44l2ktxro8dtCd4
-         5UeXSoNa0ia7v0HHdBEjb0X835YOTKFdowe/8TX/OKwuuu6DrETqG0vh/DXSlZrnJDoa
-         Da6rgqKOHq58YkHfwtnNxjMqtywhVhWNHW5OAEiHOcAgJBbEjTVE+nFDWNIaDuLL0HLD
-         aXbgiz1ldNLxuUPNsGPD5mcK04e+JePsJrXf4v3RZ9BBXBoNXBlq3qSRfCs3QEc2bVdN
-         Qv2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396246; x=1797001046;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-        b=KVRT6CnVMaIJ+pMaAKsq8zkXPHIaaGfJfaS+XLjHmkQ1rhfJCsraJnLa+venPv8Iez
-         37/tj8ISqJqzqeoVTPf95SxKA6BLDNkdJ926w1QByeS6nXE2ZTbF5czPOw5YYf38k8D3
-         kF2RH+VR9roecSLy0HRp1sELng40oLEFP0Sip9FCUj+tDLJNF5rSavrLLXWb2wsPLcu5
-         J4AYev1WdG+lEoLKuz++rQS4mW0Wdicwh2PefzG6AeGGVxoFKhwzZd3/wXFXoOzpn6qg
-         xI6cCTAW+SywTOvA0QlyR4ztD1LPpHAPTGV2OScLnAw01wpSnfId9b0blVllScDyku+P
-         sUMg==
-X-Forwarded-Encrypted: i=1; AL+hErHKwmCkWQAg2HgiSZGeF5rVIzVIVVfOu0gvo29GQ2Q4VWlg9C31qwc0bsrVCmWW4/OduE03AFdCFzE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDU2vU+q7dnTb+1Z+wzQiF1WGEuoy6USHLDx35vZo+p8gdaeDD
-	tCWJpb9b7XIGtZfEy+GdGsLLUQNYlHa9qZY/TYgZCdCHgvUj6A26Ssx1SME+3ZGvsQ==
-X-Gm-Gg: AZFdTZfe8u+X7u6XY0dR6ExuK7pQYINqJ+Jd1Ka/B7s9PPORQd+GrkFvOSorKw4kz/s
-	5kIsJi7M/CQsKVqpLBpZDvI9DbiJe0A/0Orlke7XkIrMLwxKjYjG1SvFC8IPTcHZ+lwH4t8JCQP
-	herb1JKJz08FeykwwDHpT4eEnP0j+646X8bk7Knx0GV+7XL+ZGOfMKLBDSa28R+Z41hk29l37Al
-	867Ff8Mrb81d6ghg4ONLSnIdOLAW3LSB0VbC8iuFy/H5jrKUF8JI7E+2SBECxfRqyBrPlEcwUgn
-	i+kKfvTNj+g0VpFtS2Yw8Z7uCP/HCQfRjMMPINi8HPEPz7bqx5peOzCFLZeqCsxhQEn/itzvpPi
-	crh8OBfKzH22G9LNFybn6VnLORU3F8L9GKrdXEjKWf56qf1vY+xuyw1z8mhqQUWfJPOdZUA7rgN
-	G+4FwGBEbK5b+T4LRB1TyLkXkqEAnYVAGhkUin2TCzjbEOixTBTk34xuCIdJlW7iMdXEgqdv2GU
-	WQ2JF+pn8Ihe3oHvwtO4Ln84r4lem5mtHeYRmj+E+BAhjOrrX3gqGCCvfW/76gAXRZmOH9Yc2Xh
-	USXPsm3LWadaIRJLWIo3Wn5K/ShL
-X-Received: by 2002:a05:6214:5989:b0:921:d2af:b99e with SMTP id 6a1803df08f44-921e2471180mr31550316d6.34.1796396245933;
-        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e3354sm25199306d6.2.2026.12.04.06.57.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:57:22 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: uhci: fix CONFIG_HAS_IOPORT guard in uhci-hcd.h
-Message-ID: <a9d840f1-cf3d-472b-8466-f2b1bc84ea4f@rowland.harvard.edu>
-References: <179634977291.74470.11965497793381468974@163.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796401059; x=1827937059;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=9K16X0tGWHfi5shXWzqBuZSPpwzvBpOBflYizCJJ9FQ=;
+  b=g3OIHb+YDvDO823aKlA2rQI/OJaEe2Ueu98pOoYw9mdpKF6+PdgRaN3U
+   gTFHHEdayyJW3/S9NAK+N+RKagNnvBQo6YVYwDJHkeEqNjd9tasQw3RbR
+   Alm2nAJ0S5AFQhC9WRENiExsD6r9wD7cvBdbhC28rFzo2/cq0qOtWkjlq
+   3Ind/b9pPoP1EgzHnqgd0RlPQkT7rriBsEzFZKlZ1hQPzwqD0YQav6xiW
+   roFEK8Q4K4i5Ja+e701gEgD55VeIhL/fl4F5RGP+TR8xwlCPBGi+VAWf7
+   3p3OXy9mVtM+gbfkr045sUmDo1waFUDG+GbduJN9sSqx80NWOwTPGlkTZ
+   Q==;
+X-CSE-ConnectionGUID: ktpMBbaoQLGY7naGkJq3Gg==
+X-CSE-MsgGUID: 73N2IwA/T3Kmg8lQofWWVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5404823"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5404823"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:17:39 -0800
+X-CSE-ConnectionGUID: /SLaM48eSQq7VSFUz2dA+w==
+X-CSE-MsgGUID: AC4RhDTbTbWdZxbKdLBFwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14312062"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.244.254]) ([10.245.244.254])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:17:36 -0800
+Message-ID: <3b580d95-ffb7-4e5c-af72-6e7633acf6e8@linux.intel.com>
+Date: Fri, 4 Dec 2026 18:17:34 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -97,56 +72,89 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179634977291.74470.11965497793381468974@163.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] xhci: handshake timeout overrun and configure
+ endpoint hang on device disconnect
+To: Michal Pecio <michal.pecio@gmail.com>, Henry Tseng <henrytseng@qnap.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org
+References: <20260930101752.15794-1-henrytseng@qnap.com>
+ <20261127101730.70717-1-henrytseng@qnap.com>
+ <20261204115823.04daaa91.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261204115823.04daaa91.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 10:02:53AM +0800, Pengpeng Hou wrote:
-> In a UHCI build supporting both PCI and non-PCI host controllers, the
-> register-access helper tests HAS_IOPORT instead of CONFIG_HAS_IOPORT.
-> This prevents selection of the port-I/O path even for a PCI controller
-> with an I/O base.
+On 12/4/26 12:58, Michal Pecio wrote:
+> On Fri, 27 Nov 2026 18:17:21 +0800, Henry Tseng wrote:
+>> On Wed, 30 Sep 2026 18:17:50 +0800, Henry Tseng <henrytseng@qnap.com> wrote:
+>>> This series addresses two problems found while debugging an AMD Raven
+>>> USB 3.1 xHCI (1022:15e0) that gets declared dead when a USB storage
+>>> enclosure is unplugged. During teardown a command fails to complete,
+>>> aborting the command ring also fails, and the whole host is declared
+>>> dead, taking unrelated devices on other root ports down with it:
+>>>
+>>>    xhci_hcd 0000:0c:00.3: Command timeout, USBSTS: 0x00000010 PCD
+>>>    xhci_hcd 0000:0c:00.3: Abort command ring
+>>>    xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
+>>>    xhci_hcd 0000:0c:00.3: xHCI host controller not responding, assume dead
+>>>    
+>>
+>> Hi Mathias,
+>>
+>> Gentle ping on this series. A short summary, since the thread got long:
+>>
+>> On an AMD Raven xHCI (1022:15e0), unplugging a QNAP TL-D800C enclosure
+>> leaves the Configure Endpoint command that drops a hub's endpoints
+>> during teardown incomplete. The command ring abort then fails and the
+>> host is declared dead, taking down devices on other root ports too.
+>> It only happens when the command is issued after the root port
+>> disconnect, deconfiguring the same hubs while still connected works.
+>>
+>> Since Disable Slot follows right after and disables all endpoints of
+>> the slot anyway (xHCI 4.8.3), the idea is to skip this Configure
+>> Endpoint for disconnected devices. Michal saw no side effects on his
+>> hosts when it is omitted before Disable Slot.
+>>
+>> v1 decided this from the roothub port state, but as Michal pointed
+>> out, that can miss the case where the link comes back before
+>> xhci_check_bandwidth() runs. For v2 I'd like to check
+>> udev->state == USB_STATE_NOTATTACHED instead. usb_disconnect() sets
+>> it on the device and its children before the command is issued, and
+>> it doesn't change back.
 > 
-> Use the actual configuration symbol, as the companion code already does.
-> Keep MMIO for the non-PCI case.
+> This should work, AFAICT usb_disconnect() is the only path in USB core
+> which destroys configured devices, and it works as you described.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> USB_STATE_NOTATTACHED has the advantage of being immune to brief
+> disconnections and not dependent on new v7.3 functionality, so easier
+> to backport if necessary.
 > 
-> Fixes: dc54ce3e603b ("usb: uhci: handle HAS_IOPORT dependencies")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
+> Disadvantage: slower to respond, if somebody deconfigures manually
+> while also pulling the plug. I suspect this is less likely to occur in
+> practice than transient loss of link.
+> 
+>> Would that work for you, and if so, would you prefer the check in
+>> xhci_check_bandwidth() or in usb_hcd_alloc_bandwidth() in USB core?
+> 
+> Probably in xhci-hcd: this ability to omit bandwidth reconfiguration
+> in certain cases is xHCI-specific, even if xhci-hcd is the only HCD
+> using these function now (and possibly forever, but who knows).
+> 
+> I think core maintainers wouldn't want to deal with this hack.
 
-Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
+Checking for udev->state == USB_STATE_NOTATTACHED sounds good.
+Best place is probably xhci_check_bandwidth().
 
-We rely so heavily on the compiler to warn about misspelled names, we 
-forget that the preprocessor doesn't always do it.  Thanks for fixing 
-this.
+hosts like xhci-mtk depend on usb core calling drop_endpoint() to
+set bandwidth scheduling.
+  
+XHCI_SW_BW_CHECKING hosts do software bandwidth tracking in
+xhci_configure_endpoint(), so those should still take the full old
+path.
 
-Alan Stern
+Thanks
+Mathias
 
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built uhci-hcd.o for ARM with Clang 18 and W=1 using the same mixed PCI
-> and non-PCI configuration before and after the change. The preprocessed
-> UHCI code gained the runtime PCI I/O-address check. No controller was
-> exercised.
-> 
->  drivers/usb/host/uhci-hcd.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/host/uhci-hcd.h b/drivers/usb/host/uhci-hcd.h
-> index 4326d1f3ca768d02cf241f5c1275a840f504b711..f66bd22638dac06cacc684f5d2f7bcbf0fa5deb3 100644
-> --- a/drivers/usb/host/uhci-hcd.h
-> +++ b/drivers/usb/host/uhci-hcd.h
-> @@ -548,7 +548,7 @@ static inline void uhci_writeb(const struct uhci_hcd *uhci, u8 val, int reg)
->  
->  #else
->  /* Support non-PCI host controllers */
-> -#if defined(CONFIG_USB_PCI) && defined(HAS_IOPORT)
-> +#if defined(CONFIG_USB_PCI) && defined(CONFIG_HAS_IOPORT)
->  /* Support PCI and non-PCI host controllers */
->  #define uhci_has_pci_registers(u)	((u)->io_addr != 0)
->  #else
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> 
