@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368465;
-	b=Ygdf16Wdr/bABsonVok3DSEeWKuHzd0CsotXPknQGYVWhjBxiRmej7dKQRy3MtdyPEt1
-	 Dr2Z3MakGp3fgL+TDN3A+sD8fDnKA0WETFPoY6HYaWvIacJdvE8uqd5pFdx6UsfZY01/n
-	 zXKz+wnloHKkGYjTyixxAR8RCdA2S5LTH1iK+BV4SxvZIuT52ALnbcnneN0Peh+4EJMAz
-	 HPZnbedXRwwuRChwTFtElj1XP/rT7i1kVduPcrHCc1WdCBfw5HvgpXQjZ2GxguHwMybHw
-	 5JL2PkbEK520J76Cz+K3a54ZSQEz2PCtEJJYVxL93Hy8MFJgfKL7Jj8hWwKcmPaUVlw==
+	t=1796369622;
+	b=nZKVKyO/lDvq9MDZ9JhdqjgF8Jd75H4DNsNzOXKBe/JV35ktKnOV0l+NaxsoK8m2DIBM
+	 X1vwUePmR5PaoHQ7gHhNhUikmM5lMHvOKFxc5tXi9WG0tXBh4OhxSIYAd+9kzU9EGp3x3
+	 Cn90ImB+7+NTaCGNnRCN9BeWVi/VhLgMO2e1hELpVtNLU4qSVv3lWbcgyQuA35rV2UvVi
+	 wTL/nFpBsNU/UaBFcZPjvDhag3LemId8TD13LmKY/e4eUOdFesRtHc1ehcCW/+nn3lAwW
+	 qdJrNzU4Cx4nVCkgPFIreG5LJ5Ly/SxupMry7oFKBgCqnLipQY3Y6fvTDp+cmyj9XzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368465;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EgV4KBKLYw/kQTf+zE3Xu6AXAqkrFs8gRisRJHTfrWc=;
-	b=ur1V/VAacmEv7L668cDgsAAJv+hMQIwgxtRNKcl606MYy8XDbNsYJLCQpfQTRCBkvSRP
-	 pRVXsEFnBuAp7RVv2kaG47AKLsxWUoGHUg1XdKOBst5LwIcwTV5Mft++o7zKc0+9oTBaf
-	 AAZ5/m2ZTPRqZh+t746A+ICM6fQz5QaSEGseEYTbjh3zSvydh4mECzNRkZ55SN1jbKOQH
-	 a+qo1n0x5AHsI2o78ViGDjHkAGSI1Br33l3MjcIT8zeBMqKMyPEldyb/Xb+BNouHVZ4Ve
-	 ryimpwX3aQE9eYR3IRHiTVjwGgPKH1ED6Bbs6oXGpIxFWSWpuIXSSOmYE2pzpMAOPbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369622;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	b=ir+w7+vPZ0yx9uV542aq/522N1cr+S7nBdbVaHTBJXlNzrnNOmKiKZn25UU1q/nYQs8K
+	 2elBK8kZ90uhzGxwE0qYuILfdxtjJ3V8cBOx9/FB4GPFX9dzAedTXDdXMTgjIngH3qfPx
+	 VoXbq/k6u6iMvc6npfjZESbBtlEyx7cnFwQB/oCfyF9esJeALhnivDWMkuM9iH7RYebEl
+	 adIur7cTmiUTy2qNPQCpsbI5iFJglmOLyJAFK/6gBj2ARAkTRxTm5k+L/f3idEnxOweVB
+	 SlhfyDIbIWST4dU5Dkz3Q0E5PaeuZ/6ctdzn+zEigsiXzNP2qLXzejtt+5ac2APXi0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etag0RAU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9774606A32D
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 07:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB01606A330
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 07:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB01606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etag0RAU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43421F00937;
-	Fri,  4 Dec 2026 07:14:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796368464;
-	bh=EgV4KBKLYw/kQTf+zE3Xu6AXAqkrFs8gRisRJHTfrWc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Etag0RAUEMkh11KSEmGgwclfR/9FK2WIQTHw3+US7cgPsbl7OKF6lepbKgtlKXfra
-	 fIKSdipB5NJAlNZq9PPJlUa3tCCkIEzcpbJ8o7CzzWvGZRFOXLeN9JFMK2wFAuAVwd
-	 oIPBa2Sv3MWbrrtqjbbDeqB21vGnDcWyTBYNm/GRGHN5Hkfk5brN7eiUaFwN2tJmuH
-	 xAo8jRH1EJiFSaNvmp4D5vlJSdtrQervnKucspTbJ0rJKqFpQ6ZWAZB1Dat60NWho2
-	 KMd+Roww8mmqiAChh6k8hUYHaAeiXksfBlgc4IFgDF0NCyZR+7lukH7brVjpzdm+oo
-	 htz+tBbpCErNg==
-Message-ID: <sashiko-outbox-249301@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: uvc: preserve the interval on rejected
- S_PARM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keisuke Tsukuda" <tkdkei@outlook.jp>
-Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
-In-Reply-To: <20261204070239.61791-1-tkdkei@outlook.jp>
-References: <20261204070239.61791-1-tkdkei@outlook.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 07:14:24 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Fri,  4 Dec 2026 08:33:36 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: gregkh@linuxfoundation.org,
+	jiashengjiangcool@gmail.com,
+	yun.zhou@windriver.com,
+	zzzccc427@gmail.com,
+	bigeasy@linutronix.de,
+	nab@linux-iscsi.org
+Cc: Slawomir Stepien <sst@poczta.fm>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3] usb: gadget: f_tcm: take the TPG in tcm_bind() instead of tcm_alloc()
+Date: Fri,  4 Dec 2026 08:33:32 +0100
+Message-ID: <20261204073332.1657586-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,24 +61,173 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1796369618; bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ibejntxH5gXmvfo7ZplmfwnAWFZVzHx++Q/JKNyDc/jbr4KzoWzWYwgqvCo0+FJ3h
+	 u9KbvWpnhTyua4O7YvH+fZh+zC3KKYzpy2OMj1gOmI5UT546DNfd0FDIQ9JLoEMF2C
+	 KvMA0CqQvRyi7WmVNj6LmJfoRLR7H8w2nE/2zLKI=
 
-> Commit 087ed08145e4 ("usb: gadget: uvc: reject zero interval in
-> uvc_v4l2_s_parm()") added a check for a zero frame interval, but the
-> function stores the converted interval before that check. S_PARM with
-> timeperframe 0/1 therefore returns -EINVAL while leaving
-> video->interval at zero. A later isochronous STREAMON computes zero
-> requests and divides by zero when sizing them.
->=20
-> Check the converted interval before storing it, so a rejected request
-> leaves the previous interval unchanged.
->=20
-> Fixes: 087ed08145e4 ("usb: gadget: uvc: reject zero interval in uvc_v4l2_=
-s_parm()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
+tcm_alloc() runs when a TCM function is symlinked into a gadget
+configuration. It searches tpg_instances[] for the function instance
+and copies the TPG pointer into fu->tpg at that point, under
+tpg_instances_lock, and fu->tpg is never updated afterwards.
 
-Sashiko has reviewed this patch and found no issues.
+The function and the TPG can be set up in either order. If the
+function is linked into a configuration before the TPG directory is
+created, fu->tpg stays NULL. Creating and enabling the TPG afterwards
+lets tcm_bind() succeed, and the first USB request that reaches the
+target code dereferences the NULL fu->tpg. Likewise, if the TPG is
+removed (usbg_drop_tpg() detaches the gadget first) and a new one
+is created and enabled, the next bind keeps using the freed TPG.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204070239.6179=
-1-1-tkdkei@outlook.jp?part=3D1
+Store the TPG in struct f_tcm_opts instead: set it in usbg_make_tpg(),
+clear it in usbg_drop_tpg() and copy it into fu->tpg in tcm_bind().
+opts->tpg cannot change while the function is bound: tcm_bind() only
+runs for an enabled TPG, and usbg_drop_tpg() detaches the gadget before
+clearing it. No extra locking or reference counting is needed.
+
+With fu->tpg no longer set in tcm_alloc(), the tpg_instances[] lookup
+there serves no purpose: f->fi already identifies the instance for the
+item's whole lifetime. Drop it, and with it the tpg_instances_lock
+acquisition. config_usb_cfg_link() calls tcm_alloc() with gi->lock
+held, so this also removes the gi->lock -> tpg_instances_lock edge
+from the following lockdep report:
+
+  WARNING: possible circular locking dependency detected
+  task is trying to acquire lock:
+   (tpg_instances_lock){+.+.}-{4:4}, at: tcm_alloc
+  but task is already holding lock:
+   (&gi->lock){+.+.}-{4:4}, at: config_usb_cfg_link
+
+  the existing dependency chain (in reverse order) is:
+  -> #2 (&gi->lock):
+         config_usb_cfg_link
+         configfs_symlink
+  -> #1 (&sb->s_type->i_mutex_key#24):
+         configfs_depend_item_unlocked
+         usbg_make_tpg
+         target_fabric_make_tpg
+         configfs_mkdir
+  -> #0 (tpg_instances_lock):
+         tcm_alloc
+         usb_get_function
+         config_usb_cfg_link
+         configfs_symlink
+
+Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2799146a53c356f8017d
+Link: https://syzkaller.appspot.com/ai_job?id=51e1f189-6d91-4321-a6ba-07d4eb3cd8cd
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
+---
+v3: rebased on usb-testing, where patches 1 and 2 of v2 and the g_target
+removal are already applied. No functional change.
+v2: https://lore.kernel.org/all/20261123142513.204652-4-sst@poczta.fm/
+
+ drivers/usb/gadget/function/f_tcm.c | 23 ++++++++---------------
+ drivers/usb/gadget/function/u_tcm.h |  6 ++++++
+ 2 files changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index a3c4b62b3ad0..72acd2d998ec 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1730,6 +1730,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
+ 
+ 	tpg_instances[i].tpg = tpg;
+ 	tpg->fi = tpg_instances[i].func_inst;
++	opts->tpg = tpg;
+ 	mutex_unlock(&tpg_instances_lock);
+ 	return &tpg->se_tpg;
+ 
+@@ -1770,6 +1771,7 @@ static void usbg_drop_tpg(struct se_portal_group *se_tpg)
+ 		tpg_instances[i].tpg = NULL;
+ 		opts = container_of(tpg_instances[i].func_inst,
+ 			struct f_tcm_opts, func_inst);
++		opts->tpg = NULL;
+ 		configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
+ 	}
+ 	mutex_unlock(&tpg_instances_lock);
+@@ -2306,6 +2308,11 @@ static int tcm_bind(struct usb_configuration *c, struct usb_function *f)
+ 		mutex_unlock(&opts->dep_lock);
+ 		return -ENODEV;
+ 	}
++	/*
++	 * tcm_bind() only runs for an enabled TPG, and usbg_drop_tpg()
++	 * detaches the gadget before clearing opts->tpg.
++	 */
++	fu->tpg = opts->tpg;
+ 	mutex_unlock(&opts->dep_lock);
+ 	us = usb_gstrings_attach(c->cdev, tcm_strings,
+ 		ARRAY_SIZE(tcm_us_strings));
+@@ -2710,22 +2717,10 @@ static void tcm_unbind(struct usb_configuration *c, struct usb_function *f)
+ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ {
+ 	struct f_uas *fu;
+-	unsigned i;
+-
+-	mutex_lock(&tpg_instances_lock);
+-	for (i = 0; i < TPG_INSTANCES; ++i)
+-		if (tpg_instances[i].func_inst == fi)
+-			break;
+-	if (i == TPG_INSTANCES) {
+-		mutex_unlock(&tpg_instances_lock);
+-		return ERR_PTR(-ENODEV);
+-	}
+ 
+ 	fu = kzalloc_obj(*fu);
+-	if (!fu) {
+-		mutex_unlock(&tpg_instances_lock);
++	if (!fu)
+ 		return ERR_PTR(-ENOMEM);
+-	}
+ 
+ 	fu->function.name = "Target Function";
+ 	fu->function.bind = tcm_bind;
+@@ -2735,12 +2730,10 @@ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ 	fu->function.setup = tcm_setup;
+ 	fu->function.disable = tcm_disable;
+ 	fu->function.free_func = tcm_free;
+-	fu->tpg = tpg_instances[i].tpg;
+ 	INIT_WORK(&fu->delayed_set_alt, tcm_delayed_set_alt);
+ 	spin_lock_init(&fu->delayed_set_alt_lock);
+ 
+ 	hash_init(fu->stream_hash);
+-	mutex_unlock(&tpg_instances_lock);
+ 
+ 	return &fu->function;
+ }
+diff --git a/drivers/usb/gadget/function/u_tcm.h b/drivers/usb/gadget/function/u_tcm.h
+index cb3b99f76aa0..c882acba8d3d 100644
+--- a/drivers/usb/gadget/function/u_tcm.h
++++ b/drivers/usb/gadget/function/u_tcm.h
+@@ -15,14 +15,20 @@
+ 
+ #include <linux/usb/composite.h>
+ 
++struct usbg_tpg;
++
+ /**
+  * @dep_lock: protects @can_attach.
+  * @ready: true once the function instance has been given a name.
+  * @can_attach: true a function can be bound to gadget
++ * @tpg: target portal group associated with this function instance. Set
++ * when the TPG is created, before it can be enabled, and cleared after it
++ * has been detached, so it never changes while the function is bound.
+  *
+  */
+ struct f_tcm_opts {
+ 	struct usb_function_instance	func_inst;
++	struct usbg_tpg			*tpg;
+ 	struct mutex			dep_lock;
+ 	bool				ready;
+ 	bool				can_attach;
+
+base-commit: 7018748a0ac67b08688dee4b26d226952346d38e
+-- 
+2.56.1
+
