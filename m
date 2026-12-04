@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796349182;
-	b=p/9I7w0zttB5xJtHFVzRF7zHZV5lFr9NLAYt1Bo53ebhSu3I1FMEaUmJKban+QM80bsn
-	 Y/SF57eZURjxNoJDN5z7zdWMenBC2ZcdHMRqAT9E8jm1mDgzjHfzvA+/6T0GT+MFyetgZ
-	 uISHwfxuNnW9MU1NRKkxhDs6WAe4x0qfbyRLcdH/hte5/y6aERP/3S696cobERWk1OPdJ
-	 lBjwpRrLV9UFX6MeaDIQb04OwC3YXjWtkmy/GnV2ktUmJQ4J1eAUuAprSxx8WYWIucRgm
-	 QHn079nRz5Hqread8O4kBSRwUio2yhEBQEmpU7J2cyWv9LwkFDV8fMxr1cGETQPtg4A==
+	b=G4HFGR66u2uomM2XGXPzR/9o5sR3PaOQeP0vf5GUDfXcoAclri5knhTasziGMwx58A5v
+	 yj5ftkdny7NEcRdbXq+HGshUUvFj1p3Ucq4QF5UTS8Ur9yaQ1kZE8Rd8o3pOQ2onETF/F
+	 RRpaL0kfJqRdXgYrv+xovVw6qhxvvWUzqhv85wrVz5U1u/w2J7XdzIubGY+pK2L+DknNU
+	 h3PG2G47vCKV3nUOul23j4PmjzWyP+TACAqSEk4+9m4e/KaQpyy/UKMbJy1gl2Iw7xb4I
+	 h5f7nXg1rACuKwKx4Ulrhr9W9IytctJG0R27UjcuVpZzIsn5hoqC3W8GP4vrHZ0Virw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796349182;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dMRiO+DH6T/Zv1JPNhLpYYofJwaaHxuYjgqCPPINg9I=;
-	b=smLKVl5YSGie1SCfVwfjXMaPof6FY22iu7nO/XkQKstUzsJXpr4Wzlk17uJaWZjKY9nc
-	 LCRztw7P9DoLc3yqEcJyzG87nj+uJ8pRqcjAGc4Q83OuPkMXQYjKgSDWTu3wFh//uxdlL
-	 FA5UXlUHHDSVmb9u2td8+ny0D44k5KHwP1VcskFrCrU8G4Q+8o62dnSDLF/yE6XrBZ2U/
-	 d028abhIJ4sY95JkDtb2v/ib8IpOVL97cl6Gd3fX06l1nyURJgHQL0AY9hiZzEZarHeYj
-	 kYPothkKy5KnyQRnbzMRlGuXlMq14dnH9Uu+VwgCg/+GoLnpPJfwKXPojN5sRA2cZEA==
+	bh=cLZkRMj/ZcGGcAdA/utZ1SzRRhzEcyNsEqGrC/FQftU=;
+	b=zKEXS3P/64pG8I1R5UVb2a4+BStSvG4lADxP8fQujkHS9TRJIe4SVUju5sJ+tpxOg9SG
+	 fBdQxu4h+ZrYsCJjLKRPhVDM1Aqfek/bzD2NmdCGfsNpmiUr6MV/ozvatsG2gJxhhWTCn
+	 LcSnr2LJMNKglR8MiOfi8wu4b9hYp23G6HgAp7G5ssedJLD2BKys9iYe12cUeIthQnEA4
+	 1fHoGSX7PcymVIYYhD5pCpaGEXE77irD32O0vltsHkA3PTp+U9lh6A4Ru73tZUoenWTAl
+	 VJDS2xIbncHjtzS36R4zrsoPRNWcdiu5t2VCFre3cG/OIfACvtPVXRhBi9A/sTT6Dbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyLoD3Mf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsghNkmp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D3D606A322;
-	Fri,  4 Dec 2026 01:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC3B606A32F
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 01:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyLoD3Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0721F000C2;
-	Fri,  4 Dec 2026 01:53:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsghNkmp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CF41F000CE;
+	Fri,  4 Dec 2026 01:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349181;
-	bh=dMRiO+DH6T/Zv1JPNhLpYYofJwaaHxuYjgqCPPINg9I=;
+	s=k20260515; t=1796349182;
+	bh=cLZkRMj/ZcGGcAdA/utZ1SzRRhzEcyNsEqGrC/FQftU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VyLoD3MfWRQG4pAj4hTzeRlxZHZrK/dC2pvhRpHlp3rSLHqdXmMAiFLpoJj3xnv3q
-	 xkV/Cy7bAvnLJ1H5mhpclrPEA27EK1P3Sqg7BwXyTKESy1u6tCK/GqrYBDyuwS9DMp
-	 DMuPom370m3f8GeoZ+xeoWxOaFOQxR+KamskG4GPwCzjLKXW08QuOB1h/3QemptSmc
-	 O4ZmhsHEJDvYoJepdzwH9pwOXUqZdCDtLghuqe59zYwWjslhpdobLfVWHFJp2ajRl+
-	 7qHV24glV7jilCb2YBbDLKOt6f3GbYehCzJBBYssuHozoxOOu/KS1OMBCC7Co67tH9
-	 B4s4YtE5ynMkw==
-Message-ID: <sashiko-outbox-248917@kernel.org>
+	b=SsghNkmpxhiwUBcP0WPXV8R7vrclVD2joWeKgYQn1ldnM9WzBGflpibnCBsWBie8s
+	 DCJypQHuPdKYHZqOksNIlO6F8XyUElCbKiQMmOHBISD+x1RD7LOI1PjKoI3nWWbNTM
+	 UTv9N2OAXikGxQKRBmdMmnBpnXDtTBOlXFDgjiMnanpkk+ewiLTfECKiCcN7dD9j6U
+	 PMowDdZFGziGP6wAIvJh7j5qDwClchuL6xoJDltc+3MSHQNiAyX7ISGe9ECDAMbokW
+	 s/39N6T9+CVs/sR9NeBwJqkoHa+gYgbMXFsq5KWmRughnPVXKcvhq8QtLwDRzU2q/a
+	 V0p74OYVlXCbw==
+Message-ID: <sashiko-outbox-248918@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/6] usb: gadget: udc: crg: Add hardware definitions
- and structs
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Petar Stepanovic" <pstepanovic@axiado.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-2-d5ff04febd4d@axiado.com>
-References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
- <20261203-axiado-ax3000-usb-device-controller-v8-2-d5ff04febd4d@axiado.com>
+To: "Jameson Thies" <jthies@google.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261204012637.2469388-1-jthies@google.com>
+References: <20261204012637.2469388-1-jthies@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Fri, 04 Dec 2026 01:53:01 +0000
@@ -63,127 +62,136 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] usb: gadget: crg: TRB tracepoints leak stale tail bytes and
-  format eagerly
-- [Medium] usb: gadget: crg: crg_udc_ep_clear_enabled() directly mutates
-  usb_ep.enabled
-- [Low] usb: gadget: crg: commit message omits tracepoints, debug
-  helpers, MAINTAINERS
+- [High] usb: typec: ucsi: UAF in ucsi_connector_change() on
+  re-registration
+- [Medium] usb: typec: ucsi: 2s EC IRQ stalls in gaokun_ucsi_notify()
+  during init
+- [Low] usb: typec: ucsi: missing smp_mb() between connector publish and
+  read_cci()
 --
 
-commit d339b40b5ba3f303546cd716f68ba74376410e20
-Author: Petar Stepanovic <pstepanovic@axiado.com>
+commit 0cdc70b936d7ce3ae2f45a36f06d4808bd20f8c0
+Author: Jameson Thies <jthies@google.com>
 
-> usb: gadget: udc: crg: Add hardware definitions and structs
->
-> This patch introduces the hardware definitions, register offsets, and
-> fundamental data structures for the Axiado AX3000/AX3005 USB Device
-> Controller driver.
->
-> Co-developed-by: Krutik Shah <krutikshah@axiado.com>
-> Signed-off-by: Krutik Shah <krutikshah@axiado.com>
-> Co-developed-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-> Signed-off-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-> Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
-> Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
-> Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
+usb: typec: ucsi: Enable notifications before registering connectors
+
+This commit enables UCSI notifications before registering connectors in
+ucsi_init(), deferring the publication of ucsi->connector with
+smp_store_release() until registration finishes and gating early events
+in ucsi_connector_change() on ucsi->connector being NULL.
+
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 9e453d216c169..3c51d1da256ef 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -1561,7 +1561,9 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 nu=
+m)
+>  {
+>  	struct ucsi_connector *con;
+> =20
+> -	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE)) {
+> +	/* Pairs with smp_store_release() in ucsi_init() */
+> +	con =3D smp_load_acquire(&ucsi->connector);
+> +	if (!con) {
+>  		dev_dbg(ucsi->dev, "Early connector change event\n");
+>  		return;
+>  	}
+> @@ -1573,7 +1575,7 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 nu=
+m)
+>  		return;
+>  	}
+> =20
+> -	con =3D &ucsi->connector[num - 1];
+> +	con =3D &con[num - 1];
+> =20
+>  	if (!test_and_set_bit(EVENT_PENDING, &ucsi->flags))
+>  		schedule_work(&con->work);
+
+[Severity: High]
+Can this trigger a use-after-free on ucsi->connector when a UCSI device is
+re-registered?
+
+ucsi_unregister() frees ucsi->connector with kfree(ucsi->connector) without
+setting it to NULL.  Drivers such as pmic_glink_ucsi_register() reuse the
+same struct ucsi across ucsi_unregister() and ucsi_register() during PDR
+recovery.
+
+Because ucsi_init() now enables connector change notifications before
+registering connectors and updating ucsi->connector, a connector change
+arriving during ucsi_register_port() loads the dangling pointer and calls
+schedule_work(&con->work) on freed memory.
+
+Clearing ucsi->connector to NULL in ucsi_unregister() before freeing it
+would close this.
+
+> @@ -2126,22 +2128,6 @@ static int ucsi_init(struct ucsi *ucsi)
+
+[ ... ]
+
+>  	/* Enable all supported notifications */
+>  	ntfy =3D ucsi_get_supported_notifications(ucsi);
+>  	command =3D UCSI_SET_NOTIFICATION_ENABLE | ntfy;
+> @@ -2151,6 +2137,17 @@ static int ucsi_init(struct ucsi *ucsi)
+> =20
+>  	ucsi->ntfy =3D ntfy;
+> =20
+> +	/* Register all connectors */
+> +	for (i =3D 0; i < ucsi->cap.num_connectors; i++) {
+> +		connector[i].num =3D i + 1;
+> +		ret =3D ucsi_register_port(ucsi, &connector[i]);
+> +		if (ret)
+> +			goto err_unregister;
+> +	}
+
+[Severity: Medium]
+Does keeping UCSI_CCI_CONNECTOR(cci) latched during ucsi_register_port()
+cause repeated 2-second EC IRQ stalls on Huawei Gaokun hardware?
+
+Because ucsi_connector_change() drops early events without acknowledging
+them while ucsi->connector is NULL, UCSI_CCI_CONNECTOR(cci) stays non-zero
+across every command and ACK in ucsi_register_port().
+
+In drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c, gaokun_ucsi_notify() runs
+inside the IRQF_ONESHOT EC IRQ thread and calls
+gaokun_ucsi_handle_no_usb_event() whenever UCSI_CCI_CONNECTOR(cci) is set.
+
+That waits in wait_for_completion_timeout(&port->usb_ack, 2 * HZ), masking
+EC_EVENT_USB and UCSI completions.  On timeout, gaokun_ucsi_usb_notify_ind()
+sees !uec->ucsi->connector and returns early without completing
+port->usb_ack, so every remaining command and ACK stalls the EC IRQ for 2s.
+
+> +
+> +	/* Pairs with smp_load_acquire() in ucsi_connector_change() */
+> +	smp_store_release(&ucsi->connector, connector);
+> +
+>  	mutex_lock(&ucsi->ppm_lock);
+>  	ret =3D ucsi->ops->read_cci(ucsi, &cci);
+>  	mutex_unlock(&ucsi->ppm_lock);
 
 [Severity: Low]
-This patch also adds the ftrace tracepoints in crg-udc-trace.h, the debug
-decode helpers in crg-udc-debug.h, and the MAINTAINERS entry, none of which
-are mentioned in the commit message.  Could the changelog mention those
-additions as well?
+Could a connector change event still be lost between publishing
+ucsi->connector and reading CCI on weakly-ordered ACPI systems?
 
-[ ... ]
+An uncontended mutex_lock() fastpath only provides acquire semantics, so
+the release store to ucsi->connector does not prevent a later load from
+reordering before it.  In ucsi_acpi, ucsi_acpi_read_cci() does a plain
+memcpy() from cacheable RAM and ucsi_acpi_notify() does not take ppm_lock:
 
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-trace.h b/drivers/usb/gad=
-get/udc/crg/crg-udc-trace.h
-> new file mode 100644
-> index 0000000000000..672a719a041bb
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc-trace.h
+CPU0 (ucsi_init)                    CPU1 (ucsi_acpi_notify)
+smp_store_release(&ucsi->connector,
+                  connector)
+mutex_lock(&ucsi->ppm_lock)
+  /* acquire only; no smp_mb() */   /* EC updates UCSI_CCI */
+ucsi_acpi_read_cci()                ucsi_acpi_read_cci() -> sees change
+  /* reordered before store,        ucsi_connector_change()
+     reads 0 */                       smp_load_acquire(&ucsi->connector)
+                                        /* sees NULL */  <-- event lost
 
-[ ... ]
-
-> +DECLARE_EVENT_CLASS(
-> +	crg_udc_log_trb,
-> +	TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-> +	TP_ARGS(udc_ep, trb),
-> +	TP_STRUCT__entry(__string(name, udc_ep->usb_ep.name)
-> +				 __field(struct crg_transfer_trb *, trb)
-> +					 __dynamic_array(char, decoded,
-> +							 CRG_MSG_MAX)),
-> +	TP_fast_assign(__assign_str(name); __entry->trb =3D trb;
-> +		       crg_udc_decode_trb(__get_dynamic_array(decoded),
-> +					  CRG_MSG_MAX, trb);),
-> +	TP_printk("%s: trb %p, %s", __get_str(name), __entry->trb,
-> +		  __get_str(decoded)));
-> +
-> +DEFINE_EVENT(crg_udc_log_trb, crg_udc_queue_trb,
-> +	     TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-> +	     TP_ARGS(udc_ep, trb));
-> +
-> +TRACE_EVENT(
-> +	crg_udc_event_trb, TP_PROTO(struct crg_event_trb *trb), TP_ARGS(trb),
-> +	TP_STRUCT__entry(__field(struct crg_event_trb *, trb)
-> +				 __dynamic_array(char, decoded, CRG_MSG_MAX)),
-> +	TP_fast_assign(__entry->trb =3D trb;
-> +		       crg_udc_decode_event_trb(__get_dynamic_array(decoded),
-> +						CRG_MSG_MAX, trb);),
-> +	TP_printk("trb %p, %s", __entry->trb, __get_str(decoded)));
-
-[Severity: Medium]
-Do crg_udc_log_trb and crg_udc_event_trb leak stale tail bytes into raw
-trace records?
-
-Both events reserve a 200-byte dynamic array and fill only a short
-NUL-terminated prefix via scnprintf() in TP_fast_assign().  Neither
-perf_trace_buf_alloc() nor ftrace zeroes the event body, so the trailing
-bytes expose stale prior tracepoint data to raw readers like trace_pipe_raw.
-
-Calling scnprintf() in TP_fast_assign() also adds formatting overhead on
-the hot enqueue and IRQ paths, bloats each record to 200 bytes instead of
-8, and prevents numeric filtering.
-
-Since crg_udc_decode_trb() and crg_udc_decode_event_trb() only read dw2
-and dw3, recording those two u32 fields and decoding in TP_printk() with
-__get_buf(CRG_MSG_MAX), as crg_udc_portsc does, would avoid both issues.
-
-[ ... ]
-
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc.h b/drivers/usb/gadget/ud=
-c/crg/crg-udc.h
-> new file mode 100644
-> index 0000000000000..d6cc8641be28d
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc.h
-
-[ ... ]
-
-> +/* Keep usb_ep_disable() in the driver until the last giveback returns. =
-*/
-> +static inline void crg_udc_ep_clear_enabled(struct crg_udc_ep *ep)
-> +{
-> +	if (ep->nuking)
-> +		ep->clear_enabled_on_nuke =3D true;
-> +	else
-> +		ep->usb_ep.enabled =3D false;
-> +}
-
-[Severity: Medium]
-Should crg_udc_ep_clear_enabled() be clearing ep->usb_ep.enabled directly?
-
-struct usb_ep.enabled is owned by the gadget core in udc/core.c.  Clearing
-it inside the UDC driver makes later usb_ep_disable() calls return early
-without invoking ep->ops->disable(), and causes functions like f_ecm to
-skip teardown such as gether_disconnect() in ecm_disable() and leak request=
-s.
-
-Writing ep->usb_ep.enabled under udc_lock also races with usb_ep_enable()
-and usb_ep_disable(), which access ep->enabled without udc_lock.  Tracking
-driver endpoint state in a private field of struct crg_udc_ep instead
-would leave ep->usb_ep.enabled owned by the gadget core.
+On RISC-V 64 (where arch_cmpxchg_acquire() emits only fence r, rw), this
+reordering leaves the port in a stale state with the unacknowledged change
+latched in CCI.  Adding smp_mb() between smp_store_release() and read_cci()
+would prevent this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-axiado-ax3=
-000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204012637.2469=
+388-1-jthies@google.com?part=3D1
