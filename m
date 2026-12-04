@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350150;
-	b=sD3ndTeySNkYxsSwBJ71o8nVSJwixHIPeY4sQB6UJu21PrRSqO6yiTW6stfNdzpo80yW
-	 gnR4Wuc+CH+DGljgt0MiWoF5FC8PV3UZczdnFajz+FY7OCq8bkpUXi9PIKx/3y9RqI8Fg
-	 rUhL+G0uIXVVLwWgzxd7LsHCUYPqBHRXd9dKr2+JkF8N8x/gr1CisPKWa2/azGd113S2R
-	 xxGG/l/Dcmx4K0oFP+3DaecGFtse00po7ssvzY+6Cr4nXK8NOK2ZSGg/qkPYVgfkA/Pko
-	 27UYSH6xSc0c9hiw7JQJ+OFVDa3P05x/toRLqTYMDr301GZHVjubmnCN3pI5b9nUpFQ==
+	t=1796350722;
+	b=ZaQfTPR5y+GOPsEQx4M5f0blw5ixUq5S+K71XOpvVMZDyBkhKOl4FScPMkS+6vYZY7B7
+	 MjLB8DT1u0SPsQnWI7CaKvXvBmmKxqSo0dmG03g0BjjwUw+t5c3tMgpFfBQt+ZMvzlzDE
+	 lkT7VaaOMLi0ee8mc2ht6M0dNNjSNgM6FYaMpYDlhigvEeLudSzZFJDfo55YGEUxhklId
+	 F5USBQqesItzS9CagrBvYRlSX2zslvw7p5PJGDXaJbRZX5U7DOHcM95UcAvUKPE3eVYjZ
+	 hPI/C/HzszW16uPO3f6GKEogG24FZY9wyixG6NMGOfbT2hEKYAV7kWi4MGPIQyX8kPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350150;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Dgcu4ASnRiWgqQRaoYnmTXUybLr9mwAYv0+mi7qHs6s=;
-	b=xD19R1oy0XjNb6RLUIomvXqh1gF9HkFM+vn+2Vo3m5C+a4sx6YtydYBwhvF7IZwpKTm0
-	 eAneT49zMF8/OheXKAg7NxAP6oVSjzPzR6+PLdX8cUU4fTSemcuiQ7awzSZ8QGtUr347f
-	 jsA6H4nsTOWLAhG4AWrt+kHQ94kBPttnd0g79HQwWxTemOFS2q8ZSVq6l/r90oF2ymd1n
-	 HoUfHc8BHJ+eJYtv7ODcH6A9dfJq2vIe51gK1md47MDOjRdlyn8lC6uGcsyq1MrMflfNz
-	 gDGbOQF+GG514VQby0CScfB9+127MoMM2u8l59H/cBX34DslQ5jyN4YuUhaJPW45C6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350722;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ukxOD9rG2M/ILrR5oZptBbV3SZu9XUDBX8kLqAxIXT4=;
+	b=KISag/MsQHuInZI4qK7jUwFMsOucusi19BrmmSdl45CmhmZMyhnArEPPvHngalkVKIRE
+	 fzd3dHBzN+vC7eOk8zt6LivH6Kkyc5z8P0RW8c6r7TCYsH1h6KVkbWh2qZetXX7K4uzNf
+	 HyH3mJKAnnlaOCLeN8E3/kDZxrhD3VOpIa2yw7zDyfFY/kbbyNFhjbgocHdlw23ubO6n8
+	 NACDc12KEKRoYHuC2Qw+/bnb7ZMZqp64edIKKSi61FzlWzbh0CpMS/FnIYa2HZ9r3giF9
+	 MXJxuLYcZ+9tLyIbUSkYER9yadmoK575bNUCqwMgD1oe1VwJaFKWDsH24G1k/zkpPww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbqZDM+b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RCFWvGYh;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04F6606A322
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 02:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EBE606A333
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 02:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EBE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbqZDM+b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767771F000CE;
-	Fri,  4 Dec 2026 02:09:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350149;
-	bh=Dgcu4ASnRiWgqQRaoYnmTXUybLr9mwAYv0+mi7qHs6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KbqZDM+bEh+oX2fQiRNEoJGXl6+cGawWd5Oqlg+Vc5YgQBud9yLm0ckUS+LepxghY
-	 rmgGGULoYmp4nyQ3QC6v5axFL8y5VA8hBV4UYe7fl5NXK+XiQZu+TjIxPzvJTtwdTj
-	 1Eim4n5IWeqsxGn2v7r1tFRkmZO3Wo/Z66IRarf6yvj6h949tgAdrFRuafFkI377u1
-	 aK4K/ettvLjZwn0SMYMqTo+M0GWjnlP15cNgvX0bRHwr5jjlTF+8OyN+UTRdMjlmYc
-	 b3emC2xZ7KHFgneu+77QC4APq1fvfx0wnRBRupPlJW8ZasRVFSWyJR9EDGlN7q8zTj
-	 sxES+iw9vtrQg==
-Message-ID: <sashiko-outbox-248947@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: uhci: fix CONFIG_HAS_IOPORT guard in uhci-hcd.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengpeng Hou" <hppiscas@163.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179634977291.74470.11965497793381468974@163.com>
-References: <179634977291.74470.11965497793381468974@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:09:09 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RCFWvGYh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uk
+	xOD9rG2M/ILrR5oZptBbV3SZu9XUDBX8kLqAxIXT4=; b=RCFWvGYh/UZGoPTRVr
+	cpCdqhuVNBcNtdXdsrC3Ip70OBlLf/8vxL7aZ50QlyJneSWN7X7b/uo2f1GMguqH
+	ndy6T6kvfW+Mo4J2kCBfcG1Ph/jlaPdLVIqnV3TbnVRpnML8sEWbvFOhjx8VJm5P
+	bq6UqADkSzatp1Qh6U0VhzhTc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD371fZIhJr7pazMQ--.32873S2;
+	Fri, 04 Dec 2026 10:18:02 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Rikard Falkeborn <rikard.falkeborn@gmail.com>,
+	Oliver Neukum <oneukum@suse.com>
+Subject: [PATCH] USB: cdc-wdm: use IS_REACHABLE(CONFIG_WWAN) for WWAN integration
+Date: Fri,  4 Dec 2026 10:17:59 +0800
+Message-ID: <179635067938.74470.13828888520339747814@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,22 +60,55 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD371fZIhJr7pazMQ--.32873S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFy3tF1kKr1rCw1kWFyUZFb_yoW8Aw1rpF
+	s5KrW8Cw4xGFWrJ347AF13ua4fuws3Wa42qry7Gw10vFyrZrWY9anrKa4FqryDJr1xGw4S
+	vFW0yw1qqFW8CrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRySoPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rse5msSItv8NwAA3F
 
-> In a UHCI build supporting both PCI and non-PCI host controllers, the
-> register-access helper tests HAS_IOPORT instead of CONFIG_HAS_IOPORT.
-> This prevents selection of the port-I/O path even for a PCI controller
-> with an I/O base.
->=20
-> Use the actual configuration symbol, as the companion code already does.
-> Keep MMIO for the non-PCI case.
->=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: dc54ce3e603b ("usb: uhci: handle HAS_IOPORT dependencies")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+A modular CDC WDM driver skips its WWAN port integration when the WWAN
+core is also a module. Both components are linkable in that combination.
 
-Sashiko has reviewed this patch and found no issues.
+Use IS_REACHABLE so known port types can register with WWAN. Keep the
+checks for unknown types and unsuccessful registration.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179634977291.74470.=
-11965497793381468974@163.com?part=3D1
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 89212e160b81 ("net: wwan: Fix WWAN config symbols")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The earlier IS_ENABLED proposal did not distinguish a built-in WDM
+consumer from a module-only WWAN provider. The subsequent fix changed
+the symbol name, but a test for the built-in form still excludes WWAN=m.
+https://lore.kernel.org/r/20210929132143.36822-2-rikard.falkeborn@gmail.com
+
+The patch was prepared with Gemini and revised with Codex assistance
+(Assisted-by: gpt 5).
+
+Built cdc-wdm.o on x86-64 with GCC 11.4 and W=1. With USB_WDM=m and
+WWAN=m the WWAN port creation reference was absent before and present
+after the fix. With USB_WDM=y and WWAN=m it remained absent. No modem
+was exercised.
+
+ drivers/usb/class/cdc-wdm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 7556c0dac908a5c2e63eaaa03411579a660f242a..e0b881cb0fc7c599dc7cf3c82c5d13da17ef362f 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -822,7 +822,7 @@ static struct usb_class_driver wdm_class = {
+ };
+ 
+ /* --- WWAN framework integration --- */
+-#ifdef CONFIG_WWAN
++#if IS_REACHABLE(CONFIG_WWAN)
+ static int wdm_wwan_port_start(struct wwan_port *port)
+ {
+ 	struct wdm_device *desc = wwan_port_get_drvdata(port);
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
