@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364327;
-	b=EPmeb5jyEupilb+ug3iiucdj3/LdyFa/Rizi8yJdoqTuNfzMHEzz+iE5FcAWzHVm4+Cj
-	 +OrvgQModE+VfPbwslK/RD2I8Zz+qHcsENl5j4TnWG0dLpIwapaMGZEaPPu552V5HgYkE
-	 kru979DjoLanPGiLrpMSMFhIhW9D2Fw8fmeJeEgpu26x89cP8UpwGPlNWKLB45GOiuwVf
-	 c0vjO+UhbWlUMSwXn1M3+KH45SenNoLoLDOlNtHk4bA4ACi5B1VK2RFHd8ApBncbFAvcC
-	 eTe5z8rJu/Ua/OwOI4qXDJQrl6vajB//9YcwzMdptmYXhgm8yqhZ5ZHI8C5W48yG7cw==
+	t=1796365336;
+	b=hx3l8BmuDhuppm8/X2xFHDybMCzoh6lN08vw6UyPIkHngWB0p/U/YTzrE/eXoDtLO2Of
+	 bBt+YAfTVtfQrjQMsLmSoBlvuCcOgoPkacgyJTiyIk4z8HjM+t+axkSPkopX2mKny7lEJ
+	 3A/j7vj1Vv2sDU0e8ft1Dgqph4wv1hOc2gtObE01gZFaGYJEahha754Tubx3fB+khwnkP
+	 QGtYfSJnK45RDyJRWRRZKhUxtppt+2B57mR5MYLDsd0x9QCDqYBuKZuObvtEtC3PHpPx0
+	 dv8WzzwAeXipWpZB+aWFIy0/doHONvyZ139u2PJY9Ie0/dUt0yobjGTY7+nPPjUIpBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364327;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=L16Iku3jTSMrTQ/BO4PooA/O9l5c0RH4J9OFoBPOCJM=;
-	b=t+Mp6bvdLghA9FG0OJVMSYFsLd/TvXZlat6zca1dQvoTB+oTZjByfvY3BEtKWCAMCqgI
-	 kCphhswi+37HhnoS2VDFuWInuRi8nuXzJuwd5UqASdlXh9FsFWbacIIZCsBB0kc8w7+vG
-	 1VZZgQnCVhzZrWNp20vMzK0+DbtS+tYO6cL0J8iZNXsZLohnlnw/vw5qLxMMNKZIHATWH
-	 YMhUOpzUjndlHyFnbZIkHkAUFQuzhV4CMT7SQwXBmlC4okEnQdliz8fyXF69qvSzZKQ79
-	 idc6yPcY9bGAnUx4FjPxZJQ2kazOeMwSO/Xu1TwzDPSiYrwpj27wBGcr2qVyqMPSjbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365336;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=K8PZmlD+2mVrrxB9TG5R9VPnOT176stTDt4CcsVDPc0=;
+	b=gGGQ/xyzdX1k7plkpmnZI1GUyLJINWs+3JfiUWqA57TrjXCHn+yZ1IMeIEAznIcaR6UZ
+	 MNzDibwKasVwlzKEZdFPej/Za0YndFrdPGKZBfWwqSUYG+TVoP96VqD/ZPOy5en00TENn
+	 oeH/tHHRoqlgiYAQUAp04obJlXom91bMNMN+JZ6y3W9ylbr3RzNuk6UX6OjRn0E/0G6Wb
+	 XlR7deNzxk0503mj7JPXSdnp/UY2V6f4FX2zSwF7iLWv5KpEC7Aihe1+WhRQ4TzY9K+Uz
+	 metrlief1xK4PinnaGnwq3j2WqG4f+tlIBLur12XE6sl8lkJACucDc4YjMPHHTyIElw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUfYATsE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OMRGYzdA;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFEC606A322
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 06:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5457606A32C
+	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 06:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5457606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUfYATsE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456721F000C2;
-	Fri,  4 Dec 2026 06:05:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364327;
-	bh=L16Iku3jTSMrTQ/BO4PooA/O9l5c0RH4J9OFoBPOCJM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RUfYATsE5zMQm63DIywVP8QBDyGmlL0GLQyPK5IIvH0wJ1jv4INydwi0eRdRV6WMe
-	 Ih+1ynEwtfWpTpi8J22qojz7LA27rAttT4WPvGFIzPM3CIwvEvjItIf5ogN7oA1T8n
-	 b+ex/YQb9xrH3Ewj/VoY8EJoHTMDHEcFZGskc0QXAPOHRXT0uTUbWRXKx2mSu83QAD
-	 4z2V3orqw7lbqrcp7h2ZP27PqS5g19dlD5CDJavK93gS6YqInoNVsSVNJjhxUpWbqw
-	 37mYSg6qJCBdDKCcqXySdPuc97sMt/9faUFfhLqMJGdR6XSVPNrJyvtB6JK65+YFv1
-	 I/Bq+qk0CM4WA==
-Message-ID: <sashiko-outbox-249181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v2] usb: gadget: f_fs: fix use-after-free of
- ffs_dev in ffs_free_inst()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Palla Raghunath" <raghunathpalla.0209@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261204055346.42890-1-raghunathpalla.0209@gmail.com>
-References: <20261204055346.42890-1-raghunathpalla.0209@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:05:26 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OMRGYzdA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=K8
+	PZmlD+2mVrrxB9TG5R9VPnOT176stTDt4CcsVDPc0=; b=OMRGYzdAxtuVSQlgY6
+	KTuHrw/pToAXMPRUHym7PdhLrRUbCL2LxwjDNN+PHsq2cZ/MMgFiJTKNEN/omw1O
+	IJxTyA7fTlxuNkq6Z2piAqw5tZZ/jFqcayTqrmNtxGrD7gPLdDFCNUbjZSO6uhsA
+	8W54kfvdTHoLBxrCQV92hxFzU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3X+ytWxJruODoNA--.25569S2;
+	Fri, 04 Dec 2026 14:20:30 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	jiashengjiangcool@gmail.com,
+	shuangpeng.kernel@gmail.com,
+	christophe.jaillet@wanadoo.fr,
+	yun.zhou@windriver.com,
+	zzzccc427@gmail.com,
+	nab@linux-iscsi.org,
+	balbi@ti.com,
+	bigeasy@linutronix.de
+Cc: linux-usb@vger.kernel.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH] usb: gadget: f_tcm: Free data buffer on read queue failure
+Date: Fri,  4 Dec 2026 14:19:52 +0800
+Message-Id: <20261204061952.1513011-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,76 +67,46 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X+ytWxJruODoNA--.25569S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtry8KFy5Zr1rCr1kZrW7CFg_yoWkJwcEgF
+	4F9r17Gr4Ykws0gr4UK3y3Ar47Gan5ZFn7WF4vgFy3CFW7X393Awn8Zrn5Ca4UZr4xGryD
+	C3s3tasI9w1xJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUj0zutUUUUU==
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7Q9hAWsSW69EtQAA3+
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: gadget: f_fs: __must_hold() fails without ffs_dev_lock()
-  annotations
---
+uasp_prepare_r_request() may allocate a data buffer. If
+usb_ep_queue() fails, uasp_status_data_cmpl() returns
+without doing cleanup, resulting in a memory leak.
 
-commit 6c427f29e02317dd1e9434249fd97f907aa55e3c
-Author: Palla Raghunath <raghunathpalla.0209@gmail.com>
+Jump to the existing cleanup path to fix this.
 
-usb: gadget: f_fs: fix use-after-free of ffs_dev in ffs_free_inst()
+Found by a self-developed static analysis tool and
+compile-test passed.
 
-This commit splits ffs_release_dev() into a lockless _ffs_release_dev()
-helper annotated with __must_hold(&ffs_lock) so ffs_free_inst() can release
-and free opts->dev under a single ffs_dev_lock() critical section.
+Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+ drivers/usb/gadget/function/f_tcm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
-tion/f_fs.c
-> index 59afa7f2bce45..87befbca7af51 100644
-> --- a/drivers/usb/gadget/function/f_fs.c
-> +++ b/drivers/usb/gadget/function/f_fs.c
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 9e6d4f39900a..7f520137d966 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -682,8 +682,10 @@ static void uasp_status_data_cmpl(struct usb_ep *ep, struct usb_request *req)
+ 		if (ret)
+ 			goto cleanup;
+ 		ret = usb_ep_queue(fu->ep_in, stream->req_in, GFP_ATOMIC);
+-		if (ret)
++		if (ret) {
+ 			pr_err("%s(%d) => %d\n", __func__, __LINE__, ret);
++			goto cleanup;
++		}
+ 		break;
+ 
+ 	case UASP_RECEIVE_DATA:
+-- 
+2.25.1
 
-[ ... ]
-
-> @@ -4372,10 +4374,12 @@ static int ffs_acquire_dev(const char *dev_name, =
-struct ffs_data *ffs_data)
->  	return ret;
->  }
-> =20
-> -static void ffs_release_dev(struct ffs_dev *ffs_dev)
-> +/*
-> + * Same as ffs_release_dev(), for callers that already hold ffs_lock.
-> + */
-> +static void _ffs_release_dev(struct ffs_dev *ffs_dev)
-> +	__must_hold(&ffs_lock)
->  {
-> -	ffs_dev_lock();
-> -
->  	if (ffs_dev && ffs_dev->mounted) {
->  		ffs_dev->mounted =3D false;
->  		if (ffs_dev->ffs_data) {
-> @@ -4386,7 +4390,12 @@ static void ffs_release_dev(struct ffs_dev *ffs_de=
-v)
->  		if (ffs_dev->ffs_release_dev_callback)
->  			ffs_dev->ffs_release_dev_callback(ffs_dev);
->  	}
-> +}
-> =20
-> +static void ffs_release_dev(struct ffs_dev *ffs_dev)
-> +{
-> +	ffs_dev_lock();
-> +	_ffs_release_dev(ffs_dev);
->  	ffs_dev_unlock();
->  }
-
-[Severity: Low]
-As reported by Greg Kroah-Hartman on v1 [1], does __must_hold(&ffs_lock) on
-_ffs_release_dev() work with the unannotated ffs_dev_lock() wrapper?
-
-Both ffs_free_inst() and ffs_release_dev() acquire ffs_lock via
-ffs_dev_lock() and ffs_dev_unlock() in drivers/usb/gadget/function/u_fs.h,
-which lack __acquires(&ffs_lock) and __releases(&ffs_lock).
-
-Clang context analysis does not infer locks across inline functions, so
-CONFIG_WARN_CONTEXT_ANALYSIS_ALL=3Dy triggers -Wthread-safety-analysis
-warnings (or errors under CONFIG_WERROR=3Dy) at both call sites and in the
-wrappers.  Annotating ffs_dev_lock() and ffs_dev_unlock() would fix this.
-
-[1] https://lore.kernel.org/r/2026112029-depletion-small-f290@gregkh
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204055346.4289=
-0-1-raghunathpalla.0209@gmail.com?part=3D1
