@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393035;
-	b=NyueZh/PCuUBBm6makLthyj78UHhTgvlhDGcDF3NM95eRixq/VRaUC8stEA/cfX4jYtl
-	 Vag3vtjtt6fF/T5tnhwOQrYG2nu0bv1H94ak2tWk4uLzwNwHZInxwfAGYozeKhv496uU9
-	 clDIFcyYaqs+ps0Q5fPJg0E0CWW/XPekx+vi143AghGVbQlBLi/ZpAzDT0EAxyb/9jIMC
-	 H6vN9zFoOJtjLTimaoCRVUqxtPp3X1CfMfaFochHCaShmJpXzo4fYI4WUb/mYe84EFG0D
-	 hQgyLbIn4VbfrW/2SHbLiTVuSrskKUoyz73dP2a9sPzM3yP4tNBrGsOq9+Qje1HVvDA==
+	t=1796393156;
+	b=HRI9TsgQy+rtIz0NN6hv6xJhXATvdSrgu84uwYoYuLcraOhDIHpk5NjGrm1HoGRnrkOc
+	 ipOR+bwCQ5u3cSK7XhR2yurPiZ+54EG/POniR5TpSynSsHv6qflyuEq7b9n4VF/PHuOoa
+	 KmPFty0zFy9rr81HIIvS0NZ2OLPHdEJpere+FqcOfvEvgBhSylH+o2BXrmynM2Bthjd3r
+	 3vDKQ2x6vnxq2l7rUnRX9vVXmueYb75UJLeVvAGNohxEJZCqelGwwuWRPUsd6Ha/0oNZu
+	 P+sFC7ym2spiBpO/WOA6K8CL21Pflt3dUPwJ8OtRPDyZarKEvr1jkqDM6wEZgAZ3LAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
-	 Content-Type;
-	bh=gIho9HSfl4yDa1psi9BGvCyMhZa2eq0GbDZYVDzqQkc=;
-	b=MV2Yf958FVZFSuTfXmuSFHh5kQ5ftPOTxqGI067tjEypCgg7S9AK01Bdt76kL+8IuH8l
-	 mQw1oV5KlzGdRDosy/TyNHzXdyGTxZRqBov68opnskY4CN+X1UujuM+WXJoikFbLdJZIc
-	 2ariTctWOMq6gWHVsV31xSixMqkC4yHrKE2xzbO1+EECUvQXLA13/jl4EfW5GfaHDd9HQ
-	 o1K7ajJsTXNdIn70rSAS//vt4tHMLBBue9NF+uEdHEGaqPr3P29opG4EaenSPi2m+iCkP
-	 1u31EzmUqBRpMr9XGc9oJKZUK5zzJiyW+YY8HHCF6K+FdE5g+MxbVpjbgZ1aJsUfV9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393156;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
+	b=Iw2605diQHC0fSvtfdt8aDcU83U/9w4r2A6afdZSg0Wslv8cqlT/9VrtmGKGsq/BoGhf
+	 h+U3xEKMHyBoCUazWpTNvoaUZmKM3Jb2IXCfQkMfFFqtG1EaK9BS0gHepTSLXEcw8wCTb
+	 x+MbsouzuaBlFsg/8v+HIyMkqtMYAUDwP5zgqcGU/3/crhdJreRPB1J3BBtXE85gc4vIp
+	 NCt27RYYq2P3+ylOXGgWEH3F6+V/GsoBMdrlcBwhtJJ7VM9cfSrLje1cZ5QPrvHY3/3SF
+	 JmU/F25sOLEd7/yVsuHhol6WRUw25ILPnqe8YpHUWujUyu3UmcBhe3+XwOzw8cXdRnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kyletso.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="QMbczsy/";
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5731C606A332
-	for <linux-usb@vger.kernel.org>; Fri,  4 Dec 2026 14:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5731C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kyletso.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA883606A333;
+	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QMbczsy/
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b69d1f2a18so865693b3a.1
-        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 06:03:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796393034; x=1796997834; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gIho9HSfl4yDa1psi9BGvCyMhZa2eq0GbDZYVDzqQkc=;
-        b=QMbczsy/YfEnslwAn4kfwngDlnRuNCLVnU2b0rl6p7GDPimVsgmPIb/jefIZnI41QH
-         NHNQe81TfKsOmdcnw22G9jnSiSZ8Jyxbk4kgsuQj/2tJs6isTTWUBTBtZtOoio4TnsZ2
-         2qtpDgPkcUNzmHha1y1kjyYz7FjBc5qgyG/irAKmH4e7BSnHT8edcVNacgRZbuLcL1bK
-         fOs8Vp/uEwCwwOdnsZyCKjouOo+qA1aw8iV8CQZGKz9T6M/FWqZrxuHkS7CyrSrSznfJ
-         mJJAkCuIxumsMZheDJkGMRx6C4YNBO66ysBB77x3Gf9O+Xqff3cxh1TJth0laIGb/Ih8
-         5eDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393034; x=1796997834;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gIho9HSfl4yDa1psi9BGvCyMhZa2eq0GbDZYVDzqQkc=;
-        b=2Yw+1qCFTibPjey8azzeiu+STHJowzhczMYUCfpOcDv447g1jLdLX544ybgnjQRW4e
-         U3eVvDvz+X6yOixIcA9ityQuWn4qRMgQdbfarqKvq1UdhVMah1IFWiy6+1TggkyZSzuj
-         Jj5sbLJaPzpnEOpub9icftJE6qCd2S9GxtPhfklONLiq6n6ACxj3sTiPBV4wtd/CO5/A
-         KzWpYkMvp+rtwECQZExgFEhwAsQbJhuPXaBhz7wML4Tim1mJgXmfB9P6mErGZLIder0K
-         OUVDhEOYC7319jrD+QOAgE/mih6ngnfoeXffDz00sUu9vzS8/96o6C+lrdmYlTaFWKiv
-         wexw==
-X-Forwarded-Encrypted: i=1; AL+hErGMt9NsAD3imwOqwqA0zXa9WJXAuGgw/hvUqMLumwr4XIbjx13fkVjPQIjVqmfCZdECTEBnjRcyo3Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80oaf8WV8res7Cp1f0VgbZJn66ezKZdZD9INXyBTaDAATdP2BO
-	9P24ZhnPZlHvs5ygzHyhvGUkYm9hz2vub/jgegHR0alUsTGcHYEnMNEirYygPaAVRIN9hA+sd75
-	WNsoRY99CCw==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7932E1F00931;
+	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393156;
+	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JrPmgfmdLTNE+PvFcuAqVWhP7HWyXNAmfAu+W5PFOv4TnwY5grlSgjrzbtJAVtut0
+	 vfsS7C4z33qSyZniK57d3MorelgX0ERa9tUKi7DNa0voIeWFaqdgsQkidj7nGCtOyS
+	 R08Q0Uy5EwiSgHXUZntBRoH/aNmnh4IIUX18uWpgZMejSKwgGFW+dM7jKb3MAW2oFV
+	 d24WHJgPkf6jKcmqha84OsOp8rTHw7/n2fxbZIawmB7f+EOUFXkI4a5kvpE8Jbxyd3
+	 zsmigPDHGRHeJpJNoUwT5mAsR3MWm9S4vEM4BI/kvjPt04a56baW2dlY05Wq/V7se6
+	 w4s0+giF8wiKw==
+Date: Fri, 4 Dec 2026 08:05:55 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: David Virag <virag.david003@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH v3 2/5] dt-bindings: usb: samsung,exynos-dwc3: Add
+ Exynos7885 support
+Message-ID: <179639315477.2795845.674689062692338961.robh@kernel.org>
+References: <20261125145458.2594179-1-virag.david003@gmail.com>
+ <20261125145458.2594179-3-virag.david003@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,31 +65,28 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: from pfrg26.prod.google.com ([2002:aa7:9f1a:0:b0:89d:3267:4348])
- (user=kyletso job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:194b:b0:8be:8ef9:40e7
- with SMTP id d2e1a72fcca58-8dccc20b469mr3706435b3a.9.1796393034301; Fri, 04
- Dec 2026 06:03:54 -0800 (PST)
-In-Reply-To: <2026120344-remission-sixth-d367@gregkh>
-References: <20261013081549.2375441-1-kyletso@google.com> <2026120344-remission-sixth-d367@gregkh>
-Message-ID: <18ee11f26aa7ad63.3137322e32332e3138352e313333.3610cf.0000sendgmr@google.com>
-Date: Fri, 04 Dec 2026 14:03:54 +0000
-Subject: Re: [PATCH v1] usb: typec: tcpm: Fix out-of-bounds read of the pds
- and pd_list arrays
-From: Kyle Tso <kyletso@google.com>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125145458.2594179-3-virag.david003@gmail.com>
 
-On Thu, Dec 03, 2026 at 10:41:05PM +0100, Greg KH wrote:
-> Does not apply to my usb-testing branch, can you rebase and resend and
-> keep the reviewed-by lines?
 
-Thanks, Greg. Rebased onto usb-testing and sent v2 with both the
-Reviewed-by and Acked-by tags preserved:
+On Wed, 25 Nov 2026 15:54:53 +0100, David Virag wrote:
+> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
+> existing Exynos glue layer. It is also compatible with the Exynos850
+> variant. Document Exynos7885 compatible.
+> 
+> Signed-off-by: David Virag <virag.david003@gmail.com>
+> ---
+> Changes in v2:
+>  - Use samsung,exynos850-dwusb3 fallback compatible
+> 
+> Changes in v3:
+>  - Use an enum with the exynos990 entry to keep the exynos850-compatible
+>    entries together and keep code clean.
+> 
+>  .../devicetree/bindings/usb/samsung,exynos-dwc3.yaml          | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
 
-https://lore.kernel.org/r/20261204092129.3276973-1-kyletso@google.com
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Regards,
-Kyle
