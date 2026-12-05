@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453666;
-	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
-	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
-	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
-	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
-	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
+	t=1796455907;
+	b=U//8xmxPCI0xJ1RbjpY8Gn2YaNQRjHEi7f7KhkE9W1mbwmjfY8cj/a4HDXa6I1gpa+Vh
+	 vXTMb2q/HqZod/olXFJmLsuv++IcVJTSe+PtyMmXgTKSvcr9gzfO5hlbgDPoQ2/2OLl0Q
+	 /+SnImTJgby94fQ8ncbKvbTGirisJ4LQVPmsTFF2D8lwEAp+XbAIH/ZqMvOD8Q3qd9OWt
+	 zkThtzPKD+bEZzrIk9MutTBEHNio+QzOq8/mApxkNnyEyNIgc8mw4Mc0tUWhRzOJRz6Gv
+	 27U02brtCF6AyQl/VUnQsBCJ1Yncg96OBhjtnWdo6vZgzfgqW0AWUj53GV0wAZt0LEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
-	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
-	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
-	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
-	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455907;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aekysxyfbKguSgzH04nK4RhNiseDCr8xcuvxyIGUSt4=;
+	b=pz7tKzWyXYs/2hdvzrpdQOASpduBxzL+43xhpEYF/TGVqa4iyukyVRhZyWxOIJAzNQLt
+	 GO3QpoUfZxWdQV0PXRW4ZOMdB04E+Ev/wBXHux9XLVl7J8o1SLkVVU5Vjc/mwgpwM5PbX
+	 zv2JbbOs9MFXpXtQ6JbcGA/uGr73cf/Lkks5Cr9XoPmD15OzNRpK/PV2oOp1K8gztwIDU
+	 R4mNJ/P+1LR7XassReLwwb21DN9M903MiRyipSIFMBzCqrmlZuwlsxM3a4SbHH52w89Qa
+	 oBZdO1NLApCjo7rU4vKnxJAbhZN55cJZIhmMp+tLYMwGiYVbBUVm+ygRmsdCGLgfmFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZueuS2o8;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
-	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B8C606A322
+	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 07:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06B8C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
-	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453665;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
-	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
-	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
-	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
-	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
-	 X1GpKO+1Q1+Qg==
-Date: Sat, 5 Dec 2026 08:54:17 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <20261205065417.GC31440@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZueuS2o8
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so4011781c88.0
+        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 23:31:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796455906; x=1797060706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aekysxyfbKguSgzH04nK4RhNiseDCr8xcuvxyIGUSt4=;
+        b=ZueuS2o8XKmfiIuwhuUlRYj7k16b0sCzNlR+TunZm4cp7X39PsCoxGkRPArGSVbh3a
+         0G65mvYUSdWj02/MxC6JeeIFqbX+jXcmZx7cJHwYMuS2x0akr7W37Eg/90k4NTm6a2sx
+         lTdpyUlclwXvtgJLeDOrexyGoUKzbnPNkiB24WJcDaq3AFoURZGNfG1P++iQtXyoJncu
+         Vt3wAx50UHD6mqxhh1mAVmBJJWRItvXE59eiBKXSdhgxguOZPlDDm/VFNYaskHOpZWvf
+         0g6JW3duKZugVcQKvke46Cg9kR6ZWWDkYSxKKHd34ye7WJlT4+doodUv4g78VFNkaazp
+         rWDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796455906; x=1797060706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aekysxyfbKguSgzH04nK4RhNiseDCr8xcuvxyIGUSt4=;
+        b=T+gUrEZMxFGpUfRRDUBUy4vC+9q45aT6KGDdyDFjCNmIoRB7VvIM71jmSukd5RZwyc
+         Ir6KoSiPDV1yqPdzILtS7SHiHzRrJhumvCnj1/Bgk2wba1B2YgjNpCUIqlwkglgkIqpk
+         /eWzXMCsEKC08/QmCNQQiWGyKhEAg3FxJD96dA0wZK9ufquWt+Rs3IMV7ZOzyVVXCPVF
+         xwfV02iEfn7C4gRZH1oQslX1a6hZHhfTJyCslSr/KPqUc9maDxrBYYd+6DDZLTlUx9tB
+         +s2SwT2+4vTy3r8gm+4e7yy6YFb8uw1cL2kj5YISlGzydxeLfhZ5vSaGDjCAsPAIpzFP
+         tzXg==
+X-Gm-Message-State: APuU4Z+c2mUavubIj2iJLN92ikS+WTu1gjfcLrQqSs0o3wGYTaIFBDV3
+	2FsaTifpQ/AZgd+vnM30NAGIHCHIsEKvuxvIu1Kzh2OkT6fBBduq6Zdx
+X-Gm-Gg: AZFdTZfeurPaBQ63Zwpcnbh42JzLczzKMCkihAV+AMyvV9ZH4bPi5LG+c7WaeqIzaJH
+	pTXyrDnFFb3GbUuzDzKbJxa8f56pSR23qjwbOEpPqWge8KFWGh5O2H/YLGkg9YDmdSI8DkAo7TT
+	/Mc9NA4SkOoJTO4Nycc34BMuXCqEeT4hoheGG1xBO4qBuqBOK0f6B4K1GjDmZK9VunAQ30+xZaW
+	8G92iJyvJnF96+zXVqG2Az2hrlbyuuFznZeV0UprEi3kAWeHH1wyKcD5QBl2gYW5iwTMtleM7xD
+	ifPL9J/Ogt/Fi7lwHOe6wIVABAK3Kt+CumsT7yvLVlVjup8vzXjeplWwIgTeZSsEHBDIy9MOnAQ
+	0BUXR9VOrO/CvF7tCRYni54ZIgfnOu1tkuWa5UlrSrHuIwvgCV2FyGX9NhwBfnTshLi8tErw0Ai
+	M6YmRyXjgoHVrJD5qVFK4ibkFbuunZTRV4nkzp64y9yj1ubjylcKXvSv9AohoBNm3hV+B0GkL34
+	mmUbGZ/M9I/ym22yWLqjAHaSlemBV7ww00YR4Lj1pEldi0ZOqQyRUqil8Xb5FLxzcgDQf70iFsp
+	kSUeOzftcBt6tHZ1gfrw/XvAi+tBI6Vmce2AuZIdYzjPyAbICLNDRV7gRU37B1QnQp5j4taRy3X
+	Sfluy
+X-Received: by 2002:a05:701a:c9db:20b0:1b5:c305:2f6d with SMTP id a92af1059eb24-1b5d70cc875mr4130731c88.7.1796455906090;
+        Fri, 04 Dec 2026 23:31:46 -0800 (PST)
+Received: from smalls.localdomain (ip-198-145-71-161.az.bambroadband.net. [198.145.71.161])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm12677554c88.3.2026.12.04.23.31.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 23:31:45 -0800 (PST)
+From: Hunter Laux <hunterlaux@gmail.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Hunter Laux <hunterlaux@gmail.com>,
+	stable@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>,
+	Doug Anderson <dianders@chromium.org>
+Subject: [PATCH] usb: dwc2: hcd: Fix DMA overrun of short IN buffers
+Date: Sat,  5 Dec 2026 00:30:50 -0700
+Message-ID: <20261205073050.1510448-1-hunterlaux@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,70 +97,229 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > Device trust policies need to precede driver setup, including manual
-> > attachment, so userspace can authorize devices before they operate.
-> > 
-> > This series introduces device trust policy, authorization, and lifetime
-> > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > will follow in a separate series.
-> > 
-> > The table below tries to summarize the possible kernel command line
-> > options and system behavior after that:
-> 
-> <snip>
-> 
-> As many/most of these patches (or at least the start of the series),
-> deal with USB locking issues, let me go take those patches now, through
-> the USB tree, so that you can build on top of them for later releases.
-> That way we can get this work into 7.5-rc1 and then we can go and argue
-> policy and naming and the like for the rest of the series, and you
-> aren't having to juggle USB stuff around.
-> 
-> Sound good?  I can make you a named/tagged branch for this as well
-> (which I probably should anyway...)
+dwc2_hc_start_transfer() programs every IN transfer as a whole number
+of max-size packets, and after a short packet the controller can write
+past the bytes it received. dwc2_map_urb_for_dma() bounces only
+misaligned buffers, so an aligned IN buffer whose length is not a whole
+number of packets is handed to the controller as it is, and the memory
+after it can be overwritten.
 
-Sounds good. I'll need a named branch so I can rebase the series and resend it
-before then. We are still at v7.4-rc5, with approximately four weeks until
-v7.5-rc1. I'm sure we'll receive comments by then.
+With SLUB red zones this shows at every enumeration (64-byte ep0):
+usb_get_device_descriptor()'s 18-byte buffer is written to byte 20, and
+usb_get_configuration()'s 9-byte and usb_get_status()'s 2-byte buffers
+to byte 32. Without red zones the extra bytes usually land in the unused
+rest of the kmalloc slot.
 
-It would be great if you could take patches 1 through 20, excluding patch 19:
-      wifi: mac80211_hwsim: lock device for manual driver binding
-      Bluetooth: btusb: Fix MediaTek ISO claim locking
-      USB: Lock interfaces during manual driver binding
-      USB: serial: Register USB drivers with their owning module
-      USB: Reject claims of DT-disabled interfaces
-      USB: Reject usbfs connect requests for unregistered interfaces
-      USB: Release interface claims according to binding state
-      USB: Reject claims after interface registration failure
-      ALSA: usb-audio: Release interface claims when probe fails
-      USB: Pin modules for unregistered interface claims
-      USB: Add helpers to release unpublished interface claims
-      USB: Unwind interface claims after registration or binding failure
-      PNP: Attach card devices through the driver core
-      cdx: Propagate DMA configuration errors
-      driver core: Report deferred probes through sysfs drivers_probe
-      driver core: Add a compatibility API for manual driver attachment
-      Input: gameport - use the compatibility driver attachment API
-      Input: serio - use the compatibility driver attachment API
-      USB: Drain usbfs when a device is unregistered
+Also bounce IN buffers whose length is not a whole number of max-size
+packets, through a buffer rounded up to whole packets. Leave
+URB_NO_TRANSFER_DMA_MAP URBs alone, as the controller DMAs to the
+caller's transfer_dma; this change does not protect those buffers.
 
-Note that patch 19 is excluded from this list. I’ll need to send it separately
-to trigger netdev CI, as PHY has many corner cases:
-      net: phy: Use the compatibility driver attachment API
+Link: https://lore.kernel.org/linux-usb/20200226210414.28133-2-linux@roeck-us.net/
+Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
+Cc: stable@vger.kernel.org
+Cc: Guenter Roeck <linux@roeck-us.net>
+Cc: Doug Anderson <dianders@chromium.org>
+Signed-off-by: Hunter Laux <hunterlaux@gmail.com>
+---
 
-If it helps, I can prepare a proper PR for you.
+Notes:
+    How it was found: SLUB red zones (CONFIG_SLUB_DEBUG_ON) in a debug
+    build used to chase unrelated MMC corruption on the X2600. The overrun
+    reports showed up at every boot, during enumeration.
+    The analysis, the fix and the test module were developed with an AI
+    coding assistant (Claude); I reviewed them and ran the tests below on
+    the hardware.
+    
+    Prior work (the Link: above): Guenter Roeck found the same overrun in
+    2020 while chasing receive corruption on Veyron Chromebooks and proposed
+    rounding the bounce buffer up to whole packets as part of a rework of
+    the alignment code. That RFT was not merged, and as it only changed the
+    bounce buffer, aligned short buffers would still have gone to the
+    controller directly. This patch keeps the existing bounce scheme and its
+    cache line alignment, which the RFT's review found MIPS needs.
+    
+    How far the controller writes: the observed overruns stop at the next
+    4-byte (18 -> 20) or 32-byte (9, 2 -> 32) boundary, which looks like
+    word and AHB burst granularity rather than the whole packet. The buffer
+    is still rounded up to whole packets, the size the channel is
+    programmed with, as the only bound the driver can rely on.
+    
+    The stored pointer: dwc2_alloc_dma_aligned_buffer() keeps the caller's
+    transfer_buffer at PTR_ALIGN(buffer + length, dma_get_cache_alignment())
+    and dwc2_free_dma_aligned_buffer() recomputes that offset, so both use
+    dwc2_dma_buffer_len(). It takes the packet size from urb->ep, as
+    usb_maxpacket() returns 0 for the URBs that usb_disable_endpoint() gives
+    back (it clears udev->ep_in[] first), which would make the free path
+    look in the wrong place. Rounding the length also moves that pointer out
+    of the overrun's reach.
+    
+    The DMA mapping: usb_hcd_map_urb_for_dma() still maps only
+    transfer_buffer_length of the (now larger) bounce buffer, as before
+    this patch. Without swiotlb that is harmless: the bytes past the
+    mapping belong to the bounce buffer and are never copied back. With
+    swiotlb the overrun lands in swiotlb's buffer instead; for packet sizes
+    that divide its 2 KiB slots (every control and bulk endpoint, and
+    interrupt endpoints with power-of-two packets) it stays within the
+    slots of this mapping. This patch does not change that path.
+    
+    Isochronous IN: dwc2 programs each frame on its own, at urb->dma plus
+    the frame's offset, rounded up to whole packets, so a frame's overrun
+    falls into the next frame's space, which that frame then overwrites.
+    Rounding the whole buffer covers the last frame when the frame offsets
+    are multiples of the packet size, as in uvcvideo (i * max payload). It
+    does not when they are not: snd-usb-audio capture places frames at its
+    current packet size, which can be below the endpoint's, and there the
+    last frame can still reach past the rounded buffer. The high-bandwidth
+    multiplier needs nothing extra, as the channel's max_packet is
+    usb_endpoint_maxp(), without it.
+    
+    Testing: Ingenic X2600, DWC OTG core 3.00a (GSNPSID 0x4F54300A), host
+    mode, buffer DMA, 128-byte DMA alignment, dwc2's default AHB burst
+    setting (INCR). Letux 7.4-rc5 plus out-of-tree X2600 platform patches;
+    the patch applies to v7.4-rc5 as is. Debug kernel: SLUB_DEBUG_ON,
+    PROVE_LOCKING, DEBUG_ATOMIC_SLEEP, DEBUG_SG, DEBUG_LIST,
+    DEBUG_KMAP_LOCAL. Devices: a Genesys GL850G hub and a Realtek RTL8821CU
+    Wi-Fi adapter (rtw88, high speed, 512-byte bulk endpoints).
+     - Before: red zone reports at every enumeration (above). After: none.
+     - Write and verify stress with the Wi-Fi up, no data errors, no debug
+       reports.
+     - URB_NO_TRANSFER_DMA_MAP: 200 GET_DESCRIPTOR(DEVICE) reads (18 bytes,
+       ep0 maxp 64) into a usb_alloc_coherent() buffer, compared with the
+       cached descriptor: all 200 correct. An earlier version of this patch,
+       which bounced such URBs, returned the bounce buffer's SLUB poison
+       (6b 6b ...) instead of the descriptor in all 200. The coherent buffer
+       still shows the overrun: bytes 18 and 19 written by the controller.
+     - Endpoint teardown: a pending 100-byte bulk IN URB on the adapter's
+       512-byte bulk endpoint (driver unbound), given back with -ESHUTDOWN
+       by deauthorizing the device: urb->transfer_buffer is the caller's
+       buffer again. The earlier version, which took the size from
+       usb_maxpacket(), read the stored pointer at the wrong offset and
+       handed back 0x6b6b6b6b (SLUB poison) as the caller's buffer.
+    Also tested on a Raspberry Pi 4 (BCM2711, arm64, the USB-C dwc2 port in
+    host mode, 2 GB, swiotlb active for this controller's 1 GB DMA limit),
+    v7.4-rc5 with the same debug options plus DMA_API_DEBUG, with an RTL8153
+    (r8152) on the port. Plain v7.4-rc5 shows no red zone reports there,
+    presumably because the small enumeration buffers are bounced through
+    swiotlb, which then takes the overrun (not traced). The coherent
+    buffer test shows the same 2-byte overrun as on the X2600, and both
+    module tests pass with this patch. Throughput
+    through the RTL8153 is unchanged (r8152's receive buffers are whole
+    packets, so nothing is bounced): about 61-72 Mbit/s in, 137-138 Mbit/s
+    out on these debug kernels, the receive spread being run-to-run noise,
+    with the same CPU use on both kernels.
+    Not tested: descriptor DMA mode, split transactions, isochronous IN.
+    Not measured: the cost for drivers whose IN buffers are not whole
+    packets (cdc_ether's MTU-sized receive buffers would be bounced on
+    every packet); the RTL8153's CDC ECM configuration did not pass traffic
+    on this setup, so it could not serve as that test.
+    
+    Why not program the exact length instead: the core requires IN transfer
+    sizes in whole max-size packets (the comment in
+    dwc2_hc_start_transfer()), so the buffer has to be big enough.
+    
+    Fixes: the overrun is reachable since the HCD import, 7359d482eb4d: it
+    handed URB buffers to the channel as they were and used its align
+    buffer only for misaligned ones, while the IN rounding came with the
+    core files just before it (56f5b1cff22a). The bounce code this patch
+    extends came with 3bc04e28a030 ("usb: dwc2: host: Get aligned DMA in a
+    more supported way"), v4.6, so stable trees before that need a
+    different fix.
 
-Thanks a lot.
+ drivers/usb/dwc2/hcd.c | 47 +++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 39 insertions(+), 8 deletions(-)
 
-> 
-> thanks,
-> 
-> greg k-h
+diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
+index 40ab50538334af..ac12b3cc8d2130 100644
+--- a/drivers/usb/dwc2/hcd.c
++++ b/drivers/usb/dwc2/hcd.c
+@@ -2452,6 +2452,30 @@ static int dwc2_alloc_split_dma_aligned_buf(struct dwc2_hsotg *hsotg,
+ 
+ #define DWC2_USB_DMA_ALIGN 4
+ 
++/*
++ * IN transfers are programmed as a whole number of max-size packets (see
++ * dwc2_hc_start_transfer()), and after a short packet the controller may
++ * write past the bytes it received, up to that size. The DMA buffer of an
++ * IN transfer is therefore a whole number of packets long.
++ *
++ * The size comes from urb->ep, not from usb_maxpacket(): the URBs of an
++ * endpoint being disabled are given back after usb_disable_endpoint() has
++ * cleared it in udev->ep_in[], and dwc2_free_dma_aligned_buffer() must get
++ * the same length as dwc2_alloc_dma_aligned_buffer() did.
++ */
++static size_t dwc2_dma_buffer_len(struct urb *urb)
++{
++	size_t len = urb->transfer_buffer_length;
++	unsigned int maxp;
++
++	if (usb_urb_dir_in(urb)) {
++		maxp = usb_endpoint_maxp(&urb->ep->desc);
++		if (maxp)
++			len = roundup(len, maxp);
++	}
++	return len;
++}
++
+ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
+ {
+ 	void *stored_xfer_buffer;
+@@ -2462,7 +2486,7 @@ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
+ 
+ 	/* Restore urb->transfer_buffer from the end of the allocated area */
+ 	memcpy(&stored_xfer_buffer,
+-	       PTR_ALIGN(urb->transfer_buffer + urb->transfer_buffer_length,
++	       PTR_ALIGN(urb->transfer_buffer + dwc2_dma_buffer_len(urb),
+ 			 dma_get_cache_alignment()),
+ 	       sizeof(urb->transfer_buffer));
+ 
+@@ -2483,10 +2507,19 @@ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
+ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ {
+ 	void *kmalloc_ptr;
+-	size_t kmalloc_size;
++	size_t kmalloc_size, len;
+ 
+-	if (urb->num_sgs || urb->sg ||
+-	    urb->transfer_buffer_length == 0 ||
++	/*
++	 * The controller DMAs to urb->transfer_dma, so a buffer the caller
++	 * mapped itself can't be bounced here
++	 */
++	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0 ||
++	    (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP))
++		return 0;
++
++	/* Aligned and a whole number of packets long: the caller's buffer */
++	len = dwc2_dma_buffer_len(urb);
++	if (len == urb->transfer_buffer_length &&
+ 	    !((uintptr_t)urb->transfer_buffer & (DWC2_USB_DMA_ALIGN - 1)))
+ 		return 0;
+ 
+@@ -2495,8 +2528,7 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 	 * pointer. This allocation is guaranteed to be aligned properly for
+ 	 * DMA
+ 	 */
+-	kmalloc_size = urb->transfer_buffer_length +
+-		(dma_get_cache_alignment() - 1) +
++	kmalloc_size = len + (dma_get_cache_alignment() - 1) +
+ 		sizeof(urb->transfer_buffer);
+ 
+ 	kmalloc_ptr = kmalloc(kmalloc_size, mem_flags);
+@@ -2507,8 +2539,7 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 	 * Position value of original urb->transfer_buffer pointer to the end
+ 	 * of allocation for later referencing
+ 	 */
+-	memcpy(PTR_ALIGN(kmalloc_ptr + urb->transfer_buffer_length,
+-			 dma_get_cache_alignment()),
++	memcpy(PTR_ALIGN(kmalloc_ptr + len, dma_get_cache_alignment()),
+ 	       &urb->transfer_buffer, sizeof(urb->transfer_buffer));
+ 
+ 	if (usb_urb_dir_out(urb))
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
