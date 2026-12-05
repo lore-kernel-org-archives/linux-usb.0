@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469340;
-	b=dbeJaaEtXQyQVDJaoY7Ov2l7KkN8Vxjg1GqJ1k+LqJ1WDBKpDyTGKuXJDAPmKwmA4RCG
-	 FJYX6IPlR0Hm+EEFTfKK3416J56CuhzCeEYmy+CB396QKME2unIzEpt9kJl1kO5e8xiN3
-	 hFB6Aw4OIlI3lhsJt0zNetzz7bAZgNdR1NIQIyye7ti74Veb9gs8zEcfXhtV9HstQDq9e
-	 sXJY3CbLiYKeSBLTWBg5lN4MHTH+zwxs2RvxE2pV2dtSHYY5qf0kdsvJIe7vsqQsuHDxq
-	 MjXPBRdfkKz1QkCFtdEt1H7tFOwkxNrlzl0z/crQ4tzwtnFo1jlHhcHOlYt0qrRs/ug==
+	t=1796469601;
+	b=U+GSnQx+WU0kBWNBKBwZ0gBRZ/0RMJiCEPwSDmVe1oz9EMd66Z0PBqlCzkyLAMYspAUp
+	 SaqlDS5xh+5S0Rgf4UJJd7dO8q4cy1q5WWhGqML3p743JdffFbtn6TaLGT/pXR1TD0KBZ
+	 1hgvexITZi5jGM6rmoszJsNDsGqdH/iQsOPMXkCXT26nibligrYGWCQhJ2EEI7w9TfA/B
+	 qs2oSfNjIaR6ABB6GduVekz5ocu0vdPTghpwnEqC1EM8OYCz9X2TuCuN1U8zrBW4BYbwK
+	 Rh52U3IZz/SLE4E9nJfqnnQOCjE4JqG9fpFxswCY8EGiMgUB48EV5s08a8GkFmTqNPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469601;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=G7wmzluBjjIAgFA7adH29oWcixp++7uW0COBow3YcmI=;
-	b=ug40Tefle9S36lrYUOfEmzotmGwNWgJyppkzsVxjE463dfayJ9OJmSaS2IvUjOQXHgRm
-	 8CAxT/wi17fSi2ZUVyO2XS21EVUwC2sLVHu7S5v1gg8vb2deAcm8ljf1MX3ZraRw1zLrN
-	 5Z770s7B8oP/fZ1jZpfGnl5kW2wsfZHSuBOHgvGnMQoe2pe1BZE4GeQQ694gFVZlCFRcH
-	 kCA7ZnIlqgucTHdkY2/DErkxIHr7U4cF9EFDaemYvgmbgkj/uPwvu6DGsPGFjt1rfGSu+
-	 XrZzNa9ud4qliDvBZVVcYihlAMS/WqC+O8vL3SCDiwegxrShWdu4JIret04NkOrOvKg==
+	bh=9iwf/rXPMI51bnTNVIFegG8xc0rB0SJkw2RNOG5TJH4=;
+	b=aoM5SitO0zzMrPvV+YQXzk2St8tHtRjalNjyQQBsbDlxnjoHlYULPt19NDY4KVuM2Rxp
+	 8hVYGxgttidWT7q+g04dMKG3/3QtAwXAqQARWcbljCFB94LaxXI2ydqrgE8Z5dMNOD04e
+	 MsqfhGi7agkCTkroifYhtsThOMrBU1NRAXPREW3WtbQJEEahD4oueovbRuWIoq1Cr0XwU
+	 oWx1L1E0i5PR0iCockZk+75MuHHNC0syWP/5kUiCMIuGRXcqhT7Eb3czd+SeWNgzHXDaN
+	 PEhxl5CWu8dX6EcpjhTxK9wXHI6G5x688t4yGhTm/lxCZfu07iD8a3TNyRJO2QFu28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KL3GqHDJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klj6ZBVJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B6E606A322
-	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 11:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A58606A33B
+	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 11:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KL3GqHDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D590B1F0092B;
-	Sat,  5 Dec 2026 11:15:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klj6ZBVJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC441F0092B;
+	Sat,  5 Dec 2026 11:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796469339;
-	bh=G7wmzluBjjIAgFA7adH29oWcixp++7uW0COBow3YcmI=;
+	s=k20260515; t=1796469600;
+	bh=9iwf/rXPMI51bnTNVIFegG8xc0rB0SJkw2RNOG5TJH4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KL3GqHDJeRH5qaX9vulFi0QxhC02HXegIHvvDSNniOnxz3btBa9uss9lZvdrm0JCY
-	 1RhBUdeaXxc0ULuMOX8OkK1wlH8XPs9utGa7pTV0BA7pnQw+WOZPeQSL7TlJpMmIe4
-	 dfOGMtX3LbVqYblmsCeablDUZfOvOSPol2fZLnoURqdu6LFTVu+KOH8CbBjlE3q/sZ
-	 8UCnbqoL0iM4uPbFmggVdkoOpvx7uQ3lsC5s/1PfBEL1D4cagF09MCsy8/St6GjMhq
-	 7SOWkwuyMKkIAzWdEiuei2iZrHx1xwTj0iHXcpnFA0Lx9yKY6zwwfnURabKvmVkeZ4
-	 qNQmjJZn1ZyBw==
-Message-ID: <sashiko-outbox-251456@kernel.org>
+	b=klj6ZBVJ76EVHrHFbr8WK51LxjlnnUj6pT92Aozb429C4QZ6w3OAe6rJoOzM9YOi7
+	 PUsYrP+TZJXQJv45nZRCP9X+vUIeORdNyecCY/tNi/hBNcysp5JioNzMGU/y9T+fTh
+	 hqg5vR05TkJDpzVl3VCd9/gJkp+iouLKoZkLD87gGrr/usKiukY77pOe3DFTZheGUI
+	 8deQlL/MHKblqeBStkO4II61NAz38YxnKk0sjzlmcDI348mdwuqazJpMo2ybYo8ZIW
+	 vxNSBDiLGpE4EQA04qHDdRQLlu8llMcC9qY9la9ckpbN8zzn3aonqz/DwsglNxpF6C
+	 Tkfjq8l1ksxrA==
+Message-ID: <sashiko-outbox-251458@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: Reset connector state in
- ucsi_unregister()
+Subject: Re: [PATCH v2 6/6] usb: gadget: f_uac1: fix feature unit and AC
+ header descriptor leak
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhendong Liu" <yzddmr6@gmail.com>
+To: "Vineet Thakran" <vineet789thakran@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com>
-References: <20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com>
+In-Reply-To: <20261205110831.204588-7-vineet789thakran@gmail.com>
+References: <20261205110831.204588-1-vineet789thakran@gmail.com>
+ <20261205110831.204588-7-vineet789thakran@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 11:15:39 +0000
+Date: Sat, 05 Dec 2026 11:20:00 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,30 +61,47 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-> From: Zhendong Liu <yzddmr6@gmail.com>
->=20
-> ucsi_unregister() frees the connector array but leaves ucsi->connector
-> pointing at it and ucsi->ntfy as ucsi_init() set it. When it cancels a
-> connector change work that has not run yet, it also leaves EVENT_PENDING
-> set, as only the work acknowledges the change and clears it.
->=20
-> That state outlives the registration. Three drivers unregister and then
-> register the same struct ucsi again: ucsi_glink when the remote
-> processor restarts, ucsi_ccg after flashing new firmware, and
-> ucsi_stm32g0 after a firmware update. The new registration then starts
-> with:
->=20
-> - A dangling ucsi->connector. If ucsi_init() fails before it publishes
->   a new array, for example because the PPM does not come back from the
-> [ ... ]
-> Cc: stable <stable@kernel.org>
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-239672@kernel.org/
-> Closes: https://lore.kernel.org/all/sashiko-outbox-248918@kernel.org/
-> Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: f_uac1: missing Fixes tag for commit b8fb6db6cb04
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit a85ccf2bbf11aaa9c0c1c9b9110fcce6fe4b8e2f
+Author: Vineet Thakran <vineet789thakran@gmail.com>
+
+> usb: gadget: f_uac1: fix feature unit and AC header descriptor leak
+>
+> f_audio_bind() allocates the AC header and feature unit descriptors and
+> stores them in the file-scope ac_header_desc, in_feature_unit_desc and
+> out_feature_unit_desc pointers, which are freed only in
+> f_audio_unbind(). When a configuration contains more than one f_uac1
+> instance, each bind overwrites the pointers left by the previous one,
+> and those descriptors are leaked. This is the same problem syzbot
+> reported for f_uac2.
+>
+> usb_assign_descriptors() copies the descriptors into the function, and
+> since the previous patches nothing uses them after f_audio_bind(). Make
+> them local variables of f_audio_bind(), pass them to setup_descriptor(),
+> free them on every exit path of f_audio_bind(), including success, and
+> drop the now redundant kfree() calls from f_audio_unbind().
+>
+> The static f_audio_desc and f_audio_ss_desc arrays used to take the
+> address of the file-scope pointers. Their entries become NULL
+> placeholders, and setup_descriptor() now fills in the AC header entry of
+> f_audio_ss_desc the same way it already does for f_audio_desc.
+>
+> Fixes: 254cb1e0d78c ("usb: gadget: f_uac1: disable IN/OUT ep if unused")
+> Fixes: 0356e6283c71 ("usb: gadget: f_uac1: add volume and mute support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+
+[Severity: Low]
+Since this also fixes f_audio_ss_desc[1] taking the address of the
+ac_header_desc pointer instead of storing the allocated descriptor in
+setup_descriptor(), should this include:
+
+  Fixes: b8fb6db6cb04 ("usb: f_uac1: adds support for SS and SSP")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-upstream3-=
-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205110831.2045=
+88-1-vineet789thakran@gmail.com?part=3D6
