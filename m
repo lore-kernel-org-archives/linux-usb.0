@@ -1,56 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452957;
-	b=Wd75IsQ7i558xzP0V/FaDzNGmG6fy4s+FwNZrgNrPDtX048fWyXi9NYvB1+wAb5OSvYb
-	 9Hk63GCnxuHJrgcAGm4LylQpij5IT9ExQ2M39IXbhlIbdL/1nhRc2hg19Q/JW1rrNDPfA
-	 upPAjZJ5dpSEc57eFWA0uLXUII193VM4tawa5m2K7YdLWhZyhszfXnBcN/OL2a8iJx75q
-	 1h7f1VpD6uNUsAUGbJcezV7aGPugRKaoACQimY8gdSFteg4wAe2WJ0iNVWt9YleUnbs8T
-	 +GENpIi8kMNsakhFFPrw8fSgT67/lw0Elf0am3eZgsV/vCUHcvITakx3GiY/7Xk6vZg==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452957;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	b=UrcceLxGoaZ2eY5Xq1BblB/hXkxAv0yG3oR49MQTt6eg180SmjtbJfGTDZLrXB30FThH
-	 z5AIJYe9NGbrdnQtgP+04oxomh2uQX+INMgOFtg/vkJN7m/kdL6lxZ9zgM/4zKjKW6uSK
-	 xNJfvZxBvg0WK6+ttv86CCDtpnu3/VJwGZdWTwb0YTGWbsVTQ3e4kLZBiUYBG561nFx6N
-	 OurtFWZ8yuCl1VGZY0obdkmpRAuTqM7Oi6gIAdeA4Kud6p3ZQPUtqLo8flu4Z0OqYTIdZ
-	 BqqpqDILlsIkbHF8LynP+fP1rNJtMFka4td8/MC48+PTs65G4RnKGCd3189GexP0iDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EF3606A32F;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyqDH43z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BA31F0092B;
-	Sat,  5 Dec 2026 06:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796452957;
-	bh=W7Gpb+lqa/RTGhNXvI7dVYeznpJ1FZ7sg8JzfUzG2tk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HyqDH43zuHZXqLUPjcC734zoGygeiT09o1Khg1lkKuiM+0s46sXOnZ1StXvjV2+MO
-	 Jp2a7KAdvEUSTSoAO0hg8TV70qqt+Ity4BFcaa+YnSGdtCwagGCVcHggE7YrlzF/E9
-	 /T8YiBazdtMAqZZ3NL4n7aT39mbWNfzSpJbLVvzKR1DoWMKNlS8FbrCP2B3qpdrYzJ
-	 yT1KZbdCG3f0ZGB3Qjoc/FG9fIyUZoiz/JzAlxzp2Copx90Ud8EBLHbJMlm8S1DJln
-	 NfTnHqfSyRskp/r1O0ojPw+Iki3Fgo98Xy6Shub6OaB0cK9PruJ8Ig2TnCd2fGBEJo
-	 m0hVm0fzVTxUw==
-Message-ID: <sashiko-outbox-251139@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in
- req_done() on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xinsheng Zhu" <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-References: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:42:36 +0000
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,115 +101,71 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] usb: gadget: pxa27x_udc: unused pflags pointer kept as bool in
-  req_done()
-- [Low] usb: gadget: pxa27x_udc: commit message omits pxa_ep_dequeue()
-  lock change
---
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
+> 
+> <snip>
+> 
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
+> 
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
 
-commit 5f58fa50b677bda0e909e4f97a6e3ac181b4d2f2
-Author: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
 
-> usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
->
-> req_done() explicitly disables local interrupts around
-> usb_gadget_giveback_request(). The completion callback may acquire
-> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
-> acquired with interrupts disabled.
->
-> Use spin_unlock() and spin_lock() around the giveback, following
-> the locking pattern introduced in commit 8d63c83d8eb9
-> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
-> This keeps interrupts disabled during the giveback on non-RT kernels
-> without explicitly disabling them on PREEMPT_RT.
->
-> When pflags is NULL, acquire ep->lock before ep_del_request() to
-> protect the request removal and status update. Release the lock
-> and restore the interrupt state before returning.
->
-> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-[Severity: Low]
-Should the commit message also describe the locking change in
-pxa_ep_dequeue()?
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
 
-The diff keeps ep->lock held across the request lookup and the call to
-req_done(), closing a race where an interrupt could complete and free the
-request between lookup and removal.  That change is currently only noted
-under Changes in v2 below the tearline, which git am strips.
+If it helps, I can prepare a proper PR for you.
 
-> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc=
-/pxa27x_udc.c
-> index 9fd079cb65c6b..2c4e46533999b 100644
-> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
-> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-> @@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struc=
-t pxa27x_request *req)
->   * @ep: pxa physical endpoint
->   * @req: pxa request
->   * @status: usb request status sent to gadget API
-> - * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
-> + * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave=
-(),
-> + *          NULL otherwise
->   *
-> - * Context: ep->lock held if flags not NULL, else ep->lock released
-> + * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
->   *
-> - * Retire a pxa27x usb request. Endpoint must be locked.
-> + * Retire a pxa27x usb request. Acquire the endpoint lock if needed
-> + * and temporarily release it around the completion callback.
-> + * Return with the original lock state restored.
->   */
->  static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int =
-status,
->  	unsigned long *pflags)
->  {
->  	unsigned long	flags;
-> =20
-> +	if (!pflags)
-> +		spin_lock_irqsave(&ep->lock, flags);
-> +
->  	ep_del_request(ep, req);
->  	if (likely(req->req.status =3D=3D -EINPROGRESS))
->  		req->req.status =3D status;
-> @@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa2=
-7x_request *req, int status,
->  			&req->req, status,
->  			req->req.actual, req->req.length);
-> =20
-> -	if (pflags)
-> -		spin_unlock_irqrestore(&ep->lock, *pflags);
-> -	local_irq_save(flags);
-> +	spin_unlock(&ep->lock);
->  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
-> -	local_irq_restore(flags);
-> -	if (pflags)
-> -		spin_lock_irqsave(&ep->lock, *pflags);
-> +	spin_lock(&ep->lock);
-> +
-> +	if (!pflags)
-> +		spin_unlock_irqrestore(&ep->lock, flags);
->  }
+Thanks a lot.
 
-[Severity: Low]
-Can pflags be replaced now that req_done() never dereferences it?
-
-After switching to spin_unlock() and spin_lock() around the giveback,
-pflags is only used as a boolean in req_done() and its wrappers, forcing
-locked callers to pass &flags as a dummy sentinel.  The conditional
-locking also triggers lock-context imbalance warnings in static analyzers.
-
-In addition, ep0_end_out_req() and ep0_end_in_req() still take pflags
-even though every call site passes NULL.  Splitting req_done() into a
-locked helper and an unlocked wrapper (and dropping the parameter from
-those two helpers) would make the locking contract explicit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063000.7501=
-5-1-xinsheng.zhu.ny@gmail.com?part=3D1
+> 
+> thanks,
+> 
+> greg k-h
