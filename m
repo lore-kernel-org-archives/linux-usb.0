@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439162;
-	b=Iqlmz//F1hDpCiIxSKootHYCXSilbFz6pB7a/IVGVG79AU97PvxQlpd9SJ7ejB05p5Uf
-	 rjxDRRJGWzmDhRBgDzYPTlGo3V2HfEU2/uOd0KhnQANc7wozASbIEfmfNYBlpmuLF36t5
-	 LThzbP/yjXOIQTaEiMq+bW1eDH6LKSo0Keiw885fZiPc41t14V6DwjYgkEVqRFxrJ7dST
-	 VfpP5uq3CzuX3iAw5nHm00OcVujlk+KnVADGKBHe8fTh3ahjXs68yJk0tVu5m3c1N5QCF
-	 XTyjl72kVjJbgZpesrHA/CzS/pae7Mqv0Q7gc7LL8OLwUjzn9hJATu6nRimwjFJHMyQ==
+	t=1796440396;
+	b=T83pkEqT8d8YSRf3zWhtv2iaoTDve+KjEp/74rWGVok60wCjUFBFAAHfIpSQseCsC13b
+	 in5887fOl1lkPsJq1S/V7DDuK6AZwK9uSr6dbfHxQGQPAD34Dlrt2P2VXg35Ra+heBljq
+	 fiIPoHGdsy2c0qg9QG21+u4+mKX+5NCEqUXMj6sciv0ttnVC1YbUDj7z/SukAOFm/fHBJ
+	 2eV0we+NCTqAukxCYkWkVr6/S/7qtLKBOKJaxc5KK7GEW16T9lGaPzRr4uLKxkdubjVlo
+	 RF/mQDXW+pwnnL/UemPH/SToyWhLbDz9DB4+hcVkcfmGZ8UAzXlAWvmhaHWEGnMTaIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439162;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PlLYGexT3nJlD4a0dFWUf1HsyU3yCM0Q82nfZqhq0mI=;
-	b=Fqg7Hf4eTNbZDg9kixId6JNSi/BNO20emqEijHczjSdcH+FAwY2tw3TT1/SEIr0jypiE
-	 6A/5AHl26wD01xBevt6tFyNuWRN7UcXE7yl38se6WvDYDPHexvMhv82XZ2dNnH8UW8drk
-	 BW2QtlwjVwPelBygmsnta6T1DU5Fxl6h9BxS8UtRbQVc/NBDgeK5Nls6ARJCCbZnPIKFr
-	 daQFZ6JGeur8uU6A8B+WyHKXLtJ9OFHnTuNEpDpelITLhc4UTI8fmfQctvHQrgttERYEj
-	 JwVUw8siOruYK0h3l14CQJfZEScs5qTQvo8OnsCK83ylOWFZHEOX0CgFaeeKs932lOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
+	b=bq3aL2F1zKQ43DtE4R2foIUd78M3IAYbWpDUPRFlLC9sQWutf37eeRf30K1L4nDkIZjv
+	 9aeK40DCCTIx/w98/xgFq5fQkFY9tq5U15h37IqSjUAPKzF/GSf6MYXeISz0oMdxWMIhL
+	 lyYyydOt2dFDXfc75bBah3LmopO55J4gZltS/DNkcwu6V6LhBS+PyMZvuW7JoFGMLC+WM
+	 hPV6OGF3At+V2FjYhyh0Znlod+gUOO3jQiUtJd/T1oeblRb8DJIj+DdvmYNJzLnDK5dJn
+	 e5sKbX5+9oceP47mwwhwQdlRNtj+ymEwWYfFJ+mNE3h4FXy8LJpws1iEo1anSCOD5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8gCVwLG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uSY5J69M;
+	arc=none smtp.remote-ip=74.125.224.134
+Received: from mail-yx2-f6.google.com (mail-yx2-f6.google.com [74.125.224.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF91D606A322;
-	Sat,  5 Dec 2026 02:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D617C606A322
+	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 03:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D617C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8gCVwLG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44281F0092B;
-	Sat,  5 Dec 2026 02:52:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439161;
-	bh=PlLYGexT3nJlD4a0dFWUf1HsyU3yCM0Q82nfZqhq0mI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R8gCVwLGnEWg7beVI15MdfQe/0Ks6zz+ILZ3Q5bC1ZnU3xnOTNwjQcAVbZHbB298U
-	 cyxYB2BJaPKrkUHcPH7loAM3cpvW7mjVg3ZIAsUYUw8nBnkMQp2ZX7QmLJlbNNvxxE
-	 r5csnSWyHyC4lCTarj3qO9fxISnJiCzRzV/uKhZaueB/sb9pVJ8rAMNaDDxMNbrJLq
-	 7A9UYabz9gp5Bxf0UMLT8V68SCXHyzSPrHcSF0oSIribYAB0+cBUDAiQbd/zZbkLMV
-	 e4b0BS1aTaXBW6Btj/GC0jAA1GyEnZjnsh7JRUx0P/fHoES7mXGxDDr//+af4jidkX
-	 Kl+H0fpajWl+w==
-Message-ID: <sashiko-outbox-250958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: gadget: midi2: serialize the IN endpoint
- transmit path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaegyun Lee" <dreams200260@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <179638876078.1420263.2904571847750437390@gmail.com>
-References: <871p7yuv9b.wl-tiwai@suse.de>
- <179638876078.1420263.2904571847750437390@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 02:52:41 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uSY5J69M
+Received: by mail-yx2-f6.google.com with SMTP id 00721157ae682-8b3559d2968so3592857b3.0
+        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 19:13:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796440395; x=1797045195; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
+        b=uSY5J69MMVonXit12af1TfyVd8JBHr1lCOwLPcISAi03NR3Zfk5sWax9CLfMO536B3
+         gM1Mb8HdHa1K4lIbfgv+dvxwOnQgQpWMwLqCD1OuI6Q7CjHQiS/9L7OehIfByWacqek1
+         MeRDobtbZTs6ynGqmdXG2VnIXv9BMzrbPQhc2Q7UC6NAQpuZz4I4xGthcUlfOqqGc2rE
+         ciPt3+3nktiDhLa/8t5NF1CTwhTnOsR1xTNNlYMnIRsZ7Nv5/FPHxPNqPOE0N0s06Cc9
+         c3XGDS4H+0kSzeStxs+s4uxVaH/6eUUiTAztUWX1gR+NTvNaKW702HoFu1V46lD86T9h
+         02Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796440395; x=1797045195;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=klSkzabcs0pn+YJoD2YV48LrIVb56/8fkER82bembRY=;
+        b=lbULnN72Rro849Jm1r/U7QGjK/DOJG4JiwsPHtdb/+JA9ZO3E5UEHNMlsFAZwgXWOk
+         Y6hhg2ajIbQwffLRUrf+T2Sx5WpQ49ToXEGSZVp9+jM4nap76djzjmQwH/au9zOxIZJd
+         pTo9HZX5iqtMALnA/3SXkWer/tfWMeM4yivE3MmOrWlD89VxThUsZuvQfvlJ5FFpm9dr
+         3Ez9IeeBSOZGa2D9nW8nJO4IpEdpUH3ffu0EXvlm1JwrxAXDURuBZDUxkxswzfG/IryS
+         4K8DWkCAeKUbNPVor8ic5uAEoYr48ZxKytIK1v19Cm6sUe3Es3+yyWV8Z4BPsJtVxTBy
+         oaUg==
+X-Gm-Message-State: AB4q+uHgJchfiUJnNyQaFq/8y5MLVJDJ2+Dnu4qCpvS6JgUt1atmRPKT
+	wm9X+Ro1yV/YjnrtpdvY8dPWEemWo/MLopUR3Sqoc8xdvfTr4vut/e2UGCzXk/yP
+X-Gm-Gg: AZFdTZfWdPWRA/pPSstw2ZWQh1w9EP4QK31klZPOYHjmYdFkWQWGtEw/bHp81Uax3S1
+	erYfocTuxaH5+MXP9Ny5DmqQ5R/HriuY87VEDEQ9lDFaUoK30/uKPcJceGe2SwobnQPyW+Ov5wA
+	6zDfQPQJj4ab13es2d9NjIRz41335DDWzjx5XqXmnVfnabfXix4rGxIParmqrmdL8/6E24LNbwe
+	qF5nwgjtcRoqor/RHB3B+TJ5WEj+RLtlFghVGMqSEcGsXU0Xb4VbAlKC4SLd6XCjrmJsGTOIgnS
+	G3bDIWWKkixFq62yNK+dZRhNUIQ/rUDFHs0SQa0fMKiEPAYGbjMeLQj7da0WGqIpFmT5YaSZETV
+	b1I1EUVdu5Xmwacnbo8NAfma3AeQNW6ddHp/ncyIheBJX8fWnENywD9Et0XrrZ9XlY2lJm1yX9J
+	tFibMhyMXj0qi5cGYAv+Lxmuz0CDgPmOjA4ARx0qw+wbLTWz1MEVu15NDGlomTuQOYEWgqipWmB
+	mTCrWVZZCNfG/jiGcvwKHNPhXTsPUg1DBw8Lj/v7aSkE5xB4jQv8Kj/zC5/0JPmb4690Vu4/dGC
+	RWL6p6ZylmN41tX1kFDPZCouRLzayK37JrJ/Vxf0FBPtwspHqhVU96ha5X3Kz7qsMkz7LrzsoLp
+	1rCT/Z4VcFZ9isWEqUdXydpaPCMvi
+X-Received: by 2002:a05:690c:740a:b0:8b0:acc6:8e5c with SMTP id 00721157ae682-8b659dcd00dmr22577077b3.9.1796440394913;
+        Fri, 04 Dec 2026 19:13:14 -0800 (PST)
+Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:9cee:247c:b219:2f5e])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e10f01sm17833757b3.41.2026.12.04.19.13.13
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 19:13:14 -0800 (PST)
+From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	daniel@zonque.org,
+	haojian.zhuang@gmail.com,
+	robert.jarzmik@free.fr,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH usb-next] usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
+Date: Fri,  4 Dec 2026 22:13:06 -0500
+Message-ID: <20261205031306.25065-1-xinsheng.zhu.ny@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,154 +100,62 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: midi2: unbounded IRQ-off tx_lock hold and barrier
-  overhead
-- [Medium] usb: gadget: midi2: f_midi2_start_eps() drops tx_pending
-  after unlocking
---
+req_done() explicitly disables local interrupts around
+usb_gadget_giveback_request(). The completion callback may acquire
+spinlock_t locks, which become sleeping locks on PREEMPT_RT. Acquiring
+such locks with interrupts disabled can result in a sleeping function
+being called from an invalid context.
 
-commit 8783d30e4bce8c594e55868e72c705df12dae801
-Author: Jaegyun Lee <dreams200260@gmail.com>
+Follow the locking pattern introduced by commit 8d63c83d8eb9
+("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+by using spin_unlock() and spin_lock() around the giveback. This
+keeps interrupts disabled on non-RT kernels without explicitly
+disabling them on PREEMPT_RT.
 
-usb: gadget: midi2: serialize the IN endpoint transmit path
+When pflags is NULL, establish the same interrupt state using
+spin_lock_irqsave() and spin_unlock_irqrestore(). Otherwise,
+reuse the caller's lock and saved interrupt state.
 
-This commit adds a per-endpoint spinlock and pending flag to serialize the
-MIDI 1.0 and UMP IN transmit paths against concurrent completions and
-endpoint request allocation and teardown.
+This preserves the original locking contract of req_done() and
+leaves the endpoint queue locking unchanged.
 
-> diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/f=
-unction/f_midi2.c
-> index 75036d4d60b35..0e24fb834f221 100644
-> --- a/drivers/usb/gadget/function/f_midi2.c
-> +++ b/drivers/usb/gadget/function/f_midi2.c
+Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+---
+ drivers/usb/gadget/udc/pxa27x_udc.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-[ ... ]
+diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
+index 9fd079cb65c6..774e50d00d09 100644
+--- a/drivers/usb/gadget/udc/pxa27x_udc.c
++++ b/drivers/usb/gadget/udc/pxa27x_udc.c
+@@ -672,13 +672,15 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+ 			&req->req, status,
+ 			req->req.actual, req->req.length);
+ 
+-	if (pflags)
+-		spin_unlock_irqrestore(&ep->lock, *pflags);
+-	local_irq_save(flags);
++	if (!pflags)
++		spin_lock_irqsave(&ep->lock, flags);
++
++	spin_unlock(&ep->lock);
+ 	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
+-	local_irq_restore(flags);
+-	if (pflags)
+-		spin_lock_irqsave(&ep->lock, *pflags);
++	spin_lock(&ep->lock);
++
++	if (!pflags)
++		spin_unlock_irqrestore(&ep->lock, flags);
+ }
+ 
+ /**
 
-> @@ -1052,6 +1056,48 @@ static void process_midi1_transmit(struct f_midi2 =
-*midi2)
->  	}
->  }
-> =20
-> +static void f_midi2_tx_do_once(struct f_midi2_usb_ep *usb_ep)
-> +{
-> +	clear_bit(0, &usb_ep->tx_pending);
-> +	/* order the clear before the request scan below */
-> +	smp_mb__after_atomic();
-> +	if (usb_ep->ep)
-> +		process_ump_transmit(usb_ep->ep);
-> +	else
-> +		process_midi1_transmit(usb_ep->card);
-> +}
-> +
-> +static void f_midi2_tx_run_blocking(struct f_midi2_usb_ep *usb_ep)
-> +{
-> +	if (!usb_ep->usb_ep)
-> +		return;
-> +
-> +	do {
-> +		scoped_guard(spinlock_irqsave, &usb_ep->tx_lock)
-> +			f_midi2_tx_do_once(usb_ep);
-> +		/* pairs with smp_mb__after_atomic() in f_midi2_tx_request() */
-> +		smp_mb();
-> +	} while (test_bit(0, &usb_ep->tx_pending));
-> +}
-> +
-> +/*
-> + * The UDC may complete an IN request inside usb_ep_queue(), i.e. while
-> + * tx_lock is held by the transmitter.  Such a completion only sets
-> + * tx_pending, and the lock holder transmits again after unlocking.
-> + */
-> +static void f_midi2_tx_request(struct f_midi2_usb_ep *usb_ep)
-> +{
-> +	set_bit(0, &usb_ep->tx_pending);
-> +	/* pairs with smp_mb() in f_midi2_tx_run_blocking() */
-> +	smp_mb__after_atomic();
-> +
-> +	scoped_cond_guard(spinlock_irqsave_try, return, &usb_ep->tx_lock)
-> +		f_midi2_tx_do_once(usb_ep);
-> +	smp_mb();
-> +	if (test_bit(0, &usb_ep->tx_pending))
-> +		f_midi2_tx_run_blocking(usb_ep);
-> +}
-> +
->  /* complete handler for MIDI1 EP-in requests */
->  static void f_midi2_midi1_ep_in_complete(struct usb_ep *usb_ep,
->  					 struct usb_request *req)
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
+-- 
+2.54.0 (Apple Git-157)
 
-[Severity: High]
-Can holding tx_lock with IRQs disabled across f_midi2_tx_do_once() spin
-indefinitely with local interrupts off?
-
-In altset 0, process_midi1_transmit() loops indefinitely calling
-snd_ump_transmit() four bytes at a time.  If userspace continuously writes
-non-convertible UMP packets (such as Utility or Stream messages) or packets
-for an unmapped group, the loop skips them without queueing a USB request.
-
-A concurrent writer in snd_rawmidi_kernel_write1() can refill the ring buff=
-er
-faster than this 4-byte loop drains it, keeping tx_lock held with IRQs off
-indefinitely and triggering RCU stalls, hard lockups, or spins in
-f_midi2_set_alt() -> f_midi2_stop_eps().
-
-Even during normal streaming, f_midi2_ep_in_complete() and
-f_midi2_midi1_ep_in_complete() call put_empty_request() without taking
-tx_lock, so cross-CPU completions can continuously replenish free_reqs and
-keep both transmit loops running with IRQs disabled.
-
-Separately, every uncontended IN completion in f_midi2_tx_request() now pays
-two atomic bitops, three full memory barriers, and an IRQ-off spinlock cycle
-per packet.
-
-In addition, f_midi2_stop_eps() holds ep_in->tx_lock with IRQs disabled acr=
-oss
-the unrelated f_midi2_drop_reqs(ep_out) calls, and f_midi2_start_eps() holds
-it across up to 32 alloc_ep_req() allocations.
-
-[ ... ]
-
-> @@ -1284,7 +1332,8 @@ static int f_midi2_start_eps(struct f_midi2_usb_ep =
-*ep_in,
->  	if (err)
->  		return err;
-> =20
-> -	err =3D f_midi2_alloc_ep_reqs(ep_in);
-> +	scoped_guard(spinlock_irqsave, &ep_in->tx_lock)
-> +		err =3D f_midi2_alloc_ep_reqs(ep_in);
->  	if (err)
->  		return err;
->  	err =3D f_midi2_alloc_ep_reqs(ep_out);
-
-[Severity: Medium]
-Can f_midi2_start_eps() lose a pending transmit wakeup after releasing
-ep_in->tx_lock?
-
-f_midi2_tx_request() returns immediately when trylock fails, relying on the
-current tx_lock holder to observe and drain tx_pending after unlocking.  He=
-re
-f_midi2_set_alt() sets operation_mode and f_midi2_start_eps() enables ep_in
-before taking tx_lock, and does not check tx_pending after releasing it:
-
-CPU0                                  CPU1
-f_midi2_set_alt()
-  f_midi2_start_eps()
-    f_midi2_start_ep(ep_in, fn)
-    lock(&ep_in->tx_lock)
-    f_midi2_alloc_ep_reqs(ep_in)
-                                      f_midi2_ep_in_complete()
-                                        f_midi2_tx_request(ep_in)
-                                          set_bit(0, &ep_in->tx_pending)
-                                          trylock(&ep_in->tx_lock) -> fails
-                                          return
-    unlock(&ep_in->tx_lock)           <-- tx_pending never drained
-
-If an IN completion runs on another CPU during f_midi2_alloc_ep_reqs(ep_in),
-remaining buffered ALSA MIDI output stalls until the next userspace write
-triggers f_midi2_ump_trigger().  Checking tx_pending after unlocking (or
-calling f_midi2_tx_run_blocking() when set) would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179638876078.142026=
-3.2904571847750437390@gmail.com?part=3D1
