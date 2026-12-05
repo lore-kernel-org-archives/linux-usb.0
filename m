@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441139;
-	b=To93L7Y+BcaoQspN8pZM9hNLK2XiT9d9fmiDooxw0RJw4eWlX4Cv7ttC/+mkoWoHrOhR
-	 yd+jmZn/RVH7p+PkXsZ6y+TjmiXrqJNUDnyoJ1ke3o2AcFiE43u6BV4F6wGXTrdUEAG9j
-	 VSXw/5BWVLS5DdU60JK6akP70LJfQ1Uz83vF9ILGD/BEYvnAOoG4aETXGTMA+uefpNKXp
-	 4qQuMbgYCpuO+1QsaRsPI+amP595ky1AWQ6AjIXhq9fKsxbyle/5OB7F0DAxUGoo1LZ8Y
-	 zUV/DFdsYrVEhop+3OeNJruiNqAZ7Uf//yG91Vgvpb1pAYhBgf4lWZAD932Nm1pA+ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441139;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Z8tlRqC1+e7V0VKmbgTz4ZcTYArEVRNAvtbbmd6NzSs=;
-	b=f6AOBhUxaSVnWQf6YViAB/nmKGuZ2W6UnG+D1zdIpHzr/o+Jl25s3GAlF2GbnfzycJ7A
-	 Df36bLoyV7pJEyDujmj9mjnTx5Ee8Oi8STxhAd+RwLOuHW3JzEwTO4tfwNcljaPW+hixS
-	 TMKYH7UiBRFx2B1qIhUmAcOSZFgDuh99mjXP4mq+d/GjeCUYAnhR7a9X9fO8TK/aySVyv
-	 S28lIzBjxN+bz8EZkLBxLeLz4iLma8VVqscMhkNLqSgd8jqz9kotK+bCbXJXKpzMq+JuO
-	 e9hCWRZ5XlN5LtnXMwKHGZBvwLqCJkUg09hfRlKgM6OZeffnZumXU+3oG8rK1oN8f0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyB7RsA9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796448576;
+	b=fLra5zJvpJUoy3DWamngRZae2eFzDvVkMhV0LtvFEawq0bFmSxxpB50ccAr5QIE47YWx
+	 cLDRM4xTd6KJRrT3vFSM9V6cSOUkhQNtWnaOg9nIWZMHYmRW8vX1HQjGG4OkZffWErbhq
+	 0gDXO2bEW+UCAlKb6j9vQUdC1FttlPg879Jh1pcPazfYj9Dy6CAN/mfuitHxPDm5E8+5s
+	 +4ax8JlPEmH4zUmogLJt3ZnIGmgYioFA1zSOpJQTh4Kr1hHIF8QxL5tb7cremylZn15Tj
+	 sqMCboBKA2sx9o3IAk46avP6zxShy1c77hEMa3rFzIyCa85OAZbe/X81IF9YMv1sa8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+	b=gbe3zcqFmGdWyyD+rl67CWdU7NoGGPwZR0xFQpOHB2Y2fbSdbS1/8MRoblAh19HERTyu
+	 KWAgzmCSAiXbud6torai8ExuqXxX6VR9IvIZe+nSeXf9pCROMxsKH2k+F/7+mYEgJ6QpT
+	 bkVhqpbLgwrX0kDHU9KfIzt/yMaQsrkuqCzFpwM4zDpn8XnDRNrDIUu4r4pxiudRY0n12
+	 8tgzm0Z7Zg4Gfe8WtIArAjyP7cYbAu6bZJLSG0rQc1A/PwCCdjlYZF8pcw5ur8IIu4pow
+	 SMuMk+5f2SvYTWlzkeBny6j6YiCk3nbNVG062LDd8ESSQzgk6kVDVg39KO+cGzqFESw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CC4606A322;
-	Sat,  5 Dec 2026 03:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C6B606A322
+	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 05:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C6B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyB7RsA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFC2D1F00936;
-	Sat,  5 Dec 2026 03:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441138;
-	bh=Z8tlRqC1+e7V0VKmbgTz4ZcTYArEVRNAvtbbmd6NzSs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CyB7RsA9c7s2IM3XlOz6kHmYrKiwiktvFfXuTLSH6w9SZoIV0WYH+0zPKy9uyivB2
-	 A+vUr2/pz8+dbzMeaecckzsIkiL0EhnqI8av71wGVYY9av6hjUXVUZ7T4oU7OZsD8y
-	 7Je0OEsY4c26bBw8vNRADjl9LYSCbPmumIEoMEYZvscb38ph8BbLs5+2VrSH6e9mcP
-	 OfgYa8ViE6IhO1463rz0SmQ14WuBIHmQuQruaYfxi+sK54b5k3ophIfH6sGlvc6B28
-	 iynkHUEr4rWGVgXC+/RteFD+lcpWJobK9CqQGhwyKmWwpLgo7Y9ehkH1cqMgRB2JdV
-	 j3/MJ0O7gtxAQ==
-Message-ID: <sashiko-outbox-250980@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH usb-next] usb: gadget: pxa27x_udc: fix locking in
- req_done() on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xinsheng Zhu" <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261205031306.25065-1-xinsheng.zhu.ny@gmail.com>
-References: <20261205031306.25065-1-xinsheng.zhu.ny@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:25:38 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=weHuv0ZB
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921d556c05dso30938736d6.0
+        for <linux-usb@vger.kernel.org>; Fri, 04 Dec 2026 21:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796448575; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W1IyLvW2Il0Oo0Qq0ojks40PORsbJgv/s1Ezv3G7qvV0JNPHqjt+ADqjNotjw0Mw3i
+         j2NMAMFj94o9oMxjoNTAtfuMPxUiE6dM1/Fq9tkK0qTxkhUsdmfHiypppewx2FEsKuDb
+         YB5yAWl//NciE6UfJkSH4twsGLoCrUUdKbln+w7DPCMzvykoReG5L9dgNHkdsx4IbOpz
+         Z7Bfy15nppB4xZnEsmOtxrXDjmCNhwl3JzfYvIs/8uggyDGmt7ulVx9gcL7wdoxTEHo8
+         HA9SA6IDZ8G3uuk5uZ1TDsjzzOH/eQeTD3F9nJmFHllO19yDsaEe2AVib34a0xyfB3W3
+         7s4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        fh=7Hn2cXL25EdNEUnAzrgWsoVjFGiVTQvURWVgLWnZns0=;
+        b=N+8RBKwAuTg0mrOLDakKuDSRCa2Om0KTZtRrFUGfVCo6S2PYYtOD0FbdSlgxm2InvC
+         goBonfOpsZBO5PjWEz5xGfRaMKcLlAXqiCRUT9/OFIPevJTQ+EQyF/8Md5fhXQu7n1Wj
+         r1to6z7r8F/iaIfYRq6okEbD1GXY+WXnrSATRMnj9hAZjwPDZo5Ltq+nK8BjsUSMbUvM
+         eo2+x+Rph0O8kwA5c4dm1afMlXjtNSOJU3fNGaz5fkOPF8AuKsN2nQQ/FLwne8z6Lg1G
+         XXKdUOZawAMas8ISCEm7315mn5rnJ7E5FlQ/+ae1wHC2lpZtGbalsEx4ooK0d+7Zk/i2
+         OJxw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796448575; x=1797053375; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        b=weHuv0ZBjNtb1o3HAL1s0rlzJO7tOr7SfNMxPTfWPpDlBeCfJ++Idp6q4RD6zaAO0P
+         5AbuPo4ODy2qAmTernaAdTwCJkygo94l74HVu+x1Tqhs0nUpebxocYM5AtflwU7duvjZ
+         gMJl4wXmOqRl9rjzrgbIIXXn+oY1o8OvdZJPaOzWmodswkI7nW0H1BS8/MFFpixFpg1W
+         eZluAmtU5xLW4a9ww3/mgTjltssTeKERYiKhPiDWGDGNT4lF8AADB/ovYszM9DVhDvxD
+         619Qal9pPlhNvKnVLLjBjyBgt6LUjFBFAVdEgpacGvHHf+C7McI+wsmg9ciB7Pq/gtch
+         2kRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796448575; x=1797053375;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gvxVy/kR37Ad6F2eS9dELiObH87yr1xzvqP4PGlHNiE=;
+        b=yaH1sZCsXRDBAgw6yE2pjN9XX2O2yw7Hygzm2Zkw9I0DwRoqzzmX26SKrZX2eTDe/M
+         2lWCVRyx9ukhcB0F7G2gn42dwiM9CaZQ4H2KPOr0XfgBM8yKoH14v+m54No1yj+/RkPB
+         J7W/HCSOPzDXus9wxrjA6rTtUVlz7hktjT+msL7IsnLkNQTx1GLy8aPfptporCePg1Hm
+         L/qtGLOMeCUbFLWAl76dZxAxGQR5vfO5oivkxYOs1nBWIETaTYvYWZSAlLeSO1Q69mMm
+         GxF5MYHE/Q/DM7TB8Esv33m5ulDht/46ELq0Q0A3ahA56Kzy+ksxnBY1aKvPKFVvEKB3
+         Oanw==
+X-Gm-Message-State: AB4q+uFafdLFqX+++0gB7LW4lEfVlYi///7CnLFSaAlIasjIgZbJ2ico
+	ePBBHCt0+h/dbCZTuHyO6c2G7Bv4/Xy6kiPFFXTi+KnILoFDm9aA/6HY3Ptnvn3P9gKmoZ5uddp
+	/akK67eCfIKylxDFTJLWL0G6V37LDR/w=
+X-Gm-Gg: AZFdTZdo97g95PezDMLjrLSLk4YuxBeHRzhtAFsphyLxGeLgO9znnFy99a8/Iomo2nn
+	kXS8RDLIT6lrRExbRDSJ44iftQECM9R9dV2L2h3eyjFqUj0CcQ041dPLJlflCy/yU4qI242+F+d
+	errJaoh6Gp+oSXar35qxOcLDrKVUl2pwaQIlVe5a7p8DLOkDAI3p2dwtgMv+ELJYr9myhFY7C9Q
+	1dtWvpwmp/SoxObElFmxSyEgC3Bwu8beaYFwoSOx679pVWEkUDLZzASKyy2ppZUs7iRZqAeGiE3
+	dJARTF3dRY7phMrXMvBRJIC93Cv+6QLRbzYLQkbku3iz4yiUNiNxBl9NVKwkfZyv5p0pNubIVMC
+	5il24rIeDpRpajiiFV6gIOgnvCmuuF2XBVng=
+X-Received: by 2002:a05:6214:4108:b0:920:f523:a79d with SMTP id
+ 6a1803df08f44-921e24683abmr61338106d6.12.1796448574782; Fri, 04 Dec 2026
+ 21:29:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 4 Dec 2026 21:29:34 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 4 Dec 2026 21:29:10 -0800
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,68 +102,53 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+From: Tasos Kozis <tasoskozis@gmail.com>
+Date: Fri, 4 Dec 2026 21:29:34 -0800
+X-Gm-Features: Aa3M54pBxECXCLs8J2aAYBBpbV--qOM4jzt_vRRDjdie6WpN8vcY9RL8-Pq8OBk
+Message-ID: <CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com>
+Subject: [BUG] Raspberry Pi 4: recurring CH340G bulk-IN STALL (-EPIPE) and RX
+ stops on 6.18.65
+To: johan@kernel.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: gadget: pxa27x_udc: empty ep->lock pairs and unused
-  pflags in req_done()
---
+Hello,
 
-commit 15927850a0e1e014c34b3d8d8f2da88f14a342f0
-Author: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+I am reporting a recurring USB serial receive failure on a Raspberry
+Pi 4 running Raspberry Pi OS (kernel 6.18.65+rpt-rpi-v8), with a
+CH340G (1a86:7523, ch341 driver, 115200 baud, 8N1), behind the
+internal VIA USB hub (VL805 firmware 000138c0).
 
-usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
+On 2026-12-05 at 01:57:42 (UTC+02:00), the kernel reported:
+ch341-uart ttyUSB0: usb_serial_generic_read_bulk_callback - urb stopped: -32
 
-This commit replaces the explicit local_irq_save()/local_irq_restore()
-calls around usb_gadget_giveback_request() in req_done() with
-spin_unlock()/spin_lock() on ep->lock, acquiring and releasing ep->lock
-with spin_lock_irqsave()/spin_unlock_irqrestore() when pflags is NULL.
+The xHCI trace shows two consecutive Transfer Events with status
+'Stall Error', slot 2, ep 5, followed by Reset Endpoint events for
+Bulk IN. usbmon recorded endpoint 0x82, status -32 (EPIPE). The
+receive stream recovers after restarting the userspace serial bridge,
+but the error recurs at irregular intervals.
 
-> diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc=
-/pxa27x_udc.c
-> index 9fd079cb65c6b..774e50d00d090 100644
-> --- a/drivers/usb/gadget/udc/pxa27x_udc.c
-> +++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-> @@ -672,13 +672,15 @@ static void req_done(struct pxa_ep *ep, struct pxa2=
-7x_request *req, int status,
->  			&req->req, status,
->  			req->req.actual, req->req.length);
-> =20
-> -	if (pflags)
-> -		spin_unlock_irqrestore(&ep->lock, *pflags);
-> -	local_irq_save(flags);
-> +	if (!pflags)
-> +		spin_lock_irqsave(&ep->lock, flags);
-> +
-> +	spin_unlock(&ep->lock);
->  	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
-> -	local_irq_restore(flags);
-> -	if (pflags)
-> -		spin_lock_irqsave(&ep->lock, *pflags);
-> +	spin_lock(&ep->lock);
-> +
-> +	if (!pflags)
-> +		spin_unlock_irqrestore(&ep->lock, flags);
->  }
+Replacing a PL2303 adapter with the CH340G, updating the kernel from
+6.18.60 to 6.18.65 and moving to another physical USB port did not
+eliminate the failures. USB autosuspend is disabled for the adapter.
+No Raspberry Pi undervoltage was recorded, and the ESP32 continued
+running through an earlier incident. Electrical transients have not
+been ruled out.
 
-[Severity: Medium]
-When pflags is NULL, should req_done() avoid taking and immediately
-releasing ep->lock twice with no protected code in between?
+The symptoms appear related to raspberrypi/linux issues #5211 and
+#2406 and the proposed generic bulk-IN stall recovery patch v2 (1
+September 2026):
+https://lists.openwall.net/linux-kernel/2026/09/01/481
 
-On CONFIG_PREEMPT_RT, spin_lock_irqsave() does not change interrupt state
-and only acquires a sleeping rt_spin_lock().  Callers passing NULL, such
-as handle_ep0() and pxa_ep_dequeue(), now add two empty ep->lock cycles
-that can contend with concurrent queue operations while protecting nothing.
+Could you please investigate the recurring STALL and the generic USB
+serial RX recovery behavior after -EPIPE, advise whether an upstream
+fix is being developed, and consider a stable backport when a safe fix
+is available? I understand that the original cause of the STALL has
+not yet been established and that the recovery patch has an
+outstanding synchronization concern.
 
-Meanwhile, ep_del_request() earlier in req_done() remains outside this
-lock acquisition; moving it before ep_del_request() (and keeping ep->lock
-held in pxa_ep_dequeue()) would protect the queue update instead of
-locking empty regions.
+The serial link is part of a heating monitoring system, so a supported
+fix would be preferable to an experimental kernel module.
 
-Also, *pflags is no longer dereferenced anywhere in req_done() or its
-wrappers, so keeping unsigned long *pflags as a boolean while its
-kernel-doc still describes it as saved spinlock flags is misleading.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205031306.2506=
-5-1-xinsheng.zhu.ny@gmail.com?part=3D1
+Thank you.
