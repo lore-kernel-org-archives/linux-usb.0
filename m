@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460982;
-	b=pEkEeHzbol4xK+YEDwJBpvRvGc0qVEZjRM/7ySKp695P9nqka9YnXipfw+kMIK9QMTdU
-	 LMI8a6hJo5jlSYUhujBx/ATxfKy3UhLXRBpAeMQApxNsDbR8Y6UJ0FVsWhapmj4hcIWHI
-	 AmGypbe2/yE+bZmdIJdpimqNja6O5D8eDvGKluQJ9/TOnvzjvy9y56cvMigq0C30zqDVw
-	 9klNmVqCdc6mAIXcNa9+KrYJzt6PKY7b3rjXFogLXtnwYjbLf3+qqDy5L3YCPwrsVPqeh
-	 x+Ww0zpYhbFPanMkki0eBHTARMg6tFLz+TE66CM5Z+ZYQ/u2+HN5Qmg1PFOAR1ANuYA==
+	t=1796461094;
+	b=3DuqBz1+ZDt5JuWj7DeA93lcp8Ja4bBcNY42KgPDVWVa2cKg39o6fA3YZkEx1JcwF5Fh
+	 S7aFPl6yvNyKX8Wxd3wLCYVajtJcxQ19zXbNJZa3xg7pjX0MMyIpXbanxpUmjfEFSvA0u
+	 gcS9kdG5ntkf8avzlaIXGNREgPAR7UrwJYJyZQuXqK7nq8vlaAo8TNlTSgUPisNwpvSNB
+	 wMpop5+npV4wuII2mvtl6DEIwPm2dPYIXETbmO2nQIv+OExua9waEy26g2F0oAx6b6luM
+	 LEA1XSEYryLJ/uXOIFt8kWdLzRopOI4MtDligtejR5XCACPhNyeiV3oEgbL5gwm/u9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796461094;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2GJIo+NTS/yPAl9aOOfcHD16PY057aa+VTsC/bXPuSI=;
-	b=S8XH+joffmMur/P6Ane87GRITFy9OaTPmspdlL8eD3EcIF8FZHHgMBotqXwVaa6MTGHE
-	 3EsHHN1wdWcWrR5flb4VEmShWzTgylTONXMyn89+d9C3Iuo/LT10U/8lWn+p886gwLtNa
-	 +pXvUbi/9y09OvoVGM5IoY7/9hl/Crtz9nGnWFnYPMm0OuweJGB0hGN+qoICZXTrk2W2Z
-	 49hyeTs692mkax5+bCHnW3RC7Hx/z/HiBEIIlnPG7arjgRhlq8iKNInlzb1wfBOgL5KfX
-	 zxLdWZ0g9p05Fw2uiHFfqPt8WwzHbIEQI69TR2mQpa6Quj76DbBXq1jAzburqXPfKfA==
+	bh=a99YQ/jRUkoFMAso69AL56V3DxZ0yfxbqLGBhF8GVfc=;
+	b=bPqf4YK9u8GXCbh9RJOdK2R9Ls8kRT92Eq318q/LeVb+sFD2mmbbfTI/ayZm3Ivc07OQ
+	 k5k0jR0KIR0+vV3N0NTtpnsSVrThdIZvxe03hdFOeMQbCtBQkkwdwitWxAoqYUOjK4iCu
+	 /tnXqQ2JJjUM121i0MnuX0X0CPkyMszpv9/yXL0HyzNgLIb7cos6OJWebd6pZhDnP5D6c
+	 I4Kkwhpma5r4Pc7K2+eyTLz6K0qsJNGycMof1JZ0F9Io9mhRLXn4zDVCHjsCcvpS4udt7
+	 xdndWyrBhFkZ+tZQ+A32AL/74S/T8JsUb8+uGpSIIcBH9W9/fHzGTES8GBOG/VbdUJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCjIV5Rz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f2+/3fao";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E0F606A334
-	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 08:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89484606A322
+	for <linux-usb@vger.kernel.org>; Sat,  5 Dec 2026 08:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCjIV5Rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCD5A1F00936;
-	Sat,  5 Dec 2026 08:56:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2+/3fao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538F61F00936;
+	Sat,  5 Dec 2026 08:58:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796460981;
-	bh=2GJIo+NTS/yPAl9aOOfcHD16PY057aa+VTsC/bXPuSI=;
+	s=k20260515; t=1796461094;
+	bh=a99YQ/jRUkoFMAso69AL56V3DxZ0yfxbqLGBhF8GVfc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aCjIV5RzeruaP6Wr9hLWhbGa7GQzfbJbnZyFTAVrKii8S0pmdA+j4wEaGjtAICKre
-	 TRcUiyMfsTRo+Y9gGLiVAniBpxy0pdkMz7b75pNVMF1HW/k6oP7NvVq50cwLLLPL+e
-	 Y6YVrFaVJNnr93G0cTA6K/bpM7SbPWTU+Ce+eAay/psEak0nCiK8UrVkLjpKKnVdB2
-	 nC2HH3zojGcaBu8FLSjGCl8KMhfT82jA/U6DrA6TloEGwZ/apr5QSFCRmhr85widsa
-	 Mq/hIo0VWQcaQ9b2QoZcQUUlh8JR0qC/AXSZAzp2x7ySkNZxuyyXOGSmpMUmZfq7hp
-	 Dn9MvDIXUTysQ==
-Message-ID: <sashiko-outbox-251319@kernel.org>
+	b=f2+/3faoAB/x57lgUphODHXZjGJTWVyIgjrzj+FpR6GomrMN84aRotzbQxT39QlNu
+	 9GLwnuh/qV4Quy58GaoWOZKPiuNnKlbQD727knqruJc1q4SUKb9EKyX1FTGs11qrzb
+	 j/jgcMMmNppEpCLcpXo+QxuOj6mIjX8J8DAxmczrhzcMMdhVLQ4S37jP205pu1Og7i
+	 UzZU4aLYqzBK6cAseHgE5J2pBENgtGoJS87AMCf6WvumYEgcv0l1Zt1tTXqeaSE4PJ
+	 tqutwy/LcqNwfrXcSMaX+PCFpR6npzgeJaO21EiPoGLzac/h0or45tRrh3MuoNIKtT
+	 C2KqpWw8JLb4Q==
+Message-ID: <sashiko-outbox-251330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 11/14] thunderbolt: Add platform NHI driver
+Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chunfeng Yun" <chunfeng.yun@mediatek.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
+In-Reply-To: <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 08:56:21 +0000
+Date: Sat, 05 Dec 2026 08:58:13 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,164 +60,113 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] thunderbolt: tb_nhi_pm_ops noirq callbacks invert ACPI platform
-  PM ordering
-- [High] thunderbolt: nhi_isr() causes interrupt storm on
-  level-triggered platform IRQs
-- [Medium] thunderbolt: nhi_platform_do_remove() leaks wakeup_source on
-  teardown
-- [Medium] thunderbolt: pm_runtime_put_noidle() before
-  pm_runtime_disable() races drvdata
-- [Low] thunderbolt: nhi_platform_driver assigns .driver.pm without
-  pm_ptr()
+- [High] thunderbolt: moving PCI IDs to thunderbolt_pci breaks blacklist
+  and initramfs
+- [Medium] thunderbolt: moving icm.o to thunderbolt_pci renames
+  start_icm parameter
+- [Low] thunderbolt: missing linux/export.h in four files adding
+  EXPORT_SYMBOL_GPL()
 --
 
-commit b442c5ebfee8bab338c63df36d4eb9041e54f694
-Author: Chunfeng Yun <chunfeng.yun@mediatek.com>
+commit e026bb092855a37bc1fed58283abd5123fa15e50
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-thunderbolt: Add platform NHI driver
+thunderbolt: Make PCIe NHI support opt-in
 
-This commit adds a platform driver for ACPI-enumerated Thunderbolt/USB4
-NHI controllers matching ACPI0015, including optional dedicated wake IRQ
-support.
+This commit decouples the PCIe NHI and ICM drivers from the Thunderbolt/USB4
+core module into a separate thunderbolt_pci module under CONFIG_USB4_PCI,
+and exports the core symbols needed by separate host controller drivers.
 
-> diff --git a/drivers/thunderbolt/platform.c b/drivers/thunderbolt/platfor=
-m.c
-> new file mode 100644
-> index 0000000000000..ce3bb65543c11
-> --- /dev/null
-> +++ b/drivers/thunderbolt/platform.c
-> @@ -0,0 +1,155 @@
-
-[ ... ]
-
-> +	ret =3D platform_get_irq(pdev, 0);
-> +	if (ret < 0)
-> +		return ret;
+> diff --git a/drivers/thunderbolt/Makefile b/drivers/thunderbolt/Makefile
+> index beb054c3126b1..a563bf2b03455 100644
+> --- a/drivers/thunderbolt/Makefile
+> +++ b/drivers/thunderbolt/Makefile
+> @@ -1,10 +1,13 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  ccflags-y :=3D -I$(src)
+>  obj-${CONFIG_USB4} :=3D thunderbolt.o
+> -thunderbolt-objs :=3D nhi.o ctl.o tb.o switch.o cap.o pci.o path.o tunne=
+l.o eeprom.o
+> -thunderbolt-objs +=3D domain.o dma_port.o icm.o property.o xdomain.o lc.=
+o tmu.o usb4.o
+> +thunderbolt-objs :=3D nhi.o ctl.o tb.o switch.o cap.o path.o tunnel.o ee=
+prom.o
+> +thunderbolt-objs +=3D domain.o dma_port.o property.o xdomain.o lc.o tmu.=
+o usb4.o
+>  thunderbolt-objs +=3D usb4_port.o nvm.o retimer.o quirks.o clx.o
+> =20
+> +obj-${CONFIG_USB4_PCI} +=3D thunderbolt_pci.o
+> +thunderbolt_pci-y :=3D pci.o icm.o
 > +
-> +	nhi->irq =3D ret;
-
-[Severity: High]
-Can this cause an interrupt storm on level-triggered platform IRQs?
-
-tb_nhi_probe() requests nhi->irq via devm_request_irq() with nhi_isr(),
-which only calls schedule_work(&nhi->interrupt_work) and returns
-IRQ_HANDLED without masking or acknowledging the interrupt.
-REG_RING_NOTIFY_BASE is only read later in nhi_interrupt_work().
-
-Previously nhi->irq came from PCI MSI (edge-triggered), whereas wired
-platform IRQs on ACPI SoCs are commonly level-triggered.  When a
-level-triggered interrupt fires, returning IRQ_HANDLED with the line
-still asserted causes the controller to re-deliver the IRQ immediately,
-starving nhi_interrupt_work() and livelocking the CPU.  Masking or
-acknowledging the interrupt in hardirq context, or using
-devm_request_threaded_irq() with IRQF_ONESHOT, would avoid this.
-
-[ ... ]
-
-> +static void nhi_platform_do_remove(struct platform_device *pdev, bool re=
-set)
-> +{
-> +	struct tb *tb =3D platform_get_drvdata(pdev);
-> +	struct device *dev =3D &pdev->dev;
-> +	struct tb_nhi *nhi =3D tb->nhi;
-> +	struct tb_nhi_platform *nhi_plat =3D nhi_to_platform(nhi);
-> +
-> +	tb_nhi_remove(nhi, reset);
-> +
-> +	if (nhi_plat->wake_irq)
-> +		dev_pm_clear_wake_irq(dev);
-> +
-> +	device_set_wakeup_capable(dev, false);
+>  thunderbolt-${CONFIG_ACPI} +=3D acpi.o
+>  thunderbolt-$(CONFIG_DEBUG_FS) +=3D debugfs.o
+>  thunderbolt-$(CONFIG_USB4_CONFIGFS) +=3D configfs.o
 
 [Severity: Medium]
-Does this leak the wakeup_source registered by tb_nhi_probe()?
+Does moving icm.o into thunderbolt_pci rename the existing start_icm module
+parameter?
 
-tb_nhi_probe() calls device_wakeup_enable(dev), which allocates and
-registers dev->power.wakeup (along with its child wakeupN sysfs device),
-while tb_nhi_remove() does not call device_wakeup_disable(dev).
-device_set_wakeup_capable(dev, false) clears dev->power.can_wakeup
-without detaching dev->power.wakeup.
+icm.c defines module_param(start_icm, bool, 0444), previously exposed as
+thunderbolt.start_icm.  With the new module name, thunderbolt.start_icm=3D1
+on the kernel command line is silently ignored, and "options thunderbolt
+start_icm=3D1" in /etc/modprobe.d/ causes modprobe thunderbolt to fail.
 
-Because device_wakeup_disable() returns early when !dev->power.can_wakeup,
-even device_pm_remove() cannot free the wakeup_source later, and a
-subsequent re-probe fails in device_wakeup_enable() with -EEXIST.
-Calling device_init_wakeup(dev, false) instead avoids the leak.
-
-> +	pm_runtime_put_noidle(dev);
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_set_suspended(dev);
-> +}
-
-[Severity: Medium]
-Can calling pm_runtime_put_noidle() before pm_runtime_disable() race with
-nhi_runtime_suspend() and cause a use-after-free on tb?
-
-CPU0                            CPU1
-nhi_platform_do_remove()
-  tb_nhi_remove()
-    tb_domain_remove(tb)
-    ...
-    kfree(tb)
-  pm_runtime_put_noidle(dev)
-                                pm_suspend_timer_fn()
-                                  nhi_runtime_suspend(dev)
-                                    tb =3D dev_get_drvdata(dev)
-                                    tb->nhi  <-- use-after-free
-  pm_runtime_disable(dev)
-
-tb_nhi_remove() waits for tb_domain_release() to free tb, but
-dev->driver_data still points to it until device_unbind_cleanup().
-Dropping usage_count to zero while runtime PM is still enabled lets an
-armed autosuspend timer (or a stateless USB3 consumer device link)
-invoke nhi_runtime_suspend() on freed memory.
-
-The same ordering in nhi_platform_probe() under wake_irq_err can trigger
-a NULL pointer dereference in nhi_runtime_suspend() while
-dev_get_drvdata(dev) is NULL.  Calling pm_runtime_disable(dev) before
-pm_runtime_put_noidle(dev) closes both windows.
-
-[ ... ]
-
-> +static struct platform_driver nhi_platform_driver =3D {
-> +	.probe =3D nhi_platform_probe,
-> +	.remove =3D nhi_platform_remove,
-> +	.shutdown =3D nhi_platform_shutdown,
-> +	.driver =3D {
-> +		.name =3D "thunderbolt",
-> +		.acpi_match_table =3D ACPI_PTR(nhi_platform_acpi_match),
-> +		.pm =3D &tb_nhi_pm_ops,
-> +	},
-> +};
-
-[Severity: High]
-Does using tb_nhi_pm_ops invert the power-state ordering under
-acpi_general_pm_domain?
-
-When platform_probe() binds an ACPI platform device,
-dev_pm_domain_attach() attaches acpi_general_pm_domain.  Unlike PCI PM,
-acpi_general_pm_domain transitions the device to low power in
-acpi_subsys_suspend_late() (and acpi_subsys_poweroff_late()), before
-tb_nhi_pm_ops.suspend_noirq (nhi_suspend_noirq()) runs.
-
-On resume, acpi_subsys_resume_noirq() runs nhi_resume_noirq() while the
-device is still powered off, and because tb_nhi_pm_ops.resume_early is
-NULL, acpi_subsys_resume_early() postpones acpi_dev_resume() until
-acpi_subsys_resume() (with the same inversion in hibernation
-restore_noirq vs acpi_subsys_restore_early()).
-
-On SoCs whose ACPI power states gate the NHI clocks or power domain,
-nhi_suspend_noirq() and nhi_resume_noirq() will perform MMIO register
-accesses and control-channel DMA while the controller is powered off,
-causing MMIO timeouts, failed tunnel recovery, or bus faults and hangs.
+> diff --git a/drivers/thunderbolt/ctl.c b/drivers/thunderbolt/ctl.c
+> index 965988b18608f..96717a0a94b13 100644
+> --- a/drivers/thunderbolt/ctl.c
+> +++ b/drivers/thunderbolt/ctl.c
+> @@ -9,7 +9,6 @@
+>  #include <linux/crc32.h>
+>  #include <linux/delay.h>
+>  #include <linux/slab.h>
+> -#include <linux/pci.h>
+>  #include <linux/dmapool.h>
+>  #include <linux/workqueue.h>
+> =20
+> @@ -96,6 +95,7 @@ struct tb_cfg_request *tb_cfg_request_alloc(void)
+> =20
+>  	return req;
+>  }
+> +EXPORT_SYMBOL_GPL(tb_cfg_request_alloc);
 
 [Severity: Low]
-This isn't a bug, but .pm should be wrapped with pm_ptr(&tb_nhi_pm_ops)
-so the PM ops pointer evaluates to NULL and can be discarded when
-CONFIG_PM is disabled.
+Should this file include <linux/export.h> for EXPORT_SYMBOL_GPL()?
+
+ctl.c, domain.c, switch.c, and tunnel.c all newly add EXPORT_SYMBOL_GPL()
+without directly including <linux/export.h>, which triggers W=3D2 build
+warnings from scripts/misc-check.
+
+[ ... ]
+
+> diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
+> index a7c92083f820b..850c301bc87cb 100644
+> --- a/drivers/thunderbolt/pci.c
+> +++ b/drivers/thunderbolt/pci.c
+> @@ -690,7 +690,7 @@ static struct pci_device_id nhi_ids[] =3D {
+>  };
+> =20
+>  MODULE_DEVICE_TABLE(pci, nhi_ids);
+> -MODULE_DESCRIPTION("Thunderbolt/USB4 core driver");
+> +MODULE_DESCRIPTION("PCIe-attached Thunderbolt/USB4 host interface driver=
+");
+>  MODULE_LICENSE("GPL");
+
+[Severity: High]
+Does moving MODULE_DEVICE_TABLE(pci, nhi_ids) to thunderbolt_pci break
+existing module blacklists and initramfs configurations?
+
+kmod blacklist rules only suppress modalias matching for the named module,
+not loading it as a symbol dependency.  On systems with "blacklist
+thunderbolt" in /etc/modprobe.d/ (for DMA attack mitigation), udev will now
+match PCIe NHI devices against thunderbolt_pci and load both modules anyway.
+
+In addition, initramfs setups or scripts that explicitly include or modprobe
+thunderbolt will no longer pull in thunderbolt_pci, leaving PCIe controllers
+unbound.  Keeping the PCIe driver named thunderbolt and naming the extracted
+core module thunderbolt_core would preserve existing configurations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205083342.4009=
-278-1-chunfeng.yun@mediatek.com?part=3D11
+278-1-chunfeng.yun@mediatek.com?part=3D9
