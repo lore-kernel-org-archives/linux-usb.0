@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538765;
-	b=ffuvpZlBirOD3ccPvSGVev5rCDBv+F9Yu2w+7dD/pcWWEBi8wJdh0Mjc2TYf6Pxy0dq+
-	 ps47ouYrMgSV680bw3UjpS+vTkMeHuj1vHtjPMN6jx2PvRLEHRJYspt/B5/NkGdUtH2lQ
-	 v/D9zYDVtPq5u93e3ZXwrDYaqTAWFDYbMi3nAqSPsebvY/QOnuzvCDOCCmAHiZjVyWjt7
-	 Fwr3/w84Ias/j1Jmu3DGy3gK0KY717QNr5HJbLpJ/g6C7OfoD3z2oTaWoRRIL/LqbMiSm
-	 rbczSqPlc30EaVl7Xpmh3Rs9UXxoWapSPSHqEUzYT7b5r5FtGrSoxZnQnlIgBm27u6Q==
+	t=1796543975;
+	b=PQj50w0ptoYNN/hWDPF+2LZIhCSUYdNZHd7ZcYVgMIYOArmdDnyXVBygPL7Pmmj9ubbi
+	 dQFT1MMU0MNrSyO7364at0KVxo4oQ5MypuBFoFHfn7KlttS1X/zma7UEH2sto+JwXK2dr
+	 LILd92YMZahXaT21lJURzLCizQr1rSywYrXPS7c5gBfhov58p8ozBF0z2ea4EOeAWlaJd
+	 u+tSbnvpe9XUhVPVDJyHpxz2XC4WpmbyJaJCbFeXkhb9MXMa751zHbLpYsQ1JLGBpQPDL
+	 ZQoGs7I1fyW5F4J2rs2akcTE4mQk/pc8IbjNkg3qy8YUK/tqbtUDHrmU+im2sZMJs1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538765;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=sRLhbG035XV23I5uNoiA0SfpdfAqWA6cr3/qLbyOQbI=;
-	b=qcurdyb7fgC8l8Vf7hVUn5hDgU7JXyjqJkQo0yjjRACIW2dX5odbsOpkVXpwZnvYNDLY
-	 w4UUA7YFBzV8NglJYw1rYlQBGiRDYoPsuTnODtfaqBF64PBPgxb2VVulKkrCu2XypeCZj
-	 h5911MlAPH4CJLvL3f/q09gI5Wa6t0hBqFPDbR38bmTvmNW6BnhyucyuZqYlCCYWQqe8/
-	 CemTeIP7Md12oBAbjeTTQELgwWNY01RN1TrkAw03iI7/pUtz/lgHvpeZdx6+1N//9b+h1
-	 s8mgDUISZqIccCQBpDtwQB1cz+4fNjS4gW0zf0SnqUqAVPu+Mg+wXj7KunXGW4CX0bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796543975;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=btNA1hGOYuXuQaZJs9/XoVCZStfrS42Hr6UH5JJxqBw=;
+	b=gV5vEBdt5+NX+NYYqC7LoMYnP9Uh1QT8D4DuvDtC7uKB+yB4vi+6Ri4eg0HKkEyjRy2n
+	 TCcvy8ewI08hynuIX9bLaazkRSflgFOmo1r5mdvQ5TFOuYL2wwHWffnufvh3R/C7SfLQm
+	 G3wSky3mH3iKKbAunEuQoNmGcAIK0Fhiqd4NKHZT3yz3NSN+yjMlzkjgbEklnVQd2QrVY
+	 Q+u2Hfo+AUFzXJdalrci21GLKsH+ZahI2QE/EanO7XRDmz+/ctlbFFOCLqsCmMw+Z4gQU
+	 p2j+lzpYIOr+rsxK7BWooldiqmuZhDsn0tvjYQUTnjLFhtTKLj2Poy83vTtLR4FSabw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Uom7LfkK;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="2XwT/0BK";
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=RHQroA2u;
+	arc=none smtp.remote-ip=203.205.221.239
+Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4C7606A31F;
-	Sun,  6 Dec 2026 06:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AEB606A31F;
+	Sun,  6 Dec 2026 07:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Uom7LfkK;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=2XwT/0BK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796538762;
-	bh=vJPzUm54XPRlRLIPfYMta+FvJ1z4fzVOgLuLaokfAJs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Uom7LfkKLLvNDk2D4vHBVTgxPhIvJIvrPHkunN2/yKPg1yXoixdbXSJIYgL6oXZGM
-	 Rg/vPU0JqCT45SXJ3irN415Fks1ujNFQFdXQn2tzDxhPxkTXrxZ6tWrzy6pBaU2ju/
-	 XcO92UilnAG9bbtREJpVCUarY0guUNVQnKqqBXeMcv0yEqaKVt0swn0IPma1LszIvq
-	 bBlF47mpTJYHmt+LlGjAbzsx/nAPQ2d2OpIKT+x9BhTzfqGhbWgCb/VvrotUc3jFnJ
-	 YlwgcFp3EjL/ZbVzn+pvlG5150ELfSgiebv8RVvyvLd6YJc4NJ4GH3qj1NPmLJlDRP
-	 HdvfxBQ4UpccA==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 907E14A2CD; Sun,  6 Dec 2026 06:32:42 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796538761;
-	bh=vJPzUm54XPRlRLIPfYMta+FvJ1z4fzVOgLuLaokfAJs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=2XwT/0BKwt77J+EZlqELFccB68NqeP5l7+CwBkNR9PLT5LyI+haWOlshIqJ1bH2Ox
-	 qXhThZJc93EdgnnS6qGPoQNLsp3tzj8dvpDTAJF0EtISg9iSH20jFD1DepppPNRtTS
-	 OiHTPTDdCeynDz85tTf83mq+uGa8scHhrXYBDsFoEWOvsDx7b8cKcc8F1zZlo3XKta
-	 1WPPjGLBsReRhKb6KZJm1Is6dIv+rz5W+rhibozPPUaRVuKWlq0RUOKv1tOSn40/Uh
-	 zyEp2BZ2m9k06pwqQR9cCA3IXdThUp32YOJJFhMv3VkgWefkQXVIWBlhEW0JfS6MPl
-	 uGXOUZ5PH9LzQ==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 0C5754A2BE;
-	Sun,  6 Dec 2026 06:32:41 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 06 Dec 2026 07:32:18 +0100
-Subject: [PATCH net-next v2 1/3] net: usb: ax88179: Add PTP data structures
- and definitions
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=RHQroA2u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796543963;
+	bh=btNA1hGOYuXuQaZJs9/XoVCZStfrS42Hr6UH5JJxqBw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RHQroA2ukKsFCbLcwbjI2jhW+IfRMxlK0mTnSJknvfTXXF8FpZZd5u5wPhc62nx/S
+	 ypqaS2gTNiH1GEkiRFGuJfcq5atizp8kIQfLqvf4WC4eTlbIaeX43sSeLChhrnXgpc
+	 AaPcZ/6id29S5B5mF8bx7O8h1AbJ3XnRPYlOrZoA=
+Received: from localhost.localdomain ([240e:3bb:3030:71a1:74f5:677:abaa:2669])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id ED53B261; Sun, 06 Dec 2026 15:59:21 +0800
+X-QQ-mid: xmsmtpt1796543961tk8a78iyr
+Message-ID: <tencent_BDDBCB1F0C771468401DD3734A9CEB695B08@qq.com>
+X-QQ-XMAILINFO: OV65e10zTgieeenkkkmekpG5k2yXVAIA8XtAzdSkffsBjqpaAkEmqG4cp7d6OC
+	 nICnMBJGmhx5vfQzonmtk9CYyAOg6L9J+E9owIcrXvbsX5eUCqo20rL4ItBvCwKL7S9OwbHlBD9G
+	 lSoFXdh/9ksiV3XKSmhh4MY9HHvfkpWPEPQILGOnn8BNkRNzPeiU5n+7nekfXLJFMg27F3lXvRIT
+	 RF8Tw2VEQLpdiJemlbm1dO+yGiy9Z/4+07R0ce3SFZEYCt+4OpREmat1YYAshSB6W4aMx3tIT9T8
+	 vmPUEtUl8nL5A3UAqckf26ENFRFh4uuGj/rdV6/3EIUXEedcO6e0TOm91D4967TI7NpgtDpJMcoQ
+	 v7wsbjPWtUU6irqPbx0iZk25LrgUFYTuCACd7qgXOGFXYES78neJnKhMQ1tAJB+xLtCawyI+PbOW
+	 yw+d/Jzypza2CjcmP17G9QNO/p9zud+Z2Da/IU9m3acPSV3ViQ/m3+J+9e1p+Ngf4qdjUR0Y1Eix
+	 N2S9YfZRp3bfVZFp/q7FNFieFLgdEzHEEyNzGIrQmgCzgPQP8tOx9riYmTEqTO4dZdGWRoBL7BkE
+	 FqQTHbyfxkFgU+uJN4v/CtJScPqpJCZOWEuHaQokQ0qO/DUXWuvXrC27fiLbJ9lFheIfOsuC+3xq
+	 vEj4mU2jTvFKHE28GFrjiiZ9EMsaRjVZnG3P2cOnHi7CzsnKSSu+uVzi9jInYFuEgUpLU2xn3pdP
+	 TAVozMAVoQ1Im2i1NQy0Lp66QR/FHIQ829K5O3O63VCa3zva0eFzF/IuRFnAI1heHf33rIacDe++
+	 JSnc7t7qxBBE6VRty+3sLwdT9ZjzidevQ4S6DdJq1W7pH7unPBRZYfoV7TO3hfxGu1NWdnbUrxFH
+	 MgBK+X/WyPTfGtVij1pUxa3qV45nWHZJc3jCkfH1DSkgf57/3ux0N7WgbW4Alg+oQdEPR+KpCijQ
+	 edipgorKvYPTkJQOOjhmtkrWKxRzDQkjVaSXIa/E1ONoU4ebZKMjdT5ild0Uv1YoVUdfUR+8rytr
+	 ELlraVcoFpFU9GRrr3LjDb1OJPu7nV6iENXWA+Pw==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: memoriaru@foxmail.com
+To: heikki.krogerus@linux.intel.com
+Cc: linux-usb@vger.kernel.org,
+	badhri@google.com,
+	gregkh@linuxfoundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH usb v5 1/2] usb: typec: tcpm: make responder Soft Reset channel-aware
+Date: Sun,  6 Dec 2026 15:59:21 +0800
+X-OQ-MSGID: <1764988801.1.tcpm-v5@foxmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <1764988800.0.cover.tcpm-v5@foxmail.com>
+References: <tencent_443620EAE95525A375BB2D8A653406630A07@qq.com> <awBIRnc9lBkdVhEK@black.igk.intel.com> <1764988800.0.cover.tcpm-v5@foxmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,146 +82,93 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-ptp-v2-1-2b0785e3c0e1@birger-koblitz.de>
-References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
-In-Reply-To: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Add a PTP data structure to ax88179_data. Define the registers for
-enabling PTP and verifying support for PTP on the chip.
+From: Zhang Hewei <memoriaru@foxmail.com>
 
-The registers relevant for PTP on the chips have a width
-of 32bits. They are transferred over USB as Litte Endian.
-Add ax88179_write_u32() for the register writes.
+The PD spec (6.3.13) targets a Soft Reset at a specific entity
+depending on the SOP* packet type: it resets the MessageID counters of
+that entity only and must be answered on the same channel.
 
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+The responder side does not honor this. tcpm_pd_handle_msg() has no
+SOP* type parameter, so the SOFT_RESET state cannot tell which channel
+the reset arrived on: it always resets the SOP counters
+(message_id/rx_msgid), always sends PD_CTRL_ACCEPT on TCPC_TX_SOP, and
+always tears down the explicit contract with the port partner.
+
+For a Soft Reset received on SOP' this means the ACCEPT goes to the
+port partner instead of the cable plug, the prime counters stay stale
+so the cable's next message with MessageID 0 gets dropped as a
+duplicate, and the SOP power contract is torn down even though the
+reset did not target it.
+
+Track the receive channel in struct tcpm_port before entering
+SOFT_RESET (mirroring the existing tx_sop_type field), and handle the
+two channels separately in run_state_machine(), mirroring
+SOFT_RESET_SEND:
+
+- SOP': reset message_id_prime/rx_msgid_prime, answer with
+  PD_CTRL_ACCEPT on SOP', and return to the ready state without
+  touching the power contract.
+- SOP: keep the current behavior.
+
+Fixes: 6bd181ba60e1 ("usb: typec: tcpm: add control message support to sop'")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
 ---
- drivers/net/usb/ax88179_lib.c | 20 +++++++++++++++++---
- drivers/net/usb/ax88179_lib.h | 10 +++++++++-
- 2 files changed, 26 insertions(+), 4 deletions(-)
+Changes from v4:
+- new patch; v4 exempted SOP' Soft Reset from the duplicate check but
+  left the SOFT_RESET state handling SOP-only, so a cable-initiated
+  reset was accepted on the wrong channel with stale counters.
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..5f2b76010e30c3bfad8ac767b683701bc59c8d07 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -70,14 +70,20 @@ static int __ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value,
- void ax88179_write_cmd_async(struct usbnet *dev, u8 cmd, u16 value,
- 			     u16 index, u16 size, void *data)
- {
--	u16 buf;
--
- 	if (size == 2) {
--		buf = *((u16 *)data);
-+		u16 buf = *((u16 *)data);
-+
- 		cpu_to_le16s(&buf);
- 		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
- 				       USB_RECIP_DEVICE, value, index, &buf,
- 				       size);
-+	} else if (size == 4) {
-+		u32 buf = *((u32 *)data);
-+
-+		cpu_to_le32s(&buf);
-+		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
-+				       USB_RECIP_DEVICE, value, index, &buf,
-+				       size);
- 	} else {
- 		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
- 				       USB_RECIP_DEVICE, value, index, data,
-@@ -129,6 +135,14 @@ int ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value, u16 index,
- 	return ret;
- }
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index bf7fd63..4c161f0 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -682,6 +682,12 @@ struct tcpm_port {
+ 	 * the tx_sop_type is set accordingly.
+ 	 */
+ 	enum tcpm_transmit_type tx_sop_type;
++	/*
++	 * rx_sop_type records which SOP* channel a received Soft Reset is
++	 * targeted at, so the responder can mirror the per-channel
++	 * handling of SOFT_RESET_SEND.
++	 */
++	enum tcpm_transmit_type rx_sop_type;
+ 	/*
+ 	 * Prior to discovering the port partner's Specification Revision, the
+ 	 * Vconn source and cable plug will use the lower of their two revisions.
+@@ -3996,6 +4002,7 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
+ 		break;
+ 	case PD_CTRL_SOFT_RESET:
+ 		port->ams = SOFT_RESET_AMS;
++		port->rx_sop_type = rx_sop_type;
+ 		tcpm_set_state(port, SOFT_RESET, 0);
+ 		break;
+ 	case PD_CTRL_DR_SWAP:
+@@ -6197,6 +6204,21 @@ static void run_state_machine(struct tcpm_port *port)
  
-+int ax88179_write_u32(struct usbnet *dev, u8 cmd, u16 value, u16 index, u32 data)
-+{
-+	u32 buf = data;
-+
-+	cpu_to_le32s(&buf);
-+	return __ax88179_write_cmd(dev, cmd, value, index, 4, &buf);
-+}
-+
- int ax88179_write_u16(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 data)
- {
- 	u16 buf = data;
-diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
-index 401c0bed3d28b4b94f0a0cad7509cd7087ef0639..7aab044b73ea6dbcfa73c9d061892a33088b1d72 100644
---- a/drivers/net/usb/ax88179_lib.h
-+++ b/drivers/net/usb/ax88179_lib.h
-@@ -43,6 +43,7 @@
- #define AX_PAUSE_WATERLVL_HIGH			0x55
- 
- #define AX_FW_MODE_179A				0x01
-+#define AX_USB_EP4_EN			0x02
- #define PHYSICAL_LINK_STATUS			0x02
- 	#define	AX_USB_SS		0x04
- 	#define	AX_USB_HS		0x02
-@@ -121,8 +122,8 @@
- 
- #define AX88179A_VLAN_ID_DATA0			0x2C
- #define AX88179A_VLAN_ID_DATA1			0x2D
-+#define AX_RX_BULKIN_QCTRL			0x2E
- 
--#define AX_RX_BULKIN_QCTRL			0x2e
- #define AX_GPHY_EEE_CTRL			0x01
- 
- #define AX_CLK_SELECT				0x33
-@@ -241,6 +242,7 @@
- 	#define GMII_PHY_PGSEL_PAGE3	0x0003
- 	#define GMII_PHY_PGSEL_PAGE5	0x0005
- 
-+#define AX88179A_HW_EC_VERSION		0xFB
- #define AX88179A_SW_REVISION		0xFC
- #define AX88179A_SW_VERSION		0xFD
- 
-@@ -261,11 +263,13 @@
- #define AX179A_RX_PD_L3_IP		0x20
- #define AX179A_RX_PD_L3_IP6		0x40
- 
-+#define AX179A_RX_PD_HDR_CRC_ERR	BIT(7)
- #define AX179A_RX_PD_VLAN		BIT(10)
- #define AX179A_RX_PD_RX_OK		BIT(11)
- #define AX179A_RX_PD_DROP		BIT(31)
- #define AX179A_RX_PD_LEN		GENMASK(30, 16)
- #define AX179A_RX_PD_VLAN_SHIFT		0x20
-+#define AX179A_RX_PD_PTP		BIT_U64(56)
- 
- /* RX Descriptor header */
- #define AX179A_RX_DH_PKT_CNT_MASK	0x1FFF
-@@ -290,6 +294,8 @@ enum ax_chip_version {
- 	AX_VERSION_AX88279		= 0x7,
- };
- 
-+struct ax88179a_ptp;
-+
- struct ax88179_data {
- 	struct mutex medium_status_mutex;  /* protect AX_MEDIUM_STATUS_MODE */
- 	u8  eee_enabled;
-@@ -317,6 +323,7 @@ struct ax88179_data {
- 	struct phylink_config phylink_config;
- 	int (*resume)(struct usb_interface *intf);
- 	int (*suspend)(struct usb_interface *intf, pm_message_t message);
-+	struct ax88179a_ptp *ptp;
- };
- 
- struct ax88179_int_data {
-@@ -335,6 +342,7 @@ int ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 size
- 		      const void *data);
- void ax88179_write_cmd_async(struct usbnet *dev, u8 cmd, u16 value, u16 index,
- 			     u16 size, void *data);
-+int ax88179_write_u32(struct usbnet *dev, u8 cmd, u16 value, u16 index, u32 data);
- int ax88179_write_u16(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 data);
- int ax88179_write_u8(struct usbnet *dev, u8 cmd, u16 value, u16 index, u8 data);
- int ax88179_mdio_read(struct net_device *netdev, int phy_id, int loc);
-
+ 	/* Soft_Reset states */
+ 	case SOFT_RESET:
++		if (port->rx_sop_type == TCPC_TX_SOP_PRIME) {
++			/*
++			 * PD 6.3.13: a Soft Reset on SOP' targets the cable
++			 * plug only. Reset the plug's MessageID counters and
++			 * answer on SOP'; the power contract with the port
++			 * partner is unaffected.
++			 */
++			port->message_id_prime = 0;
++			port->rx_msgid_prime = -1;
++			tcpm_pd_send_control(port, PD_CTRL_ACCEPT,
++					     TCPC_TX_SOP_PRIME);
++			tcpm_ams_finish(port);
++			tcpm_set_state(port, ready_state(port), 0);
++			break;
++		}
+ 		port->message_id = 0;
+ 		port->rx_msgid = -1;
+ 		/* remove existing capabilities */
 -- 
-2.47.3
+2.39.5 (Apple Git-154)
 
