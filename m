@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574305;
-	b=Aua/RWXeVDVu+NgfVhrQ6A7M+RjtHX8ESqbsJDj0EVmxw7P5bIu3v3OlJmxhE6T04PtM
-	 5SFdvDR4XWHxfXXa4DiWc0lRc8i1ghLMrlgzI51QG6rPpvIJllk/hvghU261KNEZFmCPB
-	 NUs9+RXXSHYy/YlXY+GHiF+9b9Fd1v+Cty+5bRcl8laUJfVa0tlLjoKLfAziMp4ToBkr5
-	 w9OFAK7uyUmHmDtKCc7Duko9IwC8MJv4y8PUeIPNaGlM1nxWeMnVsgkbTmnCURSC2zXlf
-	 egZK6oi5sD2VU3q/u3hSCNatJCTUWISSvk6nvx6OW1sF2TbU6Sb4kL8NWneIm3gwpLg==
+	t=1796574972;
+	b=uH4xEPR7170djvoLKbTPAM4RRshOdBers9x9Up3RzXeWzLZ9IwftHQ28or48Cavz5Wt/
+	 /uxu+053eIRC0lpLyCNJTfmlKtsY3iC36oXW/Uzstor94G2583V3JCpCZu/y2cp1ttLBr
+	 u0kpiZmbNcqQHKH9uwgLZytioGoTvR0EAaHmhKbP+M8Ejd6P91lmIm3d6Em2B9CG4cA3N
+	 TgJPUaFt4zsWbXkoMTjDC+JeIhV4VSPOplX4AfbeEK8HKZC3C4DR1YRrpdKe9Sfh6OALf
+	 apT71mchubjupMt52MQTANJ1wgHVPNdLvmQCOQ2ZR4OFwHoqUGJmklkdU4DTKENoHhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574972;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uz+gW5dXkWlZe7SjmpK6ZcJEcGgDSJqACG8tiC8rshc=;
-	b=y53TXpa5RgBNNxjulvXJy+L/+MZQbBHfdsEYE+ABiJOlF25EtlxOa2pybBSCICmSImva
-	 uYwGvZkwzerJGo29L+eowwyBHr0085RuKeX7sKL9UXZXDcplrbtm8MUu577zj0Jyitydx
-	 v1RG1E93E2x5I75bY8NWWJ/cLov/EmLB6PnjoqhB7/T/aJcBpxOhXvjrfSmi0bZS+abrE
-	 /gKyHdd7sybx8g/BCgfqsZ4OF0DT5SLnFO+sZFoRtTrIR29RdA1cMB2iP8K7QvOT0IMOE
-	 a0uxteZ1kBZJ/RIJic0WH7j30qzByPoet5gnAYdJVxjIlbmZY+6Er3WCfijTiz4gLDw==
+	bh=tbtluP4rnTOK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=;
+	b=2cO8m+SwM9KQKG9xcCqtb1/TkV6xka3QjlbIAcsxO2UCQ7iq0vBKhFnyt07hjm4ycDvw
+	 8+MIMs20MLsLMABLc2LP6C7HJMEuCWzQ4wvHiRJcSALQsrk3xhQoyKc8C5OSGwD7fvWcK
+	 OeE6v3/ccT80C5aJZ/UG3Bo1ZKLWoqvhtP4ZCYcBOjbR30Jg5icus7Kk8VwsrhY4EMe02
+	 u6pcjX6iM/auDs3FmeK1z60addfoHLWnDUsfLCt+7i+qV5qH58wD1aDGViOYDpklLTTs6
+	 Q3kskZDpmG3oZ/jdYPmR/gruPXFRXzpnjpxhvpRY8o28gG/KyUFZqeymI5FVzFYZz1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 574A3606A31F;
-	Sun,  6 Dec 2026 16:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF3EC606A680;
+	Sun,  6 Dec 2026 16:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3EC606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=uz+gW5dXkW
-	lZe7SjmpK6ZcJEcGgDSJqACG8tiC8rshc=; b=SZw3mRx+J2cHO5hU1/PthpMr8M
-	KiJYxYy/mvYeRlwV95BXtUMoG1Ymtd4FUp8GfN6EbLakBJ9qOZnnj8toTCVzj+a2
-	/XALENxPo7mkDaImldq1av4N/S1iTW+kR7g8X/8+iRR/nULuLC6b8VrC2ykEThTQ
-	bRLIB5ZJsjZYMTxhE=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=tbtluP4rnT
+	OK+lv1EallxLcMruW4YsWi4Tby4iJDCRo=; b=yskdIFkkog5jKaJBb9eDtgpiZG
+	vdLp+shfY9npQJ83PIqyRrXH8XpjHhgiNP0OXk62JsUvdotsknf20G1Rpy/Qzka9
+	eHjBtDCzgSrqyPQiFJ9h9tqysq37VEZKft1MCJ29jQrgyAAGrSJapc9WeOO5C2Sj
+	83oOK+ylGhimAJmrU=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWO5FcjBVrK3EAAA--.386S2;
-	Mon, 07 Dec 2026 00:25:01 +0800 (CST)
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAWPJL2jhVrn4AAAA--.471S2;
+	Mon, 07 Dec 2026 00:36:06 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 To: Johan Hovold <johan@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v3] USB: serial: mos7840: fix use-after-free in write path
-Date: Mon,  7 Dec 2026 00:25:01 +0800
-Message-Id: <20261206162501.2655-1-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: cypress_m8: fix write URB double-submission race
+Date: Mon,  7 Dec 2026 00:36:05 +0800
+Message-Id: <20261206163605.3589-1-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -59,46 +59,60 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAWO5FcjBVrK3EAAA--.386S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFWUurW8Xr15uFW3GrWxZwb_yoW7Kr1Dpa
-	y5Kw4UtryDJw4UGw1DJan0va1UKa1rXFW7ur17t39xZr1Sy34S9wn7Cr90yF1UZr97KFyf
-	tr1vvrZI9r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:BbQMCkAWPJL2jhVrn4AAAA--.471S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw1UXFW7Jr48tw47tw4kXrb_yoWrWF43pF
+	WSkaySyaykZr4jvwsxJr4jqr4UA3Z8Xry3Cry8G395AwsxA34UKw1Skr90gFy5Jr9aq3yY
+	vF4qvrW8C3yUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
 	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
 	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
 	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
 	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
 	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
 	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUk9mRDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JDAAAsJ
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU3b4fDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14JzgAAsL
 
-The write URB pool is allocated at open() and freed at close(), but the
-TTY line discipline can still invoke the driver write() callback after
-close() has returned.  tty_release() calls the driver close() before it
-cancels the flip-buffer work, so a port that is still processing
-received data can flush pending echo characters to the driver and
-dereference the freed URBs.
+cypress_send() is called from both the tty write path and the
+interrupt-out URB completion handler.  It uses priv->write_urb_in_use to
+ensure that only one write URB is in flight, but the flag is checked in
+one critical section and set again in another, after the shared
+transfer buffer has been prepared.
 
-A KASAN slab-use-after-free was observed in mos7840_write() while
-reading the transfer buffer of a freed urb, followed by an "urb
-submitted while active" warning when the same freed urb was resubmitted.
+Two concurrent callers can therefore both observe the flag as clear and
+submit the same URB twice.  The host controller then tracks two
+transfer descriptors for one URB and the second urb_priv overwrites
+urb->hcpriv.  When the first transfer descriptor completes, the
+giveback frees the second urb_priv while its transfer descriptor is
+still queued on the endpoint ring.  The next submission then writes
+through the stale ring entry:
 
-Allocate the write URB pool at port probe and free it at port removal,
-after the URBs have been killed, so that the URBs live as long as the
-port does.  The write callback can then run at any point up to port
-removal without touching freed memory.
+  BUG: KASAN: slab-use-after-free in prepare_transfer
+  Write of size 8 at addr ffff888012dd1908
+  ...
+  prepare_transfer
+  xhci_queue_bulk_tx
+  xhci_urb_enqueue
+  usb_hcd_submit_urb
+  cypress_send
+  cypress_write_int_callback
 
-The issue was found by exercising the driver with a virtual USB device
-during automated testing.  The change has only been compile tested; no
-physical device was available for runtime testing.
+The stale transfer descriptor later causes a general protection fault
+in xhci_td_cleanup().
 
-Fixes: 3f5429746d91 ("USB: Moschip 7840 USB-Serial Driver")
+Keep priv->lock across the in-use check, buffer setup, and draining of
+the write FIFO, and only set write_urb_in_use when a transfer is going
+to be submitted.  Data and line-control updates are queued under the
+same lock, so a concurrent cypress_send() either makes it into this
+transfer or sees the flag clear and submits the data itself; no wakeup
+is lost, and the URB can no longer be submitted twice.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
@@ -106,154 +120,75 @@ Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-Changes in v3:
-- Drop the close()/open() poisoning added in v2.  No other usb-serial
-  driver poisons private URBs, and usb_serial_generic_close() only kills
-  port->write_urbs, so gating post-close writes is not the driver's job.
-  This also removes the window where a failed open left the pool
-  unpoisoned.
-- Keep the pool lifetime change and the uninitialized status fix.
+v2: Keep priv->lock across the in-use check, buffer setup and FIFO
+    drain, and only set write_urb_in_use when a transfer is going to
+    be submitted.  Setting the flag before draining could strand data
+    or line-control updates queued by a concurrent cypress_send().
 
-Changes in v2:
-- Point Fixes at the initial driver commit, which already allocated the
-  pool at open and freed it at close.
-- Set status to -ENOMEM before the new probe error jumps.
----
- drivers/usb/serial/mos7840.c | 72 +++++++++++++++++++-----------------
- 1 file changed, 39 insertions(+), 33 deletions(-)
+ drivers/usb/serial/cypress_m8.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/usb/serial/mos7840.c b/drivers/usb/serial/mos7840.c
-index ef803e74ab4b..b2ce3ee80338 100644
---- a/drivers/usb/serial/mos7840.c
-+++ b/drivers/usb/serial/mos7840.c
-@@ -500,30 +500,12 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
- 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
- 	struct usb_serial *serial = port->serial;
- 	int response;
--	int j;
--	struct urb *urb;
- 	__u16 Data;
- 	int status;
+diff --git a/drivers/usb/serial/cypress_m8.c b/drivers/usb/serial/cypress_m8.c
+index 78fb1389b34c..560f25866d28 100644
+--- a/drivers/usb/serial/cypress_m8.c
++++ b/drivers/usb/serial/cypress_m8.c
+@@ -703,13 +703,11 @@ static void cypress_send(struct usb_serial_port *port)
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
+ 	}
+-	spin_unlock_irqrestore(&priv->lock, flags);
  
- 	usb_clear_halt(serial->dev, port->write_urb->pipe);
- 	usb_clear_halt(serial->dev, port->read_urb->pipe);
+ 	/* clear buffer */
+ 	memset(port->interrupt_out_urb->transfer_buffer, 0,
+ 						port->interrupt_out_size);
  
--	/* Initialising the write urb pool */
--	for (j = 0; j < NUM_URBS; ++j) {
--		urb = usb_alloc_urb(0, GFP_KERNEL);
--		mos7840_port->write_urb_pool[j] = urb;
--		if (!urb)
--			continue;
--
--		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
--								GFP_KERNEL);
--		if (!urb->transfer_buffer) {
--			usb_free_urb(urb);
--			mos7840_port->write_urb_pool[j] = NULL;
--			continue;
--		}
--	}
--
- /*****************************************************************************
-  * Initialize MCS7840 -- Write Init values to corresponding Registers
-  *
-@@ -699,13 +681,6 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
- 
- 	return 0;
- err:
--	for (j = 0; j < NUM_URBS; ++j) {
--		urb = mos7840_port->write_urb_pool[j];
--		if (!urb)
--			continue;
--		kfree(urb->transfer_buffer);
--		usb_free_urb(urb);
--	}
- 	return status;
- }
- 
-@@ -751,14 +726,6 @@ static void mos7840_close(struct usb_serial_port *port)
- 	for (j = 0; j < NUM_URBS; ++j)
- 		usb_kill_urb(mos7840_port->write_urb_pool[j]);
- 
--	/* Freeing Write URBs */
--	for (j = 0; j < NUM_URBS; ++j) {
--		if (mos7840_port->write_urb_pool[j]) {
--			kfree(mos7840_port->write_urb_pool[j]->transfer_buffer);
--			usb_free_urb(mos7840_port->write_urb_pool[j]);
--		}
--	}
--
- 	usb_kill_urb(mos7840_port->read_urb);
- 	mos7840_port->read_urb_busy = false;
- 
-@@ -1521,7 +1488,9 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- 	struct usb_serial *serial = port->serial;
- 	unsigned long device_flags = (unsigned long)usb_get_serial_data(serial);
- 	struct moschip_port *mos7840_port;
-+	struct urb *urb;
- 	int status;
-+	int j;
- 	int pnum;
- 	__u16 Data;
- 
-@@ -1542,6 +1511,23 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- 	mos7840_port->port = port;
- 	spin_lock_init(&mos7840_port->pool_lock);
- 
-+	/* Initializing the write urb pool */
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = usb_alloc_urb(0, GFP_KERNEL);
-+		if (!urb) {
-+			status = -ENOMEM;
-+			goto error;
-+		}
-+		mos7840_port->write_urb_pool[j] = urb;
-+
-+		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
-+					       GFP_KERNEL);
-+		if (!urb->transfer_buffer) {
-+			status = -ENOMEM;
-+			goto error;
-+		}
-+	}
-+
- 	/* minor is not initialised until later by
- 	 * usb-serial.c:get_free_serial() and cannot therefore be used
- 	 * to index device instances */
-@@ -1696,6 +1682,13 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- 
- 	return 0;
- error:
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = mos7840_port->write_urb_pool[j];
-+		if (!urb)
-+			continue;
-+		kfree(urb->transfer_buffer);
-+		usb_free_urb(urb);
-+	}
- 	kfree(mos7840_port->led_dr);
- 	usb_free_urb(mos7840_port->led_urb);
- 	kfree(mos7840_port);
-@@ -1706,6 +1699,19 @@ static int mos7840_port_probe(struct usb_serial_port *port)
- static void mos7840_port_remove(struct usb_serial_port *port)
- {
- 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
-+	struct urb *urb;
-+	int j;
-+
-+	for (j = 0; j < NUM_URBS; ++j)
-+		usb_kill_urb(mos7840_port->write_urb_pool[j]);
-+
-+	for (j = 0; j < NUM_URBS; ++j) {
-+		urb = mos7840_port->write_urb_pool[j];
-+		if (!urb)
-+			continue;
-+		kfree(urb->transfer_buffer);
-+		usb_free_urb(urb);
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	switch (priv->pkt_fmt) {
+ 	default:
+ 	case packet_format_1:
+@@ -730,17 +728,18 @@ static void cypress_send(struct usb_serial_port *port)
+ 	if (priv->cmd_ctrl) {
+ 		priv->cmd_count++;
+ 		dev_dbg(dev, "%s - line control command being issued\n", __func__);
++		priv->write_urb_in_use = 1;
+ 		spin_unlock_irqrestore(&priv->lock, flags);
+ 		goto send;
+-	} else
+-		spin_unlock_irqrestore(&priv->lock, flags);
 +	}
  
- 	if (mos7840_port->has_led) {
- 		/* Turn off LED */
+-	count = kfifo_out_locked(&priv->write_fifo,
+-					&port->interrupt_out_buffer[offset],
+-					port->interrupt_out_size - offset,
+-					&priv->lock);
+-	if (count == 0)
++	count = kfifo_out(&priv->write_fifo,
++				&port->interrupt_out_buffer[offset],
++				port->interrupt_out_size - offset);
++	if (count == 0) {
++		spin_unlock_irqrestore(&priv->lock, flags);
+ 		return;
++	}
+ 
+ 	switch (priv->pkt_fmt) {
+ 	default:
+@@ -751,13 +750,12 @@ static void cypress_send(struct usb_serial_port *port)
+ 		port->interrupt_out_buffer[0] |= count;
+ 	}
+ 
+-	dev_dbg(dev, "%s - count is %d\n", __func__, count);
+-
+-send:
+-	spin_lock_irqsave(&priv->lock, flags);
+ 	priv->write_urb_in_use = 1;
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+ 
++	dev_dbg(dev, "%s - count is %d\n", __func__, count);
++
++send:
+ 	if (priv->cmd_ctrl)
+ 		actual_size = 1;
+ 	else
 -- 
 2.34.1
 
