@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525905;
-	b=hFTVbS7iBdmrPWbQuLfbtVrurMd5prFdjJyXg6A4wU/676CIQq+S8WtkEVCmwzKT8p/s
-	 E9UXWLqRLLoveXH5tOgMwpKf35IXy3BX9bNoREAJ4sPfo3tId1SwZdYwjmkh2DbzagCNN
-	 dbDzG6fZQwCeItvGBzRzYXJV3ub+HiCQeri4pnmCHICymj4iDzV8hzqVYbd6Npe1EfWUt
-	 NV2hux8odhpf3cwTawWhfXU5WanLx0yed4b7Q8eln1VVnU7p8fvl7abOly0qFNdLSXAJq
-	 mEHNxQmoZ2szMc3Ywn9tSVE/SdQY3f3d+cFHFuVSD3e0x3apgXSrtWJEhqCaxQ1e02Q==
+	t=1796526031;
+	b=OW9y1vmun/jOcgA8RpMw0qnfs05XR4PF6lww0gQqMZE+zqkioBizm7YVOES2y2j2cMtx
+	 6nsCddmyHjPRbKlaIHqIgTbeyuLCTpLjYSvAYgV30iaHe9w7CoEvyKGpmFsKJgszuvTR7
+	 UQoMzm2FIVLGGJ8r85Z4b3NEVqLM3ZnzcTizQf1HQKggpGdC9SlLwU9rqrqIw0bHsM6/p
+	 TbYorORrd9bI84N2eR4zFISmzAaxjw7XQJRI5cCnoYxtRuyN24zrLYqBNaNNWx0Hos028
+	 h+pmfbG83yvvqXawOg33lPpniSVjMpVMpZG0j5DduB3+x2PQEptgZGdMaA7+xO4IESA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526031;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ubh4oADYmHXx5zVDqOr8ygObVoZo0gTtHxn7HREETy8=;
-	b=EF7bBbQV8I/NWgQLBM1SWpjJVGYFgCiY/Nv3/92oat25P29MUPwf26JuZojPX/p193E/
-	 nE2FVVci+ONdou6JxV8hpu86KA4boI+HKKBoywKyKOv+m7kjet4lejZpnV4jKENN/QoCi
-	 ClPAz6brCJKOByRBmlaMdyOobigmItReI6OEcs7eyJomQJoH3bA5etuFMUxGr3tYFAAcJ
-	 7HuN2CHFa2Thojis/ZwH+4ZcRAKobLC6iH8pur8VcXPMXayC29g4/48sYIa0UDctGJhXD
-	 ZASN5HCY3DvJL4sb9B0HXXhfQRJ6I9wNgQ0NiM6LbzNNJ7Z08RmNvEv78JetFUUkEdw==
+	bh=hcwan6GU0y0h5r8WwY1Lfrm5Lotw2A0M/blCiOrxL30=;
+	b=Gqv6uOSKGJPZM3AD0wxzI2/SK3tYFTb+7Q1yBQLLbDDy/s3tfRwFURQJ66SMxAHpaqWg
+	 0OU8n+hgcXIQ6PrGevzu1Dy6KRlSVjOnNZhIy+yZhLa5kMWyYpqa7bPxpvKE7VNp7C6PE
+	 0zOpD6yNFgCRQXEmAuTVmeFp+39HakP7e8V62eKnIB01nWJMh53cLUdQ+WRfKxQiRCAGw
+	 eVnJdUhRIoouGtbh277m8eIXNI6cZ4lxiiYeNCg4nDoZOYiD6m/qo5jW672EadsEOmPEu
+	 j5QlPouy8dOIYdaWUm10/yes5zwWcKUXoDW+GnY25Vsm6A0WBjUMN/fy40UbP7eRtQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSU3CziX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoBtU7Gw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6A6606A31F
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 02:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF33606A31F
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 03:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSU3CziX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F87C1F0092B;
-	Sun,  6 Dec 2026 02:58:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PoBtU7Gw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39FE41F0092B;
+	Sun,  6 Dec 2026 03:00:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796525904;
-	bh=Ubh4oADYmHXx5zVDqOr8ygObVoZo0gTtHxn7HREETy8=;
+	s=k20260515; t=1796526031;
+	bh=hcwan6GU0y0h5r8WwY1Lfrm5Lotw2A0M/blCiOrxL30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QSU3CziXDO5KxVZV46lznDIW3wkJCYF7nkqa1VyudLuxf5BrzB8yetTJ4SxlVoc+y
-	 F63kIiBTSkAazrQeja+D1u10rhzoO1WBaaD+bqES4cO6Y4R+y8aWK6ecAqbiu/lU02
-	 kC8EZeOr0OdCRIJ3aplmppcYlPknES1tMrk1ahk57ARz5O0NTSUVWN8AbJI+kpT5ZV
-	 ynuhvOgx/lRZf+G9SpPX7sWR96CHtPmLUJpCzLrFhJUyo6L/aqxtoamD6Jod3OjKo0
-	 YC6DNHI8mHKucXirgxa2Xb8tfjV+UH5Wp7mc4Dg9LZ/0ggH3eId60U59vOi+ncG5ax
-	 h4WYB+dQLgq+Q==
-Message-ID: <sashiko-outbox-252095@kernel.org>
+	b=PoBtU7Gw5BxwqvyCPbV016HevFqSIEbTuN1jvMC7kaEvOkKSvQJhkhMLDoLt/s1bh
+	 Mi9aVaOIS2zwnMXMCKIxpGMMVb//oNHlDhdPkXi87rP7RApCqFRhcJxWBOng5vZjGc
+	 Hox7jeHCRJYeHAKBTLPoMWUPlt5EJkTCUGM7HHs9aE6cxfZPaWkuN0bn5jKg+UcFWF
+	 HKrKDxQ6cYco3XfAwgDAFz4a1iOYnCGGyk6DRAAj/0rl+48R6rhpIvViHDND6duATI
+	 wdqMAUpc6XHk0ngeignxjyCvjgYp1PrDiPVoafq3Mgo46hErs8SYH7/KHPFLK27Hdn
+	 wJPc6MNDpS98w==
+Message-ID: <sashiko-outbox-252098@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/12] usb: apple-mfi-fastcharge: Rename battery
- variables to psy
+Subject: Re: [PATCH 01/12] usb: apple-mfi-fastcharge: Convert to devm
+ resources
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rosen Penev" <rosenp@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <2ccb008252a1b2f6916edc9bf3cbb1876139511d.1796524906.git.rosenp@gmail.com>
+In-Reply-To: <cfe9bf3def4e942b0bb9d1211ce65e8f9a837cb6.1796524906.git.rosenp@gmail.com>
 References: <cover.1796524906.git.rosenp@gmail.com>
- <2ccb008252a1b2f6916edc9bf3cbb1876139511d.1796524906.git.rosenp@gmail.com>
+ <cfe9bf3def4e942b0bb9d1211ce65e8f9a837cb6.1796524906.git.rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 02:58:24 +0000
+Date: Sun, 06 Dec 2026 03:00:30 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,76 +61,121 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: apple-mfi-fastcharge: NULL deref in mfi_fc_resume() during
-  probe
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] usb: apple-mfi-fastcharge: devm power supply unregister races
+  with USB unbind
+- [Medium] usb: apple-mfi-fastcharge: commit message describes absent
+  module init fix
+- [Low] usb: apple-mfi-fastcharge: stale comment still mentions .probe()
+  ID check
 --
 
-commit 4d0b06a77285f110f6866355c9ab47b9f51b4b31
+commit 427d84edebb61420afc7208c728895fb30a00bfa
 Author: Rosen Penev <rosenp@gmail.com>
 
-usb: apple-mfi-fastcharge: Rename battery variables to psy
+usb: apple-mfi-fastcharge: Convert to devm resources
 
-This commit renames battery, battery_desc, and battery_cfg to psy,
-psy_desc, and psy_cfg in apple-mfi-fastcharge to match its
-POWER_SUPPLY_TYPE_USB registration.
+This commit converts apple-mfi-fastcharge to device-managed allocations and
+power supply registration, removes mfi_fc_disconnect(), and drops the
+mfi_fc_match() call from mfi_fc_probe().
+
+> Also fix the module init/exit: module_usb_driver() is for struct
+> usb_driver *, not struct usb_device_driver *. Use the correct
+> usb_register_device_driver() / usb_deregister_device_driver() calls
+> instead.
+
+[Severity: Medium]
+Should this paragraph be dropped from the commit message?
+
+mfi_fc_driver_init() and mfi_fc_driver_exit() already call
+usb_register_device_driver() and usb_deregister_device_driver(), and this
+patch does not touch them.
+
+Separately, the patch moves mfi->udev =3D udev before power supply
+registration and drops the dev_err() on registration failure without
+mentioning either change in the changelog.
 
 > diff --git a/drivers/usb/misc/apple-mfi-fastcharge.c b/drivers/usb/misc/a=
 pple-mfi-fastcharge.c
-> index 71dcf5f0bdc45..f6355db6ec99d 100644
+> index 02adec28d9e69..133dde848dd12 100644
 > --- a/drivers/usb/misc/apple-mfi-fastcharge.c
 > +++ b/drivers/usb/misc/apple-mfi-fastcharge.c
 
 [ ... ]
 
-> @@ -192,27 +192,27 @@ static int mfi_fc_probe(struct usb_device *udev)
+> @@ -177,67 +166,42 @@ static int mfi_fc_probe(struct usb_device *udev)
+>  {
+>  	struct power_supply_config battery_cfg =3D {};
+> -	struct mfi_device *mfi =3D NULL;
+> -	char *battery_name;
+> -	int err;
+> -
+> -	if (!mfi_fc_match(udev))
+> -		return -ENODEV;
+
+[Severity: Low]
+With mfi_fc_match() removed from mfi_fc_probe(), the comment above
+mfi_fc_id_table[] still says "Those checks will be done in .match() and
+.probe()."  Should that comment be updated?
 
 [ ... ]
 
-> -	battery =3D devm_power_supply_register(&udev->dev, battery_desc, &batte=
+> +	battery =3D devm_power_supply_register(&udev->dev, battery_desc, &batte=
 ry_cfg);
-> -	if (IS_ERR(battery))
-> -		return PTR_ERR(battery);
-> +	psy =3D devm_power_supply_register(&udev->dev, psy_desc, &psy_cfg);
-> +	if (IS_ERR(psy))
-> +		return PTR_ERR(psy);
+> +	if (IS_ERR(battery))
+> +		return PTR_ERR(battery);
 > =20
->  	dev_set_drvdata(&udev->dev, mfi);
->  	usb_enable_autosuspend(udev);
+> -static void mfi_fc_disconnect(struct usb_device *udev)
+> -{
+> -	struct mfi_device *mfi;
+> -
+> -	mfi =3D dev_get_drvdata(&udev->dev);
+> -	if (mfi->battery)
+> -		power_supply_unregister(mfi->battery);
+> -	kfree(mfi->battery_desc.name);
+> -	dev_set_drvdata(&udev->dev, NULL);
+> -	kfree(mfi);
+> +	return 0;
+>  }
+> =20
+>  static struct usb_device_driver mfi_fc_driver =3D {
+>  	.name =3D		"apple-mfi-fastcharge",
+>  	.probe =3D	mfi_fc_probe,
+> -	.disconnect =3D	mfi_fc_disconnect,
 
-[Severity: High]
-Can mfi_fc_resume() dereference a NULL mfi pointer during probe?
+[Severity: Medium]
+Can switching to devm_power_supply_register() and removing
+mfi_fc_disconnect() race with a concurrent sysfs write to charge_type
+during USB unbind?
 
-mfi_fc_probe() enables autosuspend without disabling it on disconnect.
-After unbinding the driver (e.g. rmmod or sysfs unbind), dev->driver_data
-is cleared to NULL while runtime PM stays enabled, so the unbound device
-can autosuspend.
+__device_release_driver() runs device_remove() before
+device_unbind_cleanup().  Because mfi_fc_driver has no .disconnect callback
+now, usb_unbind_device() runs usb_generic_driver_disconnect() and
+usb_autosuspend_device() while the power supply is still registered:
 
-On rebind, really_probe() sets dev->driver before usb_probe_device().
-With generic_subclass =3D 1, usb_probe_device() calls
-usb_generic_driver_probe() -> usb_set_configuration() ->
-usb_autoresume_device() -> mfi_fc_resume() before mfi_fc_probe() runs:
+CPU0                              CPU1
+__device_release_driver()
+  device_lock(&udev->dev)
+  usb_unbind_device()
+    usb_generic_driver_disconnect()
+      usb_set_configuration(..., -1)
+    usb_autosuspend_device()
+                                  apple_mfi_fc_set_property()
+                                    pm_runtime_get_sync(&udev->dev)
+                                      usb_runtime_resume() <-- no device_lo=
+ck
+                                    usb_control_msg(...)   <-- unconfigured
+  device_unbind_cleanup()
+    power_supply_unregister()
 
-drivers/usb/misc/apple-mfi-fastcharge.c:mfi_fc_resume() {
-	struct mfi_device *mfi =3D dev_get_drvdata(&udev->dev);
-
-	guard(mutex)(&mfi->lock);
-	...
-}
-
-At that point dev_get_drvdata(&udev->dev) returns NULL, causing a NULL
-pointer dereference when locking &mfi->lock.
-
-Separately, mfi_fc_probe() registers the power supply before calling
-dev_set_drvdata(&udev->dev, mfi), so a concurrent write to charge_type on
-a suspended device in that window triggers the same NULL pointer
-dereference via apple_mfi_fc_set_property() -> pm_runtime_resume_and_get().
-
-Checking if (!mfi) return 0 in mfi_fc_resume() and moving
-dev_set_drvdata(&udev->dev, mfi) before devm_power_supply_register()
-avoids both paths.
+A concurrent write to charge_type during rmmod or sysfs unbind can submit
+vendor control request 0x40 to an unconfigured device or trigger
+usb_runtime_resume() -> usb_resume_both() -> finish_port_resume() without
+holding device_lock(&udev->dev) while unbind holds it.  Keeping
+mfi_fc_disconnect() to call power_supply_unregister() synchronously before
+usb_generic_driver_disconnect() runs avoids this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796524906.gi=
-t.rosenp@gmail.com?part=3D11
+t.rosenp@gmail.com?part=3D1
