@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575875;
-	b=xrtmRsCliBL/Js1Y+TYEpzjxoqVw+4XMTwCfE2FIfR/YVvyj4XtWG7VCDOrs6Fyn92aS
-	 SmAu1BHsc/Ki0BUGhhanvmpoMjZEbJuOrJOL0KuuSTg1BGiDS/1WZo6nL/jYmzHHP6w6E
-	 ZjfGUHdBoimKwvDjbP5dgftNZCddtpoIS+b2OfuyA5LZdnFcSZoY7ELa3KNUaBphocK4W
-	 8WwO4OOScuVNjNXD5TERHQ6IbTOlOgEFmyZGASVVYvvYY08qVfIZRAwp+rFvz/Ooohw5J
-	 or6J+kDLiFGdcM3gDdz5iqjEvbwt+6rH+Fst1tkPs65SqJeH68OvpAtQxBFS3iQwsTA==
+	t=1796576739;
+	b=hDnvUFylo64Qa7Q5DTuvKe0WKVIiZwQSs604bTsE1p89ig56zXp0/wt8pMNL41XHwy1z
+	 AQz2eeF7DMZfgEsb6UeQAPappaQCnZP674boWTHwhP4YjsHpiBTGbHleVXYIIMGY7EtRt
+	 qKqWojN79JHixRcZiqnR8qn4iSKHomlDWDprTP3XawlbbFTMSJzJM9kKmoOUyfpSVP590
+	 GHqkE/5oUjdFVeOhhy24PYmMy6+eBFdljG+Spdk8juz7dbBxwfXSu1H9pm/fG83uoZae/
+	 n/gDLo8hy/Xri9wSDFbc4XIr7LZ53n9AqOYjl8EG1lOBhJ4UFoD1I5926yJODVeShEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575875;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Lr7hFZke8h/1IZtoaDv1CqJZAcPFnkFgkfDsswkDC1I=;
-	b=Ui/9eYgEsMlawxwnoolyy8ZkBsiUAM37r4I82+FbKbp5AWR/FUNbKwExVxJDliiYrFZB
-	 GSX6ML0MujLakCqNG5ZNPbVtUvPZZyfFa7azKm2NT9pMD18LzzH1DOZrvJ/SnxfxcCzLy
-	 eaIDsswIIq78IF1MrmyyGvQGQVCN+XlKg0MJLJH9rddY/A/ZRa3zDcUcC6OZZJ/Jy/CLA
-	 D/KGJyob3PKyQpamlV5LaaDc0OKmVTCizMN8R1FErf93CqrmMdd9eOsvw5O8CdSmLOyFX
-	 oh5taIOarlAJ5cIH6KuwdD5J+iOb+iHCKXBgLpFsK4Xq4Tr1oVnFAD7YVg4SvrQl5KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576739;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-purgate-server:X-purgate-type:X-purgate:
+	 X-purgate-size:X-purgate-ID;
+	bh=kgAiiV9huLF2DolFB0RuoE1jNVOAhOdw23q+r/1A9EU=;
+	b=gA8oQ+RfNpJpitJ9qM2XEeEoFk2OkuHsWryYM1GoU7DzccgSg6HJ9d4wTU5BKCnAOlmc
+	 ywf7+N2X1jY+cpbh8mU4c/E95Dv5nChK9u2hemgNCuWEYL+p6WumliiC2hTbkCWH3ihDy
+	 416TXgrWmtqnuFAQC4ZiDkin80DAmQlbzlqO/NlB6/BYV9bIdbLQ6fKKsC/dNvUHhRp8g
+	 yeZGEozmlQNOvRWHwKy4bpUJtTqPkJLZtHhH7hRiHXGBgnakF4Dlj8CN8Ns6WsxpkymD4
+	 3NQyj4aph0LmQxPBVq9UO1u1UE9iKp62GFR0YlfiP+2P/9SPqBht5yqIgestUNmGCMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ls2H4okS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arcor.de;
+	spf=pass smtp.mailfrom=arcor.de;
+	dkim=pass header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=q8s42Zpd;
+	arc=none smtp.remote-ip=145.253.228.165
+Received: from mr5.vodafonemail.de (mr5.vodafonemail.de [145.253.228.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2B1606A31F
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 16:51:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2621606A31F
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2621606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arcor.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arcor.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ls2H4okS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44061F00A07;
-	Sun,  6 Dec 2026 16:51:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796575874;
-	bh=Lr7hFZke8h/1IZtoaDv1CqJZAcPFnkFgkfDsswkDC1I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ls2H4okSUpk9RPhuzUBInR6dhjnNqWWs9m6pUx0gDMtqcJR+vclJKj9dR6UAl9BxK
-	 KWqLBG8+LJ1oLfnZPZTYnYFyoIWu8afuJq52G6bcYxi0VIv/6KEsYkws8d+XUph9Yu
-	 o/lW7YVhVXu0bbQsHE4gY2VINS6/IgzLA/RVXq0IhvPhDlo5E2p8QJdR8CVO4qZeCv
-	 ONKmIO6u3ZJ7iJsSMoXN6FN3Rr3a54GqNm7erZc5jpUGUgEVePNmPi1i6qKr6dXqrz
-	 TmVUkYa2aVV4tY/yKdqMRfQZXe0Y0Xnhqdzzsx2x+jnF7YKBepwD/oBU+JGK0C/B4Z
-	 ZsQMaBSFToZnw==
-Message-ID: <sashiko-outbox-252564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] USB: serial: cypress_m8: fix write URB
- double-submission race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261206163605.3589-1-25031212351@stu.xidian.edu.cn>
-References: <20261206163605.3589-1-25031212351@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 16:51:14 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=q8s42Zpd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arcor.de;
+	s=vfde-mb-mr2-23sep; t=1796576730;
+	bh=kgAiiV9huLF2DolFB0RuoE1jNVOAhOdw23q+r/1A9EU=;
+	h=Message-ID:Date:User-Agent:Content-Language:To:From:Subject:
+	 Content-Type:From;
+	b=q8s42ZpdPkTAkVu4fhVt13LWdxXfR3CU4AE0d8zpJTL7FRH0BwRLpC0kbHJnDkM6G
+	 BJVxvSypBshxjEwLZu8lcQbYftconmfkbWqv5V3xRXkQDLQJbd2b5g3o4fo+TsNaf/
+	 GOkq9oLkZ+7JD4iVR2tm+LwG117ys9ThtknmC2xo=
+Received: from smtp.vodafone.de (unknown [10.5.0.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
+	(No client certificate requested)
+	by mr5.vodafonemail.de (Postfix) with ESMTPS id 4jjBSV0TG0z3sTf5
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:30 +0000 (UTC)
+Received: from [192.168.178.20] (ip-178-026-190-087.vkd85.pools.vodafone-ip.de [178.26.190.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.vodafone.de (Postfix) with ESMTPSA id 4jjBST6B9yz904x
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:26 +0000 (UTC)
+Message-ID: <d9e4e013-fa0d-40cc-ada4-f0ae293a51e7@arcor.de>
+Date: Sun, 6 Dec 2026 18:05:26 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,42 +64,52 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: de-DE
+To: linux-usb@vger.kernel.org
+From: MG <noems@arcor.de>
+Subject: [REGRESSION] USB: Avision FB2280E (0638:2a1f) hangs during power-on
+ initialization on kernel 7.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-purgate-server: smtpa03
+X-purgate-type: clean
+X-purgate: clean
+X-purgate-size: 1148
+X-purgate-ID: 155817::1796576729-4D7993FC-A1992223/0/0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: serial: cypress_m8: commit message misstates line-control
-  locking
---
+Hi,
 
-commit 80fcd0a3d7351f30a7c5313fe49e6e60b5e4a778
-Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+I would like to report a USB regression introduced between kernel 6.8 
+and kernel 7.0.
 
-USB: serial: cypress_m8: fix write URB double-submission race
+Device: Avision FB2280E flatbed scanner (idVendor=0638, idProduct=2a1f)
+Distribution: KDE neon (Ubuntu 24.04 base)
+Working kernel: 6.8.0-155-generic
+Broken kernels: 7.0.0-43-generic, 7.0.0-44-generic
 
-This commit extends priv->lock in cypress_send() across the in-use
-check, buffer setup, and write FIFO drain, and only sets
-write_urb_in_use when a transfer will be submitted.
+Problem description:
+When powering on the Avision FB2280E scanner while the USB cable is 
+already plugged in, the scanner firmware hangs during its internal 
+power-on initialization (rotating bar on the segment display) and never 
+becomes ready. After ~64 seconds it disconnects and reconnects repeatedly.
 
-> Keep priv->lock across the in-use check, buffer setup, and draining of
-> the write FIFO, and only set write_urb_in_use when a transfer is going
-> to be submitted.  Data and line-control updates are queued under the
-> same lock, so a concurrent cypress_send() either makes it into this
-> transfer or sees the flag clear and submits the data itself; no wakeup
-> is lost, and the URB can no longer be submitted twice.
+dmesg shows:
+   usb 3-4.2: device descriptor read/64, error -71
 
-[Severity: Low]
-Is the commit message accurate about line-control updates being queued
-under priv->lock without losing updates?
+SANE (avision backend) subsequently fails to open the device with 
+"Invalid argument" (-EINVAL).
 
-cypress_set_termios() sets priv->cmd_ctrl =3D 1 after releasing
-priv->lock, so termios line-control updates are not queued under the
-lock.
+Workaround:
+- Unplugging the USB cable before powering on the scanner and plugging 
+it in only after initialization finishes works normally.
+- Booting back into kernel 6.8.0-155-generic completely resolves the 
+issue (power-on with USB attached works without any errors).
 
-Also, cypress_send() releases priv->lock after setting write_urb_in_use
-and clears priv->cmd_ctrl after usb_submit_urb().  A concurrent
-cypress_tiocmset() setting priv->cmd_ctrl in that window sees
-write_urb_in_use set and returns, and cypress_send() then drops it.
+Let me know if you need full dmesg or usbmon logs.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206163605.3589=
--1-25031212351@stu.xidian.edu.cn?part=3D1
+Best regards
+
+Matthias
+
