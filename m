@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552570;
-	b=0WSyGpsxxhjbPYmVla0oCSxUuYYS5Z62ff554QdZzSKg4fOy8ewubxhcqcAKw1c3BweM
-	 84rC6hMdSAOqr5yWsDAY1cLzqi/m8M1tq7svySO1x0osfWVKqWMUNuaDAaAGlyM1I1OhQ
-	 3AHmmbzsxapdlmlqo1yO1ykMCW92rNxtV/sicQDqgyqa8MFkM7hBKNOXsttn9afXGcpT5
-	 2repi53NOCHge3ayJ73YeWT6fWoDkDIeZgh4boUM5oGCQ5/aozglhCjR8bFZUs/xC6wjy
-	 B12YhF0zNJAcEDemp7r5FDkjxtWxdGQdytpVUAWe55tRs7gqzEBIvoDEFjP2KmzL1sQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552570;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=x1/I9arc1PWNQverJIQoWjp61bctX6zq4eF3vRBdzjU=;
-	b=TmdjWdQyCn7+FQD9Vt/5v0eovejutP2PUxom87K5PrwsH2323WYVqTC9AXZcKnbTBeZN
-	 k5vTFBSEeDEMJ48cMqpLiL0KUaKt9csDGnFwYNI/d1Xal/0ibMlwtiAia7OUi/UvH2VtX
-	 x715Cj7eymuObySPrQ+IW5n7WRpOfjv2Ncy1d9Lx2v0nF2OEK3x3dggO1AQYmXsCPOk39
-	 7TqtN+ACcCEu1D3r15xaQqOnizgTmchRKWbI/cqVh7l7YiH05XFSWl60SSA2avo2ynzyr
-	 k5emFITD1jLz/kdSNvDeP8NwiF6/1/99dACUIj1oEdiQr21YbbPcQJuYcNQPlHtXI6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbFdbyfH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796552625;
+	b=Tjm3GBHPrAdZD3Aawglm2zFaOlh+yUFc/jYFjVFroPRxUycDfZURVJdNqU+P7aiJV5bp
+	 i2zVyv2Q0w+VKzM3iUND+ktpLF1aIDhD24YSPJsxqbzW+YqA8+40jOdjXv4FC7ATbIT55
+	 JsDjxocPvZW1ken1l+AEdlZjljyKUTfa+Dalet3BR0luwYAgH1XoFczzyvZG5olIE2WIA
+	 ApcyolUGpIxFykIEEyTnkLymyZ40XiFKU95Z94v9G7bVO1Mzu819ip15WVZRc473NYUFO
+	 Cg7FXyFYNH1HAJasPGmE1fg+dInXKO29JWic/rKuL/MYw2Br9G2laMihubl26+E4VgQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
+	b=bau0PVbAJcdZmAmtjcOo8Rw3WbGn1eNNT4H78FLEhs1F/i9cLYfCmvXOtAiHOZ2QhkDt
+	 qm+j76G0YEVDVX16JcPeweiurJWAlMPzTwTva8Mac4F35BT5U0JIqpOw8zt3bFY4ygPP3
+	 VNrg82nO+GS5ehcAengPKIilWT2GKDwiubT6xsCI76/vlEjk/BqbWxPTuvB8xpaY8ZSs6
+	 YFyQs4VcaOPSWQOpHIUrhdwmxIrGDvmNdsgfB4sNXP97a4Uw1ICfi88Ei+r3sthCytCP8
+	 nBJEooZAxvshro6s8dYqdSNnx23t5CozdztIo2lwcgiN2CkN+svC1iZkjFrrooX0E2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HGlMiD6Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CBB606A31F
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 10:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D4B606A322
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 10:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D4B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbFdbyfH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773B61F0092B;
-	Sun,  6 Dec 2026 10:22:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552569;
-	bh=x1/I9arc1PWNQverJIQoWjp61bctX6zq4eF3vRBdzjU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kbFdbyfHXxeA9NmHFkvgf9cQPK/azypCn+LKIA8dOSR/TKoX6yFlRZfZOKU2RT+Rw
-	 aIG/nt32HhIfy0Uwji91/rmmXCIH0Tj0A2eGLhRtYaKjmaVNFrFk2FkmIjbXWc8Hfq
-	 SmNuerJIQ52pHXTYJK3fADQhFpr6c1gS50WqFsgOF370DzqbbgiwfcQNQhmVBrnopZ
-	 CAAbVM4GxaarGcmPO8YQe23Rpl62W48PKnsEoe9JUA+s9RpLV+pcQbOrGHWhIcZLee
-	 kgP1KDOfThnPRvYelfcTiDF7ipkaUsqPQCS5M1CnYVqi9KZXD7ww1bCzg1K6o5lqjC
-	 SKKxT8ZKRmfLg==
-Message-ID: <sashiko-outbox-252355@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: clamp returned message length to
- buffer size
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Matti Paksula" <matti.paksula@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261206100349.15-1-matti.paksula@gmail.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:22:49 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HGlMiD6Y
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92106d5371dso29462086d6.1
+        for <linux-usb@vger.kernel.org>; Sun, 06 Dec 2026 02:23:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796552624; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OaCQ480yOFgd1LsqRl/9oHqWA7LFlomtVQFEbFI34Ro2jAAKtMqr6M+F+wq2WANHML
+         vvpbIU3KPwTBibhAQvWBMO5iinIs4xwplYdCt20/KKlgLX9seBmPXW/xFa9GF2vkxtIA
+         Albsdu7BG3P1j07nvPEI0jPVq26Ue4tt8xwBdvptLAjCJjcv1sNJCNE0jgvaJJs8R72K
+         ChkomypYy2HNTevvKVyZe/dt4cc0W/QfkWTWj+VKyjf8SQbHMxr9F1CYMGJZUK3rRisg
+         q6/doKccKGgoAMOchVaZfDCRYydYj6INK1ektlNJqFS4p33J7PMowRhPuxH9QzZTPYE/
+         bdzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
+        fh=7XL+Rh0mlD/TKIMpbXid2pQOKOLU8yqGMnUY8+L0QwM=;
+        b=pSfQILSxDiyeG9DMx8U2YKurtKqa7irt+zx8wPG5iAaLeOcCWHPiLm/xuNfQ9bBl40
+         9VzO4biYryFFC/+bfqJ8ob4mQAlSj0xanUp9jSkTddFWghGcKyB9IlDbo2R4ltgdvC1u
+         VdKwhyXw+bZMF39//eCuujYM6pY5pzBhUvgmtJumx8UC8dY5CIShLzvMjgHoIjhy+WNf
+         qjwFQQv2fPkGCH1k/tZ031dbpbp9QDafDyR0V+pS+EM3l0ROTOpq703Vz65Qt5zSF7hd
+         gE9IBS5y/0+x3/LvxnjMisicxptaCR8S72EBVuHuSJnzu+Xr15jTMGscwTRazJNJwMEY
+         HBXQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796552624; x=1797157424; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
+        b=HGlMiD6YngmKkyFJ8NxhDw7wLURJVAkwhex9CSm9LlnEeBau0K/HsFhUzB1u7mjVqR
+         9U+kbyjqpI5rzlEZFmOADGXlh+pUr+Pzr5u2kfa/l3KHbZxprnSrgyxbHlhIbqiCXnRM
+         gWvtNwDgG6NDCZB54TE4vhGPUdamabRj3QLBOMMAx11mlZDZfJMK0O3XS2h35nnBe6ch
+         BbCOhs7Jxat6p8i4435uJFDu8v3qcier3JmpXqQcl+kQZrrhorh8oAM0OWgUJaJmWHQw
+         virJ/SXjVSS78PEMLanHANTja4K7tZK2D8w0KmR8/o8/xRztwmc/fxGbgHPn5bAtdGxl
+         lDRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796552624; x=1797157424;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
+        b=NwFHNsmtORk78oGqDmqIXy6qaquWCX2PsC2c6it8ECzYXMfBsdaVPO4S6qYmEDiPel
+         D9BsyJh4FYCp+nxVxHCNOOyEBm4lejldvSBQ8fhuBqCDTe9gH/hT5bPuW7/SMS+1EYlz
+         iSCxw7IpzroITcBQEYcG77jwLhswOLk/KIULvHgFFQFUn45+ZtfDu5ivlfHNojecKSte
+         yVweRrncmz7bN3IKWAeEOSUlKxDFwHEvuaMkYgW6r/d3gElAweJyAkawivaqxO6domvf
+         cziZe24BWkDsyMV22uMcaebOOZpf+4eRW6B7hfvYJSJjgajiYvSy7exdHOHdxdve2d2j
+         XsKg==
+X-Gm-Message-State: AB4q+uG/nKaj4DuOs4atoJX/q8l6QoWUAuZFozEX2t98+TlkBJcnlQcQ
+	av4xuI/yo2lhzGybC3t+Uw2pIZrnzn2GyrPHMXIHN30yq0Y2MMBMCsn9JPIkm3TaGjie5ICNbuR
+	fsF+HhFbzr8q/2MVht454Qg9PHXGPDcg=
+X-Gm-Gg: AZFdTZfQtyTNZmojx7azepPL8zgwBYeE1YPdrRorgGG/1QQ4Higd8LWwtK/yYBlbTxK
+	HzfizHQLo+jh2sqFyBsWf/KL6w8/3gvcItRCH20KDvQTk4fvS5CKSFPe7yf3DquWxhVf0HEn9Yr
+	tcNw38nWsv6lfT+We4z5GzPJAyj2s3RjOeFRusYKDzNXRds1+TWFmFVkIJDm2XAGIL7WEfzQl7f
+	FluajxnpRYxX+qirDCZ7wAopI3FP1lguwPx9OjJyv0dsRu31iChDHkocuUeaTD76MhmQKLCmp1o
+	XidtGTruvUebcIyvxHt1qGbKRJuIb/YIzuAQ+oZkwCNI7wwQbTVAAXOJ4BwXK5F3JCMt2vocnUT
+	+KVVrPPtpYuyYkXzW3pFI5XFoTauoJq/AnrInNm5LetdstOg67GWVSg/PrSuNEIsJ7TPtE1DE2e
+	nAc0NB7UgkXd0UwqRIMln5PUxv120nCzpnDQ6e0B44ijCx308se0ntei5X4+Rt8fHjRiqnThSnE
+	EKEgbtifJsYjAe6GEqmMoyWNBWVji4mKNIzPR8=
+X-Received: by 2002:ad4:5cc5:0:b0:921:ded1:2bb0 with SMTP id
+ 6a1803df08f44-921e247e70bmr109900016d6.21.1796552623755; Sun, 06 Dec 2026
+ 02:23:43 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,42 +103,41 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261206001844.14858-1-ms1qaz@gmail.com> <20261206001844.14858-3-ms1qaz@gmail.com>
+ <sashiko-outbox-252017@kernel.org>
+In-Reply-To: <sashiko-outbox-252017@kernel.org>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Sun, 6 Dec 2026 11:23:33 +0100
+X-Gm-Features: Aa3M54rmHTvvTyDQiDgQ_bdQ0b7zdNHOqcv6-kB9sD5LUxRmQQ1Qw5EMo-YcWUI
+Message-ID: <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
+Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, Johan Hovold <johan@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: typec: ucsi: changelog overstates EPR guard in
-  ucsi_psy_get_voltage_now()
---
+On Sun, Dec 06, 2026 at 01:32, sashiko-bot@kernel.org wrote:
+> Does queuing 32 read URBs introduce a close and suspend latency regression?
 
-commit d79e541be7b6f8eb79ed53d7ac0f79ab1feb4722
-Author: Matti Paksula <matti.paksula@gmail.com>
+It does make close slower. I measured usb_serial_generic_close() with
+ftrace on the x86 laptop from the cover letter (Intel xHCI), 30 open and
+close cycles each:
 
-usb: typec: ucsi: clamp returned message length to buffer size
+                                 median     max
+  stock, 2 urbs                  0.46 ms    0.61 ms
+  32 urbs                        4.7 ms     7.1 ms
+  32 urbs, all unlinked first    1.1 ms     1.7 ms
 
-This commit clamps the length returned by ucsi_run_command() to the caller's
-buffer size when a destination buffer is provided, and adds an upper bound
-check against con->num_pdos in ucsi_psy_get_voltage_now().
+I haven't measured EHCI or OHCI yet. I'll see if I can get an older
+board with both running and check the 64 ms estimate there. cdc-acm
+poisons its 16 read urbs one at a time in the same way on close and
+suspend.
 
-> Clamp the length returned by ucsi_run_command() to `size` whenever a
-> destination buffer `data` was supplied, so callers never observe more
-> bytes than were actually copied into `data`. Also guard `index <=3D
-> con->num_pdos` in ucsi_psy_get_voltage_now() so an RDO object position
-> beyond the stored PDOs (both during port registration before
-> ucsi_get_src_pdos() has populated con->src_pdos, and for EPR object
-> positions > 7) cannot index past valid entries in `con->src_pdos`.
+The last row is usb_serial_generic_close() calling usb_unlink_urb() on
+every read urb before the usb_kill_urb() loop. If you think it's worth
+it, I can add that as a separate patch in v2 and do the same before
+the usb_poison_urb() loop used on suspend.
 
-[Severity: Low]
-Is the commit message accurate about guarding EPR object positions > 7?
 
-In include/linux/usb/pd.h, rdo_index() masks with RDO_OBJ_POS_MASK (0x7), so
-it only returns 0..7.  For USB PD 3.1+ EPR contracts, 4-bit positions 9..13
-have bit 31 truncated and wrap to 1..5, still passing index <=3D con->num_p=
-dos
-and reporting the wrong SPR PDO voltage instead of 0.
-
-Consider rewording the changelog so it does not claim that EPR object
-positions > 7 are currently caught by this check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206100349.15-1=
--matti.paksula@gmail.com?part=3D1
+Mateusz
