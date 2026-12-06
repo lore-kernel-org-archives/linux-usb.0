@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796517135;
-	b=VYLfIkCwa32faCDdKzwXJkulOZrW/Vfw569eR9wNCo1G5sAXt6FTNqfwjls6fZtUeGpc
-	 dBu/GXhVTH9vevA+jv6j4JwJ3n6iPPCikTwNbx3z4UTJm2Jz00vhXAUPSQPOKw6NECP8V
-	 ksDhR6sPkPZLc2vls2PQ8EMi2eT93UAREIHcBtEVaceWwjJADpfI+GUuuQND9GjhzK7nw
-	 4OeW7wBZpZF8OZdETvDVq7d0lKqrkKfLsbEuPNghJfdueNYfVQoqhLHor6HjgmFzamkpX
-	 xu3C+11gLpo4kexeIC58er0p4SgW77UuVzwYRVSz+pe0jqs11LCs/nrDWC9eGJ6qXxQ==
+	t=1796517136;
+	b=MQPag0TPl2h1xDoX2FxMh3jr1YPPh9RrDTGMLklr+bDYS0MKDZ7DD/9pPRTf0dfOaHI/
+	 gUl0tgTWdKAa/4w8lemCVQkAbXfswr7eBWchARDmxVbfNak0TKFWX6KuSySxyPP8q9yrF
+	 slE51mgYaN13wHZ3m4jYnba5WO27reKul/hFWzBnI6d0bUvTTyZ7h9Ce4an/u5uotT5qd
+	 o07SZ7ZzA5E6XcshXlrt8FHQKTlAghOXTQNQ2I6m+MJEcNBJNNWuoFZIXWz1mL8xRgcDn
+	 FgJmyELFK8kV/UgyEEG9wCNCtQQQj7MU8b0VixOFYO1ksiiGoupfQBXRGt2zZbqtqyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796517135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796517136;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bPgjNyAjapUBvpCT+oM8jNpB6EdC943mDtl6W1iEQUM=;
-	b=ci+sKFpozLB9JnJ2dAaLjYV7qNw7Mffkq+xEfszNJLR+gM8/DanRs2sZd6QWGB8u0Ufj
-	 mRZXnBNWjIpAlxG6UM5j3ETMvvr7GIUu3uvHUOV+jBR5HlXCgIoqo0dH84b0Rq2jSjz/T
-	 CendIqL6CJSYErn9Sp6+qbYArOTVvzAU9ksIAaSy8TchWxlzgAROD+ukroMl1HVISZnum
-	 ojLewR6eibosfVo8tAwdcNKg8e+BHAWFQ3gzWHXVm8L4m9Wpgk4uvyTOEI78AAvUD8BCp
-	 3Z58CrumGvHwVaBiKUnhuir0FYhM06854patknz7MQLz7c0nh/NTjiV2h4pWYi9PxFg==
+	bh=Z2oCNYyavWbwc8C3laSlyeY7j+JOZZFlrbHQZYqd5LA=;
+	b=SAujD/eMV5KdZI0w7J5K5kk/Av+x90rO40Yj9Fcku8lxf6S2ST+b+8ZKqs0AtMXTW0HS
+	 HBjT89vMzLgqCe4ZVzK8cpGBlolP21xYjTN4rHESaNpu/n4W54MDcizy/xcumCKZREenN
+	 gWUt5FlZODPOnfTVkJoMBEYngcQ1w5oh0hSnBdy7macHA6c2SIbxaCzY4ZKWj+dRJZmtU
+	 8ORvTDBO4tufi5N5e0h+thXhLOwKSHKp+SzH8/6oa4Khz5tssvVy7RVCN8IR3NPih9iTw
+	 PN1RemnytVwWJHG9+fb7t1BXR4I3UaO1Br9cb5qyaAgPM9cdHcrsENAY5eEtzsGBfmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us2ptF9C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAB+AEpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85B5606A31F
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 00:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36447606A330
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 00:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us2ptF9C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529431F0093B;
-	Sun,  6 Dec 2026 00:32:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAB+AEpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AF81F0092B;
+	Sun,  6 Dec 2026 00:32:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796517135;
-	bh=bPgjNyAjapUBvpCT+oM8jNpB6EdC943mDtl6W1iEQUM=;
+	bh=Z2oCNYyavWbwc8C3laSlyeY7j+JOZZFlrbHQZYqd5LA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Us2ptF9CRLZv6KJAfRFzJ3+rxpGEPMLnJwbJ4F8SrILqNz2w3tI2Tbn4l2WBCvkpg
-	 9JzcJBTXMrlFqSUvtM+f1+ANYTJEHrkEeGTXFz0l0YSEeyp97CqL2GSIMkjmDCJYUu
-	 IwFOxr/5x0+ndllTGjNS5dmYlb3PMcklkUy8xKIGzum2tjHQWtHW2e/KKntyrrvLQo
-	 kEET81QJUQZsQEVlmdvJbdG6cnISADOsHs3P10k9Tr9tjOUgNbK9DIRcJc7iVFHMFw
-	 oSIeJiuObiyfPRefJlvy+2VpxNA4f5Rhb4ySpLg2LcxD3/Zofj4orgJEQwrCs0bZtR
-	 vOS0kbXBXC0LQ==
-Message-ID: <sashiko-outbox-252017@kernel.org>
+	b=dAB+AEpTybqKSH177CUKqOHSW8u4rXO25EtFaeciaCJExQOwrkVjE07ZqGdWxHLHk
+	 tXZSQbybp9y9YUUSAzrbuS6P5yHfD2DC9dCKfnnSmNzp6fh1Gsbq3/UfHS6TfAYIAy
+	 7U0GGlvS7DhOtU7V6crnZsN30nQ5ilWD97zRKBuYJFcdrbpLCxmqKckwykhGuvKrR8
+	 Ss92AczmG2eJDL3YE/XGOcBIDBASCmDPm9O7R5E73Qej1o7p5oQCztFxe6DHc7t/Bo
+	 yY4l+etKhUwD1wIg3y/PdGAd9TpjJwSs6F5sulmXt4n526AJmEfV5i9/KTAqBlh6Hm
+	 uBToZbyqmdRbw==
+Message-ID: <sashiko-outbox-252018@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
+Subject: Re: [PATCH 0/2] USB: serial: ch341: fix character loss at high line
+ speeds
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mateusz Sikora" <ms1qaz@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261206001844.14858-3-ms1qaz@gmail.com>
+In-Reply-To: <20261206001844.14858-1-ms1qaz@gmail.com>
 References: <20261206001844.14858-1-ms1qaz@gmail.com>
- <20261206001844.14858-3-ms1qaz@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 00:32:14 +0000
+Date: Sun, 06 Dec 2026 00:32:15 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,50 +60,14 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] USB: serial: ch341: 32 read URBs serialize HCD unlinks on
-  close and suspend
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 013e0416b1d1c563b2c9b985e82a5ab90d4fa11e
-Author: Mateusz Sikora <ms1qaz@gmail.com>
+- Patch 1: no issues found.
+- Patch 2 ("USB: serial: ch341: use more read urbs"): 1 potential issue
+  (1 Medium)
 
-USB: serial: ch341: use more read urbs
-
-This commit increases the number of bulk-in read URBs used by the ch341
-driver from the default of 2 to 32.
-
-> diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-> index 569f4aede215d..c9ac114b82e36 100644
-> --- a/drivers/usb/serial/ch341.c
-> +++ b/drivers/usb/serial/ch341.c
-> @@ -868,6 +868,7 @@ static struct usb_serial_driver ch341_device =3D {
->  	},
->  	.id_table          =3D id_table,
->  	.num_ports         =3D 1,
-> +	.num_read_urbs     =3D 32,
->  	.open              =3D ch341_open,
->  	.dtr_rts	   =3D ch341_dtr_rts,
->  	.carrier_raised	   =3D ch341_carrier_raised,
-
-[Severity: Medium]
-Does queuing 32 read URBs introduce a close and suspend latency regression?
-
-On ch341_close(), usb_serial_generic_close() loops over port->read_urbs[]
-in forward order calling usb_kill_urb(), and usb_serial_port_poison_urbs()
-does the same with usb_poison_urb() on suspend.  Each call unlinks one URB
-and sleeps until it completes, leaving the rest active on the endpoint.
-
-On EHCI, each active bulk QH unlink waits on a 2 ms timer and relinks the
-QH while other URBs remain queued, stalling close or suspend for at least
-64 ms per open port (up from ~4 ms).  OHCI and UHCI stall for 32-64 ms,
-and xHCI runs 32 Stop Endpoint and Set TR Dequeue Pointer cycles.
-
-Blocking all read URBs with usb_block_urb(), issuing asynchronous
-usb_unlink_urb() across them, and then waiting for completion in
-usb-serial core would let the HCD unlink the queue in a single cycle.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206001844.1485=
-8-1-ms1qaz@gmail.com?part=3D2
+8-1-ms1qaz@gmail.com
