@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576739;
-	b=hDnvUFylo64Qa7Q5DTuvKe0WKVIiZwQSs604bTsE1p89ig56zXp0/wt8pMNL41XHwy1z
-	 AQz2eeF7DMZfgEsb6UeQAPappaQCnZP674boWTHwhP4YjsHpiBTGbHleVXYIIMGY7EtRt
-	 qKqWojN79JHixRcZiqnR8qn4iSKHomlDWDprTP3XawlbbFTMSJzJM9kKmoOUyfpSVP590
-	 GHqkE/5oUjdFVeOhhy24PYmMy6+eBFdljG+Spdk8juz7dbBxwfXSu1H9pm/fG83uoZae/
-	 n/gDLo8hy/Xri9wSDFbc4XIr7LZ53n9AqOYjl8EG1lOBhJ4UFoD1I5926yJODVeShEA==
+	t=1796577799;
+	b=r/9BovIeny6OXXJ1UgafMFDd4MCfOYx6ZbNjBms1Yxm+nhiUR6/P/sLl97YUev2aMmFU
+	 NYQuKhJ1X9kLgHaT8yesbBY0pYkMtEm2ZU7vXEwmhyLy8ZOVEUWehnabcLCURmUf8DQCu
+	 /+9EOjtPACXgePUGyvXhv1gGooP8VnsYRTCgprpU6U/ovvYTViq+Fe03QtkkmOnkcnJzu
+	 N60YuRiP+S9aNd/ApnZpKSyNEUlSox7UsrSufywdkM3TTM9vOnPeT+SL8LA4OAYg1ZQnF
+	 OTPTPP46txkk56ZS2CrI24avvAY88/Yr8c0T/K5r0sFaGlQN7OvhbEVOxFOYAql7hrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576739;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-purgate-server:X-purgate-type:X-purgate:
-	 X-purgate-size:X-purgate-ID;
-	bh=kgAiiV9huLF2DolFB0RuoE1jNVOAhOdw23q+r/1A9EU=;
-	b=gA8oQ+RfNpJpitJ9qM2XEeEoFk2OkuHsWryYM1GoU7DzccgSg6HJ9d4wTU5BKCnAOlmc
-	 ywf7+N2X1jY+cpbh8mU4c/E95Dv5nChK9u2hemgNCuWEYL+p6WumliiC2hTbkCWH3ihDy
-	 416TXgrWmtqnuFAQC4ZiDkin80DAmQlbzlqO/NlB6/BYV9bIdbLQ6fKKsC/dNvUHhRp8g
-	 yeZGEozmlQNOvRWHwKy4bpUJtTqPkJLZtHhH7hRiHXGBgnakF4Dlj8CN8Ns6WsxpkymD4
-	 3NQyj4aph0LmQxPBVq9UO1u1UE9iKp62GFR0YlfiP+2P/9SPqBht5yqIgestUNmGCMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577799;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c7qMbeI1Zsfa96Ohk4O6ohTjDBNeWtKxvhFYJNCy6SI=;
+	b=uK1PmLanOnpzHJTpd9J8e2d+At9Jqps+p+D/ej72YnPVGqKwxUuXN0pwNchSniGgklOH
+	 LKthDpY57+fD55O/u+eL434zPcJuMWp2CtdBPIlm6A5cXlk7C/jxm5J/nxaDRZkkOn8vC
+	 0I7P4KPG6agF3gg8N8hV1KLHufdUAnoXeXX1k62h3mUNB2ba5tgWAnKy8Y5m1Me04hJ8c
+	 cUp+xw//Ab+MgG3xke7Nz2pfPxQ1KJ1Sac8GpOJyJZLxVyijJwHyCGDI/x9MEASKRRR5h
+	 V0V/aa1EOWH8BIH57ZdhkxoQV81UodzEv5SShd8ITFYFzBSAiYGGSNGhKI3DiTNl7Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arcor.de;
-	spf=pass smtp.mailfrom=arcor.de;
-	dkim=pass header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=q8s42Zpd;
-	arc=none smtp.remote-ip=145.253.228.165
-Received: from mr5.vodafonemail.de (mr5.vodafonemail.de [145.253.228.165])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zRa64QEh;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2621606A31F
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2621606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arcor.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arcor.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2290606A31F
+	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2290606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=q8s42Zpd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arcor.de;
-	s=vfde-mb-mr2-23sep; t=1796576730;
-	bh=kgAiiV9huLF2DolFB0RuoE1jNVOAhOdw23q+r/1A9EU=;
-	h=Message-ID:Date:User-Agent:Content-Language:To:From:Subject:
-	 Content-Type:From;
-	b=q8s42ZpdPkTAkVu4fhVt13LWdxXfR3CU4AE0d8zpJTL7FRH0BwRLpC0kbHJnDkM6G
-	 BJVxvSypBshxjEwLZu8lcQbYftconmfkbWqv5V3xRXkQDLQJbd2b5g3o4fo+TsNaf/
-	 GOkq9oLkZ+7JD4iVR2tm+LwG117ys9ThtknmC2xo=
-Received: from smtp.vodafone.de (unknown [10.5.0.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by mr5.vodafonemail.de (Postfix) with ESMTPS id 4jjBSV0TG0z3sTf5
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:30 +0000 (UTC)
-Received: from [192.168.178.20] (ip-178-026-190-087.vkd85.pools.vodafone-ip.de [178.26.190.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.vodafone.de (Postfix) with ESMTPSA id 4jjBST6B9yz904x
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 17:05:26 +0000 (UTC)
-Message-ID: <d9e4e013-fa0d-40cc-ada4-f0ae293a51e7@arcor.de>
-Date: Sun, 6 Dec 2026 18:05:26 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zRa64QEh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796577796; x=1796836996;
+	bh=c7qMbeI1Zsfa96Ohk4O6ohTjDBNeWtKxvhFYJNCy6SI=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=zRa64QEhylZqEhrknr2dJ30QOLz44hdkLnR8WOvKt9cNY2NTuEHKUjZbjEpd3d6d+
+	 dN/1eMiTxP0EglInjxojLgGr0njzaEnz8Z1KPju17LvFIYU/a+wZg+IjEm1qFBng50
+	 TsXRy7VX2zoZ1hahw42Irvllo6hWO4cB5mk5RxUsw0HiReI9sLywEq6WYo43TSD+qK
+	 UGu2xHkgjUHUA03+LGsW3Qs8fci7UA0+oNvxp02CZamO7CfDga3cCsrGJC/PyhVsd1
+	 wblyDM0WgqzE3d0Y5dcysz5lCMTmZ5wOmgr6JVnBjAxQv+cjdATdDeuWjzl9RPjMre
+	 G+PxU+YO4qJzg==
+Date: Sun, 06 Dec 2026 17:23:11 +0000
+To: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+From: bot-gn@proton.me
+Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
+Subject: thunderbolt: ASMedia ASM4242 nvm_active reads return data from offset/4
+Message-ID: <IUS3f8SD-9o92uL8kP_PJofFY8rHY1w8iLn_fH6R5inYtF-Tx7V611HtVtfBGyP4A06xtmeWqfc2TTZl9xAn_7srB62UKUc3cqqq9CEXurk=@proton.me>
+Feedback-ID: 216910033:user:proton
+X-Pm-Message-ID: 966b0d664189f5c74cd1dddfee144bca87617aee
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -65,51 +61,59 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: de-DE
-To: linux-usb@vger.kernel.org
-From: MG <noems@arcor.de>
-Subject: [REGRESSION] USB: Avision FB2280E (0638:2a1f) hangs during power-on
- initialization on kernel 7.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-purgate-server: smtpa03
-X-purgate-type: clean
-X-purgate: clean
-X-purgate-size: 1148
-X-purgate-ID: 155817::1796576729-4D7993FC-A1992223/0/0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi,=20
 
-I would like to report a USB regression introduced between kernel 6.8 
-and kernel 7.0.
+On an ASMedia ASM4242 host router, reading the active NVM through the nvmem=
+ interface returns wrong data for any offset above zero: a read at byte off=
+set X returns the NVM contents at X/4. Hardware: =C2=A0ASRock X870E Taichi,=
+ ASM4242 host router 1b21:2425, =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0USB4 router vendor/device 0x174c/0x2428, =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0NVM version 200011.250617 (reported by the driver) Kernel: =
+=C2=A0 =C2=A07.3.0-11-generic (Ubuntu 26.10); the code in question is =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unchanged in mainline drivers/thun=
+derbolt/ as of v7.3 How it shows: - cat /sys/bus/thunderbolt/devices/0-0/nv=
+m_active0/nvmem gives 512 KiB, =C2=A0 but only the beginning matches the im=
+age; the rest repeats/scrambles. - 4-byte reads with pread() at offset 4*k =
+return NVM byte k. Reading =C2=A0 131072 such dwords rebuilds the first 128=
+ KiB exactly; the image above =C2=A0 128 KiB cannot be reached this way (th=
+e offset field is 22 bits). Cause, as far as I can tell: usb4_switch_nvm_re=
+ad_block() puts a dword address into the NVM_READ offset field (tb_nvm_read=
+_data() passes address / 4). The ASM4242 seems to interpret that field as a=
+ byte address. The existing ASMedia version read in nvm.c depends on this: =
+ASMEDIA_NVM_VERSION 0x28 and ASMEDIA_NVM_DATE 0x1c become dword addresses 0=
+x0a and 0x07, i.e. byte offsets 0x0a and 0x07 on this chip, which is where =
+the version and date bytes are in the image (header: 60 00 00 00 01 01 0f 2=
+5 06 17 20 00 11). Test change (not a formal patch), which made the full 51=
+2 KiB readable: --- a/drivers/thunderbolt/usb4.c +++ b/drivers/thunderbolt/=
+usb4.c @@ static int usb4_switch_nvm_read_block(void *data, + =C2=A0 =C2=
+=A0 =C2=A0 /* ASMedia ASM4242 takes a byte address in the NVM_READ offset f=
+ield */ + =C2=A0 =C2=A0 =C2=A0 if (sw->config.vendor_id =3D=3D 0x174c) + =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 dwaddress *=3D 4; + =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 metadata =3D (dwords << USB4_NVM_READ_LENGTH_SHIFT=
+) & =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0USB4_NVM_READ_LENGTH_MASK; --- a/drivers/thunderbolt/nvm.c +++ b/drivers=
+/thunderbolt/nvm.c -#define ASMEDIA_NVM_DATE =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 0x1c -#define ASMEDIA_NVM_VERSION =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A00x28 +#define ASMEDIA_NVM_DATE =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x07 +#define ASMEDIA_NVM_VERSION =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A00x0a With the module built from v7.3 plus=
+ this change: - nvm_version still reads 200011.250617, - the first 128 KiB =
+of the nvmem dump is byte-identical to the dword- =C2=A0 by-dword reconstru=
+ction above, - a second dump is identical to the first, - the image's four-=
+component table (sizes 0x20000/0x10000/0x18000/ =C2=A0 0x1c000) matches the=
+ vendor's published update image for this chip. The write path is probably =
+unaffected for full-image upgrades, since the write offset starts at 0, but=
+ I have not tested or used it. Two questions: 1. Is byte addressing in NVM_=
+READ expected for ASMedia routers (all of =C2=A0 =C2=A0them, or only ASM424=
+2 / some firmware versions)? Szuying, could you =C2=A0 =C2=A0confirm from t=
+he ASMedia side? 2. Would you prefer a quirk (like quirk_stuck_pending in q=
+uirks.c) or a =C2=A0 =C2=A0vendor check in the read path? I can test patche=
+s on this board.=20
 
-Device: Avision FB2280E flatbed scanner (idVendor=0638, idProduct=2a1f)
-Distribution: KDE neon (Ubuntu 24.04 base)
-Working kernel: 6.8.0-155-generic
-Broken kernels: 7.0.0-43-generic, 7.0.0-44-generic
+Thanks, Alex S
 
-Problem description:
-When powering on the Avision FB2280E scanner while the USB cable is 
-already plugged in, the scanner firmware hangs during its internal 
-power-on initialization (rotating bar on the segment display) and never 
-becomes ready. After ~64 seconds it disconnects and reconnects repeatedly.
 
-dmesg shows:
-   usb 3-4.2: device descriptor read/64, error -71
-
-SANE (avision backend) subsequently fails to open the device with 
-"Invalid argument" (-EINVAL).
-
-Workaround:
-- Unplugging the USB cable before powering on the scanner and plugging 
-it in only after initialization finishes works normally.
-- Booting back into kernel 6.8.0-155-generic completely resolves the 
-issue (power-on with USB attached works without any errors).
-
-Let me know if you need full dmesg or usbmon logs.
-
-Best regards
-
-Matthias
-
+Sent with Proton Mail secure email.
