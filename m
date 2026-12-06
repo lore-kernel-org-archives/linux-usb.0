@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538768;
-	b=PX3shLPWH2m8g88uivwKXFnvhE3EbhgTFKnlFG55MujVWMF/RSn9LcPxyUS4oKxj705u
-	 RGqGMisPPaZgvEwVCQHvd0xsGXiP1MKOSlg3n+fDI457woJiMvfuKM57Xw9Tb61YN1zu/
-	 NnDBTPcoFnkD2jhRWKEOHvCpOd7TKzNjgDD/RnMdN42OG6tWmsaraSnF0WGyl8NttcgZq
-	 pza1wjMtMO1cGVjXEhXLU/Il1qyYFveWtQp894Z7WWQKVxJStFIDZFU95HTMpjW8MlCnz
-	 3bzl4+mrP5T8Z8svFWSFosd3zoujg+TXTwdYtZ2KSSPjf6dmUWIcgvwsDDFL1kUvEeA==
+	t=1796538769;
+	b=mIMwpO4XdSTfmK1wh46LC2F1rgi48mxfeONUWBzwTZP6fe9/twpswoXhFZZiE9PV44U5
+	 8eyrabWP40FMbMipGpIRf7kajYVaAnuomH2CCjyDPb+tgDlqYyTc2O/cv/tCT9Gaf8M6X
+	 s9D6kSyTPegYuV/R7X4BNmuEVrv3ZIZLWATA0gQjZW3cQJZkz6WN5h82p3tySLKlwlKSj
+	 2eOWmf2bOeW41+xuN/lbols2ETjq9nZ3XZ6vrTAlIPcmUqmWU5aWdruDL7FiQ+UEHZbPT
+	 XpwWKbSiYqIEc238pqly4GzAsEu1G9MWqfl3MJwi5exmsT9zoR3Ce2v8OebbPfXtnTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538769;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
 	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1jORhjARixUApyPHAlMEpu8B5Q1sPGfGa69GiUuOWmc=;
-	b=i2CBKGAIbZk3zHXoL4RrfHMh9/qoJBzI9ki2nKReklXUPgMMdI7r5unE/dhtgHCjAvAl
-	 wql2G1Y/yH0kScO53dzmafVDQUT50VGPSzDpmGvZd8SK6j7+zK8iGVN8WS212mZqvUq8q
-	 tlvNtbIRp7TVwoP0f4FDkpZrzGhfH1vAo29jsitj11fHLGT0SpudZfRPj3ea5ur/oVPOa
-	 tehI7r3yKf66DCcB4J1ROG/c0M7JBm6m4RSlY0ZtDap3HWtj+x9PBV2E8LzNO3gikx60b
-	 1A9LmHn6R8obAgNtdpIcFebzOE/sl2DJqx6EFhxBtCfilQs183MIkxyQG0yMHGz9UCg==
+	bh=AvChHqw4xAtEOulwfnJOHsjN5+8ND50VuCqCw1NIyKc=;
+	b=d3nw6ryqJ21vwwOrCBQPBL2WzYyXjtrwXL6tqOJMtS2ARCjJrVYFjM5g+ITK/ecqn/HO
+	 faJf3tnoOv1MmJk92OK1i+AwZXmpDq7E86LUPTxnX7q49grwkS8heWjOzV7vKB83jQUXq
+	 l/ZMlYZvpn97hclZetm04+ihYGIspERQ4d1SfvL/0gv+mj9564HAIgrvln/rP1GYqNXpW
+	 nZlfq0kY1vk4TZhVbJ+v817OKFXN6hFrHH9iTisMMq8sVPIG4wTxYeWOjz4PNr0o2wFHN
+	 OfF6cNwJineHQKTcO5bdkwEeshxwGnRGuVaPGVovGd42L6qbyuzf1kiPX+sNf/4uPRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=birger-koblitz.de;
 	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=00iJ6c46;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=3MmIQXiT;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ds6lGkRK;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=OXT9FNee;
 	arc=none smtp.remote-ip=23.88.97.239
 Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511EA606A322;
-	Sun,  6 Dec 2026 06:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 511EA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EBC606A330;
+	Sun,  6 Dec 2026 06:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62EBC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=00iJ6c46;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=3MmIQXiT
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ds6lGkRK;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=OXT9FNee
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796538765;
-	bh=xfqINw//ee9SO5BIOlPHe5iSJRe/QfVJI5scRa9HxE0=;
+	s=default; t=1796538767;
+	bh=fWyTs4ab2BhNwUNHYTwxA53MLK+0DkfLk+zR/XVu6Ac=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=00iJ6c46hRsamqrNTJisOefvJyXvkEwFpQtS38XG66uM4QJzNIeq33PSAK7XhTV3i
-	 aRTQhO1Z3YSsX2wki+Teq1sY5R3eqchzItiwaOcbEih6yIEmySmtT28Q39B49f5mjP
-	 gTo9d8eeZuix67CMmUjkIZuDd0jO5KP9EdeoTjexkXNB3QL9g5fyh9+0MFY0bgMrkX
-	 aJfQNsw/MTI9cKoQunKnhITtkqh7CtdhmNJNY1SMF9gO6pIpqKm7A3yaojyXvFhq8U
-	 6xwn1VG2vOJ3ovlNpND4HrLiT+qpfrfmSlbeR9hRA2jlSY7rXL4S8EMZfDs18E2xN3
-	 zfwO4Zb8Lh+JQ==
+	b=Ds6lGkRKgdDK7VU71yhXJ+CJMHQlBOxBiJZKqIDhJ03YBQ6GckQ4S0SEgRTqk0Qhf
+	 6LobjBmvf4LB1CzP5PK/VsYFkloVrQ9DWjEgv4LJzkAru6EhZRNFJf3Hxg/PCehY5l
+	 4fJGilmAL0XPLY5UgEVDusWOeAYNyaSuYAsCJOUNHqrMOqNvhuqnAV/rb1zySiv+kg
+	 N395hkvptC0XIwkQrWU62YTdRpHNODEXTVQ3sPvf9emXXVRQyvYh2RCSsf3zjl43BN
+	 MRr4hJbtUG2t+Yy80IP49VsObLWA0rnn3+dkk+CDTp+p96L0GVFVPQKdJph8TQLHbw
+	 j1OneRsEhjErw==
 Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id C510B4A2C8; Sun,  6 Dec 2026 06:32:45 +0000 (UTC)
+	id 0E8324A2C9; Sun,  6 Dec 2026 06:32:47 +0000 (UTC)
 X-Spam-Level: 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
 	s=default; t=1796538761;
-	bh=xfqINw//ee9SO5BIOlPHe5iSJRe/QfVJI5scRa9HxE0=;
+	bh=fWyTs4ab2BhNwUNHYTwxA53MLK+0DkfLk+zR/XVu6Ac=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=3MmIQXiTxjHNhHA6M4LeQMDIYonx+f2z6mPMqCfIUVOTPihlHbHJF+LIAK3ANGgsT
-	 ZfPByVySneaSsCXn75xfkb+8YSLVxc57rgA3zY4ScAoNYG81THYLKHreC06IDm28oq
-	 gCf+2P8bZXewRnIcxH4mxGsBt7DASAV0CcPICUMLEurMVMJ7/we4CszGqZ3pk/hAV8
-	 6+a6+poF/fEQNrqfQEHbiaqvIvbC35yx8xirzwcbN/hvw/+7BK5nPF4s+qupWkfHEl
-	 v2FfddQ3VmmlarxfVGczyr0wBDZl63YmsiF4GroZB/PvEnxGy1kO7KAwklXALSwvIe
-	 Gp0z+wyBLbEYQ==
+	b=OXT9FNeeqmZkNpEESmg2yJBs5ePk3NKnxuRxuKAP4X7+q0wI07107WC5Wq15y9OwU
+	 e4lAyRthgY9XcUoqRWVg07YoaM35LGb3KYNRsBReuJoZtJdy79vLO9LUNURKdU8H4s
+	 BJm0vNkcdFbLF3bFeeMzHn0T56ousAyD7UJ57pmVhE2kpkk4cEupI6H+KkQTKjX0Ot
+	 Q3PGomFsNZo6+vz5RZtsqIwTWV+0LNK1N5thp3TxMn9Tp9UBfdQVqWS2z99K/oUKDN
+	 66QqDdLzmjCcLmcQHkZ+X8Age8JwzZHar7Gm5tBy9eIkdFeSgKNutBgyn58RFr5+5x
+	 CtkkdB78KTzbQ==
 Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 539824A2BF;
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id A57524A2C1;
 	Sun,  6 Dec 2026 06:32:41 +0000 (UTC)
 From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 06 Dec 2026 07:32:19 +0100
-Subject: [PATCH net-next v2 2/3] net: usb: ax88179: Add PTP Implementation
+Date: Sun, 06 Dec 2026 07:32:20 +0100
+Subject: [PATCH net-next v2 3/3] net: usb: ax88179: Enable PTP
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-ptp-v2-2-2b0785e3c0e1@birger-koblitz.de>
+Message-Id: <20261206-ptp-v2-3-2b0785e3c0e1@birger-koblitz.de>
 References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
 In-Reply-To: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -85,1200 +85,372 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
  Richard Cochran <richardcochran@gmail.com>, 
  Russell King <linux@armlinux.org.uk>
 Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>, 
- Manuel Ebner <manuelebnerli@mailbox.org>
+ linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
 X-Mailer: b4 0.14.2
 
-Adds support to match TX timestamps for packets for which TX timestamps
-are requested against TX timestamps received separately by the host and
-processing of the hardware timestamps inserted in received frames.
+Adds a module parameter ptp_enable which allows to enable PTP
+support in the module. The default is not to enable PTP as PTP
+is not compatible with segmentation offload on the AX88179A.
 
-For both AX88179A and AX88279 support for a PTP clock with adjfine(),
-adjtime(), gettime64() and settime64() is added.
+Add PTP configuration when the module binds and when the link
+comes up. Add ax88179a_get_ts_info() to show PTP support
+in ethtool.
 
-AX88179A and AX88279 implement reception of the TX timestamp information
-differently: the AX279A uses USB bulk requests, whereas the AX88179A uses
-a control transfer read. Since the control transfer reads via usbnet are
-synchronous (in contrast to the AX88279A bulk reads), they are handled as
-work items.
-
-TX frames for which a timestamp is requested are copied to a separate
-ptp->tx_skbs queue and matched in a delayed work against received TX
-timestamps.
+Add hooks into the TX and RX path to handle timestamps.
 
 Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
-Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
 ---
- drivers/net/usb/Kconfig        |   1 +
- drivers/net/usb/Makefile       |   2 +-
- drivers/net/usb/ax88179a_ptp.c | 883 +++++++++++++++++++++++++++++++++++++++++
- drivers/net/usb/ax88179a_ptp.h | 244 ++++++++++++
- 4 files changed, 1129 insertions(+), 1 deletion(-)
+ drivers/net/usb/ax88179a_devices.c | 173 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 163 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/usb/Kconfig b/drivers/net/usb/Kconfig
-index cc8f2e150339915908fe1c28dea82e1103bbf17d..0e2f1e1b71370e7b5fc2cec61b6480769090f75c 100644
---- a/drivers/net/usb/Kconfig
-+++ b/drivers/net/usb/Kconfig
-@@ -198,6 +198,7 @@ config USB_NET_AX8817X
- config USB_NET_AX88179
- 	tristate "ASIX AX88179/179A/178A USB 2.0/3.0 to 100M/1G/2.5GbE Adapters"
- 	depends on USB_USBNET
-+	depends on PTP_1588_CLOCK_OPTIONAL
- 	select PHYLINK
- 	select AX88796B_PHY
- 	select CRC32
-diff --git a/drivers/net/usb/Makefile b/drivers/net/usb/Makefile
-index 4026f19ecb826a6465de38f1d9bb0e4c0af80421..812adcf839dc4061d4d6ef27025a26723bd51927 100644
---- a/drivers/net/usb/Makefile
-+++ b/drivers/net/usb/Makefile
-@@ -13,7 +13,7 @@ obj-$(CONFIG_USB_LAN78XX)	+= lan78xx.o
- obj-$(CONFIG_USB_NET_AX8817X)	+= asix.o
- asix-y := asix_devices.o asix_common.o ax88172a.o
- obj-$(CONFIG_USB_NET_AX88179)      += ax88179.o
--ax88179-y := ax88179_178a.o ax88179a_devices.o ax88179_lib.o
-+ax88179-y := ax88179_178a.o ax88179a_devices.o ax88179_lib.o ax88179a_ptp.o
- obj-$(CONFIG_USB_NET_CDCETHER)	+= cdc_ether.o
- obj-$(CONFIG_USB_NET_CDC_EEM)	+= cdc_eem.o
- obj-$(CONFIG_USB_NET_DM9601)	+= dm9601.o
-diff --git a/drivers/net/usb/ax88179a_ptp.c b/drivers/net/usb/ax88179a_ptp.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..8343ed2784f6f844285973092ccbb002a4db87ac
---- /dev/null
-+++ b/drivers/net/usb/ax88179a_ptp.c
-@@ -0,0 +1,883 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+
-+#include <linux/net_tstamp.h>
-+#include <linux/ptp_classify.h>
-+#include <linux/ptp_clock_kernel.h>
-+#include "ax88179_lib.h"
+diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+index 69095110e70435806a99274c50d79e86016ec9a0..b8cd0a87d92e34c6dfff27d04e49957ec6a13428 100644
+--- a/drivers/net/usb/ax88179a_devices.c
++++ b/drivers/net/usb/ax88179a_devices.c
+@@ -4,6 +4,7 @@
+ #include <linux/phylink.h>
+ #include <linux/if_vlan.h>
+ #include "ax88179_lib.h"
 +#include "ax88179a_ptp.h"
+ 
+ static int ax88179a_reset(struct usbnet *dev);
+ 
+@@ -13,7 +14,7 @@ static int ax88179a_reset(struct usbnet *dev);
+ enum ax_bulk_in_speeds {
+ 	BULK_IN_SPEED_2G5 = 0,
+ 	BULK_IN_SPEED_1G_SS = 1,
+-	BULK_IN_SPEED_1G_HS   = 2,
++	BULK_IN_SPEED_1G_HS = 2,
+ 	BULK_IN_SPEED_100_FULL_SS = 3,
+ 	BULK_IN_SPEED_100_HALF_SS = 4,
+ 	BULK_IN_SPEED_100_FULL_HS = 5,
+@@ -137,6 +138,14 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
+ 	int ret;
+ 
+ 	priv = dev->driver_priv;
 +
-+#define ptp_to_dev(ptp) container_of(ptp, struct ax88179a_ptp, ptp_ci)
-+
-+static int ax88279_ptp_pbus_write_u32(struct usbnet *dev, u16 offset, u32 data)
-+{
-+	int ret;
-+
-+	ret = ax88179_write_u32(dev, AX88279_PBUS_A32, offset,
-+				AX88279_PTP_REG_BASE_ADDR_HI, data);
-+	if (ret < 0)
-+		return ret;
-+	return 0;
-+}
-+
-+static int ax88279_ptp_clk_read(struct usbnet *dev, u16 offset, u16 len, void *data)
-+{
-+	int ret;
-+
-+	ret = ax88179_read_cmd(dev, AX_PTP_CLK, 0x0002, offset, len, data);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int ax88279_ptp_clk_write(struct usbnet *dev, u16 offset, u16 len, void *data)
-+{
-+	int ret;
-+
-+	ret = ax88179_write_cmd(dev, AX88279_PBUS_A32, offset,
-+				AX88279_PTP_REG_BASE_ADDR_HI, len, data);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+void ax88179a_process_rx_ts(struct sk_buff *skb, u64 timestamp_l, u64 timestamp_h)
-+{
-+	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
-+	u64 time64;
-+
-+	timestamp_h <<= 32;
-+	timestamp_h |= (timestamp_l >> 32) & 0xFFFFFFFF;
-+	time64 = (timestamp_h * NSEC_PER_SEC);
-+	time64 += (timestamp_l & 0xFFFFFFFF);
-+
-+	memset(shhwtstamps, 0, sizeof(struct skb_shared_hwtstamps));
-+
-+	shhwtstamps->hwtstamp = ktime_sub_ns(ns_to_ktime(time64), 0);
-+}
-+
-+static int ax88179a_ptp_adjfine(struct ptp_clock_info *ptp, long scaled_ppm)
-+{
-+	long ppb = scaled_ppm_to_ppb(scaled_ppm);
-+	struct ax88179a_ptp *ax88179a_ptp;
-+	struct ax88179_data *ax179_data;
-+	bool neg_adj = false;
-+	u32 new_addend_val;
-+	u64 adjust_val;
-+	int ret = 0;
-+
-+	ax88179a_ptp = ptp_to_dev(ptp);
-+	ax179_data = ax88179a_ptp->ax179_data;
-+	if (ppb < 0) {
-+		neg_adj = true;
-+		ppb = -ppb;
++	if (priv->ptp) {
++		if (priv->chip_version == AX_VERSION_AX88179A)
++			cancel_work_sync(&priv->ptp->req_tx_timestamp);
++		cancel_work_sync(&priv->ptp->process_ptp_info_buf);
++		ax88179a_ptp_kill_urbs(dev);
 +	}
 +
-+	adjust_val = AX88179A_BASE_ADDEND;
-+	adjust_val *= ppb;
-+	adjust_val = div_u64(adjust_val, NSEC_PER_SEC);
+ 	ax88179_set_pm_mode(dev, true);
+ 
+ 	if (netif_running(dev->net)) {
+@@ -145,6 +154,9 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
+ 		rtnl_unlock();
+ 	}
+ 
++	if (netif_running(dev->net))
++		ax88179a_ptp_kill_urbs(dev);
 +
-+	if (neg_adj)
-+		new_addend_val = (u32)(AX88179A_BASE_ADDEND - adjust_val);
-+	else
-+		new_addend_val = (u32)(AX88179A_BASE_ADDEND + adjust_val);
-+
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		ret = ax88279_ptp_pbus_write_u32(ax88179a_ptp->dev, AX88179A_PTP_TIMER_ADDEND_VAL,
-+						 new_addend_val);
-+	else
-+		ret = ax88179_write_u32(ax88179a_ptp->dev, AX_PTP_OP, AX_SET_ADDEND, 0,
-+					new_addend_val);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int ax88179a_ptp_adjtime(struct ptp_clock_info *ptp, s64 delta)
-+{
-+	struct ax88179a_ptp *ax88179a_ptp = ptp_to_dev(ptp);
-+	u8 timestamp[AX_PTP_DATA_LEN] = {0};
-+	struct ax88179_data *ax179_data;
-+	bool delta_is_neg = false;
-+	u64 sec, d, d_sec;
-+	u32 d_nsec;
-+	u32 nsec;
-+	int ret;
-+
-+	ax179_data = ax88179a_ptp->ax179_data;
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		ret = ax88279_ptp_clk_read(ax88179a_ptp->dev, AX88179A_PTP_GET_80B_LCK,
-+					   AX_PTP_DATA_LEN, timestamp);
-+	else
-+		ret = ax88179_read_cmd(ax88179a_ptp->dev, AX_PTP_OP, AX_GET_LOCAL_CLOCK, 0,
-+				       AX_GET_LOCAL_CLOCK_SIZE, timestamp);
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	nsec = get_unaligned_le32(timestamp);
-+	sec = get_unaligned_le64(&timestamp[4]);
-+	if (delta < 0)
-+		delta_is_neg = true;
-+	d = abs(delta);
-+
-+	d_sec = div_u64_rem(d, NSEC_PER_SEC, &d_nsec);
-+	if (delta_is_neg) {
-+		if (d_nsec > nsec) {
-+			nsec += NSEC_PER_SEC;
-+			sec -= 1;
-+		}
-+		nsec -= d_nsec;
-+		sec -= d_sec;
-+	} else {
-+		nsec += d_nsec;
-+		if (nsec >= NSEC_PER_SEC) {
-+			sec += 1;
-+			nsec -= NSEC_PER_SEC;
-+		}
-+		sec += d_sec;
+ 	ret = usbnet_suspend(intf, message);
+ 	if (ret && netif_running(dev->net)) {
+ 		rtnl_lock();
+@@ -213,7 +225,8 @@ static int ax88179a_resume(struct usb_interface *intf)
+ 		ax88179_write_cmd(dev, AX88179A_PHY_POWER, 0, 0, 1, &reg8);
+ 		msleep(250);
+ 	}
+-	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
++	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
++			  ax179_data->ptp ? AX_USB_EP4_EN : 0, 0, NULL);
+ 
+ 	/* Now, that AX_FW_MODE_179A is enabled, the PHY needs a power-cycle.
+ 	 * PHY-power is re-enabled in ax88179a_reset()
+@@ -232,6 +245,11 @@ static int ax88179a_resume(struct usb_interface *intf)
+ 
+ 	ax88179_set_pm_mode(dev, false);
+ 
++	if (netif_running(dev->net) &&
++	    ax179_data->chip_version == AX_VERSION_AX88279 && ax179_data->ptp) {
++		ax179_data->ptp->ptp_read_ts(dev);
 +	}
-+	put_unaligned_le32(nsec, timestamp);
-+	put_unaligned_le64(sec, &timestamp[4]);
-+	/* Use only 48 bits for seconds */
-+	timestamp[AX_PTP_DATA_LEN - 2] = 0;
-+	timestamp[AX_PTP_DATA_LEN - 1] = 0;
 +
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		ret = ax88279_ptp_clk_write(ax88179a_ptp->dev, AX88179A_PTP_SET_80B_LCK,
-+					    AX_PTP_DATA_LEN, timestamp);
-+	else
-+		ret = ax88179_write_cmd(ax88179a_ptp->dev, AX_PTP_OP, AX_SET_LOCAL_CLOCK, 0,
-+					AX_SET_LOCAL_CLOCK_SIZE, &timestamp);
-+	if (ret < 0)
-+		return ret;
+ 	return usbnet_resume(intf);
+ }
+ 
+@@ -353,6 +371,43 @@ static int ax88179a_set_eee(struct net_device *net, struct ethtool_keee *edata)
+ 	return phylink_ethtool_set_eee(ax179_data->phylink, edata);
+ }
+ 
++static int ax88179a_get_ts_info(struct net_device *net,
++				struct kernel_ethtool_ts_info *info)
++{
++	struct ax88179_data *ax179_data = netdev2data(net);
++
++	if (!ax179_data->ptp)
++		return ethtool_op_get_ts_info(net, info);
++
++	info->so_timestamping = SOF_TIMESTAMPING_TX_SOFTWARE |
++				SOF_TIMESTAMPING_RX_SOFTWARE |
++				SOF_TIMESTAMPING_SOFTWARE |
++				SOF_TIMESTAMPING_TX_HARDWARE |
++				SOF_TIMESTAMPING_RX_HARDWARE |
++				SOF_TIMESTAMPING_RAW_HARDWARE;
++
++	info->phc_index = ax179_data->ptp->phc_index;
++
++	info->tx_types = BIT(HWTSTAMP_TX_OFF) |
++			 BIT(HWTSTAMP_TX_ON) |
++			 BIT(HWTSTAMP_TX_ONESTEP_SYNC) |
++			 BIT(HWTSTAMP_TX_ONESTEP_P2P);
++
++	info->rx_filters = BIT(HWTSTAMP_FILTER_NONE) |
++			   BIT(HWTSTAMP_FILTER_ALL) |
++			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_EVENT) |
++			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_SYNC) |
++			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_EVENT) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_SYNC) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_EVENT) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_SYNC) |
++			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ);
 +
 +	return 0;
 +}
 +
-+static int ax88179a_ptp_gettime64(struct ptp_clock_info *ptp,
-+				  struct timespec64 *ts)
-+{
-+	struct ax88179a_ptp *ax88179a_ptp = ptp_to_dev(ptp);
-+	u8 timestamp[AX_PTP_DATA_LEN] = {0};
-+	struct ax88179_data *ax179_data;
-+	u32 nsec;
-+	u64 sec;
-+	int ret;
-+
-+	ax179_data = ax88179a_ptp->ax179_data;
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		ret = ax88279_ptp_clk_read(ax88179a_ptp->dev, AX88179A_PTP_GET_80B_LCK,
-+					   AX_PTP_DATA_LEN, timestamp);
-+	else
-+		ret = ax88179_read_cmd(ax88179a_ptp->dev, AX_PTP_OP, AX_GET_LOCAL_CLOCK, 0,
-+				       AX_GET_LOCAL_CLOCK_SIZE, timestamp);
-+	if (ret < 0)
-+		return ret;
-+
-+	nsec = get_unaligned_le32(timestamp);
-+	sec = get_unaligned_le64(&timestamp[4]);
-+	ts->tv_nsec = nsec;
-+	ts->tv_sec = sec;
-+
-+	return 0;
-+}
-+
-+static int ax88179a_ptp_settime64(struct ptp_clock_info *ptp,
-+				  const struct timespec64 *ts)
-+{
-+	struct ax88179a_ptp *ax88179a_ptp = ptp_to_dev(ptp);
-+	u8 timestamp[AX_PTP_DATA_LEN] = {0};
-+	struct ax88179_data *ax179_data;
-+	int ret;
-+
-+	ax179_data = ax88179a_ptp->ax179_data;
-+	put_unaligned_le32((u32)ts->tv_nsec, timestamp);
-+	put_unaligned_le64((u64)ts->tv_sec, &timestamp[4]);
-+	/* Use only 48 bits for seconds */
-+	timestamp[AX_PTP_DATA_LEN - 2] = 0;
-+	timestamp[AX_PTP_DATA_LEN - 1] = 0;
-+
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		ret = ax88279_ptp_clk_write(ax88179a_ptp->dev, AX88179A_PTP_SET_80B_LCK,
-+					    AX_PTP_DATA_LEN, timestamp);
-+	else
-+		ret = ax88179_write_cmd(ax88179a_ptp->dev, AX_PTP_OP, AX_SET_LOCAL_CLOCK, 0,
-+					AX_SET_LOCAL_CLOCK_SIZE, &timestamp);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int match_ptp_ts(struct ax88179a_ptp *ptp, struct ptp_header *ptp_hdr,
-+			struct sk_buff *skb, int type)
-+{
-+	u16 sequence_id;
-+	bool found = false;
-+
-+	sequence_id = ntohs(ptp_hdr->sequence_id);
-+	if (ptp->ax179_data->chip_version == AX_VERSION_AX88179A)
-+		sequence_id &= 0xff;
-+
-+	mutex_lock(&ptp->ptp_info_buf_mutex);
-+	while (ptp->ptp_info_buf_tail != ptp->ptp_info_buf_head && !found) {
-+		struct ptp_info *ptp_info = &ptp->ptp_info_buf[ptp->ptp_info_buf_tail];
-+
-+		if (ptp_info->sequence_id == sequence_id &&
-+		    (ptp_hdr->tsmt & 0xf) == ptp_info->msg_type) {
-+			struct skb_shared_hwtstamps shhwtstamps;
-+			u64 timestamp_h, timestamp_l;
-+			u8 msgtype;
-+			u64 time64;
-+
-+			timestamp_l = ptp_info->nsec;
-+			timestamp_h = ptp_info->sec;
-+			time64 = timestamp_h * NSEC_PER_SEC;
-+			time64 += timestamp_l & 0xFFFFFFFF;
-+			memset(&shhwtstamps, 0, sizeof(shhwtstamps));
-+			shhwtstamps.hwtstamp = ns_to_ktime(time64);
-+
-+			msgtype = ptp_get_msgtype(ptp_hdr, type);
-+			if (ptp_hdr->flag_field[0] & 0x2 || (msgtype != 0 && msgtype != 3))
-+				skb_tstamp_tx(skb, &shhwtstamps);
-+			found = true;
-+		}
-+		ptp->ptp_info_buf_tail++;
-+		ptp->ptp_info_buf_tail %= AX88179A_PTP_INFO_BUF_SIZE;
-+	}
-+	mutex_unlock(&ptp->ptp_info_buf_mutex);
-+
-+	return !!found;
-+}
-+
-+static void ax88279_process_tx_ts(struct work_struct *work)
-+{
-+	struct ptp_header *ptp_hdr;
-+	struct sk_buff *skb, *tmp;
-+	struct ax88179a_ptp *ptp;
-+	int type;
-+
-+	ptp = container_of(work, struct ax88179a_ptp, process_ptp_info_buf);
-+
-+	skb_queue_walk_safe(&ptp->tx_skbs, skb, tmp) {
-+		type = ptp_classify_raw(skb);
-+		if (type != PTP_CLASS_NONE) {
-+			ptp_hdr = ptp_parse_header(skb, type);
-+			if (ptp_hdr)
-+				match_ptp_ts(ptp, ptp_hdr, skb, type);
-+		}
-+	}
-+}
-+
-+static void ax88279_read_ts_complete(struct urb *urb)
-+{
-+	struct ax88179_data *ax179_data;
-+	struct ptp_info_279 *ptp_info;
-+	int status = urb->status;
-+	struct ax88179a_ptp *ptp;
-+	struct usbnet *dev;
-+	int offset;
-+
-+	dev = urb->context;
-+	ax179_data = dev->driver_priv;
-+	if (!ax179_data)
-+		return;
-+
-+	ptp = ax179_data->ptp;
-+	if (!ptp)
-+		return;
-+
-+	if (!netif_carrier_ok(dev->net))
-+		return;
-+
-+	if (status < 0)
-+		goto out;
-+
-+	usb_mark_last_busy(dev->udev);
-+
-+	// There can only be 2 packets in this buffer
-+	offset = (ptp->ep4_buf[AX88279_PTP_EP4_SIZE - 1] & AX_TS_SEG_1) ?
-+			0 : (sizeof(struct ptp_info_279) * AX88179A_PTP_QUEUE_SIZE);
-+
-+	ptp_info = (struct ptp_info_279 *)&ptp->ep4_buf[offset];
-+	mutex_lock(&ptp->ptp_info_buf_mutex);
-+	for (int i = 0; i < AX88179A_PTP_QUEUE_SIZE; i++) {
-+		int j;
-+
-+		j = ptp->ptp_info_buf_head;
-+		if (ptp_info[i].status) {
-+			ptp->ptp_info_buf[j].msg_type = ptp_info[i].msg_type;
-+			ptp->ptp_info_buf[j].sequence_id = le16_to_cpu(ptp_info[i].sequence_id);
-+			ptp->ptp_info_buf[j].nsec = le32_to_cpu(ptp_info[i].nsec);
-+			ptp->ptp_info_buf[j].sec = le16_to_cpu(ptp_info[i].sec_h);
-+			ptp->ptp_info_buf[j].sec <<= 32;
-+			ptp->ptp_info_buf[j].sec |= le32_to_cpu(ptp_info[i].sec_l);
-+			ptp->ptp_info_buf_head++;
-+			ptp->ptp_info_buf_head %= AX88179A_PTP_INFO_BUF_SIZE;
-+		}
-+	}
-+	mutex_unlock(&ptp->ptp_info_buf_mutex);
-+	schedule_work(&ptp->process_ptp_info_buf);
-+out:
-+	switch (status) {
-+	case 0: /* success */
-+		break;
-+	case -ECONNRESET:
-+	case -ENOENT:		/* urb killed */
-+	case -ESHUTDOWN:	/* hardware gone */
-+		netif_info(dev, ifdown, dev->net,
-+			   "PTP Timestamp URB error, code %d\n", status);
-+		return;
-+	default:
-+		netdev_info(dev->net, "PTP Timestamp URB status %d\n", status);
-+		break;
-+	}
-+	ptp->ptp_read_ts(dev);
-+}
-+
-+void ax88179a_ptp_age_out_skbs(struct ax88179a_ptp *ptp)
-+{
-+	struct sk_buff *skb, *tmp;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ptp->tx_skbs.lock, flags);
-+	skb_queue_walk_safe(&ptp->tx_skbs, skb, tmp) {
-+		if time_after(*(unsigned long *)skb->cb + AX88179A_PTP_TIMEOUT,
-+			      jiffies)
-+			break;
-+		__skb_unlink(skb, &ptp->tx_skbs);
-+		dev_kfree_skb_any(skb);
-+	}
-+	spin_unlock_irqrestore(&ptp->tx_skbs.lock, flags);
-+}
-+
-+void ax88179a_ptp_kill_urbs(struct usbnet *dev)
-+{
+ static const struct ethtool_ops ax88179a_ethtool_ops = {
+ 	.get_drvinfo            = ax88179a_get_drvinfo,
+ 	.get_link		= ethtool_op_get_link,
+@@ -370,7 +425,7 @@ static const struct ethtool_ops ax88179a_ethtool_ops = {
+ 	.set_link_ksettings	= ax88179a_set_link_ksettings,
+ 	.get_pauseparam		= ax88179a_get_pauseparam,
+ 	.set_pauseparam		= ax88179a_set_pauseparam,
+-	.get_ts_info		= ethtool_op_get_ts_info,
++	.get_ts_info		= ax88179a_get_ts_info,
+ };
+ 
+ static int ax88179a_vlan_rx_kill_vid(struct net_device *net, __be16 proto, u16 vid)
+@@ -496,7 +551,19 @@ static void ax88179a_mac_config(struct phylink_config *config, unsigned int mode
+ static void ax88179a_mac_link_down(struct phylink_config *config,
+ 				   unsigned int mode, phy_interface_t interface)
+ {
+-	/* Nothing to do */
++	struct usbnet *dev = netdev_priv(to_net_dev(config->dev));
 +	struct ax88179_data *ax179_data = dev->driver_priv;
 +
-+	if (ax179_data->chip_version == AX_VERSION_AX88279 && ax179_data->ptp &&
-+	    ax179_data->ptp->urb) {
-+		netdev_info(dev->net, "PTP: killing URBs\n");
-+		usb_kill_urb(ax179_data->ptp->urb);
++	if (ax179_data->ptp) {
++		if (ax179_data->chip_version == AX_VERSION_AX88279) {
++			if (ax179_data->ptp->urb)
++				usb_kill_urb(ax179_data->ptp->urb);
++		}
++		if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
++			cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
++
++		ax179_data->ptp->pps_ctrl(dev, false);
 +	}
-+}
+ }
+ 
+ static void ax88179a_mac_link_up(struct phylink_config *config,
+@@ -511,6 +578,9 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
+ 	u8 bulk_config_speed = 0;
+ 	u16 mode;
+ 
++	if (ax179_data->ptp)
++		ax179_data->ptp->pps_ctrl(dev, true);
 +
-+static int ax88279_ptp_read_ts(struct usbnet *dev)
-+{
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+	struct ax88179a_ptp *ptp = ax179_data->ptp;
-+	struct urb *urb = ptp->urb;
-+	int ret;
+ 	/* Stop RX/TX for link configuration */
+ 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
+ 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
+@@ -606,6 +676,11 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
+ 
+ 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
+ 			 AX_MAC_RX_PATH_READY | AX_MAC_TX_PATH_READY);
 +
-+	memset(ptp->ep4_buf, 0, AX88279_PTP_EP4_SIZE);
-+	usb_fill_bulk_urb(urb, dev->udev,
-+			  usb_rcvbulkpipe(dev->udev, 4),
-+			  (void *)ptp->ep4_buf, AX88279_PTP_EP4_SIZE,
-+			  (usb_complete_t)ax88279_read_ts_complete,
-+			  dev);
-+
-+	ret = usb_submit_urb(urb, GFP_ATOMIC);
-+	if (ret == -ENODEV) {
-+		netdev_err(dev->net, "Error submitting PTP bulk message: status=%d", ret);
-+		netif_device_detach(dev->net);
++	if (ax179_data->ptp) {
++		ax179_data->ptp->ptp_config(dev, speed);
++		ax179_data->ptp->ptp_read_ts(dev);
 +	}
-+
-+	return ret;
-+}
-+
-+static int ax88179a_ptp_read_ts(struct usbnet *dev)
-+{
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+	struct ax88179a_ptp *ptp = ax179_data->ptp;
-+	struct ptp_info_179a *ptp_info;
-+	int count = 0;
-+	int ret;
-+
-+	ret = ax88179_read_cmd(dev, AX_PTP_TIMESTAMP_REQ, 0, 0, AX88279_PTP_EP4_SIZE, ptp->ep4_buf);
+ }
+ 
+ static void ax88179a_mac_disable_tx_lpi(struct phylink_config *config)
+@@ -797,6 +872,8 @@ static const struct net_device_ops ax88179a_netdev_ops = {
+ 	.ndo_set_features	= ax88179a_set_features,
+ 	.ndo_vlan_rx_add_vid	= ax88179a_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid	= ax88179a_vlan_rx_kill_vid,
++	.ndo_hwtstamp_get	= ax88179a_hwtstamp_get,
++	.ndo_hwtstamp_set	= ax88179a_hwtstamp_set,
+ };
+ 
+ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+@@ -896,8 +973,10 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+ 
+ 	netif_set_tso_max_size(dev->net, 16384);
+ 
+-	/* Enable Transmission of Link Speed byte in interrupt URB */
+-	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
++	/* Enable Transmission of Link Speed byte in interrupt URB
++	 * and PTP functionality
++	 */
++	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, AX_USB_EP4_EN, 0, NULL);
+ 	ax88179_write_cmd(dev, AX_RELOAD_EEPROM_EFUSE, 0, 0, 0, NULL);
+ 
+ 	/* Read MAC address from DTB or ASIX chip */
+@@ -927,6 +1006,27 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
+ 	 */
+ 	pm_runtime_get_noresume(&intf->dev);
+ 
++	ret = ax88179a_ptp_register(dev);
 +	if (ret < 0) {
-+		netdev_err(dev->net, "Error submitting PTP control message: status=%d", ret);
-+		netif_device_detach(dev->net);
-+		return ret;
-+	}
-+
-+	ptp_info = (struct ptp_info_179a *)&ptp->ep4_buf;
-+	mutex_lock(&ptp->ptp_info_buf_mutex);
-+	for (int i = 0; i < AX88179A_PTP_QUEUE_SIZE; i++) {
-+		if (ptp_info[i].status) {
-+			int j;
-+
-+			j = ptp->ptp_info_buf_head;
-+			ptp->ptp_info_buf[j].msg_type = ptp_info[i].msg_type;
-+			ptp->ptp_info_buf[j].sequence_id = ptp_info[i].sequence_id;
-+			ptp->ptp_info_buf[j].nsec = le32_to_cpu(ptp_info[i].nsec);
-+			ptp->ptp_info_buf[j].sec = le16_to_cpu(ptp_info[i].sec_h);
-+			ptp->ptp_info_buf[j].sec <<= 32;
-+			ptp->ptp_info_buf[j].sec |= le32_to_cpu(ptp_info[i].sec_l);
-+			ptp->ptp_info_buf_head++;
-+			ptp->ptp_info_buf_head %= AX88179A_PTP_INFO_BUF_SIZE;
-+			count++;
-+		}
-+	}
-+	mutex_unlock(&ptp->ptp_info_buf_mutex);
-+
-+	if (count)
-+		schedule_work(&ptp->process_ptp_info_buf);
-+
-+	return 0;
-+}
-+
-+static void ax88179a_ptp_read_ts_work(struct work_struct *work)
-+{
-+	struct ax88179a_ptp *ptp;
-+	struct usbnet *dev;
-+
-+	ptp = container_of(work, struct ax88179a_ptp, req_tx_timestamp);
-+	dev = ptp->dev;
-+
-+	ax88179a_ptp_read_ts(dev);
-+}
-+
-+static int ax88179a_ptp_enable(struct ptp_clock_info *ptp,
-+			       struct ptp_clock_request *rq, int on)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int ax88179a_ptp_pps_ctrl(struct usbnet *dev, bool enable)
-+{
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+	u32 reg32 = 0;
-+	int ret = 0;
-+
-+	if (!ax179_data->ptp)
++		netdev_warn(dev->net, "Failed to register PHC device. (%d)\n", ret);
++		netdev_warn(dev->net, "PTP disabled\n");
++		/* Disable PTP functionality again and cycle PHY to take effect */
++		ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
++		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
++		msleep(50);
 +		return 0;
-+
-+	ret = ax88179_read_cmd(dev, AX88179A_PBUS_REG, 0x1894, 0x000F, 4, &reg32);
-+	if (ret < 0)
-+		return ret;
-+
-+	reg32 &= ~0x01000000;
-+	if (enable)
-+		reg32 |= 0x01000000;
-+
-+	ret = ax88179_write_cmd(dev, AX88179A_PBUS_REG, 0x1894, 0x000F, 4, &reg32);
-+
-+	return ret;
-+}
-+
-+static int ax88279_ptp_pps_ctrl(struct usbnet *dev, bool enable)
-+{
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+	u32 reg32 = 0;
-+	int ret = 0;
-+
-+	if (!ax179_data->ptp)
-+		return 0;
-+
-+	ret = ax88179_read_cmd(dev, AX88279_PBUS_A32, 0xF8C8, 0x000C, 4, &reg32);
-+	if (ret < 0)
-+		return ret;
-+
-+	reg32 &= ~0x00004000;
-+	if (enable)
-+		reg32 |= 0x00004000;
-+
-+	ret = ax88179_write_cmd(dev, AX88279_PBUS_A32, 0xF8C8, 0x000C, 4, &reg32);
-+
-+	return ret;
-+}
-+
-+static int ax88179a_ptp_config(struct usbnet *dev, int speed)
-+{
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+	u32 new_addend_val = AX88179A_BASE_ADDEND;
-+	struct ax88179a_ptp *ptp_data;
-+	u8 ptp_tx_delay[5] = { 0 };
-+	u8 ptp_rx_delay[5] = { 0 };
-+	u32 timeout = 0;
-+	u8 ptpset = 0;
-+	u8 reg8 = 0;
-+	int ret;
-+
-+	if (!ax179_data->ptp)
-+		return -EOPNOTSUPP;
-+	ptp_data = ax179_data->ptp;
-+
-+	ret = ax88179a_ptp_pps_ctrl(dev, true);
-+	if (ret < 0)
-+		return ret;
-+
-+	ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_ADDEND, 0, AX_SET_ADDEND_SIZE, &new_addend_val);
-+
-+	ret = ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_TIMER_PERIOD, 0, AX_PTP_PERIOD);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
-+	if (ret < 0)
-+		return ret;
-+	reg8 |= AX_PTP_CTRL_SET_PERIOD;
-+	ret = ax88179_write_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, 1, &ptpset);
-+	if (ret < 0)
-+		return ret;
-+	ptpset |= AX_PTP_CTRL_L3_EN | AX_PTP_CTRL_EN | AX_PTP_TX_PLUS_DELAY |
-+		  AX_PTP_TX_FILTER_GENERAL_MSG | AX_PTP_RX_FILTER_GENERAL_MSG;
-+	ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, ptpset);
-+	ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SIZE, 0,
-+			 sizeof(struct ptp_info_179a) * AX88179A_PTP_QUEUE_SIZE);
-+
-+	do {
-+		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SET, 0, 0);
-+		ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_STATUS,
-+				       0, 1, &reg8);
-+		if (ret < 0)
-+			return ret;
-+		reg8 &= AX_PTP_MEM_SEG_MASK;
-+
-+		if (timeout++ > 5)
-+			break;
-+	} while (reg8 != AX_PTP_MEM_SEG_0);
-+
-+	ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ACTIVE_TIME, 0, AX_PPS_ACTIVE_DEFAULT_TIME);
-+
-+	switch (speed) {
-+	case SPEED_10:
-+		ptp_tx_delay[0] = 0xB7;
-+		ptp_tx_delay[1] = 0x0F;
-+		ptp_tx_delay[4] = ptpset;
-+		ptp_rx_delay[0] = 0xAC;
-+		ptp_rx_delay[1] = 0x0A;
-+		ptp_rx_delay[4] = ptpset;
-+		break;
-+	case SPEED_100:
-+		ptp_tx_delay[0] = 0x64;
-+		ptp_tx_delay[4] = ptpset;
-+		ptp_rx_delay[0] = 0x22;
-+		ptp_rx_delay[1] = 0x01;
-+		ptp_rx_delay[4] = ptpset;
-+		break;
-+	case SPEED_1000:
-+	default:
-+		ptp_tx_delay[0] = 0x6E;
-+		ptp_tx_delay[4] = ptpset;
-+		ptp_rx_delay[0] = 0xE4;
-+		ptp_rx_delay[4] = ptpset;
-+		break;
 +	}
 +
-+	ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_TX_PHY_DELAY, 0,
-+			  AX_SET_TX_PHY_DELAY_SIZE, ptp_tx_delay);
-+	ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_RX_PHY_DELAY, 0,
-+			  AX_SET_RX_PHY_DELAY_SIZE, ptp_rx_delay);
++	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A) {
++		ax179_data->ptp->ptp_config(dev, SPEED_UNKNOWN);
 +
-+	ptp_data->tx_tstamp = true;
-+	ptp_data->rx_tstamp = true;
-+
-+	return 0;
-+}
-+
-+static int ax88279_ptp_config(struct usbnet *dev, int speed)
-+{
-+	u8 reg8 = 0;
-+	int ret;
-+
-+	ax88279_ptp_pps_ctrl(dev, true);
-+
-+	ax88279_ptp_pbus_write_u32(dev, AX_PTP_TX_MEM_SETTING,
-+				   (AX_PTP_MEM_SEG_SIZE_279 << 24) |
-+				   (AX_PTP_MEM_START_ADDR << 8) | AX_PTP_PTP_CPU_EN);
-+
-+	ax88279_ptp_pbus_write_u32(dev, AX_PTP_PPS_ACTIVE_TIME, AX_PPS_ACTIVE_DEFAULT_TIME);
-+
-+	ax88279_ptp_pbus_write_u32(dev, AX88279_PTP_LCK_CTRL0,
-+				   AX_PTP_LCK_CTRL0_EN | AX_PTP_LCK_CTRL0_80B_NS_EN |
-+				   AX_PTP_LCK_CTRL0_80B_S_EN | AX_PTP_LCK_CTRL0_48B_EN |
-+				   AX_PTP_LCK_CTRL0_PPS_EN | AX_PTP_LCK_CTRL0_TX_DEL_VEC);
-+
-+	ax88279_ptp_pbus_write_u32(dev, AX88179A_PTP_TIMER_ADDEND_VAL, AX88179A_BASE_ADDEND);
-+	ax88279_ptp_pbus_write_u32(dev, AX88179A_PTP_TIMER_PERIOD_VAL, AX_PTP_PERIOD);
-+
-+	ret = ax88179_read_cmd(dev, AX_ACCESS_MAC, AX_MAC_BFM_CTRL, 1, 1, &reg8);
-+	if (ret < 0)
-+		goto out;
-+	reg8 |= AX_CS_TRAIL_UDPV4_EN | AX_CS_TRAIL_UDPV6_EN;
-+	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_MAC_BFM_CTRL, 1, 1, &reg8);
-+
-+	switch (speed) {
-+	case SPEED_100:
-+		ax88179_write_u32(dev, AX88279_PBUS_A32, AX_TX_READY_CTRL,
-+				  AX88279_PBUS_REG_BASE_ADDR_HI,
-+				  (AX_IPG_COUNTER_100M) |
-+				  (AX_SOF_DELAY_COUNTER_100M << 8) |
-+				  (AX_VAILD_DELAY_COUNTER_100M << 16));
-+
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_RX_CTRL0, AX_PTP_RX_CTRL0_DEFAULT);
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_TX_CTRL0,
-+					   AX_PTP_TX_CTRL0_DEFAULT |
-+					   (0x10 << AX_TXC0_VAL_DELAY_CNT_SHIFT));
-+		break;
-+
-+	case SPEED_1000:
-+		ax88179_write_u32(dev, AX88279_PBUS_A32, AX_TX_READY_CTRL,
-+				  AX88279_PBUS_REG_BASE_ADDR_HI, (AX_IPG_COUNTER_1G) |
-+				  (AX_SOF_DELAY_COUNTER_1G << 8) |
-+				  (AX_VAILD_DELAY_COUNTER_1G << 16));
-+
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_RX_CTRL0, AX_PTP_RX_CTRL0_DEFAULT);
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_TX_CTRL0,
-+					   AX_PTP_TX_CTRL0_DEFAULT |
-+					   (0x8 << AX_TXC0_VAL_DELAY_CNT_SHIFT));
-+		break;
-+
-+	case SPEED_2500:
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_RX_CTRL0,
-+					   AX_PTP_RX_CTRL0_DEFAULT | AX_PTP_RXC0_XGMII_EN);
-+		ax88279_ptp_pbus_write_u32(dev, AX_PTP_TX_CTRL0,
-+					   AX_PTP_TX_CTRL0_DEFAULT |
-+					   AX_PTP_TXC0_XGMII_EN |
-+					   (0x8 << AX_TXC0_VAL_DELAY_CNT_SHIFT));
-+		break;
-+
-+	default:
-+		break;
-+	}
-+
-+	ax88279_ptp_pbus_write_u32(dev, AX88179A_PTP_TX_DELAY, 0);
-+	ax88279_ptp_pbus_write_u32(dev, AX88179A_PTP_RX_DELAY, 0);
-+
-+	ax88179_write_u8(dev, AX_PTP_TOD_CTRL, (AX_PTP_TS_INT | AX_EXT_INT), 0,
-+			 AX_EXT_INT_ON | AX_PTP_TX_TX_INT_EN);
-+	ax88179_write_u32(dev, AX88279_PBUS_A32, AX_MAC_CLK_CTRL, AX88279_PBUS_REG_BASE_ADDR_HI, 0);
-+
-+	ax88179_write_u32(dev, AX88279_PBUS_A32, AX_MAC_CLK_CTRL, AX88279_PBUS_REG_BASE_ADDR_HI,
-+			  (0 << AX_DIVIDE_PTP_CLK_SHIFT) |
-+			  (1 << AX_DIVIDE_AES_CLK_SHIFT) |
-+			  AX_PTP_CLK_EN | AX_AES_CLK_EN |
-+			  AX_PTP_CLK_SELECT_DIVIDE |
-+			  AX_AES_CLK_SELECT_DIVIDE |
-+			  AX_XGMAC_TX_CLK_EN |
-+			  AX_XGMAC_RX_CLK_EN);
-+
-+out:
-+	return ret;
-+}
-+
-+int ax88179a_hwtstamp_set(struct net_device *net,
-+			  struct kernel_hwtstamp_config *config,
-+			  struct netlink_ext_ack *extack)
-+{
-+	struct ax88179_data *ax179_data = netdev2data(net);
-+	struct ax88179a_ptp *ptp_data = ax179_data->ptp;
-+
-+	if (!ax179_data->ptp)
-+		return -EOPNOTSUPP;
-+
-+	switch (config->tx_type) {
-+	case HWTSTAMP_TX_OFF:
-+		/* Cannot disable rx/tx timestamping separately.
-+		 * Do nothing here.
++		/* Power cycle PHY to make PTP settings take effect,
++		 * reset() will power on the PHY again
 +		 */
-+		ptp_data->tx_tstamp = false;
-+		break;
-+
-+	case HWTSTAMP_TX_ON:
-+		ptp_data->tx_tstamp = true;
-+		break;
-+	default:
-+		return -ERANGE;
++		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
++		msleep(50);
 +	}
 +
-+	if (config->rx_filter == HWTSTAMP_FILTER_NONE) {
-+		/* Couldn't disable rx/tx timestamping separately.
-+		 * Do nothing here.
-+		 */
-+		ptp_data->rx_tstamp = false;
-+	} else {
-+		ptp_data->rx_tstamp = true;
-+		/* TS is set for all frame types, not only those requested */
-+		config->rx_filter = HWTSTAMP_FILTER_ALL;
-+	}
-+
-+	return 0;
-+}
-+
-+int ax88179a_hwtstamp_get(struct net_device *net,
-+			  struct kernel_hwtstamp_config *config)
-+{
-+	struct ax88179_data *ax179_data = netdev2data(net);
-+	struct ax88179a_ptp *ptp_data = ax179_data->ptp;
-+
-+	if (!ax179_data->ptp)
-+		return -EOPNOTSUPP;
-+
-+	config->tx_type = ptp_data->tx_tstamp ? HWTSTAMP_TX_ON : HWTSTAMP_TX_OFF;
-+	config->rx_filter = ptp_data->rx_tstamp ? HWTSTAMP_FILTER_ALL :
-+			    HWTSTAMP_FILTER_NONE;
-+
-+	return 0;
-+}
-+
-+static struct ptp_clock_info ax88179a_ptp_clock = {
-+	.owner		= THIS_MODULE,
-+	.name		= "ASIX88179A PTP",
-+	.max_adj	= 100000000,
-+	.n_ext_ts	= 0,
-+	.n_per_out	= 0,
-+	.n_pins		= 0,
-+	.pps		= 0,
-+	.adjfine	= ax88179a_ptp_adjfine,
-+	.adjtime	= ax88179a_ptp_adjtime,
-+	.gettime64	= ax88179a_ptp_gettime64,
-+	.settime64	= ax88179a_ptp_settime64,
-+	.enable		= ax88179a_ptp_enable,
-+	.verify		= NULL,
-+	.pin_config	= NULL,
-+};
-+
-+int ax88179a_ptp_register(struct usbnet *dev)
-+{
-+	struct ax88179a_ptp *ax88179a_ptp;
-+	struct ax88179_data *ax179_data;
-+	u8 ptp_ver;
-+	int ret = 0;
-+
-+	ax179_data = dev->driver_priv;
-+	ax88179a_ptp = kzalloc_obj(*ax88179a_ptp);
-+	if (!ax88179a_ptp)
-+		return -ENOMEM;
-+
-+	ax179_data->ptp = ax88179a_ptp;
-+	ax88179a_ptp->dev = dev;
-+	ax88179a_ptp->ax179_data = ax179_data;
-+
-+	ax88179a_ptp->ptp_info_buf_head = 0;
-+	ax88179a_ptp->ptp_info_buf_tail = 0;
-+	INIT_WORK(&ax88179a_ptp->process_ptp_info_buf, ax88279_process_tx_ts);
-+	INIT_WORK(&ax88179a_ptp->req_tx_timestamp, ax88179a_ptp_read_ts_work);
-+	skb_queue_head_init(&ax88179a_ptp->tx_skbs);
-+	mutex_init(&ax88179a_ptp->ptp_info_buf_mutex);
-+
-+	switch (ax179_data->chip_version) {
-+	case AX_VERSION_AX88279:
-+		ax88179a_ptp->urb = usb_alloc_urb(0, GFP_KERNEL);
-+		if (!ax88179a_ptp->urb) {
-+			ret = -ENOMEM;
-+			goto err;
-+		}
-+		ax88179a_ptp->pps_ctrl = ax88279_ptp_pps_ctrl;
-+		ax88179a_ptp->ptp_config = ax88279_ptp_config;
-+		ax88179a_ptp->ptp_read_ts = ax88279_ptp_read_ts;
-+		netdev_info(dev->net, "PTP enabled on AX88279\n");
-+		break;
-+
-+	case AX_VERSION_AX88179A:
-+		ax88179a_ptp->urb = usb_alloc_urb(0, GFP_KERNEL);
-+		if (!ax88179a_ptp->urb) {
-+			ret = -ENOMEM;
-+			goto err;
-+		}
-+		ax88179a_ptp->ctrlreq = kzalloc_obj(*ax179_data->ptp->ctrlreq);
-+		if (!ax88179a_ptp->ctrlreq) {
-+			ret = -ENOMEM;
-+			goto no_ctrlreq;
-+		}
-+		if (ax88179_read_cmd(dev, AX88179A_ACCESS_BL,
-+				     AX88179A_HW_EC_VERSION, 1, 1, &ptp_ver) < 0) {
-+			ret = -ENODEV;
-+			goto no_dev;
-+		}
-+		if (ptp_ver < 3) {
-+			netdev_warn(dev->net, "PTP on AX88179A version %d < 3 unsupported\n",
-+				    ptp_ver);
-+			ret = -EOPNOTSUPP;
-+			goto no_dev;
-+		}
-+		netdev_info(dev->net, "PTP on AX88179A version %d enabled\n", ptp_ver);
-+
-+		ax88179a_ptp->pps_ctrl = ax88179a_ptp_pps_ctrl;
-+		ax88179a_ptp->ptp_config = ax88179a_ptp_config;
-+		ax88179a_ptp->ptp_read_ts = ax88179a_ptp_read_ts;
-+
-+		// PTP excludes TSO and SG on AX88179A
-+		dev->net->features &= ~(NETIF_F_SG | NETIF_F_TSO);
-+		dev->net->hw_features &= ~(NETIF_F_SG | NETIF_F_TSO);
-+		dev->net->vlan_features &= ~(NETIF_F_SG | NETIF_F_TSO);
-+		break;
-+
-+	default:
-+		netdev_warn(dev->net, "PTP not supported\n");
-+		ret = -EOPNOTSUPP;
-+		goto no_ctrlreq;
-+	};
-+
-+	ax88179a_ptp->ptp_ci = ax88179a_ptp_clock;
-+	ax88179a_ptp->ptp_clock = ptp_clock_register(&ax88179a_ptp->ptp_ci, &dev->udev->dev);
-+
-+	if (IS_ERR(ax88179a_ptp->ptp_clock)) {
-+		dev_err(&dev->udev->dev, "ptp_clock_register failed\n");
-+		ret = PTR_ERR(ax88179a_ptp->ptp_clock);
-+		goto no_dev;
-+	}
-+
-+	ax88179a_ptp->phc_index = ptp_clock_index(ax88179a_ptp->ptp_clock);
-+
-+	ax88179a_ptp->ax179_data = ax179_data;
-+
-+	return 0;
-+
-+no_dev:
-+	if (ax179_data->chip_version == AX_VERSION_AX88179A)
-+		kfree(ax88179a_ptp->ctrlreq);
-+no_ctrlreq:
-+	usb_free_urb(ax88179a_ptp->urb);
-+err:
-+	kfree(ax88179a_ptp);
-+	ax179_data->ptp = NULL;
-+	return ret;
-+}
-+
-+void ax88179a_ptp_unregister(struct usbnet *dev)
-+{
-+	struct ax88179a_ptp *ax88179a_ptp;
-+	struct ax88179_data *ax179_data;
-+
-+	ax179_data = dev->driver_priv;
-+	ax88179a_ptp = ax179_data->ptp;
-+
-+	if (!ax179_data->ptp)
-+		return;
-+
-+	ax88179a_ptp->pps_ctrl(dev, false);
+ 	return 0;
+ 
+ initphy_err:
+@@ -946,6 +1046,8 @@ static void ax88179a_unbind(struct usbnet *dev, struct usb_interface *intf)
+ 
+ 	/* Configure RX control register => stop operation */
+ 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
 +	ax88179a_ptp_kill_urbs(dev);
-+	if (ax179_data->chip_version == AX_VERSION_AX88179A)
-+		cancel_work_sync(&ax88179a_ptp->req_tx_timestamp);
-+	cancel_work_sync(&ax88179a_ptp->process_ptp_info_buf);
++	ax88179a_ptp_unregister(dev);
+ 
+ 	rtnl_lock();
+ 	phylink_disconnect_phy(ax179_data->phylink);
+@@ -980,6 +1082,7 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 	struct sk_buff *ax_skb;
+ 	u32 hdr_off, pkt_end;
+ 	__le64 *pkt_desc_ptr;
++	u64 *metadata_end;
+ 	u16 vlan_tag;
+ 	u16 pkt_cnt;
+ 	u64 rx_hdr;
+@@ -1012,13 +1115,16 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 	/* RX Descriptor Header */
+ 	skb_trim(skb, skb->len - sizeof(rx_hdr));
+ 	rx_hdr = get_unaligned_le64((__le64 *)skb_tail_pointer(skb));
++	metadata_end = (u64 *)skb_tail_pointer(skb);
+ 
+ 	/* Check these packets */
+ 	hdr_off = FIELD_GET(AX179A_RX_DH_DESC_OFFSET, rx_hdr);
+ 	pkt_cnt = rx_hdr & AX179A_RX_DH_PKT_CNT_MASK;
+ 
+-	/* Consistency check header position */
+-	if (hdr_off != skb->len - (pkt_cnt * sizeof(rx_hdr)))
++	/* Consistency check header position, frames with PTP timestamps
++	 * have longer headers than normal frames, so check for minimum size
++	 */
++	if (hdr_off > skb->len - (pkt_cnt * sizeof(rx_hdr)))
+ 		goto err;
+ 
+ 	/* Make sure that the bounds of the metadata array are inside the SKB
+@@ -1055,8 +1161,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 			skb_pull(skb, pkt_len_plus_padd);
+ 
+ 			/* Next RX Packet Descriptor */
+-			pkt_desc_ptr++;
+-			continue;
++			if (pkt_desc & AX179A_RX_PD_PTP)
++				pkt_desc_ptr += 2;
++			goto next_pkt;
+ 		}
+ 
+ 		ax_skb = netdev_alloc_skb_ip_align(dev->net, pkt_len);
+@@ -1075,11 +1182,25 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 			__vlan_hwaccel_put_tag(ax_skb, htons(ETH_P_8021Q), vlan_tag);
+ 		}
+ 
++		if (pkt_desc & AX179A_RX_PD_PTP) {
++			u64 ts_l, ts_h;
 +
-+	if (ax179_data->chip_version == AX_VERSION_AX88279) {
-+		ax88279_ptp_pbus_write_u32(dev, AX88279_PTP_LCK_CTRL0, 0);
-+		ax88279_ptp_pbus_write_u32(dev, AX88279_PTP_RX_CTRL0, 0);
-+		ax88279_ptp_pbus_write_u32(dev, AX88279_PTP_TX_CTRL0, 0);
-+	} else {
-+		u8 reg8 = 0;
++			if (pkt_desc_ptr + 2 >= metadata_end)
++				goto err;
++			ts_l = get_unaligned_le64(++pkt_desc_ptr);
++			ts_h = get_unaligned_le64(++pkt_desc_ptr);
 +
-+		ax88179_read_cmd(dev, AX_PTP_CMD,  AX88179A_PTP_CTRL_1, 0, 1, &reg8);
-+		reg8 &= ~(AX_PTP_CTRL_L3_EN | AX_PTP_CTRL_EN);
-+		ax88179_write_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, 1, &reg8);
-+		kfree(ax88179a_ptp->ctrlreq);
++			ax88179a_process_rx_ts(ax_skb, ts_l, ts_h);
++		}
++
+ 		usbnet_skb_return(dev, ax_skb);
+ 		skb_pull(skb, pkt_len_plus_padd);
+ 
++next_pkt:
+ 		/* Next RX Packet Header */
+ 		pkt_desc_ptr++;
++		if (pkt_desc_ptr > metadata_end)
++			goto err;
+ 	}
+ 
+ 	return 1;
+@@ -1090,6 +1211,7 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 
+ static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb, gfp_t flags)
+ {
++	struct ax88179_data *ax179_data = dev->driver_priv;
+ 	u64 tx_desc = skb->len & AX179A_TX_DESC_LEN_MASK;
+ 	int frame_size = dev->maxpacket;
+ 	struct sk_buff *ax_skb;
+@@ -1123,6 +1245,33 @@ static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb
+ 	headroom = skb_headroom(skb);
+ 	tailroom = skb_tailroom(skb);
+ 
++	if (skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP && ax179_data->ptp) {
++		struct sk_buff *ptp_skb;
++
++		ax88179a_ptp_age_out_skbs(ax179_data->ptp);
++		if (skb_queue_len_lockless(&ax179_data->ptp->tx_skbs) > AX88179A_PTP_MAX_SKBS) {
++			ptp_skb = skb_dequeue(&ax179_data->ptp->tx_skbs);
++			if (ptp_skb)
++				dev_kfree_skb_any(ptp_skb);
++		}
++
++		/* Keep the original SKB owned by the socket in our
++		 * queue with PTP SKBs, while continuing TX with a
++		 * clone, so that skb_tstamp_tx() can later return
++		 * the TX timestamp via the socket's error channel.
++		 */
++		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
++		ptp_skb = skb_clone(skb, GFP_ATOMIC);
++		if (!ptp_skb)
++			return NULL;
++		skb_queue_tail(&ax179_data->ptp->tx_skbs, skb);
++		skb = ptp_skb;
++		*(unsigned long *)skb->cb = jiffies;
++		// Get the TX timestamp
++		if (ax179_data->chip_version == AX_VERSION_AX88179A)
++			schedule_work(&ax179_data->ptp->req_tx_timestamp);
 +	}
-+	usb_free_urb(ax88179a_ptp->urb);
-+	skb_queue_purge(&ax88179a_ptp->tx_skbs);
 +
-+	if (ax88179a_ptp && ax88179a_ptp->ptp_clock)
-+		ptp_clock_unregister(ax88179a_ptp->ptp_clock);
+ 	if (skb_cloned(skb) || !(headroom >= sizeof(tx_desc) && tailroom >= padding_size)) {
+ 		ax_skb = skb_copy_expand(skb, sizeof(tx_desc), padding_size, flags);
+ 		dev_kfree_skb_any(skb);
+@@ -1132,6 +1281,7 @@ static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb
+ 	}
+ 	if (padding_size != 0)
+ 		skb_put_zero(skb, padding_size);
 +
-+	kfree(ax179_data->ptp);
-+	ax179_data->ptp = NULL;
-+}
-diff --git a/drivers/net/usb/ax88179a_ptp.h b/drivers/net/usb/ax88179a_ptp.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..42aeff31114081f26050f5b24ad5e6020a3b0937
---- /dev/null
-+++ b/drivers/net/usb/ax88179a_ptp.h
-@@ -0,0 +1,244 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
+ 	/* Copy TX header */
+ 	tx_desc_ptr = skb_push(skb, sizeof(tx_desc));
+ 	put_unaligned_le64(tx_desc, tx_desc_ptr);
+@@ -1261,6 +1411,9 @@ static int ax88179a_stop(struct usbnet *dev)
+ 	struct ax88179_data *ax179_data = dev->driver_priv;
+ 	u16 reg16 = 0;
+ 
++	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
++		cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
 +
-+#include <linux/ptp_clock_kernel.h>
-+
-+#ifndef __LINUX_USBNET_AX88179A_PTP_H
-+#define __LINUX_USBNET_AX88179A_PTP_H
-+
-+#define AX88179A_BASE_ADDEND		0xCCCCCCCC
-+#define AX88179A_PTP_TIMER_ADDEND_VAL	0x1030
-+
-+#define AX_PTP_CMD			0x09
-+#define AX_PTP_OP			0x0E
-+#define AX_SET_LOCAL_CLOCK		0x01
-+#define AX_SET_LOCAL_CLOCK_SIZE		0x0A
-+#define AX_GET_LOCAL_CLOCK		0x02
-+#define AX_GET_LOCAL_CLOCK_SIZE		0x0A
-+#define AX_SET_ADDEND			0x03
-+#define AX_SET_ADDEND_SIZE		0x04
-+
-+#define AX88179A_PTP_TIMER_PERIOD	0x0A
-+#define AX_PTP_PERIOD			0x0A
-+#define AX88179A_PTP_TIMER_PERIOD_VAL	0x1034
-+
-+#define AX88179A_PTP_GET_80B_LCK	0x1014
-+#define AX88179A_PTP_SET_80B_LCK	0x1008
-+#define AX_PTP_DATA_LEN			0x000C
-+
-+#define AX88179A_PBUS_REG		0x10
-+#define AX_PTP_CLK			0x13
-+#define AX_PTP_CLK_SELECT_DIVIDE	0x040000
-+
-+#define AX88279_PTP_RX_CTRL0		0x2000
-+#define AX88279_PTP_TX_CTRL0		0x3000
-+
-+#define AX88179A_PTP_CTRL_1		0x00
-+#define AX_PTP_CTRL_EN			0x01
-+#define AX_PTP_CTRL_L3_EN		0x02
-+#define AX_PTP_TX_FILTER_GENERAL_MSG    0x08
-+#define AX_PTP_RX_FILTER_GENERAL_MSG    0x10
-+#define AX_PTP_TX_PLUS_DELAY		0x20
-+#define AX88179A_PTP_MEM_SEG_SIZE	0x21
-+
-+#define AX88179A_PTP_CTRL_2		0x01
-+#define AX_PTP_CTRL_SET_PERIOD		0x08
-+
-+#define AX88179A_PTP_MEM_SEG_SET	0x22
-+#define AX88179A_PTP_MEM_SEG_STATUS	0x23
-+#define AX_PTP_MEM_SEG_MASK		0x01
-+#define AX_PTP_MEM_SEG_0		0
-+
-+#define AX_SET_ACTIVE_TIME		0x06
-+#define AX_SET_ACTIVE_TIME_SIZE		0x04
-+
-+#define AX_SET_TX_PHY_DELAY		0x07
-+#define AX_SET_TX_PHY_DELAY_SIZE	0x05
-+#define AX_SET_RX_PHY_DELAY		0x08
-+#define AX_SET_RX_PHY_DELAY_SIZE	AX_SET_TX_PHY_DELAY_SIZE
-+
-+#define AX_MAC_BFM_CTRL			0xC1
-+#define AX_CS_TRAIL_UDPV4_EN		0x40
-+#define AX_CS_TRAIL_UDPV6_EN		0x80
-+
-+#define AX_PTP_TIMESTAMP_REQ		0x0A
-+
-+/* PBUS registers/settings for AX88279 */
-+
-+#define AX88279_PBUS_A32		0x11
-+#define AX88279_PBUS_REG_BASE_ADDR_HI	0x0013
-+#define AX88279_PTP_REG_BASE_ADDR_HI	0x0012
-+
-+#define AX_PTP_TX_MEM_SETTING		0x0000
-+#define AX_PTP_PTP_CPU_EN		0x0001
-+#define AX_PTP_MEM_SEG_SIZE_279		0x41
-+#define AX_PTP_MEM_START_ADDR		0x800
-+
-+#define AX88279_PTP_LCK_CTRL0		0x1000
-+#define AX_PTP_LCK_CTRL0_EN		0x0001
-+#define AX_PTP_LCK_CTRL0_80B_NS_EN	0x0002
-+#define AX_PTP_LCK_CTRL0_80B_S_EN	0x0004
-+#define AX_PTP_LCK_CTRL0_48B_EN		0x0008
-+#define AX_PTP_LCK_CTRL0_PPS_EN		0x0010
-+#define AX_PTP_LCK_CTRL0_TX_DEL_VEC	0x0040
-+
-+#define AX_PTP_PPS_ACTIVE_TIME		0x1040
-+#define AX_PPS_ACTIVE_DEFAULT_TIME	0x1DCD6500
-+#define AX88179A_PTP_RX_DELAY		0x103C
-+#define AX88179A_PTP_TX_DELAY		0x1038
-+
-+#define AX_TX_READY_CTRL		0x1008
-+
-+#define AX_MAC_CLK_CTRL			0x3004
-+
-+#define AX_PTP_CLK_EN			0x010000
-+#define AX_AES_CLK_EN			0x020000
-+#define AX_AES_CLK_SELECT_DIVIDE	0x080000
-+#define AX_XGMAC_TX_CLK_EN		0x100000
-+#define AX_XGMAC_RX_CLK_EN		0x200000
-+
-+#define AX_PTP_TOD_CTRL			0x15
-+#define AX_PTP_TS_INT			0x02
-+#define AX_EXT_INT			0x04
-+#define AX_EXT_INT_ON			0x10
-+#define AX_PTP_TX_TX_INT_EN		0x40
-+
-+#define AX_IPG_COUNTER_100M		0x28
-+#define AX_SOF_DELAY_COUNTER_100M	0x1C
-+#define AX_VAILD_DELAY_COUNTER_100M	0x0F
-+
-+#define AX_IPG_COUNTER_1G		0x22
-+#define AX_SOF_DELAY_COUNTER_1G		0x06
-+#define AX_VAILD_DELAY_COUNTER_1G	0x07
-+
-+#define AX_PTP_RX_CTRL0					0x2000
-+	#define AX_PTP_RXC0_EN				0x0001
-+	#define AX_PTP_RXC0_XGMII_EN			0x0002
-+	#define AX_RXC0_PARSER_L2_EN			0x0010
-+	#define AX_RXC0_PARSER_L2_PTP_EN		0x0020
-+	#define AX_RXC0_PARSER_IPV4_EN			0x0040
-+	#define AX_RXC0_PARSER_IPV6_EN			0x0080
-+	#define AX_RXC0_PARSER_VLAN_EN			0x0100
-+	#define AX_RXC0_PARSER_PPPOE_EN			0x0200
-+	#define AX_RXC0_PARSER_SNAP_EN			0x0400
-+	#define AX_RXC0_PARSER_UDP_EN			0x0800
-+	#define AX_RXC0_PARSER_UDPV6_EN			0x1000
-+	#define AX_RXC0_PARSER_UDP_PTP_EN		0x2000
-+	#define AX_RXC0_PARSER_UDPV6_PTP_EN		0x4000
-+	#define AX_RXC0_PARSER_EVENT_PORT_EN		0x00010000
-+	#define AX_RXC0_VAL_DELAY_CNT_SHIFT		24
-+
-+#define AX_PTP_TX_CTRL0					0x3000
-+	#define AX_PTP_TXC0_EN				0x0001
-+	#define AX_PTP_TXC0_XGMII_EN			0x0002
-+	#define AX_TXC0_PARSER_L2_EN			0x0010
-+	#define AX_TXC0_PARSER_L2_PTP_EN		0x0020
-+	#define AX_TXC0_PARSER_IPV4_EN			0x0040
-+	#define AX_TXC0_PARSER_IPV6_EN			0x0080
-+	#define AX_TXC0_PARSER_VLAN_EN			0x0100
-+	#define AX_TXC0_PARSER_PPPOE_EN			0x0200
-+	#define AX_TXC0_PARSER_SNAP_EN			0x0400
-+	#define AX_TXC0_PARSER_UDP_EN			0x0800
-+	#define AX_TXC0_PARSER_UDPV6_EN			0x1000
-+	#define AX_TXC0_PARSER_UDP_PTP_EN		0x2000
-+	#define AX_TXC0_PARSER_UDPV6_PTP_EN		0x4000
-+	#define AX_TXC0_PARSER_EVENT_PORT_EN		0x00010000
-+	#define AX_TXC0_VAL_DELAY_CNT_SHIFT		24
-+
-+#define AX_PTP_RX_CTRL0_DEFAULT \
-+	(AX_PTP_RXC0_EN | AX_RXC0_PARSER_L2_EN | AX_RXC0_PARSER_L2_PTP_EN	| \
-+	 AX_RXC0_PARSER_IPV4_EN | AX_RXC0_PARSER_IPV6_EN			| \
-+	 AX_RXC0_PARSER_VLAN_EN | AX_RXC0_PARSER_PPPOE_EN			| \
-+	 AX_RXC0_PARSER_SNAP_EN | AX_RXC0_PARSER_UDP_EN				| \
-+	 AX_RXC0_PARSER_UDPV6_EN | AX_RXC0_PARSER_UDP_PTP_EN			| \
-+	 AX_RXC0_PARSER_UDPV6_PTP_EN | AX_RXC0_PARSER_EVENT_PORT_EN)
-+
-+#define AX_PTP_TX_CTRL0_DEFAULT \
-+	(AX_PTP_TXC0_EN | AX_TXC0_PARSER_L2_EN | AX_TXC0_PARSER_L2_PTP_EN	| \
-+	 AX_TXC0_PARSER_IPV4_EN | AX_TXC0_PARSER_IPV6_EN			| \
-+	 AX_TXC0_PARSER_VLAN_EN | AX_TXC0_PARSER_PPPOE_EN			| \
-+	 AX_TXC0_PARSER_SNAP_EN | AX_TXC0_PARSER_UDP_EN				| \
-+	 AX_TXC0_PARSER_UDPV6_EN | AX_TXC0_PARSER_UDP_PTP_EN			| \
-+	 AX_TXC0_PARSER_UDPV6_PTP_EN | AX_TXC0_PARSER_EVENT_PORT_EN)
-+
-+#define AX_DIVIDE_PTP_CLK_SHIFT		0
-+#define AX_DIVIDE_AES_CLK_SHIFT		8
-+
-+#define AX_TS_SEG_1			1
-+
-+#define AX_TX_TIMESTAMPS		BIT(1)
-+
-+// PTP TX information returned by AX87279-NIC in proprietary URB
-+struct ptp_info_279 {
-+	u8	reserved	:3,
-+		status		:1,
-+		msg_type	:4;
-+	__le16	sequence_id;
-+	__le32	nsec;
-+	__le32	sec_l;
-+	__le16	sec_h;
-+} __packed;
-+
-+// PTP TX information returned by AX88179A-NIC in proprietary URB
-+struct ptp_info_179a {
-+	u8	reserved	:3,
-+		status		:1,
-+		msg_type	:4;
-+	u8	sequence_id;
-+	__le32	nsec;
-+	__le32	sec_l;
-+	__le16	sec_h;
-+} __packed;
-+
-+// Generic PTP TX information for matching with PTP frame
-+struct ptp_info {
-+	u8	msg_type;
-+	u16	sequence_id;
-+	u32	nsec;
-+	u64	sec;
-+};
-+
-+// Size of the TS request structure
-+#define AX88179A_PTP_QUEUE_SIZE	5
-+#define AX88279_PTP_EP4_SIZE ((2 * sizeof(struct ptp_info_279) * AX88179A_PTP_QUEUE_SIZE) + 1)
-+
-+#define AX88179A_PTP_TIMEOUT	msecs_to_jiffies(10)
-+#define AX88179A_PTP_MAX_SKBS		256
-+#define AX88179A_PTP_INFO_BUF_SIZE	256
-+
-+struct ax88179a_ptp {
-+	struct usbnet *dev;
-+	struct ax88179_data *ax179_data;
-+	struct ax_ptp_func *ptp_func;
-+	struct ptp_clock_info ptp_ci;
-+	struct ptp_clock *ptp_clock;
-+	unsigned int phc_index;
-+	bool tx_tstamp;
-+	bool rx_tstamp;
-+	struct urb *urb;
-+	struct usb_ctrlrequest *ctrlreq;
-+	unsigned char ep4_buf[AX88279_PTP_EP4_SIZE];
-+	struct ptp_info ptp_info_buf[AX88179A_PTP_INFO_BUF_SIZE];
-+	struct sk_buff_head tx_skbs;
-+	int ptp_info_buf_head;
-+	int ptp_info_buf_tail;
-+	struct mutex ptp_info_buf_mutex;  /* protect ptp_info_buf */
-+	int (*pps_ctrl)(struct usbnet *dev, bool enable);
-+	int (*ptp_config)(struct usbnet *dev, int speed);
-+	int (*ptp_read_ts)(struct usbnet *dev);
-+	struct work_struct process_ptp_info_buf;
-+	struct work_struct req_tx_timestamp;
-+};
-+
-+void ax88179a_ptp_age_out_skbs(struct ax88179a_ptp *ptp);
-+void ax88179a_ptp_kill_urbs(struct usbnet *dev);
-+int ax88179a_ptp_register(struct usbnet *dev);
-+void ax88179a_ptp_unregister(struct usbnet *dev);
-+void ax88179a_process_rx_ts(struct sk_buff *skb, u64 timestamp_l, u64 timestamp_h);
-+int ax88179a_hwtstamp_set(struct net_device *netdev,
-+			  struct kernel_hwtstamp_config *config,
-+			  struct netlink_ext_ack *extack);
-+
-+int ax88179a_hwtstamp_get(struct net_device *net,
-+			  struct kernel_hwtstamp_config *config);
-+
-+#endif
+ 	phylink_stop(ax179_data->phylink);
+ 
+ 	ax88179_read_cmd(dev, AX_ACCESS_MAC, AX_MEDIUM_STATUS_MODE, 2, 2, &reg16);
 
 -- 
 2.47.3
