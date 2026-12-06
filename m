@@ -1,104 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518567;
-	b=lGaVAsKDGsB7y7pM0YADIRLSJaF9LuOtfCTi3pi6cJBLai3ZmHzOoIfXmna+p1rzOriP
-	 r4ZYpsBRdS0UgCZ9d6AaDJsWunx2fNMS4/JxOJ/ElLUBovsIHarbzyu0hHDWHphh0m9Q6
-	 iffFcinkUBQePjYP0j4JQSe/6WyG6asDyIaW3t2Li9t2NeP12EdTANIxjBBBFSaSEYEQ+
-	 omRLtOx/r+4vcGxBrPBJAOwrGLSHqPrWiN56ZTB/82SuWGCu0Y4EB2tC4Uk0AR5FTgPRQ
-	 V7EGMNiY9Z2wU7EPXOpdecNOA3/G/XC0J/jD4cLRD4eWBBskdwiREw5SELCI1ruxOvw==
+	t=1796521365;
+	b=1PYU9QGn2kw8Aa+4SAeLKaL4pzEepFRtaHr5oEqveqGv1shOGJadliFyb1IyMujoKnsd
+	 thfNddWEkSUfsGd5WQg2SKD4TQ0O3QIG2x9is+tiYDXtPFPZJFRxzcD5XqKMugXg08T2Y
+	 WLBrRpQTzyZhyL+Ed4mdSIQDb6JUtMvrPWrskmVoeos9jmbKHifOqPUTOfQyKKDcBqjsU
+	 Umm704FKgX8kE3fNOyJ4yQX4L0PN5baGjLXfE0jfdRGTZmWWY6+b807Bkr2MKTSHwi1/m
+	 mylxmQXwVK0U9QrVqbcT4p45cOGhIAfPd/3U1TupDETGjcT2fXczUww42LWm4SUvhHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=jrVxWffjNTHZmD9Ka3vmPKlGSpJacYJa5q3us2N7CkE=;
-	b=RQBnHdeK+3H/XyDBBywF4pzTVieoXjB0g39ya/mzn7SQ/FAj6V4KcVBMctKbnR2RBu2c
-	 M0LasLUm5Uwe3XltiNotl0pTa2vThqQ09pVK0ELH8x1dcOg2S9kQHleOaFL4DmSWGznAC
-	 e5HxJZFQH3BbIgA2utgmtPjemhXMGLBGards5mITxoTqbFUkyhLtgqFQBNBSfeGU6gfc7
-	 pF5dAaoWxG02AbzjqwAKhjO2jDFFQ6zDXljwRtqVUewHUlwjFSBPTIfb3JJwd2QM4DNJE
-	 cOrMHq2flk1Ab5LwLawA2tUnBm0qdIPq2GPz7e63JDb++MdOj6byJXiKWm8e+4YVt4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521365;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=3mHSlXXKjcD2OYzehdAFszlZ2gNfkZuy3C0l66SLdhU=;
+	b=M39Jqtp2woGMiU1agHsHITyynJrRJqeVp5zqoTPbzEC7WTv84S8zzgqQiWHlXCZ80PNW
+	 n2DliATWmXj4nxENgExVDlxCq1P1ACwh2myjKvRv1zK/EAJfi6JbCULOpTXu8EyPVX+xh
+	 rvO6bucWino2ibceSQO9dGkol0Hp4LYJ0lhyEx85XeaYCgnvddyTloEPdUcqeExhJGSBg
+	 VFhsVWxJFU5k0gyFVKF6hpcGymYMbOSRKt9j7fS+t5fNGTErkzOQzFOMzBXw7YsE2zSgI
+	 EDgead1315ktc70WKnG7yX50kypNbGlewMB+jRKwTYWCP8h7qCs/iKXE4Y9XvHiST/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bizVyNFk;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HqG4vvfy;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4521606A68D
-	for <linux-usb@vger.kernel.org>; Sun,  6 Dec 2026 00:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4521606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A91606A33D;
+	Sun,  6 Dec 2026 01:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A91606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bizVyNFk
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1078181a91.2
-        for <linux-usb@vger.kernel.org>; Sat, 05 Dec 2026 16:56:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796518566; x=1797123366; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jrVxWffjNTHZmD9Ka3vmPKlGSpJacYJa5q3us2N7CkE=;
-        b=bizVyNFksup76EQlSVuGKgMg6j+yDtZKie4zQh1kHa4qcC1rpwAQ2kw1fJT9mJd7+i
-         tQaUHkBrVuwMvEqdoD3ST+7FtP+SQSU6+sv04KwPjpZ5sVOniXy6vTpdlQHN2wWxzcpo
-         krKWmFaKwuC5PpAqEbMrGoE+nzXF3DTnAbeb11CKS1qDW5aiOC8BLf3OydgAclvszv0c
-         RMXDCX2XiZKK9x/mZ9vCI1f5JvJadEqylYXzdNcltwZXWXcQKpQKa6/7emBnFAOjsjwG
-         f6bcnt+/GkeaW32K1tOT6ehHDI5SIxtvFhJAxC/Sgq712ciijaUdfDifQaMUQU9mu3VM
-         WsiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796518566; x=1797123366;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jrVxWffjNTHZmD9Ka3vmPKlGSpJacYJa5q3us2N7CkE=;
-        b=gUnOsSEMA8KQgS9N//ejcapjvKHIfeKGHN5btYS6+J9kgc1RRDRvbThIWa2MFgaSai
-         od4k+B7MyIXBPk7SCslDT3iRjHAjUcIXaK7mahxv9Czbn49oGXBY5kTuEqn8m2vzNvMp
-         ldqaY0opAtegSrmtUUNPIQ2QaEsn28a8jpL+GtcBiNi6Bfb4lxoqQFB9QlAHdHep64ZJ
-         xuMD+LrBeQ8NAvuzp7NgZemANdGDCHYPMBUpQOA58JQwKhYGA/gBDwL83u71p3YCav4t
-         vBZfqt19i3K2caTph36OyfsJFctxNsXsBKwFrWDe4rSrXOMK6TjaaDQXLgElPHilhtL+
-         LY9w==
-X-Forwarded-Encrypted: i=1; AL+hErHxozTyDAdj9MReOTtQ+9FNIgDuvtkTv7hG2/cLML41LnDQWMZIORnhVO6oy+dc3saxo086sshmHR0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTvViyxqXQjVZTzwcNqrCfaGzv7/bwHvnVJw64u1Yu+22o27nE
-	HENvFFsIaw89WBB+MTi0ztK4I/JySkQANG55cPq+8S7S7Xx/NYtqM8l5
-X-Gm-Gg: AZFdTZcuX2EHMIzAeQ4AycTnoOxo1617XoOiJD00hY3GAYflTk1EL/dyDuSK/DtHv5G
-	b4Dta1LKcL4dO0Bhi7RbR9QJeJdnirR5xGrh5Ml1ZP9sYnRjzAXoR86CG+BgZM1ZoZQRwYO4X/I
-	qyqctcvBIAL4dPNscNRtk1yFlEiRHOvNaHp0DP2gJOrboM9wMmLGay0MV5vIdCh76/OEB2deW00
-	m43EJTwMsfyL1wM9vk85MVrXIR5D+Q7hqtqN0y9uMIY0uXh452Lirj+d6clo+NVYeYX4u3EohTz
-	aUp3GZj/Z3KDKuFF+GW9+MnNaKuCTVuslS0pnSH7dJAWsImMNWyN0PaFTrBIZoNQL3Ayt5jEX/R
-	jzcK9ZM+dLkfQbetrEsN+YJnz3JHfESNb7XhzeD4OE6ZOWCe7QrJosaVzyIv/wEp5uX3CbQ//ER
-	WL54ruSBZh/uE2cL7A6JVQQlWQMOBDHWP080Y482NpwBUeW7W/efEHZt/ccA7CqvWvkeasO3l8W
-	Xg9MEBFO5bydgyxQfA17RqZ2cblGuZfF8tgjJrxwCJrnokmETS5DwZNQ0QsMjYAcQKATX67XZ7m
-	QDxzWYLupYYi6tFtNqWttKF0tTqIpwZxJfqWYAOtVZ6t//eOPprvRWpfWKStRJoApxh7o4MUM8P
-	LWEQq7zasQXxyULNrNzyi4FCrO+hIf42bFnnuM22+mlTW
-X-Received: by 2002:a17:90a:d607:b0:3b4:1220:36fa with SMTP id 98e67ed59e1d1-3b5e0567aa6mr6232221a91.5.1796518565971;
-        Sat, 05 Dec 2026 16:56:05 -0800 (PST)
-Received: from ip-10-0-133-213.us-west-2.compute.internal (ec2-3-42-157-84.us-west-2.compute.amazonaws.com. [3.42.157.84])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616502ab2sm3118979a91.0.2026.12.05.16.56.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:56:05 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: Joe Wang <joe_wang@aspeedtech.com>
-Cc: Neal Liu <neal_liu@aspeedtech.com>, Neill Kapron <nkapron@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
- linux-aspeed@lists.ozlabs.org, linux-usb@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: Re: [PATCH] usb: gadget: aspeed_udc: validate pointers before
- dereferencing in ast_udc_ep_enable()
-Date: Sun, 06 Dec 2026 00:56:04 +0000
-Message-Id: <179651856449.2285.12959616748149535994@gmail.com>
-In-Reply-To: <20261203072647.3026031-1-joe_wang@aspeedtech.com>
-References:
- <20261128-b4-aspeed-udc-ep-enable-null-v1-1-26e41e0cd96b@gmail.com>
- <20261203072647.3026031-1-joe_wang@aspeedtech.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HqG4vvfy
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb37d8d;
+	Sun, 6 Dec 2026 09:42:42 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: pawell@cadence.com
+Cc: gregkh@linuxfoundation.org,
+	peter.chen@nxp.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: cdnsp: Fix potential ring leak on stream allocation failure
+Date: Sun,  6 Dec 2026 09:42:41 +0800
+Message-Id: <20261206014241.3413283-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -108,11 +55,53 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24904828d03a2kunm45bdc1a898acb
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkgaVk5KSEkfS01PSxpPTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=HqG4vvfyuppfHsql6A8dnsUSdtEgP7WEGSnToYRuJ/ew4/c7IWKohWgYXOjKmF239KRHU99cQ+ZFVU7Nm/NJVIBaO99uXS6rJvMBvF+iYl7GvdZQAk0vE3P3Nr6OIMNZGCbzmeEWtPEuQs3CT8TEf3u6/dkJQCDctAH99z28wQE=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=3mHSlXXKjcD2OYzehdAFszlZ2gNfkZuy3C0l66SLdhU=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Joe,
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Thanks for checking and explaining the usb_ep_enable() guarantee in
-udc/core.c. That makes sense -- please drop this patch.
+Endpoint initialization allocates the ring before its streams. If stream
+allocation fails, the endpoint remains disabled and its ring is not freed.
 
-Thanks,
-Mitsuhiro
+Free the ring and clear the endpoint context before returning the error.
+
+This issue was found by our static analysis tool under development.
+
+Fixes: 3d82904559f4 ("usb: cdnsp: cdns3 Add main part of Cadence USBSSP DRD Driver")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/usb/cdns3/cdnsp-mem.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/cdns3/cdnsp-mem.c b/drivers/usb/cdns3/cdnsp-mem.c
+index 419309c..f2a18d2 100644
+--- a/drivers/usb/cdns3/cdnsp-mem.c
++++ b/drivers/usb/cdns3/cdnsp-mem.c
+@@ -1006,8 +1006,12 @@ int cdnsp_endpoint_init(struct cdnsp_device *pdev,
+ 	if (usb_endpoint_xfer_bulk(pep->endpoint.desc) &&
+ 	    pdev->gadget.speed > USB_SPEED_HIGH) {
+ 		ret = cdnsp_alloc_streams(pdev, pep);
+-		if (ret < 0)
++		if (ret < 0) {
++			cdnsp_ring_free(pdev, pep->ring);
++			pep->ring = NULL;
++			cdnsp_endpoint_zero(pdev, pep);
+ 			return ret;
++		}
+ 	}
+ 
+ 	return 0;
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+-- 
+2.53.0
+
