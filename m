@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681563;
-	b=ZZt5P0AwW1QeG3hpfMblx8KrrqXEFk9U+Pyr5zm89JJb8k5o3TsNQbY0uO+c1o14whFG
-	 UNbV98NavhkWGzsumiHhUy7XQ2b6FTf2/zyS8Hi0tmrl2X06OU028yNARI5b2pExvrJux
-	 jsKRlx25mYeVU69Cas73fb7KCZwwI/YDyrova0cUSV9owSjazv8e2P+krRuJFhVBEcAOg
-	 R53DwDn4cmrKkJxtAAYE8JasSRQAhDm1BsbEvd14bhu1kF0FLqEjT0Ey+IvarVQVzDbVC
-	 GcCE5EEFFdu8PXS6uQPfWL3mbDPILzd3ZRQ3cC9H+FoQKZuE+Ayx65KPe3dc3Bhjv0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681563;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	b=XNWA698rZ8TIbfAzetYuWtcv9cN37usafeCk6ywgvds7KfeTnlFMaDbzCOiCpEF6fqoD
-	 XojXAP+/qsiZCN/thi/vrF6+TIlea9ruj9pm3TUo6NOunb14vaU3m9XNRppbx2qzviX3i
-	 sl24eT09jQOGcqrPpU38FA446SKrR1PwsAoPyADnNAhHZ5YFsj/VlxOPl8NtaVYxh4xVp
-	 0YLg1zBoYTopEpDnAkdYzpEcX2sb6oohYIcA2XaYXRv088wlikfWLiq1bY6OvZJrUStrQ
-	 tNQZw6G4BhuHsIV3u15ksIUjB6KfgxSBglQvrXVrvcP//16SYgh8tNb/cddIrHrAagA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB75606A31D;
-	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796681562;
-	b=W6uO8K1MJdownBxnXdlHZLTJuKOeKvgXeCjsydl+sWFOXpi3NzcLzGT3Eo07Fqldcw2W
-	 xL2AQFSHu8Fb3Tz3qVT9kY6WwTSqbnKBgi3Er8SAVACcVva1A1MGyrwYWEPy+5YW7saGS
-	 BpsffXxLNn7HO8w6NK6bq0InfNUss6a/glIHQaDX/ztqXNiVLmS3QryiPbcEVboua3yct
-	 Tk4c+zMK5Dopftc88lfjwHSffoB9w1ctwdYNXZw810Xanlc/1e15ru35XQasB7QDsuP+9
-	 a1VOPBCwIUdf02d92PRvX4tFnmf83Wq+KArl+RH1rWT0pBtvvJHVkF93FYCvVCf+a2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796681562;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	b=Q2Vcbe0Dd97Z80Xq6V3z0KqUvFZLjSpuyUZY+RSrIFFz4rX2TOrwLACL+3IxIBgSyRq1
-	 5g9zlyoFrwtNTzVBNEVJv/Km6E981211a3FQLrArrndrMhQurm5gehcejsGNxnnlIBr3z
-	 YYQgsgDewy3dPpc/gLAfdmFgEtJZz3cRWwLGiA+FZJLtzQRsPUmcQ2GGa/xWtNlga/o2q
-	 T8H+CTstxsH8F0CbNeLFJptAkSMArUk+mxo8QXMj2L/CdGBYVirl7oquOwrNudYZUM6hm
-	 Sa3Z0vn3RXF8xNYm1RLWVnHurEvgjGEfJO7Wa8hlKzZMx7Oj5izeZRB2IMVpG/3vfQQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796682005;
+	b=suk/l8y84lAAUufP5ZEmO0eGrsryrKR0QRr6D3TEg69qcEASEGx/lkqA1Jlxt0ZPGRVg
+	 uGwPhhdRYgFzHjO2AwVXiL80EUKfIZ6aMBK98G2cxy7Y5Tr1qAno3ns+QBAXd7ldrI6KF
+	 STcT240o1IUU2pWF15TZXOYZY/wXFfk/zPh59AFRJfGTGX39tFD3ibQWAXhAxsTF90FuH
+	 8rBSI1wYFWSFAM6n9Wl0khkEE788GUzbSQQGDzbu7BFvO22WLo8hjsK1IeIwoT1aGX1dn
+	 W8mnZQhQQgPFeYz4NZq30otIzzbDqHGQquNnrQ2MS50i4B77H3Oeh/dWMBic+tu3DFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=duOBCY1FOBLUowVlv3hOikCx8uKdyXxJZwPBQ1ie8H0=;
+	b=w+laPY0cUjns8/CFRW/q7ahHXwDH4gUyYzoYqhpoXY+qjQEGtkpj3MUMnouAJOfWy+uw
+	 GYjHPQmw+B9Iaba+2J2lRtSaIWLHtxXGKuM2Tf0RENiZd6TmH6Ohv2PUWgUh86X3KcLqH
+	 SoIjITm6S5wpoxfxUXFvXE5HzOeqvCAgeqcEDQdfl0Zc3s1yw/RZoeY1DAlsTfUJRUhQo
+	 vl+AWkSj7vNVi6OWKowQfNxn1+vBcYc7RsEgMyyUgvodKVvl3PtJMF1nM7Hz039VYZ+O7
+	 ERi+S85wjfpqsVz3kJ4rGXv26lQEgEpXzrJJRKQO19QNCGuiOrDDUN4fsdcZTokOddg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N4kP0nYq;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F9711F00936;
-	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681562;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XqLQwUJ5ullV71LJdXzYaX61izvCdGnBODwwN+mBzBIaomxV0YdlAjkCgrwP9kcto
-	 NtfyUkBgSzU7jDUmZD0vJ4ITd5gtaBdcxxFHg75ha+mkN/J5R669YUspIL8qCr5eqi
-	 cNx7w3HGWP57Sz8j1XMiRPqbPyIQNzO1WSAIo4gN0QIVKsZgfrwI6gWuqNgc7zyyBz
-	 gkLJBWLZZYqSB9aHQ502y6fXdVbPDLVaJIVrhoTXzcfpBAIZQDHxVKidxROluIHhC6
-	 YpHaaza4rnQ+iQbH6WrmjOdGStSkNJtPdzKcYQFUYHY4atZR+oV8lwbmw6wDov+vVZ
-	 9635tFltTznVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90BE941335;
-	Mon,  7 Dec 2026 22:12:41 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 16:12:39 -0600
-Subject: [PATCH net] net: usb: smsc95xx: check for a full RX header in each
- loop iteration
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DD6606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 22:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DD6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N4kP0nYq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796682004;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=duOBCY1FOBLUowVlv3hOikCx8uKdyXxJZwPBQ1ie8H0=;
+	b=N4kP0nYqkqAu1CUyMzXriORbsKtegBatP68KE04Sn0ehCWYcBMZepW7dTxxcCduiWze7LN
+	feQazKeRBf6ESQ9BBV4uyKIv3sKhI2bOlYzua6aHC7BrS6G/d6TYzmOh+LA7XUsdgSMuuD
+	LIPTU6RW8+cWG+Y7qW0E3DJDi6mnSTY=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-244-SpDPZvb9P62jZDbA6PNw2w-1; Mon,
+ 7 Dec 2026 22:20:01 +0000
+X-MC-Unique: SpDPZvb9P62jZDbA6PNw2w-1
+X-Mimecast-MFC-AGG-ID: SpDPZvb9P62jZDbA6PNw2w_1796682000
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B00A319540DF;
+	Mon,  7 Dec 2026 22:19:59 +0000 (UTC)
+Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F0B31955DA2;
+	Mon,  7 Dec 2026 22:19:55 +0000 (UTC)
+From: Augusto Caringi <acaringi@redhat.com>
+To: christian.poetzsch@kernkonzept.com
+Cc: linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	rafael@kernel.org,
+	mika.westerberg@linux.intel.com,
+	sashal@kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	Augusto Caringi <acaringi@redhat.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon,  7 Dec 2026 19:19:52 -0300
+Message-ID: <20261207221953.212882-1-acaringi@redhat.com>
+In-Reply-To: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,82 +84,52 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFcvF2sC/yWMQQqDMBQFryJvbeAngqFeRVwk6df+KqkkWgri3
- Zva5QzMHMichDO66kDit2R5xQK6rhAeLk6s5F4YhkyrDVk1+31Si75ZrZzzZEPjqSGHEqyJR/l
- csx6RNwx/mXf/5LD9NjjPL/2+3qdzAAAA
-X-Change-ID: 20261207-kbug-l1971-aab07c3b030a
-To: Steve Glendinning <steve.glendinning@shawell.net>, 
- UNGLinuxDriver@microchip.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796681560; l=1600;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=QkYEdlDGbC4YA/Fj2pxg5alGztFk14QplPg9iPQgn1w=;
- b=RcKrgWcmDxH0WAVjBYb+hhuqd9EadJNhKvndEGbvhjm1njVJMtG7VJzqR1i5FfNR15h2Sd3eh
- EvhXrKhGsykAchdlufDD8yoVkoYlAFY14bjlPiwdzZmUI88ijHrNZml
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-From: Zijie Zhao <zzjas98@gmail.com>
+On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian Pötzsch wrote:
+> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
+> supply. [...] Reverting these two commits on top of 6.12.121 restores
+> the 6.12.118 state:
+>
+>   5b9a6f177d60 ACPI: PM: Avoid initializing power management for absent devices
+>                (upstream b91ad39f29ce)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba)
 
-A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
-read the next status word past the received data. If the length
-decoded from it is zero, no bytes are consumed and the loop spins
-forever in usbnet's softirq receive path.
+We have a related report in Fedora that appears to be the same class of
+regression, but on a different subsystem and stable tree:
 
-Check the remaining length before each header read.
+  https://bugzilla.redhat.com/show_bug.cgi?id=2592640
 
-Found by a static analysis tool.
+Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake)
+Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
+Driver:   i2c_hid_acpi + i2c_designware
+Kernel:   7.3.8-300.fc45.x86_64
 
-Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet adapter driver")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+The touchpad fails to probe on 3 out of 4 boots with:
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/usb/smsc95xx.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/usb/smsc95xx.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+  i2c_designware i2c_designware.0: controller timed out
+  i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
+  i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
 
-diff --git a/drivers/net/usb/smsc95xx.c b/drivers/net/usb/smsc95xx.c
-index 130a460c1f54..0e0d778095d5 100644
---- a/drivers/net/usb/smsc95xx.c
-+++ b/drivers/net/usb/smsc95xx.c
-@@ -1888,6 +1888,12 @@ static int smsc95xx_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		unsigned char *packet;
- 		u16 size;
- 
-+		if (unlikely(skb->len < 4 + NET_IP_ALIGN)) {
-+			netif_dbg(dev, rx_err, dev->net,
-+				  "short header len=%u\n", skb->len);
-+			return 0;
-+		}
-+
- 		header = get_unaligned_le32(skb->data);
- 		skb_pull(skb, 4 + NET_IP_ALIGN);
- 		packet = skb->data;
+The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
+rebinding the driver via sysfs after boot restores the touchpad until
+the next reboot.
 
----
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
-change-id: 20261207-kbug-l1971-aab07c3b030a
+In the 7.3.y stable tree the commit that introduced the regression is:
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+  29f3bb41bb31 ACPI: PM: Avoid initializing power management for
+               absent devices
+               [ Upstream commit b91ad39f29ce ]
 
+One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
+Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
+since v7.3-rc2.  Kernel 7.3.6 — which carries 2f4ddf2bd1ba but not
+b91ad39f29ce — works correctly on the NERPA machine.
+
+Happy to ask the Fedora reporter to collect the dyndbg boot log you
+requested (dyndbg="file device_pm.c +p; file glue.c +p") if that would
+help diagnose the 7.3.y case.
 
