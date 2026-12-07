@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646961;
-	b=FO1OEGayMkpKgz2BmpxEoqQbgMCHBnwVemXxUowy3DO5mJXdzxD7+t7QjWtfGGCn7VKg
-	 KGb1Fnu9832hkttt63+dEAT2ZXrew8qY6y8UVy4WJcFGM3PpBHRtbVtk3aB/EKy0X9iLh
-	 KA9w/Fy5QRXtAxu65FwYR+/rTbyTUT4Sm2n/tAaCHavKfiyGyJFC+3Qd6Mu4MlG/jhP0u
-	 5yNG0tGkafWAjuXSJWATrc1W3We4vdJX9a3Ezcds2tgPV8yjLd++XUb/p6Wf6+CyqfTs8
-	 Icr93RnrPVNEdQBc/q4Nh4OHWXtBZHowRNRntOmB6EnakFQx22kDaa2A0AmaoOhoHfQ==
+	t=1796648026;
+	b=W6k/BtDFHRWMV8hh6R5+3tLzQrCUeQkgvEkj6EvUBaOQxVXHqmUSTvCgWAWj1oJ8mJHC
+	 ySc8CrUC+wPjNtsAfeseXQ3W0fkB302BPwLtKiyvcgQXpJIjnxgCN59+WYDoKxg2WXC9p
+	 FDkrHb0ISALIfGDIe1trIGIfUT19ZZDAAiC5fGFHZvmAlv0foSvXaE0ZH4KgoBgeUnzvy
+	 5o+OiN3jKNMvOj4p1hHlTb3B+Znr8cos+pxrUAu8p0w5Y+kwJ0r7cMcKalDrkfkeC8HPI
+	 EQAIF8X6G1Dq+/wUfpNt2AK+FkITzKQHhY69FYQ1mUoUpW2FHO5c9GFS7ApCUwORaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646961;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qxFqnBYRuLPNsUT3gHFtY6f8/RDIT1sjULaIMwER48Q=;
-	b=Tl97OUXBBX3D8/HQlxtbvjmVDfXmqoxgArUiaE8clDrNF4z9ov89ULzrAcxtWn3HTz2v
-	 icnV5PxWjKIJC/y+iux0G2ZgFWBg2SUCS0HKAzt1IUjkzKuEfIOJlCDTyg/WUSj2DrKUq
-	 PT+AOUpXYYscf2z2GrI+YizTPE4yYZQZOTCQxn6trjR+h/DgpJqAqrbdLj0o8c4053iuY
-	 wA8W9jucOPYj5l85F9e553G+Nv+Fhym5zxLcDqcFPRLZP2UP/6HEIIhxNxh4wvT6Pjv6q
-	 2pkBfs6CZvWJj9dW5O3xZ32GUvitqllSNxlfkBoXpBjWREJ54E5nKGyB2jjFXvaffWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LHEfB0tuEsHuwEeww3LZg+Dd1VPqRAxjeOw+c6yeoQE=;
+	b=v4O93RMnpVV24U/x90KnUn+9IEvI+S7XoKpV4WHZcm8aN78G5iH3pt09ucrkjvmtfGOM
+	 CgPupS/DtqyYhkl6H1APcvWmBPJoV4IO21oAol8LEvQUhhuvXmY0RGLUUS5ni6s817AWL
+	 wgOiRMIazznPwOSpks8hTUCGbLC+NFmyz7hugpACxAl/uh5aVskX9do9PSRdgKqfSsBa8
+	 eZmyj4hgJcj0T06R18KWNpq2tVAdOxpnJymQ4sbcXF2/UqMvk8vsRsAQHAm0AY4uAXZRL
+	 tocym62zNjzOqNuuuO4MlcMvsq14kA5V6kMXkGDM6EuWWs3/ZIn+8lWq8SL2XPynP/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tav3irKl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cmODMCqM;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA29C606A31D;
-	Mon,  7 Dec 2026 12:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F35E606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 12:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F35E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tav3irKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8101F0093B;
-	Mon,  7 Dec 2026 12:36:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646961;
-	bh=qxFqnBYRuLPNsUT3gHFtY6f8/RDIT1sjULaIMwER48Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tav3irKlgJLUr9S/dUOskCQXq2KQpyRZBa4cZ/+cspUpunJsuaND8ZWBD1GcW924Q
-	 pWYbfkWS4m8jW5gfDLGlyi3fl7baqKqqFAU6iGpcteXUPugcdBEsJ0SDK4IImR2f4G
-	 1x5uUbVwLE91rD5RESfH8XQz7cPam/zoLWCRj6E+AmfVdP6iaM690sLmt+DdtW7dqk
-	 Gmyxb2MxOi0e2d+JvLSrw18nNq4gCXzqS/qf81pNo4A9ZcpzWRUC6olpdZAz5xAQ8c
-	 M39QmU6gosvhTJxZj39kc0J/UY7F0uXsvdSaGON1ySNZK/d25vwJim7QHMcMSVsKJP
-	 MP0EZ2poDTHoQ==
-Message-ID: <sashiko-outbox-254030@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 02/16] dt-bindings: clock: at91: Split up per SoC
- partially
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Dahl" <ada@thorsis.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
- =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0OlVTQiBTVUJTWVNURU0=?= <linux-usb@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0OkNPTU1PTiBDTEsgRlJBTUVXT1JL?= <linux-clk@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207091603.37152-3-ada@thorsis.com>
-References: <20261207091603.37152-1-ada@thorsis.com>
- <20261207091603.37152-3-ada@thorsis.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:36:01 +0000
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cmODMCqM
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb61185057so18725425e9.1
+        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 04:53:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796648024; x=1797252824; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LHEfB0tuEsHuwEeww3LZg+Dd1VPqRAxjeOw+c6yeoQE=;
+        b=cmODMCqMqsmrgH/ymEIv99wrhRvc5VrWcWKBjMnkDaUs+yCUSVaE/laCZnEosf5PZ/
+         2BMrO/Lqsu7VWmC01TLYI893fhoGGMuzJSib/hR+0Xzafk0LekjrghDXR/ysQRdapGZQ
+         hq/mUatOFKImMo3KfWpsQrrHgHRJCLt58A0bRlggUL4EQqsBeTdhx5gJqUynuckXNFOz
+         fPiXDuiQBEajnFjxTnAw7MdD1ppgtVnPouhYmkL+YDwA5Nk3PMj0KxloMgpcYLeXxKSB
+         XDH4cfpIyp6ERJlir+Bcx+vzwTKcjw/OUEhZjrEsl6Wr1Q1TJ8+4YRowWG09D5TVNybx
+         jCiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648024; x=1797252824;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LHEfB0tuEsHuwEeww3LZg+Dd1VPqRAxjeOw+c6yeoQE=;
+        b=u+kJCL5Zbu6e0Mf0LCkhNdUWnP9NdYTJiFhFYqp/RoUO0WnUeaQ3p2CE/+wNiaHDE2
+         a7r2owSGZs7anH6sH4fkBjJZLN0vlmpavZBp/c9omdHiTpud4S/zLPc0rWWGH3Qu7fXY
+         X0EQQSo+dBQ6FspcF82PsRRbs/1fFpgg4IZno2yz+lJ8Z9VOv3ztsQTnMbi/ovz6xc1z
+         oofxi+AwAoj6/8ev5knrEkzd5/nC+zXz/ZSPAdOIU1TwYrocxh6nNF3q0gprl58rxH+b
+         k8D2+HUlMwTvESIEEPCSr9oO9fyN0RRAfihP83L6PQIPdaev9xgDKYGbKglBMebE6974
+         RQJA==
+X-Gm-Message-State: APuU4Z/U4yVhxKjCmAMCLlcZMi0/EZzApYX7W3cJo5Gd+6vy1Or2qpkP
+	vuxZi5r/S3I53bAEMa6AWIF8fXEzeo2Arl+Wp+WtIAW2IW+SDgzFnOh8qRiD4q+ryWg=
+X-Gm-Gg: AZFdTZcrRaXaBprEh6z4mDbqtHiA3WO5TWuDxO/xHvQju/EUn/PGpXW0wWN6zHstfsC
+	DvB2wE0G0qqavGr7qNOppYBHnvVdXktnwCmKrjqPVQExm5ZDtYuCUdtaJRqSrFX2955kF0P58ri
+	Ghl35pujcTkY4DSS81JqQmEnrR/IeMzQ17nPv6v0An2ojmwiSjxbn9onGtXbNeeeQCKx5LM/OzX
+	Cl9RIYX1G9UF1kdSGAAcnv73JHnZWeM1pUyCdCDCtUqDX/kn3YUIPyb8ihlhd8Sre21js0m/RdB
+	7ZiEU/6sfPBGhLjY+s93ErDUWC5z13jSR8KmWg9Snq4l8MSFtwBkUuAf8aoHLWV8gKpnmD9NI0+
+	k6JI8rUleUYMQMfArM6ItQlw8kCX9jWbFdOT9n6iAJxmPwWa0XOIb/6Z94AkmnjOtPUWnGLClEw
+	qdwzON8mUoxUD89/2oye6c6Pl99d5zNZsh7dtWLgenABUUS7j7eRRcKAiWn9qG0sjk0ymOlZB7x
+	QnzBj8BZg2FnrtsPOIu6SHpkuHTnjn91TPoXUoOReQ36busD/eVYCQdoIsYjA3fQIL+Cpwi18BK
+	0SZjZEkuzRxpo0Sw9yNicHKbiL/0XEq67rAXomvOBuhn1Bl3eBA3nwlA/rNyCooNOA==
+X-Received: by 2002:a05:600c:c163:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bbeb8d09d6mr236596215e9.31.1796648024648;
+        Mon, 07 Dec 2026 04:53:44 -0800 (PST)
+Received: from ?IPV6:2001:a61:1369:1201:ee:abc1:9291:8c40? ([2001:a61:1369:1201:ee:abc1:9291:8c40])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm670091015e9.11.2026.12.07.04.53.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:53:44 -0800 (PST)
+Message-ID: <5f23730b-ae19-424a-9721-999f2b5ab50f@suse.com>
+Date: Mon, 7 Dec 2026 13:53:43 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,91 +89,47 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] usb: xhci: command queueing cleanups
+To: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
+ mathias.nyman@linux.intel.com
+Cc: linux-usb@vger.kernel.org
+References: <20261201194134.265480-1-niklas.neronin@linux.intel.com>
+ <8a699e57-f1ce-4de3-9813-66f4848231f3@suse.com>
+ <9cfb3c17-1ab1-4950-b405-b6674e40a702@linux.intel.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <9cfb3c17-1ab1-4950-b405-b6674e40a702@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: usb: at91sam9rl-udc: SAM9RL PMC macro in SAM9G45
-  example
-- [Low] dt-bindings: clock: at91: PMC schema omits new per-SoC clock
-  headers
---
+On 03.12.26 13:03, Neronin, Niklas wrote:
+> 
+> 
+> On 02/12/2026 11.45, Oliver Neukum wrote:
 
-commit d51f73f64e836eaf099a70e2bf2dcf9fdb967376
-Author: Alexander Dahl <ada@thorsis.com>
+>> UAS uses this in the block error handling path. What happens if
+>> we reset a device with streams still active?
+>>
+> It is handled, the reset frees them.
+> 
+> uas_free_streams() ignores the return value. After a failed free,
+> 'ep->streams' stays set and the xhci endpoint keeps EP_HAS_STREAMS.
+> Every path that follows tears the endpoints down anyway:
+> 
+> Reset:
+>   usb_reset_and_verify_device()
+>    hub_port_reset()
+>     xhci_discover_or_reset_device()
+Yes, but this calls into xhci_disable_slot(), which calls
+into xhci_alloc_command() with GFP_KERNEL.
+That we must not do, as we can be in the block error
+path. It would seem to me that a gfp_t for memory
+allocations must be passed with xhci_disable_slot(),
+if it can be triggered on this code path.
 
-dt-bindings: clock: at91: Split up per SoC partially
+	Regards
+		Oliver
 
-This commit splits the core clock IDs from dt-bindings/clock/at91.h into
-13 per-SoC PMC clock binding headers and updates two DT binding examples
-to use the new headers.
 
-Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc=
-04ee90e05@thorsis.com/T/#u
-
-> diff --git a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.y=
-aml b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
-> index cdbbd17f80363..1830de139129c 100644
-> --- a/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
-> +++ b/Documentation/devicetree/bindings/usb/atmel,at91sam9rl-udc.yaml
-> @@ -61,13 +61,14 @@ examples:
->    - |
->      #include <dt-bindings/interrupt-controller/irq.h>
->      #include <dt-bindings/clock/at91.h>
-> +    #include <dt-bindings/clock/atmel,at91sam9rl-pmc.h>
->      #include <dt-bindings/gpio/gpio.h>
->      gadget@fff78000 {
->          compatible =3D "atmel,at91sam9g45-udc";
->          reg =3D <0x00600000 0x80000
->                 0xfff78000 0x400>;
->          interrupts =3D <27 IRQ_TYPE_LEVEL_HIGH 0>;
-> -        clocks =3D <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE PM=
-C_UTMI>;
-> +        clocks =3D <&pmc PMC_TYPE_PERIPHERAL 27>, <&pmc PMC_TYPE_CORE AT=
-91SAM9RL_PMC_UPLLCK>;
->          clock-names =3D "pclk", "hclk";
->          atmel,vbus-gpio =3D <&pioC 15 GPIO_ACTIVE_HIGH>;
->      };
-
-[Severity: Low]
-Should this example include dt-bindings/clock/atmel,at91sam9g45-pmc.h
-and use AT91SAM9G45_PMC_UPLLCK instead?
-
-The example node describes an atmel,at91sam9g45-udc device (matching
-usb2 in arch/arm/boot/dts/microchip/at91sam9g45.dtsi), so pulling in
-the AT91SAM9RL PMC header mixes two different SoCs in the same node.
-
-> diff --git a/include/dt-bindings/clock/atmel,at91rm9200-pmc.h b/include/d=
-t-bindings/clock/atmel,at91rm9200-pmc.h
-> new file mode 100644
-> index 0000000000000..ab0d0d7a3b655
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/atmel,at91rm9200-pmc.h
-> @@ -0,0 +1,15 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-> +/*
-> + * The constants defined in this header are being used in dts and in
-> + * at91rm9200 clock driver.
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
-> +#define _DT_BINDINGS_CLOCK_ATMEL_AT91RM9200_PMC_H
-> +
-> +#define AT91RM9200_PMC_MCK	1
-> +#define AT91RM9200_PMC_MAIN	3
-> +#define AT91RM9200_PMC_PLLACK	7
-> +#define AT91RM9200_PMC_PLLBCK	8
-> +
-> +#endif
-
-[Severity: Low]
-Should Documentation/devicetree/bindings/clock/atmel,at91rm9200-pmc.yaml
-also be updated to reference the new per-SoC PMC headers?
-
-Its #clock-cells description still states that core clock IDs are
-defined in dt-bindings/clock/at91.h, which leaves the provider schema
-stale once those IDs move out of at91.h and does not document which
-header applies to compatibles sharing a family header.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091603.3715=
-2-1-ada@thorsis.com?part=3D2
