@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650483;
-	b=q1tg7goJI+WqfIq7H6lWe3li7IAQZiYx7Buk1wlLw0scmETXO43254A876VXqExkNSDL
-	 r/PwLROH8Lch+GEqqcvwyXs8QxCR9gtAmLO9mklmypTRu/VxPRwDMp+MTS+c5wcOGyUlf
-	 QhpqjFmstReKMRpSUrA7t/JuWvMC0yEFhFkjRgIghDA7WAVzhqyOk7ky4Xvct5X2d649P
-	 qQsIWL/6NsDVDx1GDkrvzEediz6xgWi7moKSgMHA7h3smRLapzKCRw9GZESEvhGL8oax1
-	 pYk9RtXxtZtWOd9SHmrCLCUe/4J3hQ9ZZswvirVZCSNgwZjM490WxtT4dvouEVYfzew==
+	t=1796650515;
+	b=mysIFfsUVgfUBUU3DAAARw1PWGNbM1enr3FjFCo/cKGu16b2Pfi3jV3NVAVo/vExVNLa
+	 2e5QjRYwNbIMQxy9iTKBdnTVv0pQElpn23Sgsq0dcqTQeZovDFmw2GD56jxgfVGUeg7Lw
+	 rhWwZkQoA4GZMAEeU/1Pg5Bw009kDIeFvwb2VPIWow5q9cKTgreK6q+99siW6JV3I3mhZ
+	 dW+IDh0GmYCiZSBcgSE+C5QHnFWssagyA+qqNw2PcNMr2lRYxy571PQ9UfZXrPazOtIJ2
+	 8nH2czHiyTKKE2Ln4HPyJKpJKHNWrPfASWaHioWK9fBt0YCioQKQY6BUsb+YdS5qnLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650483;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=rifuCjD8PLyYWCTTgNXedpRNS/t+uB7OO9iQQWImBpw=;
-	b=tjTn+pwXZrYnsuF8De3N95CoxVprMs9aai5DqxRyX6WUthheeDri9iIgNrhSklo+Qktd
-	 RvZWWZRXUFI3azP1pAqcZHm2szQhpPu7UF/vsWFiMr5H7M1QvniYPJOAs22fLdBz+WV2h
-	 /xq81GPsNYAZpq09629D8v9hd3yd0qKtWagH0XLZ5CCcTHhYLfpCDzDeJOTdnL0FwcwPn
-	 Vo/6EtytGNGIIg9lu/97KKHsR/0kj2uf7IQwtRKtdxDU/iBA+NoWzz9Do8p3+TZeOXQU+
-	 XsQ1CuYCgPS7Ko2vQnUkmbGz4vBBc97LEmHTqcA0ECh9gsPq+WCGpe0tkDONj7g9+UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650515;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hyr9N1qVpsbSprp3RCiIGTLotPZ40rI2/dPtqN9T1cI=;
+	b=U2APU0duwY0/y2Ow3aj41K7cCv5S7elZBFeTt1RghaRuHyJ9jpAjlGcgEFszAwv38lCW
+	 h6OYuc2YXK2ElnN+E4lw7bdpHj1FxQgUWTV9cXejlvFtKJcigEi8sERd2/SIsnFT6t75Z
+	 Mt3lPgvTabafGNuCk/9lVm/39cBFp4YoY3IzO/K3nSHzc1eW1UkAjaJa4U6ZPUGx22dzX
+	 1HLqLVBuMGeNS7ZoGrdiFDlZ6d2yoD17xGIfdFsr97Hk0Dg4fm3Z7l321xeAuRYkaQ+B7
+	 ZKtu1PRwAkIs+hz/oAyGQBfs0OTLB4XDDYplealVPut+9HOHAIAvN5sgYXikpJaspaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeqHOdq7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TTc7Ml+i;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=h0gAUZCp;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F40B606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A160C606A321
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A160C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeqHOdq7
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 5D07A1F00936
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650483;
-	bh=rifuCjD8PLyYWCTTgNXedpRNS/t+uB7OO9iQQWImBpw=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=BeqHOdq7yfZ1RDQmxOtkkx6t6nPbIAUd130b16pAdM8H8l2EgvsVrgAYVV7xGxAUr
-	 DGN4kjM2yczgnuhxmGbUnHLqIFtsCs8N/bl40pSr5mLAvow3aJgF70vt8DGjGUtA/X
-	 P+HL2BG5kw7wmP5Q0D7cqusRmFai+c7o/DCECeI/jQCRR0E+lCQ5oS1+cIDK3D9Xde
-	 blwmOAnk98BBp3BFCo47f90hlW1APVg6i/8HCUk4ZsRFjM+Yic195gI6jasLsTiB/d
-	 v2Q6TQEo9bupOSO6qngQrhPtc6CLbcYRN145DzGlr6AZTe8imNKJngA6j9Iao6iI5S
-	 g//31JcYf3OkA==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 59E2F240040C; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-usb@vger.kernel.org
-Subject: [Bug 222360] igc doing double free_irq on resume causing USB to
- fail.
-Date: Mon, 07 Dec 2026 13:34:43 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: USB
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: pakar@imperialnet.org
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: attachments.created
-Message-ID: <bug-222360-208809-yycdLTpshQ@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222360-208809@https.bugzilla.kernel.org/>
-References: <bug-222360-208809@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=TTc7Ml+i;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=h0gAUZCp
+Date: Mon, 7 Dec 2026 14:35:10 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796650512;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hyr9N1qVpsbSprp3RCiIGTLotPZ40rI2/dPtqN9T1cI=;
+	b=TTc7Ml+ibqAxMtHuOqFh3QfAr2avo7QZ4J8oS+3V9GD4e00FsmIp3WmuwwICdyxsnfIirs
+	4Uh8plWo6mhPjj+J+DfE5fWih3EBdafiP9PDC7lnwLxyI/h+G4e20x5Iazp712oZivWrCm
+	GVwr8b3Hv1/KvFxjxwb2j1cIkSelO+wdohjk+BmICsBpl0mLho0kTnwxLShHQpG4CN04Dm
+	vQWYSnrKhLH6AGa+atHqi4sQAcVJZUexHAqgv3blTJeOU8th8HF5nDCf7EDyMADnrdeqJM
+	RrMKOjftrmAD22XXgh+IBJ+qDRDYvZva5ErlCv03IZ7AQ/4W3uKJuY0ZIWweag==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796650512;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hyr9N1qVpsbSprp3RCiIGTLotPZ40rI2/dPtqN9T1cI=;
+	b=h0gAUZCp/Fd+s8t4Yh9lb9lswI5zw+yK83J/HiEaZw117iKqLjm+7FFeTWdQ5WH+trVNPf
+	WU6RhLiMXh3JtGDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org,
+	nkapron@google.com, daniel@zonque.org, haojian.zhuang@gmail.com,
+	robert.jarzmik@free.fr, clrkwllms@kernel.org, rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+Message-ID: <20261207133510.BPBjFazG@linutronix.de>
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+ <2026120724-unworldly-frugally-36c1@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,14 +76,49 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026120724-unworldly-frugally-36c1@gregkh>
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222360
+On 2026-12-07 21:20:39 [+0900], Greg KH wrote:
+> > -static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+> > -	unsigned long *pflags)
+> > +static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status)
+> 
+> No __must_hold()?
+> 
+> >  {
+> > -	unsigned long	flags;
+> > +	lockdep_assert_held(&ep->lock);
+> 
+> Why?  Shouldn't __must_hold() catch this?
 
---- Comment #3 from Patric (pakar@imperialnet.org) ---
-Created attachment 311696
-  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311696&action=3Dedit
-dmesg from 7.3.7 with dual call traces.
+__must_hold() is static analyser and lockdep_assert_held() is lockdep.
+Different tools but yes, it should.
 
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+> >  
+> >  	ep_del_request(ep, req);
+> >  	if (likely(req->req.status == -EINPROGRESS))
+> > @@ -672,48 +671,46 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+> >  			&req->req, status,
+> >  			req->req.actual, req->req.length);
+> >  
+> > -	if (pflags)
+> > -		spin_unlock_irqrestore(&ep->lock, *pflags);
+> > -	local_irq_save(flags);
+> > +	spin_unlock(&ep->lock);
+> 
+> So you have a function that releases and then grabs the lock?  That's an
+> anti-pattern, I'm amazed that a LLM generated that :(
+> 
+> And no irq issues?
+
+The lock must be dropped because the callback might enqueue another req
+on that ep which would deadlock. I don't remember *why* exactly but the
+callbacks are usually invoked with disabled interrupts. It is probably
+because non-IRQ path such as "cancel" might skip _irqsave() on their
+locking.
+
+> greg k-h
+
+Sebastian
