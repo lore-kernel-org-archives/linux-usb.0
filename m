@@ -1,41 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.181.117.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646172;
-	b=1cWoyyc08f2BBH2kOKFYbIeK73sQ6yGp1Bw/86kYHQiJ+aTo/VBybRFqLWUg5wDOJNMh
-	 mKW69BeooIed1CviZALOHeEO9Rs5SPMj83efyNnkjgQMEZ1p/gf/1evbe2DyiAaG3eukU
-	 9DJgLCBEJ9fMgefKCT6wjl9P9h07h+sB27Zp5XDVcwhIWlDtr49oz3TFaISFtjBziCz9J
-	 qT8FHYEBCvL90sls2E9Ab7eV1AwBy2xH3dpOanXLY5fPGdKLNOvFhfZIDiB4LibVfKcNb
-	 B0kCnulEZcXnmLMuLNLrGWwt0B8QjNQTnUE1Jg19KVFVPZ1r8C9iG3F5hQVkDOLYg+w==
+	t=1796646415;
+	b=rSUp2oi+MuOeAJ5CqKp0gAjnafKc3WIIIbsQ9iILlRcXHeeFbvu/0Xc0es3kWLHC4UBN
+	 FT1o+XN08wAuMaEoWjAzXU2Az2SCMgRm1uUgrlY2FaBNeGhakS6HoODz1yT/K0ufcrb6W
+	 P2XqRmrp93c0jirpQNnjinukwW4l5iWNBO8zkgqMhXq91ibQjslMxP2599EjfBZlhD5AY
+	 21xp6OULdANUl9Mbft57v1QzYzj0eBAikfavfEaW31abYqyFzjkT1O0+Fwm87dbdt4663
+	 6gkFwfoi9ozBLlXrnV5doj+ItzGnWFo2KAHeYiZ5xz8nGuEdsHBtMEPauOVnopqkbzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646172;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-EsetResult:X-EsetId;
-	bh=ao0KG9IiJ8XeyQ8FSLkdoMfMJRj3UE6+hXKhRaGe8sU=;
-	b=PX6y6jjX9IfczEFKZdc2AtGiju9omHHFxajNa2VEN+RHkKd0COFPv1I8DeFDcbLx49gK
-	 aFX/pyzINUI06kT3+CI+EJdLEG42GblAbKLPMICEgFCm1yOkb+KHTCoOl8rZubZZwSa9m
-	 r1d1hOiC3F9K0l5JBUMDtfz03HDMVPJQCb58ldVxVyvMamDOcCy2BU6qSEL7JfJOQX3N1
-	 j0+TmtLZ1cLpcCwZwR+aTY9HHJ2t/fTsmz77blXMBhUeMxB8xuOUHlK4nh9sZmorapcwp
-	 wWcs2NwXKtduy+J9NocYmySGWqraScawAbfu+GzfDvNuwa+6dV/TfX8lajsBmTorrwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646415;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UpIm+MdWTYyZaMC0hBfX7LHI5o45DphIVHL2d4ciTRU=;
+	b=pL7Lm/smDu4OE5O2fLuxvLwA/qiH7YwAQoj53gT/PNl/pTyc4W8i/WVi1O3rGLGjtgEO
+	 /Vq3C3umGKVxhX1M6DMALh3yAdNpljHfrcvyuQUwoQm5+oUph5d0SJ1j/50cHnBZLyNbJ
+	 jGuA/moLqPRnfDNNMHGJHDzL3bxKMVuOSaVIWi3N3RPvoZKDhWTTrqAs5Jxyf5nmKrnvB
+	 cX9yVN0XbX7Y84KCdr25Tg2ps6u3yYcQ8jIgPKJO/250m7KWnn4HQuYzX/y5W4511J8Ll
+	 JS1tkR8KOr1x8Nb+9GbRahU8dHOlNmIG4pdlva0AAj3X89y6Kx2VrxTfWVxGque4CzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=actia.se;
-	spf=pass smtp.mailfrom=actia.se;
-	arc=none smtp.remote-ip=212.181.117.226
-Received: from mail.actia.se (mail.actia.se [212.181.117.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrbv1B12;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666F0606A31D;
-	Mon,  7 Dec 2026 12:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=actia.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=actia.se
-Received: from [10.12.12.95] (10.12.12.95) by S185ANL.actianordic.se
- (10.12.31.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 13:22:44 +0100
-Message-ID: <9734b263-1649-4d36-8910-b09085418437@actia.se>
-Date: Mon, 7 Dec 2026 13:22:44 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A7E606A336
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 12:26:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrbv1B12
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFE2B1F00A14;
+	Mon,  7 Dec 2026 12:26:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796646415;
+	bh=UpIm+MdWTYyZaMC0hBfX7LHI5o45DphIVHL2d4ciTRU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=vrbv1B12D970yOEwvv8PyhShuNg1gytOFTFqq+W6wFiT1p6bIcuYa5wRL2RfsLWmk
+	 hO8PhqI3kZyKyPb2NblGPPyUgrP+R/E/H1PkvH8VovFVKmvXxEhH4BGPKQT7p+H8nY
+	 S4P+hLouvLOb/5xvJkUATDlv2uWTTm4cw0g8FvpA=
+Date: Mon, 7 Dec 2026 21:26:52 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: 0XJacks <zeroxjacks@gmail.com>
+Cc: nkapron@google.com, linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: f_printer: take dev->lock around the soft
+ reset list rewiring
+Message-ID: <2026120725-crux-antics-2840@gregkh>
+References: <CAH+LAqSZw4V=Aa-U_2ydoH+fgM7sBZCJ_2i6oW+UieJQMV6Kdg@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -45,75 +53,81 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] usbip: stability changes
-To: Shuah Khan <skhan@linuxfoundation.org>, Michael Grzeschik
-	<grzeschik@puzzle.ch>, Valentina Manea <valentina.manea.m@gmail.com>, "Shuah
- Khan" <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>
-CC: <linux-usb@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261111-usbip-v1-0-da5217ac71d7@puzzle.ch>
- <131283b8-0d92-4277-9dc7-eebfe30de5ae@linuxfoundation.org>
- <d9cbecc5-3130-48f1-adfd-4483c1bb4031@actia.se>
- <5ffddf60-7549-45a8-8b7d-496967a4e91a@linuxfoundation.org>
- <f2bca889-4554-4daa-be61-635fc193a276@actia.se>
- <28270951-748d-4717-bb42-1e73e4847f71@linuxfoundation.org>
-Content-Language: en-US
-From: John Ernberg <john.ernberg@actia.se>
-In-Reply-To: <28270951-748d-4717-bb42-1e73e4847f71@linuxfoundation.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: S185ANL.actianordic.se (10.12.31.116) To
- S185ANL.actianordic.se (10.12.31.116)
-X-EsetResult: clean, is OK
-X-EsetId: 37303A29379CA95B637660
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAH+LAqSZw4V=Aa-U_2ydoH+fgM7sBZCJ_2i6oW+UieJQMV6Kdg@mail.gmail.com>
 
-Hi Shuah,
-
-On 20/11/2026 21:39, Shuah Khan wrote:
-> On 11/17/26 05:33, John Ernberg wrote:
->> Hi Shuah,
->>
->> On 17/11/2026 00:16, Shuah Khan wrote:
->>> On 11/13/26 04:34, John Ernberg wrote:
->>>> Hi Shuah,
->>>>
->>>> On 12/11/2026 23:46, Shuah Khan wrote:
->>>>> On 11/11/26 04:34, Michael Grzeschik wrote:
->>>>>> While using usbip on kirkwood embedded machine, I came accross
->>>>>> some stability issues. This series is addressing the reference 
->>>>>> counting
->>>>>> on and usage of the event handler itself.
->>>>>
->>>>> Tell me more about the stability issues? What doesn't work
->>>>> without these patches? Do you have reproducers for these
->>>>> problems?
->>>>>
->>>>
->>>> Since we also had the issue that 2/2 solves: The issue we have is 
->>>> that we see occasional CI failures with ghost USB devices remaining 
->>>> on the client side after our system (server side) had been 
->>>> suspended, even if the device was removed from the server.
->>>>
->>>> Applying a patch 2/2 (or our version of it sent earlier) solved the 
->>>> issue.
->>>
->>> Hi John,
->>>
->>> Can you send Tested-by for the 2/2 - did you also test patch 1/2?
->>
->> I have not tested patch 1/2 because we have not seen that problem in 
->> our use cases so far, so we do not have a measurement of "good" for 
->> that fix. Michael will have to comment on that one.
->>
->> Regarding patch 2/2, it seems Michael prefers our version [1].
->> I can provide a tested-by if you rather want to pick this one.
+On Mon, Dec 07, 2026 at 01:33:41AM -0800, 0XJacks wrote:
+> printer_soft_reset() re-links every request list without taking dev->lock,
+> while every other path that touches those lists holds it: rx_complete(),
+> tx_complete(), printer_read(), printer_write() and printer_poll(). The
+> reset
+> runs from printer_func_setup() in the control request context.
 > 
-> Can you please resend your patch? I don't see it in my Inbox.
+> printer_write() links a request onto tx_reqs_active under the lock, drops
+> the
+> lock, and only then calls usb_ep_queue(). A SOFT_RESET that arrives in that
+> window drains the request back to tx_reqs, so the write queues a request
+> that is
+> simultaneously on the free list and in flight. The same shape exists on the
+> RX
+> side through current_rx_req and rx_reqs_active, and rx_complete() can be
+> running
+> against the same list at the same time.
 
-It was re-sent about 2 weeks ago [1]. Did it make it to your inbox?
+Odd line-wrapping :(
 
-Best regards // John Ernberg
+> 
+> A host sending the standard IEEE 1284.4 SOFT_RESET class request while the
+> gadget's userspace writes to /dev/g_printer0 reaches it. With
+> CONFIG_DEBUG_LIST
+> the kernel reports list_add corruption in printer_write() and list_del
+> corruption in the usb_ep_disable() called from printer_func_setup(), and
+> the
+> guest eventually wedges.
+> 
+> Take dev->lock with irqsave around the current_rx_req handling and the
+> three
+> draining loops. usb_ep_disable() and usb_ep_enable() stay outside the lock
+> because they call back into rx_complete() and tx_complete(), which take the
+> same
+> lock.
+> 
+> This is a separate defect from the wrong-list read fixed by b1b2382b2df4
+> ("usb: gadget: f_printer: use the active RX list in soft reset"). That one
+> was a
+> wrong pointer in the second draining loop; this one is the missing lock,
+> and it
+> is still there with that fix applied.
+> 
+> Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 
-[1]: 
-https://lore.kernel.org/linux-usb/20261123140902.2177108-1-john.ernberg@actia.se/
+Does not match the From: line :(
+
+
+> 
+> ---
+> drivers/usb/gadget/function/f_printer.c | 5 +++++
+> 1 file changed, 5 insertions(+)
+> 
+> A reproducer exists for this: a KASAN and DEBUG_LIST kernel with dummy_hcd,
+> a
+> host sending SOFT_RESET while the gadget's userspace writes to
+> /dev/g_printer0.
+> I can send it separately if it would help; it is left out of this mail to
+> keep
+> the submission readable.
+> 
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
+> @@ -918,12 +918,15 @@ static int set_interface(struct printer_dev *dev,
+> unsigned number)
+> static void printer_soft_reset(struct printer_dev *dev)
+> {
+> struct usb_request *req;
+> + unsigned long flags;
+
+Totally corrupted and can not be applied :(
+
