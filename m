@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675893;
-	b=RuUhCWO9dXMyi8D9NBo3JL4qPBeAxTM8eQlQczUR/pC+R9iU80Y2O9fc/s1uU9wGmbAe
-	 SoGkNCtQJ/2TizJpyXD+OBy+/goJOuLjdN8X6BwysDYojLQzjuOBXo9ZX7RQPCplpFxaL
-	 wNwQ9F0gSyvqDC78uDMELy53IN6ASjMCBg7pcE6t6Ngf2842f9Jx7g7NRP+2Nq1eWF+Wl
-	 BXOiAlsfbBUQUfVu/ReSo7rpFl5PTNrIB7NjZhvUFW3DZ5vBBeNjIHCiqiHNE0tEyPGLg
-	 eBiDsr7VF+5EYZH6/QFOS0buHTr1GGz81qZL/d/OFlNEoLW2iRRLk9B6qo7myDfas8Q==
+	t=1796676210;
+	b=o+InCKD5AONza8arL0hgk5CU0o4RNljLxB1QfuNehVrypqh36vU7DxKaCo8qSc7uxT6A
+	 Cf4LH8A9koL39jA2VsYCtluLyFb5q0GBYbreqd9cSSlEbL+X82/qAERGWLa/PpX4ka6Vw
+	 Al9XA8XIHw7yphWCM55ckn4u6N8GpDQoRl9+E0A2cnAO8DkCSzx6I2a+7A9RUaRpyr5IQ
+	 aW1CqdKE7wvNuVI8uEu6Vym8n7kPhp6xpnPMjGnqvD6Gu4aFUaGYfel6qZG143X6O1Y5/
+	 dA+xBr0sLeC+Q2a8pS/ko6yr0I3YDfTkvjUYk8yE7ZrNc57PZG45jWJoXMplV+aw29w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675893;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
-	b=yhsGvx45LwSZqWNwnpXnM3AqXRdoLEvM0NQAYFimMmFdMg4hKpCDe3hAkJt65Qz15ToM
-	 +MCO3Kqb4A8du9O44PK0LLuERBwe6wOZQZ78R30YZUfNCXbvSWhrNl+/wYJXBlbPwLmc7
-	 coVspyt7SobNuvEer0P+CAN5Dgsq8wmBpU2OVmq95rsZj02klVUkY3AzlIgBBXiv/opES
-	 kgDCtIlegPGGUzR2hVwhoip1SPtwh/Ios3Mr/5QdshaPLgAhJ/on6l7TOo0Rc4m0xQxVN
-	 5phUeUMqj0M6kPuDGkn7fbT8mYs8ijirYMmRXiVj3Pb0yvXruTbIN2+/OvgFzMPu+0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676210;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=;
+	b=YCzWQGHwUoVfCUG6Kn357XiRnmqoE6yi1iiWCwEMobAY8CHAr2Po/+OVM4jG02jfDGbl
+	 h9qicDeN0lzm1pFpRNN9AUdIEmuzR/AUacij8DTZqtTFJNmMmTtdB3JRcdsVQuZ0c6GQD
+	 YP1EDiiLJZyFCXOjSz6GdiyZm/XLuToNYuLBz0fYgboq9j8Hw9zH7XlJMfk8BoFF9Wr5p
+	 Y0fRHkcXw1Bz6Qegl2gK/OHbnQ9mq36YSYrFbtqMKNs7DWIBDo/3OcnaOh7HjuxvtzLBH
+	 wbY6V1hWYHC0m0KuqEioawY398XRN7EyMuPzxhwrcXblIcUQHUks++CHJJv4lwi+x3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kernkonzept.com;
+	spf=pass smtp.mailfrom=kernkonzept.com;
+	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ;
+	arc=none smtp.remote-ip=159.69.200.6
+Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F666606A335;
-	Mon,  7 Dec 2026 20:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F71606A685;
+	Mon,  7 Dec 2026 20:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F71606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921011F00A14;
-	Mon,  7 Dec 2026 20:38:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675892;
-	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HifqFCqj1g9J2/2TydK9KynRKekygS346Ba0PXGs0lHZ77BnzyzS1ZbRviY2AAv0B
-	 XPrHMQiG+FPOt+996rnP8uvsxtVGlzVkY0OkBWrj+F32nMxwjw59cw33srmEZXbuJV
-	 0PvO12dsZryc40c5fCp2FjE/krFcefE+19GbBTvYPRJBNZOL0VpgjqxtELXY9LiZ/1
-	 0rHIo+xX7pKfP8PSEmQeDCAOtqYgSLo5Z/n3rfOvRYsncB45KxwxFvibuIchxYYuAw
-	 nW+/5U55PtdNXQkcKDf7/txVfUanzzqkW0PwVpeXtNRqh6FMVyVuJfZqUI4cC9yLlK
-	 vJYLBZwMRVOsQ==
-Date: Mon, 7 Dec 2026 14:38:10 -0600
-From: Rob Herring <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
- Add Allwinner A733
-Message-ID: <20261207203810.GA3287559-robh@kernel.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
- <20261130011623.3475209-2-alastair@d-silva.org>
- <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
- <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:References:In-Reply-To:
+	Reply-To:Content-ID:Content-Description;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=; b=UkBvHqkZX8IakqNanIMI17QTWa
+	was83tk0vIZUR03iMy8flXH/qIW87dWS0zj9HxLaTG7LJUx8CW2uCtyvUTfcfn99AwJZakH/1hWRB
+	EqMmC7pRV1rMg7sGM+eaW4zruuvjDQKy8p9g4QIbk2wWZvOw0w8VR/esVQYzubgcA08vbb2zR7xpq
+	bdez+eMqze0r/96REWSgmdd+o6tde9dpcAOGQtE2QcSSCwPl7OJMAObeaZoX3jhFKbDqf5Pxe78d4
+	P+r72ExbjQLWS3/w+6FZ7YvDjrsoKO8F0Fwil84OWIyLNuyOvhHIwl8mJU44P2t6uv84JEDFWAYWV
+	rO2WDBxQ==;
+Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=iris.dd1.int.kernkonzept.com)
+	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim 4.98.2)
+	id 1xafYM-00000003CPT-2t6v;
+	Mon, 07 Dec 2026 21:43:18 +0100
+From: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon,  7 Dec 2026 21:40:20 +0100
+Message-ID: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,60 +66,77 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 10:07:49AM +1100, Alastair D'Silva wrote:
-> 
-> On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
-> > Hi Alastair,
-> > 
-> > On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> > > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> > > to the two PHY reference clocks.
-> > 
-> > My A733 PHY binding v2 [1] already adds this compatible with the D1
-> > fallback, and Krzysztof acked it. Your patch adds the same compatible
-> > without the fallback and requires a third clock.
-> > 
-> > On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-> > specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-> > left enabled by firmware, so this doesn't establish that the clock
-> > is unnecessary.
-> > 
-> > Is there a manual reference or a test showing that the PHY needs
-> > this clock explicitly? Could we keep the D1 fallback when combining
-> > the binding changes, if it's still appropriate?
-> > 
-> > [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
-> > 
-> > Thanks,
-> > Vinicius
-> 
-> Hi Vinicius,
-> 
-> Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
-> an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
-> 
-> - With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
->   (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
->   is unaffected.
-> - With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
->   `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
-> 
-> I also booted your v2 series on the OrangePi 4 Pro without
-> `clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
-> the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
-> 
-> I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
-> fallback. Since none of the four A733 boards enable USB0, we can leave
-> `CLK_BUS_OTG` for when PHY0/USB0 is used.
+Hi,
 
-No, Vinicius' series should be fixed. We don't want incomplete bindings 
-nor patches that don't apply because of dependencies.
+since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
+1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
+6.12.y) is still broken. Kernels are the Debian trixie builds
+6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
 
-Or maybe this is another case of needing a bus/interconnect driver to 
-manage bus clocks?
+Symptoms on 6.12.121:
+- As soon as a USB-C power source (the Lenovo charger or a dock) is
+  connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
+  working: devices do not enumerate and a phone does not charge.
+- The kernel logs nothing at all, no connect, no error.
+- The ports stay dead after the charger is removed, until a full
+  power-off.
+- In the BIOS setup screen both ports supply power.
 
-Rob
+The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
+PUBS is the only power resource it references):
+
+    Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
+
+    PowerResource (PUBS, 0x03, 0x0000)
+    {
+        Method (_STA, 0, NotSerialized)
+        {
+            If (\H8DR) { Local0 = HUBS }
+            Else { Local0 = (\RBEC (0x3B) & 0x10) }
+            ...
+
+sysfs on 6.12.118:
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+sysfs on 6.12.121 (on battery and with the charger connected, also
+after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=0
+    \_SB_.PCI0.XHC_ state=D3hot real=D3hot
+
+Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
+brings both ports back immediately, also with the charger or the dock
+connected.
+
+Reverting these two commits on top of 6.12.121 restores the 6.12.118
+state:
+
+  5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+               absent devices
+               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+               (upstream 2f4ddf2bd1ba, 6.12.119)
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+and both USB-A ports keep working with the dock connected.
+
+Before 2f4ddf2bd1ba, the extra reference described in its commit
+message seems to have kept PUBS on permanently on this machine. Now
+the xHCI companion is in D3hot, PUBS has no user, it is turned off,
+and the EC cuts the port power once external power is connected.
+
+Thx
+C. Pötzsch
+
+#regzbot introduced: 2f4ddf2bd1ba
+#regzbot title: ACPI: ThinkPad T480 USB-A ports lose power, EC.PUBS power resource left off
