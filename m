@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651474;
-	b=Fx1M4/FE8icchpIcEOXesgt0Ll3rV+inzJBWygJ7TfVbR/94Ci8VbX0vRmFouEYdXvm+
-	 HFHYC8QBgh76rI6axUyvxIFCIB6ENJGF0c6N7C4gfZRVomn1hgdeXdyFNUrLNfTxwGcCf
-	 MJNssZvwbixoIi0l+FwvNYzcJ9cY2ryCgxK+Q+osalxdf/vIXa/Q066UjpkgWNqfreOmT
-	 iYQlrIno+oGPEIF0CPYz/b1l+Xe+ZouiDbdu7pWHnv28DT2YHMAxfTwh7W0GX2NhCsoZB
-	 /ZMcO38tzoAsiTE32/DNRbZOOdFujhiCLvhPam8Jba2T2/JGZHYo6eUfr5sW/UaM6DA==
+	t=1796651774;
+	b=RGiE4LoQdgbbK5hSTt5H7+sCN7BwXWunyyd06z74/W7lYld9SZK++a8LOYzgz8LYpy2f
+	 D2xVVcIjBIn4Sp5vMAiFaceA94g3C0p+ZgcgquqWsOGQCNEyc8IxOxe2TLWpJylg//XMD
+	 5J/Ps2qjgsFFBmZ9edb/+1fG4M+FFmhYNH1aamXP+s7llUmsraTYRRQHR5btcEOe5YLst
+	 3CdGu3cs4VM1ADqowoTqkwyYMHvn7dU9NObEkefZfqxWEUXRQmVc9HXg52gPPutn7+8CM
+	 G3aVgBEipUaOM9XLk6QhgH0YfcGcZjBvVJJlc56iWBdk/ni3bmG+oLEd51aHA9vZqhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651474;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=;
-	b=V+cS87ETHg70lJSGKaJEl+PjTeSm1BHANN8+QWJaxJ+cdX5Si6tPgwV4snH9qZnaMTsV
-	 HrIma2NfpQEnrG6ahRKB11mkqShsaZK5hDkXXey16HrNWJ3ufEKFpZeuncgcAyHMsRa8y
-	 3bIPGYIfwbM5WJduk/miL1OUvhqjbotXVwOwZi++8m0z2LbmsdjEtjlFMmz/2jKo5uR1P
-	 k9lC5sKIaWPQDNOWj/eAYhljb/tpop4JQ3EdzkurXyRyGiI8SNFqT+DGomppV3vBa0+m+
-	 UHb8Lh0RuUGkWrE/nqsTis5ig7kt0FYYbMpouKgjMEpwhnx2l4LzWG7m9KdyLJaLy6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651774;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qKIVKU3ptaJa40cEGPd9z2ez8bAjjhWRMOGcjsxIbNY=;
+	b=md5hInPV4ovWiaD8XZQHzVVu7lQ3HSstxwAuY6P/6+XVfVrxfx05iBTrcRgcX8JuEf2w
+	 1zrL6spavWGK2wRjZE5vH3J+ZAR0MqVD/+x1N3FXQFFwaeqYWY63ENAqTKLt6wwyJaqx8
+	 ciCBz1eyngHsQVOmTJspB8GKIuoKF1vDl8fRL0QHnr9d+hyskuJwUoYgs9IVLfqCp8o1P
+	 E+VSpsCcYaKh6ME/9FQk3MuKxphtBGDye0dz/hsbU9I7IuByzP/vfBiaHhlb/Jt2S1+zS
+	 TBOozVb/0X6FsHgLeeys/9zAmS9yciuZLjeUZ5dqXu3yWvZXt/mRUkSUzO5+Xs3Vw8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=F8hIRcWa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8LXKcXfK;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQtwtW1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0568F606A31F
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:51:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0568F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A75A606A339;
+	Mon,  7 Dec 2026 13:56:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=F8hIRcWa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8LXKcXfK
-Date: Mon, 7 Dec 2026 14:51:09 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796651471;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=;
-	b=F8hIRcWaDtRzyVraghu+xwkalHmUQAFNRjCSzwT0CLqi8Yz7jgg7GsfEyartyYudmPLHK6
-	QrfXJmm6YpchEEu60z8DZ01Y/JToMONSvwcj0QNashThQCCn9EQiQvI1blQ6ZYQjOTNXkB
-	R27/jIQYQjLLPJ8f631oKIzDBaQ0QiTq4Rrea7ncnUtYhWytzRtIYGUoj6OQF6DgK7Oe7C
-	bVh2E2qzc0ux9gSaOTgSBXBtMmFDalcYafbk6z9vvBfxbv78B4zsSJAzZN4YPfXxid3E79
-	BnfW3WqMouzekpl6plvvFQ64oN+D22RC70egpeTvosmXni2wR1ZZra9sbs5sCg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796651471;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=;
-	b=8LXKcXfK9btrJ/LiIcgAMNUDemuG/Auw09Pryk3VMl2FR4xFP2iLGu02JsFA1DuMfagG3I
-	064jGRe+FVWW2SCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org,
-	nkapron@google.com, daniel@zonque.org, haojian.zhuang@gmail.com,
-	robert.jarzmik@free.fr, clrkwllms@kernel.org, rostedt@goodmis.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
- completion locking on PREEMPT_RT
-Message-ID: <20261207135109.fd2E52qu@linutronix.de>
-References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
- <2026120724-appliance-resident-91e6@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQtwtW1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11101F00936;
+	Mon,  7 Dec 2026 13:56:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651773;
+	bh=qKIVKU3ptaJa40cEGPd9z2ez8bAjjhWRMOGcjsxIbNY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IVQtwtW1ogzjMV/cRxdHVOJ2Gld98e2WUIAYdmeVGNSX6wlr0Vwobu9XZxpkx+IeQ
+	 6SiQwsjN8Wq0Ql/b34T6kqITBCNeAw1hfAocBz4fsOa72K8NW9R4mVSJb6/Q1FMTTL
+	 2cNM6Yno5odEDC7NZXyRssxP8yNwuwOf/o3WhtMxm9jl9sN0ULcGLYkqxaYwRTMwaB
+	 e/HBQIdVIUx6Yo+3mPEhUc126xc35wJO4jHKKIh7Xqhb2Lj+LrUWHP3+nii0fHjG4F
+	 187ceopgYc/eNdbuXf0xdE3y5CaJLdqEDFP51ACK/uStorOq5x7uGBqJwKYWC0gxE6
+	 tfP6LrGYoqTSw==
+Date: Mon, 7 Dec 2026 07:56:11 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, Felipe Balbi <balbi@kernel.org>,
+	phone-devel@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v2] dt-bindings: usb: snps,dwc3-common: Document
+ usb-psy-name
+Message-ID: <179665177135.3691895.10476965499420000130.robh@kernel.org>
+References: <20261123-vantage-dwc3-v2-1-2e741a834411@yahoo.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,21 +61,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2026120724-appliance-resident-91e6@gregkh>
+In-Reply-To: <20261123-vantage-dwc3-v2-1-2e741a834411@yahoo.com>
 
-On 2026-12-07 21:22:04 [+0900], Greg KH wrote:
-> > Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-> > Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+
+On Mon, 23 Nov 2026 00:50:18 +0530, Venkat Yadlapati wrote:
+> The dwc3 driver reads usb-psy-name since commit 6f0764b5adea ("usb: dwc3:
+> add a power supply for current control") to tell a power supply the
+> current the USB host grants, but the property was never documented.
 > 
-> What about this patch:
-> 	https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> The dwc3 driver has read usb-psy-name for a long time, but the property
+> was never documented. The Motorola Signature uses it to tell the
+> qcom_battmgr USB power supply the current the host grants.
 > 
-> ?
+> Checked with dt_binding_check and with dtbs_check on the Motorola
+> Signature devicetree, which sets the property.
+> 
+> I used an LLM (Claude) to help write this patch and its commit message.
+> I reviewed it.
+> ---
+> Changes in v2:
+> - Drop the Assisted-by trailers and the LLM notes from the commit
+>   messages, the LLM use is stated in this cover letter.
+> - Move usb-psy-name after phy-names, it split the phys/phy-names pair
+>   (Sashiko).
+> - Sashiko also asked whether a power supply name belongs in the binding
+>   rather than a phandle. The property is not new: dwc3 has read it since
+>   commit 6f0764b5adea ("usb: dwc3: add a power supply for current
+>   control") and this only documents it. A phandle based description
+>   would need a new dwc3 interface; I am happy to do that instead if it
+>   is preferred. Its other point, that qcom_battmgr cannot take the
+>   limit, no longer holds since commit be5e7367bceb ("power: supply:
+>   qcom_battmgr: Allow setting the USB input current limit").
+> - Link to v1: https://patch.msgid.link/20261116-vantage-dwc3-v1-1-6abb5a3277f0@yahoo.com
+> ---
+>  Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
 
-So it seems that the error case pxa_ep_queue() removes the request
-without any locking. I would suggest to add this _here_ since we get rid
-of that local_irq_save().
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Sebastian
