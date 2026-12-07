@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796677791;
-	b=0jcfMaO7JnG8ZZj+P/e/eASOPbo3lg4y6i881DpGvC+lcAWUQHkOCFpSoN32Ou6ZPOx6
-	 emagsCxvR9Fqz41929jhioY91d/8dHB44Gh4EFIrOX+NUy7M8rOOGcvGltHMREh7Xl+GE
-	 fRBeDJK2K1Yk9j+AfcD+eUzXSQB1vp5Mb6XNhGwBRIb526dCa2vewG6/OiSItTdS+/18H
-	 QgcLIIVoHw62VcocagAFup0P2euHGWjRZeedf6EXObb1JGmWPOfc5Rl8/P0LDi873cE+k
-	 HJH7xWOLe5/VULI7atx5viFwQV9FpS2uX+cdKhYWeEO0NrQWzNGFTPo2Ta34EA0QiFA==
+	b=WubyAb9FlIALK8nl/3uZIvQdAblJFtXpJ5kfpW0QF5/Ld3ReroMkNL//si3zoDo4cZgG
+	 y4BB2/QHw6PW3jNjj8UnB1rwshm9YZcDq5KjrzVW29Dt97ZQ6UEMs7UASpMMePgw1v+Ex
+	 br90wQyVeJESOTc3hYWWn8uEOl+Ytvo7JCnmQbr4aPDlACKRr+SSD2a1AAnuQE7jmbiVW
+	 DMm8KyFklWFVtKpmh1zmbXDn/aB+fScIMWeI5rXdRVCcyxwiwjuTdyoiZgj3L6gwjSyq9
+	 QR4x5ntPz755zlrtlRMiuWn5G45e89vGQLixkEfLdclRFUwOKomrFePJ/6yjkSYUnKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796677791;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c8ZgAG9Ikwg1+5/64UYZa7Qi9XfmMHbNzXD4S1TJl/o=;
-	b=wcOuP9Z1kEPUxhUqndsHrs3eqEUSJiGuKP22hPzb9mZ3/bk4Q62x5CZbvdfsMpaXLp0S
-	 7JD2qOmUB9tmalV8VDytmms0oRDZqURKICgmjXoGaOASEGcBrPLgL+mRfVZN+cJc2TDq4
-	 uLvw2XB25O8lKY+21xF9fywK5CsFQH4+DheM4fWxEb231YRCh+wrCPm50u5t5WMg8sfst
-	 6Y18UdhGB0RFKOxiLbwWLhwlgcd6VokxuGVj56sZ+a8qVaeIKjXLQC5fic58Vj0sae+NW
-	 ws8DmCVLHHZZEfyc86ve/ACXK6rm010FPTMoEi8LWa+mz7hdUcWviJfi53b10RcoX/g==
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
+	b=0vAe5OcAE0N5PW2i8fOQrcw15Lg6fwNMbxTdAyG8KOH+n//dOkUWTK/hn4F2RPu6mK5y
+	 fjfR6Iwi4Q7M20gTlULMAYIc3X64jYbXQI3MSsD0depXQb15M0utAu875C+2xQm9ekZzg
+	 2b6LNKniJf3B/XgXGttu/SgQIFrlghbPZeqsyqusqNP59J4iF/8yX0IVZDxyIyJJ90Xrq
+	 JbfgSiDH1bKwMLiZiRfeLe4kosSqFnzX44sxrTfKpS+OQgH2B+eHZxvDsTArxeJDOzAd+
+	 6k/Kywuor9R/A+nm1IDGZ9rJT+ZLdeVr/mRrybNWsvfMirz7bCeNZtyOa1bx8zLBVVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy5JfZXn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473C4606A339
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 21:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D04606A32D;
+	Mon,  7 Dec 2026 21:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy5JfZXn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCbPheOi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796677791;
-	b=QEFb/27/o5Ym0nUEq+kzK4JpVjImN3jP+mD1+UHjfp01xzAINC0spdw+sFNIcfpuvCzx
-	 0PNwLmiJp+Ib2cki5Jm37KMlcyAAQUUif9JQQSC64c90or4siTyfUlFfxRqjTxuCdIJD9
-	 ypX/KSR1oJFE4DWgwQebeFU5mwnnbeunA6z5DLc6uxbogM8tGOUYKeKyR98Fb9Hg/d9xQ
-	 2SXGp1qFrWSoaOj5n7xAAea7yXsimVcb444zuHZlBSAEUUqYtwlApyEKzFVdd8eAnrJSt
-	 3ADHP6gfL/aDp5t7+lnOWKmYf+zwNQUCPhlDoS7TVII4SLpRg/eYDNLNNzTgWo6zsPA==
+	b=BB4Jm0z32Lj896RiidMhYmwiX6BcxztCjr5gNatTmz6BFV/6hx8zlAK2siK41uUtAR3m
+	 zAlmnE+EPKdDDLrxn2B/FcvPS7wmB+ZESWdgQ24OgtsvElylpOilJxy3sBeo/ljGAQv+c
+	 M1QolO+Vu8afL6JIidofR8BHLHC/ZNEdtdEUjywD/gTRCtLAcifaPmGD4qEj+UTuK1LSE
+	 ozXopCBBJg6rfZONnd1sbHxQmWRl3LR6ezx62wabHKTB4/Srdry7dzd6io4TiYp1R0fsW
+	 8I6kwyyNaxDQGLTvQJuKBxmXE+nAu4IlO4OhKPoEmJrbKdT5Koo2SneiTRoam/q019A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796677791;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c8ZgAG9Ikwg1+5/64UYZa7Qi9XfmMHbNzXD4S1TJl/o=;
-	b=wyKYQDlgprLyK5V5mNbIu1L/YoRe8cqR9SccR6Ef3znfKe6MPG/9YXgOTJRtLcU/O1qG
-	 vvsURaOE2DUM3pvcMjOSIMNJjo43k6Giw1yCYnSIZ1qTZgD18bSXZTwCGbabaLL0X5ScU
-	 RDH1jzsdNEOJciIeP0Se+Hk71Q+oVZJYcnHy74RQ8X6R7ciXiO07JJGob07ptTobN+5Cc
-	 +ear/M5NsWbTqk5f3azYS7r0W1YJSNClSd1FzxFgZ3uJiO/cRF44hSPT+NBHABmPSOAk3
-	 WDs2OcDbYTpgWjqkDcR7OIC0FLacNpVLOkvCpWb9aXTGK/Q2YmM3GIWgUBQVLy1ofLw==
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
+	b=o0mY6PgYeyxcbmoH7XcimHXdMX5JsubKA/Ro3LmVI1VmjGUyUB6Ugen1BLBcFOyyx1wQ
+	 UWNEWsW5/E5TYZDswxGEEbKHx4uir3kPy+IbLDQK6cWe9QuFKvU8JbzZrLOy8qytHBgzB
+	 STFf4yTB0zyGLRYLm8tB4NGnq+f+M/xbEVKXh5NHpFguZhht8dLIUlpvpl/kE5VpLQ1ci
+	 rBcEgz90Mzc2LG0EXJ03LvIgfteagr2lxIrgcgaYdQA0W8mp3kvxg/MVGYQZJ4u0kwzlE
+	 555Mhf5UTjOOiQNjye+3o6hxCnWBra0gcuRN1Uim2fsfdpCYLpxmAszMCsQqrso8bAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79EFF1F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id A1A161F00A06;
 	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796677791;
-	bh=c8ZgAG9Ikwg1+5/64UYZa7Qi9XfmMHbNzXD4S1TJl/o=;
+	bh=/NzH1rhZXryKqAIW3xYaYmK2h9uNsZm4h5YpkrUrUOI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Oy5JfZXnCrKSodGi62ikUo10Fau4dhJb7YQ0UmIX5qDoWs4yg9QOEBZFZ+GSFvCJl
-	 HNpQrgqnMmA/5B6MsXfo+cJYg0lIRgsyPFmjlZGvdLLSOjat6dfIxLBg/Z2nnUluk6
-	 YBkmkLdHNerJC21AfNTqPhUqzG6RmSvWynBX1V52F2A9y50StLSegdfbXCzU35CI0M
-	 FPG30zEeNU9DRJ5B+x0nQb2MvXg+pTpSnHQeg/SA1enfGSfvJCtn6axPqHpPFQOdtL
-	 jB+v+tyTkg88xBQZCTgNoQcdrq9d9huX0D2of/TyiRvj64qYJqCg2zPUBRGNREUiM5
-	 WghV7jTtL2New==
+	b=YCbPheOiOsBWb5LQ/8vKg+N+IrDGMim6NbsfTLZv4fxmpCf9oeVUdNi/YOVOBv8ZO
+	 W8ucsbmsgP6BiDru1qMP1zk1Eh4s6n2RGz2XBcqhofeeS6EwCOR2pB5FiDxvnWQcir
+	 Lf4A0fFer4/v4Rrsk7YxjQqVZJtCNCjDsAOUMuuCVcOCrWuYOxvn2DRL4TdeUHo6Zi
+	 25SQGuDCS9kMKGwNG3nLb6vvAOtHFj22nHG3kRDD8ECUMkviHFN6+zgINRWtmQrTE+
+	 HiJLKvYyXsq1S/+MJff0KquV0eZIEjNA2qH1+fkkrpEI7B5uHboGOPVr83rxeZ3Hmm
+	 3t5W9uKByPIfQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08C7A50EFF;
+	by lkml.kernel.org (Postfix) with ESMTP id 32C5A50F0B;
 	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
 From: Malcolm Macdonald via B4 Relay <devnull+malcmacd.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 08:09:45 +1100
-Subject: [PATCH 1/2] usb: dwc2: gadget: NAK OUT endpoints that have no
- request queued
+Date: Tue, 08 Dec 2026 08:09:46 +1100
+Subject: [PATCH 2/2] usb: dwc2: gadget: return to L0 on resume when no
+ low-power state was entered
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,19 +84,19 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-dwc2-gadget-fixes-v1-1-1568b806b095@gmail.com>
+Message-Id: <20261208-dwc2-gadget-fixes-v1-2-1568b806b095@gmail.com>
 References: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
 In-Reply-To: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-usb@vger.kernel.org, Marek Szyprowski <m.szyprowski@samsung.com>, 
- Malcolm Macdonald <malcmacd@gmail.com>
+ stable@vger.kernel.org, Malcolm Macdonald <malcmacd@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677788; l=3784;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796677788; l=3012;
  i=malcmacd@gmail.com; s=b4-relay; h=from:subject:message-id;
- bh=O+kWk710M2XrGf+10DAHyX3/20owJ9DA6JKVSr8N/KU=;
- b=ezm1ZWRnM6Jfl0uzxDJ06WK2LiCJZ8ImhUB0uH/4Po8vTAxYJY8PPP9E4uKLvh8YiCaeScH07
- wn7eOWdUI8gBclmnhMMyZTv53pOeBL+PZJ38sa2q1aF05mBrsZit6kx
+ bh=3MWdi8EP8qJAuhUv7aPoVdKPkvykgVkiGRcg+g2Hj+8=;
+ b=TUvTdbBtPEmMHt+k6Yjci8mCQMvEWEIswAfAlE5syg0pPhy7BWUiAdjLIcH8pEyyzeZXP1u3y
+ rr0glSm+uBWAsmpltD87JdX6IvnXXeGjvKJjsILCOsTSJdH6eAJ+O/X
 X-Developer-Key: i=malcmacd@gmail.com; a=ed25519;
  pk=lNfzs8hyfkJEtisQEVZrLloLvayK2UW73syodewlHPE=
 X-Endpoint-Received: by B4 Relay for malcmacd@gmail.com/b4-relay with
@@ -107,90 +107,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Malcolm Macdonald <malcmacd@gmail.com>
 
-dwc2_hsotg_ep_enable() sets SNAK only for isochronous OUT endpoints,
-and in descriptor DMA mode nothing sets it again when the last queued
-request of an OUT endpoint completes. Such an endpoint accepts the
-host's next packet although no buffer is programmed for it. The packet
-stays in the RxFIFO that all OUT endpoints share, and in DMA mode
-nothing pops it: RXFLVL stays set and every OUT endpoint, EP0 included,
-stops until the core is reset. A USB reset from the host does not
-clear it.
+Since commit c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung
+SoCs"), a core with power_down = DWC2_POWER_DOWN_PARAM_NONE and
+no_clock_gating set (the s3c6400, rk and socfpga-agilex params) enters
+no low-power state on USB suspend: dwc2_handle_usb_suspend_intr() sets
+lx_state to DWC2_L2 and calls the gadget's suspend, nothing more. But
+the wakeup handler leaves L2 only by exiting partial power down or clock
+gating, so on these cores lx_state stays DWC2_L2 after the host resumes
+the bus, and the gadget's resume is never called.
 
-This happens whenever a function enables an OUT endpoint and queues
-nothing for a while. u_serial queues no OUT request until its tty is
-opened, and when the tty is closed it leaves the requests it had queued
-and queues no more. With the gadget's tty closed, one byte written to
-the host's ttyACM stopped the network of an ECM+ACM gadget (g_cdc), and
-so did the 17th packet after the tty had been opened and closed once.
-ModemManager writes such bytes by itself, as the port declares AT
-commands.
+In L2, dwc2_hsotg_ep_queue() refuses every request with -EAGAIN. The
+reply to the GET_STATUS the host sends after the resume fails:
 
-Set SNAK on every OUT endpoint when it is enabled, and again when its
-queue runs empty. dwc2_hsotg_start_req() already clears NAK when it
-starts a request.
+  dwc2_hsotg_send_reply: cannot queue req
+  dwc2_hsotg_process_req_status: failed to send reply
+  dwc2_hsotg_enqueue_setup: failed queue (-11)
 
-On a core without DCFG.EnDevOutNak (before 2.93a) in descriptor DMA
-mode this still leaves a window: a packet that follows the last request
-back to back can arrive before the driver's NAK. Buffer DMA sets NAK in
-hardware after each OUT transfer.
+and u_ether keeps its tx queue stopped: gether_suspend() set
+is_suspend, which only gether_resume() clears. A Linux host recovers by
+resetting the device after the failed GET_STATUS; a host that does not
+reset is left with a gadget that does not work until it is reconnected.
 
-Tested on an Apple A5 (iPad mini, DWC2 2.72a, out of tree) with g_cdc,
-in buffer and descriptor DMA mode: one byte into the never-opened port
-and 30 AT commands into a port opened and closed once are refused and
-the link stays up (both stopped it before); refused bytes arrive once
-the gadget opens the tty; ModemManager's probe, 200 MB of TCP each way
-and repeated reconnects pass.
+When neither exit path ran, set lx_state to DWC2_L0 and call the
+gadget's resume, in that order, so that the resume callback can queue
+requests.
 
-Also tested on a Raspberry Pi Zero 2 W (bcm2835 params, buffer DMA)
-with the Raspberry Pi OS 6.18.60 kernel and an ECM+ACM configfs gadget:
-one byte into the never-opened port stopped all host-to-device traffic
-7 out of 7 times without this patch (built-in driver and a rebuild of
-the same source) and 0 out of 5 times with it. ModemManager's probe
-alone stopped it once on the built-in driver.
+Reproduced on an Apple A5 (iPad mini, DWC2 2.72a, out of tree, with the
+same params) by runtime-suspending its USB device from a Linux host.
+Also reproduced on a Raspberry Pi Zero 2 W (bcm2835 params,
+power_down NONE) with no_clock_gating forced on, Raspberry Pi OS 6.18.60
+kernel: the errors above and a host reset after 3 out of 3 resumes
+without this patch, none in 3 with it. With the board's own params,
+which use clock gating, both pass.
 
 This change was developed with an AI coding assistant (Anthropic's
 Claude, run through Hermes Agent): it traced the bug, wrote the fix and
 this changelog, and ran the tests described above on the hardware.
 
+Fixes: c4a0f7a6ab54 ("usb: dwc2: Skip clock gating on Samsung SoCs")
+Cc: stable@vger.kernel.org
 Signed-off-by: Malcolm Macdonald <malcmacd@gmail.com>
 ---
- drivers/usb/dwc2/gadget.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/usb/dwc2/core_intr.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 7ef704568..0744dcf33 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -1754,8 +1754,12 @@ static void dwc2_gadget_start_next_request(struct dwc2_hsotg_ep *hs_ep)
- 		dwc2_hsotg_start_req(hsotg, hs_ep, hs_req, false);
- 		return;
- 	}
--	if (!hs_ep->isochronous)
-+	if (!hs_ep->isochronous) {
-+		/* Nothing queued: NAK until something is, see dwc2_hsotg_ep_enable() */
-+		if (!dir_in && hs_ep->index)
-+			dwc2_set_bit(hsotg, DOEPCTL(hs_ep->index), DXEPCTL_SNAK);
- 		return;
-+	}
- 
- 	if (dir_in) {
- 		dev_dbg(hsotg->dev, "%s: No more ISOC-IN requests\n",
-@@ -4295,6 +4299,15 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
- 			epctrl |= DXEPCTL_CNAK;
- 	}
- 
-+	/*
-+	 * An OUT endpoint must NAK while it has no request, or the core takes
-+	 * the host's packet into the shared RxFIFO with nowhere to put it, and
-+	 * in DMA mode that stops every OUT endpoint. dwc2_hsotg_start_req()
-+	 * clears the NAK when it starts a request.
-+	 */
-+	if (!dir_in)
-+		epctrl |= DXEPCTL_SNAK;
+diff --git a/drivers/usb/dwc2/core_intr.c b/drivers/usb/dwc2/core_intr.c
+index e7bb9709c..6af790acc 100644
+--- a/drivers/usb/dwc2/core_intr.c
++++ b/drivers/usb/dwc2/core_intr.c
+@@ -447,6 +447,16 @@ static void dwc2_handle_wakeup_detected_intr(struct dwc2_hsotg *hsotg)
+ 			    DWC2_POWER_DOWN_PARAM_NONE && hsotg->bus_suspended &&
+ 			    !hsotg->params.no_clock_gating)
+ 				dwc2_gadget_exit_clock_gating(hsotg, 0);
 +
- 	dev_dbg(hsotg->dev, "%s: write DxEPCTL=0x%08x\n",
- 		__func__, epctrl);
- 
++			/*
++			 * No low-power state was entered on suspend (power_down
++			 * NONE with no_clock_gating): leave L2 here, before the
++			 * gadget's resume, which may queue requests.
++			 */
++			if (hsotg->lx_state == DWC2_L2 && !hsotg->in_ppd) {
++				hsotg->lx_state = DWC2_L0;
++				call_gadget(hsotg, resume);
++			}
+ 		} else {
+ 			/* Change to L0 state */
+ 			hsotg->lx_state = DWC2_L0;
 
 -- 
 2.56.1
