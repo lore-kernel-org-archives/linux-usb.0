@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664575;
-	b=u1bfroHK0mnL0XiBPREgQV61Vzv2w1zXhTD7rfgbFTnHhGeWRs9em0ODPcXF6uPW3bwk
-	 XhyznJxEGyDAKNA3lQz5J0Xf3k7AFx1E4CfVk49zwtjQYxER6ajbbR4hWZ0oCMPWOJkF6
-	 j5HWJLNlGPcs1ltWspCT29PGKcvJ0uhHNKgkOhcKNMZTHnU5xG6nUCwBsrBNAC9TBvwAX
-	 Vjm5veb0zNv97b+lQxYi1AEgYpD4m6u+ez7cYXMSNjejfFS2KMudTtUH0MXq0NU6whG/x
-	 mPKBO+2YuDY1ReZmawDj6ltXufkbFZKaTqUmy47ojNJW3jfLbXiKJKDmIHGNZKn0n6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664575;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666811;
+	b=5WvJ6xPSHaGbbQTcgxHqub59CqKqqEqSBmyXXctew1v1unPPfqe+DrkRrOQbYo7oni+U
+	 +cATKoiXFyUSF54KGQ77n0zRV6JeVFFHyQeao9W/xhVgJ8sy5DNwCcbFLgGWopD2c3H6p
+	 8QXt3WIeLBo0G9WeCFAon12yIxjBiyvR6HEYgDXZR5WDGpjgU8d9iUQEy7Dxb8JP89oeI
+	 M+e5Dm/czCopWWEhcc9yFRoqAwnR7MyYXcuPSHBHc+cXSgkz5oRJ6d/3vr+OzK6j4/yBG
+	 luF5nBddtFWsKileJoZlxwYXYL99j6zNuhBYpTD67aH5Pa5mbzaRhcomdN35//4vCxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cvGJjXuJdo43tUwjf6Bg58buqn0kC6Ml5NeXfQtK2HQ=;
-	b=tSikUF3PqZ7Wn2gUguJeA2xjOnrsdtevx8/k5sVg/u6yGwYhjLktKCsI5nBznKSMdmA0
-	 iR189981rlPQdpvHWSo3LT4hOJH3wbhfJgR6AywmHXDU8W+0cMdLc2X2Oz8ToZ47fGoBu
-	 +a4EP+xtzR2jf7gpIXNLvD5V44ZwPXd4tON6hBmJWTYm+eIVha0u44hbhN0+ji+t/LhwZ
-	 OLA1h++SLV1qZAd5/JqgSblcl1uBZsNHot1FLxgi1h4r9fCKfsJGieqZcfR6bxRSQeMjV
-	 LlAXUnSryac1G5xrCq5m+VMPf+G0EyAGHdqzC31tcOBsjmHALgvmQruV86+wOEUWuwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gvh08Wtq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
+	b=AwskndubULdPdKzTs8T1J29lTgpohtkWap/RVb35wVUUB3Pb/ZfUOKeC4jCgug8/EkMH
+	 MUHg4oPPgDvEis1vF+Iv9qiewXx+BF32EGBBt0GY/3bFJklbqWtpcPYIjOg5NBXy/piKG
+	 K7+vT+O5pk/BYTJRg+nxKjdxgx8OVcCkknrg3Q11kcHtmQ2270TivOS6ciCD1lv+TFSSF
+	 zEgjLZ9SY3wuVSKGAP3Og1eo4DFtUsROLKzACBq/SralN3tULqY1NOSQ7oa8l2U7BpK54
+	 5XFibMsprY3XcK4zz3DVrBrKtrQtuspGAHZRkPvmiO3oLF2wuUbvy4vmuaT/DqjkJgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xQDW2t3/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584A3606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 17:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAC4606A696
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 18:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAC4606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gvh08Wtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907BE1F00A04;
-	Mon,  7 Dec 2026 17:29:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664574;
-	bh=cvGJjXuJdo43tUwjf6Bg58buqn0kC6Ml5NeXfQtK2HQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gvh08WtqlesEKnwyR5oTir74+68CtuvEYHzsUbxD0GjYIuAKMT4+BINOhZxxu4NU5
-	 Ko5/v2xNZ2wcB4E4lGyrM0Q5GBeW/51afeNJthVI4cAZ/75KbtvJWzHm/SvZtrlSEi
-	 /iIaQ+dM70k1EBcfgkgmvpB6LytPGli43Q0/Fq1o0wk5RPayoGoT6oFOVGZMjQbTru
-	 GHGlKZTMqim0LGD+xL1lcK9RFibHmXpgHFE1Kef004h4EW9Dmczn1ePIXa2XQScXvg
-	 JOpy2xdeTmszhn+pfLG9w2BsW8dKgpGSMOSIuCmA02dgeIn5u89YSi7Urrubyvs9tX
-	 yo6LjqhtLAIxg==
-Message-ID: <af806c22-c61f-45e0-b89e-bae89549f627@kernel.org>
-Date: Mon, 7 Dec 2026 11:29:33 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQDW2t3/
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57cc80785e0so1413584b6e.1
+        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 10:06:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796666810; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LolTZrQpPHE4oBH8waOGz7cBTJ40rOoqjTwGP3+/3nQuOQk2A0bpjvjSy/7tGow1jM
+         vhPruwUezop38n7qRViDEdC7+A+u/X97r6+PrL+o2h6kxOQKWDyrXCZmj+TYam0nbLE9
+         iPN/itmsS3NNfkqkmPDkpK19BX7d0pA6mxGVSEA5UcDfSnoP0MFWknnKbXAIqsfoej8n
+         nOlWz2W5bkPBBWMJ2x5/shOvZLY8fAsf1SEW+6vlcMyqqwJcvirKbC05yjDY2wBLmtrs
+         pTX4lTC+B0BXq6ZWlOSlcQP2dxBa3m+SUZAzXaUyRdLejvA+aslwV7gE/BgL0mxV97AL
+         W4cA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
+        fh=LQkkJChxJMDc61S1YfphdQMEJiEbSGL3K06hMmTkFpk=;
+        b=LNVzKgpkiKKXGbthhP7qKBgPkEUyYui9AKXLZGxIkkVcoZhQ32oYP1FTG3rjqWxwxV
+         2xEawj/YbmTOixFY+chcInLnrJ52qrfDJfbNv4KoiFRxO6tTZMXJSpw2XEP2IggH4xC9
+         WvKB4OkD90xgx3gTEgkglNUE0+BN5FMxkLNheGRwNdJhcPOV96pd3pJcgbmjLga6oFnZ
+         gdPjFTu5WomnxdjLbz8Zc9sZbIUXWZxEs4gDg+f6IrCsCUR2e0e1Yj2woVDVWjxlMhSh
+         vIhmOJXIcBJ/5TjhUUacz+KWO5yZ+kfwsG2sEZ245XGabGuFEO8KLpmt2PC+URttLH6a
+         Vg8g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796666810; x=1797271610; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
+        b=xQDW2t3/thBnBEMJJANh4jrqoRNjl44Qg04lN3KR39I1cn3lIgYNl5Zbxxj2fULE+O
+         bknHgz/bDWYOVUpC/9gv6vsH3e8uHvPUs5SRPzipqhuJ4eBfusueOuesUPy1CJFTMHiS
+         IzY2wlfEYODsMQxnmY/xH01VfH6yaSb/IZV6c6jEtAOYBcO9KkTJBpMpPjywkEM9D9Kl
+         1Z5YPWgz4lOCWSnmFii4TXkckTUXYPWmkmEMkQrx0A5AWOiopSNAM109vGymGXNBpZfl
+         oygVvKL+63VZDq8ew2djZbwOn64vGdwOLZkEJ4LeHvbz8U7DFa1hU9aIwcYA/WrXTaXp
+         7yCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796666810; x=1797271610;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=asraHBwCMEenSgCkq5iklwzPyt3do934lIF+6tIMuwM=;
+        b=qVf2WIlQWYd8/Q8C9CN+B521hKZN/HWaw4hJBGxSKOaxB5uA2C89BjovbDLwfSc5Sd
+         i5M920XyKqUYLSJa1tRMe0BLKSAXOj+rpq6n/NKsiEVNUPlVIvkRsgTD0QXBDRt95e66
+         cHpp0zrjQq6YjO0ORcmR+jUMtcR6DvbJIOcxNN8jkS8OoUW6oOP6RBbl7isghlV51lUz
+         NGvacEsZ13nIN3BzFNRqGKE1c32Xp+6aiqoFUqaLopGvLiS1xaZr/wU4WQyPylIQgeiy
+         tuJdeaAjGhp+XhPtNWsj3UjE4jLVQha+o0/4bswuA5AxcAGgQBqdFa+OdgNfbBVyKZwT
+         sfHg==
+X-Gm-Message-State: APuU4Z/yi2ZXlhCl7lGpPLEzjAZAaBVYBLEPGAhkRDEpnd7pqd0yiX02
+	CxTilVl94c5Vqcm2BMhdku6OMWoEB5USFFKyE4jztWDKKMeit1sKbp7iRJOft0dvu2gi5P4/8Ug
+	NuiJLkJoaTrMvvWWPerrXPaYg3jvLMD0=
+X-Gm-Gg: AZFdTZdn9an5jpzBSlcsQ5S4sEoiaKogr991XAZDw2ccxXp2puQAmBlX8l/1ckW/led
+	ip6LQor6vfj6S/j5gTc0HDvWaoNgw/tManB9czFxrHDxMOpDoFWFWsP3rLoz3hH6O7WsVr7JfL2
+	wmGE/MuBxvOE5H6rMDOg1zHyYiNFXZqb9UVX9nLuj698bJvRKHegrBtuBS5Qd7yG4u/Iq6883Gv
+	eGkPrPjLtYP7e8hteBNHDcP6Qw/9dnyQSHiZAhdGFYiFMZkL1Td3QKwhH3uBA4vxz65+MoC5hgG
+	gzMOeztWV6fApRFHtzAj6j+hRx2Q9CksSg8RU0KyKQ+VMomYuuBMXoUEtM5W1czWzq1tsBpVkx/
+	mIn3bL2bkjr01phgoSLLihgaOGDqcE9E22xtt
+X-Received: by 2002:a05:6808:2396:b0:4b9:e88f:89dd with SMTP id
+ 5614622812f47-57f207d6c9bmr9665499b6e.43.1796666810170; Mon, 07 Dec 2026
+ 10:06:50 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,74 +103,81 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
- after resume on Ryzen 8700G (7.4-rc4)
-Content-Language: en-US
-To: Mika Westerberg <mika.westerberg@linux.intel.com>,
- =?UTF-8?Q?Achim_L=C3=B6bbert?= <aloebbert@gmx.de>
-Cc: linux-usb@vger.kernel.org
-References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de>
- <20261207064500.GI953667@black.igk.intel.com>
- <20261207065112.GK953667@black.igk.intel.com> <cwxUul9-QyWbapALEU1JKw@gmx.de>
- <20261207124755.GP953667@black.igk.intel.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261207124755.GP953667@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+ <2026120724-appliance-resident-91e6@gregkh> <20261207135109.fd2E52qu@linutronix.de>
+In-Reply-To: <20261207135109.fd2E52qu@linutronix.de>
+From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Date: Mon, 7 Dec 2026 13:06:39 -0500
+X-Gm-Features: Aa3M54pXUuMvbw9QbyvmPEeyi8FUdozKnOeteY0y4ntHjP5VTRaokxsRInbAQGA
+Message-ID: <CAFGKm+wSt--xmGSVKTOq1WrRCmMLXXF9VASc8yxxS9gAn1X37A@mail.gmail.com>
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Greg KH <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, nkapron@google.com, daniel@zonque.org, 
+	haojian.zhuang@gmail.com, robert.jarzmik@free.fr, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/26 06:47, Mika Westerberg wrote:
-> Hi,
-> 
-> On Mon, Dec 07, 2026 at 09:00:48AM +0100, Achim Löbbert wrote:
->> Hi Mika,
->>
->> On Monday, 7. December 2026 07:51:12 CET Mika Westerberg wrote:
->>> On Mon, Dec 07, 2026 at 07:45:00AM +0100, Mika Westerberg wrote:
->>>> Yes, I checked your dmesg and at least from TB/USB4 perspective the
->>>> tunnels
->>>> are up and working and it can see GFX reading DPRX caps.
->>>>
->>>> So I think this patch is fine to go out. We are in -rc6 so I think we can
->>>> make this one still for v7.5, let's see. I'll send it out this week.
->>>
->>> I CC'd you another ASM thread where the problem went away with FW upgrade.
->>> Can you please check if you have FW upgrade available and if yes, if it
->>> solves the issue.
->>
->> thanks for the info. That other thread exactly describes my issue.
->>
->> ASM4242 FW upgrade would be part of the BIOS update, I assume. According to
->> https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-ICE-rev-10-11/
->> support#Support-Bios
->>
->> latest BIOS F13e as of Oct 18, 2026 is already installed here because my hope
->> was that it might fix the issue, which it did not. I also tried many
->> combinations of BIOS settings without success before starting this thread.
->>
->> Current ASM4242 version here seems a older as mentioned in the other thread:
->> $ cat /sys/bus/thunderbolt/devices/0-0/device_name
->> ASM4242
->> $ cat /sys/bus/thunderbolt/devices/0-0/nvm_version
->> 200011.240521
->>
->> I am not aware of a possibility to update ASM4242 independently of the MoBo
->> BIOS. Updating from unofficial sources introduces the risk to brick the board.
-> 
-> Right, I don't recommend that either.
-> 
-> Sometimes it takes some time for the OEM to take the update to their BIOS
-> image, sometimes the don't do it at all. If the latter happens then we do
-> not have much of a choise except add the hack^Hchange to the kernel. I
-> tried it on my side on Intel and that worked fine so there should be no bad
-> side-effects.
+Hi Greg and Sebastian,
 
-Given we don't have support for natively applying the NVM update in the 
-kernel on ASMedia like we do for Intel, I would say it's generally going 
-to be pretty painful for this update to go out.  IE BIOS is the only 
-method to update.
+Thanks for the review.
 
-IE if there is production hardware with this problem and the vendor 
-doesn't actively provide BIOS updates I think we need to take the change.
+1. I found this locking issue on specifically PREEMPT_RT while
+manually inspecting drivers for locking patterns similar to those
+mainlined fixed by commits 8d63c83d8eb9 ("USB: gadget: dummy-hcd: Fix
+locking bug in RT-enabled kernels") and 09bf21bf5249 ("usbip: Fix
+locking bug in RT-enabled kernels"). The existing local_irq_save() and
+local_irq_restore() around the completion callback in pxa27x_udc
+caught my attention because of the similar context.
 
-At least the change itself looks uncontroversial.
+2. Regarding __must_hold(), I can add it to req_done(). Since
+ep_end_in_req() and ep_end_out_req() now have the same locking
+requirement, I think both should be annotated as well. Does that sound
+reasonable?
+
+3. The original req_done() already drops and reacquires ep->lock
+around the giveback. As Sebastian pointed out, this is necessary
+because the completion callback may queue another request on the same
+endpoint.
+
+4. The change is to use spin_unlock()/spin_lock() without explicitly
+manipulating the IRQ state. This keeps interrupts disabled during the
+callback on non-RT kernels, while avoiding explicit IRQ disabling on
+PREEMPT_RT, where spinlock_t is implemented as a sleeping lock. This
+follows the same approach as the two commits mentioned above.
+
+5. Regarding the patch
+https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com,
+it would conflict with my current version patch, since
+ep0_end_in_req() and ep0_end_out_req() now acquire ep->lock
+internally. I prefer to preserve the existing locking scope for EP0
+operations. However, if you prefer its approach, I can adapt my patch
+accordingly and adjust the locking of the EP0 completion helpers.
+
+What do you think?
+
+Thanks,
+Xinsheng
+
+
+On Mon, Dec 7, 2026 at 8:51=E2=80=AFAM Sebastian Andrzej Siewior
+<bigeasy@linutronix.de> wrote:
+>
+> On 2026-12-07 21:22:04 [+0900], Greg KH wrote:
+> > > Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queue=
+ing")
+> > > Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+> >
+> > What about this patch:
+> >       https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@=
+gmail.com
+> >
+> > ?
+>
+> So it seems that the error case pxa_ep_queue() removes the request
+> without any locking. I would suggest to add this _here_ since we get rid
+> of that local_irq_save().
+>
+> Sebastian
