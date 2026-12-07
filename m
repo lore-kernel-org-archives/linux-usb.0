@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650438;
-	b=gqJDMPnlMHT5CX+pIZ6LDadK+p3ZOfvjz/ATGkilUD1TpUzyROosRZpwAL2jyFo5YbLY
-	 2rUIkPLDzHaeTK9+leVzpgLm8M0yPBPe7Gl94DD6L3RN7ZuSwGqmgXlbQjh42hEH55zBb
-	 sAS93mECfn2h4ho6G6gfhmoAwR32ZRYsZeMVdAYRiyjPl1OMjokbu+JHJ4wRFFJjeiIhm
-	 oqG9sL1phcU/OoNdrXb8iJJE1iEo31h4mRXCJf4itaZnEzNzK86cQzYI5KSQ8SLH1gweW
-	 j2ibGV5tI7rjpjQ9/9j+K2s13zzymm1pLC+FelnjCTHmo0pHIEUSnZ3ReodiBsMKI+Q==
+	t=1796650483;
+	b=q1tg7goJI+WqfIq7H6lWe3li7IAQZiYx7Buk1wlLw0scmETXO43254A876VXqExkNSDL
+	 r/PwLROH8Lch+GEqqcvwyXs8QxCR9gtAmLO9mklmypTRu/VxPRwDMp+MTS+c5wcOGyUlf
+	 QhpqjFmstReKMRpSUrA7t/JuWvMC0yEFhFkjRgIghDA7WAVzhqyOk7ky4Xvct5X2d649P
+	 qQsIWL/6NsDVDx1GDkrvzEediz6xgWi7moKSgMHA7h3smRLapzKCRw9GZESEvhGL8oax1
+	 pYk9RtXxtZtWOd9SHmrCLCUe/4J3hQ9ZZswvirVZCSNgwZjM490WxtT4dvouEVYfzew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650483;
 	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
 	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
 	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
@@ -16,42 +16,42 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=YZ/0J1K0fjVJFSSqAWvum50PnAPzCHcpoq3eNxvcVxQ=;
-	b=TqI1JsKrzKojakiWPWOkUR5Rc/fN/onCPGGlJpaEAP2D3kSpIdaYLf6ri0c1cu4hbG73
-	 v1uHUblU4PArMAhIjV6T5iSk3Sjj9rl933VPtgzroAIvWuFZsxPxwB5ydTVgqy2Ck5gSK
-	 yLVObUt5IcE657CqHNfDq1zOQTiE6wB9+EVeUpuTc7MvTFEKLQut9pyJLFJ2tM1rQbgAU
-	 ck2+UIQPKP8l16tw4RzbpV4jwA5lJWRQZU2skl/CvD6mooOOQvzDRvquIL1APzTKSiA6N
-	 qkUcM75jUHSJTxaDFb3EtEnbauPtHRvy9gkYO9Ks2yM0MX0z0TLanIZnOG7rm1qE4vQ==
+	bh=rifuCjD8PLyYWCTTgNXedpRNS/t+uB7OO9iQQWImBpw=;
+	b=tjTn+pwXZrYnsuF8De3N95CoxVprMs9aai5DqxRyX6WUthheeDri9iIgNrhSklo+Qktd
+	 RvZWWZRXUFI3azP1pAqcZHm2szQhpPu7UF/vsWFiMr5H7M1QvniYPJOAs22fLdBz+WV2h
+	 /xq81GPsNYAZpq09629D8v9hd3yd0qKtWagH0XLZ5CCcTHhYLfpCDzDeJOTdnL0FwcwPn
+	 Vo/6EtytGNGIIg9lu/97KKHsR/0kj2uf7IQwtRKtdxDU/iBA+NoWzz9Do8p3+TZeOXQU+
+	 XsQ1CuYCgPS7Ko2vQnUkmbGz4vBBc97LEmHTqcA0ECh9gsPq+WCGpe0tkDONj7g9+UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHyRr62x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeqHOdq7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C35606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F40B606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHyRr62x
-Received: by smtp.kernel.org (Postfix) with ESMTPS id B5E461F00936
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:33:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeqHOdq7
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 5D07A1F00936
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650438;
-	bh=YZ/0J1K0fjVJFSSqAWvum50PnAPzCHcpoq3eNxvcVxQ=;
+	s=k20260515; t=1796650483;
+	bh=rifuCjD8PLyYWCTTgNXedpRNS/t+uB7OO9iQQWImBpw=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=AHyRr62x1GbsU/6F4775MnPzaOKNiGDWEV6RRChXi94ThAYkx8DbRYOak1ItmokVb
-	 w1KyAAN82IZXrHGxYXdfrGcvGi2z4w6TzTaAgpZFgiNrZU6F0BPLND6900O85Aas3y
-	 jBgzu8+KtBJs45lCBm9nNS7FLaYIzrP9EJCvokMf+s4w/u6dkBOMP+bh4axtfC3Tjn
-	 Rlp+VqGKDrc76Pe3RhchShv55nndQJN1qB41iOvQV+rdX9QSR/LjB3YC72/oKA3sle
-	 mTcNRY+MyvFWB54ll1CbW8HUkutyzfalLssTe1pI7onwgU5hQznTIJUF/XnTGU3a4E
-	 b1zlhSiPMgbjQ==
+	b=BeqHOdq7yfZ1RDQmxOtkkx6t6nPbIAUd130b16pAdM8H8l2EgvsVrgAYVV7xGxAUr
+	 DGN4kjM2yczgnuhxmGbUnHLqIFtsCs8N/bl40pSr5mLAvow3aJgF70vt8DGjGUtA/X
+	 P+HL2BG5kw7wmP5Q0D7cqusRmFai+c7o/DCECeI/jQCRR0E+lCQ5oS1+cIDK3D9Xde
+	 blwmOAnk98BBp3BFCo47f90hlW1APVg6i/8HCUk4ZsRFjM+Yic195gI6jasLsTiB/d
+	 v2Q6TQEo9bupOSO6qngQrhPtc6CLbcYRN145DzGlr6AZTe8imNKJngA6j9Iao6iI5S
+	 g//31JcYf3OkA==
 Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id B19A0240040D; Mon,  7 Dec 2026 13:33:58 +0000 (UTC)
+	id 59E2F240040C; Mon,  7 Dec 2026 13:34:43 +0000 (UTC)
 From: bugzilla-daemon@kernel.org
 To: linux-usb@vger.kernel.org
 Subject: [Bug 222360] igc doing double free_irq on resume causing USB to
  fail.
-Date: Mon, 07 Dec 2026 13:33:58 +0000
+Date: Mon, 07 Dec 2026 13:34:43 +0000
 X-Bugzilla-Reason: None
 X-Bugzilla-Type: changed
 X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
@@ -66,8 +66,8 @@ X-Bugzilla-Resolution:
 X-Bugzilla-Priority: P3
 X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
 X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222360-208809-bwiRnUtBn2@https.bugzilla.kernel.org/>
+X-Bugzilla-Changed-Fields: attachments.created
+Message-ID: <bug-222360-208809-yycdLTpshQ@https.bugzilla.kernel.org/>
 In-Reply-To: <bug-222360-208809@https.bugzilla.kernel.org/>
 References: <bug-222360-208809@https.bugzilla.kernel.org/>
 Content-Type: text/plain; charset="UTF-8"
@@ -86,8 +86,10 @@ MIME-Version: 1.0
 
 https://bugzilla.kernel.org/show_bug.cgi?id=3D222360
 
---- Comment #2 from Patric (pakar@imperialnet.org) ---
-error should have said kernel 7.3.7.
+--- Comment #3 from Patric (pakar@imperialnet.org) ---
+Created attachment 311696
+  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311696&action=3Dedit
+dmesg from 7.3.7 with dual call traces.
 
 --=20
 You are receiving this mail because:
