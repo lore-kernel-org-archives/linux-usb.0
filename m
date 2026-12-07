@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642754;
-	b=lfsUytYonVdxIJk9YDvebBqZP5qoa/vSm9vLUNEr+MVJHX6VSkZ+bEoG8D8WIIzEv+vF
-	 i0HEsOIqo9R+gWOX8qRrnjmsNudhOBvWnTaOHBhoXQIRhqg4jGW1X+LvCV7EV80e95hl3
-	 iHAnGLcOfLX5jOnOxSrL9TsO3BoLfU/ViKgnr36ycYld7sOVnOqXZ8RvgZ+yf1264EEXp
-	 DvFygM/DrQjvJg6OOXNnQbmz/jwbYs4UdBq0EI1pHLkQ5bMUs/DNeUf0B2gdAfc7hO4Hc
-	 RA7Xh81ow0eDXYyemL6BknYWIoCHB39To0OXKU96hZB4wgg+rUNS+ph+4Ux/bbn2QwQ==
+	t=1796642825;
+	b=g8M85Sc9pGh8ZaCHiPjOysrGP7folMs9y8p0Y/SezC9WFrAmbHyyC6nNlb+VEZ5MgmKA
+	 MsyQhreKUXYYeTlt3Jv2jWuElFdSPHQzkTrvC0+V1WbmxXa86ayMjeuRdIulExX9GmLiH
+	 54kNlKzRERIRy4QVKeu8oV/IMH+ulYRiG5KF97PcQ08irS1OY1y+EyCTGu25VNMHgzm/e
+	 7Ay7iAVDf1okcfISbhSZwGZBmjrgaPnJbWouhSElW6ZCxy37QZTziMTmRkoOWaLej5OqX
+	 fXK+BS7QUwKwchvtA/oXVVCK5BFgGPSRUJPRnTxNZz1JPHXoku4tIEV2fhEP5u4YYUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642754;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KUg/Jo0Yw0VellSUbdeRu2cKiy38cgt+HmclvPKwTss=;
-	b=K5Qm/6VFVqYEgkUOwBV+hGHewZShw0nXVwCcdUmxAoOMwIVtK9GvdTGqahjvR0yiZOG+
-	 aFtZYNVow7KxhFYpu/JvauEXrmWQycPldtdIA0V7ZlB3/38i8XvGULVuy6laMeVN9tJMe
-	 NfEVZBqJfqpKsNdovOj56lMeZjmFHNdjgp9AYCJ/LMoFrzlm+VBXxyCyPQ7rLbyEEne6h
-	 Xa/FN8aZeDLINAqM/SxFFwWAb/FASqT9asTuFEqzewsVS3S25fD70EFkLGaZ4xS8IN8xt
-	 6DFLArdJsPzULh3f8QwPRvuCqKx0zu2PVD1ekvjVgPU8mgK1Mx9MP2TQVVemlNG8LFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
+	bh=ce/WaUO2sUvi1U8x0zUlQ7Wricw4IpuaTk4yj/PK28g=;
+	b=yy+PDE6OC4IBRnBCBuPPem0dHSqNv72Ryvf10d3Rvvf/zTt2PaY3UOKX3CUwLHKSBPzs
+	 XzViMBcIDksY/sbvrDW2eYx6DvmsB/sUeS7GZLcIp1K39+RDQTSwokkFlHxr6YzXXy6rc
+	 YwCWUKLzs8Pjw9Wt4dsvwIgewKuWO8DqTqcVZ1CoXX46GmhRgfIP2rJy6/GmqSMLTmgmd
+	 NU9ILIS/ng+TtNFqVIk9p1kd5F891zmic5Z60zsUAklZkcGpsLfMUqeLjYsiUwwMj2o/S
+	 LVC/0zsgvSHCswhCQ0TAjEnjnQhWGGnSXslWVktuPZ54tUpeNuHAAlHIYIrENu5RSVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnDP+BsY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfQqNyuS;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E4B606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DED7606A31F
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DED7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnDP+BsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A3B1F00936;
-	Mon,  7 Dec 2026 11:25:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642753;
-	bh=KUg/Jo0Yw0VellSUbdeRu2cKiy38cgt+HmclvPKwTss=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SnDP+BsYhZUWv/f4PZdbOhGkN0cMnIvrOoje4xDUPIITLri4+mBUWU7AIB9HhcKn6
-	 xuSuyIQ3CzQ/ANqfgc2Pi9ggbviuiwSj/wxBadu+BYnBQrbqAkT1vzxv9wqeuaPt68
-	 pxVcZjOuo1HgOnX3sFN+reZfOZAMnTZMTYpybY7g7sX7wbYCosWD4eqDOOI6ZQQAW/
-	 +lmPXa5sPBA2t/M1W4HJ0CQGIc7cJWxf5P0/w18t5EpoIaaO/elvP0DRzM071Zu2Yl
-	 U4xTrAqZ2hE/uJlpX2bukv0WFBkyiVCskhdc4QgfXCclRghrhFBKTTnHn05j7b6JEy
-	 OiRuwD65hOzxA==
-Message-ID: <sashiko-outbox-253899@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/12] usb: dwc2: clean up old role on mode change
- during suspend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261207-dwc2-low-power-fixes-stm32-v7-9-fd6360a5950f@foss.st.com>
-References: <20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com>
- <20261207-dwc2-low-power-fixes-stm32-v7-9-fd6360a5950f@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:25:53 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfQqNyuS
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso2115279b3a.1
+        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 03:27:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796642824; x=1797247624; darn=vger.kernel.org;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ce/WaUO2sUvi1U8x0zUlQ7Wricw4IpuaTk4yj/PK28g=;
+        b=YfQqNyuSZujpLkr5al65sMhZCj5iu56B4w9dQO6Th8x7PEbwToapV1kZQrUvVVMRSn
+         ORtaZOUCkNvAUrk1fmtfWckttmJQBjCWQHojeWnzf10830y4vS0yMZLmNiZJ5A6hy4os
+         WUXvBU5Nr6bwWLZQuqHZ2ptdlStupSdR3ykXfZu8//m3FnPUoj5GrO7qQMDjO0wmva2x
+         A2dfXjn4iYHMxe77rK0cVKtK2jLdVAUsj5gBu9HwdnRMgyHYdqq1SCF5/HCaUgHMXigK
+         K6yRkOwiFujRj2fMLSUkedBHLtJr7wuvipeF5FSZ3svSlsCLosHUE6frWrdiDS2yAOS0
+         WMfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796642824; x=1797247624;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ce/WaUO2sUvi1U8x0zUlQ7Wricw4IpuaTk4yj/PK28g=;
+        b=V81WOBXxi5IAyUE7qiiKuXhvn6b2CK5JPEQST/qNDs4UgCqdBKhFO+2ZrjSwTYt1QH
+         IfIqpV93cOzOHCD/sXUpJ/83CRxpbfprrjSzm3V7N3l8b+rv5B5K/EtEGZcXrw5l+fdG
+         QpgPsXITWQJ8ByiVlZno0+SHv+RB0f2yas1XlfDskq1Q4uW1p5K1nXHHwgFzBAkZvy8E
+         /+FMI2/YpMJhpLcBTSzlUC1t0adYMsTrWz8q9r3ZqYiOn1fpMurUZ7y29+uLGCU+lhK6
+         oi0n4hXpVdCfV+hHGjC+PoaJOXwFlfhV7hTju/ATsP4nMYS6ddFsqsWYynXLksBnBLXF
+         xVMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXTc4Me7M3t/5vfCSM/vHG1TB/JoXbE8xK8IiKOzracrUimWxCRl9WxryOpfAIg4PIiLF/JLKdcg0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL9NqtbsFB6ZFJJCy6RpodV3lfBR6WUhcHeJvBo0Az+ZAumcr+
+	HOsw39FD57/a5ilRKQYuyQEoxeIvTYE0cwiakoXLuqN4hOTqozsF1fDXX8YhYDn5/iM1
+X-Gm-Gg: AZFdTZeDjGJGKBebUGD7R5Ffxh2kAxe8GgNhMUnlHuHmWsLbyGjR8dPBTXaAZsQvEjr
+	H8lXfCAnqu6enBRNaCP3404FAyK3l/vP+lGjMvSq2Sb8PXGWEaqYw2LgK7t9OcQUxmdramCKqlh
+	WXqeLAxEk3ztcKV4Vb/jwsHGlaNDmxNKYPwpqC5+scM6Gj7JdZ2asqwdpSek+aNLqiRevJ/qVJl
+	QSPHG+p5o/OeqEM7mD+En09zBDV/8EauP7FwBxwaeC8AHYHsh9ujnd4dlKsh/1yOv9Ayi0hAYcg
+	5qAXx7kJvHcno3+/Hv3Ubdx01YugL96wXWKU/MrmUpS5l6S9itXbL7LtdQXvYXiypgSgv4T9uHq
+	zy6coWN9oVl+Ngq1wcVVQv99m1f71WgWcJXumwfhEqApY1feSUqc6nLByzgcoFbncncgEHvo3NF
+	+a4gO6PNXfE/tlGicbXbsI/yRtjJwmbpFoVz0EmE4Sfp4DIubTcnsBQZqnEQapcuW+5tQ+Wu6gb
+	8GemqH2AfhVa7mgbLG2iquTpWACPVwM6DiDA+c2rxTNaU15uEbAjAtf7eGn40Wz12Cx/SX3qIQN
+	MVsZCvFT897G3cXFdxY0LCAwIcy3j0nh0sg003zs9QMEI+CKDulcH95kWiJAQGxxKOfDIrppup5
+	cVTs=
+X-Received: by 2002:a17:90b:53ce:b0:3ac:b6eb:e0de with SMTP id 98e67ed59e1d1-3b5e05490a2mr6437862a91.4.1796642824300;
+        Mon, 07 Dec 2026 03:27:04 -0800 (PST)
+Received: from [127.0.0.1] (ec2-35-88-5-137.us-west-2.compute.amazonaws.com. [35.88.5.137])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm7424665a91.2.2026.12.07.03.27.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:27:03 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: Neill Kapron <nkapron@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: f_printer: close the soft reset races with
+ the data paths
+Date: Mon, 07 Dec 2026 13:27:03 +0200
+Message-ID: <179664282351.999.17952148785051709278@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,223 +97,211 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+In-Reply-To: <179663633779.1169.4044301468421337171@gmail.com>
+References: <179663633779.1169.4044301468421337171@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] usb: dwc2: dwc2_hsotg_role_lost() breaks deferred
-  usb_ep_disable() and FIFOs
-- [Medium] usb: dwc2: dwc2_hcd_role_lost() leaves hsotg->uphy suspended
-  on role change
-- [Medium] usb: dwc2: unsynchronized repeated mode reads in
-  dwc2_resume()
-- [Medium] usb: dwc2: unreliable GINTSTS mode read in dwc2_suspend()
-  during low power
---
+usb: gadget: f_printer: close the soft reset races with the data paths
 
-commit 4b6c035a45f52f78670ae0d28af246dd160f88fe
-Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+printer_soft_reset() rewires the request lists and re-arms the endpoints from
+the control request context, while printer_write(), printer_read(),
+printer_fsync(), rx_complete() and tx_complete() work on the same requests from
+the file operations and from completion context. Nothing serialised the two,
+and the reset moved requests that were still in flight.
 
-usb: dwc2: clean up old role on mode change during suspend
+Two windows followed from that.
 
-This commit records whether the DWC2 controller was in device mode during
-dwc2_suspend() and, on resume after register loss in OTG mode, cleans up the
-previous gadget or host role via dwc2_hsotg_role_lost() or
-dwc2_hcd_role_lost() before reinitializing the new mode.
+printer_write() put the request on tx_reqs_active under dev->lock, dropped the
+lock to call usb_ep_queue(), and only then submitted. A SOFT_RESET landing in
+that window drained the request back to tx_reqs and re-enabled the endpoint,
+and the write queued it anyway: the request was then both in flight and on the
+free list, and the next write took it from tx_reqs and overwrote its DMA buffer
+with copy_from_user() while the transfer was still running.
 
-> diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-> index 1938abb4164e8..02fe26f29b977 100644
-> --- a/drivers/usb/dwc2/gadget.c
-> +++ b/drivers/usb/dwc2/gadget.c
-> @@ -4341,6 +4341,9 @@ static int dwc2_hsotg_ep_disable(struct usb_ep *ep)
->  	}
-> =20
->  	if (hsotg->op_state !=3D OTG_STATE_B_PERIPHERAL) {
-> +		/* After register loss, only software state needs cleanup. */
-> +		if (hsotg->recovering_gadget)
-> +			goto cleanup;
->  		dev_err(hsotg->dev, "%s: called in host mode?\n", __func__);
->  		return -EINVAL;
->  	}
+The reset also drained rx_reqs_active and tx_reqs_active itself.
+usb_ep_disable() completes every request still queued to the endpoint before it
+returns, but it does not wait for completion handlers that have already been
+entered. Such a handler runs after the reset has moved its request back to the
+free list, and rx_complete() then moves it on to rx_buffers, where
+printer_read() can copy from a buffer that setup_rx_reqs() has already queued
+for DMA again.
 
-[ ... ]
+Fix both by keeping the reset out of the requests it does not own:
 
-> @@ -5252,6 +5256,31 @@ int dwc2_hsotg_resume(struct dwc2_hsotg *hsotg, bo=
-ol lost)
->  	return 0;
->  }
-> =20
-> +/**
-> + * dwc2_hsotg_role_lost - drop gadget state after a role change in suspe=
-nd
-> + * @hsotg: Programming view of the DWC_otg controller
-> + *
-> + * The core came back from register loss in host mode while the gadget w=
-as
-> + * active at suspend. Disconnect the gadget and clear stale software sta=
-te
-> + * without touching the endpoint registers, which are not usable in host=
- mode.
-> + * The op_state is set to host first, so the gadget driver can't access =
-them
-> + * either from its disconnect callback (e.g. usb_ep_disable()).
-> + */
-> +void dwc2_hsotg_role_lost(struct dwc2_hsotg *hsotg)
-> +{
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&hsotg->lock, flags);
-> +	hsotg->op_state =3D OTG_STATE_A_HOST;
-> +	hsotg->recovering_gadget =3D 1;
-> +	dwc2_hsotg_disconnect(hsotg);
-> +	hsotg->recovering_gadget =3D 0;
-> +	dwc2_clear_fifo_map(hsotg);
-> +	hsotg->gadget.speed =3D USB_SPEED_UNKNOWN;
-> +	dwc2_clear_lost_state(hsotg);
-> +	spin_unlock_irqrestore(&hsotg->lock, flags);
-> +}
+  - printer_write() submits first and links the request onto tx_reqs_active
+    afterwards, under dev->lock, only if it is still unlinked. That is the
+    order setup_rx_reqs() already uses, and it means a request is on the
+    active list only once it has reached the endpoint.
 
-[Severity: Medium]
-Can deferred usb_ep_disable() calls fail and leave per-endpoint FIFO state
-stale after dwc2_hsotg_role_lost() clears recovering_gadget?
+  - printer_soft_reset() no longer drains the two active lists.
+    usb_ep_disable() already completes everything in flight, so the completion
+    handlers empty those lists themselves, and a request must not be moved
+    while the handler that owns it may still be running. The remaining
+    rewiring, current_rx_req and rx_buffers, is done under dev->lock.
 
-When the USB bus is already suspended at system suspend, dwc2_hsotg_suspend=
-()
-returns early with non-EP0 endpoints still enabled.  Gadget drivers such as
-raw_gadget only queue a disconnect event in gadget_disconnect() and call
-usb_ep_disable() later from userspace, after recovering_gadget is back to 0.
+  - printer_fsync() takes lock_printer_io. It uses tx_reqs_active as its
+    in-flight indicator, and with the request linked only after usb_ep_queue()
+    returns, a concurrent write could sit inside that call while fsync() looked
+    at an empty list. printer_poll() already takes the same mutex for the same
+    reason.
 
-That deferred dwc2_hsotg_ep_disable() then returns -EINVAL because op_state
-is OTG_STATE_A_HOST, so usb_ep_disable() in the UDC core leaves ep->enabled
-set.  After switching back to device mode, subsequent usb_ep_enable() calls
-return 0 early without enabling the hardware endpoint.
+reset_printer is set before the endpoints are disabled, so a writer that is not
+inside the queue window still backs out as before.
 
-dwc2_clear_fifo_map() also zeroes hsotg->fifo_map without resetting each
-endpoint's fifo_index and fifo_size.  A later dwc2_hsotg_ep_disable() on a
-stale endpoint can clear another active IN endpoint's bit in fifo_map and
-flush its TX FIFO.
+This is a change of request ownership rather than a lock around the reset: a
+lock alone cannot close either window, because the requests have to leave
+dev->lock for usb_ep_queue() and because completion handlers run outside it.
 
-> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-> index bb061aa52bb98..da0fc9aaacc72 100644
-> --- a/drivers/usb/dwc2/hcd.c
-> +++ b/drivers/usb/dwc2/hcd.c
-> @@ -2377,6 +2377,28 @@ int dwc2_hcd_restore(struct dwc2_hsotg *hsotg)
->  	return 0;
->  }
-> =20
-> +/**
-> + * dwc2_hcd_role_lost - drop host state after a role change in suspend
-> + * @hsotg: Programming view of the DWC_otg controller
-> + *
-> + * The core came back from register loss in device mode while the host w=
-as
-> + * active at suspend. Fail pending URBs, release VBUS and clear stale so=
-ftware
-> + * state so the host can be started again on the next role switch.
-> + */
-> +void dwc2_hcd_role_lost(struct dwc2_hsotg *hsotg)
-> +{
-> +	struct usb_hcd *hcd =3D dwc2_hsotg_to_hcd(hsotg);
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&hsotg->lock, flags);
-> +	dwc2_hcd_disconnect(hsotg, true);
-> +	dwc2_clear_lost_state(hsotg);
-> +	set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
-> +	spin_unlock_irqrestore(&hsotg->lock, flags);
-> +
-> +	dwc2_vbus_supply_exit(hsotg);
-> +}
+Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
 
-[Severity: Medium]
-Does dwc2_hcd_role_lost() leave hsotg->uphy suspended after a host-to-device
-role change?
+---
+Changes in v2:
+ - printer_write() links the request onto tx_reqs_active after usb_ep_queue()
+   returns instead of before it, so a soft reset can no longer drain a request
+   that has not been submitted yet and have the write queue it afterwards.
+ - printer_soft_reset() no longer drains rx_reqs_active or tx_reqs_active.
+   usb_ep_disable() already completes every request in flight, and moving them
+   here raced with completion handlers that had been entered but not yet run.
+ - the remaining list rewiring in printer_soft_reset() is done under dev->lock.
+ - printer_fsync() takes lock_printer_io so its in-flight check cannot miss a
+   write that is inside usb_ep_queue().
+ - the commit message says plainly that this is an ownership change, not just a
+   lock, because a lock alone does not close either window.
+ - re-run against a DEBUG_LIST and KASAN kernel: 45 s, 1,283,383 writes and
+   128,850 soft resets, no kernel complaint of any kind. v1 reports list_add
+   and list_del corruption on the same harness at 760,614 writes and 97,543
+   resets, so the window the review pointed at is exercised and stays quiet.
 
-_dwc2_hcd_suspend() suspends hsotg->uphy with usb_phy_set_suspend(uphy, tru=
-e)
-before system suspend, and dwc2_hcd_restore() pairs that with
-usb_phy_set_suspend(hsotg->uphy, false).  None of dwc2_hcd_role_lost(),
-dwc2_core_init(), or dwc2_hsotg_resume() unsuspends hsotg->uphy.
+Both points from the review hold, and neither could be closed with the lock
+alone. What changed, in the order the review raised them:
 
-When _dwc2_hcd_resume() runs afterward, it returns early in device mode,
-leaving the legacy USB PHY suspended and breaking gadget operation.
+ 1. printer_write() now submits first and links the request onto
+    tx_reqs_active afterwards, under dev->lock, and only if it is still
+    unlinked. That is the order setup_rx_reqs() already uses. A request is on
+    the active list only after it has reached the endpoint, so the reset can no
+    longer drain a request that has not been submitted yet and have the write
+    queue it anyway.
 
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index 96c4dbc0f491e..425d801a95e69 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
-> @@ -657,6 +657,7 @@ static int __maybe_unused dwc2_suspend(struct device =
-*dev)
->  		return 0;
-> =20
->  	is_device_mode =3D dwc2_is_device_mode(dwc2);
-> +	dwc2->suspended_in_device_mode =3D is_device_mode;
->  	if (is_device_mode)
->  		dwc2_hsotg_suspend(dwc2);
+ 2. printer_soft_reset() no longer drains rx_reqs_active or tx_reqs_active.
+    usb_ep_disable() completes every request still queued to the endpoint
+    before it returns, so the completion handlers empty those lists
+    themselves. Moving the requests inside the reset was what let it take a
+    request away from a completion handler that had already been entered. The
+    rest of the rewiring, current_rx_req and rx_buffers, is done under
+    dev->lock.
 
-[Severity: Medium]
-Is dwc2_is_device_mode() safe to read here if the core already entered
-hibernation or partial power down?
+ 3. fsync() had to follow: it uses tx_reqs_active to decide whether anything is
+    still in flight, so it now holds lock_printer_io like printer_poll() does.
 
-During system suspend in host mode, _dwc2_hcd_suspend() runs before
-dwc2_suspend() and may power off or clamp the core, setting hibernated or
-in_ppd.  Reading GINTSTS from an unpowered or clamped core returns 0, so
-dwc2->suspended_in_device_mode is recorded as true despite host mode.
+ drivers/usb/gadget/function/f_printer.c | 43 ++++++++++++++++++++++++++-----------------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
 
-On register-loss resume, a host-to-device transition then skips
-dwc2_hcd_role_lost() (leaving pending URBs unfailed and VBUS enabled),
-while staying in host mode spuriously runs dwc2_hsotg_role_lost().  When
-hibernated or in_ppd is set, gr_backup holds the saved mode safely.
-
-[ ... ]
-
-> @@ -757,7 +758,17 @@ static int __maybe_unused dwc2_resume(struct device =
-*dev)
->  	 * controller must be reinitialized.
->  	 */
->  	lost =3D !(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK);
-> +	role_changed =3D lost && dwc2->dr_mode =3D=3D USB_DR_MODE_OTG &&
-> +		       dwc2->suspended_in_device_mode !=3D dwc2_is_device_mode(dwc2);
->  	if (lost) {
-> +		if (role_changed) {
-> +			/* Clean up the old role before initializing the new one. */
-> +			if (dwc2->suspended_in_device_mode)
-> +				dwc2_hsotg_role_lost(dwc2);
-> +			else
-> +				dwc2_hcd_role_lost(dwc2);
-> +		}
-> +
->  		if (dwc2_is_host_mode(dwc2))
->  			ret =3D dwc2_hcd_restore(dwc2);
->  		else if (dwc2->dr_mode !=3D USB_DR_MODE_PERIPHERAL)
-
-[Severity: Medium]
-Can repeated live mode reads in dwc2_resume() take inconsistent branches if
-the OTG mode flips while recovery sleeps?
-
-dwc2_resume() reads GINTSTS three times (dwc2_is_device_mode() for
-role_changed, dwc2_is_host_mode() for host/core init, and
-dwc2_is_device_mode() for dwc2_hsotg_resume()) while global interrupts stay
-disabled and sleeping regulator or PHY calls run in between:
-
-CPU0 (dwc2_resume)                ID pin / dwc2_drd_role_sw_set()
-dwc2_is_device_mode() -> false
-dwc2_is_host_mode() -> true
-  dwc2_hcd_restore()
-    dwc2_vbus_supply_init()       (sleeps; enables VBUS)
-                                  mode flips host -> device
-    dwc2_core_init()              <-- clears GINTSTS_CONIDSTSCHNG
-    dwc2_hcd_reinit()             (sets op_state =3D OTG_STATE_A_HOST)
-dwc2_is_device_mode() -> true
-  dwc2_hsotg_resume(dwc2, true)   <-- runs with VBUS on and A_HOST state
-
-dwc2_enable_common_interrupts() clears GINTSTS with 0xffffffff before
-interrupts are enabled, so the mode change interrupt is lost.  This runs
-dwc2_hsotg_resume() with VBUS on and op_state in A_HOST (failing every
-dwc2_hsotg_ep_disable() with -EINVAL); an earlier flip skips role cleanup.
-
-Sampling the resumed mode once into a local variable (as dwc2_suspend()
-does with is_device_mode) would keep all three checks consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dwc2-low-p=
-ower-fixes-stm32-v7-0-fd6360a5950f@foss.st.com?part=3D9
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -687,18 +687,24 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+ 		if (dev->interface < 0)
+ 			goto out_disabled;
+ 
+-		list_add(&req->list, &dev->tx_reqs_active);
+-
+ 		/* here, we unlock, and only unlock, to avoid deadlock. */
+ 		spin_unlock(&dev->lock);
+ 		value = usb_ep_queue(dev->in_ep, req, GFP_ATOMIC);
+ 		spin_lock(&dev->lock);
+ 		if (value) {
+-			list_move(&req->list, &dev->tx_reqs);
++			list_add(&req->list, &dev->tx_reqs);
+ 			spin_unlock_irqrestore(&dev->lock, flags);
+ 			mutex_unlock(&dev->lock_printer_io);
+ 			return -EAGAIN;
+ 		}
++
++		/*
++		 * Only a request that reached the endpoint belongs on the
++		 * active list, and the request may already have been completed
++		 * and returned to the free list while the lock was dropped.
++		 */
++		if (list_empty(&req->list))
++			list_add(&req->list, &dev->tx_reqs_active);
+ 		if (dev->interface < 0)
+ 			goto out_disabled;
+ 	}
+@@ -728,10 +734,12 @@ printer_fsync(struct file *fd, loff_t start, loff_t end, int datasync)
+ 	int			tx_list_empty;
+ 
+ 	inode_lock(inode);
++	mutex_lock(&dev->lock_printer_io);
+ 	spin_lock_irqsave(&dev->lock, flags);
+ 
+ 	if (dev->interface < 0) {
+ 		spin_unlock_irqrestore(&dev->lock, flags);
++		mutex_unlock(&dev->lock_printer_io);
+ 		inode_unlock(inode);
+ 		return -ENODEV;
+ 	}
+@@ -744,6 +752,7 @@ printer_fsync(struct file *fd, loff_t start, loff_t end, int datasync)
+ 		wait_event_interruptible(dev->tx_flush_wait,
+ 				(likely(list_empty(&dev->tx_reqs_active))));
+ 	}
++	mutex_unlock(&dev->lock_printer_io);
+ 	inode_unlock(inode);
+ 
+ 	return 0;
+@@ -918,19 +927,31 @@ static int set_interface(struct printer_dev *dev, unsigned number)
+ static void printer_soft_reset(struct printer_dev *dev)
+ {
+ 	struct usb_request	*req;
++	unsigned long		flags;
++
++	dev->reset_printer = 1;
+ 
++	/*
++	 * usb_ep_disable() completes every request still queued to the
++	 * endpoint before it returns, so the active lists are emptied by the
++	 * completion handlers themselves.  The reset must not move those
++	 * requests: a handler that was already entered runs after this and
++	 * still owns its request, and setup_rx_reqs() or printer_write() may
++	 * have queued it again by then.
++	 */
+ 	if (usb_ep_disable(dev->in_ep))
+ 		DBG(dev, "Failed to disable USB in_ep\n");
+ 	if (usb_ep_disable(dev->out_ep))
+ 		DBG(dev, "Failed to disable USB out_ep\n");
+ 
++	spin_lock_irqsave(&dev->lock, flags);
++
+ 	if (dev->current_rx_req != NULL) {
+ 		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
+ 		dev->current_rx_req = NULL;
+ 	}
+ 	dev->current_rx_bytes = 0;
+ 	dev->current_rx_buf = NULL;
+-	dev->reset_printer = 1;
+ 
+ 	while (likely(!(list_empty(&dev->rx_buffers)))) {
+ 		req = container_of(dev->rx_buffers.next, struct usb_request,
+@@ -939,19 +960,7 @@ static void printer_soft_reset(struct printer_dev *dev)
+ 		list_add(&req->list, &dev->rx_reqs);
+ 	}
+ 
+-	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
+-		req = list_first_entry(&dev->rx_reqs_active,
+-				       struct usb_request, list);
+-		list_del_init(&req->list);
+-		list_add(&req->list, &dev->rx_reqs);
+-	}
+-
+-	while (likely(!(list_empty(&dev->tx_reqs_active)))) {
+-		req = container_of(dev->tx_reqs_active.next,
+-				struct usb_request, list);
+-		list_del_init(&req->list);
+-		list_add(&req->list, &dev->tx_reqs);
+-	}
++	spin_unlock_irqrestore(&dev->lock, flags);
+ 
+ 	if (usb_ep_enable(dev->in_ep))
+ 		DBG(dev, "Failed to enable USB in_ep\n");
+-- 
+2.43.0
