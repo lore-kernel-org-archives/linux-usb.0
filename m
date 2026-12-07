@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680929;
-	b=SXETX3LZon2eDRCB1C3Cbdd8xmiGbwGy+29d1YVSkmePKYsJERBb5yV2pqg7KKYEXrQq
-	 cDQ9XIPNM8TNfo5zXA/g4DDYSOjmp53jTH//ltHvRxNpjQSpyCLSQ/sgyWEW43PX7Ucj9
-	 nJi4ZB8N739m2bY7mqV6A/K3jJpiKrxWR+iHprJ8b5mGJRA/z/G6pNQj7dqOQDeen+1QG
-	 yKsTphxdC0Zqh+r27pRjHwrhes2Edi4wsEeK+Jeqi1K1nQksXcLV1x9zu0EkofXk0xyF0
-	 tmHgQBv4Kh7h2zmuJS++WzQTASeKRK6iDfIpttogmnLavXxmHd3R2nA3T/vjnWmy/iA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680929;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lpe+dfagStVXo0CD8j02PsQ/vJicTC1EXeNw6KE03Uc=;
-	b=3zUHO8kP/gjZbNF7Ctrvl2/xMKyrshAVLDJbN531Yn3ryOu5zk9r8BaZACnup0xlM8m0
-	 U5dAXq0jDNpYIldRxY9ifvk+hMJRadiTc4Z7wEYdzAmPa7TLY5lMZD/yMUGvzDeBWJVST
-	 /vpRrtQPP51u7Gx6rzB5yybjkaRlM7TR6RSyaaPmUMuN4HpYzSsesA7mF5tHDecx3nvPn
-	 n99cYujIgajhMUSFNkdIld2wNEelAbFI6NlHJ5M9XyctGbvdoFPP0gxTc6dzASAW5WWo4
-	 OTb0ZfINTX9qJY73zuKHu3eFUxY/eM73zbtn780Kf+nM0qGPPFWmcs83wj1V8JxiNmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGxeneOO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796681563;
+	b=ZZt5P0AwW1QeG3hpfMblx8KrrqXEFk9U+Pyr5zm89JJb8k5o3TsNQbY0uO+c1o14whFG
+	 UNbV98NavhkWGzsumiHhUy7XQ2b6FTf2/zyS8Hi0tmrl2X06OU028yNARI5b2pExvrJux
+	 jsKRlx25mYeVU69Cas73fb7KCZwwI/YDyrova0cUSV9owSjazv8e2P+krRuJFhVBEcAOg
+	 R53DwDn4cmrKkJxtAAYE8JasSRQAhDm1BsbEvd14bhu1kF0FLqEjT0Ey+IvarVQVzDbVC
+	 GcCE5EEFFdu8PXS6uQPfWL3mbDPILzd3ZRQ3cC9H+FoQKZuE+Ayx65KPe3dc3Bhjv0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681563;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
+	b=XNWA698rZ8TIbfAzetYuWtcv9cN37usafeCk6ywgvds7KfeTnlFMaDbzCOiCpEF6fqoD
+	 XojXAP+/qsiZCN/thi/vrF6+TIlea9ruj9pm3TUo6NOunb14vaU3m9XNRppbx2qzviX3i
+	 sl24eT09jQOGcqrPpU38FA446SKrR1PwsAoPyADnNAhHZ5YFsj/VlxOPl8NtaVYxh4xVp
+	 0YLg1zBoYTopEpDnAkdYzpEcX2sb6oohYIcA2XaYXRv088wlikfWLiq1bY6OvZJrUStrQ
+	 tNQZw6G4BhuHsIV3u15ksIUjB6KfgxSBglQvrXVrvcP//16SYgh8tNb/cddIrHrAagA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB75606A31D;
+	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796681562;
+	b=W6uO8K1MJdownBxnXdlHZLTJuKOeKvgXeCjsydl+sWFOXpi3NzcLzGT3Eo07Fqldcw2W
+	 xL2AQFSHu8Fb3Tz3qVT9kY6WwTSqbnKBgi3Er8SAVACcVva1A1MGyrwYWEPy+5YW7saGS
+	 BpsffXxLNn7HO8w6NK6bq0InfNUss6a/glIHQaDX/ztqXNiVLmS3QryiPbcEVboua3yct
+	 Tk4c+zMK5Dopftc88lfjwHSffoB9w1ctwdYNXZw810Xanlc/1e15ru35XQasB7QDsuP+9
+	 a1VOPBCwIUdf02d92PRvX4tFnmf83Wq+KArl+RH1rWT0pBtvvJHVkF93FYCvVCf+a2Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796681562;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
+	b=Q2Vcbe0Dd97Z80Xq6V3z0KqUvFZLjSpuyUZY+RSrIFFz4rX2TOrwLACL+3IxIBgSyRq1
+	 5g9zlyoFrwtNTzVBNEVJv/Km6E981211a3FQLrArrndrMhQurm5gehcejsGNxnnlIBr3z
+	 YYQgsgDewy3dPpc/gLAfdmFgEtJZz3cRWwLGiA+FZJLtzQRsPUmcQ2GGa/xWtNlga/o2q
+	 T8H+CTstxsH8F0CbNeLFJptAkSMArUk+mxo8QXMj2L/CdGBYVirl7oquOwrNudYZUM6hm
+	 Sa3Z0vn3RXF8xNYm1RLWVnHurEvgjGEfJO7Wa8hlKzZMx7Oj5izeZRB2IMVpG/3vfQQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11EC606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 22:02:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGxeneOO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C441F0093B;
-	Mon,  7 Dec 2026 22:02:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F9711F00936;
+	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680928;
-	bh=lpe+dfagStVXo0CD8j02PsQ/vJicTC1EXeNw6KE03Uc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IGxeneOOTu1gfsnLAUSW40WQU+NYTQatqyoPR5i6y0XWY5WNPB6ruriS5oMUdxcRc
-	 fLFcTDotKfH6XjOr0jNIzRcAmKEYVCXmU7xvJY7FRKCdz066cDJQTQyRbLI8Plof2K
-	 tTeWhOg3Nhc8Ax/iWMkUBWRnTF78oCFO01eTcZzk9DLJ6/AxZe/lVjsa3kn35cWdBK
-	 0hE2z4J4uERLtwsqndCqXg39Gyaqvn8Q+sO6Gu+bqvZCXG2UqsZcPC/3ICT1DEA8a9
-	 RVOcDxEoAlqSfgr2CQDCz9k1p2yL6p9wf39/smcpy5yUfGYG1MTrH24EJop8Lf3azS
-	 IGns/QLbh7X6g==
-Message-ID: <sashiko-outbox-255230@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: dwc3: Add description for skip-phy-init property
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krishna Kurapati" <krishna.kurapati@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261208-fix-kernel-doc-v1-1-01f96697ef63@oss.qualcomm.com>
-References: <20261208-fix-kernel-doc-v1-1-01f96697ef63@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:02:08 +0000
+	s=k20260515; t=1796681562;
+	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XqLQwUJ5ullV71LJdXzYaX61izvCdGnBODwwN+mBzBIaomxV0YdlAjkCgrwP9kcto
+	 NtfyUkBgSzU7jDUmZD0vJ4ITd5gtaBdcxxFHg75ha+mkN/J5R669YUspIL8qCr5eqi
+	 cNx7w3HGWP57Sz8j1XMiRPqbPyIQNzO1WSAIo4gN0QIVKsZgfrwI6gWuqNgc7zyyBz
+	 gkLJBWLZZYqSB9aHQ502y6fXdVbPDLVaJIVrhoTXzcfpBAIZQDHxVKidxROluIHhC6
+	 YpHaaza4rnQ+iQbH6WrmjOdGStSkNJtPdzKcYQFUYHY4atZR+oV8lwbmw6wDov+vVZ
+	 9635tFltTznVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 90BE941335;
+	Mon,  7 Dec 2026 22:12:41 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 16:12:39 -0600
+Subject: [PATCH net] net: usb: smsc95xx: check for a full RX header in each
+ loop iteration
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,41 +82,83 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFcvF2sC/yWMQQqDMBQFryJvbeAngqFeRVwk6df+KqkkWgri3
+ Zva5QzMHMichDO66kDit2R5xQK6rhAeLk6s5F4YhkyrDVk1+31Si75ZrZzzZEPjqSGHEqyJR/l
+ csx6RNwx/mXf/5LD9NjjPL/2+3qdzAAAA
+X-Change-ID: 20261207-kbug-l1971-aab07c3b030a
+To: Steve Glendinning <steve.glendinning@shawell.net>, 
+ UNGLinuxDriver@microchip.com
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796681560; l=1600;
+ i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
+ bh=QkYEdlDGbC4YA/Fj2pxg5alGztFk14QplPg9iPQgn1w=;
+ b=RcKrgWcmDxH0WAVjBYb+hhuqd9EadJNhKvndEGbvhjm1njVJMtG7VJzqR1i5FfNR15h2Sd3eh
+ EvhXrKhGsykAchdlufDD8yoVkoYlAFY14bjlPiwdzZmUI88ijHrNZml
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
+ auth_id=1645
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: dwc3: commit message misdescribes struct dwc3 kernel-doc
-  update
---
+From: Zijie Zhao <zzjas98@gmail.com>
 
-commit 8bec8aeb291f00dda0f8edfacf0ba77f964f227e
-Author: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
+read the next status word past the received data. If the length
+decoded from it is zero, no bytes are consumed and the loop spins
+forever in usbnet's softirq receive path.
 
-> usb: dwc3: Add description for skip-phy-init property
->
-> Commit [1] introduced skip_phy_init property but missed adding description
-> for the same. Document the property.
->
-> [1]: https://lore.kernel.org/all/20260914-xhci-skip-phy-init-v1-1-9c46b31=
-a5a39@oss.qualcomm.com/
->
-> Fixes: faa15cd73bf1 ("usb: dwc3: qcom: Add support to skip phy management=
- by USB core")
-> Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Check the remaining length before each header read.
 
-[Severity: Low]
-Should the commit message be updated to describe the struct dwc3 kernel-doc
-change rather than a skip-phy-init property?
+Found by a static analysis tool.
 
-This patch documents the skip_phy_init bitfield in struct dwc3 in
-drivers/usb/dwc3/core.h, not a devicetree or software property (the xHCI
-software property is xhci-skip-phy-init-quirk, and
-struct dwc3_properties.skip_phy_init was already documented).
+Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet adapter driver")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Also, instead of referring to the introducing patch via a lore URL
-(Commit [1]), the body can cite commit faa15cd73bf1 ("usb: dwc3: qcom: Add
-support to skip phy management by USB core") directly.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/usb/smsc95xx.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/usb/smsc95xx.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-fix-kernel=
--doc-v1-1-01f96697ef63@oss.qualcomm.com?part=3D1
+diff --git a/drivers/net/usb/smsc95xx.c b/drivers/net/usb/smsc95xx.c
+index 130a460c1f54..0e0d778095d5 100644
+--- a/drivers/net/usb/smsc95xx.c
++++ b/drivers/net/usb/smsc95xx.c
+@@ -1888,6 +1888,12 @@ static int smsc95xx_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+ 		unsigned char *packet;
+ 		u16 size;
+ 
++		if (unlikely(skb->len < 4 + NET_IP_ALIGN)) {
++			netif_dbg(dev, rx_err, dev->net,
++				  "short header len=%u\n", skb->len);
++			return 0;
++		}
++
+ 		header = get_unaligned_le32(skb->data);
+ 		skb_pull(skb, 4 + NET_IP_ALIGN);
+ 		packet = skb->data;
+
+---
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+change-id: 20261207-kbug-l1971-aab07c3b030a
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
