@@ -1,67 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660565;
-	b=sNJaHtfZq7m/vMAlXpkL/tOH9kFVfnw11aRU162jz/d1aC8jQo7xVu8p4T9UzOjPgS7c
-	 d/+txLU0sClC9LvB9uotPT8jTV54HfGGwwsk4bGxzuimv3Ic5Y4Gaw7qfwWrjdlFTMkSY
-	 QE948bky/yquMxn1K90k5SIzWzM9PZrJwcSPX3jx9w1c6kzyK29UDmcm+zgCtkMBRyBKS
-	 tOHxQqwvxJHrFE90BAIOk6GN23y4ftJsOJjgxy6NQliKus4Xl1nvv+yUfwVDVAqV/cmhA
-	 GFBGRxwFAatsXaKbZIYYRiU9Qr06c2ocVJmBKaR1SxYTkruKn73ob3NnIcVPnT26Tkw==
+	t=1796660691;
+	b=Z4VlkAw0SNrz92RhuqAW+/FsVmuJHOGnP1fwApdvgf/4OpiGQ6JGzcsiHxHTuxkWtVhL
+	 Db46wBdEud8FGZdQV9ZLWY23mhpGBtnkWrrC3ExwztYYw6YY8NSa8m58qxCalZqNgeGPs
+	 9suqOqUr4t3lJFcNOqSTrhuF54XHUAdjmTW8CTYE6Mm6ljFjs//oaSpIjPqKQZjKLxxrs
+	 LT7j+GOoTnyzM0XrnbBpJGOeH7ilkv7tR+j7PnADyFBcV691s6fG9LO0YzMsQjtw0SYti
+	 28WzAmcWzEwzVAr3GuOx4ck8cSzy4nHD6u6yW3/xVXdlS2G7vs6mqOlPZN4ckddjnsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660565;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=zYhyiQpbY8QRmSgx7BaZu6QkXvdNdyDdqCk2XLG1DpgUEXZ5CdpAkWNw2ctTgZDGGEFt
-	 yoMhx2G72CggcNbOZze3h+UTfCMIrLJtgUptyopxABIgEcPMBoVNY7gMFl1vgqw/yE3Kw
-	 EfXY+DdPztBQQ8y5tE5mRpB19AHqiu5RnNDNJs4lRKbXALVBwyLyAmgmrPLKh5Nscwx7M
-	 HaCjBwsCtesqaovV8414orNnnZHPND4aVilO468AuIMYMfQnD2XFLe+EBxZy2IhuzLM2X
-	 Qfq36WgpR/nzwJ3dVD3GZxvP9Ho2nbF0lBcAn14QIVhzyvOZlX4sYXRI3zdAYMZhbIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660691;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=dMbNWlYFIjspJ+EtHf27Tqi9AYutGiD/N6Igoo1y9Mk=;
+	b=2FZUGx5tuW21nZL12PopFUNmmfCN9YaWEvSFcHrP7NgXBVS9sWf0d0P6K5MU1LTZIzQW
+	 OuW9VVcTDpCpODH98wlttfjSFkWoqxv6aH+oMAO9oCFRpE7LNjzez3xOkEJA7CExJheP2
+	 wVq9ie0pQ6LQOzaayk7cCP8XnULYhXhHj3EfiKzDmSyxuWbwjh22tmP0ZOCCoWd6JfKAs
+	 QzQ72Gbc2a3D4Q/32F1fYHT3Si3VAgvSpJUVNbU0GjLZr5/rXVYYt/MzI1JqnvuRFJv5x
+	 dVv4AeWeEU9qXwgeZ30WPsFd7kzqzs14hmcbHXDmkBHr+ylL5sb9kpsYtILcAHQovFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP1XHP1O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Heyd9/C6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C36C606A31D;
-	Mon,  7 Dec 2026 16:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E9E606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 16:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP1XHP1O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C581F00936;
-	Mon,  7 Dec 2026 16:22:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Heyd9/C6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F8EB1F00936;
+	Mon,  7 Dec 2026 16:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660565;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PP1XHP1OGJvYK55WTP8B3xMAM9iUrrJDSJftAJ/eQ7bO9Z0gD6tSVXo3xnWnhBbUh
-	 6j8zGXr4WIPRpjXVl9giH0Q1ZjG+3WSzmA6b+5u/ADjXw6qyJpZ6qZTRQsQn7XJ+Av
-	 jVQ16V8xLouX8z1vn7XKlS1DAygsOgjp2l/gSABkg3BfJjeTvrBkX1fBLxy/0+ej3I
-	 CLdnvEou2XxGX2XXIDdOdvw/3uCDjZLbo6bCfwoDdLHb74JwUXXcBZDuT+mhFz972M
-	 32B4LcxbTynJAQRlM7a2II3VnBojNnefcGwCMK+F+IwHFWXLoxFoLt6l5GiK0B7eLc
-	 O/+u6q6dViLAg==
-From: netdev-bot+sinfo@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
- Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
- Liu Haijun <haijun.liu@mediatek.com>,
- Ricardo Martinez <ricardo.martinez@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>
-Subject: 
- Re: [PATCH] net: wwan: core: don't expose ports before their driver is ready
-Date: Mon, 07 Dec 2026 16:22:43 +0000
-Message-ID: <179666056374.3307.2360580433101810584@kernel.org>
-In-Reply-To: <20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com>
-References: <20261207-wwan-port-ready-v1-1-c20b8cc0182f@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796660690;
+	bh=dMbNWlYFIjspJ+EtHf27Tqi9AYutGiD/N6Igoo1y9Mk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Heyd9/C6vuYG7WmxbZFYNRkmHt0BwdJ1KnJ03jVq1cSobYwhSkly3hLy9yDxxz3fX
+	 ck6eN9Vl0yGpbVY7R4lPQLSCTfn3gNopX0XYXDS3l+vNsKxuFE5qFKzu4nA1YMcLEn
+	 GVcWLio24yZ+C3QnzAfdIANvkW9dJbOtr9/8zEaH6FnbgOFYJewvvc8obG0zOiWZzB
+	 ew4ZHuGMXNgfgF09pfgLdekprVwn8IUJm0zlsi5n4mFPLviUdW/L71FR63UvXkKk6p
+	 daxmDcRLKW5rm+GsPxP1QtNiTI0CHWdCj1Gz+XqiUqNEpkziSxSYaz2BUbWkISqYXK
+	 CYZXlh7cWlfHQ==
+Message-ID: <sashiko-outbox-254464@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: musb: mediatek: Release the usb_phy before
+ unregistering it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lorenzo Ferrari" <loreferro01@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261207152217.23218-1-loreferro01@gmail.com>
+References: <20261207152217.23218-1-loreferro01@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:24:50 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,23 +59,32 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Hi!
+> mtk_musb_probe() creates a usb_phy_generic device and takes a reference
+> to it with devm_usb_get_phy(). On removal, and on the probe error paths,
+> the device is unregistered before the reference is dropped:
+>=20
+> 1. mtk_musb_remove() unregisters the usb_phy_generic device, which
+>    frees its struct usb_phy.
+> 2. devres then calls devm_usb_phy_release(), and usb_put_phy() reads
+>    the freed usb_phy: use-after-free, then a NULL pointer dereference.
+>=20
+> Reproduced in QEMU with KASAN and a test module that registers and
+> unbinds a device laid out like mtk_musb_probe()/mtk_musb_remove():
+>=20
+>   BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0xfa/0x110
+>   Read of size 8 at addr ffff888009c9c038 by task sh/81
+>   Call Trace:
+> [ ... ]
+> Cc: stable@vger.kernel.org
+> Reported-by: Rajan Yadav <rajanyadav0307@gmail.com>
+> Link: https://lore.kernel.org/all/20261110-musb-sunxi-unbind-v1-0-d821584=
+fc4a4@gmail.com/
+> Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+> Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sashiko has reviewed this patch and found no issues.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152217.2321=
+8-1-loreferro01@gmail.com?part=3D1
