@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649317;
-	b=090AIs7danuibUv37zskFV0XKJY2oslp1UUrUW2zF0f38jgW5bybVxmc5jNT+KP4WE++
-	 Bb1cYHrwxP6AtcNtpSLO8CWZUa8+RkcysamVrakrVYx9N0cCe44FVulV+ItJGF2cwxzik
-	 jBaRVLQCeSulzSvXE1NXGS6IWQUmo+ten3s3D5jELXGEQKeCK55l+xpmonqS5ZxWGZJ/e
-	 Hu8pt6FVkqEDS9pVA3+P1iTIewYLtdr8PB9YTb8uuH1v0roDjU0P4z2UUcF5ePaxhE2fE
-	 Ay2iC+3G5hu8o1zaS+Rf6AwYV/walOaellbG1GtPkzHMflubCgati2+vO4EA54+06Ew==
+	t=1796649368;
+	b=mtPEXsmm6wvl8JG2LeUbgD37dX40bWPFVnu6w+9QajjY0LKLHONT4opoNnotsFUzwivm
+	 lVDPNcsHQD40qT30z7zHm6dprpfxQEjdFwwgKHgQX3woTSv21LT78frk8em82WCm9NZyq
+	 C7PSA4VGlXg44MubPapy+UbSjJyFzYJln4I4MRf6x+4IS8BBYCNBVc4UzVipfQMEYoCS1
+	 wFUlmScC+ByKRsNBMPXBbBmxZ5X9HGRUJfq2ctZ6JRrZUD9qU+TDFLWd4JCuB1b5uxGDb
+	 OmOnW+Isk/2NI5j6+ZJO9cUKtBP0WBxRL1z5rUL4vOGLyRDrQ7uduUpcsDug0muHW/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649317;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=/xwdsI6OtW5V4quI0+UD4Gep18CaSZ7mWR/xL71oYm8=;
-	b=qr+P17oBmaInIHCQ7m7yU/QXbS/PMhp75ElGq07oMXjHZoDfiTE4f3WwYmcBxAqJOn4P
-	 EbYAwHMRIB/uzPXaqCHnmIHMN0O85W4eUPkKmLbMpBxfL3R8QHbG2E97WScZGepOff9+L
-	 /WdngDSdhkBoDtox9nPGL6p49RXXFVWac5XEn/bY4sjo/0j4Jf7ddFQ/FJWhLYo9KQM3c
-	 4CANDTQhC/Utnqj5cr82cMzfWe1YGLT2UmfG7t9tFKaVcMpA4doLd6f8bpoO11kKcyVQ4
-	 DJOw0+oTPhZS9TqqjEJAMlhpwokcavl2m50XxcpLtlOmQKwE+4hNb7IizXAaErf/uJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649368;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2lBsf3Ry749L+3OeOXZ6HTLlUlbVHfeQM8p2roHxP/M=;
+	b=frBXpCq/N3fIQU4EM2XlWzg7jtgdkkQfFONR/LjaB5WA1H0+8JEjdDQvYfxSj1xUjdNV
+	 kRlaigwAK/a3wLX9HcDD7gOkTG75EUYJP4WNuGH6sFEiu+C071lHAchZLBKuiHinuBbzw
+	 wgDVdAIt7j4n4IfuCfc7il970afKvT2mESzURvFSe07r9p+naudZ6dzgMjxYq0mi9mkwZ
+	 ynqHq1Zp+ZqIWPz5fYUjIH97QmF1/4aTgBxx/999wP0EnyCVoRM997Y/cgIU9GFuhTpU4
+	 vu5XKh2YKCM5mIe7njgFbUoLKde7iIu3qoHYRnlbeDzctyaOQV/2P9Dl78O1Sq8PPJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RppOYJYV;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PU942y6b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F4D606A326
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F4D606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5506606A326
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 13:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RppOYJYV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796649317; x=1828185317;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=/xwdsI6OtW5V4quI0+UD4Gep18CaSZ7mWR/xL71oYm8=;
-  b=RppOYJYVP8XQKBi2RYag90lWorSEpio84Joj6hx9NQqSwTABzR+Anb/1
-   S8Yx9G/7azt6rrRb5DcgB98b+ps25TjX2F7iB6fIbhBLAQ6aPsGsDPuVm
-   hPttCrSMoicvzoqhH6JmoSxcuseyaF96Pzak6PlD7pq6VEmEgVyy49ORz
-   Pb96tZJ1ruPTIm2327ZBvhwQRcX2as8Cx3JkInxwJdMRxEmn4XMsn2zo2
-   L/0OlnxB2zf0Qph6vTFyKhZq4A2h20aP4FpJBNPS9+lrqrQgKW2M4gUrj
-   qE4mduRKB2yofjDwxFUDX/Sb5soXNUN1NLEDOxt0ZksrWDKAszdbsnQt0
-   g==;
-X-CSE-ConnectionGUID: qGnZQWjVSI+k0fm65QXOHA==
-X-CSE-MsgGUID: h2atTR3QRPObTDVIOSHYFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5567493"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5567493"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:15:17 -0800
-X-CSE-ConnectionGUID: VrV3EUEiRIG1G0aDj5H7/A==
-X-CSE-MsgGUID: EYxcTO7wS2aoYF6bmU7Iew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="16331560"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 04:47:56 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 5B6C398; Mon, 07 Dec 2026 13:47:55 +0100 (CET)
-Date: Mon, 7 Dec 2026 13:47:55 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>
-Cc: Mario Limonciello <superm1@kernel.org>, linux-usb@vger.kernel.org
-Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
- after resume on Ryzen 8700G (7.4-rc4)
-Message-ID: <20261207124755.GP953667@black.igk.intel.com>
-References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de>
- <20261207064500.GI953667@black.igk.intel.com>
- <20261207065112.GK953667@black.igk.intel.com>
- <cwxUul9-QyWbapALEU1JKw@gmx.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PU942y6b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5154E1F00936;
+	Mon,  7 Dec 2026 13:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649368;
+	bh=2lBsf3Ry749L+3OeOXZ6HTLlUlbVHfeQM8p2roHxP/M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PU942y6bP1RgYxOudVrElG6NS2OQr9eKo8D0hHPzDIf5KvPNsdHa9w2BuLNGBCchi
+	 gmoruOTqTLyN88yWsqL9LqQlu4EVBH9sg4hZHmlqjIkrNZsZBOoV6AS3yPL38i0AJ5
+	 k04OU98VyNlOJGQvLafOR/J1kmldwiJDnxpgVZ9qtL24mYhUtRqzBDNn3H1Pjqah+b
+	 737ghYrKHzkEzAx0fSdnLl8r6pEl2ZQ3w+JNBZ+C4QqN2QEtNb+d+bU8VajRPa6ke8
+	 XJwRhxMedAwSR+CGtbqJEXmqqQdXctAa5QVcX0rJ8LIrGbLY7bAK59YjGB24ee9nau
+	 rwdg7EV0HZ40Q==
+Message-ID: <sashiko-outbox-254112@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: gadget: f_uac1_legacy: fix playback_work and
+ endpoint teardown races
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261207123517.514-1-luob87709@gmail.com>
+References: <20261207123517.514-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:16:07 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,53 +59,196 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cwxUul9-QyWbapALEU1JKw@gmx.de>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] usb: gadget: f_uac1_legacy: race between usb_ep_queue() and ep
+  disable
+- [Medium] usb: f_uac1_legacy: alloc failure drains pool in
+  f_audio_out_ep_complete()
+- [Medium] usb: gadget: f_uac1_legacy: lock held across alloc in
+  f_audio_out_ep_complete()
+--
 
-On Mon, Dec 07, 2026 at 09:00:48AM +0100, Achim Löbbert wrote:
-> Hi Mika,
-> 
-> On Monday, 7. December 2026 07:51:12 CET Mika Westerberg wrote:
-> > On Mon, Dec 07, 2026 at 07:45:00AM +0100, Mika Westerberg wrote:
-> > > Yes, I checked your dmesg and at least from TB/USB4 perspective the
-> > > tunnels
-> > > are up and working and it can see GFX reading DPRX caps.
-> > > 
-> > > So I think this patch is fine to go out. We are in -rc6 so I think we can
-> > > make this one still for v7.5, let's see. I'll send it out this week.
-> > 
-> > I CC'd you another ASM thread where the problem went away with FW upgrade.
-> > Can you please check if you have FW upgrade available and if yes, if it
-> > solves the issue.
-> 
-> thanks for the info. That other thread exactly describes my issue.
-> 
-> ASM4242 FW upgrade would be part of the BIOS update, I assume. According to
-> https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-ICE-rev-10-11/
-> support#Support-Bios
-> 
-> latest BIOS F13e as of Oct 18, 2026 is already installed here because my hope 
-> was that it might fix the issue, which it did not. I also tried many 
-> combinations of BIOS settings without success before starting this thread.
-> 
-> Current ASM4242 version here seems a older as mentioned in the other thread:
-> $ cat /sys/bus/thunderbolt/devices/0-0/device_name 
-> ASM4242
-> $ cat /sys/bus/thunderbolt/devices/0-0/nvm_version 
-> 200011.240521
-> 
-> I am not aware of a possibility to update ASM4242 independently of the MoBo 
-> BIOS. Updating from unofficial sources introduces the risk to brick the board.
+commit b8f5f869c47e56ba4cfc3f8814bd55201ef54490
+Author: Bin Luo <luob87709@gmail.com>
 
-Right, I don't recommend that either.
+usb: gadget: f_uac1_legacy: fix playback_work and endpoint teardown races
 
-Sometimes it takes some time for the OEM to take the update to their BIOS
-image, sometimes the don't do it at all. If the latter happens then we do
-not have much of a choise except add the hack^Hchange to the kernel. I
-tried it on my side on Intel and that worked fine so there should be no bad
-side-effects.
+This commit adds out_ep_enabled tracking under audio->lock, disables
+out_ep and drains playback_work and queued buffers during disable,
+unbind, and free, and frees USB requests on non-requeued error paths.
+
+> diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/ga=
+dget/function/f_uac1_legacy.c
+> index 9a9e10bf4d7c8..e61874475f509 100644
+> --- a/drivers/usb/gadget/function/f_uac1_legacy.c
+> +++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+
+[ ... ]
+
+> @@ -318,43 +319,96 @@ static void f_audio_playback_work(struct work_struc=
+t *data)
+>  	f_audio_buffer_free(play_buf);
+>  }
+> =20
+> +static void f_audio_disable_out_ep(struct f_audio *audio)
+> +{
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&audio->lock, flags);
+> +	audio->out_ep_enabled =3D false;
+> +	spin_unlock_irqrestore(&audio->lock, flags);
+> +
+> +	if (audio->out_ep && audio->as_alt) {
+> +		usb_ep_disable(audio->out_ep);
+> +		audio->as_alt =3D 0;
+> +	}
+> +}
+
+[ ... ]
+
+>  static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request=
+ *req)
+>  {
+>  	struct f_audio *audio =3D req->context;
+>  	struct usb_composite_dev *cdev =3D audio->card.func.config->cdev;
+> -	struct f_audio_buf *copy_buf =3D audio->copy_buf;
+> +	struct f_audio_buf *copy_buf;
+>  	struct f_uac1_legacy_opts *opts;
+> +	unsigned long flags;
+>  	int audio_buf_size;
+> -	int err;
+> +	int err =3D 0;
+> =20
+>  	opts =3D container_of(audio->card.func.fi, struct f_uac1_legacy_opts,
+>  			    func_inst);
+>  	audio_buf_size =3D opts->audio_buf_size;
+> =20
+> -	if (!copy_buf)
+> -		return -EINVAL;
+> +	spin_lock_irqsave(&audio->lock, flags);
+> +	if (!audio->out_ep_enabled || !audio->copy_buf) {
+> +		spin_unlock_irqrestore(&audio->lock, flags);
+> +		err =3D -EINVAL;
+> +		goto free_req;
+> +	}
+> +
+> +	copy_buf =3D audio->copy_buf;
+> =20
+>  	/* Copy buffer is full, add it to the play_queue */
+>  	if (audio_buf_size - copy_buf->actual < req->actual) {
+> -		spin_lock_irq(&audio->lock);
+>  		list_add_tail(&copy_buf->list, &audio->play_queue);
+> -		spin_unlock_irq(&audio->lock);
+> +		audio->copy_buf =3D NULL;
+>  		schedule_work(&audio->playback_work);
+>  		copy_buf =3D f_audio_buffer_alloc(audio_buf_size);
+> -		if (IS_ERR(copy_buf))
+> -			return -ENOMEM;
+> +		if (IS_ERR(copy_buf)) {
+> +			spin_unlock_irqrestore(&audio->lock, flags);
+> +			err =3D PTR_ERR(copy_buf);
+> +			goto free_req;
+> +		}
+> +		audio->copy_buf =3D copy_buf;
+>  	}
+
+[Severity: Medium]
+Can a single transient allocation failure in f_audio_buffer_alloc() drain
+the entire request pool and stall playback?
+
+When copy_buf fills up, f_audio_buffer_alloc() performs an order-4
+GFP_ATOMIC allocation for the default 48000-byte audio_buf_size.  If that
+allocation fails, audio->copy_buf stays NULL while audio->out_ep_enabled
+remains true, and req is freed.
+
+Every remaining in-flight request on out_ep then hits the !audio->copy_buf
+check on completion and is also freed instead of retrying allocation or
+requeuing, leaving out_ep enabled with no queued requests until the host
+re-selects alt setting 1.
+
+> =20
+> -	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+> -	copy_buf->actual +=3D req->actual;
+> -	audio->copy_buf =3D copy_buf;
+> +	if (req->actual <=3D audio_buf_size - copy_buf->actual) {
+> +		memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+> +		copy_buf->actual +=3D req->actual;
+> +	}
+> +	spin_unlock_irqrestore(&audio->lock, flags);
+
+[Severity: Medium]
+Does holding audio->lock across schedule_work(), f_audio_buffer_alloc(),
+and memcpy() cause unnecessary IRQ-off latency and lock contention?
+
+Before this patch, audio->lock was only held around list_add_tail() on
+buffer rollover.  Now it is held with IRQs disabled across a default
+48000-byte order-4 kzalloc() and zeroing inside f_audio_buffer_alloc(), as
+well as the packet memcpy().
+
+Because schedule_work() runs before the allocation while audio->lock is
+still held, f_audio_playback_work() on another CPU immediately spins with
+IRQs disabled on audio->lock until the allocation and copy finish.
+
+Allocating the replacement buffer outside audio->lock (or keeping a spare
+buffer) and calling schedule_work() after releasing the lock would avoid
+this.
+
+> =20
+>  	err =3D usb_ep_queue(ep, req, GFP_ATOMIC);
+> -	if (err)
+> +	if (err) {
+>  		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
+> +		goto free_req;
+> +	}
+
+[Severity: High]
+Can releasing audio->lock before usb_ep_queue() race with
+f_audio_disable_out_ep() and cause a request leak or use-after-free on
+unbind?
+
+CPU0                                CPU1
+f_audio_out_ep_complete()           f_audio_disable_out_ep()
+  spin_lock_irqsave(&audio->lock)
+  /* out_ep_enabled =3D=3D true */
+  spin_unlock_irqrestore(...)
+                                      audio->out_ep_enabled =3D false
+                                      usb_ep_disable(out_ep)
+                                        ep->ops->disable(ep)
+  usb_ep_queue(ep, req, ...)
+    /* ep->enabled still true */
+    ep->ops->queue()
+      /* pre-lock check passes */
+                                          /* nuke() drains ep->queue */
+                                        ep->enabled =3D false
+                                      audio->as_alt =3D 0
+      /* appends req under lock */
+                                    ...
+                                    gadget_unbind_driver()
+                                      f_audio_free()
+                                        kfree(audio)
+                                      usb_gadget_udc_stop_locked()
+                                        udc_stop() -> nuke()
+                                          f_audio_complete(ep, req)
+                                            audio->out_ep <-- use-after-free
+
+usb_ep_disable() does not wait for already-running completion callbacks
+and clears ep->enabled only after ep->ops->disable() returns.  On
+isochronous-capable UDCs that check endpoint state before taking their
+internal lock (such as fsl_ep_queue() or ast_vhub_epn_queue()), the racing
+usb_ep_queue() passes the pre-lock check and appends req after nuke()
+completes.
+
+Because audio->as_alt is now 0, later disable and unbind calls skip
+usb_ep_disable(), leaving req stranded on ep->queue until udc_stop() runs
+after f_audio_free() has already freed audio.
+
+Separately, in f_audio_set_alt(), setting audio->out_ep_enabled =3D true
+before usb_ep_enable(out_ep) succeeds allows a racing completion from a
+prior session to copy into copy_buf even if usb_ep_enable() fails, or to
+requeue a stale request into the new alt setting 1 session.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123517.514-=
+1-luob87709@gmail.com?part=3D1
