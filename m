@@ -1,79 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625909;
-	b=iauESHmGsb7iXrkVu6PNsi178JFKSK/4/aiByulOdbSUKZzajWprZeWRsLNBcDOovdyA
-	 +t/UqslNWIx0Jpop2z08PYSKNyl2KSRk/BEn2kBr6kpOMNmN+gscqySzGamrdFrbPAsn9
-	 Ka6svyPnIXd+at+jmFUwWmkn1SZsWU9Bhrifr80LLN/NMcV0KqycONOB54KuynukWV682
-	 cToVjtla+EjRQ+HoWdMO79kMPfwQ0HZLF25b641W6H+QrMNwfmrVAavAdY2kytroF2rBm
-	 MadOBXa78Igl4qIQGgRq5HvkIU9gW6PX69xy0pyTBVp816I6Vy7bpqizDX1eQLC/VrA==
+	t=1796626182;
+	b=GnnwGlEwrhynih4rKUp7ptOM3+1bLBziscjjDNEAvRs4xA3OcPdEM0d4SlEvGDQFNCoD
+	 2hlGD5j6N5f+CtnbHRM58K/Y6pWVLRpKnItU1uS2Hzn3hOsDaF3vZECAumbq/rvdKrnAm
+	 fxKVkF/1vPLx5/CLSmDoeM+lmeblMqmTGGrtqW8uamUOBgQCYaA/OzUHd/bte+5uK28Pj
+	 SLJgqLBHkj0V463590cf7OJkfuwd9uy+AeBHS8nWfusFAO7NyMW9XT9FkIb7SUzZL+SjL
+	 jn5cTX5cLlMF65YZdifx92gjOlNlu4gMcBWTwOrxlmAg9j3+bdoqy3uVJIMn1dpz/dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626182;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=TZ/J2bGabhI38//TEAd5mBLfB0hV+jICnR6xi7MwY04=;
-	b=TYcjaJpnXtp5K5ql+n8O43i6z4QFcdBKEeLUKMmz6RxEbfcEjRDR8tbJ9PbniTVOjKb9
-	 FH26G4VMEqDchv8UAN6k94ROueWoKdq0MoMp7Xdlu3x1tmAXJyZmpacUAltulL65av4iM
-	 6UCow/mln+86FJ/7vROfdFlBueOiExcNvHyAEVtfWXfL1P7t+ZETaOq6qEeRy4RhtBJ92
-	 DN7OgQw4d5Bgeey6OTD9A+nf8eXRmXWQfQr/oSVqD3q5xPBYm2Pdi3mNosNhJlrmtV5G0
-	 +PTiMhvGIUnpjNUeyKjUJ5Mp+3q5BLF2K4kwHBCGynk41pLRFEJAXgKftlmyLdFIGhA==
+	bh=GLR8+qbALQgFqI4YdKxi8YqQx+khzl7Wci31XQp20SA=;
+	b=EIQf1uCT0yX6PVDdksQ3KSuU1muq0RHIbe/4zOrfWw4M49IO6kdFc0exG6hy4Hz5JwDk
+	 rmzSnxESKGq6dwCktxUmYhZib5LHY0AvfETMrh6akXXAu8LPAMELfp5ey3WgcMIbeqZ2D
+	 vwZzPPl2+HA/FPIms7UtneQHshNbrHILOOwvAezhcXl9tUzTC0wa6wuOQGHemELyqZR5x
+	 6xvtnCwEx+tMtel37XymADsNCCUxRq2EVSDrHtOfxYamp4/nDBlQWVUn0HqV0j0SDlHoT
+	 blBzrcB/pyVAlS4U5rhMS3R7E2Bsq6IDbpH+KXp08rWidVcL0zZbIyvwZIxVMMnkINA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDrneAzp;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=je6uZodg;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E88C606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 06:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E88C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE5C606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 06:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE5C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDrneAzp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=je6uZodg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796625909; x=1828161909;
+  t=1796626182; x=1828162182;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=TZ/J2bGabhI38//TEAd5mBLfB0hV+jICnR6xi7MwY04=;
-  b=JDrneAzpGw2xGTzM+lplqXva1WHweDyeCTeuWFBUeWF+MZPacXLUKAEb
-   5k7Bly8SpX2manvdXfZI3o/Gb3W2nsthiuVNqX+Fqaz5bjqHK1SXJouJh
-   ZmOgtdPEEjRiE6X7l+mYcI4gj2ZXXWy13xpAmwM9Ez/rKp9fMU8qPZT9U
-   JIo8lfuOJS4+WO7KPdqeXaZCZtxHzIMruqUiIYzWpIvaVlFC4kCI4LBdf
-   ywFgbsj9NF0eSWPkslR6seQPJ3065ZUeuNXx//4heGBKXCxVv9BAfW7q1
-   g0P4DKgKLMuHF/nProU2dKCkBuVXWL1r7hq9NSh+jk0p0Z9zLBSeV5TXZ
+  bh=GLR8+qbALQgFqI4YdKxi8YqQx+khzl7Wci31XQp20SA=;
+  b=je6uZodgd/JzSvc3Jtmz+n/1kXJLB8vy2dQxLS8N/nBj+aLDZf+3dCgw
+   tngZbbjQYHTPvvEr+2emhAWfeQOPOm14NO3mhx2s1ZiqmG2pQK89kDY8C
+   ralRMoszR5kPpZJkA2ppM6w3ENkCloF0uzVe+Ru9P0jCNhZy5Xe0modSE
+   VHWQQS/ALTAyleqJvXVaxak80O0quKzslbmQfsHNedfy34bUvHg1EQhGD
+   UESbSUc8QwxghoW4ADtBO+ji8mceDQ6+HrqL+8jwxQfZlgcb00l6/U+wM
+   18xBKlY7D23NMAV00EfMzwzAjjMkUPlUcvSB1BEuG5e8Q1hpXENCS2/Cy
    A==;
-X-CSE-ConnectionGUID: oP6vTrQzSH+29OWov56H8g==
-X-CSE-MsgGUID: XTO0fegMQFGJi6EsBTzbgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5414764"
+X-CSE-ConnectionGUID: X1CbDPAVQvSzjkDmn1QFsg==
+X-CSE-MsgGUID: 0pYemmgzS12w3PdZJEsNgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5428972"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5414764"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:45:08 -0800
-X-CSE-ConnectionGUID: fTae6103Q7K2yqTeF75L3Q==
-X-CSE-MsgGUID: E3morpfsSw+5f/odsOCrNg==
+   d="scan'208";a="5428972"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:49:42 -0800
+X-CSE-ConnectionGUID: Dn5V9judQ+WhvVcF5BJS1A==
+X-CSE-MsgGUID: hXPq+qfzQa2VSIAHf64uPQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="16625174"
+   d="scan'208";a="14540779"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa013.fm.intel.com with ESMTP; 06 Dec 2026 22:45:01 -0800
+  by orviesa006.jf.intel.com with ESMTP; 06 Dec 2026 22:49:40 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id AAEAA98; Mon, 07 Dec 2026 07:45:00 +0100 (CET)
-Date: Mon, 7 Dec 2026 07:45:00 +0100
+	id 4F7F398; Mon, 07 Dec 2026 07:49:38 +0100 (CET)
+Date: Mon, 7 Dec 2026 07:49:38 +0100
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>
-Cc: Mario Limonciello <superm1@kernel.org>, linux-usb@vger.kernel.org
-Subject: Re: [REGRESSION/BUG] thunderbolt: ASM4242 fails to restore DP tunnel
- after resume on Ryzen 8700G (7.4-rc4)
-Message-ID: <20261207064500.GI953667@black.igk.intel.com>
-References: <UCVQtIkrSxeOKGOgiChTpA@gmx.de>
- <8HBCiDgeTTSZCak1oDncfQ@gmx.de>
- <20261204055505.GC953667@black.igk.intel.com>
- <UY2LbMEjT0W71pDNwH4RzQ@gmx.de>
+To: Jiayi Li <lijiayi@kylinos.cn>
+Cc: Srinath Janakiraman <vjsrinath@live.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>,
+	Mario Limonciello <superm1@kernel.org>
+Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
+ tunnel never re-established
+Message-ID: <20261207064938.GJ953667@black.igk.intel.com>
+References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
+ <7373b0e9-8d9a-4baf-88dc-48209fa54a82@kylinos.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,111 +90,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <UY2LbMEjT0W71pDNwH4RzQ@gmx.de>
+In-Reply-To: <7373b0e9-8d9a-4baf-88dc-48209fa54a82@kylinos.cn>
 
 Hi,
 
-On Fri, Dec 04, 2026 at 10:19:17AM +0100, Achim Löbbert wrote:
-> On Friday, 4. December 2026 06:55:05 CET Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Thu, Dec 03, 2026 at 07:46:35PM +0100, Achim Löbbert wrote:
-> > > On Thursday, 3. Dezember 2026 18:28:10 CET Mika Westerberg wrote:
-> > > > On Thu, Dec 03, 2026 at 06:22:15PM +0100, Achim Löbbert wrote:
-> > > > > The patch does not apply for some reason, at least partly. Same result
-> > > > > for
-> > > > > gentoo git-sources (7.4-rc5) as well as on the git respository you
-> > > > > specified:
-> > > > > 
-> > > > > $ git clone https://git.kernel.org/pub/scm/linux/kernel/git/westeri/
-> > > > > thunderbolt.git
-> > > > > $ cd thunderbolt
-> > > > > $ patch -p1 --dry-run <
-> > > > > ~/work/patches/linux-usb/0002-thunderbolt-Re-plug-
-> > > > > ASM4242-DP-tunnels-once-system-r.patch
-> > > > > checking file drivers/thunderbolt/tb.c
-> > > > > Hunk #1 succeeded at 3134 (offset -32 lines).
-> > > > > Hunk #2 FAILED at 3225.
-> > > > > 1 out of 2 hunks FAILED
-> > > > > 
-> > > > > Wonder why hunk #1 succeeds and #2 fails and thought better ask before
-> > > > > strange results are generated.
-> > > > 
-> > > > You need to check out the "next" branch:
-> > > >  $ git checkout next
-> > > > 
-> > > > then apply the patch.
-> > > 
-> > > Thanks, that applies and builds now.
-> > > Testing from console without kde-plasma/wayland:
-> > > 
-> > > First 'cat mem | sudo tee /sys/power/state' resulted in: Device or
-> > > resource
-> > > busy, monitor went dark and entered power saving mode. PC stayed on. No
-> > > clue why.
-> > > 
-> > > Second try: PC fall asleep and monitor entered power saving mode. After
-> > > keypress PC resumed but screen stayed black in power saving, even after
-> > > multiple key presses and waiting for a minute.
-> > > 
-> > > In both cases I had to remotely ssh and manually active my hook script and
-> > > run it twice (pre/unbind & post/bind) to make the monitor wake up again.
-> > > Log attached.
-> > > 
-> > > DP2/status was disconnected in last case. I think it was connected with
-> > > last log yesterday.
-> > > 
-> > > [    0.000000] Linux version 7.4.0-rc5-x86_64 (root@dt8)
-> > > (x86_64-pc-linux-gnu-gcc (Gentoo 16.2.1_p20260926 p1) 16.2.1 20260926,
-> > > GNU ld (Gentoo 2.47 p1) 2.47.0) #2 SMP PREEMPT_DYNAMIC Thu Dec  3
-> > > 19:06:44 CET 2026
-> > Can you check that you are running the actual branch with the patch
-> > applied? The above and the dmesg looks like you are not.
+On Mon, Dec 07, 2026 at 09:37:41AM +0800, Jiayi Li wrote:
+> Hi Srinath,
 > 
-> Sorry too much in hurry yesterday that I didn't notice that the build took the 
-> sources from the distro. It was not enough to just cd into the git clone 
-> directory but needed to explicitly specify that on the command line:
-> $ genkernel --kerneldir=<path to git clone> --kernel-config=<my config>
+> 在 2026/12/7 03:53, Srinath Janakiraman 写道:
+> >   - USB4 host router: ASMedia ASM4242 [1b21:2425] at 0000:76:00.0,
+> >     NVM 200011.250409, software connection manager
+> Sorry I didn't post the fix in my original thread. On our board, the
+> display issue after S3 resume went away once the ASM4242 USB4 host
+> router firmware was updated from NVM 200012.250409 to 200012.250811.
 > 
-> Please check that attached new log contains the expected code.
-> In the git clone dir, make kernelversion prints 7.4.0-rc2. That' also in the 
-> dmesg 1st line now, so hopefully this is ok now.
-> 
-> On the console I ran 5 suspend resume cycles (with hook script disabled):
-> 
-> #1: Device or resource busy. Still no clue why. dmesg shows:
-> [   90.162280] ACPI: PM: Preparing to enter system sleep state S3
-> [   90.465226] [drm:mod_hdcp_process_event] [Link 0] > HDCP_CP_NOT_DESIRED
-> [   90.472301] ACPI: PM: Saving platform NVS memory
-> [   90.472513] Disabling non-boot CPUs ...
-> [   90.472515] Wakeup pending. Abort CPU freeze
-> [   90.472515] Non-boot CPUs are not disabled
-> [   90.472533] ACPI: PM: Waking up from system sleep state S3
-> 
-> #2: PC actually enters S3 sleep state and monitor enters power saving state.
->      On keypress everything wakes up and screen turns on after ~5-6 seconds.
+> Since your board is running NVM 200011.250409, it might be worth
+> checking whether MSI has an ASM4242 firmware update for your model.
 
-Yes, I checked your dmesg and at least from TB/USB4 perspective the tunnels
-are up and working and it can see GFX reading DPRX caps.
+Just noticed this, and I already forgot that we had the same issue already
+reported ;-) I'm adding Achim here as well and hoping there is a firmware
+update available to make the ASM work as other USB4 routers, and send the
+plug events.
 
-So I think this patch is fine to go out. We are in -rc6 so I think we can
-make this one still for v7.5, let's see. I'll send it out this week.
-
-> #3: as #1, Device or resource busy
-> #4: as #2, ok
-> #5: as #2, ok
-> 
-> That looks good to me, although I have no explanation which wakeup pending 
-> disturbs entering sleep. On the net I found hints how to disable some wakeups, 
-> so this seems to be a common issue which I have not investigated yet.
-> 
-> One more observation: after 1st successful suspend/resume cycle ethernet drops 
-> from 1Gbps to 100Mbps and starts lagging my remote typing on ssh connection. 
-> Not sure if this is related, but I never had that and wanted to mention it:
-> 
-> [  154.633682] Realtek Internal NBASE-T PHY r8169-0-500:00: Downshift occurred 
-> from negotiated speed 1Gbps to actual speed 100Mbps, check cabling!
-> [  154.633709] r8169 0000:05:00.0 enp5s0: Link is Up - 100Mbps/Full - flow 
-> control off
-
-Hard to say why this happens but definitely not related to tunnels.
+Then there is no need to change the kernel side.
