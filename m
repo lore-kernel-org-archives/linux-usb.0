@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636700;
-	b=3Vd+to/eA/UelBkQQhd6LDH6vCrhoe8BQKrBMXcEKwlooDsZtlOib4kQRq2NGgqQLTIs
-	 oL/WECIl0IvW4J9vlHcVJ9MLhACvkVPL7qql4dQrRmW576xV5oXvT3rnOwogSd4l9HXJ0
-	 cAsVCArea9UigPnjGbeSHcm1vkv467IjHb1RV83raNFfRvu9G9YQr33uMp3KYAQ0OQ/PC
-	 H5GBm9soUo5FPdcx9Ua3+CGJLJ4XZAw2kzXYxU4iE0qbcfGAtlP/eUEDF4gM7Hs/66oZt
-	 MEzhnmlhZMQe37iS7l8UzeYf/VbVw+boZPP0mbGkK/5J8haBW0dGfdEDDNtqG0NVQPw==
+	t=1796636895;
+	b=y91IQBnEnaqdvDF4vBEyNp35TSVCaK7irTD1HWYRHK39klgBC2YsCECkDTcdJ2LwNfH+
+	 atTiodNfRB9CfTEROvQxjabx2R/CEIWBKn4LH4yiAj2iH49OJL0NHobwr15s0dcKIwbpE
+	 aMRUmxqh8y2BDr9LzThoTrepGEhTdFzLUujZBJnK/9jdBGdwkisjOeZg0lTh7q9zNX94D
+	 2tC48nf/D+4rNZ9x1iSzyX8gWeC2FHh6lB8zK1SaiYlz2AXsj1/DsoHKeV1Pxd4flTDW3
+	 Y1d/gjAT2gd1d0JBDPe5jqodMpsiSl6iPulFF9DN5iwzAWtrrO9ONS4Tci8qEbD1IUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
-	bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
-	b=GbhDqp/PAtg6sEuH0KyPApBMmNwlTo3VyfH7ddVVnkLMoEGyhQgb5dtWODUjT3s5kbKi
-	 mrbqWe2bqH1f2LEgsatQMEmkNbOWGZ3KYi1q09dtMA4HUwX0tQg2yvgivxpBahcAJ46VE
-	 5+RjtqAUnqhfWY3sjoIDEPInITYFWmRo9tEyz1yG7V0iH5mFzMIl0F7hkLyxx/KHDu8OZ
-	 ciAfuIgqn1HAWL1izF0fR6/hAnjzab7u5ZmXsQZQ3+Ce8+jiudUywaHMdthdetg6BVuxu
-	 5f/t87aiXkf+80Qpgth6vVV6OWux4ENgOLrTqT99jcC4dnAyG8cTgtgFbeL7yaMb7yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636895;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3GKwo/NyvZHn8QweIBVym/uZvMmMv0SfElAvDTx1WKA=;
+	b=BGyrBqxrJieLV4XRH5twltGAVLXCunMxsDbSAwOZoh+IbhP1v9vNlhjhMHh/IBt7HYJ6
+	 pYGjARqiA+M0KVh3faFaWBRv7za2uubsIbDUJDSqoz0D7UM5MRN68Dil8tMhupDu2oOMn
+	 aNCGnoqWF5Mq3M1ngtt+v0IZvX5vO1u0bxojdNew3o/PaMkPVxO4C2DMrGaoY0IKvbeoN
+	 Y+m3Xv6qeoX64MX51M87d8AApW/JGvaMGR5turU01vd3Sy+XtUVM6jNkQl3+wMZTyL2kh
+	 GxQKHQWT3xjxNcw4SOSAaoPIBjiIrWCwROammWcOEecvC/BkoIwBqzGuOFFOi9JALkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSG2lOrJ;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS0aGT1G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B00606A31F
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 09:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B00606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB2F606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 09:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSG2lOrJ
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0458cc9easo31297525ad.3
-        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 01:45:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796636699; x=1797241499; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
-        b=GSG2lOrJpA41ds6Em/UojQaiGppyZhH0k4DCnVDwq8Qi7qsltzn7Hcqv+TQg2mf5B/
-         NdVk0v4Pho1ScUlV8DktKlcn9rx8XQrZ1DCfT8rVNneMdHF9aGc6spmeKMwuvvdiLETf
-         t18OE/OG4TJ0lFu1/uVh77bIEPEgQa1bstBmE+12qgTXRyN8r6RbNbut67zZ2oJy9GqZ
-         9yhlWMOHb5CRvsHJfNhgaQ/zyTx0B+nIQZTREegjg8phxY/PRLeZzRfueB+09mRA2dsQ
-         MjI7ypaWJk2eP4cBM0GDeBroTMGGN3HOp64aNNnIqfLWTvkJihlmBO9QFy3FSgFt28/Y
-         ZzRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796636699; x=1797241499;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z23+T0KUHWjv0js8a4PZ1x7YY15SvsutmPGOqXcaJk4=;
-        b=wglMWRzSH6HSBEnuWLlEwDpff99I8SeXOXmngkbkddeRbD7dEv6u+ClEt7HKf6nYBB
-         HIIhFQIsTBGAd0jIcx994/ydGm43vZ/6321msG0SYW534/494mEBgJsMjUeME3y7X/f2
-         PvJK/8LsHagxE1pP+hdibamE7J6NT4R4OmI+tMS8SO4pJzPPxTsj/KjYf+iEl3W3DiYL
-         Vv7U1r/4gOdqPjZ03IsbM3yoLKa4FyMF+cF/DAfatOFaQ6dWtYC9g4IGafTOv15YuMD1
-         rJa95egd2AhEjW0L9KHJgnKfka7EKJ7TEOUA64N8EEnB6fmWLtEdy/TM9C5ZegH3H4rJ
-         Y4dQ==
-X-Forwarded-Encrypted: i=1; AL+hErErkd/F5AHKzliD+eZU1oYZlIMFmV2qWPvobszCP+zCvTnKzcdp0oR5miSHHCE9dhR3ldrsDiw32kg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHDI6ekXy115Fti1j6wNSdM77HDoiXAxt/V9D9A4HIUbRJu0pK
-	bV753NdeJNG0yaQvi8H4C3YYQUCmNZ8EMkr/RWKV/WCPLMg5bx4/N5wKzcVUfL0iGrN3F1U=
-X-Gm-Gg: AZFdTZf8rZmEjT08drU2yDZxjBUIPVqPDQBjYtjG7UEwyS2aogtFtvy7v9h2WqBvdwi
-	AIJyhBm+hjF3n/wfmP7gdxj0mZe9jlanxDGnNS1P+fu3n/v4LbsrbPI+ffq82ILVpKzUp3YE58G
-	OkJlYwJJSteULAI9Qhp5qoqB2QA6vCTV2VJoTPbVf5D7tbzh4P4yCQsE83eKlaNePFIhXvAgr4H
-	nilNPqc/tNc3y02GuuEDzvperMrbokDB5qYez8+4NyknraGxYl6VaLCSFLTV1Kqq2ZLvu7B8zOP
-	/ZlOjdm7mOVa1yoCmU5az1pXJNG0QZ3lsl6sxhTN3Dqpn8P4SSsyqJKe/zo+1t+ArY/+1C+Izs4
-	+4ec2/fIjeHuZmNHGa2ZD7kyVo7eLgTocHCB8u0cH5aT6zm3K2AUcP6LTgIPS/4l98XOIMdsgge
-	S7Gw2BczKtChThwqYlLfdCXDP16BRPBWHMtUCcJjwHzIORpbH7unrX9NSc/I6DSuo/Zqp6Zwln8
-	jRbhPz15hiHknRpSQFUeEB84zkJBfVVmDbcByiQCybOG6cV7E2/+QgxhonopWFwgVJPy6UEbLGO
-	62t/oWR6KitnawZij6B6Kj1LDelx2hzj6oAPFGD4h8LNFdAk+ezivspPVJV2tv9imzpJnga7Tc3
-	A8iNtcIWE
-X-Received: by 2002:a17:902:e5c2:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f1b9eb5361mr102668495ad.2.1796636699526;
-        Mon, 07 Dec 2026 01:44:59 -0800 (PST)
-Received: from [127.0.0.1] (ec2-44-246-252-45.us-west-2.compute.amazonaws.com. [44.246.252.45])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79625e1sm45188895ad.57.2026.12.07.01.44.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:44:59 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,sashal@kernel.org,linux-usb@vger.kernel.org
-Subject: Re: [PATCH 6.12.y] Backport request:
- de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT
- command kref")
-Date: Mon, 07 Dec 2026 11:44:58 +0200
-Message-ID: <179663669876.947.5258262240228279531@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS0aGT1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C92C1F00936;
+	Mon,  7 Dec 2026 09:48:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636895;
+	bh=3GKwo/NyvZHn8QweIBVym/uZvMmMv0SfElAvDTx1WKA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JS0aGT1G+f0k5FvqOcscyWLz5uu7Nb0V638UTiXoWQOOqp7f/+3zzMDh4Aohw+W4O
+	 o/+1WUPKxG3blU8RJeW0oRP7akKEjBFB8Eul56zsway2slxQUiWF1BC4Zml7/cbn7d
+	 U89MW156LEEZ0JzKKBof4/nMOc0vPRXfUQyLZX52PZD0PDU2z1UQHCXQvU6koKtRLo
+	 R2CJf9/BDbgo1xEedgp9Kf4cyqTyEzNCUxf7UpStvvJmfAlPajdHJ3r0eQqbHRs8yp
+	 j0ETLaJN8k3jTrhWivqguZ49vowVk+SlVnBWyyGb1DwiUjHfuFg8E8Y1TanPzL/eQV
+	 totoE/CHqfyLg==
+Message-ID: <sashiko-outbox-253732@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] usb: dwc3: gadget: Fix spurious suspend event during
+ HS link training
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Saranya R" <saranya.r@qti.qualcomm.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261207092958.3948138-1-saranya.r@qti.qualcomm.com>
+References: <20260907101236.1543438-1-saranya.r@oss.qualcomm.com>
+ <20261207092958.3948138-1-saranya.r@qti.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:48:12 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,12 +60,119 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <179663633694.1167.1315164612529986188@gmail.com>
-References:
- <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
- <179663633694.1167.1315164612529986188@gmail.com>
 
-Confirming on linux-6.6.y as well: vanilla linux-6.6.y at 5988c32aec6c (6.6.164-g5988c32aec6c), KASAN build with dummy_hcd, a host that binds usb-storage to the BOT interface and sends a plain INQUIRY during enumeration produces the same slab-use-after-free in dummy_timer, freed in usbg_release_cmd, with refcount_warn_saturate, first report 32.58s after boot. Same stack as the 6.12.y report, fuzz=0.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] usb: dwc3: speed guard drops genuine pre-CONNECT_DONE suspend
+  events
+- [Medium] usb: dwc3: stale gadget speed bypasses suspend guard on
+  reconnect/reset
+- [Medium] usb: dwc3: dwc3_gadget_wakeup_interrupt() allows unpaired
+  resume callbacks
+- [Low] usb: dwc3: dwc3_gadget_linksts_change_interrupt() skips speed
+  guard on <2.50a
+- [Low] usb: dwc3: missing Fixes trailer for commit 4decf4060ecf
+--
 
-Ibrahim Zain <zeroxjacks@gmail.com>
+commit 3f112d8be31a8e65d8db2310bfa2cb6a70eb2787
+Author: Saranya R <saranya.r@oss.qualcomm.com>
+
+> usb: dwc3: gadget: Fix spurious suspend event during HS link training
+>
+> During HS link training, a spurious DWC3_DEVICE_EVENT_SUSPEND carrying
+> link state U3 is fired before CONNECT_DONE completes enumeration. At
+> this point gadget->speed is USB_SPEED_UNKNOWN since CONNECT_DONE has
+> not yet run. Calling dwc3_gadget_suspend_interrupt() here triggers an
+> unwanted composite_suspend, causing the charger framework to drop
+> current to 2mA and then ramp back to 500mA on every USB connection.
+>
+> Fix this by skipping suspend event processing when gadget->speed is
+> USB_SPEED_UNKNOWN. This precisely targets the pre-enumeration window
+> without affecting genuine suspend events: a real suspend at ADDRESS
+> state (required for BC1.2 compliance) only arrives after CONNECT_DONE
+> sets gadget->speed to the negotiated speed, so gadget->speed is no
+> longer UNKNOWN at that point.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Saranya R <saranya.r@oss.qualcomm.com>
+
+[Severity: Low]
+Since this addresses the pre-CONNECT_DONE suspend behavior introduced when
+commit 4decf4060ecf ("usb: dwc3: gadget: Change condition for processing
+suspend event") removed the state check on DWC3_DEVICE_EVENT_SUSPEND,
+should this include:
+
+  Fixes: 4decf4060ecf ("usb: dwc3: gadget: Change condition for processing =
+suspend event")
+
+> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> index 702cbc8475a88..db65e96470ba0 100644
+> --- a/drivers/usb/dwc3/gadget.c
+> +++ b/drivers/usb/dwc3/gadget.c
+> @@ -4627,8 +4627,18 @@ static void dwc3_gadget_interrupt(struct dwc3 *dwc,
+>  		break;
+>  	case DWC3_DEVICE_EVENT_SUSPEND:
+>  		/* It changed to be suspend event for version 2.30a and above */
+> -		if (!DWC3_VER_IS_PRIOR(DWC3, 230A))
+> -			dwc3_gadget_suspend_interrupt(dwc, event->event_info);
+> +		if (!DWC3_VER_IS_PRIOR(DWC3, 230A)) {
+> +			/*
+> +			 * A spurious U3 suspend event is fired during HS link
+> +			 * training before CONNECT_DONE sets the gadget speed.
+> +			 * Ignore it at that point to avoid triggering an unwanted
+> +			 * composite_suspend. A genuine suspend at ADDRESS state
+> +			 * (required for BC1.2 compliance) only arrives after
+> +			 * CONNECT_DONE, so gadget->speed is no longer UNKNOWN then.
+> +			 */
+> +			if (dwc->gadget->speed !=3D USB_SPEED_UNKNOWN)
+> +				dwc3_gadget_suspend_interrupt(dwc, event->event_info);
+> +		}
+>  		break;
+
+[Severity: Medium]
+Can this speed check drop genuine suspend events when a device is plugged
+into an already-suspended host or hub port?
+
+In that case the host never issues a bus reset or HS chirp, so
+dwc3_gadget_conndone_interrupt() does not run and dwc->gadget->speed stays
+USB_SPEED_UNKNOWN.  After 3 ms of bus idle, DWC3 legitimately enters U3
+and raises DWC3_DEVICE_EVENT_SUSPEND.
+
+Skipping dwc3_gadget_suspend_interrupt() prevents composite_suspend() from
+calling usb_gadget_vbus_draw(gadget, 2), violating the BC1.2 2.5 mA
+suspend limit that commit 4decf4060ecf ("usb: dwc3: gadget: Change
+condition for processing suspend event") addressed.
+
+[Severity: Medium]
+Will dwc->gadget->speed still hold a stale speed from a previous session
+during subsequent HS link training?
+
+Outside dwc3_gadget_init(), only dwc3_gadget_disconnect_interrupt() resets
+dwc->gadget->speed to USB_SPEED_UNKNOWN.  Both dwc3_gadget_reset_interrupt()
+and dwc3_gadget_soft_disconnect() leave the prior negotiated speed in place
+until the next CONNECT_DONE, so spurious U3 events there bypass this guard.
+
+[Severity: Medium]
+Does skipping dwc3_gadget_suspend_interrupt() here leave
+dwc3_gadget_wakeup_interrupt() able to deliver an unpaired resume?
+
+When DWC3 exits that pre-CONNECT_DONE U3 state and fires
+DWC3_DEVICE_EVENT_WAKEUP, dwc3_gadget_wakeup_interrupt() calls
+dwc->gadget_driver->resume() without checking dwc->suspended or
+dwc->gadget->speed.
+
+This invokes composite_resume() and changes VBUS draw without any preceding
+composite_suspend().
+
+[Severity: Low]
+Should dwc3_gadget_linksts_change_interrupt() have a matching check for
+DWC3 revisions prior to 2.50a?
+
+In dwc3_gadget_enable_irq(), revisions prior to 2.50a (including 2.30a
+through 2.49a) enable DWC3_DEVTEN_ULSTCNGEN, and
+dwc3_gadget_linksts_change_interrupt() still calls dwc3_suspend_gadget()
+unconditionally on DWC3_LINK_STATE_U2 and DWC3_LINK_STATE_U3.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207092958.3948=
+138-1-saranya.r@qti.qualcomm.com?part=3D1
