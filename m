@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679461;
-	b=MGltBWU7GQmUHnLN21YePlQ+cprN2dJqcyCIuHtI5FlHt58ZlsI0pOmGDK2Vdyntsd7o
-	 oCg6+KzF/r1LXraXqjyxEqP6mUDeVTk+CA+lIcfXdrMaaZUAoRH/CTsnSFxy5lW1NfJNM
-	 bCQGdmnNO+DpxETTLAAgd8ENmIjjbQ53ZpayVPHBUzyPEtihLz6uQGP0stUJxgEZtrj7X
-	 gpfnghMxoHjX2tjR+Ex5KNM7ZF2BfzYZM6UYy4Os6rDn0g22qMPBMHjbYdCtw+Hz+GoTq
-	 gWCuf2X21XAX8BGIPSbpE8lr0LqwnoaF8zwGNwx4MLyVVYp9HPCdXWiCXiP6nM62uHA==
+	t=1796679604;
+	b=JK1VgYRTh1+a+LHyPKCA3ebTq9BeGXxWGU5YOIFx9b1h1SoW0UtQOrvuznH/w8V6+e4d
+	 G/YnXEOJ89pj3aey8iPub0e1yK802MZRVz3h6cEgj0TO0Cb0ytFVwbOjDvo+Kt0Boid97
+	 OBCm0iBwbBkeMIinB7aCVKRXjQuygyhBUSq+55gH3fx1aoQKy04Lg7VsvQ3Iv68U5XtfF
+	 6pcc7EUPdqqnvMBKuWTDQkTFw5xL/wuW+CTMKHseoszpElfknlXpeYdJ6wacUazEmJM59
+	 vRPIbs2ZxYlrMOXcZaTKSu++8tdNc+SKqHgl1Un0iG0exkxLnXPdw+BLH24hgr2vwYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679461;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KDVCK/6AFGwsox8csOmgye3s+Bj/GPyX9kwL9xYFnjk=;
-	b=qXE6Ob/OX4oPfpLUs8Ib8rjxcC0x6Z8Nr4vYPDebny7w3SDdIDVVN4DoJmTMU6k9tZJ8
-	 VMseHl89J+mt7NNLvjGy1d68OpasPoBET6g+bA7OOAOpW8Ps1c0JURIh/rD85XAx1fI5p
-	 o5pLpP6cZGxmUZgjY4MPRLtI1NfeSM/ItPcQDAkut0q0ElGmpP4vf8ruXhHrqnH4flKbm
-	 Xz9RjtSIOOFkKVf4h8zw9rFbIXyHLcuw4TwsMSBoB+nYTYXc92rOmsiSimYtzCKvygAmo
-	 N9T0M4LNbHHHhTW7mQCKBWSKNSbB3Fryeha68K7KssKHBombPp71Zb3vn7LpFJpaWdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
+	b=nAuosp74/70X0/q/52YlVw4O60Vz+rguCsyNTQJ/8dUbi9BI7znlYw3IECXsFIZldCNE
+	 5pHiMkcdf61fgyUYwQsKSDrgwpLR8DMU92zIw3q+pUiZyr/HOYnMFC+qsLbXYH1lVNNsJ
+	 H1EY3/RaOxqjedtMIVwP5FnIR3hQCzxib5W4aAu4IvsIw6E48KEyym1ufEWxlXa5SZbaS
+	 mCVX2ymPYAdKZHxcgabRu3hUd+u35Bi3XHpZ5I3fzhQSHodyuCOPnxMluauUIgagW3aW/
+	 YLfSvRjR31pR69CpHgYb3VgjLaEGXga6XA/SixgNH2PkfGmcxNkQDRPlmkzV6CKiy7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScgdA2Sz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCpSExyu;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86244606A31C
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 21:37:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11461606A33B
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 21:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11461606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScgdA2Sz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BE3E1F00936;
-	Mon,  7 Dec 2026 21:37:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679461;
-	bh=KDVCK/6AFGwsox8csOmgye3s+Bj/GPyX9kwL9xYFnjk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ScgdA2Sz22W44MC2IHbvTu5M8WtTPUmvQa/KyvCYOv07UT/A1ykO9sVwHw9NP+oXV
-	 4yZInfHCuKFKJLq9yVBpCDc7Xi+QpxoOWJUV5ZdU+6aRDP3yE7RtGTv2ivPBuEPvtZ
-	 uqbSnPM4T5DnVFIOruO4TYE3k2n1DcKG1Cs4LHHQEEXiMAYckfZODvhHxHfz7EqIP+
-	 8kI/MlayaBK0ujx3HAqysZynkzmvLiUujElkbDWoQ1v3guclWG0PXUwP1X98oLhwi4
-	 WsffpAtFQiWt7T5QbWBzDv/A4hsaWcQkiaLKGicPznyz3BsRmZ3dqKmhMCF1VLJeei
-	 fOBONfWyefEcQ==
-Message-ID: <sashiko-outbox-255184@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] usb: dwc2: gadget: NAK OUT endpoints that have no
- request queued
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Malcolm Macdonald" <malcmacd@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261208-dwc2-gadget-fixes-v1-1-1568b806b095@gmail.com>
-References: <20261208-dwc2-gadget-fixes-v1-0-1568b806b095@gmail.com>
- <20261208-dwc2-gadget-fixes-v1-1-1568b806b095@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:37:40 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCpSExyu
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so6939932eec.1
+        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 13:40:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796679603; x=1797284403; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
+        b=OCpSExyuELSnDpy1ewlU2j4+smk04S6VUjWHlnsOBbDd+NaypvVNgw2Oy8XLi9j83f
+         NCGUCqpbgMUQnP/ay+xHURZ95R54PiXoAqL4iABHFuiI4iX2l6uSfQ45FAgJQH5K3L60
+         RY9sypGyN/5+MmwyiTqfVHJjoB8u8LtDP65/pB7vtA51OY1wPpHAFQPTTIgcG229pMKH
+         5XJBQtqm2LXOaDNa32bJp1j8qSSRNDHUhefArKJCOdhx+NMrQ7Y0RCplyL843F+fssF8
+         hJIZtMz/nABgc7h2yI1FXxeM/OKfM4+4Rc+wJ+7uWBBBaKO7qaJjbYFwzi+kAdh+ckt9
+         MIeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679603; x=1797284403;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
+        b=oREWtesvZWPkl4wLZPaL5/cfwQ7uRfGno/5lTHVdElYh+6urSyoOsH2mSrkRmtb5Nq
+         cfyN7ns+gYCu6vZH8QRI6szXMUOOTPK+bvx61dUEGY/c7vEfxzkgCpUxkdNuqaxjGdV5
+         RKe83GUG2kXFVVUAZV0TN3OB0SQ682Wmtykhry72XVoxL8YIbRE/fZsM9xoiLrvK/uyP
+         lrrM1rlPXL4CgIGk/jEiOoQj47PLVN2ReoEt3P0H0ykHMGqTVKawoHG8xS/7sTlNeGc5
+         6iyYNLignKuXICBvydUkQKCX9hQqTwTf11Ryw152qWyeZLNykb2VjJM8QtX/sF/bndMe
+         E6Eg==
+X-Forwarded-Encrypted: i=1; AL+hErFEjTboc339l3BD3JIv3wAvbv4VBEVQFqcpGLiMrNFMmAJUpsXio58OvuDYkL/RSFOkQBFKLxTJOh8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuL5scVaAQVNS6JsZX8rVBNn100hvNPXqPvPWdUmcUumC9SSd2
+	7U/8jVes5CasAA0aYZkEoDuQOrimSXlTq12M8Gq/ho6aPi+sQ8bNc5Sm
+X-Gm-Gg: AZFdTZe3jWvIhkwIljgkjs3iV7B5G4zSBHREI6W3ga1EQT65ZH5wP2D3jWk3zvPrjE5
+	tusrLI+Gh9I588JtmXk2RyONg7YLI5VqDQPIR4/PDrTbHU7qaNazJLWthip+3Ll4KCdfQUKvtSk
+	eeZH4tZ0d3dUbXi+5EGdD9+akYlKDv5vzLqtfbCM2+3EBkImfXXgG+IrZDGLy90S1EtmmhybZxU
+	zRUpwM1d+VYDNZW4lIGoi5z2nlhNTdsuPFVG02zwKWUGR/ptJcK6kKAGUfrXQdBH4896cWs+mlo
+	1Z9GxnF38bYNtnn76rbfcTNrE1RlDv52dAC6JkH5LfiMucKnt0GbgY2MdeN4qKb2f7K54kcX8TG
+	1PfcGrNUUuCbfXMua+UXCyC+iuraGHNP6zvrOBZeS+bZ8ystKaqNjZSFAN8u8qT/xFaxeCkkC3A
+	BJZXVHt3hrhxI+VPNiSipXbW/f7zyi6U3MhE2gTmkF1qc3+oSJB4/yfkwCWQISVdsGNzfXDADI5
+	DD34MLR+Tp/fP3DMx001UcYVzqNesgrG8h7qHBa/A5sNds3LxUvNq1x/eewvGHaTB9zOUqZgn7u
+	C8ObhYOqHEAW9t6pDM/aVhA71Y1xXx3SbpLNcsDmJWuzloSAUER+v+5T24LJ5ZbssVNu3wZG0wM
+	kNXVXEp72JG0AFrTd1p6NChXVjWX90RFbBouO4Sh5R4bvGidd
+X-Received: by 2002:a05:7301:907:b0:369:f291:49da with SMTP id 5a478bee46e88-3875219bfc0mr12341689eec.40.1796679603141;
+        Mon, 07 Dec 2026 13:40:03 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:5d80:1c2b:a0eb:d0c1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm52743596eec.21.2026.12.07.13.39.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:40:02 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
+Date: Mon,  7 Dec 2026 18:39:32 -0300
+Message-ID: <20261207213934.315664-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207203810.GA3287559-robh@kernel.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org> <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com> <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org> <20261207203810.GA3287559-robh@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,139 +116,33 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: dwc2: OUT endpoints left un-NAKed during giveback in
-  DDMA mode
-- [Low] usb: dwc2: redundant DXEPCTL_SNAK in dwc2_hsotg_ep_enable()
-- [Low] usb: dwc2: missing Fixes tag for commit 837e9f00bf99
---
+Hi Rob,
 
-commit 6508e8cf7bf3f6fe9831bb0e80d2149da8a876eb
-Author: Malcolm Macdonald <malcmacd@gmail.com>
+On Mon, Dec 7, 2026 at 02:38:10PM -0600, Rob Herring wrote:
+> No, Vinicius' series should be fixed. We don't want incomplete bindings
+> nor patches that don't apply because of dependencies.
 
-> usb: dwc2: gadget: NAK OUT endpoints that have no request queued
->
-> dwc2_hsotg_ep_enable() sets SNAK only for isochronous OUT endpoints,
-> and in descriptor DMA mode nothing sets it again when the last queued
-> request of an OUT endpoint completes. Such an endpoint accepts the
-> host's next packet although no buffer is programmed for it. The packet
-> stays in the RxFIFO that all OUT endpoints share, and in DMA mode
-> nothing pops it: RXFLVL stays set and every OUT endpoint, EP0 included,
-> stops until the core is reset. A USB reset from the host does not
-> clear it.
->
-> This happens whenever a function enables an OUT endpoint and queues
-> nothing for a while. u_serial queues no OUT request until its tty is
-> opened, and when the tty is closed it leaves the requests it had queued
-> and queues no more. With the gadget's tty closed, one byte written to
-> the host's ttyACM stopped the network of an ECM+ACM gadget (g_cdc), and
-> so did the 17th packet after the tty had been opened and closed once.
-> ModemManager writes such bytes by itself, as the port declares AT
-> commands.
->
-> Set SNAK on every OUT endpoint when it is enabled, and again when its
-> queue runs empty. dwc2_hsotg_start_req() already clears NAK when it
-> starts a request.
->
-> On a core without DCFG.EnDevOutNak (before 2.93a) in descriptor DMA
-> mode this still leaves a window: a packet that follows the last request
-> back to back can arrive before the driver's NAK. Buffer DMA sets NAK in
-> hardware after each OUT transfer.
->
-> Tested on an Apple A5 (iPad mini, DWC2 2.72a, out of tree) with g_cdc,
-> in buffer and descriptor DMA mode: one byte into the never-opened port
-> and 30 AT commands into a port opened and closed once are refused and
-> the link stays up (both stopped it before); refused bytes arrive once
-> the gadget opens the tty; ModemManager's probe, 200 MB of TCP each way
-> and repeated reconnects pass.
->
-> Also tested on a Raspberry Pi Zero 2 W (bcm2835 params, buffer DMA)
-> with the Raspberry Pi OS 6.18.60 kernel and an ECM+ACM configfs gadget:
-> one byte into the never-opened port stopped all host-to-device traffic
-> 7 out of 7 times without this patch (built-in driver and a rebuild of
-> the same source) and 0 out of 5 times with it. ModemManager's probe
-> alone stopped it once on the built-in driver.
->
-> This change was developed with an AI coding assistant (Anthropic's
-> Claude, run through Hermes Agent): it traced the bug, wrote the fix and
-> this changelog, and ran the tests described above on the hardware.
->
-> Signed-off-by: Malcolm Macdonald <malcmacd@gmail.com>
+Agreed. I have a revised binding that keeps the D1 fallback and
+requires CLK_BUS_OTG ("bus") for the A733. It applies on linux-phy
+next without the DTSI patches.
 
-[Severity: Low]
-This fixes a bug where enabling a non-isochronous OUT endpoint without
-DXEPCTL_SNAK hangs OUT transfers in DMA mode.  Should it carry a Fixes
-tag for the commit that removed DXEPCTL_SNAK from dwc2_hsotg_ep_enable():
+> Or maybe this is another case of needing a bus/interconnect driver to
+> manage bus clocks?
 
-  Fixes: 837e9f00bf99 ("usb: dwc2: gadget: Final fixes for BDMA ISOC")
+USB1 doesn't access the PHY0 control registers behind that gate, and
+works with the gate disabled on Alastair's OrangePi 4 Pro. PHY0 does
+need it for ISCR and PHYCTL, as Alastair measured. On D1 and A523 MUSB
+holds the OTG bus clock, while my revised A733 driver enables it for
+PHY0 from phy_init to phy_exit. I haven't found a need for a separate
+bus driver here.
 
-and possibly also for the descriptor DMA completion path:
+The binding checks and the driver build pass. I haven't tested the
+revised driver on hardware yet.
 
-  Fixes: a5c18f113150 ("usb: dwc2: gadget: Enable descriptor DMA mode")
+I'll coordinate the DTSI change with Alastair before reposting.
 
-> diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-> index 7ef704568e090..0744dcf33165c 100644
-> --- a/drivers/usb/dwc2/gadget.c
-> +++ b/drivers/usb/dwc2/gadget.c
-> @@ -1754,8 +1754,12 @@ static void dwc2_gadget_start_next_request(struct =
-dwc2_hsotg_ep *hs_ep)
->  		dwc2_hsotg_start_req(hsotg, hs_ep, hs_req, false);
->  		return;
->  	}
-> -	if (!hs_ep->isochronous)
-> +	if (!hs_ep->isochronous) {
-> +		/* Nothing queued: NAK until something is, see dwc2_hsotg_ep_enable() =
-*/
-> +		if (!dir_in && hs_ep->index)
-> +			dwc2_set_bit(hsotg, DOEPCTL(hs_ep->index), DXEPCTL_SNAK);
->  		return;
-> +	}
-
-[Severity: Medium]
-Does setting DXEPCTL_SNAK only in dwc2_gadget_start_next_request() still
-leave non-isochronous OUT endpoints un-NAKed during request completion in
-descriptor DMA mode?
-
-In dwc2_hsotg_complete_request(), the driver unmaps DMA, drops
-hsotg->lock, runs usb_gadget_giveback_request(), and only calls
-dwc2_gadget_start_next_request() after reacquiring the lock.  The same
-unlocked giveback window exists in dwc2_hsotg_process_req_feature().
-
-While that callback runs, DOEPCTL.EPENA is cleared and DOEPCTL.NAKSTS
-remains 0, even when another request is already queued.  A host OUT packet
-arriving in this window enters the shared RxFIFO with no buffer programmed
-and stops all OUT endpoints including EP0 until a core reset.
-
-Setting DXEPCTL_SNAK on OUT completion before unmapping and dropping
-hsotg->lock would close this window, since dwc2_hsotg_start_req() clears
-NAK when starting the next request.
-
-Also, the commit message implies only cores before 2.93a without
-DCFG.EnDevOutNak have a window in descriptor DMA mode, but the driver
-never defines or enables DCFG.EnDevOutNak on any core revision.
-
-[ ... ]
-
-> @@ -4295,6 +4299,15 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
->  			epctrl |=3D DXEPCTL_CNAK;
->  	}
-> =20
-> +	/*
-> +	 * An OUT endpoint must NAK while it has no request, or the core takes
-> +	 * the host's packet into the shared RxFIFO with nowhere to put it, and
-> +	 * in DMA mode that stops every OUT endpoint. dwc2_hsotg_start_req()
-> +	 * clears the NAK when it starts a request.
-> +	 */
-> +	if (!dir_in)
-> +		epctrl |=3D DXEPCTL_SNAK;
-
-[Severity: Low]
-Now that DXEPCTL_SNAK is set unconditionally for all !dir_in endpoints
-here, can the earlier epctrl |=3D DXEPCTL_SNAK in the USB_ENDPOINT_XFER_ISOC
-case of dwc2_hsotg_ep_enable() be removed?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dwc2-gadge=
-t-fixes-v1-0-1568b806b095@gmail.com?part=3D1
+Thanks,
+Vinicius
