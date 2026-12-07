@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628958;
-	b=Cv/mvrCOgGnbSqmUK7dxRawOIfJTqGW4SFnK0wSi5akmJo1IIqrIqOB5NUubmz48ojUw
-	 0qdRP0ELJNKZHB9MwYkI87tGz8ASxfBYiKONm3ywKPyeSL70FEy1FYoUpFcqVGQThGHK5
-	 2o6eoJpVqXldBpoZ/VUwxkI9dC8hmQWxFFtc+5MODe+XtRSHP+0i4RfJVIaHTlFbl9FZA
-	 wqIiJYQsuzDY0jtOJvjlSTmrsMv2jdmmuAGqGNqht5LTivGnnOIQerqW0sp6yg/FgngSo
-	 X2rBZNZK8H9ty2DsZTJDIZ+WKzcJorUc+vDpH7vOTrQhuef9KW/syl5i/puTfidlYNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628958;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=0wJGRzsnHbbf5fcEcC61L9GQdOyzqFhW9sbePtbnRc4=;
-	b=B9FFW0zpQpqVtv6cNnBRBZkcO3XtakVu+Lqhs9NlCs8FvK+BidNL1eYVPAHR3sqrJbeC
-	 L0e2Oxyntu9rtp74wVrJf0YhGvd67rObpiP1SInzrvXxJaW+aedLa3DxNOxp6iZ6Cyxdl
-	 OlbxfmiDlVV5lonXNXBoSFXZBee3u8kCNdHV/FPv7hb4E7IGLrFvGNUd3ULvM4777eRIY
-	 v+LRFmOV8DE2/WUEa/7Bk+q4IrNz13XDEoIHs0J6swMSY4quw0relnPnmhQnB3KZg52iG
-	 NEapBt6LfUvaMnbc1feU2tQjOUtFIRhwsXZZb4iJu6Xg9lak0iPbMZcwqGAxGcgxVWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=PwrfWDko;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796630125;
+	b=SIs7YyGJ94rbmfi+h9wIdnjp2YtSiHaZAMC7ba5M8Pu8xjIv8k2MVNBXs/XcWlRL7/6o
+	 wD5QaX6tfC2w1sdv3vvBW1fPvB7NRF9xQ6Dp5FZpusJNyVky4WKbCeEKAQDd9X/ZZCRbS
+	 LnDIuE5zIS38GHUCm/Kj33iS7C3t54bu6D4mZD7ROJk4RMkal9ujz6t5f0Juau++0j5Y6
+	 xp8N4TdcZelqaDboQMKDnbfFKKsW8cZ9rrj6LsfuwU3/k5AStnHL1Ynr/KnfZlyNGgHn9
+	 m6xRLng9zVMDZAiwo1tXVyho4BmK+rOgwKpCS1nQzgYI3xH+I7MfflQw4ha7Euup5qw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=YOWO8TAO3mzeRdeHpPm3BXpbiPiwwRsk5YP0PNnDA0g=;
+	b=XyC64vI2zYmDCm25qTs+Q/AQWZJMoJGQPjuQ4Ri8ZRJQ4GHJSjbUVvMw0YXOyFXXPax/
+	 u2HE4/gJqyRxMBgHngPuj8M37JmmvJcWmfKfjq2hoqnS3UjNEQNdiS9zKvwAvWGNOtb7p
+	 vFF9fneXmu4oID+s0nMr8ZoJvWl032qeK3XYWPZhu3qUkwYGBKIvzYEdw/XytT06iYJf2
+	 R2N1x541K3ynv/FYJ/JMGFNvJX9/v5SY5kCFT9OmvFpQcE1EVchMYV6kuLa3HV0MsL3Vf
+	 5dczxhh62d74u0aNbjwXoGfLltSbSIRdc05hvvfCRSbaTb50+kClBZkp4Xc7WmV9RMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2412LWg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F2D606A334
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 07:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F2D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86300606A31F
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 07:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86300606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=PwrfWDko
-DKIM-Signature: a=rsa-sha256; b=PwrfWDkoauh1j+b6i0FVWLdtXSgn6m6oJ3xK5fLOjpjZm2dw5WBmHj2P0Kf7fb+voZCVGsFdB/celsZjwsIK+jm2EBnUTY8eYdLwoStztePcpxSWwqty2uNGbCUFVJCwhb3luWeLqqCS25i3PHaWTYMuvGNJtyAP8TCDHos5gah2wrY8wR+8TgvhJlS8t8dscI76cd9OylKhlBfGMExF55/uVGjlz/kyD376bF359x+DKzSC9zEtGYxI/pK6Q4xUXnKlFM7ysIv2F4plX8/FdPL6pRu6XgrkNnk9bt1QCZvJVjkv3HNscGe23hpJNep9uErU7u65AYOPqRioyRr7vA==; s=purelymail1; d=purelymail.com; v=1; bh=aEMk6TLHoEb+QtSQJuytxynRSGay41UyAadXeoXeqbQ=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-usb@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1064070022;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 07 Dec 2026 07:35:46 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xaTGC-0000000Exu6-2gMN;
-	Mon, 07 Dec 2026 08:35:44 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Sergey Shtylyov <s.shtylyov@auroraos.dev>,  Jakub Kicinski
- <kuba@kernel.org>,  Simon Horman <horms@kernel.org>,  Paolo Abeni
- <pabeni@redhat.com>,  Andrew Lunn <andrew@lunn.ch>,  Andy Shevchenko
- <andriy.shevchenko@linux.intel.com>,  linux-usb@vger.kernel.org,
-  netdev@vger.kernel.org,  Andrew Lunn <andrew+netdev@lunn.ch>,  "David S.
- Miller" <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH] net: usb: replace GPLv2 license headers with
- SPDX-License-Identifier
-In-Reply-To: <20261206221614.307652-1-enelsonmoore@gmail.com> (Ethan
-	Nelson-Moore's message of "Sun, 6 Dec 2026 14:15:58 -0800")
-References: <20261206221614.307652-1-enelsonmoore@gmail.com>
-Date: Mon, 07 Dec 2026 08:35:44 +0100
-Message-ID: <878q21zgof.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2412LWg
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93a40a9a01aso493773385a.0
+        for <linux-usb@vger.kernel.org>; Sun, 06 Dec 2026 23:55:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796630124; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CzFmzc4JXec4xdXqloDM0SzSZVL3kDSvp1he/bpnbymCkQFzgafrw18SfPw8homMnq
+         MqpbhjQi81kHJ6NRdyPD2Ab61zW3KrmxP7VjgGpnh08CPv9r+xSAGgHI2rASqU4i9lLh
+         RKiumKXVqtfg+WA043s+Vd4qECy73BxrdxZp5IH2o7MfVp3Wt1hZNj5cs8hzB1cQyiMV
+         05ENnbnyD7kc34X/T93o7mF8TlQBl0tBs7kP7ZgT6LUvP/10aeN/yT+01xvd/qUqu3Vd
+         aBrkM6H+/2pKDkrlz/ALAaGaU60ub5pkL3ps7Dtr0zpu27UnkSTGtIZfizUo0z86tRVM
+         h1Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=YOWO8TAO3mzeRdeHpPm3BXpbiPiwwRsk5YP0PNnDA0g=;
+        fh=7Hn2cXL25EdNEUnAzrgWsoVjFGiVTQvURWVgLWnZns0=;
+        b=VPgzd+lNV46/NyF7uDscV8piigEKfztNsmiCc7wymJ+GOkNPVcg9Tc7TIa5htSKIeT
+         8T8vSt1eurG7shU2fDuVZAm3PQBPU9RMRI7Do6TJS3b592LklZXDVgilNEVnkFv2beXQ
+         EvgehEE3u6ZonfHbJEOIZDnYkKSI7VrFUZF/qKj6UN9yer/iZWLQx7LtopNcyf16VqSa
+         3kFRBQW20dOlASCgawnki3uLVe/OPzFsXQoNdSTS9hH9XsEDk9cTAGnerAn0LbdyxUBL
+         zqDqQXEeIzOzAMeWYowRf81shxGbLr+nyp2zZEXK7PK8Be9rFpzchq38VYWq845Nzcfh
+         OHuQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796630124; x=1797234924; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YOWO8TAO3mzeRdeHpPm3BXpbiPiwwRsk5YP0PNnDA0g=;
+        b=V2412LWgYrKXV7L8HzGpKwwEJ7h6snzcMQBAJ/ErwcCpv46v6EqO9SvrnfrVgPpfEL
+         pggtOVI6TrnGc5bUzvC6OlA+JL9ZJWFMBY504Jvmaqm/Uo1NinyU2TKE+i30VM/vYjHe
+         7cTANjwKHGXewQcSLh98XPmWarKUvyFbdB3qiNrPfWz7tyQPa1Rhx3fbLRI4wnWl0rbG
+         y2xdZXVBKsfCL7gk/bhUzOIM01fEaaIZKLVuGesLnZj4xKQUaIEEQdVVQZO7xoFDBjxO
+         fRMlfPLQCWZD8NZ3k2Fw2BDjv78l/iZGk6fJpsa8q1Mf8bqf1gFG5RNFTcMGLz6Q5w+N
+         C6+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796630124; x=1797234924;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YOWO8TAO3mzeRdeHpPm3BXpbiPiwwRsk5YP0PNnDA0g=;
+        b=X7K6a7H/VA7xrFVl6WhrBk7E51KwIr0oi+cWKtfEgEPfehrKWa9tk1DtdiJ+A6d8zH
+         pWzN/4H3xjCk9yv8BFFB1ZkboY8MufdIv55X2jGW3rkvBZ3K++2NJfqDGqhQ8w+NwQjQ
+         aTj0vrOmKfYNuwh9SOyucFIRJM24P+YRSGDjKfbxyFuatvSD4BrJ0MCiWVaQPrWjyPqB
+         ERaOW1VKp7CHzfSH+CdHjQsqqMqziuInf8r9z9JnEpsbVahw/rEOfeDkSRrNQN3MQrmp
+         B2+DzE5PgHew93ykUTzGG7vL+UQ7JzASl0CCxpogoHiEtS1k8HKNvKXqzZVOHQN50hRS
+         nfqA==
+X-Gm-Message-State: APuU4Z8kAwU2kvtxRkU9VHnACC4A36GUghsqa+WQ5Unmc+AbsUJEm8rc
+	neNSyfeTjtGRpVpH7NyyMGfvSbwuKv8nfCx0I6rn42WxQ/h0RGUD9A7JUyYVl3ja4khIEhOmOgW
+	wvAOaLeW2nJVsSddRIKNHyKJuFZNOZuM=
+X-Gm-Gg: AZFdTZeWo8u6CSdzlFcpJdKWHMgBELOq4gR2NpIS640yJ9lfIPNJrKYwRVJTKNeR/1v
+	AXGVtiJUgUHQhrdcdA6Ta5f7RXfrapumJIHl5lCfaGHr115jEDLGGSd0VmKF/vTIQ3wz8E7Noos
+	xG1saIJEykjnJOGz6cW+pyVdjYcGQiB5XJ45vpMzqiRB1E7dG7Lis56wcjL4MbQBW2man3Ad2Y3
+	s0dB7E7J2MB/OKwLz0OxPIOLD1tbd0XbTc8tkOK0woLdc0EY9DluYkGnS4Nn0joVyyIidonDsLJ
+	CMoVHA9+tWJ4Yey7HPzvcBSXEFJNpJS6upxyPm+Y0SLgqdKWvR5hxqXf4+xzeJr6eLgcXnIpDzI
+	luY7CCF4vo9rJwk74EJwRGkuKGoDJqTxJFwVT
+X-Received: by 2002:a05:620a:468c:b0:94a:68ac:6232 with SMTP id
+ af79cd13be357-94a721861bfmr2078081485a.1.1796630124351; Sun, 06 Dec 2026
+ 23:55:24 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 23:55:22 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 23:53:51 -0800
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -69,41 +103,52 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+From: Tasos Kozis <tasoskozis@gmail.com>
+Date: Sun, 6 Dec 2026 23:55:22 -0800
+X-Gm-Features: Aa3M54ryhERVjHD8W7Hpn84j_kRA836rYSlGizIjqCnftaNqPlcJgysg4YhZTfs
+Message-ID: <CA+ycdsQXYY-2C21e_V0hXZJ=xZ76eWx-mtsgHcu6xZXwrKBFEw@mail.gmail.com>
+Subject: [BUG follow-up] CH340G bulk-IN -EPIPE: successful local RX recovery
+ on Raspberry Pi 4
+To: johan@kernel.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
->>>>> "Ethan" == Ethan Nelson-Moore <enelsonmoore@gmail.com> writes:
+Hello,
 
- > A few files in drivers/net/usb contain GPLv2 boilerplate text in
- > their header comments. Replace this text with SPDX-License-Identifier
- > comments.
+Following up on my December 5 report about recurring CH340G bulk-IN
+STALLs on Raspberry Pi 4 (Linux 6.18.65+rpt-rpi-v8, 1a86:7523,
+endpoint 0x82), I now have hardware test results from a locally built,
+AI-assisted experimental ch341 module (rxfix-0.1).
 
- > These changes were largely scripted.
+The local approach is scoped to the selected CH340G and uses a delayed
+worker, RX URB poisoning, usb_clear_halt(), unpoisoning and RX
+resubmission, with bounded retries and lifecycle synchronization. The
+original error logging is retained.
 
- > Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
- > ---
- >  drivers/net/usb/ch9200.c | 6 +-----
- >  drivers/net/usb/dm9601.c | 5 +----
+As of December 7 at 09:52 EET:
 
-For dm0601.c:
+stalls=5
+clear_attempts=3
+clear_failures=0
+restart_submissions=3
+submit_failures=0
+data_recoveries=3
+pending=0 awaiting_data=0 exhausted=0
 
-Acked-by: Peter Korsgaard <peter@korsgaard.com>
- 
- >  #include <linux/kernel.h>
- > diff --git a/drivers/net/usb/dm9601.c b/drivers/net/usb/dm9601.c
- > index c8e0f8868210..1b42dc323124 100644
- > --- a/drivers/net/usb/dm9601.c
- > +++ b/drivers/net/usb/dm9601.c
- > @@ -1,11 +1,8 @@
- > +// SPDX-License-Identifier: GPL-2.0-only
- >  /*
- >   * Davicom DM96xx USB 10/100Mbps ethernet devices
- >   *
- >   * Peter Korsgaard <jacmet@sunsite.dk>
- > - *
- > - * This file is licensed under the terms of the GNU General Public License
- > - * version 2.  This program is licensed "as is" without any warranty of any
- > - * kind, whether express or implied.
- >   */
+The data_recoveries counter requires receipt of new non-empty RX data.
+At the first observed recovery, the userspace bridge remained active
+with its original December 5 08:30:03 start timestamp; no service
+restart occurred during that incident. The bridge currently reports
+receiving data.
 
--- 
-Bye, Peter Korsgaard
+These are preliminary results from one physical setup, not proof of
+the cause of the initial STALL, comprehensive safety validation, or a
+proposed upstream-ready patch. The STALLs still occur.
+
+Would this evidence be useful for the upstream bulk-IN recovery work
+discussed in September 2026? I would be happy to provide the local
+source diff and test material for review if useful. I would appreciate
+guidance on a supported upstream solution and possible stable
+backport.
+
+Thank you.
