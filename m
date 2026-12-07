@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675144;
-	b=zfgr9PtAPQTaazU8ZJoSwCVNH1mqj8z1J3r/D5YYfJwcYkwy69WW+TQEOTO4oQl6iLXA
-	 xFvFPH4cPelNIVqUUxxJyq8m+bma7bWtWhAQCTbEH6UcydrLv15jRzHBFk2XWoUU6cmDm
-	 o+nDBJwhTaWQyeMGRIAlTISoXQtG1N7W6J7xiFrl6GKxCZb6gqE0c51u5A19lLhOXb2i9
-	 INSZKKGxZ/6XQihLTsiExrcCV19K7hkhfasPdrvbKFbQ3e5xIckNds8+3Z0pUcfAJijcF
-	 fDMpN11ilfb6H2sD4A+UGyFH8lig2CcJHHkYMObXhnXjk2O3c08hNosbK3yFggPhA0Q==
+	t=1796675288;
+	b=IVMiz7RIlNW1NEW7NpFFXm9rYTbQ7zal4TSRPPLvqkJ2FEk9est+9BJZT8Wfc/n7iZbZ
+	 rieodhfMdc7Ls4ZjeJBj8vWTSfti70Qno3bP+/U+vQPEOIZ1gHNcf1eOlH/R13b1YO6D3
+	 mum4nzTGss6tVgfQjAHoec7HVOKGnvMSa/ZDLB1clYW/y/kvjBkZKJib7HtXy5ON3g29F
+	 xt4qvRlbIR3GCHRsdm4H1EborrE1OHP/h/0YWKGaiNNBjmG7dixUEderzKtRdR6UohWRe
+	 AwHgS+BN3UR2eyTN4WpuzLM71c5dVxlzMGDFIPcHjTnPc8oVY8hKoMcrcoogVAPZeRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675288;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1x0RgS6h+sLUh30oMO4fm4hv9jaUGGonHtE5bA8TGFc=;
-	b=jZkimq6543nhNv7i6oq0HqQT06a1UI3F/+/PRbtW7Naaf0UK08Hjrbj2lNsjiz1MGXi4
-	 IwJE5IEBPcEqeIyT7CyQaUp35zYg3EclsWUoMGcAQryirymOH3oUv2P8LSlJ5QL2LPxLP
-	 iWAii9pvvaAv4DLsJxtSUgWym9rDxiWibCwrnJdJ0pyx7EcfUVl99WvshtfpDunXulJnF
-	 ZmKiRiqfQHAY4kPwb3ytpBUMCwg4VdZw4k4n3g3FkyvvwDYXkTWZJy1yWT7uXshyeswwk
-	 Uwy5t/gEaZLBi8VzLzRcjOPAf9eLhIfwitUXdF/atJSckLuO8QDUC5NweSRhXW5CDkQ==
+	bh=G2U3awxvybKKBUgqQnG6h44QKZZVJmCK2tYIhpvWaA8=;
+	b=zA4F17w2jfNs8b3Yu1eWh+fKFafmCl+f6sixS93jIEa+duQiL4mbGAVQzFR+o9km6Ear
+	 mXT4Kc7Tu8Yuyar2s76lEdIUyg/8NgDm+hmPAlzV3I1sr/QLdUTc60xmo0BDlQGhreQW+
+	 72Mg2rYQFoKtA2QrAev0fTbOj2F6OcfO35TS2eDhWWjvoDyLAHTY0CMYYUz7ByrPhDHka
+	 Ghd6DlOmoNccfQdzH5QarGW2BzhCTp/PMwSXMKtTw/uK008MZ8/rL+KJOyUf6ALNHD74g
+	 ZEJHixGUVTzNRW48GqwEwYLhrWVF9JZkPYvf6t/ztGUGduOoGJBCcrpfZdBs9UayaHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsbDv8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKOiZije;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8AB606A31C;
-	Mon,  7 Dec 2026 20:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED511606A330;
+	Mon,  7 Dec 2026 20:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsbDv8R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B742B1F0093B;
-	Mon,  7 Dec 2026 20:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKOiZije
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DAE1F00A04;
+	Mon,  7 Dec 2026 20:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675144;
-	bh=1x0RgS6h+sLUh30oMO4fm4hv9jaUGGonHtE5bA8TGFc=;
+	s=k20260515; t=1796675287;
+	bh=G2U3awxvybKKBUgqQnG6h44QKZZVJmCK2tYIhpvWaA8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PmsbDv8RuhsDaLDRFfBiEtVmeEJ4AWeJlDNp0X51yCJYWI918BSy6MiQUmyIr1HzF
-	 vg7O+EDlSpbsM3tL0cjiQXPCwDRw4PD0jXb8Ct1SP8FRQG0WT03/rY/jBU1426wQa9
-	 FyMg3ouyfTxcknMhZIwgQBlisZTm+UWn6qpXV0ilxZkJvYkevrlpb5vOqlCvPa0A3X
-	 hRAWC25QcTzAmb1Bv1JBr/DgAA7Z9b4OZ8bWAQ8o1F4BXrXVxdoimGyyHKsXoFobwq
-	 mtXZUhQ5BL3kOmqgkWnH4lZjfbYE+rl9DJcxF7m2j1MoTSK8+YV9w6nkbZgOPkBpDy
-	 rUXh8ZndNnuGA==
-Date: Mon, 7 Dec 2026 14:25:41 -0600
+	b=gKOiZijeD/pWFHOxGYNYiGUvgxlfBOlez1PsIoQcDdFdLU62/1e/SWn0lwQyZApZO
+	 8gc3eOUs8ArT/is3FXi49jPkv0FglMZD9lSkkWFK+5y4pM5BhZUJv0/U97/N9L0uJR
+	 UQd12Xr30W8HGRi48xBkHC3ePPGRHVQYjHABRejaMdBRCAQst0fNTGB2ylgE1XPaIV
+	 nP+SDT1ZX5teTL4s/eBLlnQHRfz/xFo2GcaJT7Y0W8K7nAlyPT4RWcwxWKYscuisK/
+	 MJ8yhuhw1mFPMhz+aPC2cRGFMDz0aejzA+N/od89mF+e+O2+4DIdIpA1gYT7QBBoAc
+	 uHcMbMkDQMQcw==
+Date: Mon, 7 Dec 2026 14:28:05 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>, linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 7/9] dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add
- the T7 compatible
-Message-ID: <179667514139.3268250.5413900284116362615.robh@kernel.org>
-References: <20261129092810.146043-1-tanure@linux.com>
- <20261129092810.146043-8-tanure@linux.com>
+To: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: extcon: ptn5150: Document CON_DET
+ enable
+Message-ID: <179667528497.3277099.7381613621611338061.robh@kernel.org>
+References: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,22 +62,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129092810.146043-8-tanure@linux.com>
+In-Reply-To: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
 
 
-On Sun, 29 Nov 2026 09:28:08 +0000, Lucas Tanure wrote:
-> The Amlogic T7 has the G12A USB3 + PCIe combo PHY, but it is not
-> described, so its USB ports cannot run at SuperSpeed.
+On Sun, 29 Nov 2026 18:41:59 +0100, Marek Vasut wrote:
+> Document boolean property "nxp,con-det-enable", which selects whether the
+> CON_DET signal is output on Pin 5 of the chip. Chip default is disabled,
+> which is also the behavior when the property is not present.
 > 
-> The T7 PHY needs different settings, so it needs its own compatible. It
-> also has a second reset, for its register interface. Its USB 3 lane is
-> tuned through USB control registers outside the PHY range, so it takes
-> them as a second register range.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 > ---
->  .../phy/amlogic,g12a-usb3-pcie-phy.yaml       | 46 ++++++++++++++++++-
->  1 file changed, 44 insertions(+), 2 deletions(-)
+> Cc: Chanwoo Choi <cw00.choi@samsung.com>
+> Cc: Conor Dooley <conor+dt@kernel.org>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Cc: MyungJoo Ham <myungjoo.ham@samsung.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+> V2: No change
+> ---
+>  Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
