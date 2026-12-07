@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628510;
-	b=AETpC4RiR+dioPrOqI17vWQ6h0V7WfF6XPJ7OPlkpdR5VGf0k2kWXh/tQ8Jvo3AR0NTA
-	 f+qW2o95EI7rSPLCUUGmkpDMoy0cBOKBR6FJeCkgSr1GqHKDet3Xh2z+ZZw2ird1aBTFN
-	 SrXUR4YDK90Fw8z0YKKVRuMvx/uRPDrGF7HyuRf9nOgtcvuUUYJ3d56bTYBfoclOOl/KG
-	 +8YkBXq8GOAbOR7zHyD1Hpy7hos+NR9KQhqOfagbvZX8xng0koSrVWfdKvvb+Wlq/edSd
-	 WUwSv7Nivey2SCFp43Lt+Nm5YpFDIIMpBod/UOcTgcL20f9dR69Lt+vEBVDUrH3oAtw==
+	t=1796628958;
+	b=Cv/mvrCOgGnbSqmUK7dxRawOIfJTqGW4SFnK0wSi5akmJo1IIqrIqOB5NUubmz48ojUw
+	 0qdRP0ELJNKZHB9MwYkI87tGz8ASxfBYiKONm3ywKPyeSL70FEy1FYoUpFcqVGQThGHK5
+	 2o6eoJpVqXldBpoZ/VUwxkI9dC8hmQWxFFtc+5MODe+XtRSHP+0i4RfJVIaHTlFbl9FZA
+	 wqIiJYQsuzDY0jtOJvjlSTmrsMv2jdmmuAGqGNqht5LTivGnnOIQerqW0sp6yg/FgngSo
+	 X2rBZNZK8H9ty2DsZTJDIZ+WKzcJorUc+vDpH7vOTrQhuef9KW/syl5i/puTfidlYNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628510;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ynrfImECA/FVw3NUvmjIJ2CkKU7Qyvzt/xvx2+2+K1Y=;
-	b=sY13vG3fZ6e4PPRDljyRP3EyqUQc1zxBmchT9CXTYtxSOZsPs/sf3HabQv39nIk4GtQG
-	 jkd5lMMnOWkXdeu43BBiqmMftE6HWMKYyKgN1r3SZIM+N1zd952NayBwPmoAfpTkWP2fl
-	 PynmLgRGTXjz6pg6ihyW9ItlfcAoMd2ETOOLWe8Cr8iRURbx4df+T53SlhMqms4aSGqXo
-	 p39oLqnZVwlAmRsCP3WBO+LIE8GGJGJsg9c5X5rgpTgh8KTs6APoQgxWEKktGiTDHsgv3
-	 jz1+NwrAGjKVUcLQTPEMclOOtp09AePpYeIYe6uzV7nBScJDezt/2fum4uK3t0NVDyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628958;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=0wJGRzsnHbbf5fcEcC61L9GQdOyzqFhW9sbePtbnRc4=;
+	b=B9FFW0zpQpqVtv6cNnBRBZkcO3XtakVu+Lqhs9NlCs8FvK+BidNL1eYVPAHR3sqrJbeC
+	 L0e2Oxyntu9rtp74wVrJf0YhGvd67rObpiP1SInzrvXxJaW+aedLa3DxNOxp6iZ6Cyxdl
+	 OlbxfmiDlVV5lonXNXBoSFXZBee3u8kCNdHV/FPv7hb4E7IGLrFvGNUd3ULvM4777eRIY
+	 v+LRFmOV8DE2/WUEa/7Bk+q4IrNz13XDEoIHs0J6swMSY4quw0relnPnmhQnB3KZg52iG
+	 NEapBt6LfUvaMnbc1feU2tQjOUtFIRhwsXZZb4iJu6Xg9lak0iPbMZcwqGAxGcgxVWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkS2wNTk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=PwrfWDko;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA67606A31F
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 07:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F2D606A334
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 07:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F2D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkS2wNTk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144F31F00936;
-	Mon,  7 Dec 2026 07:28:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628509;
-	bh=ynrfImECA/FVw3NUvmjIJ2CkKU7Qyvzt/xvx2+2+K1Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KkS2wNTkHmVCL2E+ZvBpjMOG7WNSJaNqG1Tuhz6n6fpUf1ZNybvxHVh4XIKC+jHur
-	 O7KOOYxq8l2sbCySHJ7ul6iO699FmjLByJm45ORxdnqT0zkTUIiFJyPfdOmJa1g7vg
-	 13AhCnlss66ZK+P1z4tKfMElZt10r6S+A4jGqLctq/lFGdUGD/ds/qxBYE/g49KHPs
-	 gUIzjFYk3qyQBJH45MNg1jpOc7WhtTGZytrQuzPV/ZxSYeeYN9n/lARPjwDbQChX9M
-	 SgM8MdwJzy5tRum0VG9FiDEzqKNTLsjtPDJUI6+gbehGI/agPON4rElGqSqSZZXrZZ
-	 4ZRADgvFEiIUw==
-Message-ID: <sashiko-outbox-253491@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoran Wang" <wanghr2026@mail.zgclab.edu.cn>
-Cc: linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
-References: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:28:28 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=PwrfWDko
+DKIM-Signature: a=rsa-sha256; b=PwrfWDkoauh1j+b6i0FVWLdtXSgn6m6oJ3xK5fLOjpjZm2dw5WBmHj2P0Kf7fb+voZCVGsFdB/celsZjwsIK+jm2EBnUTY8eYdLwoStztePcpxSWwqty2uNGbCUFVJCwhb3luWeLqqCS25i3PHaWTYMuvGNJtyAP8TCDHos5gah2wrY8wR+8TgvhJlS8t8dscI76cd9OylKhlBfGMExF55/uVGjlz/kyD376bF359x+DKzSC9zEtGYxI/pK6Q4xUXnKlFM7ysIv2F4plX8/FdPL6pRu6XgrkNnk9bt1QCZvJVjkv3HNscGe23hpJNep9uErU7u65AYOPqRioyRr7vA==; s=purelymail1; d=purelymail.com; v=1; bh=aEMk6TLHoEb+QtSQJuytxynRSGay41UyAadXeoXeqbQ=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: linux-usb@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1064070022;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 07 Dec 2026 07:35:46 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xaTGC-0000000Exu6-2gMN;
+	Mon, 07 Dec 2026 08:35:44 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Sergey Shtylyov <s.shtylyov@auroraos.dev>,  Jakub Kicinski
+ <kuba@kernel.org>,  Simon Horman <horms@kernel.org>,  Paolo Abeni
+ <pabeni@redhat.com>,  Andrew Lunn <andrew@lunn.ch>,  Andy Shevchenko
+ <andriy.shevchenko@linux.intel.com>,  linux-usb@vger.kernel.org,
+  netdev@vger.kernel.org,  Andrew Lunn <andrew+netdev@lunn.ch>,  "David S.
+ Miller" <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH] net: usb: replace GPLv2 license headers with
+ SPDX-License-Identifier
+In-Reply-To: <20261206221614.307652-1-enelsonmoore@gmail.com> (Ethan
+	Nelson-Moore's message of "Sun, 6 Dec 2026 14:15:58 -0800")
+References: <20261206221614.307652-1-enelsonmoore@gmail.com>
+Date: Mon, 07 Dec 2026 08:35:44 +0100
+Message-ID: <878q21zgof.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,100 +68,42 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: dwc3: meson-g12a: vbus disable in remove() races with
-  OTG IRQ thread
-- [Medium] usb: dwc3: meson-g12a: vbus leaked on remove() in peripheral
-  dr_mode
---
+>>>>> "Ethan" == Ethan Nelson-Moore <enelsonmoore@gmail.com> writes:
 
-commit 63548a10f94befc8408df81bca04c83540e4cfb0
-Author: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+ > A few files in drivers/net/usb contain GPLv2 boilerplate text in
+ > their header comments. Replace this text with SPDX-License-Identifier
+ > comments.
 
-usb: dwc3: meson: g12a: disable vbus on removal
+ > These changes were largely scripted.
 
-This commit disables priv->vbus in dwc3_meson_g12a_remove() when
-priv->otg_phy_mode is PHY_MODE_USB_HOST.
+ > Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+ > ---
+ >  drivers/net/usb/ch9200.c | 6 +-----
+ >  drivers/net/usb/dm9601.c | 5 +----
 
-> diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-m=
-eson-g12a.c
-> index ca07e813fd64f..1b5bd088427ae 100644
-> --- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-> +++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-> @@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_de=
-vice *pdev)
->  		phy_exit(priv->phys[i]);
->  	}
-> =20
-> +	if (priv->vbus && priv->otg_phy_mode =3D=3D PHY_MODE_USB_HOST)
-> +		regulator_disable(priv->vbus);
+For dm0601.c:
 
-[Severity: Medium]
-Can this regulator_disable(priv->vbus) call race with
-dwc3_meson_g12a_irq_thread()?
+Acked-by: Peter Korsgaard <peter@korsgaard.com>
+ 
+ >  #include <linux/kernel.h>
+ > diff --git a/drivers/net/usb/dm9601.c b/drivers/net/usb/dm9601.c
+ > index c8e0f8868210..1b42dc323124 100644
+ > --- a/drivers/net/usb/dm9601.c
+ > +++ b/drivers/net/usb/dm9601.c
+ > @@ -1,11 +1,8 @@
+ > +// SPDX-License-Identifier: GPL-2.0-only
+ >  /*
+ >   * Davicom DM96xx USB 10/100Mbps ethernet devices
+ >   *
+ >   * Peter Korsgaard <jacmet@sunsite.dk>
+ > - *
+ > - * This file is licensed under the terms of the GNU General Public License
+ > - * version 2.  This program is licensed "as is" without any warranty of any
+ > - * kind, whether express or implied.
+ >   */
 
-In USB_DR_MODE_OTG, dwc3_meson_g12a_otg_init() registers the IRQ with
-devm_request_threaded_irq(), so it stays active until devres_release_all()
-runs after remove() returns.  With no shared lock and priv->otg_phy_mode
-left unchanged, an ID-change interrupt can disable priv->vbus twice:
-
-CPU0                                CPU1
-dwc3_meson_g12a_remove()
-  if (priv->otg_phy_mode =3D=3D
-      PHY_MODE_USB_HOST)
-    regulator_disable(priv->vbus)
-                                    dwc3_meson_g12a_irq_thread()
-                                      otg_id =3D dwc3_meson_g12a_get_id()
-                                      if (otg_id !=3D priv->otg_phy_mode)
-                                        dwc3_meson_g12a_otg_mode_set(...)
-                                          regulator_disable(priv->vbus)
-                                            <-- unbalanced disable
-
-This triggers the unbalanced disable warning in _regulator_disable().  In
-device mode, the same window allows the IRQ thread to re-enable priv->vbus
-after remove() skips the disable, leaving it powered and hitting
-WARN_ON(regulator->enable_count) in _regulator_put().
-
-Disabling or freeing the IRQ before checking priv->otg_phy_mode and
-disabling priv->vbus would avoid the race.
-
-[Severity: Medium]
-Does guarding this with priv->otg_phy_mode =3D=3D PHY_MODE_USB_HOST leak
-priv->vbus in USB_DR_MODE_PERIPHERAL?
-
-dwc3_meson_g12a_probe() enables priv->vbus unconditionally before reading
-dr_mode and setting priv->otg_phy_mode:
-
-drivers/usb/dwc3/dwc3-meson-g12a.c:dwc3_meson_g12a_probe() {
-    ...
-	if (priv->vbus) {
-		ret =3D regulator_enable(priv->vbus);
-		if (ret)
-			goto err_rearm;
-	}
-
-	/* Get dr_mode */
-	priv->otg_mode =3D usb_get_dr_mode(dev);
-
-	if (priv->otg_mode =3D=3D USB_DR_MODE_PERIPHERAL)
-		priv->otg_phy_mode =3D PHY_MODE_USB_DEVICE;
-	else
-		priv->otg_phy_mode =3D PHY_MODE_USB_HOST;
-    ...
-}
-
-Since dwc3_meson_g12a_otg_init() only runs dwc3_meson_g12a_otg_mode_set()
-for USB_DR_MODE_OTG, peripheral dr_mode with vbus-supply stays enabled in
-PHY_MODE_USB_DEVICE.  remove() then skips the disable, leaving priv->vbus
-powered and hitting WARN_ON(regulator->enable_count) in _regulator_put().
-
-Switching to host via userspace usb_role_switch also enables priv->vbus a
-second time, so unbinding in host mode still leaks an enable reference.
-Reading dr_mode before enabling priv->vbus in dwc3_meson_g12a_probe(), and
-only enabling and unwinding it in host mode, would keep the paths balanced.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179662776564.26756.=
-1941470675185888587@mail.zgclab.edu.cn?part=3D1
+-- 
+Bye, Peter Korsgaard
