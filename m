@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675096;
-	b=VmAuegSSwizYWgeBuHyfCZdq9zcFyuBp242pJyJEqwiSMP+dIwrfNhNX8geMaT7WGRYd
-	 SjMAmIu1wP3AdHK7pDq2FrqDGGDDacc4Z7oG1aBCJ6kRaV4M3fXsgYa4X73UzmCn1PS5m
-	 DHtAHhpNmcAVMXSQ0nO6YINgEutcitZOTe1VkPMkDaogUrdffoc/28Wec210qZUQV/SCg
-	 zyzrtSl9KNzjDqnF8/SviESK4+tNg5mG4BqEuMjnMB/cS+GWPykwAl8/ZsAj2rS60oE/h
-	 OFQnIdjSAqYV6TxWI2P8y+zTB8lvi3pll5ZT1jzgp8e3y/u0/et5gzyn3cCKBCJJcmA==
+	t=1796675144;
+	b=zfgr9PtAPQTaazU8ZJoSwCVNH1mqj8z1J3r/D5YYfJwcYkwy69WW+TQEOTO4oQl6iLXA
+	 xFvFPH4cPelNIVqUUxxJyq8m+bma7bWtWhAQCTbEH6UcydrLv15jRzHBFk2XWoUU6cmDm
+	 o+nDBJwhTaWQyeMGRIAlTISoXQtG1N7W6J7xiFrl6GKxCZb6gqE0c51u5A19lLhOXb2i9
+	 INSZKKGxZ/6XQihLTsiExrcCV19K7hkhfasPdrvbKFbQ3e5xIckNds8+3Z0pUcfAJijcF
+	 fDMpN11ilfb6H2sD4A+UGyFH8lig2CcJHHkYMObXhnXjk2O3c08hNosbK3yFggPhA0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675144;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E1mP7QpbSr1h8HATo9O2o1VObb6VL5x/IeWj1I4AGGo=;
-	b=U/ckJqIBDjt33ps75jGcpc1EE71uNR62ci4zW9NC63+IexbJG+Xyj8q7tm3TwvheUILu
-	 CF+PdTdW7bg5903J+NttQh2H7NGNT2XDF2qiLth7xusDUTmFmllSTOyXp1acTRxR3dmZu
-	 ZqTj05E8t2p6Ncw9jyb6umh77XmLNs4/xrHmC3UZ3CGRVjbF0Y3wP1ViGjq2Kg3ZrpgBy
-	 aV53Aj9FuFXdHEsxsdNHChHrD3xY/DpJv3nxqjnn2lBl40OQzraHfMLJZERgzgSThrHAK
-	 JwqcEI0LlC8V3+bA1q+glK7WudmM7Ax+z0s67QrFryo0rryYLlzT2QzDEb/4wmKMM3w==
+	bh=1x0RgS6h+sLUh30oMO4fm4hv9jaUGGonHtE5bA8TGFc=;
+	b=jZkimq6543nhNv7i6oq0HqQT06a1UI3F/+/PRbtW7Naaf0UK08Hjrbj2lNsjiz1MGXi4
+	 IwJE5IEBPcEqeIyT7CyQaUp35zYg3EclsWUoMGcAQryirymOH3oUv2P8LSlJ5QL2LPxLP
+	 iWAii9pvvaAv4DLsJxtSUgWym9rDxiWibCwrnJdJ0pyx7EcfUVl99WvshtfpDunXulJnF
+	 ZmKiRiqfQHAY4kPwb3ytpBUMCwg4VdZw4k4n3g3FkyvvwDYXkTWZJy1yWT7uXshyeswwk
+	 Uwy5t/gEaZLBi8VzLzRcjOPAf9eLhIfwitUXdF/atJSckLuO8QDUC5NweSRhXW5CDkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKOtb1Ge;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsbDv8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D773B606A338;
-	Mon,  7 Dec 2026 20:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8AB606A31C;
+	Mon,  7 Dec 2026 20:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKOtb1Ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6C61F00936;
-	Mon,  7 Dec 2026 20:24:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsbDv8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B742B1F0093B;
+	Mon,  7 Dec 2026 20:25:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675096;
-	bh=E1mP7QpbSr1h8HATo9O2o1VObb6VL5x/IeWj1I4AGGo=;
+	s=k20260515; t=1796675144;
+	bh=1x0RgS6h+sLUh30oMO4fm4hv9jaUGGonHtE5bA8TGFc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HKOtb1Ge3ANP86pp+VYi43l49oim4J0JTuSyXzZC1nBB8q0zZB6mVnO5hRzrqagxo
-	 R/LHWAhg+oumQ1uNFMAfbNSkEmVkbiNgDQdr/g07iBHqDlGnyXb7PDulqprDJEUxau
-	 tyVZO0kzpFSUtnrCaJ7qm1kHhqcTJhpRNdgVo7SxMS8YoatTY0LZRBth7AhaiBP27d
-	 prQ8BI7pIVlrnlBWWZkQJ8IrQzkx4xHE8kdAjMwCiITLmz9Zni8aMv+U2lwdRLFIhr
-	 jV0dzJWCxNSnADf/SyC+j/qojv7QWODqd9wJk04MT7L7Ck23mpa8NjBjxtQFECKUQG
-	 k6NjZ8Mn5XF4A==
-Date: Mon, 7 Dec 2026 14:24:54 -0600
+	b=PmsbDv8RuhsDaLDRFfBiEtVmeEJ4AWeJlDNp0X51yCJYWI918BSy6MiQUmyIr1HzF
+	 vg7O+EDlSpbsM3tL0cjiQXPCwDRw4PD0jXb8Ct1SP8FRQG0WT03/rY/jBU1426wQa9
+	 FyMg3ouyfTxcknMhZIwgQBlisZTm+UWn6qpXV0ilxZkJvYkevrlpb5vOqlCvPa0A3X
+	 hRAWC25QcTzAmb1Bv1JBr/DgAA7Z9b4OZ8bWAQ8o1F4BXrXVxdoimGyyHKsXoFobwq
+	 mtXZUhQ5BL3kOmqgkWnH4lZjfbYE+rl9DJcxF7m2j1MoTSK8+YV9w6nkbZgOPkBpDy
+	 rUXh8ZndNnuGA==
+Date: Mon, 7 Dec 2026 14:25:41 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Lucas Tanure <tanure@linux.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Manivannan Sadhasivam <mani@kernel.org>, linux-usb@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org,
-	Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+Cc: linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Mathias Nyman <mathias.nyman@intel.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 3/9] dt-bindings: usb: add the Amlogic T7 USB controller
-Message-ID: <179667507164.3265565.12100956247578945480.robh@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>, linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 7/9] dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add
+ the T7 compatible
+Message-ID: <179667514139.3268250.5413900284116362615.robh@kernel.org>
 References: <20261129092810.146043-1-tanure@linux.com>
- <20261129092810.146043-4-tanure@linux.com>
+ <20261129092810.146043-8-tanure@linux.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -69,25 +70,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129092810.146043-4-tanure@linux.com>
+In-Reply-To: <20261129092810.146043-8-tanure@linux.com>
 
 
-On Sun, 29 Nov 2026 09:28:04 +0000, Lucas Tanure wrote:
-> The Amlogic T7 has two USB controllers that are not described. Each one
-> can be a USB host or a USB device. In the host role it is an xHCI that
-> cannot use addresses above 4GB, although it reports that it can. The
-> driver must know this, so the controller needs its own compatible.
+On Sun, 29 Nov 2026 09:28:08 +0000, Lucas Tanure wrote:
+> The Amlogic T7 has the G12A USB3 + PCIe combo PHY, but it is not
+> described, so its USB ports cannot run at SuperSpeed.
 > 
-> The binding allows both roles, so that device mode can be added later
-> without changing existing device trees.
+> The T7 PHY needs different settings, so it needs its own compatible. It
+> also has a second reset, for its register interface. Its USB 3 lane is
+> tuned through USB control registers outside the PHY range, so it takes
+> them as a second register range.
 > 
 > Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->  .../bindings/usb/amlogic,t7-usb.yaml          | 78 +++++++++++++++++++
->  1 file changed, 78 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
+>  .../phy/amlogic,g12a-usb3-pcie-phy.yaml       | 46 ++++++++++++++++++-
+>  1 file changed, 44 insertions(+), 2 deletions(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-But fix the sashiko comment.
