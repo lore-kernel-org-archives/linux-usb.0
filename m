@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643119;
-	b=yihp09D8sVzZz5MUDcKvz+K+aabBXQmZsyK1ONmxqyiqTkeYkmgGHtzKyIx//G2S4N6l
-	 4V6Oig356Rl67aTOwKldDA+0Z7Lj2Cbetna8QlZfT5TENaiv6d8rHJkkKvU2YsPqJ+F2h
-	 Fgc8yuoIjrgVxPnr1xWzTwE7TEXwjESJ2rHXpt/6WWbaOrUHtdvhyLxrKo+FlbNRxyACK
-	 LrOF13lo7PRnh2IvIUKFXTJN5/VSNZpeVSTOiypXiskdhsgrMruPf2MvDycA1/NaNe9r5
-	 /eC+TGsBGxZuD0CzzjHhR/f5r/CGo2LPyV43scrg25X6HNGGVmJ2Lc7XkssKvSUXBMw==
+	t=1796643896;
+	b=zre7i3ZYIhaQE8PyQRv6AABMbCXHw5Pr1JYk0bGLwyRG6EtfA0iFMGwSiVfZzJiwchvs
+	 EiKLZtxOpLMNLtOXPS8QxsfGVwQoUAf+1OfXz4ZzID3mzf/pIYzB151AVUg+axj2uJlbI
+	 8eRsxIiZgWM9nvyPW/IMC39d3czYzHRuf5mBYVXvCEBv7OpL2YyoE5t2V4Sd/g7KZvM/W
+	 blsr5vUCTckmrt3o5Mi4sm+Zdz8/fkE38kN756PAzRUtNN3zLco0DcjMbud07Lmf1MDyX
+	 OsH+qVmzJtC14pavp4M9A+3LDO4M4MWKGVogsmiD52qUAqKCXwoy+MhfWZ76cKDPvRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643119;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gqhM4BnnSsTp63luwdSBzqzFLbIbsn6BX0vjxZvU6cM=;
-	b=u0A5dCyjo2PLjV4qxt2XzYg3lvqmXkvRDqlriyrtitVM6PVlxZhaXiO9OdxM3oTjm0By
-	 q68azE4PV2Zg76kDAubDLbG9qJ5Mb/n7bfOH5ngk4ZlFsy4nernQmw6O7vtHxZJcjTCtc
-	 43/ghVMjjaaX2yUOeVimH01LnLgGYGwPH/yZjaMD6Tnjf/IzUl5eUitEYB9iqqb8mUcfV
-	 5imoTQUwLE1YV63KFBYefgrtJH4EXsfvearZHjfUmDkc6Y4sTaH1dIPQj+xhKmxJyWnOL
-	 aO9oEgHYAFRvFupW87/orj0ADRch4e36ePejilKNYC28l/Y7czNgL3B/s2PMLQIoxFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643896;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=aTYou+xZ/Bvv8D0uU1bYfIcjCXNL/mmBxusJ7cV9X7x+6ngTE326htzTfBSWPivCqrHO
+	 wAw+ZReqpTcPfjyiOC4r1bZSchQswPTpifHbsiDaVcfG3b+EuNtsuQDMl3QP2/BJBJvOy
+	 W2OwrYICAsd2sXN9B9MlfIvDNg8ZscnVQPWM2Uc4Bwrylls5aDlNnsv6Mdq50Fksv18UZ
+	 6JrD9A/G2m6bExf5O67PR809XZ7zVEJZYfMLP8oytzOxrKpOxFDk0GpJh54PgMtmG86Su
+	 9kgD2VfmIh27HRLWG4NhziHZxY/RhBGvzosTDIkeODOxKiTGAGF2FOLwbgLsh7DV8Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUpJCMaD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1m0chtvg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bo7bDowy;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA44606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD12606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD12606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUpJCMaD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636661F00936;
-	Mon,  7 Dec 2026 11:31:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643119;
-	bh=gqhM4BnnSsTp63luwdSBzqzFLbIbsn6BX0vjxZvU6cM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NUpJCMaDcMWMbRILbNHKniq4LhckI7gNOvYEe9tid6X657dWAu2xxrd7yF4LYIGjQ
-	 PwYaZGbHx181wg7dyt+62dPOk7/WOb5l3M71MLKPfwAvHrMf3e2SRXjas+ldcJ6cKk
-	 pj/HcmcZVD5m+YAyZxDl0UF3VozwkXJIWwRPSv3Gc3yNWzVRK/2gU9q1qX6DT+MUnm
-	 HPtaQR4+L0mJyjkSAYlUB7P3KyW2+Xz8/o6TaostJpl5IPlfPkVs5dMI+/M80fe31j
-	 jyJL1OJpXKWDl+qT5dYkP6WDVS/WDZ2TCqjxTvyILxfqQK9WglpG5Dlex0HLl8ltZb
-	 OP/I21LfyOKNA==
-Message-ID: <sashiko-outbox-253910@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 00/12] usb: dwc2: fix low power issues found on
- stm32mp1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com>
-References: <20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:31:59 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1m0chtvg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bo7bDowy
+Date: Mon, 7 Dec 2026 12:44:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=1m0chtvgCM0cFrKApxgkoUn09/pqV3rVIm9QHsDl9Vwgw/QI60AuooluBRUfOH4tGPySYR
+	aERheRQtLkGwEIgpWga1ILTkHj9BR6A892scqRoRn4pzwHuwNbFsVcQOUs9lo2kroLj9Td
+	FftTsKuGyEmz71jIUZICw82xCvk7T0PFhjwlQ/RL9zbVMeZjYEhMmzPiPIViA+QbcqhY5A
+	hg18Dei4j1SMFR8scshGXERZ3m+FaLmGxHDnevKMeVqTZaiDWdAgwd/LLWwKIGoBz/LKu8
+	UFgHUJtTKDWTbyV/cN0pDT0P5Cg182g1HG2F7oFpHM+RtiWIdR3imyRNI0QJMg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=bo7bDowy7zIZWgBD4F9UgNfkC0L/tdawutPTbH38io50wpLsAHCf7w7pA348JYzVE8jE4l
+	S4BvvBzcFdxL5EBQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Cc: linux-usb@vger.kernel.org, nkapron@google.com,
+	gregkh@linuxfoundation.org, daniel@zonque.org,
+	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
+	clrkwllms@kernel.org, rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+Message-ID: <20261207114451.qL-sLis6@linutronix.de>
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,28 +75,43 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 
-Sashiko has finished reviewing this 12-patch series:
+On 2026-12-05 18:22:47 [-0500], Xinsheng Zhu wrote:
+> req_done() explicitly disables local interrupts around
+> usb_gadget_giveback_request(). The completion callback may acquire
+> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+> acquired with interrupts disabled.
+> 
+> Use spin_unlock() and spin_lock() around the giveback, following
+> the locking pattern introduced in commit 8d63c83d8eb9
+> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+> This keeps interrupts disabled during the giveback on non-RT kernels
+> without explicitly disabling them on PREEMPT_RT.
+> 
+> Require ep->lock to be held when calling req_done(),
+> ep_end_in_req() and ep_end_out_req(). Acquire the lock in the
+> previously unlocked EP0 completion paths to protect both request
+> removal and endpoint statistics updates.
+> 
+> pxa_ep_dequeue() drops ep->lock after finding the request but
+> before removing it from the queue. A concurrent completion may
+> retire and free the request in this window. Keep ep->lock held
+> across the request lookup and removal.
+> 
+> Remove the now unnecessary pflags parameter from the completion
+> helpers, update their kernel-doc and add lockdep_assert_held()
+> to req_done() to check its locking contract.
 
-- Patches 1, 3, 6, 7, and 12: no issues found.
-- Patch 2 ("usb: dwc2: drd: restore overrides when no role is se..."): 1
-  potential issue (1 Medium)
-- Patch 4 ("usb: dwc2: fix a possible interrupt storm on stm32mp1"): 1
-  potential issue (1 Low)
-- Patch 5 ("usb: dwc2: hcd: fix possible successive vbus supply..."): 1
-  potential issue (1 Medium)
-- Patch 8 ("usb: dwc2: fix recovery after PM domain off"): 10 potential
-  issues (2 High, 7 Medium, 1 Low)
-- Patch 9 ("usb: dwc2: clean up old role on mode change during s..."): 4
-  potential issues (4 Medium)
-- Patch 10 ("usb: dwc2: restore peripheral mode on low-level enable"): 3
-  potential issues (3 Medium)
-- Patch 11 ("usb: dwc2: platform: fix stm32mp15 detection logic p..."):
-  3 potential issues (2 Medium, 1 Low)
+Looks reasonable. Was this tested on real hardware?
 
-Detailed reviews have been sent as separate replies to patches 2, 4, 5,
-and 8-11.
+> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dwc2-low-p=
-ower-fixes-stm32-v7-0-fd6360a5950f@foss.st.com
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Sebastian
