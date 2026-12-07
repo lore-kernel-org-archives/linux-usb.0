@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645340;
-	b=4NL21+1DX5dUNJFdz2rxFdTuKhp8C05zHNHBMTzrcPcyWV4YYZgErB+Khq+UXTZNPEda
-	 6dI9nVgBFNG2DQDB4nnuIAdU+jubp5DB9PE+klHk7zYxWMNFsYjoT5GVzCJR34U0/NCTC
-	 2ykhwPP5PYxuSiuTGSHtGwynRK2VBNhB8oZvzFg5hMtlgjNVVAY8hkxDme1vH40SRFk1F
-	 lo/qb66AxMdpwPbhIegxqZA/TpfRSKgUIJaJa6tN6cUbgdznbpGS6mJsV1YXzUxtgNSxW
-	 F5pDQY5GFy55+gvQ/9exKQOCkh4O1VDzjR+mhZZ9d5kAWlzzjdYvzrPhXxi6ZLvl5Mg==
+	t=1796645672;
+	b=0Ww4yxfF8ck7J3WT1cfLQP2+91sCJo/hh+rhHr4rkazvvQm90MfEKEKSpyPI8OzR0hyB
+	 dLiu0OaRpjdRelk5E5eMq4xIcXY8y41gJv3Wcjrrbq8tl7WTiZym4ijqsYc1+4WdvK/b1
+	 HBD80KvzWPXsyQYucEqApjtmKOeuDq7vqfzf+3lWUBhmUXj2ufLSDem4TxmPVygKZpW/G
+	 bUcqK8MHSMu/7sziQKgdNeM2PnqOhzf1fj7UgW+JMJnypcTwyNwDyXsxZM9InwS7GoZRV
+	 VInvLe5EfVlWX5NiV9+ZyteDOZx72HNhPGAGoCTzMujvB5wpyQgaNMdRsYJK6+ICPGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645340;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DEQzcwzOXfkQzzm+g3CV1rdrbfbhD1g+BC3srqQ1fbU=;
-	b=g85nl7RmIKLFLM2NbphucuEVD0muCH+RUIe0JF+mSBKubfMp7GgTLVPeftMfDU4/ohSK
-	 Ur0O1KZHGrtBc71GxsM/Az0Fpbaw1WuWEz1UlL3z+t2AzX/dHvdpl2r3FoZnHD+SG0M72
-	 zV4yQsE8UrJ0WdxFAvmQag9G9KhTac0QNB9h0j4Ab+ioPvLeIYWsahuDAAyj2DEymRfZp
-	 w78EEpzvZc34Wo5lhKTN4E+DZVNHAsKXSFXKc5k0ObzIGa4K+3CizieGJ6+4FxJ7nSy6l
-	 rvhdZ29ln4XUcgjI5zmpgDei7ALMmoeZrqybW/8s20hRrkDZdc/cgzjUKcDseMI/bmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645672;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=NyaE7+fVCDljDz2cgbR9+0TF9rTNxbv+ZuqMtnBos90=;
+	b=4L7gAF2dUHhmXtwkCQdi7lBw7kiMYfsi8MaCFh+wW/K3qjcR42oXcVaqBwW+N5oW+p9C
+	 Z10nG0dUfEiTNvZBJ/TAXKde4fEg7rxc3cJw1WTeSJSRsYUuijxs0NaPJ94i4UjKTxcwr
+	 TrlX618WGjQlIuFx2nHqhjiBxHySM4cVsxcx2LnUPYH6tJeVlCqoFuCMC7VQMeqh23JeI
+	 DSc166u/yefQg0toSzvnPTHxAxJJE2pAG5ARvpBvlMv7SQH5i7lFD/V0e6HN6pG9Bs8hz
+	 cb/jtieyH7N0mbiPlRHJY20/8OSJ9TJ9WjCGOsyD4UInFaoiy0PdTFpITBsa3qVZOzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9MVsLFq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=aloebbert@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="D6BPy/6L";
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5C2606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 12:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B45606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 12:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B45606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9MVsLFq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88CC1F0093B;
-	Mon,  7 Dec 2026 12:08:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645338;
-	bh=DEQzcwzOXfkQzzm+g3CV1rdrbfbhD1g+BC3srqQ1fbU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y9MVsLFq1x5z4rteZWdvdV62nnDkKTF9uyt2kaQHadlksr86q7BOz2DL0XypdukX0
-	 8W4dDcFl5z2sau3FwWmlld8UlF1emRIcEQgqyeczRssgOGULCvuE7g2WD9DwqWz8AI
-	 ocfvFDo/SRWG4YORSb7LRhp/6OKE0lMwRuOFAqDeLIOJI21AADATGiET7jPMMXegBm
-	 a+Ovhlobp+xIATIH8Oq3EN08Yaz/YKOj8NOxT/0mNpvfl95rGFmJW016oCYEzfgLiT
-	 +vbBVFL5DJim5UAUHXBf+tj+xIfacahshsbYjJbRXPizEPdDez1i3A3CdOSdZdzv2O
-	 RrSYBUYtRNTZw==
-Message-ID: <sashiko-outbox-253987@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 2/2] net: usb: ax88179: Support
- NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Birger Koblitz" <mail@birger-koblitz.de>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261206-fcs-v5-2-b84878a684f2@birger-koblitz.de>
-References: <20261206-fcs-v5-0-b84878a684f2@birger-koblitz.de>
- <20261206-fcs-v5-2-b84878a684f2@birger-koblitz.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:08:58 +0000
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=aloebbert@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=D6BPy/6L
+DKIM2-Signature:  i=1; m=1; t=1796645669;
+ mf=PGFsb2ViYmVydEBnbXguZGU+;
+ rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:l26ZlhwC4qCP+VJkf68sKtgWbt6D
+   BmehcAXjG39jsGHnwdeii1k072WICUVISTyKzlJpo2uxzjl6mOwNQt52gsGUW4pNMrXe3JGkr/7
+   xO6LMSZ32H90DEiL2r9I/a/tOIR0YpgcF2iLkkoJ86qlhLHZqz7iMvRwDf30SqRd3dI6mSzjGy+
+   5EUukovBbTzYuul7pISRci6H4krhkp2UGPc4b8KrHDfs7IvT3jjkFGtVy85Els5IEJFaSzvplVv
+   mBJ797MJYQQQVlQv0zs+lHnG0hucowvsYeIcv1IpsGTKApSk7YR1HZCVSm4f/4bJ1V8wxJ+jDVb
+   GR3HBXuE9SynSw==;
+Message-Instance:  m=1;
+ h=sha256:
+   dMH+peUPlN57j9hlz/8+KRrl3CizbCoZPyxoYAji7qE=:
+   b8zW2AqnXQE1T2Oh27yW8j27gAKxPyG7r3m/7jMzD80=,
+  sha512:
+   xGXrDdatVcNtH7C97yH+D90CUAm/FopYBw95WTVUd5NCPxLkiLzv8+jiyID5BtwvEVf/LMJKlBh9Tn+XWnDzkg==:
+   wQxuXNFvwdgUWixDHr0bjczHdXxjaqi2wt8GAaMjlc2nOmgzClwkuu2gJKEHfk2301eBll2hXAQc5OBrRoJI+w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796645638; x=1797250438; i=aloebbert@gmx.de;
+	bh=NyaE7+fVCDljDz2cgbR9+0TF9rTNxbv+ZuqMtnBos90=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=D6BPy/6LTWJGwijhWPsAo7Nl6uWMx5ClUV6UoJT7Xo0JpQLZLQ1homoKcj4og1Lf
+	 F8b0nuVD8kw46m3/B3ajWCcHhqNDKOJSkS4Gb9zVFdDY2vKYxAjbNfjvYW2sQyDow
+	 wwmMvzTcGfYf+emYuprTzR+wiuMPiV/wg677S8KxQoxODK0u/YPPrdUeUrA9tvHOA
+	 guscZ4htzrZTscQak+oMaSVtiMypoMbVdu6wkza6IpNQCTDfWa9fi/fZzKLB4gGDa
+	 nwthjQMYDe87vegjFXz/FI2p3FPTlgC8oIKSKR0WyZPCVrTpn9Kq9+fCmdph/ZQQG
+	 D0NAGvXl2P0LmGYpiQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MxlzC-1yNRpg0hLS-00utUJ; Mon, 07
+ Dec 2026 13:13:58 +0100
+From: Achim =?UTF-8?B?TMO2YmJlcnQ=?= <aloebbert@gmx.de>
+To: Jiayi Li <lijiayi@kylinos.cn>,
+ Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Srinath Janakiraman <vjsrinath@live.com>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ Mika Westerberg <westeri@kernel.org>,
+ Andreas Noever <andreas.noever@gmail.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>,
+ Mario Limonciello <superm1@kernel.org>
+Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume,
+ DP tunnel never re-established
+Date: Mon, 07 Dec 2026 13:13:53 +0100
+Message-ID: <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
+In-Reply-To: <20261207064938.GJ953667@black.igk.intel.com>
+References:
+ <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
+ <7373b0e9-8d9a-4baf-88dc-48209fa54a82@kylinos.cn>
+ <20261207064938.GJ953667@black.igk.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,444 +94,160 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Provags-ID: V03:K1:AE4Ih9scpjKRKHC9XDMLq83s29xYFi1tcxyhkJYOomb2Pj5OQoK
+ kqF5/AtRMIzNPdYaqOiFOjegckVTCv7OLWqs5lFT70d6FA17WWdMSNrCWORRHJiDHkGCyNJ
+ d6DhTHpeeGSPRav9ez0Tzd9nF/s32dwzOnwOPRD014z0UJ1S1YZFaIrQw58rJlI7r+UIKIT
+ NPPFgLKGAcgnbtHCg33aQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:iQFpM2gXye0=;7NA9vLXoueZu+2umwKraD8d0O2h
+ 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
+ 4ehAtEdICH9ZNzQGjjkZo=
 
-Thank you for your contribution! Sashiko AI review found 18 potential
-issues to consider:
-- [High] net: usb: ax88179: uninitialized fields in ax88179a_bind()
-- [High] net: usb: ax88179: UAF in ax88179a_unbind() from uncancelled
-  work
-- [High] net: usb: ax88179: ax88179_bind() removes medium_status_mutex
-  init
-- [High] net: usb: ax88179: spin_lock() on rx_ctl_lock deadlocks with
-  softirq
-- [Medium] net: usb: ax88179: unlocked dev->data read in deferred
-  multicast work
-- [Medium] net: usb: ax88179: unserialized hardware AX_RX_CTL USB writes
-- [Medium] net: usb: ax88179: stale net->features clobbers
-  AX_RX_CTL_DROPCRCERR
-- [Medium] net: usb: ax88179: stop/suspend skip cancel_work_sync() on
-  set_multicast
-- [Medium] net: usb: ax88179: set_multicast() reverts DROPCRCERR from
-  stale features
-- [Medium] net: usb: ax88179: unlocked m_filter read and unserialized
-  AX_RX_CTL writes
-- [Medium] net: usb: ax88179: ax88179a_set_features() leaks rxctl
-  mutation on USB error
-- [Medium] net: usb: ax88179: set_multicast work not cancelled on stop
-  or USB suspend
-- [Medium] net: usb: ax88179: live RXFCS/RXALL toggle races with
-  ax88179a_rx_fixup()
-- [Medium] net: usb: ax88179: incomplete RX error and drop stats in
-  ax88179a_rx_fixup()
-- [Medium] net: usb: ax88179: ax88179a_rx_checksum() trusts L2-errored
-  RXALL frames
-- [Low] net: usb: ax88179: ax88179_write_cmd_async() is unused dead code
-- [Low] net: usb: ax88179: ax88179a_set_features() writes
-  AX_RX_CTL_START while down
-- [Low] net: usb: ax88179: dead ax88179_write_cmd_async() and incomplete
-  changelog
---
+Hi Jiayi Li,
 
-commit dcfad38f810e6b1a5ed8a36e728a8c701b213561
-Author: Birger Koblitz <mail@birger-koblitz.de>
+On Monday, 7. December 2026 07:49:38 CET Mika Westerberg wrote:
+> Hi,
+>=20
+> On Mon, Dec 07, 2026 at 09:37:41AM +0800, Jiayi Li wrote:
+> > Hi Srinath,
+> >=20
+> > =E5=9C=A8 2026/12/7 03:53, Srinath Janakiraman =E5=86=99=E9=81=93:
+> > >   - USB4 host router: ASMedia ASM4242 [1b21:2425] at 0000:76:00.0,
+> > >  =20
+> > >     NVM 200011.250409, software connection manager
+> >=20
+> > Sorry I didn't post the fix in my original thread. On our board, the
+> > display issue after S3 resume went away once the ASM4242 USB4 host
+> > router firmware was updated from NVM 200012.250409 to 200012.250811.
+> >=20
+> > Since your board is running NVM 200011.250409, it might be worth
+> > checking whether MSI has an ASM4242 firmware update for your model.
+>=20
+> Just noticed this, and I already forgot that we had the same issue already
+> reported ;-) I'm adding Achim here as well and hoping there is a firmware
+> update available to make the ASM work as other USB4 routers, and send the
+> plug events.
+>=20
+> Then there is no need to change the kernel side.
 
-> net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
->
-> Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-> the AX88179A and take a trailing FCS into account for MTU
-> verification when checking packet length in rx_fixup().
->
-> In order to update AX_RX_CTL via ax88179_data->rxctl,
-> writes to rxctl are protected by rx_ctl_lock.
->
-> Count dropped packets and those with incorrect FCS.
->
-> Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
-> Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+Thanks for the info and Mika for CCing me.
 
-[Severity: Low]
-The commit message does not mention converting ax88179_set_multicast() from
-async USB writes to a deferred workqueue or the changes in ax88179_178a.c.
+I currently have an even older NVM 200011.240521 in an ASM4242 on a Gigabyt=
+e=20
+X870 AORUS ELITE WIFI7 ICE. Latest BIOS F13e as of Oct 2026 was updated, bu=
+t I=20
+am facing the same missing plug event after S3 resume issue which you=20
+mentioned has been fixed because my NVM version is so old.
 
-Also, removing the last two callers of ax88179_write_cmd_async() leaves it
-unused in ax88179_lib.c and ax88179_lib.h.
+May I ask: how was the ASM4242 firmware update supplied in your case?
+=2D was it part of a BIOS update?
+=2D or was it part of a driver update? If so, for which component (chipset,=
+ USB,=20
+or anything else)?
 
-Finally, setting AX_RX_CTL_DROPCRCERR when only NETIF_F_RXALL is enabled
-(and over-allocating ax_skb by ETH_FCS_LEN before subtracting fcs_trailer in
-ax88179a_rx_fixup()) is unexplained and conflicts with commit "net: usb:
-ax88179: Make receiving FCS on AX88179A configurable", which notes that
-AX_RX_CTL_DROPCRCERR has no influence on dropping corrupt frames in the
-adapter.
+Thanks and BR,
+Achim
 
-> diff --git a/drivers/net/usb/ax88179_178a.c b/drivers/net/usb/ax88179_178=
-a.c
-> index 88dce368eacfe..520cb3c107028 100644
-> --- a/drivers/net/usb/ax88179_178a.c
-> +++ b/drivers/net/usb/ax88179_178a.c
-> @@ -683,7 +683,9 @@ static int ax88179_bind(struct usbnet *dev, struct us=
-b_interface *intf)
->  		return -ENOMEM;
-> =20
->  	dev->driver_priv =3D ax179_data;
-> -	mutex_init(&ax179_data->medium_status_mutex);
-> +	ax179_data->dev =3D dev;
-> +	spin_lock_init(&ax179_data->rx_ctl_lock);
-> +	INIT_WORK(&ax179_data->set_multicast, ax88179_deferred_multicast_write);
 
-[Severity: High]
-Does removing mutex_init(&ax179_data->medium_status_mutex) leave
-medium_status_mutex uninitialized on legacy AX88179 and AX88178A devices?
 
-ax88179_netdev_ops still registers ax88179_change_mtu(), which locks
-data->medium_status_mutex on every MTU change.  Locking a zero-filled mutex
-triggers CONFIG_DEBUG_MUTEXES and lockdep errors and causes a NULL pointer
-dereference on contention.
-
-> @@ -738,6 +740,8 @@ static void ax88179_unbind(struct usbnet *dev, struct=
- usb_interface *intf)
->  	struct ax88179_data *ax179_data =3D dev->driver_priv;
->  	u16 tmp16;
-> =20
-> +	cancel_work_sync(&ax179_data->set_multicast);
-> +
-
-[Severity: High]
-Is cancel_work_sync(&ax179_data->set_multicast) missing from
-ax88179a_unbind()?
-
-CPU0                              CPU1
-ax88179_set_multicast()
-  schedule_work(&data->set_multicast)
-                                  usbnet_disconnect()
-                                    unregister_netdev(net)
-                                    ax88179a_unbind()
-                                      kfree(ax179_data)
-                                    free_netdev(net)
-ax88179_deferred_multicast_write()
-  dev =3D data->dev;  <-- use-after-free
-
-Unplugging an AX88179A, AX88772D, or AX88279 adapter while set_multicast is
-queued or running causes a use-after-free of ax179_data and dev.
-
-> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-> index b57d5be56ecec..d2a55f7d6f536 100644
-> --- a/drivers/net/usb/ax88179_lib.c
-> +++ b/drivers/net/usb/ax88179_lib.c
-> @@ -347,6 +347,20 @@ int ax88179_set_eeprom(struct net_device *net, struc=
-t ethtool_eeprom *eeprom, u8
->  	return ret;
->  }
-> =20
-> +void ax88179_deferred_multicast_write(struct work_struct *param)
-> +{
-> +	struct ax88179_data *data =3D container_of(param, struct ax88179_data, =
-set_multicast);
-> +	struct usbnet *dev =3D data->dev;
-> +	u8 *m_filter;
-> +
-> +	m_filter =3D ((u8 *)dev->data);
-> +
-> +	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_MULFLTARY,
-> +			  AX_MCAST_FLTSIZE, AX_MCAST_FLTSIZE, m_filter);
-
-[Severity: Medium]
-Can reading dev->data here without holding rx_ctl_lock race with
-ax88179_set_multicast() zeroing and updating m_filter?
-
-Snapshotting the 8-byte filter into a local buffer under rx_ctl_lock avoids
-passing a torn multicast hash table to AX_MULFLTARY.
-
-This also issues a blocking AX_MULFLTARY USB write on every rx-mode update
-even when IFF_PROMISC, IFF_ALLMULTI, or an empty multicast list did not
-update m_filter.
-
-> +	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(data->rxc=
-tl));
-
-[Severity: Medium]
-Can concurrent USB writes to AX_RX_CTL execute out of order and leave
-hardware out of sync with ax179_data->rxctl?
-
-CPU0 (kworker)                    CPU1
-ax88179_deferred_multicast_write()
-  val =3D READ_ONCE(data->rxctl)
-                                  ax88179a_set_features()
-                                    WRITE_ONCE(ax179_data->rxctl, new)
-                                    ax88179_write_u16(..., AX_RX_CTL, new)
-  ax88179_write_u16(..., AX_RX_CTL, val)  <-- overwrites newer AX_RX_CTL
-
-Because rx_ctl_lock is released before the blocking USB writes in
-ax88179_deferred_multicast_write(), ax88179a_set_features(), and
-ax88179a_reset(), an older snapshot can overwrite hardware AX_RX_CTL or
-re-enable AX_RX_CTL_START while ax88179a_mac_link_up() has RX stopped.
-Serializing hardware AX_RX_CTL writes with a mutex would keep them ordered.
-
-> +}
-
-[Severity: Medium]
-Can ax88179_deferred_multicast_write() run after interface stop or during
-USB suspend?
-
-None of ax88179_stop(), ax88179a_stop(), ax88179_suspend(), or
-ax88179a_suspend() calls cancel_work_sync(&data->set_multicast).  A queued
-worker can write AX_RX_CTL_START back to hardware after stop clears
-AX_RX_CTL and powers off the PHY, or issue usbnet_write_cmd_nopm() while
-in_pm is set during suspend.
-
->  void ax88179_set_multicast(struct net_device *net)
->  {
->  	struct usbnet *dev =3D netdev_priv(net);
-> @@ -356,6 +370,7 @@ void ax88179_set_multicast(struct net_device *net)
-> =20
->  	data =3D dev->driver_priv;
-> =20
-> +	spin_lock(&data->rx_ctl_lock);
->  	if (data->chip_version >=3D AX_VERSION_AX88179A) {
->  		rxctl =3D READ_ONCE(data->rxctl);
->  		rxctl &=3D ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-
-[Severity: Medium]
-Can clearing AX_RX_CTL_DROPCRCERR here and recomputing it from
-net->features clobber an in-progress ax88179a_set_features() toggle?
-
-__netdev_update_features() calls ndo_set_features() before updating
-dev->features, while ax88179_set_multicast() runs without rtnl_lock (and
-ax88179a_reset() runs from ax88179a_resume() before rtnl_lock).  Re-deriving
-the bit from stale net->features reverts AX_RX_CTL_DROPCRCERR in hardware
-while dev->features moves to the new state, causing ax88179a_rx_fixup() to
-truncate 4 bytes of payload or pass 4 trailing FCS bytes as payload.
-
-[Severity: Medium]
-Does an unsynchronized multicast update via __dev_mc_add() revert
-AX_RX_CTL_DROPCRCERR when toggling RXFCS or RXALL?
-
-CPU0                              CPU1
-__netdev_update_features()
-  ax88179a_set_features(new)
-    WRITE_ONCE(rxctl, new_bit)
-    ax88179_write_u16(...)
-                                  __dev_mc_add()
-                                    ax88179_set_multicast()
-                                      rxctl &=3D ~AX_RX_CTL_DROPCRCERR
-                                      if (net->features & ...) /* old */
-                                      WRITE_ONCE(rxctl, old_bit)
-                                      schedule_work(&set_multicast)
-  dev->features =3D new
-                                  ax88179_deferred_multicast_write()
-                                    ax88179_write_u16(..., old_bit)
-                                      <-- hardware disagrees with features
-
-Leaving AX_RX_CTL_DROPCRCERR untouched in ax88179_set_multicast() (only
-updating it from ax88179a_set_features() and ax88179a_reset()) would avoid
-overwriting an uncommitted feature change.
-
-> @@ -390,16 +405,15 @@ void ax88179_set_multicast(struct net_device *net)
->  			*(m_filter + (crc_bits >> 3)) |=3D (1 << (crc_bits & 7));
->  		}
-> =20
-> -		ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_MULFLTARY,
-> -					AX_MCAST_FLTSIZE, AX_MCAST_FLTSIZE,
-> -					m_filter);
-> -
->  		rxctl |=3D AX_RX_CTL_AM;
->  	}
-> =20
->  	WRITE_ONCE(data->rxctl, rxctl);
-> -	ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
-> -				2, 2, &data->rxctl);
-> +
-> +	spin_unlock(&data->rx_ctl_lock);
-> +
-> +	/* defer register writes to a sleepable context */
-> +	schedule_work(&data->set_multicast);
->  }
-
-[Severity: Low]
-With these two calls removed, ax88179_write_cmd_async() has no remaining
-callers anywhere in the tree.  Should it be removed from ax88179_lib.c and
-ax88179_lib.h?
-
-[Severity: Medium]
-Should set_multicast also be cancelled on interface stop and USB suspend?
-
-Neither ax88179_stop(), ax88179a_stop(), ax88179_suspend(), nor
-ax88179a_suspend() cancels data->set_multicast, allowing a pending work
-item to write AX_RX_CTL_START to a stopped or suspending device.  In
-addition, ax88179a_stop() clears hardware AX_RX_CTL without clearing
-AX_RX_CTL_START in ax179_data->rxctl, so toggling RXFCS or RXALL while down
-writes AX_RX_CTL_START back to hardware.
-
-[Severity: Medium]
-Does modifying m_filter under rx_ctl_lock here still race with
-ax88179_deferred_multicast_write()?
-
-ax88179_deferred_multicast_write() passes m_filter directly to
-__usbnet_write_cmd() -> kmemdup() without taking rx_ctl_lock, so a
-concurrent memset(m_filter, 0, AX_MCAST_FLTSIZE) here can tear the hash
-filter written to AX_MULFLTARY.  Likewise, releasing rx_ctl_lock before
-writing AX_RX_CTL lets a preempted worker overwrite a newer AX_RX_CTL
-update from ax88179a_set_features() or ax88179a_mac_link_up().
-
-[ ... ]
-
-> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179=
-a_devices.c
-> index 7192674690749..72be6fb7b817c 100644
-> --- a/drivers/net/usb/ax88179a_devices.c
-> +++ b/drivers/net/usb/ax88179a_devices.c
-> @@ -780,6 +782,25 @@ static int ax88179a_set_features(struct net_device *=
-net, netdev_features_t featu
->  		if (ret < 0)
->  			return ret;
->  	}
-> +
-> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
-> +		u16 rxctl;
-> +
-> +		spin_lock(&ax179_data->rx_ctl_lock);
-> +		rxctl =3D READ_ONCE(ax179_data->rxctl);
-> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-> +			rxctl |=3D AX_RX_CTL_DROPCRCERR;
-> +		else
-> +			rxctl &=3D ~AX_RX_CTL_DROPCRCERR;
-> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
-> +		spin_unlock(&ax179_data->rx_ctl_lock);
-> +		ret =3D ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2,
-> +					READ_ONCE(ax179_data->rxctl));
-> +
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can taking rx_ctl_lock with plain spin_lock() here and in ax88179a_reset()
-deadlock against ax88179_set_multicast() in softirq context?
-
-ax88179a_set_features()
-  spin_lock(&ax179_data->rx_ctl_lock)
-  <softirq>
-    igmp6_group_added()
-      dev_mc_add()
-        __dev_set_rx_mode()
-          ax88179_set_multicast()
-            spin_lock(&data->rx_ctl_lock)  <-- spins forever
-
-.ndo_set_rx_mode runs under netif_addr_lock_bh() and can be entered from
-softirq, so process-context callers need spin_lock_bh().
-
-[Severity: Medium]
-Does a failed ax88179_write_u16() here leave ax179_data->rxctl out of sync
-with dev->features?
-
-When ax88179_write_u16() returns a negative error (such as -ENOMEM from
-kmemdup() in __usbnet_write_cmd()), __netdev_update_features() leaves
-dev->features unchanged, but ax179_data->rxctl keeps the mutated
-AX_RX_CTL_DROPCRCERR bit.  The next ax88179a_mac_link_up() then writes that
-stale rxctl to hardware, desynchronizing FCS stripping from dev->features.
-
-[Severity: Low]
-Should this skip writing AX_RX_CTL when !netif_running(net)?
-
-ax88179a_stop() clears hardware AX_RX_CTL to 0 without clearing
-AX_RX_CTL_START in ax179_data->rxctl, so toggling NETIF_F_RXFCS or
-NETIF_F_RXALL on a down interface writes AX_RX_CTL_START back to hardware
-while the interface is stopped and the PHY is powered off.
-
-[Severity: Medium]
-Can toggling NETIF_F_RXFCS or NETIF_F_RXALL live while bulk-in URBs are in
-flight corrupt frames in ax88179a_rx_fixup()?
-
-ax88179a_set_features() changes AX_RX_CTL_DROPCRCERR in hardware before
-__netdev_update_features() updates dev->features, and ax88179a_rx_fixup()
-reads dev->net->features (without READ_ONCE()) to decide whether a 4-byte
-FCS is present.  In-flight frames captured across the switch either lose 4
-bytes of valid payload via pkt_len -=3D fcs_trailer or deliver 4 trailing F=
-CS
-bytes as payload.
-
-[ ... ]
-
-> @@ -894,6 +915,9 @@ static int ax88179a_bind(struct usbnet *dev, struct u=
-sb_interface *intf)
->  	dev->net->vlan_features =3D NETIF_F_SG | NETIF_F_IP_CSUM |
->  				  NETIF_F_IPV6_CSUM | NETIF_F_RXCSUM | NETIF_F_TSO;
-> =20
-> +	if (ax179_data->chip_version =3D=3D AX_VERSION_AX88179A)
-> +		dev->net->hw_features |=3D NETIF_F_RXFCS | NETIF_F_RXALL;
-> +
-
-[Severity: High]
-Does ax88179a_bind() forget to initialize ax179_data->dev,
-ax179_data->rx_ctl_lock, and ax179_data->set_multicast?
-
-They are only initialized in ax88179_bind().  On every AX88179A, AX88772D,
-and AX88279 device, locking the uninitialized rx_ctl_lock violates the
-spinlock initialization contract, schedule_work(&data->set_multicast) hits
-WARN_ON(!list_empty(&work->entry)) in __queue_work(), and
-ax88179_deferred_multicast_write() dereferences a NULL data->dev.
-
-[ ... ]
-
-> @@ -1050,10 +1079,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, =
-struct sk_buff *skb)
->  		if (pkt_end > hdr_off || (pkt_cnt =3D=3D 0 && pkt_end !=3D hdr_off))
->  			goto err;
-> =20
-> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
-> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_=
-HLEN) {
-> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)=
-) &&
-> +		     !(features & NETIF_F_RXALL)) ||
-> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
-> +		    pkt_len < 2 + ETH_HLEN + fcs_trailer) {
->  			skb_pull(skb, pkt_len_plus_padd);
-> =20
-> +			if (pkt_desc & AX179A_RX_PD_DROP)
-> +				dev->net->stats.rx_dropped++;
-> +
-> +			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
-> +				dev->net->stats.rx_crc_errors++;
-> +				dev->net->stats.rx_errors++;
-> +			}
->  			/* Next RX Packet Descriptor */
->  			pkt_desc_ptr++;
->  			continue;
-
-[Severity: Medium]
-Does nesting rx_crc_errors and rx_errors inside the discard block cause
-them to stop counting when NETIF_F_RXALL is enabled?
-
-Valid-length frames with AX179A_RX_PD_RX_OK clear bypass this block under
-NETIF_F_RXALL, so neither rx_crc_errors nor rx_errors is incremented.
-
-Also, frames with AX179A_RX_PD_RX_OK set and AX179A_RX_PD_DROP clear that
-fail the pkt_len bounds check enter this block and are dropped without
-incrementing any stat, and usbnet's rx_process() does not count them since
-ax88179a_rx_fixup() returns 1.
-
-Finally, incrementing rx_crc_errors for every !AX179A_RX_PD_RX_OK frame
-assumes that bit only signals CRC failures.
-
-[Severity: Medium]
-Can L2-errored frames admitted under NETIF_F_RXALL be falsely marked
-CHECKSUM_UNNECESSARY by ax88179a_rx_checksum()?
-
-When NETIF_F_RXALL and NETIF_F_RXCSUM are both enabled, frames with
-AX179A_RX_PD_DROP set or AX179A_RX_PD_RX_OK clear now reach
-ax88179a_rx_checksum().  Because ax88179a_rx_checksum() sets
-CHECKSUM_UNNECESSARY from the L4 type and the absence of
-AX179A_RX_PD_L3_ERR and AX179A_RX_PD_L4_ERR without a positive
-checksum-verified bit, any L2-errored TCP or UDP frame for which the
-hardware skipped checksumming would bypass software checksum verification.
-
-Gating ax88179a_rx_checksum() on (pkt_desc & AX179A_RX_PD_RX_OK) &&
-!(pkt_desc & AX179A_RX_PD_DROP) would leave errored frames as CHECKSUM_NONE
-for the stack to verify.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-fcs-v5-0-b=
-84878a684f2@birger-koblitz.de?part=3D2
