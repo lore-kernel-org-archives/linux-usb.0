@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643992;
-	b=hVIqCNXyLTLroXMi0BIR+Zv0eC817eT3k4pFYMxdybvanHDkSTEyeOBHbXRjOFHD3CVQ
-	 m62ydZIiLPukHMKAsxwfUksvK2hJm+FXTJREOIsxHEV7MN+zCC9pjeYYzSls0BJqH8KU5
-	 kJKb9u6pyB1MMkEiUOQpVxyXpareutWTw3tYOR7XPldniG67+qWmvKNhHnRiWa6QyhFzQ
-	 BjZlhGNX3LibzHxqqxbUhJPS2Gt7rNaRatBT67s+KP+FSZV9u3C3YeKrIT/8GHLlf9gBo
-	 vr7GR65kZJDveE4ily8/dKkdd92x/tP0VLbHqNWuN1So+IvHVdi0kY2Hyp5kCd0u+CQ==
+	t=1796644419;
+	b=ruMPz7oaRMt66j3S+zXfofT0lpDdkrjbSsBO525hxNVuAeA68SUeWZdZbMWXIMT+7iw6
+	 9VnLdqWOgBhM48ySvXfNaYjqkhILK8CNhczvLRJzTf7mjTLQ2+n2xtpaAJ2qVCHDWuyqW
+	 2X/xSzqEfewDfZbemHqcNHR1tuJ5gX9aH8VVEAljpR7YKHR4jP6rJuopHGryjCaAnyOux
+	 kIt03cnT1ryUvVbTgtiwPC5Jd9Gfp8wCBNjExg8K2Xyfsh9i8sfoV5q3ggoF+pxMF0iuh
+	 3gSE0XYTHh2Is8UB3M4ESQAOSAj2U7ERHDH9WQmSS0ck+pTkyCGzNYjBSm5qtjgH8eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ciY6Pni1jz9vPVBQ2QJ7deKkmpHYe/Qhf6t9R1j8aIQ=;
-	b=hRxLEGi0Fky9lUqAwA7Crs8l/KrWCKhS07hJpdOJhNu8TvmUppuRKPav71Wi4EKjI2Pu
-	 9HzEFaDscxMEryXt2NS2T0MsHFE4hYPqcmQKIcuv9PwU+rCFYlzbmfkaVaY6oEoZ4N9et
-	 w/3auTR7YEbQqpngJX7MmJVP4TIueN1mX8+OU4265MPgZsmrezVfk9mtfmAvlzgfY4eGr
-	 sDp9VQBhtYVG305DzIrSX1IfELLJadxmkFXXVMq3FM34WlgQq/vTf89gSzYN+jv3e+FXu
-	 C+IvgeT4tAr+UFy77dC+HOB0Ldv8pYSjLFgkruP0N4+y8gGQtQHYYDJ4280Qo7Sk6NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644419;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SWCVw3gK1yWiS4TlmdJK95yHtPxEBjCGfgkyssMHF0I=;
+	b=cX+wMDMAaW+DUrHECt21xoV82MR9CS5TKvAqIeAuFcBq9a6BbjLsy/uNlUlVgRJLHEer
+	 fpY0iYAdqm4AuaRsgir21iR5LOLZY6gjy7By6QIgEPeuFcNI5VNX2Cr1zpaZZJqNXLux2
+	 9yDoWOKu/QXl20FOG8NJxNZsh5MQ5DlF4o1GfXDjV1lyymozoznDwK70wqOby54tMfB8c
+	 /MP4AtAwWVkEbGjicsfNOWwIYZdrUqERALqU24mraA8ExswJUeG0bzFZudXBObbBdqm9o
+	 znJpI+j90lFgJccJaQJI7rzGuZyCvyMgGnn3856l7IHbvt1GXW9RCQpDgvzyO+hP8MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ta1KInib;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTvBesmh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2E6606A33E
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2E6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25EE606A31D
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 11:53:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ta1KInib
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so21700705e9.2
-        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 03:46:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796643990; x=1797248790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ciY6Pni1jz9vPVBQ2QJ7deKkmpHYe/Qhf6t9R1j8aIQ=;
-        b=Ta1KInib210FnQ3t9aehAcM0/gOX9paXtXlwkaJn6g4I9nKIzB5v0uGe1WyqzVsm/L
-         9289m+wPfl2PmWBBcUEjZHhQQPHH7gCEDX+K+nGOnLOvG0yKWv6wrIhLP1rG4+6AHmse
-         HSzXk2wV2G1of9pPQ4mZu621NY8SufdBMGiDHYG3VfXMJa49OslgqRHrBQ+QW1skjO57
-         fp4ULIZ14WiPp8ppjIwNJ2OE495s4Ayr/HsjWoqzJutHldRNus+iMnh4tSplly/MaIhj
-         lo4gTXh+ibHofxp14PL2hCTm9KHjANSPFQqkNL/1E+iYtSJqJIkpsOjPg+017F4jDKSB
-         nt/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643990; x=1797248790;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ciY6Pni1jz9vPVBQ2QJ7deKkmpHYe/Qhf6t9R1j8aIQ=;
-        b=JdyAZ38+zrnJzTAKdEPd3uyoWkE2kfir2aVuBWmuxD3RiYCy+3ZrqbdA/wss6pWQao
-         jenu5KnCE2+UdUzBh5rszt2UD9HxUvPL1NVt7o8J6lxIm+Vsok9Sem9z7C+XO9GGNvQR
-         KkdgWR2sHa0izaRkSLy9+tFVbezsJf5wgb5rAYkxvceSX0IBZRx4ye99LQ8SQB1K0KG7
-         9B36M8VNG57gg7EDEcwZIZLLOZa/mU7aYlE9HmZkWZmeUwhGkv91Os+2GueGldk6CvLZ
-         v958vOfmr4hykaNG0o6Eie7bzQAiLDHEsXj2B/vPSqS3LykTlBg1Tff8rCTyemHuGyAu
-         CDUA==
-X-Forwarded-Encrypted: i=1; AL+hErFn4Dl8t383g5loSPyvNAAtATouVdvLay3+T/rviG/WZRArqefn1nYyDAEeU98PdKnKB6pAiSpfJ34=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Uah6FGCpTLIcXCXiL2eprvGsmTIV3Mz1TWaZt8Qq55ImhaRm+
-	dmC0/4lMkR39Y/s8hmy6blXSRd9LeurSl4B/1oFalO1mURtSiRsQBD/AxkURIWL5/aQ=
-X-Gm-Gg: AZFdTZfLpVRwJ/nqJ2p1c8V3inBET2Uk9do4e+zv3PWqXA/cwlPX039pWM03rxUtAM7
-	KxNBvvzHGmnN6Q235FJrofn2gVxO06LbeATOOJxgIHZd5w0fLXTKlQVAwSJrdjRYrYhV8bZzMy6
-	FvZSUEO8S2myMY0Alg098rhRq1ddltpQm1ovU8iY+l540VcCo3eHs2rPE+wQ7alUC9BHMcItnRg
-	vo0PQ3t79dh52zabC5b8QcAHZh9pbBHqusp2IW9IxMwSGcFJ+s5o3snhCN5Qdi3XqDntJEi5WH8
-	Ot9MIKqthyyd4x0mGiXemDfSfE0pFhkGkJRjRQV+nSi5bwFy91fK+x1j9laDchEDCRhAw1Z9Y/3
-	6iTP7f1h4k1tbhTCYMQ1HzVnz0YOwuZapgYW3vCuT5L1ZZ6loDqL9uXSpBRJopfB7rm6zqWE+oT
-	HnsIyxpzB/lvM6hxGV7I2KYmrOB+9CEt2f02ZjgRBT/XhPBVpAST4bzg5zVbJcHPdgrsz4RRWJc
-	y5qamNHhDnbtieRVxLRJ5adY5Vc6MkvLG6dHbTs838OawHvO9htEJVzdagajmn+u/e/Yvu3LIH2
-	3knt0PNV648YOzZW8CIHOkptp3QBqhrkEsFjuOZA1ZRfp6noEHMS33+LvOORyHGEGzNCqZPBdCK
-	LqMQz0Tgn6mc=
-X-Received: by 2002:a05:600c:b99:b0:4bb:a602:6c8b with SMTP id 5b1f17b1804b1-4bbeb8c93e4mr210855915e9.14.1796643990213;
-        Mon, 07 Dec 2026 03:46:30 -0800 (PST)
-Received: from ?IPV6:2001:a61:1369:1201:ee:abc1:9291:8c40? ([2001:a61:1369:1201:ee:abc1:9291:8c40])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fc7sm25945766f8f.57.2026.12.07.03.46.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:46:29 -0800 (PST)
-Message-ID: <adee423b-adf8-40e0-8eb4-aa09eaf79a39@suse.com>
-Date: Mon, 7 Dec 2026 12:46:29 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTvBesmh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398761F00A07;
+	Mon,  7 Dec 2026 11:53:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796644419;
+	bh=SWCVw3gK1yWiS4TlmdJK95yHtPxEBjCGfgkyssMHF0I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CTvBesmhXLBPRuMG7fh88elUsOeqeL226XyDCo6TZK4o1ZdBSISaCJPiyTvGv9E68
+	 ZXIqLDy+Eak0f2nB1fTwrfMYvoDmA3sZZu/xlQuKQdV79qNQss7pIZhK3KVp3I41SV
+	 ocxiiM95SmExfhq+SvPmUyrUCXad17WJHZdR1gT+akw66TnqYngCMVeO3l+U6l60O3
+	 DqszEDJ1oCI50Ai81KtNLah8dluKmkh51vlJv5KSyXw/YE6D35950FBZ8FTJboCP54
+	 Y/5jFEb6sIfHsPCvPTUhDeaEqwAeKgkMLE+s/KgpGu0+eCkByughb73tp446MkPmow
+	 33KcqTV5GVyVw==
+Message-ID: <sashiko-outbox-253947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: gadget: f_printer: close the soft reset races
+ with the data paths
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ibrahim Zain" <zeroxjacks@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <179664282351.999.17952148785051709278@gmail.com>
+References: <179663633779.1169.4044301468421337171@gmail.com>
+ <179664282351.999.17952148785051709278@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 11:53:38 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -92,44 +60,238 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: cdc-wdm: fix double submission of URB
-To: Timo Joannin <timo.joannin@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: =?UTF-8?Q?Bj=C3=B8rn_Mork?= <bjorn@mork.no>,
- Greg Suarez <gpsuarez2512@gmail.com>, Gui-Dong Han <hanguidong02@gmail.com>,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-References: <20261203121557.249197-1-timo.joannin@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261203121557.249197-1-timo.joannin@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] usb: gadget: f_printer: printer_fsync() holds lock_printer_io
+  while sleeping
+- [Medium] usb: gadget: f_printer: unlocked reset_printer write in
+  printer_soft_reset()
+- [Medium] usb: gadget: f_printer: use-after-free of req in
+  printer_write()
+- [Medium] usb: gadget: f_printer: req UAF in printer_write() before
+  interface check
+- [Low] usb: gadget: f_printer: duplicated subject line in commit
+  message body
+--
 
+commit ed189fcfacd0d81cd9e56dc57f965b70da3276a1
+Author: Ibrahim Zain <zeroxjacks@gmail.com>
 
-On 03.12.26 13:15, Timo Joannin wrote:
-> Syzbot found a bug where "URB submitted while active".
-> This is because service_outstanding_interrupt() doesn't check whether
-> WDM_RESPONDING is already set and allows it to resubmit an already
-> active URB triggering the warning.
-> 
-> An earlier attempt to check responding in service_outstanding_interrupt()
-> was reverted in commit 1607830dadee
-> ("Revert "usb: cdc-wdm: close race between read and workqueue""),
-> because wdm_int_callback() left WDM_RESPONDING stuck at 1
-> and service_outstanding_interrupt() decremented desc->resp_count
-> before checking the bit
-> 
-> In wdm_int_callback check the desc->resp_count before setting
-> the WDM_RESPONDING bit so that when desc->resp_count >= 1,
-> we leave WDM_RESPONDING unchanged.
-> In service_outstanding_interrupt() bail if WDM_RESPONDING is set
-> before decrementing desc->resp_count.
-> 
-> Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
-> Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
-> Signed-off-by: Timo Joannin <timo.joannin@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
+usb: gadget: f_printer: close the soft reset races with the data paths
+
+This commit changes printer_write() to link requests onto tx_reqs_active
+after usb_ep_queue(), takes lock_printer_io in printer_fsync(), and
+updates printer_soft_reset() to synchronize RX cleanup under dev->lock
+while leaving active list draining to completion handlers.
+
+> usb: gadget: f_printer: close the soft reset races with the data paths
+>
+> usb: gadget: f_printer: close the soft reset races with the data paths
+
+[Severity: Low]
+This isn't a bug, but the subject line is duplicated as the first line of
+the commit message body.
+
+> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
+/function/f_printer.c
+> index 29c8150a7d0ab..477311a89caa5 100644
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
+> @@ -687,18 +687,24 @@ printer_write(struct file *fd, const char __user *b=
+uf, size_t len, loff_t *ptr)
+>  		if (dev->interface < 0)
+>  			goto out_disabled;
+> =20
+> -		list_add(&req->list, &dev->tx_reqs_active);
+> -
+>  		/* here, we unlock, and only unlock, to avoid deadlock. */
+>  		spin_unlock(&dev->lock);
+>  		value =3D usb_ep_queue(dev->in_ep, req, GFP_ATOMIC);
+>  		spin_lock(&dev->lock);
+>  		if (value) {
+> -			list_move(&req->list, &dev->tx_reqs);
+> +			list_add(&req->list, &dev->tx_reqs);
+>  			spin_unlock_irqrestore(&dev->lock, flags);
+>  			mutex_unlock(&dev->lock_printer_io);
+>  			return -EAGAIN;
+>  		}
+> +
+> +		/*
+> +		 * Only a request that reached the endpoint belongs on the
+> +		 * active list, and the request may already have been completed
+> +		 * and returned to the free list while the lock was dropped.
+> +		 */
+> +		if (list_empty(&req->list))
+> +			list_add(&req->list, &dev->tx_reqs_active);
+>  		if (dev->interface < 0)
+>  			goto out_disabled;
+>  	}
+
+[Severity: Medium]
+Can checking list_empty(&req->list) before dev->interface < 0 cause a
+use-after-free of req during gadget unbind?
+
+CPU0                                 CPU1
+printer_write()
+  spin_unlock(&dev->lock)
+  usb_ep_queue(dev->in_ep, req, ...)
+                                     gadget_unbind_driver()
+                                       ... -> printer_reset_interface()
+                                         usb_ep_disable(dev->in_ep)
+                                           tx_complete() -> req on tx_reqs
+                                         spin_lock_irqsave(&dev->lock, ...)
+                                         dev->interface =3D -1
+                                         spin_unlock_irqrestore(&dev->lock)
+                                       ... -> printer_func_unbind()
+                                         printer_req_free(dev->in_ep, req)
+  spin_lock(&dev->lock)
+  if (list_empty(&req->list))  <-- use-after-free
+
+printer_func_unbind() runs without taking dev->lock or
+dev->lock_printer_io, and cdev_del() does not wait for open file
+descriptors, so it frees every request on dev->tx_reqs while
+printer_write() is still active.  Before this patch, a successful
+usb_ep_queue() jumped straight to checking dev->interface < 0 without
+touching req again.
+
+Checking dev->interface < 0 before touching req->list closes this
+regression because printer_reset_interface() sets dev->interface =3D -1
+under dev->lock before printer_func_unbind() frees the requests.
+
+> @@ -728,10 +734,12 @@ printer_fsync(struct file *fd, loff_t start, loff_t=
+ end, int datasync)
+>  	int			tx_list_empty;
+> =20
+>  	inode_lock(inode);
+> +	mutex_lock(&dev->lock_printer_io);
+>  	spin_lock_irqsave(&dev->lock, flags);
+> =20
+>  	if (dev->interface < 0) {
+>  		spin_unlock_irqrestore(&dev->lock, flags);
+> +		mutex_unlock(&dev->lock_printer_io);
+>  		inode_unlock(inode);
+>  		return -ENODEV;
+>  	}
+> @@ -744,6 +752,7 @@ printer_fsync(struct file *fd, loff_t start, loff_t e=
+nd, int datasync)
+>  		wait_event_interruptible(dev->tx_flush_wait,
+>  				(likely(list_empty(&dev->tx_reqs_active))));
+>  	}
+> +	mutex_unlock(&dev->lock_printer_io);
+>  	inode_unlock(inode);
+> =20
+>  	return 0;
+
+[Severity: High]
+Can holding dev->lock_printer_io across wait_event_interruptible() in
+printer_fsync() stall concurrent I/O and leave fsync() in an unkillable
+D-state hang?
+
+Both printer_read() and printer_write() hold dev->lock_printer_io across
+unbounded waits for the USB host, so a concurrent printer_fsync() that
+acquires inode_lock(inode) and calls mutex_lock(&dev->lock_printer_io)
+blocks uninterruptibly while holding inode->i_rwsem.
+
+Conversely, while printer_fsync() sleeps waiting for tx_reqs_active to
+drain, concurrent printer_poll(), printer_read() (including O_NONBLOCK),
+and printer_write() calls all block on dev->lock_printer_io.  Note that
+printer_poll() only holds dev->lock_printer_io around setup_rx_reqs() and
+drops it before waiting.
+
+Tracking in-flight or submitting TX requests with a counter under
+dev->lock (or at least releasing dev->lock_printer_io before sleeping and
+using mutex_lock_interruptible()) avoids both regressions.
+
+> @@ -918,19 +927,31 @@ static int set_interface(struct printer_dev *dev, u=
+nsigned number)
+>  static void printer_soft_reset(struct printer_dev *dev)
+>  {
+>  	struct usb_request	*req;
+> +	unsigned long		flags;
+> +
+> +	dev->reset_printer =3D 1;
+> =20
+> +	/*
+> +	 * usb_ep_disable() completes every request still queued to the
+> +	 * endpoint before it returns, so the active lists are emptied by the
+> +	 * completion handlers themselves.  The reset must not move those
+> +	 * requests: a handler that was already entered runs after this and
+> +	 * still owns its request, and setup_rx_reqs() or printer_write() may
+> +	 * have queued it again by then.
+> +	 */
+>  	if (usb_ep_disable(dev->in_ep))
+>  		DBG(dev, "Failed to disable USB in_ep\n");
+>  	if (usb_ep_disable(dev->out_ep))
+>  		DBG(dev, "Failed to disable USB out_ep\n");
+> =20
+> +	spin_lock_irqsave(&dev->lock, flags);
+> +
+>  	if (dev->current_rx_req !=3D NULL) {
+>  		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
+>  		dev->current_rx_req =3D NULL;
+>  	}
+>  	dev->current_rx_bytes =3D 0;
+>  	dev->current_rx_buf =3D NULL;
+> -	dev->reset_printer =3D 1;
+> =20
+>  	while (likely(!(list_empty(&dev->rx_buffers)))) {
+>  		req =3D container_of(dev->rx_buffers.next, struct usb_request,
+> @@ -939,19 +960,7 @@ static void printer_soft_reset(struct printer_dev *d=
+ev)
+>  		list_add(&req->list, &dev->rx_reqs);
+>  	}
+> =20
+> -	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
+> -		req =3D list_first_entry(&dev->rx_reqs_active,
+> -				       struct usb_request, list);
+> -		list_del_init(&req->list);
+> -		list_add(&req->list, &dev->rx_reqs);
+> -	}
+> -
+> -	while (likely(!(list_empty(&dev->tx_reqs_active)))) {
+> -		req =3D container_of(dev->tx_reqs_active.next,
+> -				struct usb_request, list);
+> -		list_del_init(&req->list);
+> -		list_add(&req->list, &dev->tx_reqs);
+> -	}
+> +	spin_unlock_irqrestore(&dev->lock, flags);
+
+[Severity: Medium]
+Can moving dev->reset_printer =3D 1 outside dev->lock and ahead of
+usb_ep_disable() cause a data race and let printer_read() or
+printer_write() miss a soft reset?
+
+CPU0                                 CPU1
+                                     printer_soft_reset()
+                                       dev->reset_printer =3D 1
+                                       usb_ep_disable(dev->in_ep)
+printer_read()
+  spin_lock_irqsave(&dev->lock, ...)
+  dev->reset_printer =3D 0
+  /* pops pre-reset rx_buffers */
+  spin_unlock_irqrestore(&dev->lock)
+  copy_to_user(...)
+                                       usb_ep_disable(dev->out_ep)
+                                       spin_lock_irqsave(&dev->lock, ...)
+                                       /* drains rx_buffers, no reset set */
+                                       spin_unlock_irqrestore(&dev->lock)
+                                       usb_ep_enable(...)
+  spin_lock_irqsave(&dev->lock, ...)
+  if (dev->reset_printer)  /* 0! */  <-- reset missed
+
+Every other access to dev->reset_printer is under dev->lock.  When
+printer_read() clears dev->reset_printer while printer_soft_reset() is
+inside usb_ep_disable(), it returns stale pre-reset bytes and saves any
+unread remainder back into dev->current_rx_req after the reset finishes;
+printer_write() can similarly submit pre-reset TX data instead of
+returning -EAGAIN.
+
+Setting dev->reset_printer =3D 1 under dev->lock both before
+usb_ep_disable() and again inside the post-disable dev->lock section (or
+using a reset generation counter under dev->lock) closes both the data
+race and the lost-reset window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179664282351.999.17=
+952148785051709278@gmail.com?part=3D1
