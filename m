@@ -1,51 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627792;
-	b=cP2L2hcmpI4C/XnC5Pu2MGlDCdUT7gTurMLUp14QDYwsH3E6G/HdvGuslwePHVTCPRF7
-	 fxDdZTsDfvsos52+16kdb08Otty9wDEcZD1CmgSwEw1VzWLGBmkptQUR9gbILNUqH12YF
-	 HIqsPzno0NNW8HqwZMUljD0boW97Tg9PvvN+8jYcLj0kNDvxDh/2RGz6WuzBXOIqjD3JB
-	 KyztlmY4RkLrV23vhiQrZ13MrEsmqyozXXalJItlVky+HsAWsCO+4dwxCQzOhXhpzDOnV
-	 7Z1OA8G4+LMTF75jfGugxYKNunqXLswcukd97r7tXVGE3pU5tYhvlL3uGnJC2FlGVOA==
+	t=1796628400;
+	b=e0tJTW1XnfXQVY9rbzeLrv19NfImhcZbSy7tNlf6HsYv3dfTABcBt0VtYESSXOOy6IsC
+	 LFAJlVSbuxfMKDwrut3x4XZr0p52rFKMDCM0pcu9+Drt+1SVV6xLWVHinp0Ps/xVyQa3P
+	 4pUHGIBLSR0j29NgE4OAFG4GcJJcZ5lWVR+SkECVdcR2c3vlrr6OShSWvqseUV0KDloSG
+	 ADzYIEL7ZYxx/CvU22Ifa1OwdUuVqp4sFeX3AIoNAZiy+e+SPZOcgkLuhTcJsXhRWBjgo
+	 mSU8FHdGGXVQW1reUgQ5/SUoH5HLPlt1c2FsbRJzSP2M1DovT9faaHLat2IIS+vY1gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627792;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=;
-	b=PhA3ZrLWqoiSg0hbsYWh1a4Xb60Ptg+tU+g0+Ee42/CMtTE3YuHOGFuyWFM/3S58xcdH
-	 FQAWD5avh633fxtVFqPICY+QQrgj74ueBjKf6n3Hf4Tgv50mgZk7udP47YJsESRCed+80
-	 ozG+6FKmd7CQvGe6Wh4Z8VsNQLtQ/KpyqqDwxZVO8oN8YBpqCFs8loEKesLz5pJNBOdg0
-	 u803M1R7kwapPotVzgWpnKcVQU8wkvHoiMDFzRCyQPrfuaLlu2xImQ48APiPRs4n+HHkD
-	 k8B+IgGDeAMHS+su/TCmsEcsZjZvBysm6W0DpRtfJf4X02ekcWX3ZQ6GDgG/+fb7AuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628400;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CYfJDrxKW3MmxfZeU+FZdD9QGh5wmBs68Vms4QFg6VQ=;
+	b=A2a0YwHH6HLGJET9JsaJdD8/ony0ANNLQ9L/KgdYiFR6c/op4xA8ngo0Dc3Up+3HvK2k
+	 W51vk0TPLmmEwnZ8pDPIynIGnWzS53QbMLgyPHhI1JQhJhTIqDwwGZ0tv6gKRjRTSag0V
+	 BmHw/O7O6lcJo7COeFh/aVk5oYXi6VvFA7adxuRUUVopmlAAS4ExsLLxxJbwGDeY+p99n
+	 t/tGGwjNdJI8JeIGMiH2wqOmK2m7fjSnbntUWk+qoJ7fcTliJZnR0r6nc7d6DHMz1Ld4X
+	 4TERbjbMT7Vu5jin2qjBYiYz3sy07zXcmGxSeN004gbcxOvpjAo4BQ6TyCq5XZRH/GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7457D606A31D;
-	Mon,  7 Dec 2026 07:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7457D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGR1m1gn;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6260D606A338;
+	Mon,  7 Dec 2026 07:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6260D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGR1m1gn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=SCPrlJYUU1XH1
-	TBkTQYXjvk8OnPaYYtZHkUvTcYIjOFnqa0LOEKV8ypxlDsEYuzB6Luq2iinme2SB
-	R8aVxw+rmLMuSwkGmM8gYQl4bCSztb1OmIstltVRqCICG+zb9c6C/WirJXogMERr
-	G7r0ZAGG3gXTe+pGTW1NSG/qTmuU2g=
-Received: from dwc3_v2_final.eml (unknown [58.206.202.11])
-	by web1 (Coremail) with SMTP id yAQGZQC3Lj88XRZrbVQpAw--.58836S2;
-	Mon, 07 Dec 2026 15:16:12 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
-Date: Mon, 07 Dec 2026 15:16:05 +0800
-Message-ID: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796628401; x=1828164401;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CYfJDrxKW3MmxfZeU+FZdD9QGh5wmBs68Vms4QFg6VQ=;
+  b=YGR1m1gn5RtIeFNJnahYa9BGtfInw92FYbF2CYCgAPsJz44p0Ggpu3hP
+   g0ZzPEzBSOaCyZAtY5jiVSHfrsP5fLG4vOmBoX2Zwgy6IwYVInkPA8cF0
+   5VPb/qHTSR57HVWDtBCMlkvLcmYecvIAmnR0+opFj2sMatxo60sWdML/D
+   pOd6UR4C51u5k72rZQH1Tze5GQtMKJQm8C6NCrFbbn+ENr1nglc6KmBwQ
+   DRw4Ymhlk01D20kcWRlMLcjEqhvgDrUMKC5mt0tdPSZE1SV2NQk+aqzr3
+   QAeEva7rVRNbelYAGrRX/FdG10Oa5jaFk+rULP2DoDvTNEzrXwl+KWjgI
+   A==;
+X-CSE-ConnectionGUID: KFc4yyTER/edJN60K22jMQ==
+X-CSE-MsgGUID: E6pJZlPgQmeiFBhkWeMvhg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5418255"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5418255"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:26:40 -0800
+X-CSE-ConnectionGUID: LCQz8iSYTZCoUGFFlLgz9A==
+X-CSE-MsgGUID: kAV/6wXxT12B/QbD2d3NZw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15098595"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa009.jf.intel.com with ESMTP; 06 Dec 2026 23:26:37 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id ACC9998; Mon, 07 Dec 2026 08:26:36 +0100 (CET)
+Date: Mon, 7 Dec 2026 08:26:36 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] thunderbolt: Always generate the USB4 host router UUID
+Message-ID: <20261207072636.GN953667@black.igk.intel.com>
+References: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,66 +84,107 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQC3Lj88XRZrbVQpAw--.58836S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFW7CrW3uw43uw18AF45trb_yoW8ZrWkpw
-	4jgrWkKw1kZF92va1DC3WUuFyrtwsxG34kGF97K3WDWw13GF1UJrWxGa45XF1kJrs5twnY
-	yrZ5tw4UuF4DJaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
-	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
-	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgF__UUUUU
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIOD2sV4tH6AQABs2
+Content-Disposition: inline
+In-Reply-To: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
 
-dwc3_meson_g12a_probe() enables the vbus regulator, but the remove path
-neither disables it nor runs the suspend callback (pm_runtime_disable()
-and pm_runtime_set_suspended() short-circuit it), so VBUS stays powered
-after the driver is unbound. The probe error path already unwinds the
-regulator, but remove() is the missing counterpart, leaving 5 V on an
-attached device after the glue driver is detached.
+Hi Mario,
 
-Only disable vbus when the controller is in host mode, matching
-dwc3_meson_g12a_suspend(): dwc3_meson_g12a_otg_mode_set() already
-disables the regulator when switching to device mode, so an unconditional
-disable would drop the reference count a second time in that case.
+On Fri, Dec 04, 2026 at 03:01:22PM -0600, Mario Limonciello wrote:
+> The software connection manager derives the UUID of a USB4 host router
+> from its UID with the upper two words filled with ones to match what
+> ICM does. The USB4 spec however requires the Domain UUID used in
+> inter-domain communication to be generated according to ISO/IEC 9834-8,
+> and the host router UID is not guaranteed to be unique either.
+> 
+> If the IDs are not unique then when two of these hosts are connected
+> together each side sees its own UUID in the inter-domain UUID response,
+> treats the link as a loop and never bonds the lanes, which caps the
+> host-to-host link at a single lane.
+> 
+> Always generate a random UUID for USB4 host routers instead. ICM never
+> manages USB4 host routers so the ICM compatibility argument does not
+> apply to them. Device routers and non-USB4 host routers (including
+> those managed by ICM) keep their existing UUID so their unique_id stays
+> stable across boots and matches what ICM reports.
+> 
+> As a side effect the host router unique_id in sysfs and the MAC address
+> generated by thunderbolt-net (derived from the local Domain UUID) now
+> change every time a USB4 domain is probed. Update the ABI documentation
+> accordingly.
+> 
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> ---
+> Changes in v2:
+> - Only randomize the UUID of USB4 host routers. ICM-managed and other
+>   non-USB4 host routers keep their existing UUID (Sashiko)
+> - Document in the sysfs ABI that the USB4 host router unique_id is
+>   random and changes every time the domain is probed (Sashiko)
+> - Note in the commit message that the thunderbolt-net MAC address of
+>   USB4 hosts now changes on every probe
+> - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
+> ---
+>  Documentation/ABI/testing/sysfs-bus-thunderbolt |  4 ++++
+>  drivers/thunderbolt/switch.c                    | 21 +++++++++++++++++----
+>  2 files changed, 21 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> index 4c954cb6b5e41..f0f7302613267 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> @@ -192,6 +192,10 @@ Description:	This attribute contains unique_id string of this device.
+>  		newer hardware) or based on UID from the device DROM.
+>  		Can be used to uniquely identify particular device.
+>  
+> +		For USB4 host routers this is a randomly generated
+> +		Domain UUID as required by the USB4 specification and
+> +		it changes every time the domain is probed.
+> +
+>  What:		/sys/bus/thunderbolt/devices/.../nvm_version
+>  Date:		Sep 2017
+>  KernelVersion:	4.13
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index 8899fea713ac2..a693cf123e71b 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
+> @@ -2873,10 +2873,23 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
+>  		return 0;
+>  
+>  	if (tb_switch_is_usb4(sw)) {
+> -		ret = usb4_switch_read_uid(sw, &sw->uid);
+> -		if (ret)
+> -			return ret;
+> -		uid = true;
+> +		if (!tb_route(sw)) {
+> +			/*
+> +			 * USB4 spec requires the Domain UUID to be
+> +			 * generated according to ISO/IEC 9834-8 so never
+> +			 * derive it from the host router UID.
 
-Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v2:
-- Guard regulator_disable() with priv->otg_phy_mode == PHY_MODE_USB_HOST,
-  matching dwc3_meson_g12a_suspend(), so the remove path does not disable
-  vbus a second time after dwc3_meson_g12a_otg_mode_set() already disabled
-  it when switching to device mode (Sashiko AI review).
+Can you trim the rest of the LLM generated flood? ;-)
 
-The unclocked register access in dwc3_meson_g12a_irq_thread() during
-removal that the review also reported is pre-existing and independent of
-this change, so it is left for a separate patch.
+Otherwise this looks reasonable to me.
 
- drivers/usb/dwc3/dwc3-meson-g12a.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index ca07e813fd64..1b5bd088427a 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 		phy_exit(priv->phys[i]);
- 	}
-
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
-+		regulator_disable(priv->vbus);
-+
- 	pm_runtime_disable(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_set_suspended(dev);
-
+>			 * The UID is
+> +			 * not guaranteed to be unique either (it can be
+> +			 * left unprogrammed) and if two hosts end up with
+> +			 * the same UUID the inter-domain link is mistaken
+> +			 * for a loop and lanes are never bonded.
+> +			 */
+> +			generate_random_uuid((u8 *)uuid);
+> +		} else {
+> +			ret = usb4_switch_read_uid(sw, &sw->uid);
+> +			if (ret)
+> +				return ret;
+> +			uid = true;
+> +		}
+>  	} else {
+>  		/*
+>  		 * The newer controllers include fused UUID as part of
+> 
+> ---
+> base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
+> change-id: 20261203-thunderbolt-fb97fb283a60
+> 
+> Best regards,
+> --  
+> Mario Limonciello <mario.limonciello@amd.com>
