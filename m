@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635927;
-	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
-	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
-	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
-	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
-	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
+	t=1796636339;
+	b=CgFXEwMk3XRV4L8krs2k3aIzmKxgQBYcpqLv4FeuYLADoYgBrsChM8OQW6jYz12zwZbs
+	 At6s7LRCWPPKGKdAujfHZvVrYXmzLey84+Vu04eXPojCI/irf/U1l3mtQwCe7s/1HkSKq
+	 pDyY540o8BQDHQA8+E+x4rL0Pw8KVQ8A+M8LaBAxy49VGQ6WOgS71cyky+2OX2GadbmQU
+	 ndbfvZ5Soof0z0F+fC+2+qDFTnhw8mJ+G9a0FgT+7R4hCkYZhJHRskGDqnXFqyPV6RVks
+	 kZcIzGHWEnYJB4Ve00YsZ7w4/YVuv6ImZ9S7bMmWrA1hyyCkCdMHcXfrckN5D4p4V9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
-	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
-	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
-	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
-	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=X0sxWcQyFhucT8jCvANficMSAw0cKlzPrff7I/EwPbo=;
+	b=DEczP8+uSzFIqzBTSfboWvC7+v4ZKQV2I36/ELFUA4DAaz8HkPa+iIHAQ9TemLDHrCDN
+	 iYVEYUJmUjukEGaxIWHnatRQEGb+XUhROY1vFXWZ2ctgYybmGSfsdPIPLsuoZOV328nsH
+	 2yIjZpGwz3eyUHR+wgVmCHF5C2NjEkENp4cGJIYNsNVlUKE4ciANgp14Hzsw67B2s5Jcu
+	 FNgnnwEYVJb2q/QJWbrdkoIyY/qycK1wOi53HszX+HcbujoNpw3kd5DgSNC1L/fV2wyKw
+	 FbCoRfl86xGsUAkaq5+hkCqBD7JqXTXjVC0qDvuGfmrLvOnSzWJQ/rOe+IAgLz2+ksw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IoMRP3c0;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
-	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E77606A31F
+	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 09:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
-	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635926;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
-	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
-	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
-	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
-	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
-	 nV7EIgUNxN8fg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
-In-Reply-To: <20261116144103.GU11319@unreal>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
- <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
- <20261116144103.GU11319@unreal>
-Date: Mon, 07 Dec 2026 15:01:52 +0530
-Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IoMRP3c0
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f01f296937so22797455ad.3
+        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 01:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796636338; x=1797241138; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X0sxWcQyFhucT8jCvANficMSAw0cKlzPrff7I/EwPbo=;
+        b=IoMRP3c06cImH3f0S+xs3gQGhsCs7Zl3nVipgX6LgEkab4cz3dmWct2Q1TT9iFjrL0
+         UR/7blMimZ6qZfIbIVPcWDe+xeh7f1nmJOokq+AU6ScRGAI1jXhc0zQo75yaLTl9JMiz
+         YBEjYMRA4Cs5sVuJsVAJzjk/FP0Cj5SgH1rpLIEWSCL/vtOGxbjzd8ra194sVppolGPB
+         glObO1q+FX9t2jRDF7x8ym/0qRvCX5eKcYbqXsbR5dHHO5EBg2L8DF4V9kElHuL+09KB
+         2gTr0gjXs2mPgZFCGBCL1q0sNqi0QY6QendCvV24nlM6PKjdWWMTHSJeM6zdXg7GRQ2W
+         zBXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796636338; x=1797241138;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=X0sxWcQyFhucT8jCvANficMSAw0cKlzPrff7I/EwPbo=;
+        b=G7eTXQSlwtX4GU3+UNUMSvJjQHvbvNu4uZmfCFcnKeeGlSeSlzooCmKRPoWHRi7j7c
+         fO0i32J3J6E62xDalilXJyEGadTsR4AB7B/NPUCCM+o15shQbTMbFNFkk2iahfvZnUcs
+         mvp4KoKmwyD8ocaQZxGgzUwexc1P7M4Yirc3WOa3pEVTl2bQF3SCiotMlOA2r+flpQB8
+         oJgNzr5r1vBRJ1FQiINgqML4p3niMmGAIwkdPnu327UtHHkCpFCVOd2cNP/ESpOOaTXT
+         iUMYl84LuvgX4sDj15UPFzDrumOkSIDlTrjfd9F6L9PuDLXDqEcOhNrP7+nhCPCE2UUh
+         OwlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtSGl/d6npZZEkICSuaUrAotTwQ3uuTF8k86/as/V8oBXmjH4a6YwzJLUycSxisabo7YTpqtOTuIk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHK/AqXIzzcbyMsH2pgDGoP8pCW7WyXoZSfrJrBXsxfTvh0ZJZg
+	NCzB7XIb8ueLClFMqImSnGSaNUp7JSECnmn+3DWnZSbnwkOdkzpwUJo=
+X-Gm-Gg: AZFdTZfOLXIuLgjPXVDp5t+yevD5nhIlLhbjzDQqW/ETnCXI/uQJJWHDDypXFQ9CwmB
+	5QT1HTgG9XHToP4elksUQzuyx6U+7TQCSY5gQnBAhd6h0yLKbGbB8XD50hOKBmTuaMxZx09X6Oy
+	4tohLxKfZcnAN/ikFGNusGnxTudZHYq40J4VcTwwQr+2SspAgPRnRfqHAsAHnI5lE67KjidSR+9
+	5A9c0uEMxU/7H2+0dhOXv1o71GEBwfCG5P5yz5tV5ZD21ux7LXb43sa47TDEvqnAAMp1hQ2hK+q
+	+jD2sqKeejmh4Q+Q8CnJo01W6Y2LU+p7O6f5Yxf2gGTTZmNX9LCftUKLRE0/ImIvQXAM+f7ZpUB
+	Cf1fmoSXLVS6BjCGf/Rgz7W80AeKJpNhemwJeajk8Rsnz5+KAI2G90d/aEMuit8w4KJDF+dVUTp
+	rGbZj+oG2vYbW+sY1UijPpbkZ93FkZeh8Y1gB3/ONQvyIgXa80aA+42kdYH+Gm1B7PYXVp6+Q0V
+	5iZhSSotQIr9GgNOl97gUgIdMOlCSCB3292x/VB3r32XG9eZlYzin2sSR4WHGYWTIPJ0gsIH2eP
+	RW8V1WlG/BEaydplHwh0X1d3j/4tfSoFalevJPGfN4Gt16nD7lEBYMja36/mfmy/GtNRZOnh2wd
+	MzMh2phEArAYK59QnL27HQyptgGA=
+X-Received: by 2002:a17:902:f650:b0:2f0:42b6:eba8 with SMTP id d9443c01a7336-2f1ba16a284mr93369555ad.27.1796636338451;
+        Mon, 07 Dec 2026 01:38:58 -0800 (PST)
+Received: from [127.0.0.1] (ec2-35-94-41-109.us-west-2.compute.amazonaws.com. [35.94.41.109])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793fe6dsm47556845ad.44.2026.12.07.01.38.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:38:58 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: nkapron@google.com
+Cc: gregkh@linuxfoundation.org,linux-usb@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_printer: take dev->lock around the soft reset
+ list rewiring
+Date: Mon, 07 Dec 2026 11:38:57 +0200
+Message-ID: <179663633779.1169.4044301468421337171@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,66 +97,74 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
 
-Leon Romanovsky <leon@kernel.org> writes:
+printer_soft_reset() re-links every request list without taking dev->lock,
+while every other path that touches those lists holds it: rx_complete(),
+tx_complete(), printer_read(), printer_write() and printer_poll(). The reset
+runs from printer_func_setup() in the control request context.
 
-> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
->> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
->> > > +static inline bool
->> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
->> > > +{
->> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
->> > > +
->> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
->> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
->> > > +}
->> > > +
->> > 
->> > Could you clarify how this series will work alongside device acceptance
->> > and private-memory access?
->> > 
->> > In particular, what should callers of device_cc_accepted() use under
->> > this model?
->> 
->> Who is calling device_cc_accepted? I thought we were keeping that
->> internal to the DMA PI?
->> 
->> > My understanding is that trust describes the operating
->> > policy, not TDISP acceptance or DMA access to private memory.
->> 
->> Right.
->> 
->> > Therefore,
->> > neither FULL nor ADVERSARY alone indicates whether a device can access
->> > private memory?
->> 
->> Right.
->> 
->> Once you turn on TDISP you effectively activate DMA, just like turning
->> on the IOMMU.
->> 
->> Userspace then gets to choose how the rest of the system behavess. You
->> can still run a strict viommu with an adversarial driver even if you
->> enabled TDISP and can DMA to all memory.
->> 
->> I don't know if many people would choose that combination, but it is
->> there.
->> 
->> > You also mention that once a trust level other than DISABLED is set, it
->> > cannot be changed during the device's lifetime. If a device initially
->> > operates in ADVERSARY mode and later attestation justifies FULL
->> > operation, is that transition intentionally unsupported for the existing
->> > device object? As documented, unbind/rebind and reset preserve the
->> > committed level.
->> 
->> I think it should only be for the duration of a bound driver?
->
-> For now, I decided to disallow state changes because the IOMMU may outlive the
-> bound device. Unbinding does not fully reset the device, so we must quiesce it
-> to ensure complete security.
->
+printer_write() links a request onto tx_reqs_active under the lock, drops the
+lock, and only then calls usb_ep_queue(). A SOFT_RESET that arrives in that
+window drains the request back to tx_reqs, so the write queues a request that is
+simultaneously on the free list and in flight. The same shape exists on the RX
+side through current_rx_req and rx_reqs_active, and rx_complete() can be running
+against the same list at the same time.
 
-Can we allow this when the guest has no IOMMU and uses dma-direct instead?
+A host sending the standard IEEE 1284.4 SOFT_RESET class request while the
+gadget's userspace writes to /dev/g_printer0 reaches it. With CONFIG_DEBUG_LIST
+the kernel reports list_add corruption in printer_write() and list_del
+corruption in the usb_ep_disable() called from printer_func_setup(), and the
+guest eventually wedges.
 
--aneesh
+Take dev->lock with irqsave around the current_rx_req handling and the three
+draining loops. usb_ep_disable() and usb_ep_enable() stay outside the lock
+because they call back into rx_complete() and tx_complete(), which take the same
+lock.
+
+This is a separate defect from the wrong-list read fixed by b1b2382b2df4
+("usb: gadget: f_printer: use the active RX list in soft reset"). That one was a
+wrong pointer in the second draining loop; this one is the missing lock, and it
+is still there with that fix applied.
+
+Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
+
+---
+ drivers/usb/gadget/function/f_printer.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+A reproducer exists for this: a KASAN and DEBUG_LIST kernel with dummy_hcd, a
+host sending SOFT_RESET while the gadget's userspace writes to /dev/g_printer0.
+I can send it separately if it would help; it is left out of this mail to keep
+the submission readable.
+
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -918,12 +918,15 @@ static int set_interface(struct printer_dev *dev, unsigned number)
+ static void printer_soft_reset(struct printer_dev *dev)
+ {
+ 	struct usb_request	*req;
++	unsigned long		flags;
+ 
+ 	if (usb_ep_disable(dev->in_ep))
+ 		DBG(dev, "Failed to disable USB in_ep\n");
+ 	if (usb_ep_disable(dev->out_ep))
+ 		DBG(dev, "Failed to disable USB out_ep\n");
+ 
++	spin_lock_irqsave(&dev->lock, flags);
++
+ 	if (dev->current_rx_req != NULL) {
+ 		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
+ 		dev->current_rx_req = NULL;
+@@ -953,6 +956,8 @@ static void printer_soft_reset(struct printer_dev *dev)
+ 		list_add(&req->list, &dev->tx_reqs);
+ 	}
+ 
++	spin_unlock_irqrestore(&dev->lock, flags);
++
+ 	if (usb_ep_enable(dev->in_ep))
+ 		DBG(dev, "Failed to enable USB in_ep\n");
+ 	if (usb_ep_enable(dev->out_ep))
+-- 
+2.43.0
