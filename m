@@ -1,57 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636895;
-	b=y91IQBnEnaqdvDF4vBEyNp35TSVCaK7irTD1HWYRHK39klgBC2YsCECkDTcdJ2LwNfH+
-	 atTiodNfRB9CfTEROvQxjabx2R/CEIWBKn4LH4yiAj2iH49OJL0NHobwr15s0dcKIwbpE
-	 aMRUmxqh8y2BDr9LzThoTrepGEhTdFzLUujZBJnK/9jdBGdwkisjOeZg0lTh7q9zNX94D
-	 2tC48nf/D+4rNZ9x1iSzyX8gWeC2FHh6lB8zK1SaiYlz2AXsj1/DsoHKeV1Pxd4flTDW3
-	 Y1d/gjAT2gd1d0JBDPe5jqodMpsiSl6iPulFF9DN5iwzAWtrrO9ONS4Tci8qEbD1IUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636895;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3GKwo/NyvZHn8QweIBVym/uZvMmMv0SfElAvDTx1WKA=;
-	b=BGyrBqxrJieLV4XRH5twltGAVLXCunMxsDbSAwOZoh+IbhP1v9vNlhjhMHh/IBt7HYJ6
-	 pYGjARqiA+M0KVh3faFaWBRv7za2uubsIbDUJDSqoz0D7UM5MRN68Dil8tMhupDu2oOMn
-	 aNCGnoqWF5Mq3M1ngtt+v0IZvX5vO1u0bxojdNew3o/PaMkPVxO4C2DMrGaoY0IKvbeoN
-	 Y+m3Xv6qeoX64MX51M87d8AApW/JGvaMGR5turU01vd3Sy+XtUVM6jNkQl3+wMZTyL2kh
-	 GxQKHQWT3xjxNcw4SOSAaoPIBjiIrWCwROammWcOEecvC/BkoIwBqzGuOFFOi9JALkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS0aGT1G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796637456;
+	b=qVNH6V0Xp6WtCqac3phNtWiEVW2UJEgDfgB/MD8maLrGyZjU/8a0CnpHP3s+f7rwnZvU
+	 wch4UVjRFKSJKN9kOC+tahF/uS38rth4mnBPCVvvaVciMcJzqlN7wP78rU0+7xzuYpR3P
+	 SDJgJohrZfngmDCTVy7awD4V2cBiPklAUiSJdjHwwl/UQMGRv8tqAqLUI2rui8UT8eEiD
+	 ReRCxBqEhlmYN71WXM3qfQjF/zI1Gi5XTHNTZCPE25NZ8bewi/2tpYKWm4JgwRcL9aIki
+	 ZE03m14kK5rovJ/KPXw6z3MGlStaNevy0snEpdulJeoXR9kHEJL91gWTBWSLaDrHLZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637456;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FyhHN6fDjtJWEQ9lI5MAmWMOrM/jVXajZkiBqLNadlY=;
+	b=PGB+49KdZQAe3J8LOtnhl0vKcsjgHYlSAkTae9yIcklwU74/uiq+tKcsx39ofB0MRGSk
+	 E+JvshH5ACtG8gPFDWMoZbYubx9ZebG6VmPfhnrooTVL9E3ytkcyeNYvXimSJcuqzBENr
+	 fXflSjT9o5Bw0pt5tXbk5l8ZHOnjbn4FLdEQvixaJ9mf8D+elhdCrhQ5zR5StSdVccg1J
+	 sizSGy37MWY7I3m/m21fFbb5WQuR3z67fSWqA4/ME5j/DkgNukdGvXATpjUVAliure98n
+	 cMp+4TOvtWekcLh0RVWlQk/VcuikQFGAdPh1EZvbmzwbpJ68Zc0IsDB8ML8kPi0FJkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2096.outbound.protection.partner.outlook.cn [139.219.17.96])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB2F606A31D
-	for <linux-usb@vger.kernel.org>; Mon,  7 Dec 2026 09:48:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS0aGT1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C92C1F00936;
-	Mon,  7 Dec 2026 09:48:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636895;
-	bh=3GKwo/NyvZHn8QweIBVym/uZvMmMv0SfElAvDTx1WKA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JS0aGT1G+f0k5FvqOcscyWLz5uu7Nb0V638UTiXoWQOOqp7f/+3zzMDh4Aohw+W4O
-	 o/+1WUPKxG3blU8RJeW0oRP7akKEjBFB8Eul56zsway2slxQUiWF1BC4Zml7/cbn7d
-	 U89MW156LEEZ0JzKKBof4/nMOc0vPRXfUQyLZX52PZD0PDU2z1UQHCXQvU6koKtRLo
-	 R2CJf9/BDbgo1xEedgp9Kf4cyqTyEzNCUxf7UpStvvJmfAlPajdHJ3r0eQqbHRs8yp
-	 j0ETLaJN8k3jTrhWivqguZ49vowVk+SlVnBWyyGb1DwiUjHfuFg8E8Y1TanPzL/eQV
-	 totoE/CHqfyLg==
-Message-ID: <sashiko-outbox-253732@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: dwc3: gadget: Fix spurious suspend event during
- HS link training
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Saranya R" <saranya.r@qti.qualcomm.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261207092958.3948138-1-saranya.r@qti.qualcomm.com>
-References: <20260907101236.1543438-1-saranya.r@oss.qualcomm.com>
- <20261207092958.3948138-1-saranya.r@qti.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:48:12 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33539606A31F;
+	Mon,  7 Dec 2026 09:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33539606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=NOucJ72i+6g4hNneWO4iK8v8Gp8xJVxhYhD0uyGAAVdjLOONbo6GFEbtIr9guV7ZYhXX6Lc/SXN+atfNrL3D2+idTMhT2rZNU39WivXeP37dfR2mXmJ67eUKJl+QjVzFdCNCzL3W+b4Bkrlhwimc8LEl34SvgPTc4y+EiWbkqWqPMMok1W2qN9dg31P4LFDTrkneIjkNkx7TvXGkX/713fiuG6GwsiqEqq3Ts1gjW7CJkHvQkPjMazQw/j+16CtT5GdwQl1ASiTmo6XRJgG3NhGlDGJjA842o1u6wlHVyk/9dR03xY0kAO8u6ky32K65JmYDqyGOXRIoEuwi6Gi79g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FyhHN6fDjtJWEQ9lI5MAmWMOrM/jVXajZkiBqLNadlY=;
+ b=K9CA2fOvH4lbUtnwlkpKSQ+WYi9Wetf2WryQl5a8l/julsnP4FVi4UeS+9+NFGeBub5WNyAdbuYPu+vtZmPLtFmq+uBfmGcEiQQEMx8TY2WTYV4DmlMbKcxtBAfTFneVXOQ4TSDDaN2JqRNx07FWcnG0cn1is9Wlu82s/rdrbVPq9MRCTRxq8Ff8XnoxHad4y5sKr+EHZHrht+QaTQ9oscyKQ72XC17vfO0nwZIO6la38EljI/3RmM0ERuYQLwYoySX8N1P/jc9uoZrS6JdKp/Mo5mZbkA8hvnLNoSnL8Fp4TgVmxh6rqta4hL0B/fUZV0t1oTRVzNjhK9zYAh1lnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:e::7) by ZQ0PR01MB1016.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:c::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Mon, 7 Dec
+ 2026 09:57:22 +0000
+Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d777:e23a:d111:5fa1]) by
+ ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
+ with mapi id 15.21.0639.017; Mon, 7 Dec 2026 09:57:22 +0000
+From: Minda Chen <minda.chen@starfivetech.com>
+To: Rob Herring <robh@kernel.org>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thinh Nguyen
+	<Thinh.Nguyen@synopsys.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor@kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Thread-Topic: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Thread-Index: AQHdfLg+eE3W2smgPkWogaOkpOIvDbdM9hGAgARzMpA=
+Date: Mon, 7 Dec 2026 09:57:22 +0000
+Message-ID:
+ <ZQ0PR01MB11111DF59B8E22F5F6BAFBA5E6572@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+References: <20261125083736.50606-1-minda.chen@starfivetech.com>
+ <20261125083736.50606-2-minda.chen@starfivetech.com>
+ <20261204140001.GA2776069-robh@kernel.org>
+In-Reply-To: <20261204140001.GA2776069-robh@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB1016:EE_
+x-ms-office365-filtering-correlation-id: 3823c09f-e79c-4c49-c68c-08df54487d16
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|18002099003|22082099003|261102130727099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info:
+ NwhVAQNgYx1uPdUTQ4yokP/LQKLpPWNEFyBJXhl1ueF9BqNCHFBPTe+xY+Fpnw3XNH0g71KFQmZSedOvxMLQl8n0RTANE6o5WlqUnmvokbMjCstXgISa6G5AGpb1/h513Msr1WA8ZOZYeZsdwFY8Quqlrp8JnILsl/l8rdC7htbILVnREr2BA2nFTw2L0sGzq4npULuaiMBC+X+J2ZYTQML9NpLlMHwOtDkZaVnFF5x512WbAhLXPlySsdD+c+laHIxAaWPOGMz5b1iR+yHrecW19TbuL3Ep9TG40hjP1nuDSdHWDH1Ar7GV8Oo6CKn1E3yOjium21SB56wW1wWEXtIN40d3ZMEn41DpYFTUL5qyU3plaQbm2cT+eRoY3J+2XU0pwnSeVwbE+eJT1MiQ4KIwDVYA4isjGoQ1+MDe10+tJRaYNZzZrQ9CeKZ6WLSSTb0boP3i8YUIjNlI2yy2DXvbZOUoPa3yPsbNYu+btYn8lssgcSR0VqfqeRKE11mkvSFEZf5uwMV2DrgpvkQaf7v9lDyPupNSxwMPcPH1uffdaudSXsJXfj023ZM6Fzm4
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(18002099003)(22082099003)(261102130727099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?REEzQm9IeWt2YWsremhJMHpjYzR5QUY3aW52dnpWdHBZbzF2Q2w3YTYvUFRI?=
+ =?gb2312?B?WTUzSnpaMHVPSkwwZUxUVVVZNjI2ajZ5SGJaZkJwVG40YVRKQVJMNUVHQTFG?=
+ =?gb2312?B?UU1FVHRoSm1lQWFNbFY2OHFteWhXS25YR1hZZ0hIR05OclhBWG5vVCtIUk10?=
+ =?gb2312?B?ZGVZQ0hBK0V3d3NvNzlqb2c4UGlBQ3Fhd0JlT21BZ0k1K2Rtb2E0MjBST1Ir?=
+ =?gb2312?B?NTRtWS9tZm5uSUViUXc0VUlqRGkyZ2plQ1Q3bm80OGxiNEdYdXZpbjdYWnI2?=
+ =?gb2312?B?SnhDTHpqNno1bFczZmxtcUpxb3RtbmFYZTV3Y2J6QXUxYzFEREpJZHRNSmNU?=
+ =?gb2312?B?SVRhK29VKzFVUC9KS1NxaWlqZUU4VG5yN29aNTd5RjlRVFpCWkY0QXpYcVBy?=
+ =?gb2312?B?bDBpRUI5Q1B4ZTJnOE5JS0J6MGZ5UFZ2UjM5ZDNpQm1ON0s4LzAxcWhZdUVD?=
+ =?gb2312?B?cS9YVmJnclRSQThNOFEzMFdTK1UvbmxqSHBuLzlHT2wrT3k1QmFaNWEvNlh3?=
+ =?gb2312?B?SXdrT01QYlFMZ3hCcFczSU8xNm1DajUrUkhSNDc1UzhzMWxVSDhBSXFCQlVH?=
+ =?gb2312?B?a09aSGlLS1JLZzVUZ0NLRDRDOFRpUVIxbXlNSEI5UVBESmdEd3dJUEhab1hx?=
+ =?gb2312?B?b2hJcVZDcUhCdDlxb0xaSGRkUUVyNVZTNmdJQzB6N0pPUnNmdnRwYm1JUzJN?=
+ =?gb2312?B?YTBjN0k5SWFLK2pBN0xvL2xqWXhKeWlERVkzWkgzWVBvREFURHlQbVdCSlkr?=
+ =?gb2312?B?WVhRMTZjeGJsQVkwVFhNa1BqTEg4b09jWllQcDV6S1p0N0hRYUpwT1ZEVVFW?=
+ =?gb2312?B?YUVXY2RwRFcxQlB1czJyUWV3bm9tNkV1eGFUd0owbXFEd3UybWQrbW9iSFow?=
+ =?gb2312?B?U2lxenhKbTArODd3TXVlelMyS1J1ZlJFb3BDc05CWEhGVEFrdWJRb2YxTFVl?=
+ =?gb2312?B?dTlyOGtHQ09hdnQzWWZMTHV6dmU5K1JFUXZVWi9qWDZOcVFidjNGd2g2Y0hR?=
+ =?gb2312?B?QitlaU81cGs5NUtSeGVJb0d2ZDlLZ3hzYVljOFZMdU5haFgzNFR5Z3FScTl4?=
+ =?gb2312?B?YUZ3ekY2eUhLNlBQNW00V3BaQ3ViY2N4aG9GVzgwbXZXNTd2UEZ3cU5PUWxi?=
+ =?gb2312?B?ZHFTN09jNHdOcnRyaHpJN0tEWU1tdW1GV1B4N0lwVTdTSlk3dnNmZFUzRG9K?=
+ =?gb2312?B?dmNwU2gvdG1NWjV6eDhFSU9GWkdCT3NjT3VTZTFOZExqQ3pSTlo5QnBsU1Nm?=
+ =?gb2312?B?M3pXRVVURm9PaVlUSXhRTzdkak5TQzZ3NUhHQUx5bnAyajVwM3pwcjdDSjRH?=
+ =?gb2312?B?TE15TWcvUGN4ZXU1US9vTUxCL2M0V0YxYmFOZWlIdURHdjZhMHBmRHdvU2JP?=
+ =?gb2312?B?eWVMcFFxd3c5cnIzcTREU0RGNThoNmJhMzYzdDkwK2JCRENtTDF6Q2U0RUJi?=
+ =?gb2312?B?WmFsUzl0dmJROCs2SVN5NDdpUVNnL05nYzY1L3lyQzhNNnFRUUdabjRYL2Zz?=
+ =?gb2312?B?REM0bmh0ajFYL0Z6UDVtUTJsZlZ6bXBvTTZ5aUcxdXZMTXdYc05GL1RQcGpT?=
+ =?gb2312?B?V1QxNGR1cXVMVHBMTXFJdTIwMjBYSDFzbm9PTy9XRmtsMmJLSFR4WE5pKy9N?=
+ =?gb2312?B?V0gzVFNaMVVTekp6R0tuRnVkNHB1SWZpcklWRmpPU2x5QW1wZUpTcDNVRWdG?=
+ =?gb2312?B?MGh6ayt6WFh3OFNYbndoUjEzSXVSOEwxbHB4VFpUM3V1ajV5MmJWU1hMWmhC?=
+ =?gb2312?B?SEVRT25vakFCbUFWOTcvNlJOS1dXM1RCcDdURnUzbXdxQUhRU1orYVVtLzJH?=
+ =?gb2312?B?WnU2bmJZMjNYREJ0ZUxmMGNyUkJad1JiMXhCM3d2SlpNdGZtSHB4dFJMTGUz?=
+ =?gb2312?B?K2JLUnBhbXpXREcyMitiWXBNTE9hMWJ2ZVBhWlpaRVJHUEpXakhxVnQwUDFS?=
+ =?gb2312?B?NEszbnI5SG9lT2F5eDRmYkNpcWVvc051ajFwbndkZkxUQWR6SnhJVjRISXlS?=
+ =?gb2312?B?c1FtMndoandwak9ZL2JMTlpNaG9HNXdQUzNhVWVsU3NKall1NVBEMHVzZ3Rl?=
+ =?gb2312?B?Rm5RWjYyS0hoNUE2UzR6b3FkdjZiRks1Ulo1YmtSUDd3NTdCYldjVDQ3bEtk?=
+ =?gb2312?B?SmFXTDl5WDNQdVdPQWJyQk5SeWNSVTVCdUJ4TDF5ZmFZVXI4bS9kWTRmeDYy?=
+ =?gb2312?B?Tit3MCtUb3FLSUtuUm40UE42djFodHpOWnc3cXhYREZOUnNTYTZiMW9JZzA1?=
+ =?gb2312?B?U0ZRTnNTR3Y2Qm9XMG5qWnc1eFY4UGhhRURUb1duWkRJS1p2ZmZGcitSdFFD?=
+ =?gb2312?B?elhQMngwQk9SN3pJWC9hSkJVUHUvMlJOTWkzYjdrclRTUk9Kdjk1OFdkMmRW?=
+ =?gb2312?Q?i7TGHPxbRRb8v0EQ=3D?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,119 +150,38 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3823c09f-e79c-4c49-c68c-08df54487d16
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 09:57:22.2879
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: EDTTaB45h1P6D1OPAlINrw7FyYZn3O6Iw8LPqEnu1EFoxnMYNvNDPqUUn3jpyBsC/O4xje6tphFrZexjGAphfnCc5pKnByMjsrzEG5XI57k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1016
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] usb: dwc3: speed guard drops genuine pre-CONNECT_DONE suspend
-  events
-- [Medium] usb: dwc3: stale gadget speed bypasses suspend guard on
-  reconnect/reset
-- [Medium] usb: dwc3: dwc3_gadget_wakeup_interrupt() allows unpaired
-  resume callbacks
-- [Low] usb: dwc3: dwc3_gadget_linksts_change_interrupt() skips speed
-  guard on <2.50a
-- [Low] usb: dwc3: missing Fixes trailer for commit 4decf4060ecf
---
-
-commit 3f112d8be31a8e65d8db2310bfa2cb6a70eb2787
-Author: Saranya R <saranya.r@oss.qualcomm.com>
-
-> usb: dwc3: gadget: Fix spurious suspend event during HS link training
->
-> During HS link training, a spurious DWC3_DEVICE_EVENT_SUSPEND carrying
-> link state U3 is fired before CONNECT_DONE completes enumeration. At
-> this point gadget->speed is USB_SPEED_UNKNOWN since CONNECT_DONE has
-> not yet run. Calling dwc3_gadget_suspend_interrupt() here triggers an
-> unwanted composite_suspend, causing the charger framework to drop
-> current to 2mA and then ramp back to 500mA on every USB connection.
->
-> Fix this by skipping suspend event processing when gadget->speed is
-> USB_SPEED_UNKNOWN. This precisely targets the pre-enumeration window
-> without affecting genuine suspend events: a real suspend at ADDRESS
-> state (required for BC1.2 compliance) only arrives after CONNECT_DONE
-> sets gadget->speed to the negotiated speed, so gadget->speed is no
-> longer UNKNOWN at that point.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Saranya R <saranya.r@oss.qualcomm.com>
-
-[Severity: Low]
-Since this addresses the pre-CONNECT_DONE suspend behavior introduced when
-commit 4decf4060ecf ("usb: dwc3: gadget: Change condition for processing
-suspend event") removed the state check on DWC3_DEVICE_EVENT_SUSPEND,
-should this include:
-
-  Fixes: 4decf4060ecf ("usb: dwc3: gadget: Change condition for processing =
-suspend event")
-
-> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-> index 702cbc8475a88..db65e96470ba0 100644
-> --- a/drivers/usb/dwc3/gadget.c
-> +++ b/drivers/usb/dwc3/gadget.c
-> @@ -4627,8 +4627,18 @@ static void dwc3_gadget_interrupt(struct dwc3 *dwc,
->  		break;
->  	case DWC3_DEVICE_EVENT_SUSPEND:
->  		/* It changed to be suspend event for version 2.30a and above */
-> -		if (!DWC3_VER_IS_PRIOR(DWC3, 230A))
-> -			dwc3_gadget_suspend_interrupt(dwc, event->event_info);
-> +		if (!DWC3_VER_IS_PRIOR(DWC3, 230A)) {
-> +			/*
-> +			 * A spurious U3 suspend event is fired during HS link
-> +			 * training before CONNECT_DONE sets the gadget speed.
-> +			 * Ignore it at that point to avoid triggering an unwanted
-> +			 * composite_suspend. A genuine suspend at ADDRESS state
-> +			 * (required for BC1.2 compliance) only arrives after
-> +			 * CONNECT_DONE, so gadget->speed is no longer UNKNOWN then.
-> +			 */
-> +			if (dwc->gadget->speed !=3D USB_SPEED_UNKNOWN)
-> +				dwc3_gadget_suspend_interrupt(dwc, event->event_info);
-> +		}
->  		break;
-
-[Severity: Medium]
-Can this speed check drop genuine suspend events when a device is plugged
-into an already-suspended host or hub port?
-
-In that case the host never issues a bus reset or HS chirp, so
-dwc3_gadget_conndone_interrupt() does not run and dwc->gadget->speed stays
-USB_SPEED_UNKNOWN.  After 3 ms of bus idle, DWC3 legitimately enters U3
-and raises DWC3_DEVICE_EVENT_SUSPEND.
-
-Skipping dwc3_gadget_suspend_interrupt() prevents composite_suspend() from
-calling usb_gadget_vbus_draw(gadget, 2), violating the BC1.2 2.5 mA
-suspend limit that commit 4decf4060ecf ("usb: dwc3: gadget: Change
-condition for processing suspend event") addressed.
-
-[Severity: Medium]
-Will dwc->gadget->speed still hold a stale speed from a previous session
-during subsequent HS link training?
-
-Outside dwc3_gadget_init(), only dwc3_gadget_disconnect_interrupt() resets
-dwc->gadget->speed to USB_SPEED_UNKNOWN.  Both dwc3_gadget_reset_interrupt()
-and dwc3_gadget_soft_disconnect() leave the prior negotiated speed in place
-until the next CONNECT_DONE, so spurious U3 events there bypass this guard.
-
-[Severity: Medium]
-Does skipping dwc3_gadget_suspend_interrupt() here leave
-dwc3_gadget_wakeup_interrupt() able to deliver an unpaired resume?
-
-When DWC3 exits that pre-CONNECT_DONE U3 state and fires
-DWC3_DEVICE_EVENT_WAKEUP, dwc3_gadget_wakeup_interrupt() calls
-dwc->gadget_driver->resume() without checking dwc->suspended or
-dwc->gadget->speed.
-
-This invokes composite_resume() and changes VBUS draw without any preceding
-composite_suspend().
-
-[Severity: Low]
-Should dwc3_gadget_linksts_change_interrupt() have a matching check for
-DWC3 revisions prior to 2.50a?
-
-In dwc3_gadget_enable_irq(), revisions prior to 2.50a (including 2.30a
-through 2.49a) enable DWC3_DEVTEN_ULSTCNGEN, and
-dwc3_gadget_linksts_change_interrupt() still calls dwc3_suspend_gadget()
-unconditionally on DWC3_LINK_STATE_U2 and DWC3_LINK_STATE_U3.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207092958.3948=
-138-1-saranya.r@qti.qualcomm.com?part=3D1
+DQoNCj4gPiAgZGVzY3JpcHRpb246DQo+ID4gLSAgVGhlIFVTQiBEUkQgY29udHJvbGxlciBvbiBK
+SEIxMDAgQk1DIFNvQy4NCj4gPiArICBUaGUgVVNCIERSRCBjb250cm9sbGVycyBhbmQgdGhlIFVT
+QiBkZXZpY2Utb25seSBjb250cm9sbGVycyBvbiB0aGUNCj4gPiArICBKSEIxMDAgQk1DIFNvQy4g
+VGhlIGRldmljZS1vbmx5IGNvbnRyb2xsZXJzIGFyZSBub3QgY29ubmVjdGVkIHRvIGENCj4gPiAr
+IFVTQiAgUEhZLiBFYWNoIG9uZSBpcyBjb25uZWN0ZWQgdGhyb3VnaCBhIFBIWSBhZGFwdGVyIHRv
+IGFuIHhIQ0kNCj4gPiArIHBvcnQgdGhhdCAgaXMgZXhwb3J0ZWQgdG8gdGhlIHNlcnZlciBob3N0
+Lg0KPiA+DQo+ID4gIGFsbE9mOg0KPiA+ICAgIC0gJHJlZjogc25wcyxkd2MzLWNvbW1vbi55YW1s
+Iw0KPiA+ICsgIC0gaWY6DQo+ID4gKyAgICAgIHJlcXVpcmVkOg0KPiA+ICsgICAgICAgIC0gcmVn
+LW5hbWVzDQo+ID4gKyAgICAgIHByb3BlcnRpZXM6DQo+ID4gKyAgICAgICAgcmVnLW5hbWVzOg0K
+PiA+ICsgICAgICAgICAgY29udGFpbnM6DQo+ID4gKyAgICAgICAgICAgIGNvbnN0OiBhZGFwdGVy
+DQo+ID4gKyAgICB0aGVuOg0KPiA+ICsgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsgICAgICAgIHJl
+ZzoNCj4gPiArICAgICAgICAgIG1pbkl0ZW1zOiAyDQo+ID4gKyAgICAgICAgcmVnLW5hbWVzOg0K
+PiA+ICsgICAgICAgICAgbWluSXRlbXM6IDINCj4gPiArICAgICAgICBkcl9tb2RlOg0KPiA+ICsg
+ICAgICAgICAgY29uc3Q6IHBlcmlwaGVyYWwNCj4gPiArICAgIGVsc2U6DQo+ID4gKyAgICAgIHBy
+b3BlcnRpZXM6DQo+ID4gKyAgICAgICAgcmVnOg0KPiA+ICsgICAgICAgICAgbWF4SXRlbXM6IDEN
+Cj4gPiArICAgICAgICByZWctbmFtZXM6DQo+ID4gKyAgICAgICAgICBtYXhJdGVtczogMQ0KPiAN
+Cj4gTW9zdCBvZiB0aGlzIGlzbid0IG5lZWRlZC4gSWYgcmVnLW5hbWVzIGRvZXNuJ3QgY29udGFp
+biBhZGFwdGVyLCB0aGVuIHRoZSBzaXplIGNhbg0KPiBvbmx5IGJlIDEgZW50cnkuIElmIGl0IGRv
+ZXMsIHRoZW4gdGhlIHNpemUgY2FuIG9ubHkgYmUgMiBlbnRyaWVzLiBTbyB0aGUgb25seSBwYXJ0
+IG9mDQo+IHRoZSB0aGVuL2Vsc2UgbmVlZGVkIGlzICdkcl9tb2RlJy4NCj4gDQo+IFJvYg0KDQpP
+a2F5o6xUaGFua3MgZm9yIHJldmlld2luZ6OsIEkgd2lsbCByZW1vdmUgcmVnIGFuZCByZWctbmFt
+ZXMgaXRlbXMgYW5kIHNlbmQgdjQNCg==
