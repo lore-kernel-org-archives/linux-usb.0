@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796721512;
-	b=sp2J+zt7qIxfrZeSST77pHBI1lxd/AH0C2Z79Y1y0tI+ExAfbox82Zqpc9O1DY6pmdgZ
-	 pBBY0NFU2lDIGeiTxPck5nF+uVlHlROe4JaAX/N7zZuMxV5fwvC83B/HE8sdw3VWbFuny
-	 xVbppDsfQcQ8/MOls5f4li0IoJl+cExi0MMm2LLB6G5N45Zp1kvJvKgfp75OSxd6LyFcE
-	 aCQ80bAgbkZqzsbDlE7x9ZxzuDTKTr7pVayVvd5TerCrS4cV2BDPhcKJIJh+aP8YPO+rw
-	 GcdiCnworVaQnaKRpVQuaW+/Xcjs6Lb2wf0k/Y1ul8BlXKvHz17pXHQOZumBGlQ2lmg==
+	b=zJkuwBLJxzUmT8NzKgEzlQQzha2hYHTLoRTcMnzoabgWuPgBN/9mSrqzdhdrqiajW/wz
+	 hN6vYrCi4A+QCiybd0qlJi73LkG/QWdu3yF7pZpqk5hWqQFF1G3VDPJOFSJiwUWJ9ELxm
+	 R+Fa/Tdm1TK/hrLWQnNzSs3iIGm40HIlZKbP9QJRB/SVQun7Cxwk5za6bzRe0UP92Yasa
+	 4paUEB5D3VATSD9lzf57AQMA/UTGR3C1OrJ56kg55mBb4Ym0ZJ/Syp21EJaztdd3oS5zi
+	 3Y/MMiP1J+EIi/H/LgZ/uh94cqC2wFBEU7dRXhivOXsFQW1ju5pYSjlIK1B9mi6aZEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796721512;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=lUh2xm2LDd/9nv851XKDTmV/Tp5Sw+Gq3783gVQOixQ=;
-	b=W3LSgV70PFfzy4m1yH6lBHAUJT2lm3M8Yd8I2zuwvlZeb3NiQEGxx3g0OBLK4ApoqvJj
-	 wfF/Mb9q0DX4iOWpqzLfalSx4MtwWcq5dKhtGDGuLAdMgpH6EMVQ5ml3f8qLb3OtE66JZ
-	 TY9J5xq7tviPLvARK+Ym00jNL8j22jcXBXpNv3BQfgQiZTlbbklAlwimgEdQMbCJI0G7/
-	 oFC3ZRJCWdvpDkIaWWCHeE1F07jNUPaQUuyL2Qr8eoS+w60JuPgUgJU823/xhicLIM2d/
-	 RVT2U4x9D8kXNmzRE5dZiPnkzEV6sREf9yvx6Ex353m0DTEngqwviirJozprTcM+zeQ==
+	bh=n7F1S6ouoknQT79hKWzrFTZZUDARoGaN7GgRlZKwv2Q=;
+	b=L9FRrtKVTpI6hm4b1RUXxXZW6346iTgFIm/9LdpCJCEbEHZEIrFgG60RYUSapAgnYspP
+	 ROXS+ON6+3XJd7ZqQza/CffzjRGvjS6eLwiSq8Q7cMtNIM8tFZDaZ0YlKLp5zMoF2UhVY
+	 aFsoIp1tGipA8Z0leKua75A/rxGSmKROsbEIkAM/wNFK5i6W8sEwJsqvSia5R6+EW5OQp
+	 unpSpPchF4j+IuKnznJUXA4e2jafT4VLGWEVe7audi9bf9zeLh+4d7vsBWAx45kJ4AqNU
+	 NQfT+lqluRwYewrhao3ExZS/3Jx/dzwjVC1lOAA0egeo3PsuN2eWXOj04sksiJq2gMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ew.tq-group.com;
 	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KSdLPXMg;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=gnclsUjH;
 	arc=none smtp.remote-ip=188.40.3.216
 Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4803606A32D;
-	Tue,  8 Dec 2026 09:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4803606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EBEB606A338;
+	Tue,  8 Dec 2026 09:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EBEB606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KSdLPXMg
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=gnclsUjH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=lUh2xm2LDd/9nv851XKDTmV/Tp5Sw+Gq3783gVQOixQ=; b=KSdLPXMgjssr/B+zglEHsmeDQw
-	NHf3WwljsAmklKwAOKaOvwu9MwN0nEgQqp3Ba/pS/cnh8dpb2DARN+SYcLXMAWTA1nkLV7GwJXGFs
-	V96JKhwi3CTf7RPRHhjKQj9OPEQIJ3UEZyPN2ChGKhUV+Ks1c8Weqql0AJFtgGdY/oD5uqc6D9ECT
-	FyVgl2QzZBT4o3DnCPwqGYFispY0yF3zYkVj1P1LwhrvpgDyrRUc9CvmP1LJKMpkrG/H69RxqZymj
-	yCSNyCkRCsgCkTA25gv2eE7BMpcyuGAQEaV8eAWIqB9IMr6+e4NpENz1bG4FiY4S3jkXP41+xG84+
-	3MkG6t4g==;
+	bh=n7F1S6ouoknQT79hKWzrFTZZUDARoGaN7GgRlZKwv2Q=; b=gnclsUjHIlvtcg1dbzOyaxEPMk
+	8nuKzTDP8iG22T+KIjjjGvYZvS8JfmuFJ2LAjz07mkwiuz+blPRaFCXuxLt7ro7nSZImUoThYKpd+
+	KuI3TvW2ZIk+3nFCQ/UmZonlm9GzgK+7HiEXr7R5LxC7xM7fmHNx1QYRyzrpiYXq5QYe35uKCGic+
+	sqHqbqv9BVt5OVIMqJ+8nntZNgLvPdVi7YAPlh3VFnMGmIIX9SooYzY9f6HSGzYfKFiSHNLNCYS6Y
+	bwDO+kaUMEu1ZKeCCL21f7Vxt0xbhyokC0XQyz7hF5+K958o1aqabbOxV6gD3120Z+wBNOahp5vY4
+	/RvZdQwA==;
 Received: from sslproxy07.your-server.de ([78.47.199.104])
 	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96.2)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xarLC-000Eqt-0O;
+	id 1xarLC-000Er0-1b;
 	Tue, 08 Dec 2026 10:18:30 +0100
 Received: from localhost ([127.0.0.1])
 	by sslproxy07.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xarLB-0002ld-25;
-	Tue, 08 Dec 2026 10:18:29 +0100
+	id 1xarLC-0002ld-01;
+	Tue, 08 Dec 2026 10:18:30 +0100
 From: Alexander Stein <alexander.stein@ew.tq-group.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Rob Herring <robh@kernel.org>,
@@ -70,9 +70,9 @@ Cc: Markus Niebel <Markus.Niebel@ew.tq-group.com>,
 	linux-usb@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Alexander Stein <alexander.stein@ew.tq-group.com>
-Subject: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: add support for USB5734 hub
-Date: Tue,  8 Dec 2026 10:18:17 +0100
-Message-ID: <20261208091821.1454137-2-alexander.stein@ew.tq-group.com>
+Subject: [PATCH v2 2/3] usb: misc: onboard_usb_dev: Add support for Microchip USB5734
+Date: Tue,  8 Dec 2026 10:18:18 +0100
+Message-ID: <20261208091821.1454137-3-alexander.stein@ew.tq-group.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
 References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
@@ -90,43 +90,31 @@ X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
 
 From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-USB5734 has nearly the same features and interfaces. The main difference
-is special Mode allowing to reverse the direction of the upstream and the
-first downstream port ("Flex Connect"). This feature is accessible at power
-up time per hardware design or at runtime. Runtime support can be added later
-if needed.
-
-Add the USB5734 as compatible.
+This 4-port hub has nearly same interface options. Add it as compatible.
+Support for dynamically reversing direction of upstream and first downstream
+port can be added when needed.
 
 Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 ---
- Documentation/devicetree/bindings/usb/microchip,usb5744.yaml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/usb/misc/onboard_usb_dev.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-index c68c04da33998..6991bf5c540fd 100644
---- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-+++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/usb/microchip,usb5744.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Microchip USB5744 4-port Hub Controller
-+title: Microchip USB5744 / USB5734 4-port Hub Controller
- 
- description:
-   Microchip's USB5744 SmartHubTM IC is a 4 port, SuperSpeed (SS)/Hi-Speed (HS),
-@@ -22,6 +22,9 @@ maintainers:
- properties:
-   compatible:
-     enum:
-+      - usb424,2734
-+      - usb424,5734
-+      - microchip,usb5734
-       - usb424,2744
-       - usb424,5744
-       - microchip,usb5744
+diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
+index ab99bf28649e0..e34a8955c8897 100644
+--- a/drivers/usb/misc/onboard_usb_dev.h
++++ b/drivers/usb/misc/onboard_usb_dev.h
+@@ -176,8 +176,10 @@ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
+ 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
+ 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
++	{ .compatible = "usb424,2734", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,4604", .data = &microchip_usb4604_data, },
++	{ .compatible = "usb424,5734", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
+ 	{ .compatible = "usb451,8027", .data = &ti_tusb8020b_data, },
 -- 
 2.55.0
 
