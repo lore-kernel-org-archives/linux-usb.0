@@ -1,68 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731052;
-	b=mImu6k4NcbrzR9M5cngopHJv58clG9JWTpvbQS6gJMUztN3ZoybpaEn8Lj5YXnbYmozb
-	 n4UNEkYFUabjGd/JwBnm3Kk/oWe7fxZK8DusbOXqwW2xIdi7bOPyTENasMGUnIZD/TBl1
-	 H6m2eN8PzhDBaO3bTYpqudM9gl4Gago5vXPW0WgizKTBzKm8wUi6Q0WZxod8Y2FCCqf1/
-	 Jd6Iy41x+Jh3sRq9bgHKYCCBnicY0Idv0VIk6l6F0lStHpKX4xSl1hqGzq4OWzMrtvQdN
-	 S2gkbl8v28YLLHdDHlEfeQx5KVo1ycbUr7ZzoqKMDPcfJD7wAJ/M/8WHaBTyupw+JTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731052;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MHYW9gz/bLlKBHc4OyPnloPdGhbYhjQbBDrWburQ9FA=;
-	b=h9NqYlVnjc3Uyqw4LIOLPiDwvtpfsvUPYDwFRCfe0tjDlCIHos6AULMlUmpGR2jPANf9
-	 lzziJ1i9bz/iOhGNWN6WAERSUbiJ63XK28eXsjBxf+cXWPvkqrV2lsLYAzWWjTL74sTPw
-	 OJDO3tQi2oKAEU511W1fonaIC5gXuMy+5pnfyGYyWgZe2DdqKARenk/XXWqMcG5/Pc6Nn
-	 yR7teafs73awLwJVzKeulJBM8yF6H4uAWdQOVxu5CRrkupet1RHaCPw1oX+t9qM6egb/4
-	 JIgqDdhDvLHqRLys/BBNtvFRM6E5q3XutfwKxALfcEUetBTfsXAjGr0BXW4H3cQZlwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TcFPnjKU;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796731795;
+	b=QUHJ6uusCAwXkmiOLpegozpfsPQXKv1XcmVC5fXOu8N+s7D/gTY1S2RrDw89oqVWcQfB
+	 1oC0ocARaaYdduToHRNz3mY7X8gvib1uqLpW3s/E3qckKLIgC0XzR9tTAXK/WH+42Ljdi
+	 JZG06pN/+rcpeR4VliKg3DxRNHGFb+Dnkhk7u9t0pw1eYenC3vshePW+HQJJ3675ZpdL7
+	 m6nhPmRQ45iB4COBWWPe47XoYGX8EpFgYrIf6csO6J48zlfiSf5VkL41JYyHPh2mO/SHH
+	 mtvzdTqVrtHM6p1x5WXDvXrDR36HZ96b3qWR7FhB+nPbpYmOP9aTjcEy5hZu5kBA/0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731795;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	b=zngKZvHdral16TmHYKzRQ9SWuIgqGsZEQ3DsqDxwo7Qb4etcLBw89U5jqf844O6v4O4C
+	 7AS1nK0d86l5itD/PPxbUB1YtnNEWbBIPLHa4m0rjTE/wbt6+u6NAhP5E4e2ntgwIklP4
+	 mAik4LYYGsJgYQA/r9JrnU4/Za1jyMImoJHlkyzaIyiUId8eJ5MCRvIl+Iyurd7zUWQ3J
+	 rIaFmC7P+q6Qudfg7hbzBy2LiQBfS17/jd0aFsAbuQAEO+TDRKpzWscgbXf9kZVOGvfrg
+	 PsNy9VG/QfccgtIJWRD4TdKOaFVo3wsEGn1WljGll8DO75W5H/+ZLgIcnRn9S5/SzCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F4306Nx/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55D3606A684
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 11:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55D3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC97C606A32F;
+	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TcFPnjKU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796731052; x=1828267052;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=MHYW9gz/bLlKBHc4OyPnloPdGhbYhjQbBDrWburQ9FA=;
-  b=TcFPnjKU4/L9OV2dO9Nbp2gj7OJNM7VUYbH/oPuvMYjKgJF5VMDCcIjU
-   dJiOqwOkSLg4mmVb35cKobmCtAo82ZDeTwux2wtEj51hKnsYCX3HqTrzc
-   0uAE7fbLPdFFr1pcCrAZ82xj+/36xLmSe8MywZTgmi5xA8yv1A34CYL/V
-   YiJrljg+IBM6Y7nyq+A/fr2x2WNuW4Qfoglui3KDNk8ueE8lfOvUUP/gQ
-   5F+lkX662HUxrnyR13lDw9hxyRirIQOA5D6tbP/J/iA90ABHUBWyjBKo+
-   VUwTYRnqm0DLULkIoQb5hnpTGVj9jgQw0PxqHowfC9mHuX0meapdrAikB
-   A==;
-X-CSE-ConnectionGUID: U1QFPglPQ0CtGk/Fv7Qmxw==
-X-CSE-MsgGUID: P/GmMNWJRmWPsOgLLcqsCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5649538"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5649538"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:57:29 -0800
-X-CSE-ConnectionGUID: Bb651+RFSC66sOZ3Bgi3gQ==
-X-CSE-MsgGUID: q+JUsbhHTK2+mde1dWvR1w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15264060"
-Received: from nneronin-mobl1.ger.corp.intel.com (HELO [10.94.250.215]) ([10.94.250.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:57:27 -0800
-Message-ID: <1182d8cd-3b2d-4542-9e2b-0e7a49f019c6@linux.intel.com>
-Date: Tue, 8 Dec 2026 13:57:24 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4306Nx/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796731795;
+	b=GzvbfT/GcM+uTp30Njd6lSPrbWkVOfCd5QwdSPzgVBxHpXvU0hev0HviOgVcG6mESfdM
+	 haxm/hWHhHSlyDhYUgLICXes+PmcNa/oujiLGaEvrXBh7UJC6j6bWmgC9ATA1+VVRvQi0
+	 lD1pPKs+vdMOUyrIElbf9ktFPUL39Fs2K8KgG+Av/CdLSo1zxWlLAZ1PSk+bRpfTpr/Rl
+	 WDaCD3O1xga2ag3M7pjEgu+rO68eEPLluulAuGx6jjSFRnIpfm9Z4n22L5iuASDT2J+sV
+	 zVbKLTK07r/vn5Rg0YHjDz8hGF8V/KZLggo7o1n2SEqG2mQ7nDrzAile6hM1b270XhA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796731795;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	b=o5hPXyy3iNVRrSoPuEOGJpZ4sZknp88D9blQ32b5cJ/yaIKfPK4MpOkLIEe71GZXjHwv
+	 cLbyP5bTpFRBcmzkwxMtn1WC6UtCNIb1XKq5Wk7uU+wOXbjL3uVHL+CZO/JAG3IwwWwcv
+	 zJIFR+7NWIEJXvlOToFiLcEPNRiC3D2EhdXSltcQ71xxFXyHe7MzcH3Lk95vsK6w5OxAR
+	 X6KDbjZwpxWVeN9aOLqpp4azBSf40oQt1H5bj5GrabxtO7yudYcF1jJj2uORy2IpvD1nd
+	 Yhuq155oLkEE1djU6N00ykScriR9M1dj5XTOpEMgwXPbcgSYhlUJCo6zNhu7p/ASMxw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 06AA51F0092B;
+	Tue,  8 Dec 2026 12:09:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731795;
+	bh=RHQ5fBMMt7bsXABXPRayFXyDTubEA6a0LdUoTkFExMw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F4306Nx/nCvm9ycw4sd+7KYHmiN95mXg95nYdcWS2+/gOF6c2iaWBb6ilrCffLwH8
+	 dE8VgqbuoBd0mXztk/j2f7bnUzpBJMg5Zs9oFoBjtTUoE9MEURGoHfLm1RZpDuXK2r
+	 tz1+mggqzituCiCwyHa303I4iPqCpLJZhue0jc2L5Giz9wufRe2HN1CjhyhbvT3PQA
+	 iTa2X1M7yqo4rbBu0ewTeIqtR6Idzkzyl8DkkSIcm/CnSoKdydvsI/zf71V7aHPN5C
+	 uQPMpAheXApWyt6eloqsUNigToejfWOUTPNm6JnAjPJceqJEE4uTLPQspGm31pAfNF
+	 F4zL0JJlWuvDw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 87A28512F2;
+	Tue,  8 Dec 2026 12:09:54 +0000 (UTC)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 15:09:54 +0300
+Subject: [PATCH] usb: dwc2: don't drain one word too many from the RX FIFO
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,52 +82,76 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: host: xhci: xhci_alloc_dev() needs to use GFP_NOIO
-To: Oliver Neukum <oneukum@suse.com>, mathias.nyman@intel.com,
- linux-usb@vger.kernel.org, gregKH@kernel.org
-References: <20261207142536.41341-1-oneukum@suse.com>
-Content-Language: en-US
-From: "Neronin, Niklas" <niklas.neronin@linux.intel.com>
-In-Reply-To: <20261207142536.41341-1-oneukum@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-dwc2-rx-drain-v1-1-8ad7a9051cd6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWTsJUCLGqxgXFAYdF2gGtU0Id
+ y/W5Vv836CSMFU4qwZCX678LAPmoCDeQ7kRchoGq+3RWH3CtESLsmKSwAVJO+ezn0KaPIzmJZR
+ 53X+X69/1Mz8ovn8T6H0DoLnqmnEAAAA=
+X-Change-ID: 20261208-dwc2-rx-drain-e0447f73ad37
+To: Minas Harutyunyan <hminas@synopsys.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Haofeng Li <lihaofeng@kylinos.cn>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796731794; l=1851;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=klevGYjEkzU8ZjFqsLgqQEUtQC806xf5pyec8dL38UQ=;
+ b=O0Q2/pQNSapx77fN3qyvKhUMC9vRc9eb75JznIb7DWEIoQiYnGhVF7blfs/UHNXOD9hlwblGT
+ 6qLuLFI1hknBofDKI6bjpE+NJ2PuWrOTrXVo/DGS3FC6I3OC1L/wJy/
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
+ auth_id=1408
+X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Reply-To: sariorkunemin@gmail.com
+Content-Transfer-Encoding: 8bit
 
+From: Orkun Emin Sarı <sariorkunemin@gmail.com>
 
+When an OUT packet is larger than the space left in the request,
+dwc2_hsotg_rx_data() reads DIV_ROUND_UP(max_req, 4) words into the
+request and then drains DIV_ROUND_UP(size - max_req, 4) more words.
+If max_req is not a multiple of 4, the word holding the last bytes of
+the request also holds the first dropped bytes, so the total is one
+word more than the packet holds. For example, a 64-byte packet with one
+byte of request space left reads 1 + 16 = 17 words from a 16-word
+packet. The extra read takes a word from the next packet, and later
+packets on that endpoint stay out of step with their GRXSTS entries.
 
-On 07/12/2026 16.25, Oliver Neukum wrote:
-> The function is used in the SCSI error handling path. Hence
-> both memory allocations must use GFP_NOIO.
+Drain only the words of the packet that have not been read yet.
 
-You mention "both memory allocations". Should the command allocation
-in xhci_disable_slot() for Etron hosts also be changed to GFP_NOIO,
-or is there a reason that path is not affected?
+Found with AI-assisted code review (Claude Code).
 
-Best Regards,
-Niklas
+Fixes: 44969e9a46ff ("usb: dwc2: truncate PIO RX FIFO reads to the request's remaining space")
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+No reproducer was run and the fix is not runtime-tested. Build-tested
+with LLVM=1 W=1 and USB_DWC2=m, USB_DWC2_PERIPHERAL=y.
+---
+ drivers/usb/dwc2/gadget.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> 
-> Fixes: ddba5cd0aeff ("xhci: Use command structures when queuing commands on the command ring")
-> Signed-off-by: Oliver Neukum <oneukum@suse.com>
-> ---
->  drivers/usb/host/xhci.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-> index fc1b0a6b0429..ffab2744b288 100644
-> --- a/drivers/usb/host/xhci.c
-> +++ b/drivers/usb/host/xhci.c
-> @@ -4233,7 +4233,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
->  	int ret, slot_id;
->  	struct xhci_command *command;
->  
-> -	command = xhci_alloc_command(xhci, true, GFP_KERNEL);
-> +	/* Use GFP_NOIO, since this function can be called from
-> +	 * xhci_discover_or_reset_device(), which may be called as part of
-> +	 * mass storage driver error handling.
-> +	 */
-> +	command = xhci_alloc_command(xhci, true, GFP_NOIO);
->  	if (!command)
->  		return 0;
->  
+diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+index 6c8a9f05ff..cb3bc920a8 100644
+--- a/drivers/usb/dwc2/gadget.c
++++ b/drivers/usb/dwc2/gadget.c
+@@ -2334,7 +2334,7 @@ static void dwc2_hsotg_rx_data(struct dwc2_hsotg *hsotg, int ep_idx, int size)
+ 		 */
+ 		dev_dbg(hsotg->dev, "%s: packet %d > request space %d, dropping %d\n",
+ 			__func__, to_read, max_req, to_read - max_req);
+-		drain = DIV_ROUND_UP(to_read - max_req, 4);
++		drain = DIV_ROUND_UP(to_read, 4) - DIV_ROUND_UP(max_req, 4);
+ 		to_read = max_req;
+ 	}
+ 
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261208-dwc2-rx-drain-e0447f73ad37
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
 
