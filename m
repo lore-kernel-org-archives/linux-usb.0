@@ -1,73 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752331;
-	b=BmooBLJ8Os4uRSMYl9Wp+4alBcSoolrCDxAUXLs2CALPS4wKGwwFGF7+gi9DWd9/ys1Y
-	 zCe+PPHwSbOHLXcLXrjwAGLOIyHyf0JEjm4YEHUcLFyYyUR5YYiK2xHUWWHrPIR1txN8y
-	 6JwTdhUL6kh89AUEvqtIhrxZaR37F5Zyn0/+kSVnHqWPRIx2ecq3xtUAgB6mMdAYrnRLy
-	 4lSsSpKpfnxqiCkFY08uw/dsW/a7zAd5hsPL3Uj8J5bwoIgLIpmuk6NWoqgky6W6CNkU8
-	 NvAUf1xREp/cVUkLm2APDT9KQygK9GqQKTd/Mr7kUcPVsBXJUrae0RL12fyMrzJWYKA==
+	t=1796752465;
+	b=IBsQZpWzK28NjeEann6U/dXJdcW/JdKRhwl3cqw2SR3jvEkZUYWtCoxGajB8cZmKEoup
+	 nf2N5LpH6Co71UCn69DOsqtv7rEAi8XstSByOLjnfh7ZJmSijbY4miqcyvRt2NUdG+rvs
+	 RF0lUijU8USSGFsEYZVZOCeUB968BmWfbJqIxmA3Z2Muu6zpUZ9ER9o44SuVNzU6YOiWN
+	 aBDk9yxhPdtUlj53mxm9CBOm/sQUWyPjQPgAlM1b1X4Mi+GTVrRNRxIVCWtnDIt8OmsMt
+	 RtEYaA/fmi08bTlmt5AiXJzlOhHt/2ROzdJbmnHcar+t2bHHoliImuOsx+qTDbZKmfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752331;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
-	b=KZ7gOzuQm8XTlc5XWN3H2j7vy40RqClQFxkHiw8h7MhnIncMqo1REVeuF6qlNWbY+jLD
-	 tG7pc8Tfx23OObwrmi2HQXCeM4mRfpjXl2Y/+1PUYLr4wLPaTUe8QhKFue+giNGSZUm13
-	 wSQBAuAt1Dpe0f6dzFdja7KbB7r9JRmq+bhA5q4TbjFppaf+rkIWAHP9Tl4MR9GlWf2R1
-	 3ABCPFRZ1vzuPj6GzOH8ECGtr/tgu1LWbxDRRhKy1SUm2BZSMnbtUrKjHvMvNBFkpNh7v
-	 8w7956YfYxpNNHTK6ppDJ1YthXnyrVC59+yPJ9wW9VUizjVqmfRpwaKswXNSFrf6XuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+	b=c/Lk33NSImoVLcKejooxjD30O/Z9nQy69gUI0WwE9EqyjOoQQvUKicLxopoHHZAFQmi4
+	 Jcyv9zFCE4VLGSSLEsZme3BqUYQpJVQCv9BBWIFA5DWHEN+gWaYfg3h5bYrRU1lNAlunN
+	 La3H5+MH1ElW1WarAbLxfVrwuNAWOdQneCgq6OQb2mAcNE56DhX/Q8izNz7Jc8CJkWpva
+	 hsezaBMX2ejwrPYHOBrepC9GcwzNvMs21OF6a9k84nqlxnk8UZAcmNUjXVxeM1R8tbHCb
+	 d0UymcHO5PrR/WKlxon7xFJQZOfg0o+beutSRxQgMLMQ1aOLAnLv/8FoDyRD+IiClkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=F6iOwEBJ;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA61606A31D;
-	Tue,  8 Dec 2026 17:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BB6606A32F
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 17:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BB6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C397C1F00936;
-	Tue,  8 Dec 2026 17:52:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752331;
-	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=VHAdDToY3uXHEYYjFfzqwTZLu92fCd44N8mUSiB/g+1spslI1D6vBYMzr6oQdodp0
-	 qQmiEf5yMR3qmHDJG4Qna/xMkjhnjzZOXESvRvBQrIp/PDYW5IE/CmkkY3dWAEht2r
-	 Lllcx9/jDDQ0L8Cqe/fUn+4nDVSlOV5shViCVWSRAko0hxRdb6U96cWL6qA4Kazl/E
-	 Es+z3sekRSdr1xK2tACye+2V3cf8xZCq5H7gOEHH5BYkGVdjvUSCId/LMNLSZ4Kgbd
-	 w6QCsjR5GVHEPF6Nz99xzhxju1/0FX+01hYIuAhZkrvsuncalifom/rmkVaVOo+atL
-	 qhW4H0xdx7Wyw==
-Received: from stl-compute-05.internal (stl-compute-05.internal [10.204.2.69])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 454CD780043;
-	Tue,  8 Dec 2026 12:52:10 -0500 (EST)
-Received: from stl-imap-11 ([10.204.2.102])
-  by stl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 12:52:10 -0500
-X-ME-Sender: <xms:yUMYawNXZznu9Ft77UAvcua9A13enN5OI8rC5MopZk_P9MRdRaxDNQ>
-    <xme:yUMYaxySf_UuZbBeKdRTfZWOKchp7rH5WoqgVwr9hm9jA8vlOFg2ZHPacWJqIlsXA
-    neR-DKcYYvMSnDw6hWV2SgoZZ4U7V1oR67IVLMForQD1Xw8RcAs0hFm>
-X-ME-Proxy-Cause: dmFkZTG4Ue134wv4l5ltwuTO3b6An0lt/1f7/FpgWoGHoOjA7hS7GDe5Co4zc4NkYvEK2C
-    Ma4/UaUcmPWFzGylBR68xiLpdlpljlB3YFEQGCOzk6LLXhquQoIs/mHlWouNNaZ5AoSFNH
-    bUkoUMa83n0M3B44ieF44gDc0oHtNpTYyzkXOeNZhkqFZvJBxpy65kAjODH02hF5MBtWq9
-    c73Rdz081/J6iABPs+DR3AqbmdbErFUIQslKTj5WO7x/RtwDnYX3fFFVip+ye+VYG2ROpi
-    d6n1pRhG7l0F7AgwMdz0mvgfjZgxPN7A9FQOxz0L3D2ZFr3EYxefkePadi4B/BLKNhMjcV
-    pWNJ3J4SdZR5nBJ3Z0Gjir2sWPPARjMDwGvofBjNNJc77er+C+nUoeV8PKAlb4XS8x7aeP
-    2f2CwDyGqkFoNRGxDyuhf7eeDj76vlxzvFNTBiztSqJAII+WB71eheTNy5r6sDB0l/DzSG
-    3ayNsNbQZAqccZdcFy7fdHTrxd3vgR9m/U0bDij+OSXf/m/8sPIowKzupkPYxvJ55drg3R
-    IWGF0hrcgSUMxN6Ima1X4kjZhPKQsfNNAvHym1XQul4xHrtURjCzxfkeNP1bru7QnO4A7q
-    SF0n2BIjfbZpv5nl2AGU154JIKgk/Apa7cjiBMrQwY49ANWdHxXIgLZLW4Lg
-X-ME-Proxy: <xmx:ykMYa5uAVufduJrLGjpYM3HFMcmhiMTfsgWPZzS5FXJHoBMJAyLs-Q>
-    <xmx:ykMYa03OZfgRzR_ysDmfSi9ljOLfJeZIcR0Dy-2HzhgjHW2cj_jrjw>
-    <xmx:ykMYa3VfEgNU01zO8oN1AHNNJ2I3vD4mP1NXaKrtw0N-nY-u8cee5Q>
-    <xmx:ykMYa6sl3M1wyt3_xVlSjJqrnmkDsuHED6vBLOAMGOhnCoGD-lVP4g>
-    <xmx:ykMYayzwEMnBv53AcnhoDxU02x5GqDycLBZLSIXf88hjznjLzH8E1xWc>
-Feedback-ID: i927946fb:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E067419C0073; Tue,  8 Dec 2026 12:52:09 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=F6iOwEBJ
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so21729eec.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 09:54:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796752463; x=1797357263; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+        b=F6iOwEBJ9jQ4RrBlhLHmscEoWp8AtuGgPRMDJkb7Sw74GT7rHxEUKadwaaiy0zK7J8
+         Er1DEDQEqRCjJ8gm3jKc0f9d6+AvtKOOBx4jXrMQD6gVGHAQ1Fq+Z6CXMJITKXC62heh
+         e/hneGEZFp3SOYF7FQmCL3muuqFuXbQryHxL0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752463; x=1797357263;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RO1GZtB82zOnFY3YLhT26ZGZB0/mc5JyXzmjnSQc77c=;
+        b=eFLDRyu0XbJ1/Tk/A9JcM2Sp7G1LvNxKZe/KvP4Hn5pIxNDc4EjvDeugykzldcJ3TJ
+         TlRm3LAk6KOmsu8tNntcb9HGTdrGdM7Au5XNQi/iHFh5nb+497jQmBmXte29jb7VCHoS
+         ARNFsFrMwvLszjZKaAC8HSJjZ0b7XDon9DDGJd879ChiIVvFiHt5uqA6VM3UUZdEExIF
+         dtRfxS4cf+DNc18VvmGgjApziEJzVqfu5azIPPBOMa8vb+m7lOYjrY4969cLwWqBEg36
+         geWwih38sAIrwLqndlxFyNVSuW1FVvAmzjEa8KT+S2IzYLTQsCF/5fdC1+xfSiBxehmy
+         gyDg==
+X-Forwarded-Encrypted: i=1; AL+hErGQwf4GsWXhSr/FHD7FY80c3ZYVmuv0ARnjal9brlnvu7BcBRcnyVxhyB2CEFloVKSXV77qFNZurJA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVe2XArxv5N0v6OYxr6+S9iGzprKxiLmZnPOMqoQyejdqKaSpI
+	idDvgesSNt78gCFhm22babYR3jWGdXyDdZDzYI+fB50CRT8N8iXSN3ZONQf+TqMUVY9DRNlG7sN
+	TxVEmHcAGmA==
+X-Gm-Gg: AZFdTZc8IRKr0ZEP4J9/mj6m2577+0iDvvaf4RWPHqn2vXsocKwhtuFcGBukzQOrFpT
+	oRAOzILIpB3PK2f5FRhvPYtXrJ55IIlRYhGq8YCkR5XArnrm+D+nDTBrb1ffWZQQYgu0DA5byzh
+	Btjir/6COQQVGkGhbeb5kAKalnTDWLuKsh0qbnODFRrBLr25FONYFqddct8WDfjSjgDWHXWeGpo
+	0S/QrB6TVLc3qvCSzZiC/VFCuj3knd4zQSOgewykz3PGrtDrQNYM8Vev8widWgxDfGFJNNXPjcq
+	pvw9jjxA0spdzNB49ZpVPXJPVXo+S9E2EZjWG7bZOr9iUZZO6wVGklSYajEfPLTn7rNLImNTYFK
+	ZEcfxzjSzZWFRLA5wUfLGYdZ0fFN3OBSeAKP+7MoVJqNyYPd8W3DeCxD1H99wX+5WN26tpCfHey
+	DkjIv+EUGeBVJKr3ijwLllErejBecPA7ra30pYyzI/0BqegYRryFrlwWo+SVvSScWclE0xB57E1
+	5K7K1woxZbVHpu108glH+nke8ocQkcEYTRy2xUPTGidVoXGPkFk4NVRXHXTJ9nIrlmqG6xlnsgX
+	OKq9LKBWpYJPzq47sOjjvasjXIgVry+jtbQi8yFS/iZaWWkW0h6vzJrhlWimhMuoAVhmgXir4O9
+	5WtRreFFSuzYq8Qt4XumMybbXNlXBYC6hq9W0J30o1kvmKKu/hL5GaFuMvufpk+H/G0n6cl+n8v
+	ZM8UIGzmFl+Q==
+X-Received: by 2002:a05:693c:2212:10b0:389:b0dd:7f8e with SMTP id 5a478bee46e88-389bc5657e1mr200415eec.32.1796752463307;
+        Tue, 08 Dec 2026 09:54:23 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm56938238eec.8.2026.12.08.09.54.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:54:22 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Hongren Zheng <i@zenithal.me>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH v2] usbip: check actual_length in RET_SUBMIT against the buffer length
+Date: Tue,  8 Dec 2026 23:24:17 +0530
+Message-Id: <20261208175417.488200-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,58 +98,84 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:51:49 +0100
-From: "Leon Romanovsky" <leon@kernel.org>
-To: "Johan Hovold" <johan@kernel.org>
-Cc: "Johannes Berg" <johannes@sipsolutions.net>,
- "Marcel Holtmann" <marcel@holtmann.org>,
- "Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
- "Chris Lu" <chris.lu@mediatek.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Mans Rullgard" <mans@mansr.com>, "Dan Williams" <djbw@kernel.org>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- "Alexander Duyck" <alexander.h.duyck@linux.intel.com>,
- "Bart Van Assche" <bvanassche@acm.org>, "Lukas Wunner" <lukas@wunner.de>,
- "Alan Stern" <stern@rowland.harvard.edu>, "Jaroslav Kysela" <perex@perex.cz>,
- "Takashi Iwai" <tiwai@suse.com>, "Cornelia Huck" <cornelia.huck@de.ibm.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, "Andrew Morton" <akpm@osdl.org>,
- "Jeff Garzik" <jeff@garzik.org>, "Nipun Gupta" <nipun.gupta@amd.com>,
- "Nikhil Agarwal" <nikhil.agarwal@amd.com>,
- "Pieter Jansen van Vuuren" <pieter.jansen-van-vuuren@amd.com>,
- "Danilo Krummrich" <dakr@kernel.org>,
- "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- linux-wireless@vger.kernel.org,
- "Luiz Augusto von Dentz" <luiz.von.dentz@intel.com>,
- linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
- "Greg Kroah-Hartman" <gregkh@suse.de>, linux-sound@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, linux-input@vger.kernel.org,
- "Takashi Iwai" <tiwai@suse.de>
-Message-Id: <7a825840-393a-45aa-92bd-6545560046ec@app.fastmail.com>
-In-Reply-To: <axgr98eF__O2vcL5@hovoldconsulting.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <axgr98eF__O2vcL5@hovoldconsulting.com>
-Subject: Re: [PATCH 00/19] USB and other fixes from device trust series
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+usbip_pack_ret_submit() copies the server's actual_length into the URB
+for both directions.  usbip_recv_xbuff() checks it only for an IN URB
+with a positive length: an OUT URB returns before any check, and a
+negative length takes the "no need to recv xbuff" return.  Either way
+vhci_recv_ret_submit() gives the URB back with status 0 and that
+length.  With a server that answers cdc-wdm's GET_ENCAPSULATED_RESPONSE
+with actual_length -16:
 
+  BUG: KASAN: out-of-bounds in wdm_in_callback+0x302/0x560
+  Read of size 18446744073709551600 at addr ffff88802709e800
+   wdm_in_callback (drivers/usb/class/cdc-wdm.c:227)
+   __usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1657)
+   usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1741)
+   vhci_recv_ret_submit (drivers/usb/usbip/vhci_rx.c:108)
+   vhci_rx_loop (drivers/usb/usbip/vhci_rx.c:266)
 
-On Tue, Dec 8, 2026, at 17:10, Johan Hovold wrote:
-> On Tue, Dec 08, 2026 at 06:01:10PM +0200, Leon Romanovsky wrote:
->> This is subset of the fixes collected and two changes
->> during development of driver trust functionality in
->> driver core [1].
->
-> You seem to just have ignored my feedback on v5:
->
-> 	https://lore.kernel.org/all/axZnukR7a9XCpXm5@hovoldconsulting.com/
-> 	https://lore.kernel.org/all/axZqQY8bMV_-exyY@hovoldconsulting.com/
->
-> Please address that.
+usbfs copies 16 KB of kernel heap to user space with such a length on a
+split bulk IN URB.  By the code, cdc-wdm's memmove writes past its
+buffer until it faults, and sisusb moves its write pointer back by a
+negative OUT length and sends what lies before its buffer.  Any usbip
+server a client has attached a device from can do this, or anyone who
+can tamper with the connection.
 
-I'm traveling now and missed that.
+Check actual_length against transfer_buffer_length for every URB the
+server answers, before the direction test, and clear it on the iso error
+path as well: the URB completes with -EPROTO and no data, and the
+connection is shut down.
 
->
-> Johan
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 05a1f28e879e ("Staging: USB/IP: add common functions needed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+v2: check actual_length against the buffer length for OUT URBs too,
+before the direction test, and clear it on the iso error path (Sashiko
+review).  New subject.
+v1: https://lore.kernel.org/r/20261208171242.443879-1-piyus@iiitd.ac.in/
+Tested with KASAN on d70570cf8003 with a usbip server on a socketpair: a
+bulk OUT URB answered with actual_length -16 or 2048 (1024-byte buffer)
+completed with status 0 and that length on v1, with -EPROTO and 0 on v2;
+v1's IN cases, and normal and short lengths, behave as before.
+
+ drivers/usb/usbip/usbip_common.c | 4 ++++
+ drivers/usb/usbip/vhci_rx.c      | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 100f8920624b..5797cc68d3c8 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -842,6 +842,10 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct urb *urb)
+ 
+ 		size = urb->transfer_buffer_length;
+ 	} else {
++		/* actual_length comes from the server, for either direction */
++		if (urb->actual_length > urb->transfer_buffer_length)
++			goto error;
++
+ 		/* the direction of urb must be IN. */
+ 		if (usb_pipeout(urb->pipe))
+ 			return 0;
+diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
+index 741107a96466..b7d5ac5b0402 100644
+--- a/drivers/usb/usbip/vhci_rx.c
++++ b/drivers/usb/usbip/vhci_rx.c
+@@ -86,6 +86,7 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
+ 	/* recv iso_packet_descriptor */
+ 	if (usbip_recv_iso(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
++		urb->actual_length = 0;
+ 		goto error;
+ 	}
+ 
+-- 
+2.34.1
+
