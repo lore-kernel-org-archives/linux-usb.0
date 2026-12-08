@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690220;
-	b=dbdPG/aRxHTcZ9v3XkyhS3Vg3VkMQtBXrE56S29LCO53Kd+IUzUn7G/jJvTydTfABqgv
-	 7d4FC2+bI7nzqAnnNEads8y2temH/iWgTGW2nUOlt3BqztinWu7g+wTEV79YoaisZUhvc
-	 aVvzKyyBKntSKlRJnkXTY0mOf7Y9J0thezlgFeA0rEU+fRt+h15kDnwpwSx1gZqVkhQ+X
-	 JojWjX3WHGxMxpsac8ZjVJdIZzxDu6/HaTSQcDwoEf4GpRF6FPc0ME/I3f1Z8dis/ECxg
-	 Tv1I5v154mSx0LBY0LDQ4OT9S7apj3f9aWrAjKXuH8/+dOnHptyEUTNccyGHNLe+Ezg==
+	t=1796691994;
+	b=nrDWfxvl2oLhIzXe+Rk30an0fakfPGubmvIwND2lfYLvj2ViRRWYvQUMd+bV039gdXMP
+	 lZvWJyKtErcdBlyfCOer9hHTSBrcAzMfbJyOCvRcth3Q9oqVueUPxUTJuW67gE6xOXEtE
+	 AfeGhFLR57wrE/JHfCwQEEKzixiyRiQD9jZfIo68UYodWXs5fdGUS93kLFK+Fu0IQDAFo
+	 LaRSsP5gmgNXAmEw80ohJ5P4uT8V6aSos8wO+IFl4+tsZsxMC+pV4nu1vJOKYb2lYOTWJ
+	 BdNxDKcdA5BjDqW3ufDgPfExvzbOFcKhIEmqMVN3AZAJrpave9pmLg0YIbB0XrMnEMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690220;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5+4AjGkCmJzLgQQu9gsmCHi+JkADLXf4m8eVclP85ck=;
-	b=W7dkL3OwICe96I31vn2SId2g45BmuxHrGjObMkQ6Ufkms3HPZWW6U1/SAfH/BOh2CKSt
-	 OlEVSSFR7v6KvyPo1KpLJc4I3ZyJhJ1t/vwI2JnVa2f8nGPqSXxSL0vJEf9jboqTn65al
-	 iF9ay6/wqtnuwm7pGazqI9wJt1HrtLPeFQzZsUT64zdxVPwKBfdif27EsyGx1ZAdw8435
-	 2tGW9vDNNfIp0/0TaZ29A6ueVz9ehq7eRi7+VislLBljuGtfT1uUodK0TszwNJ8ohqt6z
-	 fOUxblb2W//7ZyhSxrl9RaydGBKG8Z10pHIhds3aUYg1dqWOCmrFWRRgAX5HgwSB06Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691994;
+	h=DMARC-Filter:Received:Received:Received:Received:Date:From:To:Cc:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:deliveryReport:X-Authenticated-User:
+	 X-Zimbra-Message-Verification:Thread-Index:Thread-Topic:
+	 x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:
+	 DKIM-Signature;
+	bh=2cdBVRpn7aCEjIaMrpAC+JPiFKI0GHM/hQornEjdHiQ=;
+	b=PLNZ6sjDc+yYuoKWBU/4wrSLShfuZH0n389ilkzfFkiVVAnEhTrSk79W91cqvWZqlFu0
+	 XEPviAu+lWzS+OMjdDdQGh+K40qU8OERkB08xR365Sgax769r26edUqYl7n/v+CF86CfV
+	 aKIeyjCKB2MMRo0XQyam9TpQTac1G23YwTDxAeglFyf/R4rNChy0+dm7w6pG3TXfvoJt4
+	 etPlI7aIW2je0vsxIyianjqkGkE/wmwbEmbG5u2edqnwbSOSwFmFVJApZXYtqeQj8nL6a
+	 92iUbYj8J7dMaWsxkgGENHVM6IWgbvlPEeyq7KXuz3I5z1OjaB+3Et33eSPEXjIY06A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfcjWAVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=walker.earth;
+	spf=pass smtp.mailfrom=walker.earth;
+	dkim=pass header.d=walker.earth header.i=@walker.earth header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=q5u1DcQl;
+	arc=none smtp.remote-ip=51.210.91.25
+Received: from smtpout6.mo537.mail-out.ovh.net (smtpout6.mo537.mail-out.ovh.net [51.210.91.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F99E606A330
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 00:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981D0606A32D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 01:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981D0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=walker.earth
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=walker.earth
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfcjWAVs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60BA1F0092B;
-	Tue,  8 Dec 2026 00:36:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690219;
-	bh=5+4AjGkCmJzLgQQu9gsmCHi+JkADLXf4m8eVclP85ck=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MfcjWAVs/Ti1ACHnDGrJRV0KHqPAGWHj0XopKcetSFNsy9L2u1hvI39MdM79Zbi7s
-	 InkGbnvoQOdQWjTqxg7X3C8S2pfNeG+wC3rzECKGWgP+g1Qxlc2gW+OpGN+9WRiyUf
-	 dTTVq27t2Y9/uatp3AZPArFI+9EN1Y6r0YNg3ui8O2dcrBeh5K8QlcWsM98HzHxgRN
-	 T3nXgG2d9MkwJ2k9upMZRE9Y4hBG8mxSjbW2HqRPh7kwxZUJvngqU+4ifD8nJ2K7Ts
-	 RQD8k5DFPxHyFUZNGpPQFXcylfmiXriuknufg4XYmL/G7AlGV8qyXlY7E+6uo6RgMH
-	 polbjxPuyv4/g==
-Message-ID: <sashiko-outbox-255471@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] usb: gadget: f_printer: leave in-flight requests to
- the completion handlers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ibrahim Zain" <zeroxjacks@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179668897404.24219.9430274615838262356@gmail.com>
-References: <179664282351.999.17952148785051709278@gmail.com>
- <179665041689.952.4635177218870169882@gmail.com>
- <179668436158.980.10879697130268249718@gmail.com>
- <2026120820-overlabor-plentiful-8e1d@gregkh>
- <179668897404.24219.9430274615838262356@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:36:59 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=walker.earth header.i=@walker.earth header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=q5u1DcQl
+Received: from director5.derp.mail-out.ovh.net (director5.derp.mail-out.ovh.net [79.137.60.225])
+	by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jk14v6sf5z3wwK;
+	Tue,  8 Dec 2026 01:06:23 +0000 (UTC)
+Received: from director5.derp.mail-out.ovh.net (director5.derp.mail-out.ovh.net. [127.0.0.1])
+        by director5.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <johan@kernel.org>; Tue,  8 Dec 2026 01:06:23 +0000 (UTC)
+Received: from mta3.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.109.254.81])
+	by director5.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jk14v68Pmz6M1w;
+	Tue,  8 Dec 2026 01:06:23 +0000 (UTC)
+Received: from mailstore81.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.1.8.81])
+	by mta3.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTP id C7BE99421CF;
+	Tue,  8 Dec 2026 01:06:23 +0000 (UTC)
+Date: Tue, 8 Dec 2026 01:06:23 +0000 (UTC)
+From: Maurice Walker <maurice@walker.earth>
+To: Johan Hovold <johan@kernel.org>
+Cc: linux-usb <linux-usb@vger.kernel.org>
+Message-ID: <238992317.18518625.1796691953977.JavaMail.zimbra@walker.earth>
+Subject: [PATCH 1/2] usb: serial: option: TCL IK41 / IK42 (MBIM), only bind
+ serial ports
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,201 +63,93 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+deliveryReport: false
+X-Authenticated-User: maurice@walker.earth
+X-Zimbra-Message-Verification: hash=SHA256;guid=OTQwODViYmEyMGY5MmI3YmNkZDVlZDZjNzAwMzllYTU5ODg5NThhZWZiZTA1YTY2NjU4YTFkMmU3MjMxNzcyZA==
+Thread-Index: DPxgVapuO8MIx5+7awU3FbomJAslCw==
+Thread-Topic: serial: option: TCL IK41 / IK42 (MBIM), only bind serial ports
+x-ovh-tracer-id: 6345290401788035861
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFrJv7/PeqOm2YVwyjmfDkAvZpTIlIJVfTnMN1qJg7Pga/HvrTMqpeDDuLWAsbR08AQ+myOKESWj5UC1fZpFqvJbAfczLTADSS3g9rSdcPJk2Qvb48ePC1k0yfMmg/bLk8WEN//eYUk0qVWVJfrknv9L0rQL3hMheRxXGYwGVhu+uVZyTBE+RCVikrVQUfNttO6DUpCzeQcCEt5bOEVTxYfIVDjGsznpWBsuPIgg6jegajO7R134+fyLh465vS43i1H5a8zrn3XVOvzC/i8k528Hn/mSuNtKWTsvpNn5Kp393JdaxdYUclIiWM72/+rpxAp2Pts6xO52euYmPmm6hjsYL9GYUrJunSWgt47OIj1bOwunUtVbAv1rsGyZk/Dwjf5cooveFmxD8kTGZ0MR61eCtCQJro/nBuLuvYC0/BqtIjFrt699otaCZCatzZbMZX29yncfTbkloulTaTNgd2VMVjHiWAzQrSZMKXKW88JsFNjLLRhrHD/A1igKMdyW7FBgCH77+1u6k22aPAxa/ayyUjijXQalTNLak6agVmWp7rWL35R5+Q6ah9IB/s4/PKgbSxCSSlzdrJmVA5PHKEx6vtm5aAnNSyrBFMWyQoYxB84aH+Ro9cE33z2pastMgD2XnTOd9ykxHOOM78inDXyOtyCC9IMHwqSnF1F9IjS1g
+DKIM-Signature: a=rsa-sha256; bh=2cdBVRpn7aCEjIaMrpAC+JPiFKI0GHM/hQornEjdHiQ=;
+ c=relaxed/relaxed; d=walker.earth; h=From; s=ovhmo-selector-1;
+ t=1796691984; v=1;
+ b=q5u1DcQlSm5CZrdmXanTRcmKm6P2Gty2PZBrZlVw4qKWvj8JIhvAnBzpj/TyhBHubC03Y6/O
+ KfD/FbtK4MwTQD3UfEseV3wVX5klp0ZVlRQRSQ2FKEnyawPDsbt35fU87tYPbR+l3XCVe0GbkR3
+ 2mBErZ/TZIsPM1U3LP+S6W0ct0DY7BMLLpCbpnZ9B0DYG/hTKsJuZYOSWmsP7VoeFPFgsdBGI+3
+ 0XpYYt1hil5SLLBfGON+cRyibEEwX2gHL2arIv4dF4gDGgHHWfYElwYv5N8vhKR68m6Aev8fJs8
+ T49Lg10oAShKyXAmoGFYeotV0pv5gFoZyYgNeIC5vEWWQ==
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: f_printer: reset_printer race across
-  usb_ep_disable() in reset
-- [Low] usb: gadget: f_printer: raw email replies and duplicate headers
-  in commit log
---
+TCL (Alcatel) IK41 / IK42 series devices in MBIM mode have 5 interfaces:
+0, 1, 2 are the serial ports, 3 + 4 are MBIM control + data.
+The option driver only reserves interface 3 (MBIM control).
+If the cdc_mbim driver gets loaded too late during boot, the option driver
+claims the MBIM data interface and cdc_mbim fails to bind.
+Fix: Instead of reserving interface 3, explicitly bind class 0xff only.
 
-commit c3df2e1d6c0a632c6566796381f5614c323d9bfe
-Author: Ibrahim Zain <zeroxjacks@gmail.com>
+P:  Vendor=1bbb ProdID=00b6 Rev=10.00
+S:  Manufacturer=TCL
+S:  Product=Mobilebroadband
+S:  SerialNumber=1234567890ABCDE
+C:  #Ifs= 5 Cfg#= 1 Atr=80 MxPwr=500mA
+I:  If#= 0 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=00 Prot=00 Driver=option
+I:  If#= 1 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=ff Prot=ff Driver=option
+I:  If#= 2 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=00 Prot=00 Driver=option
+I:  If#= 3 Alt= 0 #EPs= 1 Cls=02(commc) Sub=0e Prot=00 Driver=cdc_mbim
+I:  If#= 4 Alt= 1 #EPs= 2 Cls=0a(data ) Sub=00 Prot=02 Driver=cdc_mbim
 
-> usb: gadget: f_printer: leave in-flight requests to the completion handle=
-rs
->
-> On Tue, Dec 08, 2026 at 08:58:21AM +0900, Greg Kroah-Hartman wrote:
-> > As much fun as this is, are you actually testing this with a real
-> > device?
->
-> No.  I do not have printer hardware.  I ran the driver against dummy_hcd =
-in
-> QEMU with KASAN and DEBUG_LIST on, and it never reached the window this
-> change is about, so I am not presenting that as a reproduction.  The
-> analysis below comes from the code.
->
-> > WTF?  We don't do work on 6.12.y, we work off of the latest development
-> > tree.  Please fix your development process.
->
-> You are right.  This version is generated against 36727e33dc6a (master,
-> 7.4.0-rc6) and built there.  Nothing in it comes from a stable tree.
->
-> > Using an atomic is not a good idea.  Please do this properly as this
-> > should all be handled under an existing lock, IF it's really needed to
-> > do this in a locked fashion.  Otherwise be sure to verify that this is
-> > doing what you think it is doing (i.e. does it need to be atomic as how
-> > would it ever not be?)
->
-> The atomic is gone, and the counter it protected is gone with it.  Every
-> access to that counter was already under dev->lock, so it bought nothing.
-> It existed because the previous version moved the link onto tx_reqs_active
-> from before the unlock to after usb_ep_queue(), and then needed a count to
-> cover the hole that opened in printer_fsync().  printer_write() already
-> links the request before it drops dev->lock, so that list cannot miss a
-> queued request.
->
-> What corrupts the request is printer_soft_reset().  It moves everything on
-> rx_reqs_active and tx_reqs_active to the free lists.  usb_ep_disable()
-> completes the queued requests, but it does not wait for a completion hand=
-ler
-> that has already started, and printer_write() can be between queueing and
-> returning.  A request that one of them still owns ends up on a free list,
-> and the next read or write reuses its buffer.  This version leaves the
-> active lists to the handlers and takes dev->lock for the state the reset
-> does own.
->
-> Two small hunks follow from that: a failed usb_ep_queue() empties the act=
-ive
-> list without waking tx_flush_wait, which parks printer_fsync(), and the f=
-sync
-> wait condition now reads the list with dev->lock held instead of without =
-it.
->
-> Build: Build: x86_64_defconfig with CONFIG_USB_CONFIGFS_F_PRINTER=3Dy, f_=
-printer.o clean at W=3D1.
->
-> From: Ibrahim Zain <zeroxjacks@gmail.com>
-> Subject: [PATCH v6] usb: gadget: f_printer: leave in-flight requests to t=
-he completion handlers
->
-> printer_soft_reset() runs from the control request path.  It disables both
-> endpoints and then moves every request on rx_reqs_active and tx_reqs_acti=
-ve
-> back to the free lists.
->
-> usb_ep_disable() completes the requests that are still queued, with
-> -ESHUTDOWN, and the completion handlers put them back on the free lists
-> under dev->lock.  It does not wait for a completion handler that has alre=
-ady
-> started running.  A request that such a handler still owns, or that
-> printer_write() is between queueing and returning, is moved to a free list
-> while it is still in use.  The next read or write takes it and reuses the
-> buffer.
->
-> Leave the active lists to the completion handlers.  The state the reset d=
-oes
-> own, the reader's current buffer and the completed buffers that no one has
-> read yet, is moved back under dev->lock, and reset_printer is set under t=
-he
-> same lock before the endpoints are disabled.
->
-> printer_write() puts a request back on the free list when usb_ep_queue()
-> fails.  Wake tx_flush_wait when that empties the active list, so a waiting
-> printer_fsync() does not sleep until some later transfer completes.
->
-> printer_fsync() now evaluates its wait condition with dev->lock held inst=
-ead
-> of reading the list without it.
->
-> Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
+Link: https://github.com/Stefan-Heimersheim/subspace-relay#alcatel-modem-quirks-and-recovery
 
-[Severity: Low]
-This isn't a bug, but the commit log starts with raw mailing-list replies,
-a doubled "Build: Build:" line, and embedded From:/Subject: headers without
-a scissors line (-- >8 --).  Placing the review replies below the ---
-separator or adding a scissors line keeps them out of git history.
+Signed-off-by: Maurice Walker <maurice@walker.earth>
+---
+Relevant journalctl output:
+kernel: usb 1-3.1: New USB device found, idVendor=1bbb, idProduct=00b6, bcdDevice=10.00
+kernel: usb 1-3.1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+kernel: usb 1-3.1: Product: Mobilebroadband
+kernel: usb 1-3.1: Manufacturer: TCL
+kernel: usb 1-3.1: SerialNumber: 1234567890ABCDE
+kernel: usbcore: registered new interface driver option
+kernel: usbserial: USB Serial support registered for GSM modem (1-port)
+kernel: option 1-3.1:1.0: GSM modem (1-port) converter detected
+kernel: usb 1-3.1: GSM modem (1-port) converter now attached to ttyUSB0
+kernel: option 1-3.1:1.1: GSM modem (1-port) converter detected
+kernel: usb 1-3.1: GSM modem (1-port) converter now attached to ttyUSB1
+kernel: option 1-3.1:1.2: GSM modem (1-port) converter detected
+kernel: usb 1-3.1: GSM modem (1-port) converter now attached to ttyUSB2
+kernel: option 1-3.1:1.4: GSM modem (1-port) converter detected
+[...]
+kernel: cdc_mbim 1-3.1:1.3: failed to claim data intf
+kernel: cdc_mbim 1-3.1:1.3: bind() failure
+kernel: usbcore: registered new interface driver cdc_mbim
 
-> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget=
-/function/f_printer.c
-> index 0fa632d5bc948..08695bb18c7c2 100644
-> --- a/drivers/usb/gadget/function/f_printer.c
-> +++ b/drivers/usb/gadget/function/f_printer.c
+ drivers/usb/serial/option.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[ ... ]
-
-> @@ -919,19 +917,39 @@ static int set_interface(struct printer_dev *dev, u=
-nsigned number)
->  static void printer_soft_reset(struct printer_dev *dev)
->  {
->  	struct usb_request	*req;
-> +	unsigned long		flags;
-> +
-> +	/*
-> +	 * Set the flag before the endpoints are disabled, so a reader or a
-> +	 * writer that is between two locked sections gives up instead of
-> +	 * carrying on with a buffer that the reset is about to reclaim.
-> +	 */
-> +	spin_lock_irqsave(&dev->lock, flags);
-> +	dev->reset_printer =3D 1;
-> +	spin_unlock_irqrestore(&dev->lock, flags);
-> =20
->  	if (usb_ep_disable(dev->in_ep))
->  		DBG(dev, "Failed to disable USB in_ep\n");
->  	if (usb_ep_disable(dev->out_ep))
->  		DBG(dev, "Failed to disable USB out_ep\n");
-> =20
-> +	/*
-> +	 * usb_ep_disable() completes the requests that are still queued, and
-> +	 * the completion handlers return them to the free lists under
-> +	 * dev->lock.  It does not wait for a completion handler that has
-> +	 * already started, so the active lists are left alone here: a request
-> +	 * on one of them may still be owned by the endpoint or by a handler
-> +	 * that has not returned yet, and moving it to a free list would let
-> +	 * the next read or write reuse a buffer that is still in use.
-> +	 */
-> +	spin_lock_irqsave(&dev->lock, flags);
-> +
->  	if (dev->current_rx_req !=3D NULL) {
->  		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
->  		dev->current_rx_req =3D NULL;
->  	}
->  	dev->current_rx_bytes =3D 0;
->  	dev->current_rx_buf =3D NULL;
-> -	dev->reset_printer =3D 1;
-
-[Severity: Medium]
-Can a concurrent printer_read() or printer_write() miss the reset if it
-enters while printer_soft_reset() is inside usb_ep_disable()?
-
-CPU0                              CPU1
-printer_soft_reset()
-  spin_lock_irqsave(&dev->lock)
-  dev->reset_printer =3D 1
-  spin_unlock_irqrestore(...)
-  usb_ep_disable(dev->in_ep)
-                                  printer_read()
-                                    spin_lock_irqsave(&dev->lock)
-                                    dev->reset_printer =3D 0
-                                    /* detaches pre-reset rx buffer */
-                                    spin_unlock_irqrestore(...)
-                                    copy_to_user(...)
-  usb_ep_disable(dev->out_ep)
-  spin_lock_irqsave(&dev->lock)
-  /* drains remaining rx_buffers;
-   * reset_printer stays 0 */
-  spin_unlock_irqrestore(...)
-  usb_ep_enable(...)
-                                    spin_lock_irqsave(&dev->lock)
-                                    if (dev->reset_printer) <-- false
-                                    dev->current_rx_req =3D ...
-
-Because dev->reset_printer is no longer set in the post-disable critical
-section, printer_read() sees dev->reset_printer =3D=3D 0 after copy_to_user=
-(),
-returns stale pre-reset bytes to userspace, and on a partial read stores
-the unread tail back into dev->current_rx_req.  Symmetrically, a concurrent
-printer_write() entering during usb_ep_disable() clears dev->reset_printer
-and can queue pre-reset data onto dev->in_ep after the endpoints are
-re-enabled.
-
-Setting dev->reset_printer =3D 1 in both the pre-disable and post-disable
-dev->lock critical sections (or using a reset generation counter) would
-close both windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179668897404.24219.=
-9430274615838262356@gmail.com?part=3D1
+diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
+index 65506f6e1502..052709577feb 100644
+--- a/drivers/usb/serial/option.c
++++ b/drivers/usb/serial/option.c
+@@ -390,6 +390,7 @@ static void option_instat_callback(struct urb *urb);
+ #define ALCATEL_VENDOR_ID                      0x1bbb
+ #define ALCATEL_PRODUCT_X060S_X200             0x0000
+ #define ALCATEL_PRODUCT_X220_X500D             0x0017
++#define ALCATEL_PRODUCT_IK41_IK42_MBIM         0x00b6
+ #define ALCATEL_PRODUCT_L100V                  0x011e
+ #define ALCATEL_PRODUCT_L800MA                 0x0203
+ 
+@@ -2189,8 +2190,7 @@ static const struct usb_device_id option_ids[] = {
+          .driver_info = RSVD(6) },
+        { USB_DEVICE(ALCATEL_VENDOR_ID, 0x0052),
+          .driver_info = RSVD(6) },
+-       { USB_DEVICE(ALCATEL_VENDOR_ID, 0x00b6),
+-         .driver_info = RSVD(3) },
++       { USB_DEVICE_INTERFACE_CLASS(ALCATEL_VENDOR_ID, ALCATEL_PRODUCT_IK41_IK42_MBIM, 0xff) },
+        { USB_DEVICE(ALCATEL_VENDOR_ID, 0x00b7),
+          .driver_info = RSVD(5) },
+        { USB_DEVICE(ALCATEL_VENDOR_ID, ALCATEL_PRODUCT_L100V),
+-- 
+2.56.1
