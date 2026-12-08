@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747056;
-	b=eHgIZnNDHr4bOvxXLwy8WR+kXVpFdtvmFj3l8jemdveWyUIBwnXHjNF9fHq8jFz0KLOd
-	 iu9c9Ys+WxpDhPz/nJxtjlJ0lHGNxqM8cI7s84Uuo/nubSER5rckczW/iNZJhKF7ng1i2
-	 B1PsKJJiTj47pCIBgdthsIi8Hmbk4RnLdNDEG8xgbg/XJNygAI1gLdxMj+5BJtiSycm2W
-	 m/MJzdJRNfsBvWFIXQbniQJCU6c2NmAh/LL37JTCKSfadAmHXni0YzlS3XXgm63TGb9RZ
-	 m1bZxO1pIcA7om6fZK1T/g9t9WhSjr+HCOgT8QVwpy8HON4Io2yOV7hDUyp5pR1m0MQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747056;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
-	b=X1DRdcVWxaL+7tMn46/qs63pIjNBK8mxyc8n6W3FZ1tPCc5MC9FwEnFFXMOQ21S0rMjL
-	 yFxRAafm1Ha4Oim7gFQxfwfr50c0I8b8/c0ph+2w7ZEqTB7mXyFZMQTXuAG1ZCIACX0Rx
-	 NwGhn4ixhV2qb/AVMO9nuH24dHbUFNq9g/NL52NVqqSlsydSPNVr0053Z/Q9pb2QPalOw
-	 wAQVvoPrUX066zb9ppSfg61z3NR5iyBhmDvcxypudLBspfjGcY4Sz0p9+9tUky/JtU0wQ
-	 UMGOLnZ8Zom9kTjpZwWoG2v65n8Ce4IEKebMyNwbybkkU/+nA6Z8gjTK/KcbGulxKxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796747265;
+	b=vb8/+7mOB3QHv5ec8XPZQUp6e1Nu3CSPsMk8+bhHZTSnNdgJObNjo78reIZOh0/SkYsL
+	 zUX7Z4CzE5CCgtJlLIQQjkKWo5pULXjbEfDEEK+yg6j5Rr48ounP66+Ul9MNSG4friv4H
+	 COBfmCPUh6I2rMdBWHAg+aX6VzkEXOQg3rTCLJyLa2UOUpdxwj17lqalEVYT+hXDnhmt+
+	 XFqL+QbNaa31IFbEcSBmh+5sZDH/G+ge8mmxKzeiEMEW3Z3VDf3nJQ98HSmGE+EhXfwUB
+	 OxWGKlwNXLv2W78xHYeVhgS15Yyz9ixatAXBUUH4xw4+q/bisoaHNIOI+Ke6sycD1Ig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
+	b=I7dvjx68QThTzDqKg7qmtmhRLcv41eaRFTLiK9wQmNZDHvTzeBN5uwysPc7wtsvEwWpA
+	 JpaVh5548JvH2RHWWswqDMaAMwjkeeAUVauR1abzfwK3h5L/O7Ct9d+ZfCeSv3fvd9V8e
+	 iPlb1/EkHA24Ya8N7iemom0pr5bUvo2sJvjSqgW3fyonWDpJGYBh2jq7ZJwD/+WoRnUyV
+	 6zeD7A3B4KZ19i+tLWq992alx8QmHrnzWnualoYGOfZ+D7BwLh1nSEZOsD9tzg5l99spB
+	 FQJ8OIorbOBWmfAo7puGctkHwjLRkqw8foE4yN4oDLnNMBoNLByIuJYbq2fPuc67dEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn9U9JwV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBFA606A31D;
-	Tue,  8 Dec 2026 16:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857E7606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE40C1F0092B;
-	Tue,  8 Dec 2026 16:24:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747056;
-	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CEGKXyQFCorONfldLXNFUCrOu3dvxlS7CPce2Oe/UyxhedBAYi0KmtHwt7lZp0HE9
-	 3bHJaXJ5+Sii3bvC0VA1NCyFIN1J+Wb4o4bWO0T9CK2MH9pPh+EOUM4XCY2/OFx8S3
-	 tINI7qUsP4o060oinUVxx4Xp4wk6G2/2Xm5sG7dd9c+AB8KjoDLsJaQrkzHjwqx4iN
-	 w9UjvclHVrAlmGT8y+OlFvhuBxJquv3DuLJYY+dJ4mIyWtxLOJY7QPiBbpsUN3OEje
-	 SNbLFfqqB9baSWbJy8kU5dA8xd2pTLEWZJVsWxzDMPJqNln7wuBHW1Nhur+nmd5I74
-	 hC2VsfThEl1Dw==
-Message-ID: <sashiko-outbox-257018@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/19] USB: Reject usbfs connect requests for
- unregistered interfaces
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leon Romanovsky" <leon@kernel.org>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn9U9JwV
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c38cdd5b7so61332531cf.2
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:27:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796747264; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R7ZarS+34umwRQlyBJH9teekET2JLgGTT2Zy7pJH6jyOutN25nIrL09KRDRo2VZ0m+
+         MapUqojGiGsJRSjBiqCuCEqKmHM3WUxmxd/8Bgqz98BxcQrGcJErZO53Ve3Wxja+yNle
+         +8g/mAiijhus35ZN915cT3ScQoYOZYgZ/yqrpfvfMk7fOBAQSyZyMa4AAeeqEAgGlrdx
+         f21x408+Mk/YJKN+iy/26YnbZFC4eh/RI2undWtH6KjXCKanw8Caexe8MqsD9VrsDQRn
+         Ks+FqqQP1r9inWkkITiD2+QcKjCD8VB295ZR55cGelY54TuiyVjffrhe3oMcAJMC0Cp8
+         vI2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
+        fh=giKj3IkXDpfXwRRsVV8dSlFl3Jfbk/e8ZcfdsHhR8C4=;
+        b=SiNgDJLMBBclOxjC129q51ga/4Z6yWDxqlL2JSWoZdCi52/NCCFTHtoQF4ma/Ov+AB
+         8OqVS88jFp6DCauDoJajoOQtGvUD8cVHe/hz9Ysh0o3qCJoW7l7sIomcsQ1y1tP3p7GJ
+         l8ZhixNoOzSwyIqcbgr7nGyJ3QkF20rK6aN+ETsjtBhsgrDr2J5r9WomQu2Gh/IqmkP/
+         jmtdMm2DUWpk3QBcutsIUkHrHhOYvP8talh3RETVdz21PkqcuMjOPnwD3bU4/E6rFVfJ
+         appfMNX8P5+G4ci9+7vrbQJl878sabToNGtOqV4w0Qr4JWYcJPOXWj0VBl65fpa0xJWQ
+         2BYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747264; x=1797352064; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
+        b=wn9U9JwVUILNgdzFU2DT9cZemIGcNdyybuFc6d5/D+7d3byCXpdf8Gc3Cadkrh/a6U
+         JbSsK2QUDbpgumoYuxc7SKod9R4gAQY7e8xXY9D/Qs+dVO/tSWTNMgSeFJaF0sl8p2rD
+         BJmutitbcZqdIXdBcUWmPdbuLfMBTYUfHqaz727/hPZ1ltiFdqk4FkUIagsrtmr3g2EW
+         WkqqTsBhyetWvu79p83rEuay5GD4vYE8aVzNBWaOFGjKQe7aLdPqOkmUZs0FyCqpqh1d
+         02fipXVX44mncajq1lIBpWHZEWplelfg5+g+sBNP6eO9gVbxOO1xydF8tqD3Y2U8Ytgh
+         bVSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747264; x=1797352064;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
+        b=KUo6uuzBW+9mn992s1VMa02Rw9pbGsuat5bfnYpbXoDDHILP7tbwGzYWEP0aUZZQ3z
+         cUn0k4w8SaHu42guOqdXKcC61StbP19yDqTGOn5rEO1JA0wm6x42Jvr+S8EHjMDHrve/
+         1bYosldN54Ns4vM22F7YSyTCeRrl91hqkJ1ZQtMBS9150MPiogjwMt3K2k6BpUcPM+kR
+         5epozZIGuxBd/Snecbb0W9knuU5/0qpDR38aB+c8eZuMA+YZOlKsMo0AlTRmytp2tZJ9
+         BtT+tsNjqfOHwV8MuKMH1VPLxNAhppx95gMyBHu7t/Lp5WknOlBwrcgUWvDghmMMMvQs
+         xW/g==
+X-Forwarded-Encrypted: i=1; AL+hErFY01vKmJZn7MXvr44TalJTRAPc9W3g38LklT6HBNhsw00aLVaQF4YLIaEQRtgYTas0gEagp8GzKh4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8J1s+iSDYiJ75SN8F8U7E6jnKsUwo+T1sAuXTpMgEjg40ZWDLg
+	tt39n/aahyJ15jrhrrFXGEk8QKiesF7rFengBzV//lLEVHj1pszFQSzNfhU/diUEO2Yj3a9VFAa
+	KOW8SINSxBMuqnHuf6Woetzbyce+XS4U=
+X-Gm-Gg: AZFdTZdILG5bCp+aPnKegxndd/qxJQ5aCM0vFzyqqGrllSv6/kNFIG07Q/fjg1hnDW5
+	W+jWJnPHefT4WqVWtsTFTUZ7ZsvYa99/s7td6L5BjVL+G9Rm4R2VuHVJ9KmPoSQCEWrIUITNCSB
+	m9fgqSKbNSC4JUQso0wY2iwTDM9rj2HpRONl0OLITg1/f1NbfAY5F/GmR2VjWn4cRlQd0ZdqwO6
+	6r+87WcJ3DVEm7SFy5Eg3bE6Sb35w0I1E8Zco6CxGax0Q6BodfoeVROOj9vvwTNWpwBCG3iFc/Y
+	mbH6RhLb2ftK51sjLieiPYX7T0IPq1V7WLODlYKgvg66dPSLYC6ZFaDTo4rx+kg+WDcTOI4M2j0
+	tmqzxdRXD+FqmEv4hJ5GTY7/h/W4nCLfNxU2LkvUATdZ8H1Sbf3TZOEaWfTDZp34k1LD11i5a0V
+	qrGxGZ2C3tkJ13ufQM2GglvuPYPQFJ2br6DXuE/lpfhZ6A2z7r0tZiFD3/D5v9o9O9qe+LOUtN9
+	xOrukPHa4JLfmFeIcATKi8OPnuy46PLsoU5
+X-Received: by 2002:a05:622a:453:b0:537:af99:b562 with SMTP id
+ d75a77b69052e-55e38d7e885mr215019331cf.47.1796747264516; Tue, 08 Dec 2026
+ 08:27:44 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,50 +105,49 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:24:15 +0000
+References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
+ <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
+In-Reply-To: <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Tue, 8 Dec 2026 17:27:32 +0100
+X-Gm-Features: Aa3M54om5YeH3bdswm_F760V3a0auu3wLaQip_kLorNndKlyk4HzDz_xdjTifgQ
+Message-ID: <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
+ urbs at once
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] USB: Fixes trailer cites unrelated commit ef0ff68351be
---
-
-commit 106578087779566c9d8419f7254af884bf68b507
-Author: Leon Romanovsky <leon@kernel.org>
-
-> USB: Reject usbfs connect requests for unregistered interfaces
+On Tue, Dec 08, 2026 at 11:18:58AM -0500, Alan Stern wrote:
+> On Tue, Dec 08, 2026 at 05:06:22PM +0100, Mateusz Sikora wrote:
+> > + for (i = 0; i < count; i++)
+> > + usb_block_urb(urbs[i]);
 >
-> USB core does not register DT-disabled interfaces, and an interface whose
-> registration failed stays in the active configuration. USBDEVFS_CONNECT
-> still asks driver core to attach a driver to such an interface:
->
-> proc_ioctl()
->   device_attach()
->     __device_attach()
->
-> The interface has no driver-core private data, so the request
-> dereferences a NULL pointer.
->
-> Return -ENODEV for an unregistered interface. An interface claimed by a
-> sibling driver keeps reporting -EBUSY.
->
-> Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead o=
-f the driver")
-> Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> Does the order matter here?  I don't know; I haven't given much thought
+> to the question.
 
-[Severity: Low]
-Does the first Fixes tag point to the right commit?
+I don't think so. Blocking only makes a resubmission fail with -EPERM,
+and nothing is unlinked until all of them are blocked. An urb that is
+resubmitted before its block is in flight again and gets unlinked in
+the next loop.
 
-Commit ef0ff68351be ("driver core: Probe devices asynchronously instead of
-the driver") only changed bus_add_driver(), __driver_attach(), and
-struct device_private::async_driver.  None of those are on the
-proc_ioctl() -> device_attach() -> __device_attach() path.
+> > + if (urb && urb->dev && urb->ep)
+> > + usb_hcd_unlink_urb(urb, -ENOENT);
+>
+> But it certainly does matter here.  URBs should be unlinked in reverse
+> order.
 
-Keeping an unrelated Fixes tag can mislead stable backporting.  Alongside
-654888327e9f ("driver core: Avoid binding drivers to dead devices"), the
-relevant USB commits are 885e97478bf9 ("USB: repair USBDEVFS_CONNECT ioctl")
-and 01fdf179f4b0 ("usb: core: skip interfaces disabled in devicetree").
+You're right, thanks. v4 will unlink them from the last one in the
+array to the first, as usb_kill_anchored_urbs() does, and the
+kernel-doc will say so.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
-v1-0-61674379a6f3@nvidia.com?part=3D6
+For the two users in this series it narrows the problem rather than
+closing it: their read urbs are resubmitted as they complete, so the
+array order is not the order on the endpoint. With 32-byte urbs as in
+ch341 nothing can be cut, but cdc-acm reads two packets per urb. Killing
+them one at a time, as now, has the same problem with a frame per urb
+as the window. I'll wait a few days for other comments before sending
+v4.
+
+Mateusz
