@@ -1,71 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.10.4.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716236;
-	b=IHF5eewTHzOqr/WA6NOTDSIwTHjuY9zhQ9hJz32Oi8xPI3UfuC6KVMjv20sKN+xM96LU
-	 GLuzsgT92G+GHkUiS17tbbkd+3wiJrpXVIapdi7aim2n2cXT1kU2WTXTuAQeMwN3lzFc5
-	 0lUwOizN1OX3YpHwEqP3d/2406sy3ko5sRrjRjZ1lJ6hTdE1nzqa0PTaW4Y441SX3/Con
-	 4f/Hq0k0SaYklRR+j+shmqcSwbom2l6mVrzyMJWhUGPViCELQ6tpS3Cqg+JYyFKVsVKll
-	 GMJ57gkDuUfivAos6JM7erbIvlMauLpGjXFz4aDWv8E0aiYG8HY1bZS68NQ/oP3gecQ==
+	t=1796717667;
+	b=bcwer0K8DAp7BYy8mo9Y8uOz7n3ZRHdsQbFRe0Dx6JTGmdEw2eS7QvDqa0gYODLNWHv+
+	 vhwMsC6x3/QVLYlrNaH6wjpDTmmsCaZMf8Sv4dP8TBuVcUB4PKH0fbpIFrN2SUrf4OPUK
+	 HS2V13IusNRspw2trkFapcG2HhfERJY8aJnCD+YY0s7mwV1vQ6VHShAtsbYELlalVX3u6
+	 tq3ecVyGV5Bzd/Qc2LhZhRVxMTfoPa8oSSarReMJYg8xu1HBA1Tsd3Bd1QpD/GCSUZDVG
+	 HwudCSTB3f64VGtozpv0EIyeabfv5HTd3HO2fpzm4fHZz3qtHYb2AUQ1/+l3Ioyhx3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716236;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=LM1zapkUnoV4j5wEAbXMaDPzADz+tx5Yo1Xbm2YhzXM=;
-	b=e4qqmbWfBCdM5mhRgwhiKep1r4S5UKtT5I2hvB0U71YAJuhZ43mf+ojzE4qt7YtUE/CW
-	 CFp70lsmOh042nbC+YuUl4CdObuxb8wwapxqZeoiI7pDIrxEnVsaBBZvrBfzFr6TC43Yu
-	 bAW2WbshRkzN0qMf/pERMst2iPrTplfLePXsLkj2XKU0jLIIzlrCqT+sO/pqiIL4Yg4xI
-	 ha17gFVn+u8GRIjljOsZa/NIqeSpbr30QcKX6NRIdRpripasRaaVCBaZZmLCUsk6330U0
-	 3Pb9EWT1wDlpMnLV3nhAyVCkhjDt4n8RW5W8FLdW3NvLg1pOrvsf99Pv8xCvsj+Yo8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717667;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-TM-AS-Product-Ver:X-TM-AS-Result:
+	 X-TMASE-MatchedRID:X-TM-AS-User-Approved-Sender:
+	 X-TM-AS-User-Blocked-Sender:X-TMASE-Result:X-TMASE-Version:
+	 X-TM-SNTS-SMTP;
+	bh=qkFHqfox3j8kc+wLzVRJMvHA0qylfr2c0EVcP56Ycv4=;
+	b=P89rwQzS7UQzBdyC1AL5tMFubBFlMEiyNnGKgH81hDUH211IH84OTuufOEWXO7dyMXCi
+	 uWLJdB2I+EK3P2qCK938JJnb7kY1XUEypwlMfotGV3SkVMCcMtA3S6klFoLQCXpk3dzFd
+	 OV/iIL7JTROyzUd0awdxndr+aoSPNe+gau3H5y9LWG1loyItGswolXR6zRosd8uh5fNeH
+	 DEc+RJp/3vz3zlRcZ+oaAWt7vyY38m3MY2PrNwFcQXKaWV7tr5tuHTHOCnVJqs5KVfQK9
+	 CmQ6vXfUawWZA9uAxrTKIJaoc6pWc6is/Qk1/JeUm15KAExbUEnZfDceP9+fJhUTD/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="vRcTm/OQ";
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e1qx4rYc;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asmedia.com.tw;
+	spf=pass smtp.mailfrom=asmedia.com.tw;
+	dkim=pass header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=JNIy6HFy;
+	arc=none smtp.remote-ip=103.10.4.13
+Received: from ms.asus.com (ms.asus.com [103.10.4.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC8A9606A32D;
-	Tue,  8 Dec 2026 07:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC8A9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F410D606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 08:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F410D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=asmedia.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmedia.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=vRcTm/OQ;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e1qx4rYc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796716234;
-	bh=DzEtPimqfcx8JrlQ2bk+YhhGIXjEJwmYRTCp6ro5R/k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=vRcTm/OQFSLTOt58WPkd4OddLKLyanGB0atboWDVhYq37hb7+YDxYrieD0tda0e75
-	 UZEELDbx4ptDSfa9uX5e0O05dqfNmxZ0ZJl8JO1GClJ7WwfkNElyD6eAG349KqWzU6
-	 I7HOEql/VGtKnxseM4CPU0eqsZQL+AVXUUT42nWvoZibbKzCPrDILdbyGzKuooIrf+
-	 dDKoXFx7MQiM5Rs/mJpa9Ag2tRrL5zNKQJqVvzmztAu34SMr5/PJ+bCzKt3WaQwhd+
-	 kt0qR9iNdYq6qxRx5KhEteWNuY/qc6pa9ainjEE8JdJ+Znkhd+cpRwcAGkkeFGXYMV
-	 svhPuLersnn7Q==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 935F04A2F1; Tue,  8 Dec 2026 07:50:34 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796716233;
-	bh=DzEtPimqfcx8JrlQ2bk+YhhGIXjEJwmYRTCp6ro5R/k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=e1qx4rYcoWg7kC0jx9OsQcZfpIXgHcpTzK53wtcdjXpLsE7WSMzvUw7o2Tp2Xzohe
-	 QO8jU/kNl8WylhxreCW7SmsgaYCX2aOAIpKsX/ItUTeKjkhDtuVAgUKcaaFg4Fh1js
-	 CRehWPCU1x+QvPuD2PP2ZLewGjzdef791hXJ7VkXePeFdqYDP5f3PsvP0057NZtCCB
-	 Vn8CJkhsS/KDh1mAopopgFSKEDbatpMnTH5pBgDXCOL22a1zN6a4+Q4WJCEpAx88CC
-	 kubOKdexOVVs1w259lCwG1JpUt2ffTMkNLRoJRDrl/7CuiX+uFx4DRw0wd+m91SjCi
-	 sn94ba3UJCArg==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 56D7B4A2E3;
-	Tue,  8 Dec 2026 07:50:33 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Tue, 08 Dec 2026 08:49:28 +0100
-Subject: [PATCH net-next v6 1/2] net: usb: ax88179: Make
- AX_RX_CTL_DROPCRCERR setting chip dependent
+	dkim=pass (1024-bit key, unprotected) header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=JNIy6HFy
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=asmedia.com.tw; i=@asmedia.com.tw; q=dns/txt;
+  s=asmediacomtw; t=1796717666; x=1828253666;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=V6pS4MJGcJkcwTb0xilcLFpoZz2bd+V09sRsYisgPDs=;
+  b=JNIy6HFymTVqQVav62Cq2ymZ91hSQf/1vTmAUZF+wb4aXAiVGCdJGJov
+   oj245IAxox0BuBgi708VXvsDKrV82VuW4KNR1LUp7zBSIA/pNP+Mc9qU1
+   Vtry3xwULFx+m58FA9MY9vjX6J1xqJt8uIVRZ/j7Xo4KvrX9BKnndwIDQ
+   M=;
+X-CSE-ConnectionGUID: veBa23hpS4SHdNHXl5jS4A==
+X-CSE-MsgGUID: Z5e94SvRQ5aaMH6uBek4QQ==
+Received: from unknown (HELO APZA006TMD.corpnet.asus) ([172.22.47.66])
+  by ms.asus.com with ESMTP; 08 Dec 2026 16:10:33 +0800
+Received: from mymail.asus.com (42.79.170.182) by APZA006TMD.corpnet.asus
+ (172.22.47.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 16:10:31 +0800
+From: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+To: <bot-gn@proton.me>, <mika.westerberg@linux.intel.com>
+CC: <linux-usb@vger.kernel.org>, <westeri@kernel.org>,
+	<andreas.noever@gmail.com>, <YehezkelShB@gmail.com>,
+	<Richard_Hsu@asmedia.com.tw>, <Jesse1_Chang@asmedia.com.tw>,
+	<Yd_Tseng@asmedia.com.tw>, <Chloe_Chen@asmedia.com.tw>
+Subject: Re: thunderbolt: ASMedia ASM4242 nvm_active reads return data from offset/4
+Date: Tue, 8 Dec 2026 16:10:14 +0800
+Message-ID: <20261208081014.4723-1-Chloe_Chen@asmedia.com.tw>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,89 +73,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fcs-v6-1-373023f21361@birger-koblitz.de>
-References: <20261208-fcs-v6-0-373023f21361@birger-koblitz.de>
-In-Reply-To: <20261208-fcs-v6-0-373023f21361@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: APZA001EXB.corpnet.asus (172.22.6.13) To
+ APZA006TMD.corpnet.asus (172.22.47.66)
+X-TM-AS-Product-Ver: SMEX-14.0.0.3239-9.1.2019-30368.005
+X-TM-AS-Result: No-10--7.307500-8.000000
+X-TMASE-MatchedRID: L8tZF6zWW2pxHKHpX0oMchhvdi92BBAuGwxxzEahB/zHfyUpB7idF41R
+	S8lHOqvI2Otu9g2VXrM6G1dA68i4b9B64997wW57pKkqM2JIYKMk7i6B9616/EEwlAH/PleehJC
+	WyhVtoquer14xIz/PFMl4WkZTCLUZy4Zo0d1+xmNLH2YCHEpiPQYDI7xQ/B/99UbnasvQBy30vv
+	MhSnm1DAIMvX5A9/SwyrzRjZhtElOvngkjHjojpAqMtasBG2xzWa6vTkKxwrLRSbyPS2HFdyJsZ
+	0L4JGotA5sjMuzcYBZ5MplrLPgz91YdWAZtZZgo3fVDhXYetuJaFa10gnm6znyRwRVpyYR9eUDy
+	QL+e1L4=
+X-TM-AS-User-Approved-Sender: No
+X-TM-AS-User-Blocked-Sender: No
+X-TMASE-Result: 10--7.307500-8.000000
+X-TMASE-Version: SMEX-14.0.0.3239-9.1.2019-30368.005
+X-TM-SNTS-SMTP:
+	CF7CCFAC6A10D1BD4DCF54662BD7D8894CA6A429BB3C3AFB2BC7BFFB8D1BB4B72000:8
 
-In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
-actually instructs the MAC to leave the FCS attached to the end of the
-Ethernet frame when sent by the USB-adapter to the host. This was
-tested for AX88179A as well as on the AX88772D, which behaves the same
-as the AX88179A in respect of this flag, as this refers to MAC
-functionality and the AX88772D is merely a AX88179A with a different
-integrated 100Mbit PHY.
-For the older AX88179, the behaviour does not change.
+Hi Alex,
 
-For AX88279-based adapters, the flag must be set in order to receive
-complete frames, however, the FCS is not necessarily usable, as it
-is only part of the transferred up-to 8-byte padding area, and for
-some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-to the host.
+Thanks for the thorough report and testing.
 
-The AX_RX_CTL_DROPCRCERR flag has no influence on dropping of corrupt
-frames already by the USB adapter.
+> Hi,
 
-Use read-modify-write for the changes to rxctrl on AX88179A/AX88279.
+> On an ASMedia ASM4242 host router, reading the active NVM through the
+> nvmem interface returns wrong data for any offset above zero: a read at
+> byte offset X returns the NVM contents at X/4.
 
-Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
- drivers/net/usb/ax88179_lib.c      | 12 ++++++++++--
- drivers/net/usb/ax88179a_devices.c |  5 +++--
- 2 files changed, 13 insertions(+), 4 deletions(-)
+(...)
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..8b9fafb7139a4cdad2a88916dd3452d2971f5585 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -352,11 +352,19 @@ void ax88179_set_multicast(struct net_device *net)
- 	struct usbnet *dev = netdev_priv(net);
- 	u8 *m_filter = ((u8 *)dev->data);
- 	struct ax88179_data *data;
--	u16 rxctl = 0;
-+	u16 rxctl;
- 
- 	data = dev->driver_priv;
- 
--	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-+	if (data->chip_version >= AX_VERSION_AX88179A) {
-+		rxctl = READ_ONCE(data->rxctl);
-+		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-+			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-+		if (data->chip_version == AX_VERSION_AX88279)
-+			rxctl |= AX_RX_CTL_DROPCRCERR;
-+	} else {
-+		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-+	}
- 	if (data->ip_align)
- 		rxctl |= AX_RX_CTL_IPE;
- 
-diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-index 69095110e70435806a99274c50d79e86016ec9a0..7192674690749bcf2953d774630e8de32ed5c386 100644
---- a/drivers/net/usb/ax88179a_devices.c
-+++ b/drivers/net/usb/ax88179a_devices.c
-@@ -1216,8 +1216,9 @@ static int ax88179a_reset(struct usbnet *dev)
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
- 
- 	/* Configure RX control register => start operation */
--	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
--		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-+	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-+	if (ax179_data->chip_version == AX_VERSION_AX88279)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	if (ax179_data->ip_align)
- 		rxctl |= AX_RX_CTL_IPE;
- 	if (dev->net->flags & IFF_PROMISC)
+> Two questions:
+> 1. Is byte addressing in NVM_READ expected for ASMedia routers (all of
+>    them, or only ASM4242 / some firmware versions)? Szuying, could you
+>    confirm from the ASMedia side?
 
--- 
-2.47.3
+ASM4242 is an ASMedia router with NVM support, and it is confirmed to
+use byte addressing. 
+So the change only needs to cover these specific devices.
+(DID_0x2428 and DID_0x1428 for ASM4242)
+
+> 2. Would you prefer a quirk (like quirk_stuck_pending in quirks.c) or a
+>    vendor check in the read path? I can test patches on this board.
+
+Thanks. Since the vendor-specific NVM handling already exists in nvm.c
+(asmedia_switch_nvm_ops), handling it there works for us. 
+Within that code block, we can distinguish the device using
+'sw->config.device_id' (DID_0x2428 and DID_0x1428 for ASM4242).
+
+Best regards,
+Szuying
+
 
