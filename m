@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714639;
-	b=rSmR5pwITCv9SrzNYOfBkB5bPSiRZf+uIWtdL6+dsKAd6L/9zTJN6xezmnpK+lVuK6q/
-	 eeuc6xwvUdpQujDSuDD7hvZjsF7/EhlWOYEg+tfx1Udwg5TY9nUWFA+vamwGV++dvz8T3
-	 pZ0Fp1Sogb0JzjrcLcj+n9M8P7RmOgHs0vY1+p0OUgABec+1xhbsMT9LCGcori0jk32KV
-	 iBOU43KI6Ovb/hP8/ASXw4hOGXxvlz7zLIHQ/nyXNAGaBzjRpNkki1AHiaT0AxraP2+Oq
-	 N348/GnvfnhJn/Lt8jHhrgosMn7c7enu/MFT7RGou2CNm6wLBfrJlD0Xzg0yF8MJk5w==
+	t=1796714662;
+	b=BCIX4KgtD+5NqWpXDmZUr4XGsTqXZ3k8YqVPaOWd7bGXo8ByWob9N/ulJTKNCaOE2gA7
+	 4Tfo8xv+M5eodZyU/z0CRZz73iS29HKktbz1k7EPl4uzAFTVBwbP/xpi3RioGbrGLQj6T
+	 ZINIqxfjDTInqmXzifzldxr2PbAhGjOLrfVRXnvhyeSAaq0O+D1GquVlpgQkhp+OYEmk9
+	 TmPeG4CxDCoQ7wGJDSsEIsB5/PMLbp5AN770A8xuPTX6GQh1oICOzScv+9bpegjTKNPhI
+	 hFAU8mqVj4lUSR6aAjiUVs14ZDWbfWhmvIvxNUPg84hPxQkO7G4nVmoybVWvEOZonXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-	b=Js+iEUFRwPzbgHhsTBYTqPobzT+WzF63wGIwWJ3gqXn5say7badxteMd7Tz3xTunCzVI
-	 XFRMZuGCVqQuYjQOBPbqBaE1P100dhz/W4YgQHhM6H8+wmEfNvvGlR2mdjzZYJnk0JI/s
-	 gfD/BiC0cMKIWzAN2LT58Jx7IyaYe+1IbGZgXztmnANvTaWOPtNEKUiHD/plPR5u6yTPN
-	 2x4bt34sbgrjKhw8K866w1pHMRxA3oDc/dEORYRe6wlsxKIopd9hmZaPZmPPRNmxU/tbF
-	 ovwp4S1oQ3V1E0AAvXSh9HtWz7fdty75yIsYb/IdEdxcBlGQuh92kuYiC2lBiG12uOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714662;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=J2sYJlbiCJUJ9DSvSV3qvqJn+f/zfIIFx9RCmAoA5i0=;
+	b=KUOeLCKXLtO2TpRr/aVWOHdxTGZ5JGgX4UeBJEQDFv8/i+c0kSWfKF3EZe2NQjiQr+iV
+	 rgfZIbLi4Z7K+iMws5R3WUDTET3J0JAl9Hfs+ai8JaDBYxZSz/brNdO7svebsQBFWFfUc
+	 fA5RuCWsa5UVcfmM6CDNAN22K877L6U0WUBZYCyCdMByy+gAVJBNuajobFvBSzMHY697t
+	 wsWYftrDkIvv9YYXam1cwkhZeqQGGPPBBXR6qiXWitbaPJmp9JGtzNAD5a8m/84CxZjY5
+	 3jQUFzb1HWxtgkLEUSDvMbOAB9w2g4lTXBvvKcLae4A8j8Qg8AkUjr90ZVEwRZ1uWlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="Pos/f9vw";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MUlk51zx;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2F5606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 07:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3783606A68A;
+	Tue,  8 Dec 2026 07:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3783606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Pos/f9vw
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce16016c6faso637236a12.0
-        for <linux-usb@vger.kernel.org>; Mon, 07 Dec 2026 23:23:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796714638; x=1797319438; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-        b=Pos/f9vwgZdnCpes6T0ITwBnIdoSi4gDayH8VZ4uq1Of8DJSEyUEvko4MX7oGavbL9
-         mlDBBqGtNAfBgmCTbbNDOz6ndYfjEIcddmtp2ApK144uBzPOcN4i3oF4p3jwkK8PnTOv
-         20VXwkIXl6mKdSU0Hh/sDFPvkB2hFUSwkiggo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796714638; x=1797319438;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mLzWwjDjkyvG02dvnirndU/26h8bH2ySoF5FlYwvUrU=;
-        b=PoYzZbRyqxXyNZaRxifZMntRhsJ+hDSigUPXKhUxeLQU36TrDKjM7w9wZIXqsEO3zy
-         UdeYDVl/c+Xdy5CEKoFaf/LNPT7HqSp17AxfupGL3RX7a+FnpIyVANMfr7VsFhHnX3Qg
-         qrlZBXb3ieB4Kzal4BIg13g8zctBRidjqR338zgfckABB3ANbqyyIhCKG9dbRElt211T
-         G+cWyA0s40tx1otdAmZbLcZLeSPPIY4zj0kBwkCCNKMVIcyg8T3EnnFRhwIKNtNZGl7K
-         mI2CxfpeDtTgJxDImjLZEN8yG8ZvTjJGM8CER0IuCdTqRzjXCkIRGwKEy7zYgqfrTQf2
-         SJKg==
-X-Forwarded-Encrypted: i=1; AL+hErFRS+n5tCdTgWBr/FqEwkXSn2kF26zIU9xzvzOb0rSNa3HnmWmIODBRWix6E0eNqRHL6vLzL4YKG8I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gkLqEx17Y3C7bNop1F4K4Pg5AO0ATULCmech5PKNh/nFfoSz3
-	OLMCeoWETjV9JHAgSH+I3VM5h+Uk84XvhNk5tnal9/oTHA1WgsoRmcjAHn6uFMRKqOs=
-X-Gm-Gg: AZFdTZex/sEVgeQoKh2nJW/6os6/H7ebyJ0IYGSfk3jSmmdQbYn0AP65Bp31nNKX3vZ
-	kqDFLMkoBpA3VqfuGwEHYvKKy25u29dqPiNLhacg9ztkpbd7s63t/YVmCzg21ofhU/zCyyLnY/T
-	UhI/6TsNFIEKL6kJsp5D85wil9BBpC4ElORo6bEml271BZmOuA2YnQwUKqMXBqhiRPjvWJqdekT
-	+DWLLKa+WtQWYuTV5Q7ObXOKlzDMIGt1xFgCdTsHhGIiNW2UPDnRZ7dlOI+7mf773fzj5shuYLh
-	pmCaSchYrtKwmXz6RnfZt9Ete7v9hAC1moNvsI+DgXWNaENoea7U/IQ4ZEw3MZkNuSRqWBR9ll9
-	zDaRftxpoqVsrGJGRH0njuRJv3u7qnqUpxF8Ybxh5Ifqu9WLfebl4VjiJO9n3cCUBsM56n/eMAj
-	kfe7YtA6X0ivE1ZcilOQQu0RSniDh02trL3iDMD4sQ8ckt5tmt02gzc/pSHfvYNglF8Tie2r0RY
-	Qlv2iTqV+F3yew7WwkwB1lzT2sJSg6qpvLjtJfXOrF34alndIvN5HbLGcF20ILWlmmNmU5OVhg3
-	FBED8RSYILd5pbQ9y5S54m+txUobEmdeoy+1tP6HQPBhqodgyYnY2yuUJvQpBbDxZZUxxVVYZDR
-	poBsGNeuUp25k7fAOGsC1Yvgo8XeJ1BupSdzI/MtQ2woCa7ypJPkmFLG7qmyZEk1tuIneLu5KDg
-	Z8kXkSofPaIw==
-X-Received: by 2002:a05:6a21:2212:b0:414:254c:866a with SMTP id adf61e73a8af0-41563014d6emr13346682637.73.1796714637636;
-        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm6506198a12.8.2026.12.07.23.23.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:23:57 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-Subject: [PATCH] usb: gadget: configfs: treat UNICODE_MULTI properties as Unicode
-Date: Tue,  8 Dec 2026 12:53:52 +0530
-Message-Id: <20261208072352.3800545-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MUlk51zx
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B87Nl1Z21635392, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796714627; bh=J2sYJlbiCJUJ9DSvSV3qvqJn+f/zfIIFx9RCmAoA5i0=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=MUlk51zxe+CzVWpqwrrUIM/vUrmbBFOGBr0DK7agNeA8h981gP+OHL5XsrNZiVeaT
+	 +HtaaIIgZzQxW0XD6jNtZ7TRmJp6pcRXYGLnDWLZubm91mU+mw49yOcNjPSOfF1W4G
+	 XNd/y8fgwoAUzJvHhDihGUyGHJMVnWWvy6jF771LQczkUAHH3QJcw5KtLhk9kRQ97/
+	 po0Z6UUa2WlA5dLFRMmhKG3rhzXbaVNozSMN6/VkAOPrwNW2bK8Y2bdv+nu01G2BAJ
+	 KpTLvvquPDKappxXQkHNm2tbkitqra6VTCc5RSmCKBvvRMQDpVlVyLAeHjuGCahQpr
+	 I8UZiKW0nDFfQ==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B87Nl1Z21635392
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 8 Dec 2026 15:23:47 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 15:23:47 +0800
+Received: from fc44.realtek.com.tw (172.22.241.7) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 8 Dec 2026 15:23:47 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: <davem@davemloft.net>, <kuba@kernel.org>
+CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
+	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
+	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
+	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
+Subject: [PATCH net-next v11 08/12] r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
+Date: Tue, 8 Dec 2026 15:23:39 +0800
+Message-ID: <20261208072343.2411-9-nic_swsd@realtek.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208072343.2411-1-nic_swsd@realtek.com>
+References: <20261208072343.2411-1-nic_swsd@realtek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -97,116 +77,383 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-ext_prop_data_store() keeps the data_len of a Unicode extended property
-(types 1, 2 and 6) in UTF-16 bytes, twice the stored string plus a NUL,
-and ext_prop_type_store() doubles or halves data_len when the type
-changes between those and the binary types 3, 4 and 5.  Type 7,
-USB_EXT_PROP_UNICODE_MULTI, is accepted but is in neither group: after
-type 1 -> 7 the doubled length stays, and ext_prop_data_show() copies
-that many bytes from a buffer about half that size.  Writing type 3,
-64 bytes of data, type 1 and type 7, then reading data:
+RTL8159 is sold in QFN68 and QFN100 packages, and only QFN68 needs
+the u2phy backup-restore patch and enables UPS (in a later patch).
+There was previously no way to tell the two apart at runtime, since
+both used the same RTL_VER_17.
 
-  BUG: KASAN: slab-out-of-bounds in ext_prop_data_show+0x81/0xa0
-  Read of size 128 at addr ffff888045abfa00 by task x/9429
-   ext_prop_data_show (drivers/usb/gadget/configfs.c:1339)
-   fill_read_buffer (fs/configfs/file.c:68)
-   configfs_read_iter (fs/configfs/file.c:88)
-   vfs_read (fs/read_write.c:554)
+Split RTL_VER_17 into RTL_VER_17_QFN68 and RTL_VER_17_QFN100 and
+update every switch/case on RTL_VER_17 in the driver to handle both.
+Detect the package by reading the new PLA_PKG_DET register
+(0xdc48, masked with PKG_MASK = 0x1e) via a new __rtl_get_pkg_det()
+helper, called from __rtl_get_hw_ver() when the chip ID is 0x2020:
+pkg_det value 0x1e/0x1c selects QFN68 and 0x18/0x1a selects QFN100.
+A genuine RTL8159 reports one of these, so any other value is a part
+the driver does not know and logs "Unknown package".  A failed read
+of the register is logged separately.  Both yield RTL_VER_UNKNOWN,
+which rtl8152_probe() and the configuration selector reject with
+-ENODEV.  Before this patch every 0x2020 chip became RTL_VER_17, so a
+chip whose package cannot be identified no longer binds to r8152.
 
-Type 7 -> 3 keeps it too, so each 3 -> 1 -> 7 -> 3 cycle doubles
-data_len again: seven cycles on 64 bytes make show() copy 8192 bytes,
-more than the PAGE_SIZE buffer configfs passes to it.  For such a
-binary property fill_ext_prop() copies data_len bytes into the extended
-properties descriptor when the host asks for it (KASAN: read of size
-130 from the 65-byte buffer, in composite_setup()).  Only root can
-write these attributes; any user can read data.
+Skipping only the firmware would not be enough, as the package also
+selects the QFN68-only u2phy backup-restore write in r8157_init() and,
+in a later patch, whether UPS is enabled.  Guessing could apply them
+to a part that does not support them.
 
-Treat USB_EXT_PROP_UNICODE_MULTI as Unicode in all three functions, as
-FunctionFS already does for its OS descriptors.
+The package register is read independently by the configuration
+selector, rtl8152_probe() and r8153_ecm_probe().  If the selector's
+read succeeds and the one in rtl8152_probe() fails after its retries,
+the device is left in vendor mode without a driver.  A genuine RTL8159
+can only be treated as unknown through such a read failure, which
+means the device is in trouble anyway.
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+QFN100 uses a different firmware image from QFN68, so rtl_fw_init()
+selects rtl8159-2.fw for it and keeps rtl8159-1.fw for QFN68.
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+r8157_init() gains a QFN68-only write ("Enable u2phy backup restore
+patch", 0xb99c BIT(0)) that does not apply to QFN100.
+
+Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 ---
-Tested with KASAN on d70570cf8003 (the ext_prop code is the same in
-origin/master and next-20261204): before, 13 of 13 over-long copies
-(1 -> 7, 3 -> 1 -> 7, seven cycles, a 4095-byte value, the descriptor
-via dummy_hcd); after, none of 19: show() returns 64 or 65 bytes and the
-host gets 65.  Unchanged here: a type change still leaves the dwLength
-total (desc->ext_prop_len) as it was.  Reproducer available on request.
+ drivers/net/usb/r8152.c | 122 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 100 insertions(+), 22 deletions(-)
 
- drivers/usb/gadget/configfs.c | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index 568b2a0a6df8..7acadd9c2b8c 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1283,6 +1283,15 @@ static inline struct usb_os_desc_ext_prop
- 	return container_of(item, struct usb_os_desc_ext_prop, item);
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index 3e16d0f832bc3..103d8430da424 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -64,6 +64,7 @@
+ #define PLA_MACDBG_POST		0xd38e	/* RTL_VER_04 only */
+ #define PLA_EXTRA_STATUS	0xd398
+ #define PLA_GPHY_CTRL		0xd3ae
++#define PLA_PKG_DET		0xdc48
+ #define PLA_POL_GPIO_CTRL	0xdc6a
+ #define PLA_EFUSE_DATA		0xdd00
+ #define PLA_EFUSE_CMD		0xdd02
+@@ -291,6 +292,9 @@
+ #define IFG_144NS		BIT(9)
+ #define IFG_96NS		(BIT(9) | BIT(8))
+ 
++/* PLA_PKG_DET */
++#define PKG_MASK		0x1e
++
+ /* PLA_MTPS */
+ #define MTPS_JUMBO		(12 * 1024 / 64)
+ #define MTPS_DEFAULT		(6 * 1024 / 64)
+@@ -1258,7 +1262,8 @@ enum rtl_version {
+ 	RTL_VER_14,
+ 	RTL_VER_15,
+ 	RTL_VER_16,
+-	RTL_VER_17,
++	RTL_VER_17_QFN68,
++	RTL_VER_17_QFN100,
+ 
+ 	RTL_VER_MAX
+ };
+@@ -3423,7 +3428,8 @@ static void rtl8152_nic_reset(struct r8152 *tp)
+ 		break;
+ 
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_CR, CR_RE | CR_TE);
+ 		break;
+ 
+@@ -3463,7 +3469,7 @@ static void rtl_eee_plus_en(struct r8152 *tp, bool enable)
+ 
+ static void rtl_set_eee_plus(struct r8152 *tp)
+ {
+-	if (tp->version == RTL_VER_17)
++	if (tp->version == RTL_VER_17_QFN68 || tp->version == RTL_VER_17_QFN100)
+ 		return rtl_eee_plus_en(tp, false);
+ 
+ 	if (rtl8152_get_speed(tp) & _10bps)
+@@ -3651,7 +3657,8 @@ static void r8153_set_rx_early_timeout(struct r8152 *tp)
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EARLY_TIMEOUT,
+ 			       640 / 8);
+ 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EXTRA_AGGR_TMR,
+@@ -3696,7 +3703,8 @@ static void r8153_set_rx_early_size(struct r8152 *tp)
+ 			       ocp_data / 8);
+ 		break;
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EARLY_SIZE,
+ 			       ocp_data / 16);
+ 		break;
+@@ -3812,6 +3820,8 @@ static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 	default:
+ 		if (enable)
+ 			ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_RCR1,
+@@ -4492,6 +4502,8 @@ static void r8153_teredo_off(struct r8152 *tp)
+ 	case RTL_VER_14:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 	default:
+ 		/* The bit 0 ~ 7 are relative with teredo settings. They are
+ 		 * W1C (write 1 to clear), so set all 1 to disable it.
+@@ -4546,7 +4558,8 @@ static void rtl_clear_bp(struct r8152 *tp, u16 type)
+ 		break;
+ 	case RTL_VER_14:
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 	default:
+ 		ocp_write_word(tp, type, USB_BP2_EN, 0);
+ 		bp_num = 16;
+@@ -4658,7 +4671,8 @@ static bool rtl8152_is_fw_phy_speed_up_ok(struct r8152 *tp, struct fw_phy_speed_
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 	default:
+ 		break;
+ 	}
+@@ -4905,7 +4919,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
+ 			break;
+ 		case RTL_VER_14:
+ 		case RTL_VER_16:
+-		case RTL_VER_17:
++		case RTL_VER_17_QFN68:
++		case RTL_VER_17_QFN100:
+ 			fw_reg = 0xf800;
+ 			bp_ba_addr = PLA_BP_BA;
+ 			bp_en_addr = USB_BP2_EN;
+@@ -4935,7 +4950,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
+ 		case RTL_VER_14:
+ 		case RTL_VER_15:
+ 		case RTL_VER_16:
+-		case RTL_VER_17:
++		case RTL_VER_17_QFN68:
++		case RTL_VER_17_QFN100:
+ 			fw_reg = 0xe600;
+ 			bp_ba_addr = USB_BP_BA;
+ 			bp_en_addr = USB_BP2_EN;
+@@ -5822,7 +5838,8 @@ static void rtl_eee_enable(struct r8152 *tp, bool enable)
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		if (enable) {
+ 			r8156_eee_en(tp, true);
+ 			ocp_reg_write(tp, OCP_EEE_ADV, tp->eee_adv);
+@@ -6013,7 +6030,8 @@ static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
+ 		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
+ 		break;
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
+ 
+ 		num_pause_pkts = 0xa;
+@@ -6512,7 +6530,7 @@ static int rtl8156_enable(struct r8152 *tp)
+ 	set_tx_qlen(tp);
+ 	rtl_set_eee_plus(tp);
+ 
+-	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_17)
++	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_17_QFN100)
+ 		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_RX_AGGR_NUM, RX_AGGR_NUM_MASK);
+ 
+ 	r8153_set_rx_early_timeout(tp);
+@@ -7008,7 +7026,8 @@ static void rtl8156_up(struct r8152 *tp)
+ 		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
+ 		break;
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		/* Enable Clear_SDR */
+ 		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
+ 		/* Clear SDR bit */
+@@ -7052,7 +7071,8 @@ static void rtl8156_down(struct r8152 *tp)
+ 
+ 	switch (tp->version) {
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_RMS, 1526);
+ 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_MTPS, 10 * 1024 / 64);
+ 		break;
+@@ -8258,7 +8278,8 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
+ 		sram2_write_w0w1(tp, 0x809d, 0xff00, 0x5000);
+ 		break;
+ 
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		/* Disable bypass turn off clk in ALDPS */
+ 		ocp_byte_clr_bits(tp, MCU_TYPE_PLA, 0xd3c8, BIT(0));
+ 
+@@ -8652,7 +8673,8 @@ static void r8157_init(struct r8152 *tp)
+ 		return;
+ 
+ 	switch (tp->version) {
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		if (r8159_wait_backup_restore(tp)) {
+ 			rtl_set_inaccessible(tp);
+ 			dev_err(&tp->intf->dev,
+@@ -8699,7 +8721,8 @@ static void r8157_init(struct r8152 *tp)
+ 	ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(11));
+ 
+ 	switch (tp->version) {
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		/* Disable FW u1u2 patch option */
+ 		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xb9a6, BIT(0));
+ 		break;
+@@ -8737,7 +8760,11 @@ static void r8157_init(struct r8152 *tp)
+ 	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
+ 
+ 	switch (tp->version) {
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++		/* Enable u2phy backup restore patch */
++		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xb99c, BIT(0));
++		fallthrough;
++	case RTL_VER_17_QFN100:
+ 		/* Enable u3phy patch backup */
+ 		ocp_write_word(tp, MCU_TYPE_USB, 0xb9a2, 0x0448);
+ 		break;
+@@ -10131,7 +10158,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		r8157_desc_init(tp);
+ 		break;
+ 
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_100TX | MDIO_EEE_1000T | MDIO_EEE_10GT;
+ 		tp->eee_adv2		= MDIO_EEE_2_5GT | MDIO_EEE_5GT;
+@@ -10172,6 +10200,7 @@ static int rtl_ops_init(struct r8152 *tp)
+ #define FIRMWARE_8156B_2	"rtl_nic/rtl8156b-2.fw"
+ #define FIRMWARE_8157_1		"rtl_nic/rtl8157-1.fw"
+ #define FIRMWARE_8159_1		"rtl_nic/rtl8159-1.fw"
++#define FIRMWARE_8159_2		"rtl_nic/rtl8159-2.fw"
+ 
+ MODULE_FIRMWARE(FIRMWARE_8153A_2);
+ MODULE_FIRMWARE(FIRMWARE_8153A_3);
+@@ -10182,6 +10211,7 @@ MODULE_FIRMWARE(FIRMWARE_8156A_2);
+ MODULE_FIRMWARE(FIRMWARE_8156B_2);
+ MODULE_FIRMWARE(FIRMWARE_8157_1);
+ MODULE_FIRMWARE(FIRMWARE_8159_1);
++MODULE_FIRMWARE(FIRMWARE_8159_2);
+ 
+ static int rtl_fw_init(struct r8152 *tp)
+ {
+@@ -10223,9 +10253,12 @@ static int rtl_fw_init(struct r8152 *tp)
+ 	case RTL_VER_16:
+ 		rtl_fw->fw_name		= FIRMWARE_8157_1;
+ 		break;
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
+ 		rtl_fw->fw_name		= FIRMWARE_8159_1;
+ 		break;
++	case RTL_VER_17_QFN100:
++		rtl_fw->fw_name		= FIRMWARE_8159_2;
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -10233,9 +10266,40 @@ static int rtl_fw_init(struct r8152 *tp)
+ 	return 0;
  }
  
-+/* For these types data_len is the UTF-16 length of data, in bytes */
-+static bool ext_prop_type_is_unicode(u8 type)
++static int __rtl_get_pkg_det(struct usb_device *udev, u32 *pkg_det)
 +{
-+	return type == USB_EXT_PROP_UNICODE ||
-+	       type == USB_EXT_PROP_UNICODE_ENV ||
-+	       type == USB_EXT_PROP_UNICODE_LINK ||
-+	       type == USB_EXT_PROP_UNICODE_MULTI;
++	__le32 *tmp;
++	int ret, i;
++
++	tmp = kmalloc_obj(*tmp);
++	if (!tmp)
++		return -ENOMEM;
++
++	for (i = 0, ret = 0; i < 3 && ret != 4; i++)
++		ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
++				      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
++				      PLA_PKG_DET, MCU_TYPE_PLA, tmp,
++				      sizeof(*tmp), USB_CTRL_GET_TIMEOUT);
++
++	if (ret == sizeof(*tmp)) {
++		if (i != 1)
++			dev_warn(&udev->dev,
++				 "Needed %d retries to read package\n", i - 1);
++
++		*pkg_det = __le32_to_cpu(*tmp) & PKG_MASK;
++		ret = 0;
++	} else if (ret >= 0) {
++		ret = -EIO;
++	}
++
++	kfree(tmp);
++	return ret;
 +}
 +
- static ssize_t ext_prop_type_show(struct config_item *item, char *page)
+ static u8 __rtl_get_hw_ver(struct usb_device *udev)
  {
- 	return sprintf(page, "%d\n", to_usb_os_desc_ext_prop(item)->type);
-@@ -1309,16 +1318,12 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
- 	    ext_prop->type == USB_EXT_PROP_LE32 ||
- 	    ext_prop->type == USB_EXT_PROP_BE32) &&
--	    (type == USB_EXT_PROP_UNICODE ||
--	    type == USB_EXT_PROP_UNICODE_ENV ||
--	    type == USB_EXT_PROP_UNICODE_LINK))
-+	    ext_prop_type_is_unicode(type))
- 		ext_prop->data_len <<= 1;
--	else if ((ext_prop->type == USB_EXT_PROP_UNICODE ||
--		   ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--		   ext_prop->type == USB_EXT_PROP_UNICODE_LINK) &&
--		   (type == USB_EXT_PROP_BINARY ||
--		   type == USB_EXT_PROP_LE32 ||
--		   type == USB_EXT_PROP_BE32))
-+	else if (ext_prop_type_is_unicode(ext_prop->type) &&
-+		 (type == USB_EXT_PROP_BINARY ||
-+		  type == USB_EXT_PROP_LE32 ||
-+		  type == USB_EXT_PROP_BE32))
- 		ext_prop->data_len >>= 1;
- 	ext_prop->type = type;
- 
-@@ -1332,9 +1337,7 @@ static ssize_t ext_prop_data_show(struct config_item *item, char *page)
- 	struct usb_os_desc_ext_prop *ext_prop = to_usb_os_desc_ext_prop(item);
- 	int len = ext_prop->data_len;
- 
--	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK)
-+	if (ext_prop_type_is_unicode(ext_prop->type))
- 		len >>= 1;
- 	memcpy(page, ext_prop->data, len);
- 
-@@ -1363,9 +1366,7 @@ static ssize_t ext_prop_data_store(struct config_item *item,
- 	desc->ext_prop_len -= ext_prop->data_len;
- 	ext_prop->data_len = len;
- 	desc->ext_prop_len += ext_prop->data_len;
--	if (ext_prop->type == USB_EXT_PROP_UNICODE ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
--	    ext_prop->type == USB_EXT_PROP_UNICODE_LINK) {
-+	if (ext_prop_type_is_unicode(ext_prop->type)) {
- 		desc->ext_prop_len -= ext_prop->data_len;
- 		ext_prop->data_len <<= 1;
- 		ext_prop->data_len += 2;
+ 	u32 ocp_data = 0;
++	u32 pkg_det = 0;
+ 	__le32 *tmp;
+ 	u8 version;
+ 	int ret;
+@@ -10318,7 +10382,20 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
+ 		version = RTL_VER_16;
+ 		break;
+ 	case 0x2020:
+-		version = RTL_VER_17;
++		ret = __rtl_get_pkg_det(udev, &pkg_det);
++		if (ret < 0) {
++			version = RTL_VER_UNKNOWN;
++			dev_err(&udev->dev, "Failed to read package: %d\n",
++				ret);
++		} else if (pkg_det == 0x1e || pkg_det == 0x1c) {
++			version = RTL_VER_17_QFN68;
++		} else if (pkg_det == 0x18 || pkg_det == 0x1a) {
++			version = RTL_VER_17_QFN100;
++		} else {
++			version = RTL_VER_UNKNOWN;
++			dev_err(&udev->dev, "Unknown package 0x%04x\n",
++				pkg_det);
++		}
+ 		break;
+ 	default:
+ 		version = RTL_VER_UNKNOWN;
+@@ -10477,7 +10554,8 @@ static int rtl8152_probe_once(struct usb_interface *intf,
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+ 	case RTL_VER_16:
+-	case RTL_VER_17:
++	case RTL_VER_17_QFN68:
++	case RTL_VER_17_QFN100:
+ 		netdev->max_mtu = size_to_mtu(16 * 1024);
+ 		break;
+ 	case RTL_VER_01:
 -- 
 2.34.1
 
