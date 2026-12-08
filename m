@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749020;
-	b=B5SFtxBiMBbwXl8w24tKgFABD+pSCCOad3qujhpjqWV1EP8IXVh5aANhuTdCFF2zeKE7
-	 KP4N15L3xmXGGVnSdZz6QmLobpql31TeEVTjt0PInHb6jKrxY3Qf+F/W0Dg/LQPx4ycNH
-	 UtIPaOkrll35ni6DTy58lcBlIHiV3ZrP9jXjEEa9/y+3p8C7hhflaV8jRt5cAHghVz0hd
-	 XqyYzaXQRtBa3hoNW7Ob+8yaGg3hKAmjQqiplvuOOlE/wPobXqSqkHIszicT6k39/p5Im
-	 EXlivujcXedqKEy1OZhrJNSie8h3vJyob+hlUSMm9GYdJTEqxIAMTAbCk6A3/9JZuvQ==
+	t=1796749055;
+	b=UpIv9csI78YeCdjhGPNTLMXzSa9l+4kQSSG3yRt4I7JQSiTyuonn3smxiQWoraWoLG8Z
+	 2xZ5LprJHQmrBg/VcUrjl4kE6kZffEUnP1AajAGyaLZ9leUstzpHTcHGrAfc0g2bb78mo
+	 y+0y5ehNZcW5mAUa5wOa0sGipUsnKQDmwvcz3p4V+IrtrtkDhbUC7RZPVjL0Sy2R/uaZ8
+	 3E8oYKqdIhqIInmbodDrH8iWm+egGYYBuOFqJZfgXxAaM5K3LRC/zN3C9K6FOegRZXfsw
+	 OQWYZaDFwyrKPB3n7bPjrYw5VfNNu4ceQ4e4vYpsDqUhb6wonY+DNBLGqWM1KQ+QKYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749055;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
-	b=S+zSk7enDMe7yk9PibqWm4xJGQfUjtHpntV+mw64RGry0SLZ4Ap3F5eC+WloSTdnyoB6
-	 09LI7jBSxkVYA+X0GxMfrOGrrttoYk7ZaMkSRGS+3SHANI9tRB0ZYgepiCsJX8xBCkqw1
-	 GQGheHQmKfpdMcLJptbANHlvVY3rXGb8287k4XMAUkzjbBYJnOG1vKVfZ6ISCi3d7Ktxg
-	 Nt1wqlBxEE3IivUN+4HweMu/cJRegOZ7jUpJUfntggETNF0DJTEqdeHbLMN64GqZzi+mz
-	 FOA4Gsko0bRKDo715S/As+ivwpTxH7KazpqBwQQLloHxsSneTHDKtBwBDxjB8bVDGGw==
+	bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
+	b=YkHt7porFlNii2x1V0gEf2srTR2/fEme0usGBH91mERE46JtGW3UtT0zv7wcmlUrnhBI
+	 TMV6+2Uid+I4B2Fv7Jk7055TtWkt2sBwzBKJ9HJGtIB5ZaY8KqLgd5fUd2c3E8GSHPCMA
+	 TppXdU/ntw0sHsk7JGPalIadudLaBrjoJrlkwz23gEN4aJV7BAevw6eEsmU042Oe4qdnD
+	 8WjQZ5iz+4XA9wWmRugmgWSx8KnmLdwpCibpC1UV59ZakeXiM1FgDS8qrRP33kIqN6KA+
+	 PwWJCnk7y4FQkBCjMRf+5T2eYz/Uwog2yDhorm8/fhBv28zJl3GXMa+Yc7gofJT/eBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8CmVehT;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlREFqZj;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19B3606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B19B3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521DF606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 521DF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8CmVehT
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso630393a12.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:56:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlREFqZj
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce14634f546so1056088a12.2
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:57:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749019; x=1797353819; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796749055; x=1797353855; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
-        b=t8CmVehTqkzr+wgOBtbk3ncfE9a/QPXLiJNzfTPlJRv56ukPwgjl/zgNgZ7MQLvHc6
-         1TWIRdZHMVvKhKBC2q+SdLYE01Yyzfic3TBjseAkLrt+uEx9nEy26HbUgdxIenteZHE4
-         t9Om+kQyBiUgBfc265WQdTLGaqTlMc81KKvApQf6yf4KTaSNLwHicB3nShGbQ29O2pTP
-         sGgNUYk8dmFuGJKukDgae4Q9JJRjjZyHdTOsk3r/Wrg+oEI0lIecnPoLSZnuVRPR59HK
-         sCnwbB+Ne5LSUMJ2kb252rxvFQb0OPIFvjLmlVpDV4w2rz9v5qWbbrbA9bdKwjqHhUjj
-         5Wdw==
+        bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
+        b=tlREFqZjTjDyLnI0/J9dyLK2+MHKrDs90Ln+ywiBcUO6hvdrFEvXRSlhNC7MmlXnfJ
+         Q2DAF/pkywzYp5d3aMrtbicpLk47wF0k6t9ca4U9eZihQxpCYqFP6vIqonKO2CfH/iyS
+         hOSwNmhnJXv87Xt7PeBgtpkWY8iRYyRJ8xuQTgY4463J4nP/Udzv7SOdFLWKZSBW+Q16
+         oIIAIvZ94VQk8uEcap/ROxLp4KM3RIMaExAO5AX1p3ZUHfJtcX7rLybbK0x6B4vlDfxt
+         A3Tns9VP3PK+Zd+UfEbTQSH0qDFzMB7kldPR1K7yJaAbBRi747RVhOInggEC7y4/VPBm
+         8Hlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749019; x=1797353819;
+        d=1e100.net; s=20260707; t=1796749055; x=1797353855;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
-        b=TgQrICpI5XDZHZgsKRU6a4DBkI3Rhw5Mlbx1Chy1VFWUHYv8nphUh0vHdvBsBE7qPD
-         BpD7DPygnoTDZnn0wUdkDK4SkzeZFxBurhL48OeAfoWcy5Sq6ABwP9X0Nxbu5FetoEb8
-         J4DJaJHpFvsPCJL2TtM37aii62vAgd9PSbNYAZZP+NZr4eVPtpzFbQpIZGXUA1Ip0WZ0
-         N1KQmKsbvUlH0u3Wg2AItLotbwVMNSCVUzVTQHMxpBJ22sOi3iKJp9G7xX9Ibcgv2xNU
-         0pQxIr0jm9RWFkjAQFH7fSsWxAn9//3WW28qrWxIr8Tltrviw51TL5hY7btIDzW9Cnm3
-         35oQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJE0su/b//OibjLmqnd02UFl3SFRlXuaNLz40cV8XV8btVPg1OrRSTsNIFRaFQlyIlOgORt955d5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YB+BfMTYRzSi4WLVjFkAJmIJnji6Xi1Cb/7Lr3rwcGTE9SkdJ
-	8UkJrkIr8gFzQPWgsA80th0Ef759Imi3UZMPMs8TvmCKOpH6r+LVH1gr
-X-Gm-Gg: AZFdTZf3JGCaDHLXrm6sZS2GRvkizFVjD/IKgnkQint00lY8q1hh/m8YnJ5/in6DfWf
-	cFV6yMPiZzvfIF7di9R3J+jW/zwIYI6mcB3jH7Ctlgl+tr1s0XE9YSBUDwR6NYX1y5/l1uRFJ44
-	qyYhyyCtB3Ji90yJsUp+5YMMr9HO3R1ZLgNHJLHPE9n2p560JwxfMguVm3cgIcbH2+ivs1ACl7w
-	1ic0riH5RdVAfjW4pLj7V5Pw3DQreMI9R21roGu1SYPZyVRnqqE/Znf+JSgNwLBwniuTFD0OaEo
-	9rs0DzfN0lg0KeO7eQLLpVjtgx2jjtvQbpq2C2zK0ggjfYruxU5G9xiFygUvPbzTfOz7Qd/i5s8
-	aY+wVktg0pcuqt+x1qiWG3jjOGq6PbaTHfM5fkAi8syVqfxogokVFWSn1Uee2W6s9q9bZuHgXFx
-	3APDcpbgP23pG3Z7g0Fg3sOFbrldJyJzKJweMeTvs7Rd3D96QcbzUeJqZXWuoS8EuLH4M31r9Qh
-	SdJZbbjlZS0BIQFMjqclGYk5jRnMBZRX8Jf+I7MPma/Kmp8hg0l0jX3Twbs5uzt/IN2lnAf1owS
-	iNAhBYi9svDP7VpgWtg=
-X-Received: by 2002:a05:6a21:3287:b0:3e2:28f0:b360 with SMTP id adf61e73a8af0-41abea5ca8amr2769199637.0.1796749018946;
-        Tue, 08 Dec 2026 08:56:58 -0800 (PST)
+        bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
+        b=WwjIdfR0LFgfLznN4Ob61aHcciMJJ+Ljal6pxkc3V/6rtrnpU1TvsYPSwi3bCuE6h2
+         cXoDgJQ1+T0+4T1bGY7+vUyuySHbhZgs3o9tcxW4qv+VUwe9ovIf9uDcZGE3SwoePnYh
+         2JlKsTK5FP5aVaXQmwr6bSkyu7bdalkF+arqCy5Xq2UAB1BpQV7P+JyIjHk7gf4m7s+I
+         sV2piZpCV4esVy9wl2sEBjfgEEFDX6qtSPv4nFpXNtdKWeWtt5bLKJrVGIQ9rW8qH9TS
+         yuAcj16NWfEVTUJNdBduYX1C+8Sqz1qx55/iL5q/bSbSVoZ9kpr0tJh8VrrLMo7ufe3s
+         Htig==
+X-Forwarded-Encrypted: i=1; AL+hErF3mKapsRMGsktBWhgjIQtSLilakan42C0jZT4JlfOdGOTKNp+rG7jpqjmXG76AVExahqwyTq/FQbE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z90UdDrTMABGawMfTWj3khbs8bNLUnYqMBSxI40OrlrK0UwHjQ/
+	ei0AlG1DLsu3CmW/Aftn5ROB3KIyEznabv+IjPo9zotYQCmhmT//qbkc
+X-Gm-Gg: AZFdTZeDg78k0NIn/OKGhhw4mllr663dWkEajjo16XZsohqyJje5YbVt+HD+NsqXGJB
+	x5WGSbL3pDRS1GQhBnQMZPEYNDt0wJ9v3CAv8wnDk3Met1Xp9hBEPfXuo3rFhKKONMVlLcxdYcq
+	Q+hFoVhiPM48Oi3TI7kB2GHVFf35UNozDwDZoTssSq8h7/PZXWub/eBfQ6MbSxY0cbEODud7ImA
+	1TYpVoF+3qGVbk4d9lCvUCSq3K769hN4kliEwwTM1H2J2OzGrJj+0viA899YAAn2xFKKMRDiF7D
+	qPvBzOTflTYyXZDYW2ehm+j5s21YroAn75qQWxb7NZ1WEUmT8fV3a9AoBkJOzrV+moXmmO6C/9v
+	hc7S/lpwZBC6Mq3wDWIig/JOCAP/NKaiQe24ORAYpL3JEgXTIe75/2A+74VCkzVapXvZFj0H2gK
+	IqHRRuJfOgig4dBQFplK7xeIVmKeSlP4GGVZIvngp07aE5T7t2xy8LIXYy3P2xiTtLdrOY6h3O3
+	vYkEBvHnfn/3pwS6lR0HiMYvKPWCZltmUBXUTYvkg/mH2p3pBzsTq74L4DTI5PCCJmxlcpc09Bd
+	xK1vSFi7IJeRlT9Y+1c=
+X-Received: by 2002:a05:6a21:38f:b0:3e2:8b7b:ba77 with SMTP id adf61e73a8af0-41561939f88mr14790534637.21.1796749054581;
+        Tue, 08 Dec 2026 08:57:34 -0800 (PST)
 Received: from evangelion-g ([2a09:bac1:36e0:58c0::2a8:1d])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce16644060fsm1734772a12.30.2026.12.08.08.56.55
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce16644060fsm1734772a12.30.2026.12.08.08.57.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:56:58 -0800 (PST)
+        Tue, 08 Dec 2026 08:57:34 -0800 (PST)
 From: Ayush Yaduvanshi <ayush37735@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Michal Pecio <michal.pecio@gmail.com>,
@@ -86,12 +86,13 @@ Cc: Michal Pecio <michal.pecio@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com,
 	Ayush Yaduvanshi <ayush37735@gmail.com>
-Subject: [PATCH v3 0/2] USB: sisusbvga: avoid prolonged initialization on failure
-Date: Tue,  8 Dec 2026 22:25:48 +0530
-Message-ID: <20261208165550.446651-1-ayush37735@gmail.com>
+Subject: [PATCH v3 1/2] USB: sisusbvga: stop initialization after first failed request
+Date: Tue,  8 Dec 2026 22:25:49 +0530
+Message-ID: <20261208165550.446651-2-ayush37735@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260907074308.109603-1-ayush37735@gmail.com>
+In-Reply-To: <20261208165550.446651-1-ayush37735@gmail.com>
 References: <20260907074308.109603-1-ayush37735@gmail.com>
+ <20261208165550.446651-1-ayush37735@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,35 +104,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The USB core holds minor_rwsem while invoking a USB character device's
-open callback. When early graphics-device initialization fails on an
-unresponsive device, retrying initialization in sisusb_open() and
-continuing through every step in sisusb_do_init_gfxdevice() causes
-prolonged synchronous USB transfers and timeouts while holding
-minor_rwsem.
+Stop sisusb_do_init_gfxdevice() immediately after the first failed USB
+bridge packet or PCI configuration access. Continuing initialization after
+a failed request causes additional synchronous transfers and retries
+against an unresponsive device.
 
-Split the fix into two patches:
-  1. Stop sisusb_do_init_gfxdevice() immediately after the first failed
-     USB request.
-  2. Fail sisusb_probe() if early graphics-device initialization fails
-     and remove the initialization retry from sisusb_open().
+Reported-by: syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=3bc656a9271e7c8a5c6b
+Tested-by: syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com
+Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
+---
+ drivers/usb/misc/sisusbvga/sisusbvga.c | 104 ++++++++++++++++++-------
+ 1 file changed, 76 insertions(+), 28 deletions(-)
 
-Changes in v3:
-  - Split the single v2 patch into a 2-patch series per Greg KH's review.
-  - Moved version history out of the commit message body and into the
-    cover letter.
-
-Changes in v2:
-  - Also stop sisusb_do_init_gfxdevice() after the first failed request.
-  - Verified with syzbot against the reported reproducer.
-
-Ayush Yaduvanshi (2):
-  USB: sisusbvga: stop initialization after first failed request
-  USB: sisusbvga: fail probe on early init error and drop open retry
-
- drivers/usb/misc/sisusbvga/sisusbvga.c | 133 +++++++++++++++++--------
- 1 file changed, 89 insertions(+), 44 deletions(-)
-
+diff --git a/drivers/usb/misc/sisusbvga/sisusbvga.c b/drivers/usb/misc/sisusbvga/sisusbvga.c
+index 3e75a7c24828..9e9443b52c27 100644
+--- a/drivers/usb/misc/sisusbvga/sisusbvga.c
++++ b/drivers/usb/misc/sisusbvga/sisusbvga.c
+@@ -2075,66 +2075,114 @@ static int sisusb_do_init_gfxdevice(struct sisusb_usb_data *sisusb)
+ 	packet.address = 0x00000324;
+ 	packet.data    = 0x00000004;
+ 	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	if (ret)
++		return ret;
+ 
+ 	packet.header  = 0x001f;
+ 	packet.address = 0x00000364;
+ 	packet.data    = 0x00000004;
+-	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	if (ret)
++		return ret;
+ 
+ 	packet.header  = 0x001f;
+ 	packet.address = 0x00000384;
+ 	packet.data    = 0x00000004;
+-	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	if (ret)
++		return ret;
+ 
+ 	packet.header  = 0x001f;
+ 	packet.address = 0x00000100;
+ 	packet.data    = 0x00000700;
+-	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	if (ret)
++		return ret;
+ 
+ 	packet.header  = 0x000f;
+ 	packet.address = 0x00000004;
+-	ret |= sisusb_send_bridge_packet(sisusb, 6, &packet, 0);
++	ret = sisusb_send_bridge_packet(sisusb, 6, &packet, 0);
++	if (ret)
++		return ret;
++
+ 	packet.data |= 0x17;
+-	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
++	if (ret)
++		return ret;
+ 
+ 	/* Init BAR 0 (VRAM) */
+-	ret |= sisusb_read_pci_config(sisusb, 0x10, &tmp32);
+-	ret |= sisusb_write_pci_config(sisusb, 0x10, 0xfffffff0);
+-	ret |= sisusb_read_pci_config(sisusb, 0x10, &tmp32);
++	ret = sisusb_read_pci_config(sisusb, 0x10, &tmp32);
++	if (ret)
++		return ret;
++
++	ret = sisusb_write_pci_config(sisusb, 0x10, 0xfffffff0);
++	if (ret)
++		return ret;
++
++	ret = sisusb_read_pci_config(sisusb, 0x10, &tmp32);
++	if (ret)
++		return ret;
++
+ 	tmp32 &= 0x0f;
+ 	tmp32 |= SISUSB_PCI_MEMBASE;
+-	ret |= sisusb_write_pci_config(sisusb, 0x10, tmp32);
++	ret = sisusb_write_pci_config(sisusb, 0x10, tmp32);
++	if (ret)
++		return ret;
+ 
+ 	/* Init BAR 1 (MMIO) */
+-	ret |= sisusb_read_pci_config(sisusb, 0x14, &tmp32);
+-	ret |= sisusb_write_pci_config(sisusb, 0x14, 0xfffffff0);
+-	ret |= sisusb_read_pci_config(sisusb, 0x14, &tmp32);
++	ret = sisusb_read_pci_config(sisusb, 0x14, &tmp32);
++	if (ret)
++		return ret;
++
++	ret = sisusb_write_pci_config(sisusb, 0x14, 0xfffffff0);
++	if (ret)
++		return ret;
++
++	ret = sisusb_read_pci_config(sisusb, 0x14, &tmp32);
++	if (ret)
++		return ret;
++
+ 	tmp32 &= 0x0f;
+ 	tmp32 |= SISUSB_PCI_MMIOBASE;
+-	ret |= sisusb_write_pci_config(sisusb, 0x14, tmp32);
++	ret = sisusb_write_pci_config(sisusb, 0x14, tmp32);
++	if (ret)
++		return ret;
+ 
+ 	/* Init BAR 2 (i/o ports) */
+-	ret |= sisusb_read_pci_config(sisusb, 0x18, &tmp32);
+-	ret |= sisusb_write_pci_config(sisusb, 0x18, 0xfffffff0);
+-	ret |= sisusb_read_pci_config(sisusb, 0x18, &tmp32);
++	ret = sisusb_read_pci_config(sisusb, 0x18, &tmp32);
++	if (ret)
++		return ret;
++
++	ret = sisusb_write_pci_config(sisusb, 0x18, 0xfffffff0);
++	if (ret)
++		return ret;
++
++	ret = sisusb_read_pci_config(sisusb, 0x18, &tmp32);
++	if (ret)
++		return ret;
++
+ 	tmp32 &= 0x0f;
+ 	tmp32 |= SISUSB_PCI_IOPORTBASE;
+-	ret |= sisusb_write_pci_config(sisusb, 0x18, tmp32);
++	ret = sisusb_write_pci_config(sisusb, 0x18, tmp32);
++	if (ret)
++		return ret;
+ 
+ 	/* Enable memory and i/o access */
+-	ret |= sisusb_read_pci_config(sisusb, 0x04, &tmp32);
++	ret = sisusb_read_pci_config(sisusb, 0x04, &tmp32);
++	if (ret)
++		return ret;
++
+ 	tmp32 |= 0x3;
+-	ret |= sisusb_write_pci_config(sisusb, 0x04, tmp32);
+-
+-	if (ret == 0) {
+-		/* Some further magic */
+-		packet.header  = 0x001f;
+-		packet.address = 0x00000050;
+-		packet.data    = 0x000000ff;
+-		ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
+-	}
++	ret = sisusb_write_pci_config(sisusb, 0x04, tmp32);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	/* Some further magic */
++	packet.header  = 0x001f;
++	packet.address = 0x00000050;
++	packet.data    = 0x000000ff;
++
++	return sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
+ }
+ 
+ /* Initialize the graphics device (return 0 on success)
 -- 
 2.53.0
 
