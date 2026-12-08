@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726544;
-	b=qAF1AGuqcSmF3wnAwnsC2MBo+unQpP2Nbh78fTB+IpsbLGZ5r2vni6y8H4OwKbDJU1Uy
-	 7W7Mu9Rys8s2JPvrWOX3pkveTqM0GwznfyFAaDZSdv8jp1CpOEMIElFl0QNcf7pX0SI2e
-	 T/HshYytef2iOTCMoJcNmDWJDPcvzSI01G7ioiRLDbzuNHCsbLflZGCaSsYYC0M9ME2Wh
-	 PrLIMaetgGe+vJikmFvBvt3tu4wi0733pUOBU67CY9+Lkp0SBlessmqY2ek8IIrrtB5hV
-	 ImRDx5V1eeAUxaXJ94P9j2DWoyVws9JC6RiXP0ckUjJiIR4uUBsqzhzd6ejmfuotQyg==
+	t=1796726583;
+	b=OqGqbiZdtxEPz3RmJ/mXoFGvsuz3cXi6sjCgYGnCnbhPRzoUVz8YIF0GR5fjg3iYVN6M
+	 NS43EA+RX8g8VkZrqtTOEffORD/T+L3TVKLfojYKDkgkP5pYxz7wU+HNTAFB7Z2aR8exF
+	 v0AuXorwdP9XEDwLWRBCB55vPUphvyF+sImLyKTS0qTNcC6hDcBIUAdBDGN/GiDfndAZC
+	 D/tVVLv3JAV513Lz21vFdTlf6IWmIsVBaW91/sPHjoi4VjQG73hXsRU5MoDIB7TsXZ5fA
+	 KCmrM4yZVC6ooJLTU//dApRldya8+igQ1DF5SrQd9ScPx0VSTgMhOU9Ufj3oUcXw/3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726544;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uhQNfblUI6x3YfX/tr7jvU5TB0fuszb4pifYONHbaSw=;
-	b=OW3MiYOTMsULm7guX8DtH72n+SefipEi5DLiE9hP5zkAYFvRW+4S+dTSqQRPTj+XNMPP
-	 imCNiZBji4oJ2ORKk6TKJikwIEet8kYkzjwCEeb5fu30UW+bBNpYVNoN5vxpa8ROMSvJw
-	 cWqZPdq9J1vgjHAUgA04CTTyJ5SXNc3HS79+Lmh86xCwgBubbyua5QUyBKX7mXzgskvf+
-	 P9opaey4Stpcj8CTFD7wWuKhSJnrvSEjClsGJV85qOpVqSkZOt7zb+o5emp7LgLiiZRsx
-	 mfO00BD30R4IS7o1LFY1pYrui58dZbMmoZdEBS30zWQ2iecf1tJorVKBQdWuBNlsvGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+	b=18dG0lTBCOLF2wgwh0TgM9qzEtYW2kPNx2PDSXG8tmDSXeMjltJlmV+Z4Sm+S4wWWThn
+	 wk9fN1lQpWHyZBT+9wgL7GeL9L07KScOegIiOGUzEK/ECbGUXyEqFjjiAI7awek3BuDvB
+	 fgfRI9EVoE1jvs/GoCwb6ciEDsVRcSd9wZnLT4+moYpGmYC8keTFSSh0QPjOWGcXn1nij
+	 vgb234h7hYGMdDYMmyFs9lXBhbyzYnbTvfJ5B+oYIv11avTBFNHxVL6ykK4/LNkTCdnH+
+	 mHcckWK0DOQQTQ4cI1jH4xXP5K7tcclQEPPKIpnZayysp86mvLVtU/Kj+1KXWowb2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXJAjJza;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32033606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 10:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285F9606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 10:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXJAjJza
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D348C1F0092B;
-	Tue,  8 Dec 2026 10:42:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796726543;
-	bh=uhQNfblUI6x3YfX/tr7jvU5TB0fuszb4pifYONHbaSw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UXJAjJzao5MzXKlx1e+TYfEq62yjelvJQPvd/1EHBk2OSSLAIc31E+7sZlvsWZUOF
-	 lhByFE2uIY4osJ1+4uqKI74pm+LAUU2S/VgpO6VfgMcTdpM+/Q+EAmHzxT9oxqGTM3
-	 MuPS+sDFbSxNFpn6Q3796c8CTt/buVqvXjxIlJK1hcZfnRd4+dbf/s9KfRhpe2ZcpR
-	 ADdPQ/NLND+OoshuhKT23o32q/oD6Be4FaOcPBB7YnZfevSdDIcw3MdmYU+6e1TfOW
-	 CURSOnkG26VzhEMijAu4LpfliYCf1eZNvYlVJeDFMyT3T8JPOeNCFfbeWkiEpZ+gAS
-	 kleB4zounEkkg==
-Message-ID: <sashiko-outbox-256218@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] xhci: skip configure endpoint when dropping
- endpoints of a disconnected device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Henry Tseng" <henrytseng@qnap.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261208102213.14704-2-henrytseng@qnap.com>
-References: <20261208102213.14704-1-henrytseng@qnap.com>
- <20261208102213.14704-2-henrytseng@qnap.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-389b2887035so469325eec.1
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 02:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796726582; x=1797331382; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=P3VmBrv6RFamFopBrQIjIM5hnUodHOjOBkH0r6Z7tAE6nUMHe26P2iO5XJ3BdQbDEY
+         LYrDQ/HfJWEkOIGom0vlkW1RHsvXkzrz6vewt2rmx0X1LZqoXt4D5A7LurJDFZKsx6Xo
+         zVPiydTvaaAAnG+to/nVUDkRXUS1AWj5PibMLwevAb7n3WM58koEZfbNFX2MqnhKbsil
+         0rxHnDdbB30tJxEeNzbf4J1fmEobWm/xf2KD2YvpGCR0QzcXEMTysd49N5qce38SRGLj
+         renY0Tbp/OFepez1SiFPbEGF36libAhWEPfKgKuEw5CsB3i//r0rync1c2V7L9O5IXMi
+         zYUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796726582; x=1797331382;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=1xhc3UNYJ/tbOjrSCD1jgOFzeQJLIbhDiXB+l1pNa+qTlupZ6ecCEUqEIX6m2x4kBW
+         WfVrp4pSeSTbkGjOxRImgDB+XRvzG2lWowqZE6N2m4e65Vu6FTre1CRluVXXg3m0UX4i
+         MyH7teDync8lap/MuQ3kc2iklZH3iVOk2sD2aCLiWlfPEW+Sq51275IKURRrBaABk5Jx
+         qW/HvLKMSUe+vwuF/g6cKZULNAL9raQLkHPD2L5MbWJ94pDImg0fNetE29poBqnzZN7h
+         h73KUmbkMXI/uGrIIVfWRAv3dPlriq3cIJGMfhjUWUTrTRzBUb4V9arZlMBq/piehwb2
+         ipiA==
+X-Forwarded-Encrypted: i=1; AL+hErHkicdyIkbWDy4a/Cnn2c1HXEM3cBcOG4VxsHY+iP6C1HaWQGiu/O2miJc3XBmJmUtMR++RXIYtyqs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFErz39oEmN+b+6SqRZkHeCr+Rvpg/pEtXp5BUmbks9wKPggetK
+	8gAyAl1dddahBVxzKxzL62HNhTYz8lwG68DatCjBF5nI+F03JgATUKnp
+X-Gm-Gg: AZFdTZetpVlfTzfY9KKmBWCOlSS412B3/0VXQCMc+3HRoaGqr9VmFFR+o8gKz81rze4
+	9d/nCkO17DGWtJzAc01Oa/RL7VVsFPNnEIeNvHvMeUT0cp6lZb7zbq+drrI+MzQSsFaRjYUY2p3
+	sawEohUtsWwBoVPixk5lV19duNtOjqM8ZCIiAtHsD+iH5BVb1+THPGs4VbPFE9tCS5X9T3CRept
+	tBlSvTUqU3HUTy899X5VGGzUMv22vGF7BoxOs51jVp23dgtznmF+td6epiRfTCmxTqpSx5+g2IY
+	Jtsbwrq5qXsvL8qvd4igHBH0TczkMhmG8S3ZRTFOQ7q42Tnd+dzgHrFyRQAG9FUO4AWrCf0QuI3
+	puBIaJ91nwDa+FNvGZBMX2AN1e0MmdGqSWpz11mW8pYi3Au5XufhG9xfkOVP8kqhz/J2LbRLjT+
+	61eRZGHmO6ZlR6HVPmA+ZWDWSMBz7V3pWTVGfedBrqcxLd4lHGRGVAzw7xwdUkgQov6fSIkTpG/
+	Yx5OsfExBEjQxh/gEHTg37JATWUNTIn6uy6m4RzZWkBJfe/BhlwUlTVI87B5E+Z0IF6yZcJw2x/
+	i/phzO01JzmGSEHWx3DLiGgtocZdFIbkeYmVAALy5Cq+jARL7sbjWpYJw+p39/ohfq/V+zPeNEL
+	/zbbENyxEz83aMLNftCwU2/NYJ2zmAteWMVmhqXqcOZDCSIHV
+X-Received: by 2002:a05:7301:d18a:b0:36a:270:ce76 with SMTP id 5a478bee46e88-387521b6831mr13664355eec.33.1796726582247;
+        Tue, 08 Dec 2026 02:43:02 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm51227157eec.20.2026.12.08.02.42.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:43:01 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Tue,  8 Dec 2026 07:42:32 -0300
+Message-ID: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,110 +117,32 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:42:23 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: xhci: sleep in atomic context freeing stream_info in
-  xhci_free_dev()
-- [Low] xhci: commit message misstates xhci_reset_bandwidth() call on
-  disconnect
---
+Hi Alastair,
 
-commit b186b03fdaae749054b20a1ee57e85ea33d4e45c
-Author: Henry Tseng <henrytseng@qnap.com>
+On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> +		usbphy: phy@4100400 {
+> +			compatible = "allwinner,sun60i-a733-usb-phy";
 
-xhci: skip configure endpoint when dropping endpoints of a disconnected dev=
-ice
+Following Rob's comment on 1/9, I've prepared a revised binding
+(not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
+fallback.
 
-This commit makes xhci_check_bandwidth() return -ENODEV early without
-issuing a Configure Endpoint command when the device is in
-USB_STATE_NOTATTACHED and the host does not use XHCI_SW_BW_CHECKING.
+Your DTSI already provides the bus clock. You mentioned in your reply
+to 1/9 that you would keep the D1 fallback. The compatible in 5/9
+doesn't have it yet, so could you add it in your next revision?
 
-> xhci_check_bandwidth() already returns -ENODEV without issuing the
-> command when the host is dying or being removed. Do the same when the
-> device is in USB_STATE_NOTATTACHED, which usb_disconnect() sets on the
-> device and all its children before their endpoints are dropped. The
-> caller runs xhci_reset_bandwidth() on -ENODEV, and the rings of the
-> dropped endpoints are freed by xhci_free_virt_device() after disable
-> slot.
+    compatible = "allwinner,sun60i-a733-usb-phy",
+                 "allwinner,sun20i-d1-usb-phy";
 
-[Severity: Low]
-Is the commit message accurate about xhci_reset_bandwidth() running on the
-disconnect path?
+I checked the A7Z and A7S DTBs against the revised binding on top of
+Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
+added, and both fail without it. This was a host check only.
 
-usb_disconnect() calls usb_disable_device_endpoints() ->
-usb_hcd_alloc_bandwidth(dev, NULL, NULL, NULL).  In that !new_config &&
-!cur_alt branch, usb_hcd_alloc_bandwidth() ignores the return value of
-check_bandwidth() and returns 0 without calling reset_bandwidth(), so
-drop_flags stay in virt_dev->in_ctx until xhci_free_virt_device() frees
-it.
+The bus clock part of the revised binding follows your 1/9. Would you
+be happy to be credited with Co-developed-by for it? If so, could you
+also confirm your Signed-off-by?
 
-[ ... ]
-
-> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-> index 7f0d34c465f8d..f5613d9bbf975 100644
-> --- a/drivers/usb/host/xhci.c
-> +++ b/drivers/usb/host/xhci.c
-> @@ -3055,6 +3055,9 @@ int xhci_check_bandwidth(struct usb_hcd *hcd, struc=
-t usb_device *udev)
-> =20
->  	xhci_dbg(xhci, "%s called for udev %p\n", __func__, udev);
->  	virt_dev =3D xhci->devs[udev->slot_id];
-> +	if (!(xhci->quirks & XHCI_SW_BW_CHECKING) &&
-> +	    udev->state =3D=3D USB_STATE_NOTATTACHED)
-> +		return -ENODEV;
-> =20
->  	command =3D xhci_alloc_command(xhci, true, GFP_KERNEL);
->  	if (!command)
-
-[Severity: High]
-Can returning -ENODEV here defer ep->stream_info teardown to
-xhci_free_dev() and call dma_free_coherent() in atomic context?
-
-Skipping the rest of xhci_check_bandwidth() bypasses the unlocked
-xhci_check_bw_drop_ep_streams() cleanup, and xhci_reset_bandwidth() does
-not free stream_info either.  If a device with bulk streams is
-disconnected while usb_set_interface() is running, stream_info stays
-attached until xhci_free_dev():
-
-CPU0                              CPU1
-usb_set_interface()
-  [holds usb_lock_device(udev)]
-                                  usb_disconnect()
-                                    usb_set_device_state(...,
-                                      USB_STATE_NOTATTACHED)
-                                    usb_lock_device(udev)  [blocks]
-  endpoint[i].streams =3D 0
-  usb_hcd_alloc_bandwidth()
-    xhci_check_bandwidth()
-      -> -ENODEV (stream_info
-         left intact)
-  usb_unlock_device(udev)
-                                  [acquires usb_lock_device(udev)]
-                                  usb_unbind_interface()
-                                    ep->streams =3D=3D 0, skips
-                                    usb_free_streams()
-                                  usb_disable_device_endpoints()
-                                    xhci_check_bandwidth() -> -ENODEV
-                                  xhci_free_dev()
-                                    spin_lock_irqsave(&xhci->lock)
-                                    xhci_free_virt_device()
-                                      ...
-                                        dma_free_coherent()
-                                          <-- WARN_ON / sleep in atomic
-
-For endpoints with more than 64 stream contexts (exceeding
-MEDIUM_STREAM_ARRAY_SIZE, as with UAS drives), xhci_free_stream_ctx()
-calls dma_free_coherent() while xhci_free_dev() holds xhci->lock with
-IRQs disabled.  This triggers WARN_ON(irqs_disabled()) in
-dma_free_attrs() and can sleep (for example via vunmap() on non-coherent
-or IOMMU platforms) in atomic context.
-
-Freeing stream_info outside xhci->lock before returning -ENODEV (or in
-xhci_free_dev() before acquiring xhci->lock) would avoid freeing coherent
-DMA memory with IRQs disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208102213.1470=
-4-1-henrytseng@qnap.com?part=3D1
+Thanks,
+Vinicius
