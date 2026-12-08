@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740938;
-	b=O9KQMqLs0NrS+glHaMkGWe3pRIlARCSWL0/lcg1fPqFuAWqsoTzjdthyGXdOyZlJ/jos
-	 0A4BiQHgZqdpr8wNBEFqDJbBf848aCRztV7lGbnRklAMUrvgUOW54FT47Td//nVCk8FYz
-	 1pMEhLFcyBseq16MxJDwePHZ/6h9pffl1LkA3QKufWyy9/EkoPNOIBzQ7baYx42Hdfgn5
-	 1Ufwa0QFZpqKPiJPvVbiBP63QoqxzkiJDFGjxVWhYYz1yef60b6k7Yp+gVaPiuk+OQFGQ
-	 H2SD/msJOxebxY9bROKPLmXCH9PYM2oUsM4vABGVHT98c3/vHq5IjwZJgnIvd56C18Q==
+	t=1796741552;
+	b=ruav2UG+SdJT/nO+xpapcKoUnaiPFR6SNMqBqX/l6MU3pj2Hs7KInFYlwgVLWFXKxc3U
+	 2dh9k/pEXAxZxk/yeBjSyt65Oz1kLxePGEWDcx24RlQdQ7CsT7glHZN7r8zLQ7lI8w+5s
+	 r6Kh35qJ1SrxbU/4ShkXN9TLY7izrbT+qARo+R0lHiUf36/XafS5frQdRxK01u59k4WXE
+	 N7sn6W+kcN9SNcH0HXzlg3i9aEnzWskzL/+nOizstqDo9sRT92nxGVYaq1h02rkWRrkZW
+	 nLAVqi4wH48j+5nPt0PsuPDSD7hiQj5dD+KqGFTKG/aSQNdMOP1pHnjpyOIpDyQhzgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740938;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
-	b=lKFCBJVx7xL+AwQd2dCx10RbVC/I5D7VrSWwbRPisT4Rvnx3Fd0ezz02te8Z5aRpJCxU
-	 GuaU5fYai8ZOBYtk1GRG+2J/c9akmOISap0cWL/EJa9j6hmdJuAHTz08HAVqEgxFRiPQK
-	 wh3qYzYGweWw9rY/w5OAnCN0+W4lHEf4fEV+to1zJHN+XWTH6vbmh9IIIGHX5RoSGKNG7
-	 4GCIQkD72U2AfVK7oUZzeiaTp+UIWaj0nG3uuN5a7bpW4fiwvlUrLdoneupdfY/XQfWjY
-	 /52fwvABfDmBS5pYL0OkIEiQUZ1XE90J6b3KclcHTc1DqvEPacdvN3OBjKtFPqrbfaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741552;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
+	b=xPYEgVb7gYrVJNtX23rHYTz15bd0xvkvYPFsynX9dqVD9IFUXkGTbyKZIPAajIYRLYzu
+	 H9oitgLIjb9BE/0X56O1aChbhWGTG/pjTKQX50L1L/ISlzRNn4vsxY/RIc5b9c1PBXzC9
+	 dv2Yhy3Fnkoecz75kGhnndHYZ6066Nack64bqpBsdk0XCMjvmy2ijma53oo8eDL7K2vWw
+	 laIvOC+8vVAScjXLIxgIZJ8s6/+pJvL0T65JSKCnZGIaYDqKqqzjhO+3gznS7vpPlU/oA
+	 m0fuO+ITy+s5eOyNDdbUqPo435G9QrZpYq4L+dsradKPBgwo6TXDYTx/kbtu5Jb3Oew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90970606A31D;
-	Tue,  8 Dec 2026 14:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90970606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCD1606A338
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796740938; x=1828276938;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
-  b=djGNz+JmI5dgpEU2a4lGQcmPpVF2QBKvT55pCozct2pVpeq/Mmz6pBHm
-   hwBN8cL19VdC1oJLn/ysnz1lEkMZL3q3sjxvlJ0aJjvM/V+V36dlIcuWh
-   1lTmO9NodKHMdh4MFlBkJrp5tf3qOMxShlxIDZZWVsjnOSFyg3erMjOgU
-   COM9KY6E1fQDSrtWZzOlTHfN3gPoEp8YCjyOuM447/b2UAzmuiH2zp1ZQ
-   7DYyI/4K22Zn835JSVps4jHn9gZdP2/4W8M66GC7mZXqkuIq/seg57piy
-   Jcl+1/04tda962bXLmpeRSH6wbT2a/s2PfiMODDEc1G/0Cv5mIwrWL3nv
-   A==;
-X-CSE-ConnectionGUID: Tg3H1K2FRZKJIfOIB2r1kQ==
-X-CSE-MsgGUID: iFpF+WN1QUSKBYMwdicWQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5664290"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5664290"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:42:17 -0800
-X-CSE-ConnectionGUID: MrNMAA1rSM+YNYc+lOKcDA==
-X-CSE-MsgGUID: B91vozPJTAyPIkeMbcIklg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15526705"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa001.fm.intel.com with ESMTP; 08 Dec 2026 06:42:15 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 34E4C99; Tue, 08 Dec 2026 15:42:14 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:42:14 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] thunderbolt: Always generate the USB4 host router UUID
-Message-ID: <20261208144214.GI3985361@black.igk.intel.com>
-References: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
- <20261208072931.GD3985361@black.igk.intel.com>
- <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4150D1F00A1A
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741552;
+	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BzRU7AyYdzu6AeEwe6A35F8VZlkMQO6iLQN6P2EHymxOPj4gj/JBmQN3jPlj1829n
+	 NxhraqpwQ9KSoQe8II/aGjYXlZiVlqWBQgAJUvIrkTNNiSSkGCentQ5A5DdcRaUwLr
+	 1zH8Fu8qts2bbGVgynDGXMOCrMHD7TIvNhrfYGVvhYjWyCnWIsqRT40CypEj9k2H5d
+	 poRfRh4+TM97Z7KdQdy+XX5ATRanG6x4wZQrsR7ozTSel2r3JvrYLnwozUMZzYNJrg
+	 myPcfZmD4h2dpkw+juA9W843pMOq/Xinz97zJi18ErFcP9pC14hR9sR+NOkYvKYMXc
+	 6U3PTg3EV5A7Q==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so1299832e87.3
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 06:52:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGQG1sRhlaXFSAAJ1MIcIJF6rUEY/DHxCicW1X/KocjsJht0xhJOUKiaWaoNAHx4LJbt7mR4NVFhKw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/rxVTpPXk4sy+xcZ1mTVfJzgimVDNaHsF5i694LSVw639sktx
+	sHJSKMj3h7j0ezyKE9R6VYhJSxAYLjKjg6scwcndyEfcOck4mtyClfoFudY/z/zYfbgbFicYF3Z
+	zgFH5hYhRybMOhZ+kdUoU0+PLcKhAsj4=
+X-Received: by 2002:a05:6512:3d0f:b0:5c0:4cb:2415 with SMTP id
+ 2adb3069b0e04-5c386179abcmr3516130e87.28.1796741550631; Tue, 08 Dec 2026
+ 06:52:30 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,94 +59,118 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+ <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+In-Reply-To: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 8 Dec 2026 15:52:18 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qtGQ6mDZyDFGvj4PXIJAbdk_4wSiGq8uKK7NW7iopxcvRgR4FyKZsDPbQ
+Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	linux-usb@vger.kernel.org, rafael@kernel.org, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 08:30:30AM -0600, Mario Limonciello wrote:
-> 
-> 
-> On 12/8/26 01:29, Mika Westerberg wrote:
-> > Hi Mario,
-> > 
-> > On Mon, Dec 07, 2026 at 09:01:52AM -0600, Mario Limonciello wrote:
-> > > The software connection manager derives the UUID of a USB4 host router
-> > > from its UID. The USB4 spec however requires the Domain UUID used in
-> > > inter-domain communication to be generated according to ISO/IEC 9834-8,
-> > > and the host router UID is not guaranteed to be unique.
-> > > 
-> > > If the IDs are not unique then when two of these hosts are connected
-> > > together each side sees its own UUID in the inter-domain UUID response,
-> > > treats the link as a loop and never bonds the lanes, which caps the
-> > > host-to-host link at a single lane.
-> > > 
-> > > Generate a random UUID for USB4 host routers not managed by ICM instead.
-> > > ICM-managed routers and device routers keep their existing UUID so it
-> > > stays stable and matches what ICM reports.
-> > > 
-> > > As a side effect the host router unique_id in sysfs and the MAC address
-> > > generated by thunderbolt-net now change every time the domain is probed.
-> > > Update the ABI documentation accordingly.
-> > > 
-> > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> > > ---
-> > > Changes in v3:
-> > > - Skip the random UUID for ICM-managed USB4 host routers (Sashiko)
-> > > - Shorten comment, commit message and ABI text
-> > > - Link to v2: https://patch.msgid.link/20261204-thunderbolt-v2-1-fc467b34c03c@amd.com
-> > > 
-> > > Changes in v2:
-> > > - Only randomize the UUID of USB4 host routers. ICM-managed and other
-> > >    non-USB4 host routers keep their existing UUID (Sashiko)
-> > > - Document in the sysfs ABI that the USB4 host router unique_id is
-> > >    random and changes every time the domain is probed (Sashiko)
-> > > - Note in the commit message that the thunderbolt-net MAC address of
-> > >    USB4 hosts now changes on every probe
-> > > - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
-> > > ---
-> > >   Documentation/ABI/testing/sysfs-bus-thunderbolt |  3 +++
-> > >   drivers/thunderbolt/switch.c                    | 13 +++++++++----
-> > >   2 files changed, 12 insertions(+), 4 deletions(-)
-> > > 
-> > > diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> > > index 4c954cb6b5e41..fdbe903ac9c4b 100644
-> > > --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> > > +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> > > @@ -192,6 +192,9 @@ Description:	This attribute contains unique_id string of this device.
-> > >   		newer hardware) or based on UID from the device DROM.
-> > >   		Can be used to uniquely identify particular device.
-> > > +		For USB4 host routers not managed by ICM this is a random
-> > > +		Domain UUID that changes every time the domain is probed.
-> > > +
-> > >   What:		/sys/bus/thunderbolt/devices/.../nvm_version
-> > >   Date:		Sep 2017
-> > >   KernelVersion:	4.13
-> > > diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> > > index 8899fea713ac2..ccc263016164c 100644
-> > > --- a/drivers/thunderbolt/switch.c
-> > > +++ b/drivers/thunderbolt/switch.c
-> > > @@ -2873,10 +2873,15 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
-> > >   		return 0;
-> > >   	if (tb_switch_is_usb4(sw)) {
-> > > -		ret = usb4_switch_read_uid(sw, &sw->uid);
-> > > -		if (ret)
-> > > -			return ret;
-> > > -		uid = true;
-> > > +		if (!tb_route(sw) && !tb_switch_is_icm(sw)) {
-> > > +			/* The USB4 spec requires a random Domain UUID */
-> > 
-> > No need to resend for this, I can change it while applying but the spec
-> > does not really require it to be random. It only says it need to be unique
-> > unless I'm missing something?
-> 
-> Spec indicates it should be generated using ISO/IEC 9834-8:2014 spec.
-> So using generate_random_uuid() is a proxy for that.
+On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
+<christian.poetzsch@kernkonzept.com> wrote:
+>
+> Hi,
+>
+> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugre=
+port.cgi?bug=3D1156709
 
-I cannot read "random" there anywhere. Anyways are you ok if I change it to:
+That's a very similar platform though and I'm starting to suspect that
+the issue may be specific to the 6.12.y stable series.
 
-	/*
-	 * USB4 spec requires unique domain UUID so we generate random one
-	 * here.
-	 */
+Would it be practical to try the newest 6.18.y kernel or the newest
+mainline -rc on one of the affected machines?  Especially trying the
+latest mainline -rc might speed up the investigation considerably.
 
-?
+Anyway, it follows from the log that you have two XHCI controllers,
+one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
+corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
+
+The first one apparently starts in D3hot and never transitions to D0
+at the ACPI level.  The other one starts in D0 and goes between it and
+D3hot both ways a few times.
+
+What probably happens is that on the 0000:00:14.0, the PCI config
+space reads power state D0 to start with and it never
+runtime-suspends, so the power resource is "off" all the time.  Note
+that the later kernels would attempt to put it into D0 during PCI PM
+initialization which would activate the power resource, but 6.12.y
+don't do that.
+
+It is unclear to me why it worked before (upstream) commit
+2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
+resource is initially off.  Turning it on would require another user
+that for some reason is skipped after 2f4ddf2bd1ba.
+
+I think it would help if you could send dmesg output with dyndbg=3D"file
+device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
+6.12.121 and the working 6.12.118.
+
+> On 12/7/26 11:19 PM, Augusto Caringi wrote:
+> > On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrote:
+> >> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
+> >> supply. [...] Reverting these two commits on top of 6.12.121 restores
+> >> the 6.12.118 state:
+> >>
+> >>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for abse=
+nt devices
+> >>                 (upstream b91ad39f29ce)
+> >>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+> >>                 (upstream 2f4ddf2bd1ba)
+> >
+> > We have a related report in Fedora that appears to be the same class of
+> > regression, but on a different subsystem and stable tree:
+> >
+> >    https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
+> >
+> > Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake=
+)
+> > Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
+> > Driver:   i2c_hid_acpi + i2c_designware
+> > Kernel:   7.3.8-300.fc45.x86_64
+> >
+> > The touchpad fails to probe on 3 out of 4 boots with:
+> >
+> >    i2c_designware i2c_designware.0: controller timed out
+> >    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
+> >    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
+> >
+> > The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
+> > rebinding the driver via sysfs after boot restores the touchpad until
+> > the next reboot.
+> >
+> > In the 7.3.y stable tree the commit that introduced the regression is:
+> >
+> >    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
+> >                 absent devices
+> >                 [ Upstream commit b91ad39f29ce ]
+> >
+> > One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
+> > Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
+> > since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba but =
+not
+> > b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
+> >
+> > Happy to ask the Fedora reporter to collect the dyndbg boot log you
+> > requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that woul=
+d
+> > help diagnose the 7.3.y case.
+> >
+>
+> --
+> http://www.kernkonzept.com
+> ---
+>
+> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
+> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
+>
+>
