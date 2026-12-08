@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757597;
-	b=mrnBKS0NufopKAss5y2KFobISgZEzatNwC5rC6lskpXfys3bYqR6Z4nU3zLikE7vS3uW
-	 FSuisvSLudkko6eYFbNgJawuWAv3IrENdRg0sTIDpJbuUYoVXqfpD3lYuYSafmg8lbIHc
-	 By+ps7LqSdYMf1IVKuWPH9h67cVXf2b9Bk8Ukcb+DhHttTjKd3RqGRLZdPQr9z1qc2o+l
-	 H4BpWW6rAgSU37VMrpEPuhIf+wY+Zb9LUSlPRgKrDmqoxJxL+4zRormixUSR1RUnCXvyd
-	 8tWmj8v7HnhAOZCMhSb8PJK9aKFT9xYBsCi0ijGWndWs/qOuFf5Myi0wyG6Srjq6Hpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757597;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1qPgh1Jl/TD0+twv1sQTlQtKgUlE5+kx55ITDFeplkE=;
-	b=mE5tTbIVBGZOPvIZO8vnkrA0uqmaGC4zG+/78VwHRYj1ppaHjN9yzGK495qeJdZ/uMig
-	 PcRKZiKL4e6ML7EdNwlrYSRMWUbefyP75pAaO0IGXuiCsdlxlSCrNqwYye7AaQmBvDwKy
-	 9LSffSHNDKSHiWTnvm/hiOj3g4TofW4KSlpZHbc0KUVp6UGCLn5QLPz1esRafkICm9xGY
-	 KMEXB1Re/itf1TJQEWmBkHZzOIMguNTpi0GxGcon+WsNU8qaeLnshywu9JI6k8vz8NFWn
-	 w5DpR+pwhosBCEXG7rwi0wZQlZVYzqiyR4MKnjYSGW+UWDhRK91wvRtzZ/cbQuNeLvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvxRDhlj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796757804;
+	b=nfhNSpM8XEeIqauhTLnw+gG3w5lw0RdNXIbDCAEF78XMHDkjK/KLN6MCdq4Bm5jF0VqX
+	 pjRsJ65gzsSBZOUCUoFqosK1v04eo7ryh1IV9tgVa5UOvK5y8ZeZKR4cEOUx5oaprNDCC
+	 4DGy0QlAlfRQpBtk5FzOtsaMGxebjfIFG50zUxkItCEK6qHAYEuoxMeuoAVHDcbTUyvXH
+	 c9emmE4a/Xx/nskqaTj20W1Gz7GvxWaBj+V+Cs/gg3vGXrggFInEFUVrCEFzTCv2P2ZIF
+	 z0xR7VY2w38fnVyzMqjtPsoGUYURrEGLrQ1YIQdzSI7WAEbsU1VuZDQUakXg5elBF4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
+	b=0TdK6ekWN4rwP3O1/59Ek4bmVgwIOgm9I7Y8JiBiOf6xKJ2R2AfnqzRI9yINKlo4PhVn
+	 P/Fs8lgERJMAqCaFp5/+rA3brqm7LkkABjhmdFG7NaEA+x+W+m8wNzo0i1dm33vb1rSdf
+	 qRSRgOnnbe7pvCIlvPlwg/CBVOJoPkqb0Si+DxfZYn+RkM53+bLqlPCkvFVMwpb10ywck
+	 u6pJfHlxwXQ+RKAl65SKV9vL+Nspk6MTK3DnWTDfyltPKrn0W2AEafkLW+b6bg/Zkm7Ee
+	 nVz8rtmwWn4qsOVXynGs2Al7uVoR3F/r6YruUEXVRvQcZYpD54DYIyepxDzsdnb7AQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TIm9T/gn";
+	arc=fail smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CAA606A330
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A8C606A32D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:23:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvxRDhlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4C91F00A06
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:19:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757597;
-	bh=1qPgh1Jl/TD0+twv1sQTlQtKgUlE5+kx55ITDFeplkE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UvxRDhljBtJMpDXrm1sba/rYnQ4bLKDbu/rJ8Y9dtl7FEhl0W+aynoeUjRW4c1bMQ
-	 KarIWJJNZ41sGvStQUR1xPx07xPXRqg8g+M9Wezdxh0Rmo5wOwVl35gkpSud8BYFK+
-	 k41zQeimjQ/YaL9M4m7gwGx/Q06U44bBvgZYUEKfc9pfCX9YRsBbdYJDNJo5hsd+IE
-	 dCQmYNhMz0I2+4+fhAntqRj3NJuStxuVJzkZeu1ucFXholhkEl88PkfgpZLlqZCsEe
-	 ZlSFy5utoRxtkHbwbRGShAD8B6q7CjP0DIHfygAfoB1ijrR8LKXI7k74I1j9yJYMLw
-	 H1Euw9USzA17w==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so86937e87.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:19:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFhJ/YInujXnm3fB0z1zXez9JAIDqwc10jJawlluIw6Ff6ZzyrE4ZbuW/qDKLGYM2c7hvIeYoBOKdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpZuThILPwZInuxLoW+7l2BmntJTAR7FA4isbpQsvxoyukM+tL
-	meKTKv+6cJAazkEXkdJINEGAN9iMCjZ/alGybWtuLcgP7318VXR1pt+tEWbK+pHpGkHfPA+lubC
-	sYAOHrMSju4UMvIMKIOVtvXCcz/3MXnY=
-X-Received: by 2002:a05:6512:308b:b0:5c3:a0f1:c37 with SMTP id
- 2adb3069b0e04-5c3b4c7742fmr66778e87.50.1796757595454; Tue, 08 Dec 2026
- 11:19:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TIm9T/gn
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55e717f7c9fso1130921cf.1
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:23:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796757803; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iFjbGnFa8YaLA70vd2keiSYn4/IJ5/E3aNAyPJWQlAPGWbTgM2+IL1iROkWWeW9T+e
+         shzQnWG+vcWrrciwP/Px+rg4mx1Hm+ooOIN8UqCCYwpd2AIkweTnjjgjlE2vmT3sM8V5
+         s4iBJCnxQzwAifdzOJD+guUgF3NSkYt3ltrYn7XV+mKpNZs5ZM3STm52IzIeDfUWwFjb
+         GPkzyEQw60n4jvq/+twXdNF7bOC+rZ2ChjU+WDgAzBlt25gVBmbj8zRAYqZgvqjFVaK9
+         2lUl65COGEv1bEwgwZ9FwUcqSwbSlP7IKLLOa9LPZtsDuTSemdJs+l7UFEE0XSrbvi8/
+         lTtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
+        fh=F7m9pEd3sPKhymm6i1X+D9BofO5U96wewfSfhNxczJU=;
+        b=arOREZqsTUCb5sl7qjnsqvPLOVfH0ku/F8uIJQJPgkDrU/vf2p06EfxrV5w9U49GHW
+         sXHiZD9m/DFPRamRxoc3Oqi5fwC70lFGiHeZAMWX7vijBWSVj1B85TFjlRYQeceA8DX2
+         vzmNCCpI5c17avAbnYeM/Js71RqHcdBCjcOMx6J6waBy68VVivGOIcJSEsTIYFcy3jfU
+         WigvG2XCCTlgIJrXAxvEmwA0TCMbQ8+GjDjOBIvQpXyxecCAvUsVadWJDlgnP/QJLBHv
+         IsGEca033mdd7Kuskwk+nxeLr4BLrO3XAB170vsF4s6y3gugsxK5f2mrlF3/ldGyIfH2
+         iBpA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796757803; x=1797362603; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
+        b=TIm9T/gnD8JyBk+tEWJoGe0N1m7oUvkv+w6cyR9z4BLEI1Ay88p0MOR5Ux1VDYVnn1
+         8YXbTam/suYxcqPtFlrV+Lk0gZuZJj5sc9YR49jbcYOmDToL/VysvlymMnAkWF8IuhRl
+         9a/Pbf+I95LQCQbTvihzjGlKVkUNGQHz8xTD/mOG990K9W9GCMxeReyje3qoqlYnDkoO
+         UVqbpfYloKmQo6xbkDKs2OWR/vgvR1+gSdQpQD78KHq3KZteqg7/HfrkRMCfSGDZgyWX
+         Z39oqjLo4zlRZUBn/h5oFUghyaxlscxkArBBo65AGjXjL463G/ToIj3lGEVEQR5pQozg
+         Ek3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796757803; x=1797362603;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
+        b=AuAr3oPEmjxrYt5l+L6pL38CRN7TUcCpHd44vmBLWZHh1/9hUJb3h776UV79EGjzK0
+         xZZOMm2kkNSvKIOIl7U7ZztAdWP+Te02hoKvA0/ATbg55yL+Doi425TdQV9jZ1Z+MfYF
+         otucwidmHqwlxNIS0SFVVfpjY4D0BZNs99osuakcIthzXpcwJaTXnqu2/S7LkWRjUg2V
+         Og5dZuzigGhLEkum2yy3eujSr7gejgleYKLPKc6zKplSgv4VILUOWv7sxyVgEKj60f8X
+         ai9UCmjGFPE39o/URQzqm6eBsxAQYlkfbYoASMxloF5Yxk0v8IygDIxSU0Xcb4OvWPGZ
+         03Yg==
+X-Forwarded-Encrypted: i=1; AL+hErFnIXRbPa2cV2CTrRvPtwQAKz8E9k3lu2a2wbsX3MeW8Pl5WHSZmMlqtd2Lgel4/9GsKo4qxi90/SQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+p+2NrBF328PS2Z/zUQpS6Bnf4gfFN7SQcBY/xL+n5GMrFV3mq
+	rWrgYjiyi40iUuCMhIip1htQGwnzgVoWIOXI8YCA0Ti5gn8IDW5HKpsM8NiTsJHwQSihcV6VBZm
+	YnqU3NrMC7DpI1xujqX7F90j5RkHHckA=
+X-Gm-Gg: AZFdTZcMpi1OQl/mu2RjKF1HSPl6es6v35BtNM3WPi/kHU6abU2Ch6oK/BUYrLqXWAn
+	4IW8raXMO5wiCblmLPlX1EBMBU5LnzMRMqCr1CqjyKHumwBDaBKbQNqOh2ZkNATy1rQLKTGJVXi
+	kHKmMWuhIXxp4sYEs6ixEkUwy0s/sYe9wnQqfLq7gJ4m8t381BNYMpsUwGvAJ1TU5aGsGcKNTqU
+	4UxRvp97wLCKpoXzbe9v1tAoPncMhZAF5/NLxp7dnOmwHhnT2/G0moLze0zsVcjatjcIO7QcWtU
+	3Sb8iFG0h24iofEStK88IaAYIicVrfmGxxWzVpR96yPr3kHBfZpoitJOaiEb/KyzqNVQk+FyIyI
+	zaCYXWZn0BWgK6oR7lcstojY2VhZQHRxo+7pJ7ftQTjy7T10AiLoqtSVkihZHW/47qmp6TQ62vh
+	agLk5coeMNlf6HLfv4311xC8rlDKo+SQwi1n8w0HzaJHHjZL2x9cb4p0c90/NMc4//8PO/gphGw
+	64qzqhtLfG7D2hXO37Rc82YRrS/D/8wWTUH
+X-Received: by 2002:a05:622a:1f0e:b0:55d:36a7:81c2 with SMTP id
+ d75a77b69052e-55e7d8cac11mr1533001cf.5.1796757803212; Tue, 08 Dec 2026
+ 11:23:23 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,195 +105,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
- <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
- <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com> <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
-In-Reply-To: <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 8 Dec 2026 20:19:43 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qpQxtzLOudG7rQXRaX_euVbKg9JVJlA_bBA8iQxP9qDkpIN0wsULT1fi4
-Message-ID: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>, 
-	sashal@kernel.org
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, mika.westerberg@linux.intel.com, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
+ <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
+ <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com> <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
+In-Reply-To: <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Tue, 8 Dec 2026 20:23:10 +0100
+X-Gm-Features: Aa3M54pOWNSBvVA6CygC5Riz0EBRwwEHmQyH0SMN2tEhMlvcSYr9UMSX-xB_Cro
+Message-ID: <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
+ urbs at once
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Tue, Dec 08, 2026 at 11:41:16AM -0500, Alan Stern wrote:
+> If that is the typical pattern, you could add an argument to specify
+> which URB in the array was submitted most recently.  Then unlink them
+> in reverse order, starting with that entry and going down to 0, then
+> starting from the end and going back to the specified entry + 1.
 
-On Tue, Dec 8, 2026 at 6:11=E2=80=AFPM Christian P=C3=B6tzsch
-<christian.poetzsch@kernkonzept.com> wrote:
->
-> Hi Rafael,
->
-> I did all 3 tests. I always booted on battery and connected the dock with=
- power after I logged into gnome.
-> For mainline I used 7.4-rc6. With this kernel I also don't see any proble=
-m anymore. Attaching an usb stick
-> on any of the two usb ports worked just fine.
+It is the pattern while data keeps coming, but not after a throttle:
+both drivers then resubmit the free urbs in array order
+(usb_serial_generic_submit_read_urbs() and acm_submit_read_urbs()), so
+if the free ones wrap around the end of the array, the most recent
+submission no longer gives the order. Both drivers would also have to
+start tracking that index.
 
-Thanks for the info and the logs.
+As it only matters for cdc-acm, only on close, suspend and disconnect,
+and only during the unlink loop, I'd rather keep the plain reverse
+order and say in the kernel-doc that it is exact only if the urbs were
+submitted in array order. Would that be acceptable to you?
 
-The reason why 6.12.118 works and 6.12.121 fails on this machine is
-related to the sharing of a power resource between power states (_PR0,
-_PR1, _PR2) and wakeup (_PRW) because acpi_power_wakeup_list_init()
-causes the power resources in the wakeup list to be turned off if they
-are not otherwise reference-counted.
-
-Namely, in 6.12.118 the initial power state of \_SB_.PCI0.XHC_ is
-determined before initializing wakeup and it is D0 because the power
-resource is "on" to start with.  The power resource is then
-reference-counted and when acpi_power_wakeup_list_init() runs, it sees
-that reference and does not turn off the power resource.
-
-In 6.12.121, the initial power state of \_SB_.PCI0.XHC_ is determined
-after initializing wakeup, so when acpi_power_wakeup_list_init() runs,
-it sees that the power resource is not used (no references to it are
-held) and turns it off.
-
-In 7.4-rc6 (and the latest 6.18.y AFAICS), the power resource will be
-turned back on when pci_pm_init() runs which doesn't happen in 6.12.y.
-
-So my recommendation would be to drop
-
-5b9a6f177d60 ACPI: PM: Avoid initializing power management for
-               absent devices
-               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
-  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
-               (upstream 2f4ddf2bd1ba, 6.12.119)
-
-from 6.12.y because they in fact depend on the mainline behavior not
-present there.
-
-Of course, the on -> off -> on changes of the power resource related
-to acpi_power_wakeup_list_init() can be avoided in general, but that
-would require some work which is kind of too late for the end of the
-7.4 cycle, so I'd rather defer it to the next cycle.
-
-When this is done, it should be possible to add the wakeup power
-resource list handling adjustment to 6.12.y and restore the two
-commits above to it on top of that.
-
-Thanks,
-Rafael
-
-
-> On 12/8/26 3:52 PM, Rafael J. Wysocki (Intel) wrote:
-> > On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
-> > <christian.poetzsch@kernkonzept.com> wrote:
-> >>
-> >> Hi,
-> >>
-> >> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bu=
-greport.cgi?bug=3D1156709
-> >
-> > That's a very similar platform though and I'm starting to suspect that
-> > the issue may be specific to the 6.12.y stable series.
-> >
-> > Would it be practical to try the newest 6.18.y kernel or the newest
-> > mainline -rc on one of the affected machines?  Especially trying the
-> > latest mainline -rc might speed up the investigation considerably.
-> >
-> > Anyway, it follows from the log that you have two XHCI controllers,
-> > one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
-> > corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
-> >
-> > The first one apparently starts in D3hot and never transitions to D0
-> > at the ACPI level.  The other one starts in D0 and goes between it and
-> > D3hot both ways a few times.
-> >
-> > What probably happens is that on the 0000:00:14.0, the PCI config
-> > space reads power state D0 to start with and it never
-> > runtime-suspends, so the power resource is "off" all the time.  Note
-> > that the later kernels would attempt to put it into D0 during PCI PM
-> > initialization which would activate the power resource, but 6.12.y
-> > don't do that.
-> >
-> > It is unclear to me why it worked before (upstream) commit
-> > 2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
-> > resource is initially off.  Turning it on would require another user
-> > that for some reason is skipped after 2f4ddf2bd1ba.
-> >
-> > I think it would help if you could send dmesg output with dyndbg=3D"fil=
-e
-> > device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
-> > 6.12.121 and the working 6.12.118.
-> >
-> >> On 12/7/26 11:19 PM, Augusto Caringi wrote:
-> >>> On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrot=
-e:
-> >>>> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their =
-5V
-> >>>> supply. [...] Reverting these two commits on top of 6.12.121 restore=
-s
-> >>>> the 6.12.118 state:
-> >>>>
-> >>>>     5b9a6f177d60 ACPI: PM: Avoid initializing power management for a=
-bsent devices
-> >>>>                  (upstream b91ad39f29ce)
-> >>>>     4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() earl=
-y
-> >>>>                  (upstream 2f4ddf2bd1ba)
-> >>>
-> >>> We have a related report in Fedora that appears to be the same class =
-of
-> >>> regression, but on a different subsystem and stable tree:
-> >>>
-> >>>     https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
-> >>>
-> >>> Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder La=
-ke)
-> >>> Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-> >>> Driver:   i2c_hid_acpi + i2c_designware
-> >>> Kernel:   7.3.8-300.fc45.x86_64
-> >>>
-> >>> The touchpad fails to probe on 3 out of 4 boots with:
-> >>>
-> >>>     i2c_designware i2c_designware.0: controller timed out
-> >>>     i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
-> >>>     i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-> >>>
-> >>> The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-> >>> rebinding the driver via sysfs after boot restores the touchpad until
-> >>> the next reboot.
-> >>>
-> >>> In the 7.3.y stable tree the commit that introduced the regression is=
-:
-> >>>
-> >>>     29f3bb41bb31 ACPI: PM: Avoid initializing power management for
-> >>>                  absent devices
-> >>>                  [ Upstream commit b91ad39f29ce ]
-> >>>
-> >>> One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan=
-:
-> >>> Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-> >>> since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba bu=
-t not
-> >>> b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
-> >>>
-> >>> Happy to ask the Fedora reporter to collect the dyndbg boot log you
-> >>> requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that wo=
-uld
-> >>> help diagnose the 7.3.y case.
-> >>>
-> >>
-> >> --
-> >> http://www.kernkonzept.com
-> >> ---
-> >>
-> >> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-> >> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
-> >>
-> >>
->
-> --
-> http://www.kernkonzept.com
-> ---
->
-> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
+Mateusz
