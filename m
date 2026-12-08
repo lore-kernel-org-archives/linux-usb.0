@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740542;
-	b=zcPtJd+F7p94wbBruNMLiPWSr2FB4XOrzviQMXKDatvIm/9G4JtockECnNhpX/zFsRSy
-	 DQQBhwaWeHaGId/zeG/n1lv6U4wQ6xT5C0uV7A2sYdu1kNb9GT9BshVfmK01uAmACFLFV
-	 1V7H5jQ5kq44+ei4jBq8uKCDNM1UV/bPA1PhKwWL1bJD7s8WVou9OSHzDJ+l/9gz3Js50
-	 r11BApE5CwIAWokpHJYTrtX1kjNnpeyn7za3r//ZDLeAGKua0zqzNnrHNmfhSLUFGBi0O
-	 XQbra4ei5BdLXCkYQpVyOtgx+zoDcy0F6+VNIL7Kx042UpFzTmon3sv+qHDc9BrPWUw==
+	t=1796740938;
+	b=O9KQMqLs0NrS+glHaMkGWe3pRIlARCSWL0/lcg1fPqFuAWqsoTzjdthyGXdOyZlJ/jos
+	 0A4BiQHgZqdpr8wNBEFqDJbBf848aCRztV7lGbnRklAMUrvgUOW54FT47Td//nVCk8FYz
+	 1pMEhLFcyBseq16MxJDwePHZ/6h9pffl1LkA3QKufWyy9/EkoPNOIBzQ7baYx42Hdfgn5
+	 1Ufwa0QFZpqKPiJPvVbiBP63QoqxzkiJDFGjxVWhYYz1yef60b6k7Yp+gVaPiuk+OQFGQ
+	 H2SD/msJOxebxY9bROKPLmXCH9PYM2oUsM4vABGVHT98c3/vHq5IjwZJgnIvd56C18Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740542;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JxqohWAZVq5j+w22pe3EhNAfz6nBMWyveqII9AOMHS0=;
-	b=oHpTrY+bQ/J+CmO7ZFY3SXJxEmq15QFjbEjLyNlmoO2+WjXk2e8kJRGgrNtuD+K4yn9c
-	 Z5psJrI1iSJD9rVfjzWnYs3NkTHbYi5AvPKImPA2EH3Q0UK57dOamTAJxW44nTsCyOqOi
-	 121IePQ2x3h3NGj2L1sz16nvO1ogHyVgCAQ6GEYHSWJZ6SrI24TljTlqWhcWawidY66tZ
-	 oz5gDHwb/W3QvIWJ+dpXlc8Huc/Bqi0wR56PUSF8djC1EVJ3NQbgvH4qEDlcSf2T0qbFx
-	 sqW6mu5W4vkh3pqYTqBxCpJ1Xj4dPwVRvZaF32KxCw5hosn0WZgjmbhEue7L8Q/+aCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740938;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
+	b=lKFCBJVx7xL+AwQd2dCx10RbVC/I5D7VrSWwbRPisT4Rvnx3Fd0ezz02te8Z5aRpJCxU
+	 GuaU5fYai8ZOBYtk1GRG+2J/c9akmOISap0cWL/EJa9j6hmdJuAHTz08HAVqEgxFRiPQK
+	 wh3qYzYGweWw9rY/w5OAnCN0+W4lHEf4fEV+to1zJHN+XWTH6vbmh9IIIGHX5RoSGKNG7
+	 4GCIQkD72U2AfVK7oUZzeiaTp+UIWaj0nG3uuN5a7bpW4fiwvlUrLdoneupdfY/XQfWjY
+	 /52fwvABfDmBS5pYL0OkIEiQUZ1XE90J6b3KclcHTc1DqvEPacdvN3OBjKtFPqrbfaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PehNOF8A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F92606A31D;
-	Tue,  8 Dec 2026 14:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90970606A31D;
+	Tue,  8 Dec 2026 14:42:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90970606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PehNOF8A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE3C1F0092B;
-	Tue,  8 Dec 2026 14:35:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740542;
-	bh=JxqohWAZVq5j+w22pe3EhNAfz6nBMWyveqII9AOMHS0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PehNOF8ANZybQlg46PB4gjg6XgjeT5Yyn15qTEFL7KWk+5qFl/WFrnJAECu9AMDUL
-	 MRUbcCHSW2pbyiEwuvOFo1BpNQhHDj2/gH8qenIBDsBhEfvuaqB9YMBHP7jvj7SMkl
-	 DrvDpTG6jFqpUq133miTm/4tFZKr+DSUr8tIV2pjcueeyOLraFSLoPqSQiUa7uvCHo
-	 oofV/qDLSUWoXlvpyF7Gl4MXZbEwe1sNkcguiALzzhZA0n3iW/HJsiwGVJ2Y1T9m86
-	 KYCLAnpS3yWeqbyWAYjEgWkhX6kihu4r2esdPE6uslYf/hez5G2lStj66F3hJ/qR17
-	 E6b+DxqeRETMA==
-Message-ID: <sashiko-outbox-256759@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/11] usb: xhci: tegra: Add support for Tegra238
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jon Hunter" <jonathanh@nvidia.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-tegra-usb-v3-5-64bea49895d1@nvidia.com>
-References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
- <20261208-tegra-usb-v3-5-64bea49895d1@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=djGNz+Jm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796740938; x=1828276938;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bLjeQ1aS4+jBEP2r4rOOq7KSdtWVI8jhxAt8FiBpbGM=;
+  b=djGNz+JmI5dgpEU2a4lGQcmPpVF2QBKvT55pCozct2pVpeq/Mmz6pBHm
+   hwBN8cL19VdC1oJLn/ysnz1lEkMZL3q3sjxvlJ0aJjvM/V+V36dlIcuWh
+   1lTmO9NodKHMdh4MFlBkJrp5tf3qOMxShlxIDZZWVsjnOSFyg3erMjOgU
+   COM9KY6E1fQDSrtWZzOlTHfN3gPoEp8YCjyOuM447/b2UAzmuiH2zp1ZQ
+   7DYyI/4K22Zn835JSVps4jHn9gZdP2/4W8M66GC7mZXqkuIq/seg57piy
+   Jcl+1/04tda962bXLmpeRSH6wbT2a/s2PfiMODDEc1G/0Cv5mIwrWL3nv
+   A==;
+X-CSE-ConnectionGUID: Tg3H1K2FRZKJIfOIB2r1kQ==
+X-CSE-MsgGUID: iFpF+WN1QUSKBYMwdicWQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5664290"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5664290"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:42:17 -0800
+X-CSE-ConnectionGUID: MrNMAA1rSM+YNYc+lOKcDA==
+X-CSE-MsgGUID: B91vozPJTAyPIkeMbcIklg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15526705"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa001.fm.intel.com with ESMTP; 08 Dec 2026 06:42:15 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 34E4C99; Tue, 08 Dec 2026 15:42:14 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:42:14 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] thunderbolt: Always generate the USB4 host router UUID
+Message-ID: <20261208144214.GI3985361@black.igk.intel.com>
+References: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
+ <20261208072931.GD3985361@black.igk.intel.com>
+ <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,70 +85,94 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:35:41 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <d52f46c6-f078-40ef-abb1-68cebeb4ab1e@amd.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: xhci: tegra: unserialized shared BPMP SS reset without
-  can_sleep
---
+On Tue, Dec 08, 2026 at 08:30:30AM -0600, Mario Limonciello wrote:
+> 
+> 
+> On 12/8/26 01:29, Mika Westerberg wrote:
+> > Hi Mario,
+> > 
+> > On Mon, Dec 07, 2026 at 09:01:52AM -0600, Mario Limonciello wrote:
+> > > The software connection manager derives the UUID of a USB4 host router
+> > > from its UID. The USB4 spec however requires the Domain UUID used in
+> > > inter-domain communication to be generated according to ISO/IEC 9834-8,
+> > > and the host router UID is not guaranteed to be unique.
+> > > 
+> > > If the IDs are not unique then when two of these hosts are connected
+> > > together each side sees its own UUID in the inter-domain UUID response,
+> > > treats the link as a loop and never bonds the lanes, which caps the
+> > > host-to-host link at a single lane.
+> > > 
+> > > Generate a random UUID for USB4 host routers not managed by ICM instead.
+> > > ICM-managed routers and device routers keep their existing UUID so it
+> > > stays stable and matches what ICM reports.
+> > > 
+> > > As a side effect the host router unique_id in sysfs and the MAC address
+> > > generated by thunderbolt-net now change every time the domain is probed.
+> > > Update the ABI documentation accordingly.
+> > > 
+> > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> > > ---
+> > > Changes in v3:
+> > > - Skip the random UUID for ICM-managed USB4 host routers (Sashiko)
+> > > - Shorten comment, commit message and ABI text
+> > > - Link to v2: https://patch.msgid.link/20261204-thunderbolt-v2-1-fc467b34c03c@amd.com
+> > > 
+> > > Changes in v2:
+> > > - Only randomize the UUID of USB4 host routers. ICM-managed and other
+> > >    non-USB4 host routers keep their existing UUID (Sashiko)
+> > > - Document in the sysfs ABI that the USB4 host router unique_id is
+> > >    random and changes every time the domain is probed (Sashiko)
+> > > - Note in the commit message that the thunderbolt-net MAC address of
+> > >    USB4 hosts now changes on every probe
+> > > - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
+> > > ---
+> > >   Documentation/ABI/testing/sysfs-bus-thunderbolt |  3 +++
+> > >   drivers/thunderbolt/switch.c                    | 13 +++++++++----
+> > >   2 files changed, 12 insertions(+), 4 deletions(-)
+> > > 
+> > > diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > index 4c954cb6b5e41..fdbe903ac9c4b 100644
+> > > --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
+> > > @@ -192,6 +192,9 @@ Description:	This attribute contains unique_id string of this device.
+> > >   		newer hardware) or based on UID from the device DROM.
+> > >   		Can be used to uniquely identify particular device.
+> > > +		For USB4 host routers not managed by ICM this is a random
+> > > +		Domain UUID that changes every time the domain is probed.
+> > > +
+> > >   What:		/sys/bus/thunderbolt/devices/.../nvm_version
+> > >   Date:		Sep 2017
+> > >   KernelVersion:	4.13
+> > > diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> > > index 8899fea713ac2..ccc263016164c 100644
+> > > --- a/drivers/thunderbolt/switch.c
+> > > +++ b/drivers/thunderbolt/switch.c
+> > > @@ -2873,10 +2873,15 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
+> > >   		return 0;
+> > >   	if (tb_switch_is_usb4(sw)) {
+> > > -		ret = usb4_switch_read_uid(sw, &sw->uid);
+> > > -		if (ret)
+> > > -			return ret;
+> > > -		uid = true;
+> > > +		if (!tb_route(sw) && !tb_switch_is_icm(sw)) {
+> > > +			/* The USB4 spec requires a random Domain UUID */
+> > 
+> > No need to resend for this, I can change it while applying but the spec
+> > does not really require it to be random. It only says it need to be unique
+> > unless I'm missing something?
+> 
+> Spec indicates it should be generated using ISO/IEC 9834-8:2014 spec.
+> So using generate_random_uuid() is a proxy for that.
 
-commit 8fea8b56fc0dfdf90408565a60d2a83da18ce214
-Author: Jon Hunter <jonathanh@nvidia.com>
+I cannot read "random" there anywhere. Anyways are you ok if I change it to:
 
-usb: xhci: tegra: Add support for Tegra238
+	/*
+	 * USB4 spec requires unique domain UUID so we generate random one
+	 * here.
+	 */
 
-This commit adds Tegra238 XHCI support, managing the host and shared
-SuperSpeed resets directly on SoCs without powergates.
-
-> diff --git a/drivers/usb/host/xhci-tegra.c b/drivers/usb/host/xhci-tegra.c
-> index aec928550750f..78410d15310d3 100644
-> --- a/drivers/usb/host/xhci-tegra.c
-> +++ b/drivers/usb/host/xhci-tegra.c
-
-[ ... ]
-
-> @@ -1744,28 +1788,39 @@ static int tegra_xusb_probe(struct platform_devic=
-e *pdev)
-
-[ ... ]
-
-> -		tegra->ss_rst =3D devm_reset_control_get(&pdev->dev, "xusb_ss");
-> +		if (tegra->soc->has_powergates)
-> +			tegra->ss_rst =3D devm_reset_control_get(&pdev->dev, ss_name);
-> +		else
-> +			tegra->ss_rst =3D devm_reset_control_get_shared(&pdev->dev, ss_name);
-
-[Severity: High]
-Can concurrent calls to reset_control_deassert() and reset_control_assert()
-on tegra->ss_rst race with tegra-xudc because the BPMP reset controller does
-not set can_sleep?
-
-On Tegra238, resets are backed by tegra-bpmp, whose assert and deassert ops
-sleep in tegra_bpmp_transfer() waiting for IPC completion.  Because
-tegra_bpmp_init_resets() does not set bpmp->rstc.can_sleep =3D true,
-reset_control_deassert() and reset_control_assert() skip rstc->shared_lock.
-
-CPU0 (xhci-tegra)                     CPU1 (tegra-xudc)
-tegra_xusb_activate()
-  reset_control_deassert(ss_rst)
-    deassert_count: 0 -> 1
-    tegra_bpmp_transfer()
-      [sleeps waiting on BPMP]
-                                      reset_control_deassert(ss_rst)
-                                        deassert_count: 1 -> 2
-                                        returns 0
-                                      accesses SS regs  <-- still in reset
-
-Accessing SuperSpeed registers while the block is still in reset can trigger
-bus errors or controller initialization failures during boot or resume.
-Similarly, a concurrent assert and deassert over separate BPMP channels can
-complete out of order, leaving the block asserted while deassert_count is 1.
-
-Setting bpmp->rstc.can_sleep =3D true in tegra_bpmp_init_resets() would make
-the reset core serialize shared BPMP reset transitions under
-rstc->shared_lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tegra-usb-=
-v3-0-64bea49895d1@nvidia.com?part=3D5
+?
