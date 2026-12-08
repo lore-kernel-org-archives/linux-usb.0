@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745758;
-	b=LBryJFMOL0PDzE4GjXU/4flWX5qzGk/HcM8WXnCDpUQL1kQd7LZzevkb/KSN9inPf+3k
-	 V0VwJIMAbAlOybxbQFfchpmMovwPubGd0mt4wDfOyOas0+lgyfzH9fZxKSBgmVp3i4i2o
-	 e/aPHlVWWMqGLfQ/EJmzHNFsY5K2BTsNPgpMZ+4qf5DDnrIQ7bFNyg6GxErYc3XjsG34O
-	 n9UCMySr1QpAmFJX8zcPtwPSNCyJfL9TBy8mWxDe/cLaFH3nLH48njgJ6Hk1X5JUsAYgk
-	 VsOO+w1mP891bapOSKaUFUMeovzldTT63BHHpY+cj/dcxQC12mQqFz7mCOKTeOh6Hmg==
+	t=1796745991;
+	b=u+y6nb/gKFbDskKRgVy4aMv8A+3GAOhXkaf2Gr4D6bBWY8S3rEeR0AtilHnv03yBexKH
+	 8U2OVr2+TIt+QfZ5Xa8IUho73t9lQxtwYo3yWCN6WKfwwBT12xLa7ikyhFJJlJTa6AwcP
+	 DF4Y2VosfN1gDtSzfgU8U4sYyqQYMXbhmrNyVoZAEGN8sqhrDHMb47VzciZZQTe/uIba+
+	 0yZ2h30NMevF9xkijZKoxwI6Sa7TDw2UTbGtCKgQyecXCGu3zPZwg+wi16dTfuqN6wqnH
+	 VUfkBV4lLHd8qpSRkX3NZUwQhwH2v3C3j88rA7F2F1ZlBx9OJMFajRDmGi5FxVOr37g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745758;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=Hn2wqBLMFiZBOTPPPI7e46mqC+BLSOVSs6Q3u04TdYc=;
-	b=ZZrCK38ttD2zKhj+g40+38vO+8EoEJJLOX4fG3pwnLmCFZOpB29T1uzdDaC9SOH/WfSr
-	 Qj6nLg0cIR77Nkee7POjGwzIxbE17dUbU838lmjJ5CEcNduyJxSVdk9dDS+ZoxVGKe9jd
-	 t7JKOSO70MPYaVNQCApDqO87P77ndgXyoEOo/bHPi5gbDoN/9dd+/cU3SsRm6h4Px6M7f
-	 5/sNC/nygBLV9rwbKRwJxq5lwg+hPrH0BU6CgIX6nThOVg91/4vYoyKZhaXX2+eC9snF2
-	 ytZBBlrJKc0jqbRtWlyEwG6L3jKSs9INoX+Uu7Yxtmkodsl9E2BVmvnsd+tihPfks/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JaJ42Hugw5gmjDBZVCnb9e6NFDtsmpX0rapngF9KxhU=;
+	b=r8JppK0SGsQll8Ra9Ubsi8w4n2l1Ps+8L94VZ+tFrTQJ7pY/ii4E3Z1XPyzIz/GGAjtQ
+	 iHgq+tP5wecYK2CGx1YzASs4a8PHTASQJoS51VOvpxbW6xf3UdTip6TiwFZei14lxKf4M
+	 9F5E1H6rEk8HFju6aMwP+sNbycrJuXZJO2cTWTp5fVdcVMKM8PyPRKlntDinVRn3b9cHb
+	 YG2cmUcVkfROsDp2NEXLonnaiNkWho58Ia8CTm6GdlGLBoghTA//Y363WC9UnoOery0Uu
+	 Sa2MhXCKv3JZJW/K6LO9pohKaZprEQwiTtKRDx1TQTCZfBa/+m9ANhasi+BvsdYOdVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEt1fe+F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6a64QVA;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E41F606C578;
-	Tue,  8 Dec 2026 16:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FA4606A689
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FA4606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEt1fe+F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F6E1F00A06;
-	Tue,  8 Dec 2026 16:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745758;
-	bh=Hn2wqBLMFiZBOTPPPI7e46mqC+BLSOVSs6Q3u04TdYc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GEt1fe+FMRFmrDFi25IHqCklqppQAGz4fQq14gDyQKjUH9Di8o4lwH3JezToMiSeY
-	 /sYqGzo8EE4yJtnl7xQ2J4wn+Bf6bPMSP6gqLjFi6ENW7qXELpbW6QfYzJt5C9PWS2
-	 msbuBTfWw8+IuSQ80bQYyE5CrrfvVaz7NWEPyP3yleGM3IgTNPlcpBFmUYYnvRUIG5
-	 gHt9VwoGqUCamaSr0h/WdM220cRkT1WZ7trTEl1GAfxI7NTb6nL96L33XdM/ghVnsF
-	 0cjf6BOGs7povjt8mLhXnzXFUUFNRDiztnwG8xcIprWjtxozouPDKfqv7tiMKfHfKL
-	 Y1uPYMQjpQL7g==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6a64QVA
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so21396f8f.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:06:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796745989; x=1797350789; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JaJ42Hugw5gmjDBZVCnb9e6NFDtsmpX0rapngF9KxhU=;
+        b=L6a64QVAmw8ukVG8uLgr0wdg0ceIS/t+DBp10z8ZsRgcPNlPwphhKtjsEa6u2DBYKS
+         cP5Xn0k8Sj0dONPIS7ith8cNFF54Dl7CUdFQsSfHoWVetm6BuJnuU8WHWYvZtdQ609Nm
+         hKCdtsQfdiT2kBa4R1DnZWtpHUBoXw/mLeCSf6bVjUyGgCuXmeN8Tea22V/k94vQlpIE
+         iuzHs+LRWuHeqx+Ebb89KS/KK2JYu9h/XojFBIkIt6/uGq5Tr8vOH1Hhw+iCTahXF9DF
+         AnfBhPJ1I6vd4NbdOWd9KP7MJweETwbJhyz7RSrvdALZsFbcXl52r6t+1QmZAybR2VMr
+         s2RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745989; x=1797350789;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JaJ42Hugw5gmjDBZVCnb9e6NFDtsmpX0rapngF9KxhU=;
+        b=UhAtHD7my/UO7aKOZCikIkZYw+isFSNrtozlHyIRCsqhiXUK84mlZpMOjOzNoJKETa
+         NsIn7SP06sWkpeNDKa6hLflTGludPfnyqMBUV0sUOg38LhATWDnWHh6dJwJLQ63VpSkt
+         9NrayKu/Fu0NAUmttocAmw+ufWmUPqgH84A6xSGRrMabSDMrQs9GpZwUuf3y3JTZFn6k
+         rhdRKKYGtdTuBlRp9ZmIAENma9++ZbySs2yzpnyREr5BxlGoqV9E4sAvUk6GHPqncFIo
+         MCVDZ5tLqaOOxp/JihzivjXWe1kqe+wDXhwUQqYx8+mQsVTY3/csW19FM1JFykRSol7k
+         uq7A==
+X-Forwarded-Encrypted: i=1; AL+hErH83oRjA1zI2KAn4l7GOimmDOeNTwWQLtnnk+UNJ/FmUcHLce/Kc/tftGbVjTzqdjBVwD0Em8sBUKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFy9xFFsbx3VObHjEPEHsJlNyj91lBE5DVgl/0AX4pA/DnBtON1
+	jUZGyDH0NADyscemq7IWGAdomQouoSVXze2Lzd1CCaN0GD+3oPg2PuR7
+X-Gm-Gg: AZFdTZfXBG3d6k/wNFTAzQy1gxE7IVJHpwj7Su+EZ/UehQykvqHbRsHIRODuS/xSUIb
+	HbVJ/XaZOJtvJMHvDpe87LagKEd1IAe54MuPJbXsnYFKpDY+6tJQcpLX6Vq5fF3qmQucbSf0q/1
+	DLKoTX8LHlOUaj547ZTFtD7ODePc/10oYchyuD/WnInYjD/oBXrAayMFnybUray/FkVWPZMCKED
+	Z/oefWhX/wMQDHqXIjddw8FDc1fYIhv8T2LZGKpIFzNdSCobte65Ntl6TLc3N+1ijZo+uOavvVe
+	Q4bvxLeP4LPXb0bIg8cLuqK4UV8JB0Pe0aBe2oGaCJp1PYWrtOCSDqcWb1eBqu7zECwfr/qUoYI
+	Inb7dEzoaLdxUemMzRllruW8lUsW307k3TROhfYr4+/Iwfskalup3t+cYl4ER0ZdcgWEp9//KY1
+	8MLRXMkKUkHyig7MU2Kmx+achIEa5OdbYCHsppxSaeDGhKWZJIj69/DY66ujnL8uE66+fZ6LUPv
+	ab1bYmLNYfff0nXwgiNea0IuFSe6iYwffy5LcoeUj7b4Yhp4wqJc/nOTW3Pf2z7iU9UQa2jvTo3
+	CoH7b3FkMs81PV50pvG7uMOoOspkCslaOrLY2kyMuaqmBYojF/kqf+Tw+/Mexs59zROS9CfF+DV
+	Lmi4PUqgeU/Rcmo6WeZlMAr/l2GGT4YP1oJnvuFldRpYl8fg9JfPkT4ASe0gQQvRTW1cNndcCNe
+	NcmfEq44SVGGs2Iwxku7m2mAe4P9RUqzP7shhTpnI=
+X-Received: by 2002:a5d:5e8a:0:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4dc77566438mr9787603f8f.14.1796745989236;
+        Tue, 08 Dec 2026 08:06:29 -0800 (PST)
+Received: from Mac.localdomain ([188.121.20.5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm32739960f8f.11.2026.12.08.08.06.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 08:06:28 -0800 (PST)
+From: Mateusz Sikora <ms1qaz@gmail.com>
+To: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Oliver Neukum <oneukum@suse.com>,
 	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
 	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH 16/19] driver core: Add a compatibility API for manual driver attachment
-Date: Tue,  8 Dec 2026 18:01:26 +0200
-Message-ID: <20261208-usb-fixes-v1-16-61674379a6f3@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+	Mateusz Sikora <ms1qaz@gmail.com>
+Subject: [PATCH v3 1/5] USB: core: add helpers to kill and poison several urbs at once
+Date: Tue,  8 Dec 2026 17:06:22 +0100
+Message-ID: <20261208160626.17200-2-ms1qaz@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208160626.17200-1-ms1qaz@gmail.com>
+References: <20261208160626.17200-1-ms1qaz@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -91,338 +103,152 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-From: Leon Romanovsky <leonro@nvidia.com>
+Drivers that keep several urbs queued, such as cdc-acm with its 16
+read urbs, kill or poison them one at a time. usb_kill_urb() and
+usb_poison_urb() wait for the host controller to give back each urb
+before the next one is cancelled, so stopping them takes one round
+trip per urb, which on OHCI is a 1 ms frame each.
 
-Manual attachment can race normal probing and removal, releasing another
-probe's resources. Callers cannot always acquire the device mutex under
-subsystem locks.
+Add usb_kill_urbs() and usb_poison_urbs(), which block all urbs in an
+array, unlink them all with -ENOENT as usb_kill_urb() does, and only
+then wait for each of them, so that the host controller can give them
+back together. Blocking first keeps an urb that completes while the
+others are being unlinked from being resubmitted and then waited for on
+its own. usb_kill_urbs() unblocks the urbs only once all of them are
+idle.
 
-Add device_driver_attach_unrestricted() with a binding mutex shared by
-attachment, removal and deletion. Trylock it to reject competing
-transactions. Supplier-status reads must avoid sysfs lock inversion and
-private-state access after registration failure.
+The following patches use the helpers in cdc-acm and usb-serial.
 
-This compatibility API must not be used in any new code: it prevents use
-of the device trust authorization infrastructure. New code must use
-device_driver_attach().
+This patch and its description were drafted with an AI assistant
+(Claude) and reviewed and tested by me.
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+Suggested-by: Oliver Neukum <oneukum@suse.com>
+Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
 ---
- drivers/base/base.h    |   3 ++
- drivers/base/core.c    |  32 +++++++++++---
- drivers/base/dd.c      | 117 +++++++++++++++++++++++++++++++++++++++++++------
- include/linux/device.h |   2 +
- 4 files changed, 134 insertions(+), 20 deletions(-)
+ Documentation/driver-api/usb/URB.rst |  9 ++++
+ drivers/usb/core/urb.c               | 73 ++++++++++++++++++++++++++++
+ include/linux/usb.h                  |  2 +
+ 3 files changed, 84 insertions(+)
 
-diff --git a/drivers/base/base.h b/drivers/base/base.h
-index 866b2beb6baa..61f49fc142f4 100644
---- a/drivers/base/base.h
-+++ b/drivers/base/base.h
-@@ -105,6 +105,7 @@ struct driver_private {
-  *			   dev_err_probe() for later retrieval via debugfs
-  * @device: pointer back to the struct device that this structure is
-  *	    associated with.
-+ * @driver_lock: serializes binding and removal, including compatibility attach
-  * @dead: This device is currently either in the process of or has been
-  *	  removed from the system. Any asynchronous events scheduled for this
-  *	  device should exit without taking any action.
-@@ -121,6 +122,8 @@ struct device_private {
- 	const struct device_driver *async_driver;
- 	char *deferred_probe_reason;
- 	struct device *device;
-+	/* Taken after the device mutex, except by compatibility attach. */
-+	struct mutex driver_lock;
- 	u8 dead:1;
- };
- #define to_device_private_parent(obj)	\
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d4a0..92d25bf4f863 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1315,13 +1315,23 @@ static ssize_t waiting_for_supplier_show(struct device *dev,
- 					 const struct device_attribute *attr,
- 					 char *buf)
- {
-+	struct kernfs_node *kn;
-+	ssize_t ret = -ENODEV;
- 	bool val;
+diff --git a/Documentation/driver-api/usb/URB.rst b/Documentation/driver-api/usb/URB.rst
+index a182c0f5e..f4c306652 100644
+--- a/Documentation/driver-api/usb/URB.rst
++++ b/Documentation/driver-api/usb/URB.rst
+@@ -185,6 +185,15 @@ that if the completion handler or anyone else tries to resubmit it
+ they will get a ``-EPERM`` error.  Thus you can be sure that when
+ :c:func:`usb_kill_urb` returns, the URB is totally idle.
  
-+	kn = sysfs_break_active_protection(&dev->kobj, &attr->attr);
-+	if (!kn)
-+		return -ENODEV;
++To cancel several URBs at once, for example all the bulk-in URBs a driver
++keeps queued, call :c:func:`usb_kill_urbs` on an array of them::
 +
- 	device_lock(dev);
--	scoped_guard(mutex, &fwnode_link_lock)
--		val = !!fwnode_links_check_suppliers(dev->fwnode);
-+	if (dev_ready_to_probe(dev) && !dev->p->dead) {
-+		scoped_guard(mutex, &fwnode_link_lock)
-+			val = !!fwnode_links_check_suppliers(dev->fwnode);
-+		ret = sysfs_emit(buf, "%u\n", val);
-+	}
- 	device_unlock(dev);
--	return sysfs_emit(buf, "%u\n", val);
-+	sysfs_unbreak_active_protection(kn);
-+	return ret;
- }
- static const DEVICE_ATTR_RO(waiting_for_supplier);
- 
-@@ -3609,6 +3619,9 @@ static int device_private_init(struct device *dev)
- 	if (!dev->p)
- 		return -ENOMEM;
- 	dev->p->device = dev;
-+	mutex_init(&dev->p->driver_lock);
-+	/* Driver callbacks can bind or unbind child devices. */
-+	lockdep_set_novalidate_class(&dev->p->driver_lock);
- 	klist_init(&dev->p->klist_children, klist_children_get,
- 		   klist_children_put);
- 	INIT_LIST_HEAD(&dev->p->deferred_probe);
-@@ -3889,6 +3902,8 @@ EXPORT_SYMBOL_GPL(put_device);
- 
- bool kill_device(struct device *dev)
- {
-+	bool killed = false;
++	void usb_kill_urbs(struct urb **urbs, unsigned int count)
 +
- 	/*
- 	 * Require the device lock and set the "dead" flag to guarantee that
- 	 * the update behavior is consistent with the other bitfields near
-@@ -3898,10 +3913,13 @@ bool kill_device(struct device *dev)
- 	 */
- 	device_lock_assert(dev);
- 
--	if (dev->p->dead)
--		return false;
--	dev->p->dead = true;
--	return true;
-+	mutex_lock(&dev->p->driver_lock);
-+	if (!dev->p->dead) {
-+		dev->p->dead = true;
-+		killed = true;
-+	}
-+	mutex_unlock(&dev->p->driver_lock);
-+	return killed;
++It blocks and unlinks all of them before waiting for any, so that the host
++controller can give them back together instead of one after another.
++:c:func:`usb_poison_urbs` does the same for :c:func:`usb_poison_urb`.
++
+ There is a lifetime issue to consider.  An URB may complete at any
+ time, and the completion handler may free the URB.  If this happens
+ while :c:func:`usb_unlink_urb` or :c:func:`usb_kill_urb` is running, it will
+diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
+index ae0d61b50..5cb31a7bd 100644
+--- a/drivers/usb/core/urb.c
++++ b/drivers/usb/core/urb.c
+@@ -806,6 +806,79 @@ void usb_block_urb(struct urb *urb)
  }
- EXPORT_SYMBOL_GPL(kill_device);
+ EXPORT_SYMBOL_GPL(usb_block_urb);
  
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 52123251965d..6ac1486b9fbb 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -526,6 +526,21 @@ static void driver_sysfs_remove(struct device *dev)
- 	}
- }
- 
-+static int __device_bind_driver(struct device *dev)
++static void usb_stop_urbs(struct urb **urbs, unsigned int count, bool poison)
 +{
-+	int ret;
++	unsigned int i;
 +
-+	ret = driver_sysfs_add(dev);
-+	if (ret) {
-+		bus_notify(dev, BUS_NOTIFY_DRIVER_NOT_BOUND);
-+		return ret;
++	might_sleep();
++
++	for (i = 0; i < count; i++)
++		usb_block_urb(urbs[i]);
++	/*
++	 * Order the writes of urb->reject above before the reads of
++	 * urb->use_count below, as in usb_kill_urb().
++	 */
++	smp_mb__after_atomic();
++
++	for (i = 0; i < count; i++) {
++		struct urb *urb = urbs[i];
++
++		if (urb && urb->dev && urb->ep)
++			usb_hcd_unlink_urb(urb, -ENOENT);
 +	}
 +
-+	device_links_force_bind(dev);
-+	driver_bound(dev);
-+	return 0;
-+}
++	for (i = 0; i < count; i++)
++		usb_kill_urb(urbs[i]);
 +
- /**
-  * device_bind_driver - bind a driver to one device.
-  * @dev: device.
-@@ -545,16 +560,85 @@ int device_bind_driver(struct device *dev)
- {
- 	int ret;
- 
--	ret = driver_sysfs_add(dev);
--	if (!ret) {
--		device_links_force_bind(dev);
--		driver_bound(dev);
-+	mutex_lock(&dev->p->driver_lock);
-+	ret = __device_bind_driver(dev);
-+	mutex_unlock(&dev->p->driver_lock);
-+	return ret;
++	if (!poison) {
++		for (i = 0; i < count; i++)
++			usb_unblock_urb(urbs[i]);
++	}
 +}
-+EXPORT_SYMBOL_GPL(device_bind_driver);
 +
 +/**
-+ * device_driver_attach_unrestricted - attach a driver using subsystem serialization
-+ * @drv: driver to attach
-+ * @dev: device to attach it to
++ * usb_kill_urbs - cancel several transfer requests and wait for them to finish
++ * @urbs: array of pointers to URBs describing previously submitted requests,
++ *	entries may be NULL
++ * @count: number of entries in @urbs
 + *
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
++ * This routine does what usb_kill_urb() does for each URB, but it blocks
++ * and unlinks all of them before waiting for any, so that the host
++ * controller can give them back together instead of one after another.
 + *
-+ * Callers must provide their subsystem's existing manual-binding
-+ * serialization. This function does not acquire device or parent locks.
-+ * Binding and removal are serialized separately; an overlapping transaction
-+ * returns -EBUSY instead of waiting under the caller's subsystem locks.
-+ * It calls the bus or driver probe callback and publishes the binding without
-+ * performing the normal driver-core DMA, pinctrl or power-domain setup.
++ * When the routine returns, all completion handlers will have finished
++ * and the URBs will be totally idle and available for reuse.
 + *
-+ * Return: 0 on success, -EAGAIN if registration or probing must be retried,
-+ * or another negative error before binding.
++ * The same restrictions apply as for usb_kill_urb().
 + */
-+int device_driver_attach_unrestricted(const struct device_driver *drv,
-+				      struct device *dev)
++void usb_kill_urbs(struct urb **urbs, unsigned int count)
 +{
-+	int ret;
++	usb_stop_urbs(urbs, count, false);
++}
++EXPORT_SYMBOL_GPL(usb_kill_urbs);
 +
-+	if (!device_is_registered(dev))
-+		return -ENODEV;
-+	if (!mutex_trylock(&dev->p->driver_lock))
-+		return -EBUSY;
-+	if (dev->p->dead) {
-+		ret = -ENODEV;
-+		goto unlock;
- 	}
-+	if (!dev_ready_to_probe(dev)) {
-+		ret = -EAGAIN;
-+		goto unlock;
-+	}
-+	if (dev->driver) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
++/**
++ * usb_poison_urbs - reliably kill several transfer requests
++ * @urbs: array of pointers to URBs describing previously submitted requests,
++ *	entries may be NULL
++ * @count: number of entries in @urbs
++ *
++ * This routine does what usb_poison_urb() does for each URB, but it blocks
++ * and unlinks all of them before waiting for any, so that the host
++ * controller can give them back together instead of one after another.
++ *
++ * When the routine returns, all completion handlers will have finished
++ * and the URBs will be totally idle, and attempts to resubmit them will
++ * fail with error -EPERM until usb_unpoison_urb() is called for each.
++ *
++ * The same restrictions apply as for usb_poison_urb().
++ */
++void usb_poison_urbs(struct urb **urbs, unsigned int count)
++{
++	usb_stop_urbs(urbs, count, true);
++}
++EXPORT_SYMBOL_GPL(usb_poison_urbs);
 +
-+	device_set_driver(dev, drv);
-+	if (dev->bus->probe)
-+		ret = dev->bus->probe(dev);
- 	else
--		bus_notify(dev, BUS_NOTIFY_DRIVER_NOT_BOUND);
-+		ret = drv->probe(dev);
-+	if (ret)
-+		goto clear_driver;
-+
-+	ret = __device_bind_driver(dev);
-+	if (ret)
-+		goto bus_remove;
-+
-+	mutex_unlock(&dev->p->driver_lock);
-+	return 0;
-+
-+bus_remove:
-+	if (dev->bus->remove)
-+		dev->bus->remove(dev);
-+	else
-+		drv->remove(dev);
-+clear_driver:
-+	devres_release_all(dev);
-+	device_set_driver(dev, NULL);
-+	dev_set_drvdata(dev, NULL);
-+	if (ret == -EPROBE_DEFER)
-+		ret = -EAGAIN;
-+unlock:
-+	mutex_unlock(&dev->p->driver_lock);
- 	return ret;
- }
--EXPORT_SYMBOL_GPL(device_bind_driver);
-+EXPORT_SYMBOL_GPL(device_driver_attach_unrestricted);
- 
- static atomic_t probe_count = ATOMIC_INIT(0);
- static DECLARE_WAIT_QUEUE_HEAD(probe_waitqueue);
-@@ -1035,15 +1119,15 @@ static int __device_attach_driver(struct device_driver *drv, void *_data)
-  * @dev: Device we will update driver info for
-  * @parent: Parent device. Needed if the device type requires parent lock
-  *
-- * This function will take the required locks for manipulating dev->drv.
-- * Normally this will just be the @dev lock, but when called for a USB
-- * interface, @parent lock will be held as well.
-+ * Take the device lock and binding lock, together with the parent lock
-+ * when the device type requires it.
-  */
- static void __device_driver_lock(struct device *dev, struct device *parent)
- {
- 	if (dev->type && dev->type->need_parent_lock && parent)
- 		device_lock(parent);
- 	device_lock(dev);
-+	mutex_lock(&dev->p->driver_lock);
- }
- 
- /*
-@@ -1051,12 +1135,12 @@ static void __device_driver_lock(struct device *dev, struct device *parent)
-  * @dev: Device we will update driver info for
-  * @parent: Parent device. Needed if the device type requires parent lock
-  *
-- * This function will release the required locks for manipulating dev->drv.
-- * Normally this will just be the @dev lock, but when called for a
-- * USB interface, @parent lock will be released as well.
-+ * Release the binding and device locks, together with the parent lock
-+ * when the device type requires it.
-  */
- static void __device_driver_unlock(struct device *dev, struct device *parent)
- {
-+	mutex_unlock(&dev->p->driver_lock);
- 	device_unlock(dev);
- 	if (dev->type && dev->type->need_parent_lock && parent)
- 		device_unlock(parent);
-@@ -1104,6 +1188,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 	bool async = false;
- 
- 	device_lock(dev);
-+	mutex_lock(&dev->p->driver_lock);
- 	if (dev->p->dead) {
- 		goto out_unlock;
- 	} else if (dev->driver) {
-@@ -1111,7 +1196,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			ret = 1;
- 			goto out_unlock;
- 		}
--		ret = device_bind_driver(dev);
-+		ret = __device_bind_driver(dev);
- 		if (ret == 0)
- 			ret = 1;
- 		else {
-@@ -1149,6 +1234,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			pm_runtime_put(dev->parent);
- 	}
- out_unlock:
-+	mutex_unlock(&dev->p->driver_lock);
- 	device_unlock(dev);
- 	if (async && !async_schedule_dev_nocall(__device_attach_async_helper, dev)) {
- 		put_device(dev);
-@@ -1285,11 +1371,13 @@ static int __driver_attach(struct device *dev, void *data)
- 		 */
- 		dev_dbg(dev, "probing driver %s asynchronously\n", drv->name);
- 		device_lock(dev);
-+		mutex_lock(&dev->p->driver_lock);
- 		if (!dev->driver && !dev->p->async_driver) {
- 			get_device(dev);
- 			dev->p->async_driver = drv;
- 			async = true;
- 		}
-+		mutex_unlock(&dev->p->driver_lock);
- 		device_unlock(dev);
- 		if (async)
- 			async_schedule_dev(__driver_attach_async_helper, dev);
-@@ -1374,6 +1462,9 @@ void device_release_driver_internal(struct device *dev,
- 				    const struct device_driver *drv,
- 				    struct device *parent)
- {
-+	if (!dev->p)
-+		return;
-+
- 	__device_driver_lock(dev, parent);
- 
- 	if (!drv || drv == dev->driver)
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 429e39f647cf..5433b2609ab3 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -1314,6 +1314,8 @@ static inline void *dev_get_platdata(const struct device *dev)
-  */
- int __must_check device_driver_attach(const struct device_driver *drv,
- 				      struct device *dev);
-+int __must_check device_driver_attach_unrestricted(
-+	const struct device_driver *drv, struct device *dev);
- int __must_check device_bind_driver(struct device *dev);
- void device_release_driver(struct device *dev);
- int  __must_check device_attach(struct device *dev);
-
+ /**
+  * usb_kill_anchored_urbs - kill all URBs associated with an anchor
+  * @anchor: anchor the requests are bound to
+diff --git a/include/linux/usb.h b/include/linux/usb.h
+index 825f03b29..98d701d07 100644
+--- a/include/linux/usb.h
++++ b/include/linux/usb.h
+@@ -1816,6 +1816,8 @@ extern void usb_kill_urb(struct urb *urb);
+ extern void usb_poison_urb(struct urb *urb);
+ extern void usb_unpoison_urb(struct urb *urb);
+ extern void usb_block_urb(struct urb *urb);
++extern void usb_kill_urbs(struct urb **urbs, unsigned int count);
++extern void usb_poison_urbs(struct urb **urbs, unsigned int count);
+ extern void usb_kill_anchored_urbs(struct usb_anchor *anchor);
+ extern void usb_poison_anchored_urbs(struct usb_anchor *anchor);
+ extern void usb_unpoison_anchored_urbs(struct usb_anchor *anchor);
 -- 
-2.56.1
+2.54.0 (Apple Git-157)
 
