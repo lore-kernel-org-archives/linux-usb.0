@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763839;
-	b=FQO2TM4/cCdgDocMQPSIL3/aNMsh1yDnqY3MVg7O2yQWBd3/DSDdLmXv0tH8s0H5UKST
-	 CIRrSuIlGX/HmkWXjShzygPyVnPln/xf504RRK9Z5NFVQukLDRX3XvRkR7eUIzkONTxxD
-	 kkLjEtkHfGhrUBqqz7U1tf8qnmooomlBMYAgcfrSbpS+3wFk/zjHh7TE1J4lPo2PrN+16
-	 tACm1tragUolud2BXC5yC1cR0dsnxtmQjTXJ0PRHUE0QQCr/aIXcuL2+liSO1rEjY9Mz/
-	 JNZVuhM47GxpYpvo8Oluoq3EosKWbxPvZ7y7GZ97oTdUnlQMG5eZIVkm79mfn8F9AlA==
+	t=1796764687;
+	b=BOs2n/7aZkzeHNRBQxHZhS6bX0xb8+NTlIqH2TrRGhM1yHgm/V7XZOqWgLRwmgxapztb
+	 Zaye82ljGmw8JZB6iqvViRnxycpy/18uUTdV/ksb5tN4QrGNwx6er6KngxI1cdsYBml2u
+	 YEjv/YBpXpKvN4zwRYPGqeFFxil8wRyNRsewKFWBRjAwfdxQhSgHUd+oQEuGVg/2HEFFI
+	 g39f8DzE4FvMO09Wwc/AVW8PIadrr4i3xiELgBo6skPeRk2y9KILLaGqRxaVaB271RSq7
+	 MZhiTXXduG10SFDH+k8dP9O1pzREIw185TGxrTFMHcAGV4Bj54jlJ2Z+AAwIK4/ZC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
-	b=H+34OuGO1wLKhbs6hX5W6zTd5etNCyYfYCBq2lLj+NqUf19TcJ5XsyNlWEzrlRisHjXC
-	 oLxZBQQR3bnBCcpWZakGWC9X0s+KBv2XjS73qBgGtdfLVaO7fmMrhUmPLbxYrSe+zVo73
-	 jdpP9Xa/Hz8i5macvSsywrfaUg+Vkmw198k8L6rgRTXVCP6SCe9kZ79mGJI8SbORjooPz
-	 yG3un6WwE6fdy/3T3x3w67GpvrISmBivyWQG4gmxqviAvql1B4mShL3x/hnOcx4EuhWrO
-	 SCJuI6tDEklU3/aXJAeKTn27VkVJhC0VolhwoOp0ynKCnoTsRRm+q4GIORAVEm3npgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764687;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=bh27L4EE43ohx9MDqWvrmN4yCR6MWyOzU+MFVR/Q1pk=;
+	b=SeFHurw9cvOACaVkqV8zS0SCIcP1POKUryFqlkYflBjCbKawODpbwtcFi3Jj0etRUaXS
+	 NTsI3+l3naY/LUlCV8PJfA/gGfNd+BNV6DZynnG0eq24HsXKJ6IZ+RVwSpv/c72KZOnUS
+	 x4bU52jFNbANzjWjp7qJKrveDI2mvH5iCHDzqS/6AIoErwK8ISKYqxjYFddQLdZx/kftW
+	 0uQnYjRvIHEYdKeUWRy07Lsa2RICGjynJHkaJKqOKizJVw+pgwZOHecOAPdlQrEifmU9t
+	 6ORhu6JMKRBz5Lk29Od9WarVaQH+WedLrsNMqHNfwSy/YYvjjtw7rEc01dFQKWW+xUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=H7esLkkz;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=OS0ek5Jd;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CB8606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 21:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D4E606A32D;
+	Tue,  8 Dec 2026 21:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D4E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=H7esLkkz
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-86288992de5so184272a34.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 13:03:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796763832; x=1797368632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
-        b=H7esLkkzLa+ufmF8xSUHmXd8X/+S0zvjhEbs/RsflkDFJby6PVmNy1WKEl9rAL4G8q
-         BATgzGfIk/6X5Bt6zh8ItNB5CP62GWDq4b/Fw5Mfx0J2q1oEAMDFiikJ+QdpU6AKqYuj
-         mWT5SANuVzIxtm5uw/fRLT4QXufXS0fMuC0jA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763832; x=1797368632;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CmrPZKhPA3bsXxW4/WuQH8rwTAzPRA5D9dK/K/6c7Bk=;
-        b=U2+Ktv6f61sDEHma1VCjqMDIXD93RoVvD2xl6P4d0BYjKpKSOub4AIRASOpBNLlejR
-         G4VWhFxjipp7JGvbkWRT6kJRhBy526TOBsCYHhCjk5LYwy4eKDxe4RSsgow8m5Y7ecDf
-         DS+HSwZd/opF6mX7lWzsQSLNKUtWg5zDhxxeCxP0CAviIf9ZzxamRnRRoxejlxOrs5ya
-         klBIqlhKdXecnd9MggMdoh/hkjz3GSChM7PfYID66/whmyVqhPVlwAEMZt/UCB2kwGrm
-         X2ceQuVtQ8Lf6AQeCr7TRHMN+2+Yc0vlw1xrdQ9jgAjlRr/tRCHbg3LvSjZR/SzaszG4
-         M/bw==
-X-Gm-Message-State: APuU4Z+GMq7j+tmhfzDLyjQU3FEVDa82YPSh6Yz35/SFqEPG+qpV3/2I
-	QvSD/iI5tsjlAdlhg1vYYpQei7z16Rs0jwqSuyfdOnzZ+IuKb/olCvjniCYbBTh9lZQ=
-X-Gm-Gg: AZFdTZd9s/CLvO7sq0FJx2LGDhSVx2M8Gmqj4wbQwCujoIjf384Bz73mxC8uuTX44qr
-	Iapmp0JOXOV7jET0qHCANE7zir9uJYOy4EK6345wikzGv7GaLktnjcxX79Qq8t6RLpYyCTmJF7T
-	dOlN/whF6/vGHfy4Id50IDRGyA1d5trM3/W/NoSno33HvTVthvsJM9QE4Omhx5Ildn4nf+Gt5qh
-	okcDArBxBiGaGyaiKfAYtedr2Pt2IExiN6w7NXMP4A3kn1dkDLe2GE7U8pyaz933OUYMHiIPN3S
-	Dd9t7Sti0CVqmsMnG4fLFYYSwTV1Xf6o13KHtitDq7oyqVh0HH2jPlhDKghlOcviYyz0I2A0Rvk
-	G4FwPzYPeQHbs9xzKCDJjkv+F61CLi86lHbjxSIrJBOaI3hVbQEHHFny5uT83sSzGcDF95zMDPC
-	HJEIbYnQJTJeOLLm1g5cBzXcz+6nA4AuZVCUqjMU7Qo65seTXnFE74ONaytmLEFYPso6wCqY+4o
-	drCAYpQ42QouAa/iFpHakLWv0kKKVae/hXE09t7rDTKTIAOOp1UDAFBjeE+WJZe8s+NPDtwSZFP
-	gy9PCRETcbYYAB/xKg8ZcedE2BQlZuaLEAs3Qw==
-X-Received: by 2002:a05:6830:71a8:b0:863:43a6:244d with SMTP id 46e09a7af769-8643c40cff0mr254737a34.5.1796763832398;
-        Tue, 08 Dec 2026 13:03:52 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d951cb3sm216811a34.11.2026.12.08.13.03.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 13:03:51 -0800 (PST)
-Message-ID: <f64f4417-c930-46c0-b41b-54bd41971962@linuxfoundation.org>
-Date: Tue, 8 Dec 2026 14:03:50 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=OS0ek5Jd
+Received: from turing.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id C00B740175;
+	Wed,  9 Dec 2026 08:17:54 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796764675;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bh27L4EE43ohx9MDqWvrmN4yCR6MWyOzU+MFVR/Q1pk=;
+	b=OS0ek5JdRvjqqXQeWVZNlZZdLkZQZdqg78gZQJu5nhvZ8hcUFEkmRreSf65opi1s8VdPN/
+	4cqfK/VWIMaHVAGeO3kt4VmMhRyBaWm6A75Ir8bm4Pbnw0GyLac5zT9acZimKUmboB6/em
+	LZXW5R6BJEfdgf446AZTulbWdz4yPNOOpHrj/JF3gLiZajalKiNEHBR2RM2IA2/YkQA/wk
+	WL3iMgcxLQfNxIELFwNyyf42xF50mpJjx8lLMkGwmLCj5CEnLbkgOjYv5PVcJ7aHeMp0ru
+	ifx1bLAW7Jqlx9QBRLH+YkU+q5r2xq5+w5lYCgUZEfXsLp73jHrZjI/GkrdleQ==
+Message-ID: <632bd6e9e0945284abf2868c14853baf6c6928c5.camel@d-silva.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
+ host nodes
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 08:17:54 +1100
+In-Reply-To: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-6-alastair@d-silva.org>
+	 <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -87,39 +82,51 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usbip: vudc: check ep0->req_queue before
- list_last_entry() in get_gadget_descs()
-To: Ziheng Wei <zihengw03@163.com>,
- Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan
- <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
-References: <20261204031417.1758713-1-zihengw03@163.com>
-Content-Language: en-US
-From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261204031417.1758713-1-zihengw03@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/3/26 20:14, Ziheng Wei wrote:
-> get_gadget_descs() drops udc->lock to invoke udc->driver->setup(),
-> reacquires the lock, and unconditionally calls list_last_entry() on
-> &ep0->req_queue. If setup() did not queue a request or the queue was
-> emptied while the lock was released, list_last_entry() computes an
-> invalid struct vrequest pointer from the list head, leading to memory
-> corruption in list_del() and usb_gadget_giveback_request().
-> 
-> Check list_empty(&ep0->req_queue) after reacquiring udc->lock and return
-> -EPROTO if no request is queued.
-> 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+On Tue, 2026-12-08 at 07:42 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> > + usbphy: phy@4100400 {
+> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
+>=20
+> Following Rob's comment on 1/9, I've prepared a revised binding
+> (not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
+> fallback.
+>=20
+> Your DTSI already provides the bus clock. You mentioned in your reply
+> to 1/9 that you would keep the D1 fallback. The compatible in 5/9
+> doesn't have it yet, so could you add it in your next revision?
+>=20
+> =C2=A0=C2=A0=C2=A0 compatible =3D "allwinner,sun60i-a733-usb-phy",
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 "allwinner,sun20i-d1-usb-phy";
+>=20
+> I checked the A7Z and A7S DTBs against the revised binding on top of
+> Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
+> added, and both fail without it. This was a host check only.
+>=20
+> The bus clock part of the revised binding follows your 1/9. Would you
+> be happy to be credited with Co-developed-by for it? If so, could you
+> also confirm your Signed-off-by?
+>=20
+> Thanks,
+> Vinicius
 
-What happens without this fix? How did you reproduce this? Also
-compile testing isn't testing. :(
+Hi Vinicius,
 
-Sorry - I won't take this patch.
+Yes, I will include both the `allwinner,sun20i-d1-usb-phy` fallback and
+the `bus` (`CLK_BUS_OTG`) clock in v3 of the DTSI patch.
 
-thanks,
--- Shuah
+I am happy with `Co-developed-by:` for the bus clock binding change:
+
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+
+Once you post v3, I can test it on the OrangePi 4 Pro and send a
+Tested-by.
+
+Cheers,
+
+--=C2=A0
+Alastair D'Silva
+
