@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769042;
-	b=tS33XdBPdMeaPT81jNB+g+Q+uyLico32kWmMNwo0EXP1T81+h43uRIeCoiXXXHxAqTTx
-	 bbYQZOq0sTys98gh6f6QfIpf4aJgK/NWewsJremBYoi6jS1+u0tlF4u6DCqqZY61QTL3v
-	 qLkl8PR8qf0802x9hBZCqLuK1lwtthT3nBAzxBbS8W3AFPkd3P6o/B8WRYlLvSymOzbDo
-	 sFNo5CV6MBv0jcOcu+1i4+9p5rtXhj3E6svLpHJmmV54JihBGO3bNpDy4T3fhhTnrWl3C
-	 u488kmkhiLtOya1WFDXkfrwTK27F3KI8CiOt7mHFaWzpFCKv1pkoYtQOI/NQn/nMq8A==
+	t=1796769689;
+	b=ynFD3F9/COvAH5iUE3fBUuYIAUjefOPCqJ7SIDe4IUKU8B9L09JnQzruCKOVVPimNxDB
+	 GB7ThNmRPfJeu8yGPGVb0fQx0eUvpYGBHfNCSrkr40iK5DHx7Nf21trcbKw+VWni84O14
+	 01CY7ElddLsQ619cg99uQ0uNfzExZBYu5wtCg8WSxJi0mYLF6FaRKaRWrh2zK9fmb3+pw
+	 rF6jicbiNCVINo//HmjHh883tE94d4YjJhxWO1nk/byF1RpUAPBFrNtjbZtMpD3hk3I7W
+	 rZJpax+2ykVv5hDQ81eUvGJGCl3W9uOsdsntkf+PciO+fw/f9/joWebL4qDKwzVjNHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j2QMzIjJK+w0c54m7Ls0GLMVXXh+PSsU1d72Omced5c=;
-	b=xCWTgNDzHHGkx1MQ2jne/YibobXS9mqJZifTLO8Yz0YnksMr0zPwkWEGAeFuTcFUjpdP
-	 7nW4GW3pvMRkccpRI6l+HU7Th41veeTBCZKtHvGzVbBTjI81l+sidUoadc5guu1ru9PMv
-	 7bVu5pY2bon4cLEQZfwTSgWLwP30Z+gRYEgLjERPvHPYfvHG9bfbo2SrvOr2iZcMlq593
-	 AjlKS1XoH5fdOnSrgUilvnvx2aTwjtiKHQFSdlfKxWqTrHWRLD9alZpl13lQgOZvaRuCZ
-	 RQV332xrmYL8ehbbLkSsgUZVF6mSraSYaml/RAd66vUTRA9p6oocLI90NHqvZbf5gvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769689;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=28bE5vbr+/rxlX17Rn7+XkS9z9T8gd73Z6MUApxWZNU=;
+	b=03YX3dMphF57BZ2bAHaBLGy2y1n32I179eR/T850vLG5yd4X2t0elHH0EwB6LEVBwjvW
+	 P+IFqwrViaRml28gJ/e8DI0WQMANLwUwG8f+q7a37aLM4xClv3gAKuA0PrcB0RJeHgI4x
+	 jMMD7NVl9s1mEZyRM1iunh+mAI07b+RrP/5gdkeHMQMQl0ztirzRKww2hf2aYWFxtRcB4
+	 cxSuBY/pKd816mLi5yvq3BUiPr45L32QtX9XEBr/QD0A1Qc3ZHfkrqx96yYlVirumZmnJ
+	 CCRG41OIMWMMgokV2YHFlhsCH354DYaDxq+4e4xYNeoyxRvgLfWNiL2Gs+8z2So4MAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BMJGuVeX;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4GXINDw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5F5606A32F
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 22:30:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5F5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B778606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 22:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BMJGuVeX
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f07a960666so1249095ad.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 14:30:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796769041; x=1797373841; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j2QMzIjJK+w0c54m7Ls0GLMVXXh+PSsU1d72Omced5c=;
-        b=BMJGuVeXg5SEJ445+LPQBAw1k8mq2DdN4e9DKkBK2tLVLaYuFMxN3gvUl9BYKrnm02
-         qWr7IP7gtpTAZTHnni6olrk2YMt1jVx1T8fxBoNPk5ZzeXIPFbSjNySUUxz78jdfWciD
-         +jIyUOriHLH5EEbFa/L/4UqAiqUkvab/gJBGSsL8sqVGJxv4+3EF1Ydmzv9CURA8MJMp
-         MU03G4DxC+ToGRTn0sSRrwo9YfgsHPCmNtShMoMyaZcJxAam/s8V1TU4IJluAfU7eGo+
-         PdAzZFAXxQmCaOQioz4n8PNW9f1ydgXv6sbc8OTN2GwS2GmTh1lmtd7AY4dOA+stBYo+
-         XrQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796769041; x=1797373841;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j2QMzIjJK+w0c54m7Ls0GLMVXXh+PSsU1d72Omced5c=;
-        b=sGLqS7e/MteSkQpQGsCmIA6p8UqZWxkDI02FbY6w5U0fb5LHvvcXEo8wtGM6xlpLaw
-         AnhEf6twS1l53L9Rncu6NnjCwrJd/ujH+FfyCrMdqm97BauFIR0WmRCni/U0wLILVcj6
-         CEQBndXgB33BXfDMX6oAWqtGA794KtGarCC8iCMjEZjpFKYGPJJvyBpP/JVA+YcKD0hr
-         GrDfZH5puFLl7cvzwqYIcLBGB1IH7ruDFLz0hMv+JxmEqeq/HyHQwSRrFaMhiIDMfjq/
-         86PVcyQYb7iQwq2cPYCoAzjMB4G4/Qu5npacUZC+Fqh/LRK0jRMXJA+0Y9RQ4BAgMuaI
-         MS5Q==
-X-Forwarded-Encrypted: i=1; AL+hErEgeCCeNb4s7mX3eWCxTt3L7eUQ/LxYkr2oAZvzvFrNfx2uChXtA9OlNaN+YtD68Cv7T0MZ354bxZ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp3D5OEf3iIhQjLuVf5uFF5Ujf0n5q1feg3pNbd7abUh42RqMU
-	kjGKkn8++CYgIe7j57/xrEBrA27c0Pf7qke7E5KWqQaeGkQdKr3Vqt0z
-X-Gm-Gg: AZFdTZevZzncwb8TqzEq/kuxBrSFvp6qlJde6bZv1ZvDljwDFsOxUGVKwb236M2GfaK
-	Cgo2ZyyY5Q0FVDSRDhtFKXXAwKKmiIuimBjivKngh9IJULhHRChlroUxObuU5XwNgjehnqVYzbP
-	IXbsHuinrcSuspSNSDTUEPq7naAVQH5ryOTK2HFiuxIlvwObBvZ+tV2nWuDmhpSVQDwj3WhOQd5
-	yl/n1mh/JVCu1Mr/9v7UWHQdPRgYECEpnap7wGsDwnHxmIEYj2Ec4MTfIrjO3mdzYLdbWoaTBOZ
-	MyYc7hFtWygiUrvzZEgnuUc8tfe1YreyptDzknJHjU/c9smZwwqJ8U1jeYg3yuChGhGXBQdN3vt
-	n377WYe+bmWYkArRWUA+eNS5FQwRBRM9Tvs7NyLLGZgMp6806TgijhRfP/+Q3vYdURhCe1be+pE
-	pGQuOZpX800P9XFEArFbBV+EIYN5FjpzXtqcDI36gEfScYdXTZkicHmYLY1dPpelhr10oRACFS0
-	poafQ4E3FpRGnmw3/XVbEdiHRgSnXdqciGhSGgIQi3ucczTmJQKvFLi5NJWo7inRXt1gW9p1VY7
-	b1OGv9V24WP4H6THSw/zL5DtGV8=
-X-Received: by 2002:a17:903:388d:b0:2f0:345a:25ab with SMTP id d9443c01a7336-2f42c54a1b0mr7022575ad.59.1796769041374;
-        Tue, 08 Dec 2026 14:30:41 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5eb2sm2910665ad.23.2026.12.08.14.30.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 14:30:40 -0800 (PST)
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Minas Harutyunyan <hminas@synopsys.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Felipe Balbi <balbi@ti.com>,
-	Paul Zimmerman <paulz@synopsys.com>,
-	Dinh Nguyen <dinguyen@opensource.altera.com>
-Cc: Inochi Amaoto <inochiama@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yixun Lan <dlan@gentoo.org>,
-	Longbin Li <looong.bin@gmail.com>,
-	stable@vger.kernel.org,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH v3] usb: dwc2: gadget: honor pullup requests in core_connect
-Date: Wed,  9 Dec 2026 06:29:53 +0800
-Message-ID: <20261208222955.23724-1-inochiama@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4GXINDw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD8C1F0092B;
+	Tue,  8 Dec 2026 22:41:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796769689;
+	bh=28bE5vbr+/rxlX17Rn7+XkS9z9T8gd73Z6MUApxWZNU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R4GXINDwuRCV2dbeBLuHGn/8MHSgrYUzL40zYzgNp3SKXM6VW5TSOTxK3lP1Sp4sI
+	 tJzOPpVfAZ9uOsD533CBUAfR8NUakvDGT+Oej+E3teYgOh/5+0VZGebHo7nXVohWUk
+	 FG7z+g+1ItnK7a7RrrZtPTqyFSnaDA8jaka5C2u+YuuoTCcdDemjf5YDLkvP1QIiIz
+	 d1ATTCirveXgBJo/2PTDIfzxl4TQeM+sAaetich6pFX8oh6E8S5HCJTROfwNzjRkD+
+	 Bu1CRoqxy1RfRKYwKOakE+X1l/ob/t0u6Vk769YcyNv6YzT4AMm+18cH7mfx1cVspZ
+	 2qpus3sFZ3dSg==
+Message-ID: <sashiko-outbox-257628@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] usb: dwc2: gadget: honor pullup requests in
+ core_connect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Inochi Amaoto" <inochiama@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261208222955.23724-1-inochiama@gmail.com>
+References: <20261208222955.23724-1-inochiama@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,43 +60,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 22:41:28 +0000
 
-The connector ID work initializes the peripheral controller and calls
-dwc2_hsotg_core_connect() even when no gadget driver has requested a
-connection. After a host-to-device role change, this clears SFTDISCON
-and lets the host enumerate an unconfigured gadget.
-
-Check enabled in the connection helper. So the device will keep
-disconnect until the controller is ready
-
-Fixes: 510ffaa48eac ("usb: dwc2: Initialize the USB core for peripheral mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
----
-Changed from v2:
-- https://lore.kernel.org/linux-usb/20261110070627.217946-1-inochiama@gmail.com
-1. Apply Thinh's tag and add Cc stable tag
-2. Separate from original series as standalone fix.
----
- drivers/usb/dwc2/gadget.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 6c8a9f05fff0..5c8e85493289 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -3664,7 +3664,8 @@ void dwc2_hsotg_core_disconnect(struct dwc2_hsotg *hsotg)
- void dwc2_hsotg_core_connect(struct dwc2_hsotg *hsotg)
- {
- 	/* remove the soft-disconnect and let's go */
--	if (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD))
-+	if (hsotg->enabled &&
-+	    (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD)))
- 		dwc2_clear_bit(hsotg, DCTL, DCTL_SFTDISCON);
- }
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc2: unlocked enabled/op_state race in
+  dwc2_hsotg_core_connect()
 --
-2.56.1
 
+commit 53d5fc4e151570f8183efb2f5de8ae34ae7de0be
+Author: Inochi Amaoto <inochiama@gmail.com>
+
+usb: dwc2: gadget: honor pullup requests in core_connect
+
+This commit adds a check for hsotg->enabled in dwc2_hsotg_core_connect() so
+that DCTL_SFTDISCON is not cleared until a gadget driver has requested a
+pullup.
+
+> diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+> index 7ef704568e090..7209c1cbaed25 100644
+> --- a/drivers/usb/dwc2/gadget.c
+> +++ b/drivers/usb/dwc2/gadget.c
+> @@ -3679,7 +3679,8 @@ void dwc2_hsotg_core_disconnect(struct dwc2_hsotg *=
+hsotg)
+>  void dwc2_hsotg_core_connect(struct dwc2_hsotg *hsotg)
+>  {
+>  	/* remove the soft-disconnect and let's go */
+> -	if (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD))
+> +	if (hsotg->enabled &&
+> +	    (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD)))
+>  		dwc2_clear_bit(hsotg, DCTL, DCTL_SFTDISCON);
+>  }
+
+[Severity: Medium]
+Can this new hsotg->enabled check race with dwc2_hsotg_pullup() and leave
+the gadget stuck disconnected?
+
+Unlike other callers, dwc2_conn_id_status_change() updates hsotg->op_state
+and calls dwc2_hsotg_core_connect() without hsotg->lock.  Meanwhile,
+dwc2_hsotg_pullup() checks hsotg->op_state and writes hsotg->enabled before
+acquiring hsotg->lock:
+
+CPU0 (dwc2_hsotg_pullup)          CPU1 (dwc2_conn_id_status_change)
+hsotg->op_state !=3D OTG_STATE_B_PERIPHERAL
+                                  hsotg->op_state =3D OTG_STATE_B_PERIPHERAL
+                                  spin_lock_irqsave(&hsotg->lock, ...)
+                                  dwc2_hsotg_core_init_disconnected(...)
+                                  spin_unlock_irqrestore(&hsotg->lock, ...)
+                                  dwc2_hsotg_core_connect(hsotg)
+                                    hsotg->enabled =3D=3D 0  <-- skips conn=
+ect
+hsotg->enabled =3D 1
+return 0
+
+After this interleaving, hsotg->enabled is 1 and hsotg->op_state is
+OTG_STATE_B_PERIPHERAL, but DCTL_SFTDISCON remains set so the gadget never
+enumerates.
+
+Because dwc2_conn_id_status_change() calls dwc2_hsotg_core_connect()
+unlocked, it can also observe hsotg->enabled =3D=3D 1 and clear DCTL_SFTDIS=
+CON
+after a concurrent dwc2_hsotg_pullup(gadget, 0) disconnects, reconnecting a
+disabled gadget and racing on the read-modify-write of DCTL.
+
+In addition, hsotg->enabled shares an unsigned int bitfield word in struct
+dwc2_hsotg with connected and remote_wakeup_allowed, which are updated under
+hsotg->lock, so the unlocked write to hsotg->enabled in dwc2_hsotg_pullup()
+can tear concurrent updates to those fields.
+
+Acquiring hsotg->lock in dwc2_hsotg_pullup() before checking hsotg->op_state
+and keeping hsotg->lock held in dwc2_conn_id_status_change() across the
+hsotg->op_state update, dwc2_enable_acg(), and dwc2_hsotg_core_connect()
+would serialize these transitions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208222955.2372=
+4-1-inochiama@gmail.com?part=3D1
