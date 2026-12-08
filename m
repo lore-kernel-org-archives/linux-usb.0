@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758592;
-	b=Ca0ajbWvYDD/jBlciAbVrbM6McH2rjgH+1Hl4x1tLxE4kOmmcWDELYL7ez9C+DwSZ9J3
-	 GHpVeDHFBy69MyWNJjnK/bMcL176JKA5aCH57nk5TM2rMiKe9+oz6RzybfQXYiBkiTe9p
-	 7+7cCYWdRmbuXNoPp+s4u2k/Y+b4gXxfnXf3QlFCHfKxzRJ82hVoUt1h/IReEmquNdmyQ
-	 0FpdwpRtyVDZYs15KBAMpeHxFonJ+4tqEy7U0rYi+yM0VdO13ico0Koqf3KVe/HSeRFfC
-	 QWZbxWRbmjvcYMSfN0snMAFQTnuoxUq8ATLpK+nU6rUwS/FaWB7Vj4zLLXyolJq2prg==
+	t=1796758597;
+	b=c2yYrN9rj9FLA7EvKc9eic15V0feeLZKXQEC8dI9P6cnY2eKPOJnu0eLinK+0u+MqQk2
+	 TCWqQTmb+J91V5UMcl9s+V1T79sZGmHU8qHEK8wzSnPzOGjf20LVnxhCung0LsaNbDSrd
+	 0S9Rgl8MfCiTF+5xciNWaU1RxTrMbdCX6vGPbmEr2ADxTAkpgUv9u9wNqMwSnUyD1tLjG
+	 LOfCp8SJPil7mhaxsqr42O43bZLhWwvEssdZ1I8CZrg6mmghmRZr7pIlt3n8iLG+/HTq8
+	 BP+NCsAlbsA2ApI8n2pOMiIVf8TOGm29JXdyt694yF8GEPnTDGpejoXWq3YZq7qGvXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758597;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
-	b=AMkX4d/UN9A+63EtNb4lBqJjksocPii0MtAq2L7L3U+vm18uvrFdwtk2ZDCVD9caJK8W
-	 SudMG/c1Frum5t1gaLu27DSHP8hYyZaucTHH749k7dI5W41lzBlDRHEa5BTF1hBKcLrJF
-	 g3bszf6LI3wqMeBIEU12Efqvs8KE3qvzxLoeIWq5pllCN40u7pvt2GrgZGRrc0VvXaKlR
-	 o96AkeU/pTINnamSZsyxvwJ1AOGDMcEt626jzeozsKrL0sSLKq9JB1ORhNJ2hPjbhM3ZM
-	 QnnXhPVVCGmJbjBN72g9YhNjeuUrYU0JRZgLrOctbSGpW8ks1O9Hwi57i72gQGWUdqg==
+	bh=HIJh8kGjg2wNufP02wCDVpPUbfn7suzU5k3/qrtDJkE=;
+	b=48JcxyarCdJrrhimJ1gAyxxrHunoz6JOvJdHtczctRfz2boxabRPDVGjDYnJfPMOy9Ef
+	 imRmwu3JqJZtYdKdKNCX7gmcnzMI4z9SrzLiE2Jcum651Opx2C0lOsT8rCa+AQNtujegR
+	 VsYq/iB+8UKSAuun8BZV8FjAlj2gARlvaz5DUpjy4T5DGclXaaTMWlLRQmmw4NhxYs1zG
+	 0ULIANWRnYBZrt42+coP2W7vxuKDPHaCt3DxHfSriob6bjmD3YRC1iHZoDzQnCap8R8La
+	 KRwclQrol+D4pj/TpXQRP6AGIle++71UzS6iN9ziOOuQ0Uipld1zSi9pGfAXB/HEgiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4rintPo;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0G1Ukyr;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F78606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F78606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1994B606A682
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:36:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1994B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4rintPo
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d60183f9so161803c88.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:36:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0G1Ukyr
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5df1f13so145793c88.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:36:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758591; x=1797363391; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796758596; x=1797363396; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
-        b=c4rintPo+Ag7KxNOEyMdVxSQ1gfyoDvdsOP0/S0Q4a6lUMMynjyZrWERgHyHeXUj3g
-         XlPsXp6MwlL/uRWE7pAmaVHOYUm7233/xfYtoWA0/JF5rbAbwNojYXy77+xtATGwt3wZ
-         xQ1gpqlRQWWIRg88yfHS1j72xTP9ilvyJ/fZGZQYubHWj+pGvQCIzXUUSjYW0cl6ile5
-         fDQ2YejUMszknOZQfXlX/jwbY4bi4LpGKKqUTxnVUHACbvVzUZKhP+gWckGyF0RMaxf3
-         29I5LnQd3JFz8pQjznqJtYq5zO6Xpw4l3zA8M+CVGzSDt48qivR9a+IHjDg2I8ftXyp0
-         ftkg==
+        bh=HIJh8kGjg2wNufP02wCDVpPUbfn7suzU5k3/qrtDJkE=;
+        b=e0G1Ukyr1+biqVR7Xbn6GXLRf+ubxOTXXlItVA2yI01+JUJHejSuksMSsuvWXmq3vc
+         fx1g+FNJ1uxlNR6FQda6WZ+EMVxNuk/xhXFwTOyFNFNh0nKwX4qOIuqsL5mOEodwyayW
+         4vzVdN8aWxIGy3dj0n2xOtAIgaiKIZmvVXfAamyivdFwKZk3bgNtQWg5lGCPnc0qN5Qi
+         r8LevvD6BuWRsrVd1JhGZ7gkd2aaBWJNl7b4bP8E76RtygkklqXi3NI+qVoLhrdK+TiT
+         yw+0X0fQ0ri3k8vfN/HTadoDuWYTbyHvpnkt/InvOVHvISXNXa2EG1Fp+44Imfmhu6lK
+         hOKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758591; x=1797363391;
+        d=1e100.net; s=20260707; t=1796758596; x=1797363396;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vBN8iuddt+4ZhqdDPgoY3OQ1uvfS4G9KU9qCaUPKLcM=;
-        b=2VUp9XDDtjRoHb6Sy2pyTN7793K+g9FhpOxGIYkNf+omJCgySYLB+j6WdKT4ToIVd8
-         +OBhAZpnnPLkAES52lAlhgFxqBhda5wwS4+BBzrAz4CyF7lj6DM0fJG9nQpUy3fc7QoD
-         NaSR2mdNokXYWCm+cGmUIcF03r8bsR+RpydqadCO9xxZJ/HVrJjVUlbDPHp+SfYQOoIv
-         Sy977O0ADiAdh7wmxIy9bAhUH2h8E843ATMrHQ3zkR5WoQF3NHKLsxQyRTZa4M2fp3Nt
-         E9ns4GseOZ5x/bGHwWYGRQ9tCJka/sL6K6S3ACL0bVEh/WdvoIO5/lGEjCGdeMY6MSEw
-         L4og==
-X-Forwarded-Encrypted: i=1; AL+hErGxIkCW6RgHW/NR1sxFxYUYrSoWj2yx5O/O0m3E3bOp529mW+B+MpBtbvRGaW9+xqbGbA7Vxj3C2os=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+knrjnLspQxBbsz00BVLk1ys8ZrfCr9lskmMZUU8DAR0NfCtRq
-	O8Bn5cddQPe7x4no8feSNNxWPVBBeyD51y7fHneLYGzIVwVWvXPkPa/D
-X-Gm-Gg: AZFdTZfAkzGbIaA6jYNNzIBnZfF+Zvl8beecyc3TsHIqQCCIIEbFH4OV+vPm9v544YX
-	8znFpKlWS9ZA/nusm+ItZ8JTtFA++gYxzXa9Dkq8xR7yqf3MLkIeTCMkvdBuhXb+jOgoC2ikoOj
-	dAlsQc18mLtJg8vGAgQJGQ83ORYyoxJaLz+SsG5KTLGlFDRwr6/iRdMDfQ+okUy/sqLaCr2xvkV
-	xhpJFwN0uBCMGBlOuLS9Og2QBSTYg7iFnJS9oXOtJCOoyeEd/WpEar6wBHhTp6yC3BLmbIF+Syo
-	8PsDc4fAVtkUJIFLO9cZ0uFo5N5ZASb73Ib+touOwbzgoFuJEyExl0kLKT0uSy/Rb04L118CFC/
-	S4HdRkdnvZFNGrh2BywaPF0AgzRCkT4kQ4aVeD/nmWiGAKhfdxOgSqaa+FPkdArPXyQZT7juRh8
-	5ILYHZJFuBpiJTBmYvi1dMH1S2UF8qfkCR7ROOzm3aPtS43DxcLjBFl2tGkjPIlryWGENrn1jty
-	Jgbg84D28h6M8rljIyupIbFXW7LoMIZ64tiLp14lq377sxJ3Mf68/3cxmpYyrx1xGnZcaeNJBiU
-	YqVnIdye1m5flJG1BZs=
-X-Received: by 2002:a05:7022:b15b:10b0:1b5:514:6a23 with SMTP id a92af1059eb24-1b5fe87ae66mr148845c88.13.1796758590948;
-        Tue, 08 Dec 2026 11:36:30 -0800 (PST)
+        bh=HIJh8kGjg2wNufP02wCDVpPUbfn7suzU5k3/qrtDJkE=;
+        b=pLhpcLmSW9JcCrzPyePzGzw02kLXIqPLWO7XmVBaseTcONN9WJyCA0gipe9upFXWqO
+         VRcsSLBKojoP+HHI/1NX61nh/R1S0QqYjIsWAdy0go+MSVxCDftKKTgVMiVWV8MYpfCp
+         TDBBPzYHs9rFdd+IdAZFrcPX7s1QEY8P7/ceK9Nm5cyd613fadjpM+Bw5ZQvr2uhpsLc
+         xlkW1HZpU0vkAfEFheQ4IH3LMMHCxvURnkfrrtyIuNPLqw8EfnYzDb4fIw+Vae9SHpVz
+         14E64wQEJ9q9Jds1ytn5jepdo9UAUAVOLo1tx1H32ZTlEMES4jS7IRCvH5Y/9Vmh+03l
+         r6Nw==
+X-Forwarded-Encrypted: i=1; AL+hErEtVqwwkW7EGcV3V+HJcy+BagnMuEYbTiByzBxdlUFI3u2qcToxSP27puJRTfFTcSQMH2FFMbjACf8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94a+K9PH05bOz3ym+c1x5V2T2rP6arRXSwevMQJ7WwUfXiiYeC
+	3o3IqtN40iXmr7CU2KtodD520lyyjEK9l4j1d3GCp98kK9MtIEjQLSxJ
+X-Gm-Gg: AZFdTZf/K13etaQ2YUsr1uZ7i/Jgb7uyuY52bRrZ5STGsvwsLnDrMTEoC06QE99LIGp
+	ZLya2LSEDyUEb4vcMpQ9pnygcnMfilG8ppJ3yaucvJM1+qR+/kqXjzZrohcdRBDk0cDacNNp3zG
+	JEpppPE/Zs8DtwPkavKgm6FE5qAD2enW0Lvrp4prqi6QreaRtIgPklUudRtvj/HAj+ZrC8I7+c2
+	rQXXdcK6R9IApo9omMg+kqFPuEkCp8YYXtuA+qIyCmxVOMbTLUulNn8FwszvCBRdrq3cfxJvsTi
+	aeXPMMG1oCt9kRRyRfJV31jT7zF4QcxnfAtuiL/uaVJZuhBOVZLtpPO40WkTTw2FetBho80bEAm
+	4orQxErD1qDkzmUWtNGouAA2njN+Tj6XrKlMidPviwGlSWPQcG1Uln+y6ZtBB/cb2rO6haYf3BD
+	4CjoNMUO0mv4FaKeB92BTHZZN1AC3SE/Vzc8UAYQHp9FiiCtZySvSyzjwzS0t1Kn/7ztw6wjEkT
+	Bhc9DjdAEcpBqQMfNNlI3vDanw4Gw4/61LeKxApHKnlLAUBonY9B3fJsCzcx89PJ7DseyM69lMZ
+	TTxTqWJYWL2Fu2xXPQaVYj11rKVTtLFwqNwzEwGk
+X-Received: by 2002:a05:701a:cccd:10b0:1b5:39fb:c684 with SMTP id a92af1059eb24-1b5fe88c78fmr128278c88.37.1796758596143;
+        Tue, 08 Dec 2026 11:36:36 -0800 (PST)
 Received: from evangelion-g ([2a09:bac1:36e0:58c0::2a8:1d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm493953c88.14.2026.12.08.11.36.28
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm493953c88.14.2026.12.08.11.36.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:36:30 -0800 (PST)
+        Tue, 08 Dec 2026 11:36:35 -0800 (PST)
 From: Ayush Yaduvanshi <ayush37735@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Michal Pecio <michal.pecio@gmail.com>,
@@ -86,9 +86,9 @@ Cc: Michal Pecio <michal.pecio@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com,
 	Ayush Yaduvanshi <ayush37735@gmail.com>
-Subject: [PATCH v4 1/2] USB: sisusbvga: stop initialization after first failed request
-Date: Wed,  9 Dec 2026 01:05:48 +0530
-Message-ID: <20261208193549.463204-2-ayush37735@gmail.com>
+Subject: [PATCH v4 2/2] USB: sisusbvga: fail probe on early init error and drop open retry
+Date: Wed,  9 Dec 2026 01:05:49 +0530
+Message-ID: <20261208193549.463204-3-ayush37735@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208193549.463204-1-ayush37735@gmail.com>
 References: <20261208165550.446651-1-ayush37735@gmail.com>
@@ -104,166 +104,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Stop sisusb_do_init_gfxdevice() immediately after the first failed USB
-bridge packet or PCI configuration access. Continuing initialization after
-a failed request causes additional synchronous transfers and retries
-against an unresponsive device.
+The USB core holds minor_rwsem while invoking a USB character device's
+open callback. Avoid retrying graphics-device initialization from
+sisusb_open(), reject unsupported USB speeds, and complete early
+graphics-device initialization in sisusb_probe() before registering the
+character device. Kill any in-flight URBs on initialization failure
+before freeing resources.
 
+Fixes: d4ead16f50f9 ("USB: prevent char device open/deregister race")
 Reported-by: syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com
-Link: https://syzkaller.appspot.com/bug?extid=3bc656a9271e7c8a5c6b
+Closes: https://syzkaller.appspot.com/bug?extid=3bc656a9271e7c8a5c6b
 Tested-by: syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com
 Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
 ---
- drivers/usb/misc/sisusbvga/sisusbvga.c | 104 ++++++++++++++++++-------
- 1 file changed, 76 insertions(+), 28 deletions(-)
+ drivers/usb/misc/sisusbvga/sisusbvga.c | 91 ++++++++++++--------------
+ 1 file changed, 43 insertions(+), 48 deletions(-)
 
 diff --git a/drivers/usb/misc/sisusbvga/sisusbvga.c b/drivers/usb/misc/sisusbvga/sisusbvga.c
-index 3e75a7c24828..9e9443b52c27 100644
+index 9e9443b52c27..1e4d7c9f21be 100644
 --- a/drivers/usb/misc/sisusbvga/sisusbvga.c
 +++ b/drivers/usb/misc/sisusbvga/sisusbvga.c
-@@ -2075,66 +2075,114 @@ static int sisusb_do_init_gfxdevice(struct sisusb_usb_data *sisusb)
- 	packet.address = 0x00000324;
- 	packet.data    = 0x00000004;
- 	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	if (ret)
-+		return ret;
+@@ -2271,20 +2271,10 @@ static int sisusb_open(struct inode *inode, struct file *file)
+ 	}
  
- 	packet.header  = 0x001f;
- 	packet.address = 0x00000364;
- 	packet.data    = 0x00000004;
--	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	if (ret)
-+		return ret;
+ 	if (!sisusb->devinit) {
+-		if (sisusb->sisusb_dev->speed == USB_SPEED_HIGH ||
+-				sisusb->sisusb_dev->speed >= USB_SPEED_SUPER) {
+-			if (sisusb_init_gfxdevice(sisusb, 0)) {
+-				mutex_unlock(&sisusb->lock);
+-				dev_err(&sisusb->sisusb_dev->dev,
+-						"Failed to initialize device\n");
+-				return -EIO;
+-			}
+-		} else {
+-			mutex_unlock(&sisusb->lock);
+-			dev_err(&sisusb->sisusb_dev->dev,
+-					"Device not attached to USB 2.0 hub\n");
+-			return -EIO;
+-		}
++		mutex_unlock(&sisusb->lock);
++		dev_err(&sisusb->sisusb_dev->dev,
++			"Device not initialized\n");
++		return -EIO;
+ 	}
  
- 	packet.header  = 0x001f;
- 	packet.address = 0x00000384;
- 	packet.data    = 0x00000004;
--	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	if (ret)
-+		return ret;
+ 	/* Increment usage count for our sisusb */
+@@ -2841,6 +2831,11 @@ static int sisusb_probe(struct usb_interface *intf,
+ 		return -EINVAL;
+ 	}
  
- 	packet.header  = 0x001f;
- 	packet.address = 0x00000100;
- 	packet.data    = 0x00000700;
--	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	if (ret)
-+		return ret;
++	if (dev->speed != USB_SPEED_HIGH && dev->speed < USB_SPEED_SUPER) {
++		dev_err(&intf->dev, "Not attached to USB 2.0 hub\n");
++		return -ENODEV;
++	}
++
+ 	dev_info(&dev->dev, "USB2VGA dongle found at address %d\n",
+ 			dev->devnum);
  
- 	packet.header  = 0x000f;
- 	packet.address = 0x00000004;
--	ret |= sisusb_send_bridge_packet(sisusb, 6, &packet, 0);
-+	ret = sisusb_send_bridge_packet(sisusb, 6, &packet, 0);
-+	if (ret)
-+		return ret;
-+
- 	packet.data |= 0x17;
--	ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	ret = sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
-+	if (ret)
-+		return ret;
+@@ -2860,24 +2855,12 @@ static int sisusb_probe(struct usb_interface *intf,
+ 	sisusb->ioportbase = SISUSB_PCI_IOPORTBASE;
+ 	/* Everything else is zero */
  
- 	/* Init BAR 0 (VRAM) */
--	ret |= sisusb_read_pci_config(sisusb, 0x10, &tmp32);
--	ret |= sisusb_write_pci_config(sisusb, 0x10, 0xfffffff0);
--	ret |= sisusb_read_pci_config(sisusb, 0x10, &tmp32);
-+	ret = sisusb_read_pci_config(sisusb, 0x10, &tmp32);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_write_pci_config(sisusb, 0x10, 0xfffffff0);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_read_pci_config(sisusb, 0x10, &tmp32);
-+	if (ret)
-+		return ret;
-+
- 	tmp32 &= 0x0f;
- 	tmp32 |= SISUSB_PCI_MEMBASE;
--	ret |= sisusb_write_pci_config(sisusb, 0x10, tmp32);
-+	ret = sisusb_write_pci_config(sisusb, 0x10, tmp32);
-+	if (ret)
-+		return ret;
- 
- 	/* Init BAR 1 (MMIO) */
--	ret |= sisusb_read_pci_config(sisusb, 0x14, &tmp32);
--	ret |= sisusb_write_pci_config(sisusb, 0x14, 0xfffffff0);
--	ret |= sisusb_read_pci_config(sisusb, 0x14, &tmp32);
-+	ret = sisusb_read_pci_config(sisusb, 0x14, &tmp32);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_write_pci_config(sisusb, 0x14, 0xfffffff0);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_read_pci_config(sisusb, 0x14, &tmp32);
-+	if (ret)
-+		return ret;
-+
- 	tmp32 &= 0x0f;
- 	tmp32 |= SISUSB_PCI_MMIOBASE;
--	ret |= sisusb_write_pci_config(sisusb, 0x14, tmp32);
-+	ret = sisusb_write_pci_config(sisusb, 0x14, tmp32);
-+	if (ret)
-+		return ret;
- 
- 	/* Init BAR 2 (i/o ports) */
--	ret |= sisusb_read_pci_config(sisusb, 0x18, &tmp32);
--	ret |= sisusb_write_pci_config(sisusb, 0x18, 0xfffffff0);
--	ret |= sisusb_read_pci_config(sisusb, 0x18, &tmp32);
-+	ret = sisusb_read_pci_config(sisusb, 0x18, &tmp32);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_write_pci_config(sisusb, 0x18, 0xfffffff0);
-+	if (ret)
-+		return ret;
-+
-+	ret = sisusb_read_pci_config(sisusb, 0x18, &tmp32);
-+	if (ret)
-+		return ret;
-+
- 	tmp32 &= 0x0f;
- 	tmp32 |= SISUSB_PCI_IOPORTBASE;
--	ret |= sisusb_write_pci_config(sisusb, 0x18, tmp32);
-+	ret = sisusb_write_pci_config(sisusb, 0x18, tmp32);
-+	if (ret)
-+		return ret;
- 
- 	/* Enable memory and i/o access */
--	ret |= sisusb_read_pci_config(sisusb, 0x04, &tmp32);
-+	ret = sisusb_read_pci_config(sisusb, 0x04, &tmp32);
-+	if (ret)
-+		return ret;
-+
- 	tmp32 |= 0x3;
--	ret |= sisusb_write_pci_config(sisusb, 0x04, tmp32);
--
--	if (ret == 0) {
--		/* Some further magic */
--		packet.header  = 0x001f;
--		packet.address = 0x00000050;
--		packet.data    = 0x000000ff;
--		ret |= sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
+-	/* Register device */
+-	retval = usb_register_dev(intf, &usb_sisusb_class);
+-	if (retval) {
+-		dev_err(&sisusb->sisusb_dev->dev,
+-				"Failed to get a minor for device %d\n",
+-				dev->devnum);
+-		retval = -ENODEV;
+-		goto error_1;
 -	}
-+	ret = sisusb_write_pci_config(sisusb, 0x04, tmp32);
-+	if (ret)
-+		return ret;
+-
+-	sisusb->minor = intf->minor;
+-
+ 	/* Allocate buffers */
+ 	sisusb->ibufsize = SISUSB_IBUF_SIZE;
+ 	sisusb->ibuf = kmalloc(SISUSB_IBUF_SIZE, GFP_KERNEL);
+ 	if (!sisusb->ibuf) {
+ 		retval = -ENOMEM;
+-		goto error_2;
++		goto error_1;
+ 	}
  
--	return ret;
-+	/* Some further magic */
-+	packet.header  = 0x001f;
-+	packet.address = 0x00000050;
-+	packet.data    = 0x000000ff;
+ 	sisusb->numobufs = 0;
+@@ -2887,7 +2870,7 @@ static int sisusb_probe(struct usb_interface *intf,
+ 		if (!sisusb->obuf[i]) {
+ 			if (i == 0) {
+ 				retval = -ENOMEM;
+-				goto error_3;
++				goto error_2;
+ 			}
+ 			break;
+ 		}
+@@ -2898,7 +2881,7 @@ static int sisusb_probe(struct usb_interface *intf,
+ 	sisusb->sisurbin = usb_alloc_urb(0, GFP_KERNEL);
+ 	if (!sisusb->sisurbin) {
+ 		retval = -ENOMEM;
+-		goto error_3;
++		goto error_2;
+ 	}
+ 	sisusb->completein = 1;
+ 
+@@ -2906,7 +2889,7 @@ static int sisusb_probe(struct usb_interface *intf,
+ 		sisusb->sisurbout[i] = usb_alloc_urb(0, GFP_KERNEL);
+ 		if (!sisusb->sisurbout[i]) {
+ 			retval = -ENOMEM;
+-			goto error_4;
++			goto error_3;
+ 		}
+ 		sisusb->urbout_context[i].sisusb = (void *)sisusb;
+ 		sisusb->urbout_context[i].urbindex = i;
+@@ -2917,27 +2900,41 @@ static int sisusb_probe(struct usb_interface *intf,
+ 			sisusb->numobufs);
+ 
+ 	/* Do remaining init stuff */
+-
+ 	init_waitqueue_head(&sisusb->wait_q);
+ 
+-	usb_set_intfdata(intf, sisusb);
+-
+-	usb_get_dev(sisusb->sisusb_dev);
+-
+ 	sisusb->present = 1;
+ 
+-	if (dev->speed == USB_SPEED_HIGH || dev->speed >= USB_SPEED_SUPER) {
+-		int initscreen = 1;
+-		if (sisusb_init_gfxdevice(sisusb, initscreen))
+-			dev_err(&sisusb->sisusb_dev->dev,
+-					"Failed to early initialize device\n");
+-
+-	} else
+-		dev_info(&sisusb->sisusb_dev->dev,
+-				"Not attached to USB 2.0 hub, deferring init\n");
++	if (sisusb_init_gfxdevice(sisusb, 1)) {
++		dev_err(&sisusb->sisusb_dev->dev,
++			"Failed to early initialize device\n");
++		sisusb->present = 0;
++		usb_kill_urb(sisusb->sisurbin);
++		for (i = 0; i < sisusb->numobufs; i++)
++			usb_kill_urb(sisusb->sisurbout[i]);
++		retval = -EIO;
++		goto error_3;
++	}
+ 
++	usb_set_intfdata(intf, sisusb);
++	usb_get_dev(sisusb->sisusb_dev);
+ 	sisusb->ready = 1;
+ 
++	/* Register device */
++	retval = usb_register_dev(intf, &usb_sisusb_class);
++	if (retval) {
++		dev_err(&sisusb->sisusb_dev->dev,
++			"Failed to get a minor for device %d\n",
++			dev->devnum);
++		sisusb->present = 0;
++		sisusb->ready = 0;
++		usb_set_intfdata(intf, NULL);
++		usb_put_dev(sisusb->sisusb_dev);
++		retval = -ENODEV;
++		goto error_3;
++	}
 +
-+	return sisusb_send_bridge_packet(sisusb, 10, &packet, 0);
- }
++	sisusb->minor = intf->minor;
++
+ #ifdef SISUSBENDIANTEST
+ 	dev_dbg(&sisusb->sisusb_dev->dev, "*** RWTEST ***\n");
+ 	sisusb_testreadwrite(sisusb);
+@@ -2946,12 +2943,10 @@ static int sisusb_probe(struct usb_interface *intf,
  
- /* Initialize the graphics device (return 0 on success)
+ 	return 0;
+ 
+-error_4:
+-	sisusb_free_urbs(sisusb);
+ error_3:
+-	sisusb_free_buffers(sisusb);
++	sisusb_free_urbs(sisusb);
+ error_2:
+-	usb_deregister_dev(intf, &usb_sisusb_class);
++	sisusb_free_buffers(sisusb);
+ error_1:
+ 	kfree(sisusb);
+ 	return retval;
 -- 
 2.53.0
 
