@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742769;
-	b=NqmnpXmZtqlVvZndax719wzKceSwEiQI7o3J3it6356X3eFF8wfuCMY53II34mVq4CyI
-	 AQlOtUUk7uZsALz4ZMC+5CTxdo5CIqevBKllVr5H87w56ZbK4kK5WtbuSuvKpixXLR1CY
-	 tRWlsrS0L7nnB0wqEb3ZzIp4xs+y3GHziUDQwBn7RX59fS2Iioa+b+cRPvsFDCeWFNYXe
-	 /pc6P3zVFzsIDyoSKIYtxFo6Bj83PnMxw3GAiFAjSMkQVkERWAi3rkSR0CgCKvgfhUF/N
-	 OmGv/DEVqOlPkeh7Pi/eJUTm8oW9SZ4qS1A71ky3SRXtwig2Rnr27aZ/RAcwuGAKHmg==
+	t=1796742797;
+	b=QkRIzeO9yfgcT4wHLgnzoCZPQdMeZbIcUA0M8qRJ70OPVmlwWeKkndUlmtbR3It2l/Rh
+	 zAg4zsYwEv5LRwpdrDU2zZMLXkAgCr5JToNqBOp5KsakHMOlkuT3+fF4OaIH44d27Jcly
+	 3w7qoME0iwFJGzNHSGGutwKDKVopZ9kNv68bOtVlQs1HOCLV1nNqHX4R+RWbHJDJ0VcXM
+	 7VUkDNCjc78Y2Qp0/tQAGHOsAAv29xJMz/VKToeZNff7EMptjuuxbcw88dD3ks8xPE7lG
+	 o5E7RnJicSnqTy86q4zi8KwCbrQpavWhgS9bYkYC6jmNgX3Gorc3MwBja+kP6tc7ucw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742769;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=AqDyPJxhgGhBDlazlRAgCDccQHPvH8cP3uwcO1a8BlQ=;
-	b=wtKYJGCw0nNFWAdjwnI3q3ZtUt3aYm/c5N2tsWGTbCFqxrrqv9JjWO7r69tIt0DSyrS/
-	 cgG8fzbb58DGsIMAj+uXaZtgJYmErLqERbxLkk8INquAfs9YcIUfCpeXN8jsAVJLeXBgd
-	 bT8OrEPQXYHbCz1Pz+XYet/wIcoBDTd5Ucum+z5ytL/IMzmyxyQ5e09u9SHJ6JPGWDO+n
-	 brB6cW6YXoV4FLReLr29Gkkc4ayzC2KnLmKZvI51ctyMcHldjKfpw1LOrb1MtjCaF4RIs
-	 P517ki74rRwUvPSJ7/Rm444qKysWNtD0XsrhSf+0/bOqWx4HmTP1WTuCFvK5SygB59w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742797;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=z4O2oO9m6F3QT7UZblmhKc+vJW39yw8/+qK2n4lRRcU=;
+	b=0TUL18N0gjRq8jz2Z9769qiClAVo9MKB1EajmEydu3zoLlzrJZFLCg55NXKkgkYyEGdn
+	 ubd+r3k5bYNlTLclqBHQZTfb30bVP33RpVgnXbNNYUdUZu38rIHBrcASZmbX9o0h+QJ+M
+	 4FG3YYsLnpksHepkaRUlaHB60muWKZQCny88budkFRQZOLHwwBV9mESyrAl8rSpymnpTx
+	 BWL7xzEfX53YUX/3Ajzl20CtKmgVsNfxOzVdyXk1qxgIE6pFb8PApTdFdjG80RR2q6XfD
+	 vVFDbWwxcajLlF5/h8oMusXbf8cAnAG1OjcQ0qLySbMuh0tFM+XdLOEPebVeSbBJHxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=hhaJPSLL;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgIY8Uxc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC8E606A32D;
-	Tue,  8 Dec 2026 15:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC8E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A09606A31D;
+	Tue,  8 Dec 2026 15:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=hhaJPSLL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=AqDyPJxhgGhBDlazlRAgCDccQHPvH8cP3uwcO1a8BlQ=; b=hhaJPSLLq9q0sbrJs5vGAJuQx5
-	nRYvHzvGhHIKNATyDYX3Sbo2v2TKJSWL4qOSKzeZKQ8ti5IZJ3ez8NevY7E20DBxjPsgtQHxJ6AlD
-	V6iJUgMSNrVCVro8JLIrIBZ6fR8v6ikIVssTK8hXEbv6MAC5ecYlYwxezhZyDp7Lj0O+KtG/4PruD
-	6tboJ99oSJkaCcEzHPLsky8qKlmxXXMFiOSOjBoWjW8wTFonMEv4JJ6GZg30ml5dWwTTxoKfKu0OQ
-	8MIH40gAutapTvAXpmiNsKuswaUtQmdr4MUKzEI1/uE1I5fNtEOzS79go3VHkGoL/SYtcl7CsorL+
-	Vb/vLbcg==;
-Received: from sslproxy04.your-server.de ([78.46.152.42])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaws3-000AI5-1q;
-	Tue, 08 Dec 2026 16:12:47 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaws3-0006Wr-10;
-	Tue, 08 Dec 2026 16:12:47 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-Subject:
- Re: [PATCH v2 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744: increase
- reset-us time
-Date: Tue, 08 Dec 2026 16:12:45 +0100
-Message-ID: <5305595.mvXUDI8C0e@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <sashiko-outbox-256088@kernel.org>
-References:
- <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
- <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
- <sashiko-outbox-256088@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgIY8Uxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914871F0092B;
+	Tue,  8 Dec 2026 15:13:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796742796;
+	bh=z4O2oO9m6F3QT7UZblmhKc+vJW39yw8/+qK2n4lRRcU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XgIY8UxcAo4uRcmJK4/5kzvkl6ueQH/N4ATEldKgBQ1aDwSuYPu8e7/BSk7elkW8g
+	 GeXkzaZuKrsPLZDrHO+mOP4qL6KMXMYznMMdGkRky/ey5fgmXjdv9wMMGfN+EU/Sce
+	 qEXC6CkiOZvL3Zse+AsjCKzwuRfWGjTOqTpL+ZL7BoBnlk7ishJUf9f1UpU4TbWcLS
+	 ZFySg9Uv1aC6uFUcNoRhuMf78gVfOe4mwQzz5OmOhuFvZ4ekknmf15e8y729ysHPS2
+	 sYf7AKQ0auIUXki+1SMIDTiZ27rm1jJJdcDyqegXcYroyrdh2IFsU7c65OY/04E+MB
+	 z3OwvLkXEqSgg==
+Message-ID: <sashiko-outbox-256853@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 08/11] usb: gadget: tegra-xudc: Add support for
+ Tegra238
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jon Hunter" <jonathanh@nvidia.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-tegra-usb-v3-8-64bea49895d1@nvidia.com>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+ <20261208-tegra-usb-v3-8-64bea49895d1@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -80,110 +61,117 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+Date: Tue, 08 Dec 2026 15:13:16 +0000
 
-Am Dienstag, 8. Dezember 2026, 10:32:55 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] usb: onboard_usb_dev: missing USB5734 IDs in
->   onboard_dev_id_table
-> - [Medium] usb: onboard_usb_dev: onboard_dev_probe() skips SMBus init
->   for USB5734
-> - [Low] dt-bindings: usb: microchip,usb5744: missing usb5734 in allOf
->   check
-> --
->=20
-> commit ed2d4aa8adc5f3fc22464885630ff919cc4b2be9
-> Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> usb: misc: onboard_usb_dev: USB5734/USB5744: increase reset-us time
->=20
-> This series adds Microchip USB5734 support to the microchip,usb5744
-> binding and onboard_usb_dev driver, and increases the USB5734/USB5744
-> reset pulse width to 10 us.
->=20
-> > diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.ya=
-ml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> > index c68c04da33998..6991bf5c540fd 100644
-> > --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> > +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
->=20
-> [ ... ]
->=20
-> > @@ -22,6 +22,9 @@ maintainers:
-> >  properties:
-> >    compatible:
-> >      enum:
-> > +      - usb424,2734
-> > +      - usb424,5734
-> > +      - microchip,usb5734
-> >        - usb424,2744
-> >        - usb424,5744
-> >        - microchip,usb5744
->=20
-> [Severity: Low]
-> Does the allOf conditional in microchip,usb5744.yaml also need to match
-> microchip,usb5734?
->=20
-> It currently checks only "const: microchip,usb5744", so an I2C node with
-> compatible =3D "microchip,usb5734" falls into the else branch referencing
-> usb-device.yaml and fails dtbs_check, while also allowing USB-only
-> properties like reset-gpios and i2c-bus.
->=20
-> > diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onbo=
-ard_usb_dev.h
-> > index ab99bf28649e0..695a60a1f37ef 100644
-> > --- a/drivers/usb/misc/onboard_usb_dev.h
-> > +++ b/drivers/usb/misc/onboard_usb_dev.h
->=20
-> [ ... ]
->=20
-> > @@ -176,8 +176,10 @@ static const struct of_device_id onboard_dev_match=
-[] =3D {
-> >  	{ .compatible =3D "usb424,2422", .data =3D &microchip_usb424_data, },
-> >  	{ .compatible =3D "usb424,2514", .data =3D &microchip_usb2514_data, },
-> >  	{ .compatible =3D "usb424,2517", .data =3D &microchip_usb424_data, },
-> > +	{ .compatible =3D "usb424,2734", .data =3D &microchip_usb5744_data, },
-> >  	{ .compatible =3D "usb424,2744", .data =3D &microchip_usb5744_data, },
-> >  	{ .compatible =3D "usb424,4604", .data =3D &microchip_usb4604_data, },
-> > +	{ .compatible =3D "usb424,5734", .data =3D &microchip_usb5744_data, },
-> >  	{ .compatible =3D "usb424,5744", .data =3D &microchip_usb5744_data, },
-> >  	{ .compatible =3D "usb451,8025", .data =3D &ti_tusb8020b_data, },
-> >  	{ .compatible =3D "usb451,8027", .data =3D &ti_tusb8020b_data, },
->=20
-> [Severity: Medium]
-> Are product IDs 0x2734 and 0x5734 missing from onboard_dev_id_table in
-> drivers/usb/misc/onboard_usb_dev.c?
->=20
-> Because onboard_dev_usbdev_driver sets both id_table and match,
-> usb_driver_applicable() requires an id_table match before binding.
-> Without those entries, onboard_dev->udev_list stays empty for USB5734
-> hubs, so onboard_dev_suspend() powers off and resets the hub even when
-> downstream devices have remote wakeup enabled.
->=20
-> [Severity: Medium]
-> Should the i2c-bus compatible check in onboard_dev_probe() also match
-> usb424,2734 and usb424,5734?
->=20
-> In drivers/usb/misc/onboard_usb_dev.c, onboard_dev_probe() only calls
-> onboard_dev_5744_i2c_init() and sets always_powered_in_suspend for
-> usb424,2744 and usb424,5744.  On USB5734 boards using SMBus
-> configuration via i2c-bus, initialization is silently skipped and the
-> hub never receives the USB attach command to enumerate.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] reset: tegra-bpmp: missing can_sleep races shared ss reset with
+  xhci-tegra
+- [Medium] usb: gadget: tegra-xudc: probe error unwind leaks shared
+  ss_rst deassert vote
+--
 
-All 3 findings are addressed in the other two patches in v2.
+commit 99c590301685c90ccfd83f2714790d3c23481fe2
+Author: Jon Hunter <jonathanh@nvidia.com>
 
-Bets regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+usb: gadget: tegra-xudc: Add support for Tegra238
 
+This commit adds Tegra238 XUDC support with 3 PHYs and uses exclusive
+device and shared SuperSpeed reset controls instead of power domains when
+has_powergates is false.
 
+> diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc=
+/tegra-xudc.c
+> index 475020f850e2d..dd196c20a8d1a 100644
+> --- a/drivers/usb/gadget/udc/tegra-xudc.c
+> +++ b/drivers/usb/gadget/udc/tegra-xudc.c
+
+[ ... ]
+
+> @@ -3870,9 +3897,25 @@ static int tegra_xudc_probe(struct platform_device=
+ *pdev)
+>  	if (err)
+>  		goto disable_regulator;
+> =20
+> -	err =3D tegra_xudc_powerdomain_init(xudc);
+> -	if (err)
+> -		goto put_powerdomains;
+> +	if (xudc->soc->has_powergates) {
+> +		err =3D tegra_xudc_powerdomain_init(xudc);
+> +		if (err)
+> +			goto put_powerdomains;
+> +	} else {
+> +		xudc->dev_rst =3D devm_reset_control_get_exclusive(xudc->dev, "dev");
+> +		if (IS_ERR(xudc->dev_rst)) {
+> +			err =3D PTR_ERR(xudc->dev_rst);
+> +			dev_err(xudc->dev, "failed to get device reset: %d\n", err);
+> +			goto disable_regulator;
+> +		}
+> +
+> +		xudc->ss_rst =3D devm_reset_control_get_shared(xudc->dev, "ss");
+> +		if (IS_ERR(xudc->ss_rst)) {
+> +			err =3D PTR_ERR(xudc->ss_rst);
+> +			dev_err(xudc->dev, "failed to get SS reset: %d\n", err);
+> +			goto disable_regulator;
+> +		}
+> +	}
+
+[Severity: High]
+Can concurrent shared SS reset operations between tegra-xudc and xhci-tegra
+race because the Tegra BPMP reset controller does not set can_sleep?
+
+In drivers/reset/core.c, reset_control_assert() and reset_control_deassert()
+only hold rstc->shared_lock when rstc->shared && rcdev->can_sleep is true.
+tegra_bpmp_init_resets() in drivers/reset/tegra/reset-bpmp.c does not set
+bpmp->rstc.can_sleep =3D true, even though its reset ops sleep in
+tegra_bpmp_transfer() waiting for BPMP IPC.
+
+CPU0 (tegra-xudc)                 CPU1 (xhci-tegra)
+tegra_xudc_activate()             tegra_xusb_activate()
+  reset_control_deassert(ss_rst)    reset_control_deassert(ss_rst)
+    deassert_count: 0 -> 1
+    tegra_bpmp_transfer()
+      wait_for_completion_timeout()
+                                      deassert_count: 1 -> 2
+                                      return 0
+                                    access XUSB SS regs  <-- still in reset
+
+Without shared_lock, one driver can return from reset_control_deassert() and
+touch XUSB SS registers while the block is still in reset, or a concurrent
+reset_control_assert() can finish after a deassert and leave the active
+block in reset with deassert_count at 1.  Setting bpmp->rstc.can_sleep =3D =
+true
+in tegra_bpmp_init_resets() would serialize these shared reset operations.
+
+[ ... ]
+
+> @@ -3959,7 +4025,10 @@ static void tegra_xudc_remove(struct platform_devi=
+ce *pdev)
+>  	tegra_xudc_free_eps(xudc);
+>  	tegra_xudc_free_event_ring(xudc);
+> =20
+> -	tegra_xudc_powerdomain_remove(xudc);
+> +	if (xudc->soc->has_powergates)
+> +		tegra_xudc_powerdomain_remove(xudc);
+> +	else
+> +		tegra_xudc_assert_resets(xudc);
+
+[Severity: Medium]
+Can the error path in tegra_xudc_probe() leak a deassert vote on the shared
+ss_rst control and leave dev_rst deasserted when !xudc->soc->has_powergates?
+
+tegra_xudc_probe() enables runtime PM before usb_add_gadget_udc().  During
+usb_add_gadget(), device_add() can bind a waiting gadget driver, triggering
+tegra_xudc_activate() via pm_runtime_get_sync() followed by an asynchronous
+pm_runtime_put().
+
+If sysfs_create_link() then fails, free_eps: calls pm_runtime_disable(),
+canceling the pending async suspend without calling tegra_xudc_deactivate().
+
+Unlike tegra_xudc_remove(), put_powerdomains: never calls
+tegra_xudc_assert_resets().  Releasing ss_rst via devres does not decrement
+deassert_count, so xhci-tegra can never assert the shared SuperSpeed reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tegra-usb-=
+v3-0-64bea49895d1@nvidia.com?part=3D8
