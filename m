@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741552;
-	b=ruav2UG+SdJT/nO+xpapcKoUnaiPFR6SNMqBqX/l6MU3pj2Hs7KInFYlwgVLWFXKxc3U
-	 2dh9k/pEXAxZxk/yeBjSyt65Oz1kLxePGEWDcx24RlQdQ7CsT7glHZN7r8zLQ7lI8w+5s
-	 r6Kh35qJ1SrxbU/4ShkXN9TLY7izrbT+qARo+R0lHiUf36/XafS5frQdRxK01u59k4WXE
-	 N7sn6W+kcN9SNcH0HXzlg3i9aEnzWskzL/+nOizstqDo9sRT92nxGVYaq1h02rkWRrkZW
-	 nLAVqi4wH48j+5nPt0PsuPDSD7hiQj5dD+KqGFTKG/aSQNdMOP1pHnjpyOIpDyQhzgg==
+	t=1796741665;
+	b=wuFXtCYJwGCU8JdwfHXtcYWkLo6MNmbfofv2y1SyOBWFMbvMGbUjUecNvuwKm9fG6/6A
+	 dGO5cOJ64uT41WjMV7CIa7Y3N8RzwqAosVQae8W+fZO12h2pTFV5h/d/CWcuPzDJc/uas
+	 tkqxxpi8rdU10kCMFI+vxb3XLu89OmKpKlU5QlFjN7xrndnyhiBCayH8hEBzJgrEZqiRA
+	 hkag/WtZMMpX4Ns4CQihk7GpoKhtxOLqaalqbcd08xSfNl6DYO13cElZ3NbiReStop/IX
+	 sIhZFyZ71D+r+a+Pi2Ov4aeE4SyGUTfxSNbgmmt2E35B5B2nyPJfzD6jZXIsfPrDOZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741552;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
-	b=xPYEgVb7gYrVJNtX23rHYTz15bd0xvkvYPFsynX9dqVD9IFUXkGTbyKZIPAajIYRLYzu
-	 H9oitgLIjb9BE/0X56O1aChbhWGTG/pjTKQX50L1L/ISlzRNn4vsxY/RIc5b9c1PBXzC9
-	 dv2Yhy3Fnkoecz75kGhnndHYZ6066Nack64bqpBsdk0XCMjvmy2ijma53oo8eDL7K2vWw
-	 laIvOC+8vVAScjXLIxgIZJ8s6/+pJvL0T65JSKCnZGIaYDqKqqzjhO+3gznS7vpPlU/oA
-	 m0fuO+ITy+s5eOyNDdbUqPo435G9QrZpYq4L+dsradKPBgwo6TXDYTx/kbtu5Jb3Oew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741665;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=;
+	b=iRF9fP+JJAzNHm8gyOz35z27Awu5hhUlDXpqlJovbTx3NWJqRxqsXTveHuPgWPVyeFdF
+	 FLIWY1ak/8sdhSy4vZ3l8taEVZKOmemFfAryCBX3NRwsKxXinppQXn8dgZVMaaH+MsOQz
+	 NuaTc8dvUjYfVTxzbb2QZjFvOFeWxsBLp7eQ7fEqRwtlrObOoOrnK8o9Amr+QCxiDPPfs
+	 wVa09x5zqcYN+xTUd6NugN+25oiqh72mnlyoSvYnOymMt1pJ9hEw4xo8+SLwJLc7H2uv+
+	 2Jl4+GjQhPrBMxCK5AIBveKM4QlB3g3R/jAdivC6Ej4HdYH3IlEX1HxDwy0+iFpEaZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b="UK1JluS/";
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCD1606A338
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCB5606A333;
+	Tue,  8 Dec 2026 14:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCB5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4150D1F00A1A
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741552;
-	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BzRU7AyYdzu6AeEwe6A35F8VZlkMQO6iLQN6P2EHymxOPj4gj/JBmQN3jPlj1829n
-	 NxhraqpwQ9KSoQe8II/aGjYXlZiVlqWBQgAJUvIrkTNNiSSkGCentQ5A5DdcRaUwLr
-	 1zH8Fu8qts2bbGVgynDGXMOCrMHD7TIvNhrfYGVvhYjWyCnWIsqRT40CypEj9k2H5d
-	 poRfRh4+TM97Z7KdQdy+XX5ATRanG6x4wZQrsR7ozTSel2r3JvrYLnwozUMZzYNJrg
-	 myPcfZmD4h2dpkw+juA9W843pMOq/Xinz97zJi18ErFcP9pC14hR9sR+NOkYvKYMXc
-	 6U3PTg3EV5A7Q==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so1299832e87.3
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 06:52:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGQG1sRhlaXFSAAJ1MIcIJF6rUEY/DHxCicW1X/KocjsJht0xhJOUKiaWaoNAHx4LJbt7mR4NVFhKw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/rxVTpPXk4sy+xcZ1mTVfJzgimVDNaHsF5i694LSVw639sktx
-	sHJSKMj3h7j0ezyKE9R6VYhJSxAYLjKjg6scwcndyEfcOck4mtyClfoFudY/z/zYfbgbFicYF3Z
-	zgFH5hYhRybMOhZ+kdUoU0+PLcKhAsj4=
-X-Received: by 2002:a05:6512:3d0f:b0:5c0:4cb:2415 with SMTP id
- 2adb3069b0e04-5c386179abcmr3516130e87.28.1796741550631; Tue, 08 Dec 2026
- 06:52:30 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=UK1JluS/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=; b=UK1JluS/OfNcclvVjdb/X9gtqh
+	OxLWzH1y5WQmZ8PtGdwY2RnR4FyoswXUt109VYrq4+8/1eHy9Pq/e8F46iOsbu5XVLTOR49HlbOzc
+	4hJFUs7l00XgxEciqdw8GPbiofetM460XCWo+28yfhUlTzAV1dSDkWSX6WXWmt3bm+nlrLxvUftJS
+	BXDyP3ulf+r/IlvbyN6v6AYlOLEx4SNwjB7YjKlCTG1lSeBEoWQnroCUS5Gxd7ZT85SYVApYYoo04
+	1aaWy2mqf+5gWFtcwtJbjbIbjwGFWP1ywI4QnNpP9de8hO3hGbJAjt2AlSY+W+Y1bwPiK7sqRkABc
+	VTsUyywQ==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xawaF-0006gN-0O;
+	Tue, 08 Dec 2026 15:54:23 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xawaE-000B5d-2a;
+	Tue, 08 Dec 2026 15:54:22 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject:
+ Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: add support for
+ USB5734 hub
+Date: Tue, 08 Dec 2026 15:54:21 +0100
+Message-ID: <8328560.DvuYhMxLoT@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <sashiko-outbox-256071@kernel.org>
+References:
+ <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
+ <20261208091821.1454137-2-alexander.stein@ew.tq-group.com>
+ <sashiko-outbox-256071@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,118 +80,68 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
- <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-In-Reply-To: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 8 Dec 2026 15:52:18 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qtGQ6mDZyDFGvj4PXIJAbdk_4wSiGq8uKK7NW7iopxcvRgR4FyKZsDPbQ
-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, rafael@kernel.org, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
 
-On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
-<christian.poetzsch@kernkonzept.com> wrote:
->
-> Hi,
->
-> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugre=
-port.cgi?bug=3D1156709
-
-That's a very similar platform though and I'm starting to suspect that
-the issue may be specific to the 6.12.y stable series.
-
-Would it be practical to try the newest 6.18.y kernel or the newest
-mainline -rc on one of the affected machines?  Especially trying the
-latest mainline -rc might speed up the investigation considerably.
-
-Anyway, it follows from the log that you have two XHCI controllers,
-one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
-corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
-
-The first one apparently starts in D3hot and never transitions to D0
-at the ACPI level.  The other one starts in D0 and goes between it and
-D3hot both ways a few times.
-
-What probably happens is that on the 0000:00:14.0, the PCI config
-space reads power state D0 to start with and it never
-runtime-suspends, so the power resource is "off" all the time.  Note
-that the later kernels would attempt to put it into D0 during PCI PM
-initialization which would activate the power resource, but 6.12.y
-don't do that.
-
-It is unclear to me why it worked before (upstream) commit
-2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
-resource is initially off.  Turning it on would require another user
-that for some reason is skipped after 2f4ddf2bd1ba.
-
-I think it would help if you could send dmesg output with dyndbg=3D"file
-device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
-6.12.121 and the working 6.12.118.
-
-> On 12/7/26 11:19 PM, Augusto Caringi wrote:
-> > On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrote:
-> >> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
-> >> supply. [...] Reverting these two commits on top of 6.12.121 restores
-> >> the 6.12.118 state:
-> >>
-> >>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for abse=
-nt devices
-> >>                 (upstream b91ad39f29ce)
-> >>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
-> >>                 (upstream 2f4ddf2bd1ba)
-> >
-> > We have a related report in Fedora that appears to be the same class of
-> > regression, but on a different subsystem and stable tree:
-> >
-> >    https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
-> >
-> > Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake=
-)
-> > Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-> > Driver:   i2c_hid_acpi + i2c_designware
-> > Kernel:   7.3.8-300.fc45.x86_64
-> >
-> > The touchpad fails to probe on 3 out of 4 boots with:
-> >
-> >    i2c_designware i2c_designware.0: controller timed out
-> >    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
-> >    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-> >
-> > The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-> > rebinding the driver via sysfs after boot restores the touchpad until
-> > the next reboot.
-> >
-> > In the 7.3.y stable tree the commit that introduced the regression is:
-> >
-> >    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
-> >                 absent devices
-> >                 [ Upstream commit b91ad39f29ce ]
-> >
-> > One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
-> > Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-> > since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba but =
-not
-> > b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
-> >
-> > Happy to ask the Fedora reporter to collect the dyndbg boot log you
-> > requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that woul=
-d
-> > help diagnose the 7.3.y case.
-> >
->
+Am Dienstag, 8. Dezember 2026, 10:24:38 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb sashiko-bot@kernel.org:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] dt-bindings: usb: microchip,usb5744: allOf omits
+>   microchip,usb5734
 > --
-> http://www.kernkonzept.com
-> ---
->
-> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
->
->
+>=20
+> commit 2c82fed9e0dcfdb0b04507a6003b51641a3818f3
+> Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+>=20
+> dt-bindings: usb: microchip,usb5744: add support for USB5734 hub
+>=20
+> This commit adds the USB5734 hub controller compatible strings to the
+> microchip,usb5744 devicetree binding schema and updates its title.
+>=20
+> > diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.ya=
+ml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> > index c68c04da33998..6991bf5c540fd 100644
+> > --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> > +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+>=20
+> [ ... ]
+>=20
+> > @@ -22,6 +22,9 @@ maintainers:
+> >  properties:
+> >    compatible:
+> >      enum:
+> > +      - usb424,2734
+> > +      - usb424,5734
+> > +      - microchip,usb5734
+> >        - usb424,2744
+> >        - usb424,5744
+> >        - microchip,usb5744
+>=20
+> [Severity: Medium]
+> Does the allOf conditional below also need to match microchip,usb5734?
+>=20
+> Right now it only checks for const: microchip,usb5744, so a
+> microchip,usb5734 node falls into the else branch referencing
+> /schemas/usb/usb-device.yaml.  That unconditionally fails dtbs_check
+> validation because usb-device.yaml requires a usbVID,PID compatible.
+>=20
+> Skipping the then branch also leaves USB-only properties like reset-gpios
+> and vdd-supply allowed on microchip,usb5734 I2C nodes.  Using an enum with
+> both microchip,usb5734 and microchip,usb5744 in the allOf condition would
+> handle both.
+
+That's correct. Will fix in v2.
+
+Best regards
+Alexander
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
+
