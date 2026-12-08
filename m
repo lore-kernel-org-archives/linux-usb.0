@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721917;
-	b=wHv9sglcLzDhJfkef7vfcM9O83Lh8Wdj0j3jBjl1Fb1cijQFKLyFQ7ABmJB7QJ/11+Qs
-	 3vhCGPq18Wxn+F/0Mk+mZ2PIb12FsFBYCF1/c81oobtp9Qf0thWqe3mA1MCXH2ir9O9Ua
-	 JR6VC15QcESvHTjVMt5sd+wZvI+UHPynU7FQDxYQcBxcBeUsVQFQlh3iflrTCLCnaqOvu
-	 A0dAaFLVWCnE2BFL86hxg3bmNFLPFSg8z4DxF8TNB6OnpWXANj9EDjiKzTzD+UgHcqxYS
-	 tk0j1qE7AXcaaX44v+x5E9pqtr96JNUGv6y0w4s2U7ZBDFQJCHELOHZITyn2N8wAV/g==
+	t=1796722068;
+	b=huCmZIlce+bj/488kMieUpJCD6YoaKx8J6P1Z/RBmU9cfW/lD8nwhC/wzAYNUTrPLX/Q
+	 PQF25en5EfKXkMmqNLevXc/c+rbDnYeQ45X8WPb/wE10AbENOGJlXnG2l3TyW9A5UseO0
+	 oSr4TycvnaBSgznrkU/HgjeqFfVf/tNrfvJbsL1Zw8UBIJX5RNPRFeQXaw62slK+T34oB
+	 8cc5X3GsAbuiTBmDgf8BblWyQkcWO7U9ZkmAUfZmKUyVVQFMdYy1j4/ODEhOCZ50ZHIp/
+	 ol2Puui7dk8xOWxVj7T+/FuTsOt08qUdW0Gl9cy4Y4s7dW0EZOHfyVlssNtyC1HgsJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Nc8ryCDbAwDZLAMSLsoy7NSQqO7VMtIJA+V2VhZvVGo=;
-	b=K6j5nqEg5/7ksMLNr1Ok3zXTRd5nQpHoH03t3L4B9nPfEhaVOPLiCY1LoDPoW+o1790P
-	 GLHo0JxgAjWl0CVyIMmv628gAd8iWBx7T7f4fKHbrvpo4oDXEAH3UrNSgjusLF0bQKTr4
-	 qqD4NwNHs+o9Uxu51iUFPmgnbwuThf0NfWEDMdKf35MSvnO2CoWoD/P7Biyg+ZFgZn392
-	 2Uzi1WLmp2MTNG69qNoXovYwhLsN/c+cel4fYTW0xKVZyUBvaG6DSfNFmqgGXwfpwgObq
-	 xS3Q6HpLu10VIC5IZk6O0z2URfu1yO78qF17ioG/XdQ5BRvgOjTsFQq5eg4CIWCGPMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722068;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mrkmqQfdIFh1Q2clRFFhyAf+hHlZQRTO7Ytt6m/q+zc=;
+	b=HyQ+1WlvwSDPEYYRiqMhRQ07di3evz0WVaJB6styMeLIk1YjNm3fR+5sVGg32VhwMfYP
+	 yuI7CnK4SK89s3gb0vdrKK2TPKwPPXfSZW7tRoTeKkZv9Dkii9fqmjkYXvhKYPXbwWaCa
+	 BAxF5rGAIvQsPxNEx/XOIAYvPhpgH1xgZamh7hW5Dkw7zzegDlU/3jQyU/Sz38DDv+v6Q
+	 HfGkhGcNI6uQWIPeoV+O+HGbRhYm/T9Lgoommb2hhuy9EiEKzEswYPQ92BFp/truZ+PU8
+	 LHRfSsxvMvAyCTZYyEwmu55YRO1vMkMFdWRFVtvGUNo+cOHaxg9NnntWiQxKO9DZPhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=EGb5JGXh;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlPReO8h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5BC606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 09:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F5BC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8904F606A31D;
+	Tue,  8 Dec 2026 09:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=EGb5JGXh
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so414352a91.0
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 01:25:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796721915; x=1797326715; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Nc8ryCDbAwDZLAMSLsoy7NSQqO7VMtIJA+V2VhZvVGo=;
-        b=EGb5JGXhUxsu/V7CraO1tFk+fr7Al8H/UNAbqX7gwPSfiYh/lZTgli3Ox/FcteDi5Q
-         /suThkFXUj2bGYvL+7Dcf51bxn8Wz02qoba6mFhcZ9tPoR0tZjIySUz1Y8oTtntKrcPJ
-         +fSWC8Q7E0mGml5eYRCw8LCK6RBrl2xDZeQlU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796721915; x=1797326715;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Nc8ryCDbAwDZLAMSLsoy7NSQqO7VMtIJA+V2VhZvVGo=;
-        b=2GwyzkF1DdLvXXY9uHAGRwOS4gj3ZYLAaIDTdEd6S5/ZmPqej17ktG/my/5YUVUkG0
-         uHxbfMqlcs4s/frHiNxTIfhlD1yks6M/xqXCg8tzNXcv869nMTcIDbQJO2PknhxPi+Om
-         /a8hpDS9U7LKqg/sqVbTtJBNswLgjUDp+jAhZdkctlsg+3iXxFRyM5Ha/i0omETH/Fl0
-         xMeqg8/FMEYg0ris5unjdJu8o2idzF0s8+YpCCFivsNCLEjb27SyIEwSFUmqEX1y28Qg
-         bLfbZTRSvwmK6/bOFlL3xhpjI0vUnACkTfTXrpHHAjebtH54xv2o8oikvIctogsOs6xE
-         ThJQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1KSm0HZ+aGSJl4MSjhsfc4KK1FxifaqtiJiHdRSpmxEaj+dhTmhczD2daoHcq2wTblLTOPCusVCQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEd8hw6d6c98T46SePb7T8jernhrF3AiLLvCUahyuNc5F3w+/97
-	qqNMDB9aPUrYGfhvhTR7YYMIF7yD+aPdWywQOmuQ/FZUz+hjtfWK31jmOwYmMyla0g==
-X-Gm-Gg: AZFdTZdvl6ihtYieMAo697SE5snx3qJYZA7jDT2YewWwTif0GzwVNVcBS026NZRdkup
-	XKNb175DMYTlg3730j2vdKifCWuX7a7BAkSPTKnw3WknQB7orFffAhEXIlfgFb46OGnJi7+B6Qa
-	ZmGISwLSOV/JNFVn37j97+aOQQCQVjLfDERuKnPliNc9OrR2InnpXR99MS4R+1jz0ELyoJUgbPA
-	AIGxgVuBcweqvCmuKU4D7Qu01k6oBlL71USZqNNgddryrMoZ0J0194ANSD8+gcXOn2hk19efCUc
-	9nNzP6AzSavDKmFRzWb2ut/gRZHVtcMPvrJ0uakrFm4hKGMB7BtnxhtGIdXffjjxiulLiSnjJ4v
-	kom8r6s+HHjJ39wfCgpFcokBbhzebG2H85lQ6XkCy07Xw5YxQRsslE3jrSmvz36yD+ovW4CXKG1
-	JgX6gbL7ff8rONIWFjjyJTOAvXSpIHJ+wRNc6hNXZ/3hqpCY2DLlEDD5TdekeV6aH5melSd87Jw
-	1L8ip81IIsqy2+RSc8SkxkobKEBGgyiEqCrmzzPIZCcKiZ1hzYKK//gm78/Oq9X1przInuJx2LR
-	LV5JmHgYqro/FBemnt1VRYQMmmUIUFJOZAc8Ij3NH2icl/j0cHlQ2BzQu9iOi6AjQUs7gh1QITA
-	MMFawj7IOQabn4/3LDvkiXvykontJYsy1QU/Q0oYDZHts
-X-Received: by 2002:a17:90b:53c3:b0:3b0:9a1b:b709 with SMTP id 98e67ed59e1d1-3b5e06de08bmr12395685a91.54.1796721915573;
-        Tue, 08 Dec 2026 01:25:15 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd21117sm3373279a91.8.2026.12.08.01.25.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:25:15 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Tue, 08 Dec 2026 17:24:55 +0800
-Subject: [PATCH] usb: misc: onboard_usb_dev: Add missing GL3510 device ID
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlPReO8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDB01F0092B;
+	Tue,  8 Dec 2026 09:27:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796722068;
+	bh=mrkmqQfdIFh1Q2clRFFhyAf+hHlZQRTO7Ytt6m/q+zc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nlPReO8hVs/4Wogfua53bok3VebgWdl0my4sS+ZG1GE7gOt+e7v1YVNYR82XDk2Sw
+	 qKeOXs5bd5nhq/DNhdT9eaXgZVOCoLxqwYO4URokXu/03Q/u/43VaQ0NU8ar6KAIfz
+	 1CPNEhih5EjNHbWlsl7qDkSeLRkieQnaMUJmAL5unIta8yeDw4tyWkeziTAGZrz9G9
+	 GrGjGYylowmgyc2bs6GXgNMB+4/VcC1OSUq2tsuhhroMpP6B6uyNdF6Ftj7VFrG0FA
+	 XUlOdEc9UzS7Ov4PT0mDl47ty1XbjpYWBQXrE0G6YS6+ulnRugcCFdHKU25iz/irbf
+	 zj/j9PKmhOXhA==
+Message-ID: <sashiko-outbox-256079@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] usb: misc: onboard_usb_dev: Add support for
+ Microchip USB5734
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Stein" <alexander.stein@ew.tq-group.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208091821.1454137-3-alexander.stein@ew.tq-group.com>
+References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
+ <20261208091821.1454137-3-alexander.stein@ew.tq-group.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -88,54 +61,75 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-next-gl3510-v1-1-bbe18158b6ce@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAObMF2sC/yXMywqAIBCF4VeJWTegRhd6lWhhNtZEWGhFEL17V
- ssPzvkvCOSZAtTJBZ4ODry4CJkmYEbtBkLuo0EJVUglKrR8oqNzw2HOcimQ+kzJytrS6ALia/U
- UJ1+xaX+HvZvIbG8G7vsBUcVJiHMAAAA=
-X-Change-ID: 20261208-fix-next-gl3510-ed3218ff7ca6
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Matthias Kaehlcke <mka@chromium.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, linux-usb@vger.kernel.org, 
- Fei Shao <fshao@chromium.org>
-X-Mailer: b4 0.16.0
+Date: Tue, 08 Dec 2026 09:27:47 +0000
 
-Commit b447e9efe50a ("usb: misc: onboard_usb_hub: add Genesys Logic
-gl3510 hub support") added the "usb5e3,626" compatible entry in
-onboard_usb_hub.h, but omitted the id_table counterpart in
-onboard_usb_hub.c.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] usb: onboard_usb_dev: missing USB5734 IDs in
+  onboard_dev_id_table
+- [High] usb: onboard_usb_dev: skipped SMBus init for USB5734 in
+  onboard_dev_probe()
+- [Medium] dt-bindings: usb: microchip,usb5744: microchip,usb5734
+  omitted from allOf
+--
 
-Add the missing GL3510 entry in onboard_dev_id_table, so the driver can
-bind to the hub when enumerated.
+commit e5bfa8e23aae3bd2d135b061b0555c7b76138024
+Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-Fixes: b447e9efe50a ("usb: misc: onboard_usb_hub: add Genesys Logic gl3510 hub support")
-Signed-off-by: Fei Shao <fshao@chromium.org>
----
-This is based on [1] that adds GL3525 hub support (added to usb-next).
+usb: misc: onboard_usb_dev: Add support for Microchip USB5734
 
-This was spotted by code inspection while preparing [1]. Although I
-don't have the hardware to test it, the change is straightforward.
+This commit adds the Microchip USB5734 USB 2.0 and USB 3.0 hub compatible
+strings to onboard_dev_match, reusing microchip_usb5744_data.
 
-[1]: https://lore.kernel.org/all/20261111103710.1393311-3-fshao@chromium.org/
----
- drivers/usb/misc/onboard_usb_dev.c | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboar=
+d_usb_dev.h
+> index ab99bf28649e0..e34a8955c8897 100644
+> --- a/drivers/usb/misc/onboard_usb_dev.h
+> +++ b/drivers/usb/misc/onboard_usb_dev.h
+> @@ -176,8 +176,10 @@ static const struct of_device_id onboard_dev_match[]=
+ =3D {
+>  	{ .compatible =3D "usb424,2422", .data =3D &microchip_usb424_data, },
+>  	{ .compatible =3D "usb424,2514", .data =3D &microchip_usb2514_data, },
+>  	{ .compatible =3D "usb424,2517", .data =3D &microchip_usb424_data, },
+> +	{ .compatible =3D "usb424,2734", .data =3D &microchip_usb5744_data, },
+>  	{ .compatible =3D "usb424,2744", .data =3D &microchip_usb5744_data, },
+>  	{ .compatible =3D "usb424,4604", .data =3D &microchip_usb4604_data, },
+> +	{ .compatible =3D "usb424,5734", .data =3D &microchip_usb5744_data, },
+>  	{ .compatible =3D "usb424,5744", .data =3D &microchip_usb5744_data, },
+>  	{ .compatible =3D "usb451,8025", .data =3D &ti_tusb8020b_data, },
+>  	{ .compatible =3D "usb451,8027", .data =3D &ti_tusb8020b_data, },
 
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index c39b9c7de78d..68e2dee51c48 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -685,6 +685,7 @@ static const struct usb_device_id onboard_dev_id_table[] = {
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0610) }, /* Genesys Logic GL852G USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0620) }, /* Genesys Logic GL3523 USB 3.1 HUB */
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0625) }, /* Genesys Logic GL3590 USB 3.2 HUB */
-+	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0626) }, /* Genesys Logic GL3510 USB 3.1 HUB */
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0629) }, /* Genesys Logic GL3525 USB 3.2 HUB */
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0630) }, /* Genesys Logic GL3525 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2412) }, /* USB2412 USB 2.0 HUB */
+[Severity: High]
+Should onboard_dev_id_table in drivers/usb/misc/onboard_usb_dev.c also list
+USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) and
+USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734)?
 
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-fix-next-gl3510-ed3218ff7ca6
+onboard_dev_usbdev_driver sets both .id_table and .match, so
+usb_driver_applicable() requires an id_table match to bind.  Without those
+IDs, onboard_dev->udev_list stays empty and onboard_dev_suspend() powers off
+and resets the hub even when downstream devices have remote wakeup enabled.
 
+[Severity: High]
+Does onboard_dev_probe() in drivers/usb/misc/onboard_usb_dev.c also need to
+match usb424,2734 and usb424,5734 when an i2c-bus phandle is present?
+
+onboard_dev_probe() currently checks only usb424,2744 and usb424,5744 before
+calling onboard_dev_5744_i2c_init() and setting always_powered_in_suspend.
+On a USB5734 strapped for SMBus configuration, probe returns 0 without
+sending the SMBus attach command, leaving the hub unable to enumerate.
+
+[Severity: Medium]
+In commit "dt-bindings: usb: microchip,usb5744: add support for USB5734 hub=
+",
+does the allOf conditional in
+Documentation/devicetree/bindings/usb/microchip,usb5744.yaml also need to
+match microchip,usb5734?
+
+It currently matches only const: microchip,usb5744, so any I2C node with
+compatible =3D "microchip,usb5734" falls into the else branch referencing
+usb-device.yaml.  That schema requires the usbVID,PID pattern, which makes
+dtbs_check fail for microchip,usb5734 nodes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208091821.1454=
+137-1-alexander.stein@ew.tq-group.com?part=3D2
