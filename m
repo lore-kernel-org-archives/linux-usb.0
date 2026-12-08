@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764963;
-	b=J78JuNMd4wz9i5v3+fzB9HN9q0kQj1kgvp5Gjclti5TsvEgWnbtok2X7cb1PyXKikjhY
-	 CEhkgFkAH1+xGRJt/Wb5wJbslSpZQOrQRLnUC+CdaiMz4CJDc4OfZFqWSUBisrI2OI/tn
-	 BjcHhO7VN4CYEM2X7sGgKISW6UDIeEg5A8/lDSdXOiGvEYae61cCPbOxR7q8cA4Xjy0UC
-	 nWQclOFSRexNJdY81vSG04yIjxh6Bdyte23r80270vAMmbNvas5mrnaD9O/p/VijLEYnj
-	 avnKzuYN1R+Bv+XUHNVdP3LTDiPDpcnEB452VYTXpY7SJZsJrcKml1+qAimICAYad7g==
+	t=1796765509;
+	b=rysx6G0liXJ1p1SUEhp6SKXaRoNfVR2mA7VqFBxEaF2D+YkqMiisNtpbsFgCpLApTf5B
+	 JVdnfFRSNltEVPTN85kvRj05Ohyuv1F04n3rctHSRDvkztI3pZ8eqJf6a2U7KaVody/TL
+	 2KvET0QevJ6x6heoPiwfdUG0iHzhtGnyjSSwo47TaRs8RGPVeYspLymCTaasNFLSWlpsY
+	 fjaZyQdfNZouzEXQe2EZKUK+5KB1YuCKhbAOUcw+uleGzvnL6uGIY2dsjIwXOxUWauv83
+	 AeARwjQQpO6IZcsNZN2q9LRBEVdInVLl2YkM0EqqYJWLuaU9//f7hnmFk8DF6YA7CnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yJdAPSJUUYKo86Ne2SIWq827Y5rUOVRrNOkmwvY2LrA=;
-	b=Qm/f/EB47A/pwGAZt0XoU4cM2xZwEjKwvsRtvtXYLHAXEy6vT0tamS+N/IcmqpVfTIeN
-	 iZ7F4jW5kjcwG8YsYGwFve0g74KaBeMjoKmZv+qzZXOiBNS3u85sn48fHzEu5s4zWGvG6
-	 o4NXnU7YMTqYVLbH5BfQBuPFSbZIXkDVEqW1hb3ALNKo6EP3XcSh2DdQ0W+pkuJER7plr
-	 IpVngM0HHVDLohGdaMHbofx3seRlBUeDjA5WCMnHzLLBFxcrUGqiFt+Q7C65VYyVm9xWQ
-	 9d5uJPGI+X3OwA2p2JNegQMB7H92sruKLp0Xly4ipUX344ydpGt0IQn6KOjzv9b7jXg==
+	bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+	b=NX4ip0Re/apF+HY3MMD1O3MQDttyEqXpJChBxQMh34smh9oZ4q8K+tKcx/WpyhGW6LbD
+	 GffN4KPFqW6iH77jEGf9YL8Ved6Bw+2O6Tsw6tkkTNsQBEEMahBWFcJLpVLm7oWqU45i0
+	 QRGtjlB5fWwxSqYG2c9NE64h9aPxMctqasUt53fyTg/imF4LPIOWmhfa1ZKGEXbH+WR6L
+	 QkKozzG3bEw/v/M5VAq+8m71pQAP2V9zk6V3blNLYb4drSj4pjz1moHD/lEBzDQWDFFvv
+	 Qa7jDuYnGN25NSWW2JIc294r6eQ5XmjCr92XeX60SIz45gaELrhRcCSMtUKyB7nYsow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=j-ernberg.se;
-	spf=none smtp.mailfrom=j-ernberg.se;
-	dkim=pass header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H6kt8ZBo;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JMbDxoA5;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743F5606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 21:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-ernberg.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=j-ernberg.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C28606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 21:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H6kt8ZBo
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso144562e87.2
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 13:22:40 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=JMbDxoA5
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4b190cdc9feso147195b6e.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 13:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=j-ernberg-se.20260707.gappssmtp.com; s=20260707; t=1796764959; x=1797369759; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yJdAPSJUUYKo86Ne2SIWq827Y5rUOVRrNOkmwvY2LrA=;
-        b=H6kt8ZBo6DErEooTHeQHSFcsd58zC/MTXpfbTQsF8x3bwjFgoa/1ZO9RW70wl15XuU
-         erIz/svA2yC8s1m9vFWi6yxRvupQcks58gcnEG3wmaf587n5Ac+OSUxKDg3g5/43WnAD
-         vMCogPGNUzcnyjN0BliRYxwxOuR1bxAZtNnCd0xXSVq7XDy27DQKR8hFDL0F/mcEXsYM
-         d2RABr2YvN9EoWIjGAcrumDUtw6n0FQOWVvaOae0sqVmst2QULXNMk7p3QeViiAk54Cj
-         eSRJoB0LHRRwrTLTcdau2v9xopt/aaNavFQ6z0FswhesSQypDEmjX7so1YPrkh5eP/9N
-         8haw==
+        d=linuxfoundation.org; s=google; t=1796765507; x=1797370307; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+        b=JMbDxoA5VY/ueRUTP9hWSDQyo4MNV+YWJKjGQ9fMdIcFVTK+Hihx/niZQQQHae216K
+         EtoUhYicxX81ZAp8pdsyiPGWZkyy5lB86KXV1XlZRbAP16eFdiU++3RvtRYgeBntBiXY
+         9aZTkrpkP0eyTOMWmG+dl76PeyHZjnO4z3nAU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764959; x=1797369759;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796765507; x=1797370307;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yJdAPSJUUYKo86Ne2SIWq827Y5rUOVRrNOkmwvY2LrA=;
-        b=yVpaCefuHEMOeVWkpRNu15DR1aO3hmWzKql+i7uDOy/14YLlXuzRijxKKAQPboQogV
-         2vkSiJcos7jKQHNNHyEbr7q+Na4N8bX6kKjxpZyQSIf+Lgj7QfV+zECOJfwQPFiPt5+v
-         SN49F4IYyBHof/jcQ+mzSTcrbOj/h4Tk8HZqaZwM8/OnfrNCBfvaJ4TTm01vWYR2TI2/
-         TT5lhnZPPyQish9CMa7ePr0dVAJDPpNtR4MU1FDHrO0SyUe7FrOs6PmuZKNwj+R8moCa
-         5rQkFFrYZxGZu0e2saZxR7pq/1mI5lM3xiidmaQxwqHpo+wCoCiu6QJAgc/NsA9B01H4
-         AzdA==
-X-Forwarded-Encrypted: i=1; AL+hErFGorKSMZxdoSnxY3HLbbbXpCyX8GuqY9DOGBcLX04nUdtxeoIE3ZRhz8rt/yO0qnZqvVxVfMSzUsY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe09MhnxburruHLUJeyofQk/LYvL8N/bzgxnuLk8zgQI1WT9Y9
-	5ji67Tg9TB3WNJpllk4ZnMwSdw6WzlFe36sFwrDbrXq6vVi6qfIUclilW3iSPEdsDiw=
-X-Gm-Gg: AZFdTZfJtcntTQdiOzB7qrIdjSrayJVbc1YuO12e6RbGKKf+MqZh3juIUcS/Q8XxNlO
-	9vw+tvcgoO4Faz9FEmia1nVuEM24CfEvm6s0g9g8e4stRfGPHnJ6p8U6DLjyTdIEpgBke5tKvBB
-	Cwk35OHHp+fVgBeDPELrL5ASi9ZLXiEO8Abr4KGiShQCJPZh5NFNIfuQu6Y+0INEzVyqBOnPZHy
-	H6gswl1OOfL0LDRqqnR6xg5D8aV42FDL3+0HHZthJnPVhMMUNx8pl9Y0agARy2QKKEjtBNeTQ48
-	DvgzyG05vaWb/dFaZJWB4L4s9wT3hfccGViZj366w70mFawyKPUZOwGheFxn/O0GjscIt57zgdz
-	yazDkz5fdzBTfPFf5Vlor2c3vRPIJOimWbesg+RkqupUj5avWwI7r/pjiwz3IS5e1QJtBF5NWhe
-	X0KtmZ117Jkc6a78GEls8wkaA4Mv4U5pZkyXTTZYggkIUqS6OCCdYNQzy3ie9LHOsZWENRLZISE
-	glz1TfbpIBJRLw30hBxDeCPGHKzIxYYdrDPeiuBQZ7yRtTb7Cho0OBi/3iCaPWMVdLcPGp8dpZG
-	RTLC7xXSCu6gpvVsosaJIXZ4J9ZCLin5okQwlTKh2U2nW7WvTXYjJYiZ71VRNM8l4RrTSaTWAW0
-	YGvNurCKnYzzG0o8Dp4tWqG7dwsLmSwHx35T1JSoeLmGSx1eFF2gS6pGal0oskcjQxCy0JrorsI
-	LVlx0=
-X-Received: by 2002:a05:6512:124a:b0:5c3:7e6a:2e8c with SMTP id 2adb3069b0e04-5c3b4bac099mr113702e87.63.1796764959263;
-        Tue, 08 Dec 2026 13:22:39 -0800 (PST)
-Received: from localhost (78-68-185-168-no2360.tbcn.telia.com. [78.68.185.168])
-        by smtp.gmail.com with UTF8SMTPSA id 2adb3069b0e04-5c3b45c245csm160216e87.45.2026.12.08.13.22.35
+        bh=xQAjv4btW/V9f5X59hf45lXMpQKzCSs9dNyXPJT1rFg=;
+        b=qC1sYokKwe2Vlxl/zc0XVTxO7/XIdAfE+KNTkikHNjGvEKg3Xx7TNwf4a03MZWUwtg
+         KD478uGeGhkBgQ/cLTU93zKOxwJoP7I/B5ESF/iv+N1o6CTeGIPeZzwkUA8FJuw8InDo
+         O8/hn6mtdYG7kZLNrNeuYjepKXgPB3tIK/o87Bmp2LsfCOu4t4oTcOOu0UxhDzoZco2+
+         6UqSy7RdCTDjCeR24IWRKe4Xwowd/wAwkX1fcWGmmLdRqvNe+RrAzvr5fFtgbexhyOTt
+         uV6LMS83rxBQo65Kw2zNp9qP6JHJISs5k9l2qxG0QkntHYFH1pQEpasHYmytWd2oCSXk
+         4kVw==
+X-Forwarded-Encrypted: i=1; AL+hErGuSfplmfyn15Hw/dy4fIi+fF4OI/SqFaOW8rzLwjdKllPGDPGWkqucHKXVotgqxSWpUyPCijnKX3M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/roitAjnnzjdxFET+LX2ZIJJpIEfbMYmOsAAeLrtpK0qOK/VO7
+	ePZ3KWuFHiac95BCWfc2pCsBD7436h7oMzeyr0zyC2OMhdIbIYqkHWIk9mSnF0a3ebd3ziCLy6U
+	a6ebIEY4=
+X-Gm-Gg: AZFdTZfURlVQ/EVbxzWPcp10SVyX87Hg/jejJIlj0F7Mz9NcWdutqoiT2mP3ibPstr3
+	1n33d9BJQcI6EQZf9FSEZNtyFZX5VTPIslhyE0ywSrzHrWj8s3gzxRfmQj1DRF8sktDDZjrD5gc
+	dct4ZmZnKTAUER3Qu0r7ywlB6OzMLn4KasnyYupdtvO8jG6ZO+FNLr2P6GKVfFAoIOBP8kD1+Ce
+	HRfrKN9C+9eIloN1rG6PCDB1Ge+2X/sYQMpTXX5okoQaW82Ewb+qwzTOMUI5Efs7DyU4UY2uTaQ
+	4VGuWdvY8s5B53T+oVFXQZ6Cr1MEpr4at4WTOGKiKcCcBRJz/cSuhiDPfXSEbIw8zYkkHJAvJ73
+	np21BflOMzufD4XAlZx2AoqWwz+IQ9mrtKoltRlDqJ75ktCql7DQiBl6osNtdigeT9D2oUx6QcH
+	SIPvFzhkxL8IEudDy9/MHWnh40RKBij4z52NATPkZdYRZdolrE4WojB2lLTrKuSzmD+wEqSz0X3
+	Uw/89WpmyxOk/x9fMB9wTknY+JppKFeNdI4i4CBtRJuAnggY8eH4RhYYBwMO0whkNirK9Pm4x9z
+	MTDLb15iT74rKmXTXgjIQHojDWCeHH6IMlhL
+X-Received: by 2002:a05:6808:3c47:b0:574:6f37:6727 with SMTP id 5614622812f47-57f93b4bcd0mr666627b6e.3.1796765507025;
+        Tue, 08 Dec 2026 13:31:47 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542desm257143b6e.9.2026.12.08.13.31.45
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 13:22:37 -0800 (PST)
-From: John Ernberg <j@j-ernberg.se>
-To: Valentina Manea <valentina.manea.m@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Hongren Zheng <i@zenithal.me>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nobuo Iwata <nobuo.iwata@fujixerox.co.jp>,
-	linux-usb@vger.kernel.org,
-	John Ernberg <john.ernberg@actia.se>,
-	stable@vger.kernel.org,
-	Wiliam Puranen <wiliam.puranen@actia.se>,
-	John Ernberg <j@j-ernberg.se>,
-	Michael Grzeschik <grzeschik@puzzle.ch>
-Subject: [PATCH v3] usbip: Stop tracking work context in event_handler()
-Date: Tue,  8 Dec 2026 22:22:09 +0100
-Message-ID: <20261208212209.3537871-1-j@j-ernberg.se>
-X-Mailer: git-send-email 2.56.0
+        Tue, 08 Dec 2026 13:31:46 -0800 (PST)
+Message-ID: <555db0a4-16db-49b1-a1c7-389aa1d73686@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 14:31:44 -0700
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,116 +90,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] usbip: vhci_hcd: time out unanswered unlink requests
+To: Hongyu Xie <xiehongyu1@kylinos.cn>, shuah@kernel.org,
+ valentina.manea.m@gmail.com, gregkh@linuxfoundation.org
+Cc: i@zenithal.me, bgmerrell@novell.com, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+b6f11035e572f08bc20f@syzkaller.appspotmail.com,
+ syzbot+a7edecbf389d11a369d4@syzkaller.appspotmail.com,
+ syzbot+bfa320b67fcbe2583c6f@syzkaller.appspotmail.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <179618252653.6035.16935625331395123264@kylinos.cn>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <179618252653.6035.16935625331395123264@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: John Ernberg <john.ernberg@actia.se>
+On 12/1/26 20:35, Hongyu Xie wrote:
+> When the TCP connection stays open, vhci_urb_dequeue() queues a
+> CMD_UNLINK PDU and waits for the peer to send RET_UNLINK (or
+> RET_SUBMIT) before giving the URB back.  If the peer stops replying,
+> usb_kill_urb() hangs forever.  When that happens in hub_event() or
+> hub_port_init(), the hub holds address0_mutex and device locks,
+> wedging the rest of the USB stack (second attach, usbfs, udev).
 
-From: Wiliam Puranen <wiliam.puranen@actia.se>
+Is peer usbip host in this case? The device needs to be detahced
+from the client before another attach is possible.
 
-The work queue used by usbip is not pinned to a specific context.
+Can you describe the problem in your own words and why this needs
+fixing keeping usbip use-cases in mind, especially when you are
+proposing substantial changes and now you are up to v4.
 
-When usbip_in_eh() evaluates if the call comes from the event handler
-it doesn't actually check if the call comes from the event handler but
-if the call comes from the same context as the event handler was first
-called from.
+thanks,
+-- Shuah
 
-This can result in "sticky" devices on the client side, due to the
-teardown path in stub_disconnect() being lied to, and thus skipping
-the teardown when it shouldn't, or vice versa.
-
-Fixes: bb7871ad99ea ("usbip: event handler as one thread")
-Cc: stable@vger.kernel.org # v4.6+
-Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
-Signed-off-by: John Ernberg <john.ernberg@actia.se>
-Signed-off-by: John Ernberg <j@j-ernberg.se>
-Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
-
----
-
-Fixes an issue we've seen in our CI where USB devices remain in the client
-after the server side has been suspended, even after the USB device having
-been removed from the server.
-
-AI was used to help us track down the issue and fix drafting. All testing,
-verification, and final patch was done by humans.
-
-v3:
- - Resent again based on Shuah's request. Trying my private e-mail provider this time.
- - Rebased on latest usb-linus
-
-v2: https://lore.kernel.org/linux-usb/20261123140902.2177108-1-john.ernberg@actia.se/
- - Resent based on Shuah's request
- - Drop Assisted-by tag as those are not used anymore,
-   shortly describe the parts AI was used for in the creation of the patch.
- - Pick up Michaels review tag
- - Rebased on latest usb-linus
-
-v1: https://lore.kernel.org/linux-usb/20260803104342.2790105-1-john.ernberg@actia.se/
----
- drivers/usb/usbip/stub_dev.c     |  2 +-
- drivers/usb/usbip/usbip_common.h |  2 +-
- drivers/usb/usbip/usbip_event.c  | 10 ++--------
- 3 files changed, 4 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/usb/usbip/stub_dev.c b/drivers/usb/usbip/stub_dev.c
-index abfa11d6bde7..407ac55d85c5 100644
---- a/drivers/usb/usbip/stub_dev.c
-+++ b/drivers/usb/usbip/stub_dev.c
-@@ -474,7 +474,7 @@ static void stub_disconnect(struct usb_device *udev)
- 	}
- 
- 	/* If usb reset is called from event handler */
--	if (usbip_in_eh(current))
-+	if (usbip_in_eh())
- 		return;
- 
- 	/* we already have busid_priv, just lock busid_lock */
-diff --git a/drivers/usb/usbip/usbip_common.h b/drivers/usb/usbip/usbip_common.h
-index be4c5e65a7f8..2c91187e6469 100644
---- a/drivers/usb/usbip/usbip_common.h
-+++ b/drivers/usb/usbip/usbip_common.h
-@@ -321,7 +321,7 @@ int usbip_start_eh(struct usbip_device *ud);
- void usbip_stop_eh(struct usbip_device *ud);
- void usbip_event_add(struct usbip_device *ud, unsigned long event);
- int usbip_event_happened(struct usbip_device *ud);
--int usbip_in_eh(struct task_struct *task);
-+int usbip_in_eh(void);
- 
- static inline int interface_to_busnum(struct usb_interface *interface)
- {
-diff --git a/drivers/usb/usbip/usbip_event.c b/drivers/usb/usbip/usbip_event.c
-index 0e00c2d000f8..695af652c512 100644
---- a/drivers/usb/usbip/usbip_event.c
-+++ b/drivers/usb/usbip/usbip_event.c
-@@ -57,16 +57,10 @@ static struct usbip_device *get_event(void)
- 	return ud;
- }
- 
--static struct task_struct *worker_context;
--
- static void event_handler(struct work_struct *work)
- {
- 	struct usbip_device *ud;
- 
--	if (worker_context == NULL) {
--		worker_context = current;
--	}
--
- 	while ((ud = get_event()) != NULL) {
- 		usbip_dbg_eh("pending event %lx\n", ud->event);
- 
-@@ -186,9 +180,9 @@ int usbip_event_happened(struct usbip_device *ud)
- }
- EXPORT_SYMBOL_GPL(usbip_event_happened);
- 
--int usbip_in_eh(struct task_struct *task)
-+int usbip_in_eh(void)
- {
--	if (task == worker_context)
-+	if (current_work() == &usbip_work)
- 		return 1;
- 
- 	return 0;
--- 
-2.56.0
 
