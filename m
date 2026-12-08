@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746743;
-	b=LXhdGk+3vua7NybSrYrlIDP96bn9v/AQI4FcHwbzNkOAZFdH5/8pMplXfnsPP+O/Xwjb
-	 0YQfKQ54/Bx8xctHEMVNNuLJLB7KVq9vZAvp0Q0G1gZkiEJSg607xNSzdlUrliFSWjfaI
-	 0MuSYSwgLhhTRLocBZGNcJFtK3lll+tkeURUSKkJiHukueZ7x4OfZC7zppj+U7DgHasNC
-	 ggjDEbcavsnkCK4N9PQl2dRk33H/R4FPMM3djXW0CHo1pyxLRHou0vqrLSa/UxiFaT3mN
-	 7TRI8UthKFX1ERROkYCb209l7u0ryjTgnk4n4PtdaX/mS9W9lxEd4+FULCSHI0CdsCQ==
+	t=1796747056;
+	b=eHgIZnNDHr4bOvxXLwy8WR+kXVpFdtvmFj3l8jemdveWyUIBwnXHjNF9fHq8jFz0KLOd
+	 iu9c9Ys+WxpDhPz/nJxtjlJ0lHGNxqM8cI7s84Uuo/nubSER5rckczW/iNZJhKF7ng1i2
+	 B1PsKJJiTj47pCIBgdthsIi8Hmbk4RnLdNDEG8xgbg/XJNygAI1gLdxMj+5BJtiSycm2W
+	 m/MJzdJRNfsBvWFIXQbniQJCU6c2NmAh/LL37JTCKSfadAmHXni0YzlS3XXgm63TGb9RZ
+	 m1bZxO1pIcA7om6fZK1T/g9t9WhSjr+HCOgT8QVwpy8HON4Io2yOV7hDUyp5pR1m0MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-	b=bKYArL9oYYa+SfJS0pVZG/LayUoP5i8djmjIryXBeMRYN4aW6xWXyIpWxKbryV46IJ9+
-	 q7TKzf7HzAol0zIR6xDZcJ72o85V1aMcn+rF2dWz1b5qZa2eaNuSCn9NNXacJsnOk81bL
-	 NFDNCesQIEOT9iu/zHmg+oGoIQUnVqj27xW+bJClS7ggtVdIDY/YsJwYzeuM7yLGi313G
-	 purONMqdZn2k+QGVpf8xu9xmvX6yjA7IxhCFGpxU26IvCNdwYwrRAU3WTUAtkKDTSj1iT
-	 xdsIZHvqjBZRAZppIcVsZ7Y0gyuEJ9v9r/+vw+ZkBfu+5u0OXz6nnSf7oNSDTnbuhLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747056;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
+	b=X1DRdcVWxaL+7tMn46/qs63pIjNBK8mxyc8n6W3FZ1tPCc5MC9FwEnFFXMOQ21S0rMjL
+	 yFxRAafm1Ha4Oim7gFQxfwfr50c0I8b8/c0ph+2w7ZEqTB7mXyFZMQTXuAG1ZCIACX0Rx
+	 NwGhn4ixhV2qb/AVMO9nuH24dHbUFNq9g/NL52NVqqSlsydSPNVr0053Z/Q9pb2QPalOw
+	 wAQVvoPrUX066zb9ppSfg61z3NR5iyBhmDvcxypudLBspfjGcY4Sz0p9+9tUky/JtU0wQ
+	 UMGOLnZ8Zom9kTjpZwWoG2v65n8Ce4IEKebMyNwbybkkU/+nA6Z8gjTK/KcbGulxKxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=YQ3OPV9i;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E5E606A32F
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47E5E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBFA606A31D;
+	Tue,  8 Dec 2026 16:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=YQ3OPV9i
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so73766d6.0
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:19:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796746742; x=1797351542; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-        b=YQ3OPV9ij4G59LQhBk1DRbcV7rq4ZUIiM6YrCW9CsvPx19+/xM13QvnVk9CGhEREEh
-         SBOxAA6AdQK2eI4MqEKyV2mBu/nj9RS2ZgGX/4Ye7un0cygJN6YJn4EVsbaw0VVmzcAG
-         9joCOuid67ECE85+YccAdPNiAAwSzDveYzDzcNXKpw+OzAYqClyjqy0PEZatET5cw/Dx
-         pvdS5Cx0qiPuo/I+YCD294gVpiZgNs82We1JXcPeixeppZqkAjM/BY39mQaH4Rs0gn/2
-         moKIXp5EGWR5fncBL5PTyTJKgxoWGFkDnEnBvkUWVLVW1YddKTjMkS4fUxEch6F3NNRt
-         /Zhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746742; x=1797351542;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T+VVZ7E00qC30VUgPQdlLB7i342AUJTFBMU4nEBJU5E=;
-        b=PR2mNyGCJMWOEZOo6znoIR1uQhxWmtnpT4Be9T6ikE44M8QztIu9XFys4N0mIfo2Mf
-         5II4pLd7//2VCaTh25KbiMMSt+AKZiTVLumnkFwvTgG2MPMgtT1IcPlhGaPTfniNK5tM
-         oMnxUmWRY7z2uoi6DWtuv+9hEn0PH+8bp/ir8Dy7jsqkOcX3H6Bb1SYBiwg0p5V9s1em
-         SgY2RlcHLlCqYeSuHxdiMRXugUQO18U4LPgt/3tRHIy0BHH34ujMYksmtZH7IY/wxHGT
-         hOdetvL8JIuZ4mxlI406AbN5+ANiFN13HVuYlCOPlH07AlcAx9gX/SJ7EDz13BbdIszj
-         ElDQ==
-X-Forwarded-Encrypted: i=1; AL+hErHX0lsr9kGcNHO1UyzVMGTlcjY9hwBR713LPxv/SPIFeGzRMG1UcG+vHj38YMeWuwxc6+a7Tt1Z1MY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5lQuZL5p5Kwi0nQFzNDj93bQ9AOuxts7Q+kpUmE+pIsL1SUNi
-	g9bOpefCcQ1lZHRwr84Lsu+QsYzV6HabCd3mwyw0Q/UQv+0/gqfrQRIsXVpjT0pNnQ==
-X-Gm-Gg: AZFdTZdiXu25lpqjhyqbeF3p9x0sGG7xG/FXOK8y5z5e7azV8xswYYrtX58nsrBKXdF
-	rgnWoeGSoR3ysIDJZ1yU9d/PWm6lGJlfm8JLAzS/NDMZb0xDbimts/5KX0i4OIOlnYrKuSnVv35
-	U1G6TUgIgL5D+9c1SydIFIewSWsLH/jgH4uLrsOdSOTaaHnecuN2zogGTrSgX+hL9R4MwwXrAs8
-	uwzwIEAyhjO8BJ4mT0VFA/jsASTk9wsd0aW141rPN4jgnx2Nm38oqhKaqfxs/efMXXXy/i8J+67
-	fny7/ucnuQ/Vb4r2pIt2XJKMGsp6SeAyPFLHQypHzcij2/h5N0SVJHghJ653nkLdiSEnNlP9CrS
-	uwCApeV657JIwxifYQMXJuxgIWRBno37ZchjhEeSsaqxILm4WMnElec5Mrqf0PRFIl9iKvnQCZh
-	IiP4XwnvwxOqkbzsjS0pKhZZ7XBRaqomGvrjdyh3mTu8QnpnSVfFoXuOeiDze/XUy5Q8YHfjaRh
-	XD5RDIvGKipZ2t+B76ZMeXnBmdk9sVJn9MXtRqRooe8+CsaYdsvUiFQrrQ84w65/bxRoAfE/2MF
-	MQMeGh34+130TgbRbYTPZRAcrQlj
-X-Received: by 2002:a05:6214:2f0c:b0:921:3f1a:ee86 with SMTP id 6a1803df08f44-921e2461299mr188255846d6.25.1796746742086;
-        Tue, 08 Dec 2026 08:19:02 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm101934346d6.16.2026.12.08.08.19.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:19:01 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:18:58 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Mateusz Sikora <ms1qaz@gmail.com>
-Cc: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-Message-ID: <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
-References: <20261208160626.17200-1-ms1qaz@gmail.com>
- <20261208160626.17200-2-ms1qaz@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE40C1F0092B;
+	Tue,  8 Dec 2026 16:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747056;
+	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CEGKXyQFCorONfldLXNFUCrOu3dvxlS7CPce2Oe/UyxhedBAYi0KmtHwt7lZp0HE9
+	 3bHJaXJ5+Sii3bvC0VA1NCyFIN1J+Wb4o4bWO0T9CK2MH9pPh+EOUM4XCY2/OFx8S3
+	 tINI7qUsP4o060oinUVxx4Xp4wk6G2/2Xm5sG7dd9c+AB8KjoDLsJaQrkzHjwqx4iN
+	 w9UjvclHVrAlmGT8y+OlFvhuBxJquv3DuLJYY+dJ4mIyWtxLOJY7QPiBbpsUN3OEje
+	 SNbLFfqqB9baSWbJy8kU5dA8xd2pTLEWZJVsWxzDMPJqNln7wuBHW1Nhur+nmd5I74
+	 hC2VsfThEl1Dw==
+Message-ID: <sashiko-outbox-257018@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 06/19] USB: Reject usbfs connect requests for
+ unregistered interfaces
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+ <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,63 +61,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208160626.17200-2-ms1qaz@gmail.com>
+Date: Tue, 08 Dec 2026 16:24:15 +0000
 
-On Tue, Dec 08, 2026 at 05:06:22PM +0100, Mateusz Sikora wrote:
-> Drivers that keep several urbs queued, such as cdc-acm with its 16
-> read urbs, kill or poison them one at a time. usb_kill_urb() and
-> usb_poison_urb() wait for the host controller to give back each urb
-> before the next one is cancelled, so stopping them takes one round
-> trip per urb, which on OHCI is a 1 ms frame each.
-> 
-> Add usb_kill_urbs() and usb_poison_urbs(), which block all urbs in an
-> array, unlink them all with -ENOENT as usb_kill_urb() does, and only
-> then wait for each of them, so that the host controller can give them
-> back together. Blocking first keeps an urb that completes while the
-> others are being unlinked from being resubmitted and then waited for on
-> its own. usb_kill_urbs() unblocks the urbs only once all of them are
-> idle.
-> 
-> The following patches use the helpers in cdc-acm and usb-serial.
-> 
-> This patch and its description were drafted with an AI assistant
-> (Claude) and reviewed and tested by me.
-> 
-> Suggested-by: Oliver Neukum <oneukum@suse.com>
-> Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] USB: Fixes trailer cites unrelated commit ef0ff68351be
+--
 
-> +static void usb_stop_urbs(struct urb **urbs, unsigned int count, bool poison)
-> +{
-> +	unsigned int i;
-> +
-> +	might_sleep();
-> +
-> +	for (i = 0; i < count; i++)
-> +		usb_block_urb(urbs[i]);
+commit 106578087779566c9d8419f7254af884bf68b507
+Author: Leon Romanovsky <leon@kernel.org>
 
-Does the order matter here?  I don't know; I haven't given much thought 
-to the question.
+> USB: Reject usbfs connect requests for unregistered interfaces
+>
+> USB core does not register DT-disabled interfaces, and an interface whose
+> registration failed stays in the active configuration. USBDEVFS_CONNECT
+> still asks driver core to attach a driver to such an interface:
+>
+> proc_ioctl()
+>   device_attach()
+>     __device_attach()
+>
+> The interface has no driver-core private data, so the request
+> dereferences a NULL pointer.
+>
+> Return -ENODEV for an unregistered interface. An interface claimed by a
+> sibling driver keeps reporting -EBUSY.
+>
+> Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead o=
+f the driver")
+> Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-> +	/*
-> +	 * Order the writes of urb->reject above before the reads of
-> +	 * urb->use_count below, as in usb_kill_urb().
-> +	 */
-> +	smp_mb__after_atomic();
-> +
-> +	for (i = 0; i < count; i++) {
-> +		struct urb *urb = urbs[i];
-> +
-> +		if (urb && urb->dev && urb->ep)
-> +			usb_hcd_unlink_urb(urb, -ENOENT);
+[Severity: Low]
+Does the first Fixes tag point to the right commit?
 
-But it certainly does matter here.  URBs should be unlinked in reverse 
-order.  Otherwise you run the risk that you unlink URB 1, preventing it 
-from being sent to the device, and then the host controller sends URB 2 
-before you get around to unlinking it.  The device sees an inconsistent 
-sequence of transmissions, with intermediate material omitted.
+Commit ef0ff68351be ("driver core: Probe devices asynchronously instead of
+the driver") only changed bus_add_driver(), __driver_attach(), and
+struct device_private::async_driver.  None of those are on the
+proc_ioctl() -> device_attach() -> __device_attach() path.
 
-If you unlink them in reverse order, this problem cannot arise.
+Keeping an unrelated Fixes tag can mislead stable backporting.  Alongside
+654888327e9f ("driver core: Avoid binding drivers to dead devices"), the
+relevant USB commits are 885e97478bf9 ("USB: repair USBDEVFS_CONNECT ioctl")
+and 01fdf179f4b0 ("usb: core: skip interfaces disabled in devicetree").
 
-Alan Stern
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
+v1-0-61674379a6f3@nvidia.com?part=3D6
