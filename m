@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728131;
-	b=2kt/755UbqmtiFbH+gE+EoToUqMnng1sHe4qZA8LBQ9HpBe6Di/7Z3/sqEEEpeoJk395
-	 HGAcIdzHXVnlwFLPSB9lBWHf7A7NhsuPSX2CwoWDcvxTFowxBsYhbSKQa72BhQlvN5XNT
-	 OVYRxpUuhYZxdoJat1+sFuAVXWrKcWMCvQtTfREKy5BlkqGhimMzXUZVgjf8LfrOJizWK
-	 HeQF0iyAmtJ854ORPe6sa7L56l9bbbFRhiKxJE6vVo8wIwKFoh40TJpNz4kvypI1Qz8wO
-	 rUEYYOk7nPw9E8BDCo1TN+p6xlX0K3sH+CRFAajsOD4fgqHKVVYZwyIxAac0sppeXPw==
+	t=1796729172;
+	b=Ajj213Jt6D2qbrkoK0LuxvvC8bV6VRNGaouWpyZSp/u9PAZJduPgMlwMLUM6j4MBKxQE
+	 v2uJUv698ULvX82cCdFZEN4TtSAekATRkSNr7PKZYzHPMZy9/hOqqAeQkMRZcmgorcBuR
+	 AfxeSATTSHR2jP18S/bwqXFl+Us4Df2rw4kbW5JItknOZwYMokyALVi8EUd7u6KF+XtjW
+	 nyhIzapmzUajkc18O1KaEX+LvJ0PW3WkpYH4EXlLF9/oL0kRp8DjF06NHVcxDgcaSh8LF
+	 1tlupjDFvaVDj3bj9Od9+3xzAOERQTsvkWzekn0wnw8jRIZBKksy1+9Zbd6WQlpfyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
-	b=LrfCdGZUf7xCDul04wb1Shte6/JJEbVtEq9mGq4nUCSI9qUxT15JfoHXoMU5boDpc+wi
-	 e68qi3fXiL8NXWVHa1F9iLsaMRCgbx6tA6ZRXY+VchfRo0zDcXZHRYRw8bh18BL1lbiLR
-	 hXMOS2vhDAqks4Lm2ZLiy/h8dbiyzcgrIY45XEm/pE3zs0czTxTkFDANIBaS0/O7AswXX
-	 tz4F5mpHUAMKj0bs081ELwA+mcMbJI5BJLXIwfARB3w2MSjxna4iFiMGmhpHDSAYc8Pc0
-	 biPFBTCSQsQwAm8Ps07ROFszwpLxnMPoRGYN94GHLQXiQBlSkx+GEGQmZ6XYQfZOn0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729172;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=2ihhF0wxhp3Imiq6z/YPgS07v2qQSqGr4e0ViRxmX2M=;
+	b=dahJsI45BeeVHI3d7seVbJfDl54VyQKaZz/9BvCPaxIAhTZwL3EjQeShUaUjsQAIo5DZ
+	 /b4MYD3fGzP+T7JGzYidaWJxNfHxuDmg4gXdB0L5dISdc38GFrO+EJiiQ8PJ9LmHsiYhJ
+	 ORyqYB7MrnrrmN2H/LhVNKSVrEQDiKutRkRxgiC8jemAjkU/MHvPSreIjzntdVLc8pqg3
+	 NrQZGji1ShDd7um85G1FzlCqzKi1tF2v4CsVuOA6Ii2EN4b8dKGmAyFbh+8PgaeskLwcA
+	 yxNmDRcWvoN9EVR0qn5fWlDWh9Sz8A5o31NmewUNINGNzKNGjvcmeHpg8S2N9Srr3WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EFiMJ2TB;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PD07iIK8;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF37606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 11:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF37606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1254F606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 11:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1254F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EFiMJ2TB
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so2455069f8f.3
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 03:08:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PD07iIK8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796728129; x=1797332929; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
-        b=EFiMJ2TBo+I6M9Rla6oAcfMKpKNywYgMjojo/R+pkekLyI9gOTC3tuyOynFUVGOxrM
-         J5TDofzjiiO6OvZ4nEjgS956+ysK83wU+JLd8gKEPfDAeBJegtxiTpdiMS88QJhzwMwK
-         ACV4wtQLvBFtqTvzYNaA9fBzvfQIoWtKuvSuDhurV9iLB3ow3zsfYHldCJE0jtAGg1Vw
-         wjmYFzCCv50NtKskZvYB8BjV31qgVwh7gA4lH5jJW57pEUFprWgJVrxBzausE5IJyl9w
-         J8QwMiIMj2zZK7e3jmOeOiaaPHKrCpeFlnX8uL2/j42f4wRK8F7bNZ2KsWLIgIcMcLiU
-         wfDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728130; x=1797332930;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
-        b=WWAIMavoDj9PrU7Vj7+Ie0r/bgqKARrEuwihSLMGurZ+aWvP3GNbTeVcrwPFQmrpvd
-         TudHaUtyYoPHWfCj4O9qb297PD8c39LF794aug9K2Dpl4TCO8zAdW/3lqTPEamFS8h6z
-         md/j7CgYMkWPYjt8BCKRxrGG0ucw1MUzn4BMzgzoIt4LxgepRO5YRRjtfgi7kh4ZSgey
-         wBvHG487ubkI8GRB0IrbUVZOu++aivNFtKkjQ7dRK8JYLh8KIls2lfaV7DTg7w17VUXF
-         obGJiw79AZNSleLt6cANYS69Tc4xW5k2q29Na+hHca5Z+fRpjq94qpDInxDUElLI2Pq2
-         5YZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLBQfc/nL8WzHcM/to6WJ+/j5cbcnGLrKh2zeyNJVbZebeYwaYY0o25Zg37GxSmgsA4R4UOdL0hG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIJVQGVCld0KRn+0ct/eoa6WvaEtsB3Jttao+t86RFSGt7AGR6
-	FYDkVe1queGCCe4LgkT5nx15LUrlsjt9xdaCGYNqrVacmO8/9DU5QzfmgeQkQF4KRAE=
-X-Gm-Gg: AZFdTZcKdna2/csCueV9QJJtf6GcByRBOt9q6sS3QEduFLlYSUizrlZr/7Si7twSt56
-	A8jZ05oRywQa5b1jap+fYk71rPNAePJ+F1+Sf/4oNtTSO78agyRk/k/KY81mI19LuR18t249NyZ
-	ovQ8AHCEQhgdG3rDCUfGcZ9w8HqPZRIgUH2DhCY2KI/wCbZ3SGGvUNyGTMsQdCEze+7VmwMt7qi
-	blcFuSfLusY7IzRf+vyd1ds7RhdO/k5Gyk0TjgSXeGLrCCXVNPSydlQm9aOpVxKtzo8dtAQl+TQ
-	s9vUSu2t1r3mu86lTdVayAMOdpo4LloRqg/qRcwmYZg4MVXxsh0W7OBTq6vYhfjsfEkiJPpsuBX
-	462ckWUhih9XSEtL8qibYiqJ/vuAi7OkHDJTZavgXIZ0AMEM/5kzx7JtBJ45Qt+heatuD66KW8j
-	Bebn4oCMb9ZAHmBqPkZhiVSjqdKevOeSdUoLk0PJoYj0UOt8pYzm7jANjuYbg8SWtiihjdNg+aj
-	NMjsSNUbrEEJywPBn96UKR0rK0D4Gf+dYIZnC/DdXZRQnaiXlqvfA1fBcyGJgxmbk0dea4Atl3r
-	3el4JOqhA/GjneUrF9A9pDU4bwxSKZCNVEEs8i6VvE0J8D6Jr7GK93cqYlJYao5eIVqK/IWDfir
-	VNfpVk80qV4xvqQ==
-X-Received: by 2002:a05:6000:2487:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4d1ebca0904mr26711524f8f.42.1796728129260;
-        Tue, 08 Dec 2026 03:08:49 -0800 (PST)
-Received: from ?IPV6:2001:a61:137e:e901:6a99:fef6:17d:44ba? ([2001:a61:137e:e901:6a99:fef6:17d:44ba])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm31581332f8f.51.2026.12.08.03.08.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 03:08:49 -0800 (PST)
-Message-ID: <b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com>
-Date: Tue, 8 Dec 2026 12:08:48 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796729171; x=1828265171;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=2ihhF0wxhp3Imiq6z/YPgS07v2qQSqGr4e0ViRxmX2M=;
+  b=PD07iIK8eJygYUrqJ2B43V9/c3l/ZSnJbYxBYAfxCC664wbJXxZKDDdZ
+   zhwS+tFJu5hUB6Dvv/9vYAPuQFknDLuwyBmowSBlGJO41cUvJ+BwVgoYa
+   8WXr2rgrLcDECreJwJoVk1B/7g4Q44JJVdcVNBL9R5QgsTWtzXBGMHXcZ
+   6zFCEXpkAbifVIV0SdrvTFA+IHVb//Y+6YjsJ0lqHUCEhK+Gdf/d12BHp
+   OLx68uXnewFlpCLLBbu11UZWahELguy/zJO9flIIC/QBSKY8W1q9ucTCy
+   X+wnq+A0NAxY8PfUy08UblBarE3Oj7yL06HMLmgz4BK4APu2YwZ5NkN1J
+   w==;
+X-CSE-ConnectionGUID: WyJo7Fl7QbCCcsGXT9tSdg==
+X-CSE-MsgGUID: Wcj7jlr3R5u36U0Y96oi2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5650876"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5650876"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 03:26:10 -0800
+X-CSE-ConnectionGUID: 0rmXCmRQQZWDo9mWQGSFsA==
+X-CSE-MsgGUID: hAKo+PnVSMCE0/jZ7HuCbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15349921"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa006.fm.intel.com with ESMTP; 08 Dec 2026 03:26:08 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 44EC999; Tue, 08 Dec 2026 12:26:07 +0100 (CET)
+Date: Tue, 8 Dec 2026 12:26:07 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>
+Cc: Jiayi Li <lijiayi@kylinos.cn>, Srinath Janakiraman <vjsrinath@live.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <superm1@kernel.org>,
+	Szuying Chen <Chloe_Chen@asmedia.com.tw>
+Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
+ tunnel never re-established
+Message-ID: <20261208112607.GF3985361@black.igk.intel.com>
+References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
+ <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
+ <b3d7e223-f12c-45c5-8ca0-a6d170a51587@kylinos.cn>
+ <AhtXzdDHSnm27aSW957XQA@gmx.de>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,38 +89,34 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
-To: Mateusz Sikora <ms1qaz@gmail.com>, Oliver Neukum <oneukum@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org,
- Johan Hovold <johan@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
-References: <20261206001844.14858-1-ms1qaz@gmail.com>
- <20261206001844.14858-3-ms1qaz@gmail.com> <sashiko-outbox-252017@kernel.org>
- <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
- <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
- <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <AhtXzdDHSnm27aSW957XQA@gmx.de>
 
+Hi,
 
+On Tue, Dec 08, 2026 at 09:57:56AM +0100, Achim Löbbert wrote:
+> Hi,
+> 
+> On Tuesday, 8. December 2026 03:09:53 CET Jiayi Li wrote:
+> > Hi,
+> > 
+> > 在 2026/12/7 20:13, Achim Löbbert 写道:
+> > > May I ask: how was the ASM4242 firmware update supplied in your case?
+> > > - was it part of a BIOS update?
+> > > - or was it part of a driver update? If so, for which component (chipset,
+> > > USB, or anything else)?
+> > 
+> > I checked with the OEM. They got the ASM4242 firmware from their
+> > distributor as a standalone image (NVM 200012.250811) and flashed it
+> > directly using a hardware programmer.
+> > 
+> > Best regards,
+> > Jiayi
+> 
+> many thanks for the info and for checking with the OEM.
 
-On 08.12.26 11:27, Mateusz Sikora wrote:
-
-> Both would do the three passes. usb_kill_urbs() unblocks the urbs at
-> the end, while usb_poison_urbs() leaves them blocked until
-> usb_unpoison_urb(), as usb_poison_urb() does. v3 would add them in a
-> first patch and use them in usb-serial on close, suspend and
-> disconnect. Would you like cdc-acm converted in the same series, or as
-> a follow-up?
-Thank you,
-
-please do the full conversion of both drivers at once. It will show the benefit
-of centralization in the logs.
-
-	Regards
-		Oliver
-
+Adding ASMedia representative (Szuying Chen) in case there is an update
+available for OEMs (and then it would allow us to keep the existing
+behaviour of reacting only on the DP IN plug events).
