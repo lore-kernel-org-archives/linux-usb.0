@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796757804;
-	b=nfhNSpM8XEeIqauhTLnw+gG3w5lw0RdNXIbDCAEF78XMHDkjK/KLN6MCdq4Bm5jF0VqX
-	 pjRsJ65gzsSBZOUCUoFqosK1v04eo7ryh1IV9tgVa5UOvK5y8ZeZKR4cEOUx5oaprNDCC
-	 4DGy0QlAlfRQpBtk5FzOtsaMGxebjfIFG50zUxkItCEK6qHAYEuoxMeuoAVHDcbTUyvXH
-	 c9emmE4a/Xx/nskqaTj20W1Gz7GvxWaBj+V+Cs/gg3vGXrggFInEFUVrCEFzTCv2P2ZIF
-	 z0xR7VY2w38fnVyzMqjtPsoGUYURrEGLrQ1YIQdzSI7WAEbsU1VuZDQUakXg5elBF4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757804;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
-	b=0TdK6ekWN4rwP3O1/59Ek4bmVgwIOgm9I7Y8JiBiOf6xKJ2R2AfnqzRI9yINKlo4PhVn
-	 P/Fs8lgERJMAqCaFp5/+rA3brqm7LkkABjhmdFG7NaEA+x+W+m8wNzo0i1dm33vb1rSdf
-	 qRSRgOnnbe7pvCIlvPlwg/CBVOJoPkqb0Si+DxfZYn+RkM53+bLqlPCkvFVMwpb10ywck
-	 u6pJfHlxwXQ+RKAl65SKV9vL+Nspk6MTK3DnWTDfyltPKrn0W2AEafkLW+b6bg/Zkm7Ee
-	 nVz8rtmwWn4qsOVXynGs2Al7uVoR3F/r6YruUEXVRvQcZYpD54DYIyepxDzsdnb7AQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TIm9T/gn";
-	arc=fail smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796757938;
+	b=M3FobkKyvGCDXicG16HtQcSj3v/ZFq8clWIVG59n+QRjUwjAF0bsf7GfhzNPM51ueSuL
+	 iK50x5yRgrmeEaRKyVxITR0fdqHcB+fGRg95bSDYB2dAfjHb2cuQuM34BykTdDcnTeEX+
+	 QXJDv0zVw9dnJOu5Nn3jKkZdfKc5hOuTVGnJ63Ys5KjsM+YAalmQdg2MzE5hlgiU0OVTn
+	 cKlcMRmJt6U2GPDIHElKxf9NZhp7a5ntfhr3mh50cJIeOyHpPsXvEYBpnYuufAO6Q0CSu
+	 AgkkkzxSjlwY0bqKyFwbGT0H1I+NdNZHdBgzGe/pcGz6N16qZT5DXhZwiXRO1gVRyGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757938;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NZ0mDOpBXvBuwcTQckYPwAVzvWP+fdzMdZOo1dtbSS0=;
+	b=oiRy/Pzo8X8uccY9pmhSo/L513VYl64ExycZOdcOsO+HIkEK+ygiSkimMsaYs4LBQ2K4
+	 +Ih+78Zvx8w6auoTeyMdg/p4HF4Fxrb/9OswWYATljBhhrcRHePvKYlf1ehXzMh2qJWaB
+	 nyZe77JhVJdpTVHLIGepH2qHvTO6uxmpWEEnEhTRRF31vEFPRY2hnrDUJykMWg+CeKdfA
+	 OA156TqL3nLv1qvWhZAYs3YE3aLQeAqzHKRig3iKH1LG1GUdFnW2JLEz6gHlZTrded2t9
+	 ZBg2zOkzpQWeOiuF3i3Q6hcGzNGPkoJy0h8/5hnovlHAkjDZs+2WC93/FBXDREmYedw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYZ0wgG7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A8C606A32D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A8C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760D2606A684
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TIm9T/gn
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55e717f7c9fso1130921cf.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:23:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796757803; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iFjbGnFa8YaLA70vd2keiSYn4/IJ5/E3aNAyPJWQlAPGWbTgM2+IL1iROkWWeW9T+e
-         shzQnWG+vcWrrciwP/Px+rg4mx1Hm+ooOIN8UqCCYwpd2AIkweTnjjgjlE2vmT3sM8V5
-         s4iBJCnxQzwAifdzOJD+guUgF3NSkYt3ltrYn7XV+mKpNZs5ZM3STm52IzIeDfUWwFjb
-         GPkzyEQw60n4jvq/+twXdNF7bOC+rZ2ChjU+WDgAzBlt25gVBmbj8zRAYqZgvqjFVaK9
-         2lUl65COGEv1bEwgwZ9FwUcqSwbSlP7IKLLOa9LPZtsDuTSemdJs+l7UFEE0XSrbvi8/
-         lTtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
-        fh=F7m9pEd3sPKhymm6i1X+D9BofO5U96wewfSfhNxczJU=;
-        b=arOREZqsTUCb5sl7qjnsqvPLOVfH0ku/F8uIJQJPgkDrU/vf2p06EfxrV5w9U49GHW
-         sXHiZD9m/DFPRamRxoc3Oqi5fwC70lFGiHeZAMWX7vijBWSVj1B85TFjlRYQeceA8DX2
-         vzmNCCpI5c17avAbnYeM/Js71RqHcdBCjcOMx6J6waBy68VVivGOIcJSEsTIYFcy3jfU
-         WigvG2XCCTlgIJrXAxvEmwA0TCMbQ8+GjDjOBIvQpXyxecCAvUsVadWJDlgnP/QJLBHv
-         IsGEca033mdd7Kuskwk+nxeLr4BLrO3XAB170vsF4s6y3gugsxK5f2mrlF3/ldGyIfH2
-         iBpA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796757803; x=1797362603; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
-        b=TIm9T/gnD8JyBk+tEWJoGe0N1m7oUvkv+w6cyR9z4BLEI1Ay88p0MOR5Ux1VDYVnn1
-         8YXbTam/suYxcqPtFlrV+Lk0gZuZJj5sc9YR49jbcYOmDToL/VysvlymMnAkWF8IuhRl
-         9a/Pbf+I95LQCQbTvihzjGlKVkUNGQHz8xTD/mOG990K9W9GCMxeReyje3qoqlYnDkoO
-         UVqbpfYloKmQo6xbkDKs2OWR/vgvR1+gSdQpQD78KHq3KZteqg7/HfrkRMCfSGDZgyWX
-         Z39oqjLo4zlRZUBn/h5oFUghyaxlscxkArBBo65AGjXjL463G/ToIj3lGEVEQR5pQozg
-         Ek3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757803; x=1797362603;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5XwUi2D4nrlTKh2Kn1q+qKDiNoMMCKBQw++H430oZaA=;
-        b=AuAr3oPEmjxrYt5l+L6pL38CRN7TUcCpHd44vmBLWZHh1/9hUJb3h776UV79EGjzK0
-         xZZOMm2kkNSvKIOIl7U7ZztAdWP+Te02hoKvA0/ATbg55yL+Doi425TdQV9jZ1Z+MfYF
-         otucwidmHqwlxNIS0SFVVfpjY4D0BZNs99osuakcIthzXpcwJaTXnqu2/S7LkWRjUg2V
-         Og5dZuzigGhLEkum2yy3eujSr7gejgleYKLPKc6zKplSgv4VILUOWv7sxyVgEKj60f8X
-         ai9UCmjGFPE39o/URQzqm6eBsxAQYlkfbYoASMxloF5Yxk0v8IygDIxSU0Xcb4OvWPGZ
-         03Yg==
-X-Forwarded-Encrypted: i=1; AL+hErFnIXRbPa2cV2CTrRvPtwQAKz8E9k3lu2a2wbsX3MeW8Pl5WHSZmMlqtd2Lgel4/9GsKo4qxi90/SQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+p+2NrBF328PS2Z/zUQpS6Bnf4gfFN7SQcBY/xL+n5GMrFV3mq
-	rWrgYjiyi40iUuCMhIip1htQGwnzgVoWIOXI8YCA0Ti5gn8IDW5HKpsM8NiTsJHwQSihcV6VBZm
-	YnqU3NrMC7DpI1xujqX7F90j5RkHHckA=
-X-Gm-Gg: AZFdTZcMpi1OQl/mu2RjKF1HSPl6es6v35BtNM3WPi/kHU6abU2Ch6oK/BUYrLqXWAn
-	4IW8raXMO5wiCblmLPlX1EBMBU5LnzMRMqCr1CqjyKHumwBDaBKbQNqOh2ZkNATy1rQLKTGJVXi
-	kHKmMWuhIXxp4sYEs6ixEkUwy0s/sYe9wnQqfLq7gJ4m8t381BNYMpsUwGvAJ1TU5aGsGcKNTqU
-	4UxRvp97wLCKpoXzbe9v1tAoPncMhZAF5/NLxp7dnOmwHhnT2/G0moLze0zsVcjatjcIO7QcWtU
-	3Sb8iFG0h24iofEStK88IaAYIicVrfmGxxWzVpR96yPr3kHBfZpoitJOaiEb/KyzqNVQk+FyIyI
-	zaCYXWZn0BWgK6oR7lcstojY2VhZQHRxo+7pJ7ftQTjy7T10AiLoqtSVkihZHW/47qmp6TQ62vh
-	agLk5coeMNlf6HLfv4311xC8rlDKo+SQwi1n8w0HzaJHHjZL2x9cb4p0c90/NMc4//8PO/gphGw
-	64qzqhtLfG7D2hXO37Rc82YRrS/D/8wWTUH
-X-Received: by 2002:a05:622a:1f0e:b0:55d:36a7:81c2 with SMTP id
- d75a77b69052e-55e7d8cac11mr1533001cf.5.1796757803212; Tue, 08 Dec 2026
- 11:23:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYZ0wgG7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539411F00A1E
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 19:25:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757938;
+	bh=NZ0mDOpBXvBuwcTQckYPwAVzvWP+fdzMdZOo1dtbSS0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mYZ0wgG7AmGm+O4TPdyH4/125do1jqPCeEKGiRdv+cT1Fq77w/FcHKhkL+53uE+YL
+	 2ZnFkEEA+70m0wlxlGmhfWCLbGrdRrFrnwNI69ZVIamczAbUZFJHm3mQjWSWwSh7Vb
+	 rvEdMgRHUS0+KTnOoGxj3kjb0vzwmH8+6WwjpTORZYjp74HSWLNJkhkYpp97WAuOm5
+	 mkwzasNkEMXTB6QXM/5ob9R7mY+wMI3gR6rq6ZdUEYwcysx6AWbhX1XmBMaislIbxO
+	 4+jl77YApF4cvIp6GiVBqLWvQ7AQ09rOI3cRKxlUgqm1h6wZ2E7qJli8Bj/V36fIXZ
+	 HWX2nocsZgM+Q==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b01deb6c53so11649931fa.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 11:25:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGyhmpWQt167lpFa5yWeGqkXIbHN0uOiS6VdaTrBvdkMa1+6rHXM1VVM9ZbdkN4IzM2argWeAETM9o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpdcVNdMkXiDPilxP5eFZYghIwNAC55A+01aqUA/ujhjksuNsj
+	toOCD596y3lgdECDjjGJuJLMAltWR6exe3Grl2vxoRn2A3/1EuOpyUnrKKcIg5VS6HXNkNdN+38
+	ZNJ6ypi62Jq3uIDa8HEFZ1mIcrZk9FQU=
+X-Received: by 2002:a05:6512:3e1e:b0:5c3:17b2:e3ab with SMTP id
+ 2adb3069b0e04-5c3b4bec793mr60615e87.5.1796757936796; Tue, 08 Dec 2026
+ 11:25:36 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,37 +59,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
- <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
- <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com> <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
-In-Reply-To: <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
-From: Mateusz Sikora <ms1qaz@gmail.com>
-Date: Tue, 8 Dec 2026 20:23:10 +0100
-X-Gm-Features: Aa3M54pOWNSBvVA6CygC5Riz0EBRwwEHmQyH0SMN2tEhMlvcSYr9UMSX-xB_Cro
-Message-ID: <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <CAC0=j05ND84d_Fe_FoFcKGVSK=oE07rBr7nQPnLSQWpb0bPmKQ@mail.gmail.com>
+ <CAJZ5v0jjfPcZX18rU=kqQZFAHqa7GFQBJpjn6w3T5UOyBYY4Ew@mail.gmail.com> <CAC0=j07nyMQudxDCwgZMMNrwaOUHsx+DMbPqSprACTY8zcTK+g@mail.gmail.com>
+In-Reply-To: <CAC0=j07nyMQudxDCwgZMMNrwaOUHsx+DMbPqSprACTY8zcTK+g@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 8 Dec 2026 20:25:24 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pT1D8yv73mq1QMKZ8tmEnKkV5GGDexIRZ-mU2emKT5bMNE1741Wd8fvB4
+Message-ID: <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.f12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: R H <rhaag71@gmail.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, christian.poetzsch@kernkonzept.com, 
+	linux-acpi@vger.kernel.org, linux-usb@vger.kernel.org, 
+	regressions@lists.linux.dev, stable@vger.kernel.org, 
+	Sasha Levin <sashal@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 11:41:16AM -0500, Alan Stern wrote:
-> If that is the typical pattern, you could add an argument to specify
-> which URB in the array was submitted most recently.  Then unlink them
-> in reverse order, starting with that entry and going down to 0, then
-> starting from the end and going back to the specified entry + 1.
+On Tue, Dec 8, 2026 at 6:23=E2=80=AFPM R H <rhaag71@gmail.com> wrote:
+>
+> Hi Rafael,
+>
+> I collected the requested diagnostic log on the ThinkPad T470p running
+> 6.12.121+deb13-amd64 with the following kernel parameters:
+>
+> dyndbg=3D"file device_pm.c +p; file glue.c +p" log_buf_len=3D16M
+>
+> I verified that dynamic debugging was enabled for both source files
+> through /proc/dynamic_debug/control.
+>
+> Additional testing produced the following results:
+>
+> - Boot on AC power: external USB nonfunctional.
+> - Disconnect AC power: no change.
+> - Warm reboot on battery power: external USB nonfunctional.
+> - Connect AC adapter with USB flash drive inserted: no change.
+> - Disconnect AC adapter again: no change.
+>
+> Both USB root hubs and the internal USB devices remain visible
+> throughout testing. External devices fail to enumerate, and an
+> external LaCie drive shows no indication of receiving power.
+>
+> Unlike the reported T480 behavior, the failure is present immediately
+> following a battery-powered warm reboot on this T470p. I have not yet
+> tested a completely cold boot on battery power.
+>
+> The attached compressed dmesg log contains the complete boot log with
+> the requested debugging enabled, along with test markers identifying
+> the AC power transitions and USB tests.
+>
+> External USB functionality is restored when booting kernel 6.12.118.
+>
+> Please let me know if additional diagnostics or patch testing would be he=
+lpful.
 
-It is the pattern while data keeps coming, but not after a throttle:
-both drivers then resubmit the free urbs in array order
-(usb_serial_generic_submit_read_urbs() and acm_submit_read_urbs()), so
-if the free ones wrap around the end of the array, the most recent
-submission no longer gives the order. Both drivers would also have to
-start tracking that index.
+Thanks for the information!
 
-As it only matters for cdc-acm, only on close, suspend and disconnect,
-and only during the unlink loop, I'd rather keep the plain reverse
-order and say in the kernel-doc that it is exact only if the urbs were
-submitted in array order. Would that be acceptable to you?
+I think I understand the problem, please see:
 
-Mateusz
+https://lore.kernel.org/linux-acpi/CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw=
+7ptF=3De1zyFQ@mail.gmail.com/
+
+and my recommendation is to drop the problematic commits from 6.12.y
+because they turn out to depend on other changes not present there.
+
+Thanks!
