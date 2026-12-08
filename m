@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714975;
-	b=ng9ldqgHpZobIVCoX1EkeApzT/BmJU0AVWuDj+nj1qV5kmaaeNqc4aAKm9ZOAxEyQbvZ
-	 bJyVjBBYxKobGn0T4jS33sJ4KyvmIhgv6Cf7a+44sjcbO5YCq5H/3vyN5V/Se2KMJFRhM
-	 bKte5BkE3qEiy//l0rznKoKal4mbmGVB0EgDMNjiDj6lddSOQ9tc1ym27j6WHpeU9I141
-	 0NFUBsIOicAx7suvLAbCid4xjfhsJEkeY8IOdHlix0Cq95IqyjT1mDEzceJpfEsBlXkUy
-	 q8ZH1bhWLkH51aPNVTlFcKDMeBAjFSZGeJaF22jO0JSzwcGM2ZfL3Fo54hkyOIl7NSQ==
+	t=1796715379;
+	b=aV0M9eWiVeqJJ5rC1gKPDOVKQDKRSHfUhA8iwB5SRQXPGhXJq4yTHQrpQWjnw4HLQ6sZ
+	 EyYQ7atlmCXroEhZdhK2jioXYBrwtPjP4E+7B/4m1PSuHLptAkVMyXUv3GbEkRhF4TRIj
+	 tqtDvO9uN8jchpEKHqguRTwcrak8+JtXoS5Y+UnKDk40jNXLihmTQWFdlz1WBAcVxlo42
+	 eLqXdcZIEHO/N91bE9iIziGQ5pOICY+IEHyudpETCv4pKbo2xw8YLCt1MKgWsAY/wVGYD
+	 /4EYt7ngAyr3f+QfRSKagwHdRi5hcsjb2xU9QFgzKd5jVEOJb4hYGg7UkhQ8k24S/mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715379;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=YebExCMqoSb/jdCuTtkqpCmhJzveQuWg8EfsKHCnf/Q=;
-	b=Hv3CdZF+6yLuqnbBx+Q0wAziIT4Ih9fWlO4HpbkFRMpkGSTj+BdPPeEgeVIebhQwNSlz
-	 ua6NGwaAoroJExELenJ/ioHjFlEEIE/pOnKL1hqPJ+mejJwlArS5AKaSabJYGXESDJ19c
-	 o5/+xZBchA2CvDNSRzsqR1C5kFBvFddghKVf6hRzYZyiEyVMJrLK514wGWzGf44pdwKkb
-	 SCguBnApVi81tcYPY7iuZfVkgQwZpTxDZQsen1kIj7N1Ga1UEfQIOgkSAj8/ohgn0ClQU
-	 qdUHgwvL1AmuX+O9C+G2dBDa9MTiHy9k/Z87/qQBhbg4rFfmzRj4HznqKp3zvgeGlQg==
+	bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
+	b=d3JX8IV3b9sJVS8N1VjPjemr0WTEQbjk3+PA2bOAdzYoWnJuggs/vbaFvO81LDZBdJbu
+	 HJIarn8LjEecaxHSoq7yExkGpEV1epskV0njWcrfw7nSlw09Dc6rbCF9EAYafOYJdJKu2
+	 iYj9MIxUIoRHWXB7iueLMwqjP91mF3meEZhhzQ0XfUahymSYYtzDPdwiOzBHcgcH3SiQP
+	 rCah/AUbUg35z8HjzF0VVY1Q5JYrDsX68mxgKt7zH/oQF/1pT7HTQ/qKHYaBDUtklW0ns
+	 1ODegLvN8TtP9DDufRgr48ljbmwyYk50+vNZ/OkPoGrLppDt6WnGI7MzuOzj8/4l6hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YQVJ7fe8;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E92606A32D;
-	Tue,  8 Dec 2026 07:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E92606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FDB606A31D;
+	Tue,  8 Dec 2026 07:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FDB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YQVJ7fe8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796714975; x=1828250975;
+  t=1796715379; x=1828251379;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=YebExCMqoSb/jdCuTtkqpCmhJzveQuWg8EfsKHCnf/Q=;
-  b=YQVJ7fe8vpIT9ckQDDniyMV7Di0MboY3o3lKqLekXKWSD6WH5VvzBQRB
-   dgc9jO3w1mnaqAdzrV7dxGdbC1AIp4ugSrxOZpbIrMvDpCOSAzeZarwi7
-   8SF6npN596cH3WyVAl1jdNNQkAXiqThkcY5DsNCDaoZUeyG/+TfJdJKTP
-   +zyvRPkVARLzIRlk45n2PoiKxQT0l75umDbPO5+1IGWxzxJVrND6cgAzK
-   hKVloWaosfFbdZczFr1zFR3QHtx9JulXCmCJLDTnrJ2GKCRPGVckKmrQF
-   ZrgrcF6Vqv3F/4XohV2WD+GMDc+6cQ09x8gmp7fkw0lE9i7XS2IvvAbFT
-   w==;
-X-CSE-ConnectionGUID: RZFJG5FeQOeeF5gOi81e9g==
-X-CSE-MsgGUID: HWoMurtURxeff1TO+J0+Pg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5503577"
+  bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
+  b=gP9gMSS5k0T9LzVAaTvH4oGs4OMVH1wy0Y+OpDjtUa4ECZc5Ue33OaWD
+   0KLs3oqDQybiG0RCIkiUIGmx7w3IBBML7OhrJb5s/jw6i+7VwZRWATn+7
+   FrGYGhoqT+iTsy8YzwhBty3r7jVpT8c6LTLtP9eWXSH980USGT7zdPZ1O
+   GjNYXODn+MCP/a+in98qA7iNr+jKEOjuTO3b7YtLODLiWxOFstiV2JBQq
+   m/MfyhcS9zv+mp38tNKhqrBjW6jyQ8eGOBRTZnY23jiP+hQxekbMe4Yf/
+   RrodlColn8WDk65yCwX/iKQQ8CKuyvOpW0Ju64u7u6qZ5ZtP17noNBYyJ
+   g==;
+X-CSE-ConnectionGUID: 7XdXZyCRREiHQpKCh8xmXQ==
+X-CSE-MsgGUID: LE/3RnhcRG+/unwmQReQsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5550482"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5503577"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:29:34 -0800
-X-CSE-ConnectionGUID: LEsqkFGrSauvEkCr486kXA==
-X-CSE-MsgGUID: JquSJkZiRr2DeMAl7QF4RQ==
+   d="scan'208";a="5550482"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:36:18 -0800
+X-CSE-ConnectionGUID: fCGaMomtTtyqxntRd2Ws3A==
+X-CSE-MsgGUID: 9cQQE4E9T0KNuqdR7e2NSw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14707381"
+   d="scan'208";a="15047659"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 07 Dec 2026 23:29:32 -0800
+  by fmviesa009.fm.intel.com with ESMTP; 07 Dec 2026 23:36:12 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 3814299; Tue, 08 Dec 2026 08:29:31 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:29:31 +0100
+	id 3008699; Tue, 08 Dec 2026 08:36:11 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:36:11 +0100
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
 	Mika Westerberg <westeri@kernel.org>,
 	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] thunderbolt: Always generate the USB4 host router UUID
-Message-ID: <20261208072931.GD3985361@black.igk.intel.com>
-References: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 08/15] thunderbolt: nhi: Add pre_switch_suspend
+ hook
+Message-ID: <20261208073611.GE3985361@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-8-a9b45c69cd38@oss.qualcomm.com>
+ <20261201074132.GS953667@black.igk.intel.com>
+ <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,97 +103,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207-thunderbolt-v3-1-bec6b6a6688e@amd.com>
+In-Reply-To: <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
 
-Hi Mario,
+Hi,
 
-On Mon, Dec 07, 2026 at 09:01:52AM -0600, Mario Limonciello wrote:
-> The software connection manager derives the UUID of a USB4 host router
-> from its UID. The USB4 spec however requires the Domain UUID used in
-> inter-domain communication to be generated according to ISO/IEC 9834-8,
-> and the host router UID is not guaranteed to be unique.
+On Mon, Dec 07, 2026 at 06:01:18PM +0100, Konrad Dybcio wrote:
+> On 12/1/26 8:41 AM, Mika Westerberg wrote:
+> > On Tue, Nov 24, 2026 at 09:01:37PM +0100, Konrad Dybcio wrote:
+> >> The Qualcomm router firmware requires a three-way handshake during its
+> >> suspend routines as the OS writes the SLP bit to a connected device.
+> >>
+> >> Add a hook right beforehand to allow synchronizing right as it happens.
+> >>
+> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >> ---
+> >>  drivers/thunderbolt/nhi.h    | 2 ++
+> >>  drivers/thunderbolt/switch.c | 4 ++++
+> >>  2 files changed, 6 insertions(+)
+> >>
+> >> diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
+> >> index 71f750451aacae6ca2f8cb37bd8ae7fc5a029818..9bafb84cf60adbdee1f1f083732719e951b88c20 100644
+> >> --- a/drivers/thunderbolt/nhi.h
+> >> +++ b/drivers/thunderbolt/nhi.h
+> >> @@ -53,6 +53,7 @@ extern const struct dev_pm_ops nhi_pm_ops;
+> >>   * @release_ring_irq: NHI specific interrupt release hook
+> >>   * @is_present: Whether the device is currently present on the parent bus
+> >>   * @init_interrupts: NHI specific interrupt initialization hook
+> >> + * @post_switch_suspend: NHI specific hook to call before suspending a switch
+> > 
+> > pre?
 > 
-> If the IDs are not unique then when two of these hosts are connected
-> together each side sees its own UUID in the inter-domain UUID response,
-> treats the link as a loop and never bonds the lanes, which caps the
-> host-to-host link at a single lane.
+> Yeah ofc
 > 
-> Generate a random UUID for USB4 host routers not managed by ICM instead.
-> ICM-managed routers and device routers keep their existing UUID so it
-> stays stable and matches what ICM reports.
+> > Also the tb_nhi_ops starts to look like a collection of random hooks. I
+> > would really like there to be some logic in it rather that let's put there
+> > everything.
 > 
-> As a side effect the host router unique_id in sysfs and the MAC address
-> generated by thunderbolt-net now change every time the domain is probed.
-> Update the ABI documentation accordingly.
-> 
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> ---
-> Changes in v3:
-> - Skip the random UUID for ICM-managed USB4 host routers (Sashiko)
-> - Shorten comment, commit message and ABI text
-> - Link to v2: https://patch.msgid.link/20261204-thunderbolt-v2-1-fc467b34c03c@amd.com
-> 
-> Changes in v2:
-> - Only randomize the UUID of USB4 host routers. ICM-managed and other
->   non-USB4 host routers keep their existing UUID (Sashiko)
-> - Document in the sysfs ABI that the USB4 host router unique_id is
->   random and changes every time the domain is probed (Sashiko)
-> - Note in the commit message that the thunderbolt-net MAC address of
->   USB4 hosts now changes on every probe
-> - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
-> ---
->  Documentation/ABI/testing/sysfs-bus-thunderbolt |  3 +++
->  drivers/thunderbolt/switch.c                    | 13 +++++++++----
->  2 files changed, 12 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> index 4c954cb6b5e41..fdbe903ac9c4b 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> @@ -192,6 +192,9 @@ Description:	This attribute contains unique_id string of this device.
->  		newer hardware) or based on UID from the device DROM.
->  		Can be used to uniquely identify particular device.
->  
-> +		For USB4 host routers not managed by ICM this is a random
-> +		Domain UUID that changes every time the domain is probed.
-> +
->  What:		/sys/bus/thunderbolt/devices/.../nvm_version
->  Date:		Sep 2017
->  KernelVersion:	4.13
-> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> index 8899fea713ac2..ccc263016164c 100644
-> --- a/drivers/thunderbolt/switch.c
-> +++ b/drivers/thunderbolt/switch.c
-> @@ -2873,10 +2873,15 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
->  		return 0;
->  
->  	if (tb_switch_is_usb4(sw)) {
-> -		ret = usb4_switch_read_uid(sw, &sw->uid);
-> -		if (ret)
-> -			return ret;
-> -		uid = true;
-> +		if (!tb_route(sw) && !tb_switch_is_icm(sw)) {
-> +			/* The USB4 spec requires a random Domain UUID */
+> I think that's what every 'ops' struct trends toward, in general.
+> In this case it's vaguely "a set of function pointers that the
+> NHI driver can provide" and I think it doesn't diverge much as
+> compared to other function tables across "<protocol name>
+> controller driver" in the kernel
 
-No need to resend for this, I can change it while applying but the spec
-does not really require it to be random. It only says it need to be unique
-unless I'm missing something?
+Yeah but it cannot be that each "vendor" adds their own without even
+thinking if there can be some common logic everyone can benefit. Now we
+have Apple/QCOM/MediaTek adding their "ops" so we should find some minimal
+common ground here.
 
-> +			generate_random_uuid((u8 *)uuid);
-> +		} else {
-> +			ret = usb4_switch_read_uid(sw, &sw->uid);
-> +			if (ret)
-> +				return ret;
-> +			uid = true;
-> +		}
->  	} else {
->  		/*
->  		 * The newer controllers include fused UUID as part of
+> [...]
 > 
-> ---
-> base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
-> change-id: 20261203-thunderbolt-fb97fb283a60
+> >> --- a/drivers/thunderbolt/switch.c
+> >> +++ b/drivers/thunderbolt/switch.c
+> >> @@ -3660,6 +3660,7 @@ int tb_switch_resume(struct tb_switch *sw, bool runtime)
+> >>   */
+> >>  void tb_switch_suspend(struct tb_switch *sw, bool runtime)
+> >>  {
+> >> +	struct tb_nhi *nhi = sw->tb->nhi;
+> > 
+> > USB4 side should not call into the NHI like this.
 > 
-> Best regards,
-> --  
-> Mario Limonciello <mario.limonciello@amd.com>
+> This was my immediate idea for how to synchronize this. There's
+> already a couple other functions (nvm_authenticate(),
+> tb_switch_add_dma_port()) that do it for the exact same reason,
+> to get the ops pointer and perform some NHI-specific action
+> immediately preceding/following some event
+
+Those are bad examples, they predate USB4 and I would like to get rid of
+them as well. Definitely not add more.
