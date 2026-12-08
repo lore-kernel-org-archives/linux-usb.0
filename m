@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749286;
-	b=gbn7IN2AdCwSVW5x6MzD83055/K2mZZi4RlsXOD1V0VYz8jQLvFcsSwGKPXfp6VdgpyV
-	 KZi7VhbNP37o0Ep7sY/UiAxP58hEHmGANAGAh6QS/vupQ+EV6h0nA9Hm9qxllXSRJVqgS
-	 GQOZd4qbvx3kfHkLFWLm+jkyGu9dWR4P0t296fOY8W3KB+R3WzqXCec7xgtqH7g+Zaw6U
-	 V2yhuo1Wfhh3zv24kMf1rkDQZj9L3bu/LQauvrXHCVZtHfCv6X/4QkpICU2CBCV9nTS8f
-	 F/3xF0VUmwb1lv3+yqrEleFzj/FccNYYDYYuD0RpvXnSSNosSOm554nix+RyZHdeXyA==
+	t=1796749292;
+	b=SVeYGY7ukYzXf8Ly8/MJX6YZ8n5kufpbJy90+nlbZ+ZALRyLG6jPty/2b3Y4wgAnL/xu
+	 1zcO2Vd9zcOh8xLae3b4KAssImz/lNJIpLrS4zpna12JQaAVf6rxlPGgfVX8sNzUFSg3Y
+	 r/zkYpIrP0eZmtyzptQI4n2PkQdrJakvbO13lgC/HxsAqPLeztbqT5RKARsEDYp61EXJT
+	 u+VwJNqUdX5slMtF8QYqc7lPoEYR64o2xSP4I+M0xwCjEApTYzmnZja1gh03ixNetBs83
+	 6p8+Auezr3D8ZPGfutVqHlFv4bLQxwfnbYCU7D4AQzd7rdH18R18Zi+UCG8YazfEsPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749286;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=15b2ziSJvXHXsVMKsHQrAB4mDFHTcjUj5uWjzxR8DsY=;
-	b=PEjoM8y6vlfFpQISjJGERk9vJRw4lu3D1Flry4xgHe2j/kZui+MTtq/JkBFQ+sd2z2Wb
-	 mWoFoMAb/PQFLkeWiEnKUpFOp0J8fTgRfs3NQpcFtOPDURogtf9VPWDUjvZlAkyKsiXqO
-	 bztkYfDirRyl/AEVINxXv4w1eBO38gYRFF7N236IwNqwA9jNs/2VPj9siPp2TLwGEaYjo
-	 G4kMpIQ+eNIuxRY7DQJxwRe1nZNxOJ2ce5W725TEI6MamD921S9l8rQ9fdVDCOzxxgJUz
-	 OStVYqHgBGEG41yCTZHPkwk2ffOMgXU+S1ejpUhVBv62MhPW+dM7n7OVaW9MZlsF2YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749292;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pDf1qKkY62bLsN/gaMSy08lqj7oXDjAYiK4MdiciK+c=;
+	b=CgfZYfCo+Y9sKENUYIAujb2ApG01pgPSwJduTsVF/5L9hgGoBaCFxP3V4JoojUte90GP
+	 R09jc+M0YR1x49dDrCa34VAomy0Jd4fg8XN9FvhJ/bemgLl5jVr8/6sKmqnH6eKhmA4er
+	 PyWb17xVlC+8lP/WEhKq+2t+Cx3JDvxWvP9VHpIlD0kkrOsUM+S2x8Oks2NNCoQn0ZwG3
+	 +W1yHuIfiyEE5XCFUPLg/6KxIJVcG6cl1awbjvAPO0PH5BQXcbLiUUbL1SLJ35iJdAPJK
+	 0PE+8uQNlL0KlKYvDvv+QrFo9hfWLVtHYd0LKcNt4ED9wqmV90tK/hsG1IFetaaL2ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtsBYqwd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpREOaac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DC5606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 17:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346EE606A33B;
+	Tue,  8 Dec 2026 17:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtsBYqwd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7AD01F0092B;
-	Tue,  8 Dec 2026 17:01:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpREOaac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CB81F00936;
+	Tue,  8 Dec 2026 17:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749286;
-	bh=15b2ziSJvXHXsVMKsHQrAB4mDFHTcjUj5uWjzxR8DsY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtsBYqwd9pwkR1Ox8y6b9RVOeBYjCY8BL382XKEZFwCtazfhdtYMRAMuQn7vZXycg
-	 MaJLfhEox+cnmLUS9UstJiCcsVw3m1W4xkYrq7X85ZvmK1iFVi/r4yL2KRe/zBlx5t
-	 OP2h11ZBYWeDry1fTtGh2j3D7b6/MaXZjzK7KD3T5DoxrHivEE8iqlJ6t4UHfmtHiL
-	 SQas0BeDyFoj7jggP3bgTIaSKx6cbk7L6heXgaMJOEwXdwFvLInDVv8+Rah0STVBMy
-	 EKpBDtyvSqC/8wPWshWJEAt7jNnSDp81hLQQa0m2tkLruyUIeQYTnKoHWgYekCm/SN
-	 ocRuZfKSzg+9A==
-Message-ID: <sashiko-outbox-257129@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/5] USB: serial: ch341: fix character loss at high
- line speeds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mateusz Sikora" <ms1qaz@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261208160626.17200-1-ms1qaz@gmail.com>
-References: <20261208160626.17200-1-ms1qaz@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796749292;
+	bh=pDf1qKkY62bLsN/gaMSy08lqj7oXDjAYiK4MdiciK+c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EpREOaacR+GjaW0PhIYLPfW/qHWnFhF/7vMznNUQJL8Ow/B8cQSdY29hXIv7Yr3Y6
+	 +YavN8ooRlvTUCs0WzYkup1eQmUD5Q193YsM4UgaARbZYrY2B4fmHOQ9676dATzqVw
+	 7++55SovU0CfY/ZHa2H9M5QM5wc9tBkotz5cww0z4fLjL00D1niu7N4CVdod1aEHbP
+	 aPzUlKLhiJ4cwda0aU6gvIXU0EX9uy/VhE5B8AbWvLV+ZSBi4QU8K9h+AQOQRyd1R4
+	 sVjR6ZUzAQ2vV/4wXck6OC2ph6W11r4vc4mSBlN9Zto3y4M6fi0O1DJbs7frh9x+n4
+	 xeCmmXW2I5zGA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	Ibrahim Zain <zeroxjacks@gmail.com>
+Subject: Re: [PATCH 6.12.y] Backport request: de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT command kref")
+Date: Tue,  8 Dec 2026 12:01:05 -0500
+Message-ID: <2026-12-08-1-daily-reply-0002@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179663633694.1167.1315164612529986188@gmail.com>
+References: <179663633694.1167.1315164612529986188@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,16 +60,12 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 17:01:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 5-patch series:
+> Please consider picking it up for linux-6.12.y and linux-6.6.y.
 
-- Patches 2-5: no issues found.
-- Patch 1 ("USB: core: add helpers to kill and poison several ur..."): 1
-  potential issue (1 Low)
+Queued for 6.12, 6.6 and 6.1, thanks.
 
-A detailed review has been sent as a separate reply to patch 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208160626.1720=
-0-1-ms1qaz@gmail.com
+-- 
+Thanks,
+Sasha
