@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769689;
-	b=ynFD3F9/COvAH5iUE3fBUuYIAUjefOPCqJ7SIDe4IUKU8B9L09JnQzruCKOVVPimNxDB
-	 GB7ThNmRPfJeu8yGPGVb0fQx0eUvpYGBHfNCSrkr40iK5DHx7Nf21trcbKw+VWni84O14
-	 01CY7ElddLsQ619cg99uQ0uNfzExZBYu5wtCg8WSxJi0mYLF6FaRKaRWrh2zK9fmb3+pw
-	 rF6jicbiNCVINo//HmjHh883tE94d4YjJhxWO1nk/byF1RpUAPBFrNtjbZtMpD3hk3I7W
-	 rZJpax+2ykVv5hDQ81eUvGJGCl3W9uOsdsntkf+PciO+fw/f9/joWebL4qDKwzVjNHQ==
+	t=1796770610;
+	b=jOKd4hRSG3FZr6U46sA2Q+TxAErMape5HDKWOk3FWDAl/lmzHctcKybAnziv0G/a4lQe
+	 pyfXLjpq2sS/sj0XNAWNUFfJn4xfJjLPh1PMg8eMlfP56OxtntW34mnCXxMJZKnOFBnJQ
+	 o8+U9J0i81v7/zwPbVgDT86LHsukxH1p3vGe7okEzP53tQY8E91J/Jgv0LYdwbUDUYpH5
+	 w9t7Yv6B6zMt0MWFoOBII5RjCFkZjinLS5mMSiwyjQt1QEad7Ygfy6bkWTlpDzrmMcar2
+	 tVPtbU8OL/QyUnMlp/Jv4ihvY3Cw6z/I9Zd8m0hzBwQ7g7On4aKQTPL+Nyi+WRLv+NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769689;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=28bE5vbr+/rxlX17Rn7+XkS9z9T8gd73Z6MUApxWZNU=;
-	b=03YX3dMphF57BZ2bAHaBLGy2y1n32I179eR/T850vLG5yd4X2t0elHH0EwB6LEVBwjvW
-	 P+IFqwrViaRml28gJ/e8DI0WQMANLwUwG8f+q7a37aLM4xClv3gAKuA0PrcB0RJeHgI4x
-	 jMMD7NVl9s1mEZyRM1iunh+mAI07b+RrP/5gdkeHMQMQl0ztirzRKww2hf2aYWFxtRcB4
-	 cxSuBY/pKd816mLi5yvq3BUiPr45L32QtX9XEBr/QD0A1Qc3ZHfkrqx96yYlVirumZmnJ
-	 CCRG41OIMWMMgokV2YHFlhsCH354DYaDxq+4e4xYNeoyxRvgLfWNiL2Gs+8z2So4MAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770610;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=KgB+04kSjTIA8FkehuRSF/nrFV1PUZUeedPLPn4qhec=;
+	b=FIOhHdCqetbO/cqKqNepyB1uhsaAHhXY1MUWqPeejmG8rcuJt3Kqk303ZYJ5CzX7L38S
+	 NkWvYrLBb/sE7dYfG+/OduTKvyCyWcDYw13Gs7kH8Eh5yZyuCwqOJ7TgI68eMk7lxnI+O
+	 YeJiQP6B3UWpx/8t1j4Iy4QX2iswVzVb7Nbw0VXFaHXHJLZAZDdULX2nWkAoZPkhM0gGu
+	 2JXDMsx/vwVebN2t+dXqrw5d33Q4xiFI3IICBpFWaD5E3YagtKVm3boovMwM5tmBV4wx5
+	 LMzGiOakhbpNSlwHHRh6bi50hAFDVoa2temzmQTaywQThqyPtpe6MTt+/W8h+ilY09Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4GXINDw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bojanowski.me;
+	spf=pass smtp.mailfrom=bojanowski.me;
+	dkim=pass header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b="cCK/AEGC";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B778606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 22:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1B8606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 22:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bojanowski.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bojanowski.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4GXINDw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD8C1F0092B;
-	Tue,  8 Dec 2026 22:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769689;
-	bh=28bE5vbr+/rxlX17Rn7+XkS9z9T8gd73Z6MUApxWZNU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R4GXINDwuRCV2dbeBLuHGn/8MHSgrYUzL40zYzgNp3SKXM6VW5TSOTxK3lP1Sp4sI
-	 tJzOPpVfAZ9uOsD533CBUAfR8NUakvDGT+Oej+E3teYgOh/5+0VZGebHo7nXVohWUk
-	 FG7z+g+1ItnK7a7RrrZtPTqyFSnaDA8jaka5C2u+YuuoTCcdDemjf5YDLkvP1QIiIz
-	 d1ATTCirveXgBJo/2PTDIfzxl4TQeM+sAaetich6pFX8oh6E8S5HCJTROfwNzjRkD+
-	 Bu1CRoqxy1RfRKYwKOakE+X1l/ob/t0u6Vk769YcyNv6YzT4AMm+18cH7mfx1cVspZ
-	 2qpus3sFZ3dSg==
-Message-ID: <sashiko-outbox-257628@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: dwc2: gadget: honor pullup requests in
- core_connect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Inochi Amaoto" <inochiama@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261208222955.23724-1-inochiama@gmail.com>
-References: <20261208222955.23724-1-inochiama@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=cCK/AEGC
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jkZ8k6StczMlYy;
+	Tue, 08 Dec 2026 23:56:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bojanowski.me;
+	s=MBO0001; t=1796770598;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=KgB+04kSjTIA8FkehuRSF/nrFV1PUZUeedPLPn4qhec=;
+	b=cCK/AEGCrr6Ls/KlIsEydpiKEyNOg4LyKYqrTZHbxzACaQ51BmBRD7Uf09PEUe1xmU4Ofc
+	NDO4u8d2gNJhMTEZR+t/H14wpVxV9fiD8Rw1NikyEq4pDpumjmYFAaCYvEunrgwC+zLm+S
+	G+S6rT6TIwnrpvtg1HBeoXfv9aJ9Ouh/0RVJfCqh+fWR8Yf51MdCPctjqYFXS4HFA15qYL
+	ws1zIFCj26bYPu868Fdhx2q8pD7qOj7tk8RoqPxf+HFq/Yg6Q+30BmytVEBqwQ3NHySpRv
+	ENZnKChzjQ382gY7+YIaWJ/k043la1DNMvIHPCVp/Y0WCqcK9MY8rMxN9O7lHA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of tomasz@bojanowski.me designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=tomasz@bojanowski.me
+From: Tomasz Bojanowski <tomasz@bojanowski.me>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: usb: port: peering by location fails for all ports of an onboard hub (MSI MS-7E61)
+Date: Tue,  8 Dec 2026 23:56:21 +0100
+Message-ID: <20261208225636.12452-1-tomasz@bojanowski.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,79 +71,155 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:41:28 +0000
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jkZ8k6StczMlYy
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: dwc2: unlocked enabled/op_state race in
-  dwc2_hsotg_core_connect()
---
+Hi,
 
-commit 53d5fc4e151570f8183efb2f5de8ae34ae7de0be
-Author: Inochi Amaoto <inochiama@gmail.com>
+On an MSI MAG B850M MORTAR WIFI (MS-7E61, BIOS 1.A6A 11/18/2026) with
+Fedora's 7.3.8-300.fc45 kernel (the peering code is the same in
+v7.4-rc5 and usb-next), every boot logs "usb: port power management
+may be unreliable". With usbcore.dyndbg=+p the cause is eight
+"failed to peer ... by location" failures, one for each port of the
+onboard Genesys hub (05e3:0610 / 05e3:0620) behind port 5 of the
+usb1/usb2 root hubs. Nothing else fails to peer.
 
-usb: dwc2: gadget: honor pullup requests in core_connect
+Cause
 
-This commit adds a check for hsotg->enabled in dwc2_hsotg_core_connect() so
-that DCTL_SFTDISCON is not cleared until a gadget driver has requested a
-pullup.
+The DSDT has ACPI nodes for the hub's downstream ports (POTA.HSS1-4
+for the USB 2 side, POT5.SSS1-4 for the SuperSpeed side). Each has
+its own _PLD, and all eight carry the same GroupToken/GroupPosition
+(1/6) as POTA and POT5, the root hub ports the hub is attached to.
+All ten ports therefore get location 0x80000106. match_location()
+then matches each hub port against the root hub port on the peer
+bus, which is already peered, and link_peers() returns -EBUSY.
 
-> diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-> index 7ef704568e090..7209c1cbaed25 100644
-> --- a/drivers/usb/dwc2/gadget.c
-> +++ b/drivers/usb/dwc2/gadget.c
-> @@ -3679,7 +3679,8 @@ void dwc2_hsotg_core_disconnect(struct dwc2_hsotg *=
-hsotg)
->  void dwc2_hsotg_core_connect(struct dwc2_hsotg *hsotg)
->  {
->  	/* remove the soft-disconnect and let's go */
-> -	if (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD))
-> +	if (hsotg->enabled &&
-> +	    (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD)))
->  		dwc2_clear_bit(hsotg, DCTL, DCTL_SFTDISCON);
->  }
+The hub's ports are a row of four USB-A sockets on the rear panel.
+Plugging in a USB 3 stick and a USB 2 device shows that 1-5-portN
+and 2-5-portN share a socket (both sides seen for N = 1, 3 and 4;
+for N = 2 the SuperSpeed side seen, the USB 2 side by elimination).
 
-[Severity: Medium]
-Can this new hsotg->enabled check race with dwc2_hsotg_pullup() and leave
-the gadget stuck disconnected?
+The _PLD data is not zeroed, only not unique. _UPC marks all eight
+ports connectable and _PLD marks them user visible, so their
+connect_type is "hotplug" and commit 69c63350e573 ("usb: port: Don't
+try to peer unused USB ports based on location") does not apply to
+them.
 
-Unlike other callers, dwc2_conn_id_status_change() updates hsotg->op_state
-and calls dwc2_hsotg_core_connect() without hsotg->lock.  Meanwhile,
-dwc2_hsotg_pullup() checks hsotg->op_state and writes hsotg->enabled before
-acquiring hsotg->lock:
+This is close to the case Alan raised in review of the RFT version
+of that fix, an unused port whose location matches a port that is in
+use and maybe already peered, except that here the ports are not
+marked unused:
+https://lore.kernel.org/r/1075b61e-d380-8e45-61e2-33d181444594@linux.intel.com
 
-CPU0 (dwc2_hsotg_pullup)          CPU1 (dwc2_conn_id_status_change)
-hsotg->op_state !=3D OTG_STATE_B_PERIPHERAL
-                                  hsotg->op_state =3D OTG_STATE_B_PERIPHERAL
-                                  spin_lock_irqsave(&hsotg->lock, ...)
-                                  dwc2_hsotg_core_init_disconnected(...)
-                                  spin_unlock_irqrestore(&hsotg->lock, ...)
-                                  dwc2_hsotg_core_connect(hsotg)
-                                    hsotg->enabled =3D=3D 0  <-- skips conn=
-ect
-hsotg->enabled =3D 1
-return 0
+Impact
 
-After this interleaving, hsotg->enabled is 1 and hsotg->op_state is
-OTG_STATE_B_PERIPHERAL, but DCTL_SFTDISCON remains set so the gadget never
-enumerates.
+On this machine I see no effect other than the warning and the
+missing "peer" links on the eight hub ports. usb_port_block_power_off
+is global, but it only matters for a port whose pm_qos_no_power_off
+has been cleared; here that attribute is exposed only for the eight
+hub ports and is at its default of 1, so the block would only show
+if someone cleared it there or on an external hub with per-port
+power switching.
 
-Because dwc2_conn_id_status_change() calls dwc2_hsotg_core_connect()
-unlocked, it can also observe hsotg->enabled =3D=3D 1 and clear DCTL_SFTDIS=
-CON
-after a concurrent dwc2_hsotg_pullup(gadget, 0) disconnects, reconnecting a
-disabled gadget and racing on the read-modify-write of DCTL.
+History
 
-In addition, hsotg->enabled shares an unsigned int bitfield word in struct
-dwc2_hsotg with connected and remote_wakeup_allowed, which are updated under
-hsotg->lock, so the unlocked write to hsotg->enabled in dwc2_hsotg_pullup()
-can tear concurrent updates to those fields.
+The warning is in every boot log I still have that covers USB
+probing: 231 boots, 2026-09-26 to 2026-12-08, Fedora kernels 7.2.7 to
+7.3.8, BIOS 1.A68 (09/07/2026) and 1.A6A. I have no older logs, so
+I cannot say whether peering ever worked here. The dyndbg output
+below is from one boot on 1.A6A. I have not booted a mainline
+kernel.
 
-Acquiring hsotg->lock in dwc2_hsotg_pullup() before checking hsotg->op_state
-and keeping hsotg->lock held in dwc2_conn_id_status_change() across the
-hsotg->op_state update, dwc2_enable_acg(), and dwc2_hsotg_core_connect()
-would serialize these transitions.
+Question
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208222955.2372=
-4-1-inochiama@gmail.com?part=3D1
+Should this stay a firmware-only problem, or should the kernel
+tolerate a location shared by more than two ports (here the eight
+hub ports and the two root hub ports they hang off)? I will also
+report the _PLD values to MSI. I can test patches on this board or
+collect more data.
+
+Data
+
+dmesg with usbcore.dyndbg=+p (root hub pairs of the other
+controllers peer fine and are left out):
+
+[    3.646723] hub 1-0:1.0: 12 ports detected
+[    3.649175] hub 2-0:1.0: 5 ports detected
+[    3.649339] usb usb2-port1: peered to usb1-port1
+[    3.649496] usb usb2-port2: peered to usb1-port2
+[    3.649651] usb usb2-port3: peered to usb1-port3
+[    3.649805] usb usb2-port4: peered to usb1-port4
+[    3.649961] usb usb2-port5: peered to usb1-port5
+[    4.179334] hub 1-5:1.0: 4 ports detected
+[    4.196775] usb: failed to peer 1-5-port1 and usb2-port5 by location (1-5-port1:none) (usb2-port5:usb1-port5)
+[    4.196777] usb 1-5-port1: failed to peer to usb2-port5 (-16)
+[    4.196779] usb: port power management may be unreliable
+[    4.197026] usb: failed to peer 1-5-port2 and usb2-port5 by location (1-5-port2:none) (usb2-port5:usb1-port5)
+[    4.197027] usb 1-5-port2: failed to peer to usb2-port5 (-16)
+[    4.197267] usb: failed to peer 1-5-port3 and usb2-port5 by location (1-5-port3:none) (usb2-port5:usb1-port5)
+[    4.197268] usb 1-5-port3: failed to peer to usb2-port5 (-16)
+[    4.197509] usb: failed to peer 1-5-port4 and usb2-port5 by location (1-5-port4:none) (usb2-port5:usb1-port5)
+[    4.197510] usb 1-5-port4: failed to peer to usb2-port5 (-16)
+[    4.282670] hub 2-5:1.0: 4 ports detected
+[    4.283191] usb: failed to peer 2-5-port1 and usb1-port5 by location (2-5-port1:none) (usb1-port5:usb2-port5)
+[    4.283193] usb 2-5-port1: failed to peer to usb1-port5 (-16)
+[    4.283412] usb: failed to peer 2-5-port2 and usb1-port5 by location (2-5-port2:none) (usb1-port5:usb2-port5)
+[    4.283413] usb 2-5-port2: failed to peer to usb1-port5 (-16)
+[    4.283617] usb: failed to peer 2-5-port3 and usb1-port5 by location (2-5-port3:none) (usb1-port5:usb2-port5)
+[    4.283618] usb 2-5-port3: failed to peer to usb1-port5 (-16)
+[    4.283820] usb: failed to peer 2-5-port4 and usb1-port5 by location (2-5-port4:none) (usb1-port5:usb2-port5)
+[    4.283821] usb 2-5-port4: failed to peer to usb1-port5 (-16)
+
+_PLD/_UPC from the DSDT, under \_SB.PCI0.GPP7.UP00.DP60.XH00.RHUB
+(location as computed in usb_acpi_get_connect_type(); it matches
+the sysfs "location" attribute of each port):
+
+node       port        Token  Pos  Visible  Connectable  location
+POT5       usb2-port5  1      6    1        0xFF         0x80000106
+POTA       usb1-port5  1      6    1        0xFF         0x80000106
+POTA.HSS1  1-5-port1   1      6    1        0xFF         0x80000106
+POT5.SSS1  2-5-port1   1      6    1        0xFF         0x80000106
+
+HSS2-4 and SSS2-4 are the same apart from _ADR. The other root hub
+ports have unique positions (POT1/POT6 = 1, POT2/POT7 = 3,
+POT3/POT8 = 4, POT4/POT9 = 5). One of the hub port nodes (M600 and
+M601 are the AMD CPM helpers that build the _UPC and _PLD packages;
+the third argument of M601 is GroupToken << 8 | GroupPosition):
+
+Device (POTA)
+{
+    Name (_ADR, 0x0A)  // _ADR: Address
+    [...]
+    Device (HSS1)
+    {
+        Name (_ADR, One)  // _ADR: Address
+        Method (_UPC, 0, NotSerialized)  // _UPC: USB Port Capabilities
+        {
+            Return (M600 (One, 0x03))
+        }
+
+        Method (_PLD, 0, NotSerialized)  // _PLD: Physical Location of Device
+        {
+            Return (M601 (One, One, 0x0106, One, 0x25, Zero))
+        }
+    }
+
+    [...]
+}
+
+lsusb -t, buses 1 and 2 (one line per device):
+
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 005: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 004, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 010: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 011: Dev 005, If 0, Class=Wireless, Driver=btusb, 12M
+    |__ Port 012: Dev 006, If 0, Class=Audio, Driver=snd-usb-audio, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/5p, 20000M/x2
+    |__ Port 005: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+
+The full acpidump and the full dmesg from this boot (with serial
+numbers and the MAC address masked) are available on request,
+inline, as attachments or in bugzilla, whichever you prefer.
+
+Tomasz Bojanowski
