@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761971;
-	b=3Y+M9U4/umwDmyds5JEK6GeeBBXb29OP0lHzwEDrN7EOgmQOPlP7koORIXiou7Z29jcG
-	 xEytFUGnKubXvFxSpE1pobsbogcp1XXINtSsA7/5E6Ns1HOc6UDcU60rZgYnddp0Ehhvv
-	 EtnRmQi2wc/q9O/TcGHmBnqRs5Ah37MSeVEyldrj+iF4rEEKMPiCzzi0DVCbppSmGLh9N
-	 PTS+mU79r9eBqYHu4fnfcf6ZDnMfYIFtho/GwfudSTqzHWmG0VaM16aD9Nvd01+68zgBD
-	 saoHoRRCIp0DPCgswPPUsqKYUr15awKzoJp3lfiDlww2TYMfxuTxc3Zh0mc0SsgMPGg==
+	t=1796762307;
+	b=ZTKGOfuZcOoeeF2B174p37J6YvtcxHo12sFfpefp/Mth32nJQKagGKBcBVVJfBBk5P+4
+	 ip87PaIReSUKGoYO+HJuVvN3NEk7LFQmsTBrLkNYVmOH1JlVqDdrLZaI78fYC/1Be6zoe
+	 pfiq9idXDtDN18s6vH8ygGscwjKHLlMHm7iQpdbLQ5egyrfLWVD1lLslw9nZZcobStbR3
+	 f2SeZ/5LMAt1QEarLILp2ZK1XjVrXuKnIs1fFMuBuD9sXV8DvV8U9QIxkuFxhAlhaYZ/P
+	 q29cs+vudeYZRQzeZ7NOVl/YcbF4itzFuZy/6f9lIUNuyXkj5d/CbHqTkmYrkBRsKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
-	b=fAA3HgCru5iZ7ZHD274D64WqxmwGoj/kVCqmhftIFiTKR+4jPLmg8Q6Y6c4tPFZe8M5L
-	 QuCIjWc31Ar6iZBjIiqOcU/P0rp812or2QEzdeg0Fk9C8AhQZc0u+CzJRzwAFvg7A8AnV
-	 tzpBG0soC6eP5uFodFhkm13QbQzoM5ZjfmcJPU+ctz8QGtaqKPAw2xfknv7chl3ueB0uq
-	 7EO4TSl0TMZf1n0bIb5ymLLsrVYjJdbrBwrCmM9Sb6hqRf8zS7eHa24qsWGbVcD9+vNLO
-	 jmgADl98KcjLxdZZzG1spTaYOUo5C0wqwUHVGP8/xj7vbK/aJoDHITQnIJMsIJo2ihA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0DK7W4CGyegmnkjicEGz/i+OpkcZ/fRHpmzjV7Kwld8=;
+	b=2jzSdIMh8UG1XHO4TFCnda0wLiCGU/X9/3QyMTWqdpocdI8dFxeSDfvyoNEnse9Ag3P7
+	 +4bcwinmGCNh8NHwhOyhPtATg48zF8m1424m3rbVtPX2PP8Fc9j8Zg15U/5B2ERxa8Orx
+	 CohpgOKsdH7vGqNfp+kfR/hSPNx1vXPvrPJPBm+jQl1nnhI/DGzWnVkkcTS9WjJC+tL+x
+	 RlNlv6IiF/O1y8CgHeiG3B+E7NYembkGH+Y9aCfk6sJfHKR40IedAq5AT7r/ydtEaQ3up
+	 DIfiX4aUB4n2XtujAgH9p2igfYF/uhx5GV1Q5VSSMhrC1uTwsWK70e/zFafV9BSnN8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=PwnEAuwc;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=GKXxxelN;
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75716606A31D
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 20:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75716606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC6F606A31D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 20:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC6F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=PwnEAuwc
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55e5a699464so2124801cf.3
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 12:32:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=GKXxxelN
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71c03f0e077so50079eaf.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 12:38:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796761965; x=1797366765; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
-        b=PwnEAuwcOEgxJ25Y4BXzhhHe39PDgaefsXQqFFQjCPnZb1laT+SnISGihe1gRhGd/i
-         KGkaqqvHBVdMc367nrOoEkI15XFVzoIuE6LWVEaFPE5Q58WmSaZzitpCQDdxd9TwJwCy
-         5CVzYq29lv2CsXnHxDh6AR48rlL/yiJCmFPaAXL+B6NGGgthNRHItFnAZbCyuESz1i6L
-         MM1XLcueBotMYRLMGH/k/4sKIa+0norFIrE/meRatlZ3FHFeCA4Q/wQqPD4OV+NK/lXC
-         A+A5eRcWm8mamtoAvb7XY3h36apX823w7mdR+OTicarYfZrhupDqA6C5BgvLurxc0EMA
-         mJUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796761965; x=1797366765;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=linuxfoundation.org; s=google; t=1796762305; x=1797367105; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
-        b=tRmh3G+AjyDZRPiP5jjfCNzjHoiHS15HUqooceMVx8QKSPVSymPZcmCbozaSD//j7v
-         L2LdvRaM5UHfEqtmLMNh7TRnZtlGt547aKBOFHmxOiedI6qr/8ZgSSwbGRR5OiWp45Jx
-         dUoAr9PDohkiqYH/aF8t60HTE+cUdicjuW87Lp6di3sPrixcbeQ9ppN2zm5DzXSh8QbB
-         jA5K0zkqEhLjioyNnk9XXHqVOunr0NUwMBvXSVAluwjebMQPJrtD2XcJCjNycur13KHt
-         PX0iVAUKu/dWYUANcQ5TDVssDa6wl6aehHUMUFWF6S8p4FwRGn9ZEW6TChbwObpoPsVQ
-         BOgA==
-X-Forwarded-Encrypted: i=1; AL+hErEz98L/OOMYmQJlE6svsL5sjJbgJH4mdF3tW0A4Cvi9JTdXZQvIVNj81NwlCwLNi8f0lWCLABwxyOc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YAt4bEQSD36d2tl5kJFGb25AJQGC9u2IihfLLHcqSOrIG+kTZ
-	SkgM/gKMPcCiUMCyeyw4Hj9f9GGfC1yP5Uphhjztzbs1KvPY5k8FImWzA7RqjtaCCg==
-X-Gm-Gg: AZFdTZd96F7RteKjVlvzgpUMilcJrdbeABLhh+hWHFVOYI3kk0QrC+0O1dFabXdNKOU
-	GcXILX5Zsg74ZCtB60eCdoM8shLHbb4SGA759pJO4a07s1sMk+hLuabnkvKNgfgsfk5Gzm6YKel
-	tFr7LOEC2X5ideX4aNureTrEliStIHexQCPr/ZlIbkDIVehdZ6c3zkCjN3sIHBshJQZSONF8r6E
-	GK99oaoxZ1FfKoO3ZP8uxN+3Vp59ewlFBhI+7qLTyHoe8GxXtyk2VVxa96UERri5AWrPdIifGhc
-	1wQ34yjYcOn07mx3rv8f3l6kuoxqsD0kr8sgOEXcFGgA0ithZm9y0ziyIABO2M4BFwsI2nuOydW
-	1CXNBXmfRTMcrOq7dHwcu3Yq2zCta0WVJ6/gJnNv2pyJU4qP2EMwoCLusxJQm43+lch1TmXO/ir
-	352RzY8JjTAqoqmhCQlC6tnyZt6GI5fL3vn23fkachRG/tUwEQOm/FXSWcm7Em1GrHmG6ACw9Xc
-	WxephCji7RYkUDtCdiAKDoDbbRggNhZpzkeALboV/S9fIFtBBXcW9jPP73qoevh1PLKto+P3h7G
-	5AwM9aVQJReyNWNZTqEKFSd89vtr
-X-Received: by 2002:a05:622a:90b:b0:533:2c5b:d668 with SMTP id d75a77b69052e-55e7da3aa11mr2989931cf.30.1796761965222;
-        Tue, 08 Dec 2026 12:32:45 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c48ca07sm4694601cf.22.2026.12.08.12.32.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:32:44 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:32:41 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Mateusz Sikora <ms1qaz@gmail.com>
-Cc: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-Message-ID: <ca31fc3d-db0e-4fc7-a9a6-674e33ac7d56@rowland.harvard.edu>
-References: <20261208160626.17200-1-ms1qaz@gmail.com>
- <20261208160626.17200-2-ms1qaz@gmail.com>
- <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
- <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com>
- <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
- <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
+        bh=0DK7W4CGyegmnkjicEGz/i+OpkcZ/fRHpmzjV7Kwld8=;
+        b=GKXxxelN9Dx/d+C9E83VEBJG4lJ1Pt+AtiG/PdYNePWGJyM0LzklpSCVx0zjrUyNAB
+         soP/2NHQU2s5dVqDmvDbD53dDXwAIZF5YromrNAuCzT19Zs5TZMOC4S3AO9Q9SKDwnR0
+         mkBa9WR12XpE369iRk9ZM/h2YuMx2dl8rR6ew=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796762305; x=1797367105;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0DK7W4CGyegmnkjicEGz/i+OpkcZ/fRHpmzjV7Kwld8=;
+        b=OpkcwAQ2paCTF+A0aPSlAuLeAIEGcUupDxQRP8FNlR0c09liQ/ssHwygnXs1C6MjSC
+         KtrLBecaP71g5xunOxH9xQhThl+EAKH8tje7yUM1nVgiSNcWfK3OkpGu1AsUsNkixuGa
+         ZSZRHhNs7ZdbqAN2ZLJJ3Eos6yoEsWJSI2+pdoaI+WzFc8CZRNgd3TqPNIkL/zkriwJi
+         ckQDWLUZYK4t97L/DIwSwtQ6cCuzwjU8dPJDX8Gas9EjE8stwaFW/1N72tgICxkSiygs
+         /O28Ai0UkmU/g2pmGzFRupYSU68tLD17+CEb/c65uAXdtsx3eAsGpC3vHdwNGNZNMzu5
+         +JrA==
+X-Forwarded-Encrypted: i=1; AL+hErFPGxKZ6WpuGeKP8UrYL873Mih+JUqG4sQTtNnKUOiYbMOr/wOq3TWaVO+MNHTNTBJRk+M26wn2sCw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WsUAulAegMIieqI3OjclMzhmotdL0WPorU0rmXO4D+cl7ZQQ+
+	tsbNryp6a3kEHKtXx01XBOPG9QOdUgXglchuvVKQYw95UTaneQ/9wV5FZyyVcNUC+fk=
+X-Gm-Gg: AZFdTZfdQpEfo60yBgpnPFlVJIJXHNzStEn/SzQluMyfn+q2tNUolS7YHCOdzuG5YP6
+	v+6wtqH3mF1i65YUc1GuguPFJRkHr4S16J897QsgwycDp+AU56gkr2XI0coBWjC+tt/9ObayE4D
+	VNJAAi/+XKnLwKQKGD4ATF4DFoi5hoRXHFQ0MRsnBMUbXMz6GbKeJTkEJtIOqXeTegxrJfxVjAu
+	aB6w+I4US5Ps73PJOySnp/t0otlU20P7xZld2q4N/0j6//k9r4yGMLTdsaO9zKXMeqARGZWgub4
+	0Y5Q9NXRZGWVePUZE87PEX4+iyZC1KPf9nB4twFLnXMRler42YYMgSwn67hfWLVNbxpF9AEEAGc
+	nHkkx+3qy3YQWAfJ6cDsDd/UgBvbQ4cEXIzo4DBXozFJvtjkxeu8Rda+2L36xB/AD8tqncJE3EF
+	nNazLCxOOgbJ6tREIjG6V15WdqXiqNUdWQb1Lln9Jmg8VbRDac3MYaNE3VMbkJdShFDxxPkfwNK
+	m2/EGJ79ZER6zQdmAREfBWA7LwCBXv5v4ljy81xQyE2dqPRBWz7v6Gv5EKSKAT0YFuBFTceielA
+	qtWqNFJw371fdsPpwVUOBWURzVT5QTOML4+4
+X-Received: by 2002:a05:6820:161e:b0:71b:3f6d:610e with SMTP id 006d021491bc7-71c299e2b93mr631452eaf.33.1796762304963;
+        Tue, 08 Dec 2026 12:38:24 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm482800fac.12.2026.12.08.12.38.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 12:38:23 -0800 (PST)
+Message-ID: <3e6637ff-2fe5-426e-9278-88b30054e9e4@linuxfoundation.org>
+Date: Tue, 8 Dec 2026 13:38:15 -0700
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,29 +89,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usbip: reject a negative actual_length in RET_SUBMIT
+To: Piyus Kedia <piyus@iiitd.ac.in>,
+ Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan
+ <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-usb@vger.kernel.org
+Cc: Hongren Zheng <i@zenithal.me>, linux-kernel@vger.kernel.org,
+ Kapil Vaswani <kapil@presceralabs.ai>, Shuah Khan <skhan@linuxfoundation.org>
+References: <20261208171242.443879-1-piyus@iiitd.ac.in>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261208171242.443879-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 08:23:10PM +0100, Mateusz Sikora wrote:
-> On Tue, Dec 08, 2026 at 11:41:16AM -0500, Alan Stern wrote:
-> > If that is the typical pattern, you could add an argument to specify
-> > which URB in the array was submitted most recently.  Then unlink them
-> > in reverse order, starting with that entry and going down to 0, then
-> > starting from the end and going back to the specified entry + 1.
+On 12/8/26 10:12, Piyus Kedia wrote:
+> usbip_pack_ret_submit() copies actual_length from the server's
+> RET_SUBMIT into the URB.  usbip_recv_xbuff() rejects a value larger
+> than transfer_buffer_length, but a negative one takes the "no need to
+> recv xbuff" return, so vhci_recv_ret_submit() gives the URB back with
+> status 0 and that length.  With a server that answers cdc-wdm's
+> GET_ENCAPSULATED_RESPONSE with actual_length -16:
 > 
-> It is the pattern while data keeps coming, but not after a throttle:
-> both drivers then resubmit the free urbs in array order
-> (usb_serial_generic_submit_read_urbs() and acm_submit_read_urbs()), so
-> if the free ones wrap around the end of the array, the most recent
-> submission no longer gives the order. Both drivers would also have to
-> start tracking that index.
+>    BUG: KASAN: out-of-bounds in wdm_in_callback+0x302/0x560
+>    Read of size 18446744073709551600 at addr ffff88802709e800
+>     wdm_in_callback (drivers/usb/class/cdc-wdm.c:227)
+>     __usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1657)
+>     usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1741)
+>     vhci_recv_ret_submit (drivers/usb/usbip/vhci_rx.c:108)
+>     vhci_rx_loop (drivers/usb/usbip/vhci_rx.c:266)
 > 
-> As it only matters for cdc-acm, only on close, suspend and disconnect,
-> and only during the unlink loop, I'd rather keep the plain reverse
-> order and say in the kernel-doc that it is exact only if the urbs were
-> submitted in array order. Would that be acceptable to you?
+> usbfs uses the length as well.  With usbfs_snoop set, snoop_urb_data()
+> dumps past the buffer.  usbfs splits a 16448-byte bulk URB on vhci_hcd
+> into a 16384- and a 64-byte buffer, and USBDEVFS_REAPURB then copies
+> 16384 bytes from the 64-byte one to user space.
+> 
+> Reject a negative actual_length like a too large one: the URB then
+> completes with -EPROTO and no data, and the connection is shut down.
 
-Yes.  But let's see what Oliver has to say.
+Sure, but is this the right place to check the condition? Investigate
+further to find the right place for this check.
 
-Alan Stern
+Also, please describe the problem in your own words to tell me that
+you understood the problem and the fix you are proposing.
+
+thanks,
+-- Shuah
