@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771872;
-	b=b7deKJdMWBgw4cdAd4TrQ4BfG9KH/4leteq9ccJaKBxiQKNFv/aOcUNBITQfIbFgge8F
-	 DrIOSejAu1hNXyeq7jqk9K5CZi19oC/XWxcZqsStAv9B3M1+8Lxm8li6nweeFbXRfW9YR
-	 X35B+TZwvj+9fSEgugWDCM5tGuF+7oK/1JnOxwk7l+6qEYlYjlq3PyBFLI1SSONeZSnd1
-	 n+8cuzdJBgNFiYs4zaCvCi+rYzHnHCyi/3nCnEjQ3qyGS04TRfD+Mpb/+EN5nOC6EzcTi
-	 KaVFCZsQU8RXvo2YyhKiKxyZmQ6Ujpi+NnBDlZJKKFvZPStsnemqPbFrkhFZpqxTxWw==
+	t=1796772125;
+	b=Dj2CgOU8lfiLqqqDLlMJ5qQF/BmaDF+xi41ShhiFdFv1nO0Q4fX0fZQWqLdRAbgeg6Kt
+	 6S1qPSyDzUAf6xGUP+rim1JxfBUsk069VzCxuzdWTBWSBAg6V7DmHLoJCs4xdFmHV4FPh
+	 sqGi3h3/IV84YkVdSlkIFALBmajk8DZguRDWoTRl+tOjFPgfYazulpSniM1k+4l2TqCWf
+	 VMXQTV7YUUb+89qrtM0yLYmqkANwBz4DphZ6jezTiYT+LWG5G5BZLV9+uXkV3t6OcRD2t
+	 vP7Hw6UVXHqh7B5R7yIca924RRihjlWlFUN1qyaa5M3D0/XMx5LYbJ1+G4FrXeH4ojg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-	b=T8q7qd/dFTCifM5hn39Q5+OXvVt5NZLa7nYHqHAqU/kXQv11DDReDz4Mw//a6w4rV/Hp
-	 PxtBwT+AX28cEMBBqspJz17bz73NiUg9Qe+Avkdai50FfEFHVnZz4KQFWeIIl9cohbpxo
-	 c25jt7LFJqlyD6js/N/znYz6pZjraCvqMLDJ46Mq9UsMXJdxFTLSaqDKzg0JtSs6grpWI
-	 5euonAU71JlN9QJX4NsBCIcKj79rYTjtIdqtehH+xG8NvwPhG7LdZe3EahtHVHhjBHcfK
-	 eeh/bkuCi7BgxkgMLR7G0Ti1PfwAkPL0pZhQFcBRBiVp7ASZS9gakBOl4wdVvov6AOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772125;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=03mRkgu7tskadLs9/i5R9fy8pyTM8cL1bTgAHi0PJR8=;
+	b=5IcM9yDRs5ZLmhxmiIGPugyeWSx5QxV8f/JdS5uxKQo374XHTqN3CjdR3LxNvbnqU2Xk
+	 cvcooyyQ+YLLmUuo9NDCS4AcD2teR/GQxAvCwQRReHeHlv5WbxbMt/7BY02TXjeU6vDRU
+	 dxKXUPNxWSFD8fUH5O3uXF7XGYGP1HU23u4vDoUaK0yg+iUwpzvdbzbAw8uUtopaOkF/6
+	 3S2lgK8t3nOqHHnfGP7/ZlfgUpFQGexwl1uOQz1sZPvIR2lbBWm3RhjCqR6LIpHa6IpYc
+	 pQduKwo05L0xXISnu8WFQjzzVQzFh6F64lM0lXwCxq1MoxRfjYp/XXiMtC3i/3sA8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wi3BuwYB;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=YeL6WiQ3;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213D3606A691
-	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 23:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213D3606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BAF606A31D;
+	Tue,  8 Dec 2026 23:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BAF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wi3BuwYB
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71beb73bc45so1419948eaf.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 15:17:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796771871; x=1797376671; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=Wi3BuwYBc/+1cSKzYYXziBLqtpL3kMU9F5siNGB+ouNMdsj02FigvRC/+S9RZewT+k
-         zq8zLGtzh1/JYzDphVZhwT3e7Ljb8ivDhOCgP7O1fMTP+tiAk2Z8Zgp6OFhou6WM3Di1
-         b04kc4GPO3lBstD5tvR3KGbT5iBXpPVPsUOzPX9qIf3HZairabMdaV9j/d3lKZd9/E2l
-         NQtScN/Gpy1S6TVbTXZp+R0Ag0GvafJDUkauoe1yUzegPT/64dcaVsqmRjFF95oaI/ck
-         j/hAMPt0ot+sz7gN6IjOr7XZ4lZNuT/5riEVadIynXJIdIgBWGrRcLkjevLnOxBgBViU
-         wGbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771871; x=1797376671;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=txhOEQOtgULjrX0TOisftdRPh2WHKUxmTawifioVOGaJP4EyEtHYkqjUn8cD/ZdK7N
-         t0ecjGtb0hZFMZ1duDLPsop4u3VDd/gHMubLsdkJCvvyqBhqvh61DfHoDMG/DktwcQgY
-         cn57dmQb/1OgTlhQcxaFEwDvOPIpo3V8hS15zyAZ7KmVOerF9WaMM76s4+XXtVsPbUNg
-         doJOWpRV+A9mcPc1NHGyQBF5j2JOB73ebUlMUqvNf8O1+3xfkwmYEi2kexyBuWUZudpI
-         wyg38RUMuNt/bsc0KfRUD8Hv/QSO+4EulGVToxaKWZP6DIg+0O3bbs9BuKo9XI7KM7Ak
-         BiQA==
-X-Forwarded-Encrypted: i=1; AL+hErHE8e0nydMKRkULBJFkKL9J2j0QCYgT3mRejd3AV3DDfRAoYqOzuyYIFuHgYjE8fiVIL8O86dj3jwg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+c0uW12ElTzrubD80lLqwoVXNV8aDEh5sBQbwdotirlxfdzFGg
-	ithBLME893lGephRv/Zq6gwOf2xY7ILAaPFSq41ynwsUWyepIwWWmyGHnPLi1m7aptGIMqEnjIH
-	gwg==
-X-Received: from oabsq3.prod.google.com ([2002:a05:6871:8283:b0:4ad:8f23:4d1b])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:8183:b0:71a:ee31:7b5b
- with SMTP id 006d021491bc7-71c1ae8a80fmr2897849eaf.3.1796771870791; Tue, 08
- Dec 2026 15:17:50 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:17:41 +0000
-In-Reply-To: <20261208231741.1857255-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=YeL6WiQ3
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B2199A03D9;
+	Wed, 09 Dec 2026 00:22:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796772122; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=03mRkgu7tskadLs9/i5R9fy8pyTM8cL1bTgAHi0PJR8=;
+	b=YeL6WiQ3ypkowEV+GNX2AC8X5MQpSazMdyFsBxpbTnYVSQ38jvcQRoFmNReamRQ0NCszBg
+	cTLKGmAV21rrmAsAbUW0LShdr+S9t63+HxTeRAPYdLjMex3Vtg3PjZNF1WYwa5RzhNDVf7
+	ywd7MUD5IyYCJxJGmS+uafMVuNy/HOIiILWGPHnhFFO1+Bh+LaRAXw+im4PFZhZc5Q/PZF
+	0aXuiiWnGJId566GGU/AtyN/MR67awvmqbtfaIMyf/eLfT3nqVL4aDWzirBvCfB9YL0UGE
+	yThJka2MULs5Q4WEZoLg44FAge1ahTkcFwAGZzAgMfeiStgwEF2CPQj/41cvnQ==
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,137 +52,52 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208231741.1857255-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208231741.1857255-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: chipidea: udc: factor out free_req_tds() helper
-From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 00:22:00 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: zzjas98@gmail.com
+Cc: Steve Glendinning <steve.glendinning@shawell.net>,
+ UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH net] net: usb: smsc95xx: check for a full RX header in
+ each loop iteration
+In-Reply-To: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
+References: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
+Message-ID: <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-_hardware_enqueue(), _ep_nuke(), ep_free_request(), and ep_dequeue() all
-open-code the same list_for_each_entry_safe() loop to free every td_node
-in hwreq->tds via dma_pool_free() and kfree().
+On 7.12.2026 23:12, Zijie Zhao via B4 Relay wrote:
+> From: Zijie Zhao <zzjas98@gmail.com>
+> 
+> A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
+> read the next status word past the received data. If the length
+> decoded from it is zero, no bytes are consumed and the loop spins
+> forever in usbnet's softirq receive path.
+> 
+> Check the remaining length before each header read.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet 
+> adapter driver")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> ---
 
-Factor this loop into a shared free_req_tds() helper (using
-list_del_init() and clearing node->ptr consistently) and remove the now
-unused local iterators.
+> [...]
 
-No functional change intended.
+Fix looks right. But IMHO real hardware can't produce such a short tail,
+so this would need a malicious or emulated device?
 
-Suggested-by: Xu Yang <xu.yang_2@oss.nxp.com>
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/usb/chipidea/udc.c | 42 +++++++++++++++-----------------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
+Makes it probably material for net-next - but that's for the netdev 
+maintainers to decide.
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index 91caaf83eea7..5ece754fe6f4 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -669,6 +669,18 @@ static void sglist_do_debounce(struct ci_hw_req *hwreq, bool copy)
- 	sg_free_table(&hwreq->sgt);
- }
- 
-+static void free_req_tds(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
-+{
-+	struct td_node *node, *tmpnode;
-+
-+	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
-+		list_del_init(&node->td);
-+		node->ptr = NULL;
-+		kfree(node);
-+	}
-+}
-+
- /**
-  * _hardware_enqueue: configures a request at hardware level
-  * @hwep:   endpoint
-@@ -796,12 +808,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	return 0;
- 
- err_unmap:
--	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
--		list_del_init(&firstnode->td);
--		firstnode->ptr = NULL;
--		kfree(firstnode);
--	}
-+	free_req_tds(hwep, hwreq);
- 	usb_gadget_unmap_request_by_dev(ci->dev->parent,
- 					&hwreq->req, hwep->dir);
- err_debounce:
-@@ -933,7 +940,6 @@ static int _ep_nuke(struct ci_hw_ep *hwep)
- __releases(hwep->lock)
- __acquires(hwep->lock)
- {
--	struct td_node *node, *tmpnode;
- 	if (hwep == NULL)
- 		return -EINVAL;
- 
-@@ -945,12 +951,7 @@ __acquires(hwep->lock)
- 		struct ci_hw_req *hwreq = list_entry(hwep->qh.queue.next,
- 						     struct ci_hw_req, queue);
- 
--		list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--			dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--			list_del_init(&node->td);
--			node->ptr = NULL;
--			kfree(node);
--		}
-+		free_req_tds(hwep, hwreq);
- 
- 		list_del_init(&hwreq->queue);
- 		hwreq->req.status = -ESHUTDOWN;
-@@ -1687,7 +1688,6 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
--	struct td_node *node, *tmpnode;
- 	unsigned long flags;
- 
- 	if (ep == NULL || req == NULL) {
-@@ -1699,12 +1699,7 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- 
- 	spin_lock_irqsave(hwep->lock, flags);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del_init(&node->td);
--		node->ptr = NULL;
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	kfree(hwreq);
- 
-@@ -1746,7 +1741,6 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
- 	unsigned long flags;
--	struct td_node *node, *tmpnode;
- 
- 	if (ep == NULL || req == NULL || hwreq->req.status != -EALREADY ||
- 		hwep->ep.desc == NULL || list_empty(&hwreq->queue) ||
-@@ -1757,11 +1751,7 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	if (hwep->ci->gadget.speed != USB_SPEED_UNKNOWN)
- 		hw_ep_flush(hwep->ci, hwep->num, hwep->dir);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del(&node->td);
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	/* pop request */
- 	list_del_init(&hwreq->queue);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 
+Thanks,
+Nicolai
