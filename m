@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748598;
-	b=p7kX15WMbBuQ8L9S29nVTNpSGu2nZgg3h8VWHQQuEnTC30zjBCOmTTwBI4iTJWBpYa5E
-	 LTaFix0idv1H/Y6CJCbc5SEacSipnZW+Xj7UTRmnJ8z1K96WE7uc5dOlyg37L1VU/3uzs
-	 TIjcCSpBPK4kBmiXZilYmluhJqcLkIKrgFPCC1J6S9JKIDzY2FzpxMblTCjOMJnqrBEZf
-	 LJOjCTOnumvt3b58XCpkD9RB2b0pm9cG6Ou6Idk+OdF/ow5FLuAHLMkXFeUafSmnjYmle
-	 PFxjA3pqgy0VNqmKBxhXjeG2zaO260ic3wGLuCl88Xk7aOZoLu6mqgapqY8PFJsX+wA==
+	t=1796749020;
+	b=B5SFtxBiMBbwXl8w24tKgFABD+pSCCOad3qujhpjqWV1EP8IXVh5aANhuTdCFF2zeKE7
+	 KP4N15L3xmXGGVnSdZz6QmLobpql31TeEVTjt0PInHb6jKrxY3Qf+F/W0Dg/LQPx4ycNH
+	 UtIPaOkrll35ni6DTy58lcBlIHiV3ZrP9jXjEEa9/y+3p8C7hhflaV8jRt5cAHghVz0hd
+	 XqyYzaXQRtBa3hoNW7Ob+8yaGg3hKAmjQqiplvuOOlE/wPobXqSqkHIszicT6k39/p5Im
+	 EXlivujcXedqKEy1OZhrJNSie8h3vJyob+hlUSMm9GYdJTEqxIAMTAbCk6A3/9JZuvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748598;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2BPNoXmeKXEIaLdP5zW6EXdS3d74qyRym2IjPgFznRQ=;
-	b=PHUxPDUBFMhY5hx+yJKsbM6ATopdIhutvlkk2rnq0DYX2cgVUS9vUBISBWFZjhXgpKux
-	 QZgo2b5ZoHzFFmcfOIBxWCkLEvgBDa5yd8oo2JeW2ICHtfFBe6Bp9MkmxImk2AEfsF00w
-	 rf0JUHE5AZlNqcDR+8xAj7WS2TeEiSLL7vpFqAzdBAUZcF0w+LAEfNe8vQJlp1WzFOWjq
-	 EH9eqCXDKdjQZ5Md+NYcsBIcLDWrZjd0uT0HglghfQMjYubRQrO1Gz7Yr9G2vDiEznE44
-	 cIfOym0HNR7/0oNuouuZoR6KV31gEbNpZ+j+Yg+r20roru+moLhmkRdHkqcniTkERnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
+	b=S+zSk7enDMe7yk9PibqWm4xJGQfUjtHpntV+mw64RGry0SLZ4Ap3F5eC+WloSTdnyoB6
+	 09LI7jBSxkVYA+X0GxMfrOGrrttoYk7ZaMkSRGS+3SHANI9tRB0ZYgepiCsJX8xBCkqw1
+	 GQGheHQmKfpdMcLJptbANHlvVY3rXGb8287k4XMAUkzjbBYJnOG1vKVfZ6ISCi3d7Ktxg
+	 Nt1wqlBxEE3IivUN+4HweMu/cJRegOZ7jUpJUfntggETNF0DJTEqdeHbLMN64GqZzi+mz
+	 FOA4Gsko0bRKDo715S/As+ivwpTxH7KazpqBwQQLloHxsSneTHDKtBwBDxjB8bVDGGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDCWBZi4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8CmVehT;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0B8606A687;
-	Tue,  8 Dec 2026 16:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19B3606A32D
+	for <linux-usb@vger.kernel.org>; Tue,  8 Dec 2026 16:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B19B3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDCWBZi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5971F00A04;
-	Tue,  8 Dec 2026 16:49:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748598;
-	bh=2BPNoXmeKXEIaLdP5zW6EXdS3d74qyRym2IjPgFznRQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UDCWBZi4sSU9uiHAq3vSuYnT0wNZOqEp+zkfQQJkduqXPbC5mxrsYNqSmYiEJ7w2u
-	 e32P9kq0teYWV0QuHtSbruR43IB+T8SWegmLpurioGe1T9UThHsLc7XRQYGY0aBDOD
-	 6JBp3NUP4Qgoh6iyZIrE+RhAzyKtwYjupcUhWWuUMRZ7nFA5Fc2+Vq11U4XsbS0T4I
-	 e0s9zTlE7e9QAXJoCHmzZBQs4EBUZhHW8SCyQYGcYAnkX9a2a8wxp6EqC6J3VgGcb2
-	 Xy3h+NwG2pUrcmPE7OG7sAdVzRpZFKglMcPumvC0ZmwNx97VOd0RGzdEljVFM59w8R
-	 tIzpCWNoNLZlw==
-Message-ID: <sashiko-outbox-257099@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/19] USB: Unwind interface claims after registration
- or binding failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leon Romanovsky" <leon@kernel.org>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208-usb-fixes-v1-12-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <20261208-usb-fixes-v1-12-61674379a6f3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t8CmVehT
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso630393a12.1
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 08:56:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796749019; x=1797353819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
+        b=t8CmVehTqkzr+wgOBtbk3ncfE9a/QPXLiJNzfTPlJRv56ukPwgjl/zgNgZ7MQLvHc6
+         1TWIRdZHMVvKhKBC2q+SdLYE01Yyzfic3TBjseAkLrt+uEx9nEy26HbUgdxIenteZHE4
+         t9Om+kQyBiUgBfc265WQdTLGaqTlMc81KKvApQf6yf4KTaSNLwHicB3nShGbQ29O2pTP
+         sGgNUYk8dmFuGJKukDgae4Q9JJRjjZyHdTOsk3r/Wrg+oEI0lIecnPoLSZnuVRPR59HK
+         sCnwbB+Ne5LSUMJ2kb252rxvFQb0OPIFvjLmlVpDV4w2rz9v5qWbbrbA9bdKwjqHhUjj
+         5Wdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796749019; x=1797353819;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rhU046csnx33Leyw7K/JGfmkQVIH4nfzKZYrOPt34fE=;
+        b=TgQrICpI5XDZHZgsKRU6a4DBkI3Rhw5Mlbx1Chy1VFWUHYv8nphUh0vHdvBsBE7qPD
+         BpD7DPygnoTDZnn0wUdkDK4SkzeZFxBurhL48OeAfoWcy5Sq6ABwP9X0Nxbu5FetoEb8
+         J4DJaJHpFvsPCJL2TtM37aii62vAgd9PSbNYAZZP+NZr4eVPtpzFbQpIZGXUA1Ip0WZ0
+         N1KQmKsbvUlH0u3Wg2AItLotbwVMNSCVUzVTQHMxpBJ22sOi3iKJp9G7xX9Ibcgv2xNU
+         0pQxIr0jm9RWFkjAQFH7fSsWxAn9//3WW28qrWxIr8Tltrviw51TL5hY7btIDzW9Cnm3
+         35oQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJE0su/b//OibjLmqnd02UFl3SFRlXuaNLz40cV8XV8btVPg1OrRSTsNIFRaFQlyIlOgORt955d5g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YB+BfMTYRzSi4WLVjFkAJmIJnji6Xi1Cb/7Lr3rwcGTE9SkdJ
+	8UkJrkIr8gFzQPWgsA80th0Ef759Imi3UZMPMs8TvmCKOpH6r+LVH1gr
+X-Gm-Gg: AZFdTZf3JGCaDHLXrm6sZS2GRvkizFVjD/IKgnkQint00lY8q1hh/m8YnJ5/in6DfWf
+	cFV6yMPiZzvfIF7di9R3J+jW/zwIYI6mcB3jH7Ctlgl+tr1s0XE9YSBUDwR6NYX1y5/l1uRFJ44
+	qyYhyyCtB3Ji90yJsUp+5YMMr9HO3R1ZLgNHJLHPE9n2p560JwxfMguVm3cgIcbH2+ivs1ACl7w
+	1ic0riH5RdVAfjW4pLj7V5Pw3DQreMI9R21roGu1SYPZyVRnqqE/Znf+JSgNwLBwniuTFD0OaEo
+	9rs0DzfN0lg0KeO7eQLLpVjtgx2jjtvQbpq2C2zK0ggjfYruxU5G9xiFygUvPbzTfOz7Qd/i5s8
+	aY+wVktg0pcuqt+x1qiWG3jjOGq6PbaTHfM5fkAi8syVqfxogokVFWSn1Uee2W6s9q9bZuHgXFx
+	3APDcpbgP23pG3Z7g0Fg3sOFbrldJyJzKJweMeTvs7Rd3D96QcbzUeJqZXWuoS8EuLH4M31r9Qh
+	SdJZbbjlZS0BIQFMjqclGYk5jRnMBZRX8Jf+I7MPma/Kmp8hg0l0jX3Twbs5uzt/IN2lnAf1owS
+	iNAhBYi9svDP7VpgWtg=
+X-Received: by 2002:a05:6a21:3287:b0:3e2:28f0:b360 with SMTP id adf61e73a8af0-41abea5ca8amr2769199637.0.1796749018946;
+        Tue, 08 Dec 2026 08:56:58 -0800 (PST)
+Received: from evangelion-g ([2a09:bac1:36e0:58c0::2a8:1d])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce16644060fsm1734772a12.30.2026.12.08.08.56.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:56:58 -0800 (PST)
+From: Ayush Yaduvanshi <ayush37735@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Thomas Winischhofer <thomas@winischhofer.net>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+3bc656a9271e7c8a5c6b@syzkaller.appspotmail.com,
+	Ayush Yaduvanshi <ayush37735@gmail.com>
+Subject: [PATCH v3 0/2] USB: sisusbvga: avoid prolonged initialization on failure
+Date: Tue,  8 Dec 2026 22:25:48 +0530
+Message-ID: <20261208165550.446651-1-ayush37735@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260907074308.109603-1-ayush37735@gmail.com>
+References: <20260907074308.109603-1-ayush37735@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,106 +101,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:49:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: usb_has_claimant() matches unrelated instances and
-  unconfigures device
---
+The USB core holds minor_rwsem while invoking a USB character device's
+open callback. When early graphics-device initialization fails on an
+unresponsive device, retrying initialization in sisusb_open() and
+continuing through every step in sisusb_do_init_gfxdevice() causes
+prolonged synchronous USB transfers and timeouts while holding
+minor_rwsem.
 
-commit fa49e349de65692c51cd37bfc7c1c7f427d74103
-Author: Leon Romanovsky <leon@kernel.org>
+Split the fix into two patches:
+  1. Stop sisusb_do_init_gfxdevice() immediately after the first failed
+     USB request.
+  2. Fail sisusb_probe() if early graphics-device initialization fails
+     and remove the initialization retry from sisusb_open().
 
-USB: Unwind interface claims after registration or binding failure
+Changes in v3:
+  - Split the single v2 patch into a 2-patch series per Greg KH's review.
+  - Moved version history out of the commit message body and into the
+    cover letter.
 
-This commit releases unbound interface claims after device_add() fails or
-leaves a claimed interface unbound, removes the configuration if sibling
-claims remain, and disconnects unregistered claims during device teardown.
+Changes in v2:
+  - Also stop sisusb_do_init_gfxdevice() after the first failed request.
+  - Verified with syzbot against the reported reproducer.
 
-> diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-> index cfb4cbdbe76fa..e7a23e406f8a2 100644
-> --- a/drivers/usb/core/message.c
-> +++ b/drivers/usb/core/message.c
+Ayush Yaduvanshi (2):
+  USB: sisusbvga: stop initialization after first failed request
+  USB: sisusbvga: fail probe on early init error and drop open retry
 
-[ ... ]
+ drivers/usb/misc/sisusbvga/sisusbvga.c | 133 +++++++++++++++++--------
+ 1 file changed, 89 insertions(+), 44 deletions(-)
 
-> @@ -2020,6 +2023,25 @@ int usb_set_wireless_status(struct usb_interface *=
-iface,
->  }
->  EXPORT_SYMBOL_GPL(usb_set_wireless_status);
-> =20
-> +static bool usb_has_claimant(struct usb_device *dev,
-> +			     const struct device_driver *claimant)
-> +{
-> +	struct usb_host_config *config =3D dev->actconfig;
-> +	int i;
-> +
-> +	for (i =3D 0; i < config->desc.bNumInterfaces; i++) {
-> +		struct device *intf =3D &config->interface[i]->dev;
-> +		bool claimed;
-> +
-> +		device_lock(intf);
-> +		claimed =3D intf->driver =3D=3D claimant;
-> +		device_unlock(intf);
-> +		if (claimed)
-> +			return true;
-> +	}
-> +	return false;
-> +}
+-- 
+2.53.0
 
-[ ... ]
-
-> @@ -2285,10 +2308,26 @@ int usb_set_configuration(struct usb_device *dev,=
- int configuration)
->  			intf->cur_altsetting->desc.bInterfaceNumber);
->  		device_enable_async_suspend(&intf->dev);
->  		device_lock(&intf->dev);
-> +		claimant =3D intf->dev.driver;
->  		claim_owner =3D xchg(&intf->claim_owner, NULL);
->  		device_unlock(&intf->dev);
->  		ret =3D device_add(&intf->dev);
-> -		module_put(claim_owner);
-> +		if (claimant &&
-> +		    usb_driver_release_refused_claim(intf, claimant)) {
-> +			bool unconfigure =3D usb_has_claimant(dev, claimant);
-> +
-> +			get_device(&intf->dev);
-> +			if (unconfigure)
-> +				usb_set_configuration(dev, -1);
-> +			module_put(claim_owner);
-> +			put_device(&intf->dev);
-> +			if (unconfigure) {
-> +				usb_autosuspend_device(dev);
-> +				return ret ? ret : -ENODEV;
-> +			}
-> +		} else {
-> +			module_put(claim_owner);
-> +		}
-
-[Severity: Medium]
-Can usb_has_claimant() match an unrelated, healthy instance of the same
-driver and tear down the entire device configuration?
-
-usb_has_claimant() checks only intf->driver =3D=3D claimant across every
-interface in dev->actconfig.  On a dual CDC-ACM device (interfaces 0+1
-and 2+3), if interface 3 fails device_add() or binding, acm_disconnect()
-cleanly releases interface 2 via usb_driver_release_interface().
-
-Even though instance 2 leaves no sibling claims behind, usb_has_claimant()
-still matches interface 0 from instance 1 and triggers
-usb_set_configuration(dev, -1), tearing down the healthy first instance
-and any other functions on the device.
-
-Even when sibling claims do remain, calling usb_set_configuration(dev, -1)
-tears down unrelated functions on composite devices and skips registering
-the remaining interfaces.
-
-Also, when device_add() returns 0 (for example on a binding failure or
-disabled drivers_autoprobe), returning -ENODEV causes callers such as
-usb_generic_driver_probe() to suppress error logging and silently leave
-the device unconfigured in USB_STATE_ADDRESS.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
-v1-0-61674379a6f3@nvidia.com?part=3D12
