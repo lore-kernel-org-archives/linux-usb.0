@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803058;
-	b=VYkh6Xe9kV+crJQISBrCIVtCfsWQ2A+izZ8QGw/wR0xyzYNPvTo+BwizmbhWCJpvEORZ
-	 IxITu6p1ruAfjcxu1i9B/YFIoR2WOSZYpox952Wq9QTSL/XoUxGk/X5DITVVv31r/cDyF
-	 +r0j7Z1/FHN9Tvr99eMlxilv5VqjMP5wItuJM/XKAI6uLZ9CFUyaVcYZltpuiqjQ+IPrh
-	 2YBLUeS1VSHgK+QfPvVz4qL55wTCEloPWnh/+knO5nB4Hf/CyW8hE0xIJ4FI3YEhuUWVO
-	 rozEXI0P2TQiHiZ5dTChNBRtDVh7H2H5ySjvmTbptX6A+T8yRpOKY0pv/pmljqBs+UQ==
+	t=1796803400;
+	b=4XJPQ5VBryJ36hGe69agw6fY9Ru3Y2pxHAGvhILBWJv7pZv8Cth4fpCHIVVZdJ+MbopO
+	 95yAs+mw+XBVN9H2Q7l5TVP4c4QGKcj0CCCzFfHiVjuYkU4Iz9MuITqfY9m7iubv8Z+Ao
+	 ulL3doeyxzMb6Muxhppy9Wrg5htBnCr92zLjNTRttdJrrhbJeKWTWJjtAu4EBzAU6grP8
+	 ZzSqeMYBVN/eg3V3IHGyTGzkYYq9LqCyHhXFKsg0ge+cfQnqYyPRd6Z0nFsJd6/kOS8/T
+	 cHsyxTbLybWjil5DZpiUc2q8vsD8zKlmNE+YV2gbByKmHSJgbqZOVOU4T4LeYaz2KDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803058;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:X-MS-Exchange-MessageSentRepresentingType:
-	 Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-Exchange-Organization-SCL:
-	 X-MS-TNEF-Correlator:X-MS-Exchange-Organization-RecordReviewCfmType:
-	 msip_labels:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-	b=y+FjDxxqpJ1WeZvjoDd8IfdcTlmSNM7DJCGu67JGQu8nuvEaxeirD/1q0WvfcqXILy4t
-	 lh/FkH7vAh8oxUNKQTJXr9jR8qIgWRYnExIzaHS9KC0GLj+gZYv62NeVeGn/+K9p4izwn
-	 tgS/vLJ7iGMIFH2ZvE2jMyjOuplVXMjs10rKOYbNxMdBa9+ACv9i5mkWEL48QXw/cRqpu
-	 nEy92l/1R2fGZ5UQ8EriQO0hYtETwX6GqkEMQrW+Jue2FCZe5Sdt/juo6CGW4HelbmBE4
-	 Q0gkJ5VN2XsWrDGvKOS+LxQDKXK9GUoT+2wnyC4o8xkWjseY4xd5mwkNpUdSgzJpwaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803400;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=31XwEs/Xs6bT1tLzHw31eARrqWBAmQiGOk3E+Yrew/Q=;
+	b=roAuXjgialoZ6+ngqcRR6KTUvv/jMXh7WhnG66+nLhB0/OS/Fn74DX7dsqTjy8DRVN/k
+	 RWjvAEQW44/Z3xyhLJl8esPzyKnFMIS+4iSDGwlNTPBW7zNznuA3CVFcPAmv0sdpwJr70
+	 Z8yvQX5/VgyJm8HEtWhw6+rpYlh96Kxka4MeUYjzAz0+3NQmH5G54Kml1ZfsaGH2Al30d
+	 /gAWgVLML2vyTXzkGRcABPHy0UA/egarI5F7UNv3juh2cIa0wYqv97yyD+5IgSGx9qB1R
+	 mQywgbYHMuP6dd03QxguGqf+vC9N5eai4oSVDNSfJT8u2x9uLHYcVIhLn92pQbBiyYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KRJ6we1D;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYJG+wA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6327606A686
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 07:57:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6327606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60E5606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 08:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KRJ6we1D
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b315dd057bso2323577b3.1
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 23:57:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796803057; x=1797407857; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:msip_labels
-         :content-language:accept-language:in-reply-to:references:message-id
-         :date:thread-index:thread-topic:subject:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-        b=KRJ6we1DE4RgdN8FinCRT3pYVdZbfvagZ14Vhhtx/xgGkgj82imiZFPILiAwfyRwEY
-         enbIQC508SpDC4oScZpXy+oPo/HoekLAlPevqFV21pHi6Uxl9rKDT00okufanCo52g+B
-         kaRj+oCS5yYuVfCzy63r3iGaBCjGOZ3ovoN3GAlGioieE4/j1xKHbrH7eSanXNOAdDF3
-         /Mbb794klp75SLM1natIQga536uIhGG8I4qRwoeEO6aE/Cohn/nnZcneHOFhqbhrSWkQ
-         c+I5j/aPau6jAJCH5SiyMIh3v7m37UC6xS1TBtkIm3jShj3BouJAVpIggguBd96DFss0
-         2Unw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796803057; x=1797407857;
-        h=mime-version:content-transfer-encoding:content-type:msip_labels
-         :content-language:accept-language:in-reply-to:references:message-id
-         :date:thread-index:thread-topic:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-        b=Qr7FRR/8sqYsCdvol8G1lIFdERrgtIWQGT6yIkPFr11abnqRpORkXasDtevKGo3eTp
-         QVdt6HnSsOkX3Va7c1ofqdI5td6vQT8Bo65Ucp16yUCYT36wX2YUWkWuy2C7T17jJMek
-         oo1uvypTGKKw7lUMNDBK6VISiydSrZ3Ah50Wes/YRT9ZnRw1u3YoeseUObjjpvQXVSgA
-         Sc0PX5oSMpv4HRz/MZOb4hoHoeiT763HvtQfKeE27KuAxqgjBqTFCEdR7KIDENtzFGsH
-         IuTFktUNMcZsCPx/+TEcTmznO3+I+H4p5vv3dwZhA2W3SvhFFsVr2e7C4O7SuPqBbI6B
-         PhLg==
-X-Gm-Message-State: APuU4Z/AeEsBYssBzbKQHSwtg2tEiKgOEkmQqa/Lqvrq9do1crffUtRK
-	NHybL55U5Azr4VoT8CU2ieRlxBYXR86iHePzO7Z1M0vYxltyJk6IKVa2udme7w==
-X-Gm-Gg: AZFdTZcaBxEW9Cp/twdAKgW6r2BSBy97xm9wXjsSLS19aFF1yqPDSbOo0YF4IFFFfDs
-	kn52q2Nw7rsmzGZ4XJJgrsJDI8uXuqjoTAfetxef2etWLZ/laS7cG7jF5f5Xrb5cpHPAmPLpOxK
-	QTnQ3gty698VlG61YCAlsPgh26hGoekbDRmltiizOweWW2laiKL0I5yOaIV0GzBROfI5P3mPbmB
-	Fwn+pC3c/IPJnt+4XRfwuVTweoyq3ODxqrbItKRB9DtydureOcBuxVa9DCJayAqWIDKP1sXitfk
-	9wtJlTgsTt4dmTCfQPp49EjtywCdLpTkZHRjJBpj91RYbcs4LQydOIZgzb62iyOEHUoKOR/r1Xl
-	5uzyMlhCiCNL6qXqEv9HOu3UiRQx20xixLe0PPDSJ74551P1gmBAaoMOZ0n9BLEUnNmwWGXGEJS
-	MlqjA8Ml0aESRmv0PI3zEXSyoGQFJpf56gk5+koP+aTaIzPPciYfYT6RTs+ZXazptGkJCUwLH3O
-	9PLWee4hz0xTb/XyjiBD+Ehmjx/PDSnTXqWuP9oStw+dygu55pa9m2ogxqX+mbuOSVPOt6Y87zl
-	LA5f5rzdMT+jwbHGdE6tOUQwttCp7gXOTuktd71bwKiR6/gjk0brCs2Ynkd05lmB8dpZOyZ3R3l
-	5QeqfPAX+D8Ocp5Ezd1z6o84=
-X-Received: by 2002:a05:690c:85:b0:8b5:ce8a:286b with SMTP id 00721157ae682-8b735a4620fmr9866167b3.11.1796803056684;
-        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
-Received: from SE5P216MB3426.KORP216.PROD.OUTLOOK.COM ([2603:1046:101:402::5])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ea303sm6922517b3.4.2026.12.08.23.57.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
-From: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Thinh Nguyen
-	<Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft connect
-Thread-Topic: [PATCH] usb: dwc3: gadget: Propagate start errors in soft
- connect
-Thread-Index: ATQ5ZS1jf8s11KNe384z1pvuGoTc5TU1b29p0PLvZo0=
-X-MS-Exchange-MessageSentRepresentingType: 1
-Date: Wed, 9 Dec 2026 07:57:31 +0000
-Message-ID:
-	<SE5P216MB3426C9CD3D296DF8440E016AA8552@SE5P216MB3426.KORP216.PROD.OUTLOOK.COM>
-References: <20261209-codex-dwc3-soft-connect-v1-1-c939058c4294@gmail.com>
- <sashiko-outbox-258285@kernel.org>
-In-Reply-To: <sashiko-outbox-258285@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-Exchange-Organization-SCL: -1
-X-MS-TNEF-Correlator:
-X-MS-Exchange-Organization-RecordReviewCfmType: 0
-msip_labels:
-Content-Type: text/plain; charset="iso-8859-1"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYJG+wA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8B21F0092B;
+	Wed,  9 Dec 2026 08:03:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796803400;
+	bh=31XwEs/Xs6bT1tLzHw31eARrqWBAmQiGOk3E+Yrew/Q=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=VTYJG+wAP3ntdOJqzaQLvxIL+w2x1bCeDtKICpDCeD49IDE4mxX0UFbv3wGwWPoaS
+	 77188+SiBw7WOIocJiDK+F6DddVbRmv0ZDW4i4AEaa71M1QlYCx0VVl1NcMQXRygF8
+	 TXxi5KAOco23ZBqpyyGUdBYopjFIcciltKhu09ZHn1b/jRKxDg8QZFjRT8odHd4pBZ
+	 zu3HigMkgM+xAu9zaws4dmhcBNuJPkbIVDeYLw5xJBZNQCsGmQGp9Y0e3/+2wQUBli
+	 WtPWOK6WNsIRV1BHiG5qu8FGuoHmOMmZuYNCSVKIqvHHNa+4POXCUx2HBIRePnMrMm
+	 ZSWcpXIhFyPYw==
+Message-ID: <sashiko-outbox-258298@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: f_ncm: keep each NTB within the skb it was
+ allocated in
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-usb@vger.kernel.org
+In-Reply-To: <20261209075017.932393-1-piyus@iiitd.ac.in>
+References: <20261209075017.932393-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -117,58 +59,93 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 08:03:19 +0000
 
-Hi,
-
-I've made a few changes.
-Please take a look at this patch: [PATCH] usb: dwc3: gadget: Check for EP0 =
-enable failures
-
-Thanks,
-stephen
-
-________________________________________
-From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-Sent: Wednesday, December 9, 2026 3:43 PM
-To: Stephen Eta Zhou
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft conn=
-ect
-
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: dwc3: missing Fixes trailer for unchecked
-  __dwc3_gadget_start()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: gadget: f_ncm: unsynchronized fixed_in_len read in
+  ncm_wrap_ntb()
+- [Medium] usb: gadget: f_ncm: unchecked ncm->netdev dereference in
+  ncm_wrap_ntb()
 --
 
-commit 2d26538d8ff5260e9e6dfe50e049e37c550cb0ff
-Author: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
+commit 7e3033a5e649350fa11dc23f7131c72c3791af40
+Author: Piyus Kedia <piyus@iiitd.ac.in>
 
-> usb: dwc3: gadget: Propagate start errors in soft connect
->
-> Occasionally, EP0 initialization may fail, but the subsequent process doe=
-s
-> not check whether the EP0 OUT and EP0 IN endpoints are actually enabled i=
-n
-> the DALEPENA register.  As a result, the DWC3 controller may still enter
-> the running state even though EP0 is not properly enabled, preventing the
-> host from completing USB enumeration.  In some cases, retrying the soft
-> connect can successfully initialize the endpoints.
->
-> This change adds an error check to abort the process and return the error
-> to the upper layer if EP0 initialization fails, allowing the upper layer
-> to take further recovery measures.
->
-> Signed-off-by: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
+usb: gadget: f_ncm: keep each NTB within the skb it was allocated in
 
-[Severity: Low]
-This fixes the unchecked __dwc3_gadget_start() call introduced in the pullu=
-p
-path and later moved into dwc3_gadget_soft_connect().  Should this include:
+This commit drops datagrams in ncm_wrap_ntb() that cannot fit in an empty
+NTB and checks the open NTB's skb_end_offset() alongside fixed_in_len
+before appending another datagram.
 
-  Fixes: a1383b3537a7 ("usb: dwc3: gadget: Restart DWC3 gadget when enablin=
-g pullup")
+> diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/fun=
+ction/f_ncm.c
+> index 5b28b871b0f3b..edcfd99fbaa98 100644
+> --- a/drivers/usb/gadget/function/f_ncm.c
+> +++ b/drivers/usb/gadget/function/f_ncm.c
+> @@ -1030,17 +1030,27 @@ static struct sk_buff *ncm_wrap_ntb(struct gether=
+ *port,
+>  			put_unaligned_le32(crc, crc_pos);
+>  		}
+> =20
+> +		/* A datagram that does not fit in an empty NTB is dropped. */
+> +		if (opts->nth_size + div + rem + skb->len + opts->ndp_size +
+> +		    ndp_align + (2 * dgram_idx_len) > max_size) {
 
---
-Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261209-codex-dwc3-so=
-ft-connect-v1-1-c939058c4294@gmail.com?part=3D1
+[Severity: Medium]
+Can a concurrent SET_NTB_INPUT_SIZE cause max_size to be reloaded between
+this check and alloc_skb()?
+
+ncm_wrap_ntb() reads ncm->port.fixed_in_len with a plain load, while
+ncm_ep0out_complete() updates it from EP0 completion context without
+holding eth_dev->lock or using WRITE_ONCE().  That is a data race and lets
+the compiler reload fixed_in_len when allocating the NTB:
+
+CPU0                                CPU1
+ncm_wrap_ntb()
+  if (... > max_size)  /* 16384 */
+                                    ncm_ep0out_complete()
+                                      ncm->port.fixed_in_len =3D 2048
+  alloc_skb(max_size, ...)
+    /* compiler reloads 2048 */
+  skb_put_data(...)  <-- skb_over_panic()
+
+With a raised MTU, a datagram that passed the check against 16384 can
+overflow the smaller skb and hit skb_over_panic().  Using READ_ONCE() in
+ncm_wrap_ntb() and WRITE_ONCE() in ncm_ep0out_complete() prevents reloads
+and fixes the data race.
+
+> +			ncm->netdev->stats.tx_dropped++;
+> +			dev_kfree_skb_any(skb);
+> +			return NULL;
+> +		}
+
+[Severity: Medium]
+Can ncm->netdev be NULL here when an oversized datagram is dropped during
+disconnect or altsetting changes?
+
+eth_start_xmit() invokes ncm_wrap_ntb() whenever dev->port_usb is
+non-NULL, but ncm_disable() clears ncm->netdev before gether_disconnect()
+takes dev->lock and clears dev->port_usb:
+
+CPU0                                CPU1
+ncm_disable()
+  ncm->netdev =3D NULL
+                                    eth_start_xmit()
+                                      spin_lock_irqsave(&dev->lock, ...)
+                                      if (dev->port_usb)
+                                        ncm_wrap_ntb()
+                                          ncm->netdev->stats.tx_dropped++
+                                            <-- NULL pointer dereference
+  gether_disconnect()
+    spin_lock(&dev->lock)
+    dev->port_usb =3D NULL
+
+ncm_set_alt() has a similar window on both reset and connect.  Unlike the
+pre-existing OOM err path, this branch runs during normal TX whenever MTU
+exceeds fixed_in_len; checking READ_ONCE(ncm->netdev) (as ncm_tx_timeout()
+does) or using skb->dev avoids the NULL pointer dereference.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209075017.9323=
+93-1-piyus@iiitd.ac.in?part=3D1
