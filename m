@@ -1,151 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822839;
-	b=GfxszaEQAZecMVd/txB7T2c+k5yyfnwb9VlsYRPVkdmwECa0CIpI/0RcPKt2XaxeWuqQ
-	 HtQcl4w0LGTMzM5Q2GeTAbjB85CW/2ilp97ux0EB6HQo7TzT+wHCTBNxugHvn4g4glTk9
-	 mg8OxwrKr/xm6uU/39aF+Q80ljnD9+ZQrRwdrfxX4A4512n3qeXlRYq+xQfjizqYCBHyM
-	 +r/nJvXEO7B/dvZa9EtayY8lDy+7wfVj+r71j6ZhJQYsBeIAXpIhHC0ehKjkJaxCyp283
-	 JSBAhTyFRFFcnIbFxVRQDnDRWMnwvwfloY2Zxn4ZSjZBIROR0T9ALOr8tzCo5Gcol1g==
+	t=1796823006;
+	b=Du67SsGiTrvKPeWmq0gM1A/nX1oGMpPAZJ6YkmkhfYp/1aIIp9UGAoCWqodSIMOWuDr2
+	 XQVB13Ff1T4MiI3xI41s5sMeS8VkWvCxLqAbsaaFaoT/lhJPhOwgAt7RzHH8f5uNOnIpO
+	 KZP/DmYeUb0offTPJ1LyUZlie/3tW6kROTdAsLMarnHSwFuPJYwiwvK975zSe+aMUVyd1
+	 1FZI7mz4mLnymUdvYGPcICuvpw//YoUKEjwwzMpuB8a6Dv87aAbdoaqhgzp8TQudZeTL+
+	 VUPM9MUHX2FKLGuFzv7UQYPoZcyWAB1uXVMrLPflRXP1te/DokPcbX8OB4Xr4qzEf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822839;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3ax9mn/ofTf58q39y3RkDNLG6KLQ7HcJYu0WopzqAB0=;
-	b=4GWfJ7wFSnMfMP19KNA5P8gmYSWYtxsPYq6LSaFukjSgHsj5GRbG8KUy6qeIxG8D/U0n
-	 Jon8tB7XecBKinHeliMNjmU8+tvQ/Obm9yPYDVRS0JBILAXbIQYdkfBspYtHgNMKHKg94
-	 edYsF5AUK7xM0lanNs/jHas24oQ0tTyXXVMko7aWHV23BHxqic386VoKgLU4uUB1C7adh
-	 DGktVIWiC+6PHK/BV5CnV2C+jwOy08m0saqPp3Y6vYEq+FUxh7MDRkO4wRFQ3XwcEX+24
-	 W16DVzKQVc97U3pd6iBLY5JQlvDZqKkfLQQLjOkvRybcya+u96c8Qxis75pZr4xiDRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823006;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
+	b=2jREZJEbb/WtAfoz5RcbEkyBcmwfS5LfBnbqsPOQc64IjQf+3M0b/O0YoI/7xy/mglx5
+	 hXOHBDnEutPz4JwfrtNh4SieEgls8+jh40Rs6tlejhSp36q998HMSwwDao7Df3ftse4ZE
+	 IGGgQmXZltvcNQAcIYfig5QP39H9lNU12dhxTlgEIh1QlsZ8ItS8EH3I66/pNIrXfRPX1
+	 MXjpazvfmjRV9SqsRco49voc36K+qxYEGJJdtd1X9r9qTDH3QX83plbuyedmUGPKGvm8a
+	 Z/KyQemtUFSsEXbWIqLfvd/DhZ1aqyM0vFLAp+QXhxKQ1szRMTm1CMQUJGGfVT6iKig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mcsIl4MO;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B7gNobUl;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=na9b9L37;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBACF606A32D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 13:27:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBACF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AECE606A697
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 13:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AECE606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mcsIl4MO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B7gNobUl
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASWWl3721494
-	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 13:27:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=3ax9mn/ofTf58q39y3RkDNLG
-	6KLQ7HcJYu0WopzqAB0=; b=mcsIl4MOM9h0kKWbXDCsyo640+9WnYSDq37zITJd
-	lj5ScIB1SGAu9m6hmck3LMH7DzxdGdgPQHaPqFYR5JlbF03L02ruz0XKDPIH7rRk
-	Z/8D/IkNJznkHgpxGGpft/+x9w0G0vEG3qNP0BXYa912UN1TGdorwgfoH1X0w5lQ
-	+q/913lbVSJQB88y3UtggpHH9/ZgUOrsOO1WjsjRqeaDBOq9ArYKikAl2oOMlTzR
-	JDzbdSLfLQnOzBYturgUuy3HW/iKDolMKaLNXfrG11Cb2Jiy3YUJ7vfmiamBka38
-	z3hZvqcpE32MrQVn6whKWSHhDG6L0fUCq8PUhK9o0iMAgA==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf23hy0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 13:27:18 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b587df8d13so368195c88.1
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 05:27:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796822837; x=1797427637; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ax9mn/ofTf58q39y3RkDNLG6KLQ7HcJYu0WopzqAB0=;
-        b=B7gNobUlWuol+n5d69t1knDjq+SBo/TxCdJEa6dqtG5rLOh3Rykw5J4C+lelNdx/aB
-         bZj1oYVP9Ui4Y6fenUR2tYWQsOWz4j3Q4oM1JG7cMNYasdmiTCQlvOCsRVvoSP4THJoj
-         WKUimivGMCEAZABE8vXCSRRnT5eqtXziMUoF0XwGi5NtJPQbZD78nrogm6u5jJmHy79X
-         JgFjVjM7SfB14h2mWMO3koBDwuY5LXryZu9BVeyjvfKQg/+HOIqynpXvlRTeajN+cve6
-         b0jnB9HEc7rjGffGsAcDbRBDFq8SswNpPv6eK4bF7B1Y7lgoP0p6pU/1K64mSMeJs95S
-         6XBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822837; x=1797427637;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ax9mn/ofTf58q39y3RkDNLG6KLQ7HcJYu0WopzqAB0=;
-        b=F0Od8z5xfQniLGf8YtYCRg/7/Swqc19yWModzBD2QD0heiuU8a1u4AOSkBH8r1bs+N
-         ME+Uy0OzNr2wC+JVZN+K4v44zpbQp4V6XycPi+07Waq29lpXs0V8fx3ksnmtKpGvuydr
-         CaahZ0zYjqWpbWeYcOFNYI20G347EQFd35CwBsCD9GA7eA6PGhJsFZtvYx7AL1sUhey9
-         TJAiq9OCBBUsOmQDpciBmRr+ZPGtMUXxcGaWs5GzY0fiGfQpw+PRJ7pwOf78lkshGoJB
-         3useMXX774Jbokn0HnS23CEJJdsb6pN7+RQdvsHdBGiRh50sDV9LEuCDCKK9Vz0tFoC8
-         PoPA==
-X-Forwarded-Encrypted: i=1; AL+hErFVJbaBezeQlJn8+g/sjG7iOGNo4Eqt3WQWLPS5xfJBYwVLdBOaCR7QEcd4Mvx5/51WcdzecHiStaU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+IlC6CTxILUB0uOjLQKV9mssVvSH9ko1+JR6Pu6iiXpneyQhHm
-	nBylJ/naK/Pjp7bPrEqZVnlAfy+JUxIenwrmbZBba81ylJocwd3R4Sr0dXDCsdR5bKgLlS2zWpn
-	HspKUZhx5bz2L5d3kcgE25LnFI8sSTrIgCafSXEUCkLGzk8W1l8GH64D96gttFBk=
-X-Gm-Gg: AZFdTZemvbmHcDKjv2qy733xGkcy0WevPtBmMbsrF/lxJshMOdpyWE6Q7h8ooHy7254
-	NQjAzW7idMQnDLl9r7BdJw4I/NvXlD/7RuuCWuhk5ywRLqS0vOA515wn4OpPBSb1Pq/plIVFgR8
-	jlwN4Pqyx46GEqe/CGL8P55sTaMMZ72PYmmP6k+FgM1XXXDK85DcOY393xDb55HC2vrj3+0QSDD
-	faHREUS+bYsnruBCT5ScGyrFQ14thY31lpat/hfdjEz/UZm6l7dlNx2RPaA0QRTInHbaY9eF2MQ
-	G4q8CkdfcdElWz6jNoqP2rjny2vwRsIAfRtOTwBkLveYgRUPbTZ7dy8eMl3GgA7c062/QR3FcQp
-	J/LDJkvli3oR/mHeR/tdrooAy+ltHsNTx1q6lBv3KYUOTc0a//DgZYtv0ghw1zciTzbWsIp6BZQ
-	YrJBFhRpDet/ajlQ==
-X-Received: by 2002:a05:701b:450c:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5fe712c12mr1947469c88.1.1796822837405;
-        Wed, 09 Dec 2026 05:27:17 -0800 (PST)
-X-Received: by 2002:a05:701b:450c:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5fe712c12mr1947424c88.1.1796822836914;
-        Wed, 09 Dec 2026 05:27:16 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm9627645c88.3.2026.12.09.05.27.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:27:16 -0800 (PST)
-Date: Wed, 9 Dec 2026 21:27:04 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Andrzej Hajda <andrzej.hajda@intel.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Robert Foss <rfoss@kernel.org>,
-        Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-        Jonas Karlman <jonas@kwiboo.se>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        Jani Nikula <jani.nikula@linux.intel.com>,
-        Rodrigo Vivi <rodrigo.vivi@intel.com>,
-        Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-        Tvrtko Ursulin <tursulin@ursulin.net>,
-        Francesco Dolcini <francesco@dolcini.it>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Pengyu Luo <mitltlatltl@gmail.com>,
-        Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-        dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        linux-usb@vger.kernel.org, intel-gfx@lists.freedesktop.org,
-        intel-xe@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        freedreno@lists.freedesktop.org
-Subject: Re: [PATCH v8 6/9] drm/msm/dp: don't take extra references on
- multiple plug events
-Message-ID: <axlXKDfj34f_SNVp@QCOM-aGQu4IUr3Y>
-References: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
- <20261024-hpd-irq-events-v8-6-6ee949e7a384@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=na9b9L37
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 44233240101
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 14:30:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796823001;
+	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=na9b9L37Ium3tG1gwCp8crgUOObv54FSP5XNQnVRwe3ut6ynAtmQDQZLQ75zCFSpp
+	 JZ1hv5L4yhhsrs+E2u1vBtArXhY0re+8WGO+2jRLb5haAoYj831N4DlxIBLLG9qCc+
+	 7buO4mpD22ge5+As+lL81JFs9Ifw2gteUaBNdrYB0X/d88lTb6iTfoTL8LHj9cUZGS
+	 8l336T5CpZX5F76xm01wYlS/H351Nes7LX+x/0GuiHDLRhIi5QutnhLiEH277v2NeE
+	 kf4sOT4nddFy18o1B0SQPYKwz4+m4KiDWI185gWec4J/0qCK9xCkKLqa2BH3aUGajQ
+	 5DVj+0tY+saXA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jkxXC1qGrz9rxP;
+	Wed,  9 Dec 2026 14:29:47 +0100 (CET)
+Message-ID: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+From: Markus Probst <markus.probst@posteo.de>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Danilo Krummrich
+ <dakr@kernel.org>,  Lorenzo Stoakes	 <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
+ Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl	 <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Lyude Paul	
+ <lyude@redhat.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner	 <brauner@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Dave Ertman	 <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore	 <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro	 <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin	 <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon	 <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,  Krzysztof
+ =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>,  Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
+ Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	 <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,  Dave Jiang
+ <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed
+ <saeedm@nvidia.com>,  Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron
+ <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, 	linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, 	dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, 	linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold	 <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>,
+ Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?=	 <ukleinek@kernel.org>
+Date: Wed, 09 Dec 2026 13:29:57 +0000
+In-Reply-To: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+	 <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+	 <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+	 <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-i6Ykhd2acSCzNkhN2qnd"
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -155,61 +152,110 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261024-hpd-irq-events-v8-6-6ee949e7a384@oss.qualcomm.com>
-X-Proofpoint-GUID: jp0vWnFXAbp7RKZhG3RNhdgdTJ2Kqnaf
-X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b195736 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JkxURQyaf2HWDfi6YhsA:9 a=CjuIK1q_8ugA:10
- a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-ORIG-GUID: jp0vWnFXAbp7RKZhG3RNhdgdTJ2Kqnaf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX/OdExgxTbl6p
- TGn7yroUBNIKE4qQzFv3LkpEZyz0Kx0fyQkk5l9X1tlUBtYuvVipU40XWLLVJG9g4pQH+Fintfk
- weqaJHRzC5eiGEa4uaXHWwO9TDRQZD0vn04Ou/rEiPe+jIF9ANhQhnviMhWJzt/imoEqqml6z+7
- Ay9hmcC4K71PaSGNPurA0zjV1yffg+/fu5U+xfPogMl4FbyqH+SP8u4sqF0ld1hTsGxfTGrPeTF
- 6BbVcmo0tktuY+oWzB1Dl5pvH3d8DQ7BFAnZrUevItavN0iIwHDwcWMX25HWu5tvFVwwxKMgQ3S
- dloI3Cgt7muyiLtuflbaF1YHJ9FcQeluHYXvjRc9ApZ38yflcxBOglkn69aN4Xpn1jl4Vif7bMt
- G0pmrJW2WcKnHVrbzPibKLgRyLBDGgnzlzzZ0pzkrzthy1gkP6BKMZaosONwlwNrRj646uNUYLu
- Cfbw3TZaitXCAp+xQ4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX8bo4RRvwfKK/
- B8kfTMkG2Lj9KeGDSU+AY9p6NQYXmA3QsOSbil9ZgSl8INOK1xc44ccNI1RhmdSok8o/iJZvQTb
- dzJUX+YlM1VrJ5RZJS74qAN5Swl27pg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
- clxscore=1015 malwarescore=0 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-On Sat, Oct 24, 2026 at 03:35:22AM +0300, Dmitry Baryshkov wrote:
-> The upper layers might signal multiple sequential HPD plug events. Don't
-> take extra references and skip all further HPD plug events until we
-> receive the unplug event.
-> 
-> Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-This change landed on linux-next as c354a5ff0cef, and is causing a DP
-regression on Nord Ride/RRD.
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-  [    9.540062] msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops [msm])
-  [    9.541255] msm_dpu ae01000.display-controller: bound af5c000.displayport-controller (ops msm_dp_display_comp_ops [msm])
-  [    9.541290] msm_dpu ae01000.display-controller: [drm] Using Transparent Hugepage
-  [    9.541751] [drm:dpu_kms_hw_init:1193] dpu hardware revision:0xc0010001
-  [    9.718545] [drm] Initialized msm-kms 1.13.0 for ae01000.display-controller on minor 0
-  [    9.720976] msm_dpu ae01000.display-controller: no GPU device was found
-  [    9.774131] [drm:msm_dp_bridge_get_modes [msm]] *ERROR* failed to get DP sink modes, rc=0
-  [    9.827722] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
-  [    9.829897] [drm:msm_dp_bridge_get_modes [msm]] *ERROR* failed to get DP sink modes, rc=0
-  [    9.879727] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
+On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
+> Markus Probst <markus.probst@posteo.de> writes:
+>=20
+> > On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+> > > From: Oliver Mangold <oliver.mangold@pm.me>
+> > >=20
+> > > There are types where it may both be reference counted in some cases =
+and
+> > > owned in others. For such types, obtaining an `ARef<T>` from a `&T` m=
+ay be
+> > > unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+> > >=20
+> > > Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef=
+<T>`
+> > > would require) and a marker trait to indicate that the `&T` -> `ARef<=
+T>`
+> > > conversion is sound for the type. A type that implements `Ownable` ma=
+y
+> > > only implement the marker trait if it allows an `ARef<T>` to exist
+> > > together with an `Owned<T>`.
+> > >=20
+> > > - Rename `AlwaysRefCounted` to `RefCounted`.
+> > > - Add a new unsafe trait `AlwaysRefCounted`.
+> > > - Implement the new trait `AlwaysRefCounted` for the newly renamed
+> > >   `RefCounted` implementations. This leaves functionality of existing
+> > >   implementers of `AlwaysRefCounted` intact.
+> > >=20
+> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > > Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+> > > [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+> > >   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, upd=
+ated
+> > >   safety comments. ]
+> > > Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+> > > Acked-by: Danilo Krummrich <dakr@kernel.org>
+> > > Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> > > Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> > > Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+> >=20
+> > I haven't unterstood yet what use case this has, so I am trusting the
+> > other ACKs here. Maybe a precise example would help?
+>=20
+> There are types that may be both reference counted in some cases and
+> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>=20
+> For instance, in block we want to have both `Owned<Request<_>>` and
+> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+> in this case, so it should not co-exist with the `ARef<_>` kind.
+>=20
+> Before applying this patch, it is always possible to obtain an `ARef<T>`
+> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+> would be possible to obtain an `ARef<Request<_>>` while holding an
+> `Owned<Request<_>>` via the deref on the latter.
+>=20
+> So we split up the trait to allow types that opt in on the `&Foo` ->
+> `ARef<Foo>` conversion, and types that do not. To do this, we rename
+> `AlwaysRefCounted` to `RefCounted` and add a new trait
+> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+> ARef<T>` for the new trait so that only types that implement both the
+> traits get the conversion.
+>=20
+> Does that make sense?
+It does. Thanks!
 
-I just sent a fix [1] for that.
+If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
+invariant that the reference count is 1, which allows it to be safely
+mutated.
 
-Shawn
+- Markus Probst
 
-[1] https://lore.kernel.org/all/20261209131935.604069-1-shengchao.guo@oss.qualcomm.com/
+>=20
+> Best regards,
+> Andreas Hindborg
+>=20
+
+--=-i6Ykhd2acSCzNkhN2qnd
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsZV8obFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSxCsP/iLECvUfXH2KJVI+e6AJ
+ClmvYhaTyjO6az3cN9gfOQBn6gFFobrrvWLZmXkd89/f69ORRvp1IWE3McKGWrzc
+bILclsjLd1uhCM0cG6KbclEY4YKpKrxam0LVbaslQA+N1xBh8zWX9kR7TCLAWzGD
+IM0T9lmQu1Ej8/7Dj5pEtPRAi8Nqa3aeBwLYcqc8Fuc8U1YT3UxAW8Y6uRfZvwks
+ds05hVoULtzuuIOdRe+QyC5tQqy+kM1goXZr2GEO6PMXFiPuXOetw6pzWKNgdOIr
+wuv9DbUusRtOoX6xcEucdatipL3qx9+OIeNTh9NZH8Hi45aQLJSiJZS9P6eqwbSd
+GFNXqtc3mGjmw37DmdxO+2Pq8QQhrcqukrLsSgYVaZQvj3yzUqIlzCB93IZNBBNv
+0engMFZ2RxjOPntgCkNuU9hhYr/8xzpzjQ/ATrrbSPcC5klNMD0xN+lWxaIN67dR
+iLKsxfTcT5Ouq9g7ZjrNzuvdyhKGLt+IDihLjFKKgrjkD39jETCU8ZEY4ijMZ8Ph
+X7WEm6ULji1PsNptAPmFnYNFy9UiQe5nIQX4anbNURPX53Ilv/LnCWD3qu+9Pe6b
+L+8LgAVO+pu146mANL13g3ZaH++lJ/ZShT5bhV2Mg+jaISoj9+ZvCJtHXVg2LgyG
+ONYQGHbdv8Z/RmlzsP9HSrKK
+=fDhm
+-----END PGP SIGNATURE-----
+
+--=-i6Ykhd2acSCzNkhN2qnd--
