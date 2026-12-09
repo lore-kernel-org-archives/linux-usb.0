@@ -1,50 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848796;
-	b=Rm22AN11IvUEFciGsPICrJpFinyiCRf2zXyHpyaDByrSUTykSSPg3pxqoLlF9nhVxR7V
-	 XU1rwS3MUbdwNAwKTSePnrYJ//8M6pHhpx0aJBFpHwAXs10yWwDb3SctldQN7K4g4/qYF
-	 qwua2N52yrUum5hNmhBphQrtD8EB3yrcQabx/gVH5vQ7HxXqHn/1ti7hhacXCzzSk0zgy
-	 9/3WybSFWgVofCXhwuzNVKOOhnk3uB7uONmSngNLtp48EEiYuOqy0nIWRGVFIaEWJ18cV
-	 tMC/c+Jp78Q5987iQh2JOvpxctyb6Ze2A5Cp1pu2jvsN+Plv/sqY4ODgh50Lk1Drv/Q==
+	t=1796849310;
+	b=HqwfHBgz+5LdMfFoJbD+b6hsn0VfM9yB2nHrDkrwiIX0n6FQtoCP33O4S/Y5aA+Ogp4x
+	 vE917amIUay75cg/sBeKx0ADneDZ2hl6nrU7466hQh2ddVDyuA/tpyPS8kTCZc3rT2fgC
+	 +K7eVROcizdIPurc4zoneaOd9NIj2P5tSAO9NC7qntoHlPjjhGNALdN2iZHgM3opCtRVP
+	 xoopt9AVC23QWDa/ryakcSaXG4VzSRfIagHLr6QIdUj9vZGIR8ZC9q7zRGfjDXZmZkoDM
+	 C5j9xtMSzAQMeqVr4aXTdQvFOE3M/8dQM8zUvKiEE95BVeA7IrO09kVO5ufm97ezUBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848796;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Autocrypt:Content-Type:
-	 X-Last-TLS-Session-Version;
-	bh=oLSlaRKHvtIHXLCOKtZbMnIbt0R88U9xI+M1Krq27Fg=;
-	b=lROrh5+GNBZ2W627tAt+zFevWivjSm7mSMkGjU2DP3gVRW8DpAYCv1D4uwemEVygmLjm
-	 aQNeXEo0YLNdL2mgukxtT73uaYhnM96y9jel2LhP5uJ+GchXY91BuzTI9mQxFFGSCqYSh
-	 ZoRsTOuOfJbZ/kk7KXTmNaWrxmTEbscX0Ik7waqxtpkZbnYy7T/2DqDdGDEFjBrsjcd2q
-	 p0YzPu3N3W/w8kcJXgRLoeLq1DD01pSpQ9nUDzn4kM3gwvz/Vb9dhN2m/Mzijh0WqByPH
-	 g+Bt2HoxH0y3sWJHwYu0se0YqmDqt4tfnr8k71mQRZs3FM+H2mXOMFUbGtU1+74t8Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
+	b=geONuMfY9dZ6pV9UQP2nHipFsEuaNXcegC9qZzO9EAUHGTmwM4HHw3ftHGH5pn72jJf9
+	 6YyETNTa4OTxycCL5lTihd7AE1szBVC+zJFJMyfPfSywkL1wa8UmTb4SyqqNH7piJszor
+	 J+bnGg3Vs7oMqmeU4enmECEg9vJeijZq7A/bB7b1OTd+LYri7AsyRu+eVVdpu1Kybcsm4
+	 Vmv5H5hJx0XmCu2175UyXldU+ClWstYOXnRNgLtkPhECc30YaPzpZrAa1NXcK3qcqgqOC
+	 eNsFSWSwZJvxkldPjmRowaOFOkeoEoDm9udaidF1OvGZ9ljm9roX69PqbBNuRL71BPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=HmnGw2Cp;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFLVwxRo;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C377606A33E;
-	Wed,  9 Dec 2026 20:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C377606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9C5606A32E
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 20:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9C5606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=HmnGw2Cp
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A63E622C5;
-	Wed, 09 Dec 2026 21:39:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1796848786; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-language:autocrypt; bh=oLSlaRKHvtIHXLCOKtZbMnIbt0R88U9xI+M1Krq27Fg=;
-	b=HmnGw2CpPCSpg9noNH9+zH3Q4eics3ZwIynhC+FC7Y3N2VAsxKm2wlZ5S0PkR3huF0E+vK
-	07ilO6xT+/yzwwyp0Xkm5MV1ClwjOJXvnaa9VJRog1jf0rCHQcd2Qm/NJErxgxtUDJQMHC
-	I7EN8onchMHYBpFXNdC4K32KqLDAVRoI+Iam1IRhiiMVD988EOy/wxH8GqVk6Cm5SonJIR
-	UaWM5vzde2uC6C9ddU4kC24Y/9qmRb+6lB6ohaZll0MR9PIIbyVyBoJYs7qTAWSwjB7UvG
-	XhAqgP2wcxlX4PDBnQO9HggSmBkQSTfo1ltrS/9Tu4fpqc3H8BY/bjx7SGijeg==
-Message-ID: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
-Date: Wed, 9 Dec 2026 21:39:43 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFLVwxRo
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71b0d330acfso208689eaf.1
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 12:48:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796849307; x=1797454107; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
+        b=lFLVwxRom+UV7o96FjFEo1SmZwBoCvZO1Die1chraERct134L0hj+CfFMLXWu4F9jd
+         dkxn3x7Bs937DRY/St2skHdHAwudwhJvXVjvkAp34seZEGz3wzBWzZbDoaE6aOsNjGc0
+         ArQShjszJVJJ8ypswqSftm/gVIbh5Sm5pVsJ+OHsY/f+FLUc4vh0yyquPUxdC0QBBoaU
+         0iBMKSOtjrmmJZZOmok2NCZXCgWZQlGsTIpmv3k8JUgdwzGhXWdagaZE7GFbngMrsuXe
+         x4nI+hxdzfusKRZWdY7tYujxlk2pCo7MXOGOGqiTCGn7t+Tvif7ma0o06xeTpABF/3wL
+         9oWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849307; x=1797454107;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EHSOlXvbFY3IM3mQIaylsCwEOOysI8tSPpEg9DKtNBk=;
+        b=fhpCmmhoCEPksl8K7xNg79sszDrjANAR36LkuDsZezepgyaUG9zUGscz1aBveaDFUx
+         dw0kDpUf8y1dyGJX2QpZh9aB4pujnDB2iISy79cmAj4O4jODpYZGUulsA4TND3GVgfId
+         Rzfgx6HB/8NU8pS7eN1+Lav/x+MfRumbIXwyETJWfGI9VYUjnrVIxmOTMkHCbioaVP0u
+         +VqeS+ovr+zT9+ozPyjV1khi4zYYZ1Cd3stlh7rRnx3h7EebRNzpVNO9DQdFI05uIRhL
+         TMuTDzXFWzHeG0Goy+950ochknKmwtk5LjtX9VIBzBe6+p2UNo8GJfUmXQCf3Jd/0ARC
+         w18Q==
+X-Forwarded-Encrypted: i=1; AL+hErE6eZiP0oTgzy/k0B6p850pZuNu6FlX1xoN4ZMfF87PD0hLFS8hgV4aicMS5hL6CgHIgDHOmMzhznA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r3zU+z+jRNWvFRX5PyCRXn66zijTovuX9+B+yb4Cq4jD6uIrA
+	QmB/Ifen3eog3KMmaP4VCbljWgwEc2+r+G/4tCH89M5OwltMjGADsZb4
+X-Gm-Gg: AZFdTZdLZJM0xJyrQrSohYWepCIvHXstWXGxC/LpfCjj1bPAAi7X7r9tTZFiuxg+GyA
+	Y+VNoFFGxmYCsjDHkDoGiAcPfEvlOnRnQ4ZSTk/jh8JH8lK3lz/d20juGTlwVFRK5ShygbRJujZ
+	2k0t9KZ7OEvtCiQPmlZy1zQSnDHgqejZdERCYk5yQsDiqPcfQBTdqVuJDGPkFTRClBm6G8jzwAn
+	LZ7CKLjTUJmxMsPdOSORkD8l9Lb9ld1pCV2s/yD6Wo7r7GFdNyd480u8KMTIHPYplrwNXhhRN53
+	V1OvKdeDsELRszpQptgZj6lY56mA09kgKgXdqBHrHDoiFTX/gBvJ1AMYzPMC1q+BFs4uhqwrNAj
+	Y/dmqZElwIj8C6KyvOWbPg8sRGuG4lhALPV1NNzavTVhFv11Re7/OoH/m9e4bywhzBgVsOqZR/E
+	nAaLyDZP6cVXQP8c6UY79Usuv9EZxiV5+xYBJvznY0H8meLv0C/OBb+EL48SzF3LAYrIgGjDZxb
+	49rrBG2FiwPN7sPDN09RrKQLCJ5rH1J77gA3LSsEapkqY371r2B+KeqPGY75ILmJ0KkVDz6R2D3
+	SvYbrb9V+sdh9Px0AfIaJpXmHZP/un/4aDSbLT+0UpDeaC/q4N05hxw8PrElA5V/8FuJM7+J6db
+	I6oYgCS9yIhfcuXir
+X-Received: by 2002:a05:6820:188d:b0:71a:f6be:4089 with SMTP id 006d021491bc7-71c37da0631mr565077eaf.38.1796849307630;
+        Wed, 09 Dec 2026 12:48:27 -0800 (PST)
+Received: from [10.192.50.184] (mobile-130-126-255-142.near.illinois.edu. [130.126.255.142])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1e1214esm2701308fac.15.2026.12.09.12.48.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 12:48:27 -0800 (PST)
+Message-ID: <810f5399-0a5b-4a65-99d5-e2ee3c140589@gmail.com>
+Date: Wed, 9 Dec 2026 14:48:24 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -55,300 +94,65 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: usb: smsc95xx: check for a full RX header in
+ each loop iteration
+To: Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Steve Glendinning <steve.glendinning@shawell.net>,
+ UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org
+References: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
+ <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de>
 Content-Language: en-US
-To: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
- linux-usb@vger.kernel.org
-Cc: rishabh.jain1198@gmail.com, superm1@kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Subject: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since
- "usb: pci-quirks: always assert xHCI OS ownership"
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------B9j2E8pJdLYI4W8EYERqnB3R"
-X-Last-TLS-Session-Version: TLSv1.3
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------B9j2E8pJdLYI4W8EYERqnB3R
-Content-Type: multipart/mixed; boundary="------------52489X90w30S13QmW9AnTRr7";
- protected-headers="v1"
-From: Philipp Plocke <philipp.plocke@delta4.net>
-To: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
- linux-usb@vger.kernel.org
-Cc: rishabh.jain1198@gmail.com, superm1@kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-Message-ID: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
-Subject: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since
- "usb: pci-quirks: always assert xHCI OS ownership"
-
---------------52489X90w30S13QmW9AnTRr7
-Content-Type: multipart/mixed; boundary="------------vGXxFAT3QF5TW0glMAQCh3Lj"
-
---------------vGXxFAT3QF5TW0glMAQCh3Lj
+From: Zijie Zhao <zzjas98@gmail.com>
+In-Reply-To: <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
 
-SGksDQoNCnNpbmNlIGNvbW1pdCA1NTUwNDA1MzUxMTkgKCJ1c2I6IHBjaS1xdWlya3M6IGFs
-d2F5cyBhc3NlcnQgeEhDSSBPUw0KDQpvd25lcnNoaXAiLCB2Ny40LXJjNCwgYmFja3BvcnRl
-ZCB0byB0aGUgc3RhYmxlIHRyZWVzLCBlLmcuIDYuMTIuMTIwDQoNCmFzIDFlYTY4MzA4MDk5
-OCksICJwb3dlcm9mZiIgb24gYW4gQU1EIEI1NTAvQ2V6YW5uZSBtYWNoaW5lIG5vIGxvbmdl
-cg0KDQpwb3dlcnMgb2ZmOiBhZnRlciB0aGUgc2h1dGRvd24gY29tcGxldGVzLCB0aGUgbWFj
-aGluZSByZXNldHMgYW5kDQoNCmJvb3RzIGFnYWluLCB3aXRob3V0IGFueSB3YWtlIGV2ZW50
-Lg0KDQpUaGUgcmVncmVzc2lvbiB3YXMgbmFycm93ZWQgdG8gdjYuMTIuMTE5Li52Ni4xMi4x
-MjAgd2l0aCBzZWxmLWJ1aWx0DQoNCmtlcm5lbHMuIFJldmVydGluZyB0aGUgY29tbWl0IG9u
-IHRvcCBvZiB2Ni4xMi4xMjAgbWFrZXMgdGhlIG1hY2hpbmUNCg0KcG93ZXIgb2ZmIGNsZWFu
-bHkgYWdhaW4gKDIgb3V0IG9mIDIgcnVucykuIE1haW5saW5lIHY3LjQtcmM2IGlzDQoNCmFm
-ZmVjdGVkIGFzIHdlbGwsIGFzIGlzIHRoZSBEZWJpYW4gMTMga2VybmVsIDYuMTIuMTIxK2Rl
-YjEzLg0KDQpIYXJkd2FyZToNCg0KLSBCb2FyZDogQVNVUyBUVUYgR0FNSU5HIEI1NTAtUExV
-UyBSZXYgWC4weCwgbm8gQk1DDQoNCi0gQklPUzogQW1lcmljYW4gTWVnYXRyZW5kcyBJbmMu
-IChBTUkpLCB2ZXJzaW9uIDM2MjEsIDAxLzEzLzIwMjUNCg0KLSBDUFU6IEFNRCBSeXplbiA3
-IDU3MDBHIChDZXphbm5lLCA4Qy8xNlQpDQoNCi0geEhDSSBjb250cm9sbGVyczogUENJIDAx
-OjAwLjAgWzEwMjI6NDNlZV0sIDA2OjAwLjMgYW5kIDA2OjAwLjQNCg0KWzEwMjI6MTYzOV0N
-Cg0KUmVzdWx0cyAoaGVhZGxlc3MgS1ZNIGhvc3QsIGFsbCBndWVzdHMgc3RvcHBlZDsgc2Vs
-Zi1idWlsdCBrZXJuZWxzDQoNCnVzZSB0aGUgRGViaWFuIDYuMTIuMTIxIGNvbmZpZyB3aXRo
-IG9sZGRlZmNvbmZpZyk6DQoNCi0gdjYuMTIuMTE5OiBwb3dlcnMgb2ZmIGNsZWFubHksIGhv
-c3Qgc3RheXMgb2ZmDQoNCi0gdjYuMTIuMTIwOiByZXNldHMgaW5zdGVhZCBvZiBwb3dlcmlu
-ZyBvZmYsIGJvb3RzIGFnYWluDQoNCi0gdjYuMTIuMTIwIHdpdGggMWVhNjgzMDgwOTk4IHJl
-dmVydGVkOiBjbGVhbiBwb3dlci1vZmYsIDIvMiBydW5zDQoNCi0gdjcuNC1yYzYgKG1haW5s
-aW5lLCBzZWxmLWJ1aWx0KTogYWZmZWN0ZWQsIHJlc2V0cw0KDQotIHVuYmluZGluZyBhbGwg
-dGhyZWUgeEhDSSBjb250cm9sbGVycyBmcm9tIHhoY2lfaGNkIHZpYSBzeXNmcw0KDQpiZWZv
-cmUgInBvd2Vyb2ZmIjogY2xlYW4gcG93ZXItb2ZmLCBob3N0IHN0YXlzIG9mZg0KDQpUaGUg
-Ym9vdCBsb2dzIG9mIGFuIGFmZmVjdGVkICg2LjEyLjEyMSkgYW5kIGEgd29ya2luZyAoNi4x
-Mi4xMTgpDQoNCmtlcm5lbCBzaG93IG5vIGhhbmRvZmYtcmVsYXRlZCBtZXNzYWdlIG9uIGVp
-dGhlciBrZXJuZWwgLSBubyB4SENJDQoNCmhhbmRvZmYgdGltZW91dCwgbm8gQklPUy1idWcg
-d2FybmluZywgbm8gImFzc3VtZSBkZWFkIiBtZXNzYWdlLiBUaGUNCg0KeEhDSSBjb250cm9s
-bGVycyBwcm9iZSBpZGVudGljYWxseSBvbiBib3RoLCBlLmcuIG9uIDYuMTIuMTIxOg0KDQp4
-aGNpX2hjZCAwMDAwOjAxOjAwLjA6IGhjYyBwYXJhbXMgMHgwMjAwZWY4MSBoY2kgdmVyc2lv
-biAweDExMCBxdWlya3MgDQoweDAwMDAwMDAwMDAwMDAwMTANCg0KeGhjaV9oY2QgMDAwMDow
-NjowMC4zOiBoY2MgcGFyYW1zIDB4MDI2OGZmZTUgaGNpIHZlcnNpb24gMHgxMTAgcXVpcmtz
-IA0KMHgwMDAwMDIwMDAwMDAwMDEwDQoNCnhoY2lfaGNkIDAwMDA6MDY6MDAuNDogaGNjIHBh
-cmFtcyAweDAyNjhmZmU1IGhjaSB2ZXJzaW9uIDB4MTEwIHF1aXJrcyANCjB4MDAwMDAyMDAw
-MDAwMDAxMA0KDQpOb3RlOiB0aGUgY29tbWl0IGZpeGVkIGFuIFMzLXJlc3VtZSBmYWlsdXJl
-IG9uIGEgZGlmZmVyZW50IEFNRCB4SENJDQoNCigxMDIyOjQzZmMpOyB0aGlzIG1hY2hpbmUg
-aGFzIGRpZmZlcmVudCBkZXZpY2UgSURzIGFuZCBhIGRpZmZlcmVudA0KDQpzeW1wdG9tIChy
-ZXNldCBkdXJpbmcgUzUgcG93ZXItb2ZmKSwgYnV0IGdvZXMgdGhyb3VnaCB0aGUgc2FtZQ0K
-DQpzdGFuZGFyZCB4SENJIGhhbmRvZmYgcGF0aC4NCg0KV29ya2Fyb3VuZDogYSBsb2NhbCBz
-eXN0ZW1kIHNodXRkb3duIGhvb2sgdGhhdCB1bmJpbmRzIGFsbCB4SENJDQoNCmNvbnRyb2xs
-ZXJzIGZyb20geGhjaV9oY2QgYmVmb3JlIHBvd2Vyb2ZmIHJlc3RvcmVzIGEgY2xlYW4gcG93
-ZXItb2ZmDQoNCm9uIHRoZSBhZmZlY3RlZCBrZXJuZWxzLg0KDQpJIGNhbiB0ZXN0IHBhdGNo
-ZXMsIGRlYnVnIGJ1aWxkcyBvciBib290IHBhcmFtZXRlcnMgb24gdGhpcyBtYWNoaW5lDQoN
-CmFuZCBjYW4gcHJvdmlkZSBmdWxsIGRtZXNnLCBsc3BjaSAtdnZ2IGFuZCB0aGUgYmlzZWN0
-L3JldmVydCBsb2dzLg0KDQpUaGFua3MsDQoNClBoaWxpcHAgUGxvY2tlDQoNCiNyZWd6Ym90
-IGludHJvZHVjZWQ6IDU1NTA0MDUzNTExOQ0KDQo=
---------------vGXxFAT3QF5TW0glMAQCh3Lj
-Content-Type: application/pgp-keys; name="OpenPGP_0x3A5CB4AC59C74F33.asc"
-Content-Disposition: attachment; filename="OpenPGP_0x3A5CB4AC59C74F33.asc"
-Content-Description: OpenPGP public key
-Content-Transfer-Encoding: quoted-printable
+On 12/8/26 5:22 PM, Nicolai Buchwitz wrote:
 
------BEGIN PGP PUBLIC KEY BLOCK-----
+> On 7.12.2026 23:12, Zijie Zhao via B4 Relay wrote:
+>> From: Zijie Zhao <zzjas98@gmail.com>
+>>
+>> A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
+>> read the next status word past the received data. If the length
+>> decoded from it is zero, no bytes are consumed and the loop spins
+>> forever in usbnet's softirq receive path.
+>>
+>> Check the remaining length before each header read.
+>>
+>> Found by a static analysis tool.
+>>
+>> Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet 
+>> adapter driver")
+>> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+>> ---
+>
+>> [...]
+>
+> Fix looks right. But IMHO real hardware can't produce such a short tail,
+> so this would need a malicious or emulated device?
 
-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3D=3D
-=3Dz0n6
------END PGP PUBLIC KEY BLOCK-----
+Yes. Each frame comes with a 4-byte status header and is padded to a
+4-byte boundary, so a working LAN95xx should not leave 1-3 bytes after
+the last frame. Hitting this needs a malicious or emulated USB device
+(e.g. raw-gadget). If such a device does it, rx_fixup() can loop forever
 
---------------vGXxFAT3QF5TW0glMAQCh3Lj--
+in the usbnet softirq receive path and hang that CPU.
 
---------------52489X90w30S13QmW9AnTRr7--
 
---------------B9j2E8pJdLYI4W8EYERqnB3R
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+>
+> Makes it probably material for net-next - but that's for the netdev 
+> maintainers to decide.
 
------BEGIN PGP SIGNATURE-----
+Fine with me either way. If the maintainers prefer net-next, I can
+resend it there.
 
-wsF5BAABCAAjFiEEgnzUYCIIS3CxphXDOly0rFnHTzMFAmsZvI8FAwAAAAAACgkQOly0rFnHTzN1
-aA//RJuZ1uhUESLmB5ltRyk9yPN3OOzMnwGM/5ZVbdTT5Gpp+tc+ZT/NR6MpHVa4xJP4yxwq84FI
-K1Y+2esIwYhQT2QWFUvPl7wF6obrvic53OuG55MJ7DsyP3yp+MQYQxRbO037oRYMNCzLlHLEJIFS
-SZTMJPVdDfpSBN5B5HiEqccmMwwQN3hPIaybvtN0cL3oAgN8J2XTBfxQXDWBBziSLIZRJl+CkYeG
-E55uEAGclkHzzaVqKPABqbrxmDVmByCX6kAPGMuT93RYR3xZAgWp+RedE/F6/t7/4Oa2j0SuMkO0
-hdkVJMN/LOpne1J8dj82Y4PDzEeN7UsfIXpsINODFUaVIg6Vn2L7DCvNAEECg/TwglwL/YTUUkJB
-TxvXDNAkd4/3xgYKjJ8fHQR/I2CGwRwGYSBpKHp/Ykgyr/yzL17NerjnRRG4eGuL81Rrk381H9yw
-vnnGoxPjAAlOQlVf8DBajKA3Pw41BUjvqb1kF52GcCfht2MuEAcSq6Vwu3FGcPs1T+shKlJOJnid
-i6Anw6d1haMDOgIDIWET0YBoB7W9RPhmHHR9zsS2H+mOboQMop6Vzu/YIHQgZnEpGpOr+3/h7BjK
-sinaP88Br2+vRVHjWzcv9+iKgapM7EBzO0tydlW/OPOBtny6s9nDqMx8AMO/ybhj+spvxob7Ml5J
-j/0=
-=NAUq
------END PGP SIGNATURE-----
+Thanks for the review!
 
---------------B9j2E8pJdLYI4W8EYERqnB3R--
+>
+> Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+>
+> Thanks,
+> Nicolai
