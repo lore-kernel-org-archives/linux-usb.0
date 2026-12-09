@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803400;
-	b=4XJPQ5VBryJ36hGe69agw6fY9Ru3Y2pxHAGvhILBWJv7pZv8Cth4fpCHIVVZdJ+MbopO
-	 95yAs+mw+XBVN9H2Q7l5TVP4c4QGKcj0CCCzFfHiVjuYkU4Iz9MuITqfY9m7iubv8Z+Ao
-	 ulL3doeyxzMb6Muxhppy9Wrg5htBnCr92zLjNTRttdJrrhbJeKWTWJjtAu4EBzAU6grP8
-	 ZzSqeMYBVN/eg3V3IHGyTGzkYYq9LqCyHhXFKsg0ge+cfQnqYyPRd6Z0nFsJd6/kOS8/T
-	 cHsyxTbLybWjil5DZpiUc2q8vsD8zKlmNE+YV2gbByKmHSJgbqZOVOU4T4LeYaz2KDw==
+	t=1796803534;
+	b=giV1WqVThrxHp3N5TtLruCAMDyUzyEvu5smY+xXRKGpV3YgYBldfD8LroJjGDTrsua2E
+	 Vor34bE/ywu3Ry9VA0pCozjUTBckIK2nIAM4nCiYQX/eovHQk3qFJ/nj8CZ/nWCke2WNb
+	 yBxZJxND3dZ3eS2k0/Jl1d+qhAHGoJHMXFtNx8qPnQPzBt3zwtEsX2IwQU/QSmDuyn6Mk
+	 2PNWVapOZp8i1Kozmj6t1IRYixCB09AdL2x2kEtEKbRuXQqu1T30WnruAlHHlMGteKucn
+	 u0fXx+QTufOHtFkBeLZu/vAqtBn0B794AA3jCFQ3DcMHAsXZnpn4Nq0PiC0TJNngsJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803400;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=31XwEs/Xs6bT1tLzHw31eARrqWBAmQiGOk3E+Yrew/Q=;
-	b=roAuXjgialoZ6+ngqcRR6KTUvv/jMXh7WhnG66+nLhB0/OS/Fn74DX7dsqTjy8DRVN/k
-	 RWjvAEQW44/Z3xyhLJl8esPzyKnFMIS+4iSDGwlNTPBW7zNznuA3CVFcPAmv0sdpwJr70
-	 Z8yvQX5/VgyJm8HEtWhw6+rpYlh96Kxka4MeUYjzAz0+3NQmH5G54Kml1ZfsaGH2Al30d
-	 /gAWgVLML2vyTXzkGRcABPHy0UA/egarI5F7UNv3juh2cIa0wYqv97yyD+5IgSGx9qB1R
-	 mQywgbYHMuP6dd03QxguGqf+vC9N5eai4oSVDNSfJT8u2x9uLHYcVIhLn92pQbBiyYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803534;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=P7gLNOJm2fwY4Jm93UL6a5fWDrREgpaWkW/ohIoCmdg=;
+	b=5i2H/bGu8eizgHKBp6ijYquUrJ8RR7VwPUCxVMABrtRk+ISBqR30de4BrvhKKAUyzfXE
+	 hvC3ObPypEGSFnTIh5NlQ0bnCdYpZP3Xysce74kAG2Dl8enp+0yb8dm4yEONmuoJuHYYE
+	 +cO6AwjRW8BbYbefm0oSI9ay6nYKzCKmioTZvB7MltCB5WtRfQGbhVQaoz2ykxPPJ75Yb
+	 2oxP01mrLRAiz/hMYbgGU0Haynd4CCRSn9stkYW5evaOt8AD3/V/uCG25l34epha7t1Rx
+	 FXhY0bHKB1Rk1Jrg6f7wiwMbrzQfK2NSy8Q5yFKiYS4tlth/lu6poWSVxqlgrX1xtvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYJG+wA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6H+0H0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60E5606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 08:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B7E606A31D;
+	Wed,  9 Dec 2026 08:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYJG+wA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8B21F0092B;
-	Wed,  9 Dec 2026 08:03:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6H+0H0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FE81F00A06;
+	Wed,  9 Dec 2026 08:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803400;
-	bh=31XwEs/Xs6bT1tLzHw31eARrqWBAmQiGOk3E+Yrew/Q=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=VTYJG+wAP3ntdOJqzaQLvxIL+w2x1bCeDtKICpDCeD49IDE4mxX0UFbv3wGwWPoaS
-	 77188+SiBw7WOIocJiDK+F6DddVbRmv0ZDW4i4AEaa71M1QlYCx0VVl1NcMQXRygF8
-	 TXxi5KAOco23ZBqpyyGUdBYopjFIcciltKhu09ZHn1b/jRKxDg8QZFjRT8odHd4pBZ
-	 zu3HigMkgM+xAu9zaws4dmhcBNuJPkbIVDeYLw5xJBZNQCsGmQGp9Y0e3/+2wQUBli
-	 WtPWOK6WNsIRV1BHiG5qu8FGuoHmOMmZuYNCSVKIqvHHNa+4POXCUx2HBIRePnMrMm
-	 ZSWcpXIhFyPYw==
-Message-ID: <sashiko-outbox-258298@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_ncm: keep each NTB within the skb it was
- allocated in
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-usb@vger.kernel.org
-In-Reply-To: <20261209075017.932393-1-piyus@iiitd.ac.in>
-References: <20261209075017.932393-1-piyus@iiitd.ac.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796803534;
+	bh=P7gLNOJm2fwY4Jm93UL6a5fWDrREgpaWkW/ohIoCmdg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T6H+0H0kDO/O/S1q2XPU0Er5l9f/LCNsjriIs6W0DW7XSPXfnkvv9zefd4cF6q2dg
+	 nx3lSUjmQyPnQsxWQv9Vu7hdfx+qfs6PXYPrL+X0tqAmHkgWAixlge38NZLAZUXmnn
+	 c4C+K8uOjfw14IFlLA8/hATA4xn0t/VN+HpQLJCcYjdt5wHCH3DOybsnbBUTS/0T//
+	 oDg7KywzJTvX7tn2gwAgOIzJJXREToN+I+CYjzmdXjEHv2X6/IdXTr/uQQKg7SS5de
+	 FdIGtlfkynuDMwwWNEJkPN+nOMWk5XQ0ZXnDKxDpWv607su4Ec2f2f7m4C4P4xVDh4
+	 Gs+pYXXPTljUA==
+Date: Wed, 9 Dec 2026 09:05:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Message-ID: <20261209-sceptical-nano-mink-25ade0@quoll>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,93 +60,63 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 08:03:19 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208060048.53286-2-minda.chen@starfivetech.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: f_ncm: unsynchronized fixed_in_len read in
-  ncm_wrap_ntb()
-- [Medium] usb: gadget: f_ncm: unchecked ncm->netdev dereference in
-  ncm_wrap_ntb()
---
+On Tue, Dec 08, 2026 at 02:00:46PM +0800, Minda Chen wrote:
+> Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
+> controllers which are not connected to a USB PHY. Each of them is
+> connected through a PHY adapter to a port of an xHCI controller that
+> is exported to the server host over PCIe. The adapter has its own
+> register region that software has to program.
+> 
+> Describe the adapter register region as an optional second "reg"
+> entry and add "reg-names". The DRD controllers keep a single
+> register region.
+> 
+> The adapter is only present on the device-only controllers, so
+> restrict dr_mode to "peripheral" when the adapter region is described.
+> 
+> Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
+> ---
+>  .../bindings/usb/starfive,jhb100-dwc3.yaml    | 27 +++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> index fbabe99e9d5c..d9c492271271 100644
+> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> @@ -10,17 +10,40 @@ maintainers:
+>    - Minda Chen <minda.chen@starfivetech.com>
+>  
+>  description:
+> -  The USB DRD controller on JHB100 BMC SoC.
+> +  The USB DRD controllers and the USB device-only controllers on the
+> +  JHB100 BMC SoC. The device-only controllers are not connected to a USB
+> +  PHY. Each one is connected through a PHY adapter to an xHCI port that
+> +  is exported to the server host.
+>  
+>  allOf:
+>    - $ref: snps,dwc3-common.yaml#
+> +  - if:
+> +      required:
+> +        - reg-names
+> +      properties:
+> +        reg-names:
+> +          contains:
+> +            const: adapter
+> +    then:
+> +      properties:
+> +        dr_mode:
+> +          const: peripheral
 
-commit 7e3033a5e649350fa11dc23f7131c72c3791af40
-Author: Piyus Kedia <piyus@iiitd.ac.in>
+Entire allOf should be placed at the bottom, before
+unevaluated/additionalProps.
 
-usb: gadget: f_ncm: keep each NTB within the skb it was allocated in
+OTOH, why does this device have different IO space depending what is
+plugged on the board?
 
-This commit drops datagrams in ncm_wrap_ntb() that cannot fit in an empty
-NTB and checks the open NTB's skb_end_offset() alongside fixed_in_len
-before appending another datagram.
+Best regards,
+Krzysztof
 
-> diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/fun=
-ction/f_ncm.c
-> index 5b28b871b0f3b..edcfd99fbaa98 100644
-> --- a/drivers/usb/gadget/function/f_ncm.c
-> +++ b/drivers/usb/gadget/function/f_ncm.c
-> @@ -1030,17 +1030,27 @@ static struct sk_buff *ncm_wrap_ntb(struct gether=
- *port,
->  			put_unaligned_le32(crc, crc_pos);
->  		}
-> =20
-> +		/* A datagram that does not fit in an empty NTB is dropped. */
-> +		if (opts->nth_size + div + rem + skb->len + opts->ndp_size +
-> +		    ndp_align + (2 * dgram_idx_len) > max_size) {
-
-[Severity: Medium]
-Can a concurrent SET_NTB_INPUT_SIZE cause max_size to be reloaded between
-this check and alloc_skb()?
-
-ncm_wrap_ntb() reads ncm->port.fixed_in_len with a plain load, while
-ncm_ep0out_complete() updates it from EP0 completion context without
-holding eth_dev->lock or using WRITE_ONCE().  That is a data race and lets
-the compiler reload fixed_in_len when allocating the NTB:
-
-CPU0                                CPU1
-ncm_wrap_ntb()
-  if (... > max_size)  /* 16384 */
-                                    ncm_ep0out_complete()
-                                      ncm->port.fixed_in_len =3D 2048
-  alloc_skb(max_size, ...)
-    /* compiler reloads 2048 */
-  skb_put_data(...)  <-- skb_over_panic()
-
-With a raised MTU, a datagram that passed the check against 16384 can
-overflow the smaller skb and hit skb_over_panic().  Using READ_ONCE() in
-ncm_wrap_ntb() and WRITE_ONCE() in ncm_ep0out_complete() prevents reloads
-and fixes the data race.
-
-> +			ncm->netdev->stats.tx_dropped++;
-> +			dev_kfree_skb_any(skb);
-> +			return NULL;
-> +		}
-
-[Severity: Medium]
-Can ncm->netdev be NULL here when an oversized datagram is dropped during
-disconnect or altsetting changes?
-
-eth_start_xmit() invokes ncm_wrap_ntb() whenever dev->port_usb is
-non-NULL, but ncm_disable() clears ncm->netdev before gether_disconnect()
-takes dev->lock and clears dev->port_usb:
-
-CPU0                                CPU1
-ncm_disable()
-  ncm->netdev =3D NULL
-                                    eth_start_xmit()
-                                      spin_lock_irqsave(&dev->lock, ...)
-                                      if (dev->port_usb)
-                                        ncm_wrap_ntb()
-                                          ncm->netdev->stats.tx_dropped++
-                                            <-- NULL pointer dereference
-  gether_disconnect()
-    spin_lock(&dev->lock)
-    dev->port_usb =3D NULL
-
-ncm_set_alt() has a similar window on both reset and connect.  Unlike the
-pre-existing OOM err path, this branch runs during normal TX whenever MTU
-exceeds fixed_in_len; checking READ_ONCE(ncm->netdev) (as ncm_tx_timeout()
-does) or using skb->dev avoids the NULL pointer dereference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209075017.9323=
-93-1-piyus@iiitd.ac.in?part=3D1
