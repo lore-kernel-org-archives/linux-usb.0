@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838276;
-	b=L1H44EQCsnTp3bEHOBWEbf0GiNO5vzwr+QtSehMTKrXXQHJ6pgBMG+y5qb44E45wRye8
-	 15Yh95RDfqepYqLzRr5f934A1vTFnsEY3zekF4I9x5NsKXggxHBGcE1fNdiaAZ0+o0YQ5
-	 CHZ01VdWlQHgQtAQPOpoMn+3Jdpn+OewNJ8RjdBzGjV/AK0w+Pw2Xz23vZk4BgNU2CE59
-	 9PPa2LyMGPGTkoEkZ9lDFTDKR1TssZUYV9frT3rxFYcduaJWI6XejxnwxR822LFP+DPjp
-	 gkhoNlT3mbYF0QUMCSepnGtnIlKLUyQwInvOr6wzfKtIhGsVzPh158ieE54MrQzG8yA==
+	t=1796838662;
+	b=FRxtnMw1KDunVwGNB9VCZUKu4dXkCYzn04fyVWA+/cYlPwb63f5DIiGJAqGxRZDhKJvk
+	 fR+VSL7J3LUsw9UqkKLI524w+Up2mOuy+nbh6xyXJIUSg/lxgv4BtpCM1R8Nn1rBnRsUS
+	 g2uHgU7FG4LOt4XjBlE5+ooYxyL/WT+XkkWWNppQC4gqmpzBY4zNtAdXtx2Zumg3cZHGn
+	 eRXDjGNACxQBfT6BK+COGEuAnIBmLpEj+lhhajWCD39ymOkk9TXOqxl0tkyokpx2bAXkw
+	 /0R1DkuukF3rAf4qJsSu6B0sx3zToo2wWDJm+N/W4j4Y6ti2mLQ6YKl44WW72KAJ4ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838662;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1NkrWWL+cMEtS1dknUJPTfjerNVx/rWR2cKj90jfXEY=;
-	b=niTfWuth/9wc/ttihtuQ0gW2Cnj2wSYsrSb/xi3b459isGnAa9fnFtPcr6WnbD7HspRF
-	 LNZCgUx1Rn3DVkKjZ1kjhZmcbsZQmDkRpjyJu96phJKC0uKJKr78YAt82O/ve8ufkG/Oi
-	 qYQowkb4Pvklh76j9luRZGrcTqRcCi/wS0fN7oNRlruXEaBS/+B4RPq2N5DmKHoiPAHps
-	 jPBFNVZ9udEisTrikdzoLdllKWhY1PHWex8Q6GdQQ7dsAAaHxSbq1qeC/lTRcuK1k1rck
-	 vQq60rtSFS35hqexTp8uRZTsrnuhzFKV5wkHDNmeLHvk+6ozea/EHmQXvaM9cNSsV8w==
+	bh=9zRRlh3BEhzNGqMSPfKez3s2aR5XvReZcYQcP6Kd29s=;
+	b=PLHvtP1/Bz6at4JhcYlA0bKP3ohvTAn7DZpDd1rH2efA+KzuATRwMYt1Cc/O2tqrqIqC
+	 zOpZ+Dz2njqxm9L/2WJUIwsBZBxVzuB65GNpQvjp68/C9597RxMZ1XMV4XSMZAnNfX6Sr
+	 YS4ySZnOAYCWt2JWckQhv5yunXT55QJp+pLa5puElYHBA8b+XSclj9Y37Z1xDAdYbN2q6
+	 PVCe9qxAg14MkLYYztNHANVl2OBnltQWv9IGiOHNWSaCrTV6CajgRODwsskuE/bHo70P4
+	 vGWcw0+VsE+q+FlRlceHq50qZENOmRr7+u8iZNIiiFrbMWlNOilOmT9QZQRU9PZ46YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ9EuUpt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpD4CTUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE023606A31D;
-	Wed,  9 Dec 2026 17:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F99A606A31A;
+	Wed,  9 Dec 2026 17:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ9EuUpt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC6C1F00A10;
-	Wed,  9 Dec 2026 17:44:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpD4CTUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81891F0092B;
+	Wed,  9 Dec 2026 17:51:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838276;
-	bh=1NkrWWL+cMEtS1dknUJPTfjerNVx/rWR2cKj90jfXEY=;
+	s=k20260515; t=1796838661;
+	bh=9zRRlh3BEhzNGqMSPfKez3s2aR5XvReZcYQcP6Kd29s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KJ9EuUptHyaVKNTsExGpDMWIELjzNhOZXM1AprkcefJCiP+n7HVF0pKinFLZkhEp2
-	 lsbsY8nGVN33H8TxA4N3caJIALcRnyYSya9shfUw37sn0lKEvYw0u94KKidM7mSKZw
-	 qljKYSnCf7Ht6nEZumWq/dL3O6ELJEic9i40WLtYhb1zBFphrKZ+h4ovmL00pkRCrJ
-	 4I0I6/sXiZrFh2Ye8oyoBKT5ULc5dXlKqzBVx13XAhOThpWerCi9Kz2mC3Y+Wj78sC
-	 WeR2SsFk+Nl5eYVI8Z5ISFzo4vpcshBlpcOaoAihcj4nK8b5XeAt6vnbWOxQHP8zcg
-	 /lxQ8+Atzeh2w==
-Message-ID: <sashiko-outbox-259312@kernel.org>
+	b=VpD4CTUOdR2gIHMQXV2lKXZ83KrFNAw+tJJd/JxSrqUtE0TKBke2isTThdJnjsnlQ
+	 hL+h3bfzQIrai5kpicp/TFM8f4334ldHh3AaPn0uTkX2JCbhuTTtx0FHCvzhtGAEYx
+	 sw6vgFuAyW8XgNMfXzDM29m6DZoryY6STd6hRukpBqB5HS5OCQkN+wJpOPlGq4Ij7R
+	 heK2LC/sg2D/Yry9jcZ40ZkJC+1Z5px3mMIvUHxkBu+aTdF/ujcfugujLcDUBQDKBA
+	 EAgesgz6nxaWLS/Lqae+wvBnuYBRpeE7fG7YHrfUJjttyZUQKsMKiMXN1LXf2P/jtc
+	 c4PO6LlY4wC9Q==
+Message-ID: <sashiko-outbox-259316@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/8] ALSA: usb: babyfacepro: add output masters and
- crosspoint routing
+Subject: Re: [PATCH v9 1/8] ALSA: usb: add RME Babyface Pro driver core
+ (probe, PCM stream)
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?SXNtYcOvbCBCYWhsb3Vs?= <ismail@ismailbahloul.com>, linux-sound@vger.kernel.org
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209172901.61994-3-ismail@ismailbahloul.com>
+In-Reply-To: <20261209172901.61994-2-ismail@ismailbahloul.com>
 References: <20261209172901.61994-1-ismail@ismailbahloul.com>
- <20261209172901.61994-3-ismail@ismailbahloul.com>
+ <20261209172901.61994-2-ismail@ismailbahloul.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,286 +61,273 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:44:35 +0000
+Date: Wed, 09 Dec 2026 17:51:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] ALSA: usb: babyfacepro: colliding mixer names and missing
-  crosspoint targets
-- [Medium] ALSA: usb: babyfacepro: partial USB write error desyncs mixer
-  cache
-- [Medium] ALSA: babyfacepro: missing chip->mutex lock in mixer get
-  callbacks
-- [Low] ALSA: usb: babyfacepro: duplicated four-register output master
-  writes
-- [Low] ALSA: usb: babyfacepro: data race on chip->shutdown during
-  disconnect
-- [Low] ALSA: usb: babyfacepro: file-local helpers and table missing
-  static
-- [Low] ALSA: usb: babyfacepro: header comments falsely claim re-probe
-  persistence
+- [Medium] ALSA: usb: babyfacepro: TOCTOU race on URB resubmit during
+  stream kill
+- [Medium] ALSA: usb: babyfacepro: 32-bit hw_ptr wraparound jumps ring
+  pointer
+- [Medium] ALSA: usb: missing release/acquire ordering in
+  babyface_pcm_trigger()
+- [Low] ALSA: usb: babyfacepro: data race on chip->shutdown in
+  babyface_disconnect()
+- [Low] ALSA: usb: babyfacepro: babyfacepro.h pitch range contradicts
+  bf_pitch_write()
+- [Low] ALSA: usb: babyfacepro: missing include guard in babyfacepro.h
+- [Low] ALSA: babyfacepro: commit message contradicts bf_split_period()
+  URB queuing
+- [Low] ALSA: babyfacepro: missing altsetting 0 restore on
+  babyface_probe() error
 --
 
-commit 2aaf1f031fcd6dd44bf273f3a145fb6f04524744
+commit cf258ff0309ae18016cce25b5fc5bd89fc868c45
 Author: Isma=C3=AFl Bahloul <ismail@ismailbahloul.com>
 
-ALSA: usb: babyfacepro: add output masters and crosspoint routing
+ALSA: usb: add RME Babyface Pro driver core (probe, PCM stream)
 
-This commit adds ALSA mixer controls for the six output masters (volume
-and mute) and the 6x14 crosspoint matrix, along with host-side state
-caching and power-on defaults.
+This commit adds the core standalone USB audio driver for the RME Babyface
+Pro and Babyface Pro FS in proprietary mode, implementing device probing,
+cold initialization, and full-duplex interrupt-URB PCM streaming.
 
-> diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyface=
-pro/babyfacepro-ctl.c
+> The size of the URBs follows the period the application asks for, so
+> the latency follows its buffer instead of a fixed queue: hw_params
+> splits the period into the fewest URBs of at most frames_per_urb frames
+> (256 by default), each a whole number of the device's IN packets and
+> not below urb_frames_min (32), and keeps two periods in flight, at most
+> nurbs (8).  The three are load-time limits.
+
+[Severity: Low]
+Is this description accurate for the default urb_split =3D=3D 0 mode?
+
+When period is 128..256 and (period / 2) * 750 >=3D r->rate (such as 128-
+or 256-frame periods at 48 kHz), bf_split_period() returns true, so
+bf_urb_frames() halves the URB size and babyface_pcm_hw_params()
+decrements the count to keep 3 URBs (1.5 periods) in flight instead of
+two periods.  The inline comments in bf_urb_frames(),
+babyface_pcm_hw_params(), and babyfacepro.h repeat the same two-periods
+description.
+
+> diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/=
+babyfacepro.c
 > new file mode 100644
-> index 0000000000000..2095db588d596
+> index 0000000000000..8b7ca9e9e5d08
 > --- /dev/null
-> +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-> @@ -0,0 +1,626 @@
+> +++ b/sound/usb/babyfacepro/babyfacepro.c
 
 [ ... ]
 
-> +const struct bf_source bf_sources[14] =3D {
-
-[Severity: Low]
-Can bf_sources, bf_master_16bit(), bf_master_reg8(), and bf_master_reg16()
-be marked static and removed from babyfacepro.h?  None of them are
-referenced outside babyfacepro-ctl.c.
-
-[ ... ]
-
-> +static int bf_master_get(struct snd_kcontrol *kctl,
-> +			 struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	struct snd_usb_babyface *chip =3D snd_kcontrol_chip(kctl);
-> +	int out =3D bf_master_out[kctl->private_value];
-> +
-> +	ucontrol->value.integer.value[0] =3D chip->master[out][0];
-> +	ucontrol->value.integer.value[1] =3D chip->master[out][1];
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can bf_master_get(), bf_mute_get(), and bf_xpoint_get() race with
-concurrent writers to chip->master, chip->muted, and chip->xpoint?
-
-ALSA's card->controls_rwsem does not universally serialize kctl->get()
-against kctl->put().  For example, OSS mixer emulation in
-snd_mixer_oss_put_volume1_vol() calls kctl->put() under a shared read
-lock on card->controls_rwsem, and the control LED layer invokes
-kctl->get() without holding it at all:
-
-CPU0                                CPU1
-snd_ctl_elem_read()                 snd_mixer_oss_put_volume1_vol()
-  down_read(&card->controls_rwsem)    down_read(&card->controls_rwsem)
-  bf_master_get()                     bf_master_put()
-                                        mutex_lock(&chip->mutex)
-    read chip->master[out][0]           chip->master[out][0] =3D l
-                                        chip->master[out][1] =3D r
-    read chip->master[out][1]  <-- data race / torn L/R read
-
-This causes KCSAN data races and allows torn stereo reads where one
-channel reflects the old value and the other the new value.  Taking
-guard(mutex)(&chip->mutex) in the three get callbacks avoids the race.
-
-> +static int bf_master_put(struct snd_kcontrol *kctl,
-> +			 struct snd_ctl_elem_value *ucontrol)
-> +{
-
-[ ... ]
-
-> +	guard(mutex)(&chip->mutex);
-> +	if (chip->shutdown)
-> +		return -ENODEV;
-
-[Severity: Low]
-Is there a data race on chip->shutdown between bf_master_put(),
-bf_mute_put(), and bf_xpoint_put() and babyface_disconnect()?
-
-In babyfacepro.c, babyface_disconnect() reads and sets chip->shutdown
-before taking chip->mutex:
-
-sound/usb/babyfacepro/babyfacepro.c:babyface_disconnect() {
-	...
-	if (chip->shutdown)
-		return;
-
-	chip->shutdown =3D true;
-	...
-	scoped_guard(mutex, &chip->mutex) {
-	...
-}
-
-Because the mixer write callbacks read chip->shutdown under chip->mutex,
-a concurrent disconnect triggers a KCSAN data race.  Moving the
-chip->shutdown check and store inside the scoped_guard(mutex,
-&chip->mutex) block in babyface_disconnect() would serialize them.
-
-> +	if (l =3D=3D chip->master[out][0] && r =3D=3D chip->master[out][1])
-> +		return 0;
-> +
-> +	wire_l =3D chip->muted[out] ? 0 : l;
-> +	wire_r =3D chip->muted[out] ? 0 : r;
-> +
-> +	/* Both registers, as TotalMix writes them: the 8-bit is the analog
-> +	 * level, the 16-bit the digital one.
+> +resubmit:
+> +	/* The session is being stopped: babyface_stream_kill() clears
+> +	 * ->streaming before it kills the URBs.  A resubmit now would only
+> +	 * fail against the kill and be counted as a stream error.
 > +	 */
-> +	ret =3D bf_vendor_write(chip, BF_REQ_GAIN, bf_master_reg8(wire_l),
-> +			      BF_REG_MASTER_8 + 2 * out);
-> +	if (ret < 0)
-> +		return ret;
-> +	ret =3D bf_vendor_write(chip, BF_REQ_GAIN, bf_master_reg8(wire_r),
-> +			      BF_REG_MASTER_8 + 2 * out + 1);
-> +	if (ret < 0)
-> +		return ret;
+> +	if (!READ_ONCE(chip->streaming))
+> +		return;
+> +	ret =3D usb_submit_urb(urb, GFP_ATOMIC);
+> +	if (ret < 0) {
+> +		dev_err_ratelimited(&chip->dev->dev,
+> +				    "IN resubmit failed: %d\n", ret);
+> +		babyface_urb_resubmit_failed(chip);
+> +	}
+> +}
 
 [Severity: Medium]
-Can a transient USB error mid-update leave the hardware registers out of
-sync with chip->master, chip->muted, and chip->xpoint?
+Can a URB completion racing with babyface_stream_kill() still hit -EPERM
+and trigger a spurious hardware error?
 
-In bf_master_put(), bf_mute_put(), and bf_xpoint_put(), if the second or
-later bf_vendor_write() fails after earlier writes succeeded, the
-write-only hardware is left half-updated while the cache retains the old
-value.  A subsequent attempt from userspace to restore that old value
-then hits the early equality check and returns 0 without sending any USB
-writes.
+CPU0 (process)                    CPU1 (<softirq>)
+                                  babyface_complete_in()
+                                    READ_ONCE(chip->streaming) -> true
+babyface_stream_kill()
+  WRITE_ONCE(chip->streaming, false)
+  usb_kill_urb(urb)
+    urb->reject++
+    wait for use_count =3D=3D 0
+                                    usb_submit_urb(urb, GFP_ATOMIC) -> -EPE=
+RM
+                                    dev_err_ratelimited(...)
+                                    babyface_urb_resubmit_failed(chip)
+                                      atomic_set(&chip->urb_err, 3)
+                                      schedule_work(&chip->stream_work)
 
-In bf_master_put(), updating the volume while chip->muted[out] is true
-also sends four redundant mute writes before updating chip->master, so a
-transient error on those writes prevents updating the cached pre-mute
-level.
+Because babyface_stream_kill() does not clear chip->urb_err after the
+usb_kill_urb() loop, babyface_stream_work() later runs on normal teardown
+or rate reconfiguration, logs a false stream error, and stops both
+substreams with SNDRV_PCM_STATE_XRUN.  babyface_complete_out() has the
+same window.
+
+Ignoring -EPERM when !READ_ONCE(chip->streaming) in both completion
+handlers and resetting chip->urb_err after the kill loop would close this
+race.
 
 [ ... ]
 
-> +	if (muted) {
-> +		ret =3D bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
-> +				      BF_REG_MASTER_8 + 2 * out);
-> +		if (ret < 0)
-> +			return ret;
-> +		ret =3D bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
-> +				      BF_REG_MASTER_8 + 2 * out + 1);
-> +		if (ret < 0)
-> +			return ret;
-> +		ret =3D bf_vendor_write(chip, BF_REQ_CROSSPOINT, 0x0000,
-> +				      BF_REG_MASTER_16 + 2 * out);
-> +		if (ret < 0)
-> +			return ret;
-> +		ret =3D bf_vendor_write(chip, BF_REQ_CROSSPOINT, 0x0000,
-> +				      BF_REG_MASTER_16 + 2 * out + 1);
-> +		if (ret < 0)
-> +			return ret;
-> +	} else {
+> +static int babyface_pcm_trigger(struct snd_pcm_substream *subs, int cmd)
+> +{
+> +	struct snd_usb_babyface *chip =3D snd_pcm_substream_chip(subs);
+> +
+> +	switch (cmd) {
+> +	/* The session runs from prepare to hw_free; START and STOP only
+> +	 * decide whether the URB handlers move this substream's audio.
+> +	 */
+> +	case SNDRV_PCM_TRIGGER_START:
+> +		/* A URB error may have stopped the session since prepare. */
+> +		if (!READ_ONCE(chip->streaming))
+> +			return -EPIPE;
+> +		/* The other direction may have changed the rate or the
+> +		 * URB geometry since this substream was prepared, and
+> +		 * START bypasses prepare()'s check.  Starting with a
+> +		 * runtime that no longer matches the session would make
+> +		 * an URB completion wrap the ring.
+> +		 */
+> +		if (subs->runtime->rate !=3D chip->rate ||
+> +		    subs->runtime->period_size < bf_session_period(chip))
+> +			return -EPIPE;
+> +		scoped_guard(spinlock_irqsave, &chip->lock) {
+
+[Severity: Medium]
+Can an already-prepared substream observe chip->streaming =3D=3D true with
+stale rate or URB geometry on weakly ordered architectures?
+
+CPU0 (dir A)                      CPU1 (dir B, already prepared)
+babyface_pcm_hw_params()
+  mutex_lock(&chip->mutex)
+  chip->rate =3D new_rate
+  chip->urb_frames =3D new_urb
+  mutex_unlock(&chip->mutex)
+babyface_pcm_prepare()
+  babyface_stream_start()
+    WRITE_ONCE(chip->streaming, true)
+                                  babyface_pcm_trigger(...)
+                                    READ_ONCE(chip->streaming) -> true
+                                    read chip->rate / bf_session_period()
+                                      <-- sees stale geometry, starts
+
+babyface_pcm_hw_params() updates chip->rate, chip->urb_frames, and
+chip->urbs_active under chip->mutex only, and babyface_pcm_stop_both()
+does not stop a substream in SNDRV_PCM_STATE_PREPARED.
+babyface_stream_start() then publishes chip->streaming with a relaxed
+WRITE_ONCE(), while babyface_pcm_trigger() reads chip->streaming with
+READ_ONCE() and calls bf_session_period() without chip->mutex, chip->lock,
+or acquire ordering.  A substream that slips past this check starts
+running against an incompatible session, wrapping its ring buffer within a
+single URB and corrupting audio.
+
+Updating the session geometry and chip->streaming under chip->lock (and
+checking them inside the chip->lock section already taken here), or
+pairing smp_store_release()/smp_load_acquire() on chip->streaming with
+WRITE_ONCE()/READ_ONCE() on the geometry fields, would order these
+accesses.
+
+[ ... ]
+
+> +	/* alt 1 =3D the default 48-kHz bandwidth class. */
+> +	err =3D usb_set_interface(dev, BF_IFACE, BF_ALT_1);
+> +	if (err < 0) {
+> +		dev_err(&intf->dev, "usb_set_interface failed: %d\n", err);
+> +		goto error;
+> +	}
+
+[ ... ]
+
+> +error:
+> +	usb_set_intfdata(intf, NULL);
+> +	snd_card_free(chip->card);
+> +	return err;
+> +}
 
 [Severity: Low]
-The four-register master write sequence (8-bit L/R and 16-bit L/R) is
-open-coded five times across babyface_write_default_mixer(),
-bf_apply_masters(), bf_master_put(), and both branches of bf_mute_put(),
-even though bf_master_reg8(0) and bf_master_reg16(0) already yield the
-mute values.  Could this be factored into a small helper like
-bf_master_write(chip, out, l, r), matching bf_xpoint_write()?
+Does the error path in babyface_probe() leave interface 5 in altsetting 1
+if bf_cold_init(), URB allocation, or card registration fails?
+
+Unlike usb_unbind_interface(), usb_probe_interface() does not reset the
+interface back to altsetting 0 when driver->probe() returns an error, so
+the periodic interrupt bandwidth reserved by usb_set_interface(dev,
+BF_IFACE, BF_ALT_1) stays allocated on the host controller until the
+device is unplugged or reset.  Calling usb_set_interface(dev, BF_IFACE, 0)
+on probe failure after BF_ALT_1 is selected would release it.
 
 [ ... ]
 
-> +int babyface_create_xpoints(struct snd_usb_babyface *chip)
-> +{
-> +	struct snd_kcontrol *kctl;
-> +	int out, src, err;
+> +	usb_set_intfdata(intf, NULL);
+> +	if (chip->shutdown)
+> +		return;
 > +
-> +	for (out =3D 0; out < 6; out++) {
-> +		for (src =3D 0; src < 14; src++) {
-> +			kctl =3D snd_ctl_new1(&(struct snd_kcontrol_new){
-> +				.iface =3D SNDRV_CTL_ELEM_IFACE_MIXER,
-> +				.name =3D "Playback Volume",
-> +				.index =3D out * 14 + src,
-> +				.access =3D SNDRV_CTL_ELEM_ACCESS_READWRITE |
-> +					  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-> +				.info =3D bf_xpoint_info,
-> +				.get =3D bf_xpoint_get,
-> +				.put =3D bf_xpoint_put,
-> +				.tlv.p =3D bf_xpoint_tlv,
-> +				.private_value =3D (out << 8) | src,
-> +			}, chip);
-> +			if (!kctl)
-> +				return -ENOMEM;
-> +			/* Name the control by its source: "AN1 Playback Volume",
-> +			 * "PB1 Playback Volume"... with a unique index.
-> +			 */
-> +			strscpy(kctl->id.name, bf_sources[src].name,
-> +				sizeof(kctl->id.name));
-> +			strlcat(kctl->id.name, " Playback Volume",
-> +				sizeof(kctl->id.name));
-> +			err =3D snd_ctl_add(chip->card, kctl);
-> +			if (err < 0)
-> +				return err;
-> +		}
+> +	chip->shutdown =3D true;
+> +	/* Kill the session before cancelling the work: the URB handlers
+> +	 * queue it, and an unplug is exactly when they see errors.  Taking
+> +	 * the mutex also waits out a prepare that was already past its
+> +	 * ->shutdown check.
+> +	 */
+> +	scoped_guard(mutex, &chip->mutex) {
+> +		if (chip->streaming)
+> +			babyface_stream_kill(chip);
 > +	}
-> +
-> +	return 0;
-> +}
-> +
-> +int babyface_create_masters(struct snd_usb_babyface *chip)
-> +{
-> +	static const char * const out_names[6] =3D {
-> +		"AN1/2", "PH3/4", "AS1/2", "ADAT3/4", "ADAT5/6", "ADAT7/8"
-> +	};
-> +	struct snd_kcontrol *kctl;
-> +	int i, err;
-> +
-> +	for (i =3D 0; i < 6; i++) {
-> +		kctl =3D snd_ctl_new1(&(struct snd_kcontrol_new){
-> +			.iface =3D SNDRV_CTL_ELEM_IFACE_MIXER,
-> +			.name =3D out_names[i],
-> +			.index =3D i,
 
-[Severity: Medium]
-Do the control names and indices here create an ambiguous mixer ABI?
+[Severity: Low]
+Is there a data race on chip->shutdown here?
 
-Four names (AS1/2, ADAT3/4, ADAT5/6, and ADAT7/8 Playback Volume) are
-shared between two incompatible control types: the logarithmic 0.5 dB
-output masters (paired with a Playback Switch) and the 16-bit linear
-crosspoint sends.  snd_ctl_add() only avoids -EBUSY because AN1-4 shift
-the first crosspoint indices for AS1/2..ADAT7/8 to 4..7 while the masters
-sit at indices 2..5.
-
-In addition, all 84 crosspoints omit the destination output from their
-names, so tools like alsamixer, amixer, and WirePlumber cannot tell which
-output a crosspoint feeds without inverting out * 14 + src.  The uniquely
-named output masters (PH3/4 through ADAT7/8) also get non-zero indices
-(1..5), breaking standard index-0 lookup by name.
-
-For comparison, snd_bbfpro_controls_create() in sound/usb/mixer_quirks.c
-for this hardware in class-compliant mode includes both source and
-destination in crosspoint names and uses index 0.
+babyface_disconnect() reads and sets chip->shutdown outside chip->mutex,
+while babyface_pcm_hw_params(), babyface_pcm_prepare(), and
+babyface_stream_work() perform plain reads of chip->shutdown under
+chip->mutex.  Moving the check and assignment inside the immediately
+following scoped_guard(mutex, &chip->mutex) block would serialize all
+accesses to chip->shutdown.
 
 > diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/=
 babyfacepro.h
-> index 55a8a4dda49f9..2d80fbb00c042 100644
-> --- a/sound/usb/babyfacepro/babyfacepro.h
+> new file mode 100644
+> index 0000000000000..55a8a4dda49f9
+> --- /dev/null
 > +++ b/sound/usb/babyfacepro/babyfacepro.h
-> @@ -11,7 +11,10 @@
->   * standalone (snd-usb-caiaq-style interrupt streaming) instead of an
->   * snd-usb-audio quirk.
->   *
-> - * babyfacepro.c holds the card lifecycle and the PCM stream.
-> + * babyfacepro.c holds the card lifecycle, the PCM stream and the
-> + * mixer-state persistence across re-probes;
-> + * babyfacepro-ctl.c holds the ALSA control surface - the hardware
-> + * mixer.
 
 [ ... ]
 
-> +/* Mixer-state persistence across interface re-probes. */
-> +int babyface_restore_state(struct snd_usb_babyface *chip);
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
 
 [Severity: Low]
-Are these comments accurate about mixer-state persistence across
-re-probes?
+Should babyfacepro.h have an #ifndef/#define/#endif include guard?  Since
+it defines struct snd_usb_babyface and struct bf_rate for a multi-file
+driver, including it twice in a translation unit would cause redefinition
+errors.
 
-babyface_probe() allocates a fresh chip and writes the factory default
-mixer via babyface_write_default_mixer(), relying on userspace alsactl to
-restore settings after a re-probe (as the commit message also notes).
-babyface_restore_state() is only for suspend/resume, not re-probes.
+[ ... ]
+
+> +	int pitch;			/* varispeed in 0.1% (-500..+500) */
+
+[Severity: Low]
+Does this comment contradict bf_pitch_write(), which documents -50..50 in
+0.1% steps?
+
+In bf_pitch_write(), each bank value is packed into a 24-bit register
+word, so values at or below -238 (including -500) overflow 24 bits and
+get truncated.
+
+[ ... ]
+
+> +	unsigned long hw_ptr[2];
+> +	unsigned long prev_period[2];
+
+[Severity: Medium]
+Can 32-bit wraparound of hw_ptr[] jump the ring-buffer position on 32-bit
+platforms?
+
+babyface_capture_copy() and babyface_playback_copy() increment hw_ptr[]
+monotonically without wrapping and compute the ring offset via
+hw_ptr[stream] % buf_frames and period crossings via hw_ptr[stream] /
+rt->period_size, and babyface_pcm_pointer() uses the same modulo.  On
+32-bit kernels (SND_USB_BABYFACE_PRO has no 64BIT dependency), unsigned
+long overflows after 2^32 frames (~6.2 hours at 192 kHz), causing a
+discontinuous jump in the hardware pointer, missed or spurious period
+events, and audio glitches whenever buffer_size or period_size does not
+divide 2^32.
+
+Wrapping hw_ptr[] modulo rt->buffer_size and tracking period progress
+separately (or using u64 with div_u64_rem()) would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209172901.6199=
-4-1-ismail@ismailbahloul.com?part=3D2
+4-1-ismail@ismailbahloul.com?part=3D1
