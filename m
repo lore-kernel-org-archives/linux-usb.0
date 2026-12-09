@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796807594;
-	b=xBK1vxhECT5Us2zDAkBL4tEFpJXVtqFNfpav2simA/b6KCm3nPWA6Hc7SpoOshrdG0A0
-	 uE+Gzc5JNP73ktIFHxJ8sdItcN5GWxcnX6/6euV2eoaylBkvy1klNUS0ungd9ebaPg03l
-	 a2dxCZ3FH0UziQ4Uv9nmj3tmT8o9Mx9uh9X/wP87cfTgV8zOa6Zdt25U1bp1wV2foee24
-	 197Jf6iGrghofu3TWdsa3GIGx4eXsknQyy1C+fU4VOW/S5lES+oUu0EV8sitvj5dmDXEW
-	 btf3uGdQGA3Ma60Z3H77j5bEzSXbX/z46R18CNha6LoHuytGL0/CkRls92A+bL7c/nA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v3wKpInyWbYXe7YrkDy7cNSQKmhO35H3XMcpKNjodD8=;
-	b=EY7LrB+dVYm1iWuDBvWfSnq8TRBg1n902WoUsLMmXWQmI/oHpIC/2weJ2OUcLEoEJF7M
-	 NrYB9XMmeYGrdQc1IxZPFFyXEV6JrNDXGcThfB6TwTog8uiIxDIhcjE0pwfiBVxeMvkLc
-	 3Jf5m+bmeiQVU8T4ydA3N7D+Q5OyFuqnlMMzzDlMy+/EkY4LXJV4sz2fsXWdZnZ4sbgvO
-	 u7HZ6T8zPQdAPgvZpm8ilAwDZ/y6ANNxWNEBO5R98cZhbZodJtjIJQQD77ZbKun9iAIUB
-	 tz220NbWut8ifqnbkj5Z4UgPr1SugTwFJ7Ix7JpOEHMyvg/v4pynAOLvifd+NPnL4ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BBvOtEbh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796807893;
+	b=ZT3U2sR3p+d5S79uu3C8qXAYYhdu/QqjkNIxLyRsvLMHb8752l5smFYb8xPgIjwQ71b5
+	 0y/P5u1oE9Z0iDEVjIKqkzqHQR3n0ljTDJjcYKrJjpHRfLmTm8kEZwytAb5geJ8M4Kv9f
+	 USVq5VM78hQ/5/KWs3FHsIpx9c/ULfZOkyGNPZqPvpY8BxYOzkoB2TS1fHj760Jfn4GNN
+	 1xar2qI43/LQXM9A1HMUFz6He0SD6VQ6y3oG66xA66FhLtIAOCsOWQGB7jxlRyEKK9FDj
+	 hlKT/5r41guNUHTbvKEuNGN5lbUgdXLnVM3wU2a/StQ+x8T/HOgJgnGZUj9xMRFepMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807893;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=SnV+QbkHQhKnDhJHki/Xdlr2oXRPHDGeDdBSVWj35tU=;
+	b=oi/zXyRMIMZ8TVHbMOmGSi6rajnyW6Kajs2C3Qowv4pIHvJ+2awHz6DOGH9/izuUwwLg
+	 Wn7s2P6cDWYduT9m0fOCZjDQMhA25qdRydy+1kGp7G5JznCPLtnrmN68qvZdpxud+3DaK
+	 sEJVmEa1XZjgo4TeNnKt8y0T2cVozsWJMw+0MfBnT42ILzK19uV+2aV9AGb5W3VsuT3T7
+	 JVGawZjyizW9Izi6mmrHYMFiY2eVFRQG5dp0MBFILY/ZUqmS5htnLSoZcn5gaBolPV2Ys
+	 NzAqNCo0emeG94zZrMJHcrH6jHGPT02lN3M7YZETHSNEj2Ebr112oFs0lJK7xR0PG2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WEjCPFDv;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VF0Gnmyr;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B363606A32D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B363606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5AE606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5AE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BBvOtEbh
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so883087a12.0
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 01:13:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796807592; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mpqmJu2PNo5/Th8Ae+v5SnbTSr3cECiySPIJmXbF+CdJ9Bbukv3iXk0vPlMK0HyDpZ
-         5QigbbBzGeWjYsOJYbyN13loHS3S4yDnFUnfypX3WAA4LaIhkOYpDYLvTp/EVs95oEjB
-         ygyyQyO8Q0y2mzy3qvMYXzJvsJf+H7J3JkUpf0TDt/NKQWzW14fOvXnyXDUvO8b/ltzW
-         YCBhjoA1E206VZ24swXmiumzzZUviWXKJazkH5gVJtm+dndu3nMq+vq9hPal/DWBjrxE
-         0bmDNHwb3IB9zaX9sRu0UmLPdug7URxqjbSjOlN0RMvO1QWlanzVshuKc17g/VuAxkjL
-         N7Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=v3wKpInyWbYXe7YrkDy7cNSQKmhO35H3XMcpKNjodD8=;
-        fh=W2tKYX/3lz4B9SVxJMiKSWwUDBCQo1x62UDIcaVY7jQ=;
-        b=XideXOVjqUqv50rTz32J1zwfo4xwefbMZVHNmNRObPadDPGQAhaTikMbrNHoGA6/NQ
-         sB+X7e0BBlzmVLm9WIQ76A/Y2TiMb5uwSHqKhQqHOdmbUbVfhGmEt5+WkaP+2jhh6vsZ
-         M2AX+7LvGOXdvStleJU430s28UHg5xrg8ysVNL43Sjc2IoNALG/NYXtmOQpbJ5HBPAtD
-         T847/d3KynDiXuHoGZGUBUBciqSPKxDSPS/gIXb7JLjVdkM6IknotcK2CLyxEmbQb5dV
-         I5tNw1EHhyWoTcfsNU3FT9+k/kc4zTcPHondf0rZbTn5jrScce8NkydfCNdQv9jMET6I
-         xn/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WEjCPFDv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VF0Gnmyr
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aSEv1111156
+	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 09:18:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SnV+QbkHQhKnDhJHki/Xdlr2oXRPHDGeDdBSVWj35tU=; b=WEjCPFDvSTyEvmY2
+	YHnriRtYkIyRKaK/1Cf+ByZSKHbCEYm8SRo1ZyLucCwAk1JqmWawf4kuIPhMODew
+	EbJ2pYYxCWljj2kkI7M6GvawvRdECaCtkd5p9K0OtqNe+SEeQ/ZeZ5x8Mp0FQptl
+	OtM6QzfCUTUvcc+atOMKpHAMPWxCqHX8DIkHnxwfuT3ISsL0sD2f0Z/Eo2Ju1L4b
+	ugB8sv6nBKa89H6p1OsBKZm1AQg5ZTAwN9E5e2dqvf6yNMRZggoJucK7oMxzA2mq
+	hWTlZaTbFDWFWrRJ2a+mYcDcoLS0BPy2HeEmUALW9Z0EEgOqFl+oS+zdh+FzFIaS
+	PMYqTw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1ats5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 09:18:12 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5476f5bd009so1996231cf.3
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 01:18:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796807592; x=1797412392; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v3wKpInyWbYXe7YrkDy7cNSQKmhO35H3XMcpKNjodD8=;
-        b=BBvOtEbhRFJjsnjCyxas7MHxXaSpRsjBXYWhp6Ny4KG+KXgvz1h8pCAz7hhJPcip+k
-         rf26a7b02nRG+62w/Qb1TAzE+yiud+AjmL+Ypz6icB9RMB7P4ntWvGWjX6lzN4+we4AK
-         LZycFnDX12UH2HRfQeqWYPsFCot/aO4o4Fduk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807592; x=1797412392;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796807891; x=1797412691; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v3wKpInyWbYXe7YrkDy7cNSQKmhO35H3XMcpKNjodD8=;
-        b=F5JFoM04LjLpPehNFj8qtTXA4LlwVvgsxWkaezHNFssnhECVtLasBzfBxnKEvtyfcU
-         sqVsa8MXg9WlSP2yfeMPBonoheCSqbGGriXALGigV3hmw6L+RGkeU1xc8bWGOn+conmt
-         Kti0rQV8n4AImZacyxPqGqWc06GWKahEX+AunSr+6gGJRNgLuwU3uYZ4opu+fhQEeXu1
-         HfAkVxO0Ybv2YjDDrP/rLeHixXHKXLUxd8bu/L7vkTzc9SDuBrR0y8vjtdazrDQLwb8X
-         9NE7xaobZpUMfwjl07b+UhewNwCQsx8r+YHYk5QmFK/nxyRRJeu4OzwAv27meV4tayYY
-         SOJw==
-X-Forwarded-Encrypted: i=1; AL+hErGPYbRs9/bfEhD5X7ELA5xbJ7b758CB67pxwZPjCdwZ97kbG8spvjDdYBd1xJPLA7x9LtbEUeZdi/Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ9hpoE6riPZ2qkwsQ7RbDCawDJNMk/FGncePyX21a2SA66Qyn
-	qoYXDXG/H3AsET47v4CyZyU6tDD7zBHQe/IE/7poW6pKWLVdmxovXbx7R+Tk8Op9XzG7OCt26kP
-	h2tti7F3sccuofBv0GQE9/m1HdXh6LxMldXLe4ToEiw==
-X-Gm-Gg: AZFdTZf1r+hOg1W/NPfVoEyuVNhrz9y43isuwLGyPhWAyHY/OFAwXBKA0wUlxWkRGdM
-	PgVc+OFODPvPm0dSSgSG8fUaHKlUdr50ilmkx1kIU5UV3g8F0wjSPyCA8fLhiLOtbFnmUQu28iD
-	HfOH53BzLqnGDtvETFNV/R6bd8I7nZZoJJZihZMR32UjMOV2QkwlJB7KDDfS9pWD/EghsLKJBKV
-	EQyDtJ8gQjCEB0c8MPQpvBtYDSq1LLvQRTf1ChWj2vNYCDTDg2IjRFpiiglPmCLs0jjlMJvlVKc
-	fLD8pV9Zech9HFNPvn78FkSivlyzpqNr5TnyIMO1NYcawpE/JVPNwTZJR/dVtDmz2lR4UAEO+DO
-	ZaIN2cChSHEL3Gdz99UBXs8AXRIkcMrfxBj7VQICVOTYlh4s0cltc7mja1zXOqsengAoQo9yeuP
-	S8v4zjMNAlSIJ49pESRgOPKBbqR67RvS8BtJG5Kl99A4z7lHqI8IYddDs=
-X-Received: by 2002:a05:6402:3510:b0:6ba:7eb0:a289 with SMTP id
- 4fb4d7f45d1cf-6be65dfbdacmr1016003a12.12.1796807591718; Wed, 09 Dec 2026
- 01:13:11 -0800 (PST)
+        bh=SnV+QbkHQhKnDhJHki/Xdlr2oXRPHDGeDdBSVWj35tU=;
+        b=VF0Gnmyr+8G7ZNLar6Oz0TUiAU2u81/RoBkBUkJLJe9+R+riILYdP+Kt3Fd8p0r4CU
+         pu3PnBjBYkFWk0N6ygs/hfIWu5EC5wj3jPuojCs6/B8pvsDFFNoDLCX3aAfqrcd2GRgm
+         DjLgUVyCV0pTlZ9ZtG5M9866iHRETGGRh8Q0n5MS9Kup49r9SmGsGku6q+IThwxCvDBV
+         mM494tLt39Xp4FOz+T5k3WJgwlSXyNLvJBr0Kz2Xt25qWfMSkIi+98jhCqNIvmsQbOC5
+         CTHnVMYWBDGT9aGvVp6SFIczLTq19FQDSeRn0UFSqz9T7GAwBsyy02uTsNAByAKYeyLg
+         7JyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796807891; x=1797412691;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SnV+QbkHQhKnDhJHki/Xdlr2oXRPHDGeDdBSVWj35tU=;
+        b=1Y3qucoR37W/mHFSvEKmlm6gsTyU62sURhNsfgIb2uwZfEgQzw7w/DaQDJGFfwmHI8
+         lqElGe2f6GFMYAIrjFbZNbZhoEdntbRpYNJbUwo/eaDYAC6av+kUko7+SZ+zBkco+4sM
+         RewaZRtCrj59hdskz5iB54Z4PIJwFnDRa79rXvb88QNyPx+XI9DJh5ctsiDC4tHitrsS
+         Um0Aqs4sk9wnuavAGJRJVdqrQ368dvTzBwUJxrERhzqfPLzrl3UOTGt/FiKeFe1JFG3d
+         FuZI0M1Tuo5+x18Q5zIO1shuOW0sMfhSTFiQi99rvibIvQgATXrd10xa7+4cEiIWPAqQ
+         90eg==
+X-Forwarded-Encrypted: i=1; AL+hErGEiSji1H2mLJ7SMWs9uYCnN5lHJVbMmtOcAaha/E6uwWY2mbmj0WFI1BUUAa8khrPipwHLRtd9KDo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TJHjpZShvKmekYKmEMSjTcEpyfK8SwfglOS6ysDZ9vO8X0qaI
+	aSd8grCK0lhlip2V+OE456Q5ucjhJPX+Vl8FN0ynxWE0eGNKwAIOyxl2uWBiQFZckE9LOLaLzDU
+	pbkhkB2K0T5BzK0nMCw/eP6AaBLjluC32ZjHTA/1kwV2iNSS7dMuw5PbzADEwIFg=
+X-Gm-Gg: AZFdTZfgrkMLcJW+FN3MjXeFSWwOaozBjJrggRWE/Zs+8y9BDurPDFQe1RNXcC5rH4s
+	71K0AwlJyRoaRBwXMuPdQDFfUlywXiJR2Nv4wWnd+036FCVAnKCiFcVp98cTpdvrBJv/jRvrMJ1
+	qRWiu0NxooaIpRCkNRC8R01OPPAFY/cs7/jvoubK8X/qbWeeelheeGD7OVQPBSqwMdPKUUWotuW
+	ecuB08gl4GE/xGwj598Mm6E8mFvBcQScXX0tzVBAZmbKZx3YWCN3GoUyMtkMdMUpGD+bwSk97LQ
+	AQMrKc3PcOL/Opk4omXgpHcW3hlo6Qlq5bGanSq5tB5ht6Ak1gPq4zj6Hm1x1cebnLvOkUIwKzZ
+	TLFWsb87r9/+q2+V1srBPtWbs3DAY1aPwvoYxXMhIRDqgnmOq+xLqDmJ7bd4x8UoksY+GUw==
+X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28042241cf.2.1796807891314;
+        Wed, 09 Dec 2026 01:18:11 -0800 (PST)
+X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28041891cf.2.1796807890767;
+        Wed, 09 Dec 2026 01:18:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c6eab0sm60720666b.64.2026.12.09.01.18.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:18:09 -0800 (PST)
+Message-ID: <95f22300-6c71-4d46-9011-637c1e1d00e3@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 10:18:07 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,118 +115,91 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209075017.932393-1-piyus@iiitd.ac.in>
-In-Reply-To: <20261209075017.932393-1-piyus@iiitd.ac.in>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Wed, 9 Dec 2026 14:42:58 +0530
-X-Gm-Features: Aa3M54qMMgHeDs4SSFn6KWwFP5EAqI0O7EPGZxdLDqRSGZrZalPUDVJ-m-XG6-Q
-Message-ID: <CADq=QSwQy-9Ex6FptpbJkJHGsbbvNrCGH8i1Xsv0+DfGzP5KQA@mail.gmail.com>
-Subject: Re: [PATCH] usb: gadget: f_ncm: keep each NTB within the skb it was
- allocated in
-To: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
-	Jim Baxter <jim_baxter@mentor.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 01/14] thunderbolt: Fix error handling and unwind paths
+ in nhi_probe()
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-2-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205083342.4009278-2-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: ZTg2n3_iKy8YjZ-SxxUJicrpKVBjwF2Q
+X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b191cd4 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=w9-ePiQOUXkxLEX2OdsA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMyBTYWx0ZWRfX787Ocg2irQsB
+ R0WFz+QC7lEYTwQLd8lmFInEB6RzX/DcGkEVAXNM67jZ403iN+DlMPMGO22FjwuXGrDdbzwsLdZ
+ 9gtbVwdQd4/50ewWwQl6agsTCuNhNZBVGNdVF9fqFy0U3c/uOGc9xBtv4ika/QV+t5fcq2aZczh
+ zjLKrgJTBnzeBnU1561joSFXmdfHm+s198rgjAc/1eED+4pJN6bkNkJoFcFf4JaE30/qz4Vzs9a
+ qgUfs9xiemKzBxHawp3xnkMNMe4ORQaGQQJ0EsbU2bxfkc9q8qYX3tPx6lIMAQRC+0DovEsYbhm
+ Vsuf8BSvvpxnVncyrA6dK3zkOLIOLX8m4m6EKKN+idI848qvpJ1kYc2ow77SDFYr3ew+MaiwAAD
+ oIUy6/g+u1XESRjEqZwhBy2niBG00PM/Zrsb/Hw54rmgqUHWAN5DzcOlICd61UE/23h88cDCYJ8
+ NQR1fPmp/RneHHJIU1A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMyBTYWx0ZWRfX89kenROJWoG+
+ //hhHBXKSNmOEkvodDEAk23VDYhcDAIjAKDeg3pGxgfD+oDMIMyUOXR58IFUdd82SaWIZK2663l
+ Jq6aRTNTNnKGCLSjb804i1mCb2948JA=
+X-Proofpoint-GUID: ZTg2n3_iKy8YjZ-SxxUJicrpKVBjwF2Q
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090033
 
-Another patch that fixes this problem is already there on lore.
-Withdrawing this patch.
+On 12/5/26 9:33 AM, Chunfeng Yun wrote:
+> Currently, nhi_probe() has several issues in its error unwind
+> paths:
+> 
+> 1. Incomplete cleanup on failure:
+> If an error occurs after interrupts are initialized, such as in
+> nhi->ops->init() or nhi_select_cm(), nhi_probe() immediately
+> returns without calling nhi_shutdown().
+> This leaves resources uncleaned:
+> - Hardware interrupt registers remain unmasked.
+> - Any scheduled nhi->interrupt_work is not flushed before the driver
+>   core frees the tb_nhi structure, risking a use-after-free.
+> - For Ice Lake PCIe controllers, icl_nhi_ops.init powers on the
+>   controller, but icl_nhi_shutdown() is never called to turn
+>   force-power back off, leaking power.
+> 
+> 2. Fragile initialization order:
+> dma_set_mask_and_coherent() and spin_lock_init(&nhi->lock) are called
+> after nhi->ops->init_interrupts(). If a hardware interrupt fires
+> immediately upon registration, nhi_msi() schedules interrupt_work,
+> which acquires &nhi->lock before it is initialized. Furthermore, if
+> DMA mask configuration fails, interrupts have already been allocated
+> and must be torn down.
+> 
+> Improve the probe sequence and error handling:
+> - Move dma_set_mask_and_coherent() and spin_lock_init() before
+>   nhi->ops->init_interrupts(). If DMA mask setup fails, exit early
+>   before interrupts are enabled.
+> - Handle post-interrupt error paths by nhi_shutdown().
+> 
+> Fixes: e241d98e04ef ("thunderbolt: Separate out common NHI bits")
 
-https://lore.kernel.org/all/20261129133609.403044-1-dreams200260@gmail.com/
+Sashiko points out some issues are older than that
 
-Apologies for the noise.
+in any case:
 
-Best,
-Piyus
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-On Wed, Dec 9, 2026 at 1:20=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
->
-> ncm_wrap_ntb() allocates an NTB with alloc_skb(fixed_in_len), the size
-> the host sets with SET_NTB_INPUT_SIZE (2048 to 16384).  Whether the
-> next datagram fits is checked only while an NTB is open, and against
-> the current fixed_in_len, so after the host raises the size the open
-> NTB takes datagrams until its skb overflows.  The first datagram of an
-> NTB is not checked at all and overflows when the gadget's MTU has been
-> raised past the skb's size, 3776 bytes for an input size of 2048.
-> skb_put() catches it:
->
->   skbuff: skb_over_panic: ... len:4558 put:1514 ... end:0xec0 dev:usb0
->   kernel BUG at net/core/skbuff.c:215!
->    skb_put (net/core/skbuff.c:2661)
->    ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1110)
->    eth_start_xmit (drivers/usb/gadget/function/u_ether.c:546)
->    dev_hard_start_xmit (net/core/dev.c:4086)
->    sch_direct_xmit (net/sched/sch_generic.c:411)
->
-> A USB host can panic the gadget this way on its own with the default
-> MTU; the cdc_ncm host driver does it when rx_max is switched between
-> 2048 and 16384 while the gadget is sending full-size frames.
->
-> Drop a datagram that does not fit in an empty NTB, as the driver did
-> before an NTB could hold several datagrams, and send the open NTB when
-> the next datagram would not fit in its skb.
->
-> This was found with syzkaller driven by an AI agent; the fix and this
-> changelog were drafted with Claude Code and reviewed and tested by us.
->
-> Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> ---
-> Tested with KASAN on d70570cf8003, gadget and host in one VM over
-> dummy_hcd.  Before, skb_over_panic in 2 of 2 runs with the cdc_ncm host
-> switching rx_max, 3 of 4 with a usbfs host raising the size (the TX
-> timer can send the open NTB first), 5 of 5 with a first datagram larger
-> than the skb.  After, 0 of 2, 0 of 20 and 0 of 20: the NTB opened at
-> 2048 goes out with two datagrams, the big frame is counted in
-> tx_dropped.  Ping, UDP and NTBs of up to 10 datagrams work as before.
-> Reproducer available on request.
->
->  drivers/usb/gadget/function/f_ncm.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/fun=
-ction/f_ncm.c
-> index 5b28b871b0f3..edcfd99fbaa9 100644
-> --- a/drivers/usb/gadget/function/f_ncm.c
-> +++ b/drivers/usb/gadget/function/f_ncm.c
-> @@ -1030,17 +1030,27 @@ static struct sk_buff *ncm_wrap_ntb(struct gether=
- *port,
->                         put_unaligned_le32(crc, crc_pos);
->                 }
->
-> +               /* A datagram that does not fit in an empty NTB is droppe=
-d. */
-> +               if (opts->nth_size + div + rem + skb->len + opts->ndp_siz=
-e +
-> +                   ndp_align + (2 * dgram_idx_len) > max_size) {
-> +                       ncm->netdev->stats.tx_dropped++;
-> +                       dev_kfree_skb_any(skb);
-> +                       return NULL;
-> +               }
-> +
->                 /* If the new skb is too big for the current NCM NTB then
->                  * set the current stored skb to be sent now and clear it
->                  * ready for new data.
->                  * NOTE: Assume maximum align for speed of calculation.
-> +                * The host may have raised fixed_in_len since the curren=
-t
-> +                * NTB was allocated, so check its buffer size as well.
->                  */
->                 if (ncm->skb_tx_data
->                     && (ncm->ndp_dgram_count >=3D TX_MAX_NUM_DPE
->                     || (ncm->skb_tx_data->len +
->                     div + rem + skb->len +
->                     ncm->skb_tx_ndp->len + ndp_align + (2 * dgram_idx_len=
-))
-> -                   > max_size)) {
-> +                   > min(max_size, skb_end_offset(ncm->skb_tx_data)))) {
->                         skb2 =3D package_for_tx(ncm);
->                         if (!skb2)
->                                 goto err;
-> --
-> 2.34.1
->
+Konrad
