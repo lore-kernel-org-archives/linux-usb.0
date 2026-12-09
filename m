@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808103;
-	b=Dvp1/PhOhpj90PC/R/ViOvKyIZzFbQL+7oazp/VSO7BQKVfduMYqGDsln1g1c4MtHpgE
-	 2KZDVS8qQzHDoJgoImlxVb1w5iJ3NScxcNM0W6QCnD+UH/EcWLVjXCtS1ypYbgb5XWbbm
-	 GLfRoMN8XHlDcghUozyDMS2ywbQL5oA+qJceN6ykDrnYK3TUJeuNfLB2gfOLC2WfJDEHs
-	 LvJ3rcukikV2lFweG0U5ce+ggRZrOpphBZ4i8XL10f0mVpJbtZIY51pLwjkMSABeSIUCo
-	 mhmKxNkhFK1y1BTAyfvfGHFNgaCa9oHCIEdyCZqZVQriDFc0eJr0TsSl33iQBDFcnYA==
+	t=1796808108;
+	b=XPbrbn99c0n+XWiENLkZ1v7YNKbOCFqIC+jk5saGFHaroC9YtVuzlW5NkogBBmBlJHMZ
+	 CmhdTK1TjW42lBnmGr+hgTvYekeqBgLxJQLY4hDqGf4oBwB2ry2SFn73IEcXGwKRde5wx
+	 Hr0dRFiI2HZTgIdPBj005TbjTkHT3j8ehTxsgIrhWNvZAFiOQwJITDRmf2VJmYl6N/FCc
+	 nXVG85Lx1cByWxH7YWlTcjZ98DKLkaF68xAWvCAJeE82UMt1CZQcwIvvBO2bSSJXjCBIj
+	 32/vIhHCssK9NzTv1Pi/mTuVeG14tk2zHRMj+kpid1oBnoCyNATCNGr8SQUBtGk9mIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808103;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808108;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VNlQCF2DXIzek166fyYKzR0Ibh8xXj7A5dQOsES9qoM=;
-	b=hhg5UYf2i4x8cK1m5zWgV6Wp2ImsFR9WwUGbF+OnVxZdftYVDMdE1RbXGzElKHtxuOjJ
-	 zEOJDacg5qy9np7elA10AXxMF0IWbRO4tfXxbEMM0VjeXkNwXrPbK/jbi/lzocrLMbrBI
-	 RyapnRTqDzE/M8MoMJwTSM0ugIJLnZPdrBJBaTJh7kmqS78gP9lGb/yXumBmcD9GUjS7C
-	 rSTxGQRIuX7P1Ag59ZrcclKZVeFjFcdOYB+WcIRR14ZRl60r15luhc4WTRs2nU22XJcy1
-	 HDTlcK2HG6z5Qksh0g8CKmJGRu+/7dtDYoxXOHDRFN7hS1hS5OKv1VqT/Cs8FIon3HQ==
+	bh=Ol+FkheqwEulMl7/55xRtujZQ3/eY5NluhdgfkKqFSU=;
+	b=rsMt5CYT2uMGoA4b4w7XINUm3R+s666Y1/8veVwxwB8Yc21++dh0NeGjCA9uen5xewy+
+	 23z0PIwHx5kBnzdw//GypL5ews8D5thK0N1tGOv/41EoQ0KvXQoUdpvs9RuplBdVonBOF
+	 eXbzQtaZQSYhXIlWaJWt/gwBtqCMGyOo5kqqLsW2OWgVzl91GC8icEbWpb6BWcqhq/JQr
+	 ggQUF2ABPfmy6mimx86lqPaAs8ixZ8JP3EWh4GShTmoB+lc8pPTQuWcQSQPtj6GYwFch+
+	 Wq4+FELpGSDkoXq8ZGDtb9xuy4ATRQCEBLRcUgNzWckl8iCES7MjR9nfuzsYvgfKI5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH9KYje4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onbfXhsN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE43606A32D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF728606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:21:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH9KYje4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55351F0092B;
-	Wed,  9 Dec 2026 09:21:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onbfXhsN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1A71F00A07;
+	Wed,  9 Dec 2026 09:21:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808102;
-	bh=VNlQCF2DXIzek166fyYKzR0Ibh8xXj7A5dQOsES9qoM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mH9KYje4ep2OtBWGbLDsanfHoobkJUqCGCynsc5zBDRXbJDvwpQdR8adRj1e0L+jV
-	 05kMussJ7ac4Ei9IFEk+sp0ieO3SorQAFLGWUJtz3/Op4GS4tmpn+dQ1knASkNZ8lD
-	 FRYxZ0j6LVbzrvI4At3J68SdhoOq2Y7RyoerYQypf6geLzA4478XQmVHPU1JAJ+/Tl
-	 HK2lz/S2z8FmU5zGBqNVaw3AqHxH+jdEVFsW87Fm/eoyAQR+eTYw0CSHUsVQCNQmxY
-	 l07skrBsK1Mx2Ouu+qq+cYwb6YIMxJuLIQxhyahtMVp9s7aPS3Lsf27UQstJccImor
-	 2gwGUBCH7yebg==
-Message-ID: <sashiko-outbox-258382@kernel.org>
+	s=k20260515; t=1796808108;
+	bh=Ol+FkheqwEulMl7/55xRtujZQ3/eY5NluhdgfkKqFSU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=onbfXhsN83UaC1UMZnvlOQYST66RHH/U8IoAjoTHCr6k6ytxkSbCuKhxC5aYKqH+D
+	 8BlLql8G2tT1W+rnLQJ+wAWreLuhfoVTdps1lg9Mq2/yOFj+dWXLn2+hyI/BFHMDMs
+	 OZYcLz0EVp+4xe3hsRHtp2craemkO7RtEAn0BaW1H9z2sLordqt31zUOxKc8LPxXw8
+	 5jWs71c+hkbV4auiPFfExPdI4pdqyMi9sMtkIPIw+c19g0ja9Nj2xq30SI4ub09vLR
+	 qbbZjPd/bWgk4fgsm9/d+esJmPoR+qcTgkZHY8JOWNTxU/P0aGSLukWNWohkipng6m
+	 2nFJXup1AtkVA==
+Message-ID: <sashiko-outbox-258383@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8] usb: gadget: f_printer: leave in-flight requests to
- the completion handlers
+Subject: Re: [PATCH] usb: gadget: fsl_udc: release the IRQ before dropping
+ the gadget reference
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ibrahim Zain" <zeroxjacks@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179680567992.1004.14262150868155534676@gmail.com>
-References: <179668897404.24219.9430274615838262356@gmail.com>
- <2026120849-revered-scooter-2c67@gregkh>
- <2026120812-confess-perfected-e348@gregkh>
- <sashiko-outbox-255471@kernel.org>
- <179670987917.958.10145658306122598159@gmail.com>
- <179680185898.1194.13769482070931973403@gmail.com>
- <179680567992.1004.14262150868155534676@gmail.com>
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-usb@vger.kernel.org
+In-Reply-To: <2A01D6B8-CC32-440D-92D9-478B73705373@stu.pku.edu.cn>
+References: <2A01D6B8-CC32-440D-92D9-478B73705373@stu.pku.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -66,41 +59,128 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:21:42 +0000
+Date: Wed, 09 Dec 2026 09:21:48 +0000
 
-> This is v8, generated against 36727e33dc6a (master, 7.4.0-rc6).
->=20
-> The reset change is as in v7.  printer_soft_reset() no longer moves reque=
-sts
-> off rx_reqs_active or tx_reqs_active.  usb_ep_disable() completes the req=
-uests
-> that are still queued, and the completion handlers return them to the free
-> lists under dev->lock, so the reset only fixes up the state it owns, and =
-it
-> does that with dev->lock held.  reset_printer is stored where it was befo=
-re.
->=20
-> v7 had a hole, found in review.  With the drain gone, the reset's wakeup =
-on
-> tx_wait can fire while tx_reqs is still empty.  If printer_write() then p=
-uts
-> its request back on tx_reqs after a failed usb_ep_queue(), it woke only
-> tx_flush_wait.  A poller that had registered on tx_wait, seen tx_reqs emp=
-ty
-> and gone to sleep was never woken, and no tx_complete() could run to wake=
- it,
-> because the request never queued.  With q_len 1, it waits for EPOLLOUT wi=
-th
-> nothing left to wake it.
-> [ ... ]
-> printer_fsync() does not sleep until some later transfer completes.
->=20
-> Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: fsl_udc: fsl_udc_remove() sets stopped unlocked without
+  stopping HW
+- [Low] usb: gadget: fsl_udc: Fixes tag misattributes UAF to
+  3301c215a2bb
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 3396f837fdb1f42c65d103758dbc964896f71d69
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+> usb: gadget: fsl_udc: release the IRQ before dropping the gadget reference
+>
+> fsl_udc_remove() calls usb_del_gadget_udc() as its first action.  Since
+> commit 3301c215a2bb ("USB: UDC: Expand device model API interface") that
+> helper calls usb_del_gadget() followed by usb_put_gadget(), and the latter
+> drops the last reference on gadget->dev, so the gadget release callback
+> fsl_udc_release() runs immediately and frees udc_controller.  remove() th=
+en
+> keeps using that memory: it frees status_req and eps, destroys the DMA
+> pool, passes udc_controller to free_irq() and unregisters the memory
+> region.  The request_irq() handler is still installed at that point and
+> reads udc->stopped, so an interrupt can reach the freed object as well.
+>
+> KASAN reports a slab-use-after-free read in fsl_udc_remove() when the
+> driver is unbound.  An excerpt is included below the --- line.  It was
+> reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
+> CONFIG_KASAN=3Dy; the object is freed by fsl_udc_remove() itself, through
+> kobject_put() -> device_release().
+>
+> Split the teardown: call usb_del_gadget() to unpublish the gadget, stop
+> the interrupt and release it with free_irq(), release the remaining
+> resources, and only then drop the gadget reference with usb_put_gadget()
+> and wait for fsl_udc_release() to run.  This keeps udc_controller alive
+> for the whole of remove() and makes the IRQ go away before the object it
+> uses is freed.
+>
+> Fixes: 3301c215a2bb ("USB: UDC: Expand device model API interface")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+[Severity: Low]
+Does the Fixes tag point to the right commit?
+
+Commit 3301c215a2bb ("USB: UDC: Expand device model API interface") only
+factored the existing device_unregister(&gadget->dev) call in
+usb_del_gadget_udc() into usb_del_gadget() and usb_put_gadget() without
+changing when fsl_udc_release() runs.
+
+The use-after-free was introduced by commit eab35c4e6d95 ("usb: gadget:
+fsl_udc_core: let udc-core manage gadget->dev"), which delegated
+gadget->dev registration to udc-core and removed the late
+device_unregister() from the end of fsl_udc_remove().  The trailer should
+be:
+
+  Fixes: eab35c4e6d95 ("usb: gadget: fsl_udc_core: let udc-core manage gadg=
+et->dev")
+
+and the commit message should not blame 3301c215a2bb for introducing the
+premature release.
+
+> diff --git a/drivers/usb/gadget/udc/fsl_udc_core.c b/drivers/usb/gadget/u=
+dc/fsl_udc_core.c
+> index 878d70b55530c..af84ad5e10c10 100644
+> --- a/drivers/usb/gadget/udc/fsl_udc_core.c
+> +++ b/drivers/usb/gadget/udc/fsl_udc_core.c
+> @@ -2537,7 +2537,10 @@ static void fsl_udc_remove(struct platform_device =
+*pdev)
+>  	DECLARE_COMPLETION_ONSTACK(done);
+> =20
+>  	udc_controller->done =3D &done;
+> -	usb_del_gadget_udc(&udc_controller->gadget);
+> +	usb_del_gadget(&udc_controller->gadget);
+> +
+> +	udc_controller->stopped =3D 1;
+> +	free_irq(udc_controller->irq, udc_controller);
+
+[Severity: Medium]
+Does setting udc_controller->stopped =3D 1 without holding
+udc_controller->lock or calling dr_controller_stop() safely quiesce the
+controller and IRQ handler?
+
+Because fsl_udc_probe() never sets gadget.irq, gadget_unbind_driver()
+skips synchronize_irq().  An in-flight fsl_udc_irq() -> reset_irq() on
+another CPU can race on the shared bitfield word via udc->remote_wakeup
+and re-enable the controller after fsl_udc_remove() sets stopped:
+
+CPU0                              CPU1
+fsl_udc_remove()                  fsl_udc_irq()
+  usb_del_gadget()                  if (udc->stopped) // 0
+    fsl_udc_stop()                  spin_lock_irqsave(&udc->lock)
+      dr_controller_stop()          reset_irq()
+      udc->driver =3D NULL              reset_queues()
+                                        spin_unlock(&udc->lock)
+  udc_controller->stopped =3D 1
+                                        spin_lock(&udc->lock)
+                                      dr_controller_run()
+                                        udc->stopped =3D 0
+  free_irq()
+    fsl_udc_irq()  // DEBUG_SHIRQ
+      udc->driver->...  <-- NULL pointer dereference
+
+With stopped clobbered back to 0, the synchronous handler call under
+CONFIG_DEBUG_SHIRQ proceeds past the stopped check and can dereference
+the already-cleared udc->driver.
+
+Separately, setting only stopped leaves dr_regs->usbintr and
+USB_CMD_RUN_STOP enabled when no gadget driver is bound after a system
+suspend/resume cycle, since fsl_udc_resume() calls dr_controller_run()
+without checking udc_controller->driver.
+
+fsl_udc_irq() then returns IRQ_NONE without acknowledging dr_regs->usbsts,
+leaving the shared IRQ asserted, while USB_CMD_RUN_STOP stays active
+against ep_qh_dma when fsl_udc_release() frees ep_qh via
+dma_free_coherent(), risking DMA use-after-free.
+
+Holding udc_controller->lock around dr_controller_stop() and setting
+stopped =3D 1, and ensuring the hardware stays stopped after free_irq()
+(or preventing reset_irq() from calling dr_controller_run() once
+stopped), would close both windows.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179680567992.1004.1=
-4262150868155534676@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2A01D6B8-CC32-440D-=
+92D9-478B73705373@stu.pku.edu.cn?part=3D1
