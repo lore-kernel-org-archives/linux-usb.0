@@ -1,98 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796795056;
-	b=x6Ynrg1isCVX60Ve5LvNV6utHM5D1P8yLkPtowcntFs/JsYtexRkvr4IPEucJ0klxLI8
-	 Pq4GBaqZrequ2jgJS8DDUsnfw/fCtzwX/zjOMHgugenM+SLpM77hd9wrzmQXQsCJSWvDP
-	 pm8xmiLCbBYDYtotWmgE+NFgaJpQUVOG57B+a3VOf5oUrZz92eKmGNVRN+pkBoEO8QJ3X
-	 isKr1DjjqnUAdw7y7KYEo9ao2p91k3rkO9S6v0+xnjDeaBzPP4/DZyEGyuhkrtVGolkSS
-	 DrTwejAr5U4Gfyhnt0Jro+7PwS32gJ4DuvH+zzD85sJdpW+MzZRT8Q+oh+zwQn+eIdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fHSHdaHFQ4CYTit6LZ8hUkFSdDt0xhu8Yah8Jv2QvEc=;
-	b=uApNIuXI8IMsLCh5+6nttxRQpXJM5j1FgBR3MalDCX2JMJtJ/EjiVo3kndGFZ7e3/5Xr
-	 eix/B+pKTICiaQDw84lM6bBDAsosPx7lr4ZEYmN7cEBIhf6Q8ebVIiIZZWjJg6zIF6y4r
-	 aoV0bqf9nWJWTg2bSalO9l8TldifcbyNFOAyEhNCe1KKC4PneNI/GPNpPEnDaR3wPo2w9
-	 BEKTs2+9FS65eFL8R8ck2GriqbxOcQKvKaKxei4N9ix7n9drpKmBNumvKs4+68gk+/7Ch
-	 SQKCoEh+xNUjkmnN39jMavZr8/ggEBiwtEu0vbU8XlVfQ7Aa18wGRW+DGkzs9TCIReQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kitware.com;
-	spf=pass smtp.mailfrom=kitware.com;
-	dkim=pass header.d=kitware.com header.i=@kitware.com header.a=rsa-sha256 header.s=google header.b=Z0tI+62N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.146
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796795245;
+	b=ADAr8Poj6p4tLyPYUhuqxz0Fy3+0HdueK+HnKxSRSi49/i+tDYQLQ5521AQwVEgdu7wB
+	 8S0NYVWaFPYs5ZYlsjH81ckmeK18mPjL0kWr+LNTOzjfkkH/BUhXOPAUprRBTtQ/M+d45
+	 v4FyDQRssuKbstPQ5F3yCnuLwdK1DF0siIe655vn7eekBTJZbQs37t3HyvfvFbelMH3cc
+	 IsgLbXQxADhgoizg38hi1Ut+VhHvut2h9MNtLgBEAAUF0lKCEN0Br2kGl3GQo+hK4YVsv
+	 9hZBtM//Farg/5ESZ0aydO1Nf90K3ya2TEqrq59iFyCPkR/8Q5X0aZX32yqkggRqD9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795245;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=FGbkRXB/uqFxctEX3F1VRV8AKNd/+7xS6EmtA+ifvxY=;
+	b=1/c7uoWz4uuon8DHlmSuZ/t6cMjd7Zzr3qeOVvKVGHkg/8dr4Py4jXmJguM3eyFN0eXY
+	 21SDeCt2Fwl4DWCw8FjSRn7TTWG4OJ+7/RVwOepj4ED/BnG1H1PG4ElR0fOKF5BajYfbR
+	 uwY66UTWwYGXs464NyKmqth9qN7sjCfeavEBcAB/0DRnZfRXopC5hfEcnSNemXv91/ks+
+	 9epq2NYjfkZg9r127I3v6SciLkqtjyx+nm5/lVGyKQelMNLr+e+tWIu8vkXGgFc4CE8+T
+	 ttUu+eFehoZKgOU/XtulE8/pcMTsb3H6WybjqZayktvgWclzy99RCtVOj0GGdkrYOmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=autochips.com;
+	spf=pass smtp.mailfrom=autochips.com;
+	arc=none smtp.remote-ip=103.209.128.146
+Received: from mail-m128146.netease.com (mail-m128146.netease.com [103.209.128.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB50606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 05:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kitware.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kitware.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kitware.com header.i=@kitware.com header.a=rsa-sha256 header.s=google header.b=Z0tI+62N
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so302414a91.2
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 21:44:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796795055; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qolh6+xjKSMZ6OJA5jRJrbxFRTFDDy4QeOQo1AdHbtupOZBzPRpTZh1HU5tZjFBeSK
-         5nmIhBoQqpx0C3XJkki7AhAmpJFmZoXrWR/9VE9yFZXH/vjgQwiRUXTxRFST1+TcuspC
-         f2XMekVIgwv7J0whsNLwjz6o5T5Fi9S26hTEJvqhbzEPOOQeGQiiDyBSN5OoXsduAAgw
-         vNffzPMDvhs9io1XMqlKdiCw6kCvXEI0u6t9bnoKDlkVHQT2kI3oA+ds6ij1tQ4ajs9T
-         Hm5A0889iX/gaIE5uiApdiY+sE9K/cfoZ4Ygg3lz7CdUeG6npDhpme3eWfXhBMH4pKki
-         ssSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=fHSHdaHFQ4CYTit6LZ8hUkFSdDt0xhu8Yah8Jv2QvEc=;
-        fh=JLAriI4DeqYm9gy6glLOi5ZJqnOoRoDWrVW2ACK9enI=;
-        b=BY2OzFLr+mtbjoHKsOUffLMZt+pon9VfeiH4l/lEbJo0hqkNyY/Ho9DOPCctSUWzXE
-         VGhlRcke+HjA1aBMsu3gkSaSRxha0jUO9DTXQLFK7ceRCWtIpW+wU/mfJcEXAdoG5Y77
-         T9+i0hp+TL6Uuess52SrlfBh3t4v3rwuiR2OQtUJuTJptHKDibUXLbIZLmSGJIc7ORvu
-         sp4Cn9LOPFe418lStezHZzWmDJ+LRweweIr2GhPCl8pmx1qnpqRz7r9CW5ia9qyyFE4b
-         PbroFhNReGXe0YB5D4hj2uLhwPt/NRNLK0NrVM4AtVk2az4s5rCUxMzBjkYVPgBkIbbh
-         kXcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kitware.com; s=google; t=1796795055; x=1797399855; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fHSHdaHFQ4CYTit6LZ8hUkFSdDt0xhu8Yah8Jv2QvEc=;
-        b=Z0tI+62NEm+LmK1KGQ2JnFJ9P6r1oLZjz+Lml6SqxiogxnjoQPzDt7KP2eYptFqu1E
-         H2hmrr26ig5rum2qiqYhZAnBvJnRRwb7XrPa4UCnR5U9TtU0l4ggg8d7YHgUPKWrqZAI
-         VVnJa/jcQLYewecXPRaYSyJ0/PTKNLX7BQdP4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796795055; x=1797399855;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fHSHdaHFQ4CYTit6LZ8hUkFSdDt0xhu8Yah8Jv2QvEc=;
-        b=rGEpXrMFJjstPm5I9Yu9SPt+xVuYbXOcpMyQrCnftILZ6MjvirK/I1/bW0bNduPuGQ
-         7+NbNr7FuGHBuK2mKGewRiWvt3AeTvs7Xiyegx3bPA1ztXHucbbCOb052Jh69qGO4Ft1
-         NB75e3jfghRTA39jPOJlwSQ8bxeoHkK3RDrtIAvufMPmjxXAuHdBZ0cMfxvovA7gL61c
-         dPBp6BA0mw17uELoMJDFYAR/9EZD2+9+eD7BaXPKofrElYdX0xuAswZdDWEkWjIfKL4w
-         EZ0Heikp8HMUszK64Z12pxQFS4FeZ7HATLoAV9cN1/WzDqYvyrqpTFShDQzZtte/w1eR
-         Xj8w==
-X-Forwarded-Encrypted: i=1; AL+hErGUkjCQMDXa2YNW4G0wAbsH1ohgFvPx00EKxU1mmhiSPzX9GEb7H5MNpkMj2l1XUqCN1aJJa0qX95o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6Q2IYrShVYlwsy/1Dfq3q4pUM8Gj/2UDIhGQGzNVEeXFbq+B8
-	gZwyYL4Js4L7a+rk+01H39OOw9RYJbuWbT+GMjffMV2cfR/OQTgS6xJvUKEE/73MaMrrq3eukoi
-	m2faptZmBhlDCa2RtdcGOJcUBQTd6z3NbMllbMrmv
-X-Gm-Gg: AZFdTZdMUHm1wGfHYyaxpiEC1eYgHx9BGb0SWWq2eyxwL0+mZSml+JUcIs1Xu1F5AfQ
-	qAdZGPgJfaVeoWwVtyG7i0yvlO5fDZ4ml0WsvaCjDwdUVzrI0rifz01y9tip1HrvBjbb1E6nWNc
-	UHO0VmTE74Dz+60zuA1cC4oIN+kKVkJW3uV5lmRcCUqxOXVorDVmZnT3ShjcObuUof6xsgqYmGQ
-	m0ElDVtBQ848ctFQxdMMnaRJ8RdPj3Jttbbdsw9epSQzQY+oDl7JB/a84K3+1wLK+zxmDYA9P2P
-	0Ow6qfJAOO1zqkO9vWtlCHjdpN8KorygoSqk4vwBJ4LFeSrWdB269qmi+4zg76mnxQIyAofH2/T
-	2+egD8yOomkCJ7mK4QT0SJSrrwsEs7tlje+oJ+22+1YWkrT6UCwbvt3Ado6fwITagUKQnbZMDv4
-	4JFiyZbBLuEDvSedNPxuwcAwSh8R13EkJ9U6oC+2D0KEb1Mkp0xx5ajL924Yn34sOgHfwFSnNVn
-	2J+NdkKuHTcwuu/
-X-Received: by 2002:a17:90b:4410:b0:3ab:5832:72af with SMTP id
- 98e67ed59e1d1-3b86f6badc6mr1845394a91.32.1796795054634; Tue, 08 Dec 2026
- 21:44:14 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B696C606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 05:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B696C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
+Received: from H20F120008.autochips.inc (unknown [223.244.89.246])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 704170f44;
+	Wed, 9 Dec 2026 13:47:13 +0800 (GMT+08:00)
+From: Yongchao Wu <yongchao.wu@autochips.com>
+To: Peter Chen <peter.chen@kernel.org>,
+	Pawel Laszczak <pawell@cadence.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Roger Quadros <rogerq@kernel.org>,
+	Frank Li <frank.li@nxp.com>,
+	linux-usb@vger.kernel.org,
+	Yongchao Wu <yongchao.wu@autochips.com>
+Subject: [PATCH v2] usb: cdns3: restore fast OTG timings on power-lost resume
+Date: Wed,  9 Dec 2026 13:47:07 +0800
+Message-ID: <20261209054708.1878244-1-yongchao.wu@autochips.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,102 +54,115 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAPwbRue29D4z2R4bC9HxYM-NXWAuuH9QwGYDpEhS51j8GvoQHw@mail.gmail.com>
-In-Reply-To: <CAPwbRue29D4z2R4bC9HxYM-NXWAuuH9QwGYDpEhS51j8GvoQHw@mail.gmail.com>
-From: Brian Helba <brian.helba@kitware.com>
-Date: Wed, 9 Dec 2026 00:43:36 -0500
-X-Gm-Features: Aa3M54rkhJjoEGKEafI43u1W7k5f89sV-iS2goHg_b8w6B2MmTVsWDPpCHk-4mY
-Message-ID: <CAPwbRufPfXvUzy9qzrf52Jj2gnA3X_MWesDGu0nnh9CZexFQng@mail.gmail.com>
-Subject: usb-ljca: camera behind LJCA bridge gone after resume from hibernation
-To: Lixu Zhang <lixu.zhang@intel.com>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
-	linux-media@vger.kernel.org, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25957730003a8kunm04366c2f6fa54
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQx5OVhlJTB4aSxkYGhkeGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
+	tJQkNDTFVKS0tVS1kG
 
-[Resent as plain text, sorry for the duplicate. The list servers
-rejected the first copy and I'd to get it on the record.]
+cdns_drd_init() sets OTG_CFG_FAST_SIMS (OTG simulate bit 0) on CDNS3
+v0/v1, which reduces OTG timings, and cdns_power_is_lost() uses the same
+bit as a power-loss marker. After power loss the bit is never set again,
+so role switching becomes slow and every later resume is treated as
+power-lost.
 
-Hello,
+Set the bit again in cdns_resume() when power loss is detected, to keep
+the controller in the same state as after cdns_drd_init(). Clear it if
+recovery fails, so the next resume still detects the power loss.
 
-The built-in camera on my Dell XPS 13 Plus 9320 (Alder Lake, BIOS
-2.30.0) is gone after every resume from hibernation. The sensor is an
-ov01a10 on IPU6 with IVSC; its I2C, GPIO and SPI go through the Intel
-LJCA USB bridge (8086:0b63, "MCHP" / "USB Bridge", bcdDevice 10.01).
-The kernel is 7.3.8-1-cachyos, a CachyOS distribution build
-(Arch-based, clang). I saw the same on 7.2.x and have not tried a
-vanilla build.
+Fixes: 2cf2581cd229 ("usb: cdns3: add power lost support for system resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
+---
+Changes in v2:
+- Clear OTG_CFG_FAST_SIMS again if power-loss recovery fails, so the
+  next resume still detects power loss (Sashiko AI review)
+- Move the simulate register access into drd.c helpers
 
-Every S4 resume for which I have logs has done this. A recent incident
-followed a plain hibernate from a running desktop with about two
-minutes in S4. Dozens of suspend-to-idle cycles never show a problem.
-I did not check hibernate resumes before August, so I cannot say
-whether this is a regression. A reboot brings the camera back, and I
-have not tried anything short of that (no unbind/rebind, no module
-reload).
+ drivers/usb/cdns3/core.c | 11 +++++++++--
+ drivers/usb/cdns3/drd.c  | 17 +++++++++++++++++
+ drivers/usb/cdns3/drd.h  |  2 ++
+ 3 files changed, 28 insertions(+), 2 deletions(-)
 
-To reproduce: hibernate from a desktop with a working camera and
-resume. libcamera then reports "No sensor found for /dev/media1".
+diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
+index 0c455a46a8..88b509d23a 100644
+--- a/drivers/usb/cdns3/core.c
++++ b/drivers/usb/cdns3/core.c
+@@ -512,12 +512,14 @@ int cdns_resume(struct cdns *cdns)
+ 	int ret = 0;
+ 
+ 	if (power_lost) {
++		cdns_set_fast_sims(cdns);
++
+ 		if (!cdns->role_sw) {
+ 			real_role = cdns_hw_role_state_machine(cdns);
+ 			if (real_role != cdns->role) {
+ 				ret = cdns_hw_role_switch(cdns);
+ 				if (ret)
+-					return ret;
++					goto err_power_lost;
+ 				role_changed = true;
+ 			}
+ 		}
+@@ -529,7 +531,7 @@ int cdns_resume(struct cdns *cdns)
+ 				ret = cdns_drd_gadget_on(cdns);
+ 
+ 			if (ret)
+-				return ret;
++				goto err_power_lost;
+ 		}
+ 	}
+ 
+@@ -537,6 +539,11 @@ int cdns_resume(struct cdns *cdns)
+ 		cdns->roles[cdns->role]->resume(cdns, power_lost);
+ 
+ 	return 0;
++
++err_power_lost:
++	/* Keep power loss detectable so the next resume retries recovery */
++	cdns_clear_fast_sims(cdns);
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(cdns_resume);
+ 
+diff --git a/drivers/usb/cdns3/drd.c b/drivers/usb/cdns3/drd.c
+index 42f13757d9..a829b90238 100644
+--- a/drivers/usb/cdns3/drd.c
++++ b/drivers/usb/cdns3/drd.c
+@@ -547,3 +547,20 @@ bool cdns_power_is_lost(struct cdns *cdns)
+ 	return false;
+ }
+ EXPORT_SYMBOL_GPL(cdns_power_is_lost);
++
++/* OTG_CFG_FAST_SIMS, also used as power-loss marker by cdns_power_is_lost() */
++void cdns_set_fast_sims(struct cdns *cdns)
++{
++	if (cdns->version == CDNS3_CONTROLLER_V0)
++		writel(1, &cdns->otg_v0_regs->simulate);
++	else if (cdns->version == CDNS3_CONTROLLER_V1)
++		writel(1, &cdns->otg_v1_regs->simulate);
++}
++
++void cdns_clear_fast_sims(struct cdns *cdns)
++{
++	if (cdns->version == CDNS3_CONTROLLER_V0)
++		writel(0, &cdns->otg_v0_regs->simulate);
++	else if (cdns->version == CDNS3_CONTROLLER_V1)
++		writel(0, &cdns->otg_v1_regs->simulate);
++}
+diff --git a/drivers/usb/cdns3/drd.h b/drivers/usb/cdns3/drd.h
+index 1e2aee14d6..4a8ef3ef03 100644
+--- a/drivers/usb/cdns3/drd.h
++++ b/drivers/usb/cdns3/drd.h
+@@ -223,4 +223,6 @@ void cdns_drd_gadget_off(struct cdns *cdns);
+ int cdns_drd_host_on(struct cdns *cdns);
+ void cdns_drd_host_off(struct cdns *cdns);
+ bool cdns_power_is_lost(struct cdns *cdns);
++void cdns_set_fast_sims(struct cdns *cdns);
++void cdns_clear_fast_sims(struct cdns *cdns);
+ #endif /* __LINUX_CDNS3_DRD */
+-- 
+2.43.0
 
-Here's a journal from a recent resume, with relevant lines only
-(hostname removed; I think the identical timestamps are journald
-catching up after the thaw):
-
-  2026-10-29T02:07:33-04:00 kernel: usb 3-8: WARN: invalid context
-state for evaluate context command.
-  2026-10-29T02:07:33-04:00 kernel: usb 3-8: reset full-speed USB
-device number 3 using xhci_hcd
-  2026-10-29T02:07:33-04:00 kernel: usb 3-9: WARN: invalid context
-state for evaluate context command.
-  2026-10-29T02:07:33-04:00 kernel: gpio_ljca usb_ljca.ljca-gpio.0:
-set value failed offset: 1 val: 0 ret: -19
-  2026-10-29T02:07:33-04:00 kernel: usb 3-9: reset full-speed USB
-device number 5 using xhci_hcd
-  2026-10-29T02:07:33-04:00 kernel: usb 3-10: WARN: invalid context
-state for evaluate context command.
-  2026-10-29T02:07:33-04:00 kernel: usb 3-10: reset full-speed USB
-device number 8 using xhci_hcd
-  2026-10-29T02:07:33-04:00 kernel: vsc-tp spi-INTC1094:00: wakeup
-firmware failed ret: -110
-  2026-10-29T02:07:33-04:00 kernel: gpio_ljca usb_ljca.ljca-gpio.0:
-set value failed offset: 1 val: 1 ret: -19
-  2026-10-29T02:07:33-04:00 kernel: gpio_ljca usb_ljca.ljca-gpio.0:
-set value failed offset: 0 val: 0 ret: -19
-  2026-10-29T02:07:33-04:00 kernel: gpio_ljca usb_ljca.ljca-gpio.0:
-set value failed offset: 0 val: 1 ret: -19
-  2026-10-29T02:07:33-04:00 kernel: gpio_ljca usb_ljca.ljca-gpio.0:
-set value failed offset: 1 val: 1 ret: -19
-  2026-10-29T02:07:34-04:00 kernel: intel_vsc intel_vsc: silicon
-stepping version is 0:2
-  2026-10-29T02:07:44-04:00 kernel: ivsc_csi
-intel_vsc-92335fcf-3203-4472-af93-7b4453ac29da: mei-csi probed without
-device fwnode!
-
-Devices usb 3-9 and 3-10 are other internal devices; they got the same
-warning and reset at that resume.
-
-In sysfs afterwards, usb 3-8 is present and bound, and
-usb_ljca.ljca-gpio.0, ljca-i2c.0, ljca-i2c.1 and ljca-spi.0 are
-present and bound to gpio_ljca, i2c_ljca and spi_ljca. spi-INTC1094:00
-is bound to vsc-tp. All five intel_vsc-<uuid> mei client devices have
-no driver, i2c-OVTI01A0:00 has no driver, and /dev/media1 (intel-ipu6)
-lists only the "Intel IPU6 ISYS Capture N" entities.
-
-What I can see in the source (v7.3, unchanged in mainline as of
-2026-12-08): usb-ljca has .suspend and .resume but no .reset_resume,
-and ljca_disconnect() deletes the auxiliary devices. vsc-tp registers
-the intel_vsc platform device in probe and unregisters it in remove.
-mei_csi_probe() calls ipu_bridge_init() and then fails with -ENXIO and
-the message above if the client device has no fwnode.
-ipu_bridge_init() returns 0 at once when
-ipu_bridge_check_fwnode_graph() already passes; when it does run, it
-attaches the IVSC software node to the mei_csi client device present
-at that time. Commit 9b5e045029d8 ("mei: vsc: Don't stop/restart mei
-device during system suspend/resume") describes a re-created mei csi
-client losing its software node, for the suspend case. Whether
-usb-ljca really gets unbound and rebound here I have not confirmed;
-the log and the sysfs state fit it.
-
-I'm happy to test patches on the machine in question.
-
-Regards,
-Brian
