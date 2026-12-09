@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796801577;
-	b=YgEUr0qIdUOA57PqWXWjKxsP6N62ANGV7z+bJliwJxnuKSOsAQzduQBEdjMihKJV6xVM
-	 h9Slg1hjSa7P6HXt5JcAyVaoUBPH6dcsZLBrWtCqD/BWZMbkcLmVBk+hJwbGMzlmaqDfF
-	 9scxIXdh6k+fG6HVIJqWQSHPLMLfQIsY6LyvrZu7HA7HyNoT95kQIaN+YDbPNYGnyfHdl
-	 Kk6IcZnhmVcCkqhGT1Rj51Hk94z7Cy/dMgwR7CoUsCkh13hueNwROoojaSudRCaR3dG81
-	 OrkpQ2iRjiwH5mwC5adCrHPfjqln5YDFAM7eUhEchkm/d4iIeEqfSkMpUimzqxljvdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801577;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796801860;
+	b=JyYcr+QFqOaEcSyk29DkMp3SMbaUg213Xv20MMrqdmDOigh1fa7mcHcBNnDF6nphXZi0
+	 9dPpqSf/4sLWrytPOTt3wfU8uAxpWhneK1ZuJAD61FML/BOCNYaxn+eIaq6L3ADmIhWM1
+	 GS2/YKLKASH2s2Qr2pg+tCichsKM4CbyD0lQRriJ5pKac5DzcD3orfhE6UMl9PsdnKvQI
+	 rWs5777yxrmJK/tl+9Ief3xqJ5vXtH/ZNXWL836iHBUmtzFSCvztNtQeHAc98we88npRR
+	 fTCqgq+lT7nTjZKMi80qYhINoaJUSQwwD9ylVhXdsddt8AmI3uo1vovnB8eAsgqzaSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801860;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SMtTu/os1Plr+Pi1R34CYPBwGuhELlb4Fa+rZA1fga8=;
-	b=Rmf6hV/zOTE0TcLwtlhDXEZOtyLP1+74UzL/s/YjPYs41yWYimbMaxf6K5MtA0d0kqv0
-	 hJeNTz4X8ThXS8w/yA3N54Jd8PABb3bmRucW0jbQuFGtrbcel/2vJ6qIhDn5eA8oDp1Cy
-	 kNO57NxOQlnCGNY9BiNf5L1K7CpE9os98hPauzKmfaMRPNr26z4LeUifjHGoGEmRYFZgf
-	 li7mCtlKMO5f9rLF9kzs60eELiDueC54ZzbE1rtyqccno8aIQUrvmqfOaknK3AqGphtVo
-	 xvEi750+oLZOwqS+NQWI6AJ24k3yekvOKIVxpM8QEISawVLwOGe+hfagQ4hEyU5l2kQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
+	bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
+	b=GEwAHe8vv6Fh23Y8CQDqdLEXZgLwYXdHH3fpM6/MVYggQcYBFENWF0SZ7F/pEi0myYVz
+	 2esmXnN/ZkbspVy3W6qJMr6DyoHXNuOaGfHPHB/eLD68qXBHTUhVx4A8N21kYdiEVH6W0
+	 IfjrXetplrcheTFGrFmc0enkgJuMOUZaYjFrHurLZrxjFYgfpuYA8N/sGXR88TdQjpxH9
+	 7BA1CcpGtAGCUiNs65w13DZL6QmG7NCU7cKc7miEzaXdXbEXf3Z8wVT4VGHio3/cS0qK7
+	 VeWFjPHRIq8MPC2czqvjwQkDk3WsOpJ1rvDY5h7PG1lI+pWKDt++tWxgfL2a7OmBCUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPTzbCUb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNs3Ie0v;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4A5606A32D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 07:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4A5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9296606A32D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 07:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9296606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPTzbCUb
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386d1859e1cso599820eec.0
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 23:32:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796801576; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n9dwAHz89Wo23aMeQjg40iKbaI2qrHplp7xTpFH2qU0djPDBH/R/HtCQIjoTyancCt
-         ucQb+gk4k3I38FLFNVNHHoFn2fJJ4Ws1k/QUF4uj+BrdpVXNpJMjQ5460Js8ngDBaH3C
-         TzSaVjdmDtgFkRpzqEBfOucQ7vDyLerwaFzjCAneP2BKhgSiRGb7I8MPryLHnvYaRjch
-         ffsIvIRRtWYbMVA0kbV5E+DOoPhmYvGKwu9ywhh1Yxl59g/MKsbSqDj3lFM3aJ+tMS9v
-         V4oxbl56ja7uzZgnZNdt8RHsHXOEu/ih6aCcxNKoi372VMZp6amA/3y+EjbBvYyXmbWj
-         GiHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SMtTu/os1Plr+Pi1R34CYPBwGuhELlb4Fa+rZA1fga8=;
-        fh=wrS0zlbuDdhhUoi/dVYmGAPPmq8iJ2zELuCR60U//Ew=;
-        b=JFqFLI+iIoIeERRhiLb6ebrQvlzzwauqKfewD5PMt/QH0KSET0GjaTU0MPBt5pWvuT
-         rXndzkrDfS38k1aBfk5A1GMNSIXreXhp2sYzErekIvfsuAPwakHrBKsCdjSlz5RD4Lzw
-         p1DlvmYbkIAeSS1aYbT5Icl9ZXugBqcrKk0oaTD7wOVHJdWVA8zxjOxnCP4kQ4b+K6EH
-         w9vdkYGYVHrxC09MYEC1zoWSfe2b7W9m2e0rMTpr5gqNFVriyrtEeZZWF3T2ezyg1eJI
-         9zBPhhDkOtClBMCsrb9GKlBlTbREzOYBrgMIUWGRFBcGfnfpzSjdJDGrSUdywcBnTSwB
-         gc6g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNs3Ie0v
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cd69954c755so323004a12.3
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 23:37:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796801576; x=1797406376; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796801859; x=1797406659; darn=vger.kernel.org;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SMtTu/os1Plr+Pi1R34CYPBwGuhELlb4Fa+rZA1fga8=;
-        b=YPTzbCUbXzg1MJ71+yhXkaROOkWm86aP2QwhdZ/757lXjZh6sMVy53iSlKZmZpiEL0
-         DCvztQ6oV8csAC8ubmTPn2rQaduZW7Wdzc2UIRcv+QUjkUu698VnqQJgRlYQ7M7gwVZ+
-         tOhIESDm5v+L+fy+wKwrnkWQsYJ6r1Drr/c9LK87UTf7vrlr+7QDTomGlpaBuIe0CvXy
-         ZZavgqnHKSQWbXt2z2Qjx50rNZcPbz0oLOFw5hAenMGOb1uKbcoZK+3t5KJ9/hGe52N+
-         x83BjHYBjNkCi/RIKLGpytzXtUxvYApMVN1D3lGFGxfTNUpB9v/2H2THan7cYHMNLCVd
-         oGPQ==
+        bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
+        b=rNs3Ie0vaCM+NGWBQ2xzjoxYiimZTfsLwQ8MiBSWBA4rRdpOZIJfoi4LUJ9+3L2EYa
+         gj8Xl8k0s1PFoA44A0r8nBiCxosdo1O7BjoWKCNCmtzi8Cm44deKvpwsLkGTpNRzY6rc
+         B53ePOVkR1y6f8hHl95p+57tFlDEk2jy9CJFjzCyxKCWoY/SM6C2wgiXKfs4iVC8xVCW
+         1ZWaCWvKST36dIxGXjRoe3bFD9MeqewXIRFYyudxXHOeVI47aSLw7Q8wMc0+ZzYZ1xfb
+         5EanMpSNKVGtIlQxsat4wW1QyVHRmsf6kAte0D4iYCkQvwYG7c5SOI0+rvMHFqzFIDZa
+         4X2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801576; x=1797406376;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796801859; x=1797406659;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SMtTu/os1Plr+Pi1R34CYPBwGuhELlb4Fa+rZA1fga8=;
-        b=LKBfl67yFLrb0IxJ6cJUGRBD5e9wY/OZjRjvshrrgivld18dnePQKB+eC3aXm0JFOv
-         8id6wtMcfEn+q9N/IKxHSoMguc2N1heA/duJcDEei4L8pQaeOPz8+plHZ+qCAE2NDSLm
-         qNOdhbjhCVJ+erKTQKY4+Izq3Ipe3GEL/pZh2UV+zrMOrOmg8OrHUqX6LRD5QFHAaPKZ
-         PQwMzLEIltjO2hqlNq4lq/eNuVxP9sAzIsSZ2yu3yp/CKYBNbhjPIy0uEVx4GlgviXDD
-         KBT10AmQpmletEAb0gYKnehYPFysxRjDT6x2BNwTGC76/TubaLYwmEVOGJTsinI3zm8m
-         lYlA==
-X-Forwarded-Encrypted: i=1; AL+hErEUD37wUa3QHXpn+tfyDPqCHJEzEOcGD42e4yuq6TrOvQQyAJ+ECDEQWckonbiSNeKrzRGduQMpldg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRGcN1bU4v5aUalfMP0HJvQNC5+MROCQH1OMgSWauhA184KOMy
-	gSDPuHn1BOGqORdeLGwB8rXknCZU2IbzHrfPnPzDYQ45NIiSEppgjEhkFiW4G5sl5aBogyMuxWU
-	YYAzidHF5JeJbcb/ppM9/xr3eEGzxy+SJqI6NoqE=
-X-Gm-Gg: AZFdTZc8iyAgzM0xEh0TohUBuf5ImuHuaQbK/MZLWLOFodx00a6EG22BH+nhd94Cie3
-	/B7g6URLXIjxFy0UJLwN/W311My/Ig4ankTEZ9ia3+Pd9k77ocNZt/GbznBgep6x7/tzQMu9MZH
-	ONL14hsglH8duM2oob0zgAG0iYtAklS7HYSGmGJNx5Sd2Jb6m6LXctkYQJJ4YT2/KVnn+i5fK2t
-	wLMpGOZKcAUQGsAGN2nipIh72rNEfGIcLRf9JwPAPTQ6mzgNYnXJtQcPbmXiirRU35cCtfH2go6
-	3G9mMlaIA/G0o6vcOlJvbFui0inHrn1ONYG35W2wJcqGMAa5ZF1UlHtljei3U2oOK2efXxX3BV0
-	OFoxy5rNgU3h4BEqZiKVQsmA4MBAiCf/LipP/SQ==
-X-Received: by 2002:a05:693c:40da:b0:381:761b:f335 with SMTP id
- 5a478bee46e88-389bc35a914mr1935823eec.6.1796801575618; Tue, 08 Dec 2026
- 23:32:55 -0800 (PST)
+        bh=cL3oOCzYSQ477GBeWQKA4ltrk13gm0HLfzyU4CsTfaw=;
+        b=NY3F25YWVDCKcxr2IMcU2Nn203k9vg/Efsy3KyRHNgCt29QW5aCaiQE6WOJRtAaFCU
+         5FbNWrSIhWaBESQC2sSVe7kOtmEAUUIjXn3QITuy+I1QqQgHdZsGrcsCD6Ak/2SWyAEQ
+         eiaVLZJ+avgKdDrxCkj5dtAOjAnihsIg37LrMMxahQNc86YC8rtSPBllCDK4WUwEOtAT
+         ZloryWQ6YHst7Zl33UA+JcHrJRGl732hyW3A+twhnqw7x+JTwXML8oCZVHvnUDQRypdW
+         ZeXgNun+kOtVFCh2jyuHduuvRz0zRoXO+umCrmpX5aYVgrcSqZ6t6k6uFH0JgRTnDuZ9
+         vz4w==
+X-Forwarded-Encrypted: i=1; AL+hErHQLOu2EZF0i81rlddhqQZnTu62ibyEctpUUJnDNVfEfEyIRH9ueweDs1DV6lH32Iuazne5brWThvM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Djp9MupLDCdSXYjlZIDOXTD58TaX/AFjPZwL7xXtK7mL4437T
+	dPTwBkhD9pEaUOh8v8Vo+Csz6jvihmDD/Vz/J1G7AwYBk5BQACRHpUKvBkNVmCdolvWE
+X-Gm-Gg: AZFdTZe0VBCkO52YFTg9zyifaSO4pwP9uK6kFiCj42hL/QRnMD9EDUhLHjXxsIr189e
+	xR1/OwHdA2UQpZhA8vDp1R8ur3ZjxlsgVD6J8RRoFJv/FYgR2xq9z9lRyVxYeq/0Hp5vsVhOBZg
+	x+v98QttpeeGKS7neLlj9RKhpLoJ6KgYoHjDfkzg8WouKmcwINbH6Wf0lDY8M+RW5dufnzE34IR
+	gAvNO9gDiqMNaKJvvcy0BMdvhoVbe/gMqVg+a6oto4+H8QdX6Yrl3U0psx0V2dEiQXMnhJgMGzi
+	2Rljhcqp+dkWW/RWs8kokuwZni7GJX/ybRCleIajrYA4zKp4dIKmIfRN6vHXoe/fWZ1gZS6fy7h
+	WM1DUUXXVUpAaZMK8WCjUra4puCagAT5O+Fv83hwQvsFhPgLoH8ozPW98w/LjIaTHuf+IhiU2ci
+	9UfBhOxg5GSnWKGEN30QzRclhAImrYR8A+hYCKcVUj4E043nuQP7BQ9OlpueUYBVdPqDE5RbuhZ
+	uvdeaQlmlmkW0FQrP/2pTa2etBKRKlSWXOu+F/50lwNj7QF2HrbwARoNxiHGELBS6cF8vIH96wm
+	hxUiX8gdhnuWRb3NEbvuA2Qd8qYjNJAtAh2zEyr2rO0IpcimjsadtFR/aE7zzhx2rVCKh2wJHzm
+	ckHrqoCpL
+X-Received: by 2002:a05:6a21:7d0b:b0:41b:3e36:6179 with SMTP id adf61e73a8af0-41c5a710d81mr2142559637.23.1796801858860;
+        Tue, 08 Dec 2026 23:37:38 -0800 (PST)
+Received: from [127.0.0.1] (ec2-54-184-168-44.us-west-2.compute.amazonaws.com. [54.184.168.44])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17949c806sm270073a12.18.2026.12.08.23.37.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:37:38 -0800 (PST)
+From: Ibrahim Zain <zeroxjacks@gmail.com>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 6.12.y] Backport request:
+ de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ("usb: gadget: f_tcm: Track BOT
+ command kref")
+Date: Wed, 09 Dec 2026 09:37:38 +0200
+Message-ID: <179680185802.1191.7296202344396469524@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,72 +100,52 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-codex-dwc3-soft-connect-v1-1-c939058c4294@gmail.com>
-In-Reply-To: <20261209-codex-dwc3-soft-connect-v1-1-c939058c4294@gmail.com>
-From: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-Date: Wed, 9 Dec 2026 15:32:44 +0800
-X-Gm-Features: Aa3M54oPROfqRRSbbiYRuMBi5Iz2F2yd-D-xDRN5_Rejq0SzA_zRuFStb4a7VH4
-Message-ID: <CAHyv5+=xHmnPDB2_zVMB5kS6HUeMgKn7LSsAFoyyJMTb_tWF5w@mail.gmail.com>
-Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft connect
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To:
+ <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
+References:
+ <CAH+LAqQKAp2sex4F2CBb2S00Cwgkkhp+PPLknv2Aj-+5LL5gTw@mail.gmail.com>
+ <2026-12-08-1-daily-reply-0002@kernel.org>
 
-There is a slight issue with the format of this email. I have CC'd
-myself, and I will withdraw it and resubmit it
+A measured note on the impact of the backport requested in this thread.
 
-Stephen Eta Zhou <stephen.eta.zhou@gmail.com> =E4=BA=8E2026=E5=B9=B412=E6=
-=9C=889=E6=97=A5=E5=91=A8=E4=B8=89 15:27=E5=86=99=E9=81=93=EF=BC=9A
->
-> Occasionally, EP0 initialization may fail, but the subsequent process doe=
-s
-> not check whether the EP0 OUT and EP0 IN endpoints are actually enabled i=
-n
-> the DALEPENA register.  As a result, the DWC3 controller may still enter
-> the running state even though EP0 is not properly enabled, preventing the
-> host from completing USB enumeration.  In some cases, retrying the soft
-> connect can successfully initialize the endpoints.
->
-> This change adds an error check to abort the process and return the error
-> to the upper layer if EP0 initialization fails, allowing the upper layer
-> to take further recovery measures.
->
-> Signed-off-by: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-> ---
->  drivers/usb/dwc3/gadget.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-> index c7d82a2550f5..1d2df8808c80 100644
-> --- a/drivers/usb/dwc3/gadget.c
-> +++ b/drivers/usb/dwc3/gadget.c
-> @@ -2843,7 +2843,16 @@ static int dwc3_gadget_soft_connect(struct dwc3 *d=
-wc)
->                 return ret;
->
->         dwc3_event_buffers_setup(dwc);
-> -       __dwc3_gadget_start(dwc);
-> +
-> +       /*
-> +        * The controller can leave the halted state with EP0 still disab=
-led.
-> +        * Propagate the setup error before setting Run/Stop, as the host
-> +        * cannot enumerate the device without EP0.
-> +        */
-> +       ret =3D __dwc3_gadget_start(dwc);
-> +       if (ret)
-> +               return ret;
-> +
->         return dwc3_gadget_run_stop(dwc, true);
->  }
->
->
-> ---
-> base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
-> change-id: 20261209-codex-dwc3-soft-connect-be4ae053e121
->
-> Best regards,
-> --
-> Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
->
+Reproduction: vanilla linux-6.12.y at 9d1a0a88d90a (6.12.121), dummy_hcd link,
+in-kernel usb-storage as the host, KASAN build. The allocation is in
+usbg_send_read_response(), the free in usbg_release_cmd() reached from
+target_put_sess_cmd() in target_complete_ok_work(), and the copy out of the
+freed buffer happens later in dummy_timer while the IN request still points at
+it.
+
+What the host actually receives, same tree built without KASAN so that the freed
+object can be reused:
+
+- 2000 READ(10) commands of one 512-byte block, with a second block carrying a
+  known pattern as a control: 1969 of the 2000 responses carried bytes that did
+  not come from the backing store. The pattern block came back with the file's
+  own bytes in place from offset 16 onward, which shows the data phase had
+  copied the file's data and that the buffer was overwritten afterwards.
+
+- With the device side keeping 512-byte objects allocated in the same slab (a
+  user key: 24 bytes of kernel header and 488 bytes of payload we control) and
+  20000 reads: 2435 responses returned one of those objects whole, the first hit
+  on the second read. The host received 24 bytes of kernel header followed by
+  488 bytes the device side had written.
+
+- On the KASAN build, where the quarantine prevents reuse, 1979 of 2000 reads
+  still returned 8 to 16 bytes of post-free bookkeeping in place of the first
+  bytes of the data, including a direct-map heap address.
+
+- Control, the same tree with only this patch applied: the pattern block came
+  back byte for byte and all 2000 reads returned the file's zeros, with no
+  foreign bytes at all.
+
+So a host, which is the side that drives a device in gadget mode, can read
+memory the device never sent: allocator bookkeeping and a heap address on every
+read, and whole objects it can shape when the device-side heap is arranged for
+it. Whether that is enough to go beyond disclosure depends on what else the host
+can arrange on the device, which I have not measured.
+
+Nothing about the patch or its applicability changes; this is impact evidence
+for the request already queued for 6.12, 6.6 and 6.1.
+
+Thanks,
+Ibrahim Zain <zeroxjacks@gmail.com>
