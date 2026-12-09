@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831347;
-	b=o9oe0klm0/B9VhVEB9LM37rrcsQlk3V9dWsJy/Bm0MlCAnwPQHUKuojfLtZ3I1x14Qvh
-	 CVi+ve7Vw2yv1O9lqfVowV6o1J8Mjlcj/2gV8YWva2e+T9SohY1do3Eg+1nfepph7ecSG
-	 G74L9otF9o0Z3sBD7HOmPKTc9NvYc3Zp6k2oGEV3UAjrxCBLdfTVeQPseGomxIHp63iq5
-	 MLM32HcFJHweaofFZbOYucLtfmS6qY6hF+Y856G8S+ntUqg6vyFGbvoqGQ+tC4O5QfQAZ
-	 3/vjN0S5qeIvfffrocEDTt6t8FQy99+qzKdhulCsJHNGJkjGJ+/7GcDihE4y95CDBUw==
+	t=1796831358;
+	b=1Eqq2C6rvs10rx0ZKTtI9vxKPmS5eQW5RcKiXlnpwKxlQnEs25cLPHZlW0otJcTaEtjU
+	 /xJjt7FnLJpTYgr+lA50QEr4ZwvwePp1Udr+gUNNOSdZhIXjjl5+uy9xUaxH8a9KaLh1Z
+	 HMitT97rNtbdN8YyQ2c2K3u18ew1z9/ewKPfX/PpDFu8GxagDl/Lo07IGDaaz2gfOjK95
+	 HmSaJj0WxcQY5sr5dka655xonGCbl/Lu0yF3kmGkONeBMJ9q/ic55u6Xnv3tCl7fkSESt
+	 jElfg/RC5u3NceU3vcoXp1GJNXH3RLc1fd0uhPGUq80OGBCovtJjx7puK/sJR8g+ijA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831358;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JvaiaBTfm6WKNMASWWky7LeYlcRKNnl22LSVdYejrL4=;
-	b=XI6QPuvSKvPEYZRPTFkl88zn6Z2XpUOuaI/NT9PwzXhAhJ3ZHkFTW3FAGwSvv1xH4HFK
-	 Zv6JELf6luxKHdrsCUQPRRuX4fNB/eSXW9B/rtBG6revziFzRdvanTvkLghjcbhFkRE+E
-	 nTAli3Fz619KevlNjkaZ5asrPxLXx6q5O4n1TEQSPu04FBM7/q7qopPH1ParqMG6qjegP
-	 /UClWkx2fICBw/O9dFHw3JTV3CEZ5KEgCo+Dy3on5EdhVePBIkhefF/9fULZLi+bHhPWn
-	 WiGiipIbTW4r34tt0kdU5RSI1/Q74sgf1ZHgFj2W2WTa2fV7Xj7CyqCpvSLXnxTufEA==
+	bh=GXLfBpj1FSH/F5WTXqr+yPMjfQtG9etSX8dqw3FHkTw=;
+	b=N4BJrJhgkX6adxiouB1ewenI6tK7AAKTYtTpHrpYwupGLKw8kD4OJcs19oRxFXZ9Z61y
+	 co1F/ZRRr3gK4G6aITLJCv7QXU2GNveEimdHvR30/gpHiKSLPi3LNDjWm2nlLqTje5JbR
+	 IJDKZQ+FNbn363zyzVm9FrfpEH8fcLIC+9VLPflbQF0FEm1uveMav0DooXqzIJjzYMhrn
+	 u68ygMkQfbfUcSFtjB1IX8wsVpVEztp9+OWy9G+jYtRVdh/Ckbk3N6Cpl2UIvlyUO4yq1
+	 Sr3ly6cL6BC5GjvLKZjrEfmWiZLuFu9BkIJUyy3OSMdNbUOgsJ2AjvQwK5cbIcllZmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLo43WP8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8ueOrjr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859B0606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 15:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C680A606A335
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 15:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLo43WP8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D481F0092B;
-	Wed,  9 Dec 2026 15:49:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8ueOrjr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A591F00936;
+	Wed,  9 Dec 2026 15:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831347;
-	bh=JvaiaBTfm6WKNMASWWky7LeYlcRKNnl22LSVdYejrL4=;
+	s=k20260515; t=1796831358;
+	bh=GXLfBpj1FSH/F5WTXqr+yPMjfQtG9etSX8dqw3FHkTw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aLo43WP8fBSkUWidm0bdUuuHJvbI2r7FSfTaaJriulm4lCMCMiiFRPtKQ9HLVFQF4
-	 EKaOh5KBeWDKsiNRAuna+OFNOUcMP0cgFuw96Jiqbmx7EKwlscmswPDcGg6hTXNqrM
-	 5aD+zyaojjr9MDlHpjcZOB7z/awSDZMKsLSXx+Sm4hfVGmQdowpZeGHLa02pdVTJBl
-	 OD70vEoqaOVCP3roJmMiw9N96Alry7whoone3aphD3ddDnL7ADrgLHmDdDf58thgSQ
-	 wm4hiN+3Iswn5irlDPA5DY0wSsfpYQiRRNfu1LRrmcweKOtX8zqiH1BaGvsXvagK2K
-	 9aX34NlicKrbQ==
-Message-ID: <sashiko-outbox-259096@kernel.org>
+	b=G8ueOrjrYwQJ9oEh3mjAt8/9A26F+xLcOVK7jvKN3gayEZsJ1vIGWWp911L78z4yb
+	 W+Gkv/y3A9OPOqr0UCNn2+RRnEyyWGmyVvK7u6U4s0whmSD4MuAx99B4A/Q5jYoSsX
+	 VFesoKiS9c9bXjhRwrCaq22kP8l4hXRMnx2erD2C9HfBf3ZqU0Fqj8Z+KHyc9SBiJc
+	 R9eUQeme57EvqJda6bYhiI6EqFlY8ZezHCmr+jMr5+BgeSu7K0nSKZosCGHY47GMQ1
+	 5rzxBpVoXbJiriyV97pTqr2vd1SJY25cRdGv5zy/VhVFapJFgvG6gvoV2zW5OdlVC9
+	 2wH2BD8EzXHYA==
+Message-ID: <sashiko-outbox-259097@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 08/14] usb: dwc2: fix resume with retained internal
- power-down
+Subject: Re: [PATCH v8 05/14] usb: dwc2: hcd: fix possible successive vbus
+ supply enables
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-8-d8faa41e00f2@foss.st.com>
+In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-5-d8faa41e00f2@foss.st.com>
 References: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
- <20261209-dwc2-low-power-fixes-stm32-v8-8-d8faa41e00f2@foss.st.com>
+ <20261209-dwc2-low-power-fixes-stm32-v8-5-d8faa41e00f2@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,131 +61,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:49:06 +0000
+Date: Wed, 09 Dec 2026 15:49:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: dwc2: missing dwc2_in_power_down() check in dwc2_suspend()
-- [Medium] usb: dwc2: unlocked power-down check in dwc2_resume() races
-  with IRQ handler
-- [Medium] usb: dwc2: unpaired dwc2_drd_suspend() on retained power-down
-  resume
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc2: VBUS/HPRT0_PWR desync race in
+  dwc2_hcd_hub_control()
 --
 
-commit d699eb9976360b952d96e9a3225dbaaa7b10fc1d
+commit 17fa0ac296968452f7f62da076f8078eb4f1b049
 Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-usb: dwc2: fix resume with retained internal power-down
+usb: dwc2: hcd: fix possible successive vbus supply enables
 
-This commit adds dwc2_in_power_down() to check whether the controller is
-still in hibernation or partial power-down and returns early in
-dwc2_resume() before the GUSBCFG TOUTCAL canary check.
+This commit adds a mutex-protected vbus_supply_enabled flag to
+dwc2_vbus_supply_init() and dwc2_vbus_supply_exit() to keep external VBUS
+regulator calls balanced, and removes the HPRT0_PWR checks before
+dwc2_vbus_supply_exit() in dwc2_hcd_hub_control() and _dwc2_hcd_stop().
 
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index 1476dcdf259d5..832fea9eb6e55 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
-> @@ -91,6 +91,18 @@ static int dwc2_get_dr_mode(struct dwc2_hsotg *hsotg)
->  	return 0;
->  }
-> =20
-> +static bool dwc2_in_power_down(struct dwc2_hsotg *hsotg)
-> +{
-> +	if (hsotg->hibernated &&
-> +	    (dwc2_readl(hsotg, GPWRDN) &
-> +	     (GPWRDN_PWRDNSWTCH | GPWRDN_PWRDNCLMP)))
-> +		return true;
-> +
-> +	return hsotg->in_ppd &&
-> +	       (dwc2_readl(hsotg, PCGCTL) &
-> +		(PCGCTL_RSTPDWNMODULE | PCGCTL_PWRCLMP));
-> +}
-> +
->  static int __dwc2_lowlevel_hw_enable(struct dwc2_hsotg *hsotg)
->  {
->  	struct platform_device *pdev =3D to_platform_device(hsotg->dev);
+> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
+> index fc5eaff5b6eb6..1d4990fc2b53e 100644
+> --- a/drivers/usb/dwc2/hcd.c
+> +++ b/drivers/usb/dwc2/hcd.c
 
 [ ... ]
 
-> @@ -743,6 +755,10 @@ static int __maybe_unused dwc2_resume(struct device =
-*dev)
->  	}
->  	dwc2->phy_off_for_suspend =3D false;
+> @@ -3448,11 +3462,9 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg =
+*hsotg, u16 typereq,
+>  			dev_dbg(hsotg->dev,
+>  				"ClearPortFeature USB_PORT_FEAT_POWER\n");
+>  			hprt0 =3D dwc2_read_hprt0(hsotg);
+> -			pwr =3D hprt0 & HPRT0_PWR;
+>  			hprt0 &=3D ~HPRT0_PWR;
+>  			dwc2_writel(hsotg, hprt0, HPRT0);
+> -			if (pwr)
+> -				dwc2_vbus_supply_exit(hsotg);
+> +			dwc2_vbus_supply_exit(hsotg);
+>  			break;
 > =20
-> +	/* Leave retained power-down state to the normal USB resume paths. */
-> +	if (dwc2_in_power_down(dwc2))
-> +		return 0;
-> +
->  	/*
->  	 * During suspend it's possible that the power domain for the
->  	 * DWC2 controller is disabled and all register values get lost.
+>  		case USB_PORT_FEAT_INDICATOR:
 
 [Severity: Medium]
-Can dwc2_in_power_down() and the following GUSBCFG recovery in dwc2_resume()
-race with dwc2_handle_common_intr() because dwc2->lock is not held?
+Can removing the if (pwr) guard here and replacing the regulator enable
+count with vbus_supply_enabled leave HPRT0_PWR and the external VBUS supply
+permanently out of sync?
 
-Device interrupts are already enabled when dwc2_resume() runs, and normal
-partial power-down and hibernation transitions run under hsotg->lock.  When
-a USB wakeup interrupt fires during resume, the IRQ handler clears the clamp
-bits before waiting 100 us to restore GUSBCFG:
+Because vbus_supply_lock only covers the regulator call and not the HPRT0
+update, ClearPortFeature(USB_PORT_FEAT_POWER) can race with host-mode
+startup on hsotg->wq_otg when HPRT0_PWR is initially clear:
 
-CPU0 (dwc2_resume)                CPU1 (<hardirq>)
-                                  dwc2_handle_common_intr()
-                                    spin_lock(&hsotg->lock)
-                                    ...
-                                    dwc2_host_exit_partial_power_down()
-                                      clear PCGCTL_PWRCLMP,
-                                        PCGCTL_RSTPDWNMODULE
-                                      udelay(100)
-dwc2_in_power_down() -> false
-read GUSBCFG (TOUTCAL =3D=3D 0)
-dwc2_restore_critical_registers()
-  gr->valid =3D false  <-- concurrent MMIO
-                                      dwc2_host_restore_critical_registers()
-                                        !gr->valid -> -EINVAL  <-- aborts
-                                    spin_unlock(&hsotg->lock)
+CPU0 (hub_control)                  CPU1 (wq_otg)
+ClearPortFeature(POWER)
+  hprt0 =3D dwc2_read_hprt0()
+  hprt0 &=3D ~HPRT0_PWR
+  dwc2_writel(..., HPRT0)
+                                    dwc2_hcd_start_func()
+                                      ...
+                                        _dwc2_hcd_start()
+                                          dwc2_hcd_reinit()
+                                            /* sets HPRT0_PWR =3D 1 */
+                                          dwc2_vbus_supply_init()
+                                            /* enables VBUS */
+  dwc2_vbus_supply_exit()  <-- disables VBUS while HPRT0_PWR =3D=3D 1
 
-dwc2_restore_critical_registers() races on MMIO and consumes the one-shot
-gr->valid flag, so the IRQ exit path fails with -EINVAL and leaves in_ppd
-and lx_state stuck.  The same window exists in dwc2_hib_restore_common() and
-when dwc2_handle_usb_suspend_intr() clamps the core after the check.
+That leaves HPRT0_PWR set in hardware while vbus_supply_enabled is false.
+Because SetPortFeature(USB_PORT_FEAT_POWER) and USB_PORT_FEAT_RESET still
+gate dwc2_vbus_supply_init() on if (!pwr), later power-on or reset requests
+skip re-enabling VBUS, leaving attached host-mode devices unpowered.
 
-Holding dwc2->lock across dwc2_in_power_down(), the GUSBCFG check, and
-dwc2_restore_critical_registers() (or synchronizing the IRQ around resume
-recovery) would close this race.
+The same desync happens when HPRT0_PWR starts set: a concurrent
+dwc2_vbus_supply_init() sees vbus_supply_enabled still true and becomes a
+no-op instead of bumping the regulator count, so the delayed
+dwc2_vbus_supply_exit() still disables VBUS.
 
-[Severity: High]
-Does dwc2_suspend() also need a dwc2_in_power_down() check before calling
-dwc2_is_device_mode()?
-
-During system suspend, _dwc2_hcd_suspend() runs first and can already put a
-host controller into hibernation or partial power-down.  If GINTSTS reads as
-zero there, dwc2_is_device_mode() returns true and short-circuits
-dwc2_host_can_poweroff_phy(), shutting down the PHY even for wakeup devices.
-
-After commit "usb: dwc2: clean up old role on mode change during suspend",
-saving that misdetected mode in suspended_in_device_mode also skips
-dwc2_hcd_role_lost() on a host-to-device change across PM domain off,
-leaving external VBUS enabled.
-
-When dwc2_in_power_down() is true in dwc2_suspend(), checking
-gr_backup.gotgctl & GOTGCTL_CURMODE_HOST (as dwc2_driver_remove() does)
-would determine the mode without reading GINTSTS on a powered-down core.
-
-[Severity: Medium]
-Does returning early on dwc2_in_power_down() leave dwc2_drd_suspend()
-unpaired and break subsequent USB role switching?
-
-dwc2_suspend() unconditionally calls dwc2_drd_suspend(), masking
-GINTSTS_CONIDSTSCHNG in GINTMSK when role_sw is set and external_id_pin_ctl
-is false.  Skipping dwc2_drd_resume() on retained power-down leaves that
-interrupt masked, so dwc2_drd_role_sw_set() stalls on role changes.
-
-That persists even after dwc2_hsotg_vbus_session() exits partial power-down
-on VBUS disconnect with restore set to false, since GINTMSK is not restored.
-Guarding dwc2_drd_suspend() with !dwc2_in_power_down() in dwc2_suspend()
-would keep suspend and resume symmetric.
+The reverse ordering can also leave VBUS stuck enabled while HPRT0_PWR is
+clear or after switching to peripheral mode.  Serializing the HPRT0_PWR
+update with the VBUS supply transition would keep them in sync.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-dwc2-low-p=
-ower-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com?part=3D8
+ower-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com?part=3D5
