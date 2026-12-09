@@ -1,41 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.181.117.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810236;
-	b=3hBA/bFNTaAmp12IjSP4lwKLUX7pZwFdWPJ265nPgooupmOzUSkJXbyowAAzTByAgQ/x
-	 g2RxPkUdaRZ0wfBPeyLmHB1bB+4nbbDJvaekMbY9I+OFiot3p0TnN5FaQxUy5eCpvLsfb
-	 gIWSMBN8glF/C2vzUakP5bViqfovEfT2bpcOikeeCAXQFqq/nZvWKWHveMivH8Kr2Ylgz
-	 12SDwDizD5dL181Zc+bpKTVqHD6vEm7PsOO+eYJAB2bwflSOjNDd1Cmm6pvpB6SDxOtxQ
-	 3g2gRswttHVmVI3kVzAFZOr+4TT4wBpbGHGMGXh00KkKpfyEPe8ZttkR4iKEkmQSKQQ==
+	t=1796810480;
+	b=JnRohrF4ptxocCNNTTgMVCICjU1Ip4UiyD6AniWgsTkFuZIIqDNnrQV4BbfNTGf2xVTJ
+	 HvU7gNc0eO8ASfQLEadTG0qZ2ePsZ2K3bWBCCmC02/Rs2zytmCmciiuhlEbzuaAu2FjZ6
+	 JPjQNUcVe0CP5dpGRCkaZCKdqBQGq+iSwCS2NJVVOWUTPSFrqw9Tmpjb7h9qcvIe+DZue
+	 /aLMY4BQoVIjWepcG3PCx6OMEpLj9m3Gyzv6zhQJVEIF8ZOFNvZ7eyvf1risg7M/DSpVp
+	 id34ycuuRXskBQPBanpK1M0DXYGuglHBZy+Vp7oJSLmSgKQW+WfW2CP6go2GGH0X0XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810236;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-EsetResult:X-EsetId;
-	bh=e7WZYe2iuNbBn7ufzZ/xx3p3vvVHPjuojloRuE98ock=;
-	b=4XAbfNeVcYXS/WU4w+q9zsBukd/M1s14v68Cv9yik0iiG1gid+nLPCWjhmZxXbOlQX9T
-	 kLOCV4R5VTQHI3itIVRr+B+8Uu4gvkGvaWtfDe+2tfX+zcWdc+CTmW9FGrAuqpGbCQGbJ
-	 /EnMCZ6vb/JwO6qUm+oBmL20GSRyXeum3Pk7orF418W8nfgb1lV2YFjRRDh2gGCcrrTSg
-	 Eux2D7zoEiB1IPSbnU+B0mLwmSUvEOW6iEIH/P0THxL0urd9Fm0wkdwp/bM8mqNuLRgLw
-	 7oAG87MwtqkitotATZ/KKpAJWztWwXJsh5JaSHn0bdRqIrfJVOu0pKJoOaCbBFROfDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810480;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UPxg8w864wArjEbPAqdKNMMiY2Rg6r0gXPRZIUS7j7g=;
+	b=LiaPxDZ0IECUfp3mDA/vHYhm8Ae798nOVUc/Apnrj/eYcj26o3NDB6AdF6OlxTyK1FfI
+	 sgE1W61rtpxiyR0oX7vlT6JOAbhLPtcaCbAGBuZe94lOEKTAckLAnVW6qKYVKHd0Ovlgl
+	 D3W7S6+FCB/n5HNbw6cCNc2ugIj9SFgpsbiJ6KtKtQIns4YUJs3/T/A9yFxSam+dwME9m
+	 j7OHru+dLnntYRp4npS0ZFZiokL7Nafrl3DT9dhfhjkFC4G5IjHeVu6BVQbs+ULW4i5gJ
+	 L0R1acS3N7pp/JlzeChlaKbYkGL5IFw66Y5Xu0rpYGOHcVT+mI5bu5e13q5M80mloaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=actia.se;
-	spf=pass smtp.mailfrom=actia.se;
-	arc=none smtp.remote-ip=212.181.117.226
-Received: from mail.actia.se (mail.actia.se [212.181.117.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUuXmLft;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E99606A31D;
-	Wed,  9 Dec 2026 09:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E99606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=actia.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=actia.se
-Received: from [10.12.12.95] (10.12.12.95) by S185ANL.actianordic.se
- (10.12.31.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 10:57:07 +0100
-Message-ID: <e0f70952-596b-4317-b31e-94f0055eb441@actia.se>
-Date: Wed, 9 Dec 2026 10:57:07 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134DD606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 10:01:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUuXmLft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811F81F0092B;
+	Wed,  9 Dec 2026 10:01:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796810479;
+	bh=UPxg8w864wArjEbPAqdKNMMiY2Rg6r0gXPRZIUS7j7g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GUuXmLftwTaaKO7SotOnsUu4yo0j2Ae7pmcJCqkkCRFZQyBwEOGTM7GaCgeYX0LFS
+	 1y4f/zkc1J6Jj7j0miP9q57j4C1/Z1uxjPt2/Lwny6y6tdrkDkewOwRpuNGLmtlrhH
+	 X01Rb1gBuZQ3Durn/Rpq28/IVCW03ZJcFeBjjB350Hxd/tjH80KSKLv26DiXHCptTs
+	 kH9rAt73XHXPJTEWW8CtligZYsuZ1Yj9nl651JzxMuwc2UagwI5zzFYkC73FDlIJ1f
+	 hANY4kq6E4/fkqZk8DebKh1ySzcxwL1XYyT61puE0KAj1gEuzLWUQV0yVD0vePm5pK
+	 M9RiIqLqgCOjA==
+Message-ID: <sashiko-outbox-258454@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND] usb: musb: fix double put of gadget device on
+ setup failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anfernee Cao" <anferneemelokc5@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <179680992703.41268.11312580698118089966@gmail.com>
+References: <179680992703.41268.11312580698118089966@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -45,78 +60,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] usbip: Stop tracking work context in event_handler()
-To: Shuah Khan <skhan@linuxfoundation.org>, John Ernberg <j@j-ernberg.se>,
-	Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>,
-	Hongren Zheng <i@zenithal.me>
-CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nobuo Iwata
-	<nobuo.iwata@fujixerox.co.jp>, <linux-usb@vger.kernel.org>,
-	<stable@vger.kernel.org>, Wiliam Puranen <wiliam.puranen@actia.se>, "Michael
- Grzeschik" <grzeschik@puzzle.ch>
-References: <20261208212209.3537871-1-j@j-ernberg.se>
- <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
-Content-Language: en-US
-From: John Ernberg <john.ernberg@actia.se>
-In-Reply-To: <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: S185ANL.actianordic.se (10.12.31.116) To
- S185ANL.actianordic.se (10.12.31.116)
-X-EsetResult: clean, is OK
-X-EsetId: 37303A29379CA95B637066
+Date: Wed, 09 Dec 2026 10:01:18 +0000
 
-Hi Shuah,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: musb: Fixes trailer cites 3301c215a2bb instead of
+  5ed01c640027
+--
 
-On 08/12/2026 22:38, Shuah Khan wrote:
-> On 12/8/26 14:22, John Ernberg wrote:
->> From: John Ernberg <john.ernberg@actia.se>
->>
->> From: Wiliam Puranen <wiliam.puranen@actia.se>
->>
->> The work queue used by usbip is not pinned to a specific context.
->>
->> When usbip_in_eh() evaluates if the call comes from the event handler
->> it doesn't actually check if the call comes from the event handler but
->> if the call comes from the same context as the event handler was first
->> called from.
->>
->> This can result in "sticky" devices on the client side, due to the
->> teardown path in stub_disconnect() being lied to, and thus skipping
->> the teardown when it shouldn't, or vice versa.
->>
->> Fixes: bb7871ad99ea ("usbip: event handler as one thread")
->> Cc: stable@vger.kernel.org # v4.6+
->> Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
->> Signed-off-by: John Ernberg <john.ernberg@actia.se>
->> Signed-off-by: John Ernberg <j@j-ernberg.se>
->> Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
->>
->> ---
->>
->> Fixes an issue we've seen in our CI where USB devices remain in the 
->> client
->> after the server side has been suspended, even after the USB device 
->> having
->> been removed from the server.
->>
->> AI was used to help us track down the issue and fix drafting. All 
->> testing,
->> verification, and final patch was done by humans.
-> 
-> Did you test for regressions if any in a normal use-cases or was the 
-> testing
-> specific to the issue when the server side was suspended?
-> 
+commit cd5f2c73e9a3f34332a57fde535401ee1221bc3b
+Author: Anfernee Cao <anferneemelokc5@gmail.com>
 
-I asked Wiliam who did most of the work on this patch (he can't send 
-plain-text e-mail yet).
+> usb: musb: fix double put of gadget device on setup failure
+>
+> musb_gadget_setup() calls usb_add_gadget_udc() and, when that fails,
+> calls device_unregister(&musb->g.dev).  But usb_add_gadget_udc() already
+> releases the gadget on failure: usb_add_gadget_udc_release() calls
+> usb_put_gadget(), i.e. put_device(&gadget->dev), in its error path.
+>
+> The device model documents the same rule in the kerneldoc of
+> device_register() (drivers/base/core.c):
+>
+>     NOTE: _Never_ directly free @dev after calling this function, even
+>     if it returned an error! Always use put_device() to give up the
+>     reference initialized in this function instead.
+>
+> The extra device_unregister() therefore runs device_del() on a device
+> that was never added (or was already deleted) and drops the reference a
+> second time, causing a refcount underflow.
+>
+> Drop the redundant cleanup and just return the error; the UDC core has
+> already released the gadget.
+>
+> This issue was found by manual code inspection.
+>
+> Fixes: 3301c215a2bb ("USB: UDC: Expand device model API interface")
+> Cc: stable@vger.kernel.org # v5.10+
+> Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
 
-We've extensively tested the device removal path before and after fix 
-and have not noticed any negative side-effects from this patch.
+[Severity: Low]
+Should the Fixes tag point to 5ed01c640027 ("usb: musb: gadget: let
+udc-core manage gadget-dev") instead of 3301c215a2bb ("USB: UDC: Expand
+device model API interface")?
 
-We've also not seen any negative side-effects in normal runtime in our 
-systems since we introduced this patch internally in June/July.
+The UDC-core change only refactored usb_add_gadget_udc_release() while
+keeping its existing put_device(&gadget->dev) error cleanup.  The stale
+device_unregister(&musb->g.dev) error path in musb_gadget_setup() was left
+behind when musb handed gadget device management over to udc-core.
 
-Best regards // John Ernberg
+If so, the "# v5.10+" annotation on Cc: stable@vger.kernel.org can also be
+dropped so older stable trees are not excluded.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179680992703.41268.=
+11312580698118089966@gmail.com?part=3D1
