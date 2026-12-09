@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851707;
-	b=KhRfMLvSrAKdXKcnHDhcKj5yraeifwB/yjqXCWsYADLmwLRTflfcQ9C871J0f8+cqHAn
-	 22uNY007bG8maxUxa7M30UJ57Wn+a9uSUcOl9wwOFvm6rWqXb5D9rGrEhz1ygWLvb31us
-	 sV1pduBC7lV7+ok6ieCUUwuuvTyjwlQimBA3chkybaS1xbjIN0xjyUbiD3cwJS4T//jbq
-	 /Ym2xpAZvbND/wS2LeyMD27FQzCQPUk0hHADPeH+S8PIQLEJoQN3b6ztThJL7dPKupjp0
-	 hhCEHNF+P4VhrFkOOD5vtWokr2KtoErBR2AqkGphCxpcLIJbmgFfBe0+zl0Cm1+Wuxw==
+	t=1796853849;
+	b=ncGWqhCE9VB2vKoyJocebaDuD02vediK3y6ArAkWuWlgihILSs02uErYM9PMbQ0zb7pF
+	 joLNgIXKqjTb/l1NqASUq+cz5OlON+/oWX39XQjDFshaE8fT35tmful09n9eCaUk3nqOu
+	 QDf3IMJSWmbpUPYF6lZ6YPw3cxsqgp/nWUvYfH8O3C8xAFwkp+QdsGOlkMA51pt6Hqdh/
+	 8bRaSQmg7E5WtFMQEd0sGCTOOi3RRKF7Faf6pHjBfq4Maowlam2THyspjxtpDPpEg8dt9
+	 4eHguzaOKKLmR7uFEW6FyZHbAz3z0ZkKkky7DtMi2v6aaj/pAOAKvCFoq11WUax8dWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851707;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=luCJDHdrUZHKNVKlazbOPmGm6WLKuweoOD/FfNgzVKE=;
-	b=bJEO3BMVNFY/mnc5c2nooRm8YpWLwGZpSjK3NEv1XPF15hNYY39PBqmH1rx1x1pfHG/9
-	 NZEkyyjCRb6e+GKLXlG2WMy1i0owGmCcSBOAArKCH3O8O8xaiIyWydlmFZ+a+bz+TzNsQ
-	 wOYhPb6DnQhWpboFqWxGJC3z+65m6mSJcCSycxxKuTtVp7L89e9ngjOUn0LraRid5rWga
-	 Zy4mldf/g3YPXTpqbanxx9PWYgYAmbXh2dtlTbUIhJP2RzRCCXCnOXMoj/j8isR34Zbqg
-	 rFsrfAJKgyOe2TpmaLy0JexRYjbzNhg/XObslO3R/wODD9WIHwKpcbXtjce/14PCbWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oDhQoYPLo03/h1LVYk8tMeM5U3zaT2IYGq/WmZC9lv8=;
+	b=Dgqa6mR7B7bB/ysp3bWF13WkOxU1phpvABXRnhsP/Anorj50XmecG+c0qdEVY89qVOXF
+	 nhAzrxI4zsgoH36qrnDeM1ZauCaizsKt6tgHa17hffgW0VK5EQAP6+ChUtjqIsyN0E4ct
+	 iTxvPXmPqonBlxhkNJz8SY1c7XVvMPmcOXTMx4vi14pVg846Pqu2r4v3UGDyeM+aPpPXi
+	 fUWYKuwmeTyqw6PTXdCSnBKwHFiCB77aUUpUcyidpoFrLpBw5sEiVR+ZzVzm99Lbkny9/
+	 HlVddYKEIKgaii5yDgzFfECwqiwSE1uZ+Vpx4SjQbgRmy+z343BWRLdeKwKWhiecozw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernkonzept.com;
-	spf=pass smtp.mailfrom=kernkonzept.com;
-	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b="J/waatSG";
-	arc=none smtp.remote-ip=159.69.200.6
-Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dkJEPZjs;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F887606A31A;
-	Wed,  9 Dec 2026 21:28:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F887606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65B4606A327
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 22:04:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E65B4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=J/waatSG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Reply-To:Content-ID:Content-Description;
-	bh=luCJDHdrUZHKNVKlazbOPmGm6WLKuweoOD/FfNgzVKE=; b=J/waatSGKfZ7+D92JUsZfz35u8
-	XlHDZvAtHkEHDDwnaNrDZW2kFtZ0YG5GLs5CFzjZBxj7he0+4WMM55uUyBTWHvMHAJAdHugs1bTx8
-	geUd4DgZQsnvscQZqcdmM3NedrHsispB5dxT/YofxDTznKMCyWrkK4C86giHXuIwBJwDhV8rZac00
-	DLmRanqck+d/r0dPI+lx3/G8wDCrgcoxRm1P5+gXx5y3bDnMn5/kD182JOP7TaZIF9Xgif6tcTdxd
-	ZQLGZwvwmp1g2IaC0M+0pHQsndaOm0JWQSLZvUXvi3SIoWzDTFmMx32jhuKnVUup4DEvF4DraaJI3
-	KBKfUf1A==;
-Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=[192.168.2.26])
-	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim 4.98.2)
-	id 1xbPCy-00000004FfU-36D8;
-	Wed, 09 Dec 2026 22:28:16 +0100
-Message-ID: <f5b5784b-6dca-47e2-bcba-0cc1916acaf8@kernkonzept.com>
-Date: Wed, 9 Dec 2026 22:28:12 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dkJEPZjs
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71bf012f440so32244eaf.0
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 14:04:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796853848; x=1797458648; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oDhQoYPLo03/h1LVYk8tMeM5U3zaT2IYGq/WmZC9lv8=;
+        b=dkJEPZjsSf5JXF2i8FrOH+TuhcvaIFrWXJQN0frz/JvB4RWxNxGn0an8Rh4xFz9R+J
+         8Qm8shTLQv8jSjofuYBqinu+UuXIKFtAUkbDEIPiQDrd1hNzB/y2kxTUtNgN4T5xvxJ3
+         4xT2GuFrqyLR5+NcivWR3UkFmH0WN/4nvpYZ6SzBr2KAMWdRMN5GUQCbpLTtbc7z/pPv
+         GOh2+BpooITsmR7ZhCglRGuSASAPUICjWMT1D28entyx3ctx85klNGJ4XjNsh/jqGXRG
+         +Ct5npJo1ZQO4KDBaNMnmaTmcJZdtiRDwZflR6RlE6XlwV8fN6nO9OlwaxTHchkJF16o
+         QYBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796853848; x=1797458648;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oDhQoYPLo03/h1LVYk8tMeM5U3zaT2IYGq/WmZC9lv8=;
+        b=E6q+zc4alOPd4kU1/oxg8P37tiWlskpay0MfiAlXADGWtLGD3mIdxz/xTMGUx2g7t4
+         1/q+47iV1W9ihSgCYwv2TPAxP57U1I7hd9gt5StQXKR489Osy8x/CvdD+dlQMNrT83cx
+         PjgcxTpehCQXD/xO1s1tMOBkhqavWzKbGHoFzCqlAQDb75c9fPA6lVCVeLKcgw/e9Rc1
+         5qwXq8S1/hDCabq366DjTysCrtuT6amJNUutPkSrDAPZo/5g1EdOrSL7q+ENMi6r4scG
+         1iYuLwCMnnezv8CcePE/a+/1qlML1WMkUx0j2NwJ77HMnf1DYJRAYEGybNxN1kTMykvN
+         hN9w==
+X-Gm-Message-State: APuU4Z+y9bo8rNOrG9rUbjSTHoJJDMX+BhLunPxS5esOYEZMCA0s6c26
+	MKxbAb6N8/ljeebg7fYxAAAKdAz7jFhI/w0slVMrxm7W3mHxoPaplC0R
+X-Gm-Gg: AZFdTZcQYDYDYzYT2vm5CKWxEWqM6aLdlXsSggSF4OcjGX8WF79C30O9dQl12d0iW0h
+	sIK14Igp5ZxMRz5OrJOTQQdj6qPckAHHKpGVhxNqEp0Vfgtc+71YnjBlRE/c+IKjAHuMfHRz48d
+	w8c4bJRfzcWCNQBLDWz4penxmENszAAGlE4Gx93ARt30NiHGCQ6MFziGp12bg4r5P0jAcNsm0h5
+	eGAc1eY1gSKRrDnGoccUpw9SPSbS06lAa+14MaTIMEHo0/WhGf1OIRAQI+1SPDpbp3aiBCoCH4w
+	q5srlHbhmXiIoLRhRRd+yX9IKKR/YOVt9J+QXgwi2MifpPSuu9R02NORNDbFw46a/7hISEZuKzL
+	mEFIZOyZyr1OlARJgcrdXSa2dUPEKUHs/P4rI4H4UzZzJ7NdcDioL/j+4xt7uwxqO6udMh35JgK
+	BFb42Bj4Yl4ULGW58A5mOxVmG4oKAKq0kqQVzOf6heSZ9DkufOTNYnlmnFY8Rb98Uwt0m0QC72/
+	ZQH4JI07LLXIo/XpmPo6tzHhPd3mKc4nh/+kNAr84u1FZNJAXK8BnzcGgZ+yDBCSeCZnSvf5iiW
+	NOalR5gjFB5APbWBwiU6KXzdXkXTt77wSMvmGk7oG6O3Ju3E6/JbQnrtbHqZV96Bw7LIXB96lfD
+	QfLiFWfW4mLvsS6SRwFLWz1UDX5FEpL5F5xscnV4gMkH0NqgSuLf0oCWmE8NfL0oRrs7pkik0oe
+	IJs0/b5Q==
+X-Received: by 2002:a05:6820:1c8b:b0:71b:cf5d:a83 with SMTP id 006d021491bc7-71c29bfeaf7mr3626449eaf.52.1796853847774;
+        Wed, 09 Dec 2026 14:04:07 -0800 (PST)
+Received: from localhost.localdomain ([68.38.193.185])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d96c8aasm3297437a34.18.2026.12.09.14.04.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 14:04:07 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Wed,  9 Dec 2026 17:04:05 -0500
+Message-Id: <20261209220405.68881-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,96 +96,124 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Sasha Levin <sashal@kernel.org>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
- linux-usb@vger.kernel.org, mika.westerberg@linux.intel.com,
- regressions@lists.linux.dev, stable@vger.kernel.org,
- "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
- Salvatore Bonaccorso <carnil@debian.org>
-References: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
- <2026-12-09-1-daily-reply-0002@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Autocrypt: addr=christian.poetzsch@kernkonzept.com; keydata=
- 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
- T5WSo993xA==
-In-Reply-To: <2026-12-09-1-daily-reply-0002@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
+acm->work into the single delayed work acm->dwork so that RX stall
+recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
+acm->dwork.
 
-thanks all of you in solving this so quickly.
+When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
+acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
+(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
+pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
+schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
+is already set on acm->dwork, queue_delayed_work_on() is a no-op and
+leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
+to 500 ms.
 
-Christian
+Because acm_tty_chars_in_buffer() returns
+(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (>= WAKEUP_CHARS while
+even a single write URB is in flight), any userspace writer polling for
+EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
+sleeps on tty->write_wait and suffers a spurious write timeout even
+after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
+behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
+recovery.
 
-On 12/9/26 10:20 PM, Sasha Levin wrote:
->> So my recommendation would be to drop
->>
->> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
->>                 absent devices
->>                 (upstream b91ad39f29ce, 6.12.121, fixes the one below)
->>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->>                 (upstream 2f4ddf2bd1ba, 6.12.119)
->>
->> from 6.12.y because they in fact depend on the mainline behavior not
->> present there.
-> 
-> Queued reverts of both for 6.12, thanks.
-> 
-> 6.6 and 6.1 carry the same pair, and Salvatore sees the same thing on Debian's
-> 6.1.y (https://bugs.debian.org/1156818), so both get the reverts too. They can
-> come back on top of the wakeup power resource rework once that lands.
-> 
+Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+(acm->wakeup_work), matching usb_serial_port_work() in usb-serial.
+Keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork, and
+cancel acm->wakeup_work alongside acm->dwork in acm_disconnect() and
+acm_suspend().  Because schedule_work() already re-queues running work
+atomically, the EVENT_TTY_WAKEUP flag is no longer needed.
 
--- 
-http://www.kernkonzept.com
+Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
 ---
+ drivers/usb/class/cdc-acm.c | 16 +++++++++++-----
+ drivers/usb/class/cdc-acm.h | 10 +++++-----
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
-Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-Geschäftsführer: Dr.-Ing. Michael Hohmuth
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 6281b18..94c2106 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -608,8 +608,14 @@ static void acm_write_bulk(struct urb *urb)
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+ 	acm_write_done(acm, wb);
+ 	spin_unlock_irqrestore(&acm->write_lock, flags);
+-	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+-	schedule_delayed_work(&acm->dwork, 0);
++	schedule_work(&acm->wakeup_work);
++}
++
++static void acm_wakeup_work(struct work_struct *work)
++{
++	struct acm *acm = container_of(work, struct acm, wakeup_work);
++
++	tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ static void acm_softint(struct work_struct *work)
+@@ -633,9 +639,6 @@ static void acm_softint(struct work_struct *work)
+ 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
+ 				acm_submit_read_urb(acm, i, GFP_KERNEL);
+ 	}
+-
+-	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
+-		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ /*
+@@ -1418,6 +1421,7 @@ made_compressed_probe:
+ 	acm->ctrlsize = ctrlsize;
+ 	acm->readsize = readsize;
+ 	acm->rx_buflimit = num_rx_buf;
++	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
+ 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
+ 	init_waitqueue_head(&acm->wioctl);
+ 	spin_lock_init(&acm->write_lock);
+@@ -1650,6 +1654,7 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	tty_port_tty_vhangup(&acm->port);
+ 
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 
+ 	tty_unregister_device(acm_tty_driver, acm->minor);
+ 
+@@ -1692,6 +1697,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	acm_poison_urbs(acm);
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 	acm->urbs_in_error_delay = 0;
+ 
+ 	return 0;
+diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
+index d245e60..1578b54 100644
+--- a/drivers/usb/class/cdc-acm.h
++++ b/drivers/usb/class/cdc-acm.h
+@@ -80,13 +80,13 @@ struct acm {
+ 	struct mutex mutex;
+ 	bool disconnected;
+ 	unsigned long flags;
+-#		define EVENT_TTY_WAKEUP	0
+-#		define EVENT_RX_STALL	1
+-#		define ACM_THROTTLED	2
+-#		define ACM_ERROR_DELAY	3
++#		define EVENT_RX_STALL	0
++#		define ACM_THROTTLED	1
++#		define ACM_ERROR_DELAY	2
+ 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
+ 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
+-	struct delayed_work dwork;		        /* work queue entry for various purposes */
++	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
++	struct delayed_work dwork;			/* work queue entry for error recovery */
+ 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
+ 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
+ 	struct async_icount iocount;			/* counters for control line changes */
+-- 
+2.39.5 (Apple Git-154)
 
