@@ -1,45 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806512;
-	b=apsC/Y3d04YNquVrFJ99HSGA3h65aylK8sdr7wB4pzjYuiQ+AnbWTG+JFWl5Plh1aKPu
-	 US79rsu4bxfPRZNsx82Biyq3uDOx1VJC6DGisFTI+8K+m/3PDZTKTmNCed3ov2Y05I065
-	 FpIENz8zZFJdho/TApMufBVPN1UAtWtSY3XFxWISJ5zMxbnUGyyCXoqPiQd5mqK9xyT/6
-	 609M2+gNfTEJEnpKc3xwR1GxdQqCjVxDbzKR2221wMHuRLOjmuQi5kw22wWSPrHBLoTbX
-	 7J+ddNkfV+1GEcWluxnARCEggbktWKR3Vo8qX550YnJgyDpZ2VKtb1s452QfujMGF3Q==
+	t=1796808502;
+	b=BxlivzUp6L09DlQC7mckily2UFyY4sQIy0umD38D/pvCjLyE8YBRsARhK4FfLbJfWbeL
+	 boR19lDndxRQsxhRt8pWfNvUWUMdker/BY5eUfs7xHPNt0rv+ekTDplvVNPxV60b3Sul5
+	 iOtZjDkruFg00G28P9xkDQmYFHa4bx4qXm+HuDH0JiAaLzT1Vp9aOyvVIIky7wYacVB7Y
+	 uWd9UI2n13G5eNvx70VdeB+MYN5ehchlvTB8PFawHsfbpW1hLFXuZfXmsG9+r2aPdPlZ3
+	 lxxkZFMvQ1IUcp080ZbSDz5BbStWe1RWHtZrm5gAdq+gIO4JQgeHj3DteEvMSeSn5Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806512;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=3S+VGxALPfLsxkCCy4p2G7NTQguKAuD4nZebW8ldw/4=;
-	b=S75XFDF+1Nz2ZgPTw/67kuzJDLrAH+M8/OzG6TdK6RonzQAPT/lpuH0IYpFBMAXT5x5a
-	 NKEi4S47/LMNiO5MNiHWKFsUxxnwjsZGlaI9FV8qCp54CmKBX/21LjTpdWpTvSxh4nzFl
-	 gIrmdNEoASQYIEOhTaKBxoWyoLzS4YsudXdqcc/ZVHv5JqfhJuHAB7cmYV2ey2CsCma+M
-	 l4dUWaqjXUi7KkSmihiYsiGXIGJLsFj7eZF5Q5WQBo84N3q3tGdBAuMPi2CJ4/FqIlcOM
-	 8hzaWYssjoaB8quQKUZxm5URZ0mNHgh56xbzjvf3FD5V7Ma6fqWh43VH6nN/RUj8OcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808502;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GzsKeBJNq4IjIrHJTRINth7wkicfwi8eaK0PoMRSz90=;
+	b=nS0fF4tWa9kft8eO5fxkNPLuiPynA01z+cz0P/q9bVkGYdL7GxOSuTFj2K2mq5tIuIig
+	 +3XaCyntJ9C6ldqfENzMBhEi4BS6bVpiheMXL7WHjBhWcaS2vI3GAAM4V+LskOrnetGRk
+	 A6F4vwh+wmkvWHS6x2pL85KT+bhIwRQmequJTWCmFe8erbbAOuBgChr6WowQlx8aTsoj5
+	 7yx5RcrXHDzsWi4zOJ5rUGAPD8BMKQcaOQSq5BBzeS40OLy1k718a7U174FCMk4BIhTHK
+	 H25IboPp7W2QSD1WrDFLyi7aSln/N8x7m+Ru0TPKQxiUBfs2h7oJgc+IzY40KUjuxLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CF89ZMWn;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j9bOdkTy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dEUQZXn6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F19606A32D;
-	Wed,  9 Dec 2026 08:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F19606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C7606A32D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9C7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CF89ZMWn
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7049aaad3;
-	Wed, 9 Dec 2026 16:55:05 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j9bOdkTy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dEUQZXn6
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aKS9568928
+	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 09:28:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GzsKeBJNq4IjIrHJTRINth7wkicfwi8eaK0PoMRSz90=; b=j9bOdkTysXcD8jyb
+	+x7K0z9TvXnCePLXZdD1XoWoUCnrGDyYcRJCARRDjLPbxYLs4mDIaSOJsqtBxko0
+	YYpYtWKfNfxklkuAz5B0/FnE7+ODyzqONxstrDOST7+txCduMVWmYp/0tqQl8yW1
+	YfWJlKTpoaXvvc1C+nr0uZ4Y22aettX1NHyXBPx0/NKbJl63lRx+v9X8Bobd/AGC
+	cdkijH+0APNwYuj1tGO74mh1hkLkMVEwMN0Kifqfb4XA6Jsmk6tuNK8VQTPmOXVt
+	YGMBVvzk0oqXeweHsbE7yOrXg25CI4kBDnCEGc8hmeDRtRq5t79irr54fLeTn0+K
+	bjHSTQ==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2njm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 09:28:20 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-550b1b21674so1381281cf.1
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 01:28:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796808500; x=1797413300; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GzsKeBJNq4IjIrHJTRINth7wkicfwi8eaK0PoMRSz90=;
+        b=dEUQZXn64Vg2a+tzSSrGSKdqnqWS0kc4otTJwX2NEwn8v3x0TXcE0madZs1JykywN9
+         tTAPcK0e8U6t6vl7hg8neqWo6PCYw+PY4vroF06J+pbIwy1bVF8o6c9rta9LR0vhVaYL
+         9z6gbh3ZtULwKyETZmLFLEMTXg72MKQU9poVenQoQXnJD5c9x/U18JFCFM1TnPuX6hBv
+         4FxVqP9ItdLf/kCkqG16vaVxy52ifRMK26Ar9Oap6OJ+8LkbIuEqUqNgs3EK3SciSaks
+         zNfnn/rlqcMr04BEosITaQ0JHkOzQe+zQr6Tb9Xvd6kd+boJO2GCjbaSLXxXOPXmQLdJ
+         ElRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808500; x=1797413300;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GzsKeBJNq4IjIrHJTRINth7wkicfwi8eaK0PoMRSz90=;
+        b=zJZjUkDgwEbCv6Q55ggnZo/sxCkqdtbLRhS7jcYZEBZwffLwoWyaycU8zpPaEdQkV7
+         zwTYE8aoykdDrjxDKLFQnbjb9kXZ+xNTdgN+JS1F1EqBVGnkXuoeCzxEy0KjzBR3GZWk
+         ALVGdEQe2qAs0toVBbUF4fky0ZKyLCo/5UFxezMqpsq1ALpkTb9WAS+9tAmh/ibrUOWy
+         z7OVRNxGijTL7Afmj1Wkd9u2r00HEGMNAnGA624bYSLNfEa2ClR/wndRsv/2vf475Chl
+         ybouimyI+paRLeJ4gM5yGU4Dvj0BUuItZlgaqZoTcQEYuQqfNfXQBj3H/nJUyUOfMxHg
+         FylQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3GIjZOshWcdGFH1/JhyNz+v6gGUO40pDPzi0tIlXK2NB4qcmTb1CjnarbVjHIPhQ1QhzDblEa5xQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xCoDRuIv7lDvShixCWfnBkGfPJvLY6lwsjTqeWOdG+x0t0DfQ
+	XJ6u1zghQy3RUPpiCqbWm8esMelvcwIRR0ht97OtLClLLOxnz0ZPDviLG4rOq+KL5McAuVnDAlG
+	2052m8lqx8C/KdZsNW0rk5+ZEEl70nXzwqsF+fEMOhsSHMvkJ8oQyCN8AIXiwL8U=
+X-Gm-Gg: AZFdTZd5CsTuJ8xyXX+GfIB6Sw1vZ33DbUG7F+HVBwS0Ygi9dZBc6hgCiSMCUQ8OJPS
+	6N1Ailc/aMw6cHrCdishbDdvbsZPIBmvHEqBuGgvWhwRVQD5X3nxhVMJcvUBEIUmQFWIzvTeE3l
+	aaeIBvRxhiN10wbm2JdvCFJ3aCabAOXj1RO+YsFTeBwR4hvLnpsO/DEQD4GSz4bS2ppksu/RtbL
+	KVfSQImxWeX2HcrQIdsdscSZHCog7jeC3+fpHxXKHY3fps3rlYEWjmGevKbxGDgREg/DQ7o3hS9
+	oqgTw6GxZjL9LTn2G3QPq7il3d7wrnOlu1P/wIWjv6ctYP5dCxcbjiayHKB3UOoPxB4iZELNJSo
+	WpNEqwr/kH5PcVJGMwsePiPNxW+YXi2AK3jBzZbKeEPosQfJeU/8fg8ApbRY0XQ42Ec5ylg==
+X-Received: by 2002:a05:622a:e685:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e852b08d2mr7875231cf.3.1796808499827;
+        Wed, 09 Dec 2026 01:28:19 -0800 (PST)
+X-Received: by 2002:a05:622a:e685:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e852b08d2mr7874971cf.3.1796808499180;
+        Wed, 09 Dec 2026 01:28:19 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9984fsm59131866b.83.2026.12.09.01.28.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:28:18 -0800 (PST)
+Message-ID: <613809af-317d-461d-98b7-4fa4cdd2b388@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 10:28:16 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -48,166 +114,80 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] usb: gadget: fsl_udc: release the IRQ before dropping the
- gadget reference
-Message-Id: <2A01D6B8-CC32-440D-92D9-478B73705373@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 16:54:55 +0800
-Cc: linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org,
- Alan Stern <stern@rowland.harvard.edu>,
- Felipe Balbi <balbi@kernel.org>,
- Peter Chen <peter.chen@nxp.com>
-To: Neill Kapron <nkapron@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Johan Hovold <johan@kernel.org>,
- linux-usb@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25a0374aa03a1kunma0935c713b10a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkMfVhpPSh8YSE9OSB1JSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=CF89ZMWnjelK532UBGUyCLe6AS8jzt369HalJuaitz95IhOWxiHai4B53OSBCf3Tdk6bhdbn32vJN2BBn8//Lq7uEUc+OsWlBSJGEyggg1i4oc14qObkh80Du3h8n3deS5miyRSIf3QOC14CUU2VjiO4SRFcBefyiFGd8n8i97E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=3S+VGxALPfLsxkCCy4p2G7NTQguKAuD4nZebW8ldw/4=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 07/14] thunderbolt: Move ICM mailbox functions to icm.c
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-8-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205083342.4009278-8-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX4DToSFiB4LS3
+ sah8YtIiDK9yDP5mFndo+Uu/JaHzrY6lOyoclvvep4IaOeVqhJXFqvQrrvd92GvmGoHhYUASOxl
+ 4Wn+11rC0VacXjPGLcNEjF3RvrhjXNn2WvKy2LHeSIHIq6ZeiP/r024BFR35Uh5iTt0Pfjh/LSO
+ K1rRCMP3XrqATozGoUWRaKOMPLlEjYnxCYUGOO1GhM1TuvKOGhUjp8F/33libCBy75EUFDTWTxU
+ XF2DizD/Mrtdn0wt8CFmEV0QmwyWYWfwoNI2isyVHq7fq7GVB2P0Dz8/Ush7rtVw0Zt7CjqTDLk
+ HbN01V6nr3a4nzpB1Gr8kXO4tr1+xq7Y4OkwO5YG5I9FK5QKSccYHeRIbkdsv267BF0cTYZ3lWD
+ jQM4N1v6CnnktQH3t3v87unPuCkbNzuKSKCl9LBmPpp5jcSwImg2MpHV9xyxneQw6hU5IiwSloF
+ UNYbBdN5zAa21GLP6Uw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX+vUrMP/72HQV
+ BzxdsJjgSBDQQ3XwbrmXO4+no9+sh/lU+jjw3bUzbhIg+pdmniF5tySG5eaxHJwjViZuYy/634p
+ dxslcsG9lSP9cs0OUInmhNFLaMjoEz4=
+X-Proofpoint-GUID: 3EUbP1lWZMeaW3I5-sngwWpCiB3tCBiT
+X-Proofpoint-ORIG-GUID: 3EUbP1lWZMeaW3I5-sngwWpCiB3tCBiT
+X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b191f34 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=zt-FeQYFpbEuUI51LcEA:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090034
 
-fsl_udc_remove() calls usb_del_gadget_udc() as its first action.  Since
-commit 3301c215a2bb ("USB: UDC: Expand device model API interface") that
-helper calls usb_del_gadget() followed by usb_put_gadget(), and the =
-latter
-drops the last reference on gadget->dev, so the gadget release callback
-fsl_udc_release() runs immediately and frees udc_controller.  remove() =
-then
-keeps using that memory: it frees status_req and eps, destroys the DMA
-pool, passes udc_controller to free_irq() and unregisters the memory
-region.  The request_irq() handler is still installed at that point and
-reads udc->stopped, so an interrupt can reach the freed object as well.
+On 12/5/26 9:33 AM, Chunfeng Yun wrote:
+> In preparation for modularizing PCIe NHI and ICM support as a separate
+> driver, clean up internal helper functions so that they do not need to
+> be exported:
 
-KASAN reports a slab-use-after-free read in fsl_udc_remove() when the
-driver is unbound.  An excerpt is included below the --- line.  It was
-reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
-CONFIG_KASAN=3Dy; the object is freed by fsl_udc_remove() itself, =
-through
-kobject_put() -> device_release().
+[...]
 
-Split the teardown: call usb_del_gadget() to unpublish the gadget, stop
-the interrupt and release it with free_irq(), release the remaining
-resources, and only then drop the gadget reference with usb_put_gadget()
-and wait for fsl_udc_release() to run.  This keeps udc_controller alive
-for the whole of remove() and makes the IRQ go away before the object it
-uses is freed.
+> +/**
+> + * nhi_mailbox_cmd() - Send a command through NHI mailbox
+> + * @nhi: Pointer to the NHI structure
+> + * @cmd: Command to send
+> + * @data: Data to be send with the command
 
-Fixes: 3301c215a2bb ("USB: UDC: Expand device model API interface")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=3Dy) with the fsl_usb2_udc =
-module
-built out-of-tree from the 7.4-rc6 source and a stub platform device
-providing the register page and one private interrupt line.  Unbinding
-the driver gives the report below in 3 of 3 boots of the unmodified
-driver; with this patch applied, the same unbind produces no warning or
-KASAN report (1 boot).
+Might as well fix the typo: send->sent while at it
 
-A reproducer is available privately on request.
 
-[    6.178337] =
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-[    6.178340] BUG: KASAN: slab-use-after-free in =
-fsl_udc_remove+0xf2/0x260 [fsl_usb2_udc]
-[    6.178345] Read of size 8 at addr ffff888008f96658 by task =
-init.sh/75
-[    6.178348]=20
-[    6.178350] CPU: 0 UID: 0 PID: 75 Comm: init.sh Tainted: G           =
-O        7.4.0-rc6 #2 PREEMPT(lazy)=20
-[    6.178354] Tainted: [O]=3DOOT_MODULE
-[    6.178355] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
-arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[    6.178357] Call Trace:
-[    6.178358]  <TASK>
-[    6.178359]  dump_stack_lvl+0x68/0xa0
-[    6.178373]  print_report+0xcb/0x5f0
-[    6.178377]  ? __virt_addr_valid+0x19b/0x300
-[    6.178382]  ? fsl_udc_remove+0xf2/0x260 [fsl_usb2_udc]
-[    6.178385]  kasan_report+0x96/0xd0
-[    6.178389]  ? fsl_udc_remove+0xf2/0x260 [fsl_usb2_udc]
-[    6.178394]  fsl_udc_remove+0xf2/0x260 [fsl_usb2_udc]
-[    6.178398]  ? __pfx_fsl_udc_remove+0x10/0x10 [fsl_usb2_udc]
-[    6.178404]  ? kernfs_remove_by_name_ns+0xbd/0xe0
-[    6.178409]  device_release_driver_internal+0x220/0x2f0
-	...
-[    6.178481] Allocated by task 78:
-[    6.178482]  kasan_save_stack+0x24/0x50
-[    6.178484]  kasan_save_track+0x14/0x40
-[    6.178486]  __kasan_kmalloc+0x7f/0x90
-[    6.178488]  __kmalloc_cache_noprof+0x23a/0x5f0
-[    6.178491]  fsl_udc_probe+0x96/0xaa0 [fsl_usb2_udc]
-[    6.178494]  platform_probe+0x84/0xe0
-[    6.178496]  really_probe+0x13f/0x3d0
-[    6.178499]  __driver_probe_device+0xf0/0x1f0
-[    6.178501]  driver_probe_device+0x49/0xd0
-[    6.178503]  __driver_attach+0xe1/0x220
-[    6.178505]  bus_for_each_dev+0xd6/0x140
-	...
-[    6.178535] Freed by task 75:
-[    6.178536]  kasan_save_stack+0x24/0x50
-[    6.178538]  kasan_save_track+0x14/0x40
-[    6.178540]  kasan_save_free_info+0x3b/0x60
-[    6.178542]  __kasan_slab_free+0x57/0x80
-[    6.178544]  kfree+0x324/0x510
-[    6.178546]  device_release+0x75/0x100
-[    6.178549]  kobject_put+0xad/0x120
-[    6.178552]  fsl_udc_remove+0xde/0x260 [fsl_usb2_udc]
-[    6.178555]  device_release_driver_internal+0x220/0x2f0
-[    6.178557]  unbind_store+0xb1/0xc0
-	...
-[    6.178635] The buggy address belongs to the object at =
-ffff888008f96000
-[    6.178635]  which belongs to the cache kmalloc-2k of size 2048
-[    6.178637] The buggy address is located 1624 bytes inside of
-[    6.178637]  freed 2048-byte region [ffff888008f96000, =
-ffff888008f96800)
----
- drivers/usb/gadget/udc/fsl_udc_core.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> + *
+> + * Sends mailbox command to the firmware running on NHI.
+> + *
+> + * Return: %0 on success, negative errno otherwise.
+> + */
+> +static int nhi_mailbox_cmd(struct tb_nhi *nhi, enum nhi_mailbox_cmd cmd, u32 data)
 
-diff --git a/drivers/usb/gadget/udc/fsl_udc_core.c =
-b/drivers/usb/gadget/udc/fsl_udc_core.c
-index 878d70b55530..af84ad5e10c1 100644
---- a/drivers/usb/gadget/udc/fsl_udc_core.c
-+++ b/drivers/usb/gadget/udc/fsl_udc_core.c
-@@ -2537,7 +2537,10 @@ static void fsl_udc_remove(struct platform_device =
-*pdev)
- 	DECLARE_COMPLETION_ONSTACK(done);
-=20
- 	udc_controller->done =3D &done;
--	usb_del_gadget_udc(&udc_controller->gadget);
-+	usb_del_gadget(&udc_controller->gadget);
-+
-+	udc_controller->stopped =3D 1;
-+	free_irq(udc_controller->irq, udc_controller);
-=20
- 	/* DR has been stopped in usb_gadget_unregister_driver() */
- 	remove_proc_file();
-@@ -2548,12 +2551,12 @@ static void fsl_udc_remove(struct =
-platform_device *pdev)
- 	kfree(udc_controller->eps);
-=20
- 	dma_pool_destroy(udc_controller->td_pool);
--	free_irq(udc_controller->irq, udc_controller);
- 	iounmap(dr_regs);
- 	if (res && (pdata->operating_mode =3D=3D FSL_USB2_DR_DEVICE))
- 		release_mem_region(res->start, resource_size(res));
-=20
- 	/* free udc --wait for the release() finished */
-+	usb_put_gadget(&udc_controller->gadget);
- 	wait_for_completion(&done);
-=20
- 	/*
---=20
-2.43.0
+These functions are static to icm.c, but perhaps it would still be
+good to swap out the prefix for icm_
 
+otherwise lgtm
+
+Konrad
