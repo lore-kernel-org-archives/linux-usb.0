@@ -1,94 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805682;
-	b=qYM1LECVvSHa0oNnql1MOyV5FMM0YSbbE4S88eXkysCc62dqN3YqJ/zeTehatTsFHeyx
-	 fzy79U6v3+zcZXnjTaQD1J0Zo6MhHOONVrcxEU6e6tF8z1cMmvZya5I6ZoOqRq0Cq7jXj
-	 sqkTYl/a3kBJ9pY11IYV+WoCKi6F1CXQ20aKvSjxwLKTKtq99SL0sGKqxNfgw6AQjtWiW
-	 mwuhiTa4ABU+zliFxIOlYkYyIleu3+U2SJdg66zOAtlAx/py8RbOL/J8M+HQX9sHw0HAc
-	 5aTW3UTwJot/zjlDS01F/faKND5fZ+J2icyRJZZP3pPwAEbCASuixq6fZ/L0z36Gv/g==
+	t=1796805738;
+	b=ca2VjCr0wMovjeGi1jH6+oo1anQ3od0jQKe5Cc+xGJGzNFr7d6GIVGIjGRoVOmZHFrJc
+	 eabpA7Z1STfa/1xJuQ5Gt8psnz/7EiuhoBpQaaKyz80M9vOYksjZNHVu8TWmhE6iAKMwc
+	 wDmM7XPAGvcq10lQDF3KOPfIY2x+w/bBdk3rmN3EmR5fSjki36VnbJ9S3ZFuR0CR/lBzr
+	 KksIHMKDPGXTyvnSO/mr6OiNwydTLUWxvlMRfui9KLIOgbibLztMaMIVbOT82hs7dLG2D
+	 u9+RE3sytkh/MtgFqzLJhuP1vVAukvhWXffeQkzuQq/cz3FDvjG7A8maN1Y2vM3A33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
-	bh=w/qPg6lEBjyyzEDhXTEqFwcZtlzWAsx2Dj0VvlOA9aE=;
-	b=VX9ws+s1HveZuV22dmUjgX6/mlAcjY3r08pO5GFt6pz5RzABgkX407yhimwYdcLhTOdh
-	 f/A1a9gtKO2ihMULWCDos0fYPyTA+XoQOpEJejHgBHy3Es6F6MolRJlapTjaiJX9GUpYT
-	 wHkao1eFjjh6ZYxveDAszWqY1u+LyHZ2G2ONTtlsa40Ahr8k+RWay2jtCkHML3zouH27w
-	 p3LKfZT9A/RmlcTpixQqIcXcHJrPf5eBU2BgN3jXuYwLAg0ZmFkELHNPtYDh9I0Xi9P8B
-	 u7DCHDuAvv+u3DJeom4e7tjKe6GaH+PB3xfs8bvXowPkBSNQYaV6myzjClk/eGSLDXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805738;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
+	bh=b6v2DXv9XafOrEGWUk2iOBZNwWspT5zGJT3xk03aBzE=;
+	b=2Ux8/4cIdQ5DyW9NHuEIlnSv0aoHm/4XhSNTUrimIoccViMtkdCZNUskF0H6bhKMxcjI
+	 DnjcJ9jvWWKXT7yxmpVli43zd7OyXkAnXsrrSghh40AR02UddjdmNDzz/j02j9Q4WEHP+
+	 gj9++kxif4fXKbynPTzhJ1Uu2L0EqiatFSAsvy7Y7HI/GXIn/5S9nJq+toNegZicsl2pP
+	 0WPbxVvY8XU0x1zozKmqMbv1xpEn9Sk7XXOByyDyQFD86p98pUuFgJaAC7SmPx93ntLjd
+	 Q3+s3jZKgFdV6LEspVHmDDvbxiq4fhQXuvzXzPOJBf5tUDDvaO7AGJ0LQ4PBQZipqBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j5jDz3Nw;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ynnk.dev;
+	spf=pass smtp.mailfrom=ynnk.dev;
+	dkim=pass header.d=ynnk.dev header.i=@ynnk.dev header.a=rsa-sha256 header.s=sig1 header.b=rssz8aAs;
+	arc=none smtp.remote-ip=57.103.76.201
+Received: from outbound.st.icloud.com (st-2006i-snip4-11.eps.apple.com [57.103.76.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935D7606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 08:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 935D7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6832F606A32D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 08:42:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6832F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ynnk.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ynnk.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j5jDz3Nw
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b2f59de176so629475b3a.2
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 00:41:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796805681; x=1797410481; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w/qPg6lEBjyyzEDhXTEqFwcZtlzWAsx2Dj0VvlOA9aE=;
-        b=j5jDz3NwnInUtLO/2Jo3Ec3DsBPDSKAqEN5jUbW+Bm9ny71f9O864N8SXXrLSaTpu8
-         J5Mmvz+Hh0c4N74GqM7l39olQoOmn02ulZJiqkLIs5MvrLma3c5Zi1SSXGwvdmdkfyMw
-         bGaId5p8LoAUrKp1zzyG0OicYWrNRIK6aXye58jQWmMGWOVjjF62IMHGbTu9mlw/0rG2
-         titi+W3IADmS4FWO/XxQvt74EIXvF59jhHTFszLMiCRVUWxxUV4LIyUB79QQyaIYfqvn
-         h8NKru6Yo9+rT4MJWVoy/FkQlcFXngCNwaacswjPgyv27sz/sNz0nJh8H3HNg/Hh0ik3
-         Ubug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805681; x=1797410481;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w/qPg6lEBjyyzEDhXTEqFwcZtlzWAsx2Dj0VvlOA9aE=;
-        b=P9rVd/fOKKMs7KBci7Dw6dmbtVXWtsM8tLJkfTf+qj/uU1hyceriiFniB5UGWQ3t3v
-         dXGOWEUoHW7PPhWyIBpWkL7YEp3E1HRYfnBt390QsA6MZvDX6QtOBYfPqzyfTQT1DKnQ
-         LfBBBA2s3nVRGcHwG0D4hpfBsOLKj16FlWa1z2WMqrJuhhF5vgCsI0YN+oE6kV48X/6L
-         HZccl3Fi4NcDjQRHpM2L1+Wj0abtrSq4ICWKHQlfEu6NmD83p8oz6UxbroM62xrYBUpF
-         sJ4CgBt2yxdNaycg7NBjzT7q2uLJRCIGxbxeMloig+Vh3c58NvqWwoa9MKpyCfH5w8QA
-         lKXg==
-X-Forwarded-Encrypted: i=1; AL+hErGY4BkLDy01G4aXqkSkXBmU6pKSBeJH4e2kde9YLmeNImfDSAHvGbE1GH8dYiuHVVCXJPhs8DfIR6U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmWKQzBYLQbgOOrpKdRdRdEz135OF2GGW122A7TE8WZR7lxnOW
-	cjk202BMNgH1PNV99ry9LUrB6jFXLZpiDq4SxfKmYAuD82mxKTDsMzad+JCF
-X-Gm-Gg: AZFdTZerXQsZBqGh0Py5uqp6olRKP58DniyF0O+8Ttx0mSO7DN/xDt+cWi3ICyS14um
-	uZFoAQWhDwDCWvTm5WCrmGG+xhA4mm/kWOtYkerFCjOzxbLWsxtZLlpiW5XiUcyYk4QOx8SKUUv
-	HjIwePpgBvyGbUKNpAC/DfItwH79L8+/+tdm8IRg6qfLYkAqibeOorTsl3LtNn6nZSCfKTkMvfq
-	stepO165DPPDqIIH2gWinNo3o/A8mcmlfKvosHbyFErN/oR9wGPJoFtnhCgKhQSRQPyyxa5kY8F
-	kGrovtf8xAdd+Ey4jTTJEp+ETlAVSD35Dp5HFBS7rYfbzlwCPzBQYxyjsidmVk3FODLdZmpeO9L
-	ws1viU4T+dG7w/rB/bR30ki98KAyO0yD9Lf7F7Ndlad6DzN4zAarA7gpWJXvDmKZT+jTKQk5+/A
-	kShcSRlzVUgzkJYr13rLenFFRTScShL98bcK36W0+wXMtjjghkpk+WKgNIpsdpNE4/dvwToqlQK
-	nIH3KkTcK9G1LB2igrmJu4rDDtYYtpBMBIi0Q+XM2J++a5PFi8b1fkwT4vf02dJAUxArnLSwVJk
-	Q9TYIIStWyD+ChLr+5UaKsLP7AsuUwQ9tXaK22Lpem0VEkI0+LpzxKd+bsxA/6ni2EEM4z5913n
-	V7w==
-X-Received: by 2002:a17:90b:3bc5:b0:3b5:dd3e:91d4 with SMTP id 98e67ed59e1d1-3b86f38ca86mr2581247a91.30.1796805680760;
-        Wed, 09 Dec 2026 00:41:20 -0800 (PST)
-Received: from [127.0.0.1] (ec2-35-80-38-66.us-west-2.compute.amazonaws.com. [35.80.38.66])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8844cbd5dsm1150463a91.5.2026.12.09.00.41.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:41:20 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org
-Subject: [PATCH v8] usb: gadget: f_printer: leave in-flight requests to the
- completion handlers
-Date: Wed, 09 Dec 2026 10:41:19 +0200
-Message-ID: <179680567992.1004.14262150868155534676@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=ynnk.dev header.i=@ynnk.dev header.a=rsa-sha256 header.s=sig1 header.b=rssz8aAs
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPS id F27D21800212;
+	Wed, 09 Dec 2026 08:42:14 +0000 (UTC)
+X-ICL-RepId: 01a259f7-b1db-7a49-b61e-7acc89411c8d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ynnk.dev; s=sig1; t=1796805737; x=1828341737; bh=b6v2DXv9XafOrEGWUk2iOBZNwWspT5zGJT3xk03aBzE=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=rssz8aAsEmFRH4fy/9fNfZJ6IgM5L8s+/hwc3J1UxvG9qYBf+8i6/28CajxZzDKy95nOqaCWKBZmV+eqdOi649HD8aPcYfuhytyanzGpeyDgqfdH4ZxR740nA3E5wSq2P8H4pKQ/6kxGU6ZXldY6D3BqC6MqeDuA7yFCrOX0YyrpfHOEiRUJArMRSMibiv95wxRv1FKzMNQSBhr51iZ9shCkOMhAhugsKWTiLV7Q/Ws/OA2soOQxtbNGMBRzZAKyytC9Za1cPeDuuQ7M4cjk3akEF95EKArsyjP5TYECrcBwW4qJA3xiEorlc0Tk8rW8tHIVNDH4e7owocwjqb4kaA==
+mail-alias-created-date: 1686161252489
+Received: from [172.20.10.5] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPSA id 5FC9D18001F1;
+	Wed, 09 Dec 2026 08:42:13 +0000 (UTC)
+Message-ID: <a1f8e36e-244e-49f8-a5d6-f75b303521a9@ynnk.dev>
+Date: Wed, 9 Dec 2026 09:42:10 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,165 +56,120 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179680185898.1194.13769482070931973403@gmail.com>
-References: <179668897404.24219.9430274615838262356@gmail.com>
- <2026120849-revered-scooter-2c67@gregkh>
- <2026120812-confess-perfected-e348@gregkh> <sashiko-outbox-255471@kernel.org>
- <179670987917.958.10145658306122598159@gmail.com>
- <179680185898.1194.13769482070931973403@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] HID: usbhid: drop pending output reports in usbhid_stop()
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org
+References: <20261127084612.222563-1-mail@ynnk.dev>
+Content-Language: en-US
+From: =?UTF-8?Q?Yannick_M=C3=BCller?= <mail@ynnk.dev>
+In-Reply-To: <20261127084612.222563-1-mail@ynnk.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMSBTYWx0ZWRfX0ATmAFTHFpmm
+ YPb9bsfI2j5qkY8okel6l/BNQIYsJ625vQvyp7uwwf+GldU3joxqLfljLV9jBKotwTicRAoxs+1
+ Mwu2PQoYCNoHsyGMH30nOxgtHGMT4jg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMSBTYWx0ZWRfX7r7eYlB8vT28
+ 55tlCS5qZ/000E6NZO3SKAYJbKaZkxai9IuUZAnHF4A6jTeDrVAhvQ6DW/ZaQbCd9jRPS6wJ9CW
+ MQkZwXDlppx3/l+FDIXekOKh1u1WDbqd37t+fYRkC92GmTlTbWVcPArPxWSoQzjJC0syYswTkqS
+ HhE5J0m36fmzhWjAj/22tnnq0RfhSbRejLOZa6FTgKJxojZoIQybf44uNzqb8N//m+HJnqNCGpv
+ ttcLpZS953U2NNoojnie3CkPHrHkcILKeZnbx+aZyF66kt75A3uqSzMy3HfkN/Zm5qvLITTsl7B
+ xJAKXPUNYVl33nJ9Z5WeAGofHpIMmMfT0P/JlWjU6Byhk2sbEj5NcsilizvTKU=
+X-Proofpoint-ORIG-GUID: EoR3LM6oSvzQAC3cFZePUPhJba-gzoSB
+X-Authority-Info-Out: v=2.4 cv=af70Dhot c=1 sm=1 tr=0 ts=6b191467
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=ip1r3hEevcMRvXd7E94j:22 a=VwQbUJbxAAAA:8 a=U3BZ_gzio7nATIchoPIA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: EoR3LM6oSvzQAC3cFZePUPhJba-gzoSB
+X-JNJ: AAAAAAABtDZt3xCUscCCy/kKKD0l/i3eVMiwC8h/Wy9z+/E4xo9ZcFqjQlvwRKD3UnudGD
+ PshRjbtRpLjGvlH42ymZ+qPbzComVVzYekVjPcz5JaQw8teVUFQ8eMdk0JNMLz/FhrYfI1
+ i4a6lhI568Jt8gSUSXWk6INK54rBtnpFSY6F5kgCxLCNiZmjosEWs1LjzIfve61gaHb6Io
+ InsJDHbFtprenWAUyX3XydbiGHoJBqEc4/iIZodxGcpqQ6whb4m+ZwtzuYcQM/wneMlOK/
+ eU0qFcZosP2sRA8YtFD+9Q8SZStDjj+LA7W7U/+1c2WyhJhKPh3+4iS9gIymF8cz/F2Uls
+ zuV40GCnNMmRz+kHuZuxz38UrJO14qp8X45eHbXv22bDnxrA0TxAxaIKmBM9+mhpeX3jg/
+ CuJi41EsZseJH+H2bH0IrveHsjicO5I7Rwlt40QjRsyiOuNvKi854f+Vq2AsL7enC+v0Fm
+ YpazbdGFoVdwJid9zI2vWqClkV6W3bMKdh22kiu1CMyqDkAGrOcCDk4fNdUrGZXxCWIb6Q
+ 1b5IzbLm6N1yZuNq1PSRqw3tvr9bnWkAEibLdcnJ9Sxy2ZR7HwFTQKSqCWvz/tvwRfqPyj
+ BwDaRLBGM4aHHwm3LioM4R/VfZ6thQeoc95vO1w54VrzA0w4HWa6UTZr11ewHSrjKy8R+y
+ SmUbuXU40gbJ7uS9OrFYhYIAmQy4dhHnARp6d/k7TSWShk6ACXM0Otki6ENQcRnNU9FyNs
+ gwfO2Hw1teZNk9BKyxfEHElJdMPidI1eC7PsjhkWpFQlfgnxnqVkyaX51AiB06EAu4D/An
+ c7/UL4IdbIrsubN5B4DkWmo7olToIQmGcEFDSqm6YwHZ9z805fJ28uYMPfulmWQaOJ7+1X
+ DiuTuPrpLw41keXQnYXAryI+6UoVh2comGTOtIT2i7fEISXv0o7ohi2y6KA25r92dfKPqF
+ KugWlw9jyXB3nc8hm/JGkKiR4qK9cwbnEjDPTlZVNLFWu9Hr5mAVyQb53UYz+FwV7aLiZJ
+ zpJYsNQxHFfmY+1IPubhbFfHaIsfX1RTwaFcy3uApKKinDmsh9frIPAhqO47k5BeW5OgVJ
+ nREwR7WIiYy1t5eRogHZ/D/8IZnJ+VieosQjFpPb0wOL1t/ZJxarjcw2NHkyBSZp1d3z8i
+ QjAoZIItRryOBrJBviDLcO1RaBTFZUYB4pBtVBIwBSTpMqI2GkabRDpP2t2LDpxOii9Cjx
+ HcSJlxhcN4Q35QRfsuCXZab8p0w=
 
-This is v8, generated against 36727e33dc6a (master, 7.4.0-rc6).
+Hey All,
 
-The reset change is as in v7.  printer_soft_reset() no longer moves requests
-off rx_reqs_active or tx_reqs_active.  usb_ep_disable() completes the requests
-that are still queued, and the completion handlers return them to the free
-lists under dev->lock, so the reset only fixes up the state it owns, and it
-does that with dev->lock held.  reset_printer is stored where it was before.
+I wanted to follow up on this, as I haven't received a response yet. Is 
+there anything else needed from my side for this patch, such as 
+additional information or a PoC of the issue?
 
-v7 had a hole, found in review.  With the drain gone, the reset's wakeup on
-tx_wait can fire while tx_reqs is still empty.  If printer_write() then puts
-its request back on tx_reqs after a failed usb_ep_queue(), it woke only
-tx_flush_wait.  A poller that had registered on tx_wait, seen tx_reqs empty
-and gone to sleep was never woken, and no tx_complete() could run to wake it,
-because the request never queued.  With q_len 1, it waits for EPOLLOUT with
-nothing left to wake it.
+If so, please let me know!
 
-v8 wakes tx_wait wherever printer_write() puts a request back on tx_reqs:
-after the failed usb_ep_queue(), and in the copy_from_user() failure and
-dev->reset_printer return paths.  The first is the hole v7 opened.  The other
-two predate this series and are included because the same missing wake can
-hang a poller there; the call is the one tx_complete() already makes.
+Thanks a lot.
 
-Reproduction.  The race does not need printer hardware.  A dummy_hcd harness
-drives a writer, fsync and the printer class SOFT_RESET at the same time, on
-a kernel built with KASAN and DEBUG_LIST.  On the 6.12 tree at 6339582103a2
-that harness reports list_add corruption from printer_write() and list_del
-corruption from usb_ep_disable() in printer_func_setup() without the change.
-With the earlier revisions of this series applied it reported nothing over
-about 1.2 million writes and 120,000 resets.  The functions involved are
-identical in that tree and in mainline at 36727e33dc6a apart from the rx
-drain list fix, so the same window is present in mainline.  On mainline
-built here, the unpatched kernel ran 56,903 resets and 546,829 writes with no
-report, and v7 ran 65,095 resets and 649,311 writes with no report.  One
-limit of that harness: the gadget's receive path is not exercised after a
-soft reset, because printer_soft_reset() does not re-arm it.
+Best,
+Yannick
 
-Those harness numbers were measured on v7.  v8 differs from v7 only by the
-three wakeups above, and that harness does not exercise them, so v8 was not
-run through it.
+On 11/27/26 9:45 AM, Yannick Müller wrote:
+> Each entry of the queue (usbhid->out[]) points to the
+> struct hid_report it was built from. The queue lives in struct
+> usbhid_device, which exists as long as usbhid is bound to the USB
+> interface. The reports only live as long as one HID driver binding:
+> hid_device_remove() frees them with hid_close_report() right after the
+> driver has stopped the device.
+> 
+> usbhid_stop() empties the control queue but not the output queue, and
+> usbhid_start() does not reset it. Output reports that are still queued
+> when the HID driver is unbound, for example because the device has not
+> completed its interrupt-OUT transfers, therefore survive a rebind. The
+> first output report after the next usbhid_start() restarts the queue at
+> the old tail. hid_submit_out() then reads the stale report which
+> at this point has already been freed resulting in a use-after-free.
+> 
+> Drain the output queue in usbhid_stop() along with the control queue.
+> Make hid_irq_out() leave outtail alone when the queue is already empty,
+> so that the completion of the URB killed right afterwards cannot move
+> outtail past outhead.
+> 
+> Fixes: a7197c2e4120 ("HID: Handle driver-specific device descriptor in core")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yannick Müller <mail@ynnk.dev>
+> ---
+>   drivers/hid/usbhid/hid-core.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/usbhid/hid-core.c b/drivers/hid/usbhid/hid-core.c
+> index d7cf2b56e117..af92192fca05 100644
+> --- a/drivers/hid/usbhid/hid-core.c
+> +++ b/drivers/hid/usbhid/hid-core.c
+> @@ -452,7 +452,7 @@ static void hid_irq_out(struct urb *urb)
+>   
+>   	if (unplug) {
+>   		usbhid->outtail = usbhid->outhead;
+> -	} else {
+> +	} else if (usbhid->outhead != usbhid->outtail) {
+>   		usbhid->outtail = (usbhid->outtail + 1) & (HID_OUTPUT_FIFO_SIZE - 1);
+>   
+>   		if (usbhid->outhead != usbhid->outtail &&
+> @@ -1260,6 +1260,12 @@ static void usbhid_stop(struct hid_device *hid)
+>   		usbhid->ctrltail = (usbhid->ctrltail + 1) &
+>   			(HID_CONTROL_FIFO_SIZE - 1);
+>   	}
+> +	while (usbhid->outtail != usbhid->outhead) {
+> +		kfree(usbhid->out[usbhid->outtail].raw_report);
+> +		usbhid->out[usbhid->outtail].raw_report = NULL;
+> +		usbhid->outtail = (usbhid->outtail + 1) &
+> +			(HID_OUTPUT_FIFO_SIZE - 1);
+> +	}
+>   	spin_unlock_irq(&usbhid->lock);
+>   
+>   	usb_kill_urb(usbhid->urbin);
+> 
+> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
 
-Not tested on real hardware.
-
--- >8 --
-usb: gadget: f_printer: leave in-flight requests to the completion handlers
-
-printer_soft_reset() runs from the control request path.  It disables both
-endpoints and then moves every request on rx_reqs_active and tx_reqs_active
-back to the free lists.
-
-usb_ep_disable() completes the requests that are still queued, with
--ESHUTDOWN, and the completion handlers put them back on the free lists
-under dev->lock.  It does not wait for a completion handler that has already
-started running.  A request that such a handler still owns, or that
-printer_write() is between queueing and returning, is moved to a free list
-while it is still in use.  The next read or write takes it and reuses the
-buffer.
-
-Leave the active lists to the completion handlers.  The state the reset does
-own, the reader's current buffer and the completed buffers that no one has
-read yet, is moved back under dev->lock.
-
-printer_write() puts a request back on the free list when usb_ep_queue()
-fails, when copy_from_user() fails, and when a reset is in progress.  Wake
-tx_wait when it does, as tx_complete() does, so a poller that slept while the
-free list was empty is woken when a request returns to it.  Wake tx_flush_wait
-as well when the failed queue empties the active list, so a waiting
-printer_fsync() does not sleep until some later transfer completes.
-
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
----
-Changes in v8:
- - printer_write() wakes tx_wait when it returns a request to tx_reqs: the
-   failed usb_ep_queue() path, which v7 left waking only tx_flush_wait, and
-   the copy_from_user() failure and dev->reset_printer paths, which predate
-   this series and carry the same missing wake.
- - no other change.  The reset change is exactly as v7 has it.
-
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 10eeeed..18dfcb7 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -666,6 +666,7 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 
- 		if (copy_from_user(req->buf, buf, size)) {
- 			list_add(&req->list, &dev->tx_reqs);
-+			wake_up_interruptible(&dev->tx_wait);
- 			mutex_unlock(&dev->lock_printer_io);
- 			return bytes_copied;
- 		}
-@@ -679,6 +680,7 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 		/* We've disconnected or reset so free the req and buffer */
- 		if (dev->reset_printer) {
- 			list_add(&req->list, &dev->tx_reqs);
-+			wake_up_interruptible(&dev->tx_wait);
- 			spin_unlock_irqrestore(&dev->lock, flags);
- 			mutex_unlock(&dev->lock_printer_io);
- 			return -EAGAIN;
-@@ -695,6 +697,9 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 		spin_lock(&dev->lock);
- 		if (value) {
- 			list_move(&req->list, &dev->tx_reqs);
-+			wake_up_interruptible(&dev->tx_wait);
-+			if (list_empty(&dev->tx_reqs_active))
-+				wake_up_interruptible(&dev->tx_flush_wait);
- 			spin_unlock_irqrestore(&dev->lock, flags);
- 			mutex_unlock(&dev->lock_printer_io);
- 			return -EAGAIN;
-@@ -918,12 +923,24 @@ static int set_interface(struct printer_dev *dev, unsigned number)
- static void printer_soft_reset(struct printer_dev *dev)
- {
- 	struct usb_request	*req;
-+	unsigned long		flags;
- 
- 	if (usb_ep_disable(dev->in_ep))
- 		DBG(dev, "Failed to disable USB in_ep\n");
- 	if (usb_ep_disable(dev->out_ep))
- 		DBG(dev, "Failed to disable USB out_ep\n");
- 
-+	/*
-+	 * usb_ep_disable() completes the requests that are still queued, and
-+	 * the completion handlers return them to the free lists under
-+	 * dev->lock.  It does not wait for a handler that has already started,
-+	 * so the active lists are left alone here: a request on one of them
-+	 * may still be owned by the endpoint or by a handler that has not
-+	 * returned, and moving it to a free list would let the next read or
-+	 * write reuse a buffer that is still in use.
-+	 */
-+	spin_lock_irqsave(&dev->lock, flags);
-+
- 	if (dev->current_rx_req != NULL) {
- 		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
- 		dev->current_rx_req = NULL;
-@@ -939,19 +956,7 @@ static void printer_soft_reset(struct printer_dev *dev)
- 		list_add(&req->list, &dev->rx_reqs);
- 	}
- 
--	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
--		req = list_first_entry(&dev->rx_reqs_active,
--				       struct usb_request, list);
--		list_del_init(&req->list);
--		list_add(&req->list, &dev->rx_reqs);
--	}
--
--	while (likely(!(list_empty(&dev->tx_reqs_active)))) {
--		req = container_of(dev->tx_reqs_active.next,
--				struct usb_request, list);
--		list_del_init(&req->list);
--		list_add(&req->list, &dev->tx_reqs);
--	}
-+	spin_unlock_irqrestore(&dev->lock, flags);
- 
- 	if (usb_ep_enable(dev->in_ep))
- 		DBG(dev, "Failed to enable USB in_ep\n");
