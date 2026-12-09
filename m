@@ -1,111 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809144;
-	b=appACyQMYwNlG4JhBYzLXOzRUQVd2epRYAPBz9mQqhGohq3GCHAeyTVdWKVWOfOWM+2b
-	 ID0n306jwlSAHXa4nCaRAqSVzHyRhRiwT2CEos7HNyjUk6KhmjGufSdlNMuD3NkbdXS1v
-	 hdk3pu+YDmZddW9DsuPLFK97Lgqlc5AEOQ50gvBLhLVziS7euPqHX+xZGeNAI3yStHmYW
-	 XW3Gqo1MuFQO2juLXAB9QTOB+wXYrZNETYB522BAjdX0vSrid8OMcqL6w6Ju6QkaGqjhR
-	 +TtPgGEfTx5vW8Sn/JoBS3JswReU1HNL57q3p8dUAoq/0LCUaw/YWCANdzzYrAzuu3A==
+	t=1796809930;
+	b=2Pi33lgKtKt5FUFtdARuKdfjVX6DOYVAQ87P/KCzmDdiyH9CiB6vDn8cZLM+Pb1zW4Ls
+	 8sht+tSzUtdu1uAzB861o5JSz8P9uJbg5V7a3AqAqJxVM3uSs/QkgewewMdh6a+50Hwv4
+	 cCjcTaGmP0QNWhM68CAoldj1VsT1BVys4nplRy1RAhKmxQlym7VQshoCnOMyBcXH86FD/
+	 0spPfZIXR70qKfxufaf54vui9fj89uZTzoCsCunwIxSpc8DRZ5/o6MBaNKA3wubvFCk+7
+	 K3kC3Zgf+WRWuBZhp5iHj35aNG8EXpx++MCgAdlzKHOTVlq1dcnohMk3nUA7xVOv7gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809144;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-	b=GF2VVrJSKa7NFff/vN6iztpyHWsHP7AX/5ZxqX0yfNi2cl9K8Js5kkggQ2S6sOqc+9Ed
-	 tKWjrvTwZ/MoCg6n5JWBKAw585ftBwsbHMJWLd2EdFWIwvmFVnoGW1bkxtbvzReOW4Gl3
-	 52FrgTDqeSypUq+tOAlFG+N3677vrkCIyR3rXUTLpN/WHrXn/hciY+zVh7+oJgQOgRtYu
-	 i3Y3gIvJaZv5sYmspSxaY+YIq4xmoO1VEktBkwbRG1mPOV0dpBwRMR79qfh0U6R4Q9s1W
-	 YbHjBwy5gqzJy1Lxu0PlVjiKHKrfwdcEcim82W5GMRVOwCq0/zw3k0P+951KfLKH1/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+Cvc2yx7gHvYVFtNiWArq/IHoxZwcTeCVUB/yEUIMRs=;
+	b=orMrIRgLsPqe3JR5rYIuqMu82hsudB12RzQD4fj+k8Ehrnb98O9Bb8LSxGI+B4yhVumT
+	 uxtC6eQhBilFBQ307PilxzVffjjnYrn63OuXTGeaprFvEYv9IZKIvf80YXHQRId73Bckb
+	 gOpo4Bi59xqQRFBFlBd1d7UDodGxvY/DNLyAJLTWSt+tvCwKWE7cII2XVp2R7A7phTY8k
+	 4hSNtwuK7h7HjR0x2pcBvBmvLAosgsNd1ULqCdc3m0txUeNrgoxxyIVcTLe0UaUYQY9iz
+	 5ohBQBQsFab2ZSAxFONYA2ZS2GGfJkf5ZPAv++zRnxepFLbSM4PnI3sMmKMev6BnK5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N6fTfh1x;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=etn4sT06;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ctT2YsBV;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE358606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE358606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C34606A32D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C34606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N6fTfh1x;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=etn4sT06
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aFmH1011786
-	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 09:39:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=; b=N6fTfh1xurnOeY4s
-	aiF4az0SCq0ByoXqawwzA+KgRCx5LFbfYrCKD8TNTezsSpS0suwqw839ekkdAFlV
-	++Me+Yzs8tMmIf/8pVaWacGxo3rByTTTOVeC7ul+xDoBE+9TNSW57ADV29SyxVCZ
-	u1L3FgPCrRgaOwl6rbxOgCzHIAiMT6+GqyuJurhldQKbtXlrOzE6o40WWgBB8uIv
-	vaTazsoF6L9UYJHAlhK6u15knqQvu5jr0457WdX4///511lLDJRbZADgRoEfJ5Wv
-	b4xSqIhN5J3d6kpf/Nk2yN3GbUYnF8a/a8mgjTSQ5GFFcxMJbSydY5pp9KauiM2Y
-	4dJVHA==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeresaqfw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 09:39:03 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55e7c8ba388so1618991cf.0
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 01:39:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ctT2YsBV
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b51284667cso73648a91.0
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 01:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796809142; x=1797413942; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796809929; x=1797414729; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-        b=etn4sT068XFKgakpY3+GMYXsMuXF5Z7cG4hbLEvAo1Y/l4E//KZe8j4QAO7dI2Qjrb
-         R9lIZaXxRAScODbY+Ap/nUiV4/hECYw/g0S7McDhz7WqcdOEb9aJMsBbKDi8UfJkJ9AY
-         Qzky/WjvSYXZ3X+ucN4A6xx2LqC504fNEEdxaM5sXqWMLyiwILxhI+rER1hAbcV0AGkU
-         Qvuh0wwh0f75bsm/oI3xZqTUaIkniQpkXqbFI/ZWuP3uqFFVREIPwYRlAXBma0wKTyHX
-         wtLtB9PduljPtEKk1u5hN8n85YthDqKRfn7LcUYKJ2+5bAh1djj2XPToHMux7+Kl67Nw
-         CcMA==
+        bh=+Cvc2yx7gHvYVFtNiWArq/IHoxZwcTeCVUB/yEUIMRs=;
+        b=ctT2YsBVMLNBa6VS1hRUI0Y6mEMOJpzVf5ZWsMkMcmj1AREB+Ns9LceWHqyZIg0YhY
+         MEuEBFFlD2w0sSW/zbfYu2RRdY+Z/sJe6qVMUIbzemWq8ChZ1Or44LIy2dgdEXz+9B+K
+         4P2fXw0SRwnNxwIc+bi3zlBfwqXHb0RhrXIAQpZ/cRGzXw/KtC68/Jl72hvNCmYYPhkq
+         z+xOH4bqT650XUixc99H1I5kIqTLqEAE0pPYG7bwPnKQ/10jdYOmNkGQV/bBefIfGJXE
+         URflwUwBXg+PETzHIQ6uZ9oJS9TI9X0u2AS0KjrYsoIcrgrlcSPvvw2/KPSOsu43UEwk
+         hXIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809142; x=1797413942;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eIkfNUI9DXIpC3kzes3V8RNhkR3FRpNYAnfQHJjWglU=;
-        b=AQHKSjsBK3gbr566KsQg5G/J1MXT4gdv0E0bzH8IUZl6geWVs98CPeIKqujehtfrdw
-         wen9qmYV7SnVThyH90N2EW3PvDBXHqn00Z09mbRUUk7EUUuZ8KgKCRk2tFCzrZcNI7eX
-         g3UquuUylQju6iWaE66cWWp0N6P6E0icAz/l5zPk1ZvilEFTNtzO1qkwjj0a8oCbvY7i
-         2USUQBkyneKv56nKZZet6P/Hj5iOieCGqwy/WbRK2eHKVmJArV+ZUeBG4UfmKuJ3H150
-         0DVteW/fICAsS24AFE3EBgvo00mSDahmrGad9iMlSdyLVoP+Xxs1z44GPPyHBu/zJMqi
-         a0yw==
-X-Forwarded-Encrypted: i=1; AL+hErFxR+RmeLZMKfnzWHu40+gJqT9S3vU7eqLY1+QfYUb4V/KFBlpudiOsGHCdgPjDjD/xx8CnATMekoA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IXGrqkdidNwSrR93UKqyO1j2ZS0AS5QC7OQAUeWiVXSp8HbVB
-	ae96063PMeyHSUrEuX6YGF1NhRdOBTvz/9hauGgD/yP/whaVbhDb9tE2PkwgqwAgT7zq4UxiwtH
-	a1u1vfyqq8fmmY8/yCgyPBajAOJndBIzV/mgRRdLXcNIvO2nlLYaPccyqtC1n0XeMuwSUe3o=
-X-Gm-Gg: AZFdTZcc0Omp/+tGkbTWk8eXmT/4bQugsrnP19xHMV4iJBzN+BuRDGkcMQPB068ZlsC
-	ZrrT6i80HOs5x/l12dFmEoh0qDNFsPNyByTF1ypp10n8pt3McMvY3J3EbNOxRUrqen2ymNcWEty
-	iyU97Rau9efDkClThhex1R4nFElb5JVQzal1YLLgYb1sB3mvn5hilwTpx5kOhvwE+Ois5y1c+C8
-	WgC7xD0zMrbo/ycN+no1YodWgzBfsOPkVaE0JGzU6rb7SIA+5uxRSz/AAMgR1gMVOW5pT1uDxhe
-	Oyawl5H0pD+xMmn82qA9ZcsabUF0Jr76y4klU+l76GznQZW3ToFkJeMB0b2hOWwgsiDx+J51G0j
-	lj00ZsSbHxVdzWl2AH/DXD8Boors+hwO75aBHVVhHxJ8Db5RzPGYqDvKBaI9GHQIxkW/85w==
-X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28628301cf.2.1796809142035;
-        Wed, 09 Dec 2026 01:39:02 -0800 (PST)
-X-Received: by 2002:ac8:4044:0:b0:55b:aadd:32bd with SMTP id d75a77b69052e-55e7d98e219mr28628031cf.2.1796809141374;
-        Wed, 09 Dec 2026 01:39:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm64833966b.87.2026.12.09.01.38.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:39:00 -0800 (PST)
-Message-ID: <f89acfdf-717b-443d-8169-acd0be52aa42@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 10:38:58 +0100
+        d=1e100.net; s=20260707; t=1796809929; x=1797414729;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+Cvc2yx7gHvYVFtNiWArq/IHoxZwcTeCVUB/yEUIMRs=;
+        b=V7sY4LTs256pk+RKp3hgR6MA2WQZyiDgybGstZN/Q/I4AsEMXZGxOjpstgclXDBupi
+         KJEQtCwhz47FCMRjNI2gxiwsQ51qziO6MVjPo3E6vejPZKNTVNAPJfWDxAqAW8WKq67V
+         NNsAwcKcgi6bY6mRWr6bYV5BaJRmHJo3IgibcgWRFodfKFii4ZznOcw2I6n9Qvt8pD7w
+         pO/pArs7yoqLOUHNRqVVtARYyCFURAER+MMEMOElCh/9K/2uXg6CI02SgcM4RmLEyZf3
+         iNLqwJ0ZMS8Fiyzawd8K3AjZ4YPj8swG4O1j1quyJSB5EoZNIVOHRYRiDq6Rb2OmXnde
+         bK1A==
+X-Gm-Message-State: AB4q+uEgcJIbNerBSGNYVJoexx4H+fkDHvw+F1jvGyvxn40phLDNFBzs
+	o/pTs6kPrC4TZWGWqiGoFZ/GWb7KWXrsIKHa321iesCyOAoFP2+a2M0KxDZJHPWaQOY=
+X-Gm-Gg: AZFdTZfumTp9ognPDt5gYS3N1WimVNVDHp6M1qe4hm9ZjaijQyb+5HBtdw3+MTiLOfp
+	iP5LSOTkHpvEhiUoT1LvgwFAthsCKB2ROZfpLzvbQknSdHMbMmtPjIlfWBcIN0X9H7nTjkcSHng
+	vPEqnVByny/5t8KT/7yyOCQbgYkIFgknXrAUgSo1glCeZzaYJelFV81YPHrECaASZ8jl8xvytER
+	Jog9KNvsnHDFp1C5fWHMR6JcA/tLesCPOU3U6txxIia96tRp7cuQPWjnT4kJfQZD52UGgauPhsz
+	BDEwxGQtt57Oo0sYBK5dVqdTjNaejUxt3ZshqWIAX0y0cLxZwYONm9q3UZUydtA0gEBQnxjxc2M
+	WNz3n3w9XrSJXAvWARvNaaZnGtcPenAOyd0Q84RfPLfxuAbyiJhVCjK1pmMkIWXk/vlqb8SQ0N8
+	KHbc4D6FzBUXGxp3EC2acM9uUWdd+AHberIFZWIKWL3zNR2rl5w5/9xV0Uu37/7lxPJfe9vgZ7P
+	ujlQHRuaSd8FWitJoPYU1/IZeM/Q/4Clf1wabPuDJBmiZ2+gCKIiyXYqgpIPP1cfooJikbLbx1y
+	AMSZ9+Gm/SEDvAaGI5Qp3qNf3ma+FUK70ZZ6r+feOEC7+bWAjyXOUQvp
+X-Received: by 2002:a17:90b:384b:b0:3ac:a11a:7c88 with SMTP id 98e67ed59e1d1-3b88069b542mr1637012a91.3.1796809929029;
+        Wed, 09 Dec 2026 01:52:09 -0800 (PST)
+Received: from [10.252.142.87] ([101.82.110.217])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc66f242sm1339820b3a.44.2026.12.09.01.52.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:52:08 -0800 (PST)
+From: Anfernee Cao <anferneemelokc5@gmail.com>
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org
+Subject: [PATCH RESEND] usb: musb: fix double put of gadget device on setup failure
+Date: Wed, 09 Dec 2026 17:52:07 +0800
+Message-ID: <179680992703.41268.11312580698118089966@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -115,83 +91,63 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 14/14] thunderbolt: Drop WARN_ON() in
- tb_disconnect_pci()
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfX9Hfxnoib+8jo
- LPaxDq5E+C5+3f9MxIXF76phpQiaTrim2Fmv/syNAEmKrJs7gYjeCIvYAmz4QOQ9Maxkqd9+cVC
- 0WN+q3fSC43Mwtn1gZF8578RDWe25WM=
-X-Proofpoint-ORIG-GUID: yHJGMmCKNomxKpdAlTvRyg7fLyVF5m-T
-X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b1921b7 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=RrsV2TEJT9L6CySx8DMA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfX+4UM0m584TT1
- nSFKseAQSQTOJHJKYNsK8Ix7clgHC9uJdqqIFSf9z1Y+QCoBcY0BCoMTtFCVsUr46yh42UJISsn
- hBmqJK9xFOX1hXtfk5oZ5DpQod9ckGYlKMygfqhkNNpgx2gFUqVvaaH9JWrzZVQXbbp2MWLiJe5
- 7L/d6Q6FKT6y7FuIimVHhZSTaosQoi5d5zOCotKV/Ge6AVLsCHT+b7R21RKFYOrjlFyhXSGZGQr
- Uu+fz4YKA/0HODl8/Sw2V7eA5Z+NZf3WgyPOQvsyutgXDu8xtWoypTcMxKemgFzYQvWOlgESijK
- rVAB1P4KKWJ1J7Im1bW6lYc6rSor1G8KRKvwEu/MvEO/tbwDkuFBMOH0BFI5nVx/fo0HrVC19sR
- xR73m3UvoWNbdmfRvwsDMgtk6CSm0pJNNk3re5TP4q00XNJt4vJA53XgE8fZQLvA30EYm/fgB0H
- GIwJQ4Nyd1KTqenpuQA==
-X-Proofpoint-GUID: yHJGMmCKNomxKpdAlTvRyg7fLyVF5m-T
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090035
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On 12/5/26 9:33 AM, Chunfeng Yun wrote:
-> tb_disconnect_pci() uses WARN_ON() if the upstream PCIe adapter port
-> or the associated PCIe tunnel cannot be found. This triggers a full
-> kernel stack trace in dmesg.
-> 
-> However, tb_disconnect_pci() is invoked when userspace deauthorizes
-> a router via sysfs (writing 0 to 'authorized'). Under dynamic runtime
-> conditions, an upstream port or active tunnel may not exist.
-> For example:
-> - If a USB4 router fails to resume or is unplugged during system/link
->   sleep, the disconnect flow may tear down and free the PCIe tunnel
->   before userspace deauthorization runs.
-> - If PCIe tunnel activation previously failed (e.g., due to link
->   training or Type-C handshake hiccups), the tunnel was never
->   established in the first place.
-> 
-> it seems unnecessary due to it does not indicate a kernel bug.
-> Furthermore, it causes unnecessary kernel panics on systems
-> booted with panic_on_warn.
-> 
-> Since -ENODEV is already returned to notify callers, simply drop the
-> WARN_ON() checks while keeping the -ENODEV return.
-> 
-> Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
+musb_gadget_setup() calls usb_add_gadget_udc() and, when that fails,
+calls device_unregister(&musb->g.dev).  But usb_add_gadget_udc() already
+releases the gadget on failure: usb_add_gadget_udc_release() calls
+usb_put_gadget(), i.e. put_device(&gadget->dev), in its error path.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The device model documents the same rule in the kerneldoc of
+device_register() (drivers/base/core.c):
 
-Konrad
+    NOTE: _Never_ directly free @dev after calling this function, even
+    if it returned an error! Always use put_device() to give up the
+    reference initialized in this function instead.
+
+The extra device_unregister() therefore runs device_del() on a device
+that was never added (or was already deleted) and drops the reference a
+second time, causing a refcount underflow.
+
+Drop the redundant cleanup and just return the error; the UDC core has
+already released the gadget.
+
+This issue was found by manual code inspection.
+
+Fixes: 3301c215a2bb ("USB: UDC: Expand device model API interface")
+Cc: stable@vger.kernel.org # v5.10+
+Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+---
+
+Resending as a fresh submission; no changes since the original (sent
+Oct 20, fell out of the queue during the merge window).  Sashiko
+reviewed it and reported no issues.
+
+Link: https://lore.kernel.org/linux-usb/179250629747.20696.17364135141613638741@gmail.com/
+
+ drivers/usb/musb/musb_gadget.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/drivers/usb/musb/musb_gadget.c b/drivers/usb/musb/musb_gadget.c
+index 016d3f3fc1e0..4bc4270088bc 100644
+--- a/drivers/usb/musb/musb_gadget.c
++++ b/drivers/usb/musb/musb_gadget.c
+@@ -1794,13 +1794,9 @@ int musb_gadget_setup(struct musb *musb)
+ 
+ 	status = usb_add_gadget_udc(musb->controller, &musb->g);
+ 	if (status)
+-		goto err;
++		return status;
+ 
+ 	return 0;
+-err:
+-	musb->g.dev.parent = NULL;
+-	device_unregister(&musb->g.dev);
+-	return status;
+ }
+ 
+ void musb_gadget_cleanup(struct musb *musb)
+-- 
+2.54.0.windows.1
+
