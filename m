@@ -1,148 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823006;
-	b=Du67SsGiTrvKPeWmq0gM1A/nX1oGMpPAZJ6YkmkhfYp/1aIIp9UGAoCWqodSIMOWuDr2
-	 XQVB13Ff1T4MiI3xI41s5sMeS8VkWvCxLqAbsaaFaoT/lhJPhOwgAt7RzHH8f5uNOnIpO
-	 KZP/DmYeUb0offTPJ1LyUZlie/3tW6kROTdAsLMarnHSwFuPJYwiwvK975zSe+aMUVyd1
-	 1FZI7mz4mLnymUdvYGPcICuvpw//YoUKEjwwzMpuB8a6Dv87aAbdoaqhgzp8TQudZeTL+
-	 VUPM9MUHX2FKLGuFzv7UQYPoZcyWAB1uXVMrLPflRXP1te/DokPcbX8OB4Xr4qzEf5Q==
+	t=1796824499;
+	b=uZ2hijMp4UhzqbYTupC835smTNMVFkHCF/qaE85++e0PKAlZ/GwXEVrQIEg14lKk5vfM
+	 r3PF9wa3uljFPEKDz0WhsMgqk3jIU05YJd1d0SCm5uG4I59PEfqJub3+kHhJ1xu3dgj/o
+	 kYzTvHfIpYcfQwFkMT29V8uocFplK/P2ZLqycfDRMSwPTzkg/kznilOXno77p5hl09xRL
+	 ULArPbfXGWhMnksHBgjKo0a95+Q2cUppi0ImQdhHkLeXDC13u6Ou235g3vPi9YDWraOhX
+	 upYAVHAjg3HhMpM4O3lcfg7CjbPi4zNmvUfsUzaLjO0s9QC7/lRT/+MhcCzz8XbGrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823006;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
-	b=2jREZJEbb/WtAfoz5RcbEkyBcmwfS5LfBnbqsPOQc64IjQf+3M0b/O0YoI/7xy/mglx5
-	 hXOHBDnEutPz4JwfrtNh4SieEgls8+jh40Rs6tlejhSp36q998HMSwwDao7Df3ftse4ZE
-	 IGGgQmXZltvcNQAcIYfig5QP39H9lNU12dhxTlgEIh1QlsZ8ItS8EH3I66/pNIrXfRPX1
-	 MXjpazvfmjRV9SqsRco49voc36K+qxYEGJJdtd1X9r9qTDH3QX83plbuyedmUGPKGvm8a
-	 Z/KyQemtUFSsEXbWIqLfvd/DhZ1aqyM0vFLAp+QXhxKQ1szRMTm1CMQUJGGfVT6iKig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824499;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
+	b=J655IfbgMmwlw5TlGwGxvYkzSucNou/Mj4KkEQ6oycgWUcjfGOmfCzWT//qjMmZvt6s7
+	 7ziPw8Nm5F+VmlQSIUUUsnCFjCGsoQUXPN5SMcFrXcJBKm/JQfW8dLW1Fr5dnUZWL5Bd/
+	 XMpJDTRCm3t1LkYC4KfH9F0Rf3AVJOQYrgAgbHUEiSG9gnJn32b5oYCsFMc7+rj+D5I/D
+	 2qPdOPtMf3ZLDeJLPPG0d8XD5IGe3tbk1pAKF0CymKIi3UM8XpE4jYshYMmH/QikNQBOc
+	 7RRxnMT9P2KFtgC69IL8p4eg9TKaov7o6Qeh7EY519nT4ldZ/n392AHx+mKzyohrIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=na9b9L37;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AECE606A697
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 13:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AECE606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3EA606A31D;
+	Wed,  9 Dec 2026 13:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=na9b9L37
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 44233240101
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 14:30:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796823001;
-	bh=MSzixra/LDS56c7Dj8ljrLBUkMOy2Jrmn4H+UmJGZYs=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=na9b9L37Ium3tG1gwCp8crgUOObv54FSP5XNQnVRwe3ut6ynAtmQDQZLQ75zCFSpp
-	 JZ1hv5L4yhhsrs+E2u1vBtArXhY0re+8WGO+2jRLb5haAoYj831N4DlxIBLLG9qCc+
-	 7buO4mpD22ge5+As+lL81JFs9Ifw2gteUaBNdrYB0X/d88lTb6iTfoTL8LHj9cUZGS
-	 8l336T5CpZX5F76xm01wYlS/H351Nes7LX+x/0GuiHDLRhIi5QutnhLiEH277v2NeE
-	 kf4sOT4nddFy18o1B0SQPYKwz4+m4KiDWI185gWec4J/0qCK9xCkKLqa2BH3aUGajQ
-	 5DVj+0tY+saXA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jkxXC1qGrz9rxP;
-	Wed,  9 Dec 2026 14:29:47 +0100 (CET)
-Message-ID: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
-Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-From: Markus Probst <markus.probst@posteo.de>
-To: Andreas Hindborg <a.hindborg@kernel.org>, Danilo Krummrich
- <dakr@kernel.org>,  Lorenzo Stoakes	 <ljs@kernel.org>, Vlastimil Babka
- <vbabka@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>, Uladzislau
- Rezki <urezki@gmail.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun Feng
- <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
- Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Alice Ryhl	 <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
- <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Lyude Paul	
- <lyude@redhat.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Christian Brauner	 <brauner@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Dave Ertman	 <david.m.ertman@intel.com>, Leon
- Romanovsky <leon@kernel.org>, Paul Moore	 <paul@paul-moore.com>, Serge
- Hallyn <sergeh@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Alexander Viro	 <viro@zeniv.linux.org.uk>, Jan
- Kara <jack@suse.cz>, Igor Korotin	 <igor.korotin@linux.dev>, Viresh Kumar
- <vireshk@kernel.org>, Nishanth Menon	 <nm@ti.com>, Stephen Boyd
- <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,  Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Pavel Tikhomirov
- <ptikhomirov@virtuozzo.com>,  Michal Wilczynski <m.wilczynski@samsung.com>,
- Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>, 
- Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	 <thomas.hellstrom@linux.intel.com>,
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,  Dave Jiang
- <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed
- <saeedm@nvidia.com>,  Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron
- <jic23@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- driver-core@lists.linux.dev, 	linux-block@vger.kernel.org,
- linux-security-module@vger.kernel.org, 	dri-devel@lists.freedesktop.org,
- linux-fsdevel@vger.kernel.org, 	linux-pm@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
-	linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
-	linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
- Mangold	 <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>,
- Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?=	 <ukleinek@kernel.org>
-Date: Wed, 09 Dec 2026 13:29:57 +0000
-In-Reply-To: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
-References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
-	 <20261116-unique-ref-v22-4-12029383206d@kernel.org>
-	 <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
-	 <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-i6Ykhd2acSCzNkhN2qnd"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015431F00936;
+	Wed,  9 Dec 2026 13:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796824499;
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jF8uiOmFnW5ftWTgcod7h+yUYdw0R/pq2TJWnP7CcoCb87W34uRKe1UrcOTRxRZHd
+	 TlWngxV6vCJ93PYiaX4e/BT8SBFGqPZc+D/tYhxW/jBSS2tCXXBBT/DsVrJdvtxTqm
+	 ucsBDv938IImNT+Efec4G03/o78bBJ7doNpZgNi/yxPM6Ih3d63OXq8B9CRwyNWv1K
+	 F5Auz2RIJHVtP/mjDiEWGsCXDB7urbf3WQVruzu3KzXgSOrnENm9G1VHuihmFY048e
+	 LOif25ZEcQQuSlKP/r+wlqJvQ559yia9+jp7a5NxXYy5k/dwvD1OPL5/pvBfNFdwo2
+	 m44+wgxCqrbzA==
+Message-ID: <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
+Date: Wed, 9 Dec 2026 14:54:54 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -152,110 +51,119 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
+ <20261209-sceptical-nano-mink-25ade0@quoll>
+ <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+On 09/12/2026 11:57, Minda Chen wrote:
+> 
+> 
+>>> diff --git
+>>> a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> index fbabe99e9d5c..d9c492271271 100644
+>>> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> @@ -10,17 +10,40 @@ maintainers:
+>>>    - Minda Chen <minda.chen@starfivetech.com>
+>>>
+>>>  description:
+>>> -  The USB DRD controller on JHB100 BMC SoC.
+>>> +  The USB DRD controllers and the USB device-only controllers on the
+>>> +  JHB100 BMC SoC. The device-only controllers are not connected to a
+>>> + USB  PHY. Each one is connected through a PHY adapter to an xHCI
+>>> + port that  is exported to the server host.
+>>>
+>>>  allOf:
+>>>    - $ref: snps,dwc3-common.yaml#
+>>> +  - if:
+>>> +      required:
+>>> +        - reg-names
+>>> +      properties:
+>>> +        reg-names:
+>>> +          contains:
+>>> +            const: adapter
+>>> +    then:
+>>> +      properties:
+>>> +        dr_mode:
+>>> +          const: peripheral
+>>
+>> Entire allOf should be placed at the bottom, before unevaluated/additionalProps.
+>>
+>> OTOH, why does this device have different IO space depending what is plugged
+>> on the board?
+>>
+>> Best regards,
+>> Krzysztof
+>>
+> This device treated as and virtual USB device and plugged to server(x86 chip) over with PCIe interface,
+
+No I am confused. This means you described x86 DT.
 
 
---=-i6Ykhd2acSCzNkhN2qnd
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> different with origin USB with physical port. 
+> The adapter io region is Starfive self developed digital module.
+> 
 
-On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
-> Markus Probst <markus.probst@posteo.de> writes:
->=20
-> > On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
-> > > From: Oliver Mangold <oliver.mangold@pm.me>
-> > >=20
-> > > There are types where it may both be reference counted in some cases =
-and
-> > > owned in others. For such types, obtaining an `ARef<T>` from a `&T` m=
-ay be
-> > > unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-> > >=20
-> > > Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef=
-<T>`
-> > > would require) and a marker trait to indicate that the `&T` -> `ARef<=
-T>`
-> > > conversion is sound for the type. A type that implements `Ownable` ma=
-y
-> > > only implement the marker trait if it allows an `ARef<T>` to exist
-> > > together with an `Owned<T>`.
-> > >=20
-> > > - Rename `AlwaysRefCounted` to `RefCounted`.
-> > > - Add a new unsafe trait `AlwaysRefCounted`.
-> > > - Implement the new trait `AlwaysRefCounted` for the newly renamed
-> > >   `RefCounted` implementations. This leaves functionality of existing
-> > >   implementers of `AlwaysRefCounted` intact.
-> > >=20
-> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> > > Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-> > > [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
-> > >   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, upd=
-ated
-> > >   safety comments. ]
-> > > Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
-> > > Acked-by: Danilo Krummrich <dakr@kernel.org>
-> > > Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> > > Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-> > > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-> > > Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
-> >=20
-> > I haven't unterstood yet what use case this has, so I am trusting the
-> > other ACKs here. Maybe a precise example would help?
->=20
-> There are types that may be both reference counted in some cases and
-> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
->=20
-> For instance, in block we want to have both `Owned<Request<_>>` and
-> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
-> in this case, so it should not co-exist with the `ARef<_>` kind.
->=20
-> Before applying this patch, it is always possible to obtain an `ARef<T>`
-> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
-> would be possible to obtain an `ARef<Request<_>>` while holding an
-> `Owned<Request<_>>` via the deref on the latter.
->=20
-> So we split up the trait to allow types that opt in on the `&Foo` ->
-> `ARef<Foo>` conversion, and types that do not. To do this, we rename
-> `AlwaysRefCounted` to `RefCounted` and add a new trait
-> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
-> ARef<T>` for the new trait so that only types that implement both the
-> traits get the conversion.
->=20
-> Does that make sense?
-It does. Thanks!
 
-If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
-invariant that the reference count is 1, which allows it to be safely
-mutated.
-
-- Markus Probst
-
->=20
-> Best regards,
-> Andreas Hindborg
->=20
-
---=-i6Ykhd2acSCzNkhN2qnd
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsZV8obFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSxCsP/iLECvUfXH2KJVI+e6AJ
-ClmvYhaTyjO6az3cN9gfOQBn6gFFobrrvWLZmXkd89/f69ORRvp1IWE3McKGWrzc
-bILclsjLd1uhCM0cG6KbclEY4YKpKrxam0LVbaslQA+N1xBh8zWX9kR7TCLAWzGD
-IM0T9lmQu1Ej8/7Dj5pEtPRAi8Nqa3aeBwLYcqc8Fuc8U1YT3UxAW8Y6uRfZvwks
-ds05hVoULtzuuIOdRe+QyC5tQqy+kM1goXZr2GEO6PMXFiPuXOetw6pzWKNgdOIr
-wuv9DbUusRtOoX6xcEucdatipL3qx9+OIeNTh9NZH8Hi45aQLJSiJZS9P6eqwbSd
-GFNXqtc3mGjmw37DmdxO+2Pq8QQhrcqukrLsSgYVaZQvj3yzUqIlzCB93IZNBBNv
-0engMFZ2RxjOPntgCkNuU9hhYr/8xzpzjQ/ATrrbSPcC5klNMD0xN+lWxaIN67dR
-iLKsxfTcT5Ouq9g7ZjrNzuvdyhKGLt+IDihLjFKKgrjkD39jETCU8ZEY4ijMZ8Ph
-X7WEm6ULji1PsNptAPmFnYNFy9UiQe5nIQX4anbNURPX53Ilv/LnCWD3qu+9Pe6b
-L+8LgAVO+pu146mANL13g3ZaH++lJ/ZShT5bhV2Mg+jaISoj9+ZvCJtHXVg2LgyG
-ONYQGHbdv8Z/RmlzsP9HSrKK
-=fDhm
------END PGP SIGNATURE-----
-
---=-i6Ykhd2acSCzNkhN2qnd--
+Best regards,
+Krzysztof
