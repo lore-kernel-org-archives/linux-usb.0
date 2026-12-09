@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817425;
-	b=XxQa7WBTCOknEFMk/qNKJnigWJvitJnj9nCNTBrKV85HS6IHnujQTZ1lqVuNDJyIJ+3j
-	 RWmTgLiyyrQqudxqT6P6BefT+C4Fu0oGJF4vU3u/HN60AI+jDnffrkOPgngIvQKQ+sAhG
-	 EgUpUriEegKiNF6TuT2wiIkQWYm+M2pQ/zbw5/hyVHvTRCF/iixtUhnwoCEuPnVRSIC4D
-	 hXqk449c4KNJF/KpH5jpYfjDM/BrWP/3HISJgY/0V3X6Qp+OiEU5UIzpR2Vj6H7cuhTEh
-	 wKjb6CgDmUbRW+no0fcl/HJKqYTrajZCNOUBwV5E7FX63PAVqKZU81QCrlwMONNfxmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817425;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=10ATOFfhuklno09ASGeNFhDEU5gH8kM7XOZRpsEfQ7I=;
-	b=BTLeHqo/Tj62i0LTkRpc3BDC/JfzaECN8oqitgwh58le3eGl+xrcbLYuEwqpK8PLqEz5
-	 I4zdZ4KE/H0r2xveqYd0GI9lhkGnlwSWID+kgXvgQYnOXNo/kQ1xa6GbuZ5MxBVcECGcz
-	 LRrVCckVZF2JqXD6FCoQFwVhoonUJPWFQnIRi594ZOiGxOzGHh2+/UB28yF3nicwPGwes
-	 Yzy07x+d1Xv9YErtw3dyTmEbxxPl5Ek4/TMOcfbxEa1zZ0joj11bCxuzJ3bkHKCqL93hz
-	 +kyRNdKjFe0w4VAHVNEgbaZotq/e6Iz+vsFgosualcz8fUZ7r0v/tTNHDcwmfDeVw3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ir7pHp7M;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796818287;
+	b=0dyQHxAdWWE21nZoyLy9aKDFDvWIodivGR5REqUMJ3qHfT9NhJ/ZUyo7C6ZYSCVf2pn0
+	 ZiHh6YRe8iEFwXXf70SwyyjfXbgvcQ9JPjzSAhbHdWzglfUfM5PwHsT6Qdqzy1xVWqV16
+	 ZtzoVp1ZinZ5rq74P+V7flVerukxwToqpkfoUwQwr2i995PZTcz0ITWupvWKwtHb08Inp
+	 TqzjhbYUasTQ/zet+L6pPb5MEMHTPV3h8B2RwaCAsXJlbnsrslvk1fnhKi/xjNW4xwEVd
+	 NKxLZUa4p+o+si+Y4sIqRcZcJW5r2PWDwr/lxjbVW2WuGssBwD/GH15Z5cqSZE5yvng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=etiK5BdlaqplEZAZ1oqM+xrbt0lbiP0ZMzRmaK7A6cQ=;
+	b=RSyBk6WB0ejEzZOSAaNgXJLwQjZd5yB+3XXjQFpW9Djz5ock7352DtJSw8QbZDM5YbPs
+	 AAzsvtv3AsHH9U2yTvXu8/Um+1Ygzpt2f0Y2IuOhBbNY8I8m9nxHpzy+W/V70FaiDVJBx
+	 KoFVS2Kn9AYgvMcAI3aDhSCSYAoiAmQwRW+8y+r+eNBb5mLf0GlMy60sqZIujgZKOjveQ
+	 CqD8svxWVNIF/j/di/P3F4kAr+wtoZpRZeXFKBqnCe5QZqg92JO5wZ6JDUPd6bKrxbyba
+	 iOn2r7MbvhqQcvonXMZGwEXZFB6TN0WHML8AvRLG+n0P2v07sB5fq0zylZDjuritSAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3RW6EKx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71BC606A32D;
-	Wed,  9 Dec 2026 11:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C71BC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3DC606A334
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 12:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F3DC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ir7pHp7M
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3RW6EKx
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d2f5f1e26so8087231cf.3
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 04:11:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796818286; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MKqMeeiqFIkppG0bajur7CKyXZvwttsEeMG0pwHKSRfCD1AAXmOKmJlVRb0dW9hcoH
+         095AqSJKhWdMX24f8OEoGb9zdo16golnW2u3a+yvzei2hu598rGrOaEkc7Z0ipySw2RG
+         kxmnTgcw0r4O5YkQ7mCMBkB7SducSQUsNzLjC2LhZAuLdRWI4lSy8QTdTGumhLW14YWu
+         LvQZWOIoP+JByy5W1WJeKti+3tXEHuljnvZJ2itgK1EIVI5Dhyz81s06h950Dp0nWzx/
+         B0moBh/rjYdLhILenLO7vnwBfjExXG1dVbmYMuypvndGmL8cOGCk6ezUL17bjynk3T+X
+         1K2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=etiK5BdlaqplEZAZ1oqM+xrbt0lbiP0ZMzRmaK7A6cQ=;
+        fh=ThXSQ2TwzIZRE4d7kHnqo5syTiXicVYy9vKy/GXtShI=;
+        b=I1M4I++64MZjDLIpNbE0nhnwnVEKJmJiTLLxS3impqYeVxvoqQqZsT7HTlsS1atBnJ
+         nn7JFk+3MBddDTwK/xBKZw3ngJT2mkmvM/7KSP/2yjjeFTObw+0YJsP5t6KbzJE+Ky4Z
+         e9iVLfe91+gUDBDjjyQm36WmKFD2Czmdm3/9YIZcfMbSbTUfOoBTT2l0aSZSVF1voTHZ
+         X9YK/egFwO4p+6glJh3qvO7sPJ0oFHCvkYyMyALd1oZ+8UUdISfM7Ri8Qj1077hJVPX5
+         eR8D+WKOUNinSV3YuF4k40NPYOR54rMcmI9cNm71i+Z6wvSm/1KGv87VBPRKBc1Q8hsE
+         iGng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796817424; x=1828353424;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=10ATOFfhuklno09ASGeNFhDEU5gH8kM7XOZRpsEfQ7I=;
-  b=Ir7pHp7MDZISDtcTB3sOD2Z2Ul2oNQEtkbhBIz1knassWdufeAojqh5U
-   VJVS3icE2WIXd60xKJlTqUv7qYIEjrwRoMiobfMGb1SCdEVX2suTGftkd
-   2Gi2AAaFZKCuxOMXABHCoqQSCuFfscXQ4Kxo907Ljm7Zsoqd6+AH/U9mz
-   lvIJBt4M0R4wGMQ0WYy7Lb4/n8rkA8JkNjFFQgudj3l5dzx7SXKnFhf3Q
-   z0KGI5kDdZyewRVBtkTwKZPtuN0/XB7dAEMjqglbbZgm5NiTwxdC8pCfv
-   EAOH8svu0vsoYc1drH3qRXQp2Ar8sqaJ4jz7Fva9VQmS5tUJ9EVBdDevb
-   A==;
-X-CSE-ConnectionGUID: bFEQdW7PQwmdMZ0mfDT6IQ==
-X-CSE-MsgGUID: FyqgbwetRaal5wkNTNXWSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5662187"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5662187"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:57:03 -0800
-X-CSE-ConnectionGUID: o+A7H5cfQuWBqKqa/J8KwQ==
-X-CSE-MsgGUID: DVoo6CSmQOW1XX2vQWMEOQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15373613"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 09 Dec 2026 03:57:00 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 25FD099; Wed, 09 Dec 2026 12:56:59 +0100 (CET)
-Date: Wed, 9 Dec 2026 12:56:59 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?SsOpcsOpbXk=?= Carrat <jeremy.carrat@icloud.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org, Lukas Wunner <lukas@wunner.de>
-Subject: Re: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter
- often fails to come up on MacBookPro10,1
-Message-ID: <20261209115659.GL210128@black.igk.intel.com>
-References: <179681523443.3740.1614337563862219452@icloud.com>
+        d=gmail.com; s=20260707; t=1796818286; x=1797423086; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=etiK5BdlaqplEZAZ1oqM+xrbt0lbiP0ZMzRmaK7A6cQ=;
+        b=e3RW6EKxe9tH32NQjqdmIVW+Q19hfMOcN8ojpNwzcxT5dd5w6AhlRoUsO37ZlDSccS
+         eHTWM7LN9Dz58uhmjoSS5NGkjIUqDBfqD5ym9GSYFk+8ZgsbSF5AUKpbTKy0KAJZAxOc
+         YCJ4EhS94VYsBx1fYUZqDOgMbLbFvVyxCrsQAdQvWF+lYjQ+9hQaHSR/KQ9bK2nF2wnE
+         u8OxOEnHPZMq+mti8ZDJ6rhn60xg0t4SdlxnBqUHKgNwu7sbAepEpSScUjqTnNPrgLSk
+         3BIR8iQekgfep0SusNf31hI18MHB3y6PwwUmqCsb/klK3B2/rKQs3RG5XqXp/wQbJjH4
+         N/Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818286; x=1797423086;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=etiK5BdlaqplEZAZ1oqM+xrbt0lbiP0ZMzRmaK7A6cQ=;
+        b=u/ebYgZEmcenAFt9BhQ0D8VYA5c0q9t2OA+KMH82eHy07CoS9o1IYusPUFWwUnIjVt
+         9ZWyIdz2let2OJtmDbJTzy/fBU0pOOAAOP4qKldzXD9O9PNWdtjTdLip2o/q0wshKSsq
+         eNa1QUn4JfPJYjfe+CCHoR8dn/0UfKDtxlXCOQfxPd3coL6oV77DL9kKoUaV3up9x4/B
+         pru5fNX7kygqT8tCY1ORC1YUhHQBn0OLqeCE4oJZb7IamOV/Y1E4tuo1rEu0fvRCiFxF
+         EAnKiX5Bih9QgPKdk0uGp33jWkqCbH5cmH3VEfLI/6CwLN8mPpMF9H9Be4Mwi8EPN2Ei
+         Mtiw==
+X-Forwarded-Encrypted: i=1; AL+hErG2FmEF3MqUAiGWKE430qFh+AKuGDIAD6o1r14cAP3y7wRfX5J98w6DSu5EEdrGUGp2CK+rTi1/DuU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCPXNzu2YTCEtCDP9XN0S1wylZ5ETVr1wNwXkyMMXX7DnDy/qg
+	hEquMrP/amw3L3kYHcNySLzCkOMP5Cihce+gTFP/2CCfZ11qTNNpldybq1NIe2lfW57LVYNf13n
+	vN27hgj5Kne5aGLXlBPm8Owr8hTgBfTw=
+X-Gm-Gg: AZFdTZcniLB1sBx1a0m7xUKqMZny8s/YmzjLXpytrISceGTl4uDx3CVIyFEJIa6oNrh
+	DGF5fKpz+XUzx2afgIsznNVSUqqQW/Vv9pltz1h0i7bJkK9GTa1CufNOJuzxjqOP4Fp8rtUlSgy
+	v9cjlLv0uUOgzfGj6WtSAWK6CX9T++0FwL5wOanUgPjnbfdOcH4QgQlC9IgrkDuCSQwLX5WJ0Fv
+	vxcSBUDDzEG9zxX6ZZTOcuKh5UmVcEIKF9MoJJ7a0I68+/lx7FI0SR/qYQtWUwF3BQjxGOupZyJ
+	3d+FyY2khVeLB78MOec+65p16LvAxb22d9w+Yt7BixELoKGkLOrxA7TjN4oe0ubMWvGZkZGt6nz
+	zHudWDojVNPeTtHEJimRs0d5+1loL+qISHfjnYr6oCwEANGGHzELRxHYcvnxUOVnF9RC1HGsN8v
+	AJ26tg5DslJ4upDj+YjhQZ/umAYUw6RX9Mi1aGJP9od4RsQxaBkHXj1bjcOSXwAjVnZCnmHWWjI
+	ITU2GuhZ1/fNLb47ky3mWM2Jo9I4p/+Q+mf
+X-Received: by 2002:a05:622a:1ccd:b0:536:6378:c806 with SMTP id
+ d75a77b69052e-55e7da3b860mr25553701cf.26.1796818285530; Wed, 09 Dec 2026
+ 04:11:25 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,853 +105,32 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179681523443.3740.1614337563862219452@icloud.com>
+References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
+ <sashiko-outbox-257026@kernel.org> <6ab68394-1e32-43ed-9121-627525ba0584@suse.com>
+ <CAJVRaEX+4MJqAnQfQo3ketdUtaPvSSMXWo5MaEnWMHAPOjD2dQ@mail.gmail.com> <a784585a-c166-4c52-b934-d39315d94ab1@suse.com>
+In-Reply-To: <a784585a-c166-4c52-b934-d39315d94ab1@suse.com>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Wed, 9 Dec 2026 13:11:14 +0100
+X-Gm-Features: Aa3M54q24afvesFf8XbYziARBJw-szUunfVOjrf4wYygqvIvXo4cu1oXJbFHi_w
+Message-ID: <CAJVRaEWBEmfiOjz-W=ZAxqNBrs5ijy=+uG31f0kqdHF4XazBNg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
+ urbs at once
+To: Oliver Neukum <oneukum@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org, 
+	Alan Stern <stern@rowland.harvard.edu>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+On Wed, Dec 09, 2026 at 12:39:29PM +0100, Oliver Neukum wrote:
+> Well, we have a helper for an aggregate operation. That should
+> not rely on interna. Now, you could write a helper for that wait as well.
+> In fact, probably you should. If we centralize an operation, it should
+> be as good as we can make it.
 
-On Wed, Dec 09, 2026 at 12:20:34PM +0100, Jérémy Carrat wrote:
-> Hi,
-> 
-> The Apple Thunderbolt to Gigabit Ethernet adapter (Port Ridge 8086:1549 +
-> BCM57762 14e4:1682) often fails to come up, or drops shortly after, on a
-> MacBookPro10,1 (Cactus Ridge 4C, 8086:1547, software connection manager).
-> The same adapter and cable work fine on a MacBook Pro (mid 2015,
-> Thunderbolt 2) running macOS, so I don't think the adapter is at fault.
+OK. In v4 a first patch will move the wait into a helper in urb.c and
+use it in usb_kill_urb() and usb_poison_urb(), and usb_kill_urbs() and
+usb_poison_urbs() will then block all urbs, unlink them in reverse
+order and only wait. I'd keep the wait helper static, as drivers have
+usb_kill_urb() for that; tell me if you'd rather have it exported.
 
-It used to work well. This was the system I used to develop the full SW CM
-support so it was tested quite much at the time. I still have CR based mac
-here, if it still boots I will try it on my side.
-
-Can you add thunderbolt.dyndbg=+p in the command line as well and provide
-dmesg?
-
-> Kernel: 7.4.0-rc6 (vanilla build, b83b037f), untainted. Same behaviour
-> on 7.3.8 and 7.2.11. Distribution: Fedora 45 KDE Plasma, NetworkManager.
-> 
-> I see three different failures. The logs below are with thunderbolt and
-> pciehp dynamic debug enabled.
-> 
-> 1) The Ethernet controller never shows up. The tunnel is set up and the
->    upstream link is fine, but the link between the adapter's Port Ridge
->    downstream port and the BCM57762 never trains. tg3 never probes
->    (checked with a kprobe on tg3_init_one), so the driver is not involved:
-> 
->      thunderbolt 0-1: new device found, vendor=0x1 device=0x8003
->      pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
->      pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
->      pcieport 0000:09:00.0: pciehp: Slot(9): Card present
->      pcieport 0000:09:00.0: pciehp: Slot(9): No link
-> 
->    Link Status on 09:00.0 stays at 0x1011 (DLLLA=0, LT=0). A PCI rescan,
->    or setting Retrain Link or toggling Link Disable on 09:00.0, does not
->    get it to train either. Only a replug helps.
-> 
-> 2) The controller comes up and tg3 probes, then the link below
->    06:03.0 goes down less than a second later and stays down:
-> 
->      pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
->      tg3 0000:0a:00.0 ens9: renamed from eth0
->      pcieport 0000:06:03.0: pciehp: Slot(3-1): Link Down
->      pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
->      pcieport 0000:06:03.0: pciehp: Slot(3-1): No link
-> 
->    This happens mostly when NetworkManager opens the interface right
->    away. If the interface is left down for a few seconds after the plug
->    and then opened, it usually stays up (1000 Mb/s). Once up, ip link
->    down/up (tg3 chip reset) does not cause any link change.
-> 
->    But with NetworkManager kept away, the link below 09:00.0 (Slot(9))
->    can still go down about 0.3 s after tg3 probes. On 7.4-rc6 this
->    happened on 2 of 6 plugs:
-> 
->      tg3 0000:0a:00.0 ens9: renamed from eth0
->      pcieport 0000:09:00.0: pciehp: Slot(9): Link Down
->      pcieport 0000:09:00.0: pciehp: Slot(9): Card present
->      pcieport 0000:09:00.0: pciehp: Slot(9): No link
-> 
->    I have also seen the same Link Down happen on its own a few seconds
->    after the link was up and working, without touching the adapter.
-> 
-> 3) Sometimes plugging the adapter produces no hotplug event at all,
->    even after several replugs. Unbinding and rebinding the thunderbolt
->    driver in that state shows the port stuck in state 1:
-> 
->      thunderbolt 0000:07:00.0: 0:3: is connected, link is not up (state: 1), retrying...
->      thunderbolt 0000:07:00.0: 0:3: failed to reach state TB_PORT_UP. Ignoring port...
-> 
-> Runtime PM does not seem to matter: forcing power/control=on on all the
-> Thunderbolt bridges did not change anything. ASPM is disabled on the
-> whole path.
-> 
-> As a workaround, a udev rule keeps NetworkManager away from the interface
-> for 5 seconds after it appears. That avoids the drops below 06:03.0,
-> but not the Slot(9) ones, nor 1) or 3).
-> 
-> Any idea what could be missing compared to macOS? I can test patches.
-> 
-> Attached: dmesg of a 7.4-rc6 boot with 6 plug cycles (2 failures, no
-> dynamic debug), lspci -vvv of the Thunderbolt path and lspci -tv. I also
-> have the dynamic debug logs from 7.3.8 if needed.
-
-From tunneling perspective I don't remember changes that could affect but
-I'll check. It maybe be that some pciehp changes affect too so I'm adding
-Lukas just in case he is aware.
-
-> 
-> Thanks,
-> Jérémy
-
-
-> 00:01.1 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor PCI Express Root Port [8086:0155] (rev 09) (prog-if 00 [Normal decode])
-> 	Subsystem: Apple Inc. Device [106b:00f7]
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 256 bytes
-> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 25
-> 	Bus: primary=00, secondary=05, subordinate=6b, sec-latency=0
-> 	I/O behind bridge: 4000-6fff [size=12K] [16-bit]
-> 	Memory behind bridge: c1f00000-ce2fffff [size=196M] [32-bit]
-> 	Prefetchable memory behind bridge: ce300000-da3fffff [size=193M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort+ <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [88] Subsystem: Apple Inc. Device [106b:00f7]
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
-> 	Capabilities: [90] MSI: Enable+ Count=1/1 Maskable- 64bit-
-> 		Address: fee06000  Data: 0020
-> 	Capabilities: [a0] Express (v2) Root Port (Slot+), IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag- RBE+ TEE-IO-
-> 		DevCtl:	CorrErr- NonFatalErr- FatalErr- UnsupReq-
-> 			RlxdOrd- ExtTag- PhantFunc- AuxPwr- NoSnoop-
-> 			MaxPayload 128 bytes, MaxReadReq 128 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-
-> 		LnkCap:	Port #3, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s <256ns, L1 <8us
-> 			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp+
-> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
-> 		LnkSta:	Speed 5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
-> 			Slot #2, PowerLimit 75W; Interlock- NoCompl+
-> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
-> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
-> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
-> 			Changed: MRL- PresDet+ LinkState-
-> 		RootCap: CRSVisible-
-> 		RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna- CRSVisible-
-> 		RootSta: PME ReqID 0000, PMEStatus- PMEPending-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- LN System CLS Not Supported, TPHComp- ExtTPHComp- ARIFwd-
-> 			 AtomicOpsCap: Routing- 32bit- 64bit- 128bitCAS-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
-> 			 AtomicOpsCtl: ReqEn- EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCap2: Supported Link Speeds: 2.5-8GT/s, Crosslink- Retimer- 2Retimers- DRS-
-> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed+ WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [140 v1] Root Complex Link
-> 		Desc:	PortNumber=03 ComponentID=01 EltType=Config
-> 		Link0:	Desc:	TargetPort=00 TargetComponent=01 AssocRCRB- LinkType=MemMapped LinkValid+
-> 			Addr:	00000000fed19000
-> 	Capabilities: [d94 v1] Secondary PCI Express
-> 		LnkCtl3: LnkEquIntrruptEn- PerformEqu-
-> 		LaneErrStat: 0
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 05:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Device [2222:1111]
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 128 bytes
-> 	Interrupts: pin B routed to IRQ 17
-> 	Bus: primary=05, secondary=06, subordinate=6b, sec-latency=0
-> 	I/O behind bridge: 4000-5fff [size=8K] [16-bit]
-> 	Memory behind bridge: c1f00000-ca2fffff [size=132M] [32-bit]
-> 	Prefetchable memory behind bridge: ce300000-d63fffff [size=129M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [ac] Subsystem: Device [2222:1111]
-> 	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 75W TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 06:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Device [2222:1111]
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 128 bytes
-> 	Interrupts: pin B routed to IRQ 17
-> 	Bus: primary=06, secondary=07, subordinate=07, sec-latency=0
-> 	I/O behind bridge: 0000f000-00000fff [disabled] [32-bit]
-> 	Memory behind bridge: c2100000-c21fffff [size=1M] [32-bit]
-> 	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [ac] Subsystem: Device [2222:1111]
-> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ RBE+ TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
-> 			Slot #0, PowerLimit 0W; Interlock- NoCompl-
-> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
-> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
-> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
-> 			Changed: MRL- PresDet+ LinkState+
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- ARIFwd-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 06:03.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Device [2222:1111]
-> 	Physical Slot: 2
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 128 bytes
-> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 27
-> 	Bus: primary=06, secondary=08, subordinate=38, sec-latency=0
-> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
-> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
-> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
-> 		Address: 00000000fee01000  Data: 0024
-> 	Capabilities: [ac] Subsystem: Device [2222:1111]
-> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ RBE+ TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #3, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
-> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
-> 			Slot #3, PowerLimit 0W; Interlock- NoCompl-
-> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
-> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
-> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
-> 			Changed: MRL- PresDet- LinkState-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- ARIFwd-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 06:04.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Device [2222:1111]
-> 	Physical Slot: 3
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 128 bytes
-> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 28
-> 	Bus: primary=06, secondary=39, subordinate=69, sec-latency=0
-> 	I/O behind bridge: 5000-5fff [size=4K] [16-bit]
-> 	Memory behind bridge: c6300000-ca2fffff [size=64M] [32-bit]
-> 	Prefetchable memory behind bridge: d2400000-d63fffff [size=64M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D3 NoSoftRst+ PME-Enable+ DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
-> 		Address: 00000000fee04000  Data: 0021
-> 	Capabilities: [ac] Subsystem: Device [2222:1111]
-> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ RBE+ TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #4, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
-> 			Slot #4, PowerLimit 0W; Interlock- NoCompl-
-> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
-> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
-> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet- Interlock-
-> 			Changed: MRL- PresDet- LinkState-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- ARIFwd-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending+ InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 07:00.0 System peripheral [0880]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03)
-> 	Subsystem: Device [2222:1111]
-> 	Physical Slot: 1
-> 	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0, Cache Line Size: 128 bytes
-> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 33-48
-> 	Region 0: Memory at c2100000 (32-bit, non-prefetchable) [size=256K]
-> 	Region 1: Memory at c2140000 (32-bit, non-prefetchable) [size=4K]
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [ac] Subsystem: Device [2222:1111]
-> 	Capabilities: [c0] Express (v2) Endpoint, IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us
-> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		DevCap2: Completion Timeout: Range B, TimeoutDis+ NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- TPHComp- ExtTPHComp-
-> 			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
-> 			 AtomicOpsCtl: ReqEn-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [a0] MSI-X: Enable+ Count=16 Masked-
-> 		Vector table: BAR=1 offset=00000000
-> 		PBA: BAR=1 offset=00000fa0
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: thunderbolt
-> 	Kernel modules: thunderbolt
-> 
-> 08:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
-> 	Physical Slot: 3-1
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0
-> 	Interrupts: pin B routed to IRQ 16
-> 	Bus: primary=08, secondary=09, subordinate=38, sec-latency=0
-> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
-> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
-> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 0W TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x4
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 09:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
-> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0
-> 	Interrupts: pin B routed to IRQ 16
-> 	Bus: primary=09, secondary=0a, subordinate=38, sec-latency=0
-> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
-> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
-> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
-> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
-> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
-> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
-> 	Capabilities: [80] Power Management version 3
-> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
-> 			ExtTag+ RBE+ TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
-> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
-> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
-> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x1
-> 			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
-> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
-> 			Slot #9, PowerLimit 0W; Interlock- NoCompl-
-> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
-> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
-> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
-> 			Changed: MRL- PresDet- LinkState-
-> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- ARIFwd-
-> 			 AtomicOpsCap: Routing-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
-> 			 AtomicOpsCtl: EgressBlck-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -3.5dB
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [200 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [300 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [400 v1] Power Budgeting <?>
-> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0a:00.0 Ethernet controller [0200]: Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe [14e4:1682]
-> 	Subsystem: Apple Inc. Thunderbolt to Gigabit Ethernet Adapter [106b:00f6]
-> 	Physical Slot: 9
-> 	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
-> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
-> 	Latency: 0
-> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 55-57
-> 	Region 0: Memory at ce300000 (64-bit, prefetchable) [size=64K]
-> 	Region 2: Memory at ce310000 (64-bit, prefetchable) [size=64K]
-> 	Expansion ROM at c2200000 [virtual] [disabled] [size=64K]
-> 	Capabilities: [48] Power Management version 3
-> 		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
-> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
-> 	Capabilities: [50] Vital Product Data
-> 		Product Name: Thunderbolt Ethernet
-> 		Read-only fields:
-> 			[PN] Part number: BCM957762
-> 			[EC] Engineering changes: 106679-15
-> 			[SN] Serial number: 0123456789
-> 			[MN] Manufacture ID: 14e4
-> 			[RV] Reserved: checksum good, 53 byte(s) reserved
-> 		Read/write fields:
-> 			[YA] Asset tag: XYZ01234567
-> 			[RW] Read-write area: 107 byte(s) free
-> 		End
-> 	Capabilities: [58] MSI: Enable- Count=1/8 Maskable- 64bit+
-> 		Address: 0000000000000000  Data: 0000
-> 	Capabilities: [a0] MSI-X: Enable+ Count=6 Masked-
-> 		Vector table: BAR=2 offset=00000000
-> 		PBA: BAR=2 offset=00000120
-> 	Capabilities: [ac] Express (v2) Endpoint, IntMsgNum 0
-> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <4us, L1 <64us
-> 			ExtTag- AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
-> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
-> 			RlxdOrd- ExtTag- PhantFunc- AuxPwr+ NoSnoop-
-> 			MaxPayload 128 bytes, MaxReadReq 4096 bytes
-> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
-> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <2us, L1 <64us
-> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp+
-> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
-> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
-> 		LnkSta:	Speed 2.5GT/s, Width x1
-> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
-> 		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
-> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
-> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
-> 			 FRS- TPHComp- ExtTPHComp-
-> 			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
-> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
-> 			 AtomicOpsCtl: ReqEn-
-> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
-> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
-> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
-> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
-> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
-> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
-> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
-> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
-> 	Capabilities: [100 v1] Advanced Error Reporting
-> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
-> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
-> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
-> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
-> 		AERCap:	First Error Pointer: 00, ECRCGenCap+ ECRCGenEn- ECRCChkCap+ ECRCChkEn-
-> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
-> 		HeaderLog: 00000000 00000000 00000000 00000000
-> 	Capabilities: [13c v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
-> 	Capabilities: [150 v1] Power Budgeting <?>
-> 	Capabilities: [160 v1] Virtual Channel
-> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
-> 		Arb:	Fixed- WRR32- WRR64- WRR128-
-> 		Ctrl:	ArbSelect=Fixed
-> 		Status:	InProgress-
-> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
-> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
-> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
-> 			Status:	NegoPending- InProgress-
-> 	Capabilities: [1b0 v1] Latency Tolerance Reporting
-> 		Max snoop latency: 0ns
-> 		Max no snoop latency: 0ns
-> 	Kernel driver in use: tg3
-> 	Kernel modules: tg3
-> 
-
-> -[0000:00]-+-00.0  Intel Corporation 3rd Gen Core processor DRAM Controller
->            +-01.0-[01]--+-00.0  NVIDIA Corporation GK107M [GeForce GT 650M Mac Edition]
->            |            \-00.1  NVIDIA Corporation GK107 HDMI Audio Controller
->            +-01.1-[05-6b]----00.0-[06-6b]--+-00.0-[07]----00.0  Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012]
->            |                               +-03.0-[08-38]----00.0-[09-38]----00.0-[0a-38]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
->            |                               +-04.0-[39-69]--
->            |                               +-05.0-[6a]--
->            |                               \-06.0-[6b]--
->            +-01.2-[02]--
->            +-02.0  Intel Corporation Ivy Bridge mobile GT2 [HD Graphics 4000]
->            +-14.0  Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller
->            +-16.0  Intel Corporation 7 Series/C216 Chipset Family MEI Controller #1
->            +-1a.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #2
->            +-1b.0  Intel Corporation 7 Series/C216 Chipset Family High Definition Audio Controller
->            +-1c.0-[03]--+-00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57786 Gigabit Ethernet PCIe
->            |            \-00.1  Broadcom Inc. and subsidiaries BCM57765/57785 SDXC/MMC Card Reader
->            +-1c.1-[04]----00.0  Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter
->            +-1d.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #1
->            +-1f.0  Intel Corporation HM77 Express Chipset LPC Controller
->            +-1f.2  Intel Corporation 7 Series Chipset Family 6-port SATA Controller [AHCI mode]
->            \-1f.3  Intel Corporation 7 Series/C216 Chipset Family SMBus Controller
-
+Mateusz
