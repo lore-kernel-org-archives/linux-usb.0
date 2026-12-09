@@ -1,76 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817010;
-	b=w8j1cnS/CBYcpEkn8fSzzabWjj/tgUCki/DEqrorG+Pr4O64kgeOBxJKUv2gI8brxhoS
-	 kKC1zFEZ3rCKkqyGIhtXNmUFCNfB5pDXnEaGzjkeDL2KQc66I58fF8eJm1cpoRiOLpfgy
-	 MBjYy7vEqcStXV4GTe4ZAJ3y/bkx5W4queGRLAkWnMurjShiqCjNbo/9KpcnPFWdgHRIb
-	 D7O2MxxJTSmI9h/PBt0eD84dItrfxAzMVTGsfZTcZL9AT8jxuIjQVJ+yLGn2ifX6W+7ZC
-	 bGlIzlw3jMw9dT+phGI1rWNMNSiQy8RZiHEMZ6IXbEm3V4tl6flDINz3cdbMcIDg2Fg==
+	t=1796817425;
+	b=XxQa7WBTCOknEFMk/qNKJnigWJvitJnj9nCNTBrKV85HS6IHnujQTZ1lqVuNDJyIJ+3j
+	 RWmTgLiyyrQqudxqT6P6BefT+C4Fu0oGJF4vU3u/HN60AI+jDnffrkOPgngIvQKQ+sAhG
+	 EgUpUriEegKiNF6TuT2wiIkQWYm+M2pQ/zbw5/hyVHvTRCF/iixtUhnwoCEuPnVRSIC4D
+	 hXqk449c4KNJF/KpH5jpYfjDM/BrWP/3HISJgY/0V3X6Qp+OiEU5UIzpR2Vj6H7cuhTEh
+	 wKjb6CgDmUbRW+no0fcl/HJKqYTrajZCNOUBwV5E7FX63PAVqKZU81QCrlwMONNfxmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817425;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=lB9kUeLEKijO4JnMEZKO6nEfO1rS1unW0R6z6a+HzUA=;
-	b=kYf1/HLwN8u9w3Yv/i74XbnWP5kGwJnrYE3t20mgwO7k1bHKhzha4v3kZK/No2YEPsRf
-	 n00jzP/VdsJdkdgacoWMHaw3tvRXOnd/CGxx1uwK43jrKSGqCeEbPbuqyZ8YlPHoFG7Mo
-	 frJBlZoDWClQJiTe25EIuQRqb9/krYvanJVwJxRleekCBn6PpIKful9e6jxej1QnC+3WT
-	 w2RszBh4Fij3Tpp4Iuf90WLST8CMBY4QFFCGgxH3CtDyfc2hMlYA78MylCLtrk7SXpFmf
-	 CieZd7ZQHvtltZkeOsKqFGIwrLLZFR6yWg0oeaC0PLLzNlRzPJ5KLiIPba45rfsN7Dw==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=10ATOFfhuklno09ASGeNFhDEU5gH8kM7XOZRpsEfQ7I=;
+	b=BTLeHqo/Tj62i0LTkRpc3BDC/JfzaECN8oqitgwh58le3eGl+xrcbLYuEwqpK8PLqEz5
+	 I4zdZ4KE/H0r2xveqYd0GI9lhkGnlwSWID+kgXvgQYnOXNo/kQ1xa6GbuZ5MxBVcECGcz
+	 LRrVCckVZF2JqXD6FCoQFwVhoonUJPWFQnIRi594ZOiGxOzGHh2+/UB28yF3nicwPGwes
+	 Yzy07x+d1Xv9YErtw3dyTmEbxxPl5Ek4/TMOcfbxEa1zZ0joj11bCxuzJ3bkHKCqL93hz
+	 +kyRNdKjFe0w4VAHVNEgbaZotq/e6Iz+vsFgosualcz8fUZ7r0v/tTNHDcwmfDeVw3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hg3DpZCm;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ir7pHp7M;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ABA606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 11:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7ABA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71BC606A32D;
+	Wed,  9 Dec 2026 11:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C71BC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hg3DpZCm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ir7pHp7M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796817010; x=1828353010;
-  h=date:from:to:cc:subject:message-id;
-  bh=lB9kUeLEKijO4JnMEZKO6nEfO1rS1unW0R6z6a+HzUA=;
-  b=hg3DpZCmhb9EZAaPhFPmkjPLvAfnFgLrm9E7M2ItubVpua5iRbCaWoTJ
-   xzegkFS1Z/GzibEiD7EkYmtRb9zxmZY2doNKdqwGnZFkK8Eiq3Bp2Pwuy
-   JRtzyg+btbOW5DDY+svZvf+GTbQIXW73zvdtY2egwrrJeGduy/lIbbIYa
-   OZ5t5tVetyarQzyrF18FUtDJ8Ta+4igVjUyldS1Pbpe0n/DrCtl6AljZ8
-   NBJ3dvbGAGxOUQy4Qhi40QV4v0bWR28ImcWBUcTFN863RD55Tjao11SOB
-   IZA2nOCFtocchjTgNGFItdQo9/0qC+HryUVUbwqaViV0crRHjhZPcKB+k
-   Q==;
-X-CSE-ConnectionGUID: NcobXeCoRfWEQu17OyhIng==
-X-CSE-MsgGUID: YiV+/dTyQdiVVBaNyhMmvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5686052"
+  t=1796817424; x=1828353424;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=10ATOFfhuklno09ASGeNFhDEU5gH8kM7XOZRpsEfQ7I=;
+  b=Ir7pHp7MDZISDtcTB3sOD2Z2Ul2oNQEtkbhBIz1knassWdufeAojqh5U
+   VJVS3icE2WIXd60xKJlTqUv7qYIEjrwRoMiobfMGb1SCdEVX2suTGftkd
+   2Gi2AAaFZKCuxOMXABHCoqQSCuFfscXQ4Kxo907Ljm7Zsoqd6+AH/U9mz
+   lvIJBt4M0R4wGMQ0WYy7Lb4/n8rkA8JkNjFFQgudj3l5dzx7SXKnFhf3Q
+   z0KGI5kDdZyewRVBtkTwKZPtuN0/XB7dAEMjqglbbZgm5NiTwxdC8pCfv
+   EAOH8svu0vsoYc1drH3qRXQp2Ar8sqaJ4jz7Fva9VQmS5tUJ9EVBdDevb
+   A==;
+X-CSE-ConnectionGUID: bFEQdW7PQwmdMZ0mfDT6IQ==
+X-CSE-MsgGUID: FyqgbwetRaal5wkNTNXWSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5662187"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5686052"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:50:09 -0800
-X-CSE-ConnectionGUID: UUfowSJiQ82KG31T65NkoQ==
-X-CSE-MsgGUID: kFXalCARS++ORyJuZ45C3g==
+   d="scan'208";a="5662187"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:57:03 -0800
+X-CSE-ConnectionGUID: o+A7H5cfQuWBqKqa/J8KwQ==
+X-CSE-MsgGUID: DVoo6CSmQOW1XX2vQWMEOQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15850285"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 09 Dec 2026 03:50:08 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbGBR-000000002gx-2biC;
-	Wed, 09 Dec 2026 11:50:05 +0000
-Date: Wed, 09 Dec 2026 19:49:59 +0800
-From: kernel test robot <lkp@intel.com>
-To: Mika Westerberg <westeri@kernel.org>
-Cc: linux-usb@vger.kernel.org
-Subject: [westeri-thunderbolt:next] BUILD SUCCESS
- 376b582a762cc030eeafadb8e21c5bfbb2f18434
-Message-ID: <20261209194959.47cvSYkI-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+   d="scan'208";a="15373613"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa008.fm.intel.com with ESMTP; 09 Dec 2026 03:57:00 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 25FD099; Wed, 09 Dec 2026 12:56:59 +0100 (CET)
+Date: Wed, 9 Dec 2026 12:56:59 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: =?utf-8?B?SsOpcsOpbXk=?= Carrat <jeremy.carrat@icloud.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
+	linux-pci@vger.kernel.org, Lukas Wunner <lukas@wunner.de>
+Subject: Re: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter
+ often fails to come up on MacBookPro10,1
+Message-ID: <20261209115659.GL210128@black.igk.intel.com>
+References: <179681523443.3740.1614337563862219452@icloud.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -79,742 +83,854 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179681523443.3740.1614337563862219452@icloud.com>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git next
-branch HEAD: 376b582a762cc030eeafadb8e21c5bfbb2f18434  thunderbolt: Always generate the USB4 host router UUID
+Hi,
 
-elapsed time: 1199m
+On Wed, Dec 09, 2026 at 12:20:34PM +0100, Jérémy Carrat wrote:
+> Hi,
+> 
+> The Apple Thunderbolt to Gigabit Ethernet adapter (Port Ridge 8086:1549 +
+> BCM57762 14e4:1682) often fails to come up, or drops shortly after, on a
+> MacBookPro10,1 (Cactus Ridge 4C, 8086:1547, software connection manager).
+> The same adapter and cable work fine on a MacBook Pro (mid 2015,
+> Thunderbolt 2) running macOS, so I don't think the adapter is at fault.
 
-configs tested: 722
-configs skipped: 24
+It used to work well. This was the system I used to develop the full SW CM
+support so it was tested quite much at the time. I still have CR based mac
+here, if it still boots I will try it on my side.
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+Can you add thunderbolt.dyndbg=+p in the command line as well and provide
+dmesg?
 
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-alpha                                defconfig    gcc-16.2.0
-alpha                 randconfig-2000-20261208    gcc-8.5.0
-alpha                 randconfig-2000-20261209    gcc-16.2.0
-alpha                 randconfig-2001-20261208    gcc-8.5.0
-alpha                 randconfig-2001-20261209    gcc-16.2.0
-alpha                 randconfig-2200-20261208    gcc-9.5.0  smatch
-alpha                 randconfig-2200-20261209    gcc-8.5.0  smatch
-alpha                randconfig-r2104-20261208    gcc-14     cocci
-alpha                randconfig-r2107-20261208    clang-24   cocci
-alpha                randconfig-r2108-20261209    gcc-14     cocci
-alpha                randconfig-r2110-20261209    gcc-14     cocci
-alpha                randconfig-r2300-20261208    gcc-16.2.0 sparse
-arc                               allmodconfig    clang-24
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    clang-19
-arc                               allyesconfig    clang-24
-arc                                  defconfig    gcc-16.2.0
-arc                             hsdk_defconfig    gcc-16.2.0
-arc                         nsim_700_defconfig    gcc-16.2.0
-arc                   randconfig-2000-20261208    gcc-8.5.0
-arc                   randconfig-2000-20261209    gcc-8.5.0
-arc                   randconfig-2001-20261208    gcc-8.5.0
-arc                   randconfig-2001-20261209    gcc-8.5.0
-arc                   randconfig-2002-20261208    gcc-8.5.0
-arc                   randconfig-2002-20261209    gcc-8.5.0
-arc                   randconfig-2003-20261208    gcc-8.5.0
-arc                   randconfig-2003-20261209    gcc-8.5.0
-arc                   randconfig-2004-20261208    gcc-8.5.0
-arc                   randconfig-2004-20261209    gcc-8.5.0
-arc                   randconfig-2005-20261208    gcc-8.5.0
-arc                   randconfig-2005-20261209    gcc-8.5.0
-arc                   randconfig-2006-20261208    gcc-15.3.0
-arc                   randconfig-2006-20261209    gcc-8.5.0
-arc                   randconfig-2007-20261208    gcc-15.3.0
-arc                   randconfig-2007-20261209    gcc-8.5.0
-arc                   randconfig-2200-20261208    gcc-9.5.0  smatch
-arc                   randconfig-2200-20261209    gcc-8.5.0  smatch
-arc                  randconfig-r2100-20261208    gcc-8.5.0  cocci
-arc                  randconfig-r2104-20261208    gcc-8.5.0  cocci
-arc                  randconfig-r2104-20261209    gcc-12.5.0 cocci
-arc                  randconfig-r2105-20261208    gcc-8.5.0  cocci
-arc                  randconfig-r2106-20261209    clang-17   cocci
-arc                  randconfig-r2109-20261208    clang-24   cocci
-arc                  randconfig-r2110-20261208    gcc-16.2.0 cocci
-arc                  randconfig-r2301-20261208    gcc-16.2.0 sparse
-arc                  randconfig-r2302-20261208    gcc-16.2.0 sparse
-arc                  randconfig-r2303-20261209    gcc-11.5.0 sparse
-arc                  randconfig-r2304-20261208    clang-24   sparse
-arc                  randconfig-r2308-20261208    gcc-10.5.0 sparse
-arc                  randconfig-r2310-20261208    clang-24   sparse
-arm                                allnoconfig    gcc-16.2.0
-arm                               allyesconfig    clang-24
-arm                          axm55xx_defconfig    gcc-16.2.0
-arm                                  defconfig    gcc-16.2.0
-arm                           moxart_defconfig    clang-24
-arm                           moxart_defconfig    gcc-16.2.0
-arm                         multi_v5_defconfig    gcc-16.2.0
-arm                         mvebu_v5_defconfig    gcc-16.2.0
-arm                         mvebu_v7_defconfig    gcc-16.2.0
-arm                        omap2plus_defconfig    gcc-16.2.0
-arm                          orion5x_defconfig    gcc-16.2.0
-arm                           pxa910_defconfig    gcc-16.2.0
-arm                              pxa_defconfig    gcc-16.2.0
-arm                   randconfig-2000-20261208    gcc-15.3.0
-arm                   randconfig-2000-20261209    clang-24
-arm                   randconfig-2001-20261208    gcc-15.3.0
-arm                   randconfig-2001-20261209    clang-24
-arm                   randconfig-2002-20261208    gcc-15.3.0
-arm                   randconfig-2002-20261209    clang-24
-arm                   randconfig-2003-20261208    gcc-15.3.0
-arm                   randconfig-2003-20261209    gcc-8.5.0
-arm                   randconfig-2004-20261208    gcc-15.3.0
-arm                   randconfig-2004-20261209    gcc-8.5.0
-arm                   randconfig-2005-20261208    gcc-15.3.0
-arm                   randconfig-2005-20261209    gcc-8.5.0
-arm                   randconfig-2006-20261208    gcc-15.3.0
-arm                   randconfig-2006-20261209    gcc-8.5.0
-arm                   randconfig-2200-20261208    gcc-8.5.0  smatch
-arm                   randconfig-2200-20261209    gcc-10.5.0 smatch
-arm                  randconfig-r2103-20261208    gcc-8.5.0  cocci
-arm                  randconfig-r2107-20261208    clang-24   cocci
-arm                  randconfig-r2108-20261209    clang-17   cocci
-arm                  randconfig-r2309-20261208    clang-17   sparse
-arm                         realview_defconfig    clang-17
-arm                         spear3xx_defconfig    gcc-16.2.0
-arm64                             allmodconfig    clang-24
-arm64                              allnoconfig    gcc-16.2.0
-arm64                                defconfig    gcc-16.2.0
-arm64                 randconfig-2000-20261208    gcc-15.3.0
-arm64                 randconfig-2000-20261209    clang-24
-arm64                 randconfig-2001-20261208    gcc-15.3.0
-arm64                 randconfig-2001-20261209    clang-24
-arm64                 randconfig-2002-20261208    gcc-15.3.0
-arm64                 randconfig-2002-20261209    clang-24
-arm64                 randconfig-2003-20261208    gcc-10.5.0
-arm64                 randconfig-2003-20261209    gcc-11.5.0
-arm64                 randconfig-2004-20261208    gcc-10.5.0
-arm64                 randconfig-2004-20261209    gcc-11.5.0
-arm64                 randconfig-2005-20261208    gcc-10.5.0
-arm64                 randconfig-2005-20261209    gcc-11.5.0
-arm64                 randconfig-2006-20261208    gcc-10.5.0
-arm64                 randconfig-2006-20261209    gcc-11.5.0
-arm64                 randconfig-2200-20261208    gcc-10.5.0 smatch
-arm64                 randconfig-2200-20261209    clang-24   smatch
-arm64                randconfig-r2101-20261208    gcc-8.5.0  cocci
-arm64                randconfig-r2102-20261208    gcc-14     cocci
-arm64                randconfig-r2106-20261208    gcc-14     cocci
-arm64                randconfig-r2107-20261208    clang-24   cocci
-arm64                randconfig-r2109-20261208    clang-24   cocci
-arm64                randconfig-r2110-20261208    clang-24   cocci
-arm64                randconfig-r2110-20261209    clang-17   cocci
-arm64                randconfig-r2300-20261209    gcc-11.5.0 sparse
-arm64                randconfig-r2301-20261208    clang-24   sparse
-arm64                randconfig-r2309-20261208    clang-22   sparse
-arm64                randconfig-r2311-20261208    clang-24   sparse
-arm64                randconfig-r2311-20261208    gcc-16.2.0 sparse
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-csky                                 defconfig    gcc-16.2.0
-csky                  randconfig-2000-20261208    clang-24
-csky                  randconfig-2000-20261209    clang-24
-csky                  randconfig-2001-20261208    clang-24
-csky                  randconfig-2001-20261209    clang-24
-csky                  randconfig-2002-20261208    gcc-10.5.0
-csky                  randconfig-2002-20261209    gcc-11.5.0
-csky                  randconfig-2003-20261208    gcc-10.5.0
-csky                  randconfig-2003-20261209    gcc-11.5.0
-csky                  randconfig-2200-20261208    gcc-13.5.0 smatch
-csky                  randconfig-2200-20261209    gcc-12.5.0 smatch
-csky                 randconfig-r2103-20261208    clang-24   cocci
-csky                 randconfig-r2104-20261208    gcc-8.5.0  cocci
-csky                 randconfig-r2106-20261208    gcc-10.5.0 cocci
-csky                 randconfig-r2107-20261209    clang-17   cocci
-csky                 randconfig-r2109-20261208    gcc-16.2.0 cocci
-csky                 randconfig-r2303-20261208    gcc-16.2.0 sparse
-csky                 randconfig-r2304-20261208    gcc-16.2.0 sparse
-csky                 randconfig-r2305-20261208    gcc-16.2.0 sparse
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    gcc-16.2.0
-hexagon                              defconfig    gcc-16.2.0
-hexagon               randconfig-2000-20261208    clang-24
-hexagon               randconfig-2000-20261209    clang-24
-hexagon               randconfig-2001-20261208    clang-24
-hexagon               randconfig-2001-20261209    clang-24
-hexagon               randconfig-2002-20261208    gcc-9.5.0
-hexagon               randconfig-2002-20261209    gcc-11.5.0
-hexagon               randconfig-2003-20261208    gcc-9.5.0
-hexagon               randconfig-2003-20261209    gcc-11.5.0
-hexagon               randconfig-2200-20261208    clang-24   smatch
-hexagon               randconfig-2200-20261209    clang-24   smatch
-hexagon              randconfig-r2105-20261208    gcc-8.5.0  cocci
-hexagon              randconfig-r2110-20261208    clang-24   cocci
-hexagon              randconfig-r2110-20261208    gcc-14     cocci
-hexagon              randconfig-r2111-20261209    gcc-14     cocci
-hexagon              randconfig-r2300-20261208    clang-24   sparse
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386        buildonly-randconfig-1000-20261209    clang-22
-i386        buildonly-randconfig-1001-20261209    clang-22
-i386        buildonly-randconfig-1002-20261209    clang-22
-i386        buildonly-randconfig-1003-20261209    clang-22
-i386        buildonly-randconfig-1004-20261209    clang-22
-i386        buildonly-randconfig-1005-20261209    clang-22
-i386                                 defconfig    gcc-16.2.0
-i386                  randconfig-2000-20261208    gcc-14
-i386                  randconfig-2000-20261209    clang-22
-i386                  randconfig-2001-20261208    gcc-14
-i386                  randconfig-2001-20261209    clang-22
-i386                  randconfig-2002-20261208    gcc-14
-i386                  randconfig-2002-20261209    clang-22
-i386                  randconfig-2003-20261208    gcc-14
-i386                  randconfig-2003-20261209    clang-22
-i386                  randconfig-2004-20261208    gcc-14
-i386                  randconfig-2004-20261209    clang-22
-i386                  randconfig-2005-20261208    gcc-14
-i386                  randconfig-2005-20261209    clang-22
-i386                  randconfig-2006-20261208    gcc-14
-i386                  randconfig-2006-20261209    gcc-14
-i386                  randconfig-2007-20261208    gcc-14
-i386                  randconfig-2007-20261209    gcc-14
-i386                  randconfig-2008-20261208    gcc-14
-i386                  randconfig-2008-20261209    gcc-14
-i386                  randconfig-2009-20261208    gcc-14
-i386                  randconfig-2009-20261209    gcc-14
-i386                  randconfig-2010-20261208    gcc-14
-i386                  randconfig-2010-20261209    gcc-14
-i386                  randconfig-2011-20261208    gcc-14
-i386                  randconfig-2011-20261209    gcc-14
-i386                  randconfig-2012-20261208    gcc-14
-i386                  randconfig-2012-20261209    gcc-14
-i386                  randconfig-2100-20261208    clang-22   cocci
-i386                  randconfig-2100-20261208    clang-23   cocci
-i386                  randconfig-2100-20261209    clang-22   cocci
-i386                  randconfig-2101-20261208    clang-22   cocci
-i386                  randconfig-2101-20261208    clang-23   cocci
-i386                  randconfig-2101-20261209    clang-22   cocci
-i386                  randconfig-2102-20261208    clang-22   cocci
-i386                  randconfig-2102-20261208    clang-23   cocci
-i386                  randconfig-2102-20261209    clang-22   cocci
-i386                  randconfig-2103-20261208    clang-22   cocci
-i386                  randconfig-2103-20261208    clang-23   cocci
-i386                  randconfig-2103-20261209    clang-22   cocci
-i386                  randconfig-2104-20261208    clang-22   cocci
-i386                  randconfig-2104-20261208    clang-23   cocci
-i386                  randconfig-2104-20261209    clang-22   cocci
-i386                  randconfig-2105-20261208    clang-22   cocci
-i386                  randconfig-2105-20261208    clang-23   cocci
-i386                  randconfig-2105-20261209    clang-22   cocci
-i386                  randconfig-2200-20261208    clang-22   smatch
-i386                  randconfig-2200-20261208    clang-23   smatch
-i386                  randconfig-2200-20261209    gcc-14     smatch
-i386                  randconfig-2300-20261208    clang-22   sparse
-i386                  randconfig-2300-20261209    clang-22   sparse
-i386                  randconfig-2301-20261208    clang-22   sparse
-i386                  randconfig-2301-20261209    clang-22   sparse
-i386                  randconfig-2302-20261208    clang-22   sparse
-i386                  randconfig-2302-20261209    clang-22   sparse
-i386                 randconfig-r2111-20261208    clang-24   cocci
-loongarch                         allmodconfig    clang-19
-loongarch                         allmodconfig    clang-24
-loongarch                          allnoconfig    gcc-16.2.0
-loongarch                            defconfig    clang-22
-loongarch                            defconfig    clang-24
-loongarch                 loongson32_defconfig    gcc-16.2.0
-loongarch             randconfig-2000-20261208    clang-24
-loongarch             randconfig-2000-20261208    gcc-16.2.0
-loongarch             randconfig-2000-20261209    clang-19
-loongarch             randconfig-2001-20261208    gcc-16.2.0
-loongarch             randconfig-2001-20261209    clang-19
-loongarch             randconfig-2002-20261208    gcc-9.5.0
-loongarch             randconfig-2002-20261209    gcc-11.5.0
-loongarch             randconfig-2003-20261208    gcc-9.5.0
-loongarch             randconfig-2003-20261209    gcc-11.5.0
-loongarch             randconfig-2200-20261208    clang-18   smatch
-loongarch             randconfig-2200-20261208    clang-21   smatch
-loongarch             randconfig-2200-20261209    gcc-15.3.0 smatch
-loongarch            randconfig-r2102-20261208    gcc-13.5.0 cocci
-loongarch            randconfig-r2103-20261208    gcc-13.5.0 cocci
-loongarch            randconfig-r2108-20261208    gcc-14     cocci
-loongarch            randconfig-r2301-20261209    gcc-11.5.0 sparse
-loongarch            randconfig-r2303-20261208    clang-24   sparse
-loongarch            randconfig-r2305-20261209    gcc-11.5.0 sparse
-loongarch            randconfig-r2307-20261208    clang-24   sparse
-loongarch            randconfig-r2308-20261208    gcc-13.5.0 sparse
-loongarch            randconfig-r2310-20261208    gcc-11.5.0 sparse
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-m68k                              allyesconfig    clang-24
-m68k                                 defconfig    clang-22
-m68k                                 defconfig    clang-24
-m68k                         m5272c3_defconfig    clang-24
-m68k                         m5272c3_defconfig    gcc-16.2.0
-m68k                        m5282evb_defconfig    clang-24
-m68k                        m5329evb_defconfig    gcc-16.2.0
-m68k                         mvme147_defconfig    gcc-16.2.0
-m68k                             q40_defconfig    clang-24
-m68k                  randconfig-2000-20261208    gcc-8.5.0
-m68k                  randconfig-2000-20261209    gcc-16.2.0
-m68k                  randconfig-2001-20261208    gcc-8.5.0
-m68k                  randconfig-2001-20261209    gcc-16.2.0
-m68k                  randconfig-2200-20261208    gcc-8.5.0  smatch
-m68k                  randconfig-2200-20261209    gcc-8.5.0  smatch
-m68k                 randconfig-r2101-20261209    gcc-12.5.0 cocci
-m68k                 randconfig-r2103-20261209    gcc-12.5.0 cocci
-m68k                 randconfig-r2309-20261208    gcc-13.5.0 sparse
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-microblaze                           defconfig    clang-22
-microblaze                           defconfig    clang-24
-microblaze                       mmu_defconfig    gcc-16.2.0
-microblaze            randconfig-2000-20261208    gcc-8.5.0
-microblaze            randconfig-2000-20261209    gcc-16.2.0
-microblaze            randconfig-2001-20261208    gcc-8.5.0
-microblaze            randconfig-2001-20261209    gcc-16.2.0
-microblaze            randconfig-2200-20261208    gcc-9.5.0  smatch
-microblaze            randconfig-2200-20261209    gcc-12.5.0 smatch
-microblaze           randconfig-r2102-20261208    gcc-8.5.0  cocci
-microblaze           randconfig-r2103-20261208    gcc-8.5.0  cocci
-microblaze           randconfig-r2310-20261208    gcc-16.2.0 sparse
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-mips                         bcm47xx_defconfig    gcc-16.2.0
-mips                         bcm63xx_defconfig    gcc-16.2.0
-mips                          bigsur_defconfig    gcc-16.2.0
-mips                       bmips_stb_defconfig    clang-17
-mips                          cobalt_defconfig    gcc-16.2.0
-mips                      decstation_defconfig    gcc-16.2.0
-mips                       fuloong2e_defconfig    gcc-16.2.0
-mips                            ip28_defconfig    gcc-16.2.0
-mips                            jazz_defconfig    gcc-16.2.0
-mips                      loongson2k_defconfig    gcc-16.2.0
-mips                         maltaup_defconfig    gcc-16.2.0
-mips                       pic32mzda_defconfig    gcc-16.2.0
-mips                  randconfig-2000-20261208    gcc-15.3.0
-mips                  randconfig-2000-20261209    gcc-10.5.0
-mips                  randconfig-2001-20261208    gcc-15.3.0
-mips                  randconfig-2001-20261209    gcc-10.5.0
-mips                  randconfig-2002-20261208    gcc-15.3.0
-mips                  randconfig-2002-20261209    gcc-10.5.0
-mips                  randconfig-2200-20261208    clang-17   smatch
-mips                  randconfig-2200-20261208    clang-24   smatch
-mips                  randconfig-2200-20261209    clang-17   smatch
-mips                 randconfig-r2101-20261208    gcc-13.5.0 cocci
-mips                 randconfig-r2102-20261209    clang-22   cocci
-mips                 randconfig-r2104-20261208    clang-24   cocci
-mips                 randconfig-r2308-20261208    clang-24   sparse
-mips                 randconfig-r2309-20261208    clang-24   sparse
-nios2                             alldefconfig    gcc-16.2.0
-nios2                             allmodconfig    clang-20
-nios2                              allnoconfig    clang-24
-nios2                                defconfig    clang-22
-nios2                                defconfig    clang-24
-nios2                 randconfig-2000-20261208    gcc-16.2.0
-nios2                 randconfig-2000-20261208    gcc-8.5.0
-nios2                 randconfig-2000-20261209    clang-19
-nios2                 randconfig-2001-20261208    gcc-11.5.0
-nios2                 randconfig-2001-20261208    gcc-16.2.0
-nios2                 randconfig-2001-20261209    clang-19
-nios2                 randconfig-2002-20261208    gcc-9.5.0
-nios2                 randconfig-2002-20261209    gcc-11.5.0
-nios2                 randconfig-2003-20261208    gcc-9.5.0
-nios2                 randconfig-2003-20261209    gcc-11.5.0
-nios2                 randconfig-2200-20261208    gcc-11.5.0 smatch
-nios2                 randconfig-2200-20261209    gcc-8.5.0  smatch
-nios2                randconfig-r2100-20261208    clang-24   cocci
-nios2                randconfig-r2105-20261208    gcc-8.5.0  cocci
-nios2                randconfig-r2105-20261209    gcc-12.5.0 cocci
-nios2                randconfig-r2108-20261208    gcc-16.2.0 cocci
-nios2                randconfig-r2109-20261208    gcc-14     cocci
-nios2                randconfig-r2306-20261208    gcc-11.5.0 sparse
-nios2                randconfig-r2310-20261208    gcc-11.5.0 sparse
-nios2                randconfig-r2311-20261208    gcc-11.5.0 sparse
-openrisc                          allmodconfig    clang-20
-openrisc                           allnoconfig    clang-24
-openrisc          de0_nano_multicore_defconfig    gcc-16.2.0
-openrisc                             defconfig    gcc-16.2.0
-openrisc              randconfig-2000-20261208    gcc-15.3.0
-openrisc              randconfig-2000-20261209    gcc-10.5.0
-openrisc              randconfig-2001-20261208    gcc-15.3.0
-openrisc              randconfig-2001-20261209    gcc-10.5.0
-openrisc              randconfig-2002-20261208    gcc-15.3.0
-openrisc              randconfig-2002-20261209    gcc-10.5.0
-openrisc              randconfig-2200-20261208    gcc-13.5.0 smatch
-openrisc              randconfig-2200-20261209    gcc-12.5.0 smatch
-openrisc             randconfig-r2104-20261209    clang-22   cocci
-openrisc             randconfig-r2306-20261208    gcc-13.5.0 sparse
-openrisc             randconfig-r2307-20261208    clang-22   sparse
-openrisc             randconfig-r2309-20261208    gcc-11.5.0 sparse
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-24
-parisc                            allyesconfig    clang-17
-parisc                               defconfig    gcc-16.2.0
-parisc                 generic-32bit_defconfig    gcc-16.2.0
-parisc                randconfig-2000-20261208    gcc-16.2.0
-parisc                randconfig-2000-20261208    gcc-8.5.0
-parisc                randconfig-2000-20261209    clang-19
-parisc                randconfig-2001-20261208    gcc-11.5.0
-parisc                randconfig-2001-20261208    gcc-16.2.0
-parisc                randconfig-2001-20261209    clang-19
-parisc                randconfig-2002-20261208    gcc-13.5.0
-parisc                randconfig-2002-20261209    gcc-12.5.0
-parisc                randconfig-2003-20261208    gcc-13.5.0
-parisc                randconfig-2003-20261209    gcc-12.5.0
-parisc                randconfig-2200-20261208    gcc-8.5.0  smatch
-parisc                randconfig-2200-20261209    gcc-8.5.0  smatch
-parisc               randconfig-r2105-20261208    clang-24   cocci
-parisc               randconfig-r2106-20261208    gcc-16.2.0 cocci
-parisc               randconfig-r2304-20261209    gcc-11.5.0 sparse
-parisc               randconfig-r2307-20261208    gcc-8.5.0  sparse
-parisc               randconfig-r2308-20261208    clang-22   sparse
-parisc               randconfig-r2309-20261208    gcc-16.2.0 sparse
-parisc64                             defconfig    clang-22
-parisc64                             defconfig    clang-24
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-24
-powerpc                      asp8347_defconfig    clang-24
-powerpc                       bamboo_defconfig    gcc-16.2.0
-powerpc                       cm5200_defconfig    clang-24
-powerpc                      ksi8560_defconfig    gcc-16.2.0
-powerpc                    microwatt_defconfig    gcc-16.2.0
-powerpc                      mpc512x_defconfig    clang-24
-powerpc                  mpc837x_rdb_defconfig    gcc-16.2.0
-powerpc                   mpc885_ads_defconfig    gcc-16.2.0
-powerpc                       ppc6xx_defconfig    gcc-16.2.0
-powerpc               randconfig-2000-20261208    clang-24
-powerpc               randconfig-2000-20261209    gcc-13.5.0
-powerpc               randconfig-2001-20261208    clang-24
-powerpc               randconfig-2001-20261209    gcc-13.5.0
-powerpc               randconfig-2002-20261208    clang-24
-powerpc               randconfig-2002-20261209    gcc-13.5.0
-powerpc               randconfig-2003-20261208    gcc-13.5.0
-powerpc               randconfig-2003-20261209    gcc-12.5.0
-powerpc               randconfig-2004-20261208    gcc-13.5.0
-powerpc               randconfig-2004-20261209    gcc-12.5.0
-powerpc               randconfig-2200-20261208    gcc-12.5.0 smatch
-powerpc               randconfig-2200-20261209    gcc-9.5.0  smatch
-powerpc              randconfig-r2101-20261208    gcc-8.5.0  cocci
-powerpc              randconfig-r2102-20261208    clang-24   cocci
-powerpc              randconfig-r2108-20261208    clang-24   cocci
-powerpc              randconfig-r2109-20261209    clang-17   cocci
-powerpc              randconfig-r2111-20261208    clang-24   cocci
-powerpc              randconfig-r2303-20261208    gcc-14.4.0 sparse
-powerpc              randconfig-r2306-20261208    gcc-16.2.0 sparse
-powerpc              randconfig-r2307-20261208    gcc-13.5.0 sparse
-powerpc              randconfig-r2311-20261208    gcc-13.5.0 sparse
-powerpc                      tqm8540_defconfig    gcc-16.2.0
-powerpc                      tqm8555_defconfig    gcc-16.2.0
-powerpc                       tqm8xx_defconfig    gcc-16.2.0
-powerpc64             randconfig-2000-20261208    clang-24
-powerpc64             randconfig-2000-20261209    gcc-13.5.0
-powerpc64             randconfig-2001-20261208    clang-24
-powerpc64             randconfig-2001-20261209    gcc-13.5.0
-powerpc64             randconfig-2002-20261208    clang-24
-powerpc64             randconfig-2002-20261209    gcc-13.5.0
-powerpc64             randconfig-2003-20261208    gcc-13.5.0
-powerpc64             randconfig-2003-20261209    gcc-12.5.0
-powerpc64             randconfig-2004-20261208    gcc-13.5.0
-powerpc64             randconfig-2004-20261209    gcc-12.5.0
-powerpc64             randconfig-2200-20261208    gcc-10.5.0 smatch
-powerpc64             randconfig-2200-20261209    clang-22   smatch
-powerpc64            randconfig-r2100-20261208    gcc-8.5.0  cocci
-powerpc64            randconfig-r2101-20261208    gcc-14     cocci
-powerpc64            randconfig-r2301-20261208    gcc-14.4.0 sparse
-riscv                             allmodconfig    clang-24
-riscv                              allnoconfig    clang-24
-riscv                             allyesconfig    clang-24
-riscv                                defconfig    gcc-16.2.0
-riscv                 randconfig-2000-20261208    clang-17
-riscv                 randconfig-2000-20261208    clang-24
-riscv                 randconfig-2000-20261209    clang-24
-riscv                 randconfig-2001-20261208    clang-17
-riscv                 randconfig-2001-20261208    clang-24
-riscv                 randconfig-2001-20261209    clang-24
-riscv                 randconfig-2002-20261208    clang-17
-riscv                 randconfig-2002-20261208    clang-24
-riscv                 randconfig-2002-20261209    clang-24
-riscv                 randconfig-2003-20261208    clang-17
-riscv                 randconfig-2003-20261208    clang-24
-riscv                 randconfig-2003-20261209    clang-24
-riscv                 randconfig-2004-20261208    clang-17
-riscv                 randconfig-2004-20261208    clang-24
-riscv                 randconfig-2004-20261209    clang-24
-riscv                 randconfig-2005-20261208    clang-17
-riscv                 randconfig-2005-20261208    clang-24
-riscv                 randconfig-2005-20261209    clang-24
-riscv                 randconfig-2006-20261208    gcc-11.5.0
-riscv                 randconfig-2006-20261209    gcc-16.2.0
-riscv                 randconfig-2007-20261208    gcc-11.5.0
-riscv                 randconfig-2007-20261209    gcc-16.2.0
-riscv                 randconfig-2200-20261208    gcc-12.5.0 smatch
-riscv                 randconfig-2200-20261209    clang-17   smatch
-riscv                 randconfig-2200-20261209    clang-24   smatch
-riscv                randconfig-r2102-20261209    gcc-12.5.0 cocci
-riscv                randconfig-r2107-20261208    gcc-10.5.0 cocci
-riscv                randconfig-r2108-20261208    clang-24   cocci
-riscv                randconfig-r2110-20261208    clang-24   cocci
-riscv                randconfig-r2111-20261208    gcc-10.5.0 cocci
-riscv                randconfig-r2302-20261208    clang-24   sparse
-riscv                randconfig-r2304-20261208    gcc-14.4.0 sparse
-riscv                randconfig-r2310-20261208    gcc-13.5.0 sparse
-s390                              allmodconfig    clang-17
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-s390                                 defconfig    gcc-16.2.0
-s390                  randconfig-2000-20261208    clang-17
-s390                  randconfig-2000-20261208    clang-24
-s390                  randconfig-2000-20261209    gcc-13.5.0
-s390                  randconfig-2001-20261208    clang-17
-s390                  randconfig-2001-20261208    clang-24
-s390                  randconfig-2001-20261209    gcc-13.5.0
-s390                  randconfig-2002-20261208    clang-17
-s390                  randconfig-2002-20261208    clang-24
-s390                  randconfig-2002-20261209    gcc-13.5.0
-s390                  randconfig-2003-20261208    clang-17
-s390                  randconfig-2003-20261208    clang-24
-s390                  randconfig-2003-20261209    gcc-13.5.0
-s390                  randconfig-2004-20261208    clang-17
-s390                  randconfig-2004-20261208    clang-24
-s390                  randconfig-2004-20261209    gcc-13.5.0
-s390                  randconfig-2005-20261208    clang-17
-s390                  randconfig-2005-20261208    clang-22
-s390                  randconfig-2005-20261208    clang-24
-s390                  randconfig-2005-20261209    gcc-13.5.0
-s390                  randconfig-2006-20261208    gcc-11.5.0
-s390                  randconfig-2006-20261209    gcc-16.2.0
-s390                  randconfig-2007-20261208    gcc-11.5.0
-s390                  randconfig-2007-20261209    gcc-16.2.0
-s390                  randconfig-2200-20261208    clang-17   smatch
-s390                  randconfig-2200-20261208    clang-24   smatch
-s390                  randconfig-2200-20261209    clang-24   smatch
-s390                 randconfig-r2103-20261208    gcc-14     cocci
-s390                 randconfig-r2103-20261209    clang-22   cocci
-s390                 randconfig-r2104-20261208    gcc-13.5.0 cocci
-s390                 randconfig-r2105-20261209    clang-22   cocci
-s390                 randconfig-r2106-20261208    clang-24   cocci
-s390                 randconfig-r2106-20261209    gcc-14     cocci
-s390                 randconfig-r2108-20261208    gcc-10.5.0 cocci
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-24
-sh                                allyesconfig    clang-17
-sh                                   defconfig    gcc-14
-sh                         dreamcast_defconfig    gcc-16.2.0
-sh                                j2_defconfig    gcc-16.2.0
-sh                           kfr2r09_defconfig    gcc-16.2.0
-sh                           lboxre2_defconfig    gcc-16.2.0
-sh                      magicpanelr2_defconfig    gcc-16.2.0
-sh                             migor_defconfig    gcc-16.2.0
-sh                    randconfig-2000-20261208    gcc-11.5.0
-sh                    randconfig-2000-20261209    gcc-14.4.0
-sh                    randconfig-2001-20261208    gcc-11.5.0
-sh                    randconfig-2001-20261209    gcc-14.4.0
-sh                    randconfig-2002-20261208    gcc-11.5.0
-sh                    randconfig-2002-20261209    gcc-14.4.0
-sh                    randconfig-2003-20261208    gcc-11.5.0
-sh                    randconfig-2003-20261209    gcc-14.4.0
-sh                    randconfig-2004-20261208    gcc-11.5.0
-sh                    randconfig-2004-20261209    gcc-14.4.0
-sh                    randconfig-2005-20261208    gcc-11.5.0
-sh                    randconfig-2005-20261209    gcc-14.4.0
-sh                    randconfig-2006-20261208    gcc-11.5.0
-sh                    randconfig-2006-20261209    gcc-16.2.0
-sh                    randconfig-2007-20261208    gcc-11.5.0
-sh                    randconfig-2007-20261209    gcc-16.2.0
-sh                    randconfig-2200-20261208    gcc-13.5.0 smatch
-sh                    randconfig-2200-20261209    gcc-12.5.0 smatch
-sh                   randconfig-r2100-20261208    gcc-13.5.0 cocci
-sh                   randconfig-r2105-20261208    gcc-13.5.0 cocci
-sh                   randconfig-r2107-20261208    gcc-14     cocci
-sh                   randconfig-r2111-20261208    clang-24   cocci
-sh                   randconfig-r2111-20261208    gcc-16.2.0 cocci
-sh                   randconfig-r2305-20261208    gcc-14.4.0 sparse
-sh                           sdk7780_defconfig    clang-24
-sh                           sdk7786_defconfig    gcc-16.2.0
-sh                            se7343_defconfig    gcc-16.2.0
-sh                            se7722_defconfig    gcc-16.2.0
-sh                            se7751_defconfig    gcc-16.2.0
-sh                      sh7710voipgw_defconfig    gcc-16.2.0
-sparc                              allnoconfig    clang-24
-sparc                                defconfig    gcc-16.2.0
-sparc                 randconfig-2000-20261208    clang-17
-sparc                 randconfig-2000-20261208    clang-20
-sparc                 randconfig-2000-20261209    gcc-14
-sparc                 randconfig-2001-20261208    clang-17
-sparc                 randconfig-2001-20261208    clang-20
-sparc                 randconfig-2001-20261209    gcc-14
-sparc                 randconfig-2002-20261208    gcc-11.5.0
-sparc                 randconfig-2002-20261209    gcc-10.5.0
-sparc                 randconfig-2003-20261208    gcc-11.5.0
-sparc                 randconfig-2003-20261209    gcc-10.5.0
-sparc                 randconfig-2200-20261208    gcc-16.2.0 smatch
-sparc                 randconfig-2200-20261209    gcc-8.5.0  smatch
-sparc                randconfig-r2110-20261208    gcc-10.5.0 cocci
-sparc                randconfig-r2300-20261208    gcc-14.4.0 sparse
-sparc                randconfig-r2307-20261208    gcc-11.5.0 sparse
-sparc                randconfig-r2308-20261208    gcc-16.2.0 sparse
-sparc64                           allmodconfig    clang-20
-sparc64                              defconfig    gcc-14
-sparc64               randconfig-2000-20261208    clang-17
-sparc64               randconfig-2000-20261208    clang-20
-sparc64               randconfig-2000-20261209    gcc-14
-sparc64               randconfig-2001-20261208    clang-17
-sparc64               randconfig-2001-20261208    clang-20
-sparc64               randconfig-2001-20261209    gcc-14
-sparc64               randconfig-2002-20261208    gcc-11.5.0
-sparc64               randconfig-2002-20261209    gcc-10.5.0
-sparc64               randconfig-2003-20261208    gcc-11.5.0
-sparc64               randconfig-2003-20261209    gcc-10.5.0
-sparc64               randconfig-2200-20261208    clang-24   smatch
-sparc64               randconfig-2200-20261209    clang-20   smatch
-sparc64              randconfig-r2100-20261209    gcc-12.5.0 cocci
-sparc64              randconfig-r2102-20261208    gcc-8.5.0  cocci
-sparc64              randconfig-r2109-20261208    gcc-10.5.0 cocci
-sparc64              randconfig-r2302-20261208    gcc-16.2.0 sparse
-sparc64              randconfig-r2305-20261208    clang-24   sparse
-sparc64              randconfig-r2305-20261208    gcc-16.2.0 sparse
-um                                allmodconfig    clang-17
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-16.2.0
-um                                   defconfig    gcc-14
-um                              i386_defconfig    gcc-14
-um                    randconfig-2000-20261208    clang-17
-um                    randconfig-2000-20261208    clang-20
-um                    randconfig-2000-20261209    gcc-14
-um                    randconfig-2001-20261208    clang-17
-um                    randconfig-2001-20261208    clang-20
-um                    randconfig-2001-20261209    gcc-14
-um                    randconfig-2002-20261208    gcc-11.5.0
-um                    randconfig-2002-20261209    gcc-10.5.0
-um                    randconfig-2003-20261208    gcc-11.5.0
-um                    randconfig-2003-20261209    gcc-10.5.0
-um                    randconfig-2200-20261208    gcc-14     smatch
-um                    randconfig-2200-20261209    gcc-14     smatch
-um                   randconfig-r2100-20261208    gcc-14     cocci
-um                   randconfig-r2101-20261208    gcc-8.5.0  cocci
-um                   randconfig-r2102-20261208    gcc-8.5.0  cocci
-um                   randconfig-r2104-20261208    gcc-8.5.0  cocci
-um                   randconfig-r2107-20261208    gcc-16.2.0 cocci
-um                   randconfig-r2108-20261208    clang-24   cocci
-um                   randconfig-r2111-20261208    gcc-14     cocci
-um                   randconfig-r2306-20261208    clang-24   sparse
-um                   randconfig-r2311-20261208    gcc-14     sparse
-um                            x86_64_defconfig    gcc-14
-x86_64                            allmodconfig    clang-22
-x86_64                             allnoconfig    clang-24
-x86_64                            allyesconfig    clang-22
-x86_64      buildonly-randconfig-1000-20261209    clang-22
-x86_64      buildonly-randconfig-1001-20261209    clang-22
-x86_64      buildonly-randconfig-1002-20261209    clang-22
-x86_64      buildonly-randconfig-1003-20261209    clang-22
-x86_64      buildonly-randconfig-1004-20261209    clang-22
-x86_64      buildonly-randconfig-1005-20261209    clang-22
-x86_64                               defconfig    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                                   kexec    clang-23
-x86_64                randconfig-2000-20261208    clang-22
-x86_64                randconfig-2000-20261208    clang-23
-x86_64                randconfig-2000-20261209    gcc-14
-x86_64                randconfig-2001-20261208    clang-22
-x86_64                randconfig-2001-20261208    clang-23
-x86_64                randconfig-2001-20261209    gcc-14
-x86_64                randconfig-2002-20261208    clang-22
-x86_64                randconfig-2002-20261208    clang-23
-x86_64                randconfig-2002-20261209    gcc-14
-x86_64                randconfig-2003-20261208    clang-22
-x86_64                randconfig-2003-20261208    clang-23
-x86_64                randconfig-2003-20261209    gcc-14
-x86_64                randconfig-2004-20261208    clang-22
-x86_64                randconfig-2004-20261208    clang-23
-x86_64                randconfig-2004-20261209    gcc-14
-x86_64                randconfig-2005-20261208    clang-22
-x86_64                randconfig-2005-20261208    clang-23
-x86_64                randconfig-2005-20261209    gcc-14
-x86_64                randconfig-2006-20261208    clang-22
-x86_64                randconfig-2006-20261208    clang-23
-x86_64                randconfig-2006-20261209    gcc-12
-x86_64                randconfig-2007-20261208    clang-22
-x86_64                randconfig-2007-20261208    clang-23
-x86_64                randconfig-2007-20261209    gcc-12
-x86_64                randconfig-2008-20261208    clang-22
-x86_64                randconfig-2008-20261208    clang-23
-x86_64                randconfig-2008-20261209    gcc-12
-x86_64                randconfig-2009-20261208    clang-22
-x86_64                randconfig-2009-20261208    clang-23
-x86_64                randconfig-2009-20261209    gcc-12
-x86_64                randconfig-2010-20261208    clang-22
-x86_64                randconfig-2010-20261208    clang-23
-x86_64                randconfig-2010-20261209    gcc-12
-x86_64                randconfig-2011-20261208    clang-22
-x86_64                randconfig-2011-20261208    clang-23
-x86_64                randconfig-2011-20261209    gcc-12
-x86_64                randconfig-2100-20261208    gcc-14     cocci
-x86_64                randconfig-2100-20261209    gcc-13     cocci
-x86_64                randconfig-2101-20261208    gcc-14     cocci
-x86_64                randconfig-2101-20261209    gcc-13     cocci
-x86_64                randconfig-2102-20261208    gcc-14     cocci
-x86_64                randconfig-2102-20261209    gcc-13     cocci
-x86_64                randconfig-2103-20261208    gcc-14     cocci
-x86_64                randconfig-2103-20261209    gcc-13     cocci
-x86_64                randconfig-2104-20261208    gcc-14     cocci
-x86_64                randconfig-2104-20261209    gcc-13     cocci
-x86_64                randconfig-2105-20261208    gcc-14     cocci
-x86_64                randconfig-2105-20261209    gcc-13     cocci
-x86_64                randconfig-2200-20261208    gcc-14     smatch
-x86_64                randconfig-2200-20261209    gcc-14     smatch
-x86_64                randconfig-2300-20261208    clang-22   sparse
-x86_64                randconfig-2300-20261209    clang-22   sparse
-x86_64                randconfig-2301-20261208    clang-22   sparse
-x86_64                randconfig-2301-20261209    clang-22   sparse
-x86_64                randconfig-2302-20261208    clang-22   sparse
-x86_64                randconfig-2302-20261209    clang-22   sparse
-x86_64               randconfig-r2101-20261209    clang-22   cocci
-x86_64               randconfig-r2105-20261208    gcc-14     cocci
-x86_64               randconfig-r2106-20261208    clang-24   cocci
-x86_64               randconfig-r2109-20261209    gcc-14     cocci
-x86_64               randconfig-r2111-20261209    clang-17   cocci
-x86_64               randconfig-r2306-20261208    clang-22   sparse
-x86_64                                rhel-9.4    clang-22
-x86_64                                rhel-9.4    clang-23
-x86_64                            rhel-9.4-bpf    clang-22
-x86_64                            rhel-9.4-bpf    clang-23
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                           rhel-9.4-func    clang-23
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                     rhel-9.4-kselftests    clang-23
-x86_64                          rhel-9.4-kunit    clang-22
-x86_64                          rhel-9.4-kunit    clang-23
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    clang-22
-x86_64                            rhel-9.4-ltp    clang-23
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-x86_64                           rhel-9.4-rust    clang-22
-x86_64                           rhel-9.4-rust    clang-23
-xtensa                             allnoconfig    clang-24
-xtensa                            allyesconfig    clang-20
-xtensa                   nommu_kc705_defconfig    clang-17
-xtensa                randconfig-2000-20261208    clang-24
-xtensa                randconfig-2000-20261209    clang-24
-xtensa                randconfig-2001-20261208    clang-24
-xtensa                randconfig-2001-20261209    clang-24
-xtensa                randconfig-2002-20261208    gcc-11.5.0
-xtensa                randconfig-2002-20261209    gcc-10.5.0
-xtensa                randconfig-2003-20261208    gcc-11.5.0
-xtensa                randconfig-2003-20261209    gcc-10.5.0
-xtensa                randconfig-2200-20261208    gcc-11.5.0 smatch
-xtensa                randconfig-2200-20261209    gcc-10.5.0 smatch
-xtensa               randconfig-r2100-20261209    clang-22   cocci
-xtensa               randconfig-r2101-20261208    clang-24   cocci
-xtensa               randconfig-r2103-20261208    gcc-8.5.0  cocci
-xtensa               randconfig-r2106-20261208    clang-24   cocci
-xtensa               randconfig-r2107-20261209    gcc-14     cocci
-xtensa               randconfig-r2109-20261208    clang-24   cocci
-xtensa               randconfig-r2302-20261208    gcc-14.4.0 sparse
-xtensa               randconfig-r2302-20261209    gcc-11.5.0 sparse
-xtensa               randconfig-r2306-20261208    gcc-11.5.0 sparse
-xtensa               randconfig-r2308-20261208    gcc-11.5.0 sparse
-xtensa                     xip_kc705_defconfig    gcc-16.2.0
+> Kernel: 7.4.0-rc6 (vanilla build, b83b037f), untainted. Same behaviour
+> on 7.3.8 and 7.2.11. Distribution: Fedora 45 KDE Plasma, NetworkManager.
+> 
+> I see three different failures. The logs below are with thunderbolt and
+> pciehp dynamic debug enabled.
+> 
+> 1) The Ethernet controller never shows up. The tunnel is set up and the
+>    upstream link is fine, but the link between the adapter's Port Ridge
+>    downstream port and the BCM57762 never trains. tg3 never probes
+>    (checked with a kprobe on tg3_init_one), so the driver is not involved:
+> 
+>      thunderbolt 0-1: new device found, vendor=0x1 device=0x8003
+>      pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
+>      pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
+>      pcieport 0000:09:00.0: pciehp: Slot(9): Card present
+>      pcieport 0000:09:00.0: pciehp: Slot(9): No link
+> 
+>    Link Status on 09:00.0 stays at 0x1011 (DLLLA=0, LT=0). A PCI rescan,
+>    or setting Retrain Link or toggling Link Disable on 09:00.0, does not
+>    get it to train either. Only a replug helps.
+> 
+> 2) The controller comes up and tg3 probes, then the link below
+>    06:03.0 goes down less than a second later and stays down:
+> 
+>      pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
+>      tg3 0000:0a:00.0 ens9: renamed from eth0
+>      pcieport 0000:06:03.0: pciehp: Slot(3-1): Link Down
+>      pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
+>      pcieport 0000:06:03.0: pciehp: Slot(3-1): No link
+> 
+>    This happens mostly when NetworkManager opens the interface right
+>    away. If the interface is left down for a few seconds after the plug
+>    and then opened, it usually stays up (1000 Mb/s). Once up, ip link
+>    down/up (tg3 chip reset) does not cause any link change.
+> 
+>    But with NetworkManager kept away, the link below 09:00.0 (Slot(9))
+>    can still go down about 0.3 s after tg3 probes. On 7.4-rc6 this
+>    happened on 2 of 6 plugs:
+> 
+>      tg3 0000:0a:00.0 ens9: renamed from eth0
+>      pcieport 0000:09:00.0: pciehp: Slot(9): Link Down
+>      pcieport 0000:09:00.0: pciehp: Slot(9): Card present
+>      pcieport 0000:09:00.0: pciehp: Slot(9): No link
+> 
+>    I have also seen the same Link Down happen on its own a few seconds
+>    after the link was up and working, without touching the adapter.
+> 
+> 3) Sometimes plugging the adapter produces no hotplug event at all,
+>    even after several replugs. Unbinding and rebinding the thunderbolt
+>    driver in that state shows the port stuck in state 1:
+> 
+>      thunderbolt 0000:07:00.0: 0:3: is connected, link is not up (state: 1), retrying...
+>      thunderbolt 0000:07:00.0: 0:3: failed to reach state TB_PORT_UP. Ignoring port...
+> 
+> Runtime PM does not seem to matter: forcing power/control=on on all the
+> Thunderbolt bridges did not change anything. ASPM is disabled on the
+> whole path.
+> 
+> As a workaround, a udev rule keeps NetworkManager away from the interface
+> for 5 seconds after it appears. That avoids the drops below 06:03.0,
+> but not the Slot(9) ones, nor 1) or 3).
+> 
+> Any idea what could be missing compared to macOS? I can test patches.
+> 
+> Attached: dmesg of a 7.4-rc6 boot with 6 plug cycles (2 failures, no
+> dynamic debug), lspci -vvv of the Thunderbolt path and lspci -tv. I also
+> have the dynamic debug logs from 7.3.8 if needed.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+From tunneling perspective I don't remember changes that could affect but
+I'll check. It maybe be that some pciehp changes affect too so I'm adding
+Lukas just in case he is aware.
+
+> 
+> Thanks,
+> Jérémy
+
+
+> 00:01.1 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor PCI Express Root Port [8086:0155] (rev 09) (prog-if 00 [Normal decode])
+> 	Subsystem: Apple Inc. Device [106b:00f7]
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 256 bytes
+> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 25
+> 	Bus: primary=00, secondary=05, subordinate=6b, sec-latency=0
+> 	I/O behind bridge: 4000-6fff [size=12K] [16-bit]
+> 	Memory behind bridge: c1f00000-ce2fffff [size=196M] [32-bit]
+> 	Prefetchable memory behind bridge: ce300000-da3fffff [size=193M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort+ <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [88] Subsystem: Apple Inc. Device [106b:00f7]
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+> 	Capabilities: [90] MSI: Enable+ Count=1/1 Maskable- 64bit-
+> 		Address: fee06000  Data: 0020
+> 	Capabilities: [a0] Express (v2) Root Port (Slot+), IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag- RBE+ TEE-IO-
+> 		DevCtl:	CorrErr- NonFatalErr- FatalErr- UnsupReq-
+> 			RlxdOrd- ExtTag- PhantFunc- AuxPwr- NoSnoop-
+> 			MaxPayload 128 bytes, MaxReadReq 128 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-
+> 		LnkCap:	Port #3, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s <256ns, L1 <8us
+> 			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp+
+> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
+> 		LnkSta:	Speed 5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
+> 			Slot #2, PowerLimit 75W; Interlock- NoCompl+
+> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
+> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+> 			Changed: MRL- PresDet+ LinkState-
+> 		RootCap: CRSVisible-
+> 		RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna- CRSVisible-
+> 		RootSta: PME ReqID 0000, PMEStatus- PMEPending-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- LN System CLS Not Supported, TPHComp- ExtTPHComp- ARIFwd-
+> 			 AtomicOpsCap: Routing- 32bit- 64bit- 128bitCAS-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+> 			 AtomicOpsCtl: ReqEn- EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCap2: Supported Link Speeds: 2.5-8GT/s, Crosslink- Retimer- 2Retimers- DRS-
+> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed+ WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [140 v1] Root Complex Link
+> 		Desc:	PortNumber=03 ComponentID=01 EltType=Config
+> 		Link0:	Desc:	TargetPort=00 TargetComponent=01 AssocRCRB- LinkType=MemMapped LinkValid+
+> 			Addr:	00000000fed19000
+> 	Capabilities: [d94 v1] Secondary PCI Express
+> 		LnkCtl3: LnkEquIntrruptEn- PerformEqu-
+> 		LaneErrStat: 0
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 05:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Device [2222:1111]
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 128 bytes
+> 	Interrupts: pin B routed to IRQ 17
+> 	Bus: primary=05, secondary=06, subordinate=6b, sec-latency=0
+> 	I/O behind bridge: 4000-5fff [size=8K] [16-bit]
+> 	Memory behind bridge: c1f00000-ca2fffff [size=132M] [32-bit]
+> 	Prefetchable memory behind bridge: ce300000-d63fffff [size=129M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [ac] Subsystem: Device [2222:1111]
+> 	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 75W TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 06:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Device [2222:1111]
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 128 bytes
+> 	Interrupts: pin B routed to IRQ 17
+> 	Bus: primary=06, secondary=07, subordinate=07, sec-latency=0
+> 	I/O behind bridge: 0000f000-00000fff [disabled] [32-bit]
+> 	Memory behind bridge: c2100000-c21fffff [size=1M] [32-bit]
+> 	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [ac] Subsystem: Device [2222:1111]
+> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ RBE+ TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
+> 			Slot #0, PowerLimit 0W; Interlock- NoCompl-
+> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
+> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+> 			Changed: MRL- PresDet+ LinkState+
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- ARIFwd-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 06:03.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Device [2222:1111]
+> 	Physical Slot: 2
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 128 bytes
+> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 27
+> 	Bus: primary=06, secondary=08, subordinate=38, sec-latency=0
+> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
+> 		Address: 00000000fee01000  Data: 0024
+> 	Capabilities: [ac] Subsystem: Device [2222:1111]
+> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ RBE+ TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #3, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
+> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+> 			Slot #3, PowerLimit 0W; Interlock- NoCompl-
+> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+> 			Changed: MRL- PresDet- LinkState-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- ARIFwd-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 06:04.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Device [2222:1111]
+> 	Physical Slot: 3
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 128 bytes
+> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 28
+> 	Bus: primary=06, secondary=39, subordinate=69, sec-latency=0
+> 	I/O behind bridge: 5000-5fff [size=4K] [16-bit]
+> 	Memory behind bridge: c6300000-ca2fffff [size=64M] [32-bit]
+> 	Prefetchable memory behind bridge: d2400000-d63fffff [size=64M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D3 NoSoftRst+ PME-Enable+ DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
+> 		Address: 00000000fee04000  Data: 0021
+> 	Capabilities: [ac] Subsystem: Device [2222:1111]
+> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ RBE+ TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #4, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+> 			Slot #4, PowerLimit 0W; Interlock- NoCompl-
+> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet- Interlock-
+> 			Changed: MRL- PresDet- LinkState-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- ARIFwd-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending+ InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 07:00.0 System peripheral [0880]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03)
+> 	Subsystem: Device [2222:1111]
+> 	Physical Slot: 1
+> 	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0, Cache Line Size: 128 bytes
+> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 33-48
+> 	Region 0: Memory at c2100000 (32-bit, non-prefetchable) [size=256K]
+> 	Region 1: Memory at c2140000 (32-bit, non-prefetchable) [size=4K]
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [ac] Subsystem: Device [2222:1111]
+> 	Capabilities: [c0] Express (v2) Endpoint, IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us
+> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		DevCap2: Completion Timeout: Range B, TimeoutDis+ NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- TPHComp- ExtTPHComp-
+> 			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+> 			 AtomicOpsCtl: ReqEn-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [a0] MSI-X: Enable+ Count=16 Masked-
+> 		Vector table: BAR=1 offset=00000000
+> 		PBA: BAR=1 offset=00000fa0
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: thunderbolt
+> 	Kernel modules: thunderbolt
+> 
+> 08:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
+> 	Physical Slot: 3-1
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0
+> 	Interrupts: pin B routed to IRQ 16
+> 	Bus: primary=08, secondary=09, subordinate=38, sec-latency=0
+> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 0W TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x4
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 09:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
+> 	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0
+> 	Interrupts: pin B routed to IRQ 16
+> 	Bus: primary=09, secondary=0a, subordinate=38, sec-latency=0
+> 	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+> 	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+> 	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+> 	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+> 	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+> 		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+> 	Capabilities: [80] Power Management version 3
+> 		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+> 			ExtTag+ RBE+ TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+> 			MaxPayload 128 bytes, MaxReadReq 512 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+> 			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+> 		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x1
+> 			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
+> 		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+> 			Slot #9, PowerLimit 0W; Interlock- NoCompl-
+> 		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+> 			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+> 		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+> 			Changed: MRL- PresDet- LinkState-
+> 		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- ARIFwd-
+> 			 AtomicOpsCap: Routing-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+> 			 AtomicOpsCtl: EgressBlck-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -3.5dB
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [200 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [300 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [400 v1] Power Budgeting <?>
+> 	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0a:00.0 Ethernet controller [0200]: Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe [14e4:1682]
+> 	Subsystem: Apple Inc. Thunderbolt to Gigabit Ethernet Adapter [106b:00f6]
+> 	Physical Slot: 9
+> 	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+> 	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+> 	Latency: 0
+> 	Interrupts: pin B disabled, MSI(X) routed to IRQ 55-57
+> 	Region 0: Memory at ce300000 (64-bit, prefetchable) [size=64K]
+> 	Region 2: Memory at ce310000 (64-bit, prefetchable) [size=64K]
+> 	Expansion ROM at c2200000 [virtual] [disabled] [size=64K]
+> 	Capabilities: [48] Power Management version 3
+> 		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
+> 		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+> 	Capabilities: [50] Vital Product Data
+> 		Product Name: Thunderbolt Ethernet
+> 		Read-only fields:
+> 			[PN] Part number: BCM957762
+> 			[EC] Engineering changes: 106679-15
+> 			[SN] Serial number: 0123456789
+> 			[MN] Manufacture ID: 14e4
+> 			[RV] Reserved: checksum good, 53 byte(s) reserved
+> 		Read/write fields:
+> 			[YA] Asset tag: XYZ01234567
+> 			[RW] Read-write area: 107 byte(s) free
+> 		End
+> 	Capabilities: [58] MSI: Enable- Count=1/8 Maskable- 64bit+
+> 		Address: 0000000000000000  Data: 0000
+> 	Capabilities: [a0] MSI-X: Enable+ Count=6 Masked-
+> 		Vector table: BAR=2 offset=00000000
+> 		PBA: BAR=2 offset=00000120
+> 	Capabilities: [ac] Express (v2) Endpoint, IntMsgNum 0
+> 		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <4us, L1 <64us
+> 			ExtTag- AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
+> 		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+> 			RlxdOrd- ExtTag- PhantFunc- AuxPwr+ NoSnoop-
+> 			MaxPayload 128 bytes, MaxReadReq 4096 bytes
+> 		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+> 		LnkCap:	Port #0, Speed 2.5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <2us, L1 <64us
+> 			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp+
+> 		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+> 			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+> 		LnkSta:	Speed 2.5GT/s, Width x1
+> 			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+> 		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+> 			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+> 			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+> 			 FRS- TPHComp- ExtTPHComp-
+> 			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
+> 		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+> 			 AtomicOpsCtl: ReqEn-
+> 			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+> 			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+> 		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+> 			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+> 			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+> 		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+> 			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+> 			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+> 	Capabilities: [100 v1] Advanced Error Reporting
+> 		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+> 			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+> 			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+> 		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+> 		AERCap:	First Error Pointer: 00, ECRCGenCap+ ECRCGenEn- ECRCChkCap+ ECRCChkEn-
+> 			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+> 		HeaderLog: 00000000 00000000 00000000 00000000
+> 	Capabilities: [13c v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+> 	Capabilities: [150 v1] Power Budgeting <?>
+> 	Capabilities: [160 v1] Virtual Channel
+> 		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+> 		Arb:	Fixed- WRR32- WRR64- WRR128-
+> 		Ctrl:	ArbSelect=Fixed
+> 		Status:	InProgress-
+> 		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+> 			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+> 			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+> 			Status:	NegoPending- InProgress-
+> 	Capabilities: [1b0 v1] Latency Tolerance Reporting
+> 		Max snoop latency: 0ns
+> 		Max no snoop latency: 0ns
+> 	Kernel driver in use: tg3
+> 	Kernel modules: tg3
+> 
+
+> -[0000:00]-+-00.0  Intel Corporation 3rd Gen Core processor DRAM Controller
+>            +-01.0-[01]--+-00.0  NVIDIA Corporation GK107M [GeForce GT 650M Mac Edition]
+>            |            \-00.1  NVIDIA Corporation GK107 HDMI Audio Controller
+>            +-01.1-[05-6b]----00.0-[06-6b]--+-00.0-[07]----00.0  Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012]
+>            |                               +-03.0-[08-38]----00.0-[09-38]----00.0-[0a-38]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
+>            |                               +-04.0-[39-69]--
+>            |                               +-05.0-[6a]--
+>            |                               \-06.0-[6b]--
+>            +-01.2-[02]--
+>            +-02.0  Intel Corporation Ivy Bridge mobile GT2 [HD Graphics 4000]
+>            +-14.0  Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller
+>            +-16.0  Intel Corporation 7 Series/C216 Chipset Family MEI Controller #1
+>            +-1a.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #2
+>            +-1b.0  Intel Corporation 7 Series/C216 Chipset Family High Definition Audio Controller
+>            +-1c.0-[03]--+-00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57786 Gigabit Ethernet PCIe
+>            |            \-00.1  Broadcom Inc. and subsidiaries BCM57765/57785 SDXC/MMC Card Reader
+>            +-1c.1-[04]----00.0  Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter
+>            +-1d.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #1
+>            +-1f.0  Intel Corporation HM77 Express Chipset LPC Controller
+>            +-1f.2  Intel Corporation 7 Series Chipset Family 6-port SATA Controller [AHCI mode]
+>            \-1f.3  Intel Corporation 7 Series/C216 Chipset Family SMBus Controller
+
