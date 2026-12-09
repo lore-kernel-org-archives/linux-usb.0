@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789191;
-	b=pERlJrBaZBgCkiN79wcQKAEYptbbu4hrfcZwtDTfXkFSA3E52s5xuWj8cLnFIhvb+XN5
-	 BGi5LIj4jFPEg5Quv2M0HZNNRBKdHuIAL65ur1lZshAxx/ib/EtobTxvJXICPpOFrBILS
-	 ItzRpLhtZbQxDyYA+pDJX9P0gP98pc1/BBcAz+OJf2j12r2HXckV5yKy87ESGre5JrX83
-	 dUrME4UHcHDO6pE9yvH2uGzbjHHNGlxK26iGwx4eiNJH5OahCIuujkJXgVf+pkWsn2gZg
-	 p5QIFX4H9soUgtx0XXLLmUMNdbLHiYuLBgEOijUy88wG2Yd5O5aIhmj8ve/UzhbDAhQ==
+	t=1796791269;
+	b=Bcl4CqOpzvaKnLoexvkaUW0f/D+YaPVLv5AeDHcQVESlxhUnz3GJwBfy4bqxSi1uBbhb
+	 JmHc53NNr0/u3ISeZRrYmKd4QpI8aeOBIo5AiwYPPZ/HE+3KKztWiD3HOXemFar1wUvNp
+	 J16ZhXUsGb5sKceacb84HXC4Kzkjm/QqNqxiSxn/dhitNVHHJxtAL+vVbOyBOrSeisMhP
+	 zmt+zdrSiUoRiMjuRn3o/PWLDhYXf4IbsTJ6Xhas3RAQA4gu84pb+oBMuiK73SPrWyc8C
+	 Vc1TKs1D1OWRjiUMVk1+fguOAfWRdLQzPaI2JKYgs3DfLdkzGCiukxNo7OPR57wOZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789191;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/wYaUd6ejuKZQ05F8zJcEai6wnFsP6qni03M82jgfFw=;
-	b=x3TIbxGQsHBT5c/IBYE07bHdRGJ3wm+4eQYd9qDBpKMYQ5+On/6+JLMl3Z6Wsi2dDOtF
-	 aJfpffVNUO6PtrkifOPaYh4bAm3ncfshVeUfS4S6+nxmDzfBSpFmhf4REA3i1PvqQ0ucg
-	 CL5gp8uwb/a/f+iO860+Lm46Egu50P2q65dCFPrOkUk06lYZ0O2ZsqjJKBfZVWtfav19G
-	 3MthHJvgNdwiTevEJ/4hAAsm05zl9ivzO39ptCnmkYaY1SncnatcZXSqyNlEn1c4STX3E
-	 QUDtixl17tnq1v6mF+Km1FSKVSPyRJ9rrKjeZTji/VDuHCI0KQWRFSgeXGY6gn1p7nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791269;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+	b=t9NPsw0um/KqSmLgnK3tkETPWmyXEF3WudTY/bw6WxkCwNSfDvUcYYI/o8dls7EphUI+
+	 lXiXi5CU4hMK9x20V9Yo/hMe7w+gwnYhSVKvbjY3xsBlpPMZ/kyI9ngd2oyJmgOeQLlI/
+	 NEw91DfWvVHeeShhf96A9LA3doKrdGmw3y+TEipnN42vAWi1KA+1C8qKONxCyOMqQkrsI
+	 fenb6FpsCmmg6v+aLE3axbGNxzk/0bmTp9z4lNcQ3heQnzIoMk1slacXXH69YitTdFS8J
+	 /OmjYsjKN89cg48ge4+CZVoipSayIzhkLzAzc+vLuxaD8/O3/uACB0Ao1SEsb9oJj2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeLQkv0f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kagIZNia;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21B7606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 04:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CF8606A335
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 04:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CF8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeLQkv0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729601F00936;
-	Wed,  9 Dec 2026 04:06:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796789190;
-	bh=/wYaUd6ejuKZQ05F8zJcEai6wnFsP6qni03M82jgfFw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NeLQkv0f06y8htJll4WaEBF4zTmhlOTwAA9tIQKHKgA2AUUW/lzMNLTGlzT4lyE21
-	 GGV+Q1nQQriwdO3ctXL9gfOcMV6HMey5vM6BAM600nPodTcTx6Wk35sUdaSE0N//Wa
-	 s1FSue89WX814RH23H7jmb8UKGyhC/wE0paFqYK/lkPb6X0GJkEn8iS5mw+HqTmqIU
-	 6pAO+wuym63cKu00AS/pCZi/jwAYjrnKZ0kSv9wz7MlP/LALijulc61rj5UMoIBDqg
-	 l7qfBNa2gjfsbeKr5ZfQ2sOYSCxZJ9rI4jJTWrFUoLxTCbQGz1q4tE/YoDkbEGPv1t
-	 Yemucs/B0qNfA==
-Message-ID: <sashiko-outbox-258015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: typec: ucsi: recover from silent PPM completion
- in sync_control
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Q2hpYS1MaW4gS2FvIChBY2VMYW4p?= <acelan@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209035017.382050-1-acelan@gmail.com>
-References: <20261209035017.382050-1-acelan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kagIZNia
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39d5028deso365503e87.1
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796791267; x=1797396067; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+        b=kagIZNiaqslF6e3SF5AiBtyNuBdq8Dl3vfSLfLh5IEI64PFO+moEcrvBgDfFUMaydd
+         8un+2oqCY1pa6okaebXTFqXNAYmJmaaFyOvoLvT2OIOXhA8EW+BcUb6G66yJyn9sq38s
+         1zQvUfl22eTmG3pxUQuKUjopdCm4QS8jpSSzq+M7EDnFcX3GvbNXKE7DsVgitnZYty//
+         v6naRkspkUTkULrdrloT4Az/14B+G3OvgEnIkocJMQrDU4WdFnZOpSNMP6zJgeEgB+r1
+         ohjlfXqirLfPwfNo/Ia9vjdEsq6N11k80XCP+DZVlDfkYDIggt15B3b9++FhemTET01Q
+         Sz/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796791267; x=1797396067;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+        b=bh2Flq/RJLKjZU8Ih0my+HoB0iqULBF5JPPK8X6zsEqG9Bkh4Y6cokKX1B6uY5g8S4
+         8gofhPK5Ftf3FDeoYk5GcKD0K9XfdDr/XIqlRWzCftyZeCpy+XS7sk2o0MZY1ihmFB19
+         hDClmJ1O+murTWMTxBlCny/IyrVdEd+UPt4GkJ5spAjJZlJl6Ic/rMnRNXfbweoegPjB
+         xqleO5afauyX/m/G7ZhOn4Ne9ApGpK3/LLijk/NfAREF2ue3PjP91zgkgNHCnohbZwqe
+         IHTp7m0mffCCEmvui+gr0NplbzgmAtcerWukMTBAOcGvxsA53+wjU8fYpTaCXQbb5dxV
+         SEiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJutnrTfH0pzCsARhcQ2NJwjvJ4safD8nEv4tS8yzwDu0ZX2RV8S0NxEo91lsRFKIC/oIAPuYyB+I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi6Pqw7YRUIyPPsjJGDL7c8e3pqE14Ajq6kBFLCo0nlD5iAG6j
+	GsbmXcMX0yefGoM5WFJoql0IvDGSzsOcdM1mdYV+uhUuFVKrsNXZhh3l
+X-Gm-Gg: AZFdTZc8QOrpVZWC+qLMZnjOGL52FL2xG6j2QyxkT7je+f2uEx6nkFC1t0MmBuXMV6t
+	7ixWoGVKcGLKWP7TZHRZuzayt8W8/pzi2wSt0RfyGAGypwrKxuFnLN3Kf8SvA8wlDSIa6eoRcMK
+	AjZeBVWsBjtHDaNAjcInldLg554iT0XqTKSqVS7XSBnYvH6Hx/1C2OiSGtGGpVF3Id3jQ7EohA6
+	umvhSqvzZ454Lg5eyH8+KVTUYAgexsPNqZeKR1mP4USbu52Kthpr2svkQiGQdUoZmi6q6cg/cZx
+	bp51WXMo88QaQu9GsM1SMsC1wdoPSus1Zc85mKBw5KUKjT8mUd7ks0Wq6ZssidbMWd/PRVNlSbV
+	4rou3ECBuv50vLjKq6anfCwQ7RDmsAaT/BKW5B+S2QuSGkDCFriCFaIvG8GeX+8b6BQ2dpXj2qB
+	+/E54FpwcPKdt9bLNtQeWtoh+zEczT1pDm1Yl8haXqMu7VyXFbyb8PtdnnYgFY9GgOfbCf56PZp
+	wNyKs4wP7wsKc+cO0Xik0y+OWV+Kv5C2jEj0KA0q61hFdyHYttpG6l8ATwEQvW7HujOmoXBsOn/
+	OC+SmIpqus4qVl7XdtH96Qw=
+X-Received: by 2002:a05:6512:3e08:b0:5c3:9fa1:f6c8 with SMTP id 2adb3069b0e04-5c3b4b346fcmr360193e87.22.1796791266440;
+        Tue, 08 Dec 2026 20:41:06 -0800 (PST)
+Received: from elende (elende.valinor.li. [2a01:4f9:6a:1c47::2])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45dfb53sm305751e87.47.2026.12.08.20.41.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:41:04 -0800 (PST)
+Sender: Salvatore Bonaccorso <salvatore.bonaccorso@gmail.com>
+Date: Wed, 9 Dec 2026 05:41:03 +0100
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Christian P??tzsch <christian.poetzsch@kernkonzept.com>,
+	sashal@kernel.org, Augusto Caringi <acaringi@redhat.com>,
+	linux-acpi@vger.kernel.org, linux-usb@vger.kernel.org,
+	mika.westerberg@linux.intel.com, regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <axjb3ye0OdVKV1MQ@lorien.valinor.li>
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+ <20261207221953.212882-1-acaringi@redhat.com>
+ <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+ <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+ <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
+ <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,169 +106,70 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 04:06:30 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] usb: typec: ucsi: polled_cci check ignores UCSI_CCI_BUSY
-- [High] usb: typec: ucsi: stale COMMAND_COMPLETE accepted as silent
-  completion
-- [Medium] usb: typec: ucsi: ignored poll_cci() error in
-  ucsi_sync_control_common()
-- [Medium] usb: typec: ucsi: poll_cci() in sync_control drops
-  connector-change events
-- [Medium] usb: typec: ucsi: ucsi_sync_control_common() ignores
-  UCSI_CCI_BUSY in poll
-- [Low] usb: typec: ucsi: wrong timeout in commit log and dead poll_cci
-  NULL check
---
+HI Rafael,
 
-commit ef0f326aab2ccf9d26c9d87ea15558c26e22bbd9
-Author: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+On Tue, Dec 08, 2026 at 08:19:43PM +0100, Rafael J. Wysocki (Intel) wrote:
+> Hi,
+> 
+> On Tue, Dec 8, 2026 at 6:11???PM Christian P??tzsch
+> <christian.poetzsch@kernkonzept.com> wrote:
+> >
+> > Hi Rafael,
+> >
+> > I did all 3 tests. I always booted on battery and connected the dock with power after I logged into gnome.
+> > For mainline I used 7.4-rc6. With this kernel I also don't see any problem anymore. Attaching an usb stick
+> > on any of the two usb ports worked just fine.
+> 
+> Thanks for the info and the logs.
+> 
+> The reason why 6.12.118 works and 6.12.121 fails on this machine is
+> related to the sharing of a power resource between power states (_PR0,
+> _PR1, _PR2) and wakeup (_PRW) because acpi_power_wakeup_list_init()
+> causes the power resources in the wakeup list to be turned off if they
+> are not otherwise reference-counted.
+> 
+> Namely, in 6.12.118 the initial power state of \_SB_.PCI0.XHC_ is
+> determined before initializing wakeup and it is D0 because the power
+> resource is "on" to start with.  The power resource is then
+> reference-counted and when acpi_power_wakeup_list_init() runs, it sees
+> that reference and does not turn off the power resource.
+> 
+> In 6.12.121, the initial power state of \_SB_.PCI0.XHC_ is determined
+> after initializing wakeup, so when acpi_power_wakeup_list_init() runs,
+> it sees that the power resource is not used (no references to it are
+> held) and turns it off.
+> 
+> In 7.4-rc6 (and the latest 6.18.y AFAICS), the power resource will be
+> turned back on when pci_pm_init() runs which doesn't happen in 6.12.y.
+> 
+> So my recommendation would be to drop
+> 
+> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba, 6.12.119)
+> 
+> from 6.12.y because they in fact depend on the mainline behavior not
+> present there.
+> 
+> Of course, the on -> off -> on changes of the power resource related
+> to acpi_power_wakeup_list_init() can be avoided in general, but that
+> would require some work which is kind of too late for the end of the
+> 7.4 cycle, so I'd rather defer it to the next cycle.
+> 
+> When this is done, it should be possible to add the wakeup power
+> resource list handling adjustment to 6.12.y and restore the two
+> commits above to it on top of that.
 
-usb: typec: ucsi: recover from silent PPM completion in sync_control
+FWIW, if it is helpful, in Debian there was as well one report for the
+6.1.y series: https://bugs.debian.org/1156818 which probably make
+sense as the 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power()
+early") backport landed as well in 6.1.193.
 
-This commit polls CCI once via poll_cci() when ucsi_sync_control_common()
-times out waiting for a notification, and falls through to normal completion
-handling if the expected CCI completion bit is already set.
-
-> Some firmware completes UCSI commands and sets COMMAND_COMPLETE (or
-> ACK_COMPLETE for ACK_CC_CI) in CCI but never fires the ACPI notify that
-> would wake ucsi_sync_control_common().  The driver then times out after
-> 5 seconds and returns -ETIMEDOUT, even though the EC finished the command
-> successfully.
-
-[Severity: Low]
-The commit message says the driver times out after 5 seconds, but
-ucsi_sync_control_common() waits UCSI_TIMEOUT_MS, which is 10 seconds since
-eb4573cf2fd8 ("usb: typec: ucsi: use UCSI_TIMEOUT_MS for sync command
-completion").
-
-The NULL check on ucsi->ops->poll_cci is also dead code: ucsi_create()
-rejects any struct ucsi_operations without poll_cci since 976e7e9bdc77
-("acpi: typec: ucsi: Introduce a ->poll_cci method"), and ucsi_reset_ppm()
-already calls it unconditionally.
-
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 78c3d81055229..cf5d3d2fd17af 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -92,8 +92,28 @@ int ucsi_sync_control_common(struct ucsi *ucsi, u64 co=
-mmand, u32 *cci,
->  		goto out_clear_bit;
-> =20
->  	if (!wait_for_completion_timeout(&ucsi->complete,
-> -					 msecs_to_jiffies(UCSI_TIMEOUT_MS)))
-> -		ret =3D -ETIMEDOUT;
-> +					 msecs_to_jiffies(UCSI_TIMEOUT_MS))) {
-> +		u32 polled_cci =3D 0;
-> +
-> +		/*
-> +		 * Notification from EC did not arrive.  Poll once to check
-> +		 * whether the PPM actually finished without firing a notify.
-> +		 * If poll_cci() is missing or fails, polled_cci stays 0 and we
-> +		 * correctly report -ETIMEDOUT below.
-> +		 */
-> +		if (ucsi->ops->poll_cci)
-> +			ucsi->ops->poll_cci(ucsi, &polled_cci);
-
-[Severity: Medium]
-Can poll_cci() populate polled_cci before failing and returning an error?
-
-In ucsi_itepd_poll_cci() -> itepd_process_event(), *cci is written before
-reading ITEPD_UCSI_MSG_IN_REG and clearing ITEPD_VENDOR_WC_INT.  If either
-I2C transfer fails, itepd_process_event() returns an error without updating
-cached itepd->cci and itepd->msg_in while polled_cci holds the completion b=
-it.
-
-Because the return value of poll_cci() is ignored, ucsi_sync_control_common=
-()
-keeps ret as 0 and either reports false success for UCSI_ACK_CC_CI or retur=
-ns
-stale cached data.  Checking poll_cci()'s return value and treating an error
-as a timeout avoids this.
-
-[Severity: Medium]
-Can calling poll_cci() here drop pending connector-change events?
-
-struct ucsi_operations documents poll_cci() for polling while notifications
-are disabled, whereas ucsi_sync_control_common() runs with notifications and
-backend IRQs enabled.  That also forces ACPI _DSM reads that 976e7e9bdc77
-("acpi: typec: ucsi: Introduce a ->poll_cci method") noted break some BIOSe=
-s.
-
-On ucsi_itepd, ucsi_itepd_poll_cci() can race with the IRQ thread and clear
-the hardware interrupt latch without notifying the UCSI core:
-
-CPU0                              CPU1
-ucsi_sync_control_common()        itepd_irq_thread_fn()
-  wait_for_completion_timeout()
-  ucsi_itepd_poll_cci()
-    itepd_process_event()
-      lock(&itepd->event_lock)
-      write ITEPD_VENDOR_WC_INT
-      unlock(&itepd->event_lock)
-                                    itepd_irq_process()
-                                      itepd_process_event()
-                                        raw =3D=3D 0 -> IRQ_NONE  <-- event=
- lost
-
-ucsi_itepd_poll_cci() discards ITEPD_EVENT_UCSI instead of calling
-ucsi_notify_common(), and ucsi_sync_control_common() never checks
-UCSI_CCI_CONNECTOR(polled_cci).  Any pending connector-change event is then
-permanently lost and UCSI_ACK_CONNECTOR_CHANGE is never sent.
-
-> +
-> +		/*
-> +		 * If the relevant completion bit is not set, the EC has not
-> +		 * completed the command; report the timeout.  Otherwise fall
-> +		 * through to out_clear_bit, which reads CCI+data normally,
-> +		 * and ucsi_run_command() will issue ACK_CC_CI as usual.
-> +		 */
-> +		if (!((ack && (polled_cci & UCSI_CCI_ACK_COMPLETE)) ||
-> +		      (!ack && (polled_cci & UCSI_CCI_COMMAND_COMPLETE))))
-> +			ret =3D -ETIMEDOUT;
-> +	}
-
-[Severity: High]
-Can this mistake a stale UCSI_CCI_COMMAND_COMPLETE from an earlier
-unacknowledged command for a silent completion of the current command?
-
-Backends such as ucsi_itepd and ucsi_acpi do not clear CCI in async_control=
-()
-for normal commands.  If a previous command completed and its
-ucsi_acknowledge() failed in ucsi_run_command(), UCSI_CCI_COMMAND_COMPLETE
-remains latched (and ucsi_itepd_poll_cci() returns cached itepd->cci).
-
-A later non-ACK command that genuinely times out, such as ucsi_read_error()
-or the retry in ucsi_init(), then returns 0 with the previous command's sta=
-le
-CCI and MESSAGE_IN payload.  That also suppresses timeout recovery such as
-cros_ucsi_sync_control() scheduling write_tmo.
-
-[Severity: High]
-Does this accept completion bits in polled_cci even when UCSI_CCI_BUSY is s=
-et?
-
-ucsi_notify_common() ignores CCI whenever UCSI_CCI_BUSY is set because some
-firmware reports bogus completion bits alongside it (see 7fa6b25dfb43
-("usb: typec: ucsi: Fix busy loop on ASUS VivoBooks")), which forces this
-timeout path to run.
-
-For a non-ACK command, accepting UCSI_CCI_BUSY | UCSI_CCI_COMMAND_COMPLETE
-leaves ret as 0, reads bogus MESSAGE_IN bytes into the caller's buffer, and
-populates *cci with UCSI_CCI_BUSY.  ucsi_run_command() then recurses on
-UCSI_CANCEL without a limit, overflowing the stack if the PPM stays busy.
-
-[Severity: Medium]
-What happens to UCSI_ACK_CC_CI if polled_cci has both UCSI_CCI_BUSY and a
-bogus UCSI_CCI_ACK_COMPLETE set?
-
-ucsi_acknowledge() passes cci =3D=3D NULL to sync_control(), so out_clear_b=
-it
-skips read_cci() and returns 0 while the PPM is still busy.  That leaves the
-command unacknowledged and desynchronizes the UCSI command state machine.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209035017.3820=
-50-1-acelan@gmail.com?part=3D1
+Regards,
+Salvatore
