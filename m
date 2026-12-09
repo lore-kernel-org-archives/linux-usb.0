@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778778;
-	b=MCgOVU3xA43V9VlOzs1efFaZCEwW2wCQoIrFHnla8RRW8z+Lew+jMGK4uVAox5H3PJAx
-	 gLcRyXVPCuuWyZU27dEcGzK+FYaITKQ3P0Vm54d/Hj6m2fLxFRSrfwE0LEdodyiBsRlSU
-	 C1TANamIH1ey/2t5CcTPn01TyK/sq2KKYG0LYO2fAr/vv4xZGJIh2iLDrPMppIkMfAg0E
-	 M1u4rUK8T6UbXIDwIm4wsgEoEhNWaLx23zUgLHDGhZ6UfD6gF1DbVPfRS3pAqlMq1Ew30
-	 xsAelSkX398tpxRpJt6/huoVo7Um9EMXJocP2I335NIDZBu0aowkGrYPf/hHkITGZsQ==
+	t=1796780748;
+	b=q98TTzotkb6rnSMsEz/xWV62RcmFxvWwwCtBmteV0wZac6/HkPx7OFyJJhpOoE9jxyrR
+	 wWO2eiPV8G9ZHWVDYpjd4yTzRg3O0scVVEet8bSnkX8BeXknZ9TxDBlptYKc2ZsA9meVo
+	 p4dp3qTv8x5xNzh4c4cWiu3r0zKrb3V3D0i8KlUcVra/3X3TxZ7UgxI6vr51mVErHesmc
+	 mjuSyMpH1cnxC99RSNC9VBVr/0FtH4qFOe4OE1iNUuwYA/ZkJjKaUkNb2fBgCiC6ZjMsJ
+	 aNBbYz1fDvaIhfDy5LS/sbXOxKrj6j8MGa8JTxBMP6yUB/3cI4ZL2jLvUYRy87dIidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778778;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eBy91NBUtxWEa6Ih+4GcGXYiMwbphQM8w2L9nSRr0BQ=;
-	b=oyDuSdJAdyw0QVECJLfQEuUK8PDChH6M3e/Ur/jYpjhF63gv98nBJnGgd7fSxfbMGm7a
-	 g9g0yU2fpC23m7wnSLykINVaVSd32HiVfPkVCvKtgmEq6bRJLjiI21x7dT0ep67n5G31d
-	 71p2/bZ7caGFPtgvc1u9IGGKjbzOpl778++EUoYCHI7gdAVM/+14qyQiHbrYjErtqIGY3
-	 qbWP2GBMAnCBXJrP4r5LW2mTE+zK/qKX3D+z+uchYv6s+dYblTVf2Zl8ULO+2DEutsLDx
-	 lzPqA0nApZ3yDtJyBbeCXuBSDiQ/KcLRgopDy4W5joAsnumhfmHMhU/CJGb9yIwPXmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+	b=DDZBtOB1OfTHm0ksBKCnbVov+Z4bQg7XebHJZ4wDOEToqiWA+geygYQrFl55gpPjO7GC
+	 rKsA8ZKJ2WagbqxTDo4Gukcax97a6T1ZyqMHg5SAav57w0jKBc0YSjY23j05dI2t7CC32
+	 IVx5Hf9bk/781GM/0qYPpUOEaeYEtAsuNRIvWrcabg+pq+ovlgaVu8tkwtjwvtICBb9/y
+	 5uE0u7iPF92Tr3FR9HHK7+9gyGZjZmxGRpCICQt0nNQMSOo/yY26eZSrNBMsyAROaFayk
+	 OoTI3r2t1nIdDE+6sm97LL+eeSGarqLCqVjP9Jb3b14sGGzqAx+5HqX+1crzS/+LFfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=corHY4fZ;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE998606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 01:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE998606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: a64b0186f36d11f19a56ed5b684f684d-20261209
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:97a08a13-83ce-448a-a5dd-c12f4e3385d7,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:4ee5f8a56f8e563f9b6007a79efe1adf,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|52|99,
-	EDM:-3,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a64b0186f36d11f19a56ed5b684f684d-20261209
-X-User: lijiayi@kylinos.cn
-Received: from [172.25.120.32] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lijiayi@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1716244051; Wed, 09 Dec 2026 09:12:49 +0800
-Message-ID: <420362bd-1403-49ac-9897-df582bfd4a1b@kylinos.cn>
-Date: Wed, 9 Dec 2026 09:12:46 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C591606A320
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 01:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C591606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=corHY4fZ
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a3c08d6928so625744c88.0
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 17:45:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796780747; x=1797385547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+        b=corHY4fZYGItmwkHMbfEberjqQTVId46ZEsaOJv+bq/e7G4H52PSoVHcfuctk9/lJo
+         CoVN34+8j/Mg4OJpE2e/UlIfpomjXN9nYwcj3t1XCNcsTr4HNgjPimT1BdIBaeimmSh7
+         yuBuDscswyggXfOewSnyzNzkvF62kZdijjBr3FmJeZffD4dye3sCtQgXWaIEFyrn8CS1
+         UNZ33GyhgZQzO25lKPYkxPVsHUGv/7tWLjLlI2u5tbONhpHeXLaVhjgZmbji1+IaW6HW
+         O9J1aR2MeBFjUlIUJ4+wDb499kIda872Xe2cmJqMHYXFq42Rh/dd2AEIItPxf4DpoObw
+         oZLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796780747; x=1797385547;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+        b=KQJAeqJ3aWBizlK53Zkz0gT5lWmbZc0Zwc72rfXi002kVIiWwX0p6a696fzXYOokhC
+         ZHRkeyWg1SUzfUVUcHdN0q2I2l9abbMit0tddvCpAWtHKmDS4uGmKruPLWa1VP0RzY6u
+         KVHZ4vqliHmFL44WrORUo8P91r7xkVFYzhVMUARNkJeCtyH0Juhu4ALoPrsP3pNohhkq
+         ZbmJQv3FhXBRifjpifIcwliia/2hmbO7yTyEYmeRUjS49w5aMYg0AxWh3LCJU8Mqs8bp
+         6bhgxdcTBMZ691xVWA9QFN+ZAvY7ZFsilWoEoagHF7TLgVRtrsyItjEC2LxHVwl+9Nya
+         wUSQ==
+X-Gm-Message-State: APuU4Z+gVWrTng5GJapedRXqosJPgZ7zQBgqBvHSOnUVJ4g0SuRo2cvi
+	Xzoa4G4Fb4vlJeiwsyqdriQ+DcCC2r3zBWbK4EK0ZaGupdwbE6Q4Pad9eE14gg==
+X-Gm-Gg: AZFdTZcL/WC6y6jKj7vWBA6FzuUxqTUABl3HT1jc4tSUcjXVSya5UrbYu3i6LAYmRja
+	fJG+NDng2atp0RzvsN5S7O9r88rdJaQTaPPs+6wFH2xMacG9PQEZC/uhgLoK+OpG5rq1VfHeee5
+	roHxMc2qGhLMN7axlwIR7eaBtaM6qIgV62WPIAywljG4kttQ4lT1WSZ0CP4TK1Mm6Y9IPsnb9Oh
+	bwPFc0GJf0pet4YmkgYoaUJ/ltsWE0cxrIcd0WKEEo20+AL2RZnU4/0LtmmRNKsIBE35ObOU2F6
+	uriEicI2btf9fh2rKnytBMnxioAtmhdc5zhkvKY6+r5oJOF/4K+/nd0WQrt20tSp4bKNL2CdbsJ
+	NZDYI+ywj+SUZeQmm/IkDJ2ge0BRBg3+yWMsKNti97nOsOFqGKjwMkSwccdYrPA/fcOZbomKZNB
+	Dmx9OSDa8k4KvyF2hH5S532Xbg08jXBPswK0uGtTJqQEF1nFdMkPqw2GA2NOElIKvSjQ+3kMurb
+	qCGiLhcZNt/fOU5Y+GeQ/ofj/XMBvlFfmB7RJ/cU4bdp3fbD02AWoIQbf8qPzcs0LQ+fdCGqstj
+	7y95RsF4AiHb3ByIsxnNs4Y=
+X-Received: by 2002:a05:701a:cc88:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b5fe82b7abmr814074c88.16.1796780746786;
+        Tue, 08 Dec 2026 17:45:46 -0800 (PST)
+Received: from unix.. ([181.229.23.179])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm3338429c88.10.2026.12.08.17.45.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:45:46 -0800 (PST)
+From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Huang Wei <huangwei@kylinos.cn>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/1] usb: typec: ucsi: acpi: fix use-after-free on remove
+Date: Tue,  8 Dec 2026 22:45:41 -0300
+Message-ID: <20261209014542.1358377-1-ivanrwcm25@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,34 +98,41 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
- tunnel never re-established
-To: =?UTF-8?Q?Achim_L=C3=B6bbert?= <aloebbert@gmx.de>,
- Srinath Janakiraman <vjsrinath@live.com>,
- Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
- Mika Westerberg <westeri@kernel.org>,
- Andreas Noever <andreas.noever@gmail.com>,
- Yehezkel Bernat <YehezkelShB@gmail.com>,
- Mario Limonciello <superm1@kernel.org>
-References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
- <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
- <b3d7e223-f12c-45c5-8ca0-a6d170a51587@kylinos.cn>
- <otU9uPY7Twu_JSFnCSiZxA@gmx.de>
-From: Jiayi Li <lijiayi@kylinos.cn>
-In-Reply-To: <otU9uPY7Twu_JSFnCSiZxA@gmx.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+handler is gone, so a late notify uses freed memory. Removing the
+handler first does not work: ucsi_unregister() waits for command
+completions that only the handler signals.
 
-在 2026/12/9 06:16, Achim Löbbert 写道:
-> Sorry for joining your thread(s) without providing the link to mine
-> with the same problem on another, 3rd, different hardware platform:
-> https://lore.kernel.org/linux-usb/UCVQtIkrSxeOKGOgiChTpA@gmx.de/
->
-> Thanks for your detailed reports and analysis, which helped a lot.
+quiescing is the gate, and it has to live in the ACPI driver.
+ucsi_unregister() waits in cancel_delayed_work_sync() for ucsi_init(),
+and ucsi_init() assigns ucsi->ntfy before that wait returns. Clearing
+UCSI_ENABLE_NTFY_CONNECTOR_CHANGE does not stick. The core never
+writes quiescing, so a late notify still sees it.
 
-Thanks for the link, and no worries at all. I'm glad my report helped.
+remove() sets the flag under notify_lock, drops the lock, then calls
+ucsi_unregister(). The handler stays installed: command completions
+still run, and the connector number is stripped so
+ucsi_connector_change() is not reached. The handler is removed after
+unregister, which flushes kacpi_notify_wq, and the instance is
+destroyed last. The lock only publishes the store to a handler that
+has already entered. It cannot be held across ucsi_unregister(),
+because that wait is completed by the handler.
 
+Changes in v4:
+  - Gate on quiescing. ucsi_init() restores ucsi->ntfy (v3).
+  - Do not write ucsi->ntfy from the ACPI driver.
+
+v3: https://lore.kernel.org/linux-usb/20261208233109.1134380-1-ivanrwcm25@gmail.com/
+v2: https://lore.kernel.org/linux-usb/20260903232121.271776-1-ivanrwcm25@gmail.com/
+
+Iván Ezequiel Rodriguez (1):
+  usb: typec: ucsi: acpi: fix use-after-free on remove
+
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
