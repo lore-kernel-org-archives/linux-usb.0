@@ -1,71 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837360;
-	b=PIVseQcpcaP+mzrZdIMZvRduPNrPVrZpCSqaGACWpWAtc/hr7KqwgYLtaOsM9Y9TirDV
-	 qatp0h2h7udm8w3dBroTXp8UVWqU7JrYR6+93mGLs8slgPW9pTBfYQOusny/E0XHk73fq
-	 x8tlovBgegpRsOl3x35GcfXLrUwJJqsCUzbbtbWh0G7sA5O6m+871KbxDKJBwljG4nySL
-	 fHNifZyILN/Y6QO9NCWMRi52FnjT02I6H7wfPqI9pGrbSGnL1Uf4ncTmLgKmpBamV9RmO
-	 4h2kJOWWgkQ1Dp4jc/xV3FTrvDODc0micR/iKIDfdyyrzla9+9EeevaL1Z7pQTwQhxg==
+	t=1796837361;
+	b=Cgw9zm6xZwZDMIG4/zTIhI2oAxR8dc+vwDTFtPTIGw0De2mrVWiu7NkJvUkkM95LxMe7
+	 FgMWy7PZCltkWv7j56ILkz0mXnKPfgYdvCrXYQsC7uQPYXTMTLH/9A65W5ITYC6WSeO5n
+	 zuupma1z7+qGSkvJxsuRwmHP5lofb4gBs43Wy2TzkYV0s/6EBfZBWd/KVUwCLv2DKEIBC
+	 xeK3J80zdUAYmaNR4b1LDJklvA8XAvjY55RimaLePza/PwOvIn4nJidAMNZFuTgyy4fgh
+	 U7MY0WNs0TNBsMdanvlQxwEUuwP1i7VSUQp9oQngv2MeTa/HqDjGApSK6ByVk5Ch8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837361;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=HAgW7A7z6nNor6+NzitHga0yHXV4vz5Wp4a4xZPwQCA=;
-	b=OGDV2eivgnnOmtFR/VZh1Y56c6Q8lznbmbCFVaRAddaho7MfjTBTEWQs3YYUEFU1BSAA
-	 paTZtUwY7t9PxQIjbz6iSvLasGwPIvUCaXiD67QslItJ2ztIt1aSdHcmEdyygcLPY7tAm
-	 ZnN5WURHBokRm1o7LtYxUc7ESqmbwN+po3lq19AknPx6Ku9Gt29HGZCnC6/ZBkXIuzPM3
-	 Bn0BKTfJFDP7bEygVXRp7C7LE21zgHmbOQPT6bxQflW6kQvtUeXnqp6juLAOJvpmo8/ic
-	 f9x4UtJNZeLD5jtpCpuuoJyes2b7suu39JDmJLjwL2fsDG4Kq9IkdNETIQ6t9kEKreQ==
+	bh=tNwdt8MJlGWjHZxIG6v1kVkPYRzsY5JPcrLUeg6H9R0=;
+	b=0/SBtwd8wD37nEyHLXnSH4t2vxNF7Ua+JcIrDp2pPnqfmI323IVmz76Zm1hfG0TZpDXu
+	 pVZGGpC7V+lQR3KnNiJHVb8vgdYCyeo1yGurVl2du03EKiarYbSIQUIxCk1D5AxMwScm6
+	 URVwRh+PbzBZTHxwJI7tB1ZYY03sgMXsvBrTx5xjLbxkDHM2vEL5kB2ijvgUu25vmMpq0
+	 9EjTEU/KLr5WGdKJtnK9DPD/gq8ryUzGEl7ZY+BUZfcbOphr26JtWz6TK23cdOqXxyP5I
+	 paAz/4nlsURO1zP3de32Wd8VdsSpZiqqWt0TmynG49LaAepQ3td8HxgrTJXRGGLFBaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=ismailbahloul.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E75606A6B8
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 17:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E75606A6B8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3124D606A6AA
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 17:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3124D606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ismailbahloul.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so856546f8f.3
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 09:29:19 -0800 (PST)
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1010874f8f.1
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 09:29:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837358; x=1797442158;
+        d=1e100.net; s=20260707; t=1796837357; x=1797442157;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HAgW7A7z6nNor6+NzitHga0yHXV4vz5Wp4a4xZPwQCA=;
-        b=Af7xnm6gCx2q87mZXH60ItbluDs1RAEgx2+BnxPFujMuFwpztGtY5VJ/he3DJXDk1b
-         FgzJwEO8PnXqqONstEGbjAJG9MU6lGX3Fq8rM7SGvdQeYKiQ+bjD/HxV/QQZiZ29PJ3w
-         wCji+7/vmwnc6yE0krXIeZxseu9TgHvOXv/oJONooQAXtVkx2Z38DatIQqxykDKsSzTH
-         CsuPamC2K5os5l2ivGLvCs68OalZPiHyNkGBU5+TJy9IDlD9ZgnVFVHxmNXP228Lhog/
-         N/siwriqxnZMdC3EPIwIimGTtjM/7Pooj4aKkC3wD/kvaNcj/miISDX1f2RZ8AmT5k9Q
-         y/Ew==
-X-Forwarded-Encrypted: i=1; AL+hErHS5QgaQqqx9kKHtR2zt0DmJVo32oGo+4CE33ucRxufhq1EWeIHfOsyMhi9SLq03lqSE+ePZApihRM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH+t5eFVizxdIv1UNdf9A7civRCpZDZTbq/ke2799ZXXlQ57/8
-	4kfgrsNUEMOKdkyX9ZRLlCjqjm1VQaOHDb0eQI6I3BcJiD8Lo1UYl6pT
-X-Gm-Gg: AZFdTZfF7zHsfWJCWyLDg/Ny0uQIXU78IFkHe+wxOIT4GLHfEefP1SkZQeynSWgjHK9
-	itwrgOrmh0iKpI2bDnW7+NvSdEMv4fgQWQiulKBzPwnsnvq+FcYzRfiQq5bo0OH9V567pllh1qk
-	Zz7Ar0DeqbjXOrtorVjx4sw5JMCblLbU3NSWesMh3rjqcR662tL5cITJ9EIAnmEllag+0QjH/pv
-	AxtHW9A0MpGXJA82c0hqsZEzT9dsJ2CSygmj17uOCGHSfLi5uJDU+YGEFs3+6yWcOHrSEW2t5z5
-	IR9AfTCC2a+6ar2VD+qJ1oqBZS6ziOlkcySI6y30+HacCkzpMyMEaDSFZ7641vPnMqXrtL38gmN
-	vC9njfzpbpzOml2D2eVzzY20cxPR44io2LxrpPDbB3l7pelGvCX9Ft2Mq0+P7gZQdg0TZkVXQNU
-	EKy01F2OVpbVUkK9G6EM+J6nKneGpQcXQxGJaeSdB/yuNmuH+0AiE3LQEHE4e4bp0HiD4DjA39+
-	J1OBVUXTNqgMrY0oqkYK8ZzzTBK6G4pfANNuNjjqaOgqhkkgha8Xz5gGsSb0x9TjbIvE/uZtkwI
-	zSdLJcVO0uz/roldr6FFzl7fUzqmGnooTeS97fm7a2yT1tflCB7+EfN4BpKFJNdOk7uHTfVK/I9
-	Xc861KyXJQrxqnmvYQReH9CNvMaqxrJl4mBJEMqiO9mUkLbPG3MO7VxZ3oZ8WljzneYOgtpDJiA
-	==
-X-Received: by 2002:a05:6000:2506:b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4e046700a68mr7022641f8f.21.1796837357627;
-        Wed, 09 Dec 2026 09:29:17 -0800 (PST)
+        bh=tNwdt8MJlGWjHZxIG6v1kVkPYRzsY5JPcrLUeg6H9R0=;
+        b=TNOeXKOyJHEa34E4zevBAPotyp8HicpDsisNAIEGUL26OpOCc1nlrLjskAPG5XZiNs
+         JSaGPXh5AXblXHJ9B/YUKgHWaPHFP5jjp+icHLKZCQDf8dsRsSO5n3lq6toJdNvxDjxw
+         RuoW9YkVwfPjmFydruCWQ+rm6QnMTqIBRsr8qqUMFJZOkQbZFvat467USJZGLW+pGZ3c
+         F0zTCRsoBazse+np72uTINTbaC/RihHfHEj5mJqDg/6WBtGQsEkm2cU0JBDdsN65Hp1n
+         FD2yWYSV3KfQj6IG3POlIiKfhRMrZKIu4EWLskmi6/ZgfmEkg8p6E5zTXP3THn34l98j
+         AuMA==
+X-Forwarded-Encrypted: i=1; AL+hErEyA3ck+C4UMXIF1MVhqfKKt5LQv+LC3MMdn4oEZ8BDmrpk23Co+LAfjjZSmcIIHv3i2koCa8r3ICE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyTZDvakzqnb5hWuWAV77rXj6uXuqQgNs69lzSJAa2hUQ4uf4C
+	KTJwKIctuAqYUvsso5GXcQIH/pps6tSFe2wxB8KfGz4ETc1gwW7gQbko
+X-Gm-Gg: AZFdTZde8MHz3omtIcHqBREe2HjjGNp1GBIHsfFalskbNsA5aI9qEn3Vn5Xgp1O0+0c
+	zcEE+Ny6ku1rWdLYM4rDuUgg1gFLSHFvTbgYLVy1QCyg0oxUqJ5doTnJrwWSd93zi9Fae0V5AmB
+	sbTB+uc/4zg13spzlE/CWWPyQ0OwdgZRjJTmZIeYsexcOsTelR/R12mAA30a+p2yYHAKpMGl69/
+	I/0olX1W0jQtVOGAnLYNyw62lgbanvFIw2jNYl7OpXsTshA7WrDO/EbOkczybB8P1vmuTyPaODB
+	R9eFUhfs8rm1sZbKNloVVpzmgxtp3FsC7WAy+GJxF8YOrLtjElxJo4LmMNniRvyLTyhVl1cMDI6
+	a5AiHiM4kl3EhaZGNZiTE/9Z7PhlcRIVhKM5+QhGKCX7WqTt70HoLzewXs1ywECnNnlPLHZZ8y1
+	8/wD/3wNCuXkPLgWVlXqTcOptXG8ZDqbr/CQ66iN4daitQoO/FWLjJtGGUVk3TFBGsQZ3AjWRMq
+	emDpyXqu0T9m4ku11HJP6V17++fzJZQsbfhfegoNptPP66rA6+AAMtWZwqNLigRHHH5ne3J2pUz
+	++aWugqmm7Yuwr4X6fMNX9+u0UCgEbL1BAMA4to+CMb7GiUQHdFoK2JNfpF2kbMFtUWgibQGgnd
+	hMgvL7bQmhQm/TxH/3/a1mYIxXSLo4WTeFCZIp14r45GbXRt40S30
+X-Received: by 2002:a05:6000:40de:b0:4a2:dae8:ca5f with SMTP id ffacd0b85a97d-4e048a79527mr6727807f8f.36.1796837356839;
+        Wed, 09 Dec 2026 09:29:16 -0800 (PST)
 Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr. [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:29:17 -0800 (PST)
+        Wed, 09 Dec 2026 09:29:16 -0800 (PST)
 From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
 To: linux-sound@vger.kernel.org
 Cc: tiwai@suse.com,
@@ -77,10 +76,11 @@ Cc: tiwai@suse.com,
 	skhan@linuxfoundation.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
-	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
-Subject: [PATCH v9 4/8] ALSA: usb: babyfacepro: add routing flags and varispeed pitch
-Date: Wed,  9 Dec 2026 18:28:57 +0100
-Message-ID: <20261209172901.61994-5-ismail@ismailbahloul.com>
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
+	David Fredman <davfre@gmail.com>
+Subject: [PATCH v9 3/8] ALSA: usb: babyfacepro: add mic preamp, phantom/pad and input trim
+Date: Wed,  9 Dec 2026 18:28:56 +0100
+Message-ID: <20261209172901.61994-4-ismail@ismailbahloul.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209172901.61994-1-ismail@ismailbahloul.com>
 References: <20261209172901.61994-1-ismail@ismailbahloul.com>
@@ -96,357 +96,105 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add loopback, AN 1>2, the sample clock source, the AN1/2 input link,
-the MS processor, DIM, the width of each stereo source, FX send and
-the varispeed pitch.  The
-clock source is not a register write: it is a bit of the host settings
-word sent with the keepalive, so bf_settings_write() now composes that
-word from the tracked state.  The optical output's format is a second
-bit of that word: "Optical Out Format" switches the port between ADAT
-(the default) and S/PDIF, and the bit follows every settings write.
+Add the input side of the mixer: phantom power and pad, the instrument
+ref level, the four preamp gains, and phase invert, stereo split and
+trim.  The mic gain byte is packed: bits 0-4 count 3 dB steps and bits
+5-7 hold the 0-2 dB remainder.
 
-bf_state_apply_flags() re-applies this state on top of a restored
-crosspoint state, and probe also runs it after writing the power-on
-default, since the cold init cleared the flag registers.
+IN3 and IN4 each have their own ref level, so the control has two
+values: +4dBu is bit 2 (IN3) and bit 3 (IN4) of the preamp byte, and
+Boost is bit 0 (IN3) and bit 1 (IN4) of the 0x21 commit.  The preamp
+state (48V, PAD, ref levels) reads back at wIndex 0, not at the write
+index; probe reads it before the cold init, which clears it, and
+writes it back after, so the unit keeps what it held.  48V and PAD
+are written even when the cached state already matches, since the
+cache can be stale.
 
-DIM takes 20 dB off the current Phones level, as TotalMix FX does,
-and a Phones master change made while DIM is engaged moves the level
-DIM releases back to.  The MS processor mutes AN2 in the AN1/2 and
-PH3/4 mixes through the crosspoint write path, like phase and trim.
-Width belongs to a stereo source: "<source> Width" (-100..100, 100 is
-plain stereo) rewrites its four crosspoints in every output it feeds,
-each output side taking (1 + w) / 2 of that side's level from the
-source's own channel and (1 - w) / 2 from the other one.
+Phase and trim have no registers of their own: they ride on every
+write of the input's crosspoints, so a fader move keeps them.  Phase
+inverts the L register; trim scales the fader level (fader x trim, the
+trim on the master curve), in every output's mix.  The stereo split
+writes nothing: a joined pair and the same pair split hard left and
+right feed the same cells, so, as in TotalMix FX, the switch is state
+for mixer applications.  A failed write leaves the cached state as it
+was.
 
+Co-developed-by: David Fredman <davfre@gmail.com>
+Signed-off-by: David Fredman <davfre@gmail.com>
 Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
 ---
- sound/usb/babyfacepro/babyfacepro-ctl.c | 896 ++++++++++++++++++++++--
- sound/usb/babyfacepro/babyfacepro.c     | 107 ++-
- sound/usb/babyfacepro/babyfacepro.h     |  36 +-
- 3 files changed, 961 insertions(+), 78 deletions(-)
+ sound/usb/babyfacepro/babyfacepro-ctl.c | 644 +++++++++++++++++++++++-
+ sound/usb/babyfacepro/babyfacepro.c     |  62 ++-
+ sound/usb/babyfacepro/babyfacepro.h     |  81 +++
+ 3 files changed, 784 insertions(+), 3 deletions(-)
 
 diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyfacepro/babyfacepro-ctl.c
-index 095d577f0..8335b10a7 100644
+index 2095db588..095d577f0 100644
 --- a/sound/usb/babyfacepro/babyfacepro-ctl.c
 +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-@@ -10,8 +10,10 @@
-  * state persistence, card lifecycle).
-  */
- #include <linux/log2.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/string.h>
- #include <linux/unaligned.h>
- #include <linux/usb.h>
- #include <linux/workqueue.h>
-@@ -213,6 +215,8 @@ int babyface_write_default_mixer(struct snd_usb_babyface *chip)
- 	 * on both = mono).  The "cross" registers (L-reg idx_r / R-reg
- 	 * idx_l) are cleared.
- 	 */
-+	for (src = 0; src < 14; src++)
-+		chip->xwidth[src] = BF_WIDTH_STEREO;
- 	for (out = 0; out < 6; out++) {
- 		for (src = 0; src < 14; src++) {
- 			/* Only the playback channels are routed out of the
-@@ -237,7 +241,9 @@ int babyface_write_default_mixer(struct snd_usb_babyface *chip)
- 			chip->xpoint[out][src][1] = level;
- 		}
- 
--	/* Host settings word (clock source Internal). */
-+	/* Host settings word - composed from tracked state (clock defaults
-+	 * to Internal, chip->clock_optical is zero-initialized).
-+	 */
- 	return bf_settings_write(chip);
- }
- 
-@@ -307,6 +313,34 @@ static int bf_master_get(struct snd_kcontrol *kctl,
- 	return 0;
- }
- 
-+/* DIM takes 20 dB off the current level, as TotalMix does: with the
-+ * Phones master at -10 dB it writes the -30 dB pair (0xb7 / 0x0103),
-+ * at -21.8 dB the -41.8 dB pair.  It never mutes: a level within 20 dB
-+ * of the bottom goes to the bottom step.
-+ */
-+static u16 bf_dim_step(u16 step)
-+{
-+	return step > BF_DIM_STEPS ? step - BF_DIM_STEPS : 1;
-+}
-+
-+/* The two master registers to put on the wire.  The cache keeps the
-+ * real volume and every writer derives the wire value from it the same
-+ * way: mute wins, then DIM.
-+ */
-+static u8 bf_out_reg8(bool muted, bool dim, u16 step)
-+{
-+	if (muted)
-+		return BF_MASTER_MUTE;
-+	return bf_master_reg8(dim ? bf_dim_step(step) : step);
-+}
-+
-+static u16 bf_out_reg16(bool muted, bool dim, u16 step)
-+{
-+	if (muted)
-+		return 0;
-+	return bf_master_reg16(dim ? bf_dim_step(step) : step);
-+}
-+
- static int bf_master_put(struct snd_kcontrol *kctl,
- 			 struct snd_ctl_elem_value *ucontrol)
- {
-@@ -314,7 +348,8 @@ static int bf_master_put(struct snd_kcontrol *kctl,
- 	int out = bf_master_out[kctl->private_value];
- 	long nl = ucontrol->value.integer.value[0];
- 	long nr = ucontrol->value.integer.value[1];
--	u16 l, r, wire_l, wire_r;
-+	bool muted, dim;
-+	u16 l, r;
- 	int ret = 0;
- 
- 	/* Reject anything outside the declared range, so the registers and
-@@ -334,31 +369,38 @@ static int bf_master_put(struct snd_kcontrol *kctl,
- 	if (l == chip->master[out][0] && r == chip->master[out][1])
- 		return 0;
- 
--	wire_l = chip->muted[out] ? 0 : l;
--	wire_r = chip->muted[out] ? 0 : r;
-+	muted = chip->muted[out];
-+	dim = out == 1 && chip->dim;
- 
- 	/* Both registers, as TotalMix writes them: the 8-bit is the analog
- 	 * level, the 16-bit the digital one.
- 	 */
--	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_master_reg8(wire_l),
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, l),
- 			      BF_REG_MASTER_8 + 2 * out);
- 	if (ret < 0)
- 		return ret;
--	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_master_reg8(wire_r),
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, r),
- 			      BF_REG_MASTER_8 + 2 * out + 1);
- 	if (ret < 0)
- 		return ret;
--	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_master_reg16(wire_l),
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, dim, l),
- 			      BF_REG_MASTER_16 + 2 * out);
- 	if (ret < 0)
- 		return ret;
--	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_master_reg16(wire_r),
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, dim, r),
- 			      BF_REG_MASTER_16 + 2 * out + 1);
- 	if (ret < 0)
- 		return ret;
- 
- 	chip->master[out][0] = l;
- 	chip->master[out][1] = r;
-+	/* A Phones change while DIM is engaged re-bases the restore point. */
-+	if (chip->dim && out == 1) {
-+		chip->dim_saved[0] = l;
-+		chip->dim_saved[1] = r;
-+	}
- 	return 1;
- }
- 
-@@ -379,6 +421,7 @@ static int bf_mute_put(struct snd_kcontrol *kctl,
- 	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
- 	int out = bf_master_out[kctl->private_value];
- 	bool muted = !ucontrol->value.integer.value[0];
-+	bool dim;
- 	int ret = 0;
- 
- 	guard(mutex)(&chip->mutex);
-@@ -387,48 +430,31 @@ static int bf_mute_put(struct snd_kcontrol *kctl,
- 	if (muted == chip->muted[out])
- 		return 0;
- 
--	if (muted) {
--		ret = bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
--				      BF_REG_MASTER_8 + 2 * out);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
--				      BF_REG_MASTER_8 + 2 * out + 1);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, 0x0000,
--				      BF_REG_MASTER_16 + 2 * out);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, 0x0000,
--				      BF_REG_MASTER_16 + 2 * out + 1);
--		if (ret < 0)
--			return ret;
--	} else {
--		/* Unmute restores the cached volume (TotalMix keeps the
--		 * pre-mute fader value host-side), 8-bit + 16-bit.
--		 */
--		ret = bf_vendor_write(chip, BF_REQ_GAIN,
--				      bf_master_reg8(chip->master[out][0]),
--				      BF_REG_MASTER_8 + 2 * out);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_GAIN,
--				      bf_master_reg8(chip->master[out][1]),
--				      BF_REG_MASTER_8 + 2 * out + 1);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
--				      bf_master_reg16(chip->master[out][0]),
--				      BF_REG_MASTER_16 + 2 * out);
--		if (ret < 0)
--			return ret;
--		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
--				      bf_master_reg16(chip->master[out][1]),
--				      BF_REG_MASTER_16 + 2 * out + 1);
--		if (ret < 0)
--			return ret;
--	}
-+	dim = out == 1 && chip->dim;
-+
-+	/* TotalMix keeps the pre-mute fader value host-side, so unmute
-+	 * restores it; mute is the 8-bit mute code and a zero 16-bit.
-+	 */
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN,
-+			      bf_out_reg8(muted, dim, chip->master[out][0]),
-+			      BF_REG_MASTER_8 + 2 * out);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN,
-+			      bf_out_reg8(muted, dim, chip->master[out][1]),
-+			      BF_REG_MASTER_8 + 2 * out + 1);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, dim, chip->master[out][0]),
-+			      BF_REG_MASTER_16 + 2 * out);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, dim, chip->master[out][1]),
-+			      BF_REG_MASTER_16 + 2 * out + 1);
-+	if (ret < 0)
-+		return ret;
- 	chip->muted[out] = muted;
- 	return 1;
- }
-@@ -446,8 +472,17 @@ static u16 bf_xpoint_top(int src)
+@@ -446,6 +446,40 @@ static u16 bf_xpoint_top(int src)
  	return src < BF_SRC_STEREO ? BF_FADER_TOP : BF_FADER_STEREO_TOP;
  }
  
-+/* (1 + w) / 2 of a level, w in hundredths (-100..100), rounded: 0x2000
-+ * at w = 98 gives 0x1fae and its complement 0x0052, as TotalMix writes.
++/* What a mono input's (AN1-4) crosspoint carries on the wire for the
++ * level the mixer set, on side `left` (the L register) or not:
++ *  - the pair's Trim scales the level in every output's mix (the DSP
++ *    applies it globally, PROTOCOL.md "Trim"), as TotalMix's
++ *    fader x trim;
++ *  - a phase invert NOTs the L register in every output's mix, a zero
++ *    cell staying zero (cap_ms2 writes 0x0000, not 0xffff).
++ * The cache (chip->xpoint) keeps the mixer's own level either way.
++ * Every write of a mono input's cell goes through here (the crosspoint
++ * write, the panel wheel), so faders, Trim, phase and the state
++ * restore all agree, and nothing is written behind the cache.
++ *
++ * The cells are linear (0x16a0 = 0 dB), so the trim is the master
++ * curve's gain over its 0 dB.  A fader near its top with a positive
++ * trim is clamped to the fader's top, so that pair's balance can shift
++ * there.
 + */
-+static u16 bf_width_part(u16 level, int w)
++static u16 bf_mono_cell(struct snd_usb_babyface *chip, int out, int src,
++			u16 level, bool left)
 +{
-+	return (u16)(((u32)level * (u32)(100 + w) + 100) / 200);
++	u32 v = level;
++
++	if (src >= BF_SRC_STEREO)
++		return level;
++	if (chip->trim[src]) {
++		v = (v * bf_master_16bit(chip->trim[src] * 2) +
++		     BF_MASTER_0DB / 2) / BF_MASTER_0DB;
++		v = min_t(u32, v, BF_FADER_TOP);
++	}
++	if (left && chip->phase[src] && v)
++		v = (u16)~v;
++	return (u16)v;
 +}
 +
- /* What a mono input's (AN1-4) crosspoint carries on the wire for the
-  * level the mixer set, on side `left` (the L register) or not:
-+ *  - an engaged MS processor mutes AN2 in the AN1/2 and PH3/4 blocks;
-  *  - the pair's Trim scales the level in every output's mix (the DSP
-  *    applies it globally, PROTOCOL.md "Trim"), as TotalMix's
-  *    fader x trim;
-@@ -455,7 +490,7 @@ static u16 bf_xpoint_top(int src)
-  *    cell staying zero (cap_ms2 writes 0x0000, not 0xffff).
-  * The cache (chip->xpoint) keeps the mixer's own level either way.
-  * Every write of a mono input's cell goes through here (the crosspoint
-- * write, the panel wheel), so faders, Trim, phase and the state
-+ * write, the panel wheel), so faders, Trim, MS, phase and the state
-  * restore all agree, and nothing is written behind the cache.
+ /* Write a crosspoint slot on the wire: the pair's block of the map, see
+  * BF_REG_XPOINT_BASE_L.
   *
-  * The cells are linear (0x16a0 = 0 dB), so the trim is the master
-@@ -470,7 +505,9 @@ static u16 bf_mono_cell(struct snd_usb_babyface *chip, int out, int src,
- 
- 	if (src >= BF_SRC_STEREO)
- 		return level;
--	if (chip->trim[src]) {
-+	if (chip->ms_proc && src == 1 && out <= 1) {
-+		v = 0;
-+	} else if (chip->trim[src]) {
- 		v = (v * bf_master_16bit(chip->trim[src] * 2) +
- 		     BF_MASTER_0DB / 2) / BF_MASTER_0DB;
- 		v = min_t(u32, v, BF_FADER_TOP);
-@@ -502,15 +539,38 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
- 	const struct bf_source *s = &bf_sources[src];
- 	u16 base_l = BF_REG_XPOINT_BASE_L + BF_REG_XPOINT_STRIDE * out;
+@@ -470,10 +504,14 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
  	u16 base_r = BF_REG_XPOINT_BASE_R + BF_REG_XPOINT_STRIDE * out;
--	int ret;
-+	int w, ret;
+ 	int ret;
  
--	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
--			      bf_mono_cell(chip, out, src, l, true),
-+	if (src < BF_SRC_STEREO) {
-+		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+				      bf_mono_cell(chip, out, src, l, true),
-+				      base_l + s->idx_l);
-+		if (ret < 0)
-+			return ret;
-+		return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+				       bf_mono_cell(chip, out, src, r, false),
-+				       base_r + s->idx_r);
-+	}
-+
-+	/* A stereo source's width, as TotalMix FX writes it: each output
-+	 * side takes that side's level, (1 + w) / 2 of it from the source's
-+	 * own channel and (1 - w) / 2 from the other one.  At +1.00 the
-+	 * cross terms are 0.  In the order TotalMix sends them.
-+	 */
-+	w = chip->xwidth[src];
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(l, w),
- 			      base_l + s->idx_l);
+-	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, l, base_l + s->idx_l);
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			      bf_mono_cell(chip, out, src, l, true),
++			      base_l + s->idx_l);
  	if (ret < 0)
  		return ret;
--	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
--			       bf_mono_cell(chip, out, src, r, false),
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(r, -w),
-+			      base_r + s->idx_l);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(l, -w),
-+			      base_l + s->idx_r);
-+	if (ret < 0)
-+		return ret;
-+	return bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(r, w),
- 			       base_r + s->idx_r);
+-	return bf_vendor_write(chip, BF_REQ_CROSSPOINT, r, base_r + s->idx_r);
++	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			       bf_mono_cell(chip, out, src, r, false),
++			       base_r + s->idx_r);
  }
  
-@@ -663,20 +723,15 @@ int babyface_create_masters(struct snd_usb_babyface *chip)
+ static int bf_xpoint_info(struct snd_kcontrol *kctl,
+@@ -624,3 +662,605 @@ int babyface_create_masters(struct snd_usb_babyface *chip)
+ 
  	return 0;
  }
- 
--int bf_preamp_state_write(struct snd_usb_babyface *chip)
-+/* Boost's 0x21 commit value (bit 0 IN3, bit 1 IN4) is NOT a persisted register bit -
-+ * PROTOCOL.md's "Ref level" section found it only in the one-shot 0x21
-+ * value alongside the 0x17 state write, so it has to be re-sent
-+ * alongside EVERY preamp write (phantom/PAD toggles, AN 1>2, link and
-+ * the state replay included), or Boost would silently degrade to plain
-+ * -10dBV the next time anything else touches this shared byte.
-+ */
-+int bf_preamp_commit(struct snd_usb_babyface *chip)
- {
--	int ret;
--
--	ret = bf_vendor_write(chip, BF_REQ_PREAMP, chip->preamp, BF_REG_PREAMP);
--	if (ret < 0)
--		return ret;
--	/* Boost's 0x21 commit value (0x0003) is NOT a persisted register
--	 * bit - PROTOCOL.md's "Ref level" section found it only in the
--	 * one-shot 0x21 value alongside the 0x17 state write, so it has
--	 * to be re-sent alongside EVERY preamp write (phantom/PAD toggles
--	 * included), or Boost would silently degrade to plain -10dBV the
--	 * next time anything else touches this shared byte.
--	 */
- 	u16 boost = 0;
- 	int i;
- 
-@@ -686,6 +741,16 @@ int bf_preamp_state_write(struct snd_usb_babyface *chip)
- 	return bf_vendor_write(chip, BF_REQ_PREAMP_COMMIT, boost, 0x0000);
- }
- 
++
 +int bf_preamp_state_write(struct snd_usb_babyface *chip)
 +{
 +	int ret;
@@ -454,589 +202,572 @@ index 095d577f0..8335b10a7 100644
 +	ret = bf_vendor_write(chip, BF_REQ_PREAMP, chip->preamp, BF_REG_PREAMP);
 +	if (ret < 0)
 +		return ret;
-+	return bf_preamp_commit(chip);
-+}
-+
- /* Phase (polarity) invert (AN1-4 only, PROTOCOL.md "Phase toggle",
-  * hardware-verified 2026-08-23): NEGATE (bitwise NOT, not two's
-  * complement) the L crosspoint register on every output pair's block.
-@@ -1264,3 +1329,694 @@ int babyface_create_preamp(struct snd_usb_babyface *chip)
- 	}
- 	return 0;
- }
-+
-+static int bf_pitch_info(struct snd_kcontrol *kctl,
-+			 struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = -50;		/* -5.0 % */
-+	uinfo->value.integer.max = 50;		/* +5.0 % */
-+	uinfo->value.integer.step = 1;		/* 0.1 % */
-+	return 0;
-+}
-+
-+static int bf_pitch_get(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = chip->pitch;
-+	return 0;
-+}
-+
-+static int bf_pitch_put(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	long np = ucontrol->value.integer.value[0];
-+	int p, ret = 0;
-+
-+	if (np < -50 || np > 50)
-+		return -EINVAL;
-+	p = np;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (p == chip->pitch)
-+		return ret;
-+
-+	/* The DDS quad is a ratio on top of the family rate, the same at
-+	 * every sample rate; bf_pitch_write() sends it with the settings
-+	 * keepalive that commits it.
++	/* Boost's 0x21 commit value (0x0003) is NOT a persisted register
++	 * bit - PROTOCOL.md's "Ref level" section found it only in the
++	 * one-shot 0x21 value alongside the 0x17 state write, so it has
++	 * to be re-sent alongside EVERY preamp write (phantom/PAD toggles
++	 * included), or Boost would silently degrade to plain -10dBV the
++	 * next time anything else touches this shared byte.
 +	 */
-+	ret = bf_pitch_write(chip, p);
-+	if (ret < 0)
-+		return ret;
-+	chip->pitch = p;
-+	return 1;
++	u16 boost = 0;
++	int i;
++
++	for (i = 0; i < 2; i++)
++		if (chip->ref_level[i] == BF_REF_LEVEL_BOOST)
++			boost |= BIT(i);
++	return bf_vendor_write(chip, BF_REQ_PREAMP_COMMIT, boost, 0x0000);
 +}
 +
-+static int bf_loopback_get(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int out = kctl->private_value;
-+
-+	ucontrol->value.integer.value[0] = chip->loopback[out];
-+	return 0;
-+}
-+
-+/* Write the full 30-channel loopback map: pair (2*out, 2*out+1) at
-+ * `on` (0x0001/0x0000), all other channels cleared - exactly what
-+ * TotalMix sends on every loopback toggle (cap_loopback2.pcap).  The
-+ * full-map write is also the reliable OFF (the old per-pair write
-+ * sometimes failed to disengage on the hardware).
++/* Phase (polarity) invert (AN1-4 only, PROTOCOL.md "Phase toggle",
++ * hardware-verified 2026-08-23): NEGATE (bitwise NOT, not two's
++ * complement) the L crosspoint register on every output pair's block.
++ * `chip->xpoint[out][mic][0]` keeps the PLAIN value the user set - only
++ * the value WRITTEN to hardware is negated (bf_mono_cell) - so the
++ * crosspoint control's readback still reports the real fader position.
++ *
++ * The negation lives in the crosspoint write path, so a later fader or
++ * panel-wheel write on the same slot keeps it (it used to write the
++ * plain value and silently un-invert phase until the next toggle).
++ * This sets the flag and rewrites the input's cells from the cache.
 + */
-+int bf_loopback_write_map(struct snd_usb_babyface *chip, int out,
-+			  bool on)
-+{
-+	int ch, ret;
-+
-+	for (ch = 0; ch < BF_LOOPBACK_CHANNELS; ch++) {
-+		u16 val = (on && (ch == out * 2 || ch == out * 2 + 1))
-+			  ? 0x0001 : 0x0000;
-+
-+		ret = bf_vendor_write(chip, BF_REQ_LOOPBACK, val, ch);
-+		if (ret < 0)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static int bf_loopback_put(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int out = kctl->private_value;
-+	bool on = ucontrol->value.integer.value[0];
-+	int prev = -1, notify = -1;
-+	int i, ret = 0;
-+
-+	scoped_guard(mutex, &chip->mutex) {
-+		if (chip->shutdown)
-+			return -ENODEV;
-+		if (on == chip->loopback[out])
-+			return 0;
-+		for (i = 0; i < 6; i++)
-+			if (chip->loopback[i])
-+				prev = i;
-+		ret = bf_loopback_write_map(chip, out, on);
-+		if (ret < 0)
-+			return ret;
-+		/* Single-active model (TotalMix writes one pair at 0x0001,
-+		 * the rest 0x0000): toggling one output clears the others.
-+		 * The cleared one did not get its own put(), so tell user
-+		 * space.
-+		 */
-+		memset(chip->loopback, 0, sizeof(chip->loopback));
-+		chip->loopback[out] = on;
-+		if (on && prev >= 0 && prev != out)
-+			notify = prev;
-+		ret = 1;
-+	}
-+	if (notify >= 0 && chip->loopback_kctl[notify])
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &chip->loopback_kctl[notify]->id);
-+	return ret;
-+}
-+
-+static int bf_an12_get(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = chip->an12;
-+	return 0;
-+}
-+
-+static int bf_an12_put(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	bool an12 = ucontrol->value.integer.value[0];
-+	u16 v;
-+	int ret = 0;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (an12 == chip->an12)
-+		return 0;
-+	v = (chip->linked ? 0x0400 : 0x0000) | (an12 ? 0x1000 : 0x0000);
-+	ret = bf_vendor_write(chip, BF_REQ_PREAMP, v, 0x1000);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_preamp_commit(chip);
-+	if (ret < 0)
-+		return ret;
-+	chip->an12 = an12;
-+	return 1;
-+}
-+
-+/* Clock source (PROTOCOL.md "Clock source / no-lock state",
-+ * hardware-verified 2026-08-22, clktest.c): NOT a register write at
-+ * all - only the BF_REG_KEEPALIVE_SETTINGS word changes (bit 2 =
-+ * Optical). Matches the naming TuxMix's ALSA backend already looks
-+ * for ("Sample Clock Source", the same name found on the stock
-+ * snd-usb-audio Class-Compliant driver) so it picks this control up
-+ * with zero changes on that side.
-+ */
-+static const char *const bf_clock_texts[] = {
-+	"Internal", "Optical In", NULL
-+};
-+
-+static int bf_clock_info(struct snd_kcontrol *kctl,
-+			 struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, 2, bf_clock_texts);
-+}
-+
-+static int bf_clock_get(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.enumerated.item[0] = chip->clock_optical ? 1 : 0;
-+	return 0;
-+}
-+
-+static int bf_clock_put(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	unsigned int item = ucontrol->value.enumerated.item[0];
-+	bool optical;
-+	int ret = 0;
-+
-+	if (item > 1)
-+		return -EINVAL;
-+	optical = item;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (optical == chip->clock_optical)
-+		return 0;
-+	chip->clock_optical = optical;
-+	ret = bf_settings_write(chip);
-+	if (ret < 0) {
-+		chip->clock_optical = !optical;
-+		return ret;
-+	}
-+	return 1;
-+}
-+
-+/* Optical Out format: bit 10 of the same BF_REG_KEEPALIVE_SETTINGS
-+ * word (PROTOCOL.md, LINUX-VALIDATION.md section 7).  The single optical
-+ * port carries ADAT by default; S/PDIF mode uses only AS1/2.  Like the
-+ * clock source, this is not a register write of its own.
-+ */
-+static const char *const bf_optical_texts[] = {
-+	"ADAT", "S/PDIF", NULL
-+};
-+
-+static int bf_optical_info(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, 2, bf_optical_texts);
-+}
-+
-+static int bf_optical_get(struct snd_kcontrol *kctl,
-+			  struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.enumerated.item[0] = chip->optical_spdif ? 1 : 0;
-+	return 0;
-+}
-+
-+static int bf_optical_put(struct snd_kcontrol *kctl,
-+			  struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	unsigned int item = ucontrol->value.enumerated.item[0];
-+	bool spdif;
-+	int ret = 0;
-+
-+	if (item > 1)
-+		return -EINVAL;
-+	spdif = item;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (spdif == chip->optical_spdif)
-+		return 0;
-+	chip->optical_spdif = spdif;
-+	ret = bf_settings_write(chip);
-+	if (ret < 0) {
-+		chip->optical_spdif = !spdif;
-+		return ret;
-+	}
-+	return 1;
-+}
-+
-+static int bf_link_get(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = chip->linked;
-+	return 0;
-+}
-+
-+static int bf_link_put(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	bool linked = ucontrol->value.integer.value[0];
-+	u16 v;
-+	int ret = 0;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (linked == chip->linked)
-+		return 0;
-+	v = (linked ? 0x0400 : 0x0000) | (chip->an12 ? 0x1000 : 0x0000);
-+	ret = bf_vendor_write(chip, BF_REQ_PREAMP, v, 0x1000);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_preamp_commit(chip);
-+	if (ret < 0)
-+		return ret;
-+	chip->linked = linked;
-+	return 1;
-+}
-+
-+/* AN2's cells in the AN1/2 and PH3/4 blocks, from the cache. */
-+static int bf_ms_write(struct snd_usb_babyface *chip)
++/* The input's cells in every output's mix, from the cache. */
++static int bf_phase_write(struct snd_usb_babyface *chip, int mic)
 +{
 +	int out, ret;
 +
-+	for (out = 0; out <= 1; out++) {
-+		ret = bf_xpoint_write(chip, out, 1, chip->xpoint[out][1][0],
-+				      chip->xpoint[out][1][1]);
++	for (out = 0; out < 6; out++) {
++		ret = bf_xpoint_write(chip, out, mic, chip->xpoint[out][mic][0],
++				      chip->xpoint[out][mic][1]);
 +		if (ret < 0)
 +			return ret;
 +	}
 +	return 0;
 +}
 +
-+static int bf_ms_get(struct snd_kcontrol *kctl,
-+		     struct snd_ctl_elem_value *ucontrol)
++int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert)
 +{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = chip->ms_proc;
-+	return 0;
-+}
-+
-+/* MS-proc: engage per the cap_ms2.pcap ON pattern - 0x0000 in the
-+ * four AN2 (side) crosspoints, AN1/2 0x0001/0x001B and PH3/4
-+ * 0x0035/0x004F - the side path is muted (ear-verified 2026-08-26
-+ * with the mic on AN2: MS ON = silence); release restores each
-+ * block's cached fader values (host-side, like TotalMix).  The mute
-+ * lives in bf_mono_cell(), so a fader write while engaged stays muted
-+ * and the state restore replays it from the cache.
-+ * (The 0x1000/0x0004 writes are the DISENGAGE restore values seen in
-+ * cap_ms2 - the driver had them inverted on the engage path.)
-+ */
-+static int bf_ms_put(struct snd_kcontrol *kctl,
-+		     struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	bool on = ucontrol->value.integer.value[0];
++	bool was = chip->phase[mic];
 +	int ret;
 +
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (on == chip->ms_proc)
-+		return 0;
-+	/* The flag first: bf_xpoint_write() mutes AN2 in the AN1/2 and
-+	 * PH3/4 blocks while it is set (bf_mono_cell), and writes each
-+	 * block's cached level back, phase and trim included, when it is
-+	 * cleared.  On a failed write the old state goes back, on the wire
-+	 * too as far as it goes.
-+	 */
-+	chip->ms_proc = on;
-+	ret = bf_ms_write(chip);
++	chip->phase[mic] = invert;
++	ret = bf_phase_write(chip, mic);
 +	if (ret < 0) {
-+		chip->ms_proc = !on;
-+		bf_ms_write(chip);
-+		return ret;
++		/* Back to the old polarity, on the wire too as far as it
++		 * goes: a write may have landed before the one that failed.
++		 */
++		chip->phase[mic] = was;
++		bf_phase_write(chip, mic);
 +	}
-+	return 1;
-+}
-+
-+/* DIM: 20 dB off the Phones master (out 1, both registers, see
-+ * bf_dim_step()), plus the 0x17 wVal=0x2000 wIdx=0x2000 flag; release
-+ * restores the pre-DIM master.  The master cache keeps the real volume.
-+ * TotalMix dims whichever output its Main Out names; that setting lives
-+ * on the host only (reassigning it writes nothing), and Phones is what
-+ * it names on a Babyface Pro out of the box.
-+ */
-+static int bf_dim_get(struct snd_kcontrol *kctl,
-+		      struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = chip->dim;
-+	return 0;
-+}
-+
-+/* Apply DIM on the wire.  chip->mutex must be held by the caller, the
-+ * "Dim Switch" put.
-+ */
-+int bf_dim_apply(struct snd_usb_babyface *chip, bool on)
-+{
-+	bool old = chip->dim;
-+	bool muted = chip->muted[1];
-+	u16 step_l, step_r;
-+	int ret;
-+
-+	lockdep_assert_held(&chip->mutex);
-+	if (on) {
-+		chip->dim_saved[0] = chip->master[1][0];
-+		chip->dim_saved[1] = chip->master[1][1];
-+	}
-+	chip->dim = on;
-+	step_l = on ? chip->master[1][0] : chip->dim_saved[0];
-+	step_r = on ? chip->master[1][1] : chip->dim_saved[1];
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN,
-+			      bf_out_reg8(muted, on, step_l),
-+			      BF_REG_MASTER_8 + 2 * 1);
-+	if (ret < 0)
-+		goto out;
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN,
-+			      bf_out_reg8(muted, on, step_r),
-+			      BF_REG_MASTER_8 + 2 * 1 + 1);
-+	if (ret < 0)
-+		goto out;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, on, step_l),
-+			      BF_REG_MASTER_16 + 2 * 1);
-+	if (ret < 0)
-+		goto out;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_out_reg16(muted, on, step_r),
-+			      BF_REG_MASTER_16 + 2 * 1 + 1);
-+	if (ret < 0)
-+		goto out;
-+	ret = bf_vendor_write(chip, BF_REQ_PREAMP,
-+			      on ? 0x2000 : 0x0000, 0x2000);
-+	if (ret < 0)
-+		goto out;
-+	return 0;
-+out:
-+	chip->dim = old;
 +	return ret;
 +}
 +
-+static int bf_dim_put(struct snd_kcontrol *kctl,
-+		      struct snd_ctl_elem_value *ucontrol)
++static int bf_phase_get(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	bool on = ucontrol->value.integer.value[0];
++	int mic = kctl->private_value;
++
++	ucontrol->value.integer.value[0] = chip->phase[mic];
++	return 0;
++}
++
++static int bf_phase_put(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int mic = kctl->private_value;
++	bool invert = ucontrol->value.integer.value[0];
 +	int ret = 0;
 +
 +	guard(mutex)(&chip->mutex);
 +	if (chip->shutdown)
 +		return -ENODEV;
-+	if (on == chip->dim)
++	if (invert == chip->phase[mic])
 +		return 0;
-+	ret = bf_dim_apply(chip, on);
-+	if (ret == 0)
-+		ret = 1;
-+	return ret;
++	ret = bf_phase_apply(chip, mic, invert);
++	if (ret < 0)
++		return ret;
++	return 1;
 +}
 +
-+/* Width of a stereo source (TotalMix FX's width knob, -1.00..+1.00 in
-+ * hundredths): +1.00 is plain stereo, 0 is mono, -1.00 swaps the sides.
-+ * It is a property of the source, so it applies to the source's
-+ * crosspoints into every output; see bf_xpoint_write().
++/* Stereo split: a state for the mixer applications, nothing on the wire.
++ *
++ * TotalMix FX writes no AN1/2 crosspoint when a playback pair is split or
++ * joined again (usbmon, 2026-12-01, pair at -26.6 dB in AN1/2, width
++ * +1.00): a joined pair and the same pair split into a hard-left and a
++ * hard-right mono strip feed AN1/2 the same cells, left channel to the
++ * left output, right channel to the right one, at the same level.  Only
++ * the fader moves after the split are per channel.
++ *
++ * This used to write 0x2000 for the left channel and 0x0000 for the
++ * right one into AN1/2: a pair turned down or muted there jumped to 0 dB
++ * on its left side, and its right side went silent.
++ *
++ * Not measured: a pair split while its width is not +1.00.  The cached
++ * width keeps applying.
 + */
-+static int bf_xwidth_info(struct snd_kcontrol *kctl,
-+			  struct snd_ctl_elem_info *uinfo)
++static int bf_split_get(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int pb = kctl->private_value;
++
++	ucontrol->value.integer.value[0] = chip->split[pb];
++	return 0;
++}
++
++static int bf_split_put(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int pb = kctl->private_value;
++	bool split = ucontrol->value.integer.value[0];
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (split == chip->split[pb])
++		return 0;
++	chip->split[pb] = split;
++	return 1;
++}
++
++/* Input Trim (T button, AN1-4): PROTOCOL.md "Trim (T)" (cap_trim*.pcap,
++ * hardware-verified) - the analog input's own gain-trim, applied through
++ * the crosspoint registers (there is no separate trim register).  The
++ * captures pin TotalMix's value for a cell as fader x trim
++ * (`standard_raw`), and note that the DSP applies the trim globally while
++ * TotalMix re-emits only the selected submix.  So the driver scales the
++ * pair's cached levels in every output's mix (`bf_mono_cell`) and
++ * rewrites both channels' cells from the cache; `mic` may be either
++ * channel of the pair, and the base is derived (`mic & ~1`).  The FX
++ * send is left as it is.
++ *
++ * It used to write the trim alone, on the MASTER curve (0x2000 = 0 dB),
++ * into the pair's four AN1/2-block cells: that replaced the faders
++ * instead of scaling them, behind the crosspoint cache.  A trim of -6
++ * wrote 0x1000, putting both inputs into AN1/2 at -3 dB on the mono
++ * curve with their faders down, and a trim of 0 wrote 0x2000 (+3 dB).
++ *
++ * Trim is one value per pair, as TotalMix's linked strips write it, but
++ * is exposed as 2 per-channel ALSA controls, one per input strip.
++ * `bf_trim_put` keeps the pair's two entries equal and notifies the
++ * sibling control, so the cache never claims a split the strips don't
++ * have.
++ */
++int bf_trim_apply(struct snd_usb_babyface *chip, int mic)
++{
++	int base = mic & ~1;
++	int out, src, ret;
++
++	for (out = 0; out < 6; out++) {
++		for (src = base; src <= base + 1; src++) {
++			ret = bf_xpoint_write(chip, out, src,
++					      chip->xpoint[out][src][0],
++					      chip->xpoint[out][src][1]);
++			if (ret < 0)
++				return ret;
++		}
++	}
++	return 0;
++}
++
++/* Trim's control value is dB as well, -65..+6. */
++static const DECLARE_TLV_DB_SCALE(bf_trim_tlv, -6500, 100, 0);
++
++static int bf_trim_info(struct snd_kcontrol *kctl, struct snd_ctl_elem_info *uinfo)
 +{
 +	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
 +	uinfo->count = 1;
-+	uinfo->value.integer.min = -BF_WIDTH_STEREO;
-+	uinfo->value.integer.max = BF_WIDTH_STEREO;
++	uinfo->value.integer.min = -65;
++	uinfo->value.integer.max = 6;
 +	uinfo->value.integer.step = 1;
 +	return 0;
 +}
 +
-+static int bf_xwidth_get(struct snd_kcontrol *kctl,
-+			 struct snd_ctl_elem_value *ucontrol)
++static int bf_trim_get(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int mic = kctl->private_value;
 +
-+	ucontrol->value.integer.value[0] = chip->xwidth[kctl->private_value];
++	ucontrol->value.integer.value[0] = chip->trim[mic];
 +	return 0;
 +}
 +
-+static int bf_xwidth_put(struct snd_kcontrol *kctl,
-+			 struct snd_ctl_elem_value *ucontrol)
++static int bf_trim_put(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int src = kctl->private_value;
-+	long w = ucontrol->value.integer.value[0];
-+	int out, ret;
-+	s8 old;
++	int mic = kctl->private_value;
++	int sib = mic ^ 1;
++	long db = ucontrol->value.integer.value[0];
++	int ret = 0;
 +
-+	if (w < -BF_WIDTH_STEREO || w > BF_WIDTH_STEREO)
++	if (db < -65 || db > 6)
 +		return -EINVAL;
 +
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (w == chip->xwidth[src])
-+		return 0;
-+	old = chip->xwidth[src];
-+	chip->xwidth[src] = w;
-+	for (out = 0; out < 6; out++) {
-+		ret = bf_xpoint_write(chip, out, src, chip->xpoint[out][src][0],
-+				      chip->xpoint[out][src][1]);
++	scoped_guard(mutex, &chip->mutex) {
++		int old = chip->trim[mic];
++
++		if (chip->shutdown)
++			return -ENODEV;
++		if (db == old)
++			return 0;
++		/* One value per pair, so both channels of the pair change:
++		 * mirror the cache and tell user space about the sibling
++		 * control.  Set first, since the write reads it.
++		 */
++		chip->trim[mic] = db;
++		chip->trim[sib] = db;
++		ret = bf_trim_apply(chip, mic);
 +		if (ret < 0) {
-+			chip->xwidth[src] = old;
++			/* Back to the old trim, on the wire too as far as
++			 * it goes: a write may have landed before the one
++			 * that failed.
++			 */
++			chip->trim[mic] = old;
++			chip->trim[sib] = old;
++			bf_trim_apply(chip, mic);
 +			return ret;
 +		}
++		ret = 1;
 +	}
-+	return 1;
++	if (ret == 1 && chip->trim_kctl[sib])
++		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
++			       &chip->trim_kctl[sib]->id);
++	return ret;
 +}
 +
-+int babyface_create_xwidths(struct snd_usb_babyface *chip)
++/* Phase, stereo split and input trim - registered together since all
++ * three are per-input-strip controls layered on the same AN1/2 monitor
++ * bus crosspoint registers the matrix in babyface_create_xpoints()
++ * already created controls for.
++ */
++int babyface_create_trim(struct snd_usb_babyface *chip)
 +{
 +	struct snd_kcontrol *kctl;
 +	int src, err;
 +
-+	for (src = BF_SRC_STEREO; src < 14; src++) {
++	for (src = 0; src < 4; src++) {
 +		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Width",
-+			.info = bf_xwidth_info,
-+			.get = bf_xwidth_get,
-+			.put = bf_xwidth_put,
++			.name = "Phase Switch",
++			.index = src,
++			.info = snd_ctl_boolean_mono_info,
++			.get = bf_phase_get,
++			.put = bf_phase_put,
 +			.private_value = src,
 +		}, chip);
 +		if (!kctl)
 +			return -ENOMEM;
-+		/* "AS1/2 Width", "PB1 Width"... */
-+		strscpy(kctl->id.name, bf_sources[src].name,
-+			sizeof(kctl->id.name));
-+		strlcat(kctl->id.name, " Width", sizeof(kctl->id.name));
++		strscpy(kctl->id.name, bf_sources[src].name, sizeof(kctl->id.name));
++		strlcat(kctl->id.name, " Phase Switch", sizeof(kctl->id.name));
 +		err = snd_ctl_add(chip->card, kctl);
 +		if (err < 0)
 +			return err;
 +	}
++
++	for (src = 0; src < 6; src++) {
++		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++			.name = "Stereo Split Switch",
++			.index = src,
++			.info = snd_ctl_boolean_mono_info,
++			.get = bf_split_get,
++			.put = bf_split_put,
++			.private_value = src,
++		}, chip);
++		if (!kctl)
++			return -ENOMEM;
++		strscpy(kctl->id.name, bf_sources[8 + src].name, sizeof(kctl->id.name));
++		strlcat(kctl->id.name, " Stereo Split Switch", sizeof(kctl->id.name));
++		err = snd_ctl_add(chip->card, kctl);
++		if (err < 0)
++			return err;
++	}
++
++	for (src = 0; src < 4; src++) {
++		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++			.name = "Trim Volume",
++			.index = src,
++			.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
++				  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
++			.info = bf_trim_info,
++			.get = bf_trim_get,
++			.put = bf_trim_put,
++			.tlv.p = bf_trim_tlv,
++			.private_value = src,
++		}, chip);
++		if (!kctl)
++			return -ENOMEM;
++		strscpy(kctl->id.name, bf_sources[src].name, sizeof(kctl->id.name));
++		strlcat(kctl->id.name, " Trim Volume", sizeof(kctl->id.name));
++		err = snd_ctl_add(chip->card, kctl);
++		if (err < 0)
++			return err;
++		chip->trim_kctl[src] = kctl;
++	}
 +	return 0;
 +}
 +
-+static int bf_fx_send_info(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = 0x1000;
-+	uinfo->value.integer.step = 1;
-+	return 0;
-+}
-+
-+static int bf_fx_send_get(struct snd_kcontrol *kctl,
++static int bf_phantom_get(struct snd_kcontrol *kctl,
 +			  struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
 +
-+	ucontrol->value.integer.value[0] = chip->fx_send;
++	ucontrol->value.integer.value[0] =
++		!!(chip->preamp & kctl->private_value);
 +	return 0;
 +}
 +
-+static int bf_fx_send_put(struct snd_kcontrol *kctl,
++static int bf_phantom_put(struct snd_kcontrol *kctl,
 +			  struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	long nv = ucontrol->value.integer.value[0];
-+	u16 v;
++	u16 bit = kctl->private_value;
++	bool on = ucontrol->value.integer.value[0];
++	bool cur;
++	u16 old;
 +	int ret = 0;
-+
-+	/* Check before narrowing (a value >= 0x10000 would wrap to a
-+	 * passing u16); see bf_master_put().
-+	 */
-+	if (nv < 0 || nv > 0x1000)
-+		return -EINVAL;
-+	v = nv;
 +
 +	guard(mutex)(&chip->mutex);
 +	if (chip->shutdown)
 +		return -ENODEV;
-+	if (v == chip->fx_send)
++	cur = !!(chip->preamp & bit);
++	old = chip->preamp;
++	/* Send the state even when the cache already agrees: the cache can
++	 * be stale (the unit's 48V can go off without the driver knowing,
++	 * seen after switching a stereo-linked pair one mic at a time), and
++	 * skipping the write then swallowed the request until the unit was
++	 * reset. The preamp state write is idempotent.
++	 */
++	chip->preamp = on ? (chip->preamp | bit) : (chip->preamp & ~bit);
++	ret = bf_preamp_state_write(chip);
++	if (ret < 0) {
++		/* Do not leave the cache claiming a state the device
++		 * never took.
++		 */
++		chip->preamp = old;
++		return ret;
++	}
++	return on != cur;
++}
++
++/* Ref Level (Instr 3/4) - see the constants' own comment in the
++ * header.  One 3-state value per input: item[0] is IN3, item[1] IN4.
++ */
++static const char *const bf_reflevel_texts[] = {
++	"+4dBu", "-10dBV", "Boost", NULL
++};
++
++static int bf_reflevel_info(struct snd_kcontrol *kctl,
++			    struct snd_ctl_elem_info *uinfo)
++{
++	return snd_ctl_enum_info(uinfo, 2, 3, bf_reflevel_texts);
++}
++
++static int bf_reflevel_get(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	ucontrol->value.enumerated.item[0] = chip->ref_level[0];
++	ucontrol->value.enumerated.item[1] = chip->ref_level[1];
++	return 0;
++}
++
++static int bf_reflevel_put(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_value *ucontrol)
++{
++	static const u16 ref_bit[2] = { BF_PREAMP_REF_IN3, BF_PREAMP_REF_IN4 };
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	unsigned int item[2] = {
++		ucontrol->value.enumerated.item[0],
++		ucontrol->value.enumerated.item[1],
++	};
++	int old_ref_level[2];
++	u16 old_preamp;
++	int i, ret;
++
++	if (item[0] > BF_REF_LEVEL_BOOST || item[1] > BF_REF_LEVEL_BOOST)
++		return -EINVAL;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if ((int)item[0] == chip->ref_level[0] &&
++	    (int)item[1] == chip->ref_level[1])
 +		return 0;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, v, 0x0138);
-+	if (ret < 0)
++	old_preamp = chip->preamp;
++	memcpy(old_ref_level, chip->ref_level, sizeof(old_ref_level));
++	for (i = 0; i < 2; i++) {
++		chip->preamp &= ~ref_bit[i];
++		if (item[i] == BF_REF_LEVEL_4DBU)
++			chip->preamp |= ref_bit[i];
++		chip->ref_level[i] = item[i];
++	}
++	ret = bf_preamp_state_write(chip);
++	if (ret < 0) {
++		chip->preamp = old_preamp;
++		memcpy(chip->ref_level, old_ref_level, sizeof(old_ref_level));
 +		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, v, 0x0153);
-+	if (ret < 0)
-+		return ret;
-+	chip->fx_send = v;
++	}
 +	return 1;
 +}
 +
-+int babyface_create_flags(struct snd_usb_babyface *chip)
++/* Gain scales.
++ *
++ * The mic preamps (AN1/2) span 0-65 dB in 1 dB steps, carried in a
++ * packed byte rather than a plain count:
++ *
++ *	coarse = min(db / 3, 20)	bits 0-4, 3 dB per step
++ *	fine   = db - 3 * coarse	bits 5-7, the 0-2 dB remainder
++ *	value  = (fine << 5) | coarse
++ *
++ * Above 60 dB coarse saturates at 20 and fine continues 3, 4, 5, so
++ * 65 dB is 0xb4.  Decoded from USBPcap captures of TotalMix on
++ * Windows (bbf-gain2/3/4.pcap, 48 writes, all matching).
++ *
++ * Bits 5-7 were previously read as a transaction counter and written
++ * with a rotating 0x20/0x00/0x40, which both discarded the fine part
++ * of the setting and applied 0-2 dB of error depending on where the
++ * rotation happened to be.
++ *
++ * The Hi-Z instrument inputs (AN3/4) are not packed: the value is the
++ * gain in 0.5 dB units, 0-9 dB over 0-18.
++ */
++int bf_gain_max_db(int mic)
++{
++	return mic < 2 ? BF_GAIN_MAX_DB : 9;
++}
++
++u8 bf_gain_raw(int mic, int db)
++{
++	int coarse, fine;
++
++	if (mic >= 2)
++		return db * 2;
++	coarse = min(db / 3, BF_GAIN_COARSE_MAX);
++	fine = db - 3 * coarse;
++	return (u8)((fine << BF_GAIN_FINE_SHIFT) | coarse);
++}
++
++/* The preamp control's value already IS the gain in dB (0..65 for the mic
++ * inputs, 0..9 for the instrument ones), and the hardware really does
++ * resolve every one of those steps - bf_gain_raw() packs it into the
++ * register's coarse and fine fields.
++ */
++static const DECLARE_TLV_DB_SCALE(bf_gain_tlv, 0, 100, 0);
++
++static int bf_gain_info(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_info *uinfo)
++{
++	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
++	uinfo->count = 1;
++	uinfo->value.integer.min = 0;
++	uinfo->value.integer.max = bf_gain_max_db(kctl->private_value);
++	uinfo->value.integer.step = 1;
++	return 0;
++}
++
++static int bf_gain_get(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int mic = kctl->private_value;
++
++	/* chip->gain[] tracks the dB; the packed register value is derived
++	 * at write time (bf_gain_raw).
++	 */
++	ucontrol->value.integer.value[0] = chip->gain[mic];
++	return 0;
++}
++
++static int bf_gain_put(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int mic = kctl->private_value;
++	long db = ucontrol->value.integer.value[0];
++	u8 raw;
++	int ret = 0;
++
++	if (db < 0 || db > bf_gain_max_db(mic))
++		return -EINVAL;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (db == chip->gain[mic])
++		return 0;
++	raw = bf_gain_raw(mic, db);
++
++	ret = bf_vendor_write(chip, BF_REQ_GAIN, (u16)raw,
++			      BF_REG_GAIN + mic);
++	if (ret < 0)
++		return ret;
++	chip->gain[mic] = db;
++	return 1;
++}
++
++/* Preamp controls: phantom power, pad, instrument ref level and the
++ * four mic/instrument gains.  Registered separately from the output
++ * masters (babyface_create_masters()) since they cover a different
++ * part of the signal path (mic input, not output routing).
++ */
++int babyface_create_preamp(struct snd_usb_babyface *chip)
 +{
 +	struct snd_kcontrol *kctl;
 +	int i, err;
 +
++	/* The control name is the type and .index is the channel (0 =
++	 * Mic 1/AN1, 1 = Mic 2/AN2), the convention the companion mixer
++	 * and existing asound.state files use.
++	 */
++	for (i = 0; i < 2; i++) {
++		u16 bit = i == 0 ? BF_PREAMP_48V_MIC1 : BF_PREAMP_48V_MIC2;
++
++		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++			.name = "Phantom Power Mic 1",
++			.index = i,
++			.info = snd_ctl_boolean_mono_info,
++			.get = bf_phantom_get,
++			.put = bf_phantom_put,
++			.private_value = bit,
++		}, chip);
++		if (!kctl)
++			return -ENOMEM;
++		err = snd_ctl_add(chip->card, kctl);
++		if (err < 0)
++			return err;
++	}
++
++	for (i = 0; i < 2; i++) {
++		u16 bit = i == 0 ? BF_PREAMP_PAD_MIC1 : BF_PREAMP_PAD_MIC2;
++
++		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++			.name = "Pad Mic 1",
++			.index = i,
++			.info = snd_ctl_boolean_mono_info,
++			.get = bf_phantom_get,
++			.put = bf_phantom_put,
++			.private_value = bit,
++		}, chip);
++		if (!kctl)
++			return -ENOMEM;
++		err = snd_ctl_add(chip->card, kctl);
++		if (err < 0)
++			return err;
++	}
++
 +	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Varispeed Pitch",
-+		.info = bf_pitch_info,
-+		.get = bf_pitch_get,
-+		.put = bf_pitch_put,
++		.name = "Instrument Ref Level",
++		.info = bf_reflevel_info,
++		.get = bf_reflevel_get,
++		.put = bf_reflevel_put,
 +	}, chip);
 +	if (!kctl)
 +		return -ENOMEM;
@@ -1044,14 +775,17 @@ index 095d577f0..8335b10a7 100644
 +	if (err < 0)
 +		return err;
 +
-+	for (i = 0; i < 6; i++) {
++	for (i = 0; i < 4; i++) {
 +		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Loopback Switch",
++			.name = "Mic 1 Capture Volume",
 +			.index = i,
-+			.info = snd_ctl_boolean_mono_info,
-+			.get = bf_loopback_get,
-+			.put = bf_loopback_put,
++			.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
++				  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
++			.info = bf_gain_info,
++			.get = bf_gain_get,
++			.put = bf_gain_put,
++			.tlv.p = bf_gain_tlv,
 +			.private_value = i,
 +		}, chip);
 +		if (!kctl)
@@ -1059,259 +793,109 @@ index 095d577f0..8335b10a7 100644
 +		err = snd_ctl_add(chip->card, kctl);
 +		if (err < 0)
 +			return err;
-+		chip->loopback_kctl[i] = kctl;
 +	}
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "AN 1>2 Switch",
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_an12_get,
-+		.put = bf_an12_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Sample Clock Source",
-+		.info = bf_clock_info,
-+		.get = bf_clock_get,
-+		.put = bf_clock_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Optical Out Format",
-+		.info = bf_optical_info,
-+		.get = bf_optical_get,
-+		.put = bf_optical_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "AN1/2 Link Switch",
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_link_get,
-+		.put = bf_link_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "MS Processor Switch",
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_ms_get,
-+		.put = bf_ms_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Dim Switch",
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_dim_get,
-+		.put = bf_dim_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "FX Send Volume",
-+		.info = bf_fx_send_info,
-+		.get = bf_fx_send_get,
-+		.put = bf_fx_send_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+
 +	return 0;
 +}
 diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
-index d1c11517e..a7c33ebb4 100644
+index 44d44ec3d..d1c11517e 100644
 --- a/sound/usb/babyfacepro/babyfacepro.c
 +++ b/sound/usb/babyfacepro/babyfacepro.c
-@@ -100,14 +100,26 @@ int bf_vendor_read(struct snd_usb_babyface *chip, u8 req, u16 idx, u8 *buf)
- 				    0, idx, buf, 4, BF_CTL_TIMEOUT, GFP_KERNEL);
- }
- 
--/* Sends the BF_REG_KEEPALIVE_SETTINGS word (PROTOCOL.md: "keepalive
-- * 0x10 0x05CF wVal = host settings-state register" - a single shared
-- * word, not independent per-setting writes).  The clock source is
-- * Internal.
-+/* Composes and sends the BF_REG_KEEPALIVE_SETTINGS word from every
-+ * currently-tracked flag together (PROTOCOL.md: "keepalive 0x10 0x05CF
-+ * wVal = host settings-state register" - a single shared word, not
-+ * independent per-setting writes).  Clock source and Optical Out format
-+ * are tracked today; the single call site this replaces (which used to
-+ * hardcode 0x0001, i.e. "always Internal") is why this exists as its own
-+ * function rather than an inline write at each call site - the next
-+ * flag added to this word (EQ for Record, this driver's own upstream
-+ * follow-up list) just OR's in here too, instead of every caller needing
-+ * to remember every other bit.
+@@ -255,7 +255,21 @@ int bf_cold_init(struct snd_usb_babyface *chip)
   */
- int bf_settings_write(struct snd_usb_babyface *chip)
+ int babyface_restore_state(struct snd_usb_babyface *chip)
  {
--	return bf_vendor_write(chip, BF_REQ_KEEPALIVE, BF_SETTINGS_CLOCK_INTERNAL,
-+	u16 w = chip->clock_optical ? BF_SETTINGS_CLOCK_OPTICAL :
-+				       BF_SETTINGS_CLOCK_INTERNAL;
+-	int out, src, ret;
++	int out, src, mic, ret;
 +
-+	if (chip->optical_spdif)
-+		w |= BF_SETTINGS_OPTICAL_SPDIF;
-+
-+	return bf_vendor_write(chip, BF_REQ_KEEPALIVE, w,
- 			       BF_REG_KEEPALIVE_SETTINGS);
- }
- 
-@@ -193,6 +205,7 @@ int bf_pitch_write(struct snd_usb_babyface *chip, int pitch)
- int bf_cold_init(struct snd_usb_babyface *chip)
- {
- 	const struct bf_rate *r;
-+	u16 w;
- 	int ret, i;
- 
- 	for (i = 0; i <= 0x3d; i++) {
-@@ -225,8 +238,12 @@ int bf_cold_init(struct snd_usb_babyface *chip)
- 	r = bf_rate_lookup(chip->rate);
- 	if (!r)
- 		return -EINVAL;
--	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE,
--			      (bf_rate_family(r) << 4) | BF_SETTINGS_CLOCK_INTERNAL,
-+	w = (bf_rate_family(r) << 4) |
-+	    (chip->clock_optical ? BF_SETTINGS_CLOCK_OPTICAL :
-+				   BF_SETTINGS_CLOCK_INTERNAL);
-+	if (chip->optical_spdif)
-+		w |= BF_SETTINGS_OPTICAL_SPDIF;
-+	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE, w,
- 			      BF_REG_KEEPALIVE_INIT);
- 	if (ret < 0)
- 		return ret;
-@@ -300,6 +317,63 @@ int babyface_restore_state(struct snd_usb_babyface *chip)
- 	return bf_pitch_write(chip, chip->pitch);
- }
- 
-+/* Re-apply the state that sits on top of the masters and crosspoints
-+ * (the routing flags, DIM) after a state restore.  MS,
-+ * Trim and phase invert ride on the crosspoints themselves.  The write
-+ * patterns mirror the corresponding _put() handlers.  Caller holds
-+ * chip->mutex.
-+ */
-+int bf_state_apply_flags(struct snd_usb_babyface *chip)
-+{
-+	int out, ret, on_out = -1;
-+
-+	/* Loopback: the full 30-channel map from the cached state (the
-+	 * single-active invariant keeps at most one pair at 0x0001).
-+	 */
-+	for (out = 0; out < 6; out++) {
-+		if (chip->loopback[out]) {
-+			on_out = out;
-+			break;
-+		}
-+	}
-+	ret = bf_loopback_write_map(chip, on_out, on_out >= 0);
++	/* Preamp state + commit. */
++	ret = bf_preamp_state_write(chip);
 +	if (ret < 0)
 +		return ret;
 +
-+	ret = bf_vendor_write(chip, BF_REQ_PREAMP,
-+			      (chip->linked ? 0x0400 : 0x0000) |
-+			      (chip->an12 ? 0x1000 : 0x0000), 0x1000);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_preamp_commit(chip);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, chip->fx_send, 0x0138);
-+	if (ret < 0)
-+		return ret;
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, chip->fx_send, 0x0153);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* An engaged MS processor, Trim and phase invert come back with
-+	 * babyface_restore_state()'s crosspoint loop (bf_mono_cell), and at
-+	 * probe all three are off: nothing is written behind the cache.
-+	 */
-+
-+	/* Re-apply an engaged DIM.  bf_dim_apply() rebuilds dim_saved
-+	 * from the Phones master, which is still zero on a fresh chip,
-+	 * and keeps the mute state on top of the -20 dB step.
-+	 */
-+	if (chip->dim) {
-+		ret = bf_dim_apply(chip, true);
++	/* The four input gains. */
++	for (mic = 0; mic < 4; mic++) {
++		ret = bf_vendor_write(chip, BF_REQ_GAIN,
++				      (u16)bf_gain_raw(mic, chip->gain[mic]),
++				      BF_REG_GAIN + mic);
 +		if (ret < 0)
 +			return ret;
 +	}
-+
-+	return 0;
-+}
-+
- static bool babyface_capture_copy(struct snd_usb_babyface *chip,
- 				  struct snd_pcm_substream *subs,
- 				  const u8 *data, unsigned int frames)
-@@ -1636,6 +1710,13 @@ static int babyface_probe(struct usb_interface *intf,
- 		dev_err(&intf->dev, "default mixer restore failed: %d\n", err);
- 		goto error;
- 	}
-+	/* The cold init cleared the flag registers as well. */
-+	scoped_guard(mutex, &chip->mutex)
-+		err = bf_state_apply_flags(chip);
-+	if (err < 0) {
-+		dev_err(&intf->dev, "flag restore failed: %d\n", err);
-+		goto error;
-+	}
- 	/* Keep the allocation size independent of the active USB mode. */
- 	urbsize = BF_WORDS_PER_FRAME * sizeof(u32) * chip->frames_per_urb;
- 	chip->urbs_in = kcalloc(chip->nurbs, sizeof(*chip->urbs_in), GFP_KERNEL);
-@@ -1697,6 +1778,12 @@ static int babyface_probe(struct usb_interface *intf,
+ 
+ 	/* Masters (8-bit = the real volume) + mutes. */
+ 	ret = bf_apply_masters(chip);
+@@ -1464,6 +1478,8 @@ static int babyface_probe(struct usb_interface *intf,
+ 	struct snd_card *card;
+ 	struct snd_pcm *pcm;
+ 	unsigned int urbsize;
++	bool preamp_read;
++	u8 st[4];
+ 	unsigned int slot;
+ 	int i, err;
+ 
+@@ -1525,6 +1541,7 @@ static int babyface_probe(struct usb_interface *intf,
+ 	chip->rate = 48000;
+ 	chip->alt = BF_ALT_1;
+ 	chip->frame_bytes = 56;
++	chip->preamp = BF_PREAMP_BASE;
+ 	mutex_init(&chip->mutex);
+ 	spin_lock_init(&chip->lock);
+ 	atomic_set(&chip->urb_err, 0);
+@@ -1573,11 +1590,42 @@ static int babyface_probe(struct usb_interface *intf,
  		goto error;
  	}
  
-+	err = babyface_create_xwidths(chip);
-+	if (err < 0) {
-+		dev_err(&intf->dev, "width creation failed: %d\n", err);
-+		goto error;
++	/* Sync the preamp state from the 0x17 readback: byte 0 mirrors
++	 * the 48V/PAD bits and the ref level, and the unit keeps them
++	 * across power cycles.  Read it at wIndex 0, the index TotalMix
++	 * polls (a read at the write index, 0x003F, returns 0), and
++	 * before the cold init, whose 0x16 clears zero it; it is written
++	 * back after.  Boost shares -10dBV's bits and only exists in the
++	 * one-shot commit value, so it cannot be recovered here.
++	 */
++	err = bf_vendor_read(chip, BF_REQ_PREAMP, BF_REG_PREAMP_READ, st);
++	preamp_read = err >= 0;
++	if (!preamp_read) {
++		dev_dbg(&intf->dev, "preamp readback failed: %d\n", err);
++	} else {
++		chip->preamp = st[0] & (BF_PREAMP_REF_MASK |
++					BF_PREAMP_48V_MIC1 |
++					BF_PREAMP_48V_MIC2 |
++					BF_PREAMP_PAD_MIC1 |
++					BF_PREAMP_PAD_MIC2);
++		chip->ref_level[0] = chip->preamp & BF_PREAMP_REF_IN3 ?
++			BF_REF_LEVEL_4DBU : BF_REF_LEVEL_MINUS10DBV;
++		chip->ref_level[1] = chip->preamp & BF_PREAMP_REF_IN4 ?
++			BF_REF_LEVEL_4DBU : BF_REF_LEVEL_MINUS10DBV;
 +	}
 +
- 	err = babyface_create_trim(chip);
+ 	err = bf_cold_init(chip);
  	if (err < 0) {
- 		dev_err(&intf->dev, "phase/split/trim control creation failed: %d\n", err);
-@@ -1709,6 +1796,12 @@ static int babyface_probe(struct usb_interface *intf,
+ 		dev_err(&intf->dev, "cold init failed: %d\n", err);
+ 		goto error;
+ 	}
++	if (preamp_read) {
++		err = bf_preamp_state_write(chip);
++		if (err < 0) {
++			dev_err(&intf->dev, "preamp restore failed: %d\n", err);
++			goto error;
++		}
++	}
+ 
+ 	/* The 0x16 clear zeroed the mixer registers: apply the factory
+ 	 * default routing to keep the outputs live out of the box.  alsactl
+@@ -1649,6 +1697,18 @@ static int babyface_probe(struct usb_interface *intf,
  		goto error;
  	}
  
-+	err = babyface_create_flags(chip);
++	err = babyface_create_trim(chip);
 +	if (err < 0) {
-+		dev_err(&intf->dev, "flag control creation failed: %d\n", err);
++		dev_err(&intf->dev, "phase/split/trim control creation failed: %d\n", err);
++		goto error;
++	}
++
++	err = babyface_create_preamp(chip);
++	if (err < 0) {
++		dev_err(&intf->dev, "preamp control creation failed: %d\n", err);
 +		goto error;
 +	}
 +
@@ -1319,86 +903,108 @@ index d1c11517e..a7c33ebb4 100644
  	if (err < 0) {
  		dev_err(&intf->dev, "snd_card_register failed: %d\n", err);
 diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/babyfacepro.h
-index be3b19a12..18bc7f005 100644
+index 2d80fbb00..be3b19a12 100644
 --- a/sound/usb/babyfacepro/babyfacepro.h
 +++ b/sound/usb/babyfacepro/babyfacepro.h
-@@ -115,9 +115,17 @@
- 
- /* Host settings-state word carried by the BF_REG_KEEPALIVE_SETTINGS
-  * keepalive (PROTOCOL.md "keepalive 0x10 0x05CF wVal = host settings-
-- * state register", hardware-verified 2026-08-22/23).
-+ * state register", hardware-verified 2026-08-22/23): clock source is
-+ * NOT a register write at all, only this flag word changes.  Bit 2 =
-+ * clock Optical (bit clear = Internal, the default); bit 10 = Optical-Out
-+ * S/PDIF (bit clear = ADAT, the default).  Bit 6 (EQ for Record) is next
-+ * in the driver's own upstream follow-up list, not wired to a control
-+ * yet - the composer below OR's in every tracked bit, structured so that
-+ * one can be added the same way without another flag-stomping rewrite.
+@@ -119,6 +119,52 @@
   */
  #define BF_SETTINGS_CLOCK_INTERNAL	0x0001
-+#define BF_SETTINGS_CLOCK_OPTICAL	0x0004
-+#define BF_SETTINGS_OPTICAL_SPDIF	0x0400
  
- /* Preamp state byte (0x17, wIdx 0x003F - full state, verified).  This
-  * is the write index; the state reads back at BF_REG_PREAMP_READ (a read
-@@ -186,6 +194,15 @@
- #define BF_REG_XPOINT_BASE_R		0x001a	/* + 0x34*pair + idx_r */
- #define BF_REG_XPOINT_STRIDE		0x0034
- 
-+#define BF_REQ_LOOPBACK			0x15	/* per-output-channel flag */
-+
-+/* Loopback map width (captured 2026-08-25, cap_loopback2.pcap):
-+ * TotalMix writes the FULL 30-channel 0x15 map on every toggle (ON =
-+ * the pair at 0x0001 + the other 28 at 0x0000; OFF = all 0x0000).
-+ * wIdx = 2xout_index: AN1/2 = 0/1, PH3/4 = 2/3, AS1/2 = 4/5, ...
++/* Preamp state byte (0x17, wIdx 0x003F - full state, verified).  This
++ * is the write index; the state reads back at BF_REG_PREAMP_READ (a read
++ * at 0x003F returns 0).
++ * NOTE 2026-08-26 (cap_reflevel3.pcap): the 0x0C "base" is NOT a
++ * constant - it is the Instr 3/4 REF-LEVEL bits (bits 2-3, +4dBu =
++ * 0x0C set; -10dBV/Boost = clear; Boost additionally commits 0x21
++ * wVal 0x0003).  Keeping it always set = forcing the default +4dBu,
++ * which is correct for the driver (no ref-level control).
 + */
-+#define BF_LOOPBACK_CHANNELS		30
++#define BF_REG_PREAMP			0x003f
++#define BF_REG_PREAMP_READ		0x0000
++#define BF_REG_GAIN			0x0000	/* + mic 0-3 (bReq 0x1a) */
++#define BF_PREAMP_REF_4DBU		0x000c
++#define BF_PREAMP_REF_MASK		0x000c
++#define BF_PREAMP_REF_IN3		0x0004	/* IN3 at +4dBu */
++#define BF_PREAMP_REF_IN4		0x0008	/* IN4 at +4dBu */
++#define BF_PREAMP_BASE			BF_PREAMP_REF_4DBU
++#define BF_PREAMP_48V_MIC1		0x0001
++#define BF_PREAMP_48V_MIC2		0x0002
++#define BF_PREAMP_PAD_MIC1		0x0010
++#define BF_PREAMP_PAD_MIC2		0x0020
 +
- /* The "cross" register block within each output: the L-registers sit at
-  * odd offsets 5..23 and the R-registers at even offsets 4..22 (the stereo
-  * source pairs that can be cross-linked).  bf_crosspoint_clear_cross()
-@@ -347,6 +364,17 @@ struct snd_usb_babyface {
- 					 * (0 = +4dBu, the default)
- 					 */
- 	struct snd_kcontrol *trim_kctl[4]; /* for snd_ctl_notify */
-+	bool loopback[6];
-+	struct snd_kcontrol *loopback_kctl[6]; /* for snd_ctl_notify */
-+	bool an12;			/* AN 1>2 copy */
-+	bool linked;			/* AN1/2 input link */
-+	bool ms_proc;			/* MS processor engaged */
-+	bool clock_optical;		/* clock source: false = Internal (default) */
-+	bool optical_spdif;		/* Optical Out: false = ADAT (default) */
-+	s8 xwidth[14];			/* stereo sources' width, -100..100 */
-+	u16 fx_send;			/* FX send level 0..0x1000 */
-+	u16 dim_saved[2];		/* pre-DIM Phones master (out 1 L/R) */
-+	bool dim;			/* DIM engaged (-20 dB on Phones) */
++/* Ref Level (Instr 3/4) - PROTOCOL.md "Ref level (Instr 3/4) - LABELED"
++ * (cap_reflevel2.pcap, hardware-verified), one per input, as RME's
++ * driver writes them.  +4dBu is bit 2 of the preamp byte for IN3 and bit 3
++ * for IN4 (TotalMix FX with the pair split writes 0x0008 for IN3 alone
++ * at -10dBV); Boost shares -10dBV's bits and is set by the 0x21 commit
++ * value, bit 0 for IN3 and bit 1 for IN4 (measured on a Pro FS: each bit
++ * raises only its own input's noise floor, by 9 dB).  The commit is not
++ * a persisted register bit, so it must be tracked host-side
++ * (chip->ref_level[]) and re-asserted on every preamp write, not just
++ * the one that engaged it (see bf_preamp_state_write).
++ */
++#define BF_REF_LEVEL_4DBU		0
++#define BF_REF_LEVEL_MINUS10DBV		1
++#define BF_REF_LEVEL_BOOST		2
++
++/* Preamp gain: 0-65 dB in 1 dB steps, packed coarse/fine (see the
++ * gain-scale comment above bf_gain_max_db).
++ */
++#define BF_GAIN_MAX_DB			65
++/* Mic gain is packed: bits 0-4 coarse (3 dB), bits 5-7 the 0-2 dB rest. */
++#define BF_GAIN_COARSE_MASK		0x1f
++#define BF_GAIN_COARSE_MAX		20
++#define BF_GAIN_FINE_SHIFT		5
++
+ /* Register addresses (masters + crosspoint matrix). */
+ #define BF_REG_MASTER_16		0x03e0	/* + 2*out (bReq 0x12) */
+ #define BF_REG_MASTER_8			0x0004	/* + 2*out (bReq 0x1a) */
+@@ -273,6 +319,34 @@ struct snd_usb_babyface {
+ 	u16 master[6][2];		/* cached masters, in BF_MASTER_STEP_* */
+ 	bool muted[6];
+ 	u16 xpoint[6][14][2];		/* cached crosspoints (out, src, L/R) */
++	u16 preamp;			/* 48V/PAD bits, base 0x0c */
++	u8 gain[4];			/* preamp gain in dB 0-65/9 (raw derived
++					 * at write: mic packed coarse/fine,
++					 * instr 0.5 dB/step)
++					 */
++	bool phase[4];			/* polarity invert, AN1-4 (bf_sources 0-3);
++					 * xpoint[][0..3][0] stays the PLAIN
++					 * value, only the wire write is
++					 * negated, in the crosspoint write
++					 * path (bf_mono_cell).
++					 */
++	int trim[4];			/* Trim (T), dB (-65..+6), AN1-4;
++					 * one value per pair, so both
++					 * entries of a pair are kept equal;
++					 * scales the cached crosspoints on
++					 * the wire (bf_mono_cell).
++					 */
++	bool split[6];			/* stereo split, playback pairs PB1-PB6
++					 * (bf_sources idx 8-13); a state for
++					 * the mixer applications only, it
++					 * writes nothing (TotalMix FX does
++					 * not either, see bf_split_put).
++					 */
++	int ref_level[2];		/* IN3, IN4 ref level, each one of
++					 * the BF_REF_LEVEL_* values
++					 * (0 = +4dBu, the default)
++					 */
++	struct snd_kcontrol *trim_kctl[4]; /* for snd_ctl_notify */
  };
  
  struct bf_rate {
-@@ -375,6 +403,7 @@ extern const struct snd_pcm_hw_constraint_list bf_rates_constraint;
- 
- /* Mixer-state persistence across interface re-probes. */
- int babyface_restore_state(struct snd_usb_babyface *chip);
-+int bf_state_apply_flags(struct snd_usb_babyface *chip);
- 
- /* babyfacepro-ctl.c */
- int bf_crosspoint_clear_cross(struct snd_usb_babyface *chip,
-@@ -385,13 +414,18 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
+@@ -311,6 +385,13 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
  		    u16 l, u16 r);
  int babyface_create_masters(struct snd_usb_babyface *chip);
  int babyface_create_xpoints(struct snd_usb_babyface *chip);
-+int babyface_create_xwidths(struct snd_usb_babyface *chip);
- int babyface_create_trim(struct snd_usb_babyface *chip);
- int babyface_create_preamp(struct snd_usb_babyface *chip);
- int bf_preamp_state_write(struct snd_usb_babyface *chip);
-+int bf_preamp_commit(struct snd_usb_babyface *chip);
- int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert);
- int bf_trim_apply(struct snd_usb_babyface *chip, int mic);
- int bf_gain_max_db(int mic);
- u8 bf_gain_raw(int mic, int db);
-+int bf_loopback_write_map(struct snd_usb_babyface *chip, int out, bool on);
-+int bf_dim_apply(struct snd_usb_babyface *chip, bool on);
-+int babyface_create_flags(struct snd_usb_babyface *chip);
++int babyface_create_trim(struct snd_usb_babyface *chip);
++int babyface_create_preamp(struct snd_usb_babyface *chip);
++int bf_preamp_state_write(struct snd_usb_babyface *chip);
++int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert);
++int bf_trim_apply(struct snd_usb_babyface *chip, int mic);
++int bf_gain_max_db(int mic);
++u8 bf_gain_raw(int mic, int db);
  
  /* Master gain-law helpers (babyfacepro-ctl.c). */
  int bf_master_16bit(int half_db);	/* dBx2 -> 16-bit master */
