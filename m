@@ -1,49 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.181.117.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810106;
-	b=c266Ztxx58fkP+Xo5ZEDp6YRAwb/A4KzC0QLqBJUoUgLoaqXMGNONJfSkpkTJJLXcnch
-	 fUpfSvl3QMKtXmvqg7vqmSgpsHp3mKMIB5lDKLRnHiVAQYacipSKdK/Zm/kDEAXvN4BPG
-	 3T6Vf4uavWkfgg7ZSfQYrjgfHK0rpuTULcj+E9J1mpARpAhwy8R0xYelJYN5nf4tBQyiU
-	 rVdfAjhP0lCRXjKbGFH/zEfKdtejG2L3THzAO1gYSVwGbDwUP0VhwBGIS9mtldCCaeACB
-	 5aN6wBF49IVxJEfbpB5dMkRPGM2R0a5BZBmcfc7k5vNrFfEju7me5A33OiOJvfWR5pQ==
+	t=1796810236;
+	b=3hBA/bFNTaAmp12IjSP4lwKLUX7pZwFdWPJ265nPgooupmOzUSkJXbyowAAzTByAgQ/x
+	 g2RxPkUdaRZ0wfBPeyLmHB1bB+4nbbDJvaekMbY9I+OFiot3p0TnN5FaQxUy5eCpvLsfb
+	 gIWSMBN8glF/C2vzUakP5bViqfovEfT2bpcOikeeCAXQFqq/nZvWKWHveMivH8Kr2Ylgz
+	 12SDwDizD5dL181Zc+bpKTVqHD6vEm7PsOO+eYJAB2bwflSOjNDd1Cmm6pvpB6SDxOtxQ
+	 3g2gRswttHVmVI3kVzAFZOr+4TT4wBpbGHGMGXh00KkKpfyEPe8ZttkR4iKEkmQSKQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810106;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
-	b=1Q7XGy/audHeAAtltw3tpshpytR2nTloIfc98R5yFL2UNza0zxcTnRf0uDC8TF/miilH
-	 jnb0f8J4laRL7lJ9+VPhrkhiIiVTRdMuI4xKFOD9N9tQzT/goMJaZ9hRa2gKA/AALoTZP
-	 WS6omvfFVKdDuhz9byFXal8HrRTFjlSVwTIqY81uMRQObJmZwMA5YEYdXgPZJap1dYwHq
-	 Sub9I8Pm+SC/fTrzWOMGmZVHCWw4mypw2wCPLUxNRcFTsbl5phddvy2AKYgeusppOrUjM
-	 ExRYDgWY/DIkxyuaAYdRWtCwUsEFVXbox2p5lDWZw/rjVtDRUEjUCpgDg3j3RajgzJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810236;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EsetResult:X-EsetId;
+	bh=e7WZYe2iuNbBn7ufzZ/xx3p3vvVHPjuojloRuE98ock=;
+	b=4XAbfNeVcYXS/WU4w+q9zsBukd/M1s14v68Cv9yik0iiG1gid+nLPCWjhmZxXbOlQX9T
+	 kLOCV4R5VTQHI3itIVRr+B+8Uu4gvkGvaWtfDe+2tfX+zcWdc+CTmW9FGrAuqpGbCQGbJ
+	 /EnMCZ6vb/JwO6qUm+oBmL20GSRyXeum3Pk7orF418W8nfgb1lV2YFjRRDh2gGCcrrTSg
+	 Eux2D7zoEiB1IPSbnU+B0mLwmSUvEOW6iEIH/P0THxL0urd9Fm0wkdwp/bM8mqNuLRgLw
+	 7oAG87MwtqkitotATZ/KKpAJWztWwXJsh5JaSHn0bdRqIrfJVOu0pKJoOaCbBFROfDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=DlcTUzJ+;
-	arc=none smtp.remote-ip=54.240.8.53
-Received: from a8-53.smtp-out.amazonses.com (a8-53.smtp-out.amazonses.com [54.240.8.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=actia.se;
+	spf=pass smtp.mailfrom=actia.se;
+	arc=none smtp.remote-ip=212.181.117.226
+Received: from mail.actia.se (mail.actia.se [212.181.117.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AF2606A32D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 09:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AF2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=DlcTUzJ+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810105;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
-	b=DlcTUzJ+/YfdaUqtMbPuRBg3S79a6kZGethW5zNnjwghctD2tdh5jl9Cmwsu+++g
-	d7kXKTBgfT977Dm6MJ6q2eVOLYxVwsGscaWbKYP+TPK25BYYFfJHc3cUZKjSY1X+NmJ
-	B9uitCi4NlR3T6B6Ak1zh1Hg9+RARKkhBZlrvqBk=
-From: Customer Billing <support@mslogicmx.net>
-To: linux-usb@vger.kernel.org
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8C=E2=80=8D?=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E99606A31D;
+	Wed,  9 Dec 2026 09:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=actia.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=actia.se
+Received: from [10.12.12.95] (10.12.12.95) by S185ANL.actianordic.se
+ (10.12.31.116) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 10:57:07 +0100
+Message-ID: <e0f70952-596b-4317-b31e-94f0055eb441@actia.se>
+Date: Wed, 9 Dec 2026 10:57:07 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -53,22 +45,78 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a3a60a9-b9ca0432-5329-4eb5-a9a6-5597332504f4-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 09:55:05 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.53
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] usbip: Stop tracking work context in event_handler()
+To: Shuah Khan <skhan@linuxfoundation.org>, John Ernberg <j@j-ernberg.se>,
+	Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nobuo Iwata
+	<nobuo.iwata@fujixerox.co.jp>, <linux-usb@vger.kernel.org>,
+	<stable@vger.kernel.org>, Wiliam Puranen <wiliam.puranen@actia.se>, "Michael
+ Grzeschik" <grzeschik@puzzle.ch>
+References: <20261208212209.3537871-1-j@j-ernberg.se>
+ <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
+Content-Language: en-US
+From: John Ernberg <john.ernberg@actia.se>
+In-Reply-To: <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: S185ANL.actianordic.se (10.12.31.116) To
+ S185ANL.actianordic.se (10.12.31.116)
+X-EsetResult: clean, is OK
+X-EsetId: 37303A29379CA95B637066
 
-Hello,
+Hi Shuah,
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
+On 08/12/2026 22:38, Shuah Khan wrote:
+> On 12/8/26 14:22, John Ernberg wrote:
+>> From: John Ernberg <john.ernberg@actia.se>
+>>
+>> From: Wiliam Puranen <wiliam.puranen@actia.se>
+>>
+>> The work queue used by usbip is not pinned to a specific context.
+>>
+>> When usbip_in_eh() evaluates if the call comes from the event handler
+>> it doesn't actually check if the call comes from the event handler but
+>> if the call comes from the same context as the event handler was first
+>> called from.
+>>
+>> This can result in "sticky" devices on the client side, due to the
+>> teardown path in stub_disconnect() being lied to, and thus skipping
+>> the teardown when it shouldn't, or vice versa.
+>>
+>> Fixes: bb7871ad99ea ("usbip: event handler as one thread")
+>> Cc: stable@vger.kernel.org # v4.6+
+>> Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
+>> Signed-off-by: John Ernberg <john.ernberg@actia.se>
+>> Signed-off-by: John Ernberg <j@j-ernberg.se>
+>> Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
+>>
+>> ---
+>>
+>> Fixes an issue we've seen in our CI where USB devices remain in the 
+>> client
+>> after the server side has been suspended, even after the USB device 
+>> having
+>> been removed from the server.
+>>
+>> AI was used to help us track down the issue and fix drafting. All 
+>> testing,
+>> verification, and final patch was done by humans.
+> 
+> Did you test for regressions if any in a normal use-cases or was the 
+> testing
+> specific to the issue when the server side was suspended?
+> 
 
-Please sign in to your AWS console to settle the balance:
+I asked Wiliam who did most of the work on this patch (he can't send 
+plain-text e-mail yet).
 
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+We've extensively tested the device removal path before and after fix 
+and have not noticed any negative side-effects from this patch.
 
-Kind regards,
-Customer Billing Team=E2=80=8D=E2=80=8C
+We've also not seen any negative side-effects in normal runtime in our 
+systems since we introduced this patch internally in June/July.
+
+Best regards // John Ernberg
+
