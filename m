@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827674;
-	b=Cy2lGXuzU0HI27tEBrkdWLJS8Py56IAQRZpVw5mXLCYXWHQXwMCOGCIefmFwXK2UzUUX
-	 aCuGc/WLPs8XdCL35LIvXgmdNr1ghcsk2Q/OXfHiEuOmZI7jm64jcC+WxH4f1ez+GjBiq
-	 RiV9G3T4m+dw603SYJYifE9w9wuumY2+L0OOwxVKdROn2r/4jHii+LiMx9z6Qp9lH14WJ
-	 Lb+KHHVrNoP2UwbE3K8In7SEjJHalv7YaK19w7uNsyqJXHFYOzFG1iH8qvC++6H/iZOy0
-	 eama92JdeRoqVgrdOrFI/OD6zcX6rrq0YZ7m+DmrX4Tkdk/PGQL4UNTmiCiqJ3P0Prw==
+	t=1796827691;
+	b=kVQRSEXp6FzJ5bBYzVucqv4QkYCChRJm1ZCpz9TZKhsYfFktIUs4ND/qB2LjBDe72paU
+	 V/adiK8ftsRam5FudgY7AXOe2A3yOkAmxquLSdabpBFZqPDmzqp8KKbrfdML7dZfrIKFS
+	 04ywjnmeVNH6GCoNzNLRFjMjzfrt0YB3j7YXZ74wyAhQK1PtruzGeo69p/1knMFJwZY4W
+	 t4yCHVe2YGK20WS3pdN83qh/ffcQnJ3k9NxcIFuK4rklGjGHYN9xH6h3lcxWOeZOS0u6v
+	 bccXKERqGI828ewoM+kSQTbPquHsfkCDdKVl3Co03xUdp1lW7fj+M3iqAQWEwF9SHzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827674;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NDry2U0o3OOlv+AaUh1YYZcdv24QygnanZZdTHtjOYQ=;
-	b=YWejYchKdX5lGu3EXCLhlBYv80ujGCG5pwUe77BgxWRnNdCkffKSCWV5bLP3td18IYDm
-	 L2IfN34f1DCdLB9DSQfmU+5SeoQ3UkcokGeFVZ4yMmjwJt6jGsyHQS9bRrtk79Yahu+FB
-	 oWrPZ6VaQdoBLNnZbc3D6qInZzmWORlLaxYbj7szmFZ2fFjAbX7/raNpLUeUCJadBxoRJ
-	 7Bn+lcF8xGfazk3GkjkrP2urnFWxgQZnrxLhyiFlKypzhcNKyC66cfnXddB/Z9yBqgglX
-	 FYL2ireyGPif8DJ15onCethNCl6UNWHVJIMEwKXvc+a2gdnIH4hhbErBwpOxu//BMpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827691;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=Dm9Iwi7ABcJ3Tgx1A3YLk1OM8MwJO9fN+H56gpO3qy8=;
+	b=4S5uKJ9A4e257x7NE1q1ExYl5pDtaBznW25t7YJTgJ1ZksAHztaXxQtfppRiT5wIAxyh
+	 3Yptu6zevSYvbhyTSbkLreT9FLeVHUxp+rSi9n7yaFMV6p6EFI+SIP0UjQDTN4SalxP88
+	 1sLB7KhScQ0HL7oMQjE9ReU3plhbDa+SFa1IZWLVbUuCBwiSb4MgrG2O3B4Q2D/+/SBMP
+	 S+ljhxtG4+CdDS71wExQnowU7xxAKJ/KEmH5j6WByMG7IFDYyI9T3Xy0sevAfBf5GkNdD
+	 qLGL+6LCiFMC40DQkmUYuR9Z7GGH73nuI7TH4cQ49XnfNBsWO1vmV5dhi62aXAkG5cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNq1FAFA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bojanowski.me;
+	spf=pass smtp.mailfrom=bojanowski.me;
+	dkim=pass header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=r2BkwJlG;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DAB606A338;
-	Wed,  9 Dec 2026 14:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F38606A32D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 14:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F38606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bojanowski.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bojanowski.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNq1FAFA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592501F0092B;
-	Wed,  9 Dec 2026 14:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827674;
-	bh=NDry2U0o3OOlv+AaUh1YYZcdv24QygnanZZdTHtjOYQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KNq1FAFAOV3P4ybqxjfVaQe2r+fc40AbBJ0jwiPU+BFRl2bVZ7wjUTnpZIvUSDzB8
-	 /t/j+bE66mDtEvuiv/hWSWqOTQ0mqvdNZgmYxFdOQIWS6+8zFi7jdn7he4KmQVCd9I
-	 5gpxopE5SOifs1bBKzMACJyLHSXePU6DAUSfhQIrGEDSd1WakUaOaAtS/2McVUQgCe
-	 87FI4ethSMIXt9+6eIe0zzpW2RXNWV9hbC++6yOr0wecTquLDqe2n1NYfIwGLdzipJ
-	 qG04k0zuULLAX9Z3XB1/MHMFZbsecvNruUF2ReSxHPj+4h/Pd/jWSN0zEBbaUAiOfh
-	 9ELjA+VxiFylg==
-Message-ID: <sashiko-outbox-258967@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/7] usb: dwc3: qcom: Keep wakeup IRQ enable/disable
- balanced on failed resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209142152.3389756-2-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
- <20261209142152.3389756-2-faisal.hassan@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=r2BkwJlG
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jkzGZ4RV0zMllX;
+	Wed, 09 Dec 2026 15:48:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bojanowski.me;
+	s=MBO0001; t=1796827686;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Dm9Iwi7ABcJ3Tgx1A3YLk1OM8MwJO9fN+H56gpO3qy8=;
+	b=r2BkwJlGdaOCUHQLI9tb5Ja9vg2w4vO8TECcWGAyMi0yRLzwkv5oMKSzmOZoEbtT5Gz8fO
+	b3QiPHzSQXZ0zHtL2IEuPmd00CRW7ZVbiyqK7FbYL7tylbj4a0lW4YAVBRcMVclZh5l69A
+	T++0y9Ikx8xVPm9USUoqyw2yawH59Jl/KQ8123bwfuy8q5OwfRjirGCvkfca5FkiXhknpd
+	bwOaqlM227fbHNZWSaVoWfzWuppHZDoWkURry0/O3t8oUeXKl5Es5+mQusHaMxULab57fc
+	R9IIqSUfUNFHCuvrtwZ1LWw4t+92D4Wf+jd1sUXYRkPwgGkciR8WfeF4wu7c4A==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of tomasz@bojanowski.me designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=tomasz@bojanowski.me
+From: Tomasz Bojanowski <tomasz@bojanowski.me>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: Re: usb: port: peering by location fails for all ports of an onboard hub (MSI MS-7E61)
+Date: Wed,  9 Dec 2026 15:48:05 +0100
+Message-ID: <20261209144805.15248-1-tomasz@bojanowski.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026120941-copartner-disfigure-c658@gregkh>
+References: <20261208225636.12452-1-tomasz@bojanowski.me> <2026120941-copartner-disfigure-c658@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,54 +74,18 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:47:53 +0000
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jkzGZ4RV0zMllX
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] usb: dwc3: qcom: commit message contradicts dwc3_qcom_suspend()
-- [Low] usb: dwc3: qcom: missing Fixes trailer for a4333c3a6ba9
---
+On Wed, Dec 09, 2026 at 08:39:33 +0900, Greg Kroah-Hartman wrote:
+> Then the ACPI tables need to get fixed in the bios.  Have you reported
+> this bug to the vendor to get it resolved?
 
-commit 1ca8f30c7fe29a3f93dcb71571d91852c83f0310
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Yes, I filed it with MSI support right after sending this, with the
+acpidump attached.
 
-> usb: dwc3: qcom: Keep wakeup IRQ enable/disable balanced on failed resume
->
-> dwc3_qcom_resume() disables the wakeup interrupts before enabling the
-> clocks. If clk_bulk_prepare_enable() fails, it returns with them
-> disabled. The next suspend returns early on is_suspended without
-> re-enabling them, and the next resume disables them again, so every
-> failed resume leaves the disable depth one level deeper and host-mode
-> wakeup is lost for good.
->
-> Re-enabling them on the error path is not safe either: the
-> level-triggered ss_phy interrupt can stay asserted, and the handler
-> can't make progress while the controller is not resumed, so it would
-> fire continuously.
->
-> Track whether the wakeup interrupts are armed and make enabling and
-> disabling them idempotent. A failed resume now leaves them disarmed and
-> balanced, and the next suspend arms them again.
+> Fix it in the firmware please, as that's obviously wrong.
 
-[Severity: Low]
-Does the next suspend after a failed resume actually arm the wakeup
-interrupts again?
+Understood, thanks for looking at it.
 
-When clk_bulk_prepare_enable() fails in dwc3_qcom_resume(),
-qcom->is_suspended remains true.  The next dwc3_qcom_suspend() returns
-early on is_suspended before reaching dwc3_qcom_enable_interrupts(), so
-the interrupts stay disarmed until a later resume succeeds.
-
-> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
-> Reviewed-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-
-[Severity: Low]
-This fixes a bug in dwc3_qcom_resume() present since the glue driver was
-added.  Should this include:
-
-  Fixes: a4333c3a6ba9 ("usb: dwc3: Add Qualcomm DWC3 glue driver")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142152.3389=
-756-1-faisal.hassan@oss.qualcomm.com?part=3D1
+Tomasz
