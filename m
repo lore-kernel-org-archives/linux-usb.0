@@ -1,68 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819466;
-	b=5cDIW6WOwGXB3HbCtzerHdh2HdSgA5dP2nP0grQlUo5VJf6Gmp5BxrjOcqQ+KYbQZVQZ
-	 5CwaO+AnGcwv18IUNgE4ueeMRe43biLmyweBVX+E1lMthSEVp3elHICTaQ3pdyRQux9sA
-	 KlcVFbI31hy6VdVLEe+IQ7dIYq8YSmkm5TXxSpWU4O7bz5e85xprlAPU3I0R6E+JYTMF3
-	 FXN5PpRVagg/4BW20uti2SX01IhG6PF2ZURrP+YOccXlCf2AP9M55pbJrmZu2gOYTlX+4
-	 r4hQDbxu74iEsshNEOUknrg0EflafnIvvjlOwB4uRfsjd+nOv0Sx3dN4MBvQjjENYzQ==
+	t=1796820062;
+	b=L00g7u/ydV50+/gfDGb5Tzxl7ZEomlThmUa7b+I2/+1pVEqELeNgAAGs7jbhDXhFOI05
+	 FuHwR5iXLQhM6aeLHgFE5yxNurbIFKBlQW7LYnha6fdyC1YVgiOxuF6NyKu5MugZvhnT7
+	 QXMxx4LAUS/M+CcdscJ9L8hKUrj2uthlaQplv/YsWzS2CWHiHt7iuXDitX+gsQfv6DxEd
+	 4MGYx8Ia6kj5fA9sXns7bhy1Ng3Ag4g7tqt1exdLMQPJeAj8mEKiVIkRgONFo7/v5vRkl
+	 1zVs+dFkbYZi3/o7LAmG32lOrBKqYXJjWTbiVcAmPgh88utApWS2Et8EPrFMQzde1Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820062;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qNy3hhTp9df5OcjUqj4RKCmxdy5P2PVeZiOpfcbP8/g=;
-	b=C3atQ89pOsHVIyssznPL9hKzgFLQlkVS85Tv9goMGMqNgFCLk3gHoDapWM5/iPv8T9iq
-	 FWtjM0Cx3bDgNAhmtQ46mobI24L3WYL1OQVEPw+XqweaNNziqSIKsyWunmfGuReo3eime
-	 E8hfrxv4Xk6P6FHpSN2QMHngeCmPFT3ozN+7OF04AMkZdBStt5HauLPMpcBd49+XamzIb
-	 sSDM7gwZDeCMGf65yNHzqsRGv+xu6JJw5B9ZzwFC4HK+bf0ja4xePc9D+YhTvAqogjKgu
-	 kGpywYzmyP+1dS+Y+r3LWGuBBbMO51rAQPvcL9BqCno+QrXkkk7h8DPlcleZ1M4x+Gg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+	b=dg5mSWE8M0XXCAkUGr88Y8DU9vpqccuUhGhcxOYinvERVGcMmXoBCZki7oInvQJenG43
+	 j+VaiPTSTYEEuc7RjAsLhZi34uOpaSWoTC92Y0+K/b3Obh+9Yh9NELs290INK+YwGjJqv
+	 NVawsLFWzUI/t5Nr3ka9ySG1p8S1kww9OpW3/Y7IW5jiBNEK81u1nj02yCKG0PViij5uX
+	 o6TZX8Gi4ylBqf+xwgKyMOJT/bPXFRnLVVi5uMMeHj3zCCgkHMBB9HVXtClZMQHZVkOoE
+	 4bg97EDfwe6C4QMCJ3YIT5KzvybloTZRA0sz9XGHWleFxKwcH0mi29znT51oiAuNPTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gHho1yhN;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685BE606A32D;
-	Wed,  9 Dec 2026 12:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685BE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0A4606A335;
+	Wed,  9 Dec 2026 12:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0A4606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gHho1yhN
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796819466; x=1828355466;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qNy3hhTp9df5OcjUqj4RKCmxdy5P2PVeZiOpfcbP8/g=;
-  b=gHho1yhNXooDReHwo3yuppcjSWwYND4ECxqXXT9a8NqMaSK2Qs4VkAg8
-   qXe/qKVFAwlwspgtYOuUa43maIQVVloKyB1buadIYPB+fiQmKf13luVa2
-   0gYtOS03qtEAJqPE3XZ1zsue5O9EXtVRJ393RaUpZo22bjR7YtAOyJAyC
-   swFMgCZCsVnDRSsYQetPigk0f8skJrU3Y397IHUa1gxO3ZUWJzc+n9Zrj
-   od1iobmEZOOmmf8ibpDMKb3EZz4XU8XROOkwMab7EqtcNcdkIJ/0zb05q
-   7TDOvNO20aYgNUaggrNnPbuz9edFkUMD8IXdCbGLvzDxOFvLmfSDsirnb
-   A==;
-X-CSE-ConnectionGUID: Gzn2StgCT9mGzz8mBD0New==
-X-CSE-MsgGUID: 2jIZ3LRVTv2DQdNf6DriPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5715859"
+  t=1796820062; x=1828356062;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+  b=ZVxeuf0fsfPrEOx73hweujLBbj1nH1usmW9cU7qqCRdOXuwGGvJSYSjY
+   3Krb62wR2UIZHGaIvKWEioZ5PR6g5eRyoaOIDtsMkAg2zSeDgdwWP2XTA
+   dZOl/cFUe2DKl0iny4CXrDoCErCv1SigU3KG3KU0S14XhNvmI6Z2RNiKf
+   LhO0OMyOgP9/D0CfznCAxG4mHjRbVS+V0+QrZn8uiJy9i3NpFlp1VAutu
+   N3G7GplNNJ+pDpvqtBEuYciMwb5GeHRnhdOj/QiPbk23BFV3iAsNYyXQG
+   sdvnMQ36I9iNtJsd4o9sw2TVfqzDWuBerh6N8S52vpFJ+LLTu6clEzi+x
+   g==;
+X-CSE-ConnectionGUID: DcKNKmSRTFyMX3dDLtA8og==
+X-CSE-MsgGUID: mBGqqAYoS4mDzvZDUEJBLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5712541"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5715859"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:31:05 -0800
-X-CSE-ConnectionGUID: waxHStNqTPKGbGZnEhtAJw==
-X-CSE-MsgGUID: b8oTLxxPTrmIHHwwrLIJgQ==
+   d="scan'208";a="5712541"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:41:01 -0800
+X-CSE-ConnectionGUID: HJ0cWzaJQAi+08XEKvVruA==
+X-CSE-MsgGUID: gxSQtPr/R6y1eW7rSDb2BQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15033280"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO [10.245.245.99]) ([10.245.245.99])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:31:03 -0800
-Message-ID: <ac1dba6a-c321-43c7-8610-9153ee01a2ff@linux.intel.com>
-Date: Wed, 9 Dec 2026 14:31:00 +0200
+   d="scan'208";a="15050715"
+Received: from aborzesz-mobl3.igk.intel.com ([10.237.140.18])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:40:59 -0800
+Message-ID: <dcac520d941e3771427efa6c7e65c1d92d3d2b84.camel@linux.intel.com>
+Subject: Re: [PATCH 0/3] net/9p: Add 9P transport over USB4STREAM
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Dominique Martinet <asmadeus@codewreck.org>, Mika Westerberg
+	 <mika.westerberg@linux.intel.com>
+Cc: ericvh@kernel.org, lucho@ionkov.net, andreas.noever@gmail.com, 
+	YehezkelShB@gmail.com, corbet@lwn.net, linux-usb@vger.kernel.org, 
+	v9fs@lists.linux.dev, linux-doc@vger.kernel.org, linux_oss@crudebyte.com
+Date: Wed, 09 Dec 2026 13:40:56 +0100
+In-Reply-To: <avMeVSDYT9p9PHz4@codewreck.org>
+References: <20260924162333.147033-1-alan.borzeszkowski@linux.intel.com>
+	 <auKzZIyFW2CTci1b@codewreck.org>
+	 <bc1ec916278d94116bd9b60e40b549612e3ff3a4.camel@linux.intel.com>
+	 <20261109165236.GW176724@black.igk.intel.com>
+	 <avMeVSDYT9p9PHz4@codewreck.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,61 +88,42 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] usb: pci-quirks: Reset stubborn xHCI controllers
-To: Michal Pecio <michal.pecio@gmail.com>,
- Mathias Nyman <mathias.nyman@intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Paul Menzel <pmenzel@molgen.mpg.de>, Wen Xiong <wenxiong@linux.ibm.com>
-Cc: linux-usb@vger.kernel.org, linux-pci@vger.kernel.org
-References: <20261203194530.5d382b9e.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261203194530.5d382b9e.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/3/26 20:45, Michal Pecio wrote:
-> TUSB7340 has been reported to get stuck and refuse to halt after
-> kexec; at least in one case problems turned out to begin already
-> in xhci_shutdown() routine before kexec. Issuing a PCI function
-> reset to the chip was reported to restore operation.
-> 
-> I obtained a PCIe card with TUSB7340 and found that problems are
-> not limited to kexec - ordinary reboot also triggers halt error
-> (seen over netconsole) if a busy device like keyboard (opened by
-> the kernel's VT) or a network interface (brought up) is present.
-> Some chips don't seem to appreciate halting mid-operation.
-> 
-> The issue is also triggered by my BIOS if a keyboard is connected.
-> The BIOS doesn't halt xHCI chips used for legacy USB support at
-> all (USBSTS shows EINT | PCD), and when the booting kernel tries
-> to halt a TUSB7340, the chip locks up as usual.
-> 
-> All chips also get IOMMU faults on USB port connection if I patch
-> quirk_usb_handoff_xhci() not to halt them after the handoff and
-> blacklist xhci-hcd, but faulting addresses belong to a reserved
-> area so that's OK, at least in my BIOS. Good luck.
-> 
-> All things considered, it seems that when an xHCI chip is in the
-> "running" state (power-on default is "halted") and it refuses to
-> stop, it's better to take this seriously and give it a good kick.
-> This allows my TUSB7340 to work even after being used by BIOS:
+Hi,
 
-Does a host controller reset (write xHC HCRST bit) work here instead
-of pci_reset_function(pdev)?
+On Tue, 2026-11-10 at 22:38 +0900, Dominique Martinet wrote:
+> Mika Westerberg wrote on Mon, Nov 09, 2026 at 05:52:36PM +0100:
+> > > In case of one-shot backup, I think my drag&drop scenario from
+> > > cover-
+> > > letter fits it well. Assuming single thread copy, both transports
+> > > achieve similar results, but with busy-poll enabled,
+> > > trans=3Dthunderbolt
+> > > cuts about 1/3rd of copy time:
+> > > Copy from 9P client to a server, using trans=3Dfd, takes 22m29s
+> > > while
+> > > trans=3Dthunderbolt + busy-poll takes 14m50s (~1.5x faster).
+> > > Reverse direction, same improvement: reducing copy time from
+> > > 41m07s to
+> > > 26m56s. All done on default msize.
+> >=20
+> > That sounds like a good reason to include it IMHO. Also I like the
+> > simplicity - no need to run a separate descriptor feeding process
+> > :)
+>=20
+> I'm sorry but I'm just not convinced it's useful enough to warrant
+> the
+> effort to review this from my point of view given my lack of time for
+> linux work:
+> - most of the speed benefit comes from busy-poll, can't this be made
+> to
+> work for all fd consumers somehow? (it could be an ioctl before
+> passing
+> the fd to the mount call, or it could reuse e.g. the existing NAPI
+> config with network over usb4stream if that's more practical; in
+> particular I recall some drivers supporting a hybrid mode that'd
+> busy-poll for x ns/ms then fall back to waiting for the irq, that'd
+> get
+> you the best of both worlds as a sane default)
 
-pci_reset_function() feels like a big sledgehammer. It may undo xHC
-firmware loading done by BIOS, or clear out any of the previous xHC
-quirks done here in pci-quirks.c
-
-If nothing else helps then I guess pci_reset_function() is the way
-to go, but it should be limited to the TUSB7340 host only.
-
-There is already a quirk for PCI_DEVICE_ID_TI_TUSB73X0 in this function
-as it has issues with the BIOS->OS handover bits, so something is
-off with this host.
-
-Thanks
-Mathihas
-
+Point taken. I will work on another version that focuses on trans_fd
+only.
