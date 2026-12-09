@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796832414;
-	b=ugQeiA72Nz/KwfujsBGcFRi5TjA0Kb74oQ8DpjsMQKL9o0UCGhRkxOpheokBSCcFsy9J
-	 OaDvNny9d8dCa1gF4Ol/ZDbETYFHK4lv+Zx+PHJiRbFmOG6MD3P3bW5t2a+DvrDIutdTi
-	 +s6Nk3gyNblCSdCZC4KFPYHl/6Bs419ORwRtFNHLC8cAaQRKkWViGjOETAJfwMAeU0YCM
-	 wc8Ndpec1L1wqzOO+pYaPW7fyr9Hz8xfdVz5eJ1oqs7xCrysoUFoRtVWnqwp/evjWGrpu
-	 PCsN0FN3A4heRBtO70l6ur0n0ZnMDy681aIp8j8lz6SNNypCI0/FLBGFq/luNQzWGmg==
+	b=LrroQookIubnwiSNHTXO1vlM1st4mKsE0WKGtKYrCx5pdtiQuYe9jRY+i1KDm6zeGdG5
+	 wIs+a2+0359fbVyuPNb1zbOFr47qXyF+fTwpg8NTHoXXmac3u5RfJ5Wyal3awDsz3tc1p
+	 ui0BUdLhZIlzFeR5y/PgbxORtIS2NFWl2OLi5Owa2cDLXt54uHYFrDnMFKo6nfDCN9/pG
+	 w/DurSwgUjK60aibrW4ZajwyRej/BAZxJ7VAnv2Jjs8r3MA6r0s+otVsjvdjO5lxIzso9
+	 P7+HjVcPvfPXxx8tPhc3+fOCEjZQnQj+zzTB1K0Kfm9a66ifdqJ6pZ6CkkgOZrHJmJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796832414;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jyZqnvvPTLmjGtyuZ0x+hDUDmZsSZ1L5sp3A98HVZeI=;
-	b=LVB1wfs9jguz2v6pIo0otpVVYGdyHxQl4nyGEeUpu7FKSacDMYZ+mO7rqxvAL0ECh1JI
-	 5ksKiCta9ZwakpUG1C7E1PR4yqbDDnCNnduapPy4YxUvOMXT7DEWEgrWxKHPyyg0ydr8n
-	 C2aXx/arXu34GAKpSThD190mGSv+9aRuHqrldAlqWDs18DerRhUhmT9B1WpJS2+tBJT96
-	 ibvOTAAYN2/2VsN3duRQydCLyhoFmfKant2fGKtUpPhGtW00X1RWm4xhGnZvK9TSsUjgu
-	 cEnjvdsjwqJJ3BSMSSYEX6jus9JeeAtQuceTDLHlJIExMPex4IyZMAsGIeAizuuVcnQ==
+	bh=Lldz1o65rQxIhDEjWM11UBO75urgcH2jn/fTsxGne4Y=;
+	b=O3NBhEdGmmEMjt2pw0DakBojzHTsWLWJgE1vEtfU8aI35TOJ/iaHXtVibHd1qfDEzWDd
+	 dmOxANzl79Qf4ng0U8lLbC+DULqGrFfZfXfMfinpnpapUv21Jodyex2B1y92ZIpy8Xm09
+	 5FZj6W89Asi8q31cxLtZP1F1dHUb1orZV5D/5aLtiAtPyIZwk6owJYybXTPdAMygPxnSA
+	 Q0SFC03bK3qPeC6aEPPA4biIZGyPEyVvn/7wDv9IayvYam0rCc30N10X0FSBLgC5tRmad
+	 BuS0t7QGMGpr59tLumfsYMDR5I4/YF+G+TZ609AI3B/W/4Bs3bEo7Ua2YDnOEpHIohQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5Xx0vi7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlx9HB0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C12606A688
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 16:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D47E606A686
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 16:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5Xx0vi7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA1C1F00A04;
-	Wed,  9 Dec 2026 16:06:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlx9HB0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494FF1F0092B;
+	Wed,  9 Dec 2026 16:06:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832413;
-	bh=jyZqnvvPTLmjGtyuZ0x+hDUDmZsSZ1L5sp3A98HVZeI=;
+	s=k20260515; t=1796832414;
+	bh=Lldz1o65rQxIhDEjWM11UBO75urgcH2jn/fTsxGne4Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S5Xx0vi7J97RqWHtHQxS6a76DKtKDPxQwhI5ACgKjm2SzKgx7FGzodv8zWwGT+EUE
-	 52IRac//qd+BGd2qOnojAZtRBSC2i3Z8WzokSQ3GFGfOiER+CKblNrzWuJSiycz/5d
-	 QcGYksvymgEK+DKzFkd6dbQL/nYi4sDcCn2VVnxmUVsKXKKgDzGUMUxQqm5QEeNO0h
-	 h2iRAeJVqfulap0CvyoT/0UfRwv0i/3Sk7YRgYGEwra2T8+dU3bQpJvpYoTQDr/X0V
-	 pyGp0YhUtP4O2fdrGzgIcJNZ4o+mj/2Idwm2fDeA37gn2XOaQ1kqBMLG8kH7HXyvjm
-	 YqgqEDBs2VyYA==
-Message-ID: <sashiko-outbox-259139@kernel.org>
+	b=mlx9HB0CQLcbcDpEHWOGLsG7kB8M3HEF/9z2g9sVbeFnPy5cTHDKhlpWxdg2xD5vp
+	 JOqXkoXT2iN3BBzNWnCcbxmVLcnOSeoEggMZR6OpcEQYWAsW8x+AAbk1m6sdP/xDfH
+	 4Ij4HTz6yTDseNQ4G3f9MkukbOQj5dNSZZCb/0tNiCVorgnwR7O1vNMnSzQ78NnBcV
+	 8B7nbFN8ae0lVyw6QZYuNkZ0WuRSC9UDpjNhNDMt2+XX4hSHcnFwzV14eQRnOn6ieV
+	 sKjsssoKnKmhVptnaLR7E2DDoj5ByDi8m8lm+hXl5toGzeFuiJm4AIs3po00usqrca
+	 4GB4oDLggdNTg==
+Message-ID: <sashiko-outbox-259140@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 12/14] usb: dwc2: restore peripheral mode on
- low-level enable
+Subject: Re: [PATCH v8 00/14] usb: dwc2: fix low power issues found on
+ stm32mp1
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-12-d8faa41e00f2@foss.st.com>
+In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 References: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
- <20261209-dwc2-low-power-fixes-stm32-v8-12-d8faa41e00f2@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -63,156 +62,27 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 09 Dec 2026 16:06:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: dwc2: TOCTOU race between dwc2_drd_resume() and role
-  switch updates
-- [Medium] usb: dwc2: dwc2_resume() skips mode restore if
-  phy_off_for_suspend is false
-- [Medium] usb: dwc2: unlocked dwc2_in_power_down() check races IRQ
-  power-down exit
---
+Sashiko has finished reviewing this 14-patch series:
 
-commit b83a1fee272acb0ee526c3c6d692465bb9efae46
-Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+- Patches 1, 3, 4, 6, 7, 11, and 14: no issues found.
+- Patch 2 ("usb: dwc2: drd: restore overrides when no role is se..."): 1
+  potential issue (1 Medium)
+- Patch 5 ("usb: dwc2: hcd: fix possible successive vbus supply..."): 1
+  potential issue (1 Medium)
+- Patch 8 ("usb: dwc2: fix resume with retained internal power-down"): 3
+  potential issues (1 High, 2 Medium)
+- Patch 9 ("usb: dwc2: fix recovery after PM domain off"): 7 potential
+  issues (1 High, 6 Medium)
+- Patch 10 ("usb: dwc2: clean up old role on mode change during s..."):
+  6 potential issues (6 Medium)
+- Patch 12 ("usb: dwc2: restore peripheral mode on low-level enable"): 3
+  potential issues (3 Medium)
+- Patch 13 ("usb: dwc2: platform: fix stm32mp15 detection logic p..."):
+  2 potential issues (1 Medium, 1 Low)
 
-usb: dwc2: restore peripheral mode on low-level enable
-
-This commit factors mode and role-switch session restoration into
-dwc2_resume_mode(), calls it from __dwc2_lowlevel_hw_enable() in
-peripheral mode when not in internal power-down, and skips the
-peripheral-mode call in dwc2_resume().
-
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index c08a531ef693b..a719dfce3adc2 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
-
-[ ... ]
-
-> @@ -141,6 +150,16 @@ static int __dwc2_lowlevel_hw_enable(struct dwc2_hso=
-tg *hsotg)
->  	if (ret)
->  		goto err_dis_clk;
-> =20
-> +	if (hsotg->dr_mode =3D=3D USB_DR_MODE_PERIPHERAL &&
-> +	    !dwc2_in_power_down(hsotg)) {
-> +		/*
-> +		 * Gadget code manages low-level hardware on its own. Restore
-> +		 * the mode and role switch session after register loss while
-> +		 * it was disabled.
-> +		 */
-> +		dwc2_resume_mode(hsotg);
-> +	}
-
-[Severity: Medium]
-Can calling dwc2_drd_resume() from __dwc2_lowlevel_hw_enable() race with
-a concurrent usb_role_switch_set_role() and overwrite GOTGCTL with a
-stale role?
-
-During gadget bind, dwc2_hsotg_udc_start() calls dwc2_lowlevel_hw_enable()
-without holding sw->lock or hsotg->lock.  Inside dwc2_drd_resume(),
-usb_role_switch_get_role() drops sw->lock before returning, leaving a
-window before hsotg->lock is acquired:
-
-CPU0                              CPU1
-dwc2_hsotg_udc_start()
-  dwc2_lowlevel_hw_enable()
-    dwc2_drd_resume()
-      usb_role_switch_get_role()
-        role =3D USB_ROLE_NONE
-        mutex_unlock(&sw->lock)
-                                  usb_role_switch_set_role(...)
-                                    mutex_lock(&sw->lock)
-                                    dwc2_drd_role_sw_set()
-                                      dwc2_ovr_bvalid(...)
-                                    sw->role =3D USB_ROLE_DEVICE
-                                    mutex_unlock(&sw->lock)
-      spin_lock_irqsave(&hsotg->lock)
-      dwc2_ovr_session_none()     <-- clobbers B-session override
-      spin_unlock_irqrestore(...)
-
-When gadget pullup later runs dwc2_hsotg_core_connect(), GOTGCTL_BSESVLD
-reads 0 so DCTL_SFTDISCON is never cleared and the gadget fails to
-connect until another role change occurs.  In the reverse transition,
-B-session valid stays asserted after unplug.
-
-[Severity: Medium]
-Is checking dwc2_in_power_down() and calling dwc2_resume_mode() without
-hsotg->lock safe once clocks and the PHY are re-enabled during
-dwc2_resume()?
-
-When a bound gadget retains partial power-down or hibernation across
-system suspend, resume_device_irqs() has already re-enabled hsotg->irq
-before dwc2_resume() runs.  Once __dwc2_lowlevel_hw_enable() turns clocks
-and the PHY back on, a host wakeup or reset interrupt can clear the
-clamp and switch bits before restoring GUSBCFG:
-
-CPU0                              CPU1 (<hardirq>)
-dwc2_resume()
-  __dwc2_lowlevel_hw_enable()
-    [clocks and PHY enabled]
-                                  dwc2_hsotg_irq()
-                                    spin_lock(&hsotg->lock)
-                                    dwc2_gadget_exit_partial_power_down()
-                                      clear PCGCTL_PWRCLMP | RSTPDWNMODULE
-                                      udelay(100)
-    dwc2_in_power_down() -> false
-    dwc2_force_mode()
-      gusbcfg =3D readl(GUSBCFG)
-                                      dwc2_restore_global_registers()
-                                        writel(gr->gusbcfg, GUSBCFG)
-      writel(gusbcfg | ...,
-             GUSBCFG)             <-- clobbers restored GUSBCFG
-                                    spin_unlock(&hsotg->lock)
-
-Writing back pre-restore defaults clobbers gr->gusbcfg and leaves
-TOUTCAL zero, so dwc2_resume() falsely detects register loss via
-GUSBCFG_TOUTCAL_MASK and disconnects the resumed gadget.
-
-The same race occurs during hibernation exit in dwc2_hib_restore_common(),
-where GPWRDN clamp and switch bits are cleared while the core is still in
-reset.  When role_sw is used, dwc2_drd_resume() also performs unlocked
-GINTSTS and GINTMSK writes alongside active interrupts.
-
-[ ... ]
-
-> @@ -760,12 +779,8 @@ static int __maybe_unused dwc2_resume(struct device =
-*dev)
->  		spin_unlock_irqrestore(&dwc2->lock, flags);
->  	}
-> =20
-> -	if (!dwc2->role_sw) {
-> -		/* Need to restore FORCEDEVMODE/FORCEHOSTMODE */
-> -		dwc2_force_dr_mode(dwc2);
-> -	} else {
-> -		dwc2_drd_resume(dwc2);
-> -	}
-> +	if (dwc2->dr_mode !=3D USB_DR_MODE_PERIPHERAL)
-> +		dwc2_resume_mode(dwc2);
-
-[Severity: Medium]
-Can dwc2_resume() skip mode restoration altogether in peripheral mode
-when dwc2->phy_off_for_suspend is false?
-
-In dwc2_resume(), __dwc2_lowlevel_hw_enable() only runs when
-phy_off_for_suspend is true, yet this check skips dwc2_resume_mode()
-unconditionally for USB_DR_MODE_PERIPHERAL.
-
-In dwc2_suspend(), phy_off_for_suspend is set only when is_device_mode
-or dwc2_host_can_poweroff_phy() is true.  Under
-CONFIG_USB_DWC2_PERIPHERAL=3Dy, dwc2_host_can_poweroff_phy() always
-returns false and is_device_mode reads live GINTSTS.
-
-If a bound gadget entered hibernation or partial power-down before
-system suspend on hardware where reading clamped GINTSTS returns
-GINTSTS_CURMODE_HOST set, phy_off_for_suspend remains false.
-
-If the power domain then loses register state during suspend, neither
-path restores FORCEDEVMODE or role-switch session overrides, leaving
-the gadget non-functional until rebind.  Skipping dwc2_resume_mode()
-only when __dwc2_lowlevel_hw_enable() ran would avoid this mismatch.
+Detailed reviews have been sent as separate replies to patches 2, 5,
+8-10, 12, and 13.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-dwc2-low-p=
-ower-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com?part=3D12
+ower-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com
