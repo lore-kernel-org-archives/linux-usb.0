@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796786;
-	b=zUZY5Rp11SFj+UdqE4zk/yafxnD96EGIyl82IEidO8JwZvFRAeAxLBAJdyi+dI/sp8a8
-	 Iaa+zG4GgAXcon3wMcoTWNhx7TmPOKAjWzR8OUkU17IeV0jmso1jfzx+tvMqXVi0AsbpV
-	 3uUgMU+4rCwrSF2HTOLSIL+h1mIWJu0W+upc9Svhm+wr0E89g+B7PGFcNdW7uuRXnStkn
-	 B6yc0ZcK1S2rERm6wqVn7okTDDLEsFSjKOozfwKEcVbjye8z0AHLXuTDhsVzeYC3yX4fv
-	 dHpabcC01+DNAV/Dygs2pG/v4ycCCQfYBAj+dkRXHUKSmKFlIvCA0VkYpNumpzIOf3Q==
+	t=1796797156;
+	b=p2xfJkaSZMFjhhw4T6dd+EoJTO74edqOP+WKwHu7LT83GqYxxJ70yWUN6HhbgKV46MQs
+	 t+o73OwPA1bonsxAqzyTwo0bTeJUo1Jm/hesDb2rXa+qAe4AwG2UrCzaOI3ifKvgso9JE
+	 gRG2/OYdxfykcz/XyMHOpfkOQ+92vOd17rf2k+k2kwEMAEbtXvoJUaWuyiKbTjYpr0wI7
+	 N3arKCFDAIBjXB225IcJ+/jNlVUUYkufXqhAvJpHscF8Cst3ccIv2s6wvi8jofOzMXPt7
+	 SWqQv3acIYqqXZN+MpW99z1LNc5doYYJTa9fWL0KQKgjsEZErzB2URN4dG8t3zVTMoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797156;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=INmlyvuGCeDsT+CMSal5vtuWBlJBKvzXItl0ySYJLGY=;
-	b=kIK0Wm784s71JmmRYNRbU27zXAhwSpx+BLIPXfYOUMn80pih4qTNAZXWqkUoEGkvhmSt
-	 9XKAWAH1EdtdXRyE/oz8dkTrOyUr8O5+85FlYQlGSUyska23O/0CFo91Om6gGb59cb76P
-	 9K7izDtJITr3H++rwQs4o76iTkcJjFH0gFDW8lgZLjBS+EcukL5SJqWwd/9C6p7uz6SFJ
-	 2gItShus8v/DqGhY6np9Ndf8rwOpak18FIXlz7gItt9Qfd+JvwMGvvuESQgJpC7CLrmxE
-	 +zNYxakOxJmrNSKHhf4K5DUM1IRR7UJOoL8PGuDPHpnSTSRAz5Y74oSpILVtMULZKWw==
+	 Content-Disposition:In-Reply-To;
+	bh=Dqwsc5pEHZTywcUL2+wYsLH/xyOghtCKNsb73hw4bTs=;
+	b=GtKHbmpkKqXuv8fJPV7FwK/FPwcHk+D0EnVO1FguTt0kLRdsjzCTF+SPc26uk5QgxJ6E
+	 f48r+2tfQ2juo/4LgNd7eoGbnfdzbZONwMghCytpWbooQziLsd9ixvmStELp7rGpgqfTl
+	 ZfRBaLHZDV74KEesN3+YtC08x6bAy1RcAPbPhbBFPpoLRzso+2mp2Pl2Tp2m1i51+HmHY
+	 Nz149mtypXRewRa7IM4XXHA0OU0ox19XvHKPyuVNTBvzL9usWcw/qb/afqLHoEhLVrSlO
+	 le1SbE7/HH8C8+wvv3kEYCo2sGz2yeIllTp7CePSABjOZqyBLWzPfAYVXnYb6X3qbWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a8iUwRGc;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n4HKUz5n;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0121D606A31D;
-	Wed,  9 Dec 2026 06:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0121D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A33C606A320;
+	Wed,  9 Dec 2026 06:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A33C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a8iUwRGc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n4HKUz5n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796796786; x=1828332786;
+  t=1796797156; x=1828333156;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=ZNBZHAstFMqg3crsXhjobCd1xZfroqj/U6hOc3lOfbY=;
-  b=a8iUwRGcRQJTkJpzBtm2C8HERQ4dqsMIB3fSqtgfb/jbmnNaF8ENCke+
-   ZQY0xmpIs827royNBAP/gqUdinZmpkUPvXtYiidfKI+tRv0GoWBDRWfgh
-   MF3KRI8fvm565OV8sbH4+aaKr8I0Eb4RS/kINkhVibmdsgZLFF23FxwPI
-   q5oXewsvchMPr3ZyYb2gqeJ6BjKxDE2ji/EHu0ZdfLtR4kD6hEjaT75Ng
-   5qaVbWA+mrSuQpIy5qmFlb20nxTMSDhR/PTUUwYd8NEFzdYs94bDVI8FD
-   HC1fpiOlYGNh+39N29yjs3tM9Pc6MnQY8ZlS3crC8l5Ljo6uXOMT6Ix0o
-   Q==;
-X-CSE-ConnectionGUID: szLHVS9hSLq0B+FxQVzHHQ==
-X-CSE-MsgGUID: oqPs2lXsTyu1MAsm0q3BtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="74812"
+   mime-version:in-reply-to;
+  bh=Dqwsc5pEHZTywcUL2+wYsLH/xyOghtCKNsb73hw4bTs=;
+  b=n4HKUz5nrWV2NkrmG72qalkS1ILmlTNr7ygwBs6Rz+z0g4SuQhB/586y
+   /0Ph9a9lAhcKnhGV+QrZlnFGVyH1Etqfnov+qYjeYOju7/Z8HUGwmBFWe
+   J/RKTw8d6lN1ke8VfXDHQmmQlCMUFAu5nW1DJ3OrgZcVcqz5FQhRM90TU
+   ey7TceLW0tVynmdIwy3r4PPtTJ3ZrFaMt+jomfjpTGL5F3OhmSXsKzPbc
+   SAt+WKYLOUzHrklg/FO/bSnze3pZi5k+OK+g7+hhxCZtowhdG8PGGQDBc
+   wPiY8XQvTOtcGlqDrfFPkafM+EEDhsoarUq10fSFnt/8+SoBOmwfS4qN2
+   w==;
+X-CSE-ConnectionGUID: Q7XkUEBPT3yov5UseRi0Vg==
+X-CSE-MsgGUID: ujrm9RYbR5W8NMA7F3KBlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5662669"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="74812"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:13:05 -0800
-X-CSE-ConnectionGUID: ryaJghteSyOEkhZBa1TLrQ==
-X-CSE-MsgGUID: m6KkL6hlRTau9ySNNY4vEQ==
+   d="scan'208";a="5662669"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:19:16 -0800
+X-CSE-ConnectionGUID: O8oCynj0SKO8mv2pdrlyTg==
+X-CSE-MsgGUID: e5w7uu7nTRS0EeFWSJN/tA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15323655"
+   d="scan'208";a="15142417"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 22:13:00 -0800
+  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 22:19:12 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id E962B99; Wed, 09 Dec 2026 07:12:58 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:12:58 +0100
+	id F1FB699; Wed, 09 Dec 2026 07:19:10 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:19:10 +0100
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
 To: Chunfeng Yun <chunfeng.yun@mediatek.com>
 Cc: Mika Westerberg <westeri@kernel.org>,
@@ -77,10 +77,10 @@ Cc: Mika Westerberg <westeri@kernel.org>,
 	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
-Message-ID: <20261209061258.GC210128@black.igk.intel.com>
+Subject: Re: [PATCH v4 11/14] thunderbolt: Add platform NHI driver
+Message-ID: <20261209061910.GD210128@black.igk.intel.com>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -92,149 +92,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+In-Reply-To: <20261205083342.4009278-12-chunfeng.yun@mediatek.com>
 
 Hi,
 
-On Sat, Dec 05, 2026 at 04:33:34PM +0800, Chunfeng Yun wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Sat, Dec 05, 2026 at 04:33:36PM +0800, Chunfeng Yun wrote:
+> Historically, the Thunderbolt/USB4 Native Host Interface (NHI)
+> controller has been exposed as a PCI device handled by pci.c.
+> However, some SoCs (such as MediaTek mt8901/mt8992) integrate
+> the NHI as a memory-mapped platform device described via ACPI.
 > 
-> Currently, the USB4/Thunderbolt subsystem directly depends on PCI,
-> tightly bundling the core framework with the PCIe-attached Native Host
-> Interface (NHI) driver (pci.c) and the Intel Connection Manager (icm.c)
-> into a single module (thunderbolt.o).
+> To support platform-attached NHI controllers:
 > 
-> With support for platform/SoC-attached USB4 host controllers coming in
-> (such as on ARM64 systems), the core USB4 framework should no longer
-> have a hard dependency on PCI. Furthermore, embedded or SoC systems
-> without PCIe-attached host routers should be able to omit PCIe NHI
-> support to reduce kernel footprint.
+> Introduce platform.c to register a platform driver matching
+> "ACPI0015" (ACPI). Because the primary interrupt is handled
+> generically by the NHI core, no custom struct tb_nhi_ops
+> hooks are required.
 > 
-> Decouple the PCIe NHI and ICM drivers from the core framework:
+> Support an optional dedicated wake interrupt: on integrated SoCs,
+> the MAC/PHY reside in a power domain whose clocks and power can be
+> gated during sleep, preventing the primary NHI interrupt from
+> acting as a wakeup source; so add an optional dedicated wakeup
+> interrupt which comes from the always-on power domain; it is
+> implementation specific.
 > 
-> 1. Kconfig & Makefile:
->    - Remove "depends on PCI" from CONFIG_USB4.
->    - Introduce CONFIG_USB4_PCI to build PCIe NHI and ICM support as
->      a separate module (thunderbolt_pci.ko).
-> 
-> 2. Driver Registration:
->    - Make the core thunderbolt module standalone by converting
->      tb_domain_init/exit() to postcore_initcall() and module_exit().
->    - Register the PCIe driver in thunderbolt_pci via module_pci_driver().
-> 
-> 3. Symbol Exports:
->    - Export necessary APIs required by pci and platform drivers.
-> 
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 > Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 > ---
-> v4:
-> * split .select_cm() change into new patch 08/14 in the series
-> * drop tb_bus_type, tb_switch_type, tb_domain_remove and nhi_shutdown exports
-> * add tb_domain_complete_rpm, tb_to_switch, tb_switch_has_children and tb_nhi_remove exports
+> v4: changes:
+> * Drop nhi_platform_default_ops
+> * Add struct tb_nhi_platform
+> * Drop primary irq register and handle wake irq
+> * Teardown via tb_nhi_remove
+> * Drop pm_runtime_resume in nhi_suspend
 > 
-> v3:
-> Added 'default USB4' to CONFIG_USB4_PCI in Kconfig;
-> Exported tb_xdomain_remove symbol immediately after its definition;
+> v3 changes:
+> * Added 'depends on ACPI' to CONFIG_USB4_PLATFORM.
+> * Drop OF matching.
+> * Runtime PM Fix in Suspend.
+> * Cleaner Wake IRQ Handling.
+> * Kernel Coding Cleanups.
 > 
-> v2:
-> cherry-pick the patch of Konrad to fix the issues of this series, and
-> also do some changes:
-> 
-> * Renamed CONFIG_USB4_PCIE and thunderbolt_pcie.ko to CONFIG_USB4_PCI
->   and thunderbolt_pci.ko.
-> * Updated exported NHI symbols to standard tb_ / tb_ring_ prefixes
->   (e.g., ring_msix → tb_ring_msix, nhi_msi → tb_nhi_isr).
-> * Eliminated exports for nhi_mailbox_* and nhi_interrupt_work by
->   keeping them internal/static (handled by preparatory patches in v2).
-> * Added missing trailing semicolon to module_pci_driver(nhi_driver);.
-> * Expanded the commit message;
-> * Fix cherry-pick conflict caused by .reset_interface();
+> v2 changes:
+> * Added CONFIG_USB4_PLATFORM to build the platform driver as a separate
+>   module (thunderbolt_platform.ko), instead of statically embedding it
+>   into thunderbolt.o.
+> * Renamed plat.c to platform.c, renamed internal functions from nhi_plat_*
+>   to nhi_platform_*, and updated the Device Tree compatible string from
+>   "thunderbolt-platform" to "usb4-nhi-platform".
+> * Removed domain lifecycle changes (domain.c) and PCI driver cleanups
+>   (pci.c) from this patch, handled by previous patches.
+> * Squashed the optional dedicated wake IRQ support (previously a separate
+>   patch in v1) directly into this patch.
+> * Replaced the custom local ISR with the shared tb_nhi_isr(), adopted
+>   the renamed tb_nhi_probe() / tb_nhi_shutdown() / tb_nhi_pm_ops
+>   interfaces, and added -EPROBE_DEFER handling for the wake IRQ.
 > ---
->  drivers/thunderbolt/Kconfig   | 12 +++++++++++-
->  drivers/thunderbolt/Makefile  |  7 +++++--
->  drivers/thunderbolt/ctl.c     |  6 +++++-
->  drivers/thunderbolt/domain.c  | 13 +++++++++++--
->  drivers/thunderbolt/nhi.c     |  4 ++++
->  drivers/thunderbolt/pci.c     | 27 ++-------------------------
->  drivers/thunderbolt/switch.c  | 10 ++++++++++
->  drivers/thunderbolt/tb.h      |  2 --
->  drivers/thunderbolt/tunnel.c  |  1 +
->  drivers/thunderbolt/xdomain.c |  5 +++++
->  10 files changed, 54 insertions(+), 33 deletions(-)
+>  drivers/thunderbolt/Kconfig    |  10 +++
+>  drivers/thunderbolt/Makefile   |   3 +
+>  drivers/thunderbolt/platform.c | 155 +++++++++++++++++++++++++++++++++
+>  3 files changed, 168 insertions(+)
+>  create mode 100644 drivers/thunderbolt/platform.c
 > 
 > diff --git a/drivers/thunderbolt/Kconfig b/drivers/thunderbolt/Kconfig
-> index 294b3227a545..80960555a364 100644
+> index 80960555a364..2cf1997d4508 100644
 > --- a/drivers/thunderbolt/Kconfig
 > +++ b/drivers/thunderbolt/Kconfig
-> @@ -1,7 +1,6 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  menuconfig USB4
->  	tristate "Unified support for USB4 and Thunderbolt"
-> -	depends on PCI
->  	select APPLE_PROPERTIES if EFI_STUB && X86
->  	select CRC32
->  	select CRYPTO_LIB_SHA256
-> @@ -18,6 +17,17 @@ menuconfig USB4
+> @@ -28,6 +28,16 @@ config USB4_PCI
+>  	  To compile this driver a module, choose M here. The module will be
+>  	  called thunderbolt_pci.
 >  
->  if USB4
->  
-> +config USB4_PCI
-> +	tristate "Support for PCIe-attached USB4 and Thunderbolt controllers"
-> +	depends on PCI
-> +	default USB4
+> +config USB4_PLATFORM
+> +	tristate "Support for platform USB4 and Thunderbolt controllers"
+> +	depends on ACPI
 > +	help
-> +	  Say Y here to add support for the USB4 and Thunderbolt host
-> +	  routers attached over the PCIe bus, commonly found on x86 PCs.
+> +	  Say Y here to add support for the USB4 and Thunderbolt host routers
+> +	  enumerated via ACPI (such as devices matching ACPI0015).
 > +
-> +	  To compile this driver a module, choose M here. The module will be
-> +	  called thunderbolt_pci.
+> +	  To compile this driver as a module, choose M here. The module will be
+> +	  called thunderbolt_platform.
 > +
 >  config USB4_CONFIGFS
 >  	def_tristate USB4
 >  	depends on CONFIGFS_FS && !(USB4=y && CONFIGFS_FS=m)
 > diff --git a/drivers/thunderbolt/Makefile b/drivers/thunderbolt/Makefile
-> index beb054c3126b..a563bf2b0345 100644
+> index a563bf2b0345..334fa4ebdfc8 100644
 > --- a/drivers/thunderbolt/Makefile
 > +++ b/drivers/thunderbolt/Makefile
-> @@ -1,10 +1,13 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  ccflags-y := -I$(src)
->  obj-${CONFIG_USB4} := thunderbolt.o
-> -thunderbolt-objs := nhi.o ctl.o tb.o switch.o cap.o pci.o path.o tunnel.o eeprom.o
-> -thunderbolt-objs += domain.o dma_port.o icm.o property.o xdomain.o lc.o tmu.o usb4.o
-> +thunderbolt-objs := nhi.o ctl.o tb.o switch.o cap.o path.o tunnel.o eeprom.o
-> +thunderbolt-objs += domain.o dma_port.o property.o xdomain.o lc.o tmu.o usb4.o
->  thunderbolt-objs += usb4_port.o nvm.o retimer.o quirks.o clx.o
+> @@ -8,6 +8,9 @@ thunderbolt-objs += usb4_port.o nvm.o retimer.o quirks.o clx.o
+>  obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
+>  thunderbolt_pci-y := pci.o icm.o
 >  
-> +obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
-> +thunderbolt_pci-y := pci.o icm.o
+> +obj-${CONFIG_USB4_PLATFORM} += thunderbolt_platform.o
+> +thunderbolt_platform-y := platform.o
 > +
 >  thunderbolt-${CONFIG_ACPI} += acpi.o
 >  thunderbolt-$(CONFIG_DEBUG_FS) += debugfs.o
 >  thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
-> diff --git a/drivers/thunderbolt/ctl.c b/drivers/thunderbolt/ctl.c
-> index 965988b18608..96717a0a94b1 100644
-> --- a/drivers/thunderbolt/ctl.c
-> +++ b/drivers/thunderbolt/ctl.c
-> @@ -9,7 +9,6 @@
->  #include <linux/crc32.h>
->  #include <linux/delay.h>
->  #include <linux/slab.h>
-> -#include <linux/pci.h>
->  #include <linux/dmapool.h>
->  #include <linux/workqueue.h>
->  
-> @@ -96,6 +95,7 @@ struct tb_cfg_request *tb_cfg_request_alloc(void)
->  
->  	return req;
->  }
-> +EXPORT_SYMBOL_GPL(tb_cfg_request_alloc);
+> diff --git a/drivers/thunderbolt/platform.c b/drivers/thunderbolt/platform.c
+> new file mode 100644
+> index 000000000000..ce3bb65543c1
+> --- /dev/null
+> +++ b/drivers/thunderbolt/platform.c
+> @@ -0,0 +1,155 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Thunderbolt driver - NHI driver (Platform bus specific implementation)
 
-I think I commented this last time but we should not need to expose these
-to the glue code at all.
+Just:
 
-Please ask your local LLM to drop all unnecessary exports - it should be
-minimal set that is absolutely needed. Everything else is kept outside of
-glue code to access.
+Platform bus specific NHI implementation
+
+
+> + *
+> + * Author: Chunfeng Yun <chunfeng.yun@mediatek.com>
+> + */
+> +
+> +#include <linux/acpi.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/errno.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/pm_wakeirq.h>
+> +#include <linux/slab.h>
+> +
+> +#include "nhi.h"
+> +#include "tb.h"
+> +
+> +/**
+> + * struct tb_nhi_platform - NHI device connected over platform bus
+> + * @nhi: Thunderbolt native host interface.
+> + * @wake_irq: Optional dedicated wakeup interrupt.
+> + */
+> +struct tb_nhi_platform {
+> +	struct tb_nhi nhi;
+> +	int wake_irq;
+> +};
+> +
+> +static inline struct tb_nhi_platform *nhi_to_platform(struct tb_nhi *nhi)
+> +{
+> +	return container_of(nhi, struct tb_nhi_platform, nhi);
+> +}
+> +
+> +static int nhi_platform_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct tb_nhi_platform *nhi_plat;
+> +	struct tb_nhi *nhi;
+> +	int ret;
+> +
+> +	nhi_plat = devm_kzalloc_obj(dev, *nhi_plat);
+> +	if (!nhi_plat)
+> +		return -ENOMEM;
+> +
+> +	nhi = &nhi_plat->nhi;
+> +	nhi->dev = dev;
+> +
+> +	nhi->iobase = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(nhi->iobase))
+> +		return PTR_ERR(nhi->iobase);
+> +
+> +	ret = platform_get_irq(pdev, 0);
+> +	if (ret < 0)
+> +		return ret;
+
+Drop the empty line.
+
+> +
+> +	nhi->irq = ret;
+> +
+> +	/*
+> +	 * Since the wake interrupt is implementation specific, make it
+> +	 * optional.
+> +	 */
+> +	ret = platform_get_irq_optional(pdev, 1);
+> +	if (ret < 0 && ret != -ENXIO)
+> +		return dev_err_probe(dev, ret, "failed to get wake IRQ\n");
+
+This one says "IRQ" the other says "interrupt" I suggest use "interrupt" in
+both.
+
+> +	if (ret > 0)
+> +		nhi_plat->wake_irq = ret;
+> +
+> +	pm_runtime_set_active(dev);
+> +	pm_runtime_get_noresume(dev);
+> +	pm_runtime_enable(dev);
+> +
+> +	/* Enable system wakeup capability */
+
+This one is completely useless comment.
+
+> +	device_set_wakeup_capable(dev, true);
+> +
+> +	if (nhi_plat->wake_irq) {
+> +		ret = dev_pm_set_dedicated_wake_irq(dev, nhi_plat->wake_irq);
+> +		if (ret) {
+> +			dev_err_probe(dev, ret,
+> +				      "failed to set wake interrupt %d\n",
+> +				      nhi_plat->wake_irq);
+> +			goto wake_irq_err;
+> +		}
+> +	}
+> +
+> +	ret = tb_nhi_probe(nhi);
+> +	if (ret)
+> +		goto probe_err;
+> +
+> +	device_enable_async_suspend(dev);
+> +
+
+Drop the empty line.
+
+> +	return 0;
+> +
+> +probe_err:
+> +	if (nhi_plat->wake_irq)
+> +		dev_pm_clear_wake_irq(dev);
+> +
+> +wake_irq_err:
+> +	device_set_wakeup_capable(dev, false);
+> +	pm_runtime_put_noidle(dev);
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+
+Add empty line ;-)
+
+> +	return ret;
+> +}
+> +
