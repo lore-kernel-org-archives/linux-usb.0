@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816907;
-	b=BNzMkyqxuvLqwbB0ABeRI4Fpw8IWnqtgE66BOEn9nvIA5S8UMK4eiuITrYmDoK/S5qwb
-	 QxCeFWQw7GCT+grm/UYVHsw84rImh7CPiJkc/j/Ena7DivSm1GW7GKjfsmjvnudRlyy97
-	 dDwDGWT6JCbXtJTenmncMYK+OWgs8R1xY181GXaSRyDvIJh5W7nIWhKtR55wc4vjJNCyg
-	 KsT9CvocG9WfxYsShtEHlOKyyYlICikPqhWQTb1Ep1xosHgaE8ZAKZ/WbXA3/RHrSpk3W
-	 4ZY99bUF+JD8Rjb4hzzy4CpcX9yeeir1+VMB88jEIHqelh+/Piok8Snui91q2bUxLBw==
+	t=1796817010;
+	b=w8j1cnS/CBYcpEkn8fSzzabWjj/tgUCki/DEqrorG+Pr4O64kgeOBxJKUv2gI8brxhoS
+	 kKC1zFEZ3rCKkqyGIhtXNmUFCNfB5pDXnEaGzjkeDL2KQc66I58fF8eJm1cpoRiOLpfgy
+	 MBjYy7vEqcStXV4GTe4ZAJ3y/bkx5W4queGRLAkWnMurjShiqCjNbo/9KpcnPFWdgHRIb
+	 D7O2MxxJTSmI9h/PBt0eD84dItrfxAzMVTGsfZTcZL9AT8jxuIjQVJ+yLGn2ifX6W+7ZC
+	 bGlIzlw3jMw9dT+phGI1rWNMNSiQy8RZiHEMZ6IXbEm3V4tl6flDINz3cdbMcIDg2Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817010;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+p6+9fYCYbeYMCNSyXXJt+Ax4QlZQNjQICuJRiwcvJU=;
-	b=VnoNohEBC7CISzUM8ESiz48CCrPTVwch2k3TbrZodZm9C4eyPGZ0GWXCVnEmhJUuuCIN
-	 fcKxNqYlWez0fiJdbi9akJHGnaFxxRG79tBQ7QdBrtnM8nx32pe52dZaCkxFoIBpIwTWQ
-	 g0ulxmncJERJpw9cmIOw9zxbK8o34YNx/KiwHVmGaaXMZQ1C28QPF77VafZHKLcspU631
-	 bS4mSfmykThMgaG1D7teXjKZwTjUXsRIglBuO9nff1fF2A0goSDqpxiQH1hIMw6KzVBc/
-	 4zvxSItqePqre+gjfL3ml91RXJkODdze+ZV83/CukqKvTyy+uxtqEYJsixgeub3JeRA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=lB9kUeLEKijO4JnMEZKO6nEfO1rS1unW0R6z6a+HzUA=;
+	b=kYf1/HLwN8u9w3Yv/i74XbnWP5kGwJnrYE3t20mgwO7k1bHKhzha4v3kZK/No2YEPsRf
+	 n00jzP/VdsJdkdgacoWMHaw3tvRXOnd/CGxx1uwK43jrKSGqCeEbPbuqyZ8YlPHoFG7Mo
+	 frJBlZoDWClQJiTe25EIuQRqb9/krYvanJVwJxRleekCBn6PpIKful9e6jxej1QnC+3WT
+	 w2RszBh4Fij3Tpp4Iuf90WLST8CMBY4QFFCGgxH3CtDyfc2hMlYA78MylCLtrk7SXpFmf
+	 CieZd7ZQHvtltZkeOsKqFGIwrLLZFR6yWg0oeaC0PLLzNlRzPJ5KLiIPba45rfsN7Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQUZTuZK;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hg3DpZCm;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691C9606A31D
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 11:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 691C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ABA606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 11:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7ABA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQUZTuZK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hg3DpZCm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796816906; x=1828352906;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=YfsUdQ6xIp76cZneRUXnsF/ApZEH1FvDEkmm0itES2A=;
-  b=SQUZTuZKYskoOTn6SunBQ8SHmGCLR3ZqAGda404auGWgQErYDiQ29X8f
-   siWJbsVH8gqsZoVtttBqV5upqas/hjlwUrlurJPHVTMhkyU3Z7j8cgvqc
-   tCiXgiUofkN++4r8zsfMOcwpzR6aCOz5pvLF9xoN8uftr6d4NYZXk/D8y
-   klNeROx/oTMOE2+dbkAFC/tMm3n8EMGzjfFrhoRmtCTp/umYkTuU3nt7V
-   500D2BXIDoS09Tat6O/hS7bFSf4w6rFK3uAtfrK6oXNtvBSSGUn7FGTUC
-   FAa0LY+MLBEkuRQ/7LhT2cGRf5mkvXDH/tOFbd/+PHuYhZkaNHiscYULH
+  t=1796817010; x=1828353010;
+  h=date:from:to:cc:subject:message-id;
+  bh=lB9kUeLEKijO4JnMEZKO6nEfO1rS1unW0R6z6a+HzUA=;
+  b=hg3DpZCmhb9EZAaPhFPmkjPLvAfnFgLrm9E7M2ItubVpua5iRbCaWoTJ
+   xzegkFS1Z/GzibEiD7EkYmtRb9zxmZY2doNKdqwGnZFkK8Eiq3Bp2Pwuy
+   JRtzyg+btbOW5DDY+svZvf+GTbQIXW73zvdtY2egwrrJeGduy/lIbbIYa
+   OZ5t5tVetyarQzyrF18FUtDJ8Ta+4igVjUyldS1Pbpe0n/DrCtl6AljZ8
+   NBJ3dvbGAGxOUQy4Qhi40QV4v0bWR28ImcWBUcTFN863RD55Tjao11SOB
+   IZA2nOCFtocchjTgNGFItdQo9/0qC+HryUVUbwqaViV0crRHjhZPcKB+k
    Q==;
-X-CSE-ConnectionGUID: C8TEAkKzSUCnl5fRVfxmtg==
-X-CSE-MsgGUID: 5k1iZNIISM6UVTg27aRgug==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="540242"
+X-CSE-ConnectionGUID: NcobXeCoRfWEQu17OyhIng==
+X-CSE-MsgGUID: YiV+/dTyQdiVVBaNyhMmvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5686052"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="540242"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:48:26 -0800
-X-CSE-ConnectionGUID: Gu6HOBnxRUuUn/Y9Ka712A==
-X-CSE-MsgGUID: HybmbY2QQFGi/H0F7wstDw==
+   d="scan'208";a="5686052"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:50:09 -0800
+X-CSE-ConnectionGUID: UUfowSJiQ82KG31T65NkoQ==
+X-CSE-MsgGUID: kFXalCARS++ORyJuZ45C3g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15389466"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa002.fm.intel.com with ESMTP; 09 Dec 2026 03:48:24 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id ABA0F99; Wed, 09 Dec 2026 12:48:22 +0100 (CET)
-Date: Wed, 9 Dec 2026 12:48:22 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: mark@marktrompell.de
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org,
-	intel-gfx@lists.freedesktop.org, Imre Deak <imre.deak@intel.com>
-Subject: Re: thunderbolt/i915: daisy-chained display stuck with 0 modes after
- failed DP tunnel BW allocation (Meteor Lake)
-Message-ID: <20261209114822.GK210128@black.igk.intel.com>
-References: <46fb2e243ee98b57ecac485ac7072788@marktrompell.de>
+   d="scan'208";a="15850285"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 09 Dec 2026 03:50:08 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbGBR-000000002gx-2biC;
+	Wed, 09 Dec 2026 11:50:05 +0000
+Date: Wed, 09 Dec 2026 19:49:59 +0800
+From: kernel test robot <lkp@intel.com>
+To: Mika Westerberg <westeri@kernel.org>
+Cc: linux-usb@vger.kernel.org
+Subject: [westeri-thunderbolt:next] BUILD SUCCESS
+ 376b582a762cc030eeafadb8e21c5bfbb2f18434
+Message-ID: <20261209194959.47cvSYkI-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,631 +79,742 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <46fb2e243ee98b57ecac485ac7072788@marktrompell.de>
 
-Hi,
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git next
+branch HEAD: 376b582a762cc030eeafadb8e21c5bfbb2f18434  thunderbolt: Always generate the USB4 host router UUID
 
-On Wed, Dec 09, 2026 at 11:10:06AM +0100, mark@marktrompell.de wrote:
-> Hi,
-> 
-> On a Meteor Lake laptop with two daisy-chained Thunderbolt 4 monitors,
-> the DP tunnel of one display regularly ends up without bandwidth. The
-> DRM connector stays "connected" but reports 0 modes (every mode, even
-> 640x480, is pruned with CLOCK_HIGH), so the compositor cannot light it
-> up. It does not recover on its own, even after the competing
-> bandwidth has been released.
-> 
-> It happens on hotplug and after the displays wake from DPMS off
-> (screen lock). Reproduced on a vanilla 7.3.7 kernel with
-> thunderbolt.dyndbg=+p drm.debug=0xe; analysis and log excerpt below.
-> 
-> Booting with thunderbolt.bw_alloc_mode=0 avoids the problem entirely,
-> but then the second display is limited to 3840x2160@60 instead of
-> @120.
+elapsed time: 1199m
 
-Yes these are in separate BW groups (1 and 2) so the current workaround is
-to enable the DP outputs one-by-one. I'm adding Imre to comment on but I
-think this is the known "issue".
+configs tested: 722
+configs skipped: 24
 
-> Hardware
-> --------
-> - Host: Dell Precision 5490, BIOS 1.21.1 (04/23/2026)
-> - GPU: Meteor Lake-P, Intel Arc Graphics [8086:7d55], i915
->   (display version 14.00, stepping C0)
-> - USB4 host: Intel Thunderbolt DMA0/DMA1 [8086:7ec2]/[8086:7ec3],
->   router 8086:7eb2, retimer 8086:0d9c NVM 23.81
-> - dGPU: NVIDIA RTX 2000 Ada [10de:28b8], unused (nouveau blacklisted,
->   no proprietary driver loaded); the TB ports are driven by the iGPU
-> - Monitors: 2x Lenovo ThinkVision P32UD-40 (3840x2160, 24-120 Hz,
->   VRR), TB4 device vendor 0x108 device 0xa5d1 (Goshen Ridge),
->   NVM 45.c3 on both.
->   Topology: host -> 1-3 (monitor 1) -> 1-303 (monitor 2),
->   USB4 2x 20 Gb/s on both hops.
->   Each monitor also has a USB hub, an RTL8156 NIC and a camera;
->   these keep working when the display fails.
-> 
-> Software
-> --------
-> - openSUSE Tumbleweed
-> - Reproduced on: 7.3.7-1-vanilla (openSUSE's unpatched kernel-vanilla
->   package), Secure Boot disabled for that test. Tainted: E only
->   (dmi_sysfs: "module verification failed", unrelated).
-> - Originally seen on: 7.3.7-1-default and 7.3.6-2-default (openSUSE
->   kernels, not tainted)
-> - kernel-firmware-intel 20261120, mtl_dmc.bin v2.23, GuC 70.83.0
-> - GNOME 51 / mutter 51.2, Wayland
-> - thunderbolt defaults (bw_alloc_mode=Y, clx=Y)
-> 
-> Steps to reproduce
-> ------------------
-> 1. Both monitors daisy-chained to one TB4 port, both displays on.
-> 2. Either lock the screen and wait for DPMS off, then unlock, or
->    (re)connect the cable between monitor 1 and monitor 2.
-> 3. One display stays dark; its connector is "connected" with 0
->    modes; mutter: "Failed to create KMS output: No modes available".
-> 
-> Frequency: on the openSUSE kernel three times within ~35 minutes of
-> normal use, once already ~3 minutes after boot.
-> 
-> Analysis of the vanilla debug log
-> ---------------------------------
-> Group 1 = tunnel 0:5 <-> 3:13 (monitor 1, DP-3),
-> group 2 = tunnel 0:6 <-> 303:14 (monitor 2, DP-4).
-> Log prefixes shortened ("thunderbolt 0000:00:0d.3:" -> "thunderbolt:",
-> "i915 0000:00:02.0: [drm:...]" -> "i915:"); full lines are in the
-> attached excerpt.
-> 
-> 1. Monitor 2 is (re)attached. At the same time i915 raises the
->    allocation of monitor 1's tunnel to 21500 Mb/s, although DP-3
->    only needs ~16000 Mb/s (it is set back to 16000 0.4 s later):
-> 
->   [797.557660] i915: [DPTUN 1:1:5] Allocating 21500/26000 Mb/s for tunnel: Group alloc:21500/34500 Mb/s (Ok)
->   [797.559334] thunderbolt: 0:5 <-> 3:13 (DP): bandwidth allocation changed to 0/21500 Mb/s
-> 
-> 2. So monitor 2's request of 18000 Mb/s finds only 13150 Mb/s and
->    is refused:
-> 
->   [797.587719] thunderbolt: 0:6: requested bandwidth 18000 Mb/s
->   [797.595662] thunderbolt: 0:6 <-> 303:14 (DP): bandwidth available for allocation 34650/13150 (+ 0 reserved) Mb/s
->   [797.602836] thunderbolt: 0:6 <-> 303:14 (DP): failing the request by rewriting allocated 0/0 Mb/s
->   [797.605016] thunderbolt: 0:6 <-> 303:14 (DP): not enough bandwidth available
->   [797.612712] i915: [DPTUN 1:2:6] Allocating 18000/18500 Mb/s for tunnel: Group alloc:0/18500 Mb/s (Failed, err: -ENOSPC)
->   [797.612801] i915: [DPTUN 1:2:6] BW allocation failed on a connected sink
-> 
-> 3. i915 then takes the group's available bandwidth as 0 and prunes
->    every mode of DP-4:
-> 
->   [797.869668] i915: [DPTUN 1:2:6] Updated group available BW: 18500->0
->   [797.869682] i915: [DPTUN 1:2:6] State update: Changed:yes DPRX:8100x4 Tunnel alloc:0/0 Group alloc:0/0 Mb/s (Ok)
->   [797.870418] i915: [DPTUN 1:2:6] Notify users about BW change: 18500 -> 0
->   [797.896940] drm_mode_prune_invalid: Rejected mode: "640x480": 60 ... (CLOCK_HIGH)
-> 
-> 4. Monitor 1 goes back to 16000 Mb/s. The CM keeps 5500 Mb/s
->    reserved for group 1 for 10 s, then releases it and raises the
->    estimate for monitor 2's tunnel to 18650 Mb/s, enough for the
->    18000 Mb/s it needs:
-> 
->   [797.992094] thunderbolt: group 1 reserved 5500 total 5500 Mb/s
->   [797.994325] thunderbolt: 0:5 <-> 3:13 (DP): bandwidth allocation changed to 0/16000 Mb/s
->   [798.014957] thunderbolt: 0:6 <-> 303:14 (DP): re-calculated estimated bandwidth 13150 (+ 0 reserved) = 13150 Mb/s
->   [808.112815] thunderbolt: group 1 released total 5500 Mb/s
->   [808.133093] thunderbolt: 0:6 <-> 303:14 (DP): re-calculated estimated bandwidth 18650 (+ 0 reserved) = 18650 Mb/s
-> 
-> 5. But i915 still sees 0 available for group 2 and never retries;
->    DP-4 stays at 0 modes until reboot or monitor power cycle:
-> 
->   [808.160825] i915: [DPTUN 1:2:6] State update: Changed:no DPRX:8100x4 Tunnel alloc:0/0 Group alloc:0/0 Mb/s (Ok)
-> 
-> So there seem to be two problems:
->  a) A transient over-allocation for one tunnel (21500 vs. 16000
->     Mb/s) during a modeset makes a concurrent allocation for the
->     other tunnel in the same USB4 link fail.
->  b) After such a failure the tunnel/group is stuck at 0 available
->     bandwidth on the i915 side, even though the CM later reports an
->     estimate of 18650 Mb/s for it. Expected: i915 notices the new
->     estimate (or the CM notifies it) and the connector's modes come
->     back.
-> 
-> On the openSUSE kernel the same situation additionally showed the
-> DPTX request timing out, which I did not see in the vanilla run:
-> 
->   thunderbolt 0000:00:0d.3: 0:6 <-> 303:14 (DP): not enough bandwidth available
->   thunderbolt 0000:00:0d.3: 0:6: timeout waiting for DPTX request to clear
->   thunderbolt 0000:00:0d.3: 0:6: timeout waiting for DPTX request to clear
->   thunderbolt 0000:00:0d.3: 0:6 <-> 303:14 (DP): failed to change bandwidth allocation
-> 
-> The failure always hits the tunnel that is set up last, not a
-> particular monitor: after power-cycling monitor 2 on the openSUSE
-> kernel, the same failure moved to monitor 1's tunnel (0:5 <-> 3:13).
-> 
-> Further observations (possibly separate issues)
-> -----------------------------------------------
-> - On the vanilla kernel the link between monitor 1 and monitor 2
->   (3:3) never came up at boot ("3:3: is unplugged (state: 7)"),
->   even after power-cycling monitor 2. Only replugging the cable
->   between the monitors helped. On the openSUSE kernel 1-303 was
->   always found at boot.
-> - After replugging, the inter-monitor link dropped twice within
->   ~1.5 s of enumeration before it stayed up, once with the USB3/PCIe
->   tunnels failing to activate:
-> 
->   [790.070360] thunderbolt 0000:00:0d.3: acking hot unplug event on 3:3
->   [791.491848] thunderbolt 0000:00:0d.3: 3:17 <-> 303:16 (USB3): activation failed
->   [791.498778] thunderbolt 0000:00:0d.3: 303:9: PCIe tunnel activation failed, aborting
->   [791.498807] thunderbolt 0000:00:0d.3: 3:3: switch unplugged
-> 
->   The same "failed to enable TMU" / "USB3 Down path activation
->   failed: -107" sequence appears on the openSUSE kernel after
->   power-cycling monitor 2.
-> - While unplugging the host cable on the openSUSE kernel there were
->   two WARNINGs in typec/UCSI (typec_altmode_update_active:
->   "!try_module_get(adev->dev.driver->owner)" at
->   drivers/usb/typec/class.c:311, and module_put "ret < 0" via
->   typec_remove <- ucsi_unregister_partner). Included in
->   dmesg-voll.txt.xz; I can report them separately.
-> 
-> Attachments
-> -----------
-> - dmesg-vanilla-2.txt.xz           full dmesg, 7.3.7-1-vanilla,
->                                    thunderbolt.dyndbg=+p
->                                    drm.debug=0xe; failure at ~797 s
-> - dmesg-vanilla-2-excerpt.txt      relevant lines 796-808 s
-> - dmesg-voll.txt.xz                full dmesg, 7.3.7-1-default,
->                                    failures with DPTX timeout,
->                                    typec WARNs
-> - dmesg-volltb_tb_bw_disabled.txt.xz
->                                    full dmesg, 7.3.7-1-default,
->                                    thunderbolt.bw_alloc_mode=0
-> - lspci-vnn.txt
-> 
-> I don't know of a kernel version where this worked, so I cannot say
-> whether it is a regression. I'm happy to test patches or collect
-> more data.
-> 
-> Thanks,
-> Mark Trompell
+The following configs have been built successfully.
+More configs may be tested in the coming days.
 
+tested configs:
+alpha                              allnoconfig    gcc-16.2.0
+alpha                             allyesconfig    gcc-16.2.0
+alpha                                defconfig    gcc-16.2.0
+alpha                 randconfig-2000-20261208    gcc-8.5.0
+alpha                 randconfig-2000-20261209    gcc-16.2.0
+alpha                 randconfig-2001-20261208    gcc-8.5.0
+alpha                 randconfig-2001-20261209    gcc-16.2.0
+alpha                 randconfig-2200-20261208    gcc-9.5.0  smatch
+alpha                 randconfig-2200-20261209    gcc-8.5.0  smatch
+alpha                randconfig-r2104-20261208    gcc-14     cocci
+alpha                randconfig-r2107-20261208    clang-24   cocci
+alpha                randconfig-r2108-20261209    gcc-14     cocci
+alpha                randconfig-r2110-20261209    gcc-14     cocci
+alpha                randconfig-r2300-20261208    gcc-16.2.0 sparse
+arc                               allmodconfig    clang-24
+arc                                allnoconfig    gcc-16.2.0
+arc                               allyesconfig    clang-19
+arc                               allyesconfig    clang-24
+arc                                  defconfig    gcc-16.2.0
+arc                             hsdk_defconfig    gcc-16.2.0
+arc                         nsim_700_defconfig    gcc-16.2.0
+arc                   randconfig-2000-20261208    gcc-8.5.0
+arc                   randconfig-2000-20261209    gcc-8.5.0
+arc                   randconfig-2001-20261208    gcc-8.5.0
+arc                   randconfig-2001-20261209    gcc-8.5.0
+arc                   randconfig-2002-20261208    gcc-8.5.0
+arc                   randconfig-2002-20261209    gcc-8.5.0
+arc                   randconfig-2003-20261208    gcc-8.5.0
+arc                   randconfig-2003-20261209    gcc-8.5.0
+arc                   randconfig-2004-20261208    gcc-8.5.0
+arc                   randconfig-2004-20261209    gcc-8.5.0
+arc                   randconfig-2005-20261208    gcc-8.5.0
+arc                   randconfig-2005-20261209    gcc-8.5.0
+arc                   randconfig-2006-20261208    gcc-15.3.0
+arc                   randconfig-2006-20261209    gcc-8.5.0
+arc                   randconfig-2007-20261208    gcc-15.3.0
+arc                   randconfig-2007-20261209    gcc-8.5.0
+arc                   randconfig-2200-20261208    gcc-9.5.0  smatch
+arc                   randconfig-2200-20261209    gcc-8.5.0  smatch
+arc                  randconfig-r2100-20261208    gcc-8.5.0  cocci
+arc                  randconfig-r2104-20261208    gcc-8.5.0  cocci
+arc                  randconfig-r2104-20261209    gcc-12.5.0 cocci
+arc                  randconfig-r2105-20261208    gcc-8.5.0  cocci
+arc                  randconfig-r2106-20261209    clang-17   cocci
+arc                  randconfig-r2109-20261208    clang-24   cocci
+arc                  randconfig-r2110-20261208    gcc-16.2.0 cocci
+arc                  randconfig-r2301-20261208    gcc-16.2.0 sparse
+arc                  randconfig-r2302-20261208    gcc-16.2.0 sparse
+arc                  randconfig-r2303-20261209    gcc-11.5.0 sparse
+arc                  randconfig-r2304-20261208    clang-24   sparse
+arc                  randconfig-r2308-20261208    gcc-10.5.0 sparse
+arc                  randconfig-r2310-20261208    clang-24   sparse
+arm                                allnoconfig    gcc-16.2.0
+arm                               allyesconfig    clang-24
+arm                          axm55xx_defconfig    gcc-16.2.0
+arm                                  defconfig    gcc-16.2.0
+arm                           moxart_defconfig    clang-24
+arm                           moxart_defconfig    gcc-16.2.0
+arm                         multi_v5_defconfig    gcc-16.2.0
+arm                         mvebu_v5_defconfig    gcc-16.2.0
+arm                         mvebu_v7_defconfig    gcc-16.2.0
+arm                        omap2plus_defconfig    gcc-16.2.0
+arm                          orion5x_defconfig    gcc-16.2.0
+arm                           pxa910_defconfig    gcc-16.2.0
+arm                              pxa_defconfig    gcc-16.2.0
+arm                   randconfig-2000-20261208    gcc-15.3.0
+arm                   randconfig-2000-20261209    clang-24
+arm                   randconfig-2001-20261208    gcc-15.3.0
+arm                   randconfig-2001-20261209    clang-24
+arm                   randconfig-2002-20261208    gcc-15.3.0
+arm                   randconfig-2002-20261209    clang-24
+arm                   randconfig-2003-20261208    gcc-15.3.0
+arm                   randconfig-2003-20261209    gcc-8.5.0
+arm                   randconfig-2004-20261208    gcc-15.3.0
+arm                   randconfig-2004-20261209    gcc-8.5.0
+arm                   randconfig-2005-20261208    gcc-15.3.0
+arm                   randconfig-2005-20261209    gcc-8.5.0
+arm                   randconfig-2006-20261208    gcc-15.3.0
+arm                   randconfig-2006-20261209    gcc-8.5.0
+arm                   randconfig-2200-20261208    gcc-8.5.0  smatch
+arm                   randconfig-2200-20261209    gcc-10.5.0 smatch
+arm                  randconfig-r2103-20261208    gcc-8.5.0  cocci
+arm                  randconfig-r2107-20261208    clang-24   cocci
+arm                  randconfig-r2108-20261209    clang-17   cocci
+arm                  randconfig-r2309-20261208    clang-17   sparse
+arm                         realview_defconfig    clang-17
+arm                         spear3xx_defconfig    gcc-16.2.0
+arm64                             allmodconfig    clang-24
+arm64                              allnoconfig    gcc-16.2.0
+arm64                                defconfig    gcc-16.2.0
+arm64                 randconfig-2000-20261208    gcc-15.3.0
+arm64                 randconfig-2000-20261209    clang-24
+arm64                 randconfig-2001-20261208    gcc-15.3.0
+arm64                 randconfig-2001-20261209    clang-24
+arm64                 randconfig-2002-20261208    gcc-15.3.0
+arm64                 randconfig-2002-20261209    clang-24
+arm64                 randconfig-2003-20261208    gcc-10.5.0
+arm64                 randconfig-2003-20261209    gcc-11.5.0
+arm64                 randconfig-2004-20261208    gcc-10.5.0
+arm64                 randconfig-2004-20261209    gcc-11.5.0
+arm64                 randconfig-2005-20261208    gcc-10.5.0
+arm64                 randconfig-2005-20261209    gcc-11.5.0
+arm64                 randconfig-2006-20261208    gcc-10.5.0
+arm64                 randconfig-2006-20261209    gcc-11.5.0
+arm64                 randconfig-2200-20261208    gcc-10.5.0 smatch
+arm64                 randconfig-2200-20261209    clang-24   smatch
+arm64                randconfig-r2101-20261208    gcc-8.5.0  cocci
+arm64                randconfig-r2102-20261208    gcc-14     cocci
+arm64                randconfig-r2106-20261208    gcc-14     cocci
+arm64                randconfig-r2107-20261208    clang-24   cocci
+arm64                randconfig-r2109-20261208    clang-24   cocci
+arm64                randconfig-r2110-20261208    clang-24   cocci
+arm64                randconfig-r2110-20261209    clang-17   cocci
+arm64                randconfig-r2300-20261209    gcc-11.5.0 sparse
+arm64                randconfig-r2301-20261208    clang-24   sparse
+arm64                randconfig-r2309-20261208    clang-22   sparse
+arm64                randconfig-r2311-20261208    clang-24   sparse
+arm64                randconfig-r2311-20261208    gcc-16.2.0 sparse
+csky                              allmodconfig    gcc-16.2.0
+csky                               allnoconfig    gcc-16.2.0
+csky                                 defconfig    gcc-16.2.0
+csky                  randconfig-2000-20261208    clang-24
+csky                  randconfig-2000-20261209    clang-24
+csky                  randconfig-2001-20261208    clang-24
+csky                  randconfig-2001-20261209    clang-24
+csky                  randconfig-2002-20261208    gcc-10.5.0
+csky                  randconfig-2002-20261209    gcc-11.5.0
+csky                  randconfig-2003-20261208    gcc-10.5.0
+csky                  randconfig-2003-20261209    gcc-11.5.0
+csky                  randconfig-2200-20261208    gcc-13.5.0 smatch
+csky                  randconfig-2200-20261209    gcc-12.5.0 smatch
+csky                 randconfig-r2103-20261208    clang-24   cocci
+csky                 randconfig-r2104-20261208    gcc-8.5.0  cocci
+csky                 randconfig-r2106-20261208    gcc-10.5.0 cocci
+csky                 randconfig-r2107-20261209    clang-17   cocci
+csky                 randconfig-r2109-20261208    gcc-16.2.0 cocci
+csky                 randconfig-r2303-20261208    gcc-16.2.0 sparse
+csky                 randconfig-r2304-20261208    gcc-16.2.0 sparse
+csky                 randconfig-r2305-20261208    gcc-16.2.0 sparse
+hexagon                           allmodconfig    gcc-16.2.0
+hexagon                            allnoconfig    gcc-16.2.0
+hexagon                              defconfig    gcc-16.2.0
+hexagon               randconfig-2000-20261208    clang-24
+hexagon               randconfig-2000-20261209    clang-24
+hexagon               randconfig-2001-20261208    clang-24
+hexagon               randconfig-2001-20261209    clang-24
+hexagon               randconfig-2002-20261208    gcc-9.5.0
+hexagon               randconfig-2002-20261209    gcc-11.5.0
+hexagon               randconfig-2003-20261208    gcc-9.5.0
+hexagon               randconfig-2003-20261209    gcc-11.5.0
+hexagon               randconfig-2200-20261208    clang-24   smatch
+hexagon               randconfig-2200-20261209    clang-24   smatch
+hexagon              randconfig-r2105-20261208    gcc-8.5.0  cocci
+hexagon              randconfig-r2110-20261208    clang-24   cocci
+hexagon              randconfig-r2110-20261208    gcc-14     cocci
+hexagon              randconfig-r2111-20261209    gcc-14     cocci
+hexagon              randconfig-r2300-20261208    clang-24   sparse
+i386                              allmodconfig    clang-22
+i386                               allnoconfig    gcc-16.2.0
+i386                              allyesconfig    clang-22
+i386        buildonly-randconfig-1000-20261209    clang-22
+i386        buildonly-randconfig-1001-20261209    clang-22
+i386        buildonly-randconfig-1002-20261209    clang-22
+i386        buildonly-randconfig-1003-20261209    clang-22
+i386        buildonly-randconfig-1004-20261209    clang-22
+i386        buildonly-randconfig-1005-20261209    clang-22
+i386                                 defconfig    gcc-16.2.0
+i386                  randconfig-2000-20261208    gcc-14
+i386                  randconfig-2000-20261209    clang-22
+i386                  randconfig-2001-20261208    gcc-14
+i386                  randconfig-2001-20261209    clang-22
+i386                  randconfig-2002-20261208    gcc-14
+i386                  randconfig-2002-20261209    clang-22
+i386                  randconfig-2003-20261208    gcc-14
+i386                  randconfig-2003-20261209    clang-22
+i386                  randconfig-2004-20261208    gcc-14
+i386                  randconfig-2004-20261209    clang-22
+i386                  randconfig-2005-20261208    gcc-14
+i386                  randconfig-2005-20261209    clang-22
+i386                  randconfig-2006-20261208    gcc-14
+i386                  randconfig-2006-20261209    gcc-14
+i386                  randconfig-2007-20261208    gcc-14
+i386                  randconfig-2007-20261209    gcc-14
+i386                  randconfig-2008-20261208    gcc-14
+i386                  randconfig-2008-20261209    gcc-14
+i386                  randconfig-2009-20261208    gcc-14
+i386                  randconfig-2009-20261209    gcc-14
+i386                  randconfig-2010-20261208    gcc-14
+i386                  randconfig-2010-20261209    gcc-14
+i386                  randconfig-2011-20261208    gcc-14
+i386                  randconfig-2011-20261209    gcc-14
+i386                  randconfig-2012-20261208    gcc-14
+i386                  randconfig-2012-20261209    gcc-14
+i386                  randconfig-2100-20261208    clang-22   cocci
+i386                  randconfig-2100-20261208    clang-23   cocci
+i386                  randconfig-2100-20261209    clang-22   cocci
+i386                  randconfig-2101-20261208    clang-22   cocci
+i386                  randconfig-2101-20261208    clang-23   cocci
+i386                  randconfig-2101-20261209    clang-22   cocci
+i386                  randconfig-2102-20261208    clang-22   cocci
+i386                  randconfig-2102-20261208    clang-23   cocci
+i386                  randconfig-2102-20261209    clang-22   cocci
+i386                  randconfig-2103-20261208    clang-22   cocci
+i386                  randconfig-2103-20261208    clang-23   cocci
+i386                  randconfig-2103-20261209    clang-22   cocci
+i386                  randconfig-2104-20261208    clang-22   cocci
+i386                  randconfig-2104-20261208    clang-23   cocci
+i386                  randconfig-2104-20261209    clang-22   cocci
+i386                  randconfig-2105-20261208    clang-22   cocci
+i386                  randconfig-2105-20261208    clang-23   cocci
+i386                  randconfig-2105-20261209    clang-22   cocci
+i386                  randconfig-2200-20261208    clang-22   smatch
+i386                  randconfig-2200-20261208    clang-23   smatch
+i386                  randconfig-2200-20261209    gcc-14     smatch
+i386                  randconfig-2300-20261208    clang-22   sparse
+i386                  randconfig-2300-20261209    clang-22   sparse
+i386                  randconfig-2301-20261208    clang-22   sparse
+i386                  randconfig-2301-20261209    clang-22   sparse
+i386                  randconfig-2302-20261208    clang-22   sparse
+i386                  randconfig-2302-20261209    clang-22   sparse
+i386                 randconfig-r2111-20261208    clang-24   cocci
+loongarch                         allmodconfig    clang-19
+loongarch                         allmodconfig    clang-24
+loongarch                          allnoconfig    gcc-16.2.0
+loongarch                            defconfig    clang-22
+loongarch                            defconfig    clang-24
+loongarch                 loongson32_defconfig    gcc-16.2.0
+loongarch             randconfig-2000-20261208    clang-24
+loongarch             randconfig-2000-20261208    gcc-16.2.0
+loongarch             randconfig-2000-20261209    clang-19
+loongarch             randconfig-2001-20261208    gcc-16.2.0
+loongarch             randconfig-2001-20261209    clang-19
+loongarch             randconfig-2002-20261208    gcc-9.5.0
+loongarch             randconfig-2002-20261209    gcc-11.5.0
+loongarch             randconfig-2003-20261208    gcc-9.5.0
+loongarch             randconfig-2003-20261209    gcc-11.5.0
+loongarch             randconfig-2200-20261208    clang-18   smatch
+loongarch             randconfig-2200-20261208    clang-21   smatch
+loongarch             randconfig-2200-20261209    gcc-15.3.0 smatch
+loongarch            randconfig-r2102-20261208    gcc-13.5.0 cocci
+loongarch            randconfig-r2103-20261208    gcc-13.5.0 cocci
+loongarch            randconfig-r2108-20261208    gcc-14     cocci
+loongarch            randconfig-r2301-20261209    gcc-11.5.0 sparse
+loongarch            randconfig-r2303-20261208    clang-24   sparse
+loongarch            randconfig-r2305-20261209    gcc-11.5.0 sparse
+loongarch            randconfig-r2307-20261208    clang-24   sparse
+loongarch            randconfig-r2308-20261208    gcc-13.5.0 sparse
+loongarch            randconfig-r2310-20261208    gcc-11.5.0 sparse
+m68k                              allmodconfig    gcc-16.2.0
+m68k                               allnoconfig    gcc-16.2.0
+m68k                              allyesconfig    clang-24
+m68k                                 defconfig    clang-22
+m68k                                 defconfig    clang-24
+m68k                         m5272c3_defconfig    clang-24
+m68k                         m5272c3_defconfig    gcc-16.2.0
+m68k                        m5282evb_defconfig    clang-24
+m68k                        m5329evb_defconfig    gcc-16.2.0
+m68k                         mvme147_defconfig    gcc-16.2.0
+m68k                             q40_defconfig    clang-24
+m68k                  randconfig-2000-20261208    gcc-8.5.0
+m68k                  randconfig-2000-20261209    gcc-16.2.0
+m68k                  randconfig-2001-20261208    gcc-8.5.0
+m68k                  randconfig-2001-20261209    gcc-16.2.0
+m68k                  randconfig-2200-20261208    gcc-8.5.0  smatch
+m68k                  randconfig-2200-20261209    gcc-8.5.0  smatch
+m68k                 randconfig-r2101-20261209    gcc-12.5.0 cocci
+m68k                 randconfig-r2103-20261209    gcc-12.5.0 cocci
+m68k                 randconfig-r2309-20261208    gcc-13.5.0 sparse
+microblaze                         allnoconfig    gcc-16.2.0
+microblaze                        allyesconfig    gcc-16.2.0
+microblaze                           defconfig    clang-22
+microblaze                           defconfig    clang-24
+microblaze                       mmu_defconfig    gcc-16.2.0
+microblaze            randconfig-2000-20261208    gcc-8.5.0
+microblaze            randconfig-2000-20261209    gcc-16.2.0
+microblaze            randconfig-2001-20261208    gcc-8.5.0
+microblaze            randconfig-2001-20261209    gcc-16.2.0
+microblaze            randconfig-2200-20261208    gcc-9.5.0  smatch
+microblaze            randconfig-2200-20261209    gcc-12.5.0 smatch
+microblaze           randconfig-r2102-20261208    gcc-8.5.0  cocci
+microblaze           randconfig-r2103-20261208    gcc-8.5.0  cocci
+microblaze           randconfig-r2310-20261208    gcc-16.2.0 sparse
+mips                              allmodconfig    gcc-16.2.0
+mips                               allnoconfig    gcc-16.2.0
+mips                              allyesconfig    gcc-16.2.0
+mips                         bcm47xx_defconfig    gcc-16.2.0
+mips                         bcm63xx_defconfig    gcc-16.2.0
+mips                          bigsur_defconfig    gcc-16.2.0
+mips                       bmips_stb_defconfig    clang-17
+mips                          cobalt_defconfig    gcc-16.2.0
+mips                      decstation_defconfig    gcc-16.2.0
+mips                       fuloong2e_defconfig    gcc-16.2.0
+mips                            ip28_defconfig    gcc-16.2.0
+mips                            jazz_defconfig    gcc-16.2.0
+mips                      loongson2k_defconfig    gcc-16.2.0
+mips                         maltaup_defconfig    gcc-16.2.0
+mips                       pic32mzda_defconfig    gcc-16.2.0
+mips                  randconfig-2000-20261208    gcc-15.3.0
+mips                  randconfig-2000-20261209    gcc-10.5.0
+mips                  randconfig-2001-20261208    gcc-15.3.0
+mips                  randconfig-2001-20261209    gcc-10.5.0
+mips                  randconfig-2002-20261208    gcc-15.3.0
+mips                  randconfig-2002-20261209    gcc-10.5.0
+mips                  randconfig-2200-20261208    clang-17   smatch
+mips                  randconfig-2200-20261208    clang-24   smatch
+mips                  randconfig-2200-20261209    clang-17   smatch
+mips                 randconfig-r2101-20261208    gcc-13.5.0 cocci
+mips                 randconfig-r2102-20261209    clang-22   cocci
+mips                 randconfig-r2104-20261208    clang-24   cocci
+mips                 randconfig-r2308-20261208    clang-24   sparse
+mips                 randconfig-r2309-20261208    clang-24   sparse
+nios2                             alldefconfig    gcc-16.2.0
+nios2                             allmodconfig    clang-20
+nios2                              allnoconfig    clang-24
+nios2                                defconfig    clang-22
+nios2                                defconfig    clang-24
+nios2                 randconfig-2000-20261208    gcc-16.2.0
+nios2                 randconfig-2000-20261208    gcc-8.5.0
+nios2                 randconfig-2000-20261209    clang-19
+nios2                 randconfig-2001-20261208    gcc-11.5.0
+nios2                 randconfig-2001-20261208    gcc-16.2.0
+nios2                 randconfig-2001-20261209    clang-19
+nios2                 randconfig-2002-20261208    gcc-9.5.0
+nios2                 randconfig-2002-20261209    gcc-11.5.0
+nios2                 randconfig-2003-20261208    gcc-9.5.0
+nios2                 randconfig-2003-20261209    gcc-11.5.0
+nios2                 randconfig-2200-20261208    gcc-11.5.0 smatch
+nios2                 randconfig-2200-20261209    gcc-8.5.0  smatch
+nios2                randconfig-r2100-20261208    clang-24   cocci
+nios2                randconfig-r2105-20261208    gcc-8.5.0  cocci
+nios2                randconfig-r2105-20261209    gcc-12.5.0 cocci
+nios2                randconfig-r2108-20261208    gcc-16.2.0 cocci
+nios2                randconfig-r2109-20261208    gcc-14     cocci
+nios2                randconfig-r2306-20261208    gcc-11.5.0 sparse
+nios2                randconfig-r2310-20261208    gcc-11.5.0 sparse
+nios2                randconfig-r2311-20261208    gcc-11.5.0 sparse
+openrisc                          allmodconfig    clang-20
+openrisc                           allnoconfig    clang-24
+openrisc          de0_nano_multicore_defconfig    gcc-16.2.0
+openrisc                             defconfig    gcc-16.2.0
+openrisc              randconfig-2000-20261208    gcc-15.3.0
+openrisc              randconfig-2000-20261209    gcc-10.5.0
+openrisc              randconfig-2001-20261208    gcc-15.3.0
+openrisc              randconfig-2001-20261209    gcc-10.5.0
+openrisc              randconfig-2002-20261208    gcc-15.3.0
+openrisc              randconfig-2002-20261209    gcc-10.5.0
+openrisc              randconfig-2200-20261208    gcc-13.5.0 smatch
+openrisc              randconfig-2200-20261209    gcc-12.5.0 smatch
+openrisc             randconfig-r2104-20261209    clang-22   cocci
+openrisc             randconfig-r2306-20261208    gcc-13.5.0 sparse
+openrisc             randconfig-r2307-20261208    clang-22   sparse
+openrisc             randconfig-r2309-20261208    gcc-11.5.0 sparse
+parisc                            allmodconfig    gcc-16.2.0
+parisc                             allnoconfig    clang-24
+parisc                            allyesconfig    clang-17
+parisc                               defconfig    gcc-16.2.0
+parisc                 generic-32bit_defconfig    gcc-16.2.0
+parisc                randconfig-2000-20261208    gcc-16.2.0
+parisc                randconfig-2000-20261208    gcc-8.5.0
+parisc                randconfig-2000-20261209    clang-19
+parisc                randconfig-2001-20261208    gcc-11.5.0
+parisc                randconfig-2001-20261208    gcc-16.2.0
+parisc                randconfig-2001-20261209    clang-19
+parisc                randconfig-2002-20261208    gcc-13.5.0
+parisc                randconfig-2002-20261209    gcc-12.5.0
+parisc                randconfig-2003-20261208    gcc-13.5.0
+parisc                randconfig-2003-20261209    gcc-12.5.0
+parisc                randconfig-2200-20261208    gcc-8.5.0  smatch
+parisc                randconfig-2200-20261209    gcc-8.5.0  smatch
+parisc               randconfig-r2105-20261208    clang-24   cocci
+parisc               randconfig-r2106-20261208    gcc-16.2.0 cocci
+parisc               randconfig-r2304-20261209    gcc-11.5.0 sparse
+parisc               randconfig-r2307-20261208    gcc-8.5.0  sparse
+parisc               randconfig-r2308-20261208    clang-22   sparse
+parisc               randconfig-r2309-20261208    gcc-16.2.0 sparse
+parisc64                             defconfig    clang-22
+parisc64                             defconfig    clang-24
+powerpc                           allmodconfig    gcc-16.2.0
+powerpc                            allnoconfig    clang-24
+powerpc                      asp8347_defconfig    clang-24
+powerpc                       bamboo_defconfig    gcc-16.2.0
+powerpc                       cm5200_defconfig    clang-24
+powerpc                      ksi8560_defconfig    gcc-16.2.0
+powerpc                    microwatt_defconfig    gcc-16.2.0
+powerpc                      mpc512x_defconfig    clang-24
+powerpc                  mpc837x_rdb_defconfig    gcc-16.2.0
+powerpc                   mpc885_ads_defconfig    gcc-16.2.0
+powerpc                       ppc6xx_defconfig    gcc-16.2.0
+powerpc               randconfig-2000-20261208    clang-24
+powerpc               randconfig-2000-20261209    gcc-13.5.0
+powerpc               randconfig-2001-20261208    clang-24
+powerpc               randconfig-2001-20261209    gcc-13.5.0
+powerpc               randconfig-2002-20261208    clang-24
+powerpc               randconfig-2002-20261209    gcc-13.5.0
+powerpc               randconfig-2003-20261208    gcc-13.5.0
+powerpc               randconfig-2003-20261209    gcc-12.5.0
+powerpc               randconfig-2004-20261208    gcc-13.5.0
+powerpc               randconfig-2004-20261209    gcc-12.5.0
+powerpc               randconfig-2200-20261208    gcc-12.5.0 smatch
+powerpc               randconfig-2200-20261209    gcc-9.5.0  smatch
+powerpc              randconfig-r2101-20261208    gcc-8.5.0  cocci
+powerpc              randconfig-r2102-20261208    clang-24   cocci
+powerpc              randconfig-r2108-20261208    clang-24   cocci
+powerpc              randconfig-r2109-20261209    clang-17   cocci
+powerpc              randconfig-r2111-20261208    clang-24   cocci
+powerpc              randconfig-r2303-20261208    gcc-14.4.0 sparse
+powerpc              randconfig-r2306-20261208    gcc-16.2.0 sparse
+powerpc              randconfig-r2307-20261208    gcc-13.5.0 sparse
+powerpc              randconfig-r2311-20261208    gcc-13.5.0 sparse
+powerpc                      tqm8540_defconfig    gcc-16.2.0
+powerpc                      tqm8555_defconfig    gcc-16.2.0
+powerpc                       tqm8xx_defconfig    gcc-16.2.0
+powerpc64             randconfig-2000-20261208    clang-24
+powerpc64             randconfig-2000-20261209    gcc-13.5.0
+powerpc64             randconfig-2001-20261208    clang-24
+powerpc64             randconfig-2001-20261209    gcc-13.5.0
+powerpc64             randconfig-2002-20261208    clang-24
+powerpc64             randconfig-2002-20261209    gcc-13.5.0
+powerpc64             randconfig-2003-20261208    gcc-13.5.0
+powerpc64             randconfig-2003-20261209    gcc-12.5.0
+powerpc64             randconfig-2004-20261208    gcc-13.5.0
+powerpc64             randconfig-2004-20261209    gcc-12.5.0
+powerpc64             randconfig-2200-20261208    gcc-10.5.0 smatch
+powerpc64             randconfig-2200-20261209    clang-22   smatch
+powerpc64            randconfig-r2100-20261208    gcc-8.5.0  cocci
+powerpc64            randconfig-r2101-20261208    gcc-14     cocci
+powerpc64            randconfig-r2301-20261208    gcc-14.4.0 sparse
+riscv                             allmodconfig    clang-24
+riscv                              allnoconfig    clang-24
+riscv                             allyesconfig    clang-24
+riscv                                defconfig    gcc-16.2.0
+riscv                 randconfig-2000-20261208    clang-17
+riscv                 randconfig-2000-20261208    clang-24
+riscv                 randconfig-2000-20261209    clang-24
+riscv                 randconfig-2001-20261208    clang-17
+riscv                 randconfig-2001-20261208    clang-24
+riscv                 randconfig-2001-20261209    clang-24
+riscv                 randconfig-2002-20261208    clang-17
+riscv                 randconfig-2002-20261208    clang-24
+riscv                 randconfig-2002-20261209    clang-24
+riscv                 randconfig-2003-20261208    clang-17
+riscv                 randconfig-2003-20261208    clang-24
+riscv                 randconfig-2003-20261209    clang-24
+riscv                 randconfig-2004-20261208    clang-17
+riscv                 randconfig-2004-20261208    clang-24
+riscv                 randconfig-2004-20261209    clang-24
+riscv                 randconfig-2005-20261208    clang-17
+riscv                 randconfig-2005-20261208    clang-24
+riscv                 randconfig-2005-20261209    clang-24
+riscv                 randconfig-2006-20261208    gcc-11.5.0
+riscv                 randconfig-2006-20261209    gcc-16.2.0
+riscv                 randconfig-2007-20261208    gcc-11.5.0
+riscv                 randconfig-2007-20261209    gcc-16.2.0
+riscv                 randconfig-2200-20261208    gcc-12.5.0 smatch
+riscv                 randconfig-2200-20261209    clang-17   smatch
+riscv                 randconfig-2200-20261209    clang-24   smatch
+riscv                randconfig-r2102-20261209    gcc-12.5.0 cocci
+riscv                randconfig-r2107-20261208    gcc-10.5.0 cocci
+riscv                randconfig-r2108-20261208    clang-24   cocci
+riscv                randconfig-r2110-20261208    clang-24   cocci
+riscv                randconfig-r2111-20261208    gcc-10.5.0 cocci
+riscv                randconfig-r2302-20261208    clang-24   sparse
+riscv                randconfig-r2304-20261208    gcc-14.4.0 sparse
+riscv                randconfig-r2310-20261208    gcc-13.5.0 sparse
+s390                              allmodconfig    clang-17
+s390                               allnoconfig    clang-24
+s390                              allyesconfig    gcc-16.2.0
+s390                                 defconfig    gcc-16.2.0
+s390                  randconfig-2000-20261208    clang-17
+s390                  randconfig-2000-20261208    clang-24
+s390                  randconfig-2000-20261209    gcc-13.5.0
+s390                  randconfig-2001-20261208    clang-17
+s390                  randconfig-2001-20261208    clang-24
+s390                  randconfig-2001-20261209    gcc-13.5.0
+s390                  randconfig-2002-20261208    clang-17
+s390                  randconfig-2002-20261208    clang-24
+s390                  randconfig-2002-20261209    gcc-13.5.0
+s390                  randconfig-2003-20261208    clang-17
+s390                  randconfig-2003-20261208    clang-24
+s390                  randconfig-2003-20261209    gcc-13.5.0
+s390                  randconfig-2004-20261208    clang-17
+s390                  randconfig-2004-20261208    clang-24
+s390                  randconfig-2004-20261209    gcc-13.5.0
+s390                  randconfig-2005-20261208    clang-17
+s390                  randconfig-2005-20261208    clang-22
+s390                  randconfig-2005-20261208    clang-24
+s390                  randconfig-2005-20261209    gcc-13.5.0
+s390                  randconfig-2006-20261208    gcc-11.5.0
+s390                  randconfig-2006-20261209    gcc-16.2.0
+s390                  randconfig-2007-20261208    gcc-11.5.0
+s390                  randconfig-2007-20261209    gcc-16.2.0
+s390                  randconfig-2200-20261208    clang-17   smatch
+s390                  randconfig-2200-20261208    clang-24   smatch
+s390                  randconfig-2200-20261209    clang-24   smatch
+s390                 randconfig-r2103-20261208    gcc-14     cocci
+s390                 randconfig-r2103-20261209    clang-22   cocci
+s390                 randconfig-r2104-20261208    gcc-13.5.0 cocci
+s390                 randconfig-r2105-20261209    clang-22   cocci
+s390                 randconfig-r2106-20261208    clang-24   cocci
+s390                 randconfig-r2106-20261209    gcc-14     cocci
+s390                 randconfig-r2108-20261208    gcc-10.5.0 cocci
+sh                                allmodconfig    gcc-16.2.0
+sh                                 allnoconfig    clang-24
+sh                                allyesconfig    clang-17
+sh                                   defconfig    gcc-14
+sh                         dreamcast_defconfig    gcc-16.2.0
+sh                                j2_defconfig    gcc-16.2.0
+sh                           kfr2r09_defconfig    gcc-16.2.0
+sh                           lboxre2_defconfig    gcc-16.2.0
+sh                      magicpanelr2_defconfig    gcc-16.2.0
+sh                             migor_defconfig    gcc-16.2.0
+sh                    randconfig-2000-20261208    gcc-11.5.0
+sh                    randconfig-2000-20261209    gcc-14.4.0
+sh                    randconfig-2001-20261208    gcc-11.5.0
+sh                    randconfig-2001-20261209    gcc-14.4.0
+sh                    randconfig-2002-20261208    gcc-11.5.0
+sh                    randconfig-2002-20261209    gcc-14.4.0
+sh                    randconfig-2003-20261208    gcc-11.5.0
+sh                    randconfig-2003-20261209    gcc-14.4.0
+sh                    randconfig-2004-20261208    gcc-11.5.0
+sh                    randconfig-2004-20261209    gcc-14.4.0
+sh                    randconfig-2005-20261208    gcc-11.5.0
+sh                    randconfig-2005-20261209    gcc-14.4.0
+sh                    randconfig-2006-20261208    gcc-11.5.0
+sh                    randconfig-2006-20261209    gcc-16.2.0
+sh                    randconfig-2007-20261208    gcc-11.5.0
+sh                    randconfig-2007-20261209    gcc-16.2.0
+sh                    randconfig-2200-20261208    gcc-13.5.0 smatch
+sh                    randconfig-2200-20261209    gcc-12.5.0 smatch
+sh                   randconfig-r2100-20261208    gcc-13.5.0 cocci
+sh                   randconfig-r2105-20261208    gcc-13.5.0 cocci
+sh                   randconfig-r2107-20261208    gcc-14     cocci
+sh                   randconfig-r2111-20261208    clang-24   cocci
+sh                   randconfig-r2111-20261208    gcc-16.2.0 cocci
+sh                   randconfig-r2305-20261208    gcc-14.4.0 sparse
+sh                           sdk7780_defconfig    clang-24
+sh                           sdk7786_defconfig    gcc-16.2.0
+sh                            se7343_defconfig    gcc-16.2.0
+sh                            se7722_defconfig    gcc-16.2.0
+sh                            se7751_defconfig    gcc-16.2.0
+sh                      sh7710voipgw_defconfig    gcc-16.2.0
+sparc                              allnoconfig    clang-24
+sparc                                defconfig    gcc-16.2.0
+sparc                 randconfig-2000-20261208    clang-17
+sparc                 randconfig-2000-20261208    clang-20
+sparc                 randconfig-2000-20261209    gcc-14
+sparc                 randconfig-2001-20261208    clang-17
+sparc                 randconfig-2001-20261208    clang-20
+sparc                 randconfig-2001-20261209    gcc-14
+sparc                 randconfig-2002-20261208    gcc-11.5.0
+sparc                 randconfig-2002-20261209    gcc-10.5.0
+sparc                 randconfig-2003-20261208    gcc-11.5.0
+sparc                 randconfig-2003-20261209    gcc-10.5.0
+sparc                 randconfig-2200-20261208    gcc-16.2.0 smatch
+sparc                 randconfig-2200-20261209    gcc-8.5.0  smatch
+sparc                randconfig-r2110-20261208    gcc-10.5.0 cocci
+sparc                randconfig-r2300-20261208    gcc-14.4.0 sparse
+sparc                randconfig-r2307-20261208    gcc-11.5.0 sparse
+sparc                randconfig-r2308-20261208    gcc-16.2.0 sparse
+sparc64                           allmodconfig    clang-20
+sparc64                              defconfig    gcc-14
+sparc64               randconfig-2000-20261208    clang-17
+sparc64               randconfig-2000-20261208    clang-20
+sparc64               randconfig-2000-20261209    gcc-14
+sparc64               randconfig-2001-20261208    clang-17
+sparc64               randconfig-2001-20261208    clang-20
+sparc64               randconfig-2001-20261209    gcc-14
+sparc64               randconfig-2002-20261208    gcc-11.5.0
+sparc64               randconfig-2002-20261209    gcc-10.5.0
+sparc64               randconfig-2003-20261208    gcc-11.5.0
+sparc64               randconfig-2003-20261209    gcc-10.5.0
+sparc64               randconfig-2200-20261208    clang-24   smatch
+sparc64               randconfig-2200-20261209    clang-20   smatch
+sparc64              randconfig-r2100-20261209    gcc-12.5.0 cocci
+sparc64              randconfig-r2102-20261208    gcc-8.5.0  cocci
+sparc64              randconfig-r2109-20261208    gcc-10.5.0 cocci
+sparc64              randconfig-r2302-20261208    gcc-16.2.0 sparse
+sparc64              randconfig-r2305-20261208    clang-24   sparse
+sparc64              randconfig-r2305-20261208    gcc-16.2.0 sparse
+um                                allmodconfig    clang-17
+um                                 allnoconfig    clang-24
+um                                allyesconfig    gcc-16.2.0
+um                                   defconfig    gcc-14
+um                              i386_defconfig    gcc-14
+um                    randconfig-2000-20261208    clang-17
+um                    randconfig-2000-20261208    clang-20
+um                    randconfig-2000-20261209    gcc-14
+um                    randconfig-2001-20261208    clang-17
+um                    randconfig-2001-20261208    clang-20
+um                    randconfig-2001-20261209    gcc-14
+um                    randconfig-2002-20261208    gcc-11.5.0
+um                    randconfig-2002-20261209    gcc-10.5.0
+um                    randconfig-2003-20261208    gcc-11.5.0
+um                    randconfig-2003-20261209    gcc-10.5.0
+um                    randconfig-2200-20261208    gcc-14     smatch
+um                    randconfig-2200-20261209    gcc-14     smatch
+um                   randconfig-r2100-20261208    gcc-14     cocci
+um                   randconfig-r2101-20261208    gcc-8.5.0  cocci
+um                   randconfig-r2102-20261208    gcc-8.5.0  cocci
+um                   randconfig-r2104-20261208    gcc-8.5.0  cocci
+um                   randconfig-r2107-20261208    gcc-16.2.0 cocci
+um                   randconfig-r2108-20261208    clang-24   cocci
+um                   randconfig-r2111-20261208    gcc-14     cocci
+um                   randconfig-r2306-20261208    clang-24   sparse
+um                   randconfig-r2311-20261208    gcc-14     sparse
+um                            x86_64_defconfig    gcc-14
+x86_64                            allmodconfig    clang-22
+x86_64                             allnoconfig    clang-24
+x86_64                            allyesconfig    clang-22
+x86_64      buildonly-randconfig-1000-20261209    clang-22
+x86_64      buildonly-randconfig-1001-20261209    clang-22
+x86_64      buildonly-randconfig-1002-20261209    clang-22
+x86_64      buildonly-randconfig-1003-20261209    clang-22
+x86_64      buildonly-randconfig-1004-20261209    clang-22
+x86_64      buildonly-randconfig-1005-20261209    clang-22
+x86_64                               defconfig    gcc-14
+x86_64                                   kexec    clang-22
+x86_64                                   kexec    clang-23
+x86_64                randconfig-2000-20261208    clang-22
+x86_64                randconfig-2000-20261208    clang-23
+x86_64                randconfig-2000-20261209    gcc-14
+x86_64                randconfig-2001-20261208    clang-22
+x86_64                randconfig-2001-20261208    clang-23
+x86_64                randconfig-2001-20261209    gcc-14
+x86_64                randconfig-2002-20261208    clang-22
+x86_64                randconfig-2002-20261208    clang-23
+x86_64                randconfig-2002-20261209    gcc-14
+x86_64                randconfig-2003-20261208    clang-22
+x86_64                randconfig-2003-20261208    clang-23
+x86_64                randconfig-2003-20261209    gcc-14
+x86_64                randconfig-2004-20261208    clang-22
+x86_64                randconfig-2004-20261208    clang-23
+x86_64                randconfig-2004-20261209    gcc-14
+x86_64                randconfig-2005-20261208    clang-22
+x86_64                randconfig-2005-20261208    clang-23
+x86_64                randconfig-2005-20261209    gcc-14
+x86_64                randconfig-2006-20261208    clang-22
+x86_64                randconfig-2006-20261208    clang-23
+x86_64                randconfig-2006-20261209    gcc-12
+x86_64                randconfig-2007-20261208    clang-22
+x86_64                randconfig-2007-20261208    clang-23
+x86_64                randconfig-2007-20261209    gcc-12
+x86_64                randconfig-2008-20261208    clang-22
+x86_64                randconfig-2008-20261208    clang-23
+x86_64                randconfig-2008-20261209    gcc-12
+x86_64                randconfig-2009-20261208    clang-22
+x86_64                randconfig-2009-20261208    clang-23
+x86_64                randconfig-2009-20261209    gcc-12
+x86_64                randconfig-2010-20261208    clang-22
+x86_64                randconfig-2010-20261208    clang-23
+x86_64                randconfig-2010-20261209    gcc-12
+x86_64                randconfig-2011-20261208    clang-22
+x86_64                randconfig-2011-20261208    clang-23
+x86_64                randconfig-2011-20261209    gcc-12
+x86_64                randconfig-2100-20261208    gcc-14     cocci
+x86_64                randconfig-2100-20261209    gcc-13     cocci
+x86_64                randconfig-2101-20261208    gcc-14     cocci
+x86_64                randconfig-2101-20261209    gcc-13     cocci
+x86_64                randconfig-2102-20261208    gcc-14     cocci
+x86_64                randconfig-2102-20261209    gcc-13     cocci
+x86_64                randconfig-2103-20261208    gcc-14     cocci
+x86_64                randconfig-2103-20261209    gcc-13     cocci
+x86_64                randconfig-2104-20261208    gcc-14     cocci
+x86_64                randconfig-2104-20261209    gcc-13     cocci
+x86_64                randconfig-2105-20261208    gcc-14     cocci
+x86_64                randconfig-2105-20261209    gcc-13     cocci
+x86_64                randconfig-2200-20261208    gcc-14     smatch
+x86_64                randconfig-2200-20261209    gcc-14     smatch
+x86_64                randconfig-2300-20261208    clang-22   sparse
+x86_64                randconfig-2300-20261209    clang-22   sparse
+x86_64                randconfig-2301-20261208    clang-22   sparse
+x86_64                randconfig-2301-20261209    clang-22   sparse
+x86_64                randconfig-2302-20261208    clang-22   sparse
+x86_64                randconfig-2302-20261209    clang-22   sparse
+x86_64               randconfig-r2101-20261209    clang-22   cocci
+x86_64               randconfig-r2105-20261208    gcc-14     cocci
+x86_64               randconfig-r2106-20261208    clang-24   cocci
+x86_64               randconfig-r2109-20261209    gcc-14     cocci
+x86_64               randconfig-r2111-20261209    clang-17   cocci
+x86_64               randconfig-r2306-20261208    clang-22   sparse
+x86_64                                rhel-9.4    clang-22
+x86_64                                rhel-9.4    clang-23
+x86_64                            rhel-9.4-bpf    clang-22
+x86_64                            rhel-9.4-bpf    clang-23
+x86_64                            rhel-9.4-bpf    gcc-14
+x86_64                           rhel-9.4-func    clang-22
+x86_64                           rhel-9.4-func    clang-23
+x86_64                     rhel-9.4-kselftests    clang-22
+x86_64                     rhel-9.4-kselftests    clang-23
+x86_64                          rhel-9.4-kunit    clang-22
+x86_64                          rhel-9.4-kunit    clang-23
+x86_64                          rhel-9.4-kunit    gcc-14
+x86_64                            rhel-9.4-ltp    clang-22
+x86_64                            rhel-9.4-ltp    clang-23
+x86_64                            rhel-9.4-ltp    gcc-14
+x86_64                           rhel-9.4-rust    clang-22
+x86_64                           rhel-9.4-rust    clang-22
+x86_64                           rhel-9.4-rust    clang-23
+xtensa                             allnoconfig    clang-24
+xtensa                            allyesconfig    clang-20
+xtensa                   nommu_kc705_defconfig    clang-17
+xtensa                randconfig-2000-20261208    clang-24
+xtensa                randconfig-2000-20261209    clang-24
+xtensa                randconfig-2001-20261208    clang-24
+xtensa                randconfig-2001-20261209    clang-24
+xtensa                randconfig-2002-20261208    gcc-11.5.0
+xtensa                randconfig-2002-20261209    gcc-10.5.0
+xtensa                randconfig-2003-20261208    gcc-11.5.0
+xtensa                randconfig-2003-20261209    gcc-10.5.0
+xtensa                randconfig-2200-20261208    gcc-11.5.0 smatch
+xtensa                randconfig-2200-20261209    gcc-10.5.0 smatch
+xtensa               randconfig-r2100-20261209    clang-22   cocci
+xtensa               randconfig-r2101-20261208    clang-24   cocci
+xtensa               randconfig-r2103-20261208    gcc-8.5.0  cocci
+xtensa               randconfig-r2106-20261208    clang-24   cocci
+xtensa               randconfig-r2107-20261209    gcc-14     cocci
+xtensa               randconfig-r2109-20261208    clang-24   cocci
+xtensa               randconfig-r2302-20261208    gcc-14.4.0 sparse
+xtensa               randconfig-r2302-20261209    gcc-11.5.0 sparse
+xtensa               randconfig-r2306-20261208    gcc-11.5.0 sparse
+xtensa               randconfig-r2308-20261208    gcc-11.5.0 sparse
+xtensa                     xip_kc705_defconfig    gcc-16.2.0
 
-
-
-> 0000:00:00.0 Host bridge [0600]: Intel Corporation Meteor Lake-H 6p+8e cores Host Bridge/DRAM Controller [8086:7d01] (rev 04)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IOMMU group 1
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: igen6_edac
-> 	Kernel modules: igen6_edac
-> 
-> 0000:00:01.0 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors PCIe Root Port #12 [8086:7ecc] (rev 10) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 122, IOMMU group 2
-> 	Bus: primary=00, secondary=01, subordinate=01, sec-latency=0
-> 	I/O behind bridge: 3000-3fff [size=4K] [16-bit]
-> 	Memory behind bridge: 89000000-89ffffff [size=16M] [32-bit]
-> 	Prefetchable memory behind bridge: 4000000000-4201ffffff [size=8224M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08) (prog-if 00 [VGA controller])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 129, IOMMU group 0
-> 	Memory at 622a000000 (64-bit, prefetchable) [size=16M]
-> 	Memory at 4210000000 (64-bit, prefetchable) [size=256M]
-> 	Expansion ROM at 000c0000 [virtual] [disabled] [size=128K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: i915
-> 	Kernel modules: i915, xe
-> 
-> 0000:00:04.0 Signal processing controller [1180]: Intel Corporation Core Ultra 200H/200V Series Processors Dynamic Tuning Technology (DTT) [8086:7d03] (rev 04)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 3
-> 	Memory at 622d2c0000 (64-bit, non-prefetchable) [size=128K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: proc_thermal_pci
-> 	Kernel modules: processor_thermal_device_pci
-> 
-> 0000:00:05.0 Multimedia controller [0480]: Intel Corporation Core Ultra 200H/200V Series Processors IPU [8086:7d19] (rev 04)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 4
-> 	Memory at 622c000000 (64-bit, non-prefetchable) [size=16M]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel-ipu6
-> 	Kernel modules: intel_ipu6
-> 
-> 0000:00:06.0 PCI bridge [0604]: Intel Corporation Meteor Lake-H/U PCIe Root Port #9 [8086:7e4d] (rev 20) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 123, IOMMU group 5
-> 	Bus: primary=00, secondary=02, subordinate=02, sec-latency=0
-> 	I/O behind bridge: [disabled] [16-bit]
-> 	Memory behind bridge: 8a100000-8a1fffff [size=1M] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:07.0 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #16 [8086:7ec4] (rev 10) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 124, IOMMU group 6
-> 	Bus: primary=00, secondary=03, subordinate=2c, sec-latency=0
-> 	I/O behind bridge: f000-ffff [size=4K] [16-bit]
-> 	Memory behind bridge: 82000000-87ffffff [size=96M] [32-bit]
-> 	Prefetchable memory behind bridge: 4220000000-4a1fffffff [size=32G] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:07.1 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #17 [8086:7ec5] (rev 10) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 125, IOMMU group 7
-> 	Bus: primary=00, secondary=2d, subordinate=56, sec-latency=0
-> 	I/O behind bridge: d000-dfff [size=4K] [16-bit]
-> 	Memory behind bridge: 7c000000-81ffffff [size=96M] [32-bit]
-> 	Prefetchable memory behind bridge: 4a20000000-521fffffff [size=32G] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:07.2 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #18 [8086:7ec6] (rev 10) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 126, IOMMU group 8
-> 	Bus: primary=00, secondary=57, subordinate=80, sec-latency=0
-> 	I/O behind bridge: c000-cfff [size=4K] [16-bit]
-> 	Memory behind bridge: 76000000-7bffffff [size=96M] [32-bit]
-> 	Prefetchable memory behind bridge: 5220000000-5a1fffffff [size=32G] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:07.3 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #19 [8086:7ec7] (rev 10) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 127, IOMMU group 9
-> 	Bus: primary=00, secondary=81, subordinate=aa, sec-latency=0
-> 	I/O behind bridge: [disabled] [16-bit]
-> 	Memory behind bridge: 70000000-75ffffff [size=96M] [32-bit]
-> 	Prefetchable memory behind bridge: 5a20000000-621fffffff [size=32G] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:08.0 System peripheral [0880]: Intel Corporation Meteor Lake-P Gaussian & Neural-Network Accelerator [8086:7e4c] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: fast devsel, IRQ 255, IOMMU group 10
-> 	Memory at 622d320000 (64-bit, non-prefetchable) [disabled] [size=4K]
-> 	Capabilities: <access denied>
-> 
-> 0000:00:0a.0 Signal processing controller [1180]: Intel Corporation Core Ultra 200H/200V Series Processors Platform Monitoring Technology (PMT) [8086:7d0d] (rev 01)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: fast devsel, IOMMU group 11
-> 	Memory at 622d280000 (64-bit, non-prefetchable) [size=256K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel_vsec
-> 	Kernel modules: intel_vsec
-> 
-> 0000:00:0b.0 Processing accelerators [1200]: Intel Corporation Core Ultra 200H/200V Series Processors NPU [8086:7d1d] (rev 04)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 189, IOMMU group 12
-> 	Memory at 6220000000 (64-bit, non-prefetchable) [size=128M]
-> 	Memory at 622d31f000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel_vpu
-> 	Kernel modules: intel_vpu
-> 
-> 0000:00:0d.0 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors USB xHCI [8086:7ec0] (rev 10) (prog-if 30 [XHCI])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, medium devsel, latency 0, IRQ 191, IOMMU group 13
-> 	Memory at 622d300000 (64-bit, non-prefetchable) [size=64K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: xhci_hcd
-> 	Kernel modules: xhci_pci
-> 
-> 0000:00:0d.2 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors Thunderbolt DMA0 [8086:7ec2] (rev 10) (prog-if 40 [USB4 Host Interface])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 13
-> 	Memory at 622d240000 (64-bit, non-prefetchable) [size=256K]
-> 	Memory at 622d31e000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: thunderbolt
-> 	Kernel modules: thunderbolt
-> 
-> 0000:00:0d.3 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors Thunderbolt DMA1 [8086:7ec3] (rev 10) (prog-if 40 [USB4 Host Interface])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 13
-> 	Memory at 622d200000 (64-bit, non-prefetchable) [size=256K]
-> 	Memory at 622d31d000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: thunderbolt
-> 	Kernel modules: thunderbolt
-> 
-> 0000:00:0e.0 RAID bus controller [0104]: Intel Corporation Core Ultra 200H/200V Series Processors VMD [8086:7d0b] (prog-if 00 [Vendor specific])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IOMMU group 14
-> 	Memory at 6228000000 (64-bit, non-prefetchable) [size=32M]
-> 	Memory at 88000000 (32-bit, non-prefetchable) [size=16M]
-> 	Memory at 622b000000 (64-bit, non-prefetchable) [size=16M]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: vmd
-> 	Kernel modules: vmd, ahci
-> 
-> 0000:00:12.0 Serial controller [0700]: Intel Corporation Meteor Lake-P Integrated Sensor Hub [8086:7e45] (rev 20) (prog-if 00 [8250])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 190, IOMMU group 15
-> 	Memory at 622d2f0000 (64-bit, non-prefetchable) [size=64K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel_ish_ipc
-> 	Kernel modules: intel_ish_ipc
-> 
-> 0000:00:14.0 USB controller [0c03]: Intel Corporation Meteor Lake-P USB 3.2 Gen 2x1 xHCI Host Controller [8086:7e7d] (rev 20) (prog-if 30 [XHCI])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, medium devsel, latency 0, IRQ 199, IOMMU group 16
-> 	Memory at 622d2e0000 (64-bit, non-prefetchable) [size=64K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: xhci_hcd
-> 	Kernel modules: xhci_pci
-> 
-> 0000:00:14.2 RAM memory [0500]: Intel Corporation Meteor Lake-H/U Shared SRAM [8086:7e7f] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: fast devsel, IOMMU group 16
-> 	Memory at 622d314000 (64-bit, non-prefetchable) [size=16K]
-> 	Memory at 622d31c000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel_pmc_ssram_telemetry
-> 	Kernel modules: intel_pmc_ssram_telemetry
-> 
-> 0000:00:15.0 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #0 [8086:7e78] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 32, IOMMU group 17
-> 	Memory at 4209000000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel-lpss
-> 	Kernel modules: intel_lpss_pci
-> 
-> 0000:00:15.3 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #3 [8086:7e7b] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 35, IOMMU group 17
-> 	Memory at 4209001000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: intel-lpss
-> 	Kernel modules: intel_lpss_pci
-> 
-> 0000:00:16.0 Communication controller [0780]: Intel Corporation Meteor Lake-P CSME HECI #1 [8086:7e70] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 226, IOMMU group 18
-> 	Memory at 622d319000 (64-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: mei_me
-> 	Kernel modules: mei_me
-> 
-> 0000:00:16.3 Serial controller [0700]: Intel Corporation Meteor Lake-P Keyboard and Text (KT) Redirection [8086:7e73] (rev 20) (prog-if 02 [16550])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: 66MHz, fast devsel, IRQ 19, IOMMU group 18
-> 	I/O ports at 4020 [size=8]
-> 	Memory at 8a281000 (32-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: serial
-> 	Kernel modules: 8250_pci
-> 
-> 0000:00:1c.0 PCI bridge [0604]: Intel Corporation Meteor Lake-H/U PCIe Root Port #8 [8086:7e3f] (rev 20) (prog-if 00 [Normal decode])
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 128, IOMMU group 19
-> 	Bus: primary=00, secondary=ab, subordinate=ab, sec-latency=0
-> 	I/O behind bridge: [disabled] [16-bit]
-> 	Memory behind bridge: 8a000000-8a0fffff [size=1M] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:00:1f.0 ISA bridge [0601]: Intel Corporation Meteor Lake-H eSPI Controller [8086:7e02] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IOMMU group 20
-> 
-> 0000:00:1f.3 Multimedia audio controller [0401]: Intel Corporation Meteor Lake-P HD Audio Controller [8086:7e28] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 64, IRQ 256, IOMMU group 20
-> 	Memory at 622d310000 (64-bit, non-prefetchable) [size=16K]
-> 	Memory at 622d000000 (64-bit, non-prefetchable) [size=2M]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: sof-audio-pci-intel-mtl
-> 	Kernel modules: snd_sof_pci_intel_mtl, snd_hda_intel
-> 
-> 0000:00:1f.4 SMBus [0c05]: Intel Corporation Meteor Lake-P SMBus Controller [8086:7e22] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: medium devsel, IRQ 18, IOMMU group 20
-> 	Memory at 622d318000 (64-bit, non-prefetchable) [size=256]
-> 	I/O ports at efa0 [size=32]
-> 	Kernel driver in use: i801_smbus
-> 	Kernel modules: i2c_i801
-> 
-> 0000:00:1f.5 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P SPI Controller [8086:7e23] (rev 20)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: fast devsel, IOMMU group 20
-> 	Memory at 8a200000 (32-bit, non-prefetchable) [size=4K]
-> 	Kernel driver in use: intel-spi
-> 	Kernel modules: spi_intel_pci
-> 
-> 0000:01:00.0 3D controller [0302]: NVIDIA Corporation AD107GLM [RTX 2000 Ada Generation Laptop GPU] [10de:28b8] (rev a1)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 255, IOMMU group 21
-> 	Memory at 89000000 (32-bit, non-prefetchable) [size=16M]
-> 	Memory at 4000000000 (64-bit, prefetchable) [size=8G]
-> 	Memory at 4200000000 (64-bit, prefetchable) [size=32M]
-> 	I/O ports at 3000 [size=128]
-> 	Expansion ROM at <ignored> [disabled]
-> 	Capabilities: <access denied>
-> 	Kernel modules: nouveau, nvidia_drm, nvidia
-> 
-> 0000:02:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)
-> 	Subsystem: Intel Corporation BE200 320MHz [Gale Peak] [8086:40f0]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 22
-> 	Memory at 8a100000 (64-bit, non-prefetchable) [size=16K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: iwlwifi
-> 	Kernel modules: iwlwifi
-> 
-> 0000:81:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Physical Slot: 15
-> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 23
-> 	Bus: primary=81, secondary=82, subordinate=aa, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 70000000-75ffffff [size=96M] [32-bit]
-> 	Prefetchable memory behind bridge: 5a20000000-621fffffff [size=32G] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:82:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: fast devsel, IRQ 16, IOMMU group 24
-> 	Bus: primary=82, secondary=83, subordinate=83, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: [disabled] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:82:01.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 248, IOMMU group 25
-> 	Bus: primary=82, secondary=84, subordinate=90, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 70000000-71efffff [size=31M] [32-bit]
-> 	Prefetchable memory behind bridge: 5a20000000-5cca9fffff [size=10922M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:82:02.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 249, IOMMU group 26
-> 	Bus: primary=82, secondary=91, subordinate=9d, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 71f00000-73dfffff [size=31M] [32-bit]
-> 	Prefetchable memory behind bridge: 5ccaa00000-5f753fffff [size=10922M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:82:03.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 250, IOMMU group 27
-> 	Bus: primary=82, secondary=9e, subordinate=a9, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 73e00000-75cfffff [size=31M] [32-bit]
-> 	Prefetchable memory behind bridge: 5f75400000-621fdfffff [size=10922M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:82:04.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 251, IOMMU group 28
-> 	Bus: primary=82, secondary=aa, subordinate=aa, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: [disabled] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:84:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Physical Slot: 1
-> 	Flags: bus master, fast devsel, latency 0, IRQ 17, IOMMU group 29
-> 	Bus: primary=84, secondary=85, subordinate=90, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 70000000-71efffff [size=31M] [32-bit]
-> 	Prefetchable memory behind bridge: 5a20000000-5cca9fffff [size=10922M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:85:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: fast devsel, IRQ 17, IOMMU group 30
-> 	Bus: primary=85, secondary=86, subordinate=86, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: [disabled] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:85:01.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 252, IOMMU group 31
-> 	Bus: primary=85, secondary=87, subordinate=89, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 70000000-708fffff [size=9M] [32-bit]
-> 	Prefetchable memory behind bridge: 5a20000000-5b037fffff [size=3640M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:85:02.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 253, IOMMU group 32
-> 	Bus: primary=85, secondary=8a, subordinate=8c, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 70900000-711fffff [size=9M] [32-bit]
-> 	Prefetchable memory behind bridge: 5b03800000-5be6ffffff [size=3640M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:85:03.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 254, IOMMU group 33
-> 	Bus: primary=85, secondary=8d, subordinate=8f, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: 71200000-71afffff [size=9M] [32-bit]
-> 	Prefetchable memory behind bridge: 5be7000000-5cca7fffff [size=3640M] [32-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:85:04.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
-> 	Subsystem: Intel Corporation Device [8086:0000]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 255, IOMMU group 34
-> 	Bus: primary=85, secondary=90, subordinate=90, sec-latency=0
-> 	I/O behind bridge: [disabled] [32-bit]
-> 	Memory behind bridge: [disabled] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 0000:ab:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS5260 PCI Express Card Reader [10ec:5260] (rev 01)
-> 	Subsystem: Dell Device [1028:0cc7]
-> 	Flags: bus master, fast devsel, latency 0, IRQ 188, IOMMU group 35
-> 	Memory at 8a000000 (32-bit, non-prefetchable) [size=4K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: rtsx_pci
-> 	Kernel modules: rtsx_pci
-> 
-> 10000:e0:06.0 System peripheral [0880]: Intel Corporation RST VMD Managed Controller [8086:09ab]
-> 	Flags: fast devsel, IOMMU group 14
-> 
-> 10000:e0:06.1 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors PCIe Root Port #10 [8086:7eca] (rev 10) (prog-if 00 [Normal decode])
-> 	Flags: bus master, fast devsel, latency 0, IRQ 132, IOMMU group 14
-> 	Bus: primary=00, secondary=e1, subordinate=e1, sec-latency=0
-> 	I/O behind bridge: [disabled] [16-bit]
-> 	Memory behind bridge: 88000000-880fffff [size=1M] [32-bit]
-> 	Prefetchable memory behind bridge: [disabled] [64-bit]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: pcieport
-> 	Kernel modules: shpchp
-> 
-> 10000:e1:00.0 Non-Volatile memory controller [0108]: Micron Technology Inc 3500 NVMe SSD [1344:5415] (rev 01) (prog-if 02 [NVM Express])
-> 	Subsystem: Micron Technology Inc Device [1344:2b00]
-> 	Flags: bus master, fast devsel, latency 0, IOMMU group 14
-> 	Memory at 88000000 (64-bit, non-prefetchable) [size=16K]
-> 	Capabilities: <access denied>
-> 	Kernel driver in use: nvme
-> 	Kernel modules: nvme
-> 
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
