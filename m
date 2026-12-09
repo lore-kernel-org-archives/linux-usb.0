@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840709;
-	b=5cKWdEgl/9AvLdFP6fE8RubwAsiV0iqgBRcSA75IJL2uO1EUOBVHo29N+zhGxs5ky2pG
-	 eeFvixYIDfi0rNSRoifajtQIBCO03gGCTo96EEeAfnbilJAxc0OniJLj2Hp0WC18MVLbP
-	 fp/Tse2jDQuvWwVdHppuhK7hIiCorTbwIl/hJ6mShx+jxJ9Mlffy5KlC9SWewfFEvcWvT
-	 JgnRJsoJyX099Aw2ZaQT5nvUaOq9ldAdTtQmt3gYpxOzFkmndKcqzvG5j+k6RP9W/AmKo
-	 DyU/ZzoA11AymQ/5AP8hCeuVeElVZvkrwkd49CPzz2YUHuRvECJ30oqWsZ78unDe8Gw==
+	t=1796841124;
+	b=LJ9Mxoo/pHghpwoJdt8dY0isoUh9SSH5hsefjlvEfuaMygmW9SMjoIVtL8o6/KH5njyq
+	 fRwtiLaZlER2Ru7hZCBeJOh9FyMcJKGZHKO0wL3vM5Nx51PBNAyZsCMbA9zlsemYTUNgk
+	 F5YjYQxVMrv6YHOWQJhqffIKEqe/df/SZ9d9apW+ax7lJosW3rd3VsrhDHmxLYZWLn2em
+	 2vceOXUw6caF6H9BiE4raZz+FuYN94YZNBK+l3WR2lGpa+u0jhTpFASSoEKbm1jcLEkqb
+	 3eWjoUy6epJbwhoB3x941rJ2bDLGT07CKWS8hYfP7CCtY/J+0lafT3QbhJyGhEYDcFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840709;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2wY4C6GbaJoFvMAIARpLG/qC+sLVomOC/EdLOImhl3s=;
-	b=PaESc0QM6ZYjBnQ32EIIqhSriaActuB2Ucq01YFQ7ofMMi2sDvZuZvvyh5a0/CULvAcX
-	 EcTTwmkeWRRDXbV2lh4/4bVeB08xw0KtKNvNtMxB3CGvIiGVkP/2JUS/ePdwveHUOLt+L
-	 r1wYFxR6RlIZiD+XjwGhghRROsugt29JtYvoJbyCwFpKU7Cx/gUqyE4zeJt1M3HUGJVn5
-	 MZj5RD3lTjJv/9GoC8MwIR7MfodhWH3hZqAB0pit9WK9h4mi79b+6NRbWCLa4gK9pHoq6
-	 pNKJIqBHBuk8YCNJX8nD1sX0bxzIxz80O/IZFva90vl1Qs6MLvBk/PzHLhdOVq/AmKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841124;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=S6OjFC7jagKzr/D2S5kM3sCnhoU+VyfrAb9wtFjc0LY=;
+	b=uDB9xWehp0LeQfDuL1SEBM3N7AJZii5WgRTjg5QMh1/gycTtT32H4v4wQxIExZyk4CpT
+	 Sj1edM01HHTfmAfZARaLRjMKBkB+t/WCvfZ8jaw4OKRfhpTVHF1C+A94vmlJrZQiniSOR
+	 JNqWeuJCdMhDOs9kiTI2AJTBpnegEl48taMDItqenZvJ/6Mns6kLjb4l/s0L5rhVeWYhk
+	 m48qJk0PVg2HYJW43MbM4Zrox6Nc74YFCf/x4hCSUG95bdEFIjSxrLG2KyoRjMV5ge8gt
+	 naBf8niQN//i7nUQzQBy/DAa59GvnbDdc4xjFOUxUK0zvokafx57cUq0i8fuu8q5z0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak0amChd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DtEZZ2fT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LWVqLTGy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E849606A31A;
-	Wed,  9 Dec 2026 18:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F1E606A31D
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 18:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F1E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak0amChd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3951F0092B;
-	Wed,  9 Dec 2026 18:25:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840708;
-	bh=2wY4C6GbaJoFvMAIARpLG/qC+sLVomOC/EdLOImhl3s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ak0amChdWNlUOVlztcF9haXWlFoohJGHJYMBq7Z86N54v4FzbHdkX3Qm5JNOMF9qY
-	 vV2jciBwrZi1gEq8ogoP+qoKQXbjLUe2T64BtpzVwMT8isS8eGeXwRVinMTc09fW3K
-	 uwbhOdXMXhz1iYANIA8JAGqdOhv+52afzuUdfQRmnc/3HnO1rGqsQbTT2i7mol4OFE
-	 Btc5mOXRR9AGv5m9m9QNZKG2KteVq3vWQxqZX4HVHT7kHUM50Vp2OkuXRRoBkiVZTJ
-	 hL5/am4h0iBhjLHOc8HotbwAyzn2FTzzYkipht3oU4yfq4zdBACTXtTMQfE8LOPoLg
-	 1GG8V+pd0/yvw==
-Message-ID: <sashiko-outbox-259359@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 7/8] ALSA: usb: babyfacepro: add the hardware DSP EQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SXNtYcOvbCBCYWhsb3Vs?= <ismail@ismailbahloul.com>, linux-sound@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209172901.61994-8-ismail@ismailbahloul.com>
-References: <20261209172901.61994-1-ismail@ismailbahloul.com>
- <20261209172901.61994-8-ismail@ismailbahloul.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DtEZZ2fT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LWVqLTGy
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9I8Lj4513402
+	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 18:32:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=S6OjFC7jagKzr/D2S5kM3s
+	CnhoU+VyfrAb9wtFjc0LY=; b=DtEZZ2fTv/VowBJPasj9Js0aOFkKJkfYCo1thg
+	ti8+QTTnS9/oVoY35doysJkisoHkJ/X5XNXZhDWLbddtq2evA5stMNN96dZMI73o
+	sbb8lJOuuvIy/Qm7M5e+HsFTfweE7BYvG+8kietEL2IitJ6Aip8IBKmO0ifT0GRs
+	ZYiC3nMCT/UTS6WH87RoOHchy9P4jHZsEVEk89nw+njUKdSWWVUZmcQdYIfWt7+Z
+	GfDIiT8+3mbZy/BPhIi6ginyiIeM2YPIjDy6cGmOmEWQ4gcuOs8v2RzObdLkXooZ
+	gacQLiFGc2uvzoJj7Xb+9IljQATLG469ugKOAbSr9gxb8azg==
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k03q9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 18:32:01 +0000 (GMT)
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4f327bb8235so1011307fac.1
+        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 10:32:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796841121; x=1797445921; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S6OjFC7jagKzr/D2S5kM3sCnhoU+VyfrAb9wtFjc0LY=;
+        b=LWVqLTGywJrtNa5cufGfTMUV5eqrlnLn5diiEN/2Hi03Kx+V8WF/TaligXfqeyLLXc
+         csiQXu0H2U5mRyofxlOFfyNiNB17TDw670Fv7ASmOfY5cqf2YFeyVe+CZNAY3G9NmCp+
+         hyx9U45v5FVvUuTMWjU1gBKQLv5HFrrcdcQwLNRQhUN7q6mKwLz8csBmorhU8cqoPxvm
+         6fzU+FXlEb4ydvnFzgaw7qORbya2BTyvwUwC6V/VMOU1zRJQBscWT5t6kMzo3TNjYNxE
+         adj6ZQfpRf3FJHrBBTOcyXUnP+7nGXphkPfO8Zl+unT0+ftGBWq7bkgqTxwisNxdphXk
+         C8FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841121; x=1797445921;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=S6OjFC7jagKzr/D2S5kM3sCnhoU+VyfrAb9wtFjc0LY=;
+        b=CSxiV9A/v0kbBKBFAYquDRO3/MN/nfP5cki33MgjD2xcgZ9mwifmJfoiJcDKy31nB6
+         QVP+7JtSX9kW6xJi2Pytm4easJHfVKuG1EwR1o1tFrQP/dfWDMWXeXo/4Rm3ORHXCLgV
+         WuI1uBEG/SEwP4x+cqHR1QSXuogZFjefrTynx2jAHluch2Wi7VInMA1TmAgWQFpuxrWV
+         vidHX55IljyyLGWgUVWVmU1mNcpMR9emvwnQ1ou5lJLX7PdAe1NWsTKzZJUPF3WZ6HlC
+         CcT1hH6LN4Tx5Z8IMnNYMwgV0OVzDJnNpWc3ktxu3OHN2HpB2KZWNj3cAgNa1aPUITO0
+         KvIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHh+Iwo/FoEY40Q5RO2/y75lboWVlbjODN2ownbw42jbmijsOl/kpt5tHUDNdUNJaBh1fbgUFzX2+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OCjWMSqQScvWjgnC66PasW9A4xdfpZaf+SHdNAWqjdcGFYeXA
+	hqkicrTbRUTrMGHsabyZCa5HmPHgq2vuIOLUccYtseua8CnkR2jrQSoCiPDH24FvoufQg+m4+BB
+	Ugws5gsPiPsXHiX5T1gQfnkmOXMEDX958B80ngwgYdh/9rhZeWjivAlD8Mc5YseM=
+X-Gm-Gg: AZFdTZfSASg2XbMf6Y4p410hxOJFkl+dqQDbbYkNSleRkupu8t31CCiz0BQleU++QHe
+	r3w7jeWqfG054bl8Vpj3lAd9Y7fY/7Vf8qTPjARoCIMP/Lb+sjhkmwl7sEk11g7QUJ5ZmBTSPZS
+	4hCkngjOZIW6PoHZJbh4K42wJMla867YkvqOomKoxsIf+ExKCv35WX1qnZbjgVUyZTV+iDFE9d6
+	yuKxI+Ggl22q/aZSfk75semGD6/LnpMxUj+OHNTgUq1LSzKWLNSUM+SGgjHIvUxc53YUD8Lb4+x
+	hrZdxkCp/Nn4oblLZYIqLGkt+4MtWlwF/EI5eDWKsauAdc7E9Ei5GwhBcgCNil5D/jQ+2syt3I3
+	+7VAMDefBFdAVgqL9yk/YmmiWlWy36JX9J5gYajKi5KYsroAr33F8dOMNrSZ604N+YMOUgg==
+X-Received: by 2002:a05:6870:700d:b0:4bc:97d1:dfd5 with SMTP id 586e51a60fabf-4f515c2b19cmr2514270fac.57.1796841120855;
+        Wed, 09 Dec 2026 10:32:00 -0800 (PST)
+X-Received: by 2002:a05:6870:700d:b0:4bc:97d1:dfd5 with SMTP id 586e51a60fabf-4f515c2b19cmr2514239fac.57.1796841120350;
+        Wed, 09 Dec 2026 10:32:00 -0800 (PST)
+Received: from [172.17.0.1] ([104.57.184.186])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2475926fac.12.2026.12.09.10.31.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:31:59 -0800 (PST)
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 12:31:58 -0600
+Subject: [PATCH] dt-bindings: usb: cypress,cypd4226: Allow pinctrl
+ properties
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,224 +114,121 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:25:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-cypd4226-v1-1-cd2e994d438d@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNL3eTKghQTIyMz3WRDM8PUZGNTUxMTcyWg8oKi1LTMCrBR0bEQfnF
+ pUlZqcglIv1JtLQCkJQ7YbAAAAA==
+X-Change-ID: 20261209-cypd4226-c161ec355447
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Wayne Chang <waynec@nvidia.com>,
+        Akash Kumar <akash.kumar@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>,
+        linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+        kernel test robot <lkp@intel.com>,
+        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1954;
+ i=bjorn.andersson@oss.qualcomm.com; h=from:subject:message-id;
+ bh=LGMtVqTfOiEDpeadSEUIBCCswn5S89zrshduqYLdZFE=;
+ b=owEBgwJ8/ZANAwAKAQsfOT8Nma3FAcsmYgBrGZ6f5VRNrYfX+DaGchf2fZwMKTwMUmTIkKm1m
+ ZGQjHF21naJAkkEAAEKADMWIQQF3gPMXzXqTwlm1SULHzk/DZmtxQUCaxmenxUcYW5kZXJzc29u
+ QGtlcm5lbC5vcmcACgkQCx85Pw2ZrcUE5BAA2nRD6PUIvnU++OFPfK4lgoMvmdtjmBK0tZML3Hu
+ 4yuZSGBnnlEXLKh7Fj6aqD3O0iSUByhJE/EgvMoYVrNQtljO8GuYF11lxxksnK+oN4gCnh1zmqR
+ GF1a9jUpV6CffBLOMClO3BnNcjEpUF8/afO8do/AP2it1u1gn2hnTWgGv/rrdEKu8FMYJjWu1qf
+ +e2ngoz+jB9eTBT0WpLQqwd6lCQv8iFaJXfYh5ZsxSpUn1f5vAWilmR9McQ/UG6YHKBV1GAvnTA
+ k447G39f+/aWy4rjTCV+/7+sEC4iRCCXFOLDONm9fI4NVq7HbVKGSOfobnU+DwJploGh+bPufqt
+ 4x038oj6clvDHn+/9cYi51ghwUVIYi2Q2k/KN/AzIdPja+1us3tVFhi6Tz4tWKC5IZGu6Is4+nf
+ 9Tn3POzIKmkqQe0cQrvwxt7fIyJN7am/qIrgx5UsR6UfoMJGwOVlZa6b0c4iR0590wHx/rpkYhG
+ 2UYrNGvdyaaKnSpkzg2XM5vqypcz2JRJKNIMPIsW0IXL9RWX33VbABMium3ph90bHPPszdogv3c
+ +uCruGWdi1bkP25L/0sc6KRNHF25IDVKwjoSFkfqlOLBrBodHdES9RXlaE+cmXWE/cA9z06qm9w
+ 9vJSoVDmFGv7i8vB7SHGHQWJMOTsWIS5ToOF9yqGSuwg=
+X-Developer-Key: i=bjorn.andersson@oss.qualcomm.com; a=openpgp;
+ fpr=05DE03CC5F35EA4F0966D5250B1F393F0D99ADC5
+X-Proofpoint-GUID: aVup-JdJ9XVEk3HkgmM9lApZd5GjG1-d
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2OSBTYWx0ZWRfX5V1ZbybTcMMq
+ sKDRb8x2QZ2X4fQM8Fc8CQojCp04UNUYAMaDAwzcxhhczZfot/rp6fhMbNe4SYFDlN0pub3UpHE
+ uwm8nZJ3S8AzQIjlFMUvbSOBs5Hqpi0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2OSBTYWx0ZWRfX6JpoiUxO1rHd
+ u8Btcm9DSibi1aIjHI17+30MGnYNDHAiK/E2pLZkgCn8pgcZ6Kdwt0LQA79zn2GMfuc+Xfjbrqg
+ Kk56RqatItMhmEUMA41Y+iz+U8dOPyi0bKARSRjVbvXuMnpS7vEmC/UU1cHClVPOrvT77rmcEKV
+ 8r4C0vBVAix541Oaf37SAI08a6CNIfDM2C8JTQ+pi/vYj12j/z89HpNfRImJ0rhnji6bmdnS4V7
+ mNG//E87KPWH4TRQQmEL+eDyfL7jxc/cXw8ues4J218r0WJOntKJGPNdjf+U1Wy+jfS4tyqP2Kj
+ lvwTXQogD89SrgF4T3IeTGqg28ER0aSFfbKBbguX1mkdEozxQN3BKtVoAMeJrtZ8YqmxePywBDj
+ OlAJZ9arZM6Y524GKnVBiUdWbSE3UYwCmA5DFVzOAEazY9pnA4LKx399cXl7a0et8lVh9SaTcCq
+ ve8OgWBsmnTjJhUdX/g==
+X-Proofpoint-ORIG-GUID: aVup-JdJ9XVEk3HkgmM9lApZd5GjG1-d
+X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b199ea1 cx=c_pps
+ a=Z3eh007fzM5o9awBa1HkYQ==:117 a=DaeiM5VmU20ml6RIjrOvYw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=04zAYPQ4uGybO6ZsyMoA:9
+ a=QEXdDO2ut3YA:10 a=eBU8X_Hb5SQ8N-bgNfv4:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 clxscore=1011 malwarescore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090069
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] ALSA: usb: babyfacepro: left shift of negative signed integer
-  in bf_exp2()
-- [Medium] ALSA: usb: babyfacepro: signed 32-bit Q27 overflow in
-  bf_eq_cascade()
-- [Medium] ALSA: usb: babyfacepro: missing DC and Nyquist guards in
-  bf_eq_band_words()
-- [Medium] ALSA: usb: babyfacepro: rate committed before
-  bf_eq_reupload() fails
-- [Medium] ALSA: usb: babyfacepro uses unclaimed, unvalidated interface
-  1 ep 0x0A
-- [Low] ALSA: usb: babyfacepro: unnecessary non-static linkage for
-  bf_eq_band_words()
-- [Low] ALSA: usb: babyfacepro: plain data race on chip->shutdown in
-  disconnect
---
+The CYPD4226 binding forbids pinctrl properties, causing dtbs_check
+to report "False schema does not allow" for the Arduino Monza
+controller node. That node uses its default pinctrl state to
+configure the host interrupt GPIO.
 
-commit 90abff8ed76f12e2800bb5634ac1368c953172e1
-Author: Isma=C3=AFl Bahloul <ismail@ismailbahloul.com>
+Drop the CYPD4226-specific prohibitions and the explicit pinctrl
+declarations. Let the generic pinctrl consumer schema validate these
+properties for all three compatibles.
 
-ALSA: usb: babyfacepro: add the hardware DSP EQ
+Fixes: a11d61551ae9 ("dt-bindings: usb: cypress,cypd4226: Add cypd6129/cypd6229 support")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/202610151448.T0qpz4x8-lkp@intel.com/
+Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-This commit adds support for the 4-strip 3-band plus low-cut hardware DSP EQ
-on the RME Babyface Pro, including fixed-point Q27 biquad coefficient math,
-64-byte bulk uploads to endpoint 0x0A, ALSA controls, and re-uploads on rate
-changes and resume.
+diff --git a/Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml b/Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml
+index d923ef82ecfa..3bcd134ffcf9 100644
+--- a/Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml
++++ b/Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml
+@@ -46,15 +46,6 @@ properties:
+       - "nvidia,gpu" for the NVIDIA RTX product series
+       - "nvidia,jetson-agx-xavier" for the NVIDIA Jetson product series
+ 
+-  pinctrl-0: true
+-  pinctrl-1: true
+-
+-  pinctrl-names:
+-    minItems: 1
+-    items:
+-      - const: default
+-      - const: sleep
+-
+   wakeup-source:
+     description: enable IRQ remote wakeup, see power/wakeup-source.txt
+     type: boolean
+@@ -86,9 +77,6 @@ allOf:
+       properties:
+         reg:
+           const: 0x08
+-        pinctrl-0: false
+-        pinctrl-1: false
+-        pinctrl-names: false
+         wakeup-source: false
+     else:
+       properties:
 
-> diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyface=
-pro/babyfacepro-ctl.c
-> index ca2c5a34631d2..aa3ae6618f1a5 100644
-> --- a/sound/usb/babyfacepro/babyfacepro-ctl.c
-> +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261209-cypd4226-c161ec355447
 
-[ ... ]
+Best regards,
+--  
+Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-> +/* 2^u for u in Q27, u in [-2, 2] (gain-amplitude range). */
-> +static s64 bf_exp2(s64 u)
-> +{
-> +	s64 n =3D u >> 27;
-> +	s64 r =3D u - (n << 27);
-
-[Severity: Medium]
-Does n << 27 left-shift a negative signed integer here?
-
-Any negative band gain (-240..-1) passes a negative exponent u from
-bf_eq_band_words() into bf_exp2(), so n is -1 or -2.  Left-shifting a
-negative s64 is undefined behavior and triggers a UBSAN shift-out-of-bounds
-warning (or trap under CONFIG_UBSAN_TRAP) on kernels with
-CONFIG_UBSAN_SHIFT=3Dy.  Using n * BF_EQ_Q27 or r =3D u & (BF_EQ_Q27 - 1)
-avoids the signed left shift.
-
-[ ... ]
-
-> +static s32 bf_eq_cascade(s32 acc, s32 band_c4)
-> +{
-> +	return (s32)(((s64)acc * band_c4 + (1 << 26)) >> 27);
-> +}
-
-[Severity: Medium]
-Can this cast to s32 overflow when multiple bands on a strip boost?
-
-Signed 32-bit Q27 tops out at S32_MAX / 2^27 (about 16.0, or +24.08 dB),
-while bf_eq_put() allows up to +24.0 dB on each of the three bands.  Two
-+15.0 dB high-shelf bands already produce a cascaded product above S32_MAX,
-wrapping the shared output gain c4 to a negative s32 and inverting audio
-polarity or corrupting output levels.  Accumulating in s64 and clamping to
-[0, S32_MAX] before narrowing to s32 would prevent wrap-around.
-
-[ ... ]
-
-> +void bf_eq_band_words(s32 *w, int type, s32 freq_hz, s32 q100,
-> +		      s32 gain_x10, s32 fs)
-
-[Severity: Low]
-bf_eq_band_words() is only called from bf_eq_update_strip() in this file,
-so it can be marked static and its prototype removed from babyfacepro.h.
-
-> +{
-> +	s64 f =3D freq_hz;
-> +	s64 w0, c, s, u, su, cu, alpha, A, sq;
-> +	s64 b0, b1, b2, a0, a1, a2;
-> +	s64 pi =3D 0x1921FB54;	/* pi, Q27 */
-> +	s64 hpi =3D 0xC90FDAA;	/* pi/2, Q27 */
-> +	s64 t;
-> +	int both =3D 0, cflip =3D 0;
-> +
-> +	if (type =3D=3D 0 || gain_x10 =3D=3D 0 || q100 <=3D 0) {
-
-[ ... ]
-
-> +	/* w0 =3D 2.pi.f/fs (Q27), reduced to [0, pi/2]. */
-> +	w0 =3D div_s64(f * BF_EQ_Q27, fs);
-> +	w0 =3D (w0 * 0x3243F6A9) >> 27;	/* x 2.pi */
-> +	t =3D w0;
-> +	if (t > pi) {
-> +		t -=3D pi;
-> +		both =3D 1;
-> +	}
-
-[Severity: Medium]
-Should bf_eq_band_words() guard against freq_hz <=3D 0 and freq_hz >=3D fs =
-/ 2?
-
-bf_eq_defaults() leaves band_freq[] at 0 Hz and bf_eq_put() accepts 0 Hz,
-so setting a band's type and gain before its frequency reaches the biquad
-math with w0 =3D 0 and alpha near 0, uploading a double pole on (or outside)
-the unit circle at DC.
-
-At fs =3D 32000 Hz (supported in bf_rates[]), band frequencies up to 20000 =
-Hz
-are also allowed: 16000 Hz places a pole on the unit circle at z =3D -1, and
-16001..20000 Hz folds across pi and aliases down to fs - freq_hz.  Treating
-freq_hz <=3D 0 as inactive and clamping or bypassing freq_hz >=3D fs / 2 av=
-oids
-unstable filters and Nyquist aliasing.
-
-[ ... ]
-
-> +	guard(mutex)(&chip->mutex);
-> +	if (chip->shutdown)
-> +		return -ENODEV;
-
-[Severity: Low]
-Is there a data race on chip->shutdown between bf_eq_put() and
-babyface_disconnect()?
-
-babyface_disconnect() sets chip->shutdown =3D true as a plain store just
-before taking chip->mutex:
-
-sound/usb/babyfacepro/babyfacepro.c:babyface_disconnect() {
-    ...
-	chip->shutdown =3D true;
-	scoped_guard(mutex, &chip->mutex) {
-    ...
-}
-
-Because bf_eq_put() reads chip->shutdown under chip->mutex (and
-babyface_panel_work() reads it unlocked), a concurrent disconnect triggers
-a KCSAN data race.  Moving the store inside chip->mutex and using
-WRITE_ONCE()/READ_ONCE() for lockless readers avoids the race.
-
-> diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/=
-babyfacepro.c
-> index bdb0e6d71e8ad..3f6a925e8a6a9 100644
-> --- a/sound/usb/babyfacepro/babyfacepro.c
-> +++ b/sound/usb/babyfacepro/babyfacepro.c
-> @@ -1242,6 +1242,10 @@ static int babyface_pcm_hw_params(struct snd_pcm_s=
-ubstream *subs,
->  		new_rate =3D true;
->  		chip->alt =3D r->alt;
->  		chip->frame_bytes =3D r->frame_bytes;
-> +		/* The DSP EQ coefficients depend on fs: re-upload. */
-> +		ret =3D bf_eq_reupload(chip);
-> +		if (ret < 0)
-> +			return ret;
->  		dev_dbg(&chip->dev->dev, "rate %u Hz (alt %u)\n",
->  			chip->rate, chip->alt);
->  	}
-
-[Severity: Medium]
-What happens on a retry if bf_eq_reupload() fails after chip->rate,
-chip->alt, and chip->frame_bytes have already been updated?
-
-Because those fields are committed before bf_eq_reupload() runs and are not
-rolled back on error, a subsequent hw_params retry at the same rate sees
-r->rate =3D=3D chip->rate and skips the rate-change block.  The failed EQ
-strips stay computed for the old rate, and new_rate stays false, which can
-also skip the URB geometry recalculation below and leave chip->urb_frames
-smaller than the new altsetting packet size, causing -EOVERFLOW errors.
-
-[ ... ]
-
-> @@ -1860,6 +1867,28 @@ static int babyface_probe(struct usb_interface *in=
-tf,
->  	 */
->  	chip->panel_start =3D jiffies;
-> =20
-> +	/* The DSP coefficient stream (EQ, bulk ep 0x0A) lives on interface
-> +	 * 1, which has a single altsetting (alt 0) already active in the
-> +	 * default configuration - the endpoint is scheduled, no
-> +	 * SET_INTERFACE or interface claim is needed (the earlier
-> +	 * -EAGAIN was the on-stack transfer buffer, and SET_INTERFACE on
-> +	 * interface 1 wedged the iface-5 audio stream - playback URBs
-> +	 * never completed).
-> +	 */
-> +	err =3D babyface_create_eq(chip);
-> +	if (err < 0) {
-> +		dev_err(&intf->dev, "EQ control creation failed: %d\n", err);
-> +		goto error;
-> +	}
-> +	/* bf_cold_init() does not clear the DSP EQ, so a reload would leave
-> +	 * the previous filters running while the controls read Off.  Send
-> +	 * the four strips as they now are (off), as a rate change does.
-> +	 */
-> +	scoped_guard(mutex, &chip->mutex)
-> +		err =3D bf_eq_reupload(chip);
-> +	if (err < 0)
-> +		dev_warn(&intf->dev, "EQ reset failed: %d\n", err);
-
-[Severity: Medium]
-Should probe claim interface 1 via usb_driver_claim_interface() and
-validate bulk OUT endpoint 0x0A instead of using it unclaimed?
-
-usb_driver_claim_interface() only binds the driver in software without
-sending SET_INTERFACE on the bus, and usb_unbind_interface() also skips
-SET_INTERFACE when bAlternateSetting is 0, so claiming interface 1 will not
-wedge interface 5 streaming.
-
-Leaving interface 1 unclaimed lets usbfs claim it concurrently and issue
-competing transfers or SET_INTERFACE, and leaves in-flight EQ bulk URBs
-uncancelled when interface 5 is unbound.  Skipping endpoint validation also
-lets a device without bulk OUT ep 0x0A pass probe with only a warning, only
-to fail every later rate change in babyface_pcm_hw_params() and every
-resume.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209172901.6199=
-4-1-ismail@ismailbahloul.com?part=3D7
