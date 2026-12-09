@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.62
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830169;
-	b=X6bXWdspxOunzMJvuOlDqcu9TwwGbhB4thu5l8knxOef4vIWuFG35iQQVKQnIt8bXQVd
-	 Ww5rKMd99yvrRmTqYTVbPNFl8zftDHzei03rntVACueFKaHLxPEItYbS2IBbvYChMWwfz
-	 m7OtZs6UtR9EMKdz6/ubKaPcCUCV2O+jLdZf0Dg0Nb8RiMWji/h92YnwSpoMNxwCqx+jp
-	 //OPLLxrAo0G9PV35FImDP48ZR5V2ncU/VKGMMoaQFkpzzUkisVNPWqiEWK7UQEfiQifj
-	 tSGF7NkcYJ/EFx0QTBFMNeWq7Q+hp4V9zf7EV7bNUs3tGa4S6lL3IERpH1mJtagIUjw==
+	t=1796830170;
+	b=17YD+jj5eX46gP+HSy+/GOwDwAOxtr9EQ9HspTiCQWNlgBtY5OOOJCBsqNCNGpApYVl7
+	 xI+G7Y/kSE0d+uQKvgPOx4F4NGAPV4QMTTw6wPsKdIPTSNU3HBlujt32pzgv5Bz1HcDjl
+	 /SlyWeesOKnYzxmowR+2GXMXM6raHoltIz1ls7qrI+HU54eCyBUrYWKWii/zA5UGJCAzT
+	 Yo5TnMAGQh3EnJEcTpxlz7xoZozcN5TjCPhZzC+OwNefKqH/WFANsaEaXUFEEUWgA14rL
+	 SnqvmGCuPkwpwkS+MhYBx1SgyIrnQlcvxPELn+sKXcL7QzTq/I5lz2uYSrgPsfMLm7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830170;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,75 +26,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Avp3k9wntExkjb2VL3Wecmj4hN1Ha3BN8wX9ZBYps8g=;
-	b=rK1HR0Try+/2wLkAEWgMKNxUnGw8Xv1qisRE7gXVnb18q6DlLhtoij2LY3eiKkH59Z1x
-	 y8g86TRCPhywZH/0wo7jlHwN0RLaCD0050306a0Mkg1b2GHu+sNggXCGNPSNfAYX8pppJ
-	 /VM1R9FvoJP8Tz3euFu+3iokvBGvpGdwEwYmwMXgPh1LR+EEHEGu5LAqwniujPuQqqI5e
-	 O5LaKa8LsGu4pQM8ncT7UGGIlDawxktO0quLFx3yHaooXwg4sJ7/2KE7hK9NPCeTOSWW7
-	 GALpogfyQfjsAfc/BIsBzTkoxJWcGoaNbtRb4YtzyjDg4HWCVPsFoPEmH4jLbE1MTBQ==
+	bh=zIGnNsd5YgpyxJaCf4d0Kcb0ga0Nn5oNgpBZjrxOAP0=;
+	b=Q8aA8JCC/Gy2ipxx9FAJQoQyx2r8CDGXOl3DP84b2PBQgfuHUajO+yFj31l0af/sFvb4
+	 hk5DTczEzzRIq45ZBE5UR3ziPAdGFdk10cOVa374KFBuZa/rv0vL0UinsfKL9PrVlwXlu
+	 r0/Cuj+300aY2YHlMgypsi1gm30nDMBWADaMfd9vl3P8L7/tDO5moH2HP0o5lbdX7IISZ
+	 1cSXC/j6TXdaLenZb3SEZlP/GamcI6Y+2K4DRSuCJCW6fMEWHGhs66cJAm3rUH8U0n1m5
+	 u7mKyJ3WBerCLHA6zue6amCg3bnANaX4mXPxd7+TZqtgu9JQbTM+x/2dv+1qsMZSSDA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Xf+lms6S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.62
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011062.outbound.protection.outlook.com [52.101.70.62])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=HYpyCFDJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011007.outbound.protection.outlook.com [52.101.65.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6518F606A31D;
-	Wed,  9 Dec 2026 15:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6518F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F1C606A6B0;
+	Wed,  9 Dec 2026 15:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F1C606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Xf+lms6S
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=HYpyCFDJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sq/ZHFAry+4jMi3gOuLOsVAxa39R+unYaExI33RUKVOaiXwBxj5tfq8bhcLexCOgI7VsHt7dEVwmL4r8P1BPkayTLHf5NQ33CIajKybbkdG5MPGvRMZo8RsxRdQzCIQugTzh0xRyWpD3AlENEIWZ4lECvO+aYgV+dY0zaYLf1tw/Cwx5AED8u6jHyUDVAafujRhfqqALMvvtNgi8tksI+3KztycaeTK3NGdHSaqmDxL9lxA7ChoS1kR5RN8rQWxxleKRd5QyovRKeTetaPUbcVUjqm1q7pzMyUVYcb3E2lXlK5eVSBmWRe2Lq9SPwMz35PITqFv3uoPPSq3XuuSbow==
+ b=H9n4sFmEjgwQ6ciw5JBK08S6HM5HL0lW0ovuxBECil1wLG2y+HhQKeIkVlhHOgxF9xq4C83xneIUkh0FfJzLIvhKWPf9OH7hRDxk5LAJXbQV+mdN+LMSAFvLm8JgeGRwLB5mD8LHKN9bLRpCXooe8CMsfAI7pTaQmdUmArwShZlFiCvrKm+taeguHtMMnRi0VWDMceZ6NMmnK5fEPEGYe/tTiSSl+rFPNaSF5aaQSci0Z5oBxCIloMU2hdcjhyueuz55yzYx2s1dpAfY4hmXkjF+l5NkMOpBdwqfU8qfgw3+3qdx4G6TmxSqPXZOO8G4wu+wbZQvAHzmHJsI8zs4GA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Avp3k9wntExkjb2VL3Wecmj4hN1Ha3BN8wX9ZBYps8g=;
- b=kJJ0rBeqT9jSuKxdL1JkqmdWcfa5/FRLUm2BmFZNUd8gE8NYzLop9FuG2NGp5vPsKLgbpdAVMoRu4x+2eDGVaK1hTrj3H0OgYZlfAfARELBySK4MbGjRokOTqvaPa8swHTEQm29PdpR1b1VQHLs+W8PKnAlP7wtg1kVt+2zDsNPQYbwOYud/46GxHjoUl/I9lhpN9DCN9UekIIqd7drLdBP0izw/Mt/r2R5b/S3bOAnsrSOThCZDOieV6rZqqdlrjeduV5FM4RmzmTYGMzDsGx+GjiR27KbMG0/I3Hf9oJCJIBOVxYIqtaCImAK7merHgxUvKIMd4XLoMwTfaPwk9A==
+ bh=zIGnNsd5YgpyxJaCf4d0Kcb0ga0Nn5oNgpBZjrxOAP0=;
+ b=JjiCMd48qjwhxjKin7DTmNxUacVo47WYoQY0xyQBn9w4mAm0vyc4COSrIDHs1MHSLnGpi8Qg+e4I8CMqb0KWvACNeWxcCkfMWp/HgsK7lmF9nHKKvEa7dF/4CzREd3ajakR2CJx3YcjSDcXz93bxRYe8nNtouWEWDXOwO2SE8kgRuXGD1l5IuFt5hpG7YulgE+JMMOAGNpSuTXK5hYOFKElGDXGYix56M2bih5GVYVK3WS3ZpwM3LJ3LJqdQBtNbeL/dRB39b1jYuYcuwAet2NzoAUmbAAietHxVLAciKLm4BzsKThBPq7RHgbc3tiBJ4NyWqTFqPioM/tbJ1T4J5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=synopsys.com smtp.mailfrom=foss.st.com;
+ 164.130.1.60) smtp.rcpttodomain=synopsys.com smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Avp3k9wntExkjb2VL3Wecmj4hN1Ha3BN8wX9ZBYps8g=;
- b=Xf+lms6St3ss9YsiZc+Q4ABgqTOsj2hS0Rk265/Yp9FcHb9LT6KQAhPD+lD5sG45G/hPHEdLaUppLa3s6qYTxDK6q9WK7rgzTPFElTP9GkmwD+UYI9psj+NJaNXNe3uF7JQhOIRub9eYq4VBRyNMc87I6t66nPdZOGwcOInnjuHhtKejHwfGtkVOhTlc99/YaBIGrwTgZm84kV47re6eP7ThEM0UAAgImg7QZ8rTEJpV3NTYx2IdH+fVFvrYZbSnebDKZIqGNUrIbuSXKlmDcZVAvzsCrYpqDTXK7WAuXD5PduPE63FZustUBIMNfO4cLblPOhxJfCwpXVBxZCmAUg==
-Received: from AS9PR06CA0756.eurprd06.prod.outlook.com (2603:10a6:20b:484::12)
- by PAWPR10MB8185.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:37f::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 15:29:19 +0000
-Received: from AM1PEPF000C1ADA.eurprd02.prod.outlook.com
- (2603:10a6:20b:484:cafe::9) by AS9PR06CA0756.outlook.office365.com
- (2603:10a6:20b:484::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 15:29:19 +0000
+ bh=zIGnNsd5YgpyxJaCf4d0Kcb0ga0Nn5oNgpBZjrxOAP0=;
+ b=HYpyCFDJixYpx/P6txHtxeYFHbEFiky659vPnJ2XB5ZZqSjw6/Cw7loK97ORfBSGS0YkiDkn7RA5ov59N5VDmUusZiWmqIXZI/GhpkYpIHrygf2HZjTybOCdxFuEBQ7M7LwWV5xn28jAL7fgxJ2T7wO0dpj/DlUwZLFNneBKVqwc6Bp3Xk/pZ1GZPmCraAMiztaVWAII1b8c89L3QTRYmbpSiEWQCdieuEKQsnonAUoL0axqF/IFw8yQxecdyNO5iED+6ckQC8JeSQc2ThUew+EH+cugBvzNyCjhe/FI1Z2jkJ8pEebVEzGVBf3COUkn52ttmHJDj9HjfQ2SQkECdA==
+Received: from DUZPR01CA0275.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b9::6) by AM0PR10MB3636.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:15a::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Wed, 9 Dec 2026
+ 15:29:24 +0000
+Received: from DU2PEPF00028D00.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b9:cafe::53) by DUZPR01CA0275.outlook.office365.com
+ (2603:10a6:10:4b9::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 15:29:24 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AM1PEPF000C1ADA.mail.protection.outlook.com (10.167.242.105) with Microsoft
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DU2PEPF00028D00.mail.protection.outlook.com (10.167.242.184) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:19 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 15:29:24 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:30:28 +0100
+ 2026 16:30:43 +0100
 Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 16:29:17 +0100
+ 2026 16:29:19 +0100
 From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Wed, 9 Dec 2026 16:27:04 +0100
-Subject: [PATCH v8 09/14] usb: dwc2: fix recovery after PM domain off
+Date: Wed, 9 Dec 2026 16:27:07 +0100
+Subject: [PATCH v8 12/14] usb: dwc2: restore peripheral mode on low-level
+ enable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -106,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-9-d8faa41e00f2@foss.st.com>
+Message-ID: <20261209-dwc2-low-power-fixes-stm32-v8-12-d8faa41e00f2@foss.st.com>
 References: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 In-Reply-To: <20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
@@ -122,435 +123,116 @@ X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM1PEPF000C1ADA:EE_|PAWPR10MB8185:EE_
-X-MS-Office365-Filtering-Correlation-Id: c7567a07-84ec-43d8-9a2f-08df560931a5
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D00:EE_|AM0PR10MB3636:EE_
+X-MS-Office365-Filtering-Correlation-Id: 24ababda-5aaa-415b-2eb1-08df560934a5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|7416014|11063799006|6133799003|18002099003|22082099003|13003099007|10067099003|261028144727099003|261022105027099003|56012099006|261026121527099003|261021123027099003|261021121427099003|261022075727099003|261026140227099003|261009223027099003|261102123227099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|7416014|82310400026|22082099003|18092099006|18002099003|10067099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261102123227099003|56012099006|261009223027099003|11063799006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	nAC5q+oMmiiQJ8o3/49JuP6VytD2hwvjCITY8hORWX36J7GgmdUW0KXlWGyIEOy1vzZ5+WmTlosYjpPyvr4z3gygTtyUyUwsdFyQpup6bXDAt4QGWfPiA2ARrQYoP4gH3sBiqVKFCcUZ5Du697XHI5WuLj5p0rpDE1lxKrTUstZ+ZE/mGh06e4NKBj0ekJN7Y+ca9e6Y730L9Rx6XRvjqoXS2aj2aEXBDr7srjZ5/WQSg/Hjh0pQcpaS6UtaHYp9Uf68Fo+k9BBofTtiWTwkaNGUetc7PilkUFsQxaQhXZld8PHOQo9/isI4qsUfoMg1/fUaeaySS2K8dAbMqyjaDXkszHZZo+GB6bIpt6AZVZ5hEZwDMtCPLgZDAUe8HXOaOyVJSvlh8Z3mi+X18UGd0P9JKaYQSgEJV0DWQ4qcpa8uB0neJvEhBUThDbkqg7CHCaTe4yaESLzrMEDJpxe2Q3l/O05ZNhHMVgyzZbIx0CA0Jmq8ErPa7FWKGUcSJwGMMqg/rjUovTLLATX57ACL+X01kUxFB8kfgppkMl8TarK0oUo4qoevYkazEH9z7miOCnNPJaAfXQ2gFUH43f931yhc8mTrsgO5B8Wo0PVoLt4hSh5PI+vAtgfnfi+GtQFbwfgiXqsEyHjJ0I0F/gINVA==
+	veeQUKzzO+Bj937I+c3RVfQxQQLkIsVrVDcujoL9HLk06x/NLTebe+YeocmE97rudF1n5rOiGnfeRVpUlao4IUie0sRAkHIqf470qgh31rt4c0akBk2aHRXYwKEgYYdCNk1JJh1+O/Zrgmmh15Jo5STq0tWJqPQn1Pn4NXVjKQOoLIeKo/kZ+jMxPHf8bBrBl/11TWK8e3sdOychHHqUvAFDBBkflU8tHeoc89Mbf3YmJroCqGcodLKTJjyiOkXb84dvyXxQ1Ecp6c4U5XbNtN97uol9x+Xr5yuVQkEsytltY/BuCsEqvHfuaQ+hrhV4ISJgmPolFNmkVHprwe9Rpat+A61Jzbo0GbK5KZ0k0fQSNXg/9VHS5WTGFGVA0/HXzCZYIAUrsy/CiDQBexdLb+3ZzwX1Q1S31yhOq561FbJwb943V/gPqa3XZvWmald0i8GayTkJgi5Y+Qf8AJkRqJM/eVkg8IsdYfaCTPI1RY80SBihC9ggNRFB/d5FW6pI1DBAY3dx5CrAZBYYbfLAYnbQ2Ooctk/JaEZxJ8f2p0UpnA/lNXg05+D24CnXL7Wv37hirnTXSvuXB6qCSGWuiRN067YOb8K+L7sy392oMBpNlyz455X33FaIwJsol/mqFp27cvFCSlou/KL/6TQXag==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(7416014)(11063799006)(6133799003)(18002099003)(22082099003)(13003099007)(10067099003)(261028144727099003)(261022105027099003)(56012099006)(261026121527099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(7416014)(82310400026)(22082099003)(18092099006)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261102123227099003)(56012099006)(261009223027099003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	/Nz1rT9bJBwBfRPvVLLf6ZZlRBXCu1OUQkI4TCLvYohsIJCX10rrhFvqtat404CakTfUsOt4sCENmnJP/y/OafalrsQ7ZOsQumNEiEcfRSVzTEaBPpvI1+Jcp7DpJMFU9IFelW2c8EgjgwtWEEDNSpi5LTY3Na9UPizDUhYYmzrsdK/dsHLnt3R06fNqBBg58g+8pG2KYwGOrkL8CLNA4y5MSPkxGbD8ifpAjVf9Kos3vnSCQ8dMyKEmme+SKsrgpld9yDaZzcYTQbXEgGyhQQ5Tp8/9wqLD4LmNyy3JdHYKk7RReSrlkxXMuCpQ8Rj4deImowYIMMmIw3F32XRjrnWzbwLMngTKHxR+wTwMfo1arNwxWdv84dRRt2d1iYiIX1bUJ+DNsOvOBCb+7ehHwZeb7/7RESZynFm7duQUNcYjgA6XRD7QmEVpfwdT7lvx
+	DKiiiKOMw72SKxUS4+aEOqdWy7ojoIW2iieYrjkLVgyfFXNc1b4J6lujdai4wrgnxWnUD2Smp1DVsOuvOiAgKCdESNVYsHGuvB7LVULYgG401n0CK6+A7srejdGCQ0BEP4wm+hI5A1NbNF6+hoD2JBi6zxMQ3r5afV/2x0cAT2/0AU+j/JTTVSSg5I4p+aS+0n+x0EEOcRdW5zoT/iD8EvisDvoPp6M9kV5wnfUm4JhUnPMp2+9kWqs9SFMnF6OV1oEt4oluFQyR0xdeKm+InJgmwNAZUKFyVoVtj/xP5ia6raTI/3Z2SpnE03Uwxgb8G0tFr039Eped5Xhe1KwlqSt+Mf9v93DZXJhnPwJz56XR0PEeaiUSCd9ZKkLk05gTos8KfMuvkwcJhv/zCq8zwU6uz/wQPLXJVy+dgtpi5TUV0P6TPYxoG45jq7hJnJNm
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:19.6607
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:29:24.6620
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c7567a07-84ec-43d8-9a2f-08df560931a5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 24ababda-5aaa-415b-2eb1-08df560934a5
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	AM1PEPF000C1ADA.eurprd02.prod.outlook.com
+	DU2PEPF00028D00.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB8185
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3636
 
-When the DWC2 power domain is disabled during suspend, its registers
-are lost. Backing them up from dwc2_suspend() after clock gating can
-hang STM32MP1. Host suspend enters clock gating directly; in device
-mode, the host may already have suspended the USB bus.
+In peripheral mode, low-level hardware is disabled when no gadget driver
+is bound, so system resume skips mode restoration. If registers were
+lost, a later gadget bind may leave device mode and role-switch session
+overrides unrestored.
 
-Keep the GUSBCFG.TOUTCAL check to detect register loss, but move it after
-restoring the host/device mode. Reinitialize the core and role-specific
-state instead of restoring stale registers. Drop the unused platform
-suspend backups and resume restore.
+Restore them when enabling low-level hardware, unless internal
+power-down is retained. Factor the restoration into dwc2_resume_mode()
+and skip the duplicate peripheral restoration in dwc2_resume().
 
-For host recovery, disconnect pending transfers and reinitialize the
-HCD. Mark it dead if recovery fails.
-
-For gadget recovery, disconnect, disable endpoints and clear stale
-low-power state before reinitializing.
-
-Fixes: ba6e518d136b ("usb: dwc2: Implement recovery after PM domain off")
+Fixes: 2b94b054ac49 ("usb: dwc2: fix hang during suspend if set as peripheral")
 Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/linux-usb/sashiko-outbox-219235@kernel.org/
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 ---
-Review note: With no gadget driver bound before suspend, the gadget is
-already disconnected and DCTL.SFTDISCON is set. Register loss resets it to
-that same disconnected state, so recovery does not need to restore or clear
-the bit.
-
 Changes in v8:
-- Move the global interrupt enable into the locked host and unbound
-  gadget recovery paths, addressing Sashiko's unlocked GAHBCFG finding.
-- Avoid host recovery when no HCD was created.
-- Remove the unused GINTSTS backup and read.
-- Clear stale gadget low-power state before disconnect callbacks.
-- Clear stale state and mark the HCD dead on host recovery failure,
-  addressing Sashiko's stale-register restore finding.
-- Initialize the peripheral PHY before taking the gadget spinlock,
-  addressing Sashiko's sleep-in-atomic finding.
+- Skip low-level mode/session restoration while internal power-down persists.
 
 Changes in v7:
-- Return to v5-style core/HCD reinitialization after register loss.
-- Drop platform PM backups and the backups added to clock-gating entry.
-- Do not restore stale DMA state or DCTL before gadget recovery.
-- Enable global interrupts after host recovery.
-- Squash stale-state cleanup back into this patch.
-- Resume the host PHY and disconnect pending URBs before recycling
-  channels; clear stale state in dwc2_hcd_restore().
-- Drop redundant global interrupt disables after register loss.
+- Factor dwc2_resume_mode() here for platform resume and low-level
+  hardware enable.
 
 Changes in v6:
-- Basically keep original approach instead of reworking it as discussed
-  with Stefan.
-- Re-visit the way to restore registers: add registers backup in clock
-  gating entry routines. When controller is suspended (bus suspend) and
-  platform PM suspend is requested, the registers have already been
-  back'ed up so the problematic backup phase becomes redundant and can
-  be skipped.
-- Address sashiko remarks on stale variables in subsequent separate
-  patches to ease review.
+- Also restore the role switch session overrides with dwc2_drd_resume()
+  when a usb-role-switch is registered in peripheral mode. Issue raised
+  by Sashiko.
 
 Changes in v5:
-- Sashiko comments: stale variables in device mode, possible race caused
-  by early call to dwc2_enable_global_interrupts during dwc2_resume(),
-  drop outdated note from the commit message.
-
-Changes in v4:
-- Disconnect the gadget and clear stale endpoint and low-power state.
-  Sashiko comment "usb: dwc2: incomplete gadget state cleanup in
-  dwc2_hsotg_resume()"
-- Reinitialize host state and clear stale backups after register loss.
-  Sashiko comment "usb: dwc2: incomplete host mode recovery in
-  dwc2_resume() after PM domain off"
-- Revisit commit message
-  Link: https://lore.kernel.org/all/sashiko-outbox-202003@kernel.org/
-
-Changes in v3:
-- Add a note in the commit message since Sashiko comment on
-  _dwc2_hcd_resume() check on HPRT0_CONNSTS bit.
-- Add need_restore flag and pass it to dwc2_hsotg_resume() to avoid
-  possible interrupt race with lx_state update as raised by Sashiko,
-  instead of updating lx_state to DWC2_L0.
-
-Changes in v2:
-- In case registers have been lost, ensure the device mode resume takes
-  place by updating the lx_state to DWC2_L0, as reported by Sashiko. Note
-  in case of error in dwc2_core_init() choice is made to leave the low
-  level HW init, as it is the expected state out of the resume routine.
+- New separate patch added since issue raised by Sashiko on next patch
+  pre-exists, e.g. missing forced mode restore in peripheral-only mode.
 ---
- drivers/usb/dwc2/core.c     | 17 ++++++++++++-
- drivers/usb/dwc2/core.h     | 11 ++++++---
- drivers/usb/dwc2/gadget.c   | 31 ++++++++++++++++++++----
- drivers/usb/dwc2/hcd.c      | 52 +++++++++++++++++++++++++++++++++++++++
- drivers/usb/dwc2/platform.c | 59 +++++++++++++++------------------------------
- 5 files changed, 121 insertions(+), 49 deletions(-)
+ drivers/usb/dwc2/platform.c | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/usb/dwc2/core.c b/drivers/usb/dwc2/core.c
-index 6a0135e06b00..d05a0f9ae5fc 100644
---- a/drivers/usb/dwc2/core.c
-+++ b/drivers/usb/dwc2/core.c
-@@ -43,7 +43,6 @@ int dwc2_backup_global_registers(struct dwc2_hsotg *hsotg)
- 	/* Backup global regs */
- 	gr = &hsotg->gr_backup;
- 
--	gr->gintsts = dwc2_readl(hsotg, GINTSTS);
- 	gr->gotgctl = dwc2_readl(hsotg, GOTGCTL);
- 	gr->gintmsk = dwc2_readl(hsotg, GINTMSK);
- 	gr->gahbcfg = dwc2_readl(hsotg, GAHBCFG);
-@@ -600,6 +599,22 @@ void dwc2_force_dr_mode(struct dwc2_hsotg *hsotg)
- 	}
- }
- 
-+/**
-+ * dwc2_clear_lost_state() - Clear software state made stale by register loss
-+ * @hsotg: Programming view of DWC_otg controller
-+ *
-+ * Must be called with the spinlock held.
-+ */
-+void dwc2_clear_lost_state(struct dwc2_hsotg *hsotg)
-+{
-+	hsotg->hibernated = 0;
-+	hsotg->in_ppd = 0;
-+	hsotg->bus_suspended = false;
-+	hsotg->gr_backup.valid = false;
-+	hsotg->dr_backup.valid = false;
-+	hsotg->hr_backup.valid = false;
-+}
-+
- /*
-  * dwc2_enable_acg - enable active clock gating feature
-  */
-diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
-index fd0d3c865619..528df95e8558 100644
---- a/drivers/usb/dwc2/core.h
-+++ b/drivers/usb/dwc2/core.h
-@@ -669,7 +669,6 @@ struct dwc2_hw_params {
- /**
-  * struct dwc2_gregs_backup - Holds global registers state before
-  * entering partial power down
-- * @gintsts:		Backup of GINTSTS register
-  * @gotgctl:		Backup of GOTGCTL register
-  * @gintmsk:		Backup of GINTMSK register
-  * @gahbcfg:		Backup of GAHBCFG register
-@@ -686,7 +685,6 @@ struct dwc2_hw_params {
-  * @valid:		True if registers values backuped.
-  */
- struct dwc2_gregs_backup {
--	u32 gintsts;
- 	u32 gotgctl;
- 	u32 gintmsk;
- 	u32 gahbcfg;
-@@ -1417,12 +1415,14 @@ void dwc2_dump_dev_registers(struct dwc2_hsotg *hsotg);
- void dwc2_dump_host_registers(struct dwc2_hsotg *hsotg);
- void dwc2_dump_global_registers(struct dwc2_hsotg *hsotg);
- 
-+void dwc2_clear_lost_state(struct dwc2_hsotg *hsotg);
-+
- /* Gadget defines */
- #if IS_ENABLED(CONFIG_USB_DWC2_PERIPHERAL) || \
- 	IS_ENABLED(CONFIG_USB_DWC2_DUAL_ROLE)
- int dwc2_hsotg_remove(struct dwc2_hsotg *hsotg);
- int dwc2_hsotg_suspend(struct dwc2_hsotg *dwc2);
--int dwc2_hsotg_resume(struct dwc2_hsotg *dwc2);
-+int dwc2_hsotg_resume(struct dwc2_hsotg *dwc2, bool lost);
- int dwc2_gadget_init(struct dwc2_hsotg *hsotg);
- void dwc2_hsotg_core_init_disconnected(struct dwc2_hsotg *dwc2,
- 				       bool reset);
-@@ -1458,7 +1458,7 @@ static inline int dwc2_hsotg_remove(struct dwc2_hsotg *dwc2)
- { return 0; }
- static inline int dwc2_hsotg_suspend(struct dwc2_hsotg *dwc2)
- { return 0; }
--static inline int dwc2_hsotg_resume(struct dwc2_hsotg *dwc2)
-+static inline int dwc2_hsotg_resume(struct dwc2_hsotg *dwc2, bool lost)
- { return 0; }
- static inline int dwc2_gadget_init(struct dwc2_hsotg *hsotg)
- { return 0; }
-@@ -1509,6 +1509,7 @@ static inline void dwc2_clear_fifo_map(struct dwc2_hsotg *hsotg) {}
- #if IS_ENABLED(CONFIG_USB_DWC2_HOST) || IS_ENABLED(CONFIG_USB_DWC2_DUAL_ROLE)
- int dwc2_hcd_get_frame_number(struct dwc2_hsotg *hsotg);
- int dwc2_hcd_get_future_frame_number(struct dwc2_hsotg *hsotg, int us);
-+int dwc2_hcd_restore(struct dwc2_hsotg *hsotg);
- void dwc2_hcd_connect(struct dwc2_hsotg *hsotg);
- void dwc2_hcd_disconnect(struct dwc2_hsotg *hsotg, bool force);
- void dwc2_hcd_start(struct dwc2_hsotg *hsotg);
-@@ -1536,6 +1537,8 @@ static inline int dwc2_hcd_get_frame_number(struct dwc2_hsotg *hsotg)
- static inline int dwc2_hcd_get_future_frame_number(struct dwc2_hsotg *hsotg,
- 						   int us)
- { return 0; }
-+static inline int dwc2_hcd_restore(struct dwc2_hsotg *hsotg)
-+{ return 0; }
- static inline void dwc2_hcd_connect(struct dwc2_hsotg *hsotg) {}
- static inline void dwc2_hcd_disconnect(struct dwc2_hsotg *hsotg, bool force) {}
- static inline void dwc2_hcd_start(struct dwc2_hsotg *hsotg) {}
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 522ed181d0f7..ef24ecaecd82 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -5214,26 +5214,47 @@ int dwc2_hsotg_suspend(struct dwc2_hsotg *hsotg)
- 	return 0;
- }
- 
--int dwc2_hsotg_resume(struct dwc2_hsotg *hsotg)
-+int dwc2_hsotg_resume(struct dwc2_hsotg *hsotg, bool lost)
- {
- 	unsigned long flags;
-+	int ep;
- 
--	if (hsotg->lx_state == DWC2_L2)
-+	if (!lost && hsotg->lx_state == DWC2_L2)
- 		return 0;
- 
--	if (hsotg->driver) {
-+	if (hsotg->driver)
- 		dev_info(hsotg->dev, "resuming usb gadget %s\n",
- 			 hsotg->driver->driver.name);
- 
--		spin_lock_irqsave(&hsotg->lock, flags);
-+	spin_lock_irqsave(&hsotg->lock, flags);
-+	if (lost) {
-+		/* Host likely saw a disconnect: drop stale gadget state */
-+		dwc2_clear_lost_state(hsotg);
-+		dwc2_hsotg_disconnect(hsotg);
-+		for (ep = 1; ep < hsotg->num_of_eps; ep++) {
-+			if (hsotg->eps_in[ep])
-+				dwc2_hsotg_ep_disable(&hsotg->eps_in[ep]->ep);
-+			if (hsotg->eps_out[ep])
-+				dwc2_hsotg_ep_disable(&hsotg->eps_out[ep]->ep);
-+		}
-+		hsotg->gadget.speed = USB_SPEED_UNKNOWN;
-+		hsotg->lx_state = DWC2_L0;
-+	}
-+	if (hsotg->driver) {
- 		dwc2_hsotg_core_init_disconnected(hsotg, false);
- 		if (hsotg->enabled) {
- 			/* Enable ACG feature in device mode,if supported */
- 			dwc2_enable_acg(hsotg);
- 			dwc2_hsotg_core_connect(hsotg);
- 		}
--		spin_unlock_irqrestore(&hsotg->lock, flags);
-+	} else if (lost && hsotg->dr_mode != USB_DR_MODE_PERIPHERAL) {
-+		/*
-+		 * The gadget core init enables global interrupts when a
-+		 * driver is bound. Keep them enabled for driverless dual-role.
-+		 */
-+		dwc2_enable_global_interrupts(hsotg);
- 	}
-+	spin_unlock_irqrestore(&hsotg->lock, flags);
- 
- 	return 0;
- }
-diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index 27de0886d928..e59edf55d5cd 100644
---- a/drivers/usb/dwc2/hcd.c
-+++ b/drivers/usb/dwc2/hcd.c
-@@ -2338,6 +2338,58 @@ static void dwc2_hcd_reinit(struct dwc2_hsotg *hsotg)
- 	dwc2_core_host_init(hsotg);
- }
- 
-+/**
-+ * dwc2_hcd_restore - reinitialize host state after register loss
-+ * @hsotg: Programming view of the DWC_otg controller
-+ *
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int dwc2_hcd_restore(struct dwc2_hsotg *hsotg)
-+{
-+	struct usb_hcd *hcd = dwc2_hsotg_to_hcd(hsotg);
-+	unsigned long flags;
-+	int ret;
-+
-+	clear_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
-+
-+	if (!IS_ERR_OR_NULL(hsotg->uphy))
-+		usb_phy_set_suspend(hsotg->uphy, false);
-+
-+	ret = dwc2_vbus_supply_init(hsotg);
-+	if (ret)
-+		goto err;
-+
-+	ret = dwc2_core_init(hsotg, true);
-+	if (ret) {
-+		dwc2_vbus_supply_exit(hsotg);
-+		goto err;
-+	}
-+
-+	spin_lock_irqsave(&hsotg->lock, flags);
-+	dwc2_hcd_disconnect(hsotg, true);
-+	dwc2_hcd_reinit(hsotg);
-+	dwc2_clear_lost_state(hsotg);
-+	hsotg->lx_state = DWC2_L0;
-+	hsotg->flags.b.port_connect_status_change = 1;
-+	hsotg->flags.b.port_suspend_change = 1;
-+	set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
-+	dwc2_enable_global_interrupts(hsotg);
-+	spin_unlock_irqrestore(&hsotg->lock, flags);
-+
-+	return 0;
-+
-+err:
-+	spin_lock_irqsave(&hsotg->lock, flags);
-+	dwc2_clear_lost_state(hsotg);
-+	hsotg->lx_state = DWC2_L3;
-+	hsotg->flags.b.port_connect_status = 0;
-+	usb_hc_died(hcd);
-+	dwc2_kill_all_urbs(hsotg);
-+	spin_unlock_irqrestore(&hsotg->lock, flags);
-+
-+	return ret;
-+}
-+
- static void dwc2_hc_init_split(struct dwc2_hsotg *hsotg,
- 			       struct dwc2_host_chan *chan,
- 			       struct dwc2_qtd *qtd, struct dwc2_hcd_urb *urb)
 diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-index 832fea9eb6e5..c85069942a88 100644
+index c08a531ef693..a719dfce3adc 100644
 --- a/drivers/usb/dwc2/platform.c
 +++ b/drivers/usb/dwc2/platform.c
-@@ -705,14 +705,6 @@ static int __maybe_unused dwc2_suspend(struct device *dev)
- 		regulator_disable(dwc2->usb33d);
- 	}
- 
--	if (is_device_mode)
--		ret = dwc2_gadget_backup_critical_registers(dwc2);
--	else
--		ret = dwc2_host_backup_critical_registers(dwc2);
--
--	if (ret)
--		return ret;
--
- 	if (dwc2->ll_hw_enabled &&
- 	    (is_device_mode || dwc2_host_can_poweroff_phy(dwc2))) {
- 		ret = __dwc2_lowlevel_hw_disable(dwc2);
-@@ -722,27 +714,10 @@ static int __maybe_unused dwc2_suspend(struct device *dev)
- 	return ret;
+@@ -103,6 +103,15 @@ static bool dwc2_in_power_down(struct dwc2_hsotg *hsotg)
+ 		(PCGCTL_RSTPDWNMODULE | PCGCTL_PWRCLMP));
  }
  
--static int dwc2_restore_critical_registers(struct dwc2_hsotg *hsotg)
--{
--	struct dwc2_gregs_backup *gr;
--
--	gr = &hsotg->gr_backup;
--
--	if (!gr->valid) {
--		dev_err(hsotg->dev, "No valid register backup, failed to restore\n");
--		return -EINVAL;
--	}
--
--	if (gr->gintsts & GINTSTS_CURMODE_HOST)
--		return dwc2_host_restore_critical_registers(hsotg);
--
--	return dwc2_gadget_restore_critical_registers(hsotg, DWC2_RESTORE_DCTL |
--						      DWC2_RESTORE_DCFG);
--}
--
- static int __maybe_unused dwc2_resume(struct device *dev)
++static void dwc2_resume_mode(struct dwc2_hsotg *hsotg)
++{
++	if (!hsotg->role_sw)
++		/* Need to restore FORCEDEVMODE/FORCEHOSTMODE */
++		dwc2_force_dr_mode(hsotg);
++	else
++		dwc2_drd_resume(hsotg);
++}
++
+ static int __dwc2_lowlevel_hw_enable(struct dwc2_hsotg *hsotg)
  {
- 	struct dwc2_hsotg *dwc2 = dev_get_drvdata(dev);
-+	bool lost;
- 	int ret = 0;
+ 	struct platform_device *pdev = to_platform_device(hsotg->dev);
+@@ -141,6 +150,16 @@ static int __dwc2_lowlevel_hw_enable(struct dwc2_hsotg *hsotg)
+ 	if (ret)
+ 		goto err_dis_clk;
  
- 	if (!dwc2->ll_hw_enabled)
-@@ -759,18 +734,6 @@ static int __maybe_unused dwc2_resume(struct device *dev)
- 	if (dwc2_in_power_down(dwc2))
- 		return 0;
- 
--	/*
--	 * During suspend it's possible that the power domain for the
--	 * DWC2 controller is disabled and all register values get lost.
--	 * In case the GUSBCFG register is not initialized, it's clear the
--	 * registers must be restored.
--	 */
--	if (!(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK)) {
--		ret = dwc2_restore_critical_registers(dwc2);
--		if (ret)
--			return ret;
--	}
--
- 	if (dwc2->params.activate_stm_id_vb_detection) {
- 		unsigned long flags;
- 		u32 ggpio, gotgctl;
-@@ -803,8 +766,26 @@ static int __maybe_unused dwc2_resume(struct device *dev)
- 		dwc2_drd_resume(dwc2);
- 	}
- 
-+	/*
-+	 * During suspend it's possible that the power domain for the
-+	 * DWC2 controller is disabled and all register values get lost.
-+	 * In case the GUSBCFG register is not initialized, it's clear the
-+	 * controller must be reinitialized.
-+	 */
-+	lost = !(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK);
-+	if (lost) {
-+		if (dwc2->dr_mode == USB_DR_MODE_PERIPHERAL)
-+			ret = dwc2_phy_init(dwc2, true);
-+		else if (dwc2_is_host_mode(dwc2))
-+			ret = dwc2_hcd_restore(dwc2);
-+		else
-+			ret = dwc2_core_init(dwc2, true);
-+		if (ret)
-+			return ret;
++	if (hsotg->dr_mode == USB_DR_MODE_PERIPHERAL &&
++	    !dwc2_in_power_down(hsotg)) {
++		/*
++		 * Gadget code manages low-level hardware on its own. Restore
++		 * the mode and role switch session after register loss while
++		 * it was disabled.
++		 */
++		dwc2_resume_mode(hsotg);
 +	}
 +
- 	if (dwc2_is_device_mode(dwc2))
--		ret = dwc2_hsotg_resume(dwc2);
-+		ret = dwc2_hsotg_resume(dwc2, lost);
+ 	return 0;
  
- 	return ret;
- }
+ err_dis_clk:
+@@ -760,12 +779,8 @@ static int __maybe_unused dwc2_resume(struct device *dev)
+ 		spin_unlock_irqrestore(&dwc2->lock, flags);
+ 	}
+ 
+-	if (!dwc2->role_sw) {
+-		/* Need to restore FORCEDEVMODE/FORCEHOSTMODE */
+-		dwc2_force_dr_mode(dwc2);
+-	} else {
+-		dwc2_drd_resume(dwc2);
+-	}
++	if (dwc2->dr_mode != USB_DR_MODE_PERIPHERAL)
++		dwc2_resume_mode(dwc2);
+ 
+ 	/*
+ 	 * During suspend it's possible that the power domain for the
 
 -- 
 2.43.0
