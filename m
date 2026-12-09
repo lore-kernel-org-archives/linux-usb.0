@@ -1,94 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801860;
-	b=pPxPyO1/AcjLzKD6JEAT9yRXHaO+4YVHqvzmhddCO16ybB3TydUkpRmpi9dTF+SRi13X
-	 VLwNuO9CyQN9L++Tf3ogFb+gpY0Um/Xd87P6zaajKD5wGvQEnyhHAMc01dRFh5OYyZou3
-	 NwGLZ/2w4g1GH9rKiVluBhWxP/6JH/UvNEeOr9Ou/CI0BLLcpMUL5wO8yPkbLuL2RO0hx
-	 4kWVE8TDqDzwkqdYlJhfts43Y9YjPySCLeP2ov3SVKtPL2hhQZVT9WT3UzeLn/tOCqu6e
-	 O7jsu1opk9ejrUSGnjD5lxIr1jBtT0CGK/yp9VJgcnzp5DNGGiQDYVixVpxyRA5H69w==
+	t=1796801968;
+	b=lapfYL9MHvzMWzZrV2yZMm0UkNlUzwl5mjzwHiq9HoIiDLnJkaJRDMTVk/B0VJ5DHxRk
+	 z3tX8cfWoucPQtrpcLXt3jC5F3TJyAbQFrmNzIceijqxJgZyF8s6h+fJ+YsdHGPm2Rz4i
+	 1aSFqgI9y4VU003Jv2oR/FaO77hAUqjUrKZ9J+yFVlHrHhCxkpZFJzlxnJg50dcD/EWMy
+	 aG6QuHM1GGurXXIZ2AV5lsqVrxMWbETzfqF2eTzPfjpA7VJ2Fcr7mjRliZW3PVRpJP0YY
+	 ZypQyfVUQXoVvud/F0qKi/0tnDvvT5+5WuCHBEKt8ByGvbl7xt59WOXu/FA94+oaDIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
-	bh=4lT1X59ZCTSR/OTb28npRj9uUMig800C0Yr78c/qOZY=;
-	b=AYtpiejIA7IKho7xoXIwcVOQlYsIRTW5dVPcR1evDSCoia4zbk0mwp5Lun7WEx+2NwR1
-	 8RABMu/kAK5VVwkuQc1i7+WE/e2eWhbZ3IE+cwci+gakcwoMLX2eqankjG1cTx1Xi+/IN
-	 SYBe5nGXHjcSGkfQfWm3+oi0mPjOi6sfgttX2Zwuu1zl+hoPqapnkdEZqpfUCOocaulTL
-	 s6h3HYgESyXg1MhQz0/eW/CnPVFF2pBvCNyCVpzjThfcd345JNwIEhdOUXdgss/duO9U+
-	 qFoLBothwHo5ZUvUjQvGOwJt0pNMy5W8sr7f+KWD8fe4RZPGkxuXsW8aeM6OrWCSkZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801968;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=zDBBx1oFh5MdEGE1DIH+8TqYvVFxAcgTngBIGUPXxsA=;
+	b=HLbuLkMqIPBX0W1emmNZTOyVIZakVRjA1E5xjzT29X0CrgfaSifEm2A75GlSEKnuSA5A
+	 McW7TZPEXcVGV9GDSKCNJy/zxqvOBzllU1aRAOS0HdQMahB5Ort59Pqiep+99/y0qZpJi
+	 bVZXEO84lH4WmtH6uAq0UDJVe9Cu15MNhN98CLSWDsJkiPtaZeE1md6z0XfLB4rjB+HzB
+	 lbqYlumEFF1BRCWrgZYQ0pRtyiN6TPAXltKT+C4SZZDwJbH1wxzs/OY2c0azKrmwcvF+Z
+	 4U2OvQuKlBmn7xbm3qQYSk+f2K2p8V9mGuC+njBPAG3fk/iPV/PHZ1jHc30GQ1iWdgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlOrQ5jo;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RODZYTWe;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QsW4CtqM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6EE606A336
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 07:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C6EE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25B606A32F
+	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 07:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A25B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlOrQ5jo
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso4915495ad.0
-        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 23:37:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RODZYTWe;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QsW4CtqM
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aa9U709113
+	for <linux-usb@vger.kernel.org>; Wed, 9 Dec 2026 07:39:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=zDBBx1oFh5MdEGE1DIH+8TqY
+	vVFxAcgTngBIGUPXxsA=; b=RODZYTWeAPS7woSUnhlc2jrQik2KhM+827Xat73S
+	st6y7VCgfQ8W0T8eXlAmdjqv/M73NMUCvi3gpEOyGjXCYAFRbbeSYRRhjJryhcmb
+	kqoWq6Rx4Cnt9CKDrDfkxKBiE0Qlrc6GlyR3TgapGDKCg1vdzl6dKaQ4V/dFDZ0J
+	o1x7UTgLNkvhPmgdml2HTzwB4m4kZZKCCKEpeaDggDJlKdEMP1aQTf9/NNGEC92U
+	djobHZJ0iGOT3yCLS7MxpB+JFjcfK/K2Fjaz/DGDEMrsmGLDUNFURlvmPg9YY4qC
+	vXZzUG+X7XGxctsHuZ///wTMRh2flX/5qe7JEqg/2hhF7g==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh926xy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 07:39:26 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b539474efdso164647a91.3
+        for <linux-usb@vger.kernel.org>; Tue, 08 Dec 2026 23:39:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796801860; x=1797406660; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796801965; x=1797406765; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4lT1X59ZCTSR/OTb28npRj9uUMig800C0Yr78c/qOZY=;
-        b=jlOrQ5jolTfMF0VDRPBt05hwIfCQkxqZgHH10QxJ0fVuiejUAj4DWwGc6KCkXNf5VD
-         MrLERjw1BX+iuH7H7WvRsDuzGA29xO54oxvhtdsDcyoMnUh2cclnKaruAcsxOyku6NSq
-         eYiDropsDcc6ZKpxsDAbSIVtgainGc17CsvwZG9SOVga03aayiNDXfehdTZKVFmFf6Oo
-         1PVRwY2bIuddhnC8FGWp57gMeqDgkbMYsb1alYIY6x46FVoQgrGorzA5KrbrVBZXLlZ9
-         eSHmhFwyrUJHXM2jlVr42/MxTBP+QaCjg+9aWfuQ/y3l04CTi+FXGTY0N5ABdYlaipMr
-         mu3Q==
+        bh=zDBBx1oFh5MdEGE1DIH+8TqYvVFxAcgTngBIGUPXxsA=;
+        b=QsW4CtqMEkZ6NtlNrbOXgAuTDMwouQtOltHmc+9P00gVA2T5m3BwgLZfSL1IGbMAH9
+         8nKNELNrliwg2BnCvV3zi82ijDKegsmHCeCUxj9O0KijPkd+g73KeJBVjb0hDVcq9IIb
+         IT3yFOINthtuR4yKcaX5xixmwHHXJn+7OhVvs9x7gqvgxfLHepLGKR61GuFXECL+9Uzx
+         nt5VB6T5pkpwdpxAcpnLElfjTZHf4cBTrOql2uMM1m+zZN/hTCdVN+WZCi+2GI3010p7
+         5VWS9VFxFDrEq3L+DItGRAVQaXI7FTK7XaB6p3pHutFMipAhJzsEFzOYq6PJEmkddIZY
+         USOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801860; x=1797406660;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796801965; x=1797406765;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4lT1X59ZCTSR/OTb28npRj9uUMig800C0Yr78c/qOZY=;
-        b=fRD/w9HNL+ucEVejbDnCXxPhZieu7J/Xu5w9cQUlah2Jz8PQOW1tu9q1kVeUVAlySs
-         N0qnMD56Z2Bobx+qtrYSg4kuAhrkbRMvbqCFOgsfcrBhDTnzTMRzCXMoLhHLIpIXpoIw
-         bHnCJnF/Vm0sV03cI3E+x81qxvAz2Rqyf2lGXNpK26AbfTMw7WPi0dTylapGJhjSwnId
-         Ii1TfXS/mxdus8HbKRx3euHWZSIOWKXCNPhAnA1rpKuju/iEo0Q7T3bITAJcVGbx5Pfs
-         9wf6kWUvI4ZPUepNKzubflm9MtD0HexcI4fC/Ek7v90wq/CMm06/0sAVH+/qnXx0I567
-         2jqA==
-X-Forwarded-Encrypted: i=1; AL+hErGAhbh9BoweU2Hexh5BJ2FAstVyaHs4VLqcmBbdT/4Mi0WEukuSq8tnxMh2LamVgzyzf4ZwQazBs+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHv8HCmv9qA+TmG6u0EmZHLplDL/KRiYoEM0OpOztRW1rBNPXcN
-	mCmnLcCLx205mBHJoPSJ1wxmzhV+0ZWSH6ejbUndAKqx94w/BTtWTJA=
-X-Gm-Gg: AZFdTZcDGlznnpSdOsyRWwGKS+EEw90+U+Y8fY1yMI42on0nw2nyKhO0Hg6GJvTDI68
-	nn5BVOUs/NawjACBbHf++83KSeZvKN/gf27YPXSMOw65lhpYNgop7f8H3QT9Z/llinKiSVZ2NgG
-	gILgRv+XMzlhVNzjvXa5bee+3+Izb90Vt+l1fkEF8efOtjUWO0grJkUV5Qstkdfxz3DxvgHcpGD
-	TLol3ZhGfU7DZjFUttWiJuK+6Z0OouSLIPmp3q7Z/D89DMLh94WMZXG24A7lUMQsDP0E17O8JvF
-	f9AJcUmcSWUUltmoaMsVvkH4lS8ijExGrcsWdafj01hSQXmiAkgukSOunNrsJ8EJD7h1R3Zie7c
-	5LqbqUSrHzh2WChyDYsmstE0eDZJO20m2iAJEDBVzdN+395yG7c7swKsGfR0xEgChYiH9diqRfy
-	HJRHqZ8QPbPHwdsiCPzobqEkYnJRb0huqUV82Tk4DencjsN+C0Co3Tqk9OaZJDfCGGx/87QHcJB
-	qfXQYiyRakGP7twcX5GG7hEqUcKSlaHuIVRNZzczeIPXY0JexJrOf/rHMhs+m6ezby9eDtXo3hw
-	PjPN7g37I2RNAE4pnVrza1qgZjoqadV/JsNGw7giiqTJl4Vl6/3MNcBBadt5ue5nuD7yKLySqJz
-	vX0jKjNYs
-X-Received: by 2002:a17:903:acd:b0:2ef:db5d:59a6 with SMTP id d9443c01a7336-2f42c56e6cemr13426185ad.23.1796801859649;
-        Tue, 08 Dec 2026 23:37:39 -0800 (PST)
-Received: from [127.0.0.1] (ec2-54-184-168-44.us-west-2.compute.amazonaws.com. [54.184.168.44])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5819sm10151425ad.31.2026.12.08.23.37.39
+        bh=zDBBx1oFh5MdEGE1DIH+8TqYvVFxAcgTngBIGUPXxsA=;
+        b=yQvXIZwDEW/ihzND7cBrL3vNDBGEx1YIwxiNsoDq5vtv74ulxdf6a/rUqGBDfp3DmN
+         YUHiu8GRAfpYf02cblotjLgfiYzTT/U9zq1s/IdIDxhpQ30E9N+UFsAGQv86yNLl1eGY
+         uXEsBLrgqgU1gVk5fP8jfqZEEiie///73XrG5y0qzKypUor/CFHYdPJj4QQ4cD0skp7n
+         LHJJYsZ83hDcaY0vmd3S9pQo09uB+vClxMSebDVjLs0I4hrri5A9in+UQ/x9GMgxE06Y
+         tXwBUy/YXMaQcICtsjC4YIX1GMuOnHgkCvbAWzOQs9m0ShXtW/HKRDHwmKiU2gxGQKvY
+         UgWw==
+X-Forwarded-Encrypted: i=1; AL+hErFXnUcqtNcFz1BKXmg8UBMcuu+eZvuAOZLEEMFMOG4Sveu0DvnD/PbnpKViQteOXwFLfM5GcVwOq+Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzKcCqgODyKizl6IooDQFRzcyoUiLhj5zt2pZq9AJygeznAejP
+	JsyVf9KoAB/B9QQqJjWIEDaJHDi3eJqTdqEXs7eQbd7KN6kKL1N/PtuuoLVaSt/5lEoq0xGqv95
+	Kj/FaRFJ8bbWCKsnEkSu01XWOskgBUEBwSGYlFO2prbxJ0CipTB1LqwZR3a0pUhQ=
+X-Gm-Gg: AZFdTZcas+IjIpmzdBRkYc9PhyJylVzKqBp5shYKhUv5AybgWqtYN3ftuRrs7E/7hMj
+	AbMOpWGlbRe7eFffq+TnVZC1kR2RdAEPq1Q+rTGR8sWH3erxiIHL2Gf2xBRMONDVQ5eLOItmmfp
+	U2beUjhOujLyX6neeWEG1tajisOXKA4RswVo2+wLlbc8fSE5NtwAs9gzcfwrJJUg6zJZVRu8Ap5
+	wRVbGDy7/4XhilSTpWCic4mTsVv4dsyywl4CRaMfirfwx1+ogoo/7iChq5L6Hog2CiTwy8/Qost
+	3YaqcdHX0ppXTsbszDFezwZNceM0or5Ws+RcBMT8IBXDFdqELic8MAF7NYvmBEO1korkKWxt8Jz
+	2KXoChAbGt2poygQ6fW/q5DbKiA3IWR3qbXRLHzB1qHbk583WL31+o3dHgom/Ap643zPQTp8R0R
+	zfO+wVGdENGjcDrhf57GTMWWw5tapWWwzi5aFkNss5AEFp0EgqX1kmcT9Hp0kkfyiqSjWf6+kIm
+	ZcujRSYZg3uehjo7wTusrEmkN3P
+X-Received: by 2002:a17:90a:d00f:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b880e10bbdmr1148426a91.5.1796801965381;
+        Tue, 08 Dec 2026 23:39:25 -0800 (PST)
+X-Received: by 2002:a17:90a:d00f:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b880e10bbdmr1148378a91.5.1796801964843;
+        Tue, 08 Dec 2026 23:39:24 -0800 (PST)
+Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb7aed4esm1130343b3a.24.2026.12.08.23.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:37:39 -0800 (PST)
-From: Ibrahim Zain <zeroxjacks@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org
-Subject: [PATCH v7] usb: gadget: f_printer: leave in-flight requests to the
- completion handlers
-Date: Wed, 09 Dec 2026 09:37:38 +0200
-Message-ID: <179680185898.1194.13769482070931973403@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        Tue, 08 Dec 2026 23:39:24 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:09:17 +0530
+From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-usb@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: eliza-evk: Enable DisplayPort
+ over USB Type-C
+Message-ID: <axkFpUgd572YC1ER@hu-vishsain-blr.qualcomm.com>
+References: <20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com>
+ <20261127-eliza_evk_display-v2-1-e4223634aa2c@oss.qualcomm.com>
+ <c7f3f408-dac6-400b-b669-327257c2db37@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,137 +131,64 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179670987917.958.10145658306122598159@gmail.com>
-References: <179668897404.24219.9430274615838262356@gmail.com>
- <2026120849-revered-scooter-2c67@gregkh>
- <2026120812-confess-perfected-e348@gregkh> <sashiko-outbox-255471@kernel.org>
- <179670987917.958.10145658306122598159@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c7f3f408-dac6-400b-b669-327257c2db37@kernel.org>
+X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b1905ae cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=cHfECuqq727meM8hbzYA:9 a=CjuIK1q_8ugA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfX3ZmaiBp3b9Fm
+ Tbd3J2qo/jy1u3Lj/XH6WKduFWgYj6u10VZg01unG+KmeOL9IUhhbKH1tbs5K1a7zTB3XwUNod4
+ wk2tUzXer8nqzKZOd5S7G0nAHJ7yQpO6FKfIXGUntTX45IhQOcWkjBBXUer2WqspcnVh138PVgM
+ u7YVOaYUlg+3HNg2hVR082r5DarLu3p698GUJMoCUisbntyKFoYoltT550mppZooxiXb+eguxvz
+ jCCD0pJqKse/svI0Ssn0/xlZrkbaFmpgDjkyrQujjJyy1pmgs0iqQAOFbfVPTzanGSQN1yjSplT
+ tpLvv09vTr+U+Ti5GEJOumNM7iH+sb+YkcHvHm90vNKC5IJaA+qyZx/5Ks2alT0xLVzmozrMIol
+ QsEcvssqk9bvjOAl9bk2vLlN2l4Pt6SmREVUNWzRHY+o3IgpFZ8+zYA/4Uysml+jzy1oRGqsjOF
+ sVj6rXnvIRHZ9/RhbKg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfX8CGq/60l1GZX
+ saDxDB4ihzg1oDhtfnPpMDkLUT33Jzd8aPX2E3egFyWix1NUxCdbLZm2+k96o6a5kEppeClocmf
+ iGbZACrbhV85Dp4CZ1ukp3OEmFWVxc0=
+X-Proofpoint-ORIG-GUID: ZeG4abLCILN7gs9Zg9AUpWsMBoLa91F5
+X-Proofpoint-GUID: ZeG4abLCILN7gs9Zg9AUpWsMBoLa91F5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090027
 
-This is v7, generated against 36727e33dc6a (master, 7.4.0-rc6).
+On Sun, Nov 29, 2026 at 10:10:42AM +0100, Krzysztof Kozlowski wrote:
+> On 27/11/2026 06:23, Vishnu Saini wrote:
+> > The EVK routes DP0 to a USB Type-C connector driven by pmic_glink.
+> > Enable MDSS and DP0, and describe the SBU path needed for DP alt mode.
+> > 
+> > An onsemi FSUSB43L10X on the EVK board routes the DP AUX pair to the
+> > connector. Model it as a gpio-sbu-mux, with enable on TLMM 177, select
+> > on TLMM 178, and L17B as its supply.
+> > 
+> > Wire the pmic_glink SBU port to the mux and mark it as both a mode and
+> > orientation switch, so AUX follows the cable orientation.
+> > 
+> > Tested with a DP sink on the Type-C port in both cable orientations.
+> > 
+> > Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+> > ---
+> 
+> DTS cannot be combined in this patchset and must be split. Don't mix
+> patches from independent subsystems when you send something explicitly
+> targeting only one subsystem.
+> See also: Documentation/devicetree/bindings/submitting-patches.rst
 
-printer_soft_reset() no longer moves requests off rx_reqs_active or
-tx_reqs_active.  usb_ep_disable() completes the requests that are still
-queued, and the completion handlers return them to the free lists under
-dev->lock, so the reset only fixes up the state it owns, and it does that
-with dev->lock held.  reset_printer is stored where it was before.
-
-printer_write() wakes tx_flush_wait when a failed usb_ep_queue() empties the
-active list, so a waiting printer_fsync() does not sleep until some later
-transfer completes.
-
-Reproduction.  The race does not need printer hardware.  A dummy_hcd harness
-drives a writer, fsync and the printer class SOFT_RESET at the same time, on
-a kernel built with KASAN and DEBUG_LIST.  On the 6.12 tree at 6339582103a2
-that harness reports list_add corruption from printer_write() and list_del
-corruption from usb_ep_disable() in printer_func_setup() without the change.
-With the earlier revisions of this series applied it reported nothing over
-about 1.2 million writes and 120,000 resets.  The functions involved are
-identical in that tree and in mainline at 36727e33dc6a apart from the rx
-drain list fix, so the same window is present in mainline.  On mainline
-built here, the unpatched kernel ran 56,903 resets and 546,829 writes with
-no report, and this version ran 65,095 resets and 649,311 writes with no
-report.  One limit of that harness: the gadget's receive path is not
-exercised after a soft reset, because printer_soft_reset() does not re-arm
-it.
-
-Build: x86_64_defconfig with USB_GADGET, USB_CONFIGFS,
-USB_CONFIGFS_F_PRINTER and USB_DUMMY_HCD enabled, make -j1 exits 0: 3,179
-objects, 12 modules, vmlinux 54,214,192 bytes, bzImage 15,087,104 bytes,
-no warnings and no errors.  f_printer.o is also clean at W=1.
-
-Not tested on real hardware.
-
--- >8 --
-usb: gadget: f_printer: leave in-flight requests to the completion handlers
-
-printer_soft_reset() runs from the control request path.  It disables both
-endpoints and then moves every request on rx_reqs_active and tx_reqs_active
-back to the free lists.
-
-usb_ep_disable() completes the requests that are still queued, with
--ESHUTDOWN, and the completion handlers put them back on the free lists
-under dev->lock.  It does not wait for a completion handler that has already
-started running.  A request that such a handler still owns, or that
-printer_write() is between queueing and returning, is moved to a free list
-while it is still in use.  The next read or write takes it and reuses the
-buffer.
-
-Leave the active lists to the completion handlers.  The state the reset does
-own, the reader's current buffer and the completed buffers that no one has
-read yet, is moved back under dev->lock.
-
-printer_write() puts a request back on the free list when usb_ep_queue()
-fails.  Wake tx_flush_wait when that empties the active list, so a waiting
-printer_fsync() does not sleep until some later transfer completes.
-
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
----
-Changes in v7:
- - dropped the separate locked store of reset_printer that was in v6.  The
-   flag is stored inside the section the reset holds dev->lock across, after
-   the endpoints are disabled, which is where it was before.
- - everything else is unchanged from v6: no counter, no atomic, and
-   printer_write() wakes tx_flush_wait when a failed queue empties the
-   active list.
-
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 10eeeed..f687e72 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -695,6 +695,8 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 		spin_lock(&dev->lock);
- 		if (value) {
- 			list_move(&req->list, &dev->tx_reqs);
-+			if (list_empty(&dev->tx_reqs_active))
-+				wake_up_interruptible(&dev->tx_flush_wait);
- 			spin_unlock_irqrestore(&dev->lock, flags);
- 			mutex_unlock(&dev->lock_printer_io);
- 			return -EAGAIN;
-@@ -918,12 +920,24 @@ static int set_interface(struct printer_dev *dev, unsigned number)
- static void printer_soft_reset(struct printer_dev *dev)
- {
- 	struct usb_request	*req;
-+	unsigned long		flags;
- 
- 	if (usb_ep_disable(dev->in_ep))
- 		DBG(dev, "Failed to disable USB in_ep\n");
- 	if (usb_ep_disable(dev->out_ep))
- 		DBG(dev, "Failed to disable USB out_ep\n");
- 
-+	/*
-+	 * usb_ep_disable() completes the requests that are still queued, and
-+	 * the completion handlers return them to the free lists under
-+	 * dev->lock.  It does not wait for a handler that has already started,
-+	 * so the active lists are left alone here: a request on one of them
-+	 * may still be owned by the endpoint or by a handler that has not
-+	 * returned, and moving it to a free list would let the next read or
-+	 * write reuse a buffer that is still in use.
-+	 */
-+	spin_lock_irqsave(&dev->lock, flags);
-+
- 	if (dev->current_rx_req != NULL) {
- 		list_add(&dev->current_rx_req->list, &dev->rx_reqs);
- 		dev->current_rx_req = NULL;
-@@ -939,19 +953,7 @@ static void printer_soft_reset(struct printer_dev *dev)
- 		list_add(&req->list, &dev->rx_reqs);
- 	}
- 
--	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
--		req = list_first_entry(&dev->rx_reqs_active,
--				       struct usb_request, list);
--		list_del_init(&req->list);
--		list_add(&req->list, &dev->rx_reqs);
--	}
--
--	while (likely(!(list_empty(&dev->tx_reqs_active)))) {
--		req = container_of(dev->tx_reqs_active.next,
--				struct usb_request, list);
--		list_del_init(&req->list);
--		list_add(&req->list, &dev->tx_reqs);
--	}
-+	spin_unlock_irqrestore(&dev->lock, flags);
- 
- 	if (usb_ep_enable(dev->in_ep))
- 		DBG(dev, "Failed to enable USB in_ep\n");
+Ok, I will submit the USB driver patch in respective tree,
+I thought this is minor change in driver and could be picked from here,
+Bjorn mentioned in abother series sometimes maintainers can pick individual
+patches from series: https://lore.kernel.org/all/arsp-8KPqD_skD5D@zenbook/ 
+> 
+> Best regards,
+> Krzysztof
