@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849930;
-	b=BQApKLOdLiAqAVVNOQIwisLCbmLmjsU9BPjKVgDh/MJRPjTlPkdcHBp2tn+GddBTUfYF
-	 +rTsgTrFajUxXcU6DVdpB9nyiIyG06b7nz571pc1G44lD+If6HTEI4P11aew28phnKxe6
-	 ep09t5jI/CKC3qMST8TGXFY9R7d7aLb7QfHLQY+jSZ70nBjEshqqZ6g3LtjRRP/oaTiVL
-	 Kv5MfBFf9QMeUaWBxiEqMHdy81b8um7/OfuPivi9yAk1rB1p8tGmqWLoT5Z5Ggkk3Td/1
-	 qMkCxsxnxHNb0crukRgGz1M7GfSmkGprt/KVCjq48kDFl0V1EoltJ66DjV2+VjdHR6w==
+	t=1796851275;
+	b=gsIWYsNzuF83xXR5AyelYiNWdgij+ZzDGQr0pWNizlBiYwnV17VLWVVZfqXBh8RezdWd
+	 j6ZRAlEAZdSoJNymj0U3JHsrxNtPHJuZHjwf/hzeHANV2Nq/QK2ObjMLCfChzDp4+z4Rn
+	 /L2CUagiFYKvR25W/nKcA5O4rUdfX/BFvN7e+jyFM1GMfI+9EhqNkwWA4KkAx24cHmzWq
+	 JZwwxP96hJxrBqPkJwySgjD8NnETkUwP1r4ikaPPi76eelUe3ZY0NoBXIiznLNvDkburF
+	 R6QZzWhl2UlFnC+8vxAk06Ap2mzisuOEsQ52l4iVr/PmNRgrL1zaI//wvOnxr/ZGAhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849930;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer;
-	bh=pAp4vZWu0xrDEheUBnhxWtr3yJDfePix9dhjNrC2kv0=;
-	b=KvOqXjKMmEPd8b4FTXfSCrebnZyUmGg3JBed+G8kgmEvpMA9Dv422NDIE2R2O56oDnjP
-	 7L9lILT85V1ddj+j3y8fEx8vyTV1j3jwi7v1IYs6vLO/z6sCoKnfFIhAXkoKnUK1EtMyu
-	 8XB0rEPcsdsB+EA5pXsdTN+xGHz171p7kLupTqGe4yltmcUvgkfaN1fk65vqcYFpxyTWq
-	 jOt1O/a0RNAKBSZnTv36wb913BUpEGmFaT8Yq4WSo/YZpQpY1ytwgMF6sjuhsq9E1wFQx
-	 W1xQ2Tr/yqn12m6zeQoW4i3GE9RuGMnDp+knVeNX3I77FMc3put1PzOfEuyDqSKyA3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851275;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
+	b=b6y+Xdkvt2SWK93Gb5HmKnUSvwb7jvh+tNMATTiwvuNKL7Qy/9kVqDRHMhxV5l/acVX/
+	 7CkOdaN8E7Vx4tJiOUMrv2xuDSkCmX3Gv1467qFy8u6WWafvMxS5nV6t/8u6BHqUn9Njx
+	 E4eW5BALiRKCeyrOma4os12DAnoPuWXJSf5aTdLLWIznDfpGA4VDc3lFbSWJWMEslOdkv
+	 saXybS6cVhEvklpkRtmVwyyrvKZALvua5o9STW0FrVA6RFY6kQW7gtd7IPrnpMWdPcNwC
+	 CIb3Y8F19RGdnKl8suKfkzWfM61johBZeNFbSOfoDPJkXQiTNsltZtCnb/ecWH56Z1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hunter.camera;
-	spf=pass smtp.mailfrom=hunter.camera;
-	dkim=pass header.d=hunter.camera header.i=@hunter.camera header.a=rsa-sha256 header.s=key1 header.b=dr3iFbQp;
-	arc=none smtp.remote-ip=91.218.175.37
-Received: from mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AB9606A323
-	for <linux-usb@vger.kernel.org>; Wed,  9 Dec 2026 20:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90AB9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hunter.camera
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hunter.camera
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815AB606A31A;
+	Wed,  9 Dec 2026 21:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hunter.camera header.i=@hunter.camera header.a=rsa-sha256 header.s=key1 header.b=dr3iFbQp
-X-Envelope-To: linux-usb@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0jQh6SuGhS+mp2pBoUl6+lQi2r0kvZ8HWOza02wGxh4=;
- c=simple/simple; d=hunter.camera;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796849922; v=1; x=1797454722;
- b=dr3iFbQpfRQdC32s6/Uhu815Y5eQcBiUVUpsqeEB3KeY/RO0Zv7nrBMGEI2JtiwPGS9u1yed
- fIDh3DzbW+zOviCJbp1bZMR/IZc7sqikbzAQrOjTJxVCkJ35ChL1Nu45h3XRS16eoR4oMRYWBy5
- Vdy8/xaefXBbxc7haeys9uoA=
-X-Envelope-To: linux-usb@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 21d34525a7778ed5;
-	Wed, 09 Dec 2026 20:58:42 +0000
-X-Mizu-Trace-ID: 21d34525a7778ed5
-X-Migadu-Flow: FLOW_OUT
-From: Andrew Hunter <andrew@hunter.camera>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E761F00936;
+	Wed,  9 Dec 2026 21:21:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796851275;
+	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QQfL75BMkT4NQYTQUDSb/vzBa7lkxR9m56kFncb6fSRCXX3cayEot+VfrEsMSbbvG
+	 wZbfbvuYmN5sJhCiXq4MawG6NbwYmqcrrwX4J/qOcnsQaVdx4kQ0JFr41/K/ghYEjS
+	 sad2rAJqe1L4app95Y7wwrykmJHHwUToVl33UuX9XA1CRCElJNPl+QHzSznJhDJkc3
+	 Pi2GfVHMX4/CcM1XoSuWyyFedAHe/YeLFF2a/op6TxhDdSS6eP//fpf5Z3/wcL2jNV
+	 q58UdK1Hixa8hQctvTuqRmR1ZSPCKvP/umnAxynrXXaht0yAZzfED7uZIpzLr/L7RZ
+	 ++SeLdyeYB39Q==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Augusto Caringi <acaringi@redhat.com>,
+	linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mika.westerberg@linux.intel.com,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	"Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
+	Salvatore Bonaccorso <carnil@debian.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Wed,  9 Dec 2026 16:20:57 -0500
+Message-ID: <2026-12-09-1-daily-reply-0002@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
+References: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,244 +64,26 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: UAS: ATECH 11b0:a019 (ProGrade PG05 CFexpress reader) needs
- IGNORE_UAS
-Message-Id: <16314B2B-05A0-456B-85E0-AD906C75DB5E@hunter.camera>
-Date: Wed, 9 Dec 2026 15:58:30 -0500
-Cc: linux-usb@vger.kernel.org,
- linux-scsi@vger.kernel.org
-To: Oliver Neukum <oneukum@suse.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Oliver,
+> So my recommendation would be to drop
+>
+> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba, 6.12.119)
+>
+> from 6.12.y because they in fact depend on the mainline behavior not
+> present there.
 
-The ProGrade PG05 CFexpress Type B reader (ATECH, 11b0:a019) hangs
-repeatedly in UAS mode during sustained reads. Roughly every 35-40
-seconds a single 512 KiB READ(10) never completes, hits the 30 s SCSI
-timeout, and is recovered by a device reset. Transfers stall for ~30 s
-each time.
+Queued reverts of both for 6.12, thanks.
 
-For disclosure, debugging and preparing this report was assisted by =
-Claude Opus 5.5.=20
+6.6 and 6.1 carry the same pair, and Salvatore sees the same thing on Debian's
+6.1.y (https://bugs.debian.org/1156818), so both get the reverts too. They can
+come back on top of the wakeup power resource rework once that lands.
 
-Kernel: Linux davincibox 7.3.8-1.el9.elrepo.x86_64 #1 SMP =
-PREEMPT_DYNAMIC Sun Dec 6 02:01:35 EST 2026 x86_64 x86_64 x86_64 =
-GNU/Linux
-Host controller:  01:00.0 USB controller [0c03]: Advanced Micro Devices, =
-Inc. [AMD] X399 Series Chipset USB 3.1 xHCI Controller [1022:43ba] (rev =
-02)]
-Link: SuperSpeed Plus Gen 2x1 (10 Gbps), rear port, no hub
-
-Tested:
-- Reproduces with a Thunderbolt 4 cable and with a plain USB-C 10 Gbps
-cable
-- Reproduces with dd if=3D/dev/sdq of=3D/dev/null bs=3D4M =
-status=3Dprogress
-- Lowering max_sectors_kb to 128 or 64 did not help
-- usb-storage.quirks=3D11b0:a019:u (IGNORE_UAS) fixes it:
-no aborts or resets, steady 300-500 MB/s.
-
-dmesg (UAS mode, USB-C cable):
-
-[ 7755.892577] usb 2-2: new SuperSpeed Plus Gen 2x1 USB device number 10 =
-using xhci_hcd
-[ 7755.907622] usb 2-2: New USB device found, idVendor=3D11b0, =
-idProduct=3Da019, bcdDevice=3D 1.00
-[ 7755.913596] usb 2-2: New USB device strings: Mfr=3D2, Product=3D3, =
-SerialNumber=3D1
-[ 7755.913602] usb 2-2: Product: CFexpress PG05
-[ 7755.913605] usb 2-2: Manufacturer: ProGrade
-[ 7755.933218] scsi host11: uas
-[ 7756.788536] scsi 11:0:0:0: Direct-Access ProGrade CFexpress PG05 0 =
-PQ: 0 ANSI: 6
-[ 7756.790971] sd 11:0:0:0: [sdq] 1000215216 512-byte logical blocks: =
-(512 GB/477 GiB)
-[ 7756.791210] sd 11:0:0:0: [sdq] Write cache: enabled, read cache: =
-enabled, doesn't support DPO or FUA
-[ 7756.815397] sd 11:0:0:0: [sdq] Optimal transfer size 33553920 bytes
-[ 7799.682212] sd 11:0:0:0: [sdq] tag#16 uas_eh_abort_handler 0 uas-tag =
-17 inflight: CMD IN
-[ 7799.682223] sd 11:0:0:0: [sdq] tag#16 CDB: Read(10) 28 00 00 16 7e 28 =
-00 04 00 00
-[ 7799.694250] scsi host11: uas_eh_host_reset_handler start
-[ 7799.813455] usb 2-2: reset SuperSpeed Plus Gen 2x1 USB device number =
-10 using xhci_hcd
-[ 7799.846667] scsi host11: uas_eh_host_reset_handler success
-[ 7838.908732] sd 11:0:0:0: [sdq] tag#18 uas_eh_abort_handler 0 uas-tag =
-11 inflight: CMD IN
-[ 7838.908742] sd 11:0:0:0: [sdq] tag#18 CDB: Read(10) 28 00 00 ab 83 c8 =
-00 04 00 00
-[ 7838.919701] scsi host11: uas_eh_host_reset_handler start
-[ 7839.038978] usb 2-2: reset SuperSpeed Plus Gen 2x1 USB device number =
-10 using xhci_hcd
-[ 7839.073143] scsi host11: uas_eh_host_reset_handler success
-
-lsusb -v -d 11b0:a019:
-
-Bus 002 Device 010: ID 11b0:a019 ATECH FLASH TECHNOLOGY CFexpress PG05
-Negotiated speed: SuperSpeed+ (10Gbps)
-Device Descriptor:
-  bLength                18
-  bDescriptorType         1
-  bcdUSB               3.20
-  bDeviceClass            0 [unknown]
-  bDeviceSubClass         0 [unknown]
-  bDeviceProtocol         0
-  bMaxPacketSize0         9
-  idVendor           0x11b0 ATECH FLASH TECHNOLOGY
-  idProduct          0xa019 CFexpress PG05
-  bcdDevice            1.00
-  iManufacturer           2 ProGrade
-  iProduct                3 CFexpress PG05
-  iSerial                 1 [redacted]
-  bNumConfigurations      1
-  Configuration Descriptor:
-    bLength                 9
-    bDescriptorType         2
-    wTotalLength       0x0079
-    bNumInterfaces          1
-    bConfigurationValue     1
-    iConfiguration          0
-    bmAttributes         0xc0
-      Self Powered
-    MaxPower                0mA
-    Interface Descriptor:
-      bLength                 9
-      bDescriptorType         4
-      bInterfaceNumber        0
-      bAlternateSetting       0
-      bNumEndpoints           2
-      bInterfaceClass         8 Mass Storage
-      bInterfaceSubClass      6 SCSI
-      bInterfaceProtocol     80 Bulk-Only
-      iInterface              0
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x81  EP 1 IN
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst              15
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x02  EP 2 OUT
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst              15
-    Interface Descriptor:
-      bLength                 9
-      bDescriptorType         4
-      bInterfaceNumber        0
-      bAlternateSetting       1
-      bNumEndpoints           4
-      bInterfaceClass         8 Mass Storage
-      bInterfaceSubClass      6 SCSI
-      bInterfaceProtocol     98
-      iInterface              0
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x81  EP 1 IN
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst              15
-        MaxStreams             32
-        Data-in pipe (0x03)
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x02  EP 2 OUT
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst              15
-        MaxStreams             32
-        Data-out pipe (0x04)
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x83  EP 3 IN
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst              15
-        MaxStreams             32
-        Status pipe (0x02)
-      Endpoint Descriptor:
-        bLength                 7
-        bDescriptorType         5
-        bEndpointAddress     0x04  EP 4 OUT
-        bmAttributes            2
-          Transfer Type            Bulk
-          Synch Type               None
-          Usage Type               Data
-        wMaxPacketSize     0x0400  1x 1024 bytes
-        bInterval               0
-        bMaxBurst               0
-        Command pipe (0x01)
-Binary Object Store Descriptor:
-  bLength                 5
-  bDescriptorType        15
-  wTotalLength       0x002a
-  bNumDeviceCaps          3
-  USB 2.0 Extension Device Capability:
-    bLength                 7
-    bDescriptorType        16
-    bDevCapabilityType      2
-    bmAttributes   0x0000f41e
-      BESL Link Power Management (LPM) Supported
-    BESL value     1024 us
-    Deep BESL value    61440 us
-  SuperSpeed USB Device Capability:
-    bLength                10
-    bDescriptorType        16
-    bDevCapabilityType      3
-    bmAttributes         0x00
-    wSpeedsSupported   0x000e
-      Device can operate at Full Speed (12Mbps)
-      Device can operate at High Speed (480Mbps)
-      Device can operate at SuperSpeed (5Gbps)
-    bFunctionalitySupport   1
-      Lowest fully-functional device speed is Full Speed (12Mbps)
-    bU1DevExitLat          10 micro seconds
-    bU2DevExitLat        2047 micro seconds
-  SuperSpeedPlus USB Device Capability:
-    bLength                20
-    bDescriptorType        16
-    bDevCapabilityType     10
-    bmAttributes         0x00000001
-      Sublink Speed Attribute count 2
-      Sublink Speed ID count 1
-    wFunctionalitySupport   0x1100
-      Min functional Speed Attribute ID: 0
-      Min functional RX lanes: 1
-      Min functional TX lanes: 1
-    bmSublinkSpeedAttr[0]   0x000a4030
-      Speed Attribute ID: 0 10Gb/s Symmetric RX SuperSpeedPlus
-    bmSublinkSpeedAttr[1]   0x000a40b0
-      Speed Attribute ID: 0 10Gb/s Symmetric TX SuperSpeedPlus
-Device Status:     0x0001
-  Self Powered
-
+-- 
 Thanks,
-Andrew Hunter=
+Sasha
