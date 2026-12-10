@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921129;
-	b=sejr9OU3VGh/GCWiULnT43SlmCtqlYqS8TpI6RoxVqSFzGbJCLcnKVU/XIlbvyrC4ddN
-	 6aSHbJVtkSCekib4u1Z7+ytd+5jJt7H/Sn5hVa/S8f8NywXvesIQXozrQ0QcbHB7Z2e4q
-	 w5uTYxP3rlm08E7tw+YqpHVWzZU4mVmD5lFC6BOJJozEY1b3c0Q3+HohvtC8c6mNjOFv/
-	 9Yics5loRsBN44vMcl4jzsf0gwk+FzuPpTAQg6r6oCfsHQfg+WlDQ4ARLGAAZ3vpLppxh
-	 nal6jobt5v/Pp0xiLOEiVS+SaYyUhu5h3FOK9C9LGMFUpADV1eFw05rhWbcv4bLaXbg==
+	t=1796921813;
+	b=4yxGXBhW0PnmZD5UyhdL98IyBDyR1uWy5qNqZmaM1WGis5KpSvTYj47E649VIRKQkXpQ
+	 d2HFddQLN5grWXBKmld1nE1yCnEfJBKoH2XmofZMysZ3B7vaVSe3PpMdEHLhdNSvNJ45G
+	 V5Gne3LU1dOePqsO5RvNraVa6UM9SpPxpCokJ6E9Vq/jRk/IAhWuD2xviCquSiFIajieZ
+	 AWr/ljkdeN9BkxfuvVjwc6GHP4rIxZPH4HH4qQTf7GkDcSweL5I+jhrCAn2ZbR/jguVb/
+	 4iX5PUZBIvUSx1aiHpu9Un9vedWkW9qTgomW1v138DMncNImJgaqBelzcLLdcSZNo0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921129;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
-	b=Y1Dwkz4+tznFJfHpksHz8tLnn2uKxqRL//HoyPV9wuOUvMSwBEdYlwjFXJrZ2wxA+O/e
-	 R5n/6NfhZowyNhRS1ELQba/ra7BudFd/i8UFcLlkYQZIhVn9ZqVeJ6Dc2B49rcNIKairy
-	 N/LzzLnwgk4kswmGy2C/+XCkL9zDXfWjy9oZuseJQ6zFkJ9FzhG46BLRxnH3Qd2KUHEFS
-	 o146XRLOjk+XF0MGlq8N8+po2lF40bvTWt1LjQhZdjf3mx/aAokhpYQZEl14MwJKUY+r6
-	 T/55LcQE/SwC2IGIeHGfF/H43xQlc3NKrfHrrIKtzAHRcbXdGLefD4VUnfxDYe9z7VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921813;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9mUfcCRcIz2zmYSQ8vKpLchnt2DiRtOOPljlYQdP1rc=;
+	b=aIs1g0ljSqabb436XrJS7Y8zrGtd5SaU7Sspv8o68ojrlNkJQk1qDkgcZqzDP6eIB9ER
+	 4pXR2nhTa9Lgg+o3fF1TPTvCqXWIuyluxJ2wGBNc4srHhyfQ/epQZYp3sVj2Ldvkx5pt5
+	 kr6Q7j4kSxtDrBYcj9oV3R4Nz3xRsQzHOy2OlBkAXA1owsIpQNDtLEc/DLV89E7mxjPQZ
+	 ekll/ODAVPNGb3YzkbjHgRWfNxldDw87LRD/BpPH45rkmGJr11hblMQ9ys9b/LEIgSrt5
+	 QUSkACsUGCzh3fOLY7XJFJaRqmTSUSfIz74rrxLT752cREy8KnTkruW4z2GBQmD4MNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCuR0bE1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAB1606A32D
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 16:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BAB1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBB1606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 16:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4a76f63b243so865421fac.0
-        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 08:45:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921127; x=1797525927; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
-        b=CXiDHOKiuHHBUfELYZzLTvUlz0wezuwzm5n2WMv5+L4bqTWMfJ+0m21atJiBQNloqm
-         o5Zz4dBXEG0kKJYv12wjCZSi3G7/ecCbtomDFVqoexlpRdrWxfmVdufRoXnJuOi2Edyj
-         FWUGzb39Em6U+itt4SQoBJsVQK4QKM8EmvnrJDnqXksoWnB8cHGbn9/V1DBd1jn7EUjn
-         WKho6mcLm3yOU6HGZt4IOCTSggskVpzn3PBMX4L2gxZ7Mvdwfixizl1XMmiUtDTG2V06
-         jbqcbOCpeFOGaFK40rPeR1AxeHp2hu9cO4EXswGZdhNl/RDw6cJZtdtLB/JLnFuJuyhu
-         rfIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921127; x=1797525927;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
-        b=Xjgqux2HbiHpt3dFswPGZfalXJdWghAHLf3OJSnvTXGtFNSGm9tsjNaJxB7RLlH4Qc
-         CjOxH2uH8TLC/DLJU2FZEtlspgeSLQ1aWsVh1VmjK0MnqjV/qNADDqU9aKKOM1HR7HHQ
-         XAbQZIfF/EfAP01RBunMPU8WZ2KQi71hbOyxEdGd0DzdDL5DE3adpa37Qado5bw0eZkI
-         qkm9dv2CNdKNFLdrovnj1XqHmlfMEgMcGOI+VwKdefB/8cVmbi358o/fgPL44KhTpYDD
-         RjyejVjIjg+0O5daI/fasrA48xO8gBPxhluGUTmAk96GA3Gxzp7GrpixKGp6O67xEDOt
-         vc5Q==
-X-Gm-Message-State: APuU4Z+IiQzYGHjcoQZBk9WMb9tGqKO9ztk75Y9gvo8qETHnfj/o5Wqa
-	CCloY/Bv9YVHOj6EtIqTcAmgUqLx9eKeif0iaXzKu6VpOP379LK/sLVO
-X-Gm-Gg: AZFdTZecoQ93PbesSQcx6t8V2Tb5KkcuGoiTknEblriU0rudqkVy44AWyLGKzDqshmm
-	znla4SmZppXCxt0iC4gmeNGO7F3UgyM/vJOWChcNQXcc313rdCyg3ui3ImrO3UIZks3HdhQaMbe
-	H9LffZ2dCqglyPBZ1inhVfu5U6HSl61oxD5xzXTiy22u6bpaXvYxo5r5y014zEzOfroyMPy08ZE
-	r7zRbScLTWmbCjjEfNnAQ1VQKMdDQnZmywTjMBNoRgyfo/vFLYCqz6TOwCkqpHv/auSshGVNP+J
-	gVJYhNE4S/CfkjS4CIaD4yc6X709NY4CYWBYT60uXRCLfjOmmz1Vhc6GYnZulOvWEyyUGfn1yd7
-	BZSeIkABc9/ZCeBtK1JwkSlZ04ewkS4Ffx0HpPVjEl6g41C/F+xtldUFkfJWotJqdHaG1McVUec
-	4kmiuCjktgLmrl86JtEBNlnGzCflA+yTeeotigtJNP+YkYVxYL1ue+QY0HvT5jJ6uXBTT19eNaz
-	ul1pSV+kTUilJtAj8Kf1GDYIejuKlRLb8c/Pvo4LLnxCUsKvYTzyPc/c1rGm9Fy01oNdXOe23YD
-	RQPXReegWX7z7i7QDf7975PprOinM+d2EzF0CLpFAWIebVEOOlqQB7ivsLJiyFACV19QiTzK9lt
-	J4L1YVAW4xWw8hxPq8nFdJLZbbWDkvXUKiHY/4YOXX1+TX+jdWDy+L8Qb26gIlCbzRaI1dPdhzP
-	7Ln+nAn48fY2afhH0xe34=
-X-Received: by 2002:a05:6808:11cb:b0:544:9281:a3a9 with SMTP id 5614622812f47-57faacc8dadmr2036161b6e.19.1796921127167;
-        Thu, 10 Dec 2026 08:45:27 -0800 (PST)
-Received: from localhost.localdomain ([66.244.70.40])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm4152585b6e.17.2026.12.10.08.45.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 08:45:26 -0800 (PST)
-From: Chinmay Singhania <chinmay.singhania@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
-Date: Thu, 10 Dec 2026 11:45:24 -0500
-Message-Id: <20261210164524.16269-1-chinmay.singhania@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCuR0bE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA781F00936;
+	Thu, 10 Dec 2026 16:56:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921813;
+	bh=9mUfcCRcIz2zmYSQ8vKpLchnt2DiRtOOPljlYQdP1rc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PCuR0bE1R4g0PswxJYcJIL/i0CT6FOmmpq6CQ5WzPuARMV13FOE7+0wQZ45KAzXKK
+	 jbYhGfh+MSEwZeqgzPKDWLdniMN19RufDQ/XZ1IioDSB5Ak/VzL+AmbQfHNN6jh+vM
+	 h1a5J8LjqF9494s3Kev54bbPSQvMCpC9JieuhWOYDd4gxVtU3qJZPrJuHsK/GNA/3w
+	 axVQ0yWgHSVMGeU+vOQeGWh8lYRr74Tehq+13xqrasAlVCPR3xkVCJ18cHqYrqI4Se
+	 pO0cDgQcK3xcEdIf3/VPQH3Zo65O+GxqpixyTBGwwayjnCQ1k7QN2YFF74xvYzd+IU
+	 C0GuI7UdAJIUw==
+Message-ID: <sashiko-outbox-261683@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: dwc3: cascade USB role to PHYs with
+ phy_set_mode_ext
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261210-dwc3-phy-set-mode-ext-v2-v2-1-77df75f6a15d@foss.st.com>
+References: <20261210-dwc3-phy-set-mode-ext-v2-v2-1-77df75f6a15d@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,187 +60,261 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 16:56:52 +0000
 
-Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
-acm->work into the single delayed work acm->dwork so that RX stall
-recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
-acm->dwork.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] usb: dwc3: usb_add_hcd() clobbers USB_ROLE_HOST PHY submode to
+  USB_ROLE_NONE
+- [Medium] usb: dwc3: __dwc3_queue_mode() leaves requested_role stale on
+  dwc3_set_mode()
+- [Medium] usb: dwc3: extcon boot and OTG paths pass USB_ROLE_NONE to
+  role-aware PHYs
+- [Medium] usb: dwc3: dwc3_drd_update() passes unset or stale role via
+  dwc3_set_mode()
+- [Medium] usb: dwc3: dwc3_otg_update() calls phy_set_mode() instead of
+  phy_set_mode_ext()
+- [Low] usb: dwc3: duplicated phy_set_mode_ext() host/device loops in
+  core.c
+--
 
-When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
-acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
-(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
-pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
-schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
-is already set on acm->dwork, queue_delayed_work_on() is a no-op and
-leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
-to 500 ms.
+commit 6c3872ac1879dda1133970d594bc5e94a6d3fa6c
+Author: Pankaj Dev <pankaj.dev@st.com>
 
-Because acm_tty_chars_in_buffer() returns
-(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
-WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
-on 64-byte full-speed bulk endpoints), any userspace writer polling for
-EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
-sleeps on tty->write_wait and suffers a spurious write timeout even
-after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
-behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
-recovery.
+usb: dwc3: cascade USB role to PHYs with phy_set_mode_ext
 
-Move tty_port_tty_wakeup() onto a dedicated struct work_struct
-(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
-keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
+This commit switches DWC3 generic PHY mode updates in core.c to
+phy_set_mode_ext() so role-aware PHYs receive the enum usb_role submode,
+including on same-mode role switches.  It also updates debugfs mode
+writes and role-switch default setup to call dwc3_set_role() when a host
+or device role applies.
 
-Keep EVENT_TTY_WAKEUP in acm->flags and transfer one write URB's
-autopm reference to it on the 0 -> 1 transition so that suspend and
-disconnect never lose a wakeup event or wedge runtime PM:
-- In acm_write_bulk(), mark wb unused and decrement acm->transmitting
-  under acm->write_lock, keeping the URB's autopm reference when
-  test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags) transitions 0 -> 1
-  (and dropping it immediately if EVENT_TTY_WAKEUP was already set).
-- In acm_wakeup_work(), clear EVENT_TTY_WAKEUP via test_and_clear_bit(),
-  call tty_port_tty_wakeup(), and drop the transferred autopm reference
-  via usb_autopm_put_interface_async(), cleanly re-arming autosuspend
-  even when autosuspend_delay_ms is 0.
-- In acm_suspend(), also return -EBUSY on autosuspend while
-  EVENT_TTY_WAKEUP is pending, and cancel acm->wakeup_work leaving
-  EVENT_TTY_WAKEUP and its autopm reference intact across system sleep.
-- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
-  and EVENT_TTY_WAKEUP is still set; otherwise clear EVENT_TTY_WAKEUP
-  and drop its autopm reference.
-- In acm_disconnect(), after cancelling acm->wakeup_work, clear any
-  pending EVENT_TTY_WAKEUP and drop its autopm reference via
-  usb_autopm_put_interface_no_suspend().
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index c061f31d4c555..7265398dbfa18 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -192,8 +192,31 @@ static void __dwc3_set_mode(struct work_struct *work)
+>  	if (!desired_dr_role)
+>  		goto out;
+> =20
+> -	if (desired_dr_role =3D=3D dwc->current_dr_role)
+> +	if (desired_dr_role =3D=3D dwc->current_dr_role) {
+> +		/*
+> +		 * Update role-aware PHYs state on each role-switch event, including U=
+SB_ROLE_NONE
+> +		 * when the controller mode itself does not change.
+> +		 */
+> +		switch (dwc->current_dr_role) {
+> +		case DWC3_GCTL_PRTCAP_HOST:
+> +			for (i =3D 0; i < dwc->num_usb2_ports; i++)
+> +				phy_set_mode_ext(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST,
+> +						 requested_role);
+> +			for (i =3D 0; i < dwc->num_usb3_ports; i++)
+> +				phy_set_mode_ext(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST,
+> +						 requested_role);
+> +			break;
+> +		case DWC3_GCTL_PRTCAP_DEVICE:
+> +			phy_set_mode_ext(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE,
+> +					 requested_role);
+> +			phy_set_mode_ext(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE,
+> +					 requested_role);
+> +			break;
+> +		default:
+> +			break;
+> +		}
+>  		goto out;
+> +	}
 
-Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
----
-Changes in v3:
-- Transfer one write URB's autopm reference to EVENT_TTY_WAKEUP on the
-  0 -> 1 transition in acm_write_bulk() and release it in
-  acm_wakeup_work() (after tty_port_tty_wakeup()), acm_resume() (when
-  the port is not initialized), and acm_disconnect() (after
-  cancel_work_sync()). This avoids wedging zero-delay runtime PM
-  (autosuspend_delay_ms == 0) if acm_suspend(PMSG_IS_AUTO) returns
-  -EBUSY while EVENT_TTY_WAKEUP is pending (reported by Sashiko review).
-- Link to v2: https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
+[Severity: Low]
+This isn't a bug, but this switch repeats the same USB2 and USB3
+phy_set_mode_ext() host/device logic that appears further down in
+__dwc3_set_mode() and again in dwc3_core_init_mode().  Extracting a small
+static helper in core.c would avoid maintaining three copies.
 
-Changes in v2:
-- Keep EVENT_TTY_WAKEUP in acm->flags and reschedule acm->wakeup_work in
-  acm_resume() across suspend/resume (reported by Oliver Neukum).
-- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
+[ ... ]
 
- drivers/usb/class/cdc-acm.c | 39 ++++++++++++++++++++++++++++++-------
- drivers/usb/class/cdc-acm.h |  3 ++-
- 2 files changed, 34 insertions(+), 8 deletions(-)
+> @@ -1672,9 +1697,11 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
+>  		if (dwc->usb2_phy)
+>  			otg_set_vbus(dwc->usb2_phy->otg, true);
+>  		for (i =3D 0; i < dwc->num_usb2_ports; i++)
+> -			phy_set_mode(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST);
+> +			phy_set_mode_ext(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST,
+> +					 USB_ROLE_HOST);
+>  		for (i =3D 0; i < dwc->num_usb3_ports; i++)
+> -			phy_set_mode(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST);
+> +			phy_set_mode_ext(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST,
+> +					 USB_ROLE_HOST);
+> =20
+>  		ret =3D dwc3_host_init(dwc);
+>  		if (ret)
 
-diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index 6281b18..ce81a0a 100644
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
- 			status);
- 
- 	spin_lock_irqsave(&acm->write_lock, flags);
--	acm_write_done(acm, wb);
-+	wb->use = false;
-+	acm->transmitting--;
-+	/*
-+	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
-+	 * device cannot autosuspend before acm_wakeup_work() runs.
-+	 */
-+	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+		usb_autopm_put_interface_async(acm->control);
- 	spin_unlock_irqrestore(&acm->write_lock, flags);
--	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
--	schedule_delayed_work(&acm->dwork, 0);
-+	schedule_work(&acm->wakeup_work);
-+}
-+
-+static void acm_wakeup_work(struct work_struct *work)
-+{
-+	struct acm *acm = container_of(work, struct acm, wakeup_work);
-+
-+	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-+		tty_port_tty_wakeup(&acm->port);
-+		usb_autopm_put_interface_async(acm->control);
-+	}
- }
- 
- static void acm_softint(struct work_struct *work)
-@@ -633,9 +649,6 @@ static void acm_softint(struct work_struct *work)
- 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
- 				acm_submit_read_urb(acm, i, GFP_KERNEL);
- 	}
--
--	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
--		tty_port_tty_wakeup(&acm->port);
- }
- 
- /*
-@@ -1418,6 +1431,7 @@ made_compressed_probe:
- 	acm->ctrlsize = ctrlsize;
- 	acm->readsize = readsize;
- 	acm->rx_buflimit = num_rx_buf;
-+	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
- 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
- 	init_waitqueue_head(&acm->wioctl);
- 	spin_lock_init(&acm->write_lock);
-@@ -1650,6 +1664,9 @@ static void acm_disconnect(struct usb_interface *intf)
- 	tty_port_tty_vhangup(&acm->port);
- 
- 	cancel_delayed_work_sync(&acm->dwork);
-+	cancel_work_sync(&acm->wakeup_work);
-+	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+		usb_autopm_put_interface_no_suspend(acm->control);
- 
- 	tty_unregister_device(acm_tty_driver, acm->minor);
- 
-@@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
- 
- 	spin_lock_irq(&acm->write_lock);
- 	if (PMSG_IS_AUTO(message)) {
--		if (acm->transmitting) {
-+		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
- 			spin_unlock_irq(&acm->write_lock);
- 			return -EBUSY;
- 		}
-@@ -1692,6 +1709,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
- 
- 	acm_poison_urbs(acm);
- 	cancel_delayed_work_sync(&acm->dwork);
-+	cancel_work_sync(&acm->wakeup_work);
- 	acm->urbs_in_error_delay = 0;
- 
- 	return 0;
-@@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
- 
- 	acm_unpoison_urbs(acm);
- 
-+	if (tty_port_initialized(&acm->port)) {
-+		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+			schedule_work(&acm->wakeup_work);
-+	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-+		usb_autopm_put_interface_async(acm->control);
-+	}
-+
- 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
- 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
- 
-diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
-index d245e60..6291c61 100644
---- a/drivers/usb/class/cdc-acm.h
-+++ b/drivers/usb/class/cdc-acm.h
-@@ -86,7 +86,8 @@ struct acm {
- #		define ACM_ERROR_DELAY	3
- 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
- 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
--	struct delayed_work dwork;		        /* work queue entry for various purposes */
-+	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
-+	struct delayed_work dwork;			/* work queue entry for error recovery */
- 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
- 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
- 	struct async_icount iocount;			/* counters for control line changes */
--- 
-2.39.5 (Apple Git-154)
+[Severity: High]
+Can usb_add_hcd() immediately overwrite USB_ROLE_HOST back to
+USB_ROLE_NONE on the generic PHYs here?
 
+dwc3_core_init_mode() calls phy_set_mode_ext() with USB_ROLE_HOST before
+dwc3_host_init().  On platforms that do not set dwc->skip_phy_init (most
+glue drivers outside dwc3-qcom, dwc3-imx, and dwc3-imx8mp),
+dwc3_host_init() registers xhci-hcd without xhci-skip-phy-init-quirk, so
+xhci_generic_plat_probe() -> usb_add_hcd() acquires the same PHYs from
+dwc->dev and calls usb_phy_roothub_set_mode().
+
+usb_phy_roothub_set_mode() calls phy_set_mode(), which expands to
+phy_set_mode_ext(..., 0) and collides with USB_ROLE_NONE, clobbering
+host PHY configuration on host-only controllers.  The same overwrite can
+also happen in __dwc3_set_mode() when xhci-plat binds asynchronously or
+as a loadable module after dwc3_host_init() returns.
+
+> diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
+> index 01ebd73198e03..252d81cdab1a1 100644
+> --- a/drivers/usb/dwc3/debugfs.c
+> +++ b/drivers/usb/dwc3/debugfs.c
+
+[ ... ]
+
+> @@ -440,16 +441,20 @@ static ssize_t dwc3_mode_write(struct file *file,
+>  	if (dwc->dr_mode !=3D USB_DR_MODE_OTG)
+>  		return count;
+> =20
+> -	if (!strncmp(buf, "host", 4))
+> +	if (!strncmp(buf, "host", 4)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_HOST;
+> -
+> -	if (!strncmp(buf, "device", 6))
+> +		role =3D USB_ROLE_HOST;
+> +	} else if (!strncmp(buf, "device", 6)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_DEVICE;
+> -
+> -	if (!strncmp(buf, "otg", 3))
+> +		role =3D USB_ROLE_DEVICE;
+> +	} else if (!strncmp(buf, "otg", 3)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_OTG;
+> +	}
+> =20
+> -	dwc3_set_mode(dwc, mode);
+> +	if (role =3D=3D USB_ROLE_NONE)
+> +		dwc3_set_mode(dwc, mode);
+> +	else
+> +		dwc3_set_role(dwc, mode, role);
+> =20
+>  	return count;
+>  }
+
+[Severity: Medium]
+Does calling dwc3_set_mode() here leave dwc->requested_role stale and
+dwc->requested_role_pending set?
+
+__dwc3_set_mode() now passes dwc->requested_role to phy_set_mode_ext()
+unconditionally, even when notify_glue is false, but __dwc3_queue_mode()
+skips updating requested_role when called through dwc3_set_mode():
+
+drivers/usb/dwc3/core.c:__dwc3_queue_mode() {
+	...
+	dwc->desired_dr_role =3D mode;
+	if (notify_glue) {
+		dwc->requested_role =3D role;
+		dwc->requested_role_pending =3D true;
+	}
+	...
+}
+
+If a write of "host" queues dwc3_set_role() and a subsequent write of
+"otg" or an unrecognized string calls dwc3_set_mode() before drd_work
+runs, __dwc3_set_mode() still invokes dwc3_pre_set_role() with the stale
+USB_ROLE_HOST, and a later dwc3_set_mode() transition can pass a
+mismatched pair such as (PHY_MODE_USB_DEVICE, USB_ROLE_HOST) to
+phy_set_mode_ext().  Updating dwc->requested_role unconditionally and
+clearing dwc->requested_role_pending when !notify_glue would keep mode
+and role in sync.
+
+> diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
+> index 55036466ec7aa..e9253542edcab 100644
+> --- a/drivers/usb/dwc3/drd.c
+> +++ b/drivers/usb/dwc3/drd.c
+> @@ -503,15 +503,23 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
+>  {
+>  	struct usb_role_switch_desc dwc3_role_switch =3D {NULL};
+>  	u32 mode;
+> +	enum usb_role role =3D USB_ROLE_NONE;
+> =20
+>  	dwc->role_switch_default_mode =3D usb_get_role_switch_default_mode(dwc-=
+>dev);
+>  	if (dwc->role_switch_default_mode =3D=3D USB_DR_MODE_HOST) {
+>  		mode =3D DWC3_GCTL_PRTCAP_HOST;
+> +		role =3D USB_ROLE_HOST;
+>  	} else {
+> +		if (dwc->role_switch_default_mode =3D=3D USB_DR_MODE_PERIPHERAL)
+> +			role =3D USB_ROLE_DEVICE;
+>  		dwc->role_switch_default_mode =3D USB_DR_MODE_PERIPHERAL;
+>  		mode =3D DWC3_GCTL_PRTCAP_DEVICE;
+>  	}
+> -	dwc3_set_mode(dwc, mode);
+> +
+> +	if (role =3D=3D USB_ROLE_NONE)
+> +		dwc3_set_mode(dwc, mode);
+> +	else
+> +		dwc3_set_role(dwc, mode, role);
+> =20
+>  	dwc3_role_switch.fwnode =3D dev_fwnode(dwc->dev);
+>  	dwc3_role_switch.set =3D dwc3_usb_role_switch_set;
+
+[Severity: Medium]
+Should the other dual-role paths in drd.c also pass the active USB role
+to role-aware PHYs?
+
+dwc3_drd_update() still calls dwc3_set_mode() for initial extcon setup,
+and dwc3_otg_update() still calls phy_set_mode() instead of
+phy_set_mode_ext() on native OTG host and device transitions.  Both pass
+submode 0 (USB_ROLE_NONE), leaving role-aware PHY pull-up and Vbus-valid
+state unconfigured on extcon boot and native OTG switches.
+
+[Severity: Medium]
+Can dwc3_drd_update() pass an unset or stale role to phy_set_mode_ext()
+during extcon initialization?
+
+dwc3_drd_init() registers dwc3_drd_notifier() (which calls
+dwc3_set_role()) before calling dwc3_drd_update() (which calls
+dwc3_set_mode()).  At boot dwc->requested_role stays USB_ROLE_NONE, and
+an extcon notification racing ahead of dwc3_drd_update() can produce a
+mismatched mode and role:
+
+CPU0                              CPU1
+dwc3_drd_init()
+  extcon_register_notifier(...)
+                                  dwc3_drd_notifier()
+                                    dwc3_set_role(dwc, HOST,
+                                                  USB_ROLE_HOST)
+  dwc3_drd_update()
+    dwc3_set_mode(dwc, DEVICE)    <-- desired_dr_role=3DDEVICE,
+                                      requested_role stays USB_ROLE_HOST
+
+__dwc3_set_mode() then calls phy_set_mode_ext() with
+(PHY_MODE_USB_DEVICE, USB_ROLE_HOST).  Calling dwc3_set_role() from
+dwc3_drd_update() would match dwc3_drd_notifier() and avoid both the
+boot-time USB_ROLE_NONE and the stale role.
+
+[Severity: Medium]
+In dwc3_otg_update(), do the native OTG transitions need
+phy_set_mode_ext() with USB_ROLE_HOST and USB_ROLE_DEVICE?
+
+dwc3_otg_update() already passes USB_ROLE_HOST and USB_ROLE_DEVICE to
+dwc3_pre_set_role(), but its generic PHY calls still use phy_set_mode():
+
+drivers/usb/dwc3/drd.c:dwc3_otg_update() {
+	...
+	phy_set_mode(dwc->usb2_generic_phy[i],
+		     PHY_MODE_USB_HOST);
+	...
+	if (dwc->usb2_generic_phy[0])
+		phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
+	dwc3_pre_set_role(dwc, USB_ROLE_DEVICE);
+	...
+}
+
+Because phy_set_mode() passes submode 0 (USB_ROLE_NONE), every native
+OTG host or device switch sends USB_ROLE_NONE to role-aware PHYs instead
+of the active role.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-dwc3-phy-s=
+et-mode-ext-v2-v2-1-77df75f6a15d@foss.st.com?part=3D1
