@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884461;
-	b=NNWF4xFksBomoC/1Nl+6POGP1LnSDn+ubZ5kl8nx0qg9DjKPCpRtQKVbx32AD3GA7My9
-	 Lhgkn+HIgcdtRIs9DcZWVZiib9UzkNip8dnET/mE8XONBE55YKkfcSCf2mH6cWnWzq13D
-	 d0hkabKKG6JjwAmxbbfvevdLJNShhxcgxfg+ZOz9RmD0rNPzyIt+q6KGPQb/pBvctQqkw
-	 N3PTtqteHwiVPpzwO3MEJz35LJZ+c+ynSFcxajSBvYj6vdMm1CF4TthyRsU+lzk3mg4g4
-	 f1OOWWq6UevmufmFHj3+C9zNorDZqfoPXZwLtsy3+JYZjjhpgz7Klu/6xb1b93Jhr9Q==
+	t=1796884663;
+	b=YU1IfE4uhSJysaKycwnNjp8S0w9+O1chFONoH5olupfAJR/bk9mTqBj/uBdXJoek7jcL
+	 KGYwq/P/rNCetlB/LgNye9syTkBm9ObGJXH1uNsWs/dvGJa+buIgTbwf8EjQ5PpiZ0vqF
+	 OLwqfs1zA1IWwGMBQdcElIa/sYSaqsdoODZw5nPROTxjqzNqOoiXSJCwy5X9sV3Lp8/Wv
+	 Lb7CCIcHuidz4ZLCQDCmVuIxNnY6GrrmJ4QrOPW4/vZZEhqkdInZbGtfPP1Hk1iA1U8hJ
+	 7TarqgWXtqC0riMCbjuCLdKrPbOhBb7Bml3tA5dkoORe7+DnP9rDlQ8LM8DTo+JZWEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884663;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
-	b=T3ElemStRLJrNf+OrmtuS3/3+z5jRmsaCbKIl/KKG3NU/UomghZ/kNCMRh2wzel887wR
-	 TDLCo7CCRSPSshJQS9tT6smsdOuTtvYm7X39zLoqh8pn0EU8nvGWfnIjOHoY5uD28rNQb
-	 BsmXJf76ICn0FyjxK4wB/+wedm4mvW8s7EfoKi5gOGsy0T1efE2owQ5ryQ1RRRh1KUR6B
-	 GspbKLXMi2ABZigqGN+Vd5BKvaINiiEFO1seHJ7eHVImdy5XTOSDNHiz7ZZZTHuIpq48/
-	 7jNTy0YYWHdGi0zAkVLwWn9n5x8P1c1uTyWOhUeBYT9o/bqFMnBXP2lbHQtmjpMePdQ==
+	bh=3/wrc7I7qR9f6TR0jOg3L7o1HajXlLJTmFy7TRrj2yQ=;
+	b=eck8GkOUJeFTCrvVpL5RWerWAsDGryNobXTaUpEUsOUTObtRREA+Dj2s/prQEqIA4Hul
+	 w8amX0yGCTj51MHhUj2jXTD7Q7dDVjr26lIbjAFFDs0VvkE2YiONYR0gztG+QBwpV2QDr
+	 T24/hJI+u+01nN/0AeDxV5rUN79O3GS6HnAHMNR3jOeMAwPvQcIvWKwOSro/eW83ByyaE
+	 jtRaEK+DAdAXlnqKF8jyZqH1Zku98a4a6bvtJjfHC+hDI7sH5rRJTRfv7eCIZ/C8TX8Gv
+	 iDPORPf3DevyIuwvKn6rvpUq4vjgZDOvmI1L9pazg0wLlcytungWLXHKoiY1D7AL7mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCSvx9RL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1801F606A33E;
-	Thu, 10 Dec 2026 06:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC12A606A31A;
+	Thu, 10 Dec 2026 06:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767E1F00A10;
-	Thu, 10 Dec 2026 06:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCSvx9RL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED811F0092B;
+	Thu, 10 Dec 2026 06:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796884460;
-	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
+	s=k20260515; t=1796884663;
+	bh=3/wrc7I7qR9f6TR0jOg3L7o1HajXlLJTmFy7TRrj2yQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FzeDfanfylD+1mY8np0DRodhHv+G5LuyjA/REGKDFUnn1kWBo0iyPRAMLDztDFBS0
-	 wyjsuniyWGDQGQ5XpdcjdzaWBQvVK1aJEDkfJRkQXdQKullhBTBFkEw/SoGe6+b4Z6
-	 6DvikR6rrhd0N9DSgpJEHVFzkkVeZ/t1+TdKPFONXUIsYF7BFDpTMvwiPQ9B6HH/mE
-	 ppAAq+5iA/XbcrvtOlxOh4Y7Y55z7YvaWQRzEwX0G+8y2/bqmHS7Bc6S7VnRjN6zDT
-	 RR3F3XMIpdKG4I1Z5Aj00n+hV6IFAAYRcO63P4yWrTl5RedrQCSFbYMYqDR/x3Fto5
-	 lPhXBpnjRKLJA==
-Message-ID: <13bd803a-2462-433f-a656-192405c15c97@kernel.org>
-Date: Thu, 10 Dec 2026 07:34:16 +0100
+	b=GCSvx9RLfqjH/81+Z6jUN8urkdy/2+UFnbKcoN7lHL2+ezLYyEzSiCWixoFKKn2rg
+	 Xn9RFmVP+DHmlAm5Nw8qiyKMW+ym6NGeVAHK9GoMYfDb0OdEsApD3MtndKKZd4ZSTP
+	 XfCTXaBkF+nxQT9MZv4wxF88MI6hlAqul8OaA+KzKORbiHYgnYoSRh2b7vubzWtox5
+	 sJ6aFd9IIeVUvuzSGhwCr5i5MY6TDVr5tu1Z9g2VfFdbC5rs97WQ6h9GHBaCIbCw5v
+	 EARy7CD5TcAsTnzYdu1zvqkwGqjCOK2vvwK19PJreIc+I1K8t7GwiW/GeGa+M/zYZ/
+	 HtoqsbyCpoEUA==
+Message-ID: <e3f030f3-4ac1-404d-9469-28235d27ef34@kernel.org>
+Date: Thu, 10 Dec 2026 07:37:37 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -52,22 +52,17 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
- adapter register region
-To: Minda Chen <minda.chen@starfivetech.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
- "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
- <20261208060048.53286-2-minda.chen@starfivetech.com>
- <20261209-sceptical-nano-mink-25ade0@quoll>
- <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
- <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
- <ZQ0PR01MB11118CBC3610AE34D016A61BE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
- <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+Subject: Re: [PATCH 4/4] arm64: dts: qcom: sm8250-elish: describe the board
+ keyboard MCU
+To: Jianfeng Liu <liujianfeng1994@gmail.com>, linux-input@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+Cc: lujianhua000@gmail.com, Abel Vesa <abelvesa@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
+References: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
+ <20261210025628.3190701-5-liujianfeng1994@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -113,54 +108,35 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+In-Reply-To: <20261210025628.3190701-5-liujianfeng1994@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 03:45, Minda Chen wrote:
->>>>>>  allOf:
->>>>>>    - $ref: snps,dwc3-common.yaml#
->>>>>> +  - if:
->>>>>> +      required:
->>>>>> +        - reg-names
->>>>>> +      properties:
->>>>>> +        reg-names:
->>>>>> +          contains:
->>>>>> +            const: adapter
->>>>>> +    then:
->>>>>> +      properties:
->>>>>> +        dr_mode:
->>>>>> +          const: peripheral
->>>>>
->>>>> Entire allOf should be placed at the bottom, before
->>> unevaluated/additionalProps.
->>>>>
->>>>> OTOH, why does this device have different IO space depending what
->>>>> is plugged on the board?
->>>>>
->>>>> Best regards,
->>>>> Krzysztof
->>>>>
->>>> This device treated as and virtual USB device and plugged to
->>>> server(x86 chip) over with PCIe interface,
->>>
->>> No I am confused. This means you described x86 DT.
->>>
->>>
->> No. The simple graph is like this.
->>
->> |-------------------- |       |------------------------------------------|
->> | x86 server    |       | Riscv jhb100 soc(StarFive)    |
->> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
->> |----------------------|
->> |----------------------| |-------------------------------------------|
->>
-> Sorry
+On 10/12/2026 03:56, Jianfeng Liu wrote:
+> Enable the second USB controller in USB 2.0 host mode for the onboard
+> keyboard MCU, and describe that MCU on port 1.
 > 
-> | x86 server    |       | Riscv jhb100 soc (StarFive)    |
-> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
+> GPIO127 (KB_3P3_EN) enables both the 3.3 V rail and the S4A 1.8 V
+> load switch. Describe the two fixed regulators that share this GPIO
+> and give them to the MCU as vddh and dvddh. Leave GPIO155
+> (AP_SOC_SLEEP_N) as a pulled-up GPIO. Describe GPIO83
+> (KB_AP_I2C_INT_N) as a rising-edge interrupt on the MCU node. Keep
+> the USB2 PHY supply properties on the PHY.
+> 
+> Cover state comes from the MCU's USB reports. GPIO83 is the
+> notification pin and is left for a consumer that needs it.
+> 
+> Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
+> ---
+> 
+>  .../dts/qcom/sm8250-xiaomi-elish-common.dtsi  | 69 +++++++++++++++++++
+>  1 file changed, 69 insertions(+)
 
-Then what is has anything to do with my question?
+DTS cannot be combined in this patchset (USB) and must be split. Don't
+mix patches from independent subsystems when you send something
+explicitly targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
+
 
 Best regards,
 Krzysztof
