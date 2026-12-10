@@ -1,67 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894291;
-	b=UgMRLFNwSHIMdP7UMc7e29UhOWWfjf7Nl6iYBI/OJ2cXz8dCCKjyqbPcRuat5Mp029FH
-	 AwY/pKfYldNZnohTtJeJntR8gqPV2MZv28HpujxEadr1Z4aiab7tnggekb6J/wJCYAhKt
-	 qrsG7ZFBprsukyKgbrqu3sfC5Ln1RaWmde1Luf7FnbrQmPCFsQvTIAGLu6K0a2Vo7IprW
-	 E3YJVtA8F2SP4x4PT2aOm+MEWxhLdADb20JK9Mt9cBDsqX0ZIuapMZlcCjAnhc7fq9CGD
-	 NHXxpjXqCnn/Qyg6zTnGFngN4pUWrxLnWq7befh+D/DymnXrLeHOAkkxFdLoPsUEx5A==
+	t=1796894824;
+	b=iXBmDJmDfEJ2bTcm6rPwTONFIll0QizPH5s664bfW3v6tf1/K2kDHkMx3BCIZiIXVLgp
+	 uYouNfPuHz+J3IbW1tm5sb4GoeRwJynvV9RHWD7M+V9/NVEkGlp2b1hli0Ku2gmrgDgNO
+	 75x3ZgplN/SfPDogXm/FmVwy6XUvTOpH82Gd6dgsmSYozMI82UqiqgdAFj0B7+Ov1Kvgk
+	 Vm+tvUfbFKxfyFJWKY7ieKyQ2BwXJC6kh/oMlhApGOHuHoNzosRasogtMFEUoVwC74lHB
+	 a+weF/9N6xnI/pUD5ANW8GOhoz/+1vMFIWyjkHMjfKUSa/PXhSPKhFaM6pB9PBDMb2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894291;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
-	b=YcCsVIUCHAdQW+1mRp3fLBgftt6pjdQdavPjcuGqOTciXg9iCY0QyiQ/zX9BbXn5cnga
-	 KMJMU+TgXbAtyMVg05/7D9DDO9m2fsfhG8uoLEcNcJxhtyRdkvOPGcNxyIlbqHusOUbhz
-	 mbcrhVGOHtnt3tzhmkHO7WlGh0lPnVYiry2PV5U/pY/MVbDd2yzp9H+wlNnJBNjdTDyVg
-	 ovUiSx0gTqWz1zRXKOoQiSHN39PWIM6+BGVWeL6sdizj4ikg6lUQGV1zs9aIx6CHBkCOx
-	 6qAUezpUW24YNlX9zadnJTAcmZt78r7lRf5/s8pkMrI5xLZsZcDNdHs5YE4s/Tb8j6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WVuJC+goAwwLRDsPeJ31BGxe1ewW3vBc3dQtRgkQS5U=;
+	b=U/1/pqQk0uWiRsKWyysKl5BrIxvQthQCa/UnMs+ZehFlu2KjFwr8iA39JkqUBfrElvW0
+	 wpUuEodq9tmkwQK7LUPzxFV4TG7dddbjLbll7/rtQ60FpXyFJfehOgKgo0q049GuCtD95
+	 uxyZ1gKmNUIIGTn8oWibrUyyzWUiez9p4dSEukGpIFLyTWzbJMTqyXdUUL6rqR14KXYYP
+	 SExpLAIRpUi0NnOSyFd2oLH99J6UEMagJON2nyk4C+uQDS/YwNimOeSsnJte4zccxYqZA
+	 cY0S8OdYzk+3dcvHs/5utMz4E0WPxhuz3mtD2zDAMP3ywqLMePEQ83gm9HSLue6wwbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W29nUf0p;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD06606A31A;
-	Thu, 10 Dec 2026 09:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2C4606A327
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 09:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2C4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNbHa5x7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B7C1F0092B;
-	Thu, 10 Dec 2026 09:18:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894291;
-	bh=eV60kEuBJzfiR5aO/ipU6xk9Y+K6HBaxWGzSdEtfQbg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZNbHa5x7UZ/87H5lRWJ7Xg5nTDTCt3KGPbnL/+bU5h2ISjH4zpXFCiUILnnxQ4J/x
-	 IGGxJXPLEmXNzRfWM/kH7m84UGtvpprWsZGSHCgiqnW4qhy3cjuBSHVXTrSPNbS2Wx
-	 p62WJHR4iFMMvU+xnu1LdxbTf1Ejxgc67cQHULOoLxHiM00NfLMHk4WyNIKbCNGgeE
-	 xsn3xezM9q8f4OhbRsEh0mwviHI2F/H3vrSWEtYf+si+2oaxlyk0AFQP2rUi0cflg6
-	 Uvw8SOh/L9cuHb235VdcLiYEwbgMtrdtE5ta5MD8GSjlT4eCVq0qSSVlqkzg2l2IiH
-	 /XNtIIMwr5Jrw==
-Date: Thu, 10 Dec 2026 09:18:03 +0000
-From: Lee Jones <lee@kernel.org>
-To: Peter Korsgaard <peter@korsgaard.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
-	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
-	Bastien Nocera <hadess@hadess.net>,
-	Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Kwok Kin Ming <kenkinming2002@gmail.com>,
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
-	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-Message-ID: <20261210091803.GX12361@kernel.org>
-References: <20260601083642.908433-1-lee@kernel.org>
- <20260601083642.908433-3-lee@kernel.org>
- <877bhhy1tg.fsf@dell.be.48ers.dk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W29nUf0p
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so3752055e9.2
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 01:27:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894822; x=1797499622; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WVuJC+goAwwLRDsPeJ31BGxe1ewW3vBc3dQtRgkQS5U=;
+        b=W29nUf0piftlVLDO9F2ZBzxEDxgD/vLGyZdmyVX1EV4FY/LbE1A093WWuQb47mEpY3
+         knFqG2oVrg5xKtfzgWjBHN4UZmvaKE03tZO22AcTUxM9gBglOA2+PlRsnxSp/4ieSi0Z
+         Dbc2SNq1F8t4xZZxaX1i3/UYBrv5AzOSGVKjJVLG6bl5Ik+YYOTU+yyJRvW5BI2uQ9CE
+         fE1OphgO9xkId610EwZkXkBZW6lZzefF5b93iBOjwUOJjETbAmzBup8dEJDKBXCden7d
+         T/Key6ZG7VfPDIVhj8UEZutVbNt+EWzIyb0Pcb0P1cZCVZkBi2EQJsrYnIfO8e3OrEBZ
+         6Dlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894822; x=1797499622;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WVuJC+goAwwLRDsPeJ31BGxe1ewW3vBc3dQtRgkQS5U=;
+        b=EW7J69SWfdKTtNj1YsNQpl6stjkF5T3rw0j+XPDI5Jv/MHYFSKxbdxDcpiMMsnSDQn
+         urnSaqaMQWqgMBDP7D1qxNdhHs/JhjBv4t64u89UZZ6etDWFyxpHBuwM7xMNUr39rHk8
+         /nTs8ekIX1Qfx5SvH7uEobKA/VKNiNxiWIH4t5INydp7Vvhlby/fexqWOboOSpI5BzuZ
+         YHWWbIrB4sdjY5ARM84L3PCoyUJOjV3D4H7sTP0b5YMj5RY8U3/JPIKWnVniPHWs3XOa
+         5Fb2fRq9eHMpmAbq+VNiE6RIY5HwmJi1rKCO7NmBDxCQ7tzPhU+kdvyqYJt4CWivowZA
+         TNTw==
+X-Forwarded-Encrypted: i=1; AL+hErGQKCjAupgA/YEGZgQTcLW84fZyqfUn8MLJQgSiyDUctn3iJ5R/gcliibbH89Uu1IsuuLFRIeqUgkE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cxpbKiUOUVPbG8QXBGt+cp6QP8Fsh6SssQNvnCiwRabj+TrE2
+	vrrZlBtOCWI0eBQ5mkjrN2DWxhhyUTkgg/0ACCg9CwpaAJznuZg9OYzf
+X-Gm-Gg: AZFdTZeJBMkc7L/8C9nXvtEl8/ltibf1Sq1Ma8hocv68PU+j4J9KA1IblIuSKOPeWRY
+	HdoJIZguX3XcCnM/4mUC05TPQWrOgjh4BYOeYqxb7r3K+H6npeU8iVYyFmc+9cTUhBgGyW82J8N
+	KbT5yZMy2E8/sqfb0JVBL8w2cbq1/9H7/BzTzL/iOau1I7tY4uJ38vyr7hEfMP7TgSlJNmUcZeR
+	6YW1nY0nzgXsJmsjwmvxmz2XbqFL/JUqQYBfyLymkwdFpEfXDaIJEhqF79sNFQGLGQKs1JiIWaX
+	ehn5N3BzF+ngfGc3CHnRp2ufB2wjJ1j2OFT5kVv2Y6RtwzffrfG3mNmrcDgthtofs1NWCkHExYM
+	QHhyFDC/88A2cIEh/podXqPXPPvGQSXV9Aq49zMK4oRntISPYzORrqKgJhfHdXZBU7jclw6eiEo
+	Q0RTcftA5zhd2gBygtvDMtJy82gRjYpDgynQv4kMBtMSWwJvWTHtwEMOs36CeePAroSKocHYQuh
+	G4VaBDn6AlOyDeOv3xgnDiS9DPo5/Yalib0QEAgjRhFdbLXu5DdyAmiuX0Iq01kAQPB4iTPO81B
+	QSWAqyLxTKXl0tnvtt4pkbBPsXCdvxPgdtJFWetEdA==
+X-Received: by 2002:a05:600c:e546:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc0ed409edmr73855515e9.19.1796894821838;
+        Thu, 10 Dec 2026 01:27:01 -0800 (PST)
+Received: from foxbook (bfk173.neoplus.adsl.tpnet.pl. [83.28.48.173])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1bcad1b3sm36280115e9.14.2026.12.10.01.27.00
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 10 Dec 2026 01:27:01 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:27:01 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Paul Menzel <pmenzel@molgen.mpg.de>, Wen
+ Xiong <wenxiong@linux.ibm.com>, linux-usb@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [RFC PATCH] usb: pci-quirks: Reset stubborn xHCI controllers
+Message-ID: <20261210102701.7dd84d47.michal.pecio@gmail.com>
+In-Reply-To: <ac1dba6a-c321-43c7-8610-9153ee01a2ff@linux.intel.com>
+References: <20261203194530.5d382b9e.michal.pecio@gmail.com>
+	<ac1dba6a-c321-43c7-8610-9153ee01a2ff@linux.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,61 +100,93 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <877bhhy1tg.fsf@dell.be.48ers.dk>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026, Peter Korsgaard wrote:
+On Wed, 9 Dec 2026 14:31:00 +0200, Mathias Nyman wrote:
+> Does a host controller reset (write xHC HCRST bit) work here instead
+> of pci_reset_function(pdev)?
 
-> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+Interesting, this does work for me, even though it's out of spec.
+
+It's also something that could be added to xhci_shutdown() without
+worrying about device locking (I never managed to do PCI reset from
+there without triggering some PCI warnings or hanging forever).
+
+Any comments from those who reported kexec issues? Patch below should
+work, altough it acts after kexec, not before.
+
+> pci_reset_function() feels like a big sledgehammer. It may undo xHC
+> firmware loading done by BIOS, or clear out any of the previous xHC
+> quirks done here in pci-quirks.c
+
+That's true, though on the other hand leaving the chip running out of
+control isn't productive anyway.
+
+> If nothing else helps then I guess pci_reset_function() is the way
+> to go, but it should be limited to the TUSB7340 host only.
 > 
->  > From: Benjamin Tissoires <bentiss@kernel.org>
->  > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
-> 
->  > hid_input_report() is used in too many places to have a commit that
->  > doesn't cross subsystem borders. Instead of changing the API, introduce
->  > a new one when things matters in the transport layers:
->  > - usbhid
->  > - i2chid
-> 
->  > This effectively revert to the old behavior for those two transport
->  > layers.
-> 
->  > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
->  > bogus memset()")
->  > Cc: stable@vger.kernel.org
->  > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
->  > Signed-off-by: Jiri Kosina <jkosina@suse.com>
->  > Signed-off-by: Sasha Levin <sashal@kernel.org>
->  > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
->  > Signed-off-by: Lee Jones <lee@kernel.org>
-> 
-> What happened to this? I do not see it in linux-6.12.y yet, and without
-> this USB HID devices sending reports shorter than their report
-> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
-> potential OOB by removing bogus memset()") was backported (in v6.12.114).
-> 
-> Same for linux-6.6.y since v6.6.160.
+> There is already a quirk for PCI_DEVICE_ID_TI_TUSB73X0 in this
+> function as it has issues with the BIOS->OS handover bits, so
+> something is off with this host.
 
-How are you looking?  I see it everywhere.
+My first thought was that the patch author's BIOS was broken and timed
+out with *every* chip (the patch added two IDs at once). Another
+possibility is that the BIOS waited too long for TUSB7340 to halt and
+that's why the handoff timed out, but then I still can't explain why
+uPD720201 has been quirked at the same time. Nobody else seems to have
+complained about NEC or Renesas chips and they are quite popular.
 
-stable/linux-5.10.y:
-abfa3cf28939 HID: core: introduce hid_safe_input_report()
+And AFAIK PCIe cards can't raise SMIs, so not sure how this stuff is
+supposed to work at all. My BIOS marks all HCs as OS-owned (but leaves
+them running), except for the one integrated in the CPU, where handoff
+works properly.
 
-stable/linux-5.15.y:
-5c52dd431609 HID: core: introduce hid_safe_input_report()
+Regards,
+Michal
 
-stable/linux-6.1.y:
-13d6e8c6211d HID: core: introduce hid_safe_input_report()
+---
+ drivers/usb/host/pci-quirks.c    | 12 ++++++++++--
+ drivers/usb/host/xhci-ext-caps.h |  2 ++
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-stable/linux-6.6.y:
-b9d2deecddae HID: core: introduce hid_safe_input_report()
-
-stable/linux-6.12.y:
-a9527c32cc9d HID: core: introduce hid_safe_input_report()
-
-stable/linux-6.18.y:
-301338b8edad HID: core: introduce hid_safe_input_report()
-
+diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
+index 1dbfd697a582..e197d8744e7f 100644
+--- a/drivers/usb/host/pci-quirks.c
++++ b/drivers/usb/host/pci-quirks.c
+@@ -1253,10 +1253,18 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
+ 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_HALT, 1,
+ 			XHCI_MAX_HALT_USEC, 125);
+ 	if (timeout) {
+-		val = readl(op_reg_base + XHCI_STS_OFFSET);
+ 		dev_warn(&pdev->dev,
+ 			 "xHCI HW did not halt within %d usec status = 0x%x\n",
+-			 XHCI_MAX_HALT_USEC, val);
++			 XHCI_MAX_HALT_USEC, readl(op_reg_base + XHCI_STS_OFFSET));
++
++		/* Try harder; some HCs respond to reset even if not halted */
++		val |= XHCI_CMD_HCRST;
++		writel(val, op_reg_base + XHCI_CMD_OFFSET);
++
++		timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_HALT, 1,
++				XHCI_MAX_HALT_USEC, 125);
++
++		dev_warn(&pdev->dev, "xHCI reset, status %d\n", timeout);
+ 	}
+ 
+ iounmap:
+diff --git a/drivers/usb/host/xhci-ext-caps.h b/drivers/usb/host/xhci-ext-caps.h
+index 67ecf7320c62..6340dc622cb5 100644
+--- a/drivers/usb/host/xhci-ext-caps.h
++++ b/drivers/usb/host/xhci-ext-caps.h
+@@ -72,6 +72,8 @@
+ /* command register values to disable interrupts and halt the HC */
+ /* start/stop HC execution - do not write unless HC is halted*/
+ #define XHCI_CMD_RUN		(1 << 0)
++/* xHCI state reset, HC should be hatled first */
++#define XHCI_CMD_HCRST		(1 << 1)
+ /* Event Interrupt Enable - get irq when EINT bit is set in USBSTS register */
+ #define XHCI_CMD_EIE		(1 << 2)
+ /* Host System Error Interrupt Enable - get irq when HSEIE bit set in USBSTS */
 -- 
-Lee Jones
+2.48.1
