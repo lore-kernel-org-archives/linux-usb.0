@@ -1,71 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918617;
-	b=y4fneNU+0QRhpKcud79vS4k2ky9nLVyI9AaUa0wAHhQG/SMlzMcia4wQezsDaoklmOWT
-	 1fKoZyi4tlRZxsCzMZcr9ZNVKFOPZzYUe8FHsrG74+IFU8Um+Pzy+wLh9rkh9u08sqauj
-	 K6Qy3ArD+pJoQsyJmlRY0X8igco9RdPdyfQfMAaFHP1O4O0rLWsTMBYIn1FeQ/jS6f45I
-	 ZuADwozZvsfT8OyG0FzDmCc5wp2mb/BEJNwhHV+AzDNKJ8S2J/+rUCstm7gPGDAeEm+Xx
-	 hidbwa57LdkcVjaJpJ2llaghgon8Z+OUL57ozMHcy2PNcWMni0azsdcesa/Cd/JdFbg==
+	t=1796918752;
+	b=biHmxihQMK1n1+3lzhdQPGM2Nbyyh2A4Ndcq8fWN63RCZuAYD1rzAze1Oi3nF99Z46ZV
+	 08C1eaCig5X0u9mckvOl2Eeik5Qw4uwtNbzcwVXHKG3mDkhz3uRFaoUuJX0fBqFRXrvhl
+	 u+6mDaI0afgRD4sEdEHrYmQo5dt4IsMuvcCdus5YmsjI1WqQhkihVyQu8fAXiwJNs6tPg
+	 0vueGPlAdpLyfQKyE02UD6Xwndz+9Z0Tw1yh1vIVH1mzjJYFCYi6q6GAAu/MBD99Tfhtr
+	 BuKp37jAWSMRR7c1Ls3kIM0b4Wp08fdSoxvVTL55Cozy2S0tkfRHnIMZQfvCpbFjKfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918617;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=vAREJEbXbIDf0tA63noZOZEJLbDC+ujvOgvipjXayd5upgvm83uquMpKSNU+8MkEBs2w
-	 Wuyd15zTZW4atVTEdkTbdgTtlib9YZ9cVOdmJW575mL4yQKp08/80Hab0unTK+SDip9bP
-	 EXQNsBCeDPp521Uk5T8joQGHYVmGnUrVoaz+QofF7nRKb1KvqhD3UoeJ3A40eUz1/dQdA
-	 +SYLVzuq+poNnOQBqQS11Ox1d9Yozj4yFxGR6nr/sIIBRCeKyheyDdj6xGBtvonxgGT5H
-	 8qrawEGmfa4MC0RD4SpuCjm++56WX4yMONkfU0WMYdw9wfcx98pSgQJWaMP9Tr6z6vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918752;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HqsWd7XrAmJYJFuylXsaneA466HJUH+xf5vNbTalh8Y=;
+	b=ifARqCal7+MIeLrpx5gR4vphAZoEOE9mwYtLkw8C4Ku5PX8q4C48aZDfTcF58OuQCnTb
+	 TZH8xxKn8MdGjvdlScgqKFHjylmKA0Z3vwAyaHthW3zYdF+jDpwsVItzbaoSA7lfeYNlv
+	 fgbhyGB/iypbiuVH5UwMF46vGDWPI9G1gK21lBKJCUoKV5Lc6UUP5XmWtDkodirOxOOl0
+	 a/4cgICdyVvfgsDowPd1JLye70FPnwcVXyze2igLY/ut20Ps84ydKFPQMnedZoWyvRjNX
+	 2P62fpXXsxDZ6IYg5ZaRc/Xc2y94pnQz9r2XicHH/YVZ5SK8zvlcFjzyjTadiOfEbQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1EBgnOg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC733606A31D;
-	Thu, 10 Dec 2026 16:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90042606A330
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 16:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EF91F0092B;
-	Thu, 10 Dec 2026 16:03:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1EBgnOg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8631F00A04;
+	Thu, 10 Dec 2026 16:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918617;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mFkUZavI8FW8sSvlO5EPrDY7e2QQ7PAiaHydUmcwx/vgd22RntiVv36hVFfMVPvqk
-	 0YFdJaMw+Lhq4BLHc9Mev6tL9eAGh1q8C0g9PfjUF2LuNxtZAhDgLiyDxca/qpPfxe
-	 Ha3zOKi6LdY2Pkmhi468Y0Lt7y2Rr3Uq5VeZyYOhXxlGD/39RCFBpNvWAq8vNCeStQ
-	 T3JpXiRB4tF9X4ioqp5CxZINEqh8LH3zpzchl5GhAVIqGa1JwrtHgG26YjiLFNIqwp
-	 wJArvUO4CQXVHUsXiE6R8z8qck+5ESdLP/TeA2u9U1yu4MqI1A2KPxIj+8FA8myM2B
-	 U/NWZMYVcX0cw==
-From: netdev-bot+sinfo@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
- Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
- Liu Haijun <haijun.liu@mediatek.com>,
- Ricardo Martinez <ricardo.martinez@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
- driver is ready
-Date: Thu, 10 Dec 2026 16:03:35 +0000
-Message-ID: <179691861560.3307.4375938458931876462@kernel.org>
-In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796918752;
+	bh=HqsWd7XrAmJYJFuylXsaneA466HJUH+xf5vNbTalh8Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=o1EBgnOgU98kEEwZEjxSooJJWpjoJIwg1lCg9eliEXTHUcyE12JHRSssAEs7JnLYD
+	 oMJsDb7oedCBjVbhg41HtuvJ8xhR8YFQrDUtq4WhbN7oD1D9yEKqbd4C8C8Wdq6Hzt
+	 4v/fAAa2s2YA2MOnkC1C9TgNyPV1D3jPFUPDViSFXirIZI9VdNBbKOkqcBtJDygI++
+	 cO1KuDBPib8XEYHCor4ZZcfcSn2A0v+KzqXCw3ASKM9bRGCiN2/TJ/dKM/V39b5r45
+	 k825hOrXmKhd6LAREk1hLVA3uJOHnLnwm1HYuDYYCxPOZcdbZJ6Ke5l7SLBBp4pgsX
+	 l23MhxgUY+6KQ==
+Message-ID: <sashiko-outbox-261542@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] usb: misc: onboard_usb_dev: Add support for JMicron
+ JMS581
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Sowarka" <alexander.sowarka@linaro.org>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261210-add-jms581-dev-v1-0-26c6d085c2b0@linaro.org>
+References: <20261210-add-jms581-dev-v1-0-26c6d085c2b0@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,22 +60,10 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 16:05:52 +0000
 
-Hi!
+Sashiko has reviewed this 2-patch series and found no issues.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-add-jms581=
+-dev-v1-0-26c6d085c2b0@linaro.org
