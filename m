@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920610;
-	b=ShUGwdze+jPx8eMKxWy6ZCVctQnJKikA1fjQHsaZSUjMCTijnG6tzsb7mk9rtwcxcBZ/
-	 DeNdwXT/8uwz/OIl31YxGBaD696b1attkLQDWHNSXMOqlSalLYmBXRb8b3xIGs12vuRm8
-	 mwazd4+rbR9Wc8cGa6KxBmJeCPsQTMx4VU1Bd3/OU3PnufESwH37om9IKowHsG/+mt6kT
-	 AT8FWQ1FpmT4XdTdIXJNb+6JKcFM6OXL+axWuxA7XBetMfa5FYq+9xGU8nKhX31iHNDka
-	 FJJKZ7H8NOxy+2CeyZqbJ+OCXcFXfju1s7DCX34a9/pMj/M5GvtG/4vmateYM145RYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920610;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZUirEIO3ewKXdITn+ydObkbPO1fWzE8WsFAPwGJ60nY=;
-	b=bW1gCr1+DubxBx6gNfYbXpZLbdmjCQXRqxI6uXnZiSbXW/hTK5tLaEZQfs1aaKUNMAE6
-	 8/nJnStxXl3WouhArVNHIlWLWDJbTWsbIsbJKwdxjCKL+Avj9oSX+od+NNsiR56wlx7nY
-	 B/a9y1i9aG8xS5m9NgfzuMU/gXl2IMCZXWMtK83/06L3+rjg8zTD5ual1+PO9L1T/Zdo2
-	 6XQtwUqvpzu8GXck5LujZy55Bx2CSpl6eG7Zii7jj9KFsGKtuTcvi5g+cavRlbHsCZ7f9
-	 9yRr1icPYS6JfR+7IJ4FIJyB64fhKpqcsMASZIvxrdVW5y3GRWoRGkt6+m2YOI7Fx0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=fahMksh0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.65
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011065.outbound.protection.outlook.com [52.101.65.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796921129;
+	b=sejr9OU3VGh/GCWiULnT43SlmCtqlYqS8TpI6RoxVqSFzGbJCLcnKVU/XIlbvyrC4ddN
+	 6aSHbJVtkSCekib4u1Z7+ytd+5jJt7H/Sn5hVa/S8f8NywXvesIQXozrQ0QcbHB7Z2e4q
+	 w5uTYxP3rlm08E7tw+YqpHVWzZU4mVmD5lFC6BOJJozEY1b3c0Q3+HohvtC8c6mNjOFv/
+	 9Yics5loRsBN44vMcl4jzsf0gwk+FzuPpTAQg6r6oCfsHQfg+WlDQ4ARLGAAZ3vpLppxh
+	 nal6jobt5v/Pp0xiLOEiVS+SaYyUhu5h3FOK9C9LGMFUpADV1eFw05rhWbcv4bLaXbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+	b=Y1Dwkz4+tznFJfHpksHz8tLnn2uKxqRL//HoyPV9wuOUvMSwBEdYlwjFXJrZ2wxA+O/e
+	 R5n/6NfhZowyNhRS1ELQba/ra7BudFd/i8UFcLlkYQZIhVn9ZqVeJ6Dc2B49rcNIKairy
+	 N/LzzLnwgk4kswmGy2C/+XCkL9zDXfWjy9oZuseJQ6zFkJ9FzhG46BLRxnH3Qd2KUHEFS
+	 o146XRLOjk+XF0MGlq8N8+po2lF40bvTWt1LjQhZdjf3mx/aAokhpYQZEl14MwJKUY+r6
+	 T/55LcQE/SwC2IGIeHGfF/H43xQlc3NKrfHrrIKtzAHRcbXdGLefD4VUnfxDYe9z7VQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi;
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8409606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 16:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8409606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAB1606A32D
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 16:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BAB1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=fahMksh0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HnIBy3d/+szXjWDoSp4QtIGhNzMn+20nauT3+oREW8LaupaDVb89LI8vcoE8flYnpIjiMdF7+6eU2hSMKFg7F41zusUJpJWjZLCt654hQaahF6fn4qk3lXLJP3Ign3pnWaM0e1V6/i829vSqjokKIDKP74vrfeAu5dY5xZtzCbXYzD82J9aqeUpc+rndwRr+RJX9OnCV8/4Gl2L8fqre8fuJSAV26MticFEspgMNr3YVD00znOoMVm4x1bLAzNAPclyY7KuUAxCwu1nMVAlOqAlsygWehqqd4fJUTsau0rk+k8YYk6rt4SgMHQmE/neYHvxxVzOwCFhDsyp1k+QMBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZUirEIO3ewKXdITn+ydObkbPO1fWzE8WsFAPwGJ60nY=;
- b=a4C6nsttzgvikfyhhC2wrMR0DncKiZvjts+GDsiWAVNs4ruW9Sa7T7rfzCwhw7z1c6CnyJgv30RwSdK0lO8Zv5BSk/19TORth6AnR11s9mdbpFTRpuMR56tMR0ootmTRSKA7C0DUHrr8qhjql+VDnT3GQAUzqUYjtdDGTRy8ucVU2hjjIRToHxHvfr2YhzJqj0BYMYhA5FkvHwwocolzWoIw9t57gzpu6pdDFA+1/fpxApEe929oERrQp28t5sQIpFmlwQpj2KR/5oIUqfYc4iM4WA3Bcq8biDi1udRpeeQDtNFFclrSPBG8vWXZdtqY31wQb/GksZcPGHIKwtMIPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=nabladev.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZUirEIO3ewKXdITn+ydObkbPO1fWzE8WsFAPwGJ60nY=;
- b=fahMksh0ApHM7FWmlCsBz8lc1H89hB/tsSJUpXpuQm8JnuAsVnWaK9ok1sHpoWykaE/NhcQbeJIm09R9oCxS7hacOB0GeV5TtACWH/2e2BE6zP9Ux88NgoQRwgXAbP013gGOkYuhjAxwJGl2iOBtow8PWL4pcGkDA896vMZh833FkUmSzvsvMLJhDApp97dW3a9wtSkGNSwUO1SYa9VXrnHTgD4NWaLiXLDv4kDq1etxewGwKQgi8LUEZep4T1eo6zVuRfkb+5TwN9qHAloTWKIDT/QGmpAagg/9YXTLPeWnERxCPqsoJEhOoSuqNJ+JOa8E0UQN6JNhAjolftm1MQ==
-Received: from AS9PR06CA0115.eurprd06.prod.outlook.com (2603:10a6:20b:465::24)
- by DB5PR10MB9715.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:653::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Thu, 10 Dec
- 2026 16:36:44 +0000
-Received: from AM1PEPF000C1AD6.eurprd02.prod.outlook.com
- (2603:10a6:20b:465:cafe::72) by AS9PR06CA0115.outlook.office365.com
- (2603:10a6:20b:465::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 10 Dec 2026 16:36:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AM1PEPF000C1AD6.mail.protection.outlook.com (10.167.242.101) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 16:36:43 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:37:54 +0100
-Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:36:43 +0100
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Thu, 10 Dec 2026 17:36:27 +0100
-Subject: [PATCH v2] usb: dwc3: cascade USB role to PHYs with
- phy_set_mode_ext
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4a76f63b243so865421fac.0
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 08:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921127; x=1797525927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=CXiDHOKiuHHBUfELYZzLTvUlz0wezuwzm5n2WMv5+L4bqTWMfJ+0m21atJiBQNloqm
+         o5Zz4dBXEG0kKJYv12wjCZSi3G7/ecCbtomDFVqoexlpRdrWxfmVdufRoXnJuOi2Edyj
+         FWUGzb39Em6U+itt4SQoBJsVQK4QKM8EmvnrJDnqXksoWnB8cHGbn9/V1DBd1jn7EUjn
+         WKho6mcLm3yOU6HGZt4IOCTSggskVpzn3PBMX4L2gxZ7Mvdwfixizl1XMmiUtDTG2V06
+         jbqcbOCpeFOGaFK40rPeR1AxeHp2hu9cO4EXswGZdhNl/RDw6cJZtdtLB/JLnFuJuyhu
+         rfIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921127; x=1797525927;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=Xjgqux2HbiHpt3dFswPGZfalXJdWghAHLf3OJSnvTXGtFNSGm9tsjNaJxB7RLlH4Qc
+         CjOxH2uH8TLC/DLJU2FZEtlspgeSLQ1aWsVh1VmjK0MnqjV/qNADDqU9aKKOM1HR7HHQ
+         XAbQZIfF/EfAP01RBunMPU8WZ2KQi71hbOyxEdGd0DzdDL5DE3adpa37Qado5bw0eZkI
+         qkm9dv2CNdKNFLdrovnj1XqHmlfMEgMcGOI+VwKdefB/8cVmbi358o/fgPL44KhTpYDD
+         RjyejVjIjg+0O5daI/fasrA48xO8gBPxhluGUTmAk96GA3Gxzp7GrpixKGp6O67xEDOt
+         vc5Q==
+X-Gm-Message-State: APuU4Z+IiQzYGHjcoQZBk9WMb9tGqKO9ztk75Y9gvo8qETHnfj/o5Wqa
+	CCloY/Bv9YVHOj6EtIqTcAmgUqLx9eKeif0iaXzKu6VpOP379LK/sLVO
+X-Gm-Gg: AZFdTZecoQ93PbesSQcx6t8V2Tb5KkcuGoiTknEblriU0rudqkVy44AWyLGKzDqshmm
+	znla4SmZppXCxt0iC4gmeNGO7F3UgyM/vJOWChcNQXcc313rdCyg3ui3ImrO3UIZks3HdhQaMbe
+	H9LffZ2dCqglyPBZ1inhVfu5U6HSl61oxD5xzXTiy22u6bpaXvYxo5r5y014zEzOfroyMPy08ZE
+	r7zRbScLTWmbCjjEfNnAQ1VQKMdDQnZmywTjMBNoRgyfo/vFLYCqz6TOwCkqpHv/auSshGVNP+J
+	gVJYhNE4S/CfkjS4CIaD4yc6X709NY4CYWBYT60uXRCLfjOmmz1Vhc6GYnZulOvWEyyUGfn1yd7
+	BZSeIkABc9/ZCeBtK1JwkSlZ04ewkS4Ffx0HpPVjEl6g41C/F+xtldUFkfJWotJqdHaG1McVUec
+	4kmiuCjktgLmrl86JtEBNlnGzCflA+yTeeotigtJNP+YkYVxYL1ue+QY0HvT5jJ6uXBTT19eNaz
+	ul1pSV+kTUilJtAj8Kf1GDYIejuKlRLb8c/Pvo4LLnxCUsKvYTzyPc/c1rGm9Fy01oNdXOe23YD
+	RQPXReegWX7z7i7QDf7975PprOinM+d2EzF0CLpFAWIebVEOOlqQB7ivsLJiyFACV19QiTzK9lt
+	J4L1YVAW4xWw8hxPq8nFdJLZbbWDkvXUKiHY/4YOXX1+TX+jdWDy+L8Qb26gIlCbzRaI1dPdhzP
+	7Ln+nAn48fY2afhH0xe34=
+X-Received: by 2002:a05:6808:11cb:b0:544:9281:a3a9 with SMTP id 5614622812f47-57faacc8dadmr2036161b6e.19.1796921127167;
+        Thu, 10 Dec 2026 08:45:27 -0800 (PST)
+Received: from localhost.localdomain ([66.244.70.40])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm4152585b6e.17.2026.12.10.08.45.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:45:26 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Thu, 10 Dec 2026 11:45:24 -0500
+Message-Id: <20261210164524.16269-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -105,245 +96,187 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-dwc3-phy-set-mode-ext-v2-v2-1-77df75f6a15d@foss.st.com>
-X-B4-Tracking: v=1; b=H4sIAArVGmsC/yXMQQ6CMBBG4auQWTtJW4hWr2JcSPsrYyKQTkUI4
- e5WXX6L91ZSJIHSqVopYRKVoS9wu4pCd+3vYInF5IzbW2cNx3eoeewWVmR+DhGMOfPkOB4PMLb
- x3rc1lXxMuMn8W58vf+urfSDk74+27QNtRXTtfAAAAA==
-X-Change-ID: 20261210-dwc3-phy-set-mode-ext-v2-d97e014888b3
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>
-CC: Marek Vasut <marex@nabladev.com>, <linux-usb@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, Pankaj Dev <pankaj.dev@st.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM1PEPF000C1AD6:EE_|DB5PR10MB9715:EE_
-X-MS-Office365-Filtering-Correlation-Id: f964b99c-4a36-44a7-cb2a-08df56dbc68b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|56012099006|11063799006|13003099007|18002099003|261028144727099003|261022105027099003|261102123227099003|10067099003|261009223027099003|261026140227099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	m+nSXYZwzQxCQPNerJI6LW9pmBjEu3g/9dFZV0yVUipF99i4vsFrkAxw5SRAjc9IIsVXtNlC7prs8tI17lfH5l4MBM8p1O+Vmze7nH5B1E1ryXdjXod/kdPs0w+2h3+tlGUA23SUNYcYNbUbI0AsBIY5ye01oicNeJkSdvFJblMGBUozZwxRp3mXDDx3uwV5hWbzgmyIr3GpeorY0Wbsham11eLPYYr/wZIf2HwxdrVaLZTl2TscWXFAVvFg6F8eCHvMT3lLZZfZPJEXkMGoaaYoIXYbvjDH934hAowQP1+9LpsSTCE0w7DY+q37tRf/B5c4LCZHFFIxtN53oxBdtFXmNrY0WMoRCS9K+VRaZ+PE+kIDuFiEFZdl7Krs/nwmnrbP17tMuc77mxRrDzrzHfjzXdUdWiiKT6ppqGevdsqUf953iNtEJKKOU4x2ks0jqR5ZsD+jvxTx3NAnvTjhvgW7flkZ3Pqj+pcR1j8F+4sXnRYh9qT4iJvQA/s1XJ3mVm22lMWz1ZpPqu6U0c/1mL74tvRb+DhRLLAWcnfkoJ6QvmA8tahjzzK7YrBJXEA3DPJzmimdwCfTv/jKuuMxD1vb2QSYjgPtB24cKKSrngmvhEmY3W2kUcBqKDAytPep3seNSlUmwptJzz2sPoN6/Q==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(56012099006)(11063799006)(13003099007)(18002099003)(261028144727099003)(261022105027099003)(261102123227099003)(10067099003)(261009223027099003)(261026140227099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	sALO7IPlqhctOdGMnne0PfwutA6/9liu8Mj1IUYwkcNLXXgew7YhhOfqa+I8BllnUH6IwZmgWTgKtTks1cuIrGmOWBzZbQ10hW/sGuW5jn2dWLxpwr9syPn6s88yt9vL5PHswJa3KiZTZ40P09II6Tqj00FzNg6kFvAxPj7254EHWEjUrWoDRwTzCUdYfDGNNYpymtPJ+DIN8VVz8GnhJ+PEzC7kHdY68SP0eAA033Lmq9XM56e2I2HoeqHJSvglo3eP1tcSPUb2ob7LOPS6H5TvqNgquyb7KRD3KPMgb2ZQQRdcoeppLjnbNS2lnjoYbNsSXpWYgfjK1dZ3qfeC4Ng+QPuFz516DthY29r+U+Ve1emYtj7X2Zfg82VTbc7Yxf/9BtEoUVWbFN19HL7WfKxC3FrZVZc8N7lKdh69J53GBBO9miJuXsDoiIWft9mM
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:36:43.7923
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f964b99c-4a36-44a7-cb2a-08df56dbc68b
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AM1PEPF000C1AD6.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB5PR10MB9715
+Content-Transfer-Encoding: 8bit
 
-From: Pankaj Dev <pankaj.dev@st.com>
+Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
+acm->work into the single delayed work acm->dwork so that RX stall
+recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
+acm->dwork.
 
-Pass the USB role to the generic PHYs through phy_set_mode_ext() so
-role-aware PHYs can update their state on each role-switch event,
-including USB_ROLE_NONE when the controller mode itself does not change.
+When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
+acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
+(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
+pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
+schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
+is already set on acm->dwork, queue_delayed_work_on() is a no-op and
+leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
+to 500 ms.
 
-For a configured host/device default, use dwc3_set_role() to cascade that
-role to the PHYs during setup. Keep the existing USB_ROLE_NONE fallback
-on dwc3_set_mode() unchanged. For debugfs mode writes infer the role from
-the selected mode.
+Because acm_tty_chars_in_buffer() returns
+(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
+WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
+on 64-byte full-speed bulk endpoints), any userspace writer polling for
+EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
+sleeps on tty->write_wait and suffers a spurious write timeout even
+after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
+behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
+recovery.
 
-Aim is to support role-switch for stm32mp25, to properly enable/disable
-pull-up on D+ and Vbus valid entry of the PHYs depending on usb-role:
-USB_ROLE_NONE, USB_ROLE_DEVICE or USB_ROLE_HOST.
+Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
+keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
 
-Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Keep EVENT_TTY_WAKEUP in acm->flags and transfer one write URB's
+autopm reference to it on the 0 -> 1 transition so that suspend and
+disconnect never lose a wakeup event or wedge runtime PM:
+- In acm_write_bulk(), mark wb unused and decrement acm->transmitting
+  under acm->write_lock, keeping the URB's autopm reference when
+  test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags) transitions 0 -> 1
+  (and dropping it immediately if EVENT_TTY_WAKEUP was already set).
+- In acm_wakeup_work(), clear EVENT_TTY_WAKEUP via test_and_clear_bit(),
+  call tty_port_tty_wakeup(), and drop the transferred autopm reference
+  via usb_autopm_put_interface_async(), cleanly re-arming autosuspend
+  even when autosuspend_delay_ms is 0.
+- In acm_suspend(), also return -EBUSY on autosuspend while
+  EVENT_TTY_WAKEUP is pending, and cancel acm->wakeup_work leaving
+  EVENT_TTY_WAKEUP and its autopm reference intact across system sleep.
+- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
+  and EVENT_TTY_WAKEUP is still set; otherwise clear EVENT_TTY_WAKEUP
+  and drop its autopm reference.
+- In acm_disconnect(), after cancelling acm->wakeup_work, clear any
+  pending EVENT_TTY_WAKEUP and drop its autopm reference via
+  usb_autopm_put_interface_no_suspend().
+
+Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
 ---
-Tested with STM32MP25 USB2PHY and dwc3 controller glue:
-https://lore.kernel.org/all/20260902141312.649406-2-marex@nabladev.com/
-https://lore.kernel.org/all/20260910052340.246717-2-marex@nabladev.com/
+Changes in v3:
+- Transfer one write URB's autopm reference to EVENT_TTY_WAKEUP on the
+  0 -> 1 transition in acm_write_bulk() and release it in
+  acm_wakeup_work() (after tty_port_tty_wakeup()), acm_resume() (when
+  the port is not initialized), and acm_disconnect() (after
+  cancel_work_sync()). This avoids wedging zero-delay runtime PM
+  (autosuspend_delay_ms == 0) if acm_suspend(PMSG_IS_AUTO) returns
+  -EBUSY while EVENT_TTY_WAKEUP is pending (reported by Sashiko review).
+- Link to v2: https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
 
 Changes in v2:
-- Rebased on usb-testing as v1 conflicts with "usb: dwc3: Notify the
-  glue of role changes from the mode switch work"
-- Adaptation, e.g. dropped submode variable and dwc3_set_mode_ext() as
-  similar implementation exist now, e.g. requested_role variable and
-  dwc3_set_role().
-- Handle the debugfs host/device roles
-- Link to v1: https://patch.msgid.link/20260817163101.6203-1-fabrice.gasnier@foss.st.com
----
- drivers/usb/dwc3/core.c    | 45 ++++++++++++++++++++++++++++++++++++---------
- drivers/usb/dwc3/debugfs.c | 17 +++++++++++------
- drivers/usb/dwc3/drd.c     | 10 +++++++++-
- 3 files changed, 56 insertions(+), 16 deletions(-)
+- Keep EVENT_TTY_WAKEUP in acm->flags and reschedule acm->wakeup_work in
+  acm_resume() across suspend/resume (reported by Oliver Neukum).
+- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
 
-diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index c061f31d4c55..7265398dbfa1 100644
---- a/drivers/usb/dwc3/core.c
-+++ b/drivers/usb/dwc3/core.c
-@@ -192,8 +192,31 @@ static void __dwc3_set_mode(struct work_struct *work)
- 	if (!desired_dr_role)
- 		goto out;
+ drivers/usb/class/cdc-acm.c | 39 ++++++++++++++++++++++++++++++-------
+ drivers/usb/class/cdc-acm.h |  3 ++-
+ 2 files changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 6281b18..ce81a0a 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
+ 			status);
  
--	if (desired_dr_role == dwc->current_dr_role)
-+	if (desired_dr_role == dwc->current_dr_role) {
-+		/*
-+		 * Update role-aware PHYs state on each role-switch event, including USB_ROLE_NONE
-+		 * when the controller mode itself does not change.
-+		 */
-+		switch (dwc->current_dr_role) {
-+		case DWC3_GCTL_PRTCAP_HOST:
-+			for (i = 0; i < dwc->num_usb2_ports; i++)
-+				phy_set_mode_ext(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST,
-+						 requested_role);
-+			for (i = 0; i < dwc->num_usb3_ports; i++)
-+				phy_set_mode_ext(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST,
-+						 requested_role);
-+			break;
-+		case DWC3_GCTL_PRTCAP_DEVICE:
-+			phy_set_mode_ext(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE,
-+					 requested_role);
-+			phy_set_mode_ext(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE,
-+					 requested_role);
-+			break;
-+		default:
-+			break;
-+		}
- 		goto out;
-+	}
- 
- 	if (desired_dr_role == DWC3_GCTL_PRTCAP_OTG && dwc->edev)
- 		goto out;
-@@ -257,9 +280,11 @@ static void __dwc3_set_mode(struct work_struct *work)
- 				otg_set_vbus(dwc->usb2_phy->otg, true);
- 
- 			for (i = 0; i < dwc->num_usb2_ports; i++)
--				phy_set_mode(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST);
-+				phy_set_mode_ext(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST,
-+						 requested_role);
- 			for (i = 0; i < dwc->num_usb3_ports; i++)
--				phy_set_mode(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST);
-+				phy_set_mode_ext(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST,
-+						 requested_role);
- 
- 			if (dwc->dis_split_quirk) {
- 				reg = dwc3_readl(dwc, DWC3_GUCTL3);
-@@ -275,8 +300,8 @@ static void __dwc3_set_mode(struct work_struct *work)
- 
- 		if (dwc->usb2_phy)
- 			otg_set_vbus(dwc->usb2_phy->otg, false);
--		phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
--		phy_set_mode(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE);
-+		phy_set_mode_ext(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE, requested_role);
-+		phy_set_mode_ext(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE, requested_role);
- 
- 		ret = dwc3_gadget_init(dwc);
- 		if (ret)
-@@ -1659,8 +1684,8 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 
- 		if (dwc->usb2_phy)
- 			otg_set_vbus(dwc->usb2_phy->otg, false);
--		phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
--		phy_set_mode(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE);
-+		phy_set_mode_ext(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE, USB_ROLE_DEVICE);
-+		phy_set_mode_ext(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE, USB_ROLE_DEVICE);
- 
- 		ret = dwc3_gadget_init(dwc);
- 		if (ret)
-@@ -1672,9 +1697,11 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		if (dwc->usb2_phy)
- 			otg_set_vbus(dwc->usb2_phy->otg, true);
- 		for (i = 0; i < dwc->num_usb2_ports; i++)
--			phy_set_mode(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST);
-+			phy_set_mode_ext(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST,
-+					 USB_ROLE_HOST);
- 		for (i = 0; i < dwc->num_usb3_ports; i++)
--			phy_set_mode(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST);
-+			phy_set_mode_ext(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST,
-+					 USB_ROLE_HOST);
- 
- 		ret = dwc3_host_init(dwc);
- 		if (ret)
-diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
-index 01ebd73198e0..252d81cdab1a 100644
---- a/drivers/usb/dwc3/debugfs.c
-+++ b/drivers/usb/dwc3/debugfs.c
-@@ -432,6 +432,7 @@ static ssize_t dwc3_mode_write(struct file *file,
- 	struct seq_file		*s = file->private_data;
- 	struct dwc3		*dwc = s->private;
- 	u32			mode = 0;
-+	enum usb_role		role = USB_ROLE_NONE;
- 	char			buf[32];
- 
- 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
-@@ -440,16 +441,20 @@ static ssize_t dwc3_mode_write(struct file *file,
- 	if (dwc->dr_mode != USB_DR_MODE_OTG)
- 		return count;
- 
--	if (!strncmp(buf, "host", 4))
-+	if (!strncmp(buf, "host", 4)) {
- 		mode = DWC3_GCTL_PRTCAP_HOST;
--
--	if (!strncmp(buf, "device", 6))
-+		role = USB_ROLE_HOST;
-+	} else if (!strncmp(buf, "device", 6)) {
- 		mode = DWC3_GCTL_PRTCAP_DEVICE;
--
--	if (!strncmp(buf, "otg", 3))
-+		role = USB_ROLE_DEVICE;
-+	} else if (!strncmp(buf, "otg", 3)) {
- 		mode = DWC3_GCTL_PRTCAP_OTG;
-+	}
- 
--	dwc3_set_mode(dwc, mode);
-+	if (role == USB_ROLE_NONE)
-+		dwc3_set_mode(dwc, mode);
-+	else
-+		dwc3_set_role(dwc, mode, role);
- 
- 	return count;
- }
-diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
-index 55036466ec7a..e9253542edca 100644
---- a/drivers/usb/dwc3/drd.c
-+++ b/drivers/usb/dwc3/drd.c
-@@ -503,15 +503,23 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
- {
- 	struct usb_role_switch_desc dwc3_role_switch = {NULL};
- 	u32 mode;
-+	enum usb_role role = USB_ROLE_NONE;
- 
- 	dwc->role_switch_default_mode = usb_get_role_switch_default_mode(dwc->dev);
- 	if (dwc->role_switch_default_mode == USB_DR_MODE_HOST) {
- 		mode = DWC3_GCTL_PRTCAP_HOST;
-+		role = USB_ROLE_HOST;
- 	} else {
-+		if (dwc->role_switch_default_mode == USB_DR_MODE_PERIPHERAL)
-+			role = USB_ROLE_DEVICE;
- 		dwc->role_switch_default_mode = USB_DR_MODE_PERIPHERAL;
- 		mode = DWC3_GCTL_PRTCAP_DEVICE;
- 	}
--	dwc3_set_mode(dwc, mode);
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+-	acm_write_done(acm, wb);
++	wb->use = false;
++	acm->transmitting--;
++	/*
++	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
++	 * device cannot autosuspend before acm_wakeup_work() runs.
++	 */
++	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_async(acm->control);
+ 	spin_unlock_irqrestore(&acm->write_lock, flags);
+-	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+-	schedule_delayed_work(&acm->dwork, 0);
++	schedule_work(&acm->wakeup_work);
++}
 +
-+	if (role == USB_ROLE_NONE)
-+		dwc3_set_mode(dwc, mode);
-+	else
-+		dwc3_set_role(dwc, mode, role);
++static void acm_wakeup_work(struct work_struct *work)
++{
++	struct acm *acm = container_of(work, struct acm, wakeup_work);
++
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		tty_port_tty_wakeup(&acm->port);
++		usb_autopm_put_interface_async(acm->control);
++	}
+ }
  
- 	dwc3_role_switch.fwnode = dev_fwnode(dwc->dev);
- 	dwc3_role_switch.set = dwc3_usb_role_switch_set;
-
----
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-change-id: 20261210-dwc3-phy-set-mode-ext-v2-d97e014888b3
-
-Best regards,
---  
-Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+ static void acm_softint(struct work_struct *work)
+@@ -633,9 +649,6 @@ static void acm_softint(struct work_struct *work)
+ 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
+ 				acm_submit_read_urb(acm, i, GFP_KERNEL);
+ 	}
+-
+-	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
+-		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ /*
+@@ -1418,6 +1431,7 @@ made_compressed_probe:
+ 	acm->ctrlsize = ctrlsize;
+ 	acm->readsize = readsize;
+ 	acm->rx_buflimit = num_rx_buf;
++	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
+ 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
+ 	init_waitqueue_head(&acm->wioctl);
+ 	spin_lock_init(&acm->write_lock);
+@@ -1650,6 +1664,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	tty_port_tty_vhangup(&acm->port);
+ 
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_no_suspend(acm->control);
+ 
+ 	tty_unregister_device(acm_tty_driver, acm->minor);
+ 
+@@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	spin_lock_irq(&acm->write_lock);
+ 	if (PMSG_IS_AUTO(message)) {
+-		if (acm->transmitting) {
++		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
+ 			spin_unlock_irq(&acm->write_lock);
+ 			return -EBUSY;
+ 		}
+@@ -1692,6 +1709,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	acm_poison_urbs(acm);
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 	acm->urbs_in_error_delay = 0;
+ 
+ 	return 0;
+@@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
+ 
+ 	acm_unpoison_urbs(acm);
+ 
++	if (tty_port_initialized(&acm->port)) {
++		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
++			schedule_work(&acm->wakeup_work);
++	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		usb_autopm_put_interface_async(acm->control);
++	}
++
+ 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
+ 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
+ 
+diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
+index d245e60..6291c61 100644
+--- a/drivers/usb/class/cdc-acm.h
++++ b/drivers/usb/class/cdc-acm.h
+@@ -86,7 +86,8 @@ struct acm {
+ #		define ACM_ERROR_DELAY	3
+ 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
+ 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
+-	struct delayed_work dwork;		        /* work queue entry for various purposes */
++	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
++	struct delayed_work dwork;			/* work queue entry for error recovery */
+ 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
+ 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
+ 	struct async_icount iocount;			/* counters for control line changes */
+-- 
+2.39.5 (Apple Git-154)
 
