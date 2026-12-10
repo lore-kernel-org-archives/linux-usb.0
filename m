@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861859;
-	b=hGYMKRF836oXTfhz9VjD9i8xLwyh9DR49nAs91lSV8ry5gNhiZP53qqe/vIJCxaQY19c
-	 Fa8RVYvfNq4S7dGm7ojRMfgML+VKne+CLmQ1qiJkc7K7MfSQN6AYS54F1WPWPxR0AhOPH
-	 Q8xUf0jUMRyuTGTnqoSdrDTRFyV0G2b1VAIWRcw3cB8N5i2A2XHo0F3rBKf7mkoXYQBif
-	 /NujzC+nBe5nWaoVMEjttCSUGnCbmJwRLABYeGZgMy5QLMJHWNNF9WJDwS9OthZ/Kv469
-	 vzizKsuBd+2KCir/9yg1Evte1Bf4qmQuYOYaAW/Ag74zf6ZRgzp5hgr8iuBpmOw0BCw==
+	t=1796862682;
+	b=J9y1Ivgn5E2JbqqgLpm5JZr5rFEjWbBQlF+jDa7XRBOzJzUQA91GD0QwHmugwsBXyZta
+	 qMmFW2+uNUasfnqX1xcK5PfOoNXX4B3xSGY9C8m1xMuxMC9JDzR39p12wwLhqNrjC/kp/
+	 EDSGakpo17DRrk5jEtLacMthHG2xwqr+FWWglMnkQphkc+zIKikLzUzxM71h1vzl0WyYP
+	 KKFfxEzVUG/JJ2BGDFH7q6gnhBRIkJiDaQ620lPJ98msSSb13FbwVAuYmMwIo4naOxZez
+	 5EzQDhHcSLZZnmZsyNWmzmOdb7JV8TND0hDOt0E3eEr/oVZzLutu5N4mu6TKTXsZc6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PvOIyvkM7C/AcH5+wG5HWp2f0ddZEArWrjNpLWA67K8=;
-	b=M22M7F1QZq/7s20C/1su6NLUpsBTSrHkAZbU90CXMHuU9kFAMZrBRYih8wxgDTrhF8ud
-	 31HJS+7Kmaq7t69EfpNmOzR0g2jAMt0M+yMChreXwqiySPWOvvGNfLsKrusKT4ZnWIW2X
-	 2gR118Kq56DAHU2Q7TOHdb9r6Nz1XvrZIH6/FzLmSGvkVSalBvHFDPPzYWWFmAZY+xz2z
-	 lZQ07G93VZAtDdr/CCv24wvKJrfht5yGDm5Soyf1dJf2+dXdc2DZZVlbMVS9RT3+4GDlu
-	 NZTKIDwOzitrXG2K6SXuCaN57UUtwHHwfzqLsJBGVC/DN4VAuqnZI/r2+DYxkH7ewhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862682;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6BYAZrN/YlXSTdCiZ12HVPSfx77rHgDcisNLOXBCW4s=;
+	b=ai49SgvhTr0e7fdr5Mjb2IylVczsi6gzfG2a3jfgyDqMUtHsIpPSReBTVwiWUGwXAKGu
+	 7d5BSPowiNHc0jWiH6XQeVjx54RmDQR9ApV9qWrDlcElKtsKG24BRT09NV3QfLfF2sDmJ
+	 zGdo9gWPm5VYPK/y17eAw9I0iD3uBYl67C6Rfy7xwe8r5BoLnNCpHwLQysm5omp1JzTMu
+	 uoHAymrtBPTQyHOBPEZC/IM9W/uZgnkj7nT1ATNojFENzTkV+FGyCzVJF30v6/I26ClXM
+	 d8aNVFpFtU66F3654ZREz5GpTcIDa9JmMdfy7mqMXTc8iKgbHCOgSpYGIIvHu47ss6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0utTnSXM;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRXqHPIc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862B0606A695
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 00:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 862B0606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3D8606A31A;
+	Thu, 10 Dec 2026 00:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0utTnSXM
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so107639c88.0
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 16:17:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861858; x=1797466658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PvOIyvkM7C/AcH5+wG5HWp2f0ddZEArWrjNpLWA67K8=;
-        b=0utTnSXMGsvYAig62CXh4NPwBh4mGdeYyY3Kd0ZhppiczsfuEZdjrZonnsF/OVDuLy
-         fmFVVWedN4LjY5Ps2r2CfD6mHP26S9tZbVgF8PfdKygxkwDNB6mdgTg/ZkXUTXtbX1HR
-         R03ezlkBTKM5KUjfKPlJmQRNs2j22YRcajtGkqHXSgRjNAgGT4ozRWJu3a+Ga7YoCSwZ
-         maw/ZM25HWxVv8xkkz8CPzGCJ1xA7/JylWTzB100JuCEJ8E00jx99qFDXiKvAMgD3dHK
-         i6OTSBIvj0LxV4bSpgRAC/Bl7Rc5OkKOm4z7tIuqgEmEyOTyJNgVKZvqidIq6ReWIKty
-         ErkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861858; x=1797466658;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PvOIyvkM7C/AcH5+wG5HWp2f0ddZEArWrjNpLWA67K8=;
-        b=ZM1QD98PiNn0UpSnBB5I8lBNd0JWY6JR11ahHX6xykT9+PFDOsEkUg8ntLOH+vLPPp
-         cyyw0zg//a2YMmzwfz4z+x3AP19KjdI409qfYi+bEXSy9qZMQk5TCrbWGI65kENZ0OG8
-         447rj4QCE2xqJ1AoQ7dAYl6Y2WJffy22AIYeswQtpDx9lCCZpymaZRaeShPgzefJSJvM
-         sPKJtupTgO/+QPh7ipd+xPmQmv8arKP6uDVqoejMh5QRlli93zPGCd7U0d+6qEqD0ElU
-         EYqsucx2rfsRslLx2ppuIBnbLiJlo90kfLWu912VxR39qq4qnk41eDr+uDursz+UhqEa
-         SadQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPyTCSwORUeS7jhDNt2sM7l0xa/mywg0sLowPG/JY2kvBJEkghZ05IJWfnd9eFzJGG0HRe9DjKxEM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMh1LWtR6cAFb3A4vI462Cvl2Zktm4M89XXC6Kxgs1GR0/3QIe
-	l4teLJ5DGPkroarUoO+PHc7rNr0Mwrte7mgJlmJSel9pYQKSKMN2x7Eu
-X-Gm-Gg: AZFdTZcv1+EYZs6Xoiti3abSCZ4jthwJsAH2MGn1vKh9u6CQXr8x1N3N76AB4d8Mr1J
-	u5xn/TEcubWjnKcMbIvI9GnxBfC0JZElx2K+Va6310wFpJtZnFgGWTAV0YLOGzzTrm4G/G/nxBD
-	ZavJigQeaEryaCPZCi2F5IDY+b4rCBFxJioljbiCCWP6G6toLV5OpYylJKZkFr+Dyv0qcRe/9sv
-	4io/RMrulAHwWizdI78zhxrHdthz4PAABsxYNjV9nkuUJngzJeTG8QXeqS1wX3PYt99B5gQUPWZ
-	KHiUrWtpo/5I3rCjqPmKs3DRj2iCImTRyU93auwxebeMLzxkteWU/CBPq4FxmfLtNrD3fSYSUpn
-	63GskcH1nNZPpPV/IxitojmeGAm5PA7ItRF5WvNO8mMCxh9htjWKtTXyRa+sDX9IwLlztQjRHlp
-	afOfHDzdfEzmNpcIgvLchASBqgntbFzbkXH8cShUMF8My9S33sqXimG3jj32sTMphen86RlGDWk
-	+TspkDuolJzAcrAbGuGnl0prbJUO+jEMTSBEfo0qveNmV8YYjgtZjW+0IqfmxR7+nGv0IIS6fE5
-	lRvOWOpvbMujQGltc+41gHslJOA5xoCfP4Nkk+CirOeRSc/fdSOEgbmCnBMTqyTJIcrBDzqqbUA
-	Lgbnr9nyEGksEvAV6d0tnz7jLv/62TBM=
-X-Received: by 2002:a05:7301:4202:b0:389:aaa4:e87d with SMTP id 5a478bee46e88-389bc5d2eb6mr3898378eec.37.1796861857301;
-        Wed, 09 Dec 2026 16:17:37 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm15328572eec.29.2026.12.09.16.17.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:17:37 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com
-Subject: [PATCH v2 9/9] Docs/ABI: Add ABI documentation for hid-msi
-Date: Wed,  9 Dec 2026 16:17:28 -0800
-Message-ID: <8dba759c82124f4e872915d0bc9f9a8d202cda7d.1796595081.git.derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796595081.git.derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRXqHPIc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025171F0092B;
+	Thu, 10 Dec 2026 00:31:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862682;
+	bh=6BYAZrN/YlXSTdCiZ12HVPSfx77rHgDcisNLOXBCW4s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FRXqHPIckozSkrdRZ/enATYbVVmk9SJl+0yMVQue4DsG2FK44a7o5XpDJJX73tn3q
+	 z6wkRLjw3ZLGsB0RHesomWWXn5agEg9z+p65oFoBa6TLbqJ7Y0U8gNIX29V6ZXaYLZ
+	 0cYW0erwlFIP/mcrJgqNJ6OqmOCXQhyOu0toBS4/HPd1bbzvpKfnWnPWlJJ1weplZ9
+	 ZEb2LQAGilUWcT9OIP9G8U2IVfCNscvyfIKIzjkbfls+/kOot1nGYI0neQAcOyXQov
+	 EndoHVYU3+1woAHmzazv/UJC8x49QOxC5UGWtM4H/m0V6WmUu1/cBxSGbCkNO7uizP
+	 hhVdq9WBCfo0A==
+Message-ID: <sashiko-outbox-259921@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 9/9] Docs/ABI: Add ABI documentation for hid-msi
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <8dba759c82124f4e872915d0bc9f9a8d202cda7d.1796595081.git.derekjohn.clark@gmail.com>
 References: <cover.1796595081.git.derekjohn.clark@gmail.com>
+ <8dba759c82124f4e872915d0bc9f9a8d202cda7d.1796595081.git.derekjohn.clark@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,291 +60,223 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 00:31:21 +0000
 
-hid-msi has exposed sysfs attributes since 7.3 and none of them are
-documented. Add the twelve attributes on the HID device and the six on the
-RGB LED device, including the commit attribute this series adds. The
-entries record which files depend on firmware support, which ones reach
-the MCU on a read, and the errors the driver returns.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Low] Docs/ABI: hid-msi gamepad_mode/mkeys_function reads do not
+  return -EAGAIN
+- [Low] Docs/ABI: hid-msi gamepad_mode/mkeys_function reads return
+  -EINVAL on unknown
+- [Low] Docs/ABI: hid-msi button_m1/button_m2 omits (not set) read
+  sentinel output
+- [Low] Docs/ABI: hid-msi button mapping docs omit media, mouse, and
+  DISABLED values
+- [Low] Docs/ABI: hid-msi reset/commit docs misstate kstrtobool() and
+  omit errors
+- [Low] Docs/ABI: hid-msi commit message contradicts diff on MCU reads
+  and errors
+- [Low] Docs/ABI: hid-msi commit message claims entries document MCU
+  reads
+- [Low] Docs/ABI: hid-msi reset and commit entries contradict driver
+  behavior
+--
 
-Add a Documentation F: line to the MSI HID DRIVER entry so changes to the
-file reach linux-input.
+commit 47a834dc510ad67532bc94e6d1dcb8e5621fa1da
+Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
----
- .../ABI/testing/sysfs-driver-hid-msi          | 249 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 250 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-msi
+Docs/ABI: Add ABI documentation for hid-msi
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentation/ABI/testing/sysfs-driver-hid-msi
-new file mode 100644
-index 000000000000..462f73d4503f
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
-@@ -0,0 +1,249 @@
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the operating mode of the gamepad interface.
-+
-+		Values are xinput, dinput or desktop. Read returns unsupported
-+		when the MCU reports a value the driver has no name for.
-+
-+		A write also carries the current value of mkeys_function, because
-+		the MCU takes both fields in one report.
-+
-+		Reads and writes return -ENODEV before the device state is read,
-+		-EBUSY while the device is suspended, and -EAGAIN while the driver
-+		re-reads the MCU state after a reset.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the gamepad_mode attribute.
-+
-+		Values are xinput, dinput or desktop.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/mkeys_function
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls what the M buttons do.
-+
-+		Values are macro, disabled or combination. Read returns
-+		unsupported when the MCU reports a value the driver has no name
-+		for.
-+
-+		A write also carries the current value of gamepad_mode, because
-+		the MCU takes both fields in one report.
-+
-+		Reads and writes return -ENODEV before the device state is read,
-+		-EBUSY while the device is suspended, and -EAGAIN while the driver
-+		re-reads the MCU state after a reset.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/mkeys_function_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the mkeys_function attribute.
-+
-+		Values are macro, disabled or combination.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_mapping_options
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the button_m1 and
-+		button_m2 attributes.
-+
-+		Values are gamepad event names and keyboard key names, separated
-+		by spaces.
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m1
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the keyboard keys sent when the M1 button is
-+		pressed.
-+
-+		Writing takes up to five names from button_mapping_options,
-+		separated by spaces. Slots the write does not fill are cleared, and
-+		writing no names clears the mapping.
-+
-+		Read returns the names that are set, separated by spaces. A
-+		cleared slot is not named.
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping. Returns -ENODEV before the device state is read and -EBUSY
-+		while the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m2
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the keyboard keys sent when the M2 button is
-+		pressed.
-+
-+		See button_m1 for the accepted format and the errors returned.
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_left
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls setting the intensity of the left rumble motor.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+		Returns -ENODEV before the device state is read and -EBUSY while
-+		the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_right
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls setting the intensity of the right rumble motor.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+		Returns -ENODEV before the device state is read and -EBUSY while
-+		the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_range
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the rumble_intensity_left
-+		and rumble_intensity_right attributes.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	Resets the internal MCU to factory defaults.
-+
-+		Writing 1 to this path initiates. Writing any other value returns
-+		-EINVAL. Settings that have not been committed to flash are lost.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-input@vger.kernel.org
-+Description:	Copies the working copy of the MCU settings into flash.
-+
-+		Writing 1 to this path initiates. Writing any other value returns
-+		-EINVAL.
-+
-+		The settings covered are the M button mappings, the rumble
-+		intensities, and the RGB effect, color, brightness and speed.
-+		Writes to those attributes reach the working copy at once, and
-+		only this attribute makes them survive an MCU power loss.
-+
-+		Every write is a flash write against a limited device lifetime.
-+		Write it once when a configuration should survive, and not after
-+		every change.
-+
-+		Returns -EAGAIN while an RGB update has not reached the MCU, and
-+		-EBUSY while the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the display effect of the RGB interface.
-+
-+		Values are monocolor, breathe, chroma, rainbow or frostfire.
-+
-+		monocolor and breathe display the color written to
-+		multi_intensity. chroma, rainbow and frostfire use a fixed color
-+		sequence held by the driver, and the value written to brightness
-+		applies to every effect.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the effect attribute.
-+
-+		Values are monocolor, breathe, chroma, rainbow or frostfire.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/enabled
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls enabling or disabling the RGB interface.
-+
-+		Values are true or false. Disabling writes an all off frame to the
-+		MCU.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/enabled_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the enabled attribute.
-+
-+		Values are true or false.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/speed
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the change rate for the breathe, chroma, rainbow
-+		and frostfire effects.
-+
-+		Values are 0-20, where 20 is the fastest animation. The MCU counts
-+		in the opposite direction and the driver inverts the value before
-+		writing it.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/speed_range
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the speed attribute.
-+
-+		Values are 0-20.
-+
-+		Applies to MSI Claw line of handheld devices.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a5b2219bf508..3cab859e822f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19070,6 +19070,7 @@ MSI HID DRIVER
- M:	Derek J. Clark <derekjohn.clark@gmail.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-msi
- F:	drivers/hid/hid-msi.c
- 
- MSI EC DRIVER
--- 
-2.56.1
+This patch adds sysfs ABI documentation for the twelve HID device attributes
+and six RGB LED attributes exposed by hid-msi, and registers the file in
+MAINTAINERS.
 
+> The entries record which files depend on firmware support, which ones rea=
+ch
+> the MCU on a read, and the errors the driver returns.
+
+[Severity: Low]
+Does the added file actually record which attributes query the MCU on a rea=
+d?
+
+Reads of gamepad_mode, mkeys_function, button_m1, button_m2,
+rumble_intensity_left, and rumble_intensity_right issue HID reports to the
+MCU, while effect, enabled, speed, and the index/range/options attributes
+return cached driver state or static tables.  None of the entries note that
+distinction, so either the entries or the commit message should be updated.
+
+> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentati=
+on/ABI/testing/sysfs-driver-hid-msi
+> new file mode 100644
+> index 0000000000000..462f73d4503f3
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
+> @@ -0,0 +1,249 @@
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls the operating mode of the gamepad interface.
+> +
+> +		Values are xinput, dinput or desktop. Read returns unsupported
+> +		when the MCU reports a value the driver has no name for.
+
+[Severity: Low]
+Can a read of gamepad_mode or mkeys_function actually return "unsupported"?
+
+When the MCU replies with an unrecognized value, claw_gamepad_mode_event()
+returns -EINVAL before updating drvdata, and claw_raw_event() propagates th=
+at
+error through drvdata->cmd_status to gamepad_mode_show() and
+mkeys_function_show().  Both fields are initialized to valid values and only
+updated after validation, so reads return -EINVAL rather than "unsupported".
+
+> +
+> +		A write also carries the current value of mkeys_function, because
+> +		the MCU takes both fields in one report.
+> +
+> +		Reads and writes return -ENODEV before the device state is read,
+> +		-EBUSY while the device is suspended, and -EAGAIN while the driver
+> +		re-reads the MCU state after a reset.
+
+[Severity: Low]
+Do reads of gamepad_mode and mkeys_function return -EAGAIN during a
+post-reset resync?
+
+drvdata->resync is only checked in claw_switch_mode(), which is called from
+gamepad_mode_store() and mkeys_function_store().  gamepad_mode_show() and
+mkeys_function_show() query the MCU directly without checking resync, so
+-EAGAIN only applies to writes.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_mapping_options
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This displays the available options for the button_m1 and
+> +		button_m2 attributes.
+> +
+> +		Values are gamepad event names and keyboard key names, separated
+> +		by spaces.
+> +
+> +		This attribute is only present on firmware that supports M button
+> +		mapping.
+> +
+> +		Applies to MSI Claw line of handheld devices.
+> +
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m1
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls the keyboard keys sent when the M1 button is
+> +		pressed.
+
+[Severity: Low]
+Should button_mapping_options, button_m1, and button_m2 also mention media
+keys, mouse events, and DISABLED?
+
+claw_button_mapping_key_map exposes media keys (MD_PLAY through MD_VOL_MUTE=
+),
+mouse buttons and wheel events (BTN_LEFT through REL_WHEEL_DOWN), and
+DISABLED in addition to gamepad and keyboard names.  Describing button_m1 a=
+nd
+button_m2 as controlling only keyboard keys also conflicts with
+button_mapping_options right above them.
+
+> +
+> +		Writing takes up to five names from button_mapping_options,
+> +		separated by spaces. Slots the write does not fill are cleared, and
+> +		writing no names clears the mapping.
+> +
+> +		Read returns the names that are set, separated by spaces. A
+> +		cleared slot is not named.
+
+[Severity: Low]
+Should this document the "(not set)" output when all five slots are cleared?
+
+When no mapping slots are populated, claw_mkey_show() emits "(not set)\n"
+instead of empty output.  Because "(not set)" is not in
+claw_button_mapping_key_map, userspace parsers that write it back to
+button_m1 or button_m2 will get -EINVAL.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	Resets the internal MCU to factory defaults.
+> +
+> +		Writing 1 to this path initiates. Writing any other value returns
+> +		-EINVAL. Settings that have not been committed to flash are lost.
+
+[Severity: Low]
+Does reset really reject every value other than 1 with -EINVAL?
+
+reset_store() parses input with kstrtobool(), so any truthy string accepted
+by kstrtobool() (such as "y", "true", "on", or "enable") triggers a factory
+reset instead of returning -EINVAL.  reset_store() also returns -ENODEV
+before gp_registered is set and -EBUSY while suspended via
+__claw_hw_output_report(), which are omitted here.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	Copies the working copy of the MCU settings into flash.
+> +
+> +		Writing 1 to this path initiates. Writing any other value returns
+> +		-EINVAL.
+> +
+> +		The settings covered are the M button mappings, the rumble
+> +		intensities, and the RGB effect, color, brightness and speed.
+> +		Writes to those attributes reach the working copy at once, and
+> +		only this attribute makes them survive an MCU power loss.
+> +
+> +		Every write is a flash write against a limited device lifetime.
+> +		Write it once when a configuration should survive, and not after
+> +		every change.
+> +
+> +		Returns -EAGAIN while an RGB update has not reached the MCU, and
+> +		-EBUSY while the device is suspended.
+
+[Severity: Low]
+Similarly, does commit_store() accept truthy kstrtobool() strings and return
+-ENODEV before registration completes?
+
+Like reset_store(), commit_store() uses kstrtobool(), so truthy values other
+than 1 initiate a flash write instead of failing with -EINVAL.  It also
+returns -ENODEV while gp_registered is false, which is missing from the
+documented errors.
+
+[ ... ]
+
+> +What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls the display effect of the RGB interface.
+> +
+> +		Values are monocolor, breathe, chroma, rainbow or frostfire.
+
+[Severity: Low]
+Should the RGB entries (effect, enabled, and speed) document their -ENODEV
+error and cached-read behavior?
+
+All three attributes return -ENODEV on reads and writes while
+drvdata->rgb_registered is false, and their reads return cached driver state
+rather than querying the MCU, which is omitted here despite the commit
+message stating that the entries record MCU-reading behavior and driver
+errors.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796595081.gi=
+t.derekjohn.clark@gmail.com?part=3D9
