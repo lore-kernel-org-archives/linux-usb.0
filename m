@@ -1,109 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889490;
-	b=t3FOKCMAIIVtHQeMaSAc3evsDWzwoujMlQjsp7/is48Vr5KQm5cn65dFG4xVDGI+nPDP
-	 TnUZETKYFgn4RPt+fkcCyyHVxMcnOZYPMupbuOZ9KiDmhSKnoaZtWvxfkVvjoARrFzfNF
-	 Gt6OsSUT4lWRCdsY2lwdufpk57nzBLLypxvJwjLuql4hMyqbqoQbcRrPdUKYjyWQktvDe
-	 WRRaQA3BxxV1AxfQ/DwSRjaQYKrhUdV3bKkjTzG+oxO1lYrtweI1J50+6seDRkwX5b8g8
-	 PjXiZNmKa9FY8djwRRdMm8LpX+D+ocrZmwBiWGDwtGhXlTOT2hTjidMJMOYWxxfogWw==
+	t=1796889832;
+	b=CLZ+YnAx7fGN6rtMOTd1jlbMBaESn4W6fNj/PmUCbf60aAFROTL8ghfl9Ex2+21NOEbo
+	 sZ652jmFoLRwTgU87omWBvDjPohX72OPEJScFrIIrkC2/XbnBr0OSYIf2uuPkuqDmFD9Z
+	 9QLUmAaR4h/C+GVtnz0hspMaeWdTis67jFNMtlDYQ0sL7OgD9I430lU+tZC5rF8XNGo5o
+	 NUH3v/+7NBYQqi9uuJEYLMXSXcHzmFDmpBm7vsNL2XY9uEGfVZBd5cU/k3/z3mMHb+DVO
+	 sF2cDZgq72M1hr4rl2b8keLMERA69bSUJi1Ejp1I94VZCppXbalAQNnrFPzPbIYVXaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889490;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=cm8lSqn6x3ZgP1zdD2G6yDyC7YPA7GhfNf1SjFylBWs=;
-	b=V70Z6eQ1cq45zqRwLeFYSMTVGoj//T6aLZ/3lkqKHO5VLkPCpLP4tKLreSwcYhw0QCUZ
-	 L4917af9vZFgMS+HUDDNp7ldDSEG+FjhsRubU4qY3CPA8cUPExRVWNcb0jE4wKaA+b1gO
-	 81b5PC1FJ+ANQwbPz6zvALheg4tgirsOTOlyd+8vassBLe2FThEeG9hgWnigEfBdNYsAC
-	 l6oQ59oTBCPCnfknQXkGqPk4LXomyPum19TUMInAybO6boHkR++gFRt8WKV6LZkpGVHP8
-	 I4UjN7lSqrMkIhIZFHVY95JTCsvnuxNf+bIbi8QNShYGZfaNevpgfcwi5o+DA5ISatg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889832;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=FZxiTjWoDAwalaMWHxeYeD3V6kLcnlLErroKcewTQDI=;
+	b=v5oWwbQ+6hMOTlRHgWZDdKgJmgQTOQy6siOEtvCek6asb1yzg5bbSPLLDDh6I1pzp14F
+	 WDT9v7mVU3cQV1qzqm7s6PLRylOVGFx12ZlMmnKcNoy+rvTB5fiV6R26IbMzuwJZLUuz4
+	 iVy/wC3v0Ih/E9HFKkTpaucD/HmPuqnLpbdix1MoVAYPHNABB4+vKkBz1AjfwFPqyzVM4
+	 GXrOy6sRk/BUwPSHi7wH2B1h8j+iNACyJmrcQbUt3KVKaefELWNnLu/YXru6grO2lg1TS
+	 E/quDsrh3GyXLFBysW1qraDVS84j6fEu2hZ0gNUueW47i8jsp3O41u6r++s68CsoYmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XsRNbZiU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=euRKAcYC;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bKdUfdUE;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F68C606A323
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 07:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F68C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDD6606A31D;
+	Thu, 10 Dec 2026 08:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDD6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XsRNbZiU;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=euRKAcYC
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA60cHq235149
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 07:58:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=cm8lSqn6x3ZgP1zdD2G6yD
-	yC7YPA7GhfNf1SjFylBWs=; b=XsRNbZiUGSMYdjtY+uYMeKuykyzE47O1IZmwSE
-	TWGo9wcdpXw5RT46b7SQgrCeoFGBdi9e7q3erz19Rqwv/aRC6ilLFJRCqi/dkBXH
-	gMjt3n4QPeyRr9v1KZ8M1e7KhlbapAkc0fBIJaKycfW3nYnGu9iL3DV9G6NcuhBs
-	kthM+Qi0zKBEuKCmQI0nSRJT+H2drtkS14nHgIYXP2/8VGznL6ykutFadbMIsbgW
-	9Q6EfCT6pM3VOJLOaqzguBMymRiy2bPxu/0wOGEE7v259oWRufv6GP8Am1XyJ9+B
-	rYj4oRhtcGLQE2QBoK9YJ19LhsG98NNi2KxOJZDK4C5guctQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqkpad-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 07:58:09 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so2701649a91.2
-        for <linux-usb@vger.kernel.org>; Wed, 09 Dec 2026 23:58:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796889488; x=1797494288; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cm8lSqn6x3ZgP1zdD2G6yDyC7YPA7GhfNf1SjFylBWs=;
-        b=euRKAcYCL/8+F5KMSu8fjYtnTGnHWxYm5ujfju+22mQZVVpfcuqktkvJ2vHJo7ve1s
-         gBa9A+dyCZ4kMe+SzRPcujWWSXOwIHrQdwKvUgUdpXlVY5f207RQF4r2RFcwS79dJN/R
-         KLl+onG0HGgrCMKsEidpCMXRaJB5cIw0490pfApob8XaHj5YdHkqjRH4BL3UcdfEp0SM
-         iV/HIkoXS3+LEkEUaD+6jRrzBGumJs4C0mx4sVpKncfzeBmW/dgi5kb6d+Z3DeLPP5rq
-         4d9Sf9hqzXrtgKPDynouz2iU9OR47OXkI4sX2ZjJDqA16A9esFm+X+AAT//u3ZHgMxb0
-         0kwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796889488; x=1797494288;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cm8lSqn6x3ZgP1zdD2G6yDyC7YPA7GhfNf1SjFylBWs=;
-        b=227cw2V0hpzbM5KweN4HGnXM+KcQCTZ0Mpm3hcEHN8ZaQGeXCiULpTBh7lJbddpYjt
-         2XPZa2V2JXM/8QkFnCCgmZDrR1UoaMm0AY+DsSqZTcPmxbwb8o0mmRFdKRs+FtTCXXZS
-         YOV3DldZjuwp+Wdc4ffSxsd3tI2waeBmmnVIvFeTX2S9azuMqmbUKT1wIGK0jpj+BKZU
-         jFRpjd/rhPmCJQ96CpOsHwlAM0o+se+LNmT6LLfT9I/sfRjzUEW7xZHNaMHN4u3mLz0b
-         M9c+4wTvwJ9tV5tH6RXKuuxowPKg0QcOvWKEigzeMEGXqp7Sbal5vjKe6Px40ALhyeoY
-         MIZw==
-X-Gm-Message-State: AB4q+uGqYlxJl7EkKgvU5REA8HgHa90oGq1QPg6T8Bg1JErvsFKNFkdq
-	wxTQqH+hBv0F3IDfs8UFsye/4V9H3TlsdP31bjhX3+IMTVKEKCskHeqeurE7CLtntWWBL9tgJwz
-	rQIW5KseSvTQLIUzGPMkvxe3EtN6BEXktzVuDcGKOi4h3lVfedtZ9EHNS07U4IpwJVir4xUY=
-X-Gm-Gg: AZFdTZcalniha232nhD0YhO49VmKWgNmhrOGV04ODseU+BHU3JO2naGxiZwiq11ksWk
-	kN/Z+spX6bV5bSUOK12gHE5ehTBOQIAl7hDCZcAyfMnVORr9P/GVVjIWKa6G+mz0ckVB/LGMc4o
-	GQQEcjN+ttDEKOJGpFzRJeY4ERSZXzSabjHCxaEI7AFIxNgiLPqnoiaDsGITzoDn9hu7nA2pEyp
-	6VGDa9heJ0FoimFF62ujVD2wyqikRVFEzyQIk3/5Qzg+eg1jchdpp5W7dsUJOU2BPV5ivaiT2F8
-	hnEDTHYVVzwAlg3Gdgm3SSKihd82xOnqYOukk7dlKy93jNzWP+gKOlTQZwpc5UIBMBZZFnSU6Kt
-	o3nbUsGb8ykuWSBq5VTwjO5N3tVzTDPj+twN+mbp0guMl/CgZDhtKHW4tzagB4sKvKIv5IvdJsX
-	XqUENcM3ASi9QpOhr2H8VAV+o3aj55RDd7BOQJtiyXKNU=
-X-Received: by 2002:a17:90b:5710:b0:3b4:1336:4f6b with SMTP id 98e67ed59e1d1-3b86f508224mr5053994a91.33.1796889488444;
-        Wed, 09 Dec 2026 23:58:08 -0800 (PST)
-X-Received: by 2002:a17:90b:5710:b0:3b4:1336:4f6b with SMTP id 98e67ed59e1d1-3b86f508224mr5053965a91.33.1796889487695;
-        Wed, 09 Dec 2026 23:58:07 -0800 (PST)
-Received: from hu-kriskura-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f92d856sm1376475a91.3.2026.12.09.23.58.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 23:58:07 -0800 (PST)
-From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 13:28:04 +0530
-Subject: [PATCH] usb: core: hcd: Remove unused set_mode() of
- PHY_MODE_USB_HOST_SS
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bKdUfdUE
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d51d6a;
+	Thu, 10 Dec 2026 16:03:47 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: r8a66597-hcd: stop the root hub timer after usb_remove_hcd()
+Date: Thu, 10 Dec 2026 16:03:45 +0800
+Message-ID: <20261210080346.3767-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -113,115 +53,157 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-hcd-remove-setmode-v1-1-b1f6e77609cf@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAItbGmsC/0WNyw6CMBREf4XctTcp5aX8imFB21upoRRbIBLCv
- 1vExMUsTjIzZ4NA3lCAOtnA02KCcUOE9JKA7NrhQWhUZOCMlylPGXZSoSfrFsJAk3WKMC+uggv
- F20wSxOHoSZv39/TenBxm8SQ5HU+/hqfXHG3TWfvL6uRUsRJt6xfqe5TOjt2KR6LP6BWrTOdas
- JusCgHNvn8AmtvU5ccAAAA=
-X-Change-ID: 20261210-hcd-remove-setmode-458b2bd2a3ce
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796889485; l=2603;
- i=krishna.kurapati@oss.qualcomm.com; s=20260707; h=from:subject:message-id;
- bh=1H2v7qWxDAfPV9RGsatxpxuXSldzS0Ak1BgNG36Vq10=;
- b=nGy3HQuSz1joNcsYVxZs7wV94d8YGMSy6eHZdTqREfqu/Sc0IuB3zuRFgu/6GFQZXjJYX8MkB
- kKXW6M+ayjxDOoWDsgv1i8YB04O0Igxz8qXCrH1VGpAjKq6BB6FAQ87
-X-Developer-Key: i=krishna.kurapati@oss.qualcomm.com; a=ed25519;
- pk=6PmiuwGCdov3wRO+bdmRlRxRtmJyDKz3ED57LLPVgds=
-X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a5b91 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=jn2ha7fZ0CM2dyH5MqcA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-GUID: HUKvxsI4YtCvie9rDDFE4rTbt1VaDL43
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfX1kBcusjvr6CQ
- tRp/tSVUXlnt/2EMJxZgn/j8LEX+dheY2OJGlUlDJ3bnq2v/dOnhMl1zG8d9tcmjPmJ4cHotKyA
- OcDWvnDmMPB4nw8Ij0XHa5DcRbHBVpI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfX3BeCBEFXXfA0
- DLIJltL+ngz4CV+RnBcAB3GRhCdZzwShN7zAX3J3Ve3M6eyFO8IZ05JKbTkcIB95/gmUSDMQbt6
- AgXBQ612aMHjv1ezma4B/9AzcX0TGDSbeaWL9acVJaTO1ZH4nZt8puYsHwVvYdUQpqj6QjAayRq
- yulawLoecenV2feHnZ0HuUuZBZN817aDOP+rQ9unLey0W7AmWxApQc6RelTI/sRWBcrqWzB+ODg
- oVFq4Q8ifXufydqf58x+uXHBPww3miF+f+hicfB5gItn/+ZWp8bXpp7173238oyDFU65CP/LoPx
- ILH8F+3in+tbRQAQstcKcd7U7evaJnhqH/UcA3lCB/99VLMcquG7SwFTAgxonMFvo6ZGK5FmQaa
- GsV74dh126qNeW8rz/k/O+npatIplklmLzUS2ZDFNS/Ik95rDxituaFXEfoWr0MlIMuDiBAr6pQ
- 6hP0qDutXKo3mujCnAA==
-X-Proofpoint-ORIG-GUID: HUKvxsI4YtCvie9rDDFE4rTbt1VaDL43
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
- spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100031
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25efad8e503a1kunm1c07ac14832f7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0IfVk0YSU9DSEgeTxhJTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=bKdUfdUEjO4u5vi6XEUmvIqu1LX4Z3OUqaY8B43fx489iivA2bDv2XSM9d7vm9m9RcSS6mEZdIc5+oqF5a37xF0TaeNOqjmRejxiETo/ozvo/Z13gu5Q7v0QVXITrqmn60zJOdC7IEDBUl5UGFJrDiDv0LfTDk5d7cO+0fTs92k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=FZxiTjWoDAwalaMWHxeYeD3V6kLcnlLErroKcewTQDI=;
+	h=date:mime-version:subject:message-id:from;
 
-Currently, the in kernel users of PHY_MODE_USB_{HOST/DEVICE}_{LS/FS/HS/SS}
-are as follows:
+r8a66597_remove() calls timer_delete_sync(&r8a66597->rh_timer) before
+usb_remove_hcd(). usb_remove_hcd() detaches the root hub and frees the
+HCD interrupt, but while it runs the driver can still re-arm the timer:
+r8a66597_hub_control() re-arms rh_timer on SetPortFeature
+(USB_PORT_FEAT_RESET) (r8a66597-hcd.c:2223), and the interrupt path
+r8a66597_usb_disconnect() -> start_root_hub_sampling() ->
+r8a66597_root_hub_start_polling() (r8a66597-hcd.c:989) re-arms it as
+well. Nothing stops these re-arms once timer_delete_sync() has
+returned, so an armed timer survives iounmap(r8a66597->reg)
+(r8a66597-hcd.c:2389) and usb_put_hcd(hcd) (r8a66597-hcd.c:2392),
+which frees the usb_hcd allocation containing the rh_timer node.
 
-- Qualcomm QUSB2 Phy driver - relying on controller to provide LS/FS/HS
-  information.
-- Qualcomm QMP Drivers - relying on controller to let know if the device
-  is enumerated in HOST/DEVICE SuperSpeed mode.
-- Marvell a3700/cp110 comphy drivers
-- clk-en7523 driver to know if the target is in device mode or not.
+When the timer expires afterwards, r8a66597_timer() runs against the
+freed hcd and r8a66597_root_hub_control() reads device registers
+through r8a66597_read() on the already unmapped MMIO address. In
+reproductions this surfaced as a KASAN slab-use-after-free write in
+the timer core, in two of three reports followed by a page fault in
+ioread16() on the unmapped address and a fatal exception in interrupt
+context, in the third by faults on the already unloaded module's code.
+It was seen when unloading the r8a66597_hcd module while a root hub
+re-arm landed inside the teardown window:
 
-For the clk-en7523 driver, since the code only intended to check if the
-controller was in device mode or not, PHY_MODE_USB_DEVICE_SS was not
-necessary and it was removed in [1].
+  BUG: KASAN: slab-use-after-free in __run_timers+0x1fc/0x560
+  Write of size 8 at addr ffff88800c23e570 by task swapper/1/0
+  Freed by task 90:
+  kfree+0x324/0x510
+  device_release_driver_internal+0x220/0x2f0
+  driver_detach+0x80/0xf0
+  bus_remove_driver+0xa8/0x110
+  __do_sys_delete_module+0x25e/0x3b0
+  BUG: unable to handle page fault for address: ffffc90000055004
+  RIP: 0010:ioread16+0x36/0x80
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-In Marvell drivers, both the phys mentioned are USB3 phys and needed
-information on whether phy must be programmed in device or host mode.
-And hence PHY_MODE_USB_{HOST/DEVICE}_SS was replaced with standard
-PHY_MODE_USB_{HOST/DEVICE} in [2].
+Fix the teardown order: delete the timer after usb_remove_hcd() has
+completed, and use timer_shutdown_sync() instead: it also makes any
+later re-arm a no-op. By the time usb_remove_hcd() returns, the
+interrupt is freed and the root hub is gone, so no driver path re-arms
+rh_timer any more; timer_shutdown_sync() covers any re-arm that
+happened inside the window. One behaviour does change: the timer is no
+longer cancelled at the top of r8a66597_remove(), so a callback that
+fires during usb_remove_hcd() now runs while the registers are still
+mapped, the same condition the interrupt handler already runs under.
 
-This now left only the Qualcomm drivers needing these speed suffixed
-enums. But Qualcomm Phys rely on dwc3 core and not hcd for getting
-mode information.
-
-Since the existing users (clk-en7523 and marvell comphy) don't need HCD to
-set the mode to PHY_MODE_USB_HOST_SS and Qualcomm drivers don't rely on
-HCD for the same, remove this redundant code from HCD driver.
-
-As a follow-up, for Qualcomm Phys (which are the only ones that then would
-need to know mode and speed information), there would be phy_opts and
-phy_configure implemented to cover all cases from Qualcomm Glue driver.
-
-[1]: https://lore.kernel.org/all/20261128-clk-change-phy-modify-v1-1-fa6809007198@oss.qualcomm.com/
-[2]: https://lore.kernel.org/all/20261206-marvell-comphy-phy-modify-v1-1-b9390fbbe838@oss.qualcomm.com/
-
-Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/usb/core/hcd.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Tested on Linux 7.4.0-rc6 (292ac9b693fa) with a KASAN-enabled debug
+kernel under QEMU x86_64. Kernel command line: no_debug_objects
+(debugobjects would otherwise cancel the freed timer at kfree and
+hide the report), memmap=4K$0x10000000 (reserves the page backing the
+stub's fake register block) and usbcore.autosuspend=-1 (keeps the
+root hub out of runtime suspend, whose polling path hits an unrelated
+driver deadlock in this setup).
 
-diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
-index f7def9b116e0..f5f5d9d145da 100644
---- a/drivers/usb/core/hcd.c
-+++ b/drivers/usb/core/hcd.c
-@@ -2829,10 +2829,7 @@ int usb_add_hcd(struct usb_hcd *hcd,
- 			return retval;
- 
- 		retval = usb_phy_roothub_set_mode(hcd->phy_roothub,
--						  PHY_MODE_USB_HOST_SS);
--		if (retval)
--			retval = usb_phy_roothub_set_mode(hcd->phy_roothub,
--							  PHY_MODE_USB_HOST);
-+						  PHY_MODE_USB_HOST);
- 		if (retval)
- 			goto err_usb_phy_roothub_power_on;
- 
+The r8a66597 platform device was provided by an out-of-tree stub
+module: a MEM resource over the reserved page and a self-allocated
+virtual IRQ. A hrtimer bound to CPU1 raises that IRQ every 3 ms with
+a disconnect latched, so the driver's interrupt path re-arms rh_timer
+continuously until free_irq(). A small static usbreset helper drives
+usbfs SetPortFeature(USB_PORT_FEAT_RESET) through
+r8a66597_hub_control() as a second re-arm source. The driver module
+was built out of tree from the same source, unmodified. Two kprobe
+modules widen the teardown window: one delays the first four
+timer_delete_sync() calls made by rmmod by 200 ms each, the other
+delays the usb_disconnect() return inside usb_remove_hcd() by 30 ms.
 
+Before the patch, four runs of this reproducer were made. The KASAN
+report appeared in three of them: in two it was followed by a page
+fault in ioread16() and a panic, in the third by an int3 on the
+already unloaded module's code. The fourth run had no KASAN report
+and ended in a NULL-pointer oops in the rmmod process. All four logs
+also show sleeping-function and lockdep reports from
+r8a66597_hub_status_data(), a separate code path this patch does not
+address. The excerpt below is from one of the runs with both the
+KASAN report and the ioread16 page fault.
+
+With the fix applied, in one run with the same procedure and the same
+init script, changing only the r8a66597-hcd.ko binary for the patched
+build, probe and rmmod completed and the run reached "reboot: Power
+down" with none of the signatures below. In that run the re-arming
+during the window came from the stub's interrupt stream; the usbfs
+RESET ioctl returned -1, so the RESET re-arm path was not exercised
+against the fix. checkpatch.pl --strict reports no errors or warnings
+on the patch.
+
+A reproducer is available privately on request.
+
+Excerpt from an unpatched run:
+[    7.513128] BUG: KASAN: slab-use-after-free in __run_timers+0x1fc/0x560
+[    7.513134] Write of size 8 at addr ffff88800c23e570 by task swapper/1/0
+	...
+[    7.513176]  __run_timers+0x1fc/0x560
+[    7.513197]  run_timer_softirq+0xa7/0x120
+	...
+[    7.513285] Allocated by task 83:
+[    7.513297]  __usb_create_hcd+0x44/0x4f0
+[    7.513300]  0xffffffffc0014641
+[    7.513303]  platform_probe+0x84/0xe0
+	...
+[    7.513347] Freed by task 90:
+[    7.513357]  kfree+0x324/0x510
+[    7.513360]  device_release_driver_internal+0x220/0x2f0
+[    7.513362]  driver_detach+0x80/0xf0
+[    7.513365]  bus_remove_driver+0xa8/0x110
+[    7.513367]  __do_sys_delete_module+0x25e/0x3b0
+	...
+[    7.513461] The buggy address belongs to the object at ffff88800c23e000
+[    7.513461]  which belongs to the cache kmalloc-4k of size 4096
+[    7.513463] The buggy address is located 1392 bytes inside of
+[    7.513463]  freed 4096-byte region [ffff88800c23e000, ffff88800c23f000)
+	...
+[    7.513509] BUG: unable to handle page fault for address: ffffc90000055004
+[    7.554557] #PF: supervisor read access in kernel mode
+[    7.554863] #PF: error_code(0x0000) - not-present page
+	...
+[    7.557352] RIP: 0010:ioread16+0x36/0x80
+	...
+[    7.570678] Modules linked in: kprobe_widen2(O) kprobe_widen(O) r8a66597_stub(O) [last unloaded: r8a66597_hcd(O)]
+[    7.571276] CR2: ffffc90000055004
+[    7.571777] Kernel panic - not syncing: Fatal exception in interrupt
 ---
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-change-id: 20261210-hcd-remove-setmode-458b2bd2a3ce
-prerequisite-change-id: 20261206-marvell-comphy-phy-modify-73f4fb09c75b
+ drivers/usb/host/r8a66597-hcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
---  
-Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+diff --git a/drivers/usb/host/r8a66597-hcd.c b/drivers/usb/host/r8a66597-hcd.c
+index 0a26489a40d0..f0c76e15b55b 100644
+--- a/drivers/usb/host/r8a66597-hcd.c
++++ b/drivers/usb/host/r8a66597-hcd.c
+@@ -2384,8 +2384,8 @@ static void r8a66597_remove(struct platform_device *pdev)
+ 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
+ 	struct usb_hcd		*hcd = r8a66597_to_hcd(r8a66597);
+ 
+-	timer_delete_sync(&r8a66597->rh_timer);
+ 	usb_remove_hcd(hcd);
++	timer_shutdown_sync(&r8a66597->rh_timer);
+ 	iounmap(r8a66597->reg);
+ 	if (r8a66597->pdata->on_chip)
+ 		clk_put(r8a66597->clk);
+-- 
+2.43.0
 
