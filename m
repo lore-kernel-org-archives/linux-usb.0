@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883484;
-	b=kn+Xum1GFHY6oIX9nT5Hm/o6qGqDsNZVRXzYovMemqDCeFnXgybXQsXkNjuYpmzP/wV+
-	 cmYj4WR8cY58JmxXp7B8UufmLMKbc5AsVYC0qV91qVxOyirc85eD9QIL6TBWb1XClVG1J
-	 QqJ78ARQMArkYuPPGXa7cHJCpKCRDvIEmn4QXDRkEBzeSqXLMGzrkrGBov+iAXz+T9MtA
-	 jm9Lp+gLFupHr7/s168PpLkxEmvK15Xlf+ro6crjfXZzNibaR0AeDJA8VnaOO3CQ6cPQB
-	 5BI0vFYBFUDU/NYAuHQcPhqB+iXGFhiVcOgz/ZUSU9+W7U6nuh7EN+sD/GoJTdPA4vg==
+	t=1796884461;
+	b=NNWF4xFksBomoC/1Nl+6POGP1LnSDn+ubZ5kl8nx0qg9DjKPCpRtQKVbx32AD3GA7My9
+	 Lhgkn+HIgcdtRIs9DcZWVZiib9UzkNip8dnET/mE8XONBE55YKkfcSCf2mH6cWnWzq13D
+	 d0hkabKKG6JjwAmxbbfvevdLJNShhxcgxfg+ZOz9RmD0rNPzyIt+q6KGPQb/pBvctQqkw
+	 N3PTtqteHwiVPpzwO3MEJz35LJZ+c+ynSFcxajSBvYj6vdMm1CF4TthyRsU+lzk3mg4g4
+	 f1OOWWq6UevmufmFHj3+C9zNorDZqfoPXZwLtsy3+JYZjjhpgz7Klu/6xb1b93Jhr9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883484;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=x29ZKgxVu6x3t4A7dg04yJmGTjn/9/Mu/nBrMAwjiaM=;
-	b=Qoiu+NDyTXZKqo5AK7WIRFZZDRQsnO9BTfyrCkmxXMXwlZ9xpnMFd/81wCUFMljCmzzu
-	 0yuX0/VX8bIRx94C0tYKvf9PIiG+BH4Lb2sr8U1O3ObzMufLjpvfdGjkJgLaVsp9RJ0sK
-	 RO3bO/bQ+ljpnyL+xjtDFQp67WbDM+BFWa9snnDaq+gk0YV5/eV/62ylDrBD38iTJIO0z
-	 Yfk+X1nULJ8r8jVvkhmjd+tCO9cW1NEphzbbd6cgopC6Th4nvpIdteSIcvEMOdFqrbDlr
-	 oaTchAKliHYubFO2kJhavhrLGFBb4KMTe70OvBcSORwv1L5ZvMtkVkwNFtMU+nBYB2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884461;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
+	b=T3ElemStRLJrNf+OrmtuS3/3+z5jRmsaCbKIl/KKG3NU/UomghZ/kNCMRh2wzel887wR
+	 TDLCo7CCRSPSshJQS9tT6smsdOuTtvYm7X39zLoqh8pn0EU8nvGWfnIjOHoY5uD28rNQb
+	 BsmXJf76ICn0FyjxK4wB/+wedm4mvW8s7EfoKi5gOGsy0T1efE2owQ5ryQ1RRRh1KUR6B
+	 GspbKLXMi2ABZigqGN+Vd5BKvaINiiEFO1seHJ7eHVImdy5XTOSDNHiz7ZZZTHuIpq48/
+	 7jNTy0YYWHdGi0zAkVLwWn9n5x8P1c1uTyWOhUeBYT9o/bqFMnBXP2lbHQtmjpMePdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I7dA+6An;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D95D606A31A;
-	Thu, 10 Dec 2026 06:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D95D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1801F606A33E;
+	Thu, 10 Dec 2026 06:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I7dA+6An
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796883484; x=1828419484;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=x29ZKgxVu6x3t4A7dg04yJmGTjn/9/Mu/nBrMAwjiaM=;
-  b=I7dA+6AnllM8xd4/yRZ0XrHYDIMdTDvDcXmcx4c3ChxCStwZX4d8KNOS
-   qi8zVss8Aa7FKT7c52NQ2FqroLKu4Qgwh7miOI1WtjsXfkXKGwWDxhwCK
-   Y/dSb2aMSA4E0vuDNe6evPhKeFJExw6mnjKMwePGZQCU9ZYmIH3Gjr/n1
-   MoAEbfQ2MRwyJ+xXF3P51ArKPGQjBFw8qkggMr07QyTgCrgvmnnQmwQoH
-   FThLKKTKWcpDpQL8ByIrazYOkJ1gofVnpih8vIg7rxCw4JPia0LBt8Hdk
-   9FhEt12ZKjV3/UpOykfIiwZtEQRqNsnb9eitA+YFwiuTaMfvBJkYLMXDI
-   w==;
-X-CSE-ConnectionGUID: tLMA9pO3SwKuzwSbOmjZgw==
-X-CSE-MsgGUID: Hj0cYfmCTMSv2BQ7KxW9Bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5885515"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5885515"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:18:03 -0800
-X-CSE-ConnectionGUID: CXV56lieT6GP82tLIKBP7g==
-X-CSE-MsgGUID: Z12WzSrASAC8v9ZMkzlCWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15377053"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa003.jf.intel.com with ESMTP; 09 Dec 2026 22:18:00 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 0632A99; Thu, 10 Dec 2026 07:17:59 +0100 (CET)
-Date: Thu, 10 Dec 2026 07:17:59 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?SsOpcsOpbXk=?= Carrat <jeremy.carrat@icloud.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org, Lukas Wunner <lukas@wunner.de>
-Subject: Re: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter
- often fails to come up on MacBookPro10,1
-Message-ID: <20261210061759.GN210128@black.igk.intel.com>
-References: <179681523443.3740.1614337563862219452@icloud.com>
- <20261209115659.GL210128@black.igk.intel.com>
- <20261209152844.GM210128@black.igk.intel.com>
- <179683674951.4058.16813772953909016975@icloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767E1F00A10;
+	Thu, 10 Dec 2026 06:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796884460;
+	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FzeDfanfylD+1mY8np0DRodhHv+G5LuyjA/REGKDFUnn1kWBo0iyPRAMLDztDFBS0
+	 wyjsuniyWGDQGQ5XpdcjdzaWBQvVK1aJEDkfJRkQXdQKullhBTBFkEw/SoGe6+b4Z6
+	 6DvikR6rrhd0N9DSgpJEHVFzkkVeZ/t1+TdKPFONXUIsYF7BFDpTMvwiPQ9B6HH/mE
+	 ppAAq+5iA/XbcrvtOlxOh4Y7Y55z7YvaWQRzEwX0G+8y2/bqmHS7Bc6S7VnRjN6zDT
+	 RR3F3XMIpdKG4I1Z5Aj00n+hV6IFAAYRcO63P4yWrTl5RedrQCSFbYMYqDR/x3Fto5
+	 lPhXBpnjRKLJA==
+Message-ID: <13bd803a-2462-433f-a656-192405c15c97@kernel.org>
+Date: Thu, 10 Dec 2026 07:34:16 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -87,59 +51,116 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179683674951.4058.16813772953909016975@icloud.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
+ <20261209-sceptical-nano-mink-25ade0@quoll>
+ <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+ <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
+ <ZQ0PR01MB11118CBC3610AE34D016A61BE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+ <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 10/12/2026 03:45, Minda Chen wrote:
+>>>>>>  allOf:
+>>>>>>    - $ref: snps,dwc3-common.yaml#
+>>>>>> +  - if:
+>>>>>> +      required:
+>>>>>> +        - reg-names
+>>>>>> +      properties:
+>>>>>> +        reg-names:
+>>>>>> +          contains:
+>>>>>> +            const: adapter
+>>>>>> +    then:
+>>>>>> +      properties:
+>>>>>> +        dr_mode:
+>>>>>> +          const: peripheral
+>>>>>
+>>>>> Entire allOf should be placed at the bottom, before
+>>> unevaluated/additionalProps.
+>>>>>
+>>>>> OTOH, why does this device have different IO space depending what
+>>>>> is plugged on the board?
+>>>>>
+>>>>> Best regards,
+>>>>> Krzysztof
+>>>>>
+>>>> This device treated as and virtual USB device and plugged to
+>>>> server(x86 chip) over with PCIe interface,
+>>>
+>>> No I am confused. This means you described x86 DT.
+>>>
+>>>
+>> No. The simple graph is like this.
+>>
+>> |-------------------- |       |------------------------------------------|
+>> | x86 server    |       | Riscv jhb100 soc(StarFive)    |
+>> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
+>> |----------------------|
+>> |----------------------| |-------------------------------------------|
+>>
+> Sorry
+> 
+> | x86 server    |       | Riscv jhb100 soc (StarFive)    |
+> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
 
-On Wed, Dec 09, 2026 at 06:19:09PM +0100, Jérémy Carrat wrote:
-> On Wed, Dec 09, 2026 at 04:28:44PM +0100, Mika Westerberg wrote:
-> > On Wed, Dec 09, 2026 at 12:56:59PM +0100, Mika Westerberg wrote:
-> > > Can you add thunderbolt.dyndbg=+p in the command line as well and provide
-> > > dmesg?
-> >
-> > To my surprise it booted fine and tried several times the Port Ridge
-> > ethernet dongle (tg3), and I did not see any issues. I'm running a tiny
-> > buildroot so not a real distro but I don't think that matters.
-> 
-> Thanks for trying it. Was that with mainline or with your thunderbolt
-> tree?
+Then what is has anything to do with my question?
 
-It was my next branch + something on top (that should not affect PCIe
-tunneling on TB1 HW) ;-)
-
-> I caught one failure with dynamic debug enabled (second attachment, at
-> 221.6 s). This was on 7.3.8, which is tainted by the wl Wi-Fi module,
-> the only Wi-Fi driver for this machine; thunderbolt and pciehp dynamic
-> debug were enabled at runtime. The port got stuck in state 1:
-> 
->   thunderbolt 0000:07:00.0: acking hot plug event on 0:3
->   thunderbolt 0000:07:00.0: 0:3: hotplug: scanning
->   thunderbolt 0000:07:00.0: 0:3: is connected, link is not up (state: 1), retrying...
->   [10 times, 100 ms apart]
->   thunderbolt 0000:07:00.0: 0:3: failed to reach state TB_PORT_UP. Ignoring port...
->   thunderbolt 0000:07:00.0: 0:3: hotplug: no switch found
-> 
-> After that nothing happened for the 19 s the adapter stayed plugged in,
-> until the unplug ("got unplug event for disconnected port, ignoring"). I
-> did not touch the adapter after plugging it. 1 of 6 plugs failed this
-> way in that run. This morning the adapter also did not come up at all
-> after a cold boot, without anybody touching it.
-> 
-> The first attachment is 7.4-rc6 booted with thunderbolt.dyndbg=+p. There
-> I could not reproduce it: 15 out of 15 plugs came up, with and without
-> NetworkManager running, and 5 out of 5 with dynamic debug turned off.
-> Earlier today the same kernel without debug failed on 2 of 6 plugs ("No
-> link" below the Port Ridge downstream port). So it is intermittent and I
-> don't know yet what makes the difference.
-> 
-> One thing I found today: the adapter loses contact when I move it
-> slightly, on both ports, so that is on the adapter side. The unplugs at
-> 371 s and 386 s in the first log are that, please ignore them. It does
-> not explain the failures above though, as the adapter was left alone.
-
-Right, it is possible that the connectors have been worn out causing some
-link stability issues. You said you have other TB2 system if you do the 15
-plugs to that one do you see any issues on that side?
+Best regards,
+Krzysztof
