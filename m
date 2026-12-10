@@ -1,69 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898307;
-	b=sp5Ieg7w1m99QUEFnvgb5U225Vm8sm2dnhq4vQlkHdH++wT1hs3pzhMNv6dOw01j25Tv
-	 x+Jaoaznwgo8QmVHV9KA1w29tKybNk1zEj/QWtb0aWDvQqlFe7B6d95QvhyZdZe1U3G/f
-	 lw1j76k8nNMDuRDUv0rU2HWk1QDTgMsHHL95uhDoNF1WO3c72C6Dh/Nu6yuH1tuIZjPJX
-	 83rpwK9qzsk9z3gLUPGwtrLJusfUuyXwafEIIkImJgBgoCHp7GQg7ksr15zMtxzs5YipG
-	 9O8M490tUxP4HUOtvleNd9kynac7AcDXT0ewz5w5wFXMkIPBP+Q4PSeAZOMdV+keVJg==
+	t=1796901361;
+	b=QpM6mTaYx2Bvm+aASe+aJ8NZU5rXaTaP94OMLahZx2y5fOCMtV5udgUAi7Fo7KPVeqRS
+	 QqijCEGo939pd1laQoNJ3mRkM+UE5uYrA4Yi6HQAvYd0I6db36//xOtHW3cgHfYPj8VNS
+	 q17O/SJuT8DiYqCJ4DiIiRL1oEBD5bck0yMP9I1BmW4ui8A2GhuhT/dYJ6GOsC1MQStJN
+	 fqyojdY2u7pITOZEspQhdWIodP1KxcU9z/JZZTR/Ob1YwTX6N9IxYNyZ8oBmFk38piDhT
+	 o3Xq3Xp56wNU/4wlHX21DzHBmwoZGIh/W4afMoP2Vy6el7DIMkZln6gFXIcTJ30AOXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898307;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
-	b=XX1s7qGoIqePCc3SswhAc3wEE23npnBk+1/XNIRBHp6ACyS+thSdAOKpxPHhTyFstRpJ
-	 lvaekajML0DmfyhIKpSzM4L+Af+vjNJ1ha5KGpdKU74ruHwyzXCohQAcz499BSqdL+/A3
-	 TWf9PNWaO0NtNBDhPBDkU5IiVSrWUz3Od00JNTiom+IOb6vDoiDHv3l05CTHN+lgWNvHO
-	 rqOxcTOzIzWhRRtuvYKJxgm6tep5/fpEZJ17LhQU3adeLHXGFym4Z0Q+ZZXIc3mbD/dug
-	 mKNUuOAlu12VgFg1pqvQH+jUimBUYV72VOjyyyOA5VHJ219snhMe9kZd5gNOXZUg4xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+	b=SwGrcM0lX2XA/+EeeXZzL9NBvYhxw5pBAD3P20g5xYdbMtx/ZP1cjJaAzph2/+jaSbuE
+	 8OKP4/f5xZ5xC5ast19K5hIBisRRPpWOwMSwcDYtDTGfvVi+5V6MnlbzAHtnQxGLCIva6
+	 0a3Fo5Xq0mkz9+jMYQ0sqBXr8kCXQ7pNZkS7bZHoOPIBbI0kT1FiDeENE0lc2PJryJwqq
+	 QlYtipsSvDomChE2lcw36cXS78WJTkatBWbZYUbjRCFobT0AJCDMyjZbm02vAOhuKhmr9
+	 5NrlyscXsV96SnFDB15mhaW3JRiV28qzO1ltcVltAMVg7MZivWy0zsn3+yLT6bjYOIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9pgafwk;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A47D606A33B;
-	Thu, 10 Dec 2026 10:25:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E31E606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 11:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E31E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E01F0092B;
-	Thu, 10 Dec 2026 10:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796898307;
-	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hRBz1zBS6+/ctfSNgwu0zODW6eOBryXsbXP62Deo6eoWMGR0rNdiF3uIJfKb3KfJU
-	 ytVybimzmHJFLPXJG60BNBLwo6ne6keXYmpGjH8p4H5Ve8sv21oSQsa+tjWL5uuuRv
-	 VSx9Et53aue3Qq+Yh1oanaXOBfe4AD/0vGF3qtARcM/HOVD+JbpmC7WaLFL5DhuPK7
-	 yCaIeIEX9E4yVjgqVQ5L+ea191Slz6cyB70CEYa3KWq2AzmrXCKjXe5LeoKcJkXwQQ
-	 tgPalZ0QrYeDev09fgasAFr0pWjrSFffr1Wk8bRaC2kqnWrbhwqLleFwDwsqWgdecP
-	 +p2Pxho3MScyQ==
-Date: Thu, 10 Dec 2026 10:25:00 +0000
-From: Lee Jones <lee@kernel.org>
-To: Peter Korsgaard <peter@korsgaard.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
-	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
-	Bastien Nocera <hadess@hadess.net>,
-	Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9pgafwk
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso947784eec.1
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 03:16:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901360; x=1797506160; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+        b=W9pgafwkH2znThGyegGEqa1MV0X9OZEl4o+wAIKMjEJbHfv4Iew8/PYqlZVl2vWsQ+
+         S8jQ2htsLMQA0wJECimV/T6t6WdFMHPRRS6Xf7PcwBj9+OruzNE6s6brYdmfAHSqVQRM
+         5MP5war7CVFbpED8nJSLiEkiH1seGmCaNKfwvqLh3cHTV6DKqV3P6nNM5kcW3yxQDBX/
+         V4hk9ax4cdRTYuzfPWMkhBVDlFRi1/t4QG4qPeVlddrSSa9HCyH5wZ/g5JsZdyOGX+QW
+         2n3Fpl5U1nGmx4LKDXKXSCyYUiAttKjkFbxICm+f927zq6vmGchkxDvdv9m9ljm0t0qC
+         qinA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901360; x=1797506160;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+        b=Ny3gQMaP4FuassOJUkhEqF4YBJzGYw5ZmE5SguN7jbLk78wJbezU7Qm0kiM/g340B2
+         8009v3UMY1MevsG1cdpEdX/wDv7/07zA7AE+rr/VXPsLPKNoAnEeEpSHASMpzH8N2E/R
+         cIA3qAel6vMrNN9Bgwtlw5B0/Kwwa6Ji4Qg5MDVWy7K4/g55qs8fo9ttpJ1K3lXXtKkU
+         sRpPBm5q5mQNZsSuUQjQZWD9JlXkacqp38c7RWFIDy9QKQzm/qUnwu4JlypmvxKbFPlK
+         vkdzYn1iG87gPIXW0NUfGDKrA+yLLcP/n9dy4cF1XYR/ohH+qJ7MnBCDZ5R9oPLoaBEk
+         3h+A==
+X-Forwarded-Encrypted: i=1; AL+hErF8DHitJWQQTkp7ukZX3SfnEaFz5lx81KsooAP4zdN3bxyM76ECK29JdryTt6Fh6oM0cTagvrCvgyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEelLv92bN/iVmqG5oXk8pLFgU/qe4CtlEPbf5ckaZWXWrb/Nm
+	nxKXZu5T3L82SfcxrPeoI33xq7Ijv5nzVYZfz+WhaChso5oQwx+Ge5OJ
+X-Gm-Gg: AZFdTZdTfDStxI90OpatobxpMm1ac8C++xKwrh3ov5CyugynxU7xLViq25UDjTDVpHl
+	JnAGg5pLozCv6u/YGZ4e5keI3Grg0L2Ud4gO7+RB7V7C7xHirKyNka5zim58t13DEaZSd2Z40rC
+	HwQjs4aaOrTBxDLEiNeEazz7dExlSbVRbaSHIzY4CSXfwAY/oPJxYD350PE4X4WthkRHw01MWeo
+	CBtTEDzT+6yUS7bGz8dw/8nFcMqXeldTFqvQvUOtK7VtB2eGQcSemm+611qL+FRNOmYuELw5rVH
+	ZdyWgmM1TzbatyhGLF7EF4kR0RPtjfg2Rp/5n1WpzqLqxQ9Gt8Bq9h0MmdGQHm/Llxrs/HIsI6T
+	sUfLD7ls0PWp5QVIC4OFeEsTdDh8iC4RRab95R3XwqOf6mN5500BznJs6fx/dByJjXhjoZs7kTv
+	qGSR1YAQZggnwesrIHLyBF89wxPZrXRN7DGscry8oByzvZYE5d6i6T9ePtIWNxc8eL3gijCSEFv
+	xDee0BX+skjdKH8UGxW3LWCVpxJV9NYHEa96ZLuComZ3P27QKE/R1Dd1jbUFJ62BCNOz6YHJgM5
+	i8vL4ob+nolnNlXRj8sttE+SKcqxmauknujnjNTFgypmgsTUFAgD0yzA4AU61Hl0mErwt8afw+P
+	ukOcMIxDwo5PIJO+RNPycWsfe+CsY3cMwoARPg7o75gEXGefX
+X-Received: by 2002:a05:7301:2a0d:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-389ccb165b0mr3500748eec.11.1796901360005;
+        Thu, 10 Dec 2026 03:16:00 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm17449177eec.25.2026.12.10.03.15.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:15:59 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Kwok Kin Ming <kenkinming2002@gmail.com>,
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
-	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-Message-ID: <20261210102500.GA49569@kernel.org>
-References: <20260601083642.908433-1-lee@kernel.org>
- <20260601083642.908433-3-lee@kernel.org>
- <877bhhy1tg.fsf@dell.be.48ers.dk>
- <20261210091803.GX12361@kernel.org>
- <87tsklwiek.fsf@dell.be.48ers.dk>
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Thu, 10 Dec 2026 08:15:41 -0300
+Message-ID: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,77 +117,35 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
+Content-Transfer-Encoding: 8bit
 
-> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
-> 
-> Hi,
-> 
->  >> What happened to this? I do not see it in linux-6.12.y yet, and without
->  >> this USB HID devices sending reports shorter than their report
->  >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
->  >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
->  >> 
->  >> Same for linux-6.6.y since v6.6.160.
-> 
->  > How are you looking?  I see it everywhere.
-> 
-> Yes, sorry about the noise - I got confused by the fact that this got
-> backported before the commit it references in its Fixes tag.
-> 
-> I started looking because I have a HID (-abusing) device that sometimes
-> sends short reports, and those are now dropped with:
-> 
-> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
-> 
-> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-> based).
-> 
-> Any ideas?
+Hi Alastair,
 
-I pointed my little friend at it - does this help?
+On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> +		usbphy: phy@4100400 {
+> +			compatible = "allwinner,sun60i-a733-usb-phy";
 
-"
-The warning message from line 22 comes from the check added in
-hid_report_raw_event():
+As I said in my reply to Krzysztof, I've prepared a v4 of the
+binding without the D1 fallback. This compatible is already what it
+needs, so please don't add the fallback I asked for earlier. The
+three clocks are fine as they are.
 
-    if (rsize != size)
+I checked the A7Z and A7S DTBs against the revised USB PHY binding,
+on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
+This was a host check only.
 
-which logs:
+The bus clock part of the binding follows your 1/9 and is
+unchanged, so I've kept your Co-developed-by and Signed-off-by.
 
-    hid_warn(hid, "Event data for report %u was too short (%u vs %u)\n", report->id, rsize, size);
+Separately, dtc warns about the four EHCI/OHCI nodes when building
+the DTBs:
 
-Previously, hid_report_raw_event() padded short reports ('size < rsize')
-with zeroes via memset() up to 'rsize' (or up to 'HID_MAX_BUFFER_SIZE'),
-allowing devices that send variable-length or truncated reports smaller
-than the size declared in the report descriptor ('rsize = 1023', actual
-'size = 31') to still be processed (or passed to hidraw / drivers).
+> +			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
 
-When commit 0a3fe972a7 ("HID: core: Mitigate potential OOB by removing
-bogus memset()") removed the zero-padding and rejected reports where
-'size < rsize', and the subsequent USB HID fix ensured the caller's
-buffer was zero-allocated/sized to the descriptor maximum ('max_size')
-rather than passing the raw USB transfer length or clamping incorrectly,
-the difference between the two kernels comes down to one of two things:
+    Warning (interrupts_property): size is (16), expected multiple of 12
 
-1. In the newer tree (7.0.14-based), the transport driver (e.g.
-'usbhid') or hid_input_report() is either zero-padding the buffer in the
-transport layer and passing the padded size, or a follow-up fix relaxed
-the check for 'hidraw'-only / unparsed reports (when '!(hid->claimed &
-HID_CLAIMED_INPUT)'), since 'hidraw' only copies 'size' bytes anyway and
-doesn't parse fields out of 'data' up to 'rsize'. 2. Alternatively, check
-whether the follow-up commit fixing USB HID buffer zeroing (which zeroes
-the 'usbhid' input buffer of size 'max_size') vs.  hid_report_raw_event()
-checking 'size < rsize' differs between 6.12.121 and 7.0.14.
-Specifically, if a device only uses 'hidraw' (typical for vendor
-HID-abusing devices with 1024-byte reports like report ID 125 + 1023
-bytes), rejecting 'size < rsize' before reaching hidraw_report_event()
-breaks 'hidraw' consumers that expect short transfers, OR the transport
-buffer was zero-padded in hid_report_raw_event() using the allocated
-buffer capacity rather than rejecting short reports.
-"
+They have four interrupt cells, while the GIC has
+#interrupt-cells = <3>. Could you check them?
 
--- 
-Lee Jones
+Thanks,
+Vinicius
