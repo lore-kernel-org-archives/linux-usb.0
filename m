@@ -1,48 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889832;
-	b=CLZ+YnAx7fGN6rtMOTd1jlbMBaESn4W6fNj/PmUCbf60aAFROTL8ghfl9Ex2+21NOEbo
-	 sZ652jmFoLRwTgU87omWBvDjPohX72OPEJScFrIIrkC2/XbnBr0OSYIf2uuPkuqDmFD9Z
-	 9QLUmAaR4h/C+GVtnz0hspMaeWdTis67jFNMtlDYQ0sL7OgD9I430lU+tZC5rF8XNGo5o
-	 NUH3v/+7NBYQqi9uuJEYLMXSXcHzmFDmpBm7vsNL2XY9uEGfVZBd5cU/k3/z3mMHb+DVO
-	 sF2cDZgq72M1hr4rl2b8keLMERA69bSUJi1Ejp1I94VZCppXbalAQNnrFPzPbIYVXaQ==
+	t=1796890260;
+	b=vkrZgj+4osdE9kw3dr3KYd3rIs+pTuWI0gJAyU3srvsmLdj4FcfpD1XfjjtxuaVqakCI
+	 BE48QOpIhKFVBpxyZPVfMBV/KMQI+xmpmcDg5D5pxeiCnxXlmB73NVAbRZChyfbs5dsip
+	 PkWqa9n4clzJwhEf/9a6uGW+JeKgT0S94YDSIni652PdFYyFplN8f+VTgXQGMipRuwHa1
+	 CxhtLri5qVt3jTTMp4vte/on7MWJEXB5PzkZ2rYt6vcenFYH2jq1Q1j9XARnCWVqMM1Kb
+	 duC7dSveznuVdTBCNlQkPIPMV9bbpUGE6HxVp1gYpQADwlUKmHE9RBV4PibZ3gh/CPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889832;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=FZxiTjWoDAwalaMWHxeYeD3V6kLcnlLErroKcewTQDI=;
-	b=v5oWwbQ+6hMOTlRHgWZDdKgJmgQTOQy6siOEtvCek6asb1yzg5bbSPLLDDh6I1pzp14F
-	 WDT9v7mVU3cQV1qzqm7s6PLRylOVGFx12ZlMmnKcNoy+rvTB5fiV6R26IbMzuwJZLUuz4
-	 iVy/wC3v0Ih/E9HFKkTpaucD/HmPuqnLpbdix1MoVAYPHNABB4+vKkBz1AjfwFPqyzVM4
-	 GXrOy6sRk/BUwPSHi7wH2B1h8j+iNACyJmrcQbUt3KVKaefELWNnLu/YXru6grO2lg1TS
-	 E/quDsrh3GyXLFBysW1qraDVS84j6fEu2hZ0gNUueW47i8jsp3O41u6r++s68CsoYmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=c8UKIi+QrBxifrgIbWd0z8ax33TW3vQGN67mKH2BIuY=;
+	b=P+bMgqaXfGNW5kbPldtm+9NUQ1hYPu4TpgOYole1fJsaX/7adwGePGLc8KGYaULTKz2L
+	 Xyun09emweRFmOsDBsQ/HPeEi6U6yo7NqdgDIQ/jaZTnolWeYe0hanNO08WnQZoHFAD1c
+	 xTNrHeWnNJ0KqWkiVhME0bF4UqYcNi8KenIOMQOpAOkPkK9SBYXYo/9fiTAazQSJVUPrj
+	 iBV/7wQLjeT0o3W646GX11mSV9zboIUkYO5ZIrR87dvAT0597jlQdmZu82+d4mAGKOBC9
+	 PR6PZznXZ1oqvXF7D2dJ9/OTMk/fKo3/MNuukYwcf2Z4Lz5dZG+VvrnIesvvQnjEB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bKdUfdUE;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ih9Ji/3D";
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDD6606A31D;
-	Thu, 10 Dec 2026 08:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDD6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D790F606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 08:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D790F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bKdUfdUE
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d51d6a;
-	Thu, 10 Dec 2026 16:03:47 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: r8a66597-hcd: stop the root hub timer after usb_remove_hcd()
-Date: Thu, 10 Dec 2026 16:03:45 +0800
-Message-ID: <20261210080346.3767-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ih9Ji/3D
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d2f3d65dso3953996d6.2
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 00:10:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796890259; x=1797495059; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c8UKIi+QrBxifrgIbWd0z8ax33TW3vQGN67mKH2BIuY=;
+        b=Ih9Ji/3DVwxQrxmtSiMbupzdPnttDcM9JPeeXATeeeb/g5XFGBkePKmn4nFMec1cjp
+         8NON2/sHSJ1B8cNEu/Gh1vaByqI9jJ8at13B2EA1Lv80y8mwWlBjrCEoKPsHjKe9cx11
+         U/Sz+JQY74/E3fXDofagFeCsJ3eYl5pEj+AK4QrQ5WsxXapW3VxZZXvW2tl1iB5gH24f
+         TbrmksHuFHI4Ua2Yd9iq0W1dwPDiqRcirTA5KCbiHz+ES6oYcIYVBPNE+TKR8YITp5Px
+         8RR17zjJydoT2ERbSfoLLekFPqyBLItO6Zyz7fqLPzW/PaS2rSDsfEpvPwE8/cOyjmVV
+         6H7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890259; x=1797495059;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c8UKIi+QrBxifrgIbWd0z8ax33TW3vQGN67mKH2BIuY=;
+        b=b3uVEbaifN5miQwesanZhRiXlEmlT+L98UfHt4q1oZ1gBgSOKcCJatbEthIz1O9heI
+         JzxCRC1y17d5yiF3tqCCGj5nsQUStcr2R2QdtnZcPs+EnhrKW4Zx5hg/F0L+RJyjqEg2
+         TjgXE/4wd9MB71IyULoLS4MZY4N2Hc981XdsCCcFbXZ4zBLGrSbVB6Th0okl58eapbbC
+         /V9k4iTQC0WFGbXA5J/go3DQCBK4ucX0U7pS+jB6KXof47r4V/acZ9GFDpBcoXtS194t
+         1p6z7mOcaMUg4xtZc//zmjX494rS2aQF8Q/VmH/SpnHy3JYKullsAkv60qpMFN8IP+Q5
+         s98A==
+X-Forwarded-Encrypted: i=1; AL+hErFC/3JxMT+8IWQwCyU1NgkqlX3azRX4+6jQoCXM0Oin8+ZGRhtsVN8blg0etgkuXGxqMQuMtuGn5iY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvVicULVmKw2wSm84NtRXLAmFUvAtLS6kD3WZtD40f8cqfVDn7
+	AOjU/t1gFpLnaqMEUXm2nb1ASkGubHGGcDQbMyBCu+P+A5ZIFJIlKuaq
+X-Gm-Gg: AZFdTZdc4Z9WNCi85k6XZ+IoUiiBjb++Abxt8eGBFVrMaaUo3XHkY+KU5DWOx2rsxaZ
+	7M1pDzV7Al/tD3JdiiVg00ngP5N/ROW1YVQqpveLo/Sjave3TCw5bj3+9ANf4ixzgkj0B6k8a3f
+	UVCqfCDPsKcgVTFMH8EMYi5wPSPf7ES1LnHOyEJ5Szmhpgatc63iljbt2BpksYtXsaPCyGEfuuo
+	DodXs2SbUjYNqhxRzKTd6Iw/EnDzOdgSQaWKgm1uitkaCmImOomWTN6qQ4igNZyyPUARTg0lsfz
+	LyFRIqrANeqryVJNrydoihj9P738plELuaKxOPu6k636jT2n/wQvaqZyOMI7FypgEYdAM1iuNhu
+	OXjSyNil1hKSYUh6px82OlS0J3ucJ0y3X94XvB4YJyaTe9sSNKaxnVjqm33VICYh6BdKC+TBQ9T
+	icyUy0YhJDdEgsUpfgeZv1B6d0X7kJMlpBYTVgz9AiVhVhZz5vm6C33P8Uur7JAelfoLusGEUkI
+	a0hNgyHf/ThjqfySkuP40GcHf+qzgdUToXGR+ZyZCFlaVjEEhHs2vtuYI9arn3UCwvDUEDZ5633
+	uj2v2aTN79ycufSBxgKZ/TOr5kLdCbDOaLG/2BKVvwQdreV2M6oXEMzc0Gyw1nCfX5I=
+X-Received: by 2002:ad4:5ccd:0:b0:91e:9b17:2be9 with SMTP id 6a1803df08f44-923c3701ec1mr77460106d6.36.1796890258869;
+        Thu, 10 Dec 2026 00:10:58 -0800 (PST)
+Received: from mango-teamkim.. ([129.170.41.116])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c316d26bsm37211136d6.29.2026.12.10.00.10.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:10:58 -0800 (PST)
+From: pip-izony <eeodqql09@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andrei Kuchynski <akuchynski@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	Johan Hovold <johan@kernel.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>,
+	Jacob Riff <jacob@riff.dk>,
+	Prashant Malani <pmalani@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
+	Seungjin Bae <eeodqql09@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
+Date: Thu, 10 Dec 2026 03:07:23 -0500
+Message-ID: <20261210080721.219855-3-eeodqql09@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -54,156 +107,62 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25efad8e503a1kunm1c07ac14832f7
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0IfVk0YSU9DSEgeTxhJTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=bKdUfdUEjO4u5vi6XEUmvIqu1LX4Z3OUqaY8B43fx489iivA2bDv2XSM9d7vm9m9RcSS6mEZdIc5+oqF5a37xF0TaeNOqjmRejxiETo/ozvo/Z13gu5Q7v0QVXITrqmn60zJOdC7IEDBUl5UGFJrDiDv0LfTDk5d7cO+0fTs92k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=FZxiTjWoDAwalaMWHxeYeD3V6kLcnlLErroKcewTQDI=;
-	h=date:mime-version:subject:message-id:from;
 
-r8a66597_remove() calls timer_delete_sync(&r8a66597->rh_timer) before
-usb_remove_hcd(). usb_remove_hcd() detaches the root hub and frees the
-HCD interrupt, but while it runs the driver can still re-arm the timer:
-r8a66597_hub_control() re-arms rh_timer on SetPortFeature
-(USB_PORT_FEAT_RESET) (r8a66597-hcd.c:2223), and the interrupt path
-r8a66597_usb_disconnect() -> start_root_hub_sampling() ->
-r8a66597_root_hub_start_polling() (r8a66597-hcd.c:989) re-arms it as
-well. Nothing stops these re-arms once timer_delete_sync() has
-returned, so an armed timer survives iounmap(r8a66597->reg)
-(r8a66597-hcd.c:2389) and usb_put_hcd(hcd) (r8a66597-hcd.c:2392),
-which frees the usb_hcd allocation containing the rh_timer node.
+From: Seungjin Bae <eeodqql09@gmail.com>
 
-When the timer expires afterwards, r8a66597_timer() runs against the
-freed hcd and r8a66597_root_hub_control() reads device registers
-through r8a66597_read() on the already unmapped MMIO address. In
-reproductions this surfaced as a KASAN slab-use-after-free write in
-the timer core, in two of three reports followed by a page fault in
-ioread16() on the unmapped address and a fatal exception in interrupt
-context, in the third by faults on the already unloaded module's code.
-It was seen when unloading the r8a66597_hcd module while a root hub
-re-arm landed inside the teardown window:
+ucsi_register_port() derives the data role capability of a connector only
+from the Operation Mode field of GET_CONNECTOR_CAPABILITY. It reports
+TYPEC_PORT_DRD only when the DRP bit is set, and reports TYPEC_PORT_DFP or
+TYPEC_PORT_UFP for an Rp only or Rd only connector.
 
-  BUG: KASAN: slab-use-after-free in __run_timers+0x1fc/0x560
-  Write of size 8 at addr ffff88800c23e570 by task swapper/1/0
-  Freed by task 90:
-  kfree+0x324/0x510
-  device_release_driver_internal+0x220/0x2f0
-  driver_detach+0x80/0xf0
-  bus_remove_driver+0xa8/0x110
-  __do_sys_delete_module+0x25e/0x3b0
-  BUG: unable to handle page fault for address: ffffc90000055004
-  RIP: 0010:ioread16+0x36/0x80
-  Kernel panic - not syncing: Fatal exception in interrupt
+However, the data role swap capability does not depend on the DRP mode.
+UCSI 3.2 Table 6-17 says the Swap to DFP and Swap to UFP bits are "valid
+only when the operation mode is DRP or Rp only or Rd only", while the Swap
+to SRC and Swap to SNK bits are "valid only when the operation mode is
+DRP". USB PD 3.1 Version 1.7 Section 6.3.9 also says that "DFPs and UFPs
+May have the capability to perform a Data Role Swap", and that the Rp/Rd
+resistors do not change during the swap.
 
-Fix the teardown order: delete the timer after usb_remove_hcd() has
-completed, and use timer_shutdown_sync() instead: it also makes any
-later re-arm a no-op. By the time usb_remove_hcd() returns, the
-interrupt is freed and the root hub is gone, so no driver path re-arms
-rh_timer any more; timer_shutdown_sync() covers any re-arm that
-happened inside the window. One behaviour does change: the timer is no
-longer cancelled at the top of r8a66597_remove(), so a callback that
-fires during usb_remove_hcd() now runs while the registers are still
-mapped, the same condition the interrupt handler already runs under.
+As a result, an Rp only connector that reports Swap to UFP, or an Rd only
+connector that reports Swap to DFP, is registered with a fixed data role.
+data_role_store() in the typec class then returns -EOPNOTSUPP before
+calling ucsi_dr_swap(), because cap->data is not TYPEC_PORT_DRD.
 
-Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Report TYPEC_PORT_DRD for an Rp only connector that reports Swap to UFP,
+and for an Rd only connector that reports Swap to DFP. The power role
+capability is not changed.
+
+Fixes: 335e3eff220b ("usb: typec: ucsi: Update connector cap and status")
+Assisted-by: LLM
+Signed-off-by: Seungjin Bae <eeodqql09@gmail.com>
 ---
-Tested on Linux 7.4.0-rc6 (292ac9b693fa) with a KASAN-enabled debug
-kernel under QEMU x86_64. Kernel command line: no_debug_objects
-(debugobjects would otherwise cancel the freed timer at kfree and
-hide the report), memmap=4K$0x10000000 (reserves the page backing the
-stub's fake register block) and usbcore.autosuspend=-1 (keeps the
-root hub out of runtime suspend, whose polling path hits an unrelated
-driver deadlock in this setup).
+ I found this by static analysis and have not observed it on hardware.
+ Section 6.5.9 of UCSI 3.2 says "If the operation mode is DRP, bit 2 will
+ denote whether connector will accept any data role swaps that may be
+ initiated by the port partner", which conflicts with Table 6-17. I have
+ reported this to the USB-IF.
 
-The r8a66597 platform device was provided by an out-of-tree stub
-module: a MEM resource over the reserved page and a self-allocated
-virtual IRQ. A hrtimer bound to CPU1 raises that IRQ every 3 ms with
-a disconnect latched, so the driver's interrupt path re-arms rh_timer
-continuously until free_irq(). A small static usbreset helper drives
-usbfs SetPortFeature(USB_PORT_FEAT_RESET) through
-r8a66597_hub_control() as a second re-arm source. The driver module
-was built out of tree from the same source, unmodified. Two kprobe
-modules widen the teardown window: one delays the first four
-timer_delete_sync() calls made by rmmod by 200 ms each, the other
-delays the usb_disconnect() return inside usb_remove_hcd() by 30 ms.
+ drivers/usb/typec/ucsi/ucsi.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Before the patch, four runs of this reproducer were made. The KASAN
-report appeared in three of them: in two it was followed by a page
-fault in ioread16() and a panic, in the third by an int3 on the
-already unloaded module's code. The fourth run had no KASAN report
-and ended in a NULL-pointer oops in the rmmod process. All four logs
-also show sleeping-function and lockdep reports from
-r8a66597_hub_status_data(), a separate code path this patch does not
-address. The excerpt below is from one of the runs with both the
-KASAN report and the ioread16 page fault.
-
-With the fix applied, in one run with the same procedure and the same
-init script, changing only the r8a66597-hcd.ko binary for the patched
-build, probe and rmmod completed and the run reached "reboot: Power
-down" with none of the signatures below. In that run the re-arming
-during the window came from the stub's interrupt stream; the usbfs
-RESET ioctl returned -1, so the RESET re-arm path was not exercised
-against the fix. checkpatch.pl --strict reports no errors or warnings
-on the patch.
-
-A reproducer is available privately on request.
-
-Excerpt from an unpatched run:
-[    7.513128] BUG: KASAN: slab-use-after-free in __run_timers+0x1fc/0x560
-[    7.513134] Write of size 8 at addr ffff88800c23e570 by task swapper/1/0
-	...
-[    7.513176]  __run_timers+0x1fc/0x560
-[    7.513197]  run_timer_softirq+0xa7/0x120
-	...
-[    7.513285] Allocated by task 83:
-[    7.513297]  __usb_create_hcd+0x44/0x4f0
-[    7.513300]  0xffffffffc0014641
-[    7.513303]  platform_probe+0x84/0xe0
-	...
-[    7.513347] Freed by task 90:
-[    7.513357]  kfree+0x324/0x510
-[    7.513360]  device_release_driver_internal+0x220/0x2f0
-[    7.513362]  driver_detach+0x80/0xf0
-[    7.513365]  bus_remove_driver+0xa8/0x110
-[    7.513367]  __do_sys_delete_module+0x25e/0x3b0
-	...
-[    7.513461] The buggy address belongs to the object at ffff88800c23e000
-[    7.513461]  which belongs to the cache kmalloc-4k of size 4096
-[    7.513463] The buggy address is located 1392 bytes inside of
-[    7.513463]  freed 4096-byte region [ffff88800c23e000, ffff88800c23f000)
-	...
-[    7.513509] BUG: unable to handle page fault for address: ffffc90000055004
-[    7.554557] #PF: supervisor read access in kernel mode
-[    7.554863] #PF: error_code(0x0000) - not-present page
-	...
-[    7.557352] RIP: 0010:ioread16+0x36/0x80
-	...
-[    7.570678] Modules linked in: kprobe_widen2(O) kprobe_widen(O) r8a66597_stub(O) [last unloaded: r8a66597_hcd(O)]
-[    7.571276] CR2: ffffc90000055004
-[    7.571777] Kernel panic - not syncing: Fatal exception in interrupt
----
- drivers/usb/host/r8a66597-hcd.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/usb/host/r8a66597-hcd.c b/drivers/usb/host/r8a66597-hcd.c
-index 0a26489a40d0..f0c76e15b55b 100644
---- a/drivers/usb/host/r8a66597-hcd.c
-+++ b/drivers/usb/host/r8a66597-hcd.c
-@@ -2384,8 +2384,8 @@ static void r8a66597_remove(struct platform_device *pdev)
- 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
- 	struct usb_hcd		*hcd = r8a66597_to_hcd(r8a66597);
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..2464709654cb 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1864,9 +1864,11 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	if (UCSI_CONCAP(con, OPMODE_DRP))
+ 		cap->data = TYPEC_PORT_DRD;
+ 	else if (UCSI_CONCAP(con, OPMODE_DFP))
+-		cap->data = TYPEC_PORT_DFP;
++		cap->data = UCSI_CONCAP(con, SWAP_TO_UFP) ?
++			    TYPEC_PORT_DRD : TYPEC_PORT_DFP;
+ 	else if (UCSI_CONCAP(con, OPMODE_UFP))
+-		cap->data = TYPEC_PORT_UFP;
++		cap->data = UCSI_CONCAP(con, SWAP_TO_DFP) ?
++			    TYPEC_PORT_DRD : TYPEC_PORT_UFP;
  
--	timer_delete_sync(&r8a66597->rh_timer);
- 	usb_remove_hcd(hcd);
-+	timer_shutdown_sync(&r8a66597->rh_timer);
- 	iounmap(r8a66597->reg);
- 	if (r8a66597->pdata->on_chip)
- 		clk_put(r8a66597->clk);
+ 	if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
+ 		cap->type = TYPEC_PORT_DRP;
 -- 
 2.43.0
 
