@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914721;
-	b=kawedS6tIID0/+QQaBid0aVHyG1eUVNGUEG0J2hyGuaPuU+MqEi0tNiavjgjn/ZheXrN
-	 S/nsMEcUcVtml1aJIcLRCZyWaTJNSnjigxGOqHYMLtrHMK3/WRDXwwy6SaM/EKWVwmYO6
-	 ppCLevg2Rs9Y7jKUBVSC+srIRJS9h/gYsclf3qDj/l31amyDJzdqI6IuXybMes83BtfUq
-	 NTVLiwU8qVYWyDLMwCmDMzVNxQnU9ERrZvyFo+vEt/GEZ7dt14jaWGLsg5RjK+p9UKaLE
-	 OT69FvQ/hbnj576RGX+G1mPWWkBmllwq+/xVurTwi8GFN9vXfcWgNQ0t5WJD0p3Bhdg==
+	t=1796914808;
+	b=ghE15s3FgxXWxmwSOciPXZ4dXl3+N6kV/dsOp7IiRURyY8/bQy/nefCfFbZaTDSaXtjj
+	 WbqgShOppzY+ULU4Ti8nU/Rj2qGJUhML46NDBqRN2Xsetauk17UYT+7TsMPWESu1mmMRG
+	 HBHFEiz83lcBvw63KoD2M1qgqqI5uvU/XF832CD6ZU5hQ18OithhfRq0+1FgO7xaCE2Np
+	 DxqT+sLSfAZvmZLpI3k7iq4UNE1xSmMT793mBzzaLB/iIvL4vCWhK5bGVV6+E84HLhPs1
+	 RM0aD6IOzhnqFgixosqRPql8yanZRlkjsPk0kfNvrlIf7v2MRDvRB5FEdc9snsmC6hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914721;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
-	b=WHzCJPP/1/mv0fZz7xB9Tqm0a9umJuVc4gou5bDayfTANtzQtITFFLqP2jjbkTtVaklQ
-	 6T7JOXiKaZhIIhn6XueTlF5eVlF8lZGjCH17clmYUGHAqayFqnBEvO/BL7SO/GJyX1vE7
-	 DQilRaG5cj70pS/XeRsT5LXs5TLz/qJ4m0HeJnn+C0Wbz2nZlai69A7w3G5wy/D/OgqkO
-	 Gw7TJNOYgdcDWYRL+CjYkPz80rHKTGA7YfowjxIFdDGH8Fmt3ewdGYNrkaAyzETumaOXo
-	 DXvRsLuNJzteCC3HY1hv80WKGimFvws1s2zrkBIKTXPz4rQo0Ce7jpTQ7lzD0/QKojA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914808;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jXkNycrd5SlaeLWWk4MZbrwOH1S6zN+CKD0Vq+m2IHE=;
+	b=kZ9l6UwR/o1jDqCNmSgy2RMiNCju+a9+2Kiv7vUJLs3m4gNo0CX7vV4OPcrjMcHlEyzt
+	 dy4iWRuRobhD8jDNWrOaRWC+o0ICggX6+JnuCIMy9qY56mj3UTl1OfL46FCXsVxynjCmE
+	 SYdZdLmOwZreKABb0TmmLYuph+MEPaN/Pt5Is+IL6wlYq4+gnCpex7J+KqsVgGF2JmnRf
+	 Gxi3oIlzLEuNXoJe/sTIiIO8x3NLCMS3Ft1ICCWNrV3AicynEx8NF+Jy5d1VnFBv20Z+S
+	 QzvPOuH9q7hEzxM5UQD+UcDJuagTMZ2WC5j8k5TW8GIsS5g8DEF5g1gdtmf2eyXQ+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VI/9GCN/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76073606A6B9;
-	Thu, 10 Dec 2026 14:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4FEB606A331;
+	Thu, 10 Dec 2026 15:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A5A1F00A06;
-	Thu, 10 Dec 2026 14:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VI/9GCN/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95BDC1F00A1C;
+	Thu, 10 Dec 2026 15:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914721;
-	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k5z5Cqby1NilNELBX78Gt6jSdL9m71VJCoSblBdsFO4dkbxoIV2p3QSWcWyJRTdN4
-	 V0tH4mlfLrZN12XWJbmY+KLJrCVBDNW8J6d7tUpYcEqzsuHtjKlxIP5jm448ZTajjT
-	 gnhcGwFKR8zLttiKaO3zl9Lq39dGSjsq+gnSzq4doM2w/K8ijz/oGq78zh1haI00d/
-	 KyWdSleYiI33pm6o6LIEYGb58FNSif/o3NZ+6Jr7WWCuyBOWwHcBXs3CA00OdzdsPK
-	 yMVBdLibZTedH4xxX85nlQjJBadbvjM/XtxOt7s1E+Tf0DMcj/LD3bo4Uqu9HBhqw/
-	 s7aa6Fd5w1Ciw==
-Message-ID: <sashiko-outbox-261374@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: Allow
- post-init-providers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Simek" <michal.simek@amd.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
- =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0OlVTQiBTVUJTWVNURU0=?= <linux-usb@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
-References: <cover.1796913299.git.michal.simek@amd.com>
- <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796914807;
+	bh=jXkNycrd5SlaeLWWk4MZbrwOH1S6zN+CKD0Vq+m2IHE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VI/9GCN/348Ith0Z9C1jo5ymEc4iyUK/ON4fHJfy0pIB3fhwBFP54ZKDhKBm7auzl
+	 QNk/FRG6bn5ykMRWD3EIr22rwDUsFTieEE6YEP4h/FJluXuhPNQO39SXhQbqYdD0ql
+	 UW4uGuM6XMDkYCHXc91NPClX5ZdE3XnwEhhaL+BrC1OR3QZ/4bodX+tuwAeUYhVWSz
+	 bVJA2xb/6hi07EZrCicXgkWcwiXclJYWB/bt6eR1ymkL5BavmzzR/TVSW3y1e1ckso
+	 as2kmZCcPYQz3hooDZ2irpJQzCnc85X04C0Ods2OSZxjeesO3eJ4QEEzz9AkzZtszA
+	 xxBskFhdwHrpA==
+Date: Thu, 10 Dec 2026 16:00:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, linux-usb@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: GPIO_SHARED_PROXY default m?
+Message-ID: <ffoqr6mve6fh3btfob5zffakx7w3mnhmb3no7emgxtihghossy@khjz2wsezkcd>
+References: <CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,81 +57,59 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:58:38 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: usb: microchip,usb5744: misuse of
-  post-init-providers for reset
-- [Low] dt-bindings: usb: microchip,usb5744: post-init-providers allowed
-  on I2C node
---
+On Fri, Oct 16, 2026 at 12:52:04AM +0900, Chen-Yu Tsai wrote:
+> Hi,
+> 
+> I just ran into some issues with GPIO_SHARED_PROXY=m and onboard
+> USB hubs with shared reset GPIOs causing infinite USB hub probes.
+> 
+> My device has a USB 2.0/3.0 hub connected to an xHCI:
+> 
+>         &xhci {
+>                 usb3_hub: usb-hub@1 {
+>                         compatible = "usb5e3,620";
+>                         reg = <1>;
+>                         reset-gpios = <&pio 44 GPIO_ACTIVE_LOW>;
+>                         vdd-supply = <&pp5000_a>;
+>                         peer-hub = <&usb2_hub>;
+>                 };
+> 
+>                 usb2_hub: usb-hub@2 {
+>                         compatible = "usb5e3,610";
+>                         reg = <2>;
+>                         reset-gpios = <&pio 44 GPIO_ACTIVE_LOW>;
+>                         vdd-supply = <&pp5000_a>;
+>                         peer-hub = <&usb3_hub>;
+>                 };
+>         };
+> 
+> I have:
+> 
+>     CONFIG_USB=y
+>     CONFIG_USB_ONBOARD_DEV=y
+>     CONFIG_HAVE_SHARED_GPIOS=y
+>     CONFIG_GPIOLIB=y
+>     CONFIG_GPIO_SHARED=y
+>     CONFIG_GPIO_SHARED_PROXY=m
+>
 
-commit ae1d58a4d2bbd715986601e3fb8ffa39438be569
-Author: Michal Simek <michal.simek@amd.com>
+Would the following work?
 
-dt-bindings: usb: microchip,usb5744: Allow post-init-providers
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 221f48e6c2768..b9fc4c1891268 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2224,6 +2224,7 @@ config GPIO_SIM
 
-This commit adds the post-init-providers property to the Microchip
-USB5744 DT binding schema and shows it on the USB 3.0 peer hub node in
-the example.
+ config GPIO_SHARED_PROXY
+ 	tristate "Proxy driver for non-exclusive GPIOs"
++	default y if USB_ONBOARD_DEV
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
 
-> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
- b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> index c68c04da33998..f35aee2264dc8 100644
-> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> @@ -52,6 +52,8 @@ properties:
->      description:
->        phandle of an usb hub connected via i2c bus.
-> =20
-> +  post-init-providers: true
-> +
->  required:
->    - compatible
->    - reg
-
-[Severity: Low]
-Should post-init-providers also be set to false in the allOf block for
-microchip,usb5744?
-
-Every other USB-hub-only property (reset-gpios, vdd-supply,
-vdd2-supply, peer-hub, i2c-bus) is disallowed there because the I2C
-node cannot reference any providers.  Leaving post-init-providers
-allowed weakens dtbs_check validation for that compatible.
-
-> @@ -106,5 +108,6 @@ examples:
->              peer-hub =3D <&hub_2_0>;
->              i2c-bus =3D <&hub>;
->              reset-gpios =3D <&gpio 3 GPIO_ACTIVE_LOW>;
-> +            post-init-providers =3D <&gpio>;
->          };
->      };
-
-[Severity: Medium]
-Is post-init-providers appropriate for the GRST# reset GPIO, and what
-happens if a board puts it on the peer hub that Linux instantiates?
-
-post-init-providers is for breaking dependency cycles with suppliers
-only needed after init, whereas GRST# is a mandatory pre-init reset
-with no hardware cycle.  The dangling fwnode link exists only because
-onboard_dev_create_pdevs() instantiates just one of the two peer nodes.
-
-__fw_devlink_link_to_consumers() then propagates that uninstantiated
-peer's link onto the parent USB controller.  Handling uninstantiated
-peer links belongs in kernel code rather than encoding a Linux
-workaround in the DT binding.
-
-Also, onboard_dev_create_pdevs() ignores post-init-providers and always
-instantiates the lowest-numbered port peer on the primary HCD.  If a DTS
-puts post-init-providers on that peer, fw_devlink_create_devlink() sees
-FWLINK_FLAG_IGNORE and skips creating the device link to the GPIO.
-
-Because gpiolib does not create its own device link, the active
-onboard-usb-dev device then loses probe, suspend/resume
-(onboard_dev_suspend() / onboard_dev_resume()), and unbind ordering
-against the GPIO controller while the other peer's link still dangles.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796913299.gi=
-t.michal.simek@amd.com?part=3D1
+Bart
