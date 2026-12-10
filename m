@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912620;
-	b=mKoZsGj5Bd4RUoVi2r0sudjK6KiIsOML38MUbP7ZIer7R11R/nh/UvbPIIqsxB+ZGm0G
-	 NBgLJdCwmRQQuq38Hynl4Ja3utJPewwLgCUKKNHDB+ZOuWu18K1zoGhZtUWZEk/Uhw9+T
-	 Od/9HQicA8ibNMNb2bw1p3anOJoNQhmwMdNEXKnOc6F8nwXQSUOLG9PUaI1Q1udPdPcP+
-	 LKwfPFvbM0PYGYFdECCo3RRyB7/2kmEcr/Yhd8Z9rCnM7lSHFcANJlA06R+JYNZMWlwkh
-	 nvCbTj1aM7JdG+GbCyMkpDJTYHdYKmrK7BojXf3UYaHJ0O+E2wUWmLTTtp7K9Y2XfSA==
+	t=1796912702;
+	b=LkE1lGSPCAJS7U0vt5Mr64FUV8fDZNtj5BLTIIE43LR/US0oXs0QXgRhCGSRBRtCqzUJ
+	 x/sBn2h0KiIDcTXpLZVlRYFx06lxRxHVMV7mkD/IXSmSv3I3agV972OvicwkNntzH0M33
+	 jRZ0KXTlmC+5A4sD3HTg+rdCRT6nr5s6ALeKeiwlX02e7J9meG+1wliqPRxxRi8SfQdWU
+	 Nj7sPtJw766uFGLHhB7XIFOpxDE+ZVrUtuBSfwgS60Bndp+MV/6jv2hcPtj2LeTLvXM+U
+	 YWWDoX7KJkRe0rAXouLhJAxVCww+7gd8r6N3rfKHZN2mL5/6GMwZ40UmKi5kVmTdy0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912702;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=;
-	b=T/GrxojcUZtPij03uuXal5JvNPKTm04VjL4CTaN5DcK60s/6+x/SC86F2n0gEefh2Wtl
-	 KQlBnzFvz18GQHKSBaGwJjfEObfRr78K7iiwh5d101JbFrTgWiXQl0fv9I7xoHUuJAYsJ
-	 UD/MPuurLukyRO+DgVLqSPYaXMDASUK3dCXJ4kFZhqOIZd0KAQEz66vfeE+kr/PKK/+hf
-	 n68HmZa+rc7ENdSuHlTQenIf2SG9meMFeZdheSxh+GwYUhf1dmx65tdT4TdBUf3TH6BjK
-	 rxoA9L3oyXuyMyC4RslyuY9qGQTL14ISMO0v6+qbvqItnLaKe8czUL/jynAGOMYydJg==
+	bh=bvsrycwcp3ETyUlRd7zLuOGGY1DCsDELMKfPJbRaUoA=;
+	b=DvGMeEfRuoSqPgLMSeRdebeOzrkr4xgoJ2CGcq33UXDYwiXgIbZSqJxTSCn2WTrZ2AiI
+	 OiqB90FhtpI9SByOkbPm6AiAkMTQa3m6pfi7eQCQiKXWZ42H1ZzsGvCvAoPRXRwJhNGUK
+	 3MYFJCtvtRx9MpgFDyYqTp9V6iXP1Y7jiKfWKTUrBVEpUyqxIYy5xRo9IMPkv/5Pb6sul
+	 iOYkd7PqwLN9Sr9LQdPJqyzm4Y2zCtOIStdaidCk8xkFOVeNOie+0PFcj/I0vBU0zoVxu
+	 aj9aJARq3LOzO5av0T/Ba7sHTJELVeVZAwa+5MIotC1LYPAh7JTnVa3bMxz+elaM6YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJj264zV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ8CWblP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86BC606A325;
-	Thu, 10 Dec 2026 14:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED6606A31D;
+	Thu, 10 Dec 2026 14:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJj264zV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD821F00A1B;
-	Thu, 10 Dec 2026 14:23:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ8CWblP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AEA1F0092B;
+	Thu, 10 Dec 2026 14:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912620;
-	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=;
+	s=k20260515; t=1796912702;
+	bh=bvsrycwcp3ETyUlRd7zLuOGGY1DCsDELMKfPJbRaUoA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CJj264zV+hsRivmShK/M4qGzLl72TOUWSIsCOPco7TrwiGxwzuOPUvmCR8u83d0uz
-	 cLUNcErAAyvqd5f2Aj4W+WKf/4BlXTMie0F2MlkZobjP/pQC9m/psj5MCIMcXgag97
-	 i1Wj56p2Gl2EWHAKUFUan/8Nk44GNQLgY/n83DE0YNEHA0EgFB152i0QFzCnbu9LYv
-	 VhFPdPK7sE0nU5EqZEhMZBU0M2jTe984bIZClfWCkaotMyzUaTnIS9xHS6kqlBOk7j
-	 LtIskyQReIYLFFebR4dFJ0LIiJ9sM1BA4wr25qug+npLK6OrgTByF3VCGp945UEUxc
-	 aYa0PNTi2T1AA==
-Date: Thu, 10 Dec 2026 16:23:34 +0200
+	b=kZ8CWblPEY3Rq+1F8SxjCKyuX6V/wbqSjCCPx6q9g1WcK+KI0Qq++3F5nmqfeW2JC
+	 1uVd1vwEhkM0BW2r+Bqx8zISFpRpafAmtJbMr41cJJmYWQyc527NX6dHKtgnwjOfld
+	 HJwux/F7THkhC2xXp4MDCsHtXIZJIzVIv9ABsSU8b/KI7vNRzwFZGy6+H1QDz2fVP3
+	 G1rgds98eY8Rv+tpUf9vfRlNTECjg6ywXPXLb0TVyKARp1g+yYXHQ4aVeGKnWqqr8w
+	 JfWn0o10lnNUZSI3SrxG01IBKbm6CC0o6Ttjgggu1zIemviAQoPGmvPm957WO0qWJe
+	 3wVbq0k49nySA==
+Date: Thu, 10 Dec 2026 16:24:56 +0200
 From: Mika Westerberg <westeri@kernel.org>
 To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
 Cc: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
@@ -55,12 +55,12 @@ Cc: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
 	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
 	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
 	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
- modularize PCIe NHI
-Message-ID: <20261210142334.GC14338@thinkpad>
+Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
+Message-ID: <20261210142456.GD14338@thinkpad>
 References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261209062545.GF210128@black.igk.intel.com>
- <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
+ <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+ <20261209061258.GC210128@black.igk.intel.com>
+ <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,52 +73,48 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
+In-Reply-To: <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
 
 Hi,
 
-On Thu, Dec 10, 2026 at 08:13:03AM +0000, Chunfeng Yun (云春峰) wrote:
+On Thu, Dec 10, 2026 at 07:07:24AM +0000, Chunfeng Yun (云春峰) wrote:
 > Hi,
-> On 三, 2026-12-09 at 07:25 +0100, Mika Westerberg wrote:
+> 
+> On 三, 2026-12-09 at 07:12 +0100, Mika Westerberg wrote:
 > > Hi,
 > > 
-> > On Sat, Dec 05, 2026 at 04:33:25PM +0800, Chunfeng Yun wrote:
+> > On Sat, Dec 05, 2026 at 04:33:34PM +0800, Chunfeng Yun wrote:
+> > > From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 > > > 
-> > > Chunfeng Yun (13):
-> > >   thunderbolt: Fix error handling and unwind paths in nhi_probe()
-> > >   thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
-> > >   thunderbolt: Internalize non-MSI-X interrupt request and work in
-> > > NHI
-> > >     core
-> > >   thunderbolt: Encapsulate router device type checks in switch.c
-> > >   thunderbolt: Move rpm_complete bus walk to domain.c
-> > >   thunderbolt: Consolidate domain and NHI teardown into
-> > > tb_nhi_remove()
-> > >   thunderbolt: Move ICM mailbox functions to icm.c
-> > >   thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
-> > >   thunderbolt: Make nhi->ops optional
-> > >   thunderbolt: Add platform NHI driver
-> > >   thunderbolt: Increase the lane adapter link-up timeout value
-> > >   thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
-> > >     TB_PORT_UP
-> > >   thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
-> > > 
-> > > Konrad Dybcio (1):
-> > >   thunderbolt: Make PCIe NHI support opt-in
+> > >  
+> > > +obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
+> > > +thunderbolt_pci-y := pci.o icm.o
+> > > +
+> > >  thunderbolt-${CONFIG_ACPI} += acpi.o
+> > >  thunderbolt-$(CONFIG_DEBUG_FS) += debugfs.o
+> > >  thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
+> > > diff --git a/drivers/thunderbolt/ctl.c b/drivers/thunderbolt/ctl.c
+> > > index 965988b18608..96717a0a94b1 100644
+> > > --- a/drivers/thunderbolt/ctl.c
+> > > +++ b/drivers/thunderbolt/ctl.c
+> > > @@ -9,7 +9,6 @@
+> > >  #include <linux/crc32.h>
+> > >  #include <linux/delay.h>
+> > >  #include <linux/slab.h>
+> > > -#include <linux/pci.h>
+> > >  #include <linux/dmapool.h>
+> > >  #include <linux/workqueue.h>
+> > >  
+> > > @@ -96,6 +95,7 @@ struct tb_cfg_request *tb_cfg_request_alloc(void)
+> > >  
+> > >  	return req;
+> > >  }
+> > > +EXPORT_SYMBOL_GPL(tb_cfg_request_alloc);
 > > 
-> > This is great material in general. There were points, I sent reply
-> > for them
-> > separately.
-> > 
-> > I think the patch 1 and then the last 3 can be taken already through
-> > my
-> > next tree as they should be independent on the rest of the series and
-> > should be useful for others. Let me know what you think.
-> 
-> That sounds great to me! Please go ahead and take patch 1 and the last
-> 3 patches through your next tree.
+> > I think I commented this last time but we should not need to expose
+> > these
+> > to the glue code at all.
+> I find it is called by icm_request().
 
-I now applied patches 1, 12, 13 and 14 to my thunderbolt.git/next. I
-dropped both Fixes tags. The first one is on probe error path that is
-not something regular user is expected to experience, and to the
-WARN_ON() I don't think it deserves it at all.
+Right, I missed that we have icm_request() using the control channel as
+well. You can ignore this comment then.
