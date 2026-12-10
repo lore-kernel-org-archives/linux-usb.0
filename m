@@ -1,47 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932253;
-	b=H7emIUgr1Gb80aXF7VE+uXTjPmoxSF1/ge+GtIAS7e23joLvNSsLEaj+MYPviFVHos6F
-	 Zg9pWkocWFGoIRV6Cd5dBjFmWcBYcngFoNvwwaBgjjKXyiYpTxILOFd2HJWrFecNTEVmG
-	 B6Qr4XvMszoBkgIUnBMxQwfmVvzbAkWaGUs52GTEix87non8RdC5UoKzTjAt8GZRmBw8V
-	 vxFb4tYr5xeVOjFGIB55WY2oiSPI1y1o2UsVOGbwyGqpunKjroCFZh1TF4A/pXBHLPYaH
-	 1MQdLu9/jit1323zpc219GyzALqyuFdq/YBlFtIJCYFyFL8GKtXvRFE0vk7WILeDt9g==
+	t=1796933424;
+	b=HWkFCMakGyftnmhXjw+nlOiHKXa+IKLAhwv3nl0nHUyg3oPdsVg4qFP7dk7CKSaIrSfC
+	 2XxU/7WjXjIj1RcA3B3qQ1sjOljslpqCpTwVc58kbDRXkVByRg4uuSOceneWM79caeGVV
+	 Jdxj7cQB/J9HCjU9iMPLmrZapUNyDrahNFmqglunlfxNirfCN8d/ORpt62qlVqIH+3pft
+	 Fquris9LaflyEwYw+1qdD9AdcKQKyASM9ip6RwoqAIozBlyyWvD7BKSzw1VRnQjfi2hZh
+	 tKnPkQ6gVcYMR0G5JN8njKx2yiqdiKolz50l60FPuvKDaRoYc5ApS+0OQ72eBRxEqwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932253;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6BqAbcwoGUXhNrrm055PBcYluGBzYq0A3kMRIRi0aqk=;
-	b=PNVxQHQmvGRUPCnEFPye2y3+Kvyy+9h+L9wpMg6quBjzBfjMRF0thM9zK7Ns684Y0Ey7
-	 0VGChH4R8gX+u42uMa2Mtg1egwbl5X2raNLztjDR0vrM8E8xeR52bekm8ykAzUoLGLT2z
-	 0S+ysyS2aRgnBWVC1lO+W4us1aT033FAemVjS4hN4Kvi/hrtVQB0mNYfonwur3vaKof7b
-	 jfjCy+wuM9XANJeHPkX4hEO3MRUz7RPhsYhGIedPP3ggQKSNvqKqkPu7r18lX3MR8VSJG
-	 MaEnTG1LXpNTCHiWX/j8R647/tKXDCmShZrLh1VbUqrj0ODaKJm6UbEGtAxlBidUpqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933424;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ur0wK4jIjrm+SZ3Cc9d8DyUr9jbYqjZr6yKwFJk5GN8=;
+	b=BZnXuc5lSIPlOEBOy9vm4PuofW4EDJhvXaiiGNIccRyI90Ymsappgo65+nyZS3MzbTDC
+	 r4RE0VhpPB6JtsGNiHsVKBgy0/cQ7ZpqmdwfjM7rH9bR2JXD+7KaN50wxkhX0DX1Ienm0
+	 aU4r5CUBwzNj8UIT+DD8pBVatLRkuRqxDCwjUr9lmtmPtkG1Qllv2z+oN0Guu1Pbq4mYY
+	 j6eUHzr95R/+ycosQLsH6dDsgagRuIvkDIMCTiI1HcOgaOTLjMVvGxDYIGPCkdvgdQQ/1
+	 S/4LIff4oOAqwkAuYxV0F7HlE4jpCERxgbP/LWaYShIaTBaoWRrOW3mAOZ3rSXBlZ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvNNiXtp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995F7606A31A;
-	Thu, 10 Dec 2026 19:50:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B90606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 20:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B90606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvNNiXtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E252F1F0092B;
-	Thu, 10 Dec 2026 19:50:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932253;
-	bh=6BqAbcwoGUXhNrrm055PBcYluGBzYq0A3kMRIRi0aqk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jvNNiXtpW4SRcQSWVSfnXeN9b5ZUJOcLBLShuZu2nfnfOsuUSu0Y1SpY2ZQOpPLbA
-	 6KsdbBdygajWI2KzKw8XBFHSkt5qUwCulkXISrq7iNASGMkemTcEw2D+xQCwldaaTq
-	 pMqrQRpIyzcmXcYXOHGeHhypfkuoaWDquK7AY3dBtmaVPj582FSn4e8EcOxlbcCN25
-	 JhxguRFTjWdnuVRGaO6d94rkX9B9eg3nC7DUxmekWDwQuH6+oWBqLOBbyOBG05bP0N
-	 jqwnDlHwExFUuSIr7MZeMuNEADmeGv7kQVP4wEw+4rWJZ2Fhl8B3BuKKF5XXybX6z+
-	 YIZa0WwMxSLyg==
-Message-ID: <291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
-Date: Thu, 10 Dec 2026 13:50:52 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ
+DKIM-Signature: a=rsa-sha256; b=PaUueVaQ9uBoi6edKoiljGC6GiJxqpD/pNs2ZQpo6q6h9YyEM5hZlDubh4MFT9lZZW2G5C+8Lcs10+oP0GZJyEc4wiNc4fHW3uqgv6aqkwepGCyGdhuCc2OgWfkgWAuO8w6Ef9rNP2f468ab05KNtI0SL1UrpVawXNNM8AGApwqlrt6ZEQ2nFoaZxqUO4Q/aJseLTc49LMSui3nEWdBWnihmfOVYytlU/hMuCCab2PL/adC4XAkBf3sMnlbR3wVG55lRHbIcZ8s0SRS+eumS6oADQfhFFbJ2MM3wdncPS3+qIGujpIaD5bQcn6ABag5cFGTODTuEJ0fM9XGzmYGwAA==; s=purelymail2; d=purelymail.com; v=1; bh=ZhDI3K9h0TIKZRW5m8ZasqDxAyBGSXVWNBsMplkwgkE=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: linux-usb@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -718217786;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 10 Dec 2026 20:09:53 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xbkSd-000000001nK-2Ehm;
+	Thu, 10 Dec 2026 21:09:51 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
+ Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
+ <lains@riseup.net>,  Bastien
+ Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
+ Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
+  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,  "Mario Limonciello (AMD)"
+ <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
+  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
+  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
+  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+In-Reply-To: <2026-12-10-1-daily-reply-0008@kernel.org> (Sasha Levin's message
+	of "Thu, 10 Dec 2026 13:40:32 -0500")
+References: <87tsklwiek.fsf@dell.be.48ers.dk>
+	<2026-12-10-1-daily-reply-0008@kernel.org>
+Date: Thu, 10 Dec 2026 21:09:51 +0100
+Message-ID: <875wx05240.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,123 +75,26 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Content-Language: en-US
-To: Michal Pecio <michal.pecio@gmail.com>,
- Philipp Plocke <philipp.plocke@delta4.net>
-Cc: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
- linux-usb@vger.kernel.org, rishabh.jain1198@gmail.com,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
- <20261210204623.0092a2a2.michal.pecio@gmail.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261210204623.0092a2a2.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/10/26 13:46, Michal Pecio wrote:
-> Hi,
-> 
-> On Wed, 9 Dec 2026 21:39:43 +0100, Philipp Plocke wrote:
->> Hi,
->>
->> since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
->>
->> ownership", v7.4-rc4, backported to the stable trees, e.g. 6.12.120
->>
->> as 1ea683080998), "poweroff" on an AMD B550/Cezanne machine no longer
->>
->> powers off: after the shutdown completes, the machine resets and
->>
->> boots again, without any wake event.
-> 
-> Not sure what you mean by this, the whole thing looks like potentially
-> a spurious wakeup problem, doesn't it?
+>>>>> "Sasha" == Sasha Levin <sashal@kernel.org> writes:
 
-You might even see in the next boot a message confirming the reset 
-reason with this.
+Hi,
 
-# sudo dmesg | grep "Previous system reset reason"
+ >> Any ideas?
 
-> 
->> Hardware:
->>
->> - Board: ASUS TUF GAMING B550-PLUS Rev X.0x, no BMC
->>
->> - BIOS: American Megatrends Inc. (AMI), version 3621, 01/13/2025
->>
->> - CPU: AMD Ryzen 7 5700G (Cezanne, 8C/16T)
->>
->> - xHCI controllers: PCI 01:00.0 [1022:43ee], 06:00.3 and 06:00.4
->>
->> [1022:1639]
->>
->> Results (headless KVM host, all guests stopped; self-built kernels
->>
->> use the Debian 6.12.121 config with olddefconfig):
->>
->> - v6.12.119: powers off cleanly, host stays off
->>
->> - v6.12.120: resets instead of powering off, boots again
->>
->> - v6.12.120 with 1ea683080998 reverted: clean power-off, 2/2 runs
->>
->> - v7.4-rc6 (mainline, self-built): affected, resets
->>
->> - unbinding all three xHCI controllers from xhci_hcd via sysfs
->>
->> before "poweroff": clean power-off, host stays off
-> 
-> Isn't it enough to unbind only some (or one) of them?
-> Isn't it enough to disable wakeup on the affected controller(s)?
-> 
->    echo disabled > /sys/bus/pci/devices/0000:xx:00.0/power/wakeup
-> 
-> Or do they actually need to be halted to trigger this bug?
-> 
-> Also, if reverting 555040535119 or its backports helps, I suppose we
-> could try clearing the OS_OWNED bit in xhci_shutdown() - see below.
-> 
+ > On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
+ > The June backport of
+ > 2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
+ > went in first and kept the memset() of short reports. Then the October
+ > backport of
+ > 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
+ > (6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
+ > reject again. So hid_report_raw_event() on those trees drops short
+ > reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
+ > are seeing.
 
-The below matches exactly what I would think makes sense too for this 
-problem, thanks.
+Ahh yes, that makes sense - Thanks!
 
-> Regards,
-> Michal
-> 
-> ---
-> 
-> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-> index 2bc9f71effb6..19531c2c4bd6 100644
-> --- a/drivers/usb/host/xhci.c
-> +++ b/drivers/usb/host/xhci.c
-> @@ -749,6 +749,8 @@ EXPORT_SYMBOL_GPL(xhci_stop);
->   void xhci_shutdown(struct usb_hcd *hcd)
->   {
->   	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
-> +	void __iomem *base = &xhci->cap_regs->hc_capbase;
-> +	int ext_cap_offset;
->   
->   	if (xhci->quirks & XHCI_SPURIOUS_REBOOT)
->   		usb_disable_xhci_ports(to_pci_dev(hcd->self.sysdev));
-> @@ -777,6 +779,17 @@ void xhci_shutdown(struct usb_hcd *hcd)
->   
->   	spin_unlock_irq(&xhci->lock);
->   
-> +	ext_cap_offset = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_LEGACY);
-> +	if (ext_cap_offset) {
-> +		int val;
-> +
-> +		val = readl(base + ext_cap_offset);
-> +		xhci_info(xhci, "USBLEGSUP %08x\n", val);
-> +		writel(val & ~XHCI_HC_OS_OWNED, base + ext_cap_offset);
-> +		val = readl(base + ext_cap_offset);
-> +		xhci_info(xhci, "USBLEGSUP %08x\n", val);
-> +	}
-> +
->   	xhci_dbg_trace(xhci, trace_xhci_dbg_init,
->   			"xhci_shutdown completed - status = %x",
->   			readl(&xhci->op_regs->status));
-
+-- 
+Bye, Peter Korsgaard
