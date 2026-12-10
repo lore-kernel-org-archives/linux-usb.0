@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891502;
-	b=rJJ3nfwAyTmgu0gZg8y0GpPyyIrc5DwZpSrIgskIRVDzRZecpe/W1uZURis9uLivgQYE
-	 CA2zrsi4sCcfPTo6FBdWt1lv6iCIo8P5+2L+ExLrvg7FjF09SIzh2aXhbRNiIP5XUw5Kg
-	 gggsym2Z+Ci6erBfeNKFzf08F3AaGgkZzaG1ge6RzdBTzWN84tP8UGA6VQpvk3nzDdlzk
-	 nJ0QEH8aP+CEnjKDfLF4hKQOW6nr9TRJ/5jF2kiaFYkaHQINxmKmldoLhqqdODkC2QwIx
-	 wjl56uh6DoG93LCDykIUqk2oigKfrS7pmlOU94F41lW+iB0hVzNmhqgGkaRuXyi8rKw==
+	t=1796891593;
+	b=ZPn4TzbkVPxAWnmcQsWAp6VlqfBGF+tnkr7dxk/P+E7f6kFxr6sZpZ+mAOuvSUAjJ4XI
+	 /DlOsnIiPDnFpAzzyQ1zcq+zQDyyS4djtTjZLLw7meoak5hGp0pBp5k0VtveXysPy+c6n
+	 TscjbCopHOZG/iRNiy7rg/qcYjny0egX3yxvkBX3QiPnmgnXnTNWMxp0M5UdkmYjIqMDH
+	 fkKpwVA7U7G2SYl8eNfu70YrX7VQgLyMtE9SuXKU3Y9zvsrkHwPtRvC0KsyYoNT2zLCvb
+	 tO+ybKXYERh/8ssKDrQ0wponGjRdPhz6kxz1BBmxBZ6bltQARcOa/P3aaiFCuJ8/KCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891502;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=RH36KhHc9qSjPs++bgCtKUH6bUBtOiprhlTi/0TYeF0=;
-	b=Iitc1pju5PdlbIZNTODzc9REb0U1YgovSBPf3l4fag4KTc7VSjOW6kNl5daGiJUDgpJv
-	 bv4GDhCZrTRtQJLyDoWlU7bNXKb9rTx7D4DAgz5kEa+UXABcWTdiG52K4E7gZTeUN2913
-	 4WIysfHR6EfV4jLo59QOI5IdsIIrNUgTAlguTUnIDU7FcjuyRqvMptH66jOCmXta1xg4k
-	 xozmbsqm2pRU0AG+zL09LWpgXG/gkUixwad+eJL7hv25PHAtbIffoWHA0iRsbRYKRSIT5
-	 c958/pubGmyeiH2y4WFsiIURncKXdCevxbSttZNYnObGrV98YhoF/V13GORZ4jAB9Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891593;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4Yf5IAGpwDY6WoWRNXbzOF9fBjwVkoKTRCiGbSW5W7I=;
+	b=Jjmrmir6bQR4fVDS2fV6/HBMVjp7683FLG37aCZg61ULl7u9AWApMRTyEPxGJlfITQbM
+	 Lqxuq31fREDmzTC4QQgElr9GbFjRsZ0MarMh+cdldtl7jlDJe8/S2f/joLp+z7JjV7eaW
+	 KtABzGkAEDs+Ay71fa64w2qzPAzSaTdEBU2FvaEYHGbusLI2T5dg1C2M8BDdkxJbWheQ+
+	 rbJplPONCXV5AABXWNQ5U6tOeawRMNUSmMhjEwbHT+9fZxocV1f9cz0oIIF3ZcFfcPf7R
+	 9fbzRcpWfuwPGzd+X0LT+F94BYpkxVS6bt9PXPL5vR33cjNP58HmRraUFP1Pl/4dFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ID+owkLz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B48A606A335
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 08:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B48A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E0A606A327;
+	Thu, 10 Dec 2026 08:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk
-DKIM-Signature: a=rsa-sha256; b=x1ztbRVk8p3md8h6/L2F4NHqwkoBKuj8Rx9NJeKP0Ha8+GbNIERxNSM+dn9nMf7YkTku7aRjbHfGJHQl0RcUNO7MTLaH99tFMcRalH+p1ogTbRC7LNfzzV90fQWAyDCu1Zrih55kQYhEgMJevCezYs/LaGuttKJ59Ga0I9j1p5HBGUVJKttkgGmRnkHwO7exI12iwEpdVGJ5m1ySAoOOvm6KLGfVGalUlKpvLRuP+Juds9Er6JVSD1I343T1J6GmP8rj1mqZ6mSPBFQ/ljouaE9yMj7KMzzn85jvnEHTyLlFNY4kewjT/oS3BFAATywGHpog5a1h8yLShKKXPSGKZw==; s=purelymail2; d=purelymail.com; v=1; bh=f+VWjPC3eyzVse3QdihbXu/92XRQe/PMBEypdwrbVMs=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-usb@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1007661824;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 08:31:08 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbZYR-00000002icK-14oS;
-	Thu, 10 Dec 2026 09:31:07 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>,  Benjamin Tissoires
- <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?= <lains@riseup.net>,
-  Bastien Nocera
- <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason Gerecke
- <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,  Johan
- Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  Sasha Levin
- <sashal@kernel.org>,  "Mario Limonciello (AMD)" <superm1@kernel.org>,
-  Kwok Kin Ming <kenkinming2002@gmail.com>,  linux-input@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-usb@vger.kernel.org,
-  greybus-dev@lists.linaro.org,  linux-staging@lists.linux.dev,
-  bpf@vger.kernel.org,  stable@vger.kernel.org,  Jiri Kosina
- <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <20260601083642.908433-3-lee@kernel.org> (Lee Jones's message of
-	"Mon, 1 Jun 2026 09:36:11 +0100")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-Date: Thu, 10 Dec 2026 09:31:07 +0100
-Message-ID: <877bhhy1tg.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ID+owkLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607E71F0092B;
+	Thu, 10 Dec 2026 08:33:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891593;
+	bh=4Yf5IAGpwDY6WoWRNXbzOF9fBjwVkoKTRCiGbSW5W7I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ID+owkLzJoHqkJ74bjXe0sXUDnquWSdiZLfDNVz0zzxK4v8/086NSHPSiXguajP/J
+	 f7G9f04cmK7KzK8vKStPObYgPxqg5m6Un+LqNcxvtJQQwzK5ffCZeGkNdCkC+2sth0
+	 FxhQ5CYWQkk7sDVf84JEDbO0P1sv36iCRQyUn4ra4f+jbIKab8hSJRc2IppiDjKgOw
+	 cu5PyyTzy3gvO1ghlutJ7q5B1Iae/o5UtKHDLtbByhG5LSDGijQ+cycG6tNgy7tWq+
+	 oJkluUew9txkXo+KWOxAUkNcwv/wo/i0oZj3yRbzAE0e2ppWU/IHBQfz/UVS5Pnycj
+	 6+1Y2Tju5ChrQ==
+Date: Thu, 10 Dec 2026 09:33:09 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Mathias Nyman <mathias.nyman@intel.com>, kernel@collabora.com, 
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: usb: mtu3: Add support for MT8189 SoC
+Message-ID: <20261210-fine-mutant-stoat-7e0cfe@quoll>
+References: <20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com>
+ <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,37 +62,16 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
 
->>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+On Thu, Dec 03, 2026 at 02:37:24PM +0100, Louis-Alexis Eyraud wrote:
+> Of the five USB controllers present on the MediaTek MT8189 SoC, only
+> one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
 
- > From: Benjamin Tissoires <bentiss@kernel.org>
- > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+Mention the fix for enum, please.
 
- > hid_input_report() is used in too many places to have a commit that
- > doesn't cross subsystem borders. Instead of changing the API, introduce
- > a new one when things matters in the transport layers:
- > - usbhid
- > - i2chid
+Best regards,
+Krzysztof
 
- > This effectively revert to the old behavior for those two transport
- > layers.
-
- > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
- > bogus memset()")
- > Cc: stable@vger.kernel.org
- > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
- > Signed-off-by: Jiri Kosina <jkosina@suse.com>
- > Signed-off-by: Sasha Levin <sashal@kernel.org>
- > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
- > Signed-off-by: Lee Jones <lee@kernel.org>
-
-What happened to this? I do not see it in linux-6.12.y yet, and without
-this USB HID devices sending reports shorter than their report
-descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
-potential OOB by removing bogus memset()") was backported (in v6.12.114).
-
-Same for linux-6.6.y since v6.6.160.
-
--- 
-Bye, Peter Korsgaard
