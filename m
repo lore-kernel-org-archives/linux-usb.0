@@ -1,73 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895852;
-	b=B5NJEtBFrRAy8gxoBqurKH87dwgRX0ehAyCkuwyjEqZfiVm/bFGnoS4oIcxyNtqyTODR
-	 acahnGRKy2wAAfnl5ropwXOXI2aj+D3z3FTyTjPk2vKEzTaIIIho6P9Qe/LlgBDa6J47P
-	 ExaM4KBn+m05a+5qOBBA905JzHy0hdoXWvgAIQMcfjAuWfTCNzlkO2yO+B1iedcxt0jAX
-	 ASH7S9Kx+tO2tLFU80GQM0Ww/WAZAw2Ia/Up9CBy1pMaDwsmNZaH4pxWgWQJ0WXiofm8k
-	 Vt0SdqSklCqiew7Hgd4mfArP6bTQcWhjasLvOHinH1iTrhuMyFb8q+1TfGCw74fzIXA==
+	t=1796896107;
+	b=sPx2opyaqoLTrv0MJHZJJb4mWk4ZKPpPvN9L6M4ebRn5BL+Y51/5Sl2Ap70/Bdd4grAf
+	 9kQZsaof4yEwYdkfBApjJvZ6C44ATD53y7CszITGv5d00uJAFSKiIvNDKJiwHQyL8vNb4
+	 L8bzQGC2jjJD4zUkt8nP8xoQNnmEsqtX8AsVIcQKkfaju6w9gmg4uynbReAy5a1XGdFRg
+	 hD6YnFoDMjcrlaOIVYAsT7pULyMO8vRE91elJs3yc3tIKnsF7kHuu7aC4IDJy7hBJrhBC
+	 LRTW07EHNQcZLONRYINJ0HtTH/BKl53Gvvkgw6qidH4zqkHhEhluYCnA6yhLz6U7OEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895852;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=EcnuvgMLulO7P1z79e7zh3Y0NZZPvVYwvg0BvVh8BpI=;
-	b=ohvu88qLH6bhm0znc6xORaPKdoPRoLBonZYh+PF+LUuqTl79dJNisQ3cPlfKBimkdb8V
-	 7MrGG3BzlsBS8Ec0hIGFTDcmrpM6sd0mBT54oRqRPPey7ZpUvrA69aiG4oM8gwPFia+jo
-	 ntQfTKqspKNj5grkN3uJzSJl26NxiP2zHLwQfPubeOaAUEh/zBkl6asqzponQaT1bsKP4
-	 kLmHASCUzytX/nlZhyMrH3A3OXpET8Q5Qu841BjJRNHL8qJjgxajLg5Zf6eSuV1EMe8K1
-	 JpoJJknzd4madkMinoBaJVKJz/TsVXKZOcz6mynLWzXnsNPWaMXTw2R5VrG7h0rqRRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896107;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=26UE0dT/eFmnqki0pY+ChrwffQP/VWuDt9hZP4GbMSs=;
+	b=TpUmz4cbKGBTvCMlEKc2KTnYp8HHhlX2huRWsPEBoclwkIuRdqDL/O/bMl6EQcv/tRpr
+	 mrIfG3d4HeHPf0D8sNfISoxXigebmYjiR8OIOEkRqhQ1oTCMTilfaxG9ponA+ZkQGg9FV
+	 sGZZo50XlHLTHTigKuA0Uwgx5dUPzu76Gn9e+9tuRPTtFSx/x0iXe9z8enFGZ9le8tNcp
+	 h0HRnbMrvW6UKDYC7BMg9TkBfsXqgbV4JdSRJ8zkc36TxRbffTrqLUaUMXpqNX9gW9Bko
+	 LjzuMrxu11EYDjtq06OGNEB2wboO0pzKoDJL1eKZ5d2e3STAbldWP5AQGeDu2zRBZZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Sb8aWZCy;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F3D606A32D
-	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 09:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F3D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED1E606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 09:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED1E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS
-DKIM-Signature: a=rsa-sha256; b=Jzv89TtSdO/zomfqYNuzHu4gLeTZZktrVAwLOXtg0JpfQiAoawY/2ymR3B0aC/vqDZ8XpP63MJ8Dqnym2T03A4Q7ScQeatROsox8Y+DzexyfhcbQb8I+xUG1cW4Nvazf5gvl5C7JtYKrrj0MFf2IM1UwvBLHhsU0ElWEhXy6uy6XfpkAQkmG4GGiAQtbOwwPWq/FiMJOSeLxGnajla2KQBH/8iS4aBRMbgO4rruaCMPYHGbYi0H8jZoaT1f8SS1jIOTO89d89EmG1lKMa/XH+Nti9VYpJ3uEU5xCruE+f2NgVbKgWk95wy+1FVkuHVpQJhRa6sNG1B3kABQmgcZpEQ==; s=purelymail2; d=purelymail.com; v=1; bh=Skp2ICEkadYGaKHMedEj4v6xV9sfMCh5XUJ4ZjmaQAU=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-usb@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1113601586;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 09:42:44 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbafj-00000002nrt-1Pwq;
-	Thu, 10 Dec 2026 10:42:43 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
- Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
- <lains@riseup.net>,  Bastien
- Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
- Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
-  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Sasha
- Levin <sashal@kernel.org>,  "Mario Limonciello (AMD)"
- <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
-  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
-  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
-  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <2026121009-landfall-pronounce-be9d@gregkh> (Greg Kroah-Hartman's
-	message of "Thu, 10 Dec 2026 09:54:20 +0100")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-	<877bhhy1tg.fsf@dell.be.48ers.dk>
-	<2026121009-landfall-pronounce-be9d@gregkh>
-Date: Thu, 10 Dec 2026 10:42:43 +0100
-Message-ID: <87zeudwjxo.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Sb8aWZCy
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491846221ffso1795618f8f.3
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 01:48:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796896105; x=1797500905; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=26UE0dT/eFmnqki0pY+ChrwffQP/VWuDt9hZP4GbMSs=;
+        b=Sb8aWZCybpYI0z/CwtfSU292PQ0PlhUZVWahjBrkqvGSzWSY9yvtqgnnyXQ859x2il
+         3WQNscY5HR60q2k9MXVkML+jtcN21kFiNRgpa9xtGxtC0Jbi+QAMuJnCxofoOc/1ndTT
+         c3Eixy93njJJv+McfsnR40a2vySJc3DYusG0FxKvspkrt/kQwXIeqxX/7qxmk6R8MpK1
+         8mmJlJpBfLrJh92uKKMp9dRnIDEcHMV7rzGuKaItEx4+KQ0NCXEAsTATn3jgi2cA1TWP
+         LJy4KJ39/o5bqpHriQSGWo7nSjmMnlxVntnHwvU874RIz1ie9l8rDfo4T1f+vqgKbrRp
+         MXVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796896105; x=1797500905;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=26UE0dT/eFmnqki0pY+ChrwffQP/VWuDt9hZP4GbMSs=;
+        b=ZisG/lgr4SxvdJHmGgwcU3wbDTFk7OxINjGxxztEFmLNMi3jI31qHyf7S3RN45T5e6
+         Z25isPWVQSAGAdjJacvoGJwm7xeNvHCA/pfgmudrzmsumERwbw0Ib9AtQEn2U+DYDiaj
+         ohcJIaxeu5E9LM7ofm95araS0ijpfe6cmb6IqdaqdwXl+TfnZLFVcV9gtU9rw5XmFzW5
+         OPFSFRX0x9B+Im5nLs/PdRoksw686Pbr3PHIbG2eLiy3pY7ey/WUQkZu3/sYCWYxrkHe
+         f/ePP7ggmAHuoVF1xYxFHaOO+XYdakgghFFdAzzw00sFuhpOoiC2ycLad+Y+qd/LmCA4
+         vNxw==
+X-Forwarded-Encrypted: i=1; AL+hErGGqyuVbxfr+cwbXfW/S01A2wA+ShMzzOivTCplhljk6PkdJbad6+K72Ls5Ju4kO0ZglRx1GX7bDDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZMVrHilYTz6S7RhvO6A+9Ey0AQOu0/+41x+qhW+drBRB0yp+i
+	24Wcv1RMqRVMEIY7L/H+W/aRKEqNPUzDNsJArn+xKLvv0rrybEyzMWNF2OoK3uN7dmzQBRr6Lo6
+	KEGOt
+X-Gm-Gg: AZFdTZeTkNc4esY2kFGHVo9r8CEvYucjj8d9l1fAeTTWrCA8M89FA2UoxTpHy9NdoZo
+	iEihBZFfQOTlDmbquX6FJU8Hoi579Bh4P9UZ0TomHLdtBC9jn/QDGsP/CBkXbQI0Fv4wUiEszA4
+	sbJTXuhYWu42Vkw1xwRykdE1nY6OUXY9T87NL2aoY2Y5K0dTFTS5WqFS6Fqk3pSvsijYPDMY13E
+	v5K9rH2PP6gFJlogVkNtxz9LMvdJgZwDGRzlvq6RVvAM72s8jTsb/PVfn7LPhN1ghIaf6UEeY8K
+	8wjoLU/2REdAHKhKkAFFOEwDHuHApRXMKt7vxyF5ZUswWb0zsmcZeIgswTA3JWr5PGMFfINA/vd
+	pgd7R3HEiJPaSQcCoVxfM4XqacgEFanIA4yGnVaJqrhB7sZJTjTknpHSgdTX4cGIWKv2orQXN1A
+	yEWTVvQOfKzvu3sS8mB3a2VoijlM5vPAWlMi9xaZyfJLgKIsXoLr9zO6HMTOnWWa8WboAQycTSe
+	0/72fw156xmGWOhw2z7MrU9MvIU0RmvwBNVVX3FonoF4AL07vl8dhf2OQq4oHMcjtXzatOCmZwo
+	DX67ficdJI6c91OCe6Jy2wgQT+Ku/3Sky1+IN5/Hq1ICJV5inesiuCf0AMBkVKz8tHAunw==
+X-Received: by 2002:a05:6000:2999:10b0:4b7:8363:682 with SMTP id ffacd0b85a97d-4e04adeb2a8mr7100003f8f.16.1796896104996;
+        Thu, 10 Dec 2026 01:48:24 -0800 (PST)
+Received: from ?IPV6:2001:a61:139f:7d01:401d:742:6d71:beab? ([2001:a61:139f:7d01:401d:742:6d71:beab])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0286718easm12115731f8f.29.2026.12.10.01.48.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 01:48:24 -0800 (PST)
+Message-ID: <adc4a3f4-c96d-41c9-8261-738d3c7e6701@suse.com>
+Date: Thu, 10 Dec 2026 10:48:24 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,34 +91,26 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Luca Cecchi <luca.cecchi.info@gmail.com>,
+ USB list <linux-usb@vger.kernel.org>
+From: Oliver Neukum <oneukum@suse.com>
+Subject: lost patch series for US_FL_QDEPTH_075 quirk
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
->>>>> "Greg" == Greg Kroah-Hartman <gregkh@linuxfoundation.org> writes:
+Hi Greg,
 
- Hi,
- 
- >> What happened to this? I do not see it in linux-6.12.y yet, and without
- >> this USB HID devices sending reports shorter than their report
- >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
- >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
- >> 
- >> Same for linux-6.6.y since v6.6.160.
+could you pick the patch series referenced here:
 
- > This commit is in the 5.10.273 5.15.224 6.1.191 6.6.160 6.12.93 6.18.33
- > 7.0.10 7.1 releases.  Odd that there are two git ids in it so did our
- > scripts get confused somehow?
+https://lore.kernel.org/linux-usb/20261009081225.304319-1-luca.cecchi.info@gmail.com/
 
-Ups, sorry about the noise. I looked by hand, and got confused by the
-fact that this commit was backported earlier (v6.12.93) than the commit
-it claims to fix (6.12.114).
+respectively indicate what is missing? The quirk it introduces
+is quite important because we do not want to disable UAS
+for devices that only need the queue reduced.
 
-I'll have to dig a bit further to figure out what the issue is then. I
-see that short HID reports are now dropped with:
+	Regards
+		Oliver
 
-hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
-
-On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-based).
-
--- 
-Bye, Peter Korsgaard
