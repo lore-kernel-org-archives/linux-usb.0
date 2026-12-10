@@ -1,82 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916744;
-	b=rBJCA9Fl+/SpxE2NENcdhaLmih2iu93gRYGE6+SoGpptr80ZGOjujE+DAWuJAVubhP3p
-	 bypyVn0cWgnASBwfImHlDo+avo/k5nMsWEszuaTb4AUZqKfO/5NvVLqv4JEC5LPn2h9kP
-	 ejRZJWW7JqiGgaKcAEEnPRfILtXTAfXtEDocB2TPUME1Uizn/OwWdHNN1AmjXsnj3oqSZ
-	 hgG/tTBI9fDX36OtXBLjjSU2ok0Dx1fI2SkVSnTIHzunig0AS7Bsf2HX6i8N1QuP/VaFx
-	 XtlU5Nbq6/40IR9dQA3fMsA5PS9i1cIM9GYQnQ17I23KiukROMeBZP8DZ1sJ6BbbbDQ==
+	t=1796917333;
+	b=k914bz5DG41rTYW9NKsq+TN1Rrlm+3xSpEWF3XPFLDiS8vl9LF5DZeR5sceDaLnn14aj
+	 Jc92/8LD0exB1fa0ld1Y5lGfcjVjL4blam5UQhzIXbxJ02SebD+zycCyFGrZP9CuXBjGH
+	 MdPpagIe7mcPWOIUQuYr7bl8cp56wTUO/GhiCITg6fYiycVq9E7xJs61kqox7wuC82g7i
+	 Uk7FTYT3VFAoXO/xAXCLpjvj/RsMyADf2/R3S2NLpeQpek9UjekvQ69bOykVT99po0CHR
+	 3YI4uMnUaGklUpMnikkopMJ3yHS2gUZiaJDELobQ4WtYJ6B+4waaELi8VvdREdr6tMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
-	b=yagjqPrxjbVBotW4dZ1U9mNEoDD2LmFPm8u84rWJV4yxbkW3IEf+ISbrYVpGgyh9Oz+e
-	 JDsEEi0GFd/DK8biDnAWockZcfqF0LvtVwIZqchGoVCPyTwf7rhfj4StaRaLSI3k7wrVY
-	 QrFFV8GSZNxuzNWBA4IjgbaPGclykXhMAeWLJDkfRl9shiBNaPfSJh3ALVRS3v9iNp7MP
-	 KRI2PjwbeUv516fVWpXW57gT2hsgag0S4YOZnChafADGiItkYL7I41SKADjuFCa2aebij
-	 smESrqI84QzWKCYhPPzl3enMKvupvhb1O2+nfxbLtDib/V5qkpHleESm7K+wZpceYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pGNjIAE4MeltHiNuZg2cJcqgzNVQKntu1zMScGf2vLQ=;
+	b=reJWU2hf2qOvwqIp9oQmGRak0OIGSI80nVKmy2/175H1k6N+sVTwIpUZrfQ5W4XYDhUs
+	 cIbHWDtkJFJxP1WAi/Daj7yuy5CXb/gMInBMhLLxA/HnIcm9oRFYVc1s0n75Q+lY7yAYR
+	 oN07PbuoQxDfAa1/LUOX2Win3QMzGCf67XVHfaG121NY95o7M7xda32lBAe5W04zVpO6/
+	 rFfLL+SE0vrVWEvfStdbUANtWDyTuU1n/xbOTQLg+l37ZgDEt3y9FMozqoyxr8BDnykGf
+	 cGniKoeEsW0TeaMm6QpMHl/iZ/RgHVh3z3w3+Ii9qKtLxfjMJL7tbr8b62aTFTCAUQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbPj7bJ0;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C60606A31D;
-	Thu, 10 Dec 2026 15:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D20606A329
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 15:42:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D20606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D29A1F00936;
-	Thu, 10 Dec 2026 15:32:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916743;
-	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D9aTlfYI8zYuxc2m/czH4kLvyp/L0p1u9I1L8gEaYZmTqn5aqH+kkr5iWAeLKUxxa
-	 +eIYv+AuFa5Ph2ImsS1oF6Jxjm66SSw+RHwSE5KlRIHG2f+L6apOUIry7504YXB879
-	 gVT0G3ZAHnaXwhJ1HMwjHrX/Xb68eumok6zij8Vs9fBjhYzE1eSC5UD0PV7BPDc2re
-	 4ZFPUsb8FN8yXWa3QH1bH5KCJ/LD1g/+yIe5CF+5fKBMdMbT8l2NkQE9/kpHLxNdU5
-	 i6j5NtxJAZNzi3lgDFO5jYC4ZyNihDHzP0dW+ASDE8YXagBue+M//1vybrY1UdTZe7
-	 2GkyA/SDyCVnw==
-Message-ID: <sashiko-outbox-261463@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
- Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
- Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
- Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
- Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
- Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
- Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
- Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
-Cc: "Philipp Stanner" <phasta@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Oliver
- Mangold" <oliver.mangold@pm.me>, "Viresh Kumar" <viresh.kumar@linaro.org>,
- =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
- <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbPj7bJ0
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-86428dfb8a9so16523a34.0
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 07:42:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796917332; x=1797522132; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pGNjIAE4MeltHiNuZg2cJcqgzNVQKntu1zMScGf2vLQ=;
+        b=jbPj7bJ03J/XdVbkPBjBRKHYuPzsxr7dMIpfjLBYyrJTKJyflvFz5VmeFPfpbjRI0l
+         Yo5fZGPVK+rlZD9xvlX4aZUPGwX4gIof9plRGg+CaRtm7Cxezl4cJTqtdDZCyREm8kMI
+         /fA9JYprGSs64+R0k1O/3IKJzSWLwYj2ESNdiGtsiHUzCwLuvL7da5y4EHqhDzpJTRyZ
+         cRkq3jsFKiMkdBvw3+lD5/a1NXyrS1jE/4LXBkmSmNHgi+0xFhwoIq2VvG3/GOkgtulq
+         tHB5XAPASMip/wRheH8pYGG+LsGJhJFa2apR/THdhfKQDxoEufRjYjymLwMKxtNmJVU0
+         5I6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917332; x=1797522132;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pGNjIAE4MeltHiNuZg2cJcqgzNVQKntu1zMScGf2vLQ=;
+        b=t0QAvG77C31SgEFedweERze7clSxAelxO0QvlhhwIsiOGGK9yRLyNvrGoITxiHm5/5
+         y654OUzRdn1ktTKSAPHnXrmhPq2ii1gH8Ha8ibhH98841R1u9dMqKef5YtoUjnf7nBCX
+         i0t1dFM0j7boYx9VZfKlaj1EEXvL3AQzQu5Bg9FDKhbkRkLrXjB63FYvN5ZNqrIu4std
+         QD/I6B72YpbphVTG/NZKUyNzXkGRJqNA3pd32O19KCL2aj9zJs4vMrbadrUCwIX4nHWc
+         6Im3g55FiZzRzQze80hpH2fm2uP2GEeV/OVz1c+hOBDnKX8zAlD0iVPQbAxRNpFwXFPo
+         4K0g==
+X-Gm-Message-State: APuU4Z9dpegfl1CgasgpavqKg3DFo20bO7nsshRzPWbMr0OOpWLnA327
+	jXgGrqWsXSXm78vPMYU3LQyH9xsk5cBFRuM9hGa8M5sSIZhJVTBoeQoN
+X-Gm-Gg: AZFdTZdu//G0J6vctSSS46bXjGKW0e62BddK4Dg2miaYYPLL6Y2h11LY9hY14lb/0i4
+	sszMCNpRPQtsWcYIB50n4QFIzn8p/BbSE2PgxMXB9Q4cJm1ZWLUEStwlMdKqcoMvIJKxfMULBN8
+	t2ii9evMtE6kChDgXRIVTxLlgTEGeh/CAggBHY19eV36RBqD4mN/8CMTJQL42kbD6r6oi1BBlR2
+	bu8Hl4g1s9Kl7JaywUd/YYlTjvzNKdHs6t2Ro7c0ynHlnYsgIYVqjLYvfPVOBNLvQPcXRn4lS6f
+	xgM9uHjDupSnRgktEsZEsRwTwJQJBhBSfa0HpHm9qS8lBgVydBaIbxQfjW7/FCsmtfRxkhYMZZA
+	SAIpTDfzQbI6Y1XahDpqOX+gUw9Tr4fGOL6avmt3UfSst+kVsbhzRT+N3du5HmT+gDf+bhQM/1u
+	jFszzUHFkYr3YuJj1/byu2DveFvcSCHco1zD4HqGMNIOtQsnwIzwK5fruMD2CPgaEtPxxeds32o
+	TeC2gnVeP7JuvFK0Qufa7baX6tk1veM7YEzcgpF28VZPSpKSo++EQHjKIwL5gcYZarh5IgoT78e
+	H7X41CAv+/w/SobTwwzuPGfhbcdlqWcTdHDjkKnmIk34HFMd8w9qjY+7NSeVo2/DuBe+UvLN9V9
+	yixWTU0uZyU0b63EJ1p6zFA62EtV44SdhDKvMSsQob8F7tDBdfLfi1j6wq1sdbG6LkA6OlX1Ptw
+	8=
+X-Received: by 2002:a05:6830:25d3:b0:806:d79a:c932 with SMTP id 46e09a7af769-8643c55b92amr4941855a34.20.1796917332226;
+        Thu, 10 Dec 2026 07:42:12 -0800 (PST)
+Received: from localhost.localdomain ([66.244.70.40])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55d5b2sm5985731a34.1.2026.12.10.07.42.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 07:42:11 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Thu, 10 Dec 2026 10:42:09 -0500
+Message-Id: <20261210154209.78149-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,149 +96,161 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:32:19 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rust: aref: safe RefCounted::inc_ref() breaks
-  Ownable/RefCounted soundness
-- [Low] rust: types: undisclosed AlwaysRefCounted and RefCounted
-  re-export
-- [Low] rust: docs: outdated AlwaysRefCounted references after
-  RefCounted split
---
+Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
+acm->work into the single delayed work acm->dwork so that RX stall
+recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
+acm->dwork.
 
-commit c1eb026fc5ea84565b165392c0d23813a058c56b
-Author: Oliver Mangold <oliver.mangold@pm.me>
+When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
+acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
+(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
+pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
+schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
+is already set on acm->dwork, queue_delayed_work_on() is a no-op and
+leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
+to 500 ms.
 
-rust: rename `AlwaysRefCounted` to `RefCounted`
+Because acm_tty_chars_in_buffer() returns
+(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
+WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
+on 64-byte full-speed bulk endpoints), any userspace writer polling for
+EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
+sleeps on tty->write_wait and suffers a spurious write timeout even
+after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
+behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
+recovery.
 
-This commit splits AlwaysRefCounted into RefCounted (required by ARef<T>)
-and a new AlwaysRefCounted: RefCounted marker trait (required by
-From<&T> for ARef<T>), and updates existing implementers across the kernel
-crate to implement both traits.
+Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
+keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
 
-[ ... ]
+Keep EVENT_TTY_WAKEUP in acm->flags so that cancelling acm->wakeup_work
+in acm_suspend() does not lose a pending wakeup event:
+- Set EVENT_TTY_WAKEUP under acm->write_lock in acm_write_bulk() and
+  return -EBUSY on autosuspend while EVENT_TTY_WAKEUP is pending so
+  runtime PM does not strand a waiting writer before wakeup_work runs.
+- Clear EVENT_TTY_WAKEUP via test_and_clear_bit() in acm_wakeup_work()
+  before calling tty_port_tty_wakeup().
+- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
+  and EVENT_TTY_WAKEUP is still set (after system sleep), or clear
+  EVENT_TTY_WAKEUP if the port is not initialized.
 
-> diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-> index 1876e40c76df4..6bc58aae38ed9 100644
-> --- a/rust/kernel/sync/aref.rs
-> +++ b/rust/kernel/sync/aref.rs
+Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
+---
+Changes in v2:
+- Keep EVENT_TTY_WAKEUP in acm->flags (set under acm->write_lock in
+  acm_write_bulk(), cleared via test_and_clear_bit() in
+  acm_wakeup_work()) and close both PM races spotted during review:
+  * Return -EBUSY on autosuspend (PMSG_IS_AUTO) while EVENT_TTY_WAKEUP
+    is pending so runtime PM cannot strand a writer waiting for wakeup.
+  * On acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
+    and EVENT_TTY_WAKEUP is still set (after system suspend), or clear
+    EVENT_TTY_WAKEUP if the port is closed (including ALWAYS_POLL_CTRL).
+- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
 
-[ ... ]
+ drivers/usb/class/cdc-acm.c | 27 +++++++++++++++++++++------
+ drivers/usb/class/cdc-acm.h |  3 ++-
+ 2 files changed, 23 insertions(+), 7 deletions(-)
 
-> @@ -50,9 +48,8 @@
->  /// at least until matching decrements are performed.
->  ///
->  /// Implementers must also ensure that all instances are reference-count=
-ed. (Otherwise they
-> -/// won't be able to honour the requirement that [`AlwaysRefCounted::inc=
-_ref`] keep the object
-> -/// alive.)
-> -pub unsafe trait AlwaysRefCounted {
-> +/// won't be able to honour the requirement that [`RefCounted::inc_ref`]=
- keep the object alive.)
-> +pub unsafe trait RefCounted {
->      /// Increments the reference count on the object.
->      fn inc_ref(&self);
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 6281b18..054fc98 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -607,9 +607,17 @@ static void acm_write_bulk(struct urb *urb)
+ 
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+ 	acm_write_done(acm, wb);
+-	spin_unlock_irqrestore(&acm->write_lock, flags);
+ 	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+-	schedule_delayed_work(&acm->dwork, 0);
++	spin_unlock_irqrestore(&acm->write_lock, flags);
++	schedule_work(&acm->wakeup_work);
++}
++
++static void acm_wakeup_work(struct work_struct *work)
++{
++	struct acm *acm = container_of(work, struct acm, wakeup_work);
++
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ static void acm_softint(struct work_struct *work)
+@@ -633,9 +641,6 @@ static void acm_softint(struct work_struct *work)
+ 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
+ 				acm_submit_read_urb(acm, i, GFP_KERNEL);
+ 	}
+-
+-	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
+-		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ /*
+@@ -1418,6 +1423,7 @@ made_compressed_probe:
+ 	acm->ctrlsize = ctrlsize;
+ 	acm->readsize = readsize;
+ 	acm->rx_buflimit = num_rx_buf;
++	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
+ 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
+ 	init_waitqueue_head(&acm->wioctl);
+ 	spin_lock_init(&acm->write_lock);
+@@ -1650,6 +1656,7 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	tty_port_tty_vhangup(&acm->port);
+ 
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 
+ 	tty_unregister_device(acm_tty_driver, acm->minor);
+ 
+@@ -1679,7 +1686,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	spin_lock_irq(&acm->write_lock);
+ 	if (PMSG_IS_AUTO(message)) {
+-		if (acm->transmitting) {
++		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
+ 			spin_unlock_irq(&acm->write_lock);
+ 			return -EBUSY;
+ 		}
+@@ -1692,6 +1699,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	acm_poison_urbs(acm);
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 	acm->urbs_in_error_delay = 0;
+ 
+ 	return 0;
+@@ -1710,6 +1718,13 @@ static int acm_resume(struct usb_interface *intf)
+ 
+ 	acm_unpoison_urbs(acm);
+ 
++	if (tty_port_initialized(&acm->port)) {
++		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
++			schedule_work(&acm->wakeup_work);
++	} else {
++		clear_bit(EVENT_TTY_WAKEUP, &acm->flags);
++	}
++
+ 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
+ 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
+ 
+diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
+index d245e60..6291c61 100644
+--- a/drivers/usb/class/cdc-acm.h
++++ b/drivers/usb/class/cdc-acm.h
+@@ -86,7 +86,8 @@ struct acm {
+ #		define ACM_ERROR_DELAY	3
+ 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
+ 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
+-	struct delayed_work dwork;		        /* work queue entry for various purposes */
++	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
++	struct delayed_work dwork;			/* work queue entry for error recovery */
+ 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
+ 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
+ 	struct async_icount iocount;			/* counters for control line changes */
+-- 
+2.39.5 (Apple Git-154)
 
-[ ... ]
-
-> +pub unsafe trait AlwaysRefCounted: RefCounted {}
-
-[Severity: Medium]
-Can safe code bypass AlwaysRefCounted by calling RefCounted::inc_ref() on a
-&T dereferenced from Owned<T>?
-
-Owned<T> implements Deref<Target =3D T>, so safe code can call
-RefCounted::inc_ref(&*owned) even when T omits AlwaysRefCounted.  That can
-trigger refcount_inc() on zero if owned instances are not refcounted, or
-bump a refcount of 1 behind Owned<T>'s back, breaking uniqueness and leakin=
-g.
-
-RefCounted's safety comment also still requires all instances to be
-reference-counted, preventing conditionally refcounted types from soundly
-implementing it.  In addition, ARef::from_raw() is broadened to T: RefCount=
-ed
-without requiring that an ARef<T> may coexist with a live Owned<T>.
-
-Generic code over T: RefCounted can therefore call b.inc_ref() and
-ARef::from_raw(NonNull::from(b)) on &*owned while meeting every documented
-precondition, creating an ARef<T> alongside an exclusive Owned<T> and
-causing aliasing undefined behavior or a use-after-free.
-
-Should RefCounted::inc_ref() be made unsafe (or gated on AlwaysRefCounted),
-and should ARef::from_raw() document the Owned<T> coexistence precondition?
-
->  /// An owned reference to an always-reference-counted object.
->  ///
->  /// The object's reference count is automatically decremented when an in=
-stance of [`ARef`] is
-> @@ -80,7 +95,7 @@ pub unsafe trait AlwaysRefCounted {
->  ///
->  /// The pointer stored in `ptr` is non-null and valid for the lifetime o=
-f the [`ARef`] instance. In
->  /// particular, the [`ARef`] instance owns an increment on the underlyin=
-g object's reference count.
-> -pub struct ARef<T: AlwaysRefCounted> {
-> +pub struct ARef<T: RefCounted> {
-
-[Severity: Low]
-Should this doc comment and other stale AlwaysRefCounted references be
-updated to match the new RefCounted bound?
-
-ARef<T> now only requires T: RefCounted, not AlwaysRefCounted.  A few other
-comments have the same mismatch:
-
-- rust/kernel/device.rs (Device and Normal docs) and rust/kernel/drm/device=
-.rs
-  (Normal docs) still restrict only AlwaysRefCounted to Normal, whereas
-  implementing RefCounted alone for a scoped DeviceContext would now allow
-  an ARef<Device<Ctx>> to escape its scope.
-- rust/kernel/drm/gem/mod.rs documents impl_aref_for_gem_obj! as implementi=
-ng
-  only RefCounted, omitting that it also implements AlwaysRefCounted.
-- rust/kernel/pwm.rs (Chip::new()) still says ARef::from_raw() manages the
-  pointer via AlwaysRefCounted.
-
-[ ... ]
-
-> diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
-> index b23e1d60cdd65..f97b8ab6dad55 100644
-> --- a/rust/kernel/types.rs
-> +++ b/rust/kernel/types.rs
-> @@ -18,9 +18,15 @@
->      ForLt, //
->  };
-> =20
-> -pub use crate::owned::{
-> -    Ownable,
-> -    Owned, //
-> +pub use crate::{
-> +    owned::{
-> +        Ownable,
-> +        Owned, //
-> +    },
-> +    sync::aref::{
-> +        AlwaysRefCounted,
-> +        RefCounted, //
-> +    }, //
->  };
-
-[Severity: Low]
-Is this re-export of AlwaysRefCounted and RefCounted in kernel::types
-intentional, or a leftover from a rebase?
-
-Commit 79e25710e722 ("rust: types: remove temporary re-exports of ARef and
-AlwaysRefCounted") removed these re-exports once in-tree users moved to
-crate::sync::aref, and the commit message does not mention re-adding them
-(nor is ARef re-exported).
-
-Because of this re-export, eight modified files (including
-rust/kernel/device.rs and rust/kernel/fs/file.rs) split their imports across
-crate::sync::aref and crate::types, and rust/kernel/owned.rs links to
-crate::types::RefCounted, while the remaining files use crate::sync::aref.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-unique-ref=
--v23-0-e0aaf7edc1b5@kernel.org?part=3D4
