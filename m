@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.16.66.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872477;
-	b=bYDXp6WCPpn8xgvIev+DW9KcJZSl47Q7gaMa7FY1PJqC/zrqy6zCMuFVWQz3+BivBcJC
-	 MHOVFDcfpVajKkdofT9/aKYDSHV7AQu8n1gyjYTjj91rsdPrsvrBVqF3YyD7SXk0Al+Xg
-	 cnpwqkovpNMdKWpVY1GRihrBz6gsxefihEMWZO+rxR4HoyQUVQ15TXVPGGQDA8gJZr4IS
-	 zLAQmBH0SSxoSn0Ab4jTg/DSX3GMbn1fuH85ZDxYY7/jZHQ7WAvg2Owa8qZKLYLgBT+Td
-	 OWa3+f2PH2gx1X69APLZ6s/ePZEiQ7+rMmtJiVGE7hgyEwcyG2W64A1cBrFwpz6cv6g==
+	t=1796872739;
+	b=m2RMhbfN3wqAn6U7QInzkBC4pe9ML/xMwd6J6YQaVa3qC18f7rLEcJbsYHzWwAoVCM5X
+	 wQ1vQRq8L8WS+hHkhFAHSa8yziSFKH+YGwrFTwOylcvJrPcOETqRrFX8ehB29U975r/98
+	 YknDZrbYVJNY8Exyg3VVUj711wVjzRbjppC/4IJp8izNxCihGbytxXG7A4HjuSDNqVZBO
+	 Abt/fyZpNPwqN04PFDRyFWqD2rKyXAc6mPyMnsWBEEu4Z1XZZsX2SULQ44CWnTnVeOiqE
+	 xJxqz9hc7IMSLwBDM2jqtRqfVc/K236woU0E0Bb4HSJWSFR5fC6B58Yft8Ous8GLoUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872477;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JJvRxyUcUMamviP6Yk0/Ke/mZT+QNSnJW2ZUv3s6ruE=;
-	b=kv/thYwX5KIqyEdg4A+7BGw1QEbd7NkTZWNN03OLNBw4FeCotDImBLtl3Fd9Se+7F+OL
-	 +x7hT+m2oK5BH35PJxDnYZF4RHivqG5ULEpZPa6FSQN0agiWa3nYkYSm4vksFzunuRqaa
-	 554clihjwesZLWqU7WlWxRGNmF2tn9ZOpefdxw/Yy7lSDMMa1OSMvQnTT2S7VhxTfma5J
-	 ni7y616tvWJ9GCq+QDDdIX6EMslwk0YK4OBuqIJqeLnGFYj7PfhONoJ/TzyrqSzP42dIj
-	 sg3DlesBbKoGkmu2Z/RQWot0qWQY2uLFQUtZjZ2lz2329+D2eXe89yryxXGoUBdrtvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872739;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=36FTMHC+KEAGznuwAgVRlOEMl+TaXvq8TN4si/ld0yQ=;
+	b=SLYvDzzWKbl6q7084NlrT9IjaJIWEhLUDI6zYTY4nlE2SeQSFEERym6q9qHWAcj75Z5b
+	 9esvjC7fKK+i7MYebrNqSkYWDJqPH8IQ0jFnZvGsh57fN7Ruv3uynOPw9zx1yhqoBJVMi
+	 Pijs9gMCb/waS/vml7+n0zIXjOkmemzQnL4CPtuRkAte7CUPHkrVZSJCVjYU7oOvREPwp
+	 cv5h6TnvrKefmNTC3sFnnmfhrr3FABjDPlrX6cQgJtDDw46x0F+pR+fwBV058MudHhmLF
+	 qSC6u6/uLOGz+YR0vrrppDcu7zBjzAO8/nytRh0jzBpZJDd4X61mA3YqIwzyQEC150Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP0Qp0M7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kvillage-school.jp;
+	spf=pass smtp.mailfrom=blh4s.4307087.manager.combzmail.jp;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=fC+bZN0a;
+	arc=none smtp.remote-ip=160.16.66.31
+Received: from blh4s.4307087.manager.combzmail.jp (blh4s.4307087.manager.combzmail.jp [160.16.66.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D63B606A31A;
-	Thu, 10 Dec 2026 03:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AF1606A31A
+	for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 03:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AF1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kvillage-school.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.4307087.manager.combzmail.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP0Qp0M7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B4C1F0092B;
-	Thu, 10 Dec 2026 03:14:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872476;
-	bh=JJvRxyUcUMamviP6Yk0/Ke/mZT+QNSnJW2ZUv3s6ruE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HP0Qp0M7iBfkV9lNpcSqm50ygrBgwmyj76LmZEDsbdRssX4TyJWqpWRzTPFn64vJx
-	 dDiAB+vw1E4jVSOrKeeWdMwCvmMzBgH9EdwaTThJW5Z8c31oSm8eu06CqdpH83VXLz
-	 DTlFKj4njtn4ZF8hKS3LpakAUT62S8R3DsH0zJrdwGuW/j7G7Zy6m5QE93Q4KJTuLq
-	 72F0U57Oma1ABuK7iutMxHSC+835Jwk0zRSIxLCQlSgIt36B7uR5FkSBkn4e/W4ZAq
-	 JV3PnaAN8U2Px8Dto5f6cnLQjLR3WWZgGwV0Li32aO/vbAObQiF7Q+2H9o0pwooKPz
-	 2/jzrbixYtJmQ==
-Message-ID: <sashiko-outbox-260052@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] usb: misc: onboard_usb_dev: Add Xiaomi Elish
- keyboard MCU support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, linux-input@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210025628.3190701-3-liujianfeng1994@gmail.com>
-References: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
- <20261210025628.3190701-3-liujianfeng1994@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=fC+bZN0a
+Received: by blh4s.4307087.manager.combzmail.jp (ESMTPstandard, from userid 0)
+	id 4jlHwq4N6tz1N; Thu, 10 Dec 2026 03:18:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1796872447; x=1796901247;
+ bh=36FTMHC+KEAGznuwAgVRlOEMl+TaXvq8TN4si/ld0yQ=;
+ b=fC+bZN0aJF8mZM/8AkmISCJl8c6Zdyer8HKiyuMtGEAzFlpqDXECDlb9/WlJl/LXteQbG+N6a
+ yv47c+LT3wbD0g/X4JBQSvKCqWYiH/VQD/IALo3uCIgOIgwqLiwtbTej7cN7GI8MrlkFv3LbdAs
+ P4zTfWCdaUr7NYl77iziJ2BJnzSmGY6PML1UoOGDQkKpX8sg1Tnav4QOCIvQuj1sTke5oyCPTdv
+ J4ikIGq9LwpAkTskQE20bs4KVmNaMEIJvv78VcUhqfAAU3l/p4G6iV4cXVCyxOvLj6Xn9ZPnmLr
+ mdxvHJbLPa4AKHFtPtdfFR9CJFGk1maKBgnogTx301ew==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-4a2f88e5b2214188b3b74e5790803b10
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,74 +65,58 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 03:14:36 +0000
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ 53bude27dn437eaa70628e1b0ea2c39c7f0x26c4f92cb310ib44efbbl-9c32070b281c
+From: =?UTF-8?B?5qCq5byP5Lya56S+SyBWaWxsYWdl?= <info@kvillage-school.jp>
+To: linux-usb@vger.kernel.org
+Subject: =?UTF-8?B?6Z+T5Zu96Kqe5pWZ5a6k44Gu44Kq44O844OK44O8?=
+ =?UTF-8?B?5Yuf6ZuG?=
+Message-ID: <1uXtnAsOKMBLCwfmoEi3WK-1796872332722@kvillage-school.jp>
+Date: Thu, 10 Dec 2026 03:12:12 +0000
+Content-Type: text/plain; charset=utf-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: onboard_usb_dev: duplicate pinctrl binding on shared DT
-  node
---
-
-commit 37ced04d50a33b0d06cb39b0c643092ff15436f6
-Author: Jianfeng Liu <liujianfeng1994@gmail.com>
-
-usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
-
-This commit registers the Xiaomi Elish keyboard MCU (3206:3ffc) in
-onboard_usb_dev with its vddh and dvddh supplies so they are enabled before
-USB enumeration.
-
-> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboar=
-d_usb_dev.h
-> index ab99bf28649e0..b832f846cd62a 100644
-> --- a/drivers/usb/misc/onboard_usb_dev.h
-> +++ b/drivers/usb/misc/onboard_usb_dev.h
-
-[ ... ]
-
-> @@ -217,6 +222,7 @@ static const struct of_device_id onboard_dev_match[] =
-=3D {
->  	{ .compatible =3D "usb20b1,0013", .data =3D &xmos_xvf3500_data, },
->  	{ .compatible =3D "usb2207,1808", .data =3D &rockchip_rk1808_data, },
->  	{ .compatible =3D "usb2207,180a", .data =3D &rockchip_rk1808_data, },
-> +	{ .compatible =3D "usb3206,3ffc", .data =3D &xiaomi_elish_keyboard_data=
-, },
->  	{ .compatible =3D "usb3431,6241", .data =3D &corechips_sl6341_data, },
->  	{ .compatible =3D "usb3431,6341", .data =3D &corechips_sl6341_data, },
->  	{ .compatible =3D "usb5986,1198", .data =3D &bison_intcamera_data, },
-
-[Severity: High]
-Can registering usb3206,3ffc here cause duplicate pinctrl binding and a
-use-after-free on desc->mux_setting and desc->mux_owner when the device
-unbinds?
-
-The binding added in commit "dt-bindings: usb: describe the Xiaomi Elish
-keyboard MCU" requires pinctrl-names and pinctrl-0 on the usb3206,3ffc
-node.  When the root hub probes, onboard_dev_create_pdevs() creates a
-platform device on that node, and later usb_alloc_dev() assigns the same
-of_node to udev->dev without calling dev_set_of_node_reused().
-
-Both devices therefore run pinctrl_bind_pins() on pinctrl-0.  On SM8250
-TLMM, pin_request() allows the second claim because function_is_gpio is
-true, bumping desc->mux_usecount to 2, and pinmux_enable_setting()
-overwrites desc->mux_setting with udev's pinctrl_setting.
-
-When udev unbinds first (including during onboard_dev_remove() or module
-unload), pin_free() decrements desc->mux_usecount from 2 to 1 and returns
-early without clearing desc->mux_setting, and pinctrl_free() frees udev's
-pinctrl_setting.  desc->mux_setting is left dangling, causing a
-use-after-free on later pin requests or debugfs pinmux-pins reads.
-
-When the platform device then finishes unbinding, pinmux_disable_setting()
-sees desc->mux_setting no longer matches its setting and skips pin_free(),
-leaking desc->mux_usecount and the pin-controller module refcount.
-dt_free_map() then frees the device name string still pointed to by
-desc->mux_owner, leaving a second dangling pointer.
-
-Marking the shared USB device with dev_set_of_node_reused() or otherwise
-preventing duplicate pinctrl binding on shared onboard_usb_dev DT nodes
-would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210025628.3190=
-701-1-liujianfeng1994@gmail.com?part=3D2
+44CACuOAgOOBiuS4luipseOBq+OBquOCiuOBvuOBmeOAggrjgIAK44CA5paw44Gf44Gq5LqL5qWt
+5bGV6ZaL44KS44GK6ICD44GI44Gu57WM5Za26ICF5qeY44G4CgrjgIDjgIzluILloLTjga/mgKXm
+iJDplbfDl+WwkeertuWQiMOX5LiK5aC05LyB5qWt44GM6YGL5Za244CNM+aLjeWtkOaPg+OBo+OB
+nwogIOmfk+WbveiqnuaVmeWupOOBruODleODqeODs+ODgeODo+OCpOOCuuiqrOaYjuS8muOCkuOB
+lOahiOWGheeUs+OBl+S4iuOBkuOBvuOBmeOAggoK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSBCuOAgOOCquODs+OD
+qeOCpOODs+mWi+WCrArjgIDjgIDjgIAxMuaciDI35pel77yI5pel77yJMTQ6MDDvvZ4xNTowMAoK
+44CA4peG44CA6Z+T5Zu96Kqe44OW44O844Og44KS5ZGz5pa544Gr44CB5YWI6KGM6ICF5Yip55uK
+44Go5a6J5a6a5Y+O55uK44KSCuOAgArjgIDjgIDjgIDml6XmnKzmnIDlpKfntJrjga7pn5Plm73o
+qp7jgrnjgq/jg7zjg6sK44CA44CA44CA4oCdSyBWaWxsYWdlIOmfk+WbveiqnuKAnQoKCuOAgOKA
+u+OAgOOCquODvOODiuODvOanmOOBq+mfk+WbveiqnuOChOalreeVjOefpeitmOOBquOBqeOBr+S4
+jeimgeOBpwrjgIDjgIDjgIDmnKrntYzpqJPjgYvjgonplovmpa3jgZnjgovjgZPjgajjgYzjgafj
+gY3jgb7jgZnjgIIKCgrjgIDil4bjgIDjgrvjg5/jg4rjg7zjga7oppbogbTkuojntITjga/jgZPj
+gaHjgokK44CA44CA44CAaHR0cHM6Ly9rLXZpbGxhZ2UtbGVzc29uLmpwL3NlbWluYXIvCgrilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIEK44CACuOAgOmfk+WbveiqnuOBruWtpue/kualreeVjOOBr+OAgUstUE9Q44O7
+6Z+T5Zu944OJ44Op44Oe5Lq65rCX44Gu5b2x6Z+/44GnCuOAgOaApeaIkOmVt+OBl+OBpuOBhOOB
+vuOBmeOAggoK44CA44Gd44Gu5Lit44Gn44KCSyBWaWxsYWdl6Z+T5Zu96Kqe44Gv44CBCuOAgOad
+seiovOODl+ODqeOCpOODoOS4iuWgtOS8gealreOCsOODq+ODvOODl+OBruODluODqeODs+ODieWK
+m+OBqOmbhuWuouWKm+OCkuiDjOaZr+OBq+OAgQoK44CA55Sf5b6S5pWwMTUsMDAw5Lq644O75pyI
+6ZaT44Gu5ZWP5ZCI44Gb5pWwMSw1MDDku7bjgpLotoXjgYjjgosK44CA5pel5pys5pyA5aSn44Gu
+6Z+T5Zu96Kqe5pWZ5a6k44Gn44GZ44CCCuOAgArjgIAyNOW5tDXmnIjjgb7jgafjgavplovmoKHj
+gZfjgZ/jgIHnm7TllrbjgZnjgosxOeagoeiIjuOBp+OBr+m7kuWtl+WMluOCkumBlOaIkOOBl+OA
+gQrjgIDlho3nj77mgKfjga7pq5jjgYTlronlrprjgZfjgZ/jg5Pjgrjjg43jgrnjg6Ljg4fjg6vj
+ga7mp4vnr4njgavmiJDlip/jgZfjgb7jgZfjgZ/jgIIK44CACuOAgOOBneOBl+OBpuOAgeOBk+OB
+ruOCv+OCpOODn+ODs+OCsOOBp+ODnuODvOOCseODg+ODiOOCt+OCp+OCouOCkuS4gOawl+OBq+aL
+oeWkp+OBl+OBpgrjgIDnq7blkIjku5bnpL7jgpLlnKflgJLjgZnjgovntYzmuIjmgKfjgpLjgoLj
+gaTkuovmpa3jgbjjgajmiJDplbfjgZXjgZvjgovjgbnjgY/jgIEKCuOAgOODleODqeODs+ODgeOD
+o+OCpOOCuuWKoOebn+W6l+OCkuWLn+mbhuOBmeOCi+mBi+OBs+OBqOOBquOCiuOBvuOBl+OBn+OA
+ggrjgIDpn5Plm73oqp7jgrPjg5/jg6Xjg4vjg4bjgqPjgpLjgZHjgpPlvJXjgZnjgovnp4HjgZ/j
+gaHjgajjgIEK44CA5LqL5qWt44Gu5ouh5aSn44KS5YWx5Ym144GX44Gm44GE44GN44G+44Gb44KT
+44GL77yfCuOAgArjgIDku4rjgZPjga7jgr/jgqTjg5/jg7PjgrDjgafjga7liqDnm5/jga/jgIEK
+44CA5LuW44Gr44Gv44Gq44GE54m55Yil44Gq5oiQ6ZW35qmf5Lya44KS5b6X44KJ44KM44KL44OB
+44Oj44Oz44K544Gn44GZ44CCCgrjgIDmlrDopo/kuovmpa3jgpLjgYrogIPjgYjjgafjgZfjgZ/j
+gonjgZzjgbLjgIHjgZToppbogbTjgY/jgaDjgZXjgYTjgIIKCgrilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIEK5pys44Oh44O844Or44GM5LiN6KaB44Gu5pa544Gr44Gv5aSn5aSJ5aSx56S844GX
+44G+44GX44Gf44CCCuS7iuW+jOOBlOahiOWGheOBjOS4jeimgeOBqumam+OBr+OAgeS4i+iomFVS
+TOOBq+OBpuOCiOOCiuaJi+e2muOBjeOCkuaJv+OBo+OBpuOBhOOBvuOBmeOAggpodHRwczovL2st
+dmlsbGFnZS1sZXNzb24uanAvbWFpbC8K4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSBCuagquW8
+j+S8muekviBLIFZpbGxhZ2UK5p2x5Lqs6YO95paw5a6/5Yy66KW/5paw5a6/Mi00LTEg5paw5a6/
+TlPjg5Pjg6s3RgrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEKCg==
