@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006837;
-	b=v15m34XaP4tj9dfsFAamAaWZ5ljHdCOIaGKy8eYFpsT/yMn565CeonP+4zkXTzxLrbY1
-	 zhUTVNTEqU0vsedcWJrT7ytuaD9XnapVLpJuH1Hbd3GTyw6jIILVSmFbpuureEGNywWZ1
-	 q678aq0nCzLa+xx4rQjIvxb5CXaTn2/oKAkdOEsbkrV8wWHywFnQba7z0wdGakTmJFzf5
-	 dZzJLlUAqPm8vst+HOJogbqqIXZ6jppQz3L6NlfU0XndCPDcXbD9m+M/wiNWJAonOZ9xn
-	 Ni8MkCnTya15j63OUWvFJcVBXQbKIBJplD0cqPRZznwwGiYWMgLzBPiUdTJIZlKpScQ==
+	t=1797006838;
+	b=tV/Kz2vukWIoQbipINTljmHpzYTwXdwekS5Yhzimp4Tc4zWBe5VsWgu+nmtnozPYcjVR
+	 ZPq6vEhiC0sxbevcL4xHS/lvxXxpkyVEETL8361Er3NoBKIQ179ZRM6gzanpnGnt1d/fi
+	 Nqctl6u95+CYENzUOSwZZUerFVDYNGSbzk4DlRTvnj58oFjPqzS8xG0VddMTD0FxuRWnh
+	 WQiroVvWggACuDHWWy712nxaPkVgXlT88nZKgZ8Y/edGvlaGxn2mfpYMoOS71IB31xYHT
+	 dT9Xpz7dlFJK2PrVeYD/JkrhAwSYVbFzMnp2Q5SL0NW9RXi5DD0aDYeEvF4ohLbe9Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-	b=MhKIr5keKl4BO0ykUtizsrFPTgQyY0aFMZMX2vysINZWF8XfpQJjHQ33fHMVc8hpucI8
-	 SCybkUr0uUIwLb7sTdJHEq7VUWKfClCQ1UzxChSUWXyfQ8Mlh2y7iehXnJNwHYZ9DCHFG
-	 hCaUd7alptrByN81Iy0r6LA5zkk2Er5in5c75j8E/+T8VYvXilyFDJJBBLKxzt3SN3wEZ
-	 rdPpMwltuoFuU5hHIstyFiCxQKji87aEaYZ777aibVcorBnRxo5oi3aotRlzROxWE/3IF
-	 2p+tEhTFXK7KBvK4MNUQ1LproHyEUAf49+bAkVh8nXgv30oA4dFTTrDOSrjKug+yEDA==
+	bh=jErAyW67cw+w3hEmYdSUebEmJxH73L94/HNLcEjychE=;
+	b=f/rCYOK73sgTzn4aqyGxuMNAxjUWbb4XIyOH2YKhb3+nS9RD6yfEY7N51FSkR+PX7L+G
+	 q8VknAOLsLnhQ51GbBD5w0ngeWrjp8btBVP4IOf/iQ8mTkSbuFFjMR6mw1WDGdN3ihDEJ
+	 a5A13KuSRwcScurZpIH+eW96Fg4QPtow4jDnBDAlSTU3qZQhgj/h5kAYnRD07vtBXhLzp
+	 04aq2F9FD2G3Nayp2k6l+u5hwhJz2p4bZzbVQ/569Ge0iDOOIiU/1etRvvfkg4gZ53OEW
+	 ICQcg9BE1M4tuQb2euq/E1dMC+8WdfqH89CSFi4lkgaWz64IVXxYmcG3zRuMhyzq+0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESWc4gzE;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jO6a0Zzn;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A24606A336
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A24606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ADA606A68A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ADA606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESWc4gzE
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc309cb7afso1684625e9.2
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:33:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jO6a0Zzn
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so668331f8f.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:33:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006835; x=1797611635; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797006836; x=1797611636; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-        b=ESWc4gzEasfbuTp5Mik+9vBBOUuPan2AoKTNrNfbiAuYfU/MB9Xz0qEPsMjEapYmHE
-         bGnySKGOaYqxbdrDK72xfW1SkWPlIpz/liZtBD4KJbNfmQxg01QexyfnUrkj6WrFPGVG
-         Kuyii99sROBIGCie0mfpkp7XY6UhrUnNTnlItAOFZ/oyZZCCgEEWpU6h7IyTRGqLIRm2
-         HJgVJ6IlF/TmTVISUszjEaKAy/9DZ+uSD5ZSjFKgXDppFw04HmSCNKOJAfwduL+uFhoy
-         CDTWYVhPUldhOJWjhMyGcu4FGXLxeHrGSNnOZ1pZNGmT/UFUa+WRkTJFAn07dmrivppB
-         D++A==
+        bh=jErAyW67cw+w3hEmYdSUebEmJxH73L94/HNLcEjychE=;
+        b=jO6a0ZznK5Cy/oNn1HO8bRUnpcUPQKDYGArHLtfufTw7mVhyV7SmCOurfhOuPQ8DYA
+         WEHlXqnhvtFiOaR9EFdgTzihnBo/hy9RdMieK2x2QpjjZ7bILg7Fi7nMb9pKYsO5VIVA
+         f/11XzCI0RqZ6dx/+cIVjqDtZjdRYIPyHDmnL11UPsTWwYMRWEvPu0dkyhBoJwjo9hl4
+         tit3DG1tIvsmEjPfdYo/vMsf8KPsgVTvp0RjloDblVYreYTKn9mO0A2WECuXs8UiHBqB
+         1OGXFXq+ppnFJmA3ly9+QgsO4U9bOu66h0BgzZ1FUEXZLQ9yxbD5jGWmJrn7Wo+7IKOX
+         qDPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006835; x=1797611635;
+        d=1e100.net; s=20260707; t=1797006836; x=1797611636;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvBH2yEP0zpwRBzLkCb1qFqFswAPmUXUR7V8FSl41f0=;
-        b=B6gr1u1eTSZn4BZQyW3JESCeZXWTifYQ8Ix0l3EDS//osb/PnQ7QZWpBCZESlrUWwE
-         R5LcsIzwItzQldi2uIypjdBRRDTGWcPi3LmFzA7ceMxKKSo7EIlU1ZLs4qjWXaa4STbW
-         T66YXJctaR2nfqUOZSDTbCAPT6VsVvZ22OclXfb66E1Z6Wpntyn1lVrKf8gYmWZtn1w2
-         g5gDodTUGnAzx2SziAItMzrFCZUIJPd4LwMjiVUJq7QURG6jgRWxTYvbR/qWpWLVMT4f
-         5MkHZsfRNYuvy940QOwUq/Skhz5O9DQ7ms3BCj1IKnfNNDMk+Kn/HcQ0emUFyewfUP62
-         iF4g==
-X-Forwarded-Encrypted: i=1; AL+hErES/CJIFO0fWVaK3csoSy6NmLaBjgXrJ8i8uoXJm+wKGxcGo4ZvVwaizoyqSUgYj7II9YWmloGyxA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/guGroq/Izy4k5DhpdXfzfBny+cTxFx/4v2ofCeYIIa+/y7sQt
-	naZ7+85hE7er4+gOD/5Wy2abaFvO+TRbstBoDOcoe0I9fQRIAvhXmwy4
-X-Gm-Gg: AZFdTZffFMf3SqsOt+2x+aEYdgDbBgDxh3HIcPetJrcbGmdplhdqiGeng/UoBtPpzkt
-	ivZfCE90NgDOCi2VfKpgdTJnyt4kPurYxxncjo3M4JIu2NTg1Zwj9Op//o7lQ9im7Rjb0Tajuu/
-	fWkcfmZCBXM9Sr2dH4D4K6MNm9w/IpTsl6WN6VN9MnCeZJyVCtizL+6i2a2icZ7Z7+wt9OQvMfN
-	QYuQ2j/0CsdyHxaHEHnhSS2DYQUFyA2dd9CaaD8ttYJoeVGLDjpl0aTDtqwXL2lB4q66T9hTfyS
-	emT3MmiqCfmjP8HOWS85Bu/0uPj6xr0Jh5McpcLz1QuDanWa3BOakoztKOoyrudzHuEOK9lzVUe
-	JEoBeXKqlzlW2UslxEZ8UAVHHzrkgbx4Cay1UEZYqrG2GVWQSSFfhxvh7wFx+W7KdqZGTuD0Xul
-	gVwgnpf9UlS6ytBg92/UkTskjy+7ohgP129UcUesQt34wEuTOucrKTKn9LXYCacwgbCtdGsDL4G
-	gaxu5R2sKpCyZGH+u00ILwqLtCuJ9d6eHYYb6ZQDS9IBs14D24TZlI6WTloBNr8YQMWB7KkBjOj
-	tqa50YbJRWuvjLuiQ4OY0gl3lyJ/HrpgEjRIVHNAwURWomFZPPCUEiCgwCw5qGjOemBnRpz26+q
-	lrKyYKa9vbJU0FWOSbRxt1VREqhHNZnHn49HqpZf2TV47cUfoXsaxWkw4swhm9XSERiiybJ2afL
-	nL9mxUWTLhe2Ah3GiMdPd+6Ue3zHlXDfjFuXVHzNlO
-X-Received: by 2002:a05:600c:a204:b0:4bc:e61:2011 with SMTP id 5b1f17b1804b1-4bc279a10eemr46073445e9.2.1797006835103;
-        Fri, 11 Dec 2026 08:33:55 -0800 (PST)
+        bh=jErAyW67cw+w3hEmYdSUebEmJxH73L94/HNLcEjychE=;
+        b=CYdY5o+J69VmtXaTwEXfGoJ4/egUU5sc8XKXOGh8ZY78fKfUi23s4PjM2EGXkcviBg
+         j+STcxN/jnCowjV6yrkLPiK569LuWFbBeIb8CAB7YZhdGtzDVGuYbOLJXuv5muMmVXs5
+         7NWbgbDguAakrGnWPiOdSkKAIJBYQhn7XG5bAZEV3PiT9t8t4+TewECNeY1HSt/IuevF
+         9neQYrgredti/C+ZC6F8cV1hfikxU/wWuXFqydvRBsSPUf8untFGdkIky2vOPIYPnaAw
+         ex142hSfGCY29l9CfRzSPRnLK+2HK6C/fNAi2+dvLnN+JjVuQlzgBCyrsV7HbLQF+GKd
+         1gQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdUFoQjfXLQtz3hTnaW1PNCE4ePLBtbqbWGwsTpcPYga51y94y/6/ffIcB2p7MxM7pGQHsh3t0YdA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pE84vBkXhvLJ3UsefoBswE55xPkTCzX3QmCSPcM5NfZocqPC+
+	nhk09C+YeF1KI4QcJPsbYJuq5s2P3cIDf00iH2bIfh+0Aj0U2+3Ll8n+
+X-Gm-Gg: AZFdTZct70sDcrZSJJvbWqEMrEqxWyLQ8VCC7xy7QLHwg6DUoPLi4pe2P6qEy9RAyUK
+	JewIcQMA3rFuiT3PQkYhf2kci+45QF6eHsA5qYbxEWfZztNbtrp/dmIBpEXaVF03MFDRgvn16Zz
+	vx/SZlIXJJt5A9ftutgocBNXgrEe3LCXYJiQ05Md6zYb4BU+IzkLLy2BLda2ahMfNH3Ptz9Q1fb
+	0FCY1feowhyxUZAQkVpsqajaQXupEHTSyXoE3qtLASnUYtB5O3SJgneJ5gi+4ioI1cugUa35rbw
+	RGIhzRSMEv/v0M1LDtkDatus2MaFQAbwCyL+y7qN5bXLPJu8F0aHmre+cP3Wol3ry1rPI/Zt1AM
+	Rq1Lf2aavBvTCJthOr643XWwYpg4ug3wSH5J1nNcmNoDT00F7D+Ys8xAc4fv854hT+hDnJCXJ6L
+	hMiZ5EoZJP1fbxCEQ+eDzu77VOBUiYs/MuT99NnqG5IxR7s1xOKRbJ8DaP06YxGdnpTxPlsm1or
+	bBofcBlDK6P13LGgwFQEqGjFs1ds6oaV5CdBw08J2EBqN3hsjoTBl31S8JeBoB9nbkLYZ/XNxFK
+	ZAj3gp8RQNSwhBHYzfdv0w/iRf+/jauw/0K28B9Yc6bK/ASOGFFOn7McZbsaQVHNcfTWryLXVOT
+	H/A1HNAxOdwFf0cfcP0eIOQd01Mezbbsqyp30Hah2khvBqaDG9uXi32MkWo266D5zJXINL3wfii
+	QDVlheFBDHIX7EBjUTYyhlsnRENUMCFB0ZxxW10kTNr2ghTDtcpz83ec9EsT+u
+X-Received: by 2002:a05:600c:3e16:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bc27a543dbmr61904755e9.34.1797006836115;
+        Fri, 11 Dec 2026 08:33:56 -0800 (PST)
 Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 08:33:54 -0800 (PST)
+        Fri, 11 Dec 2026 08:33:55 -0800 (PST)
 From: Mateusz Sikora <ms1qaz@gmail.com>
 To: Johan Hovold <johan@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -88,9 +88,9 @@ Cc: Oliver Neukum <oneukum@suse.com>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mateusz Sikora <ms1qaz@gmail.com>
-Subject: [PATCH v4 1/6] USB: core: factor out waiting for an urb to become idle
-Date: Fri, 11 Dec 2026 17:33:46 +0100
-Message-ID: <20261211163351.63686-2-ms1qaz@gmail.com>
+Subject: [PATCH v4 2/6] USB: core: add helpers to kill and poison several urbs at once
+Date: Fri, 11 Dec 2026 17:33:47 +0100
+Message-ID: <20261211163351.63686-3-ms1qaz@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211163351.63686-1-ms1qaz@gmail.com>
 References: <20261211163351.63686-1-ms1qaz@gmail.com>
@@ -105,13 +105,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-usb_kill_urb() and usb_poison_urb() both wait on usb_kill_urb_queue
-until the urb's use_count drops to zero, that is until the urb has been
-given back and its completion handler has returned. Move that wait into
-a helper, so that the next patch can wait for several urbs without
-open-coding it.
+Drivers that keep several urbs queued, such as cdc-acm with its 16
+read urbs, kill or poison them one at a time. usb_kill_urb() and
+usb_poison_urb() wait for the host controller to give back each urb
+before the next one is cancelled, so stopping them takes one round
+trip per urb, which on OHCI is a 1 ms frame each.
 
-No functional change.
+Add usb_kill_urbs() and usb_poison_urbs(), which block all urbs in an
+array, unlink them all with -ENOENT as usb_kill_urb() does, and only
+then wait for each of them, so that the host controller can give them
+back together. Blocking first keeps an urb that completes while the
+others are being unlinked from being resubmitted and then waited for on
+its own. usb_kill_urbs() unblocks the urbs only once all of them are
+idle.
+
+The urbs are unlinked from the last one in the array to the first, as
+usb_kill_anchored_urbs() does, so that urbs submitted in array order
+are not cancelled while a later one can still transfer data.
+
+The following patches use the helpers in cdc-acm and usb-serial.
 
 This patch and its description were drafted with an AI assistant
 (Claude) and reviewed and tested by me.
@@ -119,47 +131,145 @@ This patch and its description were drafted with an AI assistant
 Suggested-by: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
 ---
- drivers/usb/core/urb.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ Documentation/driver-api/usb/URB.rst | 11 ++++
+ drivers/usb/core/urb.c               | 88 ++++++++++++++++++++++++++++
+ include/linux/usb.h                  |  2 +
+ 3 files changed, 101 insertions(+)
 
+diff --git a/Documentation/driver-api/usb/URB.rst b/Documentation/driver-api/usb/URB.rst
+index a182c0f5e..e08c2e66f 100644
+--- a/Documentation/driver-api/usb/URB.rst
++++ b/Documentation/driver-api/usb/URB.rst
+@@ -185,6 +185,17 @@ that if the completion handler or anyone else tries to resubmit it
+ they will get a ``-EPERM`` error.  Thus you can be sure that when
+ :c:func:`usb_kill_urb` returns, the URB is totally idle.
+ 
++To cancel several URBs at once, for example all the bulk-in URBs a driver
++keeps queued, call :c:func:`usb_kill_urbs` on an array of them::
++
++	void usb_kill_urbs(struct urb **urbs, unsigned int count)
++
++It blocks and unlinks all of them before waiting for any, so that the host
++controller can give them back together instead of one after another.  It
++unlinks them from the last one in the array to the first, so URBs submitted
++in array order are cancelled from the back of the queue.
++:c:func:`usb_poison_urbs` does the same for :c:func:`usb_poison_urb`.
++
+ There is a lifetime issue to consider.  An URB may complete at any
+ time, and the completion handler may free the URB.  If this happens
+ while :c:func:`usb_unlink_urb` or :c:func:`usb_kill_urb` is running, it will
 diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
-index ae0d61b50..ec302a61c 100644
+index ec302a61c..a3d4a4308 100644
 --- a/drivers/usb/core/urb.c
 +++ b/drivers/usb/core/urb.c
-@@ -681,6 +681,15 @@ int usb_unlink_urb(struct urb *urb)
+@@ -815,6 +815,94 @@ void usb_block_urb(struct urb *urb)
  }
- EXPORT_SYMBOL_GPL(usb_unlink_urb);
+ EXPORT_SYMBOL_GPL(usb_block_urb);
  
-+/*
-+ * Wait until an URB that has been blocked and unlinked is idle, that is
-+ * until it has been given back and its completion handler has returned.
-+ */
-+static void usb_wait_urb_idle(struct urb *urb)
++static void usb_stop_urbs(struct urb **urbs, unsigned int count, bool poison)
 +{
-+	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
++	unsigned int i;
++
++	might_sleep();
++
++	for (i = 0; i < count; i++)
++		usb_block_urb(urbs[i]);
++	/*
++	 * Order the writes of urb->reject above before the reads of
++	 * urb->use_count below, as in usb_kill_urb().
++	 */
++	smp_mb__after_atomic();
++
++	/*
++	 * Unlink from the last URB to the first, as usb_kill_anchored_urbs()
++	 * does, so that URBs submitted in array order are not cancelled
++	 * while a later one can still transfer data.
++	 */
++	for (i = count; i > 0; i--) {
++		struct urb *urb = urbs[i - 1];
++
++		if (urb && urb->dev && urb->ep)
++			usb_hcd_unlink_urb(urb, -ENOENT);
++	}
++
++	for (i = 0; i < count; i++) {
++		struct urb *urb = urbs[i];
++
++		if (urb && urb->dev && urb->ep)
++			usb_wait_urb_idle(urb);
++	}
++
++	if (!poison) {
++		for (i = 0; i < count; i++)
++			usb_unblock_urb(urbs[i]);
++	}
 +}
 +
++/**
++ * usb_kill_urbs - cancel several transfer requests and wait for them to finish
++ * @urbs: array of pointers to URBs describing previously submitted requests,
++ *	entries may be NULL
++ * @count: number of entries in @urbs
++ *
++ * This routine does what usb_kill_urb() does for each URB, but it blocks
++ * and unlinks all of them before waiting for any, so that the host
++ * controller can give them back together instead of one after another.
++ * The URBs are unlinked from the last one in @urbs to the first, so if
++ * they were submitted in array order, none is cancelled while a later
++ * one can still transfer data.
++ *
++ * When the routine returns, all completion handlers will have finished
++ * and the URBs will be totally idle and available for reuse.
++ *
++ * The same restrictions apply as for usb_kill_urb().
++ */
++void usb_kill_urbs(struct urb **urbs, unsigned int count)
++{
++	usb_stop_urbs(urbs, count, false);
++}
++EXPORT_SYMBOL_GPL(usb_kill_urbs);
++
++/**
++ * usb_poison_urbs - reliably kill several transfer requests
++ * @urbs: array of pointers to URBs describing previously submitted requests,
++ *	entries may be NULL
++ * @count: number of entries in @urbs
++ *
++ * This routine does what usb_poison_urb() does for each URB, but it blocks
++ * and unlinks all of them before waiting for any, so that the host
++ * controller can give them back together instead of one after another.
++ * The URBs are unlinked from the last one in @urbs to the first, so if
++ * they were submitted in array order, none is cancelled while a later
++ * one can still transfer data.
++ *
++ * When the routine returns, all completion handlers will have finished
++ * and the URBs will be totally idle, and attempts to resubmit them will
++ * fail with error -EPERM until usb_unpoison_urb() is called for each.
++ *
++ * The same restrictions apply as for usb_poison_urb().
++ */
++void usb_poison_urbs(struct urb **urbs, unsigned int count)
++{
++	usb_stop_urbs(urbs, count, true);
++}
++EXPORT_SYMBOL_GPL(usb_poison_urbs);
++
  /**
-  * usb_kill_urb - cancel a transfer request and wait for it to finish
-  * @urb: pointer to URB describing a previously submitted request,
-@@ -722,7 +731,7 @@ void usb_kill_urb(struct urb *urb)
- 	smp_mb__after_atomic();
- 
- 	usb_hcd_unlink_urb(urb, -ENOENT);
--	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
-+	usb_wait_urb_idle(urb);
- 
- 	atomic_dec(&urb->reject);
- }
-@@ -772,7 +781,7 @@ void usb_poison_urb(struct urb *urb)
- 		return;
- 
- 	usb_hcd_unlink_urb(urb, -ENOENT);
--	wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count) == 0);
-+	usb_wait_urb_idle(urb);
- }
- EXPORT_SYMBOL_GPL(usb_poison_urb);
- 
+  * usb_kill_anchored_urbs - kill all URBs associated with an anchor
+  * @anchor: anchor the requests are bound to
+diff --git a/include/linux/usb.h b/include/linux/usb.h
+index 825f03b29..98d701d07 100644
+--- a/include/linux/usb.h
++++ b/include/linux/usb.h
+@@ -1816,6 +1816,8 @@ extern void usb_kill_urb(struct urb *urb);
+ extern void usb_poison_urb(struct urb *urb);
+ extern void usb_unpoison_urb(struct urb *urb);
+ extern void usb_block_urb(struct urb *urb);
++extern void usb_kill_urbs(struct urb **urbs, unsigned int count);
++extern void usb_poison_urbs(struct urb **urbs, unsigned int count);
+ extern void usb_kill_anchored_urbs(struct usb_anchor *anchor);
+ extern void usb_poison_anchored_urbs(struct usb_anchor *anchor);
+ extern void usb_unpoison_anchored_urbs(struct usb_anchor *anchor);
 -- 
 2.54.0 (Apple Git-157)
 
