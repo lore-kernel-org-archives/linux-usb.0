@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017660;
-	b=RWQXEF6wVhwyiL0Le/kMKa4f5J2E0C166VnF+i8KhwQxJ2YMKf5f3ut/pTPvsCCRj+ox
-	 8/v72bb6Evq6QZHQxsOwMA1nzd4/9bgWtKAWn4wkQoJmtC8B/+UU8fgw2V9GMcPZX4y00
-	 2DaaMT50i8KyXkyLgyhzmcn2s/jolUAzmvfw+M/i3Oq1bduL+yKFYx+X/vVHMJnLQYXtE
-	 HFvHYqIhnkif+oSQFaEEwFRgII99vTZF6os81WRk91/KVUVQcovRRzc4C5z1z9VFZZbN2
-	 62+MLa95KXGaQvXnC2dlT4OmBxmGLMeHvwUmCE47q3aVglqUmKMDS32aGvObNKJKnHw==
+	t=1797018426;
+	b=IuPbTxBpFtwuXontMTcNnYg80H98y2kx8O+ri+2chw9wEPKl0ZrdtuVD26zvUMQnGZZn
+	 nkNnyoxuUuj1MUgKn5EybEpD9lXBy35rKxUHm6N4LDbAGl/9dnnQceCb0yanMSG7nFdph
+	 4LP2h1GRDNJgMPAeItCZltI2M4sr1MjMB8i6POFQrPCdt21qNV4mvc2Ao4qnw3JofCxVh
+	 vbRAPVJ8u91wtxAA7PuubHmNCLvo5MhfnEO2bFUrEWf2TharOpDAXOEhoCVY8lDfRfwYq
+	 RmvMT0LQgfc8PiuOX3gUrV0mexA8KSi/DpGFF3SfOCUckIfYkos60V12oogspn8yT/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017660;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ocfCI2wnS1S91ozSyUYvU0vf0ZG6++Hh1g8v1DO8C3A=;
-	b=Lsh6j5NJIltLhpTSyh+g/Ur5zoPGfJ57f3+XnCnxR++Zjk9QmFNlCEpAQIVXjwlOZ4Ov
-	 N/IpVnN3L+0JY/vvphVJh1S6vPX3YJCjx7vLYCjYvURoAQm8dI4SLxdORJ9UpRLkcLAiL
-	 LaBq0KkxjBO3fX4xFXJvzlziCuKb86UH3+7s7CeZw5Ks+l+lts9bYTXcIr8+DcEIKB97p
-	 4BN/sewZGQKLMLiO9OXJdqsGbfpn5hDtP6LPxLZJC3LCkj6DFZmQH3RJEQHKg9tADOEuy
-	 cldQOznP5ig2i4FuQtRHEQ1C/zrO1w4NErL3e0Vn+K3hOIA6duj6G2fiRwnY9Xa/csQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018426;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=oNQgG+dhtfRNxsaq+d8PoQhxjGIBBV2hz6N2+GKobpI=;
+	b=rOLLEWMDpBcDTeoqH8o/7n292ZnQ0HV5JnRuHMM5fOaf/Hkf7A72/7DTA48P252hq46O
+	 sETDF0QqvSCWFuFoLdw02wga1j3L9nxnF52cvFS9hs25zU8YpjvyN8lniA7dWeQsmvGnf
+	 cfMmt5+bmi4w73w63Mg9Z2y4Z9FK3QLrKXErUQXqORTrCyT3+o/WtjjtLykhR1aNpJ4ja
+	 Yufbr8u4zQ6A69AodeA04M2YcE3Zn//XFih+XLDQP0U3SW6TEM57FuQP7Tx4iNbVQMaOv
+	 na3JkBeSghQuMLcwIyJVz6itbanviBCt6tbUXGL4Pgskosi4t8Y5z/aaDNudMIArp0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g71ez0wV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IKRHxQX0;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2254E606A327
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 19:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BBE606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 19:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7BBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g71ez0wV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944781F01565;
-	Fri, 11 Dec 2026 19:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017659;
-	bh=ocfCI2wnS1S91ozSyUYvU0vf0ZG6++Hh1g8v1DO8C3A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g71ez0wVXJ9itKps+nyx3z4WsNlwJAXFkOsK7NRtP5SkguIrGDvClTm1xHtD/0VyL
-	 eyLHh7j7BwrYeRE4U+pEdTet6RQ9mGG0FlCEqhzEDaUhoeVtbCX3kE1Faa/BHd4DH9
-	 S42hVYbzmPNZJ0kN84EIRuXUExZZJHJEyk7vITQfRBpxwKAOdRXimcNhw5DqU3Z2HO
-	 3Fenjg1tpVBLk7Oj/F9DAZsyDS6guNU4jR51OhUS+ckvgToQ+XWKV95H/e+3QhWgVO
-	 WT6weGgdeagj1dfrg3L9on6M/zBDB5O0VjQXfPtNwnQYSHxFpOqtetjWjrGX0lh8bW
-	 KP+y1DUqv/MyQ==
-Message-ID: <sashiko-outbox-264422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: cdns3: fix NULL deref in cdns_role_stop() during
- probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IKRHxQX0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797018426;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oNQgG+dhtfRNxsaq+d8PoQhxjGIBBV2hz6N2+GKobpI=;
+	b=IKRHxQX0rQ6OC4DyLIazH1pBCz+1v3CwDU3dViND7fvIBkpQK6W4p23PWntfRkNUAEc6uf
+	F4DZ3G2knaE1/XP3WUBHKGLlC4R6l4No9q1qor5Kv0ttOdlOplDamQ3YCaPaVmc9QztNnj
+	QHvgaMrSVpmacka5WheBBB1/c9SsKEc=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-99-rPp2-LfSMQa0AB_KlWtT4A-1; Fri,
+ 11 Dec 2026 19:47:00 +0000
+X-MC-Unique: rPp2-LfSMQa0AB_KlWtT4A-1
+X-Mimecast-MFC-AGG-ID: rPp2-LfSMQa0AB_KlWtT4A_1797018418
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2D8E31800476;
+	Fri, 11 Dec 2026 19:46:58 +0000 (UTC)
+Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 39751180047A;
+	Fri, 11 Dec 2026 19:46:54 +0000 (UTC)
+From: Augusto Caringi <acaringi@redhat.com>
+To: linux-usb@vger.kernel.org
+Cc: mathias.nyman@linux.intel.com,
+	rishabh.jain1198@gmail.com,
+	superm1@kernel.org,
+	gregkh@linuxfoundation.org,
+	philipp.plocke@delta4.net,
+	Augusto Caringi <acaringi@redhat.com>
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since "usb: pci-quirks: always assert xHCI OS ownership"
+Date: Fri, 11 Dec 2026 16:46:13 -0300
+Message-ID: <20261211194613.1558106-1-acaringi@redhat.com>
+In-Reply-To: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,123 +82,48 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:34:19 +0000
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: cdns3: usb_role_switch_register() in cdns_init() races
-  with role init
-- [Medium] usb: cdns3: cdns_role_start() mutates cdns->role before NULL
-  and start checks
-- [Medium] usb: cdns3: unsynchronized lockless read and write of
-  cdns->roles[]
---
+Hi,
 
-commit 32e453e1a5c36d3de74bff6174ab15042594ee44
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+We are seeing a related but different symptom caused by the same commit
+(555040535119) on AMD B350/Zen+ hardware: a hard boot freeze immediately
+after the bootloader hands off to the kernel, rather than a warm reboot
+on poweroff.
 
-usb: cdns3: fix NULL deref in cdns_role_stop() during probe
+Affected hardware:
+ - ASUS PRIME B350-PLUS (BIOS 6232, latest available), AMD Ryzen 3 3200G (Zen+/Picasso)
+ - Also reported on ASUS PRIME B450-PLUS + Ryzen 2400G
 
-This commit adds a NULL check on cdns->roles[role] in cdns_role_stop()
-so that a role switch triggered before role drivers are initialized
-during probe returns early instead of dereferencing NULL.
+Symptoms:
+ - System freezes completely right after the bootloader; no kernel output at all
+ - USB keyboard loses power at the freeze point
+ - Alt+SysRq+B is unresponsive (consistent with the CPU being stuck in
+   SMM, which masks NMIs)
+ - Requires a hard reset to recover
 
-> diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
-> index 0c455a46a8f94..792df0b944fe3 100644
-> --- a/drivers/usb/cdns3/core.c
-> +++ b/drivers/usb/cdns3/core.c
-> @@ -58,6 +58,9 @@ static void cdns_role_stop(struct cdns *cdns)
->  	if (WARN_ON(role > USB_ROLE_DEVICE))
->  		return;
-> =20
-> +	if (!cdns->roles[role])
-> +		return;
-> +
->  	if (cdns->roles[role]->state =3D=3D CDNS_ROLE_STATE_INACTIVE)
->  		return;
-> =20
+Regression window: v7.3.6 (boots fine) -> v7.3.7 (freezes); confirmed
+independently by multiple reporters on Fedora 44 and Fedora 45. Mainline
+v7.4-rc5 is also affected.
 
-[Severity: High]
-Does guarding cdns_role_stop() against a NULL slot leave the wider probe
-race from premature usb_role_switch_register() unfixed?
+Reverting 555040535119 fixes the boot freeze (confirmed via scratch build
+on Fedora 45). Note that "XHCI Hand-off" was already enabled in the BIOS
+on the affected B350-PLUS system, so that setting did not prevent the
+issue. No newer BIOS firmware is available for the B350-PLUS.
 
-cdns_init() registers cdns->role_sw before cdns_drd_init(),
-spin_lock_init(&cdns->lock), cdns_core_init_role(), and
-pm_runtime_enable().  Inside cdns_core_init_role(), the role pointers
-are populated before cdns_drd_update_mode() sleeps for 50-60 ms in
-cdns_set_mode(), so a concurrent role switch from a Type-C driver or
-sysfs can run with non-NULL role pointers while probe is still in
-progress:
+Interestingly, on the B450-PLUS a BIOS update resolved the issue,
+suggesting the SMM handler for xHCI ownership was fixed in newer firmware
+-- but that path is unavailable to B350-PLUS owners.
 
-CPU0                                CPU1
-cdns_init()
-  usb_role_switch_register()
-cdns_core_init_role()
-  cdns_idle_init()
-  cdns->host_init()
-  cdns->gadget_init()
-  cdns_drd_update_mode()
-    usleep_range(50000, 60000)
-                                    cdns_role_set(..., USB_ROLE_HOST)
-                                      cdns_role_stop() /* idle INACTIVE */
-                                      cdns_role_start(..., USB_ROLE_HOST)
-                                        /* host now ACTIVE */
-  cdns_role_start(..., USB_ROLE_NONE)
-    cdns->role =3D USB_ROLE_NONE      <-- host left ACTIVE and orphaned
+Since the freeze occurs in quirk_usb_handoff_xhci() during boot (not at
+shutdown), Michal's proposed xhci_shutdown() fix would not address this.
+Combined with Philipp's finding that the xhci_shutdown() patch also does
+not fix the B550 poweroff issue, we are planning to revert 555040535119
+in Fedora. Do you have a different fix in mind upstream?
 
-Because the idle role is still inactive when CPU1 calls cdns_role_stop(),
-cdns_idle_role_stop() is skipped, omitting phy_reset(cdns->usb3_phy).
-CPU0 then overwrites cdns->role with USB_ROLE_NONE without stopping the
-host or gadget role CPU1 started, leaving it active and orphaned.
+Red Hat Bugzilla reference: https://bugzilla.redhat.com/show_bug.cgi?id=2596433
 
-Later role switches can then run host and gadget concurrently on the same
-controller, and cdns_remove() only stops cdns->role, leaking the orphaned
-child device or UDC and leading to use-after-free once PHYs power off and
-devres frees cdns.
+Regards,
+Augusto Caringi
 
-Deferring usb_role_switch_register() until after cdns_core_init_role()
-completes (tracking the usb-role-switch property in a flag for
-cdns_hw_role_switch()) would close the whole probe window instead of
-masking only the early part.
-
-[Severity: Medium]
-Does returning early here let cdns_role_start() corrupt cdns->role when
-the target slot is still NULL?
-
-In cdns_role_start(), cdns->role is updated to the requested role before
-checking if (!cdns->roles[role]) or calling start(cdns), and is never
-restored on failure.  Inside the probe window, a first write returns
--ENXIO while leaving cdns->role set to the requested role; a second write
-of the same role then hits the cdns->role =3D=3D role early exit in
-cdns_role_set() and returns 0, causing usb_role_switch_set_role() to
-record the unstarted role and emit KOBJ_CHANGE.
-
-If cdns->role is left pointing at a permanently NULL slot (for example,
-when a race bypasses the dr_mode guards before cdns_core_init_role()
-narrows cdns->dr_mode on a DT-restricted OTG-strapped controller),
-cdns_suspend() and cdns_resume() later dereference cdns->roles[cdns->role]
-without a NULL check and oops.
-
-Updating cdns->role only after validating cdns->roles[role] and succeeding
-in start(cdns) would keep cdns->role consistent on error.
-
-[Severity: Medium]
-Is this unlocked read of cdns->roles[role] a data race against role
-driver publication during probe?
-
-cdns_idle_init(), cdns_host_init(), cdns3_gadget_init(), and
-cdnsp_gadget_init() populate rdrv->start, rdrv->stop, and rdrv->state and
-then publish cdns->roles[role] =3D rdrv with plain stores and no lock or
-release barrier.  cdns_role_stop() reads cdns->roles[role] outside
-cdns->mutex without READ_ONCE() or smp_load_acquire(), then reloads and
-dereferences it.
-
-On weakly-ordered architectures such as ARM64 or RISC-V, a concurrent
-cdns_role_set() can observe a non-NULL cdns->roles[role] before the
-fields of *rdrv are visible, reading uninitialized state or a NULL
-callback pointer.  Deferring usb_role_switch_register() until after role
-initialization avoids concurrent publication altogether.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211192141.2238=
-007-1-yuanfuxie@stu.pku.edu.cn?part=3D1
