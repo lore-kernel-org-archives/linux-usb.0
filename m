@@ -1,100 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011615;
-	b=Rtjh2Wj5I8Zhmmkuog5v2fw32H/JpZNcPB+6+D9dhMmqN/qvmX0y5TBsJG8eoP812JHq
-	 OlTLOgPJ6SpgJN3oWzXjqN6I3kMj03hL2JhVW0JGfzeYrInZIsKx1rCcLFcVa00dWW7Qt
-	 01rePwvnpLyzSNDlfmbQ/IpzVEnS1PKk1aRNQ0YWehadFlvyG+bpq4IAHsGpJz0TvTZFp
-	 AWaqbUtYG4knzItzeye9PpN6BFR8GYWuxOQ1GnLNeu/7kUOiUbn8ll1RDkNJWDbF/couO
-	 o4usyuU9LqWAd+UvHznrybDySajknDIgRtHDNIGD6aRm8WnpQ2ol3GnnOWOkJCWOJxQ==
+	t=1797016906;
+	b=XWjid1zqMyC3MmXyXJSW4KXAlHB0dGO2v9jNpICKyxo6ufYchwMd0/enCaCr4bFtLudQ
+	 +29GYf7hgcv11AXGcXPDdEYun1G5kyVCbymcsUuhJIYI0uCu8FM8T4Kzi44r7MHHz+a9S
+	 egCur3aXN0dZ4dpcw2pW0BUyDuqz/+NqhHBu4dNlrQtsBYP/FW1ZGHy4LSG5ZbOsr/nXk
+	 QOvElq60Hh2yq9/c7uMw/K2Tw93fNqbOUp1SH1pRv5ynYjL54THaPb1P3DYF+BNXl9AgN
+	 OZM/4ym9a4poaIunCB0GD5/U8rYYQ8r2M3kJVRgyr+KH2a8nppHiwOVkUK80yRCwH+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-	b=1Q7MQFT4Po8Bgl/z8p7QVIHKEJyJfxraOawk1edV/0qgt7Jgc5vZV02jew27OhzbYBT1
-	 lz6AEJ5pdEMe5n9FaTKPoO6r6A2ZaHJnDj2pXbLOwVY3l6JUGCQR/prWKgkC7k78BL2jm
-	 fReJWZ3Th4Ht3CVRyjsfaqZizpVOZ512Dw2S/HW/UQk3VCPff18fRhLaqWBPBTnGpdRGK
-	 YlzHwWs2Tz0RLcG3rI5RsZ1MIeXu6aVIoWVNviTaITiClr+hqeMZpo006FZNR31yw/BA0
-	 MklczMbked4FYvAHMD2FofTxGU6pMV40yNA1v5EpUP6E8xaBgbVkI5w4TyZOV1uu4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016906;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
+	b=maxlxBbheRFqxzKTdaydF7G47xMFNQ/LotapU3WL/kaA2HB4p4EgxHQ0OmlvP6p5VsvL
+	 062+zwO5A5SXHPDrihUNuGw5l234HD+WJZHKnVOgTFIPfLaTxJd+61GSmz8XAc6cPxeP0
+	 bQK0bNQtLD+c6cm7VWkeJgRbBvi4PIyFKOEScdsPsmtn72nJ601bqvsfz+7k1ts0nhtvA
+	 h+P8TbpTCltQigQ1uXi5FxSjNO2y3XvodSTagL6qFRE2z6GTI1uHKoLYQr+uBgqNhf99t
+	 RN2ZHIiW+dvqGY4MzLETFZ7/IMW5SysP+SXNi60MhoKlS/tXeETH1KPBGIOlPUiX76Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=chromium.org;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDPnfvj0;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868C9606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 17:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 868C9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D95606A31A;
+	Fri, 11 Dec 2026 19:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D95606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDPnfvj0
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so744838b3a.0
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:53:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797011615; x=1797616415; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-        b=cDPnfvj0H3urhjwjx1qNJQX+GuD9DoFRKGy86DM3p5KJnaeMqyS+E2Seo2ryEkzi6d
-         x8hmjsgFjlAu6ayt3hs86I81Da5ZAK07wex2zBidKTEUI7RVhGDHR8JtZm7tPCoqyM9M
-         jG/11ZXSpCLMqhqwpncD+ybDUvqiDu3xk1iOnNNJidnPSTM9bci0C6NqhiMQRG4RRRiE
-         IDsgMxxXqgcYFgjHhcjT8CbfEd/LqwdJ1jGO8dEC5NbPcBIdS1ZeHXAi66Ywhv+NGjFg
-         UrvJw77Nb4xwcAk7PG0VMbaq07Fda7MmdFd2BneD9bI5nX0c6EQi96bcqlpCn2sfYlKH
-         +ckw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011615; x=1797616415;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-        b=nTLXM3HIjtmZpSlJOfO+6pM+RXS51A3PzCosPK65n8JBad/60kWkIDatvVBQlaSyrE
-         zya82fKyCqUjrh+ZYpiZAk8ctb9l4XxJUmsE4vEz7ui/1aAT7xL6gguxbfTItFG4khWq
-         Pm3ZmYwKjhI30fdaUH5QK5CYNbKCBX3IeVUvKcjrEyUN6yWHxsqDdUEDPm3gi4bXZGMa
-         JKddid5UH5UvHMaqXaR9x7HAqaeuS5uG1xDvC9KbRNhp1Gf12hNJhAltgasgDEMRGgLx
-         c7lQvE4xG3KNMJPnc0kqF4MAocjs8F1xvQt1vxrKT1AjDb4T6hQUoOUjqZh+9SNvyPGH
-         KfAw==
-X-Forwarded-Encrypted: i=1; AL+hErEUvRZM4j1I8Wyy/rTHkjX8zArejO6gH6wHB6xso85XRoliSsT4rDNnfIDH8AIkgVZNyFmjbm1rvS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwMvqLCiO7K7xKE+XS+Omou4MTxTRH2B0/WS3hbIsAZW6Vv1VF
-	sIJenX63/8fQqO3pnMCFB1aMhRhAY1hXN3ISCYhhJXN2TssPIOlvq0NVkrl/Z+LX/Q==
-X-Gm-Gg: AZFdTZfncey3nsf5GGotbNmfaDA9BxOMNlnJW1iELMrvb+zd7AkCA5bKIF6IaM8RF7V
-	QCNQdAXDNsyCn1tCU9dO9NTRVUXjaVzGZANOU1rbXN+4fVh+Jqz8E/Mzb4DxCByDqY/QqAiKsgY
-	CeShp4Z+bjh0hqU1fjk8Cud0N2RnTQLCxjM3mbFZe9LVy0Se8aUfTrD4FbHMRdYXa9EFE41Men1
-	nJJELQdtqiPVQMlxp4mOXz4JUtB+8JFvRukpMPChYkI22NMXJLL9xsa8EuMiDN9FL73zZ6YhkpZ
-	29GYJVzWsy584GlTjJUMIvKXVGPKM1+HQIvAXKb1c+gLr6uTlJ72j14209w3+ylcbcHUQ6VqOie
-	LyQ6LUGUO6afewpGDCJrI1cHQGaj3duFbT7fwaB35khZC6bRFE7W3j/JqYfqZpNBHKkD2m5kQXX
-	z5G7kY+8WODBm2GTYij+vg9Ed2MMmhKVorBPah86wZEhA73A1WEM8zbH81ZcIL0HeQ4lk5ivBpQ
-	nTXXWGNhec06+QgbNdcuahD4eiJ3kLO0BmTaAiu0OTaOrwE1cqyQAC8Toc66oIH/rXhGQvN07Wf
-	4GDDUlQs4mIyJJysq//LgYc4JJ7prxUrk/46zOQ6lvKKA2TG3oojA8d7wAN/ufH4Sj8nGr15R/v
-	xDAcZg6jIbO0Dd2GwLAfhCggbGJx9v9XB6pSuiDNPpciupGiI2B3My03///cjr0KEM1SrZRhgBI
-	nh7wzH/eC+/Th13wRC3w37mWa4XSnJ0/+QmQ==
-X-Received: by 2002:a17:90b:3809:b0:3b3:bd07:6646 with SMTP id 98e67ed59e1d1-3b8ba807749mr2822406a91.52.1797011614120;
-        Fri, 11 Dec 2026 09:53:34 -0800 (PST)
-Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf34407csm4653932a91.4.2026.12.11.09.53.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:53:32 -0800 (PST)
-Sender: Benson Leung <bleung@google.com>
-Date: Fri, 11 Dec 2026 09:53:29 -0800
-From: Benson Leung <bleung@chromium.org>
-To: luob87709@gmail.com
-Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>, chrome-platform@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c52d7;
+	Sat, 12 Dec 2026 03:21:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Peter Chen <peter.chen@kernel.org>,
+	Pawel Laszczak <pawell@cadence.com>
+Cc: Roger Quadros <rogerq@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v2] platform/chrome: cros_typec_altmode: drop lock before
- typec_altmode_vdm()
-Message-ID: <axw4mGoYOKrZbKGq@google.com>
-References: <20261209050231.387-1-luob87709@gmail.com>
+Subject: [PATCH] usb: cdns3: fix NULL deref in cdns_role_stop() during probe
+Date: Sat, 12 Dec 2026 03:21:40 +0800
+Message-ID: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,67 +57,100 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Xrm8Zne/F/mAZEfk"
-Content-Disposition: inline
-In-Reply-To: <20261209050231.387-1-luob87709@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668ddab403a1kunm5d9ea281ec7f5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSENLVh5KHk1PGUxOQ0JJHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=MEyR8442hsnf3OQ3BxhnvP5svJQevVOfbGktcYgEYi4A27j3LaE/rUQC/nfiPeLr/V2/OdTNVLYu/yj4xgPZ5H1sV4csRlncwLemNQYy48PljxE/mcPJbmjFo5WDARzdMVn/YGUSu5Bn/RgTqnb0WU/yHl6tazPzb2s45rciADM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
+	h=date:mime-version:subject:message-id:from;
 
---Xrm8Zne/F/mAZEfk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+cdns_init() registers the USB role switch at drivers/usb/cdns3/core.c:439
+with allow_userspace_control set, so /sys/class/usb_role/*/role becomes
+writable as soon as usb_role_switch_register() returns.  cdns->roles[] is
+filled later: cdns_idle_init() stores the idle role driver at
+core.c:279, called from core.c:114, and cdns_core_init_role() runs only
+after cdns_init() has returned (drivers/usb/cdns3/cdns3-plat.c:169 and
+cdns3-plat.c:175).  cdns comes from devm_kzalloc_obj(), so
+cdns->roles[USB_ROLE_NONE] is NULL from the registration until
+cdns_idle_init() fills it.  Between core.c:439 and that point lie only the
+wakeup irq request at core.c:447, cdns_drd_init() at core.c:456 (ioremap
+and register reads/writes) and the spin_lock_init() at core.c:460, so the
+window is short rather than blocked on any outside event.
 
-Hi Bin,
+A write to the role attribute inside the window reaches cdns_role_set()
+(core.c:378), which calls cdns_role_stop() with
+cdns->role == USB_ROLE_NONE.  cdns_role_stop() reads
+cdns->roles[role]->state at core.c:61 without checking the pointer
+first, so it dereferences NULL + 0x28, the offset of state in struct
+cdns_role_driver, and the writing task is killed by an oops:
 
-On Wed, Dec 09, 2026 at 01:02:31PM +0800, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
->=20
-> cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
-> which invokes the partner altmode driver's .vdm() callback (e.g.
-> dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
-> holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
-> typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
-> &adata->lock.
->=20
-> This creates an ABBA lock inversion between &adata->lock and &dp->lock,
-> caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
->=20
->   WARNING: possible circular locking dependency detected
->   kworker/3:2/60 is trying to acquire lock:
->   ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm=
-+0x2cb/0x650
->   but task is already holding lock:
->   ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e0
->   -> #1 (&dp->lock):
->          dp_altmode_vdm+0x64/0x5b0
->          cros_typec_altmode_work+0xd4/0x270
->   -> #0 (&adata->lock):
->          cros_typec_altmode_vdm+0x2cb/0x650
->          dp_altmode_configure_vdm+0x144/0x1f0
->          dp_altmode_work+0x60e/0x7e0
->=20
-> Snapshot header, vdo_size, and up to VDO_MAX_OBJECTS VDO words (when
-> vdo_data is non-NULL and vdo_size > 1) into a local stack array under
-> &data->lock, clear the fields, and unlock &data->lock before calling
-> typec_altmode_vdm().
->=20
-> Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support=
-")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+ BUG: KASAN: null-ptr-deref in cdns_role_stop+0x53/0xe0 [cdns3mod]
+ Read of size 4 at addr 0000000000000028 by task repro/86
+ Call Trace:
+  <TASK>
+  cdns_role_stop+0x53/0xe0 [cdns3mod]
+  cdns_role_set+0x9f/0xe0 [cdns3mod]
+  usb_role_switch_set_role+0x6d/0xd0 [roles]
+  role_store+0x85/0xf0 [roles]
+  kernfs_fop_write_iter+0x1f3/0x2b0
+  vfs_write+0x5fd/0x7d0
+  ksys_write+0xc9/0x160
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000028
+ RIP: 0010:cdns_role_stop+0x53/0xe0 [cdns3mod]
 
-Reviewed-by: Benson Leung <bleung@chromium.org>
-=20
+cdns_role_start() has had the matching check (core.c:39) since the
+driver was added, and both functions are called one after the other from
+cdns_role_set(); the stop side never got one.  The role attribute is also
+writable by whoever holds the role switch through the role-switch class,
+not only through sysfs.
 
---Xrm8Zne/F/mAZEfk
-Content-Type: application/pgp-signature; name=signature.asc
+Return early from cdns_role_stop() when the slot is empty, as
+cdns_role_start() already does.  Inside the window this only skips the
+stop call; cdns_role_set() then runs cdns_role_start(), which reports
+-ENXIO for the same missing slot.  Outside the window nothing changes: a
+slot holding a role driver is never NULL.
 
------BEGIN PGP SIGNATURE-----
+Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/usb/cdns3/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxw4mQAKCRBzbaomhzOw
-wt1dAPkBctD5Qhxp6UojID+/M3vEGGzJoWGlmhhD4yikcOaSsQEAp0Y+XETFtGtX
-K/wGrb09HthgywDziHN1J+IYaLsi2ws=
-=uYXN
------END PGP SIGNATURE-----
+Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep.  The
+driver is built unmodified from that tree as a module; a stub module
+registers a platform device named "cdns-usb3" with three dummy IRQs, 16 KB
+of reserved memory as its three MEM resources, and the usb-role-switch
+property.  A kretprobe on usb_role_switch_register() then holds the probe
+for 2 s, and a second CPU writes "device" to the role attribute inside
+that window: the report above in 3/3 runs.  Without the kretprobe the
+window lasts from usb_role_switch_register() to cdns_idle_init() and was
+not measured here.  With this patch applied, no report in 1/1 run, and the
+write returned -ENXIO.  checkpatch --strict is clean and the patch applies
+to master b3b75d4f18c4.
 
---Xrm8Zne/F/mAZEfk--
+A reproducer is available privately on request.
+
+diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
+index 0c455a46a8f9..792df0b944fe 100644
+--- a/drivers/usb/cdns3/core.c
++++ b/drivers/usb/cdns3/core.c
+@@ -58,6 +58,9 @@ static void cdns_role_stop(struct cdns *cdns)
+ 	if (WARN_ON(role > USB_ROLE_DEVICE))
+ 		return;
+ 
++	if (!cdns->roles[role])
++		return;
++
+ 	if (cdns->roles[role]->state == CDNS_ROLE_STATE_INACTIVE)
+ 		return;
+ 
+-- 
+2.43.0
+
