@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.10.4.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975729;
-	b=dvv+R9v9Ae5ETtD3EUrYz7dADzjKHLwtVwbKNYpkV8DPegi+m8p8ohSKfQiY9gKu5chI
-	 LUVWxRiRv3sC8KFagAHgL6wiP2teFlx7ZGO2UpXp9dR7jfaWX6BejX/K+NTdsT8WPKOPR
-	 MBY9mGRrmecCp0gcHz99XY38fCVANqG2Zvho4MIvYVdoUSqvMWLVuP8TYP18sNqWgRjgb
-	 IoYFW2gBYzS6MYwDx+tn55yNwQl9CV7V/0il7KOo66OwRc7uu8s3g51MXL2qVppUsMeox
-	 RFfB8crapargsbwhMMhftE9yvKljIdSvuultHwRsn7UzZA6b6cxSEBSNeexvalO348g==
+	t=1796977683;
+	b=PT44WIdLinZdaQ/mIv5etHItbWAmWrQz86DlWWsG9sr6Z1jt/g0/Xo4nnjguZwQ82EcT
+	 3pv4S81TYzjJ7IoK4QqV3aKk12GghQ2zYGwIlypjSk02eWl/1vVzTSAPuhMLFBDYTRoC1
+	 IMvJmNOaJa0PzqehLxtsff+bWC79G4JIhvMtaLI7VwDUEhsoAliKZgN7aNEcVzHFemrv1
+	 xwHg/otAMauVxH7xMwU4TY0olaSqTqGY4vxOd0gr1xOtHlump9JaOStoW9f8AX5NNz/FJ
+	 7mEb+zlSSskbP8yVKIH36S9ZIRZt3AvOOcBNhZCC4jSECQX3yz5Nft3BOaP24APEA8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975729;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4lFBjv6HPHGABgIODKT7uukAgvPvng/rbm8pIltHWLk=;
-	b=vQswKfU8Mu6SUMb0QnnMEps8ooeCbv2IgivCT92KeM/9wEp226jl7nBuBF/DLE8gVzdu
-	 W6RC+28rlNLLGNKTip7s2zyaHLepB5Jdq9cEDB5El9e3FJ5siIvThnVmx6wU98PpXMaLy
-	 ndmq2Yb9JVmzqHAoTzHgTfGz7TbAZ23kfCLDos6Ls66DIVns3jjdy1S+6vJ9EQqMkND71
-	 nDcz5EgCq+eAFXKhR/j+JBKKAPzOPdnjJMGgRe7JdQAy/F0mA6cI7VP+mDmtleeITzEkJ
-	 ygkOdfX3CsKN+u+8O2oTt6dQnuX080g3TiqV2gl1Wm+kvbvgNGwCiXTumbnMDWjcusg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977683;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-TM-AS-Product-Ver:X-TM-AS-Result:
+	 X-TMASE-MatchedRID:X-TM-AS-User-Approved-Sender:
+	 X-TM-AS-User-Blocked-Sender:X-TMASE-Result:X-TMASE-Version:
+	 X-TM-SNTS-SMTP;
+	bh=FN4MQyQJlBG85o76YyNqNOLbEYVtd5lJAWJZpuxpaTE=;
+	b=GglHk4pqtRCP55ebmAFPOcoBdexpB+WOy0FNE6XYHX7PaYE6bGWQAyar1rfKPSbGD51O
+	 TeyGDI4RBOdLuVoQNHw9ZBnadYkKrVGratq4CzFYhx4Lbn9ys4TmVPv5s/4opBGMCHeln
+	 qFE5L9qVknS+DsnA7MvWmEe9p37uoKhe+Gv+eroKXSiviYfHhHrIpb1lTevX2uywkvCyG
+	 hY7km4qfmaDSmiepYh+rzpdBxD++JZjBPVjPlr5ByDlF/HGWJItl4CDcs8yXEEqAC9hPE
+	 sXP43voYaKDo8bMNU6azwsqrluiqugqd+zhuKVhUMi4gOQohhAGEnWUucbb0I0XEfcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chtriaj5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asmedia.com.tw;
+	spf=pass smtp.mailfrom=asmedia.com.tw;
+	dkim=pass header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=ZnJfHNMP;
+	arc=none smtp.remote-ip=103.10.4.13
+Received: from ms.asus.com (ms.asus.com [103.10.4.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429C3606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 07:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEE1606A681
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EEE1606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=asmedia.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmedia.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chtriaj5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F141F0092B;
-	Fri, 11 Dec 2026 07:55:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796975728;
-	bh=4lFBjv6HPHGABgIODKT7uukAgvPvng/rbm8pIltHWLk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=chtriaj5RyaDdtbQmMc4y1HAP6ne9oX/81XNv2+ifxTwNC87yBt63R+lVDMmuzw1g
-	 CQJAwRtd055pYqm+n7HRCmJRdJ83V7jwz71r819eJ3l5uwyIjTzWbKBeJRXvyzNsgA
-	 gx9LNFxWCynwUTs8Zg0c3XEWGfG8XmLGAlcdpQC3fXoaBpfIkOXQCbaTV3AZvK6TfZ
-	 D9L3GvhpfuVydx/OsxyFr4jliSQP8dpVQuZc9dtfCHbPuGxx8CHDd+0bx4JdvEKAU2
-	 XG/rZ9iik+jjh8918UT5D1/MtlqzpCutRUbAobRfAjZuw5+HCUWzl/SIhkEAUgctPt
-	 WCchZA1SXGLow==
-Date: Fri, 11 Dec 2026 09:55:19 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Yd =?utf-8?B?VHNlbmco5pu+6KOV6YGUKQ==?= <Yd_Tseng@asmedia.com.tw>
-Cc: Chloe =?utf-8?B?Q2hlbijpmbPmgJ3nqY4p?= <Chloe_Chen@asmedia.com.tw>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>,
-	Jiayi Li <lijiayi@kylinos.cn>,
-	Srinath Janakiraman <vjsrinath@live.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <superm1@kernel.org>
-Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
- tunnel never re-established
-Message-ID: <20261211075519.GE14338@thinkpad>
-References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
- <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
- <b3d7e223-f12c-45c5-8ca0-a6d170a51587@kylinos.cn>
- <AhtXzdDHSnm27aSW957XQA@gmx.de>
- <20261208112607.GF3985361@black.igk.intel.com>
- <168628f8472f4f3a8c47edec310be427@asmedia.com.tw>
- <0af641c3533f49d6b03edd36de14d73f@asmedia.com.tw>
+	dkim=pass (1024-bit key) header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=ZnJfHNMP
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=asmedia.com.tw; i=@asmedia.com.tw; q=dns/txt;
+  s=asmediacomtw; t=1796977679; x=1828513679;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=FN4MQyQJlBG85o76YyNqNOLbEYVtd5lJAWJZpuxpaTE=;
+  b=ZnJfHNMPlF6wd6oQzyKZA5NRurjimiYYIXQZeBM1WjNPspPO8RsaSu4J
+   ov3Q1/TaZGF5S3wnSxT2OPItyzw97P3MJvlHJL0HSYLqJpeyPPdfcV6sw
+   2mG/R3xv8N3iWnDNu9Xi2NebtDDtiPKHKnUbVZixtZWFyrvj7snfchPnK
+   I=;
+X-CSE-ConnectionGUID: 4URN8i6YQKWuFN1SdTCvqw==
+X-CSE-MsgGUID: 2dFWsak7QjGuuX8+blHhnw==
+Received: from unknown (HELO APZA006TMD.corpnet.asus) ([172.22.47.66])
+  by ms.asus.com with ESMTP; 11 Dec 2026 16:27:57 +0800
+Received: from mymail.asus.com (42.79.141.42) by APZA006TMD.corpnet.asus
+ (172.22.47.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 11 Dec
+ 2026 16:27:55 +0800
+From: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+To: <bot-gn@proton.me>
+CC: <mika.westerberg@linux.intel.com>, <linux-usb@vger.kernel.org>,
+	<westeri@kernel.org>, <andreas.noever@gmail.com>, <YehezkelShB@gmail.com>,
+	<Richard_Hsu@asmedia.com.tw>, <Jesse1_Chang@asmedia.com.tw>,
+	<Yd_Tseng@asmedia.com.tw>, <Chloe_Chen@asmedia.com.tw>
+Subject: Re: thunderbolt: ASMedia ASM4242 nvm_active reads return data from offset/4
+Date: Fri, 11 Dec 2026 16:27:27 +0800
+Message-ID: <20261211082727.6650-1-Chloe_Chen@asmedia.com.tw>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,26 +73,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <0af641c3533f49d6b03edd36de14d73f@asmedia.com.tw>
+Content-Type: text/plain
+X-ClientProxiedBy: APZA001EXB.corpnet.asus (172.22.6.13) To
+ APZA006TMD.corpnet.asus (172.22.47.66)
+X-TM-AS-Product-Ver: SMEX-14.0.0.3239-9.1.2019-30374.005
+X-TM-AS-Result: No-10--12.852200-8.000000
+X-TMASE-MatchedRID: QfHZjzml1E9xHKHpX0oMchhvdi92BBAur33ugClT3N6QEjOZZEyhAgQU
+	ASklQjSv0geXv7apTLqMvETczUIRUbFlcEuzn4RcXuXnuSLRLfwtGfgFYDdbMFUhJdCkWz0LAR4
+	MA8T0PDcqxI2/b/5IW2okkuYN6N41KGckYj4mnH8nJsdkk10vvBUk9SpeetB1KStxvEbqLE+qgC
+	zIkuEtZ+cGXTUgfj/1Jwt4Eknxfs5QwND6z1kxqxqsS/8jaA/KXAnTnuWOS2bdQ3Ff71b2hjnxJ
+	qun3snzhyRlPlpuvG5X3c1VEV2BJ+aOLqeqLSis7rDtsqRcYenJZ89OZhtOb8WjXSegCCAHh6X/
+	ygrojSdFZ6er+YR20Q==
+X-TM-AS-User-Approved-Sender: No
+X-TM-AS-User-Blocked-Sender: No
+X-TMASE-Result: 10--12.852200-8.000000
+X-TMASE-Version: SMEX-14.0.0.3239-9.1.2019-30374.005
+X-TM-SNTS-SMTP:
+	C6F8D2432AC4375ADF82777022E5888CA92DB557DB1D1988050D9A049A26B73E2000:8
 
-Hi,
+Hi Alex,
 
-On Fri, Dec 11, 2026 at 07:33:12AM +0000, Yd Tseng(曾裕達) wrote:
-> ASMedia periodically releases formal ASM4242 firmware, along with a
-> firmware update tool, to OEM customers based on their feedback. Once
-> validated by the OEM, the firmware is distributed to end users through
-> the OEM's own channels.
+Thanks for the detailed note and for testing.
 
-Okay thanks for confirming. Can you also confirm that the DP IN plug
-event issue when host router is enumerated, is resolved in the recent
-firmwares available to OEMS?
+> One detail for whoever writes the patch: on this ASM4242 (DID 0x2428) the
+> version and date also sit at different places once the read uses byte
+> addressing. The current ASMEDIA_NVM_VERSION (0x28) and ASMEDIA_NVM_DATE
+> (0x1c) only return the right values today because the dword offset
+> (0x0a, 0x07) is treated as a byte offset. With byte addressing fixed,
+> ASM4242 needs byte offsets 0x0a and 0x07 there.
 
-(I'm hoping we don't need to add any quirk code to the kernel)
+You are right. Once the read path uses byte addressing, the version and date
+need the real offsets (0x0a and 0x07) instead of the pre-multiplied 0x28
+and 0x1c.
 
-> Regarding Thunderbolt drivers for Linux, are there any plans to
-> support USB4 Gen-T (USB3 Gen-T tunneling)?
+> One more question: does the ASM4242 also use byte addressing for
+> NVM_SET_OFFSET (the NVM write path)? usb4_switch_nvm_set_offset() divides
+> the address by 4 as well, so a firmware update from Linux could write to
+> the wrong place. I have not tried any writes.
 
-Yes, it's being worked on.
+ASM4242 also uses byte addressing for NVM_SET_OFFSET. In the
+current flow, the driver only sets the offset to 0, and the firmware
+advances the write position internally. With offset 0, full-image
+updates are unaffected. If a non-zero start offset is ever needed,
+NVM_SET_OFFSET would need the same ASM4242-specific handling
+(sw->config.device_id 0x2428 & 0x1428).
+
+> I am happy to test a patch on this board (ASRock X870E Taichi, ASM4242,
+> NVM 200011.250617, kernel 7.3).
+
+Thanks again for offering to test.
+
+Best regards,
+Szuying
+
