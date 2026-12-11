@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006534;
-	b=ukTaTJecgBcBQXZx7V7Hrp5QwN6QlCzP+1Rr3OdMNdlv6pLE3TA6ijfhjjPcmBVfZHzO
-	 shUTbRYhVWfs9SfGUJlORkz/3MMpOfJsMy6DSszdKzHn7ErPLrWm9hUa55ahN4NdLPEhx
-	 ph2G+AMo+G3PUF15olhVLGxZ6eUD4F+cgl5773ddNmLgeXm75mIqV27zQ1FnPETO2mZ07
-	 Dgc3fdWIiFdLkdOVyD6qsKqTc2Nn4gK1MVG7OxMKhz6tBFwVkQ5Zh8oo4/nzRp2REU82A
-	 hknufOuGOo3fAhkgSPVjSdSZYk6plUMC33XUj3XyN+bhTecHPBBckkuqbuwjnMWV7hg==
+	t=1797006541;
+	b=o+tRCyQQj86GqI9IhvF116iPHCmQ2N/Amig1i5AXbnPLcgOi9Sv4qLTGrBTEMJ6Q7SCs
+	 VW/hT25NKyrDoAUppTv/kclWgxK3ST1I1mczzrRs1uYkGOo3Hk2Ibc7WFIJlLf0x1HrqH
+	 dhEpWi0nrHODYNg/d699AFT7b/wrMqutoLCCkkwaqMZIfNEt1RCM2P1cKs19w7gMP/+uF
+	 7XmQzm7pEJjvFclO2EbQ0T4kll0hLGrRY74mEmq1tsDsjmqDEHalklJeRYnhGHD5ZWiri
+	 t2He666ybkbKfVc/5XKi2r30dTt47IVScybBEc0mcLwrPcIitv3uOEyprIkzjefL3/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006541;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FIDDdVEwY3+MyHVHGMtrFa+0kjTYcQBtKkSdRHunpFw=;
-	b=YoYLUDRHPD8d9vKHJxAo0wEyAga1cE43SBWZAkHqMGZb7h260r7An5qbLIa6X632+Yzl
-	 BR4uxRByxvdYvYNvrU2LNCIlswwgB4urWQwDJaGioV+XXRxKfSciQbfuFQbP5ehM24hMj
-	 Fs/Y+xoBN2y09Aqd9HGQWoA9EEUXs5k87Btd+hmTqjyrjonBGPVX7WRkStWzY2MBUEGDo
-	 ESwTHYdVtnjqbJ+w5niU4UuiQB3T8YEyek/zAW582so+Hfxt4X4dtLPp4Kw29PoLTlVu2
-	 WIEmWNqXtI+r7P1bbbmTpB2merHm9+niZ5hhrGAU3lL6bFokyVFHeITpV0DAnxNJm7Q==
+	bh=+alRlRBxbinsPNEaTUGODgymfNxG8wndptJacxDWbsE=;
+	b=bWLoLs7zbC+p0Gzq3z/hTrUIHTNQwXRSeOTssjqyX+lLbQrQVrVxByss0aZkVtA9kpTR
+	 4qG3hCMAK9SPjHLc2l1zDSEEv8XUPEaXC68jDNe3bAdt3W7peGM2IwicqS2JfN/jt0+5K
+	 Acz4hRuuh1p2qfclFjUGIXBwIvHdlpaxndlhgefNYxj51nh32tOZd5vTq6srbf/aEwY/W
+	 OpXVYHpnFKR2wF2gEKyoEH7fSeB1J982Cfc+RnFuMIwiFELoqMnU9R07AjOpf54OuZGjh
+	 7xCbXfGkRP/AjO4LygE2EPqdqUxWWWasUQeiYZzquysMyJ7WWRmM5fNY8SV/KY60FQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqbKHOBT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F19RJ1Kj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F41606A336
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:28:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6B6606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqbKHOBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC031F01563;
-	Fri, 11 Dec 2026 16:28:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F19RJ1Kj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77251F01568;
+	Fri, 11 Dec 2026 16:29:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006533;
-	bh=FIDDdVEwY3+MyHVHGMtrFa+0kjTYcQBtKkSdRHunpFw=;
+	s=k20260515; t=1797006540;
+	bh=+alRlRBxbinsPNEaTUGODgymfNxG8wndptJacxDWbsE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CqbKHOBTtBQ2HQ4vDwT+SmdyJPawzBaV5oioPRRbmK9ntMxUm/YhJ6OY1/3AF/PUn
-	 JHjq1aAlp8N9bdmepryO3KudJJdD2Y+m2Lf5IUv9wkRmNHqJn6Bg1caNy48GGbD+wf
-	 GnrKdJleZThSJhVbe8h5xasTOsQ4ZIYSS4KyIyIDlZYJM2X8XwYXrTWyIKtdY8etcL
-	 Yz2u+O1YBaYFkms5Ajo9jZpfUHLsyiK7eP6XHQ40BQPDd8vqpuG+QWtVgDuzdf0IOo
-	 DGcd5u3PHbMxSy1anELJ7ypFpYWcmrhmzRUj9Om4JuX1BLN0zm9Zp6T30gf4ldDBAV
-	 yr9+CEc5K0tWA==
-Message-ID: <sashiko-outbox-263953@kernel.org>
+	b=F19RJ1KjHPw9jjngbXDvTM3PJcExcaoMhLphUEXEBHgr7AAfK3o4H8U6xPRaaixn0
+	 5hYgesSqTxrUK3d2Ymr6cYe7Ue7BbrJd2Yd/dQt2NykijguEk9mJU7wI3pETaKIUy0
+	 IWaisp7TzOxROcOoyPmK15hOGrwqrNZUwXsD40rBDQq5vFR6BhN/jIALnzq8D4q+81
+	 iq5NJuvAUiIEa7Cst5ru6JE7pgCnRMFexBj3MuuDp44MxdNoNlIJUWOkyBdn3DARCB
+	 O7U6r5A+2bneMwFj5Zu5LxbyKWiIvsoifoC3lnAsg9G8atU9KbWZj7zAOn9zpqbUlr
+	 aweC18HjFgA/g==
+Message-ID: <sashiko-outbox-263956@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/12] usb: early: xhci-dbc: Handle out of bounds
- xhci-xdbc capability
+Subject: Re: [PATCH 09/12] usb: xhci: Relax high-speed bulk max packet size
+ rules
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathias Nyman" <mathias.nyman@linux.intel.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261211160854.1094953-9-mathias.nyman@linux.intel.com>
+In-Reply-To: <20261211160854.1094953-10-mathias.nyman@linux.intel.com>
 References: <20261211160854.1094953-1-mathias.nyman@linux.intel.com>
- <20261211160854.1094953-9-mathias.nyman@linux.intel.com>
+ <20261211160854.1094953-10-mathias.nyman@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,64 +61,71 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:28:53 +0000
+Date: Fri, 11 Dec 2026 16:28:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] usb: early: xhci-dbc: stale no_mapped_legacy_cap skips BIOS
-  handoff
+- [Medium] usb: xhci: xhci_endpoint_init() passes 1024B HS bulk MPS with
+  no fallback
 --
 
-commit ac9600ebc7926b12cf17464cf007af2f389ac86b
-Author: Umang Jain <uajain@igalia.com>
+commit b1561584ca3d3be209d3c9ecac4c572b6ffa1b5b
+Author: Michal Pecio <michal.pecio@gmail.com>
 
-usb: early: xhci-dbc: Handle out of bounds xhci-xdbc capability
+usb: xhci: Relax high-speed bulk max packet size rules
 
-This commit updates xdbc_map_pci_mmio() to map up to the fixmap size
-when an xHCI PCIe BAR exceeds NR_FIX_BTMAPS, verifying that the Debug
-and USB3 Protocol capabilities fit within the mapping while treating the
-Legacy capability as optional.  It also tracks the mapped size in
-xdbc.xhci_mapped_length until xdbc_init() remaps the full BAR.
+This commit relaxes xhci_endpoint_init() so that non-Etron xHCI controllers
+keep power-of-two high-speed bulk max packet sizes of at least 64 bytes
+instead of forcing them to 512.
 
-> diff --git a/drivers/usb/early/xhci-dbc.c b/drivers/usb/early/xhci-dbc.c
-> index 955c73bd601f4..8d3d93812d237 100644
-> --- a/drivers/usb/early/xhci-dbc.c
-> +++ b/drivers/usb/early/xhci-dbc.c
+Link: https://lore.kernel.org/linux-usb/93d5aeb4-f1c7-9342-7bc5-4b277b4ec55=
+e@veikia.lt/
+Link: https://lore.kernel.org/alsa-devel/CAE-xCyPhrS6pgY0T9SG0TCubSi0CE2Yd5=
+H=3DttOzBmvgrR8fTPA@mail.gmail.com/
+Link: https://lore.kernel.org/linux-usb/348c50de-f922-8295-ef87-cf5cdea5c7f=
+4@gmail.com/
 
-[ ... ]
-
-> @@ -86,7 +97,62 @@ static void __iomem * __init xdbc_map_pci_mmio(u32 bus=
-, u32 dev, u32 func)
-> =20
->  	xdbc.xhci_start =3D val64;
->  	xdbc.xhci_length =3D sz64;
-> -	base =3D early_ioremap(val64, sz64);
+> diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
+> index d92d6a95264b0..2405af57e38d0 100644
+> --- a/drivers/usb/host/xhci-mem.c
+> +++ b/drivers/usb/host/xhci-mem.c
+> @@ -1473,10 +1473,22 @@ int xhci_endpoint_init(struct xhci_hcd *xhci,
+>  	/* Allow 3 retries for everything but isoc, set CErr =3D 3 */
+>  	if (!usb_endpoint_xfer_isoc(&ep->desc))
+>  		err_count =3D 3;
+> -	/* HS bulk max packet should be 512, FS bulk supports 8, 16, 32 or 64 */
 > +
-> +	fixmap_size =3D NR_FIX_BTMAPS << PAGE_SHIFT;
-> +	if (sz64 <=3D fixmap_size) {
-> +		xdbc.xhci_mapped_length =3D sz64;
-> +		return early_ioremap(val64, sz64);
-> +	}
-> +
-> +	xdbc.no_mapped_legacy_cap =3D 1;
+>  	if (usb_endpoint_xfer_bulk(&ep->desc)) {
+> -		if (udev->speed =3D=3D USB_SPEED_HIGH)
+> -			max_packet =3D 512;
+> +		/*
+> +		 * HS MPS should be 512, but Windows lets devices use anything.
+> +		 * Etron rejects MPS !=3D 512, many HCs dislike >512 and a few <8.
+> +		 * Non power of 2 troubles Fresco, hopefully it means the device
+> +		 * uses single-packet transfers only and 512 will work. Some 64B
+> +		 * endpoints (shared FS / HS logic?) use multi-packet transfers,
+> +		 * so MPS must be exact. 1KB EPs are unlikely to tolerate less.
+> +		 */
+> +		if (udev->speed =3D=3D USB_SPEED_HIGH) {
+> +			if ((xhci->quirks & XHCI_ETRON_HOST) ||
+> +			    !is_power_of_2(max_packet) || max_packet < 64)
+> +				max_packet =3D 512;
+> +		}
 
-[Severity: Low]
-Can xdbc.no_mapped_legacy_cap stay stale across multiple xdbc probe
-attempts?
+[Severity: Medium]
+Can leaving max_packet =3D=3D 1024 uncapped regress devices on non-Etron
+controllers that reject high-speed bulk max packet sizes above 512?
 
-setup_early_printk() calls early_xdbc_parse_parameter() for each xdbc
-token on the command line (for example earlyprintk=3Dxdbc0,xdbc1).  If the
-first controller has sz64 > fixmap_size and fails to probe without a
-mapped Legacy capability, xdbc.no_mapped_legacy_cap remains 1.
+In drivers/usb/core/config.c, usb_parse_endpoint() clamps any high-speed
+bulk wMaxPacketSize above 1024 down to 1024 (including non-power-of-two
+values or 512-byte descriptors with stray upper bits).  Because 1024 is a
+power of two, those descriptors bypass !is_power_of_2(max_packet).
 
-When a subsequent controller fits within fixmap_size, the early return
-above leaves xdbc.no_mapped_legacy_cap set.  xdbc_bios_handoff() then
-skips BIOS handoff and SMI disablement for the active controller even
-though its full BAR is mapped.
-
-Clearing xdbc.no_mapped_legacy_cap before the sz64 <=3D fixmap_size check
-would avoid this.
+On controllers that reject sizes above 512, Configure Endpoint fails with
+COMP_PARAMETER_ERROR and xhci_configure_endpoint_result() returns -EINVAL
+with no fallback to 512, breaking usb_set_configuration() where forcing
+512 previously worked.  Should max_packet > 512 also be forced to 512?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211160854.1094=
-953-1-mathias.nyman@linux.intel.com?part=3D8
+953-1-mathias.nyman@linux.intel.com?part=3D9
