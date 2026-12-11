@@ -1,74 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005597;
-	b=s8fQNUv3OR5lEPsPvpiB4Y6ZYXuLsOVW3XRSiF3ls5xIb/rFJ+GFN2cjya1yozAQEGQT
-	 07RxCgEj/Ke/FsDoUOD53+Mc2D5a5wJep2axKzLCPxUZooJ2oZC9hayBtXpvfykx4qHuP
-	 ow2dzpprCMCNezMnAjWNmRzEEJFY1hadNHcLMZxwboMlQGzmiDeJjZ5GxB+OjgPSsx/+u
-	 jom+TqP4trUgYFn7Oyd1siPtmi5RrNtOqdffBVTfpzKaU6GcyYDUhfTAlgZktqY6IFOhD
-	 HzVJpuoy7I57HY8HtpX0cCceI48pXQexZEBt9+6lHjtpQJ+uxLE7+PJiGi+qX0SaOng==
+	t=1797005599;
+	b=v7NsVkGvbfzrfH+28Wfp9wghk6oLyp/OcwxYWoHBdjR+/zDkJasTO4vRoTfebBfvE/xq
+	 AnXILy52L4Zd1Jd1ubszR8M2tdiGwFqhLGzeR6vDg72wYnZCnSUf24aKRgR8A1pyBycmj
+	 7jABY10rnF7JiArMGVbA+PYfgKSnTfoDkmgxiuVRZ1X3ltOdUci4DVjVoVMCpXYUWLoTJ
+	 fY9bXVXTkChtBd0C3F5NoQhhiWCml0fmfFRdA2nN4861r8LO1/AZQ70lH6ffWTopAzdsL
+	 hypDHrC15PTFG8N4VFaWOi8JywZTx6F08bP/cqYKDtO0IXR1do9ue/bHtmSFwS5Nolw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005599;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0W9bZKzQgUnm0is7E0t6NvM7MEuMlA3Z64JCBgrOyA8=;
-	b=llH1j9jAJrx/5CTSbCGSH5r/L90taEjpZVGqHwe/lSk5xPyHefuZsQdgTBPpkaro4Vwe
-	 FxVDzzd4deMQAuZvd0piYvY0itjtY1IJhZ2GWglCB+zK0dNC5deQ0UY+li2KYU1/ZO7nn
-	 OWDOvVDjTl6Pr5hw5Se+ZkIUeiv58DfexoeDimqWRoxyrhI/fzxjJmGZTrQyAmGSKrPRj
-	 qkBivK+uqe/jIZZBkvfIxUFmYfZKg355tUg/PHdI+fdCE1EBk85s/TjGmguVdER55YC0p
-	 aObw4sSN3QJpeBSnKETS/NkSIJgkjNbyD3vnnLfJuBqQMUXOQBsmpdDvpwPxxxt+KOg==
+	bh=QXpMI0LPm8FbrMhtG18voRotYUNRz6nYnWk847f+JCg=;
+	b=0dYuF8PxYoXbNtqB24HCFU+3Gxxe06XElSrJEnLyyYH84Bt7Cd9gKSWlO/dcF5G/Fe2U
+	 FTsq7Wb4FmYYVOHsNEMKLj5Thgmqgxc++FsATQuaDnJm1q4l3SVPoG1jNRppekC/awTJB
+	 aTE9rvbMCPj/wZ4k9UeWfhoXPTZ2juOXW+X99ZL4sQ5QPtefubOTuS5BLMv8CA2g22fhE
+	 2+f1k0zt9aetnajufb8vVsBZ0/6lIoJQ+OYcHr7JV1ULWigaEbOa0V4dJpdjA7H6HVu/w
+	 Hq/xZbqmbTiobRHwHg+iu4fiH+pi+1ba6ya4lDRm3uhp0C57aPnqCRpMNFiNlMZMeog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ABX/WvkR";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9bTtxy8;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1390D606A327
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1390D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7DB606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC7DB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABX/WvkR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9bTtxy8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797005597; x=1828541597;
+  t=1797005599; x=1828541599;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=5gloPCrze5C6Zi8pYax0p7cd7iCrUPMrWzSReQZjDUQ=;
-  b=ABX/WvkRq0nAqKY7Gke4eOFW+RYr3DtvLpA39YIObUSjV+arrX2akdle
-   ojZG+xu58If8hjI0kZhaArkq324R5oS2CanCSC7nf/ZRjfp817NFqJLN8
-   agv7NbjahaNeLYFgsiGnVXCW14Gx0Ix78n4LupswMTOA5Ez3anqBeb23r
-   nOQf2/o8XYsxAnsLSONjaoJyTsezSus9ssR4JIh/zD+cxv5CHx8L8ZG6T
-   wNoJ44b9uYlZhc1pupPzblfA9Lf+lrv/dKcDS9/DnaSyZLTdeh3rYwPYW
-   bi7ggYRmj+mzKkkHP16p9PYL2ujLhZblHUyKhIZiOtzyeEanM9tOYB/e+
-   Q==;
-X-CSE-ConnectionGUID: OvcPe8exSG2qSLp9AglZTw==
-X-CSE-MsgGUID: AOaZBgvaQRG4vWHASFmd+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="787219"
+  bh=WDn84kz32w6/fnmSvN4MOeK2oNC6+7qM8r7SDpdSiMI=;
+  b=j9bTtxy8+HASQ3sNnuBIifKMhNZtFTcvO/Rw3reMhjO2ksiFFTJyHJ/P
+   iR2gIuyhVdIzMqiy4Rfmz8vEc+WDA1u49yhufDBUoD1cZ5K8NqsEh+rMK
+   qklXZbPhVGEWOVmKVPv7jJOZ1x+Eqnh8JMXSNy1X+y3U/YahuPmLCilzk
+   em2XUz/+KUbUX+JuPhOTSwSKr1CPpx/iBruSNxyTfbvNBf8PoI9sAffBS
+   KTO7iaezrznazmEtqzMScL/IT9jPrOVdhSwRY8LnETJPeJ1G5cHbBBPI6
+   r0zdOspMcRoHCkLkqPMsEpiwvPIy9EVlt1T9c6lHSAtUy708g313jh49G
+   A==;
+X-CSE-ConnectionGUID: 3UuVFaiRRRqP377i0KdPUQ==
+X-CSE-MsgGUID: ZxgPrsVoSDWJX4gCr07WYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="787222"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="787219"
+   d="scan'208";a="787222"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:17 -0800
-X-CSE-ConnectionGUID: WUtINfvNQJGajY4mUmiiGQ==
-X-CSE-MsgGUID: CFovqv+2S0mOH2DkqAe/Cg==
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:18 -0800
+X-CSE-ConnectionGUID: e0lmzTcVTpSYDFyL0gE1JQ==
+X-CSE-MsgGUID: aXc16e8xT0qWObd5jD0Pgg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15699604"
+   d="scan'208";a="15699607"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO mnyman-desk.home) ([10.245.244.213])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:15 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:13:17 -0800
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 To: <gregkh@linuxfoundation.org>
 Cc: <linux-usb@vger.kernel.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+	Henry Tseng <henrytseng@qnap.com>,
+	Michal Pecio <michal.pecio@gmail.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 10/12] usb: xhci: sideband: fix ring sg table for sub-page TRB segments
-Date: Fri, 11 Dec 2026 18:08:52 +0200
-Message-ID: <20261211160854.1094953-11-mathias.nyman@linux.intel.com>
+Subject: [PATCH 11/12] xhci: increase xhci_handshake() poll interval to reduce timeout overrun
+Date: Fri, 11 Dec 2026 18:08:53 +0200
+Message-ID: <20261211160854.1094953-12-mathias.nyman@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211160854.1094953-1-mathias.nyman@linux.intel.com>
 References: <20261211160854.1094953-1-mathias.nyman@linux.intel.com>
@@ -83,146 +84,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+From: Henry Tseng <henrytseng@qnap.com>
 
-xhci_ring_to_sgtable() populated its sg_table via dma_get_sgtable()
-per segment and sg_alloc_table_from_pages(), both of which only
-operate at whole PAGE_SIZE granularity. Since TRB_SEGMENT_SIZE (4096)
-can be smaller than PAGE_SIZE, these helpers describe a full page for
-each ring segment on larger-PAGE_SIZE kernels (16K/64K), and cannot
-correctly represent segments that share the same physical page.
+xhci_handshake() polls the register with readl_poll_timeout_atomic()
+and a 1 us delay. Commit f7fac17ca925 ("xhci: Convert xhci_handshake()
+to use readl_poll_timeout_atomic()") moved it to this helper, which at
+the time computed its deadline with ktime_get(). Commit 7349a69cf312
+("iopoll: Do not use timekeeping in read_poll_timeout_atomic()") then
+replaced that deadline with one counted from the delays, which does not
+include the time spent in readl().
 
-Build the sg_table directly instead: allocate one sg entry per ring
-segment with sg_alloc_table(), and fill each entry explicitly with
-sg_set_page() using the segment's own page, TRB_SEGMENT_SIZE as the
-length, and offset_in_page() for the exact intra-page offset. Walk the
-table with for_each_sg() so this also works for chained sg tables.
+On an AMD Raven USB 3.1 xHCI (1022:15e0), the 5 s command ring abort
+handshake in xhci_abort_cmd_ring() returned -ETIMEDOUT 15.41 s later:
 
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
-Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+  [  194.053352] xhci_hcd 0000:0c:00.3: Abort command ring
+  [  209.463335] xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
+
+Increase the delay to 10 us, so that it is larger than the time the
+read takes. With this change the same handshake returned -ETIMEDOUT
+6.05 s later:
+
+  [  228.874047] xhci_hcd 0000:0c:00.3: Abort command ring
+  [  234.925506] xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
+
+Suggested-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Henry Tseng <henrytseng@qnap.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 ---
- drivers/usb/host/xhci-sideband.c | 80 ++++++++++++++++++--------------
- 1 file changed, 45 insertions(+), 35 deletions(-)
+ drivers/usb/host/xhci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index 6f7712f95033..35a7166aa974 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -8,68 +8,78 @@
-  * Author: Mathias Nyman
-  */
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index fd1a73f61663..787f2525529d 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -91,7 +91,7 @@ int xhci_handshake(void __iomem *ptr, u32 mask, u32 done, u64 timeout_us)
+ 	ret = readl_poll_timeout_atomic(ptr, result,
+ 					(result & mask) == done ||
+ 					result == U32_MAX,
+-					1, timeout_us);
++					10, timeout_us);
+ 	if (result == U32_MAX)		/* card removed */
+ 		return -ENODEV;
  
-+#include <linux/dma-mapping.h>
- #include <linux/usb/xhci-sideband.h>
--#include <linux/dma-direct.h>
- 
- #include "xhci.h"
- 
- /* sideband internal helpers */
-+static struct page *
-+xhci_segment_to_page(struct device *dev, struct xhci_segment *seg)
-+{
-+	struct sg_table sgt;
-+	struct page *page;
-+
-+	/*
-+	 * Remapped coherent memory is in the vmalloc area, where
-+	 * vmalloc_to_page() finds the page for any offset into the allocation.
-+	 * dma_get_sgtable() could describe the buffer from the start of its
-+	 * allocation instead.
-+	 */
-+	if (is_vmalloc_addr(seg->trbs))
-+		return vmalloc_to_page(seg->trbs);
-+
-+	if (dma_get_sgtable(dev, &sgt, seg->trbs, seg->dma, TRB_SEGMENT_SIZE))
-+		return NULL;
-+
-+	page = sg_page(sgt.sgl);
-+	sg_free_table(&sgt);
-+
-+	return page;
-+}
-+
- static struct sg_table *
- xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
- {
-+	struct device *dev = xhci_to_hcd(sb->xhci)->self.sysdev;
- 	struct xhci_segment *seg;
--	struct sg_table	*sgt;
--	unsigned int n_pages;
--	struct page **pages;
--	struct device *dev;
--	size_t sz;
-+	struct sg_table *sgt;
-+	struct scatterlist *sg;
-+	struct page *page;
- 	int i;
- 
--	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
--	sz = ring->num_segs * TRB_SEGMENT_SIZE;
--	n_pages = PAGE_ALIGN(sz) >> PAGE_SHIFT;
--	pages = kvmalloc_objs(struct page *, n_pages);
--	if (!pages)
-+	seg = ring->first_seg;
-+	if (!seg)
- 		return NULL;
- 
- 	sgt = kzalloc_obj(*sgt);
--	if (!sgt) {
--		kvfree(pages);
-+	if (!sgt)
- 		return NULL;
--	}
- 
--	seg = ring->first_seg;
--	if (!seg)
--		goto err;
--	/*
--	 * Rings can potentially have multiple segments, create an array that
--	 * carries page references to allocated segments.  Utilize the
--	 * sg_alloc_table_from_pages() to create the sg table, and to ensure
--	 * that page links are created.
--	 */
--	for (i = 0; i < ring->num_segs; i++) {
--		dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
--				TRB_SEGMENT_SIZE);
--		pages[i] = sg_page(sgt->sgl);
--		sg_free_table(sgt);
--		seg = seg->next;
-+	if (sg_alloc_table(sgt, ring->num_segs, GFP_KERNEL)) {
-+		kfree(sgt);
-+		return NULL;
- 	}
- 
--	if (sg_alloc_table_from_pages(sgt, pages, n_pages, 0, sz, GFP_KERNEL))
--		goto err;
-+	for_each_sg(sgt->sgl, sg, sgt->orig_nents, i) {
-+		page = xhci_segment_to_page(dev, seg);
-+		if (!page)
-+			goto err;
- 
--	kvfree(pages);
-+		sg_set_page(sg, page, TRB_SEGMENT_SIZE, offset_in_page(seg->trbs));
-+		seg = seg->next;
-+	}
- 
- 	/*
--	 * Save first segment dma address to sg dma_address field for the sideband
--	 * client to have access to the IOVA of the ring.
-+	 * Save the first segment DMA address for the sideband client. The returned
-+	 * table is metadata and must not be passed to dma_map_sg().
- 	 */
- 	sg_dma_address(sgt->sgl) = ring->first_seg->dma;
- 
- 	return sgt;
- 
- err:
--	kvfree(pages);
-+	sg_free_table(sgt);
- 	kfree(sgt);
- 
- 	return NULL;
 -- 
 2.43.0
 
