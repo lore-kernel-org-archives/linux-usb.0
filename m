@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008269;
-	b=mpDx51qMhs21krsSVCeQ/iBbf+Ju1QGH1nP0PylBhS17ebQdK5QYlCrjCt2tKZRxglVS
-	 DeeNZugBoP0Et9SafI95pKkSvavI9t6XDNgF1NKoVDQT8GFJcM1ozLJjugnMcdM702V71
-	 FLjsj46EbHIhT2ExlpCccLjv7t6Hz9GQEqWNjK5YwHFeLQshlrXx9CKe2iIm6xFM0EIOR
-	 3y0yP9FU9EOeTR9KE5s/kzDdhAtfhYCShOIUJl/noM28ymvTnrx+aGBaWNx8DUgOBMcrf
-	 wgdSg53TxOeO3m7B8hSofE8oJ3Ps+indHFXtOSBg44dM9LMrXSzXaTKZVDfdn8SWnSA==
+	t=1797008351;
+	b=P0bO82F6nRicXWyc89s+aF8SLzvhE/EdCMCIkO1VxyFl8NHQffCwoXtk/IDWUQZ3fRT3
+	 bjJ4f/sHjggs9KaFJifRrwx93n5QiLp2pLRApDnWDGfXYAeUisf1hFAZl4BD8GcSaFB6z
+	 otIT+xK7sKgLWQHzK6b6jfrj0d+kut/uIf9kbGvz4bEh5d39F81+K9DHl3hn4VFdHvCYN
+	 y2AclbLAoZhmLz0m82zRjLaVC27CPyXD4YuGOFeNGNCmTaSr20LR5KMeZH8sAA7hx1qvK
+	 FKETDllTKbwuUAKSMMkT2Sy3qsTcHFqOGfUUUeQn0gY3ppLyrflOIt08QqTXjozXTbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008269;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NDvllbxqlmFjhLMNB6Otyu9xOpVNfwcsL8VQA8Ons/c=;
-	b=qi3KWtOgM8fii2nPvJ+2GMRuRyvLI1gKNkPMxvjw6hyUPEZ9lytUmsm5hFMnDyajkAm3
-	 V//WpWmb8TmMRha+x9o3E35193NNXLkjtk4l4TW+mI4YPyS+FTwWGS5zXxfDim29zLiXm
-	 rL4emNROBHQ7z6obWbTQ9h3jFhO1Sq7BRWOGp0scqWA8JPLLfsyKGOM2IWpxrlIRbA269
-	 kDM240mrsAB4oIVOuVKxt+tc58sm0XzAho160JbA2w3eKB34UNjLFgu9EYUUH0xbLXXUg
-	 vHljpf6Y9Fg2wl8kg7TfCRoJ1LR/mQ/zHIemUtlGh0t0Y9XmDcsa9AUmK7oBSlzjz7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008351;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=hD1gDWHYTOR9OPBfW+gW9eL1VW9Vy7vakEMCPmF0KdQ=;
+	b=WrJXLhR1+LiQGJC6jwzdxXXnG/08AQCYtuIDE3Wa17Cgf3ODHDTD/AIFFJ6KsAVKHs3F
+	 vycGoq1+ByQCVvmQAaK8H4tM7mFUoKypM7B1LOvwkVUIsA5C7bNBIXLKJMC2R73SX4PGv
+	 HxFCQnUHdD8llehOfGiQAg3yB5B7f0pzZOXF24SJ6oC5vGlZkqlyMIfo3chT8uQayZg8e
+	 FZbV5spv+Y14SfmihUAOZX+hPjm5sbNRF/JrizqYZ7LrUlM0xyTKFLvX94UBXN3amU2kN
+	 M942U+6+bcbKyAPjdS2VnD5iUduMhVbmZNjXoOZuLiXuUaD6KYpqffdyxj3Ye/nvTwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJIFRope;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJM1Alet;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787E5606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E559606A32F;
+	Fri, 11 Dec 2026 16:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJIFRope
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425561F01562;
-	Fri, 11 Dec 2026 16:57:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJM1Alet
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE80B1F01564;
+	Fri, 11 Dec 2026 16:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008269;
-	bh=NDvllbxqlmFjhLMNB6Otyu9xOpVNfwcsL8VQA8Ons/c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SJIFRope0fQYi/JZyINyI6VEfRAij0yLYRRmtGfFf6QZur7PSsOYfUKX7FVKHUc7W
-	 KFBGG5tbYPMZIfYs8tjTXO6ZTIsUDPEyJCI0/QvVRb3oP6HevnExtwDA87Hk5nhemf
-	 TDEe3+X8P5KuuXwEVw3TQSyQl8BZ9uHNFEkym15NrL9KdCj9tfyUVHK7wxeEYnkWZ4
-	 HwnhsS6y1GfvaN8Uc7KFMmdlkZVFmvix1keSDAone1L79Ry0L0sPb/vK3Gmfhc0q3T
-	 pPgn8fliDUU/qecr4OASTRFb7Xi0tzbxdhtM5BkgxTgvNUEYrcZqsVhzijsEKlKIQA
-	 U0rkgb8U++hLg==
-Message-ID: <sashiko-outbox-264032@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications
- from a freezable workqueue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladyslav Tymoshchuk" <tvlad744@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797008350;
+	bh=hD1gDWHYTOR9OPBfW+gW9eL1VW9Vy7vakEMCPmF0KdQ=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=mJM1Aletciv0DhdHr/R7hOjYYjj5moiYBa5Vs1p5tZkAvdGOg2M8wesKmvLllRYCQ
+	 6mFtJGwIcOgi4TSbEVrGNfxw3NXouYIZmzAmw/K+t7cw99shq3t53W1eO3ejQFUxYc
+	 WSdRZer7cJyIcqy+xaO5hVGlqziMRV947Ku3RAcfJHXRODbYtPnaihkbpajjEDf1xi
+	 KKNZS9vN6g5Xb06Zn6kSyqcSRBtz2EzD6LfqJ7jArdgctlRnnsNr7HLQ7w++Jimu3k
+	 Y7T58l2t2fJ0ASz4aI35Fr3+YxbPkRhVqY4NoJ8EPHty7DyMp1bUl19TSlkPvnLZ+5
+	 47vMjM+TnM45w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B39391B056;
+	Fri, 11 Dec 2026 16:59:10 +0000 (UTC)
+Subject: Re: [GIT PULL] USB driver fixes for 7.4-rc7
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axwZwB3U7cR7fsnL@kroah.com>
+References: <axwZwB3U7cR7fsnL@kroah.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <axwZwB3U7cR7fsnL@kroah.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git tags/usb-7.4-rc7
+X-PR-Tracked-Commit-Id: 31c91301ab1b102861bc7e7ee422d88fa246b483
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 3f761cd67111a493baad50186d4661134858afe9
+Message-Id: <179700834949.812748.14983327544970890929.pr-tracker-bot@kernel.org>
+Date: Fri, 11 Dec 2026 16:59:09 +0000
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,28 +67,16 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:57:48 +0000
 
-Sashiko has finished reviewing this 7-patch series:
+The pull request you sent on Fri, 11 Dec 2026 16:41:52 +0100:
 
-- Patch 3: no issues found.
-- Patch 1 ("usb: typec: ucsi: Clear the connector state on unreg..."): 1
-  potential issue (1 Medium)
-- Patch 2 ("usb: typec: ucsi: Disable notifications after unregi..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 4 ("soc: qcom: pmic_glink: Deliver notifications from a..."): 5
-  potential issues (1 High, 3 Medium, 1 Low)
-- Patch 5 ("soc: qcom: pmic_glink: Report wakeup events on behal..."): 1
-  potential issue (1 Low)
-- Patch 6 ("usb: typec: ucsi: glink: Wake up the system on conne..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 7 ("power: supply: qcom_battmgr: Allow charger changes t..."): 2
-  potential issues (1 Medium, 1 Low)
+> git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git tags/usb-7.4-rc7
 
-Detailed reviews have been sent as separate replies to patches 1, 2, and
-4-7.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/3f761cd67111a493baad50186d4661134858afe9
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211161608.1773=
--1-tvlad744@gmail.com
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
