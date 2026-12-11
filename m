@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006842;
-	b=RFXIekV4+7H0Ig1i9RI77lxY+9ODO9+UTizZs4mpdaV3IiC0HM5+dDIAZ/dL0r297R3L
-	 KKFSvakec+PKO/xjoh/SLjI+yxKwncx4sGfkQWWJxWPWR4mabSwLOJMW8PGNCHWbvcvfD
-	 V3WWbX+8a9JLNzAVUJKI3FMb4qBt5YnHiMcYxjrJcNBvaGA4Yy5fG73DMnRTptJ6/YTFI
-	 cmWCnoBvdzuXr4061NMCT7MAB5FeGEPLnJQu3JP36Vz7QQPkKRzq8677lFUZTk/a0pHyk
-	 vSyYuYEhvpG0pxOHZvRoHRiAEKbY5WSQdgZNXcNAhTlxIHWMRTsI3lWkoVfcn2HC69Q==
+	t=1797006851;
+	b=1JAwRqPOgSGQ6+klXXizRdwfu8Av3l9EizQDFePldYzdQjIS0jtsEH84BSBt6W2bnysO
+	 XaFdBWT7ZH3yBI2t6+a4BAwJtXWlRbUWOvlhQN2Uc/0Nu/ZJoce1szk4evNt3sVN5duQA
+	 omj4o5oYglwzCfhHzb/rS4mB6LXboxZsybYQ7orW7zN5ZNgcswhMsSXrU5oy7gLIzzPnj
+	 Y+cwG7PO/xlIBH+Y30P17BCptN+LrdzLUlJuE5U+s/8mfo04mIl6iMwoSwqM/tbWAtrTQ
+	 aQupvkjeeVwrF6FUmdDI0z7WpZnbOQjHFTBkYqByPCe8hAvq1OJdIbuFQaOXYf5p8qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006842;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yDmP5FsbnlCHt/SNXAYvLntKHpvdhxP1BmoYtc5AkGA=;
-	b=SLD1+VvFKSYvCvS2B3a37uZ397jwu9xDd1b2s/PU7LfopjMMf3AoFHJGU41PlO+B7uRZ
-	 01ZR0tJRicmaJyqE1vRrniciIZjnnMty0Mxgh+lu+ZlQI2lPjnfwYrjlPDAPTUT3laNSr
-	 sgqx506OY+xTGxZgwRl0yspbOV6OfmeeZWRcEGKXtRyCI/mLrYyuWMhD1u+x7ThBK9DNu
-	 3j8VM8/ChPFHVueW8gEeUiA0xzxHGO2lx+dPRmmdXKMYdrTEc2drUEGbzmlMgkVBoK5op
-	 rqFTLAitFOGzjUu9NeoycDTKvzwXfckK7izBX+fZJv58ZiDK/FhZXonNmp5jEZY5VWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006851;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1hEk3CVeT9g2oqrtm/O+71cX/mPaugaadeahSxMK0+8=;
+	b=uYuGIw4uP3fMAjDXK4v/gNBj1l1ZB10yCQhMgN11cBPx1xSi+TxTOQ5Nbc5KC/IOcB5m
+	 Pef1Z4i4tZjBl6h7bIH5bUC7US3YCKTdm3MsfzYE9bJX0OeYwe4JMvXYszR/HYlqoKScu
+	 VGvX4ulSG50UMhyVp3j6F2eXVcDHeQFkyHuYtA8XNJMGVbH5poVUuR9LoWw/QRASKpwnX
+	 v4K/JYF5iFGgZheai5aVJ4Syo6a/yBSxxhjNTqH/JjBMFKxqQAjtL1hIs8wyOQbjDP8Px
+	 fdlhQ84PiCj8h+to428kMfJpcsO7xfLo/AaDcU70fQf8CqWoX1VxXjzStW/cCJgMhxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftNEsZbG;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PV25xVeW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89CE606A681
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89CE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0851606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftNEsZbG
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so646004f8f.3
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:34:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006840; x=1797611640; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yDmP5FsbnlCHt/SNXAYvLntKHpvdhxP1BmoYtc5AkGA=;
-        b=ftNEsZbGp0wWZu0Kei1Fi0k7Nh4WbdDSLZMch5ONG0UDfe/LdnX97UkXa4bCiJ3wKK
-         lTqZ581Mrov4UMgcOn8rkn30xr4/Bp+f1uKkLo4gfjEfMbcjb5YsqImWTD/hL9SQQZji
-         F7PNd11uRbqqL20KwCyTlpXcqlpxPACgVXAMlfwJPZagpjjTzgFL1c7LMKolxlfkYq/G
-         j3RGVq11e3v0wyendzi5ZPvVVvo312lqYYxSltWOlo0XFDWM0Mr3p//yqX7kP+YElSuh
-         JCm0h2NPhMynjj54T4HIzpvF8wRhXBQLRMsrw3NFuO0kqwIOrei3KieLnDRLH7aOiFxR
-         t+bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006840; x=1797611640;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yDmP5FsbnlCHt/SNXAYvLntKHpvdhxP1BmoYtc5AkGA=;
-        b=u/2LWOhQ+zg4ZhDFMj+dJytGVjIRvlSOMXYLDCgrml+S21/Ro760QFc5mDuj6DzVyp
-         GK4kdaibSOsRF3uzw6rgCHklTWdbRoSq5OoUELTLls/ySclcl6ZzRcQz1F2+hABPREIV
-         IqtQs2MK3psiIQcTklkiRoeORViIv76nXEUCJIkoWNTC1o+aDbZT5D62RbGN4ihSs4GA
-         5L4C7tJKg8kwO6eK5fO8VAzmsx9SUeOZDnlNMnDlzwUWm7byOKjACToLfNnPh0dvn6Bu
-         MtYyW8vjlupb+PTfQfMAHOkNk6x3kAhyM9gGlLddSV7KblpFl+wUV/kQZDfD08XEyxTZ
-         dz2Q==
-X-Forwarded-Encrypted: i=1; AL+hErG0pKbuQIwTgo5m4/W6Ij0G+Rf8+glGEv505A21QMzsbxAf/VNTA9EkxzRrzJk2CKbRC8Tiez1YtnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sxGZGvo+tldBuuCdavKizqYDGw1iYGsD1LscN0i3P5ecu4ouB
-	0hAUo6JrWQEmz2jxhd64M7WQ7bwk9knhotWLInY4pC9EQPuliwcew/rr
-X-Gm-Gg: AZFdTZftcj5FRgw4Onoow+RWobFiA2fZpNS8zoljn1NBVh5oF6KsVYJ5Hh4FA2lRtaq
-	QPG3JQa44XjM+n0LIha2cS9GN2s2NqN5zYkrfbNS1j3gXaY3cgcmtPuiE3p7C4xF63cwNQxdSUo
-	f37E92S5VlwWAfCvi5TIiKcuZfCkTVOwz/y4E/jBpAfyWiUeTE7jphXvGZmS0l1KWy5UV+Esc1n
-	vXh+2mm86cyhex6ZUfVHfFV+cUgxQm3V4T68oPv4WeNHsXX0JKFvKiv0CYJybqkIDOA41GOi8gj
-	uCxwvaqHEz+8eNx7q1SZL9A25mgipTseAnj6iSRWLg5WFgndGLhyO11rQeIeQwF5Fp/GvwE/k8W
-	cWdYCKO7xaX//u6NcsjEp+MMLMRV6p7fCgR6Mnq0J/hCz+ZHNWw7Hmyuc2lcfauAHuc2RbVPo0R
-	Lmh2sOv5BzQRzzPU6I1Wm002lFztVRjpTif04ori23vlTOv+cJ9CA/KvG7mcs/kdF0KLLZIdOhz
-	Bin/j7sUR56IksePCZKXq8lKhW0ETtaq2spp7JC3yTZX8Q62jIlRwmTkIZOrFtMsonzMe7Pwuy7
-	3BIgWvypC85zZNIdDZtPjjXlX+xSFTC3wYn1dfee/4Ger0634r+RBhQbiCsFCXMNlB/gK+SJPeC
-	Xit/HtlLorLjRHsQKIn3IjyhhNvt7g378269De3+vwcfYklEOweAKK9Xf4V0se7BKPvIr1WgOkx
-	WVJC1Pwo7Q9x7Elyj6acc/NLkte6vyTd39nd+ImL+foW8eQMB0OKjES5sFOYou
-X-Received: by 2002:a05:600c:470a:b0:4bc:29f5:f2d3 with SMTP id 5b1f17b1804b1-4bc29f604b1mr51258445e9.11.1797006840124;
-        Fri, 11 Dec 2026 08:34:00 -0800 (PST)
-Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 08:33:59 -0800 (PST)
-From: Mateusz Sikora <ms1qaz@gmail.com>
-To: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Oliver Neukum <oneukum@suse.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mateusz Sikora <ms1qaz@gmail.com>,
-	Willy Tarreau <w@1wt.eu>
-Subject: [PATCH v4 6/6] USB: serial: ch341: use more read urbs
-Date: Fri, 11 Dec 2026 17:33:51 +0100
-Message-ID: <20261211163351.63686-7-ms1qaz@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261211163351.63686-1-ms1qaz@gmail.com>
-References: <20261211163351.63686-1-ms1qaz@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PV25xVeW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38AD41F01563;
+	Fri, 11 Dec 2026 16:34:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006851;
+	bh=1hEk3CVeT9g2oqrtm/O+71cX/mPaugaadeahSxMK0+8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PV25xVeWvioaqMKTVbRHPbOLpo3NnirxrPjxbW2fxi1B2MHrwRzvRUOBInzmPi0jn
+	 bMKhyXaHRkn8BO2D7GwUMhAcg3R9GKtLD+dtYMvbsXSzPi6TT3J7kjpKzKXIWNkTkK
+	 IQvl02i0X90MwudSDqVNJMdKXY2A/PGaHW4CYe0DJkXpgk1d2HHekkoXZhZQcwcqf0
+	 s6lQJZ7CgPXu6+ubW9qJn1GFb0M6RsNUYAisMlnttHFCKB6bTcLzWEZPFJtmI9TdS7
+	 CgcSboMO2lQUAVH88TXeOc5ljYAJt7aAXz/UCqkUEzqqb0aJYPj8yYJvRY1ETFUcse
+	 ljqLZb/IOLVSg==
+Message-ID: <sashiko-outbox-263973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/7] usb: typec: ucsi: Disable notifications after
+ unregistering the connectors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vladyslav Tymoshchuk" <tvlad744@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261211161608.1773-3-tvlad744@gmail.com>
+References: <20261211161608.1773-1-tvlad744@gmail.com>
+ <20261211161608.1773-3-tvlad744@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,79 +61,102 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 16:34:10 +0000
 
-The CH340 has 32-byte bulk endpoints so with two read urbs only 64
-bytes can be in flight, which is less than 0.7 ms worth of data at
-921600 baud. Characters are lost whenever the completion of a read urb
-is delayed for longer than that.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: typec: ucsi: unlocked ntfy read and timeout in
+  ucsi_role_cmd()
+- [Low] usb: typec: ucsi: missing Fixes trailer for commit 74ce3e412748
+--
 
-This was first observed on a Raspberry Pi 4 where heavy network traffic
-through a Docker bridge delayed the softirq that gives back completed
-bulk-in urbs, on the CPU handling the xHCI interrupt, by up to 1.1 ms.
-With six devices receiving at 921600 baud while Docker networks and
-containers were created and removed in a loop for 150 seconds, the two
-CH340 devices lost 392 and 398 lines of output in about 220 seconds of
-recording, while a CH343 (cdc-acm) and three USB-Serial/JTAG devices on
-the same hub lost nothing.
+commit bbd8889a2a9c9e780ba48f2144824ad28921005c
+Author: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 
-It can also be reproduced on x86 (Intel Sunrise Point xHCI) with the
-same kind of load during 135 seconds of a 180 second recording. A CH340
-receiving 24-byte lines then lost 335 to 436 lines per run at 921600
-baud, and 681 to 703 lines at 1500000 baud. The largest gaps there
-correspond to about 7 ms of data.
+> usb: typec: ucsi: Disable notifications after unregistering the connectors
+>
+> ucsi_unregister() disables notifications while connector work or a
+> partner task may be waiting for its command to complete. The command then
+> times out, and canceling the work or unregistering the connector waits
+> for it.
+>
+> Connector changes are ignored once ucsi->ntfy is cleared, so disable
+> notifications after tearing down the connectors.
+>
+> Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 
-Using 512-byte buffers instead also avoids the loss but had to be
-reverted as these devices do not send a zero-length packet when a
-transfer is a multiple of the endpoint size, which could leave received
-data stuck until more data arrived. See commit df7b16d1c00e ("Revert
-"USB: serial: ch341: fix character loss at high transfer rates"").
+[Severity: Low]
+This fixes a regression where ucsi_unregister() stopped keeping
+UCSI_ENABLE_NTFY_CMD_COMPLETE enabled while tearing down connectors.
+Should this include:
 
-Use 32 endpoint-sized read urbs instead, which gives 1 KiB of buffering
-(about 11 ms at 921600 baud and 7 ms at 1500000 baud) without waiting
-for short packets. This is what cdc-acm keeps queued for a device with
-32-byte endpoints, 16 urbs of twice the endpoint size.
+  Fixes: 74ce3e412748 ("usb: typec: ucsi: Optimise ucsi_unregister()")
 
-With bursts of 32 to 128 bytes followed by a pause, 512-byte buffers
-held the data back for 200 to 800 ms, until a burst ended with a short
-packet, while endpoint-sized urbs delivered every burst as quickly as
-the stock driver.
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index ea8a8972317dc..e1f11f7482f18 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -2442,20 +2442,18 @@ void ucsi_unregister(struct ucsi *ucsi)
+> =20
+>  	ucsi_debugfs_unregister(ucsi);
+> =20
+> -	/* Disable notifications */
+>  	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
+>  		ucsi->ntfy =3D 0;
+> -	ucsi->ops->async_control(ucsi, cmd);
+> -
+> -	if (!ucsi->connector)
+> -		return;
+> =20
+> -	for (i =3D 0; i < ucsi->cap.num_connectors; i++) {
+> +	for (i =3D 0; ucsi->connector && i < ucsi->cap.num_connectors; i++) {
+>  		cancel_work_sync(&ucsi->connector[i].work);
+>  		ucsi_unregister_port(&ucsi->connector[i]);
+>  		lockdep_unregister_key(&ucsi->connector[i].lock_key);
+>  	}
 
-With this, nothing was lost in the setups above, in two runs on the
-Raspberry Pi and in five runs on x86 (two at 921600 baud and three at
-1500000 baud), nor in three x86 runs with continuous traffic through the
-bridge at 1500000 baud. With 16 urbs the x86 setup still lost 6 to 13
-lines at 921600 baud and 237 to 279 lines at 1500000 baud. Note that at
-1500000 baud the buffering is about the same as the largest gaps seen,
-so there is little margin left at that rate.
+[Severity: Medium]
+Can clearing ucsi->ntfy here race with ucsi_role_cmd() and still leave
+notifications disabled during teardown?
 
-On OHCI the host controller gives back completed urbs once per 1 ms
-frame, so two 32-byte urbs limit the stock driver to 64 kB/s, less than
-a continuous stream at 921600 baud. Reading such a stream from an ESP32
-on an idle Allwinner A20 for 0.3 s at a time, the stock driver received
-19.3 kB and this patch 27.0 kB, close to the 27.6 kB sent at that rate.
+Until typec_unregister_port() finishes, a sysfs role swap via
+ucsi_dr_swap() or ucsi_pr_swap() can hit -ETIMEDOUT in ucsi_role_cmd():
 
-This patch and its description were drafted with an AI assistant
-(Claude) and reviewed and tested by me.
+drivers/usb/typec/ucsi/ucsi.c:ucsi_role_cmd() {
+	...
+		ucsi_reset_ppm(con->ucsi);
 
-Cc: Willy Tarreau <w@1wt.eu>
-Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
----
- drivers/usb/serial/ch341.c | 1 +
- 1 file changed, 1 insertion(+)
+		c =3D UCSI_SET_NOTIFICATION_ENABLE | con->ucsi->ntfy;
+		ucsi_send_command(con->ucsi, c, NULL, 0);
 
-diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 569f4aede..c9ac114b8 100644
---- a/drivers/usb/serial/ch341.c
-+++ b/drivers/usb/serial/ch341.c
-@@ -868,6 +868,7 @@ static struct usb_serial_driver ch341_device = {
- 	},
- 	.id_table          = id_table,
- 	.num_ports         = 1,
-+	.num_read_urbs     = 32,
- 	.open              = ch341_open,
- 	.dtr_rts	   = ch341_dtr_rts,
- 	.carrier_raised	   = ch341_carrier_raised,
--- 
-2.54.0 (Apple Git-157)
+		ucsi_reset_connector(con, true);
+	...
+}
 
+CPU0                            CPU1
+ucsi_unregister()               ucsi_dr_swap()
+  lock(&ucsi->ntfy_lock)          mutex_lock(&con->lock)
+  ucsi->ntfy =3D 0                  ucsi_role_cmd()
+  unlock(&ucsi->ntfy_lock)          ucsi_send_command() -> -ETIMEDOUT
+                                    ucsi_reset_ppm()
+                                    read con->ucsi->ntfy  <-- unlocked, 0
+                                    ucsi_send_command()   <-- 10s timeout
+                                    ucsi_reset_connector() <-- 10s timeout
+  ucsi_unregister_port()
+    typec_unregister_port()  <-- waits for CPU1
+
+Because ucsi_role_cmd() reads con->ucsi->ntfy without ucsi->ntfy_lock,
+this is a 64-bit data race that can also tear on 32-bit architectures
+since UCSI_ENABLE_NTFY_SINK_PATH_STS_CHANGE is BIT_ULL(32).
+
+When it reads 0, ucsi_send_command() omits UCSI_ENABLE_NTFY_CMD_COMPLETE
+and stalls for UCSI_TIMEOUT_MS, as does ucsi_reset_connector().  Leaving
+notifications disabled mid-teardown also causes in-flight commands on
+other connectors to time out.
+
+Reading con->ucsi->ntfy under ucsi->ntfy_lock and aborting recovery when
+it is 0 would avoid both the data race and the mid-teardown timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211161608.1773=
+-1-tvlad744@gmail.com?part=3D2
