@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005779;
-	b=wSvS3RVye0ujYzGxT3KrYymFgBU7773YlacTl96908+T96FG/DIdzRZDvT9GcLSI3Air
-	 mYGtS1i8Yhf3q3JsZxZs9hJk++rNfDlgvwEJizuwpVaGpJh3PSyfIab98hIdMjnPpDcB8
-	 q2GK2i7NUR1zu3gKAtbvVOWfMFvvEB51QrpT3ffwSLBqLX1u10Yd7dyHEG55p6cSUakmy
-	 tn1DMIB25o550OnmXveY2LeT6il93rdMEf+5W7JaxR7kuYNJBO6Zi/VYS0+Dw9age9zxM
-	 pDLfTLmkUSYjkzax8qCx/p3z1pGISVY9lD+eZ+hmEdtWbH8TzJcHMCsKiPyUPPgSX8A==
+	t=1797005811;
+	b=TWzuBT1TuAkPsNkJRNIpQmsrKzhSTdKEOdTcKbXDbxeGsAg6xdPNkI8OteAPrNRoA18y
+	 fr2HxQ4baYrCX/QzMEmwiYXtRZN3M5Zclvjk8tK8e0Oe7GRAMgoTilAguczuHCP9PNBCR
+	 vjlNJ2wQ+uRg9unZRZSTvzNO483l9Ui9b+/r3Ea90Fb7gS3qJlgafS6EDBExH2bEy/qo8
+	 fy8Us+s3LiIu84LFUy8vkyG3QC+1qO3QqGAP5M+poSnqWrpkfxV1ee//lrUe6BkRL6kU6
+	 6p85w2MmaH7Vk1RO66gxuxTGurVNo5K0WyLS6XrgGgRZcGArVpTdhHacH7xbbzfTzOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
-	b=tAEgJk/jt72nfUq3iMrMWwr6gf3OSSbcfrzQl1TK8LlSeqAxRR4viWuaaBW/0iaZ6MxG
-	 FO22qSqcudF4GrQWyghB2whhUcKY+HKbBJmAvyi7PdSwcTIAhV2AtKsEbBUA34vl3PoUm
-	 ttjqQzpSSTn3xYmAKP+VkOY33jRgAynGO05hRc4OqmsJIr9QLNiFEy56f1q5Bn1DNiXM3
-	 6fRQZD2xiXZlRiC05hLgUOVgXiPq9JMiWShDazgYTFPJ7Vlc67ePth7ZNcokoEsebd99y
-	 IKzlX9/N/QafcJCI5+1eXwx1Jq8DY6WGQdg1DN3vnJW2mJMzt5lvhy+xZUXA7m4oxTg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
+	b=O6RVERvkBGogh3awqtIq1rclTF7moojB9DjJYpHPEaQfhUn7XTKS5W8ZfcJZtM1IUyEA
+	 JZCHyQDwNCbw4mRtOfn1wT8+y3B0kwWFe9guJYJuyQ8Uql1prZPx27VV/4971zMtuj+eD
+	 isD6S2XETU9aW1aS3euoXHpULFXZxDOGfOF7JuMpjs4rnUtBKW7Yi0csLrbF/TbP7Ih4y
+	 wtxxrbMw2lSyKBUItXWJTLUvnqurSj68cj0Mdkd8znycFaS+jHB7jAyKZ6ZduC7ATNHuV
+	 ygYve5lqzR2sMaYTJnp67evk8qRLqXmcWRWP3UP/GKO91A+iibrWbQ9i2N33ClAR7Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMuYFzwQ;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8TwIFG1;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEA606A327
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DEA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259E0606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 259E0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMuYFzwQ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso4873975e9.0
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:16:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8TwIFG1
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso9932005e9.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005777; x=1797610577; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
-        b=lMuYFzwQg+42e87RKAtrghWQ98POBOJs7dlNl0vkeRGsoooeziBqm0N4Opvr0g0dtd
-         vIyHWKRdL+aBDXU40eyDVYKMURbDt9T2B3bg3GfgpUvF5CzcqzoNptx3VXHW87RB5LeI
-         6HZQwR1cMjz+NuRq4//AT3zIHmDyHDpLoP5svT2KIO4DRExzDgBJ9IqmfmyHP3hLPqNi
-         Tty7iU76nv+mhBavmROJVtF6gJdUOJukZfbG4rckjaG/vU9oOYrXr1hRVun2RcPRwUXy
-         GsUmsFOmc/LgZccTVysvIZd8Yh+ssgvZPe0KI3KJhv7BYfX79DnSn+vl/nMEJ3XuUm6t
-         G0FQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005777; x=1797610577;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797005809; x=1797610609; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
-        b=dpgdOCR46d/Tj3CWfHyIBdj6A+b75oV/LX7YuclLVuOQstmf7pfMR1wENxmiNLJXkX
-         Sv1ZAr0XDUs/JJM3phfld9dNX8mTb1dTk/K0FvNHEZUfGLbkXwOafljVCbjEHoH5PTI3
-         nhTxE4MBdF92fmyZSu3SEMsDLTDVmehrIHJsMSQ1tnjye8hpX06TCDCuIjNYikXn35hv
-         HJi4JEAEGKy9FT06gH3HByl13AiWGQRSQpIqV8Y0UmX/lpFkJBac55rE7ieE6+3o+9Cv
-         lzeqI0oaUZKoZii6B2JvfeEKPyxYaDRCamQVrzOf0W+s74PVZ4iKtKfxyfA6fRaNcAL1
-         25Rg==
-X-Forwarded-Encrypted: i=1; AL+hErGUAnkIShDQtgQ1n3l2s7s5mb7EbVQtxvlce4YY3KKaLYrLsi9EZ9iZRjE9/RZ8apXBnhzBcNnlTd4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OmSVeQrLzUN11Y5MUEIXTt8qWFq7YeJk4/4WySKBJ7aPUZcBc
-	cT/jEQ5RcPK3MjxWssyYe6a2rm1286rn+xGZvPmSULIJ2GHO4/q+SnvAiNy6hWm2zXQ=
-X-Gm-Gg: AZFdTZff/7ckJS1GVb2+BajlxawRgPDiSmBb0MNyXVFIpsGKY0rnxbNVagAWWdK+4Zs
-	60Sle4Hu26gx1ieNlYlLa8d5QrTG9SzQbAHGoezhCvuV2cNIV2cVwNAbBtTVrefU4BV36PGJ5j3
-	lUT7YTeJ+kTAUWahUd3rOAt7R8rO2tOXYz5aWqiZHtDRWWQh6kqnGPC5Us7+6T7/KTDAFzMQr9G
-	P5uoH/6wRNXtwDT5ixl1n7iCesGuW7G9e66QFrG8h423qJLCWyGbVZ535kWDm1P20NLUtXrjUdh
-	0T6o7LHgPJ1+mGX19tZMZWeTkjxqIbFMVmPx7gWPSRX4scCKEpGNDBn3yPRXu2JQEB7yld4asOM
-	EB9zOwxSZWO6wYRPGKhC2xOgn1LxovdFtBkq00/XyZk4KwFGj9oJHLPC7GMccwBTotJ2ZHX7ris
-	Cw/OaOqHY4txE8v9/gaQpdi9CSsO87twFgh+VMgXPftMFRzyaMopga9ZrYbpovncLpbp3zSd9yz
-	P6sPUae/DsJjpzIGShiGvDv9JMT65DuVSJPDh1f9OZXWGR+xepekB3sfbDM3xWGpwEqMfAth6Lh
-	ArPBDh8I1dCWn4eLQ1AzwITq7fFbACzexIv5a5xCDu0kYnsOA6lCsFjBSc9nvhmd4kMuR9OZAA=
+        bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
+        b=V8TwIFG1Cgi3SZ74c23Ud25KULvIfBoX0THhrAEgAoFlUGKoVE6xNnp/J3mZG1KByv
+         7H48bhLYmdVdjep/qDaenIYtkQ+KTC8gWomT9p6xE9z995KTJHssiremLxRbCCJ3YvJx
+         RoJvKz5xJFbUIyA0Ptp6GdUbs9erkC9GTLEwFU3XREM+5yYF6hlJE3LLVj1JadvWA4J1
+         dbkLpRyttrUu81RbDdZuEf4pXetfvSDuwrrfaqCeLnGJFHF/jHVZIKlOs9hELGDMEV6t
+         CcKucTUw8fsFTwvKmP+MLTE4HWSj5OmPwrfKLwY2UM942DYTu+4eobo5HxnFtnhWPcmk
+         3avg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005809; x=1797610609;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JI/OBYeGPAQxeAm/uHe4sJGZzAhW/FTpvoJ61SbbFxI=;
+        b=EEMe+iLLvC+yCLy5Rj3z/6OLga/5N3ZWxKQSz1ayG0JB4zKVL8u9leiWihdNCeGg5U
+         ffQYgKbLi7V//rpVfOEEnK6sX40CmiDQcdtyPLK4xHsBJ43PnGMn8ZCpAmOvE3HehkPV
+         cH3jK5cn7Ldl1aMIA3iHtp/myNKbdXCeJdH3ZVWOPOGPQxa1W4xbMLnZZwUkZm9jlqCX
+         e0lk40scZK7kvplAOJCGjApXmfHwhb3dqPpguarHyM+uFIZFR68P70RsBuNV22K/evcc
+         hG6uQ3vdGm9CTHysGlSqVMmfprfEXQiitYQAq7Pd8tpAjEGwtqDU6ki11XM1wc0+d2Wl
+         +y+g==
+X-Forwarded-Encrypted: i=1; AL+hErEoZhiJvzhnFYZHJ5wcup6j5lp6NnbMUWpBhnOA0DY0bbNtOZxZXMKH7+dDwAjh7i63OuoToNSe04w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NqofM9GuKQH6/E+8vPz/PmB4sFGSR3QtrIWZEkXqmh4OSaC+K
+	bx9KISuwtcI1pwWKpb45jiU8p7QjHEBvDwDw3pAgkUUKxyhiauXY2oPv
+X-Gm-Gg: AZFdTZepwYNb8BcAlRJEyLzHp19s/EAFLaeBqg81GM+ctpU7YMzQJIJnVDWP6zsVlYk
+	8VaryI0zDHw4aM5fldBQCtMhMIAMQ9xgCm+7uubmAHyHR72T/Y/OOemlWKITuY86fQtJOemBYtk
+	Uzn3Tlf3EJVdjY0uHx/JlpoEVvSxwtLuxendYAu/EnOq4QTxwnIA8qhr+g3aWb0gmiPoYAlmYg9
+	rZWPgiPccwQLsy1uHWhpwVJxHtsnIjIzlePj541y39pPpMg+yBBs1VM6Rex+iL5UXnetJfmPYHO
+	FQhJPlwoenehqmIr2dfbmaNBS353smzapJb78mz2OHKCViqTkZTRxYNhQJI2M4vI9gXwlxYhvfi
+	rD0ad455Wf89WYiI9jyR32TeOXfV8Xh+Wx4mkBddSMiK4s5maKhq4+EdvF58F1uHr6Ox1vYEQxF
+	A+ysgmE7oUiNCeMqNrKpW7bY+yG+BrYk5DmRH/FyijqDSWPoZxYU26gz3ZUFMDxG/jcQv6xZ0wZ
+	vOWEcAxiEvpPLNmuSj1ndHZLPSgIejrZ75+hvjotEnbBx3i4Yf0LnXi2YKhKzFY+kmKGXaKLZUw
+	g6piyoGonVo6G0ErYp736kxZbzwh/WBpSPvyzKnBDl4+I7wV1yTEjJN3z4ctEuV2zSt4YWjYOQ=
 	=
-X-Received: by 2002:a05:600c:1382:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc2c9608aemr41499995e9.17.1797005777178;
-        Fri, 11 Dec 2026 08:16:17 -0800 (PST)
+X-Received: by 2002:a05:600c:6215:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bc27b6b4a6mr68050795e9.12.1797005809415;
+        Fri, 11 Dec 2026 08:16:49 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm46153285e9.0.2026.12.11.08.16.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm58712885e9.0.2026.12.11.08.16.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:16:16 -0800 (PST)
+        Fri, 11 Dec 2026 08:16:49 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -96,10 +97,12 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-pm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Fri, 11 Dec 2026 18:16:01 +0200
-Message-ID: <20261211161608.1773-1-tvlad744@gmail.com>
+Subject: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
+Date: Fri, 11 Dec 2026 18:16:02 +0200
+Message-ID: <20261211161608.1773-2-tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
+References: <20261211161608.1773-1-tvlad744@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -111,95 +114,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GLINK interrupt is not suspended, so PMIC GLINK clients receive
-notifications while devices are suspended and can access suspended
-hardware (hit on X Elite [1], SM8850 [2] and SM8750 [3]). Commit
-c7c56b6ec077 ("soc: qcom: pmic_glink: Fix device access from worker
-during suspend") fixed altmode as a stop-gap and left queueing and
-wakeup filtering in pmic_glink for later.
+Glue drivers such as ucsi_ccg, ucsi_stm32g0 and ucsi_glink register the
+same UCSI instance again after unregistering it. ucsi_unregister() leaves
+ucsi->connector pointing to freed memory, ucsi->ntfy set and
+EVENT_PENDING possibly set, which leads to use-after-free, double-free
+on a failed re-init, or dropped connector change events.
 
-- Patch 1 clears connector state in ucsi_unregister() and serializes
-  ucsi_connector_change() with ntfy/connector updates.
-- Patch 2 disables notifications after unregistering connectors.
-- Patch 3 makes ucsi_glink handle a remote restart before register_work
-  runs.
-- Patch 4 delivers notifications and service state changes from
-  system_freezable_wq.
-- Patch 5 reports wakeup events on behalf of wakeup-enabled clients.
-- Patch 6 enables wakeup for ucsi_glink [4].
-- Patch 7 makes qcom_battmgr wakeup-capable for charger changes
-  (disabled by default).
+Clear all three on unregister, and serialize ucsi_connector_change() with
+updates to ucsi->ntfy and ucsi->connector using a spinlock so a
+concurrent notification cannot schedule work on freed connectors.
 
-Based on next-20261127. Patches 6-7 depend on 5 and patch 3 depends on
-1, so this is best merged through the Qualcomm SoC tree with USB Type-C
-acks. Not covered: client work queued right before suspend can still
-overlap device suspend. PMIC GIO [5] and RTC [6] notifications are also
-held back.
+Fixes: e32fd989ac1c ("usb: typec: ucsi: ccg: Move to the new API")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20260903030356.58597-1-ivanrwcm25@gmail.com/
+Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+---
+ drivers/usb/typec/ucsi/ucsi.c | 29 ++++++++++++++++++++++++-----
+ drivers/usb/typec/ucsi/ucsi.h |  3 +++
+ 2 files changed, 27 insertions(+), 5 deletions(-)
 
-Overlap: Zhendong Liu sent a patch resetting connector state in
-ucsi_unregister() without a lock [7]; for ucsi_glink a concurrent
-notification raced with ucsi_unregister() in 5/5 runs with an injected
-delay without ntfy_lock and 0/5 with it. Jameson Thies's v2 [8] enables
-notifications before registering connectors; patch 1 guards both ntfy
-and ucsi->connector under ntfy_lock. Both authors are Cc'd.
-
-Tested on OnePlus Pad 3 (SM8750, 7.3-rc5 based tree): s2idle unplug 6x /
-plug 4x with no reset (vs 5/5 resets without). Simulated back-to-back
-DOWN+UP restarts on the updated patches 1-3: 5/5 + 2/2 mid-unregister
-DOWN+UP (single re-register each, ret=0, 0 errors), plus earlier 5/5 vs
-0/5 race and unregister-timeout checks for patches 1-2. Real ADSP stop
-resets the SoC on this setup with or without the series.
-
-Changes since v2:
-- New patches 1-2: reset ucsi_unregister() state under ntfy_lock and
-  disable notifications after unregistering connectors (Sashiko; prior
-  clear proposal in [9]).
-- Patch 3 (was 1): re-read pd_running and clear pd_restarted after
-  ucsi_unregister(), check ucsi_register() return, fix Fixes tag
-  (Sashiko); dropped Konrad's Reviewed-by from v2 due to these changes.
-- Patch 7 (was 5): also cover QCOM_BATTMGR_TAOYAO (Sashiko).
-- Patches 4-7: add Tested-by from Joonhoe Kim [10] (patches 4-6
-  unchanged; patch 7 unchanged for SM8550).
-- Link to v2: https://lore.kernel.org/all/20261129134442.579-1-tvlad744@gmail.com/
-- Link to RFC v1: https://lore.kernel.org/all/20261022164151.592-1-tvlad744@gmail.com/
-
-AI assistants (Claude and Gemini) helped with the analysis, patches and
-descriptions.
-
-[1] https://lore.kernel.org/all/20250205-ucsi-schedule-conn-worker-on-freezable-wq-v1-1-107d1356b77b@linaro.org/
-[2] https://lore.kernel.org/all/20261020132432.998-1-26rote@gmail.com/
-[3] https://lore.kernel.org/all/20261111090122.134-1-tvlad744@gmail.com/
-[4] https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/
-[5] https://lore.kernel.org/all/20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com/
-[6] https://lore.kernel.org/all/20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com/
-[7] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com/
-[8] https://lore.kernel.org/all/20261204012637.2469388-1-jthies@google.com/
-[9] https://lore.kernel.org/all/20260903030356.58597-1-ivanrwcm25@gmail.com/
-[10] https://lore.kernel.org/all/20261129232907.451-1-26rote@gmail.com/
-
-Vladyslav Tymoshchuk (7):
-  usb: typec: ucsi: Clear the connector state on unregister
-  usb: typec: ucsi: Disable notifications after unregistering the
-    connectors
-  usb: typec: ucsi: glink: Handle a restart of the remote before the
-    work runs
-  soc: qcom: pmic_glink: Deliver notifications from a freezable
-    workqueue
-  soc: qcom: pmic_glink: Report wakeup events on behalf of clients
-  usb: typec: ucsi: glink: Wake up the system on connector changes
-  power: supply: qcom_battmgr: Allow charger changes to wake up the
-    system
-
- drivers/power/supply/qcom_battmgr.c |  22 +++
- drivers/soc/qcom/pmic_glink.c       | 272 +++++++++++++++++++++++++---
- drivers/usb/typec/ucsi/ucsi.c       |  39 ++--
- drivers/usb/typec/ucsi/ucsi.h       |   3 +
- drivers/usb/typec/ucsi/ucsi_glink.c |  33 +++-
- include/linux/soc/qcom/pmic_glink.h |   2 +
- 6 files changed, 332 insertions(+), 39 deletions(-)
-
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..ea8a8972317d 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -6,7 +6,9 @@
+  * Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/completion.h>
++#include <linux/spinlock.h>
+ #include <linux/property.h>
+ #include <linux/device.h>
+ #include <linux/module.h>
+@@ -1561,7 +1563,10 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num)
+ {
+ 	struct ucsi_connector *con;
+ 
+-	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE)) {
++	guard(spinlock_irqsave)(&ucsi->ntfy_lock);
++
++	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE) ||
++	    !ucsi->connector) {
+ 		dev_dbg(ucsi->dev, "Early connector change event\n");
+ 		return;
+ 	}
+@@ -2140,7 +2145,8 @@ static int ucsi_init(struct ucsi *ucsi)
+ 	 * enabled below, and ucsi_connector_change() indexes into
+ 	 * ucsi->connector, so it must not be NULL at that point.
+ 	 */
+-	ucsi->connector = connector;
++	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
++		ucsi->connector = connector;
+ 
+ 	/* Enable all supported notifications */
+ 	ntfy = ucsi_get_supported_notifications(ucsi);
+@@ -2149,7 +2155,8 @@ static int ucsi_init(struct ucsi *ucsi)
+ 	if (ret < 0)
+ 		goto err_unregister;
+ 
+-	ucsi->ntfy = ntfy;
++	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
++		ucsi->ntfy = ntfy;
+ 
+ 	mutex_lock(&ucsi->ppm_lock);
+ 	ret = ucsi->ops->read_cci(ucsi, &cci);
+@@ -2162,7 +2169,8 @@ static int ucsi_init(struct ucsi *ucsi)
+ 	return 0;
+ 
+ err_unregister:
+-	ucsi->connector = NULL;
++	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
++		ucsi->connector = NULL;
+ 	for (con = connector; con->port; con++)
+ 		ucsi_unregister_port(con);
+ 	for (i = 0; i < ucsi->cap.num_connectors; i++)
+@@ -2365,6 +2373,7 @@ struct ucsi *ucsi_create(struct device *dev, const struct ucsi_operations *ops)
+ 	INIT_DELAYED_WORK(&ucsi->resume_work, ucsi_resume_work);
+ 	INIT_DELAYED_WORK(&ucsi->work, ucsi_init_work);
+ 	mutex_init(&ucsi->ppm_lock);
++	spin_lock_init(&ucsi->ntfy_lock);
+ 	init_completion(&ucsi->complete);
+ 	ucsi->dev = dev;
+ 	ucsi->ops = ops;
+@@ -2424,6 +2433,7 @@ EXPORT_SYMBOL_GPL(ucsi_register);
+ void ucsi_unregister(struct ucsi *ucsi)
+ {
+ 	u64 cmd = UCSI_SET_NOTIFICATION_ENABLE;
++	struct ucsi_connector *connector;
+ 	int i;
+ 
+ 	/* Make sure that we are not in the middle of driver initialization */
+@@ -2433,6 +2443,8 @@ void ucsi_unregister(struct ucsi *ucsi)
+ 	ucsi_debugfs_unregister(ucsi);
+ 
+ 	/* Disable notifications */
++	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
++		ucsi->ntfy = 0;
+ 	ucsi->ops->async_control(ucsi, cmd);
+ 
+ 	if (!ucsi->connector)
+@@ -2444,7 +2456,14 @@ void ucsi_unregister(struct ucsi *ucsi)
+ 		lockdep_unregister_key(&ucsi->connector[i].lock_key);
+ 	}
+ 
+-	kfree(ucsi->connector);
++	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock) {
++		connector = ucsi->connector;
++		ucsi->connector = NULL;
++	}
++	kfree(connector);
++
++	/* The canceled work can no longer clear it */
++	clear_bit(EVENT_PENDING, &ucsi->flags);
+ }
+ EXPORT_SYMBOL_GPL(ucsi_unregister);
+ 
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index c695b7e7420d..0192ce0c02ae 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -8,6 +8,7 @@
+ #include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/power_supply.h>
++#include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ #include <linux/usb/typec.h>
+ #include <linux/usb/pd.h>
+@@ -498,6 +499,8 @@ struct ucsi {
+ 
+ 	/* The latest "Notification Enable" bits (SET_NOTIFICATION_ENABLE) */
+ 	u64 ntfy;
++	/* Serializes connector change events with ntfy and connector updates */
++	spinlock_t ntfy_lock;
+ 
+ 	/* PPM communication flags */
+ 	unsigned long flags;
 -- 
 2.43.0
 
