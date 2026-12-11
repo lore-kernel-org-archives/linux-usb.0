@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986357;
-	b=CacFS47FZMmWDIhLL1a7pploaFJWYf87wAFdlDG8Pdf4n/fA6ddHXN3gpVygdEU8/q9h
-	 uK70YfD8nTOmhGbx5U21ZmxUASFVp7CDZr53dfs+tQAVA0R/8TVjzvNFF0D8jDLT4KOZj
-	 Xj5VEwuH5bfjSYvjkNVvAOrqO5AjitVGCj4pwLcfxN672OliLJizS6scUgcV/xoR3Huwh
-	 0F79IHluMhGLZoT8y3TAYD7WVJ2SrHgoTvLAE/mRpMgIrcsdwJ7S6O2k60n4HLF7Gz0ez
-	 z5Bqc/pHlx2RhMCwnCvS1V9vKRBsu33VdfYlop/ejL3yNErYSx84AK4qhcdYEloVmHA==
+	t=1796986922;
+	b=rXIXDMJTv2p2rOXTNfCEQDSRFQE5nTKVsX118CXxRRCpSRBc2KNMKrnJc3bW2/wQYMfo
+	 O/L7fEROuY1GyTv+oEqlgcCgpPalbyiE9Lqnak4J3fChRdpTqWQRcGtsFp5jDLVjU5fRB
+	 hG1PWelL9uk2tuc0igGN2DZMPwDVXhJ9fDsdhxU3iYGbOu4s06U0ccxtSb27uSSNWCh7e
+	 Oz+0ggNKNa0miJZCGpIXZa5oblVh5OyhrE7yEE3B8nMVOotHJn4CB0ZKDGngIJGreBbTl
+	 jBd9FefMSc4QTP2x9305GITxc8nv8ivdSKO7sJUTAfmZlyzGob9nCTin9w1WhsupQ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986357;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ULZPqhh0Ybzl3j5Xsqwr0KiG74HRRmnLCEaDjN2injY=;
-	b=LgVnjXBdgcN5ajhbX7hjBqxh5TKj7D1fAD64ZCaBhdnBy5H6BSxiq4zU+3IDgp5oSOI2
-	 la05E6J6HA0vTMgRrPN6sDy1p+6UQBy7voZPWM5lS0sZ56mJ8z8fHlOE0O+AmTcwut1w6
-	 65i6sx8Ir55Ee9EVWDBO3l2VEKPnacUVKJXSQOqc+6Q+PRBkoG4N95XMc9lbBoiBYgaKi
-	 UGe46CEk/EwtM9OYnXvdzUQ8XMDOTybKuTVrkniKUqSLIMZLnXsrP5wUF9EpMDr/lbR/j
-	 5bKMzbaStvc4+sq4oVD0EYv5jvT/DjJU2rZV1lsqGDz9Vh9yoW5spMlpQWncb4INSgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986922;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VLP6QEfZrjF/cU2mOiTvyQU6MeRdBLavPJyVTfRc7rE=;
+	b=ETwNjVtbe+8xBCEQ5cT4lEZSwsNskSqIXD24Og+34kdX06Zw/Apd1kkZjw7yEJ+AYwTD
+	 ypEsXKWk6i1GKeKZgpwkpqG6w8UMduGBuXopdVXf8hR+zfpFQFi/RumG9IgeVPptT9cxI
+	 2Lzhoha0flT2b7R5oKZJ6XMTu6+hjdsvJMFfEqzctlz+Q7GV6zLv/xEcSRjx9CnHABkdL
+	 eYo3iyT9oJLaEk7ysmJkJJtI4sJjVyUgVIk3UDBF+LzXcdDzCww/mhiVxmZOUyJxKUJS/
+	 bTPf0Qi/Z4uE8VRLO5U7Vir6FAWHm5BMsGJIEZ4F5wDttK+TFvnERAv1Ikn5JxvcknA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lsp4nuzA;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzWV0JMs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F17A606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 10:52:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F17A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7214606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 11:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=lsp4nuzA
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 9D86C3F32F
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 10:52:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796986349;
-	bh=ULZPqhh0Ybzl3j5Xsqwr0KiG74HRRmnLCEaDjN2injY=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:In-Reply-To;
-	b=lsp4nuzAOg+y2fAn2dYHAr+xb+SvtksGFLA6gHubGZzWzTXdlTXJ3WxQNA5L1ikF3
-	 PcgkaZpCgcS3lE72i29ZV5hlUp21kwWTHeKJ12fKiosYsha9Dz9KWH9XGYy1rnJW6O
-	 qom/TbLmgP/qrgDW6nBJGo1+fo0k9S9xuTw91yvG/YGbPDXr9ET1Kkg+/hNdXA974G
-	 VD2L2AGlFTIIPEQCXpUDKIz1L+HJSW2bj8uI2itzEIWjqOtXNNAug19tTDnL+QwWS6
-	 OYrhNBH1lMOOD0O7UVIvncBhZu12qwGRil+iwo3VhG3Bb1gYpHm6vYNPOKVE+oqzaq
-	 FcNxoAPcrLxgGU6+Z+Qhrhyf6vkCHkihDHsL4xlIopulRoMTW/Xc7XB4dFI7v68DFY
-	 OD5K1Cowq+UNEbyqLA/cvm4xAd5hGNc0VCPvfSvbN81Hq+m8xJsCCZg3RXS/BRI0Bx
-	 xrFNQ5FMTe9o1Ui214TGyHkWg7ep0J2k0KnJ+91I7i9jRkE/qOtMqHOAoonXkYRCsQ
-	 AhVC2ckJatFfDpWKiJGSNuJ4JlRtPmr15J40MxCqut2wcZGWhKjNrrD97K7RoXuYCe
-	 fhzFBxcZsGr/R8+96A9q80IGcTHQACPnPEmAjw7Kg4kHzDeMs09t9nGoIy1Kwp3YxV
-	 aQHUeeN2ROiu09PpZ6HPjyGA=
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce19537cccdso390565a12.2
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 02:52:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986348; x=1797591148;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ULZPqhh0Ybzl3j5Xsqwr0KiG74HRRmnLCEaDjN2injY=;
-        b=j4IZEYe7t/Sn6V2JlWnt62KF0eDVo9eOp56vvwj796zqibi9ne0G4poSHYACt2zmn4
-         VXslPyTkBZ9kpMAOKSLc4I1u2ROc2CyLJPnKhLkYL5jAbgO7aZ/IaLvwSoTh5IzgWjhb
-         56kD/G8xAR6tCdfdONQlbL5f9OfyW+3g58J6BNxU4BW+5KMiJhwXfxj8pSL9Zvbiw7E6
-         HCWBJ6jL5L1fSJaOH4uwGdPfeLVEWY9dLzFx5aMtANAcBaPP4W5GCBpxz68sw7prs7Bo
-         YOYcyv6kV3T4lorSoxmf/vB8nJOECtIyH5dB95FDJose85oIAY4MCeKL4/lb8Lx5B9y8
-         GU7A==
-X-Forwarded-Encrypted: i=1; AL+hErGfL5QflfwMA7bs5lrHT6dEMKeN5ryBn8p43e++k6ecS+IYtI/fJTSTqhj/rBR5PeH7Hx12Npk9/84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnPOaJRKXL/Oy84bkFvAvpfdgsqXhIJrOC+b5cmpEfoiTldGkv
-	hAE5iCARLpTvMHf+1CesQE09hDD6GeGafRMAmge66w2qsVUi/7QJt/jE6Rhoydyvn8NlLbQ1f5V
-	R/s5bkGhRUgeKa8BI5H1bLq8sTZmuJKq1oJm8ghY9H5/mnvgfHy+1fFRf1SmdUvlUag1m65FXSY
-	XNYw==
-X-Gm-Gg: AZFdTZc7/sME4I2iY5JyOA0rthQ/ymyidhWoH1Hx5K/YIvK+YF3hOcqINI2Qs3UVrGe
-	HEC1XndWb9n1szOJnEsJFPVXlAZVKH8M5XENBNvkqqEkem//k8kkaqJKw+imz2GOi4rf/CzYgZA
-	OSs/M205drteJSkL5fLodCeT1EK3oQNFn8lTTn3OYCckuRg7BgADGMPgjBJv+Y7pRVFvO41z8nN
-	TrDOxJvChFhwG79pTHTHzzuh7WOk3TdwJDolGlg0owNJ0S3/yKVCZEr8o/CZbFPO8vcKP4rPG99
-	FVSbx9h0pOhIQyZPMhcPq1eygmZ9dy12aNZHFTQYSeygM64cOPBv++oXjNIpA0Z3WzXPIU9xbOa
-	d2qB0+r37pKwIOE7qSG5554eYWev943SNwJHZH7a1clhM7cUo0qsL2TK7AkgSxinQw8LN0kvKrG
-	dRtuJb10KewelwzSMpsB3kVO9D8m8NohRyPpQrb9prePsrtCk9psrgUe35j4nW9w==
-X-Received: by 2002:a17:90b:2d07:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b8ba834a49mr1941138a91.40.1796986348093;
-        Fri, 11 Dec 2026 02:52:28 -0800 (PST)
-X-Received: by 2002:a17:90b:2d07:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b8ba834a49mr1941108a91.40.1796986347676;
-        Fri, 11 Dec 2026 02:52:27 -0800 (PST)
-Received: from acelan-Precision-5480 (220-135-95-34.hinet-ip.hinet.net. [220.135.95.34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b910d6c7sm1837436a91.0.2026.12.11.02.52.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:52:27 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:52:19 +0800
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
-To: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Benson Leung <bleung@chromium.org>, Hsin-Te Yuan <yuanhsinte@chromium.org>, 
-	Jacob Riff <jacob@riff.dk>, Johan Hovold <johan@kernel.org>, 
-	Pooja Katiyar <pooja.katiyar@intel.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
-	Jameson Thies <jthies@google.com>, Shunbo Shi <shishunbo@cmss.chinamobile.com>, 
-	linux-usb@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: Fix deadlock between port
- unregistration and DP altmode work
-Message-ID: <axvVi66_DU4IhgmI@acelan-Precision-5480>
-References: <20261210051740.598462-1-acelan@gmail.com>
- <CAMMMRMe1tKFeT0fir_cqvzGarHp=3FV-tS8k8owP988fBkFM8g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzWV0JMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E011F00A04;
+	Fri, 11 Dec 2026 11:02:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986922;
+	bh=VLP6QEfZrjF/cU2mOiTvyQU6MeRdBLavPJyVTfRc7rE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lzWV0JMsxfScXDGrSbHRi6FuaTRAOSicNqweV3DG1nANtAc0DGVu5YMHcrJU+9dDU
+	 2t+u8r6GwS4j/pR1rwakq/zSOC7xyaE2PmqW/gzoCp571NTNwLKNhccm+rcPCjdhjh
+	 Qhl4Q6TNNa3ZwxahACTanv4YRETEXyvWY/gzty+naz9E4aPoUJJq1cyLENYGQW3IkH
+	 19Au84n4usuyvw/3grLoOqpiR9FpVQjbOqUROkbHGE/uUwFd41OYPl+g4nXfnxasiM
+	 XNiN5iKv/OwUWbTva15pZ3J3QWCSsMq4UqtkC5bCCD2TP6qG6aC6WMJsoxXJgweXXh
+	 7ERLFH62qyyGg==
+Message-ID: <sashiko-outbox-263198@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] xhci: skip configure endpoint when dropping
+ endpoints of a disconnected device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Henry Tseng" <henrytseng@qnap.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261211102753.21473-2-henrytseng@qnap.com>
+References: <20261211102753.21473-1-henrytseng@qnap.com>
+ <20261211102753.21473-2-henrytseng@qnap.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,101 +61,85 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAMMMRMe1tKFeT0fir_cqvzGarHp=3FV-tS8k8owP988fBkFM8g@mail.gmail.com>
+Date: Fri, 11 Dec 2026 11:02:01 +0000
 
-On Fri, Dec 11, 2026 at 10:26:49AM +0100, Andrei Kuchynski wrote:
-> On Thu, Dec 10, 2026 at 6:17 AM Chia-Lin Kao (AceLan) <acelan@gmail.com> wrote:
-> >
-> > From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
-> >
-> > Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-> > ordering in port unregistration"), ucsi_unregister_port() holds
-> > con->lock while it unregisters the partner and its alternate modes.
-> > Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-> > which does cancel_work_sync(&dp->work).
-> >
-> > If dp->work is running at that point, it is waiting in
-> > ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-> > up when the connector reports disconnected. With a monitor still
-> > attached the connector stays connected, so the work spins on
-> > mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
-> >
-> >   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-> >   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-> >    cancel_work_sync
-> >    dp_altmode_remove
-> >    device_release_driver
-> >    device_del
-> >    typec_unregister_altmode
-> >    ucsi_unregister_altmodes
-> >    ucsi_unregister_partner
-> >    ucsi_unregister_port
-> >    ucsi_init
-> >    ucsi_init_work
-> >
-> > The altmode work itself does not show up in the hung task report
-> > because the trylock/msleep loop keeps scheduling.
-> >
-> > This is hit when ucsi_init() fails after the ports were registered (for
-> > example on a PPM command timeout) with a DP sink connected. The stuck
-> > worker also holds the device lock, so a later poweroff hangs in
-> > device_shutdown().
-> >
-> > Mark the connector as being unregistered before tearing down the
-> > partner and make ucsi_con_mutex_lock() treat that like a disconnect,
-> > so the altmode work bails out and cancel_work_sync() can complete.
-> >
-> > Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> > ---
-> >  drivers/usb/typec/ucsi/ucsi.c | 7 +++++--
-> >  drivers/usb/typec/ucsi/ucsi.h | 1 +
-> >  2 files changed, 6 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> > index cf5d3d2fd17a..ccea4e8bfe47 100644
-> > --- a/drivers/usb/typec/ucsi/ucsi.c
-> > +++ b/drivers/usb/typec/ucsi/ucsi.c
-> > @@ -2030,6 +2030,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
-> >
-> >         if (con->wq) {
-> >                 mutex_lock(&con->lock);
-> > +               WRITE_ONCE(con->unregistering, true);
-> >                 ucsi_unregister_partner(con);
-> >                 /*
-> >                  * queue delayed items immediately so they can execute
-> > @@ -2348,7 +2349,8 @@ EXPORT_SYMBOL_GPL(ucsi_set_drvdata);
-> >   * ucsi_con_mutex_lock - Acquire the connector mutex
-> >   * @con: The connector interface to lock
-> >   *
-> > - * Returns true on success, false if the connector is disconnected
-> > + * Returns true on success, false if the connector is disconnected or
-> > + * being unregistered
-> >   */
-> >  bool ucsi_con_mutex_lock(struct ucsi_connector *con)
-> >  {
-> > @@ -2357,7 +2359,8 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con)
-> >
-> >         while (connected && !mutex_locked) {
-> >                 mutex_locked = mutex_trylock(&con->lock) != 0;
-> > -               connected = UCSI_CONSTAT(con, CONNECTED);
-> > +               connected = UCSI_CONSTAT(con, CONNECTED) &&
-> > +                           !READ_ONCE(con->unregistering);
->
-> Hi Chia-Lin,
->
-> Thank you for the fix.
-> We already have "is connected" flag — UCSI_CONSTAT_CONNECTED.
-> No new "is connector" variable is needed.
-> Could you try clearing this flag within ucsi_unregister_port() function?
-Right, that becomes much simpler, thanks.
-Here is v2, please review it.
-https://lore.kernel.org/linux-usb/20261211104318.898570-1-acelan@gmail.com/T/#u
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: xhci: sleep in atomic context freeing stream_info in
+  xhci_free_dev()
+--
 
->
-> Thanks,
-> Andrei
+commit 2e478145de95e5619c4daef6d65b150a314c2fbc
+Author: Henry Tseng <henrytseng@qnap.com>
+
+xhci: skip configure endpoint when dropping endpoints of a disconnected dev=
+ice
+
+This commit makes xhci_check_bandwidth() return -ENODEV early when the
+device state is USB_STATE_NOTATTACHED on hosts without
+XHCI_SW_BW_CHECKING, deferring endpoint teardown to
+xhci_free_virt_device().
+
+> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+> index 7f0d34c465f8d..f5613d9bbf975 100644
+> --- a/drivers/usb/host/xhci.c
+> +++ b/drivers/usb/host/xhci.c
+> @@ -3055,6 +3055,9 @@ int xhci_check_bandwidth(struct usb_hcd *hcd, struc=
+t usb_device *udev)
+> =20
+>  	xhci_dbg(xhci, "%s called for udev %p\n", __func__, udev);
+>  	virt_dev =3D xhci->devs[udev->slot_id];
+> +	if (!(xhci->quirks & XHCI_SW_BW_CHECKING) &&
+> +	    udev->state =3D=3D USB_STATE_NOTATTACHED)
+> +		return -ENODEV;
+> =20
+>  	command =3D xhci_alloc_command(xhci, true, GFP_KERNEL);
+>  	if (!command)
+
+[Severity: High]
+Can returning -ENODEV here defer freeing endpoint stream_info to
+xhci_free_dev(), where dma_free_coherent() is called with IRQs disabled?
+
+Previously, xhci_check_bandwidth() freed remaining endpoint stream_info in
+process context via xhci_check_bw_drop_ep_streams().  Skipping that leaves
+any surviving stream_info to xhci_free_dev(), which holds
+spin_lock_irqsave(&xhci->lock, ...) across xhci_free_virt_device().
+
+On a bulk-streams device such as a UAS drive (more than 64 stream contexts,
+exceeding MEDIUM_STREAM_ARRAY_SIZE), a disconnect racing with
+usb_set_interface() reaches dma_free_coherent() in atomic context:
+
+CPU0                              CPU1
+usb_set_interface()
+  /* holds usb_lock_device() */
+                                  usb_disconnect()
+                                    usb_set_device_state(
+                                      udev, USB_STATE_NOTATTACHED)
+                                    usb_lock_device(udev)  /* blocks */
+  endpoint[i].streams =3D 0
+  usb_hcd_alloc_bandwidth()
+    xhci_check_bandwidth()
+      return -ENODEV  /* stream_info left attached */
+  usb_unlock_device(udev)
+                                    usb_unbind_interface()
+                                      /* streams =3D=3D 0, skips free */
+                                    hub_free_dev()
+                                      xhci_free_dev()
+                                        spin_lock_irqsave(&xhci->lock, ...)
+                                        xhci_free_virt_device()
+                                          xhci_free_stream_info()
+                                            xhci_free_stream_ctx()
+                                              dma_free_coherent()
+                                                <-- WARN_ON(irqs_disabled())
+
+dma_free_attrs() triggers WARN_ON(irqs_disabled()) and may sleep (for
+example via vunmap()), causing a sleep-in-atomic bug or deadlock on healthy
+hosts during normal disconnect.
+
+Freeing surviving stream_info before returning here, or releasing
+xhci->lock before xhci_free_virt_device() in xhci_free_dev(), would avoid
+calling dma_free_coherent() in atomic context.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211102753.2147=
+3-1-henrytseng@qnap.com?part=3D1
