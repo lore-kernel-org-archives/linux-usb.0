@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981221;
-	b=MWkyC02mNo8eLQ4S1gTscJz2Miaq/+pD6BrHdMbaY7GeY7QEmtt4tCtm+dyGe3D084Xe
-	 ph5RUC7LU48sCb9V6uGy+eJ3T9mQj78L22FWu4E9rOyIImoO5dkGvnOfG0euis0ZJeIPM
-	 oVK6QQtFbOutQmLKTTmYO1T5s+VKpUr7SeZ3/jsbtpXzZ1QV3lVAwIjXqT40pH/GB9mHB
-	 a2gtpsJv7TSMVtnqmJCBkXrS11FIpkqmK6+uEUYbN1rMGkENovl3SroVPBFM2Md/X2gw6
-	 sHq778jzWtvjBPpgNptETxKrT8Ny9wKrqgam8FLQklkSm04MjbqYrARCv8PpTYxRtxw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.231.200
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796981480;
+	b=DfzAE3tOy11384AoQkeuioiJyJcwLgHUWDCGXZwASa3rUxWpEfStlz8Xy+o9r9tWOVcK
+	 yrNKcuxO007A0RSoHlZaHHp/mtBgSY9EVX+a+peLWmHMKeq1mIZI8ZQ1JJT3cH8WjJzua
+	 oWRceqkVTMG9g4HAdr8J/ZeB0PhkkCSLXAvT9Aqx43PzK3teiZkUqTMJpNcgI8TYbPEk8
+	 P3TbCGC+bY5X0JWd4DqBYYQ6D96xlmMzInK0QQ5aZlcAAqrxtIOOlhRbWPoXFu2fx0Put
+	 vpg4nU0nXdwMTYfyVgrisgPoWg3dCuE4HcDTcqwmYR3CK0W+fGMuJ0HGqN05kxyQaVA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-	b=rHAg9tIpGCTIur5/fxi5yhiZQiqgEN0s7mbx6KS4kuyiC6j7r03dNt+F7Qq4zUWX4yvt
-	 fAd/kHUAb2tF8MdBYGfMzoQn9SCRU5hYaPR6Pm3vYxvAFl7YDukCV8WVd04dQ76jIyO9k
-	 aJq8ky+s7XQXaRgrFOLea3hZfkUOefMXdNgo/hjJ25XWj+mmZ8oWo8mwU0pUsOUFbUBtX
-	 jcMo0rOocHrSYyrvCNPdi9AK0Eev65ouWCj1i+hYsmn+4TvoUaoe3Bn65NRa62JeQGhGk
-	 JMc4c3d2UgC2G5SUD2dZcgJn1CmNXvHj7dhMSztj7Ji03tTKRIaP8i2hp1jjwjKfzCQ==
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
+	b=PhamcyFKfNpGP7E4CQHUOhmJiv8jf4YTv6yugdTXFEDoe/Bu8Zv25uIJYWvvo7fDYYDD
+	 QpIJCTIH4z8pcVK49QD7+MD47V1rJDb8CiTqq7oMvVHpBoR1azNgK2Le0YJZxEhLzm/uV
+	 RU93eJ2pDrKw8Yo1FdhX1kToMI2jHdKl2Weo0UCm7XZL03JHc8PUuSp1WoaaT99WSINXc
+	 SfH9u4oB034vcpflEwA+dw0ddb8BsN0tWw34IDQilDl5iC0JcgcY1ujs89NDQ5z2rw2Vb
+	 eOp5MXV59cBrZUd/q1dug6/ry5dWNRCv/zZt1GjmgdeRv6tqBmViLa2Fh4IGIcM7yMA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YZJ6b/FR";
+	arc=fail smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E473606A681
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E473606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9470606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9470606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso367390a12.3
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:27:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796981221; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZJ6b/FR
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so341748b6e.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:31:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796981478; cv=none;
         d=google.com; s=arc-20260327;
-        b=DUIoITElXcHQJ/e/Y9BEMfTZ7tp963y8E3LvMqV/PIP3HTHaAW8Z14yH/TQja4tWtD
-         5XjYdZgtYSb43ZtaDbVWpR+GoRT9JoiQ/HNYV7Fd6tfur4TzSTDyoX63j5DkQrtM0rZv
-         xuLhDQD1llSufHdTYcofRY+PUkv5J8VR4NowTtewCOPGqFdudwufr8VZuSDnVd8lTLES
-         tKjf92t0n8o8m2QQ+L2KNhMrxIwD/OHkSpqdawxKrNaQqTGWJhd1FY0pdZ9tor9IddU9
-         n79ZlUEfW30N5+/681SzpkEv+2r3jbN35HTDcW1ZlNsUCJKAR2Yq0Qalq8ueOjXivg+R
-         4L3A==
+        b=YYJ7c5kaSBN+hof6Maj0d5rZHoeqs46AAoN9HIjFD7C1E+0F3AAW+lq9n2bf+MwwUd
+         ra74uvFfyTKbAd0X0+9kLg/fG0eMsugkaiY/HsKmW9LwanOAQKTZgsYV6tuQV+WoofyJ
+         S2YpcCVl83I0UqVVdflUDeuPlnfxff1dSGXtwo87XFOnukkqTgkX8SR03wz/zdTUAA0H
+         66g7c7MZ7n9BcJDr836KzrteEG5PZUH39kAEj2WWGrlvbSWrga+Vmt0HLKvgLoqeGrYU
+         0VhxEE46C0CWkdisrTgh6UGUMe4VwR2/N0k1UUcufMVUUcGZByuSWgJTsouCMEnS3KcP
+         QF1Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        fh=eMht+5uuTMFZdjGaC6cNSxI9jos2OyTsQQZ59+icEfE=;
-        b=IKxYlmRp4cljBpnhwTICzgFbgHwCK/fHXZAsEYEIjXYp2KwGgfIrDUi2g5+BI99KNz
-         b6JjWec1NW5i8jEjjWHvxHEd4+74g7/HGvk9hhldGLbv+vc7GCnSTp39tbyU+hSo0YYR
-         ymIgJ7fVrUxQGXF9SOr8fxtTf3zjkUzaxsjJWXefUGjF1QQYrHtPJXqOHeeHN3HAHXzH
-         ErihzKFCOmiGsCYcPGN8RYP2P8flYca14/JhNk12PKUgRCds0ypzoP39sqhX3n7Grk0H
-         ofToaDClKLsHlOvhcE6HG//NESIevYuLuMgd8wLHXb6Viwn/cFdnwTKPWeKqSBOtR3xK
-         AJOA==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
+        fh=Mqf8xnRANo/dXpj7zulVx0WBEYL5JpX/GrnVNUddcZA=;
+        b=IlJ3/s17Ak8AZ94QdYIm+VnE5B6wQ2NJR7RwJhs4u7IWnuPmyINOtuXraQLLcJqpIB
+         SNseeCiT2Da8vEwbVQMcxMAzyEaFbmL/Z6wuBcQndT92U5wAOVyqW1C1H9u2TBmcceHY
+         cFR1Q/tmF/TSVzjvnzfdtdQkwUQNV1T65UzsMUET9Qz1A8z1jLz4WIu9ToXVevTuijzS
+         MxexUpWAORIdfQLIcSHh5trdm6oY4GZG0CwJAkjJ14l2FNDpKTnirPormSsXAf/hsw8w
+         f8oudtIfWHoC8cJ/2rsckDfQ8YWndGzVIqi0PAke7BrJhhft1kXvA5Wz+h7h4mPwRCvN
+         bP2w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796981221; x=1797586021; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        b=Y9yXRZSNqcvarfY2FVKnWIGsw26MBVTxKyKN2Hl3qS9UZ9YhdpUZz6Nhm20dcoQki3
-         iS+7iJDy+4sMwyyySkpwaWfU0XVFqyakCpBCvJqSmqeXAYkWpfjwFGJLWvTW8ld25i2o
-         Taz1Ww/vtaJW3Le+bUg8Sk17F3xRnNB9w8prw=
+        d=gmail.com; s=20260707; t=1796981478; x=1797586278; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
+        b=YZJ6b/FRqsr5XCRp2y1EvIXc+tXCm7yvg1XBWEVpOlGh1PbD+94BddSfsXybIbiDXB
+         ARGtMIgDGkeupEmEfOhRgZZ58TiBKYF+PeTDFrrpu+Psukbc3mCbmpQo5d5Q9iwZ9rbv
+         4Mcax9SWiZnCuZQ+JIkaa5mx+5cRT3pxYuUj3zRNZbMKqSRsQXFgN9ZPAN+cjTaNh69n
+         RfjpiBu5o9AmjxW6e2PG+Qs0+QkAoWQPcFN7UjOb/92F44TyC90HjT9wj+8gDPj6J+sI
+         LGFUMpXRGTwBPbMtfoebrFANXdBo0ljUR0klL3gk5NvHgf/wCSUXcwChOJox8HYB56Rz
+         hdOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981221; x=1797586021;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
-        b=WVzJnWkyjnAGk1cBDIaBoZDk9qwv/O/4mokYu2jQaPbkCMMhE9Pf7nhnjdx9YZnxo0
-         5RmSZ2/7/XXi3XHwBqoGBNs+ssZTqEUYNNU2i3Uz1BAnuRv+nyURkcHmCXFSsHnGxx/J
-         WJK0jSYXMHNL7rvixENHTvwJB1QXcWTzkV8W6g5LQG8gAZBRYDoZoZ3aiZeQqcocpD1f
-         uBxvzQ/5p8t4p/9KOK0sgpOUdwXsXz73X4IzDg4WeJofvh30+08+v44IWnshaDGucvxC
-         nNujvRfmVDhvsXOLcukVwQHO4RlTO+NcAYhrHmSrBUGDmX9zrsMKML+a7oZ7I1LIB4OM
-         Fadw==
-X-Forwarded-Encrypted: i=1; AL+hErFFzZMC8BnO5eP+UnKK1k2NWSsQNbs/TeyaNnZsium17u8ChmLn2LyCJNBd171WLeYfY9s+2MeoKDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJzzRH6C6ZY28Qzdv0l43rXf7pV7g6OaZaaOfXOoimsOFtacpT
-	K53X4XvO/DmDlJipoNdC4S+6pzKDSBWcAuEHl7j0fgQBVL1kG7kgp6iKQTAETB8JamY8qcZfYEm
-	bw3MCLa5OFAjp5LnFWplURwMQRkcAv/38k9URPj/C
-X-Gm-Gg: AZFdTZc9/7Hey6yOwiSmpjdUNI5gXxKNt0fJdXCL+6SfsIvULpMH6tNlxBMthvyaCnR
-	rXko2xm+t6+2aP4C5Hk1hSyY9T6x7GKG+/6p28JRgYlnxdWbaYOQurbjZniVK3ar7VUTgbCbYum
-	0whP1VN2ciSNpJO25gAjbxzAeP9kdscNzv9TMAU5fMM0ySgBSy4GJttODwKc7K7JEWVEbXJn/4V
-	EXeQEAXmzFhwY4REjdDcPsxgQ3lz4Vb8xTkGUpy8aohy3N3FSDJGCHoR9UBtVDy67WgKxlHR94y
-	VIApsyKC6s8/XtYljjHwq+0hKI7hWDKOwhFNN2VI/A92ivD1hx2AVD7vpMa5VP+bJgwAEjWzok9
-	4BWbLaxG2JH2n9GJ32n5lUXm6b20p/VoEgkH4dBzm8J/cKa4Mj6CEEWag9xdZjlLFvZvfnbNBaF
-	KCtwimOslDLriIuQ==
-X-Received: by 2002:a17:90b:4c09:b0:3b3:ffa8:6bc5 with SMTP id
- 98e67ed59e1d1-3b8ba8b1916mr1878441a91.60.1796981220662; Fri, 11 Dec 2026
- 01:27:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796981478; x=1797586278;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
+        b=Zl7iS8+IqKaQT3NWTNiTs7bKwh2P6CDeMVVgP+UqZI1SAuTbbhM0lS0EXp4Cjdvc/t
+         RxZWkd1RYPvRTcnG/PPL6DZuDbPsUtD4LtUQSChomMbThQc6USm2Vpfx7fHbI7gmX+ln
+         EG9KnVvCQXwTpIHzJxGU8kxg3wfPwXkUa9hw4aIo8SPxMAhhPoSbOvssfHThu13A9fwz
+         GFF/2UZz6lD5E2MH+92geVZoo8xcF0Sdm+C5ekwM4VC8eyCktl579fj83WeKMcLAHyyE
+         2k0PG3OGao1nPPdr0oJDJcLf++4neDfAq5Gt/2yra0aN5zhv0TCzCGUlIQaA2Un29OJj
+         onyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtYNs4Uytt8zppp56CoXmWVKy13KwYXvDrzNTL7BkJyoVfref/pGCAxq/oA/7eJaNb5+kHQNyFgoQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tdbxkkoEjBHxiM2NnWeVIo3tGVkZSJ3dHR82ytMa086RqpO3L
+	hhykjzRs48/kCnP6Y3fnRgaz8EdUg93xPwcv/jZpR9FtvybNrA5Fw3PTiva0liSxkI69McmobVR
+	a9q4OJTKnimLPGcC99/DujgP7Yo5OUaaunG3pSStLQA==
+X-Gm-Gg: AZFdTZcZy7I+ueCY/48xA+whiTczLs6SFgMoivZpPetnu0dX0XXMyhKAPEnjhXn2PCm
+	zr+PpKSelkJGa3siQiDUxfdPenQXiJW1pZqIlqqXY8bmcUdaWYWQEkW6G9PYSP1m8hY7sbq5f84
+	ug+LMMwVcOd+4LopMAlUP/qTK7JABCikStdjZwJVlXDTLHqOXo+Iep9nnRi6iIaneKyDT+TIrdm
+	zF6royIqzO1O9YJxzxUIyRzlbzjXroPYC5dotYVo8WkYgNde7FZH5QtNavNyyXgnbNWUVPcx1aJ
+	4RQpOXZKbFJlSHolGvsR8IwFwK+U0FY/qRbOkHGzpNrXSn4+EDDF5qmPAU1MhHd+yI1vMhhq9cU
+	p5i2myQqOjiAnZUAM0DgtDSHBLXHsJGXPc98l8uMfjFTb1QOYIFC3em2Z2dl8rDbXnuOi4JhLnA
+	DBA6wr+Vdx0Sh0gKX7wlqOsdEmPHgf4OMMSyHceo7frFsKXP76DOKK
+X-Received: by 2002:a05:6808:640a:b0:56a:dc07:f222 with SMTP id
+ 5614622812f47-57fc5d842a0mr2043174b6e.4.1796981478603; Fri, 11 Dec 2026
+ 01:31:18 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,116 +102,26 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210051740.598462-1-acelan@gmail.com>
-In-Reply-To: <20261210051740.598462-1-acelan@gmail.com>
-From: Andrei Kuchynski <akuchynski@chromium.org>
-Date: Fri, 11 Dec 2026 10:26:49 +0100
-X-Gm-Features: Aa3M54ogjIdbqEuCK4ClCcNNOksL0iLWi0SsJ45vVphxC27rhY7zvjv6mbA6t3Y
-Message-ID: <CAMMMRMe1tKFeT0fir_cqvzGarHp=3FV-tS8k8owP988fBkFM8g@mail.gmail.com>
-Subject: Re: [PATCH] usb: typec: ucsi: Fix deadlock between port
- unregistration and DP altmode work
-To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Benson Leung <bleung@chromium.org>, 
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>, Johan Hovold <johan@kernel.org>, 
-	Pooja Katiyar <pooja.katiyar@intel.com>, 
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, Jameson Thies <jthies@google.com>, 
-	Shunbo Shi <shishunbo@cmss.chinamobile.com>, linux-usb@vger.kernel.org, 
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>, stable@vger.kernel.org
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 11 Dec 2026 01:31:07 -0800
+X-Gm-Features: Aa3M54qExq-lkkGQwVlfPC1dVbd63S92srlKzyLxEi8XCadvWlbAq2xLk109dl0
+Message-ID: <CAGEkeHdB0O3c1Vqhm5poSnehOtwFbeLP5aBPEruCMY09BsduGA@mail.gmail.com>
+Subject: Re: [PATCH] usb: gadget: configfs: fix OOB read on ext_prop type toggle
+To: ertanuj96@gmail.com
+Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 6:17=E2=80=AFAM Chia-Lin Kao (AceLan) <acelan@gmail=
-.com> wrote:
->
-> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
->
-> Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-> ordering in port unregistration"), ucsi_unregister_port() holds
-> con->lock while it unregisters the partner and its alternate modes.
-> Unregistering the DisplayPort partner altmode ends in dp_altmode_remove()=
-,
-> which does cancel_work_sync(&dp->work).
->
-> If dp->work is running at that point, it is waiting in
-> ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-> up when the connector reports disconnected. With a monitor still
-> attached the connector stays connected, so the work spins on
-> mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
->
->   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
->   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
->    cancel_work_sync
->    dp_altmode_remove
->    device_release_driver
->    device_del
->    typec_unregister_altmode
->    ucsi_unregister_altmodes
->    ucsi_unregister_partner
->    ucsi_unregister_port
->    ucsi_init
->    ucsi_init_work
->
-> The altmode work itself does not show up in the hung task report
-> because the trylock/msleep loop keeps scheduling.
->
-> This is hit when ucsi_init() fails after the ports were registered (for
-> example on a PPM command timeout) with a DP sink connected. The stuck
-> worker also holds the device lock, so a later poweroff hangs in
-> device_shutdown().
->
-> Mark the connector as being unregistered before tearing down the
-> partner and make ucsi_con_mutex_lock() treat that like a disconnect,
-> so the altmode work bails out and cancel_work_sync() can complete.
->
-> Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering i=
-n port unregistration")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 7 +++++--
->  drivers/usb/typec/ucsi/ucsi.h | 1 +
->  2 files changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.=
-c
-> index cf5d3d2fd17a..ccea4e8bfe47 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2030,6 +2030,7 @@ static void ucsi_unregister_port(struct ucsi_connec=
-tor *con)
->
->         if (con->wq) {
->                 mutex_lock(&con->lock);
-> +               WRITE_ONCE(con->unregistering, true);
->                 ucsi_unregister_partner(con);
->                 /*
->                  * queue delayed items immediately so they can execute
-> @@ -2348,7 +2349,8 @@ EXPORT_SYMBOL_GPL(ucsi_set_drvdata);
->   * ucsi_con_mutex_lock - Acquire the connector mutex
->   * @con: The connector interface to lock
->   *
-> - * Returns true on success, false if the connector is disconnected
-> + * Returns true on success, false if the connector is disconnected or
-> + * being unregistered
->   */
->  bool ucsi_con_mutex_lock(struct ucsi_connector *con)
->  {
-> @@ -2357,7 +2359,8 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con=
-)
->
->         while (connected && !mutex_locked) {
->                 mutex_locked =3D mutex_trylock(&con->lock) !=3D 0;
-> -               connected =3D UCSI_CONSTAT(con, CONNECTED);
-> +               connected =3D UCSI_CONSTAT(con, CONNECTED) &&
-> +                           !READ_ONCE(con->unregistering);
+On Tue, 01 Dec 2026 02:54:59 +0530, Tanuj Sharma <ertanuj96@gmail.com> wrote:
+> In ext_prop_type_store(), toggling the property type from BINARY to
+> UNICODE doubles data_len without reallocating the data buffer. When
+> ext_prop_data_show() subsequently reads data_len bytes from the
+> original buffer, it reads past the allocation into adjacent slab data,
+> leaking kernel heap contents to userspace via the configfs attribute
+> read interface.
 
-Hi Chia-Lin,
-
-Thank you for the fix.
-We already have "is connected" flag =E2=80=94 UCSI_CONSTAT_CONNECTED.
-No new "is connector" variable is needed.
-Could you try clearing this flag within ucsi_unregister_port() function?
+For USB_EXT_PROP_UNICODE, doesn't ext_prop_data_show() copy only
+data_len / 2 bytes?  How did you hit this?
 
 Thanks,
-Andrei
+Hungyu
