@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.76
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.91
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796984882;
-	b=REhlsxEKGPvHwzWpmA6+UWGnGSGU8R15p3LgNoBTDdoYkp+LcPRLfS+jlDveVfOmsKLd
-	 A89CiUUWvusoHH3er6gzdjUSfdpCDMtiGY1Nlpy5nUZvi6LjSVWsG03cxfmpV1pZb4kwS
-	 jN/qxQ6ctTuJ6+RhOV9T8J9frulKhO89XOpX6RRtQfqP1F5LGOQAkT1Zofchht+w1rfg7
-	 A4+wpWg6T2gjGSEupn69ONLzzIQTYW9l2PoOZGHLAyNLMWGg3g0x7cVg1ENkpC5WMhbkj
-	 D9yxJNKPk0OxVlcYRYnfUMY2kcsg2mCrqnHYHgSycLR7MEePGF8bzXVnFrFsweaCIlg==
+	t=1796984894;
+	b=hkQ+N3CTja+GbWcVasRsYyZIsKF/PTLBPLF9Kt7e6FluHBGDVoEkj5taH6mcoJyj0/yZ
+	 qlaI1uhGOoqj3gk+Yr/PDS0HJ0FaM9l02IIAVg2jeLOXwoaQtiL4m8jsWIZQg7rR+neAV
+	 OTHUJos06WQS9F9mb5sxt1JoyQBCTJwwUg0M6sWQ00SkXlnV+U7TyB9R2mp7D2gWo4yzE
+	 B2CbgbWUlzkjsJHzql41QCwNCUr1r9MWLf84aJo5BGi9SqPlmLW7K2ZXf9UzPVeeZArQ3
+	 t4Aw6Ls0IvxjJ8vGvfiCz6Jave0S1demKJQKGY8sRvggOsKJW0tfcJ5OhtExU7g488Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984894;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
 	 X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=caGKfYiT6JWc7z97qLSt9hISbnRmTs+4Dcnr6Ma/HvE=;
-	b=OtA2eRy+wnZO+RBQItyc26nxSAA4LTsqRLPeVEgAsLBzS1MRpEWj8zzhQuVbaq2PxcGu
-	 j1zu7Xs2a3ponEU/YjEJKPux2T1I1CaNJ51Qng9J8/d12lWijpwyekfuJtgbFMKdrxPva
-	 2JzoUgyM7G0ueFSGS3MBFcZ9BWqAg+FmuO74CT/BgPyeiD+iHjwjNDgNi4neMO4OzVIvo
-	 Xj1pkX7GbHUYENkJCP+ZvTmUrnech9MHnZuJCQkIXnN7MevqfD6Zbji59MyfT1riV2Zp6
-	 tpYHE9/qHpW5+AYPN0CCkAGKLTyBIqSAAFbj72TMuKXedV9SyNt4outilg+fIXZSDBg==
+	bh=+yDNQCroz30oMoehTkbkqM2m0eRPLWHalhQsl8+IclI=;
+	b=saJBSfxrPjSXyuPFTduvfRuKlzgOtzsNtlp3amop/J6BKKwdLiIcguM9t+2iui+rmox9
+	 bO2gyGPTBC0w6JPSTVvB6eT6InNHdb2zoWJ699kiaA3M2Xjk/zwb1zqfTJpWiQZzZi+vU
+	 aNBpBaoFRJSrVSuGLfgPJWXnIY9HSjeKDm3vWyjZhqLRF+6eJhZv14pWJsPeXFsxlKD0r
+	 N9sADM4oRd41jKUqQpCRWhK4JtCRNrbdw8wESGGMb5alyhX5xIvEYV9SGA5tTt0QTztb4
+	 pDt3j3rsOwo5o+E/GI9OV6nXaRhpgwyQuCOdOlAaLh/pC94/AGp43h6MO4LGuT7GtqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qnap.com;
 	spf=pass smtp.mailfrom=qnap.com;
-	dkim=pass header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=Xr7+jZuh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.76
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023076.outbound.protection.outlook.com [40.107.44.76])
+	dkim=pass header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=Bwl6tij0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.91
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023091.outbound.protection.outlook.com [52.101.127.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620DE606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 10:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620DE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD7C606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 10:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD7C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qnap.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qnap.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=Xr7+jZuh
+	dkim=pass (2048-bit key, unprotected) header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=Bwl6tij0
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fMXalzl0ocKXVEywWgKCvYwutreZ4ltpbf5sgUI8J7hATuS9RnQreSpeTMXl3fGOcuchkuKXWOLN+sRLepls145DD8k+dK3y+k3HSqc2+QhR3egi//HqFliNLK+7GbQJTThXYx3sEoMJdtNxETwLc2incAlnmMMAMnrM1hjrzr15SiO9iXmZskzS592/h7F1W2E7oOC7HMq5giOf2tYR8QTtXB1+Nm0Z73J/hvw/BTTdkKvs4T+dG/qYH8NqygqtWjBgdQ9bxa+6ue1k0GgfaKje+ctjbttZBpvyexDjHOvfB0b1x8eF9B387rAz0ghEICb28Z3wk30kR7ikaaZvQQ==
+ b=vlrAbxAOcodUPpHmhdTF1CD3yo2E/3hetvOiJ2pbRuGPmMkBMYXnCaFpK0eUQgcoR3dAg6In2okZsrGftrHy4xKcmk1a1Wnx/dYQPCarWcQSJ0YesJ1KoSjEQfA3US13kZgw1mP7WQppsW/igkzCaJiwZNqP8pNBz3/87gl2qwA4Aj932+H5auVxfWVy88gi/rVPE2ZhYt1z/xMENGS2VaSETAzYJVhlb7BkZd4hCYHR9VXQmbDc4QRg8vwDZdU3Fge64+nNcmuMBsHJJ3Koh8duFgRhm5F1nMU+lFaUClbAZ+ARkAjLk2NF4q/mCOKIj10YmDNKwztzIjQJUF3GDA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=caGKfYiT6JWc7z97qLSt9hISbnRmTs+4Dcnr6Ma/HvE=;
- b=gRc20uI1qqDW3KfAW7fJOsuaXi1tGW1jC2NDHNXaXJiUHYU2/87Ic3TVqrLYcMKP6cxnm9JJba40pQOLKL9npNgAl/b0BUI0LyoniuhwBc947qJxkpnjjHLnN2QHn6THybedMnXDffSBUrBCsuFIKXlXk6bm8J5/AKZ2oY5or7M6axarYJgRTSQC/Sz8iEcNlheOp+bDbly/tkEeS2cVy4pGa3lvmmS3z6P1vwK4l3Y92qYm+9BSjWZNxtqQVIScv5xOXg5jyFdAJ+2Lvyz98XCAY7eSTMI3JkP3JNyuYd8RGbPKKZfmVxvCr+dAfOBY8mOkasUaA2obkirDqUtE0w==
+ bh=+yDNQCroz30oMoehTkbkqM2m0eRPLWHalhQsl8+IclI=;
+ b=TqFF2c9AX8J2BNjiL6aB2M/wzOKEyXRjsCe6YASCBXLoJvaPQnX/S04lR8Y5nSk84EoRzis78IvcBtLSIcxKVEITUL5zxA3nEwgTo1a3FS7/X98bZNELNBQvSP9l3ZyWWGKUXgGpWWGB/D4SCMQRX4CiV3IK9MB5T1YKnkuZxVdRwxRqXd8Y17bndMPxexjsTN9d/youVf6CINBcak7/1FUh3jKCvNcC7I9tgZeREQSAdimwXRc6fe40MaH5X/1+jHGRWOp333kQYD6iEmJwUCx+O3XgvJyYKLcGKC+SeoSRoX0A0DXCJu0IkGKq0aOh9hIrHxUcTPRHKzFpdMVxCQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  122.147.219.42) smtp.rcpttodomain=gmail.com smtp.mailfrom=qnap.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=qnap.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qnap.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=caGKfYiT6JWc7z97qLSt9hISbnRmTs+4Dcnr6Ma/HvE=;
- b=Xr7+jZuhqCNA9JgzoR4xwPIQJUG3plRY6Y3QkXYhsnAwrc3/opcN7cT4UkZ8AMddKA9zJs2xBMMeD113nJ9QHOz/k4sByJ7A4IgCm4H1qepUvw0KFL2aSKN0UJLWnX/vhtVdP4hYpt/h9NF3TKcLEIeflgWGcVLdIaUI0GKilOkxdrw+jyLRqCnNS1OjBZk9EqFkFEZuk9R0RlIkjnU9cUBhM/m/cY7HmZTnInEmTtEmNZk+mCXblqW7W9lVG1Hl2F5R7vZC7c/rFitUiqdUhWCH9nj1wNFu0yTjLDacwnuc8Et/XveXar3UEeavHdYrydaczd945iMrhxGgyhOX0g==
-Received: from SG2PR06CA0242.apcprd06.prod.outlook.com (2603:1096:4:c8::11) by
- PUZPR04MB6335.apcprd04.prod.outlook.com (2603:1096:301:eb::5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.11; Fri, 11 Dec 2026 10:27:56 +0000
-Received: from OSA0EPF000000CD.apcprd02.prod.outlook.com
- (2603:1096:4:c8:cafe::14) by SG2PR06CA0242.outlook.office365.com
- (2603:1096:4:c8::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 11 Dec 2026 10:27:56 +0000
+ bh=+yDNQCroz30oMoehTkbkqM2m0eRPLWHalhQsl8+IclI=;
+ b=Bwl6tij0/qwMsHulXi50NBn8oejlgJYl/jq/oYvlu0NVQpG6i3BAHjTZF3ktxkUNS2+xcENtyP6pKCkD+VYon/fCOKB4/qQIeeeZPX5tvIpSSS3S1RmOPKAftyF6sSMWHsMskl3j29Ew/+QjbZr2nLtsFEdF0RSz2ZVUvmasFXkEP2daVaz2iRg9lLj5Jus5cIqmA4n9ZqdKJvQOVUaCjum9VGpzA+T8GLOc0Yo/JhXMvxCJ9B7h7K+b2pk9cF5YTn5Cua3skX0WGId85Wd10+NqkVWxDhGC5r1hAppvjfGFCBqXUL6AZsARXzeh/PWocclXbnlKl8WoIYQavIO+Ig==
+Received: from KUZPR04CA0003.apcprd04.prod.outlook.com (2603:1096:d10:32::15)
+ by SEZPR04MB5777.apcprd04.prod.outlook.com (2603:1096:101:75::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
+ 2026 10:28:09 +0000
+Received: from SG2PEPF000B66CB.apcprd03.prod.outlook.com
+ (2603:1096:d10:32:cafe::a0) by KUZPR04CA0003.outlook.office365.com
+ (2603:1096:d10:32::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 10:28:09 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 122.147.219.42) smtp.mailfrom=qnap.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=qnap.com;
@@ -79,22 +80,24 @@ Received-SPF: Pass (protection.outlook.com: domain of qnap.com designates
  122.147.219.42 as permitted sender) receiver=protection.outlook.com;
  client-ip=122.147.219.42; helo=mail19.qnap.com; pr=C
 Received: from mail19.qnap.com (122.147.219.42) by
- OSA0EPF000000CD.mail.protection.outlook.com (10.167.240.59) with Microsoft
+ SG2PEPF000B66CB.mail.protection.outlook.com (10.167.240.24) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 10:27:55 +0000
+ via Frontend Transport; Fri, 11 Dec 2026 10:28:09 +0000
 Received: from localhost (unknown [172.17.22.73])
-	by mail19.qnap.com (Postfix) with ESMTP id 7872E12E;
-	Fri, 11 Dec 2026 18:27:55 +0800 (CST)
+	by mail19.qnap.com (Postfix) with ESMTP id D9B2517B;
+	Fri, 11 Dec 2026 18:28:06 +0800 (CST)
 From: Henry Tseng <henrytseng@qnap.com>
 To: Mathias Nyman <mathias.nyman@intel.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Michal Pecio <michal.pecio@gmail.com>,
 	linux-usb@vger.kernel.org,
 	Henry Tseng <henrytseng@qnap.com>
-Subject: [PATCH v3 0/2] xhci: handshake timeout overrun and configure endpoint hang on device disconnect
-Date: Fri, 11 Dec 2026 18:27:51 +0800
-Message-ID: <20261211102753.21473-1-henrytseng@qnap.com>
+Subject: [PATCH v3 2/2] xhci: increase xhci_handshake() poll interval to reduce timeout overrun
+Date: Fri, 11 Dec 2026 18:27:53 +0800
+Message-ID: <20261211102753.21473-3-henrytseng@qnap.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211102753.21473-1-henrytseng@qnap.com>
+References: <20261211102753.21473-1-henrytseng@qnap.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -107,99 +110,85 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000CD:EE_|PUZPR04MB6335:EE_
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CB:EE_|SEZPR04MB5777:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: b413322f-2633-452d-656e-08df57716bbd
+X-MS-Office365-Filtering-Correlation-Id: 6efe7ad7-fab5-407a-10f0-08df577173cf
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|55112099003|261022105027099003|261021123027099003|261021121427099003|10067099003|261009223027099003|261102123227099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|11063799006|56012099006|6133799003|13003099007;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|13003099007|18002099003|22082099003|55112099003|10067099003|261021121427099003|261026140227099003|261102123227099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	0BmnzSO8o6nGdLTtjwRS9UpmVg8MH84BZZPpSMaGgJHtXvydVkNZAKHzmGtgD+EE2HeQXnEkokFcH8awVtBW0t7dBwz0clryWcPBPqPBk2qQ26qAYLYyHySZriB344cd26k1ZRrDlV3dZgDMDGlmnahTHDudwMXsKyjFQzV951nbDiQoycDrviCHUKVveEiHtWSAENJz5T2NfewQSJS7zAqAGALcXKPeXMB82nUEQqz3W7k2/XS8QpT731bMBgIXIOmSIyP7+zdvx/Zlnn8D1r4taRhdXEb9uy2anWhch0kRm1GYGwYF79qKtYmpyU3hw8VTWqdIo9JhHwU7PChmvwNXgi+8/7UNNSoxZKOMd2kIlru4+ywOkKqNTxfBr3vXJVJSfV7sQDL+jVFv8XAxq1atBjYmlLJQ0b8VBqPyRJQy6kXBbiDg90L7qpL5xfqMvgEWu4cycbI/Z5rO1iMYosC775JEM90VOXkAhMf3C9JoFrdZfJlD0U5kCuSBGdUWb/qO3r5lWQbKA/FOHfC/Oldgric3UvlLQY2Z1uJmfFQ2ziFURu7ZVIkANnnKBNkt2RrnSavkFiu6ozz33ADS5kKWjbepv9XvSvpQr1RmjYMq7t/FWbWmNM5VPd+OqadbURFQv9J1uBecysS2G8DT6A==
+	fp9jkSc1rp877GPYXfSV7OzMA7ND/yydJg89uiq11R59eRkD5VLNuIxAAqIqreWMgHSIq9ZuCl0OALttxy3LoNJdqshIelhvk+5//RtGG/+UAnr8N1CEYyW9dKTh12LKnjx95QcT8GtKA+uTzHQwUYl2NRH1uxLb9yXyG0iCqWLRXEhTriKU9aJNPqFOdIuHDFCjho7gitH6CxV3EXB37e05jFXZQpwHPSKij7ONqsQX9EJFeX55IHTWZPvIGYxScER1QNxbEoMZYidzQS3czVjHf5EUSmFgDE/idIxFhrZh38hcUvphD3wF6DSJUjZStwMdsSKC41icuzQ0PhBkSmlZcnqBpBzM8+7Jur/qRIly2/Ydr/RfPw5gVB0LG2EQKhkvTjbuL7cTGwrFe+vH0H81GD0uhqOYGp03An5TZhFKbtIj5EqMC3vt8y0ecEGqMHrZQZW8F2rbqcoQSvWANnCa16bxtcUSc1OtsSFxadO/2LxmeanSvm8t6UsbL4sP/LdhkbejfX9Tl3H0Pk2ibsPI4w247FT9hMUvuZXT0BbDn6srImCgeADL2bE4cmVe+DxvhXJRQlkQS2P7wGCepfSFZmB8R3rLGp0vtbiqT5wRfsj8o34IY+P1Uz3/qy6o+S569ufWBufYzP8z/aGjmy+LCWvCBrk4sJbX7VKxhQA=
 X-Forefront-Antispam-Report:
-	CIP:122.147.219.42;CTRY:TW;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail19.qnap.com;PTR:122-147-219-42.static.sparqnet.net;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(55112099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006)(6133799003)(13003099007);DIR:OUT;SFP:1102;
+	CIP:122.147.219.42;CTRY:TW;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail19.qnap.com;PTR:122-147-219-42.static.sparqnet.net;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(13003099007)(18002099003)(22082099003)(55112099003)(10067099003)(261021121427099003)(261026140227099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	UAJd5kdA5KMUnq1QoWbrhuyuIoVyFGjha9aRalCD9nMdhgS1ZidIZV6CoOXGBP6XXjLDGbWeMI9bW3Fs27P9Q0pBt1gvO3lckGfRZ4MMTM7YVXaQgxR6mePp1La1vlmCcxpFb6WdRuOm9jLCeTArQ0QOF0dsnrloGtMDgSJ1WgKT1h0NnyZE4hZ5/EBGK1gh5SbcuH09rT8OEe3ZvplE/H9s8v/mfbH+yQTAFkvcZp/3DZx1jmV/G73j/g99xNrSQyRgax4LJLGVQ9pKkKwr3j2VyGuEVuD0tsJ6eaQdX1D2TlWaTlHz51rP0BWfpJghkcaF56kZ2wVTP6Jce0xkCe2hqsnupYg3j40joa35HMx88fInxvLHRUlb6cWP2W7/65NhbHGYiQfIPpjQjY5Lh6tS5lAG0yCUrZB8VtUqiXaN6TqdpVPHKeit5XpZioVH
+	ArIUoDBOuWIZQDcSRBa/cRQaD6u7JdlNOlLjNFBhcuK05dUN1+WVK0qE/jAjVjDdOj0IeiTvYtN9LI5iFS8D1EnreuyyHNjDUWBc4b5Ch5tQ+98Akn59x3+tTZbWpaiA39HjIaJnKhu14Ma7m1tiuEi85XMnxul00m3pGnEs1LywtYKSJha7lubrwyhok+zWy8MOnVPPudEZNjGE/jeRusPO5jgGYrlKlFF9wdy9wLwpaX0P3GdO0KbbrjAgMqGNSh2kfP191t5viXAw4GEaXfaqkDmvnfuf3101YDgxOdPgfCHHSoExHIwlRJyIoqHsGkmKyMtctZRxeMpOWQCp2KhfCJv6oDkHKS+DZRIzSke//DaFyZpAA6echfdi40L2zmEFrV0w07Po7jfzWVWw2qfEtGeu3iGOBlrvMwQtwuDqkEv9wGe7aGlb2TXhnHI4
 X-OriginatorOrg: qnap.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:27:55.9179
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:28:09.4378
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b413322f-2633-452d-656e-08df57716bbd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6efe7ad7-fab5-407a-10f0-08df577173cf
 X-MS-Exchange-CrossTenant-Id: 6eba8807-6ef0-4e31-890c-a6ecfbb98568
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=6eba8807-6ef0-4e31-890c-a6ecfbb98568;Ip=[122.147.219.42];Helo=[mail19.qnap.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	OSA0EPF000000CD.apcprd02.prod.outlook.com
+	SG2PEPF000B66CB.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PUZPR04MB6335
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR04MB5777
 
-This series addresses two problems found while debugging an AMD Raven
-USB 3.1 xHCI (1022:15e0) that gets declared dead when a QNAP TL-D800C
-enclosure is unplugged. During teardown a command fails to complete,
-aborting the command ring also fails, and the whole host is declared
-dead, taking unrelated devices on other root ports down with it:
+xhci_handshake() polls the register with readl_poll_timeout_atomic()
+and a 1 us delay. Commit f7fac17ca925 ("xhci: Convert xhci_handshake()
+to use readl_poll_timeout_atomic()") moved it to this helper, which at
+the time computed its deadline with ktime_get(). Commit 7349a69cf312
+("iopoll: Do not use timekeeping in read_poll_timeout_atomic()") then
+replaced that deadline with one counted from the delays, which does not
+include the time spent in readl().
 
-  xhci_hcd 0000:0c:00.3: Command timeout, USBSTS: 0x00000010 PCD
-  xhci_hcd 0000:0c:00.3: Abort command ring
-  xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
-  xhci_hcd 0000:0c:00.3: xHCI host controller not responding, assume dead
+On an AMD Raven USB 3.1 xHCI (1022:15e0), the 5 s command ring abort
+handshake in xhci_abort_cmd_ring() returned -ETIMEDOUT 15.41 s later:
 
-Reproduced on mainline v7.3:
+  [  194.053352] xhci_hcd 0000:0c:00.3: Abort command ring
+  [  209.463335] xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
 
-  CPU:        AMD Ryzen Embedded V1500B
-  xHCI:       AMD Raven USB 3.1, 0000:0c:00.3 [1022:15e0]
-  Enclosure:  QNAP TL-D800C
+Increase the delay to 10 us, so that it is larger than the time the
+read takes. With this change the same handshake returned -ETIMEDOUT
+6.05 s later:
 
-I have only seen this with this enclosure on this controller. Other USB
-devices unplug cleanly from the same host, and this enclosure unplugs
-cleanly from a Meteor Lake-P xHCI. Similar messages were reported in
-[1][2] without a resolution. I could not confirm the same command was
-involved.
+  [  228.874047] xhci_hcd 0000:0c:00.3: Abort command ring
+  [  234.925506] xhci_hcd 0000:0c:00.3: Abort failed to stop command ring: -110
 
-The two patches are independent and can be applied separately.
+Suggested-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Henry Tseng <henrytseng@qnap.com>
+---
+changes from v2:
+- No changes
 
-Patch 1 fixes the host death on disconnect. The command that never
-completes is the configure endpoint command dropping the endpoints of a
-hub inside the enclosure, issued after the root port disconnect. Skip
-it for devices in USB_STATE_NOTATTACHED, since the disable slot that
-follows disables all endpoints of the slot anyway.
+changes from v1:
+- Increase delay_us to 10 instead of open-coding a ktime based loop
+- Change the subject from "xhci: make xhci_handshake() timeout
+  wall-clock based again"
+- Was patch 1/2 in v1
 
-Patch 2 reduces the xhci_handshake() timeout overrun noticed during the
-same debugging. On this host the 5 s command ring abort handshake
-returned after 15.41 s, and after 6.05 s with this patch.
+v2: https://lore.kernel.org/linux-usb/20261208102213.14704-3-henrytseng@qnap.com/
+v1: https://lore.kernel.org/linux-usb/20260930101752.15794-2-henrytseng@qnap.com/
 
-Changes in v3:
-- Patch 1: drop the incorrect statement in the commit message that the
-  caller runs xhci_reset_bandwidth() on -ENODEV
-- Patch 2: no changes
+ drivers/usb/host/xhci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v2:
-- Reorder the patches, the configure endpoint skip is now patch 1
-- Patch 1: check udev->state == USB_STATE_NOTATTACHED instead of the
-  roothub port state, so devices behind an external hub are covered and
-  the check is not affected by the link coming back
-- Patch 1: keep issuing the command on XHCI_SW_BW_CHECKING hosts
-- Patch 2: change the subject from "xhci: make xhci_handshake()
-  timeout wall-clock based again"
-- Patch 2: increase the poll interval instead of open-coding a ktime
-  based loop, as suggested by Michal
-
-v2: https://lore.kernel.org/linux-usb/20261208102213.14704-1-henrytseng@qnap.com/
-v1: https://lore.kernel.org/linux-usb/20260930101752.15794-1-henrytseng@qnap.com/
-
-[1] https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1857385
-[2] https://marc.info/?l=linux-usb&m=155120372130870&w=2
-
-Henry Tseng (2):
-  xhci: skip configure endpoint when dropping endpoints of a
-    disconnected device
-  xhci: increase xhci_handshake() poll interval to reduce timeout
-    overrun
-
- drivers/usb/host/xhci.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 004fef2db7cf..47e3ba5a0ee3 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -91,7 +91,7 @@ int xhci_handshake(void __iomem *ptr, u32 mask, u32 done, u64 timeout_us)
+ 	ret = readl_poll_timeout_atomic(ptr, result,
+ 					(result & mask) == done ||
+ 					result == U32_MAX,
+-					1, timeout_us);
++					10, timeout_us);
+ 	if (result == U32_MAX)		/* card removed */
+ 		return -ENODEV;
+ 
 -- 
 2.43.0
 
