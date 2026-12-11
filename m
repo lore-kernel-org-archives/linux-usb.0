@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980868;
-	b=LpQvYqjCv4vYjdVcqW1Og/noKw4tRzSJsoYiHSFgs8+Npp54xVWt4YeG0his+qSkv/+s
-	 nroAphTpBRizpuFzu5WxLJ4hDVUsdDfIEv74bjGtf2cv1cn1vBWAmj3d5VotAkbslfqnc
-	 nVc5ThZxV9BRl5kEmoixmGobebe8I+6ST2CEfdKkckvRZFF4TRS3VCg8FHa0B/W9p6UU5
-	 yP/r0elvZ4m/s3BrxTUV5CLmHTGDsjFslpdbCdWTDYdf+3boT0jzz+7Tl4pS+QLMMeK6+
-	 5X6GSSnE8vCGMZ4JtqY9JQCMkciIaDOio4/iWkTAFdRKV9RilTkvpV48bZta1Ta8u/g==
+	t=1796981131;
+	b=vph3JP04dIyXHIOcHlgeBmSiimIOm5ipKUEknOtSIIfdXPszmWrOzhRdCIaDF2WA0coO
+	 KOPQ9SPr2NYZsg2Y0FLQ+mSMMNE1xsKBe9VCRACKH/NZ/mUWASOvbj03uSc9nkaJRT16o
+	 0/GB9Aaz9a24V3ZXV9J2ibgZY13KVBvbQoWYIBVj0e0ovHO9hBnvHbxczSyFV4zMRz9OM
+	 DFCXWP3zmllrgdGTWkCM5m9OCj7dV7mQ89dLcHDYE7YF5iVK4SJ20rsN979l6o4lL5zSh
+	 /Jx4fqGVUzVbYnOfH64jfABhK8+SbD+GFIOa3ihBOhlRTgGmN0IUY6MuFCei7yns79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hQwb+CI+coX7wXBizqgTS4mTbUqG2QhNrjcd8SujveE=;
-	b=ue6Vk1613LpoV84eBIiGg3SVntN4P6JA8VBWZmoVE1SIncY1QbqusoRmoWfVNWmLwGMB
-	 Ropa0LPiiKrg187RN64xkVYFo/4lpOxu5sfFjT3nvRPtuXxE8hBxBJDXs/H4dPLS0wt1V
-	 0rl2AKnbhmrsw5b6JXhMY3IYDI2EfLvruoMf/8b8BG9gUhMXqXZuHFe7CjCQ7OGesfQAw
-	 EUtHy9dcCDS5mHE/222mZ29Ztr4cum1cLIjegi8mubeiyj1mDrjkcw6SmXb+UWw2dPcwK
-	 eUUbw5mE58n4m0xjCn4j2+mvYyp+25P5Q94s5pwI+n8sL2fVA3Qyv4ONMOPSfWjqRcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981131;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
+	b=gSfbuyP/IzYL5JgloMsUINafpcjP9GsgftFGqIvDP7hDC28ZLOx7+eafeDbIOo1bSBB1
+	 jq55ge4PW2iieLB7zev0rYER8Kac+Ant8kBgemCjOu9HrgJLbpLmE4/1JR5RycoxkBuiB
+	 87mkbX3o6A+rAuSMOwH0UkbwF6OMYdF30+6tbNo8UbyB+58zuqoDoH1qdLJnjyadBVdhj
+	 /G5Z1pBG3xdM/DQ6mxLfAhuf0X7ej9fmYx5iOCjgg71KvbvYd2PLO7vRwoTDErPvTUoOW
+	 FmpHzixsLohxbGtxkkKGsA/91iAT6M0W4hMWBFCMDS9opniIKJO6vv5lLzES00ZojGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAQK9koc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Anj5zBJD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3ZuXqqo;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96456606A329
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C112606A325
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C112606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAQK9koc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA101F0092B;
-	Fri, 11 Dec 2026 09:21:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980868;
-	bh=hQwb+CI+coX7wXBizqgTS4mTbUqG2QhNrjcd8SujveE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IAQK9koc9MqR0GtMa3qo2fkMpgf/Zqzj/0Lmqi4wppTo+OqAf618SzaNVTn70c/eJ
-	 UiMIRfIJnAF78gP7Mght9up7QPvrzix49UU/r/vgI/4rhjNA/3ejv65wgDshwK1OsL
-	 OUBmQxWxz57k9RCZ+wT6ME8DOeNS2ucfEbhF+n5rl87Pqb5UUplFCIUwlwNPt/gPVb
-	 aWrCn7AFBIVfV0k+nuAEIJGoF/GiNYZpkwCrz06DjFv5T157c9KuewKeJdJBAzMZRQ
-	 U5yF660eTm+MuvqWiWEg2LZDZx8qygc0XvqFRupk7dNzmsITkB5echf5dY+OlPh364
-	 EA09En+qOWuOQ==
-Message-ID: <sashiko-outbox-262991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] usb: typec: qcom-pmic-typec: pdphy: reset the PHY
- when enabling RX
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <ccc3b6d43516c50e61cb8bbe8bd2a0f1e860a2ac.1796979655.git.vladislav.poplavskiy2004@gmail.com>
-References: <cover.1796979655.git.vladislav.poplavskiy2004@gmail.com>
- <ccc3b6d43516c50e61cb8bbe8bd2a0f1e860a2ac.1796979655.git.vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Anj5zBJD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3ZuXqqo
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p3Le130675
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=; b=Anj5zBJDW3YSNOXv
+	lPIw4j2xNRr/Jj0YWPxqRp0zgXQtrKmYLPhu4FfJaQ/lPPcLo/kiWHY/5zzNFA6U
+	bmDorwd2bhp7OC9DOg0BBs54wBJy3a/ZxWk7I5fw88GFGgZus3ZlxH7S56WPzXDE
+	LD3R5I9kp5nsdhG+FvPNo9AkwHt3hN3kkRbBJM4l/0FJYB4iF8ttxHC8G6JXY7E1
+	QNQsvgTP03JHM8nGXB3yCxJWzZilpyKw8ERfP1lLfLG7iQbWF5fd5dupTnn6sLTu
+	hm6XcQJ6gGm1JrEWEOkZ9OYXAE2tI2OWjfjuYCXbW19jHumIRmzq3AGg1dFv9UsV
+	fi2b/A==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8gnf5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:30 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so1964621cf.3
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:25:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796981129; x=1797585929; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
+        b=S3ZuXqqohFzhjCUCS4c3Cq3+Wmf47FlzC2NLSIfc/yFeD/up8C9Z6KiPWN30npNYeM
+         oqzSbT8zNU6SzA95LmT0rDGbXjptSpViBqwMMlSM78rOCbWRSSMTsOLJcERE3E1V58x6
+         LaEElNTDk3+WuI4ndfzJKdAkn1Uy79SRE6bIDYST07c96M7nWSMyFNNxCFQnmecVI3Rz
+         BwhEYJFGnaUI/Yb45g4sFsz36qtBHMqiBEFL7QXE/uINlbd+3JLs7WTPvbBamzqj0sRJ
+         hLI/n7mJyYIsMTHhtde6uZD24+pPafwuzGVNCePl1ENqQTZpsf2oIJpEgbcZ/j3USUra
+         K9aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981129; x=1797585929;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
+        b=Z1MvUJNHA4KDmAEDkk1aeYn7A4sQabewXCIhlDdyP9vsI4ZGQHQ2xxjAPHq9SXCNeM
+         w/LVbJFuLrALJp+ho8q1qa+Fik+bOpa+TgAJyrXnsK03GuTNj5iYikSq3Mw/QfqnhgMF
+         Vqp8KV3fjCgOJK5M/a4m5jBLOhGACxiQ/akXoHP2ONElJw+J92xBjhTh6+kc45VYxhQt
+         2kmaNlVWvLNaSJ72GvVb+OEF0l5xHuk+XnHOKWejCBsWKMWw2i34AI6r/kjbSjiRIuSD
+         bIS9sxkusMuHJ7Cwzdr/+gGMrfWH+KXVpLE7hxVkeS8TMKuZJCe3ZhXrpGUcRhodVwI/
+         H6lw==
+X-Forwarded-Encrypted: i=1; AL+hErFfXabRV4e5FhTWlvxPGlkm5jF0y+UcJuZNIlmeekY3Ds3geKhAiQcweTBOspUNK6vwzlnJUW/4P+g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NyL3plZqXKR5hOAlYQ04ZMM0WeHi6j3M4/g1Pyi9UNdEycZ2K
+	V6zQJ/FYmu9r99whlB6tM8QdHNbbWTqMx7M4m/4M+yOmgODzKy/c3gFOwSoblUGw/JKwDf5VvJw
+	tyz2SIIi9DL8PPK044eE08Nvj8e/MsRmmZ6ijeuQOkEDHSNarOMYPufL/2xgyToo=
+X-Gm-Gg: AZFdTZfkhR8mReBTVREjEZ5AP+Aw4xZUrJU0EKAQq3u651tD/0buv8+x0rcKhrbwac/
+	DjguBP4jVhSFj6DO9xHkLq76ok98hTOb4IaZ9ZkQCmF42LmzTay7gqLgE6YdnlzTcQ9FMV1TiEp
+	oiiS9tPkM6sOnAt9ncnclP9Fo3KusuFKaoUsYJp8+7Bbm/5uNAoZT+bw2qVJwpKPl2cVyAtecDi
+	Pn9O9pJP6OMiycogWclNlZh/d8+viHEwl5hlluLu15YQGnqr+nExGJ2cPUu4w6eT7IlvY5YdrId
+	JJOF/FIH5HQ9M1s+XpupOFKaOTQpBBub/1wKDtcV/b43aRpFDaDVYQCYp++RG2VZizwfynxMBut
+	/J1e+ygFM698LcYTPccGGBFOai9XRRCR9p1r9TQMP9xDde1isFkHTLnqDmv4fYm+7micdvgQ=
+X-Received: by 2002:ac8:5316:0:b0:55c:395c:610 with SMTP id d75a77b69052e-55e990f592amr34067481cf.4.1796981129378;
+        Fri, 11 Dec 2026 01:25:29 -0800 (PST)
+X-Received: by 2002:ac8:5316:0:b0:55c:395c:610 with SMTP id d75a77b69052e-55e990f592amr34067351cf.4.1796981128907;
+        Fri, 11 Dec 2026 01:25:28 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950148sm62025866b.29.2026.12.11.01.25.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:25:28 -0800 (PST)
+Message-ID: <f6a8db8b-3c59-4f42-bf6f-9e81cf71b8be@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 10:25:26 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,127 +115,118 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:21:07 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
+ connected device speed
+To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+        Jack Pham <jack.pham@oss.qualcomm.com>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Peter Chen <peter.chen@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
+ <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX3DWckfs13Y+K
+ ONbuAPJ52dEratodp5YJMLf+hs6QTpDNJTA4bWKTdU0lbdB5KzuJh0/WveMoQYn8eatjrfmQZtc
+ 3Mu7IFQOkiSoWgPR1q7EF6957gaAoZJVJVvuv7gzBaHzra+qLf1sSXQ4eFD9gwGsVBZyOGpoA0E
+ s1EZK/VcbuotKJx24A3pMam2wnIhNonC47wPWoROYMe/bjSy3exEBIB32jRfyqRm8hdGTZA+Em3
+ bhzKC5wAM0D8ES8HLOyzHG0MS16Brz8v/JvBJDO/aAHpgUhHawb/9AlIKRE4DAPOzLO+x8x5LVj
+ lXY6UX7/lChOXYTt5BzwfmmXGiRGBmKH5JSNTRhoW7R6YhvDa7/kJ1+rI7zPpqnvPyWaAXadWHT
+ 9Dg6Q10FsQsTo+OSu1TkZXl2rVPUPGBXalGgzCfpSJV4hPoRL/ZnEINqB8n6tGc4agR0C607LUr
+ MY35OyAjtg82Q5sf7Dw==
+X-Proofpoint-ORIG-GUID: T30o_hiJ0sX2JaHNuJtZte9rj05L9SIA
+X-Proofpoint-GUID: T30o_hiJ0sX2JaHNuJtZte9rj05L9SIA
+X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1bc18a cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=qPkezbjOPLS6eTqCB68A:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX9hh7SZ9lbK/S
+ TQ0DOd+yun4znb8iNkfkQSOtEfKkg+lawmbYYPa8Ys18zlX8IFsPb7dUuBgzlEA9V6j9GsJQJ8V
+ VyY922ZIsy+f+ebTZpC19Qk5a4xul+A=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110037
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: mid-session PHY reset in
-  set_pd_rx()
-- [Medium] usb: typec: qcom-pmic-typec: unlocked
-  pmic_typec_pdphy_reset() races with IRQs
-- [Medium] usb: typec: qcom-pmic-typec: FRAME_FILTER enabled before
-  RX_ACKNOWLEDGE clear
---
+On 11/30/26 6:41 PM, Krishna Kurapati wrote:
+> In host mode the actual transfer speed is not known at probe time. The
+> DDR interconnect bandwidth has historically been voted at the maximum
+> (SuperSpeed) value unconditionally, wasting power when only a
+> Full/High-Speed device is attached.
 
-commit 06ba6f92187707f3f696192f0535478ad281a34d
-Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Currently there's only HS/SS/UNKNOWN - should we have a separate
+cases for the various sub-flavors of SS/SSP and FS too?
 
-usb: typec: qcom-pmic-typec: pdphy: reset the PHY when enabling RX
+UNKNOWN maps to SS which is.. a good safe default, but can we
+perhaps get rid of UNKNOWN altogether?
 
-This commit resets the Qualcomm PMIC PD PHY in
-qcom_pmic_typec_pdphy_set_pd_rx() whenever RX is enabled.
+[...]
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/driver=
-s/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 35c30b29b4879..ccf0c16da1601 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-
-[ ... ]
-
-> @@ -412,6 +414,17 @@ static int qcom_pmic_typec_pdphy_set_pd_rx(struct tc=
-pc_dev *tcpc, bool on)
->  	unsigned long flags;
->  	int ret;
-> =20
+> +static int dwc3_qcom_host_notifier(struct notifier_block *nb,
+> +				   unsigned long event, void *ptr)
+> +{
+> +	struct dwc3_qcom *qcom = container_of(nb, struct dwc3_qcom, host_nb);
+> +	struct dwc3 *dwc = &qcom->dwc;
+> +	struct usb_device *udev = ptr;
+> +	struct usb_bus *ubus = ptr;
+> +
+> +	if (!dwc || !dwc->xhci)
+> +		return NOTIFY_DONE;
+> +
+> +	if (event == USB_DEVICE_ADD || event == USB_DEVICE_REMOVE)
+> +		ubus = udev->bus;
+> +
+> +	if (strcmp(dev_name(ubus->sysdev), dev_name(dwc->sysdev)) != 0)
+> +		return NOTIFY_DONE;
+> +
+> +	if (event != USB_DEVICE_ADD && event != USB_DEVICE_REMOVE)
+> +		return NOTIFY_DONE;
+> +
 > +	/*
-> +	 * TCPM enables RX at the start of every PD session. Start it from a
-> +	 * freshly reset PHY, as the downstream driver does on every attach:
-> +	 * after a Hard Reset the PHY may otherwise receive nothing at all.
+> +	 * For direct-attach devices, new udev is direct child of root hub
+> +	 * i.e. dwc -> xhci -> root_hub -> udev
+> +	 * root_hub's udev->parent==NULL, so traverse struct device hierarchy
 > +	 */
-> +	if (on) {
-> +		ret =3D pmic_typec_pdphy_reset(pmic_typec_pdphy);
-> +		if (ret)
-> +			return ret;
-> +	}
+> +	if (udev->parent && !udev->parent->parent &&
+> +			udev->dev.parent->parent == &dwc->xhci->dev) {
 
-[Severity: Medium]
-Can this reset tear down an active PD session when TCPM re-enters
-SNK_WAIT_CAPABILITIES without disabling RX first?
+Please align the second line to start under the first udev->parent
 
-In run_state_machine(), flows such as SOFT_RESET transmit PD_CTRL_ACCEPT
-and transition straight into SNK_WAIT_CAPABILITIES while RX is still on.
-pmic_typec_pdphy_reset() disables the PHY and sleeps for 400 to 500 us
-right when the source begins sending Source_Capabilities, which can drop
-frames or suppress auto-GoodCRC and trigger negotiation stalls or Hard
-Resets.
+> +		if (event == USB_DEVICE_ADD) {
+> +			if (!dwc3_qcom_is_ss_rhport_connected(qcom)) {
+> +				dwc3_qcom_interconnect_set_ddr_bw(qcom,
+> +							USB_SPEED_HIGH);
 
-Caching the RX enabled state and resetting only on a false-to-true
-transition, like 1e61f6ab0878 ("usb: typec: fusb302: cache PD RX state"),
-would keep the attach and Hard Reset recovery without disrupting live
-sessions.
+We can assign a speed in the various branches to make them easier to
+read and then at the end of the scope, call
+dwc3_qcom_interconnect_set_ddr_bw(qcom, speed)
 
-[Severity: Medium]
-Is calling pmic_typec_pdphy_reset() outside pmic_typec_pdphy->lock safe
-now that PD PHY IRQs are already enabled?
+> +
+> +			} else {
+> +				dwc3_qcom_interconnect_set_ddr_bw(qcom,
+> +							USB_SPEED_SUPER);
+> +			}
+> +		} else {
+> +			dwc3_qcom_interconnect_set_ddr_bw(qcom,
+> +						USB_SPEED_UNKNOWN);
 
-Previously pmic_typec_pdphy_reset() only ran in
-qcom_pmic_typec_pdphy_start() before enable_irq().  At runtime,
-PMIC_PDPHY_SIG_RX_IRQ can fire and schedule reset_work while a reset is
-in progress:
+Won't this result in (when enabled, anyway.. which is the goal)
+upcoming runtime suspend that will quiesce the vote regardless?
 
-CPU0                               CPU1
-qcom_pmic_typec_pdphy_set_pd_rx()
-  pmic_typec_pdphy_reset()
-    qcom_pmic_typec_pdphy_disable()
-    usleep_range(400, 500)
-                                   qcom_pmic_typec_pdphy_sig_reset_work()
-                                     spin_lock(&pdphy->lock)
-                                     qcom_pmic_typec_pdphy_reset_on()
-                                     qcom_pmic_typec_pdphy_reset_off()
-                                       write FRAME_FILTER_REG <-- PHY off
-                                     spin_unlock(&pdphy->lock)
-    qcom_pmic_typec_pdphy_enable()
+Sashiko also has some concerns
 
-If reset_on() lands right after enable() instead, FRAME_FILTER_REG is
-cleared while the PHY is supposed to be active; unlocked disable() can
-also race with qcom_pmic_typec_pdphy_pd_receive() reading the RX buffer.
-Since every user of pmic_typec_pdphy->lock runs in sleepable context,
-converting it to a mutex (or disabling IRQs and flushing reset_work)
-would serialize the reset.
-
-> =20
->  	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
-> =20
->  	ret =3D regmap_write(pmic_typec_pdphy->regmap,
-
-[Severity: Medium]
-Does enabling USB_PDPHY_FRAME_FILTER_REG inside pmic_typec_pdphy_reset()
-before clearing USB_PDPHY_RX_ACKNOWLEDGE_REG here create a race with an
-incoming frame?
-
-qcom_pmic_typec_pdphy_enable() enables USB_PDPHY_EN_CONTROL_REG and calls
-qcom_pmic_typec_pdphy_reset_off(), turning on frame reception before
-set_pd_rx() writes 0 to USB_PDPHY_RX_ACKNOWLEDGE_REG:
-
-CPU0                                hardware / MSG_RX_IRQ
-qcom_pmic_typec_pdphy_set_pd_rx()
-  pmic_typec_pdphy_reset()
-    ...
-    qcom_pmic_typec_pdphy_reset_off()
-      write FRAME_FILTER_REG
-                                    frame arrives, latches RX_BUFFER_TOKEN
-                                    raises PMIC_PDPHY_MSG_RX_IRQ
-  write RX_ACKNOWLEDGE_REG =3D 0      <-- releases buffer before pd_receive=
-()
-
-Clearing RX_BUFFER_TOKEN before qcom_pmic_typec_pdphy_pd_receive() reads
-USB_PDPHY_RX_BUFFER_REG allows the next frame to overwrite the buffer.
-Conversely, if USB_PDPHY_RX_ACKNOWLEDGE_REG still holds 1 from an earlier
-set_pd_rx(false), frames arriving before it is cleared are discarded.
-Clearing USB_PDPHY_RX_ACKNOWLEDGE_REG before enabling frame reception
-would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796979655.gi=
-t.vladislav.poplavskiy2004@gmail.com?part=3D3
+Konrad
