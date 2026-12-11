@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994213;
-	b=NZ7t1KHiXFHSUQdoYBxK0OxlGXKBILlTt3K4AFxgahOSmKPm4Pwo+Nh5bPpEVScYomyD
-	 AbZ4gWxLF0bo+gbbPubhok4ad6L112Sq8hgNVmUqMkDlt6r7vQUxtm5pFZcuI5U5BTsjG
-	 T3F/a8VfU/ULFjt0+KIbBi2mN/cJ8xxsCMiFrA/n0u/9KX0gdqeFcQk2faIpG5U/mI7TF
-	 Jp+x/j3R+H/bNeRD1eTmyEqHIT+67VOfYZSMHo3lbz1NbDPhtzFwt5jG0F/IwfZ5rr3ej
-	 Mb6bS3lH/d9jRb9ZnrDKOblJj5U0mH5YlZjIiitKdGkn1kaBtngVSYCk38rgF/pKhgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994213;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-	b=JKBnAFGnlo6EyIh45w2TGwRndjEBHPkhnsCf9WaXX7wGV+/jmk16gbMYtxZLMTktIjW+
-	 FNRc8rgdB/Px8m441eV9v5/VHsFiDA3iAXI4GSkNIm655QGMP3IwbJthuZ6yMn7u1t/0V
-	 D3TrAPv/HLtzVK0D1SaDRpV/Pa3iNfy1OzO5dLSuvrk1/ZDEi3iyhJfWcmU83OBqrxN0W
-	 8xaXL9GDxelEhqDm3ZSKSAbqgwSQ384EFbKwU00tSIHLtyuW7QIystIFV4GKtDgltm4Zg
-	 hMZn6W9sHG/gH/AQyGxaknlXfbsKcFCUFVHMBLByGg2iJs0Ba1cB0M9ROkL7VCotk1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AFaAo0oT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wr9q7KWV;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796997010;
+	b=b8X2LyDT+ICxBFVJAOSJ7IGZg+zu7BqUQsbTy9meeXH0uDVflImsVATHhuTBkdfmOaVp
+	 pw4Xs2bN6lF/IWlnGrXEhryjJyEq6f+4Xq0+LaBd4e+oN4CmTnP8DtYWR5NK7wL0/VKzI
+	 wMI/jPZD0j9XONhQZQgi6tlePh3aO3NcjjLeVPNKuY+qDJUyfIX7bo7ROicvFhLyEf1MW
+	 5zfeUWTfI+BSIQAo7q+ZSyOna6iBa87VnzoCvvlJym7Af3jH74rPvDjQuegwzA9r8ERCA
+	 j9jk85viIe0CQFr8+48NHUFmeFANCaoVXL/W0ZWLkDhkG/F9VfN6m4JDQCz0EHrZBMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997010;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+	b=38ixlo8+2lRnS5EveWIE/8QISKajKD+X4Qf9eJvV+hJQYcVZ5SkYCWqvAhwjJcu+Oeov
+	 bStZTinEVbEQKThlF2qXQRDg8ER978qN0MEzEEOSYvlIIKlOMgZIHSwFgiHYJNXfJv62a
+	 c0764q+A8gwEm+J7U2Fbtghae4K/JkaOrVTp0WCge5qaPoyO9v46Sk5HeHl5Gs7oa1thu
+	 xAyoShXB+h8hRYj3u5TNKzeoZdA7KYrbLloY9bzSNQwnqU77wsGpwesXT4UBdndmvUnmT
+	 k5SxSa11/WMb0HyooSZ/lRkMOEJjQbkqc+K5M4XYTaSAViSUDTmnu5GeGUbVceii9Eg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q6e87tJx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013015.outbound.protection.outlook.com [40.107.201.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1D3606A32E
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 13:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1D3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50451606A32D;
+	Fri, 11 Dec 2026 13:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50451606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AFaAo0oT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wr9q7KWV
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pN4D3882581
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 13:03:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=; b=AFaAo0oTFDaOgn1e
-	dLe+tC1pGyMH1jAkLvHY9yrs0xfoMf1plfZKDpcfz7Ne8jnkarFx7t7q8yEd7be7
-	IeTa86NtaIPNHEkujkQrNNQdRABOKN7/IroCezT9DHzxTEgHBv1DRJUSMy+0o9Tk
-	KLPQqBTUS0xteCdycos9Yswq7GmubK30+bsVNUL0Dz+PxKBiSu7jimqlV8hMfZHY
-	vdy2RYKlVwCh87oRr+Z3KG4+dMmEoUALZzyEqpGUhaUjRub5qEDCTy+JozGRollg
-	T20kjODih7xiRqF9ERq7uBcVkcUbRuqCtxCvZm/WwQUedkUlCaudfK50gcsKeK5X
-	xDq8QA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv1cp8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 13:03:32 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2b1f60da7so19195137.0
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 05:03:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796994212; x=1797599012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-        b=Wr9q7KWVdM6ngRltbXrx4PxjrCdh94osA5Zyf8RKTdDUrC7BV48fwuiOqmoOaYDLm0
-         9PvGFQDDY1JHeDLT3Vk2KOLiMcKIZX62oDdq8/WexFBQCC2SEry2keI2g8EBazCdPX98
-         MHGqoyD1oQAQyKMcBux1KQzTEbS4ZPkOLsyPsRcLOzDq1LGBDcp8T+rO48o9MEE6AC/P
-         NIBOFY23LP35cfgxwPkliZpBVorh4T4fuCi27qpI9OMPIDawG9tD3oIvvoWeUsjah4CZ
-         3AClyl9auw/o7fsJDg8dsN7QeL1EdCEcS9o/09AvZncCP/1YXmciquDRh5bAMGb2NOrX
-         Ct9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994212; x=1797599012;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-        b=FMHAWpRENhgeF2VRsrSAeXthVuc/5qz2zgGZ2icQfanGRPGyvqzrP+6qk8RqT7URbs
-         Roo5/Skt2neRF6h8kNei/kcgpAd2KvYktelDjub7QIRDpEsw0bz4U1tTcLV993ZuhCba
-         Du4N2Jy8araQiKEPpmVLHB9Uzs6+OvrEoZEFvNDIDmeC1T+kTk+AefNasNTDh708izXY
-         Fi+A6b1gvYCzH5lOIPYM4NLKam3H2vVyE2Hn0jJ3fssbfKf3p2xlwz3Gn1xDYSahbLki
-         2MjNz7rlfv+t1ZlGbN+LYIINQmuJOHGNGuXe7FRk02HqF1uiDE7hrWQSVO3z1nfmrqI3
-         5HDA==
-X-Forwarded-Encrypted: i=1; AL+hErGBo/H5pCVVUS0kdGlHMkal2l26okh5EzecYMHWWRkKwBhVsONwh7idWhQQhxfaMwEuhXZZlHkThhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp2Wc69ZYZ1+sRqqnXwUy/UZykG0xB+9IFOYTj2AooZdnmxGjI
-	NNy3ghIFqCi+QQswo7rP/NEVp0pOk4p+6+CrMenOueLkbLa8EGHj1r+oJ2OU5uyFbnGt0y40NeQ
-	2GDquo1O7HunDf83jH2ZkFSCSBmfCKoTt0VXIWQrrK62zpDi1kk3TfXBcQRUstNE=
-X-Gm-Gg: AZFdTZfOInwVFYqsGgfBQl2gSu2bsGqQ2w9jPbvGC07Fv1DbPWTW9GvT6vS8JRfHQX/
-	MrF/VbE73SHdG6BKHxQW09zOQcKxUMIrtWkNhqvEssGia/twIYFBoi/F3u+FlgCkbVEFpExonsO
-	97octyThjnxhmqHn6cQid1ePpR4hwqYtSGurR4/ASeSX4pZ9458CYtMevOBQGe5Ihpie9m2YyA6
-	6da5uycGg221383F36I3nWpaFcl2L8A7rFXqEvs8D5/k+bfEhjXl860HAY0eSlsfQYfe0PIG+Vz
-	myH3dqfTo6+Sc1MBztQIyPWf6/CamqTr/d4lXcAhkwOUSZnVfhkVSvSqJdXP+if91GACKQaK/cc
-	unNSY8A1NhX+MLVyuefJ5d4HnQfPG8L+vifBb6NTugS5BW0SgbBg+CvTGWnxtoApDdBk1EtM=
-X-Received: by 2002:a05:6102:6417:b0:7db:3a85:7ce0 with SMTP id ada2fe7eead31-7db7345caa1mr1229709137.3.1796994210712;
-        Fri, 11 Dec 2026 05:03:30 -0800 (PST)
-X-Received: by 2002:a05:6102:6417:b0:7db:3a85:7ce0 with SMTP id ada2fe7eead31-7db7345caa1mr1229600137.3.1796994209890;
-        Fri, 11 Dec 2026 05:03:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160a381d9sm677849a12.24.2026.12.11.05.03.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:03:28 -0800 (PST)
-Message-ID: <30ade22d-d642-4235-921e-5a83c221f765@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 14:03:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q6e87tJx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NNRYK7dZ4KBl3VeXyf/Ryos3Ksgj70z+DrZA95R4+CVzUC7YdckNUdCAhTpuGoYhZMJT0H0etNto3cMwaoS4FF78EN/clYrKwjSFdLG9K5y5VjkXQq0LcH6fotNKA6YTHbFGFVyhIU3pwCkPOMqyDaU8wC5sxPhIJXUPMNiYDd3WHnSdG80muDz7PUfvYFp08Hqtu7HGCmnJi7KvNqs5OG3uTto1i9cBg+2nh2Z9xFv3rUNmiIFQHeSzkZvkdbPQV2nm4mjbt8XVm0UpIjjRsWa4rdxVgvtPlxnKZ13eVCeMAMxDBb/1DybxuJea5EO4YUuZ6kOua5xkfVB9vu47VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+ b=pIZY7OwItQxVV57+oEXHD+WMW5YK0aMUz+prgT34oAGVtrvBfYtnjZYxfXkrK7Kg0iCIEL244G1QOrgzAB2JgQgfRSQC/DFAWXOqSckypi6EVVxWf7ZNPbLDT7L5uUkrl1hh1TKvhhuJQWMSkbgUjTO0coB97wcDtIr9qiAZ7Lf3+AsaVNeUDAyLnoovhw7k+r6qf8ufymgBVNVCAmRGPNwGsWQ+HJWVON7FPkF1woHGXbT5RJli7RZ1YwvJnbpyKxMhZvVHvqBFV0XEt/27Vn1HZx+c1bayFyRtZoKvukfMvuZbkVARKCYX12g/erPuRd3Ds+oKW1SOBGirr/QUcw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+ b=Q6e87tJx48Nynah4kVARXeSjIB4DZndf0+q2YGec4u1LLjvSKcQsKoeNBcPd+WKcgP44q16QT4e3fAn41TlTp/PgIhaHayvhCdfxQwY9M7A2rUqvIHqidld4LnxroDKvcXTF724Ekuf+6duuurKxC1KOzkGhufzaNviPvxxyjF/ifU6mtK5YFlbwhjy+p31tg15yivW64GszYUNVfUuJsdihwAmy8EXOGRRKmig/lgH4DbvncIrxB1E9mouPq4ZwEDBPrs2LB+luyquMrVdYRiKMItImH35VoAxvK6QTV1z7iOhZKi7iBejRpWdUrVaHD7tE10t/VaXqB3l4ZiKuHQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
+ by PH8PR12MB8607.namprd12.prod.outlook.com (2603:10b6:510:1cf::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Fri, 11 Dec
+ 2026 13:50:06 +0000
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 13:50:06 +0000
+Message-ID: <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
+Date: Fri, 11 Dec 2026 13:49:58 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/11] usb: Add support for Tegra238 and device support
+ for Tegra264
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
+ Mathias Nyman <mathias.nyman@intel.com>
+Cc: Thierry Reding <thierry.reding@gmail.com>, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
+ Thierry Reding <treding@nvidia.com>, Wayne Chang <waynec@nvidia.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+From: Jon Hunter <jonathanh@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MM0P280CA0078.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:8::13) To PH8PR12MB7110.namprd12.prod.outlook.com
+ (2603:10b6:510:22e::11)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -115,110 +106,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/9] phy: qcom: combo: Keep the PHY GDSC ON during host
- bus suspend
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-pci@vger.kernel.org, Prashanth K <prashanth.k@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-7-9d9ef2e48434@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-7-9d9ef2e48434@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: S_wC3g-WHTbzNfAm-GmGyJbXX3PhbGEP
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1bf4a4 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=9W9U_xOxHLDOchfZAFIA:9 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX4w79EK0Tr5+c
- erq1pzu51OkkWR6FUX4wb/6mSaBdm8OiMp4xskdDgIAi526qUJHxukKT/ossoiUIPQLLple7orb
- hRUofJijtGl7ZwNlza9IVJ0UBTpH0whMyZxo8x+Q+u6CI56z14jkFn4HROm/oj6bwy3FZbhzOcT
- sCTf1Y2Z2Li2tH2jSh8cqmxqquHR4ueHDyq8UqXWX8GXyK3g4eSIqnO/uyVL3BbdxSw3gCm2m0z
- nqofWAuOEYS61V7gSUXQzm917hqDAWGcVI7Hf7Ml14fwhpbySpU0j5TD9QmTNDk1OmDc0DoZY30
- fMA6bMgnHuRCD0UC0PUOcJxkeMUJhEimItT8oQBlDFFGvBdm7d41JxlX7mbkQOGjJF4mEyekf4W
- ApVLTTcXZJwFFXu0z0Vac9afvhhZjzqY5JZJnmEhxwsCjA9Mphw2DXRZyf5r/A8md29ienWH6P0
- ner+sELfwjcrkRoqERg==
-X-Proofpoint-ORIG-GUID: S_wC3g-WHTbzNfAm-GmGyJbXX3PhbGEP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXxFKBSRC2JJPh
- h4f1gt6hcPY1InT6nkZLrQ5C5TINdYeubiGPRayjc0Hju6JDlDtjpe3RvgqOIszFU4iy5JZDmsD
- gc3EL/5LP4FlRNAbO697b5ABWMI48wA=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110051
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|PH8PR12MB8607:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc33c14c-312c-4d1e-f4ac-08df578da98a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|10070799003|1800799024|366016|23010399003|11063799006|56012099006|18002099003|22082099003|10067099003|261021135927099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	nRWeVsf7AHozy0Ru2lSSEKAzzDT8138O6YZ02No/S+6Bsii4OAX5Og5XOBIQKL2+fqd2i2dHYoNb8G5XJgzQosOQfApXXlGLi3VNVQQzj56TE1SYN6FUhTiv+BkTFyfRNLt7z38sHfH6OJ2pVFc/KMPMVhp7bvHFwcGZjxfRIdSOPCgw9bVj4WOkMTfsWwc5iSxfR23ZjyyGNaHN/3e4RtlTiSeAVlBC2LiY/rcEkm7gnAPRMBlTAInie2jeJi0zuhznftsiVWFCgRwpXo1RKjrRRzUNtxAueI04a9lB4qDgaLQvGkLFWy+TvqZ1jMPM+cBg4xMq4FeUpHjYYIhA1JTTPnRYc6tAqmSROvXXj+HI9OH1pUBuvN6vNimlxbMOVDqgg2tYiS1d/1EKlu+oyvD/S70V7K6iLUiS+M2fr5tl70tJ2UvFVsQ+XBbAoielCr+RBW9jiQvy3gghErrmdz3BUVkH5lbIt3oiTpIn53IcQ3ndOGru0fmbEzuPpJMZ6ASkzQgcJM5YsHF3lA7VMFfaUv/T1sy64oEUJEDktFWwIEtkjDPTeAKzJ969kL5uyGPsYHneg1366V52CN7IrWbCexVUEZ0W/vtf/3CNwgao9IwFyVoBPuqazYBYu0UByhVahh3e9TEoHKCqXLgDzXatrp0a7gsyxa2ztjPlibI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003)(261021135927099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dzVpaDd2WElhRkJyblBWbStIS05GZHF5Ky9odTJTVHpNVTUxWEJoMXl1bFpp?=
+ =?utf-8?B?Tld0cHZPRlF0ZUwvTnU1UVZraXJFV0x0VzhNN1A0WERvWkh2ZUFEY3lCSm5W?=
+ =?utf-8?B?cmhZRkFWVnBrQzNhemNEWnJvVFF0clF2WWYvYnFjWHptWU9sZHR2ZXo5VWxv?=
+ =?utf-8?B?Znc1aHpGVFdUMnRNNDYyZlRNZ0dBRWNMS2FUN2NXcWluWlR4ZlpMS3lZUzFX?=
+ =?utf-8?B?MXpNTGxXL3NqSmxXMGd5UEgyem5rMEd3ZmhjamZhWGdwQytxYU96UHBIUTB6?=
+ =?utf-8?B?SC9QV3hja3JIaWdaeHk0b05adG1FSjRLRWREMFRRY1RsMWY5TzhBN3VubTN2?=
+ =?utf-8?B?MUMvd3pRbC9SYjNvaUlUMUZOQWE5NjFwazhvc0hUdHgyS01OakM5YStsUi9T?=
+ =?utf-8?B?dUtxWGtRMUY2Y3Y0c21ZOCtETzhPaXhCRCtwUW1ZQ3ZMNDZCaUNOSlZ1RFdT?=
+ =?utf-8?B?bDJRUDN4MDYva3krb0RoRHMrU3dPNWttSStRM3prR0draFBZdjlZa3hFZEdJ?=
+ =?utf-8?B?ZXpTVlBTMUlEMGVUUlpqNjA3RUpzTkluUFdZbmkvQnkzY2s2TkpGbHN1dzBk?=
+ =?utf-8?B?T1ovWDlXd05BamNxdFdqdFBOMkVmb1NqM3I2WTdEcFhDSkt3a1ZCQ3hoWkhB?=
+ =?utf-8?B?Wk5zcEpmaFNpY2xkRlFsb281U2FFMWZsbmM4TFV0RVR5RE44cXZNSXlweEoz?=
+ =?utf-8?B?Z0ZvUDh4bXlLU0lDcGNsMFdVNWlyaXh3RDl2b1BOazFidGJyOHNOcTFkVEZJ?=
+ =?utf-8?B?YkpPOGN5a2N5TUxVMTdTVEZGVDdZdjFnY1JuVXc0RjlVY2htSVFiK3FSYTBK?=
+ =?utf-8?B?a1hKOW9sb29WNmhRclJVeFpCUGEySUFFaFFDMjJPUy9hcDF6NCt0WmxxcFky?=
+ =?utf-8?B?dkhEVmhQdTZRVkNVS2NhKzF3c3ppci9kY24rb1FqUVo1NEVPUHpMZWMwSTYz?=
+ =?utf-8?B?blNMUHY5VlF2a3VDK2t3czJOUURsdnNDTFRRTTJ1NnhTSFBSYXVpVW55Wk9k?=
+ =?utf-8?B?QVAvckZRSFlqNVhTanJHd0ZIeXR2QTIzc0lzY1RlNzJHUU5YNTVZL1NEZnlo?=
+ =?utf-8?B?aTYzaXU3M3JFYTMxb3BwRkc3elBmY3E3Wjc3V2Z3dW43VWxpaVE3dFprRzd1?=
+ =?utf-8?B?MkpaTDh2bjNxMjBrdEk3SVNXQllvZUV1Z2pONlhYRFl1M3QwMERDQU5wR05m?=
+ =?utf-8?B?ZXdiaTBKSUMvOGxtaytVc2J3V2hNQ3d6UVo4SFRteU04TGVDN2t5OEJwYitx?=
+ =?utf-8?B?VlE3bGZjRVQwcFRiakZCUk9JWEFtb2tiWk1YcGg5ZTlaakFPT1IxWEQyeTBk?=
+ =?utf-8?B?YkMzMDhTYWs1WkZwQkJvd1ZONHdUYVlIK0RLTFNnSE5aT3ZPbVFYcmhLMXJl?=
+ =?utf-8?B?clVUNXZTSmx5TjN2dVFPWXhFd203R3FiTWxLUUFlU2NzNHF0cmhKVS90QTJy?=
+ =?utf-8?B?Rzg1dzBZeEJhaHhCbzBMY1BzWExDOWRqQVNnM2x5c0VLSVlvcTNBbGo4eWM0?=
+ =?utf-8?B?OWtuZ25WamlYQ0M1RHU2cWpaS2Y1Y1NQRWhySlhFamtTdUdHMDc3MzhKV0xu?=
+ =?utf-8?B?TjhPODV6YVREWVRnYThJVG96OUh5MG1FWGZrTUtQREUxU29UczRRKzN4RzNa?=
+ =?utf-8?B?VVRBbzVoN1BqSFFFVGNpRWZRcFp5Wlo4YkZPMEFzWG1JWk9aeTM3Zkdacmdz?=
+ =?utf-8?B?T0JWdDBvbWRHa2pHcTlUS24xbXdqZ295SGNJcXBsVFZ3WlVCdnJHNFZ1SURH?=
+ =?utf-8?B?UGRHYjg1Qi9jQzRscHhiTHNIaTdpUTB6RXQvL01yUUkxZnZyWmVxclRiNUwy?=
+ =?utf-8?B?SkZYUm5BZ0ZjUHd1eFhOVEI3b3JDMzh5Z1NUY2xYUW9lQlJhNVp4WnVqZUdZ?=
+ =?utf-8?B?WUJuQVovbmExSWpBRUlIbnF6NUkwbTZpRXRQenVrWWlhUkxuYUx2T1ZRbTJv?=
+ =?utf-8?B?ajdabzdYVkU2VC9wemppS2xHeTRJWS9lZUQvRG5VQXo1MmMwbkdMWVVlQXVR?=
+ =?utf-8?B?NzdhdHpDRytycDBZZ21PdXlIcU80Q1JUQ0xmVjJlN08zQnVRKyswSWVMQ294?=
+ =?utf-8?B?QTFPalVtZlZFZi9xVkVIMFNWampxdFZQZGhxeTJnNk1lQ2VyQUFocU92dFNw?=
+ =?utf-8?B?S0kzRnU5eUVHb1Q5elhVZmdhaTkxQWtKWGlFUEQ2NittSFpRVGtSNXo1Y3dk?=
+ =?utf-8?B?UGdhc211cVROSkc1aW85b3pQYUJNRDhnV295V0RZYWE5UlpMQ2lCZU5peWNn?=
+ =?utf-8?B?YTh5UHF6VlBxZjFOczF3Mkk4cjAwYU9pcmtsTHZWME1KancwTmp4UE1kaUlj?=
+ =?utf-8?B?NEphRzU0TUV4SXJQMTlYYmFFdk40bE1DWXppN21zZG43dStQK21NMFBVODU5?=
+ =?utf-8?Q?mTQLqNAqvMW6NgIuv2VIctVxK62u0GNmw45SCVyG7yXCI?=
+X-MS-Exchange-AntiSpam-MessageData-1: xXhsGHXYjGxuaw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc33c14c-312c-4d1e-f4ac-08df578da98a
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:50:05.8742
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JwepbiWORTUnjry5fiVEYEn96LJlvYqMz4dbsMiM893LAbMIuB+FZAqdZU81Oxwq7uck7A2kO7Cko6BD05FOug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB8607
 
-On 12/8/26 4:45 AM, Jagadeesh Kona wrote:
-> From: Prashanth K <prashanth.k@oss.qualcomm.com>
-> 
-> Keep the PHY GDSC ON while the PHY is runtime suspended in host mode,
-> so that PHY can resume without losing PHY state.  Allow it to turn off
-> when init_count is zero, or when set_hwmode_dev() isn't supported.
-> This allows PHY to consume lesser power when nothing is connected.
-> 
-> Signed-off-by: Prashanth K <prashanth.k@oss.qualcomm.com>
-> Reviewed-by: Ulf Hansson <ulfh@kernel.org>
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-> ---
->  drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> index c560accce5ed637594c25e82b52b5541bd68a542..cdba749c0649aff7ba19782dd359eb0b646632b6 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> @@ -16,6 +16,7 @@
->  #include <linux/of_graph.h>
->  #include <linux/phy/phy.h>
->  #include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
->  #include <linux/regulator/consumer.h>
->  #include <linux/reset.h>
->  #include <linux/slab.h>
-> @@ -2592,6 +2593,9 @@ struct qmp_phy_cfg {
->  	unsigned int pcs_usb_offset;
->  
->  	bool invert_cc_polarity;
-> +
-> +	/* true, if GDSC must stay enabled while this PHY is in use across suspend */
-> +	bool toggle_gdsc;
->  };
->  
->  struct qmp_combo {
-> @@ -3432,6 +3436,7 @@ static const struct qmp_phy_cfg glymur_usb3dpphy_cfg = {
->  	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
->  	.vreg_list		= qmp_phy_vreg_refgen,
->  	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_refgen),
-> +	.toggle_gdsc		= true,
->  };
 
-I believe this probably covers all PHYs supported by this driver?
+On 08/12/2026 13:52, Jon Hunter wrote:
+> Add USB device and host support for the Tegra238 device and add
+> USB device support for the Tegra264 device. USB host support for
+> Tegra264 is already present in the base tree.
+> 
+> The series adds the necessary device-tree binding updates for these
+> devices and adds the SoC data to the USB drivers. For the Tegra264 USB
+> device, the register offsets and default settings differ from previous
+> generations and so the driver has been updated accordingly.
+> 
+> The series also fixes CNT65 register programming and preserves runtime
+> PM state across system suspend in the Tegra XUDC driver, and replaces an
+> unintended comma with a semicolon in the Tegra XHCI driver.
+> 
+> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 
-Konrad
+
+I have reviewed the report from sashiko [0] and posted a fix for shared
+resets here [1]. Technically, this is needed for all shared resets and
+not just those being added in this series. Hence, I have posted this
+independently of this. There is another medium warning from sashiko and
+that one looks like a pre-existing issue in the probe clean-up. We
+should fix that and I have a patch, but I can send that later if
+everyone is OK with this series.
+
+Jon
+
+
+[0]
+https://sashiko.dev/#/patchset/20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com
+[1]
+https://lore.kernel.org/linux-tegra/d788cb9fe829a07410c2e8867aeafe2993dfdfeb.camel@pengutronix.de/T/#t
+
+-- 
+nvpublic
+
