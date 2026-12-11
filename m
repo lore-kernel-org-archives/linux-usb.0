@@ -1,53 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999796;
-	b=J6FBhPHx4Vtil+xlR7RRTOSj1bgT5BYH6x6SjikAWACR35nxMenSj7UNz32CLvBsN6m7
-	 U5f0YgZSFXQ1CXN+/1EwvRiI5GDd/F/qLDakDVnaHM25OkQJiL45VptqpCBu+7J+DFZXB
-	 UZWAmjkin9aoWseaE6igk/lqR2KJq5AXlQjcaJy9PgpWjVh0/Fb0zRKaC0haoM8wU6cPV
-	 GHYE3H0ta+dq6NhLndXoAVW4njkXQiZNzKUO1mj9mvGAKVgmBWS76g9mQvn/aYuSdK2dh
-	 P/dDtkWW45zAcDGCotLTbcw9hLPz2ZbC0Jr01u06RQ2RuNOEhAOpCR3QHZB8fe00ogw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999796;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EgIrRkCTLz2GVuvM1pQW4hQUE5Z54b7T4lrdtYTNQa4=;
-	b=ufNEp8GERVTbx1M8HByH5jGXSVebpDnc3hMUN5K5KK57UBvtapuYza4X0SudckmIMLoa
-	 0V0A7zHVgGDHepPeGlS4cdGaCPVBgBMykxa8hYeDpHQq7gg5BiV0N+9z9vzVazAmfRzRz
-	 V3uEvk872D+1i3ngK1+6Msb1BmCWA+HArh8LoYDHmlZnmayczLrzSYk6xIvd8BO0wAh0o
-	 cy17qt3FIy0S9VKI+VPYeewINUUtlKPqxnlfjwE1oPp+Dwk/GL6H4zOIj1TJdXug/Y6rC
-	 B53U0aWIBC7cLXhSKlPXyHPyu8+l+tirECPaSDwDrduNOm825qolF3FOat8wds4X60Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nX9h7ScR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000328;
+	b=ENhlLygnZhwnyBee5yUb4TbwMXchDRe7ias2UB8i18qWXuvqA+ZHivTVDtQH+VtGrNEp
+	 vO77nNLYOECieaCQp1+QB3Z/YDIvp0HJnRfbJs+Qkj+HFvltJKTNj9tbNiokzdLfw/NWH
+	 X7ty82wJEH8nN2kQ4NO63/6ry0Uy0l4+ZxrG1LJc/RdFd7/75N3wnk6Gx8GxMyTWRhXZZ
+	 46aRutPfI1Ek4U/V3qNWYMCDPWIHKiv/Fv89NQ+pJWKrfbCOUcTPoDb9VNjOWXAYQHbjX
+	 /ifDTtie3vObzJSQeC2wCVUItGF4Dec/jzFNn2ZPOMPZPPkmZCdslAt89dWe2hwL/mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+	b=TAV/G/aQekZAJVwKj9O/LEJN51Xi9UuDekwEtnii//P7MwTQJIUpGwIoTHqL9dcBOsDS
+	 w36otzLUvC6BSGPmhMB1UdlKY42IrQ12SRzLtKdJaAbd0qiUFZoCPuiaY+aT3QWe/6YcB
+	 AljX8Y3KDn/LROVHsrpkHAO4BXKTzxH+YJgWGfVJdgEAdsSezUCagy8/TBXZlv2jPIRGX
+	 zxkOLA1OaywPluR8yWmSLPXRXtygpPnrEd+pUfqrQB6jaueKl869rNISkSFmrUk5OkxxZ
+	 efdHDh9EoQ9FqbJF964DyBrek4ONzfjecxYFzYI25czWX+VxiZzsNWftYrEIvhLz4bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Dz8QFItc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DD5606A327;
-	Fri, 11 Dec 2026 14:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C43606A325
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 14:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C43606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nX9h7ScR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AFDA1F01562;
-	Fri, 11 Dec 2026 14:36:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796999796;
-	bh=EgIrRkCTLz2GVuvM1pQW4hQUE5Z54b7T4lrdtYTNQa4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nX9h7ScRxaYPGEID6WLP6r4BA57fokdJ1AvBxcrGo6yin38rr/F5AZ4TVK2B4J774
-	 TzIUYsemDmvGfwVaTqsYAFmZLr64DSaO3OqCrQD0dtK3QTW1dW3ohpj0Anz/KEQ2m8
-	 EmKZ6suKcz4zjFjUEYHBB5YtD3ZTVYX/7skFodX0=
-Date: Fri, 11 Dec 2026 15:36:33 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Mohammad Mosafer <mohsafer@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com,
-	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
-	Palla Raghunath <raghunathpalla.0209@gmail.com>
-Subject: Re: [PATCH v5] usb: gadget: f_fs: fix use-after-free in ffs_closed()
- on umount
-Message-ID: <2026121110-had-gooey-933b@gregkh>
-References: <2026120316-slicer-twiddle-2f8c@gregkh>
- <20261204182530.178997-1-mohsafer@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Dz8QFItc
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso759808a12.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 06:45:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000327; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UcAvRrx/lINu7AqCKu0WkTtDNsulPhBUgZD0kUIqvG+WfEP94MW0VskeYVbycfSWwN
+         fkGAzGqam0j+Ye3cR29s5ssVNoNyZwNruvn6YiHpO6hAPDJ1vpEZcRiI60p+ga/8Og1d
+         RjhZTRSV0cxT7pm4nnFntY28IMYCdCMwEUmqWtLOqdn/9NEIh9sVvVmragQJaxiFHjBn
+         XigkxsWd3GWm5152yz3YDfYQbkxyTRmQQx/5g+kkUQHk3ML9WagUcCp8JkNGbNRfxghm
+         99YNKbEOKKkRAsegcGPunD1rPZneV0rcrXR6leOyvBDp5OubtRow2cM6bGxhS9CUz1aY
+         MkqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        fh=pOjJiZEYJ/ZoyCMhbo4/28XeTs+KDwN8ZMkLaYtWSsI=;
+        b=KSPF06Jv2UQ94OzQ6FMLgHuLI8cX+exv4OZHKeC/N1wL8F4Nubf9nK9mSRHL5qtQ68
+         KUTCnvJpIt4cIoaZQy4scyxYuI7gpONFiLp7BK9bFQ6oCiY0owoMhcZ9btKwE7LsbURY
+         0dpAZ4xCGq6mZfR3wYqbcsRi5GdHdzEJB9Goa3kYea+h3rwl+z6Qgsx9yhS2wn9iRTce
+         Wfta9w1hy8AEW+lX/bXYzwF/BuUg/415OMsHeWPYrns7MVDO6ZvvH5Q4uGXL+/ayglyl
+         yY5E4kufiXYmqOAjMFrHtwyfS7i+SyXGhVFN8ESeO6B3uSCfbJY/h1YgtV45wU/Y0OQq
+         KQXw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797000327; x=1797605127; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        b=Dz8QFItc+khT/eaYH3VYSpai1bJDwtUK+hKC/TGFL5adaek5ngLuxaHtiV3E0LtJxQ
+         iYJl3GpqJ5SOtWvvU0cuYf8VeEAHfKsub4Kvp+Rm922HRIclGX+ciNrvl8M1tMxNj1Rc
+         phZtw3wPUFWa+LWI6VdqOvtTMXvvaMRufnIA0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000327; x=1797605127;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        b=0+9w8FNM/yKnWeAkvISU2C7WcW3F5vjOFpgYNKssNawVWjvn2DgAdCdE0QvkWtUeJp
+         1P+ifv2gj85ZPr+h0TxFhWK7ChkQRWLk0fk2hnKj6Q8mnh3FaA2bv6VPiKlG3LqBqcaJ
+         rPW542fyoPcpoWEoOoTjo8+exjmM1uad8v45YU+ORrEQO9i9ITXWZP/SiJdzto0pVbmy
+         sI0eYu1oS6Ts2mgDx2BpcFNs/FOrHUd0wQrPLf6vtB07I/zlef2+zrmDZDR45yR1kHSz
+         g2duDELRg6G7+ZHS1Fr+Z9YqdygmCbLLwvTaCgW9F1CaAVXo9IQw4oDP/SNmcXoMIdMx
+         pZxA==
+X-Forwarded-Encrypted: i=1; AL+hErFcPk+zE5ufQaISLOZDQISKAoKqjGCBOBtFpefquvD1oat43Vd8xBR1sIP6D7pHnj7eaigSIbt61tE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqExNfp2V4pNHk5GVIdkQhrKa4hRdb2WZd88Z1kMNzWGkxV/Nm
+	OpMKCtC4ZPly8jqOxJ2bL5nng5abHOJ1Wc8x9f18FhqXRm8+RaofjtdCAjMTf0T4kOCyOzpqa/4
+	mPGGa+r+9bu7JJyQ8JyX9d/jgwlQdSEq/sIKfFF+W
+X-Gm-Gg: AZFdTZezxmrz1gmExvA6dWyNFm5TJc1OkwGP3P1d5equoyllMkRe8nbtV7c3HsywVzR
+	GT56nvPBvoQ/yavhyGRsmCHSu9GgCESPHQ0ZTJRa8bH672fesH+nHDtz3CYKCnW6fOBG+KyT0i0
+	MCh/2NxQqQP2US3MrHOXV82Ew9PObhe3ElduJktoaMzKc2ALB4aHJ+4Hq70yGS8B6K6eECjwq2r
+	7aKxbj3IRz3RsE78w103NyUTuFwAE7w8fJZGi2kaHOhwfMzmz8X49gEUMF6JfM6lvLkNTphwF2d
+	yKe8bzHQhbp6pRcyXOrZOs3C1Zyfuy7JdHxmfuRX3EaakjcZPZJKuDhAlPkAtoDXxtHlQ0a4g8I
+	8LYPg4Xj84aIRECHiT/o9Ja/Q81MDfpaXyNyXoyc9Y0r+vHrAEImeowDaiTOtKuU5ozFjJyzmoZ
+	nU051ukUVRjbn7ZQ==
+X-Received: by 2002:a17:90b:2d48:b0:3b4:bef:9bc7 with SMTP id
+ 98e67ed59e1d1-3b8ba1c732bmr2444397a91.7.1797000327095; Fri, 11 Dec 2026
+ 06:45:27 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,139 +102,66 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204182530.178997-1-mohsafer@gmail.com>
+References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+ <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+In-Reply-To: <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+From: Andrei Kuchynski <akuchynski@chromium.org>
+Date: Fri, 11 Dec 2026 15:45:15 +0100
+X-Gm-Features: Aa3M54prEeGUDR-fe3-SY3YDvRfwex6VeY3c-jypWmiUwlCCLgaZI3eBO5uHHw8
+Message-ID: <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+To: Jameson Thies <jthies@google.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
+	yzddmr6@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 06:25:30PM +0000, Mohammad Mosafer wrote:
-> ffs_free_inst() releases the ffs_dev with ffs_release_dev() and only
-> then re-acquires ffs_dev_lock to free it with _ffs_free_dev().  In
-> between, the dev is still linked on the ffs_devices list while already
-> marked unmounted, so a concurrent mount(2) of functionfs finds it by
-> name in ffs_acquire_dev() and links a fresh ffs_data to the doomed dev
-> (ffs_data->private_data = dev).  _ffs_free_dev() then kfrees the dev,
-> and when that mount is torn down, ffs_closed() dereferences the stale
-> ffs->private_data:
-> 
->   BUG: KASAN: slab-use-after-free in ffs_data_clear+0x438/0x530
->   Write of size 1 at addr ffff88810594664a by task repro/116
->     ffs_data_clear+0x438/0x530
->     ffs_fs_kill_sb+0x7b/0x510
->     deactivate_locked_super+0xa9/0x200
->     cleanup_mnt+0x255/0x380
->     ... reached via umount(2)
->   Freed by task 112:
->     kfree+0x127/0x3b0
->     ffs_free_inst+0x10c/0x1a0
->     usb_put_function_instance+0x8a/0xc0
->     configfs_rmdir+0x773/0x9c0
->   Allocated by task 113:
->     ffs_alloc_inst+0x109/0x360
->     function_make+0x138/0x330
->     configfs_mkdir+0x48b/0x1090
-> 
-> Hold ffs_dev_lock across the release and the free so that a released
-> dev is never findable, splitting ffs_release_dev() into a lock-assuming
-> _ffs_release_dev() (matching the _ffs_* convention in this file) and
-> enforcing its caller-holds-the-lock contract with lockdep_assert_held().
-> For the same reason, re-read ffs->private_data under ffs_dev_lock in
-> ffs_data_put(): the argument read there was unlocked, so a concurrent
-> ffs_free_inst() could unlink and free the dev while the putter waited
-> on the mutex, and the subsequent ffs_release_dev() would dereference
-> the freed dev.  The now unreached ffs_release_dev() wrapper is dropped;
-> its remaining callers use _ffs_release_dev() with the lock held.
-> 
-> The race was reproduced with a multi-threaded harness racing configfs
-> mkdir/rmdir of the ffs instance against mount/umount of functionfs on
-> a KASAN kernel: the unpatched kernel reports the use-after-free
-> reliably (6/6 runs), the patched kernel survives an extended soak with
-> identical churn (5/5 runs clean).
-> 
-> Reported-by: syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=6227549bd2c8a1ec8ba0
-> Fixes: ecfbd7b9054b ("usb: gadget: f_fs: Fix setting of device and driver data cross-references")
-> Signed-off-by: Mohammad Mosafer <mohsafer@gmail.com>
-> ---
-> 
-> Hi Greg,
-> 
-> No, that one fixes a different use-after-free.  Shuangpeng's patch is
-> about struct ffs_data: ffs_func_unbind() keeps using ffs after
-> functionfs_unbind() has dropped the bind reference, so that patch moves
-> that call to the end of the function.  This patch is about struct
-> ffs_dev: ffs_free_inst() releases the dev, drops ffs_dev_lock, and only
-> then takes it again to free the dev; in between a concurrent mount(2)
-> still finds the released dev on ffs_devices in ffs_acquire_dev() and
-> attaches to it.  That patch only reorders ffs_func_unbind() and leaves
-> ffs_free_inst(), ffs_acquire_dev() and ffs_release_dev() as they are,
-> so that window is unchanged.  No gadget bind is involved: the syzbot
-> report has only configfs mkdir/rmdir and umount frames, and the
-> reproducer never links the function into a configuration or binds a
-> UDC, so ffs_func_unbind() is not called at all.
-> 
-> Checked on v7.3 + KASAN with the same reproducer (60 s and 300 s runs),
-> counting the KASAN report quoted above:
-> 
->                                KASAN report  clean
->   unpatched                             6/6  -
->   ffs_func_unbind fix alone             4/6  1/6
->   that fix + this patch                   0  6/6
->   this patch alone                        0  5/5
-> 
-> One more run with the ffs_func_unbind fix alone ended in an Oops in
-> ffs_closed() instead of a KASAN report: a NULL dereference on
-> 
-> 	opts->func_inst.group.cg_item.ci_parent->ci_parent;
-> 
-> That one does not need this race.  A concurrent rmdir clears ci_parent
-> between its check and its use there, and a 20 ms stall at that point
-> reproduces the same Oops on this patch with no use-after-free involved.
-> So that run says nothing about this race, and I have left it out of the
-> table.
-> 
-> This does fix the same race as Raghunath's patch [1], which I see is in
-> your usb-testing tree.  Its change to ffs_free_inst() is the same as
-> the one here.  What this patch does in addition is ffs_data_put(),
-> where the last put still does:
-> 
-> 	ffs_data_clear(ffs);
-> 	ffs_release_dev(ffs->private_data);
-> 
-> The pointer is read before ffs_lock is taken.  If ffs_free_inst() runs
-> in between (the putter is preempted right there), the putter goes on to
-> read ffs_dev->mounted from a dev that has just been freed.  With this
-> patch the read happens under the lock and sees the NULL that
-> ffs_free_inst() left behind.
-> 
-> The plain reproducer does not hit that second window: 5/5 runs
-> are clean with Raghunath's patch alone.  With the putter stalled for 20 ms
-> between that read and the lock, KASAN reports on that tree in 4 of
-> 11 runs (a hit needs the rmdir of that very instance to land inside
-> the stall):
-> 
->   BUG: KASAN: slab-use-after-free in ffs_data_put+0x2dd/0x300
->   Read of size 1 at addr ffff8881091a4849 by task repro/116
->     ffs_data_put+0x2dd/0x300
->     deactivate_locked_super+0xa9/0x200
->     cleanup_mnt+0x9a/0x130
->   Freed by task 112:
->     kfree+0x127/0x3b0
->     ffs_free_inst+0x1d7/0x290
->     usb_put_function_instance+0x8a/0xc0
->     configfs_rmdir+0x773/0x9c0
-> 
-> and not with this patch and the same stall (11/11 runs clean).
-> 
-> If you would rather keep Raghunath's patch, I can send the ffs_data_put()
-> part as a follow-up on top of it.
-> 
-> Reproducer, the script that builds and checks each of these trees, and
-> the logs: https://github.com/mohsafer/linux-kernel-ffs-uaf-fix
-> 
-> [1] https://lore.kernel.org/r/20261204055346.42890-1-raghunathpalla.0209@gmail.com
+On Thu, Dec 10, 2026 at 2:28=E2=80=AFAM Jameson Thies <jthies@google.com> w=
+rote:
+>
+> Hi Andrei,
+> thanks for taking a look.
+>
+> > But it seems to me that here we can simply assign to ucsi->connector
+> > without using any additional memory barriers.
+>
+> I think we may get into an ordering issue there.
+> ucsi_connector_change() reads ucsi->connector from the notifier path
+> without taking any lock, then schedules con->work. A weakly ordered
+> CPU could see the new pointer before the connector setup in
+> ucsi_register_port() is visible.
 
-Does not apply to the usb-next branch, please rebase and resend.
+Hi Jameson,
 
-thanks,
+The mutex_unlock() at the end of ucsi_register_port() already acts as
+a full release barrier, ensuring all connector initialization writes are
+globally visible before the plain ucsi->connector pointer assignment.
+I don=E2=80=99t see any reason for problems to arise here.
 
-greg k-h
+Thanks,
+Andrei
+
+>
+> Responding to the Sashiko AI review [1]:
+>
+> - UAF on re-registration: this is pre-existing, since
+> ucsi_unregister() never cleared ucsi->connector or ucsi->ntfy. [2]
+> sets ucsi->connector to NULL in ucsi_unregister(), which closes it
+> with this change. I've left that out of this patch to avoid a merge
+> conflict.
+> - Gaokun EC IRQ stalls: [3] moves the two-second wait in
+> gaokun_ucsi_notify() to delayed work, which should avoid this.
+> - smp_mb() before read_cci(): this ordering hasn't changed recently
+> and a full fix needs barriers in the glue drivers too, so I'd rather
+> keep it out of this patch.
+>
+> [1] https://sashiko.dev/#/patchset/20261204012637.2469388-1-jthies@google=
+.com
+> [2] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-=
+v1-1-201f7b2f4107@gmail.com/
+> [3] https://lore.kernel.org/r/20261205002923.1370-1-getfeus@gmail.com/
+>
+> - Jameson
