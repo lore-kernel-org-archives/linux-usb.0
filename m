@@ -1,42 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.37.171.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965615;
-	b=r/aklA4KiH7Lczazs2tRlyNRcyBVH6O6wdQkutAvl2Z64Q8UcNIFikSFXRkuCn34x2yS
-	 slJ5R65o0qV9fBBKIW2KMgdXBm1AZNz9VyNpMwF3kIb3o+ZD835BQICz4HTxvwRxuf9Qk
-	 jed9ikias3reHwKjvwLm8YYTRQsWCKKpO128Y88idnLYr83lUg2mUCEtIgdSskD1sJaOH
-	 jo28sGrhGrMVcxnEtO8AeILuPM13b76QuLICYpajPoKswLEOGhr5w9zGDSjsJskbW1g9n
-	 0VrTT9IoqZTLHbHckpzAujAs5F34Y3zOE2AgerGxJYFPaxhHkBhIXjTKPxrv+0B9+2g==
+	t=1796965925;
+	b=BIEe6R+g7J8BlBqJe7eTKAISJhv6uM7KcYmCFYW4PwVSe5iq9vG8JMPHyQ875R8lKkzg
+	 JtnHl/HDZT3+gUXHBEZ8c7r45n9lkUlDJk/WHAA/dt4ow9CsDrGCosLohab6JXXAW5+PB
+	 4zzCAYRAE9YduBsYRd9CVF1+MxNmizK+YZrhmuDL+ewkDFsKN2UUv2yoDEvwMz2FBDnY0
+	 rk502kMvVqSt0rf1jfRg/ntJtZJcyW/2eVGPm5bTd/xKLdoH1HFtbBsUjTAwPbxI1fvAc
+	 5Q1RhcSaxXuB1HTb6MozgzpT8aZKnsfsFcLapOaDjfqWFtS3LHd8zE+TznekcFomPgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965615;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:From:To:Subject:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=u9WVWAqA1oTd8voQbrVQkQKAfVIHod4LqYO7pqjuWwY=;
-	b=SaMGEv/m29KnX/p/2XUaqKGvbuUGJIqSlpn3VBCz4V6GGgcFzVUMmJYagyzHKwsswbMv
-	 5MdbhOmGOFoGqDie6/ecVHXoZh0mEHQJjAxFvxNIZMSvf7jF2AMhaU6ExUzb0dsFZiGZj
-	 Ik4RSb5v+u6A+90pAPbbyfA37WCj9MtptXYVrub0wElCDSHox7yKauUPqa9h+MTVQ0Apg
-	 Cur5QYyZtVI2ZAvC6YXQMZ5nfIk/xsj08g8tDGiroTdNsdNFnRpVW70dEMx+fm72ogB4w
-	 6vKoE8jL69DNHwsgPtiDH6zCrAjHr2Nsm6MXnG23ZfUnPaZ4f3ApOKONTlSzZx5Da+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965925;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CZvbzUauVmifE2+tODucvO8iuPUaHTDaEbOXK5QKFFc=;
+	b=oAJMQZkdlZkSZ5+5bX+yE+SLNsEMM6siG6jhM4RWik/tNfiKsJFMUaKG2i/ywIsSvGIS
+	 5DcjNwLnny+vuXVySbXHYudZrC/D6TkxkZ5aap+y+8KNHoatD1kcXMfEjLzcF3rBTO4s5
+	 VWjG+vD1497lSOg4XvIS1uW4oQUbUCNvCWtFHTLSti2SBK5PdGVXXD34vVlR/OOlmEECU
+	 sK35kXS7x6rh+k+u5wzpiqTHglpHJXG0d3nXhIa06kf/d3wcOMh+PG81FQ32oUqlwy7Yi
+	 c3bZH6DD6R/1vNfvddk3HwBYW5XLUHvZX8ezDTiPzWO7ulPEuf6JGTbh/v+UoSkQ+iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ingenic.com;
-	spf=pass smtp.mailfrom=ingenic.com;
-	arc=none smtp.remote-ip=106.37.171.196
-Received: from spam.ingenic.com (mail.ingenic.cn [106.37.171.196])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJMxzRTr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D827606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 05:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D827606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ingenic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ingenic.com
-Received: from [10.1.4.54] ([10.1.4.54])
-	(authenticated bits=0)
-	by spam.ingenic.com with ESMTPA id 6BB56OK9037286;
-	Fri, 11 Dec 2026 13:06:27 +0800 (+08)
-	(envelope-from kang.zhao@ingenic.com)
-Message-ID: <39912d10-5d63-4510-b55e-fbd8d63fb1d1@ingenic.com>
-Date: Fri, 11 Dec 2026 13:06:24 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E24C606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 05:12:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJMxzRTr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFC41F0092B;
+	Fri, 11 Dec 2026 05:12:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796965925;
+	bh=CZvbzUauVmifE2+tODucvO8iuPUaHTDaEbOXK5QKFFc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JJMxzRTro/EmoxrPeSt/hedzw0DLnYKIwNO+oXqFaM9Wc3f47R5T9rtqTGea2telV
+	 rwuDV2LI6PPBuZs2pjV2Uc9y5/J+Stbu0i8Qfly29HDOKlDp2JeEnkVRZR0W13kXMm
+	 IBbXNM+AQfUiZhzhM2Gy3lbiiTzvgkUaehW//xVNVnjIALcGbgiIvl01i55EVb3TDw
+	 o90P4SJ62ZPzJIzFovfeUAjHrctYOoyRUWSqnwj2+kws+IzqKXCOfygbyx9v1kqhO9
+	 s+eP+2FrcBQlHLT3nbQhtg5hehkqwOPKZeoMWJ5zDVa0+GNLI2UhKRW62DMiOUHbX5
+	 znIRAGkHBe02A==
+Message-ID: <sashiko-outbox-262596@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: configfs: update ext_prop_len on property
+ type change
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hungyu Lin" <dennylin0707@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261211045558.71072-1-dennylin0707@gmail.com>
+References: <20261211045558.71072-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -46,64 +60,29 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: "kang.zhao@ingenic.com" <kang.zhao@ingenic.com>
-To: linux-usb@vger.kernel.org, Thinh.Nguyen@synopsys.com
-Subject: [RFC PATCH] usb: dwc2: reject non-control queueing during reset
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.ingenic.com 6BB56OK9037286
+Date: Fri, 11 Dec 2026 05:12:04 +0000
 
- From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: "kang.zhao" <kang.zhao@ingenic.com>
-Date: Thu, 10 Dec 2026 19:23:47 +0800
-Subject: [RFC PATCH] usb: dwc2: reject non-control queueing during reset
+> ext_prop_type_store() doubles or halves ext_prop->data_len when a
+> property changes between a binary and a Unicode type, but leaves the
+> interface total in desc->ext_prop_len as it was.  ext_prop_data_store()
+> and ext_prop_drop() later subtract the new data_len, so the total no
+> longer matches the properties and can go negative.  len_ext_prop()
+> returns it as the dwLength of the extended properties descriptor.
+>=20
+> For example, writing type 3, 100 bytes of data, type 1 and then "hello"
+> to a new property first leaves dwLength 100 bytes short and then makes
+> the host read dwLength 4294967259 for a 63-byte descriptor.
+>=20
+> Update desc->ext_prop_len around the data_len change, as
+> ext_prop_data_store() already does.
+>=20
+> Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descr=
+iptors support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 
-DWC2 accepts non-control endpoint queueing after reset or disconnect has
-invalidated the previous bus generation. dwc2_hsotg_disconnect() clears
-connected before kill_all_requests() drains the endpoint queues.
-dwc2_hsotg_complete_request() drops hsotg->lock around the gadget
-completion callback. A function woken by that callback can then call
-usb_ep_queue() while the endpoint and controller are being torn down.
+Sashiko has reviewed this patch and found no issues.
 
-Reject non-control queueing while connected is clear. EP0 remains
-available so core recovery can enqueue SETUP.
-
-Signed-off-by: "kang.zhao" <kang.zhao@ingenic.com>
----
-This is an RFC. The DWC2 object builds on Linux 7.3, but the full
-reader/reset reproduction has not been tested on a mainline board.
-
-  drivers/usb/dwc2/gadget.c | 10 ++++++++++
-  1 file changed, 10 insertions(+)
-
-diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 102169b..d5e3745 100644
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -1426,6 +1426,16 @@ static int dwc2_hsotg_ep_queue(struct usb_ep *ep, 
-struct usb_request *req,
-          return -EAGAIN;
-      }
-
-+    /*
-+     * Reset/disconnect tears down the previous bus generation. The
-+     * completion callback can drop hs->lock and let a function requeue
-+     * work while that teardown is in progress, so reject non-control
-+     * submissions until recovery starts a new bus generation. EP0 is
-+     * exempt because its setup request is enqueued by core recovery.
-+     */
-+    if (!hs->connected && hs_ep->index)
-+        return -ESHUTDOWN;
-+
-      /* initialise status of the request */
-      INIT_LIST_HEAD(&hs_req->queue);
-      req->actual = 0;
-      req->status = -EINPROGRESS;
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211045558.7107=
+2-1-dennylin0707@gmail.com?part=3D1
