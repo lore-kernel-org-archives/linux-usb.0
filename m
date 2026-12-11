@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022444;
-	b=F+f9SN2i7DsYeI2FeFlRBLbTjLHgjwkJvsa6/3LfZP9ngMv9hnDvW7EVTIjmbqlZgjFy
-	 8rAohtfgNbeDtN5IrdfRrbWBU5fE6a02/RHRIiqGSmPIt+q30kEOsH9QFgxCoNq0RzkAS
-	 1uGD7dWFt0XKQsF1+KsvZsg6OE/B5Bq6d38nOyislTZKIQaZMvwveZFHmujiv2sBrAF/u
-	 lYDrJTqvF4LUWnLQcMfnK+veyMGrSRS5DnBXWC8V/kBuYe9U4t1olWqqcqOxLy+qYBeEt
-	 QCUi/EucgavOvK3LvlPjG88byUGspkaU4UN5QDHJNJQVlN87/EdkHfNOwBS5otW0zxg==
+	t=1797025165;
+	b=XWxGpvIY4hRLck9RLZPOBZv67jMf+43q2UUR7QBy7Nx60wAhjfJXWHpU+faCcuTZg8PO
+	 Uwfv5UfoPj05g+2DizoPa391UUvuXgyzWN5sfwqKcgAtDt1yq1DNTWWD/iMx5yX1lAM2u
+	 cP+TfGHy8GlMHpdV6q3VCmvtBXsqwUlXPX87jGTesKz5f8tDnPQeSy7r3scIdvnYRx6h5
+	 sUnJcqVe+Do2DzIqmiLIykd1jWC5KY2P+RwEmMBbh/pv9vUfujRUucRubNlH4obhX1MYn
+	 8353DI09EEE3MMpvsBGddcLFm4yGI5JODmQRyVgdPiF1ScFpcD57y6yvvd7UroJxAEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022444;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wF6ad16jf32uE8SrjjPhPl9dyjL1/QP681YMjFG4YEQ=;
-	b=ahV7lV/R9s2sHaWVLkIgTreK/9luE7cFDpYQXXdUlrxkUFkoaRN4icPSbNSC0CYj/jOx
-	 6qqxdQQAtuVqi5AzHI/1825UP+3qf4XPB3v3sAQquHvqh85/M4B8ufXwl/1+mEZZ4ppSl
-	 5/IPE28AP8cjHywh2Ug+kMUzoIjN6okqjIjNKiGHcc+2MFg1jMlKhJrBcs8Q5EgZc9IpT
-	 djJAV4C09wuy706V4/pJYRece39cCxwm7Lj5wC74QmaL3EL6wZC6bpLyMGTRT1akRQlHj
-	 glssXkxJFSdoqYXD8AMhC3v5qtrWa2DZSdq3aiIHP1T3yui5RvWtdWDUg0bsjRBUK6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025165;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O//LPI3DDLuLyFjFoJuvCgMjuwlkLlQP9gQkTxlv8vk=;
+	b=lBWnEQAPrSJGRNARFz+XBjKmVi7hQOsA23iLjYHByoEUj35/Px2GTjRzUE4YK+HoyNjT
+	 mCWfMpbXJsqKhlB6EEq248dOg8ZOtsw+/pB1uulgMXUrUWKI2BSZZmNPT1cGagrSPD2Da
+	 K9BmURVahV2I0GZv6LsZc/FNmVEl+LttVkKZa1Ib1znlksCDsogO9Ig/ZMij96R/ZwB60
+	 hiC5G5EhCkYH1I6zzgb6gzTkz8WpOgut1RHE1al/YvCmLIwPjxe8bly8Kf4MPnnhxZeuu
+	 wJkP9G1nBVmIyxabD/gmUW3m0Vp/FP8MWZ6D/5Dmi6JPBHJsQgJcDhB5dERlni6IcIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Dv9jvr+n;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T/QR3kjk";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27831606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 20:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27831606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F82B606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 21:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F82B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Dv9jvr+n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797022441; x=1797281641;
-	bh=wF6ad16jf32uE8SrjjPhPl9dyjL1/QP681YMjFG4YEQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Dv9jvr+nAtU/0VkKnvgG6qxdqZ9mNi8cNU8CCDgY+SjSxwLNt44+o9ldqulnwVdzs
-	 sec19KZnTKayS1b7jDmbZV+JmLwG8LNvfEhXrXeEcnnXd76jHZEzM7c2tcEaCP5Cn/
-	 2aWVsGHEpoa69utOEq+kpNnTixY6JRwYpmPhmZGSYp3kUv8svhYWsNlEWOt/9XES0s
-	 6zSzKVyjPtEyHtKwMRsCUFbU5JVAYy/TZ92kbpa1e57PZPFTgQNgL6ggdGlMscHUA4
-	 uFSVffKTGsm6LDbuiPZus08cxY6s7xVjHxof3Ky/pw+DFwvmaDOyMFZW/R19Kl4/da
-	 hSBsvv/mvEERQ==
-Date: Fri, 11 Dec 2026 20:43:54 +0000
-To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Hongren Zheng <i@zenithal.me>, Ignat Korchagin <ignat.korchagin@gmail.com>, Cheng Yongkang <teel4res@gmail.com>, Kelvin Mbogo <addcontent08@gmail.com>, Endre Kollar <taxy443@gmail.com>, Suwan Kim <suwan.kim027@gmail.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH 3/4] usbip: strip URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER on receive
-Message-ID: <179702178326.2144882.2991073342265574680@proton.me>
-In-Reply-To: <179702178325.2144882.12541772547559263173@proton.me>
-References: <179702178325.2144882.12541772547559263173@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 153004f933db090e0e1c47014a68294ca99ae21b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/QR3kjk
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491971ac844so1075183f8f.2
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 13:39:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797025163; x=1797629963; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O//LPI3DDLuLyFjFoJuvCgMjuwlkLlQP9gQkTxlv8vk=;
+        b=T/QR3kjk2oLia/bLClp4h/mlx2TJi15qwtSYod5YgcmJzQiBZyYbiV1PMZiH/jNCay
+         JmJDudEUMkDgF24gTw4QAiypwpEmXmglKJzGqHdFl1OUGGDOxRU1hC/2txD8gs8eu3fL
+         ucbQPIhqPmnKDs0kTsrU9nfKvzvWiS4FWm3xygXAwQasCnqaEsbxAXz5j8byQhnVXf+V
+         IFjTS1IbRXcdR+jpsnW56+v5dxqlBxSQy43SIMcTotoHPnQjrqdfdl2i2U667fmZOCNY
+         pJqNRA+0lB+UgfqeVYgyZsA4yXOmqY6kb9u/V2Ag2V5aEAWYksgebUQVb0WjwPiTsO0o
+         mwZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797025163; x=1797629963;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O//LPI3DDLuLyFjFoJuvCgMjuwlkLlQP9gQkTxlv8vk=;
+        b=BrY5nzpGHNGRh4qsfoz/DKWBOQ7B6orFNQJZpJkmAylfMlGa/LhgGbh9+XrJwvwsYL
+         MyPMvtUMx2DPKtexDxVpTo/yacJdTqY4FOtHLS0isAIo6ugzDomzCqNpqMkUVKL8shBj
+         k/y630NnR3kNm78468PzntZUYabqsb6opgnZ2Oy2SduaT+nX7vKIJ/YvQvNpf60xdXAq
+         xPlXc0OAuDfdrzrKuYFJv1/v45yPnxj9hDCNJtIGiKUsscoCx3J/Q5/B11M/ta3+tAbS
+         kkHN/KAjzpSYkOyF83Tu27SFYQsE28ju+dkQag3mAA3VdU8AgHIWp2FKNxXqUrmKFyFH
+         xe1w==
+X-Forwarded-Encrypted: i=1; AL+hErFLyGROV//vifC19qPsMrB9JRCNdYzGu8W5Vbqpfq1AUJthLhA4MaNGLq4dHGDCGFz45vExlHAN6j0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHcvh83c4L2U2TXiBnJ8lfEDEJ0IKCzdE7KtMnJG6dDvBxoCV0
+	PJMEmo1SAv5c0zuuZIYIr3qX9SApq+Cpfb02OQkU2P/R7kQr60Fp7NBg
+X-Gm-Gg: AZFdTZcRJ1AxcjGvrUuBUvbZVR3u0XmG4d+7IAjC8oIvFDfbSkSEbY7sIIiGZeuEoKG
+	Dp3Sx1iZ799UkMwAqsciCBcd0lV7ElWP7gGWFEFaU7uEYGg72LVAnW/jQK/SAa24keCUgOwyS86
+	CVDdDX8KrCf0wf01BIM6fGRqajxESgxTDvHuHGM2KNU/ZCUoOymAWTPwFct0yAE0+8mYBC18H0z
+	hVOs5093DF3+YckqFN68+e5+JFwMyG+HjZNumhuhiotar7RmCpQXMQVuHft2sJB/JzLgzXWUXes
+	+/TARjQ+Rygyq6AqZ4BrqUN7D225ChKGNbx3Nq/ZIsigtbreSH/uF6PTBQGJnDKnxS6dgTpI5e2
+	awpmENwA8OmUEOGvhFpBCQrnKH6hUnim8J3I4acG79yOFwGCmFwTcfgjKJU7smISymcc5Y72d1F
+	OjnqcQGMCmtrWv4MgLyyt7mUAZZ64/Cp4RZWVMUbT0KYwkwKZ/ey6wLaaEcQChE5EQaTrh8s8z1
+	7Fl7EKEg2b4MujpmAg8EtHmcj9OfRyKz4TQmlIvUBgElQD51RxHvyPgR+JRygHaqNaihNY9O6Dd
+	ijMPM1m7MaEQ/rD5wMl4pEu4KnhBcCWlVeYUz/4=
+X-Received: by 2002:a05:6000:45ca:b0:4a7:7bec:e16d with SMTP id ffacd0b85a97d-4e33ddece5dmr5336169f8f.20.1797025163499;
+        Fri, 11 Dec 2026 13:39:23 -0800 (PST)
+Received: from foxbook (bfi64.neoplus.adsl.tpnet.pl. [83.28.46.64])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af751bsm7919074f8f.50.2026.12.11.13.39.21
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 11 Dec 2026 13:39:22 -0800 (PST)
+Date: Fri, 11 Dec 2026 22:39:26 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
+ gregkh@linuxfoundation.org, philipp.plocke@delta4.net
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261211223926.709a06ad.michal.pecio@gmail.com>
+In-Reply-To: <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+	<20261211194613.1558106-1-acaringi@redhat.com>
+	<e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,83 +101,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-usbip_pack_cmd_submit() translates every USBIP_URB_* bit of a received
-CMD_SUBMIT into the matching URB_* flag, and masking_bogus_flags() in
-stub_rx.c keeps URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER.
+On Fri, 11 Dec 2026 14:19:09 -0600, Mario Limonciello wrote:
+> On 12/11/26 13:46, Augusto Caringi wrote:
+> > Hi,
+> > 
+> > We are seeing a related but different symptom caused by the same commit
+> > (555040535119) on AMD B350/Zen+ hardware: a hard boot freeze immediately
+> > after the bootloader hands off to the kernel, rather than a warm reboot
+> > on poweroff.
+> > 
+> > Affected hardware:
+> >   - ASUS PRIME B350-PLUS (BIOS 6232, latest available), AMD Ryzen 3 3200G (Zen+/Picasso)
+> >   - Also reported on ASUS PRIME B450-PLUS + Ryzen 2400G
+> > 
+> > Symptoms:
+> >   - System freezes completely right after the bootloader; no kernel output at all
+> >   - USB keyboard loses power at the freeze point
+> >   - Alt+SysRq+B is unresponsive (consistent with the CPU being stuck in
+> >     SMM, which masks NMIs)
+> >   - Requires a hard reset to recover
 
-vhci_hcd strips URB_NO_TRANSFER_DMA_MAP before sending, but a peer that
-crafts the PDU directly can set USBIP_URB_NO_TRANSFER_DMA_MAP. The stub
-and vudc drivers allocate their own transfer buffers and leave
-urb->transfer_dma at 0, so honouring URB_NO_TRANSFER_DMA_MAP causes
-usb_hcd_map_urb_for_dma() to skip DMA mapping and lets the host
-controller transfer to or from bus address 0. Honouring URB_FREE_BUFFER
-on the non-SG fallback path in stub_rx.c makes urb_destroy() kfree() a
-page owned by priv->sgl.
+Some Intel hardware hangs similarly:
+https://lore.kernel.org/linux-usb/CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com/T/
 
-Strip both flags when unpacking CMD_SUBMIT and remove them from the
-stub_rx allowed mask.
+> > Regression window: v7.3.6 (boots fine) -> v7.3.7 (freezes); confirmed
+> > independently by multiple reporters on Fedora 44 and Fedora 45. Mainline
+> > v7.4-rc5 is also affected.
+> > 
+> > Reverting 555040535119 fixes the boot freeze (confirmed via scratch build
+> > on Fedora 45). Note that "XHCI Hand-off" was already enabled in the BIOS
+> > on the affected B350-PLUS system, so that setting did not prevent the
+> > issue. No newer BIOS firmware is available for the B350-PLUS.
+> > 
+> > Interestingly, on the B450-PLUS a BIOS update resolved the issue,
+> > suggesting the SMM handler for xHCI ownership was fixed in newer firmware
+> > -- but that path is unavailable to B350-PLUS owners.
+> > 
+> > Since the freeze occurs in quirk_usb_handoff_xhci() during boot (not at
+> > shutdown), Michal's proposed xhci_shutdown() fix would not address this.
+> > Combined with Philipp's finding that the xhci_shutdown() patch also does
+> > not fix the B550 poweroff issue, we are planning to revert 555040535119
+> > in Fedora. Do you have a different fix in mind upstream?
+> > 
+> > Red Hat Bugzilla reference: https://bugzilla.redhat.com/show_bug.cgi?id=2596433
+> > 
+> > Regards,
+> > Augusto Caringi  
+> 
+> Can you see if this helps?
+> 
+> If it doesn't we might just want to revert and revisit this.
 
-Found and fixed with an AI coding assistant.
+These is some merit to this patch; the kernel has always been disabling
+those SMIs and that alone doesn't seem to have caused problems. Sole
+difference vs the status quo will be that "OS Owned" is also set.
 
-Fixes: b7a937e90c36 ("Staging: usbip: Filtering illegal flags from remote d=
-river")
-Fixes: 8f36b3b4e1b5 ("usbip: add USBIP_URB_* URB transfer flags")
----
-Not signed off: I contribute anonymously, and the kernel requires a
-known identity for Signed-off-by. If the fix is useful, please take it
-over under your own name (see the cover letter).
-This patch and email were prepared with an AI coding assistant.
+But OTOH, it's digging deeper and deeper into interactions with buggy
+boot firmwares. And who knows if not with xHCI firmwares too.
 
- drivers/usb/usbip/stub_rx.c      | 9 ++++++---
- drivers/usb/usbip/usbip_common.c | 9 ++++++++-
- 2 files changed, 14 insertions(+), 4 deletions(-)
+The issue fixed by 555040535119 is comparatively minor, I wonder if it
+wouldn't be possible to whitelist those AMD chips which need that?
 
-diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index 1e9ae578810d..c3f8baede516 100644
---- a/drivers/usb/usbip/stub_rx.c
-+++ b/drivers/usb/usbip/stub_rx.c
-@@ -428,9 +428,12 @@ static void masking_bogus_flags(struct urb *urb)
- =09=09is_out =3D usb_endpoint_dir_out(&ep->desc);
- =09}
-=20
--=09/* enforce simple/standard policy */
--=09allowed =3D (URB_NO_TRANSFER_DMA_MAP | URB_NO_INTERRUPT |
--=09=09   URB_DIR_MASK | URB_FREE_BUFFER);
-+=09/*
-+=09 * Enforce simple/standard policy; the buffer is allocated and mapped
-+=09 * locally, so never accept URB_NO_TRANSFER_DMA_MAP or URB_FREE_BUFFER
-+=09 * from the wire.
-+=09 */
-+=09allowed =3D (URB_NO_INTERRUPT | URB_DIR_MASK);
- =09switch (xfertype) {
- =09case USB_ENDPOINT_XFER_BULK:
- =09=09if (is_out)
-diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_com=
-mon.c
-index e6ea53c6e419..7c2ce63a252a 100644
---- a/drivers/usb/usbip/usbip_common.c
-+++ b/drivers/usb/usbip/usbip_common.c
-@@ -447,7 +447,14 @@ static void usbip_pack_cmd_submit(struct usbip_header =
-*pdu, struct urb *urb,
- =09=09spdu->number_of_packets=09=09=3D urb->number_of_packets;
- =09=09spdu->interval=09=09=09=3D urb->interval;
- =09} else  {
--=09=09urb->transfer_flags         =3D usbip_to_urb(spdu->transfer_flags);
-+=09=09/*
-+=09=09 * URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER describe how the
-+=09=09 * local submitter manages its own buffer and must never come
-+=09=09 * from the wire.
-+=09=09 */
-+=09=09urb->transfer_flags =3D usbip_to_urb(spdu->transfer_flags) &
-+=09=09=09=09      ~(URB_NO_TRANSFER_DMA_MAP |
-+=09=09=09=09=09URB_FREE_BUFFER);
- =09=09urb->transfer_buffer_length =3D spdu->transfer_buffer_length;
- =09=09urb->start_frame            =3D spdu->start_frame;
- =09=09urb->number_of_packets      =3D spdu->number_of_packets;
---=20
-2.43.0
-
-
+Regards,
+Michal
