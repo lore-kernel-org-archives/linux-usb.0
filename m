@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000775;
-	b=2APRP5wA/uPdpxSGL2noEey7HaIO/UAqyJ4CmAwL+Lme1NLwKfjdBqFYKA+wBYY0DyFH
-	 zd0TWhG0UqcWm0Zc3F6Mx0FmtoLMVJalchLqL2Y+5i9mjsbo0JJTk0faxFN3G/44H+mNn
-	 dzpkUkZBmyk8yOHiiTqSFhUQhyKW1rKly1FHIExNYJYbNAj7NnZWZURcOisQ/BjQKQYWh
-	 g2KagFQ4UO7PpSXERtI53zGxJLmEVa4IdQgTAQk07e2Li7mV3rNvBWnwrt9iploHdms9y
-	 oO6kAgoJ6jsx8yH1UIUAiVkl1eyfkCenxhsLhgsgGkUoTLeWF2X9GeBDXoa73RUKYPQ==
+	t=1797001079;
+	b=CNJhxmYCKBvlavzpmAfUG0Qu7dhg7+gkvu6ep++NUz3V9UL25m0VvJBXEWFNUBW0edBx
+	 uvG7oLeJl6TmYDguJDKUJz+8lSB2sqqpeJ4cXQvQ4wUHukgaY4V4XMgSGKO/GdAmDLikL
+	 vsqqL6I2m6SLNrfUrbUzFHwnjFzUgDxrP927y6TJtABeloOtNJd7JgCKqW3nKq4fvChUE
+	 JEO2IC/o0ux4fAyIkTfLm+/rsKq3rYRPEDiBJWZwMvK8LLBmyNWGml5ccI6bDVOFr43UL
+	 NGSGvNVpypFTlA4WQ1sl/Ce8vxJcCzVqpyWVtgukpPHT/DXw+ljdoHZzPRIPvIT8RYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000775;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
-	b=XVvkB8YPl03eTnuzlhNlu6N4E6cnXFJIbvhhjOOYTazyWCASKTjx4wUfmJwnuoAYbn3t
-	 3PuPqTP22y33fotaXJuA4cNlUJTaPRC6U6TfX4LDcGTy8Nk46B4eW2PzsnBMte/tIXZO3
-	 9nRKVp/9VH7JduubaqOg+RY84M4G0wVCYKmntFbKiGvBu5Y5e8Priw833oA3ie2KiWb7q
-	 8kyGM5Ps8FTjNCaz15gbsHIXl2dWEHJ0U6RYpoMosG7zT9r4fbLYiAFohgbU57V9widPc
-	 jB/3HrLmIVIi+fI+rva3WqoR92SwKGdJq1ovMZnk0f+xyvb6JsG7RB5bkYS6v0ngQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IqHTmWzGHIPSNrecVcdqgNB56dtyWBGbTyc+2rgkyGY=;
+	b=1LOqe2vdsD+Y51cvpgDIeRV4PDcDSRGUA7c7Uw0anS7h1mWE5Tz3+Gb4fG/x/d03OHV+
+	 c5Q2l4zfRb8xTAfGsf3XhNtI1OCw0E1Wop7LZhorAq+NRX4DCCWyDtxu7IaIrsb0Wpmic
+	 wsbj0uAlyXxO+oURoXQyT2yB3CnQoSRNeGD2FJKaBKqXalL/nooufnLkbT13KpQB+T9te
+	 V4w5WCnVGKJNQlemTwm8TDF6G2w/yArqnJm6SZlZi0o9PG8ojXvVRgsVAD1wmZzt7BDo0
+	 U2ssjUOrtW7z4rvQfqf4khJTd4iqfGwWYrdBF+DI7PIh4KTEqKhXX/29PQnZHh6LMbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="M/QPdzkn";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ta/Mepz6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABA606A327;
-	Fri, 11 Dec 2026 14:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ABA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9475D606A32D;
+	Fri, 11 Dec 2026 14:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M/QPdzkn
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e90404;
-	Fri, 11 Dec 2026 22:52:46 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: "Jiangong . Han" <jiangong.han@windriver.com>,
-	Kees Cook <kees@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
-Date: Fri, 11 Dec 2026 22:52:40 +0800
-Message-ID: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ta/Mepz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DCB1F01564;
+	Fri, 11 Dec 2026 14:57:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797001079;
+	bh=IqHTmWzGHIPSNrecVcdqgNB56dtyWBGbTyc+2rgkyGY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ta/Mepz6ZO67zBwVemGTMSLRBGjsAt1HewcLVd2bWBUy8l5S8g7trMUErDrjNogeF
+	 ZMkGUUyOdhqtxkfGsPdQ2YYw+Rwks6tF5tmOvORH0IrvIseBQvMrAXGQ3lBJaJvQGo
+	 1nvg2yW2ZNwOv8MT3+9JralZ+5M2N17/Z9l61u8M=
+Date: Fri, 11 Dec 2026 15:57:23 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jon Hunter <jonathanh@nvidia.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org, Thierry Reding <treding@nvidia.com>,
+	Wayne Chang <waynec@nvidia.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 00/11] usb: Add support for Tegra238 and device
+ support for Tegra264
+Message-ID: <2026121109-garden-speller-45d2@gregkh>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+ <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,102 +63,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26597a29603a1kunm3ce9783ee2a88
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVklIQk5LSUhDQ0JCSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=M/QPdzknc3zetmszgzmHHMAUaIrRNQ3onO0bVyYwbHRNKQ4vRDyOXAjJW5Iftz/JR0UEJFngVisYKPEoLyBjGI27L69+GBTuSqBu/LsPc0DZ9zxOr9SVKLZ6TreoaWmsWTwxWjVcffZZFpR0b2uFxSkWDJ4V+l+9HoedQmqIelM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
 
-mon_init() publishes the usbmon character device before it initializes
-mon_bus0.  mon_bin_init() registers the device region with cdev_add()
-(drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
-while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
-run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
-which mon_init() calls at :350, after mon_bin_init() at :347.
+On Fri, Dec 11, 2026 at 01:49:58PM +0000, Jon Hunter wrote:
+> 
+> On 08/12/2026 13:52, Jon Hunter wrote:
+> > Add USB device and host support for the Tegra238 device and add
+> > USB device support for the Tegra264 device. USB host support for
+> > Tegra264 is already present in the base tree.
+> > 
+> > The series adds the necessary device-tree binding updates for these
+> > devices and adds the SoC data to the USB drivers. For the Tegra264 USB
+> > device, the register offsets and default settings differ from previous
+> > generations and so the driver has been updated accordingly.
+> > 
+> > The series also fixes CNT65 register programming and preserves runtime
+> > PM state across system suspend in the Tegra XUDC driver, and replaces an
+> > unintended comma with a semicolon in the Tegra XHCI driver.
+> > 
+> > Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+> 
+> 
+> I have reviewed the report from sashiko [0] and posted a fix for shared
+> resets here [1]. Technically, this is needed for all shared resets and
+> not just those being added in this series. Hence, I have posted this
+> independently of this. There is another medium warning from sashiko and
+> that one looks like a pre-existing issue in the probe clean-up. We
+> should fix that and I have a patch, but I can send that later if
+> everyone is OK with this series.
 
-An open() of minor 0 in that window goes mon_bin_open()
-(mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
-(mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
-links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
-mon_bus0 is a static object (:28) that is still all zero: the lock has
-magic 0, and list_add_tail() adds to a head whose prev is NULL, so
-__list_add() stores through a NULL pointer.
+Just send them on top of these, I've taken these as-is now, thanks.
 
-Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
-unmodified usbmon module, with an open() of minor 0 in that window:
-
- BUG: spinlock bad magic on CPU#1, dd/87
-  lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
- CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  do_raw_spin_lock+0x160/0x1b0
-  _raw_spin_lock_irqsave+0x48/0x60
-  mon_reader_add+0x29/0x1c0 [usbmon]
-  mon_bin_open+0x1d0/0x270 [usbmon]
-  chrdev_open+0x159/0x370
-  path_openat+0x96d/0xe40
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Move the three initializations to the top of mon_init(), before the
-first call that can expose anything.  They take no resources, so the
-failure paths below them are unchanged.
-
-Fixes: ecb658d387dc ("usbmon: bus zero")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/usb/mon/mon_main.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
-lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
-built as a module from the unmodified v7.3 source.  A test module with a
-kretprobe on cdev_add() held the insmod thread for 2 s after that call
-returned, and opening minor 0 from the other CPU then reported "BUG:
-spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
-NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
-and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
-the same trigger opened minor 0 with no report, in 2/2 runs.
-checkpatch --strict is clean, and the patch applies to master
-07aa4b02beee, where the order is unchanged.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/usb/mon/mon_main.c b/drivers/usb/mon/mon_main.c
-index 600c9de84c7e..c040ed6bec2b 100644
---- a/drivers/usb/mon/mon_main.c
-+++ b/drivers/usb/mon/mon_main.c
-@@ -306,10 +306,6 @@ static void mon_bus0_init(void)
- {
- 	struct mon_bus *mbus = &mon_bus0;
- 
--	kref_init(&mbus->ref);
--	spin_lock_init(&mbus->lock);
--	INIT_LIST_HEAD(&mbus->r_list);
--
- 	mbus->text_inited = mon_text_add(mbus, NULL);
- 	mbus->bin_inited = mon_bin_add(mbus, NULL);
- }
-@@ -342,6 +338,10 @@ static int __init mon_init(void)
- 	struct usb_bus *ubus;
- 	int rc, id;
- 
-+	kref_init(&mon_bus0.ref);
-+	spin_lock_init(&mon_bus0.lock);
-+	INIT_LIST_HEAD(&mon_bus0.r_list);
-+
- 	if ((rc = mon_text_init()) != 0)
- 		goto err_text;
- 	if ((rc = mon_bin_init()) != 0)
--- 
-2.43.0
-
+greg k-h
