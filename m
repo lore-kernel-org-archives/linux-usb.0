@@ -1,98 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.231.200
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796981480;
-	b=DfzAE3tOy11384AoQkeuioiJyJcwLgHUWDCGXZwASa3rUxWpEfStlz8Xy+o9r9tWOVcK
-	 yrNKcuxO007A0RSoHlZaHHp/mtBgSY9EVX+a+peLWmHMKeq1mIZI8ZQ1JJT3cH8WjJzua
-	 oWRceqkVTMG9g4HAdr8J/ZeB0PhkkCSLXAvT9Aqx43PzK3teiZkUqTMJpNcgI8TYbPEk8
-	 P3TbCGC+bY5X0JWd4DqBYYQ6D96xlmMzInK0QQ5aZlcAAqrxtIOOlhRbWPoXFu2fx0Put
-	 vpg4nU0nXdwMTYfyVgrisgPoWg3dCuE4HcDTcqwmYR3CK0W+fGMuJ0HGqN05kxyQaVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981480;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
-	b=PhamcyFKfNpGP7E4CQHUOhmJiv8jf4YTv6yugdTXFEDoe/Bu8Zv25uIJYWvvo7fDYYDD
-	 QpIJCTIH4z8pcVK49QD7+MD47V1rJDb8CiTqq7oMvVHpBoR1azNgK2Le0YJZxEhLzm/uV
-	 RU93eJ2pDrKw8Yo1FdhX1kToMI2jHdKl2Weo0UCm7XZL03JHc8PUuSp1WoaaT99WSINXc
-	 SfH9u4oB034vcpflEwA+dw0ddb8BsN0tWw34IDQilDl5iC0JcgcY1ujs89NDQ5z2rw2Vb
-	 eOp5MXV59cBrZUd/q1dug6/ry5dWNRCv/zZt1GjmgdeRv6tqBmViLa2Fh4IGIcM7yMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YZJ6b/FR";
-	arc=fail smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981878;
+	b=3IlFh/vA1OU2nyz2kuyuWkKoXd0Ppcqk+eBxDAb9MKAq+62nWoZijKGhDh1AK2SALH7m
+	 cLQpV2HLt5Nwm2rEOKtasVqZZDKEEaLkCOWOppy5/Fk/AxO7sz/LbSuB0lq0In6ntCnpF
+	 jPckGrhurDcTrLbxq7alVjzpl+F3kWq7FyWBLvkwVcQiSqaLe03P0dnja8VCm++vmBlva
+	 QE0Q68vBVWdQZe/4rO4kJKLABdJZK0z3T9cIyMYkNNFWfwPyx9jYJ10Ftl3sG81qolkzo
+	 9dTBRi074mCsd0TVtjbjlNE6y96FJUVTYhREKJ+vg136EzMlZTooS5ZVLrRA+BPSemQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981878;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ieimfwm5i4US3KEsSRwAXtW2YSwkEWz1RjZj8x4kIc4=;
+	b=tuI84cGlrQan7uoBwTC+tOMpOwySmKo3BoE+bR+PZUWhTEHeBLf7P20dho/2ENgmqYtU
+	 D+E1SeFZpwWmPpPKHUWKO8bN3ROZ+KlB/r/2snezVe9nqCt9ovqhYoHSNSmibra2cPvnX
+	 NdUGQ3KPTmMPvUR/VKWPNl48MGo0OBN2f9Pg8eK2EsNEB2cKVvRM4obgNrUku3uxy4XN1
+	 0u2F9aX2jqtmFrIZJadWNhj3A6mVkNtMS5TEKJOjG+x1HGfH02EaauIVysqLZ5vAFmGca
+	 /iHoRwI4PnKcSl5QPdYe12cHZE5K2pxQ/dhKGEWlAK/OHKi6f7EhL0Z3PmZdn1lr0sg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/Bapzym";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9470606A31D
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9470606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35801606A325
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZJ6b/FR
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so341748b6e.1
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:31:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796981478; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YYJ7c5kaSBN+hof6Maj0d5rZHoeqs46AAoN9HIjFD7C1E+0F3AAW+lq9n2bf+MwwUd
-         ra74uvFfyTKbAd0X0+9kLg/fG0eMsugkaiY/HsKmW9LwanOAQKTZgsYV6tuQV+WoofyJ
-         S2YpcCVl83I0UqVVdflUDeuPlnfxff1dSGXtwo87XFOnukkqTgkX8SR03wz/zdTUAA0H
-         66g7c7MZ7n9BcJDr836KzrteEG5PZUH39kAEj2WWGrlvbSWrga+Vmt0HLKvgLoqeGrYU
-         0VhxEE46C0CWkdisrTgh6UGUMe4VwR2/N0k1UUcufMVUUcGZByuSWgJTsouCMEnS3KcP
-         QF1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
-        fh=Mqf8xnRANo/dXpj7zulVx0WBEYL5JpX/GrnVNUddcZA=;
-        b=IlJ3/s17Ak8AZ94QdYIm+VnE5B6wQ2NJR7RwJhs4u7IWnuPmyINOtuXraQLLcJqpIB
-         SNseeCiT2Da8vEwbVQMcxMAzyEaFbmL/Z6wuBcQndT92U5wAOVyqW1C1H9u2TBmcceHY
-         cFR1Q/tmF/TSVzjvnzfdtdQkwUQNV1T65UzsMUET9Qz1A8z1jLz4WIu9ToXVevTuijzS
-         MxexUpWAORIdfQLIcSHh5trdm6oY4GZG0CwJAkjJ14l2FNDpKTnirPormSsXAf/hsw8w
-         f8oudtIfWHoC8cJ/2rsckDfQ8YWndGzVIqi0PAke7BrJhhft1kXvA5Wz+h7h4mPwRCvN
-         bP2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796981478; x=1797586278; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
-        b=YZJ6b/FRqsr5XCRp2y1EvIXc+tXCm7yvg1XBWEVpOlGh1PbD+94BddSfsXybIbiDXB
-         ARGtMIgDGkeupEmEfOhRgZZ58TiBKYF+PeTDFrrpu+Psukbc3mCbmpQo5d5Q9iwZ9rbv
-         4Mcax9SWiZnCuZQ+JIkaa5mx+5cRT3pxYuUj3zRNZbMKqSRsQXFgN9ZPAN+cjTaNh69n
-         RfjpiBu5o9AmjxW6e2PG+Qs0+QkAoWQPcFN7UjOb/92F44TyC90HjT9wj+8gDPj6J+sI
-         LGFUMpXRGTwBPbMtfoebrFANXdBo0ljUR0klL3gk5NvHgf/wCSUXcwChOJox8HYB56Rz
-         hdOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981478; x=1797586278;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SNFRBD+aWV4wHBpK6bJUDQxU7yNq3wVgwkJu9gKainI=;
-        b=Zl7iS8+IqKaQT3NWTNiTs7bKwh2P6CDeMVVgP+UqZI1SAuTbbhM0lS0EXp4Cjdvc/t
-         RxZWkd1RYPvRTcnG/PPL6DZuDbPsUtD4LtUQSChomMbThQc6USm2Vpfx7fHbI7gmX+ln
-         EG9KnVvCQXwTpIHzJxGU8kxg3wfPwXkUa9hw4aIo8SPxMAhhPoSbOvssfHThu13A9fwz
-         GFF/2UZz6lD5E2MH+92geVZoo8xcF0Sdm+C5ekwM4VC8eyCktl579fj83WeKMcLAHyyE
-         2k0PG3OGao1nPPdr0oJDJcLf++4neDfAq5Gt/2yra0aN5zhv0TCzCGUlIQaA2Un29OJj
-         onyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtYNs4Uytt8zppp56CoXmWVKy13KwYXvDrzNTL7BkJyoVfref/pGCAxq/oA/7eJaNb5+kHQNyFgoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tdbxkkoEjBHxiM2NnWeVIo3tGVkZSJ3dHR82ytMa086RqpO3L
-	hhykjzRs48/kCnP6Y3fnRgaz8EdUg93xPwcv/jZpR9FtvybNrA5Fw3PTiva0liSxkI69McmobVR
-	a9q4OJTKnimLPGcC99/DujgP7Yo5OUaaunG3pSStLQA==
-X-Gm-Gg: AZFdTZcZy7I+ueCY/48xA+whiTczLs6SFgMoivZpPetnu0dX0XXMyhKAPEnjhXn2PCm
-	zr+PpKSelkJGa3siQiDUxfdPenQXiJW1pZqIlqqXY8bmcUdaWYWQEkW6G9PYSP1m8hY7sbq5f84
-	ug+LMMwVcOd+4LopMAlUP/qTK7JABCikStdjZwJVlXDTLHqOXo+Iep9nnRi6iIaneKyDT+TIrdm
-	zF6royIqzO1O9YJxzxUIyRzlbzjXroPYC5dotYVo8WkYgNde7FZH5QtNavNyyXgnbNWUVPcx1aJ
-	4RQpOXZKbFJlSHolGvsR8IwFwK+U0FY/qRbOkHGzpNrXSn4+EDDF5qmPAU1MhHd+yI1vMhhq9cU
-	p5i2myQqOjiAnZUAM0DgtDSHBLXHsJGXPc98l8uMfjFTb1QOYIFC3em2Z2dl8rDbXnuOi4JhLnA
-	DBA6wr+Vdx0Sh0gKX7wlqOsdEmPHgf4OMMSyHceo7frFsKXP76DOKK
-X-Received: by 2002:a05:6808:640a:b0:56a:dc07:f222 with SMTP id
- 5614622812f47-57fc5d842a0mr2043174b6e.4.1796981478603; Fri, 11 Dec 2026
- 01:31:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/Bapzym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DBAF1F0092B;
+	Fri, 11 Dec 2026 09:37:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981877;
+	bh=Ieimfwm5i4US3KEsSRwAXtW2YSwkEWz1RjZj8x4kIc4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d/BapzymYeHPzyk4e84w/cJJFYzCFk2amVfFWOIpozvLGO2NuGkm+PCgfrPXNtcfI
+	 jWB/rL3hCguPx5Td0hqMAKErVo6clJ5mRJ4XaTK7f/4xmmVDidR0oBpfxwSZ6xnO2F
+	 P7svy2k9JUX42Bg2XEPdhTrKhs9pMfsoxfj3FM4qT8tePehCmRB2THeTlR3JXTmgPw
+	 cmqSb7wFJ2vidiJkHYwgVC2JwBmsAKkXqexxv7W7p6h59+WEBOB1EuWf9XOcLwoAHA
+	 wJl/mDxwVCeBoPGwEXiXW39WO+l97zpwZvOQBj86TlTcXw34pZKwGWuiTS9y0Aa3/4
+	 5HUA5T22urdAg==
+Date: Fri, 11 Dec 2026 11:37:46 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Yd =?utf-8?B?VHNlbmco5pu+6KOV6YGUKQ==?= <Yd_Tseng@asmedia.com.tw>
+Cc: Chloe =?utf-8?B?Q2hlbijpmbPmgJ3nqY4p?= <Chloe_Chen@asmedia.com.tw>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>,
+	Jiayi Li <lijiayi@kylinos.cn>,
+	Srinath Janakiraman <vjsrinath@live.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <superm1@kernel.org>
+Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
+ tunnel never re-established
+Message-ID: <20261211093746.GA453613@thinkpad>
+References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
+ <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
+ <b3d7e223-f12c-45c5-8ca0-a6d170a51587@kylinos.cn>
+ <AhtXzdDHSnm27aSW957XQA@gmx.de>
+ <20261208112607.GF3985361@black.igk.intel.com>
+ <168628f8472f4f3a8c47edec310be427@asmedia.com.tw>
+ <0af641c3533f49d6b03edd36de14d73f@asmedia.com.tw>
+ <20261211075519.GE14338@thinkpad>
+ <f4bb61fbd78c4b928e5c1c2b531d3647@asmedia.com.tw>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,26 +73,24 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 11 Dec 2026 01:31:07 -0800
-X-Gm-Features: Aa3M54qExq-lkkGQwVlfPC1dVbd63S92srlKzyLxEi8XCadvWlbAq2xLk109dl0
-Message-ID: <CAGEkeHdB0O3c1Vqhm5poSnehOtwFbeLP5aBPEruCMY09BsduGA@mail.gmail.com>
-Subject: Re: [PATCH] usb: gadget: configfs: fix OOB read on ext_prop type toggle
-To: ertanuj96@gmail.com
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <f4bb61fbd78c4b928e5c1c2b531d3647@asmedia.com.tw>
 
-On Tue, 01 Dec 2026 02:54:59 +0530, Tanuj Sharma <ertanuj96@gmail.com> wrote:
-> In ext_prop_type_store(), toggling the property type from BINARY to
-> UNICODE doubles data_len without reallocating the data buffer. When
-> ext_prop_data_show() subsequently reads data_len bytes from the
-> original buffer, it reads past the allocation into adjacent slab data,
-> leaking kernel heap contents to userspace via the configfs attribute
-> read interface.
+Hi,
 
-For USB_EXT_PROP_UNICODE, doesn't ext_prop_data_show() copy only
-data_len / 2 bytes?  How did you hit this?
+On Fri, Dec 11, 2026 at 09:19:23AM +0000, Yd Tseng(曾裕達) wrote:
+> Hi Mika,
+> 
+> Yes, I confirmed that this issue is resolved in firmware version
+> 20260520 and later versions, a driver patch is not required.
 
-Thanks,
-Hungyu
+Great, thanks!
+
+> >> Regarding Thunderbolt drivers for Linux, are there any plans to 
+> >> support USB4 Gen-T (USB3 Gen-T tunneling)?
+> >Yes, it's being worked on.
+> Is there a draft version available that we could help test and revise?
+
+It is still internal, far from upstream quality ;-)
