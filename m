@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796963540;
-	b=z0QiIbpI7gxvNO2gUJlIzQ4LEMPAYIGxx5nGKitBSJR/hkeLCUuQ+0Y5q5uVoVuxFtAe
-	 eujF3tqDKO//2+oTmb/H76hBJM/FQ7DQbm2D4aMRH9xUs04ftDWXDgErvpDlb3SwgxN21
-	 jV0e3JB2W/d5ztjJ1jAigWLqFkGVvZKD0V0ABWHO5d3e8YnrBOKYAHHwslpTZJ3Sjleda
-	 SfA6squK9g11xV0w8ecDYNSUmQUE/XI5qKx/Pt/1osm6YqD7R7CwRnjFSUViOOTK8K4dQ
-	 9YJeINMTY+t7Vl3q4FSgRYjJNB7U20sncCjaF4fGmK8tjVKW6i2HD5rYxvgVo5wta3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963540;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796964997;
+	b=PNdc4hRyZG7xEO4eyAHml+koV3uK7Yhf5cUjeEu5Nthegc+1h4VpHwa5uXirWe4kwy8S
+	 JKUpFAsX66RB0zG532udAYhvY8dwXPx3abGEi4L2+XYZeqWugSY6+6RuV2uQeU7oAPeXR
+	 xUxNUPIqlxNByIGK0tAB0aiYZQlirgulmT+ZStWCQ/Xc5CK7nEos65shf3+zqFRIP0uVM
+	 9faHmSiAFbYTUzHX64FZmaMHbtKLDZVzFKG2dX4h4QbygHCMcKV0ZHSkMVMk8OLyB+Zu5
+	 rG2HDcTLprlAEDuYgr1vXVMj8oF39CuD2WGawIoxXykE9Lzd3yUd4GpOL/gKcrDAZ8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964997;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NQNmx8HO9ndDnX4llHkbDP0i2IEMNGbg689exmeWNEs=;
-	b=jhJvxl28dqMr0lCNVdeEzmFeNJWr1M+BeVjPuPE2OdMzMylYPb3SXprvtxeCT9RItnYP
-	 J+UN9141If/NhIw16KvD1WgTUSrcWlWwjCmdHJIrZv3nZSiWn98JwZC7Pgf8ZAoyQEi1p
-	 hQnzE7aFNqHvUSgxohSUsmSUXMw1T999tBWaopOWOVE8FToiy3rt2xnUzmWiaSuTm52Yo
-	 Jx+okvh+NizJskdTpDhT5D3+kH3OiPtnmF9F+T5qn2X0zAE2PbQHd/WfN+0/JjAuea6BY
-	 kEOrCbYe9jA0mEDg9U4B+j7iyy+1E25qQ9Z6k0b1ElT6UgzXBX6KpCm6/CCyuyU43eA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AmWGOWYI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+	b=l1J6Cn6Fx6xUi7hYFH2R2dpV97i9YG7ckluXvvjSlApkSTYjObPUe8wHQfjEzq2zJQQk
+	 XpBouQjuJzUGE8QjTKi5W4OjyPGzEAnh6znioehWZ1Mg0Z6uaidM0ry6rujJUTccaNTrq
+	 A0mCri75wnIJT/fykOZVWGpLy4RuywG4Nyaxu4M4O8uqCPGF6MMJv0CwiFgxph2nSK82m
+	 P/1GG72XtfEFq5PRFCJ0yRX7HnGkNXqdDorwqGOQl5hecV9yVEYFa+49XCYEIcNO8rz1i
+	 vdMLFrgD7qyiP2gukrK4L2WRXda6ZzIUC4sQzqbUg2x1v8xiaV51Hy97ZpHYuQjsgDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2F4606A335
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 04:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2F4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7457606A336
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 04:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7457606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AmWGOWYI
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4d86f5328so4225497b3.0
-        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 20:32:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796963539; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ko2OvUhpePuShm9fYo28UGHzd+/dMha9Onmv0u/iY6JtdCNxv7VItUXanqXt92O1VO
-         rXJP55EgQiLsh13xEhXJ5F4HQPO1LMPIiNFU++C2RzKU6xhrr2gd2Hvw0IBhUy7o09xc
-         kLhzbEMqkt76j/7JJIklWstET7oVHVo4+K+6dt5IHnjE/nxSl3WBcAdQnnsSIE0BMgxR
-         QkEFdBcDVB42YXMvldttGWkF+DmvqC449zP/3lEElAQcSA8BC83KeKEpcuD73jIRrF0e
-         55FY5govGyARPYNZ6nBMdsqd0U2B0nU3I4WFm+DM5gKmEwBt14MY0j0MSo7TTX4e5FUb
-         JDQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NQNmx8HO9ndDnX4llHkbDP0i2IEMNGbg689exmeWNEs=;
-        fh=y0CkStbs8s7Bp+H6PVkE5VL3o2Y0fxf6YPoChOb/lKU=;
-        b=cb+H1DBoDE2GMRB4btSJJK6+Q/YqOpb3y42dfEAZ1sdVGi3xeFiiEaOPRogejIBJqm
-         0+n296uM0Aks1LYC4OG+icMhMAb3vdBXxId99BHIWhV80dgk1xS+M4MHsGsKW22zPIIy
-         GcRNC7LQKsWM4vT3bbD2PDEqZvmMw9lRyO7VJ1H04Q2twOysRNqJQejKgw8Wpbe+IO6J
-         0BCzm0omHFcENgIrQhTND970PZ0PODSDPfNqiDaWZ5wlUKgWM+0JelhuT8WR8KeFTnNI
-         NEZGpyWibnyUTssMybBcAWKt5u/EbgV07zpWhLOle1v+cEye5GqvNsGMTi4HJPSbaFTA
-         3sgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so3555295ad.1
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 20:56:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796963539; x=1797568339; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NQNmx8HO9ndDnX4llHkbDP0i2IEMNGbg689exmeWNEs=;
-        b=AmWGOWYIAZh6jOZWFwJ7uZJBu1SoxAU7XPq+U46JLBPWJDp04MaLsPKk6xYNW8N0jf
-         CF13yI2dowDby23Cf06d89LXZPh5tMrZD65Olm5SYgHMnnW4Jj/StU1jRYS/heDpvhc1
-         bmvcW7yvvLT1F+4nItv0w6EumoF1d+GBA8nEI=
+        d=gmail.com; s=20260707; t=1796964996; x=1797569796; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+        b=XDJRmxHh0lvlNXiLuntA76kNiU+eVtDc/kJ7vIMYI3lhLkcUDLtRHJs51IFFZKmsgv
+         AoViLK09qC0lxsc6qss2z2lQ5DNiW6l1QqzWp9Su5sTuH8DnNxPnprs60KnTBtcH6fv0
+         wEjo/Vxr2Ev7G7Eg/M3r5Dyz081ZLB1scEcektJ3g5hy4cwCHfpJQAjrU2Lk53kmPiJH
+         aLUhWDQHITQsTIyXSPvYfFqd6c8vE5l/ZZBiFi287CFytZ/Dl6Szo2tHb5P9fbrOQ07D
+         DBmybxI+AwvO+acOdfojbmy7007LrPFmgCn+B+YJHNN+sm4jPQXUHQPB+Yxmt1b6ElIm
+         KJWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796963539; x=1797568339;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NQNmx8HO9ndDnX4llHkbDP0i2IEMNGbg689exmeWNEs=;
-        b=x7yYThndA7wjHUR5JNyN9hTmNyD7iUxHYRuU/SzSrtFHs8KMg74WmF8GT0bYjlvxhP
-         EWF9fk+aMe+ECvp1ncawgpSLgOIQDG7/fF32No8ae1oBoUBXQM6nb02UvN3roACZe9Hv
-         eXCil8W8dlXqYZL+G55gLpF7iiVlpK+sq3Q3wNZ/99fqlNTJZSz75d86ARQFIy52TY9d
-         9Y/T0UrF1nwg03lBCmBJl1ZNpRltXiyqp8Szv7pqq3TfhNImbodZ/ThijIqAYSqTShRk
-         8PZv/FVFtg0LfkcqoJUMmd25FlDuEXxlxGpw+Z1r/ruVpIEQFpddG01jMnV7z2O62T2a
-         2amg==
-X-Forwarded-Encrypted: i=1; AL+hErEVvC8fRtmHY/wKIYmvy882aN59p33CCqF25dJDbrOO/HYEKBhi0VBr3dhyrJHcHWKyOd7v64YY2GA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sIOB/fXy0k4QKIH1xiHhLxqLem9KcxDd9V7WijwrSvus9BOB2
-	4NjyYxEb6AqsO9jYcPHp6bjQGgag9v+00Cu0N5yWIFzgdGnmdFGSP/OpqrHt4Gj8zDLsXZLWIB2
-	2EXd6WjuWpemJykHT106le5ef/Gr/PVX/hQKReNEW
-X-Gm-Gg: AZFdTZf0385TxQKfFL5cHU4q54DGqMeFUDeskIMF6i+ZsRPBo6mCuQinEYj9gmwkPkz
-	hVAjqlWAUA9Mjv5OIIKz/0k3MMBmVh+L2JiPKvCAu+H0a/OexMtmOyhQiejUCArdOlrl/ybKiEA
-	KSx+g6igYY5q1aBctQZPnrUD46mEZO/uPDS4bLMRankC5bD3pmbA7Iy3kUFOzfKDzUraOyrHF9O
-	/6KsLZ1/9QT4dqVDJSHi0iWcnHL8XdN+UCL/tBV0PH90VwrYKJQVmOeuC/f0nCEIno3ClWlBgMY
-	3u/7NYYQqq/KsyFqZH153M02/gGRUjzJ3JjbUjOKnMebIAjJrcsN+5m+USV4BNUwVgoUzkhjNlq
-	bzeM17IZuYjUm7ABjCUmmGDNcv0V8oOpGbkhsWZdSo9c6qZr0LNYYGIktV37PHuGfiTVMLeLPrb
-	XEB3aVmCGm
-X-Received: by 2002:a05:690e:c83:b0:67d:aaf8:956b with SMTP id
- 956f58d0204a3-680500ac3efmr945538d50.42.1796963538902; Thu, 10 Dec 2026
- 20:32:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796964996; x=1797569796;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+        b=FhfGP6LmXO6IWfxsz0MRae3kyq3mTOs4D3aoXGz0oRzay1N76bNbi+LEOqia26/vZT
+         IwOrWahXjhMydDopZYTq+pSGRctnx+TeXIvmQ/5DuTHWcj6HuXt2thipKuJyoo/qxC2j
+         HA+GIXL0CxXhz0sda3sDagX6VtvPnOH2rCxj1HmO1+iFAavVZSn6LBC/4LDoKp3dlUd+
+         MmtomWJPvTgE3UKeuL5eSKbyMByI51JBfwjTcYNlHtPuFWX06boVVFnwVLcHt3nhpPL4
+         JRX7v1M2QYPDFRUdBYPKeVVXLjqYSaRdgswzq1DlROzLjnlpyjnmB7mKmaEPHIRCzyd6
+         mcxw==
+X-Forwarded-Encrypted: i=1; AL+hErHTSgOwbiIlx7GkdQ3ptSNbga6++qkLUn0FsEZ6pzfiq2r7N7jKS6KsfEnyOb+X3nmuBxwZtP56wh0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PB3XDMycmjEFTXttGadNakD+MFDKoU8ECVLAD0IevS8bjoY0f
+	SlcDVEFekPs+kt+ZBV3LLl3rxWEI0oGMISn1kxLVCGjlHjPgpT+CUrLYPdc5FX+EgDflew==
+X-Gm-Gg: AZFdTZcx2VVr9Ww79+UN0b5nweIp3zUrOOfMbWURpGgXQ7sy1XPblsXofgZLG4msT3Q
+	ia01OLxCTPlr2BN+nFYuNU8camn3awLtIUZi8C3uhInhNegYd5C2nSxHWC6Z8I/RBF6oJHq1hMF
+	MrEd1X04P2v4rTEyQqyyoUdNXcIKCfoOIuNjf0dR7ABNEaNG4HuWEnSx7sm86ZXvfHFLLqMFqVg
+	vM/fgwBqjgYvD+vHf/RCp7AX0wvQ4VHJ+/HMnQGxGRVlTtk4iTqxS37ryDQGlOqpwk8HBidAdoc
+	suBiDbG9e3z+a2RQnCU95ny3pTyx3SIVpWvHhVYtIhMmfFp0M/wyY5pVOZECkIkG71zCmtFOvUR
+	HbMB4TVQU4jIPS9vCeqiM4ob0KR6yLXNat1gekpn0JkJLBY97PnTAWBWLiQqQ5dcpskNeGXYoB3
+	55iVwLDXcsYSIR4/5B1dOA9UWvDfmKmUfwHzJqbgiZ4jlVWhvbwA2ar6XRSGGhZtIj4HhjtoNae
+	QqzL4mZHflxNOMlqoT+sE6OqmSolPnTcQtQL2Aum0rCL7H6gmMlp24/pBXW/tl8SAYcNrH/D5nx
+	ZiZqz9vFf3qFwgWWBW3ZpHYH7nNnSudUwRZsRplNWP+V20+dluPlFH3kO/V3xVuJ722uKcr+3yi
+	sNbQQD0Qdi4Rxur9/RziZ5/aqLuBUpGJEuXZCYxrv
+X-Received: by 2002:a05:6a20:244a:b0:416:8d42:357b with SMTP id adf61e73a8af0-41f2ba4a7cbmr1662099637.0.1796964996019;
+        Thu, 10 Dec 2026 20:56:36 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5b8casm619627a12.8.2026.12.10.20.56.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:56:35 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Yingjie Wang <x-professor@outlook.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: configfs: update ext_prop_len on property type change
+Date: Fri, 11 Dec 2026 04:55:58 +0000
+Message-ID: <20261211045558.71072-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,79 +99,51 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com>
- <ffoqr6mve6fh3btfob5zffakx7w3mnhmb3no7emgxtihghossy@khjz2wsezkcd>
-In-Reply-To: <ffoqr6mve6fh3btfob5zffakx7w3mnhmb3no7emgxtihghossy@khjz2wsezkcd>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Fri, 11 Dec 2026 12:32:07 +0800
-X-Gm-Features: Aa3M54qsu7g81lUbf07P4mwADEyEKp66maEWXbMF2us7SQ3-F_r8uEXRGZozVyM
-Message-ID: <CAGXv+5FKu+Uxjpz+AquEkzakWT6evydf+iqBZ8ReNuzo+NrSTQ@mail.gmail.com>
-Subject: Re: GPIO_SHARED_PROXY default m?
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, 
-	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, linux-usb@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:00=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.o=
-rg> wrote:
->
-> On Fri, Oct 16, 2026 at 12:52:04AM +0900, Chen-Yu Tsai wrote:
-> > Hi,
-> >
-> > I just ran into some issues with GPIO_SHARED_PROXY=3Dm and onboard
-> > USB hubs with shared reset GPIOs causing infinite USB hub probes.
-> >
-> > My device has a USB 2.0/3.0 hub connected to an xHCI:
-> >
-> >         &xhci {
-> >                 usb3_hub: usb-hub@1 {
-> >                         compatible =3D "usb5e3,620";
-> >                         reg =3D <1>;
-> >                         reset-gpios =3D <&pio 44 GPIO_ACTIVE_LOW>;
-> >                         vdd-supply =3D <&pp5000_a>;
-> >                         peer-hub =3D <&usb2_hub>;
-> >                 };
-> >
-> >                 usb2_hub: usb-hub@2 {
-> >                         compatible =3D "usb5e3,610";
-> >                         reg =3D <2>;
-> >                         reset-gpios =3D <&pio 44 GPIO_ACTIVE_LOW>;
-> >                         vdd-supply =3D <&pp5000_a>;
-> >                         peer-hub =3D <&usb3_hub>;
-> >                 };
-> >         };
-> >
-> > I have:
-> >
-> >     CONFIG_USB=3Dy
-> >     CONFIG_USB_ONBOARD_DEV=3Dy
-> >     CONFIG_HAVE_SHARED_GPIOS=3Dy
-> >     CONFIG_GPIOLIB=3Dy
-> >     CONFIG_GPIO_SHARED=3Dy
-> >     CONFIG_GPIO_SHARED_PROXY=3Dm
-> >
->
-> Would the following work?
->
-> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-> index 221f48e6c2768..b9fc4c1891268 100644
-> --- a/drivers/gpio/Kconfig
-> +++ b/drivers/gpio/Kconfig
-> @@ -2224,6 +2224,7 @@ config GPIO_SIM
->
->  config GPIO_SHARED_PROXY
->         tristate "Proxy driver for non-exclusive GPIOs"
-> +       default y if USB_ONBOARD_DEV
->         default m
->         depends on GPIO_SHARED || COMPILE_TEST
->         select AUXILIARY_BUS
+ext_prop_type_store() doubles or halves ext_prop->data_len when a
+property changes between a binary and a Unicode type, but leaves the
+interface total in desc->ext_prop_len as it was.  ext_prop_data_store()
+and ext_prop_drop() later subtract the new data_len, so the total no
+longer matches the properties and can go negative.  len_ext_prop()
+returns it as the dwLength of the extended properties descriptor.
 
-Yes it does, but only for configs that don't have GPIO_SHARED_PROXY set yet=
-.
-I guess that is expected.
+For example, writing type 3, 100 bytes of data, type 1 and then "hello"
+to a new property first leaves dwLength 100 bytes short and then makes
+the host read dwLength 4294967259 for a 63-byte descriptor.
 
-Consider it
+Update desc->ext_prop_len around the data_len change, as
+ext_prop_data_store() already does.
 
-Tested-by: Chen-Yu Tsai <wenst@chromium.org>
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+ drivers/usb/gadget/configfs.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index f3c03586cf1b..8ed43d8bc7f6 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1304,6 +1304,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 	if (desc->opts_mutex)
+ 		mutex_lock(desc->opts_mutex);
+ 
++	desc->ext_prop_len -= ext_prop->data_len;
+ 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
+ 	    ext_prop->type == USB_EXT_PROP_LE32 ||
+ 	    ext_prop->type == USB_EXT_PROP_BE32) &&
+@@ -1318,6 +1319,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 		   type == USB_EXT_PROP_LE32 ||
+ 		   type == USB_EXT_PROP_BE32))
+ 		ext_prop->data_len >>= 1;
++	desc->ext_prop_len += ext_prop->data_len;
+ 	ext_prop->type = type;
+ 
+ 	if (desc->opts_mutex)
+
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
+-- 
+2.43.0
+
