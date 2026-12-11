@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022406;
-	b=eORHRaxt4ktXB1SI3IIHj8YGtEjOA9wPA1OVIIyX9jfzaJdU7/ToNXGtoTuAvqhX+7NP
-	 YZcUV2bHes/FN7Ug8Crezn9EgASvOTgpJ3NYZR9O7BQt29pu59Xo3981x5JrdF3cTuKae
-	 lte0muFq7sWxQeePZmnYYt+SsDruTc4QDnVN9RMTqsLMjEyie1qFKMZ4ohwiDlEm3ZD8d
-	 zAgfv9sR+WipjbB4Q1ON0htyHStV+2rHhGnNLcU1R/yLjMEE+ATQs5F/TYz6UCMffeKB/
-	 YWmCaYRbgGmVo1yvBKq27AvGgstmGDUtdGkKaNtUMzJVdAjbmSBpz3II89Pl9w6bszQ==
+	t=1797022420;
+	b=HhATd/2sP9XKXKWUcDzH+0x/y8L09x7v4Gcl7QTwuNPw6ygyzspeqlF4Rp5SsUsRxZ/b
+	 J79KVoJobsasiUp54IVe1OMuWfD1kti+71A/UtyM34bNiEGjfrPMORTw7X7pRN4LsqkHm
+	 PUeLPn1YoCqDlvka3yQOZh0dZn/FAfM9oRVWcA7kG1mfq615nvdDzJFY3Tb0l+F4OBd3G
+	 1gimDcspJWXTWlW5DkP2ay353Hzu49uj+sSAXcBSqJA8UO0xDYKQW1OMsRBvWNmGKqtBk
+	 4vGj4hU02JKXfBs3asXF+bsoPFPpbKNMnojHsT9BlCk5rR48iLLvjMp5UcRWKfW30Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022420;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bNx6VM6WnJKk+/PjBt4iSlGjeKaUohcXSIWrs+OONOs=;
-	b=WTOT3DFGkoxeE0QG5I4U4YYFchFZvl9Lw2hiX3BjuNmEYlYYXnIPEKFHqLyFhQESD1pr
-	 LmTRFmORExwxoESc6R/3pwnAwNt8PWUGnhsAVNWmbZoo7gUl253NqvkNoCS/PiOoHeQWv
-	 KiUXEeU0xXwBXLS/i3pU10y3PjNahIsgShC4OQsT4tMVQAidTqOcPf3wYQtfrQsx5aFCN
-	 RbgWfbkTZixRIZXg3c5zeC3i+Se7FsEO4U3EOyc8O177oQvU510uO5BtlGdXVLlo5iHEy
-	 mUL8A7wzxXRZHYPMmoiBquyLjskwSXZXMx7FyGo+hP+R5InNJ/+ynfcRYuFdKgprhwg==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=USbfopPSScsG7VSMju+weLhLFZ1V0lLWSR9Pn1OBQYo=;
+	b=PLn8jkS8MjppIGM7r0WjkWI3PyB9yJlWUEtR8vRqVZ/pF2LQAliLNKNIZUz0NZhZBH60
+	 8ITAr0FM8KHMYdXPDsK3wEAfy1V9TA6cjsDfX2vI08UbPrSYYr5O8x055feVSyCPvmUiF
+	 G1HJhlK/OG1q7xbEoEhI4Tnj+gtrLiJD6Ugzi2flLEYZAdXYHDdriVEGvOhEleRcgRxW4
+	 xBXnnT0qIPqpYC2KDuOWnKqQI1qro5EW82cOVeofd3qgL+rsb3Hg8Wc9it8shcrDWK6QY
+	 K5rJ3yWCtFQPfTp2+uViXq1pwNgcbrDlSl+Xeqj4NrYniBiWE1AAQupCWmDZULpZZoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=X7w3yKYL;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gTNWIbMp;
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C58606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 20:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C58606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4C8606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 20:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4C8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=X7w3yKYL
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gTNWIbMp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797022403; x=1797281603;
-	bh=bNx6VM6WnJKk+/PjBt4iSlGjeKaUohcXSIWrs+OONOs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=X7w3yKYL/LNr4nUEy5j/BEHcYY3OBakvicnlGRq0kZn9Vqjq8xSjItRef0sHishs8
-	 qL83O/BEGW+7+NK55XM5DIHm/kbCkSiLvlDiRDQKZ/NXbUDy3sj884ghrlUJ3x17zN
-	 gDmJIQ+EjhHKBY5DLdl/KSmoMyRidRARSF0xZgV3SOpJHhyRc+l4rQDM/IsQDjH9o5
-	 SDtAv5LgD5Ig6+72wYpkHOqriH/4fmIo866hlmX6Z7llEPRUiE2eYP/1uJP6c/yOYy
-	 C4vDvyfQCxIY5SZRK8+U8LSC7870y9PhXNOmV6Hsngtvy2/EwSlxatkSzGsCrDa3md
-	 5sPOKyw7vo/0g==
-Date: Fri, 11 Dec 2026 20:43:13 +0000
+	s=protonmail2; t=1797022417; x=1797281617;
+	bh=USbfopPSScsG7VSMju+weLhLFZ1V0lLWSR9Pn1OBQYo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=gTNWIbMpQ/CZS7F79chFPl4sbVcBq6klO6Ocyh/4o06/CBJL3Wndx/b6OFctu7jxV
+	 Kuk8xAUQKwNKEiWLLX/ypxH9ITmp0fkr5YLFm4EhaTRovHvGNTkyouMmWVh+FUrYXk
+	 13uoPsLFw6M95q/ipqqP6ARb+1TtSn1pw9eyXxdnCHWNiFUZ0J7D4fEsCS+9qPTUgO
+	 VxGoeszofWogr3m3eiaguMREbbamhZ7l0z3lgY6znqR/FYmKzeuDxGxAiJWV/r+1P3
+	 bHBKo+Ih94CipKzT64Mer2Z83/WtUdoDWdtMUDwXBVMGBavtAqWvpGpQSksS9QWkGB
+	 QCwI0FpreKf9w==
+Date: Fri, 11 Dec 2026 20:43:26 +0000
 To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Hongren Zheng <i@zenithal.me>, Ignat Korchagin <ignat.korchagin@gmail.com>, Cheng Yongkang <teel4res@gmail.com>, Kelvin Mbogo <addcontent08@gmail.com>, Endre Kollar <taxy443@gmail.com>, Suwan Kim <suwan.kim027@gmail.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH 0/4] usbip: fix residual wire length, ISO and flag checks
-Message-ID: <179702178325.2144882.12541772547559263173@proton.me>
+Subject: [RFC PATCH 1/4] usbip: check unsigned actual_length bounds in usbip_recv_xbuff()
+Message-ID: <179702178326.2144882.7624358141648509609@proton.me>
+In-Reply-To: <179702178325.2144882.12541772547559263173@proton.me>
+References: <179702178325.2144882.12541772547559263173@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: e213e0f4de3299c1868f1789a870ec909fb49263
+X-Pm-Message-ID: c3c7d7de5356dd1f20ce06571cc6b643cbce9762
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,53 +67,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-These four patches close residual peer-input validation gaps across
-usbip_common, vhci_rx and stub_rx when the USB/IP client and server sit
-in different trust domains (for example, forwarding USB devices between
-virtual machines):
+struct urb stores transfer_buffer_length and actual_length as u32,
+while usbip_recv_xbuff() copies them into a signed int before checking
+bounds.
 
-1. usbip_recv_xbuff() narrows u32 actual_length to signed int before
-   bounds checking and skips actual_length checks on OUT completions,
-   letting a negative wire actual_length complete an IN URB with status
-   0 and actual_length >=3D 2 GiB.
-2. After commits 1897852293fa, 591c1d972d8f and 74a2287209a8,
-   usbip_recv_iso() can still wrap u32 total_length modulo 2^32 on
-   multi-megabyte ISO URBs and leaves server-side CMD_SUBMIT ISO offsets
-   unchecked, while usbip_pad_iso() returns void without failing the URB
-   and corrupts outgoing buffers on partial ISO OUT completions.
-3. usbip_pack_cmd_submit() and masking_bogus_flags() allow
-   URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER from the wire even though
-   the receiver allocates and maps its own buffer.
-4. stub_recv_cmd_submit() casts signed wire transfer_buffer_length to
-   unsigned long long and accepts USBIP_URB_DMA_MAP_SG on control and
-   isochronous endpoints.
+When a USB/IP server replies to an IN URB with status 0 and a negative
+32-bit wire actual_length (such as -1, unpacked as 0xffffffffU), size
+becomes negative and !(size > 0) returns 0 before comparing against
+transfer_buffer_length. Because usbip_recv_xbuff() returns 0,
+vhci_recv_ret_submit() skips its error path and hands back a completed
+URB with status 0 and actual_length >=3D 2 GiB on a small buffer. On OUT
+completions, usb_pipeout() also returns 0 before any actual_length
+check.
 
-Tested by compiling drivers/usb/usbip/ with W=3D1 -Werror on mainline
-(b3b75d4f18c4, x86_64) before and after each patch, and with userspace
-ASan/UBSan test harnesses driving the extracted usbip functions with
-crafted wire PDUs. Not tested on a booted mainline kernel with live USB
-hardware.
+Compare actual_length and transfer_buffer_length against INT_MAX and
+against each other as u32 before narrowing to int or returning early on
+OUT URBs, and clear urb->actual_length on the error path.
 
-I cannot add a Signed-off-by line: I contribute anonymously, and the
-kernel requires a known identity. If these fixes look right to you,
-please take them over under your own name.
+Found and fixed with an AI coding assistant.
 
-The patches, commit messages, cover letter and test harnesses were
-prepared with an AI coding assistant.
+Fixes: b348d7dddb6c ("USB: usbip: fix potential out-of-bounds write")
+Fixes: f55a3f02ab41 ("usbip: clear actual_length after a failed receive")
+---
+Not signed off: I contribute anonymously, and the kernel requires a
+known identity for Signed-off-by. If the fix is useful, please take it
+over under your own name (see the cover letter).
+This patch and email were prepared with an AI coding assistant.
 
-faycalbaklouti (4):
-  usbip: check unsigned actual_length bounds in usbip_recv_xbuff()
-  usbip: tighten ISO descriptor checks and pad_iso error handling
-  usbip: strip URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER on receive
-  usbip: stub_rx: reject negative lengths and SG on control or ISO pipes
+ drivers/usb/usbip/usbip_common.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
- drivers/usb/usbip/stub_rx.c      |  28 +++-
- drivers/usb/usbip/usbip_common.c | 211 +++++++++++++++++++------------
- drivers/usb/usbip/vhci_rx.c      |   1 +
- 3 files changed, 153 insertions(+), 87 deletions(-)
-
-
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_com=
+mon.c
+index 100f8920624b..1e648dbc6d07 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -840,8 +840,15 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct u=
+rb *urb)
+ =09=09if (usb_pipein(urb->pipe))
+ =09=09=09return 0;
+=20
++=09=09if (urb->transfer_buffer_length > INT_MAX)
++=09=09=09goto error;
++
+ =09=09size =3D urb->transfer_buffer_length;
+ =09} else {
++=09=09if (urb->actual_length > urb->transfer_buffer_length ||
++=09=09    urb->actual_length > INT_MAX)
++=09=09=09goto error;
++
+ =09=09/* the direction of urb must be IN. */
+ =09=09if (usb_pipeout(urb->pipe))
+ =09=09=09return 0;
+@@ -850,13 +857,9 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct u=
+rb *urb)
+ =09}
+=20
+ =09/* no need to recv xbuff */
+-=09if (!(size > 0))
++=09if (size =3D=3D 0)
+ =09=09return 0;
+=20
+-=09if (size > urb->transfer_buffer_length)
+-=09=09/* should not happen, probably malicious packet */
+-=09=09goto error;
+-
+ =09if (urb->num_sgs) {
+ =09=09copy =3D size;
+ =09=09for_each_sg(urb->sg, sg, urb->num_sgs, i) {
+@@ -891,6 +894,7 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct ur=
+b *urb)
+ =09return ret;
+=20
+ error:
++=09urb->actual_length =3D 0;
+ =09dev_err(&urb->dev->dev, "recv xbuf, %d\n", ret);
+ =09if (ud->side =3D=3D USBIP_STUB || ud->side =3D=3D USBIP_VUDC)
+ =09=09usbip_event_add(ud, SDEV_EVENT_ERROR_TCP);
 --=20
 2.43.0
 
