@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796975191;
-	b=baIsjVSpNYQjR9pX7Ohp3VXyIxu1MFJgJYQudRUALY8ybD4t32aH/izXySd3bG3huaId
-	 +1V5y8t9O5azBpV4Q1rdd3DQCTJZ9S70LVZzY/YwoNiImUn7izk/P+XufrHboLSrSX3rW
-	 xnLi8/CMkZBRUooGaAgkmNh802L8C3B8878rWKHDeu0P4D0V//LCdVGWv185j+9iUeN4M
-	 QxA2MoPwR3EduGhA90sirj37Ls0Owp4j9OEd3fPwkWvODJtb0QHIYYyjaArWg6nHJgBzO
-	 zsUZpThghGRf2aUrvf7BkFxioUDVfTMwD/qOUDqVnm9lzIlMPvxZZemSCp2fI+zmKpw==
+	t=1796975422;
+	b=prVs04qBcgTIUdAgtuOFFGMiF8kdwK+q7O0g88uxQNaF855lrAJKQLJ8FsA0JzSi9FNe
+	 DZEBgocycmbsZYtEBkaW5CSifGmDjGtttVZPxi+NBY8bRAkp7OivM6ytg1Opk+t5Oxvpg
+	 j5OiBOD+XhZdlbcVl495m4q/hCJbBv+7WPvDn0rNzXa+C8GiuRPVF7IwhaUGQg+CjulF/
+	 9qzj9O2n5ojM/rLOBHX451R9wr+UhMiSS+b0noIT/onTd6VKUv56u/HKihoFQ8cdQP3b/
+	 Ew+aW6+f/L1HiUN3hJv6TxZBBbIgA/CxyzC+u9FNAwgw0gN/TF1tzKUHcBcNl9ntADw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975422;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
-	b=afH2kXDxz0e7Pl3GTKYu5E7QAEGrhMwtt+rnsNyRplHksO2tFXWodTLrmZ2cnGmuEXDN
-	 ZgI7VxAxANEDCSI3YEtJwOG0KXUXECZQ/3kwaNzyIoNBW/j0NK2mLxXh/TNrep/PSz4M7
-	 2dBDeVjdlCBDIw2XbuByKPDYCqQakNdl2ZybbwttrbvcB9xWY53esN2npDHEHOAqnADx1
-	 jObd7GfGCicmtwviKa/oDsLxUmnhTZJkRYf/GOE8QGQGWv+l4GaOKSbZUNuee0PPpXpsV
-	 U+0JHGTDaryVKIFrdRPNowzC0iJGuMKAhJBqKSD7/OF5ILX53pBeAEyP/vCPfJHvfiA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+	b=MhoTqIh+uKgLc4/SONNT6QWSwMm9lrb3ItU5cwzJrlEOghwCf/ajwu2TslpKbVhzui+h
+	 24qoFay/t+rC2wMdbQh9zJ/k2YGVNstoxPTNGkDMr1guwB1UJ4sbaIewArdcuOPqLrXTg
+	 r95QbT6lY7+YqNsx4PBRlA2LrgbjGcPPPfurU2eD3q1D1Tegob+Y6E1+9kq/roXZHA7LB
+	 MxBLw1L20qo0UDbFJVtnOXzTc4Y+5GsL/GpUa/Y8MQFOdKadQi7TSSuQ5CmJYUAxnjIIw
+	 xccSQxQUqfvA3RLN2Z5BPgT2UCYCJN2pEJq1FpHGADbnb0JhSvLuFPmGA6TOziWKRDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IyllQYKF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AwcGT9wg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2F606A336
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 07:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA2F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A8A606A331
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 07:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70A8A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IyllQYKF
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so376379fac.0
-        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 23:46:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796975190; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AwcGT9wg
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4d02cee5554so233825fac.3
+        for <linux-usb@vger.kernel.org>; Thu, 10 Dec 2026 23:50:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796975421; cv=none;
         d=google.com; s=arc-20260327;
-        b=KXZT8PkiBcPE1MGHRqUoZ4X+JsrmgqSM7dWyHkzux5qmTo4/KEPVQZVqu2uVQKA/iD
-         2wPsiwW2El+UxFs4KnhgUD+oLvCVaA/Ob4BQcd7pKFBtR0atNvhsT3PeotTA1K5vG+Si
-         caGDhnRVFBCcPxW8eo94pNTX1OzSPyseIh7nwC9ct0B7/tKvcQ8SUHTh3qD/wGD8imth
-         zxiNebB67wedhzH+BfKEUbRMLqpSn1+ty0cEHKb8uAAyz4G32yEBh4omW1d8pJ0nuNiX
-         8RfRTQEPZ0R0igXy2yP/UyHeWO4MKpwBoGSEngIL0z4JbyzVq5MJUZ3RieGD/SQUlRoT
-         gitg==
+        b=qVsS0GtPOpKGhyrQkqfFbxwLGVIS1FDj8fB75HAYvFByJsp+FYv0RpdktbSoAGJVFH
+         1dyxvgBaeLJb7jB0uJiefxUcwCBJAsSfygTnwuwsgzqmSEJc4RbHIGL/+Q8USoNYqD4T
+         s/t/11VUTZ7ZLm85BxLG0HE4M6AU/oKE04WT+Px+A7td7zv8ieMhvvC4Ic5VH39fQCMR
+         PCfN2IwA1oIJvwWVIwtziaBgoJL6JQ9SjGAs7RVbHbM62SYSnCtsEchcLB/tVOlSUzQ6
+         AqoIZXr4rYOf3t2oQCTxcR8oND0ats2T1Jj1MAgkyVT9YjKoxcqR087DcQNjczX4pTco
+         WZhA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
-        fh=6aonN2bJz6g61vAE3zTq5NfBM5+xOzVnQlFCHapTIcw=;
-        b=lCJfsNcuTAsftBqSHPbvLPtuQrZxBRH+UC5sMAJw8CT+PW6hvH4BTUY9Qn+kWZXn44
-         hlsBurIgh7LE1Y72gqicxMiVFCt+TXVbNX4cWf/v9FUAXnoNu06/6EqkTcHcbPmiMDKK
-         jDCxTQntU2CGGq7m3oKfQLms4eL3XEJsuGW8DymCgFe1pCNAE2R2GyXdDxIAJ5UJcaDZ
-         UMihpD+kiRy4CjnMn8J/qVjL9SooFVpeWBV0r/LhWADnv/8yjmIJ5AaNdr6OU/hI6TyP
-         enkjOyKd7PZPoID2E4YIOdgRbnH1w6UZu+AdXW7PZ9qnkQDP9zIP+ZOiv+j5MsdLLOGR
-         F4KA==;
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        fh=E4c7sb81p4VoAo1hpy3U5okELKEUuPPJoBRXJ5WRZqk=;
+        b=VazU9L8xgmtyI3jG79EwNgW+8IrtjRLGs8KKXs3Zu0C3qKwac+dthuaPRWeqFa2TGe
+         uSlOCFAo6mffnjvM4jLor58ZMW0w35rWw8va0k+r7K1tq/XjoRCPBXbFO/Yi6HC359AQ
+         icROqirLccRWRwaT613PMBdooAA5dFS9EWBkgsd/f/fNDHUhjM2lJpH4eTi0SmKPZ9vf
+         oas5oS8dwIP5otreHy7syuwwFBafGMMZvODhmNEHYYepmczm2ZclJ5TDBaVuNCBFaNVg
+         nsdn0nY81YWFBgjNDbU5zHz3Xc6fzANqUQo/8sxb4lY9Vfn/HYuis3ocpdjNrS7BZc3j
+         ywWw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796975190; x=1797579990; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796975421; x=1797580221; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
-        b=IyllQYKFMy43a+GqFrLhwhf+RO/c9P64Q0AcreLeCUzE9K4rxfWa3TfzYWj0/gKNJM
-         sgCIEyvBfZ6fiY55dGMMosZ0AhqFZjdWNmJaTiv6sRCRruKBK8JipRXnpB/I86A5NX8r
-         YGzPhRNOJSbD4OwHLPpi0FRcmAMZuGEV8PKSnL6yh6ZLABRj5qMH1S08d7T8h2zNS7Xd
-         dDS28SSA5yEadbiequuwR4tdpeaI4NleWHWK4pPyNuaSoqlZUrfeRrv0+IvgBE2PlsrN
-         vi6zQM/PvgNuj35CCRfRtTvwOVFKO63lzs9FBjh2N/NIzDTrfntLnz62VOsmZA0vF9rT
-         o1Hg==
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        b=AwcGT9wgfyTvjaieZbjruA5r2qDNLhRB8DLDseNkFIABKlZ1F1iMmOmWf/VfVifMTm
+         UXRC4aNS30K4klD67qnoZYR6xca6qI2rl8SukiNTSEOSj6SduS9ZmXRZJPTY/B4d7W7e
+         4bR3ySY2ButnA4UYDrEOoHn7H1o2tS7SUxAOrIPlvohaVBJAxjkj4vnB0YFZ22q4QuBL
+         hVPWpv5F2LYas5yHftVNlQ8QuF+fu2PyiIJ5wO6PuWf8HQ6mjhndRuxq2zQeHFioAvSn
+         29p9oJ7GC5eGUC1x1mdwU6nKXG27+rb7iRl4KthKd5c9yq5n+p95/x4EU4Sbjv/s0Co6
+         y0cA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975190; x=1797579990;
+        d=1e100.net; s=20260707; t=1796975421; x=1797580221;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
-        b=mL1k4EsnYMQ50L09gwnBPCVwYCrGybe+VdQxvvmcF7hX4dtPgFH/gYH8IsumdQ7FUX
-         WYe9zk5gXbO+26Hl5YXmFXnsm6hPYd61ldSu5c+b5de3D/14mPhAekKccyfSTeaX773a
-         Zbm9n90lTOWr3KCbPFY2p6LtCEsl95PDTBuDLePGKip8M+8dwdALUgIwwogDZlAs9Ov7
-         +u24drdOlT9jF0QOCSyIClm7aNpbWGKmKeCIoFVjHP3Vh0Sk3xVGQ0YnqALCLDpfBcCM
-         6SUWVnwWPjc8WUgU5aTU//N9k5k6wp7rHpSdUQwhGiAjtnisfvDh/+peqoC7F7/7YLv+
-         QCrA==
-X-Gm-Message-State: APuU4Z+yZmS1GlNHWpmJgHSKDo+bNF4CYpQAcE1DWzrRrI1dHiL9E6fJ
-	gY7HVMEuQZrS3K/NXet7uJtSM2olCrsm5nF2VWZOfJN4qCQsTGV791RgT4Fi5vuwWOyQAnLRzjX
-	WN0Xq0blbL9UNijZgtnQ1qqZJVLXDXLU=
-X-Gm-Gg: AZFdTZdkrydgI4Z7FCCl3IRRVsGPwrBmc9PhROXcANtKw7TI2i9pUTYhwKDgnuNunFb
-	eYdjd1cbEdZb7jrMp8VbhPepTGfZGjsLwuTBE2xyv7kq+wajZOghijZuuLT5IZnj6FtJxpp/eh2
-	5oxBX3gmfA0H7wFnyx3TNhUIV/hAScVhcpN8Ot5PQDpE2dGEKbQ+s4Qxn+NpzwL8e+qyDIbu/GL
-	zvNtNxKqp8WAyxD9ibUNbGK+x3RFO4Q6N2VI/NZteay60O/ToPNKZ/l7qtSVbvxl8F+FgUA72Xe
-	YO+QwI7zZEcrGpU3rvgCClUMeMXTKOgmHxhu6JQbCfooYzBkuDWw/jIDD6JggL8biQtaMrdcflo
-	40+zIPzr78LHTsREIASHPFqOkqcW5gmy995Km72QeJ/+q1uQnMHdwS0Ws/vKpasN13ZLg2UCdGY
-	e3r76Ehcr+D3c23dFmdHMz937QooWKw84H9BagIN3kBNuobr3uc34Z
-X-Received: by 2002:a05:6820:162a:b0:71b:e442:ad56 with SMTP id
- 006d021491bc7-71c4cf4fa18mr1331655eaf.55.1796975190421; Thu, 10 Dec 2026
- 23:46:30 -0800 (PST)
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        b=2taR0a1KB36dlO6zX+Xos434T1LN6p9gHeBEI2jBlz243WU+1zqZAPie0BCZpwu31c
+         eycU8PlzV1ELX8+SrtSgpAw3wMRZcPPyKupIsNSfeSrYE4dfEM7nR9TN2D82K+Q93xcr
+         dweYQppJtc7Bu7AbNqkNYtN4lNaHAr1Zexf32E0wyFGQhylj33JHF5GeYETutur83TAO
+         wGwBaZT1osy7ie9YWisJ8cSsMk2rLpTUFP8Nq9+YuDU+6ahO+FknuXFd8vfB0wm4S+QZ
+         09cFx7ByhswAYoJUT5k0u+yP1femUzZouxSUrhVfV38oLiGuLveXUiMjKQo+EezWiK+I
+         Xepw==
+X-Forwarded-Encrypted: i=1; AL+hErEN0GxxL8lqfFsu2IMYrmsSsKUVCQm+OTPFNgrmfZ1RiMfF7M5qdh4VbS4hZNmareJDGt0KSa2vu6s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rB8Qy1It4LYky4fdVMa30xUSxwAZUm2zWeIgqdN+pzRt4kt1o
+	rQVA9SJE7hBDTJYYb9igCtQxFBpJEn4DIAnG46mo9M7acfmo2uAMBjGBtzmkqRbJsEUW/6E+D7h
+	v0TClHE4gACRW/i9IFmewbw1SsWSB9vq0D0RW
+X-Gm-Gg: AZFdTZfER/15wRRu6gqDnlDCc21VL6Rffwnv5kwLMW4XC7ADznxVVyU0W6POi6xAJrp
+	TtwxnI5r30JUB0zt+1PYnKnGGC7NmVK9BM8WhQnjxAS+Gy5ccitAGaNio+td8jH0p7X3PeAj8Rl
+	c2KV9oqTr4jThYzsOJ5tcKdPERNb1EY6MpIWZ+OePNAKgFJslzIho5b4hWVPos+7a07FXyQVFV0
+	NGIaqx8O9Gkc+xS3kNKvhVUhmoVw9HsGjLKZvvp/v30bFDN/u0E8vv97hJTKEG62WTPrwbvJ5LS
+	ib2EjjNoWQLaeVykkQY6Ft/AADnAczQrVUkNiiVO3J5rssmgCXhqphJvKa6+9cvQ2ncDt6dEQMC
+	vRA2M8Q4oM3Ly5GwiEYvobOlkXPdSkpXhKpoH9UQ2sgznWDsgTKyR2YR6
+X-Received: by 2002:a05:6871:54b:b0:4fa:7a88:27b2 with SMTP id
+ 586e51a60fabf-4fac61055d0mr1596544fac.60.1796975421412; Thu, 10 Dec 2026
+ 23:50:21 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 02:50:19 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 01:49:38 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,23 +105,54 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Thu, 10 Dec 2026 23:46:19 -0800
-X-Gm-Features: Aa3M54rCcL2OsCbleTPJWjVZHAkOBzKsUTJqr_ImsoNduHrYyH3G9XkTFUKgTKg
-Message-ID: <CAGEkeHdCjUngk8mc9uTkux4y=xWVs-hM2c936M-Qo94kX7kBPw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] usb: gadget: configfs: fix ext_prop race with composite_setup()
-To: dreams200260@gmail.com, gregkh@linuxfoundation.org, nkapron@google.com
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+From: Antoine Leung <leungantoine@gmail.com>
+Date: Fri, 11 Dec 2026 02:50:19 -0500
+X-Gm-Features: Aa3M54r6bGqjFcBebniNUfRFxi-gfXWAPktXa3Ao6osLA0Yom8P8ebB_6-Bdssg
+Message-ID: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
+Subject: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on 6.18.67
+To: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 29 Nov 2026 22:25:08 +0900, Jaegyun Lee <dreams200260@gmail.com> wrote:
-> composite_setup() answers the Microsoft OS 1.0 Extended Properties
-> vendor request (bRequest = os_desc b_vendor_code, wIndex 5) by walking
-> desc->ext_prop and copying each ext_prop->name/data into the ep0
-> buffer (fill_ext_prop()). It runs from the UDC's interrupt/softirq
-> path with only gi->spinlock held (configfs_composite_setup()).
->
-> [...]
+Hi,
 
-Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
+A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
+internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
+on the same machine.
+
+  BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
+  USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
+  Subsystem     Sony [104d:90b6]
+
+Both LTS boot entries used systemd-boot, separate kernel and initramfs
+images, and the same kernel arguments. Both initramfs images were built
+without the mkinitcpio kms hook. The trace arguments were
+
+  ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
+
+On 6.18.67 the screen stopped at these lines, before mounting root.
+
+  [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
+  [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
+
+On 6.18.65 the saved kernel log shows the same PCI fixup returning and
+xHCI registering its buses. The machine then reaches login.
+
+  [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
+  [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
+after 103361 usecs
+  [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
+bus number 2
+
+Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
+Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
+
+The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
+assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
+7.3.7 as 2d181665cbb9. The evidence so far is from the released Arch
+kernels. A single-commit revert would help confirm the cause.
+
+#regzbot introduced: v6.18.65..v6.18.67
+
+Thanks,
+Antoine
