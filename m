@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796988613;
-	b=WDnBMxMpjqFHqxcfqqZ01yFXyyinUWfYbkRRfzTb0UwdBvQWLdOCBW+0U+MympiuSoSg
-	 6oDFQs7to1w+WjeiLO4p1SMFNO5h+JWkplSrFzOP3uyd9AlVYjauJH4oir0FeC5NuV7tD
-	 sNXjTLVdlrpsGuF4hSSLpu2P+HzOG+YFMu6lWt3/8i0f2G2ypWLkw/a+EX+DV23L3phAW
-	 Y71C/2nLyrM7jVasFqd78av3QaR3Llpr8NYIOkA26cH3Jd+NJbB1eVuITMR7GQCYHDV1K
-	 AJzMDz1OAhEwK6b5bjZL9A7yOMYKeW1MrkAGvCCQDFH6pMs0ZVGBk58rpIrlE4FkuHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988613;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796990267;
+	b=euCJ6vZ0b98a18Q5n4rlPEZwfEeoJdP/bA0Ys8oMIre8uiXCgrYuG5LFxY3SV9HJC8Rh
+	 WvAFxUuGun+oL5UVPX/r+GUcgk42O0EhuhPmrlMAwmPOyOOfKSxryg1q+6u/A9uD+t1Pi
+	 F/T8JiiHlGzzyBBcPkscxFvOA4Jw63tIKV/PJT93OxMh2ugKWUEWn0LFjjKwCxoZGTUae
+	 DXmg0PUv7l2WyLJLYgem+Acyg8nVJnn9Gf3t2kR+lqmW4zcZedN0ZvPz4UgV+eCbpVMs9
+	 7az/zjWXEuMYCwWd7t7ASwzlMd4ZNUbCenG+Mb4m1G8L/U2qfKKQZd5WmyiY4RRnMwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=DXA6mW/OOcOdSA9dBdV8jHgDyigsbEM7L/FH1TedVh0=;
-	b=M141CdBvPFgicrHZygym8EVyzlyeY5nXIDKohoYgFeRsGci9WDDH2OrHL//GseY8DUbI
-	 1jEmv3I8X0bhCzwTSiIId77F7gw8zztKJdNHnYhQHTc8cMEcIFdviqYViYcuKOsfxRsA2
-	 7qyOd3Guc27so2RSyMDToeg94EOIbQ/dFcA+Ep0UerOFulpVZQeR1jZ13q71yFz/KBXMk
-	 XqKzPM3lJIU7EiDspAjEstlKZfaV33qxnz1GRHfts43+0tHPoSG5pFPwc60KWzoNG7Nnq
-	 302cecmdzPS9seerh5NE9Q2wXT0Z8TJMQLGEWpWPXfgVqtVi97N5eZRa2Y5UmHmmVPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gmawFlnqpTuVdKzP9/T5knmzmgyx7EfyYwNhP+x3n2A=;
+	b=LhCPJL1SdfyE07CHwl2Fvm0J7M+ZblwyPjRl8W9PILJkPrMwAC93bHla0dEN0pmlpXlZ
+	 d+Mqa8JPDlsLvEIs3P/MtX3tbRr5N4eoXF9/MHVFNZ092i5oDTEsPUKhTpXdusnsA50k6
+	 TdenwaIKVTPmiHQQ+2eO2S7fN0ZQAmcIbUJ/egV4z72gMP3Ag3AcDogtPFrR04CST7+Ud
+	 fYdRENVtK85qkDr9H8Q3OqoVaqHlIfW1ftWd/x/EK3UKF2UJu+43T7PoGUpCHAi7FqBu3
+	 vpeYKOqLju4zi6FEqPgAXFZQSfMeqHd4Fp5ikPBzVlk4cnr4ye7XNENreW8nSEiCRgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Tg61j8p/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.132
-Received: from mail-oo2-f4.google.com (mail-oo2-f4.google.com [74.125.231.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+KqMPiH;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C015F606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 11:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C015F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65032606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 11:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65032606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tg61j8p/
-Received: by mail-oo2-f4.google.com with SMTP id 006d021491bc7-70399d7f076so332781eaf.1
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 03:30:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796988612; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qqMVfsXORdQIawJCA5hkuBXgGbv3OXgUnBoXJ9dlOIcmz0P29WShJo7U9qvc5QyX/W
-         ddn62hKLxa486kULg2pE67WEIqyPw9DXS3rds+p9DTNlhCJlfiCcpmF6mfslUYfBiERO
-         iKmcnVdk8vtERma1Xky5t7JgM3WNBDSp6McuytTeqttaL+3y14JoWHr9tPqS6TkWszN4
-         7B1x+DPRgCZCmUadRMJB0rAleZOj1TVdLeUifoI6prm6rAgGvnc1p3nS8JFIwwDEgBrC
-         8wwvfjUhKwcZNsvJbXAkt8fOI7fw42GOockYVpo2NuWFVlxb1YGJGDD7QG5hBQJrmWfP
-         6onw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=DXA6mW/OOcOdSA9dBdV8jHgDyigsbEM7L/FH1TedVh0=;
-        fh=NuWCAk0Us0N1WoKmJMurQ3BfFqlAZpblGedcw6Ld5ZQ=;
-        b=Hum25c6kdscrU4PwBBtOUttgfz4TVvAlGLZXtHnsLa+SOeTh7baGDVpZa+TReC7leD
-         pdyWXHKHXszEicDq1RcLZzOQJjBn0ePASjUgbLLsimaPaf9T91asm16cK01/yRWqzoFJ
-         ja4AAblwHrOtY0JhNQGjUECmP1SQWs6Um0b95ukbVOlN8gz6DBkqWsr09v9+vP/YuvPF
-         RiGtELyPFl+pPHpWcZRBoz5OhjGS6S22NI60PfpK968TdaKFIaeLdzR02odOiOymOEY+
-         la/uNDIeOeHfGV/db3I88onpyzB20Je4/b16IztpG+sQZXPKfYfCrKLmPPnMeRr9jav8
-         3t8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+KqMPiH
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f47db694b9so2431325ad.0
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 03:57:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796988612; x=1797593412; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DXA6mW/OOcOdSA9dBdV8jHgDyigsbEM7L/FH1TedVh0=;
-        b=Tg61j8p/IidON7D543LMglQtiH/bFuF09l8hYzc88llnQzfrbflCgkfVabzBbzigu+
-         Ze3tTCT4LjYH78J5+Ce3I530IAuG0PHYYHgYLNXvyD+71VAlSYhsia/48vJxIAR7J0p8
-         8552brqrmbcnnKFex/CHr0xM4OxERmvALY6hrvn5S8epGhOQzKoEq7zPFUNHBPO6FCby
-         Ar2It7rwvsgOQGI1LisQLDLFdp8FraU6MiFqgtscq3003oaj2kEQ5jzDUYMoJRzjGfUI
-         hXD9nmUYOYuI3xrbH+yVlQBbrBGR16hT2UDhidatnsj6dEezlbxVmfWcZPfD7pmTNpTa
-         8wNA==
+        d=gmail.com; s=20260707; t=1796990266; x=1797595066; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gmawFlnqpTuVdKzP9/T5knmzmgyx7EfyYwNhP+x3n2A=;
+        b=S+KqMPiHwQJR7B7qCGtLpiZZSh4tBpOwPJxG5yC2ZpIE0L4Z/GsouR9hVZaGDt+6zb
+         H1MIa/xwRMKCdRqeRBx1L5BPhGzGis+YlmeZSvPL2Nx91bXHB0GDBy4EA1IewUkVfr0J
+         J48xL+V15uRLDOcVvUZGcH2yWNdM92ZT0YoTfGYlM7tsUZjd7v5hhB09WOMZn4YEhNGn
+         oEzjlRY9FnBsUP1ThbXw3Q2gxe0nkGrSaRv3H82b8817qb7C/nk87IjZlRpGvDOZqVIQ
+         YJoGhS7jKg6kGEuQsgrY//PfVmGqQt1f18Ap3WvqSvdk+QiXlh7PYR7uut1/LD4d50S0
+         SzCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988612; x=1797593412;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DXA6mW/OOcOdSA9dBdV8jHgDyigsbEM7L/FH1TedVh0=;
-        b=2gNRtfnx2iznbRkOY940E6vIcUH8iOVx9PKZrdQNamvYBsShbK7+YhscoB2D9E38KX
-         QNtK+vkztqjYlzpzewdAqRDO0l4ct2hw1tTiPEuHuG0TSgXlDt6NN8Osp13boTCOG0ou
-         vck7jlMZYKF8ls+zSyzdG0tFk321+jt46HsSxs+/3YhE0zT9U0yXDHBaPx5VsuqOrZC8
-         RcBr6y11A+RaUvjyaI/FUbt7utFQuA0Ny0Zl4R/5fZ6V/36o/Cd+4RVN6dN69JjEcTh3
-         x4XD50+BqRn3O7hVtRLLA4h5rYT3MDEwBSKY1OOgURtCRc8olNeKJuzZD/Oy0Z3VPCIm
-         27AA==
-X-Forwarded-Encrypted: i=1; AL+hErFonOZYCrfp3gWduI0iPrARHgv+SARUY2yArgL4hePgsM18fE5nYJIQX2yR5p22OpgB81HAgHu0C6I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/M5+JFHebAqg62qLKmODpY5uqNN56I38zwksI4hTmQC769Bxcf
-	PGc+xhRwC4SAeTJ73a6/4JqbkB5n0pO8MTyh8sBwvY9ge7Zow0nW5UpExV4GuinThv+8ia+ay5L
-	wOJWhT3mYk7xYoDncIQlCemGbMcjlQqk=
-X-Gm-Gg: AZFdTZfb4zt/gvWalujRRVODRuhzVenapupZs8XwfS2GRhHnjYFyJ2dtDJCIuIiWxA9
-	E+Kne3kSDN0RzSkeSBdsEZklTbF/wWgChB+lxT0t5gVSsdAaVe50q2mOlcVH+qieqiKMt1sOXW/
-	PXpBXOAZ7/RoFFB+yKPcQ42N9D29jRqrNqMf3Mu+WGAv4XacYmNBev/I+jUBH/JgA5O6YmCGtXM
-	lIMKHmCCUNSqbtpbHGvxNaA9VYjKvJy28IdyFA4Fh3lz+l/GVXlpZ9cgnILbsLojBOmpKfFMTmy
-	VRNJduj+fOQEouqgYThTDpXQOZCHT/HNc+i7x1d1v6Oa6qrjR0Syh54nQOjM1mepFSLIyFjYj1d
-	gIy10hGVzytSrsa34qmonwmwZCo64rf6YTN5+cSgANdDWEyZjLBPnEEPBwIyaYTIP8w1kvuBd20
-	SR/reL02H3/afp+o2TjD7uMfw04bIDuVreKSdcOHhVCGAsvY843sEVn7pwyD576eRcAnPbmIW+f
-	Q==
-X-Received: by 2002:a05:6820:1388:b0:71a:e645:ddc3 with SMTP id
- 006d021491bc7-71c4cf27001mr1617505eaf.34.1796988611240; Fri, 11 Dec 2026
- 03:30:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796990266; x=1797595066;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gmawFlnqpTuVdKzP9/T5knmzmgyx7EfyYwNhP+x3n2A=;
+        b=D33eZC+3NKiTgX1e2V55CqYh4WeNOEup8jvjcgicdHiTP9bB9F7yoC6IDWeAJ8xHLy
+         b03x+E1i7+rIMdLGfHE0PqmXx992dzql7Z59S3tXFFAswdvkjjdnn3dicjVYebr/f01y
+         vhU3KMgIQFY9R3at3CEziN9nvHMBZ2dJMpQIO8bmbF9v6P0IzCXhQ7CZnpZAMMagvnJC
+         mEQKJiZIUKYGYNkJNwSf5PTfuHilUirgM66JfQttBys9ALbqtNrbztkMw2HNjmVVeiq9
+         nic9oI34+L+Lv9figRRx0ZWApuE5nfGhOQjWm++cLoM73MGdmBlRUCUyfhhMbLxEGzcr
+         98Yw==
+X-Forwarded-Encrypted: i=1; AL+hErF3a5CcE8PmwYUnRXSVDY/hqARPW51P6sz9ew8yXPBVKO0hbhmMSAruyFmgFpx2m0kmPTWnJkJ0Qxo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cGRreQn2yVU05IlhVHAiUPLW2i0/j8i6dWxi5vg2mJgulZF+x
+	yCN//I1JVbLjuCHjQ7TREf0eOfeU5AQ6DZLJ3xpnhBlKRpdkK4UHRks8
+X-Gm-Gg: AZFdTZdjZxLMPGlJYL5kMq3pZ16SURS3MK2O4lywpH38LTY+svKYgM0pH5jfAIRrsFh
+	BXoSwRay/iAG3/nvGRgBi7aiy9qQe/O/Krq7EQ+J9BVLRq9w9IA0JIVa0pAMPaDd79Emx0R4oWp
+	DssUD5RkA0zVJnMlh57ROX0opdCL2yXgOqeTHX3/3m06FG4hMhg721JPCHNq7gWtpjeYmO1PexW
+	TfUXmlGnUe/n89HaYdXQT8q3Yy4+rU0JFZYfjQa7i9HQTgAQv3Z4KVmYljvh83Lc2XpeLgIoqwP
+	ly3ZgfbGa3VB5qfychmxMgRSaiaUcn4Xjd04FpChXNhT7UxV11niTDnOZ+hoSwCf2NziAKhH7oD
+	wW/PvYv9UCOEHbOVrscIpVOip3T4KWFdiqJWFkPZSgtlNKvk2qpl+txucBhMtwIIZ84TF0zBGXz
+	krcbvIJHt49MTEeXX3U5hdGU9oTx5IlToT7vQlzf2SvnjFM1HNcTeIJmVmR22rpJDwE1mkf2M8a
+	LD4RMQA5KQ/8D1ZUVQBUQS49TbAso1gXA/44hlDfvvmimr5U06w4MuDPQSxWlMAjlHs5V/S+io3
+	h316gRoP2prBSoxMsDQcGMNGuZXjCBlot+X9/OJ9nw1K3sb/12/mTI5h3DbjJ6r9wtUbnAvv/Wk
+	bhsDVAtB5eXYEacP0ynfItTpzaX8zR39s2oxMyi7b
+X-Received: by 2002:a05:6a21:9197:b0:3dd:a196:309d with SMTP id adf61e73a8af0-41f32c8e2damr2286404637.77.1796990265653;
+        Fri, 11 Dec 2026 03:57:45 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c72732sm1425027a12.15.2026.12.11.03.57.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:57:45 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Piyus Kedia <piyus@iiitd.ac.in>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	stable@kernel.org
+Subject: [PATCH] usb: gadget: configfs: fix length of ext_prop data written before the type
+Date: Fri, 11 Dec 2026 11:56:36 +0000
+Message-ID: <20261211115636.3076-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,29 +99,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 11 Dec 2026 03:30:00 -0800
-X-Gm-Features: Aa3M54rmI9IVD1KO21eUj-jTaDWcBN0XZ1LF40eUUg697xC4yDcBe8fRN_vQpKo
-Message-ID: <CAGEkeHfZ7EoR2OthXHDk73Y-stduXgpwW6w_6J-xRzNh4dFCxg@mail.gmail.com>
-Subject: Re: [PATCH] usb: gadget: configfs: treat UNICODE_MULTI properties as Unicode
-To: piyus@iiitd.ac.in
-Cc: nkapron@google.com, gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kapil@presceralabs.ai, andrzejtp2010@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 12:53:52 +0530, Piyus Kedia <piyus@iiitd.ac.in> wrote:
-> ext_prop_data_store() keeps the data_len of a Unicode extended property
-> (types 1, 2 and 6) in UTF-16 bytes, twice the stored string plus a NUL,
-> and ext_prop_type_store() doubles or halves data_len when the type
-> changes between those and the binary types 3, 4 and 5.  Type 7,
-> USB_EXT_PROP_UNICODE_MULTI, is accepted but is in neither group: after
-> type 1 -> 7 the doubled length stays, and ext_prop_data_show() copies
-> that many bytes from a buffer about half that size.  Writing type 3,
-> 64 bytes of data, type 1 and type 7, then reading data:
->
-> [...]
+A new extended property starts with type 0.  If its data is written
+before its type, ext_prop_data_store() stores the length of the string
+in data_len, and ext_prop_type_store() then sets a Unicode type without
+converting it.  ext_prop_data_show() and fill_ext_prop() take data_len
+as the UTF-16 length, so a 64-byte value reads back as 32 bytes and the
+host gets only 31 characters of it.
 
-Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
+Convert data_len when a property with data leaves type 0 for a Unicode
+type, the same way ext_prop_data_store() does for data written after
+the type.
 
-Thanks,
-Hungyu
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
+Cc: stable@kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+This applies on top of:
+https://lore.kernel.org/linux-usb/20261208072352.3800545-1-piyus@iiitd.ac.in/
+
+ drivers/usb/gadget/configfs.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index 97192de3daf8..68c49a72e57f 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1318,6 +1318,9 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 	    ext_prop->type == USB_EXT_PROP_BE32) &&
+ 	    ext_prop_type_is_unicode(type))
+ 		ext_prop->data_len <<= 1;
++	else if (ext_prop->type == USB_EXT_PROP_RESERVED && ext_prop->data &&
++		 ext_prop_type_is_unicode(type))
++		ext_prop->data_len = (ext_prop->data_len << 1) + 2;
+ 	else if (ext_prop_type_is_unicode(ext_prop->type) &&
+ 		 (type == USB_EXT_PROP_BINARY ||
+ 		  type == USB_EXT_PROP_LE32 ||
+
+base-commit: 52ed49975815071fae9252f84c7263256e6e692e
+prerequisite-patch-id: 62f8c8a6bc938f3d8bf5392a063304c8509228d8
+-- 
+2.43.0
+
