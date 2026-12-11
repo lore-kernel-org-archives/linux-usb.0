@@ -1,41 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001998;
-	b=38UJlKL4rQ6SpcZMmrDLl8guhEtUxddfcHdSchmANNVBwcHE4GUPdFIG6WgMcTpUfUoW
-	 QPHBmxv2lquE6QzeYtMcOYNTvtQfgbiHoag9qg9MRbp+CB+t9mBVrEYfcx/ronK5U6DFx
-	 9TVjsTLgnb1SewpfvbRzl689YAOJ/3lPB+uJtzZ5K3tZ0nAtFZcJXCB6J0AGrX1dD6gvj
-	 911qgHraS7NKjeamdZy10zWQ3gNFqCMH96iWwvyl5ZR9URC6lHnG6yIbLkPnl0qKw1zeR
-	 n286/6N4PT5lZLTR9sN/N4PnT2t9ZSZgncD7YyIwL71a6EcVwg+nnS5QULpgMw1QVmg==
+	t=1797002286;
+	b=rvMWDy+fC3RnnxuEsY63aNJYmJBgvjsrGozCtFEJMOxRLHAqbOCf16z2jjyHCV3Eb/5U
+	 j1kT4+yzvBLxzrREPWOtkS92qBAkwA5WDfJz6khV+sIexTa1Rc2BFiOx+TiEXWo9+4nvA
+	 DDkaQSTNYN0gISmyaqUjXjmbAokFvCi5K4Si3oFQG+Vs+QIAE3OUut5MklSA6ffOn1i54
+	 NGPfiunnL911w0kRQU6eZZz5FozhXmlMhCRFyIjnNCSdogKJLDairyBH8HLZo4jkaTDNk
+	 ZSzYArlDgBZQ5yTVKnFckZImPMCiNqJ0JKuiMqlNVO+yuu5GVW3eu1B0uvjtxPg8Leg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001998;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status;
-	bh=hXRJAi1Z+wdDvPZX6yzsnvjy8cWFNtb/TKmNw4u1MUU=;
-	b=IvJyL83aDyIwrxI8Lg3Ar3EwnrvHugeJvi1FgzWLi5YTdywohKbDRxLiE6rYnHNTJ5Q8
-	 dttmTvJKXfoQPUrrra7UdXL1y73SMDa8+K5O9+keGDfwzV/hzFOZvm3iRx/WTvEgEdeO7
-	 huEgi6ULTCkBlo+YGEegXIPZSGYMHSwjGlKPAt54hGSWz4Ww5kP+WgcxK1/NahX/NHdms
-	 NMoR+5+U5l5IgQWvJ2vG+KDjqdOJH3XpHbpnWTWyBVy+xqJTHE3DKKRsNST9dpMTSMuaY
-	 O8rhNKT/7T4VKT4JrNP9C8GZVf1WM6IfaIAdZBUx7xPFm2DupQvMHRiNxsDXX0Rc+tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002286;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IVJlENzHE/jBzPPYX/10GaKOn9y3djdlrprBNQEwXa0=;
+	b=bM7dkBqTT5HzVvCO4lOlBpM38mLGJf7TrX9vjEm3jEZ2xfRxzHMCtiwvtRbvT9zipmM3
+	 NtSKYIhJsSmXTFeVSy99uSB9Z40V36PzddTzjpm4vlHE1npKSD2vEJOsT1TE8n84Qp7WM
+	 DCKrVEWZyO09FN+sdBGQ1rWTHrJhMKj2bp6GO/T84WSbWuufYB8B9FZdQKrKT0fEmXykh
+	 CiAYjlXF8S0VDRAb5ogyC5dGwFxakQtXPqaqVDzeB/chbaILZ92qfRa++vtuW1yWwzVGQ
+	 QArlcw1f9CZI+qqNu7vM3evwDsW8J2O/DJE0P2LQoue8h4MEcXx4AuIIFfpXhEyh8aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=autochips.com;
-	spf=pass smtp.mailfrom=autochips.com;
-	arc=none smtp.remote-ip=45.254.49.240
-Received: from mail-m49240.qiye.163.com (mail-m49240.qiye.163.com [45.254.49.240])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6Ifs68F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F9A606A31A
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 15:13:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
-Received: from [172.25.88.24] (unknown [223.244.89.246])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709ef2e68;
-	Fri, 11 Dec 2026 23:13:07 +0800 (GMT+08:00)
-Message-ID: <2be7908c-064d-4f6d-b4f4-71fde65a69f7@autochips.com>
-Date: Fri, 11 Dec 2026 23:13:06 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBF1606A31A
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 15:18:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6Ifs68F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55B031F01562;
+	Fri, 11 Dec 2026 15:18:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797002286;
+	bh=IVJlENzHE/jBzPPYX/10GaKOn9y3djdlrprBNQEwXa0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=c6Ifs68FCNBcZblqqUdn5iMiDEWSlR3KLPVP3tqS15Ydlii1GvrsG4B7CyH430488
+	 4lTo75wAC3VipLKQXl8UhIKLScaS9XSpdz9CHguDSHNKz+mHSYExkohZqSJNzVWsoR
+	 Bo3SaV3t7ut6BAUdTnOaQa8y0FJbqWYXqKiXHhTHgw5Imtvd/Y9E3iK612Nk6Olvjr
+	 Y1fuOUfPOFDYj1vFXPLTFIcQW4HZNxmctPlqoPB5mVL9UdHzzpeTW5SG6pR8hXcVz/
+	 bIynsDC5yIO8ONDDBD2oM9I4/H5+kzfyasdoGy2I4pH4qS0VK+7uNIH3A2GX+6N6Om
+	 Yd8zFXW1Q3IEA==
+Message-ID: <sashiko-outbox-263804@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
+ remove
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?SXbDoW4gRXplcXVpZWwgUm9kcmlndWV6?= <ivanrwcm25@gmail.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -45,64 +61,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: cdns3: restore fast OTG timings on power-lost
- resume
-To: Pawel Laszczak <pawell@cadence.com>, Peter Chen <peter.chen@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Roger Quadros <rogerq@kernel.org>, Frank Li <frank.li@nxp.com>,
- "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
-References: <20261209054708.1878244-1-yongchao.wu@autochips.com>
- <LV5PR07MB1135427BAFB316C8D1D92046CDD532@LV5PR07MB11354.namprd07.prod.outlook.com>
-Content-Language: en-US
-From: Yongchao Wu <yongchao.wu@autochips.com>
-In-Reply-To: <LV5PR07MB1135427BAFB316C8D1D92046CDD532@LV5PR07MB11354.namprd07.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa265aa447d03a8kunm6433ff0a1faf1a
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkZVh0YHx5CSB4ZSUhNTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
-	tJT09PSFVKS0tVSkJLS1kG
+Date: Fri, 11 Dec 2026 15:18:05 +0000
 
-On 12/11/2026 1:20 PM, Pawel Laszczak wrote:
->>
->> cdns_drd_init() sets OTG_CFG_FAST_SIMS (OTG simulate bit 0) on CDNS3
->> v0/v1, which reduces OTG timings, and cdns_power_is_lost() uses the same
->> bit as a power-loss marker. After power loss the bit is never set again,
->> so role switching becomes slow and every later resume is treated as
->> power-lost.
->>
->> Set the bit again in cdns_resume() when power loss is detected, to keep
->> the controller in the same state as after cdns_drd_init(). Clear it if
->> recovery fails, so the next resume still detects the power loss.
->>
->> Fixes: 2cf2581cd229 ("usb: cdns3: add power lost support for system
->> resume")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
-> 
-> Acked-by: Pawel Laszczak <pawell@cadence.com>
-> 
-> Looks reasonable to me. I haven't tested this on hardware myself, so
-> please make sure it has been tested on the target platform.
-> 
-> Thanks,
-> Pawel
-> 
-Hi Pawel,
+> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+> handler is gone, so a late notify uses freed memory. Removing the
+> handler first does not work: ucsi_unregister() waits for command
+> completions that only the handler signals.
+>=20
+> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
+> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
+> before the wait returns, so a cleared connector-change bit comes
+> back. quiescing is private to this driver. init does not write it.
+>=20
+> remove() sets the flag under notify_lock and drops the lock before
+> ucsi_unregister(). The handler stays up: completions still run, and
+> the connector number is masked off so ucsi_connector_change() is not
+> reached. The handler is removed next, which flushes kacpi_notify_wq,
+> and only then is the instance destroyed.
+>=20
+> notify_lock publishes the flag to a handler already running. Holding
+> it across ucsi_unregister() deadlocks: that wait is completed by the
+> handler.
+>=20
+> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
+> Cc: stable@vger.kernel.org
+> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
+> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.ed=
+u.cn/
+> Signed-off-by: Iv=C3=A1n Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-Thanks for the review and the Acked-by.
+Sashiko has reviewed this patch and found no issues.
 
-Yes, this has been verified on hardware (CDNS3 IP4020E).
-
-We ran into this while testing CarPlay, which is sensitive to
-host-to-device role switch latency. After Suspend-to-RAM (STR) resume,
-the switch time increased from ~18 ms to ~1 s. Comparing the register
-states before and after STR led us to this missing bit. With this patch
-applied, the role switch latency returns to normal (~18 ms) after
-resume.
-
-Thanks,
-Yongchao
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211150705.2915=
+536-1-ivanrwcm25@gmail.com?part=3D1
