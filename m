@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005754;
-	b=DVoGxdG6yQqVi2L8WOwigvSMW9l8gFUhm/DIpuI/5zJHPnJzFeNMySNDgLf4JnW6aLaI
-	 haIrPGooJ5VBBuWu9ka70KucNjpn0NJOMOhr2xT7SI920pFXpnz7xcFUMYBRXBPvSXdVr
-	 imCfTKlto1alwsUfjdlfo8dWJYPvHIU8VGVpzmyFzPmnnexc7wEfT6SJQ22kNIoiLPd6u
-	 8PYR7weoadSPhFkvPMpgncMqQB/BLb993kiZmlCuH8QYqLeB+OOsFFgdcb3iwUckZfABZ
-	 XXMlHTBbBULISe2lPixje6hkXA0pNMQfuUUFP/YnjFyRLl6rZ4IH68XzDf/2/Sv7X3g==
+	t=1797005779;
+	b=wSvS3RVye0ujYzGxT3KrYymFgBU7773YlacTl96908+T96FG/DIdzRZDvT9GcLSI3Air
+	 mYGtS1i8Yhf3q3JsZxZs9hJk++rNfDlgvwEJizuwpVaGpJh3PSyfIab98hIdMjnPpDcB8
+	 q2GK2i7NUR1zu3gKAtbvVOWfMFvvEB51QrpT3ffwSLBqLX1u10Yd7dyHEG55p6cSUakmy
+	 tn1DMIB25o550OnmXveY2LeT6il93rdMEf+5W7JaxR7kuYNJBO6Zi/VYS0+Dw9age9zxM
+	 pDLfTLmkUSYjkzax8qCx/p3z1pGISVY9lD+eZ+hmEdtWbH8TzJcHMCsKiPyUPPgSX8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=I73+pr/8L95boXkQsgL/DgQC0diX2AT5DHPXZiWIfAs=;
-	b=DAUxF2n8UMkT/EiaeDGFyPk2eHBRGew4gqSECscIlDQjIEO6WklRPful2gKL7TgLdDEp
-	 St5QIShGGw3qOraEhXlPoX6pKk2YNGPAe0l7pi/aPMNU8Oik3wy5vV56XGgwfqwvxvwPk
-	 RSD5ky/QXXJ92fH2Y5neAipYSKxRbrxKnBmF5ugAc/6fbYhZtv7hOz4T68+I79x+Ng6Oz
-	 /1xa8LXA3BLqyBc4axx1kWvryQG7pjhD2a5uJM6I4Qpl9v6NulM15AoUcWZpvQEdxtW9r
-	 /7wuPBt6HuDWFF2XvDG7kOtoymcau7z9+oJZQLL8TBI04Qp93T2DJ42OGpzxiNp1Mjg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
+	b=tAEgJk/jt72nfUq3iMrMWwr6gf3OSSbcfrzQl1TK8LlSeqAxRR4viWuaaBW/0iaZ6MxG
+	 FO22qSqcudF4GrQWyghB2whhUcKY+HKbBJmAvyi7PdSwcTIAhV2AtKsEbBUA34vl3PoUm
+	 ttjqQzpSSTn3xYmAKP+VkOY33jRgAynGO05hRc4OqmsJIr9QLNiFEy56f1q5Bn1DNiXM3
+	 6fRQZD2xiXZlRiC05hLgUOVgXiPq9JMiWShDazgYTFPJ7Vlc67ePth7ZNcokoEsebd99y
+	 IKzlX9/N/QafcJCI5+1eXwx1Jq8DY6WGQdg1DN3vnJW2mJMzt5lvhy+xZUXA7m4oxTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZ+R7upX;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMuYFzwQ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7090606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7090606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEA606A327
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DEA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZ+R7upX
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo606374f8f.0
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:15:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMuYFzwQ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso4873975e9.0
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:16:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005752; x=1797610552; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I73+pr/8L95boXkQsgL/DgQC0diX2AT5DHPXZiWIfAs=;
-        b=bZ+R7upX5B4yx16O4nnwwMPAJ38+6H6lmH1YX48upCziOqGfuB29lYOWwYgSgyWvE+
-         PffqvOBrHSXpSv1UVLjwDICuhuPKc1J+Ix0k2MIuR9fVyyHv3t9bRjMIJGUyGoBlmLPQ
-         8aaVLA+6GCmf106TzDvY0SrvrLrAOMT0wAlQrnURuthmHEyhFAFnLKqphV/AQnjUd2yX
-         8pBJC10tX8qpOBBAA3XBBxjHIezr1rQKGS5G2mZmORkm+m9FpAjksqI975FN3yX1ZZ6Y
-         sVOqz2vN2X1gHIsFBOUG0sAPtuJWTytUkKT2zC3PbfixNvSah00PKEL5wObNePGeluv8
-         Le8Q==
+        d=gmail.com; s=20260707; t=1797005777; x=1797610577; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
+        b=lMuYFzwQg+42e87RKAtrghWQ98POBOJs7dlNl0vkeRGsoooeziBqm0N4Opvr0g0dtd
+         vIyHWKRdL+aBDXU40eyDVYKMURbDt9T2B3bg3GfgpUvF5CzcqzoNptx3VXHW87RB5LeI
+         6HZQwR1cMjz+NuRq4//AT3zIHmDyHDpLoP5svT2KIO4DRExzDgBJ9IqmfmyHP3hLPqNi
+         Tty7iU76nv+mhBavmROJVtF6gJdUOJukZfbG4rckjaG/vU9oOYrXr1hRVun2RcPRwUXy
+         GsUmsFOmc/LgZccTVysvIZd8Yh+ssgvZPe0KI3KJhv7BYfX79DnSn+vl/nMEJ3XuUm6t
+         G0FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005752; x=1797610552;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I73+pr/8L95boXkQsgL/DgQC0diX2AT5DHPXZiWIfAs=;
-        b=uhe90N8ADNPc14fR9Zv9ncpl4VAM9Sn/dVSVaNFaqM8w3kDSRhM6ZSbDmO8sqJ7VIN
-         aVmRi/xSAcVLPXKm06Qn5NMzHX+436tD8icQkc1kXK8pUXB1YQssLrObhs80/rwgjR2c
-         OL1Qq3PkO9ZkpGD9SPRGPDDj8nox1fdGZanqzqtJL7nihDIoQDKfluoue9OerWHxHHiG
-         IiAS4GrFF2gk4PKvGWApr802TsSJU0xQVvdAQVLBGdjniTFIyiFM9kdBStcQBy2nojMX
-         0FQFkeNYCalqV2DJqfxGvXqGoC5vuCP3dzcr9AwroREjbRyg9iIkyEYxe1cYxZFGFQV7
-         T2tg==
-X-Forwarded-Encrypted: i=1; AL+hErFIiAA3dWQQqf77Nttua3x0NdSWBLKwIg8vraJyqFt5QHA7qmhNTnWj0tDK5+AxWiCxdpkOtKdJ+Qw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGH31MmjKo8NP9mPwBd1LNXzDj7cJxK7GB8bt//kioMIqu6iRY5
-	aplPmZudXpUCuWPAdam5NvfYTkrXCC5Wka+lNcLn7/GrR1mqXTwO9Tft
-X-Gm-Gg: AZFdTZenVe6emZRmkoH4jW7L5wHSO57bREYRsPTo+tWPtOmHmrm8/KEj6BGxgPAmSVO
-	wnBpg5KpGVmfJG2n4/H5Zw4u5N+KsSczd/jbgYkiE/l0Lz+8T/EiQmbWRTg+ij4k0VKJUkyBuMe
-	/UDa5DWz35Cf8EmO7AT/MjBUuim3LW6u44ooDnWQIT4NZCvruq9pYED/vbysvWOiF0alP9IFcU4
-	Jbei6wHhNkcgLNsor7xjPff+/rrw2QrqUp6SgdjRW5dapP6oa/8yj/J3cp8UZMYIZMZDLS9i78s
-	DGGRNcmyQHSN0+rWC/6kKNM3R21RUcdxELJe40cZoJVaHekWXEEitythAQJUjKTPRtC3bWIRF1S
-	j7CwBKKmkRpQ0QMf/PbBsfDk6I6+c40EXaEMOwixzNRcXGGA4OGxCRm+sKiCyh9KJp2YToTTgjj
-	hNR2A2RTETuHA0S+Ic8XgBGlL2/euPuFIwAvL5dhFqnh2MrnxTXPAYngn+gOa2MKnTPymilnqrQ
-	z6ZzkyK7heVPjmzrgVQCkqOj850mrl6tLnVp9r3P0P2hOr2W9tGFc8zuCIKl09YKaFMHovZKbC/
-	c3Tf7K8f7xGfQEjZMolSp4YFruqOnjHA3veEgIcbxoxyZCO3dlBh86kQoWixsScN12/qBa/tBgN
-	7sUc5QI0tYWxZVZ2Kzg==
-X-Received: by 2002:a05:6000:2004:b0:4e2:b53c:87b9 with SMTP id ffacd0b85a97d-4e393813044mr4630208f8f.25.1797005751706;
-        Fri, 11 Dec 2026 08:15:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797005777; x=1797610577;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8Fucp5eke2hLVnaBRce/VYNXJ59Sv1ycRzYM5RLjvUg=;
+        b=dpgdOCR46d/Tj3CWfHyIBdj6A+b75oV/LX7YuclLVuOQstmf7pfMR1wENxmiNLJXkX
+         Sv1ZAr0XDUs/JJM3phfld9dNX8mTb1dTk/K0FvNHEZUfGLbkXwOafljVCbjEHoH5PTI3
+         nhTxE4MBdF92fmyZSu3SEMsDLTDVmehrIHJsMSQ1tnjye8hpX06TCDCuIjNYikXn35hv
+         HJi4JEAEGKy9FT06gH3HByl13AiWGQRSQpIqV8Y0UmX/lpFkJBac55rE7ieE6+3o+9Cv
+         lzeqI0oaUZKoZii6B2JvfeEKPyxYaDRCamQVrzOf0W+s74PVZ4iKtKfxyfA6fRaNcAL1
+         25Rg==
+X-Forwarded-Encrypted: i=1; AL+hErGUAnkIShDQtgQ1n3l2s7s5mb7EbVQtxvlce4YY3KKaLYrLsi9EZ9iZRjE9/RZ8apXBnhzBcNnlTd4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OmSVeQrLzUN11Y5MUEIXTt8qWFq7YeJk4/4WySKBJ7aPUZcBc
+	cT/jEQ5RcPK3MjxWssyYe6a2rm1286rn+xGZvPmSULIJ2GHO4/q+SnvAiNy6hWm2zXQ=
+X-Gm-Gg: AZFdTZff/7ckJS1GVb2+BajlxawRgPDiSmBb0MNyXVFIpsGKY0rnxbNVagAWWdK+4Zs
+	60Sle4Hu26gx1ieNlYlLa8d5QrTG9SzQbAHGoezhCvuV2cNIV2cVwNAbBtTVrefU4BV36PGJ5j3
+	lUT7YTeJ+kTAUWahUd3rOAt7R8rO2tOXYz5aWqiZHtDRWWQh6kqnGPC5Us7+6T7/KTDAFzMQr9G
+	P5uoH/6wRNXtwDT5ixl1n7iCesGuW7G9e66QFrG8h423qJLCWyGbVZ535kWDm1P20NLUtXrjUdh
+	0T6o7LHgPJ1+mGX19tZMZWeTkjxqIbFMVmPx7gWPSRX4scCKEpGNDBn3yPRXu2JQEB7yld4asOM
+	EB9zOwxSZWO6wYRPGKhC2xOgn1LxovdFtBkq00/XyZk4KwFGj9oJHLPC7GMccwBTotJ2ZHX7ris
+	Cw/OaOqHY4txE8v9/gaQpdi9CSsO87twFgh+VMgXPftMFRzyaMopga9ZrYbpovncLpbp3zSd9yz
+	P6sPUae/DsJjpzIGShiGvDv9JMT65DuVSJPDh1f9OZXWGR+xepekB3sfbDM3xWGpwEqMfAth6Lh
+	ArPBDh8I1dCWn4eLQ1AzwITq7fFbACzexIv5a5xCDu0kYnsOA6lCsFjBSc9nvhmd4kMuR9OZAA=
+	=
+X-Received: by 2002:a05:600c:1382:b0:4bc:2614:89bb with SMTP id 5b1f17b1804b1-4bc2c9608aemr41499995e9.17.1797005777178;
+        Fri, 11 Dec 2026 08:16:17 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3ea11bea0sm3490661f8f.5.2026.12.11.08.15.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm46153285e9.0.2026.12.11.08.16.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:15:51 -0800 (PST)
+        Fri, 11 Dec 2026 08:16:16 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
+To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Abel Vesa <abel.vesa@oss.qualcomm.com>,
 	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
 	Joonhoe Kim <26rote@gmail.com>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Jameson Thies <jthies@google.com>,
+	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] usb: typec: ucsi: glink: Handle a restart of the remote before the work runs
-Date: Fri, 11 Dec 2026 18:15:41 +0200
-Message-ID: <20261211161541.159-1-tvlad744@gmail.com>
+Subject: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Fri, 11 Dec 2026 18:16:01 +0200
+Message-ID: <20261211161608.1773-1-tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <cb307493-e82c-49b2-b351-31cb4fa23734@oss.qualcomm.com>
-References: <20261129134442.579-1-tvlad744@gmail.com> <20261129134442.579-2-tvlad744@gmail.com> <cb307493-e82c-49b2-b351-31cb4fa23734@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -111,17 +111,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 04:52:36PM +0100, Konrad Dybcio wrote:
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The GLINK interrupt is not suspended, so PMIC GLINK clients receive
+notifications while devices are suspended and can access suspended
+hardware (hit on X Elite [1], SM8850 [2] and SM8750 [3]). Commit
+c7c56b6ec077 ("soc: qcom: pmic_glink: Fix device access from worker
+during suspend") fixed altmode as a stop-gap and left queueing and
+wakeup filtering in pmic_glink for later.
 
-Hi Konrad,
+- Patch 1 clears connector state in ucsi_unregister() and serializes
+  ucsi_connector_change() with ntfy/connector updates.
+- Patch 2 disables notifications after unregistering connectors.
+- Patch 3 makes ucsi_glink handle a remote restart before register_work
+  runs.
+- Patch 4 delivers notifications and service state changes from
+  system_freezable_wq.
+- Patch 5 reports wakeup events on behalf of wakeup-enabled clients.
+- Patch 6 enables wakeup for ucsi_glink [4].
+- Patch 7 makes qcom_battmgr wakeup-capable for charger changes
+  (disabled by default).
 
-Thanks for the review and for flagging the Sashiko report earlier. I
-addressed all four Sashiko findings in v3 (ucsi_unregister() state
-reset and lock in new patches 1-2, ucsi_glink state re-read,
-ucsi_register() return check and Fixes tag in patch 3, and
-QCOM_BATTMGR_TAOYAO in patch 7). Since patch 3 changed, I did not
-carry your Reviewed-by onto it. Sending v3 now.
+Based on next-20261127. Patches 6-7 depend on 5 and patch 3 depends on
+1, so this is best merged through the Qualcomm SoC tree with USB Type-C
+acks. Not covered: client work queued right before suspend can still
+overlap device suspend. PMIC GIO [5] and RTC [6] notifications are also
+held back.
 
-Best regards,
-Vladyslav
+Overlap: Zhendong Liu sent a patch resetting connector state in
+ucsi_unregister() without a lock [7]; for ucsi_glink a concurrent
+notification raced with ucsi_unregister() in 5/5 runs with an injected
+delay without ntfy_lock and 0/5 with it. Jameson Thies's v2 [8] enables
+notifications before registering connectors; patch 1 guards both ntfy
+and ucsi->connector under ntfy_lock. Both authors are Cc'd.
+
+Tested on OnePlus Pad 3 (SM8750, 7.3-rc5 based tree): s2idle unplug 6x /
+plug 4x with no reset (vs 5/5 resets without). Simulated back-to-back
+DOWN+UP restarts on the updated patches 1-3: 5/5 + 2/2 mid-unregister
+DOWN+UP (single re-register each, ret=0, 0 errors), plus earlier 5/5 vs
+0/5 race and unregister-timeout checks for patches 1-2. Real ADSP stop
+resets the SoC on this setup with or without the series.
+
+Changes since v2:
+- New patches 1-2: reset ucsi_unregister() state under ntfy_lock and
+  disable notifications after unregistering connectors (Sashiko; prior
+  clear proposal in [9]).
+- Patch 3 (was 1): re-read pd_running and clear pd_restarted after
+  ucsi_unregister(), check ucsi_register() return, fix Fixes tag
+  (Sashiko); dropped Konrad's Reviewed-by from v2 due to these changes.
+- Patch 7 (was 5): also cover QCOM_BATTMGR_TAOYAO (Sashiko).
+- Patches 4-7: add Tested-by from Joonhoe Kim [10] (patches 4-6
+  unchanged; patch 7 unchanged for SM8550).
+- Link to v2: https://lore.kernel.org/all/20261129134442.579-1-tvlad744@gmail.com/
+- Link to RFC v1: https://lore.kernel.org/all/20261022164151.592-1-tvlad744@gmail.com/
+
+AI assistants (Claude and Gemini) helped with the analysis, patches and
+descriptions.
+
+[1] https://lore.kernel.org/all/20250205-ucsi-schedule-conn-worker-on-freezable-wq-v1-1-107d1356b77b@linaro.org/
+[2] https://lore.kernel.org/all/20261020132432.998-1-26rote@gmail.com/
+[3] https://lore.kernel.org/all/20261111090122.134-1-tvlad744@gmail.com/
+[4] https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/
+[5] https://lore.kernel.org/all/20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com/
+[6] https://lore.kernel.org/all/20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com/
+[7] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com/
+[8] https://lore.kernel.org/all/20261204012637.2469388-1-jthies@google.com/
+[9] https://lore.kernel.org/all/20260903030356.58597-1-ivanrwcm25@gmail.com/
+[10] https://lore.kernel.org/all/20261129232907.451-1-26rote@gmail.com/
+
+Vladyslav Tymoshchuk (7):
+  usb: typec: ucsi: Clear the connector state on unregister
+  usb: typec: ucsi: Disable notifications after unregistering the
+    connectors
+  usb: typec: ucsi: glink: Handle a restart of the remote before the
+    work runs
+  soc: qcom: pmic_glink: Deliver notifications from a freezable
+    workqueue
+  soc: qcom: pmic_glink: Report wakeup events on behalf of clients
+  usb: typec: ucsi: glink: Wake up the system on connector changes
+  power: supply: qcom_battmgr: Allow charger changes to wake up the
+    system
+
+ drivers/power/supply/qcom_battmgr.c |  22 +++
+ drivers/soc/qcom/pmic_glink.c       | 272 +++++++++++++++++++++++++---
+ drivers/usb/typec/ucsi/ucsi.c       |  39 ++--
+ drivers/usb/typec/ucsi/ucsi.h       |   3 +
+ drivers/usb/typec/ucsi/ucsi_glink.c |  33 +++-
+ include/linux/soc/qcom/pmic_glink.h |   2 +
+ 6 files changed, 332 insertions(+), 39 deletions(-)
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+-- 
+2.43.0
+
