@@ -1,86 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979688;
-	b=t8mCfsolsqhcL4+UmhrWYfCFqCG8jBMAxnGW3u2uUgnyxLY05UU6k65liAVN34bSFbqd
-	 OtM9hbMFipI7sJkH+E+gCnjq4P4NacazwVuWeG3hiuCJuWJeNLUidpMxp0U4Zy1c/q5vc
-	 NWq4uawsiMSMmSRFrTuHyJJ/JsMvpH1OC+IKr01kxPJPy4VCyTZLiPY0ZEefb5WulNg1Y
-	 DwkmDOHoGNRAUMK30F+VHeLd7tB7hq6mfm3WEfQLdBEk8LjtcMb5PMvrrL7jRf+Ra4xgI
-	 jhCPeLllIjmY04w54HqW0Hg9eXHUhlKwJiFTXZqCSsbtgVAcXDsI1oE0cOJRMGrGe7A==
+	t=1796979760;
+	b=CadCWXXxvgwqZsisoQJOUUaL+ZmHEjKprwYdYcKHVmO1CcUvfJ/ZhjBzLi81OUpy82o7
+	 d/j4spgkvzZ+5OcUqzkeQKd9zXgeybsy0W7ByMLY5NIR7h1Sv5PX77eCPT6t6Do56Hqwk
+	 XmFMO7tWJbqE5DsadAriXL46lOSqNIlfrnzRISl3UniQ0Q+W+zuFu3d23eBaVOHGkWOpJ
+	 JKj0+aSMkjrm9GPG8ChtL5FnBvBD59qwhkI54c32pkFLOtWZBKOxZBKK8rwqWf5iNf5Bz
+	 2hN+CK8oL9X+HveIAYM98wj1soSqwt0oO8RvxVsgK/jW6nsYTxiVFWYLXpuSFrekPeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979760;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-	b=ZV3J6ddd1pSseQiJ/IoZ76mcgIT4S4Yh5MgRMyjSRQ30UKkSsCDHDzZoJOvr1O6gYRu5
-	 s85ytNh3LsW6S257MdPMdpCSSf04oiXSILCAtCzpmEZNpnu8qaw04zxUMtIi/efvaEVCT
-	 S+vVGul/JeycD9Gkhsg9C3fg1z2yDgaS3/QUxijND/VGhevKs8SFbbJah07t+EazwYFcp
-	 vxt1WhrlhV/N7ggU1NI/zw59zY8iCKtkQCX++OOu2gGpYqcSyupLqnH7AlFUaiTHomBK1
-	 KgPwuNYNjcu6jtUHYZtaJHITPGK5nagnBgw6L89sPYQCAhULDsysgw2jyWfKSglebnA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o0YVcEUcoL/0lcWlZKlNl8QdULoNMatsfZujtLvDJUE=;
+	b=PZ8Gp/9JUfyjIOurggizQqD3EH00p9YV0OUpgrEumD7djeZHvOgGfOrvzHYv/1p3kO/P
+	 03CP7kHGowHF+5Cu6YmPz/HDc6SMO68XSUFEu7i+e+pE2CISBdPFfKVxopHmpYEmLpkzA
+	 fWyZa9HItC91RfrvNNX7JVF7fOq9sm5t4wNTqWCzuFb2x0wnnuU6/2KY9d682NFUtCUuI
+	 LMM1k1Hj8JizmQuTeVc2f981tScgV/E3SnA3csG0aoW+RWc+SBJzGQTj4ZI/fmRQNPLs1
+	 BArPM3NGIpEnAzFjpH+q/pL79nhEWFuyK4ilWPjlgVEX5UH2ryzFG+HwGC5GHrP+IMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Y+QXZhNa;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tM8Mnq2d;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA643606A685
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA643606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85455606A697
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85455606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Y+QXZhNa
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c516a574bffso120457466b.3
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:01:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tM8Mnq2d
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so5227045e9.0
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:02:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796979685; x=1797584485; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-        b=Y+QXZhNaqxDjegX/wYobmYtS7qKq4Gzjrt+jNE43OHReruSIQx33KGswUAUKdcnNYx
-         7mEiIZyX3dsGrS9OOvn1mafLJVXhrKSBkjh4hJ+WFFBhrspysFF8+gw/9PdYyRRvzpAp
-         Z2QMJiqKg9Up4Gk0MP0RJR9qcxgdGk2na1kINEevExKxngFYi+37ZK7ESFv3EhNkjeZo
-         NtqihQpqBuXFoxYfHCjgnN3aMqPOwIVptaFjG2dshQzVfe7HI2UuEwgtuN0XLFzMbsvU
-         +mOlTSRC3tNWEBTgKcnti8X6ib3N+d/RHHOC+m9mE/MCXRTMcoRM+EryQtyKTkZz2AwQ
-         QCuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979685; x=1797584485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796979759; x=1797584559; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=soo+uQeuYJ69K8Pn6RGnmCgd50sEQ15VuI+/lw00iE8=;
-        b=ODCq1COFniHu4VlAetbb4TX5bWdKd5MPDMYh2I4jHUdEWAwyfAPQdu6cTp0Z0Ctuow
-         gwOQte9NyLGTqhs+oPEBIJnGdZrrzXBTU1DIXGGS5xrKBcnerFLfLVxCp7ZGJjPl10qz
-         gsMM5gME8qfd5IGnoXO3dkEppavOmbonUuo50e13zL35U/NaKoaz0yoV4xvwGllDLbDi
-         lADGzcfDG0rRmrlqWBYrMuKsOIi7+ZlxW8D3QiER6EslY3nGKdlJ6vUW4UCDnDrhoxaR
-         Srx9dyJJVu03H2BP5GK3wW2x7LVefmYkchVLuK4pHj86uTl+zfqai3iq2GSP8epzbuUV
-         o/2w==
-X-Gm-Message-State: AB4q+uFf7u2rOHY52MmyQtHcqzusBHT8JviKkTNefaJ1K9swSpbiBdZ6
-	Egjui3egF5nn5OGTEZZZTOAEHgJLtZkWyeJhiJ3kqz+dGnolsf+lvFD1Qw/FVnAuMvk=
-X-Gm-Gg: AZFdTZcJsboScliyMKOVnSIR5DFoObG3DBcfvV83euGEAJyV+8boNuOo0Kq2fj6/Xnp
-	8ZWqOXlopGBw4UTz765mDKJj/MJPFle/A4AUIjpJ3244nH8GiImHxvgUCuQK5Cb1MOgeUhgvxu4
-	uVEX+ahxAxhjbVj+ZMucBKCfcHlE22qVCRlIkTY0GPCLfhHdovYawVFCTeWUEXuPpMYhuyrsjhj
-	8050l3HJeuUB60oLl2kDBTsL47Oj4gda5iMgXQJPrC96bgmO3mN+ktz93JTrhmsGr76eo/wG0FH
-	YvI1lHGra1Isi8iPNiOD+Jktl5XiS4S+iESBadLMaP+9WXUwvBmKIGr0WZZdEAENvSswySmGoN+
-	H1dFZjdlUBpokVu/Am8Jgv3JlxOJgHjMv9CwlzHZx29siBTr+eB/Tp+z7rbXk6dj53uHBOqN6LE
-	/51Arserk/CavDxHgyBRbEKmTJoo12NiPfrH+alelC/uryN75V7sBxDnDdZQ24D/8FImt5r/SaF
-	2X00hld8Ju5ErhrgfDLhvSkdnMwdina6an9hVcAZeAxfGZ0jp8HG8SxarIuKgzA4W58jk2+uIAE
-	QaMounBL3PaM8Gu3JjHofM8BL74iC27KSDPh9r4izaEJCM75wDomFZ6LA5NmQKh0850Edg==
-X-Received: by 2002:a17:906:9fd0:b0:c55:47e4:686f with SMTP id a640c23a62f3a-c55d10f3623mr118337366b.12.1796979685081;
-        Fri, 11 Dec 2026 01:01:25 -0800 (PST)
-Received: from ?IPV6:2001:a61:13af:5e01:a8c9:ea37:9a79:710? ([2001:a61:13af:5e01:a8c9:ea37:9a79:710])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm4365246f8f.12.2026.12.11.01.01.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:01:24 -0800 (PST)
-Message-ID: <dc60ce79-976f-49f7-8e96-288df8296b27@suse.com>
-Date: Fri, 11 Dec 2026 10:01:24 +0100
+        bh=o0YVcEUcoL/0lcWlZKlNl8QdULoNMatsfZujtLvDJUE=;
+        b=tM8Mnq2dK/gzniQBOz1Lbhl3EX/7AU/47dMQI+rVqg5Aop8R777NLD9XsodKF8Cn7S
+         dzEzvi8gy/EWu1D62QMehnbvR+Ms3pSmJqAe8IRnasKpHZsgKVrhxWL/AYdJE7GyOAc9
+         2grnA+Zj09MMHSmpHiAOUIPhy4TfOVHQVLwWFSYp8IA2bNFFYk3UvD5lHEED5MsYvXMH
+         oleB8Fv/DDe3EqpG2XfpnmX/p8O/vfy5Vo07z7Y7g3FPushw6Tisf+9s5g6AInutw8Tk
+         7uyGMUoklPUkCP5HAkTwIrzYRDlVJoU4MQxebQ1suP86dWO4OLDY5fkpH6KTOs0OUb1Y
+         i4GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979759; x=1797584559;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o0YVcEUcoL/0lcWlZKlNl8QdULoNMatsfZujtLvDJUE=;
+        b=i70mx5KGB/N3DJR4WVXCFK1AgPS4API+udmoXr8Z2zeSW3qD8IhCQ7ycoccRqZdoKX
+         ZTtMeDD8lKgwVTjCN4I7eZP8o1gGc8gV/TeiYgdQCgbAGuCmOrVXbJGInWbncrTCjfEr
+         vMn9mycnFnx5NS29jYnfSZWwobsvTa3ryWACIqBUZ+uHV82VHZ9xuT5lOYqEv71TX4OI
+         EvaqMb3ZNMl1pkT9m2r50EcfcLijYwmXKrDHOfI/r/Fyiyj6WsJPJHxZfqg7Glx6bPPb
+         GD5nEUujfu9KYyARA9Bgi2oCDrNbgqnY8TIw9CbA2d93dPKXMPWHfOwruJBGgk6UHA+1
+         vlEA==
+X-Forwarded-Encrypted: i=1; AL+hErGJW8JM4GgCPWl3nXmgXtZPGPorFoCDX8HWTiGn/7fLneJkXPyUAaszfhid/mBbyMEYyzAA3r/WuNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/p33GHDL3qDQ8m2rRrb2HgSX4NQQShg+X81ElfvbwjkX5WyJZX
+	3BSWJ39Z24W7LGHbxx8FKCnknb3cNPTFJHEbWJsMH0R73dNguj0WwOdt
+X-Gm-Gg: AZFdTZcYa6am1M+Sd+oVWspK90vZRJqxSqNbtPPNiKXf6RNdTb6S5HMAyFffuPM1BeA
+	KMmS6F31E7mOVDXgt4JgWAUyYrzmTCkJVqrA+DJP/RwpBRK8V/NuD0/tCJdLvGlf9FHMJeDCRVc
+	fOkQ2aUQ4gwZDUbCxZyquWS3hMRN5pF1GuRxM8NvIOsKc9udfjlmbNh6yTU1ghhOk2r4kbZDrOa
+	TwfrkFgGa92ZjAohr6qN5Q6Kqtx0juAFH+QzBSUcu2R6ZJNZGE7865uxPsS+ETV/Hew+8e62EKw
+	DCyKVde3hWZ1v3waAGnUaWwjrg0lm+/BRbTdwNj6emFvUcqyu4wh4g82E4H0MrcJkFcxJPIUf9A
+	jnGDzzDgOfblYBEqw4M6Jls5hmWUUQD7j3TUmZ4AoLPlHtxnPbPdzD1Jsr/JdB16aIAvmsgPZgA
+	PcOXNR1OdVxKwl8OSXm6PtPxAIr3hYklD1jnyLG/1AVrOIzrzXdbgUA68B5VMYMhDAa7iALq3yr
+	GO8+70hOPJsERIorWA+KeIZaavObWBjToBdt+71kBmRh3djMlDQ4LveSq93WqHXfqNpOm3KP4rh
+	1rfiQGKd+7Veo9Hg/sHXJeWOjKXDb57ZhwRjJyOqDTIgsjpj1ojmQ5v53yOT64JhUM2tBqw/aYE
+	XwPys0MoPfcyvplLyh++2fwrOcGAmJ5iHue2N/5bSaIs8C6enEVIJ
+X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bc27a3f11emr34156315e9.28.1796979758694;
+        Fri, 11 Dec 2026 01:02:38 -0800 (PST)
+Received: from fedora.homenet.telecomitalia.it (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm32752315e9.0.2026.12.11.01.02.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:02:38 -0800 (PST)
+From: Lorenzo Ferrari <loreferro01@gmail.com>
+To: Bin Liu <b-liu@ti.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Rajan Yadav <rajanyadav0307@gmail.com>,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: musb: mediatek: Release the usb_phy before unregistering it
+Date: Fri, 11 Dec 2026 09:54:53 +0100
+Message-ID: <20261211085453.13014-1-loreferro01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204092947.272427-1-loreferro01@gmail.com>
+References: <20261204092947.272427-1-loreferro01@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,89 +99,13 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX
- error cooldown
-To: Chinmay Singhania <chinmay.singhania@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261210164524.16269-1-chinmay.singhania@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261210164524.16269-1-chinmay.singhania@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Please ignore this one. I resent it on Dec 7 with a reworded commit
+message and no code changes, but forgot to mark it as v2. Sorry for
+the noise. The patch to consider is:
 
+https://lore.kernel.org/all/20261207152217.23218-1-loreferro01@gmail.com/
 
-On 10.12.26 17:45, Chinmay Singhania wrote:
-
-Hi,
-
-I appreciate what you are doing. But I am sorry, a few issues
-remaining. Let me comment inline.
-  
-> diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-> index 6281b18..ce81a0a 100644
-> --- a/drivers/usb/class/cdc-acm.c
-> +++ b/drivers/usb/class/cdc-acm.c
-> @@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
->   			status);
->   
->   	spin_lock_irqsave(&acm->write_lock, flags);
-> -	acm_write_done(acm, wb);
-> +	wb->use = false;
-> +	acm->transmitting--;
-> +	/*
-> +	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
-> +	 * device cannot autosuspend before acm_wakeup_work() runs.
-> +	 */
-> +	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
-> +		usb_autopm_put_interface_async(acm->control);
-
-This will either block autosuspend ...
-
->   	spin_unlock_irqrestore(&acm->write_lock, flags);
-> -	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
-> -	schedule_delayed_work(&acm->dwork, 0);
-> +	schedule_work(&acm->wakeup_work);
-> +}
-> +
-
-[..]
-
->   
-> @@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
->   
->   	spin_lock_irq(&acm->write_lock);
->   	if (PMSG_IS_AUTO(message)) {
-> -		if (acm->transmitting) {
-> +		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-
-... or this test can ever trigger.
-I like caution, but we need to be consistent.
-
->   			spin_unlock_irq(&acm->write_lock);
->   			return -EBUSY;
->   		}
-
-> @@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
->   
->   	acm_unpoison_urbs(acm);
->   
-> +	if (tty_port_initialized(&acm->port)) {
-> +		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
-> +			schedule_work(&acm->wakeup_work);
-> +	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-> +		usb_autopm_put_interface_async(acm->control);
-> +	}
-
-This would be much less complicated, if we handled just the autosuspend
-case with -EBUSY and forewent the manipulation of the PM counters.
-The race should be rare. It needs to be handled correctly, not
-efficiently.
-
-	Regards
-		Oliver
-
+Thanks,
+Lorenzo
