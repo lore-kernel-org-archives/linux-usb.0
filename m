@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981131;
-	b=vph3JP04dIyXHIOcHlgeBmSiimIOm5ipKUEknOtSIIfdXPszmWrOzhRdCIaDF2WA0coO
-	 KOPQ9SPr2NYZsg2Y0FLQ+mSMMNE1xsKBe9VCRACKH/NZ/mUWASOvbj03uSc9nkaJRT16o
-	 0/GB9Aaz9a24V3ZXV9J2ibgZY13KVBvbQoWYIBVj0e0ovHO9hBnvHbxczSyFV4zMRz9OM
-	 DFCXWP3zmllrgdGTWkCM5m9OCj7dV7mQ89dLcHDYE7YF5iVK4SJ20rsN979l6o4lL5zSh
-	 /Jx4fqGVUzVbYnOfH64jfABhK8+SbD+GFIOa3ihBOhlRTgGmN0IUY6MuFCei7yns79g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981131;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
-	b=gSfbuyP/IzYL5JgloMsUINafpcjP9GsgftFGqIvDP7hDC28ZLOx7+eafeDbIOo1bSBB1
-	 jq55ge4PW2iieLB7zev0rYER8Kac+Ant8kBgemCjOu9HrgJLbpLmE4/1JR5RycoxkBuiB
-	 87mkbX3o6A+rAuSMOwH0UkbwF6OMYdF30+6tbNo8UbyB+58zuqoDoH1qdLJnjyadBVdhj
-	 /G5Z1pBG3xdM/DQ6mxLfAhuf0X7ej9fmYx5iOCjgg71KvbvYd2PLO7vRwoTDErPvTUoOW
-	 FmpHzixsLohxbGtxkkKGsA/91iAT6M0W4hMWBFCMDS9opniIKJO6vv5lLzES00ZojGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Anj5zBJD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3ZuXqqo;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796981221;
+	b=MWkyC02mNo8eLQ4S1gTscJz2Miaq/+pD6BrHdMbaY7GeY7QEmtt4tCtm+dyGe3D084Xe
+	 ph5RUC7LU48sCb9V6uGy+eJ3T9mQj78L22FWu4E9rOyIImoO5dkGvnOfG0euis0ZJeIPM
+	 oVK6QQtFbOutQmLKTTmYO1T5s+VKpUr7SeZ3/jsbtpXzZ1QV3lVAwIjXqT40pH/GB9mHB
+	 a2gtpsJv7TSMVtnqmJCBkXrS11FIpkqmK6+uEUYbN1rMGkENovl3SroVPBFM2Md/X2gw6
+	 sHq778jzWtvjBPpgNptETxKrT8Ny9wKrqgam8FLQklkSm04MjbqYrARCv8PpTYxRtxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
+	b=rHAg9tIpGCTIur5/fxi5yhiZQiqgEN0s7mbx6KS4kuyiC6j7r03dNt+F7Qq4zUWX4yvt
+	 fAd/kHUAb2tF8MdBYGfMzoQn9SCRU5hYaPR6Pm3vYxvAFl7YDukCV8WVd04dQ76jIyO9k
+	 aJq8ky+s7XQXaRgrFOLea3hZfkUOefMXdNgo/hjJ25XWj+mmZ8oWo8mwU0pUsOUFbUBtX
+	 jcMo0rOocHrSYyrvCNPdi9AK0Eev65ouWCj1i+hYsmn+4TvoUaoe3Bn65NRa62JeQGhGk
+	 JMc4c3d2UgC2G5SUD2dZcgJn1CmNXvHj7dhMSztj7Ji03tTKRIaP8i2hp1jjwjKfzCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C112606A325
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C112606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E473606A681
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E473606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Anj5zBJD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S3ZuXqqo
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p3Le130675
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=; b=Anj5zBJDW3YSNOXv
-	lPIw4j2xNRr/Jj0YWPxqRp0zgXQtrKmYLPhu4FfJaQ/lPPcLo/kiWHY/5zzNFA6U
-	bmDorwd2bhp7OC9DOg0BBs54wBJy3a/ZxWk7I5fw88GFGgZus3ZlxH7S56WPzXDE
-	LD3R5I9kp5nsdhG+FvPNo9AkwHt3hN3kkRbBJM4l/0FJYB4iF8ttxHC8G6JXY7E1
-	QNQsvgTP03JHM8nGXB3yCxJWzZilpyKw8ERfP1lLfLG7iQbWF5fd5dupTnn6sLTu
-	hm6XcQJ6gGm1JrEWEOkZ9OYXAE2tI2OWjfjuYCXbW19jHumIRmzq3AGg1dFv9UsV
-	fi2b/A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8gnf5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:25:30 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so1964621cf.3
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:25:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Y9yXRZSN
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso367390a12.3
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 01:27:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796981221; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DUIoITElXcHQJ/e/Y9BEMfTZ7tp963y8E3LvMqV/PIP3HTHaAW8Z14yH/TQja4tWtD
+         5XjYdZgtYSb43ZtaDbVWpR+GoRT9JoiQ/HNYV7Fd6tfur4TzSTDyoX63j5DkQrtM0rZv
+         xuLhDQD1llSufHdTYcofRY+PUkv5J8VR4NowTtewCOPGqFdudwufr8VZuSDnVd8lTLES
+         tKjf92t0n8o8m2QQ+L2KNhMrxIwD/OHkSpqdawxKrNaQqTGWJhd1FY0pdZ9tor9IddU9
+         n79ZlUEfW30N5+/681SzpkEv+2r3jbN35HTDcW1ZlNsUCJKAR2Yq0Qalq8ueOjXivg+R
+         4L3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
+        fh=eMht+5uuTMFZdjGaC6cNSxI9jos2OyTsQQZ59+icEfE=;
+        b=IKxYlmRp4cljBpnhwTICzgFbgHwCK/fHXZAsEYEIjXYp2KwGgfIrDUi2g5+BI99KNz
+         b6JjWec1NW5i8jEjjWHvxHEd4+74g7/HGvk9hhldGLbv+vc7GCnSTp39tbyU+hSo0YYR
+         ymIgJ7fVrUxQGXF9SOr8fxtTf3zjkUzaxsjJWXefUGjF1QQYrHtPJXqOHeeHN3HAHXzH
+         ErihzKFCOmiGsCYcPGN8RYP2P8flYca14/JhNk12PKUgRCds0ypzoP39sqhX3n7Grk0H
+         ofToaDClKLsHlOvhcE6HG//NESIevYuLuMgd8wLHXb6Viwn/cFdnwTKPWeKqSBOtR3xK
+         AJOA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796981129; x=1797585929; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
-        b=S3ZuXqqohFzhjCUCS4c3Cq3+Wmf47FlzC2NLSIfc/yFeD/up8C9Z6KiPWN30npNYeM
-         oqzSbT8zNU6SzA95LmT0rDGbXjptSpViBqwMMlSM78rOCbWRSSMTsOLJcERE3E1V58x6
-         LaEElNTDk3+WuI4ndfzJKdAkn1Uy79SRE6bIDYST07c96M7nWSMyFNNxCFQnmecVI3Rz
-         BwhEYJFGnaUI/Yb45g4sFsz36qtBHMqiBEFL7QXE/uINlbd+3JLs7WTPvbBamzqj0sRJ
-         hLI/n7mJyYIsMTHhtde6uZD24+pPafwuzGVNCePl1ENqQTZpsf2oIJpEgbcZ/j3USUra
-         K9aA==
+        d=chromium.org; s=google; t=1796981221; x=1797586021; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
+        b=Y9yXRZSNqcvarfY2FVKnWIGsw26MBVTxKyKN2Hl3qS9UZ9YhdpUZz6Nhm20dcoQki3
+         iS+7iJDy+4sMwyyySkpwaWfU0XVFqyakCpBCvJqSmqeXAYkWpfjwFGJLWvTW8ld25i2o
+         Taz1Ww/vtaJW3Le+bUg8Sk17F3xRnNB9w8prw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796981129; x=1797585929;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HSMgL5tp9GrdMNgYOlwyps+zETQVVkggSbMWEJBfM+k=;
-        b=Z1MvUJNHA4KDmAEDkk1aeYn7A4sQabewXCIhlDdyP9vsI4ZGQHQ2xxjAPHq9SXCNeM
-         w/LVbJFuLrALJp+ho8q1qa+Fik+bOpa+TgAJyrXnsK03GuTNj5iYikSq3Mw/QfqnhgMF
-         Vqp8KV3fjCgOJK5M/a4m5jBLOhGACxiQ/akXoHP2ONElJw+J92xBjhTh6+kc45VYxhQt
-         2kmaNlVWvLNaSJ72GvVb+OEF0l5xHuk+XnHOKWejCBsWKMWw2i34AI6r/kjbSjiRIuSD
-         bIS9sxkusMuHJ7Cwzdr/+gGMrfWH+KXVpLE7hxVkeS8TMKuZJCe3ZhXrpGUcRhodVwI/
-         H6lw==
-X-Forwarded-Encrypted: i=1; AL+hErFfXabRV4e5FhTWlvxPGlkm5jF0y+UcJuZNIlmeekY3Ds3geKhAiQcweTBOspUNK6vwzlnJUW/4P+g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NyL3plZqXKR5hOAlYQ04ZMM0WeHi6j3M4/g1Pyi9UNdEycZ2K
-	V6zQJ/FYmu9r99whlB6tM8QdHNbbWTqMx7M4m/4M+yOmgODzKy/c3gFOwSoblUGw/JKwDf5VvJw
-	tyz2SIIi9DL8PPK044eE08Nvj8e/MsRmmZ6ijeuQOkEDHSNarOMYPufL/2xgyToo=
-X-Gm-Gg: AZFdTZfkhR8mReBTVREjEZ5AP+Aw4xZUrJU0EKAQq3u651tD/0buv8+x0rcKhrbwac/
-	DjguBP4jVhSFj6DO9xHkLq76ok98hTOb4IaZ9ZkQCmF42LmzTay7gqLgE6YdnlzTcQ9FMV1TiEp
-	oiiS9tPkM6sOnAt9ncnclP9Fo3KusuFKaoUsYJp8+7Bbm/5uNAoZT+bw2qVJwpKPl2cVyAtecDi
-	Pn9O9pJP6OMiycogWclNlZh/d8+viHEwl5hlluLu15YQGnqr+nExGJ2cPUu4w6eT7IlvY5YdrId
-	JJOF/FIH5HQ9M1s+XpupOFKaOTQpBBub/1wKDtcV/b43aRpFDaDVYQCYp++RG2VZizwfynxMBut
-	/J1e+ygFM698LcYTPccGGBFOai9XRRCR9p1r9TQMP9xDde1isFkHTLnqDmv4fYm+7micdvgQ=
-X-Received: by 2002:ac8:5316:0:b0:55c:395c:610 with SMTP id d75a77b69052e-55e990f592amr34067481cf.4.1796981129378;
-        Fri, 11 Dec 2026 01:25:29 -0800 (PST)
-X-Received: by 2002:ac8:5316:0:b0:55c:395c:610 with SMTP id d75a77b69052e-55e990f592amr34067351cf.4.1796981128907;
-        Fri, 11 Dec 2026 01:25:28 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950148sm62025866b.29.2026.12.11.01.25.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:25:28 -0800 (PST)
-Message-ID: <f6a8db8b-3c59-4f42-bf6f-9e81cf71b8be@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 10:25:26 +0100
+        d=1e100.net; s=20260707; t=1796981221; x=1797586021;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S0htCctgWKdhnCyHxyuRlqxOl51UKVkScIbWz43DalE=;
+        b=WVzJnWkyjnAGk1cBDIaBoZDk9qwv/O/4mokYu2jQaPbkCMMhE9Pf7nhnjdx9YZnxo0
+         5RmSZ2/7/XXi3XHwBqoGBNs+ssZTqEUYNNU2i3Uz1BAnuRv+nyURkcHmCXFSsHnGxx/J
+         WJK0jSYXMHNL7rvixENHTvwJB1QXcWTzkV8W6g5LQG8gAZBRYDoZoZ3aiZeQqcocpD1f
+         uBxvzQ/5p8t4p/9KOK0sgpOUdwXsXz73X4IzDg4WeJofvh30+08+v44IWnshaDGucvxC
+         nNujvRfmVDhvsXOLcukVwQHO4RlTO+NcAYhrHmSrBUGDmX9zrsMKML+a7oZ7I1LIB4OM
+         Fadw==
+X-Forwarded-Encrypted: i=1; AL+hErFFzZMC8BnO5eP+UnKK1k2NWSsQNbs/TeyaNnZsium17u8ChmLn2LyCJNBd171WLeYfY9s+2MeoKDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJzzRH6C6ZY28Qzdv0l43rXf7pV7g6OaZaaOfXOoimsOFtacpT
+	K53X4XvO/DmDlJipoNdC4S+6pzKDSBWcAuEHl7j0fgQBVL1kG7kgp6iKQTAETB8JamY8qcZfYEm
+	bw3MCLa5OFAjp5LnFWplURwMQRkcAv/38k9URPj/C
+X-Gm-Gg: AZFdTZc9/7Hey6yOwiSmpjdUNI5gXxKNt0fJdXCL+6SfsIvULpMH6tNlxBMthvyaCnR
+	rXko2xm+t6+2aP4C5Hk1hSyY9T6x7GKG+/6p28JRgYlnxdWbaYOQurbjZniVK3ar7VUTgbCbYum
+	0whP1VN2ciSNpJO25gAjbxzAeP9kdscNzv9TMAU5fMM0ySgBSy4GJttODwKc7K7JEWVEbXJn/4V
+	EXeQEAXmzFhwY4REjdDcPsxgQ3lz4Vb8xTkGUpy8aohy3N3FSDJGCHoR9UBtVDy67WgKxlHR94y
+	VIApsyKC6s8/XtYljjHwq+0hKI7hWDKOwhFNN2VI/A92ivD1hx2AVD7vpMa5VP+bJgwAEjWzok9
+	4BWbLaxG2JH2n9GJ32n5lUXm6b20p/VoEgkH4dBzm8J/cKa4Mj6CEEWag9xdZjlLFvZvfnbNBaF
+	KCtwimOslDLriIuQ==
+X-Received: by 2002:a17:90b:4c09:b0:3b3:ffa8:6bc5 with SMTP id
+ 98e67ed59e1d1-3b8ba8b1916mr1878441a91.60.1796981220662; Fri, 11 Dec 2026
+ 01:27:00 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -115,118 +102,116 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
- connected device speed
-To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
-        Jack Pham <jack.pham@oss.qualcomm.com>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Peter Chen <peter.chen@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
- <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX3DWckfs13Y+K
- ONbuAPJ52dEratodp5YJMLf+hs6QTpDNJTA4bWKTdU0lbdB5KzuJh0/WveMoQYn8eatjrfmQZtc
- 3Mu7IFQOkiSoWgPR1q7EF6957gaAoZJVJVvuv7gzBaHzra+qLf1sSXQ4eFD9gwGsVBZyOGpoA0E
- s1EZK/VcbuotKJx24A3pMam2wnIhNonC47wPWoROYMe/bjSy3exEBIB32jRfyqRm8hdGTZA+Em3
- bhzKC5wAM0D8ES8HLOyzHG0MS16Brz8v/JvBJDO/aAHpgUhHawb/9AlIKRE4DAPOzLO+x8x5LVj
- lXY6UX7/lChOXYTt5BzwfmmXGiRGBmKH5JSNTRhoW7R6YhvDa7/kJ1+rI7zPpqnvPyWaAXadWHT
- 9Dg6Q10FsQsTo+OSu1TkZXl2rVPUPGBXalGgzCfpSJV4hPoRL/ZnEINqB8n6tGc4agR0C607LUr
- MY35OyAjtg82Q5sf7Dw==
-X-Proofpoint-ORIG-GUID: T30o_hiJ0sX2JaHNuJtZte9rj05L9SIA
-X-Proofpoint-GUID: T30o_hiJ0sX2JaHNuJtZte9rj05L9SIA
-X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1bc18a cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=qPkezbjOPLS6eTqCB68A:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX9hh7SZ9lbK/S
- TQ0DOd+yun4znb8iNkfkQSOtEfKkg+lawmbYYPa8Ys18zlX8IFsPb7dUuBgzlEA9V6j9GsJQJ8V
- VyY922ZIsy+f+ebTZpC19Qk5a4xul+A=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110037
+References: <20261210051740.598462-1-acelan@gmail.com>
+In-Reply-To: <20261210051740.598462-1-acelan@gmail.com>
+From: Andrei Kuchynski <akuchynski@chromium.org>
+Date: Fri, 11 Dec 2026 10:26:49 +0100
+X-Gm-Features: Aa3M54ogjIdbqEuCK4ClCcNNOksL0iLWi0SsJ45vVphxC27rhY7zvjv6mbA6t3Y
+Message-ID: <CAMMMRMe1tKFeT0fir_cqvzGarHp=3FV-tS8k8owP988fBkFM8g@mail.gmail.com>
+Subject: Re: [PATCH] usb: typec: ucsi: Fix deadlock between port
+ unregistration and DP altmode work
+To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Benson Leung <bleung@chromium.org>, 
+	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>, Johan Hovold <johan@kernel.org>, 
+	Pooja Katiyar <pooja.katiyar@intel.com>, 
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, Jameson Thies <jthies@google.com>, 
+	Shunbo Shi <shishunbo@cmss.chinamobile.com>, linux-usb@vger.kernel.org, 
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/30/26 6:41 PM, Krishna Kurapati wrote:
-> In host mode the actual transfer speed is not known at probe time. The
-> DDR interconnect bandwidth has historically been voted at the maximum
-> (SuperSpeed) value unconditionally, wasting power when only a
-> Full/High-Speed device is attached.
+On Thu, Dec 10, 2026 at 6:17=E2=80=AFAM Chia-Lin Kao (AceLan) <acelan@gmail=
+.com> wrote:
+>
+> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+>
+> Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
+> ordering in port unregistration"), ucsi_unregister_port() holds
+> con->lock while it unregisters the partner and its alternate modes.
+> Unregistering the DisplayPort partner altmode ends in dp_altmode_remove()=
+,
+> which does cancel_work_sync(&dp->work).
+>
+> If dp->work is running at that point, it is waiting in
+> ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
+> up when the connector reports disconnected. With a monitor still
+> attached the connector stays connected, so the work spins on
+> mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
+>
+>   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
+>   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
+>    cancel_work_sync
+>    dp_altmode_remove
+>    device_release_driver
+>    device_del
+>    typec_unregister_altmode
+>    ucsi_unregister_altmodes
+>    ucsi_unregister_partner
+>    ucsi_unregister_port
+>    ucsi_init
+>    ucsi_init_work
+>
+> The altmode work itself does not show up in the hung task report
+> because the trylock/msleep loop keeps scheduling.
+>
+> This is hit when ucsi_init() fails after the ports were registered (for
+> example on a PPM command timeout) with a DP sink connected. The stuck
+> worker also holds the device lock, so a later poweroff hangs in
+> device_shutdown().
+>
+> Mark the connector as being unregistered before tearing down the
+> partner and make ucsi_con_mutex_lock() treat that like a disconnect,
+> so the altmode work bails out and cancel_work_sync() can complete.
+>
+> Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering i=
+n port unregistration")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+> ---
+>  drivers/usb/typec/ucsi/ucsi.c | 7 +++++--
+>  drivers/usb/typec/ucsi/ucsi.h | 1 +
+>  2 files changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.=
+c
+> index cf5d3d2fd17a..ccea4e8bfe47 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -2030,6 +2030,7 @@ static void ucsi_unregister_port(struct ucsi_connec=
+tor *con)
+>
+>         if (con->wq) {
+>                 mutex_lock(&con->lock);
+> +               WRITE_ONCE(con->unregistering, true);
+>                 ucsi_unregister_partner(con);
+>                 /*
+>                  * queue delayed items immediately so they can execute
+> @@ -2348,7 +2349,8 @@ EXPORT_SYMBOL_GPL(ucsi_set_drvdata);
+>   * ucsi_con_mutex_lock - Acquire the connector mutex
+>   * @con: The connector interface to lock
+>   *
+> - * Returns true on success, false if the connector is disconnected
+> + * Returns true on success, false if the connector is disconnected or
+> + * being unregistered
+>   */
+>  bool ucsi_con_mutex_lock(struct ucsi_connector *con)
+>  {
+> @@ -2357,7 +2359,8 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con=
+)
+>
+>         while (connected && !mutex_locked) {
+>                 mutex_locked =3D mutex_trylock(&con->lock) !=3D 0;
+> -               connected =3D UCSI_CONSTAT(con, CONNECTED);
+> +               connected =3D UCSI_CONSTAT(con, CONNECTED) &&
+> +                           !READ_ONCE(con->unregistering);
 
-Currently there's only HS/SS/UNKNOWN - should we have a separate
-cases for the various sub-flavors of SS/SSP and FS too?
+Hi Chia-Lin,
 
-UNKNOWN maps to SS which is.. a good safe default, but can we
-perhaps get rid of UNKNOWN altogether?
+Thank you for the fix.
+We already have "is connected" flag =E2=80=94 UCSI_CONSTAT_CONNECTED.
+No new "is connector" variable is needed.
+Could you try clearing this flag within ucsi_unregister_port() function?
 
-[...]
-
-> +static int dwc3_qcom_host_notifier(struct notifier_block *nb,
-> +				   unsigned long event, void *ptr)
-> +{
-> +	struct dwc3_qcom *qcom = container_of(nb, struct dwc3_qcom, host_nb);
-> +	struct dwc3 *dwc = &qcom->dwc;
-> +	struct usb_device *udev = ptr;
-> +	struct usb_bus *ubus = ptr;
-> +
-> +	if (!dwc || !dwc->xhci)
-> +		return NOTIFY_DONE;
-> +
-> +	if (event == USB_DEVICE_ADD || event == USB_DEVICE_REMOVE)
-> +		ubus = udev->bus;
-> +
-> +	if (strcmp(dev_name(ubus->sysdev), dev_name(dwc->sysdev)) != 0)
-> +		return NOTIFY_DONE;
-> +
-> +	if (event != USB_DEVICE_ADD && event != USB_DEVICE_REMOVE)
-> +		return NOTIFY_DONE;
-> +
-> +	/*
-> +	 * For direct-attach devices, new udev is direct child of root hub
-> +	 * i.e. dwc -> xhci -> root_hub -> udev
-> +	 * root_hub's udev->parent==NULL, so traverse struct device hierarchy
-> +	 */
-> +	if (udev->parent && !udev->parent->parent &&
-> +			udev->dev.parent->parent == &dwc->xhci->dev) {
-
-Please align the second line to start under the first udev->parent
-
-> +		if (event == USB_DEVICE_ADD) {
-> +			if (!dwc3_qcom_is_ss_rhport_connected(qcom)) {
-> +				dwc3_qcom_interconnect_set_ddr_bw(qcom,
-> +							USB_SPEED_HIGH);
-
-We can assign a speed in the various branches to make them easier to
-read and then at the end of the scope, call
-dwc3_qcom_interconnect_set_ddr_bw(qcom, speed)
-
-> +
-> +			} else {
-> +				dwc3_qcom_interconnect_set_ddr_bw(qcom,
-> +							USB_SPEED_SUPER);
-> +			}
-> +		} else {
-> +			dwc3_qcom_interconnect_set_ddr_bw(qcom,
-> +						USB_SPEED_UNKNOWN);
-
-Won't this result in (when enabled, anyway.. which is the goal)
-upcoming runtime suspend that will quiesce the vote regardless?
-
-Sashiko also has some concerns
-
-Konrad
+Thanks,
+Andrei
