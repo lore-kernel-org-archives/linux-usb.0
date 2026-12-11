@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001544;
-	b=j1BdRrBpW6F2nwwgEMSQWTv/OwGJn2pujFG/PXfWHIdkXc1xfXd9SoiOX7pGl21NMtCU
-	 +gRpkGip2kLkBDtk6h/KJx+/m3lBr3j/o1tOe8qEAuoaQ+PUqtilDXUSdRKwDc7zZuy2Q
-	 kc7LydUdqm2vkT8p565q4DQEsxgYf7UaOKm3y12kaPQxDM8l+DhR1Z72fSrubd+e33/te
-	 8H6RPB8yuxpQ/Fln1rOlvNe6ecqmAfktbLO+S9K36fjxkr62y4gZdNa+Z5R3f0fLxUWBh
-	 KymAETQgGAKwvR9t3wKduC98lmQjsLhg5immtbUjjAPZdinEC7I7mOrYVD1gen7WJ8w==
+	t=1797001632;
+	b=Wik2KDyoBHpDBXNI+h7l5e8C6pl+yCMdLLD8O4MJh0Qu3Og0Ro3kYWH5wQb7QqAuIrI4
+	 NHOqRHU5cccUgTMlUrGf0tcShqYStIDGc2ueN3DCOX4axEPla9YXkGdBeLZd09ceot/k0
+	 8Otu9F8z2+w1ShruT9zTp5eeSVDQvenbA4mZSc4v5yIY7npD/9a2DMgt+RUNsaZhDI4Ee
+	 r6lni948qz1gizpKIOo+DHi2MBlM9g2UXgSU5kALuGeZKcNnG4tKifXo5PURq5A0z8Z4Y
+	 60sa+FZT/0O5SR7F1Hr3YGWT/1BwdENia+9EWO3PBQ/yYEaJig3A5wL1K8JvCTRVNvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001544;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KsLoVh9FqQsVZxaas/DPNZ/AFae24ezx1BOAyx1UJfI=;
-	b=b+aMfZlJ8vwhW2JT4qyuHNiuqCa2z/yLoFW5o/eRgxEaSDC+h15iSh6sWnijX1ZrpCiW
-	 3HV08akURmtp9KBm+GcKfl3ls4BgmoELDgl5VBO48CGY9SYQohA03sdpkpfgxir1B0AMg
-	 9U+RmYUnWxUO0Im0f1pg55bWpeKNBgx6Wf6zJJ26UDO0idPGOankOc2upSc2r4jhu+23R
-	 4vmQqEHtYhRCtKUN1vN5fROfR8CRGrCZUFLdHM/Afq3K8CcZbngnaS1ySDOWUq2kFgbnL
-	 KoQH7R2NFd2log6auEV9ibtmQ60g71tZqK0+xdbVRJFto5hHbxK5V098SGUsag7jRhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BBfRRQhk9Gq55znNnZe/pI+jXcONR1tpfifebgOhLzo=;
+	b=DLxMPUBe+bzlsB2gDso+dSH7hEWWB7zunol/Ysj/xNE8ZjVBDtFWCMjuVhI3qIY5+kty
+	 NeyHwpLWgwAwA4G3dujceuLpOmR4hl66tK5LXzmikO4LeTXkFOfgM207kFZNSq1+5iDGF
+	 BQN9uu9Z7I4zFFIKETxXJfkd8QAD+Vh8htsnDU4/csAxXl3IzM/owmSse6mCWV6J12Mif
+	 R+poTVkCyibX2jM/lu0cxbj2tw2JxTnz+/0ACQNUsvGnbt8kDAyONjB2qKVvgXP01TL4/
+	 kYPvXsv8rPqd9IzFFvtGL/arAiLVA5AbhpVTaHXRhPNI0SJzoBLXG1Bwp9KWd5QlhGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Esf/DPoG";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlVzS7xt;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702A2606A32E
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 15:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6DD606A329
+	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 15:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6DD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Esf/DPoG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A3C1F01562;
-	Fri, 11 Dec 2026 15:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001544;
-	bh=KsLoVh9FqQsVZxaas/DPNZ/AFae24ezx1BOAyx1UJfI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Esf/DPoGTXMflqKH/+0gkvuUzTZpqMsoA3SEzg8IMEgou4PlXlI7+Q2t9qEIUONl1
-	 AQFmpd9bAj4IF7B3fmK7wdB4mdKni9AI419N/mij8YD2ZQbkYJLZzDTLhWQn06GNoZ
-	 K8+us+5ayYXPCHpqOJuGv8p2PAQ82g4ZcXjxY1+rkjY4+5DHbnztksWsrNgajbKah+
-	 itGJwaTtchV0f1VMqJ20ugfhUq0aYn0EirRwUMUKpHQAXkohxNAs9tWFjdwurPIhbf
-	 IPUhaxOr9pAenK7mmK7VQFUoWwuquq1HpjDl6ne6tMVTzvL2LjdknSquQPnhXAIZ+S
-	 Gw3Krg/8220sQ==
-Message-ID: <sashiko-outbox-263775@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-usb@vger.kernel.org
-In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlVzS7xt
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2162087c88.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 07:07:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797001631; x=1797606431; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BBfRRQhk9Gq55znNnZe/pI+jXcONR1tpfifebgOhLzo=;
+        b=TlVzS7xtuig9A+d7Y0C/WiWYj9ELjwTvRF9Xk4f24CJ4q8DFTAgMYzROj1sY5U4ygR
+         KRhtd48L6NzU4VLS258wtvWPKAL5qyKotQ885SZHULIz+3Z6MW3TbMXw2U6L5jUvakPK
+         kUe72yLsFS3bZ4X0RASpIYB67yZyRPhchOFx40z2h3ZSD+jiQSvQbjLPk+mHH2ei71fT
+         KZ/CsbW3wWgBmKS87Bn3KvkeNKXet6013L4RT792j1uEKl1g41Ki+BKSplb4JsaBwh+O
+         zhmR7XzzSx3lbSNsMCKJZ+++xMvAGlIwFiMK/Q0BNboc5qmj5Zf/kL68z4nBKOvFrYw9
+         0KyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797001631; x=1797606431;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BBfRRQhk9Gq55znNnZe/pI+jXcONR1tpfifebgOhLzo=;
+        b=qe2KYncggr90YBn1D5xq+HgXbNf5GRJuV0mvlzuRa4LcEI2Ba15mgCWsCTE5tiCw0L
+         KGvMny1bi9XvqiBl/xWxifwHTAmLS0ghnFZhFL23FBs1eNWFuP04gbEHhXV72xIjBAiA
+         UVSQo/WUX/im1w8uTw4yKxzibfbnrUAz/YIPjkLK+qTGAGll9VTj/Gkh7zYUxy3DFkOI
+         mJ6VkV5LeSPHx1hg7jUps6+gsaYskiL+TlZK6lDKRMCHEq5Lb2EEUbtXBBvaJn4o0RBG
+         o6YIYcwEOcooaBh4318Oq7q6PlSHIJxpVpXPAD7bhB05C1JdSbmvbcOfHg5E7dw8II5T
+         44cA==
+X-Gm-Message-State: APuU4Z8+enAAN+Y7KNTIg7NZ3LlpdXQj3gKpettIKmMyOisw5JfP5W3h
+	xOp5371OdsmlszGw0UuNCUOpVEGZ7nAHTt4SPXDjHk1XQT6NyXhejrCucDCBEQ==
+X-Gm-Gg: AZFdTZd3hArFAX7gByujfMhLN/rXKjqjOKd8MONdwm1eRoB8/ID4Ycg3e3Mvw3nN6j1
+	4KQURuB9i8avaOZr4+hU9seGQ8GkJ9lquiZ+rgW0YXIZVTJbzbqakqcUCoF4cdcZMMSxwBdYAGA
+	T0UrlOAOdQfdfXA/xd5/PTa8a+HRuF8OEI+EyINS0t+lua/kUdTLyHG3XhosVHFFoaNOYZ3HbKX
+	hr4lsybhfKzWrDhpQYWjX48aTQ5YLu6+q9pNGbh0EWkv3xuxkqexCOnuHsZrNCSA999b43+tp1D
+	pwKFdi0oTVV/HaLZSL9xtfxhlhMU/n/y9GR2N6b7m8kun1np9Xq4qdaw2yy3lxaWufUEKv85+Dj
+	GhHh4ojgCU8/GA+r3qIOpaWQ/dk9/GaZAt3dDCLPZgo0P2aB8/gtjAXnhTFL9q3rTPI+n5tKzP8
+	yuh5NUOiqhaQQ2NGs3aEicao/jsK6w3bLrEIv2uvJ8uK0A4e+jB/6238hbUpUsY3gitOfnaJsH+
+	jbJI5QQoBKBY5/iuChzox6aF10FkmF3D7QsWOM9W5sAvZ7lGhzOn+Dik8rlACM3p3/1j9ayNFmN
+	09+gD9mc0LIvCJ3d/eRAFpA=
+X-Received: by 2002:a05:7022:b1ce:10b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b614d92145mr2379606c88.10.1797001630978;
+        Fri, 11 Dec 2026 07:07:10 -0800 (PST)
+Received: from unix.. ([181.229.23.179])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm6821264c88.1.2026.12.11.07.07.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:07:10 -0800 (PST)
+From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Huang Wei <huangwei@kylinos.cn>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 0/1] usb: typec: ucsi: acpi: fix use-after-free on remove
+Date: Fri, 11 Dec 2026 12:07:04 -0300
+Message-ID: <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
+References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,32 +101,28 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:05:43 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> mon_init() publishes the usbmon character device before it initializes
-> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
-> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
-> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
-> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
-> which mon_init() calls at :350, after mon_bin_init() at :347.
->=20
-> An open() of minor 0 in that window goes mon_bin_open()
-> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
-> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
-> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
-> mon_bus0 is a static object (:28) that is still all zero: the lock has
-> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
-> __list_add() stores through a NULL pointer.
->=20
-> [ ... ]
-> failure paths below them are unchanged.
->=20
-> Fixes: ecb658d387dc ("usbmon: bus zero")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Same code as v4. The Fixes: tag now points at the commit that
+introduced the remove order.
 
-Sashiko has reviewed this patch and found no issues.
+Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211145241.1633=
-984-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+f56de278e8ec kept that order when moving to the new API.
+
+Changes in v5:
+  - Correct the Fixes: tag.
+
+v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
+
+Iván Ezequiel Rodriguez (1):
+  usb: typec: ucsi: acpi: fix use-after-free on remove
+
+---
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
+
