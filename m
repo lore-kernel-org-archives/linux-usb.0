@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004825;
-	b=ypyve55W20DRjGjz78k/8QsW6cr9vjAFijMRttrgcxmRmnVT+DvB6zYLPFhwLmJ1/H30
-	 CB6mI5goaK3xesrSFDBqwtFDJBSumYmPZ0Wd4BMBylA7rcty3BrvzwP0ia3NHv1YS597x
-	 3BTbeSYa+8MFiCg5Lk9a/uhFIGPWyi7T1FVSTZVE4qpozoZBD8mzdjPQuLnYTxHedpQ+0
-	 tLV6scADV9lPuRhm9pUEtp+rEndmWK5tiSDpkgckIYrraYZreDYz8DoxOE5Y907cnifaq
-	 XQMyJDA01t7VCqfE0mSdgGk18D/KrvS/6LwbFV3HVDEQkopIkDXvsN9jcNICPWMr6vQ==
+	t=1797004883;
+	b=aH7lvXs+zdumJV0xd46IZRrN0J2xdD7JaMVmF8FEgyLPHLYNNcwHwyx7ZYxyJeUJQ5ig
+	 XIhSeqnUZ3tEMO2xyI2gRNbTrYRxpJ+IG7D5rmX502biCHcOR7tV8H1ottuNvUehOBwQU
+	 TX0jK33vYswdxcGWmqQBB9qE4FU/Yl0CuIzr4q9gOAjyGfqaok8PdgGd1+9781V8dtfTB
+	 OaSRTOl+ZIc9vkOPY86N4UTsfawjBwzRqMVrtmsZcUGvR77/9jfwm0HMIPuWkWoiWy2yC
+	 +2bov190ioIq5TUyVEXEuHhBWhxKG3Dp+74IR6fPMgpaaWIrbYXPd1DqvQLU0KWNKUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004825;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z9NkhEVR1lz/Wj2OUx3kPvNMM3tYDNlOagntXlLFpjE=;
-	b=NCTzMOWEaAUC/iVJhfpu9Nqmc5ys/bANBgX58GpXSNk9rz1XDmwY/+nVdst6EEUAsvP+
-	 rLRoXM3Bf8vDrHaW0qUFJ38Pp9n/WfCoiZFQvkShMyDUv85loyPJkBMFgx0r6a5Eqg8fy
-	 FFEAdFOtcPObBGoGAu76RKJCle5+1ZhYYNo7psa/kQ8LosQyHEkTsb9hv9LkcJwxKBECT
-	 G0fCsoVBweBtlgO6Y5+Q7dwPIDb8hJzjvicjg7bBObysGUtdmU3zZDdHlv2zciSA56Sb7
-	 rD/ncp9r3pUhroBaKmDDgLhZSwOY1VD1iideofVV3+BRqbdVFpvR9SN4SIiPsq93LLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004883;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=oqsUDUp+n0YejEoQbxxzBXgGhTPFiDC31PoKZcwTlZc=;
+	b=VP1oJr8oslGyiyh3MgDGJ7yQz4PN1rNoHkk5NgQs5nWn4Ubtr6e1ugTyMVwetmPogIeF
+	 E+61m8cMdaxp2xMzisanZnqCcei9lEnmsgknabV3Dmavukg82ZmwmYK12K+ouLUpRoGW8
+	 32zB9C/yQ15tDLUC7L9+x0QQAmmGmRTNeuV02PqlEmoq93PjvG0nroRAlNfTBM794nsb0
+	 /ircH+2tVv4Gd311SWRfDAp42yyfI7WKcROBXG1B7QlgTM6yVqp4nNFQ+vyIXIRt+/+Cl
+	 FD8eRNlgnmxb5Ti+izVTwOnS1jRhJORsfKRrZ+WcgMYf4VMLCGoQtVx5mZEPaUDP+cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CsgtCQFM;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EtS7JMSK;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C020B606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 16:00:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C020B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6A0606A31A;
+	Fri, 11 Dec 2026 16:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CsgtCQFM
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1069220c88.0
-        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 08:00:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EtS7JMSK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797004824; x=1797609624; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z9NkhEVR1lz/Wj2OUx3kPvNMM3tYDNlOagntXlLFpjE=;
-        b=CsgtCQFMdruN4YiSJFryBGl+PoTaatsjha5GJFusgE4l4qVMQH5AHMTkmeVxxw1U8c
-         VWRqmTT834xjHJLa5NiKuan8xkVqyWXKCsteuNOd0WithfchdKcglUevQ3CcOWPMrx/H
-         qDupGLuIKVT7mngA3NGVXrO2+FuHrvyFE7yYGbgO4EvA1mRebJwaJqlqHS+PrkP44dpt
-         BYOP4cHpjGAB43uF7GNI/BKrqA+AaSb8CWva8W8Cyk+4LhsYP4oHAMEbHWoO59v+weNa
-         sydzU+G1Q9Allk0iC1Eg1UwmxfJdyUgw5sMMyJB778GxS6PvrkChCR+pyyswE+41iI/j
-         NdWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004824; x=1797609624;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z9NkhEVR1lz/Wj2OUx3kPvNMM3tYDNlOagntXlLFpjE=;
-        b=0jdaq45znxLA8sPyAB3GpXScoMQy0s/tyuL9KavarMEoSCspom8zZs5R44SnVnhIRL
-         VQO7durqQAseD3JCVwcFJ2ZiXg3p0M3bbGnZjweYtfGzUWK9mbBhSv0nafdrydBxDhPC
-         xsrpKGUf/ou1wkZIQ9w7Zvi/UGjjipyfzXIU+5ZlNMzkQwxe26drd0r1YndssgdnVs+P
-         /0rzI+tuG4i+fTOUnu4whj4IMnbYyPWGFL0lpw2/ZLd22OPk8exI0NNKj2mJAlr7pbDH
-         y4HJm3EQXRdsa3gLnAJAtjFWJVH3/K+ngWy/IZ7kllS/SdbMtidV6J3MSpZu3/iAOHDX
-         OR3g==
-X-Forwarded-Encrypted: i=1; AL+hErHxlRg9gijDvk202IScB2axSJvjs8xo2zPjDcAUM80SVC24I6Lqp9WgiDRtMfC+A2FRIQoejrKHGOU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IrsPvACBiWgem5YabuVWfXCOpsfM6PXNkLH6Zzz+0xjYQkZ7l
-	T9J2rVV3x/MkcA6ctHxWIoykkbKGs5Z/FFtOYD0K77qUVkf5eJ/5ooHH
-X-Gm-Gg: AZFdTZeVwWfn3xEbORqDT1Q+rL9WMWf46rNKcc27MUf2iwXSk6r6bckaIt9hXqyt7fK
-	+hrbcXbwRosHBcVN6T93xtBU3m41LuGgv/4LYDA8ZhnM7Kg6heKkiQkRc88b3rpKlxuBg8zzUW5
-	Jnt0D8lPlleMTe4Y0NCL3U7lWGrDBRVid6eNITllYRgPXDDCST8Xq8IWYBJ5c+sfhW075MKycND
-	Y6C2j1x+B9o/Z0Ezq36x8h4q5liCxHMmCUtA0ugODf7QsHpjrjFL2ERgcz3UTTVIeJvLmX+10VA
-	P7Uh+76JUUJ5ci/gHgt9BRMNLdpKI9OEA5aHF2lVVaDaSp12JeInuSgjKxu5RRqdL+IFBU6G/cJ
-	fQEUiVD4SwxRmoh5OH4m2M8Jx25ob/488JonOK5f/fBz6z3JwdiViRoR9XVUMm+ZfsgoUc2HLXA
-	OXzZC0WWyKPz45PgRlw5+XvjvpZG+ljvjq237EqM8tpEHp6ZOZq2hidSolnBC11DooPFImZyK6S
-	ABrY+pD4T3o7JcgmbZkySS5/mLHLlnbCdeCGIU9uoiknX4DnhZjdmh/1NDZeKVjgFAEs8ptHMDF
-	+OBECY+8pZynq7utY0ZHDZz3BSU98gfVXh1odojY+lqknCfc/DDaUXoK8seSXiNZ2aZFao+e674
-	RT5EKyonxItr3sjiUFZ6MGYuSz4dW/9x7AzwOi9afKJahQiA=
-X-Received: by 2002:a05:7023:c9d0:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b614dba878mr2367414c88.16.1797004823687;
-        Fri, 11 Dec 2026 08:00:23 -0800 (PST)
-Received: from localhost.localdomain ([2406:b400:d4:4a7a:d067:9627:5145:df6c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c276c1sm6921204c88.9.2026.12.11.08.00.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:00:23 -0800 (PST)
-From: Torra Sowmya <sowmyatorra@gmail.com>
-To: mathias.nyman@intel.com,
-	gregkh@linuxfoundation.org
-Cc: baolu.lu@linux.intel.com,
-	linux-usb@vger.kernel.org
-Subject: [PATCH] usb: xhci: Guard DbC trace events with CONFIG_USB_XHCI_DBGCAP
-Date: Fri, 11 Dec 2026 21:29:46 +0530
-Message-ID: <20261211155946.35795-1-sowmyatorra@gmail.com>
-X-Mailer: git-send-email 2.47.3
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797004884; x=1828540884;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=oqsUDUp+n0YejEoQbxxzBXgGhTPFiDC31PoKZcwTlZc=;
+  b=EtS7JMSKgUez9fMy1/IXIcsF/Bk8wwMAVTCqxZPXVOzby6Q8LorRk7aG
+   XmH5xyLxdf6YHikk/xQL/wzkWZ/9ntN3lbAtFbZXcuT+cH9eRig8VjoXi
+   FAWYYFK1qMXlB9ZSRGQN7oW+4MUBrHFmtBEzRNa1GNWIc62BqDTYVLUrh
+   SaSox8UrNV22agaAsCtbLCYmeQRQw5IY78zKZGRBSk+NkHvfoKT/QKnUo
+   DCsavTk1g8lSg16QmknKyz8YNHgLdK/K2ikBE+6klwTYLRAT1fuMMBWmZ
+   /P0h3jVfsZaPAToxXhr4rkXnA8wViDlyTfntsTgHRkROBjRF4fNLjUPEo
+   A==;
+X-CSE-ConnectionGUID: Jiq3W5LPQmeZTqzj3TDglg==
+X-CSE-MsgGUID: 09cSFzPQRO+NPRS6GIIMCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053004"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6053004"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:23 -0800
+X-CSE-ConnectionGUID: rgNa1nxRTWeaU74I4EhmjA==
+X-CSE-MsgGUID: v1GVtXowRAKUTbzG0EHx4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15676745"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO [10.245.244.213]) ([10.245.244.213])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:20 -0800
+Message-ID: <da3e53a1-1928-4681-be07-7c21a87d1caf@linux.intel.com>
+Date: Fri, 11 Dec 2026 18:01:17 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,142 +72,44 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/4] usb: xhci: sideband: fix ring sg table for
+ sub-page TRB segments
+To: Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+ Mathias Nyman <mathias.nyman@intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Michal Pecio <michal.pecio@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org
+References: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
+ <20261201-16k_offload_v1_b4-v8-1-aad08c457d7e@oss.qualcomm.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261201-16k_offload_v1_b4-v8-1-aad08c457d7e@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Commit dfba2174dc42 ("usb: xhci: Add DbC support in xHCI driver")
-added seven DbC trace events without configuration guards, although
-their callers are built only when CONFIG_USB_XHCI_DBGCAP is enabled.
-With DbC disabled, these events generate unused code and data.
+On 12/2/26 00:56, Wesley Cheng wrote:
+> xhci_ring_to_sgtable() populated its sg_table via dma_get_sgtable()
+> per segment and sg_alloc_table_from_pages(), both of which only
+> operate at whole PAGE_SIZE granularity. Since TRB_SEGMENT_SIZE (4096)
+> can be smaller than PAGE_SIZE, these helpers describe a full page for
+> each ring segment on larger-PAGE_SIZE kernels (16K/64K), and cannot
+> correctly represent segments that share the same physical page.
+> 
+> Build the sg_table directly instead: allocate one sg entry per ring
+> segment with sg_alloc_table(), and fill each entry explicitly with
+> sg_set_page() using the segment's own page, TRB_SEGMENT_SIZE as the
+> length, and offset_in_page() for the exact intra-page offset. Walk the
+> table with for_each_sg() so this also works for chained sg tables.
+> 
+> Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
 
-Move the DbC request event class and its four events alongside the
-other three DbC events so all seven share a single
-CONFIG_USB_XHCI_DBGCAP guard.
+I'll cherry pick this 1/4 patch for 7.5-rvc1 to get this a bit forward
 
-With the tested x86-64 configuration and DbC disabled, size reports
-a reduction of 4663 bytes in xhci-trace.o: 2047 bytes in text and
-2616 bytes in data.
-
-Fixes: dfba2174dc42 ("usb: xhci: Add DbC support in xHCI driver")
-Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
----
- drivers/usb/host/xhci-trace.h | 90 ++++++++++++++++++-----------------
- 1 file changed, 47 insertions(+), 43 deletions(-)
-
-diff --git a/drivers/usb/host/xhci-trace.h b/drivers/usb/host/xhci-trace.h
-index 724cba2dbb78..0471ca916a2e 100644
---- a/drivers/usb/host/xhci-trace.h
-+++ b/drivers/usb/host/xhci-trace.h
-@@ -144,6 +144,7 @@ DEFINE_EVENT(xhci_log_trb, xhci_queue_trb,
- 
- );
- 
-+#ifdef CONFIG_USB_XHCI_DBGCAP
- DEFINE_EVENT(xhci_log_trb, xhci_dbc_handle_event,
- 	TP_PROTO(struct xhci_ring *ring, struct xhci_generic_trb *trb, dma_addr_t dma),
- 	TP_ARGS(ring, trb, dma)
-@@ -159,6 +160,52 @@ DEFINE_EVENT(xhci_log_trb, xhci_dbc_gadget_ep_queue,
- 	TP_ARGS(ring, trb, dma)
- );
- 
-+DECLARE_EVENT_CLASS(xhci_dbc_log_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req),
-+	TP_STRUCT__entry(
-+		__field(struct dbc_request *, req)
-+		__field(bool, dir)
-+		__field(unsigned int, actual)
-+		__field(unsigned int, length)
-+		__field(int, status)
-+	),
-+	TP_fast_assign(
-+		__entry->req = req;
-+		__entry->dir = req->direction;
-+		__entry->actual = req->actual;
-+		__entry->length = req->length;
-+		__entry->status = req->status;
-+	),
-+	TP_printk("%s: req %p length %u/%u ==> %d",
-+		__entry->dir ? "bulk-in" : "bulk-out",
-+		__entry->req, __entry->actual,
-+		__entry->length, __entry->status
-+	)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_alloc_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_free_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_queue_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_giveback_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+#endif
-+
- DECLARE_EVENT_CLASS(xhci_log_free_virt_dev,
- 	TP_PROTO(struct xhci_virt_device *vdev),
- 	TP_ARGS(vdev),
-@@ -596,49 +643,6 @@ DEFINE_EVENT(xhci_log_doorbell, xhci_ring_host_doorbell,
- 	     TP_ARGS(slot, doorbell)
- );
- 
--DECLARE_EVENT_CLASS(xhci_dbc_log_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req),
--	TP_STRUCT__entry(
--		__field(struct dbc_request *, req)
--		__field(bool, dir)
--		__field(unsigned int, actual)
--		__field(unsigned int, length)
--		__field(int, status)
--	),
--	TP_fast_assign(
--		__entry->req = req;
--		__entry->dir = req->direction;
--		__entry->actual = req->actual;
--		__entry->length = req->length;
--		__entry->status = req->status;
--	),
--	TP_printk("%s: req %p length %u/%u ==> %d",
--		__entry->dir ? "bulk-in" : "bulk-out",
--		__entry->req, __entry->actual,
--		__entry->length, __entry->status
--	)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_alloc_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_free_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_queue_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_giveback_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
- #endif /* __XHCI_TRACE_H */
- 
- /* this part must be outside header guard */
--- 
-2.47.3
+Thanks
+Mathias
 
