@@ -1,69 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981878;
-	b=3IlFh/vA1OU2nyz2kuyuWkKoXd0Ppcqk+eBxDAb9MKAq+62nWoZijKGhDh1AK2SALH7m
-	 cLQpV2HLt5Nwm2rEOKtasVqZZDKEEaLkCOWOppy5/Fk/AxO7sz/LbSuB0lq0In6ntCnpF
-	 jPckGrhurDcTrLbxq7alVjzpl+F3kWq7FyWBLvkwVcQiSqaLe03P0dnja8VCm++vmBlva
-	 QE0Q68vBVWdQZe/4rO4kJKLABdJZK0z3T9cIyMYkNNFWfwPyx9jYJ10Ftl3sG81qolkzo
-	 9dTBRi074mCsd0TVtjbjlNE6y96FJUVTYhREKJ+vg136EzMlZTooS5ZVLrRA+BPSemQ==
+	t=1796984264;
+	b=gua8u27bRsNpzPfLH07V13uaIzbGV2p1cxr2V2SvFEhVf0iT8uw15VlaMt7ow/AXQhYW
+	 2fUm6Qv1CJu2JRgvcX22RtSujidhl+sIqLPLDJ46qHcK5m31Dtqfdo9WBhlATQ56JSp2t
+	 h9zmHQLt1S7MDOJypRpwgVTVSV8FQkSXpyQ1J2eGdv81F1y1u/2QNUK/ihYN60BcMIdWV
+	 gzMFdq4plKksYwHSJ+YP3dR6lojwLrtBQU19sfuBzXHFHKMqyBYLdfbVH6LnjT5RmQhyu
+	 25umr/c7te0gceyJexihv+mrrd0kyGqKpNvholi0cUbmHKfwgUOnjn8TGnLGRV+sgxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981878;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ieimfwm5i4US3KEsSRwAXtW2YSwkEWz1RjZj8x4kIc4=;
-	b=tuI84cGlrQan7uoBwTC+tOMpOwySmKo3BoE+bR+PZUWhTEHeBLf7P20dho/2ENgmqYtU
-	 D+E1SeFZpwWmPpPKHUWKO8bN3ROZ+KlB/r/2snezVe9nqCt9ovqhYoHSNSmibra2cPvnX
-	 NdUGQ3KPTmMPvUR/VKWPNl48MGo0OBN2f9Pg8eK2EsNEB2cKVvRM4obgNrUku3uxy4XN1
-	 0u2F9aX2jqtmFrIZJadWNhj3A6mVkNtMS5TEKJOjG+x1HGfH02EaauIVysqLZ5vAFmGca
-	 /iHoRwI4PnKcSl5QPdYe12cHZE5K2pxQ/dhKGEWlAK/OHKi6f7EhL0Z3PmZdn1lr0sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984264;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=zD/eqlRWyxRsvfdXKnEA0YfSEKavWx5tk/u0UO+SbNAwuVKXSoEdNGsiTQ9EVshM/87S
+	 BZH2bVJm5nRggyAu6TyFTPryOEl1aR1a/ZpwNZ9JacCMGDKfusRTMRJf61Az9wq+HfrPG
+	 Lg53N0cjeD0WMY21xlXSRxXebgva6/VEXxbpGaEhyrQc5gqaeKGh5G9TfpYXC3QYwPapy
+	 H1DfQoSog3IOv75DUIs2z1IjmMNkeE9XyFmNs9XoLJiw3nDPu53WuIrSn2glgrD76Mh1N
+	 1WBA+0n84vfO9xBueSL/IPRdOp7EONwaAgcpXtl5CEMa3yJC6wmQpdRXB8oZLLg8dvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/Bapzym";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35801606A325
-	for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 09:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850D0606A31A;
+	Fri, 11 Dec 2026 10:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/Bapzym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DBAF1F0092B;
-	Fri, 11 Dec 2026 09:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796981877;
-	bh=Ieimfwm5i4US3KEsSRwAXtW2YSwkEWz1RjZj8x4kIc4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d/BapzymYeHPzyk4e84w/cJJFYzCFk2amVfFWOIpozvLGO2NuGkm+PCgfrPXNtcfI
-	 jWB/rL3hCguPx5Td0hqMAKErVo6clJ5mRJ4XaTK7f/4xmmVDidR0oBpfxwSZ6xnO2F
-	 P7svy2k9JUX42Bg2XEPdhTrKhs9pMfsoxfj3FM4qT8tePehCmRB2THeTlR3JXTmgPw
-	 cmqSb7wFJ2vidiJkHYwgVC2JwBmsAKkXqexxv7W7p6h59+WEBOB1EuWf9XOcLwoAHA
-	 wJl/mDxwVCeBoPGwEXiXW39WO+l97zpwZvOQBj86TlTcXw34pZKwGWuiTS9y0Aa3/4
-	 5HUA5T22urdAg==
-Date: Fri, 11 Dec 2026 11:37:46 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Yd =?utf-8?B?VHNlbmco5pu+6KOV6YGUKQ==?= <Yd_Tseng@asmedia.com.tw>
-Cc: Chloe =?utf-8?B?Q2hlbijpmbPmgJ3nqY4p?= <Chloe_Chen@asmedia.com.tw>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Achim =?utf-8?Q?L=C3=B6bbert?= <aloebbert@gmx.de>,
-	Jiayi Li <lijiayi@kylinos.cn>,
-	Srinath Janakiraman <vjsrinath@live.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <superm1@kernel.org>
-Subject: Re: thunderbolt: ASM4242 host DP IN not re-added after S3 resume, DP
- tunnel never re-established
-Message-ID: <20261211093746.GA453613@thinkpad>
-References: <CC6P220MB7594715B4C665C693D05AE5059C4482@CC6P220MB759471.NAMP220.PROD.OUTLOOK.COM>
- <hN9_wFK2S7KjTWtlxi8d6Q@gmx.de>
- <b3d7e223-f12c-45c5-8ca0-a6d170a51587@kylinos.cn>
- <AhtXzdDHSnm27aSW957XQA@gmx.de>
- <20261208112607.GF3985361@black.igk.intel.com>
- <168628f8472f4f3a8c47edec310be427@asmedia.com.tw>
- <0af641c3533f49d6b03edd36de14d73f@asmedia.com.tw>
- <20261211075519.GE14338@thinkpad>
- <f4bb61fbd78c4b928e5c1c2b531d3647@asmedia.com.tw>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 50B064015B;
+	Fri, 11 Dec 2026 21:17:38 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796984258;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=ndiGsieRlLiQP0edi/6kLDcRCo8mGmxUXm2f7PU/xkhkMHnS3keWsgGu+mAlP+T9G80azK
+	EE1wyjVjYeGqzT84UU+v6jQGyo3Q5+zt7ZL0XorcjSjknk5sXzINWko7CkyZAlX+SzbFji
+	iMLanbIukQ/Tx3wH43a/TQhKOjKyvxF2pRf1Uvpe1HkXNUKa7Q0aqRWhDmK/ty53ZEL8Ex
+	g1xtrwBY0d2+Dbpa90psnSkriWe2ea972fpLSZw25VA65lgLRfZpixYj/xkI/Z0+DASUTa
+	lytaH82aw3tpbGbxxtAZBiz0fzT7Z648iUpuls41x93b3/xu09fOetlqulDRUw==
+Message-ID: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
+ host nodes
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 21:17:38 +1100
+In-Reply-To: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-6-alastair@d-silva.org>
+	 <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,24 +104,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <f4bb61fbd78c4b928e5c1c2b531d3647@asmedia.com.tw>
 
-Hi,
+On Thu, 2026-12-10 at 08:15 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> > + usbphy: phy@4100400 {
+> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
+>=20
+> As I said in my reply to Krzysztof, I've prepared a v4 of the
+> binding without the D1 fallback. This compatible is already what it
+> needs, so please don't add the fallback I asked for earlier. The
+> three clocks are fine as they are.
+>=20
+> I checked the A7Z and A7S DTBs against the revised USB PHY binding,
+> on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
+> This was a host check only.
+>=20
+> The bus clock part of the binding follows your 1/9 and is
+> unchanged, so I've kept your Co-developed-by and Signed-off-by.
+>=20
+> Separately, dtc warns about the four EHCI/OHCI nodes when building
+> the DTBs:
+>=20
+> > + interrupts =3D <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
+>=20
+> =C2=A0=C2=A0=C2=A0 Warning (interrupts_property): size is (16), expected =
+multiple of 12
+>=20
+> They have four interrupt cells, while the GIC has
+> #interrupt-cells =3D <3>. Could you check them?
+>=20
+> Thanks,
+> Vinicius
 
-On Fri, Dec 11, 2026 at 09:19:23AM +0000, Yd Tseng(曾裕達) wrote:
-> Hi Mika,
-> 
-> Yes, I confirmed that this issue is resolved in firmware version
-> 20260520 and later versions, a driver patch is not required.
+Hi Vinicius,
 
-Great, thanks!
+Thanks, I have rebased v3 onto your v4 PHY series and kept the
+standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
+clocks.
 
-> >> Regarding Thunderbolt drivers for Linux, are there any plans to 
-> >> support USB4 Gen-T (USB3 Gen-T tunneling)?
-> >Yes, it's being worked on.
-> Is there a draft version available that we could help test and revise?
+On the interrupt cells warning: Enzo's v7 A733 dtsi [1] sets
+#interrupt-cells =3D <4> on the GICv3 node and uses four cells
+(<GIC_SPI ... IRQ_TYPE_LEVEL_HIGH 0>) for all peripherals. You may have
+tested against an earlier revision of Enzo's tree that used three cells.
+Building all four A733 DTBs against Enzo's v7 with CHECK_DTBS=3Dy passes
+with no warnings.
 
-It is still internal, far from upstream quality ;-)
+[1] https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-2@gmail.com
+
+
+Cheers,
+
+--=20
+Alastair D'Silva
