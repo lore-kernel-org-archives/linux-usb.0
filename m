@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046809;
-	b=2B36UvdR12cBtp/rOVKSxnv+3QTFiCIReT1DbX1ZMke+gBQClFOu9fXLDM/x59sdmHbN
-	 E8GBjKWQcY98pFV5ZKzDPdMth2fEYOS7lK9DAnwIX2JN0imZGE3PMYpsPzeOjs0JNTAF+
-	 yDtmHj0ETCHj+0HRIbG/cBwMgQNmzm9JZtEtvuZic+m61KjfCGZTFWM7I8QA3Z/4hMYGQ
-	 BNx6xQjYBGadxbA9dRv/2eJ0yWuDw4eNevURPX6P7iLhUATltQRMQsKfiAwmP/BDLyhWs
-	 R049lY2xv+yr86aijy264+fTuHveSVIAFdilQunciu0E4UCBehETJo38WgzvMdAx/Fg==
+	t=1797048162;
+	b=AGKBm+yej7nbm8LeFUGzt5tObvo+jIYWovSp6K6grUsG21BwhRiL/OAe4UpA0mk4t14l
+	 MZZiVcxARPjjk6mdkXluMor6PilK6DD5nmG3llhJgHh2DJg5Pz17lrWid/331RjTafIek
+	 4PsqSIy1R7acV5uyQB/ZyEi7JK3ZxKwndKFy/GCq65puz/rvP6/g/RaKcNaQdPl6yv3uZ
+	 D5/eaL8BveCxw/XWH76EsioecPHmnwq6L1mCBw45znXLZlLm14x8qleMe/2bGY3YlEsl5
+	 1ppt/pv8FBwXwWlQnB42J/vbQ63wV36If3Bl/+BSv+miUZ9ROv7g49xs3d6PSVbiTOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046809;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pQAEHkmzZ+w4+eeIRg2esZkSDbw1vLyddfNwYLBpfcY=;
-	b=y4IRyhfUvOjAJWW4X1D9OjfnpM85iYxYGLN65PFhjkEmiHXCcQZNG/OR0osF0aaNL0X6
-	 xODIYoaTO1ManSezRlxgAl6NoYQiXpX7Wi9jh1HNCPlchGjhAIt2ge36xws6vgolgx+LZ
-	 F4ejEs67x2onKIxd85YHd1Ro/VPaWK+AQO2BC6jMTLuZrXpEDJP6HR+A6/JYtp/8e8Tuq
-	 9HhOXFtC6tI+Fzcv3/vfnlzoS63wg0VlybtKLLEIgvZoLPDQkJc1r907gOpYuCD4KJEEm
-	 FuyJHM8sGR2HMd38fC0ZhQbtZcCOod20k4/7RipnIh2Kv0WaznesBFZFM+hZACjkzyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048162;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7mhkUabk3BEQPqjjmQqqj7Srl+Ntf++7V+Y/K796tcA=;
+	b=3olgJUpSf5EMFNjxBKrfKJVnVfUQceTL+tNn2OhuU9oiSQFl0hE+ok3deIfJegWY/U5A
+	 J4CnjUo272xP6gONlaLx7IzEgEgHIeM5yOtEr1BPDMika9dLWHKyMD6RXmlaVDFwfW6JU
+	 Tz6vd8duc/i+94MBERz4F+odxalAGPNKbCJMRnWpE2gYdEILcdG1jL/FVxUNWuBaBIiE+
+	 pYGeZaJXgUcY1MhhFdTPnwNH08FDgD/2Qtg8tLR6F3ANwEMxe31VDVQU58KPFkg9x0Lsj
+	 6lAdJ/kSg2Gpqiq1Ibrg0fIIXkFE3QsnV/nT6I+NtrF74OHhPoL/cIwpNgdNYWlE6Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R60cUlY/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="BQdmI1/N";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCB8606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 03:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1722606A31D;
+	Sat, 12 Dec 2026 04:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1722606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R60cUlY/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6281F01562;
-	Sat, 12 Dec 2026 03:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797046808;
-	bh=pQAEHkmzZ+w4+eeIRg2esZkSDbw1vLyddfNwYLBpfcY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R60cUlY/AZ+VIgDLkpLpwQzwJfZOm9xsdpBm3Qody/prDFidzz3L5CUcTm1EC5jRJ
-	 9kwlyKis86Q2IPFNHP+oPtgLXArxTiepSor6waM2vM5ItKUz16JdlmfKDSAPEwhdVu
-	 +L67naqegR91/WphMKimIQHP9JoPspveiv5lJ34EypnNkbiWE8kDtP0BhmryHT+//C
-	 VHoeE8vjtJd8+51mimDitWSNWhWTXPuzAVDJD83I43WLXxlo63uBLzLOWBhEf6sJ3h
-	 clka8j50u6TVYnDzVD2I5KOHZl95KSFJrd63vAmuezTsgNobrvbBf2z95ISMb6HfD3
-	 kjsy2HICxrM8w==
-Message-ID: <sashiko-outbox-264945@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: typec: tipd: disable polling on probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingfei Cheng" <chenglingfei@foxmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
-References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BQdmI1/N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7m
+	hkUabk3BEQPqjjmQqqj7Srl+Ntf++7V+Y/K796tcA=; b=BQdmI1/N6R5gjC8RA7
+	DDP+b0bYlPlbZAzoqkU5c1NBiASEdtzHprHxZO07Q+eUiaJaUjoBEpvr9xlD6Cc0
+	TNTFwLAO+52pK57H8jegvjxoQIQ7QTeVdgD8Dp35rvxsdNn5kHqEHO44DDYgZEP2
+	JbM179uTXKfUbhmJ7RZBLb2Vk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXBZlWxxxrFsh6LQ--.5S2;
+	Sat, 12 Dec 2026 12:02:31 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] thunderbolt: hold sg->lock across attach/detach in tbstream_dev_make_group()
+Date: Sat, 12 Dec 2026 12:02:29 +0800
+Message-ID: <20261212040229.44424-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,57 +62,71 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 03:40:08 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBXBZlWxxxrFsh6LQ--.5S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr4rGFWxAF18uFyrArWDJwb_yoW8KFW5pr
+	97ua4rtrW7XFWvqF4UG3Wagr10gr18tayYkr1UC3WavrW7Xry5XF17K3y0yryF9ry8Xrsx
+	ta15Xa1fZryjkFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyXdUUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RfoOWscx1fICwAA3P
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: typec: tipd: probe still queues wq_poll on stale
-  connect() error
---
+tbstream_dev_make_group() drops sg->lock after adding sdev to
+sg->dev_list and then calls tbstream_dev_attach_stream(sdev, sg)
+unlocked, unlike tbstream_group_attach_stream() and
+tbstream_group_detach_stream() which hold sg->lock.
 
-commit c0da45bfdab51f32d9e0155017b2d42f183e838f
-Author: Lingfei Cheng <chenglingfei@foxmail.com>
+Without sg->lock, tbstream_group_detach_stream() can concurrently detach
+and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
+is reading sg->stream or dereferencing stream->svc in
+service_update_properties() / tb_service_properties_changed(), causing a
+use-after-free. Similarly, the misc_register() error path calls
+tbstream_dev_detach_stream() before acquiring sg->lock.
 
-usb: typec: tipd: disable polling on probe failure
+Hold sg->lock across both list_add_tail()/tbstream_dev_attach_stream()
+and tbstream_dev_detach_stream()/list_del() in tbstream_dev_make_group().
 
-This commit calls disable_delayed_work_sync() on tps->wq_poll when
-tps6598x_probe() takes the error path in polling mode, preventing
-tps6598x_poll_work() from running after probe teardown.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-> index 3b739f50c922f..f60c45dfaab8c 100644
-> --- a/drivers/usb/typec/tipd/core.c
-> +++ b/drivers/usb/typec/tipd/core.c
-> @@ -1913,8 +1913,11 @@ static int tps6598x_probe(struct i2c_client *clien=
-t)
->  				   msecs_to_jiffies(POLL_INTERVAL));
->  	}
-> =20
-> -	if (ret)
-> +	if (ret) {
-> +		if (!client->irq)
-> +			disable_delayed_work_sync(&tps->wq_poll);
->  		goto err_disconnect;
-> +	}
+Fixes: 6db21d817b43 ("thunderbolt: Add support for USB4STREAM")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/thunderbolt/stream.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-[Severity: Medium]
-Does polling mode still queue tps->wq_poll and abort probe on a stale
-ret from tps->data->connect()?
+diff --git a/drivers/thunderbolt/stream.c b/drivers/thunderbolt/stream.c
+index 4f9a57b77..dc3e8412b 100644
+--- a/drivers/thunderbolt/stream.c
++++ b/drivers/thunderbolt/stream.c
+@@ -1667,10 +1667,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+ 
+ 	config_group_init_type_name(&sdev->group, name, &tbstream_dev_type);
+ 
+-	scoped_guard(mutex, &sg->lock)
++	scoped_guard(mutex, &sg->lock) {
+ 		list_add_tail(&sdev->list, &sg->dev_list);
+-
+-	tbstream_dev_attach_stream(sdev, sg);
++		tbstream_dev_attach_stream(sdev, sg);
++	}
+ 
+ 	sdev->misc.name = kasprintf(GFP_KERNEL, "tbstream%d", index);
+ 	sdev->misc.minor = MISC_DYNAMIC_MINOR;
+@@ -1678,9 +1678,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+ 
+ 	ret = misc_register(&sdev->misc);
+ 	if (ret) {
+-		tbstream_dev_detach_stream(sdev);
+-		scoped_guard(mutex, &sg->lock)
++		scoped_guard(mutex, &sg->lock) {
++			tbstream_dev_detach_stream(sdev);
+ 			list_del(&sdev->list);
++		}
+ 		/* Calls tbstream_dev_put() */
+ 		config_group_put(&sdev->group);
+ 		return ERR_PTR(ret);
 
-When tps->data->connect() fails, IRQ mode overwrites ret via
-devm_request_threaded_irq() and succeeds, matching the behavior before
-0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts
-status").
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-Polling mode leaves ret untouched, so it queues tps->wq_poll,
-immediately cancels it, and fails probe, leaving the Type-C port
-unusable.  If preempted for POLL_INTERVAL first, tps6598x_poll_work()
-can also run irq_handler and clear interrupt registers on failure.
-
-Moving if (ret) goto err_disconnect inside if (client->irq) would keep
-polling mode consistent with IRQ mode and avoid starting tps->wq_poll
-on a stale error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_119A4E88282=
-1361B0F445CC8CF386407D806@qq.com?part=3D1
