@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083236;
-	b=H4gaQN0cCK/WFPgtpWc3JOAOfqEFje9JQzloJPycgScFSqQQ1nmvb+9xkHo3J46O/1yd
-	 C1yS9LiCVYHAVhT6acJ+1aOYa8kfN9WAWCj/llKQB2NeZPfS7wWaACT6hz6gnX4T3muIJ
-	 lF2nLZvsgUtzSOWCkpzL2Q1mzN9nvtJFVXRBm5mGMqNrpAc13D4zIQ/Er57p5UDQA9l2v
-	 KCy/57QbYVRnQkDhksmeThuE8Hc+jVdGmvpt7bPqoXekxim4MhDDMshdzOm97PhYm+3oR
-	 buHbqIk5psBirS27JotQ4Z7RtNLVUiCxej1vgIPDcoWVf/A7w6IUXzWczD++vY5B0gw==
+	t=1797083249;
+	b=rG4krbnVvcnu02qN+vvuyGTOe1abKxbb9j0Pn4wImUFby/rKWEvaWKxRK8V/gvrPAdz4
+	 JlCJkoTK9AgrU/SQACiJNLdtwViuk4IfVHelVPnOx58sJmE83Hz1w4lTBBaKMPe8wUYHH
+	 jeTShBKlDQUaTBosjw01sMmpIGg9jmepVvwsiauRTaQYTL9IdwBlflCgDpskLlD2HMdBu
+	 wHCGUn8ZBm4eyv+rsBdMFvD+5JJtSOg/liI2caeCMTgVa3rndzTMmwXAB3NiFVbcDTrOm
+	 KGB0VRyTzzwnTaE11XuVxl/yk8cOh+5qLQUgVcKj5Knz/CBZK56RfQET+/jyTlirQsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083249;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=36KpEbWrTyAiSEFifgsuu++Xyg1fTvuWD2HjnxGjaQM=;
-	b=nTlQX26RB7TejjLlmiNQ0iUDum7BaE7LMwaeOWuwTLmq32rhS2TkxOVV2FGdI5fr1sgu
-	 dAVSbRHAbBXyX9ZGk611muCaNl1y7DL6rVKnroc1ZqLNXlQvx68itNg755LTP++YN6fXO
-	 aVluo3EvQwVBDr2JmQ4odCJD1yf3LfjgLGRhiee7junwqnAOligv+TB4+43dJGY0/i4ga
-	 AUj5LcVBseVZoeLRH88fc41/GFT9P7CbvxL6DR2fw+0dq8I6hy6uyew0VqKF/jG2oMy4s
-	 uDiJW+++17Z3AzP73EgmZrZchU7DWPYZ08uayc2cvr1N5kHP7fkuxmyi5uYnQb18V+Q==
+	bh=ynqzsm2mR/vRta1jLZX5LHAYnSsqlJ2HXkV0OWzx4Xo=;
+	b=NiZ8KKjQHnsPGPsIEOHbH/W9ol1Q0tA6X5cOBoKQgGmIrEkSGm2J6JFpjjt2wiRtH8dg
+	 vUdB8PjVHH1dEF2fQK5RmVWXbwRtgAi00HkofSBY1S70Cgyk6bXDPod3iR7oBqe6WwhGK
+	 Ud0VSEbDSNZgnMveMry17VucDcOYMIveZo0Mf4O0ULVp5xS0hrEzmB+iZdLrgROPYchgs
+	 Acyq4di4g2zOO+I8616CYjp+YyleTk81JcF3LNSp9aJW2+ZlBxvXnNxgBUUtEIzHYK5DI
+	 xeWRUtKUroiSYAmxgxY0DI0Ib6s9jwAQM3xzIDon1QUG3Nb3+qEgSNKm+FtdUYbn2Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=tAEHB4jp;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sxvdCao0;
+	arc=none smtp.remote-ip=109.224.244.26
+Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0827F606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 13:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0827F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD4B606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 13:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD4B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=tAEHB4jp
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sxvdCao0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797083234; x=1797342434;
-	bh=36KpEbWrTyAiSEFifgsuu++Xyg1fTvuWD2HjnxGjaQM=;
+	s=protonmail2; t=1797083246; x=1797342446;
+	bh=ynqzsm2mR/vRta1jLZX5LHAYnSsqlJ2HXkV0OWzx4Xo=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=tAEHB4jp+gJZkS1M3INBtbGNfoE539gD8JWGRNgMvm3kGJDTQL8lZSplSs0pw6PHb
-	 thxvv+xccavJf0jq5Cflw60Ff7qyUZQgHOIY/F2sa34hQvtcv6Ck9Go6XhySPnKkTR
-	 i+EpW+zlMpUqhDXDn0ULnVOVTkkit+7Gq19MRVb4fnySwnIuod8Uv3xcuNb409vF9r
-	 hBXfT8+kl6bYZNaF1h/4XhZZfwUvSWjTs4RLMHSBxNpJtfqgZGnXjUptVrKkCWzm9n
-	 ib8gpfiwQmjAUUJ47Lo9Bpk2wljTHZ22/QAbmhknHip+P1DG9YMB0/MfOQ1ZJiu1L5
-	 HdgnBWrvcpNhA==
-Date: Sat, 12 Dec 2026 05:36:55 +0000
+	b=sxvdCao0boAxndkXdwt5Kq89vajihvqdbS2jBfMfkdH4U/bsbM8qAmTnvQEifUAo+
+	 uEHmAbU2fKc8fRMjv21E31sey/+m+2kXrODklD8SS2N9VevTwfnw/v7jzJasMJUjQb
+	 8dLT6q84BTBE3LUVtgsRtAsr+I+zkD4aYwrkLwJE/SWhH7ekBkfFEN2xqJNm0lTF5O
+	 4bDkWRUW+B/P5/hZtJvX4zFpnMsVe203iKWWF8hessbw1E/ass7b4M1Xy2C29ByHyb
+	 Fz2Fs/e5/g5R75ayEnisRPcSwE8GtvkdTXV7bakVS0gBpzLSGmduP02pQ3cnmS2AeK
+	 hwsm8DoCeb74g==
+Date: Sat, 12 Dec 2026 05:37:08 +0000
 To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Hongren Zheng <i@zenithal.me>, Ignat Korchagin <ignat.korchagin@gmail.com>, Suwan Kim <suwan.kim027@gmail.com>, Kelvin Mbogo <addcontent08@gmail.com>, Endre Kollar <taxy443@gmail.com>, Karol Kosik <karo9@interia.eu>, Igor Kotrasinski <i.kotrasinsk@samsung.com>, Krzysztof Opasiak <k.opasiak@samsung.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH v2 3/4] usbip: strip URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER on receive
-Message-ID: <179705376184.2692759.1152091524370514308@proton.me>
+Subject: [RFC PATCH v2 4/4] usbip: stub_rx: reject negative lengths and SG on control or ISO pipes
+Message-ID: <179705376185.2692759.6061876429070642471@proton.me>
 In-Reply-To: <179705376184.2692759.3157093445238577862@proton.me>
 References: <179705376184.2692759.3157093445238577862@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: d8a4ce5fc8a063d9ac39816b30d2dae8fc9beddf
+X-Pm-Message-ID: 4de6428eba6b730ac8f29f1fdfbe0ccacbaaae3f
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,82 +67,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-usbip_pack_cmd_submit() translates every USBIP_URB_* bit of a received
-CMD_SUBMIT into the matching URB_* flag, and masking_bogus_flags() in
-stub_rx.c keeps URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER.
+stub_recv_cmd_submit() trusts two peer-controlled CMD_SUBMIT properties:
 
-vhci_hcd strips URB_NO_TRANSFER_DMA_MAP before sending, but a peer that
-crafts the PDU directly can set USBIP_URB_NO_TRANSFER_DMA_MAP. The stub
-and vudc drivers allocate their own transfer buffers and leave
-urb->transfer_dma at 0, so honouring URB_NO_TRANSFER_DMA_MAP causes
-usb_hcd_map_urb_for_dma() to skip DMA mapping and lets the host
-controller transfer to or from bus address 0. Honouring URB_FREE_BUFFER
-on the non-SG fallback path in stub_rx.c makes urb_destroy() kfree() a
-page owned by priv->sgl.
+1. transfer_buffer_length is a signed 32-bit wire field cast to unsigned
+   long long. A negative value becomes a multi-exabyte allocation
+   request and triggers WARN_ON_ONCE(order > MAX_PAGE_ORDER) in the page
+   allocator.
+2. USBIP_URB_DMA_MAP_SG is accepted for every endpoint type, whereas the
+   USB core supports scatterlists only for bulk and interrupt pipes. On
+   isochronous pipes usb_hcd_map_urb_for_dma() hits WARN_ON(1), and on a
+   host controller without SG support the SG-split fallback allocates
+   URBs with zero ISO descriptors before usbip_recv_iso() writes
+   number_of_packets descriptors past the end of urb->iso_frame_desc[].
+   On control pipes xhci_queue_ctrl_tx() ignores urb->sg and programs
+   the data stage with the uninitialized urb->transfer_dma (0).
 
-Strip both flags when unpacking CMD_SUBMIT and remove them from the
-stub_rx allowed mask.
+Reject negative buffer lengths and non-bulk/interrupt scatterlists
+before allocating stub_priv, and pass __GFP_NOWARN for the peer-sized
+buffer allocations whose failures are already handled.
 
 Found and fixed with an AI coding assistant.
 
-Fixes: 05a1f28e879e ("Staging: USB/IP: add common functions needed")
-Fixes: b7a937e90c36 ("Staging: usbip: Filtering illegal flags from remote d=
-river")
+Fixes: 4d7b5c7f8ad4 ("Staging: USB/IP: add host driver")
+Fixes: ea44d190764b ("usbip: Implement SG support to vhci-hcd and stub driv=
+er")
 ---
 Changes in v2:
-- Replace Fixes: 8f36b3b4e1b5 with 05a1f28e879e (caught by sashiko-bot).
+- Replace Fixes: c6688ef9f297 with 4d7b5c7f8ad4 (caught by sashiko-bot).
 
 Not signed off: I contribute anonymously, and the kernel requires a
 known identity for Signed-off-by. If the fix is useful, please take it
 over under your own name (see the cover letter).
 This patch and email were prepared with an AI coding assistant.
 
- drivers/usb/usbip/stub_rx.c      | 9 ++++++---
- drivers/usb/usbip/usbip_common.c | 9 ++++++++-
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ drivers/usb/usbip/stub_rx.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index 1e9ae578810d..c3f8baede516 100644
+index c3f8baede516..2086eaab08f1 100644
 --- a/drivers/usb/usbip/stub_rx.c
 +++ b/drivers/usb/usbip/stub_rx.c
-@@ -428,9 +428,12 @@ static void masking_bogus_flags(struct urb *urb)
- =09=09is_out =3D usb_endpoint_dir_out(&ep->desc);
- =09}
+@@ -485,6 +485,20 @@ static void stub_recv_cmd_submit(struct stub_device *s=
+dev,
+ =09if (pipe =3D=3D -1)
+ =09=09return;
 =20
--=09/* enforce simple/standard policy */
--=09allowed =3D (URB_NO_TRANSFER_DMA_MAP | URB_NO_INTERRUPT |
--=09=09   URB_DIR_MASK | URB_FREE_BUFFER);
 +=09/*
-+=09 * Enforce simple/standard policy; the buffer is allocated and mapped
-+=09 * locally, so never accept URB_NO_TRANSFER_DMA_MAP or URB_FREE_BUFFER
-+=09 * from the wire.
++=09 * transfer_buffer_length is signed on the wire, and the USB core
++=09 * supports scatterlists only for bulk and interrupt transfers.
 +=09 */
-+=09allowed =3D (URB_NO_INTERRUPT | URB_DIR_MASK);
- =09switch (xfertype) {
- =09case USB_ENDPOINT_XFER_BULK:
- =09=09if (is_out)
-diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_com=
-mon.c
-index 2031327b130b..c9647fe6394d 100644
---- a/drivers/usb/usbip/usbip_common.c
-+++ b/drivers/usb/usbip/usbip_common.c
-@@ -447,7 +447,14 @@ static void usbip_pack_cmd_submit(struct usbip_header =
-*pdu, struct urb *urb,
- =09=09spdu->number_of_packets=09=09=3D urb->number_of_packets;
- =09=09spdu->interval=09=09=09=3D urb->interval;
- =09} else  {
--=09=09urb->transfer_flags         =3D usbip_to_urb(spdu->transfer_flags);
-+=09=09/*
-+=09=09 * URB_NO_TRANSFER_DMA_MAP and URB_FREE_BUFFER describe how the
-+=09=09 * local submitter manages its own buffer and must never come
-+=09=09 * from the wire.
-+=09=09 */
-+=09=09urb->transfer_flags =3D usbip_to_urb(spdu->transfer_flags) &
-+=09=09=09=09      ~(URB_NO_TRANSFER_DMA_MAP |
-+=09=09=09=09=09URB_FREE_BUFFER);
- =09=09urb->transfer_buffer_length =3D spdu->transfer_buffer_length;
- =09=09urb->start_frame            =3D spdu->start_frame;
- =09=09urb->number_of_packets      =3D spdu->number_of_packets;
++=09if (pdu->u.cmd_submit.transfer_buffer_length < 0 ||
++=09    (use_sg && !usb_pipebulk(pipe) && !usb_pipeint(pipe))) {
++=09=09dev_err(&udev->dev,
++=09=09=09"CMD_SUBMIT: invalid buffer (len %d, sg %d, pipe type %d)\n",
++=09=09=09pdu->u.cmd_submit.transfer_buffer_length, !!use_sg,
++=09=09=09usb_pipetype(pipe));
++=09=09usbip_event_add(ud, SDEV_EVENT_ERROR_TCP);
++=09=09return;
++=09}
++
+ =09/*
+ =09 * Smatch reported the error case where use_sg is true and buf_len is 0=
+.
+ =09 * In this case, It adds SDEV_EVENT_ERROR_MALLOC and stub_priv will be
+@@ -504,7 +518,8 @@ static void stub_recv_cmd_submit(struct stub_device *sd=
+ev,
+ =09/* allocate urb transfer buffer, if needed */
+ =09if (buf_len) {
+ =09=09if (use_sg) {
+-=09=09=09sgl =3D sgl_alloc(buf_len, GFP_KERNEL, &nents);
++=09=09=09sgl =3D sgl_alloc(buf_len, GFP_KERNEL | __GFP_NOWARN,
++=09=09=09=09=09&nents);
+ =09=09=09if (!sgl)
+ =09=09=09=09goto err_malloc;
+=20
+@@ -530,7 +545,7 @@ static void stub_recv_cmd_submit(struct stub_device *sd=
+ev,
+ =09=09=09=09=09=09=09=09~USBIP_URB_DMA_MAP_SG;
+ =09=09=09}
+ =09=09} else {
+-=09=09=09buffer =3D kzalloc(buf_len, GFP_KERNEL);
++=09=09=09buffer =3D kzalloc(buf_len, GFP_KERNEL | __GFP_NOWARN);
+ =09=09=09if (!buffer)
+ =09=09=09=09goto err_malloc;
+ =09=09}
 --=20
 2.43.0
 
