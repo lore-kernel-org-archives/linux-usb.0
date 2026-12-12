@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064302;
-	b=1kwKQBHgEsVoM8lqxx0qNlzmvBWvwWPOmlvj535nOGq5A7JL6hBJZwArmZkk6wDp5H9A
-	 iu33yVXvR2FABbXe/65W04Salf8yz1Nssn3g7hgx8r1iYVe9Um8dmYlmQmRi9iS140rM7
-	 9bEgAtrF3nhmvRzrfDuOnOedrvPDq/3gcaCtonMPGbgBcVH/gHr1t8k937i81kte5A79r
-	 wt9vnAuRi2dxBvq94sFnsWQtSmFqnwRYjk6u/RACBVPV3yf2cCGTWqwt7uOFAU5zl3ind
-	 NsS9twPOdrV3ch78O+20I/D138JtTlJoFr2o+JlVozNeb+m7NNsKDc7qvIeBcqVWnIA==
+	t=1797064610;
+	b=lRtBAo42Ar6KPxvGxd4gAswRVUPTVqB6jks696yD4BgZL800ZLflfVJcUoLHoIhue9UI
+	 U90XrocVmddrXQVvXX2DofvGu810bhq5SHfrBxat2mdT0MdZrL64ZHkW5Z3c/AyjKkI2s
+	 jUyL16gXR+FnTuH4SdoOkQasPBrKAgKD7VM6u8olZWfYRYcyMQgmq2jgSHMMEQRB+Xci5
+	 G8VQlB+KYvPfzewZ/HG68T6Y6BRdJsE9rDrE27AXN+QrRF6LmsAu8PshDr2nOMSkE2MkX
+	 04/n84bADr7tCI8zPR4DfF/gZlpzzpOp7OC9JhnXYXCCMiCl1hzeILMvdZaNdBZMvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064302;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XbdLTPTYSVfmh5NB4BT+utBmmlOFLnRGjQHkJXjAbzE=;
-	b=Lq0asLB+QhFz/Hw2TgGtQQPc0vgvxDaT3Q1XiJqc+fVqqe8PCd76/HpDAdmPzcyUtC2D
-	 e2iBsjH+qvOXmE02iSrwHXyEsPAOgvdxBl3ZMVU9ByMNsi9IqvJTLWoxkcESu1HqBv20S
-	 COt8vuGxCEger8IrcszQkuA2+HBtGpQtTk54Iz/c/XcW4zpdV9QwdwHFB5tAY1oFlH5Wm
-	 oK+ryctWEUnGnnqlhtq/VYsYdW6ORpeduD1aqev7JJy/vYjj/wtcrK18YrZb0NZjguHwI
-	 i0X0I4x69qrQWVIH6txyq1pw0JPq3aAHgmXGvi5MPq/lfA1UnkL6WxbMWaSVISyt4iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064610;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	b=W1qvOexaY9S8XyRAQHvI2nVzQKFSom5DoRChBirKEF5okNezZ/eTz8qTh7HmrxDvQtsq
+	 QHl3usAmQuNLr3BIzWKnxNbsJlgoi4QlKPGo0udAiIUwWnuaPSRIdRMBRLO74Lsj7GIE7
+	 n5owQ7HHeVuMJHrD3CNrVw5tfb7voX8DAhf00EeDxGigFENbOLEIEXvnB2GhdkOCU5FjM
+	 OPt3NMn1txfw0OxCCu71mTkFq0J4SXiJu4k6Mebh2dwwlPto19IIhj8Sh7g7Bd2IUvsFR
+	 jOl5BvDSq7VdxYGIa0931/p0bVB2aqotX5cgz/3FMnD89pPeqsIMR4zGqFXSJp4rMcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeoClog4;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85964606A31A;
-	Sat, 12 Dec 2026 08:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85964606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72536606A31D;
+	Sat, 12 Dec 2026 08:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72536606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eeoClog4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xb
-	dLTPTYSVfmh5NB4BT+utBmmlOFLnRGjQHkJXjAbzE=; b=eeoClog4TnOAwtwA+G
-	pFKygIsO/5a1KFr3fml3UDGCy+Pq587Rv8Lph51HukoCxTdXhu6RL/Riu9nvT/ag
-	i41xszQ10Y9w1eapz28IMaA8EDdFQfkcbR1xaIcQrvMojz5eprU46mJveBxbn4Qy
-	J0aaG1ga8+H7CoHOPXD0x6IAY=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1hBBh1rxyhvPA--.41742S5;
-	Sat, 12 Dec 2026 16:31:02 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Valentina Manea <valentina.manea.m@gmail.com>,
-	Hongren Zheng <i@zenithal.me>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] usbip: vhci: give back unsent URBs locally on unlink
-Date: Sat, 12 Dec 2026 16:30:56 +0800
-Message-ID: <20261212083057.24-4-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212083057.24-1-shxzhaosr@163.com>
-References: <20261212083057.24-1-shxzhaosr@163.com>
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797064600;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	h=From:To:Cc:Subject:Date;
+	b=f5+mCRsHqvpEEaA0XTciNu4zIx8r61/c++aIXix41tfarLNpErwFAQeDchEqZUcp9
+	 dsNUPlVvVgZRxIyXsIRrwZFbo37PnoypBc0F+iqFsZLnq+KS5WdCa0rBz0Z+g+Up0L
+	 yxoluoi8LtFkL4ENLv8YOxqtq1qahREsmsR3CEjw=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 92521CE4; Sat, 12 Dec 2026 16:36:37 +0800
+X-QQ-mid: xmsmtpt1797064597tjc93y67g
+Message-ID: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgzIvZUFpUiWrv7i2xokZQmjFmUFoIuWKbMwPU0UAj4kauvUQHur
+	 X89CQuD7SYPf3VgByoxRIxWE2KQV5rwJ341FOaEDsajHSPpeG9bMFdoninmRPvApnHUEEeKehMo3
+	 n95+vgWj5ZK/k2j+Y0c1YI8RVboKzQxHS8rdczuLYneYu9WMGDVVRYyHqoGArEVRgG8pIv7fpJJ5
+	 5Sc7vDgoOSDf+lBE1JC/7vYi6SVc8Omv+cCkQVqjiAD+psjVmSyFV8NIk691htLVxjHnbCJU5U91
+	 FMQGkUBgGIn9W8qyqTGvXK/iCNPDlPyTRZG+7CFIZdARLw9xyDeFuCaHJv8NzcMBBM3xAsEyMXi2
+	 As/7qJRiohxKm740Tw5m/hXftrWQ+vpkBmZO5w/8aZn/x7GQolJVNmUbUgDmpx6o68+P/HarfDqg
+	 X3w+ozdgl8XjuqBuNqzLfvFTdtRH/10XWV5zmw/RojYsvcoPxkpSxYJOC8zEGms/GTNGD9sc32L5
+	 zXBiCHoeZuDaHl6ck6NVxeweGeOeP0nu72lRe/C6HKbEm19LlzIpkGELRp3VPUXqbbRymNSyFS/t
+	 Xb3NW13EmsRwcP3Z6J17zJmP1SeHLfK9mnuj4ZIrEBbLYsWMF93s/ANcggDNV/uF7/tyrR9GIenm
+	 qixj1TdNv7JoLc6lP+BZ6HIvVMLbxKedpnNE0Vbw6n4BIUbM1IGBGAaZoz+Xblbo8aOub66RVOIe
+	 qve6YIMXhA6K0IA3I0hjCyPcApZZMQenBdWfQ8kgnKhYJmuOA+aNm+6gXLi6HaCqM7UTuyiT+L5v
+	 dnvaZqMkT2VexorwVB94+MzyJTc4HA8Wu8iLPtcSu96yMKN/W/0ec8XE5Pnbqabtd8xQgY0oVO27
+	 lo1u7Us0pl3aXr6HOfJbJpwDJf7oa1oPi8jVBv4RkEApHxYBuflZzvfVEG1i+7QHhUTwXYLZzFLV
+	 UX31HiBRVc436qzyrYL6M4qpZNiDkO9Nsuigd48KKZjYdPD2z+cXLq+Rxj18QB5IXUBRkerq8feY
+	 RGcxqoMMlDAeqIgQMyhtebICrf1L1DOzFdBJdnUVWpvpUgANr4yQO4mECFUMShEY4+OLuzmg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the DMA buffer
+Date: Sat, 12 Dec 2026 08:36:15 +0000
+X-OQ-MSGID: <20261212083629.1113216-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,199 +87,77 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H1hBBh1rxyhvPA--.41742S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4UGF48tr1DZr45Gry7GFg_yoWxGryDpF
-	WrJFWayFWFyrZaqr4UKF4vywnYvw1jg3s8Jr97Ja47Xw42934agF1SkrWjvFs5Jr1DCrZ5
-	trWDX39xCF4UZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKT5LUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7ga08msdBkbU9gAA36
 
-vhci_tx_loop() sends all queued CMD_SUBMITs before the queued
-CMD_UNLINKs, but a URB that is submitted after the submit pass and
-unlinked right away gets its CMD_UNLINK on the wire first.  The peer
-finds no such request and answers RET_UNLINK.  Depending on how far
-vhci_tx got with the CMD_SUBMIT when that answer arrives:
+ast_udc_remove() calls ast_udc_cleanup() before devres releases the
+managed IRQ. As a result, an ep0 setup interrupt can cause
+ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
+after it has been freed.
 
- - still queued on priv_tx: vhci_recv_ret_unlink() does not find it
-   and frees the vhci_unlink.  urb->unlinked is already set, so if the
-   connection goes down before the request completes, nothing gives
-   the URB back and usb_kill_urb() in usb_hcd_flush_endpoint() waits
-   forever.
- - being sent: vhci_rx frees the vhci_priv under vhci_tx.
- - sent: the URB is given back with the RET_UNLINK status, and the
-   real RET_SUBMIT that follows is treated as a protocol error that
-   drops the connection.
+  BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+  Write of size 2
+  Call Trace:
+   <TASK>
+   ...
+   __asan_memcpy+0x3f/0x80
+   ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+   ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
+   ...
+   ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
+   ...
+   __handle_irq_event_percpu+0x1a7/0x6c0
+   handle_irq_event+0x65/0x100
+   handle_edge_irq+0x235/0x4c0
+   ...
+   handle_irq_desc+0xb6/0x100
+   generic_handle_irq+0x2b/0x40
+   free_pre+0x98/0xc0 [l207_udc_env]
+   kprobe_int3_handler+0x2ab/0x340
+   ...
+   do_int3+0x28/0xc0
+   exc_int3+0x1bd/0x3c0
+   asm_exc_int3+0x3e/0x80
+  RIP: 0010:ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ...
+   ? ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ast_udc_remove+0x8b/0xc0 [aspeed_udc]
+   ...
+   </TASK>
 
-Use the request state added by the previous patch.  If the target of
-an unlink has not been sent and never will be, give the URB back in
-vhci_urb_dequeue(), as is already done once the connection is down,
-instead of queueing a CMD_UNLINK.  vhci_tx finishes the CMD_SUBMIT in
-progress before it sends any CMD_UNLINK, so the peer now always sees a
-CMD_UNLINK after the CMD_SUBMIT it refers to.
+Call devm_free_irq() before ast_udc_cleanup() to unregister the handler
+and wait for any running instance to finish before freeing the buffer.
+Do the same if usb_add_gadget_udc() fails during probe.
 
-While at it, read urb->hcpriv under vdev->priv_lock.  vhci_rx frees the
-vhci_priv and clears urb->hcpriv holding only priv_lock, so
-vhci_urb_dequeue() could dereference a vhci_priv that has just been
-freed.  Look vdev up by port number, as vhci_urb_enqueue() does.
-
-Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-v3:
- - Moved after the early-completion fix; local give-back logic is
-   unchanged.  This avoids the intermediate UAF reported by Sashiko.
----
- drivers/usb/usbip/vhci_hcd.c | 107 ++++++++++++++++++-----------------
- 1 file changed, 55 insertions(+), 52 deletions(-)
+Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU using a simulated
+device and interrupt injection. KASAN reported the use-after-free in
+all three runs with the unmodified driver.
 
-diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
-index b792be2..b4f2b16 100644
---- a/drivers/usb/usbip/vhci_hcd.c
-+++ b/drivers/usb/usbip/vhci_hcd.c
-@@ -896,87 +896,90 @@ static int vhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
- {
- 	struct vhci_hcd *vhci_hcd = hcd_to_vhci_hcd(hcd);
- 	struct vhci *vhci = vhci_hcd->vhci;
--	struct vhci_priv *priv;
-+	struct vhci_unlink *unlink;
- 	struct vhci_device *vdev;
-+	struct vhci_priv *priv;
- 	unsigned long flags;
-+	int ret;
-+
-+	/*
-+	 * vhci_rx frees the vhci_priv and clears urb->hcpriv under
-+	 * vdev->priv_lock only, so find vdev by port number and read
-+	 * urb->hcpriv under that lock.
-+	 */
-+	vdev = &vhci_hcd->vdev[urb->dev->portnum - 1];
- 
- 	spin_lock_irqsave(&vhci->lock, flags);
-+	spin_lock(&vdev->priv_lock);
- 
- 	priv = urb->hcpriv;
- 	if (!priv) {
- 		/* URB was never linked! or will be soon given back by
- 		 * vhci_rx. */
--		spin_unlock_irqrestore(&vhci->lock, flags);
--		return -EIDRM;
--	}
--
--	{
--		int ret = 0;
--
--		ret = usb_hcd_check_unlink_urb(hcd, urb, status);
--		if (ret) {
--			spin_unlock_irqrestore(&vhci->lock, flags);
--			return ret;
--		}
-+		ret = -EIDRM;
-+		goto out_unlock;
+With the patch applied, the test completed without the use-after-free.
+
+ drivers/usb/gadget/udc/aspeed_udc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1472,6 +1472,7 @@
+ 		return;
  	}
  
--	 /* send unlink request here? */
--	vdev = priv->vdev;
-+	ret = usb_hcd_check_unlink_urb(hcd, urb, status);
-+	if (ret)
-+		goto out_unlock;
- 
--	if (!vdev->ud.tcp_socket) {
--		/* tcp connection is closed */
--		spin_lock(&vdev->priv_lock);
-+	if (!vdev->ud.tcp_socket || priv->state == VHCI_PRIV_QUEUED ||
-+	    priv->state == VHCI_PRIV_TX_FAILED) {
-+		/*
-+		 * The peer has not received this CMD_SUBMIT and never will,
-+		 * and vhci_tx is not using the request: give the URB back
-+		 * here.  Queueing a CMD_UNLINK instead could put it on the
-+		 * wire ahead of the CMD_SUBMIT it refers to.
-+		 */
-+		if (!vdev->ud.tcp_socket)
-+			pr_info("device %p seems to be disconnected\n", vdev);
- 
- 		list_del(&priv->list);
- 		kfree(priv);
- 		urb->hcpriv = NULL;
-+		/* as vhci_recv_ret_submit() does */
-+		if (urb->num_sgs)
-+			urb->transfer_flags &= ~URB_DMA_MAP_SG;
- 
- 		spin_unlock(&vdev->priv_lock);
--
--		/*
--		 * If tcp connection is alive, we have sent CMD_UNLINK.
--		 * vhci_rx will receive RET_UNLINK and give back the URB.
--		 * Otherwise, we give back it here.
--		 */
- 		usb_hcd_unlink_urb_from_ep(hcd, urb);
--
- 		spin_unlock_irqrestore(&vhci->lock, flags);
--		usb_hcd_giveback_urb(hcd, urb, urb->status);
--		spin_lock_irqsave(&vhci->lock, flags);
- 
--	} else {
--		/* tcp connection is alive */
--		struct vhci_unlink *unlink;
--
--		spin_lock(&vdev->priv_lock);
--
--		/* setup CMD_UNLINK pdu */
--		unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
--		if (!unlink) {
--			spin_unlock(&vdev->priv_lock);
--			spin_unlock_irqrestore(&vhci->lock, flags);
--			usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
--			return -ENOMEM;
--		}
-+		usb_hcd_giveback_urb(hcd, urb, urb->status);
-+		return 0;
-+	}
- 
--		unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
--		if (unlink->seqnum == 0xffff)
--			dev_info(hcd_dev(hcd), "seqnum max\n");
-+	/*
-+	 * CMD_SUBMIT is being or has been sent.  vhci_tx finishes the
-+	 * current CMD_SUBMIT before it sends any CMD_UNLINK, so the peer
-+	 * sees the two in order.  vhci_rx gives the URB back on RET_SUBMIT
-+	 * or RET_UNLINK.
-+	 */
-+	unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
-+	if (!unlink) {
-+		spin_unlock(&vdev->priv_lock);
-+		spin_unlock_irqrestore(&vhci->lock, flags);
-+		usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
-+		return -ENOMEM;
-+	}
- 
--		unlink->unlink_seqnum = priv->seqnum;
-+	unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
-+	if (unlink->seqnum == 0xffff)
-+		dev_info(hcd_dev(hcd), "seqnum max\n");
- 
--		/* send cmd_unlink and try to cancel the pending URB in the
--		 * peer */
--		list_add_tail(&unlink->list, &vdev->unlink_tx);
--		wake_up(&vdev->waitq_tx);
-+	unlink->unlink_seqnum = priv->seqnum;
- 
--		spin_unlock(&vdev->priv_lock);
--	}
-+	/* send cmd_unlink and try to cancel the pending URB in the peer */
-+	list_add_tail(&unlink->list, &vdev->unlink_tx);
-+	wake_up(&vdev->waitq_tx);
- 
-+out_unlock:
-+	spin_unlock(&vdev->priv_lock);
- 	spin_unlock_irqrestore(&vhci->lock, flags);
- 
- 	usbip_dbg_vhci_hc("leave\n");
--	return 0;
-+	return ret;
++	devm_free_irq(&pdev->dev, udc->irq, udc);
+ 	ast_udc_cleanup(pdev);
  }
  
- static void vhci_cleanup_unlink_list(struct vhci_device *vdev,
--- 
-2.53.0
+@@ -1573,6 +1574,7 @@
+ 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
+ 	if (rc) {
+ 		dev_err(&pdev->dev, "Failed to add gadget udc\n");
++		devm_free_irq(&pdev->dev, udc->irq, udc);
+ 		goto err_cleanup;
+ 	}
+ 
 
