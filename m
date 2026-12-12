@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096197;
-	b=RqnFz7+YPPmBIh6BEuga+VN0MgiL3iTOc6tjkxe5Fy9JQIGkGQ7nEqMXuTBetNZykp4K
-	 9ns1Z8fDcRRWgMyEaqj36vQkkcv9CzvDghl8UmRUoqZ/RPxDjgSAg0KfFf+cFLA/OMkjb
-	 8lMUSuGfBuy4hspo1fyS9CDsznr9qnZqmzZiAiqLCxp1e5BQnRwx8I14phMDcmm1H9RuP
-	 M27MDrxqfo5mP3sSFkZwXg83WUKcW3xw47f1wUi8j17q6fUYhIWopgLUyqtb38NH+gCnG
-	 paxkxwOJ5C/R8Zcnxoh7+2PU1rtLwwrV3cCTdDoXmxkjDAKVa6sfBteDJSF0e023EpA==
+	t=1797097382;
+	b=F76IwrZkEuNNgz4xXqAYaazJXHODFeVEnKmiBXPwCiDhN+kpdmVtovjlfLgto1FZ0Yll
+	 u+8tmof/k/kTOZw5SDQxtjqCcaZqEbuMPNDQmFX5dDJWDivohAnhSWUFd70RMGmRJuKrT
+	 361wrGE5WVubfXqC2glUdRmP3da2jTEbey7vMp5uvCsMiDQte0axEC6HmsDOJL5hyZocH
+	 R3oE9XTOGPOmT60Up1oLyV4unk0B92Oh5Zjb4QneJwQ6zmYvLMQxX3HpRI3hDFlrPEbDY
+	 C5L03iIjUi5XlnCDDWd3xQJcVccPI1mivsWFEbmHl06Nby2WhTv/g+tKc/p5d+5VgsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096197;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=v17VabK/YlVo2m2u3XLKGi3Udxl+iChYAt1J+pASV2U=;
-	b=M0GnQn15Q2KjpgEDgxThGPZtVh+u+/qAuu9Lo0lXFNMeACXdXDa3goCFYn+oyJslK6nQ
-	 WHKi6c+rWQ4+QpIS9P02qT+r6G8F8h2qxaIbt4Dkf5cQ4yjmsu+CN2YWkTdJgBVQdeNR0
-	 E+7FuBMnQjaL8o/1RXK1iM3ic5D7OmhTa8fiHK0WHOrF76xDiprFDHxH7Wc6VhRFIb6cr
-	 G4jqalxHfngQjufvakJD6/lUF4rtpnQa9Gwd46gyfMRsasANiL8GgnIO6Ve5bz9xCR1ui
-	 ddQmw7LaPZih3AQLmsx24+3jWcD+IjwxPA1qrwZaGJjslIvdArKIh+Nxv1uR/0PClyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097382;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=C02tmqDmvMTQziBVRb75AzqRuPYjXxE6hpK5kKX1H/w=;
+	b=GLA0VmKaV372zFvXW5u9zlxR8tX+B7FOC9yo39UNBxEIFUjLrUfs33EnDjlJA4Yu2IYV
+	 YOsD8UL0/NUX1yfNqAU264JGCCjqk8LFalH48P228xcSsgcdy8Es1MW5JFRiaNB4Mmssf
+	 lCL5i7CJSoU2dtsFXnr3B+VhPn3UaBs5Vr8hBMn1jw0XBCChzphAuUi+dcH3YpjA9S3sw
+	 XtGSi9rI06fSRk9yGCeyMXFWe1AnAAHJdwL8fLO8kFhIxyaFof+cBNWuvbELQImxr0QCA
+	 I7CmP7Y5oBBU1IA9eBoaNacBjsHT8rhPZhbKxrA9hL+djiyvfUHpb/kDDHBQQT18bcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=R0cCJvRN;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FOQhOs0a;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A28A606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 17:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A28A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C459606A336;
+	Sat, 12 Dec 2026 17:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C459606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=R0cCJvRN
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB916195C;
-	Sat, 12 Dec 2026 18:23:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797096193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=v17VabK/YlVo2m2u3XLKGi3Udxl+iChYAt1J+pASV2U=;
-	b=R0cCJvRNXN/ZmoBHaDZISKbCnqKIGRdsOvvRt3mNOSscNV8T4s7y8yR6Y7S7Sfc0eyBuQ1
-	btJ9Glzvx+4vIftOd1+NaHn7q2sgHqt1vrmxM2YL02RNEC2HWM1KZSTiDWoauzBzT5YazJ
-	qz2+SocSc5/Z4NMdYpekmH8kH/DAsQrOXQhIucWcThyoIJibRuMpiPod9r9CYcayQ+HkAs
-	5cReFSsewrIvNNgfGRs3226TPcv1RoJNm5IWqZtGLRvr3n5BB2v/g177lGcCudShcZqGrS
-	PcYqby0Di2GA3PCl2wWesUqO73w93NcwT8wADKVOdyAkqO4CWweY8eHUxNWfiQ==
-Message-ID: <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
-Date: Sat, 12 Dec 2026 18:23:10 +0100
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FOQhOs0a
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jmv0q3WLmzMljc;
+	Sat, 12 Dec 2026 18:42:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797097371;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=C02tmqDmvMTQziBVRb75AzqRuPYjXxE6hpK5kKX1H/w=;
+	b=FOQhOs0aC9k8jZZyZPfutsXs/XysgmzZ0Ou20n04D+9ozYewXbOv20GxtOyJ6T5Mqlcpo5
+	S6S7wJ3vkVK+XZOvbygJEYHjqBd3TTewg7Zip040Vqcnmrs3lH8LGn5ADO2lC4kJIiEvn4
+	k0pggaDQFRiHUYxE51hY671Pig209ltfuqnpsDMfZWWbmlywr8K5tzXnk3rHxtarC4ZroO
+	aiGiwLe/boQOlrRWxv8Mq9oO1gYwA38v4ww+ekt+H+/NX/WD4mJIcmK0swCakf7On1lKD1
+	C92yFMLE78hAF0YsYNkOOjv4T4gfe3PqubhQqBSpyZcME2ldnamiUu13YMklVg==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v9 2/2] usb: dwc3: dwc3-generic-plat: Add Renesas R-Car Gen5 DWC3 xHCI USB controller glue
+Date: Sat, 12 Dec 2026 18:42:28 +0100
+Message-ID: <20261212174244.158893-2-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,92 +79,125 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mario Limonciello <superm1@kernel.org>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
- gregkh@linuxfoundation.org
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-In-Reply-To: <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 0217dcf54e40e696e57
+X-MBO-RS-META: 4xorwn3rhpu5cyfuqebaa8ha1zx8qs6s
 
-Hi Mario,
+From: Thanh Quan <thanh.quan.xn@renesas.com>
 
- > Can you try turning off 'wakeup' in sysfs on all your XHCI
- > controllers? Does this help?
+The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+controller with glue logic wrapper around them. Extend the generic
+DWC3 platform driver with Renesas R-Car Gen5 glue logic specifics.
 
-No, unfortunately not.
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+V2: Extend dwc3-generic-plat driver instead
+V3: Handle maximum-speed as optional property, test for USB 3 PHY
+    non-presence to determine whether the controller is USB 2 only,
+    consider optional maximum-speed DT property, but if it is missing
+    then default to maximum controller capabilities based on the
+    presence of PHY phandles.
+V4: No change
+V5: - Drop superfluous code comment
+    - Drop duplicate speed >= USB_SPEED_LOW test
+V6: Reinstate speed >= USB_SPEED_LOW test to avoid triggering on USB_SPEED_UNKNOWN
+V7: Drop wireless USB check
+V8: - Add AB from Thinh
+    - Limit PHY programming to USB 2.0 mode only
+V9: Rebase on next-20261211
+---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-I had already tried this on 11 Dec (run "B" in the table of my mail
-from that day): with power/wakeup=disabled on all three xHCI
-controllers (/sys/bus/pci/devices/<bdf>/power/wakeup for 01:00.0,
-06:00.3 and 06:00.4) on v7.4-rc6, the machine still resets and boots
-again, reset reason 0x00200800.
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index ad09065825057..da5c3efcab2b1 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -72,6 +72,51 @@ static int dwc3_eic7700_init(struct dwc3_generic *dwc3g)
+ 	return 0;
+ }
+ 
++static int dwc3_renesas_rcar_gen5_init(struct dwc3_generic *dwc3g)
++{
++	struct device *dev = dwc3g->dev;
++	struct platform_device *pdev = to_platform_device(dev);
++	enum usb_device_speed speed = usb_get_maximum_speed(dev);
++	bool usb2only = false;
++	void __iomem *glue;
++
++	/* No USB 3 PHY in DT means this is surely USB 2 controller */
++	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
++		usb2only = true;
++
++	if (speed >= USB_SPEED_LOW && speed <= USB_SPEED_HIGH)
++		usb2only = true;
++
++	/* USB2 does need additional register programming. */
++	if (!usb2only)
++		return 0;
++
++	glue = devm_platform_ioremap_resource_byname(pdev, "glue");
++	if (IS_ERR(glue))
++		return PTR_ERR(glue);
++
++	/*
++	 * The datasheet describes initialization procedure without full
++	 * information about the registers. Therefore, the source code is
++	 * based on the bare metal code shared by the board team.
++	 */
++	writew(0x201, glue + 0x26);
++
++	writew(0x11, glue + 0x81c);
++	writew(0x0, glue + 0x81a);
++	writew(0x1, glue + 0x802);
++
++	usleep_range(10000, 20000);
++
++	writew(0x0, glue + 0x802);
++	writew(0x1, glue + 0x2a);
++	writew(0x1, glue + 0x81a);
++
++	usleep_range(10000, 20000);
++
++	return 0;
++}
++
+ static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
+ {
+ 	struct device *dev = dwc3g->dev;
+@@ -232,12 +277,18 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
+ 	.properties = DWC3_DEFAULT_PROPERTIES,
+ };
+ 
++static const struct dwc3_generic_config renesas_rcar_gen5_dwc3 = {
++	.init = dwc3_renesas_rcar_gen5_init,
++	.properties = DWC3_DEFAULT_PROPERTIES,
++};
++
+ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "altr,agilex5-dwc3", },
+ 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
+ 	{ .compatible = "spacemit,k3-dwc3", },
+ 	{ .compatible = "fsl,ls1028a-dwc3", &fsl_ls1028_dwc3},
+ 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
++	{ .compatible = "renesas,rcar-gen5-dwc3", &renesas_rcar_gen5_dwc3},
+ 	{ .compatible = "samsung,exynos8855-dwc3", },
+ 	{ .compatible = "starfive,jhb100-dwc3", },
+ 	{ /* sentinel */ }
+-- 
+2.53.0
 
-Today I retested on v7.4-rc6 and additionally disabled wakeup on all
-USB root hubs and devices (/sys/bus/usb/devices/*/power/wakeup; on
-this machine these are disabled by default anyway). Two runs, both
-reset and boot again with the same reset reason.
-
-So far only unbinding 0000:01:00.0 before poweroff avoids the reset,
-and reverting the 6.12.y backport 1ea683080998 on top of 6.12.120
-fixed it.
-
-Happy to test a revert on top of v7.4-rc6 or further debug patches.
-
-Thanks,
-Philipp
