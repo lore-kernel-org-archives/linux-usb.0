@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065171;
-	b=tQnAYehL7bjjrDA36Mgo0v2XwYTGjMo+zvsd+2zdAydqBLjk+1F4CddRG5u3/VuwCOTE
-	 CsJV8o9bK17HkobjoauADOjIhADc+XWyr4ZoN0kGfNHguhLgKKfHNEwmv2SaASdiw2/Zf
-	 rGD6cCdnbhzwi+mJsXmhNMuPHEwZQ13cfRq8iUKyuaDkvI6Y6uv4zTF/d21M4y0Ejo8IS
-	 UKmxCf9CZqKlLT0d3nX/v+vym0sD3OI6XKaTPoP9e7bktxu/n+Mb4IYit6SWzINfHekDr
-	 3ke9pL/TtsjtINrVa19abEhMswQdRD4OkPg9CNGc5tU/vyLOEZkFs9qJLZVeCZM4Ngg==
+	t=1797065309;
+	b=Pr2rYR91OtF1feVmtXuvLGdHXQsnRbIR/P6hV99kKo9tvwGzsX3m+EGy6IbjhoCLa/ws
+	 UJRulZMYnSRxRWXn1RJ5l72LabcMmYm0J0bKMyPCac5AnepZPN9cEB/4C92sa3IVAHEHs
+	 vHphbmL3E4TyLRKnYEtw8pap6kXQCHT12U1dcEjPIzvvUarVgzm9dpt5JFv4Ekk8Cyq3v
+	 L6pHvwacAvPFPOzOyLkpK/b3kDytC76sCfnw7/4iYX9mdcDV3tYg0OsmrGANVqvR6eXJG
+	 Z4OVUgn+lpypkkOg8di9HKGjt/DTDI5Thk7HfkYvGgeT5FTz2p4TukFJlGuZjtpqCSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065171;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JDk//Y/uNgvwaoUhxk1+/Io3HvRUShi3SUo6ag7t2Ac=;
-	b=tSPcZPpxrMfnnWtZPEiAx4mN7fTTeRPUGs/9W2cBslDkSipXAm7d+c5FQu7S+eedrPp8
-	 /uiP0gKpm4xPZhhlxbqQYEmeJ5zTx0ga3qknWmNabrEI29cXOCw2QfulDaKYQvZMc1K0K
-	 pOFVKOVF2fhWuHzDSYXd6Wfua5nfpbINhMvohQADhpyt4YGE6O36xMRi2FMDl9KPGzQFs
-	 8DUFjCpOX8G8q2rl7GOx4PPrqYHMR/llTA99s/6RCb7rSspzpkSpf78FvyoC1h/P6lEK+
-	 9HEDT+HpBWQqv2PDspScBGmwzgiDYP7x5RF3lFEHPTmgUB8Afc0g0znaHw6ebjdJKUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065309;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=qf1tKWRcVNqb+TCBJ1r/EIrYr50ZGag/X9zITX3O9/w=;
+	b=zNx0JPiGshPJkLXLQgzDi5xU47ChX86ZZwz7F6wm3kxRjqng9P8mL88LUMPEzMpCxWJb
+	 ky4A5e5s47iAxdVs02bhQLC3+DwY8dkPPHl573BNS2mMfD7yZmLE+2JECIGmEB6puSRav
+	 b1oqhYfFIS5f1CEzrEpymJk6G8DBnSRPj2fOHs8FHsmXI/hVfTJYYjp/qqu65Wx2UHaNZ
+	 Aemn8+6DlMjDOVafy3WO+B+W1BfIYfe2GWYMK/djEQrGvpkZVCskrP8t/qEnEkzYoDglg
+	 2sUdN2Ie9TROMV6cJkfOTIAFzEZyQc2PfgIws3WizUS4zZvWkF1DYTs6r+OjDTivR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTTJQDqb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Px13W/QY";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35BF606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:46:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1590606A31A;
+	Sat, 12 Dec 2026 08:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1590606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTTJQDqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7276C1F01562;
-	Sat, 12 Dec 2026 08:46:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797065171;
-	bh=JDk//Y/uNgvwaoUhxk1+/Io3HvRUShi3SUo6ag7t2Ac=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FTTJQDqb5t/4qEOWIQi+uhFDfMql3RDI90YW0/6zv9nMmehTE+nwiYzHELLLjdPdF
-	 Np+yxVp5ESi6EQek78CV+6ZVsZ4cEltI4orVi8gredYbzcPn7g5dV4d3DlBv/I3xBT
-	 0CswgLZ9iT0lxPHzZXxBRoSK9xp2DGFFeJHsX4uKkE5pdXrZiwz9rcQnfxZcZlS4Hq
-	 ZtBeVVuwC8IhgLAPuJpqj16O5Jod68E/eG2MIWR5wZec3EdrqD/QFn/rLOACzkeeAj
-	 VVoP/GQnGoDySQ4Ix8XX2LLQh/q3+W0ezmvalu0YF2TrBIgCb1ZZYWJRSewM0uDdfh
-	 cMH5MEzrEmlJg==
-Message-ID: <sashiko-outbox-265240@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] usbip: vhci: fix use-after-free on early
- completion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shirong Zhao" <shxzhaosr@163.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261212083057.24-3-shxzhaosr@163.com>
-References: <20261212083057.24-1-shxzhaosr@163.com>
- <20261212083057.24-3-shxzhaosr@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Px13W/QY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qf
+	1tKWRcVNqb+TCBJ1r/EIrYr50ZGag/X9zITX3O9/w=; b=Px13W/QYlcyFahz5+d
+	DYj1antbOxtiMbDUz2v25nmOx43RaNu402is0FHSwzYDaNcV5+3nHscivx6dBtwQ
+	N0+0+iJjgDgPBfDdOqGFmgNKKcM2uaWBR+VZWGz1hBps5a+rl2Q+ow1R58Udwm2m
+	Jiy2UKiYH+5OUQnlIKefSPx2c=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXn9JBCh1rYFCsNg--.19661S3;
+	Sat, 12 Dec 2026 16:48:02 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] usb: gadget: r8a66597-udc: guard against empty ep->queue in IRQ handlers
+Date: Sat, 12 Dec 2026 16:48:01 +0800
+Message-ID: <20261212084801.58866-2-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212084801.58866-1-zihengw03@163.com>
+References: <20261212084801.58866-1-zihengw03@163.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,98 +64,128 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:46:11 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXn9JBCh1rYFCsNg--.19661S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4rXr1DCr4xtr43CF1xXwb_yoWrAw1UpF
+	WUGa98Kw4UXrWxur18Ja9rXFWakr9ayrW2krZ2yw17ZFn8X34DCw40qa4Fqr1qkrWkAr4q
+	9r4jyan7Kr47JrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bbBT5UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QK0BWsdCkJSLQAA3f
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usbip: vhci: redundant priv_lock and priv_rx scans in
-  vhci_pickup_sent_urb()
---
+In r8a66597-udc, irq_pipe_ready(), the BEMP0 branch of
+irq_pipe_empty(), the CS_IDST branch of irq_control_stage(), and
+sudmac_finish() all unconditionally call get_request_from_ep(ep) (which
+wraps list_entry(ep->queue.next, ...)) without checking whether
+ep->queue is empty. If an interrupt fires when ep->queue is empty, this
+dereferences a type-confused pointer into struct r8a66597_ep.
 
-commit 654a9e451f3c855246b44b9b67482f1be8dd238b
-Author: Shirong Zhao <shxzhaosr@163.com>
+Use list_first_entry_or_null() in all four handlers, disabling the
+corresponding ready/empty interrupt when the queue is empty (and still
+invoking transfer_complete() in CS_IDST when ep->internal_ccpl is set).
+In sudmac_finish(), check ep->queue and clear DSTSCLR before touching
+CFIFOSEL, waiting for FRDY, or setting BCLR.
 
-usbip: vhci: fix use-after-free on early completion
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-This commit tracks the transmission state of each vhci_priv request so
-vhci_rx waits for vhci_tx to finish sending a CMD_SUBMIT before freeing
-the request and giving the URB back on RET_SUBMIT, and rejects early
-RET_UNLINK replies.
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
+Fixes: b8a56e17e18c ("usb: gadget: r8a66597-udc: add support for SUDMAC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v2:
+- Move the empty-queue check and DSTSCLR write to the start of
+  sudmac_finish() before pipe_change(), the FRDY wait loop, and BCLR
+  (Sashiko-bot).
+- Add Fixes tag for b8a56e17e18c (SUDMAC support) (Sashiko-bot).
+- v1: https://lore.kernel.org/r/20261212040251.44470-2-zihengw03@163.com
+ drivers/usb/gadget/udc/r8a66597-udc.c | 39 +++++++++++++++++++++------
+ 1 file changed, 31 insertions(+), 8 deletions(-)
 
-> diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
-> index 741107a964660..ce093f28ab8e4 100644
-> --- a/drivers/usb/usbip/vhci_rx.c
-> +++ b/drivers/usb/usbip/vhci_rx.c
-> @@ -52,6 +52,69 @@ struct urb *pickup_urb_and_free_priv(struct vhci_devic=
-e *vdev, __u32 seqnum)
->  	return urb;
->  }
-> =20
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index 469075b06..9be5512b1 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1104,15 +1104,25 @@ static void irq_pipe_ready(struct r8a66597 *r8a66597, u16 status, u16 enb)
+ 		r8a66597_mdfy(r8a66597, 0, CURPIPE, CFIFOSEL);
+ 
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		irq_packet_read(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req)
++			irq_packet_read(ep, req);
++		else
++			disable_irq_ready(r8a66597, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+ 			if ((status & check) && (enb & check)) {
+ 				r8a66597_write(r8a66597, ~check, BRDYSTS);
+ 				ep = r8a66597->pipenum2ep[pipenum];
+-				req = get_request_from_ep(ep);
++				req = list_first_entry_or_null(&ep->queue,
++							       struct r8a66597_request,
++							       queue);
++				if (!req) {
++					disable_irq_ready(r8a66597, pipenum);
++					continue;
++				}
+ 				if (ep->ep.desc->bEndpointAddress & USB_DIR_IN)
+ 					irq_packet_write(ep, req);
+ 				else
+@@ -1134,8 +1144,12 @@ static void irq_pipe_empty(struct r8a66597 *r8a66597, u16 status, u16 enb)
+ 		r8a66597_write(r8a66597, ~BEMP0, BEMPSTS);
+ 
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		irq_ep0_write(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req)
++			irq_ep0_write(ep, req);
++		else
++			disable_irq_empty(r8a66597, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < R8A66597_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+@@ -1369,9 +1383,12 @@ __acquires(r8a66597->lock)
+ 	case CS_IDST: {
+ 		struct r8a66597_ep *ep;
+ 		struct r8a66597_request *req;
++
+ 		ep = &r8a66597->ep[0];
+-		req = get_request_from_ep(ep);
+-		transfer_complete(ep, req, 0);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct r8a66597_request, queue);
++		if (req || ep->internal_ccpl)
++			transfer_complete(ep, req, 0);
+ 		}
+ 		break;
+ 
+@@ -1404,6 +1421,13 @@ static void sudmac_finish(struct r8a66597 *r8a66597, struct r8a66597_ep *ep)
+ 	u32 len;
+ 	int i = 0;
+ 
++	req = list_first_entry_or_null(&ep->queue,
++				       struct r8a66597_request, queue);
++	if (!req) {
++		r8a66597_sudmac_write(r8a66597, CH0STCLR, DSTSCLR);
++		return;
++	}
++
+ 	pipenum = ep->pipenum;
+ 	pipe_change(r8a66597, pipenum);
+ 
+@@ -1418,7 +1442,6 @@ static void sudmac_finish(struct r8a66597 *r8a66597, struct r8a66597_ep *ep)
+ 	}
+ 
+ 	r8a66597_bset(r8a66597, BCLR, ep->fifoctr);
+-	req = get_request_from_ep(ep);
+ 
+ 	/* prepare parameters */
+ 	len = r8a66597_sudmac_read(r8a66597, CH0CBC);
+-- 
+2.43.0
 
-[ ... ]
-
-> +static bool vhci_priv_sending(struct vhci_device *vdev, __u32 seqnum)
-> +{
-> +	struct vhci_priv *priv;
-> +	unsigned long flags;
-> +	bool sending;
-> +
-> +	spin_lock_irqsave(&vdev->priv_lock, flags);
-> +	priv =3D vhci_find_priv_rx(vdev, seqnum);
-> +	sending =3D priv && priv->state =3D=3D VHCI_PRIV_SENDING;
-> +	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-> +
-> +	return sending;
-> +}
-> +
-> +/*
-> + * Pick up the URB a RET_SUBMIT refers to, but only once its CMD_SUBMIT =
-has
-> + * been fully sent: until then vhci_tx is still using the request and the
-> + * transfer buffer.  If the request exists but was not sent, return NULL
-> + * and set *unsent; the request is then left for connection shutdown.
-> + */
-> +static struct urb *vhci_pickup_sent_urb(struct vhci_device *vdev,
-> +					__u32 seqnum, bool *unsent)
-> +{
-> +	struct vhci_priv *priv;
-> +	struct urb *urb =3D NULL;
-> +	unsigned long flags;
-> +
-> +	wait_event_interruptible_timeout(vdev->waitq_rx,
-> +					 !vhci_priv_sending(vdev, seqnum) ||
-> +					 kthread_should_stop(),
-> +					 msecs_to_jiffies(VHCI_RX_TX_WAIT_MS));
-> +
-> +	spin_lock_irqsave(&vdev->priv_lock, flags);
-> +	priv =3D vhci_find_priv_rx(vdev, seqnum);
-> +	*unsent =3D priv && priv->state !=3D VHCI_PRIV_SENT;
-> +	if (priv && !*unsent)
-> +		urb =3D pickup_urb_and_free_priv(vdev, seqnum);
-> +	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-> +
-> +	return urb;
-> +}
-
-[Severity: Medium]
-Does vhci_pickup_sent_urb() need to take vdev->priv_lock twice and walk
-vdev->priv_rx three times on every normal RET_SUBMIT completion?
-
-In the common case where priv->state is already VHCI_PRIV_SENT,
-vhci_priv_sending() takes priv_lock and scans priv_rx, then
-vhci_pickup_sent_urb() retakes priv_lock, calls vhci_find_priv_rx()
-again, and calls pickup_urb_and_free_priv() despite already having priv.
-
-This doubles IRQ-disabling priv_lock acquisitions and triples linear
-priv_rx scans on the RX completion path, adding IRQ-off latency and
-contention on priv_lock.  vhci_recv_ret_unlink() also scans priv_rx
-twice under the same lock hold, even when priv is NULL.
-
-Acquiring vdev->priv_lock once upfront, consuming the found priv directly
-via a helper when it is VHCI_PRIV_SENT, and only dropping the lock to
-wait when priv->state =3D=3D VHCI_PRIV_SENDING would keep the fast path to a
-single lock acquisition and list walk.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212083057.24-1=
--shxzhaosr@163.com?part=3D2
