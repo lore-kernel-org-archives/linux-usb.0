@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100687;
-	b=nhpB11fd6DRVr9OAm1P+dKy7hqck0YCXStEQWgWTtji/QYFyhKmrzGtmB+XUY17kPWNr
-	 IraQgAieLy4aPb0oJNocXEim38LrivHlB0Rbr3DpyL7bjQFJ6jP6AtvmKMoOgE1mbOsA1
-	 4o6oIMW6Lbgqu9Ue1mg+2aWR8JDOUxbC2L+rmICuxWKjDDbfjhNSGV/wiaaD0hdyBK+uP
-	 29ZhNYAGoExwwVhMe97heE4WbchSNUySpl6zYbYcJporeX/HbhPJ3fO/rHfM3Gr3p5mbX
-	 1Z3INA4P3yMM9ERgfBwVsuQKsw9Hoc23irUEAeF26Q88+K8BTk7LcUqDyxlbzML5zQw==
+	t=1797100692;
+	b=GjJqbQlEF6elmxQerrlMH5JjD7YZUC4O9kSu7KbhKmCOcxtJicM88kO0aaihJkg/apSi
+	 0ocGbA0lkPTj1vX9KWxFtG3Q0cl1Cms4bdtDIfLMaCn85y4rOYYIlvZaPhD1vmAkjx1LR
+	 J9wx+qp8MJrYFV2umOUOVvwsHbGCLcik2rST4qewYImZrywggXYP5u+MGEkjYptlXYrKx
+	 2N515t1c0bWDTH47MCucodRB4KVc4R70dI+HYp3SteJSR5RiTZgSpMZ+NVJ5q2XcazmIR
+	 0ldt0W9x7gfpZPNsXlmSgp1iPCZcIsGTHsQ0Gh1jh8PFhLAdGsP2fEVCVc25rsj/kBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100692;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=NmL5IurVbN0RMb55zrGSNTz91eA9nnFelvYG3VEpKnA=;
-	b=ag8H7uUU5TWdiPERnRRjRqtRHD2BuJ4aeRUcwPDumU7c9XzlcWhnc/LFxvhIlb7Sjhss
-	 053YrnDpNXvhh60Gr/eyQkKHoFKLxFOC0R8y0BzBf6lZ/G3da1zaf7oOFpj3kSccgKmik
-	 1NWyK8R910Rg3z8B2H15tDQ5ZdM246sWQmW7segni2VrYXEYroGOv33KtuGt6iJvvh4yg
-	 9MCheseRZUp55w1gWYtzLvyacBZr1gKECcoB0W9TOnnqm8ndvUtyJ4/watU814VU/CFez
-	 D/ZyzixJKuFf4ZV7bNL5JwDQU2PGWVKIlKhNif/EO5yVYgvjp9+SQY4uBq1Wb8EUi7A==
+	bh=8SLdT0lCY+SsO2T/q2PzQTUJM4rPBEfybysGsa4ntFo=;
+	b=1Uctrp88ggRh707Q9oM/PpRJ/vWkCuBzYB//z9/bWd1yFHQ6qwFJy4STXnrvbfU26LTp
+	 orG21A2R9pj65jTko52aXgJAGfprUNYXB63BJzxEUgWd0LO2Vf0uYBVshhmzrCscpRzGz
+	 JTK1Wfs4eSHkhIFvWr9WGmTvk9EF4tc/gSePTWCL+DJw0VAR+RRUAv3tE0IJbcabpkfL5
+	 ca5xDN9yAJ5hPBsts3TuQwvFjdTOTW13cNawqk1LX94KORqXUnZ91WaTjV2+HnJN94JPr
+	 r5qW8KjlRDQbLS4XyslIGK0m1L/+FdevZAPEtwfHl7CWENam/d/8FBjPKEmULztofTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=rbm4ufq7cjfhndog65u5vw7w2q.protonmail2 header.b=VVdKpOxk;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=zc7te366zjg2xd56av6lxuy5pu.protonmail2 header.b=AVqMON16;
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C67A606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 18:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C67A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E667606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 18:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E667606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=rbm4ufq7cjfhndog65u5vw7w2q.protonmail2 header.b=VVdKpOxk
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=zc7te366zjg2xd56av6lxuy5pu.protonmail2 header.b=AVqMON16
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=rbm4ufq7cjfhndog65u5vw7w2q.protonmail2; t=1797100685;
-	x=1797359885; bh=NmL5IurVbN0RMb55zrGSNTz91eA9nnFelvYG3VEpKnA=;
+	s=zc7te366zjg2xd56av6lxuy5pu.protonmail2; t=1797100689;
+	x=1797359889; bh=8SLdT0lCY+SsO2T/q2PzQTUJM4rPBEfybysGsa4ntFo=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=VVdKpOxkOTTpwuQTGqWFt3PVzZpdKIJGpIy0O2jT/vdVvyiX/wyUJaS5k5QCLPOZB
-	 PTBkFDfEKEYHtVEmblGipsiIvpuiOYGo+xeFUotanG3JrbmEl0vU8q7kuALSNR3xU3
-	 /f9FUw9pdtLeHNbcnRxcALeQFbPRHVYG6ZErWSxSLJXUhWrQVR3+l3pqVVfr1FlQuY
-	 Fdob7MtX/S43h753BQzqwExTQTDdE20Pl8ZySbj6n7sqIG93TT2cohB/lwX2OEvEsV
-	 fbSGOWal18/KSICEFLcWMTMqQzN4JkclggrQA71o18JzVFR2qwLocF7D84sCLgXPyZ
-	 ruoG/FQkN9xJQ==
-Date: Sat, 12 Dec 2026 10:27:44 +0000
+	b=AVqMON16Ochm429IzWp06W9ESRxKfCQP5Mgp5RCSedJgWHDhhozdySDkMun4sfF80
+	 Gq4dDtyxWhXfxOpoy0yJWePXpzaLyPTmN6wNDqodm8b0gzbV1BXIsurF27QIarQkwW
+	 wEC88akFz02zEyawZjgV1uIVzcwtCKjpk2Rwc4eKDcJBjWIlM8GrizU4gUECh+PuLH
+	 jN0vI3Q682CfbFzPWfe/l+GG4bBvuHWMiEontRTOTPKM4iHs/2yFIYzfiVeQzhv0ne
+	 I/+r4kmDtS4s7WykuO//0D90BAsIu8wtk34iaF1C8DkIEdCZRzfVSk3sFIh5qpAWI5
+	 pr5MYY+U8bPYA==
+Date: Sat, 12 Dec 2026 10:27:50 +0000
 To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Hongren Zheng <i@zenithal.me>, Suwan Kim <suwan.kim027@gmail.com>, Anirudh Rayabharam <mail@anirudhrb.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH 1/4] usbip: stub_rx: do not use stub_priv after dropping the lock in unlink
-Message-ID: <179707125195.2941208.3255313071818149587@proton.me>
+Subject: [RFC PATCH 2/4] usbip: stub_rx: do not read priv->num_urbs after the last submit
+Message-ID: <179707125195.2941208.2901291123812032930@proton.me>
 In-Reply-To: <179707125195.2941208.7396187423049414477@proton.me>
 References: <179707125195.2941208.7396187423049414477@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: b7e57d4acb868338acc4c3771337affa379f8fc5
+X-Pm-Message-ID: 42e2fee5010384cd9ef2a7bf659820cbe22b7771
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,112 +67,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-stub_recv_cmd_unlink() sets priv->unlinking, drops priv_lock and then
-reads priv->completed_urbs, priv->num_urbs, priv->urbs[] and
-priv->seqnum while it unlinks the URBs. Once unlinking is set,
-stub_complete() frees priv, its urbs[] array and the URBs as soon as
-the URB completes. That can happen on another CPU right after the lock
-is dropped, or from inside usb_unlink_urb(), so the loop reads freed
-memory and can pass a freed URB to usb_unlink_urb().
+The submit loop in stub_recv_cmd_submit() checks i < priv->num_urbs
+after each usb_submit_urb() or, for the requests handled by
+tweak_special_requests(), after calling stub_complete() directly. When
+the last URB of the request completes, stub_complete() moves priv to
+priv_tx and wakes the tx thread, which sends RET_SUBMIT and frees priv.
+The loop condition is then evaluated once more on the freed priv. For
+tweaked requests the completion runs synchronously in the rx thread, so
+only the tx thread has to run first. If the stale value is larger than
+the index, the loop goes on with priv->urbs[] of the freed object.
 
-CMD_UNLINK comes from the usbip client, so the remote side can trigger
-this by unlinking a URB that is about to complete.
+The usbip client controls when this happens, since it chooses the
+requests.
 
-Take a reference on every URB that still has to be unlinked while
-priv_lock is held, and use only those references and the PDU after the
-lock is dropped.
+num_urbs is already a local variable with the same value, so use it.
 
-Fixes: 4d7b5c7f8ad4 ("Staging: USB/IP: add host driver")
+Fixes: ea44d190764b ("usbip: Implement SG support to vhci-hcd and stub driv=
+er")
 ---
 Testing: live KASAN/UBSAN kernel at c7e6e95444f8, usbip between two
-KVM guests, dummy_hcd and g_zero on the server. The test runs 500
-submit, 1 ms wait, unlink loops on g_zero loopback, then 2,000 racing
-submit/unlink loops (0-300 us apart) on SourceSink.
+KVM guests. The test sends 500 CLEAR_FEATURE(ENDPOINT_HALT) requests
+with stub_tx at SCHED_FIFO on the same vCPU as stub_rx, then 2,000
+more across vCPUs under SCHED_OTHER; plain testusb control and queued
+unlink runs also exercise the same path without scheduler tuning.
 
 Unpatched (7.4.0-rc6-00544-gc7e6e95444f8) server dmesg:
-  BUG: KASAN: slab-use-after-free in stub_rx_loop+0x2254/0x2fe0 [usbip_host=
+  BUG: KASAN: slab-use-after-free in stub_rx_loop+0x2539/0x2fe0 [usbip_host=
 ]
-  Read of size 4 at addr ffff888009e03930 by task stub_rx/115
-  CPU: 1 UID: 0 PID: 115 Comm: stub_rx Not tainted 7.4.0-rc6-00544-gc7e6e95=
-444f8 #1 PREEMPT(full)
+  Read of size 4 at addr ffff88800a256830 by task stub_rx/113
+  Allocated by task 113: ... stub_rx_loop+0x6d2/0x2fe0 [usbip_host]
+  Freed by task 114: ... (stub_tx)
+  (also hit unassisted during testusb: BUG: KASAN: slab-use-after-free in s=
+tub_rx_loop+0x2539/0x2fe0 [usbip_host])
 
 Patched (7.4.0-rc6-00548-gfa7760d03e5f):
-  patch1_loopback summary: target=3D500 submitted=3D500 unlinked=3D500 reap=
-ed=3D500 delay_us=3D1000
-  patch1_race summary: target=3D2000 submitted=3D2000 discard_ok=3D1999 rea=
-ped=3D2000
-  (0 KASAN/UBSAN reports in dmesg)
+  patch2_clear_halt summary: target=3D500 completed=3D500
+  patch2_clear_halt summary: target=3D2000 completed=3D2000
+  (18/18 testusb runs rc=3D0; 0 KASAN/UBSAN reports in dmesg)
 
 No Signed-off-by: I post under a pseudonym, and the DCO asks for a known
 identity. If the change looks right, could a maintainer take it over and
 sign it off under their own name? The change was prepared with an AI
 coding assistant.
 
- drivers/usb/usbip/stub_rx.c | 33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ drivers/usb/usbip/stub_rx.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index 1e9ae578810d..377c2f83677c 100644
+index 377c2f83677c..d2981f17d838 100644
 --- a/drivers/usb/usbip/stub_rx.c
 +++ b/drivers/usb/usbip/stub_rx.c
-@@ -213,9 +213,10 @@ static int tweak_special_requests(struct urb *urb)
- static int stub_recv_cmd_unlink(struct stub_device *sdev,
- =09=09=09=09struct usbip_header *pdu)
- {
--=09int ret, i;
-+=09int ret, i, first, nr_urbs;
- =09unsigned long flags;
- =09struct stub_priv *priv;
-+=09struct urb **urbs;
-=20
- =09spin_lock_irqsave(&sdev->priv_lock, flags);
-=20
-@@ -223,6 +224,22 @@ static int stub_recv_cmd_unlink(struct stub_device *sd=
-ev,
- =09=09if (priv->seqnum !=3D pdu->u.cmd_unlink.seqnum)
- =09=09=09continue;
-=20
-+=09=09/*
-+=09=09 * Once priv_lock is dropped, stub_complete() may free priv and
-+=09=09 * its URBs at any time. Pin the URBs that still need unlinking
-+=09=09 * and do not touch priv after the unlock.
-+=09=09 */
-+=09=09first =3D priv->completed_urbs;
-+=09=09nr_urbs =3D priv->num_urbs - first;
-+=09=09urbs =3D kmalloc_objs(*urbs, nr_urbs, GFP_ATOMIC);
-+=09=09if (!urbs) {
-+=09=09=09spin_unlock_irqrestore(&sdev->priv_lock, flags);
-+=09=09=09usbip_event_add(&sdev->ud, SDEV_EVENT_ERROR_MALLOC);
-+=09=09=09return -ENOMEM;
-+=09=09}
-+=09=09for (i =3D 0; i < nr_urbs; i++)
-+=09=09=09urbs[i] =3D usb_get_urb(priv->urbs[first + i]);
-+
- =09=09/*
- =09=09 * This matched urb is not completed yet (i.e., be in
- =09=09 * flight in usb hcd hardware/driver). Now we are
-@@ -258,14 +275,16 @@ static int stub_recv_cmd_unlink(struct stub_device *s=
+@@ -624,8 +624,12 @@ static void stub_recv_cmd_submit(struct stub_device *s=
 dev,
- =09=09 * so a driver in a client host will know the failure
- =09=09 * of the unlink request ?
- =09=09 */
--=09=09for (i =3D priv->completed_urbs; i < priv->num_urbs; i++) {
--=09=09=09ret =3D usb_unlink_urb(priv->urbs[i]);
-+=09=09for (i =3D 0; i < nr_urbs; i++) {
-+=09=09=09ret =3D usb_unlink_urb(urbs[i]);
- =09=09=09if (ret !=3D -EINPROGRESS)
--=09=09=09=09dev_err(&priv->urbs[i]->dev->dev,
--=09=09=09=09=09"failed to unlink %d/%d urb of seqnum %lu, ret %d\n",
--=09=09=09=09=09i + 1, priv->num_urbs,
--=09=09=09=09=09priv->seqnum, ret);
-+=09=09=09=09dev_err(&urbs[i]->dev->dev,
-+=09=09=09=09=09"failed to unlink %d/%d urb of seqnum %u, ret %d\n",
-+=09=09=09=09=09first + i + 1, first + nr_urbs,
-+=09=09=09=09=09pdu->base.seqnum, ret);
-+=09=09=09usb_put_urb(urbs[i]);
- =09=09}
-+=09=09kfree(urbs);
- =09=09return 0;
- =09}
+ =09if (usbip_recv_iso(ud, priv->urbs[0]) < 0)
+ =09=09return;
+=20
+-=09/* urb is now ready to submit */
+-=09for (i =3D 0; i < priv->num_urbs; i++) {
++=09/*
++=09 * urb is now ready to submit. Once the last URB has completed,
++=09 * stub_complete() and the tx thread may free priv, so do not read
++=09 * priv->num_urbs here.
++=09 */
++=09for (i =3D 0; i < num_urbs; i++) {
+ =09=09if (!is_tweaked) {
+ =09=09=09ret =3D usb_submit_urb(priv->urbs[i], GFP_KERNEL);
 =20
 
