@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089308;
-	b=DAr0oIk8Oe1rvjARHeljY0Rki/di5kKTAQVywL2INO07gG7XCJU0iwj4mEsXQoPTfS+w
-	 i3+F/vFPSBEBZIfILZBTiIRaLRTxbu5471Lc6/zuTgPglAnFWRmaO/uoyFgLPtgKEDudu
-	 lBCMV4V6c3Wnxe0yvCf13kzG6lyq7OUZFw40A3RJwxcSxLmM8GLer3HuCNAbs4+Xv4qEU
-	 mMI9eBQtXJyltoJkVXb+ueaFZJLNORzv3as1DGA3qZcZk+Pd6MHWp/iUhslqUljSKo4fk
-	 F2tfHJe9OhacesZT4m4wtOunZh0d3ihkSMmkH5BVayimBYiDMgtcnj1XWtI5NtSF6cQ==
+	t=1797091642;
+	b=n13S+McAlcGMvoVmITlpfAjnZ9PZkRwjo0ryvI4EBaXX57Sfwh5biehxET0o0PxMLxXw
+	 VbgT2tTlBDFadd0ewMiqtyHMATTjU65x1J6Zh4+lrQVSMQW8pPZ5cWaipHRYShXcMkjtM
+	 aCfARTMdM7+TxpOosJoU84gInbVXEJyu9ZXt8Fc6NhuDemXRB/31rTHxy1t9Vsb32CXyw
+	 2bbp5WdArwQoXyQf/dmNphIRXL3+Lsgavzb3T6p5kjXXgOM6Q/hviAgvQgTkASQu0t9fa
+	 0jt0cq88mLcmuRfi3ArsvkkkXYOszTQcjQ7RcG9QtFbmqrTLkpLdz+k3AeCaIcKYOQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089308;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FdJUH8gVyrlcol6uVupjp5+ku2dacZlUBBblQJUVqeM=;
-	b=eye+JPY3VhZn0hQ5qSyZW0Ossri2XEt8vNYUieET2ljHRXVjbn2jHfWxkYvM2a2BmYM9
-	 aF5Nn7J3jV58p9txOYqchlSUd8Z1Y2nzVw9KeS/BHAz5ytgF2qBRyvnNSFaYhbHsQQERT
-	 kfgl8hTEFs51csFYLns9tbZkKJu0y+x5P/wD6d0Li/EbzGoFrfuPCVzf6LH40SwAgbX0D
-	 890iMhfs7n3J/FCa/64WmcX7uc8X1Q0X8HJARRqBYSwrHrtIFIxzgSLq/TMbk9NSO0Xbw
-	 h9yVtVXaInMPX/dmyp5KlJVpHuK/kIa4j1tW0qUWXYoBP2Hx8mH3CteSGFdJvxslvYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091642;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1oXkxO1h6V812TiF/O1x/VHzTrjuacj4zM5e5pF589E=;
+	b=v2LHVGwQslIWP+pAD8lTJNbFfzD/DgOWvDXLEkbfIu1aeEB6kSWkxCbx9zsrmjG+6sUe
+	 s0zj+bw8QKTz8zpfAXvPwfjdLhrEpiYU/gQHGbyL56m4G+dauk1dx3UrplsfHZrsuAlXs
+	 l2PJE5sNmF4MXCJRUMAtF4HdHUe6GKHAq5UzaQZcdDXBND2TqynoKflWx+sNH0AuqgDPL
+	 b1OTfw+HprATFD7IKlSlNXK/TWNBTBZPV8pif/EuinSh76zCYue2tDnaJIr2SDC+udwVm
+	 NDkj58PCqTyKKcxHLoW8Drcjf0bhThCDagvcqfuB/bzAoeRUrSsgX0rshNJk18t01Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOuS01Bl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoRLHKIl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C39F606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 15:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8CA606A327
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 16:07:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOuS01Bl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7AB1F00936;
-	Sat, 12 Dec 2026 15:28:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089307;
-	bh=FdJUH8gVyrlcol6uVupjp5+ku2dacZlUBBblQJUVqeM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=aOuS01Blm8Z1KR7NsILpc2InmFX5C3Q/AxXR3QF9WNG8Ucl43OXjFc2CjUar+wHSM
-	 4RCc1MWxe3Xg+3j28hnk9IeFmxcBwxZiKdF6Ru1yURcY9EAkaHdWLmYyqlwqRDe98H
-	 rPhcbyNB9qdsIx+HaQMB2g1/zlROOxWXQ78iOS7RZ8Xabww3MZ6r8IWM2Cer01i7aC
-	 Nq0rCZIrkNgF2qLp4uxSLZxL32t4CoZsXOTj8OVqS7tURD2Uc+0cHJUhiKfnwl9TWs
-	 m3zFnSaDkxSfljm3o9Jd/wf9/wkig2i3NW9c3v7IpIQfBGeqBdAFMexD2o5M6enpO7
-	 C1tpHbZ/ejHTA==
-Message-ID: <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
-Date: Sat, 12 Dec 2026 09:28:21 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoRLHKIl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E111F01562;
+	Sat, 12 Dec 2026 16:07:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797091642;
+	bh=1oXkxO1h6V812TiF/O1x/VHzTrjuacj4zM5e5pF589E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JoRLHKIlC/gUD/UEy4Jkmm2FAesPei0dYKOoUIaOFn05CW03Rc97IsPsOFBXPyAkO
+	 frDFGY3oz5nQnbFIs0THGyaHSe2/8aTOuxXICOOzjRp6wlIIJJdNMIJd56B9eyrepE
+	 Ahtv6e5JamWgvdK7FjPaWfZmlJio+iJLt1wuDEcA=
+Date: Sat, 12 Dec 2026 17:07:16 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: faycalbaklouti <uugzozefng@proton.me>
+Cc: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>,
+	Ignat Korchagin <ignat.korchagin@gmail.com>,
+	Suwan Kim <suwan.kim027@gmail.com>,
+	Kelvin Mbogo <addcontent08@gmail.com>,
+	Endre Kollar <taxy443@gmail.com>, Karol Kosik <karo9@interia.eu>,
+	Igor Kotrasinski <i.kotrasinsk@samsung.com>,
+	Krzysztof Opasiak <k.opasiak@samsung.com>,
+	linux-usb@vger.kernel.org
+Subject: Re: [RFC PATCH v2 4/4] usbip: stub_rx: reject negative lengths and
+ SG on control or ISO pipes
+Message-ID: <2026121254-aversion-itinerary-3170@gregkh>
+References: <179705376184.2692759.3157093445238577862@proton.me>
+ <179705376185.2692759.6061876429070642471@proton.me>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,52 +62,13 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Content-Language: en-US
-To: Philipp Plocke <philipp.plocke@delta4.net>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
- gregkh@linuxfoundation.org
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179705376185.2692759.6061876429070642471@proton.me>
 
-On 12/12/26 08:55, Philipp Plocke wrote:
-> Hi Mario,
-> 
-> thanks for the patch. I tested it on top of v7.4-rc6 on the affected
-> machine (ASUS TUF GAMING B550-PLUS, the board mentioned in your commit
-> message). Unfortunately it does not help here:
-> 
->    Run  Action    Result                        Reset reason
->    ---  --------  ----------------------------  ------------
->    M1   poweroff  resets and boots again        0x00200800
->    M2   poweroff  resets and boots again        0x00200800
->    M3   reboot    normal reboot                 0x00080800
-> 
-> (0x00200800 = "ACPI power state transition occurred",
->   0x00080800 = "software wrote 0x6 to reset control register 0xCF9")
-> 
-> Boot and USB are fine with the patch: all three xHCI controllers
-> (01:00.0, 06:00.3, 06:00.4) come up and all USB devices are present.
-> 
-> So the result is the same as with plain v7.4-rc6. Reverting the 6.12.y
-> backport 1ea683080998 on top of 6.12.120 did fix it here (two clean
-> power-offs, see my first report), and so does unbinding only the
-> chipset controller 0000:01:00.0 before poweroff.
-> 
-> I can test a revert of 555040535119 on top of v7.4-rc6, or any other
-> patch or debug build, if that helps.
-> 
-> Thanks,
-> Philipp
+On Sat, Dec 12, 2026 at 05:37:08AM +0000, faycalbaklouti wrote:
+> Not signed off: I contribute anonymously, and the kernel requires a
+> known identity for Signed-off-by. If the fix is useful, please take it
+> over under your own name (see the cover letter).
 
-Can you try turning off "wakeup" in sysfs on all your XHCI controllers? 
-Does this help?
+Sorry, but no, this is not how kernel development works at all.
