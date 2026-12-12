@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065603;
-	b=tlQzV/Zc2aeZCmqUAobmoRkPzCMzwvQQfsXvnJLEX5Su+doJ4GT7pOAsqXJaKWb+aSmy
-	 GG5RplqAd0RPj2AWKWAm35od0DL+anM2J3wfSD/pNwRwYw7Anp5CSCMV8s+5W/CuwWhFm
-	 GzvUY9h5QTq+2Udp+GMfiRpi95tcoBHrKq5gFe3zhmgjgsBU+eCt9QvGh/Fnx8SSN7Ym0
-	 BWBEH+dOfUAd+rGbZ0fnprR+fS5j08XJUemcxscTUIpMJaE2uRyJPbZZd1toR9vFQO3lH
-	 jgCnLoAjf6TwrXu8MJ1f8bdQjritk7lHBU58fnv889lWIUh/QVfBOJA+CzwSsid86vQ==
+	t=1797065601;
+	b=ALZYi+91OuIlfnBA78G/XxMRm+f+ODbiajrNnGnvR5q2WapL0m3L3frKBL6wZWB2UENX
+	 s+iEVrneQU3JSxKxVhhpaWhL5xtIGo6zJh8i467rKwHmic4k+Wm0xTB5S2W68OtSAHb6K
+	 TuQUyQW8qwlL/T1si07hOgI3khdrajn7fCKv5T+Q+fCXWgLCm/SR3fPuQm49Bi3IA8757
+	 ZnbmGetyKxNizP7vHtidMDrxfyO3xcnn8IGtrjXJ7cNjQooDgyOHWgGtM4OfB+6DF53pp
+	 9uEC+YuiXpMLbQc6m5S4AqV2nxZi8LcIEW6Tz/37lSOo2qSlmeJh1AYfN9qJLoU+bvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065601;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Zt7SM99Die5dDYQp3um/lrR4dhHhpUym/9pQs4F7IGQ=;
-	b=gMVVJZOGhCeAfCkWS9C5eeByBesc/TuMPR+yf5sNl2rpZj/IKEvTNPRH2elvS/mlhfuC
-	 DtmWRay9lEYrV//4beKpJugH3fXCEtGUtL/1bUM92uIeEjEe1zWTllJLihxNJGfgGVmBF
-	 +gH0RASPXsSn2vcwZ42bYwA/LvTnnUe1HnNXQWd637W70q5Mscgi0nhohWJMaRGaSK3k+
-	 6HwBXNqonCiG4EttchU2n0qSgHTj6XfSebomn298gLHOLo0GE2paGF0AUKHadBdPNfULj
-	 PYY06FUYzw2pLBF0P4DebDndJxGvhruKjXEWqZ/7Da+VDs4Tbpxqf+PK5noWmPczRzA==
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
+	b=Z9LP5SQiwFqWLzJuugOA+oY7znXjluzZdcFF8yxQ5bRaltvciIaeHNt4N6hYCDdnShUs
+	 wluLsIiQHv2wGz6aQthgYdeqX+UVBfG6gQjpuN2Gg/C3I3RG3XFQ9abUyklEMOWALaXH2
+	 aspzk33niD1dbKF3AKjd541o4TcZ3ISy5FrSMKNJ2JjqXisDE275xsaNWLq/zGYRqu0Nd
+	 TxUPJwYVLp8ANnoLujU9naKxWptJY9uAPRDGhaDQkuN6nubK72dtJQJh7KBYxIaPDPvUf
+	 16v8Faq7UBPgAMNx7MaOKOVfbG0iBUH0UpeaicN8O4/YdO4u3sSSVpyGTPQvKlH2L9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njrzsXf1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1C3606A69A;
-	Sat, 12 Dec 2026 08:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1ED606A31D;
+	Sat, 12 Dec 2026 08:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njrzsXf1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB73B1F01564;
-	Sat, 12 Dec 2026 08:53:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DD71F01562;
+	Sat, 12 Dec 2026 08:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797065603;
-	bh=Zt7SM99Die5dDYQp3um/lrR4dhHhpUym/9pQs4F7IGQ=;
+	s=k20260515; t=1797065600;
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=njrzsXf1hvMe+ryA4EYvN9ykVfRs0MkM5hut/0QqW0JjPCojpuaOce4rjHf0z1mVM
-	 irqdGH4yieFmH6J5HTfpE8VnSRzpBJhx4zU4uGWy5MFh2L7Zv+R0DrlNw1OAX/Vv+k
-	 na8HXYehjDfzviLkZlS5ANSd/vLewRkXteeWqqZSTXhfNomiSfmHb78C2zktv1Slxc
-	 /5iY8Y0egQBgeOkCcQ3qI1lserjeqbvWOvGC6Y3iBmYUOMKRYAU/yk6zCleSvXk0qo
-	 pmHk8BBu5pODYgee7FLRNFA8OCLo8f7shhoDwWwRT1DJqH3tdtrwyYVaWmtH6qdaZK
-	 Eg2ljNleiVpGg==
-Subject: Re: [PATCH net-next v11 03/12] r8152: add rtl8157_change_mtu() for
- RTL8157 and RTL8159
+	b=oxFNxuj9m3pVuj3ha8SkzO7sEfLxdL6XxsE+A7Id1dKAvW9a3mbbfDrVahds703WR
+	 4T8YaGi/WpmOIRQDuyNhsztgzdoVzppS9TfoP/pWwKHaX+fREKm+szXBopepVB/UE5
+	 8S1U7OqOAf2hYIP1ZcB3Q1NIymmjo3aHlf1iM49avQpYtmglPi7WhWNVdyHd90qVEo
+	 OWpUpaqSBY5EUJSHWxi3FrtGQVM8b2cBOJnQU4Jjp+Rg4PYGcZgcsyGDa11HwOfbKp
+	 C371YDQqhob40AlLyqQpK69uG4f07fecEYnkfmZaP89dT5jUBdpwXJeloXGO2Thqag
+	 7QXAs4Zhcj4ig==
+Subject: Re: [PATCH net-next v11 01/12] r8152: fix
+ RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sat, 12 Dec 2026 08:53:22 +0000
-Message-ID: <179706560240.3148.13053272257233802178@kernel.org>
-In-Reply-To: <20261208072343.2411-4-nic_swsd@realtek.com>
-References: <20261208072343.2411-4-nic_swsd@realtek.com>
+Date: Sat, 12 Dec 2026 08:53:19 +0000
+Message-ID: <179706559962.3148.8393300437054361508@kernel.org>
+In-Reply-To: <20261208072343.2411-2-nic_swsd@realtek.com>
+References: <20261208072343.2411-2-nic_swsd@realtek.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,47 +71,108 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "r8152: add rtl8157_change_mtu() for
-  RTL8157 and RTL8159" never says what actually goes wrong for users…
+- [Low] This patch carries three Fixes: tags (195aae321c82 from 2021,
+  fd3c7d080df5 and ad2a55b63b41 from 2026), so it will be picked for…
 
 --
 
-r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
+r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
 
-This commit adds rtl8157_change_mtu() for RTL8157 and RTL8159. Instead of
-the fixed MTPS_JUMBO used by rtl8156_change_mtu(), it programs PLA_MTPS
-from the configured MTU, with a 10K minimum and a 0xff cap. It also makes
-rtl8156_up() call tp->rtl_ops.change_mtu(), so each chip uses its own
-helper.
+This commit changes the register settings in the shared rtl8156_up() and
+rtl8156_down() paths for the RTL8156, RTL8156B, RTL8157 and RTL8159 chips.
+It removes or changes the version gates on PLA_RCR1 BIT(3),
+USB_SPEED_OPTION and PLA_MCU_SPDWN_EN, and adds Clear_SDR setup. It also
+sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry, and uses different
+OOB RMS/MTPS values for RTL8157/RTL8159.
 
-> RTL8157 and RTL8159 used rtl8156_change_mtu(), which programs a fixed
-> MTPS_JUMBO. Per the datasheet they need an MTPS scaled from the
-> configured MTU instead: max_pkt_size / 64, at least 10K and capped
-> at 0xff.
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 4815235e8e730..d00cc911ae135 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -6820,8 +6820,7 @@ static void rtl8156_up(struct r8152 *tp)
+>  
+>  	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, NOW_IS_OOB);
+>  
+> -	if (tp->version >= RTL_VER_16)
+> -		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+> +	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+>  
+>  	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, MCU_BORW_EN);
+>  
+
+[ ... ]
+
+> @@ -6860,6 +6860,23 @@ static void rtl8156_up(struct r8152 *tp)
+>  	if (tp->version < RTL_VER_16)
+>  		r8153_u2p3en(tp, true);
+>  
+> +	switch (tp->version) {
+> +	case RTL_VER_13:
+> +	case RTL_VER_15:
+> +		/* Enable Clear_SDR */
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
+> +		break;
+> +	case RTL_VER_16:
+> +	case RTL_VER_17:
+> +		/* Enable Clear_SDR */
+> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
+> +		/* Clear SDR bit */
+> +		ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(15));
+> +		break;
+> +	default:
+> +		break;
+> +	}
 
 [Severity: Low]
-Could the commit message say what actually goes wrong on these chips with
-the fixed MTPS_JUMBO value? The patch has two Fixes: tags (fd3c7d080df5 and
-ad2a55b63b41), so it will likely be backported to stable. It would help to
-know which MTU range is affected and what the symptom is: TX failures,
-truncation, stalls, or only lower performance.
+This isn't a bug, but could this patch be split up by chip generation?
 
-This also changes behaviour at the default MTU on RTL_VER_16 and
-RTL_VER_17. Before the patch they got:
+The commit carries these tags, so it will be picked up for stable:
 
-    #define MTPS_JUMBO		(12 * 1024 / 64)
+    Fixes: 195aae321c82 ("r8152: support new chips")
+    Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+    Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
 
-That is 192 (12K). With rtl8157_change_mtu() at MTU 1500, max_pkt_size is
-1522, so this line:
+The RTL8156/RTL8156B parts don't look like they can apply to trees older
+than fd3c7d080df5. At fd3c7d080df5^:
 
-    ocp_data = max_t(u32, max_pkt_size, 10 * 1024) / 64;
+  - RTL_VER_16 does not exist.
+  - rtl8156_up() already clears USB_SPEED_OPTION RG_PWRDN_EN |
+    ALL_SPEED_OFF unconditionally.
+  - rtl8156_up() has no PLA_RCR1 BIT(3) clear at all.
 
-gives 160 (10K). For jumbo MTUs, up to the max_mtu of
-size_to_mtu(16 * 1024) set in rtl8152_probe_once(), the value now scales up
-to the 0xff cap.
+Both gates edited here, "tp->version >= RTL_VER_16" for PLA_RCR1 and
+"tp->version < RTL_VER_16" for USB_SPEED_OPTION, came in with
+fd3c7d080df5.
 
-Could the changelog also mention that the default MTU now gets 10K
-instead of 12K?
+The new switch statements in rtl8156_up() and rtl8156_down() use
+case RTL_VER_16 and case RTL_VER_17 labels, so they would not compile on
+those older trees.
+
+That means the changes that matter to existing RTL8156/RTL8156B adapters
+would need a manual backport:
+
+  - the PLA_RCR1 BIT(3) clear
+  - the 0xd3ca BIT(15) Clear_SDR on RTL_VER_13/15
+  - ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry in rtl8156_down()
+
+The commit message also only says:
+
+    Several settings the datasheet requires for these chips were either
+    missing or gated on the wrong version range
+
+What goes wrong without each setting? For example, does WoL/OOB wake fail,
+is the link lost after ifdown/ifup, or is it a power state problem? Without
+that, it's hard for backporters to judge whether the 195aae321c82 Fixes tag
+is worth a backport.
+
+This entry also reads more like a cleanup than a fix:
+
+    - PLA_MCU_SPDWN_EN is not used by RTL8157/RTL8159, so stop managing
+      it on up/down for them.
+
+Would it work to have one RTL8156/RTL8156B patch with Fixes: 195aae321c82
+and a separate RTL8157/RTL8159 patch with their own Fixes tags, each
+stating the failure users would see?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208072343.2411-1-nic_swsd%40realtek.com
