@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087378;
-	b=RdCSThcyvo56pCyrr7OaYB88AR5eufoREKTyjUCZdjqX6V3jQHubRJnyWKdF++IuJ+xe
-	 voRjWojMGPDs2z1SOH/EiQ3Ouxznvh3RAiFIrVvRvRnm5ARkuYSgfxDT+e17bNscLPzVa
-	 6007HipDO7zY2YOVSFH+vQn5usqL0239iEofu+bJFDSvr41NUaRqQYoeakOzgoRz43mxi
-	 LPN2pbprdIjs6Er9tp+FFpo6YQ9qFZPQmnjLdQge/eXjvBB0dAUmuBHZbvz4nYnm1XlgP
-	 SZqDfbq7xDgm7AVzuECR3+LSBAHcOnj8cP4nv9qAai3xXUrK9qFQx4k3Fd7kjc99hoA==
+	t=1797087676;
+	b=c6mE5FKluNXMteKYKXeX3ICN8TLnLz1G0o4BsA/95QG54qZz/cmEQQImSyJ8QkcD0NO7
+	 dTEvRUPYjtJvzkbFNY2wFrE/QaUFf/0SpWjrTKpT490Ogt1mzzMnBgzHRWis20l3rj2rR
+	 rML0vMtFzaOtKnDggGYZpY4L1Xeiir3R4ds+YUJP1R7b/cRL3l5RULYuJWJe6uol09I65
+	 P0AkdqLtmWcny8MzjvOvj9O9Xr7QopyiY1bjKcHRVGzjOk1QUtqsral7H2l/pKHpKTHNG
+	 0wPlcjZ8Qkw9H3poGndI1w7JlVFeIdGxhnaCzPMJ0oPZp0uoIdjhciaJ8P0DDr1UuMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087378;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
-	b=2lXBYSiTunJvwX7R4gcfbHeSlOndJFBVAG/XTT3CKoaJlXv8WZKv4OsaAaVvQIvKVWas
-	 eutlVdg+XWBAgt+oE1mZtSgJl8gPd5kiqZwcwGg3OwZvfI3I554g6GPrM6/+3LYegtbff
-	 liHYQ76gfRtHDAx45qIJKoyT1eaSvG+2YkjWtotNRYYw8LbGmtfE0qIcXPlEhvFjZyPXw
-	 535widPBhpkKu7HAXhczpZY7lbMYz5jvmZDvsqxFPWqFRSp/b4sFbf0N0DITls+KhkYGT
-	 EbUQwwBds9w2XifalSBPogr5z+UBF0F3fVa8/YNnOlE0ZVjNELRnq69jfMjOSAcrqAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HFHa3OX4J13+mkODIByppZgUG7NR8eGt91QUai/Ao4Y=;
+	b=pOi/UPp1DykigOANfdY2WStTfJ39jsjFX9Gu6wWULRBnpwE59M1iy/l6Qnk+Xy3bo7OY
+	 YNR47aXyDXIgaaF7S1zkVw1P24KINkrJ3bEIJOze2hwomJ65FMloKLGtkc1hxKFOv9Eee
+	 GaHMfRnpu+Qn5C77QzFuMI4/Vw5vT3NJ2NRHFb0MvfsVzvrCWqTlmqRVPNGpICx2yjbH7
+	 VgqpW6EQEycCSPg2awlCt1UsdW4bNXefzO2FtzbTzP11MWSIejXblwCS2njpmySQygOG+
+	 BJ/wv7Iuq7AkTCTqs9CVcO8tOuqQFcp6fC10DG4IplWwl2MpYTiynevEFzNRa8JSg3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2eRiW03;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5298606A31A;
-	Sat, 12 Dec 2026 14:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5298606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6ACF606A31D
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 15:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78C7061C32;
-	Sat, 12 Dec 2026 15:56:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797087375; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
-	b=nDFbKUPUbs8VCB0Vf/BbqgiHtbOFjVlcqDLzd2/lVWy7JjkOrFkvjlXcUuqIs/HzxmUuG5
-	roAOXo25yG83JrQxRv2vDS4+X+L9e8/CjVdIjPSuYdkgnzV7N1QdEoGY+8A9JLIEXEm9KQ
-	YL7AnjWce4RfWgDvWnQd16FSJvvivIInpPBs+a+9nZFHO4f7U7f3a2oNBYAMq2I+MxOCEG
-	SR05uz1f4Sy6CrOrM3CKRikU1EUSjQtW0/SF+mj+2zdF8hVDTyB33WuhXMVx6NzrQG40QL
-	c37EztoCsjSIftjhVuX3LNYf+jbZOwkk6qBgNXHHKtCjG18f49HE6MbYjQqZPg==
-Message-ID: <815d1767-a111-4813-b01d-d0e662b3ca37@delta4.net>
-Date: Sat, 12 Dec 2026 15:56:14 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2eRiW03
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D961F00936;
+	Sat, 12 Dec 2026 15:01:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797087675;
+	bh=HFHa3OX4J13+mkODIByppZgUG7NR8eGt91QUai/Ao4Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n2eRiW03hjxaEIWvCLvp36MAuLSnLg25l1jK61Eb1m3JBmhNY769jpdUiTOowf1RP
+	 jC93PupHvkdnOjLkPfRUVdYwEWsr1PHFtMc+B13HteqB+3grGrIn+lx3wWLjDBmhPZ
+	 XtjSKExHbZN8oQg5t4qdBY8IYI4g9HPOykmBNOCLleAvZYBZdO2zf6ysTHg43OAhqq
+	 bRIHJkwZCialJUuQsJmHM/g2xac332/rt9LLG7CvipEzNkvHsL5Zi9otByc4XOI7cB
+	 dNGUL0UlSAJ51dChsdT6gUYgmS24uuZ2LMaM22Dhm7BeQ3n3wjUqg2d2QBdRr+opek
+	 wpy2A/mSrDw+Q==
+Message-ID: <sashiko-outbox-265692@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 3/6] usb: gadget: gadgetfs: fix ep0 setup_abort
+ tracking and reporting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jing Lin" <kayano050408@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261212-gadgetfs-ep0-v11-3-a3b194680dd5@gmail.com>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-3-a3b194680dd5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,87 +61,67 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Mario Limonciello <superm1@kernel.org>, mathias.nyman@intel.com,
- gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
- <20261210204623.0092a2a2.michal.pecio@gmail.com>
- <291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
- <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211213114.749d5c95.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-In-Reply-To: <20261211213114.749d5c95.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Sat, 12 Dec 2026 15:01:15 +0000
 
-Hi Michal,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: gadget: gadgetfs: ep0_poll() sticky bare EPOLLHUP breaks
+  poll() UAPI
+--
 
- > Does it make a difference if you boot with xhci_hcd.quirks=0x40000 ?
+commit 85f1dcd1eaf16123b122ef9caa56c556c713a129
+Author: Jing Lin <kayano050408@gmail.com>
 
-No. Plain v7.4-rc6 with xhci_hcd.quirks=0x40000 on the command line
-(confirmed in /proc/cmdline and /sys/module/xhci_hcd/parameters/quirks
-= 262144): two poweroff runs, both reset and boot again, reset reason
-0x00200800 as before.
+usb: gadget: gadgetfs: fix ep0 setup_abort tracking and reporting
 
-Mario's SMI-masking patch did not help either, see my reply to his
-patch.
+This commit updates gadgetfs ep0 setup_abort handling so ep0_poll()
+reports EPOLLHUP without clearing dev->setup_abort, ep0_read() and
+ep0_write() consume setup_abort via ep0_check_abort(), and
+gadgetfs_setup() and gadgetfs_disconnect() record setup_abort before
+changing dev->state or returning early.
 
-All netconsole logs end at "systemd-shutdown[1]: Powering off.", which
-fits your explanation that the NIC is shut down before 01:00.0. If it
-helps to see what happens on 01:00.0 at shutdown, I can run a debug
-patch from you, or a kernel with the NIC's shutdown callback disabled
-so that netconsole stays alive longer.
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legac=
+y/inode.c
+> index 024bae89fa708..daeb3bb7b0fc4 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
 
-Thanks,
-Philipp
+[ ... ]
+
+> @@ -1418,9 +1443,8 @@ ep0_poll (struct file *fd, poll_table *wait)
+> =20
+>  	spin_lock_irq(&dev->lock);
+> =20
+> -	/* report fd mode change before acting on it */
+> +	/* report fd mode change without consuming it before read/write */
+>  	if (dev->setup_abort) {
+> -		dev->setup_abort =3D 0;
+>  		mask =3D EPOLLHUP;
+>  		goto out;
+>  	}
+
+[Severity: High]
+Can leaving dev->setup_abort set while returning bare EPOLLHUP cause
+poll() and epoll() loops to busy-spin forever?
+
+After a disconnect or superseded SETUP in STATE_DEV_SETUP, only
+ep0_read() or ep0_write() clears dev->setup_abort.  Because do_pollfd()
+always delivers EPOLLHUP and goto out suppresses EPOLLIN and EPOLLOUT, a
+loop dispatching on POLLIN/POLLOUT wakes, calls neither, and spins.
+
+This also regresses drivers relying on the one-shot POLLHUP behavior
+since e22fc27c87b4 ("USB: add poll to gadgetfs's endpoint zero") that
+return to poll() without a dummy read() or write().
+
+Separately, a select() caller waiting on writefds during a control-IN
+transfer blocks indefinitely, since POLLOUT_SET in fs/select.c excludes
+EPOLLHUP and sticky dev->setup_abort masks EPOLLOUT.
+
+Returning EPOLLIN | EPOLLOUT when dev->setup_abort is set (as
+ffs_ep0_poll() does for FFS_SETUP_CANCELLED) would avoid side effects in
+.poll() while waking poll(), epoll(), and select() callers to consume
+-EIDRM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-gadgetfs-e=
+p0-v11-0-a3b194680dd5@gmail.com?part=3D3
