@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074461;
-	b=pYL2gEvlkax7js8IBimi/IF4rMYc12SixTUgh4x3cFDR0ei5+WXk+RAh/4hM9sDm8nsG
-	 DXP+fwmhEE6+M4Lr8I3dicR3k7DVCUrMBkzXpSM4mqq64jcosC7bqUNvmNFqrjI5KyduD
-	 nNBdLTObfwPkIZ+v9uqiu1mNUy8tXiygq5Cq+MBMk+XVTOhjkPJPQTPTvsGR5VghLQHI5
-	 5VohOF7zjPDhATGs1+wleoYfsKmZeRDoYTOrZnHf6TrSjExlIvp9+ohYu3s4x/crifnT2
-	 T/zTyHRVqWzTmSCfdvLuQnbtYYZ/RC7txi5ZhBUwiyyWJv2Z+syMQTFyl7sK0pAATGA==
+	t=1797074474;
+	b=yenzQXhQyS0bLuCg8nvlvtg3SIlNF4aT8otfv9BRK8uvTLwdt7UOM47o5YN9VyQvaPuw
+	 6hcLwGzpXWbJ/QF3B7Alj2li++HKbDAjqyKK23IFwiV1A82VVdiWI6ASpmqzPAvltsaHm
+	 xG22ET//oWHJ+h6pui8N82jEgn6bbR7h5Icbt2SxTDcHf4Gn/GHIRTGkTdpWCRi6cA4O5
+	 ky/pv/EkUwRuYFWPL5pFG2bTRLZQJ/cVMa4NrwO8wDxsk/aMO6vnnDm3JMRaNf45XeD7J
+	 sccm1ahcRIibN1R/OpYwi/tPTzTV+nZ5UnxNFDVxPI4m4VGnA8OlKfNQMvSR2TG2qpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:In-Reply-To:References:From:Date:Subject:To:Cc;
-	bh=aeNgM5juMX65dyQhtV/lTTbE2pIt/iyv8jW9QtJ5lGI=;
-	b=os63AgchnyxbIqerM7e5uWXY4v9GjUkKnd8ZdBs2ERf/zvuYzxCEOwd43961mXDQxY+G
-	 5AqC4iTb8+I7Dub9VvqQCvDLmSRykQfN6MUVn6Tz9UvyCbU5oN8TM1Ztd7iYb8eAUTon5
-	 jjWUOAcqF5ZSSZb8Ur8kH1CgS2Em7uFXLCmjuRzwVVfGBnOwkxtmfnI3IdWAt+qeFCWbQ
-	 EPUtRukGssyCu5BZOcf4ZT/J0Sqi+PUW9BMa+cGZMAM/dCzOQetbRz6fA8/kOOC3Es01c
-	 lYv/eHruZL4y4xyWRmyVmTjZKliuxrEbQM40uNoZRjkOKaCh1NL3EHltsFdcRkWD6pA==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+	b=su6S2PLKUsPAmnBk6bSl5elMko4x5a2H68OKWKz0jA7tGYslPqkyoBmQo8AVlVb1wPvh
+	 vJoqpDxseRtM4zCkyUBXu0UGhursLQhXkhQEKvnj7tupy2rZmut7HSUinB+GtIAL69cst
+	 yhNe8xSPeBt6EOSWWDADwWR/tDuHYNp97MAUGH8+qU+GGlpsx4+I00EEF7MtYN+AIO++k
+	 RtWSWPuxQ+lrrHSoeBanx/ksFO+DZI/rliUnq0A96NVh0hGaM/Qh/YxBxwQeeiMynrtmR
+	 M/KdFwm8t/sF9zO8zoZwxbmSpxRK7kCDAPDCbfpl9URxd65ONB20ny0aZQBnYPsKUiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpP1nzOf;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDHuN6O3;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1182E606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 11:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1182E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101A0606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 11:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101A0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpP1nzOf
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1394471a12.0
-        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 03:21:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDHuN6O3
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385d8a00598so2707092eec.1
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 03:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797074460; x=1797679260; darn=vger.kernel.org;
-        h=cc:to:subject:date:from:references:in-reply-to:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=aeNgM5juMX65dyQhtV/lTTbE2pIt/iyv8jW9QtJ5lGI=;
-        b=WpP1nzOfpq/+uaLt6TXldfOXpSDacATi+JNaVD55Khlec8QS7IMe8Q145ov2LbUPTW
-         hpbdr27G358Z4plKlQHzJcCUgW80gEfMhzjDyGmUYugbr5daUh8WI/GThqAVbZUirj5T
-         KuU2NleW18VDkGvN3BPvfQUaViUiDyYH/UL0Mx6o4zZLSUrp6OVUsz47gpc9UpLbu1mp
-         Qctc66WwT1ez7oco0sa4p3LlQ8Z1JeXUf0WuRDozoUDfAM5T5DCkGyJbyF57h0BNl+7L
-         zyRywkrHxxENSRIy4wDg0WDsOAvrXc1Lo3WkrfZONzEzzwEEVOMVTV4rmZrSDFDZ7i45
-         NQHg==
+        d=gmail.com; s=20260707; t=1797074473; x=1797679273; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+        b=hDHuN6O33eZWnRHBdsfzihwNwJAma2Ye8aowAM+rpre9TghGKmR6MT1eGUE7JFcJBW
+         uTXioCKFezlwXXzsuTs8bcCXFNe6VG9T6jmGj6wWztHeDA32KQexEbXyGZfB+RtpC/NS
+         im3rQvtRXL6RDHXrsaFsOtndX6N9Hbi8K6EQ+0BvUloNJeGvddjNzR2d0xF9qROzV7fA
+         X64G3DohKeIQ04VnirWVUfztvbYCfuBSC0cgNlIZZI40kLkDrGy0kxYJkyqZsFP8NiK9
+         FIwi5VDPiNclpuVLzKldIJjtAPfKNr7ZwhJ4r3c9TC18w50NF0YYWDYmPMEFC3kkWkj+
+         1OJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797074460; x=1797679260;
-        h=cc:to:subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aeNgM5juMX65dyQhtV/lTTbE2pIt/iyv8jW9QtJ5lGI=;
-        b=WY0TMS5uEhAxLbaIvy9TEHI5DH5sl+dXMVK2wYPe1jJWSpnEmhlLiM+wkQTGHqysYv
-         6wn1s2NaerDwLOBNXwD1+viEOPU0hVn/LwfxhAUtMXaEowJYAffoH83BaWw26NP6zARO
-         D1VEYy1g7A+iribZdd+zURgH3iKbgoyCWKMU0RPSzmSco8Drw42oQ5x5p7t0UtUCuveQ
-         YQXMWdeHBPnQ7oKKT4XkFjjMr76oiYyuG/UtJQNSlbsw5LcXj7oZznxIVdfxEm2f8y/I
-         SsQ87YLfCWpbzr9Aza4KRIX7jNsP0ugSwcABLogJdAjF1CoZ1vDetwFQS8K+jUO+bSVW
-         Kf+w==
-X-Forwarded-Encrypted: i=1; AL+hErHr0qButFXZnij9JgnlHugX9RfpDTrsEFswo6JLoE3S7+UOYWKmUHMboBprK6AqJy1qULeJn3qt4ck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjJ3wb9Sx/ja1jg4pSPpmDl6n93rMuCaqWNi6CvhK+caup1Nhm
-	2IclYLtmMmnfZAAO5l8N1rn47F4PeTF7zShPBnaHWalD9H0PYkkkZ3AP
-X-Gm-Gg: AZFdTZeGoCJlzSPMNUCF4W0f8P53T/WTchLpqM3M9rUM15rsAptALqjrE2C5a1B4RhU
-	rEmh3XeV3dDpmUBlXCtwebeNU6PhD6xG1sUQ2DIoZfbgGNx6ENZtUwpeq+IY8vLhyHG3vSkryW3
-	hJB4CJqtOwhFX0D8SGf1PylrSWiJfQzRiyoyAWx2KPrr+CK55NMzZku3XLoqChYEgg5Xbg+bbkJ
-	LQQzM7UNR/drGPVAoUo0keIpgtWofa9tXyFkkBSKtGhZYO63gMHa1AMOGfJG2S6QCAZKP8VpjxI
-	5h39VTC9UCBp72MUAJ58Fo1f9eEV7v71J8lkmOFWSVY0wX4BRx0YuRDKniGsd9ltatveNfB1b8/
-	Z1GExbvavzvG7srTNU794Dt29HA2KCyR2F7JnBpvr5qQMIoXl/ZVyoayWCaCdInwBbS4q3JrlAz
-	cOl/bn+qtLE1ycGu+wvgoC1WfrjMv4BQUzT6Tz3fBrXgBYovzcHjbS4ErFgO2X2iKkdMmg4lBws
-	EAcIqMixJQekHtGqlYGo9Owp5AIJPSeJfd/iRmNNYlZPYYnO4+bSuLRyo1zZ7oxoOj9yYRW2xuw
-	q42lvCmqJez97WLYLQZPGC9c2y2n60Nf7ttigFqg9swcdm1zj/QDq8ImH2M=
-X-Received: by 2002:a17:90b:5348:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b8e9fd50d2mr358907a91.31.1797074460309;
-        Sat, 12 Dec 2026 03:21:00 -0800 (PST)
-Received: from [127.0.0.1] ([178.95.1.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b927fbd8sm5223733a91.1.2026.12.12.03.20.54
+        d=1e100.net; s=20260707; t=1797074473; x=1797679273;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=28nYJitVv3Rq7so2pll4Yq/UXML5OBZW1lYAar5ywGw=;
+        b=LuG/6G4NbF6M55KCOosddCif6oYfiBN75QfF+YtjbI/+XKNpPT86WHDHCA2SmH6o1J
+         GH4o/8+WSim9yxig7vA3SXJ0AC/Yie9xxFocY6u1RbfKibKLAIguX8yaKk8kz6XDviHy
+         5zT5osgf+N9x8bLDDMhT4ybFgLsWSG0h8NEL5hmlzMAJLXQP7vYhS1lq8n2vYztNc65J
+         W9X2pMqNZdx7DJq30r0TT45aEvGV/Qr1yYL1VvV6Ehtlr7H2K8xIc0EX/yNYK0la+ii9
+         gFU+sGlK53Ji0LYQdBDgopPFEGpQRVgj7qqoY93SzqRjl6lrMJtV03GL5Gz7tm/pr4M0
+         NcBg==
+X-Forwarded-Encrypted: i=1; AL+hErGIfXfHelV8X97F1jQPKWGkBC+rtM5qFUTIne0FFHbVk/qVOxRR47TKAP7QVKDtsrQ5+4qyeguPerQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmBpi8sFT5u7udxmTXQ7LURHZB3DVEBrFnF9FWvEcPKt9PQGGS
+	0hepV/4DKuYLAuYLPNfzfowPd/Lo6p+S/N8RGP1nzb2unxMnKavyazyS
+X-Gm-Gg: AZFdTZdcMfAaQaW4jo+0H1XZoTSraRfaWdmeNNUSxMN97A2P7yx9lu3Y5sgzzV9iRc/
+	qB0CA5Ld6aHHvA35u7UttS8EJCXnlrBhjDTeRwmJTR5xQAPmiLSXqbBjGxkXCUlThncwYcd1uqo
+	pU7Q6qXtkoX83s5eC6pnbtlXJDnRHqN/NH17jaa5ZN2uGLDR3W4QaUjE4QZYCzU+V/ds/jvuEc+
+	0av65D8ocYynqhCDXmiygYFOibVDFFDCKgr100ZM9nW6wbTqDZ3JFyTdP7G8xLcaMPWj8ra2kX4
+	ynjEg0enE2afGvqjvYBnVpKik3odaPaNN1WKI+RnhkhzW791uaBS3mIQq1kDukQQCTxFXf2ZELp
+	xIBrOxEMtnM6cHtL/vnSdA7yIU0FvhfBog7JGzGH7WbQhIS3LS5QY0ghDM+bKCYgzC/nG0Brver
+	JjVPXxXSEZVGtiFMeSGwwrhZdwggLR0q5AaVnuX22O7GP13N1Zh6KomiAHdGs4QlEqqxzISSF6N
+	N6eGXm0dmhtdx8mEgyNGCGom2HDhyqnBLKXc92Pa8EMksL5vU59Bv3G8xNqzmePY34kwVimYfhz
+	vexgaWcIMjx4ES2fAjpQDESePg+Lhh4Z8HAkUqCEUmiXod4iuwvPkl6SRId9x7IlVM6Gp0H6Wz3
+	wDzMw5Q==
+X-Received: by 2002:a05:7300:b599:b0:387:52b8:e54f with SMTP id 5a478bee46e88-389fc92dd87mr625217eec.10.1797074473027;
+        Sat, 12 Dec 2026 03:21:13 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm6098077eec.9.2026.12.12.03.21.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:21:00 -0800 (PST)
-Message-ID: <204cd803f0de99e423fd3932f4b2e655dd641b2e.1796989190.git.vladislav.poplavskiy2004@gmail.com>
-In-Reply-To: <cover.1796989190.git.vladislav.poplavskiy2004@gmail.com>
-References: <cover.1796989190.git.vladislav.poplavskiy2004@gmail.com>
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Date: Sat, 12 Dec 2026 16:19:32 +0500
-Subject: [PATCH v2 4/4] usb: typec: qcom-pmic-typec: support wakeup on attach
- and detach
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
+        Sat, 12 Dec 2026 03:21:12 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Subject: [PATCH v4 0/2] usb: gadget: u_serial: Fix the console request's
+ lifetime
+Date: Sat, 12 Dec 2026 08:21:04 -0300
+Message-Id: <20261212-u-serial-console-dequeue-v4-0-c338d10433ad@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,187 +93,112 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NQQ6CMBQE0KuYrv2m/bSluPIexgWUj9YgVQpEQ
+ 7i7FBNjXBiXk8y8GVmg1lFg29XIWhpccL6Zg1yvmD3lzZHAlXNmyFHzDA30EBd5DdY3wdcEJd1
+ 66gmqLM14bsikVrN5fm2pcveF3h9eOfTFmWwXvdg4udD59rF8DyL2/rgZBAgopCy1UUbpBHfHS
+ +7qjfUXFm8GfENCIP6AEDgY5FWilMGU9DeUfELqB5TMUCHTSpPkorTiE5qm6QmiBWJTZAEAAA=
+ =
+X-Change-ID: 20260928-u-serial-console-dequeue-f9790a8e87c6
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Neill Kapron <nkapron@google.com>
+Cc: Krystian Kaniewski <krystianmkaniewski@gmail.com>, 
+ Brian Ellis <brianellis@gotenna.com>, Ai Chao <aichao@kylinos.cn>, 
+ Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Prashanth K <prashanth.k@oss.qualcomm.com>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797074469; l=4432;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=8t4mEoJFSgWuQlHas2EEEggPxAdNbR9yoSZe1uEdxqo=;
+ b=hzrPiPjYM3wftdxPpPkJqsYnXC5YESKbvBiyx9tmPCeXrmeY5W7rjKJ18dBfyWSGnnXYSL9zo
+ EWtIk4CP86yA2bBk5PRtooyQEMkNJOnyaZ2P29NsJ4kgxrd5cn7FX/o
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-spmi-pmic-arb masks non-wakeup interrupts across suspend and clears
-their latched status when it unmasks them, so a Type-C attach or detach
-during suspend is lost: after resume TCPM still sees the old state. A
-charger plugged in during s2idle stays at default USB power, as the
-charger driver finds a BC1.2 DCP, and no PD contract is negotiated until
-the cable is replugged.
+The console does not follow the gadget API's rule that a queued
+request belongs to the controller until its completion runs: it reads
+req->length while the request is queued, frees the request right after
+an asynchronous usb_ep_dequeue(), and can free it while
+__gs_console_push() is still queueing it. Patch 2 frees the request
+only once it is back. This also removes the idle dequeue from
+gserial_disconnect() that produced "request ... was not queued" at each
+suspend, which v1 was about. Patch 2 relies on patch 1: the configfs
+console attribute sets and clears port->console outside port_lock,
+which connect and disconnect use to find the console.
 
-Make the port wakeup capable and, when wakeup is enabled, arm the
-attach-detach and cc-state-change interrupts, which are wakeup sources in
-the downstream driver too. Wakeup stays disabled by default. On resume
-let TCPM re-read CC and VBUS, so a change made while wakeup was disabled
-is noticed as well; flush the CC debounce first, as get_cc() fails while
-it runs and TCPM drops the event. Report attach and detach as wakeup
-events held for long enough to debounce CC and negotiate a contract,
-which also aborts a suspend that races with them.
-
-Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 ---
-v2: flush the CC debounce before resyncing TCPM on resume; hold the
-    wakeup event 5 s; suspend/resume moved into the port backend.
+Changes in v4:
+- Patch 2, per Greg Kroah-Hartman's review: document struct gs_console
+  in kernel-doc, with what each lock protects; move busy to the end of
+  the structure, where it leaves no hole; take every lock of the console
+  code with guard() or scoped_guard().
+- Patch 1: unchanged.
+- Link to v3: https://patch.msgid.link/20261125-u-serial-console-dequeue-v3-0-b47f6e401dc1@gmail.com
 
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c | 25 ++++++++
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h |  2 +
- .../typec/tcpm/qcom/qcom_pmic_typec_port.c    | 59 ++++++++++++++++++-
- 3 files changed, 85 insertions(+), 1 deletion(-)
+Changes in v3:
+- Patch 2: queue the request under a new lock, cons->tx_lock, which the
+  disconnect also takes, so that a disconnect waits for a queue in
+  progress. In v2, a set_alt could disable and re-enable the endpoint
+  while gs_console_work() was queueing, and the orphaned request was
+  then queued on the new connection, out of reach of gs_console_exit(),
+  as Sashiko found [2]. A failed queue no longer finds the request
+  orphaned, so only the completion frees an orphaned request.
+  gserial_disconnect() disconnects the console after dropping
+  port_lock, since the controller may complete a tty write from inside
+  usb_ep_queue(), and gs_write_complete() takes port_lock.
+- Patch 1: unchanged.
+- Link to v2: https://patch.msgid.link/20261122-u-serial-console-dequeue-v2-0-820f355827e6@gmail.com
 
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-index 58d1e6a..aae8430 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-@@ -110,6 +110,9 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto pdphy_stop;
- 
-+	/* Off by default, userspace enables it through power/wakeup */
-+	device_set_wakeup_capable(dev, true);
-+
- 	return 0;
- 
- pdphy_stop:
-@@ -134,6 +137,27 @@ static void qcom_pmic_typec_remove(struct platform_device *pdev)
- 	fwnode_handle_put(tcpm->tcpc.fwnode);
- }
- 
-+static int qcom_pmic_typec_suspend(struct device *dev)
-+{
-+	struct pmic_typec *tcpm = dev_get_drvdata(dev);
-+
-+	tcpm->port_suspend(tcpm);
-+
-+	return 0;
-+}
-+
-+static int qcom_pmic_typec_resume(struct device *dev)
-+{
-+	struct pmic_typec *tcpm = dev_get_drvdata(dev);
-+
-+	tcpm->port_resume(tcpm);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(qcom_pmic_typec_pm_ops,
-+				qcom_pmic_typec_suspend, qcom_pmic_typec_resume);
-+
- static const struct pmic_typec_resources pm8150b_typec_res = {
- 	.pdphy_res = &pm8150b_pdphy_res,
- 	.port_res = &pm8150b_port_res,
-@@ -155,6 +179,7 @@ static struct platform_driver qcom_pmic_typec_driver = {
- 	.driver = {
- 		.name = "qcom,pmic-typec",
- 		.of_match_table = qcom_pmic_typec_table,
-+		.pm = pm_sleep_ptr(&qcom_pmic_typec_pm_ops),
- 	},
- 	.probe = qcom_pmic_typec_probe,
- 	.remove = qcom_pmic_typec_remove,
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-index 3c75820..f39278b 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-@@ -20,6 +20,8 @@ struct pmic_typec {
- 	int (*port_start)(struct pmic_typec *tcpm,
- 			  struct tcpm_port *tcpm_port);
- 	void (*port_stop)(struct pmic_typec *tcpm);
-+	void (*port_suspend)(struct pmic_typec *tcpm);
-+	void (*port_resume)(struct pmic_typec *tcpm);
- };
- 
- #define tcpc_to_tcpm(_tcpc_) container_of(_tcpc_, struct pmic_typec, tcpc)
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-index 97eb452..2f065e4 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-@@ -233,6 +233,9 @@ static void qcom_pmic_typec_port_cc_debounce(struct work_struct *work)
- 	dev_dbg(pmic_typec_port->dev, "Debounce cc complete\n");
- }
- 
-+/* CC debounce, Source_Capabilities wait and up to two Hard Resets */
-+#define PMIC_TYPEC_WAKEUP_HOLD_MS	5000
-+
- static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
- {
- 	struct pmic_typec_port_irq_data *irq_data = dev_id;
-@@ -268,8 +271,15 @@ done:
- 	if (vbus_change)
- 		tcpm_vbus_change(pmic_typec_port->tcpm_port);
- 
--	if (cc_change)
-+	if (cc_change) {
-+		/*
-+		 * Report it, so an attach while suspending aborts the suspend,
-+		 * and keep the system up while TCPM debounces CC and negotiates
-+		 * a contract.
-+		 */
-+		pm_wakeup_event(pmic_typec_port->dev, PMIC_TYPEC_WAKEUP_HOLD_MS);
- 		tcpm_cc_change(pmic_typec_port->tcpm_port);
-+	}
- 
- 	return IRQ_HANDLED;
- }
-@@ -707,6 +717,51 @@ static void qcom_pmic_typec_port_stop(struct pmic_typec *tcpm)
- 	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
- }
- 
-+static void qcom_pmic_typec_port_set_wake(struct pmic_typec_port *pmic_typec_port, bool on)
-+{
-+	struct pmic_typec_port_irq_data *irq_data;
-+	int i;
-+
-+	for (i = 0; i < pmic_typec_port->nr_irqs; i++) {
-+		irq_data = &pmic_typec_port->irq_data[i];
-+
-+		if (irq_data->virq != PMIC_TYPEC_ATTACH_DETACH_IRQ &&
-+		    irq_data->virq != PMIC_TYPEC_CC_STATE_IRQ)
-+			continue;
-+
-+		if (on)
-+			enable_irq_wake(irq_data->irq);
-+		else
-+			disable_irq_wake(irq_data->irq);
-+	}
-+}
-+
-+static void qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm)
-+{
-+	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
-+
-+	if (device_may_wakeup(pmic_typec_port->dev))
-+		qcom_pmic_typec_port_set_wake(pmic_typec_port, true);
-+}
-+
-+static void qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-+{
-+	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
-+
-+	if (device_may_wakeup(pmic_typec_port->dev))
-+		qcom_pmic_typec_port_set_wake(pmic_typec_port, false);
-+
-+	/*
-+	 * The PMIC interrupt controller masks non-wakeup interrupts across
-+	 * suspend and drops what latched meanwhile: let TCPM re-read CC and
-+	 * VBUS. get_cc() fails while CC is debouncing and TCPM then drops
-+	 * the event, so let the debounce finish first.
-+	 */
-+	flush_delayed_work(&pmic_typec_port->cc_debounce_dwork);
-+	tcpm_cc_change(pmic_typec_port->tcpm_port);
-+	tcpm_vbus_change(pmic_typec_port->tcpm_port);
-+}
-+
- int qcom_pmic_typec_port_probe(struct platform_device *pdev,
- 			       struct pmic_typec *tcpm,
- 			       const struct pmic_typec_port_resources *res,
-@@ -787,6 +842,8 @@ int qcom_pmic_typec_port_probe(struct platform_device *pdev,
- 
- 	tcpm->port_start = qcom_pmic_typec_port_start;
- 	tcpm->port_stop = qcom_pmic_typec_port_stop;
-+	tcpm->port_suspend = qcom_pmic_typec_port_suspend;
-+	tcpm->port_resume = qcom_pmic_typec_port_resume;
- 
- 	return 0;
- }
--- 
-2.56.1
+Changes in v2:
+- Rework, per Sashiko's review of v1 [1]: instead of skipping the
+  dequeue of an idle request, free the request only once it is back.
+  v1 kept the use-after-free, and could still dequeue a request after a
+  failed queue.
+- New patch 1, for a race the rework depends on.
+- Link to v1: https://patch.msgid.link/20260928-u-serial-console-dequeue-v1-1-b44d68585632@gmail.com
+
+Tested on a Motorola Moto X4 (XT1900-6, SDM630, dwc3) with linux-next's
+u_serial.c plus this series, built in the sdm660-mainline 7.3.6 tree;
+linux-next itself was only build-tested. With KASAN and the console on
+ttyGS0, the control being the same file without the series:
+- A host bus reset during console output: a slab-use-after-free in
+  dwc3_gadget_giveback() at each of 3 resets without the series, none
+  in 20 with it.
+- The console turned off through configfs with its request queued and
+  the host not reading: the request is cancelled and freed by its
+  completion, with no KASAN report, over 5 rounds. Without the series,
+  KASAN caught dwc3 giving it back after it was freed, in each round.
+- The configfs write racing a host reset, with a delay added inside
+  gs_console_init() and gs_console_exit(): one connect per console,
+  and no request left on a released console. Without patch 1, a second
+  connect or a request on the released console in 10 of 10 rounds.
+- A host reset while gs_console_work() is queueing, with a delay
+  added before usb_ep_queue(): with v2, the orphaned request was queued
+  on the new connection in 5 of 5 rounds. With this series, in the 9
+  rounds of 10 where the reset landed in the delay, the disconnect
+  waited, the queue failed and the disconnect freed the idle request.
+Without KASAN, with console=null so that ttyGS0 is not a console: no
+"was not queued" over three suspends.
+
+[1] https://sashiko.dev/#/patchset/20260928-u-serial-console-dequeue-v1-1-b44d68585632@gmail.com
+[2] https://sashiko.dev/#/patchset/20261122-u-serial-console-dequeue-v2-0-820f355827e6@gmail.com
+
+---
+Fabricio Akio (2):
+      usb: gadget: u_serial: Publish the console only under port_lock
+      usb: gadget: u_serial: Free the console request only once it is back
+
+ drivers/usb/gadget/function/u_serial.c | 261 +++++++++++++++++++++++----------
+ 1 file changed, 185 insertions(+), 76 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20260928-u-serial-console-dequeue-f9790a8e87c6
+
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
+
