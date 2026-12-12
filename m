@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797058015;
-	b=3dj/Q2jezUPQW32M8GLKpVMEHLDK5Z5TOYUcL/0rp0EUOG4GBWLlLTrfRMgGmVt65LYD
-	 WItKdxBVmutnbC3HTKNxmUWT2s8syWg4idrXoWYo1g9AoiV3xXj8g+nCxAhBr6MScvjsE
-	 4xwnX13w4mM9MYAIoKwnVOH0X8RyEw4QBGrlTyAFYFA3FdBBCuos/nMtn7ZXRs3dt6z4H
-	 V+hZsiA5zv59BBzZx8JavmBIXKJhsNYk89vqV5tIRGDkcNyjxPyBRSbvuI0O2B2ZtuOxD
-	 FTYvYiirVp+jJnHZ+t+LbiqaorI8qCr91gypFESnUkEjTcjxIm8RS5Xi4GelhKNZCKA==
+	b=UxGvvYHnyzd5aqxgd5PpLU00IdFPhySfK3sX62fbWnBqTYiYZaAe7c2NpYCG0n0/+DJj
+	 khRszCdmc9c/9OY4eZ2IrQjft3GwiJTJCs4KYPhe+tcAepW/uP/kyrBbk5QfTsZxbPLK5
+	 SClNzbKfNLHiP3EtTShWWqqZRsHcPCWVP6Lcx7yKg9oWP+SbTfeasgdlFKTEbvmmKZaqh
+	 NoHXNquPjps5akT5dgqrduK9hf2obm7DpWLTkw+8BmzwiNqfDzZFSds81uXbukaEOxrIV
+	 ZwbDVQt0whgcMPH0C8bUH3PVhxkmlvLP+3Ka4mQWDWNd58YkbbZ9E7gQDLJWhfeFeZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797058015;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zmPzH0u701ri+CmUu2/FImPT9NntytbwCFG5QY0RBg4=;
-	b=pAMceUpIRer1VzEq3RiMMCytUiS5CVTXi7q45dotK4Xv44h1LW7uuv/E94kNnzxaqujM
-	 tEeXGx/oCE6u3u4o4co8ZjfXuohFSfQG0geS8QAlIECxVvn1W3ymCwOnz/qsy4KOD/AuB
-	 T6HCph3tPDQgQduKfGb6UZdn2lcnhHOiVFP/iT/IHVf8+3vq4dOhtl07I160WtB/FIliQ
-	 /68t3tU9wE2GpCv29uMerrhzRyqUprmIIcX4wwaraDJlB6vTIea0A1vTalG3ir4zmD6Y6
-	 8SUkAXjbO2n5Numdj/V7LEwOTqv0n6xaTuuB807v9tRfd+E35ia7mc7/LjkgZrXXqvA==
+	bh=/sEczPf15p6Z/ZNedHhhdVA8voZz2MMkz/2Ru1F4Yvs=;
+	b=aD1ZAWy7Y56CERPq59/jbItusHgDyEgKHTZ6HFZFaPJomSMw+cdTIpZ0Q87lNPiVlNgT
+	 yoAgVlI9N6mHhyEVCiWJH3bDBIbV2PcVMOPxqAtakhPHo8oJTBXZ/z/HDuol5LmT6NQNl
+	 4IhWkbp7NdRMP4zX3GrkP6gT2IsYR8mRzr7YDr01cNSZ9f8Q7Xoi92HE8lIFTWEh+JI/v
+	 OGrmPdapHebmmQFH2lGE41iDzX8htYPM+SihQ1ciHWDpB1iWIF7Wx/39KqIQfzsg+glB4
+	 naoDagKkhzmpo2iCSWbkShuNCRfD1WHNqzvxp1KwCIrHO58JE01HAX7aP1l3bA4gS8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjmWDI9x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+ah4ipZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361BA606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 06:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85688606A327
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 06:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjmWDI9x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94F41F01564;
-	Sat, 12 Dec 2026 06:46:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+ah4ipZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB4F1F00936;
+	Sat, 12 Dec 2026 06:46:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797058014;
-	bh=zmPzH0u701ri+CmUu2/FImPT9NntytbwCFG5QY0RBg4=;
+	s=k20260515; t=1797058015;
+	bh=/sEczPf15p6Z/ZNedHhhdVA8voZz2MMkz/2Ru1F4Yvs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MjmWDI9xYvH6Q6UMtkqUbZaadZ3q4SrHOSQCd9I2dzAAhXVdWWarUKLSIaps+S8Sq
-	 3KMdrSX95HtGXeHLP6CQEVJZ22wIblLdDIWQPlbWA+VL2KFampx3GbZqb0WwAnWoi6
-	 mHSIOPU7bo6TdtXt7odC0a4zSjkHOcZuMG1m9jdN5LOOhLGQD/Ijxd9mXpRPQd7Zky
-	 8Kym7QHL4yMWWiF6DPV7A0pxbhT+mME7GiHr22bT+u+lVfLNvc6NnwIH+giajGUOIJ
-	 lIhSZQVkTKfEIfok3ZzGrtkPsFeAAQyJOVlYMduj0IlqHiB16jiKkWI1qSsmmbk/61
-	 dwu1BvB/fhjjA==
-Message-ID: <sashiko-outbox-265135@kernel.org>
+	b=A+ah4ipZQEcEy48GN1UOwL1BF3GuLtrxAn9a4YhkCbxgh96xLY8+6W8RDzmPumO4c
+	 Pb9CJOjn0NM9M5ngEAwClf/CgUByBV9QvxstNPAgn9rW4nUiBO3BaOMRzquREK9lrW
+	 2vxL9sTHjtZoOgLitqQ9N1CxyRpUgVm2J4eb/DFiFec36L8gPoZSg49M2aJGPqvdGG
+	 kUCJy1hQl6bss6HUGSdrhrTtsGe/zahi4Jax1YpJHZcUaAnYx+lDe/ZPd/lVvdRAtW
+	 /eHyIMHq7UINUQYn1HTuwbWVJFnazm0zC5VsnTm02clOyy/Fil9kZK2MyP0vBJK3p7
+	 Q1X4wFk/Uim/A==
+Message-ID: <sashiko-outbox-265136@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] usbip: vhci: fix use-after-free on early
- completion
+Subject: Re: [PATCH v2 0/3] usbip: vhci: fix request lifetime races
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shirong Zhao" <shxzhaosr@163.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261212062930.36-4-shxzhaosr@163.com>
+In-Reply-To: <20261212062930.36-1-shxzhaosr@163.com>
 References: <20261212062930.36-1-shxzhaosr@163.com>
- <20261212062930.36-4-shxzhaosr@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -63,95 +61,16 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 12 Dec 2026 06:46:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usbip: vhci: redundant priv_lock and priv_rx scans in
-  vhci_pickup_sent_urb()
---
+Sashiko has finished reviewing this 3-patch series:
 
-commit 530b874376658fb053f58187020cf31d7c340d88
-Author: Shirong Zhao <shxzhaosr@163.com>
+- Patch 1: no issues found.
+- Patch 2 ("usbip: vhci: give back unsent URBs locally on unlink"): 1
+  potential issue (1 High)
+- Patch 3 ("usbip: vhci: fix use-after-free on early completion"): 1
+  potential issue (1 Medium)
 
-usbip: vhci: fix use-after-free on early completion
-
-This commit ensures vhci_rx does not free a vhci_priv or give back its
-URB before vhci_tx finishes sending the corresponding CMD_SUBMIT.  On
-RET_SUBMIT it waits up to VHCI_RX_TX_WAIT_MS for vhci_tx to finish, and
-on RET_UNLINK it treats an unsent target as a protocol error and drops
-the connection.
-
-> diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
-> index 741107a964660..ce093f28ab8e4 100644
-> --- a/drivers/usb/usbip/vhci_rx.c
-> +++ b/drivers/usb/usbip/vhci_rx.c
-
-[ ... ]
-
-> +static bool vhci_priv_sending(struct vhci_device *vdev, __u32 seqnum)
-> +{
-> +	struct vhci_priv *priv;
-> +	unsigned long flags;
-> +	bool sending;
-> +
-> +	spin_lock_irqsave(&vdev->priv_lock, flags);
-> +	priv =3D vhci_find_priv_rx(vdev, seqnum);
-> +	sending =3D priv && priv->state =3D=3D VHCI_PRIV_SENDING;
-> +	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-> +
-> +	return sending;
-> +}
-> +
-> +/*
-> + * Pick up the URB a RET_SUBMIT refers to, but only once its CMD_SUBMIT =
-has
-> + * been fully sent: until then vhci_tx is still using the request and the
-> + * transfer buffer.  If the request exists but was not sent, return NULL
-> + * and set *unsent; the request is then left for connection shutdown.
-> + */
-> +static struct urb *vhci_pickup_sent_urb(struct vhci_device *vdev,
-> +					__u32 seqnum, bool *unsent)
-> +{
-> +	struct vhci_priv *priv;
-> +	struct urb *urb =3D NULL;
-> +	unsigned long flags;
-> +
-> +	wait_event_interruptible_timeout(vdev->waitq_rx,
-> +					 !vhci_priv_sending(vdev, seqnum) ||
-> +					 kthread_should_stop(),
-> +					 msecs_to_jiffies(VHCI_RX_TX_WAIT_MS));
-> +
-> +	spin_lock_irqsave(&vdev->priv_lock, flags);
-> +	priv =3D vhci_find_priv_rx(vdev, seqnum);
-> +	*unsent =3D priv && priv->state !=3D VHCI_PRIV_SENT;
-> +	if (priv && !*unsent)
-> +		urb =3D pickup_urb_and_free_priv(vdev, seqnum);
-> +	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-> +
-> +	return urb;
-> +}
-
-[Severity: Medium]
-Can vhci_pickup_sent_urb() avoid taking vdev->priv_lock twice and scanning
-vdev->priv_rx three times on every normal RET_SUBMIT?
-
-Even when priv->state is already VHCI_PRIV_SENT,
-wait_event_interruptible_timeout() calls vhci_priv_sending() (first lock
-and scan), and vhci_pickup_sent_urb() then re-acquires vdev->priv_lock for
-vhci_find_priv_rx() and pickup_urb_and_free_priv() (second and third scans).
-
-This adds extra IRQ-off time and contention on vdev->priv_lock, which is
-shared across URB enqueue/dequeue, vhci_tx, and vhci_rx, on every normal
-RET_SUBMIT completion.
-
-Taking vdev->priv_lock once up front, freeing the found priv directly when
-it is already VHCI_PRIV_SENT, and dropping the lock to sleep only when
-priv->state =3D=3D VHCI_PRIV_SENDING would keep the fast path to one lock
-acquisition and one list walk.
-
-vhci_recv_ret_unlink() also scans vdev->priv_rx twice under the same
-vdev->priv_lock hold by calling vhci_find_priv_rx() and then
-pickup_urb_and_free_priv().
+Detailed reviews have been sent as separate replies to patches 2 and 3.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212062930.36-1=
--shxzhaosr@163.com?part=3D3
+-shxzhaosr@163.com
