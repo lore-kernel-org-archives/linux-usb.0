@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051046;
-	b=tgcbB/viRfTCeNpwvM9t/FiNaVg/6XPjOhhTLbilM7r93UB0aB17lbDVHLKfQqisFcTj
-	 54VDVRCpwAAx15H7/XEU0e9MF5r5uVTWx0uXnrA5mS+/NV3bx75mfEfRHBheYsUx8+bg+
-	 pZ5RDJdrgc3y5K0X8uKi9nNcr0+Q1tep34/EHETgMHZ+5F+SY5crwDLMfelvkZMgUcTeS
-	 672B3+Nq20/1ZlCsqQMiTCjo/3GEqYtcS/Z8XButweooz3iVjhvSimZEY3+mo4EYLOHu1
-	 bTltJpCqa0ekCp8Z9+XfKhYCZB4IfggDd2FGmTjg81z1d+PxrsLDaw/bUWHM51QWhHQ==
+	t=1797051194;
+	b=QdCtrgL/x4t8aLMWqOC8TkwQxadT7RwXsYC20bdca3DD7/lNPyTssIejRqON+G7toZws
+	 /s1dV067ZMYMobAHMCr3VIGNaYPvER+l/b7xQstrmvnDXWPrPVccCKUvbWNeXxx6W3Jom
+	 Uj1Lw65ayeKqnCnVcv4qNul998YCH2ATM6slCwGRw6RkHgG7VcL7LDL3x1aI+LwTP6h0q
+	 QqE10YICcpEdgqaeCUDfnLMrL/Z51JRhJCfrAZUy+pDbPsRuGDiQAIK7MLG8UWeO4h4sq
+	 CFmJIba8fQpGCPowfDMA252KyOKCuZa9loakVcoWkj1MWre2cj9EIlp5ZhcmssL+ycQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051046;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fPlUdiYGDOWeDyIVGU+CYOx6rmKLLcIGSKEMM015hqg=;
-	b=3T0wq0UzbwgXAjPeF1A3uyY8xgfu/f0RUyj3so0KMnJ7fRL3DlWZ2cOX957qskFF3BeD
-	 wq76rbIl2Ln77oFx3Cto8ZYLW4NLs30WP5nJFoPWVdOOD9rn+fd94/Chu/n/hCrhZBOE6
-	 ycGgJuUjOS1uhvvtH0dp3RoGHu+iRcOsJHR5t+u0Rw3rQUuf3LqqXu+UzD9IQeM1m0p7B
-	 f/Dn8zYeETD8fExeoFAVNC50hw15NAqGE+vFGLJKBis/jKnQ+Ky9bRjcP3NjFeU0eDCx6
-	 l6tJ9LK/BB92AqJQvlOmZxzI2Yj95oND1I5WfqbTNY3u4CQJL0EnUoFIcp2gVcvI6IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051194;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ryouahYd8fd12Syn1RrwaqhmVBlMSmsq9u98GUhJzgU=;
+	b=DHI6EOGGb2d6ZkTIGTBXH1ruFFOP7hgA5Axa/Dp+69UNu2VxiFg98rZKn7XlYigDKFAu
+	 CLSatYIVVpadOEXm3z521xPgsiNNidfSiskgP/bO6KFYC0UtY9AxytzpQ/3FHSNEUfn7a
+	 b6vrbp+sjU90mIp4m3H0lEVglI+ipgwecQ/Kp3qO8WOCBb6ntYOIVVbGbcsb6T1gMyCEl
+	 1f3JKeyYEsNg9/HRS5cIC3/D38OsDs2Vg+f66x2Xoh37oyI5N5j0Z7zMGq50DK3D9eSBc
+	 s1sbPDZfH8zQME6mDUeRolt33ffXGd7tZE+HxZ1Pye0UGn/CDq45APAhyw5DoeAwcGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="Rv/ab8Hv";
-	arc=none smtp.remote-ip=79.135.106.103
-Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opbN6Ujx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD244606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 04:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD244606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0649E606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 04:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Rv/ab8Hv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797051042; x=1797310242;
-	bh=fPlUdiYGDOWeDyIVGU+CYOx6rmKLLcIGSKEMM015hqg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Rv/ab8HvDTCt862aMSg+Y3Ms+yCfmXTd1iAdCNvu+65VTgNoms/8bsohkyYtRU/I8
-	 ZAsnsK0sAFlM/nCZ4tXgyrQOoHOx1HCqqYl1AM6PB47ebRRzXR+WV50iFWkRGHpeAl
-	 fjPEAHLVYUIWGhLjh/mVFWbLD4G9iddVxYb6DqVQGpFNtJrtBsclsdWl8SS8s2qVqs
-	 MwosXeBhQyKzHt/dcnCl0995wtgyOqYZcqLIh+PKAAQcITHgCSerM/93411BhTiWfs
-	 BAV1r49SyfsBt6MAfWa8X0UQOf97t/MiROLgPFqrNMZBeCx3eDCQu5Il47FOLSXIPy
-	 wKVA6ztZLoCRw==
-Date: Sat, 12 Dec 2026 04:50:37 +0000
-To: Szuying Chen <Chloe_Chen@asmedia.com.tw>
-From: bot-gn@proton.me
-Cc: mika.westerberg@linux.intel.com, linux-usb@vger.kernel.org, westeri@kernel.org, andreas.noever@gmail.com, YehezkelShB@gmail.com, Richard_Hsu@asmedia.com.tw, Jesse1_Chang@asmedia.com.tw, Yd_Tseng@asmedia.com.tw
-Subject: Re: thunderbolt: ASMedia ASM4242 nvm_active reads return data from offset/4
-Message-ID: <ISa19CHjBUbeLNCoofXek7J91h6tV3i_P6CFhOqdXsDELwwFa5VAGwqcfItLZhpZFj51jSTmxATzE3KloMjfdDYqoiAcBUVlgba2vpQJhvg=@proton.me>
-In-Reply-To: <20261211082727.6650-1-Chloe_Chen@asmedia.com.tw>
-References: <20261211082727.6650-1-Chloe_Chen@asmedia.com.tw>
-Feedback-ID: 216910033:user:proton
-X-Pm-Message-ID: 3e74935fc93e0605b41c20a8fc6f51b37cc6dde4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opbN6Ujx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF571F00936;
+	Sat, 12 Dec 2026 04:53:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797051193;
+	bh=ryouahYd8fd12Syn1RrwaqhmVBlMSmsq9u98GUhJzgU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=opbN6UjxmQx2h7MQypEZLzt91RJ/U3FNXPCaiCIAxzBtArpXnO4o8Pk3vaUSkzF2w
+	 /BcuoSCwneODMqexRAI+rRTgX3vb4wRl9Te25RRyucxNOam8mO3mPClETHwTEwxlid
+	 lQrSPAEFVs/J6l5ejooGlXIvBqrZHv5tkillJ7s8aWt2fbRY38WHDwJF5a5YvnbZRY
+	 1EpeloNcMzLzDWBuyZ09/jAAxRdKDIrin5FAW8+nhIfb0B2amiGgAawdR2Lor5EkGP
+	 S/dzV5uTbL4JsTDD/2qpMxnNAOY6Wmh8eWOo8B2iaFtqZxj3c72hPKrXy1Tgaz/6qY
+	 bmjykHp3F2thQ==
+Message-ID: <sashiko-outbox-265029@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: snps_udc_plat: init drd_work before
+ notifier
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,69 +60,32 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 04:53:13 +0000
 
-
-Hi Szuying,
-
-Thank you for confirming both points.
-
-Good to know that full-image updates are safe because the offset is
-always 0.
-
-Will you or Mika post the patch? I cannot send it myself, because I write f=
-rom an anonymous address and cannot add a real-name
-Signed-off-by. When a patch is posted, I will test it on this board (reads =
-only: version, date and nvm_active contents against my saved backup) and re=
-ply with a Tested-by.
-
-Best regards,
-Alex
-
-
-Sent with Proton Mail secure email.
-
-On Friday, December 11th, 2026 at 12:27 AM, Szuying Chen <Chloe_Chen@asmedi=
-a.com.tw> wrote:
-
-> Hi Alex,
+> udc_plat_probe() publishes usbd_connect_notify() on the extcon notifier
+> chain with extcon_register_notifier() at
+> drivers/usb/gadget/udc/snps_udc_plat.c:169 before INIT_DELAYED_WORK()
+> initializes the delayed work that the callback schedules (:183).  The
+> order is unchanged on master 07aa4b02beee.  udc comes from
+> devm_kzalloc_obj() (:107), so the notifier runs with a zeroed
+> udc->drd_work: timer.function =3D=3D NULL, work.func =3D=3D NULL.
 >=20
-> Thanks for the detailed note and for testing.
+> The notifier takes effect immediately (raw_notifier_chain_register(),
+> kernel/notifier.c:507 on master), so an extcon state change arriving
+> in that window calls usbd_connect_notify() (snps_udc_plat.c:95, the
+> same line on v7.3 and master), which runs schedule_delayed_work() on
+> the uninitialized delayed work.  That trips
+> WARN_ON_ONCE(timer->function !=3D delayed_work_timer_fn) in
+> __queue_delayed_work() (:2715 on the 7.4-rc6 tree the trace below
+> [ ... ]
+> moving it adds no failure path.
 >=20
-> > One detail for whoever writes the patch: on this ASM4242 (DID 0x2428) t=
-he
-> > version and date also sit at different places once the read uses byte
-> > addressing. The current ASMEDIA_NVM_VERSION (0x28) and ASMEDIA_NVM_DATE
-> > (0x1c) only return the right values today because the dword offset
-> > (0x0a, 0x07) is treated as a byte offset. With byte addressing fixed,
-> > ASM4242 needs byte offsets 0x0a and 0x07 there.
->=20
-> You are right. Once the read path uses byte addressing, the version and d=
-ate
-> need the real offsets (0x0a and 0x07) instead of the pre-multiplied 0x28
-> and 0x1c.
->=20
-> > One more question: does the ASM4242 also use byte addressing for
-> > NVM_SET_OFFSET (the NVM write path)? usb4_switch_nvm_set_offset() divid=
-es
-> > the address by 4 as well, so a firmware update from Linux could write t=
-o
-> > the wrong place. I have not tried any writes.
->=20
-> ASM4242 also uses byte addressing for NVM_SET_OFFSET. In the
-> current flow, the driver only sets the offset to 0, and the firmware
-> advances the write position internally. With offset 0, full-image
-> updates are unaffected. If a non-zero start offset is ever needed,
-> NVM_SET_OFFSET would need the same ASM4242-specific handling
-> (sw->config.device_id 0x2428 & 0x1428).
->=20
-> > I am happy to test a patch on this board (ASRock X870E Taichi, ASM4242,
-> > NVM 200011.250617, kernel 7.3).
->=20
-> Thanks again for offering to test.
->=20
-> Best regards,
-> Szuying
->=20
-> 
+> Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+Sashiko has reviewed this patch and found no issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212044017.2934=
+115-1-yuanfuxie@stu.pku.edu.cn?part=3D1
