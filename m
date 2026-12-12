@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070750;
-	b=XXYpS/Lya7WmTw36R1W0bG/qN26I4oWVSZYLwZswPEZN6yn5Su5Td0rUc4m7ceDSgLzY
-	 rRkeXEUoJJPfHa2EJXCKaH+BzjgKCsIsmBdKxbIOMGglHLV8KTIZS9X6Jet1YoM6TguwV
-	 RnS2nUsw/YJeke12wYPRceeeGwDSgF4rD1QPFP+lJd+2N6r/wuzXf5/Kf6FUCYeW/10x3
-	 QXckm2wbqGXZHtLpimm6l25KWfmFljbtBU+bf6ja3XV6yfEYsCy/vOAM9Tjvv1tW+4EJL
-	 h3YCjWND7H/jt4E37RhuRXlLyH6OG0YAtrozicZeJMnsIy6fUKj45iqOPUHgRbmvIRw==
+	t=1797071462;
+	b=rAA12jrGqEy1SzKVaBm36LOKWWf1PVhd0uHeDsnkPXwX92VOybb+N9xZuIpZHkj5FfUG
+	 eaqeOvOtNr95jZcPBPvSjbrGaluaJvnzJ+SBfHBhDbXI/B3+dr+afV5erPhRrZzi+oapa
+	 BL53oMwcgbyj0SyJtOP1DFjcJHDKM+QgeNDFABn3GAX0zfYCmfPtLYa/er+1B0KGZ/5Wb
+	 uolI8fUv/Dr+v0Ka4BLmYOWoXYxpL3NJHiIH1bDaxTUx+cr2DqIu2kNmYuAC3nZFlTJ0f
+	 TAisQmOR+vjcDs8XhevspaDEPy4/+fsQpAhrd0ybVrK+IcCAjKkGjKrx5Db+eYyU/dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070750;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9K3dUSuOo+3ZE3DGwtHB0Pd+23aQobrd6bG+JlYf4XE=;
-	b=XDznuloCadCl7FJgcSvddTyBmaTRmz7iWzl6Vd0bnVuRRI+57r3tH78BvO/vpKa9DEyj
-	 jOzX1440u8R8485irMBY4c9QDbzr0EPnyngdALzKcfvZg7CwdOP3CblVcnAYrHqJEuqqU
-	 OW9r02M1Fc4kUWjs9iMDNp0wFVRzFk9PtE0JHmY5Oc4xE/rNmIMHyGwvm8OLq4dPEViNz
-	 ob2Jxob8Yg3x8lVm1ZE6JeNGUvqG7mLIMiJLllr3brN1LuMATJXPNWm8H/1BG6j904T1+
-	 D8Mt7KrmgIwpWqoS2Kq/PYT+yRtVMmTiyuo7H8ZLPWQWNekMVyUZcWQBWsp03crqU7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071462;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IQNiodbK3645v8GMP2KzIb6JQSL8JDv7xx7bgdfl12g=;
+	b=sKnUQH8cL8vlEtw9qdv3aRMFzDsAKXSxXi0nuhIQCAPU5RJuJpIUfiVo75iDZRN90TRI
+	 5UYYNq2scnlDtyHgt2JW3f46/r2snfBtA/rrxtxqm3ZFekUu0cE3/ht1nNne5YVoPyp36
+	 0tjLWKCxh3hYx8al6O0iPfY95BfzWWNrkB9dnAA8LMSaLfW82VMkkyFE+JmGaf9WHCaw9
+	 AfSX4f9KokrAaRKITqX69RrrS/5hcgLlGk+g9nuKw2CgQ05GXY/7dDrJc0Cr4UAj45PuU
+	 ISEhNzNirUsonbyXJVDIaRIberZkV2QW2exDm+gNTmb8pQXgbM8tdJ4/yMiZrXInzOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZL9HV1q;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57381606A31D
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 10:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57381606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89516606A68E
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 10:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89516606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZL9HV1q
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso839092f8f.1
-        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 02:19:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070749; x=1797675549; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9K3dUSuOo+3ZE3DGwtHB0Pd+23aQobrd6bG+JlYf4XE=;
-        b=jZL9HV1qKPxngC4v29UWkmZKeLPTuX7wTozwn5z7usfkmp6cqJa4AzW3M1A4IIuWXW
-         E8w9kX/qbgFmdx8VFEBDsJvufWk1zgTyB3LFeGu73WPPtEr9QmlB8T248KA32LuRPvdu
-         KzQjVXVLhlkWGsmv/Hkm47d9cQrMpJFilXfhaZIBZNuVF4Ea/qa8p+RQLILCM6fZ5uve
-         zhlejNMA8Z63RQmr4AxRXENLU7rRuwZBYkl+cTTkImf6iwgpXQSzmyzlvYtUpoVETQgY
-         dy0EMbC3M+crHSwxxZS2IaXS88oPFCdE28xWzmFwFZaeaUev3x4pj8akROd2//MuRrhM
-         Wexw==
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc36889656so1233275e9.0
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 02:31:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070749; x=1797675549;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9K3dUSuOo+3ZE3DGwtHB0Pd+23aQobrd6bG+JlYf4XE=;
-        b=cMVMKT+ePNJ8Ee5++4zGetv+5K/5traVZbQO5/5KgPL7g2qcF7C9hgofpWyvU+Ob1f
-         9jgzPTbw6EVyxJE0Yta7b858q5NJfgxjULVMelj4g+2QkBnoYBvWHDFFuACc/DARDuQY
-         kIBkiK/qf8y3+l8coTvH69MdUIjh5ywLQtd7B1wmIV20DTPMpyzojVIUgdPdDnh39c3Y
-         jg4K9shB0luUIOACzCmSbqeivNafDIyXYMdMhyhJK30MZk0jWJpiTkM8D2Ak4ZTTq+Tf
-         hggRlfjXwoLgKATOyPkm7JhrvWYJpvhTFfZ4QJOiXL49iB8Ag4dWeKno31TNrLu3t4M7
-         wSjg==
-X-Forwarded-Encrypted: i=1; AL+hErEoZFaEc3gxcsOAjB+G3bLzFho7+Uh/CDbBRWNEE8R5Kuw+nNiELh7zp8cfbrG1PdJpaF8uUfbXgT4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVd3Qey9TYSrpgcB9yp9a5os8VsPqmCb1gCvCEQkTr28/BhvIR
-	GkLUksAzBSkUYD2vm72yEMAjQUJ4F2y1ssL6laUWz/WdRXJNfMOz9AYi
-X-Gm-Gg: AZFdTZdsImg1Xrm+IegAwAIZl4HgD8oncl6RoQaX/YC7nfkI03TTNif16CKlY7qhYrG
-	fQ+hubMl9H3Dpd/+fDo3Yz+ixzbPAhHd0ad3Ykrs6U8pivOTG8rZ9s5Gi1FPECUTdxmnoay7WBc
-	wT2ORNWzKbWkpGnfBpGOIKCdhtX4m3lAhtv+emuezPjMQ21140XAZHj81A3AHYXMIv17j1k3jqS
-	jKlhrydG2PhZ8VywygnDTPeOdWB/yCFBN2xsYboJXb1W03QsfsDvYBT8uVxmuxx5KgS2RwuG7po
-	KMGRMJI966bIvp2+2mLxhKP65cfYqL2HqgrmYYQKl5xFAL8a5fA9Vw2Hxya4KUIrtkfgiVtSW2S
-	Jpfme5yMsXHU4cUZ84z6dEMJPQectTPW/0ZYRm89LteB+fDcEBGij/gxwOhGjikgWz4TyGvXBse
-	DLiKRxTcFKRHcDNgiPvCTBXZzCxqVdJYF1jK/KGOa0TaGPaH12sftlZ74A3iooB9cjUAC1oyefx
-	V3qtyFpZkaxzVUDSOXkqsW5Jz+vYdoqz6jLjiNGNYY1lOjujk4BVrYvJ62jeXYX/QYUMPUit/IG
-	QUl+pKooeZyHd/PJP2eEVk+P0DWNf9nV9ETa9ZfaH21VCEAiBb9SqHyUvbg/75jPkoC3Z1Hq2r+
-	b/MYKKE+QzcGZrryyWlqQv3tADrLv70q/y54rgi3OE5GMw/QJAGqIQReFmXWnCMB+DmmKC7Yf9j
-	v9CvZjQjW04kUq+Q==
-X-Received: by 2002:a05:6000:1869:b0:4c9:845e:7722 with SMTP id ffacd0b85a97d-4e4e25a9531mr2607562f8f.3.1797070748603;
-        Sat, 12 Dec 2026 02:19:08 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3f7dc4089sm8231829f8f.42.2026.12.12.02.19.07
+        d=1e100.net; s=20260707; t=1797071460; x=1797676260;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IQNiodbK3645v8GMP2KzIb6JQSL8JDv7xx7bgdfl12g=;
+        b=kpdrX3YqLg6E1PPS3DTG9Xcaxe9YuAZANzDquP57XiPKUq6GO3OdrcvomshJs/eSsB
+         xN1txGc+glzFZJ54lPOxa82MWDIMzlowF2sZ0hFd1cptYnrAH0tNeu3joQnBMJfNEVdE
+         itGOneh8KQEksmVsaQPDqG1auaQ8GaONGpawKMSWxHkM8imW9pzwq+S/uopqTK5Roy+E
+         xCfk7SkLUu5DZM47VYIw39G+yc/hE7Fv7X/eVz/301FHfB6AeQJZ3DsnN6UZUFeEU/kx
+         okxRYvXAUdsq2oadtgtW79VI6x9MPan2L3nCmBof1roSArsl2xB1jhdrwxk6gVO6CBjL
+         QGDw==
+X-Forwarded-Encrypted: i=1; AL+hErEEDh1j+uyoHmJtTGQCwWPCDeNqtE0s2+EMkT07r7Tcg56DT1Ip7/efdclJKj0KcfX/uN4FDTJj7I8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ee+wZT+rrG4M3SoxAEUNrDjw9puUR3+/Z6Uwpr7jlCjkIY+fA
+	vpmExHi80e1rlrbBKh7FIBnTkMeFGWFuijlK4fsWxnXWqyx330rLcb7P
+X-Gm-Gg: AZFdTZcJNGCTz0Ax9rJUw2zBoHYqdBH2FNuLwlxexcRdL2ALXgAPtswXJfgqUcauAbJ
+	XeFmyvjT+ixQyvnMDkmTSPjTvtL5CTpPhePaKof0O39+tDowUzDH3tlCwxOoSPbWEqk24PHha6x
+	0V02VCN9ktb15/Tk6vpFjkzCS5/ZfSSQFrGAoJiNtZITIQyEp7wO6jlxLXJgwr2pfBrhirvIkSG
+	gZy9GfvpAl06Szug3o47woXVgmwUmfGHYx6DsoE4vSxXrS5BD7s4OXVsnQW+LpNqhW+AwO2PhUk
+	i+sRWEP5x4kGxy0JFBK/uggmanjTxtTUT13ZBwKobmWIzI+87gZvW72Je3GmWi/PdQjg6KXe3q3
+	TrRoskDaXP11JmGdfcJn3uAWhWHr05M9BWxJoq+yRKoCCPuSGoJxfyWvoXXPi/7AVm9NdU+UXDO
+	gJNJzsnZmearJMGNUUOno8XqiKeq7IbWhu1U3kyHNU43u/VAhiSilwXv4AwoOL/Lmj67A2ULtce
+	gLYWs38+36yo/aine5iP2Yaa4rKWsGZWIZOrvCeaNGuWGg2pgtLfskBncm9HNXooQLVfqAWt2hl
+	yMIOcdEoN2aUwa9cu+wiPG9/w44X6j6xZrAHaUvbHmZo4iw1SsWcZu2LIhnB84jTxukB/9OFbey
+	mlhmw6BTOBCnSWA0wMKgl9fnv
+X-Received: by 2002:a05:600c:34c9:b0:4bc:2406:bfc3 with SMTP id 5b1f17b1804b1-4bc36876bcamr13420555e9.8.1797071459855;
+        Sat, 12 Dec 2026 02:30:59 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc30be4985sm26842455e9.4.2026.12.12.02.30.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:19:07 -0800 (PST)
-Date: Sat, 12 Dec 2026 13:19:04 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Sat, 12 Dec 2026 02:30:59 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	a-govindraju@ti.com, rogerq@kernel.org, radhey.shyam.pandey@amd.com,
-	sven@kernel.org, ethantidmore06@gmail.com,
-	marian.c.rotariu@gmail.com
-Subject: Re: [PATCH] usb: typec: tipd: disable polling on probe failure
-Message-ID: <ax0fmBcws5hfstzR@stanley.mountain>
-References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
+	Mathias Nyman <mathias.nyman@intel.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/9] phy: amlogic: phy-meson-g12a-usb2: add T7 support
+Date: Sat, 12 Dec 2026 10:30:48 +0000
+Message-ID: <20261212103055.170862-3-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212103055.170862-1-tanure@linux.com>
+References: <20261212103055.170862-1-tanure@linux.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,48 +97,222 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 03:28:31AM +0000, Lingfei Cheng wrote:
-> If the connect callback fails, tps6598x_probe() logs the error but
-> continues with interrupt setup. In polling mode, it queues tps->wq_poll
-> and then jumps to err_disconnect because ret still holds the error.
-> This leaves the work queued, so tps6598x_poll_work() can run after
-> devres has freed the driver data.
-> 
-> Call disable_delayed_work_sync() before jumping to err_disconnect to
-> cancel pending work and wait for any running poll to finish. Guard the
-> call with !client->irq because only polling mode initializes the work.
-> 
-> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
-> ---
-> 
-> Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN enabled and a
-> simulated I2C device. KASAN reported the use-after-free in three
-> separate runs with the original driver. With the patch, probe still
-> failed as expected, but KASAN produced no such report.
-> 
-> BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
-> Read of size 8 at addr ffff8880131eb8e8 by task kworker/u8:0/13
-> Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
-> Call Trace:
->  __asan_load8+0x94/0x100
->  regmap_raw_read+0xa4/0x8c0
->  tps6598x_block_read+0x12b/0x200 [tps6598x]
->  tps6598x_interrupt+0xf1/0x540 [tps6598x]
->  tps6598x_poll_work+0x4a/0xc0 [tps6598x]
-> 
+USB does not work on the Amlogic T7. The chip has the G12A USB 2 PHY,
+but some tuning values differ, and the port also has to be released
+from reset and set to host mode in its own control registers. Without
+this the port never becomes ready. The T7 values come from the vendor
+kernel and are close to the S4 ones.
 
-Include this stack trace in the commit message.
+A warm restart also leaves the PHY stuck: USB works after power-on but
+fails after a reboot with "Host took too long to start", until the
+power is removed. A short reset pulse does not clear this state. The
+PHY must be held in reset for a moment and then released.
 
-You resent a fixed version of this...  My guess is Sashiko responded.
-I hate that I can't see Sashiko responses without looking them up in
-my browser.  :(
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ drivers/phy/amlogic/phy-meson-g12a-usb2.c | 95 ++++++++++++++++++++---
+ 1 file changed, 83 insertions(+), 12 deletions(-)
 
-regards,
-dan carpenter
+diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+index 5fe9d484d349..d0ef75439493 100644
+--- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
++++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+@@ -13,6 +13,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/regmap.h>
+@@ -147,10 +148,21 @@
+ #define RESET_COMPLETE_TIME					1000
+ #define PLL_RESET_COMPLETE_TIME					100
+ 
++#define U2P_R0							0x0
++	#define U2P_R0_HOST_DEVICE				BIT(0)
++	#define U2P_R0_POWER_ON_RESET				BIT(3)
++	#define U2P_R0_ID_PULLUP				BIT(4)
++	#define U2P_R0_DRV_VBUS					BIT(5)
++#define U2P_R1							0x4
++	#define U2P_R1_PHY_READY				BIT(0)
++
++#define PHY_READY_TIMEOUT_US					1000
++
+ enum meson_soc_id {
+ 	MESON_SOC_G12A  = 0,
+ 	MESON_SOC_A1,
+ 	MESON_SOC_S4,
++	MESON_SOC_T7,
+ };
+ 
+ struct phy_meson_g12a_usb2_priv {
+@@ -158,9 +170,31 @@ struct phy_meson_g12a_usb2_priv {
+ 	struct regmap		*regmap;
+ 	struct clk		*clk;
+ 	struct reset_control	*reset;
++	void __iomem		*port_ctrl;
+ 	int                     soc_id;
+ };
+ 
++static int phy_meson_t7_usb2_port_init(struct phy_meson_g12a_usb2_priv *priv)
++{
++	u32 val;
++
++	val = readl(priv->port_ctrl + U2P_R0);
++	val |= U2P_R0_POWER_ON_RESET;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	val |= U2P_R0_HOST_DEVICE | U2P_R0_ID_PULLUP | U2P_R0_DRV_VBUS;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	usleep_range(10, 20);
++
++	val &= ~U2P_R0_POWER_ON_RESET;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	return readl_poll_timeout(priv->port_ctrl + U2P_R1, val,
++				  val & U2P_R1_PHY_READY, 10,
++				  PHY_READY_TIMEOUT_US);
++}
++
+ static const struct regmap_config phy_meson_g12a_usb2_regmap_conf = {
+ 	.reg_bits = 8,
+ 	.val_bits = 32,
+@@ -178,7 +212,15 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = reset_control_reset(priv->reset);
++	if (priv->soc_id == MESON_SOC_T7) {
++		ret = reset_control_assert(priv->reset);
++		if (!ret) {
++			udelay(RESET_COMPLETE_TIME);
++			ret = reset_control_deassert(priv->reset);
++		}
++	} else {
++		ret = reset_control_reset(priv->reset);
++	}
+ 	if (ret) {
+ 		clk_disable_unprepare(priv->clk);
+ 		return ret;
+@@ -224,7 +266,8 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	 * (0xac5f69e5) is the G12A R18 value with MPLL_DCO_CLK_SEL (bit 13)
+ 	 * set, which is exactly what the A1 path adds here.
+ 	 */
+-	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4)
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
++	    priv->soc_id == MESON_SOC_T7)
+ 		value |= PHY_CTRL_R18_MPLL_DCO_CLK_SEL;
+ 
+ 	regmap_write(priv->regmap, PHY_CTRL_R18, value);
+@@ -248,14 +291,14 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_ADJ_4_0, 0) |
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_VREF_4_0, 0) |
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_DBG_1_0, 0);
+-	/* S4 uses edge-drive trim 2; other SoCs use 3 */
+-	if (priv->soc_id == MESON_SOC_S4)
++	/* S4 and T7 use edge-drive trim 2; other SoCs use 3 */
++	if (priv->soc_id == MESON_SOC_S4 || priv->soc_id == MESON_SOC_T7)
+ 		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 2);
+ 	else
+ 		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 3);
+ 	regmap_write(priv->regmap, PHY_CTRL_R20, value);
+ 
+-	if (priv->soc_id == MESON_SOC_G12A)
++	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_T7)
+ 		regmap_write(priv->regmap, PHY_CTRL_R4,
+ 			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_7_0, 0xf) |
+ 			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_15_8, 0xf) |
+@@ -263,13 +306,15 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 			     PHY_CTRL_R4_TEST_BYPASS_MODE_EN |
+ 			     FIELD_PREP(PHY_CTRL_R4_I_C2L_BIAS_TRIM_1_0, 0) |
+ 			     FIELD_PREP(PHY_CTRL_R4_I_C2L_BIAS_TRIM_3_2, 0));
+-	else if (priv->soc_id == MESON_SOC_A1 ||
+-		 priv->soc_id == MESON_SOC_S4) {
++
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
++	    priv->soc_id == MESON_SOC_T7)
+ 		regmap_write(priv->regmap, PHY_CTRL_R21,
+ 			     PHY_CTRL_R21_USB2_CAL_ACK_EN |
+ 			     PHY_CTRL_R21_USB2_TX_STRG_PD |
+ 			     FIELD_PREP(PHY_CTRL_R21_USB2_OTG_ACA_TRIM_1_0, 2));
+ 
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4) {
+ 		/* Analog Settings */
+ 		value = FIELD_PREP(PHY_CTRL_R13_MIN_COUNT_FOR_SYNC_DET, 7);
+ 		if (priv->soc_id == MESON_SOC_S4) {
+@@ -287,23 +332,39 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	}
+ 
+ 	/* Tuning Disconnect Threshold */
+-	value = FIELD_PREP(PHY_CTRL_R3_SQUELCH_REF, 0) |
++	value = FIELD_PREP(PHY_CTRL_R3_SQUELCH_REF,
++			   priv->soc_id == MESON_SOC_T7 ? 3 : 0) |
+ 		FIELD_PREP(PHY_CTRL_R3_DISC_THRESH, 3);
+-	/* S4 wants a higher HS disconnect reference than the other SoCs */
+-	if (priv->soc_id == MESON_SOC_S4)
++	/* S4 and T7 want a higher HS disconnect reference than the other SoCs */
++	if (priv->soc_id == MESON_SOC_S4 || priv->soc_id == MESON_SOC_T7)
+ 		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 3);
+ 	else
+ 		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 1);
+ 	regmap_write(priv->regmap, PHY_CTRL_R3, value);
+ 
+-	if (priv->soc_id == MESON_SOC_G12A) {
++	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_T7) {
+ 		/* Analog Settings */
+-		regmap_write(priv->regmap, PHY_CTRL_R14, 0);
++		if (priv->soc_id == MESON_SOC_T7)
++			regmap_update_bits(priv->regmap, PHY_CTRL_R14,
++					   PHY_CTRL_R14_DISCONNECT_THRESHOLD_S4,
++					   FIELD_PREP(PHY_CTRL_R14_DISCONNECT_THRESHOLD_S4,
++						      2));
++		else
++			regmap_write(priv->regmap, PHY_CTRL_R14, 0);
+ 		regmap_write(priv->regmap, PHY_CTRL_R13,
+ 			     PHY_CTRL_R13_UPDATE_PMA_SIGNALS |
+ 			     FIELD_PREP(PHY_CTRL_R13_MIN_COUNT_FOR_SYNC_DET, 7));
+ 	}
+ 
++	if (priv->soc_id == MESON_SOC_T7) {
++		ret = phy_meson_t7_usb2_port_init(priv);
++		if (ret) {
++			dev_err(priv->dev, "PHY not ready\n");
++			clk_disable_unprepare(priv->clk);
++			return ret;
++		}
++	}
++
+ 	return 0;
+ }
+ 
+@@ -348,6 +409,12 @@ static int phy_meson_g12a_usb2_probe(struct platform_device *pdev)
+ 
+ 	priv->soc_id = (uintptr_t)of_device_get_match_data(&pdev->dev);
+ 
++	if (priv->soc_id == MESON_SOC_T7) {
++		priv->port_ctrl = devm_platform_ioremap_resource(pdev, 1);
++		if (IS_ERR(priv->port_ctrl))
++			return PTR_ERR(priv->port_ctrl);
++	}
++
+ 	priv->regmap = devm_regmap_init_mmio(dev, base,
+ 					     &phy_meson_g12a_usb2_regmap_conf);
+ 	if (IS_ERR(priv->regmap))
+@@ -391,6 +458,10 @@ static const struct of_device_id phy_meson_g12a_usb2_of_match[] = {
+ 		.compatible = "amlogic,s4-usb2-phy",
+ 		.data = (void *)MESON_SOC_S4,
+ 	},
++	{
++		.compatible = "amlogic,t7-usb2-phy",
++		.data = (void *)MESON_SOC_T7,
++	},
+ 	{ /* Sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, phy_meson_g12a_usb2_of_match);
+-- 
+2.56.1
 
