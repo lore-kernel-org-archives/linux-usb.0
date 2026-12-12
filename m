@@ -1,60 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083249;
-	b=rG4krbnVvcnu02qN+vvuyGTOe1abKxbb9j0Pn4wImUFby/rKWEvaWKxRK8V/gvrPAdz4
-	 JlCJkoTK9AgrU/SQACiJNLdtwViuk4IfVHelVPnOx58sJmE83Hz1w4lTBBaKMPe8wUYHH
-	 jeTShBKlDQUaTBosjw01sMmpIGg9jmepVvwsiauRTaQYTL9IdwBlflCgDpskLlD2HMdBu
-	 wHCGUn8ZBm4eyv+rsBdMFvD+5JJtSOg/liI2caeCMTgVa3rndzTMmwXAB3NiFVbcDTrOm
-	 KGB0VRyTzzwnTaE11XuVxl/yk8cOh+5qLQUgVcKj5Knz/CBZK56RfQET+/jyTlirQsw==
+	t=1797083627;
+	b=VLIGusDWydTMJR9qWpfbltT5uzhVc4xGqV+NbCF83N2YA/ljf1QWQtF1KO2nJaK7vOW5
+	 Vgs9E/eto0WtF1Fe94U/RFSAsg8cI+T33FiMil9sR7jaxE/Vuyq5Fau8sqsnX1BH6PvEh
+	 FE6a/5yVCyVdfQbxGZLusmkH//LIcwNiEBebe4Hou3+kg+VWDmthguQecMzyz/Z70Y+8Q
+	 jN8Ey3A8SYsuoAEW8e5cpQkWxJrP9wMXSgNw7+SjoZmq996X3/+caAxW9VL7xYtO2PwHV
+	 cBOjoZncgMQIkJPepBr2ik4IkLuFdFKcWPIl2+A0iMsE/hWmXNwT7UEkzLPP4jHY57A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083249;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ynqzsm2mR/vRta1jLZX5LHAYnSsqlJ2HXkV0OWzx4Xo=;
-	b=NiZ8KKjQHnsPGPsIEOHbH/W9ol1Q0tA6X5cOBoKQgGmIrEkSGm2J6JFpjjt2wiRtH8dg
-	 vUdB8PjVHH1dEF2fQK5RmVWXbwRtgAi00HkofSBY1S70Cgyk6bXDPod3iR7oBqe6WwhGK
-	 Ud0VSEbDSNZgnMveMry17VucDcOYMIveZo0Mf4O0ULVp5xS0hrEzmB+iZdLrgROPYchgs
-	 Acyq4di4g2zOO+I8616CYjp+YyleTk81JcF3LNSp9aJW2+ZlBxvXnNxgBUUtEIzHYK5DI
-	 xeWRUtKUroiSYAmxgxY0DI0Ib6s9jwAQM3xzIDon1QUG3Nb3+qEgSNKm+FtdUYbn2Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083627;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=0uAR46uulo2Tq4lHzBxiBtVeaeJEyUDq4vRbRvXtW0w=;
+	b=mS/Fp7Qa37zLQFii+lkJT7rjfxKUAt7lIgBfS5vsdXwu1X2ttt202E9A96EGo36u7kP1
+	 2k0AzZtBb1r7UrgPQydB37dEDXBfp8Uaum+EIb60U/sAc76JiUmoceHOoxXaqJQYQ+Dml
+	 T6OZUiaqgwq4AqodhoO3wuBFPtJb9F9/B6HQ29pxcqqE15SvJYDp/0TbVH6wxCusznAgY
+	 W07nbWsbI7S35e4EuUKr81gEKhedNI1xKYYI1sC7DAzlHy1Wwc6L55PpaEYL5fwueFEvv
+	 huCACpEviEK5MbrFN35OM6xQO9kUY4KbP6qjETaU6uhQKcMiRJxF3b60fALyE3VOMGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sxvdCao0;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Obmdyzuu;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD4B606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 13:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD4B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA225606A682;
+	Sat, 12 Dec 2026 13:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA225606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sxvdCao0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797083246; x=1797342446;
-	bh=ynqzsm2mR/vRta1jLZX5LHAYnSsqlJ2HXkV0OWzx4Xo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=sxvdCao0boAxndkXdwt5Kq89vajihvqdbS2jBfMfkdH4U/bsbM8qAmTnvQEifUAo+
-	 uEHmAbU2fKc8fRMjv21E31sey/+m+2kXrODklD8SS2N9VevTwfnw/v7jzJasMJUjQb
-	 8dLT6q84BTBE3LUVtgsRtAsr+I+zkD4aYwrkLwJE/SWhH7ekBkfFEN2xqJNm0lTF5O
-	 4bDkWRUW+B/P5/hZtJvX4zFpnMsVe203iKWWF8hessbw1E/ass7b4M1Xy2C29ByHyb
-	 Fz2Fs/e5/g5R75ayEnisRPcSwE8GtvkdTXV7bakVS0gBpzLSGmduP02pQ3cnmS2AeK
-	 hwsm8DoCeb74g==
-Date: Sat, 12 Dec 2026 05:37:08 +0000
-To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Hongren Zheng <i@zenithal.me>, Ignat Korchagin <ignat.korchagin@gmail.com>, Suwan Kim <suwan.kim027@gmail.com>, Kelvin Mbogo <addcontent08@gmail.com>, Endre Kollar <taxy443@gmail.com>, Karol Kosik <karo9@interia.eu>, Igor Kotrasinski <i.kotrasinsk@samsung.com>, Krzysztof Opasiak <k.opasiak@samsung.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH v2 4/4] usbip: stub_rx: reject negative lengths and SG on control or ISO pipes
-Message-ID: <179705376185.2692759.6061876429070642471@proton.me>
-In-Reply-To: <179705376184.2692759.3157093445238577862@proton.me>
-References: <179705376184.2692759.3157093445238577862@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 4de6428eba6b730ac8f29f1fdfbe0ccacbaaae3f
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Obmdyzuu
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe742e;
+	Sat, 12 Dec 2026 21:53:35 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:36 +0800
+Subject: [PATCH v2] usb: cdns3: fix NULL deref in cdns_role_stop() during
+ probe
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,94 +50,250 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-b173-v2-v2-1-8739b92c5c62@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAN9RHWsC/zXMQQqDMBCF4avIrJvgTFq1rnqP4iLVsQ6FKIkRR
+ bx7U6HL//H4dgjshQPU2Q6eFwkyuhR0yaAdrHuzki41UE4FEpJ6YWnUQsreuOKisMZgC+k9ee5
+ lPaVnk3qQMI9+O+EFf+vfQLwTXlETmSrPS4Vqi9b1cRV+hDnq6RM1d1G3DprjOL6+Z6NaowAAA
+ A==
+In-Reply-To: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+To: pawell@cadence.com, peter.chen@kernel.org
+Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ gregkh@linuxfoundation.org, rogerq@kernel.org, linux-usb@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a87d24903a1kunmdbdf241011e10a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHhpOVhgaSUgdTEIYSEIYHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Obmdyzuu1wyWe+h5GDvN4E8LuUfSd8JeFCRsFZGJ9VgRkmIVEnaSfFD/ojLw71ztNXj1vQo86A1mnh6RVIrD3hF6ry7+//Tz+LwOT2FIidOwujFi2Jr213cAH4VWgIk0jwsOJaAefBrjw1Aw3HArMEqODbvdA3iehpC++KI/U/A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=0uAR46uulo2Tq4lHzBxiBtVeaeJEyUDq4vRbRvXtW0w=;
+	h=date:mime-version:subject:message-id:from;
 
-stub_recv_cmd_submit() trusts two peer-controlled CMD_SUBMIT properties:
+cdns_init() registers the USB role switch at drivers/usb/cdns3/core.c:439
+with allow_userspace_control set, so /sys/class/usb_role/*/role becomes
+writable as soon as usb_role_switch_register() returns.  cdns->roles[] is
+filled later: cdns_idle_init() stores the idle role driver at
+core.c:279, called from core.c:114, and cdns_core_init_role() runs only
+after cdns_init() has returned (drivers/usb/cdns3/cdns3-plat.c:169 and
+cdns3-plat.c:175).  cdns comes from devm_kzalloc_obj(), so
+cdns->roles[USB_ROLE_NONE] is NULL from the registration until
+cdns_idle_init() fills it.  Between core.c:439 and that point lie only the
+wakeup irq request at core.c:447, cdns_drd_init() at core.c:456 (ioremap
+and register reads/writes) and the spin_lock_init() at core.c:460, so the
+window is short rather than blocked on any outside event.
 
-1. transfer_buffer_length is a signed 32-bit wire field cast to unsigned
-   long long. A negative value becomes a multi-exabyte allocation
-   request and triggers WARN_ON_ONCE(order > MAX_PAGE_ORDER) in the page
-   allocator.
-2. USBIP_URB_DMA_MAP_SG is accepted for every endpoint type, whereas the
-   USB core supports scatterlists only for bulk and interrupt pipes. On
-   isochronous pipes usb_hcd_map_urb_for_dma() hits WARN_ON(1), and on a
-   host controller without SG support the SG-split fallback allocates
-   URBs with zero ISO descriptors before usbip_recv_iso() writes
-   number_of_packets descriptors past the end of urb->iso_frame_desc[].
-   On control pipes xhci_queue_ctrl_tx() ignores urb->sg and programs
-   the data stage with the uninitialized urb->transfer_dma (0).
+A write to the role attribute inside the window reaches cdns_role_set()
+(core.c:378), which calls cdns_role_stop() with
+cdns->role == USB_ROLE_NONE.  cdns_role_stop() reads
+cdns->roles[role]->state at core.c:61 without checking the pointer
+first, so it dereferences NULL + 0x28, the offset of state in struct
+cdns_role_driver, and the writing task is killed by an oops:
 
-Reject negative buffer lengths and non-bulk/interrupt scatterlists
-before allocating stub_priv, and pass __GFP_NOWARN for the peer-sized
-buffer allocations whose failures are already handled.
+ BUG: KASAN: null-ptr-deref in cdns_role_stop+0x53/0xe0 [cdns3mod]
+ Read of size 4 at addr 0000000000000028 by task repro/86
+ Call Trace:
+  <TASK>
+  cdns_role_stop+0x53/0xe0 [cdns3mod]
+  cdns_role_set+0x9f/0xe0 [cdns3mod]
+  usb_role_switch_set_role+0x6d/0xd0 [roles]
+  role_store+0x85/0xf0 [roles]
+  kernfs_fop_write_iter+0x1f3/0x2b0
+  vfs_write+0x5fd/0x7d0
+  ksys_write+0xc9/0x160
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000028
+ RIP: 0010:cdns_role_stop+0x53/0xe0 [cdns3mod]
 
-Found and fixed with an AI coding assistant.
+cdns_role_start() has had the matching check (core.c:39) since the
+driver was added, and both functions are called one after the other from
+cdns_role_set(); the stop side never got one.  The role attribute is also
+writable by whoever holds the role switch through the role-switch class,
+not only through sysfs.
 
-Fixes: 4d7b5c7f8ad4 ("Staging: USB/IP: add host driver")
-Fixes: ea44d190764b ("usbip: Implement SG support to vhci-hcd and stub driv=
-er")
+A guard in cdns_role_stop() alone still leaves a race open once the role
+drivers are published, because they are published before the controller
+is set up: cdns->host_init() and cdns->gadget_init() store the host and
+gadget role drivers, and for OTG the following cdns_drd_update_mode()
+sleeps for 50-60 ms in cdns_set_mode() (drd.c:76) before
+cdns_role_start(cdns, USB_ROLE_NONE) at core.c:162 starts the idle role.
+A role switch write that lands during that sleep sees the non-NULL role
+drivers, skips the idle role in cdns_role_stop() and with it the
+phy_reset() in cdns_idle_role_stop(), starts host or gadget and marks it
+ACTIVE, and the cdns_role_start(cdns, USB_ROLE_NONE) that follows then
+sets cdns->role to USB_ROLE_NONE without stopping it.  The role stays
+active and orphaned, a later switch can run host and gadget at the same
+time, and cdns_remove() only stops cdns->role.
+
+Register the role switch after the role drivers are published instead:
+cdns_init() records the "usb-role-switch" property in cdns->role_sw_used,
+and cdns_core_init_role() calls usb_role_switch_register() as its last
+step, when cdns->roles[] is filled, cdns_drd_update_mode() has set the
+controller up and the initial role is running.  cdns_hw_role_switch()
+keeps skipping the hardware state machine when a role switch is used by
+testing role_sw_used, which is what it effectively tested while the
+switch was registered before the role drivers were in place.  No
+userspace or in-kernel consumer can reach the callbacks before the
+registration, so neither the NULL dereference nor the concurrent start
+can happen any more, and the plain stores that publish cdns->roles[] no
+longer race with the unlocked reads of that array.
+
+Keep the early return in cdns_role_stop() for an empty slot as well, to
+match the check cdns_role_start() has had since the driver was added.
+
+Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 Changes in v2:
-- Replace Fixes: c6688ef9f297 with 4d7b5c7f8ad4 (caught by sashiko-bot).
+- Register the USB role switch at the end of cdns_core_init_role(), after
+  cdns->roles[] is published and the initial role has been started, instead
+  of from cdns_init().
+- Add a role_sw_used flag so the hardware role state machine stays disabled
+  until the switch is registered.
+- Keep the v1 NULL check in cdns_role_stop().
 
-Not signed off: I contribute anonymously, and the kernel requires a
-known identity for Signed-off-by. If the fix is useful, please take it
-over under your own name (see the cover letter).
-This patch and email were prepared with an AI coding assistant.
+Link to v1: https://lore.kernel.org/r/20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn
 
- drivers/usb/usbip/stub_rx.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+Testing: v2 was re-validated with the role-switch PoC on 7.4-rc6: the v1 base still crashed in cdns_role_stop() (KASAN null-ptr-deref), while the v2 module reached the registration point with a real host-role driver (dr_mode=host) and the trigger fired inside the widened window with no target signature. The original stub could not reach the v2 registration point because CONFIG_USB_CDNS_SUPPORT is unset in the test kernel.
 
-diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index c3f8baede516..2086eaab08f1 100644
---- a/drivers/usb/usbip/stub_rx.c
-+++ b/drivers/usb/usbip/stub_rx.c
-@@ -485,6 +485,20 @@ static void stub_recv_cmd_submit(struct stub_device *s=
-dev,
- =09if (pipe =3D=3D -1)
- =09=09return;
-=20
-+=09/*
-+=09 * transfer_buffer_length is signed on the wire, and the USB core
-+=09 * supports scatterlists only for bulk and interrupt transfers.
-+=09 */
-+=09if (pdu->u.cmd_submit.transfer_buffer_length < 0 ||
-+=09    (use_sg && !usb_pipebulk(pipe) && !usb_pipeint(pipe))) {
-+=09=09dev_err(&udev->dev,
-+=09=09=09"CMD_SUBMIT: invalid buffer (len %d, sg %d, pipe type %d)\n",
-+=09=09=09pdu->u.cmd_submit.transfer_buffer_length, !!use_sg,
-+=09=09=09usb_pipetype(pipe));
-+=09=09usbip_event_add(ud, SDEV_EVENT_ERROR_TCP);
-+=09=09return;
-+=09}
+A reproducer is available privately on request.
+---
+ drivers/usb/cdns3/core.c | 48 ++++++++++++++++++++++++++++--------------------
+ drivers/usb/cdns3/core.h |  2 ++
+ 2 files changed, 30 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
+index 0c455a46a8f9..38adfd255afb 100644
+--- a/drivers/usb/cdns3/core.c
++++ b/drivers/usb/cdns3/core.c
+@@ -24,6 +24,8 @@
+ #include "drd.h"
+ 
+ static int cdns_idle_init(struct cdns *cdns);
++static enum usb_role cdns_role_get(struct usb_role_switch *sw);
++static int cdns_role_set(struct usb_role_switch *sw, enum usb_role role);
+ 
+ static int cdns_role_start(struct cdns *cdns, enum usb_role role)
+ {
+@@ -58,6 +60,9 @@ static void cdns_role_stop(struct cdns *cdns)
+ 	if (WARN_ON(role > USB_ROLE_DEVICE))
+ 		return;
+ 
++	if (!cdns->roles[role])
++		return;
 +
- =09/*
- =09 * Smatch reported the error case where use_sg is true and buf_len is 0=
-.
- =09 * In this case, It adds SDEV_EVENT_ERROR_MALLOC and stub_priv will be
-@@ -504,7 +518,8 @@ static void stub_recv_cmd_submit(struct stub_device *sd=
-ev,
- =09/* allocate urb transfer buffer, if needed */
- =09if (buf_len) {
- =09=09if (use_sg) {
--=09=09=09sgl =3D sgl_alloc(buf_len, GFP_KERNEL, &nents);
-+=09=09=09sgl =3D sgl_alloc(buf_len, GFP_KERNEL | __GFP_NOWARN,
-+=09=09=09=09=09&nents);
- =09=09=09if (!sgl)
- =09=09=09=09goto err_malloc;
-=20
-@@ -530,7 +545,7 @@ static void stub_recv_cmd_submit(struct stub_device *sd=
-ev,
- =09=09=09=09=09=09=09=09~USBIP_URB_DMA_MAP_SG;
- =09=09=09}
- =09=09} else {
--=09=09=09buffer =3D kzalloc(buf_len, GFP_KERNEL);
-+=09=09=09buffer =3D kzalloc(buf_len, GFP_KERNEL | __GFP_NOWARN);
- =09=09=09if (!buffer)
- =09=09=09=09goto err_malloc;
- =09=09}
---=20
-2.43.0
+ 	if (cdns->roles[role]->state == CDNS_ROLE_STATE_INACTIVE)
+ 		return;
+ 
+@@ -184,6 +189,26 @@ int cdns_core_init_role(struct cdns *cdns)
+ 		goto err;
+ 	}
+ 
++	if (cdns->role_sw_used) {
++		struct usb_role_switch_desc sw_desc = { };
++		struct usb_role_switch *sw;
++
++		sw_desc.set = cdns_role_set;
++		sw_desc.get = cdns_role_get;
++		sw_desc.allow_userspace_control = true;
++		sw_desc.driver_data = cdns;
++		sw_desc.fwnode = dev->fwnode;
++
++		sw = usb_role_switch_register(dev, &sw_desc);
++		if (IS_ERR(sw)) {
++			ret = PTR_ERR(sw);
++			dev_warn(dev, "Unable to register Role Switch\n");
++			goto err;
++		}
++
++		cdns->role_sw = sw;
++	}
++
+ 	dev_dbg(dev, "Cadence USB3 core: probe succeed\n");
+ 
+ 	return 0;
+@@ -291,7 +316,7 @@ int cdns_hw_role_switch(struct cdns *cdns)
+ 	int ret = 0;
+ 
+ 	/* Depends on role switch class */
+-	if (cdns->role_sw)
++	if (cdns->role_sw_used)
+ 		return 0;
+ 
+ 	pm_runtime_get_sync(cdns->dev);
+@@ -427,21 +452,7 @@ int cdns_init(struct cdns *cdns)
+ 
+ 	mutex_init(&cdns->mutex);
+ 
+-	if (device_property_read_bool(dev, "usb-role-switch")) {
+-		struct usb_role_switch_desc sw_desc = { };
+-
+-		sw_desc.set = cdns_role_set;
+-		sw_desc.get = cdns_role_get;
+-		sw_desc.allow_userspace_control = true;
+-		sw_desc.driver_data = cdns;
+-		sw_desc.fwnode = dev->fwnode;
+-
+-		cdns->role_sw = usb_role_switch_register(dev, &sw_desc);
+-		if (IS_ERR(cdns->role_sw)) {
+-			dev_warn(dev, "Unable to register Role Switch\n");
+-			return PTR_ERR(cdns->role_sw);
+-		}
+-	}
++	cdns->role_sw_used = device_property_read_bool(dev, "usb-role-switch");
+ 
+ 	if (cdns->wakeup_irq) {
+ 		ret = devm_request_irq(cdns->dev, cdns->wakeup_irq,
+@@ -450,7 +461,7 @@ int cdns_init(struct cdns *cdns)
+ 						dev_name(cdns->dev), cdns);
+ 
+ 		if (ret)
+-			goto role_switch_unregister;
++			return ret;
+ 	}
+ 
+ 	ret = cdns_drd_init(cdns);
+@@ -462,9 +473,6 @@ int cdns_init(struct cdns *cdns)
+ 	return 0;
+ init_failed:
+ 	cdns_drd_exit(cdns);
+-role_switch_unregister:
+-	if (cdns->role_sw)
+-		usb_role_switch_unregister(cdns->role_sw);
+ 
+ 	return ret;
+ }
+diff --git a/drivers/usb/cdns3/core.h b/drivers/usb/cdns3/core.h
+index 8c492fda924c..c059663dbb13 100644
+--- a/drivers/usb/cdns3/core.h
++++ b/drivers/usb/cdns3/core.h
+@@ -75,6 +75,7 @@ struct cdns3_platform_data {
+  *           This field based on firmware setting, kernel configuration
+  *           and hardware configuration.
+  * @role_sw: pointer to role switch object.
++ * @role_sw_used: true when the USB role switch is used
+  * @in_lpm: indicate the controller is in low power mode
+  * @wakeup_pending: wakeup interrupt pending
+  * @pdata: platform data from glue layer
+@@ -119,6 +120,7 @@ struct cdns {
+ 	struct mutex			mutex;
+ 	enum usb_dr_mode		dr_mode;
+ 	struct usb_role_switch		*role_sw;
++	bool				role_sw_used;
+ 	bool				in_lpm;
+ 	bool				wakeup_pending;
+ 	struct cdns3_platform_data	*pdata;
 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b173-v2-a5e8e66a331c
+
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
