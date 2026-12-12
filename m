@@ -1,61 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063309;
-	b=nabiZa+kLeGTohxVQJgn8N6ZYu0uTOAqSmV8daSOU2AQYl0ovbMkso7DjR+ZwjqI4hwJ
-	 nRkTiTeqTjKOimNrmKr6JIzzrSgVaYQh2O4CUqUw0DRJDxxoM3jnpykgVOyrNNZUHQv68
-	 bAOGi9IjVWsHv5+Gkj6pos858lg4gacceKH7b7Api9Iu1Ueeqp+xdrbxa1xD4OzvGp3xj
-	 /oJHsEznrdNeInQ84xdxiKC+1XgbWiNinHIrX1PkTjKwLwgyT8cY4fA6O6UtGBKaPyLgz
-	 R9/hBWIKlJ8OKRLbVmgKzeGUpefdCF4zvoCg8bWTvl0cY68uk01ZNFtTBpTrRIHmfmQ==
+	t=1797064035;
+	b=P+0kP8je+J+/HOQOnLLT3ZMtVjsjm8uzxOww7SEib82FNf/L2VpBR7YqBRDqWo05uzPh
+	 vZ+rGfL8HoUzy6G5wRdtQOKZ1H8QYShZ6ukdXLnBn4rcqusxkZA5w/6irBnyGUjMF4akk
+	 vsEhdOwSoni5HMkI2xSNVjY3K94ZkVmSfkde8OxXOkh6vO8/p3Qt4BF1DNyn8UeRqxF2d
+	 mtRDhnwFSKNmxNXNfnGbqFMPJNGZ2un3WkJKZ7/8qMTvMSz+9eQvTn8brgwwthEy/ObOF
+	 CGLFZeV7cQMvKd05UzzUPe0YkT3WvJ+KdYTHFuEsI+roROisvO8caK4BE02XEo5Rkwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063309;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=ZgN96U+FeJeyhMyi8tMRnnUr1UJ2oiYEQwliVl8Hd/U=;
-	b=D8xqcxvKrOAFsFrA7tCYG+Gt+X8s7BqRSOEL0T9+I77oQT7UeCU9PAoZb4VZzL3qg5a2
-	 3JuEucBq2+rHEhoZws+41kPGqs8wLcfJ1R4HUuMsOI9j2LF8NuWD1kgFA7rnrSOY0q82g
-	 tpxQXJ02pLoYgwdJrIC9pfMEsaefAcn3260fTG+9bDIVrZEym4McbE0y/+aHQy4cKYrti
-	 lxDmNFbe7MUPLoqiZmu+gcULmt23igwekiuMrsbx/exew4fEZW1c5ltfSZchc00vuMlmV
-	 mN1nunqkBcwRfpR+QCShtCL/8qtMUEXnmDB559B+GPDT+32DkZ3/3hOCxYfEULb6a5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064035;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
+	b=sMWLLLpvPqNoEFVvSZV8NyE/UReVpMKhXQAnOCT1PLTI/+ktZqyQxeKZ3hihYupgFuVB
+	 OzdFYRbL6dlZpiYDWh8FN44RrSqGS1Mtknx0ujI/btLLrUqbzJvRpTX7qfJvs+2TV2bZM
+	 15BVLdm6ohfEUmfSztl+ZYHOew1qfUWOSuzGadaOWHeWPsKo+d2RKJARHYk1UUXKl1slN
+	 aDArsyTR0ZkFt2iqYBxZT74kKSXs+IVaVe32j8/4ivSbf6tRRNv6QZvC7jNCiWwgv7B3y
+	 zHXTz2sCSKsfYH9uUp9WxzWHIhv9ExW++vEGwwEOt/4fSDJQAzn5P+UlNQVBCcVfbFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Kcu18XQp;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC89606A31D;
-	Sat, 12 Dec 2026 08:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D111606A325
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D111606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Kcu18XQp
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jmfPZ4F9fz8vYF;
-	Sat, 12 Dec 2026 09:14:58 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: Neill Kapron <nkapron@google.com>,
-	Yun Zhou <yun.zhou@windriver.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v3] usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_item_unlocked()
-Date: Sat, 12 Dec 2026 13:44:43 +0530
-Message-ID: <20261212081443.2018773-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212060950.1928521-1-listout@listout.xyz>
-References: <20261212060950.1928521-1-listout@listout.xyz>
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A706B3F60F
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797064032;
+	bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=Kcu18XQpo+3vXyZbDDYle5qpwcC9BzHHFTZaDLrmNS0/U+4qrLcgw8EvS4goWx7R+
+	 dxxPQaVIl76aWYGG51wsJ3ctxcl8BsbYbi5tSvlOVosxTbNQ0JBXxJz8vS6Ikbq3YH
+	 XZC27WTWGCvofCn/lMOiGwI4aOlEyfSwoLyGmQAbLwPWuwr7a/5I8F+3Jjxl+1a/To
+	 RYg2yK2I2ii7dfaKCKaQeEYi6YeLPLgz/DR7oOkMMlsytfx5cw97M+38lpo6y+51GZ
+	 f9gGxbdNKAgCLk6iubTo6DQSxMZBTatWDcRC47ip2DmfSn6jmLzxOCV7iJth8uZVmQ
+	 PxYXOoi9bZsiKmNsay3qFqiCjXSWkqq94n+lU8HsjuoGqssDZ4/LA9KG7VTfr+KL2j
+	 WIOHq19Sm1eP3hrYiDOpoqMDUA+ovV/5exJei7+BbfSmhxLRehAyT6ciWwiE9OpKFk
+	 xeHj3PXWrmbpUtpMb1Ac7hfaC4KfPhCS3xCmqclUtlFMYDv++AxEWi1dMz31CtrvD7
+	 wbd97fV9GmZ/CefBPgaTbbhK1D2o8ISFlXRIlDgqFuhK+F78IWZFRTe/fQUljkaHVK
+	 gy6FFnRQW4rxwkZnk/kifeFPOTcZkw/ZrKt9jW+DcHSpGCzrDPQzB2AiBH14+isgNe
+	 wi4vwS+6VatYhYIZauXrjnco=
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so2117627a91.1
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 00:27:12 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797064031; x=1797668831;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
+        b=Kmy7T1VfMxzo/hI/0fy81AIc8nv1CzDW8zZu07fY2R8uF6M4ol41vKDelSAspGqYcc
+         HDyOmP32tA1xY29gnd9hs4Euy+/3o9T0Wrr80Qh2JAMSTGxi5X/D1O7PDa10fNUIU8q3
+         8Ol6SXgYfKqig0nQGyM3ccKAWSXPGMk4PUCLwOP+nOnXk6XOCtXd141QsG3q3fAuTmlY
+         8szBnuVVOz3wD0JHsbnxMd6H2YMLuz466oNn+OIRYAMukiNszZIb33iWkiRTAX7BJrBq
+         O5NF0PPHwU1oV0ebtNXIrv3bxdRcEUzQeSMt/r9kJ+XGeLRaqJcUMJS7IR1X/jO7ofQs
+         uvNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNDhUQcvuGFLlYHJTse0B8wpcXu6NzunK6EJqMpbMXEEiQRY1YqlPBa2KpEcFavLVBrqFwQS65fes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZX+F55U4XSmwMoficFBpVcKhJ80PzDbrMT3HnzBhJm2KpHqjP
+	sGx5NvqYxVKZDnrUQOm+JsniS5PCDODacCxIcNyiXUZfY6WpS/ys6AF62R+1iEzHzS0vx75hN6O
+	g5YUhOyVY9DET49E0i4FLbZc7n+ug9peg3v59YlbKUaNF0ksAptQua+U9vjSFBG+R0H+TjdXSt4
+	WhTw==
+X-Gm-Gg: AZFdTZckrJYtJQGPytPnNLWNeG+cigC8VZKmVbE3SCsBAImRV88XiligX+pg5ZWjrL/
+	McSwocCBnFtb/GObixJMt5T0APlgUsBayeRkWCpaNOmQrkLD6YSf2SM6eUiSAkckYrNFF+1M1/t
+	HwPRfxv1F5PliMJmaOxZvV3DXW+FBMUYDNXBW1qhxSkIigMuCddWQT3IqxIG6naiahYogHqmTJG
+	LoE5Gu7Jzg5fUlWvR8mye0p27kKLdhr6cHL2RIEHOCRAYccWXttvBokTTzbT/EOsRGxs3s3Kqlw
+	Hpy8oSM36+uhvcZFv3tEtYPoHq3+Ka9H8UkU2iqWcFRaf6tyA+gohhPsIrsYVTOgxkq2UyFKO6C
+	5e6YRawYSxOedtopFnNTUCaq9PMSsAs5TfIANICmDopjvuQMErZfCsJeyatr3pZwGw4HL3qxY0b
+	gLloeEVPVakNd/xSwIReQ20Vmnddfaig9iAaZrP7mxK7+ja6AgtM6gKYsYIDeYNxM/Fr0=
+X-Received: by 2002:a17:90a:1c97:b0:3b5:dd3e:91a5 with SMTP id 98e67ed59e1d1-3b8ea002e0emr111665a91.33.1797064031084;
+        Sat, 12 Dec 2026 00:27:11 -0800 (PST)
+X-Received: by 2002:a17:90a:1c97:b0:3b5:dd3e:91a5 with SMTP id 98e67ed59e1d1-3b8ea002e0emr111660a91.33.1797064030669;
+        Sat, 12 Dec 2026 00:27:10 -0800 (PST)
+Received: from resolute-linux.lxd (2001-b011-3808-be6e-a6cc-3bfc-3120-23b9.dynamic-ip6.hinet.net. [2001:b011:3808:be6e:a6cc:3bfc:3120:23b9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm7434131a91.10.2026.12.12.00.27.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:27:10 -0800 (PST)
+From: Aristo Chen <aristo.chen@canonical.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Kannappan R <r.kannappan@intel.com>,
+	Amardeep Rai <amardeep.rai@intel.com>,
+	Michal Pecio <michal.pecio@gmail.com>,
+	linux-usb@vger.kernel.org,
+	Aristo Chen <aristo.chen@canonical.com>
+Subject: [PATCH 0/2] usb: core: check the eUSB2 isoc endpoint companion descriptor
+Date: Sat, 12 Dec 2026 08:23:02 +0000
+Message-ID: <20261212082304.238297-1-aristo.chen@canonical.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -66,211 +112,63 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jmfPZ4F9fz8vYF
 
-usbg_make_tpg() calls configfs_depend_item_unlocked() with
-tpg_instances_lock held. When the target lives in another configfs
-subsystem (the usb_gadget function instance vs. the target fabric), that
-takes the configfs root inode lock, recording
+This series adds the missing checks to the parser of the eUSB2
+isochronous endpoint companion descriptor in USB core.
 
-  tpg_instances_lock -> configfs inode lock
+Patch 1 ignores a companion that is too short or that has a packet
+size of 0. With a packet size of 0, xHCI divides by zero when an
+isochronous URB is queued for the endpoint. This needs a controller
+with the Double Isochronous IN Bandwidth capability.
 
-Combined with existing dependencies this closes a cycle that lockdep
-reports, e.g. when writing a UVC gadget attribute:
+Patch 2 limits the two values of the companion. A packet size above
+1024 or a dwBytesPerInterval of 0 is not accepted, and
+dwBytesPerInterval is limited to 6 packets. In mainline I did not find
+a way to write outside a buffer without this patch, so it is not
+marked for stable. It makes USB core treat these values like the ones
+of other endpoints.
 
-  frag_sem -> gadget_subsys.su_mutex -> func_lock -> tpg_instances_lock
-    -> configfs inode lock -> frag_sem
+Patch 1 does not need patch 2.
 
-  configfs_rmdir()                          configfs inode -> frag_sem
-  function_make() -> tcm_alloc_inst()       su_mutex -> func_lock ->
-                                            tpg_instances_lock
-  uvcg_color_matching_*_store()             frag_sem -> su_mutex
+I do not have the text of the ECN. I took the two upper limits in
+patch 2 from the kernel code: 1024 bytes for a high speed packet and 6
+packets per microframe. Please tell me if the ECN says something else,
+for example about bits 12:11 of wMaxPacketSize in the companion.
 
-Commit 9dbf74f4022f ("usb: gadget: f_tcm: fix deadlock in
-usbg_make_tpg()") removed dep_lock from this path for the same reason,
-but left the call under tpg_instances_lock.
+I do not have such a device, and no controller with the capability. I
+tested with a KUnit test under User Mode Linux. A small gadget driver
+on dummy_hcd returns hand made descriptors, and the test checks what
+USB core stores and what usb_submit_urb() accepts. With KASAN and
+UBSAN, on mainline commit c7e6e95444f8:
 
-Pick the slot and check opts->ready under tpg_instances_lock as before,
-then pin the function instance with config_item_get_unless_zero(), drop
-the lock and take the configfs dependency. Once the dependency is held
-the item can no longer be removed, so the temporary reference is
-dropped (outside the lock, as the final put frees the instance through
-tcm_free_inst(), which takes tpg_instances_lock). Re-take the lock and
-recheck that the slot still refers to the same instance and has no TPG
-yet; if a concurrent usbg_make_tpg() won the race, undo the dependency
-and fail with -ENODEV.
+  no patch:       1 of 8 cases passes (the valid companion)
+  patch 1 only:   3 of 8 cases pass
+  both patches:   all 8 cases pass, no KASAN or UBSAN report
 
-With tpg_instances_lock dropped, the function instance can be rmdir'ed
-concurrently, which unlinks it (clearing ci_group and cg_subsys) and
-may free the parent gadget. configfs_depend_item_unlocked() walks
-target->ci_group without any lock to find the target's subsystem and
-root, so it could dereference a NULL or freed parent. Add
-usb_gadget_depend_item() to the gadget configfs code, next to
-unregister_gadget_item(), which calls configfs_depend_item() on the
-statically allocated usb_gadget subsystem, and use it instead.
-configfs_depend_item() takes the same configfs root inode lock, does
-not look at the target's parents and only finds the target in the tree
-under configfs_dirent_lock, failing with -ENOENT if it is being
-removed.
+I also built config.o with W=1 for x86_64 and arm64.
 
-The legacy has_dep path (try_module_get()) does not take any configfs
-locks and is left unchanged.
+The division in xHCI comes from reading the code. dummy_hcd does not
+use the packet size of the companion, so the test does not reach it.
+I do not know if a real controller accepts an endpoint with a packet
+size of 0.
 
-Tested with the syzbot C reproducer on a PROVE_LOCKING kernel in QEMU:
-the splat reproduces without this patch and is gone with it. Also
-checked that tcm.0 can't be removed (-EBUSY) while a TPG pins it, that
-removing and re-creating the TPG works, and that a second TPG is
-refused while the slot is taken. A KASAN kernel running threads that
-race TPG mkdir/rmdir against tcm.0 and gadget mkdir/rmdir showed no
-reports.
+The test is not part of this series. I can send it on request.
 
-Reported-by: syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=bf0634f9baaa60c04f8e
-Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Brahmajit Das <listout@listout.xyz>
----
+AI tools were used for this series. The missing checks were found by
+an AI code review of USB core. I used an AI coding assistant (Claude
+Code) to write the KUnit test, both patches and their descriptions. A
+second AI tool (GitHub Copilot) reviewed the patches. I have reviewed
+all of it.
 
-Notes:
-    v3:
-    - Add usb_gadget_depend_item() and use it instead of reading
-      fi->group.cg_subsys without configfs locking (reported by Sashiko).
-    
-    v2:
-    - Use configfs_depend_item() with the subsystem read from
-      fi->group.cg_subsys under tpg_instances_lock, instead of
-      configfs_depend_item_unlocked(), which walks target->ci_group without
-      locks and can race with rmdir of the function instance and its parent
-      gadget (reported by Sashiko).
-    
-    v2: https://lore.kernel.org/all/20261212060950.1928521-1-listout@listout.xyz/
-    v1: https://lore.kernel.org/all/20261212052340.1858591-1-listout@listout.xyz/
+Aristo Chen (2):
+  usb: core: ignore invalid eUSB2 isoc endpoint companion descriptors
+  usb: core: limit the values of the eUSB2 isoc endpoint companion
 
- drivers/usb/gadget/configfs.c       | 20 ++++++++++++
- drivers/usb/gadget/configfs.h       |  1 +
- drivers/usb/gadget/function/f_tcm.c | 50 ++++++++++++++++++++++-------
- 3 files changed, 60 insertions(+), 11 deletions(-)
+ drivers/usb/core/config.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index 568b2a0a6df8..b14d726c8aff 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -2091,6 +2091,26 @@ void unregister_gadget_item(struct config_item *item)
- }
- EXPORT_SYMBOL_GPL(unregister_gadget_item);
- 
-+/**
-+ * usb_gadget_depend_item - take a configfs dependency on a gadget item
-+ * @item: item in the usb_gadget configfs subsystem
-+ *
-+ * For use by other configfs subsystems that need to pin an item of the
-+ * usb_gadget subsystem, e.g. a function instance. Unlike
-+ * configfs_depend_item_unlocked(), this does not dereference @item's
-+ * parents, so it may be called while @item is concurrently being removed,
-+ * as long as the caller holds a reference on @item; it then fails with
-+ * -ENOENT. Must not be called with the configfs root inode lock held.
-+ * Release the dependency with configfs_undepend_item().
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+int usb_gadget_depend_item(struct config_item *item)
-+{
-+	return configfs_depend_item(&gadget_subsys, item);
-+}
-+EXPORT_SYMBOL_GPL(usb_gadget_depend_item);
-+
- static int __init gadget_cfs_init(void)
- {
- 	int ret;
-diff --git a/drivers/usb/gadget/configfs.h b/drivers/usb/gadget/configfs.h
-index 3b6f5298b2e8..7abad1c72a66 100644
---- a/drivers/usb/gadget/configfs.h
-+++ b/drivers/usb/gadget/configfs.h
-@@ -5,6 +5,7 @@
- #include <linux/configfs.h>
- 
- void unregister_gadget_item(struct config_item *item);
-+int usb_gadget_depend_item(struct config_item *item);
- 
- struct config_group *usb_os_desc_prepare_interf_dir(
- 		struct config_group *parent,
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 3af28419a8bc..34676a39e020 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -1664,6 +1664,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- {
- 	struct usbg_tport *tport = container_of(wwn, struct usbg_tport,
- 			tport_wwn);
-+	struct usb_function_instance *fi;
- 	struct usbg_tpg *tpg;
- 	u16 tpgt;
- 	int ret;
-@@ -1682,8 +1683,8 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 	if (i == TPG_INSTANCES)
- 		goto unlock_inst;
- 
--	opts = container_of(tpg_instances[i].func_inst, struct f_tcm_opts,
--		func_inst);
-+	fi = tpg_instances[i].func_inst;
-+	opts = container_of(fi, struct f_tcm_opts, func_inst);
- 	if (!READ_ONCE(opts->ready))
- 		goto unlock_inst;
- 
-@@ -1692,17 +1693,44 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 			goto unlock_inst;
- 	} else {
- 		/*
--		 * configfs_depend_item_unlocked() may acquire the configfs
--		 * root inode lock when the target belongs to a different
--		 * subsystem. Calling it under dep_lock would create a
--		 * circular dependency:
--		 *   dep_lock -> configfs inode lock -> su_mutex -> dep_lock
-+		 * Depending on the function instance takes the configfs root
-+		 * inode lock, as it lives in another configfs subsystem.
-+		 * Doing that with tpg_instances_lock (or dep_lock) held would
-+		 * invert the lock order against the configfs/VFS paths that
-+		 * end up taking those locks, e.g.:
-+		 *   tpg_instances_lock -> configfs inode lock -> frag_sem ->
-+		 *   su_mutex -> func_lock -> tpg_instances_lock
-+		 *
-+		 * Pin the function instance, drop tpg_instances_lock across
-+		 * the call and revalidate the slot afterwards.
-+		 *
-+		 * The instance may be concurrently rmdir'ed, which unlinks it
-+		 * from its parent and may free the parent gadget. So don't
-+		 * use configfs_depend_item_unlocked(), which walks
-+		 * target->ci_group without any lock. usb_gadget_depend_item()
-+		 * only looks the target up under configfs_dirent_lock and
-+		 * fails if it is being removed.
- 		 */
--		ret = configfs_depend_item_unlocked(
--			wwn->wwn_group.cg_subsys,
--			&opts->func_inst.group.cg_item);
--		if (ret)
-+		if (!config_item_get_unless_zero(&fi->group.cg_item))
- 			goto unlock_inst;
-+		mutex_unlock(&tpg_instances_lock);
-+
-+		ret = usb_gadget_depend_item(&fi->group.cg_item);
-+		/*
-+		 * On success the item is pinned by the dependency; on failure
-+		 * we no longer touch it. Either way the temporary reference
-+		 * can go. Do this without tpg_instances_lock held, as the
-+		 * final put ends up in tcm_free_inst().
-+		 */
-+		config_item_put(&fi->group.cg_item);
-+		if (ret)
-+			return ERR_PTR(ret);
-+
-+		mutex_lock(&tpg_instances_lock);
-+		if (tpg_instances[i].func_inst != fi || tpg_instances[i].tpg) {
-+			ret = -ENODEV;
-+			goto unref_dep;
-+		}
- 	}
- 
- 	tpg = kzalloc_obj(struct usbg_tpg);
+
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 -- 
-2.56.1
+2.53.0
 
