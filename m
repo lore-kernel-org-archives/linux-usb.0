@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098885;
-	b=3XyuvtEwNy/oOFoG7/bLn17/0Axh1IxYNGtTQfzlt1Gx1COBlVSIg+FKCiE+dlh0v/5B
-	 l3tPN8+8ydl9s6lRX6Vs2p35Mgm1V0tgtn2PC0CENS6/lGVUIS5VEtMGBQ4azNOPsK7lM
-	 Csn16e791wJ18qJ3+3gGSXjJsIgqPEbbWeWj+Ai4DKvWiblUvwLzDhthB6nddFvxu9gMe
-	 6avWsrUuJTmT2D9+PnPC+toZBkI9kHI8OYkmzxO6s13GxyxXDVaDk3M9X3OjqkPzjrWUH
-	 kUeQWotXbPdL1WSy2QGcRZvE6HKbxe1kg5r3dV+wBRw5a+mAylREKJm3P3IUbOfnlMw==
+	t=1797098890;
+	b=TJzeDIhnPVC04lcfdmrRTU+CWLUO5TwhNVTcyKU836W3Bvr+fq0FJUoLZmAl/gUfz9OO
+	 DeLdAxZ4k9GQ2oEo8lzM0reur6bv8vP27RivXIOMu6s83VB4qeEmYa+CJfJY5N4Ib+sM/
+	 tqF31o125y/FUNdJ58U9opMeDT+RFpBPvVgWW6Wl7SBEt1pLhUTqiDd0gqjvkVIfIConR
+	 ysrSycFyuHtPjnfgwnDrW6gauB209VIlAp63NOGAaz+QpSxC+mfH4PBrBPORarezpaM5w
+	 muOYXnEdhAHw///TTET1a4fruaaozK2c/VEUqtsBwIOqpcAHzgqd3JRh+cDfz3GfWHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797098890;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ZoncLc07wYffadsj24dprq/FKZGRRI7zeVFe6JpvB1U=;
-	b=fxO5Jsal0DFMmiJh9L0bMfsDmZwhER8t3v4oHObtebE1qlbfPI7kP1adq03FImCw6ol+
-	 aid1md9SWGiIsZ5A4Sovwm0tuc5QkbMhemFl9mYy5tL+BP8xpPHsBt2HwdPrIlt22XT3S
-	 ZG8CCILsDqYgCfTmYjI+C43p4sCoU6fwN+6WJgUNFvM8CAxdOLmICaXCYdAgDbeH1Tjg5
-	 dldoXr6lbDfflRSLtmgwFPyLNOTumOl9bSBb3HgMcixpCLlNl2tBgMGomCAYo0C6i66af
-	 +5Pid+y20QnrXk34r1B14Eyy2jsNMHsllFqvMcG3EFRzJR4oigm0SJm24ANvGH5C6Rg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=O4aD2DJYCx27ohLdjjxmCbWYR2joIxGDwkg7+8HhcyM=;
+	b=syU3uvp1fe/l+pBvUHPaeOgWRvRkzlMryJXL8ztOKJqZKhUzG1c12W2iVpRTC02NbnHU
+	 9s76D8SqwRchUvWV35gnFFQKA2fPqkZ0xB4ozGTIcn3ATnW5OVz8SWrcOd95Pta6HJJZx
+	 OX3yRk/5nDA7LaFufC5tTEDE0VdMzO0ZVDcqrd4jF0xayKV/wyhsW5bBfx30GPiwe5A9n
+	 Xwl0aSRA+zdPQEevL4WgeVsPhEGO7UfzQWBYW1SYV0595yDmf5RQnUWMtaHaU7KbE3kId
+	 LPwubDDLdX9L8ZKcQXxXe00Rt9O9ibG3X5ej1BZ3sRYKuFD04GkUGMWBMS8UeI4UQQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nabladev.com;
 	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=I2y4ZaN+;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=My6vNBWN;
 	arc=none smtp.remote-ip=178.251.229.89
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477E1606A31A;
-	Sat, 12 Dec 2026 18:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477E1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43466606A327;
+	Sat, 12 Dec 2026 18:08:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43466606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=I2y4ZaN+
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 99A59102372;
-	Sat, 12 Dec 2026 19:07:58 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=My6vNBWN
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C16A4102468;
+	Sat, 12 Dec 2026 19:08:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797098879; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=ZoncLc07wYffadsj24dprq/FKZGRRI7zeVFe6JpvB1U=;
-	b=I2y4ZaN+sM2hvoQnwCvJvss5cmY18EC0Z27PKnuBS00oYEimzEZYL8m8d6aI/qCwEQsjyK
-	a9j/+KZGt6fcxyEzi8RVKsQcGCNWbccVYZE/B+/Q2iaeR+Sr9ATso6lCd0Wor3zENNsZwv
-	l4C7UHcYM42x8qMZ/vp8Q4Ik2VXM3kwjNWKfAsntE3Pz7k8ixjeiBUHzDeMzIixBk3hlT+
-	pE83NxDagm0HOM1H/xGpOGYEo+P2OUoXeIcQIDIPuQIdqlMRdcfH/WhceJlCgYU3BoG/Mx
-	Vclwa9XS/H8IEXIXl+w2IUPo7h6EC7GbislFe6bzXarfLe5MFNYeg42f1vGThQ==
+	s=dkim; t=1797098884; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=O4aD2DJYCx27ohLdjjxmCbWYR2joIxGDwkg7+8HhcyM=;
+	b=My6vNBWNnbie7IsLhehf8ndRfsL/mH07eYRKzixWQ2r17icyQ9y1oVT6wAbzRzUiAYsGPY
+	iZjJsORbdgF49p9UhdKLN9SrgDbcPYXEZnmuCVZHOfdRJ4KlZIQDQplz8KEKCpxbmZrFjK
+	8jQ4VLKYFi+vcqVTPX2NYac8SpOC0KyJ0bv6F0jhwtFzYHre/6ymEXGeXQIfhicDDTDqft
+	szQxVxgw1WmPsDQ3exDbxJpTPHfxyU5Iu8/uZOQXee9V+7rRDYsKpawJXgmnOh+jqlAFLR
+	jj4R9pLKIyrcesjJolT+BWRcWItWM4ljfBwcKx95E7AqCKVNSOcmaVa/pfTMyQ==
 From: Marek Vasut <marex@nabladev.com>
 To: linux-usb@vger.kernel.org
 Cc: Marek Vasut <marex@nabladev.com>,
@@ -56,10 +57,12 @@ Cc: Marek Vasut <marex@nabladev.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com
-Subject: [PATCH v2 1/2] dt-bindings: usb: generic-ohci: Restrict access-controllers to ST STM32MP2 SoC
-Date: Sat, 12 Dec 2026 19:07:39 +0100
-Message-ID: <20261212180757.160633-1-marex@nabladev.com>
+Subject: [PATCH v2 2/2] dt-bindings: usb: generic-ehci: Restrict access-controllers to ST STM32MP2 SoC
+Date: Sat, 12 Dec 2026 19:07:40 +0100
+Message-ID: <20261212180757.160633-2-marex@nabladev.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212180757.160633-1-marex@nabladev.com>
+References: <20261212180757.160633-1-marex@nabladev.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,14 +96,14 @@ Cc: linux-usb@vger.kernel.org
 ---
 V2: Rebase on next-20261211
 ---
- Documentation/devicetree/bindings/usb/generic-ohci.yaml | 3 +++
+ Documentation/devicetree/bindings/usb/generic-ehci.yaml | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ohci.yaml b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-index 7a8c3c2318153..cd9f51bbb445f 100644
---- a/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-@@ -237,6 +237,9 @@ allOf:
+diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+index 908b02d9175e0..9f5130a0e784c 100644
+--- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
++++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+@@ -217,6 +217,9 @@ allOf:
        required:
          - access-controllers
          - clocks
