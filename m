@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066666;
-	b=Dc3Q1wJz1+OCTKodP+LMwyU/KRytnROnt94PHi8OjQ/B+L1aGknRoLqOJRBdlUqYwdOw
-	 hQlwp7t8qJCvAFSzRowxxpZM5ADmM5GsE0eLcBtOZ1d1Hootu444U/U7xSROhj24TdEoF
-	 wRSengjpOj/4IXt7msy/jOb0iTDsA9db9xYERN5npDWxHXzb64nlFkaEqHZJEWGcDs2iU
-	 BxaSQQ7vyDK581B5Ovj3Wu/uNjIAO4WtNgyjNH7gXc7HcaKYKAak/2dyzkWTxZ4rEIBsl
-	 Vf1X5BllmfxtkzyDdx9dGjT2KwjleXXH0yh6dcScv9T+oOYZJA6lXw9AlUraPvDmTCQ==
+	t=1797066864;
+	b=s8CA/uTHvhyXWo2hcWMBOtjv3G5kODho7DqmTcmYfu047j9aXPoeCgOoasL9dmQy237N
+	 Zci5gO/umAn4ruQogY6QfXCb55oIMr0d6WU/QcwW5Cvi37Y/qSNU+AbkBcf1ssXWmmWNt
+	 5u7xsV59YPTNkK0nS0DnOkM+N6Cqh65rsaqtrad2/84ooizJNMl1JrRbvQpjLtjVkqVoP
+	 JrGcjZGAcPTzD1f4KUWDIMD0F5CMqRGXi/V81CMulTjPEr5h+RuCfBVvLuRjhIwP+62u6
+	 aWjwpQyD1Lpk2Q7CLwJWfPA6NcuyK0Q+6bZ60pxTsBRkUk7nkY3dBYQa8S1DBLtgozg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066666;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sY0sovKDJVCg8mQtKALvOx0FIKtoyfbPybwCaDuZykQ=;
-	b=XfS3EJKpCV0Qi57xJOjJykpM8u/7FI6Bme0evmv4iYy6H3tSL0AJ3BNKWA1dvZkVJi1O
-	 KfZ3uBFG9XFL+f8ZF/Eu1fxH1hlbPKdYo8EL+1WIXrEdSto2FYpCAsNtppR67XrFmJE+b
-	 B//KcrqB54Wu5IBtZpVHPLZda8uhp+aON7eoEAVbJWhePqNvh961Ekp3sWA4uQqKa/TC0
-	 B1YCWHOKq8rpnF0UO9RlHgq/y5sCII4nQSdvLebhAesw9jzTorHwz2msNso4B96V3UcYZ
-	 MLKJM9+y7WiCU9ZH5Y/fgls3RLVp/+6KbOc2LdE25m6wSUTdhxslOzSRtu2FL0tfPjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+	b=Ozzfb1GORkGqIsXQKzZUaywPXmcbQdvUaw5kxnbyV0vg0EMFOmYFtEiXfxQUCC6a41gm
+	 KdPek/TtUG+NOB9MLgepLBdXU5Uz5bGZbQUSv3aD09Cj0ukv1Yn1IdMjQ3wJwz8SRljxM
+	 VvMCmWq9P5r2zEvfZ1LCccO6SyQWOuEM3JuemWy9PYfO8zDXQRFWkTzthzdSIg4Yoggmo
+	 riH2iZOKgWtfvYWI+QxK6iHZVTWux+2e7B2cYvTWakl57PW6JQWBmBOcSfN/knOnZxnTl
+	 NfIHvz8yDEuXhb4TdIS+4Dq8ACsCfOa+XP+AyA4AFQ08n9R6YiFqTfMlyQotDmgFA4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsoYjXIA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501EA606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEF6606A31D
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AEF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsoYjXIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01CB61F00936;
-	Sat, 12 Dec 2026 09:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797066666;
-	bh=sY0sovKDJVCg8mQtKALvOx0FIKtoyfbPybwCaDuZykQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YsoYjXIAwYGOvvKZGQGxDK9KOK/PrgFNAClIB6Dr9VxRjnnglyddnXsR2f5yTC+IO
-	 1U5rl+W8bpwnWcSaspgbVXsNWu4VHuEpSOOGMHo2CfdDQJvup2JrNyavi0zKrGkQez
-	 OgI0SxrQ9cHaiX17SBngkcVOz8aDEy5ZYav8S1lIXiuIACcrqdE3/Ln8KfwX0Dh6k3
-	 Z2RUCsiUU7btjzA+iHklsyB5b9V/K957gBqNBPbaMTp0ARZ2TM9PHwl2R9tSToN+J5
-	 IF/bR2y9pwEVLNeeOeosS0GVbyOaI8auiueBvzkZ9z4GEEztNC5JiS7QzDacM00xSb
-	 sAqj4RhfyO7mQ==
-Message-ID: <sashiko-outbox-265263@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: typec: tipd: fix stale connect error in polling
- mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingfei Cheng" <chenglingfei@foxmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <tencent_BCCF12243D58B7CE892813F63CCF7D5CDA06@qq.com>
-References: <sashiko-outbox-264945@kernel.org>
- <tencent_BCCF12243D58B7CE892813F63CCF7D5CDA06@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1119312f8f.2
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 01:14:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797066862; x=1797671662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+        b=Yk3TW5mUN7CenQNy0CyRd790xZSpGIosdHULTvuLxgUe1V04VRN17rxB3g4xhRFAFL
+         9SnGciJepwXI//Fc+AtaMhQG/gtnh8J+p1DtvpsYbS5MtdzQqlyB1F+eRcO6qL/eAvm4
+         NiIsN0Lty2OFKOHNo7WYkG46tgv1qexOLjSyog5UT0WUcn0vOPAnKQk6tdoxHrnNPMKZ
+         fmuULPg6DjssKLOrTLRJy2oMkRm3SR9spzXE2Wd4/bJJGCHaH1DeTEn9lHuWSYxKR869
+         S3cxPf+xORi5ewtL+Avpc/qBg1R8H7G5obQ9HzlWSnxYo2OTWlWGTmnAk39TyaSm6Lff
+         x4MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797066862; x=1797671662;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+        b=27rz1aHBO3jI2BeWlBP6O9PhqYiDam8Pi6FG2ajHDbnPeXW7i3M4JuvxdfLVjhMZdA
+         lEkNATwZRdNF7qopXo4+vfl1XW3St3Ts6zPe6OMiF+2cQothdPklRN40vu0s4mbwMEDW
+         UmRSFnx1cv5NbBev+5bQ33D4DAP44q8WPZ/ZGbf5xM3KkcmUT+7g0185zc3AlvNq5d7S
+         faiPaJx7XxSyr2RtbO4DwtKiMeEWcO6cLw+/YWVoHTTgdHbdPmTNDX9PQ3qWn/Nx4Dhm
+         +p+2vpjeU7c3/LPi9IaGXCmJAGpf7EQ+K/hi8rgpXmIkyxegx3/G8HQbw8axjowYX4wL
+         InGg==
+X-Forwarded-Encrypted: i=1; AL+hErEediJpNeTpILZRXp03Hp1ueZvgnho63GWMvPrTXw1o/dKY0uFxA4J3U2qtu3GvBdfs9KrtNtTRNVY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ/n98gXgzuNRktffOEgF8Rjj96k558fwt1kU6JjsLJiBiwSny
+	1h2mU7GnTgTeuuTGvZGuXj/GSZxzUUomyrFbYsg7eq9ueaQYncgeyJ1c
+X-Gm-Gg: AZFdTZf5cwdlgZRnqSv+u96Fta/pnxbK2ytz2RzbZKxLEEIyFfJ0J2UY1iDpifCCbtj
+	0U6qgHRvG7KDh8J1e3ayN7rbOQDyNo/faqeOH5pU5uWxU4fVj32JHC7G029aw4AkhIhZZeE1Xfh
+	tI7GZXK64H4AqZSvTK4/dF5BPrmtJLfianqXBTqnbSMH8XG2hx7Ic6kkjWO1gl9vtfjgLag6z9j
+	o1KP2VWTvbLqenj3swhpsvQBhJIlshkZnOhyoRyqAjq4MazokxxF0V7It7w8juvfQ0ZP2L42qFT
+	T4Hb6vOxheV3hkTAYUrz8zxdySTsSQ3/KFePrluIkU2BQ7oma5LpWZZhXsI+oCdMTxDmGBH5Bn+
+	i9zDum+Qp5mp2i5RSEPIHJBAIoTjI5j7tDou7eeOxIKZk493VT4dKpqWnto3X2rq2xjZFHrj3BU
+	tUQcR1VDuYkjqHwzCSQjD3kkrAm2Vqvb2R4kZGzNVUn/T1B/kWrIYBG3Jc4SsWPsqEZzz+oPCVC
+	IfHAjOPMhFWxLbHY87xC3AbCeeEz8yGf+ukUTICFK02q+Dj8IKdE4uAcy2staBwIz8zBU5sN6mf
+	zS040kDUQ4WYi2F156pk3XN6YkDIhMfAak6b4UaO+tndeUh7NyVXedyZ/WoNQgsbmSQWO9UdaUY
+	A6nqWpeS38+rvlQdKdEqoF6P5pACGRq+3GgBh6PVWCp0=
+X-Received: by 2002:a05:6000:2997:20b0:487:27f9:840 with SMTP id ffacd0b85a97d-4e4e7333534mr1500062f8f.53.1797066862367;
+        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
+Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33c7c4198sm10550341f8f.0.2026.12.12.01.14.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: [PATCH] usb: typec: mux: ps883x: Clear the connection status after power-up
+Date: Sat, 12 Dec 2026 09:14:05 +0000
+Message-ID: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,27 +100,74 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:11:05 +0000
+Content-Transfer-Encoding: 8bit
 
-> If the connect callback fails, tps6598x_probe() logs the error but
-> continues with interrupt setup. In polling mode, it queues tps->wq_poll
-> and then jumps to err_disconnect because ret still holds the connect
-> error. This leaves the work queued, so tps6598x_poll_work() can run
-> after devres has freed the driver data.
->=20
-> Move the ret check into the client->irq branch immediately after
-> devm_request_threaded_irq(), so only IRQ registration failure takes the
-> error path. Polling mode no longer inherits the connect error and probe
-> can complete successfully.
->=20
-> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling inter=
-rupts status")
-> Cc: stable@vger.kernel.org
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Sashiko has reviewed this patch and found no issues.
+Since the retimer is powered off while nothing is connected, it gets its
+final configuration right after power-up. On a Surface Pro 11, a USB 3
+device plugged in with the reversed orientation is then not detected at
+all. The normal orientation works.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_BCCF12243D5=
-8B7CE892813F63CCF7D5CDA06@qq.com?part=3D1
+Write a disconnected state and wait 10 ms before the real configuration.
+
+sweatshopking reported the problem on the same machine and proposed a
+similar fix.
+
+Written with the help of an AI coding assistant (Claude).
+
+Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
+Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
+
+Notes:
+    Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SSD
+    at 10 Gbps, with the delay as a module parameter:
+    - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 with
+      10 ms, 1/1 with 1 ms
+    - reversed, port 0: 0/1 without, 1/1 with
+    - normal orientation: works with and without
+    Port 0 in the normal orientation fails with and without it (-71 on
+    address), a separate problem. Not tested on a kernel before b38fa168a848.
+
+ drivers/usb/typec/mux/ps883x.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 66072a08d3bd..088d0b5f371c 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -178,6 +178,7 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+ 			    int cfg1, int cfg2, bool reset)
+ {
+ 	struct device *dev = &retimer->client->dev;
++	unsigned int reg;
+ 	int ret;
+ 
+ 	if (reset) {
+@@ -195,6 +196,21 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+ 		msleep(60);
+ 
+ 		retimer->in_reset = false;
++
++		/*
++		 * Start from a disconnected state. Without it, a USB 3
++		 * device plugged in with the reversed orientation is not
++		 * detected.
++		 */
++		for (reg = REG_USB_PORT_CONN_STATUS_0; reg <= REG_USB_PORT_CONN_STATUS_2; reg++) {
++			ret = regmap_write(retimer->regmap, reg, 0);
++			if (ret) {
++				dev_err(dev, "failed to clear conn_status_%u: %d\n", reg, ret);
++				return ret;
++			}
++		}
++
++		fsleep(10000);
+ 	}
+ 
+ 	ret = regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0, cfg0);
+-- 
+2.43.0
+
