@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083961;
-	b=KG/kdX9+JM/9xgeM0AGMNp+1BkWYiRLnutPuOyvwkBohNhnLlu8Z3qX6njgeqSy0j6+k
-	 fRF25081IXWjnDZAbDZowe/0Ngo7+GuGk16sQwQVIf21cxoJ8z2Kr4+etVcwLZe5ZoNM9
-	 3yeY3eCyHQgwr2ZDYtaNxPqOKkvOxTfWDGPdjmlKShsHPpPx+cUKFBItXSXB529l6L1x3
-	 p9ZK3WDtAv/WyMsYIrLMnidHBW2cnrU1Kf6MZgqCQiNBCl1CleBG98zNP8pyaBsRXHmT8
-	 SdCt7Eh0hvxbjBtqcnocC+74c/MvB52sPKtzAWFyLW4qofyQYlnuV2JYKXigvJwICtQ==
+	t=1797084141;
+	b=2Sjthv0rtlzDM+jfG3l9cnekXodS0Ad32zqngkn5nblrPW5ymWEWEWZrHIU+hJmIN5uI
+	 oEG5dNJ5YqAlYLlSEwq+FFb94xbB7VrCaWgwMuasT0ReNdlQ2R+TPAaROc7+Ua5Ocr2QH
+	 54j353px4ZYSn8dupjgLVwbwem+6TvGoFLfwc7h7lxPw3vBJEewPAnIx5EFF76nsjWYpb
+	 w87x/b+vOUz7Qk2RXcEszqf7lhStMkMoz9izLSvIYQ6eqmaS4K0fDq2F0Wuzv0UyKYvXd
+	 vqvTqc9ECW7zGQW6IqNNaYTwygiB1FHfj0+odA16Je1MoSVligYgOAmh9acA/MoDmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084141;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hpLcizmHRJyeY9mRgGJVZIj/4gYd18GHGPRFXu0CDHo=;
-	b=lyn5Lk8sOXO8S8StZknnl3kuNRmwcBxvfGklPOEW4z9Wg6Hc7ra2U6jEnbKYmqM8im5X
-	 fSLsth7FbA0exlHh8NL9oAfvhtghHqtx9bx+chabyAPPeOpTQ5C3z6tfWY1f0J7Uj9+vU
-	 iECkdBq2H90mz9bytfpSxVrAs7G32+iDLfRytGqgCEg+TGRjrStbNa+z0G1uklgL4mnVL
-	 dfQG2Bh7aWoZQ/AfawW0UD2KdKZwSpTGKR1i+1Cv+wNHcbkMwUintQ5pHzjv0s93shS1U
-	 EADMUnXA/mOh7GiY/Pn+Uk3wU4ml0XB3pK75eNVDU23U5Kh1tLthP1bSYHiIRjSDhtw==
+	bh=xPzeG9FAOY960wKsrn7NbjijCu2lWbtqZrk72GzTnkA=;
+	b=pIGraNisdkbCN7uVqig7CDVoo//4ts9Mn/1YzBbvUQpYNpImYPaOIRshx2wxEy9Qjgex
+	 UoZqhKjhEQf+WSA0WmbUKTQUkHZuncoBhpKZQUl4DZkbs8UElCSina/iCdAR55HtpGUO+
+	 pfqztsshCj06LeXlAacd9eYjtsHIBcmfalEvCh+7OJCfpyWEGct8Oh3y3DuCXrEOJqLuI
+	 NsmnBuv/9voat4qzdeSPM/XSqy9KU6Wk+WkfI0bsRdKsgN156N4hKYKQu3Cr4vTZOhUj3
+	 5D0oehioBN0snH61PIxmDGLWj18hDra8BPpHCR2PsI9UvgNkgeolqWYLfiM6Tq3L5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuYuATRa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UI9jomSk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86BF606A31D
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 13:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC011606A31D
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 14:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuYuATRa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A2B31F01562;
-	Sat, 12 Dec 2026 13:59:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UI9jomSk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FF81F01565;
+	Sat, 12 Dec 2026 14:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083961;
-	bh=hpLcizmHRJyeY9mRgGJVZIj/4gYd18GHGPRFXu0CDHo=;
+	s=k20260515; t=1797084140;
+	bh=xPzeG9FAOY960wKsrn7NbjijCu2lWbtqZrk72GzTnkA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iuYuATRayxTQo0haqJkFe6OOE0hFD+vzkaS1vT/J18o4QKIftlKZ4NZmPODDIZ+e3
-	 OHZWk075nQM7gPbmJpyPCqrHOQORwjBeEGS1Ob7sBVWeTaqxv5x3DHCHrdRb4uxHS+
-	 cOJM7tQ/jg/mfhFMJ0akedSSSszQHlpZhMjQ87zsQrPYSjf7Hmg95NFoWAXbu2YPK1
-	 XdlQbIBWJY3p902uh++3qmROy3m/Zrf/mHOvxcG25vvXX8zDpoXBugUykHcfKPsy0X
-	 NZmEMwtWDkSThR7eDW0158vQ5bc48R4+n3vzc32krUTKdh0Gt8ri2iRyixg2grdbry
-	 r3bQFoAdiuRiw==
-Message-ID: <sashiko-outbox-265618@kernel.org>
+	b=UI9jomSkQGTVA1EBembbi2A0kTX5Q2IeuEhWtIFgSbnZG3MMhxVQFCoiK85S8KLxY
+	 CGvtsGehdZdljLaKlQKq84BZIBKyqAPkf4oSh+DbWVCq3m3PPAwF4hKq2JsTGd2PTr
+	 0MgH/DwoJDEDa/iCBP2t9sNbPhMYZ6Rv9wAUOcr2r4msfISbg4UvltrdzFRWVqOrcD
+	 2jXKrucsMr8UvADVkj4l3ljMGhNMx7TwYmqyjGomkigULtbVIyzKrik+E3orqugfdH
+	 0asPfBRGYOHWjYyQeSVmQQ5qwhNWhh7Lxr8Q5hGAeoolYoYot21MWFnzcf0MOoNaMs
+	 nv60v3bNaBPUA==
+Message-ID: <sashiko-outbox-265620@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 1/4] usbip: check unsigned actual_length bounds
- in usbip_recv_xbuff()
+Subject: Re: [RFC PATCH v2 2/4] usbip: tighten ISO descriptor checks and
+ pad_iso error handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: faycalbaklouti <uugzozefng@proton.me>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179705376184.2692759.13853311659728962796@proton.me>
+In-Reply-To: <179705376184.2692759.18314132770948104007@proton.me>
 References: <179705376184.2692759.3157093445238577862@proton.me>
- <179705376184.2692759.13853311659728962796@proton.me>
+ <179705376184.2692759.18314132770948104007@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,54 +61,87 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:59:20 +0000
+Date: Sat, 12 Dec 2026 14:02:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
 - [High] usbip: missing mandatory Signed-off-by trailer in commit
   message
+- [Low] usbip: commit message cites impossible 513-packet usbfs ISO URB
 --
 
-commit 6966f12e6e96d56d4476421bec795bd3fbaa27c7
+commit d5cde3da157668cff5846a88dc0f71d7634d1a4d
 Author: faycalbaklouti <uugzozefng@proton.me>
 
-> usbip: check unsigned actual_length bounds in usbip_recv_xbuff()
+> usbip: tighten ISO descriptor checks and pad_iso error handling
 >
-> struct urb stores transfer_buffer_length and actual_length as u32,
-> while usbip_recv_xbuff() copies them into a signed int before checking
-> bounds.
+> Five ISO handling gaps remain after:
+> - commit 1897852293fa ("usb: usbip: fix integer overflow in
+>   usbip_recv_iso()")
+> - commit 591c1d972d8f ("usb: usbip: validate iso frame actual_length in
+>   usbip_recv_iso()")
+> - commit 74a2287209a8 ("usb: usbip: fix OOB read/write in
+>   usbip_pad_iso()"):
 >
-> When a USB/IP server replies to an IN URB with status 0 and a negative
-> 32-bit wire actual_length (such as -1, unpacked as 0xffffffffU), size
-> becomes negative and !(size > 0) returns 0 before comparing against
-> transfer_buffer_length. Because usbip_recv_xbuff() returns 0,
-> vhci_recv_ret_submit() skips its error path and hands back a completed
-> URB with status 0 and actual_length >=3D 2 GiB on a small buffer. On OUT
-> completions, usb_pipeout() also returns 0 before any actual_length
-> check.
+> 1. usbip_recv_iso() sums per-frame actual_length in a 32-bit u32 and
+>    overwrites urb->iso_frame_desc[] on the client from the server reply.
+>    On an 8 MiB ISO IN URB (valid via usbfs) with 513 packets, 512 frames
+>    of 8 MiB plus one 64-byte frame pass the per-frame check and wrap u32
+>    total_length modulo 2^32 to 64. usbip_pad_iso() then returns void on
+>    bounds failure without setting urb->status, completing the URB with
+>    status 0 and out-of-bounds frame descriptors.
+
+[Severity: Low]
+Is the 513-packet usbfs example accurate?  In drivers/usb/core/devio.c,
+proc_do_submiturb() rejects ISO URBs with uurb->number_of_packets > 128
+with -EINVAL and caps each packet at 98304 bytes, so a usbfs URB cannot
+overflow a 32-bit total_length.
+
+The u64 accumulator still applies to kernel-driver ISO URBs up to
+USBIP_MAX_ISO_PACKETS or crafted CMD_SUBMIT packets, so the example in
+the commit message should be updated accordingly.
+
+> 2. usbip_pad_iso() runs on ISO OUT completions as well as ISO IN, so a
+>    partial ISO OUT completion runs memmove() inside the caller's
+>    outgoing transfer_buffer. It also skips packet 0 when packet 0 has a
+>    non-zero offset.
+> 3. On USBIP_STUB and USBIP_VUDC CMD_SUBMIT requests, actual_length is 0
+>    and usbip_pad_iso() does not run, leaving wire iso_frame_desc[]
+>    offset and length unchecked against transfer_buffer_length (or
+>    overlapping) before HCD DMA mapping.
+> 4. Early -EPROTO exits in usbip_recv_iso() neither reset the TCP
+>    connection nor clear urb->actual_length after usbip_recv_xbuff() has
+>    already succeeded.
+> 5. Error paths in usbip_recv_iso() call dev_err(&urb->dev->dev, ...),
+>    which computes a non-NULL invalid pointer and crashes in
+>    __dev_printk() on USBIP_VUDC where alloc_urb_from_cmd() leaves
+>    urb->dev as NULL.
 >
-> In addition, the error path calls dev_err(&urb->dev->dev, ...), which
-> computes a non-NULL invalid pointer and crashes in __dev_printk() when
-> called from USBIP_VUDC because alloc_urb_from_cmd() leaves urb->dev as
-> NULL.
->
-> Compare actual_length and transfer_buffer_length against INT_MAX and
-> against each other as u32 before narrowing to int or returning early on
-> OUT URBs, clear urb->actual_length on the error path, and guard
-> &urb->dev->dev against a NULL urb->dev.
+> Use a u64 accumulator and enforce monotonic, in-buffer descriptor ranges
+> before writing urb->iso_frame_desc[] (advancing prev_end by off + len on
+> CMD_SUBMIT where actual_length is 0, and by off + act on VHCI replies to
+> match usbip_pad_iso()), require VHCI replies to match the submitted
+> frame offsets and lengths, restrict usbip_pad_iso() to ISO IN URBs while
+> failing the URB with -EPROTO on bounds errors, zero urb->actual_length
+> on ISO receive failures, and guard all dev_err() calls against a NULL
+> urb->dev.
 >
 > Found and fixed with an AI coding assistant.
 >
-> Fixes: 05a1f28e879e ("Staging: USB/IP: add common functions needed")
 > Fixes: c7af4c221878 ("usbip: vudc: Make usbip_common vudc-aware")
-> Fixes: b348d7dddb6c ("USB: usbip: fix potential out-of-bounds write")
+> Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
+> Fixes: 1897852293fa ("usb: usbip: fix integer overflow in usbip_recv_iso(=
+)")
+> Fixes: 591c1d972d8f ("usb: usbip: validate iso frame actual_length in usb=
+ip_recv_iso()")
+> Fixes: 74a2287209a8 ("usb: usbip: fix OOB read/write in usbip_pad_iso()")
 
 [Severity: High]
-This commit is missing a Signed-off-by trailer.  Under
-Documentation/process/submitting-patches.rst and the Developer Certificate
-of Origin, a patch cannot be merged into the Linux kernel without a valid
-Signed-off-by tag using a known contributor identity and email address.
+This commit is missing a Signed-off-by trailer.  Per the Developer's
+Certificate of Origin in Documentation/process/submitting-patches.rst,
+patches cannot be merged upstream without a valid Signed-off-by from an
+identifiable contributor or maintainer adopting the patch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179705376184.269275=
-9.3157093445238577862@proton.me?part=3D1
+9.3157093445238577862@proton.me?part=3D2
