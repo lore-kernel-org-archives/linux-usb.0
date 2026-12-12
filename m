@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087330;
-	b=vyPGPa0RqYHIf+P0j474Xti9m3cVzRWZxfkKkFqSqk/ImbBMrF5/dGmicNdBfGlV2ZDD
-	 qgADL6yKoOAfc8K6hFPZhwXb/oj87ijDcSr7QBnl1N4pxDctrJW3kpZzd7yK7s0Df8P1Z
-	 HI0e7//+LOyuqHn5IRLTrAcZp4cF1mxprpCQniaBWMTEYXi615urZz5XYk25sfXPVm+2e
-	 PaLo+RbrymYNA1iEUsb5g8sHNvQ8t+GkUjyzso46ErLNauTtpQGwMcNbbZRPugT+iQSAR
-	 zPMmmAodxzdFj0PSHMqT7VajZo0cyWcTa2U87s8n0EcAsYdc7erq2qK8TR/JJuNiMzQ==
+	t=1797087378;
+	b=RdCSThcyvo56pCyrr7OaYB88AR5eufoREKTyjUCZdjqX6V3jQHubRJnyWKdF++IuJ+xe
+	 voRjWojMGPDs2z1SOH/EiQ3Ouxznvh3RAiFIrVvRvRnm5ARkuYSgfxDT+e17bNscLPzVa
+	 6007HipDO7zY2YOVSFH+vQn5usqL0239iEofu+bJFDSvr41NUaRqQYoeakOzgoRz43mxi
+	 LPN2pbprdIjs6Er9tp+FFpo6YQ9qFZPQmnjLdQge/eXjvBB0dAUmuBHZbvz4nYnm1XlgP
+	 SZqDfbq7xDgm7AVzuECR3+LSBAHcOnj8cP4nv9qAai3xXUrK9qFQx4k3Fd7kjc99hoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087378;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=3sYafN2Yn5G0AUGt3HVLS+n+IEw5gSIx8DcICtfBQJ0=;
-	b=IWbFBZkxCxhHewy/2wbYiYPMXeUNOIsAl7i7ZoBqkDIlJlkC/ZbuN0id1QO1s8U+4hzc
-	 Z4uo7TaRzoS2wzAJftSaTTNXroNSg6TXZ/SLIlkJITd+Rbty8tafYVrLGsidZv84iEFwT
-	 9nxiiifRUmTGDJAH7ntWOUr2/byQp9QAdhDKGPpW4bR5Dv5bZpZbr1ltVj/tv685F8mSG
-	 tIir//dGrkxvfK+g+a6zmS264tLUgE1A+pmmSkq7mrZX4at8lt8pT4ibuYdOUmxaFVDAB
-	 OU/UpQJn6hGfbgWthDodsrHwnOkEPQoqEJTblxciPlmGFc8Z7FPGqXpnA/vLnVBodKg==
+	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
+	b=2lXBYSiTunJvwX7R4gcfbHeSlOndJFBVAG/XTT3CKoaJlXv8WZKv4OsaAaVvQIvKVWas
+	 eutlVdg+XWBAgt+oE1mZtSgJl8gPd5kiqZwcwGg3OwZvfI3I554g6GPrM6/+3LYegtbff
+	 liHYQ76gfRtHDAx45qIJKoyT1eaSvG+2YkjWtotNRYYw8LbGmtfE0qIcXPlEhvFjZyPXw
+	 535widPBhpkKu7HAXhczpZY7lbMYz5jvmZDvsqxFPWqFRSp/b4sFbf0N0DITls+KhkYGT
+	 EbUQwwBds9w2XifalSBPogr5z+UBF0F3fVa8/YNnOlE0ZVjNELRnq69jfMjOSAcrqAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=delta4.net;
 	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=qzS7nLG7;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU;
 	arc=none smtp.remote-ip=193.26.158.167
 Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4121606A686
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 14:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4121606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5298606A31A;
+	Sat, 12 Dec 2026 14:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5298606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=qzS7nLG7
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9BD5161C58;
-	Sat, 12 Dec 2026 15:55:23 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78C7061C32;
+	Sat, 12 Dec 2026 15:56:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797087326; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797087375; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=3sYafN2Yn5G0AUGt3HVLS+n+IEw5gSIx8DcICtfBQJ0=;
-	b=qzS7nLG7YhdJbjGq4MvMtSCMTxT3h9hssh+HEv7CtOmDqzJ9H13bWwCuLSEqhQpHmwM27R
-	QloL0UtPAh4ZZJ0h9MzZ1u4CgCB3ui1A6Msw9ZqHzTjsPlWNULzAhq3Dn8erejbwVTNLHW
-	ccTbT1q94wl8+r5FsDGmXbiXJRR98zTdt3tROS30CA0/P1S/h5MJJKCWdvpJKgjusoYOFM
-	oTn2uec6QnVe86yRCe2MES19Nu+4PiUVyXYGLaBWIgizikL21ObiAgK/478M1Q9G3CGLBF
-	q5dldOGiSD5ejGyHIIRhyJvlCv5x46EDAY/C6ki9T4RHWm43V5+g71DIlSduDA==
-Message-ID: <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
-Date: Sat, 12 Dec 2026 15:55:22 +0100
+	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
+	b=nDFbKUPUbs8VCB0Vf/BbqgiHtbOFjVlcqDLzd2/lVWy7JjkOrFkvjlXcUuqIs/HzxmUuG5
+	roAOXo25yG83JrQxRv2vDS4+X+L9e8/CjVdIjPSuYdkgnzV7N1QdEoGY+8A9JLIEXEm9KQ
+	YL7AnjWce4RfWgDvWnQd16FSJvvivIInpPBs+a+9nZFHO4f7U7f3a2oNBYAMq2I+MxOCEG
+	SR05uz1f4Sy6CrOrM3CKRikU1EUSjQtW0/SF+mj+2zdF8hVDTyB33WuhXMVx6NzrQG40QL
+	c37EztoCsjSIftjhVuX3LNYf+jbZOwkk6qBgNXHHKtCjG18f49HE6MbYjQqZPg==
+Message-ID: <815d1767-a111-4813-b01d-d0e662b3ca37@delta4.net>
+Date: Sat, 12 Dec 2026 15:56:14 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,13 +59,16 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
  since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mario Limonciello <superm1@kernel.org>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
- gregkh@linuxfoundation.org
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Mario Limonciello <superm1@kernel.org>, mathias.nyman@intel.com,
+ gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
+ <20261210204623.0092a2a2.michal.pecio@gmail.com>
+ <291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
+ <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211213114.749d5c95.michal.pecio@gmail.com>
 Content-Language: en-US
 From: Philipp Plocke <philipp.plocke@delta4.net>
 Autocrypt: addr=philipp.plocke@delta4.net; keydata=
@@ -112,36 +115,28 @@ Autocrypt: addr=philipp.plocke@delta4.net; keydata=
  tozFzD7teVp8XHPWf9h7SnFi/1HZcUQX1RrQNSyJXmN9bXIoVltJuJl9gqhCMmBsyjOlocGD
  OZ+eVXzeWXdVNxUCqNKuFKioZifjAhGc43WTzFWQutBVUii1cNoy03jWz79aOTu+Eq0Ppgsv
  u3N7n07B
-In-Reply-To: <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+In-Reply-To: <20261211213114.749d5c95.michal.pecio@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Mario,
+Hi Michal,
 
-thanks for the patch. I tested it on top of v7.4-rc6 on the affected
-machine (ASUS TUF GAMING B550-PLUS, the board mentioned in your commit
-message). Unfortunately it does not help here:
+ > Does it make a difference if you boot with xhci_hcd.quirks=0x40000 ?
 
-   Run  Action    Result                        Reset reason
-   ---  --------  ----------------------------  ------------
-   M1   poweroff  resets and boots again        0x00200800
-   M2   poweroff  resets and boots again        0x00200800
-   M3   reboot    normal reboot                 0x00080800
+No. Plain v7.4-rc6 with xhci_hcd.quirks=0x40000 on the command line
+(confirmed in /proc/cmdline and /sys/module/xhci_hcd/parameters/quirks
+= 262144): two poweroff runs, both reset and boot again, reset reason
+0x00200800 as before.
 
-(0x00200800 = "ACPI power state transition occurred",
-  0x00080800 = "software wrote 0x6 to reset control register 0xCF9")
+Mario's SMI-masking patch did not help either, see my reply to his
+patch.
 
-Boot and USB are fine with the patch: all three xHCI controllers
-(01:00.0, 06:00.3, 06:00.4) come up and all USB devices are present.
-
-So the result is the same as with plain v7.4-rc6. Reverting the 6.12.y
-backport 1ea683080998 on top of 6.12.120 did fix it here (two clean
-power-offs, see my first report), and so does unbinding only the
-chipset controller 0000:01:00.0 before poweroff.
-
-I can test a revert of 555040535119 on top of v7.4-rc6, or any other
-patch or debug build, if that helps.
+All netconsole logs end at "systemd-shutdown[1]: Powering off.", which
+fits your explanation that the NIC is shut down before 01:00.0. If it
+helps to see what happens on 01:00.0 at shutdown, I can run a debug
+patch from you, or a kernel with the NIC's shutdown callback disabled
+so that netconsole stays alive longer.
 
 Thanks,
 Philipp
