@@ -1,78 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095521;
-	b=g3pGNcMIO/xBWBP60v3Ep8doIu79RW78tNjVjFtBUCPzSU0EqmIiftGaA+UkruUtQ6mC
-	 dzBgFQu1hikpe16xNQWm/yGhhxSZARMdnoiJEaAMNgtZzvzSSouczvFc0wBV0UajHFmmN
-	 au+JBqZ3kFfrboVki6K8QLPsN83NqmqVz6b/0c0jSoozPlbfd9HbWmx8iRJreh/7ZFTy4
-	 SYrPcr/3Wdpk3SNB6MXlxriO4S74GCjRjo5f16p7lrPCbhh6hUXNKvsFPlYOB+CGk+CIB
-	 nMiB2F21MOU+Tmk2s/M6pERrdhbueqfBMKBIUrNZjN7f/FLHf/k9+GzNprmfmoai9ww==
+	t=1797096197;
+	b=RqnFz7+YPPmBIh6BEuga+VN0MgiL3iTOc6tjkxe5Fy9JQIGkGQ7nEqMXuTBetNZykp4K
+	 9ns1Z8fDcRRWgMyEaqj36vQkkcv9CzvDghl8UmRUoqZ/RPxDjgSAg0KfFf+cFLA/OMkjb
+	 8lMUSuGfBuy4hspo1fyS9CDsznr9qnZqmzZiAiqLCxp1e5BQnRwx8I14phMDcmm1H9RuP
+	 M27MDrxqfo5mP3sSFkZwXg83WUKcW3xw47f1wUi8j17q6fUYhIWopgLUyqtb38NH+gCnG
+	 paxkxwOJ5C/R8Zcnxoh7+2PU1rtLwwrV3cCTdDoXmxkjDAKVa6sfBteDJSF0e023EpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095521;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=;
-	b=mevFSmBm0YHbZxZb3g7zsESGLsSyNbSJ+/ULTg9D4WP0NEKg/KEx5Ft3/Ki4x9oQp4h+
-	 3o+4tjHItAON6bE5YidPefKWqZ50bd5SY1qJk4YP09pEkxzowVcOO/AAwlqQG6HjtnBMO
-	 GdKtuP1vnOR7VX5huSJPuyimvz1RjHd3mg+zlcrt8AbcI3TDOvTvsDuzUTDczkLpfow0o
-	 PJUN9lhRWhLgHxnGUrMsjhI8fbYbtWGkaQk3dUYW6san77Tu38dPckMeyq47fdJwMSpjo
-	 PmBTpinN7RkdOdczlLnomoYUxssX5NFYos6ypj8v3SuKJovhMZBxrIgg/LxI3uTRUaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096197;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=v17VabK/YlVo2m2u3XLKGi3Udxl+iChYAt1J+pASV2U=;
+	b=M0GnQn15Q2KjpgEDgxThGPZtVh+u+/qAuu9Lo0lXFNMeACXdXDa3goCFYn+oyJslK6nQ
+	 WHKi6c+rWQ4+QpIS9P02qT+r6G8F8h2qxaIbt4Dkf5cQ4yjmsu+CN2YWkTdJgBVQdeNR0
+	 E+7FuBMnQjaL8o/1RXK1iM3ic5D7OmhTa8fiHK0WHOrF76xDiprFDHxH7Wc6VhRFIb6cr
+	 G4jqalxHfngQjufvakJD6/lUF4rtpnQa9Gwd46gyfMRsasANiL8GgnIO6Ve5bz9xCR1ui
+	 ddQmw7LaPZih3AQLmsx24+3jWcD+IjwxPA1qrwZaGJjslIvdArKIh+Nxv1uR/0PClyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=B0C7CtfK;
-	arc=none smtp.remote-ip=212.227.17.13
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.13])
+	dmarc=pass header.from=delta4.net;
+	spf=pass smtp.mailfrom=delta4.net;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=R0cCJvRN;
+	arc=none smtp.remote-ip=193.26.158.167
+Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325EF606A681
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 17:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325EF606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A28A606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 17:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A28A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=B0C7CtfK
-DKIM2-Signature:  i=1; m=1; t=1797095517;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:f0VhGxz3JrcIbUIhSMLyk4QNO/Ro
-   4IxYLeMljmcJZBBMUfGLZwikdCdFuYa/P2hqSB8q64jn8nqWzG/ZEZXDlz/RYg/I8aZvxp7WkLz
-   ZEXi0SWLq3CjP34sbBPZDzZ6bzMMBsRplrv0jxibJ0WveuU9gcYTOQyQViI0bCMQXIYfKX+Qp0Y
-   L9XlX7cXMqi4GR5gEJnbBkHzVFz7ewkdSV8grtXYGtRohbVpaYHnn1O4a/lliF430XXWbqgxCdf
-   a9xB30HAjnmV1jzHR3WXoF3g0GUc01ZWsNhSDHhCXsOByxaD/uOaKlFfNvBtMzoa3VreHTyzyBL
-   zR/+JR4KGDX6Aw==;
-Message-Instance:  m=1;
- h=sha256:
-   XlsFwU5L6hwmUg5DbJjpgoCyqsAMRUNPWvAcxvKzDLk=:
-   NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=,
-  sha512:
-   6mxt6OxOYy8kTPOpF7bB/lzrdXOAA2c3qyG3cWPNQzXVxQYg2CNMdzxkoOaf3YL5UPfgDdx0I+aD91f74egJzw==:
-   mK6JJm5XHHE8UqzZfKkmJJQzNAuwpjUc7EaOvMKMIGPlx6f8kcchOQ02lQUr34TyZKh8ICZFImx3zJWKr9VZTA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1797095499; x=1797700299;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=NxipEFxEkUPaP7sc8qiCXEYkrQpqprUgsuP9Ig1QnDc=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=B0C7CtfKUZH+XYjdOCjy6IRkkHJkWSmLVK65uL1TyXbZmb/crAE0vq2PZ10+YPaL
-	 sdXOok4k0ClqmmYmmnGB9z2unz2BdFcRSNyeufAtkvoJTf1t+CyM11v54wpD5wtu3
-	 OWpYBddY6etN3Suy8iDf4L+S8friwDh7xkkyKk6jiKp3gz14bCat0O1gOUos1mji8
-	 pumKCa+cybXtj4sUk4SrBjz9i/tIB3Uvktdxa4ZdBs9Us2u3k77YNvv/g79sIqIdH
-	 1E8CoQvQpRH5RSTbyL2+wf7pxBTByQmK07TwcrJVWD8cl6Ay2Pzc2WB7BPJthepFa
-	 MErNF6XxvpfKbIRYqA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MgNtR-1y469F3AIp-00kXW0; Sat, 12
- Dec 2026 18:11:38 +0100
-Message-ID: <3fe3cc75-e401-47de-9022-3c55bc61e8cf@oldschoolsolutions.biz>
-Date: Sat, 12 Dec 2026 18:11:36 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=R0cCJvRN
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB916195C;
+	Sat, 12 Dec 2026 18:23:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
+	t=1797096193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
+	bh=v17VabK/YlVo2m2u3XLKGi3Udxl+iChYAt1J+pASV2U=;
+	b=R0cCJvRNXN/ZmoBHaDZISKbCnqKIGRdsOvvRt3mNOSscNV8T4s7y8yR6Y7S7Sfc0eyBuQ1
+	btJ9Glzvx+4vIftOd1+NaHn7q2sgHqt1vrmxM2YL02RNEC2HWM1KZSTiDWoauzBzT5YazJ
+	qz2+SocSc5/Z4NMdYpekmH8kH/DAsQrOXQhIucWcThyoIJibRuMpiPod9r9CYcayQ+HkAs
+	5cReFSsewrIvNNgfGRs3226TPcv1RoJNm5IWqZtGLRvr3n5BB2v/g177lGcCudShcZqGrS
+	PcYqby0Di2GA3PCl2wWesUqO73w93NcwT8wADKVOdyAkqO4CWweY8eHUxNWfiQ==
+Message-ID: <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
+Date: Sat, 12 Dec 2026 18:23:10 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,98 +57,91 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: typec: mux: ps883x: Clear the connection status
- after power-up
-To: =?UTF-8?B?UmFtw7NuIEplc8O6cyBNaXJhbmRh?= <ramonjesusmiranda@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Mario Limonciello <superm1@kernel.org>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
+Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
+ gregkh@linuxfoundation.org
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+ <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
 Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:C83YiYtyQPHhBWwAfFK/OnbAlu9wPXslVC+vVjid80PKB9KxxtI
- Xau9OEmBmsl9x1alYd0jx0QojCe6iYOo/hsUHitD+AyrayAgw+4WKlxcA2jX52gFsRn/fzg
- A59+bXNwDGlytc3YZQF6+46phEU9LeUTB/NHKdLIilchU8BsEu3DEeqAqBFoJaqn9p72UK3
- +CRQE255mrE7JUeOsz/aA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:aRSb5xHJAxI=;0rWFuUIH67cB6U+pjCwMOsALaXb
- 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
+From: Philipp Plocke <philipp.plocke@delta4.net>
+Autocrypt: addr=philipp.plocke@delta4.net; keydata=
+ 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
+ u3N7n07B
+In-Reply-To: <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Ramon,
+Hi Mario,
 
-On 12/12/26 10:14, Ram=C3=B3n Jes=C3=BAs Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
->
-> Since the retimer is powered off while nothing is connected, it gets its
-> final configuration right after power-up. On a Surface Pro 11, a USB 3
-> device plugged in with the reversed orientation is then not detected at
-> all. The normal orientation works.
->
-> Write a disconnected state and wait 10 ms before the real configuration.
->
-> sweatshopking reported the problem on the same machine and proposed a
-> similar fix.
-I tested this on a Snapdragon Dev Kit (X1E001DE, three parade,ps8830
-retimers) on a 7.3.8-based kernel with a USB 3 flash drive (ORICO
-EB05-32GB) cold-plugged in reversed orientation.
+ > Can you try turning off 'wakeup' in sysfs on all your XHCI
+ > controllers? Does this help?
 
-Without this patch, a cold boot with the drive plugged in reversed
-either fell back to USB 2 on the host-mode ports or failed to enumerate
-at all on the OTG port, and only worked at SuperSpeed after replugging.
-With this patch applied, cold boots with the drive reversed enumerate
-straight at 5000M SuperSpeed on both the OTG port (port1) and the rear
-host-mode port (port2).
+No, unfortunately not.
 
-The patch sweatshopking did is also worth keeping, you probably need all t=
-hree delays there. I post my version of it soon.
+I had already tried this on 11 Dec (run "B" in the table of my mail
+from that day): with power/wakeup=disabled on all three xHCI
+controllers (/sys/bus/pci/devices/<bdf>/power/wakeup for 01:00.0,
+06:00.3 and 06:00.4) on v7.4-rc6, the machine still resets and boots
+again, reset reason 0x00200800.
 
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Today I retested on v7.4-rc6 and additionally disabled wakeup on all
+USB root hubs and devices (/sys/bus/usb/devices/*/power/wakeup; on
+this machine these are disabled by default anyway). Two runs, both
+reset and boot again with the same reset reason.
 
-with best regards
+So far only unbinding 0000:01:00.0 before poweroff avoids the reset,
+and reverting the 6.12.y backport 1ea683080998 on top of 6.12.120
+fixed it.
 
-Jens
+Happy to test a revert on top of v7.4-rc6 or further debug patches.
+
+Thanks,
+Philipp
