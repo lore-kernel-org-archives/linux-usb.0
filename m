@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797052331;
-	b=JB6A/j9XCh/e3lZKsM9als4xWkqfmXTR6otYxFRV7Ewx/RF/oBzSDB6iK+6US3KlfZKx
-	 K2LZqM2rU4TiYir4gwoIoTTIyevkZFOqWPCGL5BD1jt2/H5mwFPQENKwl6stRzSh1J+2Y
-	 58Ff0e3k8gSr5DsrzZcNd2o9szA2oYz13lh0bJr4B2R115KlhdpeTD5eUNgxhN2EyVDa3
-	 LkrqwXkPmvNT1FcV60ZRzrz9Z76HU1GXq/jw3BL1xl4bU1+Oba0EjxI5i5Tocrh4c+4Mz
-	 a4547O4xGKaxddJlQbxAVU8cLTLJi5cNYV080ROkfQiebIIJf+UsB9SepOiSkDrLm0w==
+	t=1797053024;
+	b=4J7SgK/xfwcw/9YV9upvUpQzlJoRqpjs94rHK1oiSeiILbTu/aZzF12NwSWqjFrwNsvt
+	 rXw3jrydin26qiVWNUUnOHme8aFOe6l0WNtq053c66puhEIjzJxN7BGVy7q0Pgia1wCai
+	 CMlhZeH6k06cBd+ohH3c1/MVPmCcPcUEJNvM6OGhr/d1GYS8XIia0pw/S2Yex4hq458Jz
+	 auFwyUwxC9OumA6hCCKq4HSotbKI5JE5HgncwT22AY3gN3Debrn0KnUE8FVOdJau4w4dc
+	 VoQaUsER9UvrAxLvStIPl9ojz8i5hTOoriR0F4e1XOVsumISAL3EBPPwyGII6hXUeeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052331;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aToX5FVbsjAzrHKHxnmvnjerYUR35/VO5jIvqXThgws=;
-	b=ChAe0gxM0d6P/N6/jlUe+gafj7H+Iopqit9aptgBJwnFLdzW71NtTjtX5KKsCEoqRnbo
-	 fH8vln1CDwKQ8qmNvb2ZKpXZ6GQMowD6UtP//XKTnQPnKBpQoQaWP5IpeLwaFgy8PO5Dl
-	 +G+5vaynR3DNekVX49JmeizHP4xYotDCqTBf9G5lEyhtdBSaYpUby2PQVl49tR/1D9TZA
-	 5FZGE/RVQtB2Q9dtL8dZ9PLwh+fTBiEshOnDD+PRDvag4CKn3Pel0ZW4QS7SUm5ZqJU6T
-	 pBJEZ8PS9hImMWqNpriFT8h1hUy/Lk4NB83qXX4+bVimYEWTPGmOtBAZ49A4Tgoc6QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+	b=HTJAZIlF/WPJFbmcGfP7WOg6SdHbPK25/P3EEsnx+RvaiqPv4Ee7asWbOlrlxYzDMuAA
+	 Z4S5qCQnMxxZ0/0/R0A7h/Gq6DygxgqWgjpk/X/uDzPee/wH1JU9N5DnhqVhds3GpVa0b
+	 zvfDlT1FypWkm6zt7btLhSicYEQUL2KO5YYo7HRqw3z8790aFi9pVpRlcRVlKaDlYllW0
+	 heLj4ArQorNxq7FIHFCzeGXjgqrHTqxoY4ZaDgASBk11XqMm39GlbRp9FFdqdDNxklOXQ
+	 8XgsyaJBuVr07kijsLLGCZExYv6WmkYzrtSXViXRcTTGE6fw2LeA6mV3Gye1TVZYPBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJeIQgXI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=YyTCQfau;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2698A606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 05:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A496606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 05:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A496606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJeIQgXI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59331F00936;
-	Sat, 12 Dec 2026 05:12:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052330;
-	bh=aToX5FVbsjAzrHKHxnmvnjerYUR35/VO5jIvqXThgws=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CJeIQgXIzaWG6Kvqd1SL7/7m8ekwCe4UWdeUoiHPB0szcg1i3Al5dZy3P+LTUVBHA
-	 k5KK8fuyUYUXI6d1cqmI5YHwh+UmGQMMICDoAWuiHoQnT5YKFLaj24+oxaIy4Zh9wX
-	 HSCgc1d1kjvbcKN26zRiNpErE8pOiOqUSWgq0XepSdjLdxc+GFOEEbCl4vRdkMdilI
-	 8zMUDjL36QoZI2X3FF0Tvfe6VP1YrvnLIZiiOU/A/WKphkOOD35bjHwOh0CkXZAOe+
-	 Wo+/rDoHYyjlwlG1QDAxzsUJObDH7z5jUdGquq8DijmoowAc6s4abCBrYDmRMFb806
-	 JUzwqaq0t743A==
-Message-ID: <sashiko-outbox-265055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/4] usbip: tighten ISO descriptor checks and
- pad_iso error handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: faycalbaklouti <uugzozefng@proton.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179702178326.2144882.7518484581531716783@proton.me>
-References: <179702178325.2144882.12541772547559263173@proton.me>
- <179702178326.2144882.7518484581531716783@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=YyTCQfau
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1287749a12.0
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 21:23:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797053023; x=1797657823; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+        b=YyTCQfauVBqPsv2rnh4KpAkMMkxr1lI4yf3lKwT4X+UJp68OSXQlmApu0NHSrwir8b
+         SH62dcKbaDETUyFbuA3I2KfY8/fn+IGyyUBbZSR37r72M4Po+v/2gHqcQ1meT7/pMdz/
+         bDfRi37+CxCr1l1B0bDtJUiJSKU1lnJITlH0E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797053023; x=1797657823;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+        b=sVk77e+nnJnGB2VXtGvoqx+mjFIvteCgiV/qfHNFtrDh1NPxQRIGCR2zjcM1+18gBT
+         hn5XflR3tAANLlm+Be9XDsdGSPxKCcuEpilJHirEIOaSEAtTjvwyo7nzQIbvWvorfDds
+         uf6cfrx/4vhaJwsJE+MUiBSiAAKMSlXErcetLhM6a2c+dARNoDkj82gD6Tyn3CAfBAf7
+         fKPoCEmqQSM+hGFvw9sje5itIz6M8rwfSoGBvXDkyvBVurPIl+ALhrKzyMbzSEsUf5G+
+         LL83faKZIq5Io5r1SbzHwLthycDG6er6wQjKZ2CfBEwnIQtodK+PBka5oU8NQvKEDOJp
+         vWZg==
+X-Forwarded-Encrypted: i=1; AL+hErGgmHc9FCKhR5z8AhBULHMfAVVnOxpshQ7wG+ttarDUFfZKTWcXwJbi3W/VefrR+vAFSA6Azerixx0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DKlxSkNZrbNUZf11od5gMVnKtrUq7uDd3Vm491KnIYrMXgSxa
+	Iffc/Y03VUO5BlbTHDL7fpjX955YGwbh9ETBnglq6hOqjkL7IK7i9CKN05O3jVGakvTGFIfU003
+	wGsU=
+X-Gm-Gg: AZFdTZecCAYkOfwOSFZguDs9VCG4TY+8jrWCgfpdnjUR4+lYgxz5CrSebUj9GNY+FmZ
+	lNq0/vcwj+cU5o0T31/tsVdxKj0GIF26owj2v2YHGSP6nqvJpgEVJKSK+OZEJwT9b5AOrMkA9Dd
+	es6+qZ/jOlfJcd+N9JKLHv1VtOCnrM7Pvdg9b/8lU3kd9KrF9fac6DBUqIA6KZ6Nhw/WKNDUBLO
+	39RjTRwJI9tsCKgIjaUovpYBVdtxoI65yEoKrfZw7v9cZ1OUKXNfxy0sFpKqdRp10U5Y7lO2kxe
+	1ZrqcPia3lGRF5qNsS0Vh5i0UspG1SdRm+qweV30pHoK+m9wDSa0dfblQsC+ilEh/GJbyUu83Lf
+	9vwxxwG1IxSH7wj6kZYwa7aDhpaPPHO+dOjZYrVeCgTNtUFTUaP3mOiM4FjiD+EFcwY9pLY6tcD
+	jNguMx5nWRpHvcRfTvOvlrGHcCGGhLQ2W8MrFj2MHS1mVagOvNa+Doz7g5CamQ/udJi7HKQ5j8o
+	H3dVqE1Z8RihrkbFuXFhM7zJEIufhEX/KlhgCQengWJCQekJtrthh+DAcztIbNBCp3xk3YBxhhC
+	6s9UngxLkvLQjtsy6PgEX/p+CJ1/mfDIFLZQCs7NR10Slu6TqczZBr8xYNYZiouAzjo=
+X-Received: by 2002:a05:6a21:2d91:b0:41d:5759:e014 with SMTP id adf61e73a8af0-41f342a932bmr5528065637.70.1797053023413;
+        Fri, 11 Dec 2026 21:23:43 -0800 (PST)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com. [74.125.82.179])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c72fe9sm2720694a12.13.2026.12.11.21.23.42
+        for <linux-usb@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 21:23:42 -0800 (PST)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso2289037eec.1
+        for <linux-usb@vger.kernel.org>; Fri, 11 Dec 2026 21:23:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFaWMFraHytPrL/NqBZeeyeFj+dt0iCWWByg8L3WkHq3kSjNTHhz+P59V8Zvr+NAJCTOVxuI7zi40s=@vger.kernel.org
+X-Received: by 2002:a05:7300:d508:b0:387:51ce:d2df with SMTP id
+ 5a478bee46e88-389e36532f1mr4417710eec.26.1797053021480; Fri, 11 Dec 2026
+ 21:23:41 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,149 +94,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:12:10 +0000
+References: <CAC=S1ng-ckoz7bzZ9dmhTedywigfSNVV8FH7FANMfM42Ka5ERA@mail.gmail.com>
+ <20261212020031.798079-1-liujianfeng1994@gmail.com>
+In-Reply-To: <20261212020031.798079-1-liujianfeng1994@gmail.com>
+From: Fei Shao <fshao@chromium.org>
+Date: Sat, 12 Dec 2026 13:23:03 +0800
+X-Gmail-Original-Message-ID: <CAC=S1ngmTLsz7fLk4BVjWW+_VMA07nZeOBJOu9k378TpKZrtYQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rBFImIToUdZont4Cf2j2AXiQxmy4YEb-6ZsRykoqBkTeetwE_gEnrfNOk
+Message-ID: <CAC=S1ngmTLsz7fLk4BVjWW+_VMA07nZeOBJOu9k378TpKZrtYQ@mail.gmail.com>
+Subject: Re: [PATCH 2/4] usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard
+ MCU support
+To: Jianfeng Liu <liujianfeng1994@gmail.com>
+Cc: alchark@flipper.net, chaoyi.chen@rock-chips.com, clamor95@gmail.com, 
+	devicetree@vger.kernel.org, dmitry.baryshkov@oss.qualcomm.com, 
+	gregkh@linuxfoundation.org, linux-arm-msm@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-usb@vger.kernel.org, 
+	lujianhua000@gmail.com, mka@chromium.org, rudi@heitbaum.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] usbip: missing mandatory Signed-off-by trailer in commit
-  message
-- [High] usbip: NULL pointer dereference in usbip_recv_iso() on
-  USBIP_VUDC
-- [High] usbip: usbip_recv_iso() uses act instead of len for prev_end on
-  CMD_SUBMIT
-- [Low] usbip: wrong Fixes trailer citing f55a3f02ab41 instead of
-  aabb5b833872
---
-
-commit b36ac350531986002173397d92e783a09cfc9e75
-Author: faycalbaklouti <uugzozefng@proton.me>
-
-> usbip: tighten ISO descriptor checks and pad_iso error handling
+On Sat, Dec 12, 2026 at 10:00=E2=80=AFAM Jianfeng Liu <liujianfeng1994@gmai=
+l.com> wrote:
 >
-> Four ISO validation gaps remain after:
-> - commit 1897852293fa ("usb: usbip: fix integer overflow in
->   usbip_recv_iso()")
-> - commit 591c1d972d8f ("usb: usbip: validate iso frame actual_length in
->   usbip_recv_iso()")
-> - commit 74a2287209a8 ("usb: usbip: fix OOB read/write in
->   usbip_pad_iso()"):
+> Hi Fei,
 >
-> 1. usbip_recv_iso() sums per-frame actual_length in a 32-bit u32 and
->    overwrites urb->iso_frame_desc[] on the client from the server reply.
->    On an 8 MiB ISO IN URB (valid via usbfs) with 513 packets, 512 frames
->    of 8 MiB plus one 64-byte frame pass the per-frame check and wrap u32
->    total_length modulo 2^32 to 64. usbip_pad_iso() then returns void on
->    bounds failure without setting urb->status, completing the URB with
->    status 0 and out-of-bounds frame descriptors.
-> 2. usbip_pad_iso() runs on ISO OUT completions as well as ISO IN, so a
->    partial ISO OUT completion runs memmove() inside the caller's
->    outgoing transfer_buffer. It also skips packet 0 when packet 0 has a
->    non-zero offset.
-> 3. On USBIP_STUB and USBIP_VUDC CMD_SUBMIT requests, actual_length is 0
->    and usbip_pad_iso() does not run, leaving wire iso_frame_desc[]
->    offset and length unchecked against transfer_buffer_length before HCD
->    DMA mapping.
-> 4. Early -EPROTO exits in usbip_recv_iso() neither reset the TCP
->    connection nor clear urb->actual_length after usbip_recv_xbuff() has
->    already succeeded.
+> On Thu, 10 Dec 2026 11:20:02 +0800, Fei Shao wrote:
+> >> +#define VENDOR_ID_XIAOMI_PAD   0x3206
+> >
+> >Use VENDOR_ID_XIAOMI instead.
 >
-> Use a u64 accumulator and enforce monotonic, in-buffer descriptor ranges
-> before writing urb->iso_frame_desc[], require VHCI replies to match the
-> submitted frame offsets and lengths, restrict usbip_pad_iso() to ISO IN
-> URBs while failing the URB with -EPROTO on bounds errors, and zero
-> urb->actual_length on ISO receive failures.
+> There is already USB_VENDOR_ID_XIAOMI defined in hid-ids.h, and the value
+> 0x2717 is used by Xiaomi[1]. The keyboard MCU is Nanosic WN8031F, and the
+> vendor id 0x3206 is registered as:
+> Hongkong Nano IC Technologies Co., Limited[2]. So shall we define the
+> vendor as VENDOR_ID_NANOSIC?
+
+Oh I see. Yes, please use _NANOSIC instead, since that is the actual vendor=
+.
+
+Regards,
+Fei
+
 >
-> Found and fixed with an AI coding assistant.
+> [1] https://the-sz.com/products/usbid/index.php?v=3D0x2717
+> [2] https://the-sz.com/products/usbid/index.php?v=3D0x3206
 >
-> Fixes: 1897852293fa ("usb: usbip: fix integer overflow in usbip_recv_iso(=
-)")
-> Fixes: 591c1d972d8f ("usb: usbip: validate iso frame actual_length in usb=
-ip_recv_iso()")
-> Fixes: 74a2287209a8 ("usb: usbip: fix OOB read/write in usbip_pad_iso()")
-> Fixes: f55a3f02ab41 ("usbip: clear actual_length after a failed receive")
-
-[Severity: High]
-This patch is missing a Signed-off-by trailer, which is required by the
-kernel's Developer's Certificate of Origin before it can be merged.
-
-[Severity: Low]
-The last Fixes tag cites f55a3f02ab41 ("usbip: clear actual_length after a
-failed receive"), which only updated the usbip_recv_xbuff() failure branch.
-The usbip_recv_iso() error path in vhci_recv_ret_submit() was introduced by
-aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()"), so should
-this instead be:
-
-  Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
-
-> diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_c=
-ommon.c
-> index 1e648dbc6d07e..e6ea53c6e4191 100644
-> --- a/drivers/usb/usbip/usbip_common.c
-> +++ b/drivers/usb/usbip/usbip_common.c
-
-[ ... ]
-
-> +		} else {
-> +			off =3D iso[i].offset;
-> +			len =3D iso[i].length;
-> +			act =3D iso[i].actual_length;
-> +			if (off < prev_end ||
-> +			    off > urb->transfer_buffer_length ||
-> +			    len > urb->transfer_buffer_length - off ||
-> +			    act > len) {
-> +				dev_err(&urb->dev->dev,
-> +					"recv iso: bad stub desc %d (off=3D%u len=3D%u act=3D%u prev=3D%u b=
-uf=3D%u)\n",
-> +					i, off, len, act, prev_end,
-> +					urb->transfer_buffer_length);
-> +				kfree(buff);
-> +				ret =3D -EPROTO;
-> +				goto err_event;
-> +			}
->  		}
-
-[Severity: High]
-Can this dev_err() call cause a NULL pointer dereference on USBIP_VUDC?
-
-On USBIP_VUDC, v_recv_cmd_submit() allocates the URB through
-alloc_urb_from_cmd() -> usb_alloc_urb() and leaves urb->dev as NULL.  Becau=
-se
-struct device dev is at a non-zero offset within struct usb_device,
-&urb->dev->dev evaluates to a non-NULL invalid address that __dev_printk()
-immediately dereferences, causing an Oops in the tcp_rx kthread when a remo=
-te
-peer sends a malformed ISO descriptor.
-
-Passing urb->dev ? &urb->dev->dev : NULL (or using pr_err() when urb->dev is
-NULL) would avoid the fault.
-
-> -		total_length +=3D urb->iso_frame_desc[i].actual_length;
-> +		prev_end =3D off + act;
-> +		total_length +=3D act;
->  	}
-
-[Severity: High]
-Does advancing prev_end by off + act still allow overlapping ISO descriptors
-on USBIP_STUB and USBIP_VUDC?
-
-On CMD_SUBMIT requests, urb->actual_length is 0, and the subsequent
-total_length !=3D urb->actual_length check forces act to be 0 for every fra=
-me.
-That reduces prev_end =3D off + act to prev_end =3D off, so off < prev_end =
-allows
-up to USBIP_MAX_ISO_PACKETS identical overlapping [off, off + len) ranges.
-
-On an EHCI-attached High-Speed ISO device, submitting overlapping
-page-crossing frames with interval 1 makes itd_patch() increment itd->pg pa=
-st
-the 7-element hw_bufp[] and hw_bufp_hi[] arrays, overwriting itd->itd_dma
-(and itd->itd_next on 32-bit hosts).  On ISO IN transfers across HCDs,
-identical overlapping frames also cause stub_send_ret_submit() to send up to
-USBIP_MAX_ISO_PACKETS copies of transfer_buffer over TCP.
-
-The else branch should advance prev_end =3D off + len, which cannot overflow
-u32 after the len <=3D urb->transfer_buffer_length - off check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179702178325.214488=
-2.12541772547559263173@proton.me?part=3D2
+> Best regards,
+> Jianfeng
