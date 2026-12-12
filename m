@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072294;
-	b=3ukW/N6JWmSVDVgE/3kahSKhqdPfblT1/KilhZpzma6XYMENwtz5ucxxHnpPELTaAJ7A
-	 2iw2ixUGMsZxr9oiWw51T1XHlsb2S/VG38QdUUYTszDb1rYS2v6sAiRm8JC4xhrpukAGu
-	 nyt4Yj0WOJJn8kmR/lpZDYpx2PaXyGyph9L7oASjbXVRB2RKbSJVBOSzbEJbtKCnx9yk9
-	 w33NP1siem7P7B3cQuTY6yTHiY1mmzrEkvPINqUrzzWjmSiI9lMpZnIvxLMtXuHF+Um2a
-	 xsijO4wmsT5Pe0HVB4Gz8YtKOdhSyOooe70m1KkjhhcJX1YbW5T6TwnI9MIdnZqBKvA==
+	t=1797072663;
+	b=4c4tBRIDdN+RyeOUrQFNm0N3PeZy7xsaiMI5kaWwoFNthq0LCPSysc7GQjcVY9W7xDqi
+	 9TM848ojIfx/4KtLZ8h/0+IHpxVPDJW7Zqjp0Lb1f4+9wYFzTnOpPV63W6CzS2P3nHRx/
+	 Xtnlwi+Cuuz+TGeYrexN0e0rd0c4Q5HKlHv9zg4LChtW5b0jqtlsDzMC7krQCP6OXuNhf
+	 nqlD5h/GK0iUi+9JTzk+fVPL4ELX9U2WbspoHOBs1a6h51Lrlpnnra+E58giXqLSrbdDk
+	 zJNx3h+TjAsEPlaPE5i+uzKbK3qV8Xbgg1CIo74yW9aIR6nZA9fUIb31NEUP+BLoHbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072294;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QylcS8x8KEEUHogqCoYEvGtog3EX8c7WZd4b4Kzdmvc=;
-	b=gZqLvbY6IUZnpm9qOx8XMJS19Q0XETx1BqzoTZv+0fsFLgQLTq4XLz1RzGo7x878UMOA
-	 9XhGVLosj3vvENzL9i9FTTD3UOe5ERHARuU1PKRsqMf6KmU4ik6uNczphSbWB0mFhjpuV
-	 UPo3+t1s+qsv1mSxlzy3nFvWbptrq9m1AOung/nlvAnp4eyY/R25cPbeX4PMJD5Cj1naT
-	 /BS1Z3Ae8CEcmBjoz56y/UWRABtxk2wtOr0X021IkNnn/WQkNGuLkzUStkoj3PGt5fvIV
-	 ZWb7RiBEZDE8Iy7baH9aB+bniw9WnBqEZKgqgVTCW4BXMPPnVp2DbbkCVX7FaFGtwTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072663;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nbV8F5zY1NFpF2SFRca65fqDZ0LA7FT9RQ9Nb9j/GEY=;
+	b=PbGv3+gT+rrZgNvm0JZAc7+peqQ6Aj45sfSdbuyImv7rsWRAV8Wj0r9qDXK9WLG5jd63
+	 uuZVixscKNs9CdhkYhd6pt32sblIKV8SPvpoTyk2xgR+xth9dNvw1RB89MFRMSl5Ssd+p
+	 NoWct/AZbP66NWV9gYwRabAadnGEEElb0bglMncuqrzCbGQ7sVuuFcGlYQvDSf2vuG/y7
+	 YFRbxcvcXueCC0TyXDRaZRoxKLeSeN/2Q+bbq9MnL4VAvjgztaLeZzsTwWwXoXhBSuWN4
+	 duOQsXr7DajdmaHl9yOp57MiYOr5+/by7gDhiqie0qDCd52tKb4hjsNvDKGpKHhnWyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=EJep9uFD;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE5TezjD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B7E606A329
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 10:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B7E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F4A606A31A;
+	Sat, 12 Dec 2026 10:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=EJep9uFD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797072289;
-	bh=QylcS8x8KEEUHogqCoYEvGtog3EX8c7WZd4b4Kzdmvc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EJep9uFDcELQI11LqENhEsVkxcpq2u+p40AlGWso1DWsS/IqVegiEWvoJBJsExG++
-	 bXHYO+XpXYZJ2NTvnKsvOMPPrBwRagV2DFeP2oGr9tl5kGE2o3Kshwz+ziYxvIFBI7
-	 E7wo9NKO3oCD/XHW9GKnDjR5Yn2HZqQ/Zp2DBpEs=
-Received: from [198.18.0.1] ([2001:da8:283:c003:e18f:550e:9f18:4e37])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id B2E2800C; Sat, 12 Dec 2026 18:44:46 +0800
-X-QQ-mid: xmsmtpt1797072286tjv37ehco
-Message-ID: <tencent_B04AA745141E7B8047288EEA671D3206CC05@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+t80MrQRNajCweDl+eFDdOS+WvcEzVxeuDFGwRSp/SmHe09b4v7
-	 hovePbceUpjF2i+xRU2TOJe+eZZQHAKBVZUPILbhXNNPQe41+8MBfG6EfSlUXXiloTINfcAoYfJk
-	 Ajm+D+dbho/tMCo/bOBCAa1dNOUPjrICM/gq9RVH72lmGQq3ImbiBSdwmj/rbP0LBXWeFmQGPZvn
-	 td1w846CaBARE211mzagb2zn5TxsM1T/u2yI/kAJyyY3m/aXTwtbavtKAN4CKi0BU0a9cJovirpj
-	 NaHKo0EqLvr6N/Y5bQP3C14YYNCqTQuscuuJON5V9gQ8T8S+2ev8meSZoJ6CthoCqxxZtdqTNGhF
-	 fcl8xAn9Oq+XgYcOMvKwk2K280k2XKIe+2sRXuj0f3NuVsbUEMFx7loV0Qx8LsFbgvaqlJ3ZO8hQ
-	 XxTotobe7sTb3LsXoHb2FmIUD7bGbXeKwFsROdXjsJut4DwWoGPIPefuuFNj9sCQPfaG/TGNygHU
-	 ad/h15LfCt0YqP9fabA4NZnaF8l6SdsU+pQb2/D/vAJf9Vx/g4UOZaiCdEcKGqSowpAdRwfe7EfJ
-	 ERLc4VgKREsP33Okpc6nmEryt4Eu01cGCndaoOPYRkqN8bcoPY5XZj35znxdZ1ltvhPaB4yo/3a6
-	 /DX5Iqf9bH3VMhxA/6MVmOJqrCusn3p3hozD1Dqvklf1/f/fcBqMbkBcpVp3wOmrK+AnjYwIcZOv
-	 cPnCmcqvhD1POnb2otfIJG0WP1wRiB/yFi3rebg7z3gz6ZTkmYrxpDIeRAUFLXuR/Gz2OLd/sUGR
-	 eO3RdUeKYyD2v4Qk6UFyqjtjqEoZzQz2lDJxMTENFI4ztty9nR/O3H45+wOqI5KkjEjH29aJkfwB
-	 fXcCkxWAe7jiuD3FXBg+9bF1+/x3opSqy1hTmWPJAKrG3fqP/iKCeTOnrgqF4/wQLC5x/CL7VMUH
-	 KZt71aDcTquxa1MJ6D7yMkrMLOW5o5rBjzcXZmTW26PswFdY65mGoyOise9j/yUZP8x9isbSFZTB
-	 C9wywFJ7N5CxfC5S5qAlyoZI8/nKtREHTwLQ8TqP1gTV+Y0biw/JV6+38y1ddyZqRCzW0wr1de/k
-	 F6cZhPgbaJKZVLN0Y=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-OQ-MSGID: <8ea1bf69-0bdd-4dd3-94eb-eb494fea7184@foxmail.com>
-Date: Sat, 12 Dec 2026 18:44:44 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE5TezjD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6F21F01562;
+	Sat, 12 Dec 2026 10:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797072662;
+	bh=nbV8F5zY1NFpF2SFRca65fqDZ0LA7FT9RQ9Nb9j/GEY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mE5TezjDp3GwFx9qp6S/z8uHMzp3/MihoP8q3nU/kYdDMAFoE5vGHkr5NkmN1TVgI
+	 WPuErRYI3GDi8uFxVU1DpTzMbBoYgNFLIDkJ2d6hhLpc04BOtAZBkrdYUjCAki6pS6
+	 LaNx3XV6QUkddRQLTv2aEyPFCTSSyqdFgi+LrKUrwUuJEu3OlrLT3x3YjR5MIt+cHf
+	 lIuDjna2JnKGzI2S6kMBQtvvmAmtL3hcAyZ9ppDFjQ6Fh7DiQzc8Cf5e+kwSOcglEG
+	 /cHIX+/ex4QUeyaB2SF6mpEKGBcaO6QQ6UeIs+D5l5ufKQV22bYMD1fW7rTIE4Ohf1
+	 a5fbvEJkAbEVA==
+Message-ID: <sashiko-outbox-265434@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/9] phy: amlogic: phy-meson-g12a-usb2: add T7
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lucas Tanure" <tanure@linux.com>
+Cc: linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261212103055.170862-3-tanure@linux.com>
+References: <20261212103055.170862-1-tanure@linux.com>
+ <20261212103055.170862-3-tanure@linux.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,72 +61,55 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: typec: tipd: disable polling on probe failure
-To: Dan Carpenter <error27@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
- Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, a-govindraju@ti.com,
- rogerq@kernel.org, radhey.shyam.pandey@amd.com, sven@kernel.org,
- ethantidmore06@gmail.com, marian.c.rotariu@gmail.com
-References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
- <ax0fmBcws5hfstzR@stanley.mountain>
-From: Cheng Lingfei <chenglingfei@foxmail.com>
-In-Reply-To: <ax0fmBcws5hfstzR@stanley.mountain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 10:51:01 +0000
 
-On 12/12/2026 6:19 PM, Dan Carpenter wrote:
-> On Sat, Dec 12, 2026 at 03:28:31AM +0000, Lingfei Cheng wrote:
->> If the connect callback fails, tps6598x_probe() logs the error but
->> continues with interrupt setup. In polling mode, it queues tps->wq_poll
->> and then jumps to err_disconnect because ret still holds the error.
->> This leaves the work queued, so tps6598x_poll_work() can run after
->> devres has freed the driver data.
->>
->> Call disable_delayed_work_sync() before jumping to err_disconnect to
->> cancel pending work and wait for any running poll to finish. Guard the
->> call with !client->irq because only polling mode initializes the work.
->>
->> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
->> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
->> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
->> ---
->>
->> Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN enabled and a
->> simulated I2C device. KASAN reported the use-after-free in three
->> separate runs with the original driver. With the patch, probe still
->> failed as expected, but KASAN produced no such report.
->>
->> BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
->> Read of size 8 at addr ffff8880131eb8e8 by task kworker/u8:0/13
->> Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
->> Call Trace:
->>   __asan_load8+0x94/0x100
->>   regmap_raw_read+0xa4/0x8c0
->>   tps6598x_block_read+0x12b/0x200 [tps6598x]
->>   tps6598x_interrupt+0xf1/0x540 [tps6598x]
->>   tps6598x_poll_work+0x4a/0xc0 [tps6598x]
->>
-> 
-> Include this stack trace in the commit message.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: amlogic: 1 ms udelay() busy-wait in sleepable
+  phy_meson_g12a_usb2_init()
+--
 
-Thanks, I'll move it into the commit message in v3.
+commit c549bec6fdef136003218d3d05fe37142ba82d94
+Author: Lucas Tanure <tanure@linux.com>
 
-> You resent a fixed version of this...  My guess is Sashiko responded.
+phy: amlogic: phy-meson-g12a-usb2: add T7 support
 
-Yes, Sashiko pointed out that v1 still failed probe in polling
-mode after a connect error. I addressed that in v2.
+This commit adds Amlogic T7 support to the Meson G12A USB2 PHY driver,
+including T7-specific tuning values, port control register initialization,
+and an explicit assert/deassert reset sequence.
 
-> I hate that I can't see Sashiko responses without looking them up in
-> my browser.  :(
-> 
-> regards,
-> dan carpenter
+> diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlo=
+gic/phy-meson-g12a-usb2.c
+> index 5fe9d484d3499..d0ef754394938 100644
+> --- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+> +++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
 
+[ ... ]
 
--- 
-Best regards,
-Lingfei Cheng
+> @@ -178,7 +212,15 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	ret =3D reset_control_reset(priv->reset);
+> +	if (priv->soc_id =3D=3D MESON_SOC_T7) {
+> +		ret =3D reset_control_assert(priv->reset);
+> +		if (!ret) {
+> +			udelay(RESET_COMPLETE_TIME);
+> +			ret =3D reset_control_deassert(priv->reset);
+> +		}
+> +	} else {
+> +		ret =3D reset_control_reset(priv->reset);
+> +	}
 
+[Severity: Low]
+Should this use fsleep(RESET_COMPLETE_TIME) or usleep_range() instead of
+udelay()?
+
+phy_meson_g12a_usb2_init() runs in sleepable context (phy_init() holds
+phy->mutex and phy_meson_t7_usb2_port_init() calls usleep_range()).
+Busy-waiting for 1000 us doubles the reset spin to 2 ms per PHY and causes
+1 ms scheduling latency spikes on non-preemptible kernels.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212103055.1708=
+62-1-tanure@linux.com?part=3D2
