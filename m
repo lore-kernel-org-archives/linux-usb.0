@@ -1,94 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064035;
-	b=P+0kP8je+J+/HOQOnLLT3ZMtVjsjm8uzxOww7SEib82FNf/L2VpBR7YqBRDqWo05uzPh
-	 vZ+rGfL8HoUzy6G5wRdtQOKZ1H8QYShZ6ukdXLnBn4rcqusxkZA5w/6irBnyGUjMF4akk
-	 vsEhdOwSoni5HMkI2xSNVjY3K94ZkVmSfkde8OxXOkh6vO8/p3Qt4BF1DNyn8UeRqxF2d
-	 mtRDhnwFSKNmxNXNfnGbqFMPJNGZ2un3WkJKZ7/8qMTvMSz+9eQvTn8brgwwthEy/ObOF
-	 CGLFZeV7cQMvKd05UzzUPe0YkT3WvJ+KdYTHFuEsI+roROisvO8caK4BE02XEo5Rkwg==
+	t=1797064037;
+	b=3pRjCX+wSZ9JP6UVxlKLwUZVywL//ke06Iu2Y1GwPl5X3mVrHQG8WD1HviaZbU3FrItU
+	 rW6BYHdUEHvAz3YN5ZdmzfVpp8cyrf/ZTL7LytmHRkPAAh0LiAt3vIrtZyvEpDSbS5MPw
+	 WfFYJPfHaUsk72aR2O9cnPtBgn/fHqH3EQuPsTvFz3YjXY4kRph3xRNOeLWqXSZj4VUF6
+	 JaGdm5cn5qp/EoynY4BxckVTiOEiQriB+z+MQcIVaEIIfgSf4E1Uw+nLSpCSr+JDm2vI+
+	 aTN+Uy9wpeB2XiaUEYR9BQmLCGcOqug6PiayGPTb1MiK/gJXiDyp9Zb+Fm0uecxxxHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064037;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:
 	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
-	b=sMWLLLpvPqNoEFVvSZV8NyE/UReVpMKhXQAnOCT1PLTI/+ktZqyQxeKZ3hihYupgFuVB
-	 OzdFYRbL6dlZpiYDWh8FN44RrSqGS1Mtknx0ujI/btLLrUqbzJvRpTX7qfJvs+2TV2bZM
-	 15BVLdm6ohfEUmfSztl+ZYHOew1qfUWOSuzGadaOWHeWPsKo+d2RKJARHYk1UUXKl1slN
-	 aDArsyTR0ZkFt2iqYBxZT74kKSXs+IVaVe32j8/4ivSbf6tRRNv6QZvC7jNCiWwgv7B3y
-	 zHXTz2sCSKsfYH9uUp9WxzWHIhv9ExW++vEGwwEOt/4fSDJQAzn5P+UlNQVBCcVfbFw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
+	b=3KJQcxAyoeqcVJ6w26d7Hda8sQBHRFZc+/Lj0clAidWESzWxBAVT1+GXxuW8p7hZmJTw
+	 Id0bW2gWRth+uqd0mT1MnpENRk1wVdZYRTgfi1+BdtWeFdtqkt57zu/4V5DDoSCC5LHd5
+	 jipa3YxWblL6qTJr1klLQetARGHQalLSbglvgp8cB5oXLKjef8xb1P+EDyH2NmS7gMc3S
+	 t+3OrZ03r8rPQjZx6zRMYDCabB5p4zln2KTMbcnJcXGJFsIGpkxCv5/VJT+gpTruG8VGp
+	 GPImBHa/Kq2zJ6rKFE5ssiqisGC7zeHamrvhGV0YQ9jf3kD17+D5eNRqGGI3dn57+yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=canonical.com;
 	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Kcu18XQp;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tA3qD0pg;
 	arc=none smtp.remote-ip=185.125.188.123
 Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D111606A325
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D111606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B8606A325
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272B8606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Kcu18XQp
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tA3qD0pg
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A706B3F60F
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:12 +0000 (UTC)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A58C13F60F
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:27:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797064032;
-	bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=Kcu18XQpo+3vXyZbDDYle5qpwcC9BzHHFTZaDLrmNS0/U+4qrLcgw8EvS4goWx7R+
-	 dxxPQaVIl76aWYGG51wsJ3ctxcl8BsbYbi5tSvlOVosxTbNQ0JBXxJz8vS6Ikbq3YH
-	 XZC27WTWGCvofCn/lMOiGwI4aOlEyfSwoLyGmQAbLwPWuwr7a/5I8F+3Jjxl+1a/To
-	 RYg2yK2I2ii7dfaKCKaQeEYi6YeLPLgz/DR7oOkMMlsytfx5cw97M+38lpo6y+51GZ
-	 f9gGxbdNKAgCLk6iubTo6DQSxMZBTatWDcRC47ip2DmfSn6jmLzxOCV7iJth8uZVmQ
-	 PxYXOoi9bZsiKmNsay3qFqiCjXSWkqq94n+lU8HsjuoGqssDZ4/LA9KG7VTfr+KL2j
-	 WIOHq19Sm1eP3hrYiDOpoqMDUA+ovV/5exJei7+BbfSmhxLRehAyT6ciWwiE9OpKFk
-	 xeHj3PXWrmbpUtpMb1Ac7hfaC4KfPhCS3xCmqclUtlFMYDv++AxEWi1dMz31CtrvD7
-	 wbd97fV9GmZ/CefBPgaTbbhK1D2o8ISFlXRIlDgqFuhK+F78IWZFRTe/fQUljkaHVK
-	 gy6FFnRQW4rxwkZnk/kifeFPOTcZkw/ZrKt9jW+DcHSpGCzrDPQzB2AiBH14+isgNe
-	 wi4vwS+6VatYhYIZauXrjnco=
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so2117627a91.1
-        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 00:27:12 -0800 (PST)
+	s=20251003; t=1797064035;
+	bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version;
+	b=tA3qD0pgKXTnC8B9KOdlnk+IrgTJvIqyr+MgypJ9hcgL09Q9SqT13Zed8r1ROk5W4
+	 jF/XgmJj355wWuMlUH/5oGmYGyuxY2a6J9K3yYCWOB8zYzazOY1oO3RoESpLg1LtkU
+	 H9cchrSOeWmZTz2/PUsgyGVi7iTBxsGzwjsYmEsuV60K4rJPgB+6XS4MM56NAekZav
+	 vjZmTHydplXq9vO3V+fPH+Sy+nfbJe4M/nbmKc8aTa7dJ6BQ9pXFi8cGLptAJE+xXU
+	 KPqRcegT3LQxX5QnpHhYYJQOsA7Jzi3oG4LEGyZzD0PYyxsv+sxkL8Sy+m73QJERtB
+	 sDmdd84DA26NKOZK3l0osxxoa5xelQTNJYpqbxQhH90Bgl5X5yBHCLZYX8kJeUpMWS
+	 PWLciwdRIGNhUywxLKxP5qikp7QxvoZrWfq/+hfJi/cz3ZXxtZqyUaFc1hU5S0dtJ2
+	 C1m9nvGR+2C18RS2Qq7GRc0dTl28g6Miunnc6o/txAjnY1vmuDsP7VxgzgEDE8BW+f
+	 6A2BBKeWU5rIBkb3TUo396pZzO8ILumpa1UtSLf1PMezCuchZjDOMprZ9B9N2L6L15
+	 hH+4Tu7wOENreGBKDzj8GQKojRBg15GYm2Mqm0gve2xXLxlTHI2CGQPmGTNlVrKb9Z
+	 VlneCWbUD0e4Ets/h+b9tNqY=
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2304680a91.2
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 00:27:15 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797064031; x=1797668831;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0OLdXy1BL6RT3S9m5TPz4QiaoGCd+jiPF1bBg8R67ME=;
-        b=Kmy7T1VfMxzo/hI/0fy81AIc8nv1CzDW8zZu07fY2R8uF6M4ol41vKDelSAspGqYcc
-         HDyOmP32tA1xY29gnd9hs4Euy+/3o9T0Wrr80Qh2JAMSTGxi5X/D1O7PDa10fNUIU8q3
-         8Ol6SXgYfKqig0nQGyM3ccKAWSXPGMk4PUCLwOP+nOnXk6XOCtXd141QsG3q3fAuTmlY
-         8szBnuVVOz3wD0JHsbnxMd6H2YMLuz466oNn+OIRYAMukiNszZIb33iWkiRTAX7BJrBq
-         O5NF0PPHwU1oV0ebtNXIrv3bxdRcEUzQeSMt/r9kJ+XGeLRaqJcUMJS7IR1X/jO7ofQs
-         uvNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNDhUQcvuGFLlYHJTse0B8wpcXu6NzunK6EJqMpbMXEEiQRY1YqlPBa2KpEcFavLVBrqFwQS65fes=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZX+F55U4XSmwMoficFBpVcKhJ80PzDbrMT3HnzBhJm2KpHqjP
-	sGx5NvqYxVKZDnrUQOm+JsniS5PCDODacCxIcNyiXUZfY6WpS/ys6AF62R+1iEzHzS0vx75hN6O
-	g5YUhOyVY9DET49E0i4FLbZc7n+ug9peg3v59YlbKUaNF0ksAptQua+U9vjSFBG+R0H+TjdXSt4
-	WhTw==
-X-Gm-Gg: AZFdTZckrJYtJQGPytPnNLWNeG+cigC8VZKmVbE3SCsBAImRV88XiligX+pg5ZWjrL/
-	McSwocCBnFtb/GObixJMt5T0APlgUsBayeRkWCpaNOmQrkLD6YSf2SM6eUiSAkckYrNFF+1M1/t
-	HwPRfxv1F5PliMJmaOxZvV3DXW+FBMUYDNXBW1qhxSkIigMuCddWQT3IqxIG6naiahYogHqmTJG
-	LoE5Gu7Jzg5fUlWvR8mye0p27kKLdhr6cHL2RIEHOCRAYccWXttvBokTTzbT/EOsRGxs3s3Kqlw
-	Hpy8oSM36+uhvcZFv3tEtYPoHq3+Ka9H8UkU2iqWcFRaf6tyA+gohhPsIrsYVTOgxkq2UyFKO6C
-	5e6YRawYSxOedtopFnNTUCaq9PMSsAs5TfIANICmDopjvuQMErZfCsJeyatr3pZwGw4HL3qxY0b
-	gLloeEVPVakNd/xSwIReQ20Vmnddfaig9iAaZrP7mxK7+ja6AgtM6gKYsYIDeYNxM/Fr0=
-X-Received: by 2002:a17:90a:1c97:b0:3b5:dd3e:91a5 with SMTP id 98e67ed59e1d1-3b8ea002e0emr111665a91.33.1797064031084;
-        Sat, 12 Dec 2026 00:27:11 -0800 (PST)
-X-Received: by 2002:a17:90a:1c97:b0:3b5:dd3e:91a5 with SMTP id 98e67ed59e1d1-3b8ea002e0emr111660a91.33.1797064030669;
-        Sat, 12 Dec 2026 00:27:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797064034; x=1797668834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
+        b=gpsOqMs212yQjdbbKoIPRtjBykVM/SFv7dv4aj+42RINvE2gBv2Qzo5VfkKyVKo3lM
+         1k3x0ah1JINsGBX4DAxObFOD9eQKUSKOr3+QpEroMTaBQq8940wuV1laR6Ac7ggk0KE+
+         fSW+VzRqVUNXlq9qc+s39/hJtb/3zdDOBJQaT3MFTMFme768vXNg7AcxCHfsna5dbmY3
+         AQKjIBa88RIk8xoVbj++tpYdy0mxi3WvT8oIcoPBK1lttN4xmBj26biFUJ7sf4dLzaqG
+         VOeBz2ZlF6uoGeiLzlGANkFVWYvA1PKSDwvRpONPKq9mVG/fY1KFc5UAlqWZh7AfpCmk
+         xvBg==
+X-Forwarded-Encrypted: i=1; AL+hErGsAHwypwQH1zga2K7MnnWiVbNZQtV6T9ksS7S85imMDe0uZkei9KMJB6oCaKNLl9T53Xj7kjPoxIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6+3z3YONOJnylsQRYsj49tXolHcxcko4lpGIRcpp5TRbstW4+
+	cFmZ5ghnjaQQRrs0Y2ZS07uOv7afkb8uCVUPoAOM4pKnmBAsAp9B5c9n40BeYPS6X+K4USm3D7t
+	MZ0IzmpnN3U3cdJXCafCTMgxdkbpV56tovPG5UXfjEsz7GiGTxy+8UVuocggc8zFXkrm/MXawdG
+	qRnQ==
+X-Gm-Gg: AZFdTZf/zQh5P4Cw6UxFGQrqY06Wi50u6hASSNwMEw6mJ6A7kz8S4yZbRlz3fS8Os72
+	r3OxBocJLxXO5/bEfM1eS0HbDz/J2sdDDL5pp9jJUGSXjb6WAIO/s0a6ffRfVJW8HHiwnE4BBsA
+	wy/RyAzjR9HGC0y/OQxVhRxD+8cZ8pgxevuUySSMVzwTagvgW3QnTfqQkYXbcUBa+xghTjv2W53
+	o0LcYx2AgdZClPxsWJl74mEtdx5kRUCZqiXmGcGhlPp08Bgi1p3bTD8c0gIgYKTBSDkM2B8pxY5
+	/frtjnKAUAoPnIMgPCpKaFpK9HkPS94FAQbHnAfOhwVmqIHkXhHr9USUk1wwvocVjXo2G/jX/a9
+	nQc75N0LUb9KcajPc5E9IAISjdIymqSDg1awe9C66CrjSijekhGvSeWh0Gdl9tnzP7u5bcGxXzq
+	bV/BCoCBTmhOxqqtgK6+Ewwcqe+8EY+0aLdlBG/lilGgheBiEeWHEcBuIBTjqaHOYu478=
+X-Received: by 2002:a17:90b:17cd:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b8ea027207mr187721a91.53.1797064034083;
+        Sat, 12 Dec 2026 00:27:14 -0800 (PST)
+X-Received: by 2002:a17:90b:17cd:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b8ea027207mr187707a91.53.1797064033663;
+        Sat, 12 Dec 2026 00:27:13 -0800 (PST)
 Received: from resolute-linux.lxd (2001-b011-3808-be6e-a6cc-3bfc-3120-23b9.dynamic-ip6.hinet.net. [2001:b011:3808:be6e:a6cc:3bfc:3120:23b9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm7434131a91.10.2026.12.12.00.27.07
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm7434131a91.10.2026.12.12.00.27.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:27:10 -0800 (PST)
+        Sat, 12 Dec 2026 00:27:13 -0800 (PST)
 From: Aristo Chen <aristo.chen@canonical.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
@@ -97,11 +99,14 @@ Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Amardeep Rai <amardeep.rai@intel.com>,
 	Michal Pecio <michal.pecio@gmail.com>,
 	linux-usb@vger.kernel.org,
-	Aristo Chen <aristo.chen@canonical.com>
-Subject: [PATCH 0/2] usb: core: check the eUSB2 isoc endpoint companion descriptor
-Date: Sat, 12 Dec 2026 08:23:02 +0000
-Message-ID: <20261212082304.238297-1-aristo.chen@canonical.com>
+	Aristo Chen <aristo.chen@canonical.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] usb: core: ignore invalid eUSB2 isoc endpoint companion descriptors
+Date: Sat, 12 Dec 2026 08:23:03 +0000
+Message-ID: <20261212082304.238297-2-aristo.chen@canonical.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212082304.238297-1-aristo.chen@canonical.com>
+References: <20261212082304.238297-1-aristo.chen@canonical.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -113,62 +118,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds the missing checks to the parser of the eUSB2
-isochronous endpoint companion descriptor in USB core.
+A high speed device with bcdUSB 0x0220 can have isochronous IN
+endpoints with a wMaxPacketSize of 0. The real packet size and the
+bytes per interval are then in an eUSB2 isochronous endpoint companion
+descriptor. usb_parse_eusb2_isoc_endpoint_companion() copies the first
+descriptor of that type without checking it.
 
-Patch 1 ignores a companion that is too short or that has a packet
-size of 0. With a packet size of 0, xHCI divides by zero when an
-isochronous URB is queued for the endpoint. This needs a controller
-with the Double Isochronous IN Bandwidth capability.
+The length is not checked. A descriptor with a bLength below 8 is
+still copied as 8 bytes. The copy stays inside the buffer of the
+configuration descriptor, but the values then come from the bytes that
+follow the short descriptor.
 
-Patch 2 limits the two values of the companion. A packet size above
-1024 or a dwBytesPerInterval of 0 is not accepted, and
-dwBytesPerInterval is limited to 6 packets. In mainline I did not find
-a way to write outside a buffer without this patch, so it is not
-marked for stable. It makes USB core treat these values like the ones
-of other endpoints.
+The packet size is not checked either. Once a companion is stored,
+usb_submit_urb() no longer rejects URBs for this endpoint because of
+its packet size of 0, and xHCI takes the packet size from the
+companion. If that is 0 too, xhci_queue_isoc_tx() divides the length
+of each isochronous packet by zero, with the xhci lock held.
 
-Patch 1 does not need patch 2.
+xHCI only accepts such an endpoint if the controller has the Double
+Isochronous IN Bandwidth capability (HCC2_EUSB2_DIC), so only hosts
+with such a controller can be affected.
 
-I do not have the text of the ECN. I took the two upper limits in
-patch 2 from the kernel code: 1024 bytes for a high speed packet and 6
-packets per microframe. Please tell me if the ECN says something else,
-for example about bits 12:11 of wMaxPacketSize in the companion.
+Ignore a companion that is too short or that has a packet size of 0,
+and print a notice. The endpoint is then an ordinary endpoint with a
+packet size of 0, and usb_submit_urb() rejects URBs for it. The other
+alternate settings of the device still work.
 
-I do not have such a device, and no controller with the capability. I
-tested with a KUnit test under User Mode Linux. A small gadget driver
-on dummy_hcd returns hand made descriptors, and the test checks what
-USB core stores and what usb_submit_urb() accepts. With KASAN and
-UBSAN, on mainline commit c7e6e95444f8:
+I do not have such a device or controller. I tested with a KUnit test
+under User Mode Linux that is not part of this patch. A small gadget
+driver on dummy_hcd returns the descriptors of such a device. Without
+this patch, USB core uses a companion with a packet size of 0 and one
+with a bLength of 2, and usb_submit_urb() accepts an isochronous URB
+for the endpoint. With this patch, both are ignored and the URB is
+rejected with -EMSGSIZE. A valid companion is used as before.
 
-  no patch:       1 of 8 cases passes (the valid companion)
-  patch 1 only:   3 of 8 cases pass
-  both patches:   all 8 cases pass, no KASAN or UBSAN report
+dummy_hcd does not use the packet size of the companion, so the test
+does not reach the division. That part comes from reading the xHCI
+code. I do not know if a real controller accepts an endpoint with a
+packet size of 0.
 
-I also built config.o with W=1 for x86_64 and arm64.
+The bug was found by an AI code review. This patch and the test were
+written with an AI coding assistant.
 
-The division in xHCI comes from reading the code. dummy_hcd does not
-use the packet size of the companion, so the test does not reach it.
-I do not know if a real controller accepts an endpoint with a packet
-size of 0.
+Fixes: c749f058b437 ("USB: core: Add eUSB2 descriptor and parsing in USB core")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aristo Chen <aristo.chen@canonical.com>
+---
+ drivers/usb/core/config.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-The test is not part of this series. I can send it on request.
-
-AI tools were used for this series. The missing checks were found by
-an AI code review of USB core. I used an AI coding assistant (Claude
-Code) to write the KUnit test, both patches and their descriptions. A
-second AI tool (GitHub Copilot) reviewed the patches. I have reviewed
-all of it.
-
-Aristo Chen (2):
-  usb: core: ignore invalid eUSB2 isoc endpoint companion descriptors
-  usb: core: limit the values of the eUSB2 isoc endpoint companion
-
- drivers/usb/core/config.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
+index 0e79b7f8a73d..d982b77015ad 100644
+--- a/drivers/usb/core/config.c
++++ b/drivers/usb/core/config.c
+@@ -79,6 +79,12 @@ static void usb_parse_eusb2_isoc_endpoint_companion(struct device *ddev,
+ 
+ 		if (h->bDescriptorType == USB_DT_EUSB2_ISOC_ENDPOINT_COMP) {
+ 			desc = (struct usb_eusb2_isoc_ep_comp_descriptor *)buffer;
++			if (h->bLength < USB_DT_EUSB2_ISOC_EP_COMP_SIZE ||
++			    !le16_to_cpu(desc->wMaxPacketSize)) {
++				dev_notice(ddev, "Invalid eUSB2 isoc ep 0x%X companion for config %d interface %d altsetting %d\n",
++					   ep->desc.bEndpointAddress, cfgno, inum, asnum);
++				return;
++			}
+ 			ep->eusb2_isoc_ep_comp = *desc;
+ 			return;
+ 		}
 -- 
 2.53.0
 
