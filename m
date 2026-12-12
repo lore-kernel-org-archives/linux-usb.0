@@ -1,95 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066991;
-	b=m6sXm2X14AWVmv2+1uYsfW4wjk0gdZBiKzBlVNdQBhVz47/zTQO88x2DkJC7P3HoYiJ6
-	 N2CF364UxlnEcWZl+y+w8q69hR5C9MnJJEw5v3zQpLwBznG96aM+MnphPEovNa2UN//bp
-	 MOyQlclkY+urHALnS6MlV0tMtaYdogP0cP9q+aQ+oBrTUd38zOLOlgTcRADd3/pQs1uzV
-	 9vkOKvO0vdIYWgv8X+85BHRSI7wxV7EXc3LrQ2sTj3MpzWa28ySZmsfaLtJ5bb3MlXWW6
-	 KwZ40sWzKBpvWqsF6B1PNUDo+4uYH9HsFAIVai1+Uej1LCzUx5OJPCX42bbVnlkPiLw==
+	t=1797066993;
+	b=boR+eJkeYgaXXCUEd9VmpuzgjnYCYif/R32K8lV5odsQXSuZ+H+5WzNfjkPGFCRwgiif
+	 NQoQB4A/A06LV1R4nBYiDUvvhPG9IQDUgR9xTvHbm8UsD7vVBPwsqHkiauJYLiAf2uWdE
+	 23hJLqSLFb8pr/R2Vzo6vOUi9ZlMSe6oK2MqWQFM5/F3AbtWeCf8KnLg7sqn78wHL4uTG
+	 FoSpp3I2/uKeCknQ+Cgv/RtzXqHxRy0KhJ87OrrRwT4QHlv0hj4qI1+VmOurA7Chgq12S
+	 tthdEBxweC40Ceq/SwM4A9HKDIUyCDpJdjOJDxVQBTr5f/tKyjZate/nS3ozntbuGng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UdgEAdkiC8h/kEpsAaJ7eyZb5Lc/7MIaReTqkeoBWko=;
-	b=0WQxvTpgSk+tzwxRCaLVBiJs5+/roGUTf9KHrxwckepesi/8esLTmZA9GiTLASH2EPu8
-	 OYBwxmXUgX6jO+Ym7L2mlIDeU+bdlsLDdUHyaeCRcqk2KVr6RCNgiTLb0MxuDuQqcu6u0
-	 q71Mu06feXkt5UiR3T4h11zjxkxnKT3Fj4A2tDO7M5WZi5GfjYsXn6nnrCINHfHN1yeYf
-	 ceKa+2y+3+6E0vI8M400upL236iASyNx5R6wkWJp/9N+zfSJbugXtfXYwMmHk24LmA340
-	 6YkyA3z7Xs11dWCgQMS64XDMh+vihY4DkoKq2/YN0x1riqX7t+andyTevM1IlowFYCA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+	b=MmKgkRJpexTUi3kRA4ZxlS/UZ1GCaysD2DrOVb33kGrIg/hFjHD11wlE0yCKX4AR26UI
+	 usFf0l6p4OLYTAT87/5U5b0baqszdq5f6BikQ3T8E/rcOuLTuKlSAHmT83Z3hfVvAjKO7
+	 K5kLpwzNBVDIrdZFLVRbDqDt7iEi6KD0U1DUY6vG+0EgXH5J5zgFxVq4A/25mX95mFLRa
+	 pQdWiwZZsAT83dbTXV6EM8r+RbJ2OY9d5R2NCxjbwMBD6bi/W7Lnj5QANl6iq665yHHzv
+	 8jb6kSj0DngPUAVD39UzHGOqG8ak1hB+Y0+rcJq2+9nsRme6qOkm/SSyPdESRk4cd9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOwbRdwZ;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994EF606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994EF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96C1606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96C1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOwbRdwZ
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1119507a91.1
-        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 01:16:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LEAVw12w
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-923e49b8d97so8886306d6.3
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 01:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066990; x=1797671790; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UdgEAdkiC8h/kEpsAaJ7eyZb5Lc/7MIaReTqkeoBWko=;
-        b=OOwbRdwZYSw0pFr5Qx2LOY8K0oigpO8VJ5+M0bzFWY0J9plB2FLrQ8HGuA+iKVn2As
-         XYIRS2Kbztj9SRld+2TakRlpOj3iy8miBs4wks9WOAYDpw9jF+3lzE14zfXbj+W9MA6K
-         XtjOvXOMCg9uj1uAy3TTjWqF2CRVRNpNFNj+AIYisblA7SmFCtgfQNSC+qnMv7G+oV+8
-         r9hjMl3zx7ZAFB6q7zCKc69EwJwExFbsuqgEC1pS9oiAooDykQFo2RfzLkRu5siy9bAb
-         rwURhjhhnXOuAjOGFrmzxvYuBW/j5TtF6+cnoRpgsvGiG0F8T5nGWVd8EGwOchnhVLt6
-         /5iA==
+        d=gmail.com; s=20260707; t=1797066992; x=1797671792; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+        b=LEAVw12wPOS86TF2cAneWm5aliF8MjUoqlglH2EGzBzwt9GixhWjnOYDQdSnpM60e0
+         yLdhrADFQ1sVMWrvljSAibtt2oimV/attvV8ydjbKqg4gARCw5C0FAVfeaUUGyVrvYAY
+         UeGzGSKwDR2Qcjl2/x1i02z5Fd5K/xvp5RFAxbg9iPAnbpXs42kp7KDwSkY3f0wv9mc8
+         IgOQ6F4r/9gXVpw0sND032BloIAFwQ+/iOr33e5ttUOMT2tyAnHXADzo/MNpkhQ9kBQP
+         6YqBMWAmDA89z+dCzszBrximHGbN4JwXRCZ9xymDz0yO+uqIurfwLBb0IA5CczLSW2Aj
+         9sNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066990; x=1797671790;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UdgEAdkiC8h/kEpsAaJ7eyZb5Lc/7MIaReTqkeoBWko=;
-        b=pOEv6dGW2CUqbBZyC7mdJDJ5sHkJlsdA/Qrs7scO7zD6u2WKL7dr6ruWSVesjJ5hSJ
-         NGEe9CqAnjsv3pX8iXywMhJYJ/Znt+iuhB2zFq48GFxupMolNBsOc0DP7MSGIwmfzpjF
-         1afjXdrB/A8PKk11t+YfRftzjmlIcqBHKibqBRsUErEW/9XNCjmmxtqiAHdMol5NbVcj
-         fBu24zC9vTG5F3zkDh32iJi+AfUdms36Wnak0eJQgNFBH0nj2r3sJXstRnCMBIHPoUaf
-         7VQ2OZy7Lqv9Dm8yJbJcI2AD51G8JjAqYyqlzsY6oyjrmPqdMzxjLQKXOTySRu6wX+g0
-         3BEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEH/xe20GGg97m1rJRwx6qS0zNoksCuIcM3+Oi13S425rHIxD3yFR7bAOtR8uYLW9PIG1ewoueq+0c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ4CcmcJ0NWfzXU8LNTH9ejhHaatPGcoJzTu4jPfRFZjX862iQ
-	7HmRtSX+zQoEZA/Z74kAYvsOJosunJDnMzGe9iS7rFySua5zYPVHgClX
-X-Gm-Gg: AZFdTZes1U+Kwr0B88rckirA4LvZkSyxfZeBJ5/UgnND47YoGrOImIjrFSnp742SkHC
-	7ioyHh7mPyzvVB1fMA42ux8LQRQ9w2/U1ow2ayhlOk49Gj6OitzQPgv1oUXlr1TRRMGWbwm4ntW
-	ea49W2w6zuhOXi+4VSyw4cv4o5EJJSwhKWoYhcrek09ymnJAvhq+BpLQdP+uc22p36EP1t3i9C/
-	dkoHQMyCCNR6jhcOIF8NBdpnyYNiS+sKmHTIViOKltoKpmS3Y36GdonulvY26QZ9wtcA+GTG5UX
-	6BDVcq3sNQSNA0bUr/PvzBEYO50ybiqT3mP7b3XzeSKl+5p1cPeJu+jdGD9Yz227RFCImv5LeoO
-	nMP+UPvB2rDQA5t/iKyz33GHFQ2L3Cz+7ehALjWRiAOHnE29yWrLDM59wCjy67UIbxuwFgNzWUA
-	2UYkoMrAfsJ58quIF4MzI9a52lPzZtR4E6FhsABcaOa6+3es29b50UZihQwd9RG+t0CfCRppoPM
-	2R1lkf+NQOMX3+yHZBgz9H5jjvU+7+9v0CJ3lbr8uS4jHNSnEVpic+bddex8fJ4nDFHZs2byWar
-	1X12qjtn4QDTGTZ6DTF2Jc5DBcH5cy5jew==
-X-Received: by 2002:a17:90b:5404:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b8e9fe1615mr209344a91.19.1797066989731;
-        Sat, 12 Dec 2026 01:16:29 -0800 (PST)
-Received: from localhost ([38.207.137.96])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf003da1sm7749197a91.6.2026.12.12.01.16.27
+        d=1e100.net; s=20260707; t=1797066992; x=1797671792;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qjTd8QLKJvmZLfTLj+p7pWXgdZ8m49gmLSWjanSngqg=;
+        b=CL6HxzUaht5bCogiEzJfmapKicpiceO++E8I6fou3Xi/bSC5TWjHh8sdpihcixRe2P
+         rTLR5ivFWMww7lS+P+Tfx07m55WXZqfp4mv66zy4JFx5K3XlXd8HCVQBNZCC6f1xfsEO
+         oCipaihD3oD1kGoAPAjxUNT3D/+olduMNTF12A8fmQYOgqOucqeRbxO69QnZFx10KUZG
+         TmFv4BNgzGpGmA8pMRXe51NMpz5gAF05YdoRP2ptJsrnhPnwQmySW/3yCmLQ0GSOk12s
+         gHKhlh3POIRiZblQppsu61br4ePX86d7fUgqqI6P7c4JIqej2GbLMv9WPGKLnlbq9gXS
+         pOqg==
+X-Forwarded-Encrypted: i=1; AL+hErHocbJaKXwdVofG+pSL74sK1h+7SHFpSZ0os/H1LBFiNMbyEFCSu+jyMjWo/+ogNv62akmwxVQYd8A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9Ko6iSewmCS5hKFWWyvN8QoQylrzOQ6Fp6OWxh71j6CDvB/WG
+	GXSUV8BdPAzZpAkKqIjieq2kBm0uXdAvSYaP9emE3+cpOuyaDgA8Lar3
+X-Gm-Gg: AZFdTZcJqJMUNJ3K8wRiIe8M6eEJau/APCbFob4MsE7+Peq300Jx2dNeQekc2uBIESD
+	a6VJdId1S1kHJCTFfwqOjBTeNnPWMSL9yR0M4GLmZR+yacu9uUd+p8DnO6//BGrVa/vx9s/GKT1
+	UjkGqxQjT40DeLX99h28WOl90bfU98B4CCnOwcetGa+LjHxhOnBoFd+eEcHrTHEhqoLuAoetGuv
+	kw20sQpUj94kzhSLo3G1gG+d706rAa33SpFQXAl0rvv/SVEnJM3pg93XgE1eipoBuaF2VzaCjBJ
+	OBjriyko+DrSO3vZ3R5IqEFWYfiw9qQxwUPilLyzKdKhwvC2RdwuoTN8FqPQD+UHX0rFICRHU6T
+	vNG/Ebgy87T2+jfNLFR+YCH1d18XgTJMYka57QPYZ4OcmJLV5g1nSd+XZRqU9A8UuxECCWWOxl3
+	97HKfiGGbcOpmsNDBFfFMIm8lEiTJxELUsZKZB9HZoNDIYTKXDnJReDlLO/EIn0MsHdnL9nlSle
+	zLrXCQXvoN0xmyM0pYB2P9wOc0bwUnO0dWhu7lpixVxYs3HatBM7p8FqobOvb113/+GcFpskq7s
+	KHPbYH9F48ZJaPsFjpaOVnXzP0lndyW0RTN4x/LDuA9QuGzSzhiShsy+iXw/41sGA4M0pwiajSs
+	bCvjOAiP8s8A=
+X-Received: by 2002:a05:6214:258c:b0:921:6ddf:1019 with SMTP id 6a1803df08f44-923f5e734c9mr22524456d6.49.1797066991959;
+        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
+Received: from mango-teamkim.. ([129.170.41.73])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f11cc0sm41236436d6.39.2026.12.12.01.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:16:28 -0800 (PST)
-From: Xuntao Chi <chotaotao1qaz2wsx@gmail.com>
-To: stern@rowland.harvard.edu
-Cc: Xuntao Chi <chotaotao1qaz2wsx@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Sat, 12 Dec 2026 01:16:31 -0800 (PST)
+From: pip-izony <eeodqql09@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andrei Kuchynski <akuchynski@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	Johan Hovold <johan@kernel.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>,
+	Jacob Riff <jacob@riff.dk>,
+	Prashant Malani <pmalani@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
+	Seungjin Bae <eeodqql09@gmail.com>,
 	linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net
-Subject: [PATCH] usb-storage: add MAX_SECTORS_64 quirk for 14cd:1212
-Date: Sat, 12 Dec 2026 17:15:55 +0800
-Message-ID: <20261212091555.3560839-1-chotaotao1qaz2wsx@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
+Date: Sat, 12 Dec 2026 04:14:25 -0500
+Message-ID: <20261212091424.300357-2-eeodqql09@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b090f730-655b-4496-a955-c537fd7f544a@rowland.harvard.edu>
-References: <b090f730-655b-4496-a955-c537fd7f544a@rowland.harvard.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,54 +109,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The 14cd:1212 microSD reader can return data from the wrong LBA when a
-READ(10) larger than 64 KiB is followed by a read starting 64 KiB beyond
-the previous read's end. The BOT command completes successfully, but the
-data begins at the previous read's end, 64 KiB before the requested LBA.
+From: Seungjin Bae <eeodqql09@gmail.com>
 
-Add US_FL_MAX_SECTORS_64 for bcdDevice 1.00. This limits requests to
-64 sectors (32 KiB), below the large-read trigger.
+ucsi_register_port() derives the data role capability of a connector only
+from the Operation Mode field of GET_CONNECTOR_CAPABILITY. It reports
+TYPEC_PORT_DRD only when the DRP bit is set, and reports TYPEC_PORT_DFP or
+TYPEC_PORT_UFP for an Rp only or Rd only connector.
 
-The problem was reproduced on three physically separate readers from
-two OEMs, on ARM64 and x86_64 hosts. Direct libusb BOT READ(10) tests
-reproduced it, while the same card and command sequence passed with a
-different reader.
+However, the data role swap capability does not depend on the DRP mode.
+UCSI 3.2 Table 6-17 says the Swap to DFP and Swap to UFP bits are "valid
+only when the operation mode is DRP or Rp only or Rd only", while the Swap
+to SRC and Swap to SNK bits are "valid only when the operation mode is
+DRP". USB PD 3.1 Version 1.7 Section 6.3.9 also says that "DFPs and UFPs
+May have the capability to perform a Data Role Swap", and that the Rp/Rd
+resistors do not change during the swap.
 
-On an Amlogic G12A ARM64 host running 6.18.54,
-usb-storage.quirks=14cd:1212:m set max_hw_sectors_kb and max_sectors_kb
-to 32 without manual queue settings. Buffered and O_DIRECT reads of the
-previously affected files matched known-good hashes before. A SCSI trace
-sample confirmed that no READ(10) or WRITE(10) exceeded 64 sectors.
+As a result, an Rp only connector that reports Swap to UFP, or an Rd only
+connector that reports Swap to DFP, is registered with a fixed data role.
+data_role_store() in the typec class then returns -EOPNOTSUPP before
+calling ucsi_dr_swap(), because cap->data is not TYPEC_PORT_DRD.
 
-Reported-by: Xuntao Chi <chotaotao1qaz2wsx@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/34f2ac0a-04d0-41cf-a2a4-11a93c7c9b91@gmail.com/
-Link: https://lore.kernel.org/linux-usb/b090f730-655b-4496-a955-c537fd7f544a@rowland.harvard.edu/
-Signed-off-by: Xuntao Chi <chotaotao1qaz2wsx@gmail.com>
+Report TYPEC_PORT_DRD for an Rp only connector that reports Swap to UFP,
+and for an Rd only connector that reports Swap to DFP. These bits are only
+defined since UCSI 1.1, so check the UCSI version before reading them.
+The power role capability is not changed.
+
+Fixes: ceeb162500c3 ("usb: typec: Separate the definitions for data and power roles")
+Assisted-by: LLM
+Signed-off-by: Seungjin Bae <eeodqql09@gmail.com>
 ---
- drivers/usb/storage/unusual_devs.h | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ v1 -> v2:
+ - Use the UCSI_CONCAP_SWAP_TO_{DFP,UFP}_V1_1 field names, which
+   fixes the build error reported by the kernel test robot.
+ - Read the Swap to DFP/UFP bits only when ucsi->version >= UCSI_VERSION_1_1,
+   to avoid the warning on UCSI 1.0 controllers.
+ - Change the Fixes tag to the commit that introduced the cap->data logic.
 
-diff --git a/drivers/usb/storage/unusual_devs.h b/drivers/usb/storage/unusual_devs.h
-index 492b5f050..309ab85ea 100644
---- a/drivers/usb/storage/unusual_devs.h
-+++ b/drivers/usb/storage/unusual_devs.h
-@@ -2182,6 +2182,16 @@ UNUSUAL_DEV(  0x13fe, 0x3600, 0x0100, 0x0100,
- 		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
- 		US_FL_BULK_IGNORE_TAG ),
+ I found this by static analysis and have not observed it on hardware.
+ Section 6.5.9 of UCSI 3.2 says "If the operation mode is DRP, bit 2 will
+ denote whether connector will accept any data role swaps that may be
+ initiated by the port partner", which conflicts with Table 6-17. I have
+ reported this to the USB-IF.
+
+ drivers/usb/typec/ucsi/ucsi.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..464c4dba2303 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1861,12 +1861,19 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	if (ret < 0)
+ 		goto out_unlock;
  
-+/*
-+ * Reported by Xuntao Chi <chotaotao1qaz2wsx@gmail.com>
-+ * Large reads can make subsequent reads return data from the wrong LBA.
-+ */
-+UNUSUAL_DEV(0x14cd, 0x1212, 0x0100, 0x0100,
-+		"Super Top",
-+		"microSD card reader",
-+		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
-+		US_FL_MAX_SECTORS_64),
-+
- /* Reported by Francesco Foresti <frafore@tiscali.it> */
- UNUSUAL_DEV(  0x14cd, 0x6600, 0x0201, 0x0201,
- 		"Super Top",
+-	if (UCSI_CONCAP(con, OPMODE_DRP))
++	if (UCSI_CONCAP(con, OPMODE_DRP)) {
+ 		cap->data = TYPEC_PORT_DRD;
+-	else if (UCSI_CONCAP(con, OPMODE_DFP))
++	} else if (UCSI_CONCAP(con, OPMODE_DFP)) {
+ 		cap->data = TYPEC_PORT_DFP;
+-	else if (UCSI_CONCAP(con, OPMODE_UFP))
++		if (ucsi->version >= UCSI_VERSION_1_1 &&
++		    UCSI_CONCAP(con, SWAP_TO_UFP_V1_1))
++			cap->data = TYPEC_PORT_DRD;
++	} else if (UCSI_CONCAP(con, OPMODE_UFP)) {
+ 		cap->data = TYPEC_PORT_UFP;
++		if (ucsi->version >= UCSI_VERSION_1_1 &&
++		    UCSI_CONCAP(con, SWAP_TO_DFP_V1_1))
++			cap->data = TYPEC_PORT_DRD;
++	}
+ 
+ 	if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
+ 		cap->type = TYPEC_PORT_DRP;
 -- 
 2.43.0
 
