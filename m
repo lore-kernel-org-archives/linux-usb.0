@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797086480;
-	b=SY8fYL6TlcVQ+DghundaDLX5P3uESGxiypHSKHNPeU6CEbRNu3AIZFnEg/Q9zCYFi22X
-	 E+B4TKeTseAd4WRPnfd03zvKvUIgKkXtcx4wzBEGeS/ULbds7ysb7r1sJ0aO72sdeszEF
-	 LbnMWvjcAYZinNqzlJg4795wbjZ3uMfB0uK85rzVivnYkxx7o12ee9K5ysbAJ0Fi7DdrG
-	 +teuLmqNm0CO7B9O2Vej0FWZTy3o493ewj4wVlu6cjPLbf9ecLgXsZogY7SGI7XwXJpqM
-	 sT8oziOZ2MwB84oeX3hmOkBSP2iSYeWc36qoKFmLgHyoJ+2cpkAIOb3DI0srFAoFxXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YP1uA3NZBS7SyTaiMgm2z7SRq37HhPUF7TJxkJyIyfQ=;
-	b=xj3DPKH2whjQbtSQUo6WzyE+vOE8jv4GH3iRRXgGdX5rgMASZP9bRoYei9lL5mys6790
-	 6Mza/YZ5V7cqx25bGn1tcUhKdhieUJ4DwECICpx4dEHmNnAndbdQBQYrQqfc8e6E73LbU
-	 4tMkLex0jcJX7fCWUN1HrywTAeBNoyakm8HF2ZkHvvXLkIR1a/vTgF15rdyb3As1OCOi2
-	 h62jLN/mA1UVqKXl/C4yKTNPFKxDnL2s2btzwJCTHFt2NpyiGOtnRF+DPEEI41sQiQjVF
-	 30qMxZ8rln6NYnaqFjJqCuVpxiHyWBQY7kT70vD8Qxqgvbxz1V+3ACdpD3wUHBWknmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtH9VdeY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BEA606A699;
-	Sat, 12 Dec 2026 14:41:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtH9VdeY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797086480;
-	b=u5LDDwBRj4FZILFraesy8SljKphlPdInEi3vZGple9PXmXTXsSr6UJ4wRHTXfoGr1sF6
-	 2b+MpKVvFmrTZtJZePdFp1OvuDhguFI9UTL4UNq4TXNmiOX+nLKuu829eAEvhin8HOGc3
-	 YsVd7WLrZEneCqpoKP6GXikbx8/woRQZCFPRz149E1/5Ol3MAvhB9QLzYTYwasv7eyj68
-	 DBQhkPKZlxVyFwq7LvKkRgETR3Sh7zNIzoaYXpK5eg8jDz/k5Qwqynbz9emnXxBQpQ4VT
-	 wrKme98jTFuiztAPvoohOTiHBcl8IHiXUMjX63zXF0WD9cugGIk7+VAVgkyYC/CbcDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797086480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YP1uA3NZBS7SyTaiMgm2z7SRq37HhPUF7TJxkJyIyfQ=;
-	b=sF9us9aHF7TJWToa/aua5PzZKwTHEBPYAa/omZk2uQKm0TN7VG8vNQaCyigxnk1ASLjU
-	 2U3VhZxB0SaFa7jROxEpLll9QD43WRejVR69TliFuFd1Mcq+ggbL6ZlvT8H2XHkSYhmlx
-	 2DPEBuhd9eT1kjAJNX07IWwblW7ZlPsG6zYqM9gUfhGiVyjr3AZ3vDeFmd/ss+9rA82Hl
-	 zBGFqrOF92YqmQPMcgn1XoEsbrWrjD0CaGicA6o2s2Um4pmvToc8KfWyJS2MYAlTFnNLu
-	 hWxxLpqQn0aq05BhqGvqY20zA7qSWs43qgYUw6rO+qlkldxXI7mOkvHJUrrRjkkikIg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797087330;
+	b=vyPGPa0RqYHIf+P0j474Xti9m3cVzRWZxfkKkFqSqk/ImbBMrF5/dGmicNdBfGlV2ZDD
+	 qgADL6yKoOAfc8K6hFPZhwXb/oj87ijDcSr7QBnl1N4pxDctrJW3kpZzd7yK7s0Df8P1Z
+	 HI0e7//+LOyuqHn5IRLTrAcZp4cF1mxprpCQniaBWMTEYXi615urZz5XYk25sfXPVm+2e
+	 PaLo+RbrymYNA1iEUsb5g8sHNvQ8t+GkUjyzso46ErLNauTtpQGwMcNbbZRPugT+iQSAR
+	 zPMmmAodxzdFj0PSHMqT7VajZo0cyWcTa2U87s8n0EcAsYdc7erq2qK8TR/JJuNiMzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087330;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=3sYafN2Yn5G0AUGt3HVLS+n+IEw5gSIx8DcICtfBQJ0=;
+	b=IWbFBZkxCxhHewy/2wbYiYPMXeUNOIsAl7i7ZoBqkDIlJlkC/ZbuN0id1QO1s8U+4hzc
+	 Z4uo7TaRzoS2wzAJftSaTTNXroNSg6TXZ/SLIlkJITd+Rbty8tafYVrLGsidZv84iEFwT
+	 9nxiiifRUmTGDJAH7ntWOUr2/byQp9QAdhDKGPpW4bR5Dv5bZpZbr1ltVj/tv685F8mSG
+	 tIir//dGrkxvfK+g+a6zmS264tLUgE1A+pmmSkq7mrZX4at8lt8pT4ibuYdOUmxaFVDAB
+	 OU/UpQJn6hGfbgWthDodsrHwnOkEPQoqEJTblxciPlmGFc8Z7FPGqXpnA/vLnVBodKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=delta4.net;
+	spf=pass smtp.mailfrom=delta4.net;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=qzS7nLG7;
+	arc=none smtp.remote-ip=193.26.158.167
+Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1981F01567;
-	Sat, 12 Dec 2026 14:41:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086480;
-	bh=YP1uA3NZBS7SyTaiMgm2z7SRq37HhPUF7TJxkJyIyfQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CtH9VdeYWpLF3cbrx6c3MtgCXmzYbnYHCtL0C5TLmzlgT1IXou0KwkvhnHOz5jlDU
-	 vL8tc/kXJoqrCQAQNw+9bNOfBKzDXhzidxR9IKWzxEcSBoQzv2LmMP9u0zxjtLNxk3
-	 lEo9gBRpaT1tC7p0AS0GFPy+suii3VxH9UXSkPJage3m0fTZ4aPaQviUOELbHjLus+
-	 hkMWTzoCPf2bWfCAOwOqc6cfuULlY4Xvrfq5blFxAEMWypm/sXn1TuAJqwN6178jAR
-	 n8jUn0gTtYF09F6azJFzjJPb1je5cTrnXfH7Y6xTSWp+lYI/pcrXAr4gnCpsCUwYFG
-	 31+RbayB6sXKg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A933652F29;
-	Sat, 12 Dec 2026 14:41:18 +0000 (UTC)
-From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:41:20 +0900
-Subject: [PATCH v11 6/6] usb: gadget: gadgetfs: avoid writing through the
- const setup pointer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4121606A686
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 14:55:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4121606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=qzS7nLG7
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9BD5161C58;
+	Sat, 12 Dec 2026 15:55:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
+	t=1797087326; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
+	bh=3sYafN2Yn5G0AUGt3HVLS+n+IEw5gSIx8DcICtfBQJ0=;
+	b=qzS7nLG7YhdJbjGq4MvMtSCMTxT3h9hssh+HEv7CtOmDqzJ9H13bWwCuLSEqhQpHmwM27R
+	QloL0UtPAh4ZZJ0h9MzZ1u4CgCB3ui1A6Msw9ZqHzTjsPlWNULzAhq3Dn8erejbwVTNLHW
+	ccTbT1q94wl8+r5FsDGmXbiXJRR98zTdt3tROS30CA0/P1S/h5MJJKCWdvpJKgjusoYOFM
+	oTn2uec6QnVe86yRCe2MES19Nu+4PiUVyXYGLaBWIgizikL21ObiAgK/478M1Q9G3CGLBF
+	q5dldOGiSD5ejGyHIIRhyJvlCv5x46EDAY/C6ki9T4RHWm43V5+g71DIlSduDA==
+Message-ID: <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+Date: Sat, 12 Dec 2026 15:55:22 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,73 +56,92 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-gadgetfs-ep0-v11-6-a3b194680dd5@gmail.com>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
-In-Reply-To: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797086475; l=1664;
- i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
- h=from:subject:message-id;
- bh=mkBNBHMwG9WR9oPjOOxY8ztbSJ7e6aHYHyW1bESJsEA=;
- b=tw1m0Yo29RtAts2+l4eedykKib2ODiIGL44LrLWp/2+K6NaD5eo8I+RgdCEmLT3FOekbRnEkw
- W3H24Z5x+BRDgF/82WDSiraf3k5UUrPi4Rl7FKUapm7QR3Q08fIYRq8
-X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
- pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
-X-Endpoint-Received: by B4 Relay for
- kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
-X-Original-From: Jing Lin <kayano050408@gmail.com>
-Reply-To: kayano050408@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Mario Limonciello <superm1@kernel.org>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
+Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
+ gregkh@linuxfoundation.org
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+Content-Language: en-US
+From: Philipp Plocke <philipp.plocke@delta4.net>
+Autocrypt: addr=philipp.plocke@delta4.net; keydata=
+ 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
+ u3N7n07B
+In-Reply-To: <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Jing Lin <kayano050408@gmail.com>
+Hi Mario,
 
-gadgetfs_setup() receives the setup packet as const, but clamps an
-oversized control-IN request by casting away the constness and writing
-the truncated length back into the caller's wLength field.
+thanks for the patch. I tested it on top of v7.4-rc6 on the affected
+machine (ASUS TUF GAMING B550-PLUS, the board mentioned in your commit
+message). Unfortunately it does not help here:
 
-The setup() callback has no business modifying the setup packet, and
-ctrl->wLength is only used afterwards when initializing event->u.setup.
-Store the clamped w_length into event->u.setup.wLength directly instead.
+   Run  Action    Result                        Reset reason
+   ---  --------  ----------------------------  ------------
+   M1   poweroff  resets and boots again        0x00200800
+   M2   poweroff  resets and boots again        0x00200800
+   M3   reboot    normal reboot                 0x00080800
 
-Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-Signed-off-by: Jing Lin <kayano050408@gmail.com>
----
- drivers/usb/gadget/legacy/inode.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+(0x00200800 = "ACPI power state transition occurred",
+  0x00080800 = "software wrote 0x6 to reset control register 0xCF9")
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index e0657b395..54de44388 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -1664,10 +1664,6 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 
- 	if (w_length > RBUF_SIZE) {
- 		if (ctrl->bRequestType & USB_DIR_IN) {
--			/* Cast away the const, we are going to overwrite on purpose. */
--			__le16 *temp = (__le16 *)&ctrl->wLength;
--
--			*temp = cpu_to_le16(RBUF_SIZE);
- 			w_length = RBUF_SIZE;
- 		} else {
- 			return value;
-@@ -1823,6 +1819,8 @@ gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
- 			/* state changes when reader collects event */
- 			event = next_event (dev, GADGETFS_SETUP);
- 			event->u.setup = *ctrl;
-+			/* Report the length we can actually handle */
-+			event->u.setup.wLength = cpu_to_le16(w_length);
- 			ep0_readable (dev);
- 			/*
- 			 * Return USB_GADGET_DELAYED_STATUS as a workaround to
+Boot and USB are fine with the patch: all three xHCI controllers
+(01:00.0, 06:00.3, 06:00.4) come up and all USB devices are present.
 
--- 
-Git-155)
+So the result is the same as with plain v7.4-rc6. Reverting the 6.12.y
+backport 1ea683080998 on top of 6.12.120 did fix it here (two clean
+power-offs, see my first report), and so does unbinding only the
+chipset controller 0000:01:00.0 before poweroff.
 
+I can test a revert of 555040535119 on top of v7.4-rc6, or any other
+patch or debug build, if that helps.
 
+Thanks,
+Philipp
