@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100711;
-	b=RkuijZpFZyKm06grxBIiwUTz0lv9IsX0Ua66esW/cYxRKd6jgsQ7vdr+aYtKdVWThUKp
-	 UiCgWQGgpGHRcGgSkvnwSY/NVPfsHpBKaqXzltf1gDECIfBjo5ysemm3tD6qkORnkzbaa
-	 TTQQ3EtSFQ2p3cQ07sfjQn0LiMJrnBJeleG4914QsfarQqQsb+gzX6ou/EK8uPBBFcT5n
-	 s+Mkl6LmHOPcncL/pBzms8VBCauzQ93RejMU/pBsdKHk8RQOQWx0zrcIZzOpU9EuZp2MC
-	 5hTeQ7gmoeeZxKhUZa17fAmVZITvTd05tbIHjkopiEjnCzTzZILtWDqICru1l/0PbzA==
+	t=1797101307;
+	b=B94fJQ6p43tJlsCHRd0qCqyPJ/Ze3UV2hyLhlCGYOYDyuZh82aBxbr0o99idrx446pUw
+	 LNa5Gt+7aGNzrREXGCEOoeDujtOJEPz772Mf3Rb8AXQs7cja4+jGyFNVMlUD5iirQ87sF
+	 8GCtTMh29ahu8Sz1ORCvPQCZpNjHDvm9t3zgNoBWse5tgMJdWJPzkz5s2iGlub/Y38/30
+	 WOyUK01wLmY2+FEmWVfe0CjwSqHPJBPpLE+bPp4rGQlqJPxGKeP2MsblMdvqw5IhpGRTt
+	 jofXpCNXRSipR28AUrQW+gkP7++Ot5TtdA2aLWhdat89O/IOSDK/Se6+ITDi1hJ6CEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100711;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vdJjvlplRSq1XavHqtz5kjlAVZVCtrmgN1AN11pfzNk=;
-	b=Cq1XirsI2NglvW+FyLEBv0n3L69AGP2agkDI5HGxu+IkTPZsu14GMvqSQAkKIt5KqIhl
-	 kzMknJwF8EYvexuRlghZcvNMHUTVyIVJeijazsbwXUqL0MXE9irfoTBzj/dmqSfcntIcU
-	 huDNSMnFldY4zgJ6LWuluRNS3I2S/B8QpPixFt30ZVsajlbyC6ZFcnj8RNF9cbodk7QNp
-	 qXKniGfsIpAvAH/ZdrOOSgi0z6PasFbnWY8Y0duEML0kAvtgsLFcO+a5RN/tcjbCJsFI+
-	 pDuziVPtEPp2yiNePJD2V+9CbpCcDqTSvYZvfm96GsAIn1CBFygaKWJvC0B0dx0RCRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101307;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=joi8t+69Dt/6JJOg1p4S3lRGwRM7sDikIO52vMV+dO0=;
+	b=o1eRqc8ClFldQ9KGd4up1YKn1Zx11nJ/xfQGhQ3rk+28njq0V50f2YTOeMx849cyvW5K
+	 sBg69aatI+RkjXO4UWiuSWYZrltRZmkC+Igzgt/UbrMRcxNShgXElBAYrnVQ87Avl2Xe1
+	 FWYxH7aCa4puf43Ia2+bEP6m7+A8vpgIOWJf8Me2GlS0Uqnr5S1OF7SCiKWnEs3UDXCGB
+	 i3Z9fXJDZrBU6PLqdzT1HOjAQMQ0+uSarn9Z0bQl2CcVwO7ARdmWU9f79bYqGZKrYGJA8
+	 +enzZ9WePhviZAQmPbjifhDTTz9wJsq/S5KsOsn7fPg0lTqlYTUa74Y6Aie8QUOnGog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Haf4BgCA;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IT1/umDY";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A51606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 18:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E76606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 18:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Haf4BgCA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797100708; x=1797359908;
-	bh=vdJjvlplRSq1XavHqtz5kjlAVZVCtrmgN1AN11pfzNk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Haf4BgCAEe3klvs6/JjmJs9UPAu+kvXxejp+cG0R0vR/fbCpG2a9FsxWhV8WIjkST
-	 rSCtqMGHTSejBD/IT8pjS13ik8EMecEN2V+/mmaJOKOV57LdA1WPfS8zk/QjyCHilU
-	 ewJnE2T11iI/jZzpwvAxBK6B3+kXDwUIsEfuyc2cOxoABUWCHkmhyVu0VIFa95c/7C
-	 vIBCUhFyQEKb6Irr8zrzPNcNYtj21xmPvP1JglzZmRRhBDMXIcyOprFdfmyLzji8fK
-	 moM7URfbcuL5EBCDjKnAvQMGLzwURttPsqJKyNkDJfprlYsXe/uK/E6dvKXYbj44Nm
-	 Z3wGUyBe5/VQg==
-Date: Sat, 12 Dec 2026 10:28:05 +0000
-To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Hongren Zheng <i@zenithal.me>, Suwan Kim <suwan.kim027@gmail.com>, Anirudh Rayabharam <mail@anirudhrb.com>, linux-usb@vger.kernel.org
-Subject: [RFC PATCH 4/4] usbip: vhci_hcd: give back unlinked URBs that were never sent
-Message-ID: <179707125195.2941208.5144445708645206790@proton.me>
-In-Reply-To: <179707125195.2941208.7396187423049414477@proton.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IT1/umDY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0C31F00936;
+	Sat, 12 Dec 2026 18:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797101307;
+	bh=joi8t+69Dt/6JJOg1p4S3lRGwRM7sDikIO52vMV+dO0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IT1/umDYfcs1Wy18txtpFP5dFJUPA7mahZvevlGHa1ydNgPJ+NIQ4HiSZ0rgZX2k6
+	 cYdPYQ0mV0ayO4juYniZV5uNnEM8FN1mq1xST7jmLVCZfd+jzvOl67C6CGFlaezshu
+	 RIqB8cvgBLKiIwqews7+9d3doiQMizE3lLmveRrUaJ1EjVwzv0rIYsiu6Nb2K3YS1m
+	 sTRQ1z6gUSvYIjd+o5PSlNNs3edJf9dGikZ+MWjnKPv0JZTEDzhO1xfDJf9yU+zjNa
+	 joOcrRLf1BVaLPB1MPj0SGAOodmDGyd9Exvz7jCPELcCt1XSlFGxXacfhyFKNpihEf
+	 Q8Kc+p/uNI3ig==
+Message-ID: <sashiko-outbox-265920@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 3/4] usbip: stub_rx: clear the URB array on
+ allocation failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: faycalbaklouti <uugzozefng@proton.me>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <179707125195.2941208.12646978353263371214@proton.me>
 References: <179707125195.2941208.7396187423049414477@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 9535c9b4d1e1c58fd3557bf81274870fe1b626a9
+ <179707125195.2941208.12646978353263371214@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,129 +61,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 18:48:26 +0000
 
-When a driver unlinks a URB while the connection is up,
-vhci_urb_dequeue() marks it with usb_hcd_check_unlink_urb() and queues
-a CMD_UNLINK. If the connection goes down before vhci_tx has sent the
-URB, vhci_cleanup_unlink_list() does not find it, because
-pickup_urb_and_free_priv() only looks at priv_rx. The unlink entry is
-freed and the URB stays on priv_tx.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] usbip: missing mandatory Signed-off-by trailer in commit
+  message
+- [Medium] usbip: invalid kfree of SG pages via URB_FREE_BUFFER in
+  stub_recv_cmd_submit()
+--
 
-Nothing gives that URB back later. The USB core flushes the endpoint
-on disconnect and calls vhci_urb_dequeue() again, which now fails with
--EBUSY in usb_hcd_check_unlink_urb(). usb_kill_urb() in the driver and
-usb_hcd_flush_endpoint() then wait forever. The same happens when the
-GFP_ATOMIC allocation of the unlink request fails after the URB was
-marked.
+commit 1eb029d477904c7101d39b383f593484ae5f4b37
+Author: faycalbaklouti <uugzozefng@proton.me>
 
-This can happen on a normal detach. A server that stops reading from
-the socket makes it easy to hit, because vhci_tx then blocks with URBs
-still queued.
+> usbip: stub_rx: clear the URB array on allocation failure
+>
+> When usb_alloc_urb() fails in stub_recv_cmd_submit(), the error path
+> frees priv->urbs but leaves the pointer and priv->num_urbs in place.
+> When kmalloc_objs() for the array fails, priv->num_urbs is already set
+> while priv->urbs is NULL. priv stays on priv_init, and the event
+> handler later runs stub_device_cleanup_urbs(), which calls
+> usb_kill_urb(priv->urbs[i]) for every URB and then
+> stub_free_priv_and_urb(). That reads the freed array (or dereferences
+> NULL), and can free it again. The URBs that the SG split path had
+> already allocated are never freed.
+>
+> Set priv->num_urbs only after the array exists. On failure, free the
+> URBs allocated so far and reset priv->urbs and priv->num_urbs, so the
+> cleanup code sees an empty request.
+>
+> Fixes: ea44d190764b ("usbip: Implement SG support to vhci-hcd and stub dr=
+iver")
 
-After the unlink lists were processed, give back every URB on priv_tx
-and priv_rx that is already marked as unlinked. URBs that are not
-unlinked are still given back by vhci_urb_dequeue() when the USB core
-flushes them.
+[Severity: High]
+This commit is missing a Signed-off-by trailer, which is required under
+the Developer's Certificate of Origin.  A maintainer cannot add a
+Signed-off-by on behalf of a pseudonymous contributor's patch without
+DCO certification from the author.
 
-Fixes: 258c81b341c8 ("usbip: give back URBs for unsent unlink requests duri=
-ng cleanup")
----
-Testing: live KASAN/UBSAN kernel with DETECT_HUNG_TASK at
-c7e6e95444f8, usbip between two KVM guests. With the server link down,
-the client queues 8 x 16 KiB bulk OUT URBs until vhci_tx blocks in
-kernel_sendmsg(), submits a ninth URB onto priv_tx, unlinks it with
-USBDEVFS_DISCARDURB, and detaches port 0 via sysfs.
+> diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
+> index d2981f17d838e..429da941a1f44 100644
+> --- a/drivers/usb/usbip/stub_rx.c
+> +++ b/drivers/usb/usbip/stub_rx.c
 
-Unpatched (7.4.0-rc6-00544-gc7e6e95444f8) client dmesg:
-  INFO: task kworker/1:1:32 blocked for more than 5 seconds.
-  Workqueue: usb_hub_wq hub_event
-   usb_disconnect+0xdd/0x950
-  INFO: task e2e_usbip_tests:116 blocked for more than 5 seconds.
-   usb_kill_urb.part.0+0x18c/0x220
-   usbdev_ioctl+0x8c9/0x3c40
+[ ... ]
 
-Patched (7.4.0-rc6-00548-gfa7760d03e5f):
-  patch4_unsent_unlink summary: total_urbs=3D9 reaped=3D9 unsent_reaped=3D1=
- unsent_status=3D-2 discard_child_done=3D1 discard_child_rc=3D0 elapsed_ms=
-=3D22 task_stuck_in_usb_kill_urb=3D0 (none)
-  (0 hung-task warnings; subsequent re-attach + 64 KiB loopback_verify PASS=
-)
+> @@ -663,7 +660,12 @@ static void stub_recv_cmd_submit(struct stub_device =
+*sdev,
+>  	return;
+> =20
+>  err_urb:
+> +	/* priv stays on priv_init, so it must not point to freed memory */
+> +	while (i-- > 0)
+> +		usb_free_urb(priv->urbs[i]);
+>  	kfree(priv->urbs);
+> +	priv->urbs =3D NULL;
+> +	priv->num_urbs =3D 0;
+>  err_urbs:
+>  	kfree(buffer);
+>  	sgl_free(sgl);
 
-No Signed-off-by: I post under a pseudonym, and the DCO asks for a known
-identity. If the change looks right, could a maintainer take it over and
-sign it off under their own name? The change was prepared with an AI
-coding assistant.
+[Severity: Medium]
+Can usb_free_urb() pass SG pages to kfree() here?
 
- drivers/usb/usbip/vhci_hcd.c | 47 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+When the server HCD does not support SG, each iteration of the
+for_each_sg() loop calls usbip_pack_pdu() (which maps
+USBIP_URB_FREE_BUFFER from the PDU into URB_FREE_BUFFER) and sets
+priv->urbs[i]->transfer_buffer =3D sg_virt(sg).
 
-diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
-index 39e8faf4c18c..ab6c66c588af 100644
---- a/drivers/usb/usbip/vhci_hcd.c
-+++ b/drivers/usb/usbip/vhci_hcd.c
-@@ -1022,6 +1022,49 @@ static void vhci_cleanup_unlink_list(struct vhci_dev=
-ice *vdev,
- =09spin_unlock_irqrestore(&vhci->lock, flags);
- }
-=20
-+/*
-+ * An unlinked URB cannot be dequeued again: usb_hcd_check_unlink_urb()
-+ * returns -EBUSY. vhci_cleanup_unlink_list() only finds URBs on priv_rx
-+ * that have an unlink request, so give back all other unlinked URBs here.
-+ */
-+static void vhci_giveback_unlinked_urbs(struct vhci_device *vdev,
-+=09=09=09=09=09struct list_head *priv_list)
-+{
-+=09struct vhci_hcd *vhci_hcd =3D vdev_to_vhci_hcd(vdev);
-+=09struct usb_hcd *hcd =3D vhci_hcd_to_hcd(vhci_hcd);
-+=09struct vhci *vhci =3D vhci_hcd->vhci;
-+=09struct vhci_priv *priv;
-+=09unsigned long flags;
-+=09struct urb *urb;
-+
-+=09spin_lock_irqsave(&vhci->lock, flags);
-+=09spin_lock(&vdev->priv_lock);
-+restart:
-+=09list_for_each_entry(priv, priv_list, list) {
-+=09=09urb =3D priv->urb;
-+=09=09if (!urb->unlinked)
-+=09=09=09continue;
-+
-+=09=09list_del(&priv->list);
-+=09=09kfree(priv);
-+=09=09urb->hcpriv =3D NULL;
-+
-+=09=09urb->status =3D -ENODEV;
-+=09=09usb_hcd_unlink_urb_from_ep(hcd, urb);
-+
-+=09=09spin_unlock(&vdev->priv_lock);
-+=09=09spin_unlock_irqrestore(&vhci->lock, flags);
-+
-+=09=09usb_hcd_giveback_urb(hcd, urb, urb->status);
-+
-+=09=09spin_lock_irqsave(&vhci->lock, flags);
-+=09=09spin_lock(&vdev->priv_lock);
-+=09=09goto restart;
-+=09}
-+=09spin_unlock(&vdev->priv_lock);
-+=09spin_unlock_irqrestore(&vhci->lock, flags);
-+}
-+
- static void vhci_device_unlink_cleanup(struct vhci_device *vdev)
- {
- =09/* give back URB of unsent unlink request */
-@@ -1029,6 +1072,10 @@ static void vhci_device_unlink_cleanup(struct vhci_d=
-evice *vdev)
-=20
- =09/* give back URB of unanswered unlink request */
- =09vhci_cleanup_unlink_list(vdev, &vdev->unlink_rx);
-+
-+=09/* give back unlinked URBs that were not sent or have no unlink */
-+=09vhci_giveback_unlinked_urbs(vdev, &vdev->priv_tx);
-+=09vhci_giveback_unlinked_urbs(vdev, &vdev->priv_rx);
- }
-=20
- /*
+If usb_alloc_urb() fails on a later iteration, usb_free_urb() ->
+urb_destroy() sees URB_FREE_BUFFER and calls kfree() on the order-0
+pages from sgl_alloc() before sgl_free(sgl) runs.
 
+Passing non-kmalloc pages to kfree() triggers
+WARN_ON_ONCE(!PageLargeKmalloc(page)) and dump_page() in
+free_large_kmalloc(), which panics systems with panic_on_warn=3D1.
+Clearing priv->urbs[i]->transfer_buffer before usb_free_urb() avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179707125195.294120=
+8.7396187423049414477@proton.me?part=3D3
