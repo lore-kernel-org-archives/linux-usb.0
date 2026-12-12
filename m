@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064868;
-	b=yavDSfhL4eRWDWtHJFuERe5vLoIyFW81PHprhqhvWu9DIaXCJAhtzXghPObdvVHjBerf
-	 URYOcmvctGye/0kC/7uw1yrrFE8HpC4B5SFv4nJClLS47cCKPy9+bEhYu8L8e6awyy/7h
-	 RVPd8HAnkA3LJZCv6qia40301Q27scx8YTNotRC19Pqv1wF0cBroveQoAwR4IbuVPxVBn
-	 jNv5V6nNMWQekkFwK+d7e3QUIwBsagO88sopOXr2cye8eIe5hetWLP73dP0IKUmCsqfXh
-	 fanOhzs8/dgB+9GBXH1Bi+4QJcvNpkqiNcKL9uherp7mYc2cGFWGcrAckoLb78S+Cgw==
+	t=1797065166;
+	b=n/Fef37UOfEB5P55oxAxLSRj6JTUOHKkib9V4LpwUdcMrDBgf8QtSpS+El7qbxEOM2pJ
+	 CUmZooOFoZdKsOtBLSJt5zlY7PRYznc3IS7x1JuZxYUYpHvHgLm/wpJQt+MdxDHU4nsaq
+	 +SubxUBhTB16YD9/1aP6MpVbMixJcgco2Nq+2fI0OLapGecCExW5AfVvzF0U9oAw3Yso7
+	 tDaRC22SkRHkDEZlncb6o6LGyxOaGysHkxtkB7xVp/Eu9gtm1fa7RYGp2ll8++8EaDU8V
+	 Bhypj0PLzafL20ekLBd5bYtFPoPi43Nx64sgcD7QzbuGbyYhnEajCp/HAzw0NqusPbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065166;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KSSK1fYb5J28vSHpZb7H3SmFMR1vot+q4bEcj+Pay/g=;
-	b=EvbnPl3Iufo/E6XFbWzTGHdBJHzd9+C2IQXH+vTZSazmWGDAjjtU6QUHnCctMcZe0FV3
-	 wHAU6wA1npHsnR2l6Eq+4rhX1Jc+BapKHiVz0RFn6KtwONFFQR/kz+Xb8LU6MmW6NQf83
-	 9wLW5lbj1943JByWIYzgmD2CJNJAGEVL8Hbi1OAwEElZjeAwe052r1O8CAtpGvJCdRF88
-	 uO8fYRyxiQ9t+FKgaNQ6L6gfULi9S1oZSYj8JSDPtshc54Oop6TJcFZwKta5vudAUnzd1
-	 cJA3ucgNt9M2oDByWy1avEH5x8VFTSOWuFJl0A6Scr3kICHMwnguXHXNLrBsfF6kPHg==
+	bh=7PAYF4+UfzBv/1rVJQMU+h/M99/eRb7uFwM+/JHQszc=;
+	b=hVoEE5FhtmbwvYFg9Fv2uVzucZsv6f2L9/6JK6Jtm4anmwPv6TqvKETsBt8sPJPl7aRQ
+	 2B/qXic6So4t/etYbojDH2z6CORlLg7MEDcw4uqE7bb1hCP4NmNDLzzFmNHpzGuV7vU7s
+	 ZuudBAB3Lhf9YCZsAT/+4lYhL47PTNrch4DPux1QMkukquOhZJEeqzmTgro2yHI/jf/28
+	 BMm+v6ldlQtQWN+hlKBUHOpRDn2Bfz7TDL3PGwAkCGadmWJWQbQC5Qkm6u1pCH+Ytto4g
+	 yUKqMJf+7y72AkcM12IdHWBVy4JnH9EKciucahkc3kVDXv5kpRgduOAQdo6LnC2vNLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr9A0e3x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Snie0UMP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17D2606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDD0606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 08:46:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kr9A0e3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725201F01562;
-	Sat, 12 Dec 2026 08:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Snie0UMP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07C41F00936;
+	Sat, 12 Dec 2026 08:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797064867;
-	bh=KSSK1fYb5J28vSHpZb7H3SmFMR1vot+q4bEcj+Pay/g=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=kr9A0e3x34KpvcEyU0nTS8Rlwm1RaR+RMQYBCuX7WCvscC6hwSC7R96jDAp+wCZLQ
-	 EFVBWL4qQ2jHABxRDM4dwJR9QKVP6CWMrGxqEBbPlIG12ayOGMF+jmXvB/NosELevW
-	 CSshr9aq6k2EB9RoDimuEqva3imAREIhGAaAQdcQnEq3Fz5QAto3tiKwUAxsbrw4iT
-	 OeflwfifIXlbwEz7CurYZhAfzzOQwrKd61KzSLRzyNYAIWwuAfb7/s3CDOKkt0uwg/
-	 8HAD/Nitoy4I1wucQ1yCUEjA0M3D8cXZWaRYBq5ctcnQwjOYvl1cN6aDx20IFMIYcH
-	 GXcqse2Ktpm1g==
-Message-ID: <sashiko-outbox-265235@kernel.org>
+	s=k20260515; t=1797065166;
+	bh=7PAYF4+UfzBv/1rVJQMU+h/M99/eRb7uFwM+/JHQszc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Snie0UMPXDVfWc5atvj1Hl9MCp0ovmNb7EJa0Jh0OjMWji9zi7ptACPPZS0u46QJc
+	 t5ShLnREkaWBhd9rwf4tXVO0+wER8BBwQZSjcBH491rGfwygmdOd7uQQrZbnGbvdKG
+	 j2BYYKZE6S9SMUQdKLJ/AkM1cEpg/dqYwwkYviIyYZFOEf8fkgovSyzjqBMI+Zt/k9
+	 7YPhYYXeSMTkEcy+K4MIVxJLMyHoX87Xr0nFo1p1/NfiWBNgem+Je6KV5mI6Dsl+WJ
+	 cFONS/4/jxFfmftN1UcVGUSKgbNWbrRl+RYo9pmfkhTwY7ufPmcp1tQ33xUUVYy6My
+	 fmq2hy31wLBiw==
+Message-ID: <sashiko-outbox-265239@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: gadget: f_tcm: don't hold tpg_instances_lock
- across configfs_depend_item_unlocked()
+Subject: Re: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the
+ DMA buffer
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brahmajit Das" <listout@listout.xyz>, linux-usb@vger.kernel.org
-In-Reply-To: <20261212081443.2018773-1-listout@listout.xyz>
-References: <20261212060950.1928521-1-listout@listout.xyz>
- <20261212081443.2018773-1-listout@listout.xyz>
+To: "Lingfei Cheng" <chenglingfei@foxmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
+References: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,71 +60,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:41:06 +0000
+Date: Sat, 12 Dec 2026 08:46:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: gadget: configfs: misleading locking doc on
-  usb_gadget_depend_item()
---
+> ast_udc_remove() calls ast_udc_cleanup() before devres releases the
+> managed IRQ. As a result, an ep0 setup interrupt can cause
+> ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
+> after it has been freed.
+>=20
+>   BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0=
+ [aspeed_udc]
+>   Write of size 2
+>   Call Trace:
+>    <TASK>
+>    ...
+>    __asan_memcpy+0x3f/0x80
+>    ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+>    ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
+>    ...
+>    ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
+> [ ... ]
+>=20
+> Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 
-commit 5bee9c525d089bbddf3104b8f365a5b1af8b3fa1
-Author: Brahmajit Das <listout@listout.xyz>
-
-usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_it=
-em_unlocked()
-
-This commit drops tpg_instances_lock before taking a configfs dependency in
-usbg_make_tpg(), and adds usb_gadget_depend_item() to pin a gadget item via
-the usb_gadget subsystem instead of walking parent pointers.
-
-> diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-> index 568b2a0a6df81..b14d726c8affc 100644
-> --- a/drivers/usb/gadget/configfs.c
-> +++ b/drivers/usb/gadget/configfs.c
-> @@ -2091,6 +2091,26 @@ void unregister_gadget_item(struct config_item *it=
-em)
->  }
->  EXPORT_SYMBOL_GPL(unregister_gadget_item);
-> =20
-> +/**
-> + * usb_gadget_depend_item - take a configfs dependency on a gadget item
-> + * @item: item in the usb_gadget configfs subsystem
-> + *
-> + * For use by other configfs subsystems that need to pin an item of the
-> + * usb_gadget subsystem, e.g. a function instance. Unlike
-> + * configfs_depend_item_unlocked(), this does not dereference @item's
-> + * parents, so it may be called while @item is concurrently being remove=
-d,
-> + * as long as the caller holds a reference on @item; it then fails with
-> + * -ENOENT. Must not be called with the configfs root inode lock held.
-> + * Release the dependency with configfs_undepend_item().
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +int usb_gadget_depend_item(struct config_item *item)
-> +{
-> +	return configfs_depend_item(&gadget_subsys, item);
-> +}
-> +EXPORT_SYMBOL_GPL(usb_gadget_depend_item);
-
-[Severity: Low]
-Is the locking note in this kernel-doc too narrow for
-configfs_depend_item()?
-
-The comment advertises usb_gadget_depend_item() for other configfs
-subsystems and only forbids holding the configfs root inode lock, while
-configfs_depend_item() in fs/configfs/dir.c explicitly warns not to call
-it from a configfs callback because it takes inode_lock() on the root.
-
-A caller in a configfs callback holding a configfs directory inode lock,
-frag_sem (as in an attribute store), or a subsystem su_mutex will hit
-recursive locking or a lock-order inversion with configfs_rmdir().
-
-Documenting that this helper may sleep and must not be called from configfs
-callbacks or while holding configfs inode locks, frag_sem, or su_mutex
-would match configfs_depend_item()'s actual contract.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212081443.2018=
-773-1-listout@listout.xyz?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_E0C0A2744C4=
+441B061783EE3587ED420FD09@qq.com?part=3D1
