@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053931;
-	b=OPOjbIvbmjdCVQHd87RjKdkGubk1MeMaCEA8pDGcuvPHlxD74odxelZj9Qnd57n/dRXB
-	 lBuw2maij0YsjgX0PjRwTMlAuIRdo01KmW3kYvAzBn4067aSX18TjSz7iYdIRaileqjna
-	 I9UCxLeMyGnCDl8I1to4PWe5i37tKrT7PsVv1ESXZj60c6aXMUcgOm/cd1pb6ZA/WEV84
-	 pZ30dyAiN8z6xHzwUTifRXadxOb39Wfr8lXwv9bxZAZIlJpZyBqS61FJj3/SeR4LGIuD6
-	 khKWQLAaRw6s3g9IG60whqV2s1rI/Sq6blDrvlGTClpLEibCUzHpNObDcYSoppcsoAw==
+	t=1797054917;
+	b=BkId9orQMNdmsp9dcd7ZIJdZMD+dqCag0c3w7Lrs0R5EcDqLOIhgg9s52gPiASSUsBW7
+	 x/KMpQD/eGLPxiGJRWLv9dGRPi+iFbfnd++4x/Ua/qFPg+COcVePWtAuRC+pVUo5i1aqd
+	 RbdVxFnUsuOQJHDHSdSwsH9F9qm92w3EHS91hKeCEsZMfqskjqLXqA8oa076e4N5HAsqo
+	 6hAw9AtPTMxKkSDcnnuts3AFUjEpqR7PBwMS3Pabb6O+UaL3kh17Y6UJuj8ubMf+ugFo2
+	 La5jPjfp2qKPHlzS+I4prhhBebNvdfLi8k/Um8+SyQe7HPPClJtAmyqDft7UhAKHeZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053931;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lFPVXn25nRK9/ERzHcwpRCRVV5yRPS+01U/FNdLChOg=;
-	b=Y6puyqfk/nAC+XKLk8ST2XFGuZlVUrBw7Shf/zvH3o2IUe+gZqgYNjsRslmpjnJFfXiG
-	 N0S6ADvmN1E1EC56VLZhDCffLLTEr4JdLa2bLGXBf1xW1hi0aOmXb12Ud6ZrQ9vyZeWpg
-	 HspcjyhRhZ1ob6vJR3sOPPrngYvyeI6YA+gBzl/FTomy9x6k/FFw02L5RTT/7uuAWHlq+
-	 bgwkhh9RwF6aKBJ0yb7q0GnSuD75WgqsDrXxNLTCfnx4fQqNIm35U6H9tWizKZkuyItah
-	 XcS/BjVkPwphi5+Suk4tJjA6EJ1oazcMaeH0Sx8UKDbEPjN9XAxR2O641MUuEQbUxsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054917;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1+t4ORNgIPTGFK6QGEK/cQapgI51EV6UqX0rn0NOszk=;
+	b=a5XQze9/FODu6wI639R7zycbiem5vkL4M0tjoIUHl3kJ1RtFf8itubMuu2tds45CsWeL
+	 f/W0htl/Smyq5fBOQHpjb0REwFibmosBXNMpehaznEWVrfaui+PHBq4znaYp9haBzL6S9
+	 5wIT5SGZRMHMc0OpXKmYqQmzpqQo9AnCAQXfIBaL+BX/BOj+0ZMx0I6LUzIsxhQXUkU4b
+	 eP1ip3dFKfyfzHiivY1p4G+TnzkvM1i7TANUAumHqoDfslaWHmQawOkSvzaRt3pNj5rXe
+	 +apq1nLJA9RXjbZnxbf+9z1E22WjwYxBDWBUsMqAvoMHEeymBXKKvmxSvG086KenEdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUTmfqVd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TU3YAtq9;
+	arc=none smtp.remote-ip=203.205.221.205
+Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9791606A31A
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 05:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A2D606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 05:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A2D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUTmfqVd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401911F00936;
-	Sat, 12 Dec 2026 05:38:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797053931;
-	bh=lFPVXn25nRK9/ERzHcwpRCRVV5yRPS+01U/FNdLChOg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CUTmfqVdFeehc7fPp9jRpjnWSkmmMcUPlzx5dH/mpVETdwReritBsMylIOtMep14S
-	 ocgb6CxFK3Vx4N6x+/7Oo8bKvk0UTnoWXvPZys3Z1vgQYOE/x9mRysh+neFd2aggrA
-	 5cCBHz6sMYmxMTsMJjJlSTJfI3B2P41677OZFG9afzGFAiR+oxkttiMRxFngrFpYDb
-	 KSM20A9t4/GFJjzifnsMKkecdP1FVBnT2vDTvPB2MX5N4L5By8Hgu5NIsOhfdpP26P
-	 usyg6CKiXkhO5pf5HFtoobDchl0mQEXxkbxO92bFtGsxzJbzLE5KPxoqcXIJsCCQSE
-	 15TR6hAZo/Y7w==
-Message-ID: <sashiko-outbox-265096@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_tcm: don't hold tpg_instances_lock
- across configfs_depend_item_unlocked()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brahmajit Das" <listout@listout.xyz>, linux-usb@vger.kernel.org
-In-Reply-To: <20261212052340.1858591-1-listout@listout.xyz>
-References: <20261212052340.1858591-1-listout@listout.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TU3YAtq9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797054906;
+	bh=1+t4ORNgIPTGFK6QGEK/cQapgI51EV6UqX0rn0NOszk=;
+	h=From:To:Cc:Subject:Date;
+	b=TU3YAtq9yYKy76iJSuyVWJdRTGg76n0C3Z54ARBbo3VgUFkCLi2xDkC1pZRZMGWYv
+	 BuhbTAPWZsFpcXXcKF6b1poO/MNAodxUqB1mkESIbLV5c8NGisc1xtXHEds98BuAxc
+	 Wz217ixDN02Q0O6w2qbl6+Xz9ocFbj93hVTh8Zoc=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id DC495C88; Sat, 12 Dec 2026 13:55:04 +0800
+X-QQ-mid: xmsmtpt1797054904thb4ox58h
+Message-ID: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com>
+X-QQ-XMAILINFO: No7DFzN00JnR2sttJUYaQbCjyYwXB5a8/zDjzJ5LxIEyQiJeka24yAAKfkBS6V
+	 5L52B/0MviGmwdM09/3jUDP8DI2+hhq+fz9sOl5TGcjBEG22Ixojvd8/7mpor7BX9LGo4mWOpniP
+	 ku2mUtaBqtEhhganMOl3x2ZROVImpJwvCJ+gSZYMLgC1IeLbzW5LnitWovcypigoT81X5toRc1vf
+	 vUbHhORDgbi4/HX4TxxLK1IE1pI2nWq91Ptt2DD24gxZyIBVSPDpY8hs8u2PTkiyzM1WKpZglBqf
+	 R1gttbUHJe14cxb/t2tNgLfWJJaxQyoRM5nPF0tBwDBR3z023UONPPN3FZF/1EaOHBGzaKgHadlS
+	 cRKIF0Cl9OnFfU9FLD8+rS0rHABjtSdiG596Fz4wetpCmSphb0WOHLBV8JiameByjwzCWicwXtRU
+	 rjIyH3YrKxVQxd2W0VrhjgI8dgEuKnEGqEnl+CMfNytl+ZNfm4U4chdQqJphG7VmgKY+4ZA/LoDK
+	 WOy+VZf9sDgPiqfztzotmXo4BFEwz/6o8tlaZB8KrUU5gHAQbJUV0H2dRX87CDBGklxFD/9gJGCE
+	 UZv7xT1Z5bzgxODOlbSNbizBqYbaoQ+eTNPDf4H6rqQtL0sjjzoel+5i/6cFCka4mWmrOuozkOdC
+	 XK9F0psuKxbVukw5y7DV1RZADf5JrYORCu8rrPSKIjLZovb1knp8DZvZPQOHj0CXwb8aj+d4d0nq
+	 RrJcJyBd9bql+A9cQi4/G0WRQHiV8ldskDXtIesKQAVIeKbxcu4EvQ2vblz5IjXkrHLsfRdzWXPY
+	 K0YnU8RD6k1+Sj25vVxupIaqbMa8A2EBxIkow7yRdvY/oT67gMPNbm1xy7lRX/c6t1Yd3zCHzUu9
+	 Q8RKmNRhwYEdMuprsnM2RBkFEf2WCFsKiHDtmq9Q0SZpCcfw3olw4+ikHCW0DVf8/50Tlf/954uV
+	 ghOlE75TJFc3sxa/pPJpgIa0oKQNdX8HKAn5A7jicIjvAdqcuqcX6CXnvtP9XcNuEEeubN2zhXjH
+	 M8ATJhKM3j2l6thFNhJcAwWZUV1mrgZ9NA1Uhrl8mM63wTHoykz/jGeDZG5UrOpbB7Qg9LbWHNvR
+	 OQFU+X
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	linux-usb@vger.kernel.org
+Subject: [PATCH] usb: gadget: net2280: remove sysfs file before unmapping registers
+Date: Sat, 12 Dec 2026 05:54:00 +0000
+X-OQ-MSGID: <20261212055400.446657-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,80 +79,67 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:38:50 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: gadget: f_tcm: parent gadget_info UAF in usbg_make_tpg()
---
+With CONFIG_USB_GADGET_DEBUG_FILES enabled, net2280_remove() unmaps
+the controller registers before removing the registers sysfs file.
+A concurrent registers_show() can therefore read from unmapped MMIO.
+The callback takes dev->lock, but net2280_remove() does not hold
+that lock across iounmap().
 
-commit 8094e8cd513213b2671a15132b347fdfcb89f2a5
-Author: Brahmajit Das <listout@listout.xyz>
+This can cause a page fault in registers_show(), as observed on x86.
+The same cleanup path runs if usb_add_gadget() fails.
 
-usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_it=
-em_unlocked()
+Remove the sysfs file before calling iounmap() so that active reads
+finish while the registers are still mapped.
 
-This commit drops tpg_instances_lock around configfs_depend_item_unlocked()
-in usbg_make_tpg() by taking a temporary config_item reference on the
-function instance and revalidating the slot afterwards.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
 
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 3af28419a8bca..478d23cc7a887 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
+Tested on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_USB_NET2280=m,
+CONFIG_USB_GADGET_DEBUG_FILES=y and KASAN enabled.
 
-[ ... ]
+The test ran as root in QEMU with a synthetic PCI device and a delay
+during teardown. Concurrent sysfs reads during unbind triggered the
+following fault in all three runs with the unmodified driver. Each
+run ended with "Kernel panic - not syncing: Fatal exception".
 
-> @@ -1694,15 +1695,36 @@ static struct se_portal_group *usbg_make_tpg(stru=
-ct se_wwn *wwn,
-[ ... ]
-> -		ret =3D configfs_depend_item_unlocked(
-> -			wwn->wwn_group.cg_subsys,
-> -			&opts->func_inst.group.cg_item);
-> -		if (ret)
-> +		if (!config_item_get_unless_zero(&fi->group.cg_item))
->  			goto unlock_inst;
-> +		mutex_unlock(&tpg_instances_lock);
-> +
-> +		ret =3D configfs_depend_item_unlocked(wwn->wwn_group.cg_subsys,
-> +						    &fi->group.cg_item);
+BUG: unable to handle page fault for address: ffffc90001a0002c
+Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+RIP: 0010:registers_show+0xa5/0x8c0 [net2280]
+Call Trace:
+ dev_attr_show+0x4d/0xc0
+ sysfs_kf_seq_show+0x159/0x280
+ kernfs_seq_show+0xc7/0x100
+ seq_read_iter+0x34e/0xa00
 
-[Severity: Medium]
-Can this cause a use-after-free of the parent struct gadget_info in
-configfs_depend_item_unlocked()?
+The registers_show() fault did not recur in six runs of the same test
+with the patched module. Testing did not cover real NET2280 hardware,
+unprivileged access or teardown without the delay. A reproducer is
+available privately on request.
 
-Pinning fi->group.cg_item only defers tcm_free_inst(); it does not block
-configfs_rmdir() on functions/tcm.<inst>.  Before taking any lock,
-configfs_depend_item_unlocked() reads parent =3D target->ci_group (which
-points to gi->functions_group) and walks its ancestors.
+ drivers/usb/gadget/udc/net2280.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-CPU0                                CPU1
-usbg_make_tpg()
-  config_item_get_unless_zero(fi)
-  mutex_unlock(&tpg_instances_lock)
-  configfs_depend_item_unlocked()
-    parent =3D target->ci_group
-                                    configfs_rmdir(functions/tcm.<inst>)
-                                      unlink_group() -> unlink_obj()
-                                        ci_group =3D NULL
-                                        config_group_put(parent)
-                                      /* kref > 0, returns 0 */
-                                    configfs_rmdir(<gadget>)
-                                      gadget_info_attr_release()
-                                        kfree(gi)
-    parent->cg_subsys  <-- use-after-free
+diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
+--- a/drivers/usb/gadget/udc/net2280.c
++++ b/drivers/usb/gadget/udc/net2280.c
+@@ -3598,6 +3598,7 @@
+ 		free_irq(pdev->irq, dev);
+ 	if (dev->quirks & PLX_PCIE)
+ 		pci_disable_msi(pdev);
++	device_remove_file(&pdev->dev, &dev_attr_registers);
+ 	if (dev->regs) {
+ 		net2280_led_shutdown(dev);
+ 		iounmap(dev->regs);
+@@ -3607,7 +3608,6 @@
+ 				pci_resource_len(pdev, 0));
+ 	if (dev->enabled)
+ 		pci_disable_device(pdev);
+-	device_remove_file(&pdev->dev, &dev_attr_registers);
+ 
+ 	ep_info(dev, "unbind\n");
+ 	usb_put_gadget(&dev->gadget);
 
-Previously, holding tpg_instances_lock without an extra kref kept a
-concurrent configfs_rmdir() on functions/tcm.<inst> blocked in
-tcm_free_inst(), preventing removal of the parent gadget.  Now rmdir
-returns 0 while CPU0 still dereferences parent->cg_subsys.
-
-In addition, if unlink_obj() clears target->ci_group to NULL after
-tpg_instances_lock is dropped and before configfs_depend_item_unlocked()
-reads it, parent is NULL and parent->cg_subsys triggers a NULL pointer
-dereference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212052340.1858=
-591-1-listout@listout.xyz?part=3D1
