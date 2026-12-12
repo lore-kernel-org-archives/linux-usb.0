@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065606;
-	b=sdngUemij+J6xQzXyb4lvVjxZ1qIa9e3FyvaT10Q/A7kJqAWiWhJYupKTpSCBtj7B8ET
-	 r25I3ClKCgOqqnJuFOdhfx1PQpoLW8z5IVSU9VMmtrxDWFO0pnaHw8PiNjcGqHnrrA8Hm
-	 ZR9d8N2Zgx1XXvHLFaIdKEgpX44SsohTCQzuMWr66ImbWBqsblBsrzKCivSqBdeM2PeEa
-	 PyWh8DlTbeqSr3BQER+UtP97RvW+pCbhfpRqWducVyThJPBlBHcVsS+gfJGF+Hmf2iMXk
-	 vOUVTkw3V/CzRxH7XotGJzp24eM+Qo5FApzoQ6cjqwnDyd2VyyNr9ctOeAuR/ntNJDA==
+	t=1797065602;
+	b=Tm3ZFqe8vvNpH15W790oH5yRqGHkn9C+GQfkb67OlH0zaneewEK5b7axkVwCtUbZpGqH
+	 HWqAuGoy2oCdtGi9FEkiVTOqXSgCeKs0dr12rWxmMfKYJWuks/NzWDeI3ZZ5UaFsD7D8b
+	 ack2Hy1OF/ck1+JM2M078Ckppd+TS/XvxGWW1mDdAlFSvocLcfuI1BGxu+jJ6pWf6K/CL
+	 3ZOW22hQNrxMvuXcltIxP7XUmVdEgWKU+3mo4V/T7jLRrg3fytLDWkB7wo+OSyhPBIf5d
+	 jNkT7KO3JPOEx7DudIDNRsR6CriImL7ZyNTG5LnVAsdZ0xcHusLfGe05yvrjyOudSQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065602;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qItiCbhoYWV6EKRH46dGDJD3pzhZvz7+lpbyKw58oKM=;
-	b=uedy715zf4YsS52aQhIa6lil1dRZO1OJrSsadrMA0ZiLUNcTUzLPUzIXUJa4Mk8H0NB4
-	 3mpIw+dRKEGOyo/gR9TFoe4FscuuHpWGGPbDe4Bemd0lkym5G5FAdFD7wCHL+P/xhhgyR
-	 tViUAciocuqekvfCb2hrkFZHS90xTs2HPOWeuNoIeDhcg9f1VDYTA4A6KF3VCTKEPUAyS
-	 0evtLL0LLtlw0jaj6yr+k6fSLmdp11ZQE0XTobhnpWbmY5lcKnIZj2J1zAs40h70GHie6
-	 fkzEp58Z3C6ddi4iZl1NZBxLBzc/rwRF/FR1chI/krgqCT4EEVM7Xw4BKNjKvR7WABQ==
+	bh=f8B0Ghizt7QHNmduZvy+NglxYMoIpjPkvktDZEfeFJU=;
+	b=KqV4mo+cUKpae/yXTkEHkWj5OKCLMR0XC67K4qFSAMgQP42fDQOBLrrH366+slm4Yp67
+	 KAnWwZ6Lresu6+/cJKkOEXf4p702UZjnJO26mbH2JPIck9SJLYubPwfB05u6kKD33PgnP
+	 eWod/NkYfqOwqRx2WMsLZmHZv2ocxRZ6QI09RNUKinkhKx+WDeiLRu5s/zGkioo9CFxtD
+	 z3A/Q7tMo+7zmupaxBqh6YZdR1XYkHBFU9glHYeOF3z0yoMxdAydpIvsMF95efsQ6y4lB
+	 yD/ARMalXP32FxtHFa/U01tphktFjdZJ+TeEBt+if9DDtf3mpN/azvacZxjhJ7n/mog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHTZ6dSs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDYmIY3I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A65F860A260A;
-	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72987606A682;
+	Sat, 12 Dec 2026 08:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHTZ6dSs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18E91F01569;
-	Sat, 12 Dec 2026 08:53:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDYmIY3I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A0C1F01564;
+	Sat, 12 Dec 2026 08:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797065606;
-	bh=qItiCbhoYWV6EKRH46dGDJD3pzhZvz7+lpbyKw58oKM=;
+	s=k20260515; t=1797065602;
+	bh=f8B0Ghizt7QHNmduZvy+NglxYMoIpjPkvktDZEfeFJU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NHTZ6dSsFDMo+B2+q1epLxAnWKisp3wZDZHrDUSU2O8s5Ge53Wq7mgRVy6i6/ntJq
-	 jSClrO5crc6VMN5zLIT4iGlsS1QQiFQrmyBUPrkXBe8RY8xWOG7mLL+OwHgbaUOAtK
-	 OZZzMUZyfvbmii7HktwzuIs31R4OcfJ/rHg+f8O3OwM3CSzhdKlJUA8+gwafSHTvdU
-	 1qI8QxtUMzXJ0pfbru6FJkFHnKyDxy4pU3hNwrZ86yOYzBP4dl6iBAh+xF46K9Wsso
-	 15BWmUaj1pA2Jaz4L9LEdQb29t2FULCUAz9Sxf1DMJL+6eg3c32ytG2Y9mT8g+O3Mp
-	 updUG9iaAPy9A==
-Subject: Re: [PATCH net-next v11 05/12] r8152: split r8156_init by generation
- and factor out wait_autoload_done
+	b=CDYmIY3IJCXInTeL+2crH+Ti7x5E/wIySmKIEzyV306t1BnSvIDPE5gjEztju/et9
+	 lV93a2uTXYJZ2J1uxTgf1ZOoBVh8Nxbzak8E32KY+/DGTAgvIW8Sbybz84B9xhCixl
+	 +DiTRPpOskceXuQTjtD/az8ImbRJjnZiUbJhb87uU804f1Dbs4kgduFKtO5V+1vObg
+	 bDDHJgKWKEgGT+9DKjIES2UKPOf9orj3fyhtcEHO1jVIEz5LtNBH+0E3KJcjTTPRBN
+	 k+GUJeH7+uyf58vh0jm0frilf5NdvT+DZu+dkHgaYnmyq0m2lDualsnQ8yn8RqPurK
+	 zBVSSV2tg7Uug==
+Subject: Re: [PATCH net-next v11 02/12] r8152: add rtl8157_unload() for
+ RTL8157 and RTL8159
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sat, 12 Dec 2026 08:53:25 +0000
-Message-ID: <179706560527.3148.10772663047404834610@kernel.org>
-In-Reply-To: <20261208072343.2411-6-nic_swsd@realtek.com>
-References: <20261208072343.2411-6-nic_swsd@realtek.com>
-X-sashiko-severity: Medium
+Date: Sat, 12 Dec 2026 08:53:21 +0000
+Message-ID: <179706560108.3148.7878812709431320100@kernel.org>
+In-Reply-To: <20261208072343.2411-3-nic_swsd@realtek.com>
+References: <20261208072343.2411-3-nic_swsd@realtek.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -65,81 +65,80 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] r8152: wait_autoload_done() exposes uninit stack return in
-  ocp_read_word()
+- [Low] The commit message for "r8152: add rtl8157_unload() for RTL8157
+  and RTL8159" has two Fixes: tags, so it is headed for stable.
 
 --
 
+r8152: add rtl8157_unload() for RTL8157 and RTL8159
+
+This commit adds rtl8157_unload() for RTL8157 and RTL8159. The new
+function calls r8157_power_cut_en() where rtl8153_unload() called
+r8153_power_cut_en(). It also moves the Interrupt Mitigation disable,
+which rtl8153_unload() gated on RTL_VER_16, into the new function and
+runs it unconditionally.
+
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index d00cc911ae135..bb4106f238a3a 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
-> @@ -4177,6 +4177,23 @@ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
->  	return data;
+
+[ ... ]
+
+> @@ -9711,6 +9706,16 @@ static void rtl8153b_unload(struct r8152 *tp)
+>  	r8153b_power_cut_en(tp, false);
 >  }
 >  
-> +static int wait_autoload_done(struct r8152 *tp)
+> +static void rtl8157_unload(struct r8152 *tp)
 > +{
-> +	u16 ocp_data;
-> +	int ret;
+> +	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+> +		return;
 > +
-> +	ret = read_poll_timeout(ocp_read_word, ocp_data,
-> +				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
-> +				(ocp_data & AUTOLOAD_DONE),
-> +				20000, 10 * USEC_PER_SEC, false, tp,
-> +				MCU_TYPE_PLA, PLA_BOOT_CTRL);
-> +
-> +	if (ret)
-> +		dev_err(&tp->intf->dev, "autoload done timeout\n");
-> +
-> +	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
+> +	r8157_power_cut_en(tp, false);
+
+[Severity: Low]
+This isn't a bug, but this patch has two Fixes: tags and will likely go
+to stable. Could the commit message say what goes wrong on RTL8157 and
+RTL8159 with the old rtl8153_unload()? The only reason it gives is:
+
+  "Per the datasheet they need r8157_power_cut_en(), which r8156_init()
+   already calls for them."
+
+The switch also changes which bits are cleared on unload. Before this
+patch, rtl8153_unload() called r8153_power_cut_en(tp, false), which does:
+
+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
+			  PWR_EN | PHASE2_EN);
+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_MISC_0, PCUT_STATUS);
+
+With this patch, rtl8157_unload() calls r8157_power_cut_en(tp, false),
+which does:
+
+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT, PWR_EN);
+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_MISC_0, PCUT_STATUS);
+	ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_MISC_2, BIT(1));
+
+So on unbind or module removal, PHASE2_EN is no longer cleared, and
+USB_MISC_2 BIT(1) is now cleared. The commit message mentions neither
+change.
+
+Could the message describe these register changes? Could it also name
+any user-visible symptom this fixes, for example a failure after
+unbind and rebind? That would help stable maintainers tell whether this
+fixes a real failure or only matches the datasheet.
+
+> +	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
+> +			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
 > +}
 > +
->  static void r8153b_ups_en(struct r8152 *tp, bool enable)
->  {
->  	if (enable) {
 
-[Severity: Medium]
-read_poll_timeout() evaluates the op before the condition, both on the
-first iteration and after every sleep, so ocp_read_word() is now called
-on PLA_BOOT_CTRL even when RTL8152_INACCESSIBLE is already set. In that
-case generic_ocp_read() bails out with -ENODEV without writing to tmp,
-and ocp_read_word() shifts, masks and returns an uninitialized stack
-value.
-
-The loops being replaced did not do that. The ones in r8153b_ups_en()
-and r8153c_ups_en() tested RTL8152_INACCESSIBLE before each read, and
-the others in r8153_init(), r8153b_init(), r8153c_init() and
-r8156_init() tested it right after msleep(), before the next read.
-
-With the helper, two cases now return uninitialized data from
-ocp_read_word():
-
-- a disconnect during the sleep, in any of the converted callers
-- a failed USB_MISC_0 read right before the call in the ups_en paths;
-  get_registers() fills in 0xff, so PCUT_STATUS still reads as set
-  while the flag gets set
-
-Functionally the value is discarded because test_bit() short-circuits
-the condition. However, with CONFIG_KMSAN and the default
-CONFIG_KMSAN_CHECK_PARAM_RETVAL=y the return value of ocp_read_word()
-is checked eagerly, so an ordinary unplug during init or resume will
-produce an uninit-value report.
-
-Could ocp_read_word() initialize tmp (or handle the generic_ocp_read()
-error)? Or should wait_autoload_done() test RTL8152_INACCESSIBLE
-before each read like the old loops did? The former would also cover
-other ocp_read_word() callers that run after the device is gone.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208072343.2411-1-nic_swsd%40realtek.com
