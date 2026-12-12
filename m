@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095072;
-	b=EYsjDT4xFcw7Xlx2g6c7oMZAXQ+prCC+QH2k+OzFUE9mZYCZ0mf7xB57Ki/pqlzwQz3k
-	 9aymCQWAZcbhUAESAzKIjs/lDlMP2APV+Id01PsZW86vOoxcxzBGqeaPDaRwNJjfviFAV
-	 GOojGBRMXj0RMlZYla8krt2v4iMjlNPoHGmLq3GAeyYdkX1uS4IdQEbG1eFRnX8Lxux13
-	 MwaAazqqkRsPldSP59BLAaegxbS7UL3BPpKs4TVWOacDxQRotQy8OkJpW0Wf0kpShQF2Y
-	 P0vy1J3s9e+/VmB8+FB7ByeeJKBrsK0RhP+RDkd/gkvAAkqA6KwdNiIHBdYskN4FknQ==
+	t=1797095298;
+	b=b+4j7xO6159ylnqjjlihFd7A5BISaK/hwsECotiZgylKaPa181exD8BDy6ERUuK1tyQI
+	 aH7O/6DHEsfBv/LFf1jj8zJPG8CnPwWuHYWFAf8kn4rfThRfSMBvhVrHckZWZm6i266lK
+	 KIgsSI5Vvz+KEu1Pz7XZMIxQhj3x1Oomwr/n8/xaUz5cJP+VjUQA9guzyknPkOrVGIlJB
+	 YWYvRt8BHLX1Bu5ROPGM0AByOnUkoukvIPJTGfmgqBY9N5lkB/ba+9tnQNTZgqI2tNZgz
+	 nYfEM9LFzs1VPobHVjaHPqmwsdq9k+G1g2EE4O85BVsQh3R0dJeFbH83d35UYGKYIxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CdniD/qtlCQeXvQaYk3G/x7mZxeNAVLuB08ijRH0/nA=;
-	b=FW+wCTY5i13ptvPkJ14mk5I/+rF7HuWVC7vZRN8bHizPGYu8Db3txthB5DF1MFNpIUmN
-	 KdFh7zSA/UZYYcVDWazoKrtazkiH+QzPpgHh3poy3R8e/GTEfkquKqFIq+9wY8QklNDSy
-	 GU2KCCqQT02bIyuK6MEefNWB6V40XnqtyNFxQfaJMMvCc5nszCG9cNKV1bw/thrGg5lIt
-	 FyRMbdNA7v9TXEO73e+VHnqQZdUXtsDRVmOGmNSmOcDmsJ6zvHCJeNHGiRsElDKcg0r7U
-	 y6Gpbg7lqpMOAy8Zjq7wm3u9HsubhQA/Ut5Rm+qVCJVgsKKafY7Q+KRt5n3wUJu9Ymg==
+	bh=M34yeVMET+/ApLM+udE5HbYIEjEmAMYtEWwy3QcSpy4=;
+	b=iuGgs1Va+SVQU3Mjnk2aQYQNPTyJrczx+7C80mfu7aJEdxT/I27W5Xvu/2UlybPGkySF
+	 Gf4CAEGU3DsJbXBSD6Z6GhsJ0N+i8SsgTLJBANDQVx1neNa64B/EkBvACwl4AVgKaFCaX
+	 MScDkGO1qUs2cD4vOB8kjOY6QHr8uE+ocrY9cNS2VGCJZQy/dC+RZBFrpaRXgSV+SMWGz
+	 i4qu9lDsasto+0jGlEKNsGnf52bFi0F0Tpa8nEdwsCxY61xB0jhu6t3KgtYynm6YGz9CG
+	 xywPRLyj753qICJbIMXvfjMsCiNSV7J2uWmiy74YuddmhbpkdAC9TF0aVA1RMsRfV2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rowland.harvard.edu;
 	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=ZVEdr+dj;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=t+u63IGv;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DBB606A325
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 17:04:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DBB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D89606A325
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 17:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D89606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=ZVEdr+dj
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94a08e4f95eso191366885a.1
-        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:04:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=t+u63IGv
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91e7af9a67fso13337816d6.2
+        for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 09:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797095071; x=1797699871; darn=vger.kernel.org;
+        d=rowland.harvard.edu; s=google; t=1797095296; x=1797700096; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CdniD/qtlCQeXvQaYk3G/x7mZxeNAVLuB08ijRH0/nA=;
-        b=ZVEdr+djqhutYZDVe38DDPyafuISUHZvv7p1qyvzgC9WXp9OqZ3UoobAA/9pZz5KzT
-         e6DqAOrG5ny86cteVlPWI5QxOf/NpyUVrviNOLFUFXhabml1tyBh+7PFY2bceNkPPlGP
-         kvh7NhOcVUWoTu//HcKzCIj/+hbUiKrHas3OXCl3P3qMdOFOMgQFg0V9MnjDXX7yRQXg
-         o1ry17wB2LIfUkMr3Lb/HJlodYP6a3P68t3Yi23N8OA14Fh6ej/udNMvYZ19eHh72asc
-         JnRjJqhGbinlnn2n63srCvq6PF4XyF56d+B4ZBZHt8d8CxLnen9n8rAceRCUEQfGXhBK
-         pn5A==
+        bh=M34yeVMET+/ApLM+udE5HbYIEjEmAMYtEWwy3QcSpy4=;
+        b=t+u63IGvQIp2RQKnlR9xDlK3qtPLVuFt9gQahJN76OODOILFljjFGHqStJMpBqrLgp
+         dUPoaU+7r8bJPjHkTw1Xs0IYDPQJFwgRwp4uC3HcaPvfyrDOwV3vkv5/4EpaT5hiWRUs
+         tN39XzdeY3Eb7dFIhwDhD55ijpGim3M8JHCSQuudy/FpyKERtjoYHaAU5ioztco+V0L0
+         HcRr9GjWyLqQnHk/ai2yA91YRnePXYrQBemiJKHabuPN3SC091NLKj+nfliXPdy/l8Dl
+         q3ax9eSIW5fGt5Na39+TEtEAP3oSMgWxLJJr8d/Na7AI8kxOlG5T6HxAlF2WYeH6ay2f
+         as1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797095071; x=1797699871;
+        d=1e100.net; s=20260707; t=1797095296; x=1797700096;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CdniD/qtlCQeXvQaYk3G/x7mZxeNAVLuB08ijRH0/nA=;
-        b=jHyATpBdQy95zGEz4tEzjP4k/cuv4y4ba0mWVEGm8ECplvA+I8abW+oejdZKaBFM/7
-         5YcYbvb8fHtbpH08NAYZs3MZS/2w1xuOvj2FqtqoVCBmpXEC358TqLRZnUlB7Zc5XY9i
-         kAfQbxwQiwsqiAjtwKqVn2M2NFtgDJwrpdGs6LEdj0e16RK1mA8ESD6slYcmJ7BbcWDS
-         wTt9aTd2ciWAXQJwExoq7GaUHZyCQsu6/a7mE3FVEBeg0tlc+LxvVBWGHJPzyTyro+8G
-         L1oWIfx4phaWsVnxJ+F8knLqvHmosQytI/6vUhigMmPDGS3YLlP70CMewZW+MtkfEIId
-         nFJA==
-X-Forwarded-Encrypted: i=1; AL+hErHZCmcqGzQHERVX2sG7u9xxqKK6f9IENTPFGLrN1Z9HYv2X6uIh/jRydbr3iclP/WqrKkummBUksUo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+daEdxAUHoc0yKUYBaYIWdf+6FIWCH/eufH9J7/hpV8rymnW1G
-	MmkrWV+X05cBFXgFqHSaXg0T51OMXrb87gXnetA35EnNqgON/MWA05RmJPBPC3fR5Df2J8Z21Hd
-	Vq6o96Q==
-X-Gm-Gg: AZFdTZcc5uDDdsoFgERgARtwYay11XsLPHUQklcjImAhXPhR+Qmz4wLRGcD9RnsCnZ9
-	6W1mQNTGecX+YMmNZgTYRUx2smIrXmj+HKMy0N3ph1KuT0mtJp3PkQYLLXW29j3ZkU36FfgxyCf
-	/i8iigmEf81afkT4Abi5PZsAwFcNQANDJoF4vPTnvR8YD7Xcvo/Lr3hLGUCTuL5ZSOlkznCwgAJ
-	Yb7lYztrH1D9vISBiKKsT/iaJPTICnZzHo6otJDoJhc0ZYIu/87wGLxy05om0HqRrP9lvgZ96NK
-	YYkIidDOmpiydI8sFsLi3RVE86qYqPZP/5lHRHXn2BCDlSPhLq2GpxcqTgLTq5T/8O85lLxRpAa
-	KT1NOv8NSCc94wlwGlBJMFHglWuw3n1VlW1QsluA3Lj51kGgPyVYtuKCfFvVo8s2FmfnbNkIiNo
-	cJg9WXnBVq+frE0fbOxNjDvCO0XpPfBvkycem8q1ExWftZzjxSKyLPFb2Xmtuomz7/yzvNitRbT
-	TTtqJFzW9KG7qRDOMFzDLJZm67p4CLshNGmZfdfu87GEzvCt81S2Y/JRilPExmTy1VIH5baJPcw
-	dL+mmKJLtvpQ9njMMk7pKynoKbvy9vJf8SIwR4VuiLULjY+NMns=
-X-Received: by 2002:a05:620a:4488:b0:94a:9c82:94d0 with SMTP id af79cd13be357-94b00219381mr243888885a.8.1797095070877;
-        Sat, 12 Dec 2026 09:04:30 -0800 (PST)
+        bh=M34yeVMET+/ApLM+udE5HbYIEjEmAMYtEWwy3QcSpy4=;
+        b=MOsdOfa6rXkAgGArxen4sIVL8qd+H1tvcy62p96tXfu4eiLaj+03ei4p4VHGho+zZz
+         IpT02IKdfi/nx06dBlDVrpw90rE/l2sMNrfYh3OpEZjp7/CfNTFV95BWqzUhv2HxFWxO
+         eASOA+IcXjBT90v6w7EVX5PE86KpLdlXn7ZpR9Qbhq30ITlXrAdXpC7Wh27AegB1fv/a
+         bO6YmUM/DPaYCq3ZQN4/pLvmWcynkkiwKpy2ywARk6JvAz0IlyKFDnvGcYh5zi/n+Xk4
+         v/MvT3Hm6i8HGWgf33OSPVa8BnUflgjw7NcGQid4EQPHUlQs7gGqBKXJb+61FltpFJKf
+         Rugw==
+X-Forwarded-Encrypted: i=1; AL+hErHaE4WQquQwof5FBivgxod4C+clU8//urxfYwRYCRhjVqpqNEfR3K0Fb2Avi7+b0rYeq9dtLFNUwqM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC3X2Wfpy74jB3m+4JU1UjhGEiDl2gFI4PULUj4KL1KiZzR8EN
+	Aa+888wC2ad63VD9OhY7KDiDVF4hBLN3P+6/h3XsTIJvwLhSboiGAtnkkt7sev6D5XvFhNGa2Jm
+	Hd6qB0Q==
+X-Gm-Gg: AZFdTZe3i2Ro2O5JaWyuiLdapEx6yMPSSwEFyCZTWVbNe79aM5tAntMejQnR/xw1hGc
+	+gMr1EBF8wurAOAMs4Fdz0UDWVC9qkvlN0i1s/GFveHjvF/vM8TRZd7DCB+RqmRt1XtolRtsQAh
+	HFn33UMpTIchsWiYOVONZ+aFlhSjyUw8dWiGvdbnsrrClW9FqpPEZWfCZdL1WQVdnbwE2zvcYhu
+	LqbMrmOrARtHzqPJxY30J1/3UID27GXFXBlRWjZQUJpc9NnQaivP9t42qWLlqGH0d1h3OCam9fe
+	V+w3lkd8sSVdZdF1+FeXapttmC42JXiVx8Bbs4xF1i9mjc5/mabqJQKmzYOhxw6KM3EzLPLmc0E
+	/Ph4wlrJyQOSBlG192wsgioAO+TtSXhABu++lRwKF3ZoHkdlg144zHTG/uslier4KB0vjfoYofk
+	kFTACMWxEPG1kVX79VcObBtGHkrvRd2flFMZ8H5I9/gS3KZ+/R6covP3tcoGWPR1yoCaBgv3rlz
+	KtRaR0sFDIn1Ky2fVaLP1AGMk1LKt3xUh3Ve6tODtI+ofEThnKCUJjEkJ4YZ8wkN4PLk92PYWX9
+	9BWEpOh7QhDR9KIRieM3d7pQEIa6IOuSspQoDhFwTXiYEMM3rOM=
+X-Received: by 2002:a05:6214:c66:b0:923:d044:964b with SMTP id 6a1803df08f44-923fbeb0144mr24938216d6.6.1797095296335;
+        Sat, 12 Dec 2026 09:08:16 -0800 (PST)
 Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c86sm503391385a.19.2026.12.12.09.04.30
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f11cc0sm48810366d6.39.2026.12.12.09.08.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:04:30 -0800 (PST)
-Date: Sat, 12 Dec 2026 12:04:27 -0500
+        Sat, 12 Dec 2026 09:08:15 -0800 (PST)
+Date: Sat, 12 Dec 2026 12:08:13 -0500
 From: Alan Stern <stern@rowland.harvard.edu>
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: gadget: net2280: remove sysfs file before unmapping
- registers
-Message-ID: <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
-References: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	"Jiangong . Han" <jiangong.han@windriver.com>,
+	Kees Cook <kees@kernel.org>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Message-ID: <2b7cf788-a064-4409-87be-5668330a8b1b@rowland.harvard.edu>
+References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,50 +102,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com>
+In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 
-On Sat, Dec 12, 2026 at 05:54:00AM +0000, Lingfei Cheng wrote:
-> With CONFIG_USB_GADGET_DEBUG_FILES enabled, net2280_remove() unmaps
-> the controller registers before removing the registers sysfs file.
-> A concurrent registers_show() can therefore read from unmapped MMIO.
-> The callback takes dev->lock, but net2280_remove() does not hold
-> that lock across iounmap().
+On Fri, Dec 11, 2026 at 10:52:40PM +0800, Yuanfu Xie wrote:
+> mon_init() publishes the usbmon character device before it initializes
+> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+> which mon_init() calls at :350, after mon_bin_init() at :347.
 > 
-> This can cause a page fault in registers_show(), as observed on x86.
-> The same cleanup path runs if usb_add_gadget() fails.
+> An open() of minor 0 in that window goes mon_bin_open()
+> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+> mon_bus0 is a static object (:28) that is still all zero: the lock has
+> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+> __list_add() stores through a NULL pointer.
 > 
-> Remove the sysfs file before calling iounmap() so that active reads
-> finish while the registers are still mapped.
+> Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+> unmodified usbmon module, with an open() of minor 0 in that window:
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+>  BUG: spinlock bad magic on CPU#1, dd/87
+>   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   do_raw_spin_lock+0x160/0x1b0
+>   _raw_spin_lock_irqsave+0x48/0x60
+>   mon_reader_add+0x29/0x1c0 [usbmon]
+>   mon_bin_open+0x1d0/0x270 [usbmon]
+>   chrdev_open+0x159/0x370
+>   path_openat+0x96d/0xe40
+>   __x64_sys_openat+0xd0/0x140
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Move the three initializations to the top of mon_init(), before the
+> first call that can expose anything.  They take no resources, so the
+> failure paths below them are unchanged.
+> 
+> Fixes: ecb658d387dc ("usbmon: bus zero")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-
-> diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
-> --- a/drivers/usb/gadget/udc/net2280.c
-> +++ b/drivers/usb/gadget/udc/net2280.c
-> @@ -3598,6 +3598,7 @@
->  		free_irq(pdev->irq, dev);
->  	if (dev->quirks & PLX_PCIE)
->  		pci_disable_msi(pdev);
-> +	device_remove_file(&pdev->dev, &dev_attr_registers);
->  	if (dev->regs) {
->  		net2280_led_shutdown(dev);
->  		iounmap(dev->regs);
-> @@ -3607,7 +3608,6 @@
->  				pci_resource_len(pdev, 0));
->  	if (dev->enabled)
->  		pci_disable_device(pdev);
-> -	device_remove_file(&pdev->dev, &dev_attr_registers);
+>  drivers/usb/mon/mon_main.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+> lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+> built as a module from the unmodified v7.3 source.  A test module with a
+> kretprobe on cdev_add() held the insmod thread for 2 s after that call
+> returned, and opening minor 0 from the other CPU then reported "BUG:
+> spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+> NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+> and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+> the same trigger opened minor 0 with no report, in 2/2 runs.
+> checkpatch --strict is clean, and the patch applies to master
+> 07aa4b02beee, where the order is unchanged.
+> 
+> A reproducer is available privately on request.
+> 
+> diff --git a/drivers/usb/mon/mon_main.c b/drivers/usb/mon/mon_main.c
+> index 600c9de84c7e..c040ed6bec2b 100644
+> --- a/drivers/usb/mon/mon_main.c
+> +++ b/drivers/usb/mon/mon_main.c
+> @@ -306,10 +306,6 @@ static void mon_bus0_init(void)
+>  {
+>  	struct mon_bus *mbus = &mon_bus0;
 >  
->  	ep_info(dev, "unbind\n");
->  	usb_put_gadget(&dev->gadget);
+> -	kref_init(&mbus->ref);
+> -	spin_lock_init(&mbus->lock);
+> -	INIT_LIST_HEAD(&mbus->r_list);
+> -
+>  	mbus->text_inited = mon_text_add(mbus, NULL);
+>  	mbus->bin_inited = mon_bin_add(mbus, NULL);
+>  }
+> @@ -342,6 +338,10 @@ static int __init mon_init(void)
+>  	struct usb_bus *ubus;
+>  	int rc, id;
+>  
+> +	kref_init(&mon_bus0.ref);
+> +	spin_lock_init(&mon_bus0.lock);
+> +	INIT_LIST_HEAD(&mon_bus0.r_list);
+> +
+>  	if ((rc = mon_text_init()) != 0)
+>  		goto err_text;
+>  	if ((rc = mon_bin_init()) != 0)
+> -- 
+> 2.43.0
 
-As a general rule, removing a device should undo the actions taken when 
-the device was added, _in reverse order_.  Since net2280_probe() calls 
-device_create_file() last thing before usb_add_gadget(), 
-net2280_remove() should call device_remove_file() first thing after 
-usb_del_gadget().
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+
+Although personally I would have done it the other way 'round: leave the 
+initialization stuff in mon_bus0_init() and move the mon_text_add() and 
+mon_bin_add() calls to mon_init().
 
 Alan Stern
