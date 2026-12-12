@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091642;
-	b=n13S+McAlcGMvoVmITlpfAjnZ9PZkRwjo0ryvI4EBaXX57Sfwh5biehxET0o0PxMLxXw
-	 VbgT2tTlBDFadd0ewMiqtyHMATTjU65x1J6Zh4+lrQVSMQW8pPZ5cWaipHRYShXcMkjtM
-	 aCfARTMdM7+TxpOosJoU84gInbVXEJyu9ZXt8Fc6NhuDemXRB/31rTHxy1t9Vsb32CXyw
-	 2bbp5WdArwQoXyQf/dmNphIRXL3+Lsgavzb3T6p5kjXXgOM6Q/hviAgvQgTkASQu0t9fa
-	 0jt0cq88mLcmuRfi3ArsvkkkXYOszTQcjQ7RcG9QtFbmqrTLkpLdz+k3AeCaIcKYOQQ==
+	t=1797091673;
+	b=3gcaF9nmWfBha4AKQFbNdbanNrJEJtY3UjlXavLYuYrPa+SV5tjwV5MJgONxBlEPyo/Y
+	 blTjEdtZ51bW2G2APhl71nHBZY8TJPHa0iOFMNpfuuh5myeJdeeB/YxHsADL9oaeuWZqo
+	 buSqzDDySDgLMh5xFjWjl1+wUC8OjGHBzuUDO9zF8DwThTeCI8Pay/t0q5Yk4IxUlPkFS
+	 dSU7moCwzqxDse7emQA8eJDGdPe0YxG5Maj3kHx3NjK27oKfiTxcml5kqGq25gEG1s5z4
+	 G12CyckUFoa72NwoVYjSryX254nVjekuYNV0GT/gH62tixpsm7mTIENf4W9X44aXOVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091673;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1oXkxO1h6V812TiF/O1x/VHzTrjuacj4zM5e5pF589E=;
-	b=v2LHVGwQslIWP+pAD8lTJNbFfzD/DgOWvDXLEkbfIu1aeEB6kSWkxCbx9zsrmjG+6sUe
-	 s0zj+bw8QKTz8zpfAXvPwfjdLhrEpiYU/gQHGbyL56m4G+dauk1dx3UrplsfHZrsuAlXs
-	 l2PJE5sNmF4MXCJRUMAtF4HdHUe6GKHAq5UzaQZcdDXBND2TqynoKflWx+sNH0AuqgDPL
-	 b1OTfw+HprATFD7IKlSlNXK/TWNBTBZPV8pif/EuinSh76zCYue2tDnaJIr2SDC+udwVm
-	 NDkj58PCqTyKKcxHLoW8Drcjf0bhThCDagvcqfuB/bzAoeRUrSsgX0rshNJk18t01Nw==
+	bh=j7gXjfvpb8W0H7IzgP1nvRC85JDGL+H/RRoJZTsop9Y=;
+	b=QeTCxcSXj0uFHvdL96mLqPpSaY+3YD3ZrdtizufzkDEg5QTF3VdzLCOZ7+wgb54oKdO6
+	 gyKQSMNzDwrSP3d3XVS04mDb9JXY69H9owjrTdYCqWGtmdbgijBvxe39RE6QRupneipId
+	 rWvHw/FXEpLe2brgubf5f5lS+XwNQyyBh8asZew/A1NRTZ7UksfM7CuShB9qXtH6dzAZZ
+	 QUWyJGipcqqtwqeKHWDfZjFzB5H4V3X4nNXWwFD/11POtBE3b5EU2227vAJ2BYHIlnJgn
+	 LCHAogowe4VG+W7ZRR+wN+0QapIQkRK3C1DjJQbkuOwlx2X7G6qHnNJF/tXNmbL/ygg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoRLHKIl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwGaGsNw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8CA606A327
-	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 16:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F59B606A31D
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 16:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoRLHKIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E111F01562;
-	Sat, 12 Dec 2026 16:07:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwGaGsNw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B06E1F01562;
+	Sat, 12 Dec 2026 16:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797091642;
-	bh=1oXkxO1h6V812TiF/O1x/VHzTrjuacj4zM5e5pF589E=;
+	s=korg; t=1797091672;
+	bh=j7gXjfvpb8W0H7IzgP1nvRC85JDGL+H/RRoJZTsop9Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JoRLHKIlC/gUD/UEy4Jkmm2FAesPei0dYKOoUIaOFn05CW03Rc97IsPsOFBXPyAkO
-	 frDFGY3oz5nQnbFIs0THGyaHSe2/8aTOuxXICOOzjRp6wlIIJJdNMIJd56B9eyrepE
-	 Ahtv6e5JamWgvdK7FjPaWfZmlJio+iJLt1wuDEcA=
-Date: Sat, 12 Dec 2026 17:07:16 +0100
+	b=zwGaGsNwk6hTU+NPZ9twLKZhPFoHuZvZoL6MPIySJ/t7XAMJAdqwbFlQAFg0/tM4d
+	 rMkk2hEJDB4ZgsSvx60kqfGE1Tq5Mj6gg/5bu1Ry4bis/M9dBdS/+4q0bV588i5bJY
+	 oWwJq+fLK26HOuMk/0Rhq3tdU1kNQijB/Wg5UjEc=
+Date: Sat, 12 Dec 2026 17:07:47 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: faycalbaklouti <uugzozefng@proton.me>
 Cc: Valentina Manea <valentina.manea.m@gmail.com>,
@@ -48,11 +48,10 @@ Cc: Valentina Manea <valentina.manea.m@gmail.com>,
 	Igor Kotrasinski <i.kotrasinsk@samsung.com>,
 	Krzysztof Opasiak <k.opasiak@samsung.com>,
 	linux-usb@vger.kernel.org
-Subject: Re: [RFC PATCH v2 4/4] usbip: stub_rx: reject negative lengths and
- SG on control or ISO pipes
-Message-ID: <2026121254-aversion-itinerary-3170@gregkh>
+Subject: Re: [RFC PATCH v2 0/4] usbip: fix residual wire length, ISO and flag
+ checks
+Message-ID: <2026121222-prism-refining-4f02@gregkh>
 References: <179705376184.2692759.3157093445238577862@proton.me>
- <179705376185.2692759.6061876429070642471@proton.me>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,11 +63,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179705376185.2692759.6061876429070642471@proton.me>
+In-Reply-To: <179705376184.2692759.3157093445238577862@proton.me>
 
-On Sat, Dec 12, 2026 at 05:37:08AM +0000, faycalbaklouti wrote:
-> Not signed off: I contribute anonymously, and the kernel requires a
-> known identity for Signed-off-by. If the fix is useful, please take it
-> over under your own name (see the cover letter).
+On Sat, Dec 12, 2026 at 05:36:13AM +0000, faycalbaklouti wrote:
+> I cannot add a Signed-off-by line: I contribute anonymously, and the
+> kernel requires a known identity. If these fixes look right to you,
+> please take them over under your own name.
 
-Sorry, but no, this is not how kernel development works at all.
+Nope, not allowed at all for obvious reasons.  Please follow our rules,
+there's no reason not to.
+
