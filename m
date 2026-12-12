@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099743;
-	b=HGmDEPo+OewmB1x8WT/AtENc2q4swSJc4ZNwyn+I6dio4F7jvStTiPfg9AcFjWUQt0TJ
-	 irmVXfuPiJx05zYu2o9UMsQsuzy1JFz/QH/SE4QqyygCXra64ARrV2HlQPX2m7no7uQOy
-	 f5tqikgLReYA9cjn9oIbnidN+ONXL45EfFh+OZt/g45kPxBeTyOPSltoIb5OXLjbF09T+
-	 5PKNlJkoVSGijWYWH6fpPhUpQLRC7tTEMnk0Z3pDIvPoQ+3Q8PmrQiIh4YlYlKpFxClny
-	 kyaSSEdq4JGRV4bS0PA/zn+I1q20v512EROQTgmovbiOWUz2dRuBIi7Obi3hDbh09qQ==
+	t=1797100684;
+	b=Z7ZgoAqGte0ejdVpInyrERkXXZIUWOrPblxpA2vjAzEzVFllSj50V/77spsmEkbj9cw+
+	 CTXZdG4M1TmWKV71UE4PUa7V/g+oZ+KgWPzpaxCBt2Vyno1iOnkH5GLJhwUhEVV7CzV60
+	 4dpwkzOPnNHfuDXWJw3SOg9yYBKbdhEOHwl2J6Qc4OKCzteeMoUfxooY+dcXhM6r2XYbL
+	 4SN24EzBdnDAB8YtYniigXQ1XcowhEoIoM66wEUMaeqPb0LB8qTxb54Wn+udeZcaOfH9C
+	 cEDKV6r1kqjvA09lqUh6ujNkBy/cT7vzAhobEQg/mCJ0XNOpZqSlcAd8z9dm1JQloCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099743;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6iSK8jqrb7hT6GgOEs9gQ+e3QEe7AUMBm768gaaobKM=;
-	b=oXQ4A+3marY8GjvlXDbJpZNVGsypRY8NoT0spQWmoLXvqdY1oavqu0VxXL9rjR1AIMIj
-	 1IgCnG0BL9ZhT1SNVvdKW0uaCB1ax1HA2qHH9EHLLM+RLKT8cHdFTewf5+ejZit/ZrY7g
-	 Q8x64/u0UKlYC8RlicRVGzqj5i5rDmVToyDosnbsHe3Bn0Wvjeq1rOh5SYmE0zPBok7/G
-	 rXXqxM5qIoZ7+aXNKLSzB3x8PCA3my9H+Kqk8Q3PyJXgAaiFoTBFESRPEKDWFnslvs9MT
-	 hPnKlv8aWAENz00GbeCnD39LnxxueM2MmOLuAQsTwJRkrMeHhKF+88Tj6PlQ3kXuw/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100684;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6cyQ1lX0l+/DE7cLaxKhPgQ+jz7mPdDDk34G/bPD/vQ=;
+	b=nZXzuq0aemZkk4GGcBeMrO0b6QLKeURblYhH1tVKFfzBudWyxgvjKBMY+tE7TbgsTrwL
+	 +8RrDiH8T4RYg5hu2Kw77tCPb2QMCfP+L0ebgd6JMn3wCNLX5pA6plrWvJN9FT1QiPhUL
+	 eJPH6NpwqZrMSqzRlVwZxkSdDmTErKuHcq9/2kUd600QmZ4gocsuS/Xy+3W9wIB0YQs8H
+	 4TV8AGfSBTS5zvyuhz/YrdKTq3asjyMdHpY4SK3/vv2pH3Hscv5W7E6E1FV3ZGqHegL+g
+	 GbOoceW8gg7gcA1CcmQITokAqbMmp/ZcQ/3igiP74+tMir8ZSGrIN0JH1mk+yo6rMWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvxmzJJe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SRQAeqU0;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90507606A31A;
-	Sat, 12 Dec 2026 18:22:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9253B606A31A
+	for <linux-usb@vger.kernel.org>; Sat, 12 Dec 2026 18:38:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9253B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvxmzJJe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B6D1F00936;
-	Sat, 12 Dec 2026 18:22:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099743;
-	bh=6iSK8jqrb7hT6GgOEs9gQ+e3QEe7AUMBm768gaaobKM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JvxmzJJeyCf4u0VhzRmO6HlZp6PtpaUSgVF4kG37itslC4NrBn+lEWh9Sl3EejCqu
-	 spJks0VJAIDFaQtanbTEoOzqOUFJILv1bS4/pXeWgEmW9rKVpJCY7/RucxH2TaQxd0
-	 W0ACfBZAzlRjyfmuzVNoKSG1naD1/Ojb4jwRiBc+x3KPIJM9vpi8CnQ/1XKZp/YULK
-	 v6THDBvcAwY4jHmjCNc+k3Z4SU3i+97chGj2HJkpnKhmh8zBrq/2N1GSAzVYZxdFt7
-	 //zoVQuOk/C+QKTrPLdqiFX+73R711lRmXTKjiW/HYjFzlQoPWe8GNjdDIQkzuBnxz
-	 HpEjq7z5jBvLQ==
-Message-ID: <sashiko-outbox-265868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] usb: dwc3: dwc3-generic-plat: Add ST STM32MP2 DWC3
- xHCI USB controller glue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marex@nabladev.com>, linux-usb@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212180652.160145-1-marex@nabladev.com>
-References: <20261212180652.160145-1-marex@nabladev.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SRQAeqU0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797100680; x=1797359880;
+	bh=6cyQ1lX0l+/DE7cLaxKhPgQ+jz7mPdDDk34G/bPD/vQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=SRQAeqU0lGkEAOW9oBcsS9Af3255i2YjogLIKX7nEO+BLQtw7oNMlILRftavlRxcP
+	 vh72bx6BOp1CE4oHYgdrleNma8nZ5ZVO6Ax9MuBEouz5u2k+8xVyJSBXfiLME1mUu+
+	 Ykmp7/yE8lKyqkX4v0gY4gkZDrEjaKxf35wnpXc5D9vrZfA0bjhlg1ZYCOt7xoOIkK
+	 HTL+z8jGz8jfQ4VQiqwMOVRkBTFix/TLwEV9gxixSeJq9W6ltHdFTMFhpS+sKATUE4
+	 gi3Z4Ra+SGZeoMEpI+kt796QdYXyofkqYVRf7n/ypcIyulVNeIBQv1Mr8WFuP86Idv
+	 qpiFkCTdZaEDQ==
+Date: Sat, 12 Dec 2026 10:27:36 +0000
+To: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: Hongren Zheng <i@zenithal.me>, Suwan Kim <suwan.kim027@gmail.com>, Anirudh Rayabharam <mail@anirudhrb.com>, linux-usb@vger.kernel.org
+Subject: [RFC PATCH 0/4] usbip: fix use-after-free and cleanup bugs in stub and vhci
+Message-ID: <179707125195.2941208.7396187423049414477@proton.me>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: f9ccb2beb03e2c900b739c7cabbcba625eca142e
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,108 +61,59 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:22:22 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: dwc3: STM32MP25 USB3DRCR not restored in
-  dwc3_generic_resume()
-- [Medium] usb: dwc3: USB_DWC3_GENERIC_PLAT missing select MFD_SYSCON
-  for STM32MP25
-- [Low] usb: dwc3: duplicate dev_err_probe() on st,syscfg lookup failure
---
+Four fixes for usbip found while auditing the USB passthrough path of
+Qubes OS, where usbip-host runs in the USB qube and vhci_hcd in the qube
+that uses the device.
 
-commit aa0760daf9b07e68489aeeaaa214cc0218bf011d
-Author: Marek Vasut <marex@nabladev.com>
+Patches 1 and 2 fix use-after-free bugs in usbip-host that the usbip
+client can trigger: CMD_UNLINK keeps using stub_priv after dropping the
+lock, and the submit loop reads priv->num_urbs after the last URB may
+have completed and been freed. Patch 3 fixes the error path of
+stub_recv_cmd_submit() when an allocation fails. Patch 4 makes
+vhci_hcd give back URBs that were unlinked but never sent when the
+connection goes away; today usb_kill_urb() waits for them forever.
 
-usb: dwc3: dwc3-generic-plat: Add ST STM32MP2 DWC3 xHCI USB controller glue
+Testing: each patch was tested on a live kernel at c7e6e95444f8 built
+with KASAN, UBSAN, PREEMPT(full), DETECT_HUNG_TASK and FAILSLAB. Two
+2-vCPU KVM guests were connected over virtio-net: the server ran
+dummy_hcd, g_zero, usbip-host and usbipd, and the client ran vhci_hcd
+and usbip. Each fix has a reproducer that hits KASAN or a hung task on
+the unpatched kernel and passes on the patched one; each patch has the
+details below its --- line. All 5 attach, transfer, detach and
+re-attach cycles, 18 testusb runs (bulk, 8-entry scatter-gather,
+control and queued unlink) and a 1 MiB byte-for-byte loopback check
+completed on both kernels; testusb hit patch 2's KASAN report on the
+unpatched server, while dmesg stayed clean with the patches. A
+userspace ASan/UBSan harness and W=3D1 KCFLAGS=3D-Werror builds passed at
+every commit. No physical USB hardware was tested.
 
-This commit adds ST STM32MP2 glue support to the generic DWC3 platform
-driver, configuring the SYSCFG USB3DRCR register during probe.
+Kernel config, reproducers and the full serial logs of every run:
+https://github.com/faycalbaklouti/qubes-os-security-lab/tree/1b27a25deb3c67=
+f9230574118a35f2757f807c9c/proofs/linux__usbip__stub-rx-vhci-four-fixes
 
-> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
--generic-plat.c
-> index ad09065825057..b32fcbf8ce211 100644
-> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
-> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+These do not overlap with the usbip v2 series I posted earlier (bounds
+checks in usbip_common.c, URB flag masking, stub_rx length and SG
+checks); patch 3 touches stub_recv_cmd_submit() too, and both series
+apply on top of each other in either order.
 
-[ ... ]
+No Signed-off-by: I post under a pseudonym, and the DCO asks for a known
+identity. If the change looks right, could a maintainer take it over and
+sign it off under their own name? The change was prepared with an AI
+coding assistant.
 
-> @@ -86,6 +93,39 @@ static int dwc3_spacemit_k1_init(struct dwc3_generic *=
-dwc3g)
->  	return 0;
->  }
-> =20
-> +static int dwc3_stm32mp25_init(struct dwc3_generic *dwc3g)
-> +{
-> +	struct device *dev =3D dwc3g->dev;
-> +	bool ovrcur_polarity_low =3D device_property_read_bool(dev, "over-curre=
-nt-active-low");
-> +	bool prt_pwr_ctrl =3D device_property_read_bool(dev, "st,enable-port-po=
-wer-control");
-> +	bool vbusen_polarity_low =3D device_property_read_bool(dev, "st,vbusen-=
-active-low");
-> +	bool usb2only_conf =3D false;
-> +	struct regmap *regmap;
-> +	u32 drcr;
-> +
-> +	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
-> +		usb2only_conf =3D true;
-> +
-> +	regmap =3D syscon_regmap_lookup_by_phandle_args(dev->of_node, "st,syscf=
-g", 1, &drcr);
-> +	if (IS_ERR(regmap))
-> +		return dev_err_probe(dev, PTR_ERR(regmap), "No st,syscfg phandle speci=
-fied\n");
+faycalbaklouti (4):
+  usbip: stub_rx: do not use stub_priv after dropping the lock in unlink
+  usbip: stub_rx: do not read priv->num_urbs after the last submit
+  usbip: stub_rx: clear the URB array on allocation failure
+  usbip: vhci_hcd: give back unlinked URBs that were never sent
 
-[Severity: Medium]
-Should USB_DWC3_GENERIC_PLAT in drivers/usb/dwc3/Kconfig select
-MFD_SYSCON?
+ drivers/usb/usbip/stub_rx.c  | 53 ++++++++++++++++++++++++++----------
+ drivers/usb/usbip/vhci_hcd.c | 47 ++++++++++++++++++++++++++++++++
+ 2 files changed, 86 insertions(+), 14 deletions(-)
 
-Neither USB_DWC3_GENERIC_PLAT nor ARCH_STM32 selects MFD_SYSCON.  When
-CONFIG_MFD_SYSCON is disabled, syscon_regmap_lookup_by_phandle_args()
-returns ERR_PTR(-ENOTSUPP) from its stub, causing st,stm32mp25-dwc3 to
-fail probe unconditionally with a misleading message.
 
-[Severity: Low]
-Does calling dev_err_probe() here duplicate the one in
-dwc3_generic_probe()?
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 
-dwc3_generic_probe() already passes a non-zero plat_config->init()
-return to dev_err_probe().  On lookup failure this emits two dev_err()
-lines, and on -EPROBE_DEFER the second call overwrites the specific
-deferred probe reason with "failed to init platform".
-
-> +
-> +	return regmap_update_bits(regmap, drcr,
-> +				  STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT |
-> +				  STM32MP2_USB3DRCR_OVRCUR_POLARITY |
-> +				  STM32MP2_USB3DRCR_VBUSEN_POLARITY |
-> +				  STM32MP2_USB3DRCR_USB2ONLYD |
-> +				  STM32MP2_USB3DRCR_USB2ONLYH,
-> +				  FIELD_PREP(STM32MP2_USB3DRCR_HOST_PORT_POWER_CONTROL_PRESENT,
-> +					     prt_pwr_ctrl) |
-> +				  FIELD_PREP(STM32MP2_USB3DRCR_OVRCUR_POLARITY,
-> +					     ovrcur_polarity_low) |
-> +				  FIELD_PREP(STM32MP2_USB3DRCR_VBUSEN_POLARITY,
-> +					     vbusen_polarity_low) |
-> +				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYD, usb2only_conf) |
-> +				  FIELD_PREP(STM32MP2_USB3DRCR_USB2ONLYH, usb2only_conf));
-> +}
-
-[Severity: Medium]
-Will these SYSCFG USB3DRCR settings be lost across system
-suspend/resume?
-
-dwc3_generic_resume() only re-enables clocks and calls dwc3_pm_resume(),
-and neither stm32mp2-syscfg nor syscon saves SYSCFG across power-loss
-sleep.  After resume, USB3DRCR reverts to 0, losing USB2ONLYH/USB2ONLYD
-or inverting over-current and VBUS polarity settings.
-
-A dedicated resume or reconfigure hook (rather than re-running
-plat_config->init(), which allocates devm resources on other platforms
-like SpacemiT K1) could restore USB3DRCR before dwc3_pm_resume().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212180652.1601=
-45-1-marex@nabladev.com?part=3D1
