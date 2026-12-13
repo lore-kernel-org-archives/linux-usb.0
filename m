@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181558;
-	b=r/pQf7WUsl2wHimk5oMIwL5p8sW7jaEvMggJ2MTIbOob7IGMrneQh+wSBIBif2r+nOUu
-	 qX//8f88gGNNO5QzMOkgm0qbQQxS3lnhhTMI6zheSNdnl9XNdD79a+CA5sA2d+Y09HfHv
-	 myVnTYBUmpyCRmzvpyzTGxBs+U4dLRO7aippsMOTV0eBNRh4f+VpWlX7V7t01QC6uqza3
-	 zCm9pX18SeiFMDetv9WJhBp3WoQ9bmuZ2EaB80OOrxBWQrRvcJ0mGFcpxFJzvIBmzhm9m
-	 qlrR9cNevEisLbm+Gbd8meRYmoS+O/fA4fm26BVKBYthl8Dac+YTjncnWUKXLKjCfkQ==
+	t=1797181619;
+	b=sGqZWC87zmJ1uY/w8tEQVZi/X5cJZCiV2EfQN4j1bLAC9j3YEttBg9BrdUqaszCTl3nX
+	 Jr+W+R6KeLiuEmZEnRPgoO3s9wIV2e/WxtYcfBsNsMXlkEh9c1HtuEVv4FR684v6V36Mb
+	 xux68lmtjEnOVLO7C+QSIMrdjLcfZtB73ziNHYF8/BPdY/rNkWYESTH0z1iQ1tsiY/XcU
+	 ivw9LWFXJZS1p6ORGoD5Agz0tDysckbLP4liIdSOdeucBVnS8TLW6PhulUvzQ8WTDENa/
+	 dAnbzN2LgpNrBqOvqruxh0591nADbvtI3vuWdLqhKN3stTYyd5BJi028bysFI/OB78A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181619;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
-	b=rQ3gLX7KPvhSOLc8EuuvjgvZrX/OJjw/dKeQYgLajahe3VJz9cp/gRepue1ka7Gmg7u6
-	 fBM4vcVV70jDusPE2injktX34Xd+BV734yOUvvqovfEgL7dL4f9MP+zyaQFHgPQD3cZ73
-	 JMpBzZ4J8jQx6YzmCERwptdkPHNsvNlLMyGl8WaoV50UEz6R3tD5p5uo9/C/f0QaM4Y1c
-	 dZxVcuSuQtsnmjIvK6egWshenN+TLVJyFU3in6Wull/KEWXTyqpnmI4hlZkldWCo83SXf
-	 s8WgAv7YD010ForTGxZx/pPvtDFusxW/75i4MGPaFpgMvkhOOIrTCVTa3n82340SL5Q==
+	bh=1mgB18SvL5ILCsl6Bgu+Tsx1u7PsQG6HKd/nEQOs0qo=;
+	b=PxQh+SwvFWebZ3aNWJX3y1fSiQIxpnM6mVRT34If/j34fG94+Xno93UrvDtl2lW410fP
+	 2AdcI+DSawqbBnOiNDAVpipcNADI4k2g1N1OTn9LyaDm9dReXyjDhlm0/iiQ72awPaobG
+	 rJt4CnSO1cRhBsM7yvyqxrygUVlaNYjaFYsQiTbjOfyV5lmX46FulCJvoFGlkYd+WxqEp
+	 3B/RlhwFyUgXjNjTL6eJ6lwksBB5fD3WZ/x7iJb9IAPOY8vxE4fjBd7WfW4SvjFECncgj
+	 VWRMKyWMnNh0THz6NO72Ch2ddvT7OeP+8+iL+q5Q1iVlSiYPQFtRntDuGTsj19B9u6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+BjlDZL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F54C606A31D;
-	Sun, 13 Dec 2026 17:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71841606A31D;
+	Sun, 13 Dec 2026 17:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF411F00936;
-	Sun, 13 Dec 2026 17:05:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+BjlDZL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96EE1F00936;
+	Sun, 13 Dec 2026 17:06:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181558;
-	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
+	s=k20260515; t=1797181619;
+	bh=1mgB18SvL5ILCsl6Bgu+Tsx1u7PsQG6HKd/nEQOs0qo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k0Hp8YWppI/T43IDIEwVwEUHpjrNwBUAa/5Vzn7ERODlVqP+uexXfrremDzGya6Lr
-	 tBGvr3IojbDOq3OupY+NK/oWTq1hfJRzQuYDCInqXCWILxi09YVk0m3TA4dUgntKrw
-	 xFvuRRP+6scxiTPISeapbKhansoB/68J28ypB/5pj8BSqSjbzHg9vez305ij/imSoY
-	 e/F8Q0hKoLozGC3RJ2uWL56KCph+KcTA3PVMzAt6KYCYCUBwaUnaOGY1yCva9uqblR
-	 3n1KKnawFSUbJ1wqHks6A9LkPOhWgFOsWnIdBlVFLC61iRkcnYHRA+3DjkpWWOEH3U
-	 ZgOizHqB5XIQg==
-Message-ID: <sashiko-outbox-267032@kernel.org>
+	b=k+BjlDZLurBkBx/HBg0Sm+9+U+YiY7HMzZq+bsyZ45dI37jLOr9eE3+q6fI7Ku+Wn
+	 C65FA4ePkvVUoVG594CAw6hJOeWk9VCWyy6i/dRHbBq/ppovDQD3qWotrAYLNruF3B
+	 vUjXnzfJ2UhJNa3Ps/rsoKBLPEKlP5zd0ErQ/5bsvEQ3+RYAWU+W7S0KZO+2a2S8iG
+	 Ovay+MusEV19loKPnv6isCjJeJ5yYUs3k+ls5oQbBcnB8WTck5PS6kOeQKyajsH//O
+	 IYzmU5CFRtTFnYnbDXbP7AFMwWkCDa6LW8jxQOtyXB6oXCHWGO6y12m4EKLRtOCpgp
+	 gjHi/eRyoIOyQ==
+Message-ID: <sashiko-outbox-267034@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/12] power: supply: Add MediaTek MT6375 charger
+Subject: Re: [PATCH v2 5/5] usb: mtu3: Set the USB2 PHY mode with the role
+ on MT6983
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261213-aries-usb-v2-5-0ed499698d2f@yahoo.com>
+References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
+ <20261213-aries-usb-v2-5-0ed499698d2f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,125 +61,117 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:05:57 +0000
+Date: Sun, 13 Dec 2026 17:06:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] power: supply: mt6375: stale AICR race in
-  mt6375_chg_update_aicr()
-- [Medium] power: supply: UAF of parent and desc in
-  mt6375_chg_update_aicr()
+- [High] usb: mtu3: USB_ROLE_NONE with host default breaks disconnect
+  and PHY mode
+- [Medium] usb: mtu3: ssusb_mode_sw_work() spuriously resumes PM on
+  no-op role updates
+- [Medium] usb: mtu3: MT6983 USB2 PHY mode unset at probe in OTG
+  host-default paths
 --
 
-commit 943c9af017e6613405ac35f43fbd947a03bb8fd5
+commit a0ad08a62da7c4c8e3535bda756359316056c72e
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-power: supply: Add MediaTek MT6375 charger
+usb: mtu3: Set the USB2 PHY mode with the role on MT6983
 
-This commit adds a battery charger driver for the MediaTek MT6375 SubPMIC
-that sets charge limits from the monitored battery, tracks input current
-limits from the sibling TCPM power supply, and provides the USB OTG VBUS
-boost regulator.
+This patch adds a set_phy_mode platform data flag for MT6983 and calls
+phy_set_mode() on the USB2 PHY during role switches in
+ssusb_mode_sw_work() and during single-role probe in mtu3_probe().
 
-> diff --git a/drivers/power/supply/mt6375-charger.c b/drivers/power/supply=
-/mt6375-charger.c
-> new file mode 100644
-> index 0000000000000..f2ffae421753d
-> --- /dev/null
-> +++ b/drivers/power/supply/mt6375-charger.c
+> diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
+> index 262922057b13b..4b6b1a1a71399 100644
+> --- a/drivers/usb/mtu3/mtu3_dr.c
+> +++ b/drivers/usb/mtu3/mtu3_dr.c
+> @@ -136,6 +136,21 @@ static void ssusb_mode_sw_work(struct work_struct *w=
+ork)
+> =20
+>  	current_role =3D ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
+> =20
+> +	if (pm_runtime_resume_and_get(ssusb->dev) < 0)
+> +		return;
+
+[Severity: Medium]
+Does moving pm_runtime_resume_and_get() before the current_role =3D=3D
+desired_role check cause spurious runtime PM resume/suspend cycles on
+non-MT6983 SoCs?
+
+On platforms where ssusb->set_phy_mode is false, ssusb_set_phy_mode() is a
+no-op.  Because usb_role_switch_set_role() does not filter redundant role
+updates, a no-op notification when runtime PM is allowed will now wake the
+controller, run clocks and PHYs up, and immediately suspend again.  Checking
+!ssusb->set_phy_mode && current_role =3D=3D desired_role before resuming wo=
+uld
+preserve the previous behavior.
+
+> +
+> +	/*
+> +	 * Without a role, put the PHY back in OTG mode. A PHY whose VBUS input
+> +	 * isn't wired then reports the end of the session, which the device MAC
+> +	 * sees as VBUS dropping.
+> +	 */
+> +	if (desired_role =3D=3D USB_ROLE_NONE)
+> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_OTG);
+> +	else if (desired_role =3D=3D USB_ROLE_HOST)
+> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
+> +	else
+> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_DEVICE);
+> +
+>  	if (desired_role =3D=3D USB_ROLE_NONE) {
+>  		/* the default mode is host as probe does */
+>  		desired_role =3D USB_ROLE_HOST;
+
+[Severity: High]
+When otg_sx->default_role is USB_ROLE_HOST (the default in
+ssusb_role_sw_register()), does a USB_ROLE_DEVICE to USB_ROLE_NONE
+transition both suppress the disconnect interrupt and leave the PHY in the
+wrong mode?
+
+After setting PHY_MODE_USB_OTG, desired_role is immediately remapped to
+USB_ROLE_HOST and execution enters case USB_ROLE_HOST, calling mtu3_stop().
+mtu3_stop() disables and clears MAC interrupts and powers down the device
+IP before the threaded mtu3_irq -> mtu3_link_isr() can run.  Since
+mtu3_link_isr() is the only place that clears mtu->connected, calls
+mtu3_gadget_disconnect(), and drops the pm_runtime_get(mtu->dev) taken on
+connect, each connected detach skips driver->disconnect() and leaks a
+runtime PM reference on mtu->dev.
+
+In addition, case USB_ROLE_HOST then switches the controller to host mode
+and enables VBUS while the USB2 PHY remains in PHY_MODE_USB_OTG with ID
+unforced and session end asserted.
+
+> diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
+> index 3e8fc6064610d..22d95e32c5657 100644
+> --- a/drivers/usb/mtu3/mtu3_plat.c
+> +++ b/drivers/usb/mtu3/mtu3_plat.c
 
 [ ... ]
 
-> +static int mt6375_chg_update_aicr(struct power_supply *psy, void *data)
-> +{
-> +	struct mt6375_chg *chg =3D data;
-> +	struct device *tcpc =3D psy->dev.parent;
-> +	union power_supply_propval val;
-> +	int ua =3D MT6375_AICR_DEFAULT_UA;
-> +	int ret;
-> +
-> +	if (!tcpc || tcpc->parent !=3D chg->dev->parent ||
-> +	    !strstarts(psy->desc->name, "tcpm-source-psy-"))
-> +		return 0;
+> @@ -399,6 +417,7 @@ static int mtu3_probe(struct platform_device *pdev)
+>  		}
+>  		break;
+>  	case USB_DR_MODE_HOST:
+> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
+>  		ret =3D ssusb_host_init(ssusb, node);
+>  		if (ret) {
+>  			dev_err(dev, "failed to initialize host\n");
 
 [Severity: Medium]
-Can this dereference a freed tcpc or psy->desc when mt6375_chg_probe()
-scans existing supplies with power_supply_for_each_psy()?
+Should the USB_DR_MODE_OTG branch in mtu3_probe() also set the USB2 PHY to
+PHY_MODE_USB_HOST?
 
-power_supply_for_each_psy() iterates via class_for_each_device(), which
-holds a reference only on &psy->dev and does not synchronize with
-power_supply_unregister().  In device_del(), klist_del() returns without
-waiting for active iterators and put_device(parent) drops the parent
-reference without clearing dev->parent:
-
-CPU0                                  CPU1
-mt6375_chg_probe()
-  power_supply_for_each_psy()
-    ... (holds &psy->dev ref)
-                                      hid_destroy_device()
-                                        power_supply_unregister()
-                                          device_del(&psy->dev)
-                                            klist_del(...)
-                                            put_device(parent)
-                                        put_device(&hdev->dev)
-                                          kfree(hdev)
-    mt6375_chg_update_aicr()
-      tcpc->parent                    <-- use-after-free
-
-Any concurrently unregistered hot-pluggable supply (such as a USB or
-Bluetooth HID battery) can trigger a slab use-after-free on tcpc->parent.
-Similarly, if the sibling mt6375-tcpc device unbinds concurrently, its
-devres teardown frees port (embedding psy_desc) and psy_name right after
-power_supply_unregister() returns, causing a use-after-free on
-psy->desc->name.
-
-> +
-> +	if (!power_supply_get_property(psy, POWER_SUPPLY_PROP_ONLINE, &val) &&
-> +	    val.intval &&
-> +	    !power_supply_get_property(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &val=
-) &&
-> +	    val.intval > 0)
-> +		ua =3D val.intval;
-> +
-> +	scoped_guard(mutex, &chg->lock) {
-> +		chg->aicr_max_ua =3D ua;
-> +		ret =3D mt6375_chg_set_aicr(chg, ua);
-> +	}
-
-[Severity: Medium]
-Could a stale input current limit overwrite chg->aicr_max_ua and
-MT6375_REG_CHG_AICR here?
-
-mt6375_chg_probe() registers chg->psy_nb with power_supply_reg_notifier()
-before calling power_supply_for_each_psy(), so the initial scan and an
-asynchronous mt6375_chg_psy_notifier() callback from
-power_supply_changed_work() can run mt6375_chg_update_aicr() concurrently.
-Because ua is read before taking chg->lock, an older read can win the lock
-after a newer update:
-
-CPU0 (probe)                          CPU1 (notifier)
-power_supply_for_each_psy()
-  mt6375_chg_update_aicr()
-    read ONLINE=3D1, CURRENT_NOW=3D3A
-                                      mt6375_chg_psy_notifier()
-                                        mt6375_chg_update_aicr()
-                                          read ONLINE=3D0 (ua=3D500mA)
-                                          lock(&chg->lock)
-                                          aicr_max_ua =3D 500mA
-                                          mt6375_chg_set_aicr(500mA)
-                                          unlock(&chg->lock)
-    lock(&chg->lock)
-    aicr_max_ua =3D 3A                  <-- stale overwrite
-    mt6375_chg_set_aicr(3A)
-    unlock(&chg->lock)
-
-Both chg->aicr_max_ua and the hardware AICR register then remain at the
-stale limit until another Type-C power-supply event occurs.  Extending
-chg->lock around power_supply_get_property() would risk an ABBA deadlock
-with the TCPM supply lock via the OTG regulator callbacks, so serializing
-AICR updates through a dedicated mutex or a single work_struct avoids both
-issues.
+In USB_DR_MODE_OTG, mtu3_probe() initializes the controller in host mode via
+ssusb_host_init() -> ssusb_host_setup(), while phy-mtk-xsphy leaves the PHY
+in PHY_MODE_USB_OTG.  With enable-manual-drd (or extcon when EXTCON_USB_HOST
+is already active at boot, or OTG with no switch configured),
+ssusb_otg_switch_init() never calls ssusb_set_mode(), so initial USB2 host
+mode stays broken with ID unforced and, under mediatek,force-vbus,
+P2D_RG_SESSEND asserted.  In manual DRD mode, writing "host" to debugfs is
+also rejected with -EINVAL because ssusb->is_host is already true.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
+v2-0-0ed499698d2f@yahoo.com?part=3D5
