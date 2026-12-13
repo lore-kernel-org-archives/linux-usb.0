@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152309;
-	b=Pud8Z2Jf3od4j42/o9R0FDHS3I+KxQLr0zzGACCm8Gg/mXChT/1SeGm51+HKE8FCLABp
-	 d8/hAzwXiA5keCJazBtSgH06At6JI9+pAlZxoBp329UaEcHCklOh5JMYpvUrQ6UAnbP2t
-	 4tY+FJfyy7TdOa8g9yBfFJYM4z5yYHIsNauJo5ESFF37u1KIVCkTrRfA4ZdyS/E4vkUcv
-	 MU7KSnYybjnRviC1WfHkx0wRElS+6C/by0L2gJWh6UZ3tTyxjftE+4opoGyyliXtYnbeX
-	 piJ1FT/e5UiIZfylIR44iF4c/maBwdKl0MvFqyP0Q5ZYfmGNDcE4vX6oAS8tuXGgruA==
+	t=1797152396;
+	b=pv3T4WyJGb6inNaYFffPfuGXAV0I3/79TJmfFWSsLVlj7XbAYpAHfmp3pjHXQSts4sYx
+	 /f15O5ExEmAZAT/GtLjWOXGgQuEIWtb9+gy1SrcHfkzAWdtZQyQBUy+f4uAIH5RfDs5yT
+	 zvRZutqqaBjkzuieluAu39vXin/Pd+QnsQYC0eTgj/uj1WC6sNjfZs5HC03ucw+twldlI
+	 4LvEWmmTG8ym2NnXRxf8mDNbOXNEweAgEUOmNod8csdFdTWwBT6AHHewRxcAjqfPPMAhj
+	 5deKpyooYmF8YrHXXNuyRfCqzByNAgwp0Tx0hFgHzA00UdEDI4ruyDTg3U8qB4SmNlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p959MhNz5nJ5MZI2+IlffvmNbF56b/tUPj/C/uQFxUk=;
-	b=GpFnUlzpJ00Pr1Val/Kx8CMiT/8Yw+MqjYf3T8sAtbZVNAZuss6gdEeDLsltzEfsa60e
-	 o8loivRQxMikTk5e3iXDWgjfn/FtKlxDUw8HZl6z7gWuIDABLUPKaSBPh89W07rt8g5ok
-	 2y0+BN3slg3R1vruSHsN33Og33g/6aN7ShDG061m7FnvxhTiqjtuCEgamjvMgjDPkVQUg
-	 1VitF6W9fkoUU9p10xjKbus8CTLy1eXZ1NuuJHp3auiH1mUCfMSkIEz5fi7qWWHJaQhb6
-	 hVOIY+FrSNgXxbD/pbrz3vvK36AaLNBGtVEKEmoi1V3KYUlIKU/nDrGZ7hV+ZYht1Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152396;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
+	b=BpM8GWUO3W051hP0JA3dXvudP9C/Xa/Sr9vcQ5dGoyglIJ6MPV3gyUi5GVF8exZ7w/84
+	 D/AERvPwSpw92Isnda/UUxvGD2fpRmqsFTLUIy6WuAXEDnqqNhyBN3o7YhQ4WIsq4QvZI
+	 oP1eX6uaJqCagtranXUA/C2jT8K///sHRMx+NzKSb9IAplklOHGAj7O3peVhBoh8rhBTZ
+	 wtnqNGEM5f3JGIkKzb3oLtVpFb1PoBzNg/z7bOSHiDsYOiiW5KdH1ldjHsaIh0olXYazm
+	 81EaYpaqUwDLpdCDrgOTlAzvECreSJ8qwoejwmQCAo8PaEj/lZgYyG5nDpVBGyzZEAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mcQLhdPt;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8DC606A31D
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 08:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB8DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6076606A31D;
+	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mcQLhdPt
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2761c69fbso4032745c88.0
-        for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 00:58:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797152308; x=1797757108; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p959MhNz5nJ5MZI2+IlffvmNbF56b/tUPj/C/uQFxUk=;
-        b=mcQLhdPtKY3jzmSejPrNk3Wgp+NAsKyCiU63syaaVHpBsHbq1IjBuKdreqA5zLCBFe
-         2vH/9wJ4o8u4uNh4neikSQ6Li20WYJQMOMNqZcCxFJRSlTK6h0TrS0rkJnmiO+PaL+VO
-         HKqMIJk9mxtHhBcnPjmNRaa40aVIpZWT2dWGip+4TH2Ov6IsmP6xXJy1fTpzqBSZzSps
-         UaN0nraFSSAQDm6PVO5dN0ht1uceGyJ5B6mgyXCGMzLaFucysnSwKaBzRNf9EohOfz1B
-         Dykcm0zmbdakrWa/OUrJ9kDKLWWEizxZjn7w1bJHfZ0gCF9BZOZi1jhnFrqdTkDLVpiC
-         JLyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152308; x=1797757108;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p959MhNz5nJ5MZI2+IlffvmNbF56b/tUPj/C/uQFxUk=;
-        b=gnp88ks2YYHBLjaf2hgfibY8OQ93EZxgOVtHahM37Q+RTtHXLysmLiv12wqxnoWXeK
-         oWTu+uQyGZhkHPX4MIpfVgzv+qqg1FwBNAhUPinygms2g6Vck9gopUJg4n6NAkQgEdHJ
-         6LQLmBkoW6GR1ux/SKLzO0iBWANWbC2cYbzRslWXtpLQeGMokMbKgIjSYAPLRbDfDjh8
-         EronPTyGz5lSckIB4hi+5O7g4VuDFmj0KhZIw6bJ60F8Ntu8CxXPHpMCikzfv4FehSgS
-         3VmzxarsYVsjzJQQZz+Ll/sJyFwKyRTB2o2cQnPLm5g0H7lLQ0/g+WBlqqZzGLeYKOPr
-         Uxig==
-X-Forwarded-Encrypted: i=1; AL+hErHcFnwyIQgzn80hbTM/m81ANblmO3kOam5jJMhreleRU2VGTVW4hL/6v6HNIwkFmZ6UqoNnFEhsjTs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PDT784ymInE/SBa/yexjV4Dxmk13QKn3Mf3XMkzZ1IAwz1uIp
-	gKNiYaybeWWRCwreSXTfB5xuTjJkwxAlcxJN8+o+6O6bZInSTvDX23LeddvuNTtf
-X-Gm-Gg: AZFdTZc9YrxTWWVAx2151lAsDoiG/7T3MOEOf+AaZHaRiJ/w1qgHzi9m3OF8IEJdloe
-	wG0sRvc1wU6ZFHwipNfu4ClHF2UKtBKMhecoHMKhsMeSnAWVXsNy1TRpPPxW0CgbKIMb+o/+0r0
-	M22FbadXuPfsBjdUZIiZtKVVbRpzRYkiBuN/KAx3gyOCD8Yf0e/2E4B7dj2DhrVk+U+xxwhdVOa
-	uhgrxtqDppVylL8m+8Yv1E6oCSBiYSmxI3/1M2JskTvAwnNZeqJDMPYdKWjl0jb0Fz9jIfgYKP9
-	iAQZY01UpErcxP7JA++vsXcZbSxr2SvQZZh1ZiWJNFw+9QY5ETiY1SJrp6HZDAZrpYdg5OnBkTn
-	XCnC/tK1q8DzRk7Hcq4IEHuZJ+CdXXzIOqk5CAorXpV8TGJFlWJmlS/x2HbmeVIBfrtaqWoh8dv
-	a5vRQlffDLq++6aaNApxfpXSZA7wpqT9fGHFlGreoyDm2zmXFudfL4Uv6CO7nStpLJfH9AgnVhF
-	A6mp1bQ+BfqrMpbaUJMe9YfMSSADHqb5+xidxUHA9dWnBHumcJDQEUmCe0yP8fPdocxDtI58mT9
-	xq94rcYv28GVH5ekT7sVyvCCUSBGzsXm0E4qbioRMFy/iFK0pvLSek4c6jd8zppZg/Ibv4n97w7
-	1QA0PnmZjKHHjygYCxulpWoHblMOtUgzleNoi9eY1+Qs6+9uo
-X-Received: by 2002:a05:701a:cc88:20b0:1b6:15cc:b7d5 with SMTP id a92af1059eb24-1b621b87599mr2990894c88.10.1797152307674;
-        Sun, 13 Dec 2026 00:58:27 -0800 (PST)
-Received: from localhost.localdomain ([2406:b400:d4:4a7a:d067:9627:5145:df6c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62f33632fsm4101557c88.4.2026.12.13.00.58.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:58:27 -0800 (PST)
-From: Torra Sowmya <sowmyatorra@gmail.com>
-To: mathias.nyman@intel.com,
-	gregkh@linuxfoundation.org
-Cc: baolu.lu@linux.intel.com,
-	linux-usb@vger.kernel.org
-Subject: [PATCH v2] usb: xhci: Guard DbC trace events with CONFIG_USB_XHCI_DBGCAP
-Date: Sun, 13 Dec 2026 14:27:21 +0530
-Message-ID: <20261213085721.5520-1-sowmyatorra@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211155946.35795-1-sowmyatorra@gmail.com>
-References: <20261211155946.35795-1-sowmyatorra@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BE51F01563;
+	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797152396;
+	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CgCV7lkvCji/VIAcA8Hnm1DV3QC6MrfWZ3JAldL/sOXS+YnlTX2UUbAV2AdrodmPa
+	 YVhrj1+XpF/vuYpQsXHKsRtnu7AV4g3BYQyAYWcw7fPrPv1XAfRiBDC/LVRS6CkVPJ
+	 qj1uMkvcgO4eSyQMyaj7B4bsza+UAOhnZ/GqaY4xb1R/EYxc8pUvpuSmoudMIFAagy
+	 ebvb2p9eb3FV/JKwnjxQuN0oxL+CKs8Vdlu+KEWUs+OCGCPhlHQTMWXSBV70IggDVv
+	 U7CrUMxSp7kGxUPHWX8o2RjWBLmPc6xe7BkleLbZ3iEXb6X01zGIFnHv2jRAPwY2ni
+	 g7VrnXSLxhxmw==
+Message-ID: <sashiko-outbox-266509@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 03/11] dt-bindings: usb: Add MediaTek MT6375 Type-C port
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,145 +61,82 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 08:59:55 +0000
 
-Commit dfba2174dc42 ("usb: xhci: Add DbC support in xHCI driver")
-added seven DbC trace events without configuration guards, although
-their callers are built only when CONFIG_USB_XHCI_DBGCAP is enabled.
-With DbC disabled, these events generate unused code and data.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: usb: bespoke otg-vbus-supply duplicates
+  connector vbus-supply
+- [Low] dt-bindings: usb: mt6375-tcpc omits required interrupt-names for
+  BC1.2
+--
 
-Move the DbC request event class and its four events alongside the
-other three DbC events so all seven share a single
-CONFIG_USB_XHCI_DBGCAP guard.
+commit 2fad227e773ab91acf4ba000f2a40487d0f47557
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-With the tested x86-64 configuration and DbC disabled, size reports
-a reduction of 4663 bytes in xhci-trace.o: 2047 bytes in text and
-2616 bytes in data.
+dt-bindings: usb: Add MediaTek MT6375 Type-C port controller
 
-Fixes: dfba2174dc42 ("usb: xhci: Add DbC support in xHCI driver")
-Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
----
-Changes in v2:
-- Add a comment identifying the closing configuration guard.
- 
- drivers/usb/host/xhci-trace.h | 90 ++++++++++++++++++-----------------
- 1 file changed, 47 insertions(+), 43 deletions(-)
+This commit adds the Devicetree binding schema for the MediaTek MT6375
+SubPMIC USB Type-C and Power Delivery port controller, including its
+interrupt, regulator, USB2 PHY, and connector properties.
 
-diff --git a/drivers/usb/host/xhci-trace.h b/drivers/usb/host/xhci-trace.h
-index 724cba2dbb78..c9516307ed68 100644
---- a/drivers/usb/host/xhci-trace.h
-+++ b/drivers/usb/host/xhci-trace.h
-@@ -144,6 +144,7 @@ DEFINE_EVENT(xhci_log_trb, xhci_queue_trb,
- 
- );
- 
-+#ifdef CONFIG_USB_XHCI_DBGCAP
- DEFINE_EVENT(xhci_log_trb, xhci_dbc_handle_event,
- 	TP_PROTO(struct xhci_ring *ring, struct xhci_generic_trb *trb, dma_addr_t dma),
- 	TP_ARGS(ring, trb, dma)
-@@ -159,6 +160,52 @@ DEFINE_EVENT(xhci_log_trb, xhci_dbc_gadget_ep_queue,
- 	TP_ARGS(ring, trb, dma)
- );
- 
-+DECLARE_EVENT_CLASS(xhci_dbc_log_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req),
-+	TP_STRUCT__entry(
-+		__field(struct dbc_request *, req)
-+		__field(bool, dir)
-+		__field(unsigned int, actual)
-+		__field(unsigned int, length)
-+		__field(int, status)
-+	),
-+	TP_fast_assign(
-+		__entry->req = req;
-+		__entry->dir = req->direction;
-+		__entry->actual = req->actual;
-+		__entry->length = req->length;
-+		__entry->status = req->status;
-+	),
-+	TP_printk("%s: req %p length %u/%u ==> %d",
-+		__entry->dir ? "bulk-in" : "bulk-out",
-+		__entry->req, __entry->actual,
-+		__entry->length, __entry->status
-+	)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_alloc_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_free_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_queue_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_giveback_request,
-+	TP_PROTO(struct dbc_request *req),
-+	TP_ARGS(req)
-+);
-+
-+#endif /* CONFIG_USB_XHCI_DBGCAP */
-+
- DECLARE_EVENT_CLASS(xhci_log_free_virt_dev,
- 	TP_PROTO(struct xhci_virt_device *vdev),
- 	TP_ARGS(vdev),
-@@ -596,49 +643,6 @@ DEFINE_EVENT(xhci_log_doorbell, xhci_ring_host_doorbell,
- 	     TP_ARGS(slot, doorbell)
- );
- 
--DECLARE_EVENT_CLASS(xhci_dbc_log_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req),
--	TP_STRUCT__entry(
--		__field(struct dbc_request *, req)
--		__field(bool, dir)
--		__field(unsigned int, actual)
--		__field(unsigned int, length)
--		__field(int, status)
--	),
--	TP_fast_assign(
--		__entry->req = req;
--		__entry->dir = req->direction;
--		__entry->actual = req->actual;
--		__entry->length = req->length;
--		__entry->status = req->status;
--	),
--	TP_printk("%s: req %p length %u/%u ==> %d",
--		__entry->dir ? "bulk-in" : "bulk-out",
--		__entry->req, __entry->actual,
--		__entry->length, __entry->status
--	)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_alloc_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_free_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_queue_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
--
--DEFINE_EVENT(xhci_dbc_log_request, xhci_dbc_giveback_request,
--	TP_PROTO(struct dbc_request *req),
--	TP_ARGS(req)
--);
- #endif /* __XHCI_TRACE_H */
- 
- /* this part must be outside header guard */
--- 
-2.47.3
+> diff --git a/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.y=
+aml b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
+> new file mode 100644
+> index 0000000000000..187f8c13874cd
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
 
+[ ... ]
+
+> +  otg-vbus-supply:
+> +    description: Regulator sourcing VBUS when the port is a source.
+
+[Severity: Medium]
+Should otg-vbus-supply be dropped in favor of the standard vbus-supply
+property on the required connector child node?
+
+The connector node already inherits vbus-supply from usb-connector.yaml.
+Existing bindings follow this convention: mediatek,mt6370.yaml places
+vbus-supply under the connector node, and qcom,pmic-typec.yaml deprecated
+its controller-level VBUS supply property in favor of it.
+
+In commit "usb: typec: tcpci: Add MediaTek MT6375 driver", otg-vbus-supply
+is added to avoid i2c-mt65xx matching a descendant vbus-supply via
+of_get_child_regulator() and deferring on a regulator behind itself.
+
+Encoding a Linux regulator-core workaround into Devicetree adds a
+permanent, non-standard ABI property and leaves other bindings using
+vbus-supply broken.  Fixing the lookup in i2c-mt65xx or of_regulator.c and
+looking up vbus-supply on the connector node avoids this.
+
+[ ... ]
+
+> +dependentRequired:
+> +  phys: [ phy-names ]
+> +
+> +required:
+> +  - compatible
+> +  - interrupts
+> +  - connector
+
+[Severity: Low]
+Does the schema need to require interrupt-names when phys is present, or
+unconditionally?
+
+In commit "usb: typec: tcpci: Add MediaTek MT6375 driver",
+mt6375_tcpc_probe() fetches the BC1.2 interrupt by name via
+platform_get_irq_byname(pdev, "bc12-done") whenever phys is present.
+
+The parent MFD cell in commit "mfd: Add MediaTek MT6375 SubPMIC" provides
+no static IRQ resources.  As a result, a DT node that passes validation
+with phys and unnamed interrupts (or only one interrupt) fails probe with
+-ENXIO.
+
+Either adding interrupt-names to required, or requiring interrupt-names
+and both interrupt entries when phys is present, would keep the schema in
+sync with the driver.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
+75-v1-0-ec9d2d66f980@yahoo.com?part=3D3
