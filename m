@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180651;
-	b=uz3gQ9DBWlbIpS1MO43/R0j/oDYX2794GO+qqRH7y2qTMZlpJ0tH+5cpxVWIMTymCOqB
-	 mwSRIJHswi0KN7TR8VTs5Ro5ySRmT1ooCPPn9O41T+h3Lc9Dcf+JBBbLdXwhRndqTOJb6
-	 WrRt5y6kiKMR4oYg3ACo+DnkP/AzKJwG4OXPe8oQIhni9JVQfwaYsy9BnsZ5AA/AIG77I
-	 Z3+WyfAco8uu05jx4NqtP4q1Qg8YI9AKtKYIBHdYbmmu325hqDJc6tnOtM/TaRnAbFEXY
-	 Lvw0K9YA7rMG7yQlNsUM13MnLGzMuBSeUHqtOKeTiA087SIKY2vY0xXguMGeRMDrlEg==
+	t=1797180649;
+	b=Q5WQpkKQJWW64j68oNhYGhK5vx3Nk8l6K1O7CtqniXAvkEje5ZQXFclQDqJSViQQEYMY
+	 oIOW5iYNgiKZRXkQIglBPbqJzb8AKwPPeSqxbVPVh2Ka8gAl4bY284TuFDpOEfVzkp1IS
+	 hOeVT/M52aczCeH9DenBy/5Vv7IYRzg3pE8Zlcjnd310QTD+0JrlnsAR5bLgNAEbuBVxu
+	 b55uYWB32pFlHZr8DC1KLo71xQTb163TrWVCGJwlBqvGHeKjNhhv2Ywt7kVINFby/0pei
+	 sYu4+BymUmvyBjNZV7VaslpHZcdSmjY/rpZvHAZHf8n6qoavlANvgsZxdoXq56ltF4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180651;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wOD/nEoYTj3A5zYSwT78pj36BNCDCqS/6PjzeBqMCB4=;
-	b=UC1d9dSwxj/i1SjgaKRNlScagrfmegknnIbNSm/NECZ/S1ivzPYDlFSFtDIic3xhaYNV
-	 Zn6V+MRuOehdNlt5H9UeOQ15FCk11PdwU0O8UU7vlP778Os4Z9e+tH8bRLtUDDxEenf7A
-	 aGZj4DXFUubMn43MkhPUngFsn7uxwfYTXxap3o/ldld/RwagtYFRzLo1xRrnE5Yb5fRtv
-	 Qn6mHpP8k7a08pJPH3OPQHGuqN9yRgqLSC6/s2mSCy7qmzk0YwUxOwDc1KuLTtr+sqGyN
-	 MVAWjf8ECM5kC/IjlFq1f6wKupkVZaC72kg8+Oof7huDCa+qCeoOMNrf90nAcx2s5PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180649;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=;
+	b=ly3PmwsUL0zrn/Q76poqt/NDsobelQNLp2MSX87ygDi6I5Ox2nB7EiykUx1HOROIOed2
+	 r9Rpn//S1mFBmSRwnzqD87oBLeBEGGqp+fRMvInrRbTONNPfUH7bJMfkAJRP2VcT2JzN5
+	 wvpkaMBM9Nm8iMSy5IbTLfpZ92sdSQWi5FDdEAdTA/jaVeuPvxOVZa1OLMIRIZ8/Qvp1w
+	 KcLEzt7E/uR2aAci9NNR5BnIMIb45PW2+V+Ga0vclWF2/O0gaT1Po1jTGHhNURGf7UEN+
+	 Mgt+T0Dv+XKTnIKKoXuSDxPXp2owWuafdnwsuDcvXzoldWbbRDOGMCsEd7PcJF/N+OQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofeT9nNg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNb0AwrN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41D0606A695;
-	Sun, 13 Dec 2026 16:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8867760A263B;
+	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofeT9nNg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNb0AwrN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180651;
-	b=GUVYAu95VJZZ+VWv+3M0dtiGApw7VM3AQf00weAlPm5noiIrFCns9Aa10Dv+WeFMwJyY
-	 8ESuQkRwW5MQzGM0OpdbQjvHvzVfxTpubJxGdct4zEwIopfFCfjBVs/YVAMQ3rnFUP4zW
-	 0xFeTYdplfJwaY9F5R0w5v1CgMyRhQn/9T1bhv+WfYyb95OusrxdPWzTnshf4MxH+gOt1
-	 ZMwnfh93zXjI7szCxtFOHl9cjIcGgLeFNgwgXf9w5LpdQWiSuNbdP/Ze99g0iGUfbVLfz
-	 loQA7m05kqY2a4q+1q1t2lzZOqz65X9KpB/YKLrwOE5rEHS0gqIa8kYqZlMsnCZbcbg==
+	t=1797180649;
+	b=1N5tZkkkHXqM1HJS4Az3V2ET3M5w/JV9ppgWY4U/8ZBeWMxc+i0iH+c+Zj8UJqda60Aw
+	 LzPF4aShI07lkJy+GPycYrCFYfHJynLOcBQ9eiZ1mDnVs4fDid9vLa8U7w6nP2UgMpma/
+	 JVfki+6bxdzHFhxrNk6U49Ip6BRe4H3WHPnGZj9GNFoYZbLOUQpsuP9o/TwBf8yppOuLG
+	 ZONOpMcMH/6wEMj8IA+KxYAZ7SfBe5mUxMoDvJUQj70opGi6Urhwehu3g0rVQrSUXOnaS
+	 WXUGlzBsra2fsp8Srs/nMaMvZAoI9rr9oJE7b7Hha7bVfr39k9u0h5BgvmVy8pl3Wsg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180651;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wOD/nEoYTj3A5zYSwT78pj36BNCDCqS/6PjzeBqMCB4=;
-	b=KKvJB38ep8BnqI8nXHZvfCtmPObQl9fpZY8VN8iByd8wmW4nmFd5oAUshedRGO8VXkhF
-	 r3IzctA97uFdMW7aDEFOPE6QHKzZfDEcb5kDEU80KGcMmtr3SxDMxp7NHI6f8C003iDVN
-	 lSgA3NFHIJBosFqrNBrdajczIodbNDNNbjswdJBn2263pPTabB4K4KZi5Wc8TbrZYuk4a
-	 WfT3guE7r+MAfKSU7IPLYFKK1xQ9JGfNqEGDMuoaK28UTY46/KWTo/tvA05jMJeN6U+4m
-	 tXXJcZXfy2cBuoGYHqXPNciisIjhkNcZCMnpgaRYYBXHs7pPt6MjDUbJHsQ92fekypw==
+	c=relaxed/relaxed; t=1797180649;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=;
+	b=xCV0dsiKv/e0rI//uYcN9lUCrvVED7r4N349jFI45cwyDA1wSWoDLqAEuYutPmfgKUIH
+	 d0BILaaMdgoi0veP/Gbt3QSy1oZ7kcydE15dAHIbNfrXpj8E2/qvCWnGq0+okynnXdhOV
+	 KtlcxfVI7rGIvvgwAHAICQ36inQunGLdH0ZbUU3ImKDxLnNNj7H+vBV0bEbOJa9oPOhSY
+	 VJ776FFSk/Cpmp/X/t3FmTS1hRtb3ZzF7sOfOeJEi5ZqdZsynzerlxfY45rrJ7sHShV0T
+	 aZ03yjIk4fS2eDc9OzsO4Bnmq2mOA16dQzrHOjGsnE9R33/UNg+ZOguoTjn0YOQZipQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D3A51F01572;
-	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B03931F01565;
+	Sun, 13 Dec 2026 16:50:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180651;
-	bh=wOD/nEoYTj3A5zYSwT78pj36BNCDCqS/6PjzeBqMCB4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ofeT9nNgoiZ8UK5y35/B5fnN5lF5qWRxQy+hVFwVLIxPJRMyPaK9NB5PaMIA5o0SY
-	 eDybYSCgkYNSxcSMoX66Jz4E5hm97zrjEBg3DtUD+3xnmYGg+J7Sen2rmbeIbPjKtX
-	 iXME+cSkV29plo79n9ODBxuEkyBpVKjRPrWXxH/aqEDVfBkMdPZFq6YzrIVl+IvVCA
-	 YZIAQkd64Wbevz5oj8ca0oSH62Uwsmfeqxew8Z9P6zAFblzbnqYoxDuc+O7TgwMfJs
-	 WSsY8AKi6twvf4PNfjf/Hzz8eGil2Dwq3/W3/m36d0mDPn2lklkf0DKOwAdmvcyq4X
-	 ce5vQQiEYUI4A==
+	s=k20260515; t=1797180649;
+	bh=PcSD09R2h4pPTwiss1p+yW7HWQZwjUK2oq/VlKo7T28=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=CNb0AwrNiR8n40eKLf8ASytfbAZl/yCTpHS3Burvl25asG4b2L3VdwUxtcCP9MVlT
+	 xoVMOO9uuoyGdN1EnK+niJJnbpR+URWjaD23tfhy3e7vXtXbUgPDqKI9+yERFj4Cl3
+	 /rKScO+pd47jJzHLIuJzzVWvVpHNMcGX+a8YHNMJEVBuchH9sL80gnHUUVZb+7KGiv
+	 3XH7Ct0BYDdhbIn6ddiixm9RpJIzv7dIiGCJzhkMLleYSI5mWKOA1GSZS4UXuejdzR
+	 bIxg/n66v+thIcwzpmU/xcaCf3TpwSurKwaxTnF9knNDJN5GV6bw3vqTvN1ifSzINi
+	 XytA4UeTz7FQw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14F9E535C1;
-	Sun, 13 Dec 2026 16:50:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3E47653596;
+	Sun, 13 Dec 2026 16:50:48 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:50 +0530
-Subject: [PATCH v2 4/5] phy: mediatek: xsphy: Force the session on ports
- without VBUS and ID
+Subject: [PATCH v2 0/5] usb: mtu3, phy: xsphy: Add MT6983
+Date: Sun, 13 Dec 2026 22:20:46 +0530
+Message-Id: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,9 +84,12 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-usb-v2-4-0ed499698d2f@yahoo.com>
-References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
-In-Reply-To: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NSwrCMBQAr1Le2idJKim68h6li3xebQQbSdpgK
+ bm7Sd26HBhmdogUHEW4NTsESi46PxcQpwbMpOYHobOFQTAhueAtqqrjGjXylsnxqrSxFwPFfwc
+ a3edo9cOP46qfZJYaqMbk4uLDdswSr96/buLIUHaSGVKdtprdNzV5fzb+BUPO+QtSrYyqtAAAA
+ A==
+X-Change-ID: 20261213-aries-usb-1306f9abcd4c
 To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,189 +103,75 @@ Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180646; l=5759;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180646; l=2897;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=KOe8VWqbano9afR0m3JoGwebvil5/wyBqMRud5CZiis=;
- b=3aU7lMFhjjkeSagRKxlDyJWfmMesfLXvisd+aB/WKTdxYzT4mho9lDLkqDY+IGgwBAbb5w7rC
- tP33xlYwhu4C9UwcXmnIfqY9wYjMopgrfyUM13hCL1PzRy+jG3fKfhQ
+ bh=Rex2QYGvkD3/H/wsglFDm2KCm9Ihj8F3gouZbmnVxCI=;
+ b=zfnVyl53/dM7c9+fZoXWCSH2n6PrIvjDvvMCZlUm+FrSv3oysXnzCkiPYDmm/VRN5/6NheNvL
+ Sy+1XsuVDWrBHbngg88AxprddqzWuTHUSvvIEB7NvscEPpXDvFeaAI3
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+USB for the MediaTek MT6983 (Dimensity 9000) on the OnePlus Pad: xHCI
+and MTU3 controllers, and the XS-PHY.
 
-When the VBUS and ID inputs of a USB2 port aren't wired, the controller
-never sees a session: the device MAC waits for VBUS, and the OTG logic
-for an ID change.
+On the OnePlus Pad, VBUS is only sensed by the MT6375 Type-C port
+controller and ID isn't wired, so the session signals of the USB2 port
+have to come from the PHY. As Roman suggested for v1, the XS-PHY now
+forces them from its mode on ports marked mediatek,force-vbus, and MTU3
+sets the PHY mode with each role, OTG without a role, which the device
+MAC sees as the end of the session.
 
-For ports with mediatek,force-vbus, force all session signals of the
-port from the PHY mode: a valid session in host and device modes, and
-an ended one in OTG mode, which the device MAC sees as VBUS going away.
-Apply them again on power on instead of the default VBUS and session
-values, so that they follow the mode rather than the power state.
-Until the controller gives the port a role, it starts in OTG mode, with
-no session.
+Tested on the OnePlus Pad: gadget mode on a PC, unplug and replug, OTG
+host with a USB stick, and a wall charger (no gadget session).
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/phy/mediatek/phy-mtk-xsphy.c | 102 ++++++++++++++++++++++++-----------
- 1 file changed, 72 insertions(+), 30 deletions(-)
+Changes in v2:
+- Rework after Roman's review: the session comes from the PHY instead
+  of MTU3. Dropped "usb: gadget: udc: Add a synchronous VBUS handler"
+  and "usb: mtu3: Support VBUS sensed outside the controller", and the
+  mediatek,force-vbus property of mtu3.
+- New: mediatek,force-vbus on the XS-PHY USB2 port (3/5), the XS-PHY
+  forces the session signals from its mode (4/5), and MTU3 sets the PHY
+  mode with each role on MT6983 (5/5).
+- mediatek,force-vbus is a DT property of the port rather than a per-SoC
+  flag (Roman): the MT6983 still has VBUSVALID (GPIO77, VBUSVALID_1P on
+  GPIO76) and IDDIG (GPIO10, 20, 21, 79, 172, 187, 224) pin functions,
+  but the OnePlus Pad muxes none of them, and only the MT6375 sees VBUS.
+  So whether the port needs it depends on the board.
+- Moved "phy: mediatek: xsphy: Add a BC1.2 detection submode" to the
+  MT6375 series, whose Type-C driver uses it (Sashiko).
+- Link to v1: https://patch.msgid.link/20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com
 
-diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/phy-mtk-xsphy.c
-index 4c2db497a8f8..09d5c8df2072 100644
---- a/drivers/phy/mediatek/phy-mtk-xsphy.c
-+++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
-@@ -71,11 +71,24 @@
- #define P2D_FORCE_TERMSEL	BIT(17)
- 
- #define XSP_U2PHYDTM1		((SSUSB_SIFSLV_U2PHY_COM) + 0x06C)
-+#define P2D_FORCE_VBUSVALID	BIT(13)
-+#define P2D_FORCE_SESSEND	BIT(12)
-+#define P2D_FORCE_BVALID	BIT(11)
-+#define P2D_FORCE_AVALID	BIT(10)
- #define P2D_FORCE_IDDIG		BIT(9)
-+#define P2D_FORCE_IDPULLUP	BIT(8)
- #define P2D_RG_VBUSVALID	BIT(5)
- #define P2D_RG_SESSEND		BIT(4)
-+#define P2D_RG_BVALID		BIT(3)
- #define P2D_RG_AVALID		BIT(2)
- #define P2D_RG_IDDIG		BIT(1)
-+#define P2D_RG_IDPULLUP		BIT(0)
-+#define P2D_FORCE_SESSION	(P2D_FORCE_VBUSVALID | P2D_FORCE_SESSEND | \
-+				 P2D_FORCE_BVALID | P2D_FORCE_AVALID | \
-+				 P2D_FORCE_IDPULLUP)
-+#define P2D_RG_SESSION		(P2D_RG_VBUSVALID | P2D_RG_SESSEND | \
-+				 P2D_RG_BVALID | P2D_RG_AVALID | \
-+				 P2D_RG_IDPULLUP)
- 
- #define SSPXTP_PHYA_GLB_00		((SSPXTP_SIFSLV_PHYA_GLB) + 0x00)
- #define RG_XTP_GLB_BIAS_INTR_CTRL		GENMASK(21, 16)
-@@ -116,6 +129,9 @@ struct xsphy_instance {
- 	int eye_src;
- 	int eye_vrt;
- 	int eye_term;
-+	/* VBUS and ID aren't wired to the port */
-+	bool force_vbus;
-+	enum phy_mode mode;
- };
- 
- struct mtk_xsphy {
-@@ -201,36 +217,6 @@ static void u2_phy_instance_init(struct mtk_xsphy *xsphy,
- 	mtk_phy_set_bits(pbase + XSP_USBPHYACR0, P2A0_RG_INTR_EN);
- }
- 
--static void u2_phy_instance_power_on(struct mtk_xsphy *xsphy,
--				     struct xsphy_instance *inst)
--{
--	void __iomem *pbase = inst->port_base;
--	u32 index = inst->index;
--
--	mtk_phy_set_bits(pbase + XSP_USBPHYACR6, P2A6_RG_OTG_VBUSCMP_EN);
--
--	mtk_phy_update_bits(pbase + XSP_U2PHYDTM1,
--			    P2D_RG_VBUSVALID | P2D_RG_AVALID | P2D_RG_SESSEND,
--			    P2D_RG_VBUSVALID | P2D_RG_AVALID);
--
--	dev_dbg(xsphy->dev, "%s(%d)\n", __func__, index);
--}
--
--static void u2_phy_instance_power_off(struct mtk_xsphy *xsphy,
--				      struct xsphy_instance *inst)
--{
--	void __iomem *pbase = inst->port_base;
--	u32 index = inst->index;
--
--	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_OTG_VBUSCMP_EN);
--
--	mtk_phy_update_bits(pbase + XSP_U2PHYDTM1,
--			    P2D_RG_VBUSVALID | P2D_RG_AVALID | P2D_RG_SESSEND,
--			    P2D_RG_SESSEND);
--
--	dev_dbg(xsphy->dev, "%s(%d)\n", __func__, index);
--}
--
- static void u2_phy_instance_set_mode(struct mtk_xsphy *xsphy,
- 				     struct xsphy_instance *inst,
- 				     enum phy_mode mode)
-@@ -252,9 +238,61 @@ static void u2_phy_instance_set_mode(struct mtk_xsphy *xsphy,
- 	default:
- 		return;
- 	}
-+	inst->mode = mode;
-+
-+	/*
-+	 * Without VBUS and ID inputs, the mode is the only source of a session:
-+	 * report a valid one in host and device modes, and an ended one in OTG
-+	 * mode, which the controller sees as VBUS going away.
-+	 */
-+	if (inst->force_vbus) {
-+		tmp &= ~P2D_RG_SESSION;
-+		tmp |= P2D_FORCE_SESSION | P2D_RG_IDPULLUP;
-+		if (mode == PHY_MODE_USB_OTG)
-+			tmp |= P2D_RG_SESSEND;
-+		else
-+			tmp |= P2D_RG_VBUSVALID | P2D_RG_BVALID | P2D_RG_AVALID;
-+	}
- 	writel(tmp, inst->port_base + XSP_U2PHYDTM1);
- }
- 
-+static void u2_phy_instance_power_on(struct mtk_xsphy *xsphy,
-+				     struct xsphy_instance *inst)
-+{
-+	void __iomem *pbase = inst->port_base;
-+	u32 index = inst->index;
-+
-+	mtk_phy_set_bits(pbase + XSP_USBPHYACR6, P2A6_RG_OTG_VBUSCMP_EN);
-+
-+	/* Forced session signals follow the mode, not the power state */
-+	if (inst->force_vbus)
-+		u2_phy_instance_set_mode(xsphy, inst, inst->mode);
-+	else
-+		mtk_phy_update_bits(pbase + XSP_U2PHYDTM1,
-+				    P2D_RG_VBUSVALID | P2D_RG_AVALID |
-+				    P2D_RG_SESSEND,
-+				    P2D_RG_VBUSVALID | P2D_RG_AVALID);
-+
-+	dev_dbg(xsphy->dev, "%s(%d)\n", __func__, index);
-+}
-+
-+static void u2_phy_instance_power_off(struct mtk_xsphy *xsphy,
-+				      struct xsphy_instance *inst)
-+{
-+	void __iomem *pbase = inst->port_base;
-+	u32 index = inst->index;
-+
-+	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_OTG_VBUSCMP_EN);
-+
-+	if (!inst->force_vbus)
-+		mtk_phy_update_bits(pbase + XSP_U2PHYDTM1,
-+				    P2D_RG_VBUSVALID | P2D_RG_AVALID |
-+				    P2D_RG_SESSEND,
-+				    P2D_RG_SESSEND);
-+
-+	dev_dbg(xsphy->dev, "%s(%d)\n", __func__, index);
-+}
-+
- static void phy_parse_property(struct mtk_xsphy *xsphy,
- 				struct xsphy_instance *inst)
- {
-@@ -270,6 +308,10 @@ static void phy_parse_property(struct mtk_xsphy *xsphy,
- 					 &inst->eye_vrt);
- 		device_property_read_u32(dev, "mediatek,eye-term",
- 					 &inst->eye_term);
-+		inst->force_vbus =
-+			device_property_read_bool(dev, "mediatek,force-vbus");
-+		/* No session until the controller gives the port a role */
-+		inst->mode = PHY_MODE_USB_OTG;
- 		dev_dbg(dev, "intr:%d, src:%d, vrt:%d, term:%d\n",
- 			inst->efuse_intr, inst->eye_src,
- 			inst->eye_vrt, inst->eye_term);
+---
+Venkat Yadlapati (5):
+      dt-bindings: usb: mediatek: Add MT6983 xHCI and MTU3
+      dt-bindings: phy: mediatek,xsphy: Add MT6983
+      dt-bindings: phy: mediatek,xsphy: Add mediatek,force-vbus
+      phy: mediatek: xsphy: Force the session on ports without VBUS and ID
+      usb: mtu3: Set the USB2 PHY mode with the role on MT6983
 
--- 
-2.56.1
+ .../devicetree/bindings/phy/mediatek,xsphy.yaml    |   8 ++
+ .../devicetree/bindings/usb/mediatek,mtk-xhci.yaml |   1 +
+ .../devicetree/bindings/usb/mediatek,mtu3.yaml     |   1 +
+ drivers/phy/mediatek/phy-mtk-xsphy.c               | 102 +++++++++++++++------
+ drivers/usb/mtu3/mtu3.h                            |   5 +
+ drivers/usb/mtu3/mtu3_dr.c                         |  19 +++-
+ drivers/usb/mtu3/mtu3_plat.c                       |  25 +++++
+ 7 files changed, 129 insertions(+), 32 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-usb-1306f9abcd4c
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
