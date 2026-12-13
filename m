@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168297;
-	b=gcUe6CCpAlj92MFJkaapy5NVgDPxWQPnTduXPQ27ERA77C9GBrUDpDn/fIUyTfsHX3gb
-	 J1+jT8qUDwhekzsWE7maWEtNcg8PIhJf2rY1v9CJ/7g7uMdKxwgPPiijkGdNfP12DNvhJ
-	 a+dGyImXOjanztykWrJV6Db+meCu1vbDdVhhwswqo58Hl9qC01k/sntisI3Nk05wLk0Ya
-	 aYvg6pViwR9RCC3ohbfc2hm+umSMOBkPkYUde1tkw0N1KHJ/SrU4tBl0xDXAEPM2fiGXj
-	 /YLah9UpwMVT3pBh5Tv35YJscIorZ5iRCKs9Yr75KOBYmELmCUWo/EJhjscsLCVqrBA==
+	t=1797168709;
+	b=TK8gR4DrbXjVpPC9tggPOxJNMF8HMhfyV5sxz23+fY6jHHoqci4l8XfI6hMRyEvJBl0H
+	 oCHdwjslhp4jqjffP4OvnU8FILegdEVqGaJ8ROEJF+LcXfLBd19cqZOsJ7lqjEeN8uxrY
+	 4aziMbE0pkIztCDZOgSIUCb/me4Ax2RWKG1AQTuTK4sgvk8zk3jb+phAPtaORVvkEZhyt
+	 Q4J8A4mzopyHI32EOgMUso5/sjuFKaPf00vzqG2Z0XavhGAKBmrRBRYGWWMX+sxs150Lp
+	 H8utiiqxW5VNlHacT5ejsq0Ssl6I0r75XR65geJrAsdB/GVszaC68dHVIZiBfrpfqCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168297;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u8zN41PppzfHoRd0QkYt45Yedfo+XfKwwt5CVmIR2Og=;
-	b=Sc3EHmCbJbET4LSpB+l4mzqPGk3ygbkS8g5fQoU+C7UgaNKB3rzCbzuxPrTWWAJI3bxe
-	 uuYBzAH179JStxVCAMtxjUeo4PZQfjWrSMe1lDfU9AmPs+voOYnoSKKlYzjWsQD+Dfsoy
-	 vYuVZ6bQKlPWqUCgaJirJ7xCDxPmqpH2eHOzwIhLJC6vFONlKoShv8quhpaOy2LFkQFJP
-	 O0H6DfliUoNAbiSqK+vRcG1JrUOHgnowy1w4S3RQkXvJ/VnDAyn5mczn7AE+tzMz6v2u0
-	 wtPclD7JTGr7jDBEOSdpgBEM8m++wYZQ1g4j1B7oa5Gwn4p9EzDRGbvSKDI5+Lcd3gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168709;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vbdkHxvLdkGwzVrNNMmsC84sSfqgMyIP5Xf69iRv5f0=;
+	b=tivfNgdv3au3fqOjYa+tSt43WPba8METhGlFObh6oqBT7m9uNQ/Bnv6yCi8qeNfj15FK
+	 lIWLQYHSZBILLlDPn0aLe5ULs5NPxucZrhPhI4RXdeHqI2rQexYvJNv8hmX6axC2vx2uq
+	 8E3UOKTcYA1MBdJHTd7rf3Jfvleinn4dCxglz0z0njC8q8QVJXCgaS6DjqJZemioNzsfd
+	 X6junJp302nqHYu7XITTZiJAyabPNXKEzfACrdkTYpLiJ98dGrf4zXAJgDm6eCbgfjo8X
+	 rY7OLv75ONTrbTdbOgjf7yUwoaZDBrmR4QiR7XvZ/TCPYdYJ46GSxphn3gFViAS4M9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjsBpwPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpRLFeUd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6AC606A329
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 13:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606A31D;
+	Sun, 13 Dec 2026 13:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjsBpwPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 662CF1F01563;
-	Sun, 13 Dec 2026 13:24:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpRLFeUd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21741F01562;
+	Sun, 13 Dec 2026 13:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168297;
-	bh=u8zN41PppzfHoRd0QkYt45Yedfo+XfKwwt5CVmIR2Og=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZjsBpwPgNk3J4kUDRH7sFbUuFULf0q9P1NEp09TC58fFpNM0JCW2PYUreYsdCAZhm
-	 RFOsvHYILQznmV76yFNK2BewU1CLRDXWbGzq31yE5YvUYGc9BxSh4DGOMeHBus5x4I
-	 RoiWpWRjdg4hpqpb0cRcW7d+RKka0XP5vbyCyU2smA1Clnk2c0ZBn6UXYf7dh1Vexw
-	 Gw9wgA2hzvx5F+afB2J1supywF3BceS5bwQb/54+q1u9mj86fx26OExpCn6BzQx756
-	 g7/uPC2o6wLgxbuAIcretsMAGwcHg4QNffzdPFI7IzRrSd5LMTEZTVSkYctn026UUx
-	 yoKYrK/2mlQpg==
-Message-ID: <sashiko-outbox-266809@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] thunderbolt: Wait for DPRX before creating the next
- DP tunnel
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Basavaraj Natikar" <Basavaraj.Natikar@amd.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261211183555.3905904-1-Basavaraj.Natikar@amd.com>
-References: <20261211183555.3905904-1-Basavaraj.Natikar@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797168709;
+	bh=vbdkHxvLdkGwzVrNNMmsC84sSfqgMyIP5Xf69iRv5f0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DpRLFeUdhZBrHiHnJ4+5FXQWcR0u4+MrkezUkX2Cntk3wlcGhfUJsn6YMvPtesH8r
+	 wos6ODBK27sdWlWJnP2yGgtj6n4bmFaldO4+k9VdNn8vS7vc0RYH4uF5KksqPsaqcW
+	 YpUxKNtNyisXp3NAfUBSop9qOPUQ3tHrbmpIufdASNGsdZBY+3D35hSYNY5GF3JpLz
+	 x2EJr0Fo8G2PDnPEgcNsS5vuvTiwQJzQvWrsx4+7Te+0UJJ1yD0U0yC0LaObeZLCx5
+	 6w0I1p0T+yoDSDa3tW6LDKro6b5LG2c2B4btXpYtdJyzi5Y4TFuciDv3gVPvfc1JG6
+	 FpPuk7f4OINfw==
+Message-ID: <6dd935eb-9994-499a-bdb5-2625b4157050@kernel.org>
+Date: Sun, 13 Dec 2026 14:31:44 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,18 +51,58 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:24:57 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] usb: typec: tipd: fix stale connect error in polling
+ mode
+To: Lingfei Cheng <chenglingfei@foxmail.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Dan Carpenter <error27@gmail.com>, a-govindraju@ti.com, rogerq@kernel.org,
+ radhey.shyam.pandey@amd.com, ethantidmore06@gmail.com,
+ marian.c.rotariu@gmail.com, sashiko-bot@kernel.org, stable@vger.kernel.org
+References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
+ <ax0fmBcws5hfstzR@stanley.mountain>
+ <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 3-patch series:
+On 13.12.26 11:48, Lingfei Cheng wrote:
+> If the connect callback fails, tps6598x_probe() logs the error but
+> continues with interrupt setup. In polling mode, it queues tps->wq_poll
+> and then jumps to err_disconnect because ret still holds the connect
+> error. This leaves the work queued, so tps6598x_poll_work() can run
+> after devres has freed the driver data.
+> 
+>    BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
+>    Read of size 8 at addr ffff888010dce8e8 by task kworker/u8:0/13
+>    Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
+>    Call Trace:
+>     __asan_load8+0x94/0x100
+>     regmap_raw_read+0xa4/0x8c0
+>     tps6598x_block_read+0x12b/0x200 [tps6598x]
+>     tps6598x_interrupt+0xf1/0x540 [tps6598x]
+>     tps6598x_poll_work+0x4a/0xc0 [tps6598x]
+> 
+> Move the ret check into the client->irq branch immediately after
+> devm_request_threaded_irq(), so only IRQ registration failure takes the
+> error path. Polling mode no longer inherits the connect error and probe
+> can complete successfully.
+> 
+> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> ---
 
-- Patch 1: no issues found.
-- Patch 2 ("thunderbolt: Add KUnit test for failing path allocation"): 1
-  potential issue (1 Low)
-- Patch 3 ("thunderbolt: Defer DP tunnel creation while DPRX is..."): 1
-  potential issue (1 Medium)
+Reviewed-by: Sven Peter <sven@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211183555.3905=
-904-1-Basavaraj.Natikar@amd.com
+
+Thanks,
+
+Sven
+
