@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797141102;
-	b=VDu/qam6lWmwAnFxluPeR2+Znsk1reADvYJrV7RJzKnBFL27Osch+KpEStb7jDvD+Kzb
-	 R/7tAisXMcCmcUbeWCxkpr3qFIisSfotQPk42KEPhradN1uQk/cYsXzz6hz41I4moXgV3
-	 80sM+dVwnRHe46Mx7yzYwP8wX9WtQ2eOnUcRbRtVHgZotsmI0i8nGsWU/SbYHuAotS0si
-	 Ae0Rvbf3ORHVbED2T94vHmlNr+DskSjGKreVhJfAngQ2e5JlNFgOmYkNq8g6/Md8chKUs
-	 s6JsdcaQNzL9FrPP6S0rMnCTvCb2WVYCqoTB2ZqMZwmK6dZCUAnmKArqSukrRxpMpiw==
+	t=1797150846;
+	b=lfPpRLn7+hL1OVHqbXFJTi290/SfPhmVqqqRsxy5zl7ne1Gr6Pb+YRyepPwi+8tV7Jm6
+	 UfGAsha1pxm9zvneEYputaO6/s/9Sb2xIejCnrXUHK25eLM8Cm96VNaAwLdp4OdTqb4f3
+	 /ASRajit1oQ9UX8/R2RttTt4tv+I/RxMpb3ySHXVjBmNHkOYIRZHy3ZpemfkpbPc/s2yM
+	 FjwJH7pTJGsUSfGtLSUU+TPWMPXBEOtM0u3Xhgj0n7XjZ8kfoCQOplJNtviois648aa0o
+	 SZlVoDOdADuuESuijZt5wMO/uwEmas3qmMTMe9cyidrviXb0FP5fWY3r3L8XamoTgQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141102;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=;
-	b=Kd5u44tyyHI7y7dvPrqhHKg0cRaMMhl5HycxEKSl1J6Qe+tavqorwevsoKCiCvUbL6Z6
-	 rmgeb8spQxPBRzaytOqkavEkIjBHtmrGAGLIJ3Jzr+jxQay94XvsE8sgp25p0697sDyXD
-	 RZonCbeuuxQwU/xc65lCXwV/tHJyG7MPumRcz6bE0oAAofDPhq1iR3VbGXZdu6rxHi+gS
-	 NuOdNZfUkx3DIWop9mBACmd0ZHE1U8S+WTXBH3hijJz9N7tILlihC7TGgYCcknKESqT9v
-	 +ls0bR3wcryVLWSlYLR/54wcYl+Sjrd74756faQM1Ij14BZNKMScdVuWhUK2G1yNGKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150846;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=b1jNX1mhTsNeT7kNsVFgjg2Vm9W8yVwKQmX090jaQAw=;
+	b=oHqvCf4lEcDjgQiFwkUafLspt1eJZULSb3NoO5cYKTRFJ6esSLQ3+Www1kavC/uElKmB
+	 6C/0ifrnhshg7wxzB72U6f3un+Xr7vemPKLiejhCphsGGJBcwt2+2fYYmy8J/uMaepNto
+	 aZ0vvcjLJUV2aCdLDdrKqBodoj4GPk7IkFutNvOGtwF5W6iUzpTdByTMsBxkTfYwbbH2N
+	 xKZsT5aCqPKrpHLMVvI+HNToeiYAHkoebu6LFkG7c+cxsn1QkehXbEckARLephK1hGOmp
+	 BjUIAxo3s0owv8skPNEGU3B8P8cGzIyYICBC8jCDCRbI8wOT0YNQojxOWKX5tSXNQMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkFZJCdx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093AF60A6F61;
+	Sun, 13 Dec 2026 08:34:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkFZJCdx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150845;
+	b=tuYK7ExDRkR3yoec96R+XuFv1Mf5ektKVMvAMEK///2qp/JIcTw7bNJ5zxOTIC0o7s0P
+	 YLvHXkRbbDg0XWaaPbxdkfrozkOFXDqstX4WGbZfT/bAdntoX8QCbTi3zFd59E/gy6OuA
+	 dPdhOQjlVukoxkn2cfaTmbttEppZDUcsH3TQzPw3kYcT3Ct1GwP8gP1C0l9FC5u5hOJiU
+	 OAHiY2VUAQ0PNzzggErDjHYM8AqJGQT8Hr1i0LXgW0vIYNxugm1wdfdLx5lCcyVLxzvGR
+	 xJG4+iQEV7v8zCFODv16dhuuQ/ZJae6ZBGYMeuQAnK74Q4F9ZLrkYFtItZYK62OHxVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150845;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=b1jNX1mhTsNeT7kNsVFgjg2Vm9W8yVwKQmX090jaQAw=;
+	b=AZlQsxjyJzhR/kgbGOpDpfrPYSjk+JlkDBWiKRSq+BQLNhmt4wIirb7dBJF9C4LBJ+Cj
+	 Pfjh6O0EB+qlOjwRIAYR5B/gqfgCmivgFmK6ryniKhw1Kcog6DXFixlJaCna/wCasTeis
+	 skoQZeYklHHHq79WxeAVc51L1c3SsFwD/dZCIXO7BkqmDeYxhhNVIMjFCdfRvCvcex06E
+	 vWWEbIkh7/o4tyPtD16X2mVjSUgqdaVr415iGClkCxQ6NTizSh05DJr+uWzn9hU7xQusU
+	 VLNXHUaJQ3exmvnA10vnGGxaJ8t9FnWkE7ZsSx95w19lpV40tYnsvlGSh1e1pa9haKw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6CA606A327;
-	Sun, 13 Dec 2026 05:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6CA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H
-ARC-Seal: i=1; a=rsa-sha256; t=1797141088; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Yajv4+WthMKrmw17UVj2YuGtoqIYp85EpftPbg56qHlwrejuUUpr9cuhzRAjDCdM+XT5ukQC0u66MxPdP0V+JfUiKuvTqITfT2hczaQOai2BmP0eITdLLVs3EIPBmDY1fCigNaK3kI/sg9jgkX5Tn5LhcgyZlGQRk5WB9HJ9JKw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797141088; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; 
-	b=kbVVnjsWQySjZbsbQeyoSVfzoB8Uacm+BjG0n6fj9GuUvQjgUH93Qxi4Rur34O+xnCgBPhSjom7+TtybyRCKE7/HY4m73Qsot/A3fhi94dOPwNKHuUtw4XIKMWqQVNpXJhZrKmV8ighAIoF5nMaNFDa4ffse1BhoWx/DXnkC580=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=TPHbNQ6HzT/G1V9Cy1QkMobNpTKGiibYLQ9OD/3++6BiD7VHEQaqPyx4PIhBbSqStD2bQqIxkr/nK4exLe6lVNXOEVI/eoD5nnchOkWdIRMVqEcr77sKsKR4HmeB5PeRAyCKlT1qbw9qsXIlynawPEQJwHY3FYJKl9yGzFdZYV4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797141085675700.5663189275591;
-	Sat, 12 Dec 2026 21:51:25 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id C685BDBA308; Sun, 13 Dec 2026 02:40:15 +0100 (CET)
-Date: Sun, 13 Dec 2026 02:40:15 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>, 
-	Jameson Thies <jthies@google.com>, Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>, 
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
- changes to wake up the system
-Message-ID: <ax31mmrJkgbiZXJL@saturn>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
- <20261211161608.1773-8-tvlad744@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E27461F01809;
+	Sun, 13 Dec 2026 08:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150845;
+	bh=b1jNX1mhTsNeT7kNsVFgjg2Vm9W8yVwKQmX090jaQAw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hkFZJCdxFXAj/qPGPTbb/CvDpioh2PM+6Xn6m0vUoDND9usqgawxXBULRbky4xHLq
+	 9Nv5MlpUaD21AfFMqajt1geihk9nJdTaPgPdIp87FoKxUHWdD9KDGVTZYKQ/sHqqgs
+	 ib3COgCrJBgPfDD/rm7JTNzHV//Yl758vvs/3Q2SCvY8vKZPuF8vItjhp3+uRgyKXv
+	 M5GWzgaTw3eWoJEqdOlPHN8l9NhsO3oG8XkeID+ZitbFNJ+pmMXMERx4S8kaM8xZ71
+	 ByEjOr3tPxByBmVlIAhkuT+Yeh8oSfGEwbs9qrIen924hp0OK5ov8CQu4apV5UIVhw
+	 09FuG2eehA+7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6A2655330A;
+	Sun, 13 Dec 2026 08:34:04 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Subject: [PATCH 0/7] usb: mtu3, phy: xsphy: Add MT6983
+Date: Sun, 13 Dec 2026 14:04:02 +0530
+Message-Id: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,52 +83,81 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="upcqv3wuobqdld2l"
-Content-Disposition: inline
-In-Reply-To: <20261211161608.1773-8-tvlad744@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.121.42
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBBA0avErBPSQqirRAu1saZFhZMRRHdPa
+ /ng829gDIQMXXFDwJOYtjVBlgW42awTChqTQVVKSyVrYXIuIlsh60r71lg3Ng5Svwf0dH2vfvj
+ N0S7ojjyA53kBCA0al20AAAA=
+X-Change-ID: 20261213-aries-usb-1306f9abcd4c
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150842; l=2137;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=va5uzFXa92cU00uBdc6c/v5VMCLsuDus1kBMXLfuCHg=;
+ b=SsFoWwpL5FkT5gjfkOQJ45M224GY/x9V5H0A1toV/qncaFk2BgWCHG/Oq4wFFUqQnMrvB6D+5
+ xo9/Df+pflVBb9gTad9OiIl7mmRWzkf9fTO854JPzS8gYnCGHENSsJE
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+
+USB for the MediaTek MT6983 (Dimensity 9000) on the OnePlus Pad: xHCI
+and MTU3 controllers, and the XS-PHY with a BC1.2 detection submode.
+The VBUS is sensed by the MT6375 Type-C controller, not by the MTU3, so
+add a way to have the VBUS sensed outside the controller, and a
+synchronous variant of usb_udc_vbus_handler() for it.
+
+The BC1.2 submode is also used by the MT6375 Type-C driver, sent at the
+same time.
+
+Tested on the OnePlus Pad in gadget mode (USB networking).
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
+
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+Venkat Yadlapati (7):
+      dt-bindings: usb: mediatek: Add MT6983 xHCI and MTU3
+      dt-bindings: usb: mediatek,mtu3: Add mediatek,force-vbus
+      dt-bindings: phy: mediatek,xsphy: Add MT6983
+      phy: mediatek: xsphy: Add a BC1.2 detection submode
+      usb: gadget: udc: Add usb_udc_vbus_handler_sync()
+      usb: mtu3: Support VBUS sensed outside the controller
+      usb: mtu3: Set the USB2 PHY mode on role switches on MT6983
+
+ .../devicetree/bindings/phy/mediatek,xsphy.yaml    |   1 +
+ .../devicetree/bindings/usb/mediatek,mtk-xhci.yaml |   1 +
+ .../devicetree/bindings/usb/mediatek,mtu3.yaml     |   6 ++
+ drivers/phy/mediatek/phy-mtk-xsphy.c               |  10 ++
+ drivers/usb/gadget/udc/core.c                      |  22 +++++
+ drivers/usb/mtu3/mtu3.h                            |   9 ++
+ drivers/usb/mtu3/mtu3_core.c                       |  23 +++--
+ drivers/usb/mtu3/mtu3_dr.c                         | 101 +++++++++++++++++----
+ drivers/usb/mtu3/mtu3_gadget.c                     |  35 ++++++-
+ drivers/usb/mtu3/mtu3_plat.c                       |  12 +++
+ include/linux/phy/phy.h                            |   3 +
+ include/linux/usb/gadget.h                         |   1 +
+ 12 files changed, 197 insertions(+), 27 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-usb-1306f9abcd4c
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
---upcqv3wuobqdld2l
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
- changes to wake up the system
-MIME-Version: 1.0
-
-Hi,
-
-On Fri, Dec 11, 2026 at 06:16:08PM +0200, Vladyslav Tymoshchuk wrote:
-> Do not do this for the SC8280XP and X1E80100 variants, as their
-> firmware sends no notification when a charger changes.
-
-Is that verified/confirmed or just an assumption?
-
-Greetings,
-
--- Sebastian
-
---upcqv3wuobqdld2l
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsd93sACgkQ2O7X88g7
-+pqJgw//bbn5fUOj8UY105Bs6MOtcM9zaSqSAUOErK10/27mdxdX5EqPKwjEYDS1
-1UY527fdlV/Gpv0t/NF1uLEgRH5q/i/OyMqpZvc/5xDgFxo7uCk1xOuIIWbpbh5c
-omobH13uZkw7HPGaGwOY9/LG4XeJXpK47nEcBnh/MS8Xoh7vLAsMPJOZJjU0/Y4d
-0ivwd8yI6fvds/h0hoCICXjmdLUMNpnrguC6QvNGvjhepA4a16XIQL+iF5Ckjo0r
-8nQihmMxYAkR/P82j1nYIp7HYt8Qf0WO6X51GAFHoCi4VN+zStAhg5ZP2jlp6QaR
-g5jlpfNiGFAEfyntrCt1A8xR+fUPq814cCoh0P2hAm0/+E85uBbBo1nyq3ARfbvH
-8Ayif/Ys/CtCDlt5JRPHtVIqBHsmfy/SLX86xZ3s6xakb51zJHP0dpd8gBSosSZ/
-ZNIgjOO0KQkIatCuHbhvL9qdgCETSIIx/nFojKNuZlzJnkuaXqdI6NlMG1pAZT/H
-vrL5wU8EhAcDjIMr0naQ+//23qCZzUpODEAkFR3d9WLBVzgnek8v61l0qAxBAXtQ
-ADCbzzffrp2d9j+e+FqOymzmYYaaT5xZ0z83YvGSgHHJdiZDEQBEUAuRFuYYBtkC
-g6kY9gi/Z1/mJmPvww4RyDmzNdgA/yeV1LPhe8ZHsoNvEss94Ys=
-=cZAd
------END PGP SIGNATURE-----
-
---upcqv3wuobqdld2l--
