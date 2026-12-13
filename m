@@ -1,76 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797187639;
-	b=fGxiM8UobFs7UxzrWWd/X/coP06UfUVDIjMxI6y0jx7pmml6L7DmT56U4lybFuJbK3EF
-	 Kb6fNq3vNR0E6we1mN4yuVX4c+BknvZ8MLZeLqyJokxysY2FklmpFo/HYv5bm+gglSQGR
-	 xEn62YXUIGTzzMM+wfHHDkip1V06KFCFLTf2QxvonAh6ar8VEfNLH5+5ebFF+j2oWbx8f
-	 n+7YfxorDUHnJlMMlFPWLdnLxa/EAINfkFz0uVuKlJLjdtkLOAKfkC/Yxqgb8O5UF9S3J
-	 P/fVzhUA/yhi0UiS9pM3AY2Cznvq9jV8+DN1pBGbakg1kJFq6Z/dx8+HYBRbAL9ceOw==
+	t=1797190860;
+	b=sE6rWsVnqDnVyixJ2dKxlQ/qYlQmfhr5a+il1FIv9v6aD4ok2R73bSFHt/SfTXDaoaQR
+	 jkE4CUTkd5uMjR8g0diE6d1ZHFNWCDI9snKJxr3qk7+0FfFj2sCXod/4DZgljOt91CdFP
+	 W6DVo920xeC6dCYuOAbnyuvFqfP6oJB8gDnKetozihD3+1A89b2ZdhP3nPtKbfJyLFGH1
+	 rkd9x5RiQKZ5U1Eut+Tsqtpbp+ifnYoZNWl+uMMask1Cb/TG8646ZciYvuV7o7uva0wJQ
+	 ow8ck2h8GdnpjaZzjFzRAaRaTmzAZqWj7ggv4qgLe7ZUvDv6TB92SmEupKKaKoe3rNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797187639;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=XyF78gVUCgLRI8l6Ul6rgsWbF4LtHXUMsoFdEtx7xQk=;
-	b=x5SqxJgxjoW6FAk9+lPxWwtadPdRg1uPOv+lSOl1e9fSedbhDeTUWgnB7YYrCNoX9fSh
-	 WvANWe00pvdJGP23Dlmv9USRe0PNEVOE6Ha5AAsHm/4HOeGfsEmRV2wzxC061of46L8Uf
-	 X9NW1ZdHdpYEj5y5866N/emUKzmRR529MxJ3tJnMdExb8oQUUf9e5Xmkrsbk5ajHtvQ2/
-	 /z00EYNtkg1lJIjqEhiJI4o9i6uTzKwLQQkvK92X2QoCxnVt3FlZvN4mK4CYneNWO0WjU
-	 LNm1UX9Lj7BYDLuCNrGQBX4pHJfiqCNyHla37ic3kEIeMlQLXfva4d2JikV1qD0sIXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190860;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=7IEhaZ1nU+3hZ8rwnnOz1LdOMuVmC+950teaDzHy85I=;
+	b=gX6lnP268qLO5caubW0mnjibVa2beU7KJA5QLuBR+uDxeJrm12mUSKexelnVciT73qhB
+	 3Xt96VE+czkba0SoDvB22L/crewP5eSsQCxoY55YrNLBbin6glUhWC1ZzRs9HuWhmhXXi
+	 9oJLHsY5j7yNusPDV1cXMEl27QHjfUJH+dEnEOawAlALOAOimgP+CmQklTsP4fKEsVDBf
+	 02oI+RramD6NIqNj7mBxHTwvWPypsx7yrkQVPLfvzya3OybfB3sl3qYGHJwEJjOehb7JW
+	 8TP6yv+jroiV0RnrnTfqMHnyQbP5nlhfwvgThmsbwdfgXqqukLssFr++r+M4Uwqgjog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nREDRyAD;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=marulee.dev;
+	spf=pass smtp.mailfrom=em1321796.marulee.dev;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=g9mbjUDv;
+	arc=none smtp.remote-ip=158.120.83.83
+Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E110D606A31D
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 18:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E110D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3683D606A31D
+	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 19:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3683D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nREDRyAD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797187637; x=1828723637;
-  h=date:from:to:cc:subject:message-id;
-  bh=XyF78gVUCgLRI8l6Ul6rgsWbF4LtHXUMsoFdEtx7xQk=;
-  b=nREDRyADjvlVOYipx0G1hUixiBn4VJIJzPHpe61bYvPlvIhB/zE60ZyK
-   xglQnieGEVxKZdbbKb4zOHkbDLOtooKBAiyq66MvmPjNL6MeG5fJJhtcL
-   m3HN6kJ+9t80/1MjH7AhOSCnshhWtR3xBI7JzVL0mEoAzCy3AfxU5BOxL
-   2JjMl0eoZEH5Sk4JVwPKtHlo3/lFEeVWo1lYfhVe0UZ0Z2QIELnaQqecD
-   GRPzk66WPz5vncpeTNxPgfbz8s92P72LDNWbfY5tWT+hH4lCugK6ChOHG
-   95Qj1KE4YDaOpK0Vh+yuKQuLZ0uiLuQADFYGr1IzUYwmt9d0G4eaWlUPT
-   Q==;
-X-CSE-ConnectionGUID: q3GqeVSyTK2yb9jK0JI69w==
-X-CSE-MsgGUID: F5+mb3OhQ+OIy4t5TQm6FA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6069482"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6069482"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 10:47:17 -0800
-X-CSE-ConnectionGUID: jJw23Lk0TiSTSw+3W48ilw==
-X-CSE-MsgGUID: ePildnaITraQmvBNHYGlRg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16436243"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 13 Dec 2026 10:47:16 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcobJ-00000000FH8-3aLR;
-	Sun, 13 Dec 2026 18:47:13 +0000
-Date: Mon, 14 Dec 2026 02:46:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org
-Subject: [usb:usb-testing] BUILD REGRESSION
- 07c25043b233834ee0c407f41875161f4fea1bb6
-Message-ID: <20261214024635.tZs03Zq2-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=g9mbjUDv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797190853; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=7IEhaZ1nU+3hZ8rwnnOz1LdOMuVmC+950teaDzHy85I=;
+ b=g9mbjUDvxdzMxn5P5ryW+uM01KY8Wvsd5EWPux/aZgGUC/gwZ++y52VcoMmDcttbEcaTF
+ GkXFQfnehxeCNHmbBMIlnNmptMFi/SBatxfjAEd0OmW9LW1647wQXWhx54dbCsrDeOtFVYG
+ r11JFW0YJ7cREFOqD6Yz2tnip0skCrm0gPGMxRnHWE2waZ9u+RQqEcYjlH3IpaZx5irw9H4
+ 6fmMB/pzb5Uq5bK1lz5F4gQQ/0G5O+VNMGDoPLQRbf198KerEum29UmjkAYYeJYNAM4KcZP
+ Uh1HEPI1f1a0ftgIX+mtyn89OOorDNiRgEJ+A8z867UMSiF69n0qtGg9CYnw==
+Received: from [10.158.251.100] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <contact@marulee.dev>)
+	id 1xcpRA-FnQW0hPs7qN-AdrU;
+	Sun, 13 Dec 2026 19:40:48 +0000
+From: Yongjin Lee <contact@marulee.dev>
+To: valentina.manea.m@gmail.com,
+	shuah@kernel.org
+Cc: i@zenithal.me,
+	gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org
+Subject: [PATCH v2] usbip: stub: reject ISO frames outside the transfer buffer
+Date: Mon, 14 Dec 2026 04:40:24 +0900
+Message-ID: <ecf6252f995c803b8fc34999f6f3082ca6a80674.1797187895.git.contact@marulee.dev>
+X-Mailer: git-send-email 2.47.1.windows.1
+In-Reply-To: <55435fd3-e6b6-4e14-946a-3764910ebf93@marulee.dev>
+References: <55435fd3-e6b6-4e14-946a-3764910ebf93@marulee.dev>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -79,289 +69,58 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796soTqYOxhgm
+X-smtpcorp-track: k4VufVxCiw0z.-ocRjHRbfLtC.VbqNgwiyOu0
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-branch HEAD: 07c25043b233834ee0c407f41875161f4fea1bb6  xhci: dbc: advance transfer ring dequeue pointer
+The stub allocates the transfer buffer from CMD_SUBMIT's
+transfer_buffer_length, but usbip_recv_iso() copies peer-supplied ISO
+offset and length values into the URB without checking their requested
+range. The HCD can then use a frame range outside that buffer.
 
-Unverified Error/Warning (likely false positive, kindly check if interested):
+On mainline revision 28a23309c8e40d651faf4cc3cc9b71458a11b987, a
+no-IOMMU QEMU xHCI test with an exported synthetic ISO IN device showed
+a peer-supplied out-of-range frame changing a separate guest RAM page.
+The test used a privileged observer to identify the target address; it
+does not establish unassisted address selection or a privilege gain.
 
-    https://lore.kernel.org/oe-kbuild/20261206061638.J67xJBOC-lkp@intel.com
-    https://lore.kernel.org/oe-kbuild/20261206092006.31tst6KB-lkp@intel.com
+Reject a STUB frame if its offset exceeds transfer_buffer_length or its
+length exceeds the remaining bytes. Check before copying the descriptor
+into the URB and signal a TCP error on malformed input. In the QEMU test,
+the guard rejected the request. The check returns before stub_rx.c calls
+usb_submit_urb().
 
-    drivers/usb/phy/phy-generic.c:251:5-12: ERROR: PTR_ERR applied after initialization to constant on line 249
-    drivers/usb/typec/tcpm/tcpci_maxim_core.c:582:7-32: WARNING: Threaded IRQ with no primary handler requested without IRQF_ONESHOT (unless it is nested IRQ)
+OpenAI Codex assisted with tracing the input and drafting this fix.
 
-Error/Warning ids grouped by kconfigs:
+Fixes: 4d7b5c7f8ad4 ("Staging: USB/IP: add host driver")
+Link: https://lore.kernel.org/linux-usb/179705376184.2692759.18314132770948104007@proton.me/
+Signed-off-by: Yongjin Lee <contact@marulee.dev>
+---
+ drivers/usb/usbip/usbip_common.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-recent_errors
-|-- csky-randconfig-r2105-20261213
-|   `-- drivers-usb-phy-phy-generic.c:ERROR:PTR_ERR-applied-after-initialization-to-constant-on-line
-|-- mips-randconfig-r2110-20261213
-|   `-- drivers-usb-phy-phy-generic.c:ERROR:PTR_ERR-applied-after-initialization-to-constant-on-line
-|-- openrisc-randconfig-r2100-20261213
-|   `-- drivers-usb-phy-phy-generic.c:ERROR:PTR_ERR-applied-after-initialization-to-constant-on-line
-|-- sparc-randconfig-r2111-20261213
-|   |-- drivers-usb-phy-phy-generic.c:ERROR:PTR_ERR-applied-after-initialization-to-constant-on-line
-|   `-- drivers-usb-typec-tcpm-tcpci_maxim_core.c:WARNING:Threaded-IRQ-with-no-primary-handler-requested-without-IRQF_ONESHOT-(unless-it-is-nested-IRQ)
-`-- x86_64-randconfig-r2102-20261213
-    `-- drivers-usb-phy-phy-generic.c:ERROR:PTR_ERR-applied-after-initialization-to-constant-on-line
-
-elapsed time: 2896m
-
-configs tested: 249
-configs skipped: 3
-
-tested configs:
-alpha                       defconfig    gcc-16.2.0
-alpha        randconfig-2000-20261213    gcc-13.5.0
-alpha        randconfig-2001-20261213    gcc-15.3.0
-alpha        randconfig-2200-20261213    gcc-15.3.0 smatch
-alpha       randconfig-r2300-20261213    gcc-11.5.0 sparse
-arc                       allnoconfig    gcc-16.2.0
-arc                         defconfig    gcc-16.2.0
-arc          randconfig-2000-20261213    gcc-8.5.0
-arc          randconfig-2001-20261213    gcc-15.3.0
-arc          randconfig-2002-20261213    gcc-13.5.0
-arc          randconfig-2003-20261213    gcc-8.5.0
-arc          randconfig-2004-20261213    gcc-13.5.0
-arc          randconfig-2005-20261213    gcc-11.5.0
-arc          randconfig-2006-20261213    gcc-9.5.0
-arc          randconfig-2007-20261213    gcc-15.3.0
-arc          randconfig-2200-20261212    gcc-8.5.0  smatch
-arc          randconfig-2200-20261213    gcc-15.3.0 smatch
-arc         randconfig-r2100-20261212    gcc-15.3.0 cocci
-arc                   tb10x_defconfig    gcc-16.2.0
-arm                       allnoconfig    gcc-16.2.0
-arm                  collie_defconfig    gcc-16.2.0
-arm                         defconfig    clang-20
-arm          randconfig-2000-20261213    gcc-15.3.0
-arm          randconfig-2001-20261213    clang-24
-arm          randconfig-2002-20261213    gcc-11.5.0
-arm          randconfig-2003-20261213    clang-24
-arm          randconfig-2004-20261213    clang-24
-arm          randconfig-2005-20261213    gcc-10.5.0
-arm          randconfig-2006-20261213    clang-24
-arm          randconfig-2200-20261212    clang-17   smatch
-arm          randconfig-2200-20261213    gcc-13.5.0 smatch
-arm         randconfig-r2308-20261213    clang-23   sparse
-arm         randconfig-r2311-20261213    clang-24   sparse
-arm               spear13xx_defconfig    gcc-16.2.0
-arm64                     allnoconfig    gcc-16.2.0
-arm64                       defconfig    gcc-16.2.0
-arm64        randconfig-2000-20261213    clang-17
-arm64        randconfig-2001-20261213    gcc-12.5.0
-arm64        randconfig-2002-20261213    clang-24
-arm64        randconfig-2003-20261213    clang-24
-arm64        randconfig-2004-20261213    clang-24
-arm64        randconfig-2005-20261213    gcc-12.5.0
-arm64        randconfig-2006-20261213    gcc-14.4.0
-arm64        randconfig-2200-20261213    gcc-16.2.0 smatch
-arm64       randconfig-r2107-20261213    clang-24   cocci
-csky                      allnoconfig    gcc-16.2.0
-csky                        defconfig    gcc-16.2.0
-csky         randconfig-2000-20261213    gcc-13.5.0
-csky         randconfig-2001-20261213    gcc-11.5.0
-csky         randconfig-2002-20261213    gcc-16.2.0
-csky         randconfig-2003-20261213    gcc-11.5.0
-csky         randconfig-2200-20261213    gcc-16.2.0 smatch
-csky        randconfig-r2100-20261212    gcc-13.5.0 cocci
-csky        randconfig-r2105-20261213    gcc-10.5.0 cocci
-csky        randconfig-r2109-20261213    gcc-10.5.0 cocci
-hexagon                   allnoconfig    gcc-16.2.0
-hexagon                     defconfig    clang-22
-hexagon      randconfig-2000-20261213    clang-24
-hexagon      randconfig-2001-20261213    clang-24
-hexagon      randconfig-2002-20261213    clang-17
-hexagon      randconfig-2003-20261213    clang-24
-hexagon      randconfig-2200-20261213    clang-24   smatch
-i386                      allnoconfig    gcc-16.2.0
-i386                        defconfig    clang-23
-i386         randconfig-2006-20261213    clang-23
-i386         randconfig-2007-20261213    clang-23
-i386         randconfig-2008-20261213    clang-23
-i386         randconfig-2009-20261213    clang-23
-i386         randconfig-2010-20261213    gcc-14
-i386         randconfig-2011-20261213    clang-23
-i386         randconfig-2012-20261213    gcc-14
-i386         randconfig-2100-20261213    clang-23   cocci
-i386         randconfig-2101-20261213    clang-23   cocci
-i386         randconfig-2102-20261213    clang-23   cocci
-i386         randconfig-2103-20261213    clang-23   cocci
-i386         randconfig-2104-20261213    clang-23   cocci
-i386         randconfig-2105-20261213    clang-23   cocci
-i386         randconfig-2200-20261213    gcc-13     smatch
-i386         randconfig-2301-20261213    gcc-14     sparse
-i386        randconfig-r2102-20261212    gcc-14     cocci
-i386        randconfig-r2309-20261213    gcc-14     sparse
-loongarch                 allnoconfig    gcc-16.2.0
-loongarch                   defconfig    clang-22
-loongarch    randconfig-2000-20261213    gcc-16.2.0
-loongarch    randconfig-2001-20261213    clang-24
-loongarch    randconfig-2002-20261213    gcc-16.2.0
-loongarch    randconfig-2003-20261213    clang-19
-loongarch    randconfig-2200-20261213    gcc-16.2.0 smatch
-loongarch   randconfig-r2105-20261212    gcc-15.3.0 cocci
-m68k                      allnoconfig    gcc-16.2.0
-m68k                        defconfig    gcc-16.2.0
-m68k               m5208evb_defconfig    gcc-16.2.0
-m68k                m5307c3_defconfig    gcc-16.2.0
-m68k              m54418evb_defconfig    gcc-16.2.0
-m68k                    mac_defconfig    gcc-16.2.0
-m68k                  multi_defconfig    gcc-16.2.0
-m68k         randconfig-2000-20261213    gcc-8.5.0
-m68k         randconfig-2001-20261213    gcc-14.4.0
-m68k         randconfig-2200-20261213    gcc-8.5.0  smatch
-m68k        randconfig-r2104-20261212    gcc-12.5.0 cocci
-m68k        randconfig-r2108-20261213    gcc-8.5.0  cocci
-microblaze                allnoconfig    gcc-16.2.0
-microblaze                  defconfig    gcc-16.2.0
-microblaze   randconfig-2000-20261213    gcc-8.5.0
-microblaze   randconfig-2001-20261213    gcc-15.3.0
-microblaze   randconfig-2200-20261213    gcc-11.5.0 smatch
-microblaze  randconfig-r2310-20261213    gcc-16.2.0 sparse
-mips                      allnoconfig    gcc-16.2.0
-mips        malta_qemu_32r6_defconfig    gcc-16.2.0
-mips         randconfig-2000-20261213    gcc-8.5.0
-mips         randconfig-2001-20261213    clang-24
-mips         randconfig-2002-20261213    clang-24
-mips         randconfig-2200-20261213    gcc-9.5.0  smatch
-mips        randconfig-r2110-20261213    gcc-8.5.0  cocci
-nios2                    alldefconfig    gcc-11.5.0
-nios2                     allnoconfig    clang-24
-nios2                       defconfig    gcc-11.5.0
-nios2        randconfig-2000-20261213    gcc-11.5.0
-nios2        randconfig-2001-20261213    gcc-11.5.0
-nios2        randconfig-2002-20261213    gcc-11.5.0
-nios2        randconfig-2003-20261213    gcc-8.5.0
-nios2        randconfig-2200-20261213    gcc-11.5.0 smatch
-nios2       randconfig-r2104-20261213    gcc-8.5.0  cocci
-nios2       randconfig-r2105-20261212    gcc-11.5.0 cocci
-openrisc                  allnoconfig    clang-24
-openrisc                    defconfig    gcc-16.2.0
-openrisc     randconfig-2000-20261213    gcc-16.2.0
-openrisc     randconfig-2001-20261213    gcc-16.2.0
-openrisc     randconfig-2002-20261213    gcc-13.5.0
-openrisc     randconfig-2200-20261213    gcc-11.5.0 smatch
-openrisc    randconfig-r2100-20261213    gcc-16.2.0 cocci
-openrisc    randconfig-r2103-20261213    gcc-12.5.0 cocci
-parisc                    allnoconfig    clang-24
-parisc                      defconfig    gcc-16.2.0
-parisc       randconfig-2000-20261213    gcc-11.5.0
-parisc       randconfig-2001-20261213    gcc-8.5.0
-parisc       randconfig-2002-20261213    gcc-8.5.0
-parisc       randconfig-2003-20261213    gcc-9.5.0
-parisc       randconfig-2200-20261213    gcc-13.5.0 smatch
-parisc      randconfig-r2101-20261212    gcc-15.3.0 cocci
-parisc      randconfig-r2101-20261213    gcc-14.4.0 cocci
-parisc      randconfig-r2301-20261213    gcc-8.5.0  sparse
-parisc64                    defconfig    gcc-16.2.0
-powerpc                   allnoconfig    clang-24
-powerpc             mpc83xx_defconfig    clang-24
-powerpc             ppa8548_defconfig    gcc-16.2.0
-powerpc      randconfig-2000-20261213    gcc-8.5.0
-powerpc      randconfig-2001-20261213    clang-21
-powerpc      randconfig-2002-20261213    clang-17
-powerpc      randconfig-2003-20261213    clang-24
-powerpc      randconfig-2004-20261213    clang-24
-powerpc      randconfig-2200-20261213    clang-24   smatch
-powerpc             tqm5200_defconfig    gcc-16.2.0
-powerpc                warp_defconfig    gcc-16.2.0
-powerpc64    randconfig-2000-20261213    gcc-14.4.0
-powerpc64    randconfig-2001-20261213    clang-23
-powerpc64    randconfig-2002-20261213    clang-21
-powerpc64    randconfig-2003-20261213    gcc-16.2.0
-powerpc64    randconfig-2004-20261213    clang-17
-powerpc64    randconfig-2200-20261213    gcc-12.5.0 smatch
-riscv                     allnoconfig    clang-24
-riscv                       defconfig    clang-19
-riscv        randconfig-2000-20261213    gcc-12.5.0
-riscv        randconfig-2001-20261213    clang-17
-riscv        randconfig-2002-20261213    clang-24
-riscv        randconfig-2003-20261213    gcc-8.5.0
-riscv        randconfig-2004-20261213    clang-24
-riscv        randconfig-2005-20261213    clang-17
-riscv        randconfig-2006-20261213    clang-23
-riscv        randconfig-2007-20261213    clang-24
-riscv        randconfig-2200-20261213    clang-24   smatch
-s390                      allnoconfig    clang-24
-s390         randconfig-2000-20261213    clang-17
-s390         randconfig-2001-20261213    clang-17
-s390         randconfig-2002-20261213    clang-17
-s390         randconfig-2003-20261213    clang-17
-s390         randconfig-2004-20261213    clang-17
-s390         randconfig-2005-20261213    clang-17
-s390         randconfig-2006-20261213    gcc-16.2.0
-s390         randconfig-2007-20261213    clang-24
-s390         randconfig-2200-20261213    clang-24   smatch
-s390        randconfig-r2302-20261213    clang-24   sparse
-s390        randconfig-r2304-20261213    gcc-8.5.0  sparse
-sh                        allnoconfig    clang-24
-sh                          defconfig    gcc-14
-sh           randconfig-2000-20261213    gcc-13.5.0
-sh           randconfig-2001-20261213    gcc-16.2.0
-sh           randconfig-2002-20261213    gcc-16.2.0
-sh           randconfig-2003-20261213    gcc-16.2.0
-sh           randconfig-2004-20261213    gcc-13.5.0
-sh           randconfig-2005-20261213    gcc-16.2.0
-sh           randconfig-2006-20261213    gcc-16.2.0
-sh           randconfig-2007-20261213    gcc-11.5.0
-sh           randconfig-2200-20261213    gcc-16.2.0 smatch
-sh          randconfig-r2305-20261213    gcc-16.2.0 sparse
-sparc                     allnoconfig    clang-24
-sparc                       defconfig    gcc-16.2.0
-sparc        randconfig-2000-20261213    gcc-8.5.0
-sparc        randconfig-2001-20261213    gcc-11.5.0
-sparc        randconfig-2002-20261213    gcc-8.5.0
-sparc        randconfig-2003-20261213    gcc-15.3.0
-sparc        randconfig-2200-20261213    gcc-15.3.0 smatch
-sparc       randconfig-r2102-20261212    gcc-16.2.0 cocci
-sparc       randconfig-r2106-20261213    gcc-8.5.0  cocci
-sparc       randconfig-r2111-20261213    gcc-16.2.0 cocci
-sparc64                     defconfig    gcc-14
-sparc64      randconfig-2000-20261213    clang-20
-sparc64      randconfig-2001-20261213    clang-24
-sparc64      randconfig-2002-20261213    clang-24
-sparc64      randconfig-2003-20261213    clang-21
-sparc64      randconfig-2200-20261213    gcc-10.5.0 smatch
-um                        allnoconfig    clang-24
-um                          defconfig    gcc-14
-um                     i386_defconfig    gcc-14
-um           randconfig-2000-20261213    gcc-12
-um           randconfig-2001-20261213    clang-24
-um           randconfig-2002-20261213    clang-18
-um           randconfig-2003-20261213    gcc-14
-um           randconfig-2200-20261213    clang-20   smatch
-um          randconfig-r2303-20261213    gcc-13     sparse
-um          randconfig-r2306-20261213    clang-24   sparse
-um                   x86_64_defconfig    gcc-14
-x86_64                    allnoconfig    clang-24
-x86_64                      defconfig    gcc-14
-x86_64                          kexec    clang-23
-x86_64       randconfig-2000-20261213    clang-23
-x86_64       randconfig-2001-20261213    clang-23
-x86_64       randconfig-2002-20261213    gcc-14
-x86_64       randconfig-2003-20261213    clang-23
-x86_64       randconfig-2004-20261213    gcc-14
-x86_64       randconfig-2005-20261213    gcc-14
-x86_64       randconfig-2200-20261213    gcc-14     smatch
-x86_64       randconfig-2302-20261213    gcc-14     sparse
-x86_64      randconfig-r2102-20261213    clang-23   cocci
-x86_64      randconfig-r2103-20261212    clang-23   cocci
-x86_64                       rhel-9.4    clang-23
-x86_64                   rhel-9.4-bpf    gcc-14
-x86_64                  rhel-9.4-func    clang-23
-x86_64            rhel-9.4-kselftests    clang-23
-x86_64                 rhel-9.4-kunit    gcc-14
-x86_64                   rhel-9.4-ltp    gcc-14
-xtensa                    allnoconfig    clang-24
-xtensa       randconfig-2000-20261213    gcc-8.5.0
-xtensa       randconfig-2001-20261213    gcc-13.5.0
-xtensa       randconfig-2002-20261213    gcc-15.3.0
-xtensa       randconfig-2003-20261213    gcc-9.5.0
-xtensa       randconfig-2200-20261212    gcc-8.5.0  smatch
-xtensa       randconfig-2200-20261213    gcc-13.5.0 smatch
-xtensa            smp_lx200_defconfig    gcc-16.2.0
-
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 100f8920624b..ca0477d860a6 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -717,6 +717,15 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	iso = (struct usbip_iso_packet_descriptor *) buff;
+ 	for (i = 0; i < np; i++) {
+ 		usbip_iso_packet_correct_endian(&iso[i], 0);
++		if (ud->side == USBIP_STUB &&
++		    (iso[i].offset > urb->transfer_buffer_length ||
++		     iso[i].length > urb->transfer_buffer_length - iso[i].offset)) {
++			dev_err(&urb->dev->dev,
++				"recv iso: frame %d outside transfer buffer\n", i);
++			kfree(buff);
++			usbip_event_add(ud, SDEV_EVENT_ERROR_TCP);
++			return -EPROTO;
++		}
+ 		usbip_pack_iso(&iso[i], &urb->iso_frame_desc[i], 0);
+ 		if (urb->iso_frame_desc[i].actual_length >
+ 				(unsigned int)urb->transfer_buffer_length) {
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
