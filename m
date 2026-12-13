@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181396;
-	b=y9PWMUXK6JQlarde/IUvYJGkid52fM04HzPXEXwHFHpGwxO0ho9sD9zR3rXKiCXI2BxF
-	 BP8g3tewDnCjO8HsmUIcmPyweuO599A3n7Dokr0VeWUAhCZ27DDGn12CzEJibdXHYMziG
-	 nLmGmn0vopwKH/J8txvTixK7GbCbAOjeeBlHS+UZJDKf+ryQnqlHkmg6T7L0yVVyX4zYM
-	 EZenO8wfI/TwebptAhEDRbFRxmda9jGy4hZTMqwGTI0P9T5n2ICUXZbyF60IEGKX0ASmN
-	 8TaoB8byPyg1e0nXR6vvhGFMgQnG+qtvujNIpWpeBf4EtkrrGvEzeUoa0sbN7T5N3rA==
+	t=1797181558;
+	b=r/pQf7WUsl2wHimk5oMIwL5p8sW7jaEvMggJ2MTIbOob7IGMrneQh+wSBIBif2r+nOUu
+	 qX//8f88gGNNO5QzMOkgm0qbQQxS3lnhhTMI6zheSNdnl9XNdD79a+CA5sA2d+Y09HfHv
+	 myVnTYBUmpyCRmzvpyzTGxBs+U4dLRO7aippsMOTV0eBNRh4f+VpWlX7V7t01QC6uqza3
+	 zCm9pX18SeiFMDetv9WJhBp3WoQ9bmuZ2EaB80OOrxBWQrRvcJ0mGFcpxFJzvIBmzhm9m
+	 qlrR9cNevEisLbm+Gbd8meRYmoS+O/fA4fm26BVKBYthl8Dac+YTjncnWUKXLKjCfkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181558;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UjMM/a2GinnQdvMDIMZk0U2jsmQuTmZ3yYgSnWO/uA4=;
-	b=GsOe2YJgtxdocdDxy5S/AnRT/YKSxEeK3flx0C/6jiJP8GfP4ePFWL4tTPbAFxUmNbRz
-	 Ftdhn+s0qdoDevp3WQYeyAkhKZjhbeqFEBY3dJ3iKNWpO8XdLRjFlLM/qjoBbQIiSQ2fY
-	 Pz1Icp7xdDKm26DZXpjqXQgatTODipQQugpHdcv/pdhSAIqPxtBaLY8qdPgQkr5lm+se7
-	 bEFgKDukcSot2Nywj8jeeWGESR4kkxXw87Ln5qSPB2F4TFkwPaXgKmnnSQQ9n65JcrFCl
-	 BJGT8U+JKJTRAXxWvOtH2BHtDY+CR6FTNkPVPpyiXcOgAwLq1hVmxt5fOvze0NgVYOw==
+	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
+	b=rQ3gLX7KPvhSOLc8EuuvjgvZrX/OJjw/dKeQYgLajahe3VJz9cp/gRepue1ka7Gmg7u6
+	 fBM4vcVV70jDusPE2injktX34Xd+BV734yOUvvqovfEgL7dL4f9MP+zyaQFHgPQD3cZ73
+	 JMpBzZ4J8jQx6YzmCERwptdkPHNsvNlLMyGl8WaoV50UEz6R3tD5p5uo9/C/f0QaM4Y1c
+	 dZxVcuSuQtsnmjIvK6egWshenN+TLVJyFU3in6Wull/KEWXTyqpnmI4hlZkldWCo83SXf
+	 s8WgAv7YD010ForTGxZx/pPvtDFusxW/75i4MGPaFpgMvkhOOIrTCVTa3n82340SL5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7JX9a8s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE7F606A330;
-	Sun, 13 Dec 2026 17:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F54C606A31D;
+	Sun, 13 Dec 2026 17:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7JX9a8s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0907F1F01562;
-	Sun, 13 Dec 2026 17:03:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF411F00936;
+	Sun, 13 Dec 2026 17:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181396;
-	bh=UjMM/a2GinnQdvMDIMZk0U2jsmQuTmZ3yYgSnWO/uA4=;
+	s=k20260515; t=1797181558;
+	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c7JX9a8sq+b6ZXP2XMIeMEoxZUKIC1MjYCu15guFu1MiTBSX7UqDBTJPa39ANFqdW
-	 lhKCx0UAO2HmNp4MdkMKnYTzvGQIJj9dhZjIkS1qf9nBVikwjgJmJQldEOuGqiOopl
-	 qwd7vPFhFRGySRZCwLOKVGNTieJwYUNQFAZifjZEzjJQL+z6owRGDvxDjM6aqBmhfx
-	 2k9avoSmaNzP93wAEGXYTMlBpuK1kdjJ3zHOSIUH3sTQSodwLTJoxkxNJMKKJFhWUr
-	 PESoo5vpWqBO+LRwDmQsyQo4mbLuNmqrO15xfqwoqOqVkRZsHqscWGF7ctrtQVT6Nz
-	 pzhqzvZMPVRrA==
-Message-ID: <sashiko-outbox-267022@kernel.org>
+	b=k0Hp8YWppI/T43IDIEwVwEUHpjrNwBUAa/5Vzn7ERODlVqP+uexXfrremDzGya6Lr
+	 tBGvr3IojbDOq3OupY+NK/oWTq1hfJRzQuYDCInqXCWILxi09YVk0m3TA4dUgntKrw
+	 xFvuRRP+6scxiTPISeapbKhansoB/68J28ypB/5pj8BSqSjbzHg9vez305ij/imSoY
+	 e/F8Q0hKoLozGC3RJ2uWL56KCph+KcTA3PVMzAt6KYCYCUBwaUnaOGY1yCva9uqblR
+	 3n1KKnawFSUbJ1wqHks6A9LkPOhWgFOsWnIdBlVFLC61iRkcnYHRA+3DjkpWWOEH3U
+	 ZgOizHqB5XIQg==
+Message-ID: <sashiko-outbox-267032@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
+Subject: Re: [PATCH v2 07/12] power: supply: Add MediaTek MT6375 charger
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,53 +60,125 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:03:15 +0000
+Date: Sun, 13 Dec 2026 17:05:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: mt6375: missing readable_reg/writeable_reg filtering for
-  unmapped banks
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] power: supply: mt6375: stale AICR race in
+  mt6375_chg_update_aicr()
+- [Medium] power: supply: UAF of parent and desc in
+  mt6375_chg_update_aicr()
 --
 
-commit 7052786d18063a43a599f1a785985b2638256d77
+commit 943c9af017e6613405ac35f43fbd947a03bb8fd5
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-mfd: mt6375: Add MediaTek MT6375 SubPMIC
+power: supply: Add MediaTek MT6375 charger
 
-This commit adds the core MFD driver for the MediaTek MT6375 SubPMIC,
-providing a shared multi-bank I2C regmap, a regmap IRQ chip, and child
-MFD cells for its ADC, charger, Type-C controller, and fuel gauge.
+This commit adds a battery charger driver for the MediaTek MT6375 SubPMIC
+that sets charge limits from the monitored battery, tracks input current
+limits from the sibling TCPM power supply, and provides the USB OTG VBUS
+boost regulator.
 
-> diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
+> diff --git a/drivers/power/supply/mt6375-charger.c b/drivers/power/supply=
+/mt6375-charger.c
 > new file mode 100644
-> index 0000000000000..f8fd878b25dd6
+> index 0000000000000..f2ffae421753d
 > --- /dev/null
-> +++ b/drivers/mfd/mt6375.c
-> @@ -0,0 +1,279 @@
+> +++ b/drivers/power/supply/mt6375-charger.c
 
 [ ... ]
 
-> +static const struct regmap_config mt6375_regmap_config =3D {
-> +	.reg_bits =3D 16,
-> +	.val_bits =3D 8,
-> +	.reg_format_endian =3D REGMAP_ENDIAN_BIG,
-> +	.max_register =3D MT6375_REG_MAX,
-> +};
+> +static int mt6375_chg_update_aicr(struct power_supply *psy, void *data)
+> +{
+> +	struct mt6375_chg *chg =3D data;
+> +	struct device *tcpc =3D psy->dev.parent;
+> +	union power_supply_propval val;
+> +	int ua =3D MT6375_AICR_DEFAULT_UA;
+> +	int ret;
+> +
+> +	if (!tcpc || tcpc->parent !=3D chg->dev->parent ||
+> +	    !strstarts(psy->desc->name, "tcpm-source-psy-"))
+> +		return 0;
 
-[Severity: Low]
-Should mt6375_regmap_config define readable_reg and writeable_reg
-callbacks (or rd_table and wr_table) to exclude the unmapped banks?
+[Severity: Medium]
+Can this dereference a freed tcpc or psy->desc when mt6375_chg_probe()
+scans existing supplies with power_supply_for_each_psy()?
 
-mt6375_bank_client() only maps banks 0x00..0x05 and 0xf2, returning NULL
-for banks 0x06..0xf1.  With max_register set to MT6375_REG_MAX (0xf2ff)
-and no register access filtering, regmap treats all 60,416 addresses in
-0x0600..0xf1ff as readable and writeable.
+power_supply_for_each_psy() iterates via class_for_each_device(), which
+holds a reference only on &psy->dev and does not synchronize with
+power_supply_unregister().  In device_del(), klist_del() returns without
+waiting for active iterators and put_device(parent) drops the parent
+reference without clearing dev->parent:
 
-Reading the regmap debugfs registers file then iterates through every
-address in that gap via regmap_next_readable_reg(), calling
-mt6375_regmap_read() 60,416 times only to fail with -EINVAL and flood the
-output with placeholder entries instead of skipping the unmapped range.
+CPU0                                  CPU1
+mt6375_chg_probe()
+  power_supply_for_each_psy()
+    ... (holds &psy->dev ref)
+                                      hid_destroy_device()
+                                        power_supply_unregister()
+                                          device_del(&psy->dev)
+                                            klist_del(...)
+                                            put_device(parent)
+                                        put_device(&hdev->dev)
+                                          kfree(hdev)
+    mt6375_chg_update_aicr()
+      tcpc->parent                    <-- use-after-free
+
+Any concurrently unregistered hot-pluggable supply (such as a USB or
+Bluetooth HID battery) can trigger a slab use-after-free on tcpc->parent.
+Similarly, if the sibling mt6375-tcpc device unbinds concurrently, its
+devres teardown frees port (embedding psy_desc) and psy_name right after
+power_supply_unregister() returns, causing a use-after-free on
+psy->desc->name.
+
+> +
+> +	if (!power_supply_get_property(psy, POWER_SUPPLY_PROP_ONLINE, &val) &&
+> +	    val.intval &&
+> +	    !power_supply_get_property(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &val=
+) &&
+> +	    val.intval > 0)
+> +		ua =3D val.intval;
+> +
+> +	scoped_guard(mutex, &chg->lock) {
+> +		chg->aicr_max_ua =3D ua;
+> +		ret =3D mt6375_chg_set_aicr(chg, ua);
+> +	}
+
+[Severity: Medium]
+Could a stale input current limit overwrite chg->aicr_max_ua and
+MT6375_REG_CHG_AICR here?
+
+mt6375_chg_probe() registers chg->psy_nb with power_supply_reg_notifier()
+before calling power_supply_for_each_psy(), so the initial scan and an
+asynchronous mt6375_chg_psy_notifier() callback from
+power_supply_changed_work() can run mt6375_chg_update_aicr() concurrently.
+Because ua is read before taking chg->lock, an older read can win the lock
+after a newer update:
+
+CPU0 (probe)                          CPU1 (notifier)
+power_supply_for_each_psy()
+  mt6375_chg_update_aicr()
+    read ONLINE=3D1, CURRENT_NOW=3D3A
+                                      mt6375_chg_psy_notifier()
+                                        mt6375_chg_update_aicr()
+                                          read ONLINE=3D0 (ua=3D500mA)
+                                          lock(&chg->lock)
+                                          aicr_max_ua =3D 500mA
+                                          mt6375_chg_set_aicr(500mA)
+                                          unlock(&chg->lock)
+    lock(&chg->lock)
+    aicr_max_ua =3D 3A                  <-- stale overwrite
+    mt6375_chg_set_aicr(3A)
+    unlock(&chg->lock)
+
+Both chg->aicr_max_ua and the hardware AICR register then remain at the
+stale limit until another Type-C power-supply event occurs.  Extending
+chg->lock around power_supply_get_property() would risk an ABBA deadlock
+with the TCPM supply lock via the OTG regulator callbacks, so serializing
+AICR updates through a dedicated mutex or a single work_struct avoids both
+issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D5
+75-v2-0-622da5156ad6@yahoo.com?part=3D7
