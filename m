@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153533;
-	b=iN/OEDAi1zz+2slC/Zr7TuNwsVcUcfuFZdMcUGrjAUGNaQ+Svo36IdCzcQko/JM8iG8Y
-	 NzuMsiTiCEKWcZrXDox+tu+dbABRGnzrtzQ3lJ4AEyYt5g4yzL6UGamhGFZ8QRpg+BVJd
-	 qJjiK927zx4T0HtMFnqi88emj1I7KOF5L+vCI9s1FkJgPfHoXrmlZbTNXFPHN/EttEdLz
-	 BR21m/JzQxvnXnOIj11+sQTHvUNJjrEVvOAZCPFGLMXTv6ye/I521Mh2kWfz/bfaY9nv7
-	 g8sTR87WwuxQWyv2OYpfAOwaYdAZSWE1U5HdlQjZNI/1DBCcYn1Grf9OX6sDtxlW/Aw==
+	t=1797153571;
+	b=uvc+VDmPkdUaoAUOUJdw2wxMQVMc4pxO1gTWg09kLHG94+DuDlrsetdZWKsQf14dBp79
+	 js2NUGs5rUfEMKUvXpIEXilTtW0dlz6DKHh2z0uEPsNO/J0yet37XgV/KCtlcoStBOPC0
+	 Y2C3pN2x19OnnMS8EtthPY+xKZd4SeatTyhr+4HalilH8HvUquJqJnHnki2K3leRnqZ0E
+	 jmScadnv0INe41g2SwJebKOneW4S9L3P/70xTBc7JyQsMpxHgr54j4iJdCCP9oz2zEPQ6
+	 jPRfHOBhXhYD6GAAbw8VQuKmiYFSs8IQFbsueKGQMFkMFkjNyEpIBdHqTmXqIAmlZTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OE1I1ghpS/LbOiG0WugqbPn9LXv9XWn59XwY3denkyU=;
-	b=0Cl7oWNxF3WbgNXRKkr3XXsYJVA6HfpfQQHk5mSw8ZCQdANe7Jt34BSiaDYexA16k2Bc
-	 8N90fvUA6UjWvBTD1eC5ZTBUqyYb9an5O6GZSjON0zPO+8chRGGFakuTBh1NotjzlIzXL
-	 7MNfXQcKWklY+EKQy/pvKIx8xjb8V30/eGEsn2ZBcpZ5yaXfcAKQbixJuwOR1VTFsT1wj
-	 PAIpzAag0Gwo2lA2k3VqkraerdexeFwYQ9nm5PgvytU/jOiBVl4UxGacyB9Xp0mvPtHfN
-	 e7M+ozrEm+XUPpYyzDhRz0g9jpFinm0o5t+QDC2QTFJ6AJYVp79rAR0KnKWyIjnN6cw==
+	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
+	b=BguuR4w4XPY/j3gdtjJU4i9s8SiD5bhsfwvfMFQumywSerQcgOIDbAPeCteO3cTZs3MG
+	 KmdNKSIrs2vyKYIKmQlB/VHrHlyiDVqv+q419knIA679Fm8vpgpqPEuLs2wXPAUKZ0VwB
+	 DFQR1ZxeU+GwrbRXQXUcDyB5okPBDqjXea2wZN037EwL9GY8lXCkn1C+w5xlJ0uZSr75m
+	 VLY60WHw79NPpzEM9I+ev7WH4hnxD87QL53xNo/ZdyQYLdMmicvZ4Pktaw7pc+tYzcjpf
+	 v1BprciNCR35UR5mZKYMIo2lSphT8q6ytVakCZPjqNlth92kuYu9D2KHhAwOL7VvTNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN7iBpxl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7898606A31D;
-	Sun, 13 Dec 2026 09:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A4F606A338;
+	Sun, 13 Dec 2026 09:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN7iBpxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFE01F00936;
-	Sun, 13 Dec 2026 09:18:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23401F00936;
+	Sun, 13 Dec 2026 09:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153532;
-	bh=OE1I1ghpS/LbOiG0WugqbPn9LXv9XWn59XwY3denkyU=;
+	s=k20260515; t=1797153571;
+	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aN7iBpxl1q4FkFBkvaWCbYM1z5bHgp/XLSFjHxMqqkK0zh11n+I5l9Pvf/ciu0pyP
-	 4ohHYefh7GYT/q2kJ80YkaXFI+p3M1pgvRZEL7zArN6emKEk6mhKhNTAEdrHYuupdz
-	 cI4pOdAfg7lQF4A6jh7N2Jvj/RUGfbMOK1TnE1YJ4JgxV60e58KU1BG39yd4e1W41i
-	 nKovVsH2pN7z7e5wpqwsW0O32EiDmcvVE0v+GEr+t78t82h+rjMRF89iJNyYcVlqFR
-	 FeHcC8NNJq7Il4LNVJPAtuMfeeZhXCJcW2Kb9l8Rz25VVQx2xztfjL3YWjSls5HMmq
-	 sqaYRTL53UPhQ==
-Message-ID: <sashiko-outbox-266531@kernel.org>
+	b=dyM+RtzdPHPOkNntU7TrUzqjbaY6KgrK91mb6HEaX20uth13Atwc7qJPMk+74zD2T
+	 SHmXcUmR0E2wp5vpT3gU1pCNaI1qy0PEFYkJfgFn4Be84i4BlYtdKvPq/70aOfWnns
+	 CQc4Cs5gj+lWqVNyu4RUD94Hb74DtgdFLKBivQ1M6EmdRxCeaMrgKLZrmT05E87xBI
+	 w00EET2FhivNRrJrlxvCQ6DR0aFFSQV1xB9IpC7L7Q+OYrpRDeAW85UVy1KqcOsVig
+	 q9QbS6FciTyjxRRh6wrugJbOhtdWeoTSe3HT5QNH2qC27cVKXc6/dbtPFqxOMUrmOH
+	 4mfGT5t7o4dDA==
+Message-ID: <sashiko-outbox-266536@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/11] iio: adc: Add MediaTek MT6375 ADC
+Subject: Re: [PATCH 04/11] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
 References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,146 +60,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:18:52 +0000
+Date: Sun, 13 Dec 2026 09:19:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] iio: adc: mt6375_adc_read_channel() ignores -ETIMEDOUT and
-  returns stale data
-- [Medium] iio: adc: mt6375_adc_read_channel() writes idle 0 for VBATMON
-  channel 0
-- [Medium] iio: adc: mt6375_adc_probe() does not disable continuous ADC
-  channels
-- [Low] iio: adc: mt6375_adc_read_channel() clobbers MT6375_REG_ADC_CFG3
-  bits 3:0
-- [Low] iio: adc: mt6375_adc_probe() lacks teardown to disable ADC on
-  error or unbind
-- [Low] iio: adc: MT6375_ADC_FGCIC1 is dead code and missing from
-  channel table
+- [Low] dt-bindings: mfd: mediatek,mt6375 requires board-wired child
+  nodes
+- [Low] dt-bindings: power: supply: mt6375-gauge pullup/pulldown-ohm
+  lack uint32 type
 --
 
-commit 823ef7487b0f83a83db374c7af00994e110c4167
+commit 455c513545860b61e919f241499c36898d22ea3b
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-iio: adc: Add MediaTek MT6375 ADC
+dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
 
-This commit adds an IIO ADC driver for the MediaTek MT6375 SubPMIC covering
-charger voltages and currents, USB Type-C pins, battery thermistor, and die
-temperature.
+This commit adds the Device Tree binding schema for the MediaTek MT6375
+SubPMIC MFD and a header defining its ADC channel indices.
 
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b=
+/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
 > new file mode 100644
-> index 0000000000000..acc3fe0330472
+> index 0000000000000..cdc0e4ed5a338
 > --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,272 @@
+> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> @@ -0,0 +1,152 @@
 
 [ ... ]
 
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int=
- *val)
-> +{
-
-[ ... ]
-
-> +	if (chan !=3D MT6375_ADC_FGCIC1) {
-> +		ret =3D regmap_write(adc->regmap, MT6375_REG_ADC_CFG3,
-> +				   chan << MT6375_ONESHOT_SHIFT);
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
+> +  - adc
+> +  - charger
+> +  - gauge
+> +  - tcpc
 
 [Severity: Low]
-Can this regmap_write() clobber bits 3:0 of MT6375_REG_ADC_CFG3?
-MT6375_ONESHOT_MASK only covers bits 7:4, so regmap_update_bits() would
-preserve any reset or bootloader configuration in the lower nibble.
+Should adc, charger, gauge, and tcpc be listed under required here?
 
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
-> +	}
+The referenced child bindings mandate board-level hardware:
+mediatek,mt6375-charger.yaml requires monitored-battery,
+mediatek,mt6375-gauge.yaml requires monitored-battery and
+shunt-resistor-micro-ohms, and mediatek,mt6375-tcpc.yaml requires connector.
 
-[Severity: Medium]
-Does reading MT6375_ADC_VBATMON (channel 0) fail to start a conversion?
-
-With chan =3D=3D 0, this writes 0 << MT6375_ONESHOT_SHIFT to MT6375_REG_ADC=
-_CFG3,
-which is the idle value that the poll loop below checks for.  Reading
-in_voltage0_raw sleeps 4400 us, exits the poll immediately, and returns sta=
-le
-or zero data from MT6375_REG_ADC_MONRPTH.
-
-> +
-> +	ret =3D regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3, regv=
-al,
-> +				       !(regval & MT6375_ONESHOT_MASK),
-> +				       MT6375_ADC_POLL_US, MT6375_ADC_TIMEOUT_US);
-> +	if (ret && ret !=3D -ETIMEDOUT)
-> +		return ret;
-
-[Severity: Medium]
-Why is -ETIMEDOUT ignored here?  If a conversion does not finish before the
-poll timeout, falling through reads stale report register contents and
-returns IIO_VAL_INT to userspace or in-kernel consumers such as the fuel
-gauge.
+Requiring all of these children prevents a board that omits one of those
+functions (for example, using an external TCPC) from passing dtbs_check
+without fabricating nonexistent nodes.  Keeping only the parent MFD
+properties in required, as in mediatek,mt6360.yaml, avoids this constraint.
 
 [ ... ]
 
-> +static const struct iio_chan_spec mt6375_adc_channels[] =3D {
-
-[ ... ]
-
-> +	MT6375_ADC_CHAN(SBU1, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(SBU2, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(BATON, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(BIF_VREF, IIO_VOLTAGE, 0),
-> +};
+> +            gauge {
+> +                compatible =3D "mediatek,mt6375-gauge";
+> +                io-channels =3D <&mt6375_adc MT6375_ADC_VBAT>,
+> +                              <&mt6375_adc MT6375_ADC_BATON>,
+> +                              <&mt6375_adc MT6375_ADC_BIF_VREF>;
+> +                io-channel-names =3D "vbat", "baton", "bif-vref";
+> +                monitored-battery =3D <&battery>;
+> +                shunt-resistor-micro-ohms =3D <2000>;
+> +                pullup-ohm =3D <12000>;
+> +                pulldown-ohm =3D <24000>;
 
 [Severity: Low]
-Should MT6375_ADC_FGCIC1 be listed in mt6375_adc_channels[], or should the
-special case in mt6375_adc_read_channel() be removed?
+Do pullup-ohm and pulldown-ohm in mediatek,mt6375-gauge.yaml need an
+explicit uint32 type?
 
-include/dt-bindings/iio/adc/mediatek,mt6375-adc.h exposes MT6375_ADC_FGCIC1
-(16), but omitting it here makes the chan !=3D MT6375_ADC_FGCIC1 branch dead
-code and causes mt6375_adc_xlate() to reject DT references to channel 16
-with -EINVAL.  mt6375_adc_scale() also lacks a case for it.
+In commit "dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge",
+both properties lack a $ref.  Because property-units.yaml covers -ohms
+rather than singular -ohm, they remain untyped in JSON Schema and allow
+malformed non-uint32 values to pass validation unchecked.
 
-[ ... ]
-
-> +static int mt6375_adc_probe(struct platform_device *pdev)
-> +{
-
-[ ... ]
-
-> +	/* Keep the ADC enabled, no continuous channels */
-> +	ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Does this leave continuous ADC channels enabled if reset defaults or the
-bootloader turned them on?
-
-The comment says "no continuous channels", and MT6375_REG_ADC_CHEN and
-MT6375_ZCVEN_MASK are defined above, but neither is cleared here.  Active
-background channels waste power and can contend with oneshot conversions in
-mt6375_adc_read_channel().
-
-> +
-> +	indio_dev->name =3D "mt6375-adc";
-> +	indio_dev->info =3D &mt6375_adc_info;
-> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
-> +	indio_dev->channels =3D mt6375_adc_channels;
-> +	indio_dev->num_channels =3D ARRAY_SIZE(mt6375_adc_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-
-[Severity: Low]
-Should mt6375_adc_probe() register a devm_add_action_or_reset() callback to
-clear MT6375_ADCEN_MASK?
-
-If devm_iio_device_register() fails or the driver is later unbound, the ADC
-block is left enabled in MT6375_REG_ADC_CFG1.
+Adding "$ref: /schemas/types.yaml#/definitions/uint32" to both properties,
+as in ntc-thermistor.yaml, enforces the expected type.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D6
+75-v1-0-ec9d2d66f980@yahoo.com?part=3D4
