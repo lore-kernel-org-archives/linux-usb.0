@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153828;
-	b=K8ajDKelqVIhxv2huczUc1IGWnixfuawH6OD1htuoxik07rbeJsPybAUkxxjgGblHjtG
-	 9P4xd8cH5cG1yGKMFASlm7J70kwrZRjuXbI0CpQg1X57QWWeUGqKfyDTZnOiLRPhb6bBt
-	 E/I3qQtNBTKNVLTEwrWY1kwJS2tQh7xGkWd3p52mzE4Nm8KYGUXULMYZuAjVa3w8DM1fK
-	 ecojFpGiZSx7i4bZFHUfgqhupxQutp/T5BXPla0rBy4TIvPEn3E4hhPa7ULQ7feTzNdqs
-	 KF3+iax3+0ju7Od0WxDyh8k4nwpkMUWuqpZtroKTHHXJfcw1l8wOUZ0oV6dpsDK0RZA==
+	t=1797154104;
+	b=KaHKiKtX/ceNo9DS4O7ZWEAQY8244UdK9pcrIz//mUs5iE2v0OASBFtD84MgyrEk08iU
+	 4IC7MMvVIOkitM0MpsLFakz4oStzLLUDmVygGfIgU+bE0V90Cl8Dojlpd0+T2rLdDyXWr
+	 HhPP5d1nV+6fiJ7L4Fb69vKz2FpYFba2yuEOkpRElPNKt8CWsuMl+tf2Hr60g8YrQz9q+
+	 PuPbDTOiMkFIXk0gwT3MRNlHVQKh9z22GboZxZPte140GOMWGeHs+5kBmy/1YewQkbpX9
+	 UPWhCBvjueXfox898uNWh4hcYVluz7xHHq408Bisg92SQu/fSGHNKHbZIEbMbc5x8LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153828;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=10y/WVhw15DDiJSCLIkkPULgcwbQJzF2vXKsyg2RfnA=;
-	b=PePLAya9+RWQiqlTI/u5UinFGrH/n5s8EZo6slaGTNoKleTrDh6Dj218BjZeYh+R4ws6
-	 VTZw8jpD3RXSdvaDQWopIpqmWUD+v6JW2qNdr/idmvHelCZSkhsjD1VrEbDIJrTPmGPt2
-	 EQLAMB1g+ML0xq+ZNLFT5fuwztTkmsKJsQzKJy9DiX7LbAdTtZUdLbbaFxhVQBAuLn+nC
-	 fKpcVeqBz+9NpVJvgr+TjX4sCH/NtY4WnHxBRswsQ5ddDVamKRcGFy/Lfu178UBHDWXUm
-	 wttisbud0RK1hDQL2jwYfsxhnzjnRG1UXBurOQpHS/kxBZ24aZ8JABnH1pNxSW4Jzpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154104;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:From:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=X0aRKjjfqgYIIXwprl2WzIXMPc5hCL0min2eJf6uGkk=;
+	b=c3pzutAZduJBRlj2qyXi+Cxb8ih51Jdv95o4cZ87atKhm4+7NQOv4BFhAwJMjjTg/77Y
+	 yixz4z1Sm4iMlHhg8Hysdh8+nIPJFMtzjQXNsMg1Z7NbYJE88u2ggYT+U67q97PRfZjDn
+	 CQm98SsYxh6APqwPuoRVD15WhfJvatjD2tR6+4J/co4iHraVklE5j0pN/Kn683U0xO5LU
+	 U1Yj/mdTxjjs0S5MkO9i/+zWQYQplHDdOQ0IrMVI9OkzR3LhViUK4VcldgzjEvQbkxcE1
+	 fxpw2n7spdWPUrY6vcUyYIdyDPPuyAeGwxcExwZ64yRDON4hWPBoWPILaPOXIbwkq+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIGlrqeW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fhannenheim.net;
+	spf=pass smtp.mailfrom=fhannenheim.net;
+	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=h5pVccmY;
+	arc=none smtp.remote-ip=188.245.251.181
+Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD0D606A31D;
-	Sun, 13 Dec 2026 09:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE9B606A31D;
+	Sun, 13 Dec 2026 09:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCE9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIGlrqeW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF18D1F00936;
-	Sun, 13 Dec 2026 09:23:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153828;
-	bh=10y/WVhw15DDiJSCLIkkPULgcwbQJzF2vXKsyg2RfnA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TIGlrqeWCgXl5LXa7K0CoT7QhyfYIYCND7ABgsyVJTMuiLkEQlPC6jF5fu6Secuba
-	 jekVJ2e0URQ2gWwvgjjIkciGKFTeimkVmXRWNRmquvca3HqP3XhINi3MQ9jt2bAbBa
-	 ZKvowPaUBLuIj/cUo0pqaYpsczp3mC4yYt4eKgQSiP+X1UNHiybJ+X2Vh5GeR9cf92
-	 YH2wVhp3vdgcgqcDUXRBVY59lyHTQ/fOySpFp0Yu5aDqeAFTpFbBeLWqhqysugDUtr
-	 Q/uzYI8k+mWt3VrUBMehrmtm8ux8CLJ0wMbIuWdoQpkZ3vrJjJrZV7X88MrLI8JtC3
-	 vmlEKXgtoV9og==
-Message-ID: <sashiko-outbox-266550@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] phy: mediatek: xsphy: Add a BC1.2 detection submode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261213-aries-usb-v1-4-6760cea7bdb0@yahoo.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
- <20261213-aries-usb-v1-4-6760cea7bdb0@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=h5pVccmY
+Message-ID: <36b643fc-a829-4c2a-a28d-335727d49e0a@fhannenheim.net>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
+	s=mail; t=1797154094;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X0aRKjjfqgYIIXwprl2WzIXMPc5hCL0min2eJf6uGkk=;
+	b=h5pVccmYYJFbwOhFd85Uc9eOK36JPpUszI+FJu/pqg9JLs8N4lwKTdblTMiucAyUp4qGDs
+	9zMz1fO9LZvhxgePjJ5rVwvxLz/o+tvk4gysB3ldzBCbh32AEbBcGN3Q8V+O58AZXsGK6d
+	BHfyP4LDy3DUH+K1X8wxGpPpMJWqWIU=
+Date: Sun, 13 Dec 2026 10:28:11 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,52 +54,75 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:23:47 +0000
+From: Frieder Hannenheim <git@fhannenheim.net>
+Subject: Re: [PATCH 0/7] usb: mtu3, phy: xsphy: Add MT6983
+To: venkat.yadlapati@yahoo.com, Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ phone-devel@vger.kernel.org
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+Content-Language: de-DE
+In-Reply-To: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] phy: mediatek: xsphy: BC1.2 mode skips IDDIG and repeater
-  updates
---
+On 13.12.26 09:34, Venkat Yadlapati via B4 Relay wrote:
+> USB for the MediaTek MT6983 (Dimensity 9000) on the OnePlus Pad: xHCI
+> and MTU3 controllers, and the XS-PHY with a BC1.2 detection submode.
+> The VBUS is sensed by the MT6375 Type-C controller, not by the MTU3, so
+> add a way to have the VBUS sensed outside the controller, and a
+> synchronous variant of usb_udc_vbus_handler() for it.
+> 
+> The BC1.2 submode is also used by the MT6375 Type-C driver, sent at the
+> same time.
+> 
+> Tested on the OnePlus Pad in gadget mode (USB networking).
+> 
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> Venkat Yadlapati (7):
+>        dt-bindings: usb: mediatek: Add MT6983 xHCI and MTU3
+>        dt-bindings: usb: mediatek,mtu3: Add mediatek,force-vbus
+>        dt-bindings: phy: mediatek,xsphy: Add MT6983
+>        phy: mediatek: xsphy: Add a BC1.2 detection submode
+>        usb: gadget: udc: Add usb_udc_vbus_handler_sync()
+>        usb: mtu3: Support VBUS sensed outside the controller
+>        usb: mtu3: Set the USB2 PHY mode on role switches on MT6983
+> 
+>   .../devicetree/bindings/phy/mediatek,xsphy.yaml    |   1 +
+>   .../devicetree/bindings/usb/mediatek,mtk-xhci.yaml |   1 +
+>   .../devicetree/bindings/usb/mediatek,mtu3.yaml     |   6 ++
+>   drivers/phy/mediatek/phy-mtk-xsphy.c               |  10 ++
+>   drivers/usb/gadget/udc/core.c                      |  22 +++++
+>   drivers/usb/mtu3/mtu3.h                            |   9 ++
+>   drivers/usb/mtu3/mtu3_core.c                       |  23 +++--
+>   drivers/usb/mtu3/mtu3_dr.c                         | 101 +++++++++++++++++----
+>   drivers/usb/mtu3/mtu3_gadget.c                     |  35 ++++++-
+>   drivers/usb/mtu3/mtu3_plat.c                       |  12 +++
+>   include/linux/phy/phy.h                            |   3 +
+>   include/linux/usb/gadget.h                         |   1 +
+>   12 files changed, 197 insertions(+), 27 deletions(-)
+> ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261213-aries-usb-1306f9abcd4c
+> 
+> Best regards,
+> --
+> Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-commit ece5c4e9e03e280a2437894ce95824258f70f798
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Please stop spamming the mailing list. You are sending too many patches 
+to review them all. Pick one patchset and get that merged before the 
+next one. You have sent 100+ patches at once. That is just way too much.
 
-phy: mediatek: xsphy: Add a BC1.2 detection submode
-
-This commit adds the PHY_USB_DEVICE_BC12 submode for PHY_MODE_USB_DEVICE
-and handles it in the MediaTek XS-PHY driver by enabling P2A6_RG_BC11_SW_EN
-on USB2 ports, clearing it on other mode changes.
-
-> diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/=
-phy-mtk-xsphy.c
-> index 4c2db497a8f80..091d25c89d0d5 100644
-> --- a/drivers/phy/mediatek/phy-mtk-xsphy.c
-> +++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
-> @@ -471,6 +471,15 @@ static int mtk_phy_set_mode(struct phy *phy, enum ph=
-y_mode mode, int submode)
->  	struct mtk_xsphy *xsphy =3D dev_get_drvdata(phy->dev.parent);
->  	int ret;
-> =20
-> +	if (mode =3D=3D PHY_MODE_USB_DEVICE && submode =3D=3D PHY_USB_DEVICE_BC=
-12) {
-> +		if (inst->type !=3D PHY_TYPE_USB2)
-> +			return -EINVAL;
-> +
-> +		mtk_phy_set_bits(inst->port_base + XSP_USBPHYACR6,
-> +				 P2A6_RG_BC11_SW_EN);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does this early return leave XSP_U2PHYDTM1 and inst->repeater out of sync
-with phy->attrs.mode?
-
-On a 0 return, phy_set_mode_ext() sets phy->attrs.mode to
-PHY_MODE_USB_DEVICE.  Skipping phy_set_mode_ext(inst->repeater, ...) and
-u2_phy_instance_set_mode() means entering PHY_USB_DEVICE_BC12 from
-PHY_MODE_USB_HOST leaves the old IDDIG and repeater state intact.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
-v1-0-6760cea7bdb0@yahoo.com?part=3D4
+- Frieder
