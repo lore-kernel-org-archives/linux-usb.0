@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797137567;
-	b=ZTtk2d/0C5pMkb/dkkdf1VP7FdL/eLIfj4Kdz1r2GHKy0BrMFRpmKxGZpOXSXh656EZt
-	 HDyduzOUIw2+d9CtCTK4vM4Urx0Z38+V9BicFeUsAIR5yctiJaXeJAPgGiCxWU3VJE175
-	 KxToLUMufUoMje5tIozs+qtb1XYrZfuIbVqpnc0q4avlApGElXwBa+AFDAoYA1cJ36irb
-	 vcUppjHr8Yjz3gYlLRL0Oyr6ffx+i4TcPqnkX2sJmaosZHdXuWkfTm5r48+5WTpFJfTTZ
-	 Q9sBmMDySVeEaCuHx8z5oFsH8sLi2gNsNWXsJm6cyKp6AAKbnkM6ZL2OZmIvoHvXqaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137567;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797138219;
+	b=PlfNVtQLIPizniv1tjsvYkQES62LRHZY0hai8fK58gr+wuye/s062gYGjNHPEHKrPbyi
+	 5cPEccrUG/0qJOxRhQY+aHD5IHFsxuMEAXKMJIJ8GZH7L4lKfZgdwMyOXUtrTu2FD8UFW
+	 RdxF3799qfh3gzvLJGIHnMZ+6h+KZvB/w9x61IfS9qZ1WOXsmj8cHjWrIdJrJUFJGtfF+
+	 q1NOKHMwuezw0HoOGx+Rktyy+0gUQg0Sl61eA84nRWvZtsTqkJnFZe77BNWSIWwyfa4ZD
+	 eyD6Zy4UXcOJ/PTSVnCB5pZirbAKMda1HSSepIL3QEJfhraQDJ5SEZaRmUDC2M0ArWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797138219;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=;
-	b=ldADMK4qNG5WFFkieRv/O4wkjsrS4SfHbo6bfJq6P4z23SxAhN909ue/T6s77D2dNzPr
-	 2LrzRJ+FIUFtoFimQCOckeOp3JBcNznwOWlULJu7xXQu4vW2cDHFx8z5AH0tFcxIcGyBF
-	 d2hznXttUWPAxubABpTov0lCp2q8pCV1jrDmCraeG3ZqhDLYzq9sDHwEUCTJWTyf4QX7h
-	 PsX1N8sc9nYw5FT3cdh3rA0wo6LC5LLv/pk6u8MOXrN2jTnrWZVHpcTP4JC6RLXNxPntd
-	 2CSTpyoWvYakxYKps9z0sqgKkAHmh/KwM8BULoOTiXTLigMHgh+ohnpYpS3ObN5OMqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yiyuzhou.io;
-	spf=pass smtp.mailfrom=yiyuzhou.io;
-	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=1VT8l6A3gSkqVBrP2eGDuCJBZxZy/s0ywHYEvNzvQ3k=;
+	b=kKVv5OUrniST1LgnlqBnSADCgSdns9L1L8uDLlQePfB1vr1Zb9o9Ww0+zFSH6nXZAqSL
+	 IMVAdqpLjYQoEz1OKd85C41Re8/OrOM+HJNetpXvT+A77tiHkRWtVZNLx9mBgSyeHc97q
+	 20Hu5NwL9QRdlCMGi1EHzlrpYpqRexU6t3WoY1NvAUkRObAb1DidD5m74Hq++aY56oMLl
+	 RBa6OQIk2HRa/TDfgBVTFiY+wA+DprLrr/se9Xx1anMs+MGHOjAtUnY6ebb80kHBsI7e5
+	 m7fNTDBOVkLq20HAX9S7cU9iLKVGZSCVnwwxB1hJ7tQ5nmSvLpdw2rUyM/+aKwcPngA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FJANb3pS;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9E9606A31D;
-	Sun, 13 Dec 2026 04:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F9E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B24C606A31D;
+	Sun, 13 Dec 2026 05:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B24C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE
-ARC-Seal: i=1; a=rsa-sha256; t=1797137548; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LdYqzymA6nrOiS5E+Nxqe6Lb9p+CRIgdt2jPCXLgjyZ3YXm6AfkkS7tjavw8t/wsXCvrVYF4/GrAI8iH8YY5U7eAfWS2EgVxyJTUus+gM5y/Tjh6tT5WetWWZovXFqVAGRfh8evJBDnnbf79eUsb4v9UniEu+VCYbwCcH/xP2bY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797137548; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; 
-	b=QlbfW2OaslyT1wmNnRB4WtpISriqoPsEVXTifNehD0q6fVpEhRatukRZX9Wue4N1akph+a733nTPDEBUZMPli87gg6vpt96bwx0QFoMZ+eF1YTwwxdBGHsG5SQuvzwEEMG5eD886w/trFiQ3qZ5bscbO9kgLr7y+ZvkpJqbyGtQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=yiyuzhou.io;
-	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=pass header.from=<yiyu@yiyuzhou.io>
-DKIM-Signature: a=rsa-sha256; b=Hx9EobnEWlvieEs7b8C/8lHXa8jLyaGQjihRM9D+EO+l9ZPTmQhsVlduLbXLE4JDCGL63HoQBQS9US58BphDhwalPn4E+OkA0kB2p/fthc1XM4kqgPd5AshHh6xjmHAokhB2bIXkCB80G9TE4KD5YsGLU1uvkSh1ymlJoEMmOzA=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797137544789704.3078817551079;
-	Sat, 12 Dec 2026 20:52:24 -0800 (PST)
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-To: Saad Ahmed <saadahmedcronos@gmail.com>
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Dennis Wissel <dennis@dsine.de>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
-Date: Sat, 12 Dec 2026 20:52:23 -0800
-Message-ID: <20261213045223.2750860-1-yiyu@yiyuzhou.io>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
-References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FJANb3pS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=1V
+	T8l6A3gSkqVBrP2eGDuCJBZxZy/s0ywHYEvNzvQ3k=; b=FJANb3pScsUBpISc+3
+	RGP+dfJ+RlCXi9GSDJE9xvQjUYyJNOoImd9k9hWPIonAzpjezn7YdV6Gyjqdj+Rz
+	Ku68yrFkSiAGXdMOHcOtP6ZEIqBnMkmNq4Bs1LNMDdKyzsor8boYCF/DZoJVunKD
+	EYL3dmqrvEKCHCQVjV9vnO84o=
+Received: from pbo.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PikvCgB3FOoAJx5r0BJAFQ--.43167S2;
+	Sun, 13 Dec 2026 13:02:57 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: usb: sr9800: reject endpoints with maxpacket <= 1 to avoid divide-by-zero
+Date: Sun, 13 Dec 2026 13:02:56 +0800
+Message-Id: <20261213050256.2613589-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212140547.1554861-1-pointerliu@126.com>
+References: <20261212140547.1554861-1-pointerliu@126.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,85 +67,14 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+X-CM-TRANSID:PikvCgB3FOoAJx5r0BJAFQ--.43167S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUb6wZDUUUU
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwIss2seJwJZewAA3E
 
-On Sat, 12 Dec 2026 19:11:24 +0500, Saad Ahmed wrote:
-> With dynamic debug enabled for drivers/usb/host/xhci.c, the new check
-> in xhci_urb_enqueue() fires on the 045e:028e device immediately before
-> the -19 (7.3.8, AMD 600 series chipset controller):
->
->    18:38:39.513957 xhci-pci-prom21 0000:0e:00.0: Resetting device with slot ID 6
->    18:38:39.514226 xhci-pci-prom21 0000:0e:00.0: Can't reset device (slot ID 6) in default state
->    18:38:39.514328 xhci-pci-prom21 0000:0e:00.0: Not freeing device rings.
->    18:38:39.610742 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611045 usb 6-4: New USB device found, idVendor=045e, idProduct=028e, bcdDevice= 1.10
->    18:38:39.611089 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611204 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611311 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611415 usb 6-4: unable to read config index 0 descriptor/start: -19
+Sorry, I accidentally dropped the "Signed-off-by:" prefix on the final
+trailer line of this patch. Marking this v1 as changes-requested and
+will send a proper v2 after the 24h repost window.
 
-Hi Saad,
+pw-bot: changes-requested
 
-Thanks for the report.  6895dbdc19d9 is my patch, so I'd like to track
-this down.
-
-That message comes from the check 6895dbdc19d9 added to
-xhci_urb_enqueue().  ep0 gets EP_DROP_PENDING when it halts while xhci
-thinks the port is disconnected, and new URBs are refused until the
-device is reset.  7.3.7 set the same flag in the same case, but left
-the URB waiting instead of failing it, which would match the 5 s -110
-you see there.
-
-The first refused URB is logged before "New USB device found", so ep0
-was already blocked before usb_new_device().  For this device that
-request is most likely the device qualifier read from
-check_highspeed(), which a full-speed device normally STALLs.  What I
-can't tell yet is whether the dongle really dropped off the bus at
-that point, or whether ep0 got a normal STALL while xhci still had the
-port marked as disconnected.  The lines that would show this (port
-change events with PORTSC, the transfer completion code, and "Reset
-and clean up ep0 slot 6 after disconnect") come from xhci-ring.c, so
-they are not logged when dynamic debug is only enabled for xhci.c.
-
-Could you send the following?
-
-1. The revert test Michal asked for.  In 7.3.y both commits need to
-   go, the follow-up first:
-
-     git revert 66d22556db97 9101e54f1b5c
-
-   With both reverted, the xhci code matches 7.3.7 except for comment
-   fixes.
-
-2. Complete, unedited logs from 7.3.8 and 7.3.7, using the same USB
-   port on both.  Unplug the dongle, then as root:
-
-     echo 'module xhci_hcd +p' > /proc/dynamic_debug/control
-     echo 'module usbcore +p' > /proc/dynamic_debug/control
-     echo 16384 > /sys/kernel/tracing/buffer_size_kb
-     echo > /sys/kernel/tracing/trace
-     echo 1 > /sys/kernel/tracing/events/xhci-hcd/enable
-
-   Plug the dongle in, wait about 15 seconds, then:
-
-     echo 0 > /sys/kernel/tracing/events/xhci-hcd/enable
-     dmesg > dmesg-$(uname -r).txt
-     cat /sys/kernel/tracing/trace > trace-$(uname -r).txt
-
-   Please send the whole files rather than excerpts, compressed if they
-   are too big for the list.  On 7.3.7, the output of
-   "lsusb -v -d 045e:028e" while the dongle is in XInput mode would
-   also help.
-
-3. A boot of 7.3.8 with usbcore.quirks=045e:028e:i instead of the :g
-   quirk.  This skips the device qualifier request.  If the dongle then
-   stays in XInput mode and xpad binds, that request is what sets this
-   off, and you have a workaround until it is fixed.
-
-4. If it is easy for you, a kernel older than 7.3, for example 6.18.y
-   LTS.  That would show whether the first XInput enumeration also
-   fails without the v7.3 commits listed in the Fixes: tags of
-   6895dbdc19d9.
-
-Thanks,
-Yiyu
