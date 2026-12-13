@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182770;
-	b=uV7FuHev3mwLjEm4leOgCt6nzQGsFZKNbsX346tSFuyuGkgz6jFxRc62DXTOXjL6Vtd+
-	 3Zd4O+VGkXCmVPhPMCmLC+CM/moYrk15yb7JLd0y7KUZjqlXqGqJBx7mzBAcwkF4fH2Z7
-	 kasw2OFnAtsX7B+4D+u0/uJVqY3Bs5RL/ojVpmbseER6/2iTjuwgptaL0WSX6j6tpR4NP
-	 kT4tCrTbStktLhXbj3j2VG2Yj38tLxAqtYDEHzp/qvcLE16XlEYfoGRlddagIXDrpydv/
-	 yvDhP7QjCKN0vYu4mqlVes07eShPAhzSNP/safWj9GWooVS+yFPqn+0awp+eaWmDyeQ==
+	t=1797185305;
+	b=dtJ/ITscRwrLf0e4F0hv85hGyXU1Q1DB4K9UsaBW4ZhxHFjlaMN0VDQI9apVud4FX9nO
+	 l32UdzOCqxa6BE/Gju/oybbPPKQN/fFd6l0s5yEZySrHWg1SNi8tHK1iPeCXETOrLGDLQ
+	 o/f5bUwFbSx5fq3QUJsCXl0TMTUZIT+A7IfxBG6Cu7OodPtBdzbQjOciWaJKG6eilh8vg
+	 rLHwdrrhHN9/7XxRW/Oabpczj1gTDKq5bKJuAlby3s9MFNVMTpXa51mLBLCR1xKLH02qV
+	 bgWypK8H9h7c1hHvxqCyykYDEp8IA/4RxyXvE6mhH7mu13B0sHdy2H7QlLApyAe3QRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182770;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Oc1t0qHVt3m2nIW3G2viA+d0xeN2OsNLsPxDr5s0lpo=;
-	b=KeRatVXqAAlT+zw0ou/TQgEG8JgG7dtxWEIK5TYcYuw4iIIndTY8Ai/Hd/KuiyqcgopI
-	 46i9LDBUQvvkyShp8OKOLtjUm6qhX4MN7tZXSz95Xxa1oBF71bL/k5uGAHREptjlWKP2r
-	 x+Ow69f+uQe0BYHyJbcvrtTVGrahlq7LTdlipcA+gjtN4DLiR39QLD9G1LUr/2Lrb6+k1
-	 lqGCO2iy/XljPhpX46QAtoMKBp/36CaBKXU5xM6agmeN7i9dFByG/ahdBaBsOyFfFzn2c
-	 OjS5K5XzLjlv1YIBZPbFrLNd5ATWAS5qoBDh06QogIU7IDz8JTllzDHn3gG9hV1WTPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185305;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=uZuonHU7j5Q/lnClS696kLgSO5dkEJVn+N2y2syvW/I=;
+	b=FaeQbyaHtoBwBt+Kl78TAUQVX56IGpjx6BnrmOaajvbvKYy5R++skRwDJAxxdGf0XM0g
+	 cpeKEicj4QIBgXUlUxfNUUydkQzi2CyZKERnJ4LkiqqfAdfITkdIhJkS91YYN7jUt1Ir9
+	 3C4H2UfY5To91g4sebX6Fr9oZB71Q0J4fM0xn3KbbBjxQbX5obnSzJaoOJqRHK71fttAw
+	 3OHQobC4iL+nJPCU1rF4576LZRY6aoXAUXru2DFDZaW1xhvZdjWyYi6FTisibGYqTnkQP
+	 kMR37kAY6LCgFDhq9Lh+kAgmSdiECK9hxv/DSeCX6C7fhgkW6HgO8WlLe3YPC0tsRbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VV5xC2mr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b="CeTm/MSR";
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA7606A329;
-	Sun, 13 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51058606A6B7
+	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 18:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51058606A6B7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VV5xC2mr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09DE1F01563;
-	Sun, 13 Dec 2026 17:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182769;
-	bh=Oc1t0qHVt3m2nIW3G2viA+d0xeN2OsNLsPxDr5s0lpo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VV5xC2mr+dnuBq7jaQE01pNY5ZjXRwfDZYR9pGqi3OFhj5aacyow+6Sb2Cv/NfGzW
-	 5BdESQX4phamMvO7EzVren9Be1G3q/d1ePRuioV0s5wDmTydcGwvQjQ8QPPqVG5kWR
-	 iXXuzmhiaprwNHsRd5ZlvKKVrpbgR3GjPi+oy+o5cRN86r1utvUuXFWKm+PAmRmiAF
-	 Zwa4c6ddHjExDywG7uQi2aViOWcAMOQ5alEy9jsyG00uiDt6Gexthpn0bXjiSReeO4
-	 7UMzXa/SO68LiKwcPjGvqJAMPYOY9+9T7QZFs4RN6C7pLPldvYFMmOXAPOhOqa1QY9
-	 Fq0dQRZ69n0fQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	doruk@0sec.ai,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] net: usb: ipheth: fix carrier_work UAF on disconnect
-Date: Sun, 13 Dec 2026 12:25:47 -0500
-Message-ID: <2026-12-13-1-daily-reply-0005@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-iphwq-66-v1-1-d9736d638845@certik.com>
-References: <20261212-iphwq-66-v1-1-d9736d638845@certik.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=CeTm/MSR
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BDCDD102500;
+	Sun, 13 Dec 2026 19:08:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797185293;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=uZuonHU7j5Q/lnClS696kLgSO5dkEJVn+N2y2syvW/I=;
+	b=CeTm/MSRKf2fjZUO67GmZ7v9CbOzTp5yLVXnj751WjvaKwv4kb6L5LZW3xpoC0N0vm/kvx
+	UVg5q4fJiegTpA+hyfTGNO+DzbbmPHl1mHJGB9GNvZlve3HbZShc8ZF2vt/vDCjp+yr1yP
+	TcxFaWAZ8h4ocEVH0muiijJzbXAnhG+ROK/0xEFCIKSaRuiVFDuptjzuTv6filXAyfdjT+
+	i8MyYFBCRWvuIONPNFhL1FDrM0hoxR+0tRT84cCdOSC1ulsnG2F+LLzh8nEweb2IsQF857
+	nDFhHkK3rqBhZIT6Swc3ZKvGnQKDZqgOfzP/SJV9nj+7ehBquI6hMMDVNn0DmA==
+Date: Sun, 13 Dec 2026 19:08:10 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Dickson Wu <dickson.wu@certik.com>
+Cc: Pavel Machek <pavel@nabladev.com>, Greg KH <greg@kroah.com>,
+	cip-dev@lists.cip-project.org,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Ulrich Hecht <uli@fpond.eu>,
+	Yongchao Wu <yongchao.wu@autochips.com>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 5.10.y-cip] usb: cdns3: gadget: fix state inconsistency
+ on gadget init failure
+Message-ID: <ax7fCuWgN8hkuFOq@duo.ucw.cz>
+References: <20261127-cip-cdns3-510c-v1-1-56e5faa149b9@certik.com>
+ <2026112729-zips-gargle-7886@gregkh>
+ <awn_K39uYLTg9DWv@duo.ucw.cz>
+ <CAFaZ9eqp+wcnP=phoPmyBoeZQP5mfMw9ZDODwSJqkNb6_hxSZw@mail.gmail.com>
+ <aw65yAwnicbSFB0m@duo.ucw.cz>
+ <CAFaZ9eqSOCEXpNS+tJM6o980kCa_Ob7jVLCiYB00MT5RkZTn9Q@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,12 +70,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="YrmOjH2WlIWb4KBB"
+Content-Disposition: inline
+In-Reply-To: <CAFaZ9eqSOCEXpNS+tJM6o980kCa_Ob7jVLCiYB00MT5RkZTn9Q@mail.gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-> commit fde39b8a521780391fb4e5bda2c0aa4928947f12 upstream.
 
-Queued for 6.6, thanks.
+--YrmOjH2WlIWb4KBB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Thanks,
-Sasha
+Hi!
+
+> > a) only backport fixes for bad bugs. "user can gain root"
+> > counts. "random data corruption" counts. "root can crash machine" or
+> > "bad dts can result in memory leak"... lets ignore these.
+> >
+> > b) write one or two lines in the footer why the bug is bad. "malicious
+> > machine on local LAN can crash system" would be good explanation.
+>=20
+> Makes sense, I'll do both from now on. Going by that bar, here is
+> where the four 5.10.y-cip patches I sent stand:
+>=20
+> - net: skbuff: propagate shared-frag marker in skb_zerocopy(): an
+>   unprivileged user can write into the page cache of a root-owned
+>   read-only file through nfnetlink_queue or an openvswitch upcall
+>   with ESP. Worth applying.
+> - usb: gadget: f_fs: copy only received bytes on short ep0 read: a
+>   malicious USB host can make the gadget hand uninitialised kernel
+>   slab memory to the FunctionFS daemon. An info leak, so your call.
+> - usb: cdns3: gadget: fix state inconsistency on gadget init failure:
+>   needs root to switch roles after a failed gadget start. Please drop
+>   it.
+> - KVM: SVM: Inject #UD for INVLPGA if EFER.SVME=3D0: guest correctness
+>   only. Please drop it too.
+
+Thank you, will do.
+
+Best regards,
+								Pavel
+
+--YrmOjH2WlIWb4KBB
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7fCgAKCRAw5/Bqldv6
+8l9qAJ9Z/E16MhoKflb7V6SoOPIrq3RaRwCeJnJiePLYKAIam3Fn1nYXohd5Kjc=
+=Z4CH
+-----END PGP SIGNATURE-----
+
+--YrmOjH2WlIWb4KBB--
