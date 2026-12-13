@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797195611;
-	b=xsyQssOLBq1xmuGVI5y2O3tmvbUImd9gx1t4eVidtTkKrbJ/zqsTlzFWcuA2LSeVsdwW
-	 AJBtxlWTFqjUHa4DpZmCavercgaJwGyVsTxKIJ/HztvhPMdMT3PafO2Clq4qR4m2WUb0d
-	 C87cZWrrd0d9MeyGjBGKaSbyd5zrrjolSB+QmkxRm75bWPsXKNXfEnPabB+5bvV/DF4ZM
-	 HHGrSa+gPNyzyqPTwSQxGTbysNqE5M0Yl3D4gUQ+RkctydgSdDO8urc3zrTtMnl9atHE1
-	 Vw7b2c7viYvv3GV1lA6lXmnO9CaeSxtqMqlEmfz0zJP7HZ+3w86DIqdHN0ZAhFGAWzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797195611;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fmXDljki5vjS23Y+LiXX/cDk4y2OMs5Iq4IUm/lxY/I=;
-	b=ERUCfcZp8z+NtKlEG/edg6zvp7BCmjw0cVMH3HqLRshvGaSBcUMGgPrEZk3HtJ6IL36E
-	 dJJkv6IunWbqaou6G+oBua/EZWGOZqEXvOUhbKt74utWRg/3oR8uYv6HLlCHWQ76qe43W
-	 GTnPT9ruy1Ta/N42lglXLWhSm0h4LiH2QXqqABFTwFCaXXJw4aHS2TKmQsCnQINB9AeIb
-	 Sgi30Vxoso67cm4hqN4mR3io1F6jziqtrFgUwbmdXPd8efpIhyxQE/A9JeWLNu7Frma3l
-	 kb7UshPIcE5QzwL9rQtvsxwDZn8ocB9XwKVNIFcDPl+SBs+aK4ugva/l/kWzl6aotUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOM3eh6P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797196702;
+	b=0LU5DR43u8Y3F6ZKvDDTMK6rZ4SMS75RqQCWccUB6saIFxmcRL4U7as8aFATPzYGmfia
+	 eQ4VY3Mq6HNdQSAMmxvbtrVIJMJNCA2y0q3jSoEeYQcBTjbFxOLjEx5cQ3gc3FqapwaNh
+	 Y1U3FYXtzeKroYdinKP3dHwcPbNO64TK5P7tKgkbPwvxNhq1c7J3komYu9cy5xe4rqK2d
+	 IN08KKisCxzmeWOl2z1gQC9Di6mAVqqwe4aNtotRSX9MOAfgcHtOV7peKW+H6oxCNPnTw
+	 Ahor90Ya19CBXa1iUeknS2O28UWc1yCpnC++joJPjGXUwzhmFhrGey5sIGaigkiK6aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196702;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=;
+	b=C5BQa3iSEsoefJpt5SicEYg+8uXohwovHr7dm6UXOsKZb9ykzJ8txQ1EcE7X0buVxswl
+	 CI02VQFwwmO7fO/vN8/a2SleqZBgTYon8OlaW4gcPiKBnn1i5SDhzoh5FIowiMJm76hgQ
+	 UctZUYNJUZCYSKqeqhloxbpf6Qd8K13UJtRdGBLjdCVBX/eId5ChImogXyiTMDW+rXioo
+	 BEjj5dsC/26lJXkqJB3rChTd3u1YJaBQBqjzqn3deGjvez+48tJbruCBiQ3Nz7MJT7XXj
+	 /dutyNIXCr4p41QBWo7ou3bEPw4Lfu/tvmG78IqM2jOFoV/z5bCyEeP5njAMvLfmvmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yiyuzhou.io;
+	spf=pass smtp.mailfrom=yiyuzhou.io;
+	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=jC6CadMk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E049606A31D
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 21:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066C8606A31D;
+	Sun, 13 Dec 2026 21:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOM3eh6P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F88A1F00936;
-	Sun, 13 Dec 2026 21:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797195611;
-	bh=fmXDljki5vjS23Y+LiXX/cDk4y2OMs5Iq4IUm/lxY/I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HOM3eh6PITNWOrYS4Ze/kVpMfNrB+ThTGwCdVpB4H8YEokJwFkCIiK371wxDXqzSD
-	 kQO2/DmDh4+J0agwClPutbaVh3UzBM68soqGa2uWrS1eR9WVyWz4yS82xEy1zF+sA5
-	 PyahFNHlQNy+ehD8SWexGcSgZtOARQ1ijKffghfCIxKAnzSTFZZljBi6G2KN3xChex
-	 oxbYW81xz0mt5s84GGmVVeiUGHChIk/3A/vy8GS0ilIFxvyvDbd1ywArS/HzMgU1Q5
-	 3UaKClHVVRBaz+qukhKaO0Y0yhCcSZUUeBfF/GLAzK8d18TRVZH27I79ArbkrcVNkL
-	 pX3NEhr2j2vnQ==
-Message-ID: <sashiko-outbox-267259@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] usb: gadget: f_tcm: use-after-free in
- uasp_status_data_cmpl() when the nexus is dropped
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruibo Lu" <dingiso.kernel@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261213204547.2723257-1-dingiso.kernel@gmail.com>
-References: <20261213204547.2723257-1-dingiso.kernel@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=jC6CadMk
+ARC-Seal: i=1; a=rsa-sha256; t=1797196683; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KAH1wsc8rPtdfrvizULR1P7/XeFD5AOMUsPHXy7od+qmM7N8zqYQKM+upE1mTauTLhagbb6tSdFfA48abK+djTrUOX+cFomKfASmOmvxs6gzsnohP87HnOTpKlIDBbduRQWylXWsNXKnVCNB70Iboi6I5V5YJPA1RA0FEWaPMOs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797196683; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=; 
+	b=kgzr6Xgjdw5Ldr3zv325Q1SBjzXQ7PXvqT2hdBzOpRmFezCgryf5CvmtqDcEYoUwEy2tGaQf/K2BdHJ3Knw0J7bE4E4UW1ZaIylGjogcId8oSzpfeszd/0Bj8vODW5oPWy3yfxqDDFcUv0BhLGEQWeuMnKodYFxkmt/7/TlVAyI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=yiyuzhou.io;
+	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256; b=jC6CadMkaJEFgSgo6Kx+kSW8/LsBt4dpWnR5nY4wEhDU26nTFU3Wif7pFNqI3vw95ZOJfasC3VpS5AmC45SMEj80SrmpizTPsMTcinjgNWrB9vBDMBgFfdwyAcKfZV0LtqvHj3jP7Z42GyXQND8xe3GOCZZg3vVyJ8IspMNYWSc=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797196681563514.3786248962263;
+	Sun, 13 Dec 2026 13:18:01 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Dennis Wissel <dennis@dsine.de>,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
+Date: Sun, 13 Dec 2026 13:18:00 -0800
+Message-ID: <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
+References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com> <20261213045223.2750860-1-yiyu@yiyuzhou.io> <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,134 +73,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:00:10 +0000
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: f_tcm: missing Signed-off-by trailer in commit
-  message
-- [High] usb: gadget: f_tcm: nexus-drop UAF remains unfixed in
-  uasp_status_data_cmpl()
---
+On Sun, 13 Dec 2026 15:44:18 +0500, Saad Ahmed wrote:
+> I am attaching the logs which are unedited except for my hostname
+> and MAC address which I masked. There's dmesg, trace and lsusb
+> for each kernel I tested on.
 
-commit a7a2f8a3b1f3fe92c2eee845511191e6724c8710
-Author: Ruibo Lu <dingiso.kernel@gmail.com>
+Hi Saad,
 
-> usb: gadget: f_tcm: use-after-free in uasp_status_data_cmpl() when the ne=
-xus is dropped
->
-> Hi Kernel Maintainers,
->
-> I hit the following report while testing current upstream kernel:
->
-> KASAN: use-after-free in uasp_status_data_cmpl
->
-> on commit: 368c8aaaef5e (2026-12-12)
->
-> Root cause: in the UASP_QUEUE_COMMAND case of uasp_status_data_cmpl(),
-> the command cmd is freed by transport_generic_free_cmd() (f_tcm.c:733),
-> and just after that cmd->req is used by usb_ep_queue() (f_tcm.c:736).
-> cmd lives in the session's sess_cmd_map. If the nexus is dropped in
-> between, tcm_usbg_drop_nexus() -> transport_free_session() frees
-> sess_cmd_map, and the cmd->req read is a use-after-free.
->
-> We found one similar fix, c39d0916da47 ("usb: gadget: f_tcm: keep port
-> count until LUN teardown completes"), but it does not cover this: the
-> command has already dropped its LUN reference at this point, so the LUN
-> unlink does not wait for it, tpg_port_count drops to 0 and the nexus can
-> be removed.
->
-> This is a different path from the UDC-disconnect report [1], though both
-> come from f_tcm not waiting for in-flight commands.
->
-> Proposed fix (not yet a formal patch; happy to send a proper one if this
-> looks right): take the request before the command is freed, as
-> 9c655fa88d29 ("usb: gadget: f_tcm: put the overlapped command's request
-> back on ep_cmd") does in usbg_cmd_work(). With it, the reproducer runs
-> clean, even though sess_cmd_map is still freed inside the window. This wo=
-uld
-> be
->
-> Fixes: a570559a4f27 ("usb: gadget: f_tcm: Allocate matching number of com=
-mands to streams")
+Thanks, the traces answer the question from my last mail.  The dongle
+really does drop off the bus, on every kernel you tested.  From
+trace-7.3.8-arch1-1.txt, summarized:
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer, which is required for all
-kernel patches.  When sending a formal version, the commit message should
-also be rewritten as a standard changelog without the email greeting or
-undefined [1] reference.
+  66.150179  GET_DESCRIPTOR(DEVICE_QUALIFIER, 10) queued
+  66.151886  Stall Error
+  66.151986  same request queued again by usb_get_descriptor()
+  66.153747  port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+  66.155875  USB Transaction Error on the retry
 
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 72acd2d998ec2..f50259d45ffc3 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
+The port reports CCS=0 1.9 ms after the STALL, so the -19 from
+6895dbdc19d9 is for a device that is really gone.  The traces from
+7.3.7, the revert build and 6.18.67 show the same drop, 1.8 to 1.9 ms
+after the same STALL.
 
-[ ... ]
+What differs between the runs is what the host does next.  The time
+below is from the drop to the next "new full-speed USB device":
 
-> @@ -720,6 +721,12 @@ static void uasp_status_data_cmpl(struct usb_ep *ep,=
- struct usb_request *req)
-> =20
->  		hash_del(&stream->node);
-> =20
-> +		/*
-> +		 * Take the request before the command is freed; the command can
-> +		 * be gone (or its slot reused) once it is released.
-> +		 */
-> +		cmd_req =3D cmd->req;
-> +
->  		/*
->  		 * If no command submitted to target core here, just free the
->  		 * bitmap index. This is for the cases where f_tcm handles
-> @@ -737,7 +744,7 @@ static void uasp_status_data_cmpl(struct usb_ep *ep, =
-struct usb_request *req)
->  			transport_generic_free_cmd(&cmd->se_cmd, 0);
->  		}
-> =20
-> -		usb_ep_queue(fu->ep_cmd, cmd->req, GFP_ATOMIC);
-> +		usb_ep_queue(fu->ep_cmd, cmd_req, GFP_ATOMIC);
->  		complete(&stream->cmd_completion);
->  		break;
+                  config read   next
+                  before drop   enumeration   comes back as
+  7.3.7           no            10.6 s        045e:028e, xpad
+  7.3.8 + revert  no            10.8 s        045e:028e, xpad
+  7.3.8           no            0.58 s        3537:1041, HID
+  6.18.67         no            0.59 s        3537:1041, HID
+  7.3.8 + :i      yes           0.47 s        045e:028e, xpad
 
-[Severity: High]
-Does moving cmd_req =3D cmd->req before freeing the command actually fix
-the nexus-drop use-after-free?
+On 7.3.7 and the revert build, the qualifier retry and then the
+configuration read each waited for the 5 s timeout before the port was
+reset, and the dongle stayed in XInput mode.  That wait is the hang
+6895dbdc19d9 removed.  6.18.67 fails the same way as 7.3.8, so 7.3.7
+working looks like a side effect of that hang.
 
-Hoisting the read avoids a tag-slot reuse race after releasing the
-command, but se_sess->sess_cmd_map and se_sess can already be freed
-before uasp_status_data_cmpl() runs.  target_complete_ok_work() calls
-transport_lun_remove_cmd() immediately after asynchronously queueing the
-status or data request, so once the last LUN is unlinked and
-tpg->tpg_port_count drops to 0, tcm_usbg_drop_nexus() tears down the
-session without waiting for in-flight USB requests or session commands:
+In my last mail I guessed that the qualifier request might be what
+sets this off.  It isn't: with :i there is no STALL, and the dongle
+still drops, 1.6 ms after the configuration read completes, during the
+string descriptor read that follows.  Skipping the qualifier read only
+moves the configuration read ahead of the drop.  Before the drop the
+dongle reports a 153-byte configuration; after it re-attaches, it
+reports 105 bytes in XInput mode (matching your lsusb -v) and 98 bytes
+in HID mode.
 
-CPU0                                 CPU1
-target_complete_ok_work()
-  queue_status()
-  transport_lun_remove_cmd()
-...
-tcm_usbg_drop_nexus()
-  target_remove_session()
-    transport_free_session()
-      kvfree(se_sess->sess_cmd_map)
-      kmem_cache_free(..., se_sess)
-  tpg->tpg_nexus =3D NULL
-                                     uasp_status_data_cmpl()
-                                       cmd_req =3D cmd->req;
-                                         <-- use-after-free
-                                       transport_generic_free_cmd(...)
+Reverting would bring back the hang 6895dbdc19d9 fixed, so I'd rather
+add 045e:028e to usb_quirk_list with USB_QUIRK_DEVICE_QUALIFIER, the
+quirk you tested.  045e:028e is the Xbox 360 controller ID that many
+third-party pads reuse, but the quirk only makes check_highspeed()
+return early, so those pads would only lose the "not running at top
+speed" message.  The margin is thin, though: with :i the configuration
+read finished 1.6 ms before the drop, so it may not hold on every
+host.
 
-Besides the use-after-free on cmd, se_sess, and sess_tag_pool (and a NULL
-pointer dereference on fu->tpg->tpg_nexus in the non-target-core branch),
-uasp_prepare_status() sets stream->req_status->buf directly to
-&cmd->sense_iu inside sess_cmd_map, so the UDC can still perform DMA on
-freed memory while the status transfer is in flight.
+Michal, Mathias, would you take that quirk, or would you rather handle
+a device that drops off mid-enumeration some other way?  If the quirk
+is fine, I'll send a patch.
 
-To fix the nexus-drop race, tcm_usbg_drop_nexus() needs to stop and drain
-active endpoints, tpg->workqueue, and in-flight session commands (and
-clear tpg->tpg_nexus before freeing se_sess) prior to calling
-target_remove_session().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213204547.2723=
-257-1-dingiso.kernel@gmail.com?part=3D1
+Thanks,
+Yiyu
