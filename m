@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797164227;
-	b=umrQzjiIo2FMQdA+L70kaPja9XCxTvfaj0jbETLD4ydIevaqjpgasukm7w3cLqYOW1gl
-	 93fo42gFsrTQHiDelEDVhTELQQCsSBGZZicZ1P2NO8FyYrSOZwYFXf2GLX8rs3OedW4Tr
-	 d0oTpke62mNN/n61Mk8GmTUc5GLs2o1MxEUQuvgIyxm0MLHwty87MsOoBEQQDPYGz3JCK
-	 uwzA2Qf5OgqHW3NdoPvFQaUHp6WzpjAIdovotFp9b6PFbqxYlQaB+AiXkaIpSQvACaucQ
-	 TKkR7SvnuH7hMvVAqyW1Gy6pV1Nv2bHzQXHd7hgpsWDqUmGa36pr2vLnMCvRSCTQXqQ==
+	t=1797164234;
+	b=Zb9w64oJ6Ru6tfz9xezw8Jg828uowdjvTkrN97yUsjjqZ4fLxt/BZUVr64TntLez/ifM
+	 gOxDCvxYFjkRySDbsLxgn9cT/eBCib8PCJiW++Bfmdv4M9t8oSfEZn5q7GGYAJtadwa/Q
+	 Jzf34hjAh6ZVmwlDM7HgSBZNUcX8Bxj5DItytbLuKCUtiIskeW8eYQxOxNt/KRdEAmx8L
+	 fLEzRglacFifFPczscWwKII46m8NpIijt5YeJt0dEAv2rOrcb/P74KY+HhxLTY2iGkgq+
+	 8yjSSUeBDglJ82bdkcBtGwU8oYAp+myrkvPPuZrf8B60nhO5xVGr+lVN+hUNJ/7q5Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164234;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
-	b=NPxOAbM/O4FxxqN1vHiLMsfGDPzShnJLQJxeIO4cjQ5JOpp3EVC0S+4b5Xux9GV5H0hW
-	 7kQZxM988HV6i3rGf0cF37LxSTm27ZqaKZWN/jq0M3ajbMJU4XFWEtzqKxA0c7VxvRWMc
-	 Cj4wN3e8VwlEYAfuPBQerB/zV06PKHaeKVcIAYxxfwC9KwJQb47uL5zdw2D5VXDgTnvDj
-	 949ivQeoOJ42ve/Qcm9KMRpkhR0eK1WlBvZMA/KKZt0ht8vDPAJ74SHNkEVdl1a57OdJ2
-	 kuiPMkd+ZhaYrsEvfl06bQSQQtqOsx00YUcZ9Ipzy0fAzjS45EQPyfOPRexVT5ptyzg==
+	bh=q6Wat4kozzi4VNKwikaapG/o9ILc7D+uUe0ik8CBK9A=;
+	b=wLSB9kDca8l4im+ox9U/ay6sIP9NTZRpA6hTpyNIbmLyxSRc0ZnTQuwLJilxFWBBxeZJ
+	 1YN4i1MOkE7j3t0lv/Pgm4XxQpkILxx8i5GeETYMZ0iy21ZfFArFlM3h/GOl+5/Bdkuss
+	 8Pff0ktPWp3g/5VgS8zu1qbk5fNPuzAK4R5hZa7xwckSWP2S090E012gwx1XOBCy9bleo
+	 SRYu0KA6JRRLw0yhH+E84IXIffGa/8qe9DFkbvoh3pUMPZW5eu3wVLiK428dS8cCpuFc7
+	 r2dNlk2jBBiWCawvgjLGZaEZAHtJ/hHS8qrowWQmWCRrnzuippkIrvQrf0pnA1lX1fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFTQJhaV;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVKOdT+s;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672CC606A329
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 12:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 672CC606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA07606A327
+	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 12:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA07606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFTQJhaV
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so3661437eec.0
-        for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 04:17:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVKOdT+s
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso3114940eec.0
+        for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 04:17:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797164226; x=1797769026; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797164233; x=1797769033; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
-        b=DFTQJhaVk9xTSvyJ7SAmgU7iHhz067MXeiOcAlxZK3CY1mf4JsSdm/WlMJ7jslrd7Q
-         6Vj9u8TZM3yMXuYm+LxM3O99Q69WN9gAv915YI6OCoytNxUakffx5Wo1kXcBMVNQFroA
-         x9ABi1kcDCfByn/JsirnehmhJy4NIYc/1XEV8e+hYNgSqa9dwfzkVzHlpkoSBheSufZg
-         kmCY63zSL3XBcQ4K8aJjYKSlAkWC6QCWs9+c5VbO7WCnn38zvpHXMFhjMfz+htjS43sC
-         f+3ZB/efDF6Y/KCL0/K4jwQ4eQyDgWxjROrn62x5zZe/caIZ9ZCKXEDoCpyC5DxQT/jW
-         11Xg==
+        bh=q6Wat4kozzi4VNKwikaapG/o9ILc7D+uUe0ik8CBK9A=;
+        b=eVKOdT+s44+SSJsMtJtfo5pcr7fE3CZPffaezLrdUO/C6cPaE1H2tHsRBv+tp5/cVu
+         r4tIQEJZkpTk1CGQ9LGx3IPRrtGibnI06St7YLyotBm2bdv/TxC3hKifTNcm6PZaYTC2
+         CJKfefbs0iOjHcVSR/NQFYekgiW6MXFgeNbIM4E/dJ5sDK8+TWTbM3NW00GtbIrMVsPM
+         ulQBG42GRW9qIgksdPuX29vvxl1j242zh4kwpOtQlVpz2oO8cSS7y/1PY6VO1QYHEcIF
+         23ILPX/Vjb4iraA5nJtG1vbr7esl9NH17jm2plPW6b5tK+eYWMCewCYxwflOh3wDkMWA
+         xCoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797164226; x=1797769026;
+        d=1e100.net; s=20260707; t=1797164233; x=1797769033;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
-        b=KPaWAj9/HuW6aBAfh5LOGKl5HCfJducuq0aXoVOMPPvNSpAd707aKIlz2wzfpULc6c
-         vNlBXlck66SvpGml3q8Pc3n/5UV0gvkOPFWhIlzlfXG25uPRf6WPP8xVAVQc1MBuYT6Z
-         aW2skeKbOxQa1KOkVKBFsGL+DCuB4/rTMSd0+Plec85rRwWMnHF0VrutmWHscOXt0y0K
-         zaWEpQX4mqdiW8zjwsv2g8KDhLvCxpm006xwgXJbPh+1C8HdxMea6zoe0Ga5Kx6UzX2I
-         ZN+UghR6We1FszKAtNY/7ma0l7oq0JY5LqbrkzuUOMKcw2yx3m+1gWOKAk3HfxeLP6VL
-         uE+A==
-X-Gm-Message-State: AB4q+uEC9hBMbGOVcQS0sREBsJmI2YI9sxfqtVp6CqsRAO3agtUNwaUi
-	AmNyexAtLlNI/dv7tptmVKuGp1PtObXn+UEr2L9qqtAIJUj+JnSDz5t4
-X-Gm-Gg: AZFdTZczr3phnbSLD9EsyscXjqXE+u/AnhTtt7ngFpTFSEJy341A+nt+sqesuht7oxL
-	eLBIr/oBe3MUosVfbndwlDLpRxQkP8/m2ROqTYGwKQA2+qCUAdNp0s5RNICxrSbwULbF7KXT9CD
-	Pd/IQCAqoQIo6tFTN8ETT96qj0ekVGZTIsUyj5p4nyx3X6DADr4VD6hWTeedC1lscNtJ9Z4bpPd
-	UJc1hFXZwiSOzvag5q7NUwrS4A8J9/+Ocrx3a+LG/R48OA4C9zUQGzZzHeKbCcdlbEOZB5oby0G
-	DBbGBQvuPQJnqFfHvWgeLCM46+1J9O0oL+xQ8wGlIrceCDCp6r7+UvioxAxHmlRH7n7UkxqMcDS
-	STHLIV7jZ5zqQQFQIMoVGLcwUkG2o1UMztBpWr3S1NZYRnWfsD8KZp4x/dCUu3UJdNPZkEK4MWa
-	IasQw3uBacf5ScmA8hz1avWHLwoVMkD+OHIlbGme8o+AcYfk7OU9OK6uD6j+l8gdZRoRryEntVu
-	45alqFWrTtyFomG8X0aj2E7Yt0+3oM6z93oH6pVuZj4tIXzQBdK1NZO3LXRfxOuHiW0/5PB8nms
-	BpUM7sq530VczoHdhg4JroBSaJJnHKCkdJDswhJhD3Y=
-X-Received: by 2002:a05:7300:7b81:b0:386:a193:7eeb with SMTP id 5a478bee46e88-389fc97a3c3mr3513011eec.30.1797164226564;
-        Sun, 13 Dec 2026 04:17:06 -0800 (PST)
+        bh=q6Wat4kozzi4VNKwikaapG/o9ILc7D+uUe0ik8CBK9A=;
+        b=H7J7mKMguOs1Bj1tTMABM9UbsWEeIUd+xLJb0N2QmS91rRFaLdiod01RVPxD5aditv
+         JRz9QWjM2RHAX7424K/Y/F97yE34OgoL9N6eeEKlTu00E7koesUM7mehmQjumUYVXXp6
+         a0xwCd9PTAtesdrjg69J38B13IWBYq9gBfGwKjyGvmdsdFlcFSVzefv6i4n/DsYRO4pf
+         gOnbtk3NL4glJRgkp3vkAZh5PpWsiYen8PcuXp8QoggRFOKGfOMdlBt6KmFO1kC49b5r
+         RsoTqtjvTYGySkzQhRWGGIVJb4hx4YCa8Llg0bQQMz9I4HuZkq/20ApW0DsAcrnd/d7u
+         u7Yg==
+X-Gm-Message-State: AB4q+uEtH22kNGfgj5CS/c3dUiMn/eknZyonDru1NaJuF359zheyIN4E
+	E2nPkWbW6nFg6N6lO66ohMxbe5xRufSozkpSuF72J41QXeRX0nY2NYXO
+X-Gm-Gg: AZFdTZchDu9njR3dGze2fqZHlYvIeB4DidgQK7iA7MIZ/deP4iZs1ltEZcoASWwL7+/
+	eyzrpKraEbnFEFTGI3/ReTTifCPB3WEOzq2ncMFaXP02jwROQgv7oylIAn8FfkLa8LCZ641Hnlm
+	CJvJJ5otD/f1fXoqTIXcoTq3t0BBVKbBgY2SAKa5DuJGOWrNYw6KNBcelcNHwcG2BKWyvWmFFGv
+	NWAjgQ6eEILuvl2+j73QaExk57saOUVD5MdignWM9YlVMlaHKeOtHYouLio2TGzn9BP5CK8zKDT
+	4AID2LKHvP7AiNQ1Fh1B6hf4D8nuI0lA/4mOIreD0vJAeUhbBrifu1al0SECsaCXkuzpmHwN1zq
+	i1uooEEcKxtM/oXxqMVlFZTQVXWhB6/iMQAvKeWBo01iRtOoAnQojw7ltq2sdk07esKu26cdgBg
+	KGt9/q9xryhpaqo4D33RepFLbMYJM51TS7csvfzebfWT5rl3Mr0pwPaOpZMbusO3Y876OAHH/QC
+	rHQdrhdjVnmWe7uyxkeF86A960xEI4hUd+qPJec9J4erR7hG1+POoMBayKXsDOIQdQgwhCYl/dN
+	gKkWhPhsIlr2HSgDUVX975cZAV+xQYXGOCvnL25YKPiil9HtoL/iNpNehEvhNhXGgQ==
+X-Received: by 2002:a05:7300:a284:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-389f6370562mr4509210eec.13.1797164232809;
+        Sun, 13 Dec 2026 04:17:12 -0800 (PST)
 Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm17299630eec.9.2026.12.13.04.17.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm17299630eec.9.2026.12.13.04.17.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:17:06 -0800 (PST)
+        Sun, 13 Dec 2026 04:17:12 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org,
@@ -85,9 +85,9 @@ Cc: linux-usb@vger.kernel.org,
 	antti.laakso@linux.intel.com,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] usb: misc: usbio: return the error of a failed control IN transfer
-Date: Sun, 13 Dec 2026 12:16:28 +0000
-Message-ID: <20261213121629.415179-2-vineet789thakran@gmail.com>
+Subject: [PATCH v2 2/2] usb: misc: usbio: check the control reply length against the received data
+Date: Sun, 13 Dec 2026 12:16:29 +0000
+Message-ID: <20261213121629.415179-3-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213121629.415179-1-vineet789thakran@gmail.com>
 References: <20261213121629.415179-1-vineet789thakran@gmail.com>
@@ -102,16 +102,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-usbio_ctrl_msg() checks the result of the control IN transfer with
-"ret < sizeof(*cpkt)". ret is an int and sizeof() a size_t, so a
-negative error code is converted to a large unsigned value and passes
-the check. The function then goes on to parse ctrlbuf: usually the
-header check fails and the real error is reported as -EPROTO, but if
-the failed transfer had already written a matching reply header to the
-buffer, the stale payload is copied to the caller and returned as a
-successful reply.
+usbio_ctrl_msg() checks that a control IN reply contains at least the
+packet header and that the payload length the device reports in the
+header fits in the caller's buffer, but not that the device actually
+sent that much payload. A device that reports a longer payload than it
+sent makes usbio_ctrl_msg() copy the stale contents of ctrlbuf, which
+still holds the request that was just sent, to the caller as if it were
+reply data.
 
-Cast sizeof() to int so that a failed transfer returns its error code.
+usbio_bulk_msg() already rejects such a reply. Do the same for control
+transfers.
 
 Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
 Cc: stable@vger.kernel.org
@@ -120,25 +120,28 @@ Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
 Notes:
     Tested in QEMU (arm64) with dummy_hcd and a raw-gadget device that
-    stalls the control IN stage of every request: probe fails with -EPROTO
-    before this patch and with the real error, -EPIPE, with it.
+    answers PROTVER with a header claiming one byte of payload but sends
+    only the header: probe succeeds before this patch and fails with
+    -EPROTO with it. A device that sends the payload still probes.
 
- drivers/usb/misc/usbio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/misc/usbio.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-index 7b5f8669aee35..ca3ec1473253a 100644
+index ca3ec1473253a..383bb2f7e2266 100644
 --- a/drivers/usb/misc/usbio.c
 +++ b/drivers/usb/misc/usbio.c
-@@ -184,7 +184,7 @@ static int usbio_ctrl_msg(struct usbio_device *usbio, u8 type, u8 cmd,
- 	dev_dbg(usbio->dev, "control in %d hdr %*phN data %*phN\n", ret,
- 		(int)sizeof(*cpkt), cpkt, (int)cpkt->len, cpkt->data);
+@@ -202,6 +202,10 @@ static int usbio_ctrl_msg(struct usbio_device *usbio, u8 type, u8 cmd,
+ 	if (ibuf_len < cpkt->len)
+ 		return -ENOSPC;
  
--	if (ret < sizeof(*cpkt)) {
-+	if (ret < (int)sizeof(*cpkt)) {
- 		dev_err(usbio->dev, "USB control in failed: %d\n", ret);
- 		return (ret < 0) ? ret : -EPROTO;
- 	}
++	/* The device must not claim more payload than it actually sent. */
++	if (cpkt->len > ret - sizeof(*cpkt))
++		return -EPROTO;
++
+ 	memcpy(ibuf, cpkt->data, cpkt->len);
+ 
+ 	return cpkt->len;
 -- 
 2.43.0
 
