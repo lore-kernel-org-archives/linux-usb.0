@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181359;
-	b=NCc9xvVN0APClTRpc0VIZphRs6A3csT8W4WUwfIUkJZ2XCWyeJ7g8Fz300Ol8DWNJXcM
-	 KTG2tA3Ha20JCxraZNirnATwPwCdW3GlXMdC7C5191OUupV2tQBU1C4B+AhhdPQetcUie
-	 KVhsJG9Bf/cwIX5z4hcx5NdXuyCqz2ogowf8EiAhXTeNdemyontjfcVv3453peamuGj9y
-	 w7SrvSqpjeGpdxUW9Ff60zFR7YlFKBAl/yPLTOh8Ts+g2b6uijzBcv4Z//951t34DkGxh
-	 UNf2K8NnvW8KNWTcLu6WIgnHhVMXsnMiXzCoDHqrDK5Js1J3urOvSIMRL5mqjOKeQ6w==
+	t=1797181391;
+	b=EblfUQwfJO9M6WKval8WFVmMG7i5z2hpAREppAB15MN3Ra+c9bY5LyY1LNKUbwQDLM+3
+	 578I9m2dBi902bWAsUshyhIZLrGdwk8vVh8bjQAkm1G2f+oHWQzG4OmZDsPezo5Y6KjAl
+	 d3C1vS6DBw+cRzsaZL++FuoU13nXwwOZZ+x4yccvk1bK6Mz+SzNEom8fNtSmMC60hKHOP
+	 nI6btilZo4Vyr/sf9eZjRPqb8TL2TnUSian0BGmdKTNGOJ3gwPAntBk/T8emPaH5Kep0H
+	 Q4L3C3Cf30DzSruHf6++byfl03dqdx326hC9asnS080pmvALNouCUsfW4inVnvUi/nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181391;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
-	b=K6c1CH4KP+8xdmhhsuq6JXVugU8YBkV5fZFQ1IUsp7BdJ7u0k0wJ3UoWRDWPo5ZZwczz
-	 nbYiV+s/b0eaVfLJ7QfqZtRxhZOVhPjwxrCx7T0gXulXhUSSMIhq9Dhu+L+wAnU0oaOm9
-	 ocj2ab24ehhMWgsxWXvMPX+NKmxOv0vTwQOMYyO28rUi7ZiAIQTwbvx25thKINiy62vA7
-	 e5dCIE46hEuXBLkObaxQB4IT7yRaCIdTnorVRdftm95UmBUyIP9ptgCwWuzfsuggvfts1
-	 wcXNMIoe7afZBGnG+4PcghPC8rThCWBs0jEp8iljKnfgOyyzJ6znL1dwB4Z2p0LQRAg==
+	bh=jCzGwVvQGpf2lsQomqgvWfjKRBGeuOw2yA1BilP3aLY=;
+	b=otxpppFHNuBMw9UArbJMpquxTmiHVur/vn77MrVoDENsTETGSuIUAVOrF5QO//FA/Jcc
+	 STx2nqQhdauj7kPecVu2svg0yxbB5fAbJhOWg8eaKKp5Fb0/eezoPpS7yIReumw0RR+Yv
+	 T1nCaYotMCgtTbOws9L3sLz33RFJ4vIOmavA8lBOBkpda9jhuyWn0X3OYlucF4FoTea1r
+	 9sLsohUlK6mwgzjuDbCIFTce9pZ9QTaTtMbpFoyZYRvDTbT5z5MW7kEBRPe+8stb+vhdQ
+	 hgWZgqFzL7AGOlB8/dxasIKJjl5xiRecTF4iZ/Pi7ErO+lKBuPIOPMiMP0XY8aShzTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/F9EQqO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RS9dTGfG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B067A606A31D;
-	Sun, 13 Dec 2026 17:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC14606A31D;
+	Sun, 13 Dec 2026 17:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/F9EQqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A8A1F01562;
-	Sun, 13 Dec 2026 17:02:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RS9dTGfG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 299351F01562;
+	Sun, 13 Dec 2026 17:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181359;
-	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
+	s=k20260515; t=1797181390;
+	bh=jCzGwVvQGpf2lsQomqgvWfjKRBGeuOw2yA1BilP3aLY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P/F9EQqO0lZFfE3BeB7nJwnvSvOD+B55ctj0RESyt/PqVTsnhq5q+8Vb4tXQZHlMh
-	 TB96ifNIUwePGFTMHAWcxH7LLw0CLfJ7BwD5CpQB52GEpPqe7OyW8DgaLbPo25SwpG
-	 LaMJaooeoOJY4CYkyJtMvQa//hW5jyaNb67S4oG6S/RU7lqi0A7oZzZxBN/1KZuFvb
-	 AS4SJ2pYbaEmaDsCoHjVGT4IF8SW6rQSusM32fb9zCvcI1nGKWODDqrGaeRJocth6C
-	 dRd2dslCUZp+dhAJ8d7iWd71CGpgSW6OIsuqV7/Ww1We7cxjFtrYdv4M+ojdQXALMU
-	 RBTOsegPoU2Kg==
-Message-ID: <sashiko-outbox-267020@kernel.org>
+	b=RS9dTGfGgSslFcXSiCgvrraMMKjS0zk70HEyykjIOOouABFHyp33lqgCYKCpQAfZm
+	 8Ea9MBFNMJI7x5vTBguO6w5vGk9ciX25dHUqHfoNRSWeeMkWgDJF6N1Nz8CsRoSc1r
+	 CUNPmkVr5EIZHWXOPFhko2NIeYAAETtUjRQ4dYF00Iv1GDafeh+6Mg6UqYBXjMVqQD
+	 1a1yU3KdIHY0JvtWwbRGqGBYIyDc5Mt+omnHzt+gWDi6OzyQ+ZnK3YreygNxqFXCdH
+	 ovHGynszAIAEHk0r0KWgWqU/rAvbgkbPg++EadsWu2riRfFxoGtBeOnC5Y3xvao9mh
+	 dF6tHRG9JfgBQ==
+Message-ID: <sashiko-outbox-267021@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Subject: Re: [PATCH v2 4/5] phy: mediatek: xsphy: Force the session on ports
+ without VBUS and ID
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261213-aries-usb-v2-4-0ed499698d2f@yahoo.com>
+References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
+ <20261213-aries-usb-v2-4-0ed499698d2f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,139 +61,95 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:02:38 +0000
+Date: Sun, 13 Dec 2026 17:03:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] iio: adc: mt6375-adc: regmap_update_bits() can skip one-shot
-  trigger write
-- [Low] iio: adc: mt6375-adc: ADC left enabled if CHEN write fails in
-  probe()
-- [Low] iio: adc: mt6375-adc: mt6375_adc_xlate() accepts invalid nargs
-  counts
-- [Low] iio: adc: keep MEDIATEK_MT6375_ADC sorted alphabetically in
-  Kconfig
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: mediatek: xsphy: mtk_phy_set_mode() ignores
+  PHY_MODE_USB_HOST_SS
 --
 
-commit 7874cad90a78be19fc574c515e51b02a41169883
+commit decabdcf05919aade81575754c32585aad1267cc
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-iio: adc: Add MediaTek MT6375 ADC
+phy: mediatek: xsphy: Force the session on ports without VBUS and ID
 
-This commit adds an IIO ADC driver for the MediaTek MT6375 SubPMIC covering
-charger, Type-C, battery thermistor, and die temperature channels.
+This commit adds support for the mediatek,force-vbus property on USB2
+ports without VBUS and ID inputs, deriving the forced session signals
+from the PHY mode and reapplying them on power-on.
 
-> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> index 560f7c16d84f7..160d947dd28a5 100644
-> --- a/drivers/iio/adc/Kconfig
-> +++ b/drivers/iio/adc/Kconfig
-> @@ -1312,6 +1312,15 @@ config MEDIATEK_MT6360_ADC
->  	  is used in smartphones and tablets and supports a 11 channel
->  	  general purpose ADC.
-> =20
-> +config MEDIATEK_MT6375_ADC
-> +	tristate "MediaTek MT6375 SubPMIC ADC"
-> +	depends on MFD_MT6375
-> +	help
-> +	  Say Y or M here to support the ADC of the MediaTek MT6375 SubPMIC,
-> +	  which measures the charger input, battery and system voltages, the
-> +	  input and battery currents, the USB Type-C pin voltages and the
-> +	  battery and die temperatures.
-> +
->  config MEDIATEK_MT6370_ADC
->  	tristate "MediaTek MT6370 ADC driver"
->  	depends on MFD_MT6370
-
-[Severity: Low]
-Should MEDIATEK_MT6375_ADC be placed after MEDIATEK_MT6370_ADC to keep
-drivers/iio/adc/Kconfig sorted alphabetically? The MediaTek entries here
-and in drivers/iio/adc/Makefile follow alphabetical order.
-
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
-> new file mode 100644
-> index 0000000000000..732a755189981
-> --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
+> diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/=
+phy-mtk-xsphy.c
+> index 4c2db497a8f80..09d5c8df20720 100644
+> --- a/drivers/phy/mediatek/phy-mtk-xsphy.c
+> +++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
 
 [ ... ]
 
-> +	} else {
-> +		ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
+> @@ -252,9 +238,61 @@ static void u2_phy_instance_set_mode(struct mtk_xsph=
+y *xsphy,
+>  	default:
+>  		return;
+>  	}
+> +	inst->mode =3D mode;
 > +
-> +		ret =3D regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
+> +	/*
+> +	 * Without VBUS and ID inputs, the mode is the only source of a session:
+> +	 * report a valid one in host and device modes, and an ended one in OTG
+> +	 * mode, which the controller sees as VBUS going away.
+> +	 */
+> +	if (inst->force_vbus) {
+> +		tmp &=3D ~P2D_RG_SESSION;
+> +		tmp |=3D P2D_FORCE_SESSION | P2D_RG_IDPULLUP;
+> +		if (mode =3D=3D PHY_MODE_USB_OTG)
+> +			tmp |=3D P2D_RG_SESSEND;
+> +		else
+> +			tmp |=3D P2D_RG_VBUSVALID | P2D_RG_BVALID | P2D_RG_AVALID;
+> +	}
+>  	writel(tmp, inst->port_base + XSP_U2PHYDTM1);
+>  }
+> =20
+> +static void u2_phy_instance_power_on(struct mtk_xsphy *xsphy,
+> +				     struct xsphy_instance *inst)
+> +{
+> +	void __iomem *pbase =3D inst->port_base;
+> +	u32 index =3D inst->index;
+> +
+> +	mtk_phy_set_bits(pbase + XSP_USBPHYACR6, P2A6_RG_OTG_VBUSCMP_EN);
+> +
+> +	/* Forced session signals follow the mode, not the power state */
+> +	if (inst->force_vbus)
+> +		u2_phy_instance_set_mode(xsphy, inst, inst->mode);
 
 [Severity: Medium]
-Can regmap_update_bits() skip the one-shot trigger write here?
+Can a standalone xhci-mtk host port with mediatek,force-vbus stay stuck
+in PHY_MODE_USB_OTG with an ended session?
 
-If a previous conversion times out in regmap_read_poll_timeout(),
-MT6375_ONESHOT_MASK stays set to chan. Because regmap_update_bits() uses
-force =3D false, a subsequent read of the same channel skips the I2C write
-and keeps returning -ETIMEDOUT until another channel is read.
+xhci_mtk_probe() -> usb_add_hcd() tries PHY_MODE_USB_HOST_SS first and
+only falls back to PHY_MODE_USB_HOST when set_mode returns an error:
 
-Using regmap_write_bits() to start the conversion and clearing
-MT6375_ONESHOT_MASK on poll timeout avoids skipped trigger writes.
+drivers/usb/core/hcd.c:usb_add_hcd() {
+	...
+	retval =3D usb_phy_roothub_set_mode(hcd->phy_roothub,
+					  PHY_MODE_USB_HOST_SS);
+	if (retval)
+		retval =3D usb_phy_roothub_set_mode(hcd->phy_roothub,
+						  PHY_MODE_USB_HOST);
+	...
+}
 
-[ ... ]
+u2_phy_instance_set_mode() ignores PHY_MODE_USB_HOST_SS via its default
+return without updating inst->mode, and mtk_phy_set_mode() still returns
+0.  That suppresses the fallback to PHY_MODE_USB_HOST, so
+u2_phy_instance_power_on() replays the initial PHY_MODE_USB_OTG and
+forces P2D_RG_SESSEND with VBUSVALID, BVALID and AVALID cleared,
+breaking USB2 host mode.
 
-> +static int mt6375_adc_xlate(struct iio_dev *indio_dev,
-> +			    const struct fwnode_reference_args *iiospec)
-> +{
-> +	if (!iiospec->nargs)
-> +		return 0;
-> +
-> +	for (unsigned int i =3D 0; i < indio_dev->num_channels; i++)
-> +		if (indio_dev->channels[i].channel =3D=3D iiospec->args[0])
-> +			return i;
-> +
-> +	return -EINVAL;
-> +}
-
-[Severity: Low]
-Should mt6375_adc_xlate() reject specifier counts other than 1?
-
-The mediatek,mt6375.yaml binding fixes #io-channel-cells to 1, but
-returning 0 when !iiospec->nargs silently binds a 0-cell specifier to
-channel 0 (MT6375_ADC_VBATMON) and extra cells are ignored. Checking
-iiospec->nargs !=3D 1 and returning -EINVAL enforces the binding.
-
-[ ... ]
-
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Does this leave MT6375_ADCEN_MASK enabled in hardware if the
-MT6375_REG_ADC_CHEN write fails?
-
-mt6375_adc_probe() returns before devm_add_action_or_reset() registers
-mt6375_adc_disable(). Registering the devm action right after enabling
-MT6375_ADCEN_MASK, or clearing MT6375_REG_ADC_CHEN beforehand, keeps
-teardown balanced on error.
+Returning -EINVAL for unhandled modes from u2_phy_instance_set_mode()
+and propagating it from mtk_phy_set_mode() (or handling
+PHY_MODE_USB_HOST_SS as host mode) would let usb_add_hcd() establish a
+valid host session.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
+v2-0-0ed499698d2f@yahoo.com?part=3D4
