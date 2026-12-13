@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159998;
-	b=tTjgql73YuvMF9JoR40SIOdTbqomVlQ/ICLcpY3wAvL6daC3qDD5qKhwy12CeTxXZzem
-	 D2TDb0PqNhEMAlbs7YItYy7g83utZD11EWwgXSMCLIEig4wH8K0VFT0ISjFXuzIeZWbnx
-	 LRH4zXkvlcrIENc0ylZBJCpV9lvpWWBNHuZ6XzfPcEBJoWV40Z45L9Yi7uLTYZQ9yMgJH
-	 CVVtWDAVjIJtGs675GXi7ezZBg/hJCoymfKp34ymoGBgt9v6cAVvPFYuTQuhUCFaYpqfz
-	 E7njKaV900dOTheJJPiv8ns5vBh3rPBZxyHJKsRi6cnxUo1i7qLcHSom6lBblTX6qYg==
+	t=1797160166;
+	b=tBKOIVH+PwJZMUdzKUMUZ0dCeZd8AfUqUr3z06t4aOljaNimvvpq9aIY1OcF9zx5xx6m
+	 veEYIoFT8gl3K6cjoq2VHw61MueIBNsZjGEupmLzTAJ0VFTUIEW629d3SQebKFcY0UPXt
+	 RdjQU/trpdfw2pZ8d1lPdNYFI7oZU3KFNq3d2KknT/EgQdvfax8Pov4zpqMlFjbXz3TRA
+	 xQKboiqxBZe3Czt+rPb+52Kp9b0tAALNp1zt2yhDPrX3AWTb6Wb2yJ+Ny+rEn3Tz1Yg61
+	 hRX6Lr2zHJwPfobkoyDo9JELd+Sg4Nz4uaFPHSvDQgXwKnyByfc8XwyDBh49bn4UU2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160166;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=flCsfGk9C88SE4kvQh0/tgQrBwGRdjZ1etms362BSbs=;
-	b=QHzYKMQyOFsbQ7P6ZFSoacC2fuEL79M3l0EhNIbP3BZsip//4zwrLpOj2QJ+k1bG9doc
-	 TNBYIpyGtM7BeEd9e4Aa7FxmzcZ4wZUbk8HrZzQwaV/N6bu59nMEE7otEUlQ8/dEjbgx5
-	 vb/B7yacfrmKsXSZdn5rhpOkAgfvjj0wS8jaIPtadld3rXc+W0E3gvJiqCHoe3kc1QRw7
-	 z/Mcg89C5UxpgBb/jYbKG6ASYQMcfMtCL+jcPZz3/w++opAfFCN1Slodg90jM8I02CCGV
-	 KhPVaDrhoyMwweqGdH0XM+tq/sQmfeEsK9oseEAr7BMWSj3+Tmd2Vg9JAtKF1i1g2Mw==
+	bh=F3fqNYrvSbCWy+AYmhrBOU9+UZ7aMji8t/29JPcQ37g=;
+	b=U6S55im8ewfn2V44cKIXVNJc0QTBNLAPAMKdhcsEoRor8EaL8nV79nJB/6XebatKj5M2
+	 fxLVHDTp2G4r/Y2WhFfUgmOyjGuFEn0DsKny1OfrNEjMRqKFLwxCF/z6tCOkHWAWYclH8
+	 b/8ynGYn0CHFbZhmu4yzNu6JoDSp/SaJcQlP8XBVCT1yvYIdlSyheKy3UFjYD+cAMo8Wx
+	 mZPv4isDn9CDEGf8IGS7jJ/F+19fF1Y1v4iq6Jsg5UF3A/qjh5C0sjaQFHTq8Kgsyu6mx
+	 IHKpXwKwzqsBcp8uBUkcNz1z3TGeCIFTzzsHDij+ZrPSb/zyX6tB1Amu+JsbcXNmiQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkMkdPvD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9JBgjdD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAA4606A31D
-	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 11:06:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400D5606A31D
+	for <linux-usb@vger.kernel.org>; Sun, 13 Dec 2026 11:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkMkdPvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E8F1F01562;
-	Sun, 13 Dec 2026 11:06:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9JBgjdD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E761F00936;
+	Sun, 13 Dec 2026 11:09:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797159998;
-	bh=flCsfGk9C88SE4kvQh0/tgQrBwGRdjZ1etms362BSbs=;
+	s=k20260515; t=1797160165;
+	bh=F3fqNYrvSbCWy+AYmhrBOU9+UZ7aMji8t/29JPcQ37g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WkMkdPvDz2qjQ77+IMXkyicVOJaZKO6uv7cC2QszSVQ3kiLsEj/xijTNkqXN8w8Mh
-	 aV/zHFuBeSfHf5Fszq2oNxcFaezP/i1t9LW/CWroZuOft6sk58jTcgAEz60nW7/Acg
-	 yF9hq3qH74Ri3kbF2PS+CX7kCgVzhGswS6LdXG9pPaykU8UxIR+89vDQTUOnbkVoI0
-	 9wWBAnKWXVJvRO1xwZy2K5fA21ly2/K7bUK2QbDR9VejSZ8YBPidIMCuEvzofT6ldM
-	 PxcFMVrnV3tjj3QqoY+WLmuAajaadR8xeIGhWC6RQ8aMNX7qH1GPjZRONYR6fs0+hs
-	 S+4tRKM73RwWA==
-Message-ID: <sashiko-outbox-266662@kernel.org>
+	b=T9JBgjdDv9/A4nNqLJ8fhyVVo863yMvbPhMGQUCZ3+3uZjh+kqIGXf1MIZpXFK8CA
+	 0R/mSScGKSCYukW7/nynOnrTgEUNXU0zIu15hUygRu+Opo7vCzvNsikkJFn8wlmFxJ
+	 LoiVn8J1QjClKfBOhG9ZGmwKPjpGve4fh4+hJ8A+loTeu+VUbjlNbSEm5KSdVjvW5L
+	 Afy8PdN/ilgJsRLlUVmD0+lQdVUhVPbg9QF6XxTykYBx40yUXB6wMAYio+9Th11fl0
+	 ip5ZNQL2WoxHVyFHsZHlMf9z9I+hcgvv8bvbuX9PqXZFFrqnTUa357bWQ/Ns20tlxU
+	 bqSlPGsYc3+Hg==
+Message-ID: <sashiko-outbox-266665@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] usb: gadget: uvc: look up the string id of an
- extension unit at bind time
+Subject: Re: [PATCH v2] usb: typec: ucsi: gaokun: Forward HPD low on
+ physical detach
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vineet Thakran" <vineet789thakran@gmail.com>
+To: "Lee Youngjoon" <getfeus@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261213105353.239790-2-vineet789thakran@gmail.com>
-References: <20261213105353.239790-1-vineet789thakran@gmail.com>
- <20261213105353.239790-2-vineet789thakran@gmail.com>
+In-Reply-To: <20261213085321.1636-1-getfeus@gmail.com>
+References: <20261213085321.1636-1-getfeus@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,106 +60,70 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:06:37 +0000
+Date: Sun, 13 Dec 2026 11:09:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: uvc: unlocked xu->string write in
-  uvcg_extension_allow_link()
-- [Medium] usb: gadget: uvc: racy cdev->usb_strings lookup in
-  uvc_function_bind()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: typec: ucsi: gaokun_ucsi_handle_usb_mode() drops DP-exit
+  HPD low
 --
 
-commit bf10060aa09e5aa6a7990ee2e96b1841723a3440
-Author: Vineet Thakran <vineet789thakran@gmail.com>
+commit e86b2938cd3d194fc6ceb76adb5a82e5d3371001
+Author: Lee Youngjoon <getfeus@gmail.com>
 
-usb: gadget: uvc: look up the string id of an extension unit at bind time
+usb: typec: ucsi: gaokun: Forward HPD low on physical detach
 
-This patch replaces the cached string descriptor index in struct
-uvcg_extension with a pointer to the linked struct gadget_string so that
-uvc_function_bind() reads the current usb_string.id at bind time.
+This commit tracks the last HPD state reported to each bridge in
+port->hpd_connected and forwards a disconnect notification in
+gaokun_ucsi_handle_usb_mode() when a physical detach clears both CC
+orientation and mux alongside HPD.
 
-> diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/fun=
-ction/f_uvc.c
-> index c7ce2ce1d5db5..76cb5b8040301 100644
-> --- a/drivers/usb/gadget/function/f_uvc.c
-> +++ b/drivers/usb/gadget/function/f_uvc.c
-> @@ -781,9 +781,9 @@ uvc_function_bind(struct usb_configuration *c, struct=
- usb_function *f)
->  	 */
->  	scoped_guard(mutex, &opts->lock) {
->  		list_for_each_entry(xu, &opts->extension_units, list)
-> -			if (xu->string_descriptor_index)
-> +			if (xu->string)
->  				xu->desc.iExtension =3D
-> -					cdev->usb_strings[xu->string_descriptor_index].id;
-> +					cdev->usb_strings[xu->string->usb_string.id].id;
->  	}
+> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c b/drivers/usb/ty=
+pec/ucsi/ucsi_huawei_gaokun.c
+> index 6a9d50c1c11fb..1fe3a18a5311e 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+
+[ ... ]
+
+> @@ -326,12 +327,17 @@ static void gaokun_ucsi_handle_usb_mode(struct gaok=
+un_ucsi_port *port)
+>  	if (ret)
+>  		dev_err(uec->dev, "failed to set mux %d\n", ret);
+> =20
+> -	/* UCSI callback .connector_status() have set orientation */
+> -	if (port->bridge && port->svid =3D=3D USB_TYPEC_DP_SID)
+> +	/* A physical detach can clear the DP SVID together with HPD. */
+> +	if (port->bridge &&
+> +	    (port->svid =3D=3D USB_TYPEC_DP_SID ||
+> +	     (port->hpd_connected && port->ccx =3D=3D USBC_CCX_NONE &&
+> +	      port->mux =3D=3D USBC_MUX_NONE && !port->hpd_state))) {
+> +		port->hpd_connected =3D port->hpd_state;
+>  		drm_aux_hpd_bridge_notify(&port->bridge->dev,
+>  					  port->hpd_state ?
+>  					  connector_status_connected :
+>  					  connector_status_disconnected);
+> +	}
 
 [Severity: Medium]
-Can reading xu->string->usb_string.id here race with concurrent configfs
-string changes and index cdev->usb_strings out of bounds?
+Can this condition still drop the HPD disconnect notification when a port
+exits DisplayPort Alt Mode without a clean physical detach?
 
-uvc_function_bind() runs under gi->lock and opts->lock without the
-configfs su_mutex, while gadget_language_string_make() and
-gadget_language_string_drop() mutate string->usb_string.id under
-su_mutex without acquiring gi->lock or opts->lock:
+When a USB-C dock or monitor switches from DP Alt Mode back to USB-only
+mode (USBC_MUX_USB_2L), gaokun_ucsi_port_update() sets port->svid to
+USB_SID_PD while port->ccx stays attached.  The fallback check then fails,
+leaving port->hpd_connected true and skipping drm_aux_hpd_bridge_notify().
 
-CPU0                                CPU1
-gadget_dev_desc_UDC_store()
-  mutex_lock(&gi->lock)
-  configfs_composite_bind()
-    configfs_attach_gadget_strings()
-      /* snapshots N strings */
-                                    gadget_language_string_make()
-                                      string->usb_string.id =3D nstrings++
-                                    uvcg_extension_allow_link()
-                                      xu->string =3D string
-    ...
-    uvc_function_bind()
-      cdev->usb_strings[id].id      <-- slab out-of-bounds read
+Without that notification, msm_dp_bridge_hpd_notify() never tears down
+the DP link or powers off the DP PHY.  DRM keeps a stale display, and
+qmp_combo_typec_mux_set() delays switching to QMPPHY_MODE_USB3_ONLY while
+qmp->dp_powered_on stays true, blocking USB3 SuperSpeed on that port.
 
-A concurrent gadget_language_string_drop() also races directly on
-xu->string->usb_string.id and can renumber it after cdev->usb_strings is
-snapshotted, causing uvc_function_bind() to pick the wrong string.
-
-If gi->string_list was empty when configfs_composite_bind() ran,
-cdev->usb_strings is NULL (or dangling after composite_dev_cleanup()),
-so linking a new string before uvc_function_bind() causes a NULL pointer
-dereference or use-after-free.
-
-Similarly, if gadget_language_string_drop() decrements language->nstrings
-before configfs_attach_gadget_strings() reads it and before renumbering,
-uvc_function_bind() can read the uninitialized id of the
-kmalloc()-allocated sentinel entry into xu->desc.iExtension.
-
-> diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gad=
-get/function/uvc_configfs.c
-> index 8a54a227a770a..131981bdd624d 100644
-> --- a/drivers/usb/gadget/function/uvc_configfs.c
-> +++ b/drivers/usb/gadget/function/uvc_configfs.c
-> @@ -1125,7 +1125,7 @@ static int uvcg_extension_allow_link(struct config_=
-item *src, struct config_item
->  	}
-> =20
->  	string =3D to_gadget_string(tgt);
-> -	xu->string_descriptor_index =3D string->usb_string.id;
-> +	xu->string =3D string;
-> =20
->  put_strings:
->  	config_item_put(strings);
-
-[Severity: Medium]
-Should xu->string be written under opts->lock here?
-
-uvcg_extension_allow_link() holds only su_mutex, while
-uvc_function_bind() checks and dereferences xu->string under opts->lock
-without su_mutex.  Now that xu->string is a pointer, this data race can
-cause a torn pointer read or reload between the NULL check and dereference.
-
-Acquiring opts->lock after su_mutex, as uvcg_extension_drop_link()
-already does, would serialize this write with uvc_function_bind().
+Whenever port->svid !=3D USB_TYPEC_DP_SID and port->hpd_connected is true,
+clearing port->hpd_connected and notifying connector_status_disconnected
+unconditionally would cover all DP Alt Mode exits (including cases where
+port->hpd_state is stale) while still avoiding duplicate disconnects.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213105353.2397=
-90-1-vineet789thakran@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213085321.1636=
+-1-getfeus@gmail.com?part=3D1
