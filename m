@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181332;
-	b=wYHCvOhNXhczB+XBuGtq600b9SFiz4+pdSoU+K/RTv6HpKTBPreVvk3seOUI1dEjM7tY
-	 pFwtj0WETjiSzt2PEJB5aNw2TNtGlVjlIHd6p//HCBo8156iLmF26f3EGXT3rberIp/D/
-	 dFC34orvX2CZAE634CpO+/AkuyZ7OESODM3pjHiboblcBgeFHAsfTUPDHatXkP0aInKZg
-	 QQfOLBNnAbHw5EN4S/1e9F0Y6P6TQuLKmPlS+8rpJW2AcrVM05pyoCdxh5Xc0twrYwV9o
-	 ZpcKRAbO8rrBHw5RERCzAC+8yhvj2IMt8Uxq1UttLss3kpMoKUTEfLYbkiC+ksjr/XQ==
+	t=1797181359;
+	b=NCc9xvVN0APClTRpc0VIZphRs6A3csT8W4WUwfIUkJZ2XCWyeJ7g8Fz300Ol8DWNJXcM
+	 KTG2tA3Ha20JCxraZNirnATwPwCdW3GlXMdC7C5191OUupV2tQBU1C4B+AhhdPQetcUie
+	 KVhsJG9Bf/cwIX5z4hcx5NdXuyCqz2ogowf8EiAhXTeNdemyontjfcVv3453peamuGj9y
+	 w7SrvSqpjeGpdxUW9Ff60zFR7YlFKBAl/yPLTOh8Ts+g2b6uijzBcv4Z//951t34DkGxh
+	 UNf2K8NnvW8KNWTcLu6WIgnHhVMXsnMiXzCoDHqrDK5Js1J3urOvSIMRL5mqjOKeQ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181359;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=f1nSG3B2ODRhHdHoG/Oy/7A9ekCKWSweyQ5u+T5RRVU=;
-	b=ElwDrCP9CRai3C2bKwpVY+YrTinU0qe8ioCzxT0cX3geAqgLYug2Wx/n+iPig3FivvVo
-	 OmdQRvqZ43STgvHQ8mw48+ofebgnf3E2vbK3ha3r9liJ9geK+gk7SLYzmdIDTFjfpAYYJ
-	 ySgzbltsZTw3hHhzAQX2OSKMfwLBvxdPZPW0FX4sSOXelu/5sddKOCg1hoCbYbTSSTv5k
-	 cbZR16bF1ZnUA5qxF12uFFs2w+itVGSs40XX5aEq8s0iZWtpnT7NAQBgWs9epjkDfJqkp
-	 VqjSaebITKJQAec4OwClGtRu7GNAxOej9Ksgb4oWOEcDw4Q5SZ6eMvvPP9eCEBQJs+Q==
+	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
+	b=K6c1CH4KP+8xdmhhsuq6JXVugU8YBkV5fZFQ1IUsp7BdJ7u0k0wJ3UoWRDWPo5ZZwczz
+	 nbYiV+s/b0eaVfLJ7QfqZtRxhZOVhPjwxrCx7T0gXulXhUSSMIhq9Dhu+L+wAnU0oaOm9
+	 ocj2ab24ehhMWgsxWXvMPX+NKmxOv0vTwQOMYyO28rUi7ZiAIQTwbvx25thKINiy62vA7
+	 e5dCIE46hEuXBLkObaxQB4IT7yRaCIdTnorVRdftm95UmBUyIP9ptgCwWuzfsuggvfts1
+	 wcXNMIoe7afZBGnG+4PcghPC8rThCWBs0jEp8iljKnfgOyyzJ6znL1dwB4Z2p0LQRAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HApiJwO2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/F9EQqO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD609606A31D;
-	Sun, 13 Dec 2026 17:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B067A606A31D;
+	Sun, 13 Dec 2026 17:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HApiJwO2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0902E1F01562;
-	Sun, 13 Dec 2026 17:02:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/F9EQqO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A8A1F01562;
+	Sun, 13 Dec 2026 17:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181332;
-	bh=f1nSG3B2ODRhHdHoG/Oy/7A9ekCKWSweyQ5u+T5RRVU=;
+	s=k20260515; t=1797181359;
+	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HApiJwO2AqkqwJpFploSs4rLjrocccC1jUwSdI6Lg69t0hdgQVsrDrb8ajD/rnPgL
-	 CtOW7OKEsSpVTJlMudMH6oRFa5GkOxFalW4diBFT0qPa1O/XtZXAsiEcw/S9LDDSjF
-	 FoUq2Jj8YKEGIBZUZpCMGs+HFHkn6uZws6D0blCZeH+m5Syca3jxa4RnxDWIkI+NmD
-	 YTaQe/alof9BMMtfnDxRKzpn+3o/kIKixYCZkbptQnNjiQ+L6R8JxwZQ0lOZmHis55
-	 VmV7dgL8/nICmJLr2Gc3C0pQW6qnP/RWqEI3avLLtAD0fEsLaIfxwt0+U+N3cP9ZeX
-	 8J2/8TCXOGyRg==
-Message-ID: <sashiko-outbox-267017@kernel.org>
+	b=P/F9EQqO0lZFfE3BeB7nJwnvSvOD+B55ctj0RESyt/PqVTsnhq5q+8Vb4tXQZHlMh
+	 TB96ifNIUwePGFTMHAWcxH7LLw0CLfJ7BwD5CpQB52GEpPqe7OyW8DgaLbPo25SwpG
+	 LaMJaooeoOJY4CYkyJtMvQa//hW5jyaNb67S4oG6S/RU7lqi0A7oZzZxBN/1KZuFvb
+	 AS4SJ2pYbaEmaDsCoHjVGT4IF8SW6rQSusM32fb9zCvcI1nGKWODDqrGaeRJocth6C
+	 dRd2dslCUZp+dhAJ8d7iWd71CGpgSW6OIsuqV7/Ww1We7cxjFtrYdv4M+ojdQXALMU
+	 RBTOsegPoU2Kg==
+Message-ID: <sashiko-outbox-267020@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/12] dt-bindings: power: supply: Add MediaTek
- MT6375 fuel gauge
+Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-2-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-2-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,150 +60,139 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:02:11 +0000
+Date: Sun, 13 Dec 2026 17:02:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dt-bindings: power: supply: shunt-resistor-micro-ohms depends
-  on bootloader
-- [Low] dt-bindings: power: supply: shunt-resistor-micro-ohms lacks
-  minimum constraint
-- [Low] dt-bindings: power: supply: NTC table uses non-standard 1/10
-  Celsius units
-- [Low] dt-bindings: power: supply: calibration-permille duplicates
-  shunt-resistor
-- [Low] dt-bindings: power: supply: thermistor-ground description
-  contradicts driver
-- [Low] dt-bindings: power: supply: nvmem properties placed after vendor
-  property
+- [Medium] iio: adc: mt6375-adc: regmap_update_bits() can skip one-shot
+  trigger write
+- [Low] iio: adc: mt6375-adc: ADC left enabled if CHEN write fails in
+  probe()
+- [Low] iio: adc: mt6375-adc: mt6375_adc_xlate() accepts invalid nargs
+  counts
+- [Low] iio: adc: keep MEDIATEK_MT6375_ADC sorted alphabetically in
+  Kconfig
 --
 
-commit dc3d01f1ed43fa6cd5e87b8c796ec687d6f030bc
+commit 7874cad90a78be19fc574c515e51b02a41169883
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge
+iio: adc: Add MediaTek MT6375 ADC
 
-This commit adds the Devicetree binding schema for the MediaTek MT6375
-SubPMIC fuel gauge, describing its ADC channels, current-sense shunt
-resistor, NTC thermistor parameters, and optional NVMEM cell for state of
-charge persistence.
+This commit adds an IIO ADC driver for the MediaTek MT6375 SubPMIC covering
+charger, Type-C, battery thermistor, and die temperature channels.
 
-> diff --git a/Documentation/devicetree/bindings/power/supply/mediatek,mt63=
-75-gauge.yaml b/Documentation/devicetree/bindings/power/supply/mediatek,mt6=
-375-gauge.yaml
+> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+> index 560f7c16d84f7..160d947dd28a5 100644
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -1312,6 +1312,15 @@ config MEDIATEK_MT6360_ADC
+>  	  is used in smartphones and tablets and supports a 11 channel
+>  	  general purpose ADC.
+> =20
+> +config MEDIATEK_MT6375_ADC
+> +	tristate "MediaTek MT6375 SubPMIC ADC"
+> +	depends on MFD_MT6375
+> +	help
+> +	  Say Y or M here to support the ADC of the MediaTek MT6375 SubPMIC,
+> +	  which measures the charger input, battery and system voltages, the
+> +	  input and battery currents, the USB Type-C pin voltages and the
+> +	  battery and die temperatures.
+> +
+>  config MEDIATEK_MT6370_ADC
+>  	tristate "MediaTek MT6370 ADC driver"
+>  	depends on MFD_MT6370
+
+[Severity: Low]
+Should MEDIATEK_MT6375_ADC be placed after MEDIATEK_MT6370_ADC to keep
+drivers/iio/adc/Kconfig sorted alphabetically? The MediaTek entries here
+and in drivers/iio/adc/Makefile follow alphabetical order.
+
+> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
 > new file mode 100644
-> index 0000000000000..b7f2f1adea7ab
+> index 0000000000000..732a755189981
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-gaug=
-e.yaml
-> @@ -0,0 +1,106 @@
+> +++ b/drivers/iio/adc/mt6375-adc.c
 
 [ ... ]
 
-> +  shunt-resistor-micro-ohms:
-> +    description:
-> +      Resistance of the battery current sense resistor, when it differs =
-from
-> +      the one the bootloader set the gauge gain for.
-> +    maximum: 100000
+> +	} else {
+> +		ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					 MT6375_ONESHOT_MASK,
+> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
+> +		if (ret)
+> +			return ret;
+> +		fsleep(MT6375_ADC_CONV_US);
+> +
+> +		ret =3D regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					       regval,
+> +					       !(regval & MT6375_ONESHOT_MASK),
+> +					       MT6375_ADC_POLL_US,
+> +					       MT6375_ADC_TIMEOUT_US);
+> +		if (ret)
+> +			return ret;
 
 [Severity: Medium]
-Should shunt-resistor-micro-ohms describe the mounted sense resistor
-unconditionally rather than depending on bootloader state?
+Can regmap_update_bits() skip the one-shot trigger write here?
 
-If a board DTS omits this property because a vendor bootloader programs the
-gauge gain register, booting the same DTB with another bootloader or after a
-PMIC reset will mis-scale current and coulomb counting.
+If a previous conversion times out in regmap_read_poll_timeout(),
+MT6375_ONESHOT_MASK stays set to chan. Because regmap_update_bits() uses
+force =3D false, a subsequent read of the same channel skips the I2C write
+and keeps returning -ETIMEDOUT until another channel is read.
 
-Making the property required or defining an explicit hardware default would
-keep the DTB independent of bootloader state.
-
-[Severity: Low]
-Does shunt-resistor-micro-ohms need a minimum: 1 constraint?
-
-Properties with the -micro-ohms suffix allow 0 unless bounded, whereas the
-other resistance properties in this schema enforce minimum: 1 and the
-driver rejects a zero shunt value.
-
-> +
-> +  mediatek,current-calibration-permille:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description:
-> +      Board specific scaling of the measured battery current, in units of
-> +      1/1000.
-> +    minimum: 500
-> +    maximum: 1500
-> +    default: 1000
-
-[Severity: Low]
-Is mediatek,current-calibration-permille redundant with
-shunt-resistor-micro-ohms?
-
-Neither value is written to hardware; mt6375_gauge_scale() combines both
-into one linear scaling ratio.  shunt-resistor-micro-ohms already offers
-finer board-level scaling with a standard unit, and any per-unit factory
-calibration belongs in NVMEM rather than static board DT.
-
-> +
-> +  nvmem-cells:
-> +    maxItems: 1
-> +    description:
-> +      Battery state of charge in percent, kept across reboots in memory =
-that
-> +      survives them.
-> +
-> +  nvmem-cell-names:
-> +    const: state-of-charge
-
-[Severity: Low]
-Per Documentation/devicetree/bindings/dts-coding-style.rst, standard
-properties go before vendor-specific ones.  Moving nvmem-cells and
-nvmem-cell-names above mediatek,current-calibration-permille would group
-all standard properties ahead of the mediatek,* ones.
+Using regmap_write_bits() to start the conversion and clearing
+MT6375_ONESHOT_MASK on poll timeout avoids skipped trigger writes.
 
 [ ... ]
 
-> +  mediatek,thermistor-ground-micro-ohms:
-> +    description:
-> +      Resistance of the ground return between the NTC and the gauge, whi=
-ch
-> +      the gauge subtracts from the measured NTC resistance.
-
-[Severity: Low]
-Does this description contradict what the driver computes?
-
-mt6375_gauge_read_temp() does not subtract this resistance from the NTC
-resistance; it multiplies battery current by thermistor_ground_uohms to
-subtract the shared ground-return IR voltage offset from the baton ADC
-reading before deriving the NTC resistance.
-
-Clarifying that this is the shared battery-current ground-return impedance,
-and whether mediatek,thermistor-parallel-ohms sits on the battery-pack side
-of that ground offset, would prevent board DTS misconfiguration.
-
+> +static int mt6375_adc_xlate(struct iio_dev *indio_dev,
+> +			    const struct fwnode_reference_args *iiospec)
+> +{
+> +	if (!iiospec->nargs)
+> +		return 0;
 > +
-> +  mediatek,thermistor-resistance-table:
-> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
-> +    description:
-> +      Battery NTC resistance curve, as pairs of a temperature in 1/10 de=
-gree
-> +      Celsius and the NTC resistance in ohms at that temperature, in
-> +      ascending order of temperature.
-> +    minItems: 2
-> +    items:
-> +      items:
-> +        - description: temperature in 1/10 degree Celsius
-> +        - description: resistance in ohms
-> +          minimum: 1
+> +	for (unsigned int i =3D 0; i < indio_dev->num_channels; i++)
+> +		if (indio_dev->channels[i].channel =3D=3D iiospec->args[0])
+> +			return i;
+> +
+> +	return -EINVAL;
+> +}
 
 [Severity: Low]
-Can mediatek,thermistor-resistance-table use standard DT temperature units
-(degrees Celsius or milliCelsius) instead of 1/10 degree Celsius?
+Should mt6375_adc_xlate() reject specifier counts other than 1?
 
-Tenths of a degree Celsius reflect Linux power_supply sysfs rather than
-standard Devicetree units, which existing bindings such as battery.yaml and
-generic-adc-thermal.yaml use.
+The mediatek,mt6375.yaml binding fixes #io-channel-cells to 1, but
+returning 0 when !iiospec->nargs silently binds a 0-cell specifier to
+channel 0 (MT6375_ADC_VBATMON) and extra cells are ignored. Checking
+iiospec->nargs !=3D 1 and returning -EINVAL enforces the binding.
+
+[ ... ]
+
+> +	/* Enable the ADC with only one-shot conversions */
+> +	ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
+> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
+> +			       &(__le16){ 0 }, sizeof(__le16));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Low]
+Does this leave MT6375_ADCEN_MASK enabled in hardware if the
+MT6375_REG_ADC_CHEN write fails?
+
+mt6375_adc_probe() returns before devm_add_action_or_reset() registers
+mt6375_adc_disable(). Registering the devm action right after enabling
+MT6375_ADCEN_MASK, or clearing MT6375_REG_ADC_CHEN beforehand, keeps
+teardown balanced on error.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D2
+75-v2-0-622da5156ad6@yahoo.com?part=3D6
