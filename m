@@ -1,67 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258729;
-	b=4bKAxVOm8WsI2rQGHyB1SC6W0ptLfva1SOh995FN0W/GvWnKEGVCJSNxqnroqvtWFO1Y
-	 kS3W9x8pb6s3EfcM2zDmnKPx95wBo5iVaw3XMH3cZyijmbzF6B6PdtHoJQxNJn1W8DAxx
-	 hHpmPGuo4HNw8VrQy9J057POSOulFtaSTAWJVIbRM2TkIloPEij8adS4NVTfEKdxUJ8Ys
-	 PIgULSi4W6biEjEs9gFS+nQCGaQBz0BaFnMTW2sjhu1/LiVVUh+bDaEZAEQttmd4iQxhF
-	 1y+UtPGfOmhwY409NcUzY+D1oaGlVlpRpKSNukEK33bbgrl8WcESH8YwFfuoB85mVOA==
+	t=1797258782;
+	b=vHe/1Z/Z1pzNmOKmzhe6cHTlhN2WX077qE9odZvue6xj9uzSwJHpQZNPDbwU1W+WNyTu
+	 T3bz3YbrKip/+NCyvMLvUNE7MwrM08ptBD0SqR2k16NqAP9CrV7QMRtPsGHcpifJ72sMb
+	 9oMtUVb3J4uz1un9JRblpbs6jsjOqn38fVuHkEmb3X8O7xRUYB/k7wO6ky0stsg/8UCHq
+	 5xNtq0D5KD0cbYsFhLuSQDgvNuZwgx0yKr7OlMowdbTPxfsivl+t0pY4a6yo0o7UJui3T
+	 QCyZXNh9D85fs5VbD/BoZy88PK+gM8tkNpPaotSlXpKDjgzumqjlTEua9/DWSM8720Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258782;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
 	 X-smtpcorp-track;
-	bh=UEeVPSt/OPxD76IRPmC8AMsNqW6is/5RiPl9pCiae+8=;
-	b=t1jRQyCQwlf3VQo+yK/JYGglOWFKsQ2she6Wh4XJgIfoS4/sD2cudoz4FlxLJtn0gpIM
-	 2eIVmTogP8iTD3EFyJEtuENqpyW/HIggpw2zbwr1NRKKyZHLyMU47raSflPXPSTO+OP/W
-	 2K2HIvEvHKb5jg7nOFyA7UW5PTQ2sXtQ2OA576El++79SeIIeBaqn6m9jNW+AtxYDw7B1
-	 eVn2iua1mi4BUutRWdF5Yvq+z/zW3oUbN575ifczq30E3gXKIIliGulevfDQzGlm4swjW
-	 /wWy8vrAD+C3+SSPBVLcHukECR2ptaQl/37iiRtcorsm0JeRsSx7PwQihwUj8i+FRvw==
+	bh=Ggx+pDlEIzu7KeqLzFYlrkmdLPCouN89Kot34Go4tio=;
+	b=EdaC2Ikeln7Jse+ovj1IHdm00vQVGx5O0Df/OL+KJf4p4rJb3TF2hLyR1oYMmjvpAy4d
+	 tcn43TVCB/fvfWJj3DXpl9ewLXJOCOVqNJjPxCIpzOApi76RNbvEClmO0SrIUYd4BOwTz
+	 abpsgMGIIQ/12EMqEmuJI+mxnvwhM6Jd2jMSwVFsExOg5xLacuFW6MQTW1EZexhk6EKXc
+	 vfbKubSDa6+/3LkMN+D1COCjJkVOR/dmGv2W5E4M50f0DgtQ0YBUGllFPydP8z8Ir+MDu
+	 MQ1AKzjFpWTSRDLmqnZKlOHBVShE/U9Y7ldFDk93+bmgToDgiSE/ImXibD+G4f3dUBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=marulee.dev;
 	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=LQzfzfN8;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=B66b0ALa;
 	arc=none smtp.remote-ip=158.120.83.83
 Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273EE606A339
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 273EE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65473606A32D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65473606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=LQzfzfN8
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=B66b0ALa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1797258728; h=from : subject
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797258781; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=UEeVPSt/OPxD76IRPmC8AMsNqW6is/5RiPl9pCiae+8=;
- b=LQzfzfN8pPKzhVek1cUCzByIVPCxXzIaWz/ybeOsxirmCeWDp+IobecWf/BoVN95+IL/2
- apTzlFrBQxhpKm2M++Pg6G5IJQ7UmJqBRa3nOSyGYtHR4lVmMybM3gM1PgSl0CsrI/ayLfG
- X9zvFq5QXgZRhc6aOZvBMliZAbIvXPwo0NAx0WAQSO2YD+LPy70d36gLhBo/jgOHdaWChnT
- 1xQwLTqWYqNKTqJ7Yv46cZ9/P7slgJB01RIv8sm0vceXSZOG32GuzQbZ9zqZBuW9CrTKw+u
- y4R2njOAIjnhhfTlbo/8Nk070ls0+PHmIP6VMFPvKw67wSxHsrDFrca3bnoA==
+ bh=Ggx+pDlEIzu7KeqLzFYlrkmdLPCouN89Kot34Go4tio=;
+ b=B66b0ALaHlYIdXaqn+4blmFRR/8pcYmC1HvXQHUR/ga2fdmfN2X+Vid/3yO3cV6KHeGNm
+ 6sMd21ic5jp2zKLEAvW1mnOiJgsIuUZqOAx3r7ZPs/oU+87p0sr6HBcShf+TRc+T4m0bhGZ
+ bg48Htu5r4W43pWSqVc6x1gKwEi4Tq6YSb4rn4OipMs9Tsgpv0YqwDwhGKVTpkMO6O6eNtf
+ 6KyxyBHVE5FF9LLUr5W2p3ZpdfLHC2wpBTt/fIERaTiCsZAoDsnTVkcs8T/4j3cPkgb8ioN
+ xPU3te0d4jpUOESfaJ46OEWJxOfhDQ72ZWRIRTU3LFtt07qU0SF5vBA3zB5Q==
 Received: from [10.158.251.100] (helo=localhost.localdomain)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.3)
 	(envelope-from <contact@marulee.dev>)
-	id 1xd75t-4o5NDgruafq-qc1i;
-	Mon, 14 Dec 2026 14:32:02 +0000
+	id 1xd76n-AIkwcC8kKs4-TNsF;
+	Mon, 14 Dec 2026 14:32:57 +0000
 From: Yongjin Lee <contact@marulee.dev>
-To: gregkh@linuxfoundation.org
-Cc: valentina.manea.m@gmail.com,
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,
+	addcontent08@gmail.com,
 	shuah@kernel.org,
+	valentina.manea.m@gmail.com,
 	i@zenithal.me,
 	linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2] usbip: stub: reject ISO frames outside the transfer buffer
-Date: Mon, 14 Dec 2026 23:31:37 +0900
-Message-ID: <20261214143137.1183-1-contact@marulee.dev>
+Subject: [PATCH 6.1.y 0/3] usb: usbip: ISO receive fixes
+Date: Mon, 14 Dec 2026 23:32:29 +0900
+Message-ID: <20261214143232.521-1-contact@marulee.dev>
 X-Mailer: git-send-email 2.47.1.windows.1
-In-Reply-To: <2026121419-result-dizziness-3cde@gregkh>
-References: <55435fd3-e6b6-4e14-946a-3764910ebf93@marulee.dev>
- <ecf6252f995c803b8fc34999f6f3082ca6a80674.1797187895.git.contact@marulee.dev> <2026121419-result-dizziness-3cde@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,47 +73,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796sl7YMZq8cH
-X-smtpcorp-track: 6y2ET3SHNR1L.aZfhPGJYRGpl.1hCY8wfMJRA
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796sEogLJwevu
+X-smtpcorp-track: INaHwBM3klJE._qx4XIb6lVwg._ELWNQZB_J0
 
-On Mon, Dec 14, 2026 at 02:39:19PM +0100, Greg KH wrote:
-> That is not hwo to reference commit ids, please fix your LLM.  Actually,
-> just delete this whole changelog and write it all in your own words
-> please.
+This is the 6.1.y part of the backports Greg asked for in the thread at
+https://lore.kernel.org/stable/20261214115758.1020-1-contact@marulee.dev/
+It is based on v6.1.195.
 
-Yes. First, I am sorry. I wrote the changelog with an LLM. I will write
-v3 myself.
+  1897852293fa usb: usbip: fix integer overflow in usbip_recv_iso()
+  591c1d972d8f usb: usbip: validate iso frame actual_length in usbip_recv_iso()
+  74a2287209a8 usb: usbip: fix OOB read/write in usbip_pad_iso()
 
-To be honest, I am a high school student in Korea and did not have much
-time because of second-semester final exams, so I left my home lab
-running (a serial adapter connected to my computer, a Raspberry Pi
-running Ubuntu Server 26.04.2 LTS, my computer and an LLM) and went to
-study. (Korea is a country that is crazy about exams, so studying is
-treated as very important.)
+All three apply with git am without changes. I only added the
+"commit ... upstream." line.
 
-I started looking into this as follow-up research after reading a
-write-up about the USB2Shell vulnerability. But I think I mistook a
-regular bug for a vulnerability here.
+Build: x86_64 defconfig with usbip-core, vhci-hcd, usbip-host and
+usbip-vudc as modules, gcc 13.3, W=1. There is no warning in
+drivers/usb/usbip.
 
-> Why are you allowing a connection to spam the kernel log?
+Run: the VHCI side in an x86_64 QEMU guest with KASAN and lockdep,
+against a scripted USB/IP peer, using usbfs ISO URBs.
 
-Right after that dev_err(), the patch I sent closes the connection with
-SDEV_EVENT_ERROR_TCP. So I made it one line per connection. Your quote
-is cut at the dev_err() line, so I think it is possible that you did
-not see that part. But if the peer keeps reconnecting, the line is
-printed again, so for v3 it seems better to rate limit it or to remove
-the message.
+  v6.1.195 as released
+    - six kinds of valid ISO IN and OUT replies complete
+    - a reply that places the last frame 64 bytes past the 4096-byte
+      buffer gives a KASAN slab-out-of-bounds write of 512 bytes in
+      usbip_pad_iso()
+    - a reply with two frame lengths of 0x80000000 gives a KASAN
+      slab-out-of-bounds read in usbip_pad_iso() and then an oops in
+      memmove()
 
-> How did you test this and not see this happen?
+  v6.1.195 with this series
+    - the same valid replies complete, also after the malformed ones
+    - the first malformed reply is refused with "pad_iso: bad dst
+      off=4160 len=512 bufsz=4096"
+    - the second is refused with "recv iso: frame actual_length
+      2147483648 exceeds buffer 4096" and the URB completes with
+      -EPROTO
+    - no KASAN or lockdep report
 
-For testing, one malformed request was sent in a QEMU VM, and I
-observed one log line and the connection closing (EOF). I did not test
-repeated reconnects. This is what the test record from Dec 13 shows (I
-like documentation, so I write down almost everything). When the LLM
-gives me a patch or a report, I read it after I get home (usually
-around 2 or 3 a.m., and I am not thinking straight at that hour,
-because I come home from studying) and then post the patch. It seems a
-hallucination happened in my head too.
+Not tested: the stub and vudc receive paths at run time, and real ISO
+devices. The size overflow fixed by the first patch was not exercised
+either; the VHCI side cannot reach it in this tree because
+2ab833a16a82 already bounds the packet count there.
 
-Sorry, my English is really bad, so I wrote this in Korean and used an
-LLM to translate it.
+Anthropic Claude (an AI assistant) prepared the cherry-picks and ran
+the builds and the QEMU guest. The test peer and the logs are
+available on request.
+
+Kelvin Mbogo (3):
+  usb: usbip: fix integer overflow in usbip_recv_iso()
+  usb: usbip: validate iso frame actual_length in usbip_recv_iso()
+  usb: usbip: fix OOB read/write in usbip_pad_iso()
+
+ drivers/usb/usbip/usbip_common.c | 71 ++++++++++++++++++++++++++++----
+ 1 file changed, 63 insertions(+), 8 deletions(-)
