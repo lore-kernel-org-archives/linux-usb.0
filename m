@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797246524;
-	b=giGxOfxz6+09Paq/+j32rK5gy+oPuNAcSUgIfSOGxZWapANaHJI5w8N6vb2+GRkyTEi9
-	 idX1mJuRmPby8bRlMrm8MqGml0BzkoXztx9U7Bp4oFBPVkYTBu/mmy0KtMpnH+6Jf9DXe
-	 LubuCLzIvR7X4nwYnd+N2VXbKiIXOuJhGxGbNdWk19gaE/YJQGKMfNJc3wrf4eluSc6BL
-	 gkfn5CtLfTCMLi+jnjcAHAZXZO7iwQ30TbJzzzzzapfuNUIB3G4FzieEnBOyg4dXmY7Bh
-	 LYrI5vNYGQ8Us3P4mVb69eh3IOe2iCi97KsyVZexjr1tfAv6j28Aqah66MGLGj6QDtA==
+	t=1797246515;
+	b=gmGCTuayO8BV29g1kMLxha8UfZofTx/juS+23JryPOvJlyiOsh7dI/GiO90gu6xmdf9h
+	 YeDDvNsi/HyAR+IVxQ2mYoGE2Z93ixHavwfoRD5z04/wLgAsTIIr447YuSiv/+XAdx87c
+	 +pvNvAXnVt14Xwt/K5kw1fVVibX4nH7H9Hp8MdzmSYBMF751uWn/HR+IGmSPO0iCKw1TW
+	 u1kzyDQCYLQqSmdqbxIVd4LCdfow1pjZDd6229o5cgPBsqewqHv+blBA19EJGlz4wcYTd
+	 RIkkZviDVVOasVtWgzcu1htHDR2oKWAM3Az9TrPlwL5g7vTTlB+Wiwe0OwYSifvWe3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246524;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UW9+lIeJqmmiUU5dXWDUjydciBYgHYNZBpVKnSXD9dI=;
-	b=k7gjM3Ybs9p1m8L11N9KUwuHR6+1yviwrNPzppBWDnnlo5z6glj47fIrj5iGVX15S/p4
-	 PTik2rPLKPXWHSv17PU0UZjpYWzgsgukp4YsWe3PxRpQbNhqaqE9a5Auv8+vhACCj0qp9
-	 MN0GN/M7xdTnsUoBtqHoyFAuh90ThEE9y5dJ9Pdlnhb65cG5GyMuGTI1Pj0hWgDxFdS5a
-	 +1m7xn6hw0HVvvqPTfoWtjWkBFYQzT4qQIYaSqpuoyYejo1SJWRJC2zSYrdBJQmkZWa3a
-	 r9pZnYKZxy1ktEj7THb72YZ4mQHOpn5/W3emdA7Pb4RlTBVtTeSOZ5cQ7ypQYiRJi2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246515;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=LBecdQq+hGdbul5YyIM4Ks5ATvDzvFx3ZC3JqUV0TIY=;
+	b=K2YUJObZ1lOZ6sK9yzWMBhyTtX56wT6qYPeYWxl8YcUdbMO4UeMrQfN+TtPY6HEnFf/q
+	 XtWWj1ayco5fZ9pk1NHBB4mjzICPyhMFlBi95aLpl8CYfEz6gmuhj9Q3xTQCIuQjCX3te
+	 TUn9bmth8VJgixkf4zPk2U66Hv8zFiVQirR+qZfVE6XaGBdq3yFBM4Qrb999PEV2Zyydr
+	 pP2mAXWqJwogF95zXRSMJ4gckasWvEJ6Jnoc61uUZQaROUoZatRshBIOuWSXc5ts/TWek
+	 33PRZv9XtsdRnZrshpKA8A3prU03HyrKf53b1nfZLTLIZs4ZLiXD8HAP5KknrUwUxAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=A+XwYa6P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010071.outbound.protection.outlook.com [52.101.84.71])
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="Xw3W14M/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071E2606CECB
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 11:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071E2606CECB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05C6606A6B7;
+	Mon, 14 Dec 2026 11:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05C6606A6B7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=A+XwYa6P
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cENwNMFNWvR8zeNJnpAuorMyR2yd5iKu7xiERdv5JiPCDLg4Ni+f89jDOf+umuuu7SyB9X7e/1PVHnM83Uzf3+lUsgxi8MmjVoSFDTpyEzWlKJu6kj2Dgcx1ClVC0+o2CvS3GDDCwuM0v5/FMGk6YXfRzEtQYidF9JdPU7H4HXhncHJI8zjOC3bKCG33VzwOamq/O2dWRNvEeb/FQkUNPsJsjSbiM1dNAtv/L8lx8hB8xhkKEy/7QqCvye9ia/IOSc91mH3dTKLYxF1oSBw/UMlnfeiaOiZ9khvRpMYq7yCV4l08fURZqX3CjPdj7Fba8o2mIcpwg+hIBuJFGfGpgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UW9+lIeJqmmiUU5dXWDUjydciBYgHYNZBpVKnSXD9dI=;
- b=v872fgefegysfYPp+476KA5BudN5xEHz7hGGXivAalIYC5YLPwaO9n9+8Erke+6mWWDHz7hs+Q1IoKGk94rdtD3dRAah+WZZvtjExMKiC9rTcVqBIwL161WGSLfWUMGW0zzXvi7QPSI28vIqwX3tNO47bmWSnBGxFnP421mpMyDDbnF0MXCTMWuQCkPTCW/OlCYlKumPliOhrcb2udhkqJ4VkJPtnG1AFCEMU5kjrwijmJHVHXTW6QXTD/34LnpOiA4Fsix2tPDIQaR/wYUjb4f8SrWZwOotbV6LyeEmGltO5G41SdObhYU/qISOtW7QUnP502xNgzeGkyCTS2Orcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UW9+lIeJqmmiUU5dXWDUjydciBYgHYNZBpVKnSXD9dI=;
- b=A+XwYa6PWqC/E/WkDeof7X9LlQAhbxxHNwDhHk0Tm3exFLG3XOug3/IpE2sfuW9FTFPiNuKGtfgzlI7kRmEb5JZB5SiQkqhCrCRtZOXIvGfJUDqsaN+espGon+hUE/ekq7h93Bhzv6QeJup7nq0ThbSLzKvW2IjUgHhPvi+w7dp2vFWtcogN3Sh+celLsV84KT8uSX39MUAu0+VNEU8CBgBw5kAfcp77OCwoSRI6f3O5189pWHQmBU+OVhsTd42ASlASttd3eFxT+QCGu7Up63SLYfMOz/PIaKC7JUA0RMqj5mSz5nmFT0wCUKC0geu/Iqy9GUVG45XerrGJpLuLRw==
-Received: from DUZPR01CA0168.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b3::24) by AMBPR10MB211303.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:7b5::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 11:08:39 +0000
-Received: from DB1PEPF000509F3.eurprd02.prod.outlook.com
- (2603:10a6:10:4b3:cafe::9f) by DUZPR01CA0168.outlook.office365.com
- (2603:10a6:10:4b3::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 11:08:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509F3.mail.protection.outlook.com (10.167.242.149) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 11:08:39 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 12:10:12 +0100
-Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 12:08:38 +0100
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Subject: [PATCH v4 0/3] usb: dwc3: cascade USB role to role-aware PHYs
-Date: Mon, 14 Dec 2026 12:08:16 +0100
-Message-ID: <20261214-dwc3-phy-set-mode-ext-v2-v4-0-880608743dac@foss.st.com>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Xw3W14M/
+ARC-Seal: i=1; a=rsa-sha256; t=1797246423; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=ZD3L/dcRxfe+Rkcqz2SPSEq0LePounq2TL46PrfN8/rgWcCAPdmhKl52G9Fw63ISxfuJhMoXbJ1RAYXqLZtXkwWALERTk/SfgVQJXwRO1sz77RmRTDVa8fgkHOoeDlj0PDX1DBpeMT12BDoLBaOsaD+IRrLHKcifWsebr+z+otM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797246423; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=LBecdQq+hGdbul5YyIM4Ks5ATvDzvFx3ZC3JqUV0TIY=; 
+	b=aYtdOuDXhEbklBYsMtm/58sZxRi+wXaAuCDgSfNjDB+AUuvvze2hxm9GWY4e94k1BnJzh1QyoxgFvWmaF+Z53VnXZLcw9RF0+hFAn/6+a8EFUVgQ4i/FS3tJthGnOoBdBbWNJgwLYuE8lkJHsxVj3fJhk2gkI6XA7pvLhe9wYFI=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=Xw3W14M/MoZEOxQw1z/izzlMbZhTqhMisWMrM7Wd9LKYRVvraXgNJheBSYXZspzMM3vIj/+VRlCJKflrS7zpvQJLVRwvvWULJ8gM4rWMeIlsRAoHc1AHaJAVvkmwa6YWHGrGIkMHvIVIjo6KJtmcyRS3PK1zOe1OmIWmAUzGtmQ=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=LBecdQq+hGdbul5YyIM4Ks5ATvDzvFx3ZC3JqUV0TIY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 179724642235416.875585988775924;
+	Mon, 14 Dec 2026 16:37:02 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 11:06:37 +0000
+Subject: [PATCH v2 19/22] dt-bindings: mmc: sdhci-msm: document the Camano
+ SDHCI Controller
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -107,120 +62,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACDOH2sC/42QzU7DMBCEXyXyGUf+iR0nQqjvgTj4Z0ONSFJsN
- 6Sq+u7YCQc4FCHtZaSdb3b2iiIEDxH11RUFWHz085RF81Ahe9TTK2DvskaMMEkZJdh9Wo5Pxwu
- OkPA4O8CwJrww7LoWCG2UUoajbD8FGPy6oZ9fdh3P5g1sKryycfQxzeGyZS+s7P0jJg/FbeuGV
- gxSU+EOwxxjHVNt5xGVoIX/RNE/UBwTzJURxDRaaT38Rt32owN8nPNb0t4EjRCj3t7SV4/fGYw
- qIgWrqcwPEPm+UQdYD5M279rBUnBPpfA9rxK0eKWU971GR8BZjD71lQRhKbFEEiU7MF2nSUOBC
- ytlp11mQsssiCaXuH0BkxuTceMBAAA=
-X-Change-ID: 20261210-dwc3-phy-set-mode-ext-v2-d97e014888b3
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>
-CC: Marek Vasut <marex@nabladev.com>, <linux-usb@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, Fabrice Gasnier
-	<fabrice.gasnier@foss.st.com>, Pankaj Dev <pankaj.dev@st.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F3:EE_|AMBPR10MB211303:EE_
-X-MS-Office365-Filtering-Correlation-Id: 68846ff8-c37b-4285-44a3-08df59d29b67
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|376014|1800799024|23010399003|11063799006|56012099006|18002099003|10067099003|13003099007|261021123027099003|261021121427099003|261026121527099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	Q/IhNE+/0fSh/jkTXwKFn/6rJwiob8K8Y/LCpB0srbD78DbPLI83lGTGhvMmQOwcJC4bFP+0vkp7zWu2IhRpulr9fPAdKLDBTTddHNx1FAVyEDuWuaQZChxNftD9k88S20ZSDyqlk0WHFnlO4wYcSx0Ua+EwdUGQADFohJ3H9pfhCAZT+CbsYwEIDJtddJZhzLGh1XdrJiHpoYb8DAZa2veyKs63pvh5+OSIBTOp+8zUqtx8F7j3jIBrw369/dnz9IRLhAtAU9DInZsXmeEVfmdAADsV03PElo0Xj+8ERpzwwcRgJuGY7bwc0wsCjYWLEVdOsGdjlWS4R6whhdM+eAYrCQl1DyYnqU41FjML9sBydgmKvburwHm/ztGrBQdNuYHKcbwSz/S/jU8vIYP/gtzMApLYlJQ6eMQmBTXMnG4zSm4I1YxIo3IpLRWumA0PF+IvXqiMDLR60TVmXTn8c1mO7XOOlEJ5aEv/3e62FnaLEe9tSn4bd889aM1uiIKkx8mDVHEX1C6jGle9GOwQRY4rBsIRix2La9YZp2kHbv+OaBoHO/PUrf30v6QRxmRDhmNGUii6bpMTPSAG5OyDC+zXKDs+6lTCUxQn73tKSK4NYeJRYXGM7Fy4zNfY+LvwIZKvck23hcbsZy2Y/wFVmA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(10067099003)(13003099007)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	OYCX/92HOaZIwJ9KB48zq5fxqsO79U+zP6h35+PAVLWXm0fvMYZoD2C8hMd2vnVN7+xszpvWsS6Gv4tYYuiLeFpiCfrVs+ily69HfmZ7f7OMKVXqcpiJFTc8AsISpJpvHVdyObirvpwXkX95r8a/VwT9wUXelcL9xjFz5x81fqeTrXs0r1cWxw4aQqemOM/OlOCTr9mNT6ywudtD4RfN00XOeb9Zhz66mge5Y0gZ9rqM8NFVL+uIAuNyNCtJxWdciIoJ1Br/NSZ+7c74YkoXi4bB0ntfU7XbWdmIAX02PLyptX65zJsetBgMoNvWP9yzFOYQQ3UPsAi6IXuRW8OY8O/ID6mOcCDw7YpEOkUNi/9RTqd3Hj+GaBmwoITE2gS6qjLMR1wmBLN26M0AWSsODEataBVukeOeOBMEEorkFQbYOhWDowsgAmXOcBhoBKwz
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:08:39.3969
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 68846ff8-c37b-4285-44a3-08df59d29b67
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509F3.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR10MB211303
+Message-Id: <20261214-sm7550-soc-id-v1-v2-19-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-The STM32MP25 USB2 PHY needs the USB role (none, device or host) to
-drive the D+ pull-up and VBUS valid signals. dwc3 only passes the PHY
-mode with phy_set_mode(), and doesn't update the PHYs on role changes
-that keep the same controller mode (e.g. device <-> none).
+Document the SDHCI Controller on the Camano SoC.
 
-This series adds a role_aware_phy property, set by the glue, so dwc3
-passes the USB role as phy_set_mode_ext() submode and updates the PHYs
-on every role change. role_aware_phy implies skip_phy_init, so xHCI
-doesn't reset the submode. Other platforms are not affected, and keep
-the existing behaviour. Only stm32mp25 enables it for now.
-
-- Patch 1 adds the role_aware_phy property (no functional change).
-- Patch 2 factors the PHY mode updates into dwc3_phy_set_mode() (no
-  functional change).
-- Patch 3 passes the USB role to role-aware PHYs, and enables it for
-  stm32mp25.
-
-Tested resp with STM32MP25 dwc3 controller glue and USB2PHY drivers:
-https://lore.kernel.org/all/20261212180652.160145-1-marex@nabladev.com/
-https://lore.kernel.org/all/20261212180851.160666-1-marex@nabladev.com/
-
-Changes in v4:
-- Rebased, updated with dependencies to apply cleanly
-- Link to v3: https://patch.msgid.link/20261211-dwc3-phy-set-mode-ext-v2-v3-0-38b50b4a8aaf@foss.st.com
-
-Changes in v3:
-- Split into 3 patches, with new role_aware_phy property and
-  dwc3_phy_set_mode() helper precursor patches.
-- Pass the USB role to the PHYs, and update them on same-mode role
-  changes, only when the glue sets role_aware_phy (stm32mp25 only).
-  Other platforms keep a 0 submode, the existing dwc3_set_mode() calls
-  and glue notifications.
-- role_aware_phy implies skip_phy_init, so xHCI no longer resets the
-  role to USB_ROLE_NONE.
-- Keep requested_role in sync with the mode, use the role for the
-  initial extcon state and native OTG role changes.
-- Address Sashiko review comments on v2.
-- Depends on STM32MP2 dwc3-generic-plat glue series.
-- Link to v2: https://patch.msgid.link/20261210-dwc3-phy-set-mode-ext-v2-v2-1-77df75f6a15d@foss.st.com
-
-Changes in v2:
-- Rebased on usb-testing as v1 conflicts with "usb: dwc3: Notify the
-  glue of role changes from the mode switch work"
-- Adaptation, e.g. dropped submode variable and dwc3_set_mode_ext() as
-  similar implementation exist now, e.g. requested_role variable and
-  dwc3_set_role().
-- Handle the debugfs host/device roles
-- Link to v1: https://patch.msgid.link/20260817163101.6203-1-fabrice.gasnier@foss.st.com
-
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
-Fabrice Gasnier (2):
-      usb: dwc3: add role_aware_phy property
-      usb: dwc3: core: add dwc3_phy_set_mode() helper
+ Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Pankaj Dev (1):
-      usb: dwc3: cascade USB role to PHYs with phy_set_mode_ext
+diff --git a/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml b/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
+index cc43a3ea1d41..5baa24b976e2 100644
+--- a/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
++++ b/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
+@@ -38,6 +38,7 @@ properties:
+           - const: qcom,sdhci-msm-v4 # for sdcc versions less than 5.0
+       - items:
+           - enum:
++              - qcom,camano-sdhci
+               - qcom,eliza-sdhci
+               - qcom,glymur-sdhci
+               - qcom,hawi-sdhci
 
- drivers/usb/dwc3/core.c              | 72 +++++++++++++++++++++++++++---------
- drivers/usb/dwc3/core.h              |  3 ++
- drivers/usb/dwc3/debugfs.c           | 17 ++++++---
- drivers/usb/dwc3/drd.c               | 29 +++++++++++----
- drivers/usb/dwc3/dwc3-generic-plat.c |  5 ++-
- 5 files changed, 95 insertions(+), 31 deletions(-)
----
-base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
-change-id: 20261210-dwc3-phy-set-mode-ext-v2-d97e014888b3
-prerequisite-message-id: <20261212180652.160145-1-marex@nabladev.com>
-prerequisite-patch-id: 2de092df99a3410c0ef6fe1a91fa77fd76db8fca
-prerequisite-message-id: <20261212180851.160666-1-marex@nabladev.com>
-prerequisite-patch-id: f30b594a4f4a7c6832d7a3dcf4246f9ee3c97693
-
-Best regards,
---  
-Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+-- 
+2.56.1
 
