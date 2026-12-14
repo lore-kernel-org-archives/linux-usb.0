@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244353;
-	b=Izu2uGPr0PE4R6ll/p0PSGzLDupNGwbd6hpCypv5U9eQOHftAuubaeWMXjEdbUTzMJXF
-	 GBc9v/xDWw6uV80YEAoETPSC0uoognhb6ObhYdimu4Fw2g6vNn6YQENBDFRY2/9y4Fmen
-	 E7XczW7OaFsr2dSOjiVJdRuMf8YYc4/EdVxoJ71IUPVtwYHbgsivifaO4EcyyYLK6H4ht
-	 gkXzAYhgq5IQ9FC/fi+8rMnjC6b0iE5NATafSrb+nMPzdojQ9xGniTnVKW9A1/lqtEmKn
-	 Y0bMhPcNjpVo1FrZ1HlkZCsIJumx/dRcYfYk8CXrI3b4GLk27W3h2ED/ZxsirYhEVtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244353;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ZcH53PB0WSuyKbRZ2Sv9XKjRaArY2FTTa7H8n909Izc=;
-	b=R+e00tyMIzphEIIBWfk4kQ8C+mtZ/ii5VvTR2P6RZwTJ9lDd8rMm01cdSwzUPyTz3Ey+
-	 bI/GOOFCZbYHQhUHWdzrqI5Xf7VA1dP/MH6HArZinlwWrXIVThdQIu4XwCiWKQgS5aWDB
-	 7drepoH3UFIbIsM7CbFjXIYOV6IVoD2MSaW8YcGkMny2Hb3jJZk9Miq7U3B6GREPdgMQR
-	 GMN0BPxSPH0xnH7XB4zhIST6hJKNQkUM6CCFvxX64FwAGzxn4aYx0Ikxzp2sccvoy49i3
-	 xpjhbqRlp0+aDo6XJPTET00Tm9nJfz5ZFwMX7I3JYua0y9LADwOTN4fV6iCiKjk9j5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9EAD606A31D;
-	Mon, 14 Dec 2026 10:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZcH53PB0WSuyKbRZ2Sv9XKjRaArY2FTTa7H8n909Izc=; b=sTnzoUiTxvRP2
-	o1H6hRa3VfPYWQ0A1nNuXo0AttLpS+ina0rwVU4ajseT1IiXytPt/dT5UrYHObPd
-	TJbmEsIcq4LUw3q6hfMR7mxk7dUiJ78wRgOyEbVbbi+lFEHUEky7ZJDG4tvw+eBC
-	j+CgJ41xxcLjf5Uz6ifWV37gaehNR0=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:456:1110:da3:e4f8:2557:cd4a:1a2d])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkD2vZSzxR9r8aFAAA--.48721S2;
-	Mon, 14 Dec 2026 18:32:20 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH v2] usb: gadget: configfs: unbind before dropping strings
-Date: Mon, 14 Dec 2026 18:32:16 +0800
-Message-Id: <20261214103216.3153075-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797244814;
+	b=ZeiSP2d+KAKx8Vttui/XG6fF1u5Qxvzp9wtnA6z30GfBpvNn014Z3bnWg+kRaEoLXjRx
+	 gVHgGD1YNfRlpkmz6IqVAsHT0/byv8Kbvn+J4dNvlDOLAK8RDk7fvlsYs7g1LXmBQwPH0
+	 cKzIUAZCwmcqBpnjYSFbvwmfk0Oysm3Vr3F5RRMDSJvZaSNq2Lebz7x0vN6mcZOI4s08x
+	 /dynmwLEwv0pVTqhtUBZOPl9ItfJnhEWj+2XxI6FcQRI0eVbKzYe+8dG8SQOtO4CyEGDl
+	 c8COobgE1Vz+NkiwUvAMXzhASt70YJFEX80ROjemQybnQqZYaHaF1GUzHT1jCwFmIow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244814;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	b=yZUaTkRIhmn4aW/S3v0KTJTuYTTkJPlDW6b+YxrQFLNHhMaj1Ytd+thjsD3aXbsVTCOk
+	 euclMvD+YiAx3CuAafqvSy0LizgVwG9VkXoAfviibSCwZSbMPXsYCParUgMObaVABevzq
+	 JRWGjX3ZHrKa5Qb9ta5i5OHEe0Kc0/TLiFg/ITuqgacHgTqwc/at9KTJQ9WWPM1MyEJFU
+	 qmGBzlVK4gjUyJUuq4ExGk6JZZW95cfXHOScluuarLTYv4AbfmHTIBtCHwZ/yYkc9VApM
+	 slZpFLHkzq+Ag6WkuGaOXTV22zKBacPkZGC7VgCGtFYYKWR8t7riKcvlwmUmna4BiRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4kR5vSS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3881C606A68B;
+	Mon, 14 Dec 2026 10:40:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4kR5vSS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797244813;
+	b=eE4rY/Vuk9YQKZ/EQfWeOJ5QWhODC94bkl7/H7r6FlC6AxqgwB8e3GI3IP3C1XOyymtK
+	 iwsa/DU50QY6CeWFlpZQZOqa+3OvXBkghHr7XZYIkvTGfHEPE8PRSDyvxYQpagV2jEG7G
+	 wGP1l0xMNQ8HlHRsZhWfhBGM/qOK4aMpGgkH8tx03wQB/fiHSTEO9UV9jAGVmYTqpRZPG
+	 dW9D2BgNX3xPhZYt4muLonEHXsqkXCOO5H/HGac6h8Qr7b85rq53ObHLaV9qVfQlu2RmP
+	 IiXdVwty+O+g9ydm0CJ+Bn+HMA4etBdXtMcv+0QJXltTFLc6Dmpx/mgp8txiRAzcpQA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797244813;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	b=Q+kCf/dPHBoftlcomlHe/vaWoJm2BUHY1oHhJ6Yqj4MSAMDfwJ+CHTpX+JzoIaehI5C1
+	 skEmmovpO0maydFDkDaCaeUZrPzT9mkk61GhpZhUWg7HicrdJAgEBN2I4+GJ2Sd698sxP
+	 m21QENkCSRsOXwqT2XYzZrlK3CPAR4cyf7U2YrhsxYEZ2ybBp8anMAz17MoqrrcwAtMZO
+	 SmUpBvk0KOLPfIziJHbPINEGKaDElL4i25OR1J8L8JC0UuxzRCfDtY7Kcg8qdgy/XuTMd
+	 K0ZZfrRNGcez+6pOK+/pQBDLEnrzKaboG9FfCe7Cg9qxrCFj8coW9TC8iCmfmOTPl0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AB651F01563;
+	Mon, 14 Dec 2026 10:40:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797244813;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=I4kR5vSSmkyVsGpCvv8mOiWoc0neOX4OJXuczqN1EasyNTJY5hiHhzrOl7CbXNjFe
+	 NUph3lT9C6CIWxuZmS2M2qUJHttqsEo+VJmm/sRqRRRdaggtALogeNljXze3f1SVQg
+	 w/q2/fl8quNXkiyBktbmwVilcmHxfD8jP3gKcvuQ9MWWPW6ypxIviWuJkkr/c1z/1O
+	 61IT+J9AOjQVi0UdfciSvajuGW19aaqwmPR2wlXGKQMbE8M2lK70P2dmiMsiwAWt8p
+	 lggHh6rfiAjM8so/7oP7PERz15HwUfoeJOYG2uFKPuRGlwWau1otKJcKltP7ggvQNV
+	 U6g6FVIAqNePQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0CD953B0C;
+	Mon, 14 Dec 2026 10:40:11 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v8] usb: gadget: f_uac1_legacy: fix playback_work and
+ endpoint teardown races
+Date: Mon, 14 Dec 2026 18:40:09 +0800
+Message-ID: <20261214104009.2928-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,774 +90,719 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkD2vZSzxR9r8aFAAA--.48721S2
-X-Coremail-Antispam: 1UD129KBjvAXoWfuFy7Jw1rJw48AFyDXr4ruFg_yoW8uw48Zo
-	WxX3Z8XFW8Gr10q348trZ5GFWkZa1v9FW3tr1rZwn7ZFnIva43Aa4jvw43Zay7Zr13Cr40
-	qr1IqFWxW3WrtF4Un29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYL7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xva
-	j40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
-	x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG
-	64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r
-	1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAq
-	YI8I648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK6IIF6r4DMxAIw28IcxkI7VAKI4
-	8JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xv
-	wVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjx
-	v20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20E
-	Y4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267
-	AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sRR1v33UUUUU==
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUEEWsau3+AJgAGsE
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797244809; l=22648;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=WX/hkCnrEOR5LwpJNAwNj9fvtSk5DkdilIgEZR+Shi8=;
+ b=/BhsippxxTBtiFfd8c14DfqLcJ9MWlvl8gRLTtDmfmm7pP1cTW0jgtDQczIfoSzvMLrFNJI+4
+ QJTOiIO6eldDaeqs0k33RmCUOeXIghSqx6aRyWAsZz2woMmpZP0s3UW
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-usb_gstrings_attach() copies the string tables but retains pointers to
-string data owned by configfs. Removing a string group can therefore free
-data that a later USB string-descriptor request still references.
+From: Bin Luo <luob87709@gmail.com>
 
-Keep configfs string data in fixed-size storage so updating an attribute
-does not replace a pointer already retained by an attached string table.
-Serialize string updates with USB setup, and reset cached string pointers
-and descriptor IDs when bind cleanup completes.
+Even after commit 212960cede37 ("usb: gadget: f_uac1_legacy: fix copy_buf
+lifetime on queue handoff and free"),
+drivers/usb/gadget/function/f_uac1_legacy.c still has several lifecycle,
+locking, and request-leak bugs around playback_work, out_ep, and copy_buf:
 
-The gadget bind callback can run during dynamic UDC reprobe without holding
-gi->lock. Protect the configuration, language, string, and function lists
-with a dedicated bind_lock so bind and configfs list updates cannot race.
-Track whether the gadget is actively bound separately from udc_name. When
-a UDC has been removed dynamically, keep the driver registered and update
-the lists under bind_lock so a later UDC can bind using the updated state.
-When a drop operation finds an active binding, unregister the driver before
-changing bind-visible lists; release bind_lock while unregistering because
-the unbind callback takes that lock.
+1. f_audio_disable() is an empty stub and f_audio_unbind() only frees
+   descriptors without disabling audio->out_ep, draining in-flight OUT
+   requests, or cancelling audio->playback_work.  In f_audio_free(),
+   cancel_work_sync(&audio->playback_work) and the unlocked play_queue /
+   copy_buf cleanup run without first disabling out_ep or waiting for
+   active OUT completions, allowing an in-flight OUT completion to race
+   on audio->copy_buf or re-schedule playback_work after
+   cancel_work_sync() and access the freed f_audio / closed ALSA card.
 
-Reported-by: syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=87802e8946bb3ca6c325
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+2. Queued OUT requests completing with a non-zero status (e.g.
+   -ESHUTDOWN) or failing usb_ep_queue() / f_audio_buffer_alloc() leak
+   req->buf and req (and f_audio_set_alt(alt == 1) ignores
+   usb_ep_enable() errors and leaks requests on failure).
+
+3. In f_audio_set_alt() for alt == 0, audio->copy_buf and
+   audio->play_queue are accessed without holding audio->lock and
+   without disabling out_ep.  Likewise, f_audio_out_ep_complete() reads,
+   copies into, and updates audio->copy_buf outside audio->lock, racing
+   with concurrent f_audio_set_alt() / f_audio_unbind() / f_audio_free()
+   on another CPU.
+
+4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
+   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
+   instead of spin_lock_irqsave()/spin_unlock_irqrestore().
+
+Fix these issues by:
+- Introducing a struct f_audio_req wrapper (recording the creation
+  generation), a dedicated f_audio_out_complete() callback for OUT
+  requests, an out_ep_users counter with a base reference held from
+  f_audio_bind() until f_audio_teardown_out_ep(), and an out_reqs_live
+  counter synchronized with wake_up_var()/wait_var_event().  Holding a
+  base reference on out_ep_users avoids per-packet wake_up_var() calls
+  on the streaming path while ensuring f_audio_unbind()/f_audio_free()
+  wait for concurrent f_audio_set_alt(), f_audio_disable(), and
+  f_audio_out_ep_complete() callers before disabling out_ep, draining
+  out_reqs_live, freeing descriptors, and freeing audio.
+- Pinning out_ep via f_audio_out_ep_get()/f_audio_out_ep_put() across
+  f_audio_set_alt() and f_audio_disable(), disabling out_ep
+  synchronously in f_audio_disable_out_ep(), keeping usb_ep_queue()
+  outside audio->lock (avoiding recursive lock deadlocks on PIO UDCs
+  that give back requests synchronously), setting out_ep_enabled = true
+  and as_alt = 1 under audio->lock only after usb_ep_enable(out_ep)
+  succeeds, protecting audio->as_alt reads in f_audio_get_alt() with
+  audio->lock, and returning -ESHUTDOWN from the setup loop if out_ep is
+  disabled concurrently.
+- Protecting all audio->copy_buf accesses and play_queue insertions
+  with spin_lock_irqsave(&audio->lock, flags) while keeping
+  f_audio_buffer_alloc(), schedule_work(&audio->playback_work) (called
+  before usb_ep_queue() while audio is pinned), and usb_ep_queue()
+  outside audio->lock, avoiding rollover on oversized packets or empty
+  copy_buf, handling concurrent rollover after unlocked allocation, and
+  gating GFP_ATOMIC allocation retries with a 100 ms alloc_backoff
+  window cleared on expiry so a transient allocation failure neither
+  drains the OUT request pool nor suffers 32-bit jiffies wraparound.
+- Disabling out_ep in f_audio_disable(), f_audio_unbind(),
+  f_audio_free(), and f_audio_set_alt(), waiting for out_ep_users == 0
+  and out_reqs_live == 0, cancelling/disabling audio->playback_work, and
+  draining remaining play_queue/copy_buf buffers under audio->lock
+  before gaudio_cleanup() and kfree(audio).
+
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
+using usbip-vudc + vhci_hcd + snd-dummy + g_audio across 32 cycles in
+four suites (repeated alt=1/alt=0/alt=0, alt=0 + immediate unload,
+disconnect/unload while out_ep active, and live ISO OUT streaming +
+buffer rollover + disconnect/unload), all passing with 0 KASAN,
+0 ODEBUG, and 0 Lockdep warnings.
+
+Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
+Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- drivers/usb/gadget/configfs.c       |  243 +++++++++++++++++++++++++++--------
- include/linux/usb/gadget_configfs.h |   54 ++++++--
- 2 files changed, 230 insertions(+), 67 deletions(-)
+Changes in v8:
+- Remove the v7 deferred usb_ep_disable() mechanism (out_ep_submitting /
+  out_ep_disable_pending) and always disable out_ep synchronously in
+  f_audio_disable_out_ep(), eliminating the race between deferred
+  usb_ep_disable() and a subsequent f_audio_set_alt(alt == 1) or
+  reset_config(), and removing the extra per-packet lock round-trip.
+- Hold a base reference (1) on audio->out_ep_users from f_audio_bind()
+  until f_audio_teardown_out_ep() so streaming completions transition
+  >=1 -> >=2 -> >=1 without calling wake_up_var() on every packet.
+- Guard alloc_retry_jiffies with a bool alloc_backoff flag cleared once
+  the 100 ms backoff expires, preventing 32-bit jiffies wraparound.
 
-v2:
-- Serialize bind callbacks with configfs updates to bind-visible lists.
-- Preserve automatic UDC rebinding when configfs entries are removed while
-  the gadget is already unbound after dynamic UDC removal.
-- Keep string backing storage stable for in-place updates.
+Changes in v7:
+- Drop audio->lock before calling usb_ep_queue() to avoid recursive
+  deadlocks on synchronous PIO UDCs (e.g. at91_udc, net2280).
+- Pin out_ep/descriptors/audio with out_ep_users across f_audio_set_alt()
+  and f_audio_disable() and remove the unlocked audio->out_ep read at
+  the top of f_audio_set_alt().
+- Call schedule_work(&audio->playback_work) before usb_ep_queue() in
+  f_audio_out_ep_complete() and add allocation-failure backoff.
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -49,6 +49,8 @@
+Changes in v6:
+- Clear audio->out_ep = NULL atomically under audio->lock before
+  disabling/waiting in teardown, skip rollover on oversized packets or
+  empty copy_buf, handle concurrent rollover after unlocked allocation,
+  and return -ESHUTDOWN on concurrent disable in f_audio_set_alt().
+
+Changes in v5:
+- Rebase onto gregkh/usb.git usb-next (above ba4bbac98e65 and
+  212960cede37) preserving bound_here on f_audio_bind() failure.
+
+Changes in v2-v4:
+- Track live OUT requests via struct f_audio_req and out_reqs_live with
+  wake_up_var()/wait_var_event(), protect copy_buf/play_queue/as_alt
+  under audio->lock, track per-request generation, and cancel/disable
+  playback_work before cleanup and free.
+
+ drivers/usb/gadget/function/f_uac1_legacy.c | 439 +++++++++++++++++---
+ 1 file changed, 374 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
+index a376d3c5e949..76a0ac72e117 100644
+--- a/drivers/usb/gadget/function/f_uac1_legacy.c
++++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+@@ -11,6 +11,8 @@
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/atomic.h>
++#include <linux/jiffies.h>
++#include <linux/wait_bit.h>
  
- 	struct usb_composite_driver composite;
- 	struct usb_composite_dev cdev;
-+	/* Serialize bind callbacks with configfs updates to their lists. */
-+	struct mutex bind_lock;
- 	bool use_os_desc;
- 	char b_vendor_code;
- 	char qw_sign[OS_STRING_QW_SIGN_LEN];
-@@ -59,6 +61,8 @@
+ #include "u_uac1_legacy.h"
  
- 	spinlock_t spinlock;
- 	bool unbind;
-+	/* Protected by bind_lock and kept set through unbind cleanup. */
-+	bool bound;
- };
+@@ -271,6 +273,15 @@ static void f_audio_buffer_free(struct f_audio_buf *audio_buf)
+ }
+ /*-------------------------------------------------------------------------*/
  
- static inline struct gadget_info *to_gadget_info(struct config_item *item)
-@@ -68,6 +72,7 @@
- 
- struct config_usb_cfg {
- 	struct config_group group;
-+	struct gadget_info *gi;
- 	struct config_group strings_group;
- 	struct list_head string_list;
- 	struct usb_configuration c;
-@@ -75,6 +80,8 @@
- 	struct usb_gadget_strings *gstrings[MAX_USB_STRING_LANGS + 1];
- };
- 
-+#define USB_MAX_STRING_WITH_NULL_LEN	(USB_MAX_STRING_LEN + 1)
++struct f_audio;
 +
- static inline struct config_usb_cfg *to_config_usb_cfg(struct config_item *item)
++struct f_audio_req {
++	struct f_audio *audio;
++	struct usb_ep *ep;
++	struct usb_request *req;
++	unsigned int gen;
++};
++
+ struct f_audio {
+ 	struct gaudio			card;
+ 
+@@ -281,6 +292,13 @@ struct f_audio {
+ 	struct usb_ep			*out_ep;
+ 
+ 	spinlock_t			lock;
++	bool				out_ep_enabled;
++	bool				out_ep_tearing_down;
++	bool				alloc_backoff;
++	unsigned int			out_ep_gen;
++	unsigned long			alloc_retry_jiffies;
++	atomic_t			out_ep_users;
++	atomic_t			out_reqs_live;
+ 	struct f_audio_buf *copy_buf;
+ 	struct work_struct playback_work;
+ 	struct list_head play_queue;
+@@ -318,12 +336,118 @@ static void f_audio_playback_work(struct work_struct *data)
+ 	f_audio_buffer_free(play_buf);
+ }
+ 
+-static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++static void f_audio_req_free(struct f_audio_req *areq)
  {
- 	return container_of(to_config_group(item), struct config_usb_cfg,
-@@ -89,11 +96,13 @@
- struct gadget_language {
- 	struct usb_gadget_strings stringtab_dev;
- 	struct usb_string strings[USB_GADGET_FIRST_AVAIL_IDX];
--	char *manufacturer;
--	char *product;
--	char *serialnumber;
-+	/* Keep the backing storage stable while USB string tables reference it. */
-+	char manufacturer[USB_MAX_STRING_WITH_NULL_LEN];
-+	char product[USB_MAX_STRING_WITH_NULL_LEN];
-+	char serialnumber[USB_MAX_STRING_WITH_NULL_LEN];
- 
- 	struct config_group group;
-+	struct gadget_info *gi;
- 	struct list_head list;
- 	struct list_head gadget_strings;
- 	unsigned int nstrings;
-@@ -102,19 +111,19 @@
- struct gadget_config_name {
- 	struct usb_gadget_strings stringtab_dev;
- 	struct usb_string strings;
--	char *configuration;
-+	/* Keep the backing storage stable while USB string tables reference it. */
-+	char configuration[USB_MAX_STRING_WITH_NULL_LEN];
- 
- 	struct config_group group;
-+	struct gadget_info *gi;
- 	struct list_head list;
- };
- 
--#define USB_MAX_STRING_WITH_NULL_LEN	(USB_MAX_STRING_LEN+1)
--
--static int usb_string_copy(const char *s, char **s_copy)
-+static int usb_string_copy(const char *s, char *s_copy,
-+			   struct gadget_info *gi)
- {
- 	int ret;
--	char *str;
--	char *copy = *s_copy;
+-	struct f_audio *audio = req->context;
++	atomic_t *live = &areq->audio->out_reqs_live;
++
++	kfree(areq->req->buf);
++	usb_ep_free_request(areq->ep, areq->req);
++	kfree(areq);
++	if (atomic_dec_and_test(live))
++		wake_up_var(live);
++}
++
++static struct usb_ep *f_audio_out_ep_get(struct f_audio *audio)
++{
++	struct usb_ep *out_ep = NULL;
 +	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_tearing_down && audio->out_ep) {
++		atomic_inc(&audio->out_ep_users);
++		out_ep = audio->out_ep;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	return out_ep;
++}
++
++static void f_audio_out_ep_put(struct f_audio *audio)
++{
++	atomic_t *users = &audio->out_ep_users;
++
++	if (atomic_dec_and_test(users))
++		wake_up_var(users);
++}
++
++static void f_audio_disable_out_ep(struct f_audio *audio,
++				   struct usb_ep *out_ep)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	usb_ep_disable(out_ep);
++}
++
++static void f_audio_teardown_out_ep(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++	bool drop_base = false;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	if (!audio->out_ep_tearing_down && audio->out_ep) {
++		audio->out_ep_tearing_down = true;
++		drop_base = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (drop_base)
++		f_audio_out_ep_put(audio);
++
++	wait_var_event(&audio->out_ep_users,
++		       atomic_read(&audio->out_ep_users) == 0);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	out_ep = audio->out_ep;
++	audio->out_ep = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (out_ep)
++		usb_ep_disable(out_ep);
++	wait_var_event(&audio->out_reqs_live,
++		       atomic_read(&audio->out_reqs_live) == 0);
++}
++
++static void f_audio_free_playback_buffers(struct f_audio *audio)
++{
++	struct f_audio_buf *play_buf, *tmp;
++	struct f_audio_buf *copy_buf;
++	unsigned long flags;
++	LIST_HEAD(to_free);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	list_splice_init(&audio->play_queue, &to_free);
++	copy_buf = audio->copy_buf;
++	audio->copy_buf = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
++		list_del(&play_buf->list);
++		f_audio_buffer_free(play_buf);
++	}
++	if (copy_buf)
++		f_audio_buffer_free(copy_buf);
++}
++
++static void f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++	struct f_audio *audio = areq->audio;
+ 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
+-	struct f_audio_buf *copy_buf = audio->copy_buf;
++	struct f_audio_buf *copy_buf;
++	struct f_audio_buf *new_buf = NULL;
+ 	struct f_uac1_legacy_opts *opts;
++	unsigned long flags;
++	bool schedule_playback = false;
+ 	int audio_buf_size;
+ 	int err;
  
- 	ret = strlen(s);
- 	if (ret > USB_MAX_STRING_LEN)
-@@ -122,17 +131,11 @@
- 	if (ret < 1)
- 		return -EINVAL;
+@@ -331,43 +455,126 @@ static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
+ 			    func_inst);
+ 	audio_buf_size = opts->audio_buf_size;
  
--	if (copy) {
--		str = copy;
--	} else {
--		str = kzalloc(USB_MAX_STRING_WITH_NULL_LEN, GFP_KERNEL);
--		if (!str)
+-	if (!copy_buf)
+-		return -EINVAL;
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		goto drop_req;
++	}
+ 
++	if (req->actual > audio_buf_size)
++		goto requeue_locked;
++
++	copy_buf = audio->copy_buf;
+ 	/* Copy buffer is full, add it to the play_queue */
+-	if (audio_buf_size - copy_buf->actual < req->actual) {
+-		spin_lock_irq(&audio->lock);
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual) {
+ 		list_add_tail(&copy_buf->list, &audio->play_queue);
+ 		audio->copy_buf = NULL;
+-		spin_unlock_irq(&audio->lock);
++		copy_buf = NULL;
++		schedule_playback = true;
++	}
++
++	if (copy_buf) {
++		if (req->actual <= audio_buf_size - copy_buf->actual) {
++			memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++			       req->actual);
++			copy_buf->actual += req->actual;
++		}
++		goto requeue_locked;
++	}
++
++	if (audio->alloc_backoff) {
++		if (time_before(jiffies, audio->alloc_retry_jiffies))
++			goto requeue_locked;
++		audio->alloc_backoff = false;
++	}
++
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback) {
+ 		schedule_work(&audio->playback_work);
+-		copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-		if (IS_ERR(copy_buf))
 -			return -ENOMEM;
--	}
--	memcpy(str, s, ret + 1);
--	if (str[ret - 1] == '\n')
--		str[ret - 1] = '\0';
--	*s_copy = str;
-+	spin_lock_irqsave(&gi->spinlock, flags);
-+	memcpy(s_copy, s, ret + 1);
-+	if (s_copy[ret - 1] == '\n')
-+		s_copy[ret - 1] = '\0';
-+	spin_unlock_irqrestore(&gi->spinlock, flags);
- 	return 0;
- }
- 
-@@ -268,6 +271,20 @@
- 	return 0;
- }
- 
-+static void configfs_unbind_gadget(struct gadget_info *gi)
-+{
-+	lockdep_assert_held(&gi->lock);
-+
-+	/* Return with bind_lock held so callers can update bind-visible state. */
-+	mutex_lock(&gi->bind_lock);
-+	if (gi->bound) {
-+		/* The unbind callback takes bind_lock, so drop it around unregister. */
-+		mutex_unlock(&gi->bind_lock);
-+		unregister_gadget(gi);
-+		mutex_lock(&gi->bind_lock);
++		schedule_playback = false;
 +	}
++
++	new_buf = f_audio_buffer_alloc(audio_buf_size);
++	if (IS_ERR(new_buf))
++		new_buf = NULL;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		if (new_buf)
++			f_audio_buffer_free(new_buf);
++		goto drop_req;
++	}
++
++	if (!new_buf) {
++		audio->alloc_retry_jiffies = jiffies + msecs_to_jiffies(100);
++		audio->alloc_backoff = true;
++	} else {
++		audio->alloc_backoff = false;
+ 	}
+ 
+-	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+-	copy_buf->actual += req->actual;
+-	audio->copy_buf = copy_buf;
++	copy_buf = audio->copy_buf;
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual && new_buf) {
++		list_add_tail(&copy_buf->list, &audio->play_queue);
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++		schedule_playback = true;
++	} else if (new_buf && !copy_buf) {
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++	}
++	copy_buf = audio->copy_buf;
++	if (copy_buf && req->actual <= audio_buf_size - copy_buf->actual) {
++		memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++		       req->actual);
++		copy_buf->actual += req->actual;
++	}
++
++requeue_locked:
++	atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback)
++		schedule_work(&audio->playback_work);
++	if (new_buf)
++		f_audio_buffer_free(new_buf);
+ 
+ 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
+-	if (err)
++	if (err) {
+ 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
++		f_audio_req_free(areq);
++	}
++	f_audio_out_ep_put(audio);
++	return;
+ 
+-	return 0;
++drop_req:
++	f_audio_req_free(areq);
 +}
 +
- static ssize_t gadget_dev_desc_UDC_store(struct config_item *item,
- 		const char *page, size_t len)
++static void f_audio_out_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
+ 
++	switch (req->status) {
++	case 0:
++		f_audio_out_ep_complete(ep, req);
++		break;
++	default:
++		f_audio_req_free(areq);
++		break;
++	}
+ }
+ 
+ static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
  {
-@@ -418,7 +435,6 @@
- 	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
+ 	struct f_audio *audio = req->context;
+-	struct usb_ep *out_ep = audio->out_ep;
  
- 	WARN_ON(!list_empty(&cfg->c.functions));
--	list_del(&cfg->c.list);
- 	kfree(cfg->c.label);
- 	kfree(cfg);
- }
-@@ -437,13 +453,14 @@
- 	int ret;
- 
- 	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
- 	/*
- 	 * Make sure this function is from within our _this_ gadget and not
- 	 * from another gadget or a random directory.
- 	 * Also a function instance can only be linked once.
- 	 */
- 
--	if (gi->composite.gadget_driver.udc_name) {
-+	if (gi->bound) {
- 		ret = -EINVAL;
- 		goto out;
- 	}
-@@ -476,6 +493,7 @@
- 	list_add_tail(&f->list, &cfg->func_list);
- 	ret = 0;
- out:
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- 	return ret;
- }
-@@ -492,24 +510,22 @@
- 	struct usb_function *f;
- 
- 	/*
--	 * ideally I would like to forbid to unlink functions while a gadget is
--	 * bound to an UDC. Since this isn't possible at the moment, we simply
--	 * force an unbind, the function is available here and then we can
--	 * remove the function.
-+	 * If the gadget is bound, unbind it before removing the function. If a
-+	 * UDC was removed dynamically, keep the driver registered so it can bind
-+	 * again with the updated function list.
- 	 */
- 	mutex_lock(&gi->lock);
--	if (gi->composite.gadget_driver.udc_name)
--		unregister_gadget(gi);
--	WARN_ON(gi->composite.gadget_driver.udc_name);
--
-+	configfs_unbind_gadget(gi);
- 	list_for_each_entry(f, &cfg->func_list, list) {
- 		if (f->fi == fi) {
- 			list_del(&f->list);
-+			mutex_unlock(&gi->bind_lock);
- 			usb_put_function(f);
- 			mutex_unlock(&gi->lock);
- 			return;
+ 	switch (req->status) {
+ 	case 0:
+-		if (ep == out_ep) {
+-			f_audio_out_ep_complete(ep, req);
+-		} else if (audio->set_con) {
++		if (audio->set_con) {
+ 			struct usb_audio_control *con = audio->set_con;
+ 			u8 type = con->type;
+ 			u32 data;
+@@ -603,7 +810,7 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ {
+ 	struct f_audio		*audio = func_to_audio(f);
+ 	struct usb_composite_dev *cdev = f->config->cdev;
+-	struct usb_ep *out_ep = audio->out_ep;
++	struct usb_ep *out_ep;
+ 	struct usb_request *req;
+ 	struct f_uac1_legacy_opts *opts;
+ 	int req_buf_size, req_count, audio_buf_size;
+@@ -630,54 +837,134 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
  		}
- 	}
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- 	WARN(1, "Unable to locate function to unbind\n");
- }
-@@ -643,7 +659,9 @@
- 	gi = container_of(group, struct gadget_info, functions_group);
- 
- 	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
- 	list_add_tail(&fi->cfs_list, &gi->available_func);
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- 	return &fi->group;
- }
-@@ -658,7 +676,9 @@
- 	gi = container_of(group, struct gadget_info, functions_group);
- 
- 	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
- 	list_del(&fi->cfs_list);
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- 	config_item_put(item);
- }
-@@ -684,9 +704,6 @@
- {
- 	struct gadget_config_name *cn = to_gadget_config_name(item);
- 
--	kfree(cn->configuration);
--
--	list_del(&cn->list);
- 	kfree(cn);
- }
- 
-@@ -730,6 +747,7 @@
- 	cfg = kzalloc_obj(*cfg);
- 	if (!cfg)
- 		return ERR_PTR(-ENOMEM);
-+	cfg->gi = gi;
- 	cfg->c.label = kstrdup(buf, GFP_KERNEL);
- 	if (!cfg->c.label) {
- 		ret = -ENOMEM;
-@@ -740,19 +758,35 @@
- 	cfg->c.bmAttributes = USB_CONFIG_ATT_ONE;
- 	INIT_LIST_HEAD(&cfg->string_list);
- 	INIT_LIST_HEAD(&cfg->func_list);
-+	INIT_LIST_HEAD(&cfg->c.functions);
+ 		return 0;
+ 	} else if (intf == audio->as_intf) {
++		unsigned long flags;
 +
-+	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
-+	if (gi->bound) {
-+		ret = -EBUSY;
-+		goto err_bind_unlock;
++		out_ep = f_audio_out_ep_get(audio);
++		if (!out_ep)
++			return -ENODEV;
++
+ 		if (alt == 1) {
++			struct f_audio_buf *copy_buf;
++			bool schedule_playback = false;
++			unsigned int gen;
++
++			f_audio_disable_out_ep(audio, out_ep);
++
+ 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
+ 			if (err)
+-				return err;
++				goto out_put_ep;
+ 
+-			usb_ep_enable(out_ep);
+-			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-			if (IS_ERR(audio->copy_buf)) {
+-				audio->copy_buf = NULL;
+-				return -ENOMEM;
++			copy_buf = f_audio_buffer_alloc(audio_buf_size);
++			if (IS_ERR(copy_buf)) {
++				err = PTR_ERR(copy_buf);
++				goto out_put_ep;
+ 			}
+ 
++			err = usb_ep_enable(out_ep);
++			if (err) {
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (audio->out_ep_tearing_down) {
++				spin_unlock_irqrestore(&audio->lock, flags);
++				usb_ep_disable(out_ep);
++				f_audio_buffer_free(copy_buf);
++				err = -ENODEV;
++				goto out_put_ep;
++			}
++			if (audio->copy_buf) {
++				list_add_tail(&audio->copy_buf->list,
++					      &audio->play_queue);
++				schedule_playback = true;
++			}
++			audio->copy_buf = copy_buf;
++			audio->out_ep_enabled = true;
++			audio->alloc_backoff = false;
++			audio->as_alt = 1;
++			gen = ++audio->out_ep_gen;
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (schedule_playback)
++				schedule_work(&audio->playback_work);
++
+ 			/*
+ 			 * allocate a bunch of read buffers
+ 			 * and queue them all at once.
+ 			 */
+ 			for (i = 0; i < req_count && err == 0; i++) {
++				struct f_audio_req *areq;
++
+ 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
+-				if (req) {
+-					req->buf = kzalloc(req_buf_size,
+-							GFP_ATOMIC);
+-					if (req->buf) {
+-						req->length = req_buf_size;
+-						req->context = audio;
+-						req->complete =
+-							f_audio_complete;
+-						err = usb_ep_queue(out_ep,
+-							req, GFP_ATOMIC);
+-						if (err)
+-							ERROR(cdev,
+-							"%s queue req: %d\n",
+-							out_ep->name, err);
+-					} else
+-						err = -ENOMEM;
+-				} else
++				if (!req) {
++					err = -ENOMEM;
++					break;
++				}
++				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
++				if (!req->buf) {
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq = kzalloc_obj(*areq, GFP_ATOMIC);
++				if (!areq) {
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
+ 					err = -ENOMEM;
++					break;
++				}
++				areq->audio = audio;
++				areq->ep = out_ep;
++				areq->req = req;
++				areq->gen = gen;
++				req->length = req_buf_size;
++				req->context = areq;
++				req->complete = f_audio_out_complete;
++
++				spin_lock_irqsave(&audio->lock, flags);
++				if (!audio->out_ep_enabled ||
++				    audio->out_ep_gen != gen) {
++					spin_unlock_irqrestore(&audio->lock,
++							       flags);
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					kfree(areq);
++					err = -ESHUTDOWN;
++					break;
++				}
++				atomic_inc(&audio->out_reqs_live);
++				spin_unlock_irqrestore(&audio->lock, flags);
++
++				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
++				if (err) {
++					ERROR(cdev, "%s queue req: %d\n",
++					      out_ep->name, err);
++					f_audio_req_free(areq);
++					break;
++				}
+ 			}
+ 
++			if (err)
++				f_audio_disable_out_ep(audio, out_ep);
+ 		} else {
+-			struct f_audio_buf *copy_buf = audio->copy_buf;
+-			if (copy_buf) {
++			struct f_audio_buf *copy_buf;
++
++			f_audio_disable_out_ep(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			copy_buf = audio->copy_buf;
++			audio->copy_buf = NULL;
++			if (copy_buf)
+ 				list_add_tail(&copy_buf->list,
+-						&audio->play_queue);
+-				audio->copy_buf = NULL;
++					      &audio->play_queue);
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (copy_buf)
+ 				schedule_work(&audio->playback_work);
+-			}
+ 		}
+-		audio->as_alt = alt;
++out_put_ep:
++		f_audio_out_ep_put(audio);
+ 	}
+ 
+ 	return err;
+@@ -690,18 +977,33 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
+ 
+ 	if (intf == audio->ac_intf)
+ 		return audio->ac_alt;
+-	else if (intf == audio->as_intf)
+-		return audio->as_alt;
+-	else
+-		ERROR(cdev, "%s:%d Invalid Interface %d!\n",
+-		      __func__, __LINE__, intf);
++	if (intf == audio->as_intf) {
++		unsigned long flags;
++		u8 alt;
++
++		spin_lock_irqsave(&audio->lock, flags);
++		alt = audio->as_alt;
++		spin_unlock_irqrestore(&audio->lock, flags);
++		return alt;
 +	}
++
++	ERROR(cdev, "%s:%d Invalid Interface %d!\n",
++	      __func__, __LINE__, intf);
  
- 	config_group_init_type_name(&cfg->group, name,
- 				&gadget_config_type);
--
- 	config_group_init_type_name(&cfg->strings_group, "strings",
- 			&gadget_config_name_strings_type);
- 	configfs_add_default_group(&cfg->strings_group, &cfg->group);
+ 	return -EINVAL;
+ }
  
- 	ret = usb_add_config_only(&gi->cdev, &cfg->c);
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
- 	if (ret)
--		goto err;
-+		goto err_item;
- 
- 	return &cfg->group;
-+err_item:
-+	config_item_put(&cfg->group.cg_item);
-+	return ERR_PTR(ret);
-+err_bind_unlock:
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
-+	goto err;
- err:
- 	kfree(cfg->c.label);
- 	kfree(cfg);
-@@ -763,6 +797,16 @@
- 		struct config_group *group,
- 		struct config_item *item)
+ static void f_audio_disable(struct usb_function *f)
  {
-+	struct gadget_info *gi = container_of(group, struct gadget_info,
-+						      configs_group);
-+	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
+-	return;
++	struct f_audio *audio = func_to_audio(f);
++	struct usb_ep *out_ep;
 +
-+	mutex_lock(&gi->lock);
-+	configfs_unbind_gadget(gi);
-+	list_del(&cfg->c.list);
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
++	out_ep = f_audio_out_ep_get(audio);
++	if (!out_ep)
++		return;
 +
- 	config_item_put(item);
++	f_audio_disable_out_ep(audio, out_ep);
++	f_audio_out_ep_put(audio);
  }
  
-@@ -791,11 +835,6 @@
- {
- 	struct gadget_language *gs = to_gadget_language(item);
- 
--	kfree(gs->manufacturer);
--	kfree(gs->product);
--	kfree(gs->serialnumber);
--
--	list_del(&gs->list);
- 	kfree(gs);
- }
- 
-@@ -805,38 +844,54 @@
- 
- static ssize_t gadget_string_id_show(struct config_item *item, char *page)
- {
-+	struct gadget_language *language = to_gadget_language(item->ci_parent);
- 	struct gadget_string *string = to_gadget_string(item);
- 	int ret;
- 
-+	mutex_lock(&language->gi->lock);
- 	ret = sprintf(page, "%u\n", string->usb_string.id);
-+	mutex_unlock(&language->gi->lock);
- 	return ret;
- }
+ /*-------------------------------------------------------------------------*/
+@@ -792,9 +1094,15 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 					NULL);
+ 	if (status)
+ 		goto fail;
 +
- CONFIGFS_ATTR_RO(gadget_string_, id);
- 
- static ssize_t gadget_string_s_show(struct config_item *item, char *page)
- {
-+	struct gadget_language *language = to_gadget_language(item->ci_parent);
- 	struct gadget_string *string = to_gadget_string(item);
- 	int ret;
- 
-+	mutex_lock(&language->gi->lock);
- 	ret = sysfs_emit(page, "%s\n", string->string);
-+	mutex_unlock(&language->gi->lock);
- 	return ret;
- }
- 
- static ssize_t gadget_string_s_store(struct config_item *item, const char *page,
- 				     size_t len)
- {
-+	struct gadget_language *language = to_gadget_language(item->ci_parent);
- 	struct gadget_string *string = to_gadget_string(item);
-+	unsigned long flags;
- 	int size = min(sizeof(string->string), len + 1);
- 	ssize_t cpy_len;
- 
- 	if (len > USB_MAX_STRING_LEN)
- 		return -EINVAL;
- 
-+	mutex_lock(&language->gi->lock);
-+	mutex_lock(&language->gi->bind_lock);
-+	spin_lock_irqsave(&language->gi->spinlock, flags);
- 	cpy_len = strscpy(string->string, page, size);
- 	if (cpy_len > 0 && string->string[cpy_len - 1] == '\n')
- 		string->string[cpy_len - 1] = 0;
-+	spin_unlock_irqrestore(&language->gi->spinlock, flags);
-+	mutex_unlock(&language->gi->bind_lock);
-+	mutex_unlock(&language->gi->lock);
- 	return len;
- }
-+
- CONFIGFS_ATTR(gadget_string_, s);
- 
- static struct configfs_attribute *gadget_string_attrs[] = {
-@@ -874,11 +929,15 @@
- 	if (!string)
- 		return ERR_PTR(-ENOMEM);
- 
--	string->usb_string.id = language->nstrings++;
- 	string->usb_string.s = string->string;
--	list_add_tail(&string->list, &language->gadget_strings);
- 
-+	mutex_lock(&language->gi->lock);
-+	mutex_lock(&language->gi->bind_lock);
- 	config_item_init_type_name(&string->item, name, &gadget_string_type);
-+	string->usb_string.id = language->nstrings++;
-+	list_add_tail(&string->list, &language->gadget_strings);
-+	mutex_unlock(&language->gi->bind_lock);
-+	mutex_unlock(&language->gi->lock);
- 
- 	return &string->item;
- }
-@@ -893,12 +952,18 @@
- 	language = to_gadget_language(&group->cg_item);
- 	string = to_gadget_string(item);
- 
-+	mutex_lock(&language->gi->lock);
-+	configfs_unbind_gadget(language->gi);
- 	list_del(&string->list);
- 	language->nstrings--;
- 
- 	/* Reset the ids for the language's strings to guarantee a continuous set */
- 	list_for_each_entry(string, &language->gadget_strings, list)
- 		string->usb_string.id = i++;
-+	mutex_unlock(&language->gi->bind_lock);
-+	mutex_unlock(&language->gi->lock);
-+
-+	config_item_put(item);
- }
- 
- static const struct configfs_group_operations gadget_language_langid_group_ops = {
-@@ -929,26 +994,33 @@
- 	ret = check_user_usb_string(name, &new->stringtab_dev);
- 	if (ret)
- 		goto err;
--	config_group_init_type_name(&new->group, name,
--				    &gadget_language_type);
- 
- 	gi = container_of(group, struct gadget_info, strings_group);
-+	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
- 	ret = -EEXIST;
- 	list_for_each_entry(gs, &gi->string_list, list) {
- 		if (gs->stringtab_dev.language == new->stringtab_dev.language)
--			goto err;
-+			goto err_unlock;
- 		langs++;
- 	}
- 	ret = -EOVERFLOW;
- 	if (langs >= MAX_USB_STRING_LANGS)
--		goto err;
-+		goto err_unlock;
- 
--	list_add_tail(&new->list, &gi->string_list);
-+	config_group_init_type_name(&new->group, name,
-+				    &gadget_language_type);
-+	new->gi = gi;
- 	INIT_LIST_HEAD(&new->gadget_strings);
--
--	/* We have the default manufacturer, product and serialnumber strings */
- 	new->nstrings = 3;
-+	list_add_tail(&new->list, &gi->string_list);
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
-+
- 	return &new->group;
-+err_unlock:
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
- err:
- 	kfree(new);
- 	return ERR_PTR(ret);
-@@ -957,6 +1029,16 @@
- static void gadget_language_drop(struct config_group *group,
- 				 struct config_item *item)
- {
-+	struct gadget_info *gi = container_of(group, struct gadget_info,
-+					      strings_group);
-+	struct gadget_language *language = to_gadget_language(item);
-+
-+	mutex_lock(&gi->lock);
-+	configfs_unbind_gadget(gi);
-+	list_del(&language->list);
-+	mutex_unlock(&gi->bind_lock);
-+	mutex_unlock(&gi->lock);
-+
- 	config_item_put(item);
- }
- 
-@@ -1228,6 +1310,7 @@
- 	int ret;
- 
- 	mutex_lock(&gi->lock);
-+	mutex_lock(&gi->bind_lock);
- 	list_for_each_entry(iter, &cdev->configs, list) {
- 		if (iter != &c_target->c)
- 			continue;
-@@ -1248,6 +1331,7 @@
- 	ret = 0;
- 
- out:
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- 	return ret;
- }
-@@ -1259,10 +1343,9 @@
- 	struct usb_composite_dev *cdev = &gi->cdev;
- 
- 	mutex_lock(&gi->lock);
--	if (gi->composite.gadget_driver.udc_name)
--		unregister_gadget(gi);
-+	configfs_unbind_gadget(gi);
- 	cdev->os_desc_config = NULL;
--	WARN_ON(gi->composite.gadget_driver.udc_name);
-+	mutex_unlock(&gi->bind_lock);
- 	mutex_unlock(&gi->lock);
- }
- 
-@@ -1585,6 +1668,8 @@
- {
- 	struct usb_configuration	*c;
- 
-+	lockdep_assert_held(&gi->bind_lock);
-+
- 	list_for_each_entry(c, &gi->cdev.configs, list) {
- 		struct usb_function *f, *tmp;
- 		struct config_usb_cfg *cfg;
-@@ -1623,6 +1708,8 @@
- 	int nstrings = -1;
- 	unsigned int j;
- 
-+	lockdep_assert_held(&gi->bind_lock);
-+
- 	list_for_each(iter, &gi->string_list)
- 		nlangs++;
- 
-@@ -1683,6 +1770,25 @@
- 	return us;
- }
- 
-+static void configfs_reset_device_string_ids(struct gadget_info *gi)
-+{
-+	gi->cdev.usb_strings = NULL;
-+	gi->cdev.desc.iManufacturer = 0;
-+	gi->cdev.desc.iProduct = 0;
-+	gi->cdev.desc.iSerialNumber = 0;
-+}
-+
-+static void configfs_reset_string_ids(struct gadget_info *gi)
-+{
-+	struct usb_configuration *config;
-+
-+	lockdep_assert_held(&gi->bind_lock);
-+
-+	configfs_reset_device_string_ids(gi);
-+	list_for_each_entry(config, &gi->cdev.configs, list)
-+		config->iConfiguration = 0;
-+}
-+
- static int configfs_composite_bind(struct usb_gadget *gadget,
- 		struct usb_gadget_driver *gdriver)
- {
-@@ -1694,14 +1800,25 @@
- 	struct usb_string		*s;
- 	unsigned			i;
- 	int				ret;
-+	unsigned long			flags;
- 
--	/* the gi->lock is hold by the caller */
-+	mutex_lock(&gi->bind_lock);
-+	lockdep_assert_held(&gi->bind_lock);
-+	configfs_reset_string_ids(gi);
-+	spin_lock_irqsave(&gi->spinlock, flags);
- 	gi->unbind = 0;
-+	spin_unlock_irqrestore(&gi->spinlock, flags);
-+	gi->bound = false;
- 	cdev->gadget = gadget;
- 	set_gadget_data(gadget, cdev);
- 	ret = composite_dev_prepare(composite, cdev);
--	if (ret)
-+	if (ret) {
-+		spin_lock_irqsave(&gi->spinlock, flags);
-+		gi->unbind = 1;
-+		spin_unlock_irqrestore(&gi->spinlock, flags);
-+		mutex_unlock(&gi->bind_lock);
- 		return ret;
-+	}
- 	/* and now the gadget bind */
- 	ret = -EINVAL;
- 
-@@ -1819,12 +1936,19 @@
- 	}
- 
- 	usb_ep_autoconfig_reset(cdev->gadget);
-+	gi->bound = true;
-+	mutex_unlock(&gi->bind_lock);
++	audio->out_ep_tearing_down = false;
++	atomic_set(&audio->out_ep_users, 1);
  	return 0;
  
- err_purge_funcs:
- 	purge_configs_funcs(gi);
- err_comp_cleanup:
- 	composite_dev_cleanup(cdev);
-+	configfs_reset_string_ids(gi);
-+	spin_lock_irqsave(&gi->spinlock, flags);
-+	gi->unbind = 1;
-+	spin_unlock_irqrestore(&gi->spinlock, flags);
-+	mutex_unlock(&gi->bind_lock);
- 	return ret;
- }
- 
-@@ -1832,12 +1956,13 @@
+ fail:
++	audio->out_ep = NULL;
++	audio->out_ep_tearing_down = false;
++	atomic_set(&audio->out_ep_users, 0);
+ 	/* Only tear down the ALSA devices if this bind opened them; the */
+ 	if (bound_here) {
+ 		gaudio_cleanup(&audio->card);
+@@ -952,16 +1260,10 @@ static void f_audio_free(struct usb_function *f)
  {
- 	struct usb_composite_dev	*cdev;
- 	struct gadget_info		*gi;
-+	struct usb_configuration	*config;
- 	unsigned long flags;
- 
--	/* the gi->lock is hold by the caller */
+ 	struct f_audio *audio = func_to_audio(f);
+ 	struct f_uac1_legacy_opts *opts;
+-	struct f_audio_buf *buf, *tmp;
 -
- 	cdev = get_gadget_data(gadget);
- 	gi = container_of(cdev, struct gadget_info, cdev);
-+	mutex_lock(&gi->bind_lock);
-+	lockdep_assert_held(&gi->bind_lock);
- 	spin_lock_irqsave(&gi->spinlock, flags);
- 	gi->unbind = 1;
- 	spin_unlock_irqrestore(&gi->spinlock, flags);
-@@ -1846,13 +1971,18 @@
- 	otg_desc[0] = NULL;
- 	purge_configs_funcs(gi);
- 	composite_dev_cleanup(cdev);
-+	configfs_reset_device_string_ids(gi);
- 	usb_ep_autoconfig_reset(cdev->gadget);
- 	spin_lock_irqsave(&gi->spinlock, flags);
- 	cdev->gadget = NULL;
- 	cdev->deactivations = 0;
- 	gadget->deactivated = false;
-+	list_for_each_entry(config, &gi->cdev.configs, list)
-+		config->iConfiguration = 0;
-+	gi->bound = false;
- 	set_gadget_data(gadget, NULL);
- 	spin_unlock_irqrestore(&gi->spinlock, flags);
-+	mutex_unlock(&gi->bind_lock);
+-	cancel_work_sync(&audio->playback_work);
+-	list_for_each_entry_safe(buf, tmp, &audio->play_queue, list) {
+-		list_del(&buf->list);
+-		f_audio_buffer_free(buf);
+-	}
+-	if (audio->copy_buf)
+-		f_audio_buffer_free(audio->copy_buf);
+ 
++	f_audio_teardown_out_ep(audio);
++	disable_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	gaudio_cleanup(&audio->card);
+ 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
+ 	kfree(audio);
+@@ -972,6 +1274,11 @@ static void f_audio_free(struct usb_function *f)
+ 
+ static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
++	struct f_audio *audio = func_to_audio(f);
++
++	f_audio_teardown_out_ep(audio);
++	cancel_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	usb_free_all_descriptors(f);
  }
  
- static int configfs_composite_setup(struct usb_gadget *gadget,
-@@ -2026,6 +2156,7 @@
+@@ -993,6 +1300,8 @@ static struct usb_function *f_audio_alloc(struct usb_function_instance *fi)
+ 	mutex_unlock(&opts->lock);
+ 	INIT_LIST_HEAD(&audio->play_queue);
+ 	spin_lock_init(&audio->lock);
++	atomic_set(&audio->out_ep_users, 0);
++	atomic_set(&audio->out_reqs_live, 0);
  
- 	spin_lock_init(&gi->spinlock);
- 	mutex_init(&gi->lock);
-+	mutex_init(&gi->bind_lock);
- 	INIT_LIST_HEAD(&gi->string_list);
- 	INIT_LIST_HEAD(&gi->available_func);
- 
-diff --git a/include/linux/usb/gadget_configfs.h b/include/linux/usb/gadget_configfs.h
---- a/include/linux/usb/gadget_configfs.h
-+++ b/include/linux/usb/gadget_configfs.h
-@@ -9,9 +9,14 @@
- 		const char *page, size_t len)		\
- {							\
- 	struct __struct *gs = to_##__struct(item);	\
-+	struct gadget_info *gi = gs->gi;		\
- 	int ret;					\
- 							\
--	ret = usb_string_copy(page, &gs->__name);	\
-+	mutex_lock(&gi->lock);				\
-+	mutex_lock(&gi->bind_lock);			\
-+	ret = usb_string_copy(page, gs->__name, gi);	\
-+	mutex_unlock(&gi->bind_lock);			\
-+	mutex_unlock(&gi->lock);				\
- 	if (ret)					\
- 		return ret;				\
- 	return len;					\
-@@ -21,7 +26,13 @@
- static ssize_t __struct##_##__name##_show(struct config_item *item, char *page) \
- {	\
- 	struct __struct *gs = to_##__struct(item);	\
--	return sprintf(page, "%s\n", gs->__name ?: "");	\
-+	struct gadget_info *gi = gs->gi;		\
-+	ssize_t ret;					\
-+\
-+	mutex_lock(&gi->lock);				\
-+	ret = sprintf(page, "%s\n", gs->__name);	\
-+	mutex_unlock(&gi->lock);			\
-+	return ret;					\
- }
- 
- #define GS_STRINGS_RW(struct_name, _name)	\
-@@ -45,7 +56,8 @@
- 			struct config_group *group,			\
- 			const char *name)				\
- 	{								\
--	struct struct_member *gi;					\
-+	struct struct_member *parent;					\
-+	struct gadget_info *gi;						\
- 	struct struct_in *gs;						\
- 	struct struct_in *new;						\
- 	int langs = 0;							\
-@@ -58,22 +70,30 @@
- 	ret = check_user_usb_string(name, &new->stringtab_dev);		\
- 	if (ret)							\
- 		goto err;						\
--	config_group_init_type_name(&new->group, name,			\
--			&struct_in##_langid_type);			\
--									\
--	gi = container_of(group, struct struct_member, strings_group);	\
-+	parent = container_of(group, struct struct_member, strings_group); \
-+	gi = parent->gi;						\
-+	mutex_lock(&gi->lock);						\
-+	mutex_lock(&gi->bind_lock);					\
- 	ret = -EEXIST;							\
--	list_for_each_entry(gs, &gi->string_list, list) {		\
-+	list_for_each_entry(gs, &parent->string_list, list) {		\
- 		if (gs->stringtab_dev.language == new->stringtab_dev.language) \
--			goto err;					\
-+			goto err_unlock;				\
- 		langs++;						\
- 	}								\
- 	ret = -EOVERFLOW;						\
- 	if (langs >= MAX_USB_STRING_LANGS)				\
--		goto err;						\
-+		goto err_unlock;					\
-+	config_group_init_type_name(&new->group, name,			\
-+			&struct_in##_langid_type);			\
- 									\
--	list_add_tail(&new->list, &gi->string_list);			\
-+	new->gi = gi;							\
-+	list_add_tail(&new->list, &parent->string_list);		\
-+	mutex_unlock(&gi->bind_lock);					\
-+	mutex_unlock(&gi->lock);					\
- 	return &new->group;						\
-+err_unlock:								\
-+	mutex_unlock(&gi->bind_lock);					\
-+	mutex_unlock(&gi->lock);					\
- err:									\
- 	kfree(new);							\
- 	return ERR_PTR(ret);						\
-@@ -83,6 +103,18 @@
- 		struct config_group *group,				\
- 		struct config_item *item)				\
- {									\
-+	struct struct_member *parent;					\
-+	struct gadget_info *gi;						\
-+	struct struct_in *gs;						\
-+									\
-+	parent = container_of(group, struct struct_member, strings_group); \
-+	gi = parent->gi;						\
-+	gs = container_of(to_config_group(item), struct struct_in, group); \
-+	mutex_lock(&gi->lock);						\
-+	configfs_unbind_gadget(gi);					\
-+	list_del(&gs->list);						\
-+	mutex_unlock(&gi->bind_lock);					\
-+	mutex_unlock(&gi->lock);					\
- 	config_item_put(item);						\
- }									\
- 									\
-
+ 	audio->card.func.bind = f_audio_bind;
+ 	audio->card.func.unbind = f_audio_unbind;
 -- 
 2.43.0
+
+
 
