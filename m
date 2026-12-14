@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257605;
-	b=tEGlD+Dx2tILe1P43WaLB/bDj3hepTXlP4pXyr1V9U1ZY4lywI4rSxrqTMVjiADYkE0K
-	 t452gACtWgUdNEF+y8EBkzo+32nEtOO1q/21w6lGfyz2eK8QuzvqpCIqc35A8qK8YvTyM
-	 EcFB+ML2ndvhU6ajjfjWfVJG3/c/ZloQ+4zLz+YWmh/qKiMxJoUhevj4ZNmIP8xvHsnn+
-	 /aKswbhlPpJa/Idii5PAi/T3mBcadQ+agz2ibBRD4cnMk+TGNChrbIILU9RpaCl+UdBPz
-	 jp6h4JE8zU+ntQeX4aQnRvhGh1d0YTg39fCES3GH5H4SUG7vDe9f2H3jBciXMY97zjg==
+	t=1797257619;
+	b=blmU8+oitsRSFfpXKorcGwVFi8fDe/GWhP9kBaW/3EklBKHX1qDVIM8NsXNH14oXSUhW
+	 ioaXanTCOQMH9Z6xdC5IO1zFfS7n4NEDwKegMrTQfISmPXRg2YBJWbzSwvntwY4O6pyBR
+	 oeVA6eLGlJfAh9e1PMld+23lpNvBPe0pp9I/QWSC0qtICxn+GAmtqHqjfjkHa2CZThZA5
+	 vD/GVdLoRX7nBz2z/AqddNIzwxLH/NUsqHLR1cSDcZiIgRHfI2I7m/hYdVh4euqfBNZzP
+	 NSXO2Vt6ts/ONngpvVmUqixOqLwnyKu5GvSIW5vh02Cn7fGI8V/rztX7/S+gElWdysA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257605;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	b=wuDKmBqn811U8bG5BMH7MuEmnzclJTfoBpl4Y6fi9TBoVch9dWHqHA248XL/swwIysuD
-	 b7YQonas6oWu18Q600cVYW40vR2isDvlxCVk5Yl3k9VmtrIw/ZY3sMab1GNfkT7hcSmeV
-	 +X4PAYMrIgYSghFHV4Q4DkHwSs+0/A+mv2RDk0ZHU4bVTOE0ABz39YKFrz+EBAguU4bFB
-	 2Hy2HXM/qKIsPi9qH/mVZ8LzGr16kvn8ZJJQPPPNrGQazmLAkkPOmyAV68fXy7kLL79NU
-	 N7ZgQC1oTjbxK/PDgE8icJytCbbsQUb95FYr2ebOgQUnViNMAgwm7jcMlm+IxolUA/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257619;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
+	b=22YwfpuCovfGjrN29T5/MSS3PMnNAY+MB2iKh0i28p7RI7nhXks0B6z7cWAbM1cQj3OS
+	 VxcYBvbO/n3x6m9VKqDjcrAHfXJCuJAeYJtoDD9yVKj/ifFfErda4jyF7YnkEfeN+Qu9o
+	 XJLlAM2JE++UlBYRnX7ds3LVYogc1fwU+OXrePJGR9xKT6kmVLbEMBt5mWSJCKCmsOgkV
+	 kjXzAT5JUxvu2DWgHK7HXJEh08+JVFSj3yElP6x3f30gyfVNZTCcRJhf9uupKzyxr8Jbr
+	 BtFdleHCnhEoqTNSWn2Xa/bHIOEeWy9xhMmMrdyZbmahkZGVEGHqFV27SwgNdcNsLMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=marulee.dev;
+	spf=pass smtp.mailfrom=em1321796.marulee.dev;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=ay2cifWI;
+	arc=none smtp.remote-ip=158.120.83.83
+Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2096606A68B;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F52606A329
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F52606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE7E1F01564;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257605;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=VzrrhV2C30q5tuSLF9sz/U7TqN2LLDJhMQu9t66BLMxbbZIHKq8Z2ErYi7tbF30+t
-	 wbr2dsrzydpn2RTbsjQgoJi+84ILyEA33MRFGQFR6XBiR+0aJJvpwfeoHgPWUrUPJz
-	 PZ4FXmLWIl34h5gYXJZJXS/ZJWetcgSFkNe9ScDJoYN36QIJ/h4XFmBR7wivxCpa47
-	 aTPXpzJ1rkt7vTlG6r7IBJrTep6ErayDd4pCTmLsMy/joNLfza+cBNnGGRUG31PGe+
-	 8TuZZCS9LXF4ZcssBfpUbymDoDHAcZ6D5gxH3y9E+9BHlZv2i9NTXORdnP8MY3Fj73
-	 Y3MxBD7a6V78g==
-Date: Mon, 14 Dec 2026 08:13:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=ay2cifWI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797257618; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
+ b=ay2cifWI7Bop7/n6OhqZ2xbmjmAg+PDl1LEYE2l17M9VGUKwXCshN2oanwqEU3AFMVezG
+ JflSgarz2Uee4ygowgKhGGCEjM9gU6Bh+pc3rKJDdyVVRWwly4j9ZxwpTdsFITVgJExhWpo
+ QlGYQShWBwOffZp05e+Xyh8hyhKI71YLSczekyO/gGg1Fyo/Zv/QiL7WHtoM+8FRxvekcdX
+ tp/1zwPvlWSYM+aoy1dOg3rz/h2Ee3qiXE/CnbOfshoQNFf53gAXhQU1dJ0q6nrqPiqG+Ni
+ cPQD6UuHx2LwMKxS5Oic5M0DNwI/qJyCuIs5PiSGfkMeSSrKGdjgpxrFLbBQ==
+Received: from [10.158.251.100] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <contact@marulee.dev>)
+	id 1xd6nw-FnQW0hPwwWN-avD0;
+	Mon, 14 Dec 2026 14:13:29 +0000
+From: Yongjin Lee <contact@marulee.dev>
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,
+	addcontent08@gmail.com,
+	shuah@kernel.org,
+	valentina.manea.m@gmail.com,
+	i@zenithal.me,
+	linux-usb@vger.kernel.org
+Subject: [PATCH 6.12.y 2/3] usb: usbip: validate iso frame actual_length in usbip_recv_iso()
+Date: Mon, 14 Dec 2026 23:12:11 +0900
+Message-ID: <20261214141212.1233-3-contact@marulee.dev>
+X-Mailer: git-send-email 2.47.1.windows.1
+In-Reply-To: <20261214141212.1233-1-contact@marulee.dev>
+References: <20261214141212.1233-1-contact@marulee.dev>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,67 +72,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: linux-pm@vger.kernel.org, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Sebastian Reichel <sre@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- linux-iio@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, mfd@lists.linux.dev, 
- devicetree@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- linux-usb@vger.kernel.org, Lee Jones <lee@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, linux-kernel@vger.kernel.org, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-Message-Id: <179725750951.3772266.17820698587945122517.robh@kernel.org>
-Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796sGcKfhLVZn
+X-smtpcorp-track: lA4UtVjnMC1i.fwrZX41ROMmO.AyfqzQufu5N
 
+From: Kelvin Mbogo <addcontent08@gmail.com>
 
-On Sun, 13 Dec 2026 22:20:55 +0530, Venkat Yadlapati wrote:
-> The MediaTek MT6375 is an I2C power management IC for single cell
-> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
-> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
-> 
-> Add its binding, with the ADC described inline as it has no properties
-> of its own, and the header with the ADC channel numbers.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
->  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
->  2 files changed, 173 insertions(+)
-> 
+commit 591c1d972d8f19862ecd7279c7ef4df48b0a9b33 upstream.
 
-My bot found errors running 'make dt_binding_check' on your patch:
+usbip_recv_iso() sums each frame's actual_length into an int
+accumulator without checking the individual values first:
 
-yamllint warnings/errors:
+    total_length += urb->iso_frame_desc[i].actual_length;
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/sound/ti,tas2557.example.dtb: audio-codec@4c (ti,tas2557): reset-gpios: [[4294967295,77,1],[4294967295,78,1]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/gpio/gpio-consumer-common.yaml
+A malicious server can send actual_length = 0xFFFFFFFC for one frame
+and a small value for the other, making the signed sum wrap around to
+match urb->actual_length.  The sanity check passes, and usbip_pad_iso()
+later computes a negative actualoffset, feeding it to memmove() as a
+source pointer - reads before the allocation, leaked to userspace via
+USBDEVFS_REAPURB.
 
-doc reference errors (make refcheckdocs):
+Reject any frame whose actual_length exceeds transfer_buffer_length
+(one frame can't carry more data than the whole buffer), and widen the
+accumulator to u32 so that many moderately-large frames can't wrap it
+either.
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com
+Signed-off-by: Kelvin Mbogo <addcontent08@gmail.com>
+Link: https://patch.msgid.link/20260325103640.8090-2-addcontent08@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Yongjin Lee <contact@marulee.dev>
+---
+ drivers/usb/usbip/usbip_common.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 9e878b029..f8d1d1167 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -677,7 +677,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	int size;
+ 	int i;
+ 	int ret;
+-	int total_length = 0;
++	u32 total_length = 0;
+ 
+ 	if (!usb_pipeisoc(urb->pipe))
+ 		return 0;
+@@ -718,14 +718,23 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	for (i = 0; i < np; i++) {
+ 		usbip_iso_packet_correct_endian(&iso[i], 0);
+ 		usbip_pack_iso(&iso[i], &urb->iso_frame_desc[i], 0);
++		if (urb->iso_frame_desc[i].actual_length >
++				(unsigned int)urb->transfer_buffer_length) {
++			dev_err(&urb->dev->dev,
++				"recv iso: frame actual_length %u exceeds buffer %d\n",
++				urb->iso_frame_desc[i].actual_length,
++				urb->transfer_buffer_length);
++			kfree(buff);
++			return -EPROTO;
++		}
+ 		total_length += urb->iso_frame_desc[i].actual_length;
+ 	}
+ 
+ 	kfree(buff);
+ 
+-	if (total_length != urb->actual_length) {
++	if (total_length != (u32)urb->actual_length) {
+ 		dev_err(&urb->dev->dev,
+-			"total length of iso packets %d not equal to actual length of buffer %d\n",
++			"total length of iso packets %u not equal to actual length of buffer %d\n",
+ 			total_length, urb->actual_length);
+ 
+ 		if (ud->side == USBIP_STUB || ud->side == USBIP_VUDC)
+-- 
+2.43.0
 
