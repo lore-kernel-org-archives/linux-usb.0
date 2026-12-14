@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797245261;
-	b=o+Wz62J3t8azysePmFyAQjfJgQtiu5OcfJ75HyHNKovQAn1j0QDZq668HtaN5QHeZq5N
-	 hs4Jc2d63H16h6YiU6LxW7k17DvX1Gmq87riaNyFL+i3qIRyIPfiOOUhVVpQPjaMC77mj
-	 8o+qknvuIEo6mn56cb1vt+m5XLaFfcihLCIuXybVU+g8iIylsj69z38lbQC6UxDkxlBnj
-	 0vw1SIrJ8jpPjZQJwl2FaFqxeCl5A1XwhkxbdnfeNArbGMt/atkSqi/S43wEnJcZo6VyX
-	 0ei27opfJtml2fKFdceCd2/G7mKNoZBM6IWGSnec4JeJrtSUBA2eXYLZg3W86UM19IA==
+	t=1797245255;
+	b=IoIQyuGx4PN0wh1T8u4T2v+iIfVlTpL2tRWw9TM5IW/WJCxJZV/vKIO7gR3lSYSlV3ar
+	 ch5NdDtlyhAviwC1SFoVlHytgwj6MRCXtKRVItCH+zn1f9KFrNEMUVmWQYFbxNC9h5dVw
+	 jYKStG/DNQXuhKfQoyqlKaJXGsaKM123fO5ulT79UzGzC5ToyEOQ+QKFhI15hX8U99x9B
+	 mTETEHGqyX9SVaCp58Z59vDU2FFUlzsPOfh8I3quuUxmYXhRM+5DvIHYekPgeqslZhB/k
+	 nOBQ5+J7oGTAaKzjm+U8c25ckas/mPghUyDO17prBmXDmNo0HzJfB+dVuQZQ+Y5X7DA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245255;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bJXH5mv874eDO3hYqguh7VGQQztqtyr0D08oyTyM7Q0=;
-	b=BNSWAbpmz6v2hqp3rweA+qD8WFU9WT/w+NVL4eV3qibfnK246oDGPKIWYCz8acY8WIw1
-	 CkINpURO8cdT4of8DIwGNVBZ/91YuzEz/fIPBLfuDOPputwYTeSyr35W/gz9zkyCt3pmw
-	 CZYbugsSk4xwzH6T/PiIWZlJwlah/oEancLNiqCqImCCfNZ5xvjycYsJTSn86WxedfX9Z
-	 5rokC+MkSVREenxmuEPQLYpmQmI6KRTMYhwCJkJs64SHn1s4flF0f7+4pKqZ/5bSe4ED5
-	 TkJ8uSknIk6f21uPWMeDbR7zHK15XJlwsZ/U6mRBpqyLez7cxp4+VUH7hFaJfDsddrg==
+	bh=EVZjNsXFbKPTo540+cRfABo+f+dHNdDuuKaFqNGit2w=;
+	b=gl4ZgeLaMllHOQd0CgbSvRXHqLVo9l0TNU8cJo6Xj6LeSrSB8nSjGxB597sTt5W4uySI
+	 PPkHaKtbCEZuud1tMeSrBWoMfxsfsL/7upUUo+7pVTJnHGl5fqUfaOZl1OoKAuZcAEqrb
+	 KHJPrc9I+kVaxq0OqkCFbGZLYAWpjvfC8D8H2xoIH/zEekBO8g5VOEwUGDIswJ1sjW/em
+	 synVZabaTaPWzyuSYDXU2Lfj+r1Lx7+aVVp9lNFeDVH5H6dFzLIANonnKDjlRwpXl2ONs
+	 X59dl5joZ1TaedqO65iDU0mVuZZaEpHJ1pGpz8aGx6ZeWflZNkCDFtDuR/ZgIrOFQ2A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KUhaQHWN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.69
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013069.outbound.protection.outlook.com [40.93.196.69])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vLoejl7t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.34
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010034.outbound.protection.outlook.com [40.93.198.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6D260A2601
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 10:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E6D260A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B72606A6A4;
+	Mon, 14 Dec 2026 10:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B72606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KUhaQHWN
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vLoejl7t
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qnpm8P954ZObKW8t+pYSfpDUpxRVtd9VFdCkwx6ALnxGer/ZoBue9QEocXDuzj2tXH3vR3ErbuWddG5JJmWbsnaJEnNtqSp+MQoEdpr28oLS1G65KK0m1TeQXlxuGnXPXj/vI/3tBJgwgl5nk5K5HoFkbiTpMUZ2YlTpUKvTmHY+17kgYYQnfwESiO8iZvxoe0MGnk+7VTlGgQnzS+dk4h6Rlv/NGYgZA+hzu5N1heyd3OBzFi8LsEtJHywjP1mKS4RLCo866TqLWq8TELKpfCVOBHYXuACvXdGGiUCNRb/HR4CGXqXYt2f2PUnOyX3RP6S88iyjYLQaHyL1rBSI6w==
+ b=u2cmK0L3gfODpqlVYpaGzm05/dsUNlTOoNIKCO8hVmuGUjMW8sj+CzMdcG3L1RX44qYubSjprwi5CnzNNvINTj+qc6U/iGNPlfQh0L1m5gH4BRN3DimB4T+lhVmoS+gnmXkpqovgdlnA0aSbHb6eBGCCLZyfBOcmrtykiEwh2dgLzJtKbkw60fmhdXtxNgOmkLZT0rL7+q9T90SHZ5c8wB/zC1HoTefci+6pOe3F7XJqlLrompOw4NbSHWK9nrEgOF800eUR5MsI1GD5ENnqJyX3pk2IrmnzsP04GvUcXW8QgJzdHoZ7f51MVKHC+yYm0dy7k9uOtpLoLzcQZLooCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bJXH5mv874eDO3hYqguh7VGQQztqtyr0D08oyTyM7Q0=;
- b=gpFYNB8BR1nMsVWAv5PBck2BwAJqDD739w0+woYvralWrP3yCqEOZoSdoESXZ5f/DOjKB1b+t5erLANByn9qoRT8oFCNVbc1KZ2YKHZqUNQyaGZstD5nMMQ+JUefbD2pP681wNGUKQ+RrnikIYjoznlz4XI7l6fwzkJZNkxyFZ+VGE3lf2KvHE/K4hHsutKeY0jRsNV972RZ6m5ssdwRI4BFL2nUiBsxMBxyNjEUJ4ylNr3OUewnL25/GO9Msp2La7jBvj+vcSoo38BCh40cRR/wvyIT5YM3PbRqoRZ5wfavoMshINK5Bxl4keEbWCxqk+56Jl4OUiYMhGQnTUjq5Q==
+ bh=EVZjNsXFbKPTo540+cRfABo+f+dHNdDuuKaFqNGit2w=;
+ b=d+vJEf8epRBC4v14oEThiQDlNz+2FZyoT47j20Sh25fZMykT0Nl4wAaPy/5J3GBMGgv3Yny3FdQIdCJPrnpA3DGfKs13yAaZCIybpW/ao7XMd9wWJQRFD6fCIQFTj0uVmVjmWc/liOKlxBR36hoTEGEWoPRsCyI/mP1cb2kwdEQaivzVoZe0oLwcoT0j/hf7cQgupC2DkWM5PlnS5VJ42AHPelRPfLG+qND8EiKKxreMXqA4ryqGrDW+rQePJevEXa0NY1lcsE5IRmbfzWDEefMZ+qR5lag8sfkMmSRA7AjVkdE/XYntPjyHBKPaTU0u47EwImXp9tgsEEdeU8g0KQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bJXH5mv874eDO3hYqguh7VGQQztqtyr0D08oyTyM7Q0=;
- b=KUhaQHWNmcuCtRUGyzpmEu4UgIx9j+c1z69LPShZU//HTlqnZ1EfHp+rHsglbe/uLOtcVoG0UVC/DqPwP7jTGGKkiuDy5+45xwaVpT5CjyG5WkK00XnLXYq7n4MReuEPdV3mnX0GensNVbIQbiMPJto3iDasDXnbehTjTVKcpS4=
-Received: from CH5P220CA0011.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1ef::6)
- by DS0PR12MB8293.namprd12.prod.outlook.com (2603:10b6:8:f3::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.10; Mon, 14 Dec 2026 10:47:28 +0000
-Received: from BL2PEPF000352D3.namprd02.prod.outlook.com
- (2603:10b6:610:1ef:cafe::39) by CH5P220CA0011.outlook.office365.com
- (2603:10b6:610:1ef::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.639.17 via Frontend Transport; Mon,
- 14 Dec 2026 10:47:28 +0000
+ bh=EVZjNsXFbKPTo540+cRfABo+f+dHNdDuuKaFqNGit2w=;
+ b=vLoejl7t/3CsCw/eX5WytJMerYUG275QTlWAMdBctWCEMJmCPCJNqOcQ3JUQWYhGgLXwRPLgMJddWNc9dOqzxFQ1l8dNZGaw9kpzeZNAh15sqLix8qpnTQPP9o9rKBlQ5FqlKFeyu9vxW1A9nNpmBW+Y6AySC5bSALa9+wl3ZUc=
+Received: from CH2PR15CA0008.namprd15.prod.outlook.com (2603:10b6:610:51::18)
+ by AT6PR12MB717548.namprd12.prod.outlook.com (2603:10b6:170:10f::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 10:47:31 +0000
+Received: from BL2PEPF000352D6.namprd02.prod.outlook.com
+ (2603:10b6:610:51:cafe::13) by CH2PR15CA0008.outlook.office365.com
+ (2603:10b6:610:51::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 10:47:31 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -79,21 +80,21 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- BL2PEPF000352D3.mail.protection.outlook.com (10.167.254.11) with Microsoft
+ BL2PEPF000352D6.mail.protection.outlook.com (10.167.254.6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 10:47:27 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 10:47:31 +0000
 Received: from airavat.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 04:47:25 -0600
+ 2026 04:47:28 -0600
 From: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 To: <andreas.noever@gmail.com>, <westeri@kernel.org>, <YehezkelShB@gmail.com>
 CC: <Sanath.S@amd.com>, <mario.limonciello@amd.com>,
 	<linux-usb@vger.kernel.org>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Mario Limonciello <superm1@kernel.org>
-Subject: [PATCH v2 2/4] thunderbolt: Add KUnit test for failing path allocation
-Date: Mon, 14 Dec 2026 16:16:31 +0530
-Message-ID: <20261214104633.2490836-3-Basavaraj.Natikar@amd.com>
+	<stable@vger.kernel.org>
+Subject: [PATCH v2 3/4] thunderbolt: Do not handle DPRX completion while the domain is frozen
+Date: Mon, 14 Dec 2026 16:16:32 +0530
+Message-ID: <20261214104633.2490836-4-Basavaraj.Natikar@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
 References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
@@ -112,100 +113,82 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352D3:EE_|DS0PR12MB8293:EE_
-X-MS-Office365-Filtering-Correlation-Id: a52b677b-86ec-439e-5a75-08df59cfa58c
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352D6:EE_|AT6PR12MB717548:EE_
+X-MS-Office365-Filtering-Correlation-Id: 047de073-a052-4175-e596-08df59cfa793
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|56012099006|11063799006|261009223027099003|18002099003|22082099003|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	Jkj2pP852UsmeHnwrelRwyb4zKgT2cOeptTzUQ53kkzV4PmIpLcJbgYVPD7zwPlXomRijVPkwR+zyvu5JbMu166RN4+aIjRLUfNe3/c4Ij23GuSOxOMFG80r1Som+gQNyuPfzVpeoELDx/fJ+l0PSzdcLdNQsXnUZ8JL32768Z+Y7qaMfnThNFT9TEJG+wkZyqP6ED62zHVEvKLBRaugG4HplIlBYVSrtAVA2LWaVbQ5EgYb7upSQnh9Hjnrow+Q6TSpKFj+yaBI8a+Z+4LQ1umMZ3n3BUGvSa5P32GMM+uLvDqOMAkAMU5suIoVSPVI2G+CKQUSlFhh4x9snalcBg8GADXHbE6GM7il/FNUGhP9MLOdKdtcC1MrOTyhFi9n5sEOH7MK2BuEFs+J6kF2GV5amPUb9A/0VE+jMOci61iq3NNxWZUVnRNYN7m8CSs6NeaOStvOi2OqKAPBJ9BD5Pa/17mXoFJ2xr1WFwT2HOPlHzj5prHLAq+zmNripKE6VmnWsHwl+Bh+IolGbJIaTx2LqBTBsAdoJe+kXB+VN2FRwaBc/bsCpKTBuFnbjV08UR9sU0CYC+ipeFJS92k7OK0h9VHC/SLQ5q1aCfwi9BNI/+mjgFyNNlUwkAhuyVhgAiuOXp7BQbxDT6VTtotq1S5zX255lkk8YjVOvZ5VPJ/l0smxoZVZXbUt6Qm4GNh99X1Vt+keMofZikRQq/uIUw==
+	DoQHGYsQ2auIpLTfkXh7CMXE3tIVcl9i4hyV9cVjJWnGOlC/QkuQGuCy8SsxE1qYEWhZnglkf4Po9nl0SsSbevLaB9Qe80NuRciwR7EBPRSzYhhJk2CPTcxFKNM5+7sBO2ltduw6UIkwE867GGMIZEAuSEVsz/7Y4ugYYqX1nOOZ0an4uOQjCSR/5jGZcWqrhe/vmmG7w1x0RLz42WHBXEki5RpX2WkRUvOEnbM4cpzkhjkfhGg83pxzZ/yxaKmo2m8+gQgZF+ziRDB7HIPyym/tZtLitq66p74p/EUmTctzP4NpME2710C8TLtxzrF9qa2kI0YEaOyiCtrffdOFO1UMxoFTp02SfHLR6quFTiYy8A/axuvC7GvRgy596of8/6gtAXv70o3q6rfWktQK5IJz8yLNQFskLbCU/SnF/f/i37ezj7VY5dDsnv0962Sy6PINpeZyP+VjdjaO6RzX1qqQulsG5KcKzwEzSr2e6Lvks/ZYa+BEneKknzcM2lFSvtnETZ3RHnhP1KsNVmSO5Hw9CzcY+vCf+WW/jevZJGLhzTttv1Qvgdmz6u5GN2J2gyqu0FZasWCVLlrZOU0nt+rgDhmxR3ZL0KXXL/zL9ApUolGI7ImCc4ropMtGphtQG3SZ9YIVwy3lXaGXN13tmptFOH73Fi1HvrpEYYu5bT6ttksRwQN5BFd5pZXp80CFuCHjMJyy6+ZiAvPpq63B0w==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	otncXy5BBquLCiBSpUQawO48HKyPejnh8d8rnK/9C+USH1PxFqlvHgIl9umyVl2H0qs1ZAtwRfg4GJc91rI4lxjuPOtp7EUr5EnDJB4BKMI6TzEjP+qusn7dbRlImWOLbtZyOst6dGpzSi/CKOqJYgo5DiN4EfGmxvdBZZwlx5qDYuI/kDXsXi3/fLtUxhuUpNmk1t+X82MGpBsAToeWRc6+8sFysdKPu//3hsILj6T32wdQtS8XfaBuM+wMFA9bXyQDvYfkM5mTLjHo24BRFQdDRP56G6BJxYxW5yeta/cZ7c3b/3Npait7Fi0610NJsk52kpEc00GM+ydZN/55yVR1DPW0HEJPUtGCu9sQfyjpJvB9eXKqScgHGJUKamVfOgJIE9I5AzgT0Dd/xI4Zkdxwyj2F4QeYp5hP0kqe4Au7vRguKZqdEIxfXap3XO0A
+	Vodjjs6kvCsjU/wLbT3VJ+wagXUZodGqUucyKQD1wv7a3jHyV2YP70yv8z2m7n1fbHgu7yAsIEqGwZoNyUsZm+G8Rfei4eo5b1RVhl+19RwMK+ROMnWRfRWeruFiNVKyxvquDwOO16AMXGAb135Dy/r+Nw393MxhQvoXDu5NW/tafn8Giz4NjOvcyzy9iqkXDl/nTS1/IRu0M1vlRgX4a360IPtspCADYkWKRSKRkTZX49h5KffMzgOv3TvENWoLTiHjdxD5cP0xrJh/SzvleuWrSVRymyySCOu4SWjSNIti+hPySjZsS1Fecipu1b1WoCObhcpcq+UDQqBmtzbl1zT9Tgofj40S+JhYfpzurYgCz+f4xnyvLvxB71fEKhldZtnY5SXqJtqkMSjZ7cqqwaboqR9m4FUxUrvwYnpQ9AThgE/kT6j36iZ/qmpJ0aHX
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 10:47:27.9992
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 10:47:31.4049
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a52b677b-86ec-439e-5a75-08df59cfa58c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 047de073-a052-4175-e596-08df59cfa793
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BL2PEPF000352D3.namprd02.prod.outlook.com
+	BL2PEPF000352D6.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8293
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB717548
 
-This makes sure tb_path_alloc() does not leave any HopIDs allocated when
-it fails because the requested HopID of the destination adapter is
-already in use.
+tb_freeze_noirq() clears hotplug_active and the control channel is
+stopped right after it but the DPRX work of a DisplayPort tunnel is not
+canceled. If the router of the DP IN adapter is USB4 or Titan Ridge the
+work keeps polling because reading the adapter fails. For the rest it
+marks the tunnel active and calls tb_dp_tunnel_active() right away, so
+the callback can run while the domain is frozen and every access to the
+adapters fails.
 
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+With Thunderbolt 2 and Thunderbolt 3 routers before Titan Ridge reading
+the consumed bandwidth then fails and we tear down a tunnel that works
+fine.
+
+Fix this by returning early from tb_dp_tunnel_active() if hotplug is
+not active, the same way tb_handle_hotplug() and tb_tunnel_dp_work() do.
+The tunnel is up at this point so it is left as is. After resume from
+hibernation the DisplayPort tunnels are set up again anyway.
+
+Fixes: d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel activation asynchronously")
+Cc: stable@vger.kernel.org
 Co-developed-by: Sanath S <Sanath.S@amd.com>
 Signed-off-by: Sanath S <Sanath.S@amd.com>
-Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com> 
 ---
- drivers/thunderbolt/test.c | 39 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ drivers/thunderbolt/tb.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/thunderbolt/test.c b/drivers/thunderbolt/test.c
-index b36bbe8bd7c1..42a8b90adf18 100644
---- a/drivers/thunderbolt/test.c
-+++ b/drivers/thunderbolt/test.c
-@@ -909,6 +909,44 @@ static void tb_test_path_not_connected(struct kunit *test)
- 	KUNIT_ASSERT_NULL(test, path);
- }
+diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
+index 9377f04e6efa..4807886af36b 100644
+--- a/drivers/thunderbolt/tb.c
++++ b/drivers/thunderbolt/tb.c
+@@ -1929,6 +1929,7 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
+ 	struct tb_port *in = tunnel->src_port;
+ 	struct tb_port *out = tunnel->dst_port;
+ 	struct tb *tb = tunnel->tb;
++	struct tb_cm *tcm = tb_priv(tb);
  
-+static void tb_test_path_alloc_fail_hopid(struct kunit *test)
-+{
-+	struct tb_port *in1, *in2, *out, *down, *up;
-+	struct tb_path *path1, *path2;
-+	struct tb_switch *host, *dev;
+ 	/*
+ 	 * If the DPRX read was canceled the tunnel is already being torn
+@@ -1940,6 +1941,12 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
+ 		return;
+ 	}
+ 
++	/* tb_freeze_noirq() does not cancel the DPRX work */
++	if (!tcm->hotplug_active) {
++		tb_tunnel_dbg(tunnel, "domain is frozen, leaving as is\n");
++		return;
++	}
 +
-+	/*
-+	 * Two DP IN adapters of the host and one DP OUT adapter of the
-+	 * device. The second path wants the HopID of the DP OUT adapter
-+	 * that the first path already holds so allocating it must fail
-+	 * without leaving any HopIDs allocated behind.
-+	 */
-+	host = alloc_host(test);
-+	KUNIT_ASSERT_NOT_NULL(test, host);
-+	dev = alloc_dev_default(test, host, 0x3, true);
-+	KUNIT_ASSERT_NOT_NULL(test, dev);
-+
-+	in1 = &host->ports[5];
-+	in2 = &host->ports[6];
-+	down = &host->ports[3];
-+	up = &dev->ports[1];
-+	out = &dev->ports[13];
-+
-+	path1 = tb_path_alloc(NULL, in1, 9, out, 9, 1, "Video");
-+	KUNIT_ASSERT_NOT_NULL(test, path1);
-+
-+	path2 = tb_path_alloc(NULL, in2, 9, out, 9, 1, "Video");
-+	KUNIT_ASSERT_NULL(test, path2);
-+
-+	tb_path_free(path1);
-+
-+	KUNIT_EXPECT_TRUE(test, ida_is_empty(&in1->in_hopids));
-+	KUNIT_EXPECT_TRUE(test, ida_is_empty(&in2->in_hopids));
-+	KUNIT_EXPECT_TRUE(test, ida_is_empty(&down->out_hopids));
-+	KUNIT_EXPECT_TRUE(test, ida_is_empty(&up->in_hopids));
-+	KUNIT_EXPECT_TRUE(test, ida_is_empty(&out->out_hopids));
-+}
-+
- struct hop_expectation {
- 	u64 route;
- 	u8 in_port;
-@@ -4529,6 +4567,7 @@ static struct kunit_case tb_test_cases[] = {
- 	KUNIT_CASE(tb_test_path_complex_tree_walk),
- 	KUNIT_CASE(tb_test_path_max_length_walk),
- 	KUNIT_CASE(tb_test_path_not_connected),
-+	KUNIT_CASE(tb_test_path_alloc_fail_hopid),
- 	KUNIT_CASE(tb_test_path_not_bonded_lane0),
- 	KUNIT_CASE(tb_test_path_not_bonded_lane1),
- 	KUNIT_CASE(tb_test_path_not_bonded_lane1_chain),
+ 	if (tb_tunnel_is_active(tunnel)) {
+ 		int consumed_up, consumed_down, ret;
+ 
 -- 
 2.34.1
 
