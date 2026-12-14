@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258791;
-	b=le8mshy4HDVaU0kBS8nqFDtQyAOu5VhK1Fg9PkldMJVs0chK4Wj9Cqr0yisjh7kdEgqU
-	 C7G+svht658x+qwShW9SR7xa40il3e+Z89GFBsGaOjU+Y/zhjW9SDZHGWuyb76LB0LG9Z
-	 A686uPYXA+mcv2jf/klwWrjrEOnKqWsYTds/OS0EJr+iJFRuov/Hd/6lroD+pE0eEW8rr
-	 qqXfunuWfwUs0u3rJbCOzML0neNV6J7mTOWrKHBKEWkrLNtWftjb4S/B7stqSqEQmiS0y
-	 oeEv5DWE+ab0cMOHXnLxaxjwe2fSBMrONtb9wTDmqAOw/9+0d9xBjG8h9kz8/o4/bZg==
+	t=1797258798;
+	b=XGYEil76C0cHMf1dAEaxTVfLVEb69GuR+aaNLHa7yVI/RKTMrZXgNskopTDlYtpcZS57
+	 SnYPHkMZEpSW9fDn3JrbJLi1E4qJ83EYT5kYDp8qLdJKEr2y0mjTFev1rzrzW/WSscNhX
+	 oSinXkch/rLS5pngOw+RODqENq1kFwj0tZRIfKQvFV0hf565CUIikMuG46vNiUP4QiGb8
+	 a02pKZfu3gC3hwFooOn9MrC//qNp7VWVcUsDA8ddbY/Vb4YoqY2pLbzJ5awNc/Zh8w2AH
+	 fVlTXBfUeiu495Dbm2v8mr4HS1ORcxsO0YIg3rAgW/MUXeB9BGfNb2yPvo1jM0BMB8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258798;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
 	 X-smtpcorp-track;
-	bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
-	b=c1JHU753+hDsOOxSf8061Rgsb43QuEyEASA8w2v72GT84rgPFDkhzvMx+OAL3OT8RoSE
-	 moX1kB1EgVG3RezX+e/K7lMmALbjU/iXuqcO/AT1eWWODNjkMGIX757ZGX+/98uYKajJr
-	 LyH/YbVmRBwPb9KsQ+wn0oUMMewAHXXlslxWML1/rr1ync01O7fRv0rCrOck9CRzgSEg3
-	 z32MorS9tpqXCAMIDSZtQ/0LnNXW3Oh6fpgxv7N9ebL8DJ6x3HyjMlR95l+R2Jxi6sHgC
-	 i7cD1DqcTbpKVHZxi6t3iEzqnl7BirUNycWlrJ5zcy+MFTrZumpW34i0Nl0/epqnFXg==
+	bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
+	b=qYwbT4cuEbmyyOaBTiCp50PIWB+CIapT4efpWTcSXs5lP4eSmudQAVXRDenliwluDeR2
+	 OUpG3pmrNvgOE5PCq5EDGHbFOXCB/vTPlqbHkVz8LEJrQzsSHLN4euE2Apw13W3qN1UQI
+	 zCQgVpgZxzV7t/188MhyXPMB6pSe9FMP9ztI+d+mpUiTByQW8kR3UqrWgkObuICBvs6Sc
+	 1Km6f4bMhsVzwbkTb+f/Q2ON3VCZQ8q/sa2nn4xWreMISN0CGFdhPomBPSMMWLf6pKIz7
+	 t+3H/Ru1KlqnJpWHA2w7ZClMNo9misOFgdFQOn+sHA7Ut3acWVOFC0BnBnTkXmsZKng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=marulee.dev;
 	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=Uo4Hu0vT;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=XgyePFtn;
 	arc=none smtp.remote-ip=158.120.83.83
 Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B40606A327
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B40606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2A7606A334
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2A7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=Uo4Hu0vT
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=XgyePFtn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1797258790; h=from : subject
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797258796; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
- b=Uo4Hu0vTW5gscx0aaUVHMYAWkvJ4dX9jzTfdaFKWQiFjbJRFRUP3QQttJxqgzMbxOgLir
- WCA1FVsdO55DG3TRc37zVr6aYDKhII81+YuisY+8Qt88f991Vza6d4RMZj0Z8vyMP2Co1o0
- 8wY/qTi090Ot4gCSOsRP49UheDbLdisZ1alp0XJijdQ5KxBq68ct50CsVzUwIh1/Ik2BKam
- 8KH4RjyxiN717qKcHenZqiWCK6ASfweTc13iEQOD4xOz7cukSpitbE3VnWo8eUaFMBfI6Ad
- dEoFVkntbRDEkqkhpUeVbcVVLAFhgFxhVG5b+uL015+sZCoy/QN5n5V4G07Q==
+ bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
+ b=XgyePFtnrJN1YXcPfxewxVfJ0rHP5h+beoinGS1WH9qXBc9h4Uf73OGiEOzw7KYauqV9i
+ FupQlLhWl89jhsdQmzMqlhq1q50aV+62URAprVW75ST4LhOaDxKOnhBF1b9bx9qclcLPS6p
+ E54X+tkWR6ITR9ZLU++H4RZIXzyrxbKTCcKUf7SVMvWcWO38wLxPZW8S2udCqExAoMqzjY5
+ wQDewqluTK82kIBIyuwLCWrM8D1fqqugLXWK8ohnMId7NOKqsXwcmSwYOlkM7TBEXPZ0+uf
+ KRwv5B+i5EVvAlM92trE8i3RosqQ63gWn65RexBLjUDnpuaumVMXezGCi/gw==
 Received: from [10.158.251.100] (helo=localhost.localdomain)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.3)
 	(envelope-from <contact@marulee.dev>)
-	id 1xd76r-AIkwcC8kKs4-WKQV;
-	Mon, 14 Dec 2026 14:33:02 +0000
+	id 1xd76w-AIkwcC8kKs4-XFsu;
+	Mon, 14 Dec 2026 14:33:07 +0000
 From: Yongjin Lee <contact@marulee.dev>
 To: stable@vger.kernel.org
 Cc: gregkh@linuxfoundation.org,
@@ -57,9 +57,9 @@ Cc: gregkh@linuxfoundation.org,
 	valentina.manea.m@gmail.com,
 	i@zenithal.me,
 	linux-usb@vger.kernel.org
-Subject: [PATCH 6.1.y 1/3] usb: usbip: fix integer overflow in usbip_recv_iso()
-Date: Mon, 14 Dec 2026 23:32:30 +0900
-Message-ID: <20261214143232.521-2-contact@marulee.dev>
+Subject: [PATCH 6.1.y 2/3] usb: usbip: validate iso frame actual_length in usbip_recv_iso()
+Date: Mon, 14 Dec 2026 23:32:31 +0900
+Message-ID: <20261214143232.521-3-contact@marulee.dev>
 X-Mailer: git-send-email 2.47.1.windows.1
 In-Reply-To: <20261214143232.521-1-contact@marulee.dev>
 References: <20261214143232.521-1-contact@marulee.dev>
@@ -74,84 +74,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796sM3uWzzYEc
-X-smtpcorp-track: vs0Q8aIa6coS.BIOmbUXrbnTp.pi72rwiHJyv
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796sIEv_tgtB4
+X-smtpcorp-track: Zn4ihhhjGtwM.c4QEliT6k_x7.3PruOAuXdTZ
 
 From: Kelvin Mbogo <addcontent08@gmail.com>
 
-commit 1897852293faca4c2be51e0a19f739622f771623 upstream.
+commit 591c1d972d8f19862ecd7279c7ef4df48b0a9b33 upstream.
 
-usbip_recv_iso() computes the iso descriptor buffer size as:
+usbip_recv_iso() sums each frame's actual_length into an int
+accumulator without checking the individual values first:
 
-    int size = np * sizeof(*iso);
+    total_length += urb->iso_frame_desc[i].actual_length;
 
-where np comes straight from the wire (urb->number_of_packets, set by
-usbip_pack_ret_submit() before we get here).  With np = 0x10000001 and
-sizeof(*iso) == 16 the product is 0x100000010 which truncates to 16 on
-a 32-bit int.  kzalloc(16) succeeds but the following receive loop
-writes np * 16 bytes into it - game over.
+A malicious server can send actual_length = 0xFFFFFFFC for one frame
+and a small value for the other, making the signed sum wrap around to
+match urb->actual_length.  The sanity check passes, and usbip_pad_iso()
+later computes a negative actualoffset, feeding it to memmove() as a
+source pointer - reads before the allocation, leaked to userspace via
+USBDEVFS_REAPURB.
 
-USBIP_MAX_ISO_PACKETS (1024) already exists in usbip_common.h for the
-submit path but was never enforced on the receive side.
-
-Clamp np to [1, USBIP_MAX_ISO_PACKETS] and switch to kcalloc() so
-the allocator itself can catch overflows in the future.  Fold the
-existing np == 0 early return into the new bounds check.
-
-usbip_pack_ret_submit() already copied the bogus np into
-urb->number_of_packets before we run, so just returning -EPROTO is
-not enough - processcompl() in the HCD will still iterate that many
-iso_frame_desc entries when it completes the failed URB.  Zero out
-urb->number_of_packets before bailing to prevent that secondary crash
-(confirmed on 6.12.0, processcompl+0x63 with CR2 in unmapped slab).
+Reject any frame whose actual_length exceeds transfer_buffer_length
+(one frame can't carry more data than the whole buffer), and widen the
+accumulator to u32 so that many moderately-large frames can't wrap it
+either.
 
 Signed-off-by: Kelvin Mbogo <addcontent08@gmail.com>
-Link: https://patch.msgid.link/20260325103640.8090-1-addcontent08@gmail.com
+Link: https://patch.msgid.link/20260325103640.8090-2-addcontent08@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Yongjin Lee <contact@marulee.dev>
 ---
- drivers/usb/usbip/usbip_common.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ drivers/usb/usbip/usbip_common.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
-index ba9e7c616..9e878b029 100644
+index 9e878b029..f8d1d1167 100644
 --- a/drivers/usb/usbip/usbip_common.c
 +++ b/drivers/usb/usbip/usbip_common.c
-@@ -674,7 +674,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
- 	void *buff;
- 	struct usbip_iso_packet_descriptor *iso;
- 	int np = urb->number_of_packets;
--	int size = np * sizeof(*iso);
-+	int size;
+@@ -677,7 +677,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	int size;
  	int i;
  	int ret;
- 	int total_length = 0;
-@@ -682,11 +682,21 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+-	int total_length = 0;
++	u32 total_length = 0;
+ 
  	if (!usb_pipeisoc(urb->pipe))
  		return 0;
+@@ -718,14 +718,23 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	for (i = 0; i < np; i++) {
+ 		usbip_iso_packet_correct_endian(&iso[i], 0);
+ 		usbip_pack_iso(&iso[i], &urb->iso_frame_desc[i], 0);
++		if (urb->iso_frame_desc[i].actual_length >
++				(unsigned int)urb->transfer_buffer_length) {
++			dev_err(&urb->dev->dev,
++				"recv iso: frame actual_length %u exceeds buffer %d\n",
++				urb->iso_frame_desc[i].actual_length,
++				urb->transfer_buffer_length);
++			kfree(buff);
++			return -EPROTO;
++		}
+ 		total_length += urb->iso_frame_desc[i].actual_length;
+ 	}
  
--	/* my Bluetooth dongle gets ISO URBs which are np = 0 */
--	if (np == 0)
--		return 0;
-+	if (np <= 0 || np > USBIP_MAX_ISO_PACKETS) {
-+		dev_err(&urb->dev->dev,
-+			"recv iso: invalid number_of_packets %d\n", np);
-+		/*
-+		 * usbip_pack_ret_submit() already set urb->number_of_packets
-+		 * from the wire.  Zero it so processcompl() does not iterate
-+		 * OOB descriptors on the way out.
-+		 */
-+		urb->number_of_packets = 0;
-+		return -EPROTO;
-+	}
-+
-+	size = np * sizeof(*iso);
+ 	kfree(buff);
  
--	buff = kzalloc(size, GFP_KERNEL);
-+	buff = kcalloc(np, sizeof(*iso), GFP_KERNEL);
- 	if (!buff)
- 		return -ENOMEM;
+-	if (total_length != urb->actual_length) {
++	if (total_length != (u32)urb->actual_length) {
+ 		dev_err(&urb->dev->dev,
+-			"total length of iso packets %d not equal to actual length of buffer %d\n",
++			"total length of iso packets %u not equal to actual length of buffer %d\n",
+ 			total_length, urb->actual_length);
  
+ 		if (ud->side == USBIP_STUB || ud->side == USBIP_VUDC)
 -- 
 2.43.0
 
