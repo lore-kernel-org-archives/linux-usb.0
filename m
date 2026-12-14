@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252218;
-	b=tAJk0wXg41DGpvdCIqDsXDrFeYQ1v9fsJDbFie18dQ0GHpj1vXaymfV3bU5VidFJiYeF
-	 jeGjnrTZP2VszY+YIwAAYOWej/cgmAYcdOqJhCZBNyids/v76L3PiwJl39VRbYx51hnPn
-	 +o7JIzYdzakJ1Yopiw4kYap+8CZnBimugM/8Z3tfG4HqxJQ5CvsiScCszSjk00SR4TpVX
-	 FwPu9XqCtKDVQiY6LfMnJQnYoo0M5xgDxOGJr+vQp/i6YQoR9T3Lds4xcqt4FGTvWCS+/
-	 v6OlG0M8cuEJFah74T+JVNwnRP237M8sKFo7e59nkNHDMJouv4hv2Elr1LMVsXrqgcA==
+	t=1797253241;
+	b=FXMBIwqlr47S5rdWg1S6WuYJWjX9y74DQpnL2O64DlUT9iuI+nsolxxNcs7myfE8lHcb
+	 fRBfZrWbs7ocYOQmbYYPrSp4nGdjAXeLqjUxeaYFG8CWl/r8y3TuN64Y0AB4HckAwqzuw
+	 xP3T6vcB6V6zV3HgEADdL/nbE5AKGOCNKT0S/LA4Qj7p2tJI4LqEYY0aoE0iqhKdis+kL
+	 06DASW783VpmCuN8iQX1A0LYUGQjWRa2AxxEC2L2X5/CT57o339P1rv3YcEMlLdeerpvt
+	 nFqLuVuR/yAuqE+GUeNDNEGlj2Csr/sxxgE8iakIMkFPtyN9yGhFJayPfdwO0YbVJyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=WsA/PGXRvy6KVShQVFS9G5s932Ae5V2q201HkOXn/4g=;
-	b=5TNQcihGOcSrXP6+hlo9YSnUV7ymSkBDjEfq7hikUpnGiD6Fh8jR/zgjAdP1iSDT03Jx
-	 cyaLtNYpezVffDxn+PxGbTXrmab0Md3iwyIUeeZzSJsZkUpudvGZNZQmx9X1AlyB2XQoI
-	 +FezR1J1r+uSD93fAsQ1K0fL5q9SzhukI2mJ82KT7AqtcRi9qLKjMVIvh0QKU6AMHxgR/
-	 hFQRWWm58JqmuHuMQUsje5r3bChEGTsYzQXh4a+Dob3jaWjI5baU/YI0FK+FcJOxpIl6q
-	 wToZqMntZZbxaBpp0gVEDO3FYTX/Ihkq9wV4uUr//qTnc31pxRkndviCpO6UqDTFDAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253241;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=uoY+8TgI6uohtadYmdvtRXzDTEkxDNIVyAJPdUEU1HQ=;
+	b=lFVezjny/kUq7j7PRfArmhIMGM/+OdtOCLsX8BfIQrdH1UO66Bk7PFNWcVQzD+CacK7k
+	 v5ZZPJZgKMPI5zrOWvPSabJ8Ji+FjDgOP4o67SqYDq27L55PumVdsoEkUcSgY9xGtYh1I
+	 XMcEmYNbhpCD/Hq0HTbkebFjpjUQxQoAbStUhI14Pj9ih7ccHeY8ZwjxCql3acJ2moZl1
+	 eTfdWlZqu+Tl+mxX0/IE/moeBinVp8+efsU7nsXi8Rl/EtHydiu3XE+W7ImSW3Gtfh/OJ
+	 eQ3sgcbg6hzWwQU1pJAp0kGd4jaGdBcI2RCSqmtGR8HW+WK/LUIKgm+OGtdlwTGkJLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rf//mNkY";
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=marulee.dev;
+	spf=pass smtp.mailfrom=em1321796.marulee.dev;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=J85Y+L62;
+	arc=none smtp.remote-ip=158.120.83.83
+Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C125606A31D
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 12:43:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C125606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEEC606A31D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 13:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AEEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf//mNkY
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-53644b28706so48149931cf.3
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 04:43:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797252217; x=1797857017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WsA/PGXRvy6KVShQVFS9G5s932Ae5V2q201HkOXn/4g=;
-        b=rf//mNkYuPH+TuiTdHYP5KP0aC8M5t0lZqiYNuezZbX/n2HdTFyWC4SBuqjB1EgZfA
-         wAzUe7hPOCeHrtwjGUbpbJxRtJG0LWRtsRRWULmYfxdG2mP2F4KUjB7WwJ+mmBJgXmib
-         Bq7BXPJyA3jeAxV0n8k95mGLfhUlmp/l6YdzrWue4ScdB/5eDp3O9/Qn4kFIjnvENGUV
-         GN+AMhbt06Ig5paQRgvnbFeDuM/d1b3xJRhOOD+jzTZAcTnrXQl8WtwBT6BcQe5knNQ9
-         SgP4d50eOhDYNQzsM+CoRCclwJvpZPrLxnjB0dF4rkVA/xLd3HjDIglnrLPRvtHcCBea
-         /Kvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797252217; x=1797857017;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WsA/PGXRvy6KVShQVFS9G5s932Ae5V2q201HkOXn/4g=;
-        b=a9MFzMuoU9iXUBsoKEqAsa89QYVJvpBXy74Iui2OSobI/9ZM2sHbTmbXCZprzL6dJJ
-         UsrIllV1N4zVkJyQfo98cmlg0j3qkd4yCsKVKqbpHFfSH4z9blU2//BHU2JUzM6kdeVd
-         Ox4dSo/WBFUCEs44Tv9POcq0Of3FYuEDJg77bhR0LKg9Yi/N2KUIM6tivApmkK7QE3z5
-         cJQ+rMrqqcfg9sYue3PITkT6ILbnly4bSigIA7tlqIePaLZqkuSWadQWpFGP62+mqfMp
-         6JnIscDNm9nnqibyyyKtMGM/YAExFRgKoN2sCS8x2V08+ieCH+3x2E/ERpXiSar/4K0Y
-         zEvg==
-X-Forwarded-Encrypted: i=1; AL+hErGIXEs3i3jlp/qcYOerynUB+RM88hTqRjt06Ax2xaMrEOGjyhHQRWmGPSBrPX8ylKRG7xC7d1S9yYU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xkKNlo767iqtMMZLajdZcKwQL9yjcldGTj3XeP0q98xIw8+hH
-	dzAmqMI5J2G8QkL1HsvaeJLTLrJ1lOoyVoBzijrlmToy88LzD9Rr36Ds
-X-Gm-Gg: AZFdTZenpT0o6nYGuB5H1X1rbtZg54NdIWacKtyeZWOAuz6oe/5VUvyjakchf2cOed3
-	8O9ZFS/v4FwcW4hQ77BNLgFbXtn0zq69QONJZmViAUOVh6WuMvC5T3ZthCtb8jo/CxGemNV/kvR
-	Occ+VE/SaqBhnygdao54OX8CGPvYFzN6WLszWsX2rOUIPYlFhBpmZy6Tz3m+XLG+mVAIGQsaT6U
-	8lcuB0DDMdojomghBmBzpR5xY3YXiQXiKBA4W2Ykz+jCTnSOiJStHQxWJE78lTaTCnMNdMWSvpC
-	fVAbk1eSXvbSaJVY9T38sePr5YAN8SnfC6f+Vi+fosk/OGoomyQg+cNW6gMnWhvGUWXcBKrObxJ
-	B0ty58+A0pfmO0BHYBjEWIDukhsMmr+iKgBMYUT3A6JSNzxsnkAgv+hukFo1LVNxgBebINsI44l
-	Rk+wcj4mtiI2iA5cpyfTyW6HQK1T1+YDQ03lAS+8joyn81jyB0hjrLlkaRVe46dDtTXEeHNW16Q
-	3S/U8zwEhyLiRJ9+XT2JHwfhoRQty60KKFrnqdMmMJBbR+2o9Hm4uUfqoR2yfz5Goj3IhljTZZu
-	FBdvTh1sKohY6XBf/4gPWGn4PbeQTzqlDP5I0zxLR8l9B0/0eIuPGVmaOAQDHQIU7ubQmJ5iVmg
-	LsvqN3w==
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr37350981cf.74.1797252216867;
-        Mon, 14 Dec 2026 04:43:36 -0800 (PST)
-Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e1857sm41579151cf.1.2026.12.14.04.43.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:43:36 -0800 (PST)
-From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: alastair@d-silva.org
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=J85Y+L62
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797253238; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=uoY+8TgI6uohtadYmdvtRXzDTEkxDNIVyAJPdUEU1HQ=;
+ b=J85Y+L62RJrrLt5XqynyJ3I3KlvA3YtopqXZt6BGWx1XB99piGURhPM90dExO9Vm6eGlJ
+ ApXWMb+S7YkiavTRj3/DGSfEATww7umXNCxNS79usdK2LrLSxf2xu4AmoWtDI2DCgvtmCbW
+ au9JQ9bXfO+gkJ3gyozsjr23Yi5erzHh6Qv9nB+FgoChNpD7anOYZZIJ3baPOghn1bpPnRU
+ 7z3MB+9w4G5wvCqOjoKxE3/L1BSklMxZZy7+/Bhr5+RcE+oRleLpoNaLlQyuo4dc+WDCVwU
+ SNlPA7yvQZKLheEvJSGyBtY5gXw4LBZkHt6eDLQUEo2wua2IW6IUZRTzTT2A==
+Received: from [10.158.251.100] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <contact@marulee.dev>)
+	id 1xd5fO-FnQW0hPzHDG-M44Y;
+	Mon, 14 Dec 2026 13:00:34 +0000
+From: Yongjin Lee <contact@marulee.dev>
+To: valentina.manea.m@gmail.com,
+	shuah@kernel.org
+Cc: i@zenithal.me,
+	gregkh@linuxfoundation.org,
 	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 7/8] arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
-Date: Mon, 14 Dec 2026 07:43:34 -0500
-Message-ID: <20261214-0315Z-a733-usb-v3-7-review@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213013127.3204917-8-alastair@d-silva.org>
-References: <20261213013127.3204917-1-alastair@d-silva.org> <20261213013127.3204917-8-alastair@d-silva.org>
-Content-Type: text/plain; charset="us-ascii"
+	uugzozefng@proton.me,
+	sebasjosue84@gmail.com
+Subject: [PATCH v3] usbip: vhci: validate ISO responses before updating URB frames
+Date: Mon, 14 Dec 2026 22:00:06 +0900
+Message-ID: <7ccbd919dc5e0d24a80668d021598fe6ba091c56.1797253098.git.contact@marulee.dev>
+X-Mailer: git-send-email 2.47.1.windows.1
+In-Reply-To: <20261213195808.1844-1-contact@marulee.dev>
+References: <20261213195808.1844-1-contact@marulee.dev>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,40 +73,312 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796s68Nzk9je0
+X-smtpcorp-track: Fy-JyD4Tk39K.7y-C7QiwcjTZ.xm3COAGXsz_
 
-On Sun, 13 Dec 2026 12:31:26 +1100, Alastair D'Silva wrote:
-> Add the USB1 VBUS regulator (PM5) and enable usbphy, ehci1, and ohci1 on
-> the Radxa Cubie A7S.
+A USB/IP server controls the ISO descriptors in RET_SUBMIT. An
+out-of-range frame offset can make an ISO consumer read outside its
+transfer buffer. Checking offset plus actual_length only after copying
+the peer's descriptors into the URB is insufficient: it leaves a
+changed frame length in a successful completion and can expose unsafe
+per-frame values to callbacks on an error completion.
 
-On the Cubie A7S v1.10 schematic, U10 (SGM2576YN5G/TR, sheet 13)
-switches VCC5V0_SYS to VCC5V0_USB20 for the J8 USB socket. Its
-active-high EN has a 100 kOhm pull-down at R65.
+For VHCI ISO IN and OUT, check returned descriptors against the submitted
+offset and length, each frame's requested range, the transfer buffer,
+and the reply total before changing any URB frame. Reject a changed
+layout or an excessive actual_length. On a receive error, clear each
+frame's actual_length and set its status to -EPROTO before giveback.
 
-USB_HOST_EN comes from PM5 (U1B ball N36, sheet 7), which matches
-<&r_pio 1 5>. The existing vcc-pm-supply = <&reg_aldo1> matches RA13
-tying ball 1P22 to the 3.3 V VCC-PL rail.
+The server also controls number_of_packets. usbip_pack_ret_submit()
+stores a smaller count in the URB and replaces a negative or larger
+one with zero, so the frames past that count are neither checked nor
+cleaned up and the URB is given back with a changed count. For an ISO
+URB, compare the returned count with the submitted one before
+unpacking the reply and close the connection if they differ. On a
+receive error, give the URB back with the submitted count and set
+error_count to the number of frames, which is zero for a non-ISO URB,
+instead of passing on the peer's value.
 
-I built arm64 defconfig Image and DTBs with your posted v3 and its
-prerequisites on next-20261209
-(15908e5a31434d8e401f705a065ad534c8a6b22a). dt_binding_check passed
-for both host schemas and the updated sun50i-a64 USB PHY schema.
+For ISO IN SG, accept compact data that already matches each nonempty
+frame's offset, including short replies. Reject replies needing data
+relocation because usbip_recv_xbuff() fills the SG while usbip_pad_iso()
+operates on a contiguous transfer buffer. Such a reply has been read
+completely, so fail only that URB and keep the connection. This SG
+rule applies only to ISO IN; keep the existing ISO OUT data path.
 
-I also ran W=2 CHECK_DTBS=y on Cubie A7A, A7S, A7Z and OrangePi 4
-Pro. The pinctrl interrupt-count and UART compatible schema diagnostics
-were present before USB v3. Patch 7/8 adds this DTC warning on A7S:
+On mainline revision 09a36f3815fa2b8b490d085bd52abe1817fe9b25,
+an x86_64 KASAN QEMU guest reported a one-byte UVC out-of-bounds read
+for a peer-supplied offset of 4097 in a 1024-byte transfer. With the
+previous revision of this change, a normal UVC capture yielded four
+bytes and the malformed first-frame offset was rejected with -EPROTO,
+without a KASAN report. Separate tests on an earlier revision of this
+change rejected the malformed second frame, a changed ISO IN wire
+length, and an out-of-range SG offset.
 
-  Warning (property_name_chars_strict): /soc@0/phy@4100400:usb1_vbus-supply:
-  Character '_' not recommended in property name
+In an earlier IN-only KASAN guest with the same SG acceptance rule, a
+single-frame short ISO IN SG reply (requested 64, actual 32) completed,
+as did a two-frame no-gap reply (requested 32+32, actual 32+16). A
+two-frame reply needing relocation (requested 32+32, actual 16+16)
+returned -EPROTO with zero per-frame actual lengths and no KASAN report.
+The v1 guest instead dereferenced a NULL transfer_buffer in
+usbip_pad_iso() for that reply. On the previous revision's IN+OUT
+guest, normal ISO OUT completed with 64 bytes, while a peer response
+changing an ISO OUT frame length from 64 to zero was rejected with
+-EPROTO. The callback retained the submitted length of 64, saw zero
+frame actual_length and frame status -EPROTO, and there was no KASAN
+report. The earlier IN-only revision accepted that malformed reply with
+a wire length of zero.
 
-Patches 6/8 and 5/8 add the same warning on A7A and OrangePi 4 Pro.
-The PHY binding and driver already use this spelling. A separate
-schema-only run with IRQ-bank v5 2/3 [1] and UART binding v3 [2]
-cleared the baseline schema diagnostics and left the three DTC warnings.
+On a Raspberry Pi 4B running Ubuntu 7.0.0-1024-raspi, the original
+modules passed the offset 4097 to UVC and accepted an ISO IN wire
+length of zero for a submitted length of 64. A backport of an earlier
+revision of this validation rejected both malformed UVC replies with
+-EPROTO and preserved the submitted offset and length in the completion
+callback. Normal UVC capture and full-length ISO SG replies still
+completed. The Pi has no KASAN; the out-of-bounds read report came from
+the mainline QEMU guest.
 
-I did not boot or hardware-test this on Cubie A7S.
-Nothing to change in 7/8 from the A7S side.
+This revision was run on v7.4-rc7 in an x86_64 QEMU guest with KASAN
+and lockdep against a scripted USB/IP peer; the UVC and Raspberry Pi
+tests above were not repeated on it. Through usbfs, ISO IN replies
+with gaps, without gaps, without data and with one failed frame, and
+an ISO OUT reply, each completed three times in a row on one
+connection. Replies with a smaller, larger, negative or zero packet
+count, a changed offset or length, or a frame length or reply total
+that was too large, mismatched or negative were each given back with
+-EPROTO in the URB and in every frame and with error_count equal to
+the frame count, and the connection was closed. A test-only driver
+submitting two-frame ISO IN SG URBs saw two replies needing relocation
+fail with -EPROTO while two in-place replies completed, all on one
+connection. There was no KASAN or lockdep report.
 
-[1] https://lore.kernel.org/r/20261210152926.355111-3-pmazzini@gmail.com
-[2] https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com
+Earlier proposals also address malformed VHCI ISO offsets; see the
+links below. OpenAI Codex assisted with source tracing and drafting of
+the earlier revisions. Anthropic Claude reviewed the change, wrote the
+changes made after the second review linked below together with the
+text describing them, and built and ran the scripted-peer QEMU test.
 
-Enzo
+Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
+Link: https://lore.kernel.org/stable/20260329131810.522006-1-sebasjosue84@gmail.com/
+Link: https://lore.kernel.org/linux-usb/179705376184.2692759.18314132770948104007@proton.me/
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-267210@kernel.org/
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-268481@kernel.org/
+Signed-off-by: Yongjin Lee <contact@marulee.dev>
+---
+
+Notes (usbip-vhci-v3):
+    Changes in v3:
+    - Reject an ISO reply whose number_of_packets differs from the
+      submitted count before it is unpacked into the URB, and close the
+      connection. In v2 a smaller count, or the zero that replaces an
+      out-of-range one, skipped the descriptor checks and the error
+      cleanup for the remaining frames.
+    - On a receive error, give the URB back with the submitted count and
+      set error_count to the number of frames instead of passing on the
+      peer's value.
+    - For an ISO IN SG reply that needs relocation, fail only that URB.
+      The reply has been read completely, so the connection is kept, and
+      the message is rate limited.
+    - Drop the transfer_buffer_length < 0 test (the field is u32), convert
+      a copy of each wire descriptor with the existing
+      usbip_iso_packet_correct_endian() instead of open-coded
+      be32_to_cpu(), and print actual_length with %u.
+    
+    These address the four findings in Sashiko's review of v2:
+    https://lore.kernel.org/linux-usb/sashiko-outbox-268481@kernel.org/
+    
+    Tests of v3, on v7.4-rc7 x86_64: usbip-core, vhci-hcd, usbip-host and
+    usbip-vudc built as modules with W=1; the only warning is the existing
+    format-truncation one in vhci_sysfs.c. Not checked with sparse (the
+    packaged sparse 0.6.4 cannot parse this tree) and not run on a real
+    ISO device. The KASAN and lockdep QEMU run described in the commit
+    message has 20 cases: 6 with valid replies, 13 with malformed replies,
+    and one using a test-only driver for ISO IN SG. In one valid case the
+    control replies carried a packet count of 0xffffffff; the new check
+    applies to ISO URBs only. The same 20 cases run against v2 confirmed
+    the reviewed behaviour: a reply that dropped the last of 8 frames
+    completed with status 0 and the peer's error_count, a negative or zero
+    count left the connection attached, and the SG reply needing
+    relocation closed it. The UVC and Raspberry Pi tests listed for v2
+    were not repeated on v3.
+    
+    Tool use for v3: Anthropic Claude was asked to address Sashiko's
+    review of v2. It wrote the changes listed above, the scripted peer
+    and the test-only SG driver, and ran the builds and the QEMU guest.
+    The peer, the test driver and the logs are available on request.
+    
+    Changes in v2:
+    - Check every wire ISO descriptor before copying any frame into the URB.
+    - Require the returned offset and length to match the submitted frame,
+      and bound each actual_length and the reply total.
+    - Clear per-frame actual_length and set per-frame status to -EPROTO on
+      malformed receive before giving the URB back.
+    - Preserve ISO IN SG replies whose compact data already matches the
+      submitted offsets, including short replies; reject replies requiring
+      data relocation that the contiguous-buffer padding helper cannot
+      safely perform on SG.
+    - Validate returned wire descriptors for VHCI ISO IN and OUT before
+      changing URB frame fields. Keep SG relocation handling scoped to IN.
+    
+    The v2 changes addressed Sashiko's review of v1:
+    https://lore.kernel.org/linux-usb/sashiko-outbox-267210@kernel.org/
+
+ drivers/usb/usbip/usbip_common.c | 40 ++++++++++++++++++++++
+ drivers/usb/usbip/vhci_rx.c      | 58 +++++++++++++++++++++++++++++++-
+ 2 files changed, 97 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 100f89206..9efa315eb 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -714,6 +714,41 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 		return -EPIPE;
+ 	}
+ 
++	if (ud->side == USBIP_VHCI) {
++		struct usbip_iso_packet_descriptor *wire = buff;
++		unsigned int buffer_length = urb->transfer_buffer_length;
++		u32 validated_total = 0;
++
++		/* Check every wire descriptor before changing any URB frame. */
++		for (i = 0; i < np; i++) {
++			struct usb_iso_packet_descriptor *frame =
++				&urb->iso_frame_desc[i];
++			struct usbip_iso_packet_descriptor desc = wire[i];
++
++			usbip_iso_packet_correct_endian(&desc, 0);
++
++			if (frame->offset > buffer_length ||
++			    frame->length > buffer_length - frame->offset ||
++			    desc.offset != frame->offset ||
++			    desc.length != frame->length ||
++			    desc.actual_length > frame->length ||
++			    desc.actual_length > buffer_length - validated_total) {
++				dev_err(&urb->dev->dev,
++					"recv iso: frame %d outside submitted range\n",
++					i);
++				goto vhci_error;
++			}
++			validated_total += desc.actual_length;
++		}
++
++		if (validated_total != urb->actual_length) {
++			dev_err(&urb->dev->dev,
++				"recv iso: total length %u != actual length %u\n",
++				validated_total, urb->actual_length);
++			goto vhci_error;
++		}
++	}
++
+ 	iso = (struct usbip_iso_packet_descriptor *) buff;
+ 	for (i = 0; i < np; i++) {
+ 		usbip_iso_packet_correct_endian(&iso[i], 0);
+@@ -746,6 +781,11 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	}
+ 
+ 	return ret;
++
++vhci_error:
++	kfree(buff);
++	usbip_event_add(ud, VDEV_EVENT_ERROR_TCP);
++	return -EPROTO;
+ }
+ EXPORT_SYMBOL_GPL(usbip_recv_iso);
+ 
+diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
+index 741107a96..c6cb838d6 100644
+--- a/drivers/usb/usbip/vhci_rx.c
++++ b/drivers/usb/usbip/vhci_rx.c
+@@ -60,6 +60,8 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
+ 	struct usbip_device *ud = &vdev->ud;
+ 	struct urb *urb;
+ 	unsigned long flags;
++	int submitted_packets;
++	int i;
+ 
+ 	spin_lock_irqsave(&vdev->priv_lock, flags);
+ 	urb = pickup_urb_and_free_priv(vdev, pdu->base.seqnum);
+@@ -73,6 +75,19 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
+ 		return;
+ 	}
+ 
++	/* The peer must not change the number of submitted ISO frames. */
++	submitted_packets = urb->number_of_packets;
++	if (usb_pipeisoc(urb->pipe) &&
++	    pdu->u.ret_submit.number_of_packets != submitted_packets) {
++		dev_err(&urb->dev->dev,
++			"recv ret_submit: %d ISO packets returned, %d submitted\n",
++			pdu->u.ret_submit.number_of_packets, submitted_packets);
++		urb->status = -EPROTO;
++		urb->actual_length = 0;
++		usbip_event_add(ud, VDEV_EVENT_ERROR_TCP);
++		goto malformed;
++	}
++
+ 	/* unpack the pdu to a urb */
+ 	usbip_pack_pdu(pdu, urb, USBIP_RET_SUBMIT, 0);
+ 
+@@ -80,17 +95,58 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
+ 	if (usbip_recv_xbuff(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
+ 		urb->actual_length = 0;
+-		goto error;
++		goto malformed;
+ 	}
+ 
+ 	/* recv iso_packet_descriptor */
+ 	if (usbip_recv_iso(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
++		urb->actual_length = 0;
++		goto malformed;
++	}
++
++	if (usb_pipeisoc(urb->pipe) && usb_pipein(urb->pipe) &&
++	    urb->num_sgs) {
++		unsigned int packed_offset = 0;
++		unsigned int buffer_length = urb->transfer_buffer_length;
++
++		/* SG receives compact wire data; only accept frames in place. */
++		for (i = 0; i < urb->number_of_packets; i++) {
++			struct usb_iso_packet_descriptor *frame =
++				&urb->iso_frame_desc[i];
++
++			if (packed_offset > buffer_length ||
++			    frame->actual_length > buffer_length - packed_offset ||
++			    (frame->actual_length &&
++			     frame->offset != packed_offset)) {
++				/* The reply was read completely; fail only this URB. */
++				dev_err_ratelimited(&urb->dev->dev,
++						    "recv iso: SG frame %d requires unsupported padding\n",
++						    i);
++				urb->status = -EPROTO;
++				urb->actual_length = 0;
++				goto malformed;
++			}
++			packed_offset += frame->actual_length;
++		}
+ 		goto error;
+ 	}
+ 
+ 	/* restore the padding in iso packets */
+ 	usbip_pad_iso(ud, urb);
++	goto error;
++
++malformed:
++	urb->error_count = 0;
++	if (usb_pipeisoc(urb->pipe)) {
++		/* usbip_recv_iso() clears the count when it rejects it. */
++		urb->number_of_packets = submitted_packets;
++		for (i = 0; i < urb->number_of_packets; i++) {
++			urb->iso_frame_desc[i].status = -EPROTO;
++			urb->iso_frame_desc[i].actual_length = 0;
++		}
++		urb->error_count = urb->number_of_packets;
++	}
+ 
+ error:
+ 	if (usbip_dbg_flag_vhci_rx)
+-- 
+2.43.0
+
