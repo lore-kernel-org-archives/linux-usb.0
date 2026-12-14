@@ -1,83 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245506;
-	b=FcHs3RMbm0Qsdc80tYmrWSpcyp2ErGSlnDctp5bPlzf8OSaDeWz6ZSZo5kHbQmJYXoH4
-	 /2ZnSC3m2bvTrEJL2hXmrN4KzMH0hF8gVUY4cUJeWoQhxYlNtPYRC1iewK7zsYRiVm75C
-	 4rhIHeeheZG/gssfhM9wwH6ILY+YNRCbGzeVJuKZtBITchadv+0Ckgz3pjJcY/btnOr/3
-	 lZCpvAlyDM808YvDcfWbknasYSlEqpEP/q/3nLUICZ680ICc2OJNm0SxIiImMjfbHIsjT
-	 jmUW17zp6vIPTCfg+zuW9cKgjBbXQvARwXMQH3aRf3pKwg/VS9nXh2nKNMZmNuU2MOQ==
+	t=1797245578;
+	b=sXV3/eAXa2l15+2n8xkEcjLKKpRGYP8rn4ljsuOkCmiqR7Utd6+N2M+13QMRO+9Azh0S
+	 yJwdjpJDkaA3DYbe+aK7ziVo66oUMZTdHr4MBT6itP0KcSSKoijuS4+qHg4YeC30b1e5X
+	 7CdewNCzK8pnIKR7OG6PtLXI19P4Mk9RU6Dx8maJDHFmrb6hELa0D7IlnMKe+nTHdBrUS
+	 gWakHJAD8VMiqhkCiLHRdL1pa59oy1HfNrgrEhBfS2ZfCfKDo5EwpmlZ+4xt10h2DanuX
+	 VwsBwnRllhfpGCN14iAJmNenIRCesTLfELFDbQWVipNFCd0tZO/4QN+aO0wB4DCjFVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245506;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mISS0ZX979XsXGhPDADy3sKuHzlkw3yKxfaWxtxjqpM=;
-	b=TUFzZX44t6V3VvV+5q2HJDYFLydtVFjHAgS8ZlDRmDP+4m9IR3Ii3iGx9MP6F22Y32q0
-	 2gtN9s4k2AwvtLWafXPm8iQhVAulCgLaIXX96nPayOFDd+P8eYmvNKNaNPepm7A4xVGpT
-	 hxwglzg7H3weTxdMpnpQh+3Z8ax8ap7pHeoJqPGnjap3neGqiGoJL3LoDD7W+DWYDrpjU
-	 9P6U49PwkPsREEk8+OMrTlQ8mlgCXnlWi9CIZ59rXe8vhKyFos44owtN9mhjTc2kHpPlK
-	 Ds0JEFxN/MPmq8fmEQ8OrJdDM/aL0ZzNEb/rlKxJXwdoj+V3g14UPSFqB2bB64TlZ5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245578;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AePvjQPFYG9CntZS2Yh/Gwuguf5guDMI7LfiWNbxT/0=;
+	b=cK3IFMinqHaaqCixTWQ/QPOmuFWy1HOFhx8qfQYJk64Vc1PQeOSQPC39qtCg3q7hgTAa
+	 BerUJnS2DbB78+3UUjTR49KN9DlRTLkHaMuX2ElZe8Z/hh9rQHQFQuw3KndBMRJAdC9Ij
+	 Zeb1PmYWcOfdfZON9RKg5+IMfgbSOEL7w/LsccJOy9zIKUnty/ifOmXliCeV4ERvl9XNi
+	 lGX97j2oSgZxD5TBQvuIJeiuQXTRn1FQ54rXmxbGr8kpihzb7I/aBLPR+TZGbyDuyePXJ
+	 /uthwElu36WzdZZxyo7hp1L7eQd7uLq0DFe2vReAv+kP9pPU9yWwnP27KdAppDYKf0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cN/n09fJ";
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NxF5YQD1;
+	arc=none smtp.remote-ip=43.163.128.47
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1F8606A31D;
-	Mon, 14 Dec 2026 10:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3966E606A31D;
+	Mon, 14 Dec 2026 10:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3966E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cN/n09fJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797245507; x=1828781507;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mISS0ZX979XsXGhPDADy3sKuHzlkw3yKxfaWxtxjqpM=;
-  b=cN/n09fJ8NzhodwR+lFNZA+P959qaG5GJvBPVSJEKo3Lt3pxCMXTS/1h
-   m24Dx2VBIFe2qebTyv0DApllwjSv9W5Q8KNtHvOe7c01Xn/PJz4VnGX/j
-   QpCkJWLv8eUpQSUT7NcO4/i25Tmw1HmlQawXfJjOgeM721EU8Q+AuTiss
-   K/mRnYXihlDdjCQLoQexQ9/QNj9nZgzDpyK0LLWs1BKQavPfQq8UrKO8x
-   ctYWmGJC8LyidTlILvB2/guX44mURdYEFb7Dh7LhjEplc3I4JUmm+OEtH
-   eHV9ImKfUBTmn2GYxclPwwCO+65X6EfHMyehHM8gZ5vjJii+ssN4zIXmM
-   Q==;
-X-CSE-ConnectionGUID: f6LUDp8OS6+8Cd+xnYLPrg==
-X-CSE-MsgGUID: LtgRH4l/SN6PYBOR95kP4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6279836"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6279836"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:51:46 -0800
-X-CSE-ConnectionGUID: 7hXZb7nlSb2rOrjQaxLsQA==
-X-CSE-MsgGUID: FqJpBnTBQVupEDtB1VsMDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16359866"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 02:51:44 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 91ECC9B; Mon, 14 Dec 2026 11:51:42 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:51:42 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Kyle Tso <kyletso@google.com>
-Cc: Max Andreev <drunkbatya.js@gmail.com>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
-Subject: Re: [PATCH v2] usb: typec: tcpm: fix missed frs_sourcing_vbus() call
- during FRS
-Message-ID: <ax_KPiE4od1pkQaM@black.igk.intel.com>
-References: <2026112206-lapped-unvalued-8696@gregkh>
- <20261122115639.2912666-1-drunkbatya.js@gmail.com>
- <awaqAnBF94n5t3sC@black.igk.intel.com>
- <CAGZ6i=1_uR-_vFWDJx0iPe_QdWSHbACx0Ec4F5KVkbrncaf=fA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NxF5YQD1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797245567; bh=AePvjQPFYG9CntZS2Yh/Gwuguf5guDMI7LfiWNbxT/0=;
+	h=From:To:Cc:Subject:Date;
+	b=NxF5YQD1TDjZvG2DD54+oPlTco346FzhkLDaxzVyW5CIh2q2wRZtEvQiP5+fm8N9K
+	 SQlYnEPRAAuiAUyZHhc5em+FyKv+VMVIN6+vSy7XRFMs97kvMafEEQclbpixrmpICC
+	 Y9QTJ2EUpKU0R+ekL555TK+zhXwKO1K87YjnPc8A=
+Received: from Liujunyuan.. ([58.19.27.46])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id CF4A0898; Mon, 14 Dec 2026 18:51:52 +0800
+X-QQ-mid: xmsmtpt1797245512tj7rwnqzl
+Message-ID: <tencent_5CE7CA90D93A0802C13607BDEE21F4D4EF05@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJ74CSQwHRKoTXFnCcCHVExPtlSPPtqJ3tCgPUslCGXGkT75Sw0t
+	 1sJdl9peBVVendxwuSAFG5JDn+RdXm2+e8kRTR1DQ2AYCLMU8/2fXQes+dYcW5mKNE1WpGV1Kw/U
+	 qALU1GW4o3Kh/pvruDDsKW9DWR9ePnQcyfgWF9x38SAhFSesy1lDiY89++ITNJbExgJemMXv5pPz
+	 KeLtvXY8udvMXq6a0IhyYfn8//1BXSPQvfeOCRW+KIfP+9Q6AWZ9+DRxdGoOODvkltBIXv/q4znI
+	 uewY6MHrFv+aC5Bb7jDREeNks9XDW9joRsqLgSkWqgVyDajCBCrDdxttEutgVdvj75pZUbP9NxIZ
+	 iyO2ZIoIkXzLNB+WbbichC+iyb1844coDqbmKVd/TIS8DDlWsdHSY7FeAm7qG5DriXHLoqyZOEho
+	 IjrC/FzEuwmlUEQEqvaORtL86Ww/RhzR1Z+EvnYPp+uNEQpdCc8Qa61r1RFPC0//lDmBccg9ap4N
+	 ua0F1yLQ0eoiFKPXmAvi4abux8p/FchG9EKb43OlzGcespWI0wBPQvR8UzZdbzZqMqq2FJafDY+b
+	 DqW4deiwwNJvx8/eEOCIfreluYP2YUSJ4p7EXApPKJCHm8BK4Xb7wSH6VGSUoZ4UByxWa5FLExKu
+	 BQxKI+kpZYzGljd3z5K1QyDHBwTHkGZxP2iDy+se8/NzSma7JTQnKll6wItjzAPLOL7ZQHTkrLpX
+	 yqrLzh5NhAJyLQ1hzkKCn2/b3ydMRfd6igpK0DBHyNoilfR2pAd74IIPugYXJ+Re2pOF9W22+7Qf
+	 or5PHNC1Nx+wQiwucQS4CVd6TmAcVdkyBavIBhxNwJJeve2HdinieNo6djIggJppc3nTMt99jR12
+	 gW6LN2KTMT/tO2r+Q3kQJBLisD8yS3CZpZIOr9Nf8EkbK/jF9GMNhwytnJ1eWm4ulMwuCKsPi/uS
+	 /Yp3ZZIMnKf6yyJgmRTz1rfbGOzYpqMZ6iquoghNKpxTm5bACdKYInHGxI5nQqjq2MMxldFT1KEq
+	 /k4C33EbALKuy5GYVom4vMlofYj4Quu39S4lOnZllbTL0A14H3Ewx45/AvykW7lLLKn+isUg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Liu Junyuan <2058432396@qq.com>
+To: nkapron@google.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com,
+	Liu Junyuan <2058432396@qq.com>
+Subject: [PATCH v3] usb: gadget: udc: handle NULL request in tracepoint
+Date: Mon, 14 Dec 2026 18:47:51 +0800
+X-OQ-MSGID: <20261214104751.15828-1-2058432396@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -87,30 +79,74 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGZ6i=1_uR-_vFWDJx0iPe_QdWSHbACx0Ec4F5KVkbrncaf=fA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 10:33:20PM +0800, Kyle Tso wrote:
-> On Sun, Nov 22, 2026 at 11:56:38AM +0000, Max Andreev wrote:
-> > Since commit 0908c5aca31e ("usb: typec: tcpm: AMS and Collision
-> > Avoidance") the TCPC reports sourcing vbus while the port is still in
-> > AMS_START with FR_SWAP_SEND as the upcoming state. Because of
-> > _tcpm_pd_vbus_on() ignores this state, frs_sourcing_vbus() is never called
-> > during FRS.
-> 
-> Nit: "Because of _tcpm_pd_vbus_on() ignores" -> "Because _tcpm_pd_vbus_on()
-> ignores".
-> 
-> Otherwise looks good to me.
-> 
-> Reviewed-by: Kyle Tso <kyletso@google.com>
+usb_ep_alloc_request() passes a NULL request to
+trace_usb_ep_alloc_request() when ep->ops->alloc_request() fails.
+The udc_log_req tracepoint assumes req is non-NULL and dereferences
+req->length, causing a NULL pointer dereference.
 
-Thanks Kyle. With that fixed:
+In the syzbot reproducer, raw_gadget binds to dummy_hcd. The dummy UDC's
+dummy_alloc_request() returns NULL when its kzalloc_obj() allocation
+fails, including under fault injection.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Make the tracepoint handle req == NULL so allocation failures can still
+be recorded safely.
 
-Thanks,
+Reported-by: syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2a7ce560c30c4ca3bc22
+Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
+Signed-off-by: Liu Junyuan <2058432396@qq.com>
+---
+Changes in v3:
+- Explain how the allocation can fail in the dummy_hcd/syzkaller path.
+- Keep the explicit zero assignments because trace events do not provide
+  a macro that zeroes the whole entry automatically.
 
+ drivers/usb/gadget/udc/trace.h | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
+index fa3e6ddf0a12..bcf89b5693db 100644
+--- a/drivers/usb/gadget/udc/trace.h
++++ b/drivers/usb/gadget/udc/trace.h
+@@ -239,15 +239,27 @@ DECLARE_EVENT_CLASS(udc_log_req,
+ 	),
+ 	TP_fast_assign(
+ 		__assign_str(name);
+-		__entry->length = req->length;
+-		__entry->actual = req->actual;
+-		__entry->num_sgs = req->num_sgs;
+-		__entry->num_mapped_sgs = req->num_mapped_sgs;
+-		__entry->stream_id = req->stream_id;
+-		__entry->no_interrupt = req->no_interrupt;
+-		__entry->zero = req->zero;
+-		__entry->short_not_ok = req->short_not_ok;
+-		__entry->status = req->status;
++		if (req) {
++			__entry->length = req->length;
++			__entry->actual = req->actual;
++			__entry->num_sgs = req->num_sgs;
++			__entry->num_mapped_sgs = req->num_mapped_sgs;
++			__entry->stream_id = req->stream_id;
++			__entry->no_interrupt = req->no_interrupt;
++			__entry->zero = req->zero;
++			__entry->short_not_ok = req->short_not_ok;
++			__entry->status = req->status;
++		} else {
++			__entry->length = 0;
++			__entry->actual = 0;
++			__entry->num_sgs = 0;
++			__entry->num_mapped_sgs = 0;
++			__entry->stream_id = 0;
++			__entry->no_interrupt = 0;
++			__entry->zero = 0;
++			__entry->short_not_ok = 0;
++			__entry->status = 0;
++		}
+ 		__entry->ret = ret;
+ 		__entry->req = req;
+ 	),
 -- 
-heikki
+2.43.0
+
