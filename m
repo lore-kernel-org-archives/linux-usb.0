@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267646;
-	b=zOiG94RvNpIL3WUKBuumReOK3JbsXk8vnNts6gFpG/D70N5wq98K4LELMIuAm14wNaly
-	 mFlBuW5moOmiVcLrCiRxFBNNNkcgMO+/reAroDkrSA1ZybAkv22m0DZgMfmTedV6JC5ed
-	 p7IodsSodP9HPOkNugk4Eb0DmTLlqDgr5wPKTptAnGAZKvXZjNBhJlEhK2iu4N5vYY5ZZ
-	 IGTAHsuR6Uz21LGHXGl4/58h+cmPMiZcJ7F/kwwpoKTBbuTR/dRtvzJ25vyn+I7qxwvDz
-	 2Yib77GzQMfrdH8qkYVp+ZSe/sekD8wNK2ZqK0W3/pe0QWo42h0FWDF8DdY399m2xTQ==
+	t=1797268128;
+	b=0PTNrwoNhOptdohMzx1KOADCdL+SuNO6LM/YIkhtPovoYhgdyjmV4mKvdifZ61JFdPWz
+	 Bqat2Y9yaSvTH0W+FLkRMzZ/zWohWQgzTb4NdHSwETbOLuZfsR7qC+jV8ezGbcIuhRLKM
+	 0gDNfiKE9kf6pFNNV6sh8TpacMmfeQBOpQExRTlqmooEyHpJZXKZdLAr9OPsBs1isJUHD
+	 OiqmcMrg6UFYJ0iS/LGUoUR2KrbvizKpA5WGAoL4xkNlbnMJE0P/6kGA8+Nj5ZWkDfYEe
+	 tB7cIAyK2zJPmmJi3bGJh6Azf+1EioSKgAYeypGCZ9vHb6nSUgtFsD0L1GGOpayo8Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267646;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=x0gh2C2b1uRHM0+oSG0litgmQzUFIt/eRXgfUoiJp2g=;
-	b=EhW6ITXczaS2pJAiZ7GBbPUr453l3ZwCUWmZpe4qPJuFkWKECczY720dvAgQ4eEhssqY
-	 VjPbgB3/CEGnS9WhZK/4beKyGcJq9z4f7+rbISItvt/hUCam9kcesN71NpHksOj8bTYgK
-	 +z24WCoguyZ3DjoXTtjKucZLJs17rdroAuG41E8NaFV+576S4AkSYHhQWXlPI5ROKL94x
-	 B3Cw8oBaAatsVMLY07jSSQGdUetC81n/+/IdurZmYLNVzMME8Mo0fBFMk4GQsLKqPCwr5
-	 pkh0TgAtbgQj6Hyfo2kuycQmHTV6sKV/NI6bSYNqQv+uxLKIMaIeyLYE7cy+btculFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268128;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TyitzZTxV28zN34ncPJpH/NIvZCuNqrRrguTUaFDGd0=;
+	b=0iZy3II0f9XDLAzshopjV9i7AhnkIQ8rw6V56TP4KOnMwTUhn+Y7LOKg7Mh3/xwAiWo+
+	 a9d53aW5BfUK89fi6Z7kJNMf0iQuStc6hz6GfhA4z1Xw1Y/PRyt5iCsDMPIWOmSv+GPVF
+	 YLRA/SLY7UEsxT4sFF2c64J0mBGYdc8+16sgH90sU82Gudw3OMMRSzvKG/sMKAhJgw2OQ
+	 5rr+iZnueQGGIY+QqaieolHxTDInNrVnQQPzbQasaDQ/AN+Jo79GSKqjxuOndZQdposxG
+	 2v6n2WJqR5ocb++QWG0c36rPwvjmPGB5h8vxkrSLZdzfpE5DDXhxQbP7zf8r50D7E+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBleXH0Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="iUpzdf/4";
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=aylV+G9H;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5580A606A31D;
-	Mon, 14 Dec 2026 17:00:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7710606A329;
+	Mon, 14 Dec 2026 17:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7710606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBleXH0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043EA1F01565;
-	Mon, 14 Dec 2026 17:00:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267646;
-	bh=x0gh2C2b1uRHM0+oSG0litgmQzUFIt/eRXgfUoiJp2g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PBleXH0ZRR8Eos44BmEwFtBAz/tLZ/wV+koscJ7X3divXOENJeV6Fp7R11T+0gVIf
-	 fYycPqCof0YnjaWWeYTb7wsba8pV+B3BVTW6c31WrcHuVymRslhlk3RHEoMIKz/+MQ
-	 iWGnuuzIiQr9nY+CLJRqSXgqUokxZqo3yX8AQ9nL0iUcbCDIgL00s7EsWdmzCoNfn9
-	 gnpuBdauN7WRm4Lkjskx7EqBYSIfP/V2lqAyT3s4LHXYYw6ahqQMoLGxdej2qDEI3i
-	 QBjiaaIaNu14qLDe8GQ7rxSEZ5u91aQcn5Hubg+fcQclQ7BXq8I8rhUAoOgxrFNrvj
-	 ZTE1NnZPH+klw==
-Message-ID: <sashiko-outbox-269098@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] tty: tty_port: release ldisc before shutting down
- port on close
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johan Hovold" <johan@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
-In-Reply-To: <20261214163841.2828495-2-johan@kernel.org>
-References: <20261214163841.2828495-1-johan@kernel.org>
- <20261214163841.2828495-2-johan@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=iUpzdf/4;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=aylV+G9H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797268119;
+	bh=xSVCH8q3bYwB+Yw6YEkOeYsz+w+EQYZDq0GLD9Jutug=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=iUpzdf/41+FVEvpI0PkUxaDFL2ZlLFe3554lcnV3Ul3Ar1zA2nyCncOSvlipEvI8+
+	 XE/wmxFEIcfQbry65T+D0MKTr+BRG6AMFgcj35XlNC4kqPAgbDhlA4fdUQ9XKNBIyr
+	 9RB8CebtH3dUqhbnX4ya/jRzOnuMIBM9SgRGOx7IMbJHRvShXh9qkB0A90SxwtTObH
+	 ExcIh03bDvdfgqf8j8sVb2ViGylRmBHyWeMFgoJdeiDMGzMtbBiR8kkGal0vXSdfkA
+	 ffCsAzmlDu+XwiB5G6JIpkKVPPwT13cx9c2+pjPjS0m5PzTNn+D4NdfvsaaFvrFJUw
+	 AZ5PIsXd5CuIg==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id D94864A182; Mon, 14 Dec 2026 17:08:39 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797268118;
+	bh=xSVCH8q3bYwB+Yw6YEkOeYsz+w+EQYZDq0GLD9Jutug=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=aylV+G9HN9gfVundAlzcpiYxou3aDTq6h3O8UR+T/GTEmV14odcwIWWegPWOniXoN
+	 w1/a3tYagPt2PVjhO/iuo4wS0kd4V9kXCd7QEi8RPA//tUYI3OEB90IK9aYSixtQlX
+	 3AFG87CvkODOp06qeeJXwowHgy+/7Yw4UWAkoZWzbdLPMOVgK5sBnEY4bHAPM0E8l7
+	 p+baySZmGJIwDpA5sKqTQL7GtZ0ycC1DN8nxHXOWrzmEi4goVaZS+8uqlXnQBjFXzj
+	 CigM9w/tvLxc/4CNBKFQNUGzIhmU+L8RarwD9tHV2YD8g3lFn97ZKJ6yGy8lcuoSPj
+	 Lr1oEs4Cqn+aA==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 937564A16A;
+	Mon, 14 Dec 2026 17:08:38 +0000 (UTC)
+Message-ID: <09dc97db-c5f8-4890-ab0a-ecf6152b4fb0@birger-koblitz.de>
+Date: Mon, 14 Dec 2026 18:08:20 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,114 +73,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:00:45 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 0/3] net: usb: ax88179: Add support for PTP
+To: Willem de Bruijn <willemb@google.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Manuel Ebner <manuelebnerli@mailbox.org>
+References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+ <willemb.3179fd2de9f7@google.com>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <willemb.3179fd2de9f7@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] tty: tty_port_close_start() releases ldisc while tty->count >
-  1
-- [Medium] tty: nested tty_lock() with same subclass on N_GSM0710 close
---
 
-commit 3d3440fb8b05bf2782117a98c74004347fd0a3da
-Author: Johan Hovold <johan@kernel.org>
 
-tty: tty_port: release ldisc before shutting down port on close
+On 13/12/2026 5:15 am, Willem de Bruijn wrote:
+> Birger Koblitz wrote:
+>> The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
+>> the AX88772D, which shares the same MAC as the AX88179A and merely
+>> has a different 100MBit PHY and all versions of the AX88279 support PTP.
+>>
+>> This adds a complete implementation of PTP for these devices. It was
+>> tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
+>> version of the AX88772D. It was cross-verified with an older version
+>> of the AX88179A.
+>>
+>> Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+>> ---
+>> Changes in v2:
+>> - Move all length manipulations of the ptp_info SKB queue with TX
+>>    timestamps into producer context to prevent races, age out stale
+>>    SKBs and cap maximum queue length
+>> - Use index i to access ptp_info buffer instead of reading 0 element
+>> - Fix error paths and resource cleanup in register()/unregister()
+>>    of PTP data structures
+>> - Kill work before suspend and make sure URBs are also killed,
+>>    re-enable work only when link is up
+>> - Use SPEED_* instead of ETHER_LINK_* on AX88179A timing
+>>    calculations
+>> - Fix endian converion of 32 bit writes for the PBUS
+>> - Use BIT_U64 for AX179A_RX_PD_PTP
+>> - Fix off-by-one nanosecond carry in ax88179a_ptp_adjtime()
+>> - Link to v1: https://lore.kernel.org/r/20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de
+>>
+>> ---
+>> Birger Koblitz (3):
+>>        net: usb: ax88179: Add PTP data structures and definitions
+>>        net: usb: ax88179: Add PTP Implementation
+>>        net: usb: ax88179: Enable PTP
+>>
+>>   drivers/net/usb/Kconfig            |   1 +
+>>   drivers/net/usb/Makefile           |   2 +-
+>>   drivers/net/usb/ax88179_lib.c      |  20 +-
+>>   drivers/net/usb/ax88179_lib.h      |  10 +-
+>>   drivers/net/usb/ax88179a_devices.c | 173 +++++++-
+>>   drivers/net/usb/ax88179a_ptp.c     | 883 +++++++++++++++++++++++++++++++++++++
+>>   drivers/net/usb/ax88179a_ptp.h     | 244 ++++++++++
+>>   7 files changed, 1318 insertions(+), 15 deletions(-)
+>> ---
+>> base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+>> change-id: 20261129-ptp-5cc2670802f5
+>>
+>> Best regards,
+>> -- 
+>> Birger Koblitz <mail@birger-koblitz.de>
+>>
+> 
+> Patch 3/3 fails build_allmodconfig_warn with two new sparse errors in
+> drivers/net/usb/ax88179a_devices.c (lines 1188 and 1202, restricted
+> __le64 * vs unsigned long long * comparison), which also blocked further
+> nipa checks. Please fix those sparse errors in v3.
+> 
+Will be fixed in v3.
 
-This commit moves tty_ldisc_release() into tty_port_close_start() so the
-line discipline is torn down before the port is shut down on final close,
-and replaces tty_ldisc_flush() in tty_port_close_end() with
-tty_buffer_flush().
+> pw-bot: cr
 
-Link: https://lore.kernel.org/20261130114616.31927-1-25031212351@stu.xidian=
-.edu.cn
-
-> diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-> index 4ca4796d13097..61d5f201cacf3 100644
-> --- a/drivers/tty/tty_port.c
-> +++ b/drivers/tty/tty_port.c
-
-[ ... ]
-
-> @@ -673,8 +673,11 @@ int tty_port_close_start(struct tty_port *port,
->  		if (port->drain_delay)
->  			tty_port_drain_delay(port, tty);
->  	}
-> -	/* Flush the ldisc buffering */
-> -	tty_ldisc_flush(tty);
-> +
-> +	/* Release the ldisc */
-> +	tty_ldisc_release(tty);
-> +
-> +	tty->closing =3D 0;
-> =20
->  	/* Report to caller this is the last port reference */
->  	return 1;
-
-[Severity: Medium]
-Can tty_ldisc_release() here tear down the line discipline while another
-task still holds a reference to the tty?
-
-tty_ldisc_release() assumes a final tty close: it clears tty->ldisc and
-leaves TTY_LDISC_HALTED set in tty->flags.  However, tty_port_close_start()
-runs when port->count reaches 0, which can happen while tty->count > 1 if
-another opener is sleeping in tty_port_block_til_ready():
-
-CPU0 (close)                      CPU1 (blocking open)
-                                  tty_reopen() (tty->count =3D 2)
-                                  tty_port_block_til_ready()
-                                    port->count-- (port->count =3D 1)
-                                    port->blocked_open++
-                                    tty_unlock(tty)
-                                    sleep on port->open_wait
-tty_release()
-  tty_lock(tty)
-  tty_port_close_start()
-    --port->count =3D=3D 0
-    tty_ldisc_release(tty)        <-- tty->ldisc =3D NULL, TTY_LDISC_HALTED
-  tty_port_shutdown_locked()      (skipped: port->console is set)
-  tty_port_close_end()
-    wake_up(&port->open_wait)
-  tty_unlock(tty)
-                                  (carrier rises)
-                                  tty_port_block_til_ready()
-                                    port->count++
-                                    return 0  <-- open succeeds, no ldisc
-
-On a console port with CLOCAL cleared and carrier low,
-tty_port_shutdown_locked() leaves TTY_PORT_INITIALIZED set and
-tty_port_close() skips TTY_IO_ERROR.  When carrier rises, open(2)
-succeeds without re-running tty_reopen().
-
-The caller then holds a broken fd whose read(2), write(2), poll(2), and
-TIOCSETD calls fail as hung up and whose RX input is dropped.
-
-gsmtty_close() in drivers/tty/n_gsm.c hits the same mismatch because
-gsm_dlci_begin_close() closes asynchronously without clearing
-TTY_PORT_INITIALIZED before tty_port_close_end() wakes blocked openers.
-
-[Severity: Medium]
-Does calling tty_ldisc_release() under tty_lock() trigger a lockdep
-recursive-locking warning when closing a port with N_GSM0710 attached?
-
-Previously tty_release() dropped tty_lock(tty) before tty_release_struct()
-called tty_ldisc_release().  Now tty_port_close_start() runs it while
-tty->legacy_mutex is held, which nests tty_lock() on the virtual DLCI tty:
-
-  tty_release(phy_tty)             [tty_lock(phy_tty)]
-    tty_port_close_start()
-      tty_ldisc_release(phy_tty)
-        gsmld_close()
-          gsm_cleanup_mux()
-            gsm_dlci_release()
-              tty_vhangup(dlci_tty)
-                __tty_hangup()
-                  tty_lock(dlci_tty)  <-- same lockdep subclass
-
-Because tty_set_lock_subclass() is only called for PTY slaves, both
-phy_tty and dlci_tty use TTY_LOCK_NORMAL, causing a lockdep splat on
-normal close of any tty_port serial device with an open /dev/gsmttyN DLCI.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214163841.2828=
-495-1-johan@kernel.org?part=3D1
