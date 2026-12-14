@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266986;
-	b=Os5Ud6CP4UvN2a39n3BVvb3CADgnIo1FVsHoOj8NiyzOARLGg0wYSg0t0gqmmkppEk1H
-	 LkYF+boGS+L0/FD/lm3mrm/I+O7cCkCml53bT+oWtlYtip1eXEV38sxmoGmu08z6ZzGp2
-	 cVmoPrw8JKwvy4BwQNbEmjeFebhQeNOFwCHNSpsYbnm4sO4BhnqeOTiomKpEL8jg0xM/p
-	 xAdKUB5AO1ICaFqtlSmkuXmkgeb/Z5ZGb4hzqZYhACNgnUHUyy3QUiXjEmwQYhkmj9Q1C
-	 +So6aSwQ1+tTHT9U3q/7iVXJck9QM72K6oO/ag7gGPzqZGlcoZ0y+r3TBEAm/3czAww==
+	t=1797267192;
+	b=5i9owldTMC0Sr9ZFhjGKmx0EmcAr/JJzGCeNn64hJ+XxRlxsLKU36k0iBvHedunOsnyl
+	 Ny2LqHBsh4aTW2g+IVRGaywbZ5heZqNvmDoc6rIGCzuLOpz4EP77ediI3YFBglyMaoeJp
+	 6J1jnSLlglcSdYToeIfTL78HEBtgN7cGuUhX8kwHA7BLOtjK3G6ASrsCZrwouR8KGwfV+
+	 MyKdEDpAVTdL38suUrmm1KxYgTqK39U93XMV67fVwxR4wttNBC9FYZ2C9lYJ8Q/qgOQNU
+	 RPfV8Rx/DF9NmsDKOQvHCYAaYzecrvEwUYw9VDzE9xlrpbTjwWoE/al3GFxhRiQmbIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266986;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N9iQjYPJUCbQYMzELIu2dHoatQfaJn+gBhsKqgeck18=;
-	b=3aMGa9XnkVuzSDXhYu03l20X+2FAzaTkuvhHNBfC3KMiaP2vNebo6kg3QaBZQ7hfAqxA
-	 apbuWM1KfYskuQGO5A17RJ0vLfJ5joUPjDw/dO/stfR9zqyP5pbzw4q0uaPkhU+Mbklbb
-	 oM3r+8WJd9vo8F3d25ONV3r4BxOue3wFH/wCEW8YgdjI819IbkU/4dKvXp0MzcwcVBhGE
-	 9zU1armT0cL0ifr/PQdCtvm2dM6n/aCq6pGjOlsGpgFFFejd+/L+2mS7nDw87a2TGoiBm
-	 RJgBE6aYdhaafsl19V41Cr3iiUoZcHHVu0rSD3hP0A8yQEhn5xKiWi5oTqZi+geeGjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267192;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LM8hcG21rwnCuLEwtXrEr3dO970zuQKl7rWf0jKgsZo=;
+	b=WrxCddaK63ZvIxZTdBhkSBNhppLkihU1nsKzP5UBlH214X0KojX7+4Sf9IwtGY7v7Qa4
+	 DJQfjtGUll267vgTuplFmJHz6aN4v+GSHi08S/FgYYHyyWzQciJcUljwFsDurzdxj5nkD
+	 a9hpvcg9EvBb72ViApMsxCWMJergiJJfxxbrw6bAzllbATDI3fCXHr4VwJLBZozVZW47B
+	 ec10GwcNDCNjCs6Rt3lBBhXUyPqHiG2MV85LUpuonANQvVULae37uDqAHpMAtYOAYZP5x
+	 P3GVbD06RH1rPKbOB9oL1EN/K6mTeirwp9qbgUx/C+bX1+vGiHifr5/pAIfcHvs3tiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2HCv9RY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9AhBPyk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3708F606A33E;
-	Mon, 14 Dec 2026 16:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F80606A329;
+	Mon, 14 Dec 2026 16:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2HCv9RY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894A1F01572;
-	Mon, 14 Dec 2026 16:49:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9AhBPyk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160541F01569;
+	Mon, 14 Dec 2026 16:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266985;
-	bh=N9iQjYPJUCbQYMzELIu2dHoatQfaJn+gBhsKqgeck18=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d2HCv9RY3RS50730mVo4E/3EwHDbDmhQxcKN5JFK0ISokTmzMbEz0i53kulOtUWZY
-	 OX1boUI/Tu6/ozy8kxdjbk6lbPjKJq5wTVumNxGYoLRMj9xuIXj2gpQTzuCfP8e3Fa
-	 dpIeFpB5eHY7bBvUZI7JmBXglMKB+k1pNnT0Bb2U7+h23JHTu0Vzxw1ennazZAyhrD
-	 KFc932pQKgHBURQ2DZTMeveGgtozUZn9dzhpziw/ZjRx7oyZqBYdt4YO+d45ju7m0F
-	 aWMJrssPcVpmqLBWntoY3tTzlVLJy/nD0XkQAMV0hAkKWWH4M/pDchL5wdNOBwlVKZ
-	 7CKg8g61Kd+hQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd9F9-0000000Bs0t-3CcX;
-	Mon, 14 Dec 2026 17:49:43 +0100
-Date: Mon, 14 Dec 2026 17:49:43 +0100
-From: Johan Hovold <johan@kernel.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] USB: serial: mos7840: fix use-after-free in write path
-Message-ID: <ayAeJ9yVcn1ohAzq@hovoldconsulting.com>
-References: <20261204162226.17678-1-25031212351@stu.xidian.edu.cn>
+	s=k20260515; t=1797267192;
+	bh=LM8hcG21rwnCuLEwtXrEr3dO970zuQKl7rWf0jKgsZo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P9AhBPykRyQFWYTsZ/+9AFR15iT5dA8OlNgEHW+p9s9Eu7jtZ/3oOP5v+87Tj36je
+	 MeQyeTYQLpWf6cMj8Y9GxeV/uYGs+mX/GHGPVtMTjDd5H3/G8/jt47rFbRdnMqjAe5
+	 a3VKnH5MJsMAsIagPx5WspLeuQ0Skc4aI2++klCw6lOlZBCLQyGC7z7Xj+kT8jXPsf
+	 7BQkoAB3siv9hfWy1DE5eAveLSZL47gmb6ooLa3IqNCp3wp1B9IgkvIk/ltN72WPUj
+	 uTWFYBKtvvTvArd7z9hIWBrVXmz3hLWZPdl1G9dMgsa3ObDfOu4a4IGTotN+6/vATS
+	 lSgOMeNg2dM1A==
+Message-ID: <sashiko-outbox-269060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] tty: tty_port: fix console hangup with blocked open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Johan Hovold" <johan@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
+In-Reply-To: <20261214163841.2828495-3-johan@kernel.org>
+References: <20261214163841.2828495-1-johan@kernel.org>
+ <20261214163841.2828495-3-johan@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,35 +60,92 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204162226.17678-1-25031212351@stu.xidian.edu.cn>
+Date: Mon, 14 Dec 2026 16:53:11 +0000
 
-On Sat, Dec 05, 2026 at 12:22:26AM +0800, YuanZhe Liu wrote:
-> The write URB pool is allocated at open() and freed at close(), but the
-> TTY line discipline can still invoke the driver write() callback after
-> close() has returned.  tty_release() calls the driver close() before it
-> cancels the flip-buffer work, so a port that is still processing
-> received data can flush pending echo characters to the driver and
-> dereference the freed URBs.
-> 
-> A KASAN slab-use-after-free was observed in mos7840_write() while
-> reading the transfer buffer of a freed urb, followed by an "urb
-> submitted while active" warning when the same freed urb was resubmitted.
-> 
-> Give the write URB pool the same lifetime as the port instead: allocate
-> it at port probe and free it at port removal, after the URBs have been
-> killed.  This matches how usb-serial core manages its own read and write
-> URBs and makes the write callback safe against a racing close().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tty: tty_port_hangup_console() fails to wake port->open_wait
+- [Low] tty: hangup_console callbacks return void expressions from void
+  functions
+--
 
-This isn't the right fix either as I/O must not be started after the
-port has been shut down.
+commit 924cd07593927b1ab83f178dfc2d0523f328746e
+Author: Johan Hovold <johan@kernel.org>
 
-> The issue was found by exercising the driver with a virtual USB device
-> during automated testing.  The change has only been compile tested; no
-> physical device was available for runtime testing.
+tty: tty_port: fix console hangup with blocked open
 
-Don't send untested patches for things like this. If you found this
-during fuzzing you are able to test it as well.
+This commit adds a hangup_console() tty operation and a
+tty_port_hangup_console() helper to reset port->count to the number of
+open consoles during a console hangup instead of calling close() in a
+loop.  It wires the new callback up in amiserial, serial_core, and
+usb-serial.
 
-Johan
+> diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
+> index 60f6060b893dc..c6d8fed1ec77d 100644
+> --- a/drivers/tty/amiserial.c
+> +++ b/drivers/tty/amiserial.c
+> @@ -1331,6 +1331,13 @@ static void rs_hangup(struct tty_struct *tty)
+>  	wake_up_interruptible(&info->tport.open_wait);
+>  }
+> =20
+> +static void rs_hangup_console(struct tty_struct *tty, int num_consoles)
+> +{
+> +	struct serial_state *info =3D tty->driver_data;
+> +
+> +	return tty_port_hangup_console(&info->tport, num_consoles);
+> +}
+
+[Severity: Low]
+Should this drop the return keyword?  Returning a void expression from a
+void function triggers sparse warnings ("return expression in void
+function") and relies on a GNU C extension.
+
+The same pattern appears in uart_hangup_console() in
+drivers/tty/serial/serial_core.c and serial_hangup_console() in
+drivers/usb/serial/usb-serial.c.
+
+[ ... ]
+
+> diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
+> index 61d5f201cacf3..dc2a83a8320fe 100644
+> --- a/drivers/tty/tty_port.c
+> +++ b/drivers/tty/tty_port.c
+> @@ -410,6 +410,22 @@ void tty_port_hangup(struct tty_port *port)
+>  }
+>  EXPORT_SYMBOL(tty_port_hangup);
+> =20
+> +/**
+> + * tty_port_hangup_console - hangup helper for consoles
+> + * @port: tty port
+> + * @num_consoles: number of open consoles
+> + *
+> + * Drop all tty references but for the open consoles.
+> + *
+> + * Caller holds tty lock.
+> + */
+> +void tty_port_hangup_console(struct tty_port *port, int num_consoles)
+> +{
+> +	guard(spinlock_irq)(&port->lock);
+> +	port->count =3D num_consoles;
+> +}
+> +EXPORT_SYMBOL(tty_port_hangup_console);
+
+[Severity: Medium]
+Should tty_port_hangup_console() also wake port->open_wait?
+
+When /dev/console is open and a non-console opener sleeps in
+tty_port_block_til_ready(), __tty_hangup() marks that file as hung up
+and calls hangup_console().  Previously, the close() fallback ran
+tty_port_close_end(), which woke port->open_wait.
+
+Without a wakeup here, blocked non-console openers stay asleep across a
+hangup or device removal, since serial_core_remove_one_port() and
+usb_serial_disconnect() only wake delta_msr_wait.  This pins
+port->blocked_open and tty->count until a signal or console close.
+
+Calling wake_up_interruptible(&port->open_wait) after releasing
+port->lock lets blocked openers observe tty_hung_up_p(filp) and unwind.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214163841.2828=
+495-1-johan@kernel.org?part=3D2
