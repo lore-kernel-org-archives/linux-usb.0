@@ -1,58 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204117;
-	b=p0DSq+tAE1Bm5OjrjoA9AqudV42nVjoax5VhzUsbyFWsOIi6h+OymsDS6jxrj4pwRGyk
-	 3tAgSidcSz0nmtfYw70fm4HmHwLr5Xr3WBUsP6YUOV70OqAreKFpJwNPwDRyX5yXZq2CX
-	 KaWGTt4DJXFi0Du7V2xWRgw2zvARCWGNJhXRC71ODUCMuD2X9WpewVxFygJrVvmy41feg
-	 MdM7MWJs7LtQAihpaK3Han0QfLu/bRzfoCcAS98CwK9qNVn+gYD62W91c9elDYxGNqaR2
-	 XjkxH/1P7MLEZ4fuZkxcgv60GnCBAZEpwWdN4CO3x0SwAHQmAdE/pUXNZvY60dhosSQ==
+	t=1797208339;
+	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
+	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
+	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
+	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
+	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204117;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
-	b=PAZlK8HKFmVeLGK+OSuh7c9L1bBUr2s0f+pHiqKWRfoo5/t1xanaymZ39VmYEXJNMrdf
-	 5dZo9HG6Jo2esOnJLVq4sGP5uOXgB6NAyYcc1V7vEAHBQsQXqi01PRkSleHBxWQ5MIdgI
-	 wwuVhKPv8O3h55HxrLrAipOG+tdghTe5HcgJlwwzW7fZtemndO4NXjBXgffF1zzUVLEhD
-	 9FqM/OQPVyrB/cpN/pEHMv5FxxhdGGaKkP9N3B1UF2ABgxGYJRAb5WLl1Wtsx1MUGrR22
-	 mHcJrfn68HuXPdt3B7xRXUATjkIL9Bm8YbDRALJ6zyboHokXDKSk/ji1GXujP7Nm1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
+	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
+	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
+	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
+	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E278606A31D;
-	Sun, 13 Dec 2026 23:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E278606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
+	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jnfTX6195zKnDD;
-	Mon, 14 Dec 2026 00:21:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797204112;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
-	b=Hgj691LM8XVdD6lZe8IenyHu6BxDjZMxbiUagve6aQIz24cx0zGDEvMs25JPyuBJbiDUkA
-	lcPttj/iry0Z7bZ67zsp48xksjc90HE2UtkV2zaXvOe6ePWoqvFnxE9HU0YcT7FcukkZOK
-	uEH6pIq18K6xH4LXRE0fXq+7OoaEQ48DCNd/j5+m4X/QgB+tSX2oidUIQXb4K/qb7YXv3d
-	XVcHzcqqO19CynE6hE/b2u3KGeVArQZo7ugV2uTteLq6v8Ii/83lBwMtqzoiaDt74vO3l5
-	zHWM/F4drMWZKdS+SSfrYnlFJnIzMtDT03cCe6TAT2fayIJtuwh9rb5u1u3SrQ==
-Message-ID: <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
-Date: Sun, 13 Dec 2026 15:22:16 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
+	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797208338;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
+	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
+	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
+	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
+	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
+	 w7HIvybT6CeTw==
+Date: Mon, 14 Dec 2026 00:32:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
+In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,87 +73,202 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
- Gen5 DWC3 xHCI USB controller
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: 99i3mo9ey1jmffbo7of93jf5dg4o55im
-X-MBO-RS-ID: 596dbae6ac7a8dbaac8
 
-On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+On Sun, 13 Dec 2026 22:20:57 +0530
+Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-Hello Geert,
-
->> +  clocks:
->> +    maxItems: 1
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> According to the documentation, there are four clock inputs: two bus
-> clocks (which are always-on, so can be ignored?), the programmable
-> USB suspend clock, and the external reference clock input.
+> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
+> the charger input, battery and system voltages, the input and battery
+> currents, the USB Type-C pin voltages, the battery NTC and the die
+> temperature.
 > 
-> Missing clock-names: "usbssp" and "usbrefclk"?
+> The scales are the ones of the MediaTek downstream driver.
 
-Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests 
-[bus_early, ref, suspend] , but SCMI does not provide any of those 
-clocks, it provides the abstract SCMI clock 336..339, one for each 
-controller instance.
+Ideally have a Link tag for that downstream driver source if it
+is somewhere you an point at.
 
-With the remap driver now in place, I think I can send a follow up 
-update to this binding document which models four clocks ?
-
->> +  power-domains:
->> +    maxItems: 1
 > 
-> There are actually 4 power domains (one for each interface?).
-> 
-> Missing power-domain-names.
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Does this make sense even for bindings which model one power domain ?
+Just a few comments. In general this seems to be in a good state.
 
->> +  resets:
->> +    maxItems: 1
-> 
-> There are actually 4 resets (one for each interface?).
-> 
-> Missing reset-names.
+> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> new file mode 100644
+> index 000000000000..732a75518998
+> --- /dev/null
+> +++ b/drivers/iio/adc/mt6375-adc.c
+> @@ -0,0 +1,313 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
+> + * Type-C pins, die temperature), battery thermistor and reference voltages.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/errno.h>
+> +#include <linux/fwnode.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/mod_devicetable.h>
 
-Does this make sense even for bindings which model one reset ?
+The platform_device header should contain includes that mean we don't
+need this.  If we do there are more specific includes now and this
+file is going away.
 
->> +examples:
->> +  - |
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +
->> +    usb@c8800000 {
->> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
->> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
->> +        reg-names = "dwc3", "glue";
->> +        clocks = <&scmi_clk 336>;
->> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
->> +        phys = <&usb30_phy>, <&mp_phy 2>;
->> +        phy-names = "usb2-phy", "usb3-phy";
->> +        power-domains = <&scmi_devpd 16>;
->> +        resets = <&scmi_reset 336>;
-> 
-> The SCMI clocks, power-domains, and resets do not match the hardware.
-> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
-> clock :-(
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
 
-Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
+> +			       unsigned int request, int *val)
+> +{
+> +	unsigned int msb;
+> +	__le16 raw;
+> +	int ret;
+> +
+> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
+> +	if (ret)
+> +		return ret;
+> +
+> +	fsleep(1000);
+> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
+> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
+> +{
+> +	unsigned int addr, regval;
+> +	__be16 be_val;
+> +	int ret, err;
+> +
+> +	guard(mutex)(&adc->lock);
+> +
+> +	if (chan == MT6375_ADC_BATON)
+Seems like a switch statement might be more natural way of expressing
+the various paths in here.
 
--- 
-Best regards,
-Marek Vasut
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
+> +					   MT6375_BATON_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_BIF_VREF)
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
+> +					   MT6375_VREF_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_VBATMON) {
+> +		/* The battery voltage monitor runs on its own, not one-shot */
+> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				      MT6375_VBATMON_EN_MASK);
+> +		if (ret)
+> +			return ret;
+> +		fsleep(2 * MT6375_ADC_CONV_US);
+> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
+> +				      &be_val, sizeof(be_val));
+> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +					MT6375_VBATMON_EN_MASK);
+> +		if (ret || err)
+> +			return ret ?: err;
+> +	} else {
+> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					 MT6375_ONESHOT_MASK,
+> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
+> +		if (ret)
+> +			return ret;
+> +		fsleep(MT6375_ADC_CONV_US);
+> +
+> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					       regval,
+> +					       !(regval & MT6375_ONESHOT_MASK),
+> +					       MT6375_ADC_POLL_US,
+> +					       MT6375_ADC_TIMEOUT_US);
+> +		if (ret)
+> +			return ret;
+> +
+> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
+> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	*val = be16_to_cpu(be_val);
+> +	return IIO_VAL_INT;
+> +}
+
+
+> +
+> +static void mt6375_adc_disable(void *data)
+> +{
+> +	struct mt6375_adc *adc = data;
+> +
+> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
+> +}
+> +
+> +static int mt6375_adc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct mt6375_adc *adc;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	adc = iio_priv(indio_dev);
+> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
+> +	if (!adc->regmap)
+> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
+> +
+> +	ret = devm_mutex_init(dev, &adc->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable the ADC with only one-shot conversions */
+> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
+> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
+> +			       &(__le16){ 0 }, sizeof(__le16));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
+This only seems to undo the effect of the first of the two calls above.
+Would it make more sense a few lines up, so immediately after that?
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "mt6375-adc";
+> +	indio_dev->info = &mt6375_adc_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = mt6375_adc_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+
