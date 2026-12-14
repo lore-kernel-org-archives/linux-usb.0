@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255444;
-	b=a69e2RrKMfwhsHzl+9Fd4mGjHOpal7uv1OIuEr1/MJypSkxO/EZUHTfAApWgcIGHHYz3
-	 JoiWSQDJAWfcz7xoKTgp5jIMxuR8cJme8Ot7d0KnBYcksQFewBqgJ0mbhSJtEjSUMv/RY
-	 cOYzN99tMjbyoYVs616eapR1qbl/gCmCz3w+tQL3vLBm3136GiFGcDh2ctnAvh04NqJ4t
-	 XdULuhL6JwdPclfwuP/R5o9SZRkIQGPM1uNiaAl+wECR+PQdRT7eriTQwjyA4eKshgs2h
-	 u9cfdXlPmfb/V1W3f+3MLRnKQjBGKzMXyd4qMI6J2007kD6arPoCDEWknXiYGYcK02g==
+	t=1797255477;
+	b=dMzshr1YnKdx5sKMq+B5HtvS9ZscvWXm8JHFKnIJ4p2UXBhIngoLPNVyHeHd7n4RBotP
+	 TIS3gmXhmztsa5Jlmd95FsrEJKA71OHxuHi+O0HtoAtN8mepHTeYioxGwlrSgKn+9ytCH
+	 UnkJjf6jElyGUPm5FO7G5nzMwPerAr2ygPwe+slOuBHPaokuXMJti8kI4SXM8jJM6DY8I
+	 i/LcQfA65xXDdW6YbpPwiSbet5lQmzGouJrFjKx77e8Y1QfmdHtIKbvzMQit5C4hzfJXE
+	 CGZkqGBqOUhLPj0Dl6vMbgvr4tpSW9OVa6Ct/2N18/93o4HgXLbruj1Gb06Ph/isLog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255444;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
-	b=G5T9in5QzTugwr4Kp1nud2mWKPHPy4J4wFFThmxj6m7lsx69rPImEQ9V6UT/2usQXHkQ
-	 RwsdN0Bv7onAc9aNXjh1aC+C+RxNVlIned1XqKqcsqDWUEkrvWFJ/wjgFQ7YxaT/PH6M7
-	 38WQhYD82Poshdzd4flYADcRcxfWH6LE31iXgDkLjTlweUUWDiEsNQt81hjJ6xK46UDdU
-	 PbIYd/JHw9Xe9UC1bvfmtVggcePIhUkg8FOp40m1aTUCkiLV9eFnJzcBADJSuvc4LXnOs
-	 K+rGKJRnS8hOWi4f1SttS6ORXdj8KHx+oPLlSYQ2bLU4bAklL83BgENdw5mR+A5wC8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255477;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1W2inyDmi7Q4tx2F4/4/dqrzXZmOLzU63ui1tSu0U6Q=;
+	b=KaycKkGzsyhukTlgtEqAqPd2fbqy2HxXzNdQAM03oC/A/cfUNv459qS92dmVU/Co69BK
+	 4ApXm1XidfiBIVMydpOXl0G4donNWABZgmhjL68k46bvW60sme37/2jJSci6kKEtHX2Tm
+	 5jk3TFkFeKGit1wj8J6wqbm8FIFFlOib5CXSpNdZFxz1A1EDZpqRcxedeI8mioFqp81Zj
+	 nv2KR6DJLeikNWmIRm/PKZcaMjbQXPLkIMygtTbgOELwVE2Sih56nEYJPbfYJL9OlXgXI
+	 w3XYaCeVxW7k6g+42pHxxVTRa/O6QNPJqplXyvN6SBmLnlV8LuMWeUQp6Ozx4gkWDJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CmrfuQy/";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNo9N39l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C10606A336;
-	Mon, 14 Dec 2026 13:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C10606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A712606A327
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 13:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CmrfuQy/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255443; x=1828791443;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
-  b=CmrfuQy/kQ8+vN/q7pvDjSU43I103gVL9vS4neTNZqCDnrJZIUafd7IK
-   NlN69P00T8qIZlD0gugCaWnr65OF9V2iT9dF39E4l5TuNNjWXy0KZ5IHK
-   eid4wNDbPi712AGUlMUj3Pm9xSy2L75QUmpS7GmWBK8njpWFub0jWxFdo
-   2jrQWl44qOHO/EqGvRnTsyjV2n5TrbMVS0M4H/TcLwlVnoKTOKjjxq4jF
-   mSgSlVJ1MVL0NI5ckb054XSBzKWu91aP05jPeguN/IMAmrpX31mT4uofx
-   WDjz+g9fMlju4o+CPq5hG2r2Bl8jzqmStY4k+qwHGVcq7EFrzBb2nU19j
-   w==;
-X-CSE-ConnectionGUID: 2oWYhN+dQZCsJBNF75HcyA==
-X-CSE-MsgGUID: FhVKV3WIQ+u9YInwJsksbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6156493"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6156493"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:23 -0800
-X-CSE-ConnectionGUID: G3pirWRcRD6qfeZjgNkrGQ==
-X-CSE-MsgGUID: Ow0TqcbGT/m8wRI4kPBHMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16850998"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 05:37:21 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 6228C9B; Mon, 14 Dec 2026 14:37:20 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:37:20 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	Fan Wu <fanwu01@zju.edu.cn>
-Cc: linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Huang Wei <huangwei@kylinos.cn>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
- remove
-Message-ID: <ax_xEHWVyUjWEI7t@black.igk.intel.com>
-References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
- <20261211150705.2915536-1-ivanrwcm25@gmail.com>
- <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNo9N39l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C0A1F00936;
+	Mon, 14 Dec 2026 13:37:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255477;
+	bh=1W2inyDmi7Q4tx2F4/4/dqrzXZmOLzU63ui1tSu0U6Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QNo9N39lPU5uDCYNAjcP6TTGDb+dB9P4Dj5vapgvIH9RqKYb8v0UsgtdBIj7DUd8p
+	 kMb8m57OBf4n8kNsfESsh4jnomOtKMaWwlkdRqUP/uM3u5nW+JvcJ66cMX95ZBSwpX
+	 fkkJnhHRhsn71NGe7qydDdzgsdCT2hXy/GExpgoMGLhJx7zDXalZXCj8V5tIKMSps2
+	 4MTPZeOaLLHzCufg4DnHGi+BTVpYiAxMaKW+WrZKuP4mewaCqLNi1TpjUiYv4dSm68
+	 z33eX46xnemM9SJ+a2zBjB+SOLW8F3tHJi0NpOQ8A1VP50vQQ9F6SJuegD2sLsGyAO
+	 COwQXoVZKqgsg==
+Message-ID: <sashiko-outbox-268618@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] thunderbolt: Do not enable TMU on routers that do not
+ support time sync
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rahimi" <rahimi.mhmmd@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261214132218.395891-1-rahimi.mhmmd@gmail.com>
+References: <20261214132218.395891-1-rahimi.mhmmd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,142 +60,174 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+Date: Mon, 14 Dec 2026 13:37:56 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] thunderbolt: missing parent and root tmu.supported checks
+  when enabling TMU
+- [Medium] thunderbolt: stale parent port TMU state not disabled for
+  TSNS=3D1 routers
+- [Medium] thunderbolt: tb_switch_tmu_is_supported() swallows
+  tb_sw_read() errors
+- [Medium] thunderbolt: missing cap and USB4 checks in
+  tb_switch_tmu_is_supported()
+--
 
-On Fri, Dec 11, 2026 at 12:07:05PM -0300, Iván Ezequiel Rodriguez wrote:
-> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
-> handler is gone, so a late notify uses freed memory. Removing the
-> handler first does not work: ucsi_unregister() waits for command
-> completions that only the handler signals.
-> 
-> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
-> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
-> before the wait returns, so a cleared connector-change bit comes
-> back. quiescing is private to this driver. init does not write it.
-> 
-> remove() sets the flag under notify_lock and drops the lock before
-> ucsi_unregister(). The handler stays up: completions still run, and
-> the connector number is masked off so ucsi_connector_change() is not
-> reached. The handler is removed next, which flushes kacpi_notify_wq,
-> and only then is the instance destroyed.
-> 
-> notify_lock publishes the flag to a handler already running. Holding
-> it across ucsi_unregister() deadlocks: that wait is completed by the
-> handler.
+commit 0e749baa0bf6798186ee629c3910b2a64c8f4e9d
+Author: Mohammad Rahimi <rahimi.mhmmd@gmail.com>
 
-I think this commit message needs improvement. The whole message is a
-bit confusing to me. You are for example first referring to
-"quiescing" without explaining what it is, and then you are talking
-about a "flag" instead of it. You also use "remove()" and "init"
-instead of the full function names. Etc.
+thunderbolt: Do not enable TMU on routers that do not support time sync
 
-Maybe LLM would help here. Perhaps also use some other name for the
-"quiescing" flag?
+This commit reads the TSNS bit in TMU_RTR_CS_0 during TMU initialization
+and records whether a router supports the Time Synchronization Protocol
+in sw->tmu.supported.  When unsupported, TMU stays off and
+tb_enable_tmu(), tb_switch_tmu_enable(), and tb_switch_tmu_configure()
+skip enabling it.
 
-> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
-> Cc: stable@vger.kernel.org
-> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
-> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
-
-Fan, do you have time to look at this patch?
-
-> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-> ---
-> Changes in v5:
->   - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
->     f56de278e8ec kept it.
-> 
-> v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
-
-Side note. This comment under the commit message is enough IMO. You
-don't usually need a cover letter for a single patch.
-
-Thanks,
-
->  drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
->  1 file changed, 25 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-> index 9c14f93a9340..9529613d1389 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-> @@ -10,6 +10,7 @@
->  #include <linux/module.h>
->  #include <linux/acpi.h>
->  #include <linux/dmi.h>
-> +#include <linux/mutex.h>
->  
->  #include "ucsi.h"
->  
-> @@ -24,6 +25,14 @@ struct ucsi_acpi {
->  	bool check_bogus_event;
->  	guid_t guid;
->  	u64 cmd;
-> +	/*
-> +	 * notify_lock publishes @quiescing to a handler already in progress.
-> +	 * Do not hold it across ucsi_unregister(): that waits for completions
-> +	 * this handler signals. @quiescing itself has to stay set afterwards:
-> +	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
-> +	 */
-> +	struct mutex notify_lock;
-> +	bool quiescing;
->  };
->  
->  static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
-> @@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
->  	u32 cci;
->  	int ret;
->  
-> +	guard(mutex)(&ua->notify_lock);
-> +
->  	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
->  	if (ret)
->  		return;
->  
-> +	/*
-> +	 * Keep command completions. Drop the connector number so
-> +	 * ucsi_connector_change() is not reached.
-> +	 */
-> +	if (ua->quiescing)
-> +		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
-> +		       UCSI_CCI_COMMAND_COMPLETE;
-> +
->  	ucsi_notify_common(ua->ucsi, cci);
->  }
->  
-> @@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
->  		return ret;
->  
->  	ua->dev = &pdev->dev;
-> +	mutex_init(&ua->notify_lock);
->  
->  	id = dmi_first_match(ucsi_acpi_quirks);
->  	if (id)
-> @@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
+> diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
+> index 9377f04e6efa9..5bf05f79eef03 100644
+> --- a/drivers/thunderbolt/tb.c
+> +++ b/drivers/thunderbolt/tb.c
+> @@ -329,6 +329,10 @@ static int tb_enable_tmu(struct tb_switch *sw)
 >  {
->  	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
->  
-> -	ucsi_unregister(ua->ucsi);
-> -	ucsi_destroy(ua->ucsi);
-> +	/* Leave the handler installed: unregister waits for its completions. */
-> +	scoped_guard(mutex, &ua->notify_lock)
-> +		ua->quiescing = true;
->  
-> +	ucsi_unregister(ua->ucsi);
->  	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
->  				   ucsi_acpi_notify);
-> +	ucsi_destroy(ua->ucsi);
->  }
->  
->  static int ucsi_acpi_suspend(struct device *dev)
-> -- 
-> 2.43.0
-> 
+>  	int ret;
+> =20
+> +	/* Keep TMU off if the router does not support time sync */
+> +	if (!sw->tmu.supported)
+> +		return 0;
+> +
 
--- 
-heikki
+[Severity: Medium]
+Can returning early here leave TMU enabled on the parent router's
+downstream facing port?
+
+When a previously connected TMU-enabled router is unplugged,
+tb_handle_hotplug() calls tb_sw_set_unplugged() before
+tb_switch_tmu_disable().  Inside tb_switch_tmu_disable(),
+tb_switch_tmu_rate_write() then returns -ENODEV before disabling time
+sync on the parent downstream facing port.  If a TSNS=3D1 router is then
+plugged into that port, neither tmu_mode_init() nor tb_enable_tmu()
+clears that stale port state, so the parent keeps sending Time Sync
+packets to it.
+
+When !sw->tmu.supported on a non-root router, the parent downstream
+facing port should have TMU disabled (DTS set, UDM cleared, and on USB4
+v2 ports ADP_TS_INTERVAL and EUDM cleared).
+
+[ ... ]
+
+> diff --git a/drivers/thunderbolt/tmu.c b/drivers/thunderbolt/tmu.c
+> index cf779874c6756..33d462b2d9056 100644
+> --- a/drivers/thunderbolt/tmu.c
+> +++ b/drivers/thunderbolt/tmu.c
+> @@ -119,6 +119,19 @@ static int tb_switch_set_tmu_mode_params(struct tb_s=
+witch *sw,
+>  	return ret;
+>  }
+> =20
+> +static bool tb_switch_tmu_is_supported(struct tb_switch *sw)
+> +{
+> +	int ret;
+> +	u32 val;
+> +
+> +	ret =3D tb_sw_read(sw, &val, TB_CFG_SWITCH,
+> +			 sw->tmu.cap + TMU_RTR_CS_0, 1);
+> +	if (ret)
+> +		return false;
+> +
+> +	return !(val & TMU_RTR_CS_0_TSNS);
+> +}
+
+[Severity: Medium]
+Can tb_switch_tmu_is_supported() read ROUTER_CS_0 when a router has no
+TMU capability, or misinterpret bit 29 on pre-USB4 routers?
+
+tb_switch_tmu_init() leaves sw->tmu.cap at 0 when TB_SWITCH_CAP_TMU is
+absent and still calls tmu_mode_init(), so this reads offset 0
+(vendor_id/device_id) and tests bit 13 of device_id as
+TMU_RTR_CS_0_TSNS.  For pre-USB4 routers (!tb_switch_is_usb4(sw)),
+TMU_RTR_CS_0_TSNS is a USB4 bit definition and can falsely mark a legacy
+router as unsupported.
+
+Checking !sw->tmu.cap first and only testing TMU_RTR_CS_0_TSNS when
+tb_switch_is_usb4(sw) is true would avoid both.
+
+[ ... ]
+
+> @@ -359,6 +372,23 @@ static int tmu_mode_init(struct tb_switch *sw)
+>  	bool enhanced, ucap;
+>  	int ret, rate;
+> =20
+> +	/* Off by default */
+> +	sw->tmu.mode =3D TB_SWITCH_TMU_MODE_OFF;
+> +
+> +	sw->tmu.supported =3D tb_switch_tmu_is_supported(sw);
+> +	if (!sw->tmu.supported) {
+> +		/*
+> +		 * The USB4 spec does not allow enabling TMU on the
+> +		 * downstream facing port connected to the upstream
+> +		 * facing port of a router that does not support the
+> +		 * Time Synchronization Protocol so keep it off.
+> +		 */
+> +		sw->tmu.has_ucap =3D false;
+> +		sw->tmu.mode_request =3D TB_SWITCH_TMU_MODE_OFF;
+> +		tb_sw_dbg(sw, "TMU: time synchronization not supported\n");
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Does this regression swallow tb_sw_read() errors during TMU init?
+
+Because tb_switch_tmu_is_supported() converts any read failure into
+false, tmu_mode_init() now returns 0 here before
+tb_switch_tmu_rate_read() can propagate the error.  tb_switch_add() and
+tb_switch_resume() rely on tb_switch_tmu_init() returning a negative
+errno to abort adding an unresponsive router or to detect a lost router
+on resume and mark it unplugged.
+
+Returning an int from tb_switch_tmu_is_supported() and propagating
+negative errors would preserve the existing error handling.
+
+[ ... ]
+
+> @@ -951,6 +979,9 @@ int tb_switch_tmu_enable(struct tb_switch *sw)
+>  {
+>  	int ret;
+> =20
+> +	if (!sw->tmu.supported)
+> +		return 0;
+> +
+>  	if (tb_switch_tmu_is_enabled(sw))
+>  		return 0;
+> =20
+> @@ -1033,6 +1064,9 @@ int tb_switch_tmu_enable(struct tb_switch *sw)
+>   */
+>  int tb_switch_tmu_configure(struct tb_switch *sw, enum tb_switch_tmu_mod=
+e mode)
+>  {
+> +	if (mode !=3D TB_SWITCH_TMU_MODE_OFF && !sw->tmu.supported)
+> +		return -EOPNOTSUPP;
+> +
+>  	switch (mode) {
+>  	case TB_SWITCH_TMU_MODE_OFF:
+>  		break;
+
+[Severity: Medium]
+Should tb_enable_tmu(), tb_switch_tmu_configure(), and
+tb_switch_tmu_enable() also check the parent router's tmu.supported
+(and tb_switch_tmu_post_time() check root_switch->tmu.supported)?
+
+If a host or intermediate router sets TSNS while a child router has
+sw->tmu.supported set, tb_switch_tmu_post_time() still reads
+grandmaster time from root_switch (it only checks root_switch->tmu.cap),
+and tb_switch_tmu_enable() still programs TMU registers on parent_sw
+and its downstream facing port.  In uni-directional mode,
+tb_switch_tmu_enable_unidirectional() also writes a non-zero rate to
+parent_sw while tb_port_tmu_unidirectional_enable(down) silently
+no-ops because parent_sw->tmu.has_ucap was forced false, leaving the
+link in an asymmetric TMU configuration.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214132218.3958=
+91-1-rahimi.mhmmd@gmail.com?part=3D1
