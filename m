@@ -1,78 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236696;
-	b=cUbRSI6MsInfN7DUEwlDedbzwu6d/XIujz7bYABiCrpHL6nbUKTgK/jzxh0sw0rR44/w
-	 unHSJF5NSzioCH5wo5xl5ihzixLuK6HdwTLOg+g692neIs5rkpAkCe8DdZbl2z9Th2IMX
-	 MEBydKCYnOEQhi7NMcIeERSI5L6sAqo7m/QbfCwec1+9ujpBdEWOlhJqSk/JR+69MMPWt
-	 h1ze+0sbSB74u/yI01TKunZXxoO45Pqny+Z94jBNViLQfaj+gx2mlSD3+ugdKVS01h7ur
-	 fHh3kb1K94kbe1ulo0WaELewJHr6A59Iq0wuDAtoNoPFm/herV2AVw/lzBKrWX+WG2Q==
+	t=1797236811;
+	b=NmNFmGQ2SSZ5n/QGZVGm1TIudxuZM/+umcAApQikwQHlNbRZDQQft6iKLbJx+RFQT6JK
+	 Z5rflsbqWsQpK2XRVn5LnlAxDzSFor7NsZmuHN4FQmVGatKxzHRYBXC+H5KIpxbPN+27I
+	 AxSGT8GuX5Z3qXDc/QwRElFPuDpGBmkbC4S2WRHxIcacHMuJUeLcp4big7UDWcfdl9Qzm
+	 xH4x54GKBry/uaKkR2XFyzixNNspGOo6zSmzLzNeL6Pki4VjnVRgIf/fZSR4BDevD0bnp
+	 8cP2wXJzRUOmgmUXad0G/srIOU7Ax6TcH8QUSolkBuspf4nIj67KxHRdcFwaQixCc7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236696;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=KElGRA2KwDsXmcfMMJpztQLIsw6fCdFZeUaDZ839W3Q=;
-	b=uj+mpoJGaYBMfZKQ8jHtayd1dCIa7lbizNkfbAyewFfnSrLfzrK6HL0UZlA7zE47n1gu
-	 Pm3qGtg6aVVh3F5oUSR14tA9VcG9e21gx0eLZOezot++3aaQq7tQ0ynTrYqyp6q4ggZA9
-	 71NGe6Eb5rSH+f7XxgNnnjxutZYZKFXUFR1tCQdL/Zt4ijTmEb0TtO/IYf9NV9qzN03lG
-	 G01+cZuH1DjsVwDKRHy11PmR/xhNzNpcV0TtytaDPE6mvukTrhSMkJE2ng2dAHlT2dD0s
-	 AVkn72NHkbxztsjW409DXaHMIUVhfLRVdGLRVZ3TJiCMliBHggozqye9T3XxNwR7vuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236811;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=;
+	b=rQZPpUfmKNASDI+LyqbHOWilkJTEeBWLv/sG8G4SC08ksr1WZ5R2W7P8uVfiEmF9Ror6
+	 Mg/ylfdOdiPp9FX45qkNIUiYVqzgrhASBdtWCK1x7anLpJfTCb/8f+tRezjBOgc2KRRZr
+	 VuWhzvsf1mbxB5luHXqie097jmyTDsrZyrZe1fEsV/ARDHrWcz8/0WR1AS1ChGEKsUuwE
+	 vHzT7EKAZ1wcq0ZmXKeFCt+EMxF+lthuX6w1b8f1qjV8OjK4VjXem4xoK2YVwFfKcPGD1
+	 PoJRx9zs2na3BVs0foNYFCXSHW2Hz4/FJy8NiABujaBNsjjInwy3LVnkGvE53gS9Kfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh+E4ynE;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hlxVXybc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H3yYvyzb;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4151D606A31D
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4151D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BC2606A682
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BC2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh+E4ynE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797236696; x=1828772696;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=T+E5k8kEZWKeqjgLfl1X+ushOf4tvGEYVQQS1aqgO8M=;
-  b=Gh+E4ynEnBxX7iePx3ERJ2JUsm7OfeWQgzrelnJ1JZF8FnFEiq4DjO7E
-   c96WGIDYS/goOKZEOKiMpRiXwFI5QKgztEsM8KnBS+41jZ1/6UrhkBtyv
-   UuSnWomFuTHhmIma9Hp64Y6i2W5gwl6v5btqnYKE+UXSnm7JKAWrC5iKm
-   RHyIA88OLS14qiuTeHm+qZPCdir7+Ya4cKlpAcwnN4ViF6JZzI6Nx6uFx
-   1OuTBTqKBX2jzzrZ8LUBdXijFaAAhyHIMt11MPsQzprncAAXqegcFBlir
-   KW5FyYcVb1e+5CAC9eQd2NWRH3JpRd+L/IFjcwpXsoXTLCbx9YcGDOtCG
-   A==;
-X-CSE-ConnectionGUID: ExzzlppaRWipwkFJslZkxA==
-X-CSE-MsgGUID: m4++OSGGRnu98CGaDT74Bw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="125423"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="125423"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:24:56 -0800
-X-CSE-ConnectionGUID: LV1E6ElLQl2EfMua0G4Krg==
-X-CSE-MsgGUID: UU5WajVDTrSRYnc82+SUjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16516480"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 14 Dec 2026 00:24:54 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id DCBCA99; Mon, 14 Dec 2026 09:24:52 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:24:52 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Kyle Tso <kyletso@google.com>
-Cc: Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Amit Sunil Dhamne <amitsd@google.com>,
-	Guenter Roeck <linux@roeck-us.net>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v1] usb: typec: tcpm: Clear pps_data in tcpm_reset_port()
-Message-ID: <ax-n1O3GWQGYAWAL@black.igk.intel.com>
-References: <20261203140023.2275666-1-kyletso@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hlxVXybc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H3yYvyzb
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 7C2371380162
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 03:26:50 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 03:26:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797236805;
+	 x=1797240405; bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=; b=
+	hlxVXybcSuQXbivAS2or4k9mOVdX3kSjgh+dl3JGY8opDpL00D1Y6OM2ygrmQ9su
+	hXhm7Ry+q5P1vVlrpKUS+4bZRL3Wy4BmpA3Gd2DDipVFSvC7dqEBJVjPoAj9J2zf
+	mv4QFq8x3zCPi2yuKsTualBcX3EOVysXzBtAWhIHW29TzdYCs085PNHz2dKX7Vki
+	gMv+AgnLl1I/QwDlwH7PziyUxeV0ty6XRVvaN2gDs3RMxtykJ5LnzR/b5oLSE3Ag
+	VclguKwNVzkpq8wtjmg3EtD3vioDKdoZoINBkarbRCX/XlyWFKLBmiOgdIEw/xuE
+	FUDgBT2BFRx17KeECYnLlw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797236805; x=
+	1797240405; bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=; b=H
+	3yYvyzb1pf456ntbjebvl1KbwUEvlysW4XF2Y6DsYLQQc9lh3Wmdk3FNptYw2fZ+
+	prMIXCiVGfNStzKsL5HqjjCH1nFzTwRXyiokjF4ZqGXMNZfAKEPinL6wvXe6iMAT
+	vVl8Tp31u2l6aEyw6SSEJBV5LF3iRmFs6cKxaXQ0umnETldXjPDwpgxa1fTWUlIy
+	tTxxMPlEJx/shj+CFTj/uLISP/M9kyTVsewnpKOHWjK8gXu2dXRMCsameqFRsfc4
+	H94lVaek1S++pPo0gksLMM3qnRGM9lFyzBlDugbIAZaM5QuH+Y4nVdNG+4yuf+GF
+	AcOkUFzIjZFbCHY/DpCUA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797236805; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:LcFPzh/bkOQFLny5+OdZj1uXwyfTkKCVz5cs3wBiiBUgyVr
+	Kp4hKOcHWY742skrpYSp5mAPHy4t7rnG4HHd3LWYiGPhpTRrMIwu2fm9QUB14HKX
+	vxR2l9DoBDkZww3xiYMUL2IciLbzmH26Zc2XWUdxixZLq4XN90EFRqEZLkFX0dFn
+	eDyfl52ZOm9Dt+4Raay2GerZH6Lo+HUuQf4dchgutJ6rha1fKd/XGlGpbyKfSIhA
+	utUGfYytSQLWPzRgwOYRU7rvSjHWq2u4g+RsWD/Ydne493nXbtZMHt8z1qECHd9W
+	xPAz2qs6kLggnTUTAl4LbF7nartlpn1L28s5rVw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Cvrjr6sBEbDg8eMotYLjPskmUpx2tE4rOletDrLKHCk=:u63OcsD65Usipof54jnTLr3v+ZUL6i/DojgpyWnQKt0=;
+X-ME-Sender: <xms:QKgfawLk8dFGg1Tr0Y1sz32XwY-TuunRe7cc8kORK1fZmPEe31IcEQ>
+    <xme:QKgfa6-0PoCdy2e3Pp6SbZlodxENXdf4EKuq_vT6mtkDgU7xyCFfctttpVBcispbL
+    6yKsF2OjMceT0ec0ip4v1AfnXQqm9fbrHjE2a0umcNfH_ajTdjL25M>
+X-ME-Proxy-Cause: dmFkZTGVyVZuEv2ffJlPnRZDb4VBz16YWr/wHqPRJCGztR3+wwjx6KqfgWzlQfQKyoFRa3
+    E6zcD+4A7BE71IhqIqcXTWZiZIs/+0gaqhWX3Sm460jFqQ1NDUaNd9JJOfIJ6FfzBSWh2A
+    SlK65qlh/smiamT4cTyY+NMLG1Rfy3/BYK6NNRu1MU07wa0+eEo+5LPg+jPTz+m6enGbvC
+    Au7D2JrQAWV/jJBSHyBC9LQa6lVT6WvEk+9W/DtzG0tP8dFCV7pN7/6K8epdFby86VmtmT
+    BLnjlpkPGvfRzCUWPaUsQDpSTLOYTosoRl7bsPBVFX78yUkRr1nCjxbxpQs/wefdPGnBBY
+    zY5d7xZXiLuBWFQBe24c4W8MODaPLzA7tzTnMQqj0hLCXcWUHI2mZe0mqhgDYZHKBdbNF6
+    qmXSGTBf/xsmeh/FngM6IqI8ISCrpSVi4RfYvXPxrtBb6U7Sn4xd48oXJ6Bh+QhNfnNnTk
+    +8ki9f2rjyYF7VtxPX4CEJL78wH5Oj1Uq6ccY+2igAvKn6Vd5OEOSoszp9CVVzUHj7lnBt
+    lbq15POGMXS6iYaX2PuJKUHRVs2USTKfWkZ76xHqx0GI3eY1GD4v/lFP52TnMZ5bqq50AX
+    N8c4sJsK8NPOoiMcih12eB0+L+EZ9u4qN7adbL1fArv3P5ikLeKSKpvvgg/w
+X-ME-Proxy: <xmx:Qqgfa2tjVACvSKmZjX1GQFJF7ualTtFlC0emXRoPz6vQEOQEOxxiIg>
+    <xmx:Qqgfa9CzkpgrNk_PgaJ001Y10dqz-e1l-gbgynM0aV-HFY-Lvj38bw>
+    <xmx:QqgfaxAGTi6TX-ssB-kzZwJ1uPxyTCqfj9Fjul22cfAUYuCGiWDwmA>
+    <xmx:Qqgfa3rGaXJjio-j5vLi3vlMv1bKdQGDJUpDxNwgJg4huDKPcTPBCw>
+    <xmx:RKgfa0xEp6azIzSUDK_WNLX4iXM1K0xo7zoa9m2BSzeuFiVwYm-iqMK0>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6409FF8009C; Mon, 14 Dec 2026 03:26:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,57 +115,115 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203140023.2275666-1-kyletso@google.com>
+X-ThreadId: A-EUj5bwVk_-
+Date: Mon, 14 Dec 2026 09:25:20 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut@mailbox.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Message-Id: <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+In-Reply-To: <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+ <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
+ xHCI USB controller
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 02:00:23PM +0000, Kyle Tso wrote:
-> tcpm_reset_port() currently clears only port->pps_data.supported on
-> port detach or reset, leaving port->pps_data.active and the remaining
-> fields (min_volt, max_volt, max_curr, and req_*) stale from a prior
-> PPS session.
-> 
-> Because the TCPM power_supply getters check port->pps_data.active, the
-> voltage and current limit properties continue reporting the previous
-> PPS adapter's bounds even after detach. When a new source is attached
-> and charging is enabled in SNK_DISCOVERY, POWER_SUPPLY_PROP_ONLINE
-> also falsely reports TCPM_PSY_PPS_ONLINE instead of
-> TCPM_PSY_FIXED_ONLINE (along with the stale PPS limits instead of the
-> 5V Type-C limits) until a new PD contract is accepted or
-> SNK_HARD_RESET_SINK_OFF runs (if reached).
-> 
-> Clear the entire port->pps_data structure in tcpm_reset_port(),
-> matching SNK_HARD_RESET_SINK_OFF, before notifying port->psy.
-> 
-> Fixes: 2eadc33f40d4 ("typec: tcpm: Add core support for sink side PPS")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Amit Sunil Dhamne <amitsd@google.com>
-> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
-> Signed-off-by: Kyle Tso <kyletso@google.com>
+Hi Marek,
 
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
+> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+>>> +  clocks:
+>>> +    maxItems: 1
+>> 
+>> According to the documentation, there are four clock inputs: two bus
+>> clocks (which are always-on, so can be ignored?), the programmable
+>> USB suspend clock, and the external reference clock input.
+>> 
+>> Missing clock-names: "usbssp" and "usbrefclk"?
+>
+> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests 
+> [bus_early, ref, suspend] , but SCMI does not provide any of those 
 
-> ---
->  drivers/usb/typec/tcpm/tcpm.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index ca38e05f831a..72b08d69ff80 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -5178,7 +5178,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
->  	tcpm_typec_disconnect(port);
->  	port->attached = false;
->  	port->pd_capable = false;
-> -	port->pps_data.supported = false;
-> +	memset(&port->pps_data, 0, sizeof(port->pps_data));
->  	tcpm_set_partner_usb_comm_capable(port, false);
->  
->  	/*
-> 
-> base-commit: 9357829ac604c28510b71b154cb6630af81226ff
-> -- 
-> 2.56.1.911.g883d8bcb20-goog
+DWC3 on R-Car X5H has separate AXI and APB bus clocks.
+OK, so "ref" and "suspend" for the other two.
 
--- 
-heikki
+> clocks, it provides the abstract SCMI clock 336..339, one for each 
+> controller instance.
+
+SCMI is not hardware description, and those abstract clocks don't even
+map to the real bus and suspend clocks inside the firmware, so Linux
+will happily disable the suspend clock as it seems unused...
+
+> With the remap driver now in place, I think I can send a follow up 
+> update to this binding document which models four clocks ?
+
+Yes please!
+
+>>> +  power-domains:
+>>> +    maxItems: 1
+>> 
+>> There are actually 4 power domains (one for each interface?).
+>> 
+>> Missing power-domain-names.
+>
+> Does this make sense even for bindings which model one power domain ?
+
+No.
+
+Oh, IC... there are four instances, not one instance with four interfaces?
+
+>>> +  resets:
+>>> +    maxItems: 1
+>> 
+>> There are actually 4 resets (one for each interface?).
+>> 
+>> Missing reset-names.
+>
+> Does this make sense even for bindings which model one reset ?
+
+No.
+
+Oh,IC...  there are four instances, not one instance with four interfaces?
+
+>>> +examples:
+>>> +  - |
+>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>> +
+>>> +    usb@c8800000 {
+>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>>> +        reg-names = "dwc3", "glue";
+>>> +        clocks = <&scmi_clk 336>;
+>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>>> +        phy-names = "usb2-phy", "usb3-phy";
+>>> +        power-domains = <&scmi_devpd 16>;
+>>> +        resets = <&scmi_reset 336>;
+>> 
+>> The SCMI clocks, power-domains, and resets do not match the hardware.
+>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+>> clock :-(
+>
+> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+
+Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
+r8a78000: Add MP-PHY clocks" sent by PM).
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
