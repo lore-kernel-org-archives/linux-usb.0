@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=JI51b6QRXNDfESJ0ED2uSEY6LLS6easpguNh8wFFjevRQJrEDN8EM1wiY9it2YXCNEvO
-	 a/H6G6jM+NMd68U4F3dIs5aG/VS9Z9KtDVdgw31+UaWA4Lgd7IwR+1lmbDmMRmbIoT9y7
-	 sp/vbVWPrvvFQvP7R6tHHw0sr7y3yyrogEGnOHX5GWynlI4UZN+Xs+16Unkxy7yUCCGW9
-	 O2Snk0MUwaePHVFF6e0CEzZQlCyaGw/B4kE6XgkglD37ZiCihLeKWBb3aK5xdJhRc6KOk
-	 Xg0oBY/pghfSE3STpnHQJTsdpYuk6+5ga9xViLrpBVIs9WGxx8VOnM7vTMoyZJydgXQ==
+	t=1797239277;
+	b=fMQJ829X4E3grRKf5awrA9SOPFd20jSGZOwwC+hEzzd4lq751SbIPCcMn9W+4Fy2ASGn
+	 0rw6NuZP93Lp+uav2L03WOvJ8MEHWIWH/WVv0Vs0jHtqfuEi7ctqfpTLWNRXLtH9Wymc/
+	 a2FTcgHf08x4/1wcJ9G/IIrFjU7kt/K8QRBnflnxAhYsxX/+Kq1Lt1hsavMJPbOre6OS/
+	 +St2utjCe2UyBiQ5FMwNLQ+EOUcKaAy8CHtQAjaCyXtiuC1dzrDxeTvFRDBSV1aeUkIOE
+	 8IvpFZckyJYZsHW/SVWybWHZlWVGyTMoAQU60UIOX+y17gDO6ez0ARayy+5hdKEnpiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
-	b=d7eal7fY1UggnyzuQu57EN96vvLAITYn4rD4omquTZKKJSGKmvL04DeazUubZoR+p6x2
-	 m6Am9YUtwohA3rIHEp7sH3FKMgPqeeXeVwRMp9TaFuOwjQXmvWB2RhMLZ/9AkAQKVYrsK
-	 Joms9g+NiaNbqtYhOm7EWOpHol2++J1W9IItLc9OGCQ7sR33cLsNCirNijxImdlVn2Lln
-	 QWjoP0kc6eruiTnWqx2BLPH1EpkYpETCWtmoaK963SCbKKGQUAEFbGzDZcyrZq0K51/xp
-	 5bnBntN+otEmtP2Dg5Bf51ktv1LXQJ1dtHwB2DlzIkTG4MLNhUHYfpUun/lREVGF75Q==
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
+	b=ipEW23gOKsDhcWDviNVVw4l6calhfPQq/gEwLB9JGpIfrwva7+AhvtpZ+O2mNL+V8H/2
+	 AQUGXdxCjpg6dmRKb9Ivh+GY11GYNPmoe8l3bXPkocP+tVv7tTf0eLgmUzZzBIm3daspr
+	 WqRt4HM2u+WF4fWIgQaciCKlpXl1nWxl5P1pGqnFM8hk41smzUHg7ctA7bRLIyeiTPG2P
+	 NmhuaIg4n9FWibnAbJc36/qlekWnnfyXEvt/44eG+z02CJR9QHlEakqOe4YfFRcg2oiC9
+	 ZkMCiXmfUio2pVHdJ0qMGl+uz04w72tI2yMX9EF8T3oorxvkNw41uPZe3aSJIPolOwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC606072C8D;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25D606C83D;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7BE1F0282E;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894D1F0156D;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
+	s=k20260515; t=1797239277;
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WSTKWhhnIELld2CR2CQ2atALgI1EsXB2z216eFHUXtthCfi1gX2ujzqc56Jr6ZRyJ
-	 ZYsyAkpVXAPpVnBmYj34+w53dII8KIOg5AgMfLqVDx1k2v5OOfntVo9NdLLqw3ii+A
-	 a/n3GuZ7pUhs7LeXaN+YvSYbWVk86oDorU32q5zHy+K9jmyO8K/RG0GtcnDTriLOnN
-	 s8/cv33dpsKW2IOG1tW6FJhM/nd4zI3WJbGLnzBgq15iCAMaZ3I96kExMKgDqXtQwM
-	 5Yxg8EdRTphs/eYDrUzMtrPLQrfcpgP2fvIiTWjJxXJbhHWSf//vXBz9bwO37q8ESe
-	 2OJ7JVYCuUAZg==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=BcciwZvSOluDwKZUxdbKy7qNwXA6wlze8gu2FuHV8B6/eSmsKc1HR+E8M9vGGIyFi
+	 oYVrNshKk+BAIGcdtxGhxtpkUGdSFJ6osk1s11vGmrlHp27/JtbH9XjnoaQ++a57VC
+	 QNcWVw6AwrQpnuhyroHYjJJkvAswZr26HkhwD9QYN7jHeGdsNVtHOIt3g7bwjVm7zD
+	 get+KcipZRN8injL1uc5CPPiYK1qJ1e5SCPnU3pDCGrY/ZFBOIKRcS0ooVN86r3gDe
+	 gBw1tlakDYEV+a9nSwqVPzynZxbMs1jda2VIsevDYHih0VIzzZCaG5Oi5tQKU5vZBb
+	 fTd/VbX/xsBlg==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Herve Codina <herve.codina@bootlin.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Myeonghun Pak <mhun512@gmail.com>, 
-	Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Pan Chuang <panchuang@vivo.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: gadget: snps_udc_plat: init drd_work before notifier
-Message-ID: <20261214-fabulous-smooth-eel-e007ad@quoll>
-References: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-usb@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org, "Jiangong . Han" <jiangong.han@windriver.com>
+Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Message-ID: <20261214-uncovered-aggressive-flounder-ef1142@quoll>
+References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,83 +59,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:40:16 +0800, Yuanfu Xie wrote:
-> udc_plat_probe() publishes usbd_connect_notify() on the extcon notifier
-> chain with extcon_register_notifier() at
-> drivers/usb/gadget/udc/snps_udc_plat.c:169 before INIT_DELAYED_WORK()
-> initializes the delayed work that the callback schedules (:183).  The
-> order is unchanged on master 07aa4b02beee.  udc comes from
-> devm_kzalloc_obj() (:107), so the notifier runs with a zeroed
-> udc->drd_work: timer.function == NULL, work.func == NULL.
+On Fri, 11 Dec 2026 22:52:40 +0800, Yuanfu Xie wrote:
+> mon_init() publishes the usbmon character device before it initializes
+> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+> which mon_init() calls at :350, after mon_bin_init() at :347.
 > 
-> The notifier takes effect immediately (raw_notifier_chain_register(),
-> kernel/notifier.c:507 on master), so an extcon state change arriving
-> in that window calls usbd_connect_notify() (snps_udc_plat.c:95, the
-> same line on v7.3 and master), which runs schedule_delayed_work() on
-> the uninitialized delayed work.  That trips
-> WARN_ON_ONCE(timer->function != delayed_work_timer_fn) in
-> __queue_delayed_work() (:2715 on the 7.4-rc6 tree the trace below
-> comes from; :2720 on master), then
-> WARN_ON_ONCE(!list_empty(&work->entry)) (:2717 on 7.4-rc6; :2722 on
-> master), because the zeroed list head reads as non-empty.  The
-> callback passes delay 0, so the timer is never armed and the middle
-> timer_pending() check (:2716 on 7.4-rc6; :2721 on master) never
-> fires; __queue_work() runs next and bails out at
-> WARN_ON(!list_empty(&work->entry)) (:2527 on 7.4-rc6; :2532 on
-> master), so the work is never queued and the NULL work->func is not
-> called.  The run ends with those three warnings; with panic_on_warn=1
-> the kernel panics.
+> An open() of minor 0 in that window goes mon_bin_open()
+> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+> mon_bus0 is a static object (:28) that is still all zero: the lock has
+> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+> __list_add() stores through a NULL pointer.
 > 
-> Trace from a 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with
-> an snps_udc_plat module built from the v7.3 source (the probe order is
-> identical to 7.4-rc6/master).  The natural window holds only the
-> following extcon_get_state() call, so a kretprobe holds probe for 5 s
-> right after extcon_register_notifier() and a kernel thread fires an
-> extcon state change in that window (task names sanitized; ? guess
-> lines dropped):
+> Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+> unmodified usbmon module, with an open() of minor 0 in that window:
 > 
->  WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: repro/85
->  CPU: 1 UID: 0 PID: 85 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  BUG: spinlock bad magic on CPU#1, dd/87
+>   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
 >  Call Trace:
 >   <TASK>
->   queue_delayed_work_on+0x80/0x90
->   usbd_connect_notify+0x46/0x60 [snps_udc_plat]
->   notifier_call_chain+0x5d/0x1e0
->   extcon_sync.part.0+0x149/0x360 [extcon_core]
->   trig_fn+0xd4/0x110 [udc_env_stub]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
+>   do_raw_spin_lock+0x160/0x1b0
+>   _raw_spin_lock_irqsave+0x48/0x60
+>   mon_reader_add+0x29/0x1c0 [usbmon]
+>   mon_bin_open+0x1d0/0x270 [usbmon]
+>   chrdev_open+0x159/0x370
+>   path_openat+0x96d/0xe40
+>   __x64_sys_openat+0xd0/0x140
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 > 
-> Move INIT_DELAYED_WORK() above the notifier registration so the work is
-> fully initialized before the callback can run.  INIT_DELAYED_WORK()
-> cannot fail and only takes the address of the static udc_drd_work, so
-> moving it adds no failure path.
+> Move the three initializations to the top of mon_init(), before the
+> first call that can expose anything.  They take no resources, so the
+> failure paths below them are unchanged.
 > 
-> Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
+> Fixes: ecb658d387dc ("usbmon: bus zero")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/usb/mon/mon_main.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> Tested on the 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with an
-> out-of-tree build of this driver from the v7.3 source (the probe order is
-> identical to 7.4-rc6/master): a stub module registers a fake platform
-> device whose of_node carries an extcon phandle and overrides the three
-> DT-only lookups, and a kretprobe on extcon_register_notifier() holds
-> probe for 5 s to widen the window (the natural window was not tried on
-> its own); with an extcon state change delivered inside that window, the
-> unpatched driver warns in __queue_delayed_work() via
-> usbd_connect_notify() (4/4 runs) and the patched driver takes the same
-> trigger with no warning (1/1 run).  The driver compiles with no new
-> warnings on v7.3 with default and W=1 configs.  On master only git am and
-> checkpatch.pl were run (clean).  A reproducer is available on request.
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+> lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+> built as a module from the unmodified v7.3 source.  A test module with a
+> kretprobe on cdev_add() held the insmod thread for 2 s after that call
+> returned, and opening minor 0 from the other CPU then reported "BUG:
+> spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+> NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+> and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+> the same trigger opened minor 0 with no report, in 2/2 runs.
+> checkpatch --strict is clean, and the patch applies to master
+> 07aa4b02beee, where the order is unchanged.
 > 
->  drivers/usb/gadget/udc/snps_udc_plat.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
