@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236606;
-	b=YfOUR9Rv8FxYXnx3LQi++2UuROhC/7zsQafAd6WIHiY+tB/O2O5h/bJabCFxtgDciUou
-	 XDoJiLimiRfcicOubxBxdW8Y4x2duejWXAcLE44bjpgVVYjgFrvr/OLL4a+wEJQpNLAgc
-	 IMRlnKH6TzLUHx2vSAuzkDREGc4NLb4FXQLw5jJHcK2nFfls5fwfIkZx4k1/Ps6OFAw3G
-	 7aSJnA+wpB7CjNejgZGAmQbeUa4kERHT/sdV34NjrTeyeaETo0LgenUa6PTc+vZxlAOha
-	 xptREgbrq883XmQTR+RefkEr4PIvfBMIhKfbUL1RjA3dV2ns/9pa7cMviA/x8z5n7ww==
+	t=1797236696;
+	b=cUbRSI6MsInfN7DUEwlDedbzwu6d/XIujz7bYABiCrpHL6nbUKTgK/jzxh0sw0rR44/w
+	 unHSJF5NSzioCH5wo5xl5ihzixLuK6HdwTLOg+g692neIs5rkpAkCe8DdZbl2z9Th2IMX
+	 MEBydKCYnOEQhi7NMcIeERSI5L6sAqo7m/QbfCwec1+9ujpBdEWOlhJqSk/JR+69MMPWt
+	 h1ze+0sbSB74u/yI01TKunZXxoO45Pqny+Z94jBNViLQfaj+gx2mlSD3+ugdKVS01h7ur
+	 fHh3kb1K94kbe1ulo0WaELewJHr6A59Iq0wuDAtoNoPFm/herV2AVw/lzBKrWX+WG2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DpSFD06HuZ0dWcDPVfRVITB4UarFZOjPfroOkp+sV2M=;
-	b=0Q7psP2XOT1ze9XXuSAK4SmYGE7jILXMc91zTWYR+5EHuJ+62QCP6z94pk+XcYcaGLMm
-	 Xc1+K7s3k7UDMt9K4cco8ErI6kAczcwr54z7O+X447CSP9j5tJZVd2pEURCAio7Htx+E6
-	 KoIPnKLR8AEe9JE/0iZ9tqXtJVq1eoiaw4q7oaZGVqd/HX3kz3s12PRhbE8J2k9vFrFC/
-	 FMCIS4iEagOGlAmd+UOjyxA95JW2xpr3IdMewxlfQUpjgJEcwcSlFMNiWqXdrGH13kNSa
-	 Y3KiRnQrsPOJ9/Lw7nGikXGZA5E7naRWGatJtRTVI/WLUBUen3oLisAnFw/8vI3EBRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236696;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=KElGRA2KwDsXmcfMMJpztQLIsw6fCdFZeUaDZ839W3Q=;
+	b=uj+mpoJGaYBMfZKQ8jHtayd1dCIa7lbizNkfbAyewFfnSrLfzrK6HL0UZlA7zE47n1gu
+	 Pm3qGtg6aVVh3F5oUSR14tA9VcG9e21gx0eLZOezot++3aaQq7tQ0ynTrYqyp6q4ggZA9
+	 71NGe6Eb5rSH+f7XxgNnnjxutZYZKFXUFR1tCQdL/Zt4ijTmEb0TtO/IYf9NV9qzN03lG
+	 G01+cZuH1DjsVwDKRHy11PmR/xhNzNpcV0TtytaDPE6mvukTrhSMkJE2ng2dAHlT2dD0s
+	 AVkn72NHkbxztsjW409DXaHMIUVhfLRVdGLRVZ3TJiCMliBHggozqye9T3XxNwR7vuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OVvakVh9;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh+E4ynE;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD66606A696
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:23:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD66606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4151D606A31D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4151D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OVvakVh9
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385c497bf94so7417875eec.1
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 00:23:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797236605; x=1797841405; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DpSFD06HuZ0dWcDPVfRVITB4UarFZOjPfroOkp+sV2M=;
-        b=OVvakVh9NFk4pIKX4pZX+lAAEKjixJR2/7K1AHkmJZ5u/lmMCL+//ySJ9FsLT32Wq3
-         /SpcJhTS21Ff6/aT8N5O4LSfO3veXnjN7q7f4Omiaez3fOApLxwjIxeDOxEbhHyMN/K2
-         YW55qia6s/QD5nu78lJKrUodG5r1FjH2Yps6Pge82B0RIKlh/hr6MmrDyo0ujQbBPqPF
-         fxFi9ibKeVixfaUv0Cuirdnnj3K6vsApMfWVMYIqTlUKNCPgwcM2/nS1kFmvEQcy+3RL
-         Ue3VdIUxTj4/r+YEeZZpPuj5ibhfP5SvQctlpQQlbEJZ8AGR5RxZtOUJlVmmbr/IUofN
-         Iong==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236605; x=1797841405;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DpSFD06HuZ0dWcDPVfRVITB4UarFZOjPfroOkp+sV2M=;
-        b=gMuqX8w5kcdBoCgODKA4qAThoLJ8o/aD09cq69ipE3an/OYIMfWpuXia4LL8L4FvJO
-         sTNQQ5dcZ0vqy6ZBjPLQVjeoS7etOeePHLiYO8QH7/vHrTMB7o5jdq60j5W33T6aC+V2
-         iciXHSi/E8RhZQ6Ua/HGOVioFHiv4wZt5opF4KXrDhFWVNb/yMy8dioqdAt64RAJasgk
-         h4fYkhaEWwAprAbyfqinTDCb12AI/hYyRO2LpMbggaYK8+OuvHgWCwsUtTBVxAMocYyj
-         HvICd2Ina9OUM6emi2X+hyW/GRV51FFW7Sg1iFX5ke3BWLIbFC6bE5mH0PFhyJu2JXnR
-         SCIg==
-X-Gm-Message-State: AB4q+uG7mZHR3qLoeY8pdhIpGXNffgBlIwijLKPcBSabOHcsVZ9Y/Mdy
-	eo2ZBlkNlS1jNWWicyLnUaKq+Xh1A3cw8Tv30xXlr0BvBxJbjhIS8aqFjUZOJ/z8
-X-Gm-Gg: AZFdTZeB7M0V6OVlUx8HAFbVWVF+aGDTvE2zSF6zb3DU91sedzCKUmZk6U5rWJxzyPJ
-	Q0jNtMOb4M2/U+6KgeDII3LTkeUnJvrSTiUX7yr38r7M296cwkuDrm+5pqlGOOl4zZdAS0NSt2O
-	nRuow06Qhdb8EcTDxIILVD6lb3TrdGTKF+xqpN9wFzRfiMRm9ao0ixmXsGl0qhV2oKHGZDqoszt
-	K1kJj4wj56ye9cavmetHtNviio9Gj//W5LEBu17xT+Ir9Y7XDI+beqUl+TqPNpcOKwGpKl94f9/
-	Ob3fde44uEk6tsxMjZE8vDRiqRbu1Nr9uKrdbhdP8JipmryLm5JTyqLbOxSzEIiNAAsj5/diYXu
-	Hj+Sk1YgKsuAG/K4oJsfcB2YHW+P3aNYD9rdQMg3DTDrT1B/KGMIS8wzpYpMUYDV0+0nzskbusA
-	ZwUudZvMNKZ3pWU7qw3uLzerAyamNiZVyQLiro6FSYT2YQbFQK6Ov/tZ+nF2OlqKrxM1W4eSUxN
-	OGaqTB2ym8H4AXekWG5VeZn7YTLFDzLLcaqK314OD0lNMHsK8VLo+xvhGnt4KYScylfLg2THB20
-	rYgxdJ5k4ghe6h34QkgV/+RKOb2qL+uqdtQueblscKbNTqekJ1yaAgAT+ozzVCBrGSUAQzbqRKj
-	BIjkYI8gosS1UWHhXsaMCy7DK7TAjoexExh4yfChByIPR
-X-Received: by 2002:a05:7300:7304:b0:389:e2ab:16e2 with SMTP id 5a478bee46e88-389f631281emr7728810eec.11.1797236605415;
-        Mon, 14 Dec 2026 00:23:25 -0800 (PST)
-Received: from fedora ([187.120.159.107])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm26819455eec.3.2026.12.14.00.23.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:23:25 -0800 (PST)
-From: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
-To: nkapron@google.com,
-	gregkh@linuxfoundation.org,
-	tiwai@suse.de,
-	christophe.jaillet@wanadoo.fr,
-	trintaeoitogc@gmail.com,
-	nogikh@google.com,
-	skunkolee@gmail.com,
-	x-professor@outlook.com,
-	aichao@kylinos.cn
-Cc: linux-usb@vger.kernel.org,
-	syzbot+ba7702afee9d7d1375f0@syzkaller.appspotmail.com
-Subject: [PATCH] usb: gadget: midi2: disable endpoints in the disable callback
-Date: Mon, 14 Dec 2026 05:23:13 -0300
-Message-ID: <20261214082313.118751-1-trintaeoitogc@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh+E4ynE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797236696; x=1828772696;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=T+E5k8kEZWKeqjgLfl1X+ushOf4tvGEYVQQS1aqgO8M=;
+  b=Gh+E4ynEnBxX7iePx3ERJ2JUsm7OfeWQgzrelnJ1JZF8FnFEiq4DjO7E
+   c96WGIDYS/goOKZEOKiMpRiXwFI5QKgztEsM8KnBS+41jZ1/6UrhkBtyv
+   UuSnWomFuTHhmIma9Hp64Y6i2W5gwl6v5btqnYKE+UXSnm7JKAWrC5iKm
+   RHyIA88OLS14qiuTeHm+qZPCdir7+Ya4cKlpAcwnN4ViF6JZzI6Nx6uFx
+   1OuTBTqKBX2jzzrZ8LUBdXijFaAAhyHIMt11MPsQzprncAAXqegcFBlir
+   KW5FyYcVb1e+5CAC9eQd2NWRH3JpRd+L/IFjcwpXsoXTLCbx9YcGDOtCG
+   A==;
+X-CSE-ConnectionGUID: ExzzlppaRWipwkFJslZkxA==
+X-CSE-MsgGUID: m4++OSGGRnu98CGaDT74Bw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="125423"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="125423"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:24:56 -0800
+X-CSE-ConnectionGUID: LV1E6ElLQl2EfMua0G4Krg==
+X-CSE-MsgGUID: UU5WajVDTrSRYnc82+SUjg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16516480"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa006.jf.intel.com with ESMTP; 14 Dec 2026 00:24:54 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id DCBCA99; Mon, 14 Dec 2026 09:24:52 +0100 (CET)
+Date: Mon, 14 Dec 2026 09:24:52 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Kyle Tso <kyletso@google.com>
+Cc: Badhri Jagan Sridharan <badhri@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Amit Sunil Dhamne <amitsd@google.com>,
+	Guenter Roeck <linux@roeck-us.net>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH v1] usb: typec: tcpm: Clear pps_data in tcpm_reset_port()
+Message-ID: <ax-n1O3GWQGYAWAL@black.igk.intel.com>
+References: <20261203140023.2275666-1-kyletso@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,57 +82,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203140023.2275666-1-kyletso@google.com>
 
-In dummy_hcd's find_endpoint(), this can end in a use-after-free at
-`if (ep->desc->bEndpointAddress == address)` because when a gadget is
-disabled, the function's USB endpoints are never disabled.
+On Thu, Dec 03, 2026 at 02:00:23PM +0000, Kyle Tso wrote:
+> tcpm_reset_port() currently clears only port->pps_data.supported on
+> port detach or reset, leaving port->pps_data.active and the remaining
+> fields (min_volt, max_volt, max_curr, and req_*) stale from a prior
+> PPS session.
+> 
+> Because the TCPM power_supply getters check port->pps_data.active, the
+> voltage and current limit properties continue reporting the previous
+> PPS adapter's bounds even after detach. When a new source is attached
+> and charging is enabled in SNK_DISCOVERY, POWER_SUPPLY_PROP_ONLINE
+> also falsely reports TCPM_PSY_PPS_ONLINE instead of
+> TCPM_PSY_FIXED_ONLINE (along with the stale PPS limits instead of the
+> 5V Type-C limits) until a new PD contract is accepted or
+> SNK_HARD_RESET_SINK_OFF runs (if reached).
+> 
+> Clear the entire port->pps_data structure in tcpm_reset_port(),
+> matching SNK_HARD_RESET_SINK_OFF, before notifying port->psy.
+> 
+> Fixes: 2eadc33f40d4 ("typec: tcpm: Add core support for sink side PPS")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Amit Sunil Dhamne <amitsd@google.com>
+> Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
+> Signed-off-by: Kyle Tso <kyletso@google.com>
 
-Fixes: 8b645922b223 ("usb: gadget: Add support for USB MIDI 2.0 function driver")
-Reported-by: syzbot+ba7702afee9d7d1375f0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ba7702afee9d7d1375f0
-Signed-off-by: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
----
- drivers/usb/gadget/function/f_midi2.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
-index c02d6f11be14..f285e6ea2dd4 100644
---- a/drivers/usb/gadget/function/f_midi2.c
-+++ b/drivers/usb/gadget/function/f_midi2.c
-@@ -1453,11 +1453,24 @@ static int f_midi2_setup(struct usb_function *fn,
- 	return usb_ep_queue(cdev->gadget->ep0, req, GFP_ATOMIC);
- }
- 
-+static void f_midi2_usb_ep_disable(struct f_midi2_usb_ep *usb_ep)
-+{
-+	if (usb_ep->usb_ep)
-+		usb_ep_disable(usb_ep->usb_ep);
-+}
-+
- /* gadget function disable callback */
- static void f_midi2_disable(struct usb_function *fn)
- {
- 	struct f_midi2 *midi2 = func_to_midi2(fn);
-+	int i;
- 
-+	f_midi2_usb_ep_disable(&midi2->midi1_ep_in);
-+	f_midi2_usb_ep_disable(&midi2->midi1_ep_out);
-+	for (i = 0; i < midi2->num_eps; i++) {
-+		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_in);
-+		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_out);
-+	}
- 	midi2->operation_mode = MIDI_OP_MODE_UNSET;
- }
- 
-@@ -2092,7 +2105,6 @@ static void f_midi2_unbind(struct usb_configuration *c, struct usb_function *f)
- 		f_midi2_free_ep(&midi2->midi2_eps[i].ep_in);
- 		f_midi2_free_ep(&midi2->midi2_eps[i].ep_out);
- 	}
--
- 	usb_free_all_descriptors(f);
- }
- 
+> ---
+>  drivers/usb/typec/tcpm/tcpm.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index ca38e05f831a..72b08d69ff80 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -5178,7 +5178,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
+>  	tcpm_typec_disconnect(port);
+>  	port->attached = false;
+>  	port->pd_capable = false;
+> -	port->pps_data.supported = false;
+> +	memset(&port->pps_data, 0, sizeof(port->pps_data));
+>  	tcpm_set_partner_usb_comm_capable(port, false);
+>  
+>  	/*
+> 
+> base-commit: 9357829ac604c28510b71b154cb6630af81226ff
+> -- 
+> 2.56.1.911.g883d8bcb20-goog
+
 -- 
-2.54.0
-
+heikki
