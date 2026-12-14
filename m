@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266470;
-	b=ZOq2/ynOmtBSkx7CqQ0Q74QkEAWZ2Qz+2f6jD4qj/Pn9lbkdwqoV3DOZ4VWT4gRqnHXS
-	 kHSOruu0puUORMACnbBbXGdhrDjAMBXlgg5LIviZX6Xy27hRvGwCejQvi6Gbhex4V4bgQ
-	 K/NHWnhnzuhtZ5xAHLxGtPFhSs/qc7EceaAgEcav3gwK61sW8K9jcBlRk9pBRhxbe1d/9
-	 2cdHQmbZAPhLS0hbbEDhFljqlM0WsyeomkJ/RA+dZLe2WUF6vT8Wd8jE7lSUF6+FCB+qi
-	 QXUuMYleIpjzOXZUSEW3x6r5liQw+c7DAotjA2Ih72c6+/ks9R/YooNO3Sk8KpfdcAg==
+	t=1797266657;
+	b=qzfd/qBgdMOG3Af+wDFeNkiJvB1FnPSwmF0nNvwLlQ639lijapwZ2ehbbcXyqsUK1GOm
+	 NvjNMJ9FnppSQxAPdySUiIDqmBrQtJJjhaP/HpeHaaZvihG8qYl0k0m3/sLo7rZ/OOiVn
+	 SxudgT7ozBlcMEjcxSR7R7KiNrsuWOEWzg7IMrRqbuZ1JUvhVc+mX64BiQA0WGc7Prd4w
+	 scic7VrskBjtr+EOd0QdeRAcaQBe4fYM0T5mYhmHuio0RFOqnsQyMhsktehlORp6yEOqj
+	 /pNrls6SIdIhAqimas0rwifGU3BstYN0O5/LZVZdex0cQGuo4DdcHfvZFagGzwNd38w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266470;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	b=yGN0+zaGKJvHGYa+8Niqc3Z4ikvl0uFZ+vBKwBQxRKY8kednVYzGgmHlbuub6hoTDcqy
-	 7CF8KhwDypje5Olrk0ZREybUqbJEr1iwmynhSFo+ruIG4sHIBvWg94N++gh6eNtcpADlf
-	 ptMuQRZqryTrOOkSp1Pb5MEouj2J+3fN1MKIYT4pc/3SG7+4Dz3EpLM8BJZmMNckphOF0
-	 N+dcT8pnRmGWUzc2yEbMv+DRqxSyZfButrK37EzoNZmOrgsKjusV07ZDuSiiAedigYJ0l
-	 zxkdSaqdwsx+VUey5cw4JzTUKZbv3+0eNiSiGw6xybu5Tb8Z/XV5ipBxd/HX53JkMhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266657;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+	b=Aohx4PF1pJ+ZTH0uVCAfxsm/qdpx/1PUj7kEA1goaqDmlAwvlxUEcnH7UaQRZtxr4OAp
+	 CAE/YojRkuQy6YWApzuQs3KZYatXq4pckEy5TBmvELI5HrHGcdwjZxYms/G7c+chC9U72
+	 052rpDhY6Md4liizH0rcjF8/t5NMKVKQQArbWDO8/2XePj9RxhiumfgyuqKLaFavpuksK
+	 bn1juqi+gtJUAq+UI4QYyl12f3PozBL2gWxq2zvFbKWaCqgSX7UO3b8kDhKX4wU6ZZN6p
+	 QSkgUZ86M6389BL+m9rB5dE+ed62Xp7IgPzzdTAlNgZ/AT1u73Bpsql+Lx4BBtuxSbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=RXpC5bUO;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A33B;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889B2606A31D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 16:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A1B1F00936;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266469;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TkEpkhKtuC7XdFTcJQldgLgV3GhDsU4JT+xMI4rwGQSNO1E7FghLwQmZbZWdLvQUQ
-	 x1QkI3rvNraQNJS6pIO49bBX0xPbhmhGPSghMmWEnOSdQscDJPzxkmelCC27C+uRdf
-	 2VxLUoTPwggmmP2YIiMG0M7nBHDHa05RjGznOGhD5feAlChNK/34fRl0mwCxDl2yOi
-	 hS005MJgjl/qGDwZuPRHqorf6F+yz/yzOk4llExlargrK/4ZPo0avz6AJttPfu9Ute
-	 upzkvTHt3LdMHoUbPkE8b9INrhdS4qKTOYG4Df/pE1GFubCOK7scCTy4pRX0ClTjmb
-	 WLgCkwVf/asbQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd96o-0000000Brqw-3aWR;
-	Mon, 14 Dec 2026 17:41:06 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] tty: tty_port: fix console hangup with blocked open
-Date: Mon, 14 Dec 2026 17:38:41 +0100
-Message-ID: <20261214163841.2828495-3-johan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214163841.2828495-1-johan@kernel.org>
-References: <20261214163841.2828495-1-johan@kernel.org>
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=RXpC5bUO
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92123971d1bso29635306d6.1
+        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:44:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1797266656; x=1797871456; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+        b=RXpC5bUOdaXUPkj0QZDbOWuYcWwiAnrS03pzR6Ob1imxAHRLmep4/+9/W/V91GYcQX
+         9y7XIAC3mh5qFwEMWvKU/ZlAD9pJV88dBLH0+enq34nYix+N68xciKYBcMEOuUlIaklR
+         ZUakAX+TnjZGkvlz76AVa2VlQwrl76+PM9+cumqn9JStMOarWYE1zXyD9YZ06Nr/qOzL
+         XrHWsQJhB2pC9Cdm68PLT1Bf9dDaQHmbm4kpzB9tA8y657OOM+AcQRJD/DC2nqb59OgN
+         S4sZHTjLvba/o89CfLK8UGPqUnlhP9xt3IFwMDSxXEIT2g1qyj8f3n+45Jm/GvqzDpbB
+         QJbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266656; x=1797871456;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+        b=rJsh3KN+4iHzwPPHMi4yPwBuVMfKVJ97jTWtW0J1jDd6D/5wXtubLopq7y8JN5yqq6
+         zcFkxv2JQY6QBrs9ZHfy1k8rSRCE9rkMwEhGzg55EYyEYI2eR63AgtlNjqldxSaxtu5F
+         +lw0HA6CXWNnFJL+nOxxl50Igr4x+dCVFiQ35KqeafzOP0Z7WdQ6I5oRRg2Yf+oSQaXN
+         RWUW2KCyTeZqmnnJ44rSQz13gllw1BP6y29oa9PK9Y8hj9ovpdjVZGxuBpnZsvR08Ze6
+         eQgwhQtvsLq1CzvKB9nWFFcNznOPLTz6JP70OEFRZv0NkZzTy8XKXxzmVgysvAbXjny4
+         vtsQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3H4fDTBdBcBM+4d1cAMvdIiYXUz99ZNERwbwl/tBRMjgpfNvH1F/efOBX5GITjZhV1j3eKGzil7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPVIm81vLWIrw5AtY9wqKWAsbbaZKjEBHhMOaqpM+ryou/9vlX
+	UusLWhlNAoOrZPHnCzOLtvWIVVi43u1Y4L2Lntua9yXb6JZPiQd1a0e2aWWRjo6orw==
+X-Gm-Gg: AZFdTZd3g2mNywmWjVg5r36fY1xQTEMpNSU92SktU2vFQgjnz9Poaus5JZ0yhA7et8k
+	ORmp+Age37xY5QhcAkajLtIYjq0e3l7mDPwfFECjZX79RVgpqSjpU4LfMBo5ZR/Z5sP+OBWq1y5
+	Q5sDvITvUHonn82YtgSPEov1EhUexQz1MlYW8EIGZzACrt6lZVx6kiN5fuisg3nmjR/4ST4ZM/J
+	xrJmfJJ+lOVX+ZDtqM2b+v6vfYUzrXprpo29oaoNSm5Yryq1jpy2JathyPmenjMLzJtAxp9+vGP
+	yMoLzsGEPVNlvXuvZ2Q3avvq/6KNrcvtg6lrutMTM8LHLyfFH0CBY5Xs2ubZ7zo3khZCXx62y2X
+	/RusLQFQ+hwoEve/25RWil+xN78bKa7z4GtRnedz8MEf+3Om/UjMCrzXI1IK1mt0LBsvpeU+99k
+	0UvWN6gxajM2Tk9hEuqBwNDqXAxmoaJj7CyMo3ML6v2UF4QT2GRWFRngZ+MpfTwv+ml7GiGMI+S
+	7aTykcprL9XncA2N6MQYda0fgm5BIc7jHqIBzqI5csTxSr6sCB3pv8lhuHyI+qxdJA4GCPIJDYg
+	xhvkZ0vMY9V5hrg8wZtr2XaGr6k5j1WU1f5NfnEQRIw39zpz2ChgL0J0jZ+jLHZfRtwV
+X-Received: by 2002:a05:6214:328b:b0:921:e107:72b with SMTP id 6a1803df08f44-923f5e70ecemr138363266d6.47.1797266656305;
+        Mon, 14 Dec 2026 08:44:16 -0800 (PST)
+Received: from rowland.harvard.edu ([140.247.181.15])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407b9543dsm38949986d6.14.2026.12.14.08.44.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:44:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:44:13 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Mateusz Sikora <ms1qaz@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>, Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/6] USB: core: add helpers to kill and poison several
+ urbs at once
+Message-ID: <45962665-37f5-46de-9b45-7344da75962e@rowland.harvard.edu>
+References: <20261211163351.63686-1-ms1qaz@gmail.com>
+ <20261211163351.63686-3-ms1qaz@gmail.com>
+ <20261214105409.60cc0af2.michal.pecio@gmail.com>
+ <CAJVRaEV82EAg_=aTBWv1r9g3wTzxB-wWpRfj9BMv8oNPA67CCg@mail.gmail.com>
+ <27f4072c-cd93-48da-88ba-ebfa3281f8cb@rowland.harvard.edu>
+ <CAJVRaEUc0dVvgOXzK_DhYedUOrQKmpO2vCTvaQPbpMxU3toopg@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,222 +104,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJVRaEUc0dVvgOXzK_DhYedUOrQKmpO2vCTvaQPbpMxU3toopg@mail.gmail.com>
 
-When hanging up a tty that is used as a console, close() is called once
-for each not-yet-hung-up non-console file handle to balance the port
-count.
+On Mon, Dec 14, 2026 at 05:20:56PM +0100, Mateusz Sikora wrote:
+> On Mon, Dec 14, 2026 at 10:46:09AM -0500, Alan Stern wrote:
+> > Actually, I'd really like to have the unlinks done in reverse order
+> > starting from the last URB submitted (which means adding that extra
+> > argument).  Anything else just doesn't make any sense.
+> 
+> Before I add it: usbcore already knows the order, as
+> usb_hcd_link_urb_to_ep() appends each urb to urb->ep->urb_list, and
+> once all the urbs are blocked that list can only get shorter. A small
+> helper in hcd.c could take the order of the array's urbs from that list
+> under hcd_urb_list_lock, and usb_kill_urbs() would then unlink them
+> from the last one submitted to the first.
 
-This can lead to the port being partially shut down while still in use
-and the port count becoming unbalanced when there are processes waiting
-in tty_port_block_til_ready() as those files are not included in the
-port count:
+Things get a little more complicated when the URBs don't all go to the 
+same endpoint.  But that's all right; there's no guaranteed order of 
+delivery relating URBs sent to different endpoints.
 
-	ttyS ttyS0: tty_port_close_start: bad port count (-1)
+Also, note that you must not hold hcd_urb_list_lock while unlinking an 
+URB.  And while you don't hold the spinlock, list entries can disappear.
 
-Fix this by adding a new hangup_console() callback that should be used
-to reset the port count when hanging up a port that is used as a
-console, and wire it up for the three drivers that need it.
+>  That would be exact for any
+> submission order, including after a throttle, where both drivers
+> resubmit the free urbs in array order, and the callers would not need
+> to track anything. xen-hcd and oxu210hp-hcd do not put urbs on that
+> list; for those the remaining urbs would be unlinked in reverse array
+> order.
 
-This issue was flagged by an LLM.
+Okay.  If those two drivers don't call usb_hcd_link_urb_to_ep() and 
+usb_hcd_unlink_urb_from_ep() then they already contain bugs.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
----
- drivers/tty/amiserial.c          |  8 ++++++++
- drivers/tty/serial/serial_core.c |  9 +++++++++
- drivers/tty/tty_io.c             | 10 ++++++++--
- drivers/tty/tty_port.c           | 16 ++++++++++++++++
- drivers/usb/serial/usb-serial.c  | 10 ++++++++++
- include/linux/tty_driver.h       |  8 ++++++++
- include/linux/tty_port.h         |  1 +
- 7 files changed, 60 insertions(+), 2 deletions(-)
+> Would that be acceptable, or do you prefer the extra argument? With
+> the argument I'd also make both drivers resubmit after a throttle
+> starting from the urb after the last one submitted, so that it stays
+> right.
 
-diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
-index 60f6060b893d..c6d8fed1ec77 100644
---- a/drivers/tty/amiserial.c
-+++ b/drivers/tty/amiserial.c
-@@ -1331,6 +1331,13 @@ static void rs_hangup(struct tty_struct *tty)
- 	wake_up_interruptible(&info->tport.open_wait);
- }
- 
-+static void rs_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct serial_state *info = tty->driver_data;
-+
-+	return tty_port_hangup_console(&info->tport, num_consoles);
-+}
-+
- /*
-  * This routine is called whenever a serial port is opened.  It
-  * enables interrupts for a serial port, linking in its async structure into
-@@ -1440,6 +1447,7 @@ static const struct tty_operations serial_ops = {
- 	.stop = rs_stop,
- 	.start = rs_start,
- 	.hangup = rs_hangup,
-+	.hangup_console = rs_hangup_console,
- 	.break_ctl = rs_break,
- 	.send_xchar = rs_send_xchar,
- 	.wait_until_sent = rs_wait_until_sent,
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index b06d2649be34..051167850bd1 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -1872,6 +1872,14 @@ static void uart_hangup(struct tty_struct *tty)
- 	}
- }
- 
-+static void uart_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct uart_state *state = tty->driver_data;
-+	struct tty_port *port = &state->port;
-+
-+	return tty_port_hangup_console(port, num_consoles);
-+}
-+
- /* uport == NULL if uart_port has already been removed */
- static void uart_port_shutdown(struct tty_port *port)
- {
-@@ -2755,6 +2763,7 @@ static const struct tty_operations uart_ops = {
- 	.stop		= uart_stop,
- 	.start		= uart_start,
- 	.hangup		= uart_hangup,
-+	.hangup_console	= uart_hangup_console,
- 	.break_ctl	= uart_break_ctl,
- 	.wait_until_sent= uart_wait_until_sent,
- #ifdef CONFIG_PROC_FS
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..6e5f4896940c 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -571,6 +571,7 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	struct file *filp, *f;
- 	struct tty_file_private *priv;
- 	int    closecount = 0, n;
-+	int num_consoles = 0;
- 	int refs;
- 
- 	if (!tty)
-@@ -603,8 +604,10 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	/* This breaks for file handles being sent over AF_UNIX sockets ? */
- 	list_for_each_entry(priv, &tty->tty_files, list) {
- 		filp = priv->file;
--		if (filp->f_op->write_iter == redirected_tty_write)
-+		if (filp->f_op->write_iter == redirected_tty_write) {
-+			num_consoles++;
- 			cons_filp = filp;
-+		}
- 		if (filp->f_op->write_iter != tty_write)
- 			continue;
- 		closecount++;
-@@ -639,9 +642,12 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	 * So we just call close() the right number of times.
- 	 */
- 	if (cons_filp) {
--		if (tty->ops->close)
-+		if (tty->ops->hangup_console) {
-+			tty->ops->hangup_console(tty, num_consoles);
-+		} else if (tty->ops->close) {
- 			for (n = 0; n < closecount; n++)
- 				tty->ops->close(tty, cons_filp);
-+		}
- 	} else if (tty->ops->hangup)
- 		tty->ops->hangup(tty);
- 	/*
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 61d5f201cacf..dc2a83a8320f 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -410,6 +410,22 @@ void tty_port_hangup(struct tty_port *port)
- }
- EXPORT_SYMBOL(tty_port_hangup);
- 
-+/**
-+ * tty_port_hangup_console - hangup helper for consoles
-+ * @port: tty port
-+ * @num_consoles: number of open consoles
-+ *
-+ * Drop all tty references but for the open consoles.
-+ *
-+ * Caller holds tty lock.
-+ */
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles)
-+{
-+	guard(spinlock_irq)(&port->lock);
-+	port->count = num_consoles;
-+}
-+EXPORT_SYMBOL(tty_port_hangup_console);
-+
- /**
-  * tty_port_tty_hangup - helper to hang up a tty asynchronously
-  * @port: tty port
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..773fd807c428 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -317,6 +317,15 @@ static void serial_hangup(struct tty_struct *tty)
- 	tty_port_hangup(&port->port);
- }
- 
-+static void serial_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct usb_serial_port *port = tty->driver_data;
-+
-+	dev_dbg(&port->dev, "%s - %d\n", __func__, num_consoles);
-+
-+	return tty_port_hangup_console(&port->port, num_consoles);
-+}
-+
- static void serial_close(struct tty_struct *tty, struct file *filp)
- {
- 	struct usb_serial_port *port = tty->driver_data;
-@@ -1346,6 +1355,7 @@ static const struct tty_operations serial_ops = {
- 	.close =		serial_close,
- 	.write =		serial_write,
- 	.hangup =		serial_hangup,
-+	.hangup_console =	serial_hangup_console,
- 	.write_room =		serial_write_room,
- 	.ioctl =		serial_ioctl,
- 	.set_termios =		serial_set_termios,
-diff --git a/include/linux/tty_driver.h b/include/linux/tty_driver.h
-index 40ae3bb13e11..7af3fae47de1 100644
---- a/include/linux/tty_driver.h
-+++ b/include/linux/tty_driver.h
-@@ -312,6 +312,13 @@ enum tty_driver_subtype {
-  *
-  *	Optional. Called with tty lock held.
-  *
-+ * @hangup_console: ``void ()(struct tty_struct *tty, int num_consoles)``
-+ *
-+ *	This routine notifies the @tty driver that it should hang up the @tty
-+ *	device when it is used as a console.
-+ *
-+ *	Optional. Called with tty lock held.
-+ *
-  * @break_ctl: ``int ()(struct tty_struct *tty, int state)``
-  *
-  *	This optional routine requests the @tty driver to turn on or off BREAK
-@@ -474,6 +481,7 @@ struct tty_operations {
- 	void (*stop)(struct tty_struct *tty);
- 	void (*start)(struct tty_struct *tty);
- 	void (*hangup)(struct tty_struct *tty);
-+	void (*hangup_console)(struct tty_struct *tty, int num_consoles);
- 	int (*break_ctl)(struct tty_struct *tty, int state);
- 	void (*flush_buffer)(struct tty_struct *tty);
- 	int (*ldisc_ok)(struct tty_struct *tty, int ldisc);
-diff --git a/include/linux/tty_port.h b/include/linux/tty_port.h
-index 8d22c59c6f15..ea5cdb9f2fb1 100644
---- a/include/linux/tty_port.h
-+++ b/include/linux/tty_port.h
-@@ -245,6 +245,7 @@ bool tty_port_carrier_raised(struct tty_port *port);
- void tty_port_raise_dtr_rts(struct tty_port *port);
- void tty_port_lower_dtr_rts(struct tty_port *port);
- void tty_port_hangup(struct tty_port *port);
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles);
- void tty_port_tty_hangup(struct tty_port *port, bool check_clocal);
- void tty_port_tty_vhangup(struct tty_port *port);
- void tty_port_tty_wakeup(struct tty_port *port);
--- 
-2.56.1
+Either way would be acceptable, if you can make it work properly.
 
+Alan Stern
