@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237348;
-	b=GK8X7ghbagjjJap4kP4omfmbjWCS4rOoIw1wzYKv9C1C9dBIw/rfnTDrIyqv/m2ESIEV
-	 uXyEH95GB+5Yn3gICJHmq9WNumaalJB7NU67Yig0vEKQu0KrJXlZxHASVaNLHq7h6n0Ty
-	 s3VeHbtm7qH2CgA9aS8eXYfk9vElHwgsYO3qWjCqBbdNQ8gwGcYpbl2tkrz/2HrycToh8
-	 VZfOUGs6Lmba+AksASOpzWuH5NeBJQtemKsfrR4+Zl+Z9kDbQwIJTz6eGvo/iq5sY9lLm
-	 gj5TngBMRkDUa5v676b0Opbs+/+0C8ZNx+jo0EV5P7hBtqcpL04ICoywIMNxWlV2MCg==
+	t=1797237809;
+	b=FHou/NHIrUEcGkdh9nEFv6vQNgmteB/ObQW3BdXf5eWXERlZFsOHWqUPOltnMP+SwRks
+	 /uCJEewlV6yKDKD44Oiiw4eS0h9NCTZoGBdRVb0LjTcH846Op6CZ72x9RAhwamY+mhjAQ
+	 idQBm9/uo38TrPnIGTNYGvEqm5CHpCa3e9srZqYCvEuaQoWKYK61sUUyhch7vn6onXV7f
+	 ZPURuHQAM0pEi4x7A+Iaa5ydCnjiiXELocm4RaGSdW0A87EVRrm/efO9a+3ZqIj0Vty6e
+	 BFSsA4do0mCcCYGJ/RGFwM7sOZh8ezcOVgiuAN2CeFA2As1ZowwQu2v08vQ0dGK+P5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237348;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
-	b=ezQwvKEOG6KEHkeKbjs0IljqUDErARY6J9ut+ylkR4/Vm8NzCMt88OJodvuxiY1bnM08
-	 UsJJXbRPfi2Vz/LVtfjRXh6dmsMVZSt7k0+FLpG0MHjHuMrdQft1yMJfokIP7RGlbAXNU
-	 N0s792CkbZ2E7lXdiK+oCJu74ppBjXrQaWaKhOMfUH8eBdQwtZD4cawO9Uu6kcT6Mbuil
-	 EpjiO2GZi1XJqlJrOWCuUnvtgVdzE88j/au860oOl6hAFLQrtxnoN+wgnqHFakOGMbakV
-	 kAKXtQgNqlgHQBMcFItzRFhQB6vl9K9SsS48exnmiSAah83t/ExgOMsIpSvqRpNFhpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PdwXu8nm6FLIWCOgqnhuYQkliiRnl+7slY7pUzPzzsA=;
+	b=FM7QZxbqGUZzrbT6bhogc1W9ZKk8FGDaTQSslVXX0/u7VguvXniMqzKVvVV2ACkorO+h
+	 ZmIuul/x4gUSNfaHJ817jUbTI8zInE0WMyOfK2pLn6HBvgFprhTk9odVvpxfOXRSnKu20
+	 Anw1SMT/vIhgQsXJ8LkdaaeK+pZyhlVh3V4PbCKUQj34VCjT462NXhh4+oB+Pt0G2LoTa
+	 re4JMvhXsP35me+aDDc6PkgG8F9XlnTJuuhLro/fC+59fCVR/xu980zVwCNkcs1OlwG61
+	 zNolDY63ebzpBBi1Vz1Z3oKGYtgUdp8i79mkO84vLoWDV2OjL3a9eAn0W2sDY1k6YiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TH8bdm30;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F708606A680;
-	Mon, 14 Dec 2026 08:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F708606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5030F606A327
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797237349; x=1828773349;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
-  b=L8kgdh8RLnP1TQwWZWNUToNnu0dd6S4g5uhrK1znql5xYDLxmYCFYNGp
-   GsySV0sDzn4t5YqadpECmGGb4m/z05KjGVoNh3dv6b+SCkTNMpSB/vq5K
-   qDVagrZrb/I6m7LBGAJBTo3OL2tdYye58sENXkpZD6ZsRsuMjOFc8hrQT
-   r/pzrLv6E7b6ZYK9XbL6pmweEzZ5xhl+Jo/7RCNnjlMHbfxPy6Vfodtbs
-   XbTBRvi9t1V084Rngea7jh5Ao5pJTJO345i2rnBaiMZyDOplrJ1r0cuRd
-   LXSfYH5txDJYf/mNsSeEp+Ad7/LgVFQU9tWJz57ht9wDgbX4FO0H5rutD
-   w==;
-X-CSE-ConnectionGUID: aLHw4qIkSTSm3LT4KRPCQQ==
-X-CSE-MsgGUID: RYdT5iKJThGX1ZrODFj2hQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6126631"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6126631"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:35:48 -0800
-X-CSE-ConnectionGUID: HelCL09NQL2N2yTZid6qvQ==
-X-CSE-MsgGUID: COJTvIG4RZ6yYpqOtCW+LA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18546524"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa013.fm.intel.com with ESMTP; 14 Dec 2026 00:35:46 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E626499; Mon, 14 Dec 2026 09:35:44 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:35:44 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Akash Kumar <akash.kumar@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Wayne Chang <waynec@nvidia.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] usb: typec: ucsi_ccg: Add CC orientation sensing
- via GPIO
-Message-ID: <ax-qYJjn6lJgJDPS@black.igk.intel.com>
-References: <20261124-ucsi-ccg-cc-orientation-v3-0-73cd114e5393@oss.qualcomm.com>
- <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TH8bdm30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AF21F00936;
+	Mon, 14 Dec 2026 08:43:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237809;
+	bh=PdwXu8nm6FLIWCOgqnhuYQkliiRnl+7slY7pUzPzzsA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TH8bdm30YXhScj/h677ZyPNd38t9WK78c7Dny1L783/YBbxP8LQL8hRgAHb/58tIv
+	 V8rpJ15pP2pVUVqfJztgzSLmQWpdlG1auIhCVYq58gcezWNtTDasscjNABgMqaz2xk
+	 p/OgTbeAzhER/h7yFuZ9J+7rQRbxKBTBuzXrOQFKb6BoCP0jLntUGNCvx9YttI9f+E
+	 9Z+oRpnT1DyJ8qwQcn18x48GkgQ4LNDwOXRjd2L9FY9k7/o0r6Q6ciJb5zMDsiyNub
+	 tqv7J3ggDfPPBuNASvFe3aAgXzMiK2PAt9Ir7ncmxt2QBZAI3QZGqlTOCxStpOMBQm
+	 mIIEvq62VhKtw==
+Message-ID: <sashiko-outbox-268142@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: midi2: disable endpoints in the disable
+ callback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guilherme Giacomo Simoes" <trintaeoitogc@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261214082313.118751-1-trintaeoitogc@gmail.com>
+References: <20261214082313.118751-1-trintaeoitogc@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,49 +60,91 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 08:43:28 +0000
 
-Him
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: gadget: midi2: race between f_midi2_disable() and
+  usb_ep_queue()
+--
 
->  static irqreturn_t ccg_irq_handler(int irq, void *data)
-> @@ -1506,6 +1553,34 @@ static int ucsi_ccg_probe(struct i2c_client *client)
->  	if (uc->info.mode & CCG_DEVINFO_PDPORTS_MASK)
->  		uc->port_num++;
->  
-> +	device_for_each_child_node_scoped(dev, fwnode) {
-> +		struct gpio_desc *desc;
-> +		u32 port;
-> +
-> +		status = fwnode_property_read_u32(fwnode, "reg", &port);
-> +		if (status < 0) {
-> +			dev_err(dev, "missing reg property of %pOFn\n", fwnode);
+commit 7b93fda6f5cece4f206cbec77d69e668413657ac
+Author: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
 
-Are you going to fix the format specifier?
+usb: gadget: midi2: disable endpoints in the disable callback
 
-Thanks,
+This commit adds endpoint disable calls to f_midi2_disable() for the MIDI
+1.0 and MIDI 2.0 endpoints before resetting midi2->operation_mode.
 
-> +			return status;
-> +		}
+> diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/f=
+unction/f_midi2.c
+> index c02d6f11be14f..f285e6ea2dd40 100644
+> --- a/drivers/usb/gadget/function/f_midi2.c
+> +++ b/drivers/usb/gadget/function/f_midi2.c
+> @@ -1453,11 +1453,24 @@ static int f_midi2_setup(struct usb_function *fn,
+>  	return usb_ep_queue(cdev->gadget->ep0, req, GFP_ATOMIC);
+>  }
+> =20
+> +static void f_midi2_usb_ep_disable(struct f_midi2_usb_ep *usb_ep)
+> +{
+> +	if (usb_ep->usb_ep)
+> +		usb_ep_disable(usb_ep->usb_ep);
+> +}
 > +
-> +		if (port >= CCG_MAX_PORTS) {
-> +			dev_warn(dev, "invalid connector number, ignoring\n");
-> +			continue;
-> +		}
-> +
-> +		desc = devm_gpiod_get_index_optional(dev, "orientation", port, GPIOD_IN);
-> +
-> +		/* If GPIO isn't found, continue */
-> +		if (!desc)
-> +			continue;
-> +
-> +		if (IS_ERR(desc))
-> +			return dev_err_probe(dev, PTR_ERR(desc),
-> +					      "unable to acquire orientation gpio\n");
-> +
-> +		uc->orientation_gpio[port] = desc;
+>  /* gadget function disable callback */
+>  static void f_midi2_disable(struct usb_function *fn)
+>  {
+>  	struct f_midi2 *midi2 =3D func_to_midi2(fn);
+> +	int i;
+> =20
+> +	f_midi2_usb_ep_disable(&midi2->midi1_ep_in);
+> +	f_midi2_usb_ep_disable(&midi2->midi1_ep_out);
+> +	for (i =3D 0; i < midi2->num_eps; i++) {
+> +		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_in);
+> +		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_out);
 > +	}
+>  	midi2->operation_mode =3D MIDI_OP_MODE_UNSET;
+>  }
 
--- 
-heikki
+[Severity: High]
+Can the new f_midi2_usb_ep_disable() calls race with concurrent
+usb_ep_queue() calls from transmit or completion paths?
+
+f_midi2_disable() disables all endpoints without locking while
+midi2->operation_mode is still active, and usb_ep_disable() clears
+ep->enabled only after ep->ops->disable() returns.  A concurrent ALSA
+rawmidi write can pass both checks and race with endpoint disable:
+
+CPU0                               CPU1
+f_midi2_disable()
+                                   f_midi2_ump_trigger()
+                                     process_ump_transmit()
+                                       usb_ep_queue()
+                                         dummy_queue()
+                                           /* ep->desc !=3D NULL */
+  f_midi2_usb_ep_disable()
+    usb_ep_disable()
+      dummy_disable()
+        ep->desc =3D NULL
+        nuke(dum, ep)
+                                           spin_lock(&dum->lock)
+                                           list_add_tail(&req->queue, ...)
+                                           spin_unlock(&dum->lock)
+      ep->enabled =3D false
+  midi2->operation_mode =3D UNSET
+f_midi2_unbind()
+  f_midi2_free_ep()
+    usb_ep_free_request()          <-- WARN_ON / use-after-free
+
+On dummy_hcd, dummy_queue() checks ep->desc outside dum->lock and then
+queues the request under dum->lock, leaving it linked on the disabled
+endpoint.  When f_midi2_unbind() frees the requests, dummy_free_request()
+hits WARN_ON(!list_empty(&req->queue)) and triggers a use-after-free.
+
+Setting midi2->operation_mode to MIDI_OP_MODE_UNSET before disabling the
+endpoints and synchronizing usb_ep_queue() against endpoint disable would
+close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082313.1187=
+51-1-trintaeoitogc@gmail.com?part=3D1
