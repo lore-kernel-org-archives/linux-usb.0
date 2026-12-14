@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797258196;
-	b=p6YnIRmRFCr5DFgk2yE8mKh/JhsfAcT1B4LmHI2txTMBCDKhKIIaRKKRrTEopETJtFIM
-	 hkdBHaIw32kx1W/LO8oZwKlhKsiTIXg13/vOxtFKilrP4ivPEO5lubMxgEKOfmspyWvkP
-	 q3Oy1MAqvYUBbAW/HXUSkyErblW/ezICz1rHHokojegyXVouoian89vsSC+l0blhMWjsL
-	 +ryqUhIOi2kPi7u/BIZ5f0Vml4s1Rz9ekOcyLm+6k8MDqbN0+MWrazZMeTefIX6BwlHs7
-	 VGbJ9NGZKQzBBoNATKeY30bME/LkxjScN4F39oYnb/NEQmRyR+juAEO6NjUKp/Y/IjA==
+	b=PMYio9a+kLQ3AZArZyg6EP8Dhdq+5GCZYEcxoB8T79ZtoUE8bEVmchl3F+FHmQNu4wNB
+	 ADdkBfV23kV3MeKNcuQGyYQ0a9x+G6fXdf4Iyx5wC1CEhmRF7G1dr8zk1h3KM4ArK4ijg
+	 v4Z5xVoFUuKZjHmuLJFdpbeOd0PIxpzo3Yi/h20eEIcQbkgI6N4IO+aUbo2Au8WwHwo2D
+	 68d8bT/XOeq9ZNvLdkQkhNWRUC9Q59V6qLoHx/7jK8+jciCPNw3nAm0nrrY3v2vTAAFEE
+	 qScHowo4Uw2S+l1GzBMqor3XQkMokjP8GCCUfBxW1T6GRQlW2hh5lvGbs9rlQYeJmXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797258196;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jSHYhUHXkcovDhjMqyIlNEqH6J6HCAdFhJ7MI7SkmYY=;
-	b=MqFDHrr/uZyjTnE7fKvFCNh77tkRC7Df4g6HKcguE3Ftm1qPGqZOedF4PW/fedPsV13F
-	 40wekGwkG0rwhRZdEMmW1KfsDZxgKcH/u1I05g1nera04a6G5BSQTfmlV4pmj161s7DXH
-	 lkeogmDtFULM4ugJCYPaqkNeNZfnC47Cti1TQ68T8a5IUeZI7qJbj3Ses16bpK5mfRayZ
-	 vj4DACeEH2HwZNUGiI1uopTHJYvYIkgxDP5i+h44A7Rm77nbR+pBUkr3IhMu/c0xmOjdn
-	 MLaHDJbCiuHYtwUzYNXp3VtWLF/KAdeHJwdhhkL2Q7aMBVIbLUNYZtwgpehzGi64CvQ==
+	bh=BP8CSZrbYV/+PoHy3Lqa2hrxyn0IaO1Xn22uafcv1PM=;
+	b=nScTRFDNDxfT1RWzXRBLPYuQmAkGIv8uxMW/g3dNuFFWUrt+yFQXl4+WeFJkOTj34W5V
+	 NO5cdl4dwqd4sU0QVNG2VJ4bt3YpGLgcX5NJo6ydMCZ8byOCMfHTlBBbmOg8iA6INjEUI
+	 Gd7OVqPfdxg7uomvRPgN/TwgikK7la51o1nElNSByER2kVULA7wtz6Co1M/HHkFhDWOoU
+	 PdqeDmngK7dk5molBLU5+MMg7CBfeHoXuvNtHbZ3rblFH+t1qLfCjX2f5Y30MCX0L1gOL
+	 wjKKWrzUbSc2rQUaBfRRV+nc59khZF1iVpq8cp1IkvfGBvg/L6qxVgw46BglO2H9MmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtgwlHj0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuw7wbC8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D645606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF6B606A329
 	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtgwlHj0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E041F00936;
-	Mon, 14 Dec 2026 14:23:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuw7wbC8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F501F01563;
+	Mon, 14 Dec 2026 14:23:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797258196;
-	bh=jSHYhUHXkcovDhjMqyIlNEqH6J6HCAdFhJ7MI7SkmYY=;
+	bh=BP8CSZrbYV/+PoHy3Lqa2hrxyn0IaO1Xn22uafcv1PM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dtgwlHj0+k79RlWio9bgvw73s29py40PcnseTjXC8jb1y+xZPrJlXAhlc0KTEt5gb
-	 Fj6C8xgStmgAeJoRvs2/anRR/vV23F8KGxA1Wilj5xE9kF76KzD7eVEpYvu8dQHxeX
-	 giVvT6PF1FPn6OMUL27iHzA9Fpraw+hzKI8wluC2uRgBh6BKe+q5deI3z3gTuzOqTo
-	 k/QWF39UtfIS2w4poBX3NSNZnJUyRAbDvHHahoAcb2FTvhitW1bPQaGUpQ+yXV/R+L
-	 x7ogaevijK33C92S/twjWvZIOm7E+TlUuGZYK5TUS59OjbNuV5gcYZA+YAEmuXVQLE
-	 l4K0XZjfsc2cw==
-Message-ID: <sashiko-outbox-268687@kernel.org>
+	b=Tuw7wbC8uDRqOkHPugVboFyx1vpLCN5IYm2+IZg8VSNaCXuvlNHgj6TLfOr0mOVlM
+	 jzI1Q/6Mv5mRh2X/6I4L+ZwNcveIfN4CPTfna+ln0n6BFHJ9rpsbRhqi1Kh6a0Emma
+	 M3vrIPIqyQpo+VZ3S+L4ScXQF1e2Tfb3qOvt8/YIYam7RQ7+1RVwvI8vX327NGEgXM
+	 /IxQKVpJRcM+GpqSPX/vRYcVs4juN1Jo4NMZVZ8JEakccAMcy7T/8ApJM4fBBymqsS
+	 DJmWMCaXnZXL36duVdRkqr58vqON/YXwdlhSRQbiPYz4s+hEddt2K89M/7a3urHJ+b
+	 ED2KLgPFABiJA==
+Message-ID: <sashiko-outbox-268688@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y 1/3] usb: usbip: fix integer overflow in
- usbip_recv_iso()
+Subject: Re: [PATCH 6.18.y 0/3] usb: usbip: ISO receive fixes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yongjin Lee" <contact@marulee.dev>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261214141038.1276-2-contact@marulee.dev>
+In-Reply-To: <20261214141038.1276-1-contact@marulee.dev>
 References: <20261214141038.1276-1-contact@marulee.dev>
- <20261214141038.1276-2-contact@marulee.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,96 +59,16 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:23:15 +0000
+Date: Mon, 14 Dec 2026 14:23:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] usb: usbip: NULL urb->dev dereference in usbip_recv_iso()
-  from vudc_rx
-- [High] usb: usbip: rejecting np =3D=3D 0 in usbip_recv_iso() breaks
-  zero-packet ISO URBs
-- [High] usb: usbip: missing usbip_event_add() on -EPROTO in
-  usbip_recv_iso()
---
+Sashiko has finished reviewing this 3-patch series:
 
-commit c9bbcfd9d4bb677bd4de0f004cdf08de082fde2c
-Author: Kelvin Mbogo <addcontent08@gmail.com>
+- Patches 2 and 3: no issues found.
+- Patch 1 ("usb: usbip: fix integer overflow in usbip_recv_iso()"): 3
+  potential issues (1 Critical, 2 High)
 
-usb: usbip: fix integer overflow in usbip_recv_iso()
-
-This commit bounds urb->number_of_packets to [1, USBIP_MAX_ISO_PACKETS]
-in usbip_recv_iso(), zeroes urb->number_of_packets on invalid values, and
-switches the descriptor buffer allocation to kcalloc().
-
-Link: https://patch.msgid.link/20260325103640.8090-1-addcontent08@gmail.com
-
-> diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_c=
-ommon.c
-> index ba9e7c616e129..9e878b029d66e 100644
-> --- a/drivers/usb/usbip/usbip_common.c
-> +++ b/drivers/usb/usbip/usbip_common.c
-
-[ ... ]
-
-> @@ -682,11 +682,21 @@ int usbip_recv_iso(struct usbip_device *ud, struct =
-urb *urb)
->  	if (!usb_pipeisoc(urb->pipe))
->  		return 0;
-> =20
-> -	/* my Bluetooth dongle gets ISO URBs which are np =3D 0 */
-> -	if (np =3D=3D 0)
-> -		return 0;
-> +	if (np <=3D 0 || np > USBIP_MAX_ISO_PACKETS) {
-
-[Severity: High]
-Does rejecting np =3D=3D 0 here break zero-packet ISO URBs and conflict with
-commit 906f16a836de ("usbip: validate number_of_packets in
-usbip_pack_ret_submit()")?
-
-Commit 906f16a836de is already in this tree and clamps invalid response
-packet counts to 0 in usbip_pack_ret_submit() under the assumption that
-usbip_recv_iso() and usbip_pad_iso() return early on 0.  Zero-packet ISO
-URBs are also still accepted by get_pipe() and v_recv_cmd_submit(), so
-returning -EPROTO here turns them into errors across vhci, stub, and vudc
-instead of preserving the previous early return.
-
-> +		dev_err(&urb->dev->dev,
-> +			"recv iso: invalid number_of_packets %d\n", np);
-
-[Severity: Critical]
-Can &urb->dev->dev cause a NULL pointer dereference when usbip_recv_iso()
-is called from vudc_rx?
-
-In drivers/usb/usbip/vudc_rx.c, v_recv_cmd_submit() allocates the URB via
-alloc_urb_from_cmd() without setting urb->dev, and lets number_of_packets
-=3D=3D 0 (or > USBIP_MAX_ISO_PACKETS) reach usbip_recv_iso().
-
-Because dev sits at a non-zero offset in struct usb_device, &urb->dev->dev
-evaluates to a non-NULL invalid pointer and faults inside dev_err(),
-allowing a remote peer to trigger a kernel Oops.
-
-> +		/*
-> +		 * usbip_pack_ret_submit() already set urb->number_of_packets
-> +		 * from the wire.  Zero it so processcompl() does not iterate
-> +		 * OOB descriptors on the way out.
-> +		 */
-> +		urb->number_of_packets =3D 0;
-> +		return -EPROTO;
-> +	}
-
-[Severity: High]
-Should this error path call usbip_event_add() before returning -EPROTO,
-matching the other error paths in usbip_recv_iso()?
-
-In stub_recv_cmd_submit(), get_pipe() accepts number_of_packets =3D=3D 0 and
-allocates stub_priv and its transfer buffer on sdev->priv_init before
-calling usbip_recv_iso().  Without SDEV_EVENT_ERROR_TCP, stub_rx_loop()
-keeps reading PDUs and leaks those allocations on every packet.
-
-On vhci, omitting VDEV_EVENT_ERROR_TCP leaves vhci_rx_loop() reading from
-a desynchronized TCP stream with unread ISO descriptors, and on vudc
-v_rx_loop() exits without scheduling teardown.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214141038.1276=
--1-contact@marulee.dev?part=3D1
+-1-contact@marulee.dev
