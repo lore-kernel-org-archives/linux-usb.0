@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248352;
-	b=ztMpWt1KYkCoL6GnWe910YS9MSbsUPm2U8Cd5jtGrCd9Yndj8XsN3gM0/djGI5oFzEPH
-	 Bz9S6k8zB+SGstaP19dMATiYZFiEMT3rUy436FxjpGmoCf7u+bpqVRyUZ+Mpcga2HhlgK
-	 qC+sCApQVu1jhIMuDHLKIgk9oyqrBqHM2k4/uwaNkaLian9VGzlf2+ASEBrwn3xszuPcH
-	 D3gHPXDeYQJmt7u4h7hwCoLmF5ynUfPxZijrV1BKT8IYi9zxjLWq1qa8E+a9Zp/HBGxT0
-	 KsagQq/N0fhujUqCFk37IJ05aWBH/ZDXL6cTwrfqAJj0OIh4KUEAEuNZ8immKaw8QzA==
+	t=1797248636;
+	b=Ro7o03qIk+B3US4MhwZ0tScYMPU6GmvYkumIcgDpooyNFAVyEtz5UGZdFoFx0eRuCqG6
+	 h51plAC+dZBW2QLwuHqVcxzYM9oKCEQ8SPUNEhUoPxR8pjBkqsrSWrsS2ytdHFdfbrVY1
+	 c7cZN/L3C/Yi1gyJKXnq0lq3Hec6yQ3vM6/+x9OE9li9sGcnAVCyaLOGJ68tQo2dvhzgt
+	 lhFm6ATtle0C14AgitfvEOTPR+7F0WBQndF+e6H0fxE6UZwLVg0l1vKW/vVKqamUgQODf
+	 n8oE2YJnqMsaCGSx8jRI42/4f0xSVPzm5dXqLsTGkBGfdSBncho56Zg/PRHxfR+KH/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248352;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=9z02KPJOb+bm+2cyUfFvgLbLiZEeRMHuPN6RQlnQRRo=;
-	b=NnoOIBbPxqjhXAvhGkf7Uynau/oapNepyaAWopzLM8/htnpa227sMlboYO1P6jfA6cdK
-	 y9cn90zjVi7e0CYzjNxbkoklrSnXiQlJVOBeA+86HTkr5LTFiwdVgFQOY/sE9mH+e04pU
-	 KCklmuZpqay/Mau31cwmk68hOU3YqRmPpIT3g4k33bLNIYSw/B0js2XwCAyz+tYkt8qa+
-	 hhUYlByy9l0YhFQWlYBRt0MK2/G/AUrZRlCNJhbRdZR5UvwY7EAeIdjliPGDoevJGOcoR
-	 RkSijC1FgcT54G+oC9zZMqUyXQcQ6tcc6Rz48oLkSaFikcsOUYqyOdwIoBFCnPMuvyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248636;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qnUD4bMh8UC6Y7EPSuri+bv0oq7pmfaP5L919+TY3j8=;
+	b=vqNWDt+dW556PVPdZAIsYZWbPjZPjqOi987zjtgYhNOD5luxCtIfXeFbsbT/cnCgM/LW
+	 nfpaA6r/4vsLTyOMLSKMF200T1DihesBPU2y/iM/0/29FIWQisPBb5zO7mEzPK51CR8lb
+	 RA6mYgPbWP9Fuv49dgknpfbbUDcA747cWYYFc3m19Di2laRvhq7GFIEULPR+yslyEBVBb
+	 JCUWUwj/339LOP3B+s4LAR9o0Jesr4tEXA7hovaefvdUeJKp07NnHXev3Szwaz+1lkH/R
+	 06D310Tyhm5nvGRB33zd6d6daYb1zgomYEWNV8HrAKbOrqJUNDCf1BGpmvHGYrkizkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=marulee.dev;
-	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=h3zeah57;
-	arc=none smtp.remote-ip=158.120.83.83
-Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLBYtFoG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D973606A331
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 11:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D973606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54371606A31D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 11:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=h3zeah57
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1797248351; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=9z02KPJOb+bm+2cyUfFvgLbLiZEeRMHuPN6RQlnQRRo=;
- b=h3zeah573g0dUorQdWWjrIYWkNG2JcZdgI5pgFH296RMcPQIiTAfHH/ZxyFbHqFTK/388
- hAhx+RH460y9VL6l0X5Xd3HUqBVhBIRul/SNgx0e+vthEF3R10JWKLlim6A6OajlXt5Eo/l
- Y8l5wE6cRfSTDF/W0ZdgeUUAqO49ECOvmJwkQtkXTXCqip60Encc0uBGdl4B+X0IvnZkG1G
- r5r91ggG37t/ZhyOsdSyYOaq6LgCZoEze3UhVTEihuW6remNF2b1bekF/zoWruOzW2X+CQO
- uxlBEKj++kH0Mi4BPNQ8micTdvQpEesMqu+IzgkLXKKtmgugphJhiOp9icfg==
-Received: from [10.158.251.100] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <contact@marulee.dev>)
-	id 1xd4OZ-FnQW0hPk9p1-9syh;
-	Mon, 14 Dec 2026 11:39:07 +0000
-From: Yongjin Lee <contact@marulee.dev>
-To: valentina.manea.m@gmail.com,
-	shuah@kernel.org
-Cc: i@zenithal.me,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2] usbip: stub: reject ISO frames outside the transfer buffer
-Date: Mon, 14 Dec 2026 20:38:00 +0900
-Message-ID: <20261214113800.1750-1-contact@marulee.dev>
-X-Mailer: git-send-email 2.47.1.windows.1
-In-Reply-To: <ecf6252f995c803b8fc34999f6f3082ca6a80674.1797187895.git.contact@marulee.dev>
-References: <55435fd3-e6b6-4e14-946a-3764910ebf93@marulee.dev>
- <ecf6252f995c803b8fc34999f6f3082ca6a80674.1797187895.git.contact@marulee.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLBYtFoG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB8C1F00936;
+	Mon, 14 Dec 2026 11:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248636;
+	bh=qnUD4bMh8UC6Y7EPSuri+bv0oq7pmfaP5L919+TY3j8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GLBYtFoGXkBi8YOOT5lJUnUFMXtxV7qH7dYfT5MP7WBoQbSUWg8PgyKISVziZVEgH
+	 +8Pw5yJb9TDuDuKcrLES0EqdEf7VSOTUbdzi9sKyUCDxo9s1x0sfGYFoJHW1VKibor
+	 uMZFRfLKnxYYjgFkVvy0tgRS5hKcRbbDqpI8U7wNjXYEfNm5MlAJxCtXSmrQgKHq6m
+	 JtocahWZPG8iSq/LpfP9hBi0Z9yXmRMS/DAs2dcQjC+nbrOH0vX9hMek+pJX7S72J8
+	 nraG3ZzMKC5mZL2e5LNoi34v6lK9GoGNcTpWW+ZCe+i+rytPhVG3FSc/GLTJG5LAob
+	 QpiDteB+ol0kQ==
+Message-ID: <sashiko-outbox-268463@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] usb: typec: hd3ss3220: Clear the interrupt status
+ before reading the state
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261214-hd3ss3220-irq-v1-2-47cf854dcb42@flipper.net>
+References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
+ <20261214-hd3ss3220-irq-v1-2-47cf854dcb42@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,64 +61,114 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796sl7YMZq8cH
-X-smtpcorp-track: SIwf-A9AZiun.6PHlZnUgPTTO.DdDeHgaSiWa
+Date: Mon, 14 Dec 2026 11:43:55 +0000
 
-Hello Valentina and Shuah,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: typec: hd3ss3220: probe race wedges falling-edge IRQ
+  before request
+- [Medium] usb: typec: hd3ss3220: hd3ss3220_irq() drops update and
+  returns IRQ_NONE
+--
 
-After posting v2 I traced the unpatched path on hardware. I am adding
-the result here because it bears on the impact of this fix.
+commit 1dafa449b7e37cb763bdf9c4037e63f153244c77
+Author: Alexey Charkov <alchark@flipper.net>
 
-Setup: Raspberry Pi 4B, Ubuntu kernel 7.0.0-1024-raspi, VIA VL805 xHCI.
-A locally attached USB microphone was exported with the stock usbip-host
-module and imported by a test peer. The peer then sent one ISO IN
-CMD_SUBMIT with transfer_buffer_length 3200 and 16 frames of length 200
-at offsets 4096 + 200 * i.
+usb: typec: hd3ss3220: Clear the interrupt status before reading the state
 
-Observed with the stock modules:
+This commit reorders hd3ss3220_irq() and hd3ss3220_probe() so that
+HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS is cleared before
+hd3ss3220_set_role() reads the attached state and updates the USB role
+and VBUS.
 
-- In the traced runs the URB completed successfully and all 16 frames
-  returned data. Every returned byte (3068 to 3076 per run) was sent to
-  the peer from an address beyond the 4096-byte allocation that backs
-  the 3200-byte buffer.
+> diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
+> index f8204b4a9c0ba..e8b93da9f491c 100644
+> --- a/drivers/usb/typec/hd3ss3220.c
+> +++ b/drivers/usb/typec/hd3ss3220.c
+> @@ -278,16 +278,17 @@ static irqreturn_t hd3ss3220_irq(struct hd3ss3220 *=
+hd3ss3220)
+>  {
+>  	int err;
+> =20
+> -	err =3D hd3ss3220_set_role(hd3ss3220);
+> -	if (err < 0)
+> -		return IRQ_NONE;
+> -
+> +	/* Clear first, so that a change from here on asserts INT_N again */
+>  	err =3D regmap_write_bits(hd3ss3220->regmap, HD3SS3220_REG_CN_STAT_CTRL,
+>  				HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS,
+>  				HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS);
+>  	if (err < 0)
+>  		return IRQ_NONE;
+> =20
+> +	err =3D hd3ss3220_set_role(hd3ss3220);
+> +	if (err < 0)
+> +		return IRQ_NONE;
+> +
+>  	return IRQ_HANDLED;
+>  }
 
-- One run sampled eight bytes inside each frame before xHCI queued the
-  URB and again at completion: 16 windows, all outside the allocation.
-  The peer received the completion-time bytes of all 16. Fourteen
-  windows did not change, so the peer received memory contents that
-  were there before the transfer. Seven of those were nonzero, and four
-  have the form of kernel virtual addresses.
+[Severity: Medium]
+If hd3ss3220_set_role() fails after INT_STATUS has already been cleared,
+can this silently drop the state transition and misreport the handled
+interrupt as IRQ_NONE?
 
-- The other two windows changed (11 of their 16 bytes) to values that
-  look like audio samples. One of them had held a pointer-like value.
+Previously, an I2C read error in hd3ss3220_get_attached_state() left
+INT_N asserted so level-low IRQs could retry.  Now INT_N is already
+deasserted, leaving role and VBUS stale until the next event, while
+returning IRQ_NONE makes irq_thread_fn() count it as unhandled.
 
-- In a separate run of the same request, xHCI queued 16 isochronous
-  TRBs of 200 bytes each with data pointers at
-  transfer_dma + 4096 + 200 * i, beyond both the 3200-byte DMA mapping
-  and the allocation.
+> @@ -512,10 +513,6 @@ static int hd3ss3220_probe(struct i2c_client *client)
+>  	if (ret < 0)
+>  		goto err_unreg_port;
+> =20
+> -	ret =3D hd3ss3220_set_role(hd3ss3220);
+> -	if (ret < 0)
+> -		goto err_unreg_port;
+> -
+>  	ret =3D regmap_read(hd3ss3220->regmap, HD3SS3220_REG_CN_STAT_CTRL, &dat=
+a);
+>  	if (ret < 0)
+>  		goto err_unreg_port;
+> @@ -528,6 +525,10 @@ static int hd3ss3220_probe(struct i2c_client *client)
+>  			goto err_unreg_port;
+>  	}
+> =20
+> +	ret =3D hd3ss3220_set_role(hd3ss3220);
+> +	if (ret < 0)
+> +		goto err_unreg_port;
+> +
+>  	if (client->irq > 0) {
+>  		ret =3D devm_request_threaded_irq(&client->dev, client->irq, NULL,
+>  					hd3ss3220_irq_handler, IRQF_ONESHOT,
 
-Limits: the window changes and the TRB trace come from separate runs,
-and I did not capture bus-level traffic, so xHCI is not uniquely
-identified as the writer. I did not identify the owner of the
-neighbouring page. The changed bytes look like microphone samples; the
-peer does not choose them. I have not shown a write to a chosen address
-or a privilege gain. I did not rerun this request on the Pi with the
-patch applied; by inspection, the v2 check rejects frame 0 because
-offset 4096 exceeds transfer_buffer_length 3200.
+[Severity: Medium]
+Can moving hd3ss3220_set_role() between clearing INT_STATUS and
+devm_request_threaded_irq() permanently wedge falling-edge interrupts?
 
-On an earlier boot, two Oopses followed one run by about 42 and 83
-seconds: a read fault in string() under usb_udc_uevent() with a pointer
-of 0x0005000500050005. Nothing ties that field to the addresses used by
-this request, so I do not count it as evidence.
+hd3ss3220_set_role() performs sleeping I2C, role-switch, and VBUS
+regulator calls while client->irq is still disabled:
 
-The traces contain kernel addresses, so I have not attached them. I can
-send them and the test notes privately if that helps review.
+hd3ss3220_probe()                 Hardware
+  clear INT_STATUS (INT_N high)
+  hd3ss3220_set_role()
+    ...                           attach/detach sets INT_STATUS
+                                  (INT_N pulled low, IRQ disabled)
+  devm_request_threaded_irq()
+    qpnpint_irq_unmask()          <-- clears LATCHED_CLR; INT_N stays low
 
-As with the patch, AI tools were used: OpenAI Codex for the test
-harness and trace analysis, and Anthropic Claude to draft this note.
+On falling-edge platforms like arch/arm64/boot/dts/qcom/lemans-evk.dts
+(IRQ_TYPE_EDGE_FALLING on pmm8654au_2_gpios), qpnpint_irq_unmask() writes
+QPNPINT_REG_LATCHED_CLR when enabling a disabled IRQ, discarding the edge
+that occurred during hd3ss3220_set_role().
 
-Thanks,
-Yongjin
+Because the HD3SS3220 holds INT_N low until INT_STATUS is cleared, no
+future falling edge arrives, leaving the port with stale role and VBUS
+state and permanently losing further interrupts.
+
+Requesting client->irq before clearing INT_STATUS and calling
+hd3ss3220_set_role() would avoid this unmonitored window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-hd3ss3220-=
+irq-v1-0-47cf854dcb42@flipper.net?part=3D2
