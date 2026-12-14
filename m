@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278896;
-	b=p3yJIOxAHR9VqSfDCzs5oMhpK96d9gMawwp8A5j9lP4itDCl+CXPIKQNHXXmVuXvJ0Ry
-	 fFCc+T6DSljtbmAKLF3+911oAZZSwzV+tMb5vyDLoU6g7K+0kd+mAKxA/T9T39CXZXdOh
-	 0qOdAGUdDazfv+9myRMi0JTb94Sieqw9u4SguryLBIlpj1j7bd0HFalAaTzTMQI/0A2Pz
-	 6P0pNRYLx881qof5pxSkNrnuADP/3hM5hB3EZL2pzkXyY6+VOeCQl5UFnUARBNhVY8CZa
-	 oPiFo8EfDnUWfQYcyvvbzttLnQZegCEEd2r+usF56Bl91h3IcTJjWycxI6vfYX14mdg==
+	t=1797280062;
+	b=2sFhjd2j3oY26ZxJrRVRMOiE4ifnnOBXk7Skpw7PDPBxAM3x/59e5KWpbckuZCQFn8c5
+	 d/NI7QXHNIw0JS4RRE4qeq9/KAbD6o0ihLFCrFMbfMuNdXWfW94wmkhZuhO1bd376Czhh
+	 N5icsj7DRNvCC7p0ZKZSuRunrGof/R5YQTGtsnNikAnIYOZfs/AzIo+Hku9QzVd/Ib0T0
+	 WJ9O64Os4MKmH4ijP06/n5xY/z+rhgzyR44GOtDMXCHzgFOnzSQ/CHVTSWGnW9++jRI6w
+	 AY4xzsHhR9YLexysDdYDzhKKEVORXVx/jmqv6KGeThdzWLfutEK0K+9iqCvn3I72Dyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278896;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=;
-	b=kYVlAhOTtwuQNaMKQe69s5MfsnR0IODqlNz8afNf+mEzajdp1RGOQRSA9wLxQD6G1qEo
-	 n+LRb2KkHq0/P5ZQ4+6y+cQW3WV9rctvk9TXRBpESPPUhPnwBIAim46GQoSQv4utJV/N8
-	 chfIyqoi2BMx5uRztBvyd7PE4pVWceC+WPYqlzysQnjmBk14GAW4/qYN5iuAiO7iub8/c
-	 muNpxxPQDkDgay7D6PfHzjNm5cXPev5jdqGGoREvi2Pxo+/SccFko1sRc93BLApwVGM2c
-	 B6U9IN1nkyeadVFIuXO8QCRgzOEaGk7AVZzginStb9J7g7zUkUi2ou6HpIeivmotM1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280062;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/xXAkzf8BB7BtG6UdrBqVKi5Pq4gJ1mgwP/5Vf4+IYI=;
+	b=5EWv+PZXPX92WYW8xKbLhjkF0iAS7iybdFfFDNYpe1cg9ReIMqFmcok5Hf4aW+Hc9ySh
+	 6xIXH7lrCtACwdpaqbIGBTZ0yFlajEj6NN87IIhyvWgd3fkpjYL/2KtNTqjOIULKG/TfJ
+	 UOTgs5geiRou6wO74YB8QCi3g4T79bPX3Vr8C548Jr8tu5vKc1tABZ5GfbYpXhm7kRP6W
+	 BVV4u+L1sat63cr9J/F5nRdNdlyTuifhPkaMhS0esKD4ZYo4IpwdGdYv+HhQuS/PpCknR
+	 4SK14zue3NqNjxrUFjPEOTuJFMHiJJLnlcjJCxe4kHkqzagoq3EEaQS+mVaCGI0+dsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5ApcH3W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ABA606A31D;
-	Mon, 14 Dec 2026 20:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32ABA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E558606A69C
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 20:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny
-Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 9BA4E1F939;
-	Mon, 14 Dec 2026 21:08:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797278885;
-	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=; h=From:To:Subject;
-	b=UB4wVqny3WPtTiEpWnuFqfYPqBvn5xk1BrnwlG9WdE5z7juwHM72MLRwnPifXM4la
-	 C07GHCwOnBBHtmy+WfuflhuABqc35IuCMNDvLsYCBoFkgXDc/clbD7m6sBE22tUxfP
-	 sYklxDdkfEo1rxumBtON48A6B8UVNmZjqtjWDezV0CZ6KDCpkOtM1bqYVvBRWpr0MQ
-	 i2ZBwzHxmG/WI0BkojBzVoUImG0Q+CJwLkciyz5ZaFGeNem2SzJsvsiQgSFvq8Cg+X
-	 gLPZdFs5wfb3BfKyoiXQOH/xoSL2NQlskEWDD/BK3fuiqG1dbWP4kc2woFIrB6rY96
-	 SpYlwDRrhgDRg==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Xu Yang <xu.yang_2@nxp.com>,
-	Peter Chen <peter.chen@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1] usb: chipidea: fix race between probe and role switch requests
-Date: Mon, 14 Dec 2026 21:07:58 +0100
-Message-ID: <20261214200759.6759-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5ApcH3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C861F00936;
+	Mon, 14 Dec 2026 20:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797280062;
+	bh=/xXAkzf8BB7BtG6UdrBqVKi5Pq4gJ1mgwP/5Vf4+IYI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L5ApcH3W/DspJx3rrXcRudHKl8mB0pnPHNEBrcp4hnT93poCHifVCqCmBRBgtFY2r
+	 +cG/m1AxirNrC+/mchiBWkffTS8TBXvWRVE7LLdsqsUoB1JGdrBlYHyRuJ4zMUaK0W
+	 zSjtw53NT4plsUyCeJeUlUi9m5TnzvYX2clPn+vV1YvdW3XhuF3VrC7CM26oIy1LFd
+	 ji+QqT61XyhPA81UlX0pieAl+9/ktbIRRg8iUUJ9JsdYmB9OIN+jMr/oTOzOY2kmTT
+	 l53tK7fMnY87Vpgeg8Gwf/70nRkd6cuejCY/iNkw4AGO3a4G7e1i35ibHjEbLKqdSE
+	 XJ87Tp7J7AWcA==
+Message-ID: <sashiko-outbox-269433@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1] usb: chipidea: fix race between probe and role
+ switch requests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Francesco Dolcini" <francesco@dolcini.it>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261214200759.6759-1-francesco@dolcini.it>
+References: <20261214200759.6759-1-francesco@dolcini.it>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,218 +60,97 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 20:27:41 +0000
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: chipidea: ci_hdrc_probe() tears down resources with
+  shared IRQ active
+--
 
-ci_hdrc_probe() registers the USB role switch before the initial role is
-started and the interrupt is requested. From that moment a consumer,
-e.g. usb-conn-gpio, can call usb_role_switch_set_role(), and
-ci_usb_role_switch_set() runs the interrupt handler on a controller
-that is not ready for it:
+commit cea0b5cc824f4af2a38d3ae634dd777619ba3a52
+Author: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-  ci_hdrc_probe()
-    usb_role_switch_register()
-    |                              <- (A)
-    ci->role = ci_get_role()
-    |                              <- (B)
-    devm_request_irq()
+usb: chipidea: fix race between probe and role switch requests
 
-(A) ci->role is still CI_ROLE_HOST from the zeroed allocation and the ID
-and VBUS events are not enabled yet, so the handler falls through to
-host_irq() with ci->hcd being NULL:
+This commit delays usb_role_switch_register() in ci_hdrc_probe() until
+after the initial role is started and the interrupt is requested, using a
+new ci->use_role_switch flag for earlier checks.
 
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000138
-  pc : usb_hcd_irq+0x8/0x4c
-  lr : host_irq+0x1c/0x28 [ci_hdrc]
-  Call trace:
-   usb_hcd_irq+0x8/0x4c (P)
-   ci_irq_handler+0x74/0x150 [ci_hdrc]
-   ci_usb_role_switch_set+0x58/0x70 [ci_hdrc]
-   usb_role_switch_set_role+0x4c/0xa8
-   usb_conn_detect_cable+0x78/0x13c
+> diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
+> index 9d2e478340a97..97e5977bfda5d 100644
+> --- a/drivers/usb/chipidea/core.c
+> +++ b/drivers/usb/chipidea/core.c
 
-(B) The event is handled and ci_otg_queue_work() disables the not yet
-requested interrupt. devm_request_irq() then resets the disable depth,
-and the enable_irq() in ci_otg_work() is unbalanced:
+[ ... ]
 
-  Unbalanced enable for IRQ 218
-  WARNING: kernel/irq/manage.c:776 at __enable_irq+0x5c/0x78, CPU#0: kworker/u4:0/12
-  Workqueue: ci_otg ci_otg_work [ci_hdrc]
+> @@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *p=
+dev)
+>  	if (ret)
+>  		goto stop;
+> =20
+> +	if (ci->use_role_switch) {
+> +		ci_role_switch.set =3D ci_usb_role_switch_set;
+> +		ci_role_switch.get =3D ci_usb_role_switch_get;
+> +		ci_role_switch.allow_userspace_control =3D true;
+> +		ci_role_switch.fwnode =3D dev_fwnode(dev);
+> +		ci_role_switch.driver_data =3D ci;
+> +		ci->role_switch =3D usb_role_switch_register(dev,
+> +							   &ci_role_switch);
+> +		if (IS_ERR(ci->role_switch)) {
+> +			ret =3D PTR_ERR(ci->role_switch);
+> +			ci->role_switch =3D NULL;
+> +			goto stop;
+> +		}
+> +	}
+> +
+>  	ret =3D ci_extcon_register(ci);
+>  	if (ret)
+>  		goto stop;
+> @@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pd=
+ev)
+>  stop:
+>  	if (ci->role_switch)
+>  		usb_role_switch_unregister(ci->role_switch);
+> -deinit_otg:
+>  	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
+>  		ci_hdrc_otg_destroy(ci);
+>  deinit_gadget:
 
-Register the role switch after the interrupt is requested. The code
-running before that point (initial role selection, OTGSC emulation, MSM
-glue) only needs to know that a role switch is used: make it check a
-new flag, set from the usb-role-switch property, instead of
-ci->role_switch.
+[Severity: Medium]
+Can ci_irq_handler() run against freed gadget endpoints and DMA pools if
+usb_role_switch_register() fails?
 
-Fixes: 05559f10ed79 ("usb: chipidea: add role switch class support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
-The oops was first hit on a downstream v6.18 kernel. On v7.4 it
-reproduces on a Lino iMX93 only with an artificial delay, and no longer
-does with this patch applied. The unbalanced enable warning was seen on
-an unmodified v7.4-rc4 PREEMPT_RT kernel on a Colibri iMX6ULL.
----
- drivers/usb/chipidea/ci.h          |  2 ++
- drivers/usb/chipidea/ci_hdrc_msm.c |  2 +-
- drivers/usb/chipidea/core.c        | 34 ++++++++++++++++--------------
- drivers/usb/chipidea/otg.c         | 10 ++++-----
- 4 files changed, 26 insertions(+), 22 deletions(-)
+Moving usb_role_switch_register() after devm_request_irq() routes its
+error path (for example -ENODEV when CONFIG_USB_ROLE_SWITCH is disabled
+with a usb-role-switch DT property) to stop: while ci_irq_handler() is
+still registered as a devm-managed shared IRQ.
 
-diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
-index f0151b471154..58f49cc2f877 100644
---- a/drivers/usb/chipidea/ci.h
-+++ b/drivers/usb/chipidea/ci.h
-@@ -209,6 +209,7 @@ struct hw_bank {
-  * @supports_runtime_pm: if runtime pm is supported
-  * @in_lpm: if the core in low power mode
-  * @wakeup_int: if wakeup interrupt occur
-+ * @use_role_switch: ID and VBUS state come from a USB role switch consumer
-  * @rev: The revision number for controller
-  * @mutex: protect code from concorrent running when doing role switch
-  */
-@@ -227,6 +228,7 @@ struct ci_hdrc {
- 	unsigned			enabled_otg_timer_bits;
- 	enum otg_fsm_timer		next_otg_timer;
- 	struct usb_role_switch		*role_switch;
-+	bool				use_role_switch;
- 	struct work_struct		work;
- 	struct work_struct		power_lost_work;
- 	struct workqueue_struct		*wq;
-diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
-index cec8474d7a95..0c17c662c7d1 100644
---- a/drivers/usb/chipidea/ci_hdrc_msm.c
-+++ b/drivers/usb/chipidea/ci_hdrc_msm.c
-@@ -114,7 +114,7 @@ static int ci_hdrc_msm_notify_event(struct ci_hdrc *ci, unsigned event)
- 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
- 					HS_PHY_ULPI_TX_PKT_EN_CLR_FIX, 0);
- 
--		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->role_switch) {
-+		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->use_role_switch) {
- 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
- 					HS_PHY_SESS_VLD_CTRL_EN,
- 					HS_PHY_SESS_VLD_CTRL_EN);
-diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-index 9d2e478340a9..97e5977bfda5 100644
---- a/drivers/usb/chipidea/core.c
-+++ b/drivers/usb/chipidea/core.c
-@@ -1172,19 +1172,7 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	if (device_property_read_bool(dev, "usb-role-switch")) {
--		ci_role_switch.set = ci_usb_role_switch_set;
--		ci_role_switch.get = ci_usb_role_switch_get;
--		ci_role_switch.allow_userspace_control = true;
--		ci_role_switch.fwnode = dev_fwnode(dev);
--		ci_role_switch.driver_data = ci;
--		ci->role_switch = usb_role_switch_register(dev,
--					&ci_role_switch);
--		if (IS_ERR(ci->role_switch)) {
--			ret = PTR_ERR(ci->role_switch);
--			goto deinit_otg;
--		}
--	}
-+	ci->use_role_switch = device_property_read_bool(dev, "usb-role-switch");
- 
- 	ci->role = ci_get_role(ci);
- 	if (!ci_otg_is_fsm_mode(ci)) {
-@@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto stop;
- 
-+	if (ci->use_role_switch) {
-+		ci_role_switch.set = ci_usb_role_switch_set;
-+		ci_role_switch.get = ci_usb_role_switch_get;
-+		ci_role_switch.allow_userspace_control = true;
-+		ci_role_switch.fwnode = dev_fwnode(dev);
-+		ci_role_switch.driver_data = ci;
-+		ci->role_switch = usb_role_switch_register(dev,
-+							   &ci_role_switch);
-+		if (IS_ERR(ci->role_switch)) {
-+			ret = PTR_ERR(ci->role_switch);
-+			ci->role_switch = NULL;
-+			goto stop;
-+		}
-+	}
-+
- 	ret = ci_extcon_register(ci);
- 	if (ret)
- 		goto stop;
-@@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- stop:
- 	if (ci->role_switch)
- 		usb_role_switch_unregister(ci->role_switch);
--deinit_otg:
- 	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
- 		ci_hdrc_otg_destroy(ci);
- deinit_gadget:
-@@ -1318,12 +1320,12 @@ static void ci_extcon_wakeup_int(struct ci_hdrc *ci)
- 	cable_id = &ci->platdata->id_extcon;
- 	cable_vbus = &ci->platdata->vbus_extcon;
- 
--	if ((!IS_ERR(cable_id->edev) || ci->role_switch)
-+	if ((!IS_ERR(cable_id->edev) || ci->use_role_switch)
- 		&& ci->is_otg &&
- 		(otgsc & OTGSC_IDIE) && (otgsc & OTGSC_IDIS))
- 		ci_irq(ci);
- 
--	if ((!IS_ERR(cable_vbus->edev) || ci->role_switch)
-+	if ((!IS_ERR(cable_vbus->edev) || ci->use_role_switch)
- 		&& ci->is_otg &&
- 		(otgsc & OTGSC_BSVIE) && (otgsc & OTGSC_BSVIS))
- 		ci_irq(ci);
-diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
-index 8ac8969a45f0..bb18fc827bad 100644
---- a/drivers/usb/chipidea/otg.c
-+++ b/drivers/usb/chipidea/otg.c
-@@ -36,7 +36,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
- 	 * detection overwrite OTGSC register value
- 	 */
- 	cable = &ci->platdata->vbus_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (cable->changed)
- 			val |= OTGSC_BSVIS;
- 		else
-@@ -54,7 +54,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
- 	}
- 
- 	cable = &ci->platdata->id_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (cable->changed)
- 			val |= OTGSC_IDIS;
- 		else
-@@ -85,7 +85,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
- 	struct ci_hdrc_cable *cable;
- 
- 	cable = &ci->platdata->vbus_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (data & mask & OTGSC_BSVIS)
- 			cable->changed = false;
- 
-@@ -99,7 +99,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
- 	}
- 
- 	cable = &ci->platdata->id_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (data & mask & OTGSC_IDIS)
- 			cable->changed = false;
- 
-@@ -191,7 +191,7 @@ void ci_handle_id_switch(struct ci_hdrc *ci)
- 
- 		ci_role_stop(ci);
- 
--		if (role == CI_ROLE_GADGET && !ci->role_switch &&
-+		if (role == CI_ROLE_GADGET && !ci->use_role_switch &&
- 		    IS_ERR(ci->platdata->vbus_extcon.edev))
- 			/*
- 			 * Wait vbus lower than OTGSC_BSV before connecting
--- 
-2.47.3
+At stop:, ci_hdrc_otg_destroy() disables ci->irq, destroys ci->wq without
+clearing it, and re-enables ci->irq before returning.  Next,
+ci_hdrc_gadget_destroy() calls udc_stop(), which frees endpoints and DMA
+pools without updating ci->role, before devres frees ci->irq:
 
+CPU0 (probe unwind)               CPU1 (<hardirq>)
+ci_hdrc_probe()
+  usb_role_switch_register() fails
+  goto stop
+  ci_hdrc_otg_destroy()
+    disable_irq(ci->irq)
+    destroy_workqueue(ci->wq)
+    enable_irq(ci->irq)
+  ci_hdrc_gadget_destroy()
+    udc_stop()
+      destroy_eps(ci)
+      dma_pool_destroy(...)
+                                  ci_irq_handler()
+                                    udc_irq()  <-- use-after-free
+
+In OTG FSM mode, ci_irq_handler() can also queue work on the destroyed
+ci->wq, or access registers after PHY shutdown.  Calling devm_free_irq()
+before stop: on error paths after devm_request_irq() succeeds would avoid
+running the handler during probe teardown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214200759.6759=
+-1-francesco@dolcini.it?part=3D1
