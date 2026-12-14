@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281292;
-	b=ozShv1Wms1M8Fto8JSihUfKlt7iDctakPMuRtEMtFPAGDNPDDSdDpa4Cx63lVGsw1G/8
-	 2qQHRK7vIoKigkm8ArnEGl8VN0VjXGOtWoQtxVEavvIUi4amwufa4HWO1HDq7x+VDoZon
-	 8miK5aH2ubA+NeS98JSuNDercXH3uY2bLhEeN+Bw5cHXwUHFxbcA/ZABKI7s4dv2ZZGQn
-	 b/pSzsexpVbJ+rk0jkZovBaGlJs3RK/OcXXYoZMEtNGooqg8paunzIdWupiKCU73MRflG
-	 6i4RxhiwUAIE3DTs6F7TnT0L9gVAq6GEUtFJAojeA1flXaNvQu9mEYwYzh+7ihuNm7Q==
+	t=1797282720;
+	b=yz9zSWiy4Sl6nhva38Li14zFFRYcemMInnepT2eF8mdgXHcBYqqk/3uhjcgpbjcEcTxN
+	 Km2BhN57klsn2i3kGRXkJL2QDYGM1C4F/85/wU15VIS7YkZW3NgJ4xVdu9wlhVprqTc4c
+	 N+5dIBJcmWKnjQXEygKX31WWzEK0Z22kW4dO0uI5RBNleZ4xWodf7OzFnkGg7emVWb9uM
+	 n2rW0d71C5tr1Sj8s7Q9a/xQeDhRZeWILhyVDbHbdsSyG2P+uUTrpJ0fT1LBvXOMNNVDS
+	 ET67tCQTCMRtsHWynebfTtCo9/E1wP+XnTuGOzV7MI8KJ18kDKJNmI8KAp+BOxAuhmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281292;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=8jKtIUniLBZkIaZZyXDYmsIKVn4KQenHCZylAfhQS9s=;
-	b=IDThqp8ktOOJiE33iLmrlTxo+pfE2PuuN+Q357Z7xC4Sp+YfW69niWU7I44svPO/Xq86
-	 42+KhnCi5dSgRntqDf5CJaCgsx1F1doHPwvHz61s90BIxlITYIpF0ehwA6a66gRySwncO
-	 bQAnzmollm4OZSOHbmH6PQNUyZDyd78LXiELL4Iywv1jasfxdhgjeWKKrQP8/qzS6aJue
-	 7CzFQHCxuDHtdFEGCoxlh9GMPgC1VQa21IxBZkqNyTSYHK6YKVz1NCDNBNHinPFvwxJeG
-	 gRv6HeXZMhUHyha8AYKfJWHd75JxXhVAz7EgeP/nYRZI0Wwnd1RrgvpxEBBEk3fwJ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=i1eoemevOPKn2mcI7okk+gvnPnV2w6Q46OsdHrMImlE=;
+	b=gZh631AB1XIu0TlIuvM+cjfTK7R4+ZuSbEbfkOmqCC7JH/JPb5RC/3PJX1Ons5rJObck
+	 98t+29pAMiMj2kFp9GRaByCjmcZjhMXbYg7fKWuadOpNiS0KZFcdCRf/BZZm6qEpN3WJ2
+	 1TfIjp2UcFKFk1KCmLxaH45WcKBx3Pw/bEHS9+U7ebIU3Qwg629YxOqejOl7sQF0jrm0g
+	 +Gqd67ZYrBkKghkauKEb9fsIkQ+FEuIZPzl29oF3+vvD1RAoHYCvNwXxUDuTXBnMgaqnB
+	 zbay1bZ5fWHlHNTJB9CH7oxt02ZHcNJfAE4x08payHUwLobE32JatoUILb4nv11203Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=PkpUUwsH;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHDyoErZ;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AC4606A692
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 20:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AC4606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6C2606A31D
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 21:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=PkpUUwsH
-Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id E02F21F955;
-	Mon, 14 Dec 2026 21:48:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797281283;
-	bh=8jKtIUniLBZkIaZZyXDYmsIKVn4KQenHCZylAfhQS9s=; h=From:To:Subject;
-	b=PkpUUwsHcl/UDJXW9cxM2H6fM1oL/xUZFqk/cV96u1L5qmlppB07veo3ozqBJzeCM
-	 KKOBiCavYG2E/LexwVJbSi01UNADQspKKRFqW/00G5wajQbaHF3kDlx9+vDx+43Nfw
-	 CgsokdmbgWhRWlPAHEZtJ6386kptAt9AwS/EUQ48zzlqq7eKifks/qyKSEa0te8ImV
-	 sG6Q2yMhkZGRoaz9cLgZr1Rf1wBpO74c3pfXffLibzEXxNScg+v7PpD64LHixdZn+/
-	 Ar73bXjl6aFmqhe4rhvnaowScCXKuPXIb7Dr5zVhH52oC81zU2BRfV11MxUeKwKtGW
-	 cfLDub8Nmd2rA==
-Date: Mon, 14 Dec 2026 21:47:59 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: sashiko-reviews@lists.linux.dev
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v1] usb: chipidea: fix race between probe and role switch
- requests
-Message-ID: <20261214204759.GA26834@francesco-nb>
-References: <20261214200759.6759-1-francesco@dolcini.it>
- <sashiko-outbox-269433@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHDyoErZ
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so8256450eec.1
+        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 13:12:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797282719; x=1797887519; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i1eoemevOPKn2mcI7okk+gvnPnV2w6Q46OsdHrMImlE=;
+        b=lHDyoErZzVgEAXGw/UosfS8wWDIRzgx7KZA1PYSoxto/WlaoxtVFnWh5oiwpIQZXpa
+         7W2l5ntgmHwVVNr0g5QGk2xf4YGNI4LGfU2+MiPnXz3qxYEtHQSYak0PDp7hvq2raCuD
+         P0UlH9hq9m7fvSyjqFWeFNLu3RMk8C0nOVMLhrldjewk9bHjTyHdw9Kje06ELxweb1VJ
+         7qlHETBccU96Z906LHP8y/6AUCpYExY08NptHvsx9TNLKm2QVjGoVnoJDP4xec6LtMnN
+         DYomeHRltUUGd8sIO/qi1MZlKLuBe6AgxfCWTqK685liwjtSU1xFFStLMcFlXuNEveYc
+         LvPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797282719; x=1797887519;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i1eoemevOPKn2mcI7okk+gvnPnV2w6Q46OsdHrMImlE=;
+        b=zQqd7laD1qRrm9T/X1acSlQHs0Qc4giVbK9qSDseCklcHCTmYESMn6eP8YGIHC+IbW
+         V3xrFaQUxZaHvDBN3uHjSQY7Vpa78QRwrK1gF5Cf6lqL1AfBQnUGASlMSXgamndUlDKt
+         vVI66WbB4v1YeOi/poeroNQDhhMu1EEHQaPMEhGb9Q+HnGDDioAC0Dc5V9Q1MOwQDPjN
+         GpQo5OrWAp9S3nPrBz9nZaF0PXM9fLx0061Bjux0Fpp0khnczQDlg+xcyWEcRjE44fp8
+         E+0AtyYcx0Y/nJaL4iyQ/cSCny2t6rzvA5HrljPFQ7PDBqwvnFdI+5cOnL/VaYSjBtjx
+         Pc6g==
+X-Gm-Message-State: AB4q+uH8pq7yblQZVYzFaRFr5r5AoABZoHpU3Rk9ESWyNvAZeXLy40UD
+	71ltff2kc/VcKPlwqaWZg7N03ouezUSJwBfbOWdrwvIoB/kVEZRQLR4F
+X-Gm-Gg: AZFdTZcngDa/dJtCXHljBJpyPRACIzYox1Ya6N+bikQ1QZWmSVFYLbclghWgsbRzlLs
+	GevhFHOd5pSqTvkGmoSmT3vSvZ9hWoLy0HEDdfUdTr5YmvIqCsEpVW3+czrFQ7xLWWoPFBQWjWz
+	UtyFUCulmpHznB367YBlFIFOma3jELcTOjY+7Ej78gHSUOday0pfX6RO+ehrBjVPwxim7wufMSf
+	BQkisWAm4E6WtvtQbvBiILXcH2vao9N17SwNspVIbl6G53L5xZWhqdfEPhrMce/HJ5hkTYdEWjf
+	ew/RvEjuJFS9WIH0FK/1uFpjgfMoOYEQFoyhMizhPtnATLDv1MsYWVrXe1BfFN4xF2WSuAcVh4g
+	IAwaCh8WHjJSxUdYm5El51VuwMNbCNZVfcizMY5901yiqJHEf73DCH002927PhTLGAwWtRDFKDF
+	ozCrzELDraKeNJ6TpgkKRnjKzX158q4uf9/aMltD/iOlRgMYhwr4gwVAneGCTjj40VJfdfK8RP4
+	bWiyDreP4Pn7YRWcT/Mp3MkhGcWRkFA0XQhz+4UyqY56G4LvHeNc4pN89dgJ7Jg8mrmFBLsJA+m
+	ZLpqJttFPCF+5+BE3xJKZM3sA5emHyjU7HoyTT8mj1t53+70ItvJ8Hiyv73B9nakJgDDNjXDL1P
+	RIdHN8G2o9Q1H0Keh7p8H5SRIVYzSHDxPTP+mSsMVDeLI6s4V1z6Xd9Y0UB+7J0S6mng=
+X-Received: by 2002:a05:7300:f694:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-389fc936443mr8719728eec.19.1797282719057;
+        Mon, 14 Dec 2026 13:11:59 -0800 (PST)
+Received: from fedora ([187.120.159.107])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm48171061eec.18.2026.12.14.13.11.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:11:58 -0800 (PST)
+From: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: linux-usb@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	trintaeoitogc@gmail.com
+Subject: Re: [PATCH] usb: gadget: midi2: disable endpoints in the disable callback
+Date: Mon, 14 Dec 2026 18:11:50 -0300
+Message-ID: <20261214211150.23784-1-trintaeoitogc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <sashiko-outbox-268142@kernel.org>
+References: <sashiko-outbox-268142@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,103 +98,82 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-269433@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 08:27:41PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] usb: chipidea: ci_hdrc_probe() tears down resources with
->   shared IRQ active
-> --
-> 
-> commit cea0b5cc824f4af2a38d3ae634dd777619ba3a52
-> Author: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> usb: chipidea: fix race between probe and role switch requests
-> 
-> This commit delays usb_role_switch_register() in ci_hdrc_probe() until
-> after the initial role is started and the interrupt is requested, using a
-> new ci->use_role_switch flag for earlier checks.
-> 
-> > diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-> > index 9d2e478340a97..97e5977bfda5d 100644
-> > --- a/drivers/usb/chipidea/core.c
-> > +++ b/drivers/usb/chipidea/core.c
-> 
-> [ ... ]
-> 
-> > @@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
-> >  	if (ret)
-> >  		goto stop;
+> > diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
+> > index c02d6f11be14f..f285e6ea2dd40 100644
+> > --- a/drivers/usb/gadget/function/f_midi2.c
+> > +++ b/drivers/usb/gadget/function/f_midi2.c
+> > @@ -1453,11 +1453,24 @@ static int f_midi2_setup(struct usb_function *fn,
+> >  	return usb_ep_queue(cdev->gadget->ep0, req, GFP_ATOMIC);
+> >  }
 > >  
-> > +	if (ci->use_role_switch) {
-> > +		ci_role_switch.set = ci_usb_role_switch_set;
-> > +		ci_role_switch.get = ci_usb_role_switch_get;
-> > +		ci_role_switch.allow_userspace_control = true;
-> > +		ci_role_switch.fwnode = dev_fwnode(dev);
-> > +		ci_role_switch.driver_data = ci;
-> > +		ci->role_switch = usb_role_switch_register(dev,
-> > +							   &ci_role_switch);
-> > +		if (IS_ERR(ci->role_switch)) {
-> > +			ret = PTR_ERR(ci->role_switch);
-> > +			ci->role_switch = NULL;
-> > +			goto stop;
-> > +		}
-> > +	}
+> > +static void f_midi2_usb_ep_disable(struct f_midi2_usb_ep *usb_ep)
+> > +{
+> > +	if (usb_ep->usb_ep)
+> > +		usb_ep_disable(usb_ep->usb_ep);
+> > +}
 > > +
-> >  	ret = ci_extcon_register(ci);
-> >  	if (ret)
-> >  		goto stop;
-> > @@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
-> >  stop:
-> >  	if (ci->role_switch)
-> >  		usb_role_switch_unregister(ci->role_switch);
-> > -deinit_otg:
-> >  	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
-> >  		ci_hdrc_otg_destroy(ci);
-> >  deinit_gadget:
+> >  /* gadget function disable callback */
+> >  static void f_midi2_disable(struct usb_function *fn)
+> >  {
+> >  	struct f_midi2 *midi2 = func_to_midi2(fn);
+> > +	int i;
+> >  
+> > +	f_midi2_usb_ep_disable(&midi2->midi1_ep_in);
+> > +	f_midi2_usb_ep_disable(&midi2->midi1_ep_out);
+> > +	for (i = 0; i < midi2->num_eps; i++) {
+> > +		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_in);
+> > +		f_midi2_usb_ep_disable(&midi2->midi2_eps[i].ep_out);
+> > +	}
+> >  	midi2->operation_mode = MIDI_OP_MODE_UNSET;
+> >  }
 > 
-> [Severity: Medium]
-> Can ci_irq_handler() run against freed gadget endpoints and DMA pools if
-> usb_role_switch_register() fails?
+> [Severity: High]
+> Can the new f_midi2_usb_ep_disable() calls race with concurrent
+> usb_ep_queue() calls from transmit or completion paths?
 > 
-> Moving usb_role_switch_register() after devm_request_irq() routes its
-> error path (for example -ENODEV when CONFIG_USB_ROLE_SWITCH is disabled
-> with a usb-role-switch DT property) to stop: while ci_irq_handler() is
-> still registered as a devm-managed shared IRQ.
-
-We have `select USB_ROLE_SWITCH` in `config USB_CHIPIDEA`
-
+> f_midi2_disable() disables all endpoints without locking while
+> midi2->operation_mode is still active, and usb_ep_disable() clears
+> ep->enabled only after ep->ops->disable() returns.  A concurrent ALSA
+> rawmidi write can pass both checks and race with endpoint disable:
 > 
-> At stop:, ci_hdrc_otg_destroy() disables ci->irq, destroys ci->wq without
-> clearing it, and re-enables ci->irq before returning.  Next,
-> ci_hdrc_gadget_destroy() calls udc_stop(), which frees endpoints and DMA
-> pools without updating ci->role, before devres frees ci->irq:
+> CPU0                               CPU1
+> f_midi2_disable()
+>                                    f_midi2_ump_trigger()
+>                                      process_ump_transmit()
+>                                        usb_ep_queue()
+>                                          dummy_queue()
+>                                            /* ep->desc != NULL */
+>   f_midi2_usb_ep_disable()
+>     usb_ep_disable()
+>       dummy_disable()
+>         ep->desc = NULL
+>         nuke(dum, ep)
+>                                            spin_lock(&dum->lock)
+>                                            list_add_tail(&req->queue, ...)
+>                                            spin_unlock(&dum->lock)
+>       ep->enabled = false
+>   midi2->operation_mode = UNSET
+> f_midi2_unbind()
+>   f_midi2_free_ep()
+>     usb_ep_free_request()          <-- WARN_ON / use-after-free
 > 
-> CPU0 (probe unwind)               CPU1 (<hardirq>)
-> ci_hdrc_probe()
->   usb_role_switch_register() fails
->   goto stop
->   ci_hdrc_otg_destroy()
->     disable_irq(ci->irq)
->     destroy_workqueue(ci->wq)
->     enable_irq(ci->irq)
->   ci_hdrc_gadget_destroy()
->     udc_stop()
->       destroy_eps(ci)
->       dma_pool_destroy(...)
->                                   ci_irq_handler()
->                                     udc_irq()  <-- use-after-free
-> 
-> In OTG FSM mode, ci_irq_handler() can also queue work on the destroyed
-> ci->wq, or access registers after PHY shutdown.  Calling devm_free_irq()
-> before stop: on error paths after devm_request_irq() succeeds would avoid
-> running the handler during probe teardown.
+> On dummy_hcd, dummy_queue() checks ep->desc outside dum->lock and then
+> queues the request under dum->lock, leaving it linked on the disabled
+> endpoint.  When f_midi2_unbind() frees the requests, dummy_free_request()
+> hits WARN_ON(!list_empty(&req->queue)) and triggers a use-after-free.
 
-To me this is an existing issue on the error path, nothing this patch
-specifically introduce with the re-ordering. 
+I spent a lot of time attempting to reproduce the possible bug appointed,
+without success.
 
-Francesco
+I applied the bot suggestion:
+> Setting midi2->operation_mode to MIDI_OP_MODE_UNSET before disabling the
+> endpoints and synchronizing usb_ep_queue() against endpoint disable would
+> close this race.
 
+test with my previous repro.c, and the use-after-free is still fixed.
+So, I will send a v2.
+
+thanks,
+guilherme
