@@ -1,68 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257480;
-	b=IRwfm9nudr8XMsxNCbx5inT4Tyrmpt2JmsX8MsZPa9umKaM4NKI5MzGK9E9pHCqzYiTP
-	 5O89NveFyFsiCu6cbSVUq5QEWEfhgwoLOT9dM0cgx/3xeWPKPUAVezKglv1uskHcs5ERb
-	 HVY25RitYccRxLOYHLDIyeOVAjxq6RzZ3s7XX6Tt79mzQ5dejAllII9seCbHpisezwTm2
-	 Bw3CfapC3jy50FeiPFq+0HuBXIiGLjosRBEqf6cZuy57PN2W8d3XFdN1yKDdv8dvZmJXr
-	 ZUQfzZ++lk0SILMlFIE9ghe2nVUdFQjan+hhr6Co9szjhpL5jtsLH7UsAQncBxbC72w==
+	t=1797257477;
+	b=YdNbFXm2boa1zH53vb+hytHx50r8YbrGv9ODb+dmC9KGrBINB4e3Bd1ncO5HujJjIsa6
+	 wfQSwWEck1bYpEmGZKYHWQWWcw3T1MKhdu4zcHA1200et+N1AYvdxoxYwZHzO0IucRBnh
+	 cBZuLra07MaJI9yKBiCmeBhtivC00v/C4gsnGPy/CxLST4LGgVPEUenHqDZIPf5lwOtJB
+	 HdnwdtAIrTU9yxuXau1b/oONsrU2jm6gF5WHJlg68WqlBaGfUTiDa7tL3YOFLv7mLGWhe
+	 AHXfP+mAEGf2H7HoF73cd4X+eZcatB8uvL3CC2i9OrxP+mXtdrfVj3+JCggG+DQO7wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257480;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
-	b=B8uXOJmwJUUiledKC6VEtf/tVP4F8Ko48of1ZTow07apQAYzBP4S9j9SfmAPB9FRRqzt
-	 nUwtj+xzx9cZkwweqyUlS4rSCGRKoSy5iDrmlS3u8PhxIkSZaDVLkFNf1MCY/C9GkKj98
-	 V437USH/9S2qKjAV0pLJCPGKUwnYeNKPnwSv+fKTaFlTLP+i316AN6O6NPlGLLTr7gpBA
-	 ZrjHblxcpZ9xB9ai8e7OsoE11MKY+yohVpzstr1RKykNFLcxshFCbvvR7GLckrnmtQRXk
-	 fbJZD2bnGk/TqmLTBjWGAkDgcrGurTcWVmLkCSIgYeQJ5iI8UWqsTPyBu417ZY3kOlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257477;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hy4JY4w01wDrOCMDGScjjp3k97Lzf/lHZr89WOOTpyE=;
+	b=yfkaJGF04XPTJjkg/8iHICWyr80D3dBv0sGbfWEMtwGVauYKiJ0mak920y822KknaCLV
+	 oimPZMyVJsv8/9pe98+wTrB+2jrfSlwkrzjKmrY99lWu7wgvgMgISzXMGP0kal5cV6VHj
+	 vGa6j74pgTkFBGJqFGbHvce42YKdT0nYlI3BBEowU4kZ0khH4AdlJTmAtDk/1aZLys9YA
+	 SQSG21wJdPHDsNt5eDsjiN995QR02js5XIC9gpC3MojnbIZwMduoCS02SX8CcvF6kqBDV
+	 any1k2vOAt1SOr7O8Wk0zLjQ2FKwnbs3MV0V1nYwYj8wuVmZo0MOpH7uDnkf6uUrucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=marulee.dev;
-	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=arjnkM0A;
-	arc=none smtp.remote-ip=158.120.83.83
-Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eUAfZk/b";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0584606A329
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0584606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06EE606A31D;
+	Mon, 14 Dec 2026 14:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=arjnkM0A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1797257479; h=from : subject
- : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
- b=arjnkM0Ar4eIHGkhhOkjpXMFXEua99Yn0OHzMzn5Xk+KXQuINfPj4/bcGaXKTM7WRC58i
- 6v4fRUS2LGGVvPAV3fbsp94Rl6wW8wIP1vFFdLXHL4bGi5c7N/SDhv3KmexlS8spEnTF3+e
- qUO1lj91dTgQjkOdR0i2lBefWwFz1U3afEhBiJIWu2uVbGVcXpU1LSm8oc8gTXkbwmrlZQn
- KBT4BMRgYN8f47r7aJJh/ZN38bae3BF/GfVgEvtCX6KCZRIIZVBBenUj5JTYdHzqVmpIMUl
- ERFCRZR/xchryT/fALG+8R9ZUoiyjjXFnZo3UXzULivhftR/3FVIMj/bu9Aw==
-Received: from [10.158.251.100] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <contact@marulee.dev>)
-	id 1xd6lm-FnQW0hPwvgF-bRnS;
-	Mon, 14 Dec 2026 14:11:15 +0000
-From: Yongjin Lee <contact@marulee.dev>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	addcontent08@gmail.com,
-	shuah@kernel.org,
-	valentina.manea.m@gmail.com,
-	i@zenithal.me,
-	linux-usb@vger.kernel.org
-Subject: [PATCH 6.18.y 1/3] usb: usbip: fix integer overflow in usbip_recv_iso()
-Date: Mon, 14 Dec 2026 23:10:36 +0900
-Message-ID: <20261214141038.1276-2-contact@marulee.dev>
-X-Mailer: git-send-email 2.47.1.windows.1
-In-Reply-To: <20261214141038.1276-1-contact@marulee.dev>
-References: <20261214141038.1276-1-contact@marulee.dev>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eUAfZk/b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2971F01563;
+	Mon, 14 Dec 2026 14:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797257476;
+	bh=Hy4JY4w01wDrOCMDGScjjp3k97Lzf/lHZr89WOOTpyE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eUAfZk/b9m63iIhCGTts3ELz4RuizSzyNRyKJMvd+mLCNEjuYzOH0RmB6AIFnJchQ
+	 LcsMPMdM1yBfmtcYtk7+Bbjbp6oYtR+rgk604LtuFttcYChJvlCYYnyeALBIaApi/f
+	 yUO8LqYcgVDJz8Idob6nkkNuEkYEC7jX2/8gIaTk=
+Date: Mon, 14 Dec 2026 14:59:19 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Liu Junyuan <2058432396@qq.com>
+Cc: nkapron@google.com, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] usb: gadget: udc: handle NULL request in tracepoint
+Message-ID: <2026121417-playing-conch-c3d0@gregkh>
+References: <tencent_5CE7CA90D93A0802C13607BDEE21F4D4EF05@qq.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,86 +54,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796siQ3T4WcMr
-X-smtpcorp-track: x90qvWDLPdH3.dt951IFRN2fG.584aSAWdYne
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_5CE7CA90D93A0802C13607BDEE21F4D4EF05@qq.com>
 
-From: Kelvin Mbogo <addcontent08@gmail.com>
+On Mon, Dec 14, 2026 at 06:47:51PM +0800, Liu Junyuan wrote:
+> usb_ep_alloc_request() passes a NULL request to
+> trace_usb_ep_alloc_request() when ep->ops->alloc_request() fails.
+> The udc_log_req tracepoint assumes req is non-NULL and dereferences
+> req->length, causing a NULL pointer dereference.
+> 
+> In the syzbot reproducer, raw_gadget binds to dummy_hcd. The dummy UDC's
+> dummy_alloc_request() returns NULL when its kzalloc_obj() allocation
+> fails, including under fault injection.
 
-commit 1897852293faca4c2be51e0a19f739622f771623 upstream.
+So this is only a fault-injection issue?
 
-usbip_recv_iso() computes the iso descriptor buffer size as:
+> Make the tracepoint handle req == NULL so allocation failures can still
+> be recorded safely.
 
-    int size = np * sizeof(*iso);
+Why not just bail out when we can't get memory so that this never
+happens?  You are affecting the fast-path for something that can not
+happen in real-life, or if it does, it should be addressed earlier than
+the tracepoint.
 
-where np comes straight from the wire (urb->number_of_packets, set by
-usbip_pack_ret_submit() before we get here).  With np = 0x10000001 and
-sizeof(*iso) == 16 the product is 0x100000010 which truncates to 16 on
-a 32-bit int.  kzalloc(16) succeeds but the following receive loop
-writes np * 16 bytes into it - game over.
+thanks,
 
-USBIP_MAX_ISO_PACKETS (1024) already exists in usbip_common.h for the
-submit path but was never enforced on the receive side.
-
-Clamp np to [1, USBIP_MAX_ISO_PACKETS] and switch to kcalloc() so
-the allocator itself can catch overflows in the future.  Fold the
-existing np == 0 early return into the new bounds check.
-
-usbip_pack_ret_submit() already copied the bogus np into
-urb->number_of_packets before we run, so just returning -EPROTO is
-not enough - processcompl() in the HCD will still iterate that many
-iso_frame_desc entries when it completes the failed URB.  Zero out
-urb->number_of_packets before bailing to prevent that secondary crash
-(confirmed on 6.12.0, processcompl+0x63 with CR2 in unmapped slab).
-
-Signed-off-by: Kelvin Mbogo <addcontent08@gmail.com>
-Link: https://patch.msgid.link/20260325103640.8090-1-addcontent08@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Yongjin Lee <contact@marulee.dev>
----
- drivers/usb/usbip/usbip_common.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
-index ba9e7c616..9e878b029 100644
---- a/drivers/usb/usbip/usbip_common.c
-+++ b/drivers/usb/usbip/usbip_common.c
-@@ -674,7 +674,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
- 	void *buff;
- 	struct usbip_iso_packet_descriptor *iso;
- 	int np = urb->number_of_packets;
--	int size = np * sizeof(*iso);
-+	int size;
- 	int i;
- 	int ret;
- 	int total_length = 0;
-@@ -682,11 +682,21 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
- 	if (!usb_pipeisoc(urb->pipe))
- 		return 0;
- 
--	/* my Bluetooth dongle gets ISO URBs which are np = 0 */
--	if (np == 0)
--		return 0;
-+	if (np <= 0 || np > USBIP_MAX_ISO_PACKETS) {
-+		dev_err(&urb->dev->dev,
-+			"recv iso: invalid number_of_packets %d\n", np);
-+		/*
-+		 * usbip_pack_ret_submit() already set urb->number_of_packets
-+		 * from the wire.  Zero it so processcompl() does not iterate
-+		 * OOB descriptors on the way out.
-+		 */
-+		urb->number_of_packets = 0;
-+		return -EPROTO;
-+	}
-+
-+	size = np * sizeof(*iso);
- 
--	buff = kzalloc(size, GFP_KERNEL);
-+	buff = kcalloc(np, sizeof(*iso), GFP_KERNEL);
- 	if (!buff)
- 		return -ENOMEM;
- 
--- 
-2.43.0
-
+greg k-h
