@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264169;
-	b=TmPXJ9MF/RdYdS6+vtJAfvHDo6iN53oSPqXdHmuHdhNw/8fU1tezP5J380ZY+CbOR0lz
-	 Xo2jHVOL3ASnOca7622M+Y0ihgeVqSQ94tE9Bxlf+EPW4vIakxg7iDV4P1ghj41Sg3Kwp
-	 dcPT9pwhfzIHz2VknqNCTQ14VXsD71dy0JUBzZQixu02Vxq+oXQmmurlljKH5vgKjrP31
-	 Jb3NNg8aeRAdcf54Dc5MbUYHQl8UcgwJPd5t+A33T57rwkPnMx+Wlb+xpjffw0nQ+e+YJ
-	 P3TdUYgdiAg6mSb3RTivsEeguw4LEb44u8UiMPXvWw9SbZa+A+JVIF37SWTwjAMn3fg==
+	t=1797265268;
+	b=w8pTk0/I7ZmoMuLisQbmYs7lTHLxfE7sSkKcoEvCrw4Mi/8Q0aEvjU0O2qOBcYYZ+xk/
+	 hhVb4e7n5k42g4cG2rmqqD/WQMI4lNbMEJTLvRzEYi+1SKpnAKtu/xVbtWaGhTLlOV7iS
+	 znEPNwAsCLIbXrN+/h+XIFPbrdm7GYe//HwR51F9dvexsA3oMBKEaMKxAG7UbFzoClIvw
+	 EydbNMY9BCBanIeJOkj0OvlWEIRSepaWxrrUNSmeIaAhyeSx21nSSPnlcsNmsodVYXbt3
+	 mI6VEDf6f58NaGFHje9XO+9m4kuN5DAHJ24+ZXnDhZYRcqRGrVX4IR+iNXhr26/3pBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264169;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eM3mzLalFEvmAKWh58Z/F7VFlsMohqpvwBJE6LKAOuM=;
-	b=m6sl9pAhATgjIZg9ha2/X2gxx19qBZ2jmvVH8wvRabPQiHslkPfdG7pVspBplXKCc+m6
-	 lFYoJRCosZvZAJMofn8wZHQf46DZ9tPZXdaMF3QHtuJZf9Htq/v4hDg02uGhD//qSDOxo
-	 vZdE14AsXfrGMCUyvcI8CMnen/uVMICfZdgHDj9WYKEwzyrl4tAg6cPL0iay+tVGjxq1N
-	 ZbCyrsRiEaZi6cuIByhZxNAL+2XPtOOE47ot8zQr9DPaX8wsCE+UkyQA7k8H0mUDss+f1
-	 ddx8++CaQ3ldkiKffIyXx3Tv003jRqXM0KRLQxYaxoF6ANRUi0WK/p9y8Hqqkl7DOHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=5mGCyNiRHuoilkExOhTtzeXlE//ZwGz9YMojcr/gAOU=;
+	b=JFw4zXBr6UvV0laJRfTAO4UG9+9nJkVeIpHgrHuOzLU9aTNoIWkw0e5lJbX3mJ6COY4J
+	 BfbkaBw6Tdef9eHXJkZcY0OLfyVLEoeV+rgFS7SfSdY0ppWiFHOAdAzXP94Ml4GqfNmqb
+	 k3JtTZM0VF2u0g9R2CeORc9/GOjn9Nj86JMf+cz3460WGz7F0pQkvMcQPldYtY16GAPXa
+	 6kkWofjwWkVxllP81kqa1zMPBZ3quNDIKCGoQbSZO1LIxbIv6VM/pstGu9gUfeztypY67
+	 YLUL1bDqx6whqVrq7/L7Hm9MP5lqFLqeyBOdEw6wfRkWcDm8I25Dpx1c4Py1PNVsJzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Pcm7OHJG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.41
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012041.outbound.protection.outlook.com [52.101.53.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8qMwUT7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B9606A31D;
-	Mon, 14 Dec 2026 16:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432AF606A329
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 16:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432AF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Pcm7OHJG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V9BtwmsfcKlooeHNLzWylO3BrQV1Gu2twmJeZeQ8h5eBZ0xD/cu095AUSztO8w1YlKlFjtSGjeinQ19QCYzi50a/it8IAkXfzQdRI8DghV+OSOKMx1ntE8QO+aitWFH/EuLuws/Z2qah6G9SofEGxMCGwNvwcjXGyLaQKS0Xa7f2TvZwqD+sJcyFoJw8nUflephp2ErcIVcDl/P79gW3fZo94MNlAkEsY1hvS6tlxObAbjJtxGI6AAj1t1su1li+djI+ra3wD7vmemepYWYr30+Utntoe+FLvEZXveF1bDNrDPStiwwMQ+23QJrF/sjD6bub7rJCMaEJgBBcSFGwjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eM3mzLalFEvmAKWh58Z/F7VFlsMohqpvwBJE6LKAOuM=;
- b=cvfAEB5P78DFZKsAmH0hAGtu6+9iSA/MOxzT3tZ9/JodjimokrUJFQjMnO0Qg7IfXUKXKtYxqEnBZpAejoO+zVuI7bV91Fi1Zsh2mNLDswZgZo2pthiiO76P7P59ubkVv6kwKKvo5EpF0tGCuTYO6vvDb3kB8SRhCQDHfxSz8VGctiPzcRlIfLiT6BV4fyUFlLkYuTtPGCbTQhXUfOR0wLJGgJuKvRcoGUSm8CwORDCTrgER3oPTFckwfKaOBN3XcgP0/W3QVD4ZJXWivA4uDky8wChC3AGRQfK4uVo4KxnuEinSivNjbcFtzFDv1jzW53oL6D1OJhguUDu21iVhEg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eM3mzLalFEvmAKWh58Z/F7VFlsMohqpvwBJE6LKAOuM=;
- b=Pcm7OHJGB8WiuHjMELfIN7RwkoYGFJBYSBkE7MZeTtzsFUYqtB/RU4xmdudP42cumtxBFBi7t149TMjFelYRJ2X+/t4T9mCEniYkEPA+I1VqdgcamFvc+yWWYvImp2/bQiOkigvXSYWSezd/v+KFJxxFZiR3Ir5Vak9u8rAmVsI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- MN2PR12MB4109.namprd12.prod.outlook.com (2603:10b6:208:1d9::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 16:01:28 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.015; Mon, 14 Dec 2026
- 16:01:28 +0000
-Message-ID: <6656bd11-85c8-4a6d-98b7-5a00659d8053@amd.com>
-Date: Mon, 14 Dec 2026 10:01:25 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] thunderbolt: Defer DP tunnel creation while DPRX
- is pending
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, andreas.noever@gmail.com,
- westeri@kernel.org, YehezkelShB@gmail.com, Sanath.S@amd.com,
- linux-usb@vger.kernel.org, stable@vger.kernel.org,
- Mario Limonciello <superm1@kernel.org>
-References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
- <20261214104633.2490836-5-Basavaraj.Natikar@amd.com>
- <20261214152546.GU210128@black.igk.intel.com>
- <b7558f88-c555-43cd-80ef-9a0b3182b3b8@amd.com>
- <20261214154848.GW210128@black.igk.intel.com>
-Content-Language: en-US
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <20261214154848.GW210128@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DM2PR03CA0023.namprd03.prod.outlook.com
- (2603:10b6:5:385::26) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8qMwUT7
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d253bb28so33299836d6.1
+        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 08:21:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797265267; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D6zQC1ENyWRIij2usE0y0PxYTr0WFwiw1AzNxHg/CHGllcQ9D5ZaNfqxjGDBVjugPc
+         opCVRHKK/NE8RB2rYSTghPqEI+bdO8UTBLJ9+UvECByczt0x7ytR5nnUBtSRW14JeqVM
+         JNw9OofhnSD96CeWkPRPxbOyXbSOd5OJsA+klbymfgS4eUS15uvbYlfOGPTZnshtG3rZ
+         jxgkHbwPofqoIclEpL3iKZFevS8GrC+0Zh1ZoCerkF1yZ7jIKp3uaKEJDmrnFNb0DxId
+         d8t+1Zlg3fMiEr/Js93qfS1qJaivQP1U3vnW2gDUPfSNuPZZQiGa5vO+Uj69j2pjA0gi
+         9DXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=5mGCyNiRHuoilkExOhTtzeXlE//ZwGz9YMojcr/gAOU=;
+        fh=m6UdrOQ6VrEdRrWXXoxFUDWnRVNLux1eVO2Bk0JfjBU=;
+        b=gHbUYemTr42gmFUsa8yBwElcXsXNQBXs9OY31exGyYSxySAzuKCQzMxcEOG5ifdTdh
+         QPfT4rnNiLtb+pddqWeXLgOVxEgagjvCbuHL3ukwwmWues0Vrm9FCaMQzqWaufzR2162
+         1mYs8CDHRJS27aR8aD9QZD9EwHYWLM71AgEJ1jrSf7EzMkjwKi4eyhHioH9A+dTsEcpV
+         9iTIRCtzaTseZRR3f9yxPYt2blj3nRTccJ9CDYj8e4d93KvPSv2e46UUxbwa2xMDma+p
+         Mwy+MHYNUhNKOtHTa5woQqI7I1uKnSWGcbRZRLg0ZGb2kChF5tvl8oTmQDvK/JYQPlEQ
+         ewKA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797265267; x=1797870067; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5mGCyNiRHuoilkExOhTtzeXlE//ZwGz9YMojcr/gAOU=;
+        b=j8qMwUT7xXkRJ0+L/9/4Pvvo67GnmqWMACGZWADGEERX9UATGzzTrqjyuUUbQXIoAf
+         De5kSPOpxna5vlEtD16YET28DCKuMBeIs97eY6NyJVWp+3xN7jAFCr0Yq5l30HIPk8yS
+         +1QFHVSyzhP/uMCmrAA8bHbmYR/UPlXoQ+kxIS+WXSH/fHMKTb0cygFjjZTreAtW2RM2
+         IPe9a0ma0WBZSgppzaabcVNKr+sFPZLVHYXKsCX1GPv1u1F1g27lxjA1sXba8UN0fE/X
+         Sq/+/8czG0c8nz4SkSm1QVIoQXSyewBnEJKH9GURkX2y9r7etbJi82PjHQEBkYG++Q7h
+         uKRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797265267; x=1797870067;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5mGCyNiRHuoilkExOhTtzeXlE//ZwGz9YMojcr/gAOU=;
+        b=VmkZwIaN2tAA1QD2uHt4UfIGKcQGFPq485EIiTD6rAzx9SO9VEhWPSrpUScOmpUQ/K
+         yWtQcajzTgRUiaVP39/CAWBuHihh6SYAXuRn1TInNLvssHH8cxFCr1QRxyTIHxdeubjK
+         DVNmt16lVaFLvF/9XDzmw7TFxkPmLMuuJbSykPyGwoVeOuvwf4LO0i4QFDdiImjrtQQF
+         DtPC4lVjWWgvri2+jLB4EGwwZspnR8jmJ8pDFcmbAc/XgEWL03+1gU/woe/I1KkYJrui
+         OvdVGHqg0jIiR/+9Or8cOCVK3YPWltAJ87EifgHH4bCwej6t8nXCLFzYwSCcjZXdU0bs
+         /CHg==
+X-Forwarded-Encrypted: i=1; AL+hErFJbZ5JQdff3whIGJXU63OiqArvo+IfplQtMX8x+KfdbXYV9abXeR4uP5v2+IBqq+E0OHDbg43BeOs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWZqt80hQopQz/5g0PefO+Y3thIFplJDeP4BAQ+eHWg9LlFtBB
+	a6OLuZFK5w5OpWoHeAlKC1jCP0X+ME42ZMBfYOHVtDD0yQkmsznQm8AcJZGfejJbV+8Jcx6j1df
+	8w9NGNp2ihM5Gwiinje9olaZsCRQP2NU=
+X-Gm-Gg: AZFdTZcl0VK8cc3LkvaqJ8ZgVD8N6CJJA1uWC3GST27RzCO+kcE5vPCAVFJE6tHUz9T
+	031Y44CAAaanDVXSjHy8dKNqz0uXW90IiP/B6MNIkICTN/C3TQ/rIjNmpG7olUpJ9PeBQ8VQaY+
+	vnNZeJIfcPDvabhbUJXou0echW4WoszTlQviYA2bj5Ix3xQqwzxOwJ9FnZoJn493fEJI5TuRweg
+	II6sONS0Wy3y/gVDTv7PANNb0t/+xVyI5m2c1UvIWaSKeaT77g22+YoQ+LisdU5W5RkaLo4jAGm
+	HhKLGpTrodlSCF0cmxE/KNowMqZPmWwxp5kVRsV+5q4pi7e860FhNWEuYVZKsZQ1YCfT5sEMOD2
+	pDbJrvGGRjDHSDMkGcFHIEjDHsOAlTwa9H5Mv4xivXMdm1Mxo4poGvi7sOg06BCSh44hp/zuxfY
+	aglcimVeQfmmJdP+sRHSFhRDxxokdHqKVS5EBQRx5lSlvm6q+i0iPhf25za7aSh8+1SRcE40fuy
+	p2ffi+DujtUGnTZPgMG1NtVXiBp9//UU3ge8A==
+X-Received: by 2002:a05:6214:401:b0:91c:74be:97ad with SMTP id
+ 6a1803df08f44-923fc20c536mr137042586d6.44.1797265267166; Mon, 14 Dec 2026
+ 08:21:07 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,120 +105,48 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|MN2PR12MB4109:EE_
-X-MS-Office365-Filtering-Correlation-Id: fe8dd87d-9fcb-4a66-a170-08df59fb8299
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	gHUmXiRlE32So9jnt8/SAB9YgiJOpQ9X2/jKAFDkMVn3aleRPScdUHpBt2wM2/6DCiB7k6UEi+YsdGzSai4a6FJCgaWFkWN+634eTuFq7FhuCrcveh/TUdmtaLuhCcaRnD2Xh8Sq463m2dtPvE1q/JhHtUK0aYf5nXHTfuyVkcsKDvRKeVq734oJlxPcEgwwkokeOStyFP6ZoO/s0TjreTu/NJiZfkvc4nvfoqwzAKj0e9eudXnysbtNIh7PvDoLmAY7FSm6tb+G5cMbAfOZWLP3N0AZYbMuezIHHdw6QFhXrG0/7Wx3hMhRl2dhW5r8lp8T9wfKqGb7U9E9CnUnQkaZ/fvsa1vAF4fdhaky5oD+34cEe59iIcf681QCnQ4Ub1e/7UCodlAmShI0JRp0DMZG7XmIwufg26ZcShqg3tf9xG9YctUlcqGlA1tPPPLyO9wCiFUh+cRoC8THZOER4ED5fazwpfHAx6DihsURFXVMDei8iQnNEnpwRPKcf7ZDyDyJan5xuVLDZ8Uqm7SpcUtGfIhOK4rgLkR6sneQFfcs0plR4dX5pdylq1uan7ciPxVA6eN2KUxngmaF933xNE44laktHvNOx6tA+euDPseLhl0UhwJC76HGuaWWME1U8VoZVNCrqWoNfykPKGzVhnbh9Tgw3O0w92u2e+V9kuY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NVI2SlBPT0I5Yk10eTlrYzUvSTBIRnN1TVRJemJDUkJ5RmxyWnNBR3p0SWQw?=
- =?utf-8?B?SXJpSU9KYnk0S29LUXErV1FJRWpCUXd5MmNyNHBvdDBERTVPcDgzVXNRb2NC?=
- =?utf-8?B?dUJoSm1FRU5mVEN2dFAwMjAzWUgzNlROZ3ZleEs0K05FY2MzM0pEUGxZVlFN?=
- =?utf-8?B?c3habjRCakNhU21sTVFJTEhLVlBsV0FyOFdyNlVPWDlMNmo5a2ovbkNubWFr?=
- =?utf-8?B?WnRFMldoamx0Uk9LdzFwbkNqazhZd1JlOUNtQ3J6ZUhhVWl3ckhTZWFjUGFP?=
- =?utf-8?B?Wk9SemhCY01nK3Jnem5SYTVLWmd6WGduOTlnZkxmNUlEMWU3aHUzUE5jWFg3?=
- =?utf-8?B?U3BRTk0wbE9IK2J6dUVac0tyMHE5VTBwaXJBUVJkNGRqZVZCTkFvSXRXRDha?=
- =?utf-8?B?T094UE5IZG9GWURHcS9HdjZORHd4RkF6QWdOZ2piakN5TVNTTHRaQXBsT1dO?=
- =?utf-8?B?ejdJTjlHd3Yxa041MS9wVXpGcDdsVXJJejUySSs3bFFZYTNCaXNKbmUzUm8x?=
- =?utf-8?B?UWZEZUc4eUdLV3NMRGFyYXRwUU5pamRyT0VhaVIzRGdsc1Zyd1ZwOTMxOHcv?=
- =?utf-8?B?SWUrSzd6c1YrdVdMenhtYkdYK3Y5bXlsQUo2YmgvSnNjaWRVbTUvN1A3b0p3?=
- =?utf-8?B?TFNEcXJIUTg5V3pFbXh1LzVWZ21zZEhBL0ppbXJsR3BFUkkwVXNNWWpLbkZP?=
- =?utf-8?B?MHdJZ01CdG42S3Q2QlhDT1gvYlVUUHVsVS81REk4aVlqZU1ZR1hHRTlqQkcw?=
- =?utf-8?B?bVV4NmVrbk1Eb2lDanQvYktNdlZxU1U3dkRwVStiNk5la1ZGYzFZSnJCam1w?=
- =?utf-8?B?MGJCQUtBV3JneXJNa2hvQ0pXNjdOaEdsdGN6YlZPNDVoUVNtYmVZL3oyVU1x?=
- =?utf-8?B?K2lVbkpLUis5NU55U1F0WEZPSnJnclI2Wko0RjU0MkExMWw2aUhKSTQ5ZndR?=
- =?utf-8?B?YzFEdE9oZmphWHBkaGNYVkNZSno0TkF0Rkx6NjNhUmovb0NLM2JVcG5Ia1l3?=
- =?utf-8?B?VWEyM3Rzc3VLeTExTCtxU2lFeG1lMnlBZHAwNG95V2pSVkg0aWY4T29McEow?=
- =?utf-8?B?RDc4aDVkaVdXNlQvdlpKKzdHbFVYNGRVbkpXWWtMaXRnTWVxTGpqVEQvRUhV?=
- =?utf-8?B?OERqZDJRVDJRNjQwRm1yUTk1UGdjUWs4WlFUeEZkMTF5cXJ0bHRwNnVKYmlm?=
- =?utf-8?B?ckczWENySGF2NisvVDFwYWc1VVpXd09vQ3hpU2p3WEFTakVOakNLZzZtbnFS?=
- =?utf-8?B?VnRQRGgyK2tSdXFQRDB6M0RLRmRFQ3lsTmhjZkNydlliY0pXakdaS2JuQmhP?=
- =?utf-8?B?TlVxTEo2ODlMbTdJOURiL3huZmVHczBCSUZ1NGFremFlbkFMcWVWOXlyekJR?=
- =?utf-8?B?VlVYUEgwWFZBS1liTnpYR2ozdmlXN21Kc3JGY0I2c1FwWWtyTU0vV0ZrK0tC?=
- =?utf-8?B?UnpmdjltUEZ2TWt6WnhveTlEK1A2eHRrTHNoZEZSZFlZR0FjTks1MWNGaHFG?=
- =?utf-8?B?b1ExUCtaek1sZDJSZkI1YXQrbmNGMGFxbXo1Vis1aVptTWY5NjJmQ0VuVm15?=
- =?utf-8?B?RDZXck1NMEwxSUhqTXBhQVFUdERMWHpqemswT3puUUxXU0V4TnhRbVdpZkdG?=
- =?utf-8?B?eWtrdjdPT1hSWXBtcVFON1k0YVZzeU5xYVh2bGVKM0ZrTFg3ZVljcDZJbWJl?=
- =?utf-8?B?MGdPQWk3VEk3TitZQW1BRXlmTGNIY3hrbFkwc0lHUWNpY1g5a0VZb1FIcmFE?=
- =?utf-8?B?eHVIWWdQdTZEOTF6NTMvaHFwN3Z4L01TRDV1T2YyT2lub2tHNGlhY2hFQjRt?=
- =?utf-8?B?NjBWUjduQUZhYTVjTTFPWUNWM040bFJpZ21zTkdlV1ZCVHlNUnhMR3ZieTZD?=
- =?utf-8?B?cTFvN2Q0dnVac1FHZUJHc3dmbk84UlpnN1hVMGwrL0Zlc3JmNVUwczJpRWtB?=
- =?utf-8?B?bjJhbHVxd2VLR2xoTzA0QWV0ZUlsR0l6Qk92d0FjenY5L3JrOTNrQ1ZEMHFy?=
- =?utf-8?B?N2hKVXlINEE4RjFXUnhvRVhCeElHeUpaYldRK1RnMEFwT2ROZmxlMkNLYXUr?=
- =?utf-8?B?NU11Q01wV2JldlhHQzFQTTlSWVN6OGxYTkZzZ0pkRHprZStjdkU4Zmh4Z0Nw?=
- =?utf-8?B?Z09VVTBKM2dlNnQwbTNldFphUmMvUG5wbUlmUElUVHNVTVk3MVZOWjdML1BG?=
- =?utf-8?B?Vk1naHFiY3ZyOXNQQkhYbE9vbEdLVmlHWEtNOHdPbVp0TUFacENFOEs0YTgr?=
- =?utf-8?B?MjZoVmp4dm9lTWlQcDdSVm9DblVXd1NqbWlNQkVhU1FORm1WUkd2WHVIbksx?=
- =?utf-8?Q?0eGeACLh0enzAHuMPL?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fe8dd87d-9fcb-4a66-a170-08df59fb8299
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:01:27.7381
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eira7YOGyRuS6Hc1YixFazzF+YVE9KaT+sg9cRKb8IhyHpIziRSRW2vEhi/SaAaVASGA3/2zFDhqDYteSG7thQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4109
+References: <20261211163351.63686-1-ms1qaz@gmail.com> <20261211163351.63686-3-ms1qaz@gmail.com>
+ <20261214105409.60cc0af2.michal.pecio@gmail.com> <CAJVRaEV82EAg_=aTBWv1r9g3wTzxB-wWpRfj9BMv8oNPA67CCg@mail.gmail.com>
+ <27f4072c-cd93-48da-88ba-ebfa3281f8cb@rowland.harvard.edu>
+In-Reply-To: <27f4072c-cd93-48da-88ba-ebfa3281f8cb@rowland.harvard.edu>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Mon, 14 Dec 2026 17:20:56 +0100
+X-Gm-Features: Aa3M54qk0pjQPgw2BfuqpGgYgh5YBbHFJzN5ewYgDOp1_QQEMYWygnhitp2GPIU
+Message-ID: <CAJVRaEUc0dVvgOXzK_DhYedUOrQKmpO2vCTvaQPbpMxU3toopg@mail.gmail.com>
+Subject: Re: [PATCH v4 2/6] USB: core: add helpers to kill and poison several
+ urbs at once
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Michal Pecio <michal.pecio@gmail.com>, Johan Hovold <johan@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Mon, Dec 14, 2026 at 10:46:09AM -0500, Alan Stern wrote:
+> I don't see how that last fact is relevant.  Skipping some URBs or
+> packets and then delivering later ones is a bad thing to do, even if
+> the driver ignores the data in those URBs.  And what about OUT URBs?
 
+Fair enough, the helpers are not only for these two drivers.
 
-On 12/14/26 09:48, Mika Westerberg wrote:
-> On Mon, Dec 14, 2026 at 09:37:33AM -0600, Mario Limonciello wrote:
->>
->>
->> On 12/14/26 09:25, Mika Westerberg wrote:
->>> Hi,
->>>
->>> On Mon, Dec 14, 2026 at 04:16:33PM +0530, Basavaraj Natikar wrote:
->>>> Since commit d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel
->>>> activation asynchronously") we do not wait for the DPRX capabilities
->>>> read to complete anymore before the next DisplayPort tunnel is created.
->>>> However, until the read completes the tunnel consumes as much as it
->>>> reserved initially, see tb_dp_consumed_bandwidth(), so a tunnel created
->>>> in the meantime may fail or end up with a reduced rate even though
->>>> there would be enough bandwidth once the first one has settled.
->>>>
->>>> For example Apple Pro Display XDR has two DP OUT adapters. On a 36000
->>>> Mb/s link the first tunnel reserves 25920 Mb/s (HBR3 x4) and consumes
->>>> 17280 Mb/s (HBR2 x4) after the DPRX capabilities read. The second tunnel
->>>> is created while the first one still waits so there is only 10080 Mb/s
->>>> available and it is reduced to HBR x4. If the monitor ends up using
->>>> that tunnel it cannot be driven in its native 6016x3384 resolution.
->>>> Once the read has completed there is 18720 Mb/s available and the second
->>>> tunnel gets HBR2 x4.
->>>
->>> This is exactly why bandwidth allocation mode was added - the GPU driver
->>> can then, once it has figured what supports what, dynamically tune these.
->>
->> Right.  The patch distinguishes between the two.
->>
->> If dynamic BW allocation mode is supported by the HW then it's used and
->> bringup of tunnels remains parallel.
-> 
-> Hmm, I don't see anywhere in this patch that it differentiates between the
-> modes?
+> Actually, I'd really like to have the unlinks done in reverse order
+> starting from the last URB submitted (which means adding that extra
+> argument).  Anything else just doesn't make any sense.
 
-Oh right; that was the earlier version.  Now it waits until "at least" 
-one tunnel comes up "because" the DPRX read activates it.
+Before I add it: usbcore already knows the order, as
+usb_hcd_link_urb_to_ep() appends each urb to urb->ep->urb_list, and
+once all the urbs are blocked that list can only get shorter. A small
+helper in hcd.c could take the order of the array's urbs from that list
+under hcd_urb_list_lock, and usb_kill_urbs() would then unlink them
+from the last one submitted to the first. That would be exact for any
+submission order, including after a throttle, where both drivers
+resubmit the free urbs in array order, and the callers would not need
+to track anything. xen-hcd and oxu210hp-hcd do not put urbs on that
+list; for those the remaining urbs would be unlinked in reverse array
+order.
 
-> 
->> If dynamic BW allocation mode is not supported, then serialize the tunnel
->> bringup.
->>
->> We confirmed this on both sets of hardware (HW w/o vs w/ dyn bw mode), and
->> we also confirmed this is how Windows works too.
-> 
-> I thought they only support bandwidth allocation mode, maybe it was
-> changed?
+Would that be acceptable, or do you prefer the extra argument? With
+the argument I'd also make both drivers resubmit after a throttle
+starting from the urb after the last one submitted, so that it stays
+right.
 
-The internal team double checked with ETL traces and that's how they 
-realized that this was so different in Windows and Linux.
+Mateusz
