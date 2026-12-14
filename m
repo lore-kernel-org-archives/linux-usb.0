@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239667;
-	b=dHYSD46dTl6cvDtIrUBz+wUJ6dxx16cZnXp79v4pAiwV+sLYKv0cz/6BByxyjnyS8Ium
-	 TTrU9RHxrCVdTqf5EGEVqvP9SKMri6aQ4XDLSWVMnugovuBrHWrQc8VCL3vwZtqPhdXn9
-	 llygsm8gBj55/fsugCymwAFXNeCuXF+r2tAMeqDf/X0hAZlPDt+TssF538MfK4QXvCzUR
-	 5svOzko+wzbmCePqUN3Kst0L221LPl4HkT0ywbGS0327pCZLB+bcN52D/VT6gTr9Uxprm
-	 hHuA9mGN7591M/6TTEnS2/OzD0UbqkimM4AnFXbL8O52QYBRHgl+Gu0ccR/vd4ltbSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239667;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=KE18CLiztEfwitWMmoEX2LlCVPJ7IXoWn8IhEyhMrFI=;
-	b=q3hOZTJXjXXR6g6w9328aM5xwr8xBJw/zqMAKoC6Wz+fXA5QSR2wF7RHAZXEX6GYzbXt
-	 ATzFx75jyCNP0g23qf1aLQC1VyT2jK9+xtJ2BWCmVpmkEAIezPM1RYk8XAgo1DJn1V1Bo
-	 oEAdQbWwNNN8/JFsVDdUFRvXKQDKxuR0sgn1p0QKAtkmWgAJ2P5TTGYdR2vvEEBjxP+qP
-	 1toUbg7aFVw7XK00vvwSDQ5vCM84kVAClzl14PIfSvZfoAVmEtp7NZjV9Cph+D0599mRF
-	 wsbyE15T/WggFgteVs/kQN6w4x9r/0GbvMoBpieRvAq84VIHVIQAHvtzZgBlaQBgiQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=TuBnNdl5;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797239820;
+	b=D3Lk6h3oN6+ixXlbsa+h6VuZ5FoJkxgXNnW/DoShX7ULXJE5GZuhsUFHsU7PIfm3k++2
+	 XdjrXa2u3lCMGu/ZFbCcBuK8FT2lxdUHEZeguxiQX8/O/BDjIqoYLz6rJtoOYb48ebC/k
+	 P5S+ovMDoJakA+kV4BACYFjKUqn9LcpWVv318DixWQ2+7UpfoCXnCb5/8gcXOG8Lh3Du3
+	 PXY0zfdtDPF4FQ7+9JOb5q34jLShKvbcYdZr4iP8qV9ii7luPZL+9P56lG5FyzqFWB6Tf
+	 +u72BGOJzNab/xVvWI3LeRFy/mn+BbxBZ0paGMc+1FbHcniev8nHIqoQeuNNlPNnqYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239820;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	b=ZamE8EQFEfVkLdx6RQ3AWmy0ofgoXg5AzEx960HRDdgpRWaV4xT5u1FccPYjnEVr5AwU
+	 kxnF8DxkbZe7f/faq6hX/4IBMgeC2yj/xZC6TlUXRcytzZO1SicHiSmDw330f307N5rT4
+	 ODZGKXWc00iZ43o3SnGkFnF+nU5TcRWccpAjtcDFInuIkEUtpLVjPvUv5N/00eXI0otXw
+	 dOpaAnLyaMLgHzMXDs0njuswuyKW0LNB6xdt/2WEISHf/XezYwe+W1SzIr8t10mYb2RmC
+	 GwptMGNJ1+ovbpeKQhWIOoLHoNodAtBteSkOeu3kB4m8B0i9LZVRreIPIB69YOKK4vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEpUc5e1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87724606A32F;
+	Mon, 14 Dec 2026 09:17:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEpUc5e1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797239820;
+	b=y0OQZYkYKKEY4hgxr02K8KkwyiXxEnJCHIw6HQhColO3FYuCqnCobz1Yu9PAapfadcKr
+	 Jv1NyDpaouIkNCAVcPkFyUdwHDwp/Jg3kLgJflkY4bCnCCssJbv72wj95xQahElKNrx+L
+	 5CyvlNybRc2aNMNquBHqpLyHntVN74N7UtcW0Q99JGiJSlZ9vbiRUqmDRH6W8hIr8Tucv
+	 zxGe9ZhAEYz828ygRbSqs73lFyxvzk0IWIkcLBRhixabFWJ6zrEGmbXdt+x5BjTkl3o5l
+	 rw9i/vmhTchm0hisYtMINiEo305LZwN0+9hPnxmabUY9IbtNE+NNJjcKzqkBWDESHDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797239820;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	b=TA6zWhpS0ivHZZcpjrBrO+3p4FXCSiG5lSErEuKm0MX+4CHCInhZphmajCmCb/lqpp16
+	 ZNx9QIleiCArPmybNKVEb+PpyUmUvq+o2CeNZPR0Bbh1Z4RbBcMa9sfLjXOkAtsQ36n6r
+	 /YfrrGRdFUDH5gOL3z1KF2JdkQwLzNyT1UCFvdV9RqwwP6GpxJam8xhRuRKx/cwB7Px+9
+	 MQXx449lKjsbxRg6RTjgVWnCcMLGjliKK3jgPOIyt7Qe5J2JGpFpXKqQkJtl8u05baVdS
+	 w8OvttWaM8Pngevt7hXwetu4yI1QTdBIJ7qOcSuetjI86oPtxLhd3TRzSM1ZivQmLGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BBB606A698;
-	Mon, 14 Dec 2026 09:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BBB606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=TuBnNdl5
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE9DuON22952506, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797239637; bh=KE18CLiztEfwitWMmoEX2LlCVPJ7IXoWn8IhEyhMrFI=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=TuBnNdl55szEm9UD/uTH2I2SZCkRZOaavISpJEA4kdkosjbVzByzWgUSAqVqXpyih
-	 S7DgoWN0BZLJjNCDkxgotrzn4kXWWhGYw4cPX0/dv6NctMTzpIPqsk+6VSPuzEiBoA
-	 WIuy8HStZDFur8BmZ/hq9VOMlFBFSuIsf9e6mSnSchebtgYyJ6siNJs/YtOT0F0Tsx
-	 ZFrKHO1P4d79DlZbXNVhYdugFXeG+NLxe9W9p/8yxPGXiMXKzLICJCDCduZSCa6HXy
-	 axGs2qjI2inDePSbkcPG+GbtRHqKUXm0e6sKBlCYG9/dGjnu4yWL8mdJsfL2NngIKe
-	 pWVq/eDJJ4b9A==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE9DuON22952506
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 14 Dec 2026 17:13:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 17:13:57 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 17:13:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 14 Dec 2026 17:13:56 +0800
-From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
-	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
-	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
-	<mail@birger-koblitz.de>
-Subject: RE: [PATCH net-next v11 12/12] r8152: enable UPS for RTL8157 and
- RTL8159 QFN68
-Thread-Topic: [PATCH net-next v11 12/12] r8152: enable UPS for RTL8157 and
- RTL8159 QFN68
-Thread-Index: AQHdhuUV9lzVASBmx06Tgwx58jaVjLdYmJ+AgAOuj4A=
-Date: Mon, 14 Dec 2026 09:13:56 +0000
-Message-ID: <aeb17f3bdbca4a0ba90d71d82202d5fd@realtek.com>
-References: <20261208072343.2411-13-nic_swsd@realtek.com>
- <179706561103.3148.7511741310555430209@kernel.org>
-In-Reply-To: <179706561103.3148.7511741310555430209@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
+	by smtp.kernel.org (Postfix) with ESMTPS id DF89A1F00936;
+	Mon, 14 Dec 2026 09:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239820;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=FEpUc5e1drHDCCYqb0R6eknyp5MaTXxqu+G0TMdn7Ko5LSkGoKdVHAF5WxI0KWAIr
+	 5ts6cJQi2DATjKPRgsK5bNiOE2jmNpphuEwlkD1SSnoU3h3+JLJPBDeT5iZJAtyd4e
+	 9Np5rr3aKKxjid923BtBCb87XC/Ik/03VNtVE0zuOTtwE+mIIiaYADlp7Sn0kpWut1
+	 qaR81csTajT17ZA/SIgyoErYdyPhZ21ofLB6R0IodzDulhTEoTGQCFKCWnQNJZM2iS
+	 YTEz57cR8shEkA/2dww/v0bBAvDEI4GdAnTnv3pbz69QZ+B36LdfRKd4OEVvbSkxBX
+	 +roYcWug2SGSA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 410C353AAC;
+	Mon, 14 Dec 2026 09:16:58 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v7] usb: gadget: f_uac1_legacy: fix playback_work and
+ endpoint teardown races
+Date: Mon, 14 Dec 2026 17:16:57 +0800
+Message-ID: <20261214091657.491-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,197 +90,767 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797239817; l=25198;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=AyZpn/X72DFufB339DPkkEaL7KazhssZj1yAs6Oojbg=;
+ b=EYeDnT2r9//2oe0E5eUWjPU96/CXYr1pa6TJ8Ttymo+422NYSXDxjk4btOWWo6iC5tJOsvG1S
+ XA/4jqV+hMJArn0LD1Q7kF2MUxhXJgVvRgtkPEH4GIB/3A7IaTs6YXX
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-PiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC91c2IvcjgxNTIuYyBiL2RyaXZlcnMvbmV0L3Vz
-Yi9yODE1Mi5jIGluZGV4DQo+ID4gNTEwZjE5NDc0NTBhMi4uZTM2ZDIyYjcwYWZiZSAxMDA2NDQN
-Cj4gPiAtLS0gYS9kcml2ZXJzL25ldC91c2IvcjgxNTIuYw0KPiA+ICsrKyBiL2RyaXZlcnMvbmV0
-L3VzYi9yODE1Mi5jDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC00NDk2LDYgKzQ1MzQsNTgg
-QEAgc3RhdGljIHZvaWQgcjgxNTZfdXBzX2VuKHN0cnVjdCByODE1MiAqdHAsIGJvb2wNCj4gZW5h
-YmxlKQ0KPiA+ICAgICAgIH0NCj4gPiAgfQ0KPiA+DQo+ID4gK3N0YXRpYyB2b2lkIHI4MTU3X3Vw
-c19lbihzdHJ1Y3QgcjgxNTIgKnRwLCBib29sIGVuYWJsZSkgew0KPiA+ICsgICAgIHUzMiBvY3Bf
-ZGF0YTsNCj4gPiArICAgICBpbnQgcmV0Ow0KPiA+ICsNCj4gPiArICAgICBpZiAoZW5hYmxlKSB7
-DQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+ICsgICAgIH0gZWxzZSB7DQo+ID4gKyAgICAgICAgICAg
-ICBvY3BfYnl0ZV9jbHJfYml0cyh0cCwgTUNVX1RZUEVfVVNCLCBVU0JfUE9XRVJfQ1VULA0KPiA+
-ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgVVBTX0VOIHwgVVNQX1BSRVdBS0UpOw0K
-PiA+ICsNCj4gPiArICAgICAgICAgICAgIG9jcF9ieXRlX2Nscl9iaXRzKHRwLCBNQ1VfVFlQRV9V
-U0IsIFVTQl9NSVNDXzIsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBVUFNf
-Rk9SQ0VfUFdSX0RPV04pOw0KPiA+ICsNCj4gPiArICAgICAgICAgICAgIG9jcF9kYXRhID0gb2Nw
-X3JlYWRfd29yZCh0cCwgTUNVX1RZUEVfVVNCLA0KPiBVU0JfTUlTQ18wKTsNCj4gPiArICAgICAg
-ICAgICAgIGlmICh0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwgJnRwLT5mbGFncykpDQo+
-ID4gKyAgICAgICAgICAgICAgICAgICAgIHJldHVybjsNCj4gPiArDQo+ID4gKyAgICAgICAgICAg
-ICBpZiAob2NwX2RhdGEgJiBQQ1VUX1NUQVRVUykgew0KPiA+ICsgICAgICAgICAgICAgICAgICAg
-ICByZXQgPSByZWFkX3BvbGxfdGltZW91dChvY3BfcmVhZF93b3JkLA0KPiBvY3BfZGF0YSwNCj4g
-PiArDQo+IHRlc3RfYml0KFJUTDgxNTJfSU5BQ0NFU1NJQkxFLA0KPiA+ICsgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAmdHAtPmZsYWdzKQ0KPiB8
-fA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAob2Nw
-X2RhdGEgJg0KPiBCQUNLVVBfUkVTVFJPUkUpLA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAyMDAsIDIwMDAwLCBmYWxzZSwgdHAsDQo+ID4gKyAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIE1DVV9UWVBFX1VTQiwNCj4g
-PiArIFVTQl9HUEhZX0NUUkwpOw0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IFRoaXMgb3Blbi1j
-b2RlcyB0aGUgc2VxdWVuY2UgdGhhdCByODE1OV93YWl0X2JhY2t1cF9yZXN0b3JlKCkgYWxyZWFk
-eQ0KPiBpbXBsZW1lbnRzLiBCb3RoIHJlYWQgVVNCX01JU0NfMCBhbmQgY2hlY2sgUENVVF9TVEFU
-VVMsIHRoZW4gcG9sbA0KPiBVU0JfR1BIWV9DVFJMIGZvciBCQUNLVVBfUkVTVFJPUkUgZXZlcnkg
-MjAwIHVzIGZvciB1cCB0byAyMCBtcy4NCj4gDQo+IFRoZSB0d28gY29waWVzIGhhdmUgYWxyZWFk
-eSBkcmlmdGVkIGFwYXJ0LiBUaGlzIG9uZSB1c2VzDQo+IHJlYWRfcG9sbF90aW1lb3V0KCkgYW5k
-IHN0b3BzIGVhcmx5IG9uY2UgUlRMODE1Ml9JTkFDQ0VTU0lCTEUgaXMgc2V0LCB0aGVuDQo+IHJl
-dHVybnMgcXVpZXRseS4gcjgxNTlfd2FpdF9iYWNrdXBfcmVzdG9yZSgpIHVzZXMNCj4gcG9sbF90
-aW1lb3V0X3VzKCkgYW5kIG5ldmVyIGxvb2tzIGF0IFJUTDgxNTJfSU5BQ0NFU1NJQkxFLiBBcyBh
-IHJlc3VsdCwNCj4gcjgxNTdfaW5pdCgpIGNhbiByZXBvcnQgImluaXQgZmFpbGVkLCBiYWNrdXAt
-cmVzdG9yZSB0aW1lZCBvdXQiIGluIGEgY2FzZSB3aGVyZQ0KPiByODE1N191cHNfZW4oKSB3b3Vs
-ZCBqdXN0IHJldHVybiBzaWxlbnRseS4NCj4gV2hpY2ggYmVoYXZpb3VyIGlzIHRoZSBpbnRlbmRl
-ZCBvbmU/DQo+IA0KPiBDb3VsZCBib3RoIHI4MTU3X2luaXQoKSBhbmQgcjgxNTdfdXBzX2VuKCkg
-dXNlIGEgc2luZ2xlIGhlbHBlcj8NCj4gcjgxNTdfdXBzX2VuKCkgbmVlZHMgdG8ga25vdyB3aGV0
-aGVyIGEgcG93ZXIgY3V0IGhhcHBlbmVkIGF0IGFsbCwgYmVjYXVzZQ0KPiBpdCBvbmx5IHJlYXBw
-bGllcyB0aGUgZmlybXdhcmUgYW5kIFBIWSBzZXR0aW5ncyBpbiB0aGF0IGNhc2UuDQo+IFRvZGF5
-IHI4MTU5X3dhaXRfYmFja3VwX3Jlc3RvcmUoKSByZXR1cm5zIDAgYm90aCB3aGVuIHRoZXJlIHdh
-cyBubyBwb3dlcg0KPiBjdXQgYW5kIHdoZW4gdGhlIHJlc3RvcmUgZmluaXNoZWQuIEEgc2hhcmVk
-IGhlbHBlciB3b3VsZCBuZWVkIHRvIHRlbGwgdGhvc2UNCj4gdHdvIGNhc2VzIGFwYXJ0LiBJdCBj
-b3VsZCByZXR1cm4gYSBwb3NpdGl2ZSB2YWx1ZSBmb3IgInJlc3RvcmVkIiwgb3IgdGhlDQo+IFBD
-VVRfU1RBVFVTIGNoZWNrIGNvdWxkIG1vdmUgaW50byB0aGUgY2FsbGVycy4NCj4gVGhlIFJUTDgx
-NTJfSU5BQ0NFU1NJQkxFIGhhbmRsaW5nIHdvdWxkIHRoZW4gbGl2ZSBpbiBvbmUgcGxhY2UsIGFu
-ZCB0aGUNCj4gdHdvIHBhdGhzIHdvdWxkIHN0b3AgZGl2ZXJnaW5nLg0KPiANCj4gW1NldmVyaXR5
-OiBNZWRpdW1dDQo+IEFmdGVyIGEgVVBTIHBvd2VyIGN1dCwgdGhpcyBvbmx5IHdhaXRzIGZvciBC
-QUNLVVBfUkVTVFJPUkUgaW4NCj4gVVNCX0dQSFlfQ1RSTC4gSXQgdGhlbiBnb2VzIG9uIHRvIHJl
-YXBwbHkgdGhlIGZpcm13YXJlIGFuZCB0aGUgUEhZIHNldHRpbmdzLg0KPiBTaG91bGQgaXQgYWxz
-byBjYWxsIHdhaXRfYXV0b2xvYWRfZG9uZSgpIGhlcmU/DQoNCk5vLCBpdCBzaG91bGQgbm90Lg0K
-DQo+IA0KPiBUaGUgZXhpc3RpbmcgcmVjb3ZlcnkgaW4gcjgxNTNiX3Vwc19lbigpIHdhaXRzIGZv
-ciBhdXRvbG9hZCBhcyBzb29uIGFzIGl0IHNlZXMNCj4gUENVVF9TVEFUVVM6DQo+IA0KPiBkcml2
-ZXJzL25ldC91c2IvcjgxNTIuYzpyODE1M2JfdXBzX2VuKCkgew0KPiAgICAgLi4uDQo+ICAgICAg
-ICAgICAgICAgICBpZiAob2NwX3JlYWRfd29yZCh0cCwgTUNVX1RZUEVfVVNCLCBVU0JfTUlTQ18w
-KSAmDQo+IFBDVVRfU1RBVFVTKSB7DQo+ICAgICAgICAgICAgICAgICAgICAgICAgIGlmICh3YWl0
-X2F1dG9sb2FkX2RvbmUodHApKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHJl
-dHVybjsNCj4gDQo+ICAgICAgICAgICAgICAgICAgICAgICAgIHRwLT5ydGxfb3BzLmh3X3BoeV9j
-ZmcodHApOw0KPiAgICAgLi4uDQo+IH0NCj4gDQo+IHI4MTUzY191cHNfZW4oKSBkb2VzIHRoZSBz
-YW1lLiByODE1N19pbml0KCkgYWxzbyBjYWxscw0KPiB3YWl0X2F1dG9sb2FkX2RvbmUoKSBiZWZv
-cmUgcjgxNTlfd2FpdF9iYWNrdXBfcmVzdG9yZSgpLiBCeSBjb250cmFzdCwNCj4gcjgxNTdfaHdf
-cGh5X2NmZygpIGFuZCByODE1OV9od19waHlfY2ZnKCkgb25seSBjYWxsDQo+IHI4MTU2Yl93YWl0
-X2xvYWRpbmdfZmxhc2goKSwgd2hpY2ggY2hlY2tzIEdQSFlfUEFUQ0hfRE9ORSBhbmQgbm90DQo+
-IEFVVE9MT0FEX0RPTkUuDQo+IA0KPiByODE1Nl91cHNfZW4oKSBhbHNvIHNraXBzIHRoaXMgd2Fp
-dC4gSG93ZXZlciwgcjgxNTZfdXBzX2VuKCkgaXMgb25seSBldmVyDQo+IGNhbGxlZCB3aXRoIGVu
-YWJsZSA9PSBmYWxzZSwgc28gaXRzIHJlY292ZXJ5IHBhdGggaGFzIG5vdCBiZWVuIGV4ZXJjaXNl
-ZCBhZnRlciBhDQo+IHJlYWwgVVBTIHBvd2VyIGN1dC4NCj4gDQo+IFRoZSBjb21taXQgbWVzc2Fn
-ZSBzYXlzIHRoZSBwb3dlciBjdXQgYWxzbyBjbGVhcnMgdGhlIFBMQSBwYXRjaCBhbmQgdmVyc2lv
-bi4NCj4gSWYgYXV0b2xvYWQgaXMgc3RpbGwgcnVubmluZyB3aGVuIHJ0bDgxNTJfYXBwbHlfZmly
-bXdhcmUoKSBhbmQgdGhlIFBIWSBzZXR1cA0KPiBydW4sIGNvdWxkIHRoZSBjaGlwJ3Mgb3duIGF1
-dG9sb2FkIG92ZXJ3cml0ZSB3aGF0IHRoZSBkcml2ZXIganVzdA0KPiBwcm9ncmFtbWVkPw0KPiAN
-Cj4gPiArICAgICAgICAgICAgICAgICAgICAgaWYgKHRlc3RfYml0KFJUTDgxNTJfSU5BQ0NFU1NJ
-QkxFLCAmdHAtPmZsYWdzKSkNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICByZXR1
-cm47DQo+ID4gKw0KPiA+ICsgICAgICAgICAgICAgICAgICAgICBpZiAocmV0KSB7DQo+ID4gKyAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgcnRsX3NldF9pbmFjY2Vzc2libGUodHApOw0KPiA+
-ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGRldl9lcnIoJnRwLT5pbnRmLT5kZXYsDQo+
-ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiYmFja3VwLXJlc3RvcmUg
-dGltZWQgb3V0XG4iKTsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICByZXR1cm47
-DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIH0NCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0K
-PiBJZiB0aGlzIHBvbGwgdGltZXMgb3V0IGR1cmluZyBydW50aW1lIHJlc3VtZSwgdGhlIGRldmlj
-ZSBpcyBtYXJrZWQgaW5hY2Nlc3NpYmxlDQo+IGFuZCB0aGUgZnVuY3Rpb24gcmV0dXJucyB3aXRo
-b3V0IHJlY29uZmlndXJpbmcgdGhlIFBIWS4gSXMgdGhlcmUgYW55dGhpbmcgdGhhdA0KPiByZWNv
-dmVycyB0aGUgaW50ZXJmYWNlIGFmdGVyIHRoYXQ/DQo+IA0KPiBUaGUgY2FsbCBjaGFpbiBpczoN
-Cj4gDQo+IHJ0bDgxNTJfcmVzdW1lKCkNCj4gICBydGw4MTUyX3J1bnRpbWVfcmVzdW1lKCkNCj4g
-ICAgIHRwLT5ydGxfb3BzLmF1dG9zdXNwZW5kX2VuKHRwLCBmYWxzZSkNCj4gICAgICAgcnRsODE1
-N19ydW50aW1lX2VuYWJsZSh0cCwgZmFsc2UpDQo+ICAgICAgICAgcjgxNTdfdXBzX2VuKHRwLCBm
-YWxzZSkNCj4gICAgICAgICAgIHJ0bF9zZXRfaW5hY2Nlc3NpYmxlKHRwKQ0KPiANCj4gcnRsODE1
-Ml9ydW50aW1lX3Jlc3VtZSgpIHN0aWxsIHJldHVybnMgMCwgYW5kIHJ0bDgxNTJfcmVzdW1lKCkg
-c2tpcHMgaXRzIHJlc2V0DQo+IGZvciBydW50aW1lIHJlc3VtZToNCj4gDQo+ICAgICAgICAgaWYg
-KCFydW50aW1lX3Jlc3VtZSAmJiB0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwNCj4gJnRw
-LT5mbGFncykpDQo+ICAgICAgICAgICAgICAgICB1c2JfcmVzZXRfZGV2aWNlKHRwLT51ZGV2KTsN
-Cj4gDQo+IE9uY2UgUlRMODE1Ml9JTkFDQ0VTU0lCTEUgaXMgc2V0LCB0aGUgcmVnaXN0ZXIgYWNj
-ZXNzb3JzIHJldHVybiBlYXJseS4gVGhhdA0KPiBtZWFucyB0aGUgdXNiX3F1ZXVlX3Jlc2V0X2Rl
-dmljZSgpIHBhdGggZm9yIHJlZ2lzdGVyIGFjY2VzcyBmYWlsdXJlcyBpcyBuZXZlcg0KPiByZWFj
-aGVkIGVpdGhlci4NCj4gDQo+IFRoZSBjb21taXQgbWVzc2FnZSBhY2tub3dsZWRnZXMgdGhpcyAo
-IkR1cmluZyBydW50aW1lIHJlc3VtZSB0aGUNCj4gaW50ZXJmYWNlIHRoZW4gc3RheXMgdW51c2Fi
-bGUgdW50aWwgYSByZXBsdWcgb3IgYW4gdW5yZWxhdGVkIHJlc2V0IikgYW5kIGxlYXZlcw0KPiB0
-aGUgcmVjb3ZlcnkgdG8gYSBmb2xsb3ctdXAgc2VyaWVzLiBCZWZvcmUgdGhpcyBwYXRjaCBVUFMg
-d2FzIG5ldmVyIGVuYWJsZWQgb24NCj4gdGhlc2UgY2hpcHMsIHNvIHRoaXMgZGVhZCBlbmQgaW4g
-cnVudGltZSByZXN1bWUgZGlkIG5vdCBleGlzdC4NCj4gDQo+IENvdWxkIHRoZSByZWNvdmVyeSBs
-YW5kIHRvZ2V0aGVyIHdpdGggZW5hYmxpbmcgVVBTLCBpbnN0ZWFkIG9mIGluIGEgZm9sbG93LXVw
-Pw0KDQpSZWNvdmVyeSBmcm9tIHRoZSB0aW1lb3V0IHJlcXVpcmVzIG1vcmUgdGhhbiBqdXN0IHF1
-ZXVpbmcgYSByZXNldC4gVGhlIHJlc2V0IGhhcyANCnRvIHN1cnZpdmUgYSByZS1hdXRvc3VzcGVu
-ZCBhbmQgcmVydW4gaW5pdCgpIGluIHJ0bDgxNTJfcG9zdF9yZXNldCgpLCBhbmQgdGhlIHJ1bnRp
-bWUNCnJlc3VtZSBwYXRoIGhhcyB0byByZXBvcnQgdGhlIGZhaWx1cmUuDQoNCj4gDQo+ID4gKw0K
-PiA+ICsgICAgICAgICAgICAgICAgICAgICAvKiBjbGVhciBVU0IgZndfdmVyX3JlZyAqLw0KPiA+
-ICsgICAgICAgICAgICAgICAgICAgICBvY3Bfd3JpdGVfYnl0ZSh0cCwgTUNVX1RZUEVfVVNCLA0K
-PiBVU0JfRldfVVNCX1ZFUiwNCj4gPiArIDApOw0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IFRo
-aXMgY2xlYXJzIGEgZml4ZWQgcmVnaXN0ZXIgKDB4Y2ZkNykuIEhvd2V2ZXIsIHJ0bDgxNTJfZndf
-bWFjX2FwcGx5KCkgZGVjaWRlcw0KPiB3aGV0aGVyIHRvIHNraXAgdGhlIFVTQiBibG9jayBieSBy
-ZWFkaW5nIHdoYXRldmVyIHJlZ2lzdGVyIHRoZSBmaXJtd2FyZSBmaWxlDQo+IG5hbWVzIGluIGZ3
-X3Zlcl9yZWc6DQo+IA0KPiAgICAgICAgIGZ3X3Zlcl9yZWcgPSBfX2xlMTZfdG9fY3B1KG1hYy0+
-ZndfdmVyX3JlZyk7DQo+ICAgICAgICAgaWYgKGZ3X3Zlcl9yZWcgJiYgb2NwX3JlYWRfYnl0ZSh0
-cCwgTUNVX1RZUEVfVVNCLCBmd192ZXJfcmVnKSA+PQ0KPiBtYWMtPmZ3X3Zlcl9kYXRhKSB7DQo+
-IA0KPiBGb3IgUlRMX1ZFUl8xNi8xNywgcnRsODE1Ml9pc19md19tYWNfb2soKSBjaGVja3MgZndf
-cmVnLCBicF9iYV9hZGRyLA0KPiBicF9lbl9hZGRyLCBicF9zdGFydCBhbmQgYnBfbnVtLCBidXQg
-bm90IGZ3X3Zlcl9yZWcuIE5vdGhpbmcgdGllcw0KPiBVU0JfRldfVVNCX1ZFUiB0byB0aGUgcmVn
-aXN0ZXIgdGhhdCBpcyBhY3R1YWxseSBjb21wYXJlZC4NCj4gDQo+IElmIHJ0bF9uaWMvcnRsODE1
-Ny0xLmZ3IG9yIHJ0bF9uaWMvcnRsODE1OS0xLmZ3IGtlZXBzIHRoZSBVU0IgdmVyc2lvbg0KPiBz
-b21ld2hlcmUgZWxzZSwgd291bGQgdGhlIGxvc3QgVVNCIHBhdGNoIHN0aWxsIGJlIHNraXBwZWQs
-IHdpdGggMCB3cml0dGVuIHRvDQo+IGFuIHVucmVsYXRlZCBVU0IgTUNVIHJlZ2lzdGVyPw0KPiAN
-Cj4gQ291bGQgdGhpcyBjbGVhciB1c2UgdGhlIGZ3X3Zlcl9yZWcgZnJvbSB0aGUgcGFyc2VkIFVT
-QiBibG9jayBpbnN0ZWFkPyBPcg0KPiBjb3VsZCBydGw4MTUyX2lzX2Z3X21hY19vaygpIHJlcXVp
-cmUgZndfdmVyX3JlZyA9PSBVU0JfRldfVVNCX1ZFUiBmb3INCj4gdGhlc2UgY2hpcHM/DQo+IA0K
-PiA+ICsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgdHAtPnJ0bF9vcHMuaHdfcGh5X2NmZyh0
-cCk7DQo+ID4gKw0KPiA+ICsgICAgICAgICAgICAgICAgICAgICBydGw4MTUyX3NldF9zcGVlZCh0
-cCwgdHAtPmF1dG9uZWcsIHRwLT5zcGVlZCwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgdHAtPmR1cGxleCwgdHAtPmFkdmVydGlzaW5nKTsNCj4gPiArICAgICAg
-ICAgICAgIH0NCj4gPiArICAgICB9DQo+ID4gK30NCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gQEAg
-LTQ2NTQsOSArNDc0NCwyOCBAQCBzdGF0aWMgdm9pZCBydGw4MTU3X3J1bnRpbWVfZW5hYmxlKHN0
-cnVjdA0KPiByODE1Mg0KPiA+ICp0cCwgYm9vbCBlbmFibGUpDQo+IA0KPiBbIC4uLiBdDQo+IA0K
-PiA+ICAgICAgIH0gZWxzZSB7DQo+ID4gICAgICAgICAgICAgICByODE1M19xdWV1ZV93YWtlKHRw
-LCBmYWxzZSk7DQo+ID4gICAgICAgICAgICAgICBydGxfcnVudGltZV9zdXNwZW5kX2VuYWJsZSh0
-cCwgZmFsc2UpOw0KPiA+ICsNCj4gPiArICAgICAgICAgICAgIHN3aXRjaCAodHAtPnZlcnNpb24p
-IHsNCj4gPiArICAgICAgICAgICAgIGNhc2UgUlRMX1ZFUl8xNjoNCj4gPiArICAgICAgICAgICAg
-IGNhc2UgUlRMX1ZFUl8xN19RRk42ODoNCj4gPiArICAgICAgICAgICAgICAgICAgICAgcjgxNTdf
-dXBzX2VuKHRwLCBmYWxzZSk7DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIGJyZWFrOw0KPiA+
-ICsgICAgICAgICAgICAgZGVmYXVsdDoNCj4gPiArICAgICAgICAgICAgICAgICAgICAgYnJlYWs7
-DQo+ID4gKyAgICAgICAgICAgICB9DQo+ID4gKw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+
-IEluIHRoaXMgcmVzdW1lIGJyYW5jaCwgcjgxNTNfcXVldWVfd2FrZSgpIGFuZCBydGxfcnVudGlt
-ZV9zdXNwZW5kX2VuYWJsZSgpDQo+IHdyaXRlIHNldmVyYWwgUExBIHJlZ2lzdGVyczogUExBX0lO
-RElDQVRFX0ZBTEcsIFBMQV9TVVNQRU5EX0ZMQUcsDQo+IFBMQV9FWFRSQV9TVEFUVVMsIFBMQV9D
-UldFQ1IsIFBMQV9DT05GSUczNCBhbmQgdGhlIFdvTCByZWdpc3RlcnMuDQo+IE9ubHkgYWZ0ZXIg
-dGhhdCBkb2VzIHI4MTU3X3Vwc19lbih0cCwgZmFsc2UpIGNsZWFyIFVQU19FTiwgZGV0ZWN0IHRo
-ZSBwb3dlcg0KPiBjdXQgYW5kIHdhaXQgZm9yIEJBQ0tVUF9SRVNUUk9SRS4NCj4gDQo+IElzIHRo
-aXMgb3JkZXIgaW50ZW5kZWQ/IFRoZSBvdGhlciBVUFMgY2FwYWJsZSBjaGlwcyBkaXNhYmxlIFVQ
-UyBmaXJzdDoNCg0KWWVzLCB0aGlzIGlzIGludGVuZGVkLg0KDQo+IA0KPiBkcml2ZXJzL25ldC91
-c2IvcjgxNTIuYzpydGw4MTUzYl9ydW50aW1lX2VuYWJsZSgpIHsNCj4gICAgIC4uLg0KPiAgICAg
-ICAgIH0gZWxzZSB7DQo+ICAgICAgICAgICAgICAgICByODE1M2JfdXBzX2VuKHRwLCBmYWxzZSk7
-DQo+ICAgICAgICAgICAgICAgICByODE1M19xdWV1ZV93YWtlKHRwLCBmYWxzZSk7DQo+ICAgICAg
-ICAgICAgICAgICBydGxfcnVudGltZV9zdXNwZW5kX2VuYWJsZSh0cCwgZmFsc2UpOw0KPiAgICAg
-Li4uDQo+IH0NCj4gDQo+IHJ0bDgxNTNjX3J1bnRpbWVfZW5hYmxlKCkgdXNlcyB0aGUgc2FtZSBv
-cmRlci4NCj4gDQo+IFN1cHBvc2UgdGhlIHJlc3RvcmUgYWZ0ZXIgYSBwb3dlciBjdXQgYnJpbmdz
-IGJhY2sgdGhlIFBMQSBzdGF0ZSBmcm9tIGJlZm9yZQ0KPiBzdXNwZW5kLiBDb3VsZCB0aGUgc3Vz
-cGVuZC10aW1lIHZhbHVlcyAoVVBDT01JTkdfUlVOVElNRV9EMywNCj4gTElOS19PRkZfV0FLRV9F
-TiwgV0FLRV9BTlkpIHRoZW4gb3ZlcnJpZGUgdGhlIHJlc3VtZSBzZXR0aW5ncz8gQ291bGQNCj4g
-dGhlIHVzZXIncyBzYXZlZF93b2xvcHRzIGJlIGxvc3Q/DQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+
-IEBAIC05MTQzLDcgKzkyNTIsNyBAQCBzdGF0aWMgdm9pZCByODE1N19pbml0KHN0cnVjdCByODE1
-MiAqdHApDQo+ID4gICAgICAgb2NwX3dyaXRlX3dvcmQodHAsIE1DVV9UWVBFX1VTQiwgVVNCX1Ux
-VTJfVElNRVIsIDUwMCk7DQo+ID4NCj4gPiAgICAgICByODE1N19wb3dlcl9jdXRfZW4odHAsIGZh
-bHNlKTsNCj4gPiAtICAgICByODE1Nl91cHNfZW4odHAsIGZhbHNlKTsNCj4gPiArICAgICByODE1
-N191cHNfZW4odHAsIGZhbHNlKTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiByODE1N19w
-b3dlcl9jdXRfZW4odHAsIGZhbHNlKSBjbGVhcnMgUENVVF9TVEFUVVMganVzdCBiZWZvcmUgdGhp
-cyBjYWxsOg0KPiANCj4gZHJpdmVycy9uZXQvdXNiL3I4MTUyLmM6cjgxNTdfcG93ZXJfY3V0X2Vu
-KCkgew0KPiAgICAgLi4uDQo+ICAgICAgICAgfSBlbHNlIHsNCj4gICAgICAgICAgICAgICAgIG9j
-cF93b3JkX2Nscl9iaXRzKHRwLCBNQ1VfVFlQRV9VU0IsIFVTQl9QT1dFUl9DVVQsDQo+IFBXUl9F
-Tik7DQo+ICAgICAgICAgICAgICAgICBvY3Bfd29yZF9jbHJfYml0cyh0cCwgTUNVX1RZUEVfVVNC
-LCBVU0JfTUlTQ18wLA0KPiBQQ1VUX1NUQVRVUyk7DQo+ICAgICAuLi4NCj4gfQ0KPiANCj4gU28g
-dGhlICJpZiAob2NwX2RhdGEgJiBQQ1VUX1NUQVRVUykiIGJyYW5jaCBpbiByODE1N191cHNfZW4o
-KSBjYW4gbmV2ZXINCj4gcnVuIGZyb20gcjgxNTdfaW5pdCgpLiBEb2VzIHJlcGxhY2luZyByODE1
-Nl91cHNfZW4oKSB3aXRoIHI4MTU3X3Vwc19lbigpDQo+IGhlcmUgY2hhbmdlIGFueXRoaW5nPw0K
-DQpEdXJpbmcgaW5pdCwgdGhlIGh3X3BoeV9jZmcgYW5kIHNldF9zcGVlZCB3aWxsIGJlIGV4ZWN1
-dGVkIGJ5ICZ0cC0+aHdfcGh5X3dvcmsNCmxhdGVyLg0KDQo+IA0KPiBVUFMgcG93ZXIgY3V0cyBj
-YW4gbm93IGhhcHBlbiBkdXJpbmcgcnVudGltZSBzdXNwZW5kIG9uIFJUTF9WRVJfMTYgYW5kDQo+
-IFJUTF9WRVJfMTdfUUZONjguIFdoYXQgaGFwcGVucyBpZiB0aGUgVVNCIGNvcmUgdGFrZXMgdGhl
-IHJlc2V0X3Jlc3VtZQ0KPiBwYXRoIGFmdGVyIG9uZT8NCj4gDQo+IHJ0bDgxNTJfcmVzZXRfcmVz
-dW1lKCkNCj4gICByODE1N19pbml0KCkgICAgICAgICAgICAgPC0gUENVVF9TVEFUVVMgY2xlYXJl
-ZCwgVVNCX0ZXX1VTQl9WRVINCj4gdW50b3VjaGVkDQo+ICAgaHdfcGh5X3dvcmsNCj4gICAgIHI4
-MTU3X2h3X3BoeV9jZmcoKSAvIHI4MTU5X2h3X3BoeV9jZmcoKQ0KPiAgICAgICBydGw4MTUyX2Fw
-cGx5X2Zpcm13YXJlKCkNCj4gICAgICAgICBydGw4MTUyX2Z3X21hY19hcHBseSgpICA8LSBVU0Ig
-dmVyc2lvbiBsb29rcyBjdXJyZW50LCBibG9jaw0KPiBza2lwcGVkDQo+IA0KPiBOZWl0aGVyIGh3
-X3BoeV9jZmcgdmFyaWFudCBjbGVhcnMgVVNCX0ZXX1VTQl9WRVIsIGFuZCBib3RoIGNsZWFyDQo+
-IFBDVVRfU1RBVFVTIHRoZW1zZWx2ZXMuIFdvdWxkIHRoZSBVU0IgTUNVIHBhdGNoIHN0YXkgdW5h
-cHBsaWVkIHdoaWxlDQo+IHRoZSB2ZXJzaW9uIHJlZ2lzdGVyIHNheXMgaXQgaXMgaW5zdGFsbGVk
-PyBUaGF0IGlzIHRoZSBmYWlsdXJlIHRoZSBjb21taXQgbWVzc2FnZQ0KPiBkZXNjcmliZXMuDQo+
-IA0KPiByODE1N19pbml0KCkgYWxzbyBjYWxscyByODE1OV93YWl0X2JhY2t1cF9yZXN0b3JlKCkg
-b25seSBmb3INCj4gUlRMX1ZFUl8xN19RRk42OCBhbmQgUlRMX1ZFUl8xN19RRk4xMDAuIE9uIHRo
-aXMgcGF0aCwgZG9lcw0KPiBSVExfVkVSXzE2IHNraXAgdGhlIGJhY2t1cC1yZXN0b3JlIHdhaXQg
-dGhhdCB0aGUgY29tbWl0IG1lc3NhZ2Ugc2F5cw0KPiBSVEw4MTU3IG5vdyBuZWVkcz8NCj4gDQo+
-IC0tDQo+IFNhc2hpa28gQUkgcmV2aWV3IMK3DQo+IGh0dHBzOi8vbmV0ZGV2LWFpLmJvdHMubGlu
-dXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8yMDI2MTIwODA3MjM0My4yNDExLTENCj4gLW5pY19z
-d3NkJTQwcmVhbHRlay5jb20NCg0KQmVzdCBSZWdhcmRzLA0KQ2hpaC1LYWkNCg==
+From: Bin Luo <luob87709@gmail.com>
+
+Even after commit 212960cede37 ("usb: gadget: f_uac1_legacy: fix copy_buf
+lifetime on queue handoff and free"),
+drivers/usb/gadget/function/f_uac1_legacy.c still has several lifecycle,
+locking, and request-leak bugs around playback_work, out_ep, and copy_buf:
+
+1. f_audio_disable() is an empty stub and f_audio_unbind() only frees
+   descriptors without disabling audio->out_ep, draining in-flight OUT
+   requests, or cancelling audio->playback_work.  In f_audio_free(),
+   cancel_work_sync(&audio->playback_work) and the unlocked play_queue /
+   copy_buf cleanup run without first disabling out_ep or waiting for
+   active OUT completions, allowing an in-flight OUT completion to race
+   on audio->copy_buf or re-schedule playback_work after
+   cancel_work_sync() and access the freed f_audio / closed ALSA card.
+
+2. Queued OUT requests completing with a non-zero status (e.g.
+   -ESHUTDOWN) or failing usb_ep_queue() / f_audio_buffer_alloc() leak
+   req->buf and req (and f_audio_set_alt(alt == 1) ignores
+   usb_ep_enable() errors and leaks requests on failure).
+
+3. In f_audio_set_alt() for alt == 0, audio->copy_buf and
+   audio->play_queue are accessed without holding audio->lock and
+   without disabling out_ep.  Likewise, f_audio_out_ep_complete() reads,
+   copies into, and updates audio->copy_buf outside audio->lock, racing
+   with concurrent f_audio_set_alt() / f_audio_unbind() / f_audio_free()
+   on another CPU.
+
+4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
+   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
+   instead of spin_lock_irqsave()/spin_unlock_irqrestore().
+
+Fix these issues by:
+- Introducing a struct f_audio_req wrapper (recording the creation
+  generation), a dedicated f_audio_out_complete() callback for OUT
+  requests, an out_ep_users counter pinning out_ep/descriptors/audio
+  against teardown, an out_ep_submitting counter with deferred
+  out_ep_disable_pending handoff, and an out_reqs_live counter
+  synchronized with wake_up_var()/wait_var_event().  This serializes
+  unlocked usb_ep_queue() against usb_ep_disable() without holding
+  audio->lock across usb_ep_queue() (avoiding recursive lock deadlocks
+  on PIO UDCs that give back requests synchronously), prevents stale
+  completions from adopting a newer generation, and avoids touching
+  audio after out_ep_users or out_reqs_live reaches zero.
+- Pinning out_ep via f_audio_out_ep_get()/f_audio_out_ep_put() across
+  f_audio_set_alt() and f_audio_disable(), setting out_ep_enabled = true
+  and as_alt = 1 under audio->lock only after usb_ep_enable(out_ep)
+  succeeds, protecting audio->as_alt reads in f_audio_get_alt() with
+  audio->lock, returning -ESHUTDOWN from the setup loop if out_ep is
+  disabled concurrently, and clearing audio->out_ep = NULL atomically
+  under audio->lock inside f_audio_teardown_out_ep() during unbind/free
+  (and on the f_audio_bind() error path) before waiting for
+  out_ep_users == 0, disabling out_ep, and waiting for
+  out_reqs_live == 0.
+- Protecting all audio->copy_buf accesses and play_queue insertions
+  with spin_lock_irqsave(&audio->lock, flags) while keeping
+  f_audio_buffer_alloc(), schedule_work(&audio->playback_work) (called
+  before usb_ep_queue() while audio is still pinned), and
+  usb_ep_queue() outside audio->lock, avoiding rollover on oversized
+  packets or empty copy_buf, handling concurrent rollover after unlocked
+  allocation, and backing off GFP_ATOMIC allocation retries for 100 ms
+  on failure so a transient allocation failure neither drains the OUT
+  request pool nor causes a per-packet retry storm.
+- Disabling out_ep in f_audio_disable(), f_audio_unbind(),
+  f_audio_free(), and f_audio_set_alt(), waiting for out_ep_users == 0
+  and out_reqs_live == 0, cancelling/disabling audio->playback_work, and
+  draining remaining play_queue/copy_buf buffers under audio->lock
+  before gaudio_cleanup() and kfree(audio).
+
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
+using usbip-vudc + vhci_hcd + snd-dummy + g_audio across 32 cycles in
+four suites (repeated alt=1/alt=0/alt=0, alt=0 + immediate unload,
+disconnect/unload while out_ep active, and live ISO OUT streaming +
+buffer rollover + disconnect/unload), all passing with 0 KASAN,
+0 ODEBUG, and 0 Lockdep warnings.
+
+Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
+Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v7:
+- Drop audio->lock before calling usb_ep_queue() in both
+  f_audio_set_alt() and f_audio_out_ep_complete(), using an
+  out_ep_submitting counter with deferred out_ep_disable_pending handoff
+  so synchronous PIO UDCs (e.g. at91_udc, net2280) cannot recursively
+  deadlock on audio->lock and unlocked usb_ep_queue() still cannot race
+  with usb_ep_disable().
+- Add an out_ep_users counter (f_audio_out_ep_get()/f_audio_out_ep_put())
+  and remove the unlocked audio->out_ep read at the top of
+  f_audio_set_alt(), so f_audio_teardown_out_ep() in unbind/free waits
+  for concurrent f_audio_set_alt()/f_audio_disable()/usb_ep_queue()
+  callers before disabling out_ep, freeing descriptors, and freeing
+  audio.
+- Call schedule_work(&audio->playback_work) before usb_ep_queue() in
+  f_audio_out_ep_complete() so struct f_audio remains pinned by
+  out_ep_users and out_reqs_live.
+- Add a 100 ms alloc_retry_jiffies backoff after a GFP_ATOMIC
+  f_audio_buffer_alloc() failure so sustained memory pressure does not
+  cause a per-packet order-4 allocation retry storm.
+
+Changes in v6:
+- Clear audio->out_ep = NULL atomically under audio->lock inside
+  f_audio_disable_out_ep(audio, true) before usb_ep_disable() and
+  wait_var_event() in f_audio_unbind()/f_audio_free(), preventing a
+  concurrent f_audio_set_alt(alt == 1) on UDCs without async callbacks
+  from re-enabling out_ep after unbind waits and hanging f_audio_free().
+- In f_audio_out_ep_complete(), skip rollover when req->actual exceeds
+  audio_buf_size or copy_buf->actual == 0, and roll over a concurrently
+  filled audio->copy_buf when re-acquiring audio->lock after
+  f_audio_buffer_alloc() instead of dropping the packet.
+- Return -ESHUTDOWN from f_audio_set_alt(alt == 1) when out_ep is
+  concurrently disabled during the request submission loop.
+
+Changes in v5:
+- Rebase onto gregkh/usb.git usb-next (above commits ba4bbac98e65 and
+  212960cede37) so the patch applies cleanly with zero fuzz; preserve
+  the bound_here check on the f_audio_bind() error path.
+
+Changes in v4:
+- Hold audio->lock across the out_ep_enabled/out_ep_gen check and
+  usb_ep_queue() so OUT submission is serialized with
+  f_audio_disable_out_ep() without post-queue usb_ep_dequeue() or
+  redundant lock acquisitions.
+- Replace the out_ep_wq waitqueue with wake_up_var()/wait_var_event()
+  on out_reqs_live so f_audio_req_free() never accesses audio after
+  out_reqs_live drops to zero.
+- Clear audio->out_ep = NULL in f_audio_unbind() and on the
+  f_audio_bind() error path so f_audio_free() does not call
+  usb_ep_disable() on a freed endpoint.
+- Track per-request generation (areq->gen) so stale completions cannot
+  adopt a newer alt=1 generation.
+- Break out of the f_audio_set_alt(alt == 1) submission loop if out_ep
+  is disabled concurrently, and protect audio->as_alt with audio->lock.
+
+Changes in v3:
+- Keep f_audio_buffer_alloc() and schedule_work() outside audio->lock,
+  check out_ep_enabled under audio->lock before usb_ep_queue() (with
+  usb_ep_dequeue() rollback on concurrent disable), and re-queue req on
+  transient f_audio_buffer_alloc() failure instead of draining the pool.
+- Only set out_ep_enabled = true after usb_ep_enable(out_ep) succeeds,
+  and protect audio->as_alt reads in f_audio_get_alt().
+
+Changes in v2:
+- Add a struct f_audio_req wrapper and out_reqs_live counter so
+  f_audio_unbind() and f_audio_free() wait for all in-flight OUT
+  requests to complete before cancelling/disabling playback_work and
+  freeing audio, without touching audio after the final request drops.
+- Disable out_ep before re-enabling on repeated alt=1, check
+  usb_ep_enable() errors, and free requests on allocation/queue failure.
+
+ drivers/usb/gadget/function/f_uac1_legacy.c | 455 +++++++++++++++++---
+ 1 file changed, 390 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
+index a376d3c..9ce069b 100644
+--- a/drivers/usb/gadget/function/f_uac1_legacy.c
++++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+@@ -11,6 +11,8 @@
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/atomic.h>
++#include <linux/jiffies.h>
++#include <linux/wait_bit.h>
+ 
+ #include "u_uac1_legacy.h"
+ 
+@@ -271,6 +273,15 @@ static void f_audio_buffer_free(struct f_audio_buf *audio_buf)
+ }
+ /*-------------------------------------------------------------------------*/
+ 
++struct f_audio;
++
++struct f_audio_req {
++	struct f_audio *audio;
++	struct usb_ep *ep;
++	struct usb_request *req;
++	unsigned int gen;
++};
++
+ struct f_audio {
+ 	struct gaudio			card;
+ 
+@@ -281,6 +292,13 @@ struct f_audio {
+ 	struct usb_ep			*out_ep;
+ 
+ 	spinlock_t			lock;
++	bool				out_ep_enabled;
++	bool				out_ep_disable_pending;
++	unsigned int			out_ep_gen;
++	unsigned int			out_ep_submitting;
++	unsigned long			alloc_retry_jiffies;
++	atomic_t			out_ep_users;
++	atomic_t			out_reqs_live;
+ 	struct f_audio_buf *copy_buf;
+ 	struct work_struct playback_work;
+ 	struct list_head play_queue;
+@@ -318,12 +336,132 @@ static void f_audio_playback_work(struct work_struct *data)
+ 	f_audio_buffer_free(play_buf);
+ }
+ 
+-static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++static void f_audio_req_free(struct f_audio_req *areq)
+ {
+-	struct f_audio *audio = req->context;
++	atomic_t *live = &areq->audio->out_reqs_live;
++
++	kfree(areq->req->buf);
++	usb_ep_free_request(areq->ep, areq->req);
++	kfree(areq);
++	if (atomic_dec_and_test(live))
++		wake_up_var(live);
++}
++
++static struct usb_ep *f_audio_out_ep_get(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	out_ep = audio->out_ep;
++	if (out_ep)
++		atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	return out_ep;
++}
++
++static void f_audio_out_ep_put(struct f_audio *audio)
++{
++	atomic_t *users = &audio->out_ep_users;
++
++	if (atomic_dec_and_test(users))
++		wake_up_var(users);
++}
++
++static void f_audio_disable_out_ep_atomic(struct f_audio *audio,
++					  struct usb_ep *out_ep)
++{
++	unsigned long flags;
++	bool do_disable;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	if (audio->out_ep_submitting) {
++		audio->out_ep_disable_pending = true;
++		do_disable = false;
++	} else {
++		audio->out_ep_disable_pending = false;
++		do_disable = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (do_disable)
++		usb_ep_disable(out_ep);
++}
++
++static void f_audio_finish_submit(struct f_audio *audio, struct usb_ep *ep)
++{
++	unsigned long flags;
++	bool do_disable = false;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_submitting--;
++	if (!audio->out_ep_submitting && audio->out_ep_disable_pending) {
++		audio->out_ep_disable_pending = false;
++		do_disable = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (do_disable)
++		usb_ep_disable(ep);
++}
++
++static void f_audio_teardown_out_ep(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->out_ep_disable_pending = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	out_ep = audio->out_ep;
++	audio->out_ep = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	wait_var_event(&audio->out_ep_users,
++		       atomic_read(&audio->out_ep_users) == 0);
++	if (out_ep)
++		usb_ep_disable(out_ep);
++	wait_var_event(&audio->out_reqs_live,
++		       atomic_read(&audio->out_reqs_live) == 0);
++}
++
++static void f_audio_free_playback_buffers(struct f_audio *audio)
++{
++	struct f_audio_buf *play_buf, *tmp;
++	struct f_audio_buf *copy_buf;
++	unsigned long flags;
++	LIST_HEAD(to_free);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	list_splice_init(&audio->play_queue, &to_free);
++	copy_buf = audio->copy_buf;
++	audio->copy_buf = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
++		list_del(&play_buf->list);
++		f_audio_buffer_free(play_buf);
++	}
++	if (copy_buf)
++		f_audio_buffer_free(copy_buf);
++}
++
++static void f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++	struct f_audio *audio = areq->audio;
+ 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
+-	struct f_audio_buf *copy_buf = audio->copy_buf;
++	struct f_audio_buf *copy_buf;
++	struct f_audio_buf *new_buf = NULL;
+ 	struct f_uac1_legacy_opts *opts;
++	unsigned long flags;
++	bool schedule_playback = false;
+ 	int audio_buf_size;
+ 	int err;
+ 
+@@ -331,43 +469,121 @@ static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
+ 			    func_inst);
+ 	audio_buf_size = opts->audio_buf_size;
+ 
+-	if (!copy_buf)
+-		return -EINVAL;
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		goto drop_req;
++	}
+ 
++	if (req->actual > audio_buf_size)
++		goto requeue_locked;
++
++	copy_buf = audio->copy_buf;
+ 	/* Copy buffer is full, add it to the play_queue */
+-	if (audio_buf_size - copy_buf->actual < req->actual) {
+-		spin_lock_irq(&audio->lock);
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual) {
+ 		list_add_tail(&copy_buf->list, &audio->play_queue);
+ 		audio->copy_buf = NULL;
+-		spin_unlock_irq(&audio->lock);
++		copy_buf = NULL;
++		schedule_playback = true;
++	}
++
++	if (copy_buf) {
++		if (req->actual <= audio_buf_size - copy_buf->actual) {
++			memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++			       req->actual);
++			copy_buf->actual += req->actual;
++		}
++		goto requeue_locked;
++	}
++
++	if (time_before(jiffies, audio->alloc_retry_jiffies))
++		goto requeue_locked;
++
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback) {
+ 		schedule_work(&audio->playback_work);
+-		copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-		if (IS_ERR(copy_buf))
+-			return -ENOMEM;
++		schedule_playback = false;
++	}
++
++	new_buf = f_audio_buffer_alloc(audio_buf_size);
++	if (IS_ERR(new_buf))
++		new_buf = NULL;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		if (new_buf)
++			f_audio_buffer_free(new_buf);
++		goto drop_req;
+ 	}
+ 
+-	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+-	copy_buf->actual += req->actual;
+-	audio->copy_buf = copy_buf;
++	if (!new_buf)
++		audio->alloc_retry_jiffies = jiffies + msecs_to_jiffies(100);
++
++	copy_buf = audio->copy_buf;
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual && new_buf) {
++		list_add_tail(&copy_buf->list, &audio->play_queue);
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++		schedule_playback = true;
++	} else if (new_buf && !copy_buf) {
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++	}
++	copy_buf = audio->copy_buf;
++	if (copy_buf && req->actual <= audio_buf_size - copy_buf->actual) {
++		memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++		       req->actual);
++		copy_buf->actual += req->actual;
++	}
++
++requeue_locked:
++	audio->out_ep_submitting++;
++	atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback)
++		schedule_work(&audio->playback_work);
++	if (new_buf)
++		f_audio_buffer_free(new_buf);
+ 
+ 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
+-	if (err)
++	f_audio_finish_submit(audio, ep);
++	if (err) {
+ 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
++		f_audio_req_free(areq);
++	}
++	f_audio_out_ep_put(audio);
++	return;
+ 
+-	return 0;
++drop_req:
++	f_audio_req_free(areq);
++}
+ 
++static void f_audio_out_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++
++	switch (req->status) {
++	case 0:
++		f_audio_out_ep_complete(ep, req);
++		break;
++	default:
++		f_audio_req_free(areq);
++		break;
++	}
+ }
+ 
+ static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct f_audio *audio = req->context;
+-	struct usb_ep *out_ep = audio->out_ep;
+ 
+ 	switch (req->status) {
+ 	case 0:
+-		if (ep == out_ep) {
+-			f_audio_out_ep_complete(ep, req);
+-		} else if (audio->set_con) {
++		if (audio->set_con) {
+ 			struct usb_audio_control *con = audio->set_con;
+ 			u8 type = con->type;
+ 			u32 data;
+@@ -603,7 +819,7 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ {
+ 	struct f_audio		*audio = func_to_audio(f);
+ 	struct usb_composite_dev *cdev = f->config->cdev;
+-	struct usb_ep *out_ep = audio->out_ep;
++	struct usb_ep *out_ep;
+ 	struct usb_request *req;
+ 	struct f_uac1_legacy_opts *opts;
+ 	int req_buf_size, req_count, audio_buf_size;
+@@ -630,54 +846,145 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ 		}
+ 		return 0;
+ 	} else if (intf == audio->as_intf) {
++		unsigned long flags;
++
++		out_ep = f_audio_out_ep_get(audio);
++		if (!out_ep)
++			return -ENODEV;
++
+ 		if (alt == 1) {
++			struct f_audio_buf *copy_buf;
++			bool schedule_playback = false;
++			unsigned int gen;
++
++			f_audio_disable_out_ep_atomic(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (!audio->out_ep || audio->out_ep_submitting) {
++				err = !audio->out_ep ? -ENODEV : -EBUSY;
++				spin_unlock_irqrestore(&audio->lock, flags);
++				goto out_put_ep;
++			}
++			spin_unlock_irqrestore(&audio->lock, flags);
++
+ 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
+ 			if (err)
+-				return err;
++				goto out_put_ep;
+ 
+-			usb_ep_enable(out_ep);
+-			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-			if (IS_ERR(audio->copy_buf)) {
+-				audio->copy_buf = NULL;
+-				return -ENOMEM;
++			copy_buf = f_audio_buffer_alloc(audio_buf_size);
++			if (IS_ERR(copy_buf)) {
++				err = PTR_ERR(copy_buf);
++				goto out_put_ep;
+ 			}
+ 
++			err = usb_ep_enable(out_ep);
++			if (err) {
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (!audio->out_ep || audio->out_ep_submitting) {
++				err = !audio->out_ep ? -ENODEV : -EBUSY;
++				spin_unlock_irqrestore(&audio->lock, flags);
++				usb_ep_disable(out_ep);
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++			if (audio->copy_buf) {
++				list_add_tail(&audio->copy_buf->list,
++					      &audio->play_queue);
++				schedule_playback = true;
++			}
++			audio->copy_buf = copy_buf;
++			audio->out_ep_enabled = true;
++			audio->out_ep_disable_pending = false;
++			audio->alloc_retry_jiffies = jiffies;
++			audio->as_alt = 1;
++			gen = ++audio->out_ep_gen;
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (schedule_playback)
++				schedule_work(&audio->playback_work);
++
+ 			/*
+ 			 * allocate a bunch of read buffers
+ 			 * and queue them all at once.
+ 			 */
+ 			for (i = 0; i < req_count && err == 0; i++) {
++				struct f_audio_req *areq;
++
+ 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
+-				if (req) {
+-					req->buf = kzalloc(req_buf_size,
+-							GFP_ATOMIC);
+-					if (req->buf) {
+-						req->length = req_buf_size;
+-						req->context = audio;
+-						req->complete =
+-							f_audio_complete;
+-						err = usb_ep_queue(out_ep,
+-							req, GFP_ATOMIC);
+-						if (err)
+-							ERROR(cdev,
+-							"%s queue req: %d\n",
+-							out_ep->name, err);
+-					} else
+-						err = -ENOMEM;
+-				} else
++				if (!req) {
+ 					err = -ENOMEM;
++					break;
++				}
++				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
++				if (!req->buf) {
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq = kzalloc_obj(*areq, GFP_ATOMIC);
++				if (!areq) {
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq->audio = audio;
++				areq->ep = out_ep;
++				areq->req = req;
++				areq->gen = gen;
++				req->length = req_buf_size;
++				req->context = areq;
++				req->complete = f_audio_out_complete;
++
++				spin_lock_irqsave(&audio->lock, flags);
++				if (!audio->out_ep_enabled ||
++				    audio->out_ep_gen != gen) {
++					spin_unlock_irqrestore(&audio->lock,
++							       flags);
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					kfree(areq);
++					err = -ESHUTDOWN;
++					break;
++				}
++				audio->out_ep_submitting++;
++				atomic_inc(&audio->out_reqs_live);
++				spin_unlock_irqrestore(&audio->lock, flags);
++
++				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
++				f_audio_finish_submit(audio, out_ep);
++				if (err) {
++					ERROR(cdev, "%s queue req: %d\n",
++					      out_ep->name, err);
++					f_audio_req_free(areq);
++					break;
++				}
+ 			}
+ 
++			if (err)
++				f_audio_disable_out_ep_atomic(audio, out_ep);
+ 		} else {
+-			struct f_audio_buf *copy_buf = audio->copy_buf;
+-			if (copy_buf) {
++			struct f_audio_buf *copy_buf;
++
++			f_audio_disable_out_ep_atomic(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			copy_buf = audio->copy_buf;
++			audio->copy_buf = NULL;
++			if (copy_buf)
+ 				list_add_tail(&copy_buf->list,
+-						&audio->play_queue);
+-				audio->copy_buf = NULL;
++					      &audio->play_queue);
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (copy_buf)
+ 				schedule_work(&audio->playback_work);
+-			}
+ 		}
+-		audio->as_alt = alt;
++out_put_ep:
++		f_audio_out_ep_put(audio);
+ 	}
+ 
+ 	return err;
+@@ -690,18 +997,33 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
+ 
+ 	if (intf == audio->ac_intf)
+ 		return audio->ac_alt;
+-	else if (intf == audio->as_intf)
+-		return audio->as_alt;
+-	else
+-		ERROR(cdev, "%s:%d Invalid Interface %d!\n",
+-		      __func__, __LINE__, intf);
++	if (intf == audio->as_intf) {
++		unsigned long flags;
++		u8 alt;
++
++		spin_lock_irqsave(&audio->lock, flags);
++		alt = audio->as_alt;
++		spin_unlock_irqrestore(&audio->lock, flags);
++		return alt;
++	}
++
++	ERROR(cdev, "%s:%d Invalid Interface %d!\n",
++	      __func__, __LINE__, intf);
+ 
+ 	return -EINVAL;
+ }
+ 
+ static void f_audio_disable(struct usb_function *f)
+ {
+-	return;
++	struct f_audio *audio = func_to_audio(f);
++	struct usb_ep *out_ep;
++
++	out_ep = f_audio_out_ep_get(audio);
++	if (!out_ep)
++		return;
++
++	f_audio_disable_out_ep_atomic(audio, out_ep);
++	f_audio_out_ep_put(audio);
+ }
+ 
+ /*-------------------------------------------------------------------------*/
+@@ -795,6 +1117,7 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 	return 0;
+ 
+ fail:
++	audio->out_ep = NULL;
+ 	/* Only tear down the ALSA devices if this bind opened them; the */
+ 	if (bound_here) {
+ 		gaudio_cleanup(&audio->card);
+@@ -952,16 +1275,10 @@ static void f_audio_free(struct usb_function *f)
+ {
+ 	struct f_audio *audio = func_to_audio(f);
+ 	struct f_uac1_legacy_opts *opts;
+-	struct f_audio_buf *buf, *tmp;
+-
+-	cancel_work_sync(&audio->playback_work);
+-	list_for_each_entry_safe(buf, tmp, &audio->play_queue, list) {
+-		list_del(&buf->list);
+-		f_audio_buffer_free(buf);
+-	}
+-	if (audio->copy_buf)
+-		f_audio_buffer_free(audio->copy_buf);
+ 
++	f_audio_teardown_out_ep(audio);
++	disable_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	gaudio_cleanup(&audio->card);
+ 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
+ 	kfree(audio);
+@@ -972,6 +1289,11 @@ static void f_audio_free(struct usb_function *f)
+ 
+ static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
++	struct f_audio *audio = func_to_audio(f);
++
++	f_audio_teardown_out_ep(audio);
++	cancel_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	usb_free_all_descriptors(f);
+ }
+ 
+@@ -993,6 +1315,9 @@ static struct usb_function *f_audio_alloc(struct usb_function_instance *fi)
+ 	mutex_unlock(&opts->lock);
+ 	INIT_LIST_HEAD(&audio->play_queue);
+ 	spin_lock_init(&audio->lock);
++	audio->alloc_retry_jiffies = jiffies;
++	atomic_set(&audio->out_ep_users, 0);
++	atomic_set(&audio->out_reqs_live, 0);
+ 
+ 	audio->card.func.bind = f_audio_bind;
+ 	audio->card.func.unbind = f_audio_unbind;
+-- 
+2.43.0
+
+
+
