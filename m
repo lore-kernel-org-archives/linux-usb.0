@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258196;
-	b=PMYio9a+kLQ3AZArZyg6EP8Dhdq+5GCZYEcxoB8T79ZtoUE8bEVmchl3F+FHmQNu4wNB
-	 ADdkBfV23kV3MeKNcuQGyYQ0a9x+G6fXdf4Iyx5wC1CEhmRF7G1dr8zk1h3KM4ArK4ijg
-	 v4Z5xVoFUuKZjHmuLJFdpbeOd0PIxpzo3Yi/h20eEIcQbkgI6N4IO+aUbo2Au8WwHwo2D
-	 68d8bT/XOeq9ZNvLdkQkhNWRUC9Q59V6qLoHx/7jK8+jciCPNw3nAm0nrrY3v2vTAAFEE
-	 qScHowo4Uw2S+l1GzBMqor3XQkMokjP8GCCUfBxW1T6GRQlW2hh5lvGbs9rlQYeJmXQ==
+	t=1797258497;
+	b=MFfc0bpEyi4PIG6BQqieKo0BsYP4K458sBmONxnLDOJ0tj+8laJmi/5O2g3Pm50AzegT
+	 jyFV5Nf7NaAlI9IF8Y/TUkn3Msfj7A9gzscFO9H02ddGLINDcp1A3x9m9hn9UgGdmqwRa
+	 73yZqgvtduuM5IFXp76Nf6R2kXq94Am/eClg3OmphNs1qf81Jt8LOHc9dqPvfA6VWqYnX
+	 oIYnN7m+joeARssCCUpL/kAVBbyviTwnarXw8teqtxVP79rJfzFc0/wqWIJ36GfEq71HH
+	 8eGvuYUCt7wDwL/sgwFFEAf4JSihjA5F+7Strrug85QvqfeLwxR87X1HTpksLDN8AeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258196;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BP8CSZrbYV/+PoHy3Lqa2hrxyn0IaO1Xn22uafcv1PM=;
-	b=nScTRFDNDxfT1RWzXRBLPYuQmAkGIv8uxMW/g3dNuFFWUrt+yFQXl4+WeFJkOTj34W5V
-	 NO5cdl4dwqd4sU0QVNG2VJ4bt3YpGLgcX5NJo6ydMCZ8byOCMfHTlBBbmOg8iA6INjEUI
-	 Gd7OVqPfdxg7uomvRPgN/TwgikK7la51o1nElNSByER2kVULA7wtz6Co1M/HHkFhDWOoU
-	 PdqeDmngK7dk5molBLU5+MMg7CBfeHoXuvNtHbZ3rblFH+t1qLfCjX2f5Y30MCX0L1gOL
-	 wjKKWrzUbSc2rQUaBfRRV+nc59khZF1iVpq8cp1IkvfGBvg/L6qxVgw46BglO2H9MmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258497;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=WPaY4bI9mmVtDL+tH35pQlW6zQBTFrJXGiQPSICmX6E=;
+	b=2Jkh5sMqOfMfGlsrtQiKnIoQO2kwVREIIeT78WgI3BRHqDun70PgOiUvXIDFLGXPS2FT
+	 uOxqupF9yF4XYJwE3pF9HhD03lckeF7pCblzJlz9KBbQ4YKWJaj4vsoFA+eCxHbrq9azD
+	 amH4r/d83tmSqw1Uq3gguKXci3mUb5KfC0gIW2TaGNGjpPPYC7OFvQT68kPqCyxEWp7GK
+	 U8whnA9Cc2oZzLHp88eg+HvzPDhsEFzk26M7q9JN15cv1JGur1K12iKClBKkCBmk1O2eb
+	 gv6WHUaD9tdNXj+3iFUaeGcnmkaNII/s63c6FIdyCVLTOBO823x+l9/TTy8Pe4w+F+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuw7wbC8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vr2764s5;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF6B606A329
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461A5606A327;
+	Mon, 14 Dec 2026 14:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 461A5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuw7wbC8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F501F01563;
-	Mon, 14 Dec 2026 14:23:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258196;
-	bh=BP8CSZrbYV/+PoHy3Lqa2hrxyn0IaO1Xn22uafcv1PM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tuw7wbC8uDRqOkHPugVboFyx1vpLCN5IYm2+IZg8VSNaCXuvlNHgj6TLfOr0mOVlM
-	 jzI1Q/6Mv5mRh2X/6I4L+ZwNcveIfN4CPTfna+ln0n6BFHJ9rpsbRhqi1Kh6a0Emma
-	 M3vrIPIqyQpo+VZ3S+L4ScXQF1e2Tfb3qOvt8/YIYam7RQ7+1RVwvI8vX327NGEgXM
-	 /IxQKVpJRcM+GpqSPX/vRYcVs4juN1Jo4NMZVZ8JEakccAMcy7T/8ApJM4fBBymqsS
-	 DJmWMCaXnZXL36duVdRkqr58vqON/YXwdlhSRQbiPYz4s+hEddt2K89M/7a3urHJ+b
-	 ED2KLgPFABiJA==
-Message-ID: <sashiko-outbox-268688@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y 0/3] usb: usbip: ISO receive fixes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yongjin Lee" <contact@marulee.dev>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261214141038.1276-1-contact@marulee.dev>
-References: <20261214141038.1276-1-contact@marulee.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vr2764s5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797258497; x=1828794497;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=WPaY4bI9mmVtDL+tH35pQlW6zQBTFrJXGiQPSICmX6E=;
+  b=Vr2764s5ELTaXktR+WPrCwWx+OvX/NESj4zzCnHkwx8q0SDMY7jyz3iP
+   rxdS2hfhpcp0LhkrSHwYI0AHAMAjbUY+yqEp9mMuxABlU0qesNeknh2CJ
+   m4OKwjoW4Vp1wZ5msFFbLCoe3eusE0cmpKGX0754vtvOLECsxL8VwJHYM
+   KkDBn7ciTkYmXhAKqTKMM/A64uOCFpCzTH/Q9/loMKpLHUy8aiaEQZ/8z
+   eXCnQNhBllgCLJhWw4JTSajBNXkJdKbO7AcuIy+fTIunM0YCDKzdgCleY
+   8550ZB0Ak1H7hKaQxpW1CRRYaklazTvmRMX311niSuAFmQezhB2stG3CA
+   w==;
+X-CSE-ConnectionGUID: XDu8jQ4sRsq49CAM4zlrRQ==
+X-CSE-MsgGUID: Wju3X36PStW1ZsRnICoCDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6232606"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6232606"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:28:17 -0800
+X-CSE-ConnectionGUID: dvSKveUeSPeeHeSZBm1ITQ==
+X-CSE-MsgGUID: LdhCUKxnR2mxY4HxScreOA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16421469"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 06:28:14 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id BC2059B; Mon, 14 Dec 2026 15:28:13 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:28:13 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Andrei Kuchynski <akuchynski@chromium.org>,
+	"Chia-Lin Kao (AceLan)" <acelan@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Benson Leung <bleung@chromium.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
+	Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: ucsi: Fix deadlock between port
+ unregistration and DP altmode work
+Message-ID: <ax_8_UsjcRtQjQKg@black.igk.intel.com>
+References: <20261211104318.898570-1-acelan@gmail.com>
+ <CAMMMRMfC=eU570b2zofWPNNaE4oFKpyzhH-oX6r2SdBz2mFOPQ@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,16 +87,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:23:16 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMMMRMfC=eU570b2zofWPNNaE4oFKpyzhH-oX6r2SdBz2mFOPQ@mail.gmail.com>
 
-Sashiko has finished reviewing this 3-patch series:
+> > diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> > index cf5d3d2fd17a..ae53c4b0345d 100644
+> > --- a/drivers/usb/typec/ucsi/ucsi.c
+> > +++ b/drivers/usb/typec/ucsi/ucsi.c
+> > @@ -2030,6 +2030,13 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+> >
+> >         if (con->wq) {
+> >                 mutex_lock(&con->lock);
+> > +               /*
+> > +                * Clear the cached connected state so that the
+> > +                * ucsi_con_mutex_lock() callers (e.g. the DP altmode work)
+> > +                * give up instead of spinning while the partner teardown
+> > +                * below waits for them in cancel_work_sync().
+> > +                */
+> > +               clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
+> 
+> I’m not sure we need this block comment here since the commit message and
+> code are already quite clear. Everything else is fine.
 
-- Patches 2 and 3: no issues found.
-- Patch 1 ("usb: usbip: fix integer overflow in usbip_recv_iso()"): 3
-  potential issues (1 Critical, 2 High)
+I agree. Please drop the comment.
 
-A detailed review has been sent as a separate reply to patch 1.
+Thanks,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214141038.1276=
--1-contact@marulee.dev
+-- 
+heikki
