@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244990;
-	b=Kqv8eVEszHIKreI8tMKDArXK0G8kXLFCAdmtgCt0SYVSoEqBy8W5td2/0PDT6ruymJuB
-	 b482Z51QNXOyagxwTnZWbveLBMEkXG5rqTZinpBpMNdGLxN9WRo70e6PJqGA4CcWGVYUk
-	 +C6ipxVNsvsvKPBPLlXEONwiYHN7h8xtrcoCJ+BcdRB1Q98UXrnMNLgUhSOyIBUQ0Z1VZ
-	 ErOv1UlmUO1hyR4LD+9741g+nhXamzlMN4E5Y7NKE4c+kq8a96OJAmB30/C5poNlOw5NE
-	 icrnVwoc5ohEyeN1KI3XbipZiohTsBr9w8m+hvV48X7WUkYdA9pBlUnbGykIEYSjMGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244990;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ijAk9vlEBCbM8ZEz4pbpw+9OxoYaC8VxQ6R4ifAF/b0=;
-	b=sPkCS6O9E7t+tbR0nE3xFKiPMn2QS20vhmMAo1m4gzknrmq268G3Udq67IdlZFkpXWRd
-	 +lOWb9thQ0gk+hlDNaCxb0ebKQd7QXmcCgGnXHjxgGHnvLa5CFBsVHoU7JHWCyGy/XrM7
-	 cVFYrSFGj/9jUPptcgMqct6+q+HArFiytdFMagOS9cG+f7BJtqidRag/b/y5JfI0fNu0B
-	 RnGqJquESXsjkHRZYz3kDjK2UQbbM4F+M7NZS6MMvCtGf3rr8LziEdmg/mHC9yH+kSzJA
-	 OdMyDNKDvsp6YGUkDguwwdbN2MmVN7BKEeH0irw3mBPnKHCGJXeLzko1io6niGzi2jQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1fKXu0J;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797245253;
+	b=GN0A2oPktLlgN7tlIZFR2bG+ZvfT0dUVTbAHnFANo6ksrq6qbC0FEsK9xjasVZ+3z+xh
+	 NpnpcYQOGpWP6rbKoRitKLOOlf4HBkAUzRA/t2Tmnyf8fatn4URJavmqnSZBxdow0v2pz
+	 9XNAXS45ksqdl7WJcveFYFhWgBHmsnP0Ruz2RuHRj3Tm/7AbOzo7tPZ0QmyzjlRs2A6os
+	 1Ysy0kTYXHB+hyj8oH+OKVWojhRExsxneNFpTho6czsmW+/A3pTfajwnFossuaRp4Q7Vf
+	 pgwD6j0WIGqP0Qc8QIaD1O0QAieABzsZxjSORf8+62LEu7dLYWX7DqiTsEpbURpkZFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245253;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=idsDUT9L04SlI+Fh4Zy25t11i0icSM0ZcaMPVEwmVKk=;
+	b=dncUH0gQ4XU4KIBFSU4GDKDj+vAeAiP/zI4zpDZigpTTiyDwSpm1DenXevnYvzLI8aJB
+	 pPEnUHMhy4UFZi3C0croEKcHjqbJT/oPG7n5JQVguSoIFjEmxq4NzznIshdnO1K6On3LT
+	 PMBY8a2DTZ1qIK9eXYIJch9NWgG8oxH+lZSiGWpu1P9LSgLjZQg8eSesLGQ2CGnXfRNj5
+	 iz5YjEont1eIHCYUZpRarJBuyASGl/jF9b2+jzi3ANFkR6xwIwLKHyTWzTIvkoNdPB4s6
+	 I2K/i+kWuou6XbqnT+KbGhrNvweS+HlI5zNQa39pu7t3yJhtFfuYekm4isotVwUhqmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dMvpNgma;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.60
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011060.outbound.protection.outlook.com [40.93.194.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0AE606A33B;
-	Mon, 14 Dec 2026 10:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0AE606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F38606A6B3;
+	Mon, 14 Dec 2026 10:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F38606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1fKXu0J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797244990; x=1828780990;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ijAk9vlEBCbM8ZEz4pbpw+9OxoYaC8VxQ6R4ifAF/b0=;
-  b=i1fKXu0Jo/SYVDFVLgYx21y/ZLKvfL2A1S3PPbqIkRRT1px4w1gnOlbZ
-   3TYRmx5YD6koJ0dvNlVcgiPuukpflvCbLrJWDwTUsc6RXPT02glB142Vt
-   nT1e/3oZjgocYqsZLtb0xshjDd1T2ur56b9hn8ceaChmiX+d3NFGlsSc4
-   jcExwmqmZ3OI9FDmFpnIU1DEyJnIwnDLh5VFIJ/GGqOJfqcD3anLt/Y6H
-   EYWjosjeUhZHPYom7JFO7czxI1CT8ly7qEos2wv6eYz2b0rW8wXKAn3hh
-   2+Fkw4enJaB8j1i314kd4mkitdoELnSWB2fjoN5Gf0hrS8bXkWEmXpDbV
-   A==;
-X-CSE-ConnectionGUID: 2ei9HRsdQDWWSmb4LrX0mQ==
-X-CSE-MsgGUID: qnxKNNXLRRurWcTwVw8NEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6256412"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6256412"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:43:06 -0800
-X-CSE-ConnectionGUID: skpitJdRTNObw3gV02g37g==
-X-CSE-MsgGUID: /bkNqmG/RW+kwY+Br1iWFQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18247243"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 02:43:05 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id A4F9E9B; Mon, 14 Dec 2026 11:43:03 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:43:03 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Matti Paksula <matti.paksula@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: clamp returned message length to
- buffer size
-Message-ID: <ax_IN3a8rwffYnWP@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dMvpNgma
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yRkfvmKBeTX4glORdGLGFjVKEW7L+e5rgu1yVK2HIHWBhtrQHGDo1CwCNtLl8OnwHlkHGAGmyssftVGPB4eQ5Nd4MdxThMKLJPHYJkE8W+NnlStsTUkqA8H+wshhkNWmhVRHg0XSUhC5UFlLboSuEA0bjBAi1Z25BKEkMV/NFPBM2o0jilpwEzx5MkHHaLTtlr6micblTFvj7EBJpgU0j2cyNT3SQBUVy8LaDj8tNMR21kQO21YwYM6GGjBtrb11BN/n2oSq+E6ne/EeYrseIfMB80vx5Vj92lq2bjndYiCk9Hji9BsIGhko6anAcxCbpHN6ZWte2xp7vGnqjmhkng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=idsDUT9L04SlI+Fh4Zy25t11i0icSM0ZcaMPVEwmVKk=;
+ b=vFFoucOsxUyPFxxaOwOOD1+xCUKsVu/gWQGxgALlOHK0NDjz0ophCdeH746h0v1mDXZNks5NbCVWp0ZiDBEOnBhwwn7y+BLnx0iO2oa/Yxj+4/fPGKaPlMJ7n17bscRk8JGQTi/k8ToBqL0u25iNDZ4d0bkVDN4lLkalpjkXqv8rdrO1xmfH1Y9zYgJGYGB2ZVfZIZBcl2YPcsRjklONYMDANdWgMDKEDxNAuSP5EEq5mX69DN0NszitRz/u5+5s6cjmpGqWtBMOGMB3hDmpgi6gi7QgBKjy5MERpKv2ohI6Yequ7ZKY76SXIO02widb9UUQ80nFHHBgWzTB8ahjGQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=idsDUT9L04SlI+Fh4Zy25t11i0icSM0ZcaMPVEwmVKk=;
+ b=dMvpNgmaI8KtoJwWTdLbCmY9i9XDHAD3E8iurAfucaSH2kCT1ruFnP56exxR6L9ERCoNOqd26U0+onG+P1KLb2uvUIMc7YU74DPlOFom+x1XvNUpLeYAXvN9BCKN7bX6oM1J82A0M6+h80/vrMfkLJCZihsIywSUt8Ik1kYwXQ0=
+Received: from CH0P223CA0020.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::10)
+ by BY5PR12MB4260.namprd12.prod.outlook.com (2603:10b6:a03:206::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Mon, 14 Dec
+ 2026 10:47:25 +0000
+Received: from BL2PEPF000352D5.namprd02.prod.outlook.com
+ (2603:10b6:610:116:cafe::40) by CH0P223CA0020.outlook.office365.com
+ (2603:10b6:610:116::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 10:47:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BL2PEPF000352D5.mail.protection.outlook.com (10.167.254.4) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 10:47:25 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
+ 2026 04:47:22 -0600
+From: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+To: <andreas.noever@gmail.com>, <westeri@kernel.org>, <YehezkelShB@gmail.com>
+CC: <Sanath.S@amd.com>, <mario.limonciello@amd.com>,
+	<linux-usb@vger.kernel.org>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	<stable@vger.kernel.org>, Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v2 1/4] thunderbolt: Fix HopID leak in tb_path_alloc() error path
+Date: Mon, 14 Dec 2026 16:16:30 +0530
+Message-ID: <20261214104633.2490836-2-Basavaraj.Natikar@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
+References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -81,114 +107,100 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206100349.15-1-matti.paksula@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352D5:EE_|BY5PR12MB4260:EE_
+X-MS-Office365-Filtering-Correlation-Id: a896b2fa-b6e5-470c-0e32-08df59cfa3ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|23010399003|82310400026|376014|18002099003|22082099003|261028144727099003|10067099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003|261009223027099003|261102123227099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	z8bfaBeh4TG9rFeUElN9r1JddC+bI6tQEy9kOc3Qmtk/bTGbHDWfVp1LpTUkiaiUbMaHVC2SbTH2DniSWqZ1j+g5+d+nLLygXwFM6Wt/hbIVgCIlDucgt5u3wfLTcm15heQWckdan4H8ydMEuc09XIk3E+GIWyxGUijBuDgxR3uFGgvAV4bZ8bs/UWHG3Avebzb/lP4bmrt6AStnX8bCbbveOw9vsVD+oxxagnAddQCGsj22KNLURK1bITsfD/LORoKiIWTLP4znNMm0u1C2FniA43susg7S37xXkIzs7I6HcD6W7vdNyD1hO3oSfxfLp5Ild95vQ9NhTP/2MUJO5atnpSd+XLainbF/Sfg2Mbyb2VwXjm+IRIgOvGf/5yTLs7OT2nk91bfQiSzsVi5Op7DLX+y2wSJZ4qThw5hh8/La/TwqRcL8sHg97nq0ISSzlZRclZaZRKAPTueOIb38iM65pVDyr76qOUaszPgMM0FLVZxy30cV11bMi3WxeEaoXi389Q3GQiDVUtEBQpqB+9L+wqwwhbJjeV5B+eYM1Otz6f5rEd+LDfeGHtueLu8MNM2qT6L+XzI5lwEgTOXbYWlE0+rouCFrwjGUxWARXQ8E1y+DlrEoaHH/Lrfy4bZCMmHnHW8gGwSqjzZlXt2zEnriUHZHJE9MGH9Pv18B6H41kpJVyHPB0Dg3mqua+GiWMcaFxP+z4BXU1qWE2XLMKw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(18002099003)(22082099003)(261028144727099003)(10067099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261009223027099003)(261102123227099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	yiyV6+mcBES6p3e+oWwVt16vXEZ9kKT/yId3f1W/gBH9cJmYpT8g9cXhCAzK3PjIPOFB7SqQFVZNiJZjFi5C2TSuaq/gMUE+1ZPvFAsxCnTtE7xn8J4qfkEaTjOIPN3qLIPfjID9w1vWhi/HDIdYoOLM35+EeMzBsiIRPMqW6Ut9GcsQRCPZqmM/i1eAc4aINhgq0tBqTWHET0oO+UAqL5yDmS82jLl0FraBNLxoW25nwwLzHB4BIPQ+nhJ9z7+JkLpdvG0rIgFrTP5TJ8s348yoo0H6V6WsIBEpTtrH4oSMWW9/5x9lkBb+JXrAS4lpzJAaVMtDO0S3bXylvFqumEBKjZT+TSRr31T0+Q1HLXvQzibnl/GvQKjUw8mBJc6kza6zWl/nn7Tr20Gi6xrUmRN/fNDq25JN5Zje3hwdzIJH7gZcThrcFy00QwYFHtir
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 10:47:25.2577
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a896b2fa-b6e5-470c-0e32-08df59cfa3ea
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL2PEPF000352D5.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4260
 
-Hi,
+tb_path_alloc() allocates the input HopID of a hop first and stores it
+to path->hops[] only after the output HopID of the same hop has been
+allocated too. If that fails tb_path_free() does not know about the
+input HopID so it is leaked along with the router reference taken for
+it.
 
-I'm sorry to keep you waiting.
+This can happen when DPRX negotiation of a DisplayPort tunnel fails and
+tb_dp_resource_unavailable() pairs the DP OUT with another DP IN while
+the existing tunnel still has the HopIDs of the DP OUT reserved. After
+that the leaked HopID of the lane adapter is the one the host router
+picks for the next path over the same link, so creating a second
+DisplayPort tunnel to that router always fails:
 
-On Sun, Dec 06, 2026 at 10:03:49AM +0000, Matti Paksula wrote:
-> ucsi_sync_control_common() only copies at most `size` bytes from
-> MESSAGE_IN into `data`, yet ucsi_run_command() returned
-> UCSI_CCI_LENGTH(*cci) unclamped.
-> 
-> If a PPM reports a CCI length larger than the caller's buffer `size`,
-> callers that derive element counts from the return value can read past
-> the end of their buffers. On a Lenovo ThinkPad X1 Carbon Gen 14 (UCSI
-> 2.x/3.x PPM), the first UCSI_GET_PDOS call in ucsi_get_pdos() requests
-> UCSI_MAX_PDOS (4) PDOs into a 16-byte slice of con->src_pdos[7], yet
-> firmware reports UCSI_CCI_LENGTH(*cci) == 24 (6 PDOs). Because the
-> unclamped return value gives num_pdos = 6 (which is >= UCSI_MAX_PDOS),
-> the second call fetches the remaining 2 PDOs and ucsi_get_pdos()
-> returns 8, setting con->num_pdos = 8 and triggering out-of-bounds reads
-> in ucsi_psy_get_voltage_max() and ucsi_psy_get_current_max():
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
->   index 7 is out of range for type 'u32 [7]'
->   Hardware name: LENOVO 21V7CTO1WW/21V7CTO1WW, BIOS N4OET56W (1.19 ) 11/11/2026
->   Call Trace:
->    ucsi_psy_get_prop+0x4d4/0x510 [typec_ucsi]
->    power_supply_format_property+0x102/0x3c0
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:188:23
->   index 7 is out of range for type 'u32 [7]'
-> 
-> The same unclamped return value also affects ucsi_register_altmodes(),
-> which iterates up to `len / sizeof(alt[0])` over `alt[2]`.
-> 
-> Clamp the length returned by ucsi_run_command() to `size` whenever a
-> destination buffer `data` was supplied, so callers never observe more
-> bytes than were actually copied into `data`. Also guard `index <=
-> con->num_pdos` in ucsi_psy_get_voltage_now() so an RDO object position
-> beyond the stored PDOs (both during port registration before
-> ucsi_get_src_pdos() has populated con->src_pdos, and for EPR object
-> positions > 7) cannot index past valid entries in `con->src_pdos`.
+  thunderbolt 0000:c6:00.2: 0:6 <-> 2:10 (DP): not active, tearing down
+  thunderbolt 0000:c6:00.2: 2:10: could not allocate DP tunnel
+  ...
+  thunderbolt 0000:c6:00.2: 2:11: DP OUT resource available after hotplug
+  thunderbolt 0000:c6:00.2: 2:11: could not allocate DP tunnel
 
-That explanation is a bit odd, but I think I got the message. You
-want to make sure that ucsi_run_command() return size is limited to
-the buffer size, right?
+Commit 9e291fb1ad0d ("thunderbolt: Delay re-pairing DP IN/OUT if DPRX
+negotiation fails") avoids the failing allocation in this particular
+case but the leak is still there for any caller that asks for a HopID
+that is in use.
 
-Since this is a workaround for a FW issue, there should be a check and
-a print in the code. If the size is less than the actual buffer length
-then print a warning, or at least use dev_dbg..
+Fix this by filling in the input side of the hop right after its HopID
+has been allocated so that tb_path_free() releases it.
 
-I must ask that you improve the commit message. If you use LLMs, then
-just ask them to summarize that explanation. Tell them to avoid words
-like "clamp", and don't allow them to list anything. The subject line
-seems to be tricky for even the latest LLMs. Make sure the subject has
-the function that is being modified, and it should become fairly
-clear even when generated.
+Fixes: 8c7acaaf020f ("thunderbolt: Extend tunnel creation to more than 2 adjacent switches")
+Cc: stable@vger.kernel.org
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Co-developed-by: Sanath S <Sanath.S@amd.com>
+Signed-off-by: Sanath S <Sanath.S@amd.com>
+Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com> 
+---
+ drivers/thunderbolt/path.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Or, just use your own words. :)
-
-Thanks,
-
-> Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead of just the first 4")
-> Fixes: 992a60ed0d5e ("usb: typec: ucsi: register with power_supply class")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
-> ---
->  drivers/usb/typec/ucsi/psy.c  | 2 +-
->  drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
->  2 files changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/psy.c b/drivers/usb/typec/ucsi/psy.c
-> index c8ebab8ba..bd4c33cf9 100644
-> --- a/drivers/usb/typec/ucsi/psy.c
-> +++ b/drivers/usb/typec/ucsi/psy.c
-> @@ -149,7 +149,7 @@ static int ucsi_psy_get_voltage_now(struct ucsi_connector *con,
->  	switch (UCSI_CONSTAT(con, PWR_OPMODE)) {
->  	case UCSI_CONSTAT_PWR_OPMODE_PD:
->  		index = rdo_index(con->rdo);
-> -		if (index > 0) {
-> +		if (index > 0 && index <= con->num_pdos) {
->  			pdo = con->src_pdos[index - 1];
->  			val->intval = pdo_fixed_voltage(pdo) * 1000;
->  		} else {
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216..04af3d786 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -163,7 +163,13 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
->  	if (ret)
->  		return ret;
->  
-> -	return err ?: UCSI_CCI_LENGTH(*cci);
-> +	if (err)
-> +		return err;
-> +
-> +	if (data)
-> +		return min_t(size_t, UCSI_CCI_LENGTH(*cci), size);
-> +
-> +	return UCSI_CCI_LENGTH(*cci);
->  }
->  
->  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
-> -- 
-> 2.56.1
-> 
-
+diff --git a/drivers/thunderbolt/path.c b/drivers/thunderbolt/path.c
+index 89d3046498ce..c795597ec8a2 100644
+--- a/drivers/thunderbolt/path.c
++++ b/drivers/thunderbolt/path.c
+@@ -276,6 +276,11 @@ struct tb_path *tb_path_alloc(struct tb *tb, struct tb_port *src, int src_hopid,
+ 			goto err;
+ 		in_hopid = ret;
+ 
++		/* Record it now so that tb_path_free() releases it on error */
++		path->hops[i].in_hop_index = in_hopid;
++		path->hops[i].in_port = in_port;
++		path->hops[i].in_counter_index = -1;
++
+ 		out_port = tb_next_port_on_path(src, dst, in_port);
+ 		if (!out_port)
+ 			goto err;
+@@ -312,9 +317,6 @@ struct tb_path *tb_path_alloc(struct tb *tb, struct tb_port *src, int src_hopid,
+ 			goto err;
+ 		out_hopid = ret;
+ 
+-		path->hops[i].in_hop_index = in_hopid;
+-		path->hops[i].in_port = in_port;
+-		path->hops[i].in_counter_index = -1;
+ 		path->hops[i].out_port = out_port;
+ 		path->hops[i].next_hop_index = out_hopid;
+ 
 -- 
-heikki
+2.34.1
+
