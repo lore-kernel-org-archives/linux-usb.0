@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248001;
-	b=IG/rqPM48QF1ODcXejUbAmyuH2m56aya5zH81QO+oFOkPlCr5C7JsVUEprEp9ahN1gD4
-	 Vj7pZMNQn/7o7PLHszWaBFKBMVTn8Te3+LWmWHTHsjLWs0Tngvh1/XXJ4dLbrHzl5YGk4
-	 hb7xS+QZ3kgZFdtErce9dsU0f5+jP+3QmF7MbSdG/q1yM+5GIv+hGftkUSpDoxcPJ/rDG
-	 Accyxtq25hYyjZc3ugwGdUSy9KKzACGao/RHJSm6tWjmLsPNCKUjUqQvCWycw/h0JtKY+
-	 4tS+p1JA8BOpr0yhTLnU5ZWMeWvofyV51a6K8UHX5GgIDf0JS7EOOBbTEbU/UEDznJA==
+	t=1797248175;
+	b=Phxjl98x/sV7RYI/nF19IzNgNDUEl+OM+2OHJnepaXbex/zJs0KdhQmBorQi076qLqlk
+	 63L69+SbOjkgucWqrt5d/CnFBnNwuTAyUqN7NJu7rwmZx+1jgZmtcCfz+fLmQq/BKQ6Oi
+	 We4AqYO41p3RLXSmkY0fus8kO6RNkSo629zIV6CdPVmOF3+8ZKUFwze9pliPIBgdsjTVK
+	 50K6WdKaSUhH88wOssf+pmtgVnKWZdcUmefmSdoCoEaPOEqLV7DbidNFheFydvCPyPtmK
+	 pobtJ82dbKRSNNeddCW4ENQJVa4vifPWNCbGWM9biLK4D1LctspfWCdOdRydCClaXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=0dQ5XaM2WwdK+L9eJFyfHRMkreKcBsgHBl2vaEJWGGo=;
-	b=Ayy/scBdh1XmcQZJLoXxgPrY9nvA+qC4ECuyNJHozTJDtgb+3mFU0S13/Kk2K5aLwgRQ
-	 8DDlS2Gq9KCebeR85pS25W3ca5o+E0Sf1Na8+RJcbQ70GwY1rGHdA5g1+rubwvOBpjxy0
-	 Udu/uR0OpaMlJ7TDI5AZeLBWSXgh0qVZgZnO3VvmOrV3S6CLeuARv6OxVzVD1UpReX5PA
-	 wYSpA4j7mWgFWi3j3O5artgllhxgdLQqaTdOhj3ueT6ZLwpL1+x+sNHljixaMAZ9wHnTU
-	 j5DfpbyeMrx6sHmdI5doupVpy3fjMDeIwE5cGKfpnbcTpnLPcnolVNKOQbmQGZsHLFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248175;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	b=gck9aNtKSzKyq55mmGgNUsH/XmsucOvifbKYsVqeThHZHeKG406wGaRnXgbRoK7oiaCa
+	 oe3kfWwjj/w9EFuspEI2LSHZ1kzwxoVi8j3I4uSRdmAIdnMBtf4tEbDTbQ26bGKldA4pk
+	 VfIZX4pFicmvVt03o8KHwlLQ365rBPUSPxORhT8OoLH/3L21H07dULoKUx0f5fk0Uc2YL
+	 TAZu3U7X18bYZOiblcrNS7msEtbfYA4rhLk3N4c0T6/PMEgQ+cF+JkEsnqFB1F3rGWRhN
+	 mYvZ6KXdyd9CuZZCpO8DUnEN5eVKiCM6Ot3TDcWRq+SrNIRPFYqNXqVhk9OyJs+YmaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=c7SCQMxx;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBEC606A697
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 11:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBEC606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD05D606A68C;
+	Mon, 14 Dec 2026 11:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=c7SCQMxx
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491971ac844so2553144f8f.2
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 03:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797247992; x=1797852792; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0dQ5XaM2WwdK+L9eJFyfHRMkreKcBsgHBl2vaEJWGGo=;
-        b=c7SCQMxxlycqn6YW+hCAW6yDaLNgODEn+mXTDFrKGIdFMn0+0YcVDKFOJHNAO6qywn
-         yfFDsueJKi3zBKyezw9amahYyAwrVR1NeoAhlHOQzAqxSTCYpjbxJN2HW77zdJvvRkWW
-         K2sfPJv7zatK7yv6sAL5u1sRMJBWolpRPUNc8apaDbghehRKXiQjFquEOFhNdDQrTQoA
-         H5PVmNmKNaqGH+/yd9QiJhx7ToNaYUZ6teANsAeriZqX4ExIznwELvXa+etABI3lbfOr
-         7AdEWAQjobllUxQiOJZee4T3+/efamz9M2MAFll4J0/bK8Vu9WOJNcP1U5bXcsUqdU4H
-         OQxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247992; x=1797852792;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0dQ5XaM2WwdK+L9eJFyfHRMkreKcBsgHBl2vaEJWGGo=;
-        b=GIODGFUdTsxU6VUoJNzPWqayXc8zo2WCHaxAMTcn+340kXqD0B2pfu/z5v0si7U1d0
-         g8IejtAceJSsVs5re+utG5zUV9a5fIOVapgoA9XFTXr+UJZUlDaroyquIB01oIj+R71O
-         oymK7Tn7VF7iNXjuPIUcfrLsCvPraQAMxXl0rQBw1CxsgsEDXKv+9j5N/9o8FaHnlpfC
-         dhqwtqDTMrc0VCShSwZe6452FNIfVjwSt9oaCrZPsEJfyHNXQgDQk2pgehhh5L/P3QCJ
-         ESCTbzUiGFIA4JvaQHlqo8RCybhipfgnPU+OYdulX0wcErhgXYgaxOA4FO6jyjCRwqkV
-         zVKA==
-X-Gm-Message-State: AB4q+uGJZogtQsuxyhuxTOH4W3xHg//DRaiukIAz7WI4w4ogzZcWoG59
-	E3CSjsXORz30i0XCCkdFrHbD/diUjnlnkqrv0G6Td7MeVCaZg428zz0eGKbXErjdkMU=
-X-Gm-Gg: AZFdTZdHIXZ5kltCrbgVgK7JFoZUF0wxXEXsS6tk6jNqSZmlAxnfdzot+jWNRpY+3vR
-	PtuaSqG1ExYT66aBUWnf00RvlK+0DEW4fPi9+IMzTAQPLawixULw7WGXPODKgUwV5r83xujQO8T
-	NwvCUpF5YXlxuVE2ieNjnBkV7f51I2IPpAThEYwvKR3DimFfbMbXRIh0/pwB31hOxJCsRtJvf5o
-	yL8nOT6O1oBVZBRyZL70koT0CuZpu0AmrrfLZhFEzRfZ8h7IIzI0YS2wNyvRVU+kULjtSDjTWTb
-	IQg1KzHPldr6HPAPAFXOcJ8jQWecbcdCm/qYBxbBIrPTIsTLDZsyBWKwDBl0AHP9HQRDfeMelp0
-	5SJ9J/E35tF+gUlpy3iMa9FOu8B2qPaOTzI4Dz6XlhrMQqZen513CTX7ohcjJe3GPwyuXHQwdWz
-	XZEzKNF3xQQEJoNP88A0FFKw9+QU0zW3IMKv2h2/3IwCUlVenss+DqEPImIti3IRa7TlZcEtiUu
-	D37s73j+vqVrn1r7A4XBYuzi6e4p+SAT24C6Jf2lVysIlRsMBkNMCS1ZN2xrlKmvKwbwaIVISTc
-	LIy92Ocw+iQeqfs7WPokwd1iKHjlQZ+nfILaaHnP0lu+GjpnImutI3C0K/q+Y9huthzYxqEYWA3
-	S/UTyJxbkqbYUs0VNHcytNsKvfMEHwOWd
-X-Received: by 2002:a05:6000:40e1:b0:48e:3ebc:d242 with SMTP id ffacd0b85a97d-4e55a7d95cfmr9792786f8f.37.1797247992057;
-        Mon, 14 Dec 2026 03:33:12 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm8832981f8f.13.2026.12.14.03.33.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:33:11 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 14 Dec 2026 15:33:02 +0400
-Subject: [PATCH 1/2] usb: typec: hd3ss3220: Use the interrupt trigger from
- firmware
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032531F00936;
+	Mon, 14 Dec 2026 11:36:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248175;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	h=From:To:Cc:Subject:Date;
+	b=TmaE1CaQZAL3NVV9IDCH2NvLnCYZBvH3FJgByC8xktWMtX4j1c1t1v3A4cEdyx1Xk
+	 NaoeuuNPxFQNWzISg3Kf+B3XERUhe96bdM5iqS9OGudoUDatjLyX+roQBx+LV1o1TA
+	 m8qW2y0n/opIRE+bL8hEKil54FR7K1vairXJs4lkxhysQJrHw7yxVYXS7nHolGDg3O
+	 HKiVVb8xzK04GRdUxaERVV/io9Z1lcIBiWC40mIQeR4tJhUUMCT7WIwBeKa+4RfBw8
+	 3o4nEbHbQKXAkfQfltfub36svV2F/fw2BlTwd0BuFdlw1GgD2pqr40iXnyTfrOIWPQ
+	 GzfWEiz0AAX6Q==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
+Date: Mon, 14 Dec 2026 12:36:10 +0100
+Message-ID: <20261214113611.15066-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,66 +58,86 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
-References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
-In-Reply-To: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Biju Das <biju.das@bp.renesas.com>
-Cc: linux-usb@vger.kernel.org, Alexey Charkov <alchark@flipper.net>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1844; i=alchark@flipper.net;
- h=from:subject:message-id; bh=wYT/HTL2OZKHIZfIOsqlyDbueQ1MhlcdP70YLoi1h9k=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTLX/7O/tGTeUdxnpZjuWRU/dxc5eXnf5dOP7/x4JLDu
- dNN9vFndExkYRDjYrAUU2SZ+22J7VQjvlm7PDy+wsxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkY6xjpGDFycAjDVu3IYGRYvZulOeGh8xf/X2fNrQrU5OKecKQqvO8foc+KVzU6vs2cZ/kpvK9g
- hx58W6P1nm9/roBPOGa/ZPpmcalugYN6vP6l/Dg8A
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Transfer-Encoding: 8bit
 
-The HD3SS3220 holds INT_N low until software clears INTERRUPT_STATUS, and
-seven of the eight device trees that wire up its interrupt describe it as
-level-low, but the driver requests a falling edge regardless.
+The port power GPIO is routed to the USB port power signal by
+GPIO_BIT_CFG[OUTPUT_SEL], bits 20:16. The cvmx_gpio_bit_cfgx union
+places output_sel at bits 21:17, so the driver programs the wrong
+field. On a CN70xx board the GPIO stays low, VBUS never turns on and
+no device is ever detected on the port.
 
-Behind a PCAL6416A I/O expander, an event that comes shortly after the
-handler has cleared the previous one gets lost: INT_N rises at the clear
-and falls again before the expander next reads its inputs, and the
-expander reports both changes as one interrupt carrying the latched
-rise. Nothing clears the new event, so INT_N stays low, and the port
-misses that attach or detach, and every later one, until something else
-makes the expander read its inputs again. On a Flipper One with a
-partner switching its Rd on and off, this happened 9 times in 2800 attach
-and detach cycles, and never with the trigger from the device tree.
+Program the field through an explicit mask instead.
 
-Request the interrupt without a trigger type, so that the one from
-firmware applies. lemans-evk, the one that asks for a falling edge,
-keeps it.
-
-Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+Fixes: 93e502b3c2d4 ("MIPS: OCTEON: Platform support for OCTEON III USB controller")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/usb/typec/hd3ss3220.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/usb/dwc3/dwc3-octeon.c | 37 ++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
-index bdd4eaeca753..f8204b4a9c0b 100644
---- a/drivers/usb/typec/hd3ss3220.c
-+++ b/drivers/usb/typec/hd3ss3220.c
-@@ -530,8 +530,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+diff --git a/drivers/usb/dwc3/dwc3-octeon.c b/drivers/usb/dwc3/dwc3-octeon.c
+index 0c221429f94e..6d5aa0c38818 100644
+--- a/drivers/usb/dwc3/dwc3-octeon.c
++++ b/drivers/usb/dwc3/dwc3-octeon.c
+@@ -187,6 +187,14 @@
+ #define USBDRD_UCTL_ECC				0xf0
+ #define USBDRD_UCTL_SPARE1			0xf8
  
- 	if (client->irq > 0) {
- 		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
--					hd3ss3220_irq_handler,
--					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-+					hd3ss3220_irq_handler, IRQF_ONESHOT,
- 					"hd3ss3220", &client->dev);
- 		if (ret)
- 			goto err_unreg_port;
++/*
++ * GPIO Bit Configuration Registers
++ */
++/* Output select */
++# define GPIO_BIT_CFG_OUTPUT_SEL		GENMASK_ULL(20, 16)
++/* Output enable */
++# define GPIO_BIT_CFG_TX_OE			BIT_ULL(0)
++
+ struct dwc3_octeon {
+ 	struct device *dev;
+ 	void __iomem *base;
+@@ -208,25 +216,28 @@ static inline void dwc3_octeon_writeq(void __iomem *base, uint64_t val)
+ 
+ static void dwc3_octeon_config_gpio(int index, int gpio)
+ {
+-	union cvmx_gpio_bit_cfgx gpio_bit;
++	u64 gpio_bit;
+ 
+ 	if ((OCTEON_IS_MODEL(OCTEON_CN73XX) ||
+ 	    OCTEON_IS_MODEL(OCTEON_CNF75XX))
+ 	    && gpio <= 31) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x15);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x15);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else if (gpio <= 15) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit);
+ 	}
+ }
+ #else
 
+base-commit: 31c91301ab1b102861bc7e7ee422d88fa246b483
 -- 
-2.56.1
+2.47.3
 
