@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288888;
-	b=4S/+uIbJFFAGvDZj52v9AeuqNKfaPzNMECjGP74RswD7KUhYLCWtSXrmA27g+mDgg04l
-	 f5GKk9O8TSbE+LKQBbnFQuYODZ1O2692ISGX0PtIHOxlvIrYctR7GkdRAvY4UoSIAsYhL
-	 RawT/A+Q0uhfl1qyeNISUBT+f51qTaBpTyd0XN3YflwrkOuf2/o7jKYdJDy3kegycH5gZ
-	 AVLl7m+BAttkJ95woWYlp41amlJQFZP/lKVPw09zQIkpjbZpybgJvfoC+cYRxK2ypG0KC
-	 YxMHws9PS7E7YquF1CkO3V0q940vVeaVz5n+5uFcZ9qNAYfKS84VZl7OU8ObkMilUGQ==
+	t=1797290619;
+	b=QDQagEV1uK2Q/5x+3IfcmgYEZgAcGr3bvRL/C8+44FXYn/x5Alv7dSfpZ0o/U47Ihrx0
+	 3gbMCI65BM1PUuJln4DaWORAS/B7ZnODHrxuvuGf7VE51UWxQQ2s7ANe46HwHilOsLGhA
+	 WAglh9HztMzQnwmWMskKcZMhL2keXhbHJNYfh6j8mX/DnZu7Oz4s9+gSPLlRFf0r65vVC
+	 KUxn7Xt7hpOb+9vlhu2UTUq/EXyFIIY9kVBbsOnl3givnhbfeEtCm9uAFeR21yTRufQf/
+	 ui5mU6U0KQqz1Rs4kBytG7zXpY2BeU1Ia98KIKJyZjq7p454PUgmgD5MMN3pYE5qiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288888;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=O4so+aDRkKBI4nwVTWgWZik/noUrt2jD1deYeAwPqBk=;
-	b=KDNIPsqkpitSDYLz7sbe6D/VG0pTzBRzsVr+ldFe1+7FZv4SrJP4Kegq8iOw1JREIjII
-	 dqvgvxMbfbTfJgvmT/9+UaKAfuiAQmSM3MGyfY3ef4Cuay2QHk6ojdopKh0p+UDIgInwU
-	 RdEky80apfKKDuXNlagynVJWI6UNBZzyFx3Mc8gqegou3gSW/0zBktRiQ0gp+YrCEB5dI
-	 Xvdtb/uxqXfpxtbYwVNL2JWhCXnnZVEP8gQtUWvCQoIh2Q4tcoYlYZeCCRcwNQsuS+mIX
-	 AbzFmEoyJFSi+nkeW9G+qD1jFX/WEZtrnrBswfmTExsiCNFyiHLv6gqx9HuCKfH9ikA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290619;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/YvmxWKW7dkzC3lCdn0kXhyyRyAu3ZRA8ZKc/ikwHG0=;
+	b=ai7bqil51Dcm1vZPniw8JDdSyKCUMvPYsdM+u3/LVyBtXRt55y/XSh9YG85eKMQ+WneR
+	 2uN2xVgZUUo6X4W4xUMtEyiF2MdFAvuizGnlAOaJQdIRSODA3scMZF8DKvpXm6Mn4TdHR
+	 AQPjIsVP/50ISHqh8E7xVgpcqbNW77m+QkSIfE+aHHLTFk5hvuIgLPE+HQa9+LioDO7OC
+	 u7MWzk3q2sEJ/iUvPdbADn0+pTqLZape1QkWrilha3AwQFL+mqe5kCnoVESArFuW8+qDI
+	 h49VqbvnnSSfTWslLYtAWHiO41LJOeI3ZVlOGX49oV3ckJS4CGwE1EY4XyR+T29Ah6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo5mGNbD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=zmDHbgjN;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19243606A31D
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 22:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84F7606A31D;
+	Mon, 14 Dec 2026 23:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo5mGNbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963BA1F00936;
-	Mon, 14 Dec 2026 22:54:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288887;
-	bh=O4so+aDRkKBI4nwVTWgWZik/noUrt2jD1deYeAwPqBk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fo5mGNbDlHUgfUWgT7eoqljZ0s2LXLUYaAa/1N/HTkb/wyVwguBK+gEx3Hb/PIbq9
-	 9Qn+J/SYXfb3ncZN48OlQSvLkeFERywEN/Umot1Hcq/hpoesFgGANXe7/+0Vrpbl63
-	 yumY0VxUasPSh2NO/xG5OmuBmDPeIZT459/Urqv71WSafXGQRx8qVcch2iHbQMcTvP
-	 iuoePTgg/59nQNfiR1YH4+HmI7uMQGEq0zRaLkjm1s+219IFFuSsXZ26PY03ZWA/TM
-	 dM4l0f/PHd7b8yQeGhd3ONvJ7uu7jSIgchcNpAWvdWsbm+AVG4aR0jNQdpmxpjESob
-	 8elUnZIqJUyiw==
-Message-ID: <sashiko-outbox-269588@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/2] usb: chipidea: udc: fix enqueue error cleanup
- and deduplicate TD freeing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Elkin Cruz" <elkin@google.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261214224159.2498481-1-elkin@google.com>
-References: <20261214224159.2498481-1-elkin@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=zmDHbgjN
+Received: from email.seznam.cz
+	by smtpc-mxd-6df5d499bc-tblkt
+	(smtpc-mxd-6df5d499bc-tblkt [2a02:598:96:8a00::1200:70f])
+	id 756f7fc9c5194d9973784f94;
+	Tue, 15 Dec 2026 00:23:15 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1797290595; bh=/YvmxWKW7dkzC3lCdn0kXhyyRyAu3ZRA8ZKc/ikwHG0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=zmDHbgjN+k5xyLl6VNrSNG2oluHcmB9S1MbAWFfveiq3WW0KqbPw7/XqmlN+78g9i
+	 q2XYmwtYWadgYYUXlSGFIKdLPeUz6w/WskpJqvAagyS04wta61So1jTRB7zclZX/ap
+	 vxPBr2BsMxI7QDOlI1qVkkS40EL03mJetZYdfyr8OUrI9Z4n043iM5T6pmH2XpucJy
+	 HVGljPC5zgAyRfzGtOgWDjEkj8jRFfbR4/dYgYS11yGutDSTZfanJ4dMVyDJG9GMA1
+	 BiQBECzmhGoALQlUlZOftRDLbQ5KbQhqScTaVxTZGQwusKeEJKWhrYFouGG1Xs297c
+	 tY5ei9Foo7qvg==
+Received: from NETHERITE-LOPATA ([5.104.23.254])
+	by smtpd-relay-d844dc688-5c2qd (szn-email-smtpd/2.1.8) with ESMTPA
+	id 5fd1faee-28f6-4265-a0ba-815503342e4c;
+	Tue, 15 Dec 2026 00:23:09 +0100
+From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Michal Pecio <michal.pecio@gmail.com>,
+	Nikhil Solanke <nikhilsolanke5@gmail.com>,
+	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-usb@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/2] USB: core: add USB_QUIRK_STRINGS_BEFORE_CONFIG
+Date: Tue, 15 Dec 2026 00:22:50 +0100
+Message-ID: <20261214232253.2490066-1-tomas.prochazka1884@seznam.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <f9c4c1a5-a43e-43e5-a03d-fe6d73ed9c85@rowland.harvard.edu>
+References: <f9c4c1a5-a43e-43e5-a03d-fe6d73ed9c85@rowland.harvard.edu>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,10 +78,18 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:54:47 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On Sun, Dec 13, 2026 at 09:12 PM -0500, Alan Stern wrote:
+> Instead of adding a new quirk flag, would it be better simply to read
+> the strings first always, for all devices?  Would this have a bad effect
+> on any devices?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214224159.2498=
-481-1-elkin@google.com
+That's something I considered, but I ultimately went for the quirk,
+which seemed like the safer option. I don't know of any concrete reason
+why reading the strings first for all devices would break anything, but
+I'm not a USB expert. I'm happy to send a v2 without the quirk if
+requested.
+
+Tomáš
