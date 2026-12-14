@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278535;
-	b=SIM7xvy0AhFIcg4uHmPQ+o6bo11bbbTIEA7EKBgvB0fubAkpZPsCN3LtRIffb/Gm/m/X
-	 kBJVMjNoRO+0QKzrodVbeDXfVSenyt1cOeh6C7LuAnN/lBlrLqnMw+Ha0HCTrCdgLqKMv
-	 MTzYptL81lcQoWcMUB4ayReczJlNrMpouB7zQpmkaJbexJLb8+ujilF8tGYCqWthhHWhR
-	 dbRy2rp6o+Z4aszDYA1RNeT+8umXDzLMk3OZE7TRAaoWFK7wVju9yaylWJgSz9KhnFGgt
-	 A326YZsAATlCvxZd8xibX+s1iVxW7ZkSy9fgfEYt3GtTn6ChAQcYbFCoSqO9j2P1hKg==
+	t=1797278896;
+	b=p3yJIOxAHR9VqSfDCzs5oMhpK96d9gMawwp8A5j9lP4itDCl+CXPIKQNHXXmVuXvJ0Ry
+	 fFCc+T6DSljtbmAKLF3+911oAZZSwzV+tMb5vyDLoU6g7K+0kd+mAKxA/T9T39CXZXdOh
+	 0qOdAGUdDazfv+9myRMi0JTb94Sieqw9u4SguryLBIlpj1j7bd0HFalAaTzTMQI/0A2Pz
+	 6P0pNRYLx881qof5pxSkNrnuADP/3hM5hB3EZL2pzkXyY6+VOeCQl5UFnUARBNhVY8CZa
+	 oPiFo8EfDnUWfQYcyvvbzttLnQZegCEEd2r+usF56Bl91h3IcTJjWycxI6vfYX14mdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To;
-	bh=wsOa7z7gOlPQIlODs9phZB8yvbhlXGdoO9OLG0A0UDI=;
-	b=Q07x8X0ia7d1emf44iiOtCsNzcNbLpStKW0ktb4cdn8Z24mkB80mk3FrI0EYTnvGv6Rz
-	 XnbgHdhGUXYLG514XjKWubcfkqApxxNMhgP0q9LI7kl4VeAlDhhtfuH1KMDO3iFbjMxZo
-	 2Qp62pR7U742tsWyVyRjYHBVRTZiEnKDgv3JqWB6lhkjAZC6xX8N1GtW+pApwU2vb03+a
-	 32jlsn6NnrzMv8Gzm9Xc+jnj/WcqRB92KUMjg8DlxKUPSZ3GjuNCsq3Z9VnrtMU5316ng
-	 jAj8IL64K+RjHl4YilE38EkKWGHe5/NyY0aIlNrGLaZbPJoJMi929xfMIdFI9jK/uag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278896;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=;
+	b=kYVlAhOTtwuQNaMKQe69s5MfsnR0IODqlNz8afNf+mEzajdp1RGOQRSA9wLxQD6G1qEo
+	 n+LRb2KkHq0/P5ZQ4+6y+cQW3WV9rctvk9TXRBpESPPUhPnwBIAim46GQoSQv4utJV/N8
+	 chfIyqoi2BMx5uRztBvyd7PE4pVWceC+WPYqlzysQnjmBk14GAW4/qYN5iuAiO7iub8/c
+	 muNpxxPQDkDgay7D6PfHzjNm5cXPev5jdqGGoREvi2Pxo+/SccFko1sRc93BLApwVGM2c
+	 B6U9IN1nkyeadVFIuXO8QCRgzOEaGk7AVZzginStb9J7g7zUkUi2ou6HpIeivmotM1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FtsDAIDa;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CE606A321
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 20:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26CE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ABA606A31D;
+	Mon, 14 Dec 2026 20:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32ABA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FtsDAIDa
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e47347279so2379620f8f.1
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 12:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797278533; x=1797883333; darn=vger.kernel.org;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wsOa7z7gOlPQIlODs9phZB8yvbhlXGdoO9OLG0A0UDI=;
-        b=FtsDAIDa6PwTLQEq1QSRYVtTtJtSjnwYU6pcqJwNKl7QOKkeUhcsLDX4O0MEamgalT
-         NKFSBqY2/VaZB9eACy5fIe9PgEeyb8JBfdN31KUFCttcbhqB64XWat4qp4qufqd0ccod
-         irsAsKtCj95xyhmRYewutCFteSmlYSoYoa2eFA3Lsz5bCl/Ofk0PrMBT1X3eQlMFbqYX
-         yBE2VqOHjo5jFL/XUJCmsmo2mzhY2baXecEfiv5ZIx7lwplCXeNnUJDa81WvsZzctqbZ
-         2RTAcn2Lrv2NjwdUwishNWhbsEd8dsD/l6BU8b9YlYs14fdmDQxbZxgH1DXBAtxfYbQb
-         aaPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278533; x=1797883333;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wsOa7z7gOlPQIlODs9phZB8yvbhlXGdoO9OLG0A0UDI=;
-        b=a76JtqyuKFvUvJO+1MwLB6C1dr+PJBNp5qv9kOREjVTEs5oyJKwv8IvBWJBTQIEtvO
-         xKtGZTpxnQqTi4upTfXRNnyea1bawrbe15PpCoQ2E9IbNjn67aXLbZ3hWnjDDtac41aN
-         I/aWtaACaRPMD653dktz5Tlu7wyN/tzC5skgc6ebi3uPt7cyWLaT8iOnNDGOLpPKPICp
-         W9m1akF018p8xIAmepLf3Mxuic///nzEnfBLi1wY9/KMLhbCAHYEb0PpbXKoiXnQhg4T
-         Oae6L884hV/mUzV9yfX2Mwp7FbaOJlzmZcVCG+Zvka7QWbieT55oT7WLi9HCjkSH4VAD
-         u97Q==
-X-Gm-Message-State: AB4q+uHEOZ6d2qTe5XJwEY//3jD7dzzT6RiyY1oWHrEtPFR8n1p65Rr7
-	XGdqIj01Ke9tlf2IlXLM+GtLfJve41S4TR7kkYkhOEO0Cpb7c6GpwE+M6YLzbTD1uXM=
-X-Gm-Gg: AZFdTZebd7I776sP4gvqUPp4zRcwHgnaXdmk4CENQ49shKVgpUe11vvqLQhcBVqW4Ng
-	ANfSc8QIKL/rOy3gYqLT6G9TpxQntZLKVwVZSQeNtfm+7Hj+hzq3mmD7xAlfeVR6Ed12Dg3VVR2
-	4goN1hyRw7/DPnzUi1XPW3Bo7awYBNfu2hezEwfY1ufTg7Aug2UW21rn9qzJwGltscttWOVvUeJ
-	wQ6EXuRfjdUxRPl9ZBeubRbyzNAv/QvemFZU6x2Ge5JnGJqx5r5bgECZP9c01ZA2CWAD5U0HCiN
-	wX3+SEE/SdLQuSEwXjBB0IvYEemFXeQKDtWFCE/JlSx+OoL3Gfx9K8ZNY5NaT60yqmS1cKCheVv
-	q859/UzCpFiF8xlTCwokf3L5mx4RXgc4+/rhuNHfBcF9AV3eXOddfGKIWPsXpAOjFH4pSYrQUl8
-	oyUuAHttsWyMZ2S8T4YgkX0y532odMWn728qd0mUg1Zb5AKEzTdYqFfJC2uIL7/wwQ3vzBEVocT
-	2O4H9yicgFXhRslvi32K0Ju3k/P3LD7cm3xg0Vws3yEHlDlIINdPKZqx1yciNWwzhE4/bNdpuGU
-	FnPJsE+wngPDhP60KxSV/mRwiGwm/YGRrKgdTnuaeI7H6zuaeov4xXvoTm50C/fDsjJXmCzorNu
-	lHsZuCzEaS/LXirNG1w==
-X-Received: by 2002:a5d:5f82:0:b0:4e8:fa8c:7b77 with SMTP id ffacd0b85a97d-4e8fa8c7c75mr288769f8f.17.1797278533000;
-        Mon, 14 Dec 2026 12:02:13 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d4:e501:6750:69cb:18bf:c623? ([2001:a61:13d4:e501:6750:69cb:18bf:c623])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90382677fsm103728f8f.14.2026.12.14.12.02.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 12:02:12 -0800 (PST)
-Content-Type: multipart/mixed; boundary="------------jiLErfgQUvtoFOa2G4IHcLus"
-Message-ID: <3e2980ac-9920-41df-8868-94fe0b30e99c@suse.com>
-Date: Mon, 14 Dec 2026 21:02:11 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 9BA4E1F939;
+	Mon, 14 Dec 2026 21:08:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797278885;
+	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=; h=From:To:Subject;
+	b=UB4wVqny3WPtTiEpWnuFqfYPqBvn5xk1BrnwlG9WdE5z7juwHM72MLRwnPifXM4la
+	 C07GHCwOnBBHtmy+WfuflhuABqc35IuCMNDvLsYCBoFkgXDc/clbD7m6sBE22tUxfP
+	 sYklxDdkfEo1rxumBtON48A6B8UVNmZjqtjWDezV0CZ6KDCpkOtM1bqYVvBRWpr0MQ
+	 i2ZBwzHxmG/WI0BkojBzVoUImG0Q+CJwLkciyz5ZaFGeNem2SzJsvsiQgSFvq8Cg+X
+	 gLPZdFs5wfb3BfKyoiXQOH/xoSL2NQlskEWDD/BK3fuiqG1dbWP4kc2woFIrB6rY96
+	 SpYlwDRrhgDRg==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Xu Yang <xu.yang_2@nxp.com>,
+	Peter Chen <peter.chen@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	linux-usb@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v1] usb: chipidea: fix race between probe and role switch requests
+Date: Mon, 14 Dec 2026 21:07:58 +0100
+Message-ID: <20261214200759.6759-1-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -91,95 +64,218 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: UAS: ATECH 11b0:a019 (ProGrade PG05 CFexpress reader) needs
- IGNORE_UAS
-To: Andrew Hunter <andrew@hunter.camera>, Oliver Neukum <oneukum@suse.com>,
- michal.pecio@gmail.com
-Cc: linux-usb@vger.kernel.org, linux-scsi@vger.kernel.org
-References: <16314B2B-05A0-456B-85E0-AD906C75DB5E@hunter.camera>
- <0dc5d9a0-8b15-4d5f-8f01-78a71a281fb9@suse.com>
- <CDDAC087-0221-4273-8933-F244829BF8B7@hunter.camera>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <CDDAC087-0221-4273-8933-F244829BF8B7@hunter.camera>
+Content-Transfer-Encoding: 8bit
 
-This is a multi-part message in MIME format.
---------------jiLErfgQUvtoFOa2G4IHcLus
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
+ci_hdrc_probe() registers the USB role switch before the initial role is
+started and the interrupt is requested. From that moment a consumer,
+e.g. usb-conn-gpio, can call usb_role_switch_set_role(), and
+ci_usb_role_switch_set() runs the interrupt handler on a controller
+that is not ready for it:
 
+  ci_hdrc_probe()
+    usb_role_switch_register()
+    |                              <- (A)
+    ci->role = ci_get_role()
+    |                              <- (B)
+    devm_request_irq()
 
-On 10.12.26 19:37, Andrew Hunter wrote:
+(A) ci->role is still CI_ROLE_HOST from the zeroed allocation and the ID
+and VBUS events are not enabled yet, so the handler falls through to
+host_irq() with ci->hcd being NULL:
 
-Hi,
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000138
+  pc : usb_hcd_irq+0x8/0x4c
+  lr : host_irq+0x1c/0x28 [ci_hdrc]
+  Call trace:
+   usb_hcd_irq+0x8/0x4c (P)
+   ci_irq_handler+0x74/0x150 [ci_hdrc]
+   ci_usb_role_switch_set+0x58/0x70 [ci_hdrc]
+   usb_role_switch_set_role+0x4c/0xa8
+   usb_conn_detect_cable+0x78/0x13c
 
-I totally agree with your list.
+(B) The event is handled and ci_otg_queue_work() disables the not yet
+requested interrupt. devm_request_irq() then resets the disable depth,
+and the enable_irq() in ci_otg_work() is unbalanced:
 
-> Possible mitigations for 11b0:a019:
-> - keep non-data commands (TEST UNIT READY) from overlapping queued I/O
->    on this device, if that's feasible as a quirk
+  Unbalanced enable for IRQ 218
+  WARNING: kernel/irq/manage.c:776 at __enable_irq+0x5c/0x78, CPU#0: kworker/u4:0/12
+  Workqueue: ci_otg ci_otg_work [ci_hdrc]
 
-I think this would be the ultimate fix, possibly even the default
-for UAS
+Register the role switch after the interrupt is requested. The code
+running before that point (initial role selection, OTGSC emulation, MSM
+glue) only needs to know that a role switch is used: make it check a
+new flag, set from the usb-role-switch property, instead of
+ci->role_switch.
 
-> - IGNORE_UAS
+Fixes: 05559f10ed79 ("usb: chipidea: add role switch class support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+The oops was first hit on a downstream v6.18 kernel. On v7.4 it
+reproduces on a Lino iMX93 only with an artificial delay, and no longer
+does with this patch applied. The unbalanced enable warning was seen on
+an unmodified v7.4-rc4 PREEMPT_RT kernel on a Colibri iMX6ULL.
+---
+ drivers/usb/chipidea/ci.h          |  2 ++
+ drivers/usb/chipidea/ci_hdrc_msm.c |  2 +-
+ drivers/usb/chipidea/core.c        | 34 ++++++++++++++++--------------
+ drivers/usb/chipidea/otg.c         | 10 ++++-----
+ 4 files changed, 26 insertions(+), 22 deletions(-)
 
-last resort
+diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
+index f0151b471154..58f49cc2f877 100644
+--- a/drivers/usb/chipidea/ci.h
++++ b/drivers/usb/chipidea/ci.h
+@@ -209,6 +209,7 @@ struct hw_bank {
+  * @supports_runtime_pm: if runtime pm is supported
+  * @in_lpm: if the core in low power mode
+  * @wakeup_int: if wakeup interrupt occur
++ * @use_role_switch: ID and VBUS state come from a USB role switch consumer
+  * @rev: The revision number for controller
+  * @mutex: protect code from concorrent running when doing role switch
+  */
+@@ -227,6 +228,7 @@ struct ci_hdrc {
+ 	unsigned			enabled_otg_timer_bits;
+ 	enum otg_fsm_timer		next_otg_timer;
+ 	struct usb_role_switch		*role_switch;
++	bool				use_role_switch;
+ 	struct work_struct		work;
+ 	struct work_struct		power_lost_work;
+ 	struct workqueue_struct		*wq;
+diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
+index cec8474d7a95..0c17c662c7d1 100644
+--- a/drivers/usb/chipidea/ci_hdrc_msm.c
++++ b/drivers/usb/chipidea/ci_hdrc_msm.c
+@@ -114,7 +114,7 @@ static int ci_hdrc_msm_notify_event(struct ci_hdrc *ci, unsigned event)
+ 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
+ 					HS_PHY_ULPI_TX_PKT_EN_CLR_FIX, 0);
+ 
+-		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->role_switch) {
++		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->use_role_switch) {
+ 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
+ 					HS_PHY_SESS_VLD_CTRL_EN,
+ 					HS_PHY_SESS_VLD_CTRL_EN);
+diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
+index 9d2e478340a9..97e5977bfda5 100644
+--- a/drivers/usb/chipidea/core.c
++++ b/drivers/usb/chipidea/core.c
+@@ -1172,19 +1172,7 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	if (device_property_read_bool(dev, "usb-role-switch")) {
+-		ci_role_switch.set = ci_usb_role_switch_set;
+-		ci_role_switch.get = ci_usb_role_switch_get;
+-		ci_role_switch.allow_userspace_control = true;
+-		ci_role_switch.fwnode = dev_fwnode(dev);
+-		ci_role_switch.driver_data = ci;
+-		ci->role_switch = usb_role_switch_register(dev,
+-					&ci_role_switch);
+-		if (IS_ERR(ci->role_switch)) {
+-			ret = PTR_ERR(ci->role_switch);
+-			goto deinit_otg;
+-		}
+-	}
++	ci->use_role_switch = device_property_read_bool(dev, "usb-role-switch");
+ 
+ 	ci->role = ci_get_role(ci);
+ 	if (!ci_otg_is_fsm_mode(ci)) {
+@@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto stop;
+ 
++	if (ci->use_role_switch) {
++		ci_role_switch.set = ci_usb_role_switch_set;
++		ci_role_switch.get = ci_usb_role_switch_get;
++		ci_role_switch.allow_userspace_control = true;
++		ci_role_switch.fwnode = dev_fwnode(dev);
++		ci_role_switch.driver_data = ci;
++		ci->role_switch = usb_role_switch_register(dev,
++							   &ci_role_switch);
++		if (IS_ERR(ci->role_switch)) {
++			ret = PTR_ERR(ci->role_switch);
++			ci->role_switch = NULL;
++			goto stop;
++		}
++	}
++
+ 	ret = ci_extcon_register(ci);
+ 	if (ret)
+ 		goto stop;
+@@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+ stop:
+ 	if (ci->role_switch)
+ 		usb_role_switch_unregister(ci->role_switch);
+-deinit_otg:
+ 	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
+ 		ci_hdrc_otg_destroy(ci);
+ deinit_gadget:
+@@ -1318,12 +1320,12 @@ static void ci_extcon_wakeup_int(struct ci_hdrc *ci)
+ 	cable_id = &ci->platdata->id_extcon;
+ 	cable_vbus = &ci->platdata->vbus_extcon;
+ 
+-	if ((!IS_ERR(cable_id->edev) || ci->role_switch)
++	if ((!IS_ERR(cable_id->edev) || ci->use_role_switch)
+ 		&& ci->is_otg &&
+ 		(otgsc & OTGSC_IDIE) && (otgsc & OTGSC_IDIS))
+ 		ci_irq(ci);
+ 
+-	if ((!IS_ERR(cable_vbus->edev) || ci->role_switch)
++	if ((!IS_ERR(cable_vbus->edev) || ci->use_role_switch)
+ 		&& ci->is_otg &&
+ 		(otgsc & OTGSC_BSVIE) && (otgsc & OTGSC_BSVIS))
+ 		ci_irq(ci);
+diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
+index 8ac8969a45f0..bb18fc827bad 100644
+--- a/drivers/usb/chipidea/otg.c
++++ b/drivers/usb/chipidea/otg.c
+@@ -36,7 +36,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
+ 	 * detection overwrite OTGSC register value
+ 	 */
+ 	cable = &ci->platdata->vbus_extcon;
+-	if (!IS_ERR(cable->edev) || ci->role_switch) {
++	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+ 		if (cable->changed)
+ 			val |= OTGSC_BSVIS;
+ 		else
+@@ -54,7 +54,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
+ 	}
+ 
+ 	cable = &ci->platdata->id_extcon;
+-	if (!IS_ERR(cable->edev) || ci->role_switch) {
++	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+ 		if (cable->changed)
+ 			val |= OTGSC_IDIS;
+ 		else
+@@ -85,7 +85,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
+ 	struct ci_hdrc_cable *cable;
+ 
+ 	cable = &ci->platdata->vbus_extcon;
+-	if (!IS_ERR(cable->edev) || ci->role_switch) {
++	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+ 		if (data & mask & OTGSC_BSVIS)
+ 			cable->changed = false;
+ 
+@@ -99,7 +99,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
+ 	}
+ 
+ 	cable = &ci->platdata->id_extcon;
+-	if (!IS_ERR(cable->edev) || ci->role_switch) {
++	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+ 		if (data & mask & OTGSC_IDIS)
+ 			cable->changed = false;
+ 
+@@ -191,7 +191,7 @@ void ci_handle_id_switch(struct ci_hdrc *ci)
+ 
+ 		ci_role_stop(ci);
+ 
+-		if (role == CI_ROLE_GADGET && !ci->role_switch &&
++		if (role == CI_ROLE_GADGET && !ci->use_role_switch &&
+ 		    IS_ERR(ci->platdata->vbus_extcon.edev))
+ 			/*
+ 			 * Wait vbus lower than OTGSC_BSV before connecting
+-- 
+2.47.3
 
-> - a queue-depth cap of 3, which works around the trigger empirically
->    but is less targeted
-
-I am attaching a patch that should do so. Could you test it?
-
-	Regards
-		Oliver
-
---------------jiLErfgQUvtoFOa2G4IHcLus
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-experimental-patch-limiting-qdepth-to-3.patch"
-Content-Disposition: attachment;
- filename="0001-experimental-patch-limiting-qdepth-to-3.patch"
-Content-Transfer-Encoding: base64
-
-RnJvbSA0YWNjZTE5MTRiMGVkMTZmOWQxNGM3ODBmYzU0MTg3NThjNTU1NmYyIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBPbGl2ZXIgTmV1a3VtIDxvbmV1a3VtQHN1c2UuY29t
-PgpEYXRlOiBNb24sIDE0IERlYyAyMDI2IDIwOjU1OjQ5ICswMTAwClN1YmplY3Q6IFtQQVRD
-SF0gZXhwZXJpbWVudGFsIHBhdGNoIGxpbWl0aW5nIHFkZXB0aCB0byAzCgotLS0KIGRyaXZl
-cnMvdXNiL3N0b3JhZ2UvdWFzLWRldGVjdC5oIHwgNCArKysrCiBkcml2ZXJzL3VzYi9zdG9y
-YWdlL3Vhcy5jICAgICAgICB8IDIgKysKIGluY2x1ZGUvbGludXgvdXNiX3VzdWFsLmggICAg
-ICAgIHwgMiArKwogMyBmaWxlcyBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKykKCmRpZmYgLS1n
-aXQgYS9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy1kZXRlY3QuaCBiL2RyaXZlcnMvdXNiL3N0
-b3JhZ2UvdWFzLWRldGVjdC5oCmluZGV4IDUyM2ExN2NmMGEzYy4uNjEwZGMyNWJmZWJkIDEw
-MDY0NAotLS0gYS9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy1kZXRlY3QuaAorKysgYi9kcml2
-ZXJzL3VzYi9zdG9yYWdlL3Vhcy1kZXRlY3QuaApAQCAtMTE4LDYgKzExOCwxMCBAQCBzdGF0
-aWMgaW50IHVhc191c2VfdWFzX2RyaXZlcihzdHJ1Y3QgdXNiX2ludGVyZmFjZSAqaW50ZiwK
-IAkJfQogCX0KIAorCWlmIChsZTE2X3RvX2NwdSh1ZGV2LT5kZXNjcmlwdG9yLmlkVmVuZG9y
-KSA9PSAweDExYjAgJiYKKwkJCShsZTE2X3RvX2NwdSh1ZGV2LT5kZXNjcmlwdG9yLmlkUHJv
-ZHVjdCkgPT0gMHhhMDE5KSkKKwkJCQlmbGFncyB8PSBVU19GTF9RREVQVEhfMzsKKwogCS8q
-IEFsbCBTZWFnYXRlIGRpc2sgZW5jbG9zdXJlcyBoYXZlIGJyb2tlbiBBVEEgcGFzcy10aHJv
-dWdoIHN1cHBvcnQgKi8KIAlpZiAobGUxNl90b19jcHUodWRldi0+ZGVzY3JpcHRvci5pZFZl
-bmRvcikgPT0gMHgwYmMyKQogCQlmbGFncyB8PSBVU19GTF9OT19BVEFfMVg7CmRpZmYgLS1n
-aXQgYS9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy5jIGIvZHJpdmVycy91c2Ivc3RvcmFnZS91
-YXMuYwppbmRleCA4NjU1ZWRiZDY2YjEuLjBkMzQ5YjJjNGRjMCAxMDA2NDQKLS0tIGEvZHJp
-dmVycy91c2Ivc3RvcmFnZS91YXMuYworKysgYi9kcml2ZXJzL3VzYi9zdG9yYWdlL3Vhcy5j
-CkBAIC0xMDUxLDYgKzEwNTEsOCBAQCBzdGF0aWMgaW50IHVhc19wcm9iZShzdHJ1Y3QgdXNi
-X2ludGVyZmFjZSAqaW50ZiwgY29uc3Qgc3RydWN0IHVzYl9kZXZpY2VfaWQgKmlkKQogCSAq
-IDEgdGFnIHRvIGF2b2lkIG9mZiBieSBvbmUgZXJyb3JzIGluIHNvbWUgYnJpZGdlIGZpcm13
-YXJlcwogCSAqLwogCXNob3N0LT5jYW5fcXVldWUgPSBkZXZpbmZvLT5xZGVwdGggLSAyOwor
-CWlmIChkZXZpbmZvLT5mbGFncyAmIFVTX0ZMX1FERVBUSF8zKQorCQlzaG9zdC0+Y2FuX3F1
-ZXVlID0gbWluX3QoaW50LCBzaG9zdC0+Y2FuX3F1ZXVlLCAzKTsKIAogCXVzYl9zZXRfaW50
-ZmRhdGEoaW50Ziwgc2hvc3QpOwogCXJlc3VsdCA9IHNjc2lfYWRkX2hvc3Qoc2hvc3QsICZp
-bnRmLT5kZXYpOwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9saW51eC91c2JfdXN1YWwuaCBiL2lu
-Y2x1ZGUvbGludXgvdXNiX3VzdWFsLmgKaW5kZXggNzEyMzYzYzdhMmU4Li4zODIxYjE3YmQ5
-ZTQgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvbGludXgvdXNiX3VzdWFsLmgKKysrIGIvaW5jbHVk
-ZS9saW51eC91c2JfdXN1YWwuaApAQCAtODgsNiArODgsOCBAQAogCQkvKiBDYW5ub3QgaGFu
-ZGxlIFdSSVRFX1NBTUUgKi8JCQlcCiAJVVNfRkxBRyhTRU5TRV9BRlRFUl9TWU5DLCAweDgw
-MDAwMDAwKQkJCVwKIAkJLyogRG8gUkVRVUVTVF9TRU5TRSBhZnRlciBTWU5DSFJPTklaRV9D
-QUNIRSAqLwlcCisJVVNfRkxBRyhRREVQVEhfMywgMHgxMDAwMDAwMDBVTEwpCQkJXAorCQkv
-KiBMaW1pdCBxZGVwdGggdG8gYXQgbW9zdCAzICovCQkJXAogCiAjZGVmaW5lIFVTX0ZMQUco
-bmFtZSwgdmFsdWUpCVVTX0ZMXyMjbmFtZSA9IHZhbHVlICwKIGVudW0geyBVU19ET19BTExf
-RkxBR1MgfTsKLS0gCjIuNTYuMQoK
-
---------------jiLErfgQUvtoFOa2G4IHcLus--
