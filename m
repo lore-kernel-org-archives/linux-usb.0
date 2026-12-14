@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797257480;
-	b=oF0Afk7AKARZ9nMt/MCg6mP6g4r7a06QUx+PyUnMtyn0zN+81BM90MaUCNjSQkTsRJ2k
-	 5Qk2CydW96XiVnWdis9CIFADzjUPaSDD6n98smFBFM53ajtS62K6Fsaf/6pY9nicdTHjY
-	 BwYMtkqzyTNcYnXnxJv5jUNwkKDbIVv5UdmhusRJeAJs75Sodba9PPhj1L0pvQ5NzXvR7
-	 SMfC5NKXC4AYMeeyxh8SAugEjdT9/6T2oNUvv0v1MGRk5MfNkV0pMKDqar3kVZ8Ta9MS0
-	 KED4BKFtR5Ma6kXwT5x50Ust0fQWe4CmkU0r7nHNA7XdFvw9gVSjJlAidsOpMz1FGgA==
+	b=IRwfm9nudr8XMsxNCbx5inT4Tyrmpt2JmsX8MsZPa9umKaM4NKI5MzGK9E9pHCqzYiTP
+	 5O89NveFyFsiCu6cbSVUq5QEWEfhgwoLOT9dM0cgx/3xeWPKPUAVezKglv1uskHcs5ERb
+	 HVY25RitYccRxLOYHLDIyeOVAjxq6RzZ3s7XX6Tt79mzQ5dejAllII9seCbHpisezwTm2
+	 Bw3CfapC3jy50FeiPFq+0HuBXIiGLjosRBEqf6cZuy57PN2W8d3XFdN1yKDdv8dvZmJXr
+	 ZUQfzZ++lk0SILMlFIE9ghe2nVUdFQjan+hhr6Co9szjhpL5jtsLH7UsAQncBxbC72w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797257480;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
-	b=VXqnorFMkpyglXIgOt4xFuIAi9JZC0241zonMlpRLrdSq0sIFlLCAgdHRWDbFylCiUVI
-	 sSK8klQtoRXz2TJup06dM73XkT0qIGmx4W3MNQKoytd2tPeC1TKG6Wzj/5h8OLMM7QXWb
-	 0dCZbE7WO3tNvnuHET3F94Rw0pag1vxSvrR0VOEtZ6AZnF6VgM8b+Wz5DWgAwj+5mMjEc
-	 oiSMoySqBm9rmSLZrdMgGRM4Ko3z+wpnvx5yQ9r0lpWdW02OqVInUeqMXezmtd0nAg39d
-	 HiWA9MwFkM9lmdntYggt69RBnjDxhcgCA3hpAN28K3P0Hl50pu2D6JVa85DJxQ3sytQ==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
+	b=B8uXOJmwJUUiledKC6VEtf/tVP4F8Ko48of1ZTow07apQAYzBP4S9j9SfmAPB9FRRqzt
+	 nUwtj+xzx9cZkwweqyUlS4rSCGRKoSy5iDrmlS3u8PhxIkSZaDVLkFNf1MCY/C9GkKj98
+	 V437USH/9S2qKjAV0pLJCPGKUwnYeNKPnwSv+fKTaFlTLP+i316AN6O6NPlGLLTr7gpBA
+	 ZrjHblxcpZ9xB9ai8e7OsoE11MKY+yohVpzstr1RKykNFLcxshFCbvvR7GLckrnmtQRXk
+	 fbJZD2bnGk/TqmLTBjWGAkDgcrGurTcWVmLkCSIgYeQJ5iI8UWqsTPyBu417ZY3kOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=marulee.dev;
+	spf=pass smtp.mailfrom=em1321796.marulee.dev;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=arjnkM0A;
+	arc=none smtp.remote-ip=158.120.83.83
+Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20961606A327;
-	Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0584606A329
+	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0584606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52BA1F01564;
-	Mon, 14 Dec 2026 14:11:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797257479;
-	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rsAT9O2YIdrTkmj8b4C0eC0lI6k9E+t0eZTDXLrkhSVAfaNOXp8Ya6RglIBWamm25
-	 85T0xtJCEBo3S5fKK5HPSmDfQpBVAuTRXj8iP9WzKgiLbYlBG18k4iDnbx2S0iW1ye
-	 EOXuzADtawPzL5lqR/B23ZKlxgs0Fs4CP7K8JbKk=
-Date: Mon, 14 Dec 2026 15:04:32 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
-	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	Fabio Estevam <festevam@gmail.com>
-Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
- dwc3_properties
-Message-ID: <2026121416-glazing-reprint-87d0@gregkh>
-References: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=arjnkM0A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797257479; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=lqb2KjNVDK4f0/dPe9IVm/r8/qI2M2BvOn5H7Kiefr4=;
+ b=arjnkM0Ar4eIHGkhhOkjpXMFXEua99Yn0OHzMzn5Xk+KXQuINfPj4/bcGaXKTM7WRC58i
+ 6v4fRUS2LGGVvPAV3fbsp94Rl6wW8wIP1vFFdLXHL4bGi5c7N/SDhv3KmexlS8spEnTF3+e
+ qUO1lj91dTgQjkOdR0i2lBefWwFz1U3afEhBiJIWu2uVbGVcXpU1LSm8oc8gTXkbwmrlZQn
+ KBT4BMRgYN8f47r7aJJh/ZN38bae3BF/GfVgEvtCX6KCZRIIZVBBenUj5JTYdHzqVmpIMUl
+ ERFCRZR/xchryT/fALG+8R9ZUoiyjjXFnZo3UXzULivhftR/3FVIMj/bu9Aw==
+Received: from [10.158.251.100] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <contact@marulee.dev>)
+	id 1xd6lm-FnQW0hPwvgF-bRnS;
+	Mon, 14 Dec 2026 14:11:15 +0000
+From: Yongjin Lee <contact@marulee.dev>
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org,
+	addcontent08@gmail.com,
+	shuah@kernel.org,
+	valentina.manea.m@gmail.com,
+	i@zenithal.me,
+	linux-usb@vger.kernel.org
+Subject: [PATCH 6.18.y 1/3] usb: usbip: fix integer overflow in usbip_recv_iso()
+Date: Mon, 14 Dec 2026 23:10:36 +0900
+Message-ID: <20261214141038.1276-2-contact@marulee.dev>
+X-Mailer: git-send-email 2.47.1.windows.1
+In-Reply-To: <20261214141038.1276-1-contact@marulee.dev>
+References: <20261214141038.1276-1-contact@marulee.dev>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,42 +72,86 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796siQ3T4WcMr
+X-smtpcorp-track: x90qvWDLPdH3.dt951IFRN2fG.584aSAWdYne
 
-On Sat, Dec 12, 2026 at 02:10:36AM +0000, Thinh Nguyen wrote:
-> struct dwc3_properties holds all glue-overridable properties, but glue
-> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
-> 
-> Replace the properties value in struct dwc3_probe_data with a
-> fixup_properties() hook. The core calls it after reading the DT
-> properties, so glue drivers can set properties that DT does not
-> provide, or override DT values, including clearing them, to correct
-> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
-> 
-> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Acked-by: Sven Peter <sven@kernel.org>
-> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-> Reviewed-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  Changes in v3:
->  - Rebase on Greg's usb-testing branch, which has patches 1-2 of v2
->  - Remove DWC3_DEFAULT_PROPERTIES from the new dwc3-rockchip glue
->  - Link to v2: https://lore.kernel.org/linux-usb/cover.1796406074.git.Thinh.Nguyen@synopsys.com/
+From: Kelvin Mbogo <addcontent08@gmail.com>
 
-I get the following build error with this applied:
+commit 1897852293faca4c2be51e0a19f739622f771623 upstream.
 
-  CC [M]  drivers/usb/dwc3/dwc3-generic-plat.o
-drivers/usb/dwc3/dwc3-generic-plat.c:280:10: error: ‘const struct dwc3_generic_config’ has no member named ‘properties’; did you mean ‘fixup_properties’?
-  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
-      |          ^~~~~~~~~~
-      |          fixup_properties
-drivers/usb/dwc3/dwc3-generic-plat.c:280:23: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared here (not in a function)
-  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
-      |                       ^~~~~~~~~~~~~~~~~~~~~~~
+usbip_recv_iso() computes the iso descriptor buffer size as:
 
+    int size = np * sizeof(*iso);
+
+where np comes straight from the wire (urb->number_of_packets, set by
+usbip_pack_ret_submit() before we get here).  With np = 0x10000001 and
+sizeof(*iso) == 16 the product is 0x100000010 which truncates to 16 on
+a 32-bit int.  kzalloc(16) succeeds but the following receive loop
+writes np * 16 bytes into it - game over.
+
+USBIP_MAX_ISO_PACKETS (1024) already exists in usbip_common.h for the
+submit path but was never enforced on the receive side.
+
+Clamp np to [1, USBIP_MAX_ISO_PACKETS] and switch to kcalloc() so
+the allocator itself can catch overflows in the future.  Fold the
+existing np == 0 early return into the new bounds check.
+
+usbip_pack_ret_submit() already copied the bogus np into
+urb->number_of_packets before we run, so just returning -EPROTO is
+not enough - processcompl() in the HCD will still iterate that many
+iso_frame_desc entries when it completes the failed URB.  Zero out
+urb->number_of_packets before bailing to prevent that secondary crash
+(confirmed on 6.12.0, processcompl+0x63 with CR2 in unmapped slab).
+
+Signed-off-by: Kelvin Mbogo <addcontent08@gmail.com>
+Link: https://patch.msgid.link/20260325103640.8090-1-addcontent08@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Yongjin Lee <contact@marulee.dev>
+---
+ drivers/usb/usbip/usbip_common.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index ba9e7c616..9e878b029 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -674,7 +674,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	void *buff;
+ 	struct usbip_iso_packet_descriptor *iso;
+ 	int np = urb->number_of_packets;
+-	int size = np * sizeof(*iso);
++	int size;
+ 	int i;
+ 	int ret;
+ 	int total_length = 0;
+@@ -682,11 +682,21 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
+ 	if (!usb_pipeisoc(urb->pipe))
+ 		return 0;
+ 
+-	/* my Bluetooth dongle gets ISO URBs which are np = 0 */
+-	if (np == 0)
+-		return 0;
++	if (np <= 0 || np > USBIP_MAX_ISO_PACKETS) {
++		dev_err(&urb->dev->dev,
++			"recv iso: invalid number_of_packets %d\n", np);
++		/*
++		 * usbip_pack_ret_submit() already set urb->number_of_packets
++		 * from the wire.  Zero it so processcompl() does not iterate
++		 * OOB descriptors on the way out.
++		 */
++		urb->number_of_packets = 0;
++		return -EPROTO;
++	}
++
++	size = np * sizeof(*iso);
+ 
+-	buff = kzalloc(size, GFP_KERNEL);
++	buff = kcalloc(np, sizeof(*iso), GFP_KERNEL);
+ 	if (!buff)
+ 		return -ENOMEM;
+ 
+-- 
+2.43.0
 
