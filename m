@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254554;
-	b=TQKCub++QKRRzccOn6H3Ymtvzr647YTRF2TWBLmlBjAy1zldsEHrUyIz/YXedA7aduuq
-	 GT6YT23awOOcQJMUAiXFTtjqrzOrTBbjEqrykl1nGW42ZHP+BfaRs9tiby3zzV14W/aOk
-	 i6jL1+z06mbY5MwxMkKq+2pHVSj2DLg9MTGtB1CdJbabji4o0Y/deDuCRoRC8JYkcpE3J
-	 w3g7+y1WNVa0wQ6wsLIWtkVGmZXRR8fH+MS3cUUIMyl5IotNYSxNM7eb5+Y+dRPPOPi74
-	 c1/UdNo/12mBnR/TEpWBBnlGahs5h6SdJdX8k+23uMImtCSHlHeGDpaiNmdo5zNancA==
+	t=1797255444;
+	b=a69e2RrKMfwhsHzl+9Fd4mGjHOpal7uv1OIuEr1/MJypSkxO/EZUHTfAApWgcIGHHYz3
+	 JoiWSQDJAWfcz7xoKTgp5jIMxuR8cJme8Ot7d0KnBYcksQFewBqgJ0mbhSJtEjSUMv/RY
+	 cOYzN99tMjbyoYVs616eapR1qbl/gCmCz3w+tQL3vLBm3136GiFGcDh2ctnAvh04NqJ4t
+	 XdULuhL6JwdPclfwuP/R5o9SZRkIQGPM1uNiaAl+wECR+PQdRT7eriTQwjyA4eKshgs2h
+	 u9cfdXlPmfb/V1W3f+3MLRnKQjBGKzMXyd4qMI6J2007kD6arPoCDEWknXiYGYcK02g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254554;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6gwizz510kpjIquVQMSnSBq6R/Jg8Ht7R1w7EfhYqaU=;
-	b=fQN6Jikl83LxlN7ugcYZ1t0D+e+4HJ9pYMVtUYR/DD2bzyVXewr/Byptdr5o+wp5mR6a
-	 +CYka7UN9aQ3i1XRRro4UhFBP5o++i546U7JlLJAjEPzAZmPgbm/T0+T6mV8MjoIaj+D3
-	 O31RIF5QlCguBDo/fbY7/929n9wClFCg/dgwhVw+ZenWpShIb78t88eHBvDb5hjwhFQlQ
-	 lLbyIAL6zQ1XmZ2kHRXy6+3jhmH0RGl+repolPG0opbKpyny1QVme0FVaQuu5hV5O+7qs
-	 jE36k+N9FD1Gb3A40fVE2mMlBqFbwfkn3N5gE/9Xwov/x4V6WhmdkZW00P+K/45AdCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255444;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+	b=G5T9in5QzTugwr4Kp1nud2mWKPHPy4J4wFFThmxj6m7lsx69rPImEQ9V6UT/2usQXHkQ
+	 RwsdN0Bv7onAc9aNXjh1aC+C+RxNVlIned1XqKqcsqDWUEkrvWFJ/wjgFQ7YxaT/PH6M7
+	 38WQhYD82Poshdzd4flYADcRcxfWH6LE31iXgDkLjTlweUUWDiEsNQt81hjJ6xK46UDdU
+	 PbIYd/JHw9Xe9UC1bvfmtVggcePIhUkg8FOp40m1aTUCkiLV9eFnJzcBADJSuvc4LXnOs
+	 K+rGKJRnS8hOWi4f1SttS6ORXdj8KHx+oPLlSYQ2bLU4bAklL83BgENdw5mR+A5wC8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbqIDP6v;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CmrfuQy/";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26331606A327
-	for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 13:22:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26331606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C10606A336;
+	Mon, 14 Dec 2026 13:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C10606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbqIDP6v
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso2212369b3a.2
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 05:22:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CmrfuQy/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797254553; x=1797859353; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6gwizz510kpjIquVQMSnSBq6R/Jg8Ht7R1w7EfhYqaU=;
-        b=gbqIDP6vRL7r8HjdOVTTYrjcFLi6YzIxGEd/qmI21ydG82aPTnpVU76ADlbVJSy5pj
-         IX1HezJrZBHaIR5SiqWObYltAXmz8nJVIOStMPcrqFQL1mMPOR4cJMaOnJJbS1AugUrh
-         WIWzit2Xc29vUKSyILUqAt0Fymn73rx6tfxksATv1CGxNCKdFms/XnyJLSXHH3FBozKt
-         cLsMPLmYZDUj1R0KiZaVy9JHaCIT47gJZcm2StG6tXZDtsNaxMmsJFGC7TQj56jTTrNt
-         wk4g5UFsPEuapLggeJX+TgUNGV5eB7O6yNDHhBNEkj7g+xoi1jpYXT7w1E/GuslPtjIu
-         ciHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797254553; x=1797859353;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6gwizz510kpjIquVQMSnSBq6R/Jg8Ht7R1w7EfhYqaU=;
-        b=y5pzfPDOcCCV1RJnD9SrYwcFqxXkoCuwf5lUUze8l1wsnDjRivQdrL0XxJ4OnlmLDm
-         AKQPgWl4WkbDRHchqaGORr+oQDQiaIZm/hTkEh4qBNYAY2pmUOvnlY0kpBj3orMdrDnD
-         52QdMKOyGfO/bEn+7RGZMhrbMBnk/MyBjBrPl/ZjYdWVeTM2+5fHUuauBI88lWnnqxx6
-         Rg18bz88LHRtFu5nevx4O0pbqHnRj4kM+Fk6GJj44BKguK+0+PG4V2cvilYEVDGSulFE
-         0Pd5HHGVeiPljJB3MgGPMzuNl17TuBHKBRuGKzn3Rwnf3meP9DqQZ8LxB97C9RH36Vws
-         RLHw==
-X-Forwarded-Encrypted: i=1; AL+hErFjkvwclmQ1WK5+likDSEi0MR8cgss3ZSkYb50Ypo6cCesbV9co/e1CjENgpvGrXwKmSr0z/4QRdyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxE86JagAcqKIOclxAS4bO5Z+2X3jbXck/IOaPMk5ATVR4zogE
-	yJQ+mOlk2r6/fm/lKM8jXxDXYQyfzg0JN7iAy6s7G5SyIC7sTI+eUSF2
-X-Gm-Gg: AZFdTZe7kqARVpdnULKq4h2ioojXuTzxZnYeuUnXac5cwyBDh5gzSiTfWXI5qlhU1Yt
-	84WcA04vuFPRLn/eB059+lJz9f1tWSnDXPTDtPUggDpsTt5WHjo8PlfvxB2OsnxN451WN3w2lK/
-	6j+zyJ3Zodplg55N0D0Y/2VaD7fy9+u+5sUQ2UDutHt7obvq3LhR86pXaXDeknM9tIaPvbk06tp
-	6VSvbxtGaK6BhBjDSwrXDR/P7QE1A6AbTdYc40p1lFjSMBD9ACCgL/700Szm6P/uF0g11v+Jlq8
-	cLIK4Jk7KdgW9uyqozcNmcc9yN1lorZhBIFxNTLsECJuWzV18jDVRRrRgWmGfjKtOQngsPJQ9TM
-	22IJUTrFwIn4qiF1+/JknQyprSN31mJtApXF9FE3CeDTy/ZvIHE1QxbinA/P1UoscqWYqZ8CMEF
-	i28ALCxjMdbskU/+xlxsQR0NQoYnfLZb4io4xyF0O36I3fpb7mcHYcJoWzgF+Z1fuBJt5hrt4EB
-	rhvQz+XBZhZgINDOhGW2fU10TZS6mmG5ZGYGjKCMKzWUPLgdMEt+khtMKEXsh8Ud9BHiJg0tg0i
-	LCbSzmetSrC+MKdriWeQYwEceWYgdMu/sjis/11wwJKcDuKkKyVnQKNKNEsyTcK+0zT4Peh7Ede
-	Q24E7tq7ECmMSXKzwMZIYjDNMHWCyAXNPRfde21Df/M46VHGawn5bygIMxco=
-X-Received: by 2002:a17:90b:57c6:b0:3aa:fdad:7d6e with SMTP id 98e67ed59e1d1-3b8e05bf154mr5736615a91.10.1797254553328;
-        Mon, 14 Dec 2026 05:22:33 -0800 (PST)
-Received: from localhost.localdomain ([118.100.233.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm16794843a91.2.2026.12.14.05.22.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:22:32 -0800 (PST)
-From: Mohammad Rahimi <rahimi.mhmmd@gmail.com>
-To: westeri@kernel.org
-Cc: andreas.noever@gmail.com,
-	YehezkelShB@gmail.com,
-	gregkh@linuxfoundation.org,
-	rajmohan.mani@intel.com,
-	linux-usb@vger.kernel.org,
-	Mohammad Rahimi <rahimi.mhmmd@gmail.com>
-Subject: [PATCH] thunderbolt: Do not enable TMU on routers that do not support time sync
-Date: Mon, 14 Dec 2026 21:22:18 +0800
-Message-ID: <20261214132218.395891-1-rahimi.mhmmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255443; x=1828791443;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+  b=CmrfuQy/kQ8+vN/q7pvDjSU43I103gVL9vS4neTNZqCDnrJZIUafd7IK
+   NlN69P00T8qIZlD0gugCaWnr65OF9V2iT9dF39E4l5TuNNjWXy0KZ5IHK
+   eid4wNDbPi712AGUlMUj3Pm9xSy2L75QUmpS7GmWBK8njpWFub0jWxFdo
+   2jrQWl44qOHO/EqGvRnTsyjV2n5TrbMVS0M4H/TcLwlVnoKTOKjjxq4jF
+   mSgSlVJ1MVL0NI5ckb054XSBzKWu91aP05jPeguN/IMAmrpX31mT4uofx
+   WDjz+g9fMlju4o+CPq5hG2r2Bl8jzqmStY4k+qwHGVcq7EFrzBb2nU19j
+   w==;
+X-CSE-ConnectionGUID: 2oWYhN+dQZCsJBNF75HcyA==
+X-CSE-MsgGUID: FhVKV3WIQ+u9YInwJsksbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6156493"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6156493"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:23 -0800
+X-CSE-ConnectionGUID: G3pirWRcRD6qfeZjgNkrGQ==
+X-CSE-MsgGUID: Ow0TqcbGT/m8wRI4kPBHMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16850998"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 05:37:21 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 6228C9B; Mon, 14 Dec 2026 14:37:20 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:37:20 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	Fan Wu <fanwu01@zju.edu.cn>
+Cc: linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Huang Wei <huangwei@kylinos.cn>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
+ remove
+Message-ID: <ax_xEHWVyUjWEI7t@black.igk.intel.com>
+References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,172 +86,142 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 
-A router that does not support the Time Synchronization Protocol sets
-the TSNS bit in its TMU Router Configuration Capability (TMU_RTR_CS_0).
-According to chapter 7 of the USB4 specification, the connection
-manager shall not enable TMU on the downstream facing port connected to
-the upstream facing port of such a router.
+Hi,
 
-The driver never checks this bit, so tb_enable_tmu() always enables TMU
-on the link to the router, falling back to bi-directional HiFi mode if
-nothing else is possible, and also posts the time to the router.
+On Fri, Dec 11, 2026 at 12:07:05PM -0300, Iván Ezequiel Rodriguez wrote:
+> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+> handler is gone, so a late notify uses freed memory. Removing the
+> handler first does not work: ucsi_unregister() waits for command
+> completions that only the handler signals.
+> 
+> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
+> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
+> before the wait returns, so a cleared connector-change bit comes
+> back. quiescing is private to this driver. init does not write it.
+> 
+> remove() sets the flag under notify_lock and drops the lock before
+> ucsi_unregister(). The handler stays up: completions still run, and
+> the connector number is masked off so ucsi_connector_change() is not
+> reached. The handler is removed next, which flushes kacpi_notify_wq,
+> and only then is the instance destroyed.
+> 
+> notify_lock publishes the flag to a handler already running. Holding
+> it across ucsi_unregister() deadlocks: that wait is completed by the
+> handler.
 
-Fix this by reading TSNS in tmu_mode_init(). If it is set, keep the TMU
-mode off and remember that the router does not support time sync in
-sw->tmu.supported. tb_switch_tmu_configure() then refuses any mode other
-than off, tb_switch_tmu_enable() does nothing, and tb_enable_tmu() skips
-the router without warning.
+I think this commit message needs improvement. The whole message is a
+bit confusing to me. You are for example first referring to
+"quiescing" without explaining what it is, and then you are talking
+about a "flag" instead of it. You also use "remove()" and "init"
+instead of the full function names. Etc.
 
-The missing check was found by the author. The fix and this
-changelog were written with an AI coding assistant (Claude Code,
-Claude Opus 5.5) under the author's direction.
+Maybe LLM would help here. Perhaps also use some other name for the
+"quiescing" flag?
 
-Fixes: cf29b9afb121 ("thunderbolt: Add support for Time Management Unit")
-Signed-off-by: Mohammad Rahimi <rahimi.mhmmd@gmail.com>
----
- drivers/thunderbolt/tb.c      |  4 ++++
- drivers/thunderbolt/tb.h      |  2 ++
- drivers/thunderbolt/tb_regs.h |  1 +
- drivers/thunderbolt/tmu.c     | 42 +++++++++++++++++++++++++++++++----
- 4 files changed, 45 insertions(+), 4 deletions(-)
+> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
+> Cc: stable@vger.kernel.org
+> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
+> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
 
-diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-index 57c11ba13459..d10c0d4a9638 100644
---- a/drivers/thunderbolt/tb.c
-+++ b/drivers/thunderbolt/tb.c
-@@ -321,6 +321,10 @@ static int tb_enable_tmu(struct tb_switch *sw)
- {
- 	int ret;
- 
-+	/* Keep TMU off if the router does not support time sync */
-+	if (!sw->tmu.supported)
-+		return 0;
-+
- 	/*
- 	 * If both routers at the end of the link are v2 we simply
- 	 * enable the enhanced uni-directional mode. That covers all
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 8ed373e94b65..648b3d5ca7ca 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -96,6 +96,7 @@ enum tb_switch_tmu_mode {
- /**
-  * struct tb_switch_tmu - Structure holding router TMU configuration
-  * @cap: Offset to the TMU capability (%0 if not found)
-+ * @supported: Does the switch support the Time Synchronization Protocol
-  * @has_ucap: Does the switch support uni-directional mode
-  * @mode: TMU mode related to the upstream router. Reflects the HW
-  *	  setting. Don't care for host router.
-@@ -104,6 +105,7 @@ enum tb_switch_tmu_mode {
-  */
- struct tb_switch_tmu {
- 	int cap;
-+	bool supported;
- 	bool has_ucap;
- 	enum tb_switch_tmu_mode mode;
- 	enum tb_switch_tmu_mode mode_request;
-diff --git a/drivers/thunderbolt/tb_regs.h b/drivers/thunderbolt/tb_regs.h
-index 92d893634d2b..300f585c4d7c 100644
---- a/drivers/thunderbolt/tb_regs.h
-+++ b/drivers/thunderbolt/tb_regs.h
-@@ -245,6 +245,7 @@ enum usb4_switch_op {
- #define TMU_RTR_CS_0				0x00
- #define TMU_RTR_CS_0_FREQ_WIND_MASK		GENMASK(26, 16)
- #define TMU_RTR_CS_0_TD				BIT(27)
-+#define TMU_RTR_CS_0_TSNS			BIT(29)
- #define TMU_RTR_CS_0_UCAP			BIT(30)
- #define TMU_RTR_CS_1				0x01
- #define TMU_RTR_CS_1_LOCAL_TIME_NS_MASK		GENMASK(31, 16)
-diff --git a/drivers/thunderbolt/tmu.c b/drivers/thunderbolt/tmu.c
-index cf779874c675..33d462b2d905 100644
---- a/drivers/thunderbolt/tmu.c
-+++ b/drivers/thunderbolt/tmu.c
-@@ -119,6 +119,19 @@ static int tb_switch_set_tmu_mode_params(struct tb_switch *sw,
- 	return ret;
- }
- 
-+static bool tb_switch_tmu_is_supported(struct tb_switch *sw)
-+{
-+	int ret;
-+	u32 val;
-+
-+	ret = tb_sw_read(sw, &val, TB_CFG_SWITCH,
-+			 sw->tmu.cap + TMU_RTR_CS_0, 1);
-+	if (ret)
-+		return false;
-+
-+	return !(val & TMU_RTR_CS_0_TSNS);
-+}
-+
- static bool tb_switch_tmu_ucap_is_supported(struct tb_switch *sw)
- {
- 	int ret;
-@@ -359,6 +372,23 @@ static int tmu_mode_init(struct tb_switch *sw)
- 	bool enhanced, ucap;
- 	int ret, rate;
- 
-+	/* Off by default */
-+	sw->tmu.mode = TB_SWITCH_TMU_MODE_OFF;
-+
-+	sw->tmu.supported = tb_switch_tmu_is_supported(sw);
-+	if (!sw->tmu.supported) {
-+		/*
-+		 * The USB4 spec does not allow enabling TMU on the
-+		 * downstream facing port connected to the upstream
-+		 * facing port of a router that does not support the
-+		 * Time Synchronization Protocol so keep it off.
-+		 */
-+		sw->tmu.has_ucap = false;
-+		sw->tmu.mode_request = TB_SWITCH_TMU_MODE_OFF;
-+		tb_sw_dbg(sw, "TMU: time synchronization not supported\n");
-+		return 0;
-+	}
-+
- 	ucap = tb_switch_tmu_ucap_is_supported(sw);
- 	if (ucap)
- 		tb_sw_dbg(sw, "TMU: supports uni-directional mode\n");
-@@ -371,9 +401,6 @@ static int tmu_mode_init(struct tb_switch *sw)
- 		return ret;
- 	rate = ret;
- 
--	/* Off by default */
--	sw->tmu.mode = TB_SWITCH_TMU_MODE_OFF;
--
- 	if (tb_route(sw)) {
- 		struct tb_port *up = tb_upstream_port(sw);
- 
-@@ -943,7 +970,8 @@ static int tb_switch_tmu_change_mode(struct tb_switch *sw)
-  *
-  * Enables TMU of a router to be in uni-directional Normal/HiFi or
-  * bi-directional HiFi mode. Calling tb_switch_tmu_configure() is
-- * required before calling this function.
-+ * required before calling this function. Does nothing if the router
-+ * does not support the Time Synchronization Protocol.
-  *
-  * Return: %0 on success, negative errno otherwise.
-  */
-@@ -951,6 +979,9 @@ int tb_switch_tmu_enable(struct tb_switch *sw)
- {
- 	int ret;
- 
-+	if (!sw->tmu.supported)
-+		return 0;
-+
- 	if (tb_switch_tmu_is_enabled(sw))
- 		return 0;
- 
-@@ -1033,6 +1064,9 @@ int tb_switch_tmu_enable(struct tb_switch *sw)
-  */
- int tb_switch_tmu_configure(struct tb_switch *sw, enum tb_switch_tmu_mode mode)
- {
-+	if (mode != TB_SWITCH_TMU_MODE_OFF && !sw->tmu.supported)
-+		return -EOPNOTSUPP;
-+
- 	switch (mode) {
- 	case TB_SWITCH_TMU_MODE_OFF:
- 		break;
+Fan, do you have time to look at this patch?
+
+> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+> ---
+> Changes in v5:
+>   - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
+>     f56de278e8ec kept it.
+> 
+> v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
+
+Side note. This comment under the commit message is enough IMO. You
+don't usually need a cover letter for a single patch.
+
+Thanks,
+
+>  drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> index 9c14f93a9340..9529613d1389 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/module.h>
+>  #include <linux/acpi.h>
+>  #include <linux/dmi.h>
+> +#include <linux/mutex.h>
+>  
+>  #include "ucsi.h"
+>  
+> @@ -24,6 +25,14 @@ struct ucsi_acpi {
+>  	bool check_bogus_event;
+>  	guid_t guid;
+>  	u64 cmd;
+> +	/*
+> +	 * notify_lock publishes @quiescing to a handler already in progress.
+> +	 * Do not hold it across ucsi_unregister(): that waits for completions
+> +	 * this handler signals. @quiescing itself has to stay set afterwards:
+> +	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
+> +	 */
+> +	struct mutex notify_lock;
+> +	bool quiescing;
+>  };
+>  
+>  static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
+> @@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
+>  	u32 cci;
+>  	int ret;
+>  
+> +	guard(mutex)(&ua->notify_lock);
+> +
+>  	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
+>  	if (ret)
+>  		return;
+>  
+> +	/*
+> +	 * Keep command completions. Drop the connector number so
+> +	 * ucsi_connector_change() is not reached.
+> +	 */
+> +	if (ua->quiescing)
+> +		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
+> +		       UCSI_CCI_COMMAND_COMPLETE;
+> +
+>  	ucsi_notify_common(ua->ucsi, cci);
+>  }
+>  
+> @@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
+>  		return ret;
+>  
+>  	ua->dev = &pdev->dev;
+> +	mutex_init(&ua->notify_lock);
+>  
+>  	id = dmi_first_match(ucsi_acpi_quirks);
+>  	if (id)
+> @@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
+>  {
+>  	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
+>  
+> -	ucsi_unregister(ua->ucsi);
+> -	ucsi_destroy(ua->ucsi);
+> +	/* Leave the handler installed: unregister waits for its completions. */
+> +	scoped_guard(mutex, &ua->notify_lock)
+> +		ua->quiescing = true;
+>  
+> +	ucsi_unregister(ua->ucsi);
+>  	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
+>  				   ucsi_acpi_notify);
+> +	ucsi_destroy(ua->ucsi);
+>  }
+>  
+>  static int ucsi_acpi_suspend(struct device *dev)
+> -- 
+> 2.43.0
+> 
+
 -- 
-2.47.3
-
+heikki
