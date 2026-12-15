@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295887;
-	b=5ttRMQWFCcrotevjFW9Wy/HbSkrng0y+Szt65ooObrU7McQ2cZ03XZr66rjJcWGkJ2I9
-	 6gKYUZ4AjaGgIv/FcN+vl5ElU4H/TahEdvdQ2Bxx1JExU7p7K0KsTiC3/SGq8NSD7rQVF
-	 XCciGSHOxSTt65dVYIuq+FyBqd1E2UvZba7+wxIrPSk7evyz09e4zy60+pcOCOWfdGzx3
-	 9I8NLYGxtk/bPLvVB6pVT5pc+DM01cE+8v00YPDC22PoH0GdMYiDxbJijemdNPXx78GJ0
-	 u5VG046ao5Zv5EgHRXB5AdFJYpgMyYC59GNHNUI6B8eza6LiHtBNASO0MthGbZJGfSg==
+	t=1797296169;
+	b=ICXV6KN0q+48wnO/NArLVUmxLrKsOyUjKtzv5CIlHr4hfxJ48uh417VDHYnWqi+ZGGFN
+	 Zxs62005AJTsreZ6LePq7hxZQ2OGchhEmrZeXGd1aZuCAm7YZZZCq/TEj2zm5ebj+HVpJ
+	 MmUyHOtaUmikfGtNkZHzY+0uqEjCrI2UPIvyDgijIBAMD/5eWD2FxGfDkSKiVKL8X2Mus
+	 lMq7g28RdwO09e0XyH82xg81ADb+XOmZL21D63krtzSnV06JPSNTjue9qMYj7GXpWA+MG
+	 hYNXDouTVB0UCfGKB0a5JPp7QlF6hawfg6AWLAeGv/k4N5MPzVAE0PYOxbV4fGnTbbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=r+H6X8usYi68JHJbZ85AlbRfp3zDTCXYJyCMLlD9MCQ=;
-	b=F2/ebpfU2fyce6vr9zF99ZNneO+mKFCi4kZoFyRWgSaUO1xX76EEACoFbnXsbufHQ5ye
-	 LzI9GLoju1FonqXODggpYXX0pA7qYPprsKBak30hLPP4T8DrtNg8/hsq5PhuNYNmOR+Jk
-	 K32QpPFYIRpKd65YMLdlqTNb37NGDYruh/kf7LoKhUP39M1cYiYofzvaEcJbSv0AmlIIK
-	 hTaEIl3s36ao0zjnvjthtjxyZ3Rh8WewXbL1FDeIk1CH9TO0nsWMjxXP+RE/gNohECnnm
-	 YjAdQeitTD9uzR4y5+w0/YsboPQDrlAipUTmro5yGpeWbB0ggLajm16pAtUFIwSUtbQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
+	b=pldWXofyO/wrw+10E9Wf+1D7U+4svI6l+iOnISONn/EDkMjTi+HOl9QuTksBnHmG8s0c
+	 CQl2zOrP6gES/YNhTbtuGYt9Bhh1BONr9t+6ZbtHqqdfdp6BCnw2BsbgylZq4RSdTE9Ht
+	 uAzbhH4SzUud7cY31hJnD1vB3DOD3qkXXR2kQM+ABtids7c53UiLpjpMu4iHB/R1UZUhs
+	 hLq8wppcPqXZs+Tgod67pWMKavKeX1Ke5/dN12BUnHdH06izz/RyM/srEh/A/Jq+oucyS
+	 BCBzTDTDNSRM9nVkel0zUUYTjMmxGWGMC7zsp0NDWTLcmK00tcCkM9hrslz0FoXlZCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLRnUlSV;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQ9PFPdK;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCB7606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 00:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCB7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D57F606A321
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 00:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D57F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLRnUlSV
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so75851b3a.2
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 16:51:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQ9PFPdK
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so197933a91.0
+        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 16:56:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797295886; x=1797900686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r+H6X8usYi68JHJbZ85AlbRfp3zDTCXYJyCMLlD9MCQ=;
-        b=LLRnUlSVGdGpSl2sTibtuVGEcVYe41sJREIPjY3cSL8GGr6YFsVWpPHzTAMtBiMUDl
-         yezQrArSpTUIY5j3kO51qBlprksgVqMZ7Zwp8lrxfjikFQboeuBarMCC9+9dJL9n29v3
-         UwqmNHef8qNXtfvL46a1YIadjdBmvsMAd5s78Y6gpJWXxE2YuYchaCYef3Tg2w2Jsk08
-         e9eQJYxkhzwkIJ8bGdIeUV+yvNlc8xO7s98dzPkGLFXEexTBieJQNf0niGCVeCaRJPDD
-         enM3dJVfjggfy3ewe++mQvhhDvD5lXz3F3oT0FfOy7brGKd4JKSqfzP5F/IAIgYC+tAb
-         kdMg==
+        d=google.com; s=20260707; t=1797296168; x=1797900968; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
+        b=kQ9PFPdKLhLFvnGXfmuYWTkaNlWr5ssmPuVOTxOzUWbB38LtdtXZV23GO7ZJ2UKvh1
+         19F3TCetMEvblsSldeJPXDOZ7j37dcPC7G8Q2s+ctk8+yYbhIMXsBveG359F0PydoA/2
+         Iuv22xiFpPFgkS0HuGqOIo5U2lqsE2MoVuSDmmG9wagJfOSguYEwYtfcYJn7gwRbMybf
+         7EUwrVBersYP6Y2uRk8RoKgnMbIHGjLWseBfcy0CF1sJZnsyW60AxQ0paJ/BIEkG7PhN
+         MEdwzVH7b/cxIMrNV4WXsxNcM806hoJZlyjXQKSmZJGEp28QGkd66cRAZDvMSMT7y+C6
+         wo4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797295886; x=1797900686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r+H6X8usYi68JHJbZ85AlbRfp3zDTCXYJyCMLlD9MCQ=;
-        b=zVjWBk17/+NMUdLi3RHy3yItjoT/l0HDZIGwSXbLZAIYaDJ/nyS8pGd/FV0toBqogp
-         S2NGvBF3BG1H5ifSEdKbwBFNgB08o2WJ6QNzXxeTE8NPM9sqXwlDQU4Xy3z429R88zX+
-         EX0lujG8wJToGIGz3CdQHhcsOKIlBRZ6YOkein6buYd1vBCVpFw7N9wpXxj+qJ0pAYOu
-         zaohzTrBAtb3im+qGbVKBywLOlhTID+NbReAibipWpnTxRxNq0LZ12YpfxXVqalEyNg9
-         L9u/2qKL32jPVo1uPQcarhj5nGF1C2r+L2UDWMjkyxlbuNIMMt9aP4IjFyXVyj/CCTiv
-         Qayg==
-X-Forwarded-Encrypted: i=1; AL+hErEhY55DvZApuY6yY4CBXsYXgVRPrZjFeWv0IvqdXwtPlsAg4pKBUwLYAOnNUj4f/OAOiqFkimevi+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlGfjJLXK6Q/5oq8ZT44J0WAsaMZk6qTkaylXXDd8oV95jyoHp
-	Y5eBDYsGQUlYPoWGleC9jEChMem3mPL9rQ28mUhAmpDySeikwHVPvuKs
-X-Gm-Gg: AZFdTZd2fzcQvHwLa0eVLDWTC0xMs6RDAE7rdnktHvFVQcgegtSAeCv+b7GNThFPjgh
-	HfRLRJhpGiRc0BIh3wwoFwXH8aDRPdxk/favMhixjV8d1e9e4HuMvrqK011AoFUqb3htSHcHHXp
-	gzlf7LCDRo9VeB4xdueyOdfgENu+RDWy3hoRdWqVmXdFOHwjGs3vNBl76itcaBepwZGbK+FfaaT
-	nh7WLFpQuh+h8Ki6VifrBbQVfWzEoIpDnbQrLdeKtNSCwkPKi7oncqdiY+b0Y4mgXsAyn9ZY99K
-	S1zCExSMDmyqJfwy1UH7cfc3rKpMhDq4ffNfoeFpL7JUpvwQuHo6r8x29iGKQsQTxHqhNSe2xV/
-	jaTAPQgjQqABCaRqW5N+qX88vR9AJtC52PzN8Tk/e2HXpKFxqzI5hnrBPcKEzLImoCSC9fp2R0S
-	Rk0waLelaXznJnUssbkkK7qejnOH6iJqPm2dgqiSlRRkmFcunscwEfNHQy4CpEbiaLcRoqzpd0s
-	nu9aBJ7XyEbZVG/1sUFV2QljPKrTH20kr7b02ahD40AFfisSFX78+YAjMSyTKrIWlgw7d5v048z
-	Q2qhBOwWGnY=
-X-Received: by 2002:a05:6a00:4c19:b0:8e3:dad8:c440 with SMTP id d2e1a72fcca58-8ef4e76ca59mr386906b3a.18.1797295885753;
-        Mon, 14 Dec 2026 16:51:25 -0800 (PST)
-Received: from localhost ([2001:67c:1562:8007::aac:4468])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm67944b3a.38.2026.12.14.16.51.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:51:24 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	Pooja Katiyar <pooja.katiyar@intel.com>,
-	Shunbo Shi <shishunbo@cmss.chinamobile.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5] usb: typec: ucsi: recover from silent PPM completion in sync_control
-Date: Tue, 15 Dec 2026 08:51:15 +0800
-Message-ID: <20261215005115.1796127-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797296168; x=1797900968;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
+        b=qLo37svBJHTrVEujmNyeM5EzDtCXyG9FBiKLap1AiR0HIN+UHn4h88eQwYByx5Xet/
+         ZbKtvbAF53Gi+T2t2JEQRwX641iS+gmK15r+UVnne6aA0gDCo6ss8UfkHEKrYG7BCZlb
+         6OqJckH8PMJWvvOKz2hcIgaZJB0swOl1gOK1Sk+xgPJg0vU0LCW22/9bL0vax5wHodg7
+         zFHgm4Wb8nMlQdovGENv+xuUncdDXeAfSif1zdaDROvNHkKXIPMfgVkKgcQh3tawkXhM
+         3KojEX615Up+z3QYrpMZ1syj30euKFFY8r1s8nMeyBpihreGofBN/fhDjMbPR5EBMkFl
+         oAkA==
+X-Forwarded-Encrypted: i=1; AL+hErG9KeNr5SSNguJEgVFD4h9tkVt4XCUAG3+cQRkCJAfQawtx8cVbKkWyh9/nt/ce5rA27rmkY6gSlcw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEwV2j2HpotGU38ZyMr7kcBcieHVjhzvBLet89B/Q7/Pjdnmjq
+	jRq/ZbkRj4oOoR+M6xlNJ0g0VADwlxvRcgwz3RWd2KcPHRprlNidnIwDzUymwTYEz+JHrABb1eU
+	kPif8OiBih20P4znaLg==
+X-Received: from pjbbx9.prod.google.com ([2002:a17:90a:f489:b0:3b5:2f80:73c9])
+ (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:524f:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3b8e9ff54a0mr6592349a91.34.1797296167803;
+ Mon, 14 Dec 2026 16:56:07 -0800 (PST)
+Date: Tue, 15 Dec 2026 00:55:57 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,124 +76,186 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6627; i=rdbabiera@google.com;
+ h=from:subject; bh=flB22Gg9oYsBGNm1SQB8SK9rGCCGmMgIRKRLf4PHsyo=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLIVJsi8sDj8IfheaVKY/exPqeYa24W8OCw3b99xtvRfz
+ HehO2/ZOkpZGMS4GGTFFFm4Sy5Jnwrf68BhVbwAZg4rE8gQBi5OAZjIo3qGf/ZrlTV2pz45YZAr
+ O2tJQeU+kzMF9/LiREXvd90peePwbAXD/wrFCevXqPzYlX0pgOnbupyutVE7Ej+tUWj0uiz6q+d 0FzcA
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215005556.1027675-2-rdbabiera@google.com>
+Subject: [PATCH] usb: typec: tcpm: stop VDM state machine and skip CC updates
+ on detach
+From: RD Babiera <rdbabiera@google.com>
+To: badhri@google.com, heikki.krogerus@linux.intel.com, 
+	gregkh@linuxfoundation.org
+Cc: kyletso@google.com, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+When a Source initiates a Structured VDM in VDM_STATE_READY, it
+transitions to VDM_STATE_SEND_MESSAGE and arms vdm_state_machine_timer.
+Similarly, when a partner responds BUSY, tcpm_handle_vdm_request()
+transitions to VDM_STATE_WAIT_RSP_BUSY and arms vdm_state_machine_timer.
 
-Some firmware completes UCSI commands and sets COMMAND_COMPLETE (or
-ACK_COMPLETE for ACK_CC_CI) in CCI, but the notification never reaches
-the OS, so ucsi_sync_control_common() is never woken up.  The driver
-then waits UCSI_TIMEOUT_MS and returns -ETIMEDOUT even though the PPM
-finished the command.  When this hits during initialization,
-ucsi_init_work() fails with "PPM init failed" and the Type-C ports are
-never registered.
+If the port detaches before that timer expires, tcpm_reset_port() clears
+port->attached, port->pd_capable, and port->vdm_sm_running, and
+SRC_UNATTACHED / SNK_UNATTACHED subsequently restarts DRP toggling.
+However, tcpm_reset_port() does not cancel vdm_state_machine_timer, does
+not reset port->vdm_state or queued VDM fields, and leaves
+port->pwr_role set to TYPEC_SOURCE.
 
-This has been seen on several Dell laptops.  The EC logs show the
-completion event being sent, and reading CCI back after the timeout
-shows the completion bit already set.
+When the stale timer later fires in TOGGLING, VDM_STATE_SEND_MESSAGE
+transmits on the disconnected port without checking port->attached,
+fails into VDM_STATE_ERR_SEND, and calls tcpm_ams_finish() (and
+VDM_STATE_WAIT_RSP_BUSY calls tcpm_ams_finish() directly). Because
+port->pwr_role is still TYPEC_SOURCE and port->pd_capable is false,
+tcpm_ams_finish() calls tcpm_set_cc(port, tcpm_rp_cc(port)), overwriting
+TCPC_ROLE_CTRL with static Rp and clearing DRP while TCPM remains in
+TOGGLING. The port can no longer detect source-only USB-C chargers until
+an Rd-presenting partner attaches or the system reboots.
 
-Fix this by reading CCI back from the PPM once with ->poll_cci() when
-the wait times out, and passing the result to ucsi_notify_common(), as
-if the notification had been delivered.  This reuses the existing
-notification handling instead of open-coding a second copy of it:
+Similarly, neither _tcpm_pd_hard_reset() nor HARD_RESET_START cancels
+vdm_state_machine_timer or resets VDM state. An incoming Hard Reset
+transitions port->state to HARD_RESET_START in event_work before
+state_machine runs, so an already-queued vdm_state_machine work item can
+still execute ahead of HARD_RESET_START on port->wq, or a pending VDM
+timer can fire during Hard Reset recovery and clobber port->ams or CC
+while PD communication is disabled.
 
- - CCI is ignored while BUSY is set, so bogus completion bits reported
-   alongside BUSY are not mistaken for a completion;
- - a connector change reported in the polled CCI is dispatched rather
-   than lost (on ucsi_itepd, ->poll_cci() also consumes the pending
-   hardware event);
- - the pending bit is cleared only if the expected completion bit is
-   set.
+Add tcpm_reset_vdm_state_machine() to cancel vdm_state_machine_timer and
+clear VDM state in tcpm_reset_port(), _tcpm_pd_hard_reset(), and
+HARD_RESET_START. Lift the tcpm_can_send_vdm(port->state) check alongside
+port->attached to the top of vdm_run_state_machine() and after
+tcpm_pd_transmit() reacquires port->lock (preserving VDM_STATE_DONE), and
+skip source CC updates in tcpm_ams_finish() when port->attached is false.
 
-If the pending bit is still set afterwards, or ->poll_cci() fails, the
-PPM really has not completed the command and -ETIMEDOUT is returned as
-before.  A late real notification racing with the poll is harmless:
-whichever runs first clears the pending bit, and the next command
-reinitializes the completion before it is sent.
-
-->poll_cci() is mandatory (ucsi_create() rejects ops without it) and is
-meant for reading CCI when notifications cannot be relied on; update
-its kernel-doc to cover this use as well.
-
-Fixes: 584e8df58942 ("usb: typec: ucsi: extract common code for command handling")
-Cc: <stable@vger.kernel.org> # 6.14+
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-
+Fixes: 0908c5aca31e ("usb: typec: tcpm: AMS and Collision Avoidance")
+Fixes: f1fbd950b59b ("usb: typec: tcpm: Fix wrong handling for Not_Supported in VDM AMS")
+Cc: stable@vger.kernel.org
+Signed-off-by: RD Babiera <rdbabiera@google.com>
+Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
 ---
-v4 -> v5:
-- Address the sashiko review and Heikki's request:
-  - Feed the polled CCI through ucsi_notify_common() and check the
-    pending bit, instead of open-coding the completion check.  This
-    honours UCSI_CCI_BUSY (bogus completion bits alongside BUSY could
-    otherwise be accepted, and a BUSY CCI could then loop through
-    UCSI_CANCEL), and dispatches connector changes instead of dropping
-    them (ucsi_itepd's ->poll_cci() clears the pending hardware event).
-  - Treat a ->poll_cci() failure as a timeout; ucsi_itepd can write
-    *cci before failing a later I2C transfer.
-  - Drop the NULL check on ->poll_cci(); ucsi_create() already requires
-    it, and ucsi_reset_ppm() calls it unconditionally.
-  - Update the ->poll_cci() kernel-doc.
-  - Commit message: say UCSI_TIMEOUT_MS instead of "5 seconds" (it is
-    10 s since eb4573cf2fd8), describe the init failure and affected
-    platforms.
-v3 -> v4:
-- rebased onto usb-next (applies cleanly, no functional changes)
-v2 -> v3:
-- rebase and resolve conflicts against v7.2
-- Invert the post-timeout completion check so the empty "silent
-  completion" branch falls straight through to out_clear_bit instead
-  of being an empty if {} with the real logic in the else, as pointed
-  out in Greg's review.
-v1 -> v2:
-- Add Cc: <stable@vger.kernel.org> # 6.14+ as flagged by Greg's patch bot:
-  the Fixes: tag targets a commit already in released kernels, so the fix
-  must be nominated for stable.  Scoped to 6.14+ because poll_cci only
-  exists from that release (absent in 6.11-6.13).
-- Guard the poll_cci() call with a NULL check to avoid dereferencing a
-  NULL function pointer when a backend does not provide the op.
----
- drivers/usb/typec/ucsi/ucsi.c | 11 +++++++++--
- drivers/usb/typec/ucsi/ucsi.h |  4 +++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/usb/typec/tcpm/tcpm.c | 59 +++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index b8a6ed0d5aa7..f9296e486ddb 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -92,8 +92,15 @@ int ucsi_sync_control_common(struct ucsi *ucsi, u64 command, u32 *cci,
- 		goto out_clear_bit;
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index d839695f6f34..9bac681eb34a 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -1122,13 +1122,15 @@ static void tcpm_ams_finish(struct tcpm_port *port)
+ {
+ 	tcpm_log(port, "AMS %s finished", tcpm_ams_str[port->ams]);
  
- 	if (!wait_for_completion_timeout(&ucsi->complete,
--					 msecs_to_jiffies(UCSI_TIMEOUT_MS)))
--		ret = -ETIMEDOUT;
-+					 msecs_to_jiffies(UCSI_TIMEOUT_MS))) {
-+		u32 polled_cci;
+-	if (port->pd_capable && port->pwr_role == TYPEC_SOURCE) {
+-		if (port->negotiated_rev >= PD_REV30)
+-			tcpm_set_cc(port, SINK_TX_OK);
+-		else
+-			tcpm_set_cc(port, SINK_TX_NG);
+-	} else if (port->pwr_role == TYPEC_SOURCE) {
+-		tcpm_set_cc(port, tcpm_rp_cc(port));
++	if (port->attached && port->pwr_role == TYPEC_SOURCE) {
++		if (port->pd_capable) {
++			if (port->negotiated_rev >= PD_REV30)
++				tcpm_set_cc(port, SINK_TX_OK);
++			else
++				tcpm_set_cc(port, SINK_TX_NG);
++		} else {
++			tcpm_set_cc(port, tcpm_rp_cc(port));
++		}
+ 	}
+ 
+ 	port->in_ams = false;
+@@ -1763,6 +1765,17 @@ static void mod_vdm_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ 	}
+ }
+ 
++static void tcpm_reset_vdm_state_machine(struct tcpm_port *port)
++{
++	hrtimer_cancel(&port->vdm_state_machine_timer);
++	port->vdm_state = VDM_STATE_DONE;
++	port->vdm_retries = 0;
++	port->vdo_data[0] = 0;
++	port->vdo_count = 0;
++	port->vdo_retry = 0;
++	port->vdm_sm_running = false;
++}
 +
-+		if (!ucsi->ops->poll_cci(ucsi, &polled_cci))
-+			ucsi_notify_common(ucsi, polled_cci);
-+
-+		if (test_bit(ack ? ACK_PENDING : COMMAND_PENDING, &ucsi->flags))
-+			ret = -ETIMEDOUT;
+ static void mod_enable_frs_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ {
+ 	if (delay_ms) {
+@@ -2981,23 +2994,15 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 	u32 vdo_hdr = port->vdo_data[0];
+ 	u32 response[8] = { };
+ 
++	/* Only run VDM state machine if attached and in a VDM-eligible state */
++	if (!port->attached || !tcpm_can_send_vdm(port->state)) {
++		if (port->vdm_state > VDM_STATE_DONE)
++			port->vdm_state = VDM_STATE_ERR_BUSY;
++		return;
 +	}
++
+ 	switch (port->vdm_state) {
+ 	case VDM_STATE_READY:
+-		/* Only transmit VDM if attached */
+-		if (!port->attached) {
+-			port->vdm_state = VDM_STATE_ERR_BUSY;
+-			break;
+-		}
+-
+-		/*
+-		 * if there's traffic or we're not in PDO ready state don't send
+-		 * a VDM.
+-		 */
+-		if (!tcpm_can_send_vdm(port->state)) {
+-			port->vdm_sm_running = false;
+-			break;
+-		}
+-
+ 		/* TODO: AMS operation for Unstructured VDM */
+ 		if (PD_VDO_SVDM(vdo_hdr) && PD_VDO_CMDT(vdo_hdr) == CMDT_INIT) {
+ 			switch (PD_VDO_CMD(vdo_hdr)) {
+@@ -3137,6 +3142,12 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+ 		for (i = 0; i < port->vdo_count; i++)
+ 			msg.payload[i] = cpu_to_le32(port->vdo_data[i]);
+ 		res = tcpm_pd_transmit(port, port->tx_sop_type, &msg);
++		if (!port->attached || !tcpm_can_send_vdm(port->state) ||
++		    port->vdm_state != VDM_STATE_SEND_MESSAGE) {
++			if (port->vdm_state == VDM_STATE_SEND_MESSAGE)
++				port->vdm_state = VDM_STATE_ERR_BUSY;
++			break;
++		}
+ 		if (res < 0) {
+ 			port->vdm_state = VDM_STATE_ERR_SEND;
+ 		} else {
+@@ -5190,7 +5201,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+-	port->vdm_sm_running = false;
++	tcpm_reset_vdm_state_machine(port);
+ 	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+ 	mod_vdm_discovery_cancel_delayed_work(port);
+ 	tcpm_unregister_altmodes(port);
+@@ -6118,6 +6129,7 @@ static void run_state_machine(struct tcpm_port *port)
+ 			port->tcpc->enable_frs(port->tcpc, false);
+ 		port->hard_reset_count++;
+ 		port->tcpc->set_pd_rx(port->tcpc, false);
++		tcpm_reset_vdm_state_machine(port);
+ 		tcpm_unregister_altmodes(port);
+ 		port->nr_sink_caps = 0;
+ 		tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
+@@ -7115,6 +7127,7 @@ static void _tcpm_pd_hard_reset(struct tcpm_port *port)
+ 		break;
+ 	}
  
- out_clear_bit:
- 	if (ack)
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index c695b7e7420d..7dfebe17558b 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -63,7 +63,9 @@ struct dentry;
-  * struct ucsi_operations - UCSI I/O operations
-  * @read_version: Read implemented UCSI version
-  * @read_cci: Read CCI register
-- * @poll_cci: Read CCI register while polling with notifications disabled
-+ * @poll_cci: Read CCI register, forcing a sync with the PPM. Used while
-+ *	      polling with notifications disabled, and to check for a command
-+ *	      completion whose notification was not delivered
-  * @read_message_in: Read message data from UCSI
-  * @write_message_out: Write message data to UCSI
-  * @sync_control: Blocking control operation
++	tcpm_reset_vdm_state_machine(port);
+ 	if (port->ams != NONE_AMS)
+ 		port->ams = NONE_AMS;
+ 	if (port->hard_reset_count < PD_N_HARD_RESET_COUNT)
+
+base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
 -- 
-2.53.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
