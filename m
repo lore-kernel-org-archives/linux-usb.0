@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342013;
-	b=336hVNWc/GcOhyZ6okxqI8LkWUHcoBbUdlZH37r2POwHhPa9FZA9urSaWujDPE3VXaYr
-	 RzuTVQ0Ew8g6EL8katPdaESZFUSnyfUzFTQ55PhLH74i91z2ZCscuiy4L7aHLHSU033aM
-	 PcgcbgCbCh4bFKJWaezraL3AEneqg2hE/xyyMIsx/mXkcFSfq/Atnvv9Euz1/Pvue+bXx
-	 03Ei//qzw3S2znaNNHh1VTFzJLWzMELFVcoQrhoUf84s3G0MqJxtIhmlKfEUT0w/OFKLd
-	 oDThykQXW8zKyA/T3vC3iZXEI8/zSjAOMcbaZs0H7G3N2ZDfpt5QHiErdWWCsop4Pcw==
+	t=1797342090;
+	b=sxpid6IowFjIFtjbmHplOIcXT8ga0bJzPs++ByA5Q0yseV3gKXYNUL8m/D4XfQeMfxub
+	 6swwMpKOE3GVzThjvXWVWZWivXNa8zYtMSZCeSn0JQWi6cYaIUrl/BDjXJDPgt+7Kkujb
+	 SekC0PvT93+Tv3T/T67bzKe/L4Imbz5hJhVbyYBOe4bIftPd5jZjunq89UZSq/XQaa6Em
+	 vXbPf+maCsWxty3/SwAFZBkG6lB5fnrzBc/VCo+eOyzofD2lB6GSNXfy/MMh198PN/Fpq
+	 tZiPKtsKHV9pvbwIAvkkrVVV2hR/4IAuRxLL75itOyTTijtEzjSlK4wB9DTVaW7i/ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342013;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YZPKDjoUG9Hj7W3gFVZ7nDNiVbt6fdck7rspelEPGYk=;
-	b=2Zi1ziSWoU+z9iBEFT3qFXCYN7tK0spAWUWOjTV5MGcFkMRr7z/P1OLy2OZYV1hP5xzO
-	 qoONB5rcKZVzSmOYQazHmtT5Z7QyLHjJ4kgQcOP05GEwywGLKunAVNigo95OE+tuEQaWa
-	 8vtmCq0KMAziTnKHBwdSw3rDrxxswAh6d410lNyyh8FE3vKjugBaxkk1XxUn3JlDyU52U
-	 2mwwzE8htLozEVmk+edp1XCcvFUuEB3rPGupYLZA44pu/ny1c3TJgY+BKw7YbxK5wcKFM
-	 493naCWnehFR1o4a/mzc+9fCD/199d7+rWh3qQWYCIDWYukdp9W/QUwto1N3cV3yjlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342090;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=M1XGfxVcRxcyBEC86Y8t7dBFhbxeKJP4H4sFJFBzL4Q=;
+	b=LiOlOxzrJpikqR78z9JL0QLKat766//5GTuVZsGTAXyGb+Bl6iAqhQL+VDXVX25HM3IY
+	 OymmpUINGDVDL8Cx49YitNxxQvKnEIPhCuAl/rWcv9hW8sZGImYMppt+5fI3WV/CRavt1
+	 PbelcW+i0RDm20sxjscb2ZinCWz6Xt+TuOt/hvW8/Wo9So5a+FhgHg4czM0R9QGNVjZMs
+	 5WQixl6quV8ygHh0KgpTX12JJKByqGUVclMYYP2C3zhL0IM/4f6j/3B33A9rUeVN1JrTa
+	 lyJyJj4ZcJteQufonk08j6pIj9ZYf6tzn6UR/rnCpHCP3gRDI28pmlNpB/7YA3I4Z1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDBjm2VO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dBUCcC0Z;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8C2606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 13:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D4B606A327;
+	Tue, 15 Dec 2026 13:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D4B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDBjm2VO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D270A1F01564;
-	Tue, 15 Dec 2026 13:40:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342013;
-	bh=YZPKDjoUG9Hj7W3gFVZ7nDNiVbt6fdck7rspelEPGYk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bDBjm2VOZKX+plY8Ie1LIXgPDc3+d3pH+gE0w/MDn27JAa1g6H1svhMXdW58JTpRn
-	 oJJTVCgvPJpFqItURaJi63qjsNGGZqf+g7huWRIZmtHNNd7n+FIP0CY6EVaW9bgN0R
-	 jjO5pmwJgTrY42J3oFn8K8z0sybh9FpytdwZBovylqGiKyKeaD8kwq3M9XpqaALZbE
-	 8TazSlhFE4jGiD9SwtEZRaEPhUZtI+s+hFEy13nVhOBx/R8uTYMujqC2llc9CHBBcz
-	 2ctTUFR9wmTR3oRNUQkgSdRKgziiLP0Y/4iyRGUxi36wdZcyOn1VDojn3QNMPYnS1F
-	 6KW1eKvgBumqg==
-Date: Tue, 15 Dec 2026 15:40:08 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Mohammad Rahimi <rahimi.mhmmd@gmail.com>
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
-	andreas.noever@gmail.com, YehezkelShB@gmail.com,
-	gregkh@linuxfoundation.org, rajmohan.mani@intel.com,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH] thunderbolt: Do not enable TMU on routers that do not
- support time sync
-Message-ID: <20261215134008.GC537374@thinkpad>
-References: <20261214132218.395891-1-rahimi.mhmmd@gmail.com>
- <20261214141451.GQ210128@black.igk.intel.com>
- <rhcfucuc6nb7tklgn3r6tbvhkjm2nmb5uydbd2oxwvmpvu42df@2ady5bkwgsuu>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dBUCcC0Z
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jpdVm69JHzMlxv;
+	Tue, 15 Dec 2026 14:41:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797342080;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=M1XGfxVcRxcyBEC86Y8t7dBFhbxeKJP4H4sFJFBzL4Q=;
+	b=dBUCcC0ZC21ZChp/l5OPZCWS5bavi0tIlPvEOzb3vKUZOBVLyBS6TPiyERDkjwD8acAi+w
+	A+voTyd3lOGgMWqqkaXvb56XlVm5gDhGfZfg5XF4yHuSbsHmkaYGptdtQfGD39e6TEjRe1
+	KVxa9mi/DxDY6FmGPAeg+HAAJXjt5tRi21gkZXWd5GLknf5vAEKyRTzuPgQfHVMU1us8Hf
+	JawCRXrjSPV83TPjSVA1J/dmKa77HAx+TnOMDwdWLXDRyBem/jNqK8qVPbNYwkhKkWppi+
+	rGsWlNdl4DXkBmYHiGhUlmYVQaT3kBugrcqeg8SN0Tabm7htd/+rudUp/kSgkw==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH] usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
+Date: Tue, 15 Dec 2026 14:40:10 +0100
+Message-ID: <20261215134109.167955-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,56 +71,148 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <rhcfucuc6nb7tklgn3r6tbvhkjm2nmb5uydbd2oxwvmpvu42df@2ady5bkwgsuu>
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 693bb8ace9981f59c5d
+X-MBO-RS-META: mqk5nxptcn9zhx3x94jcb4u49wt1ikih
 
-Hi,
+The dwc3_generic_probe() currently toggles reset with controller power
+domain and clock disabled, which means the reset has no effect on some
+SoCs. Change the dwc3_generic_probe() function in such a way, that the
+power domain in which the controller is located is powered on first, the
+clock are enabled second, and finally the reset is toggled third. Since
+the dwc3_core_probe() does its own power domain handling, disable the
+power domain again before calling dwc3_core_probe(). Since the driver
+is not fully initialized when the first pm_runtime_resume_and_get() is
+called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
+this partly initialized state simply by doing nothing. A proper runtime
+pm behavior is invoked only when the dwc3_core_probe() ran.
 
-On Tue, Dec 15, 2026 at 08:11:17PM +0800, Mohammad Rahimi wrote:
-> On Mon, Dec 14, 2026 at 03:14:51PM +0100, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Mon, Dec 14, 2026 at 09:22:18PM +0800, Mohammad Rahimi wrote:
-> > > A router that does not support the Time Synchronization Protocol sets
-> > > the TSNS bit in its TMU Router Configuration Capability (TMU_RTR_CS_0).
-> > > According to chapter 7 of the USB4 specification, the connection
-> > > manager shall not enable TMU on the downstream facing port connected to
-> > > the upstream facing port of such a router.
-> > > 
-> > > The driver never checks this bit, so tb_enable_tmu() always enables TMU
-> > > on the link to the router, falling back to bi-directional HiFi mode if
-> > > nothing else is possible, and also posts the time to the router.
-> > > 
-> > > Fix this by reading TSNS in tmu_mode_init(). If it is set, keep the TMU
-> > > mode off and remember that the router does not support time sync in
-> > > sw->tmu.supported. tb_switch_tmu_configure() then refuses any mode other
-> > > than off, tb_switch_tmu_enable() does nothing, and tb_enable_tmu() skips
-> > > the router without warning.
-> > 
-> > That's right but what router has this limitation? So far all of them that
-> > I'm aware of have been supporting TMU. Or you just looked at the code and
-> > the spec and found out this is missing? How did you test this?
-> 
-> I ran into it while testing with an exerciser test unit acting as a
-> simple device router with TSNS set: the driver still enabled TMU on
-> the link to it.
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 57 ++++++++++++++++++++--------
+ 1 file changed, 42 insertions(+), 15 deletions(-)
 
-Okay so not a real device out there.
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index ad09065825057..0bef57c19590c 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -10,6 +10,7 @@
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_domain.h>
+ #include <linux/reset.h>
+ #include <linux/regmap.h>
+ #include <linux/mfd/syscon.h>
+@@ -111,24 +112,35 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dwc3g->resets))
+ 		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get resets\n");
+ 
++	pm_runtime_enable(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to enable power domain\n");
++
++	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
++	}
++
+ 	ret = reset_control_assert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to assert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to assert resets\n");
++		goto err_pm;
++	}
+ 
+ 	/* Not strict timing, just for safety */
+ 	udelay(2);
+ 
+ 	ret = reset_control_deassert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to deassert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to deassert resets\n");
++		goto err_pm;
++	}
+ 
+ 	ret = devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert, dwc3g->resets);
+ 	if (ret)
+-		return ret;
+-
+-	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
+ 
+ 	dwc3g->num_clocks = ret;
+ 	dwc3g->dwc.dev = dev;
+@@ -145,17 +157,26 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	probe_data.properties = plat_config->properties;
+ 	if (plat_config->init) {
+ 		ret = plat_config->init(dwc3g);
+-		if (ret)
+-			return dev_err_probe(dev, ret,
+-					     "failed to init platform\n");
++		if (ret) {
++			dev_err_probe(dev, ret, "failed to init platform\n");
++			goto err_pm;
++		}
+ 	}
+ 
+ core_probe:
++	pm_runtime_put(dev);
++	pm_runtime_disable(dev);
++
+ 	ret = dwc3_core_probe(&probe_data);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+ 
+ 	return 0;
++
++err_pm:
++	pm_runtime_put(dev);
++	pm_runtime_disable(dev);
++	return ret;
+ }
+ 
+ static void dwc3_generic_remove(struct platform_device *pdev)
+@@ -199,17 +220,23 @@ static int dwc3_generic_resume(struct device *dev)
+ 
+ static int dwc3_generic_runtime_suspend(struct device *dev)
+ {
+-	return dwc3_runtime_suspend(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_suspend(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_resume(struct device *dev)
+ {
+-	return dwc3_runtime_resume(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_resume(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_idle(struct device *dev)
+ {
+-	return dwc3_runtime_idle(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_idle(dwc) : 0;
+ }
+ 
+ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
+-- 
+2.53.0
 
-> I tested the fix with the same setup and an ASUS EX5 expansion card.
-> With the patch, TMU is no longer enabled on the link to the exerciser.
-> For routers that support TMU, the patch only adds one read of
-> TMU_RTR_CS_0 when the router is added or resumed.
-> 
-> The spec explicitly allows such routers: the implementation note in
-> chapter 7 says that a Peripheral Device Router that does not tunnel
-> any time sensitive protocols does not need the Time Synchronization
-> Protocol.
-
-Yes, I know. So far all the device routers out there have been
-supporting TMU so there has been no need to handle this.
-
-The patch is fine but timing wise, I just sent my pull request so this
-will need to wait until the merge window closes (once v7.5-rc1 is
-released).
