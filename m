@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.70
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797339596;
-	b=BPm2EFg4jtojHEDA+vjbLqedDI/pfWTn53HajE5U5WgigWnhhINwCFfReQauP4lciavw
-	 pNe7ChZ260zND9jrn0A4epoGzEHs2eiVCSUWgbUnsFjXxuebfywWfe8uNd+V6WY7l9Hb3
-	 YGtVr3glLqVsvdcaNg+UwHWGGwtFTVMR3qfHgUOJ/o7ObaNWZhfp6qMrAGj0vDjhNu73U
-	 FIu2o7VVjOcpfrW/9I9Ru+4icgfLzlUGz6qpXMcPzjhWOBpHHOD5lL9FUzWfljNJZIlUh
-	 XIgZ+q4Jxyam8ZjfkJfbNFcwgwfVvvGnVZGheqU7Lx4laaNb7yebaD+69GHaX/nrUEw==
+	t=1797340686;
+	b=3YNAKJJ5rTTFWV3kxYHyLOHqerqNZrtmBChxUMbWzIcT0wGusDflOB1/MzQ3ln73Miwq
+	 e9HWj20D9VFVR/BsZymAuAFN84e9cJK+ZpkGnVng5iDVtSA9VA4S14YBnIG1Y4AkoXYUA
+	 YBbSln8TN6rlYV8Q9vq6Et1OI+YeOG/0AWbCNtdf9xHx0UXz5xps3exNAG4x618MidLz+
+	 A9IZTJZsPOlKBPi2GGE/99W7/LKSq7E7E5qGlsXVVbSTVbiIoHT5+FcNG7lqP+vIUj0Y8
+	 n4vIMqQlp7hip8yyy5R73r5/hCcJhftGuT4VVJ33gXAqOwuTzOvd0fKbqqXrgMH41xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340686;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,72 +24,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fMj/Dem29+rYBgSiowHjU/QfONod0lkXU1J1ZJbRXXo=;
-	b=fw5pGctXn9Dzym9fKVKjMZ+4gQpPZAGv/30W/tQNrOEhrgLid6Nf9Vrs7rRXShD8OO+v
-	 O8g8OnDk7ZVecWhmnA9g+p/YQGif9hq5etecW4JB+5eZXAHa1dCjaXDEbEoD/RbfuZURg
-	 zcU8nABTmpXida2iUKPucEx3KMj5Flj3NwJWYwiDxKR5O+luv625S9Tjxm020d/Mti5rT
-	 2yx6xYaVWfqCPZjhPTNhZzBOH+gle4CV6ucbfgRR1XpLMa0HrQ/Q5mmpdRm6UcJ2/fjyT
-	 4Dk1BLyBdksaJJs2g5PlMtB8qBfK4LGdFWAe/SkDFA0K2SIEN1CAJSUwKcOLL14Zr2Q==
+	bh=cD2/prvOhiqoYmBTf2bHlFzj8bx5ncqU25nVwsHdJZI=;
+	b=v7AgUwf9oCSCkZeAIwAyOuTol0LxmJjIwHPBh7TAo0HqYd+0Sy79tdBO05Ya2FpDzAlb
+	 OwjcJ8SY9Q68yJBjTvxRU3g/1KgQi25o9pCY+I7V756vQrgFJP3F81oIgcp9dfjmRq5fq
+	 dHwnFajP2rnl1MXfwrMlzCby1b4a6AeVGyadtxaa/JyKwv7gSj9H9mOOG1hDlPrW1IBLK
+	 zZwIkc53e3t1QWnirS+q4zCbv2FuRo5xWY8smy0H0MVaA1mpj+HjfbVf9cAdKCTwWElsm
+	 NkzAEhonX8kt4GB9XVNvciFr3j8d/02AHebAsbP1LZBhdKdmmBY1jLlxGlR6urB9fQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DYpgl92F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011036.outbound.protection.outlook.com [52.101.52.36])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jZM1V4Nr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.70
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012070.outbound.protection.outlook.com [40.93.195.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6466D606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 12:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6466D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEAC606A31D;
+	Tue, 15 Dec 2026 13:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEAC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DYpgl92F
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jZM1V4Nr
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rqdXBBisXragbkWstBubeafXQpApRS5wsBWljVxwDHsYzE3An9Sc6DoisEo1JA1+GVk8AOLHDkjmvTnxEOR0W3EpTClI1sMgKpFzKT+8ieRfBcLS6OLawJGuyCFx8QiKjBaI+Y9wGXyH9QJyyi11nZn9Nwjw81oamkAEWLZWlBEp4Os+I7XITKSOWwoiGL2PaViy5rlOIWpKJDvdneqcvE5OsaIh9D2AmetqhUbzcaTB8x0Je6oaU/5z6WkhtXVhwm/rRgCfXJQQoTnBW504xNXEKiHkv8UcHgNJ2lx9jhDFJtgh0SA5tFGuAqt3PqVnBKCkE5onDAYpTMQoZQetFA==
+ b=P5tyHm8ttXxXdIJnPsA9vFWQDAy946JERzdRhkKW+gD1JrxJpXWojrCAo7uKAgC6jVg724jDjXUakD2ydes2SV1xiQN6jeR2FvMYmkrLH2WXRpFV2nreFXz0cix0r7y0ZMNC4/GjDILf5hedCbkuBCgH5A7j0ThNQtea2fk/yslV0O9KCRcddcUosKxxuHfUZtqcT28IlQDn40D7i7TjWAAGCMCxZ1JYFy2Xw9HzCigtkdlG7jzhY6A2r7cLl/lnvsPjRiY6xujLB4jIa0nxoQvQW/5X9D+8V5WYgI9B99j1zb7meIzBw6jrEIYbuWKsB3+oWgxZbVighNWjU6W7hg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fMj/Dem29+rYBgSiowHjU/QfONod0lkXU1J1ZJbRXXo=;
- b=WFgh98FB4ym4lTxRkGJe94JzxNl5GZogzDSWFtaK7/Bi8bzYo30J0WWlxM/3vBFrxrsSRxXkYw4bPz6u4l59ED1EqF6nlmBUH2T5UnNiAh0+A0qIrsZiEBJKgDmgjb0C7MAoDHnsUDYNWah9vqS3jx6KhsWAoe/lqiatQy77OtM54ZmCTwsluiP+OQed6NHSVTX9PWnWeIeuT+ADAesn5oauJsBsQkiGYzITfujizKfiCNahWyR1jnfYS/tCm3J2dDAlhpPbjrhWcoKoIDCJ14/JevCo76akqIiIBy1CyD3siZR+l1LOelrYK7dBzf0DXrdw9eQzxzb4nl092pfTOQ==
+ bh=cD2/prvOhiqoYmBTf2bHlFzj8bx5ncqU25nVwsHdJZI=;
+ b=DTH62HsgFdLBuNNTm89OCDB9IXcDRCxoqk4LOvO7JzKxekVpGP96cgqHtV6SCn8jf389M+6I78JwWIMRUNhnn6XHbWFFfhJQ0XDV4PA8dn4G8TwZz8gTlLO3ePtr9GifIJqw3CRJCERFAcYx4gKi4xRD2mKtbSZ3Z7/4aZGXb6qY1peM3SiT/73rRx+Fj8rBxV2FBkS9aABjzlpexYaXunvE2l0BrjpCZCG9gjIX5ngx3VCT+51vPVAzgNyxNmI6KZYK7hBwrc3lyGOUpNw1fp5rZUlu64/xpx9ivOwZ+0yZfEmVfEhyxjapca6A0Eqq3CJV19qThC0dv56wISKXDw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fMj/Dem29+rYBgSiowHjU/QfONod0lkXU1J1ZJbRXXo=;
- b=DYpgl92FevUTZxitmLinhLbJ/r3GJ23avS+PujQ3Fxi5jMxj4cbQY9vVXOrPcvMkKOuoTlENwSQUZoPpl2DnsH8ybHhY21GS8u/f8otrwNGeZTpRb3pfgbTuJp+l9pzFUm8lS35fgsHu/RNhBlguKUVi/YpLWZua/jGccoqVGnA=
+ bh=cD2/prvOhiqoYmBTf2bHlFzj8bx5ncqU25nVwsHdJZI=;
+ b=jZM1V4NrYN+5YjC/rDLNzyrmNK1EKZO3PN+ySvLukGnUE7s0QbSdCvXFQi5Bs1nXBlCKzknd6tVxLZg7xq/SRBkCngRjZZ6ldorHlsVeOaDo9SoBbyAcXisfoxHnj4hVUdWB/LwWZlfYqGqgA1RWuTLuxodJW249MpQTmh48Kiw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DS0PR12MB6559.namprd12.prod.outlook.com (2603:10b6:8:d1::6) by
- BY5PR12MB4083.namprd12.prod.outlook.com (2603:10b6:a03:20d::18) with
+ CH8PR12MB052106.namprd12.prod.outlook.com (2603:10b6:610:709::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 12:59:51 +0000
+ 2026 13:18:03 +0000
 Received: from DS0PR12MB6559.namprd12.prod.outlook.com
  ([fe80::3f99:f532:cf6b:ea46]) by DS0PR12MB6559.namprd12.prod.outlook.com
  ([fe80::3f99:f532:cf6b:ea46%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 12:59:51 +0000
-Message-ID: <e13550ef-28e5-447e-b07c-e5d3042482e4@amd.com>
-Date: Tue, 15 Dec 2026 18:29:44 +0530
+ 13:18:03 +0000
+Message-ID: <42340a16-783e-4fbd-966a-822189f7d4a3@amd.com>
+Date: Tue, 15 Dec 2026 18:47:56 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] thunderbolt: Retry DP tunnel creation that was
- skipped while frozen
+Subject: Re: [PATCH v3 3/5] thunderbolt: Do not complete DPRX work while the
+ domain is frozen
 To: Mika Westerberg <mika.westerberg@linux.intel.com>,
  Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 Cc: andreas.noever@gmail.com, westeri@kernel.org, YehezkelShB@gmail.com,
- Sanath.S@amd.com, mario.limonciello@amd.com, linux-usb@vger.kernel.org
+ Sanath.S@amd.com, mario.limonciello@amd.com, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org
 References: <20261215103728.2585571-1-Basavaraj.Natikar@amd.com>
- <20261215103728.2585571-5-Basavaraj.Natikar@amd.com>
- <20261215105916.GD210128@black.igk.intel.com>
+ <20261215103728.2585571-4-Basavaraj.Natikar@amd.com>
+ <20261215105139.GB210128@black.igk.intel.com>
 Content-Language: en-US
 From: Basavaraj Natikar <bnatikar@amd.com>
-In-Reply-To: <20261215105916.GD210128@black.igk.intel.com>
+In-Reply-To: <20261215105139.GB210128@black.igk.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0268.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1f2::6) To DS0PR12MB6559.namprd12.prod.outlook.com
+X-ClientProxiedBy: MA5P287CA0255.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1f1::8) To DS0PR12MB6559.namprd12.prod.outlook.com
  (2603:10b6:8:d1::6)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -101,102 +102,283 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6559:EE_|BY5PR12MB4083:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2d7979e7-6420-400a-0b1b-08df5aab4e2b
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6559:EE_|CH8PR12MB052106:EE_
+X-MS-Office365-Filtering-Correlation-Id: dcf1fcfd-32d8-48dd-93e7-08df5aadd93e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|4143699003|56012099006|11063799006|5023799004|22082099003|18002099003|261028144727099003|261022105027099003|261026121527099003|261022075727099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|4143699003|11063799006|56012099006|5023799004|261009223027099003|6133799003|18002099003|22082099003|261021123027099003|261022075727099003|261022105027099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	pUZVgWMwsq1YQvfO66L9XVIJUA9G8/6XRJnXzEHtT+2ScdtdwWvEZ8XtwcKp/qZJ2ckd/kNDdSVIh1QHKSoIzxJIywRz4wflYij+VWPHffbAyVym59h8iRBPkZT+RS7mqMx6n3pR0qQ9q1iu6QQmpwSwSamhfdxGxwhhMI3tsASVrxtqwZgiF2VByWuP55vJsMi+JzTEVlTC+9B09Ea/qMDB4yZOOKjQvYXvKOY+XE7vasSr8uZKJF/T9HLbhaHSPQnw/L3LkOEfcdDqg+H4kP/QR5iAcdzYtsFelK7GjmtU5FVWfWW6EgpteEJ9fujO7JATkRm7uDVqNyC1pTf8RrzVyEch62LHL1saKQb7r82cSw/AqfeHZwj1vLKbAe8g69LIDJrsjzJVzImLbHQHLp4EYEJQYQ4OHqG0D+imh+ocIgoN9J8Rkty0VzBeOJbd3349lP8F+mDHvP/EITS7YnVTNCfIECib4qCkNs/PwVyjKOraljjFGvNegIgJR/cwSUARFpC1Z6TTcOAA5koGkQjASYl+YrWovpoh9iE5ZviL47qz8CeoXwnwJSOsCHkJ6WaW2Q7NfDmCRO64MCoNXeM0AfcLmP9kAWKXLGp6z0aaWb72bz1LgEvyu9bdZa9tfjget0nTB6cV3JT8/9Lb/jM+RourER4KxeEKhQasLOE=
+	fpUBBNbEMd3lsX2/dldUAIWOc27Wa9XLvs2AVvNXC3VmoxhAv0Z8A1BJfsCFiOp6zYGMI8tJnviYNTUokXh0Hp/VfKj/pNFJtPsM3O7b1IvPDlBTfiPnuzYWzggZet/qfwz7dZsm5G0DzFra4t7293XAnjoBDb+3zqpqKDRrdVBpWhEes1QyDn7WIUPplcLZPvpuD65niBDGAv0lFaxL7zF+yL6MsvaDbUeoTuKyIE/e870Qb0X91I3F0pmYnDeGP3t6VuX8PCNEBNMTlpAUTcSq/t/Fsl7lDFlxdYtJvVct2z+r09sAMBw1BBUAxGjoYagmG/qD8uXDgYu2qbMkQLbnhNsjH72Ez6ZERjGFSgcA++GcYR5gt9mI79ma9NivSo5P2YrtUzN3P63a5bhIU3OA1DfJKbezFpaExOO1eTScLQoJVX/Ui1Z8F9C4/F5dSxF+yhD6GGi0JgV1GKFP7IIHgY/UvViDIDrO5l1bzDbptLxDCii8YE4hCZRpuMVUREuhzUTdJFEaQtDHsYWH3fvOhCG/IlBzS0qSRRVCZINEAN8TB+45qsVu3KjNw3eFVedQCeBRSp0dk63iKg8nwoSwemEyh+CVwLA8j9HlEqKtkPX7rGb2kY6DYyuCZ2N4l76oDrMTp25/fchRPShYyOwHT3f8pUi4C4izSovPGBg=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6559.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(56012099006)(11063799006)(5023799004)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6559.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(4143699003)(11063799006)(56012099006)(5023799004)(261009223027099003)(6133799003)(18002099003)(22082099003)(261021123027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UWRqZUduZTY3OE0raFA0QnNHdFdTa3R3dG9QMVE1a1VMODQ5cGc1OVpxa0dC?=
- =?utf-8?B?em5HMEFjK1dzSDIrU20vOE5WY2x2b0VUWk5MM3NpU0JGZEdMZzFiMG1NT1BR?=
- =?utf-8?B?YkdYemthRjF4Wk1GbTJwZlg5UHo5Q1hnckRRVGZzN2llcnZLVDlaUTRiT0hK?=
- =?utf-8?B?b0VqaFdmbWtjRDNtdGZJeVdxQ2xTdDVjVThOMnIrRlVlT0JkSmFsdHJHZnRF?=
- =?utf-8?B?eTdRakNCVzArbDRSd1RQa3o4N1FUSjdkZXJXcXRwcHQxUWlENTk3OSsxSGVI?=
- =?utf-8?B?M0dZK2VRUm9xYlhuSkkzcnZNMyt2N2VmTlZ3dHdRa1ZuNC9nZHlia0JZZC9R?=
- =?utf-8?B?L3Nhck1INURQSUNWQld6MkE0cFFjbEhraGdQczJZanBzeXFDNktPQSt6L1Nl?=
- =?utf-8?B?YURIRCsvaW1iYm9IUFN2TGI4TC9YcHB1Tm1NYWRxN0p1WmI5MFAzZno5clh6?=
- =?utf-8?B?REhzOW1ub05DckVBZEhMUVJRY05iUmxla1RnaVlqaU5wNHJFWEhOTS9tQ1V0?=
- =?utf-8?B?NWRMQWdqVHQ4Yk44TWpqTE5aTmUveno3L2dxdzV4OGZEMUVKSk4ydnRtYnpx?=
- =?utf-8?B?Q1djcmczQVZPZEZ0UXdXakZrcXRmTEVMZ3BmcDN3clVxTTlHbzZOSW1RdW1S?=
- =?utf-8?B?ajV4dEl4NzlJbWNiL0ZJMVFicm0wandzRzQ3M1FQdm5KQkwxQ0FUZnhQdUNq?=
- =?utf-8?B?VEcvKzFlRTBTMERiaTh1MmFQa0NrODE0clNSTEFFOGpjWGtvYTlzVHRNRm5F?=
- =?utf-8?B?Y3VJRE1EM25pbE9QYTNDY2JIRkFYU0ZqMjNFUFA1UnA2Z0lwbVdHZTFvdGZk?=
- =?utf-8?B?eFdONG1QVm0wY2JCdExXNHVDY3dLZEZjczBwejVuWjBwTXVkaXhRZEdiVUh2?=
- =?utf-8?B?R3lxa1ZMYjh1eWhiK2hoMUxENlNwNnVJQ0JlVmNQMk9VWjZHTEZXVVMzLzBL?=
- =?utf-8?B?MmROMXFmNWxROGNkSjVvZW90ZEJtK0x2SlAvU2NBaGcwcElIU1dhSkllVUt4?=
- =?utf-8?B?amt3eWJZQzIyZG1TV3lBbUI1NkZweWpZYXpON1FzNjNHSkpLYURqdGdvcGJU?=
- =?utf-8?B?N1UvT0RISFdjZDZsS3JwVndoV0xNTklXaGNSQTNSTEM5NCtZRlZnSmZhYzB0?=
- =?utf-8?B?dVRXSmRKOEUrMGp1QWFiaWVucWZjTFVDeVZEOEkrbjRlT2psRHFIWGdFclE0?=
- =?utf-8?B?Sk5DSnQ4WHo0azJFL2ZhSDZZSytMVU9NdGlKbnoxSWpuTHVJd0MyaHpiMng2?=
- =?utf-8?B?WkFRdUtTVzdJVjEreEo0eVB3QVhlQmVsOWg5VFlvekgrbldvOGRISkVaOGR1?=
- =?utf-8?B?dVVLSkhBSEFCNXVLcHBjaGVXNnlvd2dKdWVZV1lJTzF0TzN0MHZuSGlLT0Za?=
- =?utf-8?B?SW1uUjJrdGFjbUZZV1l0MkFwOWZlVDlLTTIxeW1ETlU1WlRHT1ZzdFZaY0ZO?=
- =?utf-8?B?K0NBZWc3ZlpLOUtDNzlSbGNuN3ljTkwyV3B6UnlvQjg4VHMwOEw3L24wamVn?=
- =?utf-8?B?dVgrRXhLdUlDUUhHalRMWjNnN0ZVL2Q3Zlh2VmtMNytXa0wvYjcwbjNacHRm?=
- =?utf-8?B?Zm96M1RzdTN1K0F2Y1RnTndIdTQ5Q0FjMXBJY0w0eVpDT1d5d0tEckdNSnJY?=
- =?utf-8?B?UlA2Qy9wMWdmcVF5YlRJNnlQRUV6UERDWVM3bTBpSDlrczZ3SkFQcWo3a0xk?=
- =?utf-8?B?YjZUNUxyOFpzekhpdzJXTkdnOE02VjA0SWJnNlNsSnZ2Mm1zRUhRRVhCdDZ0?=
- =?utf-8?B?RlU0UDlMYjJsd01TelpkTlZjclhsYkh5VExHS1hKM3dyd21XZ2Q2YjdXdVNU?=
- =?utf-8?B?WmhXZWRyWVpsQkh4K1RoTWY5WEpLaWFWSFlHdStaNXg5M20wUFdUL3hkUllO?=
- =?utf-8?B?RkV4Z0szZ2RCdGpNMVJiNmhzaTd6QmUvOFF6WTFkZ1MrNEh4REtsUmhBbHF4?=
- =?utf-8?B?c2NPclBxUS9la2owZm53YkhGWWFHOCthaXM4cEd0R0xDNW4yTjg0YnhXSG1F?=
- =?utf-8?B?aGVVdy9JOXl4ZDVuNDREUXhWQk9hM2lJeURKR3NtRkVJL095VWZrRVF1LzFC?=
- =?utf-8?B?Ui9CMEdYR01xQkNJSzE3bHZmaEhaTE9vNVBGbklwaTVjMEpwU0hKdDBYK0tq?=
- =?utf-8?B?S1ovZ01nS1ExbitaanhZdkJxVEpXK0t1bkJnMnFSVm9pSXJqbXdmcEJWL2pl?=
- =?utf-8?B?dGM5N0pldEkvTDBHM1pWUFRHWVZ4eEVBdjB6cTFwNGZHdVdTK1RYUmNPVmEw?=
- =?utf-8?B?VkVSREpNZ1hVSUhOYklweVhSVEJyd2gvVjd0WVdldlhqclNUUFczc3dtUG5V?=
- =?utf-8?Q?SyUXP4n6fBxjTKt6bb?=
+	=?utf-8?B?L0xoaURMekF0cDNuU3FQRlZuOUpPbEFEQTVZM1VuaGpEaEk1eFVqbnkwUDkv?=
+ =?utf-8?B?RG51WE1HZjJiaTVaMk1lMkFoeFN1YUF1M2ZNc05zQVhxUFpTMFhhTWtUY0Jt?=
+ =?utf-8?B?TnFOYm9ydzNjYngyeHpvOXVjRDFWS2dqSzhQYms4b2ZoUkFZa09ndTNsUVp6?=
+ =?utf-8?B?MkRlRHFJMmhsVzNiekRVT2VONlJWVGJSWVZwNVlmTlZ1cFBneHkrdlI5TGda?=
+ =?utf-8?B?RXBJbjBKTkFxZ1VRMEh3aVhjaU4xM1YxY01LOHlBRGJ3ZXBSNlJ3T2JMRmE1?=
+ =?utf-8?B?Zy9VbUlEcmlPem1nQVFPSWtFM09ReHdNQkt5REFvV21yOWRqRlo1SHVoQ0c5?=
+ =?utf-8?B?MlBNSml0VlE2V25paXE0MjdwdzZmZjBvZkNEaENRRW81S0xsL3dKdm13WmZ4?=
+ =?utf-8?B?VUp6emdJYk9pUkc4akl1Vk1SemF5RS9MbUVPbkE5RHgzYm5ZSHJUazduelFl?=
+ =?utf-8?B?bVEzdDhzUUVtWnNtdVYzVzl3SDdjRmhQeUlEbyt0dVQ5bFRpZWF0Y084WUFE?=
+ =?utf-8?B?R3VBMk5mREVFVEtEY3BRWVdaK3UzUW05R0R2Wjg5aXh0TGplY1hpTTBzTGlP?=
+ =?utf-8?B?SDJOcE14amFxalIxdUMxV3ZBb203ejVyV1h1QnZHb3VqQTZBTWlBMjN3NVJP?=
+ =?utf-8?B?eTVyZ2VPVng0RXJmNTlYdnpzWURGM2Zka3FFelhsZFU4bi9OWWg3Zmw3V0pp?=
+ =?utf-8?B?Mm5hN2RSLzlCSldWVzc5RlZhdFZxUlIrMjBxbkJIRlJXWXNQQ0txWXhyM1Vq?=
+ =?utf-8?B?Uzg0SmowZ1hDZ291MW56bWVPREhHVW1lcXg1R05XSjkrVytQZTZEYWZ4cmhH?=
+ =?utf-8?B?ZWkwRTl2UDZTMUFXTjZrb3hOMWc0Q3NsODNlOHk3TTdiZkNjK3RHVTkwcnpX?=
+ =?utf-8?B?UE0vN3BkQzRXNFR5Qnh3OFlsZlZuQWtsMDVYdko2ajBIMDVZY0phQkE0bHU0?=
+ =?utf-8?B?TEFuanFVTy90ZVArcE5vaFBqMUdscHRRVDFFaCtYUXdxa0VDbTZMZktoTHp0?=
+ =?utf-8?B?RTRpdnowb0YyQW1teVFKaGhTL3RRSnNBOHlOTUY3SkR5aXN0MEhDTzREZVlu?=
+ =?utf-8?B?QmtCK3pwWDZpaS84MlZZWnc5OHNnU2d1amRqK3pnQjhadnVLV2J1TmZ2MXNM?=
+ =?utf-8?B?YlQrUVpvZ29pVXZHYjVYRzV3UHdwbnNUa2pucUNiR3pVYTJMUXRmRTNRenpQ?=
+ =?utf-8?B?U3QxNWxIbE51R1Y5dlZNZ2pVdm13YjVNUHJnSUpCQ3hVY0hQOXRuN3AzTVlT?=
+ =?utf-8?B?ZzJ6M1VuTFRkMGJoRWxmZkJZenQ2ZlFDWVY3ZDhpK2FYekUxRnhQZ01ybGI1?=
+ =?utf-8?B?UG8wRWhFWGtaTkxUMCt4L2lxL01HeDBORm1ZZGtNUW14bW1EaDRPVStIT3h0?=
+ =?utf-8?B?N0RXM0wyYjhWeVJ0UkxrZHlVS2YwTjZmbThTdEdVSCtQc001KzZDOTNKajBC?=
+ =?utf-8?B?Z3ZReDJTM2F5TS9Ndm4wVVRnNGtnc1ZvTTVXRUFtaVpjMFRQYzJUeW9EK0Ev?=
+ =?utf-8?B?SGhha202eUg0cjRmZFhYY2ljUmhkK2xrMXBaQmg2Z0YyTHI2QklNWStqY2pz?=
+ =?utf-8?B?enV3aHhXSlpDY3NiUEF4c2s4Wmw5WlB0UDdTbnRvWEFLa1JmWlJQRDZCQU9K?=
+ =?utf-8?B?MUo1VmRiVUVBUlAvbG4zeTZRdmJpaUtDa294WnFUK0tHdDQwOGIxT0hvRHcz?=
+ =?utf-8?B?bEVib3dxUjJYb3Rmemh3UERzUm0rYXlRdVAremc3UUJjOGR0Nzl0c1ZFY3Vr?=
+ =?utf-8?B?L2FwL0k1ZXZ6NW02KyszaytIRUs3UXVZTGFmZEtNeklmd3hzTGN4bmwxZzFr?=
+ =?utf-8?B?VTFZYjI0ZVo3d3hMV1Nmb1NabVRvK0t0WDQ2TG5xSnlZbkJENitNVEpnMlow?=
+ =?utf-8?B?bjJNaHpPVDY4VVdXUzBiV25wY0tmL3lBYXgrSVlFSUt1dmdUSFQxRnlua0Vl?=
+ =?utf-8?B?NXp2dWZLdnFOaUxUN0R4MFNRSTBqemh5QkR6U29PblFJWFczMmhsUHl0cUZI?=
+ =?utf-8?B?TjJTMDJGN2xoZ01FdkdUVUsybStpYXE4R0tSK2JMMWJkcXF0VkllU0JkaTNa?=
+ =?utf-8?B?Y3FEWnc0VytIQXNsakxsdVFIWmR0RVJ1SFpIK3J0VW9iMG1Kc01heUR2YXY0?=
+ =?utf-8?B?bkw2b1FaNEhXclVaUnNVUE00QkhQd3JQRVBudGxtS2ZEeWJvaXZaZnorQUpM?=
+ =?utf-8?B?VW4xS0NCYU1Ec2pMY2VTMFUyK2N2akRDcjhqSG85SWpCS1VCOVRZWnIrbDQz?=
+ =?utf-8?B?WkFUWGMxaWozU1hSNENFOEltM3VEaDFOZEwySXdZQXpsWjdTdFpoTWQ1UjVn?=
+ =?utf-8?Q?LTyARB8lJXAxyrN0Dv?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2d7979e7-6420-400a-0b1b-08df5aab4e2b
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcf1fcfd-32d8-48dd-93e7-08df5aadd93e
 X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:59:50.9548
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 13:18:03.3783
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5wFAxvGeBiAvXCJGQ1nl6zncfyo9rjOaUwkgNnEo7F9wrALYl1wZ5F3awR2hOSEY9nDP340PW/2H/Mfk11AT1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4083
+X-MS-Exchange-CrossTenant-UserPrincipalName: SNueLtJdbA6PpontH8W+dbR0eYzNoNn5tOiYtMmb4QcecrbMSJw87YgiPTNiCi/TnL4y99RJTuRFJax5ybg5qQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB052106
 
 
 
-On 12/15/2026 4:29 PM, Mika Westerberg wrote:
+On 12/15/2026 4:21 PM, Mika Westerberg wrote:
 > Hi,
 > 
-> On Tue, Dec 15, 2026 at 04:07:27PM +0530, Basavaraj Natikar wrote:
->> tb_dp_resource_unavailable() queues tunnel_dp_work to pair the remaining
->> DP IN and DP OUT adapters once the tunnel has released its HopIDs. If
->> the domain is frozen before the work runs, tb_tunnel_dp_work() finds
->> hotplug_active cleared and does nothing, and nobody queues the work
->> again when the domain is thawed. The adapters are then left unpaired
->> until the next plug event.
+> On Tue, Dec 15, 2026 at 04:07:26PM +0530, Basavaraj Natikar wrote:
+>> When the domain is frozen for hibernation tb_domain_freeze_noirq() stops
+>> the control channel until tb_domain_thaw_noirq() starts it again. The
+>> hardware is still accessible but tb_port_read() and tb_port_write()
+>> return -ESHUTDOWN during that time. The DPRX work of a DisplayPort
+>> tunnel is not canceled so it can run in this window.
+>>
+>> Commit 2794d3a2040e ("thunderbolt: Reset topology after
+>> suspend-to-disk") put DPRX polling on hold while the control channel is
+>> stopped. However, this only covers the routers we poll, that is USB4 and
+>> Titan Ridge. For the rest the work marks the tunnel active and calls
+>> tb_dp_tunnel_active() right away. With Thunderbolt 2 and Thunderbolt 3
+>> routers before Titan Ridge reading the consumed bandwidth then fails
+>> and we tear down a tunnel that works fine.
+>>
+>> Fix this by calling tb_dp_dprx_poll() for all DisplayPort tunnels. For
+>> the routers that are not USB4 or Titan Ridge it reads the DP IN adapter
+>> with tb_dp_read_cap() instead of waiting for DPRX. This returns
+>> -ESHUTDOWN while the control channel is stopped so these tunnels are
+>> put on hold the same way. If the read fails for any other reason
+>> nothing changes, the tunnel is marked active and tb_dp_tunnel_active()
+>> deals with the failure as before. With Thunderbolt 1 routers the tunnel
+>> is already established and there is nothing to read so they are left as
+>> is.
+>>
+>> tb_dp_read_cap() is moved up for this, no changes to it.
+>>
+>> Fixes: d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel activation asynchronously")
+>> Cc: stable@vger.kernel.org
+>> Co-developed-by: Sanath S <Sanath.S@amd.com>
+>> Signed-off-by: Sanath S <Sanath.S@amd.com>
+>> Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com> 
+>> ---
+>>  drivers/thunderbolt/tunnel.c | 101 ++++++++++++++++++++---------------
+>>  1 file changed, 58 insertions(+), 43 deletions(-)
+>>
+>> diff --git a/drivers/thunderbolt/tunnel.c b/drivers/thunderbolt/tunnel.c
+>> index 787ff53be5f4..8f60c349cea7 100644
+>> --- a/drivers/thunderbolt/tunnel.c
+>> +++ b/drivers/thunderbolt/tunnel.c
+>> @@ -979,6 +979,38 @@ static void tb_dp_post_deactivate(struct tb_tunnel *tunnel)
+>>  	}
+>>  }
+>>  
+>> +/* Read cap from tunnel DP IN */
+>> +static int tb_dp_read_cap(struct tb_tunnel *tunnel, unsigned int cap, u32 *rate,
+>> +			  u32 *lanes)
+>> +{
+>> +	struct tb_port *in = tunnel->src_port;
+>> +	u32 val;
+>> +	int ret;
+>> +
+>> +	switch (cap) {
+>> +	case DP_LOCAL_CAP:
+>> +	case DP_REMOTE_CAP:
+>> +	case DP_COMMON_CAP:
+>> +		break;
+>> +
+>> +	default:
+>> +		tb_tunnel_WARN(tunnel, "invalid capability index %#x\n", cap);
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	/*
+>> +	 * Read from the copied remote cap so that we take into account
+>> +	 * if capabilities were reduced during exchange.
+>> +	 */
+>> +	ret = tb_port_read(in, &val, TB_CFG_PORT, in->cap_adap + cap, 1);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	*rate = tb_dp_cap_get_rate(val);
+>> +	*lanes = tb_dp_cap_get_lanes(val);
 > 
-> Hm, when we put the DPRX work to hold during freeze it will keep re-queuing
-> the work as long as the control channel is stopped, no?
+> You can make these optional but if not..
+> 
+>> +	return 0;
+>> +}
+>> +
+>>  static ktime_t dprx_timeout_to_ktime(int timeout_msec)
+>>  {
+>>  	return timeout_msec >= 0 ?
+>> @@ -1015,9 +1047,26 @@ static int tb_dp_wait_dprx(struct tb_tunnel *tunnel, int timeout_msec)
+>>  
+>>  static int tb_dp_dprx_poll(struct tb_tunnel *tunnel)
+>>  {
+>> +	const struct tb_switch *sw = tunnel->src_port->sw;
+>> +	u32 rate, lanes;
+> 
+> .. these can be declared inside the block below:
+> 
+>>  	int ret;
+>>  
+>> -	ret = tb_dp_wait_dprx(tunnel, TB_DPRX_WAIT_TIMEOUT);
+>> +	if (tb_dp_is_usb4(sw)) {
+>> +		ret = tb_dp_wait_dprx(tunnel, TB_DPRX_WAIT_TIMEOUT);
+>> +	} else if (sw->generation >= 2) {
+> 
+> u32 rate, lanes;
 
-Yes - for the tunnels whose DPRX work is held, the completion and the
-tunnel_dp_work it queues happen after thaw, so those are fine.
+OK, will move them into that block. tb_dp_read_cap() then stays as it is.
 
-Two narrow cases remain:
-1. Thunderbolt 1, where the DPRX work is not held (tb_dp_dprx_poll()
-   returns early), so tb_dp_tunnel_active() can still run while frozen.
-2. tunnel_dp_work queued just before the freeze, e.g. after an unplug.
-   tb_freeze_noirq() only clears hotplug_active and does not cancel it,
-   and tb->wq is not WQ_FREEZABLE, so the work still runs in the frozen
-   window, sees hotplug_active cleared and does nothing.
-In both cases the DP IN adapters stay unpaired until the next plug event.
-It only matters if the system keeps running after thaw, e.g. when
-hibernation fails after the snapshot - which is what this patch handles by
-re-queuing from tb_complete().
+> 
+>> +		/*
+>> +		 * No DPRX done to wait for but this tells us if the
+>> +		 * control channel is stopped. Any other failure is left
+>> +		 * to tb_dp_tunnel_active() as before.
+>> +		 */
+>> +		ret = tb_dp_read_cap(tunnel, DP_REMOTE_CAP, &rate, &lanes);
+>> +		if (ret != -ESHUTDOWN)
+>> +			return 0;
+> 
+> But should this return just ret here, or convert it to -EINPROGRESS?
+
+Right, with 0 the work is not queued again and a failed
+read is only noticed when tb_dp_tunnel_active() reads
+the consumed bandwidth. I think converting it to -EINPROGRESS
+is better. Then it works the same way as with USB4 and Titan Ridge:
+the read is retried until the DPRX timeout and only then the tunnel
+is failed. In v4 I will drop the early return so that the switch
+below handles it.
+
+> 
+>> +	} else {
+>> +		/* Thunderbolt 1, the tunnel is already established */
+>> +		return 0;
+>> +	}
+>> +
+>>  	switch (ret) {
+>>  	case 0:
+>>  		return 0;
+>> @@ -1044,16 +1093,14 @@ static void tb_dp_dprx_work(struct work_struct *work)
+>>  	 */
+>>  	mutex_lock(&tb->lock);
+>>  	if (!tunnel->dprx_canceled) {
+>> -		int ret = 0;
+>> -
+>> -		if (tb_dp_is_usb4(tunnel->src_port->sw)) {
+>> -			ret = tb_dp_dprx_poll(tunnel);
+>> -			if (ret == -EINPROGRESS) {
+>> -				queue_delayed_work(tb->wq, &tunnel->dprx_work,
+>> -					msecs_to_jiffies(TB_DPRX_POLL_DELAY));
+>> -				mutex_unlock(&tb->lock);
+>> -				return;
+>> -			}
+>> +		int ret;
+>> +
+>> +		ret = tb_dp_dprx_poll(tunnel);
+>> +		if (ret == -EINPROGRESS) {
+> 
+> Because otherwise we don't re-queue the work?
+> 
+> I already sent my pull request for v7.5-rc1 so you have now time to make
+> full test round and get this sorted before sending next version.
+
+Sure, we will do a full test round before sending v4.
+
 
 Thanks,
 --
 Basavaraj
 
+> 
+>> +			queue_delayed_work(tb->wq, &tunnel->dprx_work,
+>> +					   msecs_to_jiffies(TB_DPRX_POLL_DELAY));
+>> +			mutex_unlock(&tb->lock);
+>> +			return;
+>>  		}
+>>  		if (!ret)
+>>  			tb_tunnel_set_active(tunnel, true);
+>> @@ -1287,38 +1334,6 @@ static int tb_dp_alloc_bandwidth(struct tb_tunnel *tunnel, int *alloc_up,
+>>  	return 0;
+>>  }
+>>  
+>> -/* Read cap from tunnel DP IN */
+>> -static int tb_dp_read_cap(struct tb_tunnel *tunnel, unsigned int cap, u32 *rate,
+>> -			  u32 *lanes)
+>> -{
+>> -	struct tb_port *in = tunnel->src_port;
+>> -	u32 val;
+>> -	int ret;
+>> -
+>> -	switch (cap) {
+>> -	case DP_LOCAL_CAP:
+>> -	case DP_REMOTE_CAP:
+>> -	case DP_COMMON_CAP:
+>> -		break;
+>> -
+>> -	default:
+>> -		tb_tunnel_WARN(tunnel, "invalid capability index %#x\n", cap);
+>> -		return -EINVAL;
+>> -	}
+>> -
+>> -	/*
+>> -	 * Read from the copied remote cap so that we take into account
+>> -	 * if capabilities were reduced during exchange.
+>> -	 */
+>> -	ret = tb_port_read(in, &val, TB_CFG_PORT, in->cap_adap + cap, 1);
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	*rate = tb_dp_cap_get_rate(val);
+>> -	*lanes = tb_dp_cap_get_lanes(val);
+>> -	return 0;
+>> -}
+>> -
+>>  static int tb_dp_maximum_bandwidth(struct tb_tunnel *tunnel, int *max_up,
+>>  				   int *max_down)
+>>  {
+>> -- 
+>> 2.34.1
 
