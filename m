@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354069;
-	b=Jn6PQAsa+GTY03kgCoULqcd6A3OuAkivEq3xCXbfE98H/46Lk4XJoiDdULIxzoFoy50f
-	 /eSOyKiFF2xCrpTzSq8gxsfCRt/LIQCegyitTqfEYCk6G0N67oqARfdxyfD1oVRsFGN5z
-	 3qqLL5HEsfxmmduvTWct+5N1oUDMPwJb2rSD84lJXCMMt301NPIxWWzvgiHsM+5/mRLAd
-	 uuXSlW1t+iPRRojJx8fZTNgzehggl5rOzSeLs068hhtS/g24NKSdfZX9EO9Hq0phpAFoh
-	 LrAgRt1mZKr8+luldyCLCwKYpRB3zGW4cgdxZcL9ScIJlA68GbWxmQjGbcbouv9A7Zw==
+	t=1797354440;
+	b=ZPrlmScuS3wm9P8h4W83nVQC0hUtTRdNjOSFb3YKG4OatSQiCQ7juQQTPgXt7E+I5PQm
+	 EQwyRG7iAXVVME5yw1SsvZajs9sfkRKGa3CJrGaR0MTRCBWkXN6h0cQQ6WDKKoQJY1Q98
+	 qWMAV1gbPtib59NMpkpsTXSKriLZ+8KVoCwwipGlSQhlCCqEHSf3OckBU85tIBMguuAPr
+	 wKSikWkq7Z3nZHZkL/tm+JNJ9Cgv21IZ8r7uD9uvlLs9hL7Lojzs/oe6MeKenSsD7L4rK
+	 31enzVVoAogRLmJFMxP2zNonxIbRWevrp9+mlxAnjJGJZsq0ai3LQgVrR11P0XIzbXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
-	b=N6NuA30G3Tv9zPcytbTNjbtRCKjC9QcIIlZxEwGhGwADcZ3WkV4Lz5fwIKrOE/MPBbNX
-	 l/n910T8HyEDrjTy87Wu3m5qdZWwYlzppeZVQHR3p9bBrGwPqkC8Yd1sIBaw7xWUnOBpF
-	 zRIZGT+lbcSMGu8/Fjmb73QAVJ+dXf0y39jzlqb9zv4ZR74sta4zp5dv1PzpG02acx58A
-	 pWp+y2XJguNR/OBuX+tsW2pNrdjTsfEXEU0uuoors2q1Fpt1MY1lxJa4ZRo8XX7a9EgrR
-	 St7hlifva7zWSXVOISPVR0SdVrE+o5v82rYwIIrN5CPbKICvs6dMHe1wyDKVgdi8S8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354440;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BhDi+3THKxbB/oAJDuQaf0f8IgF37AWWlBw+D7sDIeg=;
+	b=AzGPpxEAzOvetfLTgLAY7uws8wEEoQ+ZFH9UaKiYoNyRZJK5wYI42yfVoziURBPpg3z4
+	 2WMspPc0hbQZdqlekRPq+62hMa67PVBw/BZaLN/mN3V2a070dji4C7pXHKFE1x0GFf/WP
+	 bV1IsoV1VTe4tqvepXB1wOnnsDUK+in27QBl/hQnXlJvcsZGp4rpOZAyq4ic2b35wa4hO
+	 2tE3UGJnoUxsX6z8ptVj8/bQia4nSxzDwnjq3qRfMavt7uOSqZh4Nm/2HbMZhuavLMTCt
+	 KqAULdwJZdIRnGbaQ16WL5/AfA0Io4ZrkztDdKfeXWELFjU+fRHda3kQXzkzA4JI18Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Emxnz3/r";
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ActmWuLv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEBD606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 17:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FEBD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC6F606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 17:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Emxnz3/r
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so851087a91.0
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 09:01:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354068; x=1797958868; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
-        b=Emxnz3/r4iAlH5THfeynP9Ud5hMmVI0guF1W34pCDG3A2o6d9kiABkP39L8q3m9Uk2
-         qMIXNtERZuZSS99BsN9YuvvvNFuoRoyDtiTRWBMOl/5g+ft1zzOez6UiR96AKwH9nkYj
-         +Kd5M9MeD6QrkGhGtqN/Zt2eOqdHP1AUJMN9I5sGhfOAnB4xCXAZBtzjjWjgUTazjFEb
-         KdoQKtVoMZ4V6yfgB2aye7tzm/TxD+jXRTcMXiGbQiMXrufeQoU2aUtEWRbOS43bD3QM
-         ENqlURZEj2MsOHxGLFfR8ZNBk77vbYvoraspH39kcyS7o5NEBYQI14cxwtFtVMCu23xV
-         ZvCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354068; x=1797958868;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
-        b=f+NvO3qzC4XRG29jjlYhn+yEQtx+4Wkwoq7ekGiyaAGrhsvry3ooLXriWGmSI0Tpo8
-         I6q4+wkjJH4+AYBEJ5vzMjK3oSTk3AQiCBvLcUZPE/El+3BTj6xK1cCR+bHJAA2sKuFp
-         5ttBsE/Qzk86glWKwtS8EKiqTjarf/uCNY+Dc4QJSdNsP46nwIzFqumSpyYzFVK50R9V
-         MQ5Btdflu/IAAH9LcqhKP6vu/79ypCqs3i7/DuLZ89CcI5GGWxPehl85tFxfQlxBxp9h
-         WR5omqxRo/HLViTHAYAUFrus4YUMylu/e/tRrtNf/N7t572kliBU771R6LGNyP7ml7vL
-         nFrg==
-X-Gm-Message-State: AB4q+uG0IN3qNR3BiUQqPnUZZEWMBTKhqtdNnhfohLKjLrqhLuLfeCag
-	p+fmv/5NL19FrHtuvs/yn+nxZ4xByoBKpXBsMucj6FjLSjeWMcIPwpDu
-X-Gm-Gg: AZFdTZcPGR5GL3FGVHf6ArCWAuiZWyh0sMl2U805zQPbH+KM6NK/L1p7PdQdqEnHH+X
-	I/YpHYj9wWgHPa+qCM+ZPE4Zk1T+zDYfZFzlRVlalYTxhxpnWIrA6Yo9g2gV6sZTK9JJTJXmZtO
-	YLNu6X/7UXliMHD+O3Sr2i1uTwOx4h6tDZEoAZBPsodURmxQtT89uxux37QGS9xCJTKNGhllMUe
-	JwhMwkuMyv9aCMloXh6m3JVuc/PMuBOEX7mlfldrdqoqUqnlzPeVTEN9bhlwCEV4GDdtKGMQya4
-	7ayAkstMvJB5vjDdLuUg67+LMxlbjQYKcnm0Fl80ETOCQZxuCd/p8kCG/05ZPPZXa6DGmUho4/O
-	m1UqLEg4mHeNApBhKHhJXKUQcyzkL/rLryoXfUTchHrlNvK7vZgySCKR83+Kbr46bXdiDacaBFD
-	8RTJSmPOfX6J0n9nYcxNhtZe5KYkLbUcFalLODHIbN4ymTL6uZqPgSDYxzh3kL9DmwyZhs1ZJat
-	KO2nU3IPHAQkVX8DfE5QB1EX0iBfELL+yHfTyd7iUsRdQ/ge/w3aI0GmKUmPyz1wESz9Ex5oHv+
-	EX8RC1KLA6zW+TerI8mDVNASCT44WNfX6Qv0TbGYhtabxtqHeX8MHc0yyxIu5TWNmiP8G4B+4NQ
-	=
-X-Received: by 2002:a17:90b:3b82:b0:3b0:9781:ee8b with SMTP id 98e67ed59e1d1-3b946175751mr110995a91.26.1797354068313;
-        Tue, 15 Dec 2026 09:01:08 -0800 (PST)
-Received: from localhost.localdomain ([2406:b400:f14:146e:b779:4831:3712:872e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm5128758a91.8.2026.12.15.09.01.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:01:07 -0800 (PST)
-From: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
-To: Thinh.Nguyen@synopsys.com
-Cc: linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
-Subject: [PATCH] usb: dwc3: gadget: clarify event buffer handling
-Date: Tue, 15 Dec 2026 22:30:53 +0530
-Message-ID: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ActmWuLv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A8531F00936;
+	Tue, 15 Dec 2026 17:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354439;
+	bh=BhDi+3THKxbB/oAJDuQaf0f8IgF37AWWlBw+D7sDIeg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ActmWuLvPQaJ1R9uF7c9FE0NjLRM2p0AXxIZDuyoX/bKTsKT/Jj/VyvPhBwZGKEE7
+	 iG+nZoolEkvkDbBanO5465xe/428IwuGq8E3TrzVDq+R6SheXVvu1xa2mlJo8DEYFb
+	 7elrk1h5hZ4H0++Hylj3HhrwXCGlc+fXTBq3d6EvoFtAJUx9MKedxd4pUoroyq0rdU
+	 FkvVOVVxymYNW7Ap4oSsAhChGLY5IF1Uhzzn4KjsAX125mgwefZY9ibYZ0KGAZdqR4
+	 GNyEvDAlO7l7Ju2q42NO2j53/30VSGCk67udPQ/g/2LW0Nt18GXWpnSlwi06z91lll
+	 0gcut/jG/ef7g==
+Message-ID: <sashiko-outbox-271133@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: dwc3: gadget: clarify event buffer handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mahendra Reddy Cheemalamarri" <mahendrareddy0435@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
+References: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -94,43 +59,62 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 17:07:19 +0000
 
-Document that 4-byte event processing and ring-wrap behaviour.
-The current gadget driver does not use Event Data TRBs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: dwc3: gadget: inaccurate event size and ring-wrap comment
+--
 
-Signed-off-by: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
----
- drivers/usb/dwc3/gadget.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+commit cd91137cfbc9e9c09cfdbdc61000870dc0e859e9
+Author: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
 
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index c7d82a2550f5..18c959a20646 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -4671,16 +4671,13 @@ static irqreturn_t dwc3_process_event_buf(struct dwc3_event_buffer *evt)
- 		dwc3_process_event_entry(dwc, &event);
- 
- 		/*
--		 * FIXME we wrap around correctly to the next entry as
--		 * almost all entries are 4 bytes in size. There is one
--		 * entry which has 12 bytes which is a regular entry
--		 * followed by 8 bytes data. ATM I don't know how
--		 * things are organized if we get next to the a
--		 * boundary so I worry about that once we try to handle
--		 * that.
-+		 * Gadget events are 4-byte words. This driver does not use
-+		 * Event Data TRBs, which produce 12-byte event records.
-+		 * dwc3_check_event_buf() handles copying data across the ring
-+		 * boundary before this loop processes it.
- 		 */
--		evt->lpos = (evt->lpos + 4) % evt->length;
--		left -= 4;
-+		evt->lpos = (evt->lpos + sizeof(event.raw)) % evt->length;
-+		left -= sizeof(event.raw);
- 	}
- 
- 	evt->count = 0;
--- 
-2.47.3
+usb: dwc3: gadget: clarify event buffer handling
 
+This commit replaces a comment in dwc3_process_event_buf() to describe
+4-byte event processing and ring wrapping, and uses sizeof(event.raw)
+instead of the literal 4 when updating evt->lpos and left.
+
+> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> index 9164698fffd8a..85d65f9d0df2a 100644
+> --- a/drivers/usb/dwc3/gadget.c
+> +++ b/drivers/usb/dwc3/gadget.c
+> @@ -4666,16 +4666,13 @@ static irqreturn_t dwc3_process_event_buf(struct =
+dwc3_event_buffer *evt)
+>  		dwc3_process_event_entry(dwc, &event);
+> =20
+>  		/*
+> -		 * FIXME we wrap around correctly to the next entry as
+> -		 * almost all entries are 4 bytes in size. There is one
+> -		 * entry which has 12 bytes which is a regular entry
+> -		 * followed by 8 bytes data. ATM I don't know how
+> -		 * things are organized if we get next to the a
+> -		 * boundary so I worry about that once we try to handle
+> -		 * that.
+> +		 * Gadget events are 4-byte words. This driver does not use
+> +		 * Event Data TRBs, which produce 12-byte event records.
+> +		 * dwc3_check_event_buf() handles copying data across the ring
+> +		 * boundary before this loop processes it.
+>  		 */
+
+[Severity: Low]
+Are the new comment and commit message accurate about what produces 12-byte
+events and how ring wrapping works?
+
+Event Data TRBs are an xHCI host-mode feature and do not exist in DWC3
+gadget mode.  The 12-byte gadget event is VndrDevTstRcved, avoided only
+because dwc3_gadget_enable_irq() does not set DWC3_DEVTEN_VNDRDEVTSTRCVEDEN
+in DWC3_DEVTEN.
+
+Misattributing the 12-byte event could mislead someone into enabling
+DWC3_DEVTEN_VNDRDEVTSTRCVEDEN without 12-byte handling, causing the 8-byte
+payload to be parsed as two spurious 4-byte events.
+
+Also, dwc3_check_event_buf() mirrors bytes into evt->cache at their
+circular ring offsets rather than linearizing wrapped records.  4-byte
+events never straddle the end of evt->cache only because evt->length (4096)
+and evt->lpos are 4-byte aligned, whereas a 12-byte event still could.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215170053.2767=
+87-1-mahendrareddy0435@gmail.com?part=3D1
