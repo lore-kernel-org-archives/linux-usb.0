@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342590;
-	b=QKG5PMomLZ65AeKIKSxnpedA2XEUwXNc4nGT44FRHw7rrZy19HldnNed7DoHsFg2jiKQ
-	 SS96ohgvWZ3GjryF35d9LWVXECNREg5Tv0Q2rB7pxhO9vV8yTei4YdR8V0E/gSZQQu7a3
-	 WOAEthkaB6fMRHMVj3pOOLwgfKdo2EkSJg/Hi75VhpaZewkO8nDr1p8buOv2S53/gtOAV
-	 vyfuVsv+cYNI2OYeJ0E8vR6iwQ8cVfxYUkAuY+vpDR4reuhiF5NbITY6Yb9SkR5Lk4BSr
-	 Me0UqVR56kSZAQSRWowjq4Z9qZxsfpnrs7Qf7gkbUpyTx2ruYI3HfswEFW3b7SgGcYA==
+	t=1797342603;
+	b=YgCJ20dhlujfCs9nkOPmgG2e1WnN4Rxyz/4KtZkdfxRlbtjthukTcc2+coodybF3tvz0
+	 zXIF+2MbuymhcrnK/3HT28LWNH8tyLifdfeD5iY1w9zeE3nirq+r4uf5iT5MOzAj6glff
+	 yChw2LOfszGj+gbXG+Ci3T9KaWhLxnatwhFkpljuOg0/pImZSr7Ud7VALFMSswu4eiQMp
+	 kdG8DHgpqd6D/lDgzrQLlSrI4jLhmbSrHzaJL+/hi5Al2feL2sx9TnTEwRqyxLE/3OKV2
+	 xb5GzVLDsDVs5KWa4HJNrTAafavmHyXdbzXaXTlOqiR0U+V/VHnqM+Upw8swC8XinKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342590;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TCviDMlpdEQvl+BburQ0pOfwTbbAOFqpTdTjZFDAxLc=;
-	b=xCSjkTuZsZDmoknddawb921GSF40hq238iREkLVIimLvR6C8MSAJWRjD9eOUbucT1xUb
-	 825pkJ/as/FqSYkLVJCPqH0BS4oxzZrBqHt6ZgAvjPVdsDcS/Wejf1CMLEx6i93n1zRS5
-	 If/l//6qnUAJ4Qb8pLx/vpwAEz0L5lXlbzcZgdk6tqtACr4EDzsAk1a8SJmgddVZmr6GM
-	 hqNy075kYD5db9+KQm0NiWYXRM4Z9TcLSt0sLVUhLyDikcxe9roiQi8QPc3BP+RSnQ7X+
-	 I3bYhxJ+bmeoEczVh8I+YcpmgdejoCRDuPX+9aLX4uq4ld75TDnR3IiW+IS/23nnBCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342603;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Rt4AwTD543jqlvipbuL1IgtIa+xsdK0xN67fO7v0AT4=;
+	b=lqbq5ga7w6g5eQV9OBDNTg6vmHT7IoEfBF/QHXG1wQbrxFKcwr734jVla8cTQ5RHyS/C
+	 wlGQ848GuVcF24UhzXLbhJbHp+ZoiCMBPEUsF/nL2M0Q5ZeYw+m0wR/7uc3i4ktqN7YC5
+	 1Cqhdipi691FpwdYaR4ILSlgHgT33r885/3vBME0y5XW30D1AVM/mbeZBfbhml5tol6GJ
+	 l2A6xF6MHemxfG4bSRz8WDQpEKu7C0E4OvHgiH820WBkneSJyr/pnzDxxzLpfT/6pja+Y
+	 7sw/sL9cTY7azvjvKeUBv8IA+7GJfdEkVw3KoeI/sjLHwnFAVj6FTCW6SR9wALLyobA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLiQiZCc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGK++3tt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13331606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 13:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB58606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 13:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLiQiZCc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4531F00936;
-	Tue, 15 Dec 2026 13:49:49 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGK++3tt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9AEB1F00936;
+	Tue, 15 Dec 2026 13:50:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342589;
-	bh=TCviDMlpdEQvl+BburQ0pOfwTbbAOFqpTdTjZFDAxLc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CLiQiZCc/m2kDo5k7txdZ1LfsTE76bZzLActNzwEUIFwAEGEE8mdeJxcmBPeLx2G6
-	 KTttjUTcEjQ2VNUVB1U5s7BCI1RDwPA09iFhIdWGWeH/IH8EmX4MIUY4a1KQ9uQPZm
-	 WXbPDikBKUd3RSFZ4WUZJUoq9Tp/YGLmHTywpdaPL+B7/kqyMxTDJ1my9suqcFdtqh
-	 3zGMLTm7uEuSFA0f2m+MamaB/z9HKQSYWu4Bo9aHyaJxfrPpNRE/UGM+oSPRZrLVP2
-	 X+y8sh2z2CKy+hg6MSKUgGxfkWgrfVbQur2dboHMlUn00RXjoU8+5Oe5KWfJHxfm7A
-	 UUA8rt4qYHgmw==
-Message-ID: <sashiko-outbox-270720@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: dwc3: dwc3-generic-plat: Assure PD enabled during
- probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-usb@vger.kernel.org
-Cc: wsa+renesas@sang-engineering.com
-In-Reply-To: <20261215134109.167955-1-marek.vasut+renesas@mailbox.org>
-References: <20261215134109.167955-1-marek.vasut+renesas@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797342603;
+	bh=Rt4AwTD543jqlvipbuL1IgtIa+xsdK0xN67fO7v0AT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RGK++3ttnExNM5yvV37epIYCJ1zklVdDpluyOPLRfIFZ/nCk6KbPcvu6/LM75Xh9C
+	 dRgAE1jDU4V95XqZKCZa80H3axcDAgrHzzUD4PZe2xHmkxy+9Vio0aVnIrTVshBWkd
+	 H6GkE4DaD3kvsUkJMEm5KUaC7QcYo4QScNsBt7WRd3M9/wuf8XyPoThLlTYkoUT6sj
+	 CcxTMlmTl5FU05eZ36t5guBVPuVBxHB+7ggHdxIhvIENUJZBmlPiRscEUVILYSJm/t
+	 J21IyxmVz0gS1Ee4HrV9wvk8cuDe2zZ2UV+Qfih4WdY4kDKY8AcKPplNqFT4wG/hUr
+	 M6OP1uja00Wbw==
+Date: Tue, 15 Dec 2026 15:49:58 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Basavaraj Natikar <bnatikar@amd.com>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	andreas.noever@gmail.com, YehezkelShB@gmail.com, Sanath.S@amd.com,
+	mario.limonciello@amd.com, linux-usb@vger.kernel.org
+Subject: Re: [PATCH v3 4/5] thunderbolt: Retry DP tunnel creation that was
+ skipped while frozen
+Message-ID: <20261215134958.GD537374@thinkpad>
+References: <20261215103728.2585571-1-Basavaraj.Natikar@amd.com>
+ <20261215103728.2585571-5-Basavaraj.Natikar@amd.com>
+ <20261215105916.GD210128@black.igk.intel.com>
+ <e13550ef-28e5-447e-b07c-e5d3042482e4@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,199 +62,53 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:49:49 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <e13550ef-28e5-447e-b07c-e5d3042482e4@amd.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] usb: dwc3: async pm_runtime_put() before dwc3_core_probe()
-  powers off genpd
-- [High] usb: dwc3: dwc3g->num_clocks is always 0 after moving clock
-  setup
-- [Medium] usb: dwc3: missing pm_runtime_disable() on
-  pm_runtime_resume_and_get() error
-- [Low] usb: dwc3: unused linux/pm_domain.h included instead of
-  linux/pm_runtime.h
-- [Low] usb: dwc3: missing Fixes trailer for commit e0b6dc00c701
---
+Hi,
 
-commit 295dfbd2a3fdb7dff148d6ceebb6f59535a4d9fe
-Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
+On Tue, Dec 15, 2026 at 06:29:44PM +0530, Basavaraj Natikar wrote:
+> 
+> 
+> On 12/15/2026 4:29 PM, Mika Westerberg wrote:
+> > Hi,
+> > 
+> > On Tue, Dec 15, 2026 at 04:07:27PM +0530, Basavaraj Natikar wrote:
+> >> tb_dp_resource_unavailable() queues tunnel_dp_work to pair the remaining
+> >> DP IN and DP OUT adapters once the tunnel has released its HopIDs. If
+> >> the domain is frozen before the work runs, tb_tunnel_dp_work() finds
+> >> hotplug_active cleared and does nothing, and nobody queues the work
+> >> again when the domain is thawed. The adapters are then left unpaired
+> >> until the next plug event.
+> > 
+> > Hm, when we put the DPRX work to hold during freeze it will keep re-queuing
+> > the work as long as the control channel is stopped, no?
+> 
+> Yes - for the tunnels whose DPRX work is held, the completion and the
+> tunnel_dp_work it queues happen after thaw, so those are fine.
+> 
+> Two narrow cases remain:
+> 1. Thunderbolt 1, where the DPRX work is not held (tb_dp_dprx_poll()
+>    returns early), so tb_dp_tunnel_active() can still run while frozen.
 
-> usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
->
-> The dwc3_generic_probe() currently toggles reset with controller power
-> domain and clock disabled, which means the reset has no effect on some
-> SoCs. Change the dwc3_generic_probe() function in such a way, that the
-> power domain in which the controller is located is powered on first, the
-> clock are enabled second, and finally the reset is toggled third. Since
-> the dwc3_core_probe() does its own power domain handling, disable the
-> power domain again before calling dwc3_core_probe(). Since the driver
-> is not fully initialized when the first pm_runtime_resume_and_get() is
-> called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
-> this partly initialized state simply by doing nothing. A proper runtime
-> pm behavior is invoked only when the dwc3_core_probe() ran.
->
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+TB1 should be fine, the tunnel is already established and there is no
+polling going on that needs the control channel.
 
-[Severity: Low]
-This fixes the probe initialization order introduced when the driver was
-added.  Should this include:
+> 2. tunnel_dp_work queued just before the freeze, e.g. after an unplug.
+>    tb_freeze_noirq() only clears hotplug_active and does not cancel it,
+>    and tb->wq is not WQ_FREEZABLE, so the work still runs in the frozen
+>    window, sees hotplug_active cleared and does nothing.
 
-  Fixes: e0b6dc00c701 ("usb: dwc3: add generic driver to support flattened")
+And this one, I'm not really sure it's worth the added lines and the
+variable. Users never hit this. I would just drop it for now.
 
-> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
--generic-plat.c
-> index ad09065825057..0bef57c19590c 100644
-> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
-> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-> @@ -10,6 +10,7 @@
->  #include <linux/clk.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
->  #include <linux/reset.h>
-
-[Severity: Low]
-Does this file use anything from linux/pm_domain.h?  The newly added
-pm_runtime_*() calls are declared in linux/pm_runtime.h, so replacing this
-with #include <linux/pm_runtime.h> would avoid relying on transitive
-inclusion.
-
-[ ... ]
-
-> @@ -111,24 +112,35 @@ static int dwc3_generic_probe(struct platform_devic=
-e *pdev)
->  	if (IS_ERR(dwc3g->resets))
->  		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get reset=
-s\n");
-> =20
-> +	pm_runtime_enable(dev);
-> +	ret =3D pm_runtime_resume_and_get(dev);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "failed to enable power domain\n");
-
-[Severity: Medium]
-Does this error path leave runtime PM enabled?
-
-When pm_runtime_resume_and_get() fails, it drops the usage count but does
-not disable runtime PM.  Returning directly leaves runtime PM enabled on
-the unbound device, skipping pm_runtime_reinit() cleanup and triggering an
-unbalanced pm_runtime_enable() warning on a later probe retry or rebind.
-
-Calling pm_runtime_disable(dev) before returning here (without
-pm_runtime_put(), since the usage count was already dropped) would keep
-the runtime PM state balanced.
-
-> =20
-> +	ret =3D devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
-> +	if (ret < 0) {
-> +		dev_err_probe(dev, ret, "failed to get clocks\n");
-> +		goto err_pm;
-> +	}
-> +
->  	ret =3D reset_control_assert(dwc3g->resets);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "failed to assert resets\n");
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to assert resets\n");
-> +		goto err_pm;
-> +	}
-> =20
->  	/* Not strict timing, just for safety */
->  	udelay(2);
-> =20
->  	ret =3D reset_control_deassert(dwc3g->resets);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "failed to deassert resets\n");
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to deassert resets\n");
-> +		goto err_pm;
-> +	}
-> =20
->  	ret =3D devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert=
-, dwc3g->resets);
->  	if (ret)
-> -		return ret;
-> -
-> -	ret =3D devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
-> -	if (ret < 0)
-> -		return dev_err_probe(dev, ret, "failed to get clocks\n");
-> +		goto err_pm;
-> =20
->  	dwc3g->num_clocks =3D ret;
-
-[Severity: High]
-Is dwc3g->num_clocks now always set to 0?
-
-Moving devm_clk_bulk_get_all_enabled() above the reset calls means ret is
-overwritten with 0 by reset_control_assert(), reset_control_deassert(),
-and devm_add_action_or_reset() before this assignment.
-
-As a result, dwc3_generic_suspend() and dwc3_generic_resume() pass 0 to
-clk_bulk_disable_unprepare() and clk_bulk_prepare_enable(), leaving
-controller clocks enabled across system suspend.
-
-Saving dwc3g->num_clocks =3D ret right after devm_clk_bulk_get_all_enabled()
-succeeds would fix this.
-
-[ ... ]
-
->  core_probe:
-> +	pm_runtime_put(dev);
-> +	pm_runtime_disable(dev);
-> +
->  	ret =3D dwc3_core_probe(&probe_data);
->  	if (ret)
->  		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-> =20
->  	return 0;
-> +
-> +err_pm:
-> +	pm_runtime_put(dev);
-> +	pm_runtime_disable(dev);
-> +	return ret;
->  }
-
-[Severity: High]
-Can pm_runtime_put() followed by pm_runtime_disable() power off the genpd
-before dwc3_core_probe() accesses DWC3 registers?
-
-pm_runtime_put() queues an asynchronous idle request on pm_wq, which races
-with __pm_runtime_barrier() inside pm_runtime_disable():
-
-CPU0 (probe)                      kworker (pm_wq)
-dwc3_generic_probe()
-  pm_runtime_put(dev)               /* queues RPM_REQ_IDLE */
-  pm_runtime_disable(dev)
-    __pm_runtime_barrier(dev)
-                                  pm_runtime_work()
-                                    rpm_idle()
-                                      dwc3_generic_runtime_idle() -> 0
-                                      rpm_suspend()
-                                        genpd_runtime_suspend()
-                                          genpd_stop_dev()
-                                          genpd_power_off()
-    /* waits for suspend */
-  dwc3_core_probe()
-    dwc3_core_is_valid()          <-- MMIO read with genpd off
-
-dwc3_core_probe() reads DWC3 registers in dwc3_core_is_valid() and
-dwc3_cache_hwparams() before touching runtime PM, then calls
-pm_runtime_set_active(), which updates runtime_status without resuming
-genpd.
-
-If pm_wq wins the race, those MMIO reads run with the power domain off
-(risking bus aborts or -ENODEV) and leave runtime PM active while genpd
-is powered off.
-
-On the err_pm path, the opposite race outcome cancels the queued work via
-__pm_runtime_barrier(), so the device is not synchronously suspended on
-probe failure.
-
-Using pm_runtime_put_noidle() before pm_runtime_disable() at core_probe
-keeps the domain active across dwc3_core_probe(), while
-pm_runtime_put_sync_suspend() on err_pm suspends synchronously on error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215134109.1679=
-55-1-marek.vasut+renesas@mailbox.org?part=3D1
+> In both cases the DP IN adapters stay unpaired until the next plug event.
+> It only matters if the system keeps running after thaw, e.g. when
+> hibernation fails after the snapshot - which is what this patch handles by
+> re-queuing from tb_complete().
+> 
+> Thanks,
+> --
+> Basavaraj
+> 
