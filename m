@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348250;
-	b=BaCa3bhJRoCV4OC+WSJ6rs71NMic3/akdGrxV3XluibGSFxzQF/mUPydL2QgEDpfvep6
-	 8VRVqLZgwGnbjPs7I68zSYQEt1xGnyBFq1t/igWGFPViaT9tvWe4OVYuA2bXOmUVBSv7Z
-	 zgEwFdxA9IMW0jeZddHT0E4LyYwZ7YuqZlZyXCY6yPujb0jIaUsj3rkYbdA+ZSuO0huQe
-	 +OJv+qS6BYL34cClmdada9V3PLe40YITizxjUyAUWdjlKj83AffjzlGl3lr+7DQwSkuIs
-	 6WgBMUOgOrWRsSpmyfTuQjZvcTm9/ejNfN6XVYbtX9mZSGXFbioORzgpE4h5BeuXStw==
+	t=1797348276;
+	b=fkvwDoRkIgZHWz8xFRTY4HCZbahnRzGZWJgdOG4Vkbhwicne9zYScf4Eokb6FM4JVdOM
+	 oW7rvmsNuNiJLCWnAwvTqzZMpWefWBGa82vJbRHVP3FKVprQabGPzYGuePv5/9iYaLN9Y
+	 1M02yoc9FLl8cnRf0jrwyIpkSIsatRwUce4WZOeIn/Idq05C226yNTqWVuRhaf62+DcWF
+	 smYAHifG7SE92MS/0ctkn8sMxMwguwqmkw2aojuYHA3zPyxr7Kkde5Dc/FuxkDTcsXLvi
+	 gq9G1kLwx4HD487Z3qKEEylLS8nkIjLZNHOnM96SesvLSW4Zshu+Xd+vdzOZYMwjZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348276;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=X2aHySRUtUxilY6/MWsSLer0QcMHuEGfeq0BH84lxdU=;
-	b=3Y3NQcJWqu5Y5PYovvcHaKYZB1ERrCdG2x5b8ghnT7aS3INgualU/eoann7hFML6FhmE
-	 CxE02EORYbYo2X4M24JkLcn+9eiDxlASnP7x6KFrq+CYwe5blXiX9TNr2T0RNk8gET8bO
-	 yolkAmOx7yjYUQYLKWmv8eAUwrWpSmD6xwbJGAIu7i5Ory1mDIV2A86OLuL9uP637TGzP
-	 /mROWYxwkArnhaD4vigP9lmcgvojY8oGl0BSdhMQscYGnvlsWXPz3ig8C/FAOqbwDkb4b
-	 SC2lqMTbc3POg4Kw37vJrqsMOGmHmDhQxuOFelhP8dGsxLx5YZoi6w/kd59s9LVSIig==
+	bh=HTTW4EnzemF4MLizzKt0uthwxGjVCnqhsJ2CJO1udgU=;
+	b=sMS8Gzt97hGBVBYvJGs8eY6pOx53h+a1N0p/JQKi2LfuGJpWTfuBtoVwTQh+xRHh9ziK
+	 e+YbdMqq1YC8Sm6bmDojbgvzU7XSLirsWEzQtvPtLPAjae8bqtpRTAtEzVZquDvfx8w3d
+	 xqwAHi3atR9AjMlfakAHzfGj4XKva3qmzdl/kEcTkMAMO08HPH+7DqLPbR3uDGsWGQE+P
+	 CzlNG5X7ZSqows2kdhQ7fjLroLgSRcOoETYjs8/gv1pq3lveSZUxMKECal65fsifVRDRV
+	 UmRv93eK1ApfEMTE76TWU2UCm1TdF9kbECTMwfkS1Sxahk0B2ZHP4DXc8/GuXa3GLhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSfAh5Pq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b14No8+Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7330E606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E1B606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSfAh5Pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3958E1F00936;
-	Tue, 15 Dec 2026 15:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b14No8+Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607E21F01564;
+	Tue, 15 Dec 2026 15:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348250;
-	bh=X2aHySRUtUxilY6/MWsSLer0QcMHuEGfeq0BH84lxdU=;
+	s=k20260515; t=1797348276;
+	bh=HTTW4EnzemF4MLizzKt0uthwxGjVCnqhsJ2CJO1udgU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lSfAh5PqH2huA7/1V/BB7rg5sl2PcWIixZLQZ0Z4z7yoSmRg3jpcFAttlat26CXNT
-	 cPEHDtDENId/DxlqCA1XacEHQerrcRTUhoUba3D+MNRoTIFO2AAL8Djz/8kjHfF+eR
-	 6QOTB1BBIyt/FWYUeVlxw5txBs59Ihg+xU/BUgCb+ONbVPV862/SgSzrJoMzTefgUz
-	 IIj47OAb2iDcALzBJI4lldRrHxnw8EX5t3ujg/EIFW87BL/wpld/nNf489Zm9Jlcbc
-	 cyoZ9+9sUQlDrj44+fezsV3MbdGdY18pCruykdKjoeGOEQvSIhxiW7Byw22gi8mfBU
-	 nQhIx+vmKJSrA==
-Message-ID: <sashiko-outbox-270940@kernel.org>
+	b=b14No8+ZpKyWZYVJdqc9o2Qe6PMarUR2V/z/aZnx6OcmulfuIA6mkehzbaRrQHPuD
+	 TEWwdWIDUD4frg6wSv136v7h1w47mZIIJtApKD2HnX3HrGzUxpssBAOBwXEHkvAipC
+	 7KbbwYau5j/QA3ENYG5wvGv0NQ3wwZbFCS9mLqtgPlnnLK0/Io6lIqd7srDwZZRwe9
+	 1GMJZgolq+QTkbc4WPW9zfrT4Kqcy4R1srKp/5m3Yap2VvRFFIOWLHxM+I6Fo5lMIG
+	 p+8fe51SWeySiJkmYQhDI9gSnJjNEtJv/VpgKS2oJr4bltYuN3swf3vY4EAlXzQTuG
+	 T6su4NT/TPWaw==
+Message-ID: <sashiko-outbox-270944@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] usb: typec: qcom-pmic-typec: pdphy: reset the
- PHY for each PD session
+Subject: Re: [PATCH v3 4/4] usb: typec: qcom-pmic-typec: support wakeup on
+ attach and detach
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <89ef9ac354a76e756273a14c5557a510ce8b0c8f.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+In-Reply-To: <be966525cae3496380cd0f9e2fad6a7c0799d470.1797346316.git.vladislav.poplavskiy2004@gmail.com>
 References: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
- <89ef9ac354a76e756273a14c5557a510ce8b0c8f.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+ <be966525cae3496380cd0f9e2fad6a7c0799d470.1797346316.git.vladislav.poplavskiy2004@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,119 +61,115 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:24:09 +0000
+Date: Tue, 15 Dec 2026 15:24:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: rx_on stays stale when
-  set_pd_rx(false) fails
-- [Medium] usb: typec: qcom-pmic-typec: lazy disable_irq() replays stale
-  IRQs on restart
+- [Medium] usb: typec: qcom-pmic-typec: stale cc_pending left set on
+  resume
+- [Low] usb: typec: qcom-pmic-typec: missing wakeup cleanup in remove()
+- [Low] usb: typec: qcom-pmic-typec: mix scoped_guard() with goto error
+  handling
 --
 
-commit cbf64c210dfb68b2dc48bdaff4d5ae2cf679e5a1
+commit b7b5ec5041fc75b1e869041bad148e04a1bfe15d
 Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 
-usb: typec: qcom-pmic-typec: pdphy: reset the PHY for each PD session
+usb: typec: qcom-pmic-typec: support wakeup on attach and detach
 
-This commit resets the PD PHY in qcom_pmic_typec_pdphy_set_pd_rx()
-whenever RX is re-enabled after being off, while serializing RX state
-updates with PHY start and stop.
+This commit adds suspend/resume support and optional wakeup on attach/detach
+and CC state interrupts to the Qualcomm PMIC Type-C port driver, deferring
+port IRQ notifications until resume and retaining pending CC notifications
+across debounce windows.
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/driver=
-s/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 07eedf2805abc..f7c7952eb935d 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/=
+typec/tcpm/qcom/qcom_pmic_typec.c
+> index 58d1e6aae637d..aae8430d6ae71 100644
+> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+> @@ -110,6 +110,9 @@ static int qcom_pmic_typec_probe(struct platform_devi=
+ce *pdev)
+>  	if (ret)
+>  		goto pdphy_stop;
+> =20
+> +	/* Off by default, userspace enables it through power/wakeup */
+> +	device_set_wakeup_capable(dev, true);
+> +
+>  	return 0;
+
+[Severity: Low]
+Should qcom_pmic_typec_remove() tear down this wakeup capability with
+device_init_wakeup(&pdev->dev, false)?
+
+Driver core unbind in device_unbind_cleanup() does not disable wakeup or
+clear can_wakeup, so unbinding leaves power/wakeup sysfs attributes and any
+enabled wakeup_source attached, and a later rebind inherits the enabled
+state instead of starting disabled.
 
 [ ... ]
 
-> @@ -418,6 +425,55 @@ static int qcom_pmic_typec_pdphy_set_pd_rx(struct tc=
-pc_dev *tcpc, bool on)
+> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
+/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+> index 97eb45259f7ae..28b5fe16ffc5f 100644
+> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+
+[ ... ]
+
+> @@ -370,6 +386,14 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_d=
+ev *tcpc,
+>  	bool attached;
+>  	int ret =3D 0;
 > =20
->  	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
-> =20
-> +	return ret;
-> +}
-> +
-> +/*
-> + * Start a PD session from a freshly reset PHY, as the downstream driver=
- does
-> + * on every attach (pd_phy_open()): after a Hard Reset the PHY may other=
-wise
-> + * receive nothing at all. Keep its interrupts and the Hard Reset work o=
-ut of
-> + * the way meanwhile, and hand the RX buffer to the PHY before they are =
-back.
-> + */
-> +static int qcom_pmic_typec_pdphy_restart(struct pmic_typec_pdphy *pmic_t=
-ypec_pdphy)
-> +{
-> +	int i, ret;
-> +
-> +	for (i =3D 0; i < pmic_typec_pdphy->nr_irqs; i++)
-> +		disable_irq(pmic_typec_pdphy->irq_data[i].irq);
-> +
-> +	flush_work(&pmic_typec_pdphy->reset_work);
-> +
-> +	ret =3D pmic_typec_pdphy_reset(pmic_typec_pdphy, true);
-> +
-> +	for (i =3D 0; i < pmic_typec_pdphy->nr_irqs; i++)
-> +		enable_irq(pmic_typec_pdphy->irq_data[i].irq);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can disable_irq() here let stale pre-reset interrupts replay into the new
-PD session?
-
-The PM8150B PD PHY interrupts are edge-triggered on pmic_arb_irqchip, which
-has no .irq_disable, and probe does not set IRQ_DISABLE_UNLAZY.  An edge
-arriving before the PHY is disabled therefore latches IRQS_PENDING in
-handle_edge_irq() and gets replayed by enable_irq() via software resend.
-
-That can inject a spurious Hard Reset or RX interrupt into the freshly
-reset session.  Setting IRQ_DISABLE_UNLAZY on the PD PHY IRQs masks them in
-hardware on disable_irq() and lets qpnpint_irq_unmask() clear latched
-interrupts before unmasking.
-
-> +
-> +static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool o=
-n)
-> +{
-> +	struct pmic_typec *tcpm =3D tcpc_to_tcpm(tcpc);
-> +	struct pmic_typec_pdphy *pmic_typec_pdphy =3D tcpm->pmic_typec_pdphy;
-> +	int ret;
-> +
-> +	guard(mutex)(&pmic_typec_pdphy->rx_lock);
-> +
-> +	/* TCPM can request RX before start or after stop. */
-> +	if (!pmic_typec_pdphy->started) {
-> +		pmic_typec_pdphy->rx_on =3D on;
-> +		return 0;
+> +	/* A CC change can race with a new debounce after notification. */
+> +	scoped_guard(spinlock_irqsave, &pmic_typec_port->lock) {
+> +		if (pmic_typec_port->debouncing_cc) {
+> +			pmic_typec_port->cc_pending =3D true;
+> +			return -EBUSY;
+> +		}
 > +	}
 > +
-> +	/* TCPM also enables RX within a session, e.g. after a Soft_Reset */
-> +	if (on && !pmic_typec_pdphy->rx_on)
-> +		ret =3D qcom_pmic_typec_pdphy_restart(pmic_typec_pdphy);
-> +	else
-> +		ret =3D qcom_pmic_typec_pdphy_write_rx_ack(pmic_typec_pdphy, on);
+>  	ret =3D regmap_read(pmic_typec_port->regmap,
+>  			  pmic_typec_port->base + TYPEC_MISC_STATUS_REG, &misc);
+>  	if (ret)
+
+[Severity: Low]
+This isn't a bug, but qcom_pmic_typec_port_get_cc() and
+qcom_pmic_typec_port_start() mix scoped_guard() with existing goto done
+error handling.  Using explicit spin_lock_irqsave() and
+spin_unlock_irqrestore() matches the rest of qcom_pmic_typec_port.c.
+
+[ ... ]
+
+> +static void qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
+> +{
+> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
 > +
-> +	if (!ret)
-> +		pmic_typec_pdphy->rx_on =3D on;
+> +	qcom_pmic_typec_port_set_wake(pmic_typec_port, false);
+> +
+> +	/* Non-wakeup IRQs may have been lost. Always sample both signals. */
+> +	guard(spinlock_irqsave)(&pmic_typec_port->lock);
+> +	pmic_typec_port->suspended =3D false;
+> +	if (pmic_typec_port->debouncing_cc)
+> +		pmic_typec_port->cc_pending =3D true;
+> +	else
+> +		tcpm_cc_change(pmic_typec_port->tcpm_port);
+> +	tcpm_vbus_change(pmic_typec_port->tcpm_port);
+> +}
 
 [Severity: Medium]
-Can pmic_typec_pdphy->rx_on stay stuck at true if disabling RX fails?
+Does this else branch leave a stale cc_pending flag set across resume?
 
-TCPM ignores the return value of set_pd_rx(false) in tcpm_reset_port() and
-HARD_RESET_START.  If qcom_pmic_typec_pdphy_write_rx_ack() returns an error
-there, rx_on stays true, so the next set_pd_rx(true) skips
-qcom_pmic_typec_pdphy_restart() and leaves the PHY unreset.
+If suspend overlaps an active 2 ms debounce with cc_pending set,
+qcom_pmic_typec_port_cc_debounce() can run while suspended is true, clear
+debouncing_cc, and leave cc_pending true.  On resume, this else branch calls
+tcpm_cc_change() without clearing cc_pending.
 
-Updating rx_on whenever !on (e.g. if (!on || !ret)) ensures the next PD
-session still restarts the PHY.
+The stale flag persists until the next set_cc() or start_toggling() finishes
+its debounce and emits a spurious tcpm_cc_change(), which in states like
+SRC_TRY_DEBOUNCE resets the port to SRC_TRY_WAIT.  Clearing cc_pending in
+the else branch avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797346316.gi=
-t.vladislav.poplavskiy2004@gmail.com?part=3D3
+t.vladislav.poplavskiy2004@gmail.com?part=3D4
