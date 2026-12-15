@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296770;
-	b=DuHyrSdzkK8ga8Ug/Nwlrx2U88N0HQl2+N6GjbZOfQqOD8nJBACiXimUxv9K3qA5KCH/
-	 8uStPVqbM3jggGaVHLiW5q8w55BqnsvGaW3MN8uDo6H5IgctMUEXKfLpzwDmYutysqs77
-	 jOlvnwNc32l0/DGJSJ/n6B4DuSiI3LRAShELzxAt7PW6cWboU6wv53MWZBpAhn2OiETY8
-	 HZrPFbOHrQ2is9M+iNQZUSi6ROakJdmzfEdQUmghwXQeQfa/J2cz98AIoltSsQsuAjJJA
-	 7uEkujJzS8DxAEeW4wIFi8IFJQhR1vesm737gpaAxlPQiOTfuZA+jgl/LFXQQNHwj/Q==
+	t=1797296791;
+	b=C8TRNvvLx6BuNHXWIQU3SoMdYMLidQWdH0ePE9P6ij+1+Xqn6QeBpCFgoroEK0Ubvr8B
+	 RPX/HPqGykgwWqD+ZE9WVBNogkFBHbTwKglBabUwy8mEY4cTatyIhkwdrzn0w8SkTUC8k
+	 ijKbU9knwwqvS7lfeOkq0W8VGqyecGd9FlOmrENV62MRenb1iKdba2eiQz1qw/U4v9pkq
+	 7yOZ8Ud5ECDWZ8vVMjeFHrfe4fbBZERIeyzll86iJ1rKgEcymwUxJQsvC4kExy+BYW50Z
+	 mr8FsP275e4fgiDJUlgSayLGQWVkkTf0T20uqAYwFNs3KCqy2b3fWeuRPYr6yxFSrMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-	b=iy9sIBNS6N+R5RxWjg4AH9cgtgljt7OmwH/Ih7Zu5mxaPG1NyYqw5ryRL6o5nXBv/3gL
-	 vbYyrhyiCj+P65dzXcFuq1/KdY7A7l6l555E1ja/RmmPpweXxJcqUou3XVEj4fbQylIAD
-	 lTiQ8LNRAxvx8BbRQ9qdmQMv9+/TwXam2v2us1848DztQTftXXBd0Tge1od7XP5Mw6ol5
-	 99KAGGvo3nYz/S86TXfdBdYRvd5W3VIyDjkF8NPaLlJiT54wNooZRplWmFqN4kx37SizP
-	 jVAO19OkQhAipJMH6l21sfEj6/prr+pd0ysxvOAFdcHyotQT+xgbSYG+4dvI1Yz1bIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296791;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rI2QClqYrn4FYp9sfpYVUxsh6aLlvhxGB5S/FmZVhF4=;
+	b=d13WVmvNZL9Ns3/FRD8WYGKYh1XcgXZnCcekpnzIe4gI5cbiwfhErp3sw1iP9z+0s0AB
+	 2tOfhzHBDt8LSHzMREBljTr3x7SoCDG6PmXs0DqUXrSdEvWh95q9XfvUPtouGl0aeqEFC
+	 ccjMr6LzfMxZH0+ZdppmsPl2ImUFfMxmSnP5eMZRDlj6MOPVj3hyV7WDw6+iG+3vJcmvO
+	 nm9/ow+2pnkqo1ZgqtblfR8f1rHQOlUIIQ2ASg9Nk7muelluw0HXJebwdb1kq0Am1vcIL
+	 rmGJBKxjseq+8Gq6KaQSgUkmspE04zmAK7zSlGT++UgeoO3an4EjJlzuHAx4mLqxDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZ6bh2aF;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKz2zx58;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF7D606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 01:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF7D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4B5606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 01:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZ6bh2aF
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd69954c755so91303a12.3
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 17:06:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797296769; x=1797901569; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-        b=IZ6bh2aFAKGcjA8ohnO+J43nrz0++Ejx3hjT1kJAaaBd6MH3/+DxmQqMvtOLcbik9/
-         wFh5BfgTuM/QGu9pAPU4FC67YF4vyZg9sB2SoOVb9G3K9d9tOVQupKHIlPRVTSIQ5vUD
-         ZDYpxvmMgJHmSdWuNB6xEIn9Fvc4WinErJ7GO95qcvdzQ6P6hSKP+g5UHhl7kk1PqL/t
-         dnkEiZCiEufukiodMY0ktcvPNsynzVNEyKvVDAPDcDamo8T3l6+ogyFgXxshD71xUMv0
-         aYHMCJgRuYXOVuo2MofOLu/m6trfIWIJs0Rkmo5U00gfhVz8oV2ioXS1VNaWoto9hFR+
-         ic+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296769; x=1797901569;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-        b=n8i1TzMeKMk4DnSEcG5IFddMUBZ8P0xsYHOgYo80b+XbDa530gtWgTJoLnKfAtEUBK
-         heLQFgSYXilxTNJflEJ2iG8YkFIniCV0hghMZ3xsM/U9qkbOMszh/a3ebn71+6I4Hi3r
-         t8ryiwxljx4HpOr1APhzx8QN2/pWQgZsMWvQne3QYbjNor8INVkW1v0RDi44ksbzXGLW
-         GWeqDTi8ImAiktKB/OUcBVqlOSzpZoea5/culOUcz0pJSV49y3DSCJFEk90id9w31f6i
-         TrvhbDrtE9YSRgmD9d18VPLmHu8yBVyJuO3dCcG+mPyukLzghtQVGRYK7xG6Q+Pv78c1
-         mcYw==
-X-Forwarded-Encrypted: i=1; AL+hErE0Ha8HkyibBguNDrRw4QBARHLY9J5u4E6qYan2Igl+X1UUoop8h8dbAqXD8cjy4WvZEh0DMhHubBk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Jpp5qG/xTqicO1pjaLlw9lYUWF6K7wPw4h5fTk4GmN2MmgSPV
-	ibLbnF38KWvjg9S51/yXCspoMeYTONuNprSinX+pOEWm4BlmlqBqQiQ2
-X-Gm-Gg: AZFdTZetMkuk9hfQWg+H5i1n6+utbLsgN5Hie6n/7HwjMrHzyyPlC87RV7Dfn8JRIga
-	O0v80mzogeeQU0SA+hEMu/UI1ikaDMQlOZz5HHFrxEmQMg2k3KjufJPmVwbmx8ieK4F2tTwotbj
-	bomwunSInRlkKxmmluvtbNsa2CCRRMnJdMO1d5EBd4qMWI2e89KM2j+dK0IBUHkdn1/L/opYsJ9
-	OZPUWLx3SMoex4qais5qY4DS57yen11XRvOioaoDTKkO6YxyGrcAqAUCWqU0C6KJ9C3XzUWkfrh
-	Xh5Di3o2ieCQaCqHS2TckwC4CCINaZ2wobBl2V8WyvLScFAzyv2zlbczu4R3oJwXA2UTN373+jo
-	R0bH8UCCi066+vFNdpW3TmKZZ1vKelWDmJa561QuobOE6qFjV7j0hSggx1itnFejMEP6O5Cjeb9
-	1OrN/R5oup+AW1WSAi4pnatbuOW0Uejdk/gzeSZcnmznQTcHMXPjjn5OkQV8/MBnDWnrq2zms+1
-	tNiH+3U/kvP77qLL5sxfTDw9c9H/DMKmOgqj8/MadXXC1TJlx1ixJYjLr+73z8I7wm20Pl2qzVg
-	HWsd40JkUq0=
-X-Received: by 2002:a05:6a20:a11b:b0:3e2:8ca9:5c6c with SMTP id adf61e73a8af0-42340a2e823mr7832267637.20.1797296769545;
-        Mon, 14 Dec 2026 17:06:09 -0800 (PST)
-Received: from localhost ([2001:67c:1562:8007::aac:4468])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c5fb19e8sm238558a12.29.2026.12.14.17.06.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 17:06:08 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] usb: typec: ucsi: Fix deadlock between port unregistration and DP altmode work
-Date: Tue, 15 Dec 2026 09:05:59 +0800
-Message-ID: <20261215010559.1800104-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKz2zx58
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7741F01564;
+	Tue, 15 Dec 2026 01:06:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797296790;
+	bh=rI2QClqYrn4FYp9sfpYVUxsh6aLlvhxGB5S/FmZVhF4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PKz2zx58+C8UNikX2HmdFg7swf51mMNmC6IX/lwZ/tPmyr/x16aTLfBcj8xSH5bWe
+	 XW/+eBqWx9/F+dIForQmKM7weg5wZs0jWoiMz5msmMfUaTCSAgwioOKx5JH8y91RGV
+	 WdZ6haVVAAHhXiI5YVXt9xdPsZd5XMc5Z92TvJ2NbIVxP1Aa5QiTovUYwL+P9kKxaM
+	 rI3mZHuIyTDklXNJAVTQZXt6M79YjBZhjucM5pZO/KXv14h6S9i8s1d3Ig17OgaNLM
+	 lA8Rvdvte0VGYp2pM1pIMfIuGgRyjjzF1enzRxR+bfVRwd3PrNwxb3tLgqNQso5EQu
+	 AlUmPV063EHzg==
+Message-ID: <sashiko-outbox-269738@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: uvc: handle SEND_RESPONSE from 32-bit
+ tasks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keisuke Tsukuda" <tkdkei@outlook.jp>
+Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
+In-Reply-To: <20261215010028.65069-1-tkdkei@outlook.jp>
+References: <20261215010028.65069-1-tkdkei@outlook.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,73 +60,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 01:06:29 +0000
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+> UVCIOC_SEND_RESPONSE uses ioctl type 'U'. When a 32-bit task calls it on
+> a 64-bit kernel, v4l2_compat_ioctl32() forwards the command to the
+> driver's compat_ioctl32 callback. The UVC gadget has no such callback,
+> so the ioctl fails with -ENOTTY and userspace cannot answer control
+> requests.
+>=20
+> Add a compat callback for UVCIOC_SEND_RESPONSE. struct uvc_request_data
+> contains a 32-bit length and a 60-byte array, so it has the same
+> 64-byte layout in both ABIs. The ioctl command value is therefore
+> unchanged, and the compat pointer can be passed to video_ioctl2().
+>=20
+> On a Raspberry Pi Compute Module 4 (dwc2) with an arm64 kernel, a
+> 32-bit uvc-gadget process answered a Linux host's GET_CUR request. A
+> 32-bit call with an invalid pointer returned -ENOTTY before the change
+> and -EFAULT afterward.
+>=20
+> Fixes: cdda479f15cd ("USB gadget: video class function driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
 
-Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-ordering in port unregistration"), ucsi_unregister_port() holds
-con->lock while it unregisters the partner and its alternate modes.
-Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-which does cancel_work_sync(&dp->work).
+Sashiko has reviewed this patch and found no issues.
 
-If dp->work is running at that point, it is waiting in
-ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-up when the connector reports disconnected. With a monitor still
-attached the connector stays connected, so the work spins on
-mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
-
-  INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-  Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-   cancel_work_sync
-   dp_altmode_remove
-   device_release_driver
-   device_del
-   typec_unregister_altmode
-   ucsi_unregister_altmodes
-   ucsi_unregister_partner
-   ucsi_unregister_port
-   ucsi_init
-   ucsi_init_work
-
-The altmode work itself does not show up in the hung task report
-because the trylock/msleep loop keeps scheduling.
-
-This is hit when ucsi_init() fails after the ports were registered (for
-example on a PPM command timeout) with a DP sink connected. The stuck
-worker also holds the device lock, so a later poweroff hangs in
-device_shutdown().
-
-Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-before tearing down the partner, so ucsi_con_mutex_lock() sees the
-connector as disconnected, the altmode work bails out and
-cancel_work_sync() can complete.
-
-Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
----
-v3: Removed the comment from the code, since the commit message is detailed enough.
-v2: Drop the new 'unregistering' flag; clear the cached
-    UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
-    as suggested by Andrei Kuchynski.
----
- drivers/usb/typec/ucsi/ucsi.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index e117bd7a1e61..ba5aff80276c 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
- 
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
-+		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
- 		/*
- 		 * queue delayed items immediately so they can execute
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215010028.6506=
+9-1-tkdkei@outlook.jp?part=3D1
