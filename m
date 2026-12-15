@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318801;
-	b=c+apFUDVY1Py2YYXw3Q96BhJkbT44Y50U+/qfVBUfb+kcdKo1pLYnrtvISc9Sm4Z0lSq
-	 UX0g+m5zJqq7l51IIg5GW3XcGPBbIwh2KCt7F53Cj24aIQ35aJ4kBIMMWrKYVBvQlwjMm
-	 CXnoN+Dx4I6PT+pHK7m8iWbY2jFltMPDBD+aW1vqHffdnCUoYyPK8CAB1kGrN+cLsIh6+
-	 eYBf4b4QV17fLlfYjUhdRJR6s0icm4lWnwaZATNmZwKWoZ0Xy9AisdKHetL1A3CypBvfI
-	 jgbG6ApHse8Yl1LTs+fNZrROHWjSSZsuofqGIotioNBj6ExYpjL8EcqfJpDFHHPDecg==
+	t=1797320305;
+	b=OJBdi9Gg0eFSPfqy6Z52BI2RtRw8uMcCVWHDLM/NIw6OPMsBuQ5Sz34Mf7HGFLWFgpAK
+	 znidkxGBn1aSEvU2NzeTtai78/45wH2gtiJqPTMHRDatd1p4aCYiVZ4amBDED3wyKHZRV
+	 SZejqoxc7NZ7uPt4tNynKjpLEQg18DuXY1fKS7ikk1K1Jh5YtzimOfO+Z83vd0/EL9uh0
+	 9uo2FA2ZAqt/h///iZcV4j8r9f7XNATm6ra+efJtN80OnReUEYWJUAIU5Ob+U1pJNR43s
+	 GJayiOBWPlNTfXMSFr4iexYkBarzq7H2S5CEmdksDFVQclyuIw2wVCbAAjQBXcDtnPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318801;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tvwV7YdArmOrWRCr73I6iKG6tffHc60tj3lUa54dK6s=;
-	b=g+e2gh++eOvtoomq1S6ZJhrnSKq9kmsQuUzYecEnU34UMGkQeIQBMk2UyZm9lqV9Miib
-	 F2KoyD3h2CFMJP3aEmz0qqtttuvZ7PbzC78YA4gBV1Qw3Ctj/ivGO5ED9A1Tng1yQKJ2q
-	 MPjChqXSJjWn5diMheSFVTA0IkjjdH5qVeNg2d/uz6VtH9kC/RDaiYCglTI2nzHlP/HIm
-	 VWGzqAI6abiVSKq1F28k/ThpTi145PtT1VstNHlZbeAaEtb1y8FVtaMCCbnId0cvNiH8o
-	 KDYv40H0STCefylXMrnL/9v5Qa8DUtaEvrNDpEBOkvbMnRFIhDVYYdWICY8n7J4jP+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320305;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sh8SDoF6ekQrKVsd4QcIRhYteTmkkwPPVfkLDySQDlE=;
+	b=XwFG0ExfaOtmBhFe4O2FXNEHUx+9p+59k655Ci6RbohfDYdyaQotCPXQXojrmKC9nzdp
+	 JIjqK3DfnlS99d2AXDhkaBzlwxyprwrIFW2crOvF6cdL70ZBpK4eky6Rei71LJ4o7Bn97
+	 3tMHmL0HeJMM2nRjTsu35IFwfBjfJba0bTHSXEtOZbxsk4rz8LND73U+tx3fIAzhCHFiV
+	 BfjxGQF4gSZXoFI8J6jcVxpsvxuVf6IRUZKDx9BA97hR7pu1V+8VAK0FOxxtLkLBRyRhk
+	 Q/cTmQB+ss8cmkmyg4OQiskhoZGZcVfDcD79Y++6vd9JX8lulXBtNC0MIpR7XLVYMXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WkwiE/XN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gGAZjblo;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB935606A31D;
-	Tue, 15 Dec 2026 07:13:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE3C606A32E;
+	Tue, 15 Dec 2026 07:38:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE3C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkwiE/XN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877D31F01565;
-	Tue, 15 Dec 2026 07:13:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318800;
-	bh=tvwV7YdArmOrWRCr73I6iKG6tffHc60tj3lUa54dK6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WkwiE/XNp49arpL699Ss7yrYPUnVViEuVkzhTMOg+InNpuajr/Orr1PDXEZrQYkyg
-	 Sp4bR7zABls8XdooZZE/AcXj7029TVgfVH/5iqd0UXTVj/dN3UdMUI9VSB4u6kSmwN
-	 rygchjz1rqxbztA7H/O76p0W+R706vAxtjAPJv/zim9szfg67hLSHX5YnLE7WIKM/w
-	 0lzeFGLkfnKeI7uynqyF5x7USR0CIguPPxFeYrSa2mLtIE9l54hsxS6EMv5QFFdI4T
-	 kejgeq5izFuiT9I7YaEoBYcroUaADIhBNptlLIGxyqwKF3ZkaMIbIiEUeBcqgWlt2H
-	 2iHkB8IMlNmaQ==
-Message-ID: <sashiko-outbox-270115@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] usb: musb: sunxi: Unregister the extcon notifier
- in sunxi_musb_exit()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rajan Yadav" <rajanyadav0307@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261215-musb-sunxi-unbind-v3-3-b3c338e97f5f@gmail.com>
-References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
- <20261215-musb-sunxi-unbind-v3-3-b3c338e97f5f@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gGAZjblo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797320304; x=1828856304;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sh8SDoF6ekQrKVsd4QcIRhYteTmkkwPPVfkLDySQDlE=;
+  b=gGAZjbloVBf+sDhYxE7M5MPL96Gnc9ZQa714nd+NZONkSMEzXa7zcCFZ
+   BBuRevEcq7S5YpjpRgfl62meEreCLvpgJ4bVg0g8VcdxzQmiEZcPFoSXF
+   tav8LPeflBQ8CnorrkFzTzSiHb5W3MTL++F+ciAXY6yayKet4w/q2ujXR
+   CZlAemynxoLDb95QZS/u9tpFOcoL4j/zh/hMp/8iq46zI853vSgYYVgOd
+   vb/+3bIzW1lQ3ZeFB00gOeVMhbAyKq9E2M3T0q9HAxwLKKkoLVfXaNK0/
+   irNuu4t9qbOuJgiFawxil38Q5xPXLuNqdWGcpuGIIVfORuvb9nv9n+jSS
+   g==;
+X-CSE-ConnectionGUID: 0GybkGA+TnqOki3kEb3sgg==
+X-CSE-MsgGUID: Vu6kHmIiQXiW5PpfpFev9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6300611"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6300611"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:38:21 -0800
+X-CSE-ConnectionGUID: LWx7ZeQsRMG+YXmeJWMxuQ==
+X-CSE-MsgGUID: Kw8DzemITACxB0HAE4NJbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16803843"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 23:38:19 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 5D80999; Tue, 15 Dec 2026 08:38:17 +0100 (CET)
+Date: Tue, 15 Dec 2026 08:38:17 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, andreas.noever@gmail.com,
+	westeri@kernel.org, YehezkelShB@gmail.com, Sanath.S@amd.com,
+	linux-usb@vger.kernel.org, stable@vger.kernel.org,
+	Mario Limonciello <superm1@kernel.org>
+Subject: Re: [PATCH v2 4/4] thunderbolt: Defer DP tunnel creation while DPRX
+ is pending
+Message-ID: <20261215073817.GY210128@black.igk.intel.com>
+References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
+ <20261214104633.2490836-5-Basavaraj.Natikar@amd.com>
+ <20261214152546.GU210128@black.igk.intel.com>
+ <b7558f88-c555-43cd-80ef-9a0b3182b3b8@amd.com>
+ <20261214154848.GW210128@black.igk.intel.com>
+ <6656bd11-85c8-4a6d-98b7-5a00659d8053@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,106 +88,65 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:13:20 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <6656bd11-85c8-4a6d-98b7-5a00659d8053@amd.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: musb: sunxi: stale glue->flags and missing extcon sync
-  on rebind
---
+On Mon, Dec 14, 2026 at 10:01:25AM -0600, Mario Limonciello wrote:
+> 
+> 
+> On 12/14/26 09:48, Mika Westerberg wrote:
+> > On Mon, Dec 14, 2026 at 09:37:33AM -0600, Mario Limonciello wrote:
+> > > 
+> > > 
+> > > On 12/14/26 09:25, Mika Westerberg wrote:
+> > > > Hi,
+> > > > 
+> > > > On Mon, Dec 14, 2026 at 04:16:33PM +0530, Basavaraj Natikar wrote:
+> > > > > Since commit d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel
+> > > > > activation asynchronously") we do not wait for the DPRX capabilities
+> > > > > read to complete anymore before the next DisplayPort tunnel is created.
+> > > > > However, until the read completes the tunnel consumes as much as it
+> > > > > reserved initially, see tb_dp_consumed_bandwidth(), so a tunnel created
+> > > > > in the meantime may fail or end up with a reduced rate even though
+> > > > > there would be enough bandwidth once the first one has settled.
+> > > > > 
+> > > > > For example Apple Pro Display XDR has two DP OUT adapters. On a 36000
+> > > > > Mb/s link the first tunnel reserves 25920 Mb/s (HBR3 x4) and consumes
+> > > > > 17280 Mb/s (HBR2 x4) after the DPRX capabilities read. The second tunnel
+> > > > > is created while the first one still waits so there is only 10080 Mb/s
+> > > > > available and it is reduced to HBR x4. If the monitor ends up using
+> > > > > that tunnel it cannot be driven in its native 6016x3384 resolution.
+> > > > > Once the read has completed there is 18720 Mb/s available and the second
+> > > > > tunnel gets HBR2 x4.
+> > > > 
+> > > > This is exactly why bandwidth allocation mode was added - the GPU driver
+> > > > can then, once it has figured what supports what, dynamically tune these.
+> > > 
+> > > Right.  The patch distinguishes between the two.
+> > > 
+> > > If dynamic BW allocation mode is supported by the HW then it's used and
+> > > bringup of tunnels remains parallel.
+> > 
+> > Hmm, I don't see anywhere in this patch that it differentiates between the
+> > modes?
+> 
+> Oh right; that was the earlier version.  Now it waits until "at least" one
+> tunnel comes up "because" the DPRX read activates it.
 
-commit d3e696c714d9194a689006cecf9a2c05402856da
-Author: Rajan Yadav <rajanyadav0307@gmail.com>
+OK.
 
-usb: musb: sunxi: Unregister the extcon notifier in sunxi_musb_exit()
+> > > If dynamic BW allocation mode is not supported, then serialize the tunnel
+> > > bringup.
+> > > 
+> > > We confirmed this on both sets of hardware (HW w/o vs w/ dyn bw mode), and
+> > > we also confirmed this is how Windows works too.
+> > 
+> > I thought they only support bandwidth allocation mode, maybe it was
+> > changed?
+> 
+> The internal team double checked with ETL traces and that's how they
+> realized that this was so different in Windows and Linux.
 
-This commit replaces devm_extcon_register_notifier() in sunxi_musb_init()
-with extcon_register_notifier() and unregisters the notifier before calling
-cancel_work_sync() in sunxi_musb_exit() and on the init error path.
-
-> diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-> index c36e6a69f18f7..0eae788934ea8 100644
-> --- a/drivers/usb/musb/sunxi.c
-> +++ b/drivers/usb/musb/sunxi.c
-> @@ -246,15 +246,19 @@ static int sunxi_musb_init(struct musb *musb)
-> =20
->  	writeb(SUNXI_MUSB_VEND0_PIO_MODE, musb->mregs + SUNXI_MUSB_VEND0);
-> =20
-> -	/* Register notifier before calling phy_init() */
-> -	ret =3D devm_extcon_register_notifier(glue->dev, glue->extcon,
-> -					EXTCON_USB_HOST, &glue->host_nb);
-> +	/*
-> +	 * Register notifier before calling phy_init(). It is unregistered in
-> +	 * sunxi_musb_exit(), as this runs again each time the musb-hdrc child
-> +	 * is bound.
-> +	 */
-> +	ret =3D extcon_register_notifier(glue->extcon, EXTCON_USB_HOST,
-> +				       &glue->host_nb);
->  	if (ret)
->  		goto error_reset_assert;
-> =20
->  	ret =3D phy_init(glue->phy);
->  	if (ret)
-> -		goto error_reset_assert;
-> +		goto error_unregister_notifier;
-> =20
->  	musb->isr =3D sunxi_musb_interrupt;
-> =20
-> @@ -263,6 +267,10 @@ static int sunxi_musb_init(struct musb *musb)
-> =20
->  	return 0;
-> =20
-> +error_unregister_notifier:
-> +	extcon_unregister_notifier(glue->extcon, EXTCON_USB_HOST,
-> +				   &glue->host_nb);
-> +	cancel_work_sync(&glue->work);
->  error_reset_assert:
->  	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags))
->  		reset_control_assert(glue->rst);
-> @@ -280,6 +288,12 @@ static int sunxi_musb_exit(struct musb *musb)
-> =20
->  	pm_runtime_put(musb->controller);
-> =20
-> +	/*
-> +	 * Before cancel_work_sync(), so new extcon events no longer queue
-> +	 * the work.
-> +	 */
-> +	extcon_unregister_notifier(glue->extcon, EXTCON_USB_HOST,
-> +				   &glue->host_nb);
->  	cancel_work_sync(&glue->work);
->  	if (test_and_clear_bit(SUNXI_MUSB_FL_PHY_ON, &glue->flags))
->  		phy_power_off(glue->phy);
-
-[Severity: Medium]
-Can rebinding musb-hdrc leave glue->flags stale and out of sync with
-EXTCON_USB_HOST?
-
-glue->flags persists in the parent sunxi_glue across child unbind/rebind.
-sunxi_musb_exit() only clears SUNXI_MUSB_FL_PHY_ON, leaving
-SUNXI_MUSB_FL_VBUS_ON and the host/phy-mode flags stale, and on rebind
-extcon_register_notifier() does not replay the current cable state.
-
-sunxi_musb_init() relies on phy_init() calling sun4i_usb_phy_init() to
-re-run cable detection, but on SoCs where PHY 0 is shared with EHCI0/OHCI0
-(such as H3, H5, and A64), usb_phy_roothub_init() keeps phy->init_count
-non-zero across unbind and rebind, so sun4i_usb_phy_init() is skipped.
-
-As a result, unbinding in host mode and detaching the cable before rebind
-causes sunxi_musb_work() to see stale SUNXI_MUSB_FL_VBUS_ON and call
-phy_power_on() in peripheral mode.  If a host cable is attached on rebind,
-SUNXI_MUSB_FL_HOSTMODE_PEND stays clear and MUSB stays in peripheral mode.
-
-Even when PHY 0 is not shared, sun4i_usb_phy_init() queues cable detection
-asynchronously, so stale SUNXI_MUSB_FL_VBUS_ON can still trigger a transient
-phy_power_on() before detection runs; similarly, an extcon event before a
-failing phy_init() leaves host-mode flags dirty on error_unregister_notifie=
-r.
-
-Clearing the per-bind dynamic flags in glue->flags after cancel_work_sync()
-in sunxi_musb_exit() and error_unregister_notifier, and syncing host-mode
-state via extcon_get_state(glue->extcon, EXTCON_USB_HOST) after registering
-glue->host_nb, would keep the state consistent across rebinds.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-musb-sunxi=
--unbind-v3-0-b3c338e97f5f@gmail.com?part=3D3
+As the issue happens with bandwidth allocation mode support as well (I
+missed this part from the commit message), doing it like this makes sense.
