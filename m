@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348276;
-	b=fkvwDoRkIgZHWz8xFRTY4HCZbahnRzGZWJgdOG4Vkbhwicne9zYScf4Eokb6FM4JVdOM
-	 oW7rvmsNuNiJLCWnAwvTqzZMpWefWBGa82vJbRHVP3FKVprQabGPzYGuePv5/9iYaLN9Y
-	 1M02yoc9FLl8cnRf0jrwyIpkSIsatRwUce4WZOeIn/Idq05C226yNTqWVuRhaf62+DcWF
-	 smYAHifG7SE92MS/0ctkn8sMxMwguwqmkw2aojuYHA3zPyxr7Kkde5Dc/FuxkDTcsXLvi
-	 gq9G1kLwx4HD487Z3qKEEylLS8nkIjLZNHOnM96SesvLSW4Zshu+Xd+vdzOZYMwjZyg==
+	t=1797348277;
+	b=G7+1q0Pg8dBPmBIzS3kBl9svnwbHUxpqV42uikb/24/XqzyPMnVI0nah8QtgFvQIHBF0
+	 AD3BKhX8LscWYKvZX6pzDZ57MjQU5rXZSFK7ztArBsdA4Z8pQ9M9Mn+VTnsAlMVIamutN
+	 FYs8Vf/fHJKuLCG/zcHsVMb4LqI6B71kTKjna33FEDraDnzBCIvhaaRbC4jSGOHPNeh3S
+	 90OTr9rKkzOLYfVXuBKWOyVBat1wa1FvrZWopef4DGE0uK1R4JB7MIhB6QSuHaUkC5xag
+	 y9lCfhZB9oCedQJD+Y/2zbn3XCW2C4/v8TX2uSv78RoGBBbTO12A0gwJWahsyWX3EMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348277;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HTTW4EnzemF4MLizzKt0uthwxGjVCnqhsJ2CJO1udgU=;
-	b=sMS8Gzt97hGBVBYvJGs8eY6pOx53h+a1N0p/JQKi2LfuGJpWTfuBtoVwTQh+xRHh9ziK
-	 e+YbdMqq1YC8Sm6bmDojbgvzU7XSLirsWEzQtvPtLPAjae8bqtpRTAtEzVZquDvfx8w3d
-	 xqwAHi3atR9AjMlfakAHzfGj4XKva3qmzdl/kEcTkMAMO08HPH+7DqLPbR3uDGsWGQE+P
-	 CzlNG5X7ZSqows2kdhQ7fjLroLgSRcOoETYjs8/gv1pq3lveSZUxMKECal65fsifVRDRV
-	 UmRv93eK1ApfEMTE76TWU2UCm1TdF9kbECTMwfkS1Sxahk0B2ZHP4DXc8/GuXa3GLhg==
+	bh=Gh+76oI6Xx+uOaj2uH3x3IFAmD34pzrlu+md1KlfgiM=;
+	b=MRZSU1XlzS5EC5akMdwTiR69OQ6tR5IY7XDqn0VrnNGjFrsEpyFws+D9CuRAgmwWqPXI
+	 h9SkXaa/fwg6qrqDhadHJOTyT5Lb5VkwuP+krw5pT0lS7bYJixqtNbEeaEnYLbDXuRmoc
+	 VnnqVbPtq9spc60eP3lb6AriFw1swRDYbkWo1OacjbNMDajQvNYdiHFFjWDkhrhgHihNK
+	 xfNW4B622FMZHGN5NPQyD6BoxJpvtc5GOO0phzc+Nu/flGCixFYz+ZNxGqbA+TgoQs+xo
+	 ESdIlQoJDCYEIMklXAfs5u8/METd+m4XjM4FbEoywA8cKQaJsfWfOFqMllzp6ArhNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b14No8+Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD+Sk1TH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E1B606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3990A606A326
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b14No8+Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607E21F01564;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD+Sk1TH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21EA1F01564;
 	Tue, 15 Dec 2026 15:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348276;
-	bh=HTTW4EnzemF4MLizzKt0uthwxGjVCnqhsJ2CJO1udgU=;
+	s=k20260515; t=1797348277;
+	bh=Gh+76oI6Xx+uOaj2uH3x3IFAmD34pzrlu+md1KlfgiM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b14No8+ZpKyWZYVJdqc9o2Qe6PMarUR2V/z/aZnx6OcmulfuIA6mkehzbaRrQHPuD
-	 TEWwdWIDUD4frg6wSv136v7h1w47mZIIJtApKD2HnX3HrGzUxpssBAOBwXEHkvAipC
-	 7KbbwYau5j/QA3ENYG5wvGv0NQ3wwZbFCS9mLqtgPlnnLK0/Io6lIqd7srDwZZRwe9
-	 1GMJZgolq+QTkbc4WPW9zfrT4Kqcy4R1srKp/5m3Yap2VvRFFIOWLHxM+I6Fo5lMIG
-	 p+8fe51SWeySiJkmYQhDI9gSnJjNEtJv/VpgKS2oJr4bltYuN3swf3vY4EAlXzQTuG
-	 T6su4NT/TPWaw==
-Message-ID: <sashiko-outbox-270944@kernel.org>
+	b=JD+Sk1THDIZQ1odTtLjaIpDI7+xeiPR0nux1PGgZgrPJ521coMZJjaYvTCq4r3uEX
+	 aD//r1unHRfoPyhjBGgr3FYEF4CTSBGjJ06byCeAMFIjpTJaLdGNncdYLOD5Q4eNVQ
+	 rRwdPgz3QJJm0wFn4KaIr3u/mEkFO1YfVst8gXa85Ax1Se7zM9JIjJRdmDl5I8bpy+
+	 joaWdea2WoTGDjQmPssimuZ2Wr/Vw0Bw6MrxM/R4/S9gVVH1Zfn4bNchirGauZ4Sdx
+	 ziJaMX3OCsU8eDWvX1ET++6RJ/XZuQbQhC3PuBbFIqg64K7kX2Xlzz1T27DUL0lqlv
+	 BPRPiWer2Qwnw==
+Message-ID: <sashiko-outbox-270945@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] usb: typec: qcom-pmic-typec: support wakeup on
- attach and detach
+Subject: Re: [PATCH v3 0/4] usb: typec: qcom-pmic-typec: fix Hard Reset
+ recovery, support wakeup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <be966525cae3496380cd0f9e2fad6a7c0799d470.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+In-Reply-To: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
 References: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
- <be966525cae3496380cd0f9e2fad6a7c0799d470.1797346316.git.vladislav.poplavskiy2004@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -63,113 +62,16 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 15:24:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: stale cc_pending left set on
-  resume
-- [Low] usb: typec: qcom-pmic-typec: missing wakeup cleanup in remove()
-- [Low] usb: typec: qcom-pmic-typec: mix scoped_guard() with goto error
-  handling
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit b7b5ec5041fc75b1e869041bad148e04a1bfe15d
-Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+- Patches 1 and 2: no issues found.
+- Patch 3 ("usb: typec: qcom-pmic-typec: pdphy: reset the PHY fo..."): 2
+  potential issues (2 Medium)
+- Patch 4 ("usb: typec: qcom-pmic-typec: support wakeup on attac..."): 3
+  potential issues (1 Medium, 2 Low)
 
-usb: typec: qcom-pmic-typec: support wakeup on attach and detach
-
-This commit adds suspend/resume support and optional wakeup on attach/detach
-and CC state interrupts to the Qualcomm PMIC Type-C port driver, deferring
-port IRQ notifications until resume and retaining pending CC notifications
-across debounce windows.
-
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/=
-typec/tcpm/qcom/qcom_pmic_typec.c
-> index 58d1e6aae637d..aae8430d6ae71 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-> @@ -110,6 +110,9 @@ static int qcom_pmic_typec_probe(struct platform_devi=
-ce *pdev)
->  	if (ret)
->  		goto pdphy_stop;
-> =20
-> +	/* Off by default, userspace enables it through power/wakeup */
-> +	device_set_wakeup_capable(dev, true);
-> +
->  	return 0;
-
-[Severity: Low]
-Should qcom_pmic_typec_remove() tear down this wakeup capability with
-device_init_wakeup(&pdev->dev, false)?
-
-Driver core unbind in device_unbind_cleanup() does not disable wakeup or
-clear can_wakeup, so unbinding leaves power/wakeup sysfs attributes and any
-enabled wakeup_source attached, and a later rebind inherits the enabled
-state instead of starting disabled.
-
-[ ... ]
-
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index 97eb45259f7ae..28b5fe16ffc5f 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-
-[ ... ]
-
-> @@ -370,6 +386,14 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_d=
-ev *tcpc,
->  	bool attached;
->  	int ret =3D 0;
-> =20
-> +	/* A CC change can race with a new debounce after notification. */
-> +	scoped_guard(spinlock_irqsave, &pmic_typec_port->lock) {
-> +		if (pmic_typec_port->debouncing_cc) {
-> +			pmic_typec_port->cc_pending =3D true;
-> +			return -EBUSY;
-> +		}
-> +	}
-> +
->  	ret =3D regmap_read(pmic_typec_port->regmap,
->  			  pmic_typec_port->base + TYPEC_MISC_STATUS_REG, &misc);
->  	if (ret)
-
-[Severity: Low]
-This isn't a bug, but qcom_pmic_typec_port_get_cc() and
-qcom_pmic_typec_port_start() mix scoped_guard() with existing goto done
-error handling.  Using explicit spin_lock_irqsave() and
-spin_unlock_irqrestore() matches the rest of qcom_pmic_typec_port.c.
-
-[ ... ]
-
-> +static void qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +
-> +	qcom_pmic_typec_port_set_wake(pmic_typec_port, false);
-> +
-> +	/* Non-wakeup IRQs may have been lost. Always sample both signals. */
-> +	guard(spinlock_irqsave)(&pmic_typec_port->lock);
-> +	pmic_typec_port->suspended =3D false;
-> +	if (pmic_typec_port->debouncing_cc)
-> +		pmic_typec_port->cc_pending =3D true;
-> +	else
-> +		tcpm_cc_change(pmic_typec_port->tcpm_port);
-> +	tcpm_vbus_change(pmic_typec_port->tcpm_port);
-> +}
-
-[Severity: Medium]
-Does this else branch leave a stale cc_pending flag set across resume?
-
-If suspend overlaps an active 2 ms debounce with cc_pending set,
-qcom_pmic_typec_port_cc_debounce() can run while suspended is true, clear
-debouncing_cc, and leave cc_pending true.  On resume, this else branch calls
-tcpm_cc_change() without clearing cc_pending.
-
-The stale flag persists until the next set_cc() or start_toggling() finishes
-its debounce and emits a spurious tcpm_cc_change(), which in states like
-SRC_TRY_DEBOUNCE resets the port to SRC_TRY_WAIT.  Clearing cc_pending in
-the else branch avoids this.
+Detailed reviews have been sent as separate replies to patches 3 and 4.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797346316.gi=
-t.vladislav.poplavskiy2004@gmail.com?part=3D4
+t.vladislav.poplavskiy2004@gmail.com
