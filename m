@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323171;
-	b=l/8LMvbHYPaQLJe+DyO0glBU0Sdpk4DQt8ZiUYcZqh6QZmKFA2acQO5LR4i5tOFYDACw
-	 85C2LmePrpR46bFZUnNzLlGIAwNC60tCDoLk1Fy9+AfA8/UDl/aKeSsd8rN4f8p3osepH
-	 DIQ/seEHNApBt3FkciAReK8cQlWuS8Le/z095iUxaVkHEwLOe6RW4gFpNpg34QCMJaGqL
-	 f6jzmIhYHZi2/vCdK9gtMbZzzVYoTGKnXTs4Ab8GLxMKHI4PwzuDzTNFsBul75Ah52iyK
-	 2x92pqOqkzPlCL7bgUgDhIrlN8cv8mUUiNc3zYD3I7IcFWFyS0vVjUZ9z9JS7hP2mWQ==
+	t=1797323714;
+	b=rjUdnWxefhtLrqZ+4F2hq3/tT2idW7Rbg0OSsM1nTiSBuYiI7UZymH9M/lSj6ShULz4d
+	 RfnLxQW1T5rwsE53qf5EXUgN4ZnNl6+CfYJR3RjEk/bvhh3drqODd6Xku+tctueXHDbrB
+	 A0UqpZ4OGEwpb+xOeiGCbfPMsGqKiTlD9SKpn/wZUR6V5VLp5GdVxi3kZSUV5Wuhe7La7
+	 JXgGewIzgTWUw6gwz48HE4syFyZAXSBP6SeJEbFJU492OfBX0F3L5pzHnut2XVkvFK+jS
+	 mlJ1DWLe3bezW6Ka1LAM8OCPf3WeddVbT+XZcsIUVOGclUmW7/kWw+pCAZa2bLfq+jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323171;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=;
-	b=edP5gmOyXKlY7hhvbNrrqum2pVppZDWcM6Yr0tyl7rbvnuVjS/bN5LbHKcbz7NNEUgy+
-	 xTD3MYDiD4ySHlqoM6GrCLf0Z3FSDHKbEMauFmXFVcxXEzTy5xGGO8jfrdxFIIfMEoA8m
-	 YMwbLqmg8xDgXOujf96+HoSdhpxDgy0xJL1oWcV3q43HK4qPbAAipBz6E5y0QEMFRTIHn
-	 CBkhHXM9pjWDQObV6Cu1Yu5DjO2pfaV/4VHSNeCsgeOGqXVb+Fheww6vOWXLKKbm+7n6a
-	 ewFYuVi4EYEpW5lU1UfDckNzmycf5iuIEpp/AzaYXAIoRaHESM96NOy3R3efxnNrF5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323714;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=eQnwy3d+zumntUmJtQ1S2ozjiR6zbHZAblMEYuxGUvY=;
+	b=0weADA4sV7dXiZPe2nvdolqH7rGhzM9rU4v3wtA0gpNqgYRd1QCuuTMxi7xxSFFcxuF/
+	 T40KClbcQuiChhcWelVqkYe3EZLm1Lg+PtC4rJs1kawVv6j2lza/HCopaLW82neYFFVnd
+	 RM49HTdcdr74/72g+5uXXrKDdOWr3x2wkUeNGfJINEy+mzRmMCyogL5xnD7Vf0cN3xaXZ
+	 f8bnvCmS5gbv6UsuG6r191XpoOpMP2rceshPahPt2zOFWh8OOIVMtrJdMGNbWIkEW525p
+	 p7Rlqi430/Md1+L4upJJM53RACDz8QbzGVvzlAjM//Z6pn9Vk/XbJ/hQK6371rxncHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dBIjJ6So;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r2HC3szd;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QtNw78Xx;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF04606A32D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 08:26:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF04606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576DF606A329
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 08:35:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 576DF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dBIjJ6So;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r2HC3szd
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 0D19D1380339
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 03:26:09 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 03:26:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797323164;
-	 x=1797326764; bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=; b=
-	dBIjJ6SocmS/e3iR0iK8W/3xSKmaLpN1kcijl4xYG6K8ry5tZIO4Uj6N7ecUNLIU
-	eFGwV37u8sIkMxQgKeLdf38057U6mxhNWIHFPJQ/kr+PtDzkT1pWwHcP6p4kib1r
-	+jjXdDHYIohFs8ItGWHG0CATLrhCtCJoeRqh37FwtMyKjf13iOGDoGvzwwAKH10L
-	KNSOy8SWUQBEUUve++KmZ8gCxRFoQkEFgbop3DGC/tdl+0CmLbzkM7FxcQ0alLzp
-	Br3dRtDb+7Q+k8z6vRSBPSIA6xH49UC5M6puCRRC3QoUb8CfBwMg5+uLkP5r3Yrr
-	Ls4J2EnnR9Al9Mt5gRxsFw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797323164; x=
-	1797326764; bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=; b=r
-	2HC3szddHuT8748RZjb40hmBOont57M/MRiSO8Gt/KH5XPgeFmQssMrbB0K8J0Ow
-	G8ocprAnpdpKu4RAPPPwMm1ZEVIwPw232sV7wI6qzhDBgbD5XDWfJLfGxoXhb5h6
-	joM7vzR/bbQE633ow8boRF8vNZedpk7BKe01dNaKhXQDNUuO76Y+etmP5B6iqkhB
-	rF8l6LxGKiOu24zCtdr44NTBKtPw+vlCtBC0galq3CGrfv/ZUu76vi1Tce68HNgA
-	SVFbyzxXIghkkE2qw023maTshr2GoFGhFeHfN2M4F2JSJBhy9QwpeCboZV7rJZ6a
-	F1mo/6QpEf20VW+/sD7FA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797323164; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:G7/Tf49jcJfgmDlYRMfoDDWIg6lQ5BmuFkOoqZmeD8TE3pa
-	ENdHug6Hmc+JwG/nbmO2RZL8GlTlkOkHZz8O3oirgH4NshmTtMJSjAffK+6Pyhh7
-	qvSQwspZ6MheQylmCL5MfP7Bkeet7GAoVNpw0ChMs8JLOFVybI3WNLOMwZeN+Qwg
-	tooQuTv+LiBgFDiqRSATW7FDwOo9El8bKFF2Y/TwSs7ilKS7mUzCi4v6+R5NiUI0
-	bmSzcGXemXZ1PJMIcpGcTuiaQL6NUQtjxTuSDCUXvKWdOVORoKnuiv/U2QkOq0FR
-	pbChiM36+SmWD5EO42zxon6wN/tm18hz1gqmbKw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:8OXdnk/ti+wfthb5QSqO4Q5yfEi8l+UmmzhyACUYpn4=:Yylxo8ddyRc6rQDwhah67nGwD4Lrmc3fqI7lOZSYcP0=;
-X-ME-Sender: <xms:mfkga3oAqKf3dYMVDqh4d058hC2LnGvPfou9bp9SzBpL7nBZfBep9A>
-    <xme:mfkga8ej_Gp05ImgCHFKf0wA44npnFajnaZKkPW41tOe7msQGmbAYgtzxFfWzI6bH
-    idVfK61fsAqZMYsvl86g4gutoU0ST9GrMj1CnzAj_XE3r_S_izpdILd>
-X-ME-Proxy-Cause: dmFkZTEIQXA39ji57y8YexzuVitqjyIVnR4qTNvGTMUQyxFlKcniWTLwdy0EvEJn/ZIArN
-    fARHgJXKOHln04yxHml6t+sgmzGEfS+bKVDoaRpmK9w4HdIHcKJncXbA2m2qg0jTKPDUsT
-    OsUsu8WG1hwarW2Sc/vILkmUdOT+ny3Ut1KCq21KLkCOh5MuIAl2NF4hg+vsokYgzmo0TT
-    VvJ9hFbT708YzktVVFCI06gsEkGGUFFURatsOJ916aibmZQBxjAWkU1AWi6oTFdybCZvsR
-    mRzBZ71miaaRAwr/x/+V71mhpEkMLEKAnSUC3apxmQl/0QH96fNnNXhi8euqhI5rUiV8bx
-    hzTpXaYa0eTezrk+bW91aNYeUTrqFtRS90Rx1dRkEp2YZVvVl97GoxQ9XNLvAzoVB0+qUm
-    J9coG3exKsnJFTxRMgpBTb4TIU2CjNGSLfNyVrkFY3jQskAIlHDGIyIG7UqPWxi0XDJ/WF
-    FJZGEQUw4s3iNg1kYFneidlRRfguUzIXlbsQcs4jbPdK4Z914OWXAA9ro3h+vlqq0EDMQ+
-    uCOnrjmuDfuByfJz2bIAzjdgocYbzs1AhmouYCn044WtcTr/eaCKOXJIX7r9d2NabJTBii
-    e54o0tYmOj8u7+fU1vVZPfyStgmLI9alb//H6ndmIs5xTNnz2M4z1DMtvH7w
-X-ME-Proxy: <xmx:mvkga2MOSY_PctWDtl2viPQh1I83_4F2rYFVIxSCxQX1JiXxbADMaQ>
-    <xmx:mvkga2hP-vSrO3FWNmMLt5hl0SSRFpUAz6pi7fcG7T1l684hwP5iBQ>
-    <xmx:mvkga8jVVdz83Au4DlsmIH4Dp6hzS2vi4UbRBleHTWR0nzZXouYUTw>
-    <xmx:mvkga9KH_J1ary3vityZDc4w9B2J5NFMGIwpcaOQVPs5X3Zp51EHWA>
-    <xmx:nPkga5rzEa5HRKZiNcxhXHstNPp2SF4PTGkaWxu_78wHpmBmAVJzEvQD>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4179CF8009E; Tue, 15 Dec 2026 03:26:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QtNw78Xx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797323713; x=1828859713;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=eQnwy3d+zumntUmJtQ1S2ozjiR6zbHZAblMEYuxGUvY=;
+  b=QtNw78XxiymKQQ7VyoUWHvVtXDw4Bm0+HZFhbpbz/lOgh0CyE5GaWSvq
+   Ywu4F7xQNbgjzuJrfG6yiqXnu3l/xs/Ab3Hr86wEL5bCPxAsDh/yni/om
+   ce7fnddWkT1pJQjgtZSCNNR7W2VVISNVmmVnzbIEB2o5KBXqVbttx9axB
+   ZgdJJ34wqO06rwjRY7toIY0btfo4Oja7z4TsuG0QDHgdqo9wuA6nU2v/H
+   T2u+i+FyWSuQXYxkIvyQzMPNwW154aBzW4Jqut3XWCg0bvB5vR3nIhBUp
+   oPd9Y+O4OFqXLnfldZbXxdg6wt1hy9zE1iD4K6OMbRhIYUO4BSbUJwD/Y
+   w==;
+X-CSE-ConnectionGUID: Nmr9x0lDRv2E3uFYMXMccQ==
+X-CSE-MsgGUID: 1uGSqhHmTmWqJElO51L6Tw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6306427"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6306427"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:35:13 -0800
+X-CSE-ConnectionGUID: 9RAff9zWTW2QcIXEQU/rnw==
+X-CSE-MsgGUID: ziVtLYubSLGPdPOar0znag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16692408"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 15 Dec 2026 00:35:12 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id D2D889B; Tue, 15 Dec 2026 09:35:10 +0100 (CET)
+Date: Tue, 15 Dec 2026 09:35:10 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: "laurenclynch@thundermail.com" <laurenclynch@thundermail.com>
+Cc: linux-usb@vger.kernel.org
+Subject: Re: thunderbolt: kworker stuck in D state after s2idle resume with
+ USB4 hub replugged during suspend
+Message-ID: <20261215083510.GA210128@black.igk.intel.com>
+References: <206cf018-49ed-434c-9428-1016e1e50ac7@thundermail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -115,113 +80,73 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A-EUj5bwVk_-
-Date: Tue, 15 Dec 2026 09:25:41 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Marek Vasut" <marek.vasut@mailbox.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>
-Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-Message-Id: <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
-In-Reply-To: <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
- <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
- <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
- <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
- xHCI USB controller
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <206cf018-49ed-434c-9428-1016e1e50ac7@thundermail.com>
 
-Hi Marek,
+Hi,
 
-On Tue, Dec 15, 2026, at 01:57, Marek Vasut wrote:
-> On 12/14/26 9:25 AM, Geert Uytterhoeven wrote:
->> On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
->>> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
->>>>> +  clocks:
->>>>> +    maxItems: 1
->>>>
->>>> According to the documentation, there are four clock inputs: two bus
->>>> clocks (which are always-on, so can be ignored?), the programmable
->>>> USB suspend clock, and the external reference clock input.
->>>>
->>>> Missing clock-names: "usbssp" and "usbrefclk"?
->>>
->>> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests
->>> [bus_early, ref, suspend] , but SCMI does not provide any of those
->> 
->> DWC3 on R-Car X5H has separate AXI and APB bus clocks.
->> OK, so "ref" and "suspend" for the other two.
->> 
->>> clocks, it provides the abstract SCMI clock 336..339, one for each
->>> controller instance.
->> 
->> SCMI is not hardware description, and those abstract clocks don't even
->> map to the real bus and suspend clocks inside the firmware, so Linux
->> will happily disable the suspend clock as it seems unused...
->
-> I know, and ... that leads me to a follow up question, do we want to 
-> retain the plain SCMI support (with single clock) or support only the 
-> remap (with four clocks)? I think the later is better?
+On Sat, Dec 12, 2026 at 12:09:21AM -0800, laurenclynch@thundermail.com wrote:
+> Hi,
+> 
+> On a Framework Laptop 13 (AMD Ryzen AI 300 / Strix Point) the Thunderbolt
+> driver
+> gets stuck after an s2idle resume when a USB4 hub was plugged in while the
+> laptop
+> was suspended. Only a reboot recovers. Details below; filtered kernel log
+> attached.
+> 
+> Hardware / software
+> - Framework Laptop 13, AMD Ryzen AI 9 HX 370, BIOS 04.02, EC lilac-4.0.2
+> - USB4 host router 0000:c3:00.6 (domain1)
+> - Dock: CalDigit Element 5 Hub (USB4 gen 4, vendor 0x3d device 0x28), NVM
+> 71.71
+>   (it had just been updated from 64.01 on another computer)
+> - Kernel 7.3.8-1-cachyos (CachyOS build of 7.3.8)
+> 
+> Steps
+> 1. Hub connected and working.
+> 2. Hub unplugged (moved to another PC for a firmware update).
+> 3. Laptop suspends to s2idle with nothing on the USB4 port.
+> 4. Hub plugged back in while suspended; this wakes the laptop.
+> 
+> Result
+> - On resume: "thunderbolt 1-2: PM: parent 1-0 should not be sleeping".
+> - The hub only enumerates as USB 2 (billboard devices); no USB3, PCIe or DP
+>   tunnels.
+> - /sys/bus/thunderbolt/devices/1-0/power/runtime_status stays "suspended"
+> while
+>   1-2 is "active".
+> - Reading /sys/bus/thunderbolt/devices/1-2/nvm_version blocks forever.
+> - Writing "on" to /sys/bus/thunderbolt/devices/1-0/power/control blocks
+> forever.
+> - Tasks stuck in D state: [kworker/u96:4+thunderbolt1], [kworker/u97:3+pm],
+>   and the tee writing power/control.
+> 
+> Kernel log excerpt
+>   21:08:02 thunderbolt 1-2: new device found, vendor=0x3d device=0x28
+>   21:10:47 thunderbolt 1-2: device disconnected
+>   21:20:49 PM: suspend entry (s2idle)
+>   21:20:49 PM: suspend exit
+>   21:20:49 PM: suspend entry (s2idle)
+>   21:43:45 thunderbolt 1-2: PM: parent 1-0 should not be sleeping
+>   21:43:45 thunderbolt 1-2: new device found, vendor=0x3d device=0x28
+>   21:43:45 thunderbolt 1-0: Enabling runtime PM for inactive device with
+> active children
+>   21:43:45 PM: suspend exit
+>   21:43:47 usb 7-1.5: Product: Element 5 Hub Billboard
+>   21:43:47 ucsi_acpi USBC000:00: unknown error 256
+> 
+> Expected
+> The host router should be runtime-resumed before the new device is added,
+> and
+> the hub should come up with USB3/PCIe/DP tunnels as on a cold plug.
+> 
+> Attached: bug2-kernel-filtered.log (boot header plus all thunderbolt, PM,
+> USB,
+> UCSI and related PCI lines for that boot; hostnames, MAC addresses, UUIDs
+> and
+> device serials replaced with placeholders). I can provide the full log, or
+> retest with thunderbolt dyndbg enabled, if useful.
 
-The "plain SCMI support" does not describe the hardware, and will
-change.  How many DT binding variants do you want to support for the
-same hardware?
-
->>>>> +examples:
->>>>> +  - |
->>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->>>>> +
->>>>> +    usb@c8800000 {
->>>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
->>>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
->>>>> +        reg-names = "dwc3", "glue";
->>>>> +        clocks = <&scmi_clk 336>;
->>>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
->>>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
->>>>> +        phy-names = "usb2-phy", "usb3-phy";
->>>>> +        power-domains = <&scmi_devpd 16>;
->>>>> +        resets = <&scmi_reset 336>;
->>>>
->>>> The SCMI clocks, power-domains, and resets do not match the hardware.
->>>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
->>>> clock :-(
->>>
->>> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
->> 
->> Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
->> r8a78000: Add MP-PHY clocks" sent by PM).
->
-> It seems we might have a problem with the remap driver though. In case 
-> of the remap driver, the module clock gating is handled in the power 
-> domain, while in the aforementioned example case, the module clock 
-> gating is handled in the clocks. The dwc3 driver requires the module 
-> clock to be ungated early in probe, which it achieves by enabling the 
-> clocks in its probe function ; but with clocks ungated via power domain, 
-> I think the driver needs to be patched to force-enable the power domain 
-> early on too ? Is there some mechanism to achieve this (we cannot enable 
-> and use runtime PM since not all of the components used in runtime 
-> resume are initialized yet) ?
-
-If a driver needs to work on a variety of platforms, and power
-management is abstracted using Runtime PM on at least one of these
-platforms, it must start the device using pm_runtime_resume_and_get()
-before accessing any hardware components.  Manual clock control only
-won't do.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Yes, it would be good if you can provide a full dmesg with dyndbg enabled.
