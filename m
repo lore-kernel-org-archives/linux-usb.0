@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374040;
-	b=QyUmZxTIQyG2NSSkctxaMnf8fMW1saAuwZZoK59JCEsGJ/HMGdPNywyZoxJITZrkngrV
-	 p2oKpdiwYblir3/qFZkhtwrGh4aXk7C2obVqPAE8YpTSJ37//SIbYPftoZzUR2qZzZXVx
-	 TOpKphIQ2exMSEed7Lgn54Gcj9OFzzDDa58sd8/bfLqB4F+xScAqdFUSZXP1dao9w4yAy
-	 w+7CuFPPZwLMnuFBuayErGTcvjWOz3itOiMfrI0Cf4ObFt77GYm9j3HE9e30MyUOigBTg
-	 hw1l8hLZ17rmB/E1ZsmYCXu/qkHolXo87KntVDwQG8Bbak3R04Xd1sE52k5RS2WSgGg==
+	t=1797377800;
+	b=EJz73muyQ/P9Zd0Fy86As1bWGBc1Ft35w8kH1nboqksT07jN1jC2PK+70fNtS/ah8lyf
+	 vb5S4r1owda5SVxaQ2OW3Ys5Wh81SB8TXzkggt6rvz+mtbLt+ev8Zd7hQJZyL3dN4pSJp
+	 MtH1OR6Vp2D42YL8WZc4NHKU5MsV9jm+REByKlO7EukFIBxbYFbC9gfcjloAvi9mk/1GP
+	 ZoD587v25+5UGduLWigTZ2tHLdlmi0Gc+qG0HLRVTN+o30oVXAusCtXvWMxEEhcFjfzPt
+	 JuGwd+HobNPefLkOim3/IYh7Uenwnlpw990HoqrZygDhjfPoBijJiUcvvgdGOAs/fZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374040;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N2WcwMeDCN4YIjR2qIbXK6SBjSjUahUEQCMwU8SZJhU=;
-	b=4WjHOLg+A+1jyogdFW/TkpEIx2dBfGb/AGk1PgJ8KX8t0/gB1VDhI23MzJCgQW8KSE9E
-	 ScLvLUATEHWtB9Zm0/VkUBU4zY967OeTHUaQ0TWk4emUJGWQfbVrnRnN+9m8bsrx9wIo/
-	 SYnjwFhuTmJIG0vWxw+oXzPcJNu/XhLRCi0J7c1m+Rc1awa91NDcfZZUnoN6YgFRNZL+e
-	 mCscSg/+3gg2N163mJkwWbtivOC2GB+7tXiBb0kWQ5htvFPAw0tcYb+O7L339g8KctYv4
-	 zsNzy4DYEabUIw6ONVT+I8ELyT7pbNi8E2Hy9AmmWjNkJCyJiLR3NUH0O+h9fyVQqaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uqtnImAqxfcc5hTAQNVf2mNgGnkZWkIEGWxdZfEZqQ0=;
+	b=eFrSwQuvJe07dkh5CwKbNWhdcFY593HlOczpE13RnRwTRYqPaC4LNXcg9RHBYbkNr/57
+	 l/dVrmWz4FnRImvf5+WKiw3eUIjQIvoE6TmJmDn3Ew+xVLuWLa7ofgIQb2SnJvozzXwcN
+	 KooHUYLyb4n+BZOULxLo1bgAoPKhMeT/3wKW9FJDyuY3Kbg9NVC41IkCqmTskOcLxtT1D
+	 ssi6HlZqs6RVP+Yxrfi+IpG8vnvyv1TXJGIOdCu4nvg1rQjfAJnBBa4ngV62BGFRkhr2p
+	 QEyq949hH/p3cCNV49OGL62euKH0CkdVNKaBfYlfs648fzSIgCe5Y8kg/oaCXiRvcLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJdD7j5O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4ER2Hp8;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2AD606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 22:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF80606A31F
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 23:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJdD7j5O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006471F00936;
-	Tue, 15 Dec 2026 22:33:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374040;
-	bh=N2WcwMeDCN4YIjR2qIbXK6SBjSjUahUEQCMwU8SZJhU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YJdD7j5OH6w0O8OVp7w66HNPc7gxj8C3ZjVub89L0Ma3KdBopDezMETg6yOGfRiHd
-	 O7xzULriLeTjU+CkHC5zosRccUBnYVcLHLyaXKayVgysv0XhILPCibM3jdk2XPJdEr
-	 lHZsQm9cf/Trce6s/ypNw9fsjb0bq1Zw4styBUjTQbz5TN9zwkpg6CrP0wH6ejNveV
-	 +2vpUUew9KWAxKTNaTprjxXnKx5/KmVFHgus7BcOJwKzmnR9qN/aQOnd2WGB63x4WH
-	 PkftJiZtvxLPF44AcPtK+kjEbCguds3PtjlBOS7rbRyIWxVrbrNt5nmSMz81vAfUbG
-	 EuZVQuXPYueSQ==
-Message-ID: <sashiko-outbox-271522@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: serial: cp210x: add Harley-Davidson Super Tuner ID
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Javi DCR" <jdcr977@gmail.com>, linux-usb@vger.kernel.org
-In-Reply-To: <20261215222937.570274-1-jdcr977@gmail.com>
-References: <20261215222937.570274-1-jdcr977@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4ER2Hp8
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so3317327eec.1
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:36:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797377799; x=1797982599; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uqtnImAqxfcc5hTAQNVf2mNgGnkZWkIEGWxdZfEZqQ0=;
+        b=r4ER2Hp8s6xuIE4rY3c5edCqWYP4CxZ5BV1emnjMeReMu3GEOfxTf+Nf1PQpBMsdBk
+         4fgxsiqURttFOR8ohiOWC3dOyeN2c29MN41cOkeyne+vqpslzUBzP8d/wbjKz/dQ0O5N
+         XzEhJVdTpw8v4Wxs3WQ1kkUKDShgiGfv/LoCMakpB4BKBA955hmztOOTJgTiOpGMlQUy
+         k6eXtZi8RPTMvXhdgO+yu6xbz9rdMc+an7hJFBZ3OAlFqcB19p87NlmSZqdrEToR/7Zt
+         1UrvQIn5+oh7FzPasNqtzW8ZBydOA3LILhp/tvWFvFFelqpmfuBuDEjksIzxuCF+cNZg
+         wTKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797377799; x=1797982599;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uqtnImAqxfcc5hTAQNVf2mNgGnkZWkIEGWxdZfEZqQ0=;
+        b=ew0aW88KpvPtEnNGhXf12EiHL40mSzS3wW5v9+d/tNu2jVW3IZBa4mpBAqYDDzcucf
+         kxWJkhGsZpJ3uA2DBaSP+HzndWYmOjpUnLfULb74AAvU4i+mqKl+IwDq3ldtsCiJXkpn
+         XwwmvNSwpjxN3d6WhciFIwh7bq87Ir9oWSUKqwW5cO7QrEnv8wUN0LkQuW2Kng5oigXg
+         ZmPovSWHrcYrsO553iwcDkq63isf5ztp16a4ZoX9yvmhmT4HEROeBtSZnhvbiF2cY/zE
+         VmguhlGsiySszsTGbIxwglOyci6eHgsUqI7LnEkGVJ0JI+7krEBBmXnFn4evf4/x8Nqw
+         sPIg==
+X-Forwarded-Encrypted: i=1; AL+hErGmYUBQ8CDrVe5NbaLtGFAnYtxSUvUkShzndJjmx4fasu+FdjXmrOmnd9Q1Q9dH00JWjosP3uVifng=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOfO95V1lkHUNcT34jXF7TKXDZHSWTiIn/dtMnAWhDmUvRUIdp
+	FKIBpPaRsa/EFFJKa9OFnRsDUUxo11ILGWH68tzP7lsSXwxVOSCmuwYRIuCPNXlV
+X-Gm-Gg: AZFdTZet0HwbrxwLbMnzE6rgtev/y9MN14PIaCWML8Ji9HIZNcYLwaoequAxLr6IsDx
+	aFjO5Qg+FNL4hHX6/iDKIypAST/m3cVwu+3IFkhhY/rCNUHkMPJaos/0FAsqORoEP1H5uVCeMNo
+	xc/sgHWuFrIHjLdFKlnun+Xo0MPqgIQkpcXgzwZgjjjskHeGt793mFS8s9WRtuOwgVLhlwr3BmX
+	ZOqVGxgulNIXDojAHPVxtkrIWTd/Rbq1p89MVD9ZkOweumI6T6Qg8gW7yco4eeQS2FQR8ApSZoe
+	Z1p2Oov31OAyv98aTTGBUxZLGSBZ0OunUktEL36qLTGsWB8Mgq6zLfOy+wlYtF5reniEsqpO9sw
+	fvcrHjLTuswLpFv6lNZu3eFpGt77CrQVxxnjMYYHSOby8djIGaf0t8zqnn+9pw6T0ZzsyUBkvzG
+	F+cNTAM95W73EbrUibrVdZqumPfGvCsdvJq6siTuOjLaNBaOkhOxpbNgH2lf3NjZMYqir2pC+dH
+	p6yh+G7z/xhxfgHCzVGrHbEel7LiA45D/DMA/QkdbEx33Sj+rSIAQrMaj9h0TZvg+AASKNKuh2b
+	xTQZSIYDuO1Af8MPmMtIo5Vhqs9DGeOndEO1wBuFpu/ezyBH/rzFP3o0/n1DBfEkdGixsvgAL74
+	MA1OScWvrIeKC3NCtXAKUXJ5W4PuRtw==
+X-Received: by 2002:a05:7300:6d2b:b0:38a:5166:88f5 with SMTP id 5a478bee46e88-38a577f6ecdmr280503eec.28.1797377799083;
+        Tue, 15 Dec 2026 15:36:39 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm7088865c88.11.2026.12.15.15.36.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:36:38 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org,
+	pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com
+Subject: [PATCH v2 0/6] HID: hid-lenovo-go-s: suspend, resume and RGB LED fixes
+Date: Tue, 15 Dec 2026 15:36:28 -0800
+Message-ID: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,44 +99,60 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:33:59 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: serial: cp210x: new ID 0x125E:0x1802 appended out of order
-  in id_table
---
+The driver configures the gamepad by querying the MCU after probe and
+then registers the configuration attributes and the multicolor LED.
+Several paths around that setup and around power management leave the
+device half configured or still reachable after teardown, and the
+brightness callback can be reached from a context that must not sleep.
+This series closes those gaps and corrects the reply handling that costs
+a needless timeout. All six patches are fixes, each with a Fixes tag and
+a Cc stable line.
 
-commit 696927a80ae5287460b17e20421545935d208058
-Author: Javi DCR <jdcr977@gmail.com>
+  - Patch 1: Stop and close the device when the configuration probe
+    fails.
+  - Patch 2: Mark a reply as stray only when the wait expired or was
+    interrupted.
+  - Patch 3: Cancel the setup work on suspend rather than disable it, so
+    it can be queued again.
+  - Patch 4: Queue the setup work again on a resume that leaves the
+    interface unreset.
+  - Patch 5: Register the RGB LED callback as a blocking brightness op
+    and close its gate before the transport is stopped.
+  - Patch 6: Retry the MCU queries when setup fails, with a delay that
+    grows on each attempt.
 
-USB: serial: cp210x: add Harley-Davidson Super Tuner ID
+Derek J. Clark (6):
+  HID: hid-lenovo-go-s: Stop and close device on probe failure
+  HID: hid-lenovo-go-s: Mark an orphan reply only when the wait expired
+  HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
+  HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
+  HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
+  HID: hid-lenovo-go-s: Retry the device query when setup fails
 
-This commit adds the USB device ID 0x125E:0x1802 for the Harley-Davidson
-Super Tuner to the cp210x driver's id_table.
+ drivers/hid/hid-lenovo-go-s.c | 281 +++++++++++++++++++++++-----------
+ 1 file changed, 191 insertions(+), 90 deletions(-)
 
-> diff --git a/drivers/usb/serial/cp210x.c b/drivers/usb/serial/cp210x.c
-> index 82dfdbd6bcd02..7151f850e7621 100644
-> --- a/drivers/usb/serial/cp210x.c
-> +++ b/drivers/usb/serial/cp210x.c
-> @@ -257,6 +257,7 @@ static const struct usb_device_id id_table[] =3D {
->  	{ USB_DEVICE(0x3195, 0xF281) }, /* Link Instruments MSO-28 */
->  	{ USB_DEVICE(0x3923, 0x7A0B) }, /* National Instruments USB Serial Cons=
-ole */
->  	{ USB_DEVICE(0x413C, 0x9500) }, /* DW700 GPS USB interface */
-> +	{ USB_DEVICE(0x125E, 0x1802) }, /* Harley-Davidson Super Tuner */
->  	{ } /* Terminating Entry */
->  };
 
-[Severity: Low]
-Should this entry be inserted in numerical idVendor order instead of
-appended at the end of id_table?
+base-commit: 52a657c482cab1c8054ed1ed5acdfe5f7200bda3
+---
+v2:
+ - Clear the driver data pointer when the configuration probe fails.
+ - Report the interface as ready only when the probe succeeded.
+ - Unregister the LED class device when devm_device_add_group() fails.
+ - Check the configuration state once before queueing setup on resume.
+ - Drop the schedule_delayed_work() check when queueing setup.
+ - Gate every MCU write while suspended, not only brightness writes.
+ - Drain queued LED work before the transport is stopped.
+ - Unregister the LED class device before the transport is closed.
+ - Guard the unregister and the suspend drain on the registered flag.
+ - Hold led_access while an RGB profile is composed and written.
+ - Clamp brightness above the maximum and publish the applied value.
+ - Clear the suspended flag once on a resume that resets the device.
+ - Clear the setup attempt count on resume.
+v1: https://lore.kernel.org/all/20261211005908.1162868-1-derekjohn.clark@gmail.com/
 
-id_table is kept sorted by vendor and product ID, so 0x125E:0x1802
-belongs between 0x11CA:0x0212 and 0x12B8:0xEC60.  Appending new entries
-at the tail breaks the sort order and causes avoidable merge conflicts
-when concurrent ID additions touch the terminating entry.
+-- 
+2.56.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215222937.5702=
-74-1-jdcr977@gmail.com?part=3D1
