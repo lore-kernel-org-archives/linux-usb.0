@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797331042;
-	b=pT1HdYLFZZGbzjkBM5MV9NhBroy4UJAOKhwddHMUruokJFhTYTwBqBQANTu1o9MydVlg
-	 RDOuBAdH+KojjROrv8UeDXzxUFdoCD97tmL1EpOMuc8pMnCpC7gqMVrSszgdfw83rxHRX
-	 je+PYyRxXQWD4EBas55P+w9xuFkopZIn/OY6HnBUT5gvSbCUkNwZpC3B0v28DaLmj4QAo
-	 FQyKriPfzsHWfiW9hhSiDmXv625Rmkg4wiYCBWBGdsMLD7nsJhBXk+0bFrZb5EV7ODgEl
-	 sVx8zsGsJR3iyHdVEi0Gl53PcvrpdqejsewBmGcqbFNTyev/Pflnl0a9emmFu0f6ofg==
+	t=1797331086;
+	b=zG6eQNP9y6Rq0eEFKT0E0BEdmaljH2lMu1hDx9o7Bv14J0wHvxu/Rq3+uRgdXhEP8bn2
+	 CLGnecQPw5af1p3Ax04FpJQutvYMvgB4Gyn+vHpYFbdOiJdlIRuQzqh6g3xybcmSP07qz
+	 SbnRxDmGqjuLisT8MB3gvHnMpyoRCxe3oIHELSXpLKAckUmpCx6krki5GCjZfaeESZxdp
+	 oCJx4H/+JwhWWwdlGB+TB+eDvtfO0w3vvUcxNiDp61YPBGdTacM0TRPLbpkItwBjM9Xnj
+	 cXuMk2vEIaVvQxQyw2o2zzoqHQk1tS4oTvVMK6jygMw88KdVlVkSoquZ6CZWnNNA2YA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331042;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331086;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
-	b=Jo23Et6CT0fkG/J1Q/2wZO1OcG83lAvOVx+y7b6BZy+K719UqYskGLZ9B+Ux6/lTgODI
-	 7q+8SlijTBRfiHZEIKrxmhMltPahIa8rbk5a6EzOmYN4Jc5yWG2mAwHAbOciuXzWaAXx9
-	 SKE5z6eG0lSSPGkhdJG4vjnwHIBIT/IPLNFbqRCTQZKRoKilLwzpRsikre/IAVLFplhAo
-	 q7uXELBJNkaCkM2Iziq0dFindMxY+q7YC3Co1jXKJcWlHliVi1xBejXrn0o6zXZ9GNj06
-	 59TqAjUoz71GZx7LtUZLxPbyV2DbO3ko9x7dH+OEr6o0Jetv4M8EnLRq4Sb0atvNqNA==
+	bh=+KTMX4mQE0NH9KTXdxrjESlPwaKI39xyL24i92Rae68=;
+	b=O5q+4v+YW+5azSxnuzRBwGrIvV/axS0rEJmFeLK7L7lA7qgQSeyFul2hcOhFjD1PkMtd
+	 IUocQktljLsHadQPB9o7ngrwkf/gQ8mMJx5uQqkde+CsYGkKcZRtWUuG9PlIW+or91lSK
+	 blzGQ9CrXblDPvG8RzTu202usClsrLXt/x2w5u8xsFX6ftbKnHBaVIWozzFW3SwCQnrCD
+	 hTBFcG/k4NnJTKY/pcg6NVR8nWd3CIXhBMvOCjWgydPO/khiBgr5Xmi55KnTQYpH7onOP
+	 2uYEvyDly/WFqxP/qe6JJYrm8qsKQLNkO6WXczFF0T4IdBZ0BnPXXTNLQtWBfDnumaA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="qE+eL/Wj";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013054.outbound.protection.outlook.com [52.101.72.54])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ojglXenH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.69
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012069.outbound.protection.outlook.com [40.93.195.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EA8606A321;
-	Tue, 15 Dec 2026 10:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98EA8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDA1606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qE+eL/Wj
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ojglXenH
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LPCO8SXz4BUY70CEUuXzC4cJj3c4PseeEb3RdRZNER1DnkRpSH6L2qGwMIg6Zn8QArWtSYRDt0QAr8iBmUkstu3+/wvjmgtn8/AgtNDndISB0EMzBl3xAunqGjsjlEhjEA5MP33LrqvcXH9VdRPSIYbcowsjBRVbE7J/Ju4O7pk6eImwm7k2BCBHfTw4XdKsufwyF8bI/U0bbqE3Sn8P01KUIFcCL2oQz4lVMXmypDAVI0gMrpXKh3xWuZ+k6FFd8AkiaOCPqTuPL2EWDEZuNrzLsjoG4frcrl4ji/hnzFqIMy2nIPNZiFNdT/79jQbpmx039MdGHhzSeEcjcSypBQ==
+ b=GVoZoxLZrmogbhdWiwYihdxFwbNlye7+TN//Do5wQiH4yehR7UKZmb4psDw5IeoVeLKnLv5DobTW2CZ4ifnnU6c7QEuokvv+9F3fXpuVDWclsKixOSL9fjlfElVZJgvlij81uwkDGFPb1d4Fvoq/gfjxOMo5pBrc3vW3f9SS/szVB/4MscUYf5VDRqCheaqfjuansqnpwSf6mC7S5rn6BtUoAgp3X2T7T2uJ+jcniXyCXxqntOA3bCKzgsYd/xsA767XFR8/EKffDzhvLd25rRgrq/qYHNCECV/Q5mzmzFnKdduNa0B6gVujL/pBYOl6+BMJtuPRAHrMmkpAoD0DtA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
- b=KQ9rbNoLeOUxR/Nmsx0IUOOgP6Sa6DdWCq8A/oX9R6RoITkDW3QiOWqOq8NX/s2gF7MwZmxz+omAHw6P7fF+Ic/okxZGafcakPBPnyqeT1XydwKwLfU08IeLz+U+e3fHiDkXe/IJNwCqlQwGjKIPFrfvdcMQ12kbGozk44cSO4Sc+wxjMpyUdepwEgs2+KRFPq6gj2sDukniv8sAtVAFfbQ8fFMuamF0hX/Lxho24FqEYuZ0w0uk58FsXr3fLfvRvEHk9419h4qUuK4UcAwEk6sTFpeqKlTLd8KzcrjlyRIcISG/lESdOogDdlDCRLJaO/J+7vC4JWoXskqYI9S0Pg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ bh=+KTMX4mQE0NH9KTXdxrjESlPwaKI39xyL24i92Rae68=;
+ b=ZeK0CWiPgsNBhQfmbDyBGVIjPkc2O5xOJksFPHOtYQA4mjEzLImC7WKs+NDtlZOil000eZPt4Amu+peV6Yh28r890BlEAHVcPXnlqsq+IsKgfubIW9NdsWQalWXu0Gv9QKEbFaiLe8GVNanz9NCTa6uPvofsD1yXMWZums9NEYCPOtd3bApIbvAAlJKt2LR/gd+0DIezhOU4XQEHq5T9B7x9xARA6/sXTv9slg+4VzpInjj9IeASj79NkyUv/MWl6cAfc7UkleMdVQP3xPoErC82haHfnFpaDY2s05rwmfTnnWYU29XuX73zdn6fB1Gv0yHXoJuPIZBaNxdtJIjZbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
- b=qE+eL/WjmSwBwY1zhM6TZ3QaqEAPQbzTj1LWl4gjVMFkF6EukxMsSEEG3LLGewqTg9pH+m1di0jAjltRKaO62i8bw3taa1Id9smK7qW+OyO4B8WulXbJWUhBgTyehayCNB5wazrJTqIZ7FPc1FakCCC7g+g5lkq9yVar2IK/exCIeMVV8891feC6azQ1S5+fb6Id0xnSLceleaJsQmoNV9Ox8QZBBZA8lidqMbN3+ll8FBktt+J/5BsFW8w4CQ431MBxFx/tWklmKzlg8b+M87V5jFCxji5rMWGhsWOzsfDlnShDj/9/Kur/9osNQgkCWVLuVIo8zSIUlJH0TWt7gQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by VI2PR04MB10571.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 10:37:11 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 10:37:10 +0000
-Date: Tue, 15 Dec 2026 18:33:54 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Francesco Dolcini <francesco.dolcini@toradex.com>, 
-	linux-usb@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v1] usb: chipidea: fix race between probe and role switch
- requests
-Message-ID: <hir56le4sz4a66pwbmz43ozluoirmksvvdxhy44hfod7g3elor@lz7mb2wkxnix>
-References: <20261214200759.6759-1-francesco@dolcini.it>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214200759.6759-1-francesco@dolcini.it>
-X-ClientProxiedBy: AS9PR04CA0087.eurprd04.prod.outlook.com
- (2603:10a6:20b:50e::9) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+ bh=+KTMX4mQE0NH9KTXdxrjESlPwaKI39xyL24i92Rae68=;
+ b=ojglXenHJ/0yGgseQ3mzC5Syyy3BVpIHGUBa0kDrzz+SvdBZEB2QCVIXjroLVR8hL/TxJ7/qOLFCWUiuz8O7jBmir3dDZa6W0B1wja6LiZ3uHsAKeM8KABDDQRovrCMD+gvTF8+cpDtxw43stewO1DGpwzjL31gMofZaJIJagBQ=
+Received: from MW4P222CA0027.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::32)
+ by LV3PR12MB9167.namprd12.prod.outlook.com (2603:10b6:408:196::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
+ 2026 10:38:00 +0000
+Received: from BY1PEPF0002695A.namprd05.prod.outlook.com
+ (2603:10b6:303:114:cafe::24) by MW4P222CA0027.outlook.office365.com
+ (2603:10b6:303:114::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Tue,
+ 15 Dec 2026 10:37:59 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BY1PEPF0002695A.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 10:37:59 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
+ 2026 04:37:56 -0600
+From: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+To: <andreas.noever@gmail.com>, <westeri@kernel.org>, <YehezkelShB@gmail.com>
+CC: <Sanath.S@amd.com>, <mario.limonciello@amd.com>,
+	<linux-usb@vger.kernel.org>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Subject: [PATCH v3 0/5] thunderbolt: Wait for DPRX before creating the next DP tunnel
+Date: Tue, 15 Dec 2026 16:07:23 +0530
+Message-ID: <20261215103728.2585571-1-Basavaraj.Natikar@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,281 +104,162 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|VI2PR04MB10571:EE_
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-client-request-id: 760e267c-d383-4b0c-b8ca-21764602bb97
-request-id: 684598d5-df52-44fb-f24f-08df5a975fd2
-X-MS-Office365-Filtering-Correlation-Id: 684598d5-df52-44fb-f24f-08df5a975fd2
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002695A:EE_|LV3PR12MB9167:EE_
+X-MS-Office365-Filtering-Correlation-Id: f2c34772-9dde-48bf-46f6-08df5a977d45
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|23010399003|1800799024|366016|11063799006|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|261022075727099003|10067099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261022113327099003|261009223027099003|6133799003|56012099006|11063799006|5023799004|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	UgeCUerRQHNY8YhTyIulmTlTGuZ86cqK5h373XlzIeux52mX5NeBnOFWFlJg7rIHRY1TB+eOYBGHwY9Z6ptZbnwu3/Pl7d+gT45dsoNvGvW8gW2u3zhHaOzYZDUmsNuJ/quN8/CoAAYCHnGi1aUQAVIQjMuPLw0HalesVNT6lmitQdi2Adz4kEnmIwBbCQOBJsHEsOejXkvuF/WUAHuQVFKmsIWba8sPcW1tHcltHBGwDQD0j9RiSjCmvgJFMqPI0nUJnp649Tui5c+uvn6ftVh09J6RQOBmPQV6qCLYvTAepNdxBol9ZJThaTgzmGqpt1pSI99n2PVKt9t7yjgDZV6an+JpsYz7UCjwBvXlmAFueMNSnguvOD7hAEg5Ryuw89jwJufjAMENU87fap+l88wCqBWGh1sXKrEtGQnbQ1lxiQsEWrhD3AU5tA+5Li34aLLGB+Dqyv+802RHxg7SZmczRHJiVv+X2KFKfSF9OaSdJbADjQ+kdV82MhwYeV9T3frOK+bcYv6Y/9AUYD+jR2bPIe1lWzx6ymJiuwBleFCheKf1ZEQc57AJsAXrILMWnZkP6CMfVQPmod+1B12GTF/k1TrE79G6vPX8JMR+pxIXyvOGkkFLvsIvsiV1tkGKZkFjqbTknNL/IUlSvmhQ7sv5B0M3oWfdTZsos9LGvr8=
+	V4h6AH/U/MTo4Ls/v7LkPBBLZi2VVSomspt8A85uB24mqJemDRDVoTXj4fErql1XbvZir21ZdiLH1WrX0aZ7OLpPQ63lukDBGuw1XoOdsiIKztKKz1p+7YFidza7gHbtNmssMGtm3n7T0rFwNWee7HgekkRanW/POE/fKxNk1I9o5Fn8zt9MFe+Qn7R3ixzSJk7vCvFei3++CIVgxKoS6lZjGCnDqnGdX/SpcYwCj/mi69oqPdO6Z8tOw7p81CfsDn2yIoZfXoXl34VQdiB/Zk/Owj0GO1+9wkSxdsZiwCEnIuhOCS+Nf8oRUKecyPp04LIvd6eGVu6ylRBWJ+5pzqjfV0VnU7y2/32IbP9vvV4ZDoFLkxTtHd+MZExO0+XHNCjTcHExpkOsJ/qPFR++31ObxLBHRL+C2U9ZP3TKzMyo9o3h8ifpfjnLlo4YO7KG0+tFDxjrxBH13jGwEsinPhHYrBx6GD93TtDrJ2hpL2KVxdZezRA2XPc9XzeC5izNAX+4nBdqNKstta+X2EnQuK9Cyk1Yl1wuklPcFVSlncrHakPfYRXJwb389yDmO1iy2vJ3+rA8YaQ9kFJGiUKJNe3fhu9+JwT8GwNo0KrU/AMxB0kyCFGFyajcrlIPlmJrw7ue06uIe3JtKKPklEsR6w==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(261022075727099003)(10067099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022113327099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004)(13003099007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?pdsSz2LVWiAt0sBo2VgnbMRGGgGQmhLPwgp5IXNKHmbGspH4TX6qec/A7zLR?=
- =?us-ascii?Q?O68KT4jDT24GtcfEj2cbyV7DZdbvlEnb/kzfBKAyh4xD1aFo3/SvatJjot+D?=
- =?us-ascii?Q?a679ZTZXPu3bWKqWYA1xmFY8367XBskGlXccVl1dsgvU0q7/i3dBKEwNtck8?=
- =?us-ascii?Q?AEn2k1q5J6nm51oMcBGX9is7xT8aNftFeA/ScKa5BhP958NMnxkmqoa8Yp9G?=
- =?us-ascii?Q?grLPEFJHZF40BvvPS3IIMS80ULA3NB2WHIPrbJAoq28/7nmg0+aLmLDYQDz8?=
- =?us-ascii?Q?Try/ZiR465nxRk0y1fVn16OLkkFWIjDl2aLYFHeW4p8IMWS6PXVaTnDxu6Tn?=
- =?us-ascii?Q?iZ8jpqUjWrg9+aHQcTzStni0RfKKLF7FebM9A2sHE6/vA+oOCTvTy9p6uDfV?=
- =?us-ascii?Q?L0KYtAujpzwE6hDVRuDkfww8LM6D3t+lwemesmaPKWa4OP5HS38QnlyNoEz5?=
- =?us-ascii?Q?n09TPTMoFLFIWurqkAG/aKEhciM5CwNpQqSM3Pucwl+NVJAe7e2GoB2wnbQm?=
- =?us-ascii?Q?Ukif+fx+0am9fyea5kAMTsrcjXvCkNPGvJwmsHixf2TJ07hTZXhHU2rmcMoI?=
- =?us-ascii?Q?jWsTP5DoVG5LKpax5QDSoslDFm5kGhhosnO+ES/n8wphE2VkmB9QNxDDbgna?=
- =?us-ascii?Q?PVwrEErz4EMzjAozTNc2IJavmwvCfZOPyeABoE5LJUwtG746N5ZafRS4ILPA?=
- =?us-ascii?Q?MOWMyLoSBW7sMI1ayM7awhOhc3KuMlL6uNoyandbi5clmxE/vNvjOdIkgaak?=
- =?us-ascii?Q?YLOKvflBZJbE1LOTL6IIFXrk0GJgWeV9xok9h9vMjvRXIHQRmCk6bVNpiIu6?=
- =?us-ascii?Q?EQi7gspHKos1lQTuHJQHnyDbAxfC9tIDXMlgcXTYJl7fjze/cnG9cnisZ6XM?=
- =?us-ascii?Q?FtiSiZNUSgVdb1HZ3rEi7cKiSnh2pAkrSovy12g1fyVITKMl55CWHNmiAhoz?=
- =?us-ascii?Q?2PX3Eey5cp11e0Sci2UIO6S5Q803Qs3Q1uvPY1vb3TT+9itzqelEugEocy1G?=
- =?us-ascii?Q?Eh5dQMobDL7GiAZWbrAJoI2URbuypSMUn/1HYwVDwviOKY/oUu6gW/SDSahs?=
- =?us-ascii?Q?XJOk5tr33BJyCPsyLhg+EItMKzWJlHyE43z/k9cCQf8/wGveglOON3ryXrn8?=
- =?us-ascii?Q?o5G6V8qb+7c2k+MSGNVa1t9hMvRohcbeqfQlfOfpTRIEzegOc9x8TWIaCUhp?=
- =?us-ascii?Q?6k8aB66StcSpdKirPnxzSR0k3ZHjEHnBEq2hyI3Kodo8ETcosF5CaiHFMnai?=
- =?us-ascii?Q?dmly8AG4ofVPBGtYq/bQe7wF9XVP2Uxm+hlbQg65/NXbNbRSDEeDqvO9+DcI?=
- =?us-ascii?Q?sfjlWb0pY4nh/9dr0gasvhWMG2H7NJp9gZMZTf64K71BePZbfGk5W4YJZB+W?=
- =?us-ascii?Q?6kbgzGv4eg/T7vpRC12X+NfiQiGTi+V/fVQj6AVhtWmH1wt/KlKPzLnX4qqB?=
- =?us-ascii?Q?GiGGORNL5teAXQaC9rwpcEjhj/yHcFtHJrw4rNw7uCeTQ0/vUAzTfhsIb+dF?=
- =?us-ascii?Q?xZ+Y2zo1l37RZymP2rtFk4h0qnOgrI/MtkELU6sGOQ5rQhuQbZt5BriPjsNx?=
- =?us-ascii?Q?lFwB9L8gSdId4wyDHtboHafKV79gZxkd0w6d9peU5d/orqrEURvunv66zg20?=
- =?us-ascii?Q?HRzjSpU300gFu02Fa8dq4DyvVT8QDrskjOatlinkYD1lEkePd0E0rLzinJ5q?=
- =?us-ascii?Q?Cqyi7dGLKCVj4oi7Etgs5YjVAt033ac8fCUpEAtyPBUOuYnglxjxAqi/I5Qa?=
- =?us-ascii?Q?sUd4wssv6LTasnylnskXi3XbuJ08dKHlWYvot7DWj/Z7J/jmr8aP?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 684598d5-df52-44fb-f24f-08df5a975fd2
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:37:10.6183
+	fjrZ4M1wrYLTKY2a5e00/8G2nWiYo/xHARB6Z+FSCijq9JkbPw03oppAzFr7+T/ZjB0nG00WQUaev5TewfOEBShr26O7nOSU4NKzryKmUIgi3+0Jv08WzNZOShzXLRPPTjYlJVlGyLe4SCk0OEqbOZ7edOOvdP1NS4swRCQm9M/ihbmIsZpmifU78X346dZ+JEt5wK+Kkaj4de019ecMX4D4+wOPh7wyGuhcm4F8nx6769xeJIUYzB/vy4orwXxQZBN81vgjJ/L0XYAAYqCAqkJ46VN5tIKcWZPlTeGbej//twOSajlHpbVoXvNrA44yuL6ryxb3T5VU8/777MArzb2yE97EzdkO/SoJrnIaOlL2xx2d8bbDKIftMsllf7sCKtxdU33B9lhyv7I1aXNsM27pz+5U2sRd1HWHtl53/GxnxPQ9sE0y/El9G8xQbtsn
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:37:59.6866
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XS/MWwvoZ1IzCQMAHyxB6aZ5+/aqf6A5L0eijnuXhpn9HP0yMEGSoJaBgQKTAloMaOu3WsSUcZ/eAvNYXlU7Fqr2Cm1SyeveeEOrjJHFinqQAM9HeJaqq2vIiRfOFEho
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10571
+X-MS-Exchange-CrossTenant-Network-Message-Id: f2c34772-9dde-48bf-46f6-08df5a977d45
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0002695A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9167
 
-On Mon, Dec 14, 2026 at 09:07:58PM +0100, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> ci_hdrc_probe() registers the USB role switch before the initial role is
-> started and the interrupt is requested. From that moment a consumer,
-> e.g. usb-conn-gpio, can call usb_role_switch_set_role(), and
-> ci_usb_role_switch_set() runs the interrupt handler on a controller
-> that is not ready for it:
-> 
->   ci_hdrc_probe()
->     usb_role_switch_register()
->     |                              <- (A)
->     ci->role = ci_get_role()
->     |                              <- (B)
->     devm_request_irq()
-> 
-> (A) ci->role is still CI_ROLE_HOST from the zeroed allocation and the ID
-> and VBUS events are not enabled yet, so the handler falls through to
-> host_irq() with ci->hcd being NULL:
-> 
->   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000138
->   pc : usb_hcd_irq+0x8/0x4c
->   lr : host_irq+0x1c/0x28 [ci_hdrc]
->   Call trace:
->    usb_hcd_irq+0x8/0x4c (P)
->    ci_irq_handler+0x74/0x150 [ci_hdrc]
->    ci_usb_role_switch_set+0x58/0x70 [ci_hdrc]
->    usb_role_switch_set_role+0x4c/0xa8
->    usb_conn_detect_cable+0x78/0x13c
-> 
-> (B) The event is handled and ci_otg_queue_work() disables the not yet
-> requested interrupt. devm_request_irq() then resets the disable depth,
-> and the enable_irq() in ci_otg_work() is unbalanced:
-> 
->   Unbalanced enable for IRQ 218
->   WARNING: kernel/irq/manage.c:776 at __enable_irq+0x5c/0x78, CPU#0: kworker/u4:0/12
->   Workqueue: ci_otg ci_otg_work [ci_hdrc]
-> 
-> Register the role switch after the interrupt is requested. The code
-> running before that point (initial role selection, OTGSC emulation, MSM
-> glue) only needs to know that a role switch is used: make it check a
-> new flag, set from the usb-role-switch property, instead of
-> ci->role_switch.
-> 
-> Fixes: 05559f10ed79 ("usb: chipidea: add role switch class support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Since DisplayPort tunnel activation was made asynchronous the next
+tunnel gets created while the previous one still waits for the DPRX
+capabilities read. During that time the first tunnel consumes as much
+as it reserved initially so the second one ends up with a reduced rate.
+With Apple Pro Display XDR, which has two DP OUT adapters, the second
+tunnel is limited to HBR x4 and the monitor cannot be driven in its
+native resolution over it.
 
-Acked-by: Xu Yang <xu.yang_2@nxp.com>
+Patch 5 fixes this by deferring DisplayPort tunnel creation until the
+DPRX capabilities read has completed, as suggested by Mario. This
+applies to tunnels using bandwidth allocation mode too because the
+graphics driver enables it only after the DPRX capabilities read (26 to
+33 ms after it, in 21 runs out of 21 on a host that uses it).
 
-Thanks,
-Xu Yang
+Patch 1 fixes a HopID leak in tb_path_alloc() that we ran into when
+testing this. After DPRX negotiation had failed once, the second
+DisplayPort tunnel to the monitor could not be created anymore. Patch 5
+does not cause it but makes it much more likely on kernels that do not
+have commit 9e291fb1ad0d ("thunderbolt: Delay re-pairing DP IN/OUT if
+DPRX negotiation fails"), so the fix goes first. Patch 2 adds a KUnit
+test for it.
 
-> ---
-> The oops was first hit on a downstream v6.18 kernel. On v7.4 it
-> reproduces on a Lino iMX93 only with an artificial delay, and no longer
-> does with this patch applied. The unbalanced enable warning was seen on
-> an unmodified v7.4-rc4 PREEMPT_RT kernel on a Colibri iMX6ULL.
-> ---
->  drivers/usb/chipidea/ci.h          |  2 ++
->  drivers/usb/chipidea/ci_hdrc_msm.c |  2 +-
->  drivers/usb/chipidea/core.c        | 34 ++++++++++++++++--------------
->  drivers/usb/chipidea/otg.c         | 10 ++++-----
->  4 files changed, 26 insertions(+), 22 deletions(-)
-> 
-> diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
-> index f0151b471154..58f49cc2f877 100644
-> --- a/drivers/usb/chipidea/ci.h
-> +++ b/drivers/usb/chipidea/ci.h
-> @@ -209,6 +209,7 @@ struct hw_bank {
->   * @supports_runtime_pm: if runtime pm is supported
->   * @in_lpm: if the core in low power mode
->   * @wakeup_int: if wakeup interrupt occur
-> + * @use_role_switch: ID and VBUS state come from a USB role switch consumer
->   * @rev: The revision number for controller
->   * @mutex: protect code from concorrent running when doing role switch
->   */
-> @@ -227,6 +228,7 @@ struct ci_hdrc {
->  	unsigned			enabled_otg_timer_bits;
->  	enum otg_fsm_timer		next_otg_timer;
->  	struct usb_role_switch		*role_switch;
-> +	bool				use_role_switch;
->  	struct work_struct		work;
->  	struct work_struct		power_lost_work;
->  	struct workqueue_struct		*wq;
-> diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
-> index cec8474d7a95..0c17c662c7d1 100644
-> --- a/drivers/usb/chipidea/ci_hdrc_msm.c
-> +++ b/drivers/usb/chipidea/ci_hdrc_msm.c
-> @@ -114,7 +114,7 @@ static int ci_hdrc_msm_notify_event(struct ci_hdrc *ci, unsigned event)
->  			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
->  					HS_PHY_ULPI_TX_PKT_EN_CLR_FIX, 0);
->  
-> -		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->role_switch) {
-> +		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->use_role_switch) {
->  			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
->  					HS_PHY_SESS_VLD_CTRL_EN,
->  					HS_PHY_SESS_VLD_CTRL_EN);
-> diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-> index 9d2e478340a9..97e5977bfda5 100644
-> --- a/drivers/usb/chipidea/core.c
-> +++ b/drivers/usb/chipidea/core.c
-> @@ -1172,19 +1172,7 @@ static int ci_hdrc_probe(struct platform_device *pdev)
->  		}
->  	}
->  
-> -	if (device_property_read_bool(dev, "usb-role-switch")) {
-> -		ci_role_switch.set = ci_usb_role_switch_set;
-> -		ci_role_switch.get = ci_usb_role_switch_get;
-> -		ci_role_switch.allow_userspace_control = true;
-> -		ci_role_switch.fwnode = dev_fwnode(dev);
-> -		ci_role_switch.driver_data = ci;
-> -		ci->role_switch = usb_role_switch_register(dev,
-> -					&ci_role_switch);
-> -		if (IS_ERR(ci->role_switch)) {
-> -			ret = PTR_ERR(ci->role_switch);
-> -			goto deinit_otg;
-> -		}
-> -	}
-> +	ci->use_role_switch = device_property_read_bool(dev, "usb-role-switch");
->  
->  	ci->role = ci_get_role(ci);
->  	if (!ci_otg_is_fsm_mode(ci)) {
-> @@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
->  	if (ret)
->  		goto stop;
->  
-> +	if (ci->use_role_switch) {
-> +		ci_role_switch.set = ci_usb_role_switch_set;
-> +		ci_role_switch.get = ci_usb_role_switch_get;
-> +		ci_role_switch.allow_userspace_control = true;
-> +		ci_role_switch.fwnode = dev_fwnode(dev);
-> +		ci_role_switch.driver_data = ci;
-> +		ci->role_switch = usb_role_switch_register(dev,
-> +							   &ci_role_switch);
-> +		if (IS_ERR(ci->role_switch)) {
-> +			ret = PTR_ERR(ci->role_switch);
-> +			ci->role_switch = NULL;
-> +			goto stop;
-> +		}
-> +	}
-> +
->  	ret = ci_extcon_register(ci);
->  	if (ret)
->  		goto stop;
-> @@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
->  stop:
->  	if (ci->role_switch)
->  		usb_role_switch_unregister(ci->role_switch);
-> -deinit_otg:
->  	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
->  		ci_hdrc_otg_destroy(ci);
->  deinit_gadget:
-> @@ -1318,12 +1320,12 @@ static void ci_extcon_wakeup_int(struct ci_hdrc *ci)
->  	cable_id = &ci->platdata->id_extcon;
->  	cable_vbus = &ci->platdata->vbus_extcon;
->  
-> -	if ((!IS_ERR(cable_id->edev) || ci->role_switch)
-> +	if ((!IS_ERR(cable_id->edev) || ci->use_role_switch)
->  		&& ci->is_otg &&
->  		(otgsc & OTGSC_IDIE) && (otgsc & OTGSC_IDIS))
->  		ci_irq(ci);
->  
-> -	if ((!IS_ERR(cable_vbus->edev) || ci->role_switch)
-> +	if ((!IS_ERR(cable_vbus->edev) || ci->use_role_switch)
->  		&& ci->is_otg &&
->  		(otgsc & OTGSC_BSVIE) && (otgsc & OTGSC_BSVIS))
->  		ci_irq(ci);
-> diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
-> index 8ac8969a45f0..bb18fc827bad 100644
-> --- a/drivers/usb/chipidea/otg.c
-> +++ b/drivers/usb/chipidea/otg.c
-> @@ -36,7 +36,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
->  	 * detection overwrite OTGSC register value
->  	 */
->  	cable = &ci->platdata->vbus_extcon;
-> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
-> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
->  		if (cable->changed)
->  			val |= OTGSC_BSVIS;
->  		else
-> @@ -54,7 +54,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
->  	}
->  
->  	cable = &ci->platdata->id_extcon;
-> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
-> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
->  		if (cable->changed)
->  			val |= OTGSC_IDIS;
->  		else
-> @@ -85,7 +85,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
->  	struct ci_hdrc_cable *cable;
->  
->  	cable = &ci->platdata->vbus_extcon;
-> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
-> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
->  		if (data & mask & OTGSC_BSVIS)
->  			cable->changed = false;
->  
-> @@ -99,7 +99,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
->  	}
->  
->  	cable = &ci->platdata->id_extcon;
-> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
-> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
->  		if (data & mask & OTGSC_IDIS)
->  			cable->changed = false;
->  
-> @@ -191,7 +191,7 @@ void ci_handle_id_switch(struct ci_hdrc *ci)
->  
->  		ci_role_stop(ci);
->  
-> -		if (role == CI_ROLE_GADGET && !ci->role_switch &&
-> +		if (role == CI_ROLE_GADGET && !ci->use_role_switch &&
->  		    IS_ERR(ci->platdata->vbus_extcon.edev))
->  			/*
->  			 * Wait vbus lower than OTGSC_BSV before connecting
-> -- 
-> 2.47.3
-> 
+Patch 3 addresses the Sashiko reviews of v1 and v2. The DPRX work is
+not canceled when the domain is frozen for hibernation, so if the
+router of the DP IN adapter is neither USB4 nor Titan Ridge the work
+completes and tb_dp_tunnel_active() runs with the control channel
+stopped. Patch 3 puts these tunnels on hold the same way as with USB4
+and Titan Ridge, as suggested by Mika.
+
+Patch 4 is new in this version. tunnel_dp_work does nothing if it runs
+while the domain is frozen and nothing queued it again afterwards.
+Patch 5 pairs the deferred DP IN adapters from that work, so patch 4
+queues it again from tb_complete(). Patches 3 and 4 go first because
+patch 5 builds on both.
+
+Testing, all with Apple Pro Display XDR:
+
+  - Patch 1: the test in patch 2 fails without it and passes with it.
+    The rest of the thunderbolt KUnit tests pass as well.
+
+  - Patches 3 to 5 were tested on hardware on an AMD host without
+    bandwidth allocation mode.
+
+    Patch 5, connection manager started while both DP OUT adapters
+    were plugged: in 5 runs out of 5 the second DP IN was deferred and
+    got its tunnel 80 to 87 ms after the first one, right after the
+    DPRX capabilities read had completed, and the tunnel was not
+    reduced. With the deferral disabled by a debug change, in one run,
+    the second tunnel was created 2 ms after the first one and reduced
+    to HBR x4.
+
+    Patch 3: the host routers are USB4 and do not hit this as is, so
+    debug changes were used to freeze the domain and to make the DPRX
+    work of the first tunnel run then the way it does for Thunderbolt
+    2 and 3 routers. Without the read the tunnel was torn down. With
+    it the work waited and completed after thaw, and the deferred
+    second tunnel was created then.
+
+    Patch 4: a debug change was used to make tunnel_dp_work run while
+    the domain is frozen. It did nothing then. After thaw tb_complete()
+    queued it again and the deferred second tunnel was created. Without
+    that the tunnel was not created.
+
+  - Earlier versions of patch 5 were tested more, these are the
+    numbers from v2:
+
+    AMD host without bandwidth allocation mode, cold boots: without the
+    patch the second tunnel was HBR x4 in 36 boots out of 36, and in 7
+    of them the monitor came up in 5120x2880. With the patch it was
+    HBR2 x4 in 187 boots out of 187 and the monitor always came up in
+    6016x3384.
+
+    AMD host that uses bandwidth allocation mode, connection manager
+    started with both DP OUT adapters plugged and the graphics driver
+    running: without the patch the second tunnel was HBR x4 in 5 runs
+    out of 5, with the patch HBR2 x4 in 21 runs out of 21 and created
+    78 to 85 ms after the first one.
+
+Changes in v3:
+
+  - Patch 3 replaced. Instead of returning early from
+    tb_dp_tunnel_active() the tunnels of the routers that are not USB4
+    or Titan Ridge are now put on hold as well while the control
+    channel is stopped, by reading the DP IN adapter in
+    tb_dp_dprx_poll() (Mika). The completion is then handled after
+    thaw and nothing is skipped (Sashiko).
+  - New patch 4 that queues tunnel_dp_work again from tb_complete() if
+    it ran while the domain was frozen (Sashiko).
+  - Patch 5 (was 4): the helper is now tb_dp_activation_in_progress()
+    and uses new tb_tunnel_is_activating(), and the debug message got
+    reworded (Mika). The deferred adapters are paired from
+    tunnel_dp_work because with patch 3 done this way
+    tb_dp_tunnel_active() can still run for Thunderbolt 1 routers
+    while the domain is frozen. Dropped the Reviewed-by from Mario
+    because of these changes.
+  - Patches 1 and 2 did not change.
+
+Changes in v2:
+
+  - New patch 3 that keeps tb_dp_tunnel_active() from touching the
+    adapters while the domain is frozen (Sashiko).
+  - Patch 2 checks that the routers of the test got allocated
+    (Sashiko).
+  - Carried the Reviewed-by from Mario (given on v1) to patches 1, 2
+    and 4; patch 2 only gained the test router-allocation check above.
+
+v2: https://lore.kernel.org/linux-usb/20261214104633.2490836-1-Basavaraj.Natikar@amd.com/
+v1: https://lore.kernel.org/linux-usb/20261211183555.3905904-1-Basavaraj.Natikar@amd.com/
+
+Basavaraj Natikar (5):
+  thunderbolt: Fix HopID leak in tb_path_alloc() error path
+  thunderbolt: Add KUnit test for failing path allocation
+  thunderbolt: Do not complete DPRX work while the domain is frozen
+  thunderbolt: Retry DP tunnel creation that was skipped while frozen
+  thunderbolt: Defer DP tunnel creation while DPRX is pending
+
+ drivers/thunderbolt/path.c   |   8 +--
+ drivers/thunderbolt/tb.c     |  42 ++++++++++++++-
+ drivers/thunderbolt/test.c   |  39 ++++++++++++++
+ drivers/thunderbolt/tunnel.c | 101 ++++++++++++++++++++---------------
+ drivers/thunderbolt/tunnel.h |  15 ++++++
+ 5 files changed, 158 insertions(+), 47 deletions(-)
+
+
+base-commit: e0bc59811c86cfeacf85c25f794c5893504d4658
+-- 
+2.34.1
+
