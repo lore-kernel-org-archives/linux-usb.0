@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.90
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797321579;
-	b=1RzSHF3d4F6NF1PQsxi5qXZgnEbvMjgVm1/qVwi49Jrf/mliMMstwvcuIxMiv4lZOatk
-	 lq7XO32isVAonkojWVnbYYEHH6TwjYYfiwIqmioy4ObN6sfDvNH9WPvNegFPDiraX30Z6
-	 kg8D/CgKVHzURdkEhyLitUP6dIHcDbIh8IROS/LzAxjYd8eQ12hpoOG/K47eysVKXzTlG
-	 7B5k+F874mRZWY+rQTNt3MqUVBec48QnqhtecwZ+1yxXeLSPXv5Yaq/d7/xexYqY2+q+/
-	 jWRA6TKIjNpg/HY6kq6mZRma2GLMf4HBqh3it44Ht18P+F2CIhVYkWZy08z5dF4TQZg==
+	t=1797321582;
+	b=2CVDYqZV39Yg/wVWwode00/vVtS1vUUu2kuDZvq641V8kbMFclTEntSXjSIzVTeWrTs9
+	 XM0L49t4F2N4lCITIF653GMBiP/Dl6uK6gIdiUVK3mGrhbb3UUprPGepWRu6DHoTGkSM+
+	 Phqtag8SwQ8voWqbq15TgcTLY2xPq8ceSrMxilPftAa9bKfpQkslIwrlATBW5nUBtgq81
+	 T+EkSZRt497acwlFG0wXfiyZvxwS5PTIJ0tv5HhM8gJOuiikA6OEslbXLLyIbBkbKINFW
+	 Ewk4rDpsL5FPklB/weMjDFAsAK0TWmGPfyGhlxRkPJy7WQ5Jha1UU9ipmAI87i85xfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321582;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:Content-Type:X-ClientProxiedBy:
 	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rfyJv+/ceKwHFEUH/MRwvgJpiUyL3QcRNwi9qIHLP7M=;
-	b=U5fzCLc623X11CK2niAnr/C49AW3PTrhwHLfPlkCVT5AAG5LS6gk6j1YmclbC86xt5+X
-	 6BHUfFlBZtgskwIrTNZbexI+/PCNbGmSSant6cW3j5SRf1Me/Xxar0u+QXiikNaeUTYZe
-	 ir7Ti9YjJgCxbQMOJ9G1PS1mXU1zC/PDf80ncd5K/2gAaECWe5J3nIzAAxnwrzmsZq4vW
-	 bgH+A4mqXQf3VEY0e5snurQ+a9Uq6pCBCH7YeIcHXDNF4cAVBBgwV0Ry2euNKnvAqrITv
-	 Fi1XiJ8ECzFB/hbwJks2Z3GzX0SWJLP3DGu5s4UA230OOnyd8agN50XnoW40qxJxcCg==
+	bh=wvUWBQLv5aFDgntUA070JfYFcg5faf6kTDqJRBXJEs0=;
+	b=1WzKLjHD8C1EDssAGRlFbGSjUwrW7t+QOENExocLNdjRAfA53JlZYu1K05h2sxox8CEv
+	 e/nn1o6FJ+dqsIVNQGmdJcs+oEB4+Y/XevMkd8LT/zVmIz05CeT++zpIAshkpKdkCsdqO
+	 or2Y1G6ZROtQhCRqdFzhL+y5wpmneWtv7oekjBK3CBT5q2p7bbO5cx8wEZOxPAr7w378l
+	 X/n09ie+/E6KrOvnQlL64M/Ww2fyutzN08wQ7MO0hahKCmovKrzNZi/Sc51Se7Z3L9W0J
+	 ArJMbbFXPMPmjvM2xCMiSFFEd1UgD5o4EgiM13etqVTyi5OmYw7ZQG6DkjuRhEup+VA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2090.outbound.protection.partner.outlook.cn [139.219.17.90])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29F1606A327;
-	Tue, 15 Dec 2026 07:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E29F1606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B69606A31D;
+	Tue, 15 Dec 2026 07:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B69606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=frGCVQXH1fMpgNvIbprFkKgO2f0eB9ytz5rld0Lly2vbAvFnypUaTFAx/gq8fq19L6Mzk7vubegtQkVlG108Q76HkQ423AGMuAM6B7MELWHC9x4HGhNxAwMwDZ29FgxAShCmJX60vH7ezrx2de9D9allwsrPNnGFP3+iwdnEr/nK3QQOyWdmS9JXyUluFX64twFs/bCcy/1kCM6g+T8Ojc9BbW4tQUcOLDlt8oLYA0zEqMRl67sCvhoNnPaqzdgBIsLZ1eX7ALH000i0tFsGiXV+1lVJVboC/4gTXfKwaQacylP0PyIeXi2pToSE2Y2K9b59B+3VKZVA2cb+3rY+yQ==
+ b=S3xXwgeDsMJVsobDBh7GimAbenhYpwVmexmZK6qA/mF8FLT9s2pjkLu5HPOuSI7BRdQwr4HsESsR9Lg5hYSdC5F/i7weq00eo1wxyoWc7GC+aJnCnoFNysIMbC41P1ReZf5oMtdzs3uhI4zjadC8oGg3055B+/ISdlr2ZR3sgHMLfghqknXR11Dxy/s4FThPbaspgy9GzoRmCB/W1Ha2dDNDRm/xRiHp7/8bqYMPCaGiQCFeHTQf/R1ZUXTsdhDEY4gF49Qe2/nMnuyxfb40ft69Q9jiTMtF0BN2Rb4tEeC69Qc9YONue6v+rb538Lnf3D1qMnBVzra1SVz59hL8ug==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rfyJv+/ceKwHFEUH/MRwvgJpiUyL3QcRNwi9qIHLP7M=;
- b=Fo5o4dGssug+MdOFjnYzDpA9GP9X5Qca1Ix0+XtIVpqXIMPcjHaKkPRLmFckraH1Y9FYJwqay4BUKMZzreWWb++WqIsm2xbv3NSUbugajbjU+1L75GqwcnsM+Zjn88DHxumD7HQ52IfIhGaBOeaL/rHfYcTx5fwkfobMh+nFynn2hgOIbHqSarPR40OLD3wJ+5KDWiBGV/ILFfPcTKx+cW04zg7LUrKzp8cvzja3POTc/w6yZFmvWLSr7Oln2m4A8CeH6ZOnhncEgGARAseAB1aaV7v11Jii2JyU4qJWTk3EwGPutQJ6Mr7n4FVaF6E6iOd9E+L0htJu3h2FZlq6QA==
+ bh=wvUWBQLv5aFDgntUA070JfYFcg5faf6kTDqJRBXJEs0=;
+ b=nGi6Wq2SoAjGZnrad92qgdQ3ugsc1RPKEScZk/hqOnSmiuodF0ZekgSksSr00E7n03R5MQp01u2RPdHcfG2iHPCNH7DUPnWSoBXfxi4aWSyjbW8HJbKzU4gB6Mqsa9oeVTQRQqqymdudoSek0XlXVDWJU9ndD6NQ6AA21Vsz41Mo+m6mqk7twAt9LzQ+tLHfON2kCgEogyghk4UW4bZBOLQnsP+mK0+4vqDvbOGBQBluRI3fxSmlHyODsYApdQjJjWYqYjkQDFNULzq5uJd+CfUPcc+dRKH8GYr9a/7wuygQHHvc9l5uicgQPIJzVWwmQxIISIoAHkD7NJpsiyJkdQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -57,11 +57,11 @@ Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c550:e::7) by ZQ0PR01MB1304.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c550:19::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 07:59:26 +0000
+ 2026 07:59:29 +0000
 Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
  ([fe80::d777:e23a:d111:5fa1]) by
  ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
- with mapi id 15.21.0688.013; Tue, 15 Dec 2026 07:59:26 +0000
+ with mapi id 15.21.0688.013; Tue, 15 Dec 2026 07:59:29 +0000
 From: Minda Chen <minda.chen@starfivetech.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -72,9 +72,9 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Minda Chen <minda.chen@starfivetech.com>
-Subject: [PATCH v5 1/4] dt-bindings: usb: starfive,jhb100-dwc3: Add adapter register region
-Date: Tue, 15 Dec 2026 15:59:13 +0800
-Message-Id: <20261215075916.107206-2-minda.chen@starfivetech.com>
+Subject: [PATCH v5 4/4] usb: dwc3: starfive: Add JHB100 USB device adapter port enable quirk
+Date: Tue, 15 Dec 2026 15:59:16 +0800
+Message-Id: <20261215075916.107206-5-minda.chen@starfivetech.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20261215075916.107206-1-minda.chen@starfivetech.com>
 References: <20261215075916.107206-1-minda.chen@starfivetech.com>
@@ -93,137 +93,183 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB1304:EE_
-X-MS-Office365-Filtering-Correlation-Id: 44857338-1626-41de-5c6e-08df5a8156c8
+X-MS-Office365-Filtering-Correlation-Id: bb9e8c77-7206-4cff-2ebf-08df5a815851
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|52116014|22082099003|18002099003|38350700014|10067099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003;
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|52116014|22082099003|18002099003|38350700014|10067099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	ZHJZO1LtMeBe+JLQyjSmesoMlvCmbU22bRWAwcsLdvHFumMeOAY1J3hMpDrFywGST1yUEHXzP5BgaQ9YVxcGSwgJOymwzdvoNsjU6WDUZyrFIurG4Qsqno//HQrTT3rIwJwoB8uR8ilbGy5RmdXnqo+qS74X1Wg/LgNZ7Z2nAyjLtwqB57UhJ4yN++8MrZhgF+OAsmVmIUlBVK8WV8cd/bz6kPiiuiIN5tLJg9ymv1eP4kd960mwBK0/keRPcZoZfLB0l1cMlQc3jSy8EGzfyYHUQzzDZA/RH5IvsaiiCmm3zCEEqq6G639opbFjTkD/4K1n2wyJzWs9ppk8KGVRNZl5rLOpOe+8Mkqt+zTPsQqHr7c81uo46H3QRi7W7i78JyYDJBCOSNZ7nI1NbPoMNQNWVt1I4edLsJHXaRSrO5rW7STathXn5T8zFX9D5Rke1XG6riPVi/oElivHYkr1lm6zUws9JBzQCF8PMz3amiW+sBbbyvNPBfN7aqlSsbl28azQRFrOWlKnJyRArhuviXW1JXK+Fs+AL/SyHAX7tuV5szsTQFIm6GeTJYz829Jk
+	95rITQh6G5nHYNVBjo64MaWIYAw2gREm0GkjZaBeLRQ23l6UjIUnXf96KcV3bEs8UG3T8N8MoKmHIy3+QXjoqP/vGovUBA8+NvPB0XzYOK6u6kvV7f1F8UUakxf2hvhH7SFI3rtbzuIAO3xj4J/+q+ENpU3TxT3stUq1BoSzfqj5dzbhkkocv/AZZI3F5nT6AN9RfglCrS53lSYzW5hAcQrKEVcIF5ealGKLnuW+Zn9dZRUaG/GsCuKMCWG0/25Va/+TouJEtpfSL3KZNRhVb5b71LiWlS+m17ZoAPLplWRSSDtwaAVaNbiZ8RR2nJ+WecA0X0UjkQZuWL8SFlX96DGlTsURJwIAJOzErPaykVR232V4bMeBvcYAu0GbB3VJalwTUdErMT93iw752xRWYd5lGSU6Fh53RM8Kj3xyfVWAxgL8nmAFheXZgv1OlVWJ6PV9BinCHd/32JBGYiDdPeU1NVwvtXHJgKMwNtmRAwtdlrDG0zc8wTGoFWNOFhn9TmBq7NGD/t0stzbUiwt8MHrr46KF3O0NSPh4TOOV+GR6LXL3MalryHpEFEFrFEcJ
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(52116014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(52116014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?flwbTT0XQRSelGr3Xi6hZ4eWULV49GPI+b0mekgnAp5+8bxGyNXm4O82B+jS?=
- =?us-ascii?Q?ysnrbS6Z4QsOwYuNASftcPNM5bv/fpHckYzNr6xMt9hDUzr5WOmIpitkw/9W?=
- =?us-ascii?Q?/fn+ozr62vBBlWh8VmqF3nZOfC5Az+7S46ccGMQqBqamfYlDSXCPQbjv8mzs?=
- =?us-ascii?Q?YeYUi95ynFYb8Spjj/N5FNrGeM24vbSj8RSNVsqElfLYSujj7q29WVkPORd1?=
- =?us-ascii?Q?LgJMIPTx6wmsjLxtZGCnuZv3zHN8hlHv+d6Xva/nofe1P4iqh4qrNGgP2ClF?=
- =?us-ascii?Q?1CWXEDNPl9O0VzunI6e/4mSuOoXXNKXn2ri4yWRiYSPTq0NQASBao8wkeL37?=
- =?us-ascii?Q?G25wjewVFP4jAykRFAFaFgC82n4xyjy0wWH+FEScHKG8QY++wEtSGvH9cnhT?=
- =?us-ascii?Q?rnYG+TrOB7i55rvyAPvZh9Mz0teUXiOty0Gx8vkKaG10q6GF6hOH1O/HAO4c?=
- =?us-ascii?Q?QugQirPIFdf9UlCNDsgskH2/I10WWe67yQIC7g3TzD5a3PDvlbi0b6ajqLbb?=
- =?us-ascii?Q?iPmzQJ+6mz6GfX4bw4wV3tcL9DsadFpUwuYVxSUuzRTN6ST2I9/Vshae0OFb?=
- =?us-ascii?Q?gIxjjIVrXmYS0bWivMUOiM8EN/kCZr4KFav8hf5lf1d99lpmYvLDQfzrRlrR?=
- =?us-ascii?Q?lsM+Lh23oyR+4uKO40MLaj8H7WlZquGlvLKmyvDCqPyB9xTPEkc4Y9PDeuI2?=
- =?us-ascii?Q?PfWd3ag50/ZQZ4Y5fwdunZuC3KyXJt4Cwo44jfKxO+EfSuol0hC6x6KCg6Zq?=
- =?us-ascii?Q?rzABRR38y2Pi9PXsWE1zTuNAjvTdYRZE772XHKX5X72LK5SXjpjY2pIzopoP?=
- =?us-ascii?Q?E0chpYmettKdN7BqW+6W5HxL5NyF+U6/zbQZ0Zg5YSi+OstK1uQGsqknN526?=
- =?us-ascii?Q?hpY4kEiEMEsBM0KHAfNpXv/9eWcGMVLgo46iCAPHG6MykA82SRmDnRQBr1Dg?=
- =?us-ascii?Q?pk8qBTSn6uoYVcBI2TBntr7usUPIq4HdbBqUH1XD8emIFR/Zs7FyGViGxFFZ?=
- =?us-ascii?Q?NXFTPcdrWDrmR7tufelOdN0qk8vE2blBp8HNleNZ7d8Q/zTedBV+419Rm2X5?=
- =?us-ascii?Q?JL1W/yrPv4WdOtNzRHD0vtJ/LIGPuQK/J00BRgKn1govrxHhCY81BCo7E8VQ?=
- =?us-ascii?Q?Fjv1m0j+mQ2zWZo9/4w2E6ZkPlYNBBqusYR6UNsohL5ViJH99c0ue9KCa/Aq?=
- =?us-ascii?Q?4ccGriEM8a0fkD+VVsF1eOWqT7Cfcs3DqCoEzFUUWd3vc4+i/wTR5qgqIVZm?=
- =?us-ascii?Q?71xxfp3+39eicb19RWG4/gXGqWs6AxkmS/xPWCV0ztO4VQgNdcr+eGAoP13l?=
- =?us-ascii?Q?NzO+jdjT+NDRYGrUfLv2O7R9+J20o7+iwNfxFYwn2O6VpSmk8v5JOTRIz/qL?=
- =?us-ascii?Q?ggMF8OXAC1alzvOJz45zhjXiPJiKaNk0TeDhldiLNEicCfKNp+a1qq9ryvk9?=
- =?us-ascii?Q?mt2AXE+PP4KJe7HM2XQfVWM9DDXHeS11Z4PJvNUOHRJM5QI3GPDzDjIJx1qZ?=
- =?us-ascii?Q?O0DByXSrlTxri6oVyP2ocOLxraFRdA48h+EkOL+jbBAN+JW+i5J/sc4Cvibf?=
- =?us-ascii?Q?iHlj2RaeTOMbkKYwGBCVU+VIkFCzNR3R4q5xhVF/MvZIuKkL5twIn5tqmTNZ?=
- =?us-ascii?Q?7tTQ7PsDCDAvjYpnf2Ush1epT95jP3HBOFTENfYazsW1KwCPWYGH2uDaVyQt?=
- =?us-ascii?Q?CJQ+cdZDsei3sOekZUaEkrbQEP8CUQ3YzROOhhLW5/uoRsr8FiN41hob+9di?=
- =?us-ascii?Q?mLXYW354vsTiCegl2gll/zWvAKwdTk4=3D?=
+	=?us-ascii?Q?lENMLRPyLRmx8YGcVVrNRPSDFgKkEXvRdo4+6f51n/bk+cyaN+lqlLIZ6Z/y?=
+ =?us-ascii?Q?tk5kyzNDYXsEbPGmP+tBnVFgwp8YORLd1IWFQmfhKF5WQn8xXylBtdXzjEWl?=
+ =?us-ascii?Q?AuWS7q5Via5AwRufDgGHEHsJPmkiW0KTdCQZ8Nz1Fz+oQvJooSr5kyIvPPBK?=
+ =?us-ascii?Q?1IOrE/XIF6X+n4g9hwzvZjEOYsynuDSPxqYzjfIsx1vfbbuGo6mJ5Q96LnJM?=
+ =?us-ascii?Q?Rq93G4mTvTvIgT/s9GWwRuedUAJcByrtdHUCXjoiD+zTwCWryRt8diEDf6Vx?=
+ =?us-ascii?Q?+wr298p97HUZ5ju3p4k1+W9cB1nk/SyhKMN0NZeQRxacX+lMpZ5+X9qBnlCu?=
+ =?us-ascii?Q?ZZ6dIhok0Tq16PLSn+o7+9lyJIJUy+i6zd8YEkTeAQqkvT/ipX5BZq5jWTJS?=
+ =?us-ascii?Q?hYCwLGprzR5IesBCQ4GgOQOUQKq/1EjVkYnvc08yzek2lETqsOVzas7+TJN0?=
+ =?us-ascii?Q?A6B8kYFP43LMSOoZ9gfsU4I9rUZFC8TbnrUA85xZybwazio9WX2tE2iFWpE8?=
+ =?us-ascii?Q?P3tdpaUrntqAl+Ps1IuekD5g9nbeQsCIRdlqdCj6k8FBWEKTX0Q8iZekyfhC?=
+ =?us-ascii?Q?k5gbB5CY9ySXO0KEHbDTUYZ3ma7Nj8U1Vneilht690Yoi+xlhSyvajL9Yep/?=
+ =?us-ascii?Q?dAXwJ+CHAfjHpRNuVtcr5l6SlRx+TXWh+9zMC3+rXtAZ1ocbTxPgthYGkD9m?=
+ =?us-ascii?Q?q/Wi1dPOkgrlCewwoLKijgDx53MB52fxkvoAO7SSbSjS6mhzVOGljNolJe4j?=
+ =?us-ascii?Q?Bk/ZkAkREftFmhaedmFJ36tcocPGOCWmJ+U70ozpq9AwjABnnSpXI3fzVcMQ?=
+ =?us-ascii?Q?OK6eSkCpaBYZfqOQmKn9jQ/+QwhmW/aoefWFHGPN61FsavsKQwMAa3UsJgYv?=
+ =?us-ascii?Q?tQfiqN1220tKTS+Ly0JyObvn9tAxJreWZmglfXJ5ciTGVmdYxjhIVPWS4qbr?=
+ =?us-ascii?Q?LL21B/NH4UL6HA1W4CxL78FW+WvkQb9IQknwfo5T4dhZU0WAmXyU+lIZxBrl?=
+ =?us-ascii?Q?drJyXA6UtVbbGdEm0jx8L511HqB9lCUTd0r8mUIww6196PhaTG4j8O5DHAAr?=
+ =?us-ascii?Q?KugOyMr7DzOj/zz96FtKYz1gj6BlXLCRT7zYeAUwk7ZULFMPhDj689FMMSW/?=
+ =?us-ascii?Q?GsCfPugjTT5OWqj8ac7LSfIYnt+LjS7S32AIiRoSETzRakSE33imsFzxG1mS?=
+ =?us-ascii?Q?xwof2Wm75ydEIe/xAX+CcL0fvd7rB+xEzzArmRcaxfld3x4kkoXNk4lyxE09?=
+ =?us-ascii?Q?F4/dTlBV2JFnVQJkfjiTIWc7tLXaNi0LrLh+JcvqvX2Bf+OHs/MjMiJKgcnN?=
+ =?us-ascii?Q?43DylyOIB+vD4/Uls7xuYsCw9iZoaJO8tu3Os0kRtxExfbL9E+Gdp8kT73r6?=
+ =?us-ascii?Q?ad1pN9l3nP6zr3bXdL0NfYGKfkyJ5IF28sWz3EOzlqSBgeIY2PG+UXMmqpbU?=
+ =?us-ascii?Q?hqXxOBLXEI+XQ+M2wGxWn9WL6PAUEvi16MwLEk8HiKwDP3IG+TTeu01J0uV2?=
+ =?us-ascii?Q?gs14T6B1pVkNkurD0EeejzZCaTR9Ll0XKeTWhXDqxdtCQCMG37JdTxLZeCxf?=
+ =?us-ascii?Q?hqb2NPv2Gw4Tvg1WQRfmxt1j9jPsFAWCCO5rvd205E+zWmox2uXYTjLye2nk?=
+ =?us-ascii?Q?2tPfvdoMoZnqQJ0Nsf9Bk+sKIWVwMtd3T9kayenLQ+dzlGlJuatv3Z1KDrZ9?=
+ =?us-ascii?Q?m9PBuv3kpXkcAicwlQTYtFZttJFiCPbum3Sqc/FdWx7CSLGwOh9FnsryQQFH?=
+ =?us-ascii?Q?8e1RsnnAEPQ49KyXEiwlr+XFXIGA48Q=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 44857338-1626-41de-5c6e-08df5a8156c8
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb9e8c77-7206-4cff-2ebf-08df5a815851
 X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:59:26.4178
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:59:28.9906
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 64Ej4im/WBWvIDu4XCXCBBmLfOU52hbKF/lpV0T1N/gWa7NcrVfjaVpIOtbo5s5hLCEEHKZNge50AK84e5uosKazUx1j+sWMj6rwTHgFcVw=
+X-MS-Exchange-CrossTenant-UserPrincipalName: iNjNTI87tKpKcyyLnisE0HF202Q8r94h5ovfXwx8y/J+IAL+354VL/od9FmcXrKHX4AseNziFDfbNFoFoB2P95AR97FttGpEwfBsyFeQCo4=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1304
 
-Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
-controllers which are not connected to a USB PHY. Each of them is
-connected through a PHY adapter to a port of an xHCI controller that
-is exported to the server host over PCIe. The adapter has its own
-register region that software has to program.
+On the JHB100 BMC SoC, each DWC3 device controller is connected to a
+port of the xHCI controller that is exported to the server host over
+PCIe, through a PHY adapter. Setting the adapter USB 2.0 port enable
+bit asserts the connect status in the xHCI PORTSC register, so it must
+only be set once the gadget is ready to be enumerated, otherwise the
+host fails to enumerate the device.
 
-Move "AllOf" properties after "required" and describe the adapter
-register region as an optional second "reg" entry and add "reg-names".
-The DRD controllers keep a single register region.
-
-The adapter is only present on the device-only controllers, so
-restrict dr_mode to "peripheral" when the adapter region is described.
+Map the optional "adapter" register region from the JHB100 init
+callback, and set or clear the port enable bit from the pre_run_stop
+glue callback. Also call pre_run_stop() in shutdown callback function.
 
 Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
 ---
- .../bindings/usb/starfive,jhb100-dwc3.yaml    | 37 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 5 deletions(-)
+ drivers/usb/dwc3/dwc3-generic-plat.c | 57 +++++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-index fbabe99e9d5c..f4db0186fb35 100644
---- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-+++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-@@ -10,17 +10,26 @@ maintainers:
-   - Minda Chen <minda.chen@starfivetech.com>
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index 506e20874278..92c930d1ff65 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -30,12 +30,15 @@
+ #define STM32MP2_USB3DRCR_USB2ONLYH				BIT(3)
+ #define STM32MP2_USB3DRCR_USB2ONLYD				BIT(4)
  
- description:
--  The USB DRD controller on JHB100 BMC SoC.
--
--allOf:
--  - $ref: snps,dwc3-common.yaml#
-+  The USB DRD controllers and the USB device-only controllers on the
-+  JHB100 BMC SoC. The device-only controllers are not connected to a USB
-+  PHY. Each one is connected through a PHY adapter to an xHCI port that
-+  is exported to the server host.
- 
- properties:
-   compatible:
-     const: starfive,jhb100-dwc3
- 
-   reg:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: DWC3 core registers
-+      - description: DWC3 device controller PHY adapter registers
++#define STARFIVE_JHB100_ADAPTER_PORT_EN		BIT(20)
 +
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: core
-+      - const: adapter
+ struct dwc3_generic {
+ 	struct device		*dev;
+ 	struct dwc3		dwc;
+ 	struct clk_bulk_data	*clks;
+ 	int			num_clocks;
+ 	struct reset_control	*resets;
++	void __iomem		*regs;
+ };
  
-   interrupts:
-     maxItems: 1
-@@ -47,6 +56,24 @@ required:
-   - clock-names
-   - interrupts
+ struct dwc3_generic_config {
+@@ -51,6 +54,45 @@ static void dwc3_generic_reset_control_assert(void *data)
+ 	reset_control_assert(data);
+ }
  
-+allOf:
-+  - $ref: snps,dwc3-common.yaml#
-+  - if:
-+      required:
-+        - reg-names
-+      properties:
-+        reg-names:
-+          contains:
-+            const: adapter
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+        reg-names:
-+          minItems: 2
-+        dr_mode:
-+          const: peripheral
++static void dwc3_starfive_jhb100_pre_run_stop(struct dwc3 *dwc3, bool start)
++{
++	struct dwc3_generic *data = to_dwc3_generic(dwc3);
++	u32	val;
 +
- unevaluatedProperties: false
++	val = readl(data->regs);
++
++	if (start)
++		val |= STARFIVE_JHB100_ADAPTER_PORT_EN;
++	else
++		val &= ~STARFIVE_JHB100_ADAPTER_PORT_EN;
++
++	writel(val, data->regs);
++}
++
++static const struct dwc3_glue_ops starfive_jhb100_glue_ops = {
++	.pre_run_stop = dwc3_starfive_jhb100_pre_run_stop,
++};
++
++static int starfive_dwc3_jhb100_init(struct dwc3_generic *dwc3g)
++{
++	struct platform_device *pdev = to_platform_device(dwc3g->dev);
++	struct resource *res;
++
++	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "adapter");
++	if (res) {
++		/* usb device controller with adapter */
++		dwc3g->regs = devm_ioremap_resource(&pdev->dev, res);
++		if (IS_ERR(dwc3g->regs))
++			return dev_err_probe(&pdev->dev, PTR_ERR(dwc3g->regs),
++					     "failed to get adapter regs\n");
++
++		dwc3_starfive_jhb100_pre_run_stop(&dwc3g->dwc, false);
++		dwc3g->dwc.glue_ops = &starfive_jhb100_glue_ops;
++	}
++
++	return 0;
++}
++
+ static int dwc3_eic7700_init(struct dwc3_generic *dwc3g)
+ {
+ 	struct device *dev = dwc3g->dev;
+@@ -204,6 +246,14 @@ static void dwc3_generic_remove(struct platform_device *pdev)
+ 	dwc3_core_remove(dwc);
+ }
  
- examples:
++static void dwc3_generic_shutdown(struct platform_device *pdev)
++{
++	struct dwc3 *dwc = platform_get_drvdata(pdev);
++
++	if (dwc->glue_ops->pre_run_stop)
++		dwc->glue_ops->pre_run_stop(dwc, false);
++}
++
+ static int dwc3_generic_suspend(struct device *dev)
+ {
+ 	struct dwc3 *dwc = dev_get_drvdata(dev);
+@@ -279,6 +329,10 @@ static const struct dwc3_generic_config stm32mp25_dwc3 =  {
+ 	.init = dwc3_stm32mp25_init,
+ };
+ 
++static const struct dwc3_generic_config starfive_jhb100_dwc3 =  {
++	.init = starfive_dwc3_jhb100_init,
++};
++
+ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "altr,agilex5-dwc3", },
+ 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
+@@ -286,7 +340,7 @@ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "fsl,ls1028a-dwc3", &fsl_ls1028_dwc3},
+ 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
+ 	{ .compatible = "samsung,exynos8855-dwc3", },
+-	{ .compatible = "starfive,jhb100-dwc3", },
++	{ .compatible = "starfive,jhb100-dwc3", &starfive_jhb100_dwc3},
+ 	{ .compatible = "st,stm32mp25-dwc3", &stm32mp25_dwc3 },
+ 	{ /* sentinel */ }
+ };
+@@ -295,6 +349,7 @@ MODULE_DEVICE_TABLE(of, dwc3_generic_of_match);
+ static struct platform_driver dwc3_generic_driver = {
+ 	.probe		= dwc3_generic_probe,
+ 	.remove		= dwc3_generic_remove,
++	.shutdown	= dwc3_generic_shutdown,
+ 	.driver		= {
+ 		.name	= "dwc3-generic-plat",
+ 		.of_match_table = dwc3_generic_of_match,
 -- 
 2.17.1
 
