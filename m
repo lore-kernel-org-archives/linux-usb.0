@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358380;
-	b=q3A/G/r5PXdMrj9i1VJUpkwVuR0YsIuzEnSrdVZuvVjMNxOzepgiwi/QbLfsBzN7EudA
-	 exJUUDOD9F05vLwBAYT4x/5qWNJID8oievTOsHocn2YbHCmjapyugJL/IwyAljPX1smVI
-	 2sYRlmN0rQmwY3vdVyHYAW2v3Xx1+98CQh2PImuwdED1sIbPbw5LgVqKDGvyMQvxlQ4bo
-	 q/muwYLEsa0tnaQv181VsE6Db9EkPVcWjMQsWTg8bs8IDs1wPVUrPnK/Awt07UcHAaLa/
-	 aUMuf1ZJkv/vJNVpxyxccgfVFj6Ppk/pRRqOME+ZqNwfWpC1X7r+DA+Rkyn58I7A49Q==
+	t=1797358379;
+	b=d4p51PsdKRphPMAP4GLmV1FN1QCfdiT3tiksDTPAXmxbi37z7jj8F28tTKSLC3Y/nBju
+	 rRc8egrIWtgxXF29+r6zqL51im/ViWUh9S1trTw6ol8nm2b1hLzgp6GgmSGKDf/Aa2kxf
+	 pmt3htE1OdeCW5cPcifMrbKpbMS2mT2tiU7+LOdcf904fo8g6u9rXWloJ+dJ/9DoGHCjy
+	 kujGUii0fkbDyZstWjWSXhZrUt/8J3iV2qqIry+6oX73xK/MeCOzx7bitLQDmrjSovIXN
+	 CRHJ4/er8Y2vIeKfoSW8hZAI50mI1HIn9P3wdsCGAVg526JgHa75JKLWb53uN2TmYRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oxQUWls7jM0DuuGzOMoyIL/DrYpYfxxjRGRvYvMOsQk=;
-	b=v0c2D2Cz3mVcbxQd4b0A7FJfQWMFw2bYZi5rMiTKSykb/pb5HH2mCiLMqUOkAM9O5si6
-	 21RJLpcAuB80MUHBFDC2z+0YDgvsovjSxbL9Rd+Ef34f/99FfiXiJEAoiI8zUaoKzRjeK
-	 p1XeN/FYlzxU6rm4yYD2G9AIg6RU2rTovHe98RAkBOzU9SbRWKCbTe60g3CDwbiFycaFX
-	 Yp6azjDeRPOxjxo4MfLg7M37FHjqbkvttdTpgOjPTxRV8LyvfjvB14HSg4eD/fWSAemfl
-	 MA3dk2rBMrDgJ9Bs+QA2oYcCZdD9vLCmyoWPYGPSW2yMh/tdInMfmkIje2e8PpxLlvg==
+	bh=id0QdgdfMa5k5SkRL8RcW+46PA56HkslRDgKe6VFslg=;
+	b=0cXAaDJ6MmoWhKc2X4nlRcJfpjUHxoMckQf+KBAhKkKRbvsBZAwpDx+1OkrEeY4/s832
+	 LT3D6CWmrkJ93zNtlE5WJt9AVWR1y2K5BbZnxJLUFpKrw3OMkr0iZmARM8v/iGZpuE3Te
+	 5rdqJeXehfC7r1uy+Vuh5jp8IuE590eC3xYez0Ad+1BrwxLmrOFy10SH+1jFShPeG89GP
+	 up0CjbdpfCpHWbnKRfs/SxVySTcLPfXsek1lNjeLuM3cMewIFsT3cR3uRg7SpjWpdnwyr
+	 /1LK6yC0Tjnrc0KTJwrdJW/dfxhC0D8EDvkbVBFv4iH/uGZYgihcvjEguP4Qw/V93Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGkePSaW;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxfRkCQg;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4691C606A686
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 18:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4691C606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A946C606A68D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 18:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A946C606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGkePSaW
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1050826c88.1
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:13:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zxfRkCQg
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1916153c88.0
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:12:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358379; x=1797963179; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797358377; x=1797963177; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oxQUWls7jM0DuuGzOMoyIL/DrYpYfxxjRGRvYvMOsQk=;
-        b=TGkePSaWA9mGqCLxZpnOAjLwsHbiS0ikzBznhDyJGqYltKX/D3Sus/nNKzj9PoiSqW
-         x68c4u0NxakTerHWC9mptBK2l+gKElaKKJa5jg6BoL8R402Yto0qoXy46DdR5DfVDr5h
-         TYnO6Lnq+UP/V9d+bBFde1CN+Ky7yCEKMRI5WbDPiGu0PNAasx4qXEOr3YGZbdBTawoO
-         drRpYwsmQnXqJpDzxLyEX3mYA6LkWiAUXDxszBxjEluhYhsTvUeGX+LACc6lz5swUxcQ
-         tKhEO4f9g39f4gEp7YJzyf+BqDID9x+SrBMtPK4K9/NONGYkOAlabCRdClzJp0lWlL03
-         cgMQ==
+        bh=id0QdgdfMa5k5SkRL8RcW+46PA56HkslRDgKe6VFslg=;
+        b=zxfRkCQgh0uIBvaBgwnMF2oWRp9iXy9sAMQ2hTjSGI0CcTI4HV3bw09SVjUVHfEJJR
+         0/opdzrIJK8hTRWB2trgbjUrSh0n0Xqz7X4SLLooTA1o0yTaFxAEbF0i2FVT4rwfN1VP
+         zvOAnGLC+bm+NQ9sLOyxZGDoT2iLVVywpRPL33MLeY1AXn1wuWAqSJAsQmT7dNUXodGN
+         mOQ/UBUdiDW+Qt377dKkhcY1prgZIet5pEy2o7pM8xG8ac+abt4gdzHXKBjm2QeDABqr
+         gEQML5CT+e+eby8npm7SAAHOB/X016q4L3Zph+dA72jAwgbyNEbJ0TOEf4CJcF6WYIH6
+         sUcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358379; x=1797963179;
+        d=1e100.net; s=20260707; t=1797358377; x=1797963177;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oxQUWls7jM0DuuGzOMoyIL/DrYpYfxxjRGRvYvMOsQk=;
-        b=eyDqyAjmClm7FTA6Po0PeYawGyz5dDZ961A0NnfSP8mhy3zWl7z24dpgvmi6hON9j8
-         LSzmIC6JI9ddwiklDUKK847q46SfiQOlTEb18wD0qtwIA/A0SAKay6+OluI639tU1izH
-         hgxaCQZeurXJK7RbCJofg6E8Jy9xwhb1X8Gpy8O7FkEF5e3K3K9FM83HHOTuMo96+/90
-         fv1ORtrRqG1B4quzXlDoXfeXHLIA0qFdTtbdhe7sIBPd+N84BLUKkGXaHMGDMYxKczZM
-         U71uqejppA9+4zieVRohMEeK0nmbSDzDz1IZIJD8H+/Tb/JsnLtgzsmFHmZR5EcX7Kwm
-         Z0kw==
-X-Forwarded-Encrypted: i=1; AL+hErHUelhW2ETbyg5CgiG/A6Mz3GQ9b4+qo1yQ4fHILKzZXVazefKepiuA4Q/1NMAfm+SgKxr0FBe0qIU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVzQcSWawfDHLtXS4e8/KxMerNZXBCjBTDANTsp+RWySXgkeyk
-	7666hbpxfNK2KH1g2Ew/klrPjTql5gjGfnqypR90WX2+iWJphnQSYbEFdL/wYgwC
-X-Gm-Gg: AZFdTZfrHjUP30GmgSYmVIS4SxmKUOcJ7Aux1gp+IKYQ4BgPt33p4cuwymQeIyLdv1H
-	J2bYH94VUV/MukQMiD7hXLcE4rTpLrK0RBCHr0y8808aZw9It1u3oPkvpC/rVp9cFIbU6Xblp7M
-	HzOOiQo/wCne0TSR4SAhZKpq7CZVozPptki0tw83ObwE5jPm8h02s/xC4Yl84D8IZ+gTAK6n0bT
-	N4ufTO/r3zjhicORN1xonqSr9PnetWMQ5737D3fHvTXkNcbqrXPWzb/hnwVnxC1Q4m7WILkvUeN
-	J0n5mbQYoKHv5KeSU6VObELVdhhM0Di+MibXxdkFpIbIYhqGecWay1rQQg1U16FRAmNoKpc7CEn
-	VqVZIJcM5oA7yx8ubalGCoBtfoJayo70bNGSk490E2+9gvjmfT0HHxwNXz+zP++ZmZ2E5in39iz
-	uPjzDI4kKwP3EPJ6w7DWII8viZhjQcJCK0AnNihbnFIW6rs2ML+joGjtSOs7FvTzL/5SLuonwjN
-	/bNaijY1PuI2I949ygiBlAukxHvtbdb8/ZTV+jcuftiy42TemNLSu7RbjpA1nfiSUyLsouLO5A3
-	drUL/uGvx7yPWlRweBRu/t3hSxc29CH5gf2jE1XwHbs0fpayrGjBTo6G6RWkaxRaeB2XAS36F5e
-	9GkIzHXW8/qiTCiMR7YCt1MdLH06LqA==
-X-Received: by 2002:a05:701a:cc0a:10b0:1b6:1da2:c7b2 with SMTP id a92af1059eb24-1b85e08f8e5mr210360c88.30.1797358379178;
-        Tue, 15 Dec 2026 10:12:59 -0800 (PST)
+        bh=id0QdgdfMa5k5SkRL8RcW+46PA56HkslRDgKe6VFslg=;
+        b=lEtz8Xfz5Jb18h+dM71TU/9ghLUDvRaXXAo0sLTtxoFwkbem5wbShBJ4ng0/99dY4E
+         ZDA/wUaEm1lKG84hoQ2Kf8DecHxk1e5HBURtAcgKfI0egylSbJcaOsMdFp9MPa8sHnpC
+         fnhYGi1ZiwFag4s1pI4L5PMW4YvECt12M8fVcEpx+sQd9mEfqrVUjMoTYO4vhhQdNr6l
+         NLVnbPlE8VRE6Zkoksl4C/7hoD6No3mgLwwfGIinIZxYK+0w8pq99iHEGG60eG/ieeyW
+         nZ09atEHIytJU/arDgR/ZUWUeEtyt8SJora43WoDiYYxTmwzOA0SgbEW/TIMRyW2+JLv
+         MKRA==
+X-Forwarded-Encrypted: i=1; AL+hErHM5ufte2Nl0vIKCsVt3NDkTxZZWKzfWiBfrFU4O2gqG1GQcVjfkpbTtBh1A712zie1+lrFKSSoag8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEr+WkVha4aYvOv5hrxxnrWIAElyBtpO6Waw198zR1ik+dNVDir
+	9g6BEFqm08YfkS4Bb1vL04iElQKkD5Z9D1I4b4Irc5R75mui+QHEWmxg
+X-Gm-Gg: AZFdTZcL5prhl7x61o5cTGPNjUoEUIb2xBnf9TP309289sm7J/ZKV+kllKdyJepfzSE
+	na5vodJBMclEr3LT6AS06Dq6KzQujiRK8/QgYyAxkpKCur4aV4eBgVQRxmw5qBJF32zxezCng03
+	YdTqH4pe9BW1DbQ1K97o7nsqGK0N7a+TfPfcgaBerTPHbQS5kskFar46fWuvlLqu9PbDgdVu3EP
+	Sua5kc5CehqK6qgecSoCQjfIB1eISMN27dBNKlAk6v6384e5shles7tLgwW+4SpLDwu5M8OrXJ+
+	K8USNJ024HpIGTbxBHiDEsq284kWF5WndeNt8VG+0OJZns0vlhyngA/toWfqO/vySX8xA7ZLFUd
+	eYqFw8xtqUBLSsHb4WgHxWQ1fMs28vUudotNC0vegPMBNjKZsuye19G3MqevjxubhfARE9P1nbA
+	Ve067LwsclGxp97md4jhCWkMHRiYj5gBczJehCC38Y5GT06JS2yUeqVsftfiJ502nZdF6TKg2rx
+	boCJvNEYZng75kFPSziN+yEGDKQCwf87hJDsrdMNTH/9SYDN2xEcwrtZtQL787hcGxXY+QzUaQW
+	7Bf7KVRrPJbVwEvOFyRxxG17ARifj4H63js3+aS7pZlNAqI8w3/TZg//uRAH3+zv3kUNckzqCIz
+	nPuRt/w0374i7o+gWEcawFJBCZuczyg==
+X-Received: by 2002:a05:7022:7f15:b0:1b7:7f4e:7fbd with SMTP id a92af1059eb24-1b85d013403mr274665c88.19.1797358377464;
+        Tue, 15 Dec 2026 10:12:57 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm5156393c88.3.2026.12.15.10.12.58
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm5156393c88.3.2026.12.15.10.12.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:12:58 -0800 (PST)
+        Tue, 15 Dec 2026 10:12:57 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -86,10 +86,11 @@ Cc: linux-input@vger.kernel.org,
 	kernel@lists.opengamingcollective.org,
 	linux-usb@vger.kernel.org,
 	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com
-Subject: [PATCH v4 9/9] Docs/ABI: Add sysfs entries for hid-msi
-Date: Tue, 15 Dec 2026 10:12:51 -0800
-Message-ID: <20261215181251.742256-10-derekjohn.clark@gmail.com>
+	derekjohn.clark@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v4 6/9] HID: hid-msi: Re-init on reset during resume
+Date: Tue, 15 Dec 2026 10:12:48 -0800
+Message-ID: <20261215181251.742256-7-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215181251.742256-1-derekjohn.clark@gmail.com>
 References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
@@ -104,326 +105,312 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hid-msi has exposed sysfs attributes since 7.3 and none of them are
-documented. Add the twelve attributes on the HID device and the six on the
-RGB LED device, including the commit attribute this series adds. The
-entries record which files depend on firmware support, which ones reach
-the MCU on a read, and the errors the driver returns.
+A resume that resets the device goes to .reset_resume, which hid-msi
+does not currently implement. Reads query the MCU live, but the cached
+gamepad_mode and mkeys_function pair that claw_switch_mode() carries in
+one report, and the RGB attributes, keep the driver's pre-suspend view
+after a device reset.
 
-Add a Documentation F: line to the MSI HID DRIVER entry so changes to the
-file reach linux-input.
+Register msi_reset_resume and mark that resume as a resync so cfg_setup
+re-reads the gamepad mode and the RGB profile. The flag clears only once
+both reads complete, so a re-read cut short by another suspend is
+retried. A re-read that fails is retried a bounded number of times, then
+reported and cleared so the attributes keep working against the last
+known state. Failed attempts stay quiet: KOBJ_CHANGE is emitted once the
+re-sync finishes, not on every retry.
 
+A reset reloads the RGB profile from ROM. rgb_enabled has no matching
+field in the MCU, so a resync restores the driver default instead of
+keeping a value that no longer describes the hardware. The refreshed
+profile is also published to the LED class, before the change uevents,
+so brightness and multi_intensity report the re-read state to readers
+that react to the event.
+
+A mode write sends both halves of the report at once, combining the
+requested value with the cached value of the other half. Refuse mode and
+RGB stores with -EAGAIN while a resync is pending, so new writes cannot
+race the re-read. claw_read_rgb_config() takes rom_mutex so a re-read
+cannot interleave with an RGB write, and clears the pending profile flag
+on failure so a late ACK cannot land in rgb_frames[] after rom_mutex is
+released.
+
+Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- .../ABI/testing/sysfs-driver-hid-msi          | 286 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 287 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-msi
+ drivers/hid/hid-msi.c | 121 ++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 104 insertions(+), 17 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentation/ABI/testing/sysfs-driver-hid-msi
-new file mode 100644
-index 000000000000..2f399c2421b7
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
-@@ -0,0 +1,286 @@
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the operating mode of the gamepad interface.
-+
-+		Values are xinput, dinput or desktop. Read returns -EINVAL when
-+		the MCU reports a value the driver has no name for.
-+
-+		A write also carries the current value of mkeys_function, because
-+		the MCU takes both fields in one report.
-+
-+		Reads query the MCU. Reads and writes return -ENODEV before
-+		the device state is read and -EBUSY while the device is
-+		suspended. Writes return -EAGAIN while the driver re-reads
-+		the MCU state after a reset.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the gamepad_mode attribute.
-+
-+		Values are xinput, dinput or desktop.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/mkeys_function
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls what the M buttons do.
-+
-+		Values are macro, disabled or combination. Read returns
-+		-EINVAL when the MCU reports a value the driver has no name
-+		for.
-+
-+		A write also carries the current value of gamepad_mode, because
-+		the MCU takes both fields in one report.
-+
-+		Reads query the MCU. Reads and writes return -ENODEV before
-+		the device state is read and -EBUSY while the device is
-+		suspended. Writes return -EAGAIN while the driver re-reads
-+		the MCU state after a reset.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/mkeys_function_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the mkeys_function attribute.
-+
-+		Values are macro, disabled or combination.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_mapping_options
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the button_m1 and
-+		button_m2 attributes.
-+
-+		Values are gamepad event names, keyboard key names, media key
-+		names, mouse button and wheel event names, and DISABLED,
-+		separated by spaces.
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m1
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the keys and events sent when the M1
-+		button is pressed.
-+
-+		Writing takes up to five names from button_mapping_options,
-+		separated by spaces. Slots the write does not fill are cleared, and
-+		writing no names clears the mapping.
-+
-+		Reads query the MCU. Read returns the names that are set,
-+		separated by spaces. A cleared slot is not named, and a
-+		fully cleared mapping reads back "(not set)".
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping. Returns -ENODEV before the device state is read and -EBUSY
-+		while the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m2
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the keys and events sent when the M2
-+		button is pressed.
-+
-+		See button_m1 for the accepted format and the errors returned.
-+
-+		This attribute is only present on firmware that supports M button
-+		mapping.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_left
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls setting the intensity of the left rumble motor.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+		Returns -ENODEV before the device state is read and -EBUSY while
-+		the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_right
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls setting the intensity of the right rumble motor.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+		Returns -ENODEV before the device state is read and -EBUSY while
-+		the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_range
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the rumble_intensity_left
-+		and rumble_intensity_right attributes.
-+
-+		Values are 0-100.
-+
-+		This attribute is only present on firmware that supports rumble.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	Resets the internal MCU to factory defaults.
-+
-+		Writing a true value initiates, a false value returns -EINVAL.
-+		Returns -ENODEV before the gamepad interface is registered and
-+		-EBUSY while the device is suspended. Settings that have not
-+		been committed to flash are lost.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-input@vger.kernel.org
-+Description:	Copies the working copy of the MCU settings into flash.
-+
-+		Writing a true value initiates, a false value returns -EINVAL.
-+		Returns -ENODEV before either the gamepad or the RGB interface
-+		is registered.
-+
-+		The settings covered are the M button mappings, the rumble
-+		intensities, and the RGB effect, color, brightness and speed.
-+		Writes to those attributes reach the working copy at once, and
-+		only this attribute makes them survive an MCU power loss.
-+
-+		Every write is a flash write against a limited device lifetime.
-+		Write it once when a configuration should survive, and not after
-+		every change.
-+
-+		Returns -EAGAIN while an RGB update has not reached the MCU, and
-+		-EBUSY while the device is suspended.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the display effect of the RGB interface.
-+
-+		Values are monocolor, breathe, chroma, rainbow or frostfire.
-+
-+		monocolor and breathe display the color written to
-+		multi_intensity. chroma, rainbow and frostfire use a fixed color
-+		sequence held by the driver, and the value written to brightness
-+		applies to every effect.
-+
-+		Returns -ENODEV while the RGB interface is not registered and
-+		-EAGAIN while the driver re-reads MCU state after a reset.
-+		Reads return the value held by the driver and do not query
-+		the MCU.
-+
-+		Writes are queued. A write accepted while the device is
-+		suspended is replayed after resume. A write that fails is
-+		retried a bounded number of times before the driver gives
-+		up on it.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the effect attribute.
-+
-+		Values are monocolor, breathe, chroma, rainbow or frostfire.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/enabled
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls enabling or disabling the RGB interface.
-+
-+		Values are true or false. Disabling writes an all off frame to the
-+		MCU.
-+
-+		Returns -ENODEV while the RGB interface is not registered and
-+		-EAGAIN while the driver re-reads MCU state after a reset.
-+		Reads return the value held by the driver and do not query
-+		the MCU.
-+
-+		Writes are queued. A write accepted while the device is
-+		suspended is replayed after resume. A write that fails is
-+		retried a bounded number of times before the driver gives
-+		up on it.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/enabled_index
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the enabled attribute.
-+
-+		Values are true or false.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/speed
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This controls the change rate for the breathe, chroma, rainbow
-+		and frostfire effects.
-+
-+		Values are 0-20, where 20 is the fastest animation. The MCU counts
-+		in the opposite direction and the driver inverts the value before
-+		writing it.
-+
-+		Returns -ENODEV while the RGB interface is not registered and
-+		-EAGAIN while the driver re-reads MCU state after a reset.
-+		Reads return the value held by the driver and do not query
-+		the MCU.
-+
-+		Writes are queued. A write accepted while the device is
-+		suspended is replayed after resume. A write that fails is
-+		retried a bounded number of times before the driver gives
-+		up on it.
-+
-+		Applies to MSI Claw line of handheld devices.
-+
-+What:		/sys/class/leds/msi_claw:rgb:joystick_rings/speed_range
-+Date:		December 2026
-+KernelVersion:	7.3
-+Contact:	linux-input@vger.kernel.org
-+Description:	This displays the available options for the speed attribute.
-+
-+		Values are 0-20.
-+
-+		Applies to MSI Claw line of handheld devices.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a5b2219bf508..3cab859e822f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19070,6 +19070,7 @@ MSI HID DRIVER
- M:	Derek J. Clark <derekjohn.clark@gmail.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-msi
- F:	drivers/hid/hid-msi.c
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 8426cc85983e..0b67f94bc6a7 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -36,6 +36,8 @@
  
- MSI EC DRIVER
+ #include "hid-ids.h"
+ 
++#define CLAW_RESYNC_MAX_ATTEMPTS	3
++
+ #define CLAW_OUTPUT_REPORT_ID	0x0f
+ #define CLAW_INPUT_REPORT_ID	0x10
+ 
+@@ -345,6 +347,8 @@ struct claw_drvdata {
+ 	u8 waiting_cmd;
+ 	int cmd_status;
+ 	u16 bcd_device;
++	bool resync; /* Re-read MCU state, set on resume after a device reset */
++	u8 resync_attempts;
+ 	u8 ep;
+ 
+ 	/* Gamepad Variables */
+@@ -670,6 +674,10 @@ static int claw_switch_mode(struct hid_device *hdev, enum claw_mode_field field,
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+ 	u8 data[2];
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	guard(mutex)(&drvdata->cfg_mutex);
+ 
+ 	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
+@@ -1278,7 +1286,8 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ 	if (!drvdata->rgb_addr)
+ 		return -ENODEV;
+ 
+-	/* Loop through all 8 pages of RGB data */
++	/* rom_mutex keeps a concurrent commit from interleaving with these reads */
++	guard(mutex)(&drvdata->rom_mutex);
+ 	guard(mutex)(&drvdata->profile_mutex);
+ 	for (i = 0; i < CLAW_RGB_MAX_FRAMES; i++) {
+ 		scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+@@ -1286,8 +1295,12 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ 		data[1] = (read_addr >> 8) & 0xff;
+ 		data[2] = read_addr & 0x00ff;
+ 		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_READ_PROFILE, data, len, 25);
+-		if (ret)
++		if (ret) {
++			/* A late ACK for a timed out read must not land in rgb_frames[] */
++			scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
++				drvdata->profile_pending = CLAW_NO_PENDING;
+ 			return ret;
++		}
+ 
+ 		read_addr += CLAW_RGB_FRAME_OFFSET;
+ 	}
+@@ -1593,6 +1606,10 @@ static ssize_t effect_store(struct device *dev,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = sysfs_match_string(claw_rgb_effect_text, buf);
+ 	if (ret < 0)
+ 		return ret;
+@@ -1663,6 +1680,10 @@ static ssize_t enabled_store(struct device *dev,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = kstrtobool(buf, &val);
+ 	if (ret)
+ 		return ret;
+@@ -1720,6 +1741,10 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 			return -ENODEV;
+ 	}
+ 
++	/* Pairs with smp_store_release in cfg_setup_fn */
++	if (smp_load_acquire(&drvdata->resync))
++		return -EAGAIN;
++
+ 	ret = kstrtouint(buf, 10, &val);
+ 	if (ret)
+ 		return ret;
+@@ -1818,7 +1843,8 @@ static struct mc_subled claw_rgb_subled_info[] = {
+ };
+ 
+ /* So brightness and multi_intensity report the MCU state at registration */
+-static void claw_rgb_seed_led_state(struct claw_drvdata *drvdata)
++/* Publish the driver RGB copy to the LED class */
++static void claw_rgb_publish(struct claw_drvdata *drvdata)
+ {
+ 	struct mc_subled *subleds = drvdata->led_mc.subled_info;
+ 
+@@ -1836,9 +1862,13 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
+ 	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
+ 	bool commit_registered;
++	bool was_resync;
+ 	bool dirty;
+ 	int ret;
+ 
++	/* Pairs with smp_store_release from claw_resume */
++	was_resync = smp_load_acquire(&drvdata->resync);
++
+ 	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
+ 				    NULL, 0, 25);
+ 	if (ret) {
+@@ -1866,6 +1896,24 @@ static void cfg_setup_fn(struct work_struct *work)
+ 
+ 	/* Add sysfs attributes after we get the device state */
+ try_gamepad:
++	if (gamepad_ready && (rgb_ready || !drvdata->rgb_addr)) {
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		if (smp_load_acquire(&drvdata->resync)) {
++			/* The MCU reloaded its ROM profile on reset. The enable flag
++			 * is driver side only, so restore the default here. A queued
++			 * update holds a user value the MCU has not taken, keep it.
++			 */
++			if (!dirty) {
++				scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++					drvdata->rgb_enabled = true;
++			}
++			drvdata->resync_attempts = 0;
++		}
++
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		smp_store_release(&drvdata->resync, false);
++	}
++
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+ 		/* Pairs with smp_store_release from below */
+ 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+@@ -1892,7 +1940,7 @@ static void cfg_setup_fn(struct work_struct *work)
+ 		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 
+ 	if (!rgb_registered && rgb_ready) {
+-		claw_rgb_seed_led_state(drvdata);
++		claw_rgb_publish(drvdata);
+ 
+ 		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
+ 						       &drvdata->led_mc);
+@@ -1937,6 +1985,27 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	}
+ 
+ update_kobjects:
++	/* Pairs with smp_store_release from cfg_resume_fn */
++	if (smp_load_acquire(&drvdata->resync)) {
++		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
++			drvdata->resync_attempts++;
++			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
++			return;
++		}
++		dev_err(&drvdata->hdev->dev, "Giving up on MCU state re-sync\n");
++		/* Pairs with smp_load_acquire from cfg_resume_fn */
++		smp_store_release(&drvdata->resync, false);
++	}
++
++	/* Publish before the uevents so readers that react to the change
++	 * event already see the re-synced state.
++	 */
++	if (was_resync && rgb_ready && rgb_registered) {
++		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
++		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
++		claw_rgb_publish(drvdata);
++	}
++
+ 	if (gp_registered)
+ 		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
+ 	if (rgb_registered)
+@@ -1954,23 +2023,24 @@ static void cfg_resume_fn(struct work_struct *work)
+ {
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
+-	bool gp_registered, rgb_registered, rgb_dirty;
++	bool gp_registered, rgb_registered, resync, rgb_dirty;
+ 
+-	guard(spinlock_irqsave)(&drvdata->registration_lock);
+-	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+-	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+-	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+-	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
++	/* Pairs with smp_store_release from claw_resume in process context */
++	resync = smp_load_acquire(&drvdata->resync);
+ 
+-	if (!gp_registered || !rgb_registered) {
+-		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
+-		return;
++	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		gp_registered = smp_load_acquire(&drvdata->gp_registered);
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 	}
+ 
+ 	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
+ 	rgb_dirty = smp_load_acquire(&drvdata->rgb_dirty);
+ 
+-	if (rgb_dirty)
++	if (resync || !gp_registered || !rgb_registered)
++		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
++	else if (rgb_dirty)
+ 		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+ 				 msecs_to_jiffies(50));
+ }
+@@ -2168,19 +2238,25 @@ static void msi_remove(struct hid_device *hdev)
+ 	hid_hw_stop(hdev);
+ }
+ 
+-static int claw_resume(struct hid_device *hdev)
++static int claw_resume(struct hid_device *hdev, bool resync)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+ 
+ 	if (!drvdata)
+ 		return -ENODEV;
+ 
++	if (resync) {
++		drvdata->resync_attempts = 0;
++		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
++		smp_store_release(&drvdata->resync, true);
++	}
++
+ 	/* MCU can take up to 500ms to be ready after resume */
+ 	schedule_delayed_work(&drvdata->cfg_resume, msecs_to_jiffies(500));
+ 	return 0;
+ }
+ 
+-static int msi_resume(struct hid_device *hdev)
++static int msi_resume_common(struct hid_device *hdev, bool resync)
+ {
+ 	int ret;
+ 	u8 ep;
+@@ -2192,11 +2268,21 @@ static int msi_resume(struct hid_device *hdev)
+ 
+ 	ep = ret;
+ 	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
+-		return claw_resume(hdev);
++		return claw_resume(hdev, resync);
+ 
+ 	return 0;
+ }
+ 
++static int msi_resume(struct hid_device *hdev)
++{
++	return msi_resume_common(hdev, false);
++}
++
++static int msi_reset_resume(struct hid_device *hdev)
++{
++	return msi_resume_common(hdev, true);
++}
++
+ static int claw_suspend(struct hid_device *hdev)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+@@ -2244,6 +2330,7 @@ static struct hid_driver msi_driver = {
+ 	.probe		= msi_probe,
+ 	.remove		= msi_remove,
+ 	.resume		= pm_ptr(msi_resume),
++	.reset_resume	= pm_ptr(msi_reset_resume),
+ 	.suspend	= pm_ptr(msi_suspend),
+ };
+ module_hid_driver(msi_driver);
 -- 
 2.56.1
 
