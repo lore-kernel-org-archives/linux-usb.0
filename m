@@ -1,52 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345701;
-	b=Cj3+Q60soyKLfL4BAMYNeEEEEJw8QodxaLrgD31pOt9W0YzhbdaWWNZwJWhismmNpI5p
-	 IotHqlRvhNzEcXqyiAj1KvNVF0RvUrFabFf4LFkmcc9Efa2U94URNC7ECfRPB0MBw8F4q
-	 /l/9CoXDe1GwtsBMO96CHtZaEOro2o34Tfba1n0MojziRiUF0mrftAlWX8iYbtvK0VPXO
-	 75SZFOD2wVDvKpECkACB5p9d67169iqmJMA6pJk/AmX5vafLjSoj/SIfEhRRCfQhpPi6W
-	 gPiyP/gUgqLH9HOvMey/y2uHy+ZmUBqPwPhOwVH2FQ5s/mMRwk+igoGUKxjIU9/fj8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345701;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oWDKieOED554e4W8VUV+NZnfLzW8Z+wbtChi4yr3xo4=;
-	b=P2sNc4zs4DqEh5qcagVKOS3U1juB7DBc1yYJ/HdKR8VkoYU0VQBf3gl3XDKljfNhk0Ko
-	 mBErdN4d1ordlQf7OzYUIWwsFX+sW4raf6frNbYmSSRsclXO4EWfC5uDZKFPHToxJTBat
-	 +K42m22IBoRAmizhoVqu9+4p1KqPZPeMooa2ubPL3el92MayEwY0RekIBRE5LQ0LN2E9e
-	 SZNFbCLjkDq6Xk5OOy/7xbVmFvazyLgkSYQujBjDm9mg7jbhojtE47zXqC4HHI8jgV9I2
-	 PjmACCCzz0io6v9nAa16w5BBTYWJn0G3jGIEu1mQaZeIRkf4liWQL7BTRvuAJfh7mmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1Y4nY4t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797346544;
+	b=YkGmbmx7tplhNi3PoY8UWEOnN21drcN/vzpgZp9OCw4aOuk8VnlrkCD7xDiEXVop3/kq
+	 IA6bshBG6xUEmBbNfY5K3EzQnKwOZyZaLH8IQj/e8VxwwlRUz3sKbLVHsIquBfb0vRGUp
+	 cYyZDep2IDbxqCLwefp9kFC4D2ZPhpdieTzD3OFEbv0dtFrD0D+JAAnPrFzE0K0nINxwQ
+	 IZub+CpYkqtq8y9t4wea9ieXATByP1aYq7A1iKqg2KkBYvWACISwIBQLvyt90/PZ4F6pY
+	 iZeCjzmownfGFCc6g13lx38JNzWZ0h5AR6IiClkCrZZkbNc9CxQzu1JhRLMD6CaGGzA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
+	b=c/EG8oSRUlUwIlVK0eSEh0PSmt/q3AKZeYF5IPrIZZ81D6yvUC2kxyR/EZRgh9XI6RAx
+	 O7X1LAB2ZRHnK8XHe+T3OSe+7z6UwUwnCyNA39nT2kvkqe0gQPKidX8aiVjCziedqI44p
+	 8YOkBy6zabqkifp0+lT/OgP1ObfdfrCNHR6JVFLXb6h/NozoihDSfmEY8EUBobBTt3cR2
+	 hZcn+zq4kJlihpnSJbCB3udrpOX/X7lEIzroFfYq7gfojrskEb6NQmr2bFBkXodjw8q+z
+	 4rn1BE+h6qJmQtLbNfSsgyeNSvFmZlwFkw/lhV/SQdXnc6Tml2ZBlfXefcoxrz+zsgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mechasystems.com;
+	spf=pass smtp.mailfrom=mechasystems.com;
+	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=EO2qxLXN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C50F606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 14:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAC2606A6A1
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 14:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CAC2606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1Y4nY4t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91EA01F00936;
-	Tue, 15 Dec 2026 14:41:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797345701;
-	bh=oWDKieOED554e4W8VUV+NZnfLzW8Z+wbtChi4yr3xo4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=w1Y4nY4tUm5HfDjiznAUVvfBvsZFhknsqW1gqvy/dnqwlnZGEYenqCY193BvJ8KQj
-	 0AbymW76rf32xrDtwJAVLq5CaFwtuzk/KSYMT4EV3qGdWnppCSOnSQiRl5eT//TuPO
-	 a+oLq59729pGtrIPAkKVktnaP9O8QOXD3CpdFwEk=
-Date: Tue, 15 Dec 2026 15:28:51 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Keisuke Tsukuda <tkdkei@outlook.jp>
-Cc: "kartikey406@gmail.com" <kartikey406@gmail.com>,
-	Neill Kapron <nkapron@google.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
-Subject: Re: [PATCH] usb: gadget: uvc: don't take su_mutex in color matching
- show
-Message-ID: <2026121543-deputize-appendix-49cc@gregkh>
-References: <20261215050653.14315-1-kartikey406@gmail.com>
- <20261215140443.34675-1-tkdkei@outlook.jp>
+	dkim=pass (2048-bit key, unprotected) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=EO2qxLXN
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f9938cso855831c88.1
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 06:55:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797346538; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j3/XYuM1PL5T8OpnN6E6pdB8dNw5hSIv6Q+flLeYE65mUJYqbJyc3QlNe+eDpdYPKl
+         8xFIh5uWRrYZV2KhKVS/YUrBPXpSrqmCpMx69tX73g8jxJEZN/pTl/pR1rO9/9N5X43I
+         MOzggXegvU4HuxScl4lSwKXXuLJXksBPdJAYxQaUN2adsPNNFrkQLXBUZHBP+xV9GEH9
+         qJq3SbxlSyTVBry1ce7OrwxoPv4RHjg6wwBN1vYPfETjfW1zHLf5sJcdefmun9zFdsy7
+         xCOHtRkUlaLPhtwzr6XF8qaM5dWmhAnzBw5FTFRLzHj7VqJOdlI9DXSgyxQTkeaE+4jo
+         +Zzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
+        fh=1YGn2l4W5tytBhcG+/iM203bupkrXQJDg9QRwLE19aY=;
+        b=iu8AfhIu0ir25iC2zQIP1IUTjJM0dLKxPy8q67z2vMGTpldwJKKL/ngxdlO2KLbzWd
+         8Qr1KPTUZcJ+VBdvNnAoU4b6zrxeU2plGNbOmnshBsOCuerSe+sk67e8UrvObVvpqAIL
+         s3jH059o0f1fcWR2zhMXz++MIQtOAK9uc3f2jLF+i247E42UFVBzRnSmscngwzSMY1IV
+         9wuQaqY5qN2H2tbiIH7Ks6Gt6eNDq4rzk37RDcoj7ZjwuyL/MUjgNQ7kvmUwwgVabHwJ
+         EWGRbvPYPxrC8s9URlzuv8AlRnELgpSeQHxsdwJzDYdz7nT7+sPJk6TdC6jVwbax5315
+         PZeA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mechasystems.com; s=google; t=1797346538; x=1797951338; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
+        b=EO2qxLXNu0ZHedDnHGZGrp2sK5k8dN1zpZxBMvo8FDIqLTL52jJ/B9pdmFsrsuAD1o
+         26WuaJIhRb85l3iYbeK/qIBce+8HEgrJXNch/Lk9+Icxxz778VWX5DrJmPukg3z3vGQZ
+         VDSiG0m3kMtPP7NcfcuVv7iBayz7BmKKpT15UYkMZ5qZHhGpTm4WHX++yZ/ILE4JunJH
+         +HXoWcyeo1Q9dKVyg9a6WwXOli9yyQ5icCzV8+g0ispY3u+TubQVFp+w3UzINXU3+z46
+         k2Zxoq8vvGFP8tkN64QAODxchGpHtCIt51AJw9NkJgwz+f8oF6JpZc3zapgiSspkS4cD
+         LDHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797346538; x=1797951338;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
+        b=J4+gJsan2bXGZT6QJWNkXNVcgDo+Agugi7xoMvCu7BtM6J3iBpYcGhnXXqnzlIpafo
+         9NECk6S3uIOFam61Ii9hrkGqH6zEpn4rqt/hAt9vfvvG/5R8EUZyKYXtb54Y1m7iajDs
+         7UMTUH+/8rtc4NCClUjaWqwqX49zugemJrfSKZWews5PBBIS6d9Azf2wB2WT5bTo3PO5
+         kk1rlNxg64iquwPHu+2R++YMGf8kwXQ/UrV4Mx4YWl81jphR4+y68ZiNNXjUlU/aMUwA
+         xS+KhYWEDK7W7w1Dx9+2gjee1nnCBiG2XcOsUquBRFK1TRkTtPP4hOU3SJyTDJs7KDWx
+         HrQQ==
+X-Gm-Message-State: AB4q+uG95sLcWYMldVFQvbxi/+1H+hzFm/mjifA+n8TkVtnWzz6I1sew
+	fufpkFVr1CDktUraZoE+GIEXcl4KDnKSt724wE2ajLFguF0EdFdbceUGY3GXXJWAzTRjMZXrygj
+	S6FDavpS8d9FZuIXxWcre6HuCpBeZT2PM/hstXPTe3XElZCj9/T8Bpqg=
+X-Gm-Gg: AZFdTZfPADU55jdMwU7UX/eTDEUCnGUhsayVIaFoS9AqapyGb4uQqmexvLnQvjDUkCW
+	lpVb2bVfOkPD8JVrhG516ZhDW0YJKUASmMM9how7B3vtlZrQjXLpCuUz8QUFfRkM7Ws6UJrCLg4
+	KoIOux48dmAU0fEnRd0jxeE4D42X8ig+vLAoJ66yu2o/x1IMV+MVvl9i1MIBthEj6uU2F27Wnz7
+	eASEMm5tk5E3kUlpXIFbTWT/h0Jqh8KzXqD5oE6qfBuScnTcLKlt7bl3wgldxfj8MCGD3jLVN/a
+	YHnrpPMSCLemGZj/rSaXGWMaLI3kL19flHGCaFCxZvx2D5rxPfPnU0GcYTbK2Dstzn5aXXl6GqL
+	m1EU5/MiNtMSxuII1LXZxDZcMsSYqHr76tPnW2pNLuaG0/6W34+gFmnrJKPl3zy8edCoapyP5be
+	o5q0k=
+X-Received: by 2002:a05:701a:cbd2:10b0:1b7:7922:68b8 with SMTP id
+ a92af1059eb24-1b783b10614mr1935027c88.5.1797346538277; Tue, 15 Dec 2026
+ 06:55:38 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,24 +100,54 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215140443.34675-1-tkdkei@outlook.jp>
+From: Advait Dhamorikar <advaitd@mechasystems.com>
+Date: Tue, 15 Dec 2026 20:25:27 +0530
+X-Gm-Features: Aa3M54oL0as73XoxVugcYbrBzq7RUzSORc-K7BED7Jiqp9sJfaXCj4PpRyJGxKA
+Message-ID: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
+Subject: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB wakeup
+To: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, imx@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Ulf Hansson <ulfh@kernel.org>, 
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Xu Yang <xu.yang_2@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 02:04:46PM +0000, Keisuke Tsukuda wrote:
-> Hi Deepanshu,
-> 
-> This looks covered by commit a3f3e1390f47 ("usb: gadget: uvc: remove
-> su_mutex from configfs _show/_store callbacks"), which is already in
-> usb-testing. It removes su_mutex from all UVC configfs show/store
-> callbacks, including this one, and protects color_match->refcnt with
-> opts->lock.
-> 
-> The syzbot report cited in that commit shows the same frag_sem/su_mutex
-> lockdep cycle; only the show callback differs. That report reaches
-> uvcg_extension_ba_source_id_show(), while this one reaches
-> uvcg_color_matching_b_transfer_characteristics_show().
-> 
-> Could you check whether this report still reproduces on usb-testing?
+Hi all,
 
-there is no context here at all :(
+On i.MX8MP (Mecha Comet, dwc3-imx8mp in host mode with an onboard
+GL3523 hub), USB is not configured as a wakeup source (explained later).
+So, the glue's power/wakeup is disabled, and the dwc3 core child is never made
+wakeup capable, dwc3_suspend_common() always takes the dwc3_core_exit()
+path in system suspend, and genpd then powers off the HSIO USB domain.
+Every resume ends with "xHC error in resume, USBSTS 0x411, Reinit", "root hub
+lost power", and port resets on both halves of the hub, costing about
+~2 s on device resume due to the reinit. I am trying to bring total resume time
+down and this seems to be the largest cost.
+
+Making USB a wakeup source doesn't seem to be an option: with wakeup
+enabled on the glue, dwc3-imx8mp arms USB_WAKEUP_DPDM_EN and the
+wakeup IRQ, and the system wakes up immediately after entering suspend.
+I don't need USB wakeup, only for the controller to keep its state.
+
+To avoid the reinit, I kept the controller and PHYs powered:
+- set GENPD_FLAG_ACTIVE_WAKEUP on the HSIO USB domain in
+  imx8mp-blk-ctrl (the USB PHY domains already have it);
+- in dwc3-imx8mp, behind a `keep-power-in-suspend` DT property, enabled
+  wakeup on the dwc3 core child only (so the core is kept instead of
+  dwc3_core_exit(), with no wakeup armed on the glue), kept the
+  suspend clock on, and set the awake path on the glue and PHY providers.
+
+With this, xHCI resumes with its state intact, the USB2 side of the
+hub no longer resets, and device resume drops to ~0.5 s. The
+SuperSpeed side still resets, which I am investigating. Suspend
+current goes from 0.029 A to 0.036 A.
+
+How should I upstream this cleanly?
+- Would dwc3 accept keeping the core powered when USB is not a wakeup
+  source?
+- Is a DT property acceptable for this, or should it be runtime policy?
+
+Happy to send a series once I have some clarity.
+
+Best regards,
+Advait
