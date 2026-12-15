@@ -1,114 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343671;
-	b=VFIkeigA0s4lLrhK73QQOOEVcFXecF/1brzngokXMHInyNAKmE5J0axS8m5Wev+S04/S
-	 2Us8gpNPc1KTYg4KoDwD8omx+5xNDp0f7bOQO34zFg61NOMamw0RDbP4mZzXNeCl2bFFo
-	 DqCzLfc3x6k0OwsseZ/JGiCCgBRUr5zqgSpFden4yemTSkuHh6xNW7UyxmlhMiWdMHIkk
-	 cKuPAte0DS4gUfXxftERz4nreSwPmFWlY8y+6o+MozNYe0NpIgV00mVKj/LBilptxipuJ
-	 W3uNvB424L5mgkUfvkK0/b9skk5t2UfdVlFXTcVMmYjyUd72GWQq3zKyuB1ScbLyJJg==
+	t=1797344148;
+	b=KLj+Or2DYhnEiz3UfHGREa2NDYU3hpVlUmXR+Kikh5EOySb2Pc4+z7Vvbq87Nqz71Vft
+	 YFBUsVMQJv0xUyvtV4CJMd3w2wQ/OrQtkws2r1PVBwwVunXbdTBCEX+dBG+j5S3lBoz84
+	 FEEr2bqACBYK/CarmV49MIlQ5dZ9AlIbBYyE2z6xoZk345CkMQTDB8HrukAAZY1ki/Npv
+	 9Ixl8Md9r5ThIleEDp5/bZtm4Yzd8c9ndF4ahii6vYO2wC5ym1OikOWy9XDFajH72kIF8
+	 2zPmoC6kvh33bbqQp2dk2RxsJ62XjJqb0kmVnkHjLxtODP+8KG9rSui+U/LBvfCba9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343671;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=0a/svrZhIXEuQyXHTs77tJKLPWUZHNJFKdu+SfQt7Ww=;
-	b=KBIwcLcR5H/KUUoqrnvzl/Vw0+zfajx0lINnAyGWMqHDjXxGkBwc5Ik6Yac2jEryvbiD
-	 YdtsCU665dZNa7bJBON5KEurmLUmDwBjYa5wMRcfbGF1I7on3vvJ87PiR80Q0zFyO1xG4
-	 mlvHiNezeDvcy+FEEuxovCdwRXc6lNEpb1r2plKw7AO04R9agVishLILb3x20YS95Vjnk
-	 MfcQA2S6qu0hOXVvZ50NK2cwJR1L+1bMRfKedWs8ly5qXzJ10KOoxKBnyjHXfuG3dx6o2
-	 9KwRMP96pV4IPUKdgN2HCjhQRf4u761EtHCjkIjLdD4QpGKbfMlJTmx1vzfn3Irfydg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344148;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/ikR2mLzATLeVkhBTNEbIHTVPR4hmyFBxxHZRDEzZ7M=;
+	b=190ae+Be/EpGmlo6Pq/k1mKJv9D4FjU88jq+O7mTuWETTvBRYt7DD0fqWja+3ULZRS72
+	 TrIw+9L6WdkZvWSpX/AhXftDY6gJl6JhmUhDGLwmDBFHNKN1ap9C1Qu17CiSW1Iwk1VP9
+	 F7fB4VuHrtleA6Hv9OW20TdbX+LZFEZqBaCunvejsCU7oC3Dplh4ZUtGUb7wDsDaZGGTV
+	 bD/JEPlBm3g0n3tVPV2vl4R09Jz2AxWwJMBC08H3CCFq2kpRbopAJUw9/s8enyWg8IPgH
+	 7WFOfexVKAX2JmLy3x5IxCEoOxbb74Vh+K4I2Um7MP3ytKolmdf4JWPq+kSAEVCXr2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O0cQLV3j;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=866wh7+J;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gww3ohvI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q9ZS0hQG;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmNeGKNL;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABD4606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 14:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABD4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA398606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 14:15:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA398606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O0cQLV3j;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=866wh7+J;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gww3ohvI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q9ZS0hQG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 112FD2237A;
-	Tue, 15 Dec 2026 14:07:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797343666; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0a/svrZhIXEuQyXHTs77tJKLPWUZHNJFKdu+SfQt7Ww=;
-	b=O0cQLV3jlJj1YEFmRwzZRE8l5Zi/eQpWo3c7JsKoOd9hOYJHowneBTIhLqcYCngPPvTTwp
-	+xk9dZPVNqJlxO5czrdPI21324wFaO5fZCk03qHdDRiiQk/xl53tOLnQF44Ld25Y9+gLqD
-	7+hffGjA6kjXFND6wYBAG2N5bldv2O0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797343666;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0a/svrZhIXEuQyXHTs77tJKLPWUZHNJFKdu+SfQt7Ww=;
-	b=866wh7+JafTnuPutnNw3M5rih5kNU/J99pzjPWMmf7iEe500Yt3TewLH4AWkHUQgx9G5Cc
-	8VnfeltCKD1Lg2Bw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797343665; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0a/svrZhIXEuQyXHTs77tJKLPWUZHNJFKdu+SfQt7Ww=;
-	b=gww3ohvI7rUogEkiq/Nv/F4dgr1tyMNAkHI4VSTH8zwsd6ynoA1uMrnvZ5GGlC5vn24J5m
-	rq57MycBWjQsA84tzup/AK6zPWfLKpNvNUgvw0Uah0sm7b2EUwPHv7goHfreJX3riygokm
-	aqen/VSWHWvFVEKeRH8/VQnhvyWDLVA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797343665;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0a/svrZhIXEuQyXHTs77tJKLPWUZHNJFKdu+SfQt7Ww=;
-	b=Q9ZS0hQG5aCV8nuP1XW/imQAAybifVd8mYT2reA7JsIS5b/P1xBhPPzKblpNxv+Dl72CtY
-	5ggFHUvuY8M4a2Dw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 98FDC13408;
-	Tue, 15 Dec 2026 14:07:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 7Dv8HrBJIWtkSAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 15 Dec 2026 14:07:44 +0000
-Date: Tue, 15 Dec 2026 15:07:40 +0100
-Message-ID: <87ik0u3adv.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
-Cc: nkapron@google.com,
-	gregkh@linuxfoundation.org,
-	tiwai@suse.de,
-	joshua.crofts1@gmail.com,
-	skunkolee@gmail.com,
-	christophe.jaillet@wanadoo.fr,
-	x-professor@outlook.com,
-	aichao@kylinos.cn,
-	nogikh@google.com,
-	linux-usb@vger.kernel.org,
-	syzbot+ba7702afee9d7d1375f0@syzkaller.appspotmail.com
-Subject: Re: [PATCH V2] usb: gadget: midi2: disable endpoints in the disable callback
-In-Reply-To: <20261214214605.33307-1-trintaeoitogc@gmail.com>
-References: <20261214214605.33307-1-trintaeoitogc@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmNeGKNL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797344147; x=1828880147;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ikR2mLzATLeVkhBTNEbIHTVPR4hmyFBxxHZRDEzZ7M=;
+  b=mmNeGKNLXCepItzJZC7XmKKvwee8vVoN6CoNqK7KF+769P+A/dxYTrhc
+   LWkXflx4HK2CfD1CPn+EFC3BAM+IedkdYyhgE0aY901Orc9pY3LYB1qrV
+   XQPKNkHJmwZFhP3Cf+OWYghmjpYWX7f21R3K/VijZpBRhRzvSd/k0ecfS
+   t76PhTBL0kdH2IxlDhj0RlFKSlR4YPQxfamDtUUTEYE1FYSDHMQCEIwNQ
+   cw1JeLn3qjpAuFaNlf8d/4X/xJ7wNW+OX2NUb6BYXp+lFmDNscWwqj5Jz
+   rU8AZVXdIZISZSa9KJPfmZPdjKKK9zY91JgpTwiE5pyhE2ENQ1blCy+vQ
+   g==;
+X-CSE-ConnectionGUID: +srFGmJiR02MydX2P86X0Q==
+X-CSE-MsgGUID: cfGMXQBTTgqmh7kGwALAYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6289854"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6289854"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:15:47 -0800
+X-CSE-ConnectionGUID: raVmD2CaQYyqJ1U6ro0Lmw==
+X-CSE-MsgGUID: Tf3nNmh7TEu6/f/G2KDs6Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16855458"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 06:15:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 41FBD9D; Tue, 15 Dec 2026 15:15:44 +0100 (CET)
+Date: Tue, 15 Dec 2026 15:15:44 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Mykola Dimura <mykola.dimura@gmail.com>
+Cc: westeri@kernel.org, linux-usb@vger.kernel.org
+Subject: Re: thunderbolt: second DP tunnel starved at boot while first
+ tunnel's DPRX read is pending
+Message-ID: <20261215141544.GF210128@black.igk.intel.com>
+References: <CAGYMYpgLU20vVmwnWyQkYgvjL=fo+Rb8TxYJUu31FSPnhJ9DpQ@mail.gmail.com>
+ <20261109110004.GO176724@black.igk.intel.com>
+ <CAGYMYpiJgo6c7BgHSA2avpcLs1LP-YjQYcfLRAF=67drmyGjpA@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -117,51 +81,62 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com,wanadoo.fr];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	TAGGED_RCPT(0.00)[ba7702afee9d7d1375f0];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[google.com,linuxfoundation.org,suse.de,gmail.com,wanadoo.fr,outlook.com,kylinos.cn,vger.kernel.org,syzkaller.appspotmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[appspotmail.com:email,suse.de:email,syzkaller.appspot.com:url,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAGYMYpiJgo6c7BgHSA2avpcLs1LP-YjQYcfLRAF=67drmyGjpA@mail.gmail.com>
 
-On Mon, 14 Dec 2026 22:46:05 +0100,
-Guilherme Giacomo Simoes wrote:
+Hi,
+
+On Mon, Nov 09, 2026 at 08:54:53PM +0100, Mykola Dimura wrote:
+> Hi,
+> I see, thank you for the answer. Hopefully, the eBPF patches will be
+> upstreamed at some point. In the meantime I can live with the
+> workaround I have now.
+
+In case you need. I pushed the eBPF code to my "wip" branch here:
+
+https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/log/?h=wip
+
+Note that stuff is is not something that is going to be merged to the
+mainline anytime soon. It's more like development stuff that may or may not
+go there eventually. Use at your own risk.
+
+The matching userspace is:
+
+https://github.com/intel/tbtools/tree/wip
+
+What should help in your case is to "tbtune" command:
+
+  # tbtune force-dp --in-route 0 --in-adapter <ADAPTER> --out-route <ROUTE> \
+                    --out-adapter <ADAPTER>
+
+this way you can select which DP IN gets tunneled to which DP OUT. You can
+have multiple commands running as well. Same disclaimer for the tbtools wip
+branch.
+
 > 
-> In dummy_hcd's find_endpoint(), this can end in a use-after-free at
-> `if (ep->desc->bEndpointAddress == address)` because when a gadget is
-> disabled, the function's USB endpoints are never disabled.
-> 
-> Fixes: 8b645922b223 ("usb: gadget: Add support for USB MIDI 2.0 function driver")
-> Reported-by: syzbot+ba7702afee9d7d1375f0@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=ba7702afee9d7d1375f0
-> Signed-off-by: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
-
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
-
-
-thanks,
-
-Takashi
+> On Mon, 9 Nov 2026 at 12:00, Mika Westerberg
+> <mika.westerberg@linux.intel.com> wrote:
+> >
+> > Hi,
+> >
+> > On Sat, Nov 07, 2026 at 04:11:22PM +0100, Mykola Dimura wrote:
+> > > Hi,
+> > >
+> > > With two monitors on a Thunderbolt 4 dock, one of them comes up limited
+> > > to 4K@30 after every boot (or dock re-plug). Which one gets 60 Hz is
+> > > effectively random. Plugging the monitors in one at a time, in the right
+> > > order, gives 4K@60 on both until the next boot. The cause is
+> > > the order-dependent DP tunnel bandwidth reservation in tb_tunnel_one_dp().
+> >
+> > Yes, this is by design. It's now called the "legacy" mode because it works
+> > exactly like the firmware CM: first monitor gets all, second gets what is
+> > left. So plugging them one by one is the correct workaround. The solution
+> > to this is the bandwidth allocation mode but unfortunately it's not
+> > supported until Meteor Lake.
+> >
+> > We don't really want to add any new command line parameters. I have an
+> > internal patch series that makes it possible from userspace to affect the
+> > monitor selection via eBPF but that's not yet ready to be upstreamed. It
+> > would help in your case though.
