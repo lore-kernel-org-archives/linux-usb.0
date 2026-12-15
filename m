@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294113;
-	b=lVkz/KQkkH5/MFnaQKsG3xY4gY1El25ciDWkYvWqzOVcU7oIRLkI7rwC+RX109DPCmuU
-	 jGDAecUHH1uMWbzJxxf4rHnL1TEg7pELvCmH6noaMO+1TnlJtq3hoQNhqjufeR8Rc6Qyy
-	 8OU+JEjXNARpqBmo+yw16CKi6GWcjP+/uYWEejb0uSkiiBcm9LfnEpLRPtN7lH1oc+8Nq
-	 pEHoAaef3qhN+ZNJO3f8FZ9SxVQ6dskGTIEn4PSmxpfGaQCBeF8VFWj4skcZ9BSTDrVcS
-	 bVbagKrBkEtJzNfrzyGYrmXbPwxY128c1FVpO5LPyq6DUjGNjlM0A08VWG6/dYd/JUw==
+	t=1797295435;
+	b=Z+a35+lqysOKnasJHYX/PSSAQj8Ba6acb+thIxCMcpzObxMv7bhrzRaJA1RM6Xuvi7kR
+	 xyq1axVF0MvgzdngHOF8dy6aixf3zfgSqZd1eOU/3SJf0IQ5XqdHO3U7DruQTkKh4WIKy
+	 iQ/HkVUtxIUTLlTXRKDT4Mwef1UTVqkXGQfG8cimCWzaL1QublTfypRwWYdKXo3g6NsEQ
+	 oCnv4fz2eA8T3l6BgmhmHdZa3zOvao412rzDSVIb2P78aowclcKTz1uNvqAO9OyGgcpN4
+	 OYqWf2Alqws4MXArlQZd0SCyGfFyePWnAgmggZq13fOj2BpbU/hQF8tV08nRjE1+nVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294113;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=+4+AtAYDw78gJ/88NuJwXFxBe8EgWvzNtjScz/Wi2mQ=;
-	b=0/4GcLASNZNvjb/9ZB4W4H25ixnT2qj7eyLPxFH41AGd5y7jGvbK8esSWSFp2qO1+Vyw
-	 MJifzdqfAPQLaQiv8OETsVDgZZalfl4YfI4Eb+m0lo7RfrzwT+4+Z0hXJQq95Bvou9DUb
-	 nQN87SnvItNEXVXdTR26ACydgERlz+JBgwX1UztChG2sIckwsot9DrQVBj9oXKQFBo5lI
-	 EcpmUOh4uPsJ1ynvF4yFdGCUDCkunKU6OlPa98tQWHILCmKUtOwASme1AxGSYOpVDEW3l
-	 8Jlc/jTA87veiSHQBlEbvbdb3dpXqzIp7qHt4kRxZM+XkbVWbO4IDIoecByOtdVcilg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295435;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dMYgNBSH0Lj9l0N/DDVcUyd+bpqGwxqpjdwd1fBDwk4=;
+	b=uuvR4jHAMGuIEiVrZHFWy9Ldki2tZAn9KMTzFnDFoTnz5Y0R+qrdVTGxjdV6ErI0EEdU
+	 viD/hfWmlZb8WwFCaJAul67mwB/16osKcaMssybrHZQbIXqgSAe3ZUagC+gpyploUH44Y
+	 jJqdqU0gFbMu7rNUEaNocJ/LFQc7VXhD2ZnB1ZqqAp7XzzVBZpHynGZnjcZywz4yvwOlx
+	 +sJ2U7Godo3t+dIpMTiYN7nHzL+NWG76Cx9NMMSZJx+nBLt2kKzYGTjC8Bx5n1H4JaNDz
+	 TKPcwsuAt175Cswzm+I76HGJqZ52jXMSpXucqBdqz8k/ipXXagdKMYwjN5v/3LeG+1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=huNEQ8nd;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz1cnwiA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334E1606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 00:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF65606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 00:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=huNEQ8nd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797294110;
-	bh=PhiSDHX2lS2N6UggWNTx/blX0d/Zvoyj5bNBfmokI0I=;
-	h=From:Date:Subject:To:Cc:From;
-	b=huNEQ8ndD22zMHVeG60tACkgLnDgllCkieyKw+qBkl/Akyg4e0AaGtZVTyv+5yadU
-	 Cbm8dvm7MtjnkeWjQZQFxS/tgLmMhBRpKLKE5L8gIBsPE1n3JskcHhIa44ZFDLJYmd
-	 dAt3sYUpBYJwZoHWUTpWK5qxYkquwGK33/MHp+eVwQCt59VMCL3zLptjEQX1MfeZMQ
-	 eqCkJaXFePzdURot8yyf0POOvQ0XPSTcCag9kDWVJTYdm00Vl0P8SMJicBdOO2qZq+
-	 /4yOUdgmVfQdS4749FpOJn6RrPJDSM3XkbXhbHeoWwMKlwoG3TP2Mg+rD5eTK7V1Db
-	 vSpMki274qRyA==
-Received: from jupiter.universe (unknown [100.64.1.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2CBE017E0183;
-	Tue, 15 Dec 2026 01:21:50 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id DB32948002C; Tue, 15 Dec 2026 01:21:49 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Tue, 15 Dec 2026 01:21:43 +0100
-Subject: [PATCH] usb: dwc3: rockchip: fix gadget mode connection post PHY
- reset
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz1cnwiA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76841F01568;
+	Tue, 15 Dec 2026 00:43:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797295435;
+	bh=dMYgNBSH0Lj9l0N/DDVcUyd+bpqGwxqpjdwd1fBDwk4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gz1cnwiAOtycDbRH/0s2ityBD2I49+b/2PMI1ANnRcQGAkscbmMqRXJvezDDEkNlf
+	 Uyswtom9m+6ZEqLPH2JKiVBHGPu66+w6UZ6RIM47Dbbe4rXQ15Xniuf5kExKPHonFo
+	 MHluoC0LCYYkE7Dup0uZoe6/njxkP6rP8a1zd2YCu4MfdxVWE2CLArykkqjtFmkQml
+	 fHQayoQXXh40Gz/GJ/xMb1C5Fq386802ZWF17gaMhAEKwnI+jNoxEEmoOFgYmXlPu8
+	 XmbA+cCwtrf3nK3THLWSaGRokr4Yw8m5HK4lLhrN5kGVvPX9oPi/AP1CsLH4PfX93Q
+	 qda5hfN8cVYaA==
+Message-ID: <sashiko-outbox-269720@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: dwc3: rockchip: fix gadget mode connection post
+ PHY reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com>
+References: <20261215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -66,108 +60,154 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWN0QqDMAxFf0XyvIDtnMJ+ZeyhprFmA5Wk2wTx3
- +22t3vgcs4GxipscK02UH6LyTwVcKcKaAxTYpRYGHztW+fdBeOHzqgzPWmUBQdZMYWYOGMYMis
- qW9ld00YXuKGur6GoFuXy/GVu9z/bq38w5a8b9v0AN7XGfYgAAAA=
-X-Change-ID: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: Alexey Charkov <alchark@flipper.net>, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- kernel@collabora.com, Sebastian Reichel <sebastian.reichel@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2826;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=PhiSDHX2lS2N6UggWNTx/blX0d/Zvoyj5bNBfmokI0I=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsgiB2/E1Cpy566+PZ4fnSbHHo1RL0pruK45
- uFvIzkNSjrHIIkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrIIgdAAoJENju1/PI
- O/qaODwQAKPzdn85RZXII0nnjDpYcpq+Ic4+4HmSHqdaYSwepnORwZBUXXl5ZwXZL4liNNYk0sB
- ukybvN3PVrZQGwTvwlim8kBPmX+7NCDLBLveQvfX7JB6RT7VV6On3bPR8ADhQAVEer6qmPB4C5y
- Qo0S0bksTqMs7SkLqNNEMcCmWKKA33yBmcHCDekOPuFlDSOxkYOxu7QEvQRTWMn5iCrk+2SMQ0O
- zmYnSxpQ39/jN302T7Hj/CFAaAsD/cnSDwO1TT6IEpBbNwWYr19cE9jZS473n6nKIrj4ecmYuDu
- N8kIqoIU/V/5nQG3cc0indhW/ZFBduX2GvmlgLOeBZxqpK1fb7Ro2JNh73zWoPaN8pzIn0YgluJ
- N+T5LBgwzrDfM21OmrWxPoABmLp4jzF1avzr/6yHy+026RrL724yzFU/fY8/8bvMIO0O3ATErnv
- 3NuxpwVECsDWvXkrko05auKvO8v5pS7QKK4LVS9S8Sv9dHvXkX80e4L97qCsaU2TTu2MVNRQLYu
- nns8uqB4CrCwPyhgXN1prOck0nmemiMb8oFRP1dczO6BNBHG3qQaMzyEECWUcw06w3It4GHQ0i3
- PUDNC475JmhP+zlBz1z13jxciXy8cyBCjE6WimLKw/MfuzsWOc69GoQjEB2ufbeviwVMDcY4TsL
- HkPa7gyj+JnX66AaZ3WkvgA==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
+Date: Tue, 15 Dec 2026 00:43:54 +0000
 
-Gadget mode does not come back automatically when replugging the USB-C
-cable in swapped orientation due to the involved PHY reset.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] usb: dwc3: rockchip: unconditional RX_DET in
+  dwc3_rockchip_phy_post_reset()
+- [Medium] usb: dwc3: rockchip: skip Rx.Detect recovery in OTG-block
+  device mode
+- [Medium] usb: dwc3: rockchip: set link state on failed/disabled PHY
+  and drop errors
+- [Medium] usb: dwc3: rockchip: race on DWC3_DCTL and pullups_connected
+  with run_stop
+- [Low] usb: dwc3: rockchip: export raw link helper and read private
+  gadget state
+--
 
-After some debugging it turns out, that this can be worked around by
-forcing the software controlled PHY VBUS signal in the following order:
-high -> low -> high after the reset (initial falling edge is important).
+commit ec7fff60e2dc42f6e1a26baf29c5e816e8aa3fde
+Author: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-After closer inspection the problem is that the port ends up in
-SS.Disabled during the reset and does not recover from that. The falling
-VBUS edge generates a disconnect event and dwc3's disconnect handler
-then moves it back to Rx.Detect.
+usb: dwc3: rockchip: fix gadget mode connection post PHY reset
 
-Instead of doing the VBUS trickery, which would require some wait
-times, just directly reset the state back to Rx.Detect after the
-reset when necessary.
+This patch exports dwc3_gadget_set_link_state() and calls it in
+dwc3_rockchip_phy_post_reset() to transition the link back to Rx.Detect
+when device mode has pullups connected.
 
-Fixes: 23223c5c41b0 ("usb: dwc3: rockchip: add USBDP PHY reset quirk")
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
----
-In v19 of the Rockchip glue driver I've dropped the gadget mode fix to
-speed up processing of the main problem fix. The gadget mode fix
-contained in [v18] was completely different from this fix, as I figured
-out the actual root cause in the mean time (see patch description).
+> diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-roc=
+kchip.c
+> index 25bf2794c1fc1..2c860ca678814 100644
+> --- a/drivers/usb/dwc3/dwc3-rockchip.c
+> +++ b/drivers/usb/dwc3/dwc3-rockchip.c
+> @@ -66,6 +66,13 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_r=
+ockchip *dwc_rk, int port)
+>  			reg =3D dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
+>  			reg &=3D ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
+>  			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
+> +
+> +			if (dwc->current_dr_role !=3D DWC3_GCTL_PRTCAP_DEVICE)
+> +				break;
 
-[v18] https://lore.kernel.org/all/20261021-b4-rockchip-dwc3-rockchip-glue-v18-7-60000d03fca2@collabora.com/
+[Severity: Medium]
+Does this skip the Rx.Detect recovery when the controller operates in
+hardware OTG-block device mode?
 
-Considering the patch is different I start at PATCHv1 again.
+On RK3588 and RK3576 boards using dr_mode =3D "otg" without usb-role-switch
+or extcon (such as rk3588-orangepi-5), dwc3_drd_init() leaves
+dwc->current_dr_role as DWC3_GCTL_PRTCAP_OTG while dwc3_otg_update()
+tracks device mode in dwc->current_otg_role.
 
-I will work on the other comments on v19 post-work separately.
----
- drivers/usb/dwc3/dwc3-rockchip.c | 7 +++++++
- drivers/usb/dwc3/gadget.c        | 1 +
- 2 files changed, 8 insertions(+)
+In that configuration, gadget mode stays stuck after a PHY reset.
+Checking DWC3_GSTS_CURMOD(dwc3_readl(dwc, DWC3_GSTS)) =3D=3D
+DWC3_GSTS_CURMOD_DEVICE, as dwc3_link_state_write() does, handles
+peripheral, DRD, and OTG-block modes uniformly.
 
-diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-rockchip.c
-index 25bf2794c1fc..2c860ca67881 100644
---- a/drivers/usb/dwc3/dwc3-rockchip.c
-+++ b/drivers/usb/dwc3/dwc3-rockchip.c
-@@ -66,6 +66,13 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_rockchip *dwc_rk, int port)
- 			reg = dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
- 			reg &= ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
- 			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
-+
-+			if (dwc->current_dr_role != DWC3_GCTL_PRTCAP_DEVICE)
-+				break;
-+			if (!dwc->pullups_connected)
-+				break;
-+
-+			dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
- 		}
- 	}
- 
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 702cbc8475a8..6fe27b654098 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -139,6 +139,7 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state)
- 
- 	return -ETIMEDOUT;
- }
-+EXPORT_SYMBOL_GPL(dwc3_gadget_set_link_state);
- 
- static void dwc3_ep0_reset_state(struct dwc3 *dwc)
- {
+> +			if (!dwc->pullups_connected)
+> +				break;
+> +
+> +			dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
 
----
-base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
-change-id: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
+[Severity: Medium]
+Should this check DWC3_DSTS for SuperSpeed operation and
+DWC3_LINK_STATE_SS_DIS before requesting DWC3_LINK_STATE_RX_DET?
 
-Best regards,
---  
-Sebastian Reichel <sebastian.reichel@collabora.com>
+In DWC3, ULSTCHNGREQ value 5 (DWC3_LINK_STATE_RX_DET) is only valid in
+SuperSpeed mode; below SuperSpeed it corresponds to Early Suspend, which
+dwc3_link_state_write() rejects.
 
+Boards such as rk3588-turing-rk1 and rk3588-coolpi-cm5-genbook set
+maximum-speed =3D "high-speed" on usb_host0_xhci while leaving usbdp_phy0
+with udphy->hs false, so DP power-on still invokes this callback during
+active USB 2.0 gadget operation and writes an invalid link-state request.
+
+Even in SuperSpeed mode, this requests Rx.Detect without checking that the
+link is in DWC3_LINK_STATE_SS_DIS and that DWC3_DSTS_DEVCTRLHLT is clear.
+
+[Severity: Medium]
+What happens when rk_udphy_power_on() invokes this callback while the
+USB3 PHY is disabled or failed?
+
+rk_udphy_power_on() runs rk_udphy_run_reset_handler(udphy, false) both on
+rk_udphy_setup()/rk_udphy_init() error unwinds (with PHY resets asserted)
+and on 4-lane DisplayPort reinits where the U3 port stays disabled because
+rk_udphy_run_reset_handler() checks udphy->sw_mode instead of udphy->mode.
+
+Calling dwc3_gadget_set_link_state() against a disabled or uninitialized
+USB3 PHY can busy-wait up to ~50 ms (10000 iterations of udelay(5)) with
+IRQs disabled under dwc->lock while polling DWC3_DSTS_DCNRD, and any
+-ETIMEDOUT return value is silently dropped.
+
+[Severity: Medium]
+Can dwc3_gadget_set_link_state() race with dwc3_gadget_run_stop() and
+clobber DWC3_DCTL_RUN_STOP?
+
+dwc3_rockchip_phy_post_reset() holds only dwc->lock and can run
+asynchronously from rk_udphy_dp_phy_power_on().  dwc3_gadget_run_stop()
+updates dwc->pullups_connected and modifies DWC3_DCTL without dwc->lock
+(callers hold only dwc->connect_mutex, or no lock in suspend/resume):
+
+CPU0                              CPU1
+dwc3_gadget_run_stop(..., false)  rk_udphy_dp_phy_power_on()
+  reg =3D dwc3_readl(DWC3_DCTL)       ...
+  reg &=3D ~DWC3_DCTL_RUN_STOP        dwc3_rockchip_phy_post_reset()
+                                      lock(&dwc->lock)
+                                      pullups_connected is true
+                                      dwc3_gadget_set_link_state()
+                                        reg =3D dwc3_readl(DWC3_DCTL)
+  dwc->pullups_connected =3D false
+  dwc3_gadget_dctl_write_safe()
+  // polls DWC3_DSTS_DEVCTRLHLT
+                                        dwc3_writel(DWC3_DCTL, reg)
+                                          <-- re-sets RUN_STOP
+
+The stale write re-enables DWC3_DCTL_RUN_STOP, causing
+dwc3_gadget_run_stop() to stall and return -ETIMEDOUT while
+__dwc3_gadget_stop() disables IRQs and endpoints with the controller
+still running.
+
+The reverse interleaving when starting (is_on =3D=3D true) can clear RUN_ST=
+OP
+after dwc3_gadget_run_stop() sets it, and the unsynchronized access to the
+1-bit bitfield dwc->pullups_connected is also a data race.
+
+[ ... ]
+
+> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> index 702cbc8475a88..6fe27b6540986 100644
+> --- a/drivers/usb/dwc3/gadget.c
+> +++ b/drivers/usb/dwc3/gadget.c
+> @@ -139,6 +139,7 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum=
+ dwc3_link_state state)
+> =20
+>  	return -ETIMEDOUT;
+>  }
+> +EXPORT_SYMBOL_GPL(dwc3_gadget_set_link_state);
+
+[Severity: Low]
+Should this post-PHY-reset recovery be encapsulated in a documented helper
+in drivers/usb/dwc3/glue.h instead of exporting
+dwc3_gadget_set_link_state() directly?
+
+All other exported DWC3 glue APIs are declared and documented with their
+locking and lifecycle contracts in drivers/usb/dwc3/glue.h, whereas
+dwc3_gadget_set_link_state() remains in internal core.h with only a
+generic locking note.
+
+Wrapping the recovery in a core helper would also avoid having glue code
+read the private dwc->pullups_connected bitfield, which no other glue
+driver accesses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-dwc3-rockc=
+hip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com?part=3D1
