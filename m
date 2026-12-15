@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331574;
-	b=gErDcV1ArZGm5u8wNYTbv2kVZ5AKyUsmj+ExLwUpvZ6FfoPa5eNGebGl7FM2ZIgbK034
-	 EH6rENVt58PvASOoJAoAXRAncf76MnvAe/p95H5MNoC23aaGKUtuiJE/dkcy2TALEdiZ2
-	 mTci7N/JHiETcJje5ueZjkZDZwcdFIEz/s7kuiXnQP0LQ3xC0FepGIItv80EBdH49qMGM
-	 HVK99bcGysP1NWP5SUGmzi7azPagmfPiUOgCfM+TFMdz4u6wW44Q4w7agEEUdVuidngSj
-	 PUzPzQH4wb2nuh+JklWb/9uG+HS5bgz1GYojKdL6HSyfqnY9qFbfCg0e9vg/V2r3iqg==
+	t=1797331725;
+	b=fr/NKlg7mEL2X62wxqu7UgjWp47Xu/poi1SU9vVs/Bv8aKJzkj/NlDY8NBkiHY96YT/3
+	 wn6fxksP8MaAz8UeDw6YGwY4XTxu483Di1JW5Wr0zaosYo9uYyZgCReMtE0c3AKLHEjJN
+	 iJyTl2O3V3FfRPqvroTVke2pqK5edVDSL2RjSI34pR2A0ZCd9prnN3NdcwbhrWjvDEcQu
+	 Qenrms7WQPZZoKT/Ss8S3MVSBTi5T50W+UCgH0O6YngWltElZUR+GaTFn5ikKk+2C+XY1
+	 L/EKXvE8CGmu91pFAuN6g9WaZXfqSnrcZ2GLxQMpKuqJdUzZBj7CX57YWX9utSkbFbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cf/ARo1fpufuVmNSUlIfQaQ1DyLgDg56UaM1n8Zo8S0=;
-	b=h3uEhtU9TzHoqILI8KwzO+46wesUz80NPplg0pANmACONaXBGsyaHyL8GBMrGqQ28HiJ
-	 avQ43gTxvBbrwSROc4z2r4q1y7LFexbtuY8KJ0SfVivI/fNrDHBKSKviHgEXGF5bIiECp
-	 /ryLjD+j64HlS2kpdY0EXW5ottK5++Av8pb+B5WRv6FpPlbMLHRXllRHB4o3lr7+SAAsP
-	 11XkY2UgramHOKFqhS3epVQoB9Lvtf98tUZ0KyfvK5DiO2WvreQM0RqRK0TTE5+26mWnZ
-	 LwmF9bBEO/9uRylLprby5uNdbYu6F8tsvrSGQPfw3o6fgWBZUzdq/tjk7G6B/r6yzDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331725;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vc/SKUS2cAsDTIVTjOwyE9uh1IfbAHNjodPfIBSkfcw=;
+	b=kGQQHj+OhNodYiRWY8lEBqnE3qNJ3luol6yPVmJRzhZDgVlDqO1j3MomiNvzVT43PJ0a
+	 lDjFt1cQw+gsHq3u8lvzzALCBiIAeCJkF0PfaFTYoKWFMXc6jHoZFiwjSEV6mNe6J268y
+	 sBLAIHtn4wZohh29HUsCaS5X50slOc1agHLSUo+NVv0c3HDiaNfqOXkf0nhLqHVXuXIJt
+	 VuZdhYNdbJMDXNTEz27xzBgeEV7/a8gxSWfX5xockjWEybFurE3p8m/7pBHiz1KlqQg0d
+	 +DyVOW5oDVNv9V5cXj7IwLNlVvZNo4Wyr449MR6oj1zVsCdHRh39xRn+CVEoRW9w4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hucNPD6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnmOPAB4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5FF606A31D;
-	Tue, 15 Dec 2026 10:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E249606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hucNPD6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2770A1F01564;
-	Tue, 15 Dec 2026 10:46:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797331573;
-	bh=cf/ARo1fpufuVmNSUlIfQaQ1DyLgDg56UaM1n8Zo8S0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hucNPD6+V49//MwBYN+lD6dtPmnrizatTWOWRY93evDkWKdiOrfNatb9itKGGGdlN
-	 l10P/aHnxdxAfYWDOk5KmiCrqmjD5dcWNEFk5ub0136uU47G91kMfso4cIE5dYDy+X
-	 iJulcw2rhv+TNEXX4c2h//Uxwu0OtD1xZ2op0J5U=
-Date: Tue, 15 Dec 2026 11:43:10 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: Neill Kapron <nkapron@google.com>, firefly0158@163.com,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	syzbot+7b70c4a6021fd49c4151@syzkaller.appspotmail.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnmOPAB4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DBF1F01564;
+	Tue, 15 Dec 2026 10:48:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331725;
+	bh=vc/SKUS2cAsDTIVTjOwyE9uh1IfbAHNjodPfIBSkfcw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BnmOPAB4VdOFuLPd3eg0mexowXAsxPmTGjlZshHYep3pgToElfFdCfKOFKFJOxd6o
+	 cMfkR1dH+ox/EEVsFqxjJETYsSQOY0Db0npSGZU2KZuoSTsCLwdzwIM/V90cXBiXId
+	 vqAJhoR2fXhIa1XfYX0ctcrox1ftYC4TMbotrORhatFoYnOkCdaZX60/JvDPMiEIr7
+	 Asf96905e3yEFih0sb4+6/cMPUEt9bqLHCai2EzAu6q+h7hNevVVZCb5vfvw8tiM+2
+	 QEVEvgSll9tX9meoS3skteDbUD9cg4u1vHeTlQw5wtN3bdn3Q087MDA+qDDMK+kjbp
+	 lQcUoYk3WgUlQ==
+Message-ID: <sashiko-outbox-270423@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH] usb: gadget: f_hid: reject a report_length of zero
-Message-ID: <2026121528-unlimited-unmoral-0292@gregkh>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
 References: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -55,28 +59,105 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
+Date: Tue, 15 Dec 2026 10:48:44 +0000
 
-On Tue, Dec 15, 2026 at 06:39:25PM +0800, Mingbing Zhai wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] usb: gadget: f_hid: zero report_length bypasses store via
+  default and g_hid
+- [Medium] usb: gadget: f_hid: report_length allows multiples of 2048
+  and invalid sizes
+- [Low] usb: gadget: f_hid: open-coded report_length duplicates
+  F_HID_OPT() macro
+- [Low] usb: gadget: f_hid: commit message misquotes usb_ep_enable()
+  warning and hook
+--
+
+commit 9cff7e65d8a65dd606573a035e71375ff7d327f9
+Author: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+
+usb: gadget: f_hid: reject a report_length of zero
+
+This commit replaces the F_HID_OPT() macro invocation for report_length
+with open-coded configfs show and store helpers that reject a value of 0
+with -EINVAL.
+
 > F_HID_OPT(report_length, 16, 65535) only range-checks the upper bound,
 > so a report_length of 0 can be written through configfs.  hidg_bind()
 > then programs that zero into wMaxPacketSize of every endpoint
 > descriptor, and usb_ep_enable() warns about the bad maxpacket when the
 > function is bound to a UDC:
-> 
+>
 >   usb_ep_enable: ep1in: bad maxpacket!
-> 
-> Reject it at the configfs store, like the interval attribute already
-> does for its own range.
 
-This feels like a lot of extra code for something that doesn't matter
-(i.e. root only can do this, and it's not a failure either.)
+[Severity: Low]
+Is this warning message and call site accurate?  usb_ep_enable() in
+drivers/usb/gadget/udc/core.c emits "%s: ep%d (%s) has maxpacket 0"
+rather than "bad maxpacket!", and it is called from hidg_set_alt() when
+the host activates the interface rather than during UDC bind.
 
-So why should we take this?  Have you hit this in real systems with real
-userspace configurations?
+> diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/fun=
+ction/f_hid.c
+> index 428635e580bb7..2fdee3cfeb086 100644
+> --- a/drivers/usb/gadget/function/f_hid.c
+> +++ b/drivers/usb/gadget/function/f_hid.c
+> @@ -1407,7 +1407,50 @@ CONFIGFS_ATTR(f_hid_opts_, name)
+>  F_HID_OPT(subclass, 8, 255);
+>  F_HID_OPT(protocol, 8, 255);
+>  F_HID_OPT(no_out_endpoint, 8, 1);
+> -F_HID_OPT(report_length, 16, 65535);
+> +static ssize_t f_hid_opts_report_length_show(struct config_item *item,
+> +		char *page)
+> +{
 
-thanks,
+[Severity: Low]
+Could F_HID_OPT() be extended to take a minimum bound (for example,
+F_HID_OPT(name, prec, min, max)) instead of open-coding these helpers?
+Unlike interval, report_length has no extra side effects beyond range
+checking, so this duplicates the F_HID_OPT() boilerplate right above it.
 
-greg k-h
+[ ... ]
+
+> +	ret =3D kstrtou16(page, 0, &num);
+> +	if (ret)
+> +		goto end;
+> +
+> +	if (num < 1) {
+> +		ret =3D -EINVAL;
+> +		goto end;
+> +	}
+
+[Severity: Medium]
+Can a zero report_length still reach usb_ep_enable() without going through
+this store function?
+
+hidg_alloc_inst() zero-allocates f_hid_opts without a default
+report_length, so binding a configfs HID function without writing
+report_length leaves it at 0 (reading back 0 while rejecting writes of 0).
+Legacy g_hid also copies report_length from platform data in hid_bind().
+
+In both cases hidg_bind() writes 0 into wMaxPacketSize, so hidg_set_alt()
+-> usb_ep_enable() still triggers WARN_ONCE("... has maxpacket 0") and
+fails with -EINVAL.  Validating report_length in hidg_bind() (or
+hidg_alloc()) would cover all paths.
+
+> +
+> +	opts->report_length =3D num;
+
+[Severity: Medium]
+Does checking only num < 1 still allow non-zero report_length values that
+trigger the same maxpacket 0 warning or corrupt wMaxPacketSize?
+
+hidg_bind() copies hidg->report_length verbatim into wMaxPacketSize, which
+usb_endpoint_maxp() masks with USB_ENDPOINT_MAXP_MASK (bits 10:0).  Any
+multiple of 2048 passes num < 1 here yet yields maxpacket 0 in
+usb_ep_enable(), hitting the same WARN_ONCE and -EINVAL.
+
+Values above USB interrupt limits (64 bytes FS, 1024 bytes HS/SS) also
+leak into bits 15:11 of wMaxPacketSize, programming invalid High-Speed
+mult values in config_ep_by_speed_and_alt() and exceeding SuperSpeed
+wBytesPerInterval; upper-bounding or per-speed clamping would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215103925.1323=
+-1-zhaimingbing@cmss.chinamobile.com?part=3D1
