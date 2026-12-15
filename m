@@ -1,86 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351686;
-	b=ggrUCadqMUaHeofZ21jQwQst1dobiMzhk1mJU92UmgawHC5766FCCWWhy2PL1a1b2L5i
-	 iaegFGL9BHRi4LuN+utal8dAVtZtWd1mCklvaRq2pp4PXpe6utK4fQh9McyArdBZq7V7S
-	 I/+zjVyeM8nY+o88OaFMFFMW6xX+0ugej/fzlocaWCe563ub1fIiNJ7QS4RZ/fD0E1r2J
-	 lMIhpxg4ssmcmsu7L5E8G3VWFwNBuRGb9QtpIpvY5ll6hcW8VNH/hT7RhyJHw3NHchxxz
-	 k0jMxnV9UXmqDLA8NrAAxlvMtDaj0XIqcJpKqH/7KW0imAC6ikkC9Mjf8EKQi7lKiSg==
+	t=1797352236;
+	b=G11wE5QubgYYvf/xYdgeM2hMUXLIsCocvNlMf1fMjbg04xka/RyjL4TM0rwb92MXcoQN
+	 MsnBTKNLkyTBGucog9Ccw72Jv29dBD1HnKZDPN+AUuUAfMWKNJ752bRubXK0jCS5hYtha
+	 f7yWppZYeOxuZtHgUAq3YQrEro71PYQUFZefhRsLaf4+or4lnYvyVpGaC8igJmjp0AinZ
+	 33z8oOppWsHg39wGO3CpGGEeCs67lfqXvTWFs3r2OcJau9Uh3Z4nQD7aCzNHSvgNjk5xh
+	 QOGtEVAOmcjOCXZrSR+XAS24TBYQRGz1kRxnPuI6+jRy1rW2oI1H+wcK64Y6dlAh00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
-	b=QRHRMtCaS/y+Foz7e8fvmTJSDNWRuh8TgCBTq3eUraFMws2BepQxg2XkDLcKxxSdkX7o
-	 q/a0EXyTZu2K+wIGP4AAd5BLy6pIhrgTQapCOeO60O7HBqmj1tns8WmI9JVp0ihsAn7Ma
-	 BuoHOn46BsxwnbGQQ6+nc2t+DKNDqH86wINgWmqUQX1y0+F4eeL4zHKrlpcKBZd7SdEV8
-	 5ZDg87Jda/GbKNLSzO3shwNc+5TvkpnHzDdO/h3Pof2anrO9/TwSxfP0ZKnNQ1qRbCf7h
-	 Xz1tb2lBu/kWLsnrhGE1KCmh0zL3CZD8pi0hw7zFe++zjVbnXoamG/eOhda9jg3eTVw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dUvmk/KySdE3YS98XtWEmKrS2be7b0IWiCB7lj5uZas=;
+	b=w8+D9gBJZSAXaat4kbRrCfgREaKEFYeJWp0IxWwaAS2Epf03v3169Vv19FVxDGjMHKsI
+	 sNhdxzAIA/vQOqM45Bwp7n9bD835A+DPQBHww9JRl4fEtMwBMNXq2ddPTrwaTy2/XeC/M
+	 weic/g66jv6smarBpP3qR3MIvfBhTRBf8VuMPR0RYTWyBnk40GBxkL7T5zAgXk5KXeVLl
+	 YOZkdVPHk1eFIGNtlflToTEQeOqLMLITLl8bIuiksCms8y0RypZj+vwZfaaXa7bXYlZ/a
+	 u5AQfgFNRVFB7OkDLgIyJ4UuAGfUc3+JV/QEOZflMj4rcYPBSxGlbShv0bpkw52Jvkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iFROpxwl;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgVd402E;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFF7606A324
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 16:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBFF7606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD84606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 16:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD84606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iFROpxwl
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so7554415e9.3
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 08:21:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgVd402E
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so438779a91.1
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 08:30:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797351684; x=1797956484; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
-        b=iFROpxwlrPIPWn4YtFunoM4r6eKGnr65QGeqNvm5rb3om8OpJR9CDPYJuymiKG2ti8
-         nnRRI/iSBMur7qtXDHOL4kyiYuTVPJcRRuJjmeoxVksh0JN8isJ9sCDvEZuhaQdpJnkX
-         85I4G6y/PPeTs2Pbq5SxLYK3Y5d36gg0AwDoVn6FXaXjTzIcTMr9RT8gksvZi6cQ8isa
-         3NUxCwPv/9O4uVnwy0b16y/GLt0gxBb1C3qXGi4eZV1XW6VbF1AH+vTLHxRVELakjEMc
-         b6nu+nMYJfwG91ZpafvZawUGTLiADubFSgU3ULiIE2zqtsSjQdtpv4YBHqASuZjDuVXK
-         YVzQ==
+        d=gmail.com; s=20260707; t=1797352235; x=1797957035; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dUvmk/KySdE3YS98XtWEmKrS2be7b0IWiCB7lj5uZas=;
+        b=ZgVd402E/47ogHweQmy/B5RA4rMZzUHL6hsu0SnbULNz8DeT1vsp+DSf6jO213iO+T
+         5UoLe7ue6wyIAa0wp1RJvP63KQmbYkmAHfiFxj8XxN2rbQfvzYCGEJMHHROmvzR6uVdK
+         Hy1kVc4JN0cVmorSBmrshr/M5QoehBVoJfPQVh+dCBmSsDUf7wxxBMkE7h1UQ7h5z9ZP
+         NkLQRDS9XikhrvMxuGkX1MAKBnlseW5gIPm1yEnna1sBbbM8aZlJnCAvjwdakSgiNUXJ
+         aRNzZlPcPRE1bj//bG2a+hqAcqzcR02egje//2VsecuGHfJocFv+7bxL+OVbvOTWCt6I
+         ryGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351684; x=1797956484;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797352235; x=1797957035;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
-        b=nIJVTjjXoOSDdCnfy6px9kR4T6Lmwi8cU3jhTx+ziv7iKpU4sfx2dv1nY5KvIYnUfI
-         uBwaVAqo3qr/SyhyJVaanMmIJmybhYs4/QbEr+JUkngvt13AV0nEi0+VVwYA05whrnVN
-         98GAiRFtjM0deGp99jfiMJNHHHnNj2kypFZnlif6gW9MshrGvj77MQ0lUO96E7nFjW9t
-         jvpcbxb1Xjf7Bs2EG8wFuJDlCzT5rZxlPbJd9B+RRMFJIMijpo8wkOqL2ona4rvKNNDg
-         /O5qS/q1+gqxsCF5v52e6uKvvkrRCSTWg1uBHa2zAd6JoMveLtDf1QC/9GS5kTEy12yA
-         XBbA==
-X-Forwarded-Encrypted: i=1; AL+hErGpg1rpIM58GRq3MLCAkBuSFA7weREKfoL7wNBi0b2ULdJOIXQYPgF3+AdfQA2w7EoInm1Kldvepew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFU9SvgjNBh3v4LmTPYPLLa4gEhvqkbKtiaXXgk8GK6aFhKOjSC
-	UwwuIA0MGWJ6DAN2aNbGRqP0oNCmUesn3VwDUsmD37W5edIbs+vuH8ubEIWRRW0Y6bU=
-X-Gm-Gg: AZFdTZfyQ274gPtxwTC40v5pLk8wiEkf4zeD14vqplSE7iaYIPqg7jijPLzer0Hs8JN
-	4jwBcu8/TWC5R/cDl+SfCFonX3KlylQ8hY3R5buq5VQHWvlbT9O4QJ4aCvp2Yk3j0K4Ldl7/Zw0
-	IqVTIFHb0CYduQDiAa/zsaOFN9sEV8ryB1vY3QQtar7RxoMf1MfEK+JouOBjaUxxrGeA43P0yTz
-	6w9H8f6x+NzrEncl4IxMVYq3uCbvVxiPSLQR1uOgyamLVEd8khLM4OFmV7SyczE4+RLVer7Ag6g
-	sNdKNpjeK3NbjkvjTq4aqkSwAD092aozARo7IDwRDzufB58XEx50eVqchVSiBZ9P6Xvuz1LU8JM
-	dD37sw4OdKxaX5BSX5sKiajp2ADf0ZKTKmmzeK/Sx+VPH+WNlqzOF4Rc6G8/+mCWDwVBqfgS8NI
-	tfslbfK2a/u5F1+0htjSY8LDSuIvVlcSvDs+I5Q7UWFU0V2rGrFD1F0QD7hTRyHcwiR41cN5M+Z
-	LM4IBtQNcHp+WPfkUjefFNTgrm7sIWJmFxlulx7CoSF6ycEznzs6APb/P5z+U2XEgGlF7QzUicY
-	q/s5uO7jHQly22gV8X5m8MFTAi2YnplrA01RDuUDSLOHh02nUY53iPfkPzG3JLta
-X-Received: by 2002:a05:600c:c16a:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bd8c058b2dmr48285555e9.0.1797351684179;
-        Tue, 15 Dec 2026 08:21:24 -0800 (PST)
-Received: from [192.168.0.167] ([109.77.132.124])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92876c72sm1232015e9.2.2026.12.15.08.21.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:21:23 -0800 (PST)
-Message-ID: <df89a6ec-0ee2-4604-a35a-fe0fca65c983@linaro.org>
-Date: Tue, 15 Dec 2026 16:21:22 +0000
+        bh=dUvmk/KySdE3YS98XtWEmKrS2be7b0IWiCB7lj5uZas=;
+        b=bH1aMEmPMjAF888Qn2L7EKbySrxlZ9yAKoA9dOtBF0Iq6VP4kyd2oG2njDR/GcEFsS
+         //EIzMF4eX6tI/PADmmA5bUZRBKSjd4SZz3jaY6BFn/fFqAsWmeHw7L2rTPNrXzFRU0s
+         BeE8xgy9+NQ5G9BhblfQ3naf1V+dxxbs1bQk3/tynmpFicpCy137dKFlqwZPLFE9UGWx
+         iy51F746tUtnP+l/ZMC8MNfkWutTJUvOrck4WYT6PsVF3FMv3n2kwnMoBbftAvQe2YFG
+         vpXHtf35Df6uxXabRmXUfWt2s+/d/RH5fjERVN2d+664+eA8H1YrXKY6kzBcI7xuep7n
+         pAjQ==
+X-Gm-Message-State: AB4q+uGt4U4v6OlZNPNhwBQL7AbfyY4sKJKQD7P7FB+2/D7HV6Tm6ciT
+	KyZcFpY3Z2w6BvjeDwCFZ3Bt4dBqoaPS9KuSvj8bu8hlpIloMVz0RmgK
+X-Gm-Gg: AZFdTZetZnyLl4qTPV6R7ZzXiWmJ2XltI4khtciRXfBoyFhrCX8KvG/X6g30wcMpQEm
+	XDlBuIUiQGRkRBylH4fg6yOW/dN7pqBA4p/DSjhQDsztMHl0dc+xDZDQgB9OkvUrXVxEJMp8SYU
+	J/5g3niEemeLQxxyXLdR34aFfaThzULZbQz5VOEtGW2+tEp+PYHbPYLqimbkJo58+ssaBLdfaEE
+	Ze0kYKmGJIwCvPzvPYRQxirqBlutvT3KRe9cKvtWPIRRiSmuZmeb0MiE7EV8h0TLad/Idj+SOHm
+	0Q/taLld7vl0utd1mzUB+zA2Mucf9NruL+MEl/X1aQy3AvxVHHZQHtNOeWs5znGiHiZphIkSolv
+	9xcGkzyVdYF4AgL8kK3D+K4WdzHbujABLC9yRbNhG/lkBu1/VcJ97WX0TBHXBrOnSQZ883sHjBc
+	awVaCyd1LbyL3jDQwfxl+MxNmLRKUfovi3v8aDsSiX/ldssbGA0u9FF4axwLzXwrm8wh+30mvv8
+	raRP76bQiaE4EJSSLLJSBdZdWqDTf3D43/ehZ1J+6+P2pJVqF8XI3pqV2hF82VxOYWlLpYiuSdH
+	EN//wqZVoEude8RCd2QtLMVe8PG47IDJ/8Bs7GICnj2MS2QlRtpsJA==
+X-Received: by 2002:a17:90b:3ecd:b0:3a4:9dd7:296f with SMTP id 98e67ed59e1d1-3b94603328fmr40171a91.40.1797352234919;
+        Tue, 15 Dec 2026 08:30:34 -0800 (PST)
+Received: from localhost.localdomain ([2406:b400:f14:146e:b779:4831:3712:872e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef9b5sm5011082a91.11.2026.12.15.08.30.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:30:34 -0800 (PST)
+From: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+To: Thinh.Nguyen@synopsys.com
+Cc: linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+Subject: [PATCH] usb: dwc3: Move USB2 speed lookup to host layer
+Date: Tue, 15 Dec 2026 22:00:11 +0530
+Message-ID: <20261215163011.271141-1-mahendrareddy0435@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,69 +93,148 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] usb: typec: qcom-pmic-typec: pdphy: send Hard
- Reset as Hard Reset
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
- <dedb194e606ff21520ac596c5c40e8fc29ddcd21.1797346316.git.vladislav.poplavskiy2004@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <dedb194e606ff21520ac596c5c40e8fc29ddcd21.1797346316.git.vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 15/12/2026 15:09, Vladislav Poplavskiy wrote:
-> qcom_pmic_typec_pdphy_pd_transmit_signal() selects frame type 1 for both
-> TCPC_TX_HARD_RESET and TCPC_TX_CABLE_RESET. Frame type 1 is Cable Reset
-> (TX_CONTROL_FRAME_TYPE_CABLE_RESET, defined but unused); Hard Reset is
-> frame type 0, which is also what the downstream qpnp-pdphy driver sends.
+Move the USB2 speed lookup out of the Qualcomm glue drivers and into the DWC3 host layer, avoiding direct access to xHCI HCD internals.
 
-This paragraph just hurts my brain.
-
-"qcom_pmic_typec_pdphy_pd_transmit_signal() is setting 
-TX_CONTROL_FRAME_TYPE(1) aka TX_CONTROL_FRAME_TYPE_CABLE_RESET for both 
-TCPC_TX_HARD_RESET and TCPC_TX_CABLE_RESET.
-
-That beaviour is incorrect only; TCPC_TX_CABLE_RESET should set 
-TX_CONTROL_FRAME_TYPE_CABLE_RESET. The packet type for 
-TCPC_TX_HARD_RESET is 0 therefore don't set any additional bits for 
-TCPC_TX_HARD_RESET."
-
-> Every Hard Reset therefore went out as a Cable Reset, which a source
-> ignores: when SinkWaitCapTimer expired, the sink sent two "Hard Resets",
-> gave up on PD and stayed at 5V. With an Apple 30W adapter on a Xiaomi
-> Pad 6 (PM8150B) the adapter never cycled VBUS before this change (no
-> vbus-change interrupt) and does after it.
-This paragraph is fine.
-
-> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
-> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> ---
->   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 435e07659..07eedf280 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> @@ -199,8 +199,8 @@ qcom_pmic_typec_pdphy_pd_transmit_signal(struct pmic_typec_pdphy *pmic_typec_pdp
->   	else
->   		val |= TX_CONTROL_RETRY_COUNT(3);
->   
-> -	if (type == TCPC_TX_CABLE_RESET || type == TCPC_TX_HARD_RESET)
-> -		val |= TX_CONTROL_FRAME_TYPE(1);
-> +	if (type == TCPC_TX_CABLE_RESET)
-> +		val |= TX_CONTROL_FRAME_TYPE_CABLE_RESET;
->   
->   	ret = regmap_write(pmic_typec_pdphy->regmap,
->   			   pmic_typec_pdphy->base + USB_PDPHY_TX_CONTROL_REG, val);
-
+Signed-off-by: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
 ---
-bod
+ drivers/usb/dwc3/core.h             |  5 +++++
+ drivers/usb/dwc3/dwc3-qcom-legacy.c | 17 ++---------------
+ drivers/usb/dwc3/dwc3-qcom.c        | 20 +-------------------
+ drivers/usb/dwc3/host.c             | 22 ++++++++++++++++++++++
+ 4 files changed, 30 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index 267c922ca11b..1ad2d4c5cb19 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1678,11 +1678,16 @@ static inline void dwc3_pre_run_stop(struct dwc3 *dwc, bool is_on)
+ #if IS_ENABLED(CONFIG_USB_DWC3_HOST) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
+ int dwc3_host_init(struct dwc3 *dwc);
+ void dwc3_host_exit(struct dwc3 *dwc);
++enum usb_device_speed dwc3_host_get_usb2_speed(struct dwc3 *dwc,
++					       unsigned int port_index);
+ #else
+ static inline int dwc3_host_init(struct dwc3 *dwc)
+ { return 0; }
+ static inline void dwc3_host_exit(struct dwc3 *dwc)
+ { }
++static inline enum usb_device_speed
++dwc3_host_get_usb2_speed(struct dwc3 *dwc, unsigned int port_index)
++{ return USB_SPEED_UNKNOWN; }
+ #endif
+ 
+ #if IS_ENABLED(CONFIG_USB_DWC3_GADGET) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
+diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-qcom-legacy.c
+index 189f5447aa78..accb5e394a50 100644
+--- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
++++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
+@@ -20,7 +20,6 @@
+ #include <linux/usb/of.h>
+ #include <linux/reset.h>
+ #include <linux/iopoll.h>
+-#include <linux/usb/hcd.h>
+ #include <linux/usb.h>
+ #include "core.h"
+ 
+@@ -320,23 +319,11 @@ static bool dwc3_qcom_is_host(struct dwc3_qcom *qcom)
+ static enum usb_device_speed dwc3_qcom_read_usb2_speed(struct dwc3_qcom *qcom, int port_index)
+ {
+ 	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
+-	struct usb_device *udev;
+-	struct usb_hcd __maybe_unused *hcd;
+ 
+-	/*
+-	 * FIXME: Fix this layering violation.
+-	 */
+-	hcd = platform_get_drvdata(dwc->xhci);
+-
+-#ifdef CONFIG_USB
+-	udev = usb_hub_find_child(hcd->self.root_hub, port_index + 1);
+-#else
+-	udev = NULL;
+-#endif
+-	if (!udev)
++	if (!dwc)
+ 		return USB_SPEED_UNKNOWN;
+ 
+-	return udev->speed;
++	return dwc3_host_get_usb2_speed(dwc, port_index);
+ }
+ 
+ static void dwc3_qcom_enable_wakeup_irq(int irq, unsigned int polarity)
+diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+index a2608416e04e..ff62ac0a1733 100644
+--- a/drivers/usb/dwc3/dwc3-qcom.c
++++ b/drivers/usb/dwc3/dwc3-qcom.c
+@@ -17,7 +17,6 @@
+ #include <linux/usb/of.h>
+ #include <linux/reset.h>
+ #include <linux/iopoll.h>
+-#include <linux/usb/hcd.h>
+ #include <linux/usb.h>
+ #include "core.h"
+ #include "glue.h"
+@@ -231,24 +230,7 @@ static bool dwc3_qcom_is_host(struct dwc3_qcom *qcom)
+ 
+ static enum usb_device_speed dwc3_qcom_read_usb2_speed(struct dwc3_qcom *qcom, int port_index)
+ {
+-	struct usb_device *udev;
+-	struct usb_hcd __maybe_unused *hcd;
+-	struct dwc3 *dwc = &qcom->dwc;
+-
+-	/*
+-	 * FIXME: Fix this layering violation.
+-	 */
+-	hcd = platform_get_drvdata(dwc->xhci);
+-
+-#ifdef CONFIG_USB
+-	udev = usb_hub_find_child(hcd->self.root_hub, port_index + 1);
+-#else
+-	udev = NULL;
+-#endif
+-	if (!udev)
+-		return USB_SPEED_UNKNOWN;
+-
+-	return udev->speed;
++	return dwc3_host_get_usb2_speed(&qcom->dwc, port_index);
+ }
+ 
+ static void dwc3_qcom_enable_wakeup_irq(int irq, unsigned int polarity)
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index cd1e5204ac3a..dcf326b1125a 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -82,6 +82,28 @@ static const struct xhci_plat_priv dwc3_xhci_plat_quirk = {
+ 	.plat_start = dwc3_xhci_plat_start,
+ };
+ 
++enum usb_device_speed dwc3_host_get_usb2_speed(struct dwc3 *dwc,
++					       unsigned int port_index)
++{
++#ifdef CONFIG_USB
++	struct usb_device *udev;
++	struct usb_hcd *hcd;
++
++	if (!dwc->xhci)
++		return USB_SPEED_UNKNOWN;
++
++	hcd = platform_get_drvdata(dwc->xhci);
++	if (!hcd || !hcd->self.root_hub)
++		return USB_SPEED_UNKNOWN;
++
++	udev = usb_hub_find_child(hcd->self.root_hub, port_index + 1);
++	return udev ? udev->speed : USB_SPEED_UNKNOWN;
++#else
++	return USB_SPEED_UNKNOWN;
++#endif
++}
++EXPORT_SYMBOL_GPL(dwc3_host_get_usb2_speed);
++
+ static void dwc3_host_fill_xhci_irq_res(struct dwc3 *dwc,
+ 					int irq, char *name)
+ {
+-- 
+2.47.3
+
