@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321782;
-	b=Sn3qmcqXsft5OCzHUNA01RE9mgtOUB7WLadxV0pixrMyoEIovKgDTDKLx1saREJCaXJI
-	 QUc4nBD6VH4wU5iSHOuwfH5IlxidiWV+2rIyCJV0gRE4wlXJ1LJ3GKC7pWfOx7MNavDYA
-	 7eEMltOYS7W7pWPmbj4PI2cfhYYvPV03bPdxULRuV1mc5Rj7aQX/TYqlBY7e43eeyUy43
-	 yVDhq9GWuT9YvjLDNd6ZOhsR5Ygw72AY2lZPX6twoMMP6Suh+yYl1OlKEN6b1Gn2/OZd9
-	 YKiMAzE9b0UQoczFLaNh65HYn98sURZhd7n9VbcLeB3JmXGbHoJjRbv39w91YXNvoKA==
+	t=1797322200;
+	b=H9je5xjHUtGESx1jWaNmODwAG5ke/RJuaYB+KMKdkWRXtiO2+GE3kaczhNJ0w/BHRJgb
+	 NXncwe+kkXR1KXfGBdG+FQxEk1pyOP9TJvDLFOR8qc7kDP35xWky8v5/ojb7fEUQ0hPXZ
+	 rUAEQTyRNK/KU6M4VS6mtqIfBw0P5C0XkgMal0JU6jq7+hOPAwdCJiKfPpjD41os8oZad
+	 E095GbhnzsNQg4z/gd3Lj/Lqivvge2Nb9COrFhMUNhA9WE5dlhW7HmiPT5CNADoDDs5+7
+	 5lI+h04nEvw4pgqbdgmdkF8bkSeohohlU78fyQsNaKZ7BsEWby9+y6M702tqnJ76wGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321782;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I9Ih+SBialhFkGixiEC7D2meFeQfWe06lliN/unOGzA=;
-	b=QfPfSs+O8PyALKTtkyMfMAzNBgtN/b5EDihADE6gOXHCFKkh6BOl1/dIogzVBMNiKo0b
-	 GDsVUuqzQAW+IzchTW12+fjl9K1wX2l+rnWIc3liUGKmPTCOkZrn/AjChNoGXjBg7KBik
-	 Pbs8/CPd61/80FTQ8S2QG/jA50JX2JvhZqM1kYOpaVloKH4UFC1dRUBbd/uPYdR1Y2kkb
-	 njtMVgCwS17sa7Ka3N5potTK7tPKGX/MRyG8aU4X4GZDeX3G/YcEAAYsA67bgSscx7gNN
-	 O/TFUrzgYPRiO8/MHfO9DhKIkggxRTdzx9s8NF6ZAynpIs8ck7p4Lf2tI31BfFswHow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322200;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
+	b=sj2LJUQ8+D+OLnE2JRRiekSZ5DBdbzcyUAvSq5/eUXVBeq4GipGvhTnjSPFpPmiNKlPC
+	 Nv2BO3cTCoXW0NA1so+IB5OjaXOieIntkKkiDiklzpbPF+kRnruXpomf8hb3D2Cpj8EAL
+	 OP2OSy9GVklwrFRKL/GNGZ+voleu17v9KkTO0k7KqpYITtfrubdwkCfdNTI2euhnHNedr
+	 ONMvsuk3wbr703xkRBrB8JIVXI1k0OLTOGSnIMOq885UpLQpew/akwlKX3DTOVMrv7zuh
+	 JA8chaeMHaySGHC/PkhwgLD+7+3Eo3OWZgASABZGJfOaQvZaZ8XSa/gpity1A3kFp9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwg4KwCG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB49606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 08:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC35606A691;
+	Tue, 15 Dec 2026 08:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC35606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwg4KwCG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35E8C1F01564;
-	Tue, 15 Dec 2026 08:03:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797321782;
-	bh=I9Ih+SBialhFkGixiEC7D2meFeQfWe06lliN/unOGzA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uwg4KwCGT7HSJWJnfjq/xK2xFSSYuCLDRbRnjymNqU0iSfaabHnfU/lzAtVi42kPV
-	 1cdR6lae4W/Hd1iic+VsNc9YwXa4GxWs3HZ/Rdbd6y2XHmKXwb83C4b2e1rvEjVXMF
-	 JzprI6Tl6mhz1prV6jh2S+CzW+B5mWOdB/y6IKZ9impbKcTRPeXi1Xm7cG2jrunL2d
-	 zcDj4HbGWZZ1y0VN6Cc/6tMYUHH8F2WQWergCHIUEy7RyUl908dhP0pOsxyllT38ab
-	 RWVH2NrLwlTOrYjhYPHysCbG1NppF0j3RYY/IQszqRQPg5c25CgQ7ur5rqXBuCv0M6
-	 +9aSzL6uCu6Ig==
-Message-ID: <sashiko-outbox-270157@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] usb: gadget: configfs: unbind before dropping
- strings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoli Zhang" <26031212468@stu.xidian.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261215074701.2410546-2-26031212468@stu.xidian.edu.cn>
-References: <20261214152141.35250-1-tkdkei@outlook.jp>
- <20261215074701.2410546-1-26031212468@stu.xidian.edu.cn>
- <20261215074701.2410546-2-26031212468@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
+	b=omkLsqE74VEOFGz/pSDKMz5iN/QC2gsLG4IYpL76FiW7aZIcr7QldjsaPPXxya
+	rBqZg8XkvFAQvg/etWpshf+x8n22OYCky2tulnT5oEbagMa3Kk+vO+cxoqUyEEb6
+	ryzqbfvh2r+o/DeZqUzpAyhd/2fUN9cf74ISvO8e94RJg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnzxHE9SBrbMbuNw--.41355S2;
+	Tue, 15 Dec 2026 16:09:41 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in tbstream_dev_make_group()
+Date: Tue, 15 Dec 2026 16:09:39 +0800
+Message-ID: <20261215080939.364044-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214153727.GV210128@black.igk.intel.com>
+References: 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,60 +66,73 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:03:01 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnzxHE9SBrbMbuNw--.41355S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr17Jry7tw4kGr4kXw4DCFg_yoW5CFWfpr
+	W093Wrtr1DXFyvvF48Jw1agr1F9r1Fq3s5Kr15G3WayrZYgryrAF1UK3y0kryrCrn7X3yj
+	yw4UXan5Zr1DAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRW7KfUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gWR4Wsg9cUNRwAA3q
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: gadget: configfs: missing Fixes trailer on syzbot bug-fix
-  commit
---
+Hi Mika,
 
-commit 959dedc08fbe1a5db0b244340ce4f2296e4307d8
-Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+On Mon, Dec 14, 2026 at 16:37:27 +0100, Mika Westerberg wrote:
+> On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
+> > Without sg->lock, tbstream_group_detach_stream() can concurrently detach
+> > and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
+> > is reading sg->stream or dereferencing stream->svc in
+> > service_update_properties() / tb_service_properties_changed(), causing a
+> > use-after-free. Similarly, the misc_register() error path calls
+> > tbstream_dev_detach_stream() before acquiring sg->lock.
+> 
+> tbstream_dev_attach_stream() first takes reference to stream and
+> specifically uses that reference to access it. Even if
+> tbstream_dev_detach_stream() somehow was run in paraller, we still have the
+> reference so I don't see how that would cause use-after-free?
+> 
+> > Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> 
+> Okay but things like this, it would be good if you could actually trigger
+> it, and then verify that your fix actually fixes it, and does not cause
+> unintented side-effects.
 
-> usb: gadget: configfs: unbind before dropping strings
->
-> usb_gstrings_attach() copies the string tables but keeps pointers to stri=
-ng
-> data owned by configfs. Removing a language or configuration string group
-> while the gadget is bound can therefore leave a later USB string-descript=
-or
-> request reading freed memory.
->
-> Keep device and configuration string data in fixed-size storage so an
-> attribute update does not replace a pointer retained by an attached string
-> table. Serialize in-place updates with USB setup, and reset cached string
-> pointers and assigned descriptor IDs during bind cleanup.
->
-> The gadget bind callback can run during dynamic UDC reprobe without holdi=
-ng
-> gi->lock. Protect the configuration, language, string, and function lists
-> with bind_lock so bind callbacks cannot race with configfs list updates.
-> Track active binding separately from udc_name, preserving automatic
-> rebinding after dynamic UDC removal.
-> Unregister an actively bound gadget before removing bind-visible entries,
-> and unregister any remaining driver before gadget_info is released.
->
-> Reported-by: syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D87802e8946bb3ca6c325
-> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Thank you for the review. You are right that once tbstream_get() takes the
+reference, service_update_properties() is safe.
 
-[Severity: Low]
-This fixes a syzbot-reported use-after-free when dropping configfs string
-groups while a gadget is bound, so it should carry a Fixes tag for stable
-tracking:
+Looking closer at the locking and testing this in QEMU (KASAN + LOCKDEP,
+mock tb_xdomain/tb_service against configfs), there is a real but narrow
+race window *before* tbstream_get() takes the reference:
 
-  Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
+- configfs_mkdir() holds subsys->su_mutex across tbstream_dev_make_group(),
+  which adds sdev to sg->dev_list under sg->lock, drops sg->lock, and then
+  calls tbstream_dev_attach_stream(sdev, sg).
+- tbstream_group_detach_stream() acquires and immediately releases
+  su_mutex inside tbstream_group_find() before taking sg->lock.
 
-And optionally for the arbitrary string descriptor drop path:
+If tbstream_group_detach_stream() is preempted right after dropping
+su_mutex and resumes to take sg->lock while tbstream_dev_make_group() is
+in tbstream_dev_attach_stream() (with sg->lock dropped), it can see
+sdev->stream == NULL, drop sg->stream, and free stream before
+tbstream_get() increments stream->kref (or leave sdev attached to the
+removed stream if tbstream_get() ran first).
 
-  Fixes: 15a7cf8caabe ("usb: gadget: configfs: Support arbitrary string des=
-criptors")
+In QEMU:
+- A 10s un-delayed stress run (19,090 mkdir/rmdir cycles and 42,288
+  service register/unregister toggles on 4 vCPUs) did not trigger the race.
+- Artificially widening both sides of that window with msleep() triggered
+  `BUG: KASAN: slab-use-after-free in tbstream_get.part.0+0x1f/0x80`
+  (freed via device_unregister() -> tbstream_put.part.0+0x6f/0xa0), and
+  holding sg->lock across tbstream_dev_attach_stream()/detach eliminated it
+  with 0 LOCKDEP circular-locking warnings.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215074701.2410=
-546-1-26031212468@stu.xidian.edu.cn?part=3D1
+That said, because triggering it in practice requires root configfs mkdir
+to coincide with hot-unplug preemption in the tiny window between
+releasing su_mutex and acquiring sg->lock, the real-world impact appears
+negligible. I'd like to withdraw this patch so I don't add unnecessary
+churn — just wanted to leave the exact trace on the record in case you
+ever want to tighten it later.
+
+Thanks,
+Ziheng
+
