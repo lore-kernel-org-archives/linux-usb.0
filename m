@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296169;
-	b=ICXV6KN0q+48wnO/NArLVUmxLrKsOyUjKtzv5CIlHr4hfxJ48uh417VDHYnWqi+ZGGFN
-	 Zxs62005AJTsreZ6LePq7hxZQ2OGchhEmrZeXGd1aZuCAm7YZZZCq/TEj2zm5ebj+HVpJ
-	 MmUyHOtaUmikfGtNkZHzY+0uqEjCrI2UPIvyDgijIBAMD/5eWD2FxGfDkSKiVKL8X2Mus
-	 lMq7g28RdwO09e0XyH82xg81ADb+XOmZL21D63krtzSnV06JPSNTjue9qMYj7GXpWA+MG
-	 hYNXDouTVB0UCfGKB0a5JPp7QlF6hawfg6AWLAeGv/k4N5MPzVAE0PYOxbV4fGnTbbw==
+	t=1797296276;
+	b=JTPukr6xtUl6sat97l/Ar1Mha09GXy/WNfLd4OvyE6Rhe0+AmeHi1XahFDi0OSp5ivx8
+	 l/S1Y7n7qXsyX+IaVab15EJiVZ7GdM1AvDqs+Q/wsLKmZhgpCTmizmXpE82V6lEUlF8jO
+	 hU0jPVrdoeHsrLDSP+SwPDaeCBg5Yyx2DYzBkhnMXz8vY7YpUtpqeQhf03xQsmZUj4EjU
+	 SHUuyMeGWk4DXfPYpXVvR77J4SqLbttPoTjapRoG+zbWNM22eZd96f1g2LijpajKaQBjq
+	 5vX4hLf8CeL5mLfrbISBcNHkgJz/sXUs5k5XIc30k8gT7YmTSqSRmYjp7snE5FNbnUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
-	 From:To:Cc:Content-Type;
-	bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
-	b=pldWXofyO/wrw+10E9Wf+1D7U+4svI6l+iOnISONn/EDkMjTi+HOl9QuTksBnHmG8s0c
-	 CQl2zOrP6gES/YNhTbtuGYt9Bhh1BONr9t+6ZbtHqqdfdp6BCnw2BsbgylZq4RSdTE9Ht
-	 uAzbhH4SzUud7cY31hJnD1vB3DOD3qkXXR2kQM+ABtids7c53UiLpjpMu4iHB/R1UZUhs
-	 hLq8wppcPqXZs+Tgod67pWMKavKeX1Ke5/dN12BUnHdH06izz/RyM/srEh/A/Jq+oucyS
-	 BCBzTDTDNSRM9nVkel0zUUYTjMmxGWGMC7zsp0NDWTLcmK00tcCkM9hrslz0FoXlZCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296276;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
+	b=CjXeq7XKi2m34qA0hnIN4JgL+0j1mSEnxTI6qq8FviijxyPgSgPwjz4Y1npQKxYCgifV
+	 148a88fIIWcLYb/w7dzW8g/Syj0uEps4DJGa2Fqj69Cd6q7HG8rZbd66RU8USOOHSmpXY
+	 SujbBb/R8ReP/OQi4Pb3V4lMUePvWfgBPKupqYU5ip29EzLzsUEEGdNwse06h7BTJhBk3
+	 BafcMPIkeDE/gcDsA+FausQ/xbwYQEYbBY1B1ZzrB0IzFw7c2+h+Fw+pkXfb/oPREHRbP
+	 cdQPaEwr+6Un5Qg7pMeRM2EK/BgmqIPCNBB27ptiv5OOPiixMZes+1nc7XuWIxPd/KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQ9PFPdK;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D57F606A321
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 00:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D57F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D3F606A31D;
+	Tue, 15 Dec 2026 00:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQ9PFPdK
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so197933a91.0
-        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 16:56:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797296168; x=1797900968; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
-        b=kQ9PFPdKLhLFvnGXfmuYWTkaNlWr5ssmPuVOTxOzUWbB38LtdtXZV23GO7ZJ2UKvh1
-         19F3TCetMEvblsSldeJPXDOZ7j37dcPC7G8Q2s+ctk8+yYbhIMXsBveG359F0PydoA/2
-         Iuv22xiFpPFgkS0HuGqOIo5U2lqsE2MoVuSDmmG9wagJfOSguYEwYtfcYJn7gwRbMybf
-         7EUwrVBersYP6Y2uRk8RoKgnMbIHGjLWseBfcy0CF1sJZnsyW60AxQ0paJ/BIEkG7PhN
-         MEdwzVH7b/cxIMrNV4WXsxNcM806hoJZlyjXQKSmZJGEp28QGkd66cRAZDvMSMT7y+C6
-         wo4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296168; x=1797900968;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+vNdLGs+cSP1gcoALuZhpqC5rhErw0yxXeBz7mrmwec=;
-        b=qLo37svBJHTrVEujmNyeM5EzDtCXyG9FBiKLap1AiR0HIN+UHn4h88eQwYByx5Xet/
-         ZbKtvbAF53Gi+T2t2JEQRwX641iS+gmK15r+UVnne6aA0gDCo6ss8UfkHEKrYG7BCZlb
-         6OqJckH8PMJWvvOKz2hcIgaZJB0swOl1gOK1Sk+xgPJg0vU0LCW22/9bL0vax5wHodg7
-         zFHgm4Wb8nMlQdovGENv+xuUncdDXeAfSif1zdaDROvNHkKXIPMfgVkKgcQh3tawkXhM
-         3KojEX615Up+z3QYrpMZ1syj30euKFFY8r1s8nMeyBpihreGofBN/fhDjMbPR5EBMkFl
-         oAkA==
-X-Forwarded-Encrypted: i=1; AL+hErG9KeNr5SSNguJEgVFD4h9tkVt4XCUAG3+cQRkCJAfQawtx8cVbKkWyh9/nt/ce5rA27rmkY6gSlcw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEwV2j2HpotGU38ZyMr7kcBcieHVjhzvBLet89B/Q7/Pjdnmjq
-	jRq/ZbkRj4oOoR+M6xlNJ0g0VADwlxvRcgwz3RWd2KcPHRprlNidnIwDzUymwTYEz+JHrABb1eU
-	kPif8OiBih20P4znaLg==
-X-Received: from pjbbx9.prod.google.com ([2002:a17:90a:f489:b0:3b5:2f80:73c9])
- (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:524f:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3b8e9ff54a0mr6592349a91.34.1797296167803;
- Mon, 14 Dec 2026 16:56:07 -0800 (PST)
-Date: Tue, 15 Dec 2026 00:55:57 +0000
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jpJYk2SvwzMllw;
+	Tue, 15 Dec 2026 01:57:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797296266;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
+	b=U6FfdmBYPhDoGs0c44bMDBH5KLe033WpJiqW8UuRsTiQ1mlP2rB2LhWAMN6N6DrVN1nbcc
+	qh5oGZgiyIVmvrD6pv7ZoDWhcYY7mMDE2qfKnfpS/Z71bygCGx3zhmx6U6zCWghkpASkRf
+	HtiH/TeG7uPCTZVPmiju67zXw1y5dLpPsnuQWh8Vy5epO7oCKnfepmUHNxWV9ucJEheO47
+	WhDE6WMQu8XdQuz2GXi7tAAN66NMmytql6YlZ54Z6NSeY9/Jdkjm6Iuts/M0joGOTRaL0F
+	4Zc+o2EFVSWr07F88KpMss1jbfeQT9L3mTTuD1ZiEDCSIX1aP8nJsfXDTmImfw==
+Message-ID: <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
+Date: Tue, 15 Dec 2026 01:57:02 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,186 +61,138 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6627; i=rdbabiera@google.com;
- h=from:subject; bh=flB22Gg9oYsBGNm1SQB8SK9rGCCGmMgIRKRLf4PHsyo=;
- b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLIVJsi8sDj8IfheaVKY/exPqeYa24W8OCw3b99xtvRfz
- HehO2/ZOkpZGMS4GGTFFFm4Sy5Jnwrf68BhVbwAZg4rE8gQBi5OAZjIo3qGf/ZrlTV2pz45YZAr
- O2tJQeU+kzMF9/LiREXvd90peePwbAXD/wrFCevXqPzYlX0pgOnbupyutVE7Ej+tUWj0uiz6q+d 0FzcA
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215005556.1027675-2-rdbabiera@google.com>
-Subject: [PATCH] usb: typec: tcpm: stop VDM state machine and skip CC updates
- on detach
-From: RD Babiera <rdbabiera@google.com>
-To: badhri@google.com, heikki.krogerus@linux.intel.com, 
-	gregkh@linuxfoundation.org
-Cc: kyletso@google.com, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Marek Vasut <marek.vasut@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
+ Gen5 DWC3 xHCI USB controller
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+ <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+ <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+Content-Language: en-US
+In-Reply-To: <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 252ec934662d955bd46
+X-MBO-RS-META: 4qsnhx4qzi1xfod7ow1is5hkgkyd383t
 
-When a Source initiates a Structured VDM in VDM_STATE_READY, it
-transitions to VDM_STATE_SEND_MESSAGE and arms vdm_state_machine_timer.
-Similarly, when a partner responds BUSY, tcpm_handle_vdm_request()
-transitions to VDM_STATE_WAIT_RSP_BUSY and arms vdm_state_machine_timer.
+On 12/14/26 9:25 AM, Geert Uytterhoeven wrote:
 
-If the port detaches before that timer expires, tcpm_reset_port() clears
-port->attached, port->pd_capable, and port->vdm_sm_running, and
-SRC_UNATTACHED / SNK_UNATTACHED subsequently restarts DRP toggling.
-However, tcpm_reset_port() does not cancel vdm_state_machine_timer, does
-not reset port->vdm_state or queued VDM fields, and leaves
-port->pwr_role set to TYPEC_SOURCE.
+Hello Geert,
 
-When the stale timer later fires in TOGGLING, VDM_STATE_SEND_MESSAGE
-transmits on the disconnected port without checking port->attached,
-fails into VDM_STATE_ERR_SEND, and calls tcpm_ams_finish() (and
-VDM_STATE_WAIT_RSP_BUSY calls tcpm_ams_finish() directly). Because
-port->pwr_role is still TYPEC_SOURCE and port->pd_capable is false,
-tcpm_ams_finish() calls tcpm_set_cc(port, tcpm_rp_cc(port)), overwriting
-TCPC_ROLE_CTRL with static Rp and clearing DRP while TCPM remains in
-TOGGLING. The port can no longer detect source-only USB-C chargers until
-an Rd-presenting partner attaches or the system reboots.
+> On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
+>> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+>>>> +  clocks:
+>>>> +    maxItems: 1
+>>>
+>>> According to the documentation, there are four clock inputs: two bus
+>>> clocks (which are always-on, so can be ignored?), the programmable
+>>> USB suspend clock, and the external reference clock input.
+>>>
+>>> Missing clock-names: "usbssp" and "usbrefclk"?
+>>
+>> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests
+>> [bus_early, ref, suspend] , but SCMI does not provide any of those
+> 
+> DWC3 on R-Car X5H has separate AXI and APB bus clocks.
+> OK, so "ref" and "suspend" for the other two.
+> 
+>> clocks, it provides the abstract SCMI clock 336..339, one for each
+>> controller instance.
+> 
+> SCMI is not hardware description, and those abstract clocks don't even
+> map to the real bus and suspend clocks inside the firmware, so Linux
+> will happily disable the suspend clock as it seems unused...
 
-Similarly, neither _tcpm_pd_hard_reset() nor HARD_RESET_START cancels
-vdm_state_machine_timer or resets VDM state. An incoming Hard Reset
-transitions port->state to HARD_RESET_START in event_work before
-state_machine runs, so an already-queued vdm_state_machine work item can
-still execute ahead of HARD_RESET_START on port->wq, or a pending VDM
-timer can fire during Hard Reset recovery and clobber port->ams or CC
-while PD communication is disabled.
+I know, and ... that leads me to a follow up question, do we want to 
+retain the plain SCMI support (with single clock) or support only the 
+remap (with four clocks)? I think the later is better?
 
-Add tcpm_reset_vdm_state_machine() to cancel vdm_state_machine_timer and
-clear VDM state in tcpm_reset_port(), _tcpm_pd_hard_reset(), and
-HARD_RESET_START. Lift the tcpm_can_send_vdm(port->state) check alongside
-port->attached to the top of vdm_run_state_machine() and after
-tcpm_pd_transmit() reacquires port->lock (preserving VDM_STATE_DONE), and
-skip source CC updates in tcpm_ams_finish() when port->attached is false.
+>> With the remap driver now in place, I think I can send a follow up
+>> update to this binding document which models four clocks ?
+> 
+> Yes please!
+> 
+>>>> +  power-domains:
+>>>> +    maxItems: 1
+>>>
+>>> There are actually 4 power domains (one for each interface?).
+>>>
+>>> Missing power-domain-names.
+>>
+>> Does this make sense even for bindings which model one power domain ?
+> 
+> No.
+> 
+> Oh, IC... there are four instances, not one instance with four interfaces?
 
-Fixes: 0908c5aca31e ("usb: typec: tcpm: AMS and Collision Avoidance")
-Fixes: f1fbd950b59b ("usb: typec: tcpm: Fix wrong handling for Not_Supported in VDM AMS")
-Cc: stable@vger.kernel.org
-Signed-off-by: RD Babiera <rdbabiera@google.com>
-Reviewed-by: Badhri Jagan Sridharan <badhri@google.com>
----
- drivers/usb/typec/tcpm/tcpm.c | 59 +++++++++++++++++++++--------------
- 1 file changed, 36 insertions(+), 23 deletions(-)
+That is correct, there are literally four independent controllers in the 
+SoC . See R19UH0244EJ0072 Rev.0.72 , 94.1.2 Block Diagram , page 3024 ; 
+and Table 94.4 USB Base Address , page 3026 .
 
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index d839695f6f34..9bac681eb34a 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -1122,13 +1122,15 @@ static void tcpm_ams_finish(struct tcpm_port *port)
- {
- 	tcpm_log(port, "AMS %s finished", tcpm_ams_str[port->ams]);
- 
--	if (port->pd_capable && port->pwr_role == TYPEC_SOURCE) {
--		if (port->negotiated_rev >= PD_REV30)
--			tcpm_set_cc(port, SINK_TX_OK);
--		else
--			tcpm_set_cc(port, SINK_TX_NG);
--	} else if (port->pwr_role == TYPEC_SOURCE) {
--		tcpm_set_cc(port, tcpm_rp_cc(port));
-+	if (port->attached && port->pwr_role == TYPEC_SOURCE) {
-+		if (port->pd_capable) {
-+			if (port->negotiated_rev >= PD_REV30)
-+				tcpm_set_cc(port, SINK_TX_OK);
-+			else
-+				tcpm_set_cc(port, SINK_TX_NG);
-+		} else {
-+			tcpm_set_cc(port, tcpm_rp_cc(port));
-+		}
- 	}
- 
- 	port->in_ams = false;
-@@ -1763,6 +1765,17 @@ static void mod_vdm_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
- 	}
- }
- 
-+static void tcpm_reset_vdm_state_machine(struct tcpm_port *port)
-+{
-+	hrtimer_cancel(&port->vdm_state_machine_timer);
-+	port->vdm_state = VDM_STATE_DONE;
-+	port->vdm_retries = 0;
-+	port->vdo_data[0] = 0;
-+	port->vdo_count = 0;
-+	port->vdo_retry = 0;
-+	port->vdm_sm_running = false;
-+}
-+
- static void mod_enable_frs_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
- {
- 	if (delay_ms) {
-@@ -2981,23 +2994,15 @@ static void vdm_run_state_machine(struct tcpm_port *port)
- 	u32 vdo_hdr = port->vdo_data[0];
- 	u32 response[8] = { };
- 
-+	/* Only run VDM state machine if attached and in a VDM-eligible state */
-+	if (!port->attached || !tcpm_can_send_vdm(port->state)) {
-+		if (port->vdm_state > VDM_STATE_DONE)
-+			port->vdm_state = VDM_STATE_ERR_BUSY;
-+		return;
-+	}
-+
- 	switch (port->vdm_state) {
- 	case VDM_STATE_READY:
--		/* Only transmit VDM if attached */
--		if (!port->attached) {
--			port->vdm_state = VDM_STATE_ERR_BUSY;
--			break;
--		}
--
--		/*
--		 * if there's traffic or we're not in PDO ready state don't send
--		 * a VDM.
--		 */
--		if (!tcpm_can_send_vdm(port->state)) {
--			port->vdm_sm_running = false;
--			break;
--		}
--
- 		/* TODO: AMS operation for Unstructured VDM */
- 		if (PD_VDO_SVDM(vdo_hdr) && PD_VDO_CMDT(vdo_hdr) == CMDT_INIT) {
- 			switch (PD_VDO_CMD(vdo_hdr)) {
-@@ -3137,6 +3142,12 @@ static void vdm_run_state_machine(struct tcpm_port *port)
- 		for (i = 0; i < port->vdo_count; i++)
- 			msg.payload[i] = cpu_to_le32(port->vdo_data[i]);
- 		res = tcpm_pd_transmit(port, port->tx_sop_type, &msg);
-+		if (!port->attached || !tcpm_can_send_vdm(port->state) ||
-+		    port->vdm_state != VDM_STATE_SEND_MESSAGE) {
-+			if (port->vdm_state == VDM_STATE_SEND_MESSAGE)
-+				port->vdm_state = VDM_STATE_ERR_BUSY;
-+			break;
-+		}
- 		if (res < 0) {
- 			port->vdm_state = VDM_STATE_ERR_SEND;
- 		} else {
-@@ -5190,7 +5201,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
- 	tcpm_enable_auto_vbus_discharge(port, false);
- 	port->in_ams = false;
- 	port->ams = NONE_AMS;
--	port->vdm_sm_running = false;
-+	tcpm_reset_vdm_state_machine(port);
- 	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
- 	mod_vdm_discovery_cancel_delayed_work(port);
- 	tcpm_unregister_altmodes(port);
-@@ -6118,6 +6129,7 @@ static void run_state_machine(struct tcpm_port *port)
- 			port->tcpc->enable_frs(port->tcpc, false);
- 		port->hard_reset_count++;
- 		port->tcpc->set_pd_rx(port->tcpc, false);
-+		tcpm_reset_vdm_state_machine(port);
- 		tcpm_unregister_altmodes(port);
- 		port->nr_sink_caps = 0;
- 		tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
-@@ -7115,6 +7127,7 @@ static void _tcpm_pd_hard_reset(struct tcpm_port *port)
- 		break;
- 	}
- 
-+	tcpm_reset_vdm_state_machine(port);
- 	if (port->ams != NONE_AMS)
- 		port->ams = NONE_AMS;
- 	if (port->hard_reset_count < PD_N_HARD_RESET_COUNT)
+>>>> +  resets:
+>>>> +    maxItems: 1
+>>>
+>>> There are actually 4 resets (one for each interface?).
+>>>
+>>> Missing reset-names.
+>>
+>> Does this make sense even for bindings which model one reset ?
+> 
+> No.
+> 
+> Oh,IC...  there are four instances, not one instance with four interfaces?
 
-base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
+Correct.
+
+>>>> +examples:
+>>>> +  - |
+>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>> +
+>>>> +    usb@c8800000 {
+>>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>>>> +        reg-names = "dwc3", "glue";
+>>>> +        clocks = <&scmi_clk 336>;
+>>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>>>> +        phy-names = "usb2-phy", "usb3-phy";
+>>>> +        power-domains = <&scmi_devpd 16>;
+>>>> +        resets = <&scmi_reset 336>;
+>>>
+>>> The SCMI clocks, power-domains, and resets do not match the hardware.
+>>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+>>> clock :-(
+>>
+>> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+> 
+> Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
+> r8a78000: Add MP-PHY clocks" sent by PM).
+
+It seems we might have a problem with the remap driver though. In case 
+of the remap driver, the module clock gating is handled in the power 
+domain, while in the aforementioned example case, the module clock 
+gating is handled in the clocks. The dwc3 driver requires the module 
+clock to be ungated early in probe, which it achieves by enabling the 
+clocks in its probe function ; but with clocks ungated via power domain, 
+I think the driver needs to be patched to force-enable the power domain 
+early on too ? Is there some mechanism to achieve this (we cannot enable 
+and use runtime PM since not all of the components used in runtime 
+resume are initialized yet) ?
+
+Thank you for your help !
+
+[...]
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Best regards,
+Marek Vasut
