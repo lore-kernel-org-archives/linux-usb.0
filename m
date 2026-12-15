@@ -1,54 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316907;
-	b=IRjG+hS+YFSiyI1v09AUlW4IWuzjqyOnJEa/Ti7IpMMQcGXszfejNEomR/jdnKkeHpH/
-	 /TU9nGs6SRhtUydU6KtVOqKNeTNKMCJ5DR7ond29yvytXjnancOotBS+96j4T4vp24JYt
-	 dvNu5XmLRWt5GpI15yECE69Qeccwr9RdLqUwS4veUATpbuK7Gxov0a2c1hh/53WsriZtN
-	 zqPVmWB1RP8VS4FNE/1GGPA/wzfHqHPVNVrc4kdJ2dsHFLrjy3IPg56Ar44X3Ljr3i2tK
-	 6YASHYeTnjQZagJU45XIli8RURsqHTnsuxTH37UybdfxU+sGlWLky8TCYBtheLwcE4g==
+	t=1797317793;
+	b=JFzDXmm6hnbSBRTMyVuy0G2jBnDHGUSgWGeiPinq0u7CMfPGpLWc9kwQXgtwoJxVjNRM
+	 CBhyZcdbvBPBcxFtjjjdD5590T/hiMMY5P92AelxOeRCB5kYKFI4H4qQmLyt07+6740fZ
+	 woY6R+KenALJa22zTr8FQvM1mVANWVBNNRyzUN5y4yA5KWdODfgoMTnFygpAAlQraOiS9
+	 XlplZg+0aSkgsobc1Ax4XM6P4IMQAQfFe8Zo2CCdR4xzwOJSkdqD2xs+e51uTcLZ4Sa7j
+	 I+hj1et7b/Mpt8MZttpP86KaxmvDGNE9ePP6CXmi8DKv3nG4EC//ayZA3JcVO2KxjpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317793;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+nNSZc2O4hTh+ZYNnGH38QJPvoXx2irVF6dQU4LKbVQ=;
-	b=sQR9LGc8KTWJNzUKnLuD+HJOKQZ2i3RQ3q1uzxtLT2U0PcB15/Zj/k1FcBKXU1Mie5FI
-	 tBiheErLseo55hqNtIDQnr3GvPXBQY2hKMTMsdMSdoixpS2M3mwGsMlIIdqw0cchDvemJ
-	 1UJT8yVxp7GwHg40fniNTcmG+NcoWtSMNqwHOgcZBK49hU1VtkdE2oS3tn0d/2DUmZQAn
-	 dS4Y1kE1qi/5PxVfmZwvflr31pR6IUkiPYNEFjXkYUfsstV+D3L+UJRZwTLx1GVoMaChh
-	 EXC/rnFepPmejBnkqW0DO4nVCdM87A7XefFWbw133F4bZMICK7DJ1yvqLVY/Zw9Smsw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=yECBi3/nNuIQG2nauoFb+mOIDJnbEN6oc6cBDY638vw=;
+	b=toN/K7NQMM3StOkwgJF+XXWEjaHoCPTmUU7glA17q7qBeSik5bR4QyF51Tml4FNfIhFG
+	 PrBMrwmf2P67LXujAZ6I/p7XBWZflvYRzx8ige3wRih8aUmOGDoTzza7UdeMX3vDSS2m7
+	 qIYdIEyllMth7K+HM/cPRk2BxK2e5SrKdEcjHv2taKnDWVwe4csyMDfzNUH/QZJMOHBkc
+	 3R6VfOAlahCkBZ+S8Nox/4bqTaPoRGIJf9fPEu+/OhGHSqxnR/jUrTZhxp5NhnndCVOOV
+	 mZQgn6A9WGVl7ISOmwM4D6u370iWSLAgnUkd2Tv6n0GrExO8x/5cmqcywNeB4ZryNmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/WCD2+I";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQjPq2U0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8B0606A331;
-	Tue, 15 Dec 2026 06:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41828606A31D;
+	Tue, 15 Dec 2026 06:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/WCD2+I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5502A1F00936;
-	Tue, 15 Dec 2026 06:41:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQjPq2U0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1F41F00936;
+	Tue, 15 Dec 2026 06:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797316906;
-	bh=+nNSZc2O4hTh+ZYNnGH38QJPvoXx2irVF6dQU4LKbVQ=;
+	s=korg; t=1797317792;
+	bh=yECBi3/nNuIQG2nauoFb+mOIDJnbEN6oc6cBDY638vw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k/WCD2+Iov5DzBJsHeeBxhYoqlZrAuiFiv5tkREjcYmz8LZKR6obGLdlDfMvqoKUZ
-	 dEOqRJ742sxcnPyRlbT/UD1vps80md9PaUg12YUnEVuNQWWDBuFyvYevTTF8UB9CfR
-	 7thzYIFp4t/q/G0QDi0wpIQId7gjuypeS7i8eHRA=
-Date: Tue, 15 Dec 2026 07:41:32 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Jiri Kosina <jikos@kernel.org>
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org, pgriffais@valvesoftware.com
-Subject: Re: [PATCH v3 8/9] USB: core: quirks: Add RESET_RESUME quirk for MSI
- Claw
-Message-ID: <2026121517-flatbed-squash-22c1@gregkh>
-References: <20261211030844.1379480-1-derekjohn.clark@gmail.com>
- <20261211030844.1379480-9-derekjohn.clark@gmail.com>
- <r51s51q6-7691-sr98-4173-84n4p40o14q5@xreary.bet>
+	b=rQjPq2U0EgLLRhYF5A8gjvs59uovbbFWfpj2GXuklnx3ThzIHYOEtDUfyi8+y4iS0
+	 DtrOid+YJEmPhGs8hnKXN7giddRUeXy8jHIFlA/VBSpLP6TIzzuv7MjTRwbcHerC0w
+	 y61/s8Dx5FlWmTAVUCtmvC+TDnPsqxTajNl10+7U=
+Date: Tue, 15 Dec 2026 07:55:32 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Subject: Re: [PATCH v4] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <2026121524-zebra-bullfight-70ba@gregkh>
+References: <81a4efa20537f9e134a82d4664acdca73528b8bb.1797296827.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,31 +75,36 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <r51s51q6-7691-sr98-4173-84n4p40o14q5@xreary.bet>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <81a4efa20537f9e134a82d4664acdca73528b8bb.1797296827.git.Thinh.Nguyen@synopsys.com>
 
-On Mon, Dec 14, 2026 at 09:36:41PM +0100, Jiri Kosina wrote:
-> On Thu, 10 Dec 2026, Derek J. Clark wrote:
+On Tue, Dec 15, 2026 at 01:11:14AM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit, skip_phy_init and
+> gsbuscfg0_reqinfo.
 > 
-> > The Claw does not come back after a system resume and rebinding the HID
-> > driver does not recover it. Resetting the usb_device does, so add
-> > USB_QUIRK_RESET_RESUME for the four product IDs.
-> > 
-> > The quirk is device-wide. In xinput mode xpad holds a vendor-specific
-> > interface with no reset_resume, so the core unbinds and rebinds it on
-> > each resume and runtime suspend is refused.
-> > 
-> > Tested on a Claw A8 with usbcore.quirks=0db0:1902:b before the entry
-> > went into the table.
-> > 
-> > Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
 > 
-> Greg,
-> 
-> can you please Ack this one so that I can take it with the rest of the 
-> series via HID tree?
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: André Draszik <andre.draszik@linaro.org>
+> Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>  Changes in v4:
+>  - Rebase on Greg's latest usb-testing branch
+>  - Remove DWC3_DEFAULT_PROPERTIES from the new stm32mp25 glue in
+>    dwc3-generic-plat, which was merged after v3 and broke the build
+>  - Mention skip_phy_init in the commit message
+>  - Collect tags
+>  - Link to v3: https://lore.kernel.org/linux-usb/a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com/
 
-It's already in the USB tree, so sure, take it again :)
-
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Yeah, that worked!
