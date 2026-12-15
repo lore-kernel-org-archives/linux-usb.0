@@ -1,60 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320865;
-	b=0/5OtZ1j5LZSNYOX606cfHGOwyp9tU/I7iFbVYK2xJrtLH80GqNGFGgQTunf3RxHfaWP
-	 /Tuu46inrLCeRgkT4eWzKs17lXnvYeM2f+A1shrRJxg4iKlxaRcLHgdQK6Fz5FxFVDSn+
-	 DPRCNkZZTFexhSGNplcHUKq4fENEqezRzagJW9bTSazoV7bTEEB3Tvw7/vWsZePWshphw
-	 Xh2PzAjt5k08n1PkJ6IR2eimLaUcKQuR83Fip9sjNNW+1O2jxeHM4h7V6FudA4DqebRdb
-	 //j8f9TQ3L2SPdCGmqA7TSkUoNtk0aQhQVhTnqQhufe9h5SWsS6h5sTswvPYNg+bTuA==
+	t=1797321012;
+	b=bVUaADNbtEHEdTNXzGYAZzM6LCdMWFSRgZr0mAm3oBAaQKpkwKH2cZDYPk0a/mfVXQWE
+	 LBhGNKS0U+lbh/coOJt5uMonD6a1IfDDTMpV7AMmAotMEqtNxnlWWldGGIX0Vt8gen+/y
+	 WQN9ef4FB3uGc76qyYgbF6yWQ0uOeSxHncrf4bWq3MJiH6nF+Lm949ziSpGAaA4GQGxER
+	 Asy4QzotYW4u8DDd/BbjVN02hF1x5W8XskeQYnfcJ+DQY+kLlowdLe6fHVjz6R3gIR+Yq
+	 cK6PKZYb8n+rbYtpvG2N/edQw0zCLsqS0PL5clKntqontO8y+lSm1qTbBJzbunXCc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320865;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vEslthl+xhxv2lSx7M4/wav1IOkGe6VzvrkqEY0a4i4=;
-	b=jtHqEcZAtASAVfFQrQuQ66rTnbMxw/zO242VYb0ijYVol+0K4UCLXonKcjva9HVvdanB
-	 AHb/eDyqFBGgIQlzbNqTEsKprwIFN+hdf/uZJZoLzszm1S0fI0PjrkcRi1dwwCjOrbsmX
-	 M5xkv6nU/P8TlVxJcOSHLs6noR4OHfhP2FE6CHKfq3ibPyMrDEkJuYwY059iUCMmGhEg7
-	 7HyGlyQ5vF407hkK72KoeF0BNkZTe8o+sm9YniIQlA3zsWrrv3FEg7jLZxu9U/R55uMBB
-	 tnWPs3vmUmxRyCeclwkJP3T3YOIZis9As4QmFt5NptVWQlrUKK6h2Qi6wRI+m4Q2jrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321012;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bU7RCHMA+smlRObWtcrDOjk2pD8+t+1+TewvYQAQGpY=;
+	b=kjIx4wTPX7FPHE51Ah9UqoT2KiStUHs903OKYWnfg1qE+Hacak5imWfQZr/5ixgSed/J
+	 H1ajUQR4lEIB2rABAFBDn9pB/Z5v0D+kZwSk7o7QmC6UOSytHQdoYF601hbCYLRiKxKTl
+	 0P1HsDX1M6XRM9SA2euLcZouGGSeHtR7zj7yEY/y/Nx/KXtB3Cmg9blZcq0tEGlYMJsVo
+	 j2ALQ5SpOOXgV8nMBlEZT5eHqH75L4bVwkZ2xOtXsfnPKnnr/Mj3t5uuGip9ZkKZ3iFD+
+	 u1qPHh3vU2WQhlgOqChi32I4NTs7CsA8TVtzPFHYn08h/kaQohwLbJSQ2Q+pfkLlJ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B3FA606A326;
-	Tue, 15 Dec 2026 07:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3FA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bHqyJ8Zz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1lWoCJp;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B23D606A322
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 07:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B23D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bHqyJ8Zz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1lWoCJp
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF6nEK81748469
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 07:50:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=bU7RCHMA+smlRObWtcrDOj
+	k2pD8+t+1+TewvYQAQGpY=; b=bHqyJ8Zz/s9lKas6k1WMockg36/9X4/Rug2wUG
+	zg+WQ7O+dGC+//MAMVzve7CWH1wPVcgirJSKdeSb0ChKRjVakmLFx15dhcj0UW10
+	xELRk6gwN9ojwsjrjv4z3b75sSv26dwGuQnZJTV3pUH+Sg4lfjbFy/GyrmC88tdr
+	GKLR1TP9bUoo7JlkbHtVOWK9/ueZW7zDGLKwfmI4J7RDjOeDcKlumQeHeIAvOC2d
+	NunPKFXqarXlR3OWRKOqAiLTMVBG22F81VNwrI6EL1PvQ0VCK2klORIRnQPuMcAs
+	pK2+f0Dv68cob5wLKXhzU1En7LkAlH+Ue8R+f8o91WDOPbiQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma0769-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 07:50:10 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dbf67a45dso5146151cf.2
+        for <linux-usb@vger.kernel.org>; Mon, 14 Dec 2026 23:50:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=vEslthl+xhxv2lSx7M4/wav1IOkGe6Vzvr
-	kqEY0a4i4=; b=Ktk2YKSST2sZIztmB+nofVSZtR4al8ST+Hfz0BvWQcdOjqwIEu
-	2KDL3S4wxDZbIG2ct3pj+6rCpliw9FAY9yBRY63on2G02icCLGJ4r7/PBtHfmfIL
-	6pCf1UzYdWxrvCkoejCBsk61ctsl4/hUcdSnFo9yadjqY/Mfu+Lc6uHks=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2408:8670:ae1:0:54eb:1022:4e6f:51d4])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGKpB48CBrpSJMAA--.58644S4;
-	Tue, 15 Dec 2026 15:47:37 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: gregkh@linuxfoundation.org
-Cc: nkapron@google.com,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com,
-	vineet789thakran@gmail.com,
-	tkdkei@outlook.jp,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH v3 2/2] usb: gadget: uvc: resolve linked string IDs at bind time
-Date: Tue, 15 Dec 2026 15:47:01 +0800
-Message-Id: <20261215074701.2410546-3-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215074701.2410546-1-26031212468@stu.xidian.edu.cn>
-References: <20261214152141.35250-1-tkdkei@outlook.jp>
- <20261215074701.2410546-1-26031212468@stu.xidian.edu.cn>
+        d=oss.qualcomm.com; s=google; t=1797321010; x=1797925810; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bU7RCHMA+smlRObWtcrDOjk2pD8+t+1+TewvYQAQGpY=;
+        b=Y1lWoCJpflas5h84Yep9j9/8bzxx2a9LAYfoiWPvwJo7Z8wnRWtszxfC7c5zave3E9
+         b03/BJ+VbV6awPXMlbmlBmPw6SpJQjDSfqwFc2YXCcbA/Wn06M52Bjaa7vbL5cUezyfd
+         qpdppgkobKjVhX0g/9M2t6BeMd7P/2t+QLX5/OZgNVYcwnNos8Cb7jeu9+MqUYomyDmB
+         WXg9gI1piHRxGpPuNsYH5X1KSBHEeobofWD5vOwHGH4cruXoQeCS7/QmAavZdw5Uxb6g
+         voseLIVlG0xNgGPsATdky7Fs3UkQtL0EFtHp1xa+RqgP8frrRMlaGElC3CuU24y2+vdL
+         1nUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321010; x=1797925810;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=bU7RCHMA+smlRObWtcrDOjk2pD8+t+1+TewvYQAQGpY=;
+        b=l+iKwNthsNlZta8jGzKJTqGVn/YTkIuLz3CV7yFewgTcB+wJYrGoCk3Wb9k50J+G1j
+         3ktIigsb/N9eWPsT2/y21YpWHIjp6juNexKPkgrBgAGeD/hFE7dw3y2sdLfyXhnj/2l5
+         6ksAkBareD69jaMYZMfyx0Gs3fwUAAY1GZpZSwBwyxcGWqsT4eteoHT7reyUjuXNJZ/c
+         eNmPp9WSdkTI0TXo7Bd+crW7vkAIHMwO4z1ccRo9jB220XcFNBvqeeva0puxN57X/FVY
+         dX7bitRMNGWBevxD+CsA5CmJklEuzh0x6zEklvd3GufDwfgAf9xK+2En4RCXS+e+Gvbg
+         UBbg==
+X-Forwarded-Encrypted: i=1; AL+hErHcy8qoyiJpZ7M3pCq0X/uXif+/81al8onxWF+9puZLa82ZVWG7HVhw4lhUkX65//3DcEfd8ySPJH0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/V3Zdnx4SYy+Ies5HXYqQrLQCTaxTUeAhHOw6/wfCMV5KAheA5
+	vOPN7XTN67zrV1ObzLwrhNFv/XzOKj7flrlXlUqBvcpPJufYKHm7XwL1+ec/TpX90VA7/kwF7nR
+	qF/0i5NRitNbQLw/cs2lv73PCIeblX3abzFHJmf86eGJAd5ucKMe3rd+eGrlxFHk=
+X-Gm-Gg: AZFdTZf0w9XZ+O0p9VEjUBKeKmcEdrOjZehgmnoRaWF4Yxk0mBVeu16o2K6Fas3ZvCi
+	lbQmtzqoDqNS903ITCRVQBEd3loab4zUkaZwXj2mFDKU/GbASP8xtTtChDgDXe2pdtNvCQ8aTSo
+	bx0MliOXTzosKHb4OnTUHAoPRj8Cu6X7LHumvK9gzlCye1gkY6KXBmyRoHCxAihWrWq3zdxD2Va
+	FcrdqSTWtd6KNEraTHBw27sk1c+j0vQJtcDzsB3McHATl4fJzMuBAmU9zs8yM++3NvdO9RyooDJ
+	wJqx6lw3oQiODRmeKaI4Fpfn1iI434vXyyRoJ2BiuOnHAjv2hUScLTjfMc708oGu4iRGsX7uSXR
+	2xA2pzmuJdJkLI1vthjAFftfNJ7hTgWpBuOMPL1AwAjDFbLo4PakCWWEpt/w1OoXSY6nrEBpFCk
+	uyUjLlxYEls3amIOWubhlGSoCLU9pK73IaDezPWhDhsHTES2GhWE/CkJARSlu4qe6HMqjrVyEU
+X-Received: by 2002:a05:622b:28e:10b0:560:29f8:d8aa with SMTP id d75a77b69052e-56029f8dba5mr43829161cf.7.1797321010190;
+        Mon, 14 Dec 2026 23:50:10 -0800 (PST)
+X-Received: by 2002:a05:622b:28e:10b0:560:29f8:d8aa with SMTP id d75a77b69052e-56029f8dba5mr43828781cf.7.1797321009543;
+        Mon, 14 Dec 2026 23:50:09 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040defdsm258037e87.63.2026.12.14.23.50.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:50:08 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 09:50:04 +0200
+Subject: [PATCH] arm64: defconfig: enable the AX88179 USB Ethernet driver
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,218 +114,104 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAGKpB48CBrpSJMAA--.58644S4
-X-Coremail-Antispam: 1UD129KBjvJXoW3JF4DZrWrZFykXw13uF1DGFg_yoWxZr1rpF
-	4Yk3yUZrW5AFs0ga48W3WkZry5CanxAa4UGry7t3Z5J3sxGFyqvrnrKr45CF13AFyxCw47
-	tFsYgryYvw4UCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmm14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVCYIwCF04k20xvY0x0EwIxGrwCFx2IqxVCF
-	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
-	1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
-	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
-	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
-	YxBIdaVFxhVjvjDU0xZFpf9x0pRl38nUUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUIEWsgA2B19wAAs0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-defconfig-ax88179-v1-1-9c1a2dd16f32@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIACvxIGsC/yXMQQ6DIBBA0auYWZekQ6Jgr2K6QJih0wU2oMbEe
+ HfRLt/i/x0KZaECr2aHTKsUmVIFPhrwH5ciKQnVoJ+6Q42tCsR+SixRuc1aNL1ybHQwHfbBM9T
+ ul4llu5/D+++yjF/y8zWC4zgBsy7NNHUAAAA=
+X-Change-ID: 20261215-defconfig-ax88179-af72d7619dcf
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>
+Cc: Birger Koblitz <mail@birger-koblitz.de>, netdev@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1534;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=F0n8Z1l+Pzx5nMERAKMYp6drDbOYVuBOQT5DNDLN18A=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIPEsr26jq3F5Ah0zRKWPQef1yQZE0wtAbOK2j
+ +8KjRlkKlyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayDxLAAKCRCLPIo+Aiko
+ 1QwWB/0TNu/hmhuKqnq+HBX6B6K/6zJZh70sON3MzqhyozlEOCO8Ed8ytoZabPgWOy1ayw4RW6b
+ oIGsQZdJHZlRaXdDoSYWnE8fp2Rc/GDfBjlZkn4iemWEfW6WYV7u1v+JVc+A3/cXl7uCpRUCGS6
+ 9q9onuFez6IEIgOJtACOviZI1xjPTfkuf4BLpS93Bb/zMHjhMMmRagECA+qswLJrcMXziltlQ1v
+ Lp7GNfkFgmnSEmdXRjPvGFWyv2C9eelwdPIQI0GKnEqIRUyo/aMEaPSxQlU4BuzmVr13rm8qaZK
+ tfn9nSy2YRuQzfIpJJkAquDZQEV/gf2J7Zs3fAsKJaKdtfIc
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX5V390x3ZOw9a
+ PEk+pwbAzPkIbWwKnF/YWemBgBo43TP3dUpg9us3l9ZKzWHEWRieNyBhg51xBQ0F35wYF/joq7B
+ IcpPc/m9UbjCQvFeEvMoGFcyHPHc4lg=
+X-Proofpoint-GUID: IDPiqL4aAaB0KnA8KYdArEZ8zurbSb0L
+X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b20f133 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Jnh9U5QVQdmLfLD_xj8A:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX5Tycl/MWVK99
+ poIufJYYQ+tJaoSsng+xtNaHEXXDOvowi4SzEGOEIKWNSScaAz0z/uCpOnxsUL0d2fEPksBkGup
+ S4oC5+uqkfZza6LT1nA5pSDnLdTKQLs8Vz/VcGSMu/w5j2aXHQP6SNCjhjM6UJbDSUNdnOhHnWG
+ Hffh4kLsc/5HCsJRtwOpsxVlTaGu40esQWvW3lWk6mmqX5w4WV/Kssnn10qixKmzBQ+MecFqbel
+ qXdoH7vlFjErgEcEmCjN5mqZuzUx1jReHMe8TufgYcPi9TPnBdMyR9wauY/QA4RX+ToXCqlf71g
+ Z31nnVNZuQcit6Sm93hq4hq0VKhxnUbbm7B3Z9EqSVnWpDWopphmicxF9vr4/uGmiDEa+LZjQPs
+ 5dLrSHnGIHfYG/vsRegyDmxo/c8SqdlROb3XM2ff4r3M+ofEvbP0t1kSTC08LxigmrEkQgS/K/F
+ xF4eEhRlSI03OFgH1xg==
+X-Proofpoint-ORIG-GUID: IDPiqL4aAaB0KnA8KYdArEZ8zurbSb0L
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150030
 
-The UVC function and its extension units cache the IDs of linked configfs
-strings. Those IDs can change when another string is removed and the
-remaining strings are renumbered. A later UVC bind can select the wrong
-string or index past cdev->usb_strings.
+The driver used to be built because its option was enabled by default. In
+net-next the option was renamed, and the default was dropped on purpose [1].
 
-Store pointers to the linked strings and read their current IDs while
-binding. Protect pointer updates and use with opts->lock, and keep each
-configfs string item alive while its link exists. This prevents stale IDs
-and dangling pointers when links and string items are removed concurrently.
+Enable it, as the Ethernet adapters of Qualcomm RB1, RB2 and RB3 need it.
 
-The pointer-based string-ID lookup follows Vineet Thakran's UVC patches 2/3
-and 3/3. This patch adds configfs dependencies to keep linked string items
-alive until their links are removed.
+[1] https://lore.kernel.org/20261113190535.0e74cbb7@kernel.org/
 
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/gadget/function/f_uvc.c        |  19 ++++++-----
- drivers/usb/gadget/function/uvc_configfs.c |  48 ++++++++++++++++++++--------
- drivers/usb/gadget/function/uvc_configfs.h |   2 +-
- drivers/usb/gadget/function/u_uvc.h        |  10 +++---
- 4 files changed, 50 insertions(+), 29 deletions(-)
-diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/function/f_uvc.c
---- a/drivers/usb/gadget/function/f_uvc.c
-+++ b/drivers/usb/gadget/function/f_uvc.c
-@@ -783,8 +783,8 @@
- 	 * have one pick up the ID.
- 	 */
- 	list_for_each_entry(xu, &opts->extension_units, list)
--		if (xu->string_descriptor_index)
--			xu->desc.iExtension = cdev->usb_strings[xu->string_descriptor_index].id;
-+		xu->desc.iExtension = xu->string ?
-+			cdev->usb_strings[xu->string->usb_string.id].id : 0;
- 
- 	/*
- 	 * We attach the hard-coded defaults incase the user does not provide
-@@ -798,14 +798,15 @@
- 		goto error_unlock;
- 	}
- 
--	uvc_iad.iFunction = opts->iad_index ? cdev->usb_strings[opts->iad_index].id :
-+	uvc_iad.iFunction = opts->iad_string ?
-+			    cdev->usb_strings[opts->iad_string->usb_string.id].id :
- 			    us[UVC_STRING_CONTROL_IDX].id;
--	uvc_streaming_intf_alt0.iInterface = opts->vs0_index ?
--					     cdev->usb_strings[opts->vs0_index].id :
--					     us[UVC_STRING_STREAMING_IDX].id;
--	uvc_streaming_intf_alt1.iInterface = opts->vs1_index ?
--					     cdev->usb_strings[opts->vs1_index].id :
--					     us[UVC_STRING_STREAMING_IDX].id;
-+	uvc_streaming_intf_alt0.iInterface = opts->vs0_string ?
-+			cdev->usb_strings[opts->vs0_string->usb_string.id].id :
-+			us[UVC_STRING_STREAMING_IDX].id;
-+	uvc_streaming_intf_alt1.iInterface = opts->vs1_string ?
-+			cdev->usb_strings[opts->vs1_string->usb_string.id].id :
-+			us[UVC_STRING_STREAMING_IDX].id;
- 
- 	/* Allocate interface IDs. */
- 	if ((ret = usb_interface_id(c, f)) < 0)
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -1190,6 +1190,7 @@
- 	struct config_item *gadget_item;
- 	struct gadget_string *string;
- 	struct config_item *strings;
-+	struct f_uvc_opts *opts;
- 	int ret = 0;
- 
- 	mutex_lock(su_mutex); /* for navigating configfs hierarchy */
-@@ -1203,7 +1204,15 @@
- 	}
- 
- 	string = to_gadget_string(tgt);
--	xu->string_descriptor_index = string->usb_string.id;
-+	opts = to_f_uvc_opts(src->ci_parent->ci_parent->ci_parent);
-+	/* Keep the target alive while the configfs link exists. */
-+	ret = configfs_depend_item_unlocked(src->ci_group->cg_subsys, tgt);
-+	if (ret)
-+		goto put_strings;
-+
-+	mutex_lock(&opts->lock);
-+	xu->string = string;
-+	mutex_unlock(&opts->lock);
- 
- put_strings:
- 	config_item_put(strings);
-@@ -1226,9 +1235,10 @@
- 
- 	mutex_lock(&opts->lock);
- 
--	xu->string_descriptor_index = 0;
--
--	mutex_unlock(&opts->lock);
-+	xu->string = NULL;
-+
-+	mutex_unlock(&opts->lock);
-+	configfs_undepend_item_unlocked(tgt);
- 
- 	mutex_unlock(su_mutex);
- }
-@@ -3659,18 +3669,27 @@
- 	}
- 
- 	string = to_gadget_string(tgt);
-+	if (strcmp(tgt->ci_name, "iad_desc") &&
-+	    strcmp(tgt->ci_name, "vs0_desc") &&
-+	    strcmp(tgt->ci_name, "vs1_desc")) {
-+		ret = -EINVAL;
-+		goto put_strings;
-+	}
-+
-+	/* Keep the target alive while the configfs link exists. */
-+	ret = configfs_depend_item_unlocked(src->ci_group->cg_subsys, tgt);
-+	if (ret)
-+		goto put_strings;
- 
- 	opts = to_f_uvc_opts(src);
- 	mutex_lock(&opts->lock);
- 
- 	if (!strcmp(tgt->ci_name, "iad_desc"))
--		opts->iad_index = string->usb_string.id;
-+		opts->iad_string = string;
- 	else if (!strcmp(tgt->ci_name, "vs0_desc"))
--		opts->vs0_index = string->usb_string.id;
--	else if (!strcmp(tgt->ci_name, "vs1_desc"))
--		opts->vs1_index = string->usb_string.id;
-+		opts->vs0_string = string;
- 	else
--		ret = -EINVAL;
-+		opts->vs1_string = string;
- 
- 	mutex_unlock(&opts->lock);
- 
-@@ -3689,13 +3708,14 @@
- 	mutex_lock(&opts->lock);
- 
- 	if (!strcmp(tgt->ci_name, "iad_desc"))
--		opts->iad_index = 0;
-+		opts->iad_string = NULL;
- 	else if (!strcmp(tgt->ci_name, "vs0_desc"))
--		opts->vs0_index = 0;
-+		opts->vs0_string = NULL;
- 	else if (!strcmp(tgt->ci_name, "vs1_desc"))
--		opts->vs1_index = 0;
--
--	mutex_unlock(&opts->lock);
-+		opts->vs1_string = NULL;
-+
-+	mutex_unlock(&opts->lock);
-+	configfs_undepend_item_unlocked(tgt);
- }
- 
- static const struct configfs_item_operations uvc_func_item_ops = {
-diff --git a/drivers/usb/gadget/function/uvc_configfs.h b/drivers/usb/gadget/function/uvc_configfs.h
---- a/drivers/usb/gadget/function/uvc_configfs.h
-+++ b/drivers/usb/gadget/function/uvc_configfs.h
-@@ -181,7 +181,7 @@
- struct uvcg_extension {
- 	struct config_item item;
- 	struct list_head list;
--	u8 string_descriptor_index;
-+	struct gadget_string *string;
- 	struct uvcg_extension_unit_descriptor desc;
- };
- 
-diff --git a/drivers/usb/gadget/function/u_uvc.h b/drivers/usb/gadget/function/u_uvc.h
---- a/drivers/usb/gadget/function/u_uvc.h
-+++ b/drivers/usb/gadget/function/u_uvc.h
-@@ -83,12 +83,12 @@
- 	struct uvc_descriptor_header			**uvc_ss_streaming_cls;
- 
- 	/*
--	 * Indexes into the function's string descriptors allowing users to set
--	 * custom descriptions rather than the hard-coded defaults.
-+	 * Strings linked by the user to set custom descriptions rather than
-+	 * the hard-coded defaults.
- 	 */
--	u8						iad_index;
--	u8						vs0_index;
--	u8						vs1_index;
-+	struct gadget_string				*iad_string;
-+	struct gadget_string				*vs0_string;
-+	struct gadget_string				*vs1_string;
- 
- 	/*
- 	 * Read/write access to configfs attributes is handled by configfs.
+The option that the patch enables, CONFIG_USB_NET_AX88179, exists only
+in net-next for now: commit d7e3ce733ae3 ("ax88179_178a: Update driver
+name and information") renamed CONFIG_USB_NET_AX88179_178A and dropped
+its default y. Merged through arm64/soc, the patch would enable an
+option that doesn't exist yet, and arm64 defconfig builds of net-next
+would lose the driver until both trees meet.
 
--- 
-2.43.0
+It might be simpler to merge it through net-next together with the
+rename, with an ack from the arm64/soc side.
+---
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index b1d57aa26cff..e4e5bfb804f7 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -495,6 +495,7 @@ CONFIG_USB_RTL8150=m
+ CONFIG_USB_RTL8152=m
+ CONFIG_USB_LAN78XX=m
+ CONFIG_USB_USBNET=m
++CONFIG_USB_NET_AX88179=m
+ CONFIG_USB_NET_DM9601=m
+ CONFIG_USB_NET_SR9800=m
+ CONFIG_USB_NET_SMSC75XX=m
+
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-defconfig-ax88179-af72d7619dcf
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
