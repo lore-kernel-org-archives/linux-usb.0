@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797347369;
-	b=H65gKjAQEXJz6cfO1tzjf3aH5hffGNabfDtNOl5ZdtcXDofJ+ztnm+wGnvq3ArKii6kh
-	 iXv4VBQyGoC95crT61W8gjJh9QINqj0CxiqIcl+bDYsaBJfzG4AJ6yxTuzS4bnFTtvTfw
-	 CPYSZW4EYFnEZNgrkBiXLG3lldgd+sVgz+lZBdQPE8s8uOkmDnBkD9TuWQnYE112qyx24
-	 NX9nD5EQpQE0jja3K66PY2G86loOwXONMKCqLIoCiHjry8PtmnKyCQ2fafsAi2zzdlN1T
-	 MhXS0Cu899bWkT8DvimpJAjymU07VxN7lXCgMNeRITGXOgjX16Dk38LoM+l8P8iFrFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347369;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=28z9XcGLjeZphg/Lj/krHF3Vimlzn842MAk7BiP7r4c=;
-	b=xUPDMP9moRnMpb3wzOggvvdtZVmtAezT0VUvrr5wgfHuybrH8x014vApaE4eqyz+/vyf
-	 V3kOdSpoONkw7rdlIVDxyVESs3/mpHUIDspSKbMm/oVh2KQASQ/7XmZiN3cD+VbgbFUBR
-	 hmUd2mTE5O8hdCaD/8/+teGZYmVOPvny0iIX2diO7vmed0cLWnHY9DJKjCVuKfvHE3iON
-	 xkb9szOOgV08Q5anXM8kYPyxBGz10LNEgFCE6in2JD1/EDIWDV+toNuH7uW3ARX3cduNs
-	 gdOyvUcDRWT7CC2jop3b4Hga9gFXOHNQaahs8xqyKnsdzmUWuBHOVx1Ixdu9JHTPt3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5UzceJPp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.40
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010040.outbound.protection.outlook.com [52.101.85.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797347392;
+	b=mrt9/Z5FftCLRSfROGOjwUtncQos2fSjrqQpEooxNeCDtmyJdfI7pivl77pM1RstACg5
+	 craNOY0GVMnX3RX4UYdNesNsy7MjwrgvQ8PVE1VwBxWNBYvt9YBhmt8qamFlOOweQOGLR
+	 j0czPHVWWl5EkK96vd2p0RsQe2g1Bn3BSKMKTP5oHDbaoVCxIt3sHrehqmyDJXyW0ogEA
+	 CktCOkBpN6XyHx6Y/pGnMwmuKsJUS9N5noUANqxJ+I9rELy7ajA0h8bjbaDP71w8FduXy
+	 h/lRHmdqyz8OF4knoW/VfFBmk5AudICYyN16CuOjqYxarN2xuiXVulsHqxDwMm5//Qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:Date:Subject:To:Cc;
+	bh=Yak0bQlFjD6m26yF7w/sYS5xYyhAsdOmZhSfXNZ/0nk=;
+	b=mP9Q48CEW+vJnSqd1VoJDmAwAHw+72QmPZSRuOJ9ioRhlN0PjQhRaoTsOjIEimSziGzT
+	 1wuOcUXXK9H/aNkwiaJBfqg2j02QRHfOd0JpQzDNQfbun1UMGwrCBrXQ14O4OyM5664ag
+	 HXriUHb/Ba1kFRb18pj1F7XN5T2lX1ROrkQwSNnXMzhdXQ9gWIUVK8DhGl6s2LqS6vl+U
+	 30jSw+nYX6wGDAFQVkUBPHiFOuLhnhM83SLGRtmXwGd+csgc0KckfLoz/RgnjkLqQYTXo
+	 8jAk8ZBKHZAEn32XTOjylSx7eKDlqdz06u1rHF0itwYtzHagotIvw/SOmOT1pXoOxew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gOhuDrpg;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEBD606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEBD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94351606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94351606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5UzceJPp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rDdcIRySZ0OBY7paog5wKnPP668RX6UxAnpdrOjWRD85xQmSGP0mecQxU1Kon9hxg8r6XGHSTvXwSi6yWAGXMyGrfh74z4JMSj5YbAv0RsuhRG1jWg541iHb01Ez8VRgMyHZcwhS4BWt4/Rck24FyWt7DYKTCOOZoaLgvhkpf4G2ga1PN8WdvTS96TYrUmlc8m/8KynpZvLEqMlftiKVPlQzTq6hoxIFWmi3zqOEiWsgLravSEGmh7YFv3Jp21L1rvLW4VEUd0uJRZFPAHn3IHU8EM2JI7mWdNlFTRRU+P4eRvvyL8cMBx7blH18n9KTVZOPsv1fHaGnDgOciLAlzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=28z9XcGLjeZphg/Lj/krHF3Vimlzn842MAk7BiP7r4c=;
- b=SSr6m/X4R54EKkwrCVsHz1t0aoKFRYrKI0t6SUHv6pmAKRmAcb0O7NvmpNpgvi47LFMhIRqWSG5StIFCzJf0f3DnVUuL4cnz28g79a5lZ5Eq5zRTYw+ughWfzA+SYWu4+zOMnS8bn9nMwDvdb0qEfQkixS0YH7UbmaHo6uqPERMJvdlctnMtiLQ55sqldGpSXKCM0AefGxM0uPL5A3mfFPP4nhyuR8UQWxJRHZN+nEoxIeGjLyJzgZe1WVubSl9rAlN/gKtpdHS9QxSLv+BpZcIYMBK1O+8QlFrVk/k83oHvfxYkS5q99WOsaEhhi42DKfuYIf+TTr9rS/OInerLXQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=28z9XcGLjeZphg/Lj/krHF3Vimlzn842MAk7BiP7r4c=;
- b=5UzceJPpHEMdr7OuGtSyC4v4LFig1IPjIEXKEsCGGhWNLD3lVxTySZDfzIw8KcPY/1A5cf4gEqbIcgnlwEBtQs6bzSwCiAoY5jRkfc1RXS6qrr5t3CRFgqWP0ribNItTiD+6CgEVdI7bn1uqGqW71tMDjCW7A1Zq9AND5baF1jU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS0PR12MB6559.namprd12.prod.outlook.com (2603:10b6:8:d1::6) by
- CYYPR12MB8923.namprd12.prod.outlook.com (2603:10b6:930:bc::14) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.18; Tue, 15 Dec 2026 15:09:24 +0000
-Received: from DS0PR12MB6559.namprd12.prod.outlook.com
- ([fe80::3f99:f532:cf6b:ea46]) by DS0PR12MB6559.namprd12.prod.outlook.com
- ([fe80::3f99:f532:cf6b:ea46%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 15:09:24 +0000
-Message-ID: <0d2f52b7-e95f-4920-acec-5dff8bf3e7cd@amd.com>
-Date: Tue, 15 Dec 2026 20:39:18 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] thunderbolt: Retry DP tunnel creation that was
- skipped while frozen
-To: Mika Westerberg <westeri@kernel.org>
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
- Basavaraj Natikar <Basavaraj.Natikar@amd.com>, andreas.noever@gmail.com,
- YehezkelShB@gmail.com, Sanath.S@amd.com, mario.limonciello@amd.com,
- linux-usb@vger.kernel.org
-References: <20261215103728.2585571-1-Basavaraj.Natikar@amd.com>
- <20261215103728.2585571-5-Basavaraj.Natikar@amd.com>
- <20261215105916.GD210128@black.igk.intel.com>
- <e13550ef-28e5-447e-b07c-e5d3042482e4@amd.com>
- <20261215134958.GD537374@thinkpad>
-Content-Language: en-US
-From: Basavaraj Natikar <bnatikar@amd.com>
-In-Reply-To: <20261215134958.GD537374@thinkpad>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0213.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b0::13) To DS0PR12MB6559.namprd12.prod.outlook.com
- (2603:10b6:8:d1::6)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gOhuDrpg
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55abbe80d3so166260566b.3
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 07:09:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797347390; x=1797952190; darn=vger.kernel.org;
+        h=cc:to:subject:date:from:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yak0bQlFjD6m26yF7w/sYS5xYyhAsdOmZhSfXNZ/0nk=;
+        b=gOhuDrpg1EGRuPAXS7ASgtrSQA7eP4CA2I2A64j3b2LQRsub27fYjafPitvB6LmdLK
+         L1FKDP+KLod8wh/yfLsZN1wpBeYKJufG6reAkyVIEs0yI3wGSS+IKlt+LDlOcakOIeYy
+         F7jSE2jmrdRMN7uylSnCjznHIzURiycCkSwHkL9mWRMl20n5yOdEx0m5gmTWgBRmY5OM
+         Tq6zh8MLH6aDyjrZ1TingflHUrDHQ6AFGqT7WRaNjDBwSsWQjTVyljGcidAJQbXQRahg
+         s33Xmv14aJcXQNoQAuIxigfe3mbTFfagwnMmwjepEygCIHqH1v3JtK4S/Tqjtdvwuesr
+         JGIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347390; x=1797952190;
+        h=cc:to:subject:date:from:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yak0bQlFjD6m26yF7w/sYS5xYyhAsdOmZhSfXNZ/0nk=;
+        b=HPwLlqXrYcZBHrGD384BsKLERoxKIzGXt+RYT5eOZE+MT5bNAAbiNKU7LpZgfkFvRe
+         PkzrDKwiF/JorLEI4//8LqgXgQiIm9Ig443mSxUY99ScSnukd/I3CRi/FOBCPGLj6F/I
+         SSWKR0LQ6/E7LenNqWFQGtQB7B61wK5JgH1riQiDxGy/hl/qNJ7yQmpWxBgb31izyoc9
+         SahkMTUzpvS4gZc8Ldm36e4w5EWEUrSr4UeoISrfrcb4dEgCBpPOPS6Mlkr1SvrBV9mT
+         FOlle1Subj9xIvdB6e+/vf/A++V9YqLeQPcsIAWpj1Jt9LiR2jxi6bLK2Bbu30rCSQO0
+         XSZA==
+X-Forwarded-Encrypted: i=1; AL+hErHS14vJ3Z1CXWJwq/dw9QPLzBDUIzMpJO3CTVWcP7RZCExvXi8mL43SWzglPk5g6Xp55Ja8ujzeht4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELpBS0G7ivlCKLDtxoKh9dBAO4a1BKGFD8lS7g7WwnuzCg0Ysu
+	sWT0cOyEr64FoWkYwFXOkyYITosoH5g9P2Jv0r0nYQkkfvups7d9tiNNcLgWyA==
+X-Gm-Gg: AZFdTZeFOKAGSOzvDhS5QGtVtVnAQEox3GGqQa1FvvE4x0ZFBDv6k5DmgjStk2PeDi1
+	19hIBs0pN3MP3PbARoKDBLBbL1hRNWTrzz90fU9BkkIZvBzJ3slGb9R/EXSOmvf6s+nP4uy77D4
+	XGB+Sw/jPoDwwp7mD5Zg3pu7VCI7ySDubxERZ1h7kfHAqOmHBC+McyIHb+lbjrcM29m7PwiMlUz
+	h2Pb31lkBlrOdo+QThrA1DKcTOQjx+lJ4dWWcZ5CiG+xndZ6JfIqhugNp4niRsMTFx2Tr6yP8cE
+	lPHREtlLP3jqsxCLRxwDL3RhGwFRF+65CaVeFSnOmARdhXYGtw3QFZz95OpGW52SsU+RVkYLUQ2
+	XdSL0oaT1FFYWTiDxxVQHCwW/CPPpI4b1KJzGVYBMGoyMzaWPXFQxtQSdvBTHH47vXJ9E7YUfSg
+	yX8duX17OEodwseHf2FfzhCuzFcdQigGb6bsLseuSQkDv+vH39lUFIxx/TlWtSbWFozyp7oOywR
+	OoTfI6J9amr28lILm3TCvG0fWoXPhJFqXHYzbqdkVWmfxrYa7TI7/CzCoqNAMGey8ERB/9/pCDK
+	aOSEKetDtaIMqayx3X3eJ79EQfhjahIKxZese+zvf8p3qHdW28zh66CxkKQO0HHHZErRyqXWY2w
+	vOuyxjCJKCYaUEQ==
+X-Received: by 2002:a17:906:518a:20b0:c56:5714:9b79 with SMTP id a640c23a62f3a-c565714a20dmr133494066b.29.1797347389662;
+        Tue, 15 Dec 2026 07:09:49 -0800 (PST)
+Received: from [127.0.0.1] ([104.28.225.250])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee96sm70470166b.33.2026.12.15.07.09.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:09:49 -0800 (PST)
+Message-ID: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Date: Tue, 15 Dec 2026 20:09:45 +0500
+Subject: [PATCH v3 0/4] usb: typec: qcom-pmic-typec: fix Hard Reset recovery, support wakeup
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+    Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+    Neil Armstrong <neil.armstrong@linaro.org>,
+    linux-usb@vger.kernel.org,
+    linux-arm-msm@vger.kernel.org
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,114 +95,92 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6559:EE_|CYYPR12MB8923:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4262800b-6fed-44e0-6489-08df5abd678d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|5023799004|4143699003|261009223027099003|261021121427099003|18002099003|22082099003|261102123227099003|56012099006|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Sq2rpkVQfGSlSrV6jBLUyfMtTknk8gz+2dqB34c+iHybLo2R33IoN/QbHDU+hnIdZGuwZYzpV0GNxNb4UynNgNCpcaSsDlBkdAlgxhE6zKS21iYj+67vcv2lPIdN7vi0E+r1e8OTcFbn1IBXj5oDFCS1xvT2I7jK4fh+y/xLOCiPV9mh3/+H/rNXA59K2u9z3vmKnr5+0Vs+2y3x+rt56o2lqyY5DDzUvSxYKSbeDK/H2jye1FYV5CKnhrr33DG9khhfvh7fMFZdKTRPBgj2WFeyP8Mr3x7YtYq3ykq+cmgqr/b2Y2+Y3rBuTngiQ9ubMTlE72dMhe97fd5kDIQ5ujdXDB5x/fg5yBsj+WUJeyc53QwV6k4lNDw77GWPkgPJmydOvQc2/yQ/2QccLFbwh+3pUgI1EU+d42liwIo3GwE2mYZHlayB+jqcQp2Zo0SACWo2Pco5YqtCI3QvuPmUABNhTYvmqvFrVmtvbvOtusbWO82k2mv+nsyuPDJ8Qmjza+86B7VKrDJpkuY6au4v48L5DErU7Ona7PHIbZ/dkWdUZjndmBtitBLW8shP3pRnryAokV1m9R9JeRqlWFvJoWqzBuu8Je8UAwVErzEcQv8pCvSC0M2axLucARAIo5+yNgS2YQla+toogHDiLDdodbmJV3hu6tZs+XZ368WQap4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6559.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(4143699003)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(261102123227099003)(56012099006)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UUFFdmdEdHpDL2haeWxYazI4NUlRYkJhQUVtU3Y4OVUrY3FJY1JyR1NhTHJB?=
- =?utf-8?B?ZWFYUUFMR3Nyelh0Nll3REJYL2pWK0xEN2diendvN1ZKc0QycWl3U29Kalpw?=
- =?utf-8?B?MmlUSEdlOUx6eFU4VkRSNlcySFFFa1k0WllySDJ0cWxGM3lveXZEQVVSQWV1?=
- =?utf-8?B?VVF3TXlCN3N2NkFRWFpGZGI0d1pvYlRCVThldE80RlA4Q1N3RFNrcUsvOVhY?=
- =?utf-8?B?NVRsUXplRWYra1k4Uzlvcmd1Skg5TmhMcHJ4d29Bby9MU0FOWjJibTdwUW0x?=
- =?utf-8?B?dmk5S3pnc2VndERtZXdLeU1zWHFRZVIvc2ZJR21oZXRMd1lnRm5PdVYydlZF?=
- =?utf-8?B?bFBNNHg5TDhGdjcyeGFMUDlZT3M0K25KbXVRdE91cWxYc1IycEVuL0tvTmk3?=
- =?utf-8?B?d1EzVWRGajhXc0NhZkxKY21DMGpEV3hSRzZteVR3OFNQK21USGthNzNjOXJF?=
- =?utf-8?B?NmV1Y2JuTHJTc3pwN1pwaTVlMWptai9RUFhSNTZMWWJtRzUyKzkzTE1BRTlJ?=
- =?utf-8?B?STVaR3k0ayt6ZVBWbk5CRis0MjJpNFFEb3RubFhka0JYR0tJUHp2OXpYUGcw?=
- =?utf-8?B?N2hzSDJsRkQzRE9NdTlhb2krMGxHZjgyQ01XbzBOMlM0NEFVQWRPZDlVNEln?=
- =?utf-8?B?c2FnNVI1UnhyVGh3bWhLQ2VZN3VabmdoODVNOHBNUFVzS2JHVURwSlVYQ1JB?=
- =?utf-8?B?cm5PdVh5a1hPcjVOUERFYi9naGo3MHlGd1lDME5CaExBeWpBd0RONThMUzhu?=
- =?utf-8?B?T0VsTG8rcEtZMWcxa1pOQXlpVWlybFk4UGFzUkM2SkdVc1p1R3gwK1AwV0R5?=
- =?utf-8?B?ZkxKOEVObm5vUWt4WXcxVUVsTHNwKzd0YkYxSDJnaVd4cVRnamdRUUI0dGVa?=
- =?utf-8?B?eXMyd0lHR2NnK3hXQkVFVjBXQkZBMmpaaVFmb0M1VHlkaTNnQlZHenBRc0VI?=
- =?utf-8?B?aDlKUHdwMWcwMC9hTkIxNlhxRHRSdjZrZ3lSaEhvTHprR0JUWGV5eDYxQjZJ?=
- =?utf-8?B?UkVrbDJJbk8yRkRTQVY2cHRTVHhucElHQ0w0aVZFN0xIM3dhRlNsOGQweDBr?=
- =?utf-8?B?bXNUTmF5ZTdvRThaeFEzdzRJM2pNMTN4akkvdExwNFpIb0ZJNzN5QjhROFIw?=
- =?utf-8?B?UEFnMkZoeXhYc3VJWjlWM2pWM2VDYUliUnRXanhJR1dTVUVneENvM1ovTXZ6?=
- =?utf-8?B?MlUrNmlCUitoVERIWVBrdWI3ZnNzN3U2YVd0bEdhWGRyMnNGV0lvM2Q1ckVX?=
- =?utf-8?B?OG1jZlI1UE9ya3I1SW1SZEhsaHFDNEhiNS9MRDk2bEwyU0xrMTlBU0dvM2cx?=
- =?utf-8?B?ZXJmOXVHZ1BoelgyUUpxZlFoeXFHZ0JUc2RMLytWQ3NIVEUwVk9jU0YxdkNp?=
- =?utf-8?B?bzh2NXR2dXZ5OWFQUzRIYU1Hdm4wSmU2elJiYlBhcVNxQm9CYlJyeUZFbUNE?=
- =?utf-8?B?ZGplbkNySXVsV3FkWEJ2enFra0pxdHJpZXFMU2x1dWs4c3RNazNDbWROS2Mv?=
- =?utf-8?B?Z1RJN2VDNTdxdE5LbldsWkhmc01hSUdiMmp5ejBEQUhyaUFwV243a29qU3pT?=
- =?utf-8?B?emtPZGlzQnpiVGUzWUxsNFV4RTF1TUt6c3hnNnc3TFF3Y3BWeXdaMExUejFw?=
- =?utf-8?B?UGpZMERkUk95TmJXaXYyMTVCTHhPakRKKytnRVM5VXM2U2gyUDFELzNaQ0ZH?=
- =?utf-8?B?VzJvbEVjQVJmTmRBeVdnZDdhSWx1bE5qalQ4TngreEFVTll4Y1VIWEJzSlV0?=
- =?utf-8?B?anIwL1lPajV3V3ZWS1JNSVh6YmEzT21KMmcyaVlTK01xZVZkbjhvOEloL3ZF?=
- =?utf-8?B?WENGU1NNMk0wSEpaQmowci9mSENGSm9hR1I2SjhZN1d2NWlVVHVQOG1oYUQ0?=
- =?utf-8?B?RVRPU1MvRkJrazNQcGhvZW5LSXN4ZXIvVkEyRVljNWN6UCtaWFZ4U2dtVGtt?=
- =?utf-8?B?WmpqWUZmOHByUDdQSnJkSWQ1Z3dTQkUwRTdhMmNMYzNXRTJKWU83Nlg3bkt5?=
- =?utf-8?B?RzhXRFFYZW9OTEY2MktoeGxDR3FZY05uenhick4xaGU1Q3dWbW84RVY3UFJ3?=
- =?utf-8?B?SEt0VEdxbFNObC9KOUpJZXEzc2drdzZLQTU0UlFGN1dJSkZQdzlnR1FyeDNj?=
- =?utf-8?B?Q2Z5YkVGS2lDR2M0ejZvQzZSRUQ2bWVvdU4vM3V4ZHl2SEYwaXdGL2E5VEFT?=
- =?utf-8?B?aWVZenNoc3UrRklKVU15NStzWXQ0ZEFBU2pRTTBKa0pxeWdYWSsvWHhPSUZ3?=
- =?utf-8?B?WkVOSVp1WUp2bjBDQXdRYnRhb1ZsUDJ3WXEyaHpjVzdQQnlwK0d3NS9rWnRk?=
- =?utf-8?Q?uNDU3wu3VVr2n4EOyJ?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4262800b-6fed-44e0-6489-08df5abd678d
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:09:24.4703
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: V03OVQDxpEs/rBqpPQm36IisVXFriwFThTy0NoelUtVl2pgqDTHHfvsb+FsS2zf98gvZRArn69K733ETDnKHCw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8923
+
+On a Xiaomi Pad 6 (SM8250, PM8150B), when a USB PD source's first
+Source_Capabilities are missed, the contract is never made: the port
+stays at 5V until the cable is replugged. Three bugs in the recovery
+path cause that. A fourth change keeps a charger plugged in during
+suspend from going unnoticed.
+
+1/4 The Type-C block leaves the sink state when VBUS drops, so to TCPM a
+    Hard Reset looks like a detach, and it clears its Hard Reset counter.
+    Set EXIT_SNK_BASED_ON_CC. This patch comes first, because with 2/4
+    alone a source that answers the Hard Reset makes the port loop
+    forever (seen: 47 VBUS cycles in about 70 s).
+2/4 Hard Reset is sent with the Cable Reset frame type, so the source
+    ignores it.
+3/4 After such a Hard Reset the PD PHY receives nothing until it is
+    reset. Reset it when TCPM turns RX on for a new session, as the
+    downstream driver does on every attach.
+4/4 spmi-pmic-arb masks and clears non-wakeup interrupts across suspend,
+    so an attach or detach during suspend is lost. Make the port wakeup
+    capable (off by default), and resync CC and VBUS on resume.
+
+Main reproducer: port wakeup disabled, charger plugged in during s2idle,
+resume with the power key. With 4/4 only, TCPM sees the attach, the
+adapter stays silent, two "Hard Resets" go out, the adapter never cycles
+VBUS, and the port stays at 5V. With 1-4, the first Hard Reset cycles
+VBUS and the port is at 9V 0.18 s after VBUS returns.
+
+The series is independent of Neil's "qcom-pmic-typec fixes" v3, which
+handles the charger-attached-at-boot case by detaching on probe. It
+applies on its own and was also tested together with it.
+
+Based on next-20261214, built with W=1. v3 was tested on a 7.3.8 based
+kernel with Neil's v3 on a Xiaomi Pad 6, with a Steam Deck 45W adapter
+(fixed PDOs 5/9/15/20V), directly and through a USB-C hub with PD
+pass-through:
+- boot with the adapter attached: 9V 2.3 s after boot;
+- replug while awake: 9V 0.47 s after attach;
+- hub attach: 9V 0.52 s, data role swap to host, hub enumerates;
+- plug during suspend with wakeup enabled: wakes, 9V 0.59 s after VBUS;
+- plug during suspend with wakeup disabled, resume with the power key:
+  one Hard Reset, 9V 0.18 s after VBUS returns;
+- unplug during suspend: detach seen on resume;
+- five suspend/resume cycles with the adapter attached: 9V kept, no
+  Hard Reset.
+v2 was tested the same way with an Apple 30W adapter.
+
+Not tested: the source role, PD sources other than these, and boards
+with an I2C Type-C mux.
+
+Changes in v3:
+- 2/4: drop the frame type comment (Konrad). Collect Konrad's
+  Reviewed-by.
+- 3/4 (Sashiko): serialize RX requests with PHY start and stop, so TCPM
+  cannot reset an unpowered PHY during probe or remove; remember RX
+  requests made before start; hand the RX buffer to the PHY before the
+  frame filter is enabled.
+- 4/4 (Sashiko): defer port IRQ notifications while suspended and let
+  resume notify TCPM, so a wake IRQ cannot start mux transfers before
+  early resume; instead of flushing the CC debounce work, keep a CC
+  change that arrives while debouncing pending and replay it when the
+  debounce ends.
+- Rebased on next-20261214, re-tested on hardware.
+
+Changes in v2:
+- 3/4: reset the PHY only when RX goes from off to on; keep the PD PHY
+  interrupts disabled and reset_work flushed across the reset.
+- 4/4: flush the CC debounce work before resyncing on resume; hold the
+  wakeup event for 5 s.
+
+v2: https://lore.kernel.org/r/cover.1796989190.git.vladislav.poplavskiy2004@gmail.com
+v1: https://lore.kernel.org/r/cover.1796979655.git.vladislav.poplavskiy2004@gmail.com
+
+Vladislav Poplavskiy (4):
+  usb: typec: qcom-pmic-typec: keep the sink attached across a Hard
+    Reset
+  usb: typec: qcom-pmic-typec: pdphy: send Hard Reset as Hard Reset
+  usb: typec: qcom-pmic-typec: pdphy: reset the PHY for each PD session
+  usb: typec: qcom-pmic-typec: support wakeup on attach and detach
+
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c |  25 ++++
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h |   2 +
+ .../typec/tcpm/qcom/qcom_pmic_typec_pdphy.c   |  89 ++++++++++--
+ .../typec/tcpm/qcom/qcom_pmic_typec_port.c    | 132 +++++++++++++++---
+ 4 files changed, 214 insertions(+), 34 deletions(-)
 
 
-
-On 12/15/2026 7:19 PM, Mika Westerberg wrote:
-> Hi,
-> 
-> On Tue, Dec 15, 2026 at 06:29:44PM +0530, Basavaraj Natikar wrote:
->>
->>
->> On 12/15/2026 4:29 PM, Mika Westerberg wrote:
->>> Hi,
->>>
->>> On Tue, Dec 15, 2026 at 04:07:27PM +0530, Basavaraj Natikar wrote:
->>>> tb_dp_resource_unavailable() queues tunnel_dp_work to pair the remaining
->>>> DP IN and DP OUT adapters once the tunnel has released its HopIDs. If
->>>> the domain is frozen before the work runs, tb_tunnel_dp_work() finds
->>>> hotplug_active cleared and does nothing, and nobody queues the work
->>>> again when the domain is thawed. The adapters are then left unpaired
->>>> until the next plug event.
->>>
->>> Hm, when we put the DPRX work to hold during freeze it will keep re-queuing
->>> the work as long as the control channel is stopped, no?
->>
->> Yes - for the tunnels whose DPRX work is held, the completion and the
->> tunnel_dp_work it queues happen after thaw, so those are fine.
->>
->> Two narrow cases remain:
->> 1. Thunderbolt 1, where the DPRX work is not held (tb_dp_dprx_poll()
->>    returns early), so tb_dp_tunnel_active() can still run while frozen.
-> 
-> TB1 should be fine, the tunnel is already established and there is no
-> polling going on that needs the control channel.
-> 
->> 2. tunnel_dp_work queued just before the freeze, e.g. after an unplug.
->>    tb_freeze_noirq() only clears hotplug_active and does not cancel it,
->>    and tb->wq is not WQ_FREEZABLE, so the work still runs in the frozen
->>    window, sees hotplug_active cleared and does nothing.
-> 
-> And this one, I'm not really sure it's worth the added lines and the
-> variable. Users never hit this. I would just drop it for now.
-
-
-Sure, I'll drop this patch in v4.
-
-Thanks,
---
-Basavaraj
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+-- 
+2.56.1
