@@ -1,95 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355121;
-	b=rgg9yXc668KWRz8D6nyrVU61w3bqAZF8gXiskwUt49MSwRcstCmYWLtaS27wgqREyrex
-	 ypgHszTRXHUnJaret6Gt7EV35cjUvfXlBWokC9S7PwprIHeIE30gFGBL2tkguvzJTm40l
-	 yptkXbKdiOzVO6VjpwN7jrupK2topHkeufPMs8DP+hQ2RaIEFL0Qs1czlj6j3uQEJ+sqh
-	 vq24bwHig3O+kAa/V2VP+ivFYzQ2DE2Nv4gX7HuyVBmTL0DJfU4wvUixab+HirLkBC/ay
-	 BWz+tBzByQ2GoOTOyHLWQH48EfNNR6uCxf8uo57fGJTrP4Q70Fl0ke494MFM8K5tFdw==
+	t=1797355600;
+	b=eVeY7PonNrzcVnWxvhZ9eIsOh95F8OHfkFAVWcmKsqi+/YsCwyFA3C8ss1afQOFg4f5q
+	 3Nx+eaXYUsVkn8JK5uzKLvMIASoNHZ0hf4JDt54Nq4dipccYy5N2TPELv1o87BuMuWBg4
+	 3Qcu2S4FTczTrHD1WyNOPXW3cW7qjSg+hLjQqq00h1oBCILPLNxTdX6/9S8tmZyTNB81s
+	 X+U88Id9ENEyK3r9LwsYrJmBhEcXQXsZQlFSqZZRA8t3flp1lXfri9wR5VunnE1V4+L2H
+	 FS4aSdizHAXhTH6WHbYpgt+broo8bBc0uyAkblyMy7kMx7AHLeQikyU9a56BpQb9rBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
-	b=HTdFrQeCP3BbJhwUqh5lo7oQJrBkEzPp4A4sv7EX/m9d7p8rvVylWtKm6vejwe/05byD
-	 2w8R4Al4HgiSiihzYTP5b4XAJWJYtY+h4jsYZMz/Ih629L3DUAavKMAzjzBV8ezWXcTvp
-	 UfENExE2AwuwIg8FoeVD6de/exL+VSyagqzariZxsMxjx2C7/N9NpYULGQR0SSxNcDKEO
-	 kihn1M3m9PfImXNZXHMysK5Cyl2BOBFiYo1wFiPAWsqsFHe8Q6GC9RSoKw8Fo6z2ZcrYh
-	 ehaE/i7gr/pD55y2kt/xt1TwkPVRxPIdecIaNtdNgndFxCkz3AcN//mT+H9CuWougwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355600;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rXOZmUISTr85x2M63Xwr87LG6r7u2JQQc9ohODcfm/c=;
+	b=jIw4JuFkexZacTmQ4eBPFT3ROy4a1HtqpKWx3KOfLMYQmnYTwkBik1eR08NtCFQr8iId
+	 +EvZ4EcdodhF7GIDnGRe/hTmbWPBFPzyQnt1sobVHgv3fhqIL1yjcKFdOuXoNUD9vUHAZ
+	 OfkdtrVLy7fgEj9HexmOAw/8gC/AdPXrTnUWogFjIPMzKsF1mL2bULsCOXzUEuhCVg7YM
+	 rUqzJlf8Z4GAHrrJs8JD0hHq+dAseKu/Z6U033OCJbeQf+iYO2Lct70jRFK8QyIHJ7u04
+	 Nir8+WBKkZyEBedShVw4ljHOZ9lUduiJNF3qqFs2G7Ab8BBNkLT8g+s8Zmw+VIwdSkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YR0CIRLy;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ImR2RbJA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2obmW8Ob;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386DD606A31F
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 17:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 386DD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734C9606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 17:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YR0CIRLy
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so875186a91.0
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 09:18:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797355121; x=1797959921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
-        b=YR0CIRLyEWQpSnIRcho3Om63GxaCcsCDJUpmOtLr2pC0ku1EnccydJkO+5/YXSOTRk
-         iZRaRgGJLqkhqIaJ2NcH37Flp7Tb4JNBMkawsn10KLM5kHdgHWk8CrU4i/ZNiRvhJfGE
-         3k1bz1jIcxssm0YOr73RqG1Du1nXsCtkAtrcD3symD1G3iLBDRNKsJCnrTsuBz2yswan
-         uRbGXQbvESy5mQlmS0QdpHWWFG2U64wNt9muCC9jMn9H42MWTDfiiuDOxrOb45R6uNVQ
-         fkhtnv5isilzzxzX1Ndrvm2nRB+k/XZWbOpSg2W/jYQDn67TrGSXwjYKKGWCq0KDA6Fy
-         Qw4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355121; x=1797959921;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
-        b=C7Uj97AmJbbmJD07kuMBvhHYZNhcpDQwDohbSKjWbkdg/A9CGqHbjEYP5YBqBNzrNz
-         HG0IMAjCQG/xiQqs746UoqvK6Jo9kRH98W7XmgiLrHS2Per1mndbvaXFZw7wQ/fKEkpS
-         cX33Qcyb5KvLDK3aOPiXZyrWcKFP+IsX6z3RBwZ4efZMJKGhrTlW4RvnTNtRHGRABxpx
-         tp/DT+GoxP4imrVU849Y4H2FxQlUF9NqomiVaFo/VMS44eq+IRFdDdkmn1gSttUwj569
-         pFYWrL3GG/ZFSSTva9t9fqdkVuQRPKG7GDTFtT1ZeiJEkTtCfTTg+Sl99TW/P2vVqAxN
-         TlQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXjIHSnfsjiJ+hgIiIEeqOun6Fx3mlTfz02Dlt9+x6am5ye8/LXIicOZeCKVYXby5c+CzwtrwWKdQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENf5IXgabS0mQm6NZZBbJLHeYhNez2jxn5xi2rEOfgeS5emmL0
-	81m5hL1ZvcvRCcI6mkg1bNrmjxp7draE9XaDLiEBVfbKLawdo93FPH3v/JwMLjt0
-X-Gm-Gg: AZFdTZd19ZQqicGmiZJg6y2woRqSNWs+Wn6v+ajVkIM1HZ6TOM/9zcWbxsYogoo5xaR
-	1W/bgO+lSgrIbwvrRZ4A8S0V8TuHE095q0SQ5bCIlkgbVs8zloHUR7naFQdT2aPDgipteLaiKyU
-	DsXPCA9Vf4SIt+IjhA1foIt4euF8ApDtZiRJeu+LzsPP3ndvhesHm8OJ3WPG/zPhe4WTP1Vwg64
-	KFolfIv2GP1jYcxlec/G+hdvzxcMxaVrfgWuowsGu6aIBA2bpN9b/0St/zyl1wfyNpW004kh2R+
-	VDs38XldHNZzx030644H2qBiywO1MUkNUamxogn5e/rRNjJ6xx7vz+W2XmgVdHbNbLjkXJZOsPL
-	gVrcAB3rsig5XKDapMKuVhM7XHQZn+5fPCIiKbj5GXadix57elKe5KqqHdRkQ4F8vExhQxilsFu
-	HD6eABOk5ZWHgU2WSn7xFzlRo9tAFHcsl5dEeWjLJYnLWIgoHCj6QQ8piExqYuFP2RM15iPRon2
-	sq8UcUQjDaSBkn6bS39m4cO0iCOGGOJrV9bPpLxfg2KuLuj3sA7a0LaZtVID6Lms38mWOFwRmBE
-	BOXjylQsIpAshn5Olt2j4Ep7LZB3ku0G0mAzZlxhDMk4x9hbNOb0Aw==
-X-Received: by 2002:a17:90b:4a43:b0:3a8:185:cf40 with SMTP id 98e67ed59e1d1-3b94606d21dmr143260a91.10.1797355120597;
-        Tue, 15 Dec 2026 09:18:40 -0800 (PST)
-Received: from localhost.localdomain ([2406:b400:f14:146e:b779:4831:3712:872e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b945e318c3sm146928a91.1.2026.12.15.09.18.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:18:40 -0800 (PST)
-From: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
-To: greg@kroah.com
-Cc: Thinh.Nguyen@synopsys.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	mahendrareddy0435@gmail.com
-Subject: Re: [PATCH] usb: dwc3: Move USB2 speed lookup to host layer
-Date: Tue, 15 Dec 2026 22:48:20 +0530
-Message-ID: <20261215171820.278808-1-mahendrareddy0435@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121534-aerosol-diffusive-a382@gregkh>
-References: <2026121534-aerosol-diffusive-a382@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ImR2RbJA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2obmW8Ob
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 874827A00CE
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 12:26:39 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 15 Dec 2026 12:26:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797355599; x=1797441999; bh=rXOZmUISTr
+	85x2M63Xwr87LG6r7u2JQQc9ohODcfm/c=; b=ImR2RbJAcBZWT4k95epc4K+d5G
+	M0Lj/96mMsYVhuId0UaN3h6IBcKy2JWmElVmF+BDBJKKkpCANUKUVL2/bTQxqfvX
+	3dtaBlV3h1lvBSCNSZNKxD8Cy0N8j7VL8mZqeVTzfCS9kbIIeYWGnVQgPjsPwQzl
+	B33GvYDzCzAzCZDcfo8yXLMnTX0+IY20IHBTZqfWZ05ZDTi7PYub1Hn1PL0oAFmI
+	+fnq1T7jV7SIoG2iQpWhm0Cql1AxG6V+PZW2Iy81byyDijVocVwPdBhyGTi6xA9s
+	xxEick6PKUrieK4KFRQKxxPWPWuuz3D0xZrHYgn+G+SbBr6EyC4LLlvNihfA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797355599; x=1797441999; bh=rXOZmUISTr85x2M63Xwr87LG6r7u2JQQc9o
+	hODcfm/c=; b=2obmW8Obl/Zp/DyMWMt/9J4jXQD6X+rsWUFxgjqF1bO8U9SzcGR
+	/92T+MMIONVmOC3TGLmAUhzyy8iJA+kxU3diej53Helurs5WF1lvp88yrDFeOo6j
+	l4Ps1kuDTTo5pUCXgCYsWEDd6lnxL8Vnzq7o2DJgkGLnBQ83Ex7yEKGbTxjwM7Va
+	q7myC5aWcguMfQkxWXrDxKNkxwAmfZbBECxxVEAhNvVKbPVleUCw3jJbJwq8hcgI
+	s4DWDRKizcuWgVOWfOTISSvpBIWuMN3KkOIXGc/hPRC6FF7rXg/k7+m0xrxeRRQr
+	CztltEB/9gwsfBfpzhETBUBbGXP6Wbt1bYA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797355599; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:R7pAypVJOY37hgGETTodqio8ZRNNG+vvVLfjaOv8foZxutw
+	MIGpTaN0LDxZ6SARM80YuAB+OUvCH0ITrswutyH2dFjLeDG/CAzvXQI2PehE05eQ
+	heEa+fF6fdq0FQ5dgKBA68KJJ1o/lbz/943ggIzr02QvdhlwZh72D3x3GmvxdcS/
+	c3XdyYgcrlYKqwBhtx8UKUwWmFUkpPy/0JxWJbvu/mvA6RzlrGWoANNa96cXlczM
+	HLn9JOpp0gWbnp7iIQyvnkY91Tn0YEA2QOCyMPsW2KIF5QELTfpOz75kpJJ3Xa4y
+	Kp/EBJUGWDrZSyymZE1tq245hfkVYGlJk5DqkLQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZV7kGGpT8T7Knz3DgypGm2I2+TSwbaMcP4RoUwkzQxk=:rXOZmUISTr85x2M63Xwr87LG6r7u2JQQc9ohODcfm/c=;
+X-ME-Sender: <xms:Tngha6U1X80PEprY_GlG5bgVnGxyFawAfuEQJ69B6UUKj09ZXlDgfA>
+    <xme:Tngha5L1i7jymPv61ITNfd6mvcvKWD6qx0R6MWVkVRi3SRov4jvAYYGQCyMljE3We
+    tGb9cQRLxsnrr1ioevoLkAIURjaNegKtdHJDPRLgAXbeVA8Wp0>
+X-ME-Received: <xmr:TnghayCQ7tc0paLZ2uzOO-3Jfj6FKsDE8bqQcL3QtFXNj1y7BzdAPA-VCCokhFk7qeO19nmMLlnnbKxO-JJna5Aa>
+X-ME-Proxy-Cause: dmFkZTFQP3YQ28g2O214HoqjEzZn2LpiOp2UUcAWBM/AIzSFIUrfSSwMoMuI7CbLhNdzp9
+    NLAcBvrKBKvzZKeiCvAmSMlB4Z7v66jawMqUTjY3VQPNhESvQjp/ubZVdQhBIPKYbxq2iT
+    JLSD5VTtTf0Hc8nHK92+pdD4ZkzUna4/B8OEibw1cIzXshA02Ct+7RLc6gY3sXvhT2G/+1
+    8PSp1A8zQPDoJ/R4ApGMofLF1466nOHgsuV7S+CUr1Bn0Kl8pPgHKjlys6nuXNsk0s5wsf
+    dQ2NfkcpAPlsyHB6RXtryQ/i21kSEtduqt/xTMEZ58M/ptvLTVuMQ9HoVFSnhVP0bayWpX
+    ziFIbetdpycQqRGw9A1eP2149XSYTrDGJbtpOx1WU+LypfuhcEbE4rJbSmPW9QqBSM0o+v
+    gwjGdTcNtK36RRdFVwkjpF2GBjPePfyYLdQBvxcOTmT3rzwQfkVi0BoO0orAherdU7xDaP
+    dwoUzCZeMjt3gpqmRTRyu7U0Ic+i4vfZtLZ4PdDBVr7LYrDVkD1lHnwhLCCIyXUohqJZTj
+    zJ9b6a6ao/S4gUKvgfF/HEG4XlkuW39rEeSyvCxpYOk9HZ5vqV7lBc19lXTzLMs9EK1lWx
+    x7Eha4s9I7qdPLeb/P1Cff0/wPaoPGrcGdjJkG9vfaG8qP5LwNbKh59q4BrA
+X-ME-Proxy: <xmx:TnghaxfTHPH2NFfpVmFBEZ3g6YWLIaDaSjh0X7bm97FZw58SAP3P0w>
+    <xmx:Tngha526oJu-NasS7K5mUnWyQdFF0ZymgbpzBwYaTdxgFbC8_SL_iA>
+    <xmx:Tnghawg5duveWuFw1yOTFOiWbCNBodbyaXe_sLbueIoo-qMk1PwApg>
+    <xmx:Tngha6l0-sRsvfVxv5tlLVTwK-8FareGXoGSk1rr7UoI4VG8kTjZLg>
+    <xmx:T3ghaxD0wr4fiySgzZ0CXmSPnPdtmwekfz97_damv5fsRKz2vXEmZQts>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 12:26:38 -0500 (EST)
+Date: Tue, 15 Dec 2026 18:13:23 +0100
+From: Greg KH <greg@kroah.com>
+To: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+Cc: Thinh.Nguyen@synopsys.com, linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] usb: dwc3: gadget: clarify event buffer handling
+Message-ID: <2026121559-situated-engorge-d8a9@gregkh>
+References: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,34 +121,16 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
 
-Hi Greg,
+On Tue, Dec 15, 2026 at 10:30:53PM +0530, Mahendra Reddy Cheemalamarri wrote:
+> Document that 4-byte event processing and ring-wrap behaviour.
+> The current gadget driver does not use Event Data TRBs.
 
-> But why? What needs this?
+Are you just throwing a LLM at the FIXME entries?
 
-The Qualcomm glue reads the USB2 port speed during host-mode suspend to
-select the DP/DM PHY wake interrupts. Low-speed devices use the DM line;
-full- and high-speed devices use the DP line. When no device is connected,
-both lines are configured to detect a new connection.
+Please do not do that.
 
-> And didn't checkpatch complain about this line?
->
-> How was this found and tested?
-
-I ran scripts/checkpatch.pl on the patch; it reported no warnings or
-errors. I found the code while following the FIXME in the Qualcomm glue
-driver. I also ran git diff --check and built the DWC3 directory and both
-Qualcomm driver objects. I did not test this on hardware.
-
-The review is correct that my patch only moves the HCD/root-hub lookup
-into host.c; it still accesses xHCI internals. It also doesn't add the
-required locking, lifetime guarantees, or documentation for the exported
-helper's preconditions. I should not have described this as fixing the
-layering violation.
-
-Please consider this version dropped. I'll rework the design to address
-the layering and synchronization issues before sending a revised patch.
-
-Thanks,
-Mahendra Reddy
+greg k-h
