@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797354696;
-	b=SH9kS1YhoM7D/L2hDeXayA3XuT/3lUxU1O+BPWP5EZWzQ05mUfXPUokV39ZAlwDzAOLq
-	 iQRN7hqQ1WQ/z0LHRYgWrvhBBWeCvLbehIoZvy7M+0wefrEjUGS9jIVizMvQKuBLQx/C6
-	 URQuC2PJwcb2VaFUzPawU8a2oeHAhoLC/ReUStFbsFtoMcImFl4xCpL59r6g7E0F/zarn
-	 Lie+4yrcb6RLRr34nEavL5SQfy0yZpN3v8eEI/ki/L4kW2VQojtfWiOZJF/Jm6FpWg8Hg
-	 K+7g7+kNjocK5UHF8vZUlyPZH1MvAe3UxOPfA1gYvfFcApEknDSWJkkExetkSMtfdKg==
+	b=wbKmzs2LOg5HCbOVXsea4LM0Q74NIgn8LODv1JFnw7zNqC5+NDhqtkaKWxaqjzRXVrib
+	 H1DBZba5iRA5KJY/QiM6E1zDWI6+tIKX1Flw9pIRlwUQ4OVSLuH+CIjG0S3U87HgbCUc6
+	 +bS/eaeTVXL6URB8ObFFBTL9hpY12rnTvskjrwqteWNPfZfGGZSb5Xj+jNZ7INE4GDnzJ
+	 AtV6UtWIOk5v+k6WwPkv/gEB+ss98kvgfLfeubZ7lsUpBLbudirFRMAMgPV0Ov74tFYck
+	 VbcOaGXZvktLs9JWJEh/vyvZ1TJl+H+JN5bd3kUobebmFC90alHUG4dhYB9bBhZUV/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797354696;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LBrjg6r3UvLFjjb8LpCLt84TB3PObkG68+k61sq0uMs=;
-	b=BXcnUOM3OGZbIEyQTzNe0flVqWJn86t+eHh1HzkA1ekGKO9Z+HF6rX28M5+pvjm5GJz1
-	 UB0PTeW/Hm6tdVJj+Cv9/Exo0ht8HCS84AEemcagUqmLyfDoStp1zj8bxRl8fpA0AxAxi
-	 ZvJRdd/NX+zXCCoaQkRPTUSeghQsjO4zKiPECH5iiJ7GMUKfUmCXcqDlbGlluWmyn90De
-	 tsInz8D/m2Sjqkg4qI9nM7WClEH3s5shaFCI6i5qmcKJSi35f8ZR8wcZTWbUHfcyLGZkz
-	 SwIa0LFKAQVF79QrschMFR4KcNHX981SSn8z7maYgUM+jDiukEKDfcvpOK5jGKuZ3UQ==
+	bh=Sfx48mnlSzA9juPZrHpfuNDlgGKvJlpaRIbPEZ2fURU=;
+	b=N4oLqz9OSX77CTpR17M0qbjiMQwpnNHcNHyse+jAbnw5WxbxEfCuUX2UXs2JvEK29v9T
+	 8w9fQoOHYUkASbCQEkqzpF/YfsEBbPTP4d5KzKaqkuVNiQPSBoUbnOt3Q0rv/MyxTAPXS
+	 W2tdRrEqc7+6IxtR8ZmRAwX4bFNJ/YsqaZ2/BCmRnBSwSbod/+D1cdRfKPTZmHIdm40S8
+	 nrNjwVyICOzr56WQ/u+k2hIFyw/3l9eOCyrPz+rTx1MFDGGWlSaeOMkKdD+n0G6XJPo9k
+	 oUjzRNkyyh3d+oBSfOyTwG35ENXmt3+vb+fQ+znPJs4auaprRSCrCQ0XpKhcoyBMZRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m48GxJzS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLryqP+K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6963A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD566606A338
 	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 17:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m48GxJzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AF31F01564;
-	Tue, 15 Dec 2026 17:11:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLryqP+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8771F00936;
+	Tue, 15 Dec 2026 17:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797354696;
-	bh=LBrjg6r3UvLFjjb8LpCLt84TB3PObkG68+k61sq0uMs=;
+	bh=Sfx48mnlSzA9juPZrHpfuNDlgGKvJlpaRIbPEZ2fURU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m48GxJzSVTsd49s0leiz319LojuHB1PtzEtziKpv8C9yXKanxPdnBX22ndx67kFZm
-	 BONS8UO7UyZ1SyhmFPplqQUvvU2pMZSAOXXdOFPRagMDDlZ7+9XJAmGIQB4WmysFpb
-	 gP0dxWtTuKDOZT7dnzY1EjMB8y3T7tUmU64fFXoZlSZA79Uj6ZZKAoKooZtCh3wdDA
-	 inak8Y3Gafl6Rn1yEgWcn613snOCJB4N2wLQ8FdZkq52ZYpz9HNlU8pUkEiwtAxATv
-	 qz0UVHwZKp4g+g2KiTU0u39YK9R7rZw6b1k/8f99ho1+sVhhaWTKC8vsU/tnRNOy/E
-	 cuik3tSJdBtxA==
-Message-ID: <sashiko-outbox-271137@kernel.org>
+	b=OLryqP+KlqRNJli8whtpun8oE+HaMNkhq42pczXJWKnEGHT6D1DLrqnYG2ubq/8R1
+	 usjcT8MvUTIA4ot0EZxjx8rUKFgj6n0KspT/qW9d+k3evY1uNEN/VRGtTVUvC6T4j3
+	 MARv2Pq0aTdiS3uOdWFGkjhyrJeRVnF7NZ1O2ixglHLB0T8mjq4z2LN/zjy44TpIdt
+	 7+JkVB0T8aJTm8jAWTpgEnGSrWbowtdm1A0T+HQSntGH44H9xnlSMx9wxhorKaEJTR
+	 8VV+yLvg1AmYpms3NaCzGOvj4S5dKcY2hjPhHn3PYytGwZCz7HGceY/7C6JBKIETEz
+	 YO31B6CMf3Muw==
+Message-ID: <sashiko-outbox-271138@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 2/3] net: usb: ax88179: Add PTP
- Implementation
+Subject: Re: [PATCH net-next v3 3/3] net: usb: ax88179: Enable PTP
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Birger Koblitz" <mail@birger-koblitz.de>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
+In-Reply-To: <20261214-ptp-v3-3-6c4e3f343c31@birger-koblitz.de>
 References: <20261214-ptp-v3-0-6c4e3f343c31@birger-koblitz.de>
- <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
+ <20261214-ptp-v3-3-6c4e3f343c31@birger-koblitz.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,678 +60,612 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:11:35 +0000
+Date: Tue, 15 Dec 2026 17:11:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 27 potential
+Thank you for your contribution! Sashiko AI review found 28 potential
 issues to consider:
-- [High] net: usb: ax88179: leaked TX SKBs and drained timestamps in
-  match_ptp_ts()
-- [Medium] net: usb: ax88179: wrong msgtype check and TWO_STEP filter in
-  match_ptp_ts()
-- [Medium] net: usb: ax88179: hwtstamp ops claim HWTSTAMP_FILTER_ALL
-  despite PTP filter
-- [Medium] net: usb: ax88179: ax88179a_ptp_register() fails to exclude
-  AX88772D chips
-- [Medium] net: usb: ax88179: ax88179a_ptp_register() unconditionally
-  strips SG and TSO
-- [Medium] net: usb: ax88179: ax88179a_ptp_register() returns 0 when PTP
+- [Critical] net: usb: ax88179: recursive tx_skbs.lock deadlock in
+  ax88179a_tx_fixup()
+- [Critical] net: usb: ax88179: spinlock self-deadlock in
+  ax88179a_tx_fixup()
+- [High] net: usb: ax88179: ax88179a_tx_fixup() writes jiffies to wrong
+  skb->cb
+- [High] net: usb: ax88179: SKB leak on skb_clone() failure in
+  ax88179a_tx_fixup()
+- [High] net: usb: ax88179: premature PTP work cancellation in
+  ax88179a_suspend()
+- [High] net: usb: ax88179: leaked tx_skbs and drained ptp_info_buf in
+  TX TS matching
+- [Medium] net: usb: ax88179: HWTSTAMP_FILTER_ALL advertised despite
+  PTP-only HW
+- [Medium] net: usb: ax88179: TX/RX fixup ignores tx_tstamp and
+  rx_tstamp flags
+- [Medium] net: usb: ax88179: SKBTX_IN_PROGRESS set after
+  skb_tx_timestamp()
+- [Medium] net: usb: ax88179: AX88279 PHC exposed uninitialized in
+  ax88179a_bind()
+- [Medium] net: usb: ax88179: ptp_config() on link up resets addend and
+  gates clocks
+- [Medium] net: usb: ax88179: AX_USB_EP4_EN left set when PTP_1588_CLOCK
   is disabled
-- [Medium] net: usb: ax88179: broken CONFIG_PTP_1588_CLOCK=3Dn handling in
-  ptp_register()
-- [Medium] net: usb: ax88179: ep4_buf leak on usb_alloc_urb() failure in
-  ptp_register()
-- [Medium] net: usb: ax88179: ax88179a_ptp_unregister() leaks ep4_buf on
-  every unbind
-- [Medium] net: usb: ax88179: ignored USB write errors and timeout in
-  ptp_config()
-- [Medium] net: usb: ax88179: hwtstamp tx_tstamp/rx_tstamp flags ignored
-  by driver
-- [Medium] net: usb: ax88179: short URB stops polling in
-  ax88279_read_ts_complete()
-- [Medium] net: usb: ax88179: unthrottled URB resubmit in
-  ax88279_read_ts_complete()
-- [Medium] net: usb: ax88179: unchecked ptp_info_buf wraparound drops TX
-  timestamps
+- [Medium] net: usb: ax88179: unconditional PTP strips AX88179A SG and
+  TSO offloads
+- [Medium] net: usb: ax88179: AX88179A TX timestamp poll scheduled
+  before URB submit
+- [Medium] net: usb: ax88179: orphaned PTP SKB on skb_copy_expand()
+  failure in tx_fixup
+- [Medium] net: usb: ax88179: out-of-bounds metadata reads in
+  ax88179a_rx_fixup()
+- [Medium] net: usb: ax88179: data race on ptp->ep4_buf in
+  ax88179a_ptp_read_ts()
+- [Medium] net: usb: ax88179: unlocked PHC clock RMW in
+  ax88179a_ptp_adjtime()
+- [Medium] net: usb: ax88179: unthrottled URB resubmit and log flood on
+  AX88279 errors
+- [Medium] net: usb: ax88179: missing ptp_config() before PHY
+  power-cycle in resume
+- [Medium] net: usb: ax88179: missing PTP work cancel and tx_skbs purge
+  on stop
 - [Medium] net: usb: ax88179: ax88179a_ptp_read_ts() detaches netdev on
   any error
-- [Medium] net: usb: ax88179: unmasked upper 16 bits in AX88279 48-bit
-  clock reads
-- [Medium] net: usb: ax88179: unchecked short USB reads in PTP clock and
-  PPS helpers
-- [Medium] net: usb: ax88179: unlocked clock RMW race in
-  ax88179a_ptp_adjtime()
-- [Medium] net: usb: ax88179: clock underflow and unmasked read in
-  ax88179a_ptp_adjtime()
-- [Medium] net: usb: ax88179: ptp_config() resets addend register,
-  wiping adjfine()
-- [Low] net: usb: ax88179: open-coded scaled_ppm math in
-  ax88179a_ptp_adjfine()
-- [Low] net: usb: ax88179: unused variable ptp_data in
-  ax88179a_ptp_config()
-- [Low] net: usb: ax88179: unused urb/ctrlreq on AX88179A and dead PTP
-  fields
-- [Low] net: usb: ax88179: oversized wLength in ax88179a_ptp_read_ts()
-- [Low] net: usb: ax88179: redundant write to ax179_data after
-  ptp_clock_register()
-- [Low] net: usb: ax88179: missing EP4 bulk-IN validation in
-  ax88179a_ptp_register()
-- [Low] net: usb: ax88179: ax88179a_process_rx_ts() omits 16-bit mask on
-  timestamp_h
+- [Medium] net: usb: ax88179: short EP4 transfer stops TX timestamp URB
+  resubmission
+- [Medium] net: usb: ax88179: leak of ptp->ep4_buf in
+  ax88179a_ptp_unregister()
+- [Medium] net: usb: ax88179: leak of ptp->ep4_buf on usb_alloc_urb()
+  failure
+- [Low] net: usb: ax88179: redundant skb_clone() before
+  skb_copy_expand() in tx_fixup
+- [Low] net: usb: ax88179: unvalidated USB endpoint 4 in
+  ax88279_ptp_read_ts()
+- [Low] net: usb: ax88179: unmasked 48-bit seconds in RX and AX88279 PTP
+  reads
 --
 
-commit 9addeff958e14721303cd82707a4a2257ec94328
+commit 4ad5fdb7ee2c77b1ca1aad4bb637f3ea7d938dd7
 Author: Birger Koblitz <mail@birger-koblitz.de>
 
-net: usb: ax88179: Add PTP Implementation
+net: usb: ax88179: Enable PTP
 
-This commit adds PTP hardware clock and TX/RX hardware timestamping support
-for ASIX AX88179A and AX88279 USB Ethernet adapters.
+This commit wires up PTP hardware timestamping for AX88179A-based USB
+Ethernet devices during bind, unbind, suspend, resume, link state changes,
+and in the TX and RX packet paths.  It also adds ethtool timestamping
+capability reporting and hardware timestamping netdev ops.
 
-> diff --git a/drivers/net/usb/ax88179a_ptp.c b/drivers/net/usb/ax88179a_pt=
-p.c
-> new file mode 100644
-> index 0000000000000..27f0cf6811774
-> --- /dev/null
-> +++ b/drivers/net/usb/ax88179a_ptp.c
+> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179=
+a_devices.c
+> index 69095110e7043..f73df9224b6f0 100644
+> --- a/drivers/net/usb/ax88179a_devices.c
+> +++ b/drivers/net/usb/ax88179a_devices.c
 
 [ ... ]
 
-> +static int ax88279_ptp_clk_read(struct usbnet *dev, u16 offset, u16 len,=
- void *data)
-> +{
-> +	int ret;
+> @@ -145,6 +147,15 @@ static int ax88179a_suspend(struct usb_interface *in=
+tf, pm_message_t message)
+>  		rtnl_unlock();
+>  	}
+> =20
+> +	if (netif_running(dev->net))
+> +		ax88179a_ptp_kill_urbs(dev);
 > +
-> +	ret =3D ax88179_read_cmd(dev, AX_PTP_CLK, 0x0002, offset, len, data);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can a short USB control read slip past this check?  ax88179_read_cmd() retu=
-rns
-the number of bytes actually transferred, so 0 <=3D ret < len is silently t=
-urned
-into 0 here.
-
-The same ret < 0 check is used in ax88179a_ptp_adjtime(),
-ax88179a_ptp_gettime64(), ax88179a_ptp_pps_ctrl(), ax88279_ptp_pps_ctrl(),
-ax88179a_ptp_config(), and ax88279_ptp_config().  A short read leaves unread
-bytes zeroed, causing truncated timestamps or corrupted values to be written
-back during read-modify-write sequences.  Verifying ret !=3D expected_len a=
-nd
-returning -EIO (or -ENODATA) would catch short transfers.
-
-[ ... ]
-
-> +void ax88179a_process_rx_ts(struct sk_buff *skb, u64 timestamp_l, u64 ti=
-mestamp_h)
-> +{
-> +	struct skb_shared_hwtstamps *shhwtstamps =3D skb_hwtstamps(skb);
-> +	u64 time64;
-> +
-> +	timestamp_h <<=3D 32;
-> +	timestamp_h |=3D (timestamp_l >> 32) & 0xFFFFFFFF;
-> +	time64 =3D (timestamp_h * NSEC_PER_SEC);
-> +	time64 +=3D (timestamp_l & 0xFFFFFFFF);
-
-[Severity: Low]
-Should timestamp_h be masked to 16 bits (timestamp_h & 0xFFFF) before shift=
-ing
-left by 32?  The rest of the driver treats hardware seconds as 48 bits with=
- a
-16-bit sec_h field, so any non-zero bits in [31:16] of the second 64-bit RX
-metadata word would overflow the multiplication by NSEC_PER_SEC and corrupt
-the RX timestamp.
-
-[ ... ]
-
-> +static int ax88179a_ptp_adjfine(struct ptp_clock_info *ptp, long scaled_=
-ppm)
-> +{
-> +	long ppb =3D scaled_ppm_to_ppb(scaled_ppm);
-
-[ ... ]
-
-> +	if (ppb < 0) {
-> +		neg_adj =3D true;
-> +		ppb =3D -ppb;
+> +	if (priv->ptp) {
+> +		if (priv->chip_version =3D=3D AX_VERSION_AX88179A)
+> +			cancel_work_sync(&priv->ptp->req_tx_timestamp);
+> +		cancel_work_sync(&priv->ptp->process_ptp_info_buf);
 > +	}
 > +
-> +	adjust_val =3D AX88179A_BASE_ADDEND;
-> +	adjust_val *=3D ppb;
-> +	adjust_val =3D div_u64(adjust_val, NSEC_PER_SEC);
-> +
-> +	if (neg_adj)
-> +		new_addend_val =3D (u32)(AX88179A_BASE_ADDEND - adjust_val);
-> +	else
-> +		new_addend_val =3D (u32)(AX88179A_BASE_ADDEND + adjust_val);
-
-[Severity: Low]
-Could this use adjust_by_scaled_ppm(AX88179A_BASE_ADDEND, scaled_ppm) inste=
-ad
-of open-coding the calculation via scaled_ppm_to_ppb()?  The standard helper
-avoids duplicating the math and preserves sub-ppb fractional precision.
-
-[ ... ]
-
-> +	nsec =3D get_unaligned_le32(timestamp);
-> +	sec =3D get_unaligned_le64(&timestamp[4]);
-> +	if (delta < 0)
-> +		delta_is_neg =3D true;
-> +	d =3D abs(delta);
-> +
-> +	d_sec =3D div_u64_rem(d, NSEC_PER_SEC, &d_nsec);
-> +	if (delta_is_neg) {
-> +		if (d_nsec > nsec) {
-> +			nsec +=3D NSEC_PER_SEC;
-> +			sec -=3D 1;
-> +		}
-> +		nsec -=3D d_nsec;
-> +		sec -=3D d_sec;
-> +	} else {
-> +		nsec +=3D d_nsec;
-> +		if (nsec >=3D NSEC_PER_SEC) {
-> +			sec +=3D 1;
-> +			nsec -=3D NSEC_PER_SEC;
-> +		}
-> +		sec +=3D d_sec;
-> +	}
-
-[Severity: Medium]
-Can sec underflow here or abs(delta) hit signed overflow?  Because
-ptp_clock_adjtime() validates ts2 + ts without an exclusive clock lock, a
-concurrent clock_settime() lowering the clock (or a short USB read leaving
-timestamp zeroed) can make sec < d_sec, wrapping unsigned u64 sec to near
-2^48 - 1 seconds.
-
-If delta is S64_MIN, abs(delta) also invokes signed negation UB; computing
-delta < 0 ? -(u64)delta : (u64)delta avoids that.  In addition, nsec is nev=
-er
-checked against NSEC_PER_SEC, so an out-of-range hardware value can overflow
-u32 on nsec +=3D d_nsec or expose a denormalized tv_nsec in
-ax88179a_ptp_gettime64().
-
-[ ... ]
-
-> +	if (ax179_data->chip_version =3D=3D AX_VERSION_AX88279)
-> +		ret =3D ax88279_ptp_clk_write(ax88179a_ptp->dev, AX88179A_PTP_SET_80B_=
-LCK,
-> +					    AX_PTP_DATA_LEN, timestamp);
-> +	else
-> +		ret =3D ax88179_write_cmd(ax88179a_ptp->dev, AX_PTP_OP, AX_SET_LOCAL_C=
-LOCK, 0,
-> +					AX_SET_LOCAL_CLOCK_SIZE, &timestamp);
-
-[Severity: Medium]
-Does anything serialize this read-modify-write against concurrent
-ax88179a_ptp_settime64() or ax88179a_ptp_adjtime() calls?  get_posix_clock()
-only holds down_read(&clk->rwsem), so multiple PHC operations run in parall=
-el
-across slow USB control transfers:
-
-CPU0                              CPU1
-ax88179a_ptp_adjtime(delta)
-  read clock -> T0
-                                  ax88179a_ptp_settime64(T_new)
-                                    write clock =3D T_new
-  write clock =3D T0 + delta        <-- clobbers T_new
-
-Similarly, ax88179a_ptp_adjfine(), ptp_config(), and pps_ctrl() access PTP
-registers without shared serialization.  Protecting these operations with a
-mutex in struct ax88179a_ptp (kept unlocked around ptp_clock_unregister())
-would prevent lost updates and the TOCTOU underflow window.
-
-[ ... ]
-
-> +static int ax88179a_ptp_gettime64(struct ptp_clock_info *ptp,
-> +				  struct timespec64 *ts)
-> +{
-
-[ ... ]
-
-> +	nsec =3D get_unaligned_le32(timestamp);
-> +	sec =3D get_unaligned_le64(&timestamp[4]);
-> +	ts->tv_nsec =3D nsec;
-> +	ts->tv_sec =3D sec;
-
-[Severity: Medium]
-Does reading 12 bytes on AX88279 into timestamp[] corrupt sec if bytes 10..=
-11
-contain non-zero hardware bits?  The write paths clear the last two bytes
-because only 48 bits hold seconds, so both ax88179a_ptp_gettime64() and
-ax88179a_ptp_adjtime() should mask sec with GENMASK_ULL(47, 0) (or zero
-bytes 10..11 before decoding).
-
-[ ... ]
-
-> +static int match_ptp_ts(struct ax88179a_ptp *ptp, struct ptp_header *ptp=
-_hdr,
-> +			struct sk_buff *skb, int type)
-> +{
-
-[ ... ]
-
-> +		if (ptp_info->sequence_id =3D=3D sequence_id &&
-> +		    (ptp_hdr->tsmt & 0xf) =3D=3D ptp_info->msg_type) {
-> +			struct skb_shared_hwtstamps shhwtstamps;
-> +			u64 timestamp_h, timestamp_l;
-> +			u8 msgtype;
-> +			u64 time64;
-> +
-> +			timestamp_l =3D ptp_info->nsec;
-> +			timestamp_h =3D ptp_info->sec;
-> +			time64 =3D timestamp_h * NSEC_PER_SEC;
-> +			time64 +=3D timestamp_l & 0xFFFFFFFF;
-> +			memset(&shhwtstamps, 0, sizeof(shhwtstamps));
-> +			shhwtstamps.hwtstamp =3D ns_to_ktime(time64);
-> +
-> +			msgtype =3D ptp_get_msgtype(ptp_hdr, type);
-> +			if (ptp_hdr->flag_field[0] & 0x2 || (msgtype !=3D 0 && msgtype !=3D 3=
-))
-> +				skb_tstamp_tx(skb, &shhwtstamps);
-> +			found =3D true;
-> +		}
-> +		ptp->ptp_info_buf_tail++;
-> +		ptp->ptp_info_buf_tail %=3D AX88179A_PTP_INFO_BUF_SIZE;
-> +	}
-
-[Severity: Medium]
-Should the comparison use ptp_get_msgtype(ptp_hdr, type) instead of
-ptp_hdr->tsmt & 0xf?  For PTPv1 frames, ptp_get_msgtype() reads hdr->contro=
-l,
-so matching tsmt & 0xf fails on PTPv1 packets.
-
-Also, why is skb_tstamp_tx() gated on ptp_hdr->flag_field[0] & 0x2 for Sync
-and Pdelay_Resp frames?  ax88179a_hwtstamp_set() only supports HWTSTAMP_TX_=
-ON
-(not one-step modes), so skipping frames without the PTPv2 two-step flag
-silently drops requested TX timestamps on those packets (and checks an
-unrelated byte on PTPv1 Sync frames).
-
-> +static void ax88279_process_tx_ts(struct work_struct *work)
-> +{
-> +	struct ptp_header *ptp_hdr;
-> +	struct sk_buff *skb, *tmp;
-> +	struct ax88179a_ptp *ptp;
-> +	unsigned long flags;
-> +	int type;
-> +
-> +	ptp =3D container_of(work, struct ax88179a_ptp, process_ptp_info_buf);
-> +
-> +	spin_lock_irqsave(&ptp->tx_skbs.lock, flags);
-> +	skb_queue_walk_safe(&ptp->tx_skbs, skb, tmp) {
-> +		type =3D ptp_classify_raw(skb);
-> +		if (type !=3D PTP_CLASS_NONE) {
-> +			ptp_hdr =3D ptp_parse_header(skb, type);
-> +			if (ptp_hdr)
-> +				match_ptp_ts(ptp, ptp_hdr, skb, type);
-> +		}
-> +	}
-> +	spin_unlock_irqrestore(&ptp->tx_skbs.lock, flags);
-> +}
+>  	ret =3D usbnet_suspend(intf, message);
 
 [Severity: High]
-Does ignoring the return value of match_ptp_ts() leak matched SKBs in
-ptp->tx_skbs and drain queued timestamps for later packets?
+Can ax88179a_tx_fixup() re-schedule req_tx_timestamp after
+cancel_work_sync() returns here?
 
-skb_tstamp_tx() does not unlink or free the original SKB, so matched SKBs s=
-tay
-at the head of ptp->tx_skbs until aged out.  When a second PTP packet is se=
-nt
-within AX88179A_PTP_TIMEOUT, ax88279_process_tx_ts() visits the stale first
-SKB first, and match_ptp_ts() unconditionally advances ptp_info_buf_tail on
-every non-matching entry until tail =3D=3D head, permanently discarding the=
- new
-timestamps intended for subsequent SKBs.  Even after unlinking matched SKBs,
-any earlier unmatched SKB at the head of tx_skbs will still drain the entire
-ring.
+EVENT_DEV_ASLEEP is only set and in-flight TX drained inside
+usbnet_suspend(), so a concurrent transmit can still queue work before
+suspend completes:
 
-Retaining matched SKBs also repeatedly re-runs ptp_classify_raw() (a BPF
-program) and skb_tstamp_tx() under nested IRQ-disabled spinlocks, and
-ax88279_read_ts_complete() schedules this work even when zero valid entries
-arrived.
+CPU0                              CPU1
+ax88179a_suspend()
+  cancel_work_sync(&req_tx_timestamp)
+                                  ax88179a_tx_fixup()
+                                    !test_bit(EVENT_DEV_ASLEEP, ...)
+                                    schedule_work(&req_tx_timestamp)
+  usbnet_suspend()
+  ax88179_set_pm_mode(dev, false)
+                                  ax88179a_ptp_read_ts_work()
+                                    ax88179a_ptp_read_ts()
+                                      ax88179_read_cmd()  <-- USB I/O while=
+ suspended
+                                      netif_device_detach()
 
-> +static void ax88279_read_ts_complete(struct urb *urb)
-> +{
+Any negative USB error from that read permanently detaches dev->net.  In
+addition, netif_running(dev->net) is checked outside rtnl_lock() before
+ax88179a_ptp_kill_urbs(), and when WoL is enabled phylink_suspend() does
+not flush pl->resolve, so an in-flight ax88179a_mac_link_up() can still
+call ptp_read_ts().  Killing PTP URBs and cancelling both work items after
+usbnet_suspend() avoids the TX race.
 
 [ ... ]
 
-> +	if (urb->actual_length < AX88279_PTP_EP4_SIZE)
-> +		return;
+> @@ -213,7 +224,8 @@ static int ax88179a_resume(struct usb_interface *intf)
+>  		ax88179_write_cmd(dev, AX88179A_PHY_POWER, 0, 0, 1, &reg8);
+>  		msleep(250);
+>  	}
+> -	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+> +	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
+> +			  ax179_data->ptp ? AX_USB_EP4_EN : 0, 0, NULL);
+> =20
+>  	/* Now, that AX_FW_MODE_179A is enabled, the PHY needs a power-cycle.
+>  	 * PHY-power is re-enabled in ax88179a_reset()
 
 [Severity: Medium]
-Does returning here permanently stop AX88279 TX timestamp polling?  This ea=
-rly
-return bypasses the out: label and ptp->ptp_read_ts(dev), which is the only
-resubmission path once link is up, so a single short bulk IN transfer halts
-all subsequent TX timestamps until the link flaps.
+Does ax88179a_resume() need to call ptp_config() before cycling
+AX88179A_PHY_POWER?
+
+ax88179a_bind() notes that AX88179A requires a PHY power-cycle after
+ptp_config() for PTP settings to take effect, but ax88179a_resume() cycles
+the PHY without calling ptp_config() and ax88179a_mac_link_up() later runs
+ptp_config() with no power-cycle.  Also, if the interface or link remains
+down after resume, neither AX88179A nor AX88279 restores PTP clock
+registers while /dev/ptpN stays registered.
 
 [ ... ]
 
-> +			ptp->ptp_info_buf_head++;
-> +			ptp->ptp_info_buf_head %=3D AX88179A_PTP_INFO_BUF_SIZE;
-> +		}
-> +	}
-> +	spin_unlock_irqrestore(&ptp->ptp_info_buf_lock, flags);
-
-[Severity: Medium]
-Can ptp_info_buf_head wrap around onto ptp_info_buf_tail and silently drop
-all buffered TX timestamps?  Both ax88279_read_ts_complete() and
-ax88179a_ptp_read_ts() advance head without checking for a full ring, so on=
-ce
-256 entries accumulate before process_ptp_info_buf drains them, tail =3D=3D=
- head
-makes match_ptp_ts() treat the full buffer as empty.
-
-> +	schedule_work(&ptp->process_ptp_info_buf);
-> +out:
-> +	switch (status) {
-> +	case 0: /* success */
-> +		break;
-> +	case -ECONNRESET:
-> +	case -ENOENT:		/* urb killed */
-> +	case -ESHUTDOWN:	/* hardware gone */
-> +		netif_info(dev, ifdown, dev->net,
-> +			   "PTP Timestamp URB error, code %d\n", status);
-> +		return;
-> +	default:
-> +		netdev_info(dev->net, "PTP Timestamp URB status %d\n", status);
-> +		break;
-> +	}
-> +	ptp->ptp_read_ts(dev);
-> +}
-
-[Severity: Medium]
-Can persistent USB errors such as -EPIPE, -EPROTO, -ETIME, or -EILSEQ trigg=
-er
-an unthrottled URB resubmission storm and log flood here?  Unlike usbnet's
-rx_complete(), the default branch logs an unratelimited netdev_info() and
-immediately resubmits the bulk URB without halt recovery or backoff.
-
-Also, schedule_work(&ptp->process_ptp_info_buf) is called unconditionally e=
-ven
-when none of the slots had AX179A_PTP_INFO_STATUS set, unlike
-ax88179a_ptp_read_ts() which checks if (count).
-
-[ ... ]
-
-> +static int ax88179a_ptp_read_ts(struct usbnet *dev)
-> +{
-
-[ ... ]
-
-> +	memset(ptp->ep4_buf, 0, AX88279_PTP_EP4_SIZE);
-> +	ret =3D ax88179_read_cmd(dev, AX_PTP_TIMESTAMP_REQ, 0, 0, AX88279_PTP_E=
-P4_SIZE, ptp->ep4_buf);
-
-[Severity: Low]
-Should this request sizeof(struct ptp_info_179a) * AX88179A_PTP_QUEUE_SIZE
-(60 bytes) instead of AX88279_PTP_EP4_SIZE (131 bytes)?  ax88179a_ptp_confi=
-g()
-programs AX88179A_PTP_MEM_SEG_SIZE to 60 bytes and this function only parses
-60 bytes, so passing the AX88279 bulk size allocates a larger bounce buffer
-and requests 71 extra bytes beyond the configured segment.
-
-> +	if (ret < 0) {
-> +		netdev_err(dev->net, "Error submitting PTP control message: status=3D%=
-d", ret);
-> +		netif_device_detach(dev->net);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Does calling netif_device_detach() on any negative error permanently brick
-the network interface on a single transient USB control failure (such as
--ETIMEDOUT or -EPROTO)?  ax88279_ptp_read_ts() restricts
-netif_device_detach() to ret =3D=3D -ENODEV, and nothing in ax88179 re-atta=
-ches
-the device without a replug or resume.
-
-[ ... ]
-
-> +static int ax88179a_ptp_config(struct usbnet *dev, int speed)
-> +{
-> +	struct ax88179_data *ax179_data =3D dev->driver_priv;
-> +	u32 new_addend_val =3D AX88179A_BASE_ADDEND;
-> +	struct ax88179a_ptp *ptp_data;
-
-[ ... ]
-
-> +	if (!ax179_data->ptp)
-> +		return -EOPNOTSUPP;
-> +	ptp_data =3D ax179_data->ptp;
-
-[Severity: Low]
-ptp_data is assigned here and never read, which triggers a
--Wunused-but-set-variable warning under W=3D1 builds.
-
-> +	ret =3D ax88179a_ptp_pps_ctrl(dev, true);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ADDEND, 0, new_addend_val);
-
-[Severity: Medium]
-Does programming AX88179A_BASE_ADDEND here (and in ax88279_ptp_config()) wi=
-pe
-out any frequency adjustment previously applied via ax88179a_ptp_adjfine()?
-When link comes up or flaps, ptp_config() silently resets the hardware timer
-rate back to nominal while userspace PTP daemons assume the dialed frequency
-is still active.  Caching the active addend in struct ax88179a_ptp and
-writing that cached value in ptp_config() would preserve it.
-
-[ ... ]
-
-> +	do {
-> +		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SET, 0, 0);
-> +		ret =3D ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_STATUS,
-> +				       0, 1, &reg8);
-> +		if (ret < 0)
-> +			return ret;
-> +		reg8 &=3D AX_PTP_MEM_SEG_MASK;
-> +
-> +		if (timeout++ > 5)
-> +			break;
-> +	} while (reg8 !=3D AX_PTP_MEM_SEG_0);
-
-[Severity: Medium]
-Should this loop return -ETIMEDOUT if it breaks out without seeing
-AX_PTP_MEM_SEG_0?  Both ax88179a_ptp_config() and ax88279_ptp_config() also
-ignore the return values of most USB register writes (including
-ax88279_ptp_pps_ctrl()), returning 0 even when PTP hardware setup only
-partially succeeded.
-
-[ ... ]
-
-> +int ax88179a_hwtstamp_set(struct net_device *net,
-> +			  struct kernel_hwtstamp_config *config,
-> +			  struct netlink_ext_ack *extack)
+> @@ -353,6 +365,41 @@ static int ax88179a_set_eee(struct net_device *net, =
+struct ethtool_keee *edata)
+>  	return phylink_ethtool_set_eee(ax179_data->phylink, edata);
+>  }
+> =20
+> +static int ax88179a_get_ts_info(struct net_device *net,
+> +				struct kernel_ethtool_ts_info *info)
 > +{
 > +	struct ax88179_data *ax179_data =3D netdev2data(net);
-> +	struct ax88179a_ptp *ptp_data =3D ax179_data->ptp;
 > +
 > +	if (!ax179_data->ptp)
-> +		return -EOPNOTSUPP;
+> +		return ethtool_op_get_ts_info(net, info);
 > +
-> +	switch (config->tx_type) {
-> +	case HWTSTAMP_TX_OFF:
-> +		/* Cannot disable rx/tx timestamping separately.
-> +		 * Do nothing here.
-> +		 */
-> +		ptp_data->tx_tstamp =3D false;
-> +		break;
+> +	info->so_timestamping =3D SOF_TIMESTAMPING_TX_SOFTWARE |
+> +				SOF_TIMESTAMPING_RX_SOFTWARE |
+> +				SOF_TIMESTAMPING_SOFTWARE |
+> +				SOF_TIMESTAMPING_TX_HARDWARE |
+> +				SOF_TIMESTAMPING_RX_HARDWARE |
+> +				SOF_TIMESTAMPING_RAW_HARDWARE;
+> +
+> +	info->phc_index =3D ax179_data->ptp->phc_index;
+> +
+> +	info->tx_types =3D BIT(HWTSTAMP_TX_OFF) |
+> +			 BIT(HWTSTAMP_TX_ON);
+> +
+> +	info->rx_filters =3D BIT(HWTSTAMP_FILTER_NONE) |
+> +			   BIT(HWTSTAMP_FILTER_ALL) |
 
 [Severity: Medium]
-Are ptp_data->tx_tstamp and ptp_data->rx_tstamp ever consulted outside
-ax88179a_hwtstamp_get()?  Neither ptp_config() nor the RX/TX datapaths check
-these flags, so hardware timestamping stays enabled and delivers timestamps
-even when userspace disables it via SIOCSHWTSTAMP or before it is ever
-enabled.
+Should HWTSTAMP_FILTER_ALL be advertised here when hardware only
+timestamps PTP event frames?
 
-> +	if (config->rx_filter =3D=3D HWTSTAMP_FILTER_NONE) {
-> +		/* Couldn't disable rx/tx timestamping separately.
-> +		 * Do nothing here.
-> +		 */
-> +		ptp_data->rx_tstamp =3D false;
-> +	} else {
-> +		ptp_data->rx_tstamp =3D true;
-> +		/* TS is set for all frame types, not only those requested */
-> +		config->rx_filter =3D HWTSTAMP_FILTER_ALL;
+ax88279_ptp_config() enables PTP-specific parser bits in AX_PTP_RX_CTRL0
+and ax88179a_ptp_config() sets AX_PTP_RX_FILTER_GENERAL_MSG, so non-PTP
+packets do not receive hardware RX timestamps.  Advertising and reporting
+HWTSTAMP_FILTER_ALL misleads tools such as chronyd or tcpdump.  In
+addition, ax88179a_hwtstamp_set() accepts any non-HWTSTAMP_FILTER_NONE
+value without returning -ERANGE and overwrites it to HWTSTAMP_FILTER_ALL.
+
+[ ... ]
+
+> @@ -606,6 +669,11 @@ static void ax88179a_mac_link_up(struct phylink_conf=
+ig *config,
+> =20
+>  	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
+>  			 AX_MAC_RX_PATH_READY | AX_MAC_TX_PATH_READY);
+> +
+> +	if (ax179_data->ptp) {
+> +		ax179_data->ptp->ptp_config(dev, speed);
+> +		ax179_data->ptp->ptp_read_ts(dev);
 > +	}
+>  }
 
 [Severity: Medium]
-Does reporting HWTSTAMP_FILTER_ALL here (and in ax88179a_hwtstamp_get())
-violate the hardware timestamping UAPI contract?  ax88179a_ptp_config() sets
-AX_PTP_RX_FILTER_GENERAL_MSG and ax88279_ptp_config() configures
-AX_PTP_RX_CTRL0_DEFAULT to parse only PTP event frames, not all incoming
-packets.  Unsupported filters such as HWTSTAMP_FILTER_ALL or
-HWTSTAMP_FILTER_NTP_ALL should return -ERANGE instead of being accepted as
-HWTSTAMP_FILTER_ALL.
+Does calling ptp_config() on every link-up discard PHC frequency tuning?
 
-[ ... ]
+Both ax88179a_ptp_config() and ax88279_ptp_config() unconditionally reset
+the timer addend register back to AX88179A_BASE_ADDEND, wiping out any
+adjfine() adjustments across link flaps.  On AX88279, ax88279_ptp_config()
+also writes 0 to AX_MAC_CLK_CTRL after AX_MAC_RX_PATH_READY and
+AX_MAC_TX_PATH_READY are already enabled (momentarily gating off PTP and
+XGMAC clocks while traffic paths are live), and its speed switch omits
+SPEED_10, leaving AX_PTP_RX_CTRL0 and AX_PTP_TX_CTRL0 unconfigured or
+stale on 10Mbps links.
 
-> +	switch (ax179_data->chip_version) {
-> +	case AX_VERSION_AX88279:
-> +		ax88179a_ptp->urb =3D usb_alloc_urb(0, GFP_KERNEL);
-> +		if (!ax88179a_ptp->urb) {
-> +			ret =3D -ENOMEM;
-> +			goto err;
-> +		}
-> +		ax88179a_ptp->pps_ctrl =3D ax88279_ptp_pps_ctrl;
-> +		ax88179a_ptp->ptp_config =3D ax88279_ptp_config;
-> +		ax88179a_ptp->ptp_read_ts =3D ax88279_ptp_read_ts;
-> +		netdev_info(dev->net, "PTP enabled on AX88279\n");
-> +		break;
+[Severity: Medium]
+On AX88179A, can ax88179a_mac_link_up() race with req_tx_timestamp work on
+ptp->ep4_buf?
+
+Both paths call ax88179a_ptp_read_ts(), which zeroes and fills the shared
+ptp->ep4_buf without holding a lock before taking ptp_info_buf_lock to
+parse it:
+
+phylink resolve work              req_tx_timestamp work
+ax88179a_mac_link_up()            ax88179a_ptp_read_ts_work()
+  ax88179a_ptp_read_ts()            ax88179a_ptp_read_ts()
+    ax88179_read_cmd(..., ep4_buf)
+    spin_lock(&ptp_info_buf_lock)
+    read ptp_info[i]                  memset(ep4_buf, 0, ...)  <-- data race
+
+This can corrupt or drop TX timestamps.  Using a local buffer or
+serializing entry into ax88179a_ptp_read_ts() with a mutex would avoid the
+race.
+
+[Severity: Medium]
+On AX88279, can ax88279_read_ts_complete() trigger an unthrottled URB
+resubmission storm and log flood on USB errors?
+
+Because ax88179a_mac_link_up() submits the EP4 bulk-IN URB unconditionally
+on link-up, any status other than -ECONNRESET, -ENOENT, or -ESHUTDOWN
+(such as -EPIPE or -EPROTO during unplug or an EP4 halt) logs an
+unratelimited netdev_info() and immediately resubmits ptp->urb from
+completion context with no backoff or halt recovery, unlike
+usbnet.c:rx_complete().
 
 [Severity: Low]
-Should AX_VERSION_AX88279 validate that bulk-IN endpoint 4 exists (for
-example via usb_check_bulk_endpoints() or usb_pipe_type_check()) before
-registering PTP?  usbnet_get_endpoints() only locates the first bulk-IN/OUT
-pair, so a non-conforming USB descriptor without bulk-IN endpoint 4 will
-trigger a usb_submit_urb() warning and runtime submission failure instead of
-disabling PTP at probe time.
+Does ax88279_ptp_read_ts() submit a bulk-IN URB to hardcoded endpoint 4
+without verifying the endpoint descriptor?
 
-> +	case AX_VERSION_AX88179A:
+usbnet_get_endpoints() only discovers the first bulk-IN, bulk-OUT, and
+interrupt endpoints.  On a non-conforming device lacking bulk-IN endpoint
+4 or exposing it with a different transfer type, usb_submit_urb() fails
+with -ENOENT or triggers the BOGUS urb xfer warning.
 
 [Severity: Medium]
-Does this case mistakenly match AX88772D/E chips?  AX88772D reports
-chip_version =3D=3D AX_VERSION_AX88179A and is distinguished only by
-ax179_data->is_ax88772d, so without checking is_ax88772d this probes
-AX88179A-specific PTP registers and can strip SG/TSO on AX88772D devices.
+In ax88179a_ptp_read_ts(), should netif_device_detach(dev->net) be
+restricted to -ENODEV?
 
-> +		ax88179a_ptp->urb =3D usb_alloc_urb(0, GFP_KERNEL);
-> +		if (!ax88179a_ptp->urb) {
-> +			ret =3D -ENOMEM;
-> +			goto err;
-> +		}
-> +		ax88179a_ptp->ctrlreq =3D kzalloc_obj(*ax179_data->ptp->ctrlreq);
-> +		if (!ax88179a_ptp->ctrlreq) {
-> +			ret =3D -ENOMEM;
-> +			goto no_ctrlreq;
-> +		}
+Right now any negative return from ax88179_read_cmd() (such as a transient
+-ETIMEDOUT or -EPIPE) permanently detaches the network interface with no
+recovery path calling netif_device_attach(), whereas ax88279_ptp_read_ts()
+only detaches on -ENODEV.
 
-[Severity: Low]
-Are urb and ctrlreq ever used on AX_VERSION_AX88179A?  ax88179a_ptp_read_ts=
-()
-reads timestamps synchronously via ax88179_read_cmd(), so both allocations
-appear unused on AX88179A.
+[Severity: Medium]
+In ax88279_read_ts_complete(), does returning early on a short EP4
+transfer permanently stop AX88279 TX timestamp reception?
 
-There are also a few minor dead items in this patch: struct ax_ptp_func
-*ptp_func in ax88179a_ptp.h references an undefined type,
-ktime_sub_ns(ns_to_ktime(time64), 0) is a no-op, two netdev_err() strings
-lack trailing newlines, AX88279_PTP_{RX,TX}_CTRL0 duplicate
-AX_PTP_{RX,TX}_CTRL0, and the commit message mentions a "delayed work" and
-"AX279A/AX88279A" instead of a plain work_struct and AX88279.
+When urb->actual_length < AX88279_PTP_EP4_SIZE, ax88279_read_ts_complete()
+executes return instead of jumping to the out: label that calls
+ptp->ptp_read_ts(dev) to resubmit ptp->urb, leaving the URB unsubmitted
+until the link is bounced.
 
 [ ... ]
 
-> +		// PTP excludes TSO and SG on AX88179A
-> +		dev->net->features &=3D ~(NETIF_F_SG | NETIF_F_TSO);
-> +		dev->net->hw_features &=3D ~(NETIF_F_SG | NETIF_F_TSO);
-> +		dev->net->vlan_features &=3D ~(NETIF_F_SG | NETIF_F_TSO);
-
-[Severity: Medium]
-Should NETIF_F_SG and NETIF_F_TSO really be stripped unconditionally at
-registration time on every AX88179A v3+ adapter?  This permanently disables
-16 KB TSO and scatter-gather offloads for normal non-PTP traffic (and blocks
-re-enabling them via ethtool -K) even when hardware timestamping is never
-used, and the regression is not mentioned in the commit message.
+> @@ -896,8 +966,10 @@ static int ax88179a_bind(struct usbnet *dev, struct =
+usb_interface *intf)
+> =20
+>  	netif_set_tso_max_size(dev->net, 16384);
+> =20
+> -	/* Enable Transmission of Link Speed byte in interrupt URB */
+> -	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+> +	/* Enable Transmission of Link Speed byte in interrupt URB
+> +	 * and PTP functionality
+> +	 */
+> +	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, AX_USB_EP4_EN, 0, N=
+ULL);
+>  	ax88179_write_cmd(dev, AX_RELOAD_EEPROM_EFUSE, 0, 0, 0, NULL);
 
 [ ... ]
 
-> +	ax88179a_ptp->ptp_ci =3D ax88179a_ptp_clock;
-> +	ax88179a_ptp->ptp_clock =3D ptp_clock_register(&ax88179a_ptp->ptp_ci, &=
-dev->udev->dev);
-> +
-> +	if (!ax88179a_ptp->ptp_clock || IS_ERR(ax88179a_ptp->ptp_clock)) {
-> +		dev_err(&dev->udev->dev, "ptp_clock_register failed\n");
-> +		ret =3D PTR_ERR(ax88179a_ptp->ptp_clock);
-> +		goto no_dev;
+> @@ -927,6 +999,27 @@ static int ax88179a_bind(struct usbnet *dev, struct =
+usb_interface *intf)
+>  	 */
+>  	pm_runtime_get_noresume(&intf->dev);
+> =20
+> +	ret =3D ax88179a_ptp_register(dev);
+> +	if (ret < 0) {
+> +		netdev_warn(dev->net, "Failed to register PHC device. (%d)\n", ret);
+> +		netdev_warn(dev->net, "PTP disabled\n");
+> +		/* Disable PTP functionality again and cycle PHY to take effect */
+> +		ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+> +		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
+> +		msleep(50);
+> +		return 0;
 > +	}
-
-[Severity: Medium]
-What happens here when CONFIG_PTP_1588_CLOCK is disabled?  Because Kconfig
-uses depends on PTP_1588_CLOCK_OPTIONAL, the stub ptp_clock_register()
-returns NULL, so PTR_ERR(NULL) sets ret to 0: this logs a spurious dev_err(=
-),
-tears down ax179_data->ptp to NULL, and returns 0, causing callers that che=
-ck
-ret < 0 to leave hardware EP4 PTP mode enabled.
-
-> +	ax88179a_ptp->phc_index =3D ptp_clock_index(ax88179a_ptp->ptp_clock);
-
-[Severity: Medium]
-Should ax88179a_ptp_register() handle CONFIG_PTP_1588_CLOCK=3Dn cleanly
-(without running USB version probing, stripping SG/TSO, logging an error, a=
-nd
-returning 0 after freeing ptp)?
-
-Also, struct ax88179a_ptp declares phc_index as unsigned int even though
-ptp_clock_index() returns signed int (-1 on error), and the earlier
-goto no_dev jumps on AX88179A version failure OR NETIF_F_SG | NETIF_F_TSO
-back into netdev features even though they were never cleared on those path=
-s.
-
-> +	ax88179a_ptp->ax179_data =3D ax179_data;
-
-[Severity: Low]
-Is this duplicate assignment needed after ptp_clock_register()?
-ax88179a_ptp->ax179_data was already initialized earlier in the function, a=
-nd
-writing it again after publishing the PTP clock creates a data race with
-concurrent PHC callbacks reading ax88179a_ptp->ax179_data.
-
-[ ... ]
-
-> +no_mem:
-> +	kfree(ax88179a_ptp->ep4_buf);
-> +err:
-> +	kfree(ax88179a_ptp);
-> +	ax179_data->ptp =3D NULL;
-> +	return ret;
-
-[Severity: Medium]
-Do the usb_alloc_urb() failure paths in both AX_VERSION_AX88279 and
-AX_VERSION_AX88179A leak ax88179a_ptp->ep4_buf?  They jump directly to err:,
-skipping kfree(ax88179a_ptp->ep4_buf) at no_mem:.
-
-[ ... ]
-
-> +	usb_free_urb(ax88179a_ptp->urb);
-> +	skb_queue_purge(&ax88179a_ptp->tx_skbs);
 > +
-> +	kfree(ax179_data->ptp);
-> +	ax179_data->ptp =3D NULL;
-> +}
+> +	if (ax179_data->ptp && ax179_data->chip_version =3D=3D AX_VERSION_AX881=
+79A) {
+> +		ax179_data->ptp->ptp_config(dev, SPEED_UNKNOWN);
+> +
+> +		/* Power cycle PHY to make PTP settings take effect,
+> +		 * reset() will power on the PHY again
+> +		 */
+> +		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
+> +		msleep(50);
+> +	}
+> +
+>  	return 0;
+
+[Severity: Medium]
+When built with CONFIG_PTP_1588_CLOCK=3Dn, does ax88179a_bind() leave
+AX_USB_EP4_EN enabled in firmware?
+
+The CONFIG_PTP_1588_CLOCK=3Dn stub for ptp_clock_register() returns NULL, so
+ax88179a_ptp_register() logs dev_err(), sets ret =3D PTR_ERR(NULL) (0),
+clears ax179_data->ptp, and restores NETIF_F_SG | NETIF_F_TSO on AX88179A.
+Because ret is 0, the rollback branch here is skipped, leaving firmware in
+EP4/PTP mode while PTP is disabled and TSO/SG remain enabled.
+
+[Severity: Medium]
+As reported by Vadim Fedorenko on v1 [1], does unconditionally registering
+PTP at bind time strip NETIF_F_SG and NETIF_F_TSO on AX88179A (and
+AX88772D, which shares AX_VERSION_AX88179A) even when PTP is never used?
+
+ax88179a_ptp_register() clears both flags from features, hw_features, and
+vlan_features, so users cannot re-enable TSO or SG via ethtool -K and bulk
+TCP traffic falls back to software GSO segmentation and SKB linearization.
+This regression is also not mentioned in the commit message.
+
+[Severity: Medium]
+Once ax88179a_ptp_register() exposes /dev/ptpN, is ax88179a_ptp_adjtime()
+serialized against concurrent clock_adjtime() or clock_settime() calls?
+
+The POSIX clock layer only holds a shared read lock (get_posix_clock()),
+so ax88179a_ptp_adjtime() performs an unlocked USB read-modify-write of
+the 80-bit clock, allowing concurrent PHC updates to overwrite each other.
+
+[Severity: Medium]
+In ax88179a_ptp_register(), does a usb_alloc_urb() failure leak
+ax88179a_ptp->ep4_buf?
+
+Both the AX_VERSION_AX88279 and AX_VERSION_AX88179A cases jump to goto
+err;, skipping the no_mem: label where kfree(ax88179a_ptp->ep4_buf) sits.
+
+[Severity: Medium]
+On AX88279, is /dev/ptpN exposed before its hardware clock is initialized?
+
+ax88179a_bind() only calls ptp_config() for AX_VERSION_AX88179A, so on
+AX88279 AX_PTP_CLK_EN, AX88279_PTP_LCK_CTRL0, and the timer addend and
+period registers remain uninitialized until the first link-up, leaving any
+earlier userspace PHC access operating on a stopped clock.
+
+[ ... ]
+
+> @@ -946,6 +1039,8 @@ static void ax88179a_unbind(struct usbnet *dev, stru=
+ct usb_interface *intf)
+> =20
+>  	/* Configure RX control register =3D> stop operation */
+>  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
+> +	ax88179a_ptp_kill_urbs(dev);
+> +	ax88179a_ptp_unregister(dev);
 
 [Severity: Medium]
 Does ax88179a_ptp_unregister() leak ax88179a_ptp->ep4_buf on every unbind?
-ep4_buf is allocated in ax88179a_ptp_register(), but kfree(ax88179a_ptp->ep=
-4_buf)
-is never called before freeing ax179_data->ptp.
+
+ax88179a_ptp_register() allocates ep4_buf with kzalloc(), but
+ax88179a_ptp_unregister() frees ax179_data->ptp without freeing ep4_buf.
+
+[ ... ]
+
+> @@ -1075,11 +1175,27 @@ static int ax88179a_rx_fixup(struct usbnet *dev, =
+struct sk_buff *skb)
+>  			__vlan_hwaccel_put_tag(ax_skb, htons(ETH_P_8021Q), vlan_tag);
+>  		}
+> =20
+> +		if (pkt_desc & AX179A_RX_PD_PTP) {
+> +			u64 ts_l, ts_h;
+> +
+> +			if (pkt_desc_ptr + 2 >=3D metadata_end) {
+> +				dev_kfree_skb_any(ax_skb);
+> +				goto err;
+> +			}
+> +			ts_l =3D get_unaligned_le64(++pkt_desc_ptr);
+> +			ts_h =3D get_unaligned_le64(++pkt_desc_ptr);
+> +
+> +			ax88179a_process_rx_ts(ax_skb, ts_l, ts_h);
+> +		}
+> +
+>  		usbnet_skb_return(dev, ax_skb);
+>  		skb_pull(skb, pkt_len_plus_padd);
+> =20
+> +next_pkt:
+>  		/* Next RX Packet Header */
+>  		pkt_desc_ptr++;
+> +		if (pkt_desc_ptr > metadata_end)
+> +			goto err;
+>  	}
+
+[Severity: Medium]
+Can these bounds checks against metadata_end allow out-of-bounds reads
+into the trimmed rx_hdr trailer?
+
+At next_pkt:, pkt_desc_ptr > metadata_end allows pkt_desc_ptr =3D=3D
+metadata_end (or fewer than 8 bytes remaining) to enter the next
+while (pkt_cnt--) iteration and read 8 bytes past metadata_end via
+get_unaligned_le64(pkt_desc_ptr).  Similarly, pkt_desc_ptr + 2 >=3D
+metadata_end checks the start of ts_h rather than its 8-byte end, allowing
+a 1-to-7 byte over-read when the metadata length is not 8-byte aligned.
+Checking (const u8 *)(pkt_desc_ptr + 1) > (const u8 *)metadata_end at loop
+entry and (const u8 *)(pkt_desc_ptr + 3) > (const u8 *)metadata_end before
+reading ts_l and ts_h fixes both.
+
+[Severity: Low]
+Does ax88179a_process_rx_ts() mask ts_h to the 16 upper bits of the 48-bit
+seconds field?
+
+timestamp_h <<=3D 32 shifts all 64 bits of ts_h without masking to 0xFFFF,
+so any non-zero bits in bytes 10..11 of the RX PTP trailer overflow
+timestamp_h * NSEC_PER_SEC and corrupt shhwtstamps->hwtstamp.  The same
+unmasked 64-bit decode appears in ax88179a_ptp_gettime64() and
+ax88179a_ptp_adjtime() when reading 12 bytes from AX88179A_PTP_GET_80B_LCK
+on AX88279.
+
+[ ... ]
+
+> @@ -1123,6 +1240,38 @@ static struct sk_buff *ax88179a_tx_fixup(struct us=
+bnet *dev, struct sk_buff *skb
+>  	headroom =3D skb_headroom(skb);
+>  	tailroom =3D skb_tailroom(skb);
+> =20
+> +	if (skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP && ax179_data->ptp) {
+> +		struct sk_buff *ptp_skb;
+> +
+> +		ax88179a_ptp_age_out_skbs(ax179_data->ptp);
+> +		if (skb_queue_len_lockless(&ax179_data->ptp->tx_skbs) > AX88179A_PTP_M=
+AX_SKBS) {
+> +			unsigned long flags;
+> +
+> +			spin_lock_irqsave(&ax179_data->ptp->tx_skbs.lock, flags);
+> +			ptp_skb =3D skb_dequeue(&ax179_data->ptp->tx_skbs);
+> +			if (ptp_skb)
+> +				dev_kfree_skb_any(ptp_skb);
+> +			spin_unlock_irqrestore(&ax179_data->ptp->tx_skbs.lock, flags);
+> +		}
+
+[Severity: Medium]
+Should this check ax179_data->ptp->tx_tstamp, and should
+ax88179a_rx_fixup() check ax179_data->ptp->rx_tstamp before calling
+ax88179a_process_rx_ts()?
+
+Neither flag written by ax88179a_hwtstamp_set() is read anywhere in the TX
+or RX paths, so configuring HWTSTAMP_TX_OFF or HWTSTAMP_FILTER_NONE
+(including the initial disabled state) has no effect.
+
+[Severity: Critical]
+Does calling skb_dequeue() while holding tx_skbs.lock cause an immediate
+recursive spinlock self-deadlock?
+
+skb_dequeue() acquires list->lock with spin_lock_irqsave() internally, so
+entering this overflow branch locks up the CPU with interrupts disabled.
+Calling __skb_dequeue() under the held lock (and freeing ptp_skb after
+unlocking), or calling skb_dequeue() without the outer lock, avoids the
+deadlock.
+
+[Severity: Critical]
+Because ax179_data->ptp->tx_tstamp is not checked above, can an
+unprivileged local user trigger this tx_skbs.lock self-deadlock even when
+HWTSTAMP_TX_OFF is configured?
+
+sock_set_timestamping() permits any unprivileged socket to set
+SOF_TIMESTAMPING_TX_HARDWARE, so sending more than AX88179A_PTP_MAX_SKBS
+(256) packets enters the recursive spin_lock_irqsave() and skb_dequeue()
+path and hangs the CPU.
+
+> +		/* Keep the original SKB owned by the socket in our
+> +		 * queue with PTP SKBs, while continuing TX with a
+> +		 * clone, so that skb_tstamp_tx() can later return
+> +		 * the TX timestamp via the socket's error channel.
+> +		 */
+> +		skb_shinfo(skb)->tx_flags |=3D SKBTX_IN_PROGRESS;
+> +		ptp_skb =3D skb_clone(skb, GFP_ATOMIC);
+> +		if (!ptp_skb)
+> +			return NULL;
+> +		skb_queue_tail(&ax179_data->ptp->tx_skbs, skb);
+> +		skb =3D ptp_skb;
+> +		*(unsigned long *)skb->cb =3D jiffies;
+> +		// Get the TX timestamp
+> +		if (!test_bit(EVENT_DEV_ASLEEP, &dev->flags) &&
+> +		    ax179_data->chip_version =3D=3D AX_VERSION_AX88179A)
+> +			schedule_work(&ax179_data->ptp->req_tx_timestamp);
+> +	}
+> +
+>  	if (skb_cloned(skb) || !(headroom >=3D sizeof(tx_desc) && tailroom >=3D=
+ padding_size)) {
+>  		ax_skb =3D skb_copy_expand(skb, sizeof(tx_desc), padding_size, flags);
+>  		dev_kfree_skb_any(skb);
+>  		skb =3D ax_skb;
+>  		if (!skb)
+>  			return NULL;
+>  	}
+
+[Severity: Medium]
+Is SKBTX_IN_PROGRESS set too late here to suppress fallback software TX
+timestamps?
+
+usbnet_start_xmit() calls skb_tx_timestamp(skb) before invoking
+info->tx_fixup(), so __skb_tstamp_tx() sees SKBTX_IN_PROGRESS unset and
+emits a duplicate software TX timestamp whenever a socket requests both
+SOF_TIMESTAMPING_TX_HARDWARE and SOF_TIMESTAMPING_TX_SOFTWARE without
+SOF_TIMESTAMPING_OPT_TX_SWHW.
+
+[Severity: High]
+Does returning NULL when skb_clone() fails leak the original socket-owned
+skb?
+
+Because ax88179a_info sets FLAG_MULTI_PACKET, usbnet_start_xmit()
+overwrites its local skb with NULL and jumps to not_drop without freeing
+the input SKB.  Calling dev_kfree_skb_any(skb) before returning NULL is
+needed to avoid leaking the SKB and pinning its socket sk_wmem_alloc
+accounting.
+
+[Severity: High]
+Once skb is queued onto ptp->tx_skbs, does ax88279_process_tx_ts() ever
+unlink and free matched SKBs?
+
+ax88279_process_tx_ts() ignores the return value of match_ptp_ts(), and
+skb_tstamp_tx() clones orig_skb rather than consuming it, so matched SKBs
+remain pinned at the head of tx_skbs holding socket sk_wmem_alloc charges.
+On the next run, match_ptp_ts() checks the stale head SKB first and
+unconditionally advances ptp_info_buf_tail on every mismatch, draining
+ptp_info_buf and dropping all subsequent TX timestamps.
+
+[Severity: High]
+Is *(unsigned long *)skb->cb =3D jiffies writing to the wrong SKB?
+
+Because it runs after skb =3D ptp_skb, it writes jiffies into the TX clone
+(which skb_copy_expand() immediately frees) while the queued original SKB
+retains stale cb bytes.  ax88179a_ptp_age_out_skbs() then either frees
+freshly queued SKBs prematurely or breaks out at the head entry, blocking
+age-out of the rest of the queue.  Storing jiffies in the original skb->cb
+before skb_queue_tail() fixes this and avoids racing with readers of
+tx_skbs.
+
+[Severity: Medium]
+On AX88179A, can scheduling req_tx_timestamp here miss the TX timestamp?
+
+The worker can run ax88179a_ptp_read_ts() and issue its single
+AX_PTP_TIMESTAMP_REQ control read before skb_copy_expand() completes and
+usbnet_start_xmit() submits the bulk-OUT URB; when count =3D=3D 0,
+ax88179a_ptp_read_ts() returns 0 with no retry or TX-completion trigger.
+
+[Severity: Medium]
+If skb_copy_expand() fails below, does the original SKB remain orphaned on
+ptp->tx_skbs?
+
+The packet is dropped without transmission, yet the original SKB stays
+queued with SKBTX_IN_PROGRESS set (and req_tx_timestamp already scheduled
+on AX88179A), holding socket write-buffer memory and causing
+match_ptp_ts() to drain ptp_info_buf entries against an untransmitted
+packet.
+
+[Severity: Low]
+Is the skb_clone() above redundant before skb_copy_expand()?
+
+Because the original SKB remains alive in tx_skbs, skb_cloned(skb) is
+always true on the next check, so ptp_skb is unconditionally copied by
+skb_copy_expand() and immediately freed.  Calling skb_copy_expand() once
+directly from the original SKB before queueing it avoids the wasted clone
+allocation on every timestamped TX packet.
+
+[ ... ]
+
+> @@ -1261,6 +1411,9 @@ static int ax88179a_stop(struct usbnet *dev)
+>  	struct ax88179_data *ax179_data =3D dev->driver_priv;
+>  	u16 reg16 =3D 0;
+> =20
+> +	if (ax179_data->ptp && ax179_data->chip_version =3D=3D AX_VERSION_AX881=
+79A)
+> +		cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
+> +
+>  	phylink_stop(ax179_data->phylink);
+
+[Severity: Medium]
+Should ax88179a_stop() (and ax88179a_mac_link_down()) also cancel
+ptp->process_ptp_info_buf, and should ax88179a_stop() purge ptp->tx_skbs
+unconditionally?
+
+Without cancelling process_ptp_info_buf, ax88279_process_tx_ts() can keep
+running after ndo_stop() returns.  In addition, if the interface is
+stopped while the link is already down, phylink_stop() does not call
+ax88179a_mac_link_down(), leaving any queued socket-owned SKBs pinned in
+ptp->tx_skbs until unbind or reopen.
+
+[1] https://lore.kernel.org/r/fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-ptp-v3-0-6=
-c4e3f343c31@birger-koblitz.de?part=3D2
+c4e3f343c31@birger-koblitz.de?part=3D3
