@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344568;
-	b=qEVwHIw+SOFAFCAzXFjMaOH0/Pd/H4WtmKitvJH8280VjQVPC4matpV0o1MF5ysA7A0g
-	 rVNU6IRvHesKaFYDIS6Hxr0+pO0bDV7lDJZgfF8e3IP4aZCm5NPtYnFRlw7c/Qniq+bnF
-	 1LN8PNN0EsjO3oFCVZiPP6uE1izgiNxhyNsuXgNLDU+mCDzHpNMiJUyl0vumhiu3b7TSG
-	 PzGlx0p3p3wOIYxiDZTVviw12tKdAifm5y1usX1QL8hdXRBLaaZjDD4EpoBzVfM1lnrgZ
-	 2setLc9RVk9n+IOOqEJYMUKd2vHRjWQBMwoQKo5Icewu5Cg0w/RVMGEhHfyFvHmIJ6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344568;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5L9hZISpT7Qcokx8F/QFYNLpEsvm8Tnx6mss8kNcOME=;
-	b=CqBoBzW0Jj+tO/0MioZJPVq898DWSLANz8P3pfSZPeeH1RpcW5bV/lTJgqMBw3zGSsDL
-	 PX/xWSkIPvzjoqnup1kG5d0/zSXZyA2NRAKvAX0KgDQFGLQfZ0Vz+01VadL3esuas2R89
-	 mboEh1rSicrk4UzZKRp2/CmegIy+i/hxW0QvJgdINLl0K3KdBH9P8SMC2ISgB63g92n+H
-	 tHg0EYAneP3kWyL3pyAu6CVnYdK16UH/L2ObiGoBJ6cZZAo+Rh1P4S3RuNEcEZ+1MQENd
-	 Y7BCS+PK8EjElXsZJS+qlQt7K6/Xgm2YlkrDBUZGjWVzJv6pSYuYtCHOxyZ0YzE+U4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xi1EMJ8n;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797344838;
+	b=dC16JssJO5802pDx4nyyO6AZoo96yfRPiCXCv+nisSbpGxv4YJvd/6J3AF7CrAl+7lie
+	 vVURCo08jNpRbmZEiBLAssht/kM5XBQJfzxDdbIu0KkKsHhJ1kxpTH0Xd1cb7Bx+MBJH5
+	 9eW6gaO/WodV26oA+izx1IoC4kvTWCY36vAjCk+qKLXuy8uN2UWbxotGUVT+ZSKvO/UfA
+	 v9m91792eHtkUX4TrF2Q4zLB3Vg6TD7iSlN5dfr1F+pIskDhIJqMytR5B0U3WLNQMwhgd
+	 ZzYOri0l8vJDAgNOzFCMi9eMkkANQprkVELUHTjholei2pSPatH/S4Z8juWFiZNnzEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+	b=4VS9H+ZcX9DM0eZjL//1F7XSbbQzh6PpzCcSPjMcywzsAOPZ9dRA1ElPpdWaQVOJuy+M
+	 kRkOy1D2NK49nBtUAb9qfHmUx00lfHYJ3I4VJFpiGY7ftINbtlzkMv89DcUABBhnXg8vw
+	 4kZPNjdGbnchoDofVN6YY209p9pAhbalYmrUMflqKdUHJ9uKKssnnB+IpXydLNEExqKka
+	 gAsxPo07dYCw9K3QdHbqtpoaRfuXnpRyglrcYXcunkFNVPIqXrAyeCHsbQbl2lqDf6U+S
+	 FAnHUJ/XrWIoiF+x7dZXTIHzIGYDquOcg5k85oCpZMPGyS3altBZ6zO/i4TFcLfn6Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPBff35H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC4606A31D;
-	Tue, 15 Dec 2026 14:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAC4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C724606A31F
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 14:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C724606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xi1EMJ8n
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPBff35H
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db763cec7so717107d50.1
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 06:27:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797344837; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gUR/I1l98dvuSxiUc7B9WTaO1fEsDGr7pgDTktbcht5T2iNFAsW7EOOS8M4F5jFRKQ
+         7EfPRvFKvvtMM3ARGxXAEsm329HE1E6N8LOHYjVzwNCiwBI9IpUujFtm9t7tSmRT+qEj
+         FWMKcp/Wxfny5ZoKzK0KlVtFFRnDeY55Hxx+YTmoP/8LxUSr77z4YcpQex6LYR7hA16b
+         g1yyt5Q9dUZLP0rCWSGDLh1q0JwnxvTCT1xXA0z8Jwgj6jP7ZVFLmX7c/ltmmV7OEor2
+         SwXUOTObaqHuyxevxEUwUM40oej0v8kn+VZukHNXbCHjMCTJ+y3Vzts55L2CAqrrh1DW
+         weTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        fh=Ly3aJG2LNnBX2DZ3HKkzH3naRE9hlWkB0INiQusanZ8=;
+        b=Uz7y5N9uTrm0cQUTgsEOFUHHo6dtcfo6S4zmGrg4IDubkJQbTXT8ePQxedPS8Qz6mU
+         oqMDKxmQvxPO7Ym30sKbNpkTWx+qvtE+y8uWFEmN3Wzh1XTAWZKx/trQBRUs3WDbk0L2
+         gxblI9pxAxc1lwRA3G540tZif4aih2HTfPoSVsGhaOu/Peii3qLvw8qYarcPa1X+N+UN
+         w1xt4JyiunBqt+gWvK5GSCMRnvk893D9BAn7fTEnnLsuE4HPiqO+iO6IwpG54RTwpztw
+         sLHAxsAa6n0IJ4XUM4AvaQrs7IJdZxtgdbZLgVukxPtmp2Ah5axJaeUgCXiSyMZuaKpu
+         piGA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797344567; x=1828880567;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5L9hZISpT7Qcokx8F/QFYNLpEsvm8Tnx6mss8kNcOME=;
-  b=Xi1EMJ8nSsgVemnKLhMVs7cwRYPjvBiVZLC0rmRyJLH5K2CJIxZUYR/C
-   wNAgwKiW/q2x3bIOXeE30V1KX2GYa/Uuti6NpW71eYu/z82DxBKLLy5aH
-   kOq1wnmT/iOZqsuinNb96jLEHKfvUU21+xplcNum9LRonB4b9VLX+AhB6
-   0yF/HdV/S+pq824jw6M6gHDgKQdMU8EwYGurztrBElt3XoCc6xDGhu/8k
-   Ml+y2WAOc/R7S3KvakKtgp2ZoKRHDS/yLnaz286JyHtVr46nV24tk/2Ic
-   DNIeZA9OUmndXK0A9HZ86kNPim3piv5Kb/b0fyh10iaHk/z3gqkKRe0AJ
-   A==;
-X-CSE-ConnectionGUID: XQAa/RXmQKyO+Y36YNV6CA==
-X-CSE-MsgGUID: vcWoVq9uRhWa5389mTXQgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6331034"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6331034"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:22:47 -0800
-X-CSE-ConnectionGUID: mQRituPsTZWJIEjE6npQVg==
-X-CSE-MsgGUID: 5yexl6jDSR2yZ6uNQwiTKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16813501"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 06:22:45 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E4D909D; Tue, 15 Dec 2026 15:22:43 +0100 (CET)
-Date: Tue, 15 Dec 2026 15:22:43 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] usb: typec: ucsi: Fix deadlock between port
- unregistration and DP altmode work
-Message-ID: <ayFNMwSs7oguOCrk@black.igk.intel.com>
-References: <20261215010559.1800104-1-acelan@gmail.com>
+        d=gmail.com; s=20260707; t=1797344837; x=1797949637; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        b=fPBff35HXOXhLRVi/YTkS88j+gIBr6sHA0p10jpCMxiBw7N0B3PSwXSyisi13AjyCn
+         4RsYNRgkvNkVtffW4+n4gE4twptszOzCCjDgZJz+QtwxPtrOMLkhNgAkpm7CP4xrm6bs
+         +CYP5dn4vPopFMNfJMRx/Gnutrpp0bY0TqotKoxPtx5ATH2SM8d2PXb/Y3CSXXvYAg5U
+         4vHQsqBFvagbNeWfmvIt+Qm2SXCqj8otNowC4i17V7wvQSdbsEXsXmNMls9DZK54P57u
+         mh+ZQOzvdKJ+HfBnB2Xx5DHqD2yFu5GByXuN/X5pkYIsldaErPtGzGLkAeqcR99jC9+R
+         hEmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344837; x=1797949637;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        b=L/L+qUoBNP3BvT9VijFEqz/KMirbjm4LsU9V2sdJnVkTV5r+728ykVgp6wcQcaeH6s
+         oXtwS6vq6KWpdb6AbUOmj7Bry5+cAo7IrBlgyyU0/fBVL65F2mr+caNHtm9R5HLY4csh
+         KmTY0cEAoQbYWNBnhBWaglAfuaTU8NndrHQ54TFoRSvlUmjr64V8dkncH1wOOv1UHCvK
+         64Sj+KLd2BmeiHZk/8Bgb0bIXemfWDnRxjv1h6iVRG8CZViuWGr2f+vAssAq+2CaoYE0
+         d5DB7MtAotMSK9i6mMl+kIWJerE3ygbFbPlUmeG4HE4Nuv5x3amIhdVczd2FCyXima1C
+         heng==
+X-Gm-Message-State: AB4q+uF0EQEPnjstDBCXqtjBETBTCXengfPd60yzE4jwHMeWwomKEL06
+	COMQ4PKjNyogwIqxeBdW9BndZGa0yZukxzDugcoApbnRbsjIOJmvKBilbw3VLHXEPk7NFwY5/yB
+	ThC6BO/ljnEfBBSCdDjOFjp07nFMeFA==
+X-Gm-Gg: AZFdTZdxjBtoLFGDviEWPZ17M4V9qn78bGYfbs6KR9/7P+DZxqYVHqZMbggKBeu4f5d
+	p3rYyspFXqSbr5IdIgo/AwpMwqruWyuDwQ3If4nMty4UgmbMMqujioPUeWbkKj4Z0enFmU4S+Pw
+	p4DQERDsU4Pxit7HieOxCz2Slsjt2w1yLq7CMJzbsSc/7x8zR4cIIErCW+IKaFd8jK5Ym/0blbK
+	5JNfRRYNbHfII/+QoniwFY3x+FCP327iNi4jh8kn2vG97phdESZ6XQmALTjcZ/MlimV0rddwYA2
+	2sGfZMRVym2t8f6ewFv9hTzhejdMrvvaXnr3u6j0C5fV9scU6AAfGbLQPXaRNxLW+BSmPZO19sP
+	bSlUmMB7Z3gaAq3kyTcde7ktcCVEFnJ3Ij6JjbfkQFz1oaC0pJZN8vPxx5Fna1WULfQM/ONjQfC
+	ca99zhb6lyZd6F7TpAkFBaRHRrrW46OQURE8a4
+X-Received: by 2002:a05:690e:4147:b0:67d:a0e0:1c8 with SMTP id
+ 956f58d0204a3-68093bf56b4mr818810d50.40.1797344837148; Tue, 15 Dec 2026
+ 06:27:17 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,79 +103,38 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215010559.1800104-1-acelan@gmail.com>
+References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
+ <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com> <sashiko-outbox-270100@kernel.org>
+In-Reply-To: <sashiko-outbox-270100@kernel.org>
+From: Rajan Yadav <rajanyadav0307@gmail.com>
+Date: Tue, 15 Dec 2026 08:27:05 -0600
+X-Gm-Features: Aa3M54qZTCVDnJvahOvvx_VRGhQgizU3bq4YFQ4txmdwAD8ZhfCCIMA0RGkvKeQ
+Message-ID: <CANxy8yTQMV1n8Qnx4Du-QnsHhxvQQKkeYMsFYvSdqCCoBcfNDQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
+ dropping its reference
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 09:05:59AM +0800, Chia-Lin Kao (AceLan) wrote:
-> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
-> 
-> Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-> ordering in port unregistration"), ucsi_unregister_port() holds
-> con->lock while it unregisters the partner and its alternate modes.
-> Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-> which does cancel_work_sync(&dp->work).
-> 
-> If dp->work is running at that point, it is waiting in
-> ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-> up when the connector reports disconnected. With a monitor still
-> attached the connector stays connected, so the work spins on
-> mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
-> 
->   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
->   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
->    cancel_work_sync
->    dp_altmode_remove
->    device_release_driver
->    device_del
->    typec_unregister_altmode
->    ucsi_unregister_altmodes
->    ucsi_unregister_partner
->    ucsi_unregister_port
->    ucsi_init
->    ucsi_init_work
-> 
-> The altmode work itself does not show up in the hung task report
-> because the trylock/msleep loop keeps scheduling.
-> 
-> This is hit when ucsi_init() fails after the ports were registered (for
-> example on a PPM command timeout) with a DP sink connected. The stuck
-> worker also holds the device lock, so a later poweroff hangs in
-> device_shutdown().
-> 
-> Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-> before tearing down the partner, so ucsi_con_mutex_lock() sees the
-> connector as disconnected, the altmode work bails out and
-> cancel_work_sync() can complete.
-> 
-> Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-> Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> ---
-> v3: Removed the comment from the code, since the commit message is detailed enough.
-> v2: Drop the new 'unregistering' flag; clear the cached
->     UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
->     as suggested by Andrei Kuchynski.
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index e117bd7a1e61..ba5aff80276c 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
->  
->  	if (con->wq) {
->  		mutex_lock(&con->lock);
-> +		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
+> Should the Fixes tag reference 744543c599c4 ("usb: musb: sunxi: Add support
+> for the Allwinner sunxi musb controller") instead?
 
-I think that you now need to use test_bit(UCSI_CONSTAT_CONNECTED, ...)
-instead of UCSI_CONSTAT(con, CONNECTED) in that ucsi_con_mutex_lock()
-function.
+The unbind crash is a regression from 498dbd9aea20. From 6ed05c68cbca
+(v4.14) until 498dbd9aea20, sunxi_musb_exit() released the PHY
+reference, so unbinding the glue did not hit this use-after-free.
+498dbd9aea20 removed that, and a bisect lands on it.
+
+You are right that the probe error path is older: it has had the wrong
+order since 744543c599c4. If there is a v4, I will add a second Fixes
+tag for it. The maintained stable trees have both commits, so they get
+the patch either way.
+
+> Can the usb_phy field now be removed from struct sunxi_glue?
+
+Yes, it is only used in probe now. I kept it so this stable fix stays
+small, like the mediatek fix 9e849380e3f8, which also kept its field.
+It can be removed in a later cleanup.
 
 Thanks,
-
--- 
-heikki
+Rajan Y.
