@@ -1,109 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330867;
-	b=jpiZuxEusr4V0hWfOAkXzTUCF87kWkYhM1jViwQC4QZOlMDS72a/ZePo6IzJVOmQkji5
-	 TERQCBE/XFcg8b+Oq4UYgWhzpoK+10n8X9Op6iYLgc/Aq5bF1wNcEl99gFYksd7NN3JuG
-	 BGlKQI0jqkE0ZHhhmgZx73F/U0HFM/c50Vq/ibxoic+VzD1TeaBVNBP6hEq170MAuTyxd
-	 Ruwu8i2ctsFRWXEw6FwyIsVKR0HpLKdbuaTugxgVuTF8YciIS3ZO3Psdjw/Vw4H0WHWv6
-	 NzqVX7mK3HYCdWZAHsOUYdhoi0/jOZCco/cjWTAMeiBq8ByXqz9Aze2h10u8lmG5dPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330867;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WGE8hPuhYP4GAs3jEGQvEhlR/89oD939+nQ/r2u5LdA=;
-	b=fO2Tl0lSMtMAcdgzTZlpuRNCj8Jwz63IhVnTYA3Zy4GRdCDjVos58OmIrBHqRp5lXP35
-	 /lJxOdF3AUk/nOGLfjQiPfx9wouywOAxydtSi04y2s/bJ7Qf5thOL2eT/i5m1vCN7Ispa
-	 KoFpqtC8NiZO3gvIDscKVBEFqP9yvR9DvneStTgMQImBwSQIRnvNIqMc81qbhxJ6p88I9
-	 ITdR3vb6x3pCbfE3Onvxt6OBR9DXa9+OzPaIUTWxE8JYW/H9FsJnA7tJcYe8zJ8Q0s1Af
-	 0m1I/qbpgffowQ2lOF5v5unKq4DUcnGVp3samrhLf5SfP09PSoy+hsWk12l/SM7xlig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YeZL1n89;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="bPr/kNkT";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797331042;
+	b=pT1HdYLFZZGbzjkBM5MV9NhBroy4UJAOKhwddHMUruokJFhTYTwBqBQANTu1o9MydVlg
+	 RDOuBAdH+KojjROrv8UeDXzxUFdoCD97tmL1EpOMuc8pMnCpC7gqMVrSszgdfw83rxHRX
+	 je+PYyRxXQWD4EBas55P+w9xuFkopZIn/OY6HnBUT5gvSbCUkNwZpC3B0v28DaLmj4QAo
+	 FQyKriPfzsHWfiW9hhSiDmXv625Rmkg4wiYCBWBGdsMLD7nsJhBXk+0bFrZb5EV7ODgEl
+	 sVx8zsGsJR3iyHdVEi0Gl53PcvrpdqejsewBmGcqbFNTyev/Pflnl0a9emmFu0f6ofg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331042;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
+	b=Jo23Et6CT0fkG/J1Q/2wZO1OcG83lAvOVx+y7b6BZy+K719UqYskGLZ9B+Ux6/lTgODI
+	 7q+8SlijTBRfiHZEIKrxmhMltPahIa8rbk5a6EzOmYN4Jc5yWG2mAwHAbOciuXzWaAXx9
+	 SKE5z6eG0lSSPGkhdJG4vjnwHIBIT/IPLNFbqRCTQZKRoKilLwzpRsikre/IAVLFplhAo
+	 q7uXELBJNkaCkM2Iziq0dFindMxY+q7YC3Co1jXKJcWlHliVi1xBejXrn0o6zXZ9GNj06
+	 59TqAjUoz71GZx7LtUZLxPbyV2DbO3ko9x7dH+OEr6o0Jetv4M8EnLRq4Sb0atvNqNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="qE+eL/Wj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013054.outbound.protection.outlook.com [52.101.72.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA2F606A31D
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA2F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EA8606A321;
+	Tue, 15 Dec 2026 10:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98EA8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YeZL1n89;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bPr/kNkT
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAPT8h4029736
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:34:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WGE8hPuhYP4GAs3jEGQvEhlR/89oD939+nQ/r2u5LdA=; b=YeZL1n89t0Dr2On0
-	maVaSjfnT+C8tiM55KMQiuDM7QlBIjnquffhLD6IkI6OXnog2hCXoHxXaR9tDbuJ
-	lWlHW5DyOHIQFvo8N8/LyOd7IpnsIVrfZHGBU7VqZQqMA+l/c+O9wGzSUrD2OOEV
-	7+nMT1lzo4vZYWTagBjFp49OtcPyJ5taEzcbfYnPnDvCcWUeer6CnpOiEj35BMpm
-	XbQPxSi8vCnPkJBaje6p1zIVv6Xa7u1SVpDmUNSUqwhOU3uLDpBIhWier76daUKU
-	eCypxmBQ7N7F8lgjPZULOnfYaH7T2rok4OCE/vgDyQ0jp3iiZnOczcsqMcD+4JmT
-	j0eZfQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh098vu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 10:34:26 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eafd730b4so809721cf.3
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 02:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797330865; x=1797935665; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WGE8hPuhYP4GAs3jEGQvEhlR/89oD939+nQ/r2u5LdA=;
-        b=bPr/kNkTt+4LJmFaMp9OKRjDywAl82cTlG6OoZQtcIIQi70Vm0GIk6T500JdrHVmHt
-         DOPPQTtn7GjBkXuYNfNGuFbW8yuGHbiEvHQITZctzzLi0jkqa5+eToGrN7lljllwPkGo
-         fcevQCQP7xXP6WRW3SoUT4fYCY7hc2E1vzVWIlxyD3KRwd7T3Z91UgkxssMoEL5p3prv
-         HfvS4+EOkkDus5LuHa7Mys2lX8mULdyCG3pMRplQl5abVi+/OXbr/WE9SDBQDPJ8tqng
-         IXMtRZOyw2jS2DTs4zabzgsa2ToMSBrr+XAjkVuqqWeTs4i7nAtjRlGcFi1yOj4t0UMS
-         wh4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797330865; x=1797935665;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WGE8hPuhYP4GAs3jEGQvEhlR/89oD939+nQ/r2u5LdA=;
-        b=q7prNkIt5F5aK+LCXtAQ/lAKAL6ddb8tUTrOtqdleH2kxXNUeLhD/F39zslbkGAv8/
-         HTfs93mINm7TL3wFjiL9fllldW0F2jyZWy38VmZNHEO6DtAB8J/eLi63bOcMMh+7R7Ls
-         iYwWG1YHSQdK5MaDARpJq22fCYAPH4XvuOW8WEnELns9wZGhnlBkyt3kI4bkxFr5PAws
-         eZVujKbtO2rDkFjD3jY3MMjcfdrzZ6vJfQ1u/gzYgntKDNofW1Iixc7C96yosV8Or9f2
-         BNaCfU462Yd2/biW+c7SS8AMzFGmX88TBeGfdcmpvGtpvXrFKbKmaurpvLLfN2AKYWCH
-         feyw==
-X-Gm-Message-State: APuU4Z9dItLC5hUxuAYuZD2zfdPg3JCsKK4tQeY7gmJntuWy1zAPGUeX
-	qYGtNi2aqAefo8+wFUxFSSSICM13AEocN76X+rPlGjfrO/XvjhKaR0AnTsbuc4o0e2lLWGx4+z0
-	g94O5gER7nWSo+jrr02JvqqECSJiqsFm+hrBXVs0iGD/92rktvbM+U90lcLl1WGc=
-X-Gm-Gg: AZFdTZcaSLWuTvpbQsRSfDcWx9bmuxM1nGK/ViM5D+omh0/7qtdCK0TUIrAy6LtM3KJ
-	Cp2MlfZAuYtfG7B4rT9b47Rcsce6iu0JKNaYVIHHBRHmcFSD5Z9cCu9DP97WbQz+USaOW0Fxyce
-	Hy2lOmzEoV8Kj+xmtCa53nXuFzxPR9cWdrMwkEZpmIZii6/J26BwK2h4SEwbKiohrsywldwc21p
-	+SvD04TgybaJ6Y+DA57NidBzgGm0zFXwZCjwCrpWGAW12x4MLW0jrIqrVYdIdUEjWE5dbAME3u6
-	7/FTV4l40Tew1AxiTHDpjBgGt9NSCdJiBfyvrDVwGjy79cSqsG61JU8U8dMuZ8GgRyXjBufm6eX
-	n/Nv1XOuwLwPF3lXUBT46OgyFWbZecHpjXnYsfj543tC+fvsDiTDdWiZ3qj026wc2+wgF0OI=
-X-Received: by 2002:ac8:7655:0:b0:55e:af8b:e726 with SMTP id d75a77b69052e-5603022d7e6mr32605411cf.5.1797330864838;
-        Tue, 15 Dec 2026 02:34:24 -0800 (PST)
-X-Received: by 2002:ac8:7655:0:b0:55e:af8b:e726 with SMTP id d75a77b69052e-5603022d7e6mr32605181cf.5.1797330864356;
-        Tue, 15 Dec 2026 02:34:24 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805f0f777sm520879a12.25.2026.12.15.02.34.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:34:22 -0800 (PST)
-Message-ID: <4059450a-fca2-4d2b-a782-ab5cab3672e2@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:34:19 +0100
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qE+eL/Wj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LPCO8SXz4BUY70CEUuXzC4cJj3c4PseeEb3RdRZNER1DnkRpSH6L2qGwMIg6Zn8QArWtSYRDt0QAr8iBmUkstu3+/wvjmgtn8/AgtNDndISB0EMzBl3xAunqGjsjlEhjEA5MP33LrqvcXH9VdRPSIYbcowsjBRVbE7J/Ju4O7pk6eImwm7k2BCBHfTw4XdKsufwyF8bI/U0bbqE3Sn8P01KUIFcCL2oQz4lVMXmypDAVI0gMrpXKh3xWuZ+k6FFd8AkiaOCPqTuPL2EWDEZuNrzLsjoG4frcrl4ji/hnzFqIMy2nIPNZiFNdT/79jQbpmx039MdGHhzSeEcjcSypBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
+ b=KQ9rbNoLeOUxR/Nmsx0IUOOgP6Sa6DdWCq8A/oX9R6RoITkDW3QiOWqOq8NX/s2gF7MwZmxz+omAHw6P7fF+Ic/okxZGafcakPBPnyqeT1XydwKwLfU08IeLz+U+e3fHiDkXe/IJNwCqlQwGjKIPFrfvdcMQ12kbGozk44cSO4Sc+wxjMpyUdepwEgs2+KRFPq6gj2sDukniv8sAtVAFfbQ8fFMuamF0hX/Lxho24FqEYuZ0w0uk58FsXr3fLfvRvEHk9419h4qUuK4UcAwEk6sTFpeqKlTLd8KzcrjlyRIcISG/lESdOogDdlDCRLJaO/J+7vC4JWoXskqYI9S0Pg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=w/F54+8kDNWJVpdskMWnv2teNw62Wy6yy+OTKEh7kA0=;
+ b=qE+eL/WjmSwBwY1zhM6TZ3QaqEAPQbzTj1LWl4gjVMFkF6EukxMsSEEG3LLGewqTg9pH+m1di0jAjltRKaO62i8bw3taa1Id9smK7qW+OyO4B8WulXbJWUhBgTyehayCNB5wazrJTqIZ7FPc1FakCCC7g+g5lkq9yVar2IK/exCIeMVV8891feC6azQ1S5+fb6Id0xnSLceleaJsQmoNV9Ox8QZBBZA8lidqMbN3+ll8FBktt+J/5BsFW8w4CQ431MBxFx/tWklmKzlg8b+M87V5jFCxji5rMWGhsWOzsfDlnShDj/9/Kur/9osNQgkCWVLuVIo8zSIUlJH0TWt7gQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
+ by VI2PR04MB10571.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 10:37:11 +0000
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 10:37:10 +0000
+Date: Tue, 15 Dec 2026 18:33:54 +0800
+From: Xu Yang <xu.yang_2@oss.nxp.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Francesco Dolcini <francesco.dolcini@toradex.com>, 
+	linux-usb@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v1] usb: chipidea: fix race between probe and role switch
+ requests
+Message-ID: <hir56le4sz4a66pwbmz43ozluoirmksvvdxhy44hfod7g3elor@lz7mb2wkxnix>
+References: <20261214200759.6759-1-francesco@dolcini.it>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214200759.6759-1-francesco@dolcini.it>
+X-ClientProxiedBy: AS9PR04CA0087.eurprd04.prod.outlook.com
+ (2603:10a6:20b:50e::9) To PAXPR04MB9422.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b4::21)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -113,77 +96,281 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] usb: typec: mux: ps883x: Fix unbalanced regulator
- disable on cleanup
-To: jens.glathe@oldschoolsolutions.biz,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-        =?UTF-8?Q?Ram=C3=B3n_Jes=C3=BAs_Miranda_Hern=C3=A1ndez?=
- <ramonjesusmiranda@gmail.com>
-References: <20261213-ps883x_probe_cleanup-v1-0-83df7f615fa8@oldschoolsolutions.biz>
- <20261213-ps883x_probe_cleanup-v1-2-83df7f615fa8@oldschoolsolutions.biz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261213-ps883x_probe_cleanup-v1-2-83df7f615fa8@oldschoolsolutions.biz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MSBTYWx0ZWRfXxl/TuEezjtfY
- JI7AIn+BY3rOZBeDrpydWUnLyIO19PAQPBOQZCIlc6piYaUDZIOmGHA5p7tALsqDq43AnsTE6Md
- ZQ6E7z50DlQpPzdLmMz+gR0QO5PIj/uncvQZGGdIXvAzThZKc3pB5J6ZIqN4AnbYT18+9ljZPbO
- o28NAJrkvhh/lVA/LHSRSIbjj31rXS0NbMmx5GlRo03XPMwIL121gtWqO3QqXAwznQ4UOIZ8i2h
- OI8AVhuSlIluG1zRpqaeypudUQen+arZ//7f+3S1qN0V/NTptGd33JsSe9y9Mwy3VUw8jF6YmPs
- LG70oe9gQFak1fbMCY2dzAXpLb+TpCWCUU/QjobSS/fiJlUf5FrFocg0mdWGUkQ8rdf+2Pe9KtB
- pNrVs0r4U3kicXOvkTpCAIO+jf6qWvWLobER8oTwCm/KLSDrVXID5t8h/5v/LYgavhRwWmivYTd
- td7vGmajsM8vj0OW1fQ==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b2117b2 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=gxl3bz0cAAAA:8 a=EUspDBNiAAAA:8 a=CNgOu-qLdLVaE2OrorcA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=kiRiLd-pWN9FGgpmzFdl:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MSBTYWx0ZWRfXwIl9agnqCSC1
- vUNT6fWaoPqAWqVcaBdpyimBn2AVbBEAdPBW1zx57D/n94M6fO9ZpVr9A0Hyii5WgkI8QfcGBxy
- Rf/yewzxWYnMoLhg+G2adUD2GtITYd8=
-X-Proofpoint-ORIG-GUID: cpog_CJV8G4lmJ71puGYBjmUZTjLCm0u
-X-Proofpoint-GUID: cpog_CJV8G4lmJ71puGYBjmUZTjLCm0u
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150041
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|VI2PR04MB10571:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 760e267c-d383-4b0c-b8ca-21764602bb97
+request-id: 684598d5-df52-44fb-f24f-08df5a975fd2
+X-MS-Office365-Filtering-Correlation-Id: 684598d5-df52-44fb-f24f-08df5a975fd2
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|19092799006|23010399003|1800799024|366016|11063799006|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	UgeCUerRQHNY8YhTyIulmTlTGuZ86cqK5h373XlzIeux52mX5NeBnOFWFlJg7rIHRY1TB+eOYBGHwY9Z6ptZbnwu3/Pl7d+gT45dsoNvGvW8gW2u3zhHaOzYZDUmsNuJ/quN8/CoAAYCHnGi1aUQAVIQjMuPLw0HalesVNT6lmitQdi2Adz4kEnmIwBbCQOBJsHEsOejXkvuF/WUAHuQVFKmsIWba8sPcW1tHcltHBGwDQD0j9RiSjCmvgJFMqPI0nUJnp649Tui5c+uvn6ftVh09J6RQOBmPQV6qCLYvTAepNdxBol9ZJThaTgzmGqpt1pSI99n2PVKt9t7yjgDZV6an+JpsYz7UCjwBvXlmAFueMNSnguvOD7hAEg5Ryuw89jwJufjAMENU87fap+l88wCqBWGh1sXKrEtGQnbQ1lxiQsEWrhD3AU5tA+5Li34aLLGB+Dqyv+802RHxg7SZmczRHJiVv+X2KFKfSF9OaSdJbADjQ+kdV82MhwYeV9T3frOK+bcYv6Y/9AUYD+jR2bPIe1lWzx6ymJiuwBleFCheKf1ZEQc57AJsAXrILMWnZkP6CMfVQPmod+1B12GTF/k1TrE79G6vPX8JMR+pxIXyvOGkkFLvsIvsiV1tkGKZkFjqbTknNL/IUlSvmhQ7sv5B0M3oWfdTZsos9LGvr8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?pdsSz2LVWiAt0sBo2VgnbMRGGgGQmhLPwgp5IXNKHmbGspH4TX6qec/A7zLR?=
+ =?us-ascii?Q?O68KT4jDT24GtcfEj2cbyV7DZdbvlEnb/kzfBKAyh4xD1aFo3/SvatJjot+D?=
+ =?us-ascii?Q?a679ZTZXPu3bWKqWYA1xmFY8367XBskGlXccVl1dsgvU0q7/i3dBKEwNtck8?=
+ =?us-ascii?Q?AEn2k1q5J6nm51oMcBGX9is7xT8aNftFeA/ScKa5BhP958NMnxkmqoa8Yp9G?=
+ =?us-ascii?Q?grLPEFJHZF40BvvPS3IIMS80ULA3NB2WHIPrbJAoq28/7nmg0+aLmLDYQDz8?=
+ =?us-ascii?Q?Try/ZiR465nxRk0y1fVn16OLkkFWIjDl2aLYFHeW4p8IMWS6PXVaTnDxu6Tn?=
+ =?us-ascii?Q?iZ8jpqUjWrg9+aHQcTzStni0RfKKLF7FebM9A2sHE6/vA+oOCTvTy9p6uDfV?=
+ =?us-ascii?Q?L0KYtAujpzwE6hDVRuDkfww8LM6D3t+lwemesmaPKWa4OP5HS38QnlyNoEz5?=
+ =?us-ascii?Q?n09TPTMoFLFIWurqkAG/aKEhciM5CwNpQqSM3Pucwl+NVJAe7e2GoB2wnbQm?=
+ =?us-ascii?Q?Ukif+fx+0am9fyea5kAMTsrcjXvCkNPGvJwmsHixf2TJ07hTZXhHU2rmcMoI?=
+ =?us-ascii?Q?jWsTP5DoVG5LKpax5QDSoslDFm5kGhhosnO+ES/n8wphE2VkmB9QNxDDbgna?=
+ =?us-ascii?Q?PVwrEErz4EMzjAozTNc2IJavmwvCfZOPyeABoE5LJUwtG746N5ZafRS4ILPA?=
+ =?us-ascii?Q?MOWMyLoSBW7sMI1ayM7awhOhc3KuMlL6uNoyandbi5clmxE/vNvjOdIkgaak?=
+ =?us-ascii?Q?YLOKvflBZJbE1LOTL6IIFXrk0GJgWeV9xok9h9vMjvRXIHQRmCk6bVNpiIu6?=
+ =?us-ascii?Q?EQi7gspHKos1lQTuHJQHnyDbAxfC9tIDXMlgcXTYJl7fjze/cnG9cnisZ6XM?=
+ =?us-ascii?Q?FtiSiZNUSgVdb1HZ3rEi7cKiSnh2pAkrSovy12g1fyVITKMl55CWHNmiAhoz?=
+ =?us-ascii?Q?2PX3Eey5cp11e0Sci2UIO6S5Q803Qs3Q1uvPY1vb3TT+9itzqelEugEocy1G?=
+ =?us-ascii?Q?Eh5dQMobDL7GiAZWbrAJoI2URbuypSMUn/1HYwVDwviOKY/oUu6gW/SDSahs?=
+ =?us-ascii?Q?XJOk5tr33BJyCPsyLhg+EItMKzWJlHyE43z/k9cCQf8/wGveglOON3ryXrn8?=
+ =?us-ascii?Q?o5G6V8qb+7c2k+MSGNVa1t9hMvRohcbeqfQlfOfpTRIEzegOc9x8TWIaCUhp?=
+ =?us-ascii?Q?6k8aB66StcSpdKirPnxzSR0k3ZHjEHnBEq2hyI3Kodo8ETcosF5CaiHFMnai?=
+ =?us-ascii?Q?dmly8AG4ofVPBGtYq/bQe7wF9XVP2Uxm+hlbQg65/NXbNbRSDEeDqvO9+DcI?=
+ =?us-ascii?Q?sfjlWb0pY4nh/9dr0gasvhWMG2H7NJp9gZMZTf64K71BePZbfGk5W4YJZB+W?=
+ =?us-ascii?Q?6kbgzGv4eg/T7vpRC12X+NfiQiGTi+V/fVQj6AVhtWmH1wt/KlKPzLnX4qqB?=
+ =?us-ascii?Q?GiGGORNL5teAXQaC9rwpcEjhj/yHcFtHJrw4rNw7uCeTQ0/vUAzTfhsIb+dF?=
+ =?us-ascii?Q?xZ+Y2zo1l37RZymP2rtFk4h0qnOgrI/MtkELU6sGOQ5rQhuQbZt5BriPjsNx?=
+ =?us-ascii?Q?lFwB9L8gSdId4wyDHtboHafKV79gZxkd0w6d9peU5d/orqrEURvunv66zg20?=
+ =?us-ascii?Q?HRzjSpU300gFu02Fa8dq4DyvVT8QDrskjOatlinkYD1lEkePd0E0rLzinJ5q?=
+ =?us-ascii?Q?Cqyi7dGLKCVj4oi7Etgs5YjVAt033ac8fCUpEAtyPBUOuYnglxjxAqi/I5Qa?=
+ =?us-ascii?Q?sUd4wssv6LTasnylnskXi3XbuJ08dKHlWYvot7DWj/Z7J/jmr8aP?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 684598d5-df52-44fb-f24f-08df5a975fd2
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:37:10.6183
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XS/MWwvoZ1IzCQMAHyxB6aZ5+/aqf6A5L0eijnuXhpn9HP0yMEGSoJaBgQKTAloMaOu3WsSUcZ/eAvNYXlU7Fqr2Cm1SyeveeEOrjJHFinqQAM9HeJaqq2vIiRfOFEho
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10571
 
-On 12/13/26 5:06 PM, Jens Glathe via B4 Relay wrote:
-> From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+On Mon, Dec 14, 2026 at 09:07:58PM +0100, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
 > 
-> Since commit b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer
-> off when not in use"), the retimer is put in reset and its supplies are
-> disabled at the end of probe, and again whenever it is not in use. The
-> probe error path and ps883x_retimer_remove(), however, still disable the
-> supplies unconditionally.
+> ci_hdrc_probe() registers the USB role switch before the initial role is
+> started and the interrupt is requested. From that moment a consumer,
+> e.g. usb-conn-gpio, can call usb_role_switch_set_role(), and
+> ci_usb_role_switch_set() runs the interrupt handler on a controller
+> that is not ready for it:
 > 
-> If probe fails after the retimer was powered off, or the driver is
-> unbound while the retimer is powered off, the supplies are disabled a
-> second time. The regulator core detects this and warns:
+>   ci_hdrc_probe()
+>     usb_role_switch_register()
+>     |                              <- (A)
+>     ci->role = ci_get_role()
+>     |                              <- (B)
+>     devm_request_irq()
 > 
->   unbalanced disables for ...
+> (A) ci->role is still CI_ROLE_HOST from the zeroed allocation and the ID
+> and VBUS events are not enabled yet, so the handler falls through to
+> host_irq() with ci->hcd being NULL:
 > 
-> Use ps883x_reset() in the probe error path, which already does nothing
-> if the retimer is in reset. In remove(), keep the existing order of
-> asserting reset before disabling the clock, and only disable the
-> supplies if the retimer is not already powered off.
+>   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000138
+>   pc : usb_hcd_irq+0x8/0x4c
+>   lr : host_irq+0x1c/0x28 [ci_hdrc]
+>   Call trace:
+>    usb_hcd_irq+0x8/0x4c (P)
+>    ci_irq_handler+0x74/0x150 [ci_hdrc]
+>    ci_usb_role_switch_set+0x58/0x70 [ci_hdrc]
+>    usb_role_switch_set_role+0x4c/0xa8
+>    usb_conn_detect_cable+0x78/0x13c
 > 
-> Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+> (B) The event is handled and ci_otg_queue_work() disables the not yet
+> requested interrupt. devm_request_irq() then resets the disable depth,
+> and the enable_irq() in ci_otg_work() is unbalanced:
+> 
+>   Unbalanced enable for IRQ 218
+>   WARNING: kernel/irq/manage.c:776 at __enable_irq+0x5c/0x78, CPU#0: kworker/u4:0/12
+>   Workqueue: ci_otg ci_otg_work [ci_hdrc]
+> 
+> Register the role switch after the interrupt is requested. The code
+> running before that point (initial role selection, OTGSC emulation, MSM
+> glue) only needs to know that a role switch is used: make it check a
+> new flag, set from the usb-role-switch property, instead of
+> ci->role_switch.
+> 
+> Fixes: 05559f10ed79 ("usb: chipidea: add role switch class support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+
+Acked-by: Xu Yang <xu.yang_2@nxp.com>
+
+Thanks,
+Xu Yang
+
 > ---
-
-It makes things a bit convoluted but this driver already
-has some yaks to shave, so..
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
+> The oops was first hit on a downstream v6.18 kernel. On v7.4 it
+> reproduces on a Lino iMX93 only with an artificial delay, and no longer
+> does with this patch applied. The unbalanced enable warning was seen on
+> an unmodified v7.4-rc4 PREEMPT_RT kernel on a Colibri iMX6ULL.
+> ---
+>  drivers/usb/chipidea/ci.h          |  2 ++
+>  drivers/usb/chipidea/ci_hdrc_msm.c |  2 +-
+>  drivers/usb/chipidea/core.c        | 34 ++++++++++++++++--------------
+>  drivers/usb/chipidea/otg.c         | 10 ++++-----
+>  4 files changed, 26 insertions(+), 22 deletions(-)
+> 
+> diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
+> index f0151b471154..58f49cc2f877 100644
+> --- a/drivers/usb/chipidea/ci.h
+> +++ b/drivers/usb/chipidea/ci.h
+> @@ -209,6 +209,7 @@ struct hw_bank {
+>   * @supports_runtime_pm: if runtime pm is supported
+>   * @in_lpm: if the core in low power mode
+>   * @wakeup_int: if wakeup interrupt occur
+> + * @use_role_switch: ID and VBUS state come from a USB role switch consumer
+>   * @rev: The revision number for controller
+>   * @mutex: protect code from concorrent running when doing role switch
+>   */
+> @@ -227,6 +228,7 @@ struct ci_hdrc {
+>  	unsigned			enabled_otg_timer_bits;
+>  	enum otg_fsm_timer		next_otg_timer;
+>  	struct usb_role_switch		*role_switch;
+> +	bool				use_role_switch;
+>  	struct work_struct		work;
+>  	struct work_struct		power_lost_work;
+>  	struct workqueue_struct		*wq;
+> diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
+> index cec8474d7a95..0c17c662c7d1 100644
+> --- a/drivers/usb/chipidea/ci_hdrc_msm.c
+> +++ b/drivers/usb/chipidea/ci_hdrc_msm.c
+> @@ -114,7 +114,7 @@ static int ci_hdrc_msm_notify_event(struct ci_hdrc *ci, unsigned event)
+>  			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
+>  					HS_PHY_ULPI_TX_PKT_EN_CLR_FIX, 0);
+>  
+> -		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->role_switch) {
+> +		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->use_role_switch) {
+>  			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
+>  					HS_PHY_SESS_VLD_CTRL_EN,
+>  					HS_PHY_SESS_VLD_CTRL_EN);
+> diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
+> index 9d2e478340a9..97e5977bfda5 100644
+> --- a/drivers/usb/chipidea/core.c
+> +++ b/drivers/usb/chipidea/core.c
+> @@ -1172,19 +1172,7 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+>  		}
+>  	}
+>  
+> -	if (device_property_read_bool(dev, "usb-role-switch")) {
+> -		ci_role_switch.set = ci_usb_role_switch_set;
+> -		ci_role_switch.get = ci_usb_role_switch_get;
+> -		ci_role_switch.allow_userspace_control = true;
+> -		ci_role_switch.fwnode = dev_fwnode(dev);
+> -		ci_role_switch.driver_data = ci;
+> -		ci->role_switch = usb_role_switch_register(dev,
+> -					&ci_role_switch);
+> -		if (IS_ERR(ci->role_switch)) {
+> -			ret = PTR_ERR(ci->role_switch);
+> -			goto deinit_otg;
+> -		}
+> -	}
+> +	ci->use_role_switch = device_property_read_bool(dev, "usb-role-switch");
+>  
+>  	ci->role = ci_get_role(ci);
+>  	if (!ci_otg_is_fsm_mode(ci)) {
+> @@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		goto stop;
+>  
+> +	if (ci->use_role_switch) {
+> +		ci_role_switch.set = ci_usb_role_switch_set;
+> +		ci_role_switch.get = ci_usb_role_switch_get;
+> +		ci_role_switch.allow_userspace_control = true;
+> +		ci_role_switch.fwnode = dev_fwnode(dev);
+> +		ci_role_switch.driver_data = ci;
+> +		ci->role_switch = usb_role_switch_register(dev,
+> +							   &ci_role_switch);
+> +		if (IS_ERR(ci->role_switch)) {
+> +			ret = PTR_ERR(ci->role_switch);
+> +			ci->role_switch = NULL;
+> +			goto stop;
+> +		}
+> +	}
+> +
+>  	ret = ci_extcon_register(ci);
+>  	if (ret)
+>  		goto stop;
+> @@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+>  stop:
+>  	if (ci->role_switch)
+>  		usb_role_switch_unregister(ci->role_switch);
+> -deinit_otg:
+>  	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
+>  		ci_hdrc_otg_destroy(ci);
+>  deinit_gadget:
+> @@ -1318,12 +1320,12 @@ static void ci_extcon_wakeup_int(struct ci_hdrc *ci)
+>  	cable_id = &ci->platdata->id_extcon;
+>  	cable_vbus = &ci->platdata->vbus_extcon;
+>  
+> -	if ((!IS_ERR(cable_id->edev) || ci->role_switch)
+> +	if ((!IS_ERR(cable_id->edev) || ci->use_role_switch)
+>  		&& ci->is_otg &&
+>  		(otgsc & OTGSC_IDIE) && (otgsc & OTGSC_IDIS))
+>  		ci_irq(ci);
+>  
+> -	if ((!IS_ERR(cable_vbus->edev) || ci->role_switch)
+> +	if ((!IS_ERR(cable_vbus->edev) || ci->use_role_switch)
+>  		&& ci->is_otg &&
+>  		(otgsc & OTGSC_BSVIE) && (otgsc & OTGSC_BSVIS))
+>  		ci_irq(ci);
+> diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
+> index 8ac8969a45f0..bb18fc827bad 100644
+> --- a/drivers/usb/chipidea/otg.c
+> +++ b/drivers/usb/chipidea/otg.c
+> @@ -36,7 +36,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
+>  	 * detection overwrite OTGSC register value
+>  	 */
+>  	cable = &ci->platdata->vbus_extcon;
+> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
+> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+>  		if (cable->changed)
+>  			val |= OTGSC_BSVIS;
+>  		else
+> @@ -54,7 +54,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
+>  	}
+>  
+>  	cable = &ci->platdata->id_extcon;
+> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
+> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+>  		if (cable->changed)
+>  			val |= OTGSC_IDIS;
+>  		else
+> @@ -85,7 +85,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
+>  	struct ci_hdrc_cable *cable;
+>  
+>  	cable = &ci->platdata->vbus_extcon;
+> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
+> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+>  		if (data & mask & OTGSC_BSVIS)
+>  			cable->changed = false;
+>  
+> @@ -99,7 +99,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
+>  	}
+>  
+>  	cable = &ci->platdata->id_extcon;
+> -	if (!IS_ERR(cable->edev) || ci->role_switch) {
+> +	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
+>  		if (data & mask & OTGSC_IDIS)
+>  			cable->changed = false;
+>  
+> @@ -191,7 +191,7 @@ void ci_handle_id_switch(struct ci_hdrc *ci)
+>  
+>  		ci_role_stop(ci);
+>  
+> -		if (role == CI_ROLE_GADGET && !ci->role_switch &&
+> +		if (role == CI_ROLE_GADGET && !ci->use_role_switch &&
+>  		    IS_ERR(ci->platdata->vbus_extcon.edev))
+>  			/*
+>  			 * Wait vbus lower than OTGSC_BSV before connecting
+> -- 
+> 2.47.3
+> 
