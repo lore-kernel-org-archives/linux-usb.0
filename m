@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359301;
-	b=UJWqCzAznzUnf898lHFqVExxfuFMNqgdTYrahmccPbNkMlVPNVRkNVeuhBiBlwdbpYVS
-	 UaUmQF+GXpTX4sZN8PsQHDkVCTqimRlR95Upb6eFOsyb9VvlDg3F8HHSOl84y/VxY3AIk
-	 mLh9zp1LNuweKH6qBDLoaO2Rmz8WBT6LsP2KJRBqkhk8rNQZdhd0J6yG13Ur7wQx82ZRy
-	 /Ap9AtyzBWXOfDcNeZXyNI3zgXpov/G3ze3X5lR16gA1eUDe9hqwmT7IZXHdjS9g74PUu
-	 npI8kr3d19sZ3Cql32OVwNvDKvwudOx/KS4+q/27YHRKlJHc1FgLC4/5KLXoINOJojA==
+	t=1797359506;
+	b=qOdakq4mHclTIN7kPn5N6jdZPmudEdzqnXd5QhaPCJebLdHzbbRT4RcJKP0ZJ0YR09iM
+	 uShhhJ4xD0vaJl/v5z+ADz8FPOSVNGMMMODmFldJKI2zOu8fYUX8WwoPAG4gGn4/H7hFh
+	 FfS6ZrlOwBxOMch4pSHQBZ6fp/E9ZF4+Om1uejprYS9fAN4eTE9cn2Fiiy9VIeNGcZQG7
+	 twnrWUvhSwLm7T5uRMDLivZQHpBm/ZJhGaRwktUdlt4FCnxUHHeLABWa5q+b4+xp7vwfc
+	 KA2G6lzPVNHCoARpDAuYYG5lItDrw+4mDxHhWvW5k/MsVJOaKX20+A90dK03QZNgEgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359506;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HmIAPQKF3CwQDka0zeuy/3+v7UpZ/fQnqShAUadhd6c=;
-	b=IrmLyQX3bwl/C1acQS03yzhbARUmp6sAZMIHQjNI3ZRX+TaDYPXHUf6W713LA/ZLpxHI
-	 vYuiuyrHoIzcuCKhbPrzdNsqEGhaq3JI4MqVY7FothkR2gL7CS/f0QDfL/UHYNvKPn/Aj
-	 Ozq23Wv+zwk7p43lkIw0CmoRyCIZiR6IZXmobc+uz7yuHSkzzcOElyBvkno+sQKHWWZ1X
-	 kyAwUKUacrjn7m69cQqaHZIBGPhOUSZpqpCTdofbU7cm6mdgiUGctrl6eVfu4dOMTs6ZZ
-	 FyGApFH4QERM1q4MSZX0wk9GTSbsVkIbnBBLoo/Wz9GTO2WUk9Zjjm+L7q8tH37t7QQ==
+	bh=IEomQyuz3fR5TjcOIAT3Gk6+QBS3b/BXZ9J4aWh4jLQ=;
+	b=UITkujS2A7lAZJhELWKU0B0c61P3/NhnV+HZyb2i5q10ub/LhzRM3VWeNFMUsgTUi0ww
+	 f9Rkar534Q0pVzs/S9nYHrHoQZDttDALUxpuW9/TEjBxsip36nbeXd5H4DUwInk/ZJwZJ
+	 T+eug1MBXjBZLgYRNEPk92/O7jOcFPTL3urh04B492bU7TGCaygZzEnTemplrYOUKH35d
+	 XBw0XnmhCzorsRHowbu+q4mZLj/IiGuGsKtaCdlcgKtV2jtHRk5sirsLjvobAT00vNebS
+	 OzMZ740QMxI7NZmfnGJz8Se0u7o06NbBvEUoh0Gtcn6ojucQA9TWahn2f4Ro/XbxBpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrOdFmOY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvuoHr4L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386E2606A31F;
-	Tue, 15 Dec 2026 18:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED39606A339;
+	Tue, 15 Dec 2026 18:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrOdFmOY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02AD1F00936;
-	Tue, 15 Dec 2026 18:28:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvuoHr4L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC42A1F00936;
+	Tue, 15 Dec 2026 18:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359300;
-	bh=HmIAPQKF3CwQDka0zeuy/3+v7UpZ/fQnqShAUadhd6c=;
+	s=k20260515; t=1797359506;
+	bh=IEomQyuz3fR5TjcOIAT3Gk6+QBS3b/BXZ9J4aWh4jLQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YrOdFmOYtNplculLC+G0istnjKqgHKafob84rZFly2iSFE2FnDAiJCEU5EXypvKiU
-	 0E5p3rXhBixyA/H1hTAwg2uJkutvfPiRu1uXPjl+xnWwZAAMMY3s5rFhHkYi4Cx6lh
-	 q8xtU8PHVDhRepx8krzoK8L9/av251Ve9379AGoxl1af6N72UmQvjHMBM+3MzQWdG6
-	 T3Q3g86T1iIxh/GDVXNA8fIuB1nsQdGj9+f4QeXx1IW5FwH1wNg4Z31RZJT/lcshRv
-	 xrfOnMNvXU00SCTG5Rbvqa+WegNjDm2v/ENV4TxIFn5P/Clc1RHdh77wd6vj6s7pae
-	 TIDF8KXdOseVg==
-Message-ID: <sashiko-outbox-271237@kernel.org>
+	b=lvuoHr4L419Q7adpZZreJ8Uf8xO9wnqR7lp3dDD3cfg3j0FukvVff6JdPGRUeRhxZ
+	 h3yOluqe2SttTKkkEAVfhWVazj1UF9eYl3GQufk9gCPsk0g6DMXmTP8g7yj9/9oZdQ
+	 DrbZAR2lJc1meYHzWcSDsi70D1kNMo6NOVf4o8b3dFv+yEJrz2C/EZkGrICkNmivdv
+	 a9sDoYE/pdbDd4d/+ndFHFUjviNat35N/n2hSwm6ayH6/B9jPf/n8NwFlF5ZwfLQSp
+	 hxf1VNSj6RDkM9/YFRoYZoJ1lPvh6T/VT2jZ6qZ4tKTBjkVqpHq0/L8FBhosXqN2x5
+	 kQ70w2Y4WvsCQ==
+Message-ID: <sashiko-outbox-271239@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/9] HID: hid-msi: Re-init on reset during resume
+Subject: Re: [PATCH v4 8/9] HID: hid-msi: Defer RGB updates while the MCU is
+ suspended
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215181251.742256-7-derekjohn.clark@gmail.com>
+In-Reply-To: <20261215181251.742256-9-derekjohn.clark@gmail.com>
 References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
- <20261215181251.742256-7-derekjohn.clark@gmail.com>
+ <20261215181251.742256-9-derekjohn.clark@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,283 +61,177 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:28:20 +0000
+Date: Tue, 15 Dec 2026 18:31:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] HID: hid-msi: cfg_setup_fn() clears resync before publishing
-  LED state
-- [Medium] HID: hid-msi: LED brightness/multi_intensity and
-  commit_store() bypass resync
-- [Medium] HID: hid-msi: TOCTOU race on resync flag in mode and RGB
-  sysfs stores
-- [Low] HID: hid-msi: partial resync failure leaves rgb_enabled and LED
-  state stale
-- [Low] HID: hid-msi: drvdata->rgb_effect not re-synced on reset-resume
-- [Low] HID: hid-msi: off-by-one retry limit against
-  CLAW_RESYNC_MAX_ATTEMPTS
-- [Low] HID: hid-msi: unused label update_kobjects in cfg_setup_fn()
-- [Low] HID: hid-msi: claw_read_rgb_config() error cleanup races late
-  profile ACK
+- [Medium] HID: hid-msi: clearing resync early in cfg_setup_fn() desyncs
+  RGB state
+- [Medium] HID: hid-msi: rgb_dirty TOCTOU in cfg_setup_fn() clobbers LED
+  intensity
+- [Medium] HID: hid-msi: commit_store() wedges on -EAGAIN after
+  rgb_retries exhausts
+- [Low] HID: hid-msi: rgb_retries is never reset on resume or new RGB
+  stores
 --
 
-commit 411a4ab768851392c22f411e0a94a8d929a2fbcd
+commit ea2fe79cc7b95f08846d6821c4b214a62b16cdbe
 Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-HID: hid-msi: Re-init on reset during resume
+HID: hid-msi: Defer RGB updates while the MCU is suspended
 
-This commit implements .reset_resume for hid-msi to re-read the gamepad
-mode and RGB profile after a device reset, publishes the re-synced RGB
-state to the LED class, and rejects mode and RGB sysfs stores with
--EAGAIN while a resync is pending.
+This commit adds retry handling to claw_rgb_queue_fn() for busy and failed
+RGB writes, and snapshots LED class colors instead of publishing ROM values
+after a resync when RGB state is dirty.
 
 > diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-> index 8426cc85983ea..0b67f94bc6a73 100644
+> index 33641c3a70e51..49e09f9b09b6e 100644
 > --- a/drivers/hid/hid-msi.c
 > +++ b/drivers/hid/hid-msi.c
 
 [ ... ]
 
-> @@ -670,6 +674,10 @@ static int claw_switch_mode(struct hid_device *hdev,=
- enum claw_mode_field field,
->  	struct claw_drvdata *drvdata =3D hid_get_drvdata(hdev);
->  	u8 data[2];
+> @@ -1597,9 +1598,33 @@ static void claw_rgb_queue_fn(struct work_struct *=
+work)
+>  	}
 > =20
-> +	/* Pairs with smp_store_release in cfg_setup_fn */
-> +	if (smp_load_acquire(&drvdata->resync))
-> +		return -EAGAIN;
+>  	ret =3D claw_apply_rgb_state(drvdata);
+> -	if (ret)
+> +	if (ret =3D=3D -EBUSY) {
+> +		/* Suspend owns the drain, and re-arming here would survive
+> +		 * its cancel. The dirty flag replays the state on resume.
+> +		 * Any other busy source is transient, so try again.
+> +		 */
+> +		if (!READ_ONCE(drvdata->suspended))
+> +			mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+> +					 msecs_to_jiffies(500));
+> +		return;
+> +	}
 > +
->  	guard(mutex)(&drvdata->cfg_mutex);
+> +	if (ret) {
+>  		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
 > =20
->  	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
+> +		/* Keep dirty. Retry a bounded number of times so a dead MCU
+> +		 * does not spin; the next store or resume picks the state up.
+> +		 */
+> +		if (drvdata->rgb_retries < 3) {
+> +			drvdata->rgb_retries++;
+> +			mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+> +					 msecs_to_jiffies(500));
+> +		}
+> +		return;
+> +	}
 
 [Severity: Medium]
-Can a runtime reset-resume set drvdata->resync between this check and
-acquiring cfg_mutex and mode_lock?
+Does commit_store() wedge permanently on -EAGAIN once rgb_retries reaches 3?
 
-usbhid enables .supports_autosuspend, so hid_reset_resume() ->
-msi_reset_resume() -> claw_resume() can run while userspace sysfs writers
-are unfrozen:
+When the fourth consecutive write fails, rgb_queue is left idle while
+rgb_dirty stays true.  flush_delayed_work(&drvdata->rgb_queue) in
+commit_store() is then a no-op, so commit_store() keeps returning -EAGAIN
+and blocks ROM commits even after the MCU recovers.
 
-CPU0                              CPU1
-claw_switch_mode()
-  smp_load_acquire(&resync) =3D=3D 0
-                                  claw_resume(..., true)
-                                    smp_store_release(&resync, true)
-  lock(&cfg_mutex)
-  lock(&mode_lock)
-  __claw_hw_output_report(...)    <-- sends stale cached paired field
+While the 500 ms retry timer is still armed, flush_delayed_work() also
+cancels the delay and runs the worker immediately, so rapid userspace retri=
+es
+on -EAGAIN can exhaust all three retries without waiting for the backoff.
 
-effect_store(), enabled_store(), and speed_store() have the same TOCTOU
-window before acquiring frame_lock, which can set rgb_dirty during a
-resync and cause cfg_setup_fn() to skip claw_read_rgb_config().  Checking
-drvdata->resync under the same lock that claw_resume() takes when setting
-it would close this window.
+> +
+> +	drvdata->rgb_retries =3D 0;
+
+[Severity: Low]
+Should rgb_retries also be reset on resume and on new RGB stores?
+
+Right now rgb_retries is only cleared after a full write succeeds, not in
+claw_resume() or claw_rgb_schedule_locked().  Once it hits 3, a later resume
+or new sysfs store gets no retries, so a single transient write failure lea=
+ves
+rgb_dirty set with no worker armed.
+
+The error branch above also increments rgb_retries even when
+drvdata->suspended became true mid-transfer, unlike the -EBUSY branch and
+cfg_setup_fn().
 
 [ ... ]
 
-> @@ -1286,8 +1295,12 @@ static int claw_read_rgb_config(struct hid_device =
-*hdev)
->  		data[1] =3D (read_addr >> 8) & 0xff;
->  		data[2] =3D read_addr & 0x00ff;
->  		ret =3D claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_READ_PROFILE, da=
-ta, len, 25);
-> -		if (ret)
-> +		if (ret) {
-> +			/* A late ACK for a timed out read must not land in rgb_frames[] */
-> +			scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
-> +				drvdata->profile_pending =3D CLAW_NO_PENDING;
->  			return ret;
-> +		}
-> =20
->  		read_addr +=3D CLAW_RGB_FRAME_OFFSET;
->  	}
+> @@ -2037,9 +2062,18 @@ static void cfg_setup_fn(struct work_struct *work)
+>  	 * event already see the re-synced state.
+>  	 */
+>  	if (was_resync && rgb_ready && rgb_registered) {
+> -		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
+> -		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
+> -		claw_rgb_publish(drvdata);
+> +		/* Re-read dirty after the sync: a queued update keeps the
+> +		 * user's values in the driver and LED class, so snapshot
+> +		 * those instead of publishing the stale copy the re-read
+> +		 * brought back. snapshot takes led_access itself.
+> +		 */
+> +		if (smp_load_acquire(&drvdata->rgb_dirty)) {
+> +			claw_rgb_snapshot_color(drvdata);
 
-[Severity: Low]
-Does clearing drvdata->profile_pending under only profile_lock still race
-with an in-flight claw_profile_event()?
+[Severity: Medium]
+Can clearing drvdata->resync earlier in cfg_setup_fn() cause this branch to
+overwrite the freshly read ROM color with stale pre-reset LED state?
 
-claw_raw_event() holds cmd_lock across claw_profile_event(), which drops
-profile_lock right after reading profile_pending and before writing
-rgb_frames[]:
+When rgb_dirty is false at the start of a resync, claw_read_rgb_config()
+loads the MCU ROM values into drvdata->rgb_color and drvdata->rgb_brightnes=
+s,
+while the LED class still holds the pre-reset values.  Clearing resync befo=
+re
+this block unblocks effect_store(), enabled_store(), and speed_store():
 
-CPU0                              CPU1
-__claw_hw_output_report()
-  timeout, drops cmd_lock
-                                  claw_raw_event()
-                                    lock(&cmd_lock)
-                                    claw_profile_event()
-                                      lock(&profile_lock)
-                                      profile =3D profile_pending
-                                      unlock(&profile_lock)
+CPU0 (cfg_setup_fn)               CPU1 (effect_store)
 claw_read_rgb_config()
-  lock(&profile_lock)
-  profile_pending =3D NO_PENDING
-  unlock(&profile_lock)
-  unlock(&profile_mutex)
-  unlock(&rom_mutex)
-                                      rgb_frames[f_idx] =3D ...  <-- late w=
-rite
-                                      profile_pending =3D NO_PENDING
+  rgb_color, rgb_brightness =3D ROM
+smp_store_release(&resync, false)
+                                  claw_rgb_schedule_locked()
+                                    rgb_dirty =3D true
+if (smp_load_acquire(&rgb_dirty))
+  claw_rgb_snapshot_color()       <-- overwrites ROM rgb_color
 
-Besides writing rgb_frames[] after rom_mutex is released, the late
-profile_pending reset can clobber another reader's active profile_pending
-under profile_mutex.  Taking cmd_lock before profile_lock on the error
-path would drain any in-flight claw_profile_event().
+claw_rgb_snapshot_color() copies the stale pre-reset subled intensities over
+drvdata->rgb_color and leaves led_cdev.brightness out of sync with
+drvdata->rgb_brightness, sending a torn mix of stale color and ROM brightne=
+ss
+to the MCU.
 
-[ ... ]
+Reconciling the LED class state before clearing drvdata->resync would close
+this window.
 
-> @@ -1720,6 +1741,10 @@ static ssize_t speed_store(struct device *dev, str=
-uct device_attribute *attr,
->  			return -ENODEV;
->  	}
-> =20
-> +	/* Pairs with smp_store_release in cfg_setup_fn */
-> +	if (smp_load_acquire(&drvdata->resync))
-> +		return -EAGAIN;
-> +
->  	ret =3D kstrtouint(buf, 10, &val);
->  	if (ret)
->  		return ret;
+> +		} else {
+> +			/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
+> +			guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
+> +			claw_rgb_publish(drvdata);
+> +		}
 
 [Severity: Medium]
-Do claw_led_brightness_set(), claw_rgb_queue_fn(), and commit_store()
-bypass drvdata->resync?
+Is there a TOCTOU race between the rgb_dirty check and acquiring led_access
+that can drop a concurrent multi_intensity update?
 
-While effect_store(), enabled_store(), and speed_store() reject writes
-during a resync, brightness_store() and multi_intensity_store() call
-claw_led_brightness_set(), which sets rgb_dirty and arms rgb_queue
-without checking drvdata->resync.  That causes claw_rgb_queue_fn() to
-send stale pre-suspend RGB state to the resetting MCU, and causes
-cfg_setup_fn() to skip claw_read_rgb_config() and the rgb_enabled reset.
+multi_intensity_store() writes the new intensities under led_access and then
+calls claw_led_brightness_set(), which sets rgb_dirty without updating
+drvdata->rgb_color:
 
-commit_store() also omits a drvdata->resync check, so it can issue
-CLAW_COMMAND_TYPE_SYNC_TO_ROM while a resync is still pending and flash
-stale state to MCU ROM.
+CPU0 (cfg_setup_fn)               CPU1 (multi_intensity_store)
+                                  lock(&led_access)
+                                  subleds[].intensity =3D user color
+if (smp_load_acquire(&rgb_dirty))
+  /* sees false */
+                                  claw_led_brightness_set()
+                                    rgb_dirty =3D true
+                                    mod_delayed_work(&rgb_queue, ...)
+                                  unlock(&led_access)
+lock(&led_access)
+claw_rgb_publish()                <-- overwrites subleds[] with ROM color
+unlock(&led_access)
 
-[ ... ]
+When claw_rgb_queue_fn() later runs, claw_rgb_snapshot_color() reads back t=
+he
+overwritten ROM intensities and writes them to the MCU, silently losing the
+user's color change.
 
-> @@ -1866,6 +1896,24 @@ static void cfg_setup_fn(struct work_struct *work)
-> =20
->  	/* Add sysfs attributes after we get the device state */
->  try_gamepad:
-> +	if (gamepad_ready && (rgb_ready || !drvdata->rgb_addr)) {
-> +		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq =
-context */
-> +		if (smp_load_acquire(&drvdata->resync)) {
-> +			/* The MCU reloaded its ROM profile on reset. The enable flag
-> +			 * is driver side only, so restore the default here. A queued
-> +			 * update holds a user value the MCU has not taken, keep it.
-> +			 */
-> +			if (!dirty) {
-> +				scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-> +					drvdata->rgb_enabled =3D true;
-> +			}
-
-[Severity: Low]
-Does drvdata->rgb_effect stay stale after a reset-resume?
-
-Like rgb_enabled, rgb_effect is driver-side only and is not updated by
-claw_profile_event() when re-reading the ROM profile.  If an uncommitted
-effect change was made before suspend, effect_show() will continue
-reporting it after reset, and the next RGB store will compose frames
-using that stale effect in claw_apply_rgb_state().
-
-> +			drvdata->resync_attempts =3D 0;
-> +		}
-> +
-> +		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq =
-context */
-> +		smp_store_release(&drvdata->resync, false);
-> +	}
-
-[Severity: Low]
-Can a partial resync failure leave drvdata->rgb_enabled and the LED class
-out of sync with the re-read RGB state?
-
-Restoring drvdata->rgb_enabled =3D true is gated on gamepad_ready, while
-claw_rgb_publish() runs whenever was_resync && rgb_ready &&
-rgb_registered.  If READ_GAMEPAD_MODE fails on all retries while
-claw_read_rgb_config() succeeds on the final attempt, the reloaded ROM
-color and brightness are published but rgb_enabled remains stale, so the
-next RGB store can turn the LEDs off.
-
-Conversely, because claw_profile_event() updates drvdata RGB fields in
-place as soon as frame 0 arrives, if an earlier retry or frame 0 updates
-drvdata before a final attempt fails, claw_rgb_publish() is skipped and
-led_cdev.brightness and subled_info[] retain pre-suspend values.
-
-[ ... ]
-
-> @@ -1937,6 +1985,27 @@ static void cfg_setup_fn(struct work_struct *work)
->  	}
-> =20
->  update_kobjects:
-
-[Severity: Low]
-This label has no remaining goto targets after commit "HID: hid-msi: Add
-a commit attribute for MCU settings" switched them to try_commit, which
-triggers a -Wunused-label warning (and fails builds with CONFIG_WERROR).
-
-> +	/* Pairs with smp_store_release from cfg_resume_fn */
-> +	if (smp_load_acquire(&drvdata->resync)) {
-> +		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
-> +			drvdata->resync_attempts++;
-> +			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
-> +			return;
-> +		}
-> +		dev_err(&drvdata->hdev->dev, "Giving up on MCU state re-sync\n");
-> +		/* Pairs with smp_load_acquire from cfg_resume_fn */
-> +		smp_store_release(&drvdata->resync, false);
-> +	}
-
-[Severity: Low]
-Does comparing resync_attempts before incrementing run four attempts
-instead of CLAW_RESYNC_MAX_ATTEMPTS (3)?
-
-resync_attempts starts at 0 in claw_resume(), so attempts 1 through 3
-all see resync_attempts < 3 and reschedule, giving up only on attempt 4.
-
-> +	/* Publish before the uevents so readers that react to the change
-> +	 * event already see the re-synced state.
-> +	 */
-> +	if (was_resync && rgb_ready && rgb_registered) {
-> +		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
-> +		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
-> +		claw_rgb_publish(drvdata);
-> +	}
-
-[Severity: Medium]
-Can claw_rgb_publish() clobber a pending or concurrent multi_intensity
-update with stale drvdata->rgb_color?
-
-multi_intensity_store() writes directly to led_mc.subled_info[] and sets
-rgb_dirty via claw_led_brightness_set(), leaving drvdata->rgb_color
-unchanged until claw_rgb_queue_fn() runs claw_rgb_snapshot_color().  If
-rgb_dirty was already set when cfg_setup_fn() ran (for example, a write
-cancelled by claw_suspend()), cfg_setup_fn() skips claw_read_rgb_config()
-with rgb_ready =3D true, and claw_rgb_publish() then overwrites
-subled_info[] with the stale pre-update drvdata->rgb_color right before
-arming rgb_queue.
-
-In addition, drvdata->resync is cleared earlier at try_gamepad before
-claw_rgb_publish() runs:
-
-CPU0                              CPU1
-cfg_setup_fn()
-  smp_store_release(&resync, 0)
-                                  multi_intensity_store()
-                                    lock(&led_access)
-                                    subled_info[] =3D new_color
-                                    unlock(&led_access)
-  lock(&led_access)
-  claw_rgb_publish()              <-- overwrites new_color with ROM color
-  unlock(&led_access)
-
-Publishing already-registered LED state only when the ROM was re-read,
-checking rgb_dirty under both led_access and frame_lock, and clearing
-drvdata->resync afterward would avoid both races.
+Acquiring led_access first and checking rgb_dirty under led_access and
+frame_lock before choosing between snapshot and publish would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215181251.7422=
-56-1-derekjohn.clark@gmail.com?part=3D6
+56-1-derekjohn.clark@gmail.com?part=3D8
