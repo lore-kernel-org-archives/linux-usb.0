@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347420;
-	b=oCMGNAwEMnQuXBNFpQ7Ha9OX1Y8yQ21L4vVXaTZmSB90Xj1vPV1ACEnuTKm+4yILDtl8
-	 9AtrhGInQYf5O3rdhg8r/1xQwCQsRaV5PUC7SrS3m8Fb3xtwJABfH9R/VfPpSPlLMG6ut
-	 mSGN083jw62pQYNP/zpqpmibvLeLIhLNYom6Juu4yzLbXJHEcSCzJxLgYkH4EBbO7yUO0
-	 pq8L2tB49g/kLRROt1eaAz/8upHtRZBzQZNH2+JhXo8lTlthhQ/kIrWiO8k5RI2LrjuWg
-	 HQC9cqlx2zzwtRhzYV/CjTiy+2IHj2mx5Nfn/+KmmCKbFkJvoizIx454AXFBmZREIuw==
+	t=1797347596;
+	b=AiTA61ymx0LlqzmWIE7GB0SMiI9yMpeovpKaEzrxmNrbJCpEhpx4Zg8EAcbuldFknaid
+	 nLPmQljiSj1mEM5jOS573KfM5jah/qTYUmSIxSg52qiisO+wbdbbhEmwrrb8jPDns/Cig
+	 Lyfa34vyhbz+8+tiPt96c7JLDZMxk3fUNRUfDmybLIODYE5U57xppDr1YeIEVYGmcJYDr
+	 AlXtgWTQJDRpzxSGcxaJUiToMsjorpmVezO+fAX+AAzy1g0mJZbmUNUoiq8bAaJytHF0X
+	 4D9Ab1MXRIFkwjUepJk8fEjJZlkndP0GIWjizkM+m3qqRn3OfyBgki7Vrkr9V/59b3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:In-Reply-To:References:From:Date:Subject:To:Cc;
-	bh=34hb9B/D28N1tChudHHPNDqslSkOP3d5Q/22lkezvVg=;
-	b=lSyfPQ7K/LNb12iP/Xn1UEGeiqCCNDp0N+YxU9TsNc4P1mLC0T6+oqMA1qNiA4mFKFGJ
-	 U1pU/M9ISlvTzu1ArzC296zr/7PSQA41O94YNBqi8iy5HEckU6fN37tilTPkWfg1PJQ6y
-	 KKVDo+Q0NXI0cU7emwWzDmjfdz4n61LkBW0/D8ExevCFHdMTdxD0KpEK/7SQPtIFuAsOZ
-	 gWJF1yK4djzJAjByZ+KJp7YNBqK/X8wskC/uVDeTpjgsJZLZlhHx2xEtg95dpheMwlysu
-	 VLKim3XudRCVKXsVHOT2oQcD2mX0gKuxlfwEBdzlis6PAcLE3dbO2aUO5YWO6f3Jf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347596;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tFKkwClhcHirUFKg+Pb/4qZUMSBxs+B3/iUaHxpi2+M=;
+	b=yuQZ2eiJEIBs3DPFjJGQqh7ng3HhhE7JRcQNYR4jLC2BcrBNccYQPuG4hLL+BQE3BVbP
+	 zNhVlBnzrv9mfmSjU/4zRHxDDwlzpXg62z3pUzb7g3bjT80SEfA+Uig4y2iMzKLL6zg9N
+	 uNu2LcI+rlrDI1ckdwEsvx0BdplivfWO60LYwb/nxOmtEOWQnej9evAfBXOpAda75O0XL
+	 ooDJdKwgM3cSmfMnLdyRZtFxNmo5dy16YOty2AvV5RYd6x5U6L9lFVN/pNhaCxFeY6yCK
+	 gVrWVCb7UhpJyvZ6s97SLl04kfSnlIZnrQg+ioyFt1xm97EQfyx4tibuQH+b0zy+fYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wIbGjfW7;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxT1XkMR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4C3606A322
-	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4C3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90545606A31D
+	for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 15:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wIbGjfW7
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55410acdb0so129990766b.1
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 07:10:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797347418; x=1797952218; darn=vger.kernel.org;
-        h=cc:to:subject:date:from:references:in-reply-to:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=34hb9B/D28N1tChudHHPNDqslSkOP3d5Q/22lkezvVg=;
-        b=wIbGjfW7Zvof5YP7NTnBe/7iNQNhiKOEIpLFuTV53KSiI1eMdB01WNoW8Pl02C9v+W
-         3UfuOwKqb4yF3nzu4RQD27uMliREXE9AY6D2+acfDttcz/roaQ0sAoh4ik61+okCXWpe
-         xuFer2hUTuREr2l3AUPpRCQQMczyb3oTkw7dVb+n09iYyeKryKt4JN6peKxt4IJS7W1p
-         8eBWKxrBvJYLB6tnD7V8HYYqwPgV1qDEyw+zXIbjigRi4h5aabN3D/gk4AnURjm1s3Af
-         vczwXjawfv0JH4ZT0gIOxN/sgJm93ZdMpGexZZbwDpa7OW+aQbybJWEstSgwUOMWqYhs
-         gx/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347418; x=1797952218;
-        h=cc:to:subject:date:from:references:in-reply-to:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=34hb9B/D28N1tChudHHPNDqslSkOP3d5Q/22lkezvVg=;
-        b=Y/WqWB0FpQDfMoXz/faglC1itdoFIU4UAL1TpE0c1KMfXBfcjNftSWevETzfiPmQDK
-         snv9zdrdknpZH1ISjvb1Igk8DLiWWLhGmOEF8Fp/kTw9JWXyDyRT5hMMfWNPNBxLmrrN
-         gliuuslcTmSh/9NW8Y9MHs4EeP+DzcnmkGu3VjvYF8kh2n3tOvaBzDQFqneIf03IPkC0
-         zX3vJI+N8uM8bJX6ogXT15z3VQyx5s44SO4QbFH/kTFU/Rmb+XbZLvZq9m0pXangotPO
-         4IROmduZVusw+YuVUOegBh8mcCWGA4OKay14jwfAmD4rt0pV/tw3CHla40R2xLelFI7y
-         hDkw==
-X-Forwarded-Encrypted: i=1; AL+hErHmJBMY865GybLC8u7SS5Ay5aYerDoC5LJUl3aj76i2lQbkFhqmmA22De1lDQRYZzDYRBc1xw9EZJA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PiFncJNCPp06y1BT4iIryJ2M4fmA7hsF45Km8P+XQD6PRGlMu
-	yS4Rnc1GaXb9unC89yWIBa7jar0aWYkA5i8X7m0hbRbqHQg2rhXVeGqd38aKWw==
-X-Gm-Gg: AZFdTZc1WoC8grqgrtCF7kUBwGKDq9NIblGKWlKTAR+3hj90l/eeCq1PI3kB2LepQR+
-	/BGXPysVnpuYCtLJbHmu+g5wtEglVk2DFC1SyOskiaC0AzX3BpfBwJXjrvlE3WawO9TGHgXTCAK
-	JHYnME7G91wBFgogQM7FAfqzLeBT8xJKWL2Y1LXy5Cbq/ATunDmV8MzJEmaVJGw6IFfnqz5f0iZ
-	me522KC+H0Uy+lTGuxdqUclPUqoCG9w2z9h76JMphAct0JkrPQ3uYEDXGJH8R8wMM6WMngupHlv
-	rsLUy+IqGXwoHCccZSIv7a5ZRGF+sj6agQCN0NOu8ZnQJbKjKk9L36jXax1FdaSdwmnbxCoAAGM
-	FtLe6DhdOtr0b1TRxouWHDC1JDuoG4H7SFEQ+7Q/PkalW0j3rf9HSCwEw70XN5s30vCW6HDaauQ
-	HPGuFn+8IgiwvFsKalX45RsuQA5fDcDa664GMBPIVdrvqWVEgoSVSCbVsAp3I+t5d99kyGK0cQF
-	k4kHoVr8TUSNUXNWIHkg1SAYznQSwzh8qEuDCaH5gln2Cb1n22pM5hSuRxfdk/YmGbKa+Jvb2pv
-	Jqpdqg4QiiW6yMoIN5HHFXo3wnbEPLqxhm/p5k6XximAErvQ6tVARQ4kRHaWck0/SnnP
-X-Received: by 2002:a17:907:7b86:b0:c50:5005:8ecf with SMTP id a640c23a62f3a-c55f3a7b647mr721304966b.8.1797347418153;
-        Tue, 15 Dec 2026 07:10:18 -0800 (PST)
-Received: from [127.0.0.1] ([104.28.225.250])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ed40sm70084166b.38.2026.12.15.07.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:10:17 -0800 (PST)
-Message-ID: <be966525cae3496380cd0f9e2fad6a7c0799d470.1797346316.git.vladislav.poplavskiy2004@gmail.com>
-In-Reply-To: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
-References: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Date: Tue, 15 Dec 2026 20:09:49 +0500
-Subject: [PATCH v3 4/4] usb: typec: qcom-pmic-typec: support wakeup on attach
- and detach
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-    Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-    Neil Armstrong <neil.armstrong@linaro.org>,
-    linux-usb@vger.kernel.org,
-    linux-arm-msm@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxT1XkMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5A61F00936;
+	Tue, 15 Dec 2026 15:13:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347596;
+	bh=tFKkwClhcHirUFKg+Pb/4qZUMSBxs+B3/iUaHxpi2+M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CxT1XkMRzPE4O4pfIBbiQm5WtTnyOxULQNQinJpdjviFnqv5KYZi5t9fGkTODTR/k
+	 kSHNdxymXx/U9Q0KVLHKoqK2+tA+2iM1PSLWjs9oFU0b2mDPGFZH6UqJP+MkJc3WO4
+	 T08K0Ag4rOUjGaF1SUc/a78LnM2XvZc5LtbMYhGrYvedCMkIhEAX4yStVbvVnqQaX4
+	 7zormbWn0xNnsH/wGR+10JyIXL6sffe7xhdshHbrmFj4z4e7wA0zF/qvlUcAIyqckB
+	 W6Z9l89NfSDU8qCjYThA9UB/rqg/2X0zS/xmvODoWHpiBW3PaZAuJUDJpdTSK9z85k
+	 3ZucKdpF6DqWg==
+Message-ID: <sashiko-outbox-270918@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/3] usb: dwc3: cascade USB role to PHYs with
+ phy_set_mode_ext
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261215-dwc3-phy-set-mode-ext-v2-v5-3-fbaf1679a0a3@foss.st.com>
+References: <20261215-dwc3-phy-set-mode-ext-v2-v5-0-fbaf1679a0a3@foss.st.com>
+ <20261215-dwc3-phy-set-mode-ext-v2-v5-3-fbaf1679a0a3@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,313 +60,225 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Tue, 15 Dec 2026 15:13:15 +0000
 
-spmi-pmic-arb masks non-wakeup interrupts across suspend and clears
-their latched status when it unmasks them, so a Type-C attach or detach
-during suspend is lost: after resume TCPM still sees the old state. A
-charger plugged in during s2idle stays at default USB power, as the
-charger driver finds a BC1.2 DCP, and no PD contract is negotiated until
-the cable is replugged.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] usb: dwc3: duplicate host phy_set_mode_ext() and missing
+  error rollback
+- [Medium] usb: dwc3: dwc3_resume_common() fails to restore role-aware
+  PHY mode
+- [Medium] usb: dwc3: dwc3_otg_update() omits usb3_generic_phy role/mode
+  updates
+- [Low] usb: dwc3: dwc3_mode_write() queues mode 0 on invalid input,
+  clobbering role
+--
 
-Make the port wakeup capable and, when wakeup is enabled, arm the
-attach-detach and cc-state-change interrupts, which are wakeup sources in
-the downstream driver too. Wakeup stays disabled by default. On resume
-let TCPM re-read CC and VBUS, so a change made while wakeup was disabled
-is noticed as well. Defer port IRQ notifications until resume so that
-TCPM cannot start mux transfers from a wake IRQ before early resume.
+commit a28e2ebe366c7441cf5892181edda814a5555eac
+Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-Keep a pending CC notification across debounce and retry it from the
-timer work if get_cc() races with a new interval. Hold a wakeup event
-while TCPM debounces CC and negotiates the contract.
+usb: dwc3: cascade USB role to PHYs with phy_set_mode_ext
 
-Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
----
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c |  25 ++++
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h |   2 +
- .../typec/tcpm/qcom/qcom_pmic_typec_port.c    | 122 +++++++++++++++---
- 3 files changed, 128 insertions(+), 21 deletions(-)
+This patch passes the USB role as the submode to generic PHYs via
+phy_set_mode_ext() when role_aware_phy is set, updates host-mode PHY
+sequencing before dwc3_host_init(), and enables role_aware_phy for
+stm32mp25.
 
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-index 58d1e6aae..aae8430d6 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-@@ -110,6 +110,9 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto pdphy_stop;
- 
-+	/* Off by default, userspace enables it through power/wakeup */
-+	device_set_wakeup_capable(dev, true);
-+
- 	return 0;
- 
- pdphy_stop:
-@@ -134,6 +137,27 @@ static void qcom_pmic_typec_remove(struct platform_device *pdev)
- 	fwnode_handle_put(tcpm->tcpc.fwnode);
- }
- 
-+static int qcom_pmic_typec_suspend(struct device *dev)
-+{
-+	struct pmic_typec *tcpm = dev_get_drvdata(dev);
-+
-+	tcpm->port_suspend(tcpm);
-+
-+	return 0;
-+}
-+
-+static int qcom_pmic_typec_resume(struct device *dev)
-+{
-+	struct pmic_typec *tcpm = dev_get_drvdata(dev);
-+
-+	tcpm->port_resume(tcpm);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(qcom_pmic_typec_pm_ops,
-+				qcom_pmic_typec_suspend, qcom_pmic_typec_resume);
-+
- static const struct pmic_typec_resources pm8150b_typec_res = {
- 	.pdphy_res = &pm8150b_pdphy_res,
- 	.port_res = &pm8150b_port_res,
-@@ -155,6 +179,7 @@ static struct platform_driver qcom_pmic_typec_driver = {
- 	.driver = {
- 		.name = "qcom,pmic-typec",
- 		.of_match_table = qcom_pmic_typec_table,
-+		.pm = pm_sleep_ptr(&qcom_pmic_typec_pm_ops),
- 	},
- 	.probe = qcom_pmic_typec_probe,
- 	.remove = qcom_pmic_typec_remove,
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-index 3c75820c9..f39278bd9 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
-@@ -20,6 +20,8 @@ struct pmic_typec {
- 	int (*port_start)(struct pmic_typec *tcpm,
- 			  struct tcpm_port *tcpm_port);
- 	void (*port_stop)(struct pmic_typec *tcpm);
-+	void (*port_suspend)(struct pmic_typec *tcpm);
-+	void (*port_resume)(struct pmic_typec *tcpm);
- };
- 
- #define tcpc_to_tcpm(_tcpc_) container_of(_tcpc_, struct pmic_typec, tcpc)
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-index 97eb45259..28b5fe16f 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-@@ -161,6 +161,7 @@
- 
- struct pmic_typec_port_irq_data {
- 	int				virq;
-+	bool				wake_armed;
- 	int				irq;
- 	struct pmic_typec_port		*pmic_typec_port;
- };
-@@ -178,6 +179,8 @@ struct pmic_typec_port {
- 	struct mutex			vbus_lock;		/* VBUS state serialization */
- 
- 	int				cc;
-+	bool				suspended;
-+	bool				cc_pending;
- 	bool				debouncing_cc;
- 	struct delayed_work		cc_debounce_dwork;
- 
-@@ -227,24 +230,41 @@ static void qcom_pmic_typec_port_cc_debounce(struct work_struct *work)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&pmic_typec_port->lock, flags);
-+	/* A new CC setting may have rearmed the timer while we waited. */
-+	if (delayed_work_pending(&pmic_typec_port->cc_debounce_dwork))
-+		goto out;
-+
- 	pmic_typec_port->debouncing_cc = false;
-+	if (pmic_typec_port->cc_pending && !pmic_typec_port->suspended &&
-+	    pmic_typec_port->tcpm_port) {
-+		pmic_typec_port->cc_pending = false;
-+		tcpm_cc_change(pmic_typec_port->tcpm_port);
-+	}
-+out:
- 	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
--
--	dev_dbg(pmic_typec_port->dev, "Debounce cc complete\n");
- }
- 
-+/* CC debounce, Source_Capabilities wait and up to two Hard Resets */
-+#define PMIC_TYPEC_WAKEUP_HOLD_MS	5000
-+
- static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
- {
- 	struct pmic_typec_port_irq_data *irq_data = dev_id;
- 	struct pmic_typec_port *pmic_typec_port = irq_data->pmic_typec_port;
- 	u32 misc_stat;
--	bool vbus_change = false;
--	bool cc_change = false;
- 	unsigned long flags;
- 	int ret;
- 
- 	spin_lock_irqsave(&pmic_typec_port->lock, flags);
- 
-+	if (irq_data->virq == PMIC_TYPEC_CC_STATE_IRQ ||
-+	    irq_data->virq == PMIC_TYPEC_ATTACH_DETACH_IRQ)
-+		pm_wakeup_event(pmic_typec_port->dev, PMIC_TYPEC_WAKEUP_HOLD_MS);
-+
-+	/* The mux bus may not be resumed yet; resume resyncs TCPM. */
-+	if (pmic_typec_port->suspended)
-+		goto done;
-+
- 	ret = regmap_read(pmic_typec_port->regmap,
- 			  pmic_typec_port->base + TYPEC_MISC_STATUS_REG,
- 			  &misc_stat);
-@@ -253,24 +273,20 @@ static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
- 
- 	switch (irq_data->virq) {
- 	case PMIC_TYPEC_VBUS_IRQ:
--		vbus_change = true;
-+		tcpm_vbus_change(pmic_typec_port->tcpm_port);
- 		break;
- 	case PMIC_TYPEC_CC_STATE_IRQ:
- 	case PMIC_TYPEC_ATTACH_DETACH_IRQ:
--		if (!pmic_typec_port->debouncing_cc)
--			cc_change = true;
-+		if (pmic_typec_port->debouncing_cc)
-+			pmic_typec_port->cc_pending = true;
-+		else
-+			tcpm_cc_change(pmic_typec_port->tcpm_port);
- 		break;
- 	}
- 
- done:
- 	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
- 
--	if (vbus_change)
--		tcpm_vbus_change(pmic_typec_port->tcpm_port);
--
--	if (cc_change)
--		tcpm_cc_change(pmic_typec_port->tcpm_port);
--
- 	return IRQ_HANDLED;
- }
- 
-@@ -370,6 +386,14 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_dev *tcpc,
- 	bool attached;
- 	int ret = 0;
- 
-+	/* A CC change can race with a new debounce after notification. */
-+	scoped_guard(spinlock_irqsave, &pmic_typec_port->lock) {
-+		if (pmic_typec_port->debouncing_cc) {
-+			pmic_typec_port->cc_pending = true;
-+			return -EBUSY;
-+		}
-+	}
-+
- 	ret = regmap_read(pmic_typec_port->regmap,
- 			  pmic_typec_port->base + TYPEC_MISC_STATUS_REG, &misc);
- 	if (ret)
-@@ -377,11 +401,6 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_dev *tcpc,
- 
- 	attached = !!(misc & CC_ATTACHED);
- 
--	if (pmic_typec_port->debouncing_cc) {
--		ret = -EBUSY;
--		goto done;
--	}
--
- 	*cc1 = TYPEC_CC_OPEN;
- 	*cc2 = TYPEC_CC_OPEN;
- 
-@@ -452,8 +471,8 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_dev *tcpc,
- static void qcom_pmic_set_cc_debounce(struct pmic_typec_port *pmic_typec_port)
- {
- 	pmic_typec_port->debouncing_cc = true;
--	schedule_delayed_work(&pmic_typec_port->cc_debounce_dwork,
--			      msecs_to_jiffies(2));
-+	mod_delayed_work(system_percpu_wq, &pmic_typec_port->cc_debounce_dwork,
-+			 msecs_to_jiffies(2));
- }
- 
- static int qcom_pmic_typec_port_set_cc(struct tcpc_dev *tcpc,
-@@ -684,7 +703,14 @@ static int qcom_pmic_typec_port_start(struct pmic_typec *tcpm,
- 	if (ret)
- 		goto done;
- 
--	pmic_typec_port->tcpm_port = tcpm_port;
-+	/* TCPM can already have sampled CC during registration. */
-+	scoped_guard(spinlock_irqsave, &pmic_typec_port->lock) {
-+		pmic_typec_port->tcpm_port = tcpm_port;
-+		if (pmic_typec_port->cc_pending && !pmic_typec_port->debouncing_cc) {
-+			pmic_typec_port->cc_pending = false;
-+			tcpm_cc_change(tcpm_port);
-+		}
-+	}
- 
- 	for (i = 0; i < pmic_typec_port->nr_irqs; i++)
- 		enable_irq(pmic_typec_port->irq_data[i].irq);
-@@ -707,6 +733,58 @@ static void qcom_pmic_typec_port_stop(struct pmic_typec *tcpm)
- 	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
- }
- 
-+static void qcom_pmic_typec_port_set_wake(struct pmic_typec_port *pmic_typec_port, bool on)
-+{
-+	struct pmic_typec_port_irq_data *irq_data;
-+	int i;
-+
-+	for (i = 0; i < pmic_typec_port->nr_irqs; i++) {
-+		irq_data = &pmic_typec_port->irq_data[i];
-+
-+		if (irq_data->virq != PMIC_TYPEC_ATTACH_DETACH_IRQ &&
-+		    irq_data->virq != PMIC_TYPEC_CC_STATE_IRQ)
-+			continue;
-+
-+		if (on) {
-+			if (!enable_irq_wake(irq_data->irq))
-+				irq_data->wake_armed = true;
-+			else
-+				dev_warn(pmic_typec_port->dev, "Cannot arm IRQ %d\n",
-+					 irq_data->irq);
-+		} else if (irq_data->wake_armed) {
-+			disable_irq_wake(irq_data->irq);
-+			irq_data->wake_armed = false;
-+		}
-+	}
-+}
-+
-+static void qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm)
-+{
-+	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
-+
-+	scoped_guard(spinlock_irqsave, &pmic_typec_port->lock)
-+		pmic_typec_port->suspended = true;
-+
-+	if (device_may_wakeup(pmic_typec_port->dev))
-+		qcom_pmic_typec_port_set_wake(pmic_typec_port, true);
-+}
-+
-+static void qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-+{
-+	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
-+
-+	qcom_pmic_typec_port_set_wake(pmic_typec_port, false);
-+
-+	/* Non-wakeup IRQs may have been lost. Always sample both signals. */
-+	guard(spinlock_irqsave)(&pmic_typec_port->lock);
-+	pmic_typec_port->suspended = false;
-+	if (pmic_typec_port->debouncing_cc)
-+		pmic_typec_port->cc_pending = true;
-+	else
-+		tcpm_cc_change(pmic_typec_port->tcpm_port);
-+	tcpm_vbus_change(pmic_typec_port->tcpm_port);
-+}
-+
- int qcom_pmic_typec_port_probe(struct platform_device *pdev,
- 			       struct pmic_typec *tcpm,
- 			       const struct pmic_typec_port_resources *res,
-@@ -787,6 +865,8 @@ int qcom_pmic_typec_port_probe(struct platform_device *pdev,
- 
- 	tcpm->port_start = qcom_pmic_typec_port_start;
- 	tcpm->port_stop = qcom_pmic_typec_port_stop;
-+	tcpm->port_suspend = qcom_pmic_typec_port_suspend;
-+	tcpm->port_resume = qcom_pmic_typec_port_resume;
- 
- 	return 0;
- }
--- 
-2.56.1
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index d2171cc15fdf5..89557ebd102e7 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+
+[ ... ]
+
+> @@ -290,6 +307,10 @@ static void __dwc3_set_mode(struct work_struct *work)
+> =20
+>  	switch (desired_dr_role) {
+>  	case DWC3_GCTL_PRTCAP_HOST:
+> +		/* For role-aware PHYs, turn the PHY into HOST before calling dwc3_hos=
+t_init */
+> +		if (dwc->role_aware_phy)
+> +			dwc3_phy_set_mode(dwc, PHY_MODE_USB_HOST, requested_role);
+> +
+>  		ret =3D dwc3_host_init(dwc);
+>  		if (ret) {
+>  			dev_err(dwc->dev, "failed to initialize host\n");
+> @@ -297,7 +318,7 @@ static void __dwc3_set_mode(struct work_struct *work)
+>  			if (dwc->usb2_phy)
+>  				otg_set_vbus(dwc->usb2_phy->otg, true);
+> =20
+> -			dwc3_phy_set_mode(dwc, PHY_MODE_USB_HOST);
+> +			dwc3_phy_set_mode(dwc, PHY_MODE_USB_HOST, requested_role);
+> =20
+>  			if (dwc->dis_split_quirk) {
+>  				reg =3D dwc3_readl(dwc, DWC3_GUCTL3);
+
+[Severity: Medium]
+When dwc->role_aware_phy is set, should the post-dwc3_host_init() call to
+dwc3_phy_set_mode() be skipped?
+
+phy_set_mode_ext() does not deduplicate identical calls, so
+phy->ops->set_mode() runs twice on every host switch, the second time after
+xHCI is active and dwc3_xhci_plat_start() has enabled SUSPHY.  This can
+glitch an active host port or leak per-transition state in the PHY driver.
+
+Also, if dwc3_host_init() fails, the PHY is left in host role without
+rolling back to USB_ROLE_NONE.  dwc3_otg_update() in
+drivers/usb/dwc3/drd.c has the same duplicate call and missing rollback.
+
+[ ... ]
+
+> diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
+> index 01ebd73198e03..e66d3f9c4cccc 100644
+> --- a/drivers/usb/dwc3/debugfs.c
+> +++ b/drivers/usb/dwc3/debugfs.c
+> @@ -432,6 +432,7 @@ static ssize_t dwc3_mode_write(struct file *file,
+>  	struct seq_file		*s =3D file->private_data;
+>  	struct dwc3		*dwc =3D s->private;
+>  	u32			mode =3D 0;
+> +	enum usb_role		role =3D USB_ROLE_NONE;
+>  	char			buf[32];
+> =20
+>  	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
+> @@ -440,16 +441,20 @@ static ssize_t dwc3_mode_write(struct file *file,
+>  	if (dwc->dr_mode !=3D USB_DR_MODE_OTG)
+>  		return count;
+> =20
+> -	if (!strncmp(buf, "host", 4))
+> +	if (!strncmp(buf, "host", 4)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_HOST;
+> -
+> -	if (!strncmp(buf, "device", 6))
+> +		role =3D USB_ROLE_HOST;
+> +	} else if (!strncmp(buf, "device", 6)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_DEVICE;
+> -
+> -	if (!strncmp(buf, "otg", 3))
+> +		role =3D USB_ROLE_DEVICE;
+> +	} else if (!strncmp(buf, "otg", 3)) {
+>  		mode =3D DWC3_GCTL_PRTCAP_OTG;
+> +	}
+> =20
+> -	dwc3_set_mode(dwc, mode);
+> +	if (role =3D=3D USB_ROLE_NONE || !dwc->role_aware_phy)
+> +		dwc3_set_mode(dwc, mode);
+> +	else
+> +		dwc3_set_role(dwc, mode, role);
+> =20
+>  	return count;
+>  }
+
+[Severity: Low]
+Can an unrecognized write here clobber a pending role-switch event?
+
+When buf matches none of "host", "device", or "otg", mode stays 0 and this
+still calls dwc3_set_mode(dwc, 0).  On role_aware_phy platforms,
+__dwc3_queue_mode() now resets dwc->requested_role to USB_ROLE_NONE and
+clears dwc->requested_role_pending, silently dropping a queued pre_set_role=
+().
+
+Returning -EINVAL on unrecognized input would avoid touching drd_work state.
+
+> diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
+> index 55036466ec7aa..25a35cd34b3a2 100644
+> --- a/drivers/usb/dwc3/drd.c
+> +++ b/drivers/usb/dwc3/drd.c
+> @@ -382,6 +382,12 @@ void dwc3_otg_update(struct dwc3 *dwc, bool ignore_i=
+dstatus)
+>  		dwc3_otg_host_init(dwc);
+>  		spin_unlock_irqrestore(&dwc->lock, flags);
+>  		dwc3_pre_set_role(dwc, USB_ROLE_HOST);
+> +		/* For role-aware PHYs, turn the PHY into HOST before calling dwc3_hos=
+t_init */
+> +		if (dwc->role_aware_phy) {
+> +			for (i =3D 0; i < dwc->num_usb2_ports; i++)
+> +				phy_set_mode_ext(dwc->usb2_generic_phy[i],
+> +						 PHY_MODE_USB_HOST, USB_ROLE_HOST);
+> +		}
+>  		ret =3D dwc3_host_init(dwc);
+>  		if (ret) {
+>  			dev_err(dwc->dev, "failed to initialize host\n");
+> @@ -390,8 +396,10 @@ void dwc3_otg_update(struct dwc3 *dwc, bool ignore_i=
+dstatus)
+>  				otg_set_vbus(dwc->usb2_phy->otg, true);
+>  			for (i =3D 0; i < dwc->num_usb2_ports; i++) {
+>  				if (dwc->usb2_generic_phy[i]) {
+> -					phy_set_mode(dwc->usb2_generic_phy[i],
+> -						     PHY_MODE_USB_HOST);
+> +					phy_set_mode_ext(dwc->usb2_generic_phy[i],
+> +							 PHY_MODE_USB_HOST,
+> +							 dwc->role_aware_phy ?
+> +							 USB_ROLE_HOST : USB_ROLE_NONE);
+>  				}
+>  			}
+>  		}
+> @@ -406,7 +414,9 @@ void dwc3_otg_update(struct dwc3 *dwc, bool ignore_id=
+status)
+>  		if (dwc->usb2_phy)
+>  			otg_set_vbus(dwc->usb2_phy->otg, false);
+>  		if (dwc->usb2_generic_phy[0])
+> -			phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
+> +			phy_set_mode_ext(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE,
+> +					 dwc->role_aware_phy ?
+> +					 USB_ROLE_DEVICE : USB_ROLE_NONE);
+>  		dwc3_pre_set_role(dwc, USB_ROLE_DEVICE);
+>  		ret =3D dwc3_gadget_init(dwc);
+>  		if (ret)
+
+[Severity: Medium]
+Should dwc3_otg_update() also update dwc->usb3_generic_phy[] here?
+
+Both the host and device branches only call phy_set_mode_ext() on
+dwc->usb2_generic_phy[].  Because role_aware_phy sets skip_phy_init, xHCI
+no longer configures the USB3 PHY either, so a role-aware USB3 PHY would
+never receive host or device role updates in native OTG mode.
+
+Exposing dwc3_phy_set_mode() in core.h and reusing it here would keep USB2
+and USB3 PHYs consistent and drop the duplicated loops.
+
+[ ... ]
+
+> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
+-generic-plat.c
+> index 506e208742782..2ae4df13f8813 100644
+> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
+> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+> @@ -275,8 +275,15 @@ static const struct dwc3_generic_config eic7700_dwc3=
+ =3D  {
+>  	.init =3D dwc3_eic7700_init,
+>  };
+> =20
+> +static void dwc3_stm32mp25_fixup_properties(struct dwc3 *dwc,
+> +					    struct dwc3_properties *props)
+> +{
+> +	props->role_aware_phy =3D true; /* Implies skip_phy_init */
+> +}
+> +
+>  static const struct dwc3_generic_config stm32mp25_dwc3 =3D  {
+>  	.init =3D dwc3_stm32mp25_init,
+> +	.fixup_properties =3D dwc3_stm32mp25_fixup_properties,
+>  };
+
+[Severity: Medium]
+Does dwc3_resume_common() lose the role-aware PHY mode and USB role across
+suspend/resume?
+
+dwc3-generic-plat calls dwc3_suspend_common() and dwc3_resume_common() for
+runtime and system PM.  On device runtime suspend or system suspend,
+dwc3_core_exit() tears down the PHYs, and dwc3_resume_common() reinitializes
+them via dwc3_core_init_for_resume() without calling dwc3_phy_set_mode().
+
+PHY core neither stores submode nor replays set_mode() in phy_init(), and
+skip_phy_init keeps xHCI from touching the PHYs.  A role-aware PHY that
+resets across phy_exit()/phy_init() will lose its USB role until the next
+role-switch event, or permanently in fixed host or peripheral mode.
+
+Note also that dwc3_core_init_mode() does not save USB_ROLE_DEVICE or
+USB_ROLE_HOST in dwc->requested_role for static peripheral/host modes, so
+restoring the PHY role on resume will need to account for static dr_mode
+and current_otg_role as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-dwc3-phy-s=
+et-mode-ext-v2-v5-0-fbaf1679a0a3@foss.st.com?part=3D3
