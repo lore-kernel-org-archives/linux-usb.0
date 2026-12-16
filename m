@@ -1,72 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432796;
-	b=2JRDnJhMSILxsrl1XUMS6otjz1tsWw8GvmXZ/lANo/QS5rsqmkRfRzlOfAPRxYp0jqII
-	 LptKW0RvRajR2CfxZel5IK9wUvx16iSGiZQEv1wmmFgriFF3bWCEe1B0onz8sZDtrSHio
-	 exCuP2QMzUJb7gq6ECo1V21PRbBG3Ktig49jRNZxFwW0XwPE2L4TZ+YAdgWiwxQejOoX1
-	 N1icmS7agO4FT7N9kaoyRWN0r6CZIWKQFpzGZA0aDmXLDiyU2vZfI0MfepqzUSiNMOrHf
-	 Q8N0Ni5gnztl5F78LHUNTofzc36Uvlyt8snPWpImtBwcfQRMG4s5UdW2DxpjHPR1Xcg==
+	t=1797434600;
+	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
+	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
+	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
+	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
+	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432796;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
-	bh=8+3Ufbf1ZDY61RdWcDvm54E9J3hxuqEPBtevHHz7xS8=;
-	b=bLrdoPt/LXNwOJIF0VCSTORCoXkdb5wo+62GVbCyLQx+TNAidTcwvTTQBjTAbeQ+wj03
-	 fp3YTQ6a/i89nrY+TiwxxgO1waj7fUjnpk5XG4BLk79VUdiwPdJ1m58N4voPeadI3WgT5
-	 vbYOXVIzdcIQJmC8EOgyYQfxxLeX7TGM6TP+hsyzy1kounlgcePlKDqUxLGCnHsH/AXH1
-	 mwaBmF3ZeLNycL4sfChz68u2JpJiMU+bm6jksci3tDbKWoitQQTYIh39v/yirGGEkt34I
-	 wP1w0kunJP2JliYxL4aK2G5AeOQEcXFAVMoWocDrshmHXmi7w+kgp/IrpbmSEzZotlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
+	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
+	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
+	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
+	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p+v7uwv6;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F23606A31D;
-	Wed, 16 Dec 2026 14:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F23606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
+	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p+v7uwv6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797432790; bh=8+3Ufbf1ZDY61RdWcDvm54E9J3hxuqEPBtevHHz7xS8=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=p+v7uwv6vrWdTjd6WX/m5Ey5XjhOueObhyL1XeLU8IQx9vkT/j5Ou4KKM16XglH+E
-	 64erFmqrYvXYGpRD9chkmK9Oauy3Z324pwGKOye/Meug1RQqBua6Vc6yLfAPC40Kgk
-	 gSY/9G1/KeIO9cEAu8kclwTc9aLF0jk2YHedIFew=
-Received: from localhost ([120.253.195.162])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id D4803EED; Wed, 16 Dec 2026 22:53:08 +0800
-X-QQ-mid: xmsmtpt1797432788t8jk8jvmf
-Message-ID: <tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+i4IxX22y06PvLCmfuvE9/Te7oMMdKicz7HCNe+NSnMPBvqhtbe
-	 U2/G2KgCh9kIgBnHPCpkN2wrrk5+Tw8XWg0ASwURJpS8NjJCEDdmC6cNnZJJ3Ldlr8zCVE2mRRU1
-	 8he5bMkx04nvkrKlqPShAwFWoe+yq08vXRxOdeWdGTbnex+2Ty/GUymPiHlVWzg9MY+FkqOVLt6x
-	 rewcatoNu9JXGnM8iIt1b/TOQBZSn3ZCkiKEcJmTE9bYgIJ7aX2aQsrXidqCT3zS4eIgtEgsKTcx
-	 DqFGnoYIxV9qhl3Yc8qrafaR5Ga+tsgnhDL0cTpB9Cq/TJUDucNtfcEPWYHpBRB566PUw1po2umW
-	 i9QFOpWHaVXS0Hk45PThfIcrYonA/WPCZW7v2tTcT3Jj55al+aRA2U3ZVbZquEw+/TzCmBZ2JH7V
-	 q8cbmskiFA1JvqZIT7wueovfIjfhqP2AH+fC9YBGVmI60B49CGIWZMBwzbY9DK06FW/f6bzfhL8S
-	 rSgRy+I61RtFSdyOO1K0vSgd91sYTZPDZUh0J1RC5zjp9nVI7k/K7GR6X9tCvBxDXVn+UHP8GSBk
-	 VambnjQDJK56TtMaJStfkYMVWdY7drmRVaio3f4fGnnIb7f+W4D8m1FcQdG/D5OjFW77G0FHV0jC
-	 cuvqLACivcC2F65Imgp48FsjgD4lW5R4R9eRofBV8Cjfz+nL7Qdu4jPij07WVQg9ZlASZXSsZID7
-	 ITTpOjvsIHH9XrArvS/4Ry4n2waH22b9mzp0VQYlv9O9W1Cf3NCLnSSJOBPQZ1AmR3s/NfG4yXvy
-	 rnJXXmHvaQZ2+IgiB6R0xvuz1qIegHpv2qpHGbhUnAxZRIHPPrk3cFUewhUn4/sWm18N3wujIL0D
-	 e3EZErHSeXFZZNXgOnPwE6ypogwYEsH8CFeQkIKztU6P2mi9AEzKvkqGsEn9FAINQZTpaJzvkGDV
-	 1L7BTli9uV6Vp10s9ey180OY+CizczQ6Z3Uw0M7AZGyg1sRFRideKPLanAjhJZsXF9/pNhvxACyl
-	 BR+EQGf+3CsDpFTcMmmdWW+ngP9sM2+LRCUq9b443V1mxxRzs6uyuUp3KuM5Ds2SaDnbB3HA==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Mingxuan Guo <gmx472@qq.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-    linux-usb@vger.kernel.org,
-    linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
+	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434599;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
+	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
+	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
+	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
+	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
+	 ooGJFRQ6sErIg==
+Date: Wed, 16 Dec 2026 17:23:15 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
+ interfaces
+Message-ID: <20261216152315.GL32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
+ <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -76,56 +102,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 22:53:07 +0800
-X-OQ-MSGID: <21549090054773e68a222943a001d637@qq.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 
-Hi Vladyslav,
+On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
+> On 3/12/26 23:03, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > An initrd must be able to authorize a blocked device after attestation and
+> > distinguish that permission from a successful driver binding. Existing bus
+> > authorization interfaces also need a way to grant access without bypassing
+> > the common policy.
+> > 
+> > Expose policy and active trust through sysfs, with shared authorization
+> > rules for bus callers. Authorizing a blocked device fixes the choice for
+> > its lifetime, so a failed probe cannot reopen the decision. Require boot
+> > opt-in for the new writable interface to preserve legacy attachment
+> > assumptions.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
+> >   MAINTAINERS                                   |   1 +
+> >   drivers/base/base.h                           |   2 +
+> >   drivers/base/core.c                           |  15 ++-
+> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
+> >   include/linux/device.h                        |   5 +
+> >   include/linux/device/trust.h                  |   3 +
+> >   7 files changed, 186 insertions(+), 1 deletion(-)
 
-On a Xiaomi Pad 6 Pro (SM8475) running a 7.4-rc7-based kernel, we saw
-the UCSI connector worker try to program the FSA4480 during resume
-from deep sleep, while its GENI I2C adapter was still suspended.
+<...>
 
-    i2c-3: Transfer while suspended
+> > +/**
+> > + * device_trust_set_policy_locked - Request policy with the device locked
+> > + * @dev: registered device
+> > + * @policy: requested policy
+> > + *
+> > + * Apply the admission rules while the caller holds the device lock.
+> > + *
+> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
+> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
+> > + */
+> > +int device_trust_set_policy_locked(struct device *dev,
+> > +				   enum device_trust_policy policy)
+> > +{
+> > +	device_lock_assert(dev);
+> > +	if (device_trust_policy_frozen())
+> 
+> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
 
-    ucsi_handle_connector_change
-      -> ucsi_partner_change
-      -> typec_set_mode
-      -> fsa4480_mux_set
-      -> fsa4480_set
-      -> regmap_write
-      -> __i2c_transfer
+Let's change to "immutable".
 
-We couldn't tell when the UCSI work had been queued. In our local
-tree we moved the connector work and the delayed partner checks to
-freezable workqueues, leaving command completions alone.
+> 
+> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
+> 
+> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
 
-A cable insertion then exposed a second path to the same switch.
-Our downstream qcom_battmgr driver has a separate worker that sets
-the Type-C plug orientation. It still hit the same I2C warning even
-though the UCSI worker ran after the adapter had resumed.
+I agree that -EPERM will be cleaner.
 
-We moved that downstream worker to system_freezable_wq as well.
-In one subsequent resume it started 27 ms after the adapter's
-complete callback returned.
+> 
+> 
+> 
+> Tested-by: Alexey Kardashevskiy <aik@amd.com>
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-    Time (s)   Event
-    46.939439  qcom_battmgr_cc_orientation_work queued
-    49.031180  I2C adapter resume callback returned
-    50.373920  I2C adapter complete callback returned
-    50.396404  thaw_processes began
-    50.401340  qcom_battmgr_cc_orientation_work started
-
-The cable stayed connected in this run. The orientation was cached,
-so we saw no new write to the FSA4480. This trace only shows the
-ordering of the downstream worker. I haven't tested your v3 series.
-
-You mentioned that client work queued just before suspend can still
-run during device suspend. Would you consider a separate UCSI change
-to put both the connector work and the delayed partner checks on
-freezable workqueues?
-
-Thanks,
-Mingxuan
-
+Thanks
