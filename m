@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415695;
-	b=nL0m/dk6XCwS5tSa/rF44kZG4pJnrn9PUTHy0Od1UZ7+uz8QH/fga4WJXgq+8K5gJr4v
-	 RCIWqNKpvyVDHSQ8676t3838LleKCE/RqeI42m0NKZ6sjRBk1I0uhkY5pqqZ/P02OOSoO
-	 gwQ4UulYbvniyZfH2XZTK8VqukOF/CONydChjPW5a8KQtNNRTlNZ+5IqGbLvEPwKx6uQ6
-	 HxeUg4h9ShGIjLKl9ucQOJ3FfrQ9DyOEOTi7Yaus5B4qoi+fI8ZHUhPDMbrjT/IUU0ZcH
-	 c6K7LnXlIjC29BMJiBg+cJi/ZUU9FC+iVvbE9Dy2EgOE2gbQMDUVYYbteK4NXnZoS+A==
+	t=1797415705;
+	b=l3A0s1yAUwPa29vaAXzlgcMsAeEOpCcgWPOsajMFdorBdnrwdp194ewukcVW8sCdaGbP
+	 VnVqW3d+0u6+ahuYR/QcFBM74kbPDe3qqFNGEaVa+uSXQsPnk/E+BBMMJRlkscgX37O3G
+	 Qd3BR1ANFkF1ms5gPEy1N+qrW7XVypMsLKxtWPhI0kohuK7n9d8lGpbZZxKulrOadpj1i
+	 sxwmDYAmkp8SLArHVdTlL862P4AFteiV2b0LypeQc2Ud0c8/hPjAvFNHSTArwZWr91pSg
+	 IE0rTIjo9xPPz3kIea91u6BMUD+7ownhnDiks+Bc4hbftK+Hqby20rYpSenfzl8RFPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415695;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=978gBa+++7iSPxmDyNiFhuaH8pkDQWof6dFg+gIx6Yk=;
-	b=vgDlYH0tZXgt0Q4iqbCMlleBjRiJnDuVlzbjLmruoJfF8rtv1QWdUJiEQbK+xx/2SU9r
-	 4az2S6o6mSu9EOmJdhKYc+VOTImEsVKP2pXnuZnuwpHKhqYrVwffjdpldSpGI8Ya0rvH8
-	 iUmqZc5dgev4FfLxrgarXsShfSQURxZiABW4PeDurNF+z98l7138zqz8KAMpy1ryEpmt/
-	 7d8sa/KFDPz+REV4Vg8T5U5AdnwNbITQgCwVCDmdAYmYXjMmJfEGAMnjVapLCVRmkxJ8S
-	 r+NmeAL03nqmNxHcn1SM3PwcES84BO5k1m+a9zyNrsrnx5Dbi0R5BSqC3BmVqig4IAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415705;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VAxclfN6robvWJL10osd52DlS1PkOt6ndPTNl+08gUk=;
+	b=kEb7TbfEPAbhfffvcgQhWL7Cu5a8M0p1D1pJeKQLJvUC+Wsu+3BpWm+NT8yKyGN/OubK
+	 LEYXCBqpkXx9NxqEtTAPjxCLbximmKHo52UIbDYCIc4D/FKbvwJoaXE9VTStNnO2nej8x
+	 asJAiSSnb5Ucg+UFmQ1w15Ia0o2UHEm17N4bLNeMTBxBX1xiAudcTg1tBty5D8+GyMz7L
+	 NHLdXM5p8VUrcnGOalYAg8vsq5a96OtMkiqJeo8HRuqwAjF3cO9Ada9GGloZ5vvSRUuVs
+	 EyDtlEmMo4I3C9CHmBpJ0PHijOzu8tnixMdn6KfBfgsM3h8v9CGWLLtg042BzVSQg+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uy1Ioe9S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231EF606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 10:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B4A606A31F;
+	Wed, 16 Dec 2026 10:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uy1Ioe9S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7A11F01565;
-	Wed, 16 Dec 2026 10:08:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415694;
-	bh=978gBa+++7iSPxmDyNiFhuaH8pkDQWof6dFg+gIx6Yk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uy1Ioe9Su0qjcgcKrz9/ACUyG4BjeX4bAkddcj9/OH4OXTQ/4nQtsqEtPchg4QGPN
-	 67JSHfTA4g7mRFvpZuOp8OHjBYTTEBMP21pODNDsrHLbGho9JAcmElyDVK8StabFWY
-	 fq/G3VW5WtTwl1zSG6nqq3+OUcNXo8aIgI9k9iFutnGISfyUczEidVzcvy+TPItjQr
-	 Z2snmN2u5zG14qcsWRNZJy9jlePt4TDnKwhaIcjm9Kjjf+UnlA44nmNbYIf9sBjPQP
-	 53Gn0y7Sx+QfQIeGOj/v7sD+sG8rkVYnQ8foLLI0Ofvm6A/reiQd5/8Dc7Iaa8kb1j
-	 Y31CmN4ZWk21Q==
-Message-ID: <sashiko-outbox-272700@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect
- before xHCI reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xu Yang" <xu.yang_2@oss.nxp.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797415704; x=1828951704;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Hnq+rNedGvEGhV6DIAdRlr6VR7s6cP6pFu5u9Ak6v54=;
+  b=ioVI3fde0J2+xBgWd4tkPcvijVikiEgmj0fFJfEw5DwixREBDKqARiYd
+   KY7GDXoljcztzky22/3forKI1f8ja+6QmNPHi2CBgeG5fDsF9g7I0Ibrx
+   +pNAA9eHgBsKsbKCXgiTNL5lDXlrhHWI+6swroF6/RFCCDNGYN0GRuaJh
+   oo4kwF9YUGGuuORZH2QaD8mClvAozG5sEY0jTdw4h4t9mox+chTS6tsj0
+   tL8NK4DRhJEKoYO1vg2fhh94eVHXDco99ikRUgCGKEvsrCbIEwXEv8n7V
+   ggjdVaCP0UGREhpyoyIMkCuhmA3iK66Il9ibelrP6GJdeDB+JCdv7LNjQ
+   A==;
+X-CSE-ConnectionGUID: kn6MObpITJOXo0U7PqMdqQ==
+X-CSE-MsgGUID: bVBl+0lbTxiw4Z8KrscuyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="152243"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="152243"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:08:24 -0800
+X-CSE-ConnectionGUID: ZM9WpxUITMi9+FA8zLLTow==
+X-CSE-MsgGUID: S/29DktFT0ixXJa0ys8STg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19029430"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 02:08:23 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id ECB2299; Wed, 16 Dec 2026 11:08:21 +0100 (CET)
+Date: Wed, 16 Dec 2026 11:08:21 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Biju Das <biju.das@bp.renesas.com>, linux-usb@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] usb: typec: hd3ss3220: Use the interrupt trigger
+ from firmware
+Message-ID: <ayJjFcP1ZcftM1nj@black.igk.intel.com>
+References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
+ <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,39 +83,57 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:08:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
 
-> From: Xu Yang <xu.yang_2@nxp.com>
->=20
-> When the host controller loses power during system suspend, the port
-> state is not retained. After power is restored, the port starts in the
-> Disconnected (RxDetect) state instead of its previous Enabled (U3)
-> state.
->=20
-> After the controller is switched back to host mode, testing on an i.MX8/9
-> SoC shows that it takes about 2 ms for the port to leave RxDetect and
-> enter Polling. If xHCI is reset while the port is still in RxDetect, the
-> port does not issue a Warm Reset.
->=20
-> This prevents the link from recovering because the USB3 device may
-> still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
-> the device does not respond as expected. After three Polling attempts,
-> each taking about 360 ms (tPollingLFPSTimeout), the controller reports
-> the device as disconnected.
->=20
-> If xHCI is reset after the port has entered Polling, the port issues a
-> Warm Reset and the link recovers quickly after the device responds.
->=20
-> Add a 2 ms delay through the xHCI resume quirk before resetting xHCI.
-> This allows the port to leave RxDetect so that a Warm Reset can be
-> issued, avoiding an unnecessary device disconnect during system
-> resume.
->=20
-> Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+On Mon, Dec 14, 2026 at 03:33:02PM +0400, Alexey Charkov wrote:
+> The HD3SS3220 holds INT_N low until software clears INTERRUPT_STATUS, and
+> seven of the eight device trees that wire up its interrupt describe it as
+> level-low, but the driver requests a falling edge regardless.
+> 
+> Behind a PCAL6416A I/O expander, an event that comes shortly after the
+> handler has cleared the previous one gets lost: INT_N rises at the clear
+> and falls again before the expander next reads its inputs, and the
+> expander reports both changes as one interrupt carrying the latched
+> rise. Nothing clears the new event, so INT_N stays low, and the port
+> misses that attach or detach, and every later one, until something else
+> makes the expander read its inputs again. On a Flipper One with a
+> partner switching its Rd on and off, this happened 9 times in 2800 attach
+> and detach cycles, and never with the trigger from the device tree.
+> 
+> Request the interrupt without a trigger type, so that the one from
+> firmware applies. lemans-evk, the one that asks for a falling edge,
+> keeps it.
+> 
+> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-Sashiko has reviewed this patch and found no issues.
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216095703.1215=
-657-1-xu.yang_2@oss.nxp.com?part=3D1
+> ---
+>  drivers/usb/typec/hd3ss3220.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
+> index bdd4eaeca753..f8204b4a9c0b 100644
+> --- a/drivers/usb/typec/hd3ss3220.c
+> +++ b/drivers/usb/typec/hd3ss3220.c
+> @@ -530,8 +530,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+>  
+>  	if (client->irq > 0) {
+>  		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
+> -					hd3ss3220_irq_handler,
+> -					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+> +					hd3ss3220_irq_handler, IRQF_ONESHOT,
+>  					"hd3ss3220", &client->dev);
+>  		if (ret)
+>  			goto err_unreg_port;
+> 
+> -- 
+> 2.56.1
+> 
+
+-- 
+heikki
