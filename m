@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391515;
-	b=dk5SKch3pbJYrchrNB+VGKa2quzIgs/wxV9o/j9nJI/CCXBdDm52g/2NA9X+MwgvKbwl
-	 RGynHAKp/zgPTgYXwx69Vynb2skY1ewQ++f+V0z0ptcZVacXq6pIbv5T6zyJWW3+7NuNO
-	 J7fmjaWwGrvMswS/5cUQ1NPoUJIq8oeQBH/8U8kLex4z3Uhr5jJwEyVbdlQGYF+ujeCJR
-	 /4Q7UvnVqhgNZvYNG5FpTy8atvgpBDkmscpfi/DnbTBx05h2dKW9+hTOqf2pG+fe9fqe4
-	 DBPQaeN0pe8BhXaGMRYlVjM18cUZ3IyXqf+7Y7tIfW0yGEYvmhBzycVriFS6a6RlJ+A==
+	t=1797391675;
+	b=ONxsWS3+CCR4B0LAQAddCxNCpXWE28fVtxrhu29mN9nt2bsnbHiQUnJUIfzya81M7ilD
+	 saNLzIkfk5a5pKsZYyerEJYKUKSc2U1VWLShpZZrJRa2cBF+hzegUHmwgycj38hqBllBB
+	 uo6TUDieDh1Fe6HocWu3kR67InYcUQVp5aqoOZdNDHSxF13HBgnk41jP9CuuLG4a7fMBX
+	 TuDeRhSoJvyiXs9dopSQnQ/A+QPfBK8wRC4NOTZO8L2j9Ej7MYOxBOf9RESnRBtRtddGG
+	 xSBJy3pxO/BKfAAj7OoA396iFbHNfYb6FG7ZpJsp3Gzgu0iYryJUa+pT1S7PJspWgbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391675;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Vw4jLtY7vIP2kCFmTM6R/MnbmAnfN4uOD+1nSA72ZQs=;
-	b=zxWdT2Rqa5nS/91r1DCcCInciPMNKhKIyKS8T68KRX4oJ2T2P7p0dZ7ADZTi8e2//JGA
-	 oRgIHyHZ5zrrRyNj6nzkrtP8dshv2WL5qj2bJnPt4TqxikWAHmEOaDLzSqB82OuMcLrSd
-	 9kG9LAhWsFZmOHzH60HPtCYnO7gXC1stA2Sawkgly3gTuMCVDzlz7I3o/Ho6f1uDtA3qb
-	 9KIRutuTe40hjlh3DAcXDmoMdSvG14yIE0nv2s1GOGEGUsETwb+x2yHXPH9AEOPVNSbqy
-	 VDlFgAWNfg1HRY8wWeq3VS+ipKXtoLXmPxV0+hqqFdlHgxeFfjJ50CAWl1ySywKg94w==
+	bh=buW9EMy4K/EM+QFInS93vuDQET96aJQt5AR+tsZIllI=;
+	b=29loWpw3jBOwzWlC4iUmD/OwXsL19XFJOZyLSNmQPT2FK2xAjdCMShumlb9GVlwvTrty
+	 rJ50arHg82ooqz63fWF1Pjq+rsKF3oRe3+N7YrQWZAAWlT3BKQohScOdu82hYIxakOQZp
+	 5Z+cmsOcAyZ42MmKVJi1AntlvLuMUyskbAZVcDGao4gEXBtsbsozPbsXT5mcfjeiuyzg2
+	 bL44etKkovGAAJB1oq9/Alcw/dA1fKko9NlV+R7Wx77K4UWz7u0B9TMkO0nsmymIQtAWc
+	 EdOUaOeSX2M+Vg9MxZ86mxzbwKzezo6l9TpD7pmmMzRhkOffds7JqzlSTNCq3F/AfRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9XQrpRl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQuW76M0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539EC606A31D
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 03:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E62606A31D
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 03:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9XQrpRl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14CA1F00936;
-	Wed, 16 Dec 2026 03:25:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQuW76M0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5E91F00936;
+	Wed, 16 Dec 2026 03:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391515;
-	bh=Vw4jLtY7vIP2kCFmTM6R/MnbmAnfN4uOD+1nSA72ZQs=;
+	s=k20260515; t=1797391675;
+	bh=buW9EMy4K/EM+QFInS93vuDQET96aJQt5AR+tsZIllI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h9XQrpRllIkk3n6PGM/CfXr3xyhusULfKSZAKPpVoWfDf7VMEsDdV0TYoZLLLTSzo
-	 9cgc7KvI9QPvrSMwwnzRZTyJ7cQsERPb7pI6RcOZmdEFJw9gQrbkMf1cAXIPDyYUVN
-	 IZMog8zx0RjuF9DYFqjU/2kZfoSKSKyYR/DxJjoo+OVaze4x296UXOA3fCS++EyJeu
-	 iHECcBYDMuUifyjk1niBdm/qFaKYdqyBEAl/ibeDZlYNDNSyIzbCvEXCjk/UPrfcme
-	 2SgMNxQFL4DloRICmPnPHscWocEz1QYIQGRRAlZibN2OS3PdQYchF1zfODwUnlGcR3
-	 XsSN8/Lcy0qEA==
-Message-ID: <sashiko-outbox-271970@kernel.org>
+	b=GQuW76M0pw9R2VJjX6Kr9eOrP8d5DSjm/+cznxwWmICPPQ90eDj3+8cOy2xTeMy67
+	 b4sPIUd3wK46lGGHZhE9oNgfHwher1D4qqAbsG26PH5P9OYX3VBeD91DjZ3zGoFciX
+	 YgTX1VjCrQKmKJht0kCRGBgIYkSHVkQ7QE/47QXTihYVPYWCjAlynYgdNCtQbtvgco
+	 q+NGzUNYO5yaIBST1GQ6l+/uEmeb32oLAKV8EnALM3RrM4aTlTUUnbKKL0cY2WndYu
+	 71IWNo8Tv9UcmSZWK3xUya2JyZIvx+ap31beloDgJwwoWoqaa98tTxiopPM9qsw6vs
+	 1X8+xJ//llvmg==
+Message-ID: <sashiko-outbox-271976@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/2] usb: typec: ucsi: Add IT527x/IT885x series
- support
+Subject: Re: [PATCH] usb: common: usb-conn-gpio: skip charger registration
+ without vbus-gpios
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amber Kao" <ite_pd@ite.com.tw>
+To: "Devon Openheim" <devopenm@proton.me>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
-References: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
+In-Reply-To: <20261216-b4-usb-conn-gpio-no-vbus-psy-v1-1-6cb77c8cacd5@proton.me>
+References: <20261216-b4-usb-conn-gpio-no-vbus-psy-v1-1-6cb77c8cacd5@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,10 +60,29 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:25:14 +0000
+Date: Wed, 16 Dec 2026 03:27:55 +0000
 
-Sashiko has reviewed this 2-patch series and found no issues.
+> From: Devon Openheim <devopenm@proton.me>
+>=20
+> When vbus-gpios is omitted (for example, on boards with an ID-only
+> gpio-usb-b-connector where VBUS is sensed by a separate PMIC charger
+> driver), usb_conn_detect_cable() falls back to vbus =3D id. Whenever no
+> OTG host cable is attached (id =3D=3D 1), last_role remains USB_ROLE_DEVI=
+CE
+> and the registered usb-charger-N power_supply permanently reports
+> POWER_SUPPLY_PROP_ONLINE =3D 1 even when unplugged. This prevents
+> userspace power managers such as UPower from detecting battery state
+> and triggering idle suspend.
+>=20
+> Skip registering the charger power_supply when info->vbus_gpiod is
+> absent, and guard power_supply_changed() on info->charger.
+>=20
+> Fixes: e3ee0e740c38 ("usb: common: usb-conn-gpio: Register charger")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
+
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-ucsi-itepd=
--it527x-v5-0-e6f5b04d4556@ite.com.tw
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-usb-con=
+n-gpio-no-vbus-psy-v1-1-6cb77c8cacd5@proton.me?part=3D1
