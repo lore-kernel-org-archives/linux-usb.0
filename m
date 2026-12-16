@@ -1,99 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429820;
-	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
-	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
-	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
-	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
-	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
+	t=1797430297;
+	b=ga+ZkflvFDjZCXnZ4uImCsCVkIdwZaBmVZx2swQbxkzC+aoJQZkv8n5J6LAC8mxdDMwQ
+	 hUbEsRnCB6kcj4BHdWJCypf9qt67tKyTgaQa2uZK2VRJSIZHb0M+824Y9kV5NRidFRuuv
+	 ll6R35FZGr7EXudh94WbhE00oYhAFoC6j5NJaNLgXH1/etPP3QBUIPeG3xKhVdLyY0TCI
+	 rHumU/LnsfTXDL85WCBmVZtckt8UsMWMEv4kIpC0HHI4P0Jbh5wR17f24Qlk8ZgCVF9h8
+	 iKCcY+eiX8+AUTe+biSQRh8cxY19I8/UP3m6EWLAZSKRno1amKpZs0j1y96UIjMbVWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
-	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
-	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
-	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
-	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430297;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YZ01+NS0cNo9aci3pNSd62etWBrTaiFreUVJUxtqRvw=;
+	b=Lw/q3lp11lHMmJjtoq1MG7diumiHHNL8Z1AgSEAmY/hVK2WKRWshecMCNLWDlRrK+ZDB
+	 MHk2rZ0XKKqYsIqUAbq7M0CVzUaiiLTCfRnz2pnP3oeuZ1xHzAm1ucUToeAJwR9k7BszS
+	 b/Gt64hMBwr4KByM7q3f/dRoVDNc58z0cLR+XOT9+Q1jEnjV8spLxbTrllKy1wTZ5fABF
+	 RrGoQAe3vt+DAhMsK94XmT0FqV4NgWMwLDJ4Nf1dXExSfAgMgc8sqhLE8PA70sXaCS4gC
+	 vZqgLnPdb7JEMjT0fVhCARrwoqDeqNTGjaZ8+jbQsScLmr85gQpAlqZeGIg0Yfu3b5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhqkOQz7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
-	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D3A606A31D
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 14:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
-	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhqkOQz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9F41F00936;
+	Wed, 16 Dec 2026 14:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429820;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
-	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
-	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
-	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
-	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
-	 YHjAXUPPNiZig==
-Date: Wed, 16 Dec 2026 16:03:35 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <20261216140335.GJ32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
- <axZqQY8bMV_-exyY@hovoldconsulting.com>
+	s=k20260515; t=1797430296;
+	bh=YZ01+NS0cNo9aci3pNSd62etWBrTaiFreUVJUxtqRvw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OhqkOQz7bV1dVuuQ/jUNBOV+lwZh8phY4vw4CBYkX5xQ2G3foYr/NTqZIuJdZEgEg
+	 V9pJ3SuVjFN3B08LKZ1CXuiTOzBc5CWMub8v76GtKAP/e1JsGmbhEf/cssz5sTpfty
+	 UOGAfeQLs7vV11/jaJNexXeMxSNkbRRooxHdUKTMe1gydncZTSXIqPILE5YYv5Y6Yb
+	 IAlRJ8qRSqVtN4kkG+0YcH8rszyqLHT1bhg3M/6TWiilLyzC2LGKMsR0dwEJcZtVbb
+	 Gto/4fABxQCl2wadWTF4YpIo84zqUL9zt6GqtuUNEsSDO5a4smz60TnkH71ZVHsycT
+	 7W+/2s4G+SMmg==
+Message-ID: <sashiko-outbox-273170@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] usb: gadget: uvc: resolve linked string IDs at
+ bind time
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoli Zhang" <26031212468@stu.xidian.edu.cn>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261216135805.479819-3-26031212468@stu.xidian.edu.cn>
+References: <20261215094111.20760-1-tkdkei@outlook.jp>
+ <20261216135805.479819-1-26031212468@stu.xidian.edu.cn>
+ <20261216135805.479819-3-26031212468@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,82 +62,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
+Date: Wed, 16 Dec 2026 14:11:36 +0000
 
-On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
-> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > The USB-serial core allocates each USB driver on behalf of its serial
-> > module, which deregisters and frees it during module exit. Registering
-> > through usb_register() instead identifies the USB-serial core as its
-> > owner, so a module reference does not retain the driver's allocation.
-> 
-> The change itself is fine (and restores the original intent) but there's
-> no mention of this patch in the change log and not clear from this
-> commit message why you want to fix it now (e.g. as nothing takes a
-> module reference until later in this series).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: uvc: missing Fixes trailers for cached string ID
+  bug fix
+--
 
-The series is structured as follows: it begins with fixes needed to ensure the
-remaining patches are error-free. This is why they are grouped together.
+commit e483ad8f296dd4f4a4cb2e0bbaf925940b46de91
+Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 
-> 
-> Note that this will also affect the async_probe module parameter which
-> will now control both the USB driver and the USB serial driver.
-> 
-> Also it seems most of the findings in this series are LLM-assisted but I
-> couldn't find any mention of how you used LLMs or links to Sashiko
-> reports etc.
+> usb: gadget: uvc: resolve linked string IDs at bind time
+>
+> The UVC function and its extension units cache the IDs of linked configfs
+> strings. Those IDs can change when another string is removed and the
+> remaining strings are renumbered. A later UVC bind can select the wrong
+> string or index past cdev->usb_strings.
+>
+> Store pointers to the linked strings and read their current IDs while
+> binding. Protect pointer updates and all XU, IAD, and VS pointer reads wi=
+th
+> opts->lock, and keep each configfs string item alive while its link exist=
+s.
+> This prevents stale IDs and dangling pointers when links and string items
+> are removed concurrently.
+>
+> The pointer-based string-ID lookup follows Vineet Thakran's UVC patches 2=
+/3
+> and 3/3. This patch adds configfs dependencies to keep linked string items
+> alive until their links are removed.
+>
+> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 
-sashiko.dev, which runs gemini AI, is full of these reports.
-v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
-v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
-v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
-v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+[Severity: Low]
+This fixes a bug where cached configfs string IDs become stale after
+renumbering and can cause out-of-bounds indexing past cdev->usb_strings.
+Should this include:
 
-In addition, I used local version of sashiko with two models: sol and opus-1m.
+  Fixes: 08ddd71bf020 ("usb: gadget: uvc: Allow linking XUs to string descr=
+iptors")
+  Fixes: 9963f7440f40 ("usb: gadget: uvc: Pick up custom string descriptor =
+IDs")
+  Fixes: fe625755370b ("usb: gadget: uvc: Allow linking function to string =
+descs")
+  Fixes: cf13d6e4a9aa ("usb: gadget: uvc: Use custom strings if available")
 
-> 
-> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> > Keep the module name separate from the USB driver name so built-in drivers
-> > also link to the correct module.
-> > 
-> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >  drivers/usb/serial/usb-serial.c | 4 +++-
-> >  include/linux/usb/serial.h      | 4 +++-
-> >  2 files changed, 6 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-> > index 4a19621f08ba..ccbd0875339a 100644
-> > --- a/drivers/usb/serial/usb-serial.c
-> > +++ b/drivers/usb/serial/usb-serial.c
-> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-> >   * @owner: owning module
-> >   * @name: name of the usb_driver for this set of @serial_drivers
-> > + * @mod_name: name of the module containing the serial drivers
-> >   * @id_table: list of all devices this @serial_drivers set binds to
-> >   *
-> >   * Registers all the drivers in the @serial_drivers array, and dynamically
-> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   */
-> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
-> >  				  struct module *owner, const char *name,
-> > +				  const char *mod_name,
-> 
-> Please keep owner and mod_name together here.
-
-No problem.
-
-Thanks
-
-> 
-> >  				  const struct usb_device_id *id_table)
-> >  {
-> >  	int rc;
-> 
-> Johan
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135805.4798=
+19-1-26031212468@stu.xidian.edu.cn?part=3D2
