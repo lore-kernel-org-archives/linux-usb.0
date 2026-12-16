@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402318;
-	b=R7M+ItaL1KUmai53j9xfmh1AvUxc5034K75c2L5+Hyy647dxK0HuUU1Nnzg+y9PUtLwJ
-	 ckJHo9imPbyhRR+9emJtHkQVD794ueHlzXj2HFNZYW0vYNrj7nz0a/qX8WYo6OYgLS/EG
-	 ++XrOmZ151FBylTFKTakKbvYbXgrTzCs7DJ2mlVToPEr5J6iUs/81dT99odKhg/4daEP1
-	 YliGscU1fbJFTfXHy8QsOquIhXeeMNwPV5NZx4RWzGynKGXl8/Cw1MSHKmSnt6YxRGRof
-	 Bmh1UZKp4su7qLdjnYHWfaWyw2+n2CcEp1ZL1gvFOWR9Ziyy3VByLvjTPUWQJVDl8Bg==
+	t=1797402671;
+	b=4BCpPzjUYT/Q9aViCZJbXG74CJQXnmPVdVFqf2fu0dLISBTJrFj3uZC148pbFdhAUF0d
+	 nygR4jGEouJLqIsQRC82tcmaQoQfNYL9+W2vOYY3iWKe8ndPm0qx6932h6GyXBWDaBCkP
+	 NrlD90B9/f/8w1waT63mMQdCWRNiGv9zqipJaC4yJ7AXoq6zPtjzeQBn1friHzrEcUaqP
+	 6gGr9pRhJjd5Y/+wXuZ8WB7ZqMKzPMfpyzivKfKd7tKqp44sq1qUFkOxOrK2B6QG5Tw2D
+	 K/6dFaToSfvfu9jXNFBuzyNfmyFsewYT4h5z9A2hccjCZuYEnodKUOysv2Gh9zgMdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402671;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZezhIwRzojRvv2Y+818svvPTZFotUGXSjAHpTQsHI24=;
-	b=CcbU4EuJRE7vYCUiLyGRouO5PZKHE/yOlzdhAS9c5tZnXCZ1GQoh1ManoOALnRentmFe
-	 dqDVMrlW5g7YySaqdCRC/kXiSR/Q+9xTbVwLY81uWrIFBf515uBRP6skFsXwrAHRAXz9X
-	 NqA8TBFPQPsYW9hrPN6yBrmrCF8OVwiHHJU22GeE07p9lFu2JJAM2zA0VlA+jsXnVOvXp
-	 olfz+CYZgilk/VvGC3FSRdN5mlpK0rBPCGFbgWV+kbovMlR9pN3QL3otwqTOMMa9f+Sfy
-	 eEtppj9CP34wHwplvitgYZO9TFgoNapBV+1R9cALo+ii6SAjLaWVDi2xjsvnFnZ1L7w==
+	bh=aXn7/Vy+cenqm6l3Zs5dceZgjTiH0WPVrmL1/eyplEM=;
+	b=Aeq1JBo/Vph2Mv/BWd7Np7G1c7831O/iWC0HRZhD1xN3jaf1q+h8JuhlbQbqw67u38/I
+	 LPQNGz+EQf2ez22Ci3qEYrGDqUHyj9+Uzkn2GgNu3ZwveADEB6ev0dd+ybYsm+Qm6TJCL
+	 ycEaL/hEqgtfF6scy1WETSkRcXfiPEktLYR+MJMJD8HaeXvd6Nx+2DYrVvGhB4bPzbwBW
+	 bdziX7aMt7VEfsyIfW8Xpx9XF6sipeesTjdiTsuC/4xeiL7RyPFq5FKb7vK5TukvflKOY
+	 QIQkaBA5mVWQw097ArJQHsaWDJqqJ0wjtLkp9hgZTYPLLB5Tlp023IuzWNG7SS8H6tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDLD7ZzP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="x7H4/L5y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876CA606A31D
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 06:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0256A606A31D
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 06:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDLD7ZzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944021F00936;
-	Wed, 16 Dec 2026 06:25:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x7H4/L5y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35ADC1F00936;
+	Wed, 16 Dec 2026 06:31:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797402318;
-	bh=ZezhIwRzojRvv2Y+818svvPTZFotUGXSjAHpTQsHI24=;
+	s=korg; t=1797402670;
+	bh=aXn7/Vy+cenqm6l3Zs5dceZgjTiH0WPVrmL1/eyplEM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mDLD7ZzPCO9DGBK2fOnn/BZU7nWgiTS0DxySjqvutZJrepdFBCj4Okz1Fjh17dzsU
-	 KuRZ6fuYxMvBeca3YrfOsPtS067lqW67SbuZSraNpGN67e0ozM6BYvask9vMmBEJtV
-	 EuRtnmDFeYFPDLcCRdoQjCFP3qP3mmq/HDxfU5dA=
-Date: Wed, 16 Dec 2026 07:25:03 +0100
+	b=x7H4/L5yYIAYUoVcH1WzoC12au3be3ttIwA50fuIzlo5rvO2xPq2B1qp5EDnVn35l
+	 Wbt+KNhqBw4cG3gJqQs6ZcUI1kvAligqO1+sJuDGKpNj2GnVVII8opFFf6OOUXQa7C
+	 fbzckHR70O2AMlrUI+5Vp24hWvSj/jxd6NnKdlRU=
+Date: Wed, 16 Dec 2026 07:28:08 +0100
 From: Greg KH <gregkh@linuxfoundation.org>
-To: Javi DCR <jdcr977@gmail.com>
-Cc: linux-usb@vger.kernel.org, johan@kernel.org
-Subject: Re: [PATCH] USB: serial: cp210x: add Harley-Davidson Super Tuner ID
-Message-ID: <2026121644-ungraded-appetizer-f5f6@gregkh>
-References: <20261215222937.570274-1-jdcr977@gmail.com>
+To: eira <kontakt@eira-cast.org>
+Cc: nkapron@google.com, linux-usb@vger.kernel.org, crwulff@gmail.com
+Subject: Re: [BUG] USB gadget UAC2: Hard-coded AudioStreaming interface names
+ prevent correct device naming on macOS
+Message-ID: <2026121636-specks-catatonic-288c@gregkh>
+References: <A745FB73-DACF-49AE-8748-5A8ACE14E283@eira-cast.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -54,67 +55,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215222937.570274-1-jdcr977@gmail.com>
+In-Reply-To: <A745FB73-DACF-49AE-8748-5A8ACE14E283@eira-cast.org>
 
-On Tue, Dec 15, 2026 at 11:29:37PM +0100, Javi DCR wrote:
-> Add the USB ID for the Harley-Davidson Super Tuner, a vehicle
-> communications interface (VCI) sold for use with the Screamin' Eagle
-> Pro Super Tuner and Street Tuner software.
+On Wed, Dec 16, 2026 at 02:01:13AM +0100, eira wrote:
+> Hello Neill, Chris and Greg,
 > 
-> The USB vendor ID is registered to Bosch Automotive Service Solutions
-> (formerly SPX), who build the interface for Harley-Davidson. The USB-UART
-> bridge is a Silicon Labs CP210x programmed with the vendor's ID and has the
-> usual interface layout (vendor-specific class, two bulk endpoints):
+> I am the initiator and architect of eira, an open-source audio routing project for people with asymmetrical hearing.
 > 
->   idVendor           0x125e Silicon Labs
->   idProduct          0x1802 Harley-Davidson Super Tun
->   bcdDevice            1.00
->   iManufacturer         1 Silicon Labs
->   iProduct                2 Harley-Davidson Super Tun
->   iSerial                 3 0001
->   Interface Descriptor:
->     bInterfaceNumber        0
->     bNumEndpoints           2
->     bInterfaceClass       255 Vendor Specific Class
->     bInterfaceSubClass      0
->     bInterfaceProtocol      0
->     Endpoint Descriptor:
->       bEndpointAddress     0x81  EP 1 IN
->       bmAttributes            2
->         Transfer Type            Bulk
->       wMaxPacketSize     0x0040  1x 64 bytes
->     Endpoint Descriptor:
->       bEndpointAddress     0x01  EP 1 OUT
->       bmAttributes            2
->         Transfer Type            Bulk
->       wMaxPacketSize     0x0040  1x 64 bytes
+> We use a Raspberry Pi 5 as a composite USB gadget with UAC2 audio and CDC-NCM networking.
 > 
-> Without the ID, no driver binds and no tty is created; users currently
-> have to add it manually:
+> During development, we encountered an issue with the USB audio device name displayed by macOS. Although both the USB product descriptor and the UAC2 function_name are configured correctly, macOS displays the audio device as "Playback Inactive".
 > 
->   echo 125e 1802 > /sys/bus/usb-serial/drivers/cp210x/new_id
+> We traced this behavior to the following hard-coded strings in drivers/usb/gadget/function/f_uac2.c:
 > 
-> Tested on x86 with the Super Tuner: after binding the device to cp210x with
-> new_id, /dev/ttyUSB0 is created and the interface works at 115200 baud.
+> strings_fn[STR_AS_OUT_ALT0].s = "Playback Inactive";
+> strings_fn[STR_AS_OUT_ALT1].s = "Playback Active";
+> According to Apple's technical note TN3190, macOS can use the AudioStreaming interface name instead of the USB product name.
 > 
-> Signed-off-by: Javi DCR <jdcr977@gmail.com>
+> As a proof of concept, we replaced these two assignments with:
+> 
+> strings_fn[STR_AS_OUT_ALT0].s = uac2_opts->function_name;
+> strings_fn[STR_AS_OUT_ALT1].s = uac2_opts->function_name;
+> I rebuilt the usb_f_uac2 module using the exact Raspberry Pi kernel source package and tested it on real hardware.
 
-Real name please.
+Great, want to send a patch for this to solve the issue for everyone?
 
-> ---
->  drivers/usb/serial/cp210x.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/serial/cp210x.c b/drivers/usb/serial/cp210x.c
-> index c3f9add98..46d3bb70b 100644
-> --- a/drivers/usb/serial/cp210x.c
-> +++ b/drivers/usb/serial/cp210x.c
-> @@ -256,6 +256,7 @@ static const struct usb_device_id id_table[] = {
->  	{ USB_DEVICE(0x3195, 0xF281) }, /* Link Instruments MSO-28 */
->  	{ USB_DEVICE(0x3923, 0x7A0B) }, /* National Instruments USB Serial Console */
->  	{ USB_DEVICE(0x413C, 0x9500) }, /* DW700 GPS USB interface */
-> +	{ USB_DEVICE(0x125E, 0x1802) }, /* Harley-Davidson Super Tuner */
-
-This needs to be in sorted order, thanks!
+thanks,
 
 greg k-h
