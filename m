@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447045;
-	b=mfthzOLf1B0JVvT2crYmK0Rp7aIuWXw1PKjCLxyuefCsqhQlpvQCR8nI/GPPSglN8kkC
-	 YOJdV+a9/X7xLJ3iP5mAbuqEGUIdGosW73fj0KCZ1PZCiMgTVnRKYJTsXP/z2MRTdQvQ5
-	 shVcZ7rdlZvfNc6o+oKf/01wVkprhOjGKXxzcgQs6rfqM/uQl6V3gWcKXugJt0IUJNN8U
-	 4A1rdMicSpRNcTaPnVbmRRRcjFB9HOeft574gHEkYtEqKo1W84mPsUm7wSsCTY8YinAzB
-	 arZQg1V6vm+BTx2Bso/+kO9/IanbCjX+hNLy7cIA1m9wAl/axJk/gS4VSPlogxxsY4g==
+	t=1797447644;
+	b=t0tbfJIstWWTswtPNF9l/REVIL3DH61YVqOdAnxquNMPcVk/XVsNk4q7pFjXLF2yuQIC
+	 7uTKbtqMnbz9+GrsWCL6EuKdXACKMySCcaYy3T/aNtoMv0LOyaJhSWfXOSofy/r0nBRyP
+	 bgGdphkIYvBKvU6pN81aeJE3YIGhv2RVXzIDBgtaZ/LtTdGjToCGQz6ru4YZuGFsEh3i3
+	 dNpxfdfzx0+677HK95Jiv8lInXtho7MY3Wc603BQfku8QU7bTYM11L4T2o7nKvHV04BOo
+	 M7tGGZl4IfKCtRZHHQ2oasfVt/FhfZc3ceueruAaskG3tFkQ6DGX7Zoi2Vjdqd23ASA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447045;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o+Ja3VspavVOioyFKCowpDsIwwfvAYCkgrV1v9/lU8I=;
-	b=M2B6ADHNoLuMEerwFsPB5OzQMCDRHqWRWw/31Ik4qKlQVyUtUw2qxF2EpAtRIPKQ7xq4
-	 DlwEo7gEMeVo7zuNuaov5J1Hr0BtN33HVyETtXl5aqemT/3rjzbPciSOs7g8epMSUpcw6
-	 nQAzlEFO60+KcCLgsh48KTbqZH2chb0sX3S0e8RIqFR/dSTRWn8K9Z6PeKoQxQATiqHml
-	 zF9zU+Gg/iwKGbs3bwjfDEciPgthviMCLnpg9qLoOHeq7aM96sMsB3vsK3Y/P45Sy2Y8h
-	 aA5GDalLypZML4S3ysPYK0aU3VfsXI/UmnAEQ3ye0n7DtRdAaFDXQNecmmtI5dKak4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447644;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=udPzJIqLOhyll2Tkk9ffy8k2VFCp59OiVRda+zxjWtM=;
+	b=fPFkcL/Oqw8ZNdvxb89m1GYiwh6iMCujl/pqcoCdSzrLmnwDvUEVgFOfqnhxTnmFOx8a
+	 Baf421JamUsgqvdnPkOKGst2rHr4jDTjCiKM/bH8TCkNXJe7/M+FhtpTRCBa0BUlfIXXf
+	 3KJXubk9XsMh8YMcYBqiBq7pIiBZA/NOVssaKtDUz1oqSbQDV6SQ/7dv2sjm/cAC1RT+7
+	 0G9n0caubS8lHdPhTvexRViX7yXknHqVfH340XuDIxvdy49GOcqJo+Af1M/KtV7mCkWv/
+	 7BwNDuUUR6ACaojWe5CRvb5f2WoifSuy3LOkZpWBcPtTJNEsWBneJ+G75DTd5HtqGaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXPZ8Ykb;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvNKMeZ6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C9E606A33C
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 18:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C9E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED49606A31D
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 19:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXPZ8Ykb
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so5720853eec.1
-        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 10:50:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797447045; x=1798051845; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o+Ja3VspavVOioyFKCowpDsIwwfvAYCkgrV1v9/lU8I=;
-        b=gXPZ8Ykb27SHSWftqvq4ZWf3L2qh+n3uAGeOe6QaqATfHnOamoNlUA/BcTadbRbpKm
-         2JaOdnKmRO4ZpYNOyfAUA3NwxlXIG1mx/zX1M2FJcaRGXIqLy/qcSSusrBDsA8vrBZeb
-         wAFe5hCENCzYUHECOgzspJ8KVfnIMi9YrrjIMQTksJkbIKriTh4tJQlQoFz2mc0vlzch
-         7veTu/tTchpL4YjqQH5V4iIIfIl4dkrM7bUn0DwOkwwUx2lXP432wLcjPFshZqY86f//
-         SXJXMM92vrW1oMxKkdt6FXEmUdg6qFrJoML/XEi2bEJHpiO5zxM5bnBvMFiI3SXgyjTb
-         H4eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447045; x=1798051845;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o+Ja3VspavVOioyFKCowpDsIwwfvAYCkgrV1v9/lU8I=;
-        b=G4cxzpq33lYc8X9yj1AM3ZCqbZCCJ5GuNlneS486nBcJ5eD/z81ZCLXmjKMDnOLi0E
-         vGA8DZYSSDYbooLLXiX6au0m04zBQvbe/uHSyCL6TRwFD2L1icxPBNtrXWIEZWLcRjV7
-         iQcqwYCVc2LJX2y3NAI3GTNeY5cdjihY0S6snmMRIomwdXI7OwSFHD0bic14GzdH8Ysy
-         tEUcrxXcv6CkOPVTCgeSVkws+QSwACyv11j2B/r+w1Sny1TbuQUUCSMP9K3lKTAJeouh
-         twEEtYJrL0rFYpnqhT2MyFZTtxVrXFWPG2/ZQwyneCvqTzrLgY5NM+9yFoI8PeAcLADF
-         pC6w==
-X-Forwarded-Encrypted: i=1; AL+hErGnqPEtXgQBTkMOYSeTzFS8wm0qGlNCYcw7+AJcpBUCn/ThU5gusIUmk+bG1ik+g9+b9DNfY2g/N5k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbsQbVSjmGBKV8HqYryv3rCkzEyNV/4gUKbGzeyQg0ghdzYR9X
-	DNtTFxeLS6DZlRKZ+fkFPokx8edMZ8awHVq8b2VW5rW8ZhdYwL7Nm9Ksmi+c87Q9
-X-Gm-Gg: AZFdTZc8LnSeS3CaRKVRXdzDNQrG08RL8uGns8GnIC5eU7CJFqrRWQ8cOnwyDNvPsiC
-	czGuYmmQnqKsmXBikrU8Xzt1k2yQu8zhjg8B6pKAo/9NpkDHZKgCW3tYw6H+qNj+iUnTUM5jzgH
-	DeoQTZ+ZhRj3xdRBakW+Y6xuT1Abxdj6SHQtPiJMZAdzX3wZYCP/FU9NhxgfFTEm+cmwOemHsIW
-	IJjLLFZPY7604xWLBab8bTQJy3cg4GwSo3KQcOxxdSNaM6RqecJaSyfOjCZrOwn5YbAbGW5rZ5H
-	w610RDQaFKERXI6/fYIrJPLUR6/1rhHvi/wbuqoaBLwCotTxD/2/GlKkxu1jtJDnjhEzqeLtZEJ
-	np/ju03nJj3mcprNN8DZyGSevGxEPOSUTAH6+AgTGUFLHJAhw9zpaKsrj98wPNx73b12NN/AH9w
-	cuYsd/ppEmnhDdEVCo3MBb0vZpZZkPW14duhObsmECQPJTuU3BgliGyv7pVPQIemD2QaqF7v2Kp
-	zBYm9sTh84oPuK9Oqyh7owG35yaXELcFkLsvft8vdE1PDo/mzRfzgajOP/oexBPBR5OizNbq0+O
-	iqEuXZtxOroX8Da7VQrCXVQhqHz5aE4gKglBzqxNLZjVf1XOoiauxM88vySVCaXcSiCru2/Unyd
-	SHqMUd8fpya8ltcivNlNNQPog7GAEKVFi1f/FS/a8lyaNBN3LDM8=
-X-Received: by 2002:a05:7301:19ad:b0:38a:45de:f6d6 with SMTP id 5a478bee46e88-38a576a31a5mr3998834eec.19.1797447044674;
-        Wed, 16 Dec 2026 10:50:44 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm8686567eec.19.2026.12.16.10.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:50:44 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v3 6/6] HID: hid-lenovo-go-s: Retry the device query when setup fails
-Date: Wed, 16 Dec 2026 10:50:36 -0800
-Message-ID: <20261216185036.4054918-7-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
-References: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvNKMeZ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869231F00936;
+	Wed, 16 Dec 2026 19:00:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447643;
+	bh=udPzJIqLOhyll2Tkk9ffy8k2VFCp59OiVRda+zxjWtM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YvNKMeZ6Vxo1GvmTJxSCR6JOSN47vMRQdhlZw3nAPYzVDLdyJKwz/aZV0zfdHdhdW
+	 mW2RpfvLZOAoJo8r5+fh7l3XydHR8KsiSOa57+hQp9dc5t/5TXWGyNfiT6csdgwmgQ
+	 4TgvIU13qL71xHlv6g0tiMcu1+HDqc9KZ9CpBhl+QTjW29CvHXFnuzJL3W7J5XCS1l
+	 JgxoHIWLTDU7BywowMHU3fpH17ljD/5AIFzApzsqY+2jdZKZryxLIhMM9wzey3zhkr
+	 3lwJL7m04Eq3OphPLvbVqBA4ozLnaMMF2qFUIkGcQQV50wobj3IPFhTOXrcKW584Jj
+	 VaCZ5uQNQH5UQ==
+Message-ID: <sashiko-outbox-273680@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: typec: ucsi: Handle connector changes on
+ unreported connectors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Melikidze" <mezigore@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261216184651.81383-1-mezigore@gmail.com>
+References: <aw2Jjyn-nzNRAlaD@black.igk.intel.com>
+ <20261216184651.81383-1-mezigore@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,164 +61,256 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 19:00:43 +0000
 
-cfg_setup() runs six MCU queries, and any single failure skips
-registration. The gamepad configuration attributes and the RGB LED then
-stay missing for as long as the device is bound.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] usb: typec: ucsi: NULL deref in ucsi_gram_sync_control() on
+  bogus status read
+- [High] usb: typec: ucsi: cancelling bogus_work leaks EVENT_PENDING
+  flag
+- [High] usb: typec: ucsi: use-after-free of ucsi via re-queued
+  bogus_work on remove
+- [Medium] usb: typec: ucsi: unbounded bogus GET_CONNECTOR_STATUS
+  retries and error spam
+- [Medium] usb: typec: ucsi: ucsi_init() bypasses bogus connector change
+  handling
+- [Medium] usb: typec: ucsi: bogus status handler drops events and omits
+  connector ACK
+- [Medium] usb: typec: ucsi: ucsi_suspend() cancels bogus_work before
+  resume_work
+- [Low] usb: typec: ucsi: data race on bogus_connector after clearing
+  EVENT_PENDING
+--
 
-The MCU is not ready the moment probe ends. hid_gos_cfg_probe() defers
-the first query for that reason, and a query can still fail on the
-first attempt.
+commit d04754a6dbb0e78ff6dd2c9693d2ab3726039283
+Author: David Melikidze <mezigore@gmail.com>
 
-Move the queries to cfg_query_device() so they return an error code
-and let cfg_setup() re-queue the work item up to
-GO_S_MAX_SETUP_RETRIES times with a growing delay. A successful
-sequence clears the count, and a resume clears it too, so a device
-that suspended before setup finished gets a fresh set of five
-attempts.
+usb: typec: ucsi: Handle connector changes on unreported connectors
 
-Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device query")
-Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+When firmware raises a Connector Change notification for a connector
+beyond cap.num_connectors, this patch schedules a work item to issue
+GET_CONNECTOR_STATUS without registering the connector, and warns once
+instead of logging an error on every event.
 
-# Conflicts:
-#	drivers/hid/hid-lenovo-go-s.c
----
- drivers/hid/hid-lenovo-go-s.c | 58 ++++++++++++++++++++++++++---------
- 1 file changed, 43 insertions(+), 15 deletions(-)
+Link: https://lore.kernel.org/linux-usb/18c22d05-af53-4d94-b6ff-91441adc65c=
+2@gmail.com/
 
-diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index a197fdd45ada..3183f2db68d5 100644
---- a/drivers/hid/hid-lenovo-go-s.c
-+++ b/drivers/hid/hid-lenovo-go-s.c
-@@ -32,6 +32,7 @@
- 
- #define GO_S_CFG_INTF_IN	0x84
- #define GO_S_PACKET_SIZE	64
-+#define GO_S_MAX_SETUP_RETRIES	5
- 
- struct gos_cfg_drvdata {
- 	/* MCU General Variables */
-@@ -41,6 +42,7 @@ struct gos_cfg_drvdata {
- 	struct hid_device *hdev;
- 	bool orphan_ack_pending;
- 	struct mutex cfg_mutex; /*ensure single synchronous output report*/
-+	int setup_attempts;
- 	int cmd_status;
- 	bool suspended; /* protected by cfg_mutex */
- 
-@@ -1526,50 +1528,43 @@ static struct mc_subled gos_rgb_subled_info[] = {
- 	},
- };
- 
--static void cfg_setup(struct work_struct *work)
-+static int cfg_query_device(struct gos_cfg_drvdata *drvdata)
- {
--	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
--	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
--						       gos_cfg_setup);
--	bool gp_registered, rgb_registered;
- 	int ret;
- 
--	if (!drvdata)
--		return;
--
- 	/* MCU */
- 	ret = mcu_property_out(drvdata->hdev, GET_MCU_ID, FEATURE_NONE, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU ID: %i\n",
- 			ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_VERSION, FEATURE_NONE, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU Version: %i\n", ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_MFR, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve Touchpad Manufacturer: %i\n", ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_VER, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve Touchpad Firmware Version: %i\n", ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_IMU_MFR, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve IMU Manufacturer: %i\n", ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_GAMEPAD_CFG, FEATURE_OS_MODE,
-@@ -1577,9 +1572,40 @@ static void cfg_setup(struct work_struct *work)
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve OS Mode: %i\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void cfg_setup(struct work_struct *work)
-+{
-+	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
-+	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
-+						       gos_cfg_setup);
-+	bool gp_registered, rgb_registered;
-+	int ret;
-+
-+	if (!drvdata)
-+		return;
-+
-+	ret = cfg_query_device(drvdata);
-+	if (ret) {
-+		/* The MCU may answer late right after enumeration. */
-+		drvdata->setup_attempts++;
-+		if (drvdata->setup_attempts < GO_S_MAX_SETUP_RETRIES) {
-+			schedule_delayed_work(&drvdata->gos_cfg_setup,
-+					      msecs_to_jiffies(75 * drvdata->setup_attempts));
-+			return;
-+		}
-+
-+		dev_err(&drvdata->hdev->dev, "Giving up on device setup after %d attempts\n",
-+			drvdata->setup_attempts);
- 		return;
- 	}
- 
-+	drvdata->setup_attempts = 0;
-+
- /* Pairs with smp_store_release from below */
- 	gp_registered = smp_load_acquire(&drvdata->gp_registered);
- 	if (gp_registered)
-@@ -1711,8 +1737,10 @@ static int hid_gos_cfg_resume(struct hid_device *hdev)
- 	if (!drvdata)
- 		return -ENODEV;
- 
--	guard(mutex)(&drvdata->cfg_mutex);
--	drvdata->suspended = false;
-+	scoped_guard(mutex, &drvdata->cfg_mutex)
-+		drvdata->suspended = false;
-+
-+	drvdata->setup_attempts = 0;
- 
- 	if (cfg_registered(drvdata))
- 		return 0;
--- 
-2.56.1
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 9d28d9d9d5c6c..449a03f724148 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -37,6 +37,28 @@
+>   */
+>  #define UCSI_SWAP_TIMEOUT_MS	5000
+> =20
+> +/*
+> + * Some firmware reports fewer connectors in GET_CAPABILITY than it rais=
+es
+> + * Connector Change events for, and repeats such an event until the stat=
+us of
+> + * that connector has been read. Read it without registering the connect=
+or,
+> + * acknowledging only the command completion.
+> + */
+> +static void ucsi_bogus_connector_change(struct ucsi *ucsi, u8 num)
+> +{
+> +	dev_warn_once(ucsi->dev,
+> +		      FW_BUG "connector change on connector %u, but only %u reported\n=
+",
+> +		      num, ucsi->cap.num_connectors);
+> +
+> +	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE))
+> +		return;
+> +
+> +	if (test_and_set_bit(EVENT_PENDING, &ucsi->flags))
+> +		return;
+> +
+> +	ucsi->bogus_connector =3D num;
+> +	schedule_work(&ucsi->bogus_work);
+> +}
 
+[Severity: Medium]
+Can a PPM that rejects or stalls on an out-of-range connector number cause
+unbounded retries and error spam here?
+
+ucsi_handle_bogus_connector_change() clears EVENT_PENDING even after
+permanent errors such as -EINVAL or -ETIMEDOUT, with no retry limit or
+backoff.  When a spec-compliant PPM replies with UCSI_CCI_ERROR and
+UCSI_ERROR_INVALID_CON_NUM, ucsi_send_command_common() calls
+ucsi_read_error(), which issues extra synchronous commands under ppm_lock
+and logs an unratelimited dev_err() on every retry.  Each retry can hold
+ppm_lock and EVENT_PENDING for up to UCSI_TIMEOUT_MS on system_percpu_wq,
+starving real connector events and stalling ucsi_suspend().
+
+Stopping retries after a permanent error (or limiting this workaround to
+affected platforms) would avoid that loop.
+
+>  void ucsi_notify_common(struct ucsi *ucsi, u32 cci)
+>  {
+>  	/* Ignore bogus data in CCI if busy indicator is set. */
+> @@ -48,8 +70,7 @@ void ucsi_notify_common(struct ucsi *ucsi, u32 cci)
+>  		    UCSI_CCI_CONNECTOR(cci) <=3D ucsi->cap.num_connectors)
+>  			ucsi_connector_change(ucsi, UCSI_CCI_CONNECTOR(cci));
+>  		else
+> -			dev_err(ucsi->dev, "bogus connector number in CCI: %lu\n",
+> -				UCSI_CCI_CONNECTOR(cci));
+> +			ucsi_bogus_connector_change(ucsi, UCSI_CCI_CONNECTOR(cci));
+>  	}
+
+[Severity: Medium]
+Does ucsi_init() miss this handling when an unreported connector change is
+already pending in CCI at boot?
+
+At the end of ucsi_init(), ucsi->ops->read_cci() checks for a connector
+change that arrived before ucsi->ntfy was set and calls
+ucsi_connector_change() directly.  Because only ucsi_notify_common()
+dispatches out-of-range numbers to ucsi_bogus_connector_change(),
+ucsi_connector_change() rejects them with a warning instead of scheduling
+bogus_work, leaving the latched CCI uncleared.
+
+[ ... ]
+
+> @@ -266,6 +287,21 @@ static int ucsi_send_command_common(struct ucsi *ucs=
+i, u64 cmd,
+>  	return ret;
+>  }
+> =20
+> +static void ucsi_handle_bogus_connector_change(struct work_struct *work)
+> +{
+> +	struct ucsi *ucsi =3D container_of(work, struct ucsi, bogus_work);
+> +	u64 command =3D UCSI_GET_CONNECTOR_STATUS |
+> +		      UCSI_CONNECTOR_NUMBER(ucsi->bogus_connector);
+> +	int ret;
+> +
+> +	ret =3D ucsi_send_command_common(ucsi, command, NULL, 0, NULL, 0, false=
+);
+
+[Severity: High]
+Can passing NULL for the response buffer here cause a NULL pointer
+dereference in ucsi_gram_sync_control()?
+
+Every other UCSI_GET_CONNECTOR_STATUS caller passes a non-NULL buffer.
+On LG Gram systems, ucsi_gram_sync_control() assumes val is valid whenever
+ua->check_bogus_event was set by a prior partner source UCSI_GET_PDOS:
+
+drivers/usb/typec/ucsi/ucsi_acpi.c:ucsi_gram_sync_control() {
+    ...
+	if (UCSI_COMMAND(ua->cmd) =3D=3D UCSI_GET_CONNECTOR_STATUS &&
+	    ua->check_bogus_event) {
+		/* Clear the bogus change */
+		if (*(u16 *)val =3D=3D bogus_change)
+			*(u16 *)val =3D 0;
+
+		ua->check_bogus_event =3D false;
+	}
+    ...
+}
+
+When bogus_work sends UCSI_GET_CONNECTOR_STATUS with data=3DNULL and size=
+=3D0,
+*(u16 *)val dereferences NULL and crashes the kernel.  Passing NULL also
+causes ucsi_sync_control_common() to skip ops->read_message_in(), unlike
+debugfs ucsi_cmd() which provides a response buffer.
+
+> +	clear_bit(EVENT_PENDING, &ucsi->flags);
+
+[Severity: Medium]
+Will keeping EVENT_PENDING set until ucsi_send_command_common() returns
+silently drop a real connector change reported during command completion?
+
+With conn_ack=3Dfalse, ucsi_acknowledge() neither sends
+UCSI_ACK_CONNECTOR_CHANGE nor clears EVENT_PENDING before ACK_CC_CI.
+In ucsi_notify_common(), UCSI_CCI_CONNECTOR(cci) is dispatched to
+ucsi_connector_change() before complete(&ucsi->complete) wakes this
+worker, so a queued change on a real port advertised in COMMAND_COMPLETE
+or ACK_COMPLETE sees EVENT_PENDING still set and is dropped.
+
+Omitting UCSI_ACK_CONNECTOR_CHANGE globally also leaves the Connector
+Change Indicator uncleared on spec-compliant PPMs that require it.
+
+> +	if (ret < 0)
+> +		dev_err_ratelimited(ucsi->dev,
+> +				    "con%u: GET_CONNECTOR_STATUS failed (%d)\n",
+> +				    ucsi->bogus_connector, ret);
+> +}
+
+[Severity: Low]
+Is there a data race on ucsi->bogus_connector here?  Once
+clear_bit(EVENT_PENDING, &ucsi->flags) runs, a concurrent
+ucsi_bogus_connector_change() can overwrite ucsi->bogus_connector while
+dev_err_ratelimited() reads it; snapshotting it into a local variable
+before clearing EVENT_PENDING avoids the race.
+
+[ ... ]
+
+> @@ -2250,6 +2286,7 @@ int ucsi_suspend(struct ucsi *ucsi)
+>  	 * EC is stopped for suspend; state is re-read on resume.
+>  	 */
+>  	cancel_delayed_work_sync(&ucsi->work);
+> +	cancel_work_sync(&ucsi->bogus_work);
+
+[Severity: High]
+Does cancelling a queued bogus_work here leak EVENT_PENDING and wedge all
+connector change handling after resume?
+
+ucsi_bogus_connector_change() sets EVENT_PENDING before scheduling
+bogus_work, and only ucsi_handle_bogus_connector_change() clears it.  If
+cancel_work_sync(&ucsi->bogus_work) dequeues the work before it runs,
+EVENT_PENDING stays set because neither ucsi_resume() nor
+ucsi_resume_work() clears it, causing ucsi_connector_change() to drop all
+subsequent events on every port.
+
+The same leak happens in ucsi_unregister() for backends such as ucsi_glink
+and ucsi_ccg that re-register the same struct ucsi instance.  Clearing
+EVENT_PENDING when cancel_work_sync() returns true would prevent it.
+
+>  	cancel_delayed_work_sync(&ucsi->resume_work);
+
+[Severity: Medium]
+Should cancel_work_sync(&ucsi->bogus_work) come after
+cancel_delayed_work_sync(&ucsi->resume_work), as in ucsi_unregister()?
+
+If ucsi_resume_work() is still running or retrying when ucsi_suspend()
+cancels bogus_work, it can re-enable PPM notifications and allow a bogus
+notification to re-queue bogus_work, letting it access firmware after the
+EC is stopped for suspend.
+
+[ ... ]
+
+> @@ -2469,6 +2507,8 @@ void ucsi_unregister(struct ucsi *ucsi)
+>  	/* Disable notifications */
+>  	ucsi->ops->async_control(ucsi, cmd);
+> =20
+> +	cancel_work_sync(&ucsi->bogus_work);
+
+[Severity: High]
+Can a late notification re-queue bogus_work after ucsi_unregister() and
+cause a use-after-free in ucsi_destroy()?
+
+ucsi_unregister() leaves ucsi->ntfy set and uses cancel_work_sync() rather
+than disable_work_sync(), while backends such as ucsi_acpi_remove() and
+ucsi_ccg_remove() keep their notifier or IRQ active until after
+ucsi_unregister() returns:
+
+CPU0                              CPU1
+ucsi_acpi_remove()
+  ucsi_unregister()
+    cancel_work_sync(&ucsi->bogus_work)
+                                  ucsi_acpi_notify()
+                                    ucsi_bogus_connector_change()
+                                      schedule_work(&ucsi->bogus_work)
+  ucsi_destroy()
+    kfree(ucsi)
+  acpi_remove_notify_handler()
+                                  ucsi_handle_bogus_connector_change()
+                                    ucsi->bogus_connector  <-- use-after-fr=
+ee
+
+Because ucsi_destroy() frees struct ucsi without stopping bogus_work, the
+re-queued work item dereferences freed memory.  Clearing ucsi->ntfy or
+using disable_work_sync() in ucsi_unregister() would prevent re-queueing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216184651.8138=
+3-1-mezigore@gmail.com?part=3D1
