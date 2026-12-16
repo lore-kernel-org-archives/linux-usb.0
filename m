@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409976;
-	b=Zb3bojj9Mv9dtCkyOkNaBjsSoQ9QLIUXAd7IW8y+7pAXXffcqgZOhwc8lNash2XpxMcI
-	 voTazovPBtWcyBxEkxTaTa5W40XQDWccxkeYi+OG9DO7rSQuXdoH9UXtgCamx/HmKAktW
-	 1h+TANUpap7y/uO6p1k/JX7sD+RRPrjoZ5SgtdGGJ00ODr9dbLPqXa5N9AFvZgtcwOMhC
-	 dS8/OKLnTO3zlaakezdHFH5DZiuEPIIB2X/loolUJW3D25YIyqHD1+veL70IF39X2jHHf
-	 ppY1iyhJecEn/kPJYsqPam2X2cprHddZRuTeNzx6z4B6ksE+AD921t3i0r/3CSve/Fw==
+	t=1797411672;
+	b=4iE41gY+EfLItX2UeiXtnF1BXGpfSqpD96A7DPlr5SmyAQFPmI+JwOp1z/EWPZsUOO6S
+	 n9YFFODnQAHipnUcVd0j3voyL8jboQzJHZ3FPf3FfE6wwhNzmv8J2yzproHzV9lsYEzK+
+	 akgacGRcS3PVxYOTiYQKkPNQXLgkulrqht+vGG9P7O9aorq5fy7GiAqDPUAd4/VIKt181
+	 2RoSS4U52VANYkQy69ZzdGrCdwdDddehzIscwY7wj3L1TCfS0x5ctfRdGsaqMIE8GF6h3
+	 UMaD0/mp/jaB1VYWTBgTTyOC2tsZ+vNMFUvbwGRYVm/H7DvIqg1ztEMECN72SsHOEKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409976;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
-	b=GtifMnpgSaJvfrfrdEXkVFNt9OMnq7H0W3Cej7m9jEK0R5bcTJRHGXV8VXuHcgXhWIoa
-	 zY5Wdnn5QfXKNMb/xsJkmk1V+BBqk7eTsvJFokzoNkia3tjOqqAYZ1DnefOwCLNsoZFLc
-	 iKtJ8qYDhbIE/Ok4+rO/Qgejk2pLUQW8m+lYpVY0CGC9fovh6K057iR6raxvvRDu3cryI
-	 Jjx0aGqfyZGaJ2c/FtwPmIa8M/iqqkUEnCYHR39VjK1InZDRZVhn2+vsL5liQU9rs7gts
-	 rOlC/4rPeJP1E+gjJytgib4ie/KjxDdwWZVDdCX3wFzwH5Au/rHM0QPLK2Y+vQ3sAIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411672;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=raliRO62MwHg8oiyKV3xmwlT+ECwGAevDA8f9SorO14=;
+	b=fSRFiiyE+U68JxoG8Ba3oxS50JnOihrHZ1wPAdSa723KnhHFHNu839OIojBDMa2WmYbs
+	 S1PwCEz1dhKlxQKh52pvKNJcduAFnm5Vd59cLNkrJCJL124MnmVBsg6sGssSZWfBHUqEt
+	 tUJfUtPgjlu0rXNaIYBuP4/Ol1R8Ezn3DpPPhjKn1PfGIssXtVNzaEI77P8ksxsoXDWji
+	 IUN8VffnPMAY1jv2EXwaW7yyPEiXDBjDjFlouI6TpNqJfy2I5ymoJZ4ntMghlea28mVTQ
+	 5+/Mgkd7rTdq5PkRfg9c6ilHyf88PFi8jxC4IOHQp12qQb5o0P4uE+BmrQdu2jGmjgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mechasystems.com;
-	spf=pass smtp.mailfrom=mechasystems.com;
-	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=R9DgdiFO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=moxa.com;
+	spf=pass smtp.mailfrom=moxa.com;
+	dkim=pass header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=IslP50IE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.42
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11012042.outbound.protection.outlook.com [52.101.126.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F44C606A324
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 08:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F44C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12EB606A321;
+	Wed, 16 Dec 2026 09:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B12EB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=moxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=moxa.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=R9DgdiFO
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2384415c88.1
-        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 00:32:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797409975; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k/psFNFQkCbsGrgKQXUbBu5OsxunnchVd3QcYEcOOgZqllwSswnv+gp0iG078z4XD3
-         RvZ/hsP4xkuGqRyrlNC3zZEmoLXFnjtB4AeWUKYdCbc/5OkXCbIKdQByrk4NZXr9Y9SK
-         214tskur0XcSCxuuEX4YubQPgvoMkLCgIl9ht4D9zZZ/ByMUD0/UA1bYXAvkn92wXR7b
-         xChX2IquOgyYOSt0IoEOSCxaVzhLd8UNcUXT907czAO+WoyIIOzga6OdnOxc/tQnp3LX
-         58XfZgP5M2oQXa0rbp8of8V9Lbj6eutDTp2Yab5UaVsIAG+shOO28APF7UeBnGmcDUMh
-         ACGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
-        fh=ihSxhddkEJCbGQjrTitu4JWXr49TvRzMoRNlJcaL/1k=;
-        b=WzqDDkLXDZ6j6FoHxvycL1U1hViFw8Ex57Mx5TnwN0zyVK/u58yfp7VjHZRvHWObuV
-         tKV8xv630ChByyFxQ4je/DjkHJKP9Yb1U+RFK1k9IodulbWD3+ZsFzb8mXG93CLDRtRJ
-         7aIKcMhwYfDV+lKRXHg0aTo/g9r+0vP3vfrpZqgCL17iDIEY5EOXqHSdmc78eSp3fKTk
-         DzlMd7tRADARGybDfbji5ujIEupV7lFrIOgJQ23zjm86nFiiVcCJfl79PaZ5yWLUDLeZ
-         9wmQxpN/CU6PKksWKuZB7YfQhrTsbnDN9nDO0KpvcgDJiDA4JjkH/iXaqMAXEZXOz7UR
-         o+Ig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mechasystems.com; s=google; t=1797409975; x=1798014775; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
-        b=R9DgdiFOgMaa1V7xq5ArRFMWRE046AZlTzBWIarUTIR7tKJLb7hps9ITckkpD3g5oY
-         aor9ayd94yo2/pHQ5d486drA6594UuW+EiABxVZABK8WWcSEK87mla5ulCJwtvcbM+2M
-         mD8VVbivaw4sc7NxAv2u5oe+oJbGSJ+rezfeIqfmzHQ1Cv7kSC7pRV4VT2zCrdYARrYt
-         4F70/XbCzhseGoPAMRbObw3Tf5PhEXsi89ym6iaDvRuNq8WutYVoiCAtY51NT64oc9Qn
-         6N0RbYegaVEFpMoyUM/hppYv6zv2K3nZs5DKMgqo3EhP4/1itQ2DGSpeUG/Gvq1VxZ0p
-         6SJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409975; x=1798014775;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Y4YFscqmvdjOYspIbT45eatAVBXEbOavO37rHsKDKf0=;
-        b=a1kb7Syt2XLGDfetgSzLEkbhA1kUqCuQVbC/S2LnNdPAKr3XegEk3bBKixg+1Psn+4
-         ve1E9NSSwGebI1IwovR4RqIR+dK7C9rEfOEtIsHphA2oEYqk1ThS31c/rXCawZFUkWca
-         Xz4aL7g7PEQa45g9y0JDpOQGqCa9j7L1DNDTez9cNG2JhxLsCiQEFYvk4MM7fOfs0qeB
-         YWxXqJJrnwqAmRzr6K8c+gfF4qzXLdLqkV6upKpWVZw3FAST5mKQRMczGECdPPJ7cXIC
-         m05IBofaf3+ZgnYJfVZkhIFJt9sbsgnaJYyNtXC4ViE0p4rJAu0BFHIYsVKTQ0CrDNMq
-         1cbw==
-X-Gm-Message-State: AB4q+uGLE4IvTrF1obKOxXsqkmBg6blBR8Hmci3oTDeIb+Z77a1xYebD
-	O+O2wDGDULxTXcQCDIQ7B1EO3p3M6F9NeeUVh+YNLi9OhjZOESIdIaI/uCrWNexas7K/M2AmJC6
-	FJ0lnsShFL7vrXgsagqJbwdH5aUSwQ4DBTwcoyxdUAQ==
-X-Gm-Gg: AZFdTZd7fM/59Qk27ZCIuKGYDCDmBnUsN1A0htDO71hgIZxcYABXrRGYxslOvEm8un1
-	8x/QgckfpEzKDI4DizOIvUPjW8up4f1RsGp1BrhDfdRc/6mqSvgOrZrv2BRsNAysJjWiM+GoqJk
-	5tZB+OOA1GaO19pVNJ2bqm/AkeJMWqvJap1c4jiT+JoAn/09blq+ddAwYlq6s9V9ou5iEMyU6Mh
-	NbeTeq9Zh7KRVq9ycEDzbcTDMboaST6+/aeLJiknPqh3NJ0X4b6VusBHJN1eJ75ceXthYrZm+EZ
-	66kotQQ0DN4BNUubgb/dOKsnmYYITwF9c7bShd4kDm5bVD8WsXfRHQ4i4t8X8LN1OsviXxYvNBv
-	VlZNMA3qbOnQCvPzTsnuSTlwnBG2oh3H5bcDo1OJS3VGJDyhi8Q1bVnM2rg==
-X-Received: by 2002:a05:701a:cc19:10b0:1b5:e38d:302b with SMTP id
- a92af1059eb24-1b8edfeb2e8mr1414923c88.27.1797409974557; Wed, 16 Dec 2026
- 00:32:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=IslP50IE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZlOOgndxC7GJ4XnkeKH7xwQklF7oHu0FnGetETvTacpWu7U5NA3ROtLlwD8k0qwsikuE3xxbyaOqjH/ivQxrkcbcwe3fQaZMupzgM4X2aHeXL8e4P7xdz+4yErS7CEov1nROq1SzKhRqIgveThSaCi+xQcK96NlbUhq7JXnIP2yu31pCVB4P/XfA6mumA7QgzknKt/YJ7tSTUZncKGlkVCX7QUb0sVMaxOqSmw7mmwLyOSKkRP+c319zmOy/fUtQc2nOwYeSXyXDJkVCRfMB+z2F6c84seTFrkMwzdl4QZcwDwy7LLf76aV4LraxdyogeJQ9d5RQ5sOMHwWRdzNriA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=raliRO62MwHg8oiyKV3xmwlT+ECwGAevDA8f9SorO14=;
+ b=gXvNS1ZPsoS+1DbQPvC+fYPZccx71mswtHuQkZzJXacY5Ln3pSHFhz39u0B+qTstc8yVzbvU3wCpW0D2Ameos4JL5sPEBC1GZCsiD/waMxMuutR+jpk5TBzwK5nSbvoFvAdqAjG8YxBQqVw9jBdge7qeCq7yL+OGHE/nV1pEWO4uZl13NujXEUwhynIVqglTTd7He5QTf8Sxr0qjbT6c/XtQJ5Z8AuhcU/TnSnG9lnITUFf4/IelZJviFltd+a02+wdEPH9UAKFvUCwM3YRPnQ9+nKbTNIwsj+nDX6DNBSfQgK846H8qv/rn7fwl80bOTulTBffHFWu70UYW5m9eng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=moxa.com; dmarc=pass action=none header.from=moxa.com;
+ dkim=pass header.d=moxa.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=moxa.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=raliRO62MwHg8oiyKV3xmwlT+ECwGAevDA8f9SorO14=;
+ b=IslP50IEpsyBfXohrR4YN7PVObq16BIOSxWwN8RmbXVyRyqf2/Ea89b4CUhGEo9wmP6+qVNxbtVbpcbWsANcR+onZ4Iapgv2x8VpJaBOmdIHaglBcn4ukXMmxdE6TQ3z4tmGnqAslo3f52gw2dbQ+Vw0XqaSvkHauiSH5oRFz6o=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=moxa.com;
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8) by TYZPR01MB4824.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Wed, 16 Dec 2026 09:01:08 +0000
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f]) by SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
+ 09:01:07 +0000
+From: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+To: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Fangping Cheng <FangpingFP.Cheng@moxa.com>,
+	Epson Chiang <Epson.Chiang@moxa.com>,
+	Eddie Lin <EddieSY.Lin@moxa.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>
+Subject: [PATCH v2 0/7] USB: serial: mxuport: improve tty operation support
+Date: Thu, 17 Dec 2026 01:00:06 +0800
+Message-ID: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TPYP295CA0048.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:8::14) To SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,88 +96,109 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
- <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
-In-Reply-To: <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
-From: Advait Dhamorikar <advaitd@mechasystems.com>
-Date: Wed, 16 Dec 2026 14:02:43 +0530
-X-Gm-Features: Aa3M54oQ2iR1a0ka0_3ZSmX3XWOGYJmlJHH0LWkL271-3njKnsS8nJzTLo3BLqc
-Message-ID: <CAAPs2HT39TyaLJZ=iYCc8V8Zz0dabao0VejdhdyPBmj22hBJ9w@mail.gmail.com>
-Subject: Re: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB wakeup
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, imx@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@nxp.com>, jun.li@nxp.com
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: SEZPR01MB7265:EE_|TYZPR01MB4824:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: db0bd1e1-a7a7-4c0b-a5a0-342518f0cd2c
+request-id: 1b58d41f-3c48-439e-2eb0-08df5b531edf
+X-MS-Office365-Filtering-Correlation-Id: 1b58d41f-3c48-439e-2eb0-08df5b531edf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|18002099003|38350700014|261021121427099003|10067099003|261028144727099003|261021123027099003|261102123227099003|261022105027099003|261026140227099003|261009223027099003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	fHqNZ08x06LhZIC6dHHmAHA8w/ey+k5j+aMf0geA6OUYQ7MuYD4DRl59XG5sE+t0a9VMgyeTdmrkfuuOv5XbFKuR+FuIL0UO+ruhwCsfzDKpi3U70HQVjdqe9W7wZf77tocu4032skdfPje/k1w7hTQ2jNFvzi/3Pail6tUhkBr0p6s9faD0SNqXDtyLFaWMC7lDymF/Xa5Ilqxpq7LHCXVrUzJCxWmYsAbeK6nx1qFEqGrdpYRKiVKgOlHBqORAh3quO3Djn+sfathgYKerdwI4j0coVHopWiQJ29Cer14dAx4qC12wttgKRroE8xnFGYjukoGmrlw34Fa8s+zzIjlo7gytFGhi9si3jMizsaFodvPUFNuej5aXPpl1GXX813PKz6oRbEYU1B34TBPpcBjiqbU3t6YorIkxDeB2AeDb+oe8wNTEMlxwPIdbL1/2RCJh6/YGqFX4Dt4Ve2nZ946AqPREMZ9VrqNBmrN/2HoKPkttrM/MW8nQFCT9pxdoRET1XiekGx5BKqobK3jqAdUA2wViMCQYsXAtZSlmI8lSzkf3xtdBzrbmoWwj1sUhRmBna6FBYy5t2FC5gi8yFouMiPSJQCi+31ZDpB0g/ZnOGsrM0qlps1oBT4Ot7U2erKvM67wEi/Rlg5IQ6IkcRW297uqMccx/D4sUVV37aMw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(18002099003)(38350700014)(261021121427099003)(10067099003)(261028144727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?pRNIuqDgCv3Muj3/dfbv9EHGoOxIwm8cgXfJOhWoDWkT1YVpQRJEXrbI/lLN?=
+ =?us-ascii?Q?pOeRNDzV4qzhUOkDO2yRkiNQYX89IRCRTwVe5zhrJJy/ATUkWXxSH526PQ2g?=
+ =?us-ascii?Q?0WncLh32a2cqIMMNYkb0K2+N0TpubMB7KfHy+/oZk9wekDnWvG2Yyy+Ru/b8?=
+ =?us-ascii?Q?bhyX1THqbGNQqC//nDWb0MisFgcG4Hox+PhdVJ3wCMy/wpn5hyKXFspuQB9c?=
+ =?us-ascii?Q?lYyFwDUuoAOe0kFMMga5RY9MLAYcQqfycMxdCyf4zbhokfTHicz4rCzcXjvD?=
+ =?us-ascii?Q?2qeWIAtyuJKYmk+wlWTdX7naZWgQ8Ci2BWZ7gDf/1vhKP833NHVUbcd0mSsh?=
+ =?us-ascii?Q?BWxR1hOKgtXqvFRKDn+VScZGi9c2IGpiSOlqFTCg7wDWD1QD3quUl/RdgY0e?=
+ =?us-ascii?Q?qof051UiDzOE8u4nFGhwdGXZHHJ351mg7OijQiToVwR5E2I092cM8lgi6XPC?=
+ =?us-ascii?Q?bdIKogmfwVKF+TgayCW3Sm0aWqPutHv8GlbXgns2gVImD4dopSyEyjO27yfJ?=
+ =?us-ascii?Q?eagZy+T3/3xnrH580mFuRMmdl0D3wqwd+2QFWv3IAUoK4GKRpDGU60z7QaB+?=
+ =?us-ascii?Q?nTLmxuE6pKgEES3nB/Pb/UhEKjwD9w0iRAz2EDdlOSqAz3x06CXn2kKws66C?=
+ =?us-ascii?Q?7di5rxR764ydUnI7MEQuQoc/apxl5olATx/ujgV5VBsnk3+tC9vDs5jd9Q5W?=
+ =?us-ascii?Q?UaLES0Ygt7R1k/evucS97Z6g3QVpwrZgTKhLiga7hfBmnZr/4GJRUp0ca9KI?=
+ =?us-ascii?Q?U+V4h+jhcMpogDPg8lRb/QkaMCF5ClNJdkxvEyX+fyLm5qyBZn6zVeiTqRZw?=
+ =?us-ascii?Q?vHjCrCTS+bSQVtvSW5UBfZUaztsPOWRLYdsAbD4AoeJCu2ElQ2CHdEA2+C+Q?=
+ =?us-ascii?Q?WOEKrU9k06bx786C6S0QO7cZ8Rzfrl4ITpR3bmOneJNvK6DEGqDOPjcdTzka?=
+ =?us-ascii?Q?EWPGpnM9LLsuvfd1On2B9cyLZmwJdfuHQUdIGFXnLNxlzelN0lDuEvhCVKdJ?=
+ =?us-ascii?Q?i4KOKPmcXPuANgWrjUi5IPWNFejfx7zm+kPiVkoBmMRwFhkNEESrzjc2BCub?=
+ =?us-ascii?Q?AArnJZ+EDdk6C+dNjMgNI2j7/RTqJn5UYl/8b+By4FAz5Pf9oepJuSRL8vSn?=
+ =?us-ascii?Q?Id8Ix3HBSzvSjVNC/HqdLxissrf8sRvOh+h+LhEeU1zkjq5dxNf6eopgh8l6?=
+ =?us-ascii?Q?vjyDotM/nXNQCCtoLLNslUAQuooiI525acunpv7JrtssLmSuOnU/ZpEEbPQU?=
+ =?us-ascii?Q?MDYQ8NBasGHkB8rOA1ROkcEx+xd5qaWclB5k3X91qS5cZ+zroAY12Ry44DhG?=
+ =?us-ascii?Q?88rQ3jSLcNC/rb03B2zFAEUvgG+C0wYiz56he9oheRQACKbQymFkvn+Hfy98?=
+ =?us-ascii?Q?YPPkDqlm99V6/ArtHJduBDy8HP5jVNm6Jei1c/djhQo7VwmWX/EM7KX+SPr+?=
+ =?us-ascii?Q?VFXf9n/tXSBLaX5uQxO5CtLRJBL7nSx/tX7rifzErMzh7q/xKsoETCM97Rxo?=
+ =?us-ascii?Q?WSKnHxZyYB5iXD78rWdGLhb5RgBsU5ogN+uv7ZTwfeLUfXSvkQkm01vScQv8?=
+ =?us-ascii?Q?FvW62Qg2vy4SJOmXDU3WW4ocZAaIeG1zU36ArZiqtGeGNJcETe0mdAEiynfn?=
+ =?us-ascii?Q?8bXHqyfn1ISAKCbY5I/B+7WP9qkDG88y6TTf8+yOe6yrmibnjcGGEmvuWtmO?=
+ =?us-ascii?Q?koOri03avArAPNzObYntheN/XckuzHqSvrIuuEwpDuFq7OxmdjjsoV+OLylG?=
+ =?us-ascii?Q?+qELSbs9dicc9aBqBd9AQPdUBKujvGw=3D?=
+X-OriginatorOrg: moxa.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b58d41f-3c48-439e-2eb0-08df5b531edf
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:01:07.4130
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5571c7d4-286b-47f6-9dd5-0aa688773c8e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ubsmEniaFpuWcm3InSj0uR/oLkI843LHaF21VWH1I7IWu9qx4y9UvMIIpt0DgDdBz1pHtUm5T6CmNU8yM6BlPgamQ07ax42J5FX5c7vU/60=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR01MB4824
 
-Hi Xu,
+This series initializes modem status at open and adds support for tty
+output flow control, output flushing and transmit drain in mxuport.
 
-> Could you explain why the resume time matters for you? Just want to understand
-> more usecases.
+The first patch converts the driver's control reads to
+usb_control_msg_recv(). The second uses this helper to read and cache
+the current modem-line state at open.
 
-The device Mecha Comet is a consumer device, so ideally we want near
-instant wake from
-deep sleep (think mobile phones), the USB reinit holds back the wakeup
-sequence and causes
-significant delay.
+Patches 3 and 4 add optional stop and start callbacks to the USB
+serial core and use them in mxuport to pause and resume write URB
+submissions in response to tty output flow control.
 
-I timed some runs and you can observe the delay (in milli-seconds)
-run  thaw_ms  xhci_ms  usb1_ms  usb2_ms  hub1-1_ms  hub2-1_ms  ss_fail
-1       3226           0.7      136.6         204.9         450.0
-   2864.2            1
-2       3224           0.8      137.0         205.0         451.0
-   2867.0            1
-3       3225           0.8      137.1         204.6         452.2
-   2865.0            1
+Patches 5 and 6 add an optional flush_buffer() callback to the USB
+serial core and use it in mxuport to discard pending output on both
+the host and the device.
 
-```
-[   80.208663] xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS
-0x401, Reinit
-[   80.208680] usb usb1: root hub lost power or was reset
-[   80.208684] usb usb2: root hub lost power or was reset
-[   80.483189] usb 1-1: reset high-speed USB device number 2 using xhci-hcd
-[   83.015586] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
-[   83.134731] usb 2-1: reset SuperSpeed USB device number 2 using xhci-hcd
-[   83.406141] OOM killer enabled.
-[   83.406148] Restarting tasks: Starting
-[   83.407259] Restarting tasks: Done
-[   83.407336] random: crng reseeded on system resumption
-[   83.407520] usb 2-1: USB disconnect, device number 2
-[   83.407774] nxpwifi_sdio mmc0:0001:1: bgscan already stopped!
-[   83.435375] PM: suspend exit
-```
+The final patch adds a wait_until_sent() callback so that transmit
+drain accounts for data still in the UART after the reported output
+queue becomes empty.
 
-> I'm afraid it's not acceptable, especially for power-sensitive user.
+---
+Changes in v2:
+  - [PATCH v2 5/7] and [PATCH v2 6/7] replace [PATCH 5/6] from v1.
+    Route TCOFLUSH through flush_buffer() and limit device purge to TX.
+    Block new TX submissions and wait for the active writer before
+    cancelling outstanding write URBs and purging the device.
+  - [PATCH v2 7/7] updates [PATCH 6/6] from v1.
+    Skip the extra drain wait on a pending signal or tty I/O error.
+    Use a single jiffies snapshot for the timeout calculation.
 
-I understand your concern, that's why I propose setting it as an
-optional `keep-power-in-suspend`
-flag, similar to how mmc subsystem handles it. If the flag is set in
-the dt, the user can bypass
-suspend for dwc3 core and PHY, otherwise things work normally as they
-are currently.
+v1: https://lore.kernel.org/r/20261016100351.681390-1-crescentcy.hsieh@moxa.com/
 
-You can have a look at my commit based on 7.3 here:
-https://github.com/mecha-org/linux/commit/a59c1f748b1c4d0fc23931129eaffdbc45671b49
+Crescent Hsieh (7):
+  USB: serial: mxuport: use usb_control_msg_recv()
+  USB: serial: mxuport: initialize modem status on open
+  USB: serial: add stop and start callbacks
+  USB: serial: mxuport: handle output flow control
+  USB: serial: add an output flush callback
+  USB: serial: mxuport: purge the transmit buffer on output flush
+  USB: serial: mxuport: wait for UART transmit completion
 
-> I just post a patchset for SS port resume time issue:
-> https://lore.kernel.org/linux-usb/20261215111009.3748103-1-xu.yang_2@oss.nxp.com/T/#m4f60a6e2c8c002bd2ccb5440c5678b61f011e698
->
-> Can you try if it works for you?
+ drivers/usb/serial/generic.c    |  20 ++-
+ drivers/usb/serial/mxuport.c    | 277 +++++++++++++++++++++++---------
+ drivers/usb/serial/usb-serial.c |  35 ++++
+ include/linux/usb/serial.h      |   3 +
+ 4 files changed, 252 insertions(+), 83 deletions(-)
 
-Yes, it fixes the SuperSpeed problem here. With your v2 series on top
-of usb-testing, the SuperSpeed port is reset once right after the USB2
-one and it never disconnects:
+-- 
+2.53.0
 
-```
-[  252.719582] usb usb1: root hub lost power or was reset
-[  252.719595] usb usb2: root hub lost power or was reset
-[  252.998286] usb 1-1: reset high-speed USB device number 3 using xhci-hcd
-[  253.258639] usb 2-1: reset SuperSpeed USB device number 3 using xhci-hcd
-```
-So kernel resume goes from ~3.2 s to ~0.8 s on my board. I'll reply
-with a Tested-by on the series thread.
-
-Best regards,
-Advait
