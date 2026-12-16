@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797412197;
-	b=bt65NJlnv7GqSSiXVR4SIWJsI+Vz35W3o26WUoH9B8WQd/MoWmt5eC7791XHeH246ngV
-	 ltUC73YLE67m145ZhOmF0egTj+cu+qylSB6ED5C4QJ2Qnq0YwUKDMu2d2NOGkOfNyFUNv
-	 rqRLEVHqNfNdEqFg/xwtWxWPq91DVjPDOG7RFhmL/2cvmFLrXnVnXiWQGjGaA/ZmCVrUd
-	 KFBXGKwuS71GQbSYM3RRo9+QgzIWKR5ECqQQEQo/pGC+Vh/QtuVh1rZV3E1bJIMvdQt1T
-	 aSNpqcktrA7GnoWyhIfwhD/Fu2Xd9jnBmOmqMsuaPpcN/rT0PZayHzw4BrM2UiBov+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=RN9H2l18fXq0NWHfrv0hzET315yC2ZvbEmMhJ8dN7jc=;
-	b=Jd/i0nmNAzA+Ujq2V0dL6M4gdHuXq75qPYQbcl3rJQTrUEkaKPlHiWwejR8X2oVoDxDB
-	 68kiInHteLnn3QqLtbKY7TsgitI9uRzU5VlAY+fOMZILXV9QLuMUpm2ycY9QfrrNTD7k3
-	 uB4EwfROpXG5fNNNI0/OaQ4mlYlMFTDSF0h9rH8g7fLvRvra1z2KJZYDSIUbHEC8OFbGR
-	 Yg6QCsULHHOHq6I7vQ/gAfb64EEO58sPyxj2rMtcrSvyf1Z9GElJXJtvffYSIftHjIoYt
-	 EpA5PhpauFvFFnqhFJNLfB1i2tb3HA94XuXukkvlWI/LETIEziVPvEdvt+WD4mNAy9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mechasystems.com;
-	spf=pass smtp.mailfrom=mechasystems.com;
-	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=vqVNrMjz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797412464;
+	b=q3bEImVrWvuiFJGPggZ9Y5Nq+SmRyaOby/ybwUwC4kPG+bB7dLJTEQVbzlVKnaPQ52jD
+	 S2H79wZ4BsULVku0TaMiXSZsLRgbUgTJyMVs14UbREp3Fg5Me221Jh6EeuFE+eV/DNp/K
+	 csQze7HjgbZbekZR2lhI5c47qXDV33tYK5Zqfu6lFOB7Rq1drJFEfm9vGQbzwJPGiipn0
+	 iUv+/z6E+ggFHRpYct0RR10i0dbouFmQ2bH5u2R1BK16s2NpEhYZ05cgZuy+c6RFWyWAB
+	 jDQqIXOkTH6RFRLZFGv3mymiu2amtOCKC9xtW3fGtSrE4YrrPuBtxUbqm2AelestIIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412464;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6EOTrqlml2Wjj4OOZ5zaWvHwKn/1TM7dFHedmquSzaA=;
+	b=b0Zx8gwM1P61aiaP6R6rkelrbNxKjYtj7v7iMYVgko2JN+XfAXQXLglZhYi4zncc5lHA
+	 9iSicINg9+Vg3fYU1jiHlrKEyqhUvkdBM1/Nhu6/8B9j3uK1nkfpAQTIehb8ozWoG36Iq
+	 7uFWDcsg0parDwulq7AonhcVCfJtZRBdtdZBG8+O+a+0pEYeKjYEKKdnr0GzRbWHw3XII
+	 v5zenZzP0Y92TfQTUZWbFK0EG8sqHqtvXqP0EQsq0KWCBsETizvw8gkODSfwZSdzQlQy1
+	 qeAY1GZpPdG2lZVjUTTBB5H6RI/AT/gOBrxGKkESgKSL9S7CiSat9J3WYVBrY0Q+lvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuCaG0Lb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E825F606A324
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 09:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E825F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BADA606A320
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 09:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=vqVNrMjz
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1818397c88.1
-        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 01:09:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797412196; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B2Dh4h8BwoMZ6uZLRyt3oc51Z1C+EgRQExEapPGUAawB9odAECQB4G5+4lQ6xlUx6a
-         ayHSAq0pRWB0BTfbDKWOzDJdl2lswTp6+segU6QWpXJoa7GY1WJC+uf4Lrm9aczFtkMc
-         5Hs7C0TWCeoXShueROC9hwZkvPS8qDxZzEMXfoBhE3KF7aNaGBdRm13mEZz0kxPKiURA
-         yg98MMbURtk4svWZhrD1CqLNVogR5qH5+G3Sq0RGVFlDAZ2u32PVZ0F0jQaH8DzyX6n+
-         l/E9YaE82+ICBj10AK/saaMyaXGg9hqJwo0tJgaO0RiyZl0ciWnqCBdkH04MUR8MHtx+
-         RRbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=RN9H2l18fXq0NWHfrv0hzET315yC2ZvbEmMhJ8dN7jc=;
-        fh=U4hjJTbPfO0aDsrk/vvkt4YxBPMcffPXkRa/e5gPR8w=;
-        b=Gj0Qs/uFvwqzBcOfQ8O19W4pgI4nnOtb6ke4VtpZwOZMT0JdaGWiArYXnz3nxltnru
-         o//HqkOVYMvU1Lzs3Di/qUkHk7+VnPkTX1FzFfn+JOl/6R0inn648QHBNwnvYFLTxBNv
-         PLOBsnNcLoZ3COBnwfnjbBQIeQJj42xj8QizLMLgyZjelvNli/c1vQUTefUtEVsQFpm3
-         wRdtY7X10wfJQ0xtR6l2kTpMiWbNS7b1b9pNBxYycU3bV7DdeOPlRZAP2QMuU/AiD0/e
-         xRKKxGonJmf8q+Ajk80P29cY7VcXiqObpohTWyZ0cJ7xvYd/V8nMo7RHHgFyKv1FA9yO
-         /8LQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mechasystems.com; s=google; t=1797412196; x=1798016996; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RN9H2l18fXq0NWHfrv0hzET315yC2ZvbEmMhJ8dN7jc=;
-        b=vqVNrMjzRWK7ps/CO7+kEjAZZgElfFvinLadaOb05Xbmg+Z/lTrABY1XNg8H22Z7n/
-         M048UJiK+Dp2XvKRloKPZeKnZZjtqgjwbLY1D/a5X2ezg/hB+nDGwe9Ynd9AvPFKPsDs
-         Gnedt65w7JQyPojST0bfDCzcGU+ic5buSrTB0oWyXAlp0EZYW/06VtniL+e2o/RRThp9
-         ov53GLcJUIa6wMQuFgzDiz6J0KGL8LNbcivQwY1jx0JY+Wta6CuusO6jZ2Nxn75fs0qm
-         tZSxL+cilm2EdFpxyRAWbyMjpk6U78Kob7E+djRznEDayIhaYFdap0mDaMymcijyGchb
-         0dyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412196; x=1798016996;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RN9H2l18fXq0NWHfrv0hzET315yC2ZvbEmMhJ8dN7jc=;
-        b=lIzOZ1+gES9I14NXAJBGqWx71hvluCkusW5rPxYxLTq+y/FNV009PcnlXyScq2gsnQ
-         J7+iIM4ireIrOzK7G3h/4H1O3ER9g1sKxjdv+PMSNvdtHy39G5MSDfYJHPbDjFVFTBgU
-         VZa77DI1Srirdmha0WIvIGTD+Ee+Xisw8Rz5h7k3kx23a8k3mEc+gf85G/aK0e2o4AOl
-         dRHbl5cqNuY3S8ODsmLbx7bQwsxusIflSOhkSxORM6JFLpQgO8H6PEQtLREyuXao/rl+
-         Ckzm3JFWb1AA39UoWHlIFaQhTLvzx1a8pYmyuMQ1y9raTzJKkTb6y73yIQ6DFaI+acf/
-         aGgA==
-X-Forwarded-Encrypted: i=1; AL+hErHD6lsAOFNaNPuckZ1h9lgjQlpTLMWiCnJPDmXScnVcstEv77K0XB2PaEItNQg524wem75ch49NzEI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+IZUSULR+YOw/iYGrJ5otbvK8vBQtpAeQl1eOL/wIcu6pc+7T
-	v+a7dH4+NxLYSL2EHbJv9s3JTQ1+JnHh0zZSGkj0Wymko9Vmyd6f48GRH8WNP1d6tqHMj/rRyPp
-	kq//xkjHD5OtANh+M5e+vlbiLmUwHtl3ZBX/VHz8wbA==
-X-Gm-Gg: AZFdTZft8LOASoFnEyWWy+6KNe77U43k4iC4ZGGxYa5dole58eAJmm7TCA/VSNVly8J
-	ikScj/I8zM3vu7Wr5Knw/RcThm58eYqpygFutyeNhUzpYEaozR9OqAziz3dSwRyWdWAW0lrKK/h
-	e7V3/N44s1pKXsF+GQpgHTVPHpRCcSMqPIiKN6mc6vj4u+bF7KhaDuzvvF5J89iI9DJyCnHRdRB
-	j18Cdq8LkNZ4+x3KeJczRK4EdIaXO/Z0qtNyXk4Qk02mKc1OHuisZ7AXiy4DL47YU+qPUmfyPVL
-	QWjKlUkL0BE6+VZnNgN6WqgoyrEhydl5TWcjYPOkkuF6tPSVZYXPXRk35xFsYg/ZbFTts0LV5cx
-	M/SUrpxvXjCGBKXK5Mhu9iAhtCETLB44vaeONivNQ5wUAK+yhJGGR0Ax9Pt277t7D6GO0m/LjD6
-	QSDBU=
-X-Received: by 2002:a05:7022:7f0c:b0:1b7:7922:68b8 with SMTP id
- a92af1059eb24-1b858b7267cmr1869105c88.5.1797412195873; Wed, 16 Dec 2026
- 01:09:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuCaG0Lb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6E31F01565;
+	Wed, 16 Dec 2026 09:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797412464;
+	bh=6EOTrqlml2Wjj4OOZ5zaWvHwKn/1TM7dFHedmquSzaA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YuCaG0LbOV9b3F5+WgmwixnTOZtoZy2IhnoE1W8EmdSTXQOwxxhlbE3bLt5OL5AeU
+	 rpmsl3jgjFynVqXAISacc2ttSd8V3mBv6WVJxlAGyGv2b4jj+NEDNtQ7//DsE+d731
+	 oH7YVsRT1nH4GjYiMwDtM2N6U02yYwf5l9t7GwWdQWEsC1xihQid2jrJAMMfSEcPrZ
+	 fpBNDlpl8HWr0LPx+5rhg+NzRqbEC93fpWiagkZlft8Oq2WwMRItZ/NLcb9KJuaAU5
+	 nCb0ABWm1LIm7cgtMALe/j2Gvw3bSoTLihR7MD9h50UibZRPOm0qA0523vBjcAhFVJ
+	 tEn6/S5GD3+yQ==
+Message-ID: <sashiko-outbox-272632@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/7] USB: serial: add stop and start callbacks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Crescent Hsieh" <crescentcy.hsieh@moxa.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261216170013.11132-4-crescentcy.hsieh@moxa.com>
+References: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
+ <20261216170013.11132-4-crescentcy.hsieh@moxa.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,23 +60,116 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Advait Dhamorikar <advaitd@mechasystems.com>
-Date: Wed, 16 Dec 2026 14:39:43 +0530
-X-Gm-Features: Aa3M54qqD895d2JF-Kd5FJUHYHiqSMYrmd0UHA9hoIjVyhKivC7sVa44kWkcyAc
-Message-ID: <CAAPs2HQ+nqWL6a0htVK1qfFNhsdfTmPPrLW_zYRNANgaM6fBiw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] usb: dwc3: recover USB3 link after controller
- power loss
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	Fabio Estevam <festevam@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, imx@lists.linux.dev, 
-	jun.li@nxp.com, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, Sascha Hauer <s.hauer@pengutronix.de>
-Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 16 Dec 2026 09:14:23 +0000
 
-Tested on i.MX8MP (Mecha Comet, onboard GL3523 hub) on top of
-usb-testing. Without the series, the hub's SuperSpeed port stalled for
-~2.5 s on every resume. With it, the SuperSpeed port resets once and never
-disconnects. Kernel resume time goes from ~3 s to ~0.8 s.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] usb: serial: serial_stop() and serial_start() lack
+  disconnect/close guards
+- [Low] usb: serial: document atomic tty->flow.lock context for stop()
+  and start()
+--
 
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+commit e9913c634d07301cea9807f2c094c26a832ed41a
+Author: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+
+USB: serial: add stop and start callbacks
+
+This commit adds stop and start tty_operations callbacks to the USB serial
+core and forwards them to optional stop and start callbacks in struct
+usb_serial_driver.
+
+> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-ser=
+ial.c
+> index 4a19621f08ba2..73bb0cb0be6c4 100644
+> --- a/drivers/usb/serial/usb-serial.c
+> +++ b/drivers/usb/serial/usb-serial.c
+> @@ -429,6 +429,22 @@ static void serial_unthrottle(struct tty_struct *tty)
+>  		port->serial->type->unthrottle(tty);
+>  }
+> =20
+> +static void serial_stop(struct tty_struct *tty)
+> +{
+> +	struct usb_serial_port *port =3D tty->driver_data;
+> +
+> +	if (port->serial->type->stop)
+> +		port->serial->type->stop(tty);
+> +}
+> +
+> +static void serial_start(struct tty_struct *tty)
+> +{
+> +	struct usb_serial_port *port =3D tty->driver_data;
+> +
+> +	if (port->serial->type->start)
+> +		port->serial->type->start(tty);
+> +}
+> +
+>  static int serial_get_serial(struct tty_struct *tty, struct serial_struc=
+t *ss)
+>  {
+>  	struct usb_serial_port *port =3D tty->driver_data;
+
+[Severity: High]
+Can serial_stop() and serial_start() invoke subdriver callbacks after the
+port has been closed or disconnected, causing a use-after-free or NULL
+pointer dereference on port private data?
+
+During final close, tty_port_close() shuts down the port and clears
+port->tty before tty_release_struct() tears down the line discipline and
+cancels port->buf.work.  A concurrent flush_to_ldisc() worker handling
+IXON flow-control characters still sees an active line discipline.
+
+If usb_serial_disconnect() runs in that window, tty_port_tty_vhangup()
+sees port->tty =3D=3D NULL and skips tty_vhangup().  It then calls
+device_del(&port->dev), which runs port_remove() and
+device_unbind_cleanup() to free and clear port private data:
+
+CPU0 (close / disconnect)            CPU1 (flush_to_ldisc)
+tty_release() -> tty_port_close()
+  tty_port_shutdown()
+  tty_port_tty_set(port, NULL)
+                                     flush_to_ldisc()
+                                       ...
+                                       stop_tty() -> serial_stop()
+usb_serial_disconnect()
+  tty_port_tty_vhangup() /* no-op */
+  device_del(&port->dev)
+    port_remove()
+    device_unbind_cleanup()
+                                         type->stop(tty) <-- use-after-free
+
+Because serial_stop() and serial_start() run under tty->flow.lock with
+IRQs disabled, they cannot take disc_mutex or tport->mutex and need a
+non-sleeping guard synchronized with port shutdown and disconnect.
+
+[ ... ]
+
+> diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
+> index 5866f19d3c7b8..633bdde530c5f 100644
+> --- a/include/linux/usb/serial.h
+> +++ b/include/linux/usb/serial.h
+> @@ -285,6 +285,8 @@ struct usb_serial_driver {
+>  	bool (*tx_empty)(struct usb_serial_port *port);
+>  	void (*throttle)(struct tty_struct *tty);
+>  	void (*unthrottle)(struct tty_struct *tty);
+> +	void (*stop)(struct tty_struct *tty);
+> +	void (*start)(struct tty_struct *tty);
+>  	int  (*tiocmget)(struct tty_struct *tty);
+>  	int  (*tiocmset)(struct tty_struct *tty,
+>  			 unsigned int set, unsigned int clear);
+
+[Severity: Low]
+Should these callbacks document that they are called with tty->flow.lock
+held and IRQs disabled?
+
+The adjacent throttle and unthrottle callbacks run in sleepable context
+and routinely perform synchronous USB control transfers.  By contrast,
+stop and start are invoked from __stop_tty() and __start_tty() in atomic
+context and must not sleep.
+
+Other atomic callbacks in struct usb_serial_driver, such as write_ready
+and write_rollback, document their locking requirements with a comment.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216170013.1113=
+2-1-crescentcy.hsieh@moxa.com?part=3D3
