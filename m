@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440154;
-	b=EgLzysumNH88K4rJbk5rYWlNC/6mFUPSyOQFqIIm+qCYz899Us6MZ85J7EBP/bJ4uJa3
-	 6/tKr2G/PxqTujTSf30LVy4ZZYvgrt973LRCBYmfE2+9JoXd2BRq2g9bQNdkAbzKKnYo+
-	 NWRydbBZvuGZBRkXnUPbMy9FCU/Z6q3H9fc+H0i9tgYJyfkW5Mk8t6TX2nn3zF/9X8TS4
-	 bh2c2pvMP6jVBKtiYipVmx2uJWe+M8AbhisbTBsVzfyA0rxgFPvDrlaMqUGJcUpO7BJ+m
-	 YzzV5dD/LJDLzGnxBd8TP8eX8oV9uQFCYth9I1zHaN7wypOfUT0hRfvZCbjJQPdWy/g==
+	t=1797440163;
+	b=b4fPgl2ox8iNmaaNd02tepyDKj7HW6+IM+gv6wHl0h/OHKxPJ5uh3MxJLpyqSq70DDrW
+	 ZE1rk2uMgziwH+sXgsnHgcdNRKKE8Vh/frSZ5kmDuIoHY92rI1pVY34uKSPv4BtZi8sbO
+	 llVg2nXM71QjnSAFc1Ficrsk5fGttAJKNE4SMsMHbPsdet6yf1jeOnEq11hXpwOuVvLFZ
+	 /QWRRIXZG/1LTBXMWX9q1T4VXWZz58GkhkzBF/oBlry5Cmyq/Tet0QQsyQG4rwrqyTOS+
+	 k3itN8NAX2bBlt3/+vYXibPdrf98phwXds5IfJUnedeQXgB8doRt9dvDyZQfOPcbbkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
-	b=BlxZrt2CsJXA049PMeh827aQzogELfYCyGLWcXg0eLfPQ2ZGhfGA6rlTdoXy+GmXOCI1
-	 a1oTrEtKpa+yOyVGPhozd0oyPHzXM4jSyFvCXQ1aftXSPExHIHhej/NGZSKcBo8pL+EnT
-	 KjPdh+mfwU2dHmI34IUYqcz+w3OAHwZw8cixmRnjmDWWkD5OZQDfFXWSGzjzcwt8w3LY9
-	 Ye4b6erkVvM3xLYikwdPdZg4V4LYqy9ZDSMf0kaaMxhP7y3uGwbpKGepHnV/oUnjeAM1Q
-	 VbCdcQXnskMbL7WP0RhIlyXj5UlmaGA4quCS3ezWQw8jmJWyYir7gplq2OTe0w2vuvA==
+	bh=jOQlDB+obh2uDd/dZNWjEkv52g8DUiJu6bQhpvr1JKo=;
+	b=FUI6x6nwEy5DEKJ74cGOhdFZdPXtYQDs2DWUTVx/EnkxEzJB0EUaXFKb66HljGnzvG7r
+	 hMhYxp2Csc8mUp5J5+2uwTIl8f655DV8owzQ8KqY+3jgGsCmlekluL7+lOaRXsFK4TmsY
+	 5Sv41YMF4RxE7rcjUk4rxN6oUcsNvNj9UEcPZn7KREuskj+pSnqoJ8SMu9oq026u/CPMy
+	 51HVdrOCRoWRXHwtUNXuCHZsgvdlyIJZuHX17NEWmIrLpNM0kGhYdZSlS/wtuavKyufN8
+	 GwsE27aK3EEEToNW4AsEL9l7XDOx3Tcwacko4qw2+APiFxO0v8OowLQEDJ1O/QUDw2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVs1MHZ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaTjjQYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A523606A331;
-	Wed, 16 Dec 2026 16:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7802606A327;
+	Wed, 16 Dec 2026 16:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVs1MHZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C79B1F0156A;
-	Wed, 16 Dec 2026 16:55:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaTjjQYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F1A1F00936;
+	Wed, 16 Dec 2026 16:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440154;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
+	s=k20260515; t=1797440162;
+	bh=jOQlDB+obh2uDd/dZNWjEkv52g8DUiJu6bQhpvr1JKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NVs1MHZ1S9bfesNHw1tZte1QH6YEa/Dxsggm6ppYz1TSRvku2jUTZ6Yx7NDLa2eEr
-	 uE+D18PqK46zlOj0yHUIkIMSGZxNEx/wv4uuqnZQWyMKyA5j3QGpPHewSNVgMQmyCG
-	 lg9kk8Yi6xbUBgE6j2DLLhUbhK+9Co0Ei29jgeyZ1RZEnHWIIDtPavNhFqtLoFN9pK
-	 1fFyL0vnv0janar2at9wXa2fmJ8MMy+q6IMYXPPCklfzTxy45DODuueugxBV1bubVd
-	 nHe2NcxoTp/OO7qIXRAka5fS3I9SD1I/fUbx2A/+lkAsevEd5gdsib/oUTih6dheL/
-	 smObrfStUxc3g==
+	b=VaTjjQYDaaX3YB6x0bCUFG3yVcGdNT+jLNWZUOJaSG6CaZK37wKbk7JZhxeiiA8GA
+	 Q2hH2ViZ8jKSQvzAWnzn1vQnN8eoOv16bboPDsYqUIq4zUBsI3yAYHmCrCq2+NoUTQ
+	 Vsu1Cx1cLdpx79voABxgqAHLuYTIjmlcAvCM+FL0y2EJW/x1l0z8/hwmYGsEtfyvps
+	 aGCvd1T9gPoip/0k21pAa6ReSS0FrYjLf4zNT0kS2ZnFRudnAbO3xSP7K7j+jfGRQW
+	 /CRWqqhfnY8aW6fYQOCrL5R7q4qGkxwm2PRJd+ueW1bjHlahGrkJdWp08oInHIy977
+	 9LWr2bQKbnDQQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 01/19] wifi: mac80211_hwsim: lock device for manual driver binding
-Date: Wed, 16 Dec 2026 18:55:21 +0200
-Message-ID: <20261216-usb-fixes-v2-1-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 04/19] USB: serial: Register USB drivers with their owning module
+Date: Wed, 16 Dec 2026 18:55:24 +0200
+Message-ID: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,30 +97,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The documented API contract for device_bind_driver() requires the device
-lock. mac80211_hwsim uses it for a newly created class device with no bus,
-so no automatic driver-core path can bind the device concurrently and the
-missing lock was safe.
+The USB-serial core allocates each USB driver on behalf of its serial
+module, which deregisters and frees it during module exit. Registering
+through usb_register() instead identifies the USB-serial core as its
+owner, so a module reference does not retain the driver's allocation.
 
+Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+Keep the module name separate from the USB driver name so built-in drivers
+also link to the correct module.
+
+Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/serial/usb-serial.c | 6 ++++--
+ include/linux/usb/serial.h      | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index 49ec2948c68a..0ff5e97fcb91 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -5769,7 +5769,9 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
- 		goto failed_drvdata;
+diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+index 4a19621f08ba..8d5c98f37b70 100644
+--- a/drivers/usb/serial/usb-serial.c
++++ b/drivers/usb/serial/usb-serial.c
+@@ -1512,6 +1512,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+  * __usb_serial_register_drivers - register drivers for a usb-serial module
+  * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+  * @owner: owning module
++ * @mod_name: name of the module containing the serial drivers
+  * @name: name of the usb_driver for this set of @serial_drivers
+  * @id_table: list of all devices this @serial_drivers set binds to
+  *
+@@ -1519,7 +1520,8 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+  * creates a struct usb_driver with the name @name and id_table of @id_table.
+  */
+ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+-				  struct module *owner, const char *name,
++				  struct module *owner, const char *mod_name,
++				  const char *name,
+ 				  const struct usb_device_id *id_table)
+ {
+ 	int rc;
+@@ -1559,7 +1561,7 @@ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers
+ 		}
  	}
- 	data->dev->driver = &mac80211_hwsim_driver.driver;
-+	device_lock(data->dev);
- 	err = device_bind_driver(data->dev);
-+	device_unlock(data->dev);
- 	if (err != 0) {
- 		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",
- 		       err);
+ 
+-	rc = usb_register(udriver);
++	rc = usb_register_driver(udriver, owner, mod_name);
+ 	if (rc)
+ 		goto err_free_driver;
+ 
+diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
+index 5866f19d3c7b..85003b847794 100644
+--- a/include/linux/usb/serial.h
++++ b/include/linux/usb/serial.h
+@@ -321,9 +321,11 @@ struct usb_serial_driver {
+ 	container_of(d, struct usb_serial_driver, driver)
+ 
+ #define usb_serial_register_drivers(serial_drivers, name, id_table) \
+-	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, id_table)
++	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, \
++				      KBUILD_MODNAME, name, id_table)
+ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+-				  struct module *owner, const char *name,
++				  struct module *owner, const char *mod_name,
++				  const char *name,
+ 				  const struct usb_device_id *id_table);
+ void usb_serial_deregister_drivers(struct usb_serial_driver *const serial_drivers[]);
+ void usb_serial_port_softint(struct usb_serial_port *port);
 
 -- 
 2.56.1
