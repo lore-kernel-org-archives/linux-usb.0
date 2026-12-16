@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797447041;
-	b=pck5IWgpRdB/nHIia3p0R8+KqWodBjqG21ZRjdgQD627KHYJuRTECe0u4uM45areYJHy
-	 lWhCB2HRcUHP3syYO6TZFRk+HDwc/gokSj/dqYJZIlleMFuL+/FRefCMuAT+fHp193Kmy
-	 qATYJ1+qOQeHYdoun1/p/n9yoT1GWC293b62b8lFNRhYq1NMCjiSHeIdA09yP6LJNmlX2
-	 AevWWRiZJ3IU9kAgrLskdktOJpmHIFzgYSqYqHYa7ZgtLpYc9ShcghkWXKY5xqhp/0hDJ
-	 Qa0CBkIe7yECzofcDoJSOQKbFl+ddZ7HdlLdwrMnzPEtzrL9LbC1GAo63iKZgMSFuVQ==
+	b=iSELr7qqLBMmFsmWVLlHYDHoSs1vhoPkIU3k1SP8a3chdBvx/BiTAqQ7B2DlxB0atOcV
+	 VkwcHte6d17Y/kncJ0DKYe855nZDA/fpmDoL7KuPuquY0EwMyy0uzAfW0L6S9NxGA4lkq
+	 PDLjyYBU5t4YbHa/3kge2ioYMgoMbyR8b/Ccy3zJIE+1VyuHo/NgQ8iJdOGoHquzrMZ6q
+	 P6p2FZ/YJ7Bv0Ok9LSLw5qNMHxP3RR8v26xp9WKo0g0h9SwEcAqVp8pT5pjAhXnI5rAIJ
+	 V67i5TOe93CbFqT5OV0/9PeYm9+zC3vjmvR+jpsqYIbJf6P2t9/U01zjOZUvkcesxag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797447041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
-	b=YPsgnwiYIJtKEBA4vWtjomcAp6+ywu/JKFXsbVosrNhz2h7L+JxEdnnr0FaeDO9E7GrL
-	 8UFSNZ88ILl+xDYRXuoqhVN2X2qb7OYgV8+WqYtoA23OxWP2Qqm4+5UxFamqJw/kEepFp
-	 FQxWZ9ji6LgPkzlcIDCicV1P2Eo+ph6EkV6oZUD3ftSoDrO7M1pe6Pp+CUnzVB778h6u+
-	 fA7zVbixaS3kd1HAhfzm/JbCKiUU/OyVTjd8uX6lX4xlXdE35yZuLTD8G+z2O9MXC+Ala
-	 ph4c2/fR6t8/KHZ6mW6oX8ABYYO3t0a1d+7O1uJYondna76tuL6vwH/zfTPUdfFr4zw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Nbs5Ove7Mji0D6AOak0iuR909k20165RKUHyL2zXmUI=;
+	b=cL0QTkJ1lYEzdtyUSUbPQ8zoe2Z3PL33RmK8Bi97OUHCz2Vq5GBvsWZxFjRDqv9Np3Q+
+	 ZBA5UARW+EuiQyL3XAqkorGg61yp0aE2S8hocqEHoqklAphqah7DK8IIrr2pqClXbe8XC
+	 QKhL6yKg4x9/+K7AnPVbdF6WJbgZLD1Or92bx2zod3XhS6Y6Z9BrRUFvAAEYBBsMvMLY0
+	 /Km+SOIUMdyzg5Mi6M7naoaW7j3oyHt1lN9XGV74QEcLpH0vkMk8QcXBhE7koHYfNoLmf
+	 nW8DyB0AlYCqf4Or3jFm5XmaTdIKrPU7P+CGiyOif9BV/XC5BZwkbiXn0xne4CFdYGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNQhIuYn;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JK9E64vh;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09A1606A320
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 18:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D09A1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C013606A324
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 18:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C013606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNQhIuYn
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so5438310c88.1
-        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 10:50:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JK9E64vh
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3017335c88.1
+        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 10:50:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797447040; x=1798051840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
-        b=GNQhIuYnQ67XiiINfM5MB2vtCAPBmb8CP2i7y5tnU89cF+rfD3TaRZ9NjBbs3WVQ4Y
-         6EEeJ2Cf6nitolfL9zBCItEffod5eKgJ5NZnHIt37uqPFgJV4dD3QSqJrNjGYcezFmFA
-         68E3JVC1FnCQ3M2XzC4OpV/9mojTIs0uUuzLEYFam5aUEXrjjykD+TrF5ypbQwmjrWg3
-         HkY3E9x+zIuJJlRjkWts4P1+1RgzQCFDPogyBXCt0ZFHFakX4PsDZqqscfHiL4DSAa9X
-         DStte/8qFAQNhGFt2KT39uOX/AAVbYo1xWvbmUEkwucqKfSTnkfxuBZSE4biHPvfsTdq
-         6rgQ==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nbs5Ove7Mji0D6AOak0iuR909k20165RKUHyL2zXmUI=;
+        b=JK9E64vhjPePA8CSVXzxCBm+L+KhZ7DjpsoViYj3xmkT3AauqPQ6S71zjtiiceNILX
+         QZaRfMBmsjfzCjQS57O+JUMQjxi6ZdSfWtVmODyyV4RopVY1IUxzyxh/jEr9ZcXJj6Vu
+         +JWKP/8JmioIoeIDJREOKSd33QVnJZclMZV+w7NSWh2nlpGcW2wVh0h0D5q3DlvO4gu6
+         zaQKyykDHrpCN/Hxtk3ztGT8NXmRuJksxzSba4bTBz545B3NUXDNzOZ0rVGj9Y0WdRR7
+         msoccNZLZ/Tat9w0JeN80xWkNOF5xqL1BAD20RZbM3cKPU10IhP0LPfIR1Xh9ga99NQ+
+         lEBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797447040; x=1798051840;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
-        b=yvjgZK0BCncASURpq6NS1Gx3bGbxDCbEXO0V9CLuTouqsE+uDDdtje3IMmznWU9fk0
-         JkotpUNJ/2IxLFepyUfuBVxWjhXrjr5NyTI7wA8FrYfrmyeu84lvrlSfA57ZQY89H9B+
-         EcRekMW2p3L2pi9KP0nihbU+FGhq12Su3aIg85day3sk+e8kVXpXA2s1SEV1nh1VD3PP
-         LF4t0NSGPsGcpwwgu0EOgGNHPgme/f0i3k3yFG+7oJUskYG3w6JJfYkgQVR7i/ggv+zt
-         A0S+lJ2K0a8Oa21T4Nqafu/YXc1ysP0ztVLNKnL2eWFa0kgZygkVfTcnan5L5C4wq9rn
-         Xzsg==
-X-Forwarded-Encrypted: i=1; AL+hErF3QKnfcwTVXgZOj1jhCQEOKGnDejrLhnrDco4qOeADV4Y5qswu8hODvcry6tngZxvO8jSAAyNqLXw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmq7f7Ux7gQwnFwvcLgnoojWIDsmuyWgu2G8dhg03DvgQCeX3l
-	JuOSaAxlS3jLuvUqfIUP4sWfzg+cxIFxYbc8sltUN+EWePfTp+tiLZcQ
-X-Gm-Gg: AZFdTZcXYww5R1Ws8GknAasLdkaOS9mrlFawljun1LuALo4mnluTEsB72+BcbQ5dFLm
-	FOeS9rH6xqSNcHDJ6Y0hO031uezUdtmsojtW4YeAZewUTR/K8oE+NbTaw4mdnMZRq1hPhc+lUka
-	awBhKSzx6eNCBc0B8j1sQsF54q5AYPC2Cuch46gsvDMeh4P/zTCvDfzitUbRPc42epFuVEozWjB
-	Bscn97nSDEuakF7+AMvh8/LUKSTVdBe1I8Cc4nx16nUEB/KOyEuAHW4Q8BlMKW/56tHg2/HhQ3f
-	I3RioVzs4r/dbprPjH1TPE98mnTg9YOI7D6AApxy98F6RBcuTNhz2m1CHGEoPfU186cmeZsVlAJ
-	fIR5/eze9Jl1ArXuIaqaD+rzmeVcyFW2vMRP0UBUEasI0KV+XurR0huB0NUh+CkuIGgAOs5qNHD
-	bIGcp0zTEJmgbBDP8/5kNxFwzZkult8xiTdUriboP71cjgM8Aww57P/UMjF2yNHU2SsUXlcL7ed
-	tRJIdzIz3gKXeu7gIDn6IdA6+b+M1zUeLRkGVaQdPllR3RZF7YDMo9kPs4Z/ckv8Ps10eOkHkHu
-	bCAhm8OAQdWKn9DdYI1PGFEKopJVqaGFUucnuYpaPwLOcQwbg13ptiGdXf1fRhCeB/u+UBptbC3
-	L+5C+6Da6kJUMAxX3PNER17Hol02S4JdGDwOlAB0yCPN5jctZbxs=
-X-Received: by 2002:a05:7300:e78c:b0:386:a520:1029 with SMTP id 5a478bee46e88-38a575fa8ffmr4452974eec.9.1797447039734;
-        Wed, 16 Dec 2026 10:50:39 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nbs5Ove7Mji0D6AOak0iuR909k20165RKUHyL2zXmUI=;
+        b=hkfvk8m82geNMc6i5pfOBlwUtW+VPFLSzJ9RB+CvkJoOa8gsvlbjCVd9Ke1Ed3b8MT
+         kPz7CKgmY8P9vithewWciroXTCGDGqRjgJgwfUIgQZQjV4ypbzrEPGaiGme1KZhEt2yd
+         X4JiJ8YvWD39UlMYFYcj3HMAzeFZSxgNBYtMja7hHaaOBLbHpU8ph8SbBUU+1Flr5TSk
+         9Hb0VjvsKB40+cQmpAjL3yjp+f/yIw3ouWc6QAo+9Z1enMa61k+AIsHxEapWg3D9/x8v
+         Q1NelbzeLf1XIPnmSVt/knYbVlwb2jdMT3ZC1DfweJAMXe3asz+ifpCiGX1TBCowpw7f
+         DR0A==
+X-Forwarded-Encrypted: i=1; AL+hErGBFcpVQzLXelHF/0aDQvCDWuAFUSC/fJVqgyc0J34UM2hRoy742CmmjnkaBioAXDndbMoS+bkAbag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGarg01Y0gVDc05LkexdHKMs8A4xpoff+TZ1rchurqFvsksYmAe
+	ERRtUziGkO1B8KzcFglzyzWesy6iagYNRG7FO62u1a1RJ7dY2rfnqjJx
+X-Gm-Gg: AZFdTZcbQrSArc2xidfviCnoSQPcgslqM1QYwqdsQpcgTyY7SnTCwOEiMUaM71jQyTH
+	5os7NZHE/S/rwdqNNCXmKvP4US4JfghOySeIDDbtnyFVZVjFORqVl+pyCfWulnWgdMXSRe8szYo
+	0RAC5RI/qfnmCL5dKjn9UVG26gvFlAonijQyJY8WXwf2JONAS5EXqzMV8ywcsFNqLXhP7dfpbjL
+	FGHahWxE/T+IwI+zpQOE8xWqaGfhsRssVutGvPSdhoXqlfowq6HyX0QcCSds/3jYW34gB+Uqp57
+	fGXzTHPsJVGB4iIADEqcq/9Y4JJU8gI7Dx2QHdVQVNqaQBd6S2uc9CFypxqdP3lAm21mBVl3oL+
+	GEIQtPxwmRABfwOG32U/wmGM/maeoDcbEWXSRQFuLx+0fGf+k0GQ1ultHvvXhdPpp5HiNRoU2d2
+	FvQGHmlywWMNX2VPGIkmnGVo+8gVGH6x41zS6R/tjLGCIvpb6khhgAgD9G3oPahAnyQYkeV5v1a
+	7ar+lsDtE6+GJ8widmG8EPPO0GW1/18GfOfjC6f5MJ6j1ju3NWr/8FGE7SotKgsbeQE5SdD1eTX
+	VSIfsEsTvDXg0FxXu8Bd5c7W8u65OD63y9AuLYL6xQQedsX1lkSjUwmU+aoRK3U6bkAcPAliC5d
+	nIErwv3TevfRmpV22Ex8+7JwaBKGL65q+OykIJvivq+YqShD13eeX
+X-Received: by 2002:a05:693c:2d8a:b0:386:c724:cc68 with SMTP id 5a478bee46e88-38a574518acmr3809195eec.2.1797447040408;
+        Wed, 16 Dec 2026 10:50:40 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm8686567eec.19.2026.12.16.10.50.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:50:39 -0800 (PST)
+        Wed, 16 Dec 2026 10:50:40 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -85,11 +86,14 @@ Cc: linux-input@vger.kernel.org,
 	kernel@lists.opengamingcollective.org,
 	linux-usb@vger.kernel.org,
 	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com
-Subject: [PATCH v3 0/6] HID: hid-lenovo-go-s: suspend, resume and RGB LED fixes
-Date: Wed, 16 Dec 2026 10:50:30 -0800
-Message-ID: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
+	derekjohn.clark@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/6] HID: hid-lenovo-go-s: Stop and close device on probe failure
+Date: Wed, 16 Dec 2026 10:50:31 -0800
+Message-ID: <20261216185036.4054918-2-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
+References: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,76 +105,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver configures the gamepad by querying the MCU after probe and
-then registers the configuration attributes and the multicolor LED.
-Several paths around that setup and around power management leave the
-device half configured or still reachable after teardown, and the
-brightness callback can be reached from a context that must not sleep.
-This series closes those gaps and corrects the reply handling that costs
-a needless timeout. All six patches are fixes, each with a Fixes tag and
-a Cc stable line.
+If hid_gos_cfg_probe() fails, the HID device has already been started
+and opened. Probe failure does not trigger the driver's remove
+function, so the device is left open and running.
 
-  - Patch 1: Stop and close the device when the configuration probe
-    fails.
-  - Patch 2: Mark a reply as stray only when the wait expired or was
-    interrupted.
-  - Patch 3: Cancel the setup work on suspend rather than disable it, so
-    it can be queued again.
-  - Patch 4: Queue the setup work again on a resume that leaves the
-    interface unreset.
-  - Patch 5: Register the RGB LED callback as a blocking brightness op
-    and close its gate before the transport is stopped.
-  - Patch 6: Retry the MCU queries when setup fails, with a delay that
-    grows on each attempt.
+Close and stop the device on this error path.
 
-Derek J. Clark (6):
-  HID: hid-lenovo-go-s: Stop and close device on probe failure
-  HID: hid-lenovo-go-s: Mark an orphan reply only when the wait expired
-  HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
-  HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
-  HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
-  HID: hid-lenovo-go-s: Retry the device query when setup fails
-
- drivers/hid/hid-lenovo-go-s.c | 272 ++++++++++++++++++++++++++++--------------
- 1 file changed, 181 insertions(+), 91 deletions(-)
-
-
-base-commit: 52a657c482cab1c8054ed1ed5acdfe5f7200bda3
+Fixes: a23f3497bf208c59ad ("HID: hid-lenovo-go-s: Add Lenovo Legion Go S Series HID Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
-v3:
- - Initialize the default brightness and clear LED_UNREGISTERING before
-   registration so a re-registered LED does not stay dark.
- - Add the Fixes line for the move of attribute init after the device
-   query.
- - Compose and write the RGB profile under a driver-owned rgb_cfg_lock
-   instead of led_access.
- - Skip led_access in the callback because the LED core flushes the
-   blocking work while holding it.
- - Suspend and drain the queued brightness work through the core with
-   LED_CORE_SUSPENDRESUME. The LED now goes off at suspend and comes back
-   at resume, the core's own semantics.
- - Check the suspended gate under cfg_mutex so an in-flight write drains
-   before suspend returns.
- - Return -ETIMEDOUT when an ack times out and keep -EBUSY for the
-   suspended gate.
- - Flush the brightness work once more after the class device is
-   unregistered.
-v2:
- - Clear the driver data pointer when the configuration probe fails.
- - Report the interface as ready only when the probe succeeded.
- - Unregister the LED class device when devm_device_add_group() fails.
- - Check the configuration state once before queueing setup on resume.
- - Drop the schedule_delayed_work() check when queueing setup.
- - Gate every MCU write while suspended, not only brightness writes.
- - Drain queued LED work before the transport is stopped.
- - Unregister the LED class device before the transport is closed.
- - Guard the unregister and the suspend drain on the registered flag.
- - Hold led_access while an RGB profile is composed and written.
- - Clamp brightness above the maximum and publish the applied value.
- - Clear the suspended flag once on a resume that resets the device.
- - Clear the setup attempt count on resume.
-v1: https://lore.kernel.org/all/20261211005908.1162868-1-derekjohn.clark@gmail.com/
+ drivers/hid/hid-lenovo-go-s.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+index c922ed6ef83f..e77c55fb22dd 100644
+--- a/drivers/hid/hid-lenovo-go-s.c
++++ b/drivers/hid/hid-lenovo-go-s.c
+@@ -1749,11 +1749,16 @@ static int hid_gos_probe(struct hid_device *hdev,
+ 	}
+ 
+ 	ret = hid_gos_cfg_probe(hdev, id);
+-	if (ret)
++	if (ret) {
+ 		dev_err_probe(&hdev->dev, ret, "Failed to start configuration interface");
++		hid_hw_close(hdev);
++		hid_hw_stop(hdev);
++		hid_set_drvdata(hdev, NULL);
++		return ret;
++	}
+ 
+ 	dev_dbg(&hdev->dev, "Started interface %x as Go S configuration interface\n", ep);
+-	return ret;
++	return 0;
+ }
+ 
+ static void hid_gos_remove(struct hid_device *hdev)
 -- 
 2.56.1
 
