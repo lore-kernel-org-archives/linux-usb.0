@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391027;
-	b=snX76r+yXYe1qZTZJSpnbTG8MKlP1D+E4FaXaM3iVKB2zEYtgHba27tiBl4K9d5pidit
-	 OHjXzi2Idlg9yMQ8A6XwwQfx/565mhimSYTOeU+C3VYaxP5aa+r2om7jnDuoe0etBelPn
-	 ua/j0N3w7LK5MwRIxUB6X5ayKlkIEfHlOmarg9Slo8plpjMCZ6xt9cxzY6oFGjVGrAWWA
-	 9PXhScSY8Ousd89/t7BfNlGa7yq0bqD68+tNpjWJfZCNmyBO+VcFNt/QXG9lj7tb8EZS1
-	 +JLLc6CQlMuJXol6FZwtGyGHy4c4bBFRfOz1PXAfLJdpBAkCW6WTLLgtpzTh3H0NVSg==
+	t=1797391029;
+	b=weAryE73weJVvUVSwLDojggXW7r09NV18ggytapuII+fSaTVPpEF21OgAUA481PQCD6+
+	 Vlgg4+4y4yrq3E6KiOrFYwB6rVJciEVGmsbhD53pf4MgZvMduRXY94WUcX37ddNKzL2SP
+	 +mDb/YwAOjQunpECha8+N0A5rQNdRpiXRxfjTvXlco88zO85hGFX2jPckPTQZ70V1lWzv
+	 VhcHsrG7IOjx6283gE+DrAtsHMrfLyQJpQqOxV0aIZ+4DDQSE28Zgjk0viofUiqcggLeA
+	 6sHG3WVU3c4jUQFTBfPKO29ow747iIUpFPVfTr3D7AYKgDaXD73sgMz5q9sDYM1ciDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391029;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-MAIL;
-	bh=3Aj2oHgvCZCX8BFbpSONpM/4ZRkNVaUsydFoZlBJh64=;
-	b=w4qOFAZV2ZMH5Q9grsuhV3NLfUUVbSDZvTpX63ItW+XXn/tSenMTt11cdp8NXuQFftSo
-	 +DZSYJ8tFTvDYInT8A4fw/iwMi9qAgxifCLmUQfbweXRHrWD99p0JMnMEHl6MR0RtogEW
-	 KB7/5b/UksAulXFIi0uK6j0rJEs/o4fMBQvAZqDOx3JoerHjfNAKPhETROEADay0URPVv
-	 q6EqNQskvqfX7XRI22JxrYcWEKHM3LpFO8WwaotBZgrljvNL6hN8DU+y011/j0YG9+JPs
-	 CMQXVPpoz+Z7HqH1ar/WrmhqqB6j8OohvFuFQCufryjx1nuPFYQp5J5v9N1K64EiV4Q==
+	 Received:Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-MAIL;
+	bh=F9oOHActAajxOySkZMgBlfld+pw4GYkaLDbW+VukxXo=;
+	b=V1WKuutpwZhMT4IDQsh8jBbaBY4afXfRA7uQPFho5pJoC3a4fXdaNfJn6SDaJT3sDydX
+	 0SBNkKHqtYJVos6AT4V/dpyx3MgbhavB1w12B2RxY6L/yVt8OD6XxXUqOweCsufKySjrv
+	 8+1KOu8u3Q5CIi/B1u539Lbl/BhGZyMk9gvjdTRXcHVIBbrPgflZ+AWTq3GJVQWuenYZB
+	 YLnKNcD1Hqa7d4jsRZZD61+Pw/hQKJ3ltwsu+FQR7xXEEGWTNfIaga42NV87JNQWYSOuK
+	 7/mko8BYbX4cWX25JU6nF7dLGFLOsxhChf+a10JsR3Tr679f9jWZJSKVY18mAmyV+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ite.com.tw;
 	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=EaS0CM5Y;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=Her8lgll;
 	arc=none smtp.remote-ip=219.87.157.213
 Received: from ironport.ite.com.tw (unknown [219.87.157.213])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E97B606A329;
-	Wed, 16 Dec 2026 03:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E97B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E83606A33A;
+	Wed, 16 Dec 2026 03:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38E83606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=EaS0CM5Y
+	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=Her8lgll
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=ite.com.tw; s=dkim;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=3Aj2oHgvCZCX8BFbpSONpM/4ZRkNVaUsydFoZlBJh64=;
-  b=EaS0CM5Ym06ud+6AgXK5+KzfZcUBSpFwCKSUIdclVtb63YCwIsp2aB6r
-   prF17gt8DenypeUOIve/NGidrVgVD/O3AN8Svfu+yyk8+lbFQVqEuZ+YJ
-   gWiP2seXUDKDLIqa7u26PdVhhA6g/QDzua10zJPuhBSTkRhqZyYrLPGtf
-   EGiAtQpEpI4DkAyW3Wh8lNQj9Yu0bOwGF8HuxN/Z0gVTDkZcnpqy3xTO2
-   PUe06/4gjcSBjsS13oapFSTQNF6P3jJ/IEO+m4Qe72TYtlLW7GWVMLEOA
-   pPO1l7Hc4kIuswnJlX0QWsn47EWXZq/GNAcSVd7UgtMB8QsYSsRPDLkDB
-   A==;
-X-CSE-ConnectionGUID: DE+kkzxoS9mZi45m0ETvHA==
-X-CSE-MsgGUID: knmGizKqRNygCmoSTkfX+w==
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=F9oOHActAajxOySkZMgBlfld+pw4GYkaLDbW+VukxXo=;
+  b=Her8lglliCQzLBBwBWrtKHzv9u1zcGX3FWEhLI9KouZD4LaVh2GD6qeV
+   MntTvQgeRtW5NNDqB09FvEUnKlQ8loXkA0vlWQyqT6ZsYjjS4/SAHjNDF
+   pGaP/oyL6If382llGVrwWqrwiW7A61w8PXypqlGNYtU6xDLXD8XiAt6oN
+   P9GlU5Vu2rg7nx+WegndLUpFe6SY0AsHoItR0sO8M3bpHzHlgP0ESlQf7
+   VUY5XHizN++pCMl7x956BoDWCgJm1Lumb0M3AnVk5S07w31mtsFsfKOkm
+   czrURw5e2q8MKGPDKQrIgE/a2qKcYGdCqK+VDBIhRYrrBcb2ezi2KQ8lX
+   Q==;
+X-CSE-ConnectionGUID: 2vlfKoQuToipZ5qHJ1IK4Q==
+X-CSE-MsgGUID: MNkFtZb7TC26n9qmDq8RgQ==
 Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 16 Dec 2026 11:16:56 +0800
+  by ironport.ite.com.tw with ESMTP; 16 Dec 2026 11:16:57 +0800
 Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
-	by mse.ite.com.tw with ESMTP id 6BG3Gqne011696;
-	Wed, 16 Dec 2026 11:16:52 +0800 (+08)
+	by mse.ite.com.tw with ESMTP id 6BG3GrBD011697;
+	Wed, 16 Dec 2026 11:16:53 +0800 (+08)
 	(envelope-from ite_pd@ite.com.tw)
 Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
-	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 3E1492F13;
+	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 38DC72F11;
 	Wed, 16 Dec 2026 11:16:52 +0800 (CST)
 From: Amber Kao <ite_pd@ite.com.tw>
-Date: Wed, 16 Dec 2026 11:17:41 +0800
-Subject: [PATCH v5 2/2] usb: typec: ucsi: itepd: Update descriptions for
- IT885x and IT527x series
+Subject: [PATCH v5 0/2] usb: typec: ucsi: Add IT527x/IT885x series support
+Date: Wed, 16 Dec 2026 11:17:39 +0800
+Message-Id: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -71,9 +71,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-ucsi-itepd-it527x-v5-2-e6f5b04d4556@ite.com.tw>
-References: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
-In-Reply-To: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NwW7CMAwG4FdBOS8odhLccuI90A5O6o5MGkVN6
+ ZhQ330pSIiJahdLv/z781Vl6ZNktV1dVS9jyqk7luDfVioe+PghOjUlKzS4MTWAPsecdBrk1JT
+ pkS7ah4p4A0wQgip3p17adLmZ+/d7zufwKXGYoblxSHno+p/b0xHm3n/+CNpocLEyDrgN3u7Ke
+ h27r/XwreYHIz4T1RKBhaCATe0sxUj4QtgnAt0SYQvBZGtkNhW1/oVwDwLQLBKuEIbZiaCNVJs
+ /xDRNv6V7ayCOAQAA
+X-Change-ID: 20260911-ucsi-itepd-it527x-5b87a61a71bb
 To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
         Yaode Fang <Yaode.Fang@ite.com.tw>,
         Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -82,60 +85,87 @@ To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
         Conor Dooley <conor+dt@kernel.org>,
         Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
+        linux-kernel@vger.kernel.org,
+        Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.15.2
-X-MAIL:mse.ite.com.tw 6BG3Gqne011696
+X-MAIL:mse.ite.com.tw 6BG3GrBD011697
 
-From: Amber Kao <amber.kao@ite.com.tw>
+This series extends the itepd UCSI driver with support for more ITE
+Type-C PD controllers.
 
 The IT527x series and the IT8855, IT8856 and IT8857 run the same UCSI
-firmware codebase as the IT8851 and are handled by this driver through
-the "ite,it8851" fallback compatible. Update the Kconfig prompt, help
-text and module description to cover the IT885x and IT527x series.
+firmware codebase as the IT8851 and are software compatible with it, so
+they are described as fallbacks to "ite,it8851". The IT8853, IT8856,
+IT8857, IT5272 and IT5274 drive two Type-C connectors, the other
+variants drive one.
+
+This series applies on top of usb-testing, after commit c17a6730ae5a
+("usb: typec: ucsi: itepd: Add DisplayPort alternate mode support").
 
 Signed-off-by: Amber Kao <amber.kao@ite.com.tw>
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 ---
- drivers/usb/typec/ucsi/Kconfig      | 8 ++++----
- drivers/usb/typec/ucsi/ucsi_itepd.c | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Changes in v5:
+- Dropped the maintainer and module author patches.
+- Use amber.kao@ite.com.tw as author address.
+- Link to v4: https://patch.msgid.link/20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw
 
-diff --git a/drivers/usb/typec/ucsi/Kconfig b/drivers/usb/typec/ucsi/Kconfig
-index 7c42f59a07ca..e116d2b137e1 100644
---- a/drivers/usb/typec/ucsi/Kconfig
-+++ b/drivers/usb/typec/ucsi/Kconfig
-@@ -105,15 +105,15 @@ config UCSI_HUAWEI_GAOKUN
- 	  called ucsi_huawei_gaokun.
- 
- config UCSI_ITEPD
--	tristate "UCSI Interface Driver for ITE IT8851/IT8853"
-+	tristate "UCSI Interface Driver for ITE IT885x and IT527x series"
- 	depends on I2C
- 	depends on DRM || !DRM
- 	select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE && OF
- 	help
- 	  This driver enables UCSI support on platforms that expose an
--	  ITE IT8851/IT8853 Type-C Power Delivery controller over an I2C
--	  interface.  It also supports DisplayPort alternate mode, including
--	  HPD notification through the DRM bridge.
-+	  ITE IT885x or IT527x series Type-C Power Delivery controller
-+	  over an I2C interface.  It also supports DisplayPort alternate
-+	  mode, including HPD notification through the DRM bridge.
- 
- 	  To compile the driver as a module, choose M here: the module
- 	  will be called ucsi_itepd.
-diff --git a/drivers/usb/typec/ucsi/ucsi_itepd.c b/drivers/usb/typec/ucsi/ucsi_itepd.c
-index 9778d1fb156d..d3938e7c3cbd 100644
---- a/drivers/usb/typec/ucsi/ucsi_itepd.c
-+++ b/drivers/usb/typec/ucsi/ucsi_itepd.c
-@@ -763,5 +763,5 @@ static struct i2c_driver itepd_driver = {
- module_i2c_driver(itepd_driver);
- 
- MODULE_AUTHOR("Jeson Yang <jeson.yang@ite.com.tw>");
--MODULE_DESCRIPTION("UCSI driver for ITE IT8851 and IT8853 Type-C PD controllers");
-+MODULE_DESCRIPTION("UCSI driver for ITE IT885x/IT527x Type-C PD controllers");
- MODULE_LICENSE("GPL");
+Changes in v4:
+- Rebased onto usb-testing, on top of commit c17a6730ae5a.
+- 1/4: picked up Rob's Reviewed-by from v2 (same diff minus the example
+  changes).
+- 2/4: keep the DisplayPort sentence in the Kconfig help text.
+- 3/4, 4/4: new, add Amber Kao as binding maintainer and module author.
+- Link to v3: https://patch.msgid.link/20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw
 
--- 
-2.53.0
+Changes in v3:
+- Drop DisplayPort alternate mode support, it will be sent separately.
+- Move the Kconfig and MODULE_DESCRIPTION updates into a separate
+  patch (Heikki).
+- dt-bindings: restore the maintainers entry and drop the unrelated
+  example changes
+- Link to v2: https://patch.msgid.link/20260918-ucsi-itepd-it527x-v2-0-7b2d9437cc72@ite.com.tw
+
+Changes in v2:
+- dt-bindings: drop the second example, it only differs by the
+  compatible string.
+- dt-bindings: express the IT527x series, IT8853 and IT885[5-7] as
+  fallbacks to "ite,it8851"; all parts run the same UCSI firmware
+  codebase, so the driver needs no per-part handling.
+- dt-bindings: add IT8855, IT8856 and IT8857.
+- dt-bindings: move the variant description out of the 'compatible'
+  property and shorten it.
+- dt-bindings: fix indentation in the existing example.
+- driver: drop the "ite,it5271" of_device_id entry, now covered by the
+  fallback.
+- driver: update MODULE_DESCRIPTION and the Kconfig prompt to cover the
+  IT885x and IT527x series.
+- Link to v1: https://patch.msgid.link/20260911-ucsi-itepd-it527x-v1-0-14c8041afb53@ite.com.tw
+
+To: Amber Kao <amber.kao@ite.com.tw>
+To: Jeson Yang <jeson.yang@ite.com.tw>
+To: Yaode Fang <Yaode.Fang@ite.com.tw>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Amber Kao (2):
+      dt-bindings: usb: ite,it8851: Add IT527x and IT885x series support
+      usb: typec: ucsi: itepd: Update descriptions for IT885x and IT527x series
+
+ .../devicetree/bindings/usb/ite,it8851.yaml        | 33 +++++++++++++++++-----
+ drivers/usb/typec/ucsi/Kconfig                     |  8 +++---
+ drivers/usb/typec/ucsi/ucsi_itepd.c                |  2 +-
+ 3 files changed, 31 insertions(+), 12 deletions(-)
+---
+base-commit: 07c25043b233834ee0c407f41875161f4fea1bb6
+change-id: 20260911-ucsi-itepd-it527x-5b87a61a71bb
+
+Best regards,
+--  
+Amber Kao <amber.kao@ite.com.tw>
 
