@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415705;
-	b=l3A0s1yAUwPa29vaAXzlgcMsAeEOpCcgWPOsajMFdorBdnrwdp194ewukcVW8sCdaGbP
-	 VnVqW3d+0u6+ahuYR/QcFBM74kbPDe3qqFNGEaVa+uSXQsPnk/E+BBMMJRlkscgX37O3G
-	 Qd3BR1ANFkF1ms5gPEy1N+qrW7XVypMsLKxtWPhI0kohuK7n9d8lGpbZZxKulrOadpj1i
-	 sxwmDYAmkp8SLArHVdTlL862P4AFteiV2b0LypeQc2Ud0c8/hPjAvFNHSTArwZWr91pSg
-	 IE0rTIjo9xPPz3kIea91u6BMUD+7ownhnDiks+Bc4hbftK+Hqby20rYpSenfzl8RFPw==
+	t=1797416530;
+	b=wscc1Ry29rgZOYv2TlDMX0DFg/pOIr7/I3naWHbKoTLJ5QyHr74bGBF/KydfU3kGUh5T
+	 wXRn6jwwvzEaej7riybtOcw/h1EXUpfWgME7R+69gMCebOq5ItxQK0HOSAIhJadkoE9qR
+	 80P4J4IKw8TukP/s2pDQ5EkFql9/Q8NVRHIwpnOBLClMJ54vyXeqxCwKJSNQYAn1L/TTU
+	 kA75xfeG/R40SFvR6391ndZuELUU9Aur6o2eL01ZiBuUozBE99hLhGDfkEM/wiQmfTber
+	 ToJY0TvaeqkTJso43vEOlvZAn0NxwTL5OUMKUWaJR1CfIyIl6ucnTv2iMtnFTaw6l7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415705;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VAxclfN6robvWJL10osd52DlS1PkOt6ndPTNl+08gUk=;
-	b=kEb7TbfEPAbhfffvcgQhWL7Cu5a8M0p1D1pJeKQLJvUC+Wsu+3BpWm+NT8yKyGN/OubK
-	 LEYXCBqpkXx9NxqEtTAPjxCLbximmKHo52UIbDYCIc4D/FKbvwJoaXE9VTStNnO2nej8x
-	 asJAiSSnb5Ucg+UFmQ1w15Ia0o2UHEm17N4bLNeMTBxBX1xiAudcTg1tBty5D8+GyMz7L
-	 NHLdXM5p8VUrcnGOalYAg8vsq5a96OtMkiqJeo8HRuqwAjF3cO9Ada9GGloZ5vvSRUuVs
-	 EyDtlEmMo4I3C9CHmBpJ0PHijOzu8tnixMdn6KfBfgsM3h8v9CGWLLtg042BzVSQg+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416530;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rchMQDPcO4ZPM3s3WuVVm1cvK5jYFy/xgtkbGEycm/M=;
+	b=k4peBCfVjkANIiIK7XvhfcnbprUAmTsy5HFHK4LK4KkMtCjWyu2AYZayCXzRypiGoDn9
+	 cdRYN3KQfAMNgcYh+GeJ38dUCjH+sfFG5th+xuSen8APXWR6JlvvbS9MUQfnKVub297E1
+	 LKEZJtaZH8CIUREjW2Kmoq8jbXlXfFEGJ4QWIo8EM2BvFWWJKdgqB5+rc/EToT/yR2NX4
+	 hdhx/i5p9Rgsfb8/PchnttPpVpFQKnVkvGKECQmIyflYTC5OF8jfjF05Q5Pv30TA/dONn
+	 9IwXn57apKb98VQ6Kf1vPChL6ja80qt06ygqxSk3pIpPbQSiu6yvVSve7I5OVsYH8BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B4A606A31F;
-	Wed, 16 Dec 2026 10:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B4A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9072A606A31F;
+	Wed, 16 Dec 2026 10:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9072A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797415704; x=1828951704;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Hnq+rNedGvEGhV6DIAdRlr6VR7s6cP6pFu5u9Ak6v54=;
-  b=ioVI3fde0J2+xBgWd4tkPcvijVikiEgmj0fFJfEw5DwixREBDKqARiYd
-   KY7GDXoljcztzky22/3forKI1f8ja+6QmNPHi2CBgeG5fDsF9g7I0Ibrx
-   +pNAA9eHgBsKsbKCXgiTNL5lDXlrhHWI+6swroF6/RFCCDNGYN0GRuaJh
-   oo4kwF9YUGGuuORZH2QaD8mClvAozG5sEY0jTdw4h4t9mox+chTS6tsj0
-   tL8NK4DRhJEKoYO1vg2fhh94eVHXDco99ikRUgCGKEvsrCbIEwXEv8n7V
-   ggjdVaCP0UGREhpyoyIMkCuhmA3iK66Il9ibelrP6GJdeDB+JCdv7LNjQ
-   A==;
-X-CSE-ConnectionGUID: kn6MObpITJOXo0U7PqMdqQ==
-X-CSE-MsgGUID: bVBl+0lbTxiw4Z8KrscuyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="152243"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="152243"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:08:24 -0800
-X-CSE-ConnectionGUID: ZM9WpxUITMi9+FA8zLLTow==
-X-CSE-MsgGUID: S/29DktFT0ixXJa0ys8STg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19029430"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 02:08:23 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id ECB2299; Wed, 16 Dec 2026 11:08:21 +0100 (CET)
-Date: Wed, 16 Dec 2026 11:08:21 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Biju Das <biju.das@bp.renesas.com>, linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] usb: typec: hd3ss3220: Use the interrupt trigger
- from firmware
-Message-ID: <ayJjFcP1ZcftM1nj@black.igk.intel.com>
-References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
- <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=rchMQDPcO4ZPM3s3WuVVm
+	1cvK5jYFy/xgtkbGEycm/M=; b=U3praqF2qd8xm5p0qX6A0X2tBdye/bDj82QWe
+	YwJU7Yvqkw75BtLuVURFVrFX31u14q6tZ1gFVkJWtgi9wJk5K2N6wb3AKRt7tQw0
+	p/RAMzM05zuYvdWzElWZPAClI0TWT1hlkAIQWKKgtkF0IL8yo1xGpX07vNfYv4jp
+	Cq6Giw=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgB3AEVFZiJru_BsAQ--.174S2;
+	Wed, 16 Dec 2026 18:21:57 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one HS data bus
+Date: Wed, 16 Dec 2026 18:21:57 +0800
+Message-ID: <179741651757.1960954.16349034616052317199@mail.ustc.edu.cn>
+In-Reply-To: <ayHJ_BFwMt5vPJWV@vbox>
+References: <20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <ayHJ_BFwMt5vPJWV@vbox>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,57 +66,65 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
+X-CM-TRANSID:3pYKCgB3AEVFZiJru_BsAQ--.174S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WF43uw4UuF47Zry7try8uFg_yoW8tw1kpF
+	yj9rW5Kr4kAws2vw1xJ3WFqr15X3ZxAFW3JrWxtrW7C3W5Cw48XrWIgrsI9FW5Wrn3Za4Y
+	kF92gr98uFy7ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
+	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	6WlJUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wBDsB
 
-On Mon, Dec 14, 2026 at 03:33:02PM +0400, Alexey Charkov wrote:
-> The HD3SS3220 holds INT_N low until software clears INTERRUPT_STATUS, and
-> seven of the eight device trees that wire up its interrupt describe it as
-> level-low, but the driver requests a falling edge regardless.
-> 
-> Behind a PCAL6416A I/O expander, an event that comes shortly after the
-> handler has cleared the previous one gets lost: INT_N rises at the clear
-> and falls again before the expander next reads its inputs, and the
-> expander reports both changes as one interrupt carrying the latched
-> rise. Nothing clears the new event, so INT_N stays low, and the port
-> misses that attach or detach, and every later one, until something else
-> makes the expander read its inputs again. On a Flipper One with a
-> partner switching its Rd on and off, this happened 9 times in 2800 attach
-> and detach cycles, and never with the trigger from the device tree.
-> 
-> Request the interrupt without a trigger type, so that the one from
-> firmware applies. lemans-evk, the one that asks for a falling edge,
-> keeps it.
-> 
-> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> 1) dwc3 should not handle the receptacle mux. This should be done by a
+> separate driver for the mux and the 2 connectors.
 
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+drivers/usb/roles/usb-hs-mux.c adds the mux and both connector role switches
+(0003/0003, commit 4eeda2fc9); drivers/usb/dwc3/core.c, core.h, drd.c and
+debugfs.c are unchanged against usb-testing.  Changed: 327 lines in one new driver.
 
-> ---
->  drivers/usb/typec/hd3ss3220.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
-> index bdd4eaeca753..f8204b4a9c0b 100644
-> --- a/drivers/usb/typec/hd3ss3220.c
-> +++ b/drivers/usb/typec/hd3ss3220.c
-> @@ -530,8 +530,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
->  
->  	if (client->irq > 0) {
->  		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
-> -					hd3ss3220_irq_handler,
-> -					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-> +					hd3ss3220_irq_handler, IRQF_ONESHOT,
->  					"hd3ss3220", &client->dev);
->  		if (ret)
->  			goto err_unreg_port;
-> 
-> -- 
-> 2.56.1
-> 
+> 2) The mux should be in its own node, not part of dwc3.
 
--- 
-heikki
+usb-hs-mux.yaml binding (0001/0003, commit f96cab2f9) describes standalone
+usb_hs_mux (gpio-mux) and usb_hs_conn_mux (usb-hs-mux) nodes with port@0/1 endpoints, outside the controller node.
+
+> 3) Why reinitialize the controller when only the port changes and the
+> role stays the same?
+
+v18 does not reinitialize it: usb-hs-mux.c calls usb_role_switch_set_role(ctrl_sw, selected_role),
+which goes through dwc3_set_role() and returns at the same-role check in core.c:221.
+Hardware probes: usb_hs_mux_set_role, usb_role_switch_set_role, dwc3_set_role, __dwc3_set_mode,
+mux_control_deselect/select, dwc3_gadget_exit/init, dwc3_host_exit/init, dwc3_set_prtcap,
+dwc3_core_soft_reset, dwc3_event_buffers_*; two swaps hit mux deselect/select and role-switch,
+while gadget_exit/init, host_exit/init, set_prtcap, core_soft_reset, event_buffers_* had 0 hits.
+
+> 4) Switching between the 2 ports was never tested. Please don't submit
+> untested patches, especially ones this involved.
+
+Both directions tested on hardware, boot_id unchanged:
+18:03:40 long baseline gpio29 out low, port0-partner=1, udc configured,
+high-speed; 18:06:25 unplug long; 18:06:27 plug short, port1-partner=1;
+18:06:28 gpio29 out high, udc configured, high-speed; 18:06:46 unplug
+short; 18:06:48 back long, gpio29 out low, port0-partner=1, udc configured,
+high-speed.  dmesg: no usb-hs-mux/role-switch errors, panic, oops, suspend.
+
+> Also, please rebase on Greg's usb-testing.
+
+Patches on usb-testing ed33571be2468; commits f96cab2f9, 42deca406, 4eeda2fc9.
+
+> Please don't post an LLM wall of text. Much of this can be trimmed to make
+> it easier to read.
+
+The v18 cover carries only the series shape and what changed since v17.
+
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
