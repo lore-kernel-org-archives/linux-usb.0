@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436278;
-	b=TXBmv1i71VD9nMi9lV0cYIxQNQnHgDz0D40ltKr5UJh1L/dMU9khiU1Vh0gtVaypZqmi
-	 zvL19krKGO0KffxRkZd1qoYomszpiHbFuTA9T7inSpRvp3TQk8iBaoJE02q4CHl3uHFjg
-	 +8qp3zJPSyR0cLgmdSJHevFUHrSA9WkZHlL5i5VhkXEQaQp3vKJ/vOZsLF4bMYssl4MeJ
-	 dY2KccM052KPmqZLY635q9BEVvfK7dTQesfdp7qk4TtbM2U81yLffrZ46mj7rhVlGTp1W
-	 toa8sCVWdeXhDhi/PWMAx94ycFgPP27VgB8GkZIFgGke0Jfv+lPj9jg1RP/c7KvxQ7g==
+	t=1797436326;
+	b=nGYh9g23R1dLMtLMaxsgOHEcQKeyUm5naC3IhoA6lo+3EB76W3IKrc1IhLOBTblSvxdq
+	 KW/k/tzSROGMkpaRdmndVxBOYZ7aHtCvtezjv4eKoib+XGd+dNvguqCw7eAgp2LKyBOQj
+	 ClbcO4mb2t6C25CPqtkPbGIqJN8BR5o5GKfNVuLroIaqiEPIRoCc5tH+sBfMe7gQIuSzN
+	 b0m6DCzBwKFomNAgL/Hlv7/gCaPbu6TKkeUU2c1wBAEmbxofeAUePQNcALrKPKBp4FFfp
+	 z1+EExSen5/mOqBoRXSNLE4/fosjjpG6Mo6eR7PE0LyQEGsGqMTg4PRxVMlSgCUu3og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436326;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J4fRXfE86dwfI3kHK0kiEpDO6PkSEp4QHrzyphMCPYM=;
-	b=zUAydRAkz9ZHbUbc8jyvL2VQ6HzkJLR7jyXA4iJbpBc/ND/PRL8Evc0F0RlZoQe6I96v
-	 Q/dh/LHNs1MAw7m5mNydS2Fzui+5MZPePVf3jQm3Wy7jNIgqvoZV8yaWjumO8QFhFDIXA
-	 5w8WIxa/1HOtH+AcXLJUi1yPP67CrVrqzSDGYlhiBN9ZhU/zHHwf32ZmCUbjYVBnAMqcF
-	 aMLFsROD5IC5ZtQbCYv/f5VUXquzCTqjIL0HeDFd5yXAO8jfgMeikyhb8NiRf5yM7Mdws
-	 5VfM25f75qgjJ6xOODST8X2wRgNua+RhQrziht/B89dLC2/p0OEgQykdHP3yRxY4DQw==
+	bh=JLbJEmlUm0IO09QNMOo+TUdbLj38NYxLLITvHNV8qVA=;
+	b=1jAueKB7zCptf8/qCLG1SJnIJnV/stGMrIbYC9WAsZ4I0phkoxpja9TkpA2+dALtdExy
+	 j/tqvH8OQi/fdDG5s8IrXaD/HTGXVpuAZ8Q5nHlRg8R7ytrejmB+nGWLma3BgQJzhSp+x
+	 W0izpA61cXWo533EaDbw0SIdAJt0m98sksOVCCnh3I3thptMr8/x5rqZX4WrJUhtrJR8Y
+	 hvhEt06q261E8p5kVYuynMJgDKhAv6iMeX0f4YpN41gEWNtEtu2WDbGvAY5MiOdb9rpNd
+	 1NZs+9KUmZhqnQGVu5+5maetBmKtuMTYJqyGxi8ZQRYcZ40NfSDwCiOKxDdiMt+Bo3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV6MBtsZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXnKmvru;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B15606A320
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 15:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30831606A31D
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 15:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV6MBtsZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C304A1F01565;
-	Wed, 16 Dec 2026 15:51:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXnKmvru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C240D1F00936;
+	Wed, 16 Dec 2026 15:52:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436277;
-	bh=J4fRXfE86dwfI3kHK0kiEpDO6PkSEp4QHrzyphMCPYM=;
+	s=k20260515; t=1797436325;
+	bh=JLbJEmlUm0IO09QNMOo+TUdbLj38NYxLLITvHNV8qVA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LV6MBtsZZ7HBASv/OwwdG+dflzrCMDYSYbfglRFEd1WyMixmNwKK+SzVdFpiTTlRq
-	 5Br2gCKGHqAxKyirZcVQceTM2FcWOm26Cw9/zUSgI7snuoAteYIhOLdt/5axsUgLEb
-	 lDWjrO0zjBLXhP5dYRMbqNoQTI8V+OHcYoN9tZwwHYO0bW90ja0bqGpiVY7ioSVqeV
-	 szRxBk0BpMMgYswVsqfxkaZhbWiq2w0uwIpH/cgncU62+oGUG6MkAXTXMu0OA+tykv
-	 iAw3K8WgJw3DxgoLiGOB0aA2KknsppBUIAoxhDHgAE6Ck6W49dDDvhb8d3JOj9pc/P
-	 VZGU0v7BRyvWQ==
-Message-ID: <sashiko-outbox-273365@kernel.org>
+	b=YXnKmvru4Wa2uiL1fT6eTbo33zqz3dUEqdZA08+J2xlpvrowOCcc7FHbu/44UPLv4
+	 mQKNJjGgTR1DP/nAQOqpDIZZq9ApQbmaroUwJcySJOJVGCIkC3rgZgQxD5tTKxpict
+	 dc+tB8HHwygwuiZSJ/htb/+00MiSJ4dOKKx021Vi3bWjH8qVb6j/yATtzMYRSKf/p5
+	 xMhxjgTW3VF67TmduqMB9neSQ9T4bQYvvYZ4mN0p0UFQuPU10soNV1AeaAc0nihivQ
+	 R3G7356u/euGdt/9aqO8csMdr9oA85HTVActuTXBwUEOitwOkJ8Um+11/tCtVo0cqg
+	 PG/gPkl/FRl6g==
+Message-ID: <sashiko-outbox-273370@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RESEND PATCH usb v5 2/2] usb: typec: tcpm: exempt Soft Reset
- from the SOP' MessageID duplicate check
+Subject: Re: [RESEND PATCH usb v5 1/2] usb: typec: tcpm: make responder Soft
+ Reset channel-aware
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zhang Hewei" <memoriaru@foxmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <tencent_F229D6802EA6AF9404D699B6C89795183E09@qq.com>
+In-Reply-To: <tencent_55C4749592F8FACB56C472190302C51C5006@qq.com>
 References: <tencent_DB8BADA6E57E06450A05209CE92D25EE7507@qq.com>
- <tencent_F229D6802EA6AF9404D699B6C89795183E09@qq.com>
+ <tencent_55C4749592F8FACB56C472190302C51C5006@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,137 +61,162 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:51:17 +0000
+Date: Wed, 16 Dec 2026 15:52:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] usb: typec: tcpm: RX work items race on rx_sop_type and
-  pending SOFT_RESET
-- [Medium] usb: typec: tcpm: SOP' SOFT_RESET clobbers PORT_RESET after
-  TX lock drop
-- [Medium] usb: typec: tcpm: SOP' Soft Reset aborts SOP transitions into
-  ready state
-- [Low] usb: typec: tcpm: tcpm_pd_rx_handler() skips ctrl check for SOP'
-  Soft Reset
+- [Medium] usb: typec: tcpm: SOP' Soft Reset hijacks non-ready SOP
+  states
+- [Medium] usb: typec: tcpm: scalar rx_sop_type drops concurrent
+  SOP/SOP' Soft Resets
+- [Medium] usb: typec: tcpm: SOFT_RESET SOP' branch clobbers concurrent
+  PORT_RESET
+- [Low] usb: typec: tcpm: commit message misattributes bug to
+  tcpm_pd_handle_msg()
 --
 
-commit 96c5db734e9f658994833c97f6c6fa6c67e4e305
+commit b5be3bc830cc5c78bf07f760f38160e9e52f2e36
 Author: Zhang Hewei <memoriaru@foxmail.com>
 
-usb: typec: tcpm: exempt Soft Reset from the SOP' MessageID duplicate check
+usb: typec: tcpm: make responder Soft Reset channel-aware
 
-This commit exempts PD_CTRL_SOFT_RESET from the duplicate MessageID
-check on the TCPC_TX_SOP_PRIME receive path in tcpm_pd_rx_handler(),
-matching the existing SOP branch.
+This patch records the receive SOP* channel of an incoming PD_CTRL_SOFT_RES=
+ET
+in struct tcpm_port so that the SOFT_RESET state resets the prime message ID
+counters, answers on TCPC_TX_SOP_PRIME, and returns to the ready state
+without tearing down the SOP power contract.
 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index 323db53a84ae1..b00e2af9e9f75 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -4234,7 +4234,8 @@ static void tcpm_pd_rx_handler(struct kthread_work =
-*work)
->  		 */
->  		switch (rx_sop_type) {
->  		case TCPC_TX_SOP_PRIME:
-> -			if (msgid =3D=3D port->rx_msgid_prime)
-> +			if (msgid =3D=3D port->rx_msgid_prime &&
-> +			    type !=3D PD_CTRL_SOFT_RESET)
->  				goto done;
->  			port->rx_msgid_prime =3D msgid;
->  			break;
+> The responder side does not honor this. tcpm_pd_handle_msg() has no
+> SOP* type parameter, so the SOFT_RESET state cannot tell which channel
+> the reset arrived on:
 
 [Severity: Low]
-Can this exemption let duplicate non-control messages through on SOP'?
+Does the commit message point to the right function here?  PD_CTRL_SOFT_RES=
+ET
+does not go through tcpm_pd_handle_msg(); it is handled directly in
+tcpm_pd_ctrl_request(), which already takes rx_sop_type and transitions via
+tcpm_set_state().
 
-type =3D pd_header_type_le(msg->header) extracts only the 5-bit message
-type, where value 13 is shared by PD_CTRL_SOFT_RESET,
-PD_EXT_COUNTRY_INFO, and reserved data message type 13.  A retransmitted
-SOP' extended or data message with type 13 and a duplicate MessageID
-passes this check and reaches tcpm_pd_ext_msg_request() or
-tcpm_pd_data_request(), aborting an active VDM AMS and sending a
-duplicate response or triggering a reset.
-
-The SOP branch right below has the same omission; gating the exemption on
-!cnt && !(le16_to_cpu(msg->header) & PD_HEADER_EXT_HDR) &&
-type =3D=3D PD_CTRL_SOFT_RESET would handle both channels.
-
-[Severity: Medium]
-Can back-to-back RX work items on port->wq clobber port->rx_sop_type or a
-pending SOFT_RESET transition?
-
-tcpm_pd_receive() queues each packet as its own work item on the FIFO
-kthread_worker port->wq, while tcpm_pd_ctrl_request() stores the channel
-in a single port->rx_sop_type field (added in commit "usb: typec: tcpm:
-make responder Soft Reset channel-aware") and appends port->state_machine
-to the tail of port->wq:
-
-tcpm_pd_receive()              port->wq
-queue RX1 (SOP' Soft Reset)
-queue RX2 (SOP Soft Reset)
-                               tcpm_pd_rx_handler() [RX1]
-                                 port->rx_msgid_prime =3D 0
-                                 port->rx_sop_type =3D TCPC_TX_SOP_PRIME
-                                 tcpm_set_state(port, SOFT_RESET, 0)
-                               tcpm_pd_rx_handler() [RX2]
-                                 port->rx_sop_type =3D TCPC_TX_SOP
-                                   <-- overwrites pending SOP' reset
-                               tcpm_state_machine_work()
-                                 SOFT_RESET runs for SOP only
-
-The SOP' Soft Reset is silently dropped, no ACCEPT goes out on SOP', and
-port->rx_msgid_prime stays 0 instead of -1, stalling cable communication.
-
-If RX2 is instead a normal SOP message such as PD_CTRL_DR_SWAP,
-tcpm_pd_handle_state() hits its default case while port->state is
-SOFT_RESET and overwrites port->state with ready_state(port) or an SOP
-soft reset, dropping the SOP' reset or tearing down the power contract.
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index d839695f6f349..323db53a84ae1 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -684,6 +684,12 @@ struct tcpm_port {
+>  	 * the tx_sop_type is set accordingly.
+>  	 */
+>  	enum tcpm_transmit_type tx_sop_type;
+> +	/*
+> +	 * rx_sop_type records which SOP* channel a received Soft Reset is
+> +	 * targeted at, so the responder can mirror the per-channel
+> +	 * handling of SOFT_RESET_SEND.
+> +	 */
+> +	enum tcpm_transmit_type rx_sop_type;
+>  	/*
+>  	 * Prior to discovering the port partner's Specification Revision, the
+>  	 * Vconn source and cable plug will use the lower of their two revision=
+s.
 
 [Severity: Medium]
-Can the SOP' SOFT_RESET handler clobber a concurrent PORT_RESET while
-tcpm_pd_transmit() drops port->lock?
+Can a single rx_sop_type field drop a concurrent Soft Reset when SOP and
+SOP' resets arrive back to back?
 
-Now that repeated SOP' Soft Resets reach the TCPC_TX_SOP_PRIME branch of
-SOFT_RESET in run_state_machine(), tcpm_pd_send_control() releases
-port->lock in tcpm_pd_transmit() while waiting for TX completion:
+tcpm_pd_receive() queues each message as its own work item on port->wq.
+If SOP and SOP' PD_CTRL_SOFT_RESET arrive while port->wq is busy (such as
+in tcpm_pd_transmit()), the first tcpm_pd_rx_handler() queues
+port->state_machine behind the second RX work item.
 
-port->wq                         tcpci_irq()
+The second tcpm_pd_rx_handler() then runs before SOFT_RESET and overwrites
+port->rx_sop_type.  When SOP' overwrites SOP, the port partner never gets
+PD_CTRL_ACCEPT, its message IDs and capabilities stay stale, and it times
+out into a Hard Reset.
+
+[ ... ]
+
+> @@ -4017,6 +4023,7 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *=
+port,
+>  		break;
+>  	case PD_CTRL_SOFT_RESET:
+>  		port->ams =3D SOFT_RESET_AMS;
+> +		port->rx_sop_type =3D rx_sop_type;
+>  		tcpm_set_state(port, SOFT_RESET, 0);
+>  		break;
+>  	case PD_CTRL_DR_SWAP:
+
+[Severity: Medium]
+Can an SOP' Soft Reset hijack an in-progress SOP state transition when it
+routes through SOFT_RESET?
+
+tcpm_can_communicate_sop_prime() does not check port->state, so SOP'
+messages are admitted in non-ready SOP states whenever the port is VCONN
+source.  Entering SOFT_RESET overwrites port->ams, cancels any pending
+port->delayed_state, calls tcpm_ams_finish(), and jumps to ready_state().
+
+For example, during PR_SWAP_SRC_SNK_TRANSITION_OFF (VBUS off, pwr_role
+still TYPEC_SOURCE), an SOP' Soft Reset aborts the swap, re-applies CC Rp
+via tcpm_ams_finish(), and enters SRC_READY with VBUS off, falsely
+reporting swap success via tcpm_swap_complete(port, 0).
+
+Earlier in tcpm_pd_ctrl_request(), an incoming SOP' Soft Reset also aborts
+any active SOP VDM AMS.  Answering SOP' Soft Reset directly without
+entering SOFT_RESET or touching port->ams would leave the SOP state
+machine untouched.
+
+[ ... ]
+
+> @@ -6218,6 +6225,21 @@ static void run_state_machine(struct tcpm_port *po=
+rt)
+> =20
+>  	/* Soft_Reset states */
+>  	case SOFT_RESET:
+> +		if (port->rx_sop_type =3D=3D TCPC_TX_SOP_PRIME) {
+> +			/*
+> +			 * PD 6.3.13: a Soft Reset on SOP' targets the cable
+> +			 * plug only. Reset the plug's MessageID counters and
+> +			 * answer on SOP'; the power contract with the port
+> +			 * partner is unaffected.
+> +			 */
+> +			port->message_id_prime =3D 0;
+> +			port->rx_msgid_prime =3D -1;
+> +			tcpm_pd_send_control(port, PD_CTRL_ACCEPT,
+> +					     TCPC_TX_SOP_PRIME);
+> +			tcpm_ams_finish(port);
+> +			tcpm_set_state(port, ready_state(port), 0);
+> +			break;
+> +		}
+>  		port->message_id =3D 0;
+>  		port->rx_msgid =3D -1;
+>  		/* remove existing capabilities */
+
+[Severity: Medium]
+Can this tcpm_set_state() clobber a concurrent PORT_RESET after
+tcpm_pd_send_control() drops port->lock?
+
+port->wq                            tcpci_irq()
 run_state_machine() [SOFT_RESET]
-  tcpm_pd_send_control(SOP')
+  tcpm_pd_send_control(...)
     tcpm_pd_transmit()
       mutex_unlock(&port->lock)
-                                 tcpm_tcpc_reset()
-                                   mutex_lock(&port->lock)
-                                   tcpm_init()
-                                     tcpm_set_state(port, PORT_RESET, 0)
-                                   mutex_unlock(&port->lock)
+      wait_for_completion_timeout()
+                                    tcpm_tcpc_reset()
+                                      mutex_lock(&port->lock)
+                                      tcpm_init()
+                                        tcpm_reset_port()
+                                        tcpm_set_state(..., PORT_RESET, 0)
+                                      mutex_unlock(&port->lock)
       mutex_lock(&port->lock)
   tcpm_ams_finish(port)
-  tcpm_set_state(..., ready_state)
-    <-- clobbers PORT_RESET
+  tcpm_set_state(..., ready_state(port), 0)  <-- clobbers PORT_RESET
 
-Unconditionally calling tcpm_ams_finish() and tcpm_set_state() overwrites
-PORT_RESET with SRC_READY or SNK_READY and re-programs Source CC pull-ups
-on a reset port, leaving TCPM out of sync with the TCPC.
+Because port->state_machine_running stays true across the lock drop,
+tcpm_tcpc_reset() (or tcpm_port_type_set()) sets port->state to PORT_RESET
+without re-queuing port->state_machine.  Once tcpm_pd_send_control()
+returns, tcpm_ams_finish() and tcpm_set_state() overwrite PORT_RESET.
 
-Checking port->enter_state =3D=3D port->state before tcpm_ams_finish() and
-using tcpm_set_state_cond(), as SOFT_RESET_SEND does, would avoid this.
-
-[Severity: Medium]
-Can an SOP' Soft Reset received during a non-ready SOP state abort an
-active power or role transition?
-
-tcpm_can_communicate_sop_prime() returns true during non-ready SOP states
-such as SRC_TRANSITION_SUPPLY or DR_SWAP_SEND whenever the port is VCONN
-Source.  When a cable sends PD_CTRL_SOFT_RESET in one of those states,
-tcpm_pd_ctrl_request() transitions the main state machine to SOFT_RESET.
-
-The TCPC_TX_SOP_PRIME branch of SOFT_RESET in run_state_machine() then
-calls tcpm_ams_finish() and jumps unconditionally to ready_state(port).
-
-That abandons the interrupted SOP transition, prematurely calls
-tcpm_swap_complete(port, 0) and tcpm_typec_connect(port), and leaves the
-port partner stalled until a Hard Reset timeout.
+tcpm_state_machine_work() then runs SRC_READY or SNK_READY instead of
+PORT_RESET, registering a phantom partner via tcpm_typec_connect() on a
+reset port.  Guarding on port->enter_state =3D=3D port->state and using
+tcpm_set_state_cond() would preserve the concurrent transition.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_DB8BADA6E57=
-E06450A05209CE92D25EE7507@qq.com?part=3D2
+E06450A05209CE92D25EE7507@qq.com?part=3D1
