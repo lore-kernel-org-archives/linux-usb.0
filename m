@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412599;
-	b=Lpu0uqCjsET5T2IAFAhKq9hFdj+g4xm/qzm0duozcEbTsiHz1fFlZvbvN6bKWYDd9riw
-	 AHYFMP1VIqslTmWgrNbA6vYqjx4DTepES8HRimk/PIOL7EGrITjYbr3RNGL0kQjqIzO8X
-	 XJzi3fJZTne5YvQRItZDnPYyKdPhNI/FhPunMiHfLF7oxqQk3Uz/W4oF3euE5iCraBChy
-	 qWfngFdPzJF2GO53sKDqALNuzsFfURhc8vomEkg8xZCjmegpkVbbpRHvAxjaWPgKGbQaG
-	 +Hl8Fn4IbEhGyAGvZGytKZ04VtsFugt4ui1ehbQKjNyacn0LXOC8hNC6+i5jVzTZ1zQ==
+	t=1797412630;
+	b=MfZ5f+kybo3/dM30JVLBs6fDdxh3/o5eTx1GAzaau2cc5emnUuZU/6z95UhpWj36TB/9
+	 zJa6xcWxfrvz0WbA+OSFngBWmxeqv+7puWvuz0O6gfBQi7VgQErmg2obhGjiIegyYLmYY
+	 ngDs2VTGdTXMsy2h+O2W5zVxGHZC5KGJDBpF7uHRXN68EQf8+nNev2p8gpUIRNzHkvTrZ
+	 L59wSLVYHIx6Jec9FSGcJSFbOSXU0DE/LhMGWYKe1qM6IIZPn06A+qQ4F4yo6apzmxGgE
+	 fv+68T7n1hOhbS8d+H8XoXbYm78rkOzsAYsJl/SJohP+J61s7O+vL0+jWdhVlu3LvWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412630;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y7V95xJFacOL/MXa6sytx2U/S7QcY2RdbTuWQRE6wZg=;
-	b=Lol3LSyvDvah9OHFCCCO4f9vUGJo8wyU0TohBvM0o2b4HOUYr/E4MP4Y9k+wFmuVlxun
-	 c4d66N0c0aufbyOhp8mZpWP/+tuc6oOIVpj16oRLXpDo18SEgkk/oMKLhr/kQeU2KKffM
-	 sgm0eVNUCOURvWOWqORqXCF/rtWlfiDkDa0XvArog4nUX+MSwqWWlpWhSc9bt1DnNDQDw
-	 4JadShMrv7qFU+aJKoCwxE+euEU7nD2V6SFD2LRqQUoezF4GJ48mJZQIIkhR8I/9uv9WQ
-	 yczDz0lpjzrzSfmWm+iAzFQCRp3QRVV+l8UpBcYGaKDFBNIU/JKXtTBV962JjwMxf3Q==
+	bh=B/u2SLSOGzPoXiDFYb9k5fXpqY5r+4rS5/7xUaqPqkg=;
+	b=O5umpvCeh+HsOdnmX2FCUjiKVBxGis+uMnl4MOectVswuX+czmVgvIH2IcMj2fYGIKHH
+	 bU1C1twAuwlN3V19U+ufc+6k0N1KW4JdsFQkUKM1OdiEwR5gnkYYwDVGk9WNReXFoQguy
+	 jYC2WnA1GbZfH87lgA/0kMAq0UEegcVax4tcqFQRqDWKENEEVw0lmw62VUfjxIgSDBuYI
+	 qZQoaRMM5bpJ6YTZ9ozfzEC2CNNoiMzqCCQnZ9YKd9Dm87V860+hFO6pMmo+4tF14IVZp
+	 CPnGCvy/5PoHeZUpm41ralbbp6JvQAeEsZ1X/l0mh575san8w0jJdWudC1O7O/WNS8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3KJfMg7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXFounY3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAC1606A31F
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 09:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F464606A31F
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 09:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3KJfMg7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37AC41F00936;
-	Wed, 16 Dec 2026 09:16:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXFounY3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502481F00936;
+	Wed, 16 Dec 2026 09:17:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412599;
-	bh=y7V95xJFacOL/MXa6sytx2U/S7QcY2RdbTuWQRE6wZg=;
+	s=k20260515; t=1797412630;
+	bh=B/u2SLSOGzPoXiDFYb9k5fXpqY5r+4rS5/7xUaqPqkg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U3KJfMg7GqM+FPdEF7MMrwS/tDFy81Y98WdNpSIpY0X8UFMqdAgehOcBHIeDsUPKM
-	 p7oKX4K7RmqwcXkuIKPgPwo57i9cX6/RDULB+7CHPZhn6zhSWEOVHCpoJOwKb1SkNE
-	 Bl8d04Qa1iDCi9hOUko6UEHbsp5CnPh/LPb4CdXEZv8TwfFRj28S6jifHIXa+KDNHv
-	 oKKtwWXpYfzD1TK25Q/lro/4o2b1xkZmGVVziFeudEERpsJxqLqPzW2eBeQk8a3o+6
-	 eBHlHM3ckHXq22KHAHQLw7+OGONRbm9hJ+ihteLjBVjraL8vejZ7BCFBwuiRZQoCyv
-	 Kiha7otDM0dnw==
-Message-ID: <sashiko-outbox-272634@kernel.org>
+	b=cXFounY337Iwc5yXqSxbcE/17lYa/3bbHY0iXDFzRqGCb4iN3miVJhC3QuXBG9t0F
+	 7ngruHbVjVDQBwQmG0L0CbU37owrMlO1hJ75fNy2Nsw6tVigDZ4VcdsawHIiPSbAqS
+	 FXRy3TN/cO9nMt7kKZ7ru/gP/TRxk9wG5dCLplphSZWN2MJ6x7vQ9SmgZjry6qCZPF
+	 5O+DGElPeo8VAnJFoKB47ac1T/KT1BVBinKGNc9ZOilwCMMzPs3jC4P07JyDNU3+1K
+	 VOs7ghGaFaQtsjcflLiq+epXN0W0BmzMV15eOEc6IIvUdKBN+1LnjWiDVG8dTvLxbz
+	 +xuvUuae+N8UQ==
+Message-ID: <sashiko-outbox-272635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/7] USB: serial: mxuport: wait for UART transmit
- completion
+Subject: Re: [PATCH v2 4/7] USB: serial: mxuport: handle output flow control
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Crescent Hsieh" <crescentcy.hsieh@moxa.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261216170013.11132-8-crescentcy.hsieh@moxa.com>
+In-Reply-To: <20261216170013.11132-5-crescentcy.hsieh@moxa.com>
 References: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
- <20261216170013.11132-8-crescentcy.hsieh@moxa.com>
+ <20261216170013.11132-5-crescentcy.hsieh@moxa.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,176 +60,195 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:16:38 +0000
+Date: Wed, 16 Dec 2026 09:17:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] usb: serial: mxuport: drain sleep after disconnect stalls
-  tty_lock
-- [Medium] usb: serial: mxuport: uncapped drain sleep from unvalidated
-  BOTHER baud
-- [Medium] usb: mxuport: unconditional full-FIFO sleep in
-  mxuport_wait_until_sent()
-- [Medium] usb: mxuport: unlocked read of tty->termios in
-  mxuport_wait_until_sent()
-- [Low] usb: serial: mxuport: missing Fixes trailer for TX drain bug fix
+- [High] USB: serial: mxuport: mxport NULL deref/UAF on /dev/console
+  disconnect
+- [Medium] USB: serial: mxuport: mxuport_start() submits URBs without
+  initialized check
+- [Medium] USB: serial: mxuport: stop/start without send_xchar breaks
+  TCIOFF/TCION
+- [Medium] USB: serial: mxuport: mxuport_open() desyncs hold_reason on
+  tty_reopen()
+- [Medium] USB: serial: mxuport: console close leaves
+  MX_WAIT_FOR_START_TX wedged
+- [Medium] USB: serial: mxuport: mxuport_start() submits URBs after port
+  close
 --
 
-commit 34b8c99ce65d22059c02361c4e82626d7b75bfe2
+commit 6a559c891b1779ade5b1d8a8eb3a2527890131c7
 Author: Crescent Hsieh <crescentcy.hsieh@moxa.com>
 
-> USB: serial: mxuport: wait for UART transmit completion
->
-> The RQ_VENDOR_GET_OUTQUEUE response only includes the firmware transmit
-> queue on G1 firmware, so up to 128 bytes can remain in the UART FIFO
-> after the reported count reaches zero. For G2 and Platform UART
-> firmware, the response includes the UART FIFO count, but a frame may
-> still be in the transmit shifter.
->
-> Retain generic queue polling, then wait for the remaining UART transmit
-> stages using the active baud rate and frame size. Wait for 129 frame
-> times on G1 and one frame time on G2 and Platform UART devices.
->
-> Skip the supplemental delay on a pending signal or tty I/O error.
-> Use a single jiffies snapshot for both the deadline check and the
-> remaining-time calculation so a tick between them cannot underflow
-> the remaining time.
->
-> Signed-off-by: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+USB: serial: mxuport: handle output flow control
 
-[Severity: Low]
-This fixes premature transmit drain completion in the mxuport driver.
-Should it include:
-
-  Fixes: ee467a1f2066 ("USB: serial: add Moxa UPORT 12XX/14XX/16XX driver")
+This commit implements the USB serial stop and start callbacks for
+mxuport, recording tty output flow-control stop state in hold_reason
+and clearing it in mxuport_open().
 
 > diff --git a/drivers/usb/serial/mxuport.c b/drivers/usb/serial/mxuport.c
-> index 98c8d2a370caa..3338c3df2e4d4 100644
+> index 8191d49bde24e..fabf3ac2cafcb 100644
 > --- a/drivers/usb/serial/mxuport.c
 > +++ b/drivers/usb/serial/mxuport.c
-
-[ ... ]
-
-> @@ -736,6 +742,66 @@ static bool mxuport_tx_empty(struct usb_serial_port =
-*port)
->  	return txlen =3D=3D 0;
->  }
+> @@ -265,7 +265,32 @@ static bool mxuport_write_ready(struct usb_serial_po=
+rt *port)
+>  {
+>  	struct mxuport_port *mxport =3D usb_get_serial_port_data(port);
 > =20
-> +static void mxuport_wait_until_sent(struct tty_struct *tty, long timeout)
+> -	return !(mxport->hold_reason & MX_WAIT_FOR_SEND_NEXT);
+> +	return !(mxport->hold_reason & (MX_WAIT_FOR_START_TX |
+> +					MX_WAIT_FOR_SEND_NEXT));
+> +}
+> +
+> +static void mxuport_stop(struct tty_struct *tty)
 > +{
+> +	struct usb_serial_port *port =3D tty->driver_data;
+> +	struct mxuport_port *mxport =3D usb_get_serial_port_data(port);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&port->lock, flags);
+> +	mxport->hold_reason |=3D MX_WAIT_FOR_START_TX;
+> +	spin_unlock_irqrestore(&port->lock, flags);
+> +}
+
+[Severity: High]
+Can mxuport_stop() and mxuport_start() dereference a NULL or freed mxport
+pointer after a USB serial console disconnect?
+
+mxuport_port_probe() allocates mxport with devm_kzalloc_obj(&port->dev, ...)
+and stores it in port->dev.driver_data.  When an mxuport console device is
+disconnected while /dev/console is open, __tty_hangup() keeps console_fops,
+re-initializes N_TTY, and skips tty->ops->hangup().
+
+usb_serial_disconnect() then calls device_del(&port->dev), freeing mxport
+and clearing port->dev.driver_data to NULL while the open tty keeps port
+alive.
+
+A subsequent TCXONC ioctl on /dev/console reaches mxuport_stop() or
+mxuport_start() and dereferences mxport->hold_reason, causing a NULL pointer
+dereference, or a use-after-free if racing with device_del().
+
+> +
+> +static void mxuport_start(struct tty_struct *tty)
+> +{
+> +	struct usb_serial_port *port =3D tty->driver_data;
+> +	struct mxuport_port *mxport =3D usb_get_serial_port_data(port);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&port->lock, flags);
+> +	mxport->hold_reason &=3D ~MX_WAIT_FOR_START_TX;
+> +	spin_unlock_irqrestore(&port->lock, flags);
+> +
+> +	usb_serial_generic_write_start(port, GFP_ATOMIC);
+>  }
+
+[Severity: Medium]
+Should mxuport_start() check tty_port_initialized(&port->port) before
+calling usb_serial_generic_write_start(), as mxuport_resume() and
+mxuport_process_read_urb_demux_event() do?
+
+CPU0                                CPU1
+tty_port_close()
+  tty_port_close_start()
+    tty_ldisc_flush()
+                                    mxuport_process_read_urb_data()
+                                      tty_flip_buffer_push() (XON)
+  tty_port_shutdown()
+    tty_port_set_initialized(...)
+    serial_port_shutdown()
+      mxuport_close()
+      usb_autopm_put_interface()
+                                    flush_to_ldisc()
+                                      start_tty()
+                                        mxuport_start()
+                                          usb_serial_generic_write_start()
+                                            <-- submits URB on closed port
+
+If an XON arrives after tty_ldisc_flush() and before tty_port_shutdown()
+clears TTY_PORT_INITIALIZED, flush_to_ldisc() can invoke mxuport_start()
+after serial_port_shutdown() has closed the port and released runtime PM,
+submitting bulk-out URBs on a shut-down or autosuspending port.
+
+[Severity: Medium]
+Can mxuport_start() still submit bulk-out URBs from port->write_fifo after
+hardware close and runtime PM release?
+
+Even while tty->closing is set, n_tty_receive_char_closing() still processes
+XON and IXANY bytes via port->itty because the line discipline is not torn
+down until tty_release_struct().
+
+Since mxuport_close() sends RQ_VENDOR_SET_OPEN=3D0 without flushing
+port->write_fifo and serial_port_shutdown() drops runtime PM, a late
+start_tty() can submit URBs to a closed port whose URBs may already be
+poisoned by autosuspend.
 
 [ ... ]
 
-> +	baud =3D tty_get_baud_rate(tty);
-> +	if (!baud)
-> +		baud =3D 9600;
-> +
-> +	frame_bits =3D tty_get_frame_size(tty->termios.c_cflag);
+> @@ -1474,7 +1499,7 @@ static int mxuport_open(struct tty_struct *tty, str=
+uct usb_serial_port *port)
+> =20
+>  	spin_lock_irqsave(&port->lock, flags);
+>  	mxport->sent_payload =3D 0;
+> -	mxport->hold_reason &=3D ~MX_WAIT_FOR_SEND_NEXT;
+> +	mxport->hold_reason &=3D ~(MX_WAIT_FOR_START_TX | MX_WAIT_FOR_SEND_NEXT=
+);
+>  	spin_unlock_irqrestore(&port->lock, flags);
 
 [Severity: Medium]
-Can these reads of tty->termios race with a concurrent termios update?
+Does unconditionally clearing MX_WAIT_FOR_START_TX here desynchronize
+hold_reason from tty->flow.stopped on tty_reopen()?
 
-mxuport_wait_until_sent() is called without tty->termios_rwsem, while a
-concurrent ioctl(TCSETS/TCSETS2) mutates tty->termios non-atomically in
-tty_set_termios() under down_write(&tty->termios_rwsem).  This data race
-can observe BOTHER with a stale c_ospeed or sample baud and frame_bits
-from different configurations, and sampling before
-usb_serial_generic_wait_until_sent() also leaves them stale if baud
-changes while the queue drains.
+If a port is hung up while an old hung-up file descriptor keeps
+tty->count > 0, tty_reopen() reuses the existing tty_struct with
+tty->flow.stopped still true.  Clearing MX_WAIT_FOR_START_TX in
+mxuport_open() lets writes transmit while the tty is stopped.
 
-Acquiring down_read(&tty->termios_rwsem) around sampling baud and
-frame_bits after usb_serial_generic_wait_until_sent() returns avoids
-the race.
-
-> +	if (timeout)
-> +		deadline =3D jiffies + timeout;
-> +
-> +	usb_serial_generic_wait_until_sent(tty, timeout);
-> +	if (signal_pending(current) || tty_io_error(tty))
-> +		return;
+Subsequent stop_tty() or TCOOFF calls then return early in __stop_tty()
+because tty->flow.stopped is already true, breaking output flow control
+until start_tty() clears it.  Syncing MX_WAIT_FOR_START_TX with
+tty->flow.stopped under tty->flow.lock when tty is non-NULL would fix this.
 
 [Severity: Medium]
-Can a USB disconnect or control-transfer error still fall through into
-the drain sleep and stall tty_lock?
+Does relying on mxuport_open() to clear MX_WAIT_FOR_START_TX leave a USB
+serial console port permanently wedged if closed while stopped?
 
-mxuport_tx_empty() returns true on any mxuport_recv_ctrl() error (such as
--ENODEV), so usb_serial_generic_wait_until_sent() exits immediately as if
-the transmit queue had drained.  During close(), tty_release() holds
-tty_lock(tty) across mxuport_wait_until_sent(), which prevents
-usb_serial_disconnect() from running tty_port_hangup() to set
-TTY_IO_ERROR:
+When a port is registered as a console, tty_port_shutdown_locked() returns
+early on close without clearing TTY_PORT_INITIALIZED or calling
+mxuport_close(), and nothing calls start_tty().  If userspace stops output
+with TCOOFF or XOFF and closes the tty, MX_WAIT_FOR_START_TX remains set.
 
-CPU0                              CPU1
-tty_release()
-  tty_lock(tty)
-  ... -> mxuport_wait_until_sent()
-                                  usb_serial_disconnect()
-                                    serial->disconnected =3D 1
-                                    tty_port_tty_vhangup()
-                                      __tty_hangup()
-                                        tty_lock(tty)  <-- blocks
-    mxuport_tx_empty() -> -ENODEV -> true
-    tty_io_error(tty) is still false
-    schedule_hrtimeout()          <-- stalls close and disconnect
-
-Because mxuport_wait_until_sent() neither checks serial->disconnected nor
-distinguishes a failed RQ_VENDOR_GET_OUTQUEUE transfer from txlen =3D=3D 0,
-it sleeps while holding tty_lock(tty) (up to ~30 s at 50 baud on G1,
-serialized across ports), stalling disconnect teardown on the USB hub
-thread.  A disconnect arriving after this check also cannot wake
-schedule_hrtimeout().
-
-> +	now =3D jiffies;
-> +	if (timeout && time_after_eq(now, deadline))
-> +		return;
-> +
-> +	delay_ns =3D DIV_ROUND_UP_ULL((u64)frames * frame_bits * NSEC_PER_SEC,
-> +				    baud);
-> +	if (timeout)
-> +		delay_ns =3D min_t(u64, delay_ns,
-> +				 jiffies_to_nsecs(deadline - now));
-
-[Severity: Medium]
-Can an unvalidated custom BOTHER baud rate cause mxuport_wait_until_sent()
-to sleep for nearly half an hour when timeout is zero?
-
-mxuport_set_termios() sends tty_get_baud_rate(tty) to the device without
-clamping to a supported minimum or updating tty->termios via
-tty_encode_baud_rate() on failure.  A local user who sets BOTHER with
-c_ospeed =3D 1 via TCSETS2 and then calls TCSETSW (which invokes
-wait_until_sent(tty, 0) while holding tty_write_lock) triggers an
-uncapped 1,548-second sleep for 12-bit frames on G1 even when no bytes
-were transmitted.
-
-Clamping the baud rate in mxuport_set_termios() and capping the drain
-delay when timeout is zero would prevent this.
+All later usb_console_write() calls stay blocked in mxuport_write_ready().
+Reopening the tty does not recover it either: tty_port_open() skips
+mxuport_open() while TTY_PORT_INITIALIZED is set, and the new tty_struct has
+tty->flow.stopped false so start_tty() is a no-op.
 
 [ ... ]
 
-> +	expires =3D ktime_add_ns(ktime_get(), delay_ns);
-> +	while (!signal_pending(current)) {
-> +		set_current_state(TASK_INTERRUPTIBLE);
-> +		if (!schedule_hrtimeout(&expires, HRTIMER_MODE_ABS))
-> +			break;
-> +	}
+> @@ -1573,6 +1598,8 @@ static struct usb_serial_driver mxuport_device =3D {
+>  	.get_icount		=3D usb_serial_generic_get_icount,
+>  	.throttle		=3D mxuport_throttle,
+>  	.unthrottle		=3D mxuport_unthrottle,
+> +	.stop			=3D mxuport_stop,
+> +	.start			=3D mxuport_start,
+>  	.tiocmget		=3D mxuport_tiocmget,
+>  	.tiocmset		=3D mxuport_tiocmset,
+>  	.dtr_rts		=3D mxuport_dtr_rts,
 
 [Severity: Medium]
-Should mxuport_wait_until_sent() avoid sleeping for the full 129-frame
-worst case when no data is in flight or TX was just purged?
+Does wiring .stop and .start without .send_xchar in serial_ops break
+tcflow() TCIOFF and TCION?
 
-This loop sleeps unconditionally once txlen is zero, so idle, RX-only,
-and purged ports all pay the full G1 FIFO drain delay (134 ms at 9600
-baud, 25.8 s at 50 baud) on every close(), TCSETSW, or tcdrain().  In
-tty_port_close_start(), a TCO-stopped port calls mxuport_flush_buffer()
-specifically to avoid blocking on a stalled port before calling
-tty_wait_until_sent(), yet still stalls for the full drain window;
-short-packet workloads and 16-port G1 devices closing ports sequentially
-incur the same penalty.
+Without .send_xchar, tty_send_xchar() falls back to start_tty(),
+tty->ops->write(), and stop_tty().  Under TCOOFF, __start_tty() returns
+early while tty->flow.tco_stopped is true, leaving MX_WAIT_FOR_START_TX set
+so the flow-control byte sits stuck in port->write_fifo.
 
-Also, schedule_hrtimeout() passes zero slack to
-schedule_hrtimeout_range(), disabling timer coalescing during
-millisecond-to-second sleeps.
+When output is stopped by XOFF with queued data in port->write_fifo,
+start_tty() calls mxuport_start() before the write, flushing stopped regular
+output ahead of the flow-control character and potentially trapping the
+xchar behind MX_WAIT_FOR_SEND_NEXT once stop_tty() runs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216170013.1113=
-2-1-crescentcy.hsieh@moxa.com?part=3D7
+2-1-crescentcy.hsieh@moxa.com?part=3D4
