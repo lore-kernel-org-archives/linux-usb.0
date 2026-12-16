@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389884;
-	b=jZuSW0hsUc2HZihW6R9cYHnxReGOBG/H39mvlArHkrPfL9kNJ2wbLRw+EUKcCaEhMEsr
-	 /fJ1IwEuhxL9jNL3lTR/1+jLwcuQKbU0dCyzNHsKG52rNOupzq9tUP4rL0jbKm28dz4+j
-	 1qeg3vG8aXOai+b6ev0ap6+lpTOSQjay/w70/9u9ZimG5OZOGIB9tlz/T4vF7PZ6OPFyL
-	 6VnX5kjJJzu8Vl3WwcjDaKzr8s+rXd5i4QoJea/TxaqpU0vt7XuU0pJ8sq5fWYv6m3oLb
-	 iVQ0/l3H3R2rECpfA/Q4eiaxP7kBz8v8q4OdIjl/mg8JclAtvUZXkjrwwsM4ObuHXBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389884;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797390606;
+	b=OT0isyt9ysK+GBqSDeDQIIgDwb7g2VpJOOnq1TBX1N1YIgPFnl6odm6Df7TD9h2k5JkN
+	 4JfyjAVKSclWSH7qjZHTZ4qSlY0GN0hRRY2KpIg+BkkmYDd9vrNhoQqECkHvrv4q5sMxF
+	 CKCTGC0sM0b0Q+i58sxoqKBQz8PaUZ+vf0uF46dXiDEOKKojemzvUtMy8IBK4P5Kpcg8o
+	 7XzXVQFpkIh2J5sr21HUF7fID4xOXDcWRnqvyQBF0X1rv1CUbPUmdkbHP0zduu3PU7r56
+	 vWQsTh5OmSaztdOMo9jp8wdtQGVeeEqjLfZMntw6aVDwbqFw59dxjMCM/lZGQLXQNyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390606;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=csuBosse/ijNMygO3gb1ENktTIpG2qbzF/DDO8z/Zuw=;
-	b=im5ZqzL5oO/1vSCsbzxP+DxDGtLZy7j+mQAyOJT3U05Ysqu2mNgYraMQ4QGfF7zH6wlM
-	 GmQAZhRMjGX6MscAHxl46nWEA2WEzn/rNoXZ3MAMnZ/8TrON9INOlJdOhZRVgFNBMKtXn
-	 AVAyYEFq7drnJ5RCbkK8bVWyJrah71gkZZzeNOAJQ3srvvELUZdbft7e61r0Xejopbboc
-	 Et4KPnnh6tRXcp0zDwW65oIeVB1vfE3OQ1ZHP1sl4CE5s9TTFyHKikd5jl9PVbRpZZEs3
-	 eW1uyjBr1N4cNbjOAR9Xr5yvSHm0HS593STuwkDRaAjrkKplUTa206jGfn/7JrUX/lQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=J4URON0O;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tSnj+h1ILAD7pqxqarnZbpDYGGZLgzM1LHep8nVIoVA=;
+	b=uKmoSDmLZrgYyKXTyR8ztpydiwl6MsnTE+e5VOZVUCMkIbrlAry3Lac5U9mn35Tv+V1x
+	 HUkHUyfsNJZALQnEkKm5l8jkBicfkPcPT/Qf4ghWTIsyK35cXVxVQe3gsTlLtp2QVeUMM
+	 /huiapsZQjr6REZ2Qrlh9b0hN7CcnMijJjBzz3vtEm2M8rixxtk1K9I0hXlak3+U8SbPS
+	 4Hn+QjtqbLfxpzEEPqEVWZAgX/uDPX0u0oLM6hejDcM1WFRj0JdnzmYltFu+A5d/8gnAO
+	 riVeTAc/veZ3Sw1YL0y6itZdSbYq4yHRFOQEaUCKzCfqcCwXJR3QgsFSHqTUEu0w0sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eq+f0ImL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9722606A31D
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 02:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9722606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359D5606A326
+	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 03:10:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 359D5606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=J4URON0O
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-923f3cc84f5so11014976d6.2
-        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 18:58:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eq+f0ImL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so10550965e9.2
+        for <linux-usb@vger.kernel.org>; Tue, 15 Dec 2026 19:10:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797390604; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WTlYoT7/jW2rfz0w54VSGDXpt/7PBJTEI3PHKVZncBizuqNihVkYxpv/KCy2rMHF6v
+         +9si1ZFJLloE5kZwKexcrsMeksxhYKbfKyXyJxuYFjAcG/BoR9NI4wKa1N5vAw/AtVg8
+         odqlDTN6iys1J7Vji4q9f2mQmP4AhLoDEKA/5gVAkkkIzYev4FhjNtCqaCviBfmh6RH0
+         If+eBssghs0H6L65FyZxI1BnHKpOIQBHDRGgdCv4LOqoIZDJLIbiUi2HrHNhNLAW8PrI
+         LiESVIqe6o0fzTaP//PkKJxQV+WO/TU+XUnVzqnjObMoIYXW1B8I1R9vPXqOU+PyReGi
+         5qQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tSnj+h1ILAD7pqxqarnZbpDYGGZLgzM1LHep8nVIoVA=;
+        fh=ysA5cQAbNyHtHWFegZ7kjKEY/RcQVw2LSeKxYn8vyu4=;
+        b=ZGNKUT6q+42VeWzYGJl485xZdsOE9QC/i0afcqbX+m+1EqVnVu86JHwxRv6kPMqAOq
+         cWY244wYFFw6g0GL/wHsgHj4GWQssmYq5Z+fq62uVC9lARgeGwbwRShUsMU30StOvvGr
+         zo1hvSYS23SZUQvSDV0JZ+OFWrukzpZAp+rvZ00gQcyzVEYpkQzXwhElyd8qV5eQFhas
+         rC3bFGFgle1ejdTj1sDdTFGH517nW+g3T41zR+3R2BezfJA6/iXEv8lCUnWMi0CNKwTH
+         0jIVeg7DgKkV0fs0wTbPYYRoRFh6pG86ZpoAGZ01D0afSMYHR9agcQ/OAXTsCrg/kWN+
+         N5VQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797389883; x=1797994683; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797390604; x=1797995404; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=csuBosse/ijNMygO3gb1ENktTIpG2qbzF/DDO8z/Zuw=;
-        b=J4URON0OM4CRcPhKZGIW75tQSqT/lpB1WEkXDiavBpFcr8h6qfpFZlfi9AviK76wgX
-         TfhH4NwR7V1GIAhO5SdGy6vH6WrJS2adixYIisS3QUGLXAZlDVgNFhNyf/zkGYVr5MwX
-         WTTXBTIRo2TI3QcNV774udDpvvNvDmr5uTIND5OgMv/ODyNwXVXvgNAI7HSehgMk3wzY
-         zfcHJH81c8bn7OKiSZoHjYRoGQe0dN74/tYuagWssWIo7kRNymluZ1NtgdO2Qaqan6UB
-         E/MyqzBO+CflOXeXZxI6HnLvd8//S5YUPIzj1yZPU8FJQrxv12CcsCWASt+5biTrFY0h
-         8b4w==
+        bh=tSnj+h1ILAD7pqxqarnZbpDYGGZLgzM1LHep8nVIoVA=;
+        b=eq+f0ImLpzNRWFOHsvVOhc2hN+xpcQjSZyGcOLgHQrC04KuwicMihD7MowQ4FlacSk
+         8he1TDg5I1muMNo5AXVwBYw+nezPv53tDKWeErUiteJgrxfhF6P9jf7ng0j9CXc7Hg8B
+         ayjUXS8ZIeWKlJx98nZs3zMHF5EfQRXyLTCGiUJ4HBzHw5UiV406iXabjIKajkAnzGgQ
+         HqAdmXBCpW4H5X6ergxd+t61UH//XZovDp54tRdGO2N/54D8BVSQnm/vv6IPJurc3npE
+         fN4M3HmTtHJwJ9VeFwOskS7AKbPRM1u4ygL5Znb3pf0GC2mC2mC9cqKR1FRmlu5zQGHB
+         lFDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797389883; x=1797994683;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797390604; x=1797995404;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=csuBosse/ijNMygO3gb1ENktTIpG2qbzF/DDO8z/Zuw=;
-        b=nKKeMXit/p4MalIRojUVP662Cp9RL98olGqHUI1GgWfOZPE0p77Wxe+j7nTMMw8SdI
-         3b4tKt8K7/d9/Se/1EZlJ7lq6Ben621373dd+mxjZM5xfIFFZguwTIpiFaOt6xUDv2Wa
-         1tpRkK0MqG0hQ3hXzijSwIJM3sGCPrTGkYwdWVi3sENxDCSQif5BXt79WMdGYG5CaMu3
-         lhGCgJAzAaex4xwpWvEhJx0NSbHCU8rm6XZq5cYhD1wvzOgEI2d5W99T5x3Ck72FER4H
-         mX9YfLAx6oc0HRVxPsvc+W9WTaBz0sQ63jK2bvFiQgf6YtETm6sLaIx9jefSXyTAlG5Y
-         Hmqg==
-X-Forwarded-Encrypted: i=1; AL+hErELKJK6hIiou7WS54Bgh/orQKi3QDuICPRwbdFX5O56VFrZ9tmtsiNXVZbEVzwlepozQYqA5461maQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqYBxoQnrPiLWe7PrnAlUElhK+Xp6HLABXOFNKnj2H+2qVZJAh
-	gjwiQgv+4Xs7edgEYAyrW56gCPnSELKavao+WgmAtrRQctOyjbb0592vsbb6dssepNSXwgY6pCY
-	89GNr2w==
-X-Gm-Gg: AZFdTZeZNx4++ZtWpjCnB07oZF+WS3zwWxzX9+f1Oqrqranasbv6XW3Di1WK+6s5Xp5
-	4aXkjg8sWFsTTb9JsBuPX8sTXwDP0KgPzhc1r5NyONy4gRQLKyMCk1vR+KKVJ/kwbedKU89yE9k
-	WIqW/g4VSQ8OROELAyoYni+nAfTnc36igTNL6jOZCx2eXcjojEve3RRgRMJTBmqRbtWwnATIXOX
-	/3Ynx4Fwnq9hraS0KfKiVKLMQ//Er4eXYs4dtQhMTGyKx1r5AMCcOc6vlQzO+XbHZ3LOOI/p1VA
-	6SIxcGT209W/F5ptGtQuPLJMpljRlhSafb32uUiKe4lDD4QtYpvAh/5pzOn0yZdFdV6x7aCki26
-	7EsNGnaNsbmhF5ozl2oOutBGdf2fRzqWqxKsy2PZvB6JZdsNthlINy1N/CH97uG3O5RHUw7Ls1S
-	0dRx+iCD4dkUAhRBowIxqo3XZ6cbhF1OgFtZvxXBisXJqpcsEQD5mM4TfFFt47gWKar1eRbFdHt
-	BFD0jyu2gpoHHO760nNeJ3F9YY//+U20pF6IvkAwWIKvwvJjBxTeHUSvsY88X/8B6lQCvF3nGWF
-	94n7w8+QeQJXmHCNJqWFD35p4WT8lcfe9XPqlNdzkMuttS7/5ZY=
-X-Received: by 2002:a05:6214:6288:10b0:924:1dd8:adde with SMTP id 6a1803df08f44-92436267c03mr16239336d6.0.1797389882605;
-        Tue, 15 Dec 2026 18:58:02 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa986sm9055176d6.18.2026.12.15.18.58.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:58:02 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:58:00 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: hub: power cycle SuperSpeed ports that a warm reset
- fails to recover
-Message-ID: <22432e12-ca81-48c9-a6bd-050b4b4f4e61@rowland.harvard.edu>
-References: <20261216-usb-hub-ss-inactive-recovery-v1-1-f6bb032c1338@oss.qualcomm.com>
+        bh=tSnj+h1ILAD7pqxqarnZbpDYGGZLgzM1LHep8nVIoVA=;
+        b=kfLScXF6rzm1gg9VhpF1mn6gmVlxh6N0RY5Oe3TwFB4//GLxQ9tshJ83AdXIfJ0xo/
+         Lz93D6otukZC3IcmaVSfVQEb0nF1t25pWi1V4521sZ7pDVNNHJWuRIYbAn+BmUXfbfne
+         6q7gsF5l3zkQhzKladggHgW3sq4gJpUU8pEgjEffSctncSPgPHi9EXGABh4B+FytBlx7
+         zz5QjT+t0OJW01F+UFg9qUtyQehTieAlfx6KZBl59BwDuEllaGMEPDndCKc7bNDmTeER
+         SgglUlUJXhgmiLc1l9Zxe1IdWStxFNqEXizj3YFYT/UieTPYAhWCAlvdlStNIuqPlzgw
+         XblA==
+X-Forwarded-Encrypted: i=1; AL+hErElWBFNdds88S7+paup5D2dSJfXAqPhxIwt4dNHaxh2VgoQ9vMXt94IwesWIjw9g1irSw4xtDPcYw0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbRRum3Ry4acGUYRsPctadq+xPu47/cnJlthy4l2kWkEkZrYLQ
+	V3ET6xq2sHU0hGo3eTxF3hdYtCgfjB1w+t/YoVZTO+xTNBMpTapKgoSqmTsyymkIQF7fRUc2l7+
+	Ex5AnA1N2IssTyjYkl4ruKlBcyQmbep0t6B+KLg62
+X-Gm-Gg: AZFdTZeAQEO8WIZYnERuYVWO8LBDr+fsG2GR5sScuXf9/GjbSmC7eHKssmgJALsTOv/
+	LSbK7DXzUAKbj0dtEH9RJuR7wEgbVH6OEY+KVSkdhDVygRgrAtJ8gN7OGgxcONHU8+8rqBD1zkG
+	gNujqxVerJTSodyFTHH+r9z/D1fBu24jOR6NkKNL2+MBw6xjZdysLDKE3SzjATucAL49QyqI6GC
+	2tX7pm6AJhVCwX/UFqDUoN7wutradNmffErE55oMKl9jOIqVzuSdpknkssDxsQFGxuumxxHbg52
+	RlDRI11nHcNp1Bs9bYysw1R3UwETX0QgO/EbQZuKfnS9cXjTh8uEiea5ciHzpXdz5OBPUsTql74
+	V+g6r1uhbHcPjA1t54C+fRGDah8Xj47/TzD9Tr/rIsTHJK5kDhOoRTyOC/xdnzHvxdfQqTTJ9Cy
+	JbR+BKLnbz9hjf
+X-Received: by 2002:a05:600c:1d2a:b0:4bc:366c:3a34 with SMTP id
+ 5b1f17b1804b1-4bd936aa02dmr15746775e9.14.1797390604137; Tue, 15 Dec 2026
+ 19:10:04 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -98,42 +105,47 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-usb-hub-ss-inactive-recovery-v1-1-f6bb032c1338@oss.qualcomm.com>
+References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+ <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+ <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+ <CAMFSARfeNR=CeAzVNELQg06Nuui5Hx0c2kTSedF+SzpN3eNmLw@mail.gmail.com> <2026121500-stiffness-retrial-39e4@gregkh>
+In-Reply-To: <2026121500-stiffness-retrial-39e4@gregkh>
+From: Jameson Thies <jthies@google.com>
+Date: Tue, 15 Dec 2026 19:09:52 -0800
+X-Gm-Features: Aa3M54pVVdzd-n-J-MmLuW0hJENRRZNwXNloLgD2obRwyssvBwEaq927M18ptGs
+Message-ID: <CAMFSARcCeP0-73jTxz_TbzCOXzvPVnFO0UC1GWKUELOrQdU0HA@mail.gmail.com>
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andrei Kuchynski <akuchynski@chromium.org>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
+	yzddmr6@gmail.com, tvlad744@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:47:20AM +0200, Dmitry Baryshkov wrote:
-> When an onboard SuperSpeed device leaves reset while its hub port is
-> powering up, the port can end up in SS.Inactive. The hub driver then
-> issues a warm reset, but on some hubs (seen with the TI TUSB8040A and an
-> ASIX AX88179 behind it, after the onboard device driver released the
-> AX88179 reset during hub enumeration) the warm reset never completes.
-> The hub driver gives up with "Cannot enable" and disables the port, so
-> the device stays unusable until the port is power cycled from
-> userspace.
-> 
-> If the warm reset of a port in SS.Inactive fails and the hub supports
-> per-port power switching, cycle the port power before giving up. This
-> takes the link through SS.Disabled back to RxDetect, after which the
-> device is detected and enumerated normally. Do it only once until the
-> port is reset successfully, so that a broken device does not keep the
-> port cycling.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Hi Greg,
 
-> @@ -5772,6 +5774,32 @@ static void port_over_current_notify(struct usb_port *port_dev)
->  	kfree(port_dev_path);
->  }
->  
-> +/*
-> + * Cycling the port power takes the link through SS.Disabled back to RxDetect,
-> + * recovering ports that a warm reset fails to bring out of SS.Inactive. Do it
-> + * once until the port resets successfully, not to keep cycling a broken device.
-> + */
+On Mon, Dec 14, 2026 at 11:43=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+> There is no context here at all :(
 
-You might want to rewrite the second sentence of that comment; it 
-doesn't make sense as it is.  Something more like this:
+Sorry about that, I trimmed too much.
 
- * Do it only once, to avoid an endless loop if a broken device is connected.
+Earlier in the thread, Andrei Kuchynski wrote:
+> The mutex_unlock() at the end of ucsi_register_port() already acts as
+> a full release barrier, ensuring all connector initialization writes
+> are globally visible before the plain ucsi->connector pointer
+> assignment.
 
-Alan Stern
+My concern is that the store to ucsi->connector comes after the
+unlock, so the unlock doesn't order it. This is why the v2 patch uses
+smp_store_release()/smp_load_acquire(), similar to what the Sashiko
+review suggested on v1.
+
+But [1] puts ucsi->connector under a spinlock. If that lands first I
+can rebase on it and drop the barriers, which resolves this.
+
+[1] https://lore.kernel.org/all/20261211161608.1773-2-tvlad744@gmail.com/
+
+- Jameson
