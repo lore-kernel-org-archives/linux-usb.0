@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387779;
-	b=iNvaficYlX+TPWlfL3ehRmpfstX+5l0ME8XEhp5mEJITH+qCrFX4lNu2U2In9zrBWRL8
-	 OnsdKtCPwWYdfds7nz1h34nMAyXwZMFTzC/brGO11UrgD+8qEqyg3K01CQpQAtRZCTgaI
-	 X2ddLyA6CF4jrj0Tq6aArJLPrjaaIHV4jAb5S1JkJlUpFQ3bPsClJniotZsW2pQCmKiby
-	 Ti/d276MnFRvTo3rC2pS8BlSYEMNlm6o2PuplFjzL/Wo00KdFED7/Ct20rQuMlVg6mbVI
-	 /Nz5bQ1n82uhK3LAntP0525ZYA/ux0twathQn0cmsEgEeh2noYG/WOz3SWkRoz/3Rwg==
+	t=1797389698;
+	b=aDypv6VZy8cAz7DZbSXbISBP8ZK2H1+l26FJrtAHnwjA6W5H277mNrumSOzo16jCTEta
+	 hT2TP1oO83RF0njAV0w1/RFuzRhgzP0A+FM5gxDOdmJ4xAqUu2vDVYmGjNZCOUH5uQRCO
+	 2ydHfTFUU3bcEUDqVWTwtlfVGM4OBRDG3Q7DlCYgYvMvgcyDhUMp9ZISLO2HXCJRUfw5u
+	 lw1bliscbsx3bJwwELXtZY6qAEDPebDeE2HUvYDyoZO8g9Ht/ccBFsBfI2kH5xfhP2NyN
+	 PI3DD7mi2/5if68mStUB3lG6WOb6uEdKV/vZkKC867Br6eEJJYVgjdm6v6Ky5R4RbTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387779;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CilhXbMHrav9MR0z3QmlQo6dEghF5bnkldn+VQbOU8A=;
-	b=ByNZmCzotK1z3z0/zJDyiEhr42GENSQgebqvK2sdF/EVbGorWdQIh4ByePPRtXhGaebn
-	 HiKSpx3bLB/5fhpRA1xLQpIjbPjMOOwmyLzwY5zOR6wHJGfoknxej8dBrFv2hzWUjWPaa
-	 wLBrPCG0MG2C2hDbJJPiUF2L63/Jt4JkkB53DLdvphYL1KdDvpv7fyjDdkV83+zePhtv8
-	 2l+cTpsyx65KLwEzhZn9hjCRjlIjchKiMbbnQjNrbTmlZ2axZQ8XLw8qEfOZItF9KxdMF
-	 cvliqYpee/6gxCJJ7lz4JYUsthFR9/pPIVCV9eqsrB87GpxWr02+fZ87KD17aywuNzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389698;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Byst9IPgDW53lmkABafLwIWSKKtHsHpJ142yGuuiCYw=;
+	b=c1hNJidrQznV84/AVrXNHkzKleHh5/cOvzyr6XyRSuOR+Li4gTUtBkz1kbQBGvc0EF+J
+	 EdZjiI0eypMrMtc8fhKbKrrwzokxxfXUwPPtCbINEvBPF/rwgqV7FJobt65AwczDSMT9D
+	 67E8A/0vHjKrkI/4DqeKy+BLGXdccw3vM6TBSgRc78Rxd76zvL64CQaHkkCb+98rpS4BV
+	 C/4hLD+krbfYgZdFvELzW1sAanClUJyuNIzdZJecZURh433EFxzQGj0zztvXpZbrb0U3R
+	 2NcB7D6gG20qbqOit1a/jTB0COCOOr0olJovVaRdoVUET8ASW3rQzX94mAkW9YtHgwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRntJeko;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634A4606A31D
-	for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 02:22:59 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iDI3Cirj;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BA2B606A33B;
+	Wed, 16 Dec 2026 02:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA2B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRntJeko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBF41F00936;
-	Wed, 16 Dec 2026 02:22:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797387779;
-	bh=CilhXbMHrav9MR0z3QmlQo6dEghF5bnkldn+VQbOU8A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LRntJekohyrHYDCexTq6SndQ9lg03nkMBPVdWdcjIJsycvJhX5hIwKucsEFqbwToj
-	 4/guNpKm6kOM9jjAQlNh6inVT6IAAmNgYXIXxbcFvwzhQLOxQgsYp64VMbVbpGN71n
-	 1biWab0V+UAppFhfOy0uBxGZN0/nVxp4zSTeP+xGs+cN04NENIB6h3jZHJxhXZiIfQ
-	 BdLI0yNyRnekVjbWGBn0H8+7O3fIpwtOYotgh2/gAMJFXJWf9vTReu3VlVOxYLzSFg
-	 dJVIuYjKj8pwkgk03wqqMh3hCgOiw3KOUTDEYAgld3Vz8b8MM3ZwPBD6IECW9/G5XO
-	 0wu1nQTtZP2UQ==
-Message-ID: <sashiko-outbox-271861@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: uvc: handle scatterlist allocation failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keisuke Tsukuda" <tkdkei@outlook.jp>
-Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
-In-Reply-To: <20261216021015.72213-1-tkdkei@outlook.jp>
-References: <20261216021015.72213-1-tkdkei@outlook.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iDI3Cirj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=iDI3CirjjPpWb7q6XXBNnbXZBuBD1IDd0nrExFvozxZFEXofk0LLD7YDGipP/wV24odOs6Xn5JBtC
+	 bBSGzXIHQGvVWv1/5b+ed9XMoIDB5V7NNRE9h83ewB9RX64PklTZJxt2zCcgTpTtRUzbpM7DhD6Bhd
+	 66GvCITI1iT5cblQ=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b21fd7472c-0d86c;
+	Wed, 16 Dec 2026 10:54:49 +0800 (CST)
+X-RM-TRANSID:2ee76b21fd7472c-0d86c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[36.213.156.70])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b21fd766b9-27b35;
+	Wed, 16 Dec 2026 10:54:49 +0800 (CST)
+X-RM-TRANSID:2ee46b21fd766b9-27b35
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
+	Neill Kapron <nkapron@google.com>,
+	CJ <firefly0158@163.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: f_hid: reject a report_length of zero
+Date: Wed, 16 Dec 2026 10:54:46 +0800
+Message-ID: <20261216025447.1709-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <2026121528-unlimited-unmoral-0292@gregkh>
+References: <2026121528-unlimited-unmoral-0292@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,70 +72,26 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:22:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: gadget: uvc: uvcg_video_enable() dequeues buffers on
-  alloc error
---
+On Tue, Dec 15, 2026, Greg Kroah-Hartman wrote:
+> So why should we take this? Have you hit this in real systems with real
+> userspace configurations?
 
-commit d4c533166834c41b70dc9ac105fb234e0aac92f3
-Author: Keisuke Tsukuda <tkdkei@outlook.jp>
+No, only a syzbot report:
+https://lore.kernel.org/linux-usb/6a6cd7bd.1aa927e4.17d4bf.0004.GAE@google.com/
 
-usb: gadget: uvc: handle scatterlist allocation failure
+and someone reproduced it on v7.3-rc1 with a plain configfs setup:
+https://lore.kernel.org/linux-usb/79ccbb66.77bd.1a09efa4d1a.Coremail.firefly0158@163.com/
 
-This commit allocates scatterlist tables only for the isochronous SG
-encoder, propagates sg_alloc_table() failures from
-uvc_video_alloc_requests(), and unwinds queue state and is_enabled on
-errors in uvcg_video_enable().
+Neither of them writes report_length at all: the attribute has no
+default, so it stays 0 from kzalloc unless set explicitly, and
+binding then hits the WARN.
 
-Link: https://lore.kernel.org/r/sashiko-outbox-167587@kernel.org
+The patch can shrink to ~9 lines (a lower-bound argument for
+F_HID_OPT()) and default report_length to 64, the legacy g_hid
+value.
 
-> diff --git a/drivers/usb/gadget/function/uvc_video.c b/drivers/usb/gadget=
-/function/uvc_video.c
-> index b0572111c2588..c816a31e6b6e2 100644
-> --- a/drivers/usb/gadget/function/uvc_video.c
-> +++ b/drivers/usb/gadget/function/uvc_video.c
+Should I send a v2?
 
-[ ... ]
 
-> @@ -798,11 +806,17 @@ int uvcg_video_enable(struct uvc_video *video)
->  	 */
->  	video->is_enabled =3D true;
-> =20
-> -	if ((ret =3D uvcg_queue_enable(&video->queue, 1)) < 0)
-> +	ret =3D uvcg_queue_enable(&video->queue, 1);
-> +	if (ret < 0) {
-> +		video->is_enabled =3D false;
->  		return ret;
-> +	}
-> =20
-> -	if ((ret =3D uvc_video_alloc_requests(video)) < 0)
-> +	ret =3D uvc_video_alloc_requests(video);
-> +	if (ret < 0) {
-> +		uvcg_video_disable(video);
->  		return ret;
-> +	}
-
-[Severity: Medium]
-Does calling uvcg_video_disable() here dequeue buffers that userspace
-already queued before VIDIOC_STREAMON?
-
-uvcg_video_disable() calls uvcg_queue_cancel() and then
-uvcg_queue_enable(&video->queue, 0) -> vb2_streamoff() ->
-__vb2_queue_cancel(), which moves all queued buffers back to
-VB2_BUF_STATE_DEQUEUED.
-
-The V4L2 VIDIOC_STREAMON contract in
-Documentation/userspace-api/media/v4l/vidioc-streamon.rst requires
-already-queued buffers to remain queued on failure, so an application
-retrying after -ENOMEM without re-queuing will stall on VIDIOC_DQBUF.
-
-Allocating requests with uvc_video_alloc_requests() before calling
-uvcg_queue_enable(&video->queue, 1) and freeing them if enabling the queue
-fails would avoid tearing down the vb2 queue on allocation failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216021015.7221=
-3-1-tkdkei@outlook.jp?part=3D1
