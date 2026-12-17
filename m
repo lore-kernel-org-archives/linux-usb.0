@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499855;
-	b=ifyRdr+I8iLcFbXTBEennlGXMI5Sqw5kcreZ6MckNZfpV2DIyOcjd/5TGiCkXpWuXb1z
-	 ghc8wOtZHh3Q67mlmMk84hsCbD7nfBX8ZH5WrUTyRahVjFtZ5qsPPVFyw0QE4LdfTA6lj
-	 pazMfbefhISzFktVf7vcItPmmELVWhKRB962iCHVXtsopEkqExuLkjmJNPE+7+lreELu2
-	 eAM3wGNS6z+kDyYvSDV0pEJQ++tSxDIC/+dmtNJT0hbICvCOHD6TjA40p8h6hpzcYsFmM
-	 GKUKqXhXAaj9ESlR5CeZINeZOFua57RWMo7UkIjuhoeDno8MLEKCqcmkRwxQ+gK6f2A==
+	t=1797500253;
+	b=I++3uS+/G/bSptZygka1vzQoJ7EU7B3Cr2IzPwA0L5YbgwsrAdrStwDO5bTpc3RRYjxi
+	 cVzV70ZvVDvPZMk7/dENwvxdRd92DX5ijERhjei8pST5O3xp0OC637utb+1dKs6c50UVy
+	 4qlwvIJ3j5E4IBFCVuKk24PaYf/yEddynmOMo3+/C02f0SscLGBBAGwE0OjXVlci2iD89
+	 kidNywMc/LvS9C0QAw2OEi1FcKaS3v1LwVmvb2SHPoWHlnpYChdwsHXrm/bBlvJM1Eakk
+	 PSHF2/4R9x/hXFkts6f9hwytsueJ9jthdpV34Qn36N+zI/Efi7Lf7HX1YRAMoZVgYhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499855;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=c+i8WlOdmV0zeVT87UdsVcokn0Pm3lajBOcqUKPZG+w=;
-	b=pIX6WA0RlOLQAx4JbDic4Rf11xZapRBoUA675q5m5hD4S4Ah9nu2uV5jfZ0JqlIV4Vax
-	 OIRv/lmGTD5X2q9DNYFV4GQx3SI2ri0gtII3Umj4j7Sf6E4iJKwkjNeLmAz/q0R6dG+dR
-	 VFmBMTQzfdeKKETC/9WZ8vDFCb8+PEkxQILHbWyTlk1cW2KRS/bFAx5DIbe9BvTA+46rd
-	 96wU7NOzBNUITLmzCL4RwnJCkXZizi7zXz6llEGuJsIJrfAnbDyHOZWwDGaAdYCJjoUcO
-	 OTiyd7iKwSM0wIlUfmtZEfZMFSrGKwXrxNP+9zZqjhG2C3STFmFMjodL4w+Jcywgh5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500253;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	b=k9dixBeCO0jofxlhYOTmarebyqzaR37+tOH00AX3iC6WbDyX3lUxBoMA0siaHWAlauUH
+	 4DoWfCKlWMeFoE5RmwzZ6AEjuwoWjtbaGmK7k2k+CwGGqoBzhS4P26bvxAVjz5QTUIQOu
+	 K9G/LvA6+0JENT7ItAX3xF/e9tvLCsfCs4aMnv85ynjseM1H85U9r3PXFQRqyQQ0feENY
+	 JT/W0riQdg+2r4BtIq9uxHofHgz1Il+/gTQpVikFB+pV2Ts6UiVY9dwDtPW0B7lQowlVW
+	 +tptFg4enBHqR+pFZqMGgoECPn14FK9zReXzVcof89vUjh0InmP8gN5xwboVyhTaTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=Daxgtzr1;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEC4606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DEC4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082E606A31D;
+	Thu, 17 Dec 2026 09:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=Daxgtzr1
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4339460B04;
-	Thu, 17 Dec 2026 10:30:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797499851; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=c+i8WlOdmV0zeVT87UdsVcokn0Pm3lajBOcqUKPZG+w=;
-	b=Daxgtzr1KzQS1FiCJjIDJJ8BumB2zXuIylel46YMRiH4AEk2qL9XY3uPQbjxyQRvueSCSd
-	u7EXzsFopeNy26ESzBeeGpPLa6rL779rPeRlUrRd0OLSdgDsYgT5NbgeSL6+vt3bxgGD9T
-	MRSg3BpfwQYK6XnyagVc9bsOE3PV7vfgd/cbstt61ZV9dHCEAqGK4OFjSfE5JvYgKJq5lf
-	vFTihQQMhCDuTyNnYGB4xtwemVlpn8maMukRdUqIZkkSlaStgHpuy9O8/1LH47WLDmcVsS
-	dI9whaGo8bBRqdhuwW9tl5hI19VGWZcfi9skYnu3U7GYwSr81jq0F3wex8s5GQ==
-Message-ID: <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
-Date: Thu, 17 Dec 2026 10:30:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2861F00936;
+	Thu, 17 Dec 2026 09:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500252;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cHlZ8TfPqtbUkweNFYv6Zn8zW6XJRox3dRUMn5AR1AilpSN/lHa3Mc+l1ZfV7zv3W
+	 PMLtI9IlRdG5Qqzzk7g7j8IeavfKKBYD8ZupeNabsRnJmFpRf2gCTlDsAlvF0elof4
+	 Nlbz52YnJLHiB7GPJ8iD2UT+xUh1DVB8duVejv3ktKJqzj7+AONB++cKOLsZwHUXPf
+	 km4ISYO2Vl71AV0OGneBiW2UBFGdU3aN53mTQMlBXgB+RjV+cJtL8PosZTRuCIcADm
+	 ZGUzD/+1UnXMzGbrUaweL/3CFyhzf4go96i10KKHgQ3u6gGqErhraPOfoJSTYHVr5u
+	 rXTr3kC8eDO4w==
+Date: Thu, 17 Dec 2026 11:37:27 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
+Message-ID: <20261217093727.GO32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <2026121743-estimator-selected-a209@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,111 +82,49 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mathias Nyman <mathias.nyman@linux.intel.com>,
- Mario Limonciello <superm1@kernel.org>, Augusto Caringi
- <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-In-Reply-To: <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121743-estimator-selected-a209@gregkh>
 
-Hi Mathias,
+On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> > This is subset of the fixes collected and two changes
+> > during development of driver trust functionality in
+> > driver core [1].
+> 
+> Ok, I took 13 of these patches:
+> 
+> f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+> 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+> ddd257237420 USB: Add helpers to release unpublished interface claims
+> 63d12322789a USB: Pin modules for unregistered interface claims
+> caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+> 7f4755776330 USB: Reject claims after interface registration failure
+> b7dcea1144fc USB: Release interface claims according to binding state
+> 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+> aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+> b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+> 7dc5d8849a38 USB: Lock interfaces during manual driver binding
+> f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+> fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
+> 
+> into my usb-testing branch for now.  Given the lateness of the
+> development cycle, odds are a tagged branch isn't needed, let's just get
+> these into 7.5-rc1 and then you can build the rest of the work on top of
+> that (and take the remaining patches through the driver core tree then.)
 
- > If you have time it would be interesting to see what happens if we
- > force the writeb()
+Thanks, Greg.
 
-Both variants warm-reboot on poweroff.
+Could you please consider taking these two patches as well?
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
 
-I applied your two changes on top of your earlier patch, plus two
-dev_info() lines that print USBLEGSUP and USBLEGCTLSTS again after
-the handoff block (diagnostics only):
+It will allow me to send phy (for netdev CI) and input patches separately
+in next cycle.
 
-v1: condition replaced by
-     if ((val & XHCI_HC_BIOS_OWNED) || !(val & XHCI_HC_OS_OWNED)) {
-v2: v1 plus the writel(ctlsts, ...) right after the USBLEGCTLSTS
-     dev_info()
+Thanks
 
-Results, two poweroff runs per variant:
-- v1: 2 of 2 warm reboots, the next boot starts about 30 s after
-   poweroff
-- v2: 2 of 2 warm reboots, same timing
-- reboot: normal with both
-
-Register values, the same on every boot (01:00.0 / 06:00.3+06:00.4):
-
-                   USBLEGSUP              USBLEGCTLSTS
-   before handoff  00000801 / 00000401    c0000000
-   v1 after        01000801 / 01000401    e0000000
-   v2 after        01000801 / 01000401    20000000
-
-So OS owned gets set on all three controllers in both variants, and
-afterwards bit 29 (SMI on OS ownership change) is set. Clearing bits
-30/31 beforehand (v2) makes no difference.
-
-Together with the earlier result (write skipped, clean poweroff),
-setting OS owned on these controllers is what triggers the warm
-reboot on this machine.
-
-Thanks,
-Philipp
+> 
+> thanks,
+> 
+> greg k-h
