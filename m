@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488821;
-	b=gkpnVsg34004BAFmhNOJOk9y8D0lX8A1sFkfP4r01Z3NYPYXbSJGf7Sl0xdkWeYFasvZ
-	 IpkVkeHAwnHy9RL+GlO9HktP84TSXxPeZHT3WP8pJubTCbsQcJ9KLHO01VL5rpkFIyKTK
-	 P3uIDtYOCpoiUc2rF2I9kCzZSKVutcl2eYjkZOq8itvez+nMCswDuPNO2VQ39sCEDUKqT
-	 7urfSBVYKyLylPbQQRi3OC353iRQ/Bhw8fo9DKz+JYN5lcQH0qFrFRzgdvE5p6ZZXi9TU
-	 URryIX9S3RSQwjeVl6GPswNn4LiDSkza3Z2xVKof3/rF5x75XfV53Woi+lubldOnvuQ==
+	t=1797488825;
+	b=4J4ussq8TxbDYXsYYuf6VJ856lAbjlVhRF7K6EQKV95tRip6T5p/ACh0kn0zSr+jv9Te
+	 a5zktx06ryz3/JwkYFRqGbxhT0fEH/Bg9eFd7GSlhWuEoOeORhEDzaSi72sQTSpBBsPs5
+	 JZEflurXuvIyJM6dMQ1eo+U8nNNDww7Y5J4UhV2vn6E2ZWdPJoKh6G/PDjW3Tsx8ZVrsh
+	 uFOyz/Qo3XIFDZW14wGM9T8rt0fj9YGSmUNXBueCdm8XKtYiQhRDkwBYvxb0a5SAPmCFd
+	 pESdOPEfS46ARS/oX7PK5WByjfVJvYbEDs0lgHGhcnSTwHRTjGvtYPPYO9NRBSg1l6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488825;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
-	b=sdjUQdxr4Anh85w9cZqzHRjfedPgkRtcjaJdGFyJ1gyrq8OAMiZrCrmZuMwl6mmLz8tQ
-	 KRQdK2egTLjrzthmctaZpUOqdMB/9ty1WnIduAEt2evpjYkcN7Akpz1s4auMXRsgENufm
-	 wkPck5p+l/Ee5ylh69xfJE72PSk7H+uC0/LozuPoqMiF0Z+nEcbjWSftr9n7uyhiWCSE8
-	 Fz4MWnZElSjzTXJ0ix+kJMi0G9wA04raOiMK9Oz4/fCrnZ6Af+bEtjLieQqGpFA1OfTOU
-	 D64c4n6aySRu3+U/zNRUvajUZ8e/5YWg5gTsEzJES8ZHQSTlk/CqAil50gX4YNBtc2w==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+	b=czGGSuO4fosPL/DNUJ20ilty9NmKLjU+L83t8zQfEu8cAnNXVzDs5Mo1DXQ5qpEgmqlS
+	 W4YstB+c+WptxvcXMHG4RdmowAwUpTrTMs/NZPOv/7lEpMnmq5zkJeLNiLVb5tPQCnCn3
+	 PRZWTaVACRDxRAlLED1j1RNZaqeAqGt3SOJMpvJy51rTjXiUXulmGaAOWj8/ajCzvPskK
+	 KVU7mF7Q/G527VwyNs96PwRir0BP3R5jafXj5a6BJZigecKlK6fDSl+iboeQF2RcFJUkB
+	 Jxt9e6MKU5yAVoRwkLYlWwAQ1sEdmplxENqC7CrejrK+UWe9aFPRpH8jXnuebT9mwNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O6YnkMie;
-	arc=none smtp.remote-ip=209.85.128.200
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bAU9yWZz;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218B7606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 06:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218B7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D048B606A320
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 06:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D048B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O6YnkMie
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b74d3a1521so6671227b3.2
-        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 22:27:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bAU9yWZz
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9211d51dd37so8092706d6.3
+        for <linux-usb@vger.kernel.org>; Wed, 16 Dec 2026 22:27:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797488820; x=1798093620; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
-        b=O6YnkMie8/eTwiLl7flpkweqKP1ElLgPJ8e/hSx3ebyvzgSKA3bAr7go1bqyefUOOI
-         QwOvs9CuiLlyvQ+8Iv0Dwr+IRFsVT0yHHlQEvFhOHWhd7pLgdcn5xe2n+/XAU8nlMUw3
-         7vgGCkhSxiPfijvCrPgooJ3cJxOuZgzaGP5zsiRBmFyIgjsjzwzRRdnrHsMJ9AYdPQrp
-         N3Klrd/szLe6n8k26AUFulAREAD/myjELSgV3u1UoH3BCkbv7cc6IcRxUZx+38ErVS0/
-         eGrBpVvDxAIRE6nCLqBMR3dhEYDvP3GXnxlkaEUZjgqTWsfCnmAju3Wph+mY1EfStMIZ
-         6a5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488820; x=1798093620;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797488824; x=1798093624; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Smj3cbKu8nTNr0M9sV6RI2gXfrVx8DmXzBNarGI7Oqs=;
-        b=JkKjk5HkHr1++cDK6T1LOjtPYRdTgV05/R6o7Ids9KlPX3KUGo83UF/0PWLGdH5S2U
-         l7Bgzl6TNtc4DC5t7jc7sjXjG9PJsB5+C3aBPiNv/RZw9SO6QT/Cqm6lQ1Cjk7FVBtny
-         JeC8mIwaR+oYDk1k5BQp1S6uPQhMzUFqiZU/aYr/MI+QT9x8DAdfu5CDOXKWuV2s0uxl
-         4a60O/t8QzuqXxhdRrTTEShol4wjlmLSAnrhkphO9csEv+D2cngK0CUu9/fHzP/TSfYD
-         09eujRi4LiMKGNuSlLgHEbNfV9inq1dpmA055BmYDLkrRgbH9jwCzOUN9y45Mgu/OM/3
-         /mNw==
-X-Gm-Message-State: AB4q+uHyIvx28mpK+NY7IUkHdxiD/Cx7IQGRYNEWEFyU92W/gcJKG+hr
-	KoDpEDuMyVBpkC7xXQ4sJnLpN4gS0GoqVb6QEVOXnagPuIqdxmDsyxXo89N9hVVCgQv1B6iTjN8
-	FJrolCAadUH8INqtrpYudhw==
-X-Received: from yxwl15.prod.google.com ([2002:a53:ad0f:0:b0:680:9b24:57e])
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=bAU9yWZz8+/4rBEjjotez9gS5eLfrYmSp29vEaIqV9yPDHfG2QI6qLsIF4LgYp0vIH
+         xmcS/rYGvouiEOcN3u4k38xfSX0LsS79UXQXR/aV/6aURRbIlVUI2lDq/xwdBnSAJ3CT
+         azGDCjDQcfGO9N5QgnH6gEMc1qnxzbdHkzJItP7DXUdpIrmV9MtofgEwVY7B1Qs1aLwx
+         43fpWXnTrKfi2VDuQXxrGXAoJVqv3ldPTpINUKIOE9iWHDjBl++HEEfjhhoVpW1fYGM3
+         ixjYeG8UA5+S9qbv4QRcmBBbP8N0DybHCIQ9Cpo3NLuhPFcvsM5Enl2iSwTMdFnMQHiv
+         GkRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488824; x=1798093624;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=hoTZ2PBqzl2FQIYE8pG2ntSrwJTZ0DVswG4fGPIX/zTc5pVmBWk8XE2zVezzi/lj4O
+         n9fzVsOlRHLqFNLO9r0vqQNITgZyJCEYVVDf/JfbWqlxhSy1wGBBT0AI5QI8Ci/JSSqA
+         C3Ncj2RxfDc7yAcL1EWlEpWW5ZwpQO0iliTEGwxwUeuxiAVOKxeyahVSw69gAGk0i0kR
+         7ioQ6rJmk3WLWOw/skmpDA8xjPcUYq0iZrvRPwjJgFQi4LYh4iVm0ZoCCopVL/Q4m8tq
+         b9siuB0LNtpSuPCczXme61ZsgaXVB0khtm0reVteSssiGINWOIoZzhRVgtIlsOXMDQ7w
+         4dDg==
+X-Gm-Message-State: AB4q+uH6gWL1WYWhSW35cG2YSVbI9elR7aT+VL27QzZcE4YmzFvwU9qp
+	WulWVBAEmbUPrMYCPYk4pRr+gqQmrObUAZuhPwBdMiGekWbrD96SlrRsqGH+g4mi+d8L6bKazG9
+	FZvymRXhaa/zo3shyNKn0Kw==
+X-Received: from qvwt6.prod.google.com ([2002:a05:6214:1546:b0:921:e08:1d9a])
  (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:690e:1382:b0:680:57fb:6096 with SMTP id 956f58d0204a3-680bd5bf06cmr287994d50.81.1797488819799;
- Wed, 16 Dec 2026 22:26:59 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:26:48 +0000
+ 2002:a05:6214:e85:b0:921:4cf4:5472 with SMTP id 6a1803df08f44-9245335f551mr15341356d6.18.1797488823375;
+ Wed, 16 Dec 2026 22:27:03 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:26:49 +0000
+In-Reply-To: <20261217062650.2954177-1-madhavadas@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,62 +77,145 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261217062650.2954177-1-madhavadas@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217062650.2954177-1-madhavadas@google.com>
-Subject: [PATCH v2 0/2] usb: typec: ucsi: Handle composite error masks and
- retry -ECOMM
+Message-ID: <20261217062650.2954177-2-madhavadas@google.com>
+Subject: [PATCH v2 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
 From: Madhavadas Pottekkat <madhavadas@google.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Madhavadas Pottekkat <madhavadas@google.com>
+	Madhavadas Pottekkat <madhavadas@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This two-patch series improves UCSI error handling and transient CC
-communication error recovery in drivers/usb/typec/ucsi/ucsi.c:
+Per the UCSI specification, the Error Information field returned by
+GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
+and a PPM may set multiple error bits simultaneously (for example,
+UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
 
-1. Handle GET_ERROR_STATUS Error Information as a 16-bit bitmask rather
-   than a single scalar value in ucsi_read_error(), so composite error
-   codes reported by a PPM (such as UCSI_ERROR_OVERCURRENT |
-   UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90) log each active condition,
-   return the appropriate errno (-ECOMM), and log zero/unknown error
-   bits at the end instead of falling through to "unknown error" and
-   -EIO.
-2. Retry partner polling tasks in ucsi_poll_worker() when a callback
-   fails with -ECOMM, capped at UCSI_ECOMM_RETRIES (3) and paced with at
-   least HZ delay to bound lock contention on persistent errors. Also
-   preserve cached connector state across failed reads via temporary
-   buffers in ucsi_get_connector_status(), ucsi_get_src_pdos(), and
-   ucsi_check_connector_capability(), defer publishing 0 alternate modes
-   until no ucsi_check_altmodes() retries remain, allow
-   ucsi_register_partner_pdos() and ucsi_check_cable() to cleanly retry
-   partial failures, and suppress dev_err() for -ECOMM alongside
-   -ETIMEDOUT in ucsi_read_pdos() and ucsi_check_altmodes().
+ucsi_read_error() currently evaluates the returned value with a scalar
+switch statement. When multiple error bits are set, execution falls
+through to the default branch, logging "unknown error" and returning
+-EIO instead of reporting each set condition and returning an
+appropriate error code such as -ECOMM.
 
-Changes in v2:
-- Patch 1: Unchanged.
-- Patch 2: In ucsi_register_partner_pdos(), resume per step from
-  whichever pointer (!con->partner_pd, !con->partner_source_caps,
-  !con->partner_sink_caps) is still NULL instead of calling
-  ucsi_unregister_partner_pdos() on error, so valid source capabilities
-  on source-only PD partners are preserved if querying sink PDOs fails.
-- Link to v1: https://lore.kernel.org/linux-usb/20261217055646.2906771-1-madhavadas@google.com/
+Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
+active condition is logged, specific errno mappings (-EINVAL, -EPERM,
+-EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
+composite error masks, and zero or unknown error bits are logged at the
+end before returning.
 
-Testing and tooling notes:
-- Verified with scripts/checkpatch.pl --strict and W=1 compilation of
-  drivers/usb/typec/ucsi/ucsi.o.
-- Drafted with AI coding assistance (Google Gemini) for patch
-  implementation, changelog drafting, and build/checkpatch verification.
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Cc: stable@vger.kernel.org
+Assisted-by: Google Gemini
+Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
+---
+ drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 33 deletions(-)
 
-Madhavadas Pottekkat (2):
-  usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
-  usb: typec: ucsi: Retry partner tasks on -ECOMM
-
- drivers/usb/typec/ucsi/ucsi.c | 222 ++++++++++++++++++++++------------
- 1 file changed, 147 insertions(+), 75 deletions(-)
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..dbf3a80c9561 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+ 
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ {
++	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
++				      UCSI_ERROR_UNREGONIZED_CMD |
++				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
++	const u16 known_errors = driver_bug_errors |
++				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
++				 UCSI_ERROR_CC_COMMUNICATION_ERR |
++				 UCSI_ERROR_DEAD_BATTERY |
++				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
++				 UCSI_ERROR_OVERCURRENT |
++				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
++				 UCSI_ERROR_HARD_RESET |
++				 UCSI_ERROR_PPM_POLICY_CONFLICT |
++				 UCSI_ERROR_SWAP_REJECTED |
++				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
++				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
+ 	u64 command;
+ 	u16 error;
+ 	u32 cci;
+@@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	switch (error) {
+-	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
+-		return -EOPNOTSUPP;
+-	case UCSI_ERROR_CC_COMMUNICATION_ERR:
+-		return -ECOMM;
+-	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
+-		return -EPROTO;
+-	case UCSI_ERROR_DEAD_BATTERY:
+-		dev_warn(ucsi->dev, "Dead battery condition!\n");
+-		return -EPERM;
+-	case UCSI_ERROR_INVALID_CON_NUM:
+-	case UCSI_ERROR_UNREGONIZED_CMD:
+-	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
++	if (error & driver_bug_errors)
+ 		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
+-		return -EINVAL;
+-	case UCSI_ERROR_OVERCURRENT:
++	if (error & UCSI_ERROR_DEAD_BATTERY)
++		dev_warn(ucsi->dev, "Dead battery condition!\n");
++	if (error & UCSI_ERROR_OVERCURRENT)
+ 		dev_warn(ucsi->dev, "Overcurrent condition\n");
+-		break;
+-	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
++	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
+ 		dev_warn(ucsi->dev, "Partner rejected swap\n");
+-		break;
+-	case UCSI_ERROR_HARD_RESET:
++	if (error & UCSI_ERROR_HARD_RESET)
+ 		dev_warn(ucsi->dev, "Hard reset occurred\n");
+-		break;
+-	case UCSI_ERROR_PPM_POLICY_CONFLICT:
++	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
+ 		dev_warn(ucsi->dev, "PPM Policy conflict\n");
+-		break;
+-	case UCSI_ERROR_SWAP_REJECTED:
++	if (error & UCSI_ERROR_SWAP_REJECTED)
+ 		dev_warn(ucsi->dev, "Swap rejected\n");
+-		break;
+-	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
++	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
+ 		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
+-		break;
+-	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
++	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
+ 		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
+-		break;
+-	case UCSI_ERROR_UNDEFINED:
+-	default:
++
++	if (error & driver_bug_errors)
++		ret = -EINVAL;
++	else if (error & UCSI_ERROR_DEAD_BATTERY)
++		ret = -EPERM;
++	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
++		ret = -EOPNOTSUPP;
++	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
++		ret = -ECOMM;
++	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
++		ret = -EPROTO;
++	else
++		ret = -EIO;
++
++	if (!error || (error & ~known_errors))
+ 		dev_err(ucsi->dev, "unknown error %u\n", error);
+-		break;
+-	}
+ 
+-	return -EIO;
++	return ret;
+ }
+ 
+ static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
