@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509470;
-	b=MUn/Mm0Gy7PePnG9PCLxYC+bR3gXPpGyHkqboisxNMyPfKeMNRo3GkBjOwiweGvQS1Hq
-	 xmGBLRWgavU+tOZenYMQ6H4RsaG8EIX+bJ9LrvtBiT9CZ/fWmC1tMoBHOg3hhXsxR2ilO
-	 bqIxGIdWrwNLmxJ6dyGU8xw1nLerZW3gOhl20IsSqAlSC8NcoYp6fFJH2wtoVz4YJrxwD
-	 EsNRvwYHszdZxNa+uZE6g3QlEXYPqoFTOeCwJzgwf6rxhrrESYwyOf68FCBLnDMr5sxsq
-	 D8/qZA4FGuf1UDNQpYs+ReyvbyoHOEfikhRNLwPbKnqWmT7tNtVgQqfnt4LsasZ8fag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509470;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R7CHR0DAST5LV8KY1DaB8/ngAwoBWkncCY3+ioAXTkg=;
-	b=mwjc4nb+vPbUCai7jRxbF9CAVMMllE/JXVGr/sNkoMNO0MbfaIUp5eRUAltXPpJgvuv/
-	 +yJkk+tAElN/nYu8UvjLLmqlZEIirWuLgj7wUF1wHXbOt5BECUfzcHt4digQqBU1IP2eB
-	 z0bBzWh4xVMNbMA/9208NjM8c6HVsk7kKH34aX2BpuxtbYxN3xTG4tFd+FMX1bvNpCA0d
-	 frD13VqCGf8lS2YtpFXNhbV/WmV8L67SaV6cgN12GcsCJQUHTPDc4FvbS2A8E/9ZgKOgE
-	 Yn2omw7ZmK+RXzSJ1f48NOs/XNxQRMD7mne124qajUYt+U5K5oWtjyQyH4YN5ovFTwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPo3heHW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510085;
+	b=k2v4iCtRoRyXHXVVochcuFccdZChZBcdMM3aX/rVh6q3xlJslq/aEcr1kX6uDJ2Fz1ce
+	 9CItLXZ6tiZsdaxYr1UF5qIM0mIPsMRCIX3NOWuNoGfdNf0TBvKK5l6PwcmMB1+gKfzhL
+	 kg9Mo7xi5gPtNUq1KwugnK3BxkOGi4k7UWLv6lK28JopiA2t6MN9LkoVTV0/oeQbpOlXi
+	 AFvvBG13wYcvX1vJ4L2YuYluR9xf8fMoF/WNO7XTqLXOykDkfinE8U+e1FEppn3Z7eqtF
+	 Bayt/V6FKkdGk37otVomNXGnO6jCNNS18ljRtDGpkOvX+prFZ5nI9uvwsdaksF7KHoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510085;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	b=pfhTIXGqVZbTzE73blSHhn31v9HZb8M2W3Uc0DIQGk231c7gZkaBm5szgsh8kME8KhMI
+	 Pgk6F5/pxNyItSwT+IWKGBt7ul8FUvOGyHgxVsNO6XTPiKhU8pK37khs298EIACEpoEeF
+	 JN7hOGQ9OimzIMT+9hlkuma5e5GywqiGTkd4NCKGUFkMCpWdXSEdkCUfNokm4oNqmK8fd
+	 Uq/yd1PvkyVmuOz0TejNLQF3n8pvcA2xttkSFD4L/AI0GkIipkdn/PlARS/k0vC/wOSUs
+	 Ob0BTWkmeOl3aPXCWSmG1ED2+oCY4ojmrCzU2r/VVnx4QgpyQfpoD01DkHnzAJGfcFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yasunobu.dev;
+	spf=pass smtp.mailfrom=yasunobu.dev;
+	dkim=pass header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h6Tzk7VX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.170
+Received: from mail-200170.simplelogin.co (mail-200170.simplelogin.co [176.119.200.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8CC606A329
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 12:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBA5606A68B
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 12:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBA5606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yasunobu.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yasunobu.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPo3heHW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B0A1F01564;
-	Thu, 17 Dec 2026 12:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797509470;
-	bh=R7CHR0DAST5LV8KY1DaB8/ngAwoBWkncCY3+ioAXTkg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dPo3heHWYy0IV0RBDXQoCkOxJgKvEB7DqALKu9KM5LBRPnvaXLclxlkE0cuW+y/Yy
-	 sT/7BjQTUmONkRc/01UwNKbgS7Y7iVqgy8W2TZe49bZWIXwW5f+sDezc8MAheQxd18
-	 mMHHAYk05P2DPewgtk8jycKobUzWy6DVPJPgE7eHO/e9ySdnmb42DGxfhdZp2k2WAq
-	 HvqtUA/9zGRxPfG8WGGQbEhv3kYyG3k6dQoEymsmc9vcYqAmoT83Ml008RnTcxK6Ac
-	 ASnxM85zAirO9GDECO44fH8xSnPkvFya9ilw85nON8r3sr+kGaSZkQujwuJ4giEL4S
-	 8I7V7LIul05Cg==
-Message-ID: <sashiko-outbox-275191@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in
- get_cc()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
-References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h6Tzk7VX
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797510083;
+	cv=none; b=taoUjMVlx8w+d/emX4lxUxg1cbErsyRKLcTnDTvd0mY+RTTiSnQTzDlbbORF7w6ZRlVXVaK/h7CzZXOVDHssfR0C4Fq0AVU8UITsqbbWKlmktWTMgWgmHlJWAr30AbTGVog0Lo35SeXC9Xbrv8DV2CADXps34urbpgRlLFsOgdZewaxjA5BiCEQ5SLD3zcwYle4DSoXVFQ2ZswWXByYI3hfdq0XECgqZ3uGKb0S6qMWw9ijDyUxU+DzxXeVaELQ8gkQhqhEECDuSVsSu9bd1Pfovh6LOvjbQcUKsDkHjMjy+VNiKCKcb6aaaKiQqQCV6mP6bAx3+6xnCGHYqAgKsZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797510083; c=relaxed/simple;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Ohm+95aj/BdmOGxk0hn9dfSXAgwzpvNw35GC87oPUOkrT1psolWgJECBZvVi3/faQS0vj8ghWAGaTzklvXwQ/LJPbiYKajRAfu34hZ1nUbz319PWm+CAeAYQMRzUz+yxzz390ERKxUvAAdN2eYUSO+mrorbCG18WVidldg2JjaQrDJIuMq7ZXWDrd6hqwAM+AGQtlAIEK+HFNnbAAit1LFqJ5ZaVPA3mhbWsaV7thz6dFJeWd+cn/WOuadZXEqtCZZ7gPXheGLRny4npBMcAOYf3MA/CMAzc6Ghn69agUTkQl6VWc0wRaMD4bRHUrddAgwApeYOp6jEXcGkP3Pf+UQ==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yasunobu.dev;
+	s=dkim; t=1797510082;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	b=h6Tzk7VXSatBk6pHohETEt8Zs2+pyXZyCnbIlxeNMJyzzqBtlvO41i2ecZGsPRrmRgt9Uc
+	MmEepDfAqVV88YU4hxhtqUPFGI23DNKqmWEantfrJT0Fo4UNPFOJ7qWWiHow0hgMIKOxqU
+	3CrX5BcqBgf+R7dAeBlLZG6NmZrfjBA=
+Date: Thu, 17 Dec 2026 12:21:15 +0000
+Subject: Re: [PATCH] media: uvcvideo: Batch StreamCam unlinks on ASUS ASM2142
+In-Reply-To: <20261217123651.4e17f168.michal.pecio@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,92 +63,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:11:10 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: hi@yasunobu.dev
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Ricardo Ribalda <ribalda@chromium.org>,linux-media@vger.kernel.org,Laurent
+ Pinchart <laurent.pinchart@ideasonboard.com>,Hans de Goede
+ <hansg@kernel.org>,Mauro Carvalho Chehab <mchehab@kernel.org>,Mathias Nyman
+ <mathias.nyman@intel.com>,linux-usb@vger.kernel.org
+Message-ID: <179751008263.7.15277554674109182992.1869300770@yasunobu.dev>
+References: <20261119-streamcam-batched-unlink-v1-1-076bc02866c1@yasunobu.dev>
+ <CANiDSCsdaokL_2u_74b3ADT+U8TXskK53+k+hVA8D+PtttYEZQ@mail.gmail.com>
+ <20261119141956.2f320b1e.michal.pecio@gmail.com>
+ <8OGwIX2InBIZLL0RsWH226msVLPVT_WeZX97FkNQlcT6-tIFRIfbaRk3oz3T6HL94zMzJN8SPqRaL7tlQdpunveTxdM32YD1sNjzena0cO4=@proton.me>
+ <20261122235325.3526f7bb.michal.pecio@gmail.com>
+ <179743844206.7.17114872811555218692.1866939845@yasunobu.dev>
+ <20261217105429.0507d8b1.michal.pecio@gmail.com>
+ <179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
+ <20261217123651.4e17f168.michal.pecio@gmail.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1869300771
+X-SimpleLogin-Want-Signing: yes
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: get_cc() drops CC events before
-  debounce done
-- [Medium] usb: typec: qcom-pmic-typec: get_cc() still maps zero
-  SNK_STATUS to Rp-def
---
+Hi Michal,
 
-commit 6b369b9fda2fd09b8e8c9e431fce4516f811fb94
-Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+With Event Data on Linux 7.3.5, stopping 1080p30 YUYV at alt 11 also hung t=
+he controller and produced the same type 15 event as the split test.
 
-usb: typec: qcom-pmic-typec: wait for CC debounce in get_cc()
+No reboot was needed.
+Unbinding and rebinding xhci-hcd in the guest recovered the controller with=
+out a PCI reset.
+The camera streamed after a second rebind.
 
-This commit checks TYPEC_DEBOUNCE_DONE in qcom_pmic_typec_port_get_cc() and
-reads TYPEC_STATE_MACHINE_STATUS_REG when debounce is incomplete, returning
--EBUSY if TYPEC_ATTACH_DETACH_STATE is set or TYPEC_CC_OPEN otherwise.
+Without a TRB patch, alts 1 through 6 stream and alts 7 through 11 deliver =
+no frames.
+Either RFC patch makes all 11 alts stream.
+The stop hang has occurred at alts 8, 9, and 11, but not at alts 1 through =
+6.
+Alts 7 and 10 remain inconclusive.
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index d433fc3e7e563..ea2376e681543 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -388,6 +388,19 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_d=
-ev *tcpc,
->  	if (!attached)
->  		goto done;
-> =20
-> +	if (!(misc & TYPEC_DEBOUNCE_DONE)) {
-> +		/* CC_ATTACHED can still be set after unplug. */
-> +		ret =3D regmap_read(pmic_typec_port->regmap,
-> +				  pmic_typec_port->base + TYPEC_STATE_MACHINE_STATUS_REG,
-> +				  &val);
-> +		if (ret)
-> +			return ret;
-> +		if (val & TYPEC_ATTACH_DETACH_STATE)
-> +			return -EBUSY;
-> +
-> +		goto done;
-> +	}
-> +
->  	if (misc & SNK_SRC_MODE) {
->  		ret =3D regmap_read(pmic_typec_port->regmap,
->  				  pmic_typec_port->base + TYPEC_SRC_STATUS_REG,
+Regards,
+Yasunobu
 
-[Severity: Medium]
-Can returning -EBUSY or TYPEC_CC_OPEN here silently drop a CC event and lea=
-ve
-TCPM stuck in its previous state?
-
-tcpm_pd_event_handler() clears port->pd_events before calling get_cc() and
-only calls _tcpm_cc_change() when get_cc() returns 0, so -EBUSY discards
-TCPM_CC_EVENT with no retry.  Returning TYPEC_CC_OPEN while TCPM is in
-TOGGLING likewise schedules no retry timer.
-
-qcom_pmic_typec_port_start() enables TYPEC_DEBOUNCE_DONE_INT_EN, but
-pm8150b_port_res omits or-rid-detect-change (IRQ 0, which delivers the
-tCCDebounce done notification) and pmic_typec_port_isr() only notifies TCPM
-on PMIC_TYPEC_CC_STATE_IRQ and PMIC_TYPEC_ATTACH_DETACH_IRQ.
-
-Because TYPEC_MISC_STATUS_REG and TYPEC_STATE_MACHINE_STATUS_REG are read in
-separate SPMI transactions, debounce can also complete between them after t=
-he
-attach IRQ has fired, returning -EBUSY with no follow-up IRQ.  Without anot=
-her
-cc-state-change edge, TCPM stays stuck in its old state until manual replug.
-
-[Severity: Medium]
-Does guarding only !(misc & TYPEC_DEBOUNCE_DONE) leave the zero SNK_STATUS
-fallback to TYPEC_CC_RP_DEF reachable during Try.SNK?
-
-qcom_pmic_typec_port_start() and qcom_pmic_typec_port_start_toggling() put
-the PMIC in EN_TRY_SNK mode, where PM8150B can set TYPEC_DEBOUNCE_DONE with
-SNK_SRC_MODE clear and TYPEC_SNK_STATUS_REG reading 0x00 for roughly 130 ms
-before falling back to source mode and reporting Rd.
-
-If get_cc() runs during that window (for example from tcpm_init() at boot),
-TYPEC_DEBOUNCE_DONE is already set, so this guard is bypassed and the defau=
-lt
-branch for TYPEC_SNK_STATUS_REG still maps 0x00 to TYPEC_CC_RP_DEF.
-
-Once TCPM enters SNK_DEBOUNCED on that reading, a later Rd update does not
-satisfy tcpm_port_is_disconnected() and vbus_present stays false, leaving
-TCPM stuck waiting for VBUS instead of powering the hub.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217115826.6605=
-5-1-vladislav.poplavskiy2004@gmail.com?part=3D1
