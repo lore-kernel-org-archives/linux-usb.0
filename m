@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508750;
-	b=BKq98z/73MAtwsDSUkUl297/aVNUpkeuvQBimDdpnK6V7c0jKXXh/fR2ifiE11Ewwc6Q
-	 BP7KGhaxeuLDsSxwyhvP+tcuNqstWUDLxh6RXJ3pUEIiO96CapVlISApJb00/xiwnNWjD
-	 sylicaryDq6KInaWSnhqyjQrklzbJaNebdmbGaJP17F/oKEyuZJdFT16O+1WGeY79CkKn
-	 eNIOC3QM8NEHixeSWOIxVXpET3GE5r9na5v8+DFZDB96lpTryhibtptYKnf6DrOI3GtMg
-	 pFCCv+C4weyp8Y8Kb4Y1BmUAHbG4npZWSWr+VUcJ8xYjtWGAx6n3B38gHVaxIJKl4SA==
+	t=1797508758;
+	b=w2w61rzzKv2Phzx9bdtjPsn0fph7w58PN3iXKvN6DEYKqauyJDgXAWuKfYrXzdEanR1c
+	 8pykMVpFY7GcbBYxi90msh2d3c+Wgtvwyq6L2nK+tXWSYf22VVm2pXR7CeNfyhuZXlUEw
+	 FcTynHFjOgt+UkmSRBb1qhePFpNGO1jbX8h7enn2YQPAUYryBG/VhVrg/SDemODg7HkI9
+	 LHwa8KTOr4txGkjlZo8aOToi8q5PP1o61APRSmuvf/d3qHAeM/G0siJTPWvGKo/fOEcpF
+	 Sy7S0PdVxbinyQn0YVaHu5D5Z8hHSfZ3gp4RJeKe5A736/TEmtPda2uwsiK2Bq+Shbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508758;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dl/1+IHCdhH7buvCurnryHOV+3ZeJGPJnm5Px5yjl2k=;
-	b=uHCwDOQQ8wih/kGO+eSXblocxF/glPEtu6Z7A7ujxS0udwRVW9vzTihf8hRmtDAF/PX0
-	 CjSBaoIbgum71VYezayoM1JuzQvn95gUNv2jOI7lPBKmoAW3P/Hpu1M7+2EGYmDjJbSHd
-	 b67gqxccDqgTpeZB8bLISfFJUnleCcGucTAILYTrGzMK5lzS54D0y6Z2G1u/m/uwdwHev
-	 wBxh5teRFpeh5Brp6JHSqLf9h8eSRUFRGSP4lHV/L1cajYYRIjHfDN4hFbUBsygxgY3u3
-	 qNpdqrslBCaPmulupARL7pPQ/LBReMjF7B39SUh+5x4wSJDJWJl1Mpqxrd8LKf9Bidw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5btgTy49wfn42HnDDxK+7sqYBywQ9ASbTl9AVl2xXjs=;
+	b=FlvBPCErtWI5EYZPhWYfQbjyVPx1NlDyl1WKA6MW6hFHEzmWh2Gi/uD9OUx5Die4S/Fp
+	 zwRs7+FM4E3ST6ywNSaCWCDtw1J2dCZiIHEbxBbno3dghc4UsbjbEKB+Tog+vKISmQbkW
+	 y9+XASMruZ7fgQ92Juw4LPEttDCjVjN38QJbaX2HifhTvjDUAqNE3bmTU791fgc50YHK/
+	 QueDAVhJNHpzslGm3YTFeNA8CTtq9OY4qPjrs3XdtDajRmXpKhHBuIhV0Wf1woVxNLej/
+	 Cc9tDej0P1J3hrj9zaFmu+wKYIgh055Olc/3gZ6I3+HNL4wWUVfUgJxJ090J9aG0AAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qp1ptloK;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeQepAXJ;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2B2606A32C
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B2B2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284BF606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 284BF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qp1ptloK
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-924234c90b7so6005706d6.2
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 03:59:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FeQepAXJ
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c9138f7edso76041085a.1
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 03:59:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797508749; x=1798113549; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dl/1+IHCdhH7buvCurnryHOV+3ZeJGPJnm5Px5yjl2k=;
-        b=qp1ptloK/YrCNneSV8a99dPz8hlb4OXMDSLMc2cHDk1khM6NXErqCHfAEjQaoJmGb/
-         ubNWjRx9GGMeW6uLDaCoUozgQJUvFHRgo7K2bY1iGk60LikNCFYzzbMx27zg0Id3R9De
-         ynu3n8oY3GcwBZsNOU8Qw9fNaABz93flBWrVcXx+WdC/jy8g4GntWnGRQ1y7SLFNE/tW
-         XIJtME3uuxykALLMbtnrpHKTU5MCIrbtWfLXsESetp8GK3URw6HiU0OFG2LJZg/TL2Fr
-         oeti4QzVHs7gHyHxi7766HMWV3HUtKRzYEWbScfMCWbwvnnWYtw//YzdRTPsKwVZZcmA
-         bCpw==
+        d=gmail.com; s=20260707; t=1797508757; x=1798113557; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5btgTy49wfn42HnDDxK+7sqYBywQ9ASbTl9AVl2xXjs=;
+        b=FeQepAXJKJTmaIKZDYBjsoEUaNP2VtXAOrN8lj/34P0ham6Us+opqHV1ytqwFXVIoG
+         b5Zg8GpkVkeIeAldE3Xj3uHs3r6u+CgURkMU0Am4GvRktHQ3ekPeGnKfebloZOZRV26A
+         nybfV9i3I6h4YHlEQYPR7pnBiZnl3HUhZu+0llOfSPjPpmVyX3lkCXa/2N9RDXfr/rpW
+         sa+RbGx5hD5f0ZCEYEPpfsBPCUul/FPn8ml5R82OElGfuZ63nW+bZTeSQiflQKgUFeEa
+         cT6HA+4X3uJEPVhrsxRAReiPIOFJNeZFworDZPWJoG+K4K242S6Y5T0xrWyWGVzud6C0
+         y4nQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508749; x=1798113549;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dl/1+IHCdhH7buvCurnryHOV+3ZeJGPJnm5Px5yjl2k=;
-        b=Iwgt4gw16IkGUBFYTKv4FpwM9+xsuxCAfcP/x8LjQM7+WSyYOvYtvgZUHB4h6g9FIB
-         XD7AhxQJ9UGeOc2Ao/OojQxtWM9wGrmOYp9j8ZTi8ILcXCk3g4LW5swuBBof5J1nodmd
-         VIiLt1mFUuXBWKe47eieFUwPGZBpeFjhy0LSgxkqRYp7nsTHTacdoEZNcGIgZoL9hFvw
-         0jtp4ZMpJJiRk2cPJy4ZX5Y3veNMs4jpCuGBzgwvpgSWMYYI4qBFNKRnuAygXDVvSec7
-         bARlSdbdjC2O/jNFjxIHnLD7cssDhI7ZSJo+sa2PDbs9qpzVkPoAxLbZMFZ02/3ab90K
-         83aA==
-X-Forwarded-Encrypted: i=1; AL+hErF/M58pUlkX8EMfY613NSSdvB/XP0Qok6bErh4Tsh1kbjprT0mXcPpp9nJ3g4fB3dGhFn9hAb+l+e0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFNKw5k5OQ0QvdR3YPFue1Trf4lY6KUCqZ62GBravje7ygNQAl
-	ZwTEPgo7vkWQglLoCwPrS/XQOuHgSvU8IXkou4GKIpJjNpUWm3g8SeeOWXxBu/t+
-X-Gm-Gg: AZFdTZcKlK0BrQzyIorZ+xCU5CUcLliNpd5PSxdj4eYOc2F37XAvlvSfUHpD8rbOOXC
-	v3bQRBsETTLBy1IFFMRUrS6bzFo0j+1Kt0D9sUxDq+wtwXxNXft+1Hu84iJm3/+7LfNoocSu6aM
-	676aKDuWC3CR7MZudRGGvIdLze7zLL9Rzf6WdjJfcAprVkq1gwkt5mwEvn9i7bjeyDeISzYoZrU
-	kSwFWneaQ+s5zC/jjZSxYKaUdfo3lA6RvATYRyTV+YznMB5k/d+w8oT9qdcvJBxVQTV5sMAE7DX
-	APIuI4le1v9yw5cU1UfrKPpmTBx2XhY9FrzsRSt2ie9BUfRARZvgY0kbH+hVDoxmXwuKFToAAM/
-	uFNvqv2cw1FJlSVf5ilb6PEgu1GbK/lFSy/BkaHU6RxbG5KSRD+4ABKW14UWQAccV7syYwr1ixR
-	8foN2oRn4bB7+07PTVP8OzV4PY1GvtconUE7HGTPwXY2W8iFK2RFP+SikcS/zl6ttpOcf6OeNBT
-	MHvgy+hpKszc9DcODKogxB5HvlnolUhzN/Qgi9yjAo7dPmpYlhi7FMU2TAogY7KwWtdn7221Rwi
-	UbmxH8gRZvf5oz0HVPCOEKGUsl/4UOW/zBMQs7vHkNEDvLF8/uAD3GiwmBxI60zLnrT90xwzy0k
-	XhulFLBOv
-X-Received: by 2002:a05:6214:caa:b0:921:d99b:d94a with SMTP id 6a1803df08f44-924534d579dmr28741366d6.44.1797508748877;
-        Thu, 17 Dec 2026 03:59:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797508757; x=1798113557;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5btgTy49wfn42HnDDxK+7sqYBywQ9ASbTl9AVl2xXjs=;
+        b=rwfXlomNtNYT8kqwJfSAZrgN7BBs4UXwzQvqm9GmIOZ614uGVD0+gypceQh4kKugXg
+         qS5qLxMiav+sXVfUSbFpkvl29o4bg8fbyrF12Uh2o0D1FLs/LGyD7z12+6uZXlJFwpja
+         7axqkDoP7Cz1vTx/d0WAn82gtRQgMlT9SLO7kYOoeaXbEh5quHzUEOCVF+60myf2KA1i
+         N39oSLBXj6MHDwULCJfDBfPw+CFi28KumNMn3Wg04n3uza9XZAVOPdnemqcXkfgVc4QY
+         7V1aCRWIyB5Ibt3jgzo40gRN2GuCRKHB4adrjzWmisuSzLKvBTGUDQPfPW/tk9XrBcqz
+         ey/g==
+X-Forwarded-Encrypted: i=1; AL+hErGngYm6N95HVWyOmpYLKqitPSYBxEqb6f7bTcM9yXDBlg+fjZ20MUvMGVJZfY2sbPSzozfHMm0pl6U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5d0RKRbU8NhbPSzt8/5WvUaFvj0oH6c50aQrabkpHQvmZiqTZ
+	WVti7LDQuRZGkxIx/kzAYtv4WKpwCvpg1wJAS4EYZIwyjwnAm/G/bFE5xZrmxZnO
+X-Gm-Gg: AZFdTZctmGrg9uAti/engJr0JnFfiKLcGmWLP5tHyp/e/a2zJtH4DRseKo3sA4ZMS2U
+	QWICmFiutKwVLaazWTyKxqe/7ONMYk0KPq8WUmpTJNox+UIbVGRS7wtXln8o4zqOCRV/W8yZIcf
+	+0h9ABre8z+pnoXt5KiI4bnRtnhqDoRQPLMnQ+/sYH5WKS+uK+uMMAQLf9KZAKlhblQ0smCcovN
+	8FiAWD0aYquZJkchaaImWKySmXTeP/aJTGVU0Bo99EylzUXRpy0BNk4JIuxslpoDsyePu0jMgn7
+	YufdKHDpNY7sHVjDFkM7HzIMCWMaTx8fgh3LwqAYImdgXhAeEJINKCx+pMZkGJGSIYDSU/kNIx9
+	SF7GJmYAMOnoqKrUoUAD4sFCQRyVVsrtvRibooUO76TzXaJpegABBhCMbN/zGE1ac/nu0cw8j+M
+	42MOM7/c6BVrFBf5q5gwx300OsaNLM8sxjreGMu0HI1XdUD8qGZpFKckTZgRt2xzxhE+qXxcV4v
+	bql1aNfC4/CjyWr44/xQep0FOvglqE31P/7xye7vzVgun87+Up0XfABsxzl+c8En84ah4uAU2jg
+	nS6/FeLjCdsm7Tyh4GbzHPUdau91R+FtxfREBo11RRjBelxgmHgnE4WHf3jmXOl7oDEdgIl0ggU
+	8L9M5Qh4I+xnz89HjgORFXbfsG175xQ==
+X-Received: by 2002:a05:620a:40cd:b0:944:192:85ef with SMTP id af79cd13be357-94f10f576cdmr275682885a.22.1797508757077;
+        Thu, 17 Dec 2026 03:59:17 -0800 (PST)
 Received: from [127.0.0.1] ([135.136.37.44])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358475bfsm41980526d6.40.2026.12.17.03.59.05
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3fafsm42699356d6.13.2026.12.17.03.59.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:59:08 -0800 (PST)
+        Thu, 17 Dec 2026 03:59:16 -0800 (PST)
 From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-usb@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: qcom-pmic-typec: wait for CC debounce in get_cc()
+Subject: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in get_cc()
 Date: Thu, 17 Dec 2026 16:58:26 +0500
-Message-ID: <20261217115826.66035-1-vladislav.poplavskiy2004@gmail.com>
+Message-ID: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <6f792e6a-aeec-4c08-9ec6-9849d2a3cb7e@oss.qualcomm.com>
-References: <20261217064531.71725-1-vladislav.poplavskiy2004@gmail.com> <6f792e6a-aeec-4c08-9ec6-9849d2a3cb7e@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -104,28 +101,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 11:19 AM, Konrad Dybcio wrote:
-> Please check out the sashiko findings:
+On a Xiaomi Pad 6, TCPM can wait for VBUS instead of powering a USB-C
+hub. Before CC debounce completes, the PM8150B can report zero in
+SNK_STATUS, which the driver interprets as default Rp.
 
-Thanks, I tried both suggestions on the Xiaomi Pad 6.
+CC_ATTACHED can also stay set on unplug. While debounce is incomplete,
+check the PMIC's attach state and report open only if it indicates a
+disconnect. Otherwise return -EBUSY so TCPM keeps its last CC reading.
 
-With or-rid-detect-change enabled, I got an interrupt every 35 ms
-with nothing plugged in. Masking TYPEC_STATE_MACHINE_CHANGE_INT_EN
-stopped that, but TCPM then got stuck in SNK_DEBOUNCED on both
-attempts with an unpowered hub.
+Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
+Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+---
+Changes since v1:
+- Check TYPEC_ATTACH_DETACH_STATE instead of always reporting open
+  when CC_ATTACHED is set and TYPEC_DEBOUNCE_DONE is clear.
 
-When or-rid fired, DEBOUNCE_DONE was set but SNK_STATUS was zero.
-The driver reported default Rp. About 130 ms later cc-state-change
-fired and the PMIC reported Rd. I've left the IRQs alone in v2.
+I tried handling or-rid-detect-change. With no cable attached it
+fired about every 35 ms. Masking state machine changes stopped that,
+but TCPM got stuck in SNK_DEBOUNCED on both attempts with the hub.
+The PMIC reported debounce done with SNK_STATUS zero about 130 ms
+before the PMIC reported Rd on cc-state-change. I kept the existing
+IRQs.
 
-On all four unplugs from SRC_READY, CC_ATTACHED was still set and
-DEBOUNCE_DONE was clear. Returning -EBUSY there could leave VBUS on.
-I checked TYPEC_STATE_MACHINE_STATUS instead. It read 0x01 each
-time, so get_cc() reported both pins open and TCPM detached.
+I tested this with the Hard Reset and wakeup series on the Xiaomi
+Pad 6. The hub worked at boot and on three replugs covering both
+orientations. On all four unplugs, register 0x1509 read 0x01 and
+TCPM detached. After a sink-initiated Hard Reset, VBUS returned
+after 0.85 s and the tablet negotiated 9 V at 2 A. None of these
+tests took the new -EBUSY path.
 
-The hub worked at boot and on three replugs in both orientations.
-After a Hard Reset on resume, VBUS came back in 0.85 s and the
-tablet negotiated 9 V at 2 A. None of these tests hit the new
--EBUSY path where the state machine still reports an attachment.
+v1: https://lore.kernel.org/r/20261217064531.71725-1-vladislav.poplavskiy2004@gmail.com
 
-Vladislav
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+index d433fc3e7e56..ea2376e68154 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -388,6 +388,19 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_dev *tcpc,
+ 	if (!attached)
+ 		goto done;
+ 
++	if (!(misc & TYPEC_DEBOUNCE_DONE)) {
++		/* CC_ATTACHED can still be set after unplug. */
++		ret = regmap_read(pmic_typec_port->regmap,
++				  pmic_typec_port->base + TYPEC_STATE_MACHINE_STATUS_REG,
++				  &val);
++		if (ret)
++			return ret;
++		if (val & TYPEC_ATTACH_DETACH_STATE)
++			return -EBUSY;
++
++		goto done;
++	}
++
+ 	if (misc & SNK_SRC_MODE) {
+ 		ret = regmap_read(pmic_typec_port->regmap,
+ 				  pmic_typec_port->base + TYPEC_SRC_STATUS_REG,
