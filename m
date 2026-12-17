@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519529;
-	b=iPlLWtJ1y1c4slCeEijHgROyrPYgSLuK+IoonjBjQchL23RTIo37mpuyPK/ES9lVquPp
-	 2gjJ8eYuY7UC714AtwIIz9xo0uPzp6YKrJQazchiHU+7zMT7vTTh07GiGDN/bRilNIaN4
-	 tbj+rOEvcNOe/PiXofltHDQRFhVJNF4UaQBkNXgHOzJZwh7eeXXavRJYxm+HIPfW6tUcT
-	 yCmArFgOgRq0PtJWRxuZ4OMHx8Y81bCiqYGYJcqxMFObLYy5lnWl8KfIy9ev/DhGCFySd
-	 lB4HZ/ywCdNtts2tm7j62M37cxwZbenGVOHP9P/ygeR9Lt/30VsochjdCXWoOueGqCg==
+	t=1797519857;
+	b=R+PfhQzT1n57g2gXtAHtQC+e40O9My0N+ECiUeJjMHntKQRjwe7Rwc1XF5FU9U4izAYp
+	 RK4hdgsuOYtMOcBTsFIWx80UXBDNjIQNWsHdluqmebCwuA0PLP8A0NtK1AoNo0UsrLoaq
+	 TRuBAd54Y6s0x7rYMPdhJ5CNEzone4cn7SybCcmraecWL72kALIIoiA8H4bnbYKt0nWCp
+	 c/lrOQ7H1VxHbWOGEI8525YZlJtV1V9MJw8jsj6+M677HFudjamG3evr8Epeo2yVXLUws
+	 3d9j5NmeeiiEPL6HcdyXiODsAnih4A4qyTNwtlJlvYCR3VRzJDwx9B2yKd0H0ALIzAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-	b=TIPArM69l8xebMro7rb5edQPj00AnNmShXpolJ53xmWCPtv0oC1xdtKBdmozu4DPqIFl
-	 ucBeNw507BUK4dfHa/FEuIj850bMWdnHLx0pKGemghPSCv9YNJbjq3avU660CQWFG27lO
-	 DaTZ6QnzG+SZ8EjOA/SrjKUPTTNIHEPvnglbg3JNtPTT45H4zaiJDFJ6hPUYzfvlmkfNg
-	 1ZPjR0d+Dp4Qg5VEhTTFfX3An4LiXfLAc3tZuhxLf08DTzdhAuUI3/d2/sETqtrEgUC0D
-	 +6CaDlN7O4GOE/GuTWupPSes/eJ055moZHwP1FIL62eM+dxhBr5qPKI683Hzgy+T7ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519857;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UE9xjIpIW6TsdNH6YlXSRXeTovwxr2MSo4K6fy1NTcE=;
+	b=0Q7OoG8LmQEhfLhNv+Lhh1raKfaikuCmX2m8xfZUriGyiy956Teffd0kznDxnylf/aP5
+	 nVuaM+k60nBQYHoymQjHoO2nQMTwW692I89ltsw/GAVxKyjx5uqa8Y0HCnuTZOoBiCDjn
+	 w5jpj2m080fNvVcUXda3Ev4oZBXz5rxqpIc502d2VlriPFgLixK7dki2giQ+NyO10R7d2
+	 L94/SuZVilCMrMMlICV42vHCKbX22lohQOWdqqTATNkAcyKa+t9Tks+OJsO3CAPFad/xC
+	 ocK3+5nBU4oj1WVZ/wDEjLMqXmgvG5s6o7TN3FZQMk+DUQ1M2kI5jNxn0xk1gSJpidQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr+bXNH0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD080606A32D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 14:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD080606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF4606A323;
+	Thu, 17 Dec 2026 15:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921cf98f9e4so3224286d6.3
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 06:58:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797519527; x=1798124327; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-        b=fjeGmus3+2efYejDZhE3Yshhlxr69nofcm8TzlQ654y78uTcxcFv21wGm0IGkJm1f1
-         ysMrobFH1AHwJbeFhYgfHtzpOpwUA3aiyIlIVhr4Or5tZ5K4l4ioUggXhJyAaIdz1Iiz
-         PGjMLsGKEaQyt9dGK1q/loWgnC9OE96qLJoe+80RCw4XASEYuF7KIrtcYieClvSCp/wn
-         oZsEBEJNi+LF7FKvPhfr1VgEaL2ysOu7+1i0tZiym7v7cd8IJiLO5zqNiUUXS4qEmI0P
-         lAKDvSVapqGJq4ZPtuK133QbB3SlCgJzmHIvNAtzqYoP+ptM0ZHj1wPeiwdmPce6Btnd
-         yRSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519527; x=1798124327;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
-        b=Ca4A6t0aFh3gnjPmZ7h2JHHE2rJ1Wy1h5X+/HNBLMW0CdCLyeNKV4DQXc766tNE9xE
-         MKgoN/otu39RGPZ84RHaL0WPEJAWRpoSH8raoxTQLspoqkWsOu05VpnHwwSxDV+CV6/d
-         B2zMnPasAsH8HsrxZzlmxFY4Lu0sHBz0eP16RDLXkp+66O0jsLUirEcm6Xf8fU2I4LlR
-         ztPFBor9rESwuQ9XPKrk2bdwtmkYQNuVG4V+pYmHmbGYFgs02IBBs7aY0m7jR/HWLRKH
-         aB67qgNFBzJ9qAUP+tYY4IanymdoJa84jQrikszaQ1T+bxdiSgY4ry+5QThb07ghjVDL
-         zSgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAP2AOjQegRcGTBIP3f9ZqwKzd7w0tLdcDZAbhWTNznvmvHy7RFs/oT543e1KKddMAtHSwNcE8uGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIN9RbcgkZ/MQsbIj9KVWbe2LrjxQ20FLibcvfRvLi+MaZSoRK
-	OezQNQVUT3dJlc28wgCGAz4fcri92aK18czltHkm8wl8R4BFatrKi0AKD/M2gXzR1A==
-X-Gm-Gg: AZFdTZfQF00MzV+wCzB27iit2JPKWSdFWL97aQ8WnWAL0TV6tXWBvh5QH/arJNzAl4D
-	x8Nc9Aj7yX6UJQfigX4jgsiuoOKG4aR8GSC80T008p0aycM5/Hl/rODigPAMTp/CYzf4Ksw/nsa
-	4yr7aouqeExorCQsjaeqW/LzkERf1F9GpRgaJxcI15yCNA5zcaMkT5v+PXdP7b7MnGCzKJN5/HK
-	idzkutf6PHbPE9mH3399k5vct5gqnx3w8EW5kaYM3E1fgx2WFKxPLb5DOahX02YbqDb4+0KOKU8
-	TTtJYCdRClEdw4BFUUkd1nI7wvzbrgxu3HOuUaccOAZ2zm4UHwJjyFrkNZBEQhMB54LYh1FDDjU
-	6XEVxchXtNcgPHDQhTPk5duz2L57deBjCatcgy0a3gnTBCOskxmddnUCq9veFs8gMRrkSZ+w45A
-	25rk6LS6YsqOpM4mXXZcrm7/UvhgWnE7Y2GZtSs2I+g1H5aFJFg8eIE+5QiIkvF8iqZNWf2dFiP
-	3w1jK4WcYPd2jC2m3HkGHsWH/B9Z9JTnmn7tE+hGML9fW9yL2mZxKssNyZkiHXl/ZMdfRuO0mF9
-	Yn0RGeVr6sxhU3ljCEJrcQFeSMqreaGibgHVeeGZAIaq1JLHPi9yDztgHtOvJODfjXDEMC7L00Q
-	+sU2n+DlCNDACUA==
-X-Received: by 2002:a05:6214:5344:b0:921:91b0:b6b5 with SMTP id 6a1803df08f44-924533a6863mr36954996d6.50.1797519525665;
-        Thu, 17 Dec 2026 06:58:45 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841e7asm46156526d6.34.2026.12.17.06.58.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:58:44 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:58:42 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: syzbot <syzbot@kernel.org>
-Cc: syzkaller-bugs@googlegroups.com,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
-	linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
-Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <1e27dfcd-a8b0-447e-9396-6ae4add72e7d@rowland.harvard.edu>
-References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr+bXNH0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FAEA1F00936;
+	Thu, 17 Dec 2026 15:04:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519857;
+	bh=UE9xjIpIW6TsdNH6YlXSRXeTovwxr2MSo4K6fy1NTcE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nr+bXNH0LVgwCqXiVkZ0AVfeYy8A/GNVBvgpDhWxLKTZO9jkycMWPpvvQNpoOfvJg
+	 cjOFxBmmtmH+ygoUiV/ckCqiIQYBUF5iase978O4+n0dLqX9/NDZIE4PjAg6Mu77k1
+	 1HoT3nZvbMSiQnmjj3RsiksWDx2pxgz11y805AFiKqzDh4jKu5p5VSlpsNRoWS42nq
+	 gWv/KvH8VLdJjWGYncc3Y4EJfJxPL3uBVdNBpMK0x6kruz6fhLw8i06BtJD71+N9fn
+	 TTkP3LKSCbue0GeWKTLuFkYsSUiX0lFEBUnSu3IXdEj+xq0xI3t7YLTzvAHpR4UO7H
+	 dUCR2GtawhYoQ==
+Message-ID: <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
+Date: Thu, 17 Dec 2026 09:04:12 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,106 +51,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Content-Language: en-US
+To: Michal Pecio <michal.pecio@gmail.com>,
+ "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>
+Cc: Philipp Plocke <philipp.plocke@delta4.net>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+ <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
+ <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
+ <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
+ <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
+ <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
+ <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
+ <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
+ <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
+ <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
+ <20261217122801.636af6bb.michal.pecio@gmail.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261217122801.636af6bb.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 09:05:10AM +0000, syzbot wrote:
-> From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> When a user writes a file path to a configfs attribute (such as the
-> lun.0/file attribute of the USB mass storage gadget) and the path resolves
-> to the same configfs filesystem, lockdep reports a recursive acquisition of
-> the sb_writers lock on the same superblock. Because configfs attributes are
-> regular files, vfs_write() acquires sb_writers via file_start_write() for
-> the configfs superblock before invoking the store handler. The call chain
-> vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
-> filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
-> on the same superblock. Because configfs and sysfs cannot be frozen, this
-> report is a lockdep violation rather than an actual hang.
-> 
-> Fix this in fsg_lun_open() by resolving the filename up front with
-> kern_path() and validating that the target inode is a regular file or block
-> device before opening it. The resolved path is then opened with
-> file_open_root() instead of filp_open() and released with path_put(), and
-> rc is explicitly set to -EINVAL if the opened file is not readable.
-> 
-> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> ---
-> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-> index 75831f2c7..aa0b70f7f 100644
-> --- a/drivers/usb/gadget/function/storage_common.c
-> +++ b/drivers/usb/gadget/function/storage_common.c
-> @@ -24,6 +24,7 @@
->  #include <linux/file.h>
->  #include <linux/fs.h>
->  #include <linux/kstrtox.h>
-> +#include <linux/namei.h>
->  #include <linux/usb/composite.h>
->  
->  #include "storage_common.h"
-> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  {
->  	int				ro;
->  	struct file			*filp = NULL;
-> -	int				rc = -EINVAL;
-> +	int				rc;
->  	struct inode			*inode = NULL;
-> +	struct path			path;
->  	loff_t				size;
->  	loff_t				num_sectors;
->  	loff_t				min_sectors;
->  	unsigned int			blkbits;
->  	unsigned int			blksize;
->  
-> +	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
-> +	if (rc) {
-> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
-> +		return rc;
-> +	}
-> +
-> +	inode = d_backing_inode(path.dentry);
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-> +		LINFO(curlun, "invalid file type: %s\n", filename);
-> +		path_put(&path);
-> +		return -EINVAL;
-> +	}
-> +
->  	/* R/W if we can, R/O if we must */
->  	ro = curlun->initially_ro;
->  	if (!ro) {
-> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
->  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
->  			ro = 1;
->  	}
->  	if (ro)
-> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-> +	path_put(&path);
->  	if (IS_ERR(filp)) {
->  		LINFO(curlun, "unable to open backing file: %s\n", filename);
->  		return PTR_ERR(filp);
-> @@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  		ro = 1;
->  
->  	inode = filp->f_mapping->host;
-> -	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
-> -		LINFO(curlun, "invalid file type: %s\n", filename);
-> -		goto out;
-> -	}
+++
 
-This leaves the driver vulnerable to a TOCTOU failure.  The first check 
-of whether the file is regular or block gets made before the file is 
-opened, so in between a malicious user could change it.
+On 12/17/26 05:28, Michal Pecio wrote:
+> On Thu, 17 Dec 2026 12:39:46 +0200, Neronin, Niklas wrote:
+>> Could you test one more thing? This checks whether firmware reacts
+>> to OS Owned already at boot, or only looks at it when entering S5.
+> 
+> That's not exactly what this patch tests and we have already tried
+> clearing OS-Owned in xhci_shutdown(), but without touching USBCTLSTS.
+> The patch is still worth trying, even for its side effect of logging
+> the state of USBCTLSTS registers at shutdown.
+> 
+> Another possibly interesting test would be to see what happens if we
+> set OS-Owned and then immediately write the original value back and
+> thus clear the bit, long time before shutting down. If, by any miracle,
+> this turns out to work, maybe we could get away with setting the bit
+> on suspend and clearing it on resume.
+> 
+> And I don't understand how unbinding the driver makes any difference.
+> What happens then that doesn't happen during shutdown? Is it just
+> a matter of timing (see above)?
+> 
+> Regards,
+> Michal
 
-There's very little overhead in doing this second check.  You might as 
-well keep it.
+Maybe this points that the problem is Linux resetting the controllers to 
+D0 on shutdown.  This is the major reason that my series for "S4 at S5" 
+was being developed.
 
-Alan Stern
+With patch in place can you apply this series?
+
+https://lore.kernel.org/linux-pm/20261102-superm1-s4-at-s5-v1-0-313e0012dd39@kernel.org/
+
+Does issue still happen?  If not; it's another strong reason we probably 
+shouldn't be putting controllers into D0 at shutdown.
