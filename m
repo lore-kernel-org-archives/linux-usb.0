@@ -1,71 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533883;
-	b=LSQ4VP9aN8Eqq1W/8UnMWS5/lwEmrTJkXmG51U9Opp+l98Ai0es8xMFI0YFzMsZtGxng
-	 o42NbZMpXdjw0f5T0Nm4AO9xQTvZczh0U5hm9lIFBj1IaqhcuBzwnxAY6i4AY1yCZRR6T
-	 go2mMtPbYNduh3nq/AmmmQhWjTEgSJfUG6ZXzhhf1EhsE1KS+PhKOLIyUAtzQPe9fNWcH
-	 YcevoDm34ppWkPgYgLBFT42zqwskaPfmLItr16a3xIEG5n2Qs8ciFjJC1Kd07HlwmSYQ6
-	 w9g/nxNLLV/1bzXV7TmnDP+PZHIQJUJXrK6TwmoT0kDvGJinD6MwrwCJUCMoa44s6LA==
+	t=1797534590;
+	b=VoDlb5GJ0AYM0yY0h8oy/g3d5PKx49veqQetzAdXZhab8mQJ8ORLieCJ0W7P+gEpX4E/
+	 gLrDkw7dYtL0aCDxI4rOvtXVFVlRGRh09jad2n8ixwODROcGUwqARJIUWyAtuZTjI7SA3
+	 1La428ELLDqE4ORrgbt5u2ID+wM+zMAseKNpIBxPNeMYsaYnKFfCL38hLW7AT5ni8RTNV
+	 5l0hxpUTCvVsEbUcTS26ewN4b+20BJi9uWqF7vupljFOwzsPCzqDSBz6uCElvxSMXYiCU
+	 wyTFqRHlxK/IVsR7qE9gHBAViE9hhglC+mAKH73IrKqh8nClR3yFcBV/X1LsZdL6Btw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-	b=jhs1RJy+AU+3ysP2+XS6XKOWIJLlusUN75hfDDJIczJvcPLGVsLYaXX01acJavQjJZyz
-	 EtYUfTB7Vg+MvfJ9isAV/7GvD3EfolnP4/FsjjLedETxLaweSMSRWvOE/1Dg63HX9qo3O
-	 qFZQoOoUv+3p9g1iRZsdEIKRRYKWg4kEo37cTGWlV9HeZ/+qAfAOFPnpiLcIDUARovw8q
-	 F5a6OTIAPaQbmXe0uC98ODFnYCuSma32a77LsBKYFkf0fPZswku7jQ2PH7MxOARXvvGRi
-	 FlL6jGEWs6Hlmt6Or9rlzWTlQvUJwPbuWqkMPOHQacLT2xTlYp9xGowJlpWxx+4LWXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534590;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hFl/4MejtgNlM8gDi+qOymGCsaBqiDI5wAKVzVgnMMA=;
+	b=La7keantN+4mlM1ltx+3giNrf3LDVR6WZR5QGSVHs9uaiJ+zpqRG25kMlQqCytCfEgY+
+	 oIJdv1CybB/4jaZm6jw2BXxQ2+xImtRbm+wzOD5nxVo4whuXrSViT3kuIk0E5kj2J0c3o
+	 RCdL/nXHM/3aBMzRVOA+InrqP9MnDfhMxqKAdNxKxClYLEz3xAOlsPL/8Ws7RQFOLLZPU
+	 ckAWIz+fj8jpzJxczSw+7PzaLVi1J20CmpOa1o7XXZSti33JM3FtjhJ6yoAF7m55+H95W
+	 ArGxFp1ZSbHVJgoMmzWHh9/5ulc9HTqK5rsV8GvNk5Eq/8vLpsE71lF0wQ5ygVmEIew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h165REYq;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGW1ezfv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA6B606A329
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 18:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA6B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD9C606A337;
+	Thu, 17 Dec 2026 19:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h165REYq
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so293462485a.1
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 10:58:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797533882; x=1798138682; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-        b=h165REYqAbZtWFn1Ae1D9MRfnE2dmJzXLe4cu/1YgnAQNAYmKhqUfTpfmAIuJPmr47
-         IRPRZl/mGKTMc7SHo8fBRwFZHmAzNjPQzC2R3MQR+A8xlbqsqKQ9f5zC8V/Emga4E/Wj
-         ueB7JDeCp06an2dc788Kcxccm05b6Susc1Bsc3rzkdkvxuHyZghNgcrUi9ONZh846Enr
-         +XB8WtTQ+Wp5tQWef3dAwSeuLxtmMMd11tZOeOExj0cycPb0PICMQFilBz3KvRMOovzH
-         K29ZEgxeySKkWiGiMqMR2H5y2wFnvrEc/gLoQ2saJUYygolXKSGdLmOnmJGz83aDZZNX
-         MlIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533882; x=1798138682;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v7VWMQkhBIueDeQNuG3u28wbpc9KPm6fcNYf8kUO2WU=;
-        b=SNeEtxigLhwbSix6tuil7xciHcwGkB6oGoYJYhr6ArRKqW07HqsjvLbjxa68coONjl
-         vAG5rZg4mPPFJ2i/fD1xpHUgx+080z+XBTojwy35IfnYZsmENR8rXKiEuJU9ydUhcPdF
-         wLIfojLx0svENCj3vVBK6tYVI49aNl1Nxp8hc9GMZ3gRCZuN8mdkIiHjzNu0Dq88U2Wj
-         lUDPAE6IaIaN7QTFPnKZ4ijqX2826n0DWBT1QpE6umgXjazkark1ZJZmxU3Kb1zNyRyD
-         /ApbAwuVjeK08xfr4T40PjDBgyYeMXGPG1KpQEo4h2a9sgJPJqqejpzpUST+tBq4MRiT
-         kGrw==
-X-Gm-Message-State: AB4q+uGhPUHu0yFld3cNaCmMHvyvwsKBfmG75Ifwj0L85eQ6B/Pc/cE3
-	Qgj2h30wvhuAFW1WMCjlRilg4PJOgILNIRRtz28a7XqrHXvTRk8Zd+q1ut6ts4tSMaqRs20L6SO
-	0TtIMqmVA0yJj9Y9+9Kq3cw==
-X-Received: from qkntr14.prod.google.com ([2002:a05:620a:2d8e:b0:94c:8dca:a13f])
- (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:4556:b0:93e:49eb:a274 with SMTP id af79cd13be357-94f11ff6c8emr512182085a.23.1797533880111;
- Thu, 17 Dec 2026 10:58:00 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:57:54 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGW1ezfv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12101F000DA;
+	Thu, 17 Dec 2026 19:09:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534590;
+	bh=hFl/4MejtgNlM8gDi+qOymGCsaBqiDI5wAKVzVgnMMA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OGW1ezfvWe8EfPZhgExKlkmmDqMBZixSfrYX5+KLP61rxiMTYqqYDw5A720K8mvhv
+	 q/UZ6NMUPTnFsNGuesXmc2x0FFjHcMW/ilO12Fxoy1JGbcGZxKAIs5NwGOgF69HYLx
+	 nu4Twxg/kU6sWroety7sx34uS8M44Xt7sRLYqoGFxr1zpfdboojnGTrcbWLITNRfvs
+	 UyEJLBUtMo9SZKdEFE6I4vksSusGAOUpQzu7fwe+v+to5Nmj5Pr3N0foZfhrtPS+oF
+	 y5H2DmnkayB/tGyxF7J1+7qw08C+Lb5FG+LYrwoKaiekUCKGBIgM3Mx/YZ3Y883Dze
+	 KiOsU/9SiVwOA==
+Message-ID: <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
+Date: Thu, 17 Dec 2026 13:09:48 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,69 +50,114 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217185756.3837321-1-madhavadas@google.com>
-Subject: [PATCH v3 0/2] usb: typec: ucsi: Handle composite error masks and
- retry -ECOMM
-From: Madhavadas Pottekkat <madhavadas@google.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Madhavadas Pottekkat <madhavadas@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Content-Language: en-US
+To: Philipp Plocke <philipp.plocke@delta4.net>,
+ Michal Pecio <michal.pecio@gmail.com>
+Cc: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+ <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
+ <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
+ <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
+ <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
+ <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
+ <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
+ <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
+ <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
+ <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
+ <20261217122801.636af6bb.michal.pecio@gmail.com>
+ <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
+ <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
+ <20261217181101.62faeb4e.michal.pecio@gmail.com>
+ <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-This two-patch series improves UCSI error handling and transient CC
-communication error recovery in drivers/usb/typec/ucsi/ucsi.c:
+On 12/17/26 11:23, Philipp Plocke wrote:
+> Hi Michal, Mario,
+> 
+>  > What's the runtime PM state of this controller when bound and
+>  > unbound?
+> 
+> On Debian 6.12.122 (OS owned commit included):
+> 
+>    bound:    control=auto runtime_status=suspended power_state=D3hot
+>    unbound:  control=auto runtime_status=suspended power_state=D0
+>    rebound:  control=auto runtime_status=suspended power_state=D3hot
+> 
+> So with the driver unbound the controller is in D0, and unbinding it
+> before poweroff avoids the warm reboot. In an earlier test, keeping
+> it bound with power/control=on did not.
+> 
+>  > In such case we could try setting the bit on suspend and clearing
+>  > it on resume
+> 
+> This machine is a KVM host, so I can't easily run suspend cycles on
+> it. I'll leave that one to someone else.
+> 
+> Mario, your series fixes it here. Both patches applied cleanly on
+> top of v7.4-rc6 with the OS owned commit still in place,
+> CONFIG_HIBERNATE_CALLBACKS=y, and my local workaround (unbinding
+> xhci_hcd from a shutdown hook) disabled. Same kernel image for all
+> runs:
+> 
+> - default (hibernation callbacks): 2 of 2 clean power-offs, the
+>    machine stayed off until woken via WOL. Reboot is normal.
+> - shutdown=legacy: 2 of 2 warm reboots, back after about 30 s.
+> 
+> Since the fallback path behaves like shutdown=legacy, the clean runs
+> did use the hibernation callbacks.
+> 
+> I didn't combine it with Niklas' patch: with your series
+> device_shutdown() is skipped, so xhci_pci_shutdown() and the code
+> Niklas added there never run.
+> 
+> Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
+> 
+> Thanks,
+> Philipp
 
-1. Handle GET_ERROR_STATUS Error Information as a 16-bit bitmask rather
-   than a single scalar value in ucsi_read_error(), so composite error
-   codes reported by a PPM (such as UCSI_ERROR_OVERCURRENT |
-   UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90) log each active condition,
-   return the appropriate errno (-ECOMM), and log zero/unknown error
-   bits at the end instead of falling through to "unknown error" and
-   -EIO.
-2. Retry partner polling tasks in ucsi_poll_worker() when a callback
-   fails with -ECOMM, capped at UCSI_ECOMM_RETRIES (3) and paced with at
-   least HZ delay to bound lock contention on persistent errors. Also
-   mark queued partner_tasks stale in ucsi_unregister_partner() so stale
-   retries cannot fire against a newly connected partner, preserve
-   cached connector state across failed reads via temporary buffers in
-   ucsi_get_connector_status(), ucsi_get_src_pdos(), and
-   ucsi_check_connector_capability(), defer publishing 0 alternate modes
-   until no non-stale ucsi_check_altmodes() retries remain, and suppress
-   dev_err() for -ECOMM alongside -ETIMEDOUT in ucsi_read_pdos() and
-   ucsi_check_altmodes().
+Well unfortunately Rafael isn't really a fan of my series as it stands 
+(he sees it at risky as it's a pretty big change).
 
-Changes in v3:
-- Patch 1: Unchanged.
-- Patch 2:
-  - Keep ucsi_register_partner_pdos() and ucsi_check_cable() unchanged
-    to avoid single-role PDO re-queries on power events, doubled 10s
-    -ETIMEDOUT stalls on passive non-eMarked cables, and SOP' plug
-    altmode retry issues.
-  - Mark queued con->partner_tasks stale in ucsi_unregister_partner()
-    under con->lock so delayed retries from a disconnected partner are
-    dropped even across rapid unplug/replug.
-- Link to v2: https://lore.kernel.org/linux-usb/20261217062650.2954177-1-madhavadas@google.com/
-- Link to v1: https://lore.kernel.org/linux-usb/20261217055646.2906771-1-madhavadas@google.com/
+But this really boils down to what PCI core is doing in 
+pci_device_shutdown().
 
-Testing and tooling notes:
-- Verified with scripts/checkpatch.pl --strict and W=1 compilation of
-  drivers/usb/typec/ucsi/ucsi.o.
-- Drafted with AI coding assistance (Google Gemini) for patch
-  implementation, changelog drafting, and build/checkpatch verification.
+3ff2de9ba1a2e22e548979dbcd46e999b22c93d8 resumes all PCI devices in 
+shutdown and I think is part of this problem.
 
-Madhavadas Pottekkat (2):
-  usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
-  usb: typec: ucsi: Retry partner tasks on -ECOMM
+Basically that resumes the device; then calls the shutdown callback and 
+leaves it in D0.
 
- drivers/usb/typec/ucsi/ucsi.c | 162 ++++++++++++++++++++++++----------
- 1 file changed, 115 insertions(+), 47 deletions(-)
+My patch series puts it back in D3 because it uses a different path.
 
+Let's try something a lot more minimal.
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Does this work?
 
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+index 7efe808cdf0cc..462556fc10a1f 100644
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -573,6 +573,8 @@ static void pci_device_shutdown(struct device *dev)
+          */
+         if (kexec_in_progress && (pci_dev->current_state <= PCI_D3hot))
+                 pci_clear_master(pci_dev);
++
++       pm_runtime_suspend(dev);
+  }
+
+  #ifdef CONFIG_PM_SLEEP
