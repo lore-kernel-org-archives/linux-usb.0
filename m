@@ -1,123 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497079;
-	b=LLcRnh9xvPvFPpC76Nu66nOpt33JTftcAgWPb7GXkVlDD5oVdktf6fVS1en8JeTOmpVk
-	 f4Z4K/U+maj9OkB3XI9jTpXwTqOpNN+lkoG0QjMiw6kCtRV6hS2nC2uwrCQ0mCkDdip4P
-	 h/xItBN4f1PLdVydR+8KUdNPFwCTU8CVg6mzJauZUnhTmeugWVW8zBLOKAvMQguzlR0gk
-	 XZmqvkkCiDlcO28F9JHX/haFpzYzpTMkjIX+/y8h/71J0b6lnqivOlg0gZWKhxWqSNkHX
-	 kirH+0jTmex6ADVEke3IhW6vgo3lb/BunGuhaK6C1lUgWUfvTVg3kHRq0tuPs+4Nt9Q==
+	t=1797497257;
+	b=4taxbdFmAZXIlv0Qhr9Rr1ivc0Xd66QxRjQxggVSL6FqYFvMOLczgmlt8iJnmvjs4oft
+	 bmHhHxq60SX4JTaNrJGKk4roG0c96KYg07UQaVexMKAz8OIewleQlpLdzY59DjxzUDrgh
+	 Wa8+Dzlo4hxtc/5b0ARIHOILYOaDTxQAbwgudOFhLFN0mYeTMLeDPyXkZ01jyTk6g+2tr
+	 +7yoJMuXMFWVGZOQKS8rvb1rXYQAlsa/uCSbH6uiXsUDTfMprSzpun9SstMv7aOX2BVjQ
+	 SCsjBGJtMys+atXGdKtcWAaHPeA7SSyeGKZugOqiqMciR/RRJRRX/qWMPkGoeYtnr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497079;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	b=zFfc3b1vN0ZhshWFMqzcCRcUTytdm+LCPTKEvolVnWHaJ8cqkv3plaAMOJiy4udTgr2q
-	 sexFMGwrpvCs7PR0froTpwrlTXRA6dhqXaCosxgBe+GM4+Aitb0Hn7KVSzPminPHTllEg
-	 ktrPITnNlbsULtIhPbiwItphdApC/FmVJOgnRNHM/p+1r+7nrK1HjD57tOCFnz2KgbDqC
-	 zOO9opiZc+JL1U2si8UvV1KIq0rQ12vx5hP5DRqI7NI9DPMn9fYdblfww1XeoGv9lSiU7
-	 GdjCr+cLmLQ+vzPe8TZ9TvNgoMNEUgn9aXCo0OgnQ1W7jPLTu2cNGoJ6Bel8/S3p2Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497257;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKhahlkvxa8=;
+	b=pFZAD3LCquucvP1/WCt6L+aqX8r+5uwbCNxc0TqLUjxpT49v4r9iDElH7Ebq8gTt08dL
+	 0dDmyQ3vzqs210wxYphYmh0ZYVkvwwlRYwbykBs7tevYMN0bR3y9wmNaOyl6WCMmkEDEm
+	 RDwVKEoqNVBYKV/ea3FFJe6mu6eisUqO55BGBvVn1H3nxP7SdJxUgkasd4q9bjnqVb9VX
+	 N7+GV0fcJclZPAWRKsZnd8BixmQ2UT/A5u3xbUgM5NRkbIN1oKYRNmgiS9aZLkp5WtfH6
+	 nFKKZnh/owO9mvUAfABrJlb5BquCPkNFrjXF9+6IgLztl8GW0MXfrsJjLLNbsD/t8Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XEeXQ2vI;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFD0606A684
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 08:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFD0606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2C4606A695;
+	Thu, 17 Dec 2026 08:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C2C4606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XEeXQ2vI
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 089A7240107
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:44:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797497074;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=XEeXQ2vI+RNqZAiVDATVeILr8ftCek3zNDjhtmyzf6EZUPDik5y7PL5FX/wel34H5
-	 ycHJMEzdldOmoKdwQAJEclY0QuYza16p8wSBQX1N1K6waxsH5aEIoWotYKar1M6hcg
-	 hI2f2tjkueqIKN6b0ysPfZxgRmxNkhMPJSdiVYkzuFGhsRd7IYVBIh83p+D8KqAztc
-	 7phv1l+m33UXC3fYoCOqa8eQd3NIT3RpfsIZ4n2iYTOaU543+tX7Q9MOtnwCDSP3A5
-	 LxWnYQYQQLnxiPPM7BIziSRHhKF/L9KHYZ+unuNE7bgcMDkUL7VF4LQ9yWKeRcuI4g
-	 N+bkYcQmZl9uw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqkqK4pfsz9rxL;
-	Thu, 17 Dec 2026 09:44:29 +0100 (CET)
-Message-ID: <30618f5ecb404a25c7aacd7843561d653667145a.camel@posteo.de>
-Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
-From: Markus Probst <markus.probst@posteo.de>
-To: Gary Guo <gary@garyguo.net>, Igor Korotin <igor.korotin@linux.dev>, 
- Danilo Krummrich	 <dakr@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun
- Feng <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross	 <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot	 <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
- <work@onurozkan.dev>,  Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Johan Hovold	 <johan@kernel.org>, Michal Wilczynski
- <m.wilczynski@samsung.com>
-Cc: rust-for-linux@vger.kernel.org, linux-pci@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-pwm@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:44:32 +0000
-In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
-References: <20261216200806.1110049-1-gary@garyguo.net>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-L+ldKwRuvSakw/FtCXAZ"
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3c5806589;
+	Thu, 17 Dec 2026 08:47:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKh
+	ahlkvxa8=; b=nVeoj3YiRUKTrSlibmBMeMBJHabOd1uzDxtyJLV+RbnlrZWxfPU
+	glOW3/TK9aEGY64Sg5B/fSZztbtvXfudwwiTUNn1cUxBvpVahXE7lTNtkgtDPwJF
+	JQr0QsTmUrEeUW6tAqkYmjbdnoyP4IljlZuGjOK40GugFPwrTIuda3RQYEEQUk/w
+	/vDe1HBk4sjVu9XnLz5EA3/JncVyIEW/naHh2A6i/HyEIuUAHRVdWo3yp/D4DYol
+	JzVJ5V+L/K07oHiWFDK6aowfQehGIslcUG/UBO1QKO/GQqvStX2dZSUX/q0crLuT
+	8SGo2ifUL55hxURTK8TY0K/EAb4wAIbJCeQ==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cv4np-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:47:35 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH8j8Mc305283;
+	Thu, 17 Dec 2026 08:47:32 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BH8lWt6309592
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:47:32 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
+	id 25EBA21CB5; Thu, 17 Dec 2026 14:17:32 +0530 (+0530)
+From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        prostitisgabriel@gmail.com,
+        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+Subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
+Date: Thu, 17 Dec 2026 14:17:15 +0530
+Message-ID: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -127,66 +80,86 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b23a1a7 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=tfFCo6DTah99csKg0gsA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX7CzU9yAbenLW
+ 9sAZdyBnArXGT9KIfkMZHg1TaRZpFevGur0bdUpEgNalu92vnuquw7PtRJI3gimop3F4RFt+uPj
+ R3ylb+lz/Ghn8OnNhjDd+OCviXCGSvk=
+X-Proofpoint-ORIG-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX+yYFzrBiK55/
+ Op6BU2c7OzyP0vB6AzxgPduyJyb12/lJwrjKIrkiAUIKdbfmkXk0b3VdpxhGT2SKGVWpOdGNiTz
+ QiC8B1lvJiuwH9moKpC7w6f+KrHtILGGGVZGf3YWqv0/XP4Zgg06gpBvgCDyGHhuZrbaheICsr1
+ oKir1sxzyr3inHm/oa5I84vce9KD9yYmuJDg/sybVgBC51D2m62oQZYE+KDkamORMLS04SpRkLa
+ bCIW/LgDertZquMzcATrV7k5CNSZ3+90eVXeyTeP47712XkqhLpR1+xaW9NZuFIHWy68pSncjkP
+ 5F/j3CNqONuVsWAVyBueQa+T3/EakZ/IuQ63mE+dLbfw8z4p7SYtYa7QmXKszoeFgN0hvFLa6IR
+ yKKypqWQJAl4B5W/cdAbZ7M9G62zB0n9GWChZ4txadeAoXR7lc/5S2zHaYtBStk7CV58yApNne0
+ 3Py6jsMyHTcGpaMTJjw==
+X-Proofpoint-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1011 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170034
 
+FunctionFS supports asynchronous I/O requests that are completed
+through ffs_user_copy_worker(). For asynchronous reads, the worker
+temporarily accesses the submitting task's memory context to copy
+received USB data into the userspace buffer.
 
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+The FunctionFS memory-lifetime handling keeps the mm_struct valid
+while asynchronous requests are pending. During completion,
+mmget_not_zero() acquires an active reference to the address
+space, which is subsequently released using mmput() after the
+userspace copy operation.
 
-On Wed, 2026-12-16 at 20:08 +0000, Gary Guo wrote:
-> Rustdoc strips shared common indentation from code blocks. These code
-> blocks have a "///```" instead of "/// ```", causing the common indentati=
-on
-> to be zero and thus the leading space of code block is not stripped. As a
-> result, the rendered docs have a spurious leading space. Fix it by adding
-> the missing space.
->=20
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-> ---
-> I leave this as a single commit as they look like copy-pasted from a
-> single place, and trivial enough to be taken via rust tree or
-> driver-core tree. I can split this up if people prefer.
-> ---
->  rust/kernel/i2c.rs      | 4 ++--
->  rust/kernel/pci.rs      | 8 ++++----
->  rust/kernel/platform.rs | 4 ++--
->  rust/kernel/pwm.rs      | 4 ++--
->  rust/kernel/serdev.rs   | 4 ++--
->  rust/kernel/usb.rs      | 4 ++--
->  6 files changed, 14 insertions(+), 14 deletions(-)
+If mmput() releases the final active reference, it can trigger
+synchronous memory teardown through __mmput(). This teardown
+calls exit_aio(), which may wait for outstanding asynchronous
+I/O operations to complete.
 
-Reviewed-by: Markus Probst <markus.probst@posteo.de>
+If these operations require completion processing on the same
+ordered FunctionFS workqueue, the worker can become blocked
+waiting for work that cannot execute. During USB gadget teardown,
+ffs_func_unbind() waits for the FunctionFS workqueue to drain,
+potentially resulting in a deadlock.
 
-Also, thanks to this patch I discovered the incorrect use of "# use" on
-the `serdev::Driver` example [1]. I will later send a patch to address
-that.
+This condition was observed during USB gadget teardown, where
+ffs_user_copy_worker() was blocked in exit_aio() while
+ffs_func_unbind() was waiting for the workqueue to drain.
 
-Thanks
-- Markus Probst
+Replace mmput() with mmput_async() in ffs_user_copy_worker()
+to defer final memory teardown to a separate kernel workqueue
+context. This allows the FunctionFS worker to continue processing
+AIO completions without synchronously waiting for memory teardown.
 
-[1] https://rust.docs.kernel.org/kernel/serdev/trait.Driver.html
+Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+---
+ drivers/usb/gadget/function/f_fs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index fb485cbaa495..ae429f6479b7 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -867,7 +867,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
+ 			kthread_use_mm(io_data->mm);
+ 			ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
+ 			kthread_unuse_mm(io_data->mm);
+-			mmput(io_data->mm);
++			mmput_async(io_data->mm);
+ 		} else {
+ 			ret = -EFAULT;
+ 		}
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsjoOYbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS9MsP/0SpqaUrKT0LtHfLMto0
-YMKASSnrov2v5fvFFZNIQTA+oWpE8gjxXjWMxXIk45Dv6KJwSN3gwKIycXgw3a73
-FdQqA6EKMbfDgzZhKEJ9I8UGWI3ZmIGmBM+JWStiUn4GnZqADTcMnG3j9nAcAFML
-JvkyTZndJW9WZB3/OG/ypYbL0puwcwBjeInpPPd9ISyUYS1s/GXh+jaO5cYELiz+
-V28d54RUiGMndKRudWmTK7n3bTgoX4yOkpvp8rnAH8cte6dv3pRVvkPUHXvq1E6G
-wQUrsjaOsiWnOVoFIerGR/1baVBbdCjc9EQAXI5pC4C/7zxazwpfUgzKYd+ezdns
-JrDQ2KKRcHdauIxDiqsvI1nmG0M2Qnl3/iUH41S0B24dc9HFP/0u1sj8NiW87KfR
-iYRuWh+xmawZ5gUoMaxf8HcbhyhqRs0DsMLleeUG8B3+tvZRODqMIBMCvol8WizK
-OzpK4a9T+lieKX/kXAKdHF0hRGO3DKkWi3jdUrAaV+MvafKVVdnTGZ2GSPRm/Wj6
-El9T9TkKPxsGqj8l/lHa95f11oiLfNo5fdkm7c3JtKTI5e2X1itoyly6LtCEfUKT
-+3XBIikHsR4kizeXzSGK9k14IPTKa1IM2KKpRFPxpDnaLnU+Yjor9aANmBDyNLRV
-qUl8HwLrGE9u6YOiVxliFv5x
-=1Ep1
------END PGP SIGNATURE-----
-
---=-L+ldKwRuvSakw/FtCXAZ--
