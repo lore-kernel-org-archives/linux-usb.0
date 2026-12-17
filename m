@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498346;
-	b=nUSizOl27CRbhfzzARGnpW4X4pdGhrr1suXpZIkyBxeyxG0PTmuunCP8HyrP0EwCJQq3
-	 mH3Fy++QOPW8UIla1STrQev3jXWXWfErNXKbC0zLG9fpH2Wq1Qfn9MBLe9nehr5s7Lb+c
-	 JhkboHyRvJystU3iQFWf3DvDcn9b3Os10Wv7mPbWxPb6sQzAvWRmd7fBdo7mboKJ4mfu7
-	 wPMBX4NoZ/qIGFtw4bHSOnNWdXWH1rAq5F2V/pVG4Y31gr5kt02o1JaHUBtZKGfOC8xXa
-	 1xcs1znYIU32PzMnK3PhACvpS7VxQawuei4RDPqliAjZhy4GUps4xcL9IvVoLcggMzg==
+	t=1797499210;
+	b=lXcKHCF42H7Z2upKf89p+xXJPtPDfeUTIoCRScKMPqelwiP8bWmhwXMHJ05hJlWGrjeT
+	 9FvqffOd15EmcZvkoMy8R8Pr4CIVWu9rqckTfn56qIH6q5UCGFgft7S3Xkh17D6g24mlg
+	 01Z/a/W6t0kMxokW/X7g/m2wsYIDCjnD3Sdo117NR/v6JoDv5PFtMvpnz74cRi4lOMM9l
+	 yVXtgPBmuNb4ujeHSmkoHfxPr2eCODHeyCLDxvyym0h9rRITYQEXERkYrKzDYodsD03+V
+	 8P9VxEFFTOk/5Clkydr2y1nHijGZQJtmYOTtvx6rbFzCEUoWLGAZVt9+LkxQiS1P5dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498346;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499210;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DsGUHDXP+Bl5KgMN2rNeZ3gE+OpnKcGTAN8eQhypCP0=;
-	b=RuMA5LykQLrqmmHLADgHFRIipvnSe8r9pBogDAdEpSJKRoULkv3Vb2KDfzVq1gTdCwpJ
-	 q2aUXYxAeb3+4pqucJG8elq96P7gSxjyxRSkWdDQieUQIw7hJsO8Ipp4m5aDh5m8DLR6f
-	 EvuB3M4VSO3pQmq9sPQ3fFfb4bZspjGWvhiyrXT0xNxQQFLJMEMva6wfqnwbC/EkF/p2G
-	 OGzElKi4JLpQAmRURpCKi/iD5uDOK2Qu0hCHG51D3mtz+hFXPrcYYw682oARKsWtFAwUR
-	 BDe1MlQyAZzN/mXoZzudeCtmDBZb8GBxP2wg1T2zBpi7Y/W+/3MHDqfC684QA33KFew==
+	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
+	b=N/aoEocSErlnm2k4SBO7cjO6EL5eNidv9SF9WL6736J6+H84u7oPGjNzfswG2W559xFx
+	 4iRyVBwpGEYkc8BbXWF/33K/exNSbOcLjZYVzNormbtDSbkBJZ4G3RNrLCxJCyaS86GYV
+	 B5kERWFh2uexnk2vyNq10ykwEwUlM8HXD9Tapabg49xcfFGeIBQmzyGdKJy23NLYLmzYZ
+	 fuGdmlWdAKihNxlAKEmKtL6R5WLmskudqFd6bkJ/VkgKtBrul8Z1XOHnldHguef2N9gAA
+	 UJGl5m61C67nH2UMQNZ/swfZhQHxSPyDyW+fYTzN4NalTLFqnXR3hQU11Nxz5noPxNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCQ9UHQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CA4606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E386E606A331
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCQ9UHQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4341F01564;
-	Thu, 17 Dec 2026 09:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831541F00936;
+	Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498346;
-	bh=DsGUHDXP+Bl5KgMN2rNeZ3gE+OpnKcGTAN8eQhypCP0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bCQ9UHQZlWD8NN583IWBmI2Fv8zWPeyz+CqhkOpE7x5MAKDAOiJoUOCOykwXQML0+
-	 csiLTj/9G50uMkpLP0Y5mbwjJxrqfbdqpbYdfFLvzXOxxPE2bogg2QQ4WijV2kH8bY
-	 WvkEY7g98V9WHthyXOkNF6eL+MoS8LgdTLiXXXq4WHlkwa4bGUUyQ3HOXLSH8Cd8xF
-	 mF1vjub92jk/4w6DHmiUlH0wlkz+rPy6iYa1xv4+cCMvb2J1BjIzX8ZUuWZZ6QtOvK
-	 nkxnLq8mb5c5NVU2wOMyiGQ41nXKurFuv/klx+lCiaQn6O79SWnStLslYOBnEagZ9m
-	 Ve27iq0TBpfVw==
-Message-ID: <sashiko-outbox-274854@kernel.org>
+	s=k20260515; t=1797499209;
+	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=O9zaAS9Qpc+WjtJZ6kbw+lL0KH+Cc43itU9bwT0/WVY20sJqLksS9zQrbcwFzqSCH
+	 7IjiZOwwmVVgUFZLf/IQlinduxCf1VvVEXTT5uPiCwcEqUeV9PCPghkFaK7YzrnLgX
+	 vP3Nho8XWbLNAre2BySwYg7+5kRqrDrca8xdxMxuOKHaSmM8B5qUPPLD/IkzWbPOu2
+	 /Yo/izZF25JWaj/TuCjVyDWtxABzK9PqoLjiDthlbo67LxzFtwzSqaarCDf2UWY9S0
+	 0wyNwohEP62jIT/wyqOe/y13AY44pLA5K/ZQwVKRMG77Q0swn4j1DUxqClNTAKraLU
+	 YJOcX3AmmWDYg==
+Message-ID: <sashiko-outbox-274879@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] thunderbolt: Allow link retraining on system resume
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SHUsIFl1cmFuIChDVyk=?= <yuran.hu@hp.com>
-Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
-In-Reply-To: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
-References: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+To: syzbot <syzbot@kernel.org>, linux-usb@vger.kernel.org
+In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -59,107 +59,108 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:05:45 +0000
+Date: Thu, 17 Dec 2026 09:20:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] thunderbolt: !runtime gate in tb_switch_resume() skips
-  direct_complete resume
-- [Medium] thunderbolt: tb_port_wait_for_link() misses ports already in
-  transient unplug
-- [Medium] thunderbolt: 6s serial polling in tb_port_wait_for_link()
-  stalls resume_noirq
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: gadget: fsg_lun_open() still opens configfs/sysfs files
+  and deadlocks
 --
 
-commit caa339ec6e2902f4c99281f3ca5dbe1b93fc2df2
-Author: Hu, Yuran (CW) <yuran.hu@hp.com>
+commit 56ec609832115fe197c55b66e043219834766efa
+Author: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-thunderbolt: Allow link retraining on system resume
+usb: gadget: f_mass_storage: use kern_path() and file_open_root()
 
-This commit splits tb_port_wait_for_link() out of tb_wait_for_port() and
-extends the polling limit from 10 to 60 iterations (6 seconds) on system
-resume once a downstream port reports TB_PORT_CONNECTING.
+This commit resolves the backing file path in fsg_lun_open() with
+kern_path(), checks that the inode is a regular file or block device,
+and opens it with file_open_root() instead of filp_open().
 
-> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> index d22d8db8f8906..be2809a03e959 100644
-> --- a/drivers/thunderbolt/switch.c
-> +++ b/drivers/thunderbolt/switch.c
+Link: https://syzkaller.appspot.com/ai_job?id=3D51bc4b0c-018c-49b6-ba27-c5a=
+411bdae5b
+
+> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/g=
+adget/function/storage_common.c
+> index 75831f2c7abeb..aa0b70f7fa32a 100644
+> --- a/drivers/usb/gadget/function/storage_common.c
+> +++ b/drivers/usb/gadget/function/storage_common.c
 
 [ ... ]
 
-> @@ -542,9 +527,13 @@ int tb_wait_for_port(struct tb_port *port, bool wait=
-_if_unplugged)
->  				return state;
+> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char=
+ *filename)
+>  {
+>  	int				ro;
+>  	struct file			*filp =3D NULL;
+> -	int				rc =3D -EINVAL;
+> +	int				rc;
+>  	struct inode			*inode =3D NULL;
+> +	struct path			path;
+>  	loff_t				size;
+>  	loff_t				num_sectors;
+>  	loff_t				min_sectors;
+>  	unsigned int			blkbits;
+>  	unsigned int			blksize;
 > =20
->  			/*
-> -			 * After plug-in the state is TB_PORT_CONNECTING. Give it some
-> -			 * time.
-> +			 * A link can appear unplugged between training attempts
-> +			 * on resume. Allow six seconds in total once training
-> +			 * starts, without restarting the timeout on each poll.
->  			 */
-> +			if (system_resume && state =3D=3D TB_PORT_CONNECTING)
-> +				max_polls =3D 60;
+> +	rc =3D kern_path(filename, LOOKUP_FOLLOW, &path);
+> +	if (rc) {
+> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
+> +		return rc;
+> +	}
 > +
->  			tb_port_dbg(port,
->  				    "is connected, link is not up (state: %d), retrying...\n",
->  				    state);
+> +	inode =3D d_backing_inode(path.dentry);
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
+> +		LINFO(curlun, "invalid file type: %s\n", filename);
+> +		path_put(&path);
+> +		return -EINVAL;
+> +	}
+> +
+>  	/* R/W if we can, R/O if we must */
+>  	ro =3D curlun->initially_ro;
+>  	if (!ro) {
+> -		filp =3D filp_open(filename, O_RDWR | O_LARGEFILE, 0);
+> +		filp =3D file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+>  		if (PTR_ERR(filp) =3D=3D -EROFS || PTR_ERR(filp) =3D=3D -EACCES)
+>  			ro =3D 1;
+>  	}
+>  	if (ro)
+> -		filp =3D filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
+> +		filp =3D file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
+> +	path_put(&path);
 
 [Severity: Medium]
-Can this miss a port that has already dropped into its transient
-TB_PORT_UNPLUGGED interval before polling starts?
+Can fsg_lun_open() still open configfs attributes and deadlock on
+frag->frag_sem?
 
-For active USB4 ports, tb_port_resume() calls usb4_port_device_resume(),
-which is a no-op for online ports, so downstream links start training
-concurrently when the router wakes up.  tb_switch_resume() polls ports
-serially and recurses into each earlier port's subtree before moving on.
+Configfs attribute inodes are created as S_IFREG with i_size set to
+PAGE_SIZE, so they pass the S_ISREG() check and are opened synchronously
+by file_open_root().
 
-If an earlier port delays polling long enough for a later port to enter
-the ~2.4-second TB_PORT_UNPLUGGED gap, all 10 initial polls see
-TB_PORT_UNPLUGGED and max_polls is never raised to 60, so the dock is
-still disconnected.
+CPU0                                CPU1
+flush_write_buffer()
+  down_read(&frag->frag_sem)
+                                    configfs_unregister_group()
+                                      down_write(&frag->frag_sem)
+  fsg_store_file()
+    fsg_lun_open()
+      file_open_root()
+        __configfs_open_file()
+          down_read(&frag->frag_sem)  <-- deadlocks behind writer
 
-[Severity: Medium]
-Does latching max_polls to 60 on a single TB_PORT_CONNECTING sample risk
-long serial stalls in nhi_resume_noirq()?
+Because rw_semaphore read locks are non-recursive and all configfs
+fragments share one lockdep class, writing a configfs attribute path to
+lun.0/file triggers a lockdep warning immediately and deadlocks against a
+concurrent configfs_rmdir() or configfs_unregister_group().
 
-Once max_polls is raised to 60, there is no cap on subsequent
-TB_PORT_UNPLUGGED polls and no shared deadline across sibling ports.
-A failing port that briefly reports TB_PORT_CONNECTING stalls for 6
-seconds, and tb_switch_resume() accumulates those waits serially.
+The same recursion happens on sysfs, where kernfs_fop_write_iter() holds
+kernfs_get_active_of() while kernfs_fop_open() calls kernfs_get_active().
+When no writer races, fsg_lun_open() attaches the virtual attribute file
+as curlun->filp, pinning the owning module via try_module_get().
 
-Because dpm_noirq_resume_devices() waits on async_synchronize_full()
-before resume_device_irqs() and later resume phases, multi-port stalls
-block whole-system resume and can trip the single DPM watchdog timer
-covering nhi_resume_noirq().
-
-[ ... ]
-
-> @@ -3609,7 +3614,7 @@ int tb_switch_resume(struct tb_switch *sw, bool run=
-time)
->  		if (!tb_port_resume(port))
->  			continue;
-> =20
-> -		if (tb_wait_for_port(port, true) <=3D 0) {
-> +		if (tb_port_wait_for_link(port, true, !runtime) <=3D 0) {
->  			tb_port_warn(port,
->  				     "lost during suspend, disconnecting\n");
->  			if (tb_port_has_remote(port))
-
-[Severity: Medium]
-Will passing !runtime here skip the 60-poll budget on direct_complete
-system resume as well as runtime resume from USB4 sleep?
-
-USB4 routers and the NHI enable runtime autosuspend, and nhi_pm_ops has
-no .prepare callback.  When the NHI is already runtime-suspended before
-s2idle, pci_pm_prepare() enables direct_complete and skips
-nhi_resume_noirq().
-
-System resume then runs nhi_complete() -> pm_runtime_resume() ->
-tb_runtime_resume() -> tb_switch_resume(tb->root_switch, true).  Since
-!runtime is false there (and on runtime resume from
-usb4_switch_set_sleep()), max_polls stays at 10 and the dock disconnects.
+Passing an empty filename to file_open_root() also relies on an
+undocumented VFS LAST_ROOT short-circuit in open_last_lookups() to skip
+mnt_want_write().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MW4PR84MB13699F59DA=
-73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/f403ecb8-069a-4a9a-=
+b676-70d8f92c872e@mail.kernel.org?part=3D1
