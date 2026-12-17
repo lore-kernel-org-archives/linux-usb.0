@@ -1,59 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510085;
-	b=k2v4iCtRoRyXHXVVochcuFccdZChZBcdMM3aX/rVh6q3xlJslq/aEcr1kX6uDJ2Fz1ce
-	 9CItLXZ6tiZsdaxYr1UF5qIM0mIPsMRCIX3NOWuNoGfdNf0TBvKK5l6PwcmMB1+gKfzhL
-	 kg9Mo7xi5gPtNUq1KwugnK3BxkOGi4k7UWLv6lK28JopiA2t6MN9LkoVTV0/oeQbpOlXi
-	 AFvvBG13wYcvX1vJ4L2YuYluR9xf8fMoF/WNO7XTqLXOykDkfinE8U+e1FEppn3Z7eqtF
-	 Bayt/V6FKkdGk37otVomNXGnO6jCNNS18ljRtDGpkOvX+prFZ5nI9uvwsdaksF7KHoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510085;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
-	b=pfhTIXGqVZbTzE73blSHhn31v9HZb8M2W3Uc0DIQGk231c7gZkaBm5szgsh8kME8KhMI
-	 Pgk6F5/pxNyItSwT+IWKGBt7ul8FUvOGyHgxVsNO6XTPiKhU8pK37khs298EIACEpoEeF
-	 JN7hOGQ9OimzIMT+9hlkuma5e5GywqiGTkd4NCKGUFkMCpWdXSEdkCUfNokm4oNqmK8fd
-	 Uq/yd1PvkyVmuOz0TejNLQF3n8pvcA2xttkSFD4L/AI0GkIipkdn/PlARS/k0vC/wOSUs
-	 Ob0BTWkmeOl3aPXCWSmG1ED2+oCY4ojmrCzU2r/VVnx4QgpyQfpoD01DkHnzAJGfcFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yasunobu.dev;
-	spf=pass smtp.mailfrom=yasunobu.dev;
-	dkim=pass header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h6Tzk7VX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.170
-Received: from mail-200170.simplelogin.co (mail-200170.simplelogin.co [176.119.200.170])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797511942;
+	b=uyCW/e8sax3KFQaN/rWHPcYlmgu4N4dD2viFaW8lmgyXPwHBzWbjUEf74bXRzpRR2SOu
+	 Vmah4fzfWfbUcae44Tc2kmnCOc7hAm+x7x/q2ox0hecYCojmgjG5Yqsuwk321dxte26YR
+	 FnQ5ZJRE8APRMb0JscgXksyvDrlPSyqkBVI7PL8I+/NASx94ElB1VAcz1wsFqyqWVjN7x
+	 gSnH8jN4yIWHCaFBRFXKo1UhBIra7XYJuKI0uQfYats3s2O4cFW/pxcmg/3AvKU7MufzW
+	 VMJaOw8SMnBk/OtP+5xq8IlbcaZB1M9nzmrt3Mni6hkboTJjhTnwFSpXdNB2Y0xC+FQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511942;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=LM1zapkUnoV4j5wEAbXMaDPzADz+tx5Yo1Xbm2YhzXM=;
+	b=W1qf1DV/mjEsBHgBsTbMUkRbx6c6itLNeSTlv4LHXEVj4+gF3/43kh7SAL7C5kmFu6NR
+	 rLRFl1JJ6ifxw3wAQZ3Yl10y1+rndVxAraEuT9nsvX+eSrbYnt3uR9/1RYA8JwLTlXPDT
+	 KmUu+Ya+SOAaOOvqeYQXLA4TnINmlBzHdKTp6wcATAfxAUlXS59pZXGnoj5E21McMpJOY
+	 9lf+8/gJ20VZGo2kctFUXPqtb4wc7kqBpaefVT+EfVpq4bdh9gPsxY0udkozKR7bmkkXH
+	 9W75dJ4jDx64UlxIbp5yM7EZaQU05jjZppax9cmMhq65eX9QsQUJ6FtxL7OEKPPjmnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e8Xsnzsk;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=lpzg6s6L;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBA5606A68B
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 12:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBA5606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yasunobu.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yasunobu.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BD4606A323;
+	Thu, 17 Dec 2026 12:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10BD4606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h6Tzk7VX
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797510083;
-	cv=none; b=taoUjMVlx8w+d/emX4lxUxg1cbErsyRKLcTnDTvd0mY+RTTiSnQTzDlbbORF7w6ZRlVXVaK/h7CzZXOVDHssfR0C4Fq0AVU8UITsqbbWKlmktWTMgWgmHlJWAr30AbTGVog0Lo35SeXC9Xbrv8DV2CADXps34urbpgRlLFsOgdZewaxjA5BiCEQ5SLD3zcwYle4DSoXVFQ2ZswWXByYI3hfdq0XECgqZ3uGKb0S6qMWw9ijDyUxU+DzxXeVaELQ8gkQhqhEECDuSVsSu9bd1Pfovh6LOvjbQcUKsDkHjMjy+VNiKCKcb6aaaKiQqQCV6mP6bAx3+6xnCGHYqAgKsZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1797510083; c=relaxed/simple;
-	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Ohm+95aj/BdmOGxk0hn9dfSXAgwzpvNw35GC87oPUOkrT1psolWgJECBZvVi3/faQS0vj8ghWAGaTzklvXwQ/LJPbiYKajRAfu34hZ1nUbz319PWm+CAeAYQMRzUz+yxzz390ERKxUvAAdN2eYUSO+mrorbCG18WVidldg2JjaQrDJIuMq7ZXWDrd6hqwAM+AGQtlAIEK+HFNnbAAit1LFqJ5ZaVPA3mhbWsaV7thz6dFJeWd+cn/WOuadZXEqtCZZ7gPXheGLRny4npBMcAOYf3MA/CMAzc6Ghn69agUTkQl6VWc0wRaMD4bRHUrddAgwApeYOp6jEXcGkP3Pf+UQ==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yasunobu.dev;
-	s=dkim; t=1797510082;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
-	b=h6Tzk7VXSatBk6pHohETEt8Zs2+pyXZyCnbIlxeNMJyzzqBtlvO41i2ecZGsPRrmRgt9Uc
-	MmEepDfAqVV88YU4hxhtqUPFGI23DNKqmWEantfrJT0Fo4UNPFOJ7qWWiHow0hgMIKOxqU
-	3CrX5BcqBgf+R7dAeBlLZG6NmZrfjBA=
-Date: Thu, 17 Dec 2026 12:21:15 +0000
-Subject: Re: [PATCH] media: uvcvideo: Batch StreamCam unlinks on ASUS ASM2142
-In-Reply-To: <20261217123651.4e17f168.michal.pecio@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e8Xsnzsk;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=lpzg6s6L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797511934;
+	bh=DzEtPimqfcx8JrlQ2bk+YhhGIXjEJwmYRTCp6ro5R/k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=e8XsnzskvaUfrQPncyUS2rLsZzQ4v7xGSSA9blx6XFGhPJpO13bQgfoNRIAdnGPxl
+	 ZUgE5b7L76JobgZWobiuB7UTSOu80eIxLO4vKDYYFaIthtFF3KXBW/Bm1fCk0tB2ro
+	 bqETZyjjDcnrJIQPprHRYOALmduItTXAFdvKbS3aoKO09uxWt4+6nQ99nmcEJARWCR
+	 JpgvtSWRvb6AgKUH+dPjkujAojsli3JiXQHIU/K7dSgyG8D+rgjfSlHroWStYPIrRb
+	 BDaxRhY9wbAK8WaALxvCmqzNoDHfWHOwk5fgl7t+z3amZ1IRo5ZjVyuFWMytCvRkDw
+	 cptUGzBuST90w==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 05BA54A1E0; Thu, 17 Dec 2026 12:52:14 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797511931;
+	bh=DzEtPimqfcx8JrlQ2bk+YhhGIXjEJwmYRTCp6ro5R/k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=lpzg6s6LhxBDj82K0b0KXay6Qvisst0k67N4dWBP9P1tCUHAsgRnlm0RG5Ppyz9E4
+	 a1Q7Hk1S38BybwMIrrqIpd+maoeLp4NF1qbCCGlVsx7rfPz8AORmDN4IbjmTqjzqZf
+	 emE5cc3mvrGL6788OeLHa+uzN7psIYyuDumfJmolNd7JkWuXUcveySIf+1KJajs8Fb
+	 wIyIM029FGY0VwipQYtkVXRpNsK+EPWEF3wanU5UZbAq4nfTkUMxD1oFo1yJebadWI
+	 9Q4jd4DF9j+7ZZJah/aFXIalqQPnoz7LquGf90YO127TWUujiBN1OJVZQgCG4i8LYT
+	 HvlAsQnNkQ9ug==
+Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 102B74A1D3;
+	Thu, 17 Dec 2026 12:52:11 +0000 (UTC)
+From: Birger Koblitz <mail@birger-koblitz.de>
+Date: Thu, 17 Dec 2026 13:51:56 +0100
+Subject: [PATCH net-next v8 1/2] net: usb: ax88179: Make
+ AX_RX_CTL_DROPCRCERR setting chip dependent
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -63,45 +75,89 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: hi@yasunobu.dev
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Ricardo Ribalda <ribalda@chromium.org>,linux-media@vger.kernel.org,Laurent
- Pinchart <laurent.pinchart@ideasonboard.com>,Hans de Goede
- <hansg@kernel.org>,Mauro Carvalho Chehab <mchehab@kernel.org>,Mathias Nyman
- <mathias.nyman@intel.com>,linux-usb@vger.kernel.org
-Message-ID: <179751008263.7.15277554674109182992.1869300770@yasunobu.dev>
-References: <20261119-streamcam-batched-unlink-v1-1-076bc02866c1@yasunobu.dev>
- <CANiDSCsdaokL_2u_74b3ADT+U8TXskK53+k+hVA8D+PtttYEZQ@mail.gmail.com>
- <20261119141956.2f320b1e.michal.pecio@gmail.com>
- <8OGwIX2InBIZLL0RsWH226msVLPVT_WeZX97FkNQlcT6-tIFRIfbaRk3oz3T6HL94zMzJN8SPqRaL7tlQdpunveTxdM32YD1sNjzena0cO4=@proton.me>
- <20261122235325.3526f7bb.michal.pecio@gmail.com>
- <179743844206.7.17114872811555218692.1866939845@yasunobu.dev>
- <20261217105429.0507d8b1.michal.pecio@gmail.com>
- <179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
- <20261217123651.4e17f168.michal.pecio@gmail.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1869300771
-X-SimpleLogin-Want-Signing: yes
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-fcs-v8-1-ff94e9fd3421@birger-koblitz.de>
+References: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+In-Reply-To: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+ Birger Koblitz <mail@birger-koblitz.de>
+X-Mailer: b4 0.14.2
 
-Hi Michal,
+In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
+actually instructs the MAC to leave the FCS attached to the end of the
+Ethernet frame when sent by the USB-adapter to the host. This was
+tested for AX88179A as well as on the AX88772D, which behaves the same
+as the AX88179A in respect of this flag, as this refers to MAC
+functionality and the AX88772D is merely a AX88179A with a different
+integrated 100Mbit PHY.
+For the older AX88179, the behaviour does not change.
 
-With Event Data on Linux 7.3.5, stopping 1080p30 YUYV at alt 11 also hung t=
-he controller and produced the same type 15 event as the split test.
+For AX88279-based adapters, the flag must be set in order to receive
+complete frames, however, the FCS is not necessarily usable, as it
+is only part of the transferred up-to 8-byte padding area, and for
+some frame-lengths only 2 of the 4 bytes of the FCS are transferred
+to the host.
 
-No reboot was needed.
-Unbinding and rebinding xhci-hcd in the guest recovered the controller with=
-out a PCI reset.
-The camera streamed after a second rebind.
+The AX_RX_CTL_DROPCRCERR flag has no influence on dropping of corrupt
+frames already by the USB adapter.
 
-Without a TRB patch, alts 1 through 6 stream and alts 7 through 11 deliver =
-no frames.
-Either RFC patch makes all 11 alts stream.
-The stop hang has occurred at alts 8, 9, and 11, but not at alts 1 through =
-6.
-Alts 7 and 10 remain inconclusive.
+Use read-modify-write for the changes to rxctrl on AX88179A/AX88279.
 
-Regards,
-Yasunobu
+Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
+Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+---
+ drivers/net/usb/ax88179_lib.c      | 12 ++++++++++--
+ drivers/net/usb/ax88179a_devices.c |  5 +++--
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..8b9fafb7139a4cdad2a88916dd3452d2971f5585 100644
+--- a/drivers/net/usb/ax88179_lib.c
++++ b/drivers/net/usb/ax88179_lib.c
+@@ -352,11 +352,19 @@ void ax88179_set_multicast(struct net_device *net)
+ 	struct usbnet *dev = netdev_priv(net);
+ 	u8 *m_filter = ((u8 *)dev->data);
+ 	struct ax88179_data *data;
+-	u16 rxctl = 0;
++	u16 rxctl;
+ 
+ 	data = dev->driver_priv;
+ 
+-	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
++	if (data->chip_version >= AX_VERSION_AX88179A) {
++		rxctl = READ_ONCE(data->rxctl);
++		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
++			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
++		if (data->chip_version == AX_VERSION_AX88279)
++			rxctl |= AX_RX_CTL_DROPCRCERR;
++	} else {
++		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
++	}
+ 	if (data->ip_align)
+ 		rxctl |= AX_RX_CTL_IPE;
+ 
+diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+index 69095110e70435806a99274c50d79e86016ec9a0..7192674690749bcf2953d774630e8de32ed5c386 100644
+--- a/drivers/net/usb/ax88179a_devices.c
++++ b/drivers/net/usb/ax88179a_devices.c
+@@ -1216,8 +1216,9 @@ static int ax88179a_reset(struct usbnet *dev)
+ 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
+ 
+ 	/* Configure RX control register => start operation */
+-	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+-		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
++	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
++	if (ax179_data->chip_version == AX_VERSION_AX88279)
++		rxctl |= AX_RX_CTL_DROPCRCERR;
+ 	if (ax179_data->ip_align)
+ 		rxctl |= AX_RX_CTL_IPE;
+ 	if (dev->net->flags & IFF_PROMISC)
+
+-- 
+2.47.3
 
