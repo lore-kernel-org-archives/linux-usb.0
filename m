@@ -1,63 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538815;
-	b=o3YhAo0JdjgyJff6RJR5GqSR096m4v5EdefGWvR+wS1XBQ+jfEiuXDYaCoNYNFOqsR0O
-	 noYMy9dcXUSWI9eKAJsgOaBnZ0dpMOtnUB0W3y8Vzmpb69Taf0b96EL2Xy7lNYYGE+ikc
-	 tNXcyPSDYXkO8/aKcPRBP1+oXJJaI8jQ7c9APSf+jCf0Uveig9AmSXuzgo2z/AbUiOg8G
-	 GwDNVQ97YYFkM/JwpJ8OwYqPqA/V4x9NIVgv6rKqtlm84gF8fRucCTAvlTHzsyl79SD1X
-	 VYTqO1i7paxObpk5hg/gLf5r0ewDK1xcVOEwsXpF7+AL1Usq5C/e1ifDhQeWhldFyCA==
+	t=1797540092;
+	b=34i+1NDGCSzJMkIz3wuVdbGJchmX/kGKXAkUYdU15DIgzBVIj2rywwPCadWdLisi0ASx
+	 B3Opk1+FYAHp4z9EMO78qOLp0CyJbr0tYp3pAGmxLXatbcAZkDvExQkAneigdU4hGX6om
+	 q/aLEXeSluqQw9RvvQw7cVK/tFTAGLj/C6n0EegknS/8oUUvE8hdJ21n1ZhZe5hwYC1Jm
+	 6SX2KU+moihnO3Z2y8SlEPtRgDHEyC+gefLJyyw0PiJpGGKlPnV22ZstjohadYiUNLCpN
+	 H/Lfn87/9BNFbnlPmrul20snbqzWwb9pMjNfrbMQfQve9uLm6YEzAvIEo9EMCkwHkQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538815;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
-	b=3hnEdBJF7QqPHFjVoNLdKxRKTwjp8w7eJjoNPnwWF4lExH6XgQ4hvwKiaBsUc3Jc1X10
-	 fAEouKLHwBl2KUOz/3fkxvbnhEgaE7soGaai+0bSb177HD1/YSjA6OWdieR253R6X5gWQ
-	 Is0i34JGxc0uQoXOZ5A+lwAqDnLLxPODGb0I7zSoeLekQ3IZtev3Q6yIKDFBDhmxR0AEj
-	 I8zGQE3wCpExJyt/0JFRjtrC6nSn866DKxbePXWfcBRf/cL/LPSLOFpnqSWC7kiEmFQpx
-	 t+S5D88InmvETiPOtM45HXnjBt8qUW2VrzOJ5FPICoWz34eeupziLa//+G0LkEn6EMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540092;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=NgBT1u9aUlhLGUPUPR6Zl/ZE2AX3YrYw1ZEBNGBEOfo=;
+	b=n+SAGeikYLVZnwlXO4qDXICJM/Z3dwHF4lzWJV00CVz6JDWAZcnyO28zhUUPOMZC4j3g
+	 59EUd+9dETmSS/FQKd6vOmMzLTu0nXNSDboDqSelkK4dVeH16mLi/F/rV6ppF6/Q/ptQg
+	 0Ku0q7hB2/kSFqDyQGCWFucxh9Tn5/zCz+0knCRIoZj5ZJYthU1OEBA3Dzdtsl4DKAUy3
+	 LbWvWaO/93NKgG7iFBJVOEbGTWs39EV8y/w817lY6lkxVvF8Ju2C3WS3o5Md4/ri0cUrJ
+	 +EkfJehQCsMC8b97gckE7EH+OV4171RMhw2AqWrf6MDTYO6fyLHL4Q9V2rQEClwJQVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=delta4.net;
+	spf=pass smtp.mailfrom=delta4.net;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=SXmou2ux;
+	arc=none smtp.remote-ip=193.26.158.167
+Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFF6606A32D;
-	Thu, 17 Dec 2026 20:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F484606A31D;
+	Thu, 17 Dec 2026 20:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F484606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA301F000D9;
-	Thu, 17 Dec 2026 20:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538814;
-	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IScGSO7p5N1TS5BU9bQG6oz/HUWNiU7fSn6qb0NEDPVuJM2gfeBbuN3+URhxmE7D8
-	 HUn2FS2oq/HH5p+xZilmD/+5vxYQyfNSigBTJd39QBWqhpvKHJDIwBDf+aTskU1WFY
-	 E5E/fclJBqwCPPhpW+OQnyJxsiVu34z4zsh/LchM81PC37x5mYasuPcAViWJrCKn13
-	 FRRciMOqV7wYU7t9fhzVn1c5LYZvBU2XES5BDTUATtlRgT9Hk6THY6rBjF/ZjuH6Fd
-	 0CL1NTloIkxhr01+fl1lKagK8gcEr30XYcWfSDfNmYGDXhEcVnZDsX5OJiJJEarzHi
-	 855LaeT0mHAjQ==
-Date: Thu, 17 Dec 2026 20:20:10 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: usb: microchip,usb5744: add support
- for USB5734 hub
-Message-ID: <20261217-handwrite-unselect-e5335a98b3f9@spud>
-References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
- <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
+	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=SXmou2ux
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A0EB960E1F;
+	Thu, 17 Dec 2026 21:41:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
+	t=1797540083; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=NgBT1u9aUlhLGUPUPR6Zl/ZE2AX3YrYw1ZEBNGBEOfo=;
+	b=SXmou2uxVdtD5kdKP7JzliwtqSFRg2YGl/H29DaVqbNdmptZlrO/KPb26SJdn7lkwbASvQ
+	Epfhyo7JE6on9/uj9hczUGHk0Sb3LlRacqtENgaxoeL85Mm9bLdZjJFCAZ73e0yzZpsGrn
+	kX/7JM0fdMYvxc92pCEt4cRreDjkQrpK9bl5Xu59roGdx4Pj2xXcyPbWMhS1fowVpZG7IP
+	UZvOOrVaCDuFtIuNIe9Sn1CNMl5QFtm+q6txZ/0cx4iss9Tdt1rejKJ783qtvANM/XiWCn
+	DSSlXhKCKPouN9ON7f/8BAAP/xmBywOor2mZYMomlQoPkSxXK2WQ5g1hIUy4aA==
+Message-ID: <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
+Date: Thu, 17 Dec 2026 21:41:19 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -67,106 +55,71 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xDjK/CpgEhbjsHvX"
-Content-Disposition: inline
-In-Reply-To: <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Mario Limonciello <superm1@kernel.org>,
+ Michal Pecio <michal.pecio@gmail.com>
+Cc: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+ <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
+ <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
+ <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
+ <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
+ <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
+ <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
+ <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
+ <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
+ <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
+ <20261217122801.636af6bb.michal.pecio@gmail.com>
+ <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
+ <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
+ <20261217181101.62faeb4e.michal.pecio@gmail.com>
+ <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
+ <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
+Content-Language: en-US
+From: Philipp Plocke <philipp.plocke@delta4.net>
+In-Reply-To: <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
---xDjK/CpgEhbjsHvX
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Mario,
 
-On Thu, Dec 17, 2026 at 08:57:02AM +0100, Alexander Stein wrote:
-> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> USB5734 has nearly the same features and interfaces. The main difference
-> is special Mode allowing to reverse the direction of the upstream and the
-> first downstream port ("Flex Connect"). This feature is accessible at pow=
-er
-> up time per hardware design or at runtime. Runtime support can be added l=
-ater
-> if needed.
->=20
-> Add the USB5734 as compatible.
->=20
-> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+ > Does this work?
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+No, 2 of 2 warm reboots on top of v7.4-rc6, back after about 30 s,
+same as without it.
 
-> ---
-> Changes in v3:
-> * Updated description for new USB hub
-> * Added the new HUB to the property constraints
->=20
->  .../devicetree/bindings/usb/microchip,usb5744.yaml   | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
- b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> index c68c04da33998..37a106e91d41f 100644
-> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> @@ -4,7 +4,7 @@
->  $id: http://devicetree.org/schemas/usb/microchip,usb5744.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
-> =20
-> -title: Microchip USB5744 4-port Hub Controller
-> +title: Microchip USB5744 / USB5734 4-port Hub Controller
-> =20
->  description:
->    Microchip's USB5744 SmartHubTM IC is a 4 port, SuperSpeed (SS)/Hi-Spee=
-d (HS),
-> @@ -13,7 +13,8 @@ description:
->    (LS) USB signaling, offering complete coverage of all defined USB oper=
-ating
->    speeds. The new SuperSpeed hubs operate in parallel with the USB 2.0
->    controller, so 5 Gbps SuperSpeed data transfers are not affected by sl=
-ower
-> -  USB 2.0 traffic.
-> +  USB 2.0 traffic. USB5734 is a similar hub with additional FlexConnect,=
- which
-> +  allows switching upstream/downstream direction on port 1.
-> =20
->  maintainers:
->    - Michal Simek <michal.simek@amd.com>
-> @@ -22,6 +23,9 @@ maintainers:
->  properties:
->    compatible:
->      enum:
-> +      - usb424,2734
-> +      - usb424,5734
-> +      - microchip,usb5734
->        - usb424,2744
->        - usb424,5744
->        - microchip,usb5744
-> @@ -61,7 +65,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: microchip,usb5744
-> +            enum:
-> +              - microchip,usb5734
-> +              - microchip,usb5744
->      then:
->        properties:
->          reset-gpios: false
-> --=20
-> 2.55.0
->=20
->=20
+As far as I can see the call can't take effect at that point:
+device_shutdown() does pm_runtime_get_noresume(dev) ("Don't allow any
+more runtime suspends") before it calls the bus shutdown callback, so
+pm_runtime_suspend() returns -EAGAIN. I added a print after the call,
+the output was the same in both runs:
 
---xDjK/CpgEhbjsHvX
-Content-Type: application/pgp-signature; name=signature.asc
+xhci_hcd 0000:06:00.4: pm_runtime_suspend() = -11, usage_count 1, D0
+xhci_hcd 0000:06:00.3: pm_runtime_suspend() = -11, usage_count 1, D0
+ccp 0000:06:00.2: pm_runtime_suspend() = -11, usage_count 2, D0
+amdgpu 0000:06:00.0: pm_runtime_suspend() = -11, usage_count 2, D0
 
------BEGIN PGP SIGNATURE-----
+The line for 01:00.0 didn't reach netconsole, as in the earlier
+tests.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRD+gAKCRB4tDGHoIJi
-0qiZAP9t/exXs5jqyDQhJG4G15Dxkq4mPTaM+Eptsj0poUPb5QEA/iZSMLCxsTtb
-n6llqf5hYKyuof7n+wxoQ+xKdxf2OAM=
-=uXma
------END PGP SIGNATURE-----
+One earlier result that may matter here: xhci_hcd.quirks=0x40000
+(XHCI_SPURIOUS_WAKEUP), which makes xhci_pci_shutdown() end with
+pci_set_power_state(pdev, PCI_D3hot), also gave 2 of 2 warm reboots
+on v7.4-rc6.
 
---xDjK/CpgEhbjsHvX--
+If you want to try a version that drops the usage count first, I can
+test that.
+
+Thanks,
+Philipp
