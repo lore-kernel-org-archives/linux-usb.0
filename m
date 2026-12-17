@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498311;
-	b=d4rykJIQKbNJm3Qrt3fbuOzUwqtcZ9J61SPC7d77lO0DFLB48qz3T9wJKMIoxqv10XtA
-	 d5IwtwcI0HlDcKCYqPfuFmJj8A8Uq0s880ADFh3FcpANzg2ZRxOSetT+zRXAg4AErJjZr
-	 yizQSDx3XWt42G7q3YKzsY7QyuDtHMZTi4bYvHS28GY3UEzUCYrCbvOJnNNXSY6v3NEjW
-	 bGGvPhhX4HSHVBYFRiP8zyw4KF3ZYF/mb9KY3HzftplCaBA3DcxD7hHxFuNDSum106dYY
-	 lzx1cK3KJ8iqXmcDL3oQxABhPVNavRT7Q4qwEGIGnD4uvZpgUhMyzpwKQrrSvlRGIzg==
+	t=1797498346;
+	b=nUSizOl27CRbhfzzARGnpW4X4pdGhrr1suXpZIkyBxeyxG0PTmuunCP8HyrP0EwCJQq3
+	 mH3Fy++QOPW8UIla1STrQev3jXWXWfErNXKbC0zLG9fpH2Wq1Qfn9MBLe9nehr5s7Lb+c
+	 JhkboHyRvJystU3iQFWf3DvDcn9b3Os10Wv7mPbWxPb6sQzAvWRmd7fBdo7mboKJ4mfu7
+	 wPMBX4NoZ/qIGFtw4bHSOnNWdXWH1rAq5F2V/pVG4Y31gr5kt02o1JaHUBtZKGfOC8xXa
+	 1xcs1znYIU32PzMnK3PhACvpS7VxQawuei4RDPqliAjZhy4GUps4xcL9IvVoLcggMzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498311;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
-	b=YMJTrgcLWS7WfeOn+fVTVjqDeNoZx9dvNq0AbXTkJrxhobS25zOGpoDJ7i41Kg9EMlsp
-	 VKHkoQ9BlmjIz2DehbGD1Gf99Z2tK8ZBtHpeS+TeIEmnQO6cQ765aKChd7uAMWEJsazaf
-	 683taYQd34NGQtL5qZygoFHt63LA9paRyRqS5D1xK0pmO8veDq/uVdDzN9zemowt2OUls
-	 m5TGOQwryz5A7EHDZZNwHCkqkYtjsIZxY84l/HiJmTc9wV8vubUvq5mpY44Tv1ZNsuFpL
-	 aCM7KYFB1d9LQbYdVbQdsH4Tnj1XA6hUqxLyVmq8hKd81HuNOW+C8KO6Foi5tGmgmsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498346;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DsGUHDXP+Bl5KgMN2rNeZ3gE+OpnKcGTAN8eQhypCP0=;
+	b=RuMA5LykQLrqmmHLADgHFRIipvnSe8r9pBogDAdEpSJKRoULkv3Vb2KDfzVq1gTdCwpJ
+	 q2aUXYxAeb3+4pqucJG8elq96P7gSxjyxRSkWdDQieUQIw7hJsO8Ipp4m5aDh5m8DLR6f
+	 EvuB3M4VSO3pQmq9sPQ3fFfb4bZspjGWvhiyrXT0xNxQQFLJMEMva6wfqnwbC/EkF/p2G
+	 OGzElKi4JLpQAmRURpCKi/iD5uDOK2Qu0hCHG51D3mtz+hFXPrcYYw682oARKsWtFAwUR
+	 BDe1MlQyAZzN/mXoZzudeCtmDBZb8GBxP2wg1T2zBpi7Y/W+/3MHDqfC684QA33KFew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCQ9UHQZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AACE9606A329;
-	Thu, 17 Dec 2026 09:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CA4606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E82CD1F00936;
-	Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCQ9UHQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4341F01564;
+	Thu, 17 Dec 2026 09:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498311;
-	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
-	h=From:To:Cc:Subject:Date;
-	b=k3PDdiiEwFaG8b+V/IZUa3JKrUA/SGanzXl7ODmXZxt+lc+U+FVg0i6ZSuAcM++2A
-	 STbjKE6eq7IbuhOqGwCzilTrkvcyItSo7AbxJg//4g7nR416p4Dp4CVsfyJJSxhGxe
-	 9LtBrB3sU8GFgOq1GNX/uCu2O3tQe4rPRxMbg8jqYOnLizqJ/GZbtc2ybuvNj6Zv2k
-	 Y7YXtUFO+SXPumluH9xfBHHzZOwIqrSXkFbfDvpJAqfsZQdZLkgdiTghWZ6m7Lr4Lf
-	 tq2SXbsv2zOD85qJQcNxG5RAiNhSNZack1kCThjkyr5lbhO3tnWik+OHZKici0ux8b
-	 hTnj1zhGwintQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>, "Andrzej Pietrasiewicz" <andrzej.p@samsung.com>
-Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
-Subject: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-Message-ID: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+	s=k20260515; t=1797498346;
+	bh=DsGUHDXP+Bl5KgMN2rNeZ3gE+OpnKcGTAN8eQhypCP0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bCQ9UHQZlWD8NN583IWBmI2Fv8zWPeyz+CqhkOpE7x5MAKDAOiJoUOCOykwXQML0+
+	 csiLTj/9G50uMkpLP0Y5mbwjJxrqfbdqpbYdfFLvzXOxxPE2bogg2QQ4WijV2kH8bY
+	 WvkEY7g98V9WHthyXOkNF6eL+MoS8LgdTLiXXXq4WHlkwa4bGUUyQ3HOXLSH8Cd8xF
+	 mF1vjub92jk/4w6DHmiUlH0wlkz+rPy6iYa1xv4+cCMvb2J1BjIzX8ZUuWZZ6QtOvK
+	 nkxnLq8mb5c5NVU2wOMyiGQ41nXKurFuv/klx+lCiaQn6O79SWnStLslYOBnEagZ9m
+	 Ve27iq0TBpfVw==
+Message-ID: <sashiko-outbox-274854@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] thunderbolt: Allow link retraining on system resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?SHUsIFl1cmFuIChDVyk=?= <yuran.hu@hp.com>
+Cc: =?utf-8?b?bGludXgtdXNiQHZnZXIua2VybmVsLm9yZw==?= <linux-usb@vger.kernel.org>
+In-Reply-To: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+References: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -53,115 +59,107 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
+Date: Thu, 17 Dec 2026 09:05:45 +0000
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] thunderbolt: !runtime gate in tb_switch_resume() skips
+  direct_complete resume
+- [Medium] thunderbolt: tb_port_wait_for_link() misses ports already in
+  transient unplug
+- [Medium] thunderbolt: 6s serial polling in tb_port_wait_for_link()
+  stalls resume_noirq
+--
 
-When a user writes a file path to a configfs attribute (such as the
-lun.0/file attribute of the USB mass storage gadget) and the path resolves
-to the same configfs filesystem, lockdep reports a recursive acquisition of
-the sb_writers lock on the same superblock. Because configfs attributes are
-regular files, vfs_write() acquires sb_writers via file_start_write() for
-the configfs superblock before invoking the store handler. The call chain
-vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
-filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
-on the same superblock. Because configfs and sysfs cannot be frozen, this
-report is a lockdep violation rather than an actual hang.
+commit caa339ec6e2902f4c99281f3ca5dbe1b93fc2df2
+Author: Hu, Yuran (CW) <yuran.hu@hp.com>
 
-Fix this in fsg_lun_open() by resolving the filename up front with
-kern_path() and validating that the target inode is a regular file or block
-device before opening it. The resolved path is then opened with
-file_open_root() instead of filp_open() and released with path_put(), and
-rc is explicitly set to -EINVAL if the opened file is not readable.
+thunderbolt: Allow link retraining on system resume
 
-Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+This commit splits tb_port_wait_for_link() out of tb_wait_for_port() and
+extends the polling limit from 10 to 60 iterations (6 seconds) on system
+resume once a downstream port reports TB_PORT_CONNECTING.
 
----
-diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-index 75831f2c7..aa0b70f7f 100644
---- a/drivers/usb/gadget/function/storage_common.c
-+++ b/drivers/usb/gadget/function/storage_common.c
-@@ -24,6 +24,7 @@
- #include <linux/file.h>
- #include <linux/fs.h>
- #include <linux/kstrtox.h>
-+#include <linux/namei.h>
- #include <linux/usb/composite.h>
- 
- #include "storage_common.h"
-@@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- {
- 	int				ro;
- 	struct file			*filp = NULL;
--	int				rc = -EINVAL;
-+	int				rc;
- 	struct inode			*inode = NULL;
-+	struct path			path;
- 	loff_t				size;
- 	loff_t				num_sectors;
- 	loff_t				min_sectors;
- 	unsigned int			blkbits;
- 	unsigned int			blksize;
- 
-+	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
-+	if (rc) {
-+		LINFO(curlun, "unable to open backing file: %s\n", filename);
-+		return rc;
-+	}
-+
-+	inode = d_backing_inode(path.dentry);
-+	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-+		LINFO(curlun, "invalid file type: %s\n", filename);
-+		path_put(&path);
-+		return -EINVAL;
-+	}
-+
- 	/* R/W if we can, R/O if we must */
- 	ro = curlun->initially_ro;
- 	if (!ro) {
--		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-+		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
- 		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
- 			ro = 1;
- 	}
- 	if (ro)
--		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-+		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-+	path_put(&path);
- 	if (IS_ERR(filp)) {
- 		LINFO(curlun, "unable to open backing file: %s\n", filename);
- 		return PTR_ERR(filp);
-@@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- 		ro = 1;
- 
- 	inode = filp->f_mapping->host;
--	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
--		LINFO(curlun, "invalid file type: %s\n", filename);
--		goto out;
--	}
- 
- 	/*
- 	 * If we can't read the file, it's no good.
-@@ -217,6 +229,7 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- 	 */
- 	if (!(filp->f_mode & FMODE_CAN_READ)) {
- 		LINFO(curlun, "file not readable: %s\n", filename);
-+		rc = -EINVAL;
- 		goto out;
- 	}
- 	if (!(filp->f_mode & FMODE_CAN_WRITE))
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index d22d8db8f8906..be2809a03e959 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
 
+[ ... ]
 
-base-commit: 075b74841bd0065a3bda3440873c747938e69b68
--- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+> @@ -542,9 +527,13 @@ int tb_wait_for_port(struct tb_port *port, bool wait=
+_if_unplugged)
+>  				return state;
+> =20
+>  			/*
+> -			 * After plug-in the state is TB_PORT_CONNECTING. Give it some
+> -			 * time.
+> +			 * A link can appear unplugged between training attempts
+> +			 * on resume. Allow six seconds in total once training
+> +			 * starts, without restarting the timeout on each poll.
+>  			 */
+> +			if (system_resume && state =3D=3D TB_PORT_CONNECTING)
+> +				max_polls =3D 60;
+> +
+>  			tb_port_dbg(port,
+>  				    "is connected, link is not up (state: %d), retrying...\n",
+>  				    state);
+
+[Severity: Medium]
+Can this miss a port that has already dropped into its transient
+TB_PORT_UNPLUGGED interval before polling starts?
+
+For active USB4 ports, tb_port_resume() calls usb4_port_device_resume(),
+which is a no-op for online ports, so downstream links start training
+concurrently when the router wakes up.  tb_switch_resume() polls ports
+serially and recurses into each earlier port's subtree before moving on.
+
+If an earlier port delays polling long enough for a later port to enter
+the ~2.4-second TB_PORT_UNPLUGGED gap, all 10 initial polls see
+TB_PORT_UNPLUGGED and max_polls is never raised to 60, so the dock is
+still disconnected.
+
+[Severity: Medium]
+Does latching max_polls to 60 on a single TB_PORT_CONNECTING sample risk
+long serial stalls in nhi_resume_noirq()?
+
+Once max_polls is raised to 60, there is no cap on subsequent
+TB_PORT_UNPLUGGED polls and no shared deadline across sibling ports.
+A failing port that briefly reports TB_PORT_CONNECTING stalls for 6
+seconds, and tb_switch_resume() accumulates those waits serially.
+
+Because dpm_noirq_resume_devices() waits on async_synchronize_full()
+before resume_device_irqs() and later resume phases, multi-port stalls
+block whole-system resume and can trip the single DPM watchdog timer
+covering nhi_resume_noirq().
+
+[ ... ]
+
+> @@ -3609,7 +3614,7 @@ int tb_switch_resume(struct tb_switch *sw, bool run=
+time)
+>  		if (!tb_port_resume(port))
+>  			continue;
+> =20
+> -		if (tb_wait_for_port(port, true) <=3D 0) {
+> +		if (tb_port_wait_for_link(port, true, !runtime) <=3D 0) {
+>  			tb_port_warn(port,
+>  				     "lost during suspend, disconnecting\n");
+>  			if (tb_port_has_remote(port))
+
+[Severity: Medium]
+Will passing !runtime here skip the 60-poll budget on direct_complete
+system resume as well as runtime resume from USB4 sleep?
+
+USB4 routers and the NHI enable runtime autosuspend, and nhi_pm_ops has
+no .prepare callback.  When the NHI is already runtime-suspended before
+s2idle, pci_pm_prepare() enables direct_complete and skips
+nhi_resume_noirq().
+
+System resume then runs nhi_complete() -> pm_runtime_resume() ->
+tb_runtime_resume() -> tb_switch_resume(tb->root_switch, true).  Since
+!runtime is false there (and on runtime resume from
+usb4_switch_set_sleep()), max_polls stays at 10 and the dock disconnects.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MW4PR84MB13699F59DA=
+73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM?part=3D1
