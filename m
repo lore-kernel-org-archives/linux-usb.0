@@ -1,64 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515739;
-	b=PfPPEIdvV1Giqq1F+wo5lNAATTvIZyy1KKP/ARIu4vEj55BlAzpctWy5omnhvV/nsVEr
-	 v9PAJn8mmbsb4Wv0vQPXgH9LM1GlR2c8fZlryQXaqkHW1p7YvMyJr6W4Oelpeo44usmXd
-	 93R5fFAGS/XzlkaEt8amM25rWRbe7AhkJloqnxwCgf79QCOCrwtYm1kDwJB3OGREjCzJM
-	 3LiswDexOWxwb1PN+Mo86mZunkngoVfDpxfkV6bxdMgTbqXlKrxqQ356d+rSv0Dte8LLg
-	 I0kAmJsVbbrWnhobpt7m8kQCkrbDYYGhShaExMz1E2KVH0bTo3P/w6wKyOOEOscSN8Q==
+	t=1797516290;
+	b=Dff4tdJxbRG+/gGJjDJe3JfeSTxNE8lApk/uSiM0639fVBkkMoCkGMEREaQo5ynpELeq
+	 VUugC0R87e/IpBD0O1U+xiDa8eNw3s5K88PozJSyRucdZG+LHkBeQyTnYELLVFyPlzxec
+	 G2krlJWxsckiMvefR8mb0FkaYuwi8al9MUZGBgDrB0pijPfrLNOQpsXacJxvca08YtIBy
+	 w+6GApGmkGrcnoQPvUcSmLjYG2kaL+XFaGTiVq0LYH4+o4/Ho8WkI+34MuI/zgE5UffVa
+	 GrYoaIEKGb0ikoVeMhbbRysOUUT+7Hj5PPW7xsJnPf5rO+v2xkILul0WG8fKFDwxgXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515739;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=O4ykE9ieJ4i8VxFTYlBbW1JMtkLLQ2H8c6HMJ5V3yL8=;
-	b=HpZf7I+P9zg0ppLfvTZ6M7awqh8fllIZAKvTt+SGXgZFlLyccqs+1VD6P2o2/75Wbjwc
-	 LUr5RkuOpJEtSqFCFQWetUDKaX1lkedat8iNYksP46NDdLaaSP4lknjSWKLlqqmSAviJ/
-	 8X4OqpW7wVUFR8EHhh7CTmQFn0pd6a0+7KxdLlh1MXpqUWWy1V/vU9MNBaVCJ/wggmT48
-	 UioxaPjDhMWTG4QgGdGMzli0wXLnhUIn6Bs0n/rVuqHSLtanuKrquZihfQ/cc+KQktGeF
-	 ZWlCjjgMicG7PFr7MSiMa89NIntAXoE/pZt7v+o+0YZKaDil1XlW2u/vNPP7/bFxFEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+	b=T3gSfkKtwvg4/IVKhf+gape6EaGDPXY7n3BMSmGLMopOOD285lz0mjQ3Dr5Q5hoSii44
+	 fQ0I68r3c65LXZtgoo5+X624pbwfv0vOOdvJ8wCkY09wGMDva9+uYcArP+pefm5DAKybg
+	 EyGg5J0b6yvX9yF62C9+3SDlH6K8RYIVHYlE9E+vYktOhjN4+yCYJPzIZoYfo/9AWUQTu
+	 DTXZYPWWa8C6fcmZ7qEC5zcZ0ct3Dze+j+4W+tQ8GEXoGmMSS+Lp0uqSCaEMhW8UkP+MK
+	 TIg/uv+0v8dEn+vuK/sT9j3s8H8hHERPb71g9o6hlWFZnBoWnsZF4U2EzDlDXDHkuRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3SWSfw5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hBvYE/sv";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A99C606A32F
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 13:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27DD606A32C
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 14:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27DD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3SWSfw5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6F8B1F00936;
-	Thu, 17 Dec 2026 13:55:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515739;
-	bh=O4ykE9ieJ4i8VxFTYlBbW1JMtkLLQ2H8c6HMJ5V3yL8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o3SWSfw5RLkb6UoR390mRtCcdVGXF5DFROfYijXmCkA3AXEHWFtDULTzeBrt9o+U7
-	 DDMP9hWkXWA8nOrPeAoigTRgKtw4nzEuj7FcYHfmrJ4qVQXKkZGx9oIQmQm2BbZ32f
-	 Yd53wUHNSDKuAo5xrrxau5HNwiqEEZj1Vom1XarPSi0eh0lv40JSUHaOZIqAt39arC
-	 CDyodymbXT+oZx7QwD93eVn5sgz4kQVQk3Xzm2xTly7tobtlkE7doLe2m7tIqRo28k
-	 UbuUgB3ARQjJ5az7DJyIHwSYjCmoSc/787gnfh8Grok/U1tst+k0ICEZa99qbhTnby
-	 mxYpNyyC7j90w==
-Date: Thu, 17 Dec 2026 15:55:35 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
-	andreas.noever@gmail.com, YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org
-Subject: Re: thunderbolt: host-to-host link does not come back after replug
- on JHL9580; delaying the retimer scan avoids it
-Message-ID: <20261217135535.GA2780@qnap.lan>
-References: <CAKj1K6E9UxygDsHDzv5vpKoSCtG2xhzj1keKWN37Na0hd+R9kw@mail.gmail.com>
- <20261215110406.GE210128@black.igk.intel.com>
- <CAKj1K6E77oY4FX__6nt0-=YZ4YefVQT3Uc-DvfBFzM3DoeADZQ@mail.gmail.com>
- <20261216072201.GJ210128@black.igk.intel.com>
- <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
- <20261216121328.GL210128@black.igk.intel.com>
- <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
- <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
- <20261217112803.GN210128@black.igk.intel.com>
- <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBvYE/sv
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso348825b3a.3
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 06:04:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797516289; x=1798121089; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+        b=hBvYE/svQQeehfn5HRI0kqoghmGY1KQACxjU+qLNpW9FwJuYbOFfKlx/x9nTeN8+js
+         NqGfc+c0xL4Qiq5eszWYHz+F7MsFA5/0/2bDoC5vd8mcqgLE6NAibYkO9DYBOAsqpzJf
+         F31XxKOUTI34jx7DPfQ7FJHsjI8yA3pue7pfdwyK0v3DRHHOJowcGdlHi600Y7Yj5ehk
+         t9lNoTwEgHfblV18Cv9S8vIG0KVxOW4mlgXVqePEdbBp5GVOgbUgf8JhF5BeYsyXG/sv
+         0Vovi9v86KGGWUnxqdVBwFswDhS7I7eTaEZ83SyQ7HEY1nDzL6UCdlrMaNEXribTbBkM
+         ak4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797516289; x=1798121089;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+        b=BTtVVyTOEMgEFLkHEAVVe4gEvmlXgExO/QBlmejcpvA8q/8ZZj0mAFw6BPp+Oxuc0D
+         q3RDfT0nnuoP2EYhjPiTX5jT9ThXEacfYcWqcp9tP4wGwXYnzE+qfKgzCfOfgTV8YPIN
+         xc0E5HCi7iia5i+TH+mzlimCwar2tz+9H+G57bGUqUUaFVx3PN8Icc+wl9jS0CsOkev8
+         R9Pl5uA/SeKc7qmSrLXPBandxWgNYqojLR8ViDhbNzmgUFDcdbaWVrUetP8r+TgJwbFX
+         3BepllvSLQSZwxXK8/TNrPh4PvUzu8CVChkR2Q5AxoQQhfEsZYUj7/TqKzsINWu4Qaig
+         1Pfw==
+X-Gm-Message-State: AB4q+uHZhfeIO63WJuNProPSClsaW+ITDbjEdFAoy+PkrkFpW2M/KkzQ
+	4CGkATyQjfbJKm3nO5AicJB3QdyEDDXT4LlARjr8dYkDz2hgBfdtBTBR
+X-Gm-Gg: AZFdTZdC42/oQXwH3VxTROx9nNlXgmBGjR3Ck/0Rx/XzdWNLmKNviXoCkvSIXPMAtgP
+	31ZIYEjjEBHY+r7AXarBy+vjH7ZhpkFscjF6a12C/TQhFQDDmakspo9RhH79Ab9K2sDfOcoYakT
+	WGR1w9QF+WRIejDQcevZxFeB6/xwnAEvMuyqNnn2xYNu47tGLqZHn5RL61RE9HVdEUWiRK+CnFk
+	zkraGgUuCVmLPCuCFDLOSxvWOXfPEFNU6kYbFdsil3i5zykaoolWFk6bhQh4OOBBLNDCUR0yBNm
+	djxSt/k/YZFsPTnpYG0+ZVjMpejYTj4I7miyU5LJqRSkRZo19alGEZU/ALxy0swm3ixRcL6BQIh
+	UrXeAfYmAINBfNktxAR+WQcaC6I6Y/SZi5YOQuINjErdOirm41H7xnJ+VkKFb5mS/ba8G5tOObU
+	nw2zKbUf6LuhxFLLG592assPrH8RVgaLqMxG+XbbKTLBib0yK3zKK4IdvwM7GwvUNjn+z0dwtNQ
+	uz9H46gSaV0tsSh9GmJP2kJMlEnc00tsrBrnIafAdemiQ30+5W49u3O0W+HKZ/HgCP0ilf9s2Ej
+	OziQC8nDV12mWGWmnhuYePMjnRX8UkLtpgImOf8t6Rzf1tKD0jsA7+yShclrLA==
+X-Received: by 2002:a17:90b:4ac2:b0:3b0:91ce:672e with SMTP id 98e67ed59e1d1-3b97012f2dfmr1722338a91.17.1797516289248;
+        Thu, 17 Dec 2026 06:04:49 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef72f71456sm8435291b3a.0.2026.12.17.06.04.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:04:48 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH] usb: misc: cytherm: check the length of replies before using them
+Date: Thu, 17 Dec 2026 14:04:23 +0000
+Message-ID: <20261217140423.171408-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026121437-giddy-blinked-79c9@gregkh>
+References: <20261213105451.241517-1-vineet789thakran@gmail.com> <2026121437-giddy-blinked-79c9@gregkh>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,65 +97,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
 
-Hi,
+On Mon, Dec 14, 2026 at 03:08:39PM +0100, Greg KH wrote:
+> This can be made a lot simpler if you let vendor_comand() call
+> usb_control_msg_recv(), right?
 
-On Thu, Dec 17, 2026 at 10:44:08PM +0900, 全開スロットル wrote:
-> Hi Mika,
-> 
-> > If you simply comment out tb_retimer_scan() and drop the delay, I would
-> > expect the same link drop happens?
-> 
-> Yes, the same drop happens, but the link comes back.
-> 
-> We tried it with no delay and tb_retimer_scan() not called in the XDomain
-> path (module parameter in our test patch), on both machines, booted with
-> nothing connected. unit1, first plug:
-> 
->   22:26:17.736481 hot plug event on 0:1
->   22:26:17.737401 host scan: delay 0 ms, skip retimer 1
->   22:26:17.849549 hot unplug event on 0:1
->   22:26:18.014509 hot plug event on 0:1
->   22:26:19.282140 0-1: new host found
+It would be simpler, but I'm worried that it could break real devices.
+usb_control_msg_recv() fails unless all 8 bytes arrive, while the driver
+only uses the second one. I don't have the hardware, so I don't know how
+many bytes it really sends.
 
-Okay I see scanning the retimers over sideband messes the second plug to
-be detected or something like that.
+This patch accepts any reply that contains the byte the driver uses.
+cypress_cy7c63 does the same check.
 
-> The first plug and 6 replugs all ended with "new host found", no failures.
-> In all 7 plugs the link dropped once, 40-128 ms after the hot plug, and
-> came back 164-169 ms later. (In the 1000 ms delay run the first drop was
-> at about 560 ms; we do not know why it differs.)
-> 
-> So the drop itself does not depend on the retimer scan. What differs is
-> that with the stock driver, where the drop comes while the retimers are
-> being read, the link never comes back. (In the stock "first plug after
-> boot" log we sent earlier, the unplug was about 117 ms after the plug.)
-> 
-> For what it is worth, we have never seen a retimer device show up in sysfs
-> for these rear ports.
+I tested both in QEMU with an emulated device, reading temp, button,
+port0 and port1:
 
-There probably is not but in general there can be and and you may want
-to do something about them too like running lane margining or upgrade
-their firmware or so.
+  reply     unpatched      this patch    usb_control_msg_recv()
+  0 bytes   heap garbage   -EIO          -EREMOTEIO
+  2 bytes   works          works         -EREMOTEIO
+  8 bytes   works          works         works
 
-What we can do still in your case is to check the traces if there is
-something we are missing. You can take tbtrace from [1].
+Is it OK to keep the patch as it is, or do you still prefer
+usb_control_msg_recv()?
 
-Then do:
-
-# tbrace enable
-
-then plug in the other host and repro then,
-
-# tbtrace disable
-# tbtrace dump -vv > trace.out
-
-and share that with me along with the full dmesg (there is
-scripts/merge-logs.py there too that can be used to merge the trace with
-dmesg so we can see both at the same time).
-
-[1] https://github.com/intel/tbtools
+Thanks,
+Vineet
