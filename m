@@ -1,106 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528989;
-	b=A8DYeR4VmLFWuhtwVRxph/KpFRAp5NPnDGmJ0T5jG1k0iQ2R5muksqHIlNi+yvklFBJU
-	 SKcodNQD3FHXNJRqouZZknBnNeuaeuRFR7nqcxtHqrOrWWihxqBEJZ3pkE3r1BtSd46xG
-	 Un/TtOeIm8cR7cY1QYQa8SUmMZ7IFiUFS8n2fgracOQo31lZ1To3C0sYhN9ctT0S4kTeU
-	 8QtPewkesls0+9nkd9/V1LE+ckP8iT5naWUjJnj8nAqh+J3cwSXEDr6xzVWLZwODCyXBq
-	 AHzBOk/SqroGUBfH3SexafM1lo12ojWvw3REM+7PvyIqWyQbSmHATDYvPWGO3Tl0olA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528989;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530407;
+	b=x7Iy93H3w5xQPwahdajkB30jXXEbhz0+WlAv+ObS9O3yQpkRumZHL/poOmPeRCp9PrgQ
+	 U5PXeh9kiQ6W+PyzaK8RYmvmvjY3tCRTDQDzqpdOmQ1vclYZBpSzlzyhdA7f28MH0AHQO
+	 v/UWxJOlAWFLaVO2aS7ppy1+eDllJGa9UHarh8GWYaSb9d9Zj6f6IYogWvexlFbG2WRYr
+	 LAbtfDDRhk5R+wZ1z8Ejbdtj/7WBpgWSR6Zca+UPLmTxqmf9TvDaCLKzPIhST/noddKo2
+	 Xz+daAmVIqNHWQ5XLMaSkWmbdtAitfWOu5aPwgEfBUSRBK8xXj8fiM62nUIxsmrDgCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-	b=Rxv7UXUEy+5tb8NF3kbW/vf3vNp6gPqMFnk3GI/EHDmUf2MZSqGQswQYCZgwIu/fRy6W
-	 tET+cr/UZrDd9CCjPrjSRxCL+BNwtDdvye4YZRqt7V+6Qq/l9lxvC2bxMxhJfO73wTV/e
-	 l1gS7WfRxkJNZ8g/6p3izYD4dwiKlsC8Q2wUuDtqj6Y0ta1yiNQ9svwi7ZxfYOlQqdV/z
-	 JSaiejie18NGQaokkravptJ573BqUiSh1+LHUJ/6Tp9ctvSdKqAnUzY9T4sTqCAxlVNh8
-	 36OQX4hMek3lth7s+3DIzMyK/lBRRVVovl/d8YpP2nC7gcYn/O0iMCKPTbqLrRXO8nQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
+	b=Zb4jIWDuwPrhxdATn7pCvsOBkcM2p7S3LhACwNxheFI578vOAzI8KTHC6S7Hap4G6opv
+	 TaXWW84Ty9WBbOMEd/9dFJpZqkSJWByHgpZ1EqD0NTugCWe+LFhZ1yee2DxLujBmmI/8/
+	 R1UQUhW3ALZ+/STepNJdLN49m/9y/TAwfDpysLi9GH3EG5YSZcJ0Yp3QwXanUUhEJUuGg
+	 HeewRHOhDW/s6v6ksUaYN/NEzdf08SdGxA4ar4h5NHxUhH9mwAPlwRMfX1UKrxSr+L9nn
+	 8C8XqYbb3AoSDXN5HBI92NraurQ39+zxiSgBN3ildwqnoFOMGT5GfVsZugQqiNX2+xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7Mbi0Ka;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F32606A329
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 17:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F32606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A14606A690
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 18:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A14606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71ec031ae62so700627eaf.0
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:36:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797528988; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Zkg24Rov1qcIx2MMHbfe0sf6CmKRXx+HuSJ6c4hl+jqe3ENwcHuFgbg2chulorpseQ
-         OHx7SSum4s12P08Tg0fQ8re7nmW5Qv07ZGc4ZlwVTqVJQeDpTLgbcUaXqx2cbwriLGjy
-         5LdexDXrxLkP8ukN4fsxhgZVnUhh8dF1qK3FAvoqRQ/RmjkApdCAPH17kFo+aQC6GcXE
-         Q2L9Pw73x7+UUGcGzmrHa3J2vjKfUfWXO22WTkMco2/FbBltNCiuT4dTdlNJaV+KoPaJ
-         FMI8g6RiFxd73NdA+HNfB+CAjosVHeM2+jY/Nn66HozXHdY6sKIYGuQIy+qE/pVyCUVO
-         KM+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        fh=SDH5koaFlI07y4N3mVlkrKGphBoOoUYmLfsdHYuf72o=;
-        b=EWoL4L89D2IBsTQx48EOw9oYusaaOvx8tUZEEcBpk4WyQOfTAaKrNt5Xgh2S+X7inZ
-         o7kSGMeEU6cNQiydBGBGKPCw3QqYllOaGdewqodkFlizkq/ddDBpwaUejeGOUeOF0ijp
-         rFrzjhSYirBuFdOSureljS1YoMqdZVNi6SXWPEk9p7UrxL66ngG7K6oFL29fdEjHc/V4
-         iHa27Fow8/kJb0HGNspCE5fGxsBg7mSkRYqwhGFUFluZ7+vMZokcCDtkTpKLDIAeBYGH
-         WnYlDuIkukVKdfxZEXRE5ZhuaW5e0lPDGijpRR7QrVbL/jKwpMgTO0NaGMk+2s+T+8Rf
-         XtpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7Mbi0Ka
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so457505a91.0
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 10:00:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528988; x=1798133788; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        b=EG18vGVNTUSf3Bt4GCG9QCs/cC95YeFiFPcKLS+p+Wqg5T8BgeZLEqNa1c/a1kDk4g
-         bBIBkRz2F+O1RGd6PKO6w+rXkmFIDbWxLZH8X1pyWv9oqHGZgbu4+qehF9Sh0rWPI9Mh
-         caK63eWdkiVhyJJCw7eyCWOPyRKxPZvq0bj+9yhCEJcC7rVz28Dkk/Q95vdR+1VT5BUH
-         vfQQuj34fjSdD6XB2o7uotKeKUS1wu+ipguj1zh0dc/fxcOVXXz0+4Y3mxFUu8RKddOS
-         yBefX5EJ7f7z+rhvFInn+6TsyeqWYcqjP49Fnhz4kVPZYGHEdZ5KZWQqc7Y76x3SYspQ
-         /QXQ==
+        d=gmail.com; s=20260707; t=1797530406; x=1798135206; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
+        b=X7Mbi0KaHDSj/FzFLuJ3Y/oc7OWx5jLBxIYAg6qPQBPUH3RWezgINBzHvN32CakPUE
+         fIk/3wZQkNneEMEhpypJqvF4q9yx2VObdtDGGqq1l0oYzMj0B1bcZFSMsUX0vG1yTshr
+         zxvdiusm7QXH3i2iwE41AKJSdh+cwuTpFqoATpdNdpY1/bKz47FWSpe4l8OKo06aRunA
+         +MVPRWPwB5fEfqBqazS2eRIIARu0sjV92aDsklz5BFn96C7UYzSyb/lw12tCMRToozo4
+         lN96NDNeX2GrW11f2Y7gk5C96H2Eg12K8P+mpPx6A+4nBeSZBGc1HNyNJnYo9MQstCF2
+         fpxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528988; x=1798133788;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797530406; x=1798135206;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
-        b=oxk0R3TzKTn+VJtAoFVlm7LlciPa9l08h6azeJFM4VHL+MN9chSFo5A6ZIonf0EEzd
-         8FMs8+iHWo10BDREOwD/xjoZ6DlQaZSYf6R1/BUYWfoPMMMqGOWCyI5i2edqB4LzZboM
-         WhZMBTapIBSOICg4uaqFURg9nC4Tuw8ErGktxJExHBsCc7PkoBa/MMqJz45ees+g6Y3p
-         CLMMRMWKvcFesqDeYI3/21n/w2ca8RTrmvYnsrmFxHaERidN/LZGZAK2rUSqh7wJKCQS
-         gKM0PiMf/FrnOqHeikpP6N10PKjcN/U8buaUFcMPb2GdVpUBkBfrvRiAUtiWlcaD9UnL
-         ziIw==
-X-Gm-Message-State: AB4q+uG4KDZwFGF81OV1250j6VnWO4NH8CevNCWPwViovclFFGBXdFAd
-	Rvsa5p1ck6IOs8LoavDsu/sRhUsO8EZcpE5TrSDcUMPgjaDe3BVrLdFcmk3abYLDxphGoTbt8M5
-	MzLUxgHH1Sd2+vSiJz93DXjnHIsV17kk=
-X-Gm-Gg: AZFdTZdwyUpsiDBGqh/LvmuE7t4Tbzb3vkAz4TJ5my7l7wXqvY5pHl/4ZKMejIgBGGj
-	jX7gEMbh7HIry9Zua5awrHjZkShofesE3lEbBZxqXfzhEPK6oT4eDxZSDjAtyUNFJxLxAsqKxdh
-	DnyowJBXdQgXU4eEVRGlENvxVxJOvs16KvkcSjh3csCULEYLnEjOJ/046eZZYcSb4CBYvap6aGZ
-	K1T6FCJMUK8gkTWk8mwXvsurVAWPIRTd/qswM1GYt/5tI8ko/yn+yO/e5wwIR1ODKiD0tfx47il
-	FXQqwTuG0xxFjFTu/NJouMDO9X0rcdAYFZpFcmx5Rpbatt1+XHqjkuwkbwbbJyZFuUX/6JeFdMe
-	MyFbuZ6+16/o5C7zRq+gT8BpjCq9JyTTbmVDLTYB61MQmadkquiV4U8YRemALoW0uOG2QAguQg2
-	L11SWOCkmh1NhQBIf00DmCvdebORpxQNmSMjwVsP0EPejHUdjGjDEB+dfh2oPTEgCNFUBd6R4Or
-	I2qc+aeEdVWdIuVfO71j2R77tQzkJO1sKQIsbORtT7K7DljNhP+uj8Uvkmj0AfWpWBEtScYh62z
-	PQ==
-X-Received: by 2002:a05:6820:2913:b0:71a:ee76:d7cf with SMTP id
- 006d021491bc7-725d55312cemr1703844eaf.20.1797528988054; Thu, 17 Dec 2026
- 09:36:28 -0800 (PST)
-Received: from 1069041636629 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 09:36:27 -0800
-From: matti.paksula@gmail.com
-In-Reply-To: <ax_IN3a8rwffYnWP@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
+        bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
+        b=eUx20kJ9pDIXW66VxLhYOsLPCCMlWuH9vqlG1bVydzTSX8OPu0BIjIPgzncF7eq1AX
+         XUAGsz83RCf9dQqeQ4lQzJ1xDXajlE2Fner7dpU9aBXSuBKFs9g4GE70S3ddFWv2a1J6
+         RlercupnfzIj7RTOXTMZr1DxRXAGUbEo2VnyxtYAlLFRBROrKBnpEa9NO9XfuXSTZVjP
+         VEHyDbJm6SLI//rpfMz/zJdc0bwGwV8fML0f2efbvmgrGymZKWGUzdHHnvhJK/Kxazyc
+         tXG3yy8ybYIOkGeONYCwLzmGoykjTzuGH9BmYr4EUxdfvMT3gUn1xAjz2conwDUtkvQj
+         CHhw==
+X-Forwarded-Encrypted: i=1; AL+hErE6kKUJAWx8DpmdNqvanblT8xbD7dr6W7nOF46K3RgWkOX9K09D1Gr0xZLbmUzUUwvw45geLbqT7H4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtK5Y72yg7C+d/DtcJSFzXspYhkYdG/hHzin2GYfpVhRB2086/
+	2sAZr41gnhiCi7rCJLn7zRZx/kqthughS5lC1n8s7izLTJthXXIoDMfB
+X-Gm-Gg: AZFdTZf3ECZ2kBa5jcuLAH8O1Z5/n7TZ7TCtJkCZ964xzLOYToS8ebjDwK0kQ5mrX8C
+	S1w/HOf7/bhjwKip8y/Uv5on1nP0ZMUHBvbb9CDYaCHj9jB6+ZIyi0zoM18g2EJ4SChgsN0+SgK
+	ra2tt4BMhznNDtMZFD134AaRuJe6LznLIWc2VitGGbL1977xeMiHxOGztCdNq9FhTsKk22xfXM8
+	QsI7rZZ1O+E24fvzmOa7T7yTVhxyLpTOd8gUNwqnXPnnIqyTndZMxmFa4xNH5va6/4jf6rAnagm
+	YP/8N5N99QBMy5X8F20iEFCy7v+L9UffF/6hM70Dhp5WrOO3zLtSvJ+DPL/dL8pmxF/cZfdO6qq
+	TDfxDI4ntg+ePBdIsdvRDRqOXPkMM0KLyApt7uc4tkdxyU58IHcVAMlB8xTj9LRBDeZZBBbugVd
+	60/Vq6ifyp+O2UoBEKhv4RBetjt8vV8nJTcU30DCw4UEwr4CUP6SAE7I8cHJsBSCcz9WoZ/nhhk
+	H8Fz6zyRqArtF7LVc9ND0Fv4DC5wSaMYrRcgSi6iiHyrJ8SZ/mm8mGGQNtQvOpODnCoZ2oufn3R
+	iEXTzM+szflMJ7IYDhS5mlaZMdVitWoUdYBh7sTLy0vI0zKc08YyAm/B7Cltxg==
+X-Received: by 2002:a17:90b:55cb:b0:3a4:9dd7:296f with SMTP id 98e67ed59e1d1-3b96ff9b10amr1922709a91.40.1797530406043;
+        Thu, 17 Dec 2026 10:00:06 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b951712b8esm11370852a91.1.2026.12.17.10.00.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:00:05 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH] usb: gadget: f_hid: free the previous IN request on repeated set_alt
+Date: Thu, 17 Dec 2026 17:59:38 +0000
+Message-ID: <20261217175938.485373-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -110,88 +96,62 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:36:27 -0800
-X-Gm-Features: Aa3M54o4H1nK78jJKyDOEhDAMxJIQvhXww8mKw6fqVw2IftSfFUPO-QTXUf8g7E
-Message-ID: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
-Subject: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return value to
- buffer size
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-From: Matti Paksula <matti.paksula@gmail.com>
+hidg_set_alt() allocates a new IN request and stores it in hidg->req
+without looking at the old one. composite_setup() calls ->set_alt()
+directly for SET_INTERFACE, without ->disable() in between, so a host
+that sends SET_INTERFACE for the HID interface again while the function
+is active loses the previous request and its buffer. hidg_disable() is
+the only place that frees hidg->req.
 
-On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
-UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
-16-byte buffer. Because ->read_message_in() only reads size bytes,
-ucsi_run_command() ends up returning a length larger than the data
-actually read into the caller's buffer.
+Free the old request before replacing it, under write_spinlock and with
+the same condition hidg_disable() uses: not while write_pending is set,
+because a writer may still own the request.
 
-ucsi_get_pdos() then counts six PDOs from the first request. If the
-second request returns two more, con->num_pdos becomes 8 on the 7-entry
-con->src_pdos array and the power supply driver reads past the end:
-
-  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
-  index 7 is out of range for type 'u32 [7]'
-
-ucsi_register_altmodes() trusts the return value the same way over its
-2-entry alt array.
-
-Limit the length returned by ucsi_run_command() to size when a buffer
-was passed, and log a debug message when the CCI length is larger. Use
-dev_dbg() rather than a warning because a longer reply is not always a
-firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
-ucsi_read_error() intentionally reads only the first 2.
-
-Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
-of just the first 4")
+Fixes: 749494b6bdbb ("usb: gadget: f_hid: fix: Move IN request allocation to set_alt()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
-Changes in v2:
-Use dev_dbg() in ucsi_run_command() when a reply is larger than the
-buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
-2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
-in the subject, and rewrite the commit message more plainly without the
-incorrect EPR > 7 claim.
 
- drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Notes:
+    Tested in QEMU (arm64, KASAN + kmemleak + lockdep) with a hid function bound to
+    dummy_hcd (report_length 8, no_out_endpoint=1). The host side detaches usbhid and
+    sends USBDEVFS_SETINTERFACE(interface 0, alt 0) 200 times in a row, then unbinds
+    the UDC and scans kmemleak twice:
+    
+      before: 200 of 200 succeeded, 266 kmemleak reports with hidg_set_alt() in the
+              backtrace (usb_request from dummy_alloc_request() and its buffer,
+              both allocated by alloc_ep_req() in hidg_set_alt())
+      after:  200 of 200 succeeded, 0 kmemleak reports, no KASAN, BUG or WARNING
+              output, and a write to /dev/hidg0 after the SET_INTERFACE loop still
+              succeeds (the new request is usable)
+    
+    Not covered: a SET_INTERFACE that arrives while a write() to /dev/hidg0 is in
+    flight (write_pending set). That case is deliberately left alone, as in
+    hidg_disable(), because the writer owns the request.
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216..430348caf 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
-command, u32 *cci,
- 			    void *data, size_t size, void *msg_out,
- 			    size_t msg_out_size, bool conn_ack)
- {
-+	size_t len;
- 	int ret, err;
+ drivers/usb/gadget/function/f_hid.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- 	*cci = 0;
-@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
-u64 command, u32 *cci,
- 	if (ret)
- 		return ret;
-
--	return err ?: UCSI_CCI_LENGTH(*cci);
-+	if (err)
-+		return err;
-+
-+	len = UCSI_CCI_LENGTH(*cci);
-+	if (data && len > size) {
-+		dev_dbg(ucsi->dev,
-+			"Command 0x%02x returned %zu bytes, using %zu\n",
-+			(unsigned int)UCSI_COMMAND(command), len, size);
-+		return size;
-+	}
-+
-+	return len;
- }
-
- static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
+index 8f8247ac69e95..dd6caf3e7cf9f 100644
+--- a/drivers/usb/gadget/function/f_hid.c
++++ b/drivers/usb/gadget/function/f_hid.c
+@@ -1121,6 +1121,13 @@ static int hidg_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ 
+ 	if (hidg->in_ep != NULL) {
+ 		spin_lock_irqsave(&hidg->write_spinlock, flags);
++		/*
++		 * A repeated SET_INTERFACE reaches us without hidg_disable()
++		 * in between, so the request from the previous call is still
++		 * here. Free it unless a writer owns it, like hidg_disable().
++		 */
++		if (hidg->req && !hidg->write_pending)
++			free_ep_req(hidg->in_ep, hidg->req);
+ 		hidg->req = req_in;
+ 		hidg->write_pending = 0;
+ 		spin_unlock_irqrestore(&hidg->write_spinlock, flags);
 -- 
-2.56.1
+2.43.0
+
