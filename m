@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547085;
-	b=QK3qDgpCIHlFfTzxy3+CjH6ArnCYDTjcCh13W0LqiUR0Z5CJ9MDLyb5uuniGSzyo6pC8
-	 eEmSDmocXvCC8tR0dslZF5rmIx5URLriOCv+bEVavE2S2UYVKloERuf68VoDQa5NksT35
-	 ROe3PaJ06+r6VGS7cSOgDtimrSjX4Bp5W2cJwrrc1bpOWO00Vkp0jQrkqz7nhcP9l3pwv
-	 L6BB8KOHj41pfJdHR0EwqlmTivH4G47NtJ7JOn/QjPWWfoddygwUhyVHheWCitZ00C6qq
-	 wIkl/UxJC/1L/G+J9FemHSaTVCnc3q+WZarSQH5RPxe69Dk+5PAF9ufwgsAYXLoKL2Q==
+	t=1797547585;
+	b=iGBNwKy3IW+jWJh8MXjPD7JQB0yS4rLBd1VdxBp69Vt8pPu6DPWD50j5LyLVTgFDKVTb
+	 swaRataVEkzb96xanc0VkD5Yew0BKGb5pYCdLq9CDwPP67p5nif3KTo0Gs2oN8YLDxu/H
+	 MBs8IfAnUsW27PAQRCp90yWDFS6vfexL/iZcghMIjoL8/yaWR5JwjMXhesE/vCFO6wh/Z
+	 Hr0roepwzoAf9Pwt7VQG9t2z8keKTvDHpowBIIYbWpc9nlU7A3iNgtaNFu8OsGWCJysQt
+	 bZ8CFVjr0HycOo+Bz1OEvG7L2CBlPtdlsdJ7UeGJIGjUn/67HWwQBsk12iJeXULJ8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547085;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iyy3d471Qot9DVPj0ioReQaoskR9/OBloeZnGe0q+n4=;
-	b=z7tY4hQ/sKl2BKE5f2HTeiHsvZQDv12oq5trx6rHQBGo/gc5jsIf73dTykT9fWkwsNFm
-	 6lis6BRygPxDHtuyeX4pmPJThdoPp14WKRFG8iZvUSd8M7p3PEMGWDAC66TqFdHBCyRWY
-	 r4J7PGXvzj+cBJ9Rc2TUHe/Nfd6eR1f0YmX0TCTeoTf7cNqIEz0bCHzZvpmSxnRonDFjQ
-	 rd2/U9hGF8Da5wuG2zYwxTxTqOV4OpmffB8E4Qhz1y9NTdm7Nf1emRZzH1wK3/Paq5H5M
-	 6MenjhTKZgTDhEOcMeULNPBvKWLYGXj5hw2wna3FYUHalmyAmMroMXvY91sPNX+aHeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547585;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t2GhmksBJMaI3MxLxSRUjJg0i2M44i8ZlAHBG69ZlzQ=;
+	b=oSUmQ8334YwbG3DutwAAK8ZaJj23GNFXbIL7ZctlS7ssFCBIVQ8uYdOAqjE2tx6u2YXP
+	 A/kPCdofGYh/qgryrC/K+Ey3iiK4OtVJX4QsyUIcrwvHBCH4B6G02JdZoeXlJm0LEd+k5
+	 uhcDpFw32/mWS/JDe6viqG9HONSCJ8zwnLXF95h+NHZjXnqZ09J8Xt13oDm6sdyu7tMth
+	 Ya/ZFtO+Yk6fGiP4KzVEASooI4wk/pc9akX3ieWrsj2ueOCGvxl6xjowZA0KkuZcf+e/U
+	 DVveWipT2UfcNtWc/+ou+rf719+st3IGFeIr8OsMVwSlg+5Qe2DV9Y1PMzDD+r6GAVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsW6CkHp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lBn/ZW1S";
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881E6606A331;
-	Thu, 17 Dec 2026 22:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207D3606A31D;
+	Thu, 17 Dec 2026 22:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsW6CkHp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8128F1F000E8;
-	Thu, 17 Dec 2026 22:38:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547085;
-	bh=iyy3d471Qot9DVPj0ioReQaoskR9/OBloeZnGe0q+n4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TsW6CkHp4KEw2HbOBRl6noPMJ7JidTJ2XcIYb3jbGIH1AHHI9162kj6NNikbyOasd
-	 /4pX9IluPQ+gZwYewgDd+YO421smBU8hfAOuLPL7eBkoKzj/abxDKX6UEN6NyHEWJ9
-	 Fa9a+rv9hyFuzFnlzPrm3guoG+FWcftq0QrUDryKXO/VwuQrXvzZXkViVnMGzl9COJ
-	 CwntwEC89L9L8sFA11id7Hrpt+qYyT2lQxnQoYei7jnwZUQx0zcjLSeH2GyBX2XSRf
-	 QopwLS5Hoehvxqd+fva30gIWi7PKFStBGHf0Qmm1AKDDc6995aGv71pFDNMA+t0/B0
-	 LxeGM5Rgx1x6A==
-Message-ID: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
-Date: Thu, 17 Dec 2026 16:38:03 -0600
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBn/ZW1S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797547586; x=1829083586;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=t2GhmksBJMaI3MxLxSRUjJg0i2M44i8ZlAHBG69ZlzQ=;
+  b=lBn/ZW1SjCZPMxQoTnDY9lb+UhjZqV4yhOI1/nYfH6oFbq7cp8EJ1K7Q
+   7G6nqvroYuCLd2vF5ZDyB+YTJeMmDiZ6ogkBUxh71T8qah7671YhZ/udF
+   UfuQdLIraoeJhYp9QTdLc8AnjuGpsZnuJ1p/AnANw4qbsRXt/3tl2MDGJ
+   tVrExCxLCcDg6vVGO0ve9lT6NnZ6eA78t5Xqgu3vdk9Bjn7Nz6juLL3wT
+   zw/Yb8Fy0vuFbfjyzYmxrzBC2zuwZAQIndcCx/0mYAhB6bZGFkB6ubB9J
+   SigbSMyTL2Doy6F22STQbVjHByPLYls57CKy5O0SPaDI0BS6LrSNyrYsc
+   Q==;
+X-CSE-ConnectionGUID: G68rP+HtRXepv47NgQZFhg==
+X-CSE-MsgGUID: /OZwqFDXQqGC7bylpv0StQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6712777"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6712777"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:46:25 -0800
+X-CSE-ConnectionGUID: u+2oMAvGQceOoJYKaU9opg==
+X-CSE-MsgGUID: Sq5ZrmmJRkKaQO1wrlzLvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18105446"
+Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.185]) ([10.245.245.185])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:46:23 -0800
+Message-ID: <c073fdd2-478a-4a2d-8186-586d9f05d7df@linux.intel.com>
+Date: Fri, 18 Dec 2026 00:46:19 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -52,78 +73,74 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+To: Michal Pecio <michal.pecio@gmail.com>,
+ Andriy Nesterenko <nesterenko.andre@gmail.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org,
+ regressions@lists.linux.dev, superm1@kernel.org, leungantoine@gmail.com
+References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+ <20261217164910.7e56bb68.michal.pecio@gmail.com>
 Content-Language: en-US
-To: Philipp Plocke <philipp.plocke@delta4.net>,
- Michal Pecio <michal.pecio@gmail.com>
-Cc: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
- <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
- <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
- <20261217181101.62faeb4e.michal.pecio@gmail.com>
- <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
- <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
- <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261217164910.7e56bb68.michal.pecio@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 14:41, Philipp Plocke wrote:
-> Hi Mario,
+On 12/17/26 17:49, Michal Pecio wrote:
+> Hi,
 > 
->  > Does this work?
+> On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
+>> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
+>> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
+>> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
+>> error, no handoff warning and no "HC died" message. The controllers
+>> probe identically on both kernels, e.g.:
+>>
+>> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
+>> 0x000000000000b930
+>>
+>> The only difference in the USB part of the boot log is that the dongle
+>> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
+>>
+>> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
+>> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
+>> 2.00
 > 
-> No, 2 of 2 warm reboots on top of v7.4-rc6, back after about 30 s,
-> same as without it.
-> 
-> As far as I can see the call can't take effect at that point:
-> device_shutdown() does pm_runtime_get_noresume(dev) ("Don't allow any
-> more runtime suspends") before it calls the bus shutdown callback, so
-> pm_runtime_suspend() returns -EAGAIN. I added a print after the call,
-> the output was the same in both runs:
-> 
-> xhci_hcd 0000:06:00.4: pm_runtime_suspend() = -11, usage_count 1, D0
-> xhci_hcd 0000:06:00.3: pm_runtime_suspend() = -11, usage_count 1, D0
-> ccp 0000:06:00.2: pm_runtime_suspend() = -11, usage_count 2, D0
-> amdgpu 0000:06:00.0: pm_runtime_suspend() = -11, usage_count 2, D0
-> 
-> The line for 01:00.0 didn't reach netconsole, as in the earlier
-> tests.
-> 
-> One earlier result that may matter here: xhci_hcd.quirks=0x40000
-> (XHCI_SPURIOUS_WAKEUP), which makes xhci_pci_shutdown() end with
-> pci_set_power_state(pdev, PCI_D3hot), also gave 2 of 2 warm reboots
-> on v7.4-rc6.
-> 
-> If you want to try a version that drops the usage count first, I can
-> test that.
-> 
-> Thanks,
-> Philipp
+> A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
+> cause any sort of trouble, I guess.
 
-OK so we still have a refcounting problem then.  But this is basically 
-the direction I think we need to be looking to take this patch back in.
+This is probably one of those early intel USB3 systems where OS wasn't
+guaranteed to have a xhci driver, so USB ports were routed to EHCI
+by default. xHCI driver quirk would then route the ports to xHC.
 
-We need devices in D3 at shutdown *somehow*.
+see  usb_enable_intel_xhci_ports() in pci-quirks.c
 
-I think the revert is correct for now as this is not the squeeze in last 
-minute type of solution.
+> 
+>> Between 6.12.118 and 6.12.121, the only changes to
+>> drivers/usb/host/pci-quirks.c that I could find are:
+>>
+>> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
+>> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
+>>
+>> Given the reports in this thread, 555040535119 looks like the more
+>> likely cause, but I have not bisected or tested a revert yet.
+>>
+>> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
+>> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
+>> cannot easily build and boot test kernels on it right now, but I can
+>> boot a Debian kernel that carries a fix or a revert and report back.
+
+555040535119 "usb: pci-quirks: always assert xHCI OS ownership" is the likely cause
+
+After that change we write the xHC OS owned bit, and poll for BIOS owned bit
+to clear on many systems that didn't do it previously.
+
+It may skip the usb_enable_intel_xhci_ports() call if polling
+for the xHCI BIOS owned bit to clear fails with -ENODEV.
+
+I acked Mario's patch that reverts  555040535119
+
+Thanks
+Mathias
+
