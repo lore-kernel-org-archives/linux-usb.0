@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506041;
-	b=Aj60VRLccu8UxqIDh/P+jGbja6pUevCJiuL3osbM3nH8NC+VAcmKPDieVtoabjus8aVB
-	 qyka7uvVBmtv3Eb6b5BZQ9GVfTfphKzaOXbwq8RcMdhK7xPCU4vxQNi2Fcn1EJEf0rkSB
-	 1I0aDGA2y/C21GckbKrhQZnufcu6LT6WyFpMRa/YR+Es2osZnf8YWDnqxN1hbLZ4XzfLx
-	 0HV4vDT5cNLVWdvDfiFf5ZRxQc+2zo7z0P6L2SQN6+C6AzNGksQVqNklX0AbVJSRtEn2H
-	 nzcZt9ZzzXivAv/nYOKQ1mvcU7fQU6WTN+76AkKH7TZUUsXe3BFontQJNgoVLdA9HPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506041;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=AOR7JDrbrLKdmdcz71le/Ib/AwaQQZSfqJ+Bg5b7ufE=;
-	b=aKMIzR5DmSILY5fTUI1M94AxVVih4VLWwgImZ+kNMmetkBx/oEcdpyDSszRRk6YkQR1l
-	 XVtRJTPdQqwTkcZF9E8LFzJgs56PPg/A6il34UfTEeFwAnyQ6cO8XI0ffkanP5MufKx2l
-	 BDT2a7lcKZQDPv6Zw8lczDTzkcbZOAAuD+Irpx5NZ689tWO0RTDuXP+5N7uW++tVjbyK5
-	 StocJ0VQS8M8280MTjGafWX7LLsBfSJy+3ZRvzeyNKir0fYrZmvCtWF1v5bR/j7YwZ6JF
-	 6pEKuumUq6hjcmjc3WJWmnpHDTd87o+h2vsbt6kGsonwm/vXswWa9C8TQB+Zi16+tdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg3nufHf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797506443;
+	b=w5yd8KknyPZbSkH4HZAxsc535PyQwak2x+SjZRVhIGkH1VXULJvkbPhn9+OwyL2WejTY
+	 7m4xi59dhOVBDZJLdJQk3JlFxLz7PKDTtWWi9Ul8sAaKfue6QF3J5hwQOkmcakcIteG93
+	 alTWSU0gCW3kZiRLRiNi839XDj5OhMPwkHlKh5SkfJVrKF7v0kOLULfvanZANhVlm1/rA
+	 YCVf2sRsgao/MsPZul37g498ZvsnXByln7Xc1o8DufYECxTBHtGxyzNuhYbiG4hxDoVu1
+	 17SN+6rTQJjsJxBjNouEjmmoL6P9iwUlsy32QbwbZqxq0JCMXs08fQbC+GtQU8SuevA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506443;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=LpZHtVyakQX80Fo+F1dBeBt1wFfV6UrWPkfTiahvYkk=;
+	b=LgOX3nKxnkaIukIlp/8db1TPGrK0wM+T8FjqUL7AAw+pVsE7qes28JewpYts3odMdRNd
+	 1D6mUv5J3WZvRD3KTB7zaez9GWPvDxcDzO3iWNUI2+ojKozKAevt8zAV80Gj8iBprnANM
+	 PXBHinuP3fTAiXp5O7ecEv1szVjOdV99uPyOjigt8yr5iiz205KVn7Xb0By2UqQST+mGe
+	 me6k2naGWQzns34HB93LaCi8ertAFOcqKw8piWprp1G9FaPAnLcpdOBTDnlnp7JQCM4CH
+	 vnEgjhUhDWI9UmwMHjoj64SMt7dhFcTn7syG5/MALmEDBfGc/33IoEDugjx0UFyT5tA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yasunobu.dev;
+	spf=pass smtp.mailfrom=yasunobu.dev;
+	dkim=pass header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=TYC6PzUK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.171
+Received: from mail-200171.simplelogin.co (mail-200171.simplelogin.co [176.119.200.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316BD606A68D;
-	Thu, 17 Dec 2026 11:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECFB606A32C
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CECFB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yasunobu.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yasunobu.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg3nufHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6891F01565;
-	Thu, 17 Dec 2026 11:14:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506040;
-	bh=AOR7JDrbrLKdmdcz71le/Ib/AwaQQZSfqJ+Bg5b7ufE=;
-	h=Date:From:To:Cc:Subject;
-	b=Eg3nufHfiGf4J0YWBHrppLOcq59WmcKSFXT6k0wUGsBzWx3BZ3b+J5BdDRhVdduUM
-	 xx9db5eJ7Wcmn87dGYVxXb0+Q2VOkUbxjx0MmAqn1bZeuScH3lnR5enAbk8Hr+ypnE
-	 P/7utV4HIjCTHg4PueuoKAHvfgML48ecPngb1lAHSBdPwyGYMnlwuulAboXLz2ILNx
-	 d2NVHlDLBD3fHeijnBp37e2bY5V0poADkIrv6LiAT1h28bXMDCQd88ljOCHf9LfyS6
-	 SOGy12zp8DvmI3vIqJjuy0iF0hgnL2lHREkT6d/aZysp7HdsMKs2ZR52/6C7Nd1IuL
-	 rsocSHbEy/Ovw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xe9Qs-0000000Cpz9-11Qk;
-	Thu, 17 Dec 2026 12:13:58 +0100
-Date: Thu, 17 Dec 2026 12:13:58 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] USB serial device ids for 7.5-rc1
-Message-ID: <ayPD9qZ6ZaCmU2Hk@hovoldconsulting.com>
+	dkim=pass (1024-bit key, unprotected) header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=TYC6PzUK
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797506440;
+	cv=none; b=zSqzKSpdXUeFxvebjwaA7WuzIam2RS1mPw1DYWD4IME4R8/qg9+GRzlcKFH8fAmBk7alsb7r4ADzzSepkcXFetdtf7aiHvODjPDxt9eTXJXKJ/6MK7R3CF5VfI7hqIC+2QN2N6ZopKRMRkk7Hf2ykPJNl+k1Yla2D96d4Z9P0pAmXz0tkaupzb8NhWp6wWqd+JnrxVQ5oFp8hpDIZdbtuQIXNjdNQB+eto2iGxeJ/ke4SEh0fjdAb8aTfw56zkPFEXAk1tiEnbC0ZhVLuPt1WiyxsB0SO/+WlO/juOQnmE9iHyLPBWKI4OgYGk4N9uQqBek3+tARLFF6KjCBL0PnLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797506440; c=relaxed/simple;
+	bh=LpZHtVyakQX80Fo+F1dBeBt1wFfV6UrWPkfTiahvYkk=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=yiB/AM3heoT1ySAiYajU2J6I4FW4AfvQ8Hb2nJcCYbuui6V11CvymLEQOeXWFf+jHlE+FDYCrddrMP8nLogavB+9zmfMa+7UhZU0HNXx5bHQ+JsmsEV+8PpmCqY/N9QBGZWEAZB+R7pspLugrGqdADKdLHmEnHhDg4U0ugE/wT+Rc2BjoECjXQanOUQFgfSCzEXh5QX5ZxJxTkb9NcKZtTuVi6PJoMosr2+vGeG57y3o1l/c60bqMAJgoGslUX5YxKhzeTbGXRtuOMXUYKzVZeYs4d+XynzaR2pTk0XW9tHX7pZ4jrGtvlDdNwChjXQmneL90aPD1Bju7ycCWDPnJg==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yasunobu.dev;
+	s=dkim; t=1797506440;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LpZHtVyakQX80Fo+F1dBeBt1wFfV6UrWPkfTiahvYkk=;
+	b=TYC6PzUKF6ZqBkmBIbEsgbYbAAXgg/TwGDo/K0/bj2WfVtBoyYJ14n0snK9L+P7J+z0Xx7
+	rGzDC2oCmZeBy4Ft+AwDYx+3ZbGQfnJ0Xk/NYFlm2qfr++EvHKpN1hABLDg0YZLeCiq183
+	4Kbmn7KzzjnqSG3fdvZeTyiuw17jn0g=
+Date: Thu, 17 Dec 2026 11:20:34 +0000
+Subject: Re: [PATCH] media: uvcvideo: Batch StreamCam unlinks on ASUS ASM2142
+In-Reply-To: <20261217105429.0507d8b1.michal.pecio@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,36 +63,36 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: hi@yasunobu.dev
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Ricardo Ribalda <ribalda@chromium.org>,linux-media@vger.kernel.org,Laurent
+ Pinchart <laurent.pinchart@ideasonboard.com>,Hans de Goede
+ <hansg@kernel.org>,Mauro Carvalho Chehab <mchehab@kernel.org>,Mathias Nyman
+ <mathias.nyman@intel.com>,linux-usb@vger.kernel.org
+Message-ID: <179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
+References: <20261119-streamcam-batched-unlink-v1-1-076bc02866c1@yasunobu.dev>
+ <CANiDSCsdaokL_2u_74b3ADT+U8TXskK53+k+hVA8D+PtttYEZQ@mail.gmail.com>
+ <20261119141956.2f320b1e.michal.pecio@gmail.com>
+ <8OGwIX2InBIZLL0RsWH226msVLPVT_WeZX97FkNQlcT6-tIFRIfbaRk3oz3T6HL94zMzJN8SPqRaL7tlQdpunveTxdM32YD1sNjzena0cO4=@proton.me>
+ <20261122235325.3526f7bb.michal.pecio@gmail.com>
+ <179743844206.7.17114872811555218692.1866939845@yasunobu.dev>
+ <20261217105429.0507d8b1.michal.pecio@gmail.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1869164008
+X-SimpleLogin-Want-Signing: yes
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+Hi Michal,
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+The hang still occurs on Linux 7.3.5.
+My November test did not reach the affected stop path: 720p30 MJPEG worked,=
+ but the 1080p30 modes produced no frames.
 
-are available in the Git repository at:
+After applying the last-burst split, stopping 1080p30 YUYV with unmodified =
+uvcvideo hung the controller and timed out in xhci_halt().
+The same test completed without a hang after batching the URB unlinks.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/johan/usb-serial.git tags/usb-serial-7.5-rc1-2
+Regards,
+Yasunobu
 
-for you to fetch changes up to 6793498c05deeb4a61ba325b83959c540664aaf7:
-
-  USB: serial: cp210x: add ID for Kamstrup 1900 MHz frontend (2026-12-04 07:58:17 +0100)
-
-----------------------------------------------------------------
-USB serial device ids for 7.5-rc1
-
-Here are a couple of new device ids for the visor and cp210x drivers.
-
-Everything has been in linux-next with no reported issues.
-
-----------------------------------------------------------------
-Adam Simonelli (1):
-      USB: serial: visor: add device id for PalmSource device
-
-Bruno Thomsen (1):
-      USB: serial: cp210x: add ID for Kamstrup 1900 MHz frontend
-
- drivers/usb/serial/cp210x.c | 1 +
- drivers/usb/serial/visor.c  | 3 +++
- drivers/usb/serial/visor.h  | 3 +++
- 3 files changed, 7 insertions(+)
