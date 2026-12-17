@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504001;
-	b=3OEQxIyoQ+8JmFYAG1nSZNaW//HMmvSiROLFhscZ6u5FPNoahsK2Devk5ZNKNgR7FEeL
-	 9NP4NVgfBx4+QtqCnHQDBJ+TfX49XjPyKs7ZoeZ3JIqMPD21Tb8kQ05FKjryUB9IPlYXX
-	 VCjhb19g+8Va7tpW1+rmWimerL0FJdBpYm3hzlPmD+5sywpjzbw12gdG/L6iocyY7h5bz
-	 44cp8VJw/Pg8ZIhD9xhPWeQZxecM/uVWQOU/mfQs9T/GndLAb66q9sM6Hsq466ke7uC39
-	 6Nt2x8w+kC26NuQAIg8hbfc9s+Csom2XF4ZtJHDhuiVsPxduip4d5qLf/fWicm7pwoA==
+	t=1797504264;
+	b=3KtaX05Np0ancl5tzYMDegEYzBj48XQ7sJDqN5CE9aajh2BQtHVP+jbt3OvFmHApdB8q
+	 bvpsJdOUuylisDMcslFG7SlH02GdehJVc5cBw62ISEzrb4VR4pl+Qja+5byZbGhMbzsDH
+	 vcq2bV3KdhyyvDmWR9ZbMDdYbJzGfnqkmsg8JnyU2AT+mo08ajYZSLDHKJpjQvZptyeIw
+	 TctaeFMcSxP8ZTpp88YRphaw7OdgNisw1x60qNgj8B2P4O20HEA03cdyWGvHZQdMMQOIo
+	 Ket50u5JzYM69WMz1FyOKvZ3jtd9kzpafsfeplPxnNG4nScYIF4o31sKoNckChHmItg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504001;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uAv7aysQKEMopgn9uVVmPlmWO02cIMeYHbF7oNVpTvA=;
-	b=pAO9wq9x7ITmpleHSf3s17io+77SMRX62lSpMcJ8lSq7E07G5AQgu5VnUhS480YhNtxN
-	 olKIe/Ue0oc1OAMmjwDNB8AGboQGqVug5AEfr5z+0/sxNLzThFsKNVPcKoSKwH5Y0M/q7
-	 dissAl4ghD/1HeLUwFgPzQwTnTvt/E4MwJzu3ek9zNxoBVW/w5u3j8uU90tj8LSeNG+Nn
-	 nwIWPz4YoXkzDqtE28Rhupws2JEH5JbmZQJWq9LLEiT1gmeCuCVrqTnsahwq9NASX7Qx8
-	 Pu4V3ENfnhOsmXKTb+RcrE0uc0YdBKwk+RBosqS21nOLgNPt3dS7NGWPktD6RmsUn3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504264;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JqUBRJMrMhMsU4CH+6f4bo6mCRyflDgud8TCjNkbXek=;
+	b=0KCRXETLFPPtpCUZv3EmCB/3PrVJ1xRtOUvHpQ0/srF0JjSNjkz2vCoTgjhTJw1Md/zl
+	 2ZI9SXec7oHi8ehQn0FYefn8/iTm5/wcKU5H827L6FoDRgbWAH9O/PgG1ywV/H8UVObyQ
+	 le5F8L9XalzEU3dsYLItbyvTkbgFzTfclcvnWzSDNzNr892Bg/m0cRKorE8uwSOC1Ujl2
+	 /DjP5HYQ68ASSBdxJVF4+dpxmbDjQ2KdYzkRsHY+EYOQb21ItMvaDw18UbjQlvPXC/4od
+	 hgLkASJ8WnEhUx6dCVxR9YzOSrMbIfXJh0QQEVf4WAHuMq9rYAQYM8FeYUL/PxFxsWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rojx6j8Q;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7mDxi5Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A195C606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 10:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A195C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FFC606A33F;
+	Thu, 17 Dec 2026 10:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rojx6j8Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797504001; x=1829040001;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=/sefR6yGHJ4JFp/bgGbMHZYvM2qvx6/zOa5Fdu9DGCU=;
-  b=Rojx6j8QMZgqZgH9nw34WwDqaZrPH6CLUTZBbpLEXSYRhdu0H721nuTj
-   NcYle9IiQLKdh1l30Uo97nChJ2sPzTI9zwGz2ObxptOaVMpKiN87oliCj
-   DS58sHY9ars2Jw0vlNmaXzKuoxEmjAA9tKOrfJavkouYB8fegF5YnB87H
-   y7JEiaBqld8ljLTEaE/nUdbRpzgseqTu8sIA6lEMn2mVNmQ7rhbkkYy/p
-   8xKrlkB3OfIZyWXE6n2afezSmDE6emengs1xUWyUT7IMXNlzJ6FWL3BPs
-   ukqdGljgHx79TU5TmQNQYq8B29v8KaKMWcLBS9V/vN0BB7fcD6yS3Jjic
-   Q==;
-X-CSE-ConnectionGUID: hEMSdU9hTu+SEYhe7FKbGg==
-X-CSE-MsgGUID: dOYKbqVJRmyP4h73yQESew==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1381999"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1381999"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:40:00 -0800
-X-CSE-ConnectionGUID: t0Jb+nr5Rj6zx6tB0ago1A==
-X-CSE-MsgGUID: MxZ6QUxgQIaxkjo+YPpXtg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17688931"
-Received: from nneronin-mobl1.ger.corp.intel.com (HELO [10.94.253.142]) ([10.94.253.142])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:39:58 -0800
-Message-ID: <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
-Date: Thu, 17 Dec 2026 12:39:46 +0200
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7mDxi5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B581B1F00936;
+	Thu, 17 Dec 2026 10:44:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797504264;
+	bh=JqUBRJMrMhMsU4CH+6f4bo6mCRyflDgud8TCjNkbXek=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d7mDxi5Zckdn8HhQnoRyhL8jR2Ia+7zdIpF7aTgwGZpnlGKq++WKDR+lOYTKQVS9O
+	 53G1bw2Xt2lbd7hyxayIDieKS5OyosWDGx6eEA9Dci7ABGmwI99vsDEpszD6zdFxbO
+	 X7x7+CKRKV2qdcThrTEM5eSehft2HhXKZPfcwkwQ=
+Date: Thu, 17 Dec 2026 11:31:34 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: Neill Kapron <nkapron@google.com>,
+	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
+	Christian Brauner <brauner@kernel.org>, syzbot <syzbot@kernel.org>,
+	linux-usb@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com,
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
+Message-ID: <2026121714-directory-doing-5370@gregkh>
+References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+ <20261217100828.64336-1-krystianmkaniewski@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -72,91 +59,15 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Philipp Plocke <philipp.plocke@delta4.net>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Mario Limonciello <superm1@kernel.org>, Augusto Caringi
- <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
-Content-Language: en-US
-From: "Neronin, Niklas" <niklas.neronin@linux.intel.com>
-In-Reply-To: <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217100828.64336-1-krystianmkaniewski@gmail.com>
 
-
-
-On 17/12/2026 11.30, Philipp Plocke wrote:
-> Together with the earlier result (write skipped, clean poweroff),
-> setting OS owned on these controllers is what triggers the warm
-> reboot on this machine.
+On Thu, Dec 17, 2026 at 11:08:28AM +0100, Krystian Kaniewski wrote:
+> Hi,
 > 
-Hi,
+> I reviewed and tested this version. Adding Neill, who maintains the
+> gadget code now, and Christian and linux-fsdevel for the VFS side.
 
-Could you test one more thing? This checks whether firmware reacts to
-OS Owned already at boot, or only looks at it when entering S5.
-
-diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index e278db940a58..ef22efd45ad3 100644
---- a/drivers/usb/host/xhci-pci.c
-+++ b/drivers/usb/host/xhci-pci.c
-@@ -947,6 +947,34 @@ static int xhci_pci_poweroff_late(struct usb_hcd *hcd, bool do_wakeup)
-        return 0;
- }
- 
-+static void xhci_pci_release_os_owned(struct pci_dev *pdev, void __iomem *base)
-+{
-+       void __iomem *legsup;
-+       u32 offset, ctlsts;
-+
-+       offset = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_LEGACY);
-+       if (!offset)
-+               return;
-+
-+       legsup = base + offset;
-+
-+       dev_info(&pdev->dev, "Before: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
-+               readl(legsup), readl(legsup + XHCI_LEGACY_CONTROL_OFFSET));
-+
-+       /* HC OS Owned is bit 0 of USBLEGSUP byte 3. Write only that byte. */
-+       writeb(readb(legsup + 3) & ~(XHCI_HC_OS_OWNED >> 24), legsup + 3);
-+
-+       ctlsts = readl(legsup + XHCI_LEGACY_CONTROL_OFFSET);
-+       /* Turn off any enabled SMI */
-+       ctlsts &= XHCI_LEGACY_DISABLE_SMI;
-+       /* Clear pending SMI events (RW1C) */
-+       ctlsts |= XHCI_LEGACY_SMI_EVENTS;
-+       writel(ctlsts, legsup + XHCI_LEGACY_CONTROL_OFFSET);
-+
-+       dev_info(&pdev->dev, "After: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
-+               readl(legsup), readl(legsup + XHCI_LEGACY_CONTROL_OFFSET));
-+}
-+
- static void xhci_pci_shutdown(struct usb_hcd *hcd)
- {
-        struct xhci_hcd         *xhci = hcd_to_xhci(hcd);
-@@ -954,6 +982,7 @@ static void xhci_pci_shutdown(struct usb_hcd *hcd)
- 
-        xhci_shutdown(hcd);
-        xhci_cleanup_msix(xhci);
-+       xhci_pci_release_os_owned(pdev, hcd->regs);
- 
-        /* Yet another workaround for spurious wakeups at shutdown with HSW */
-        if (xhci->quirks & XHCI_SPURIOUS_WAKEUP)
-
-Best Regards,
-Niklas
+There is no context here at all, sorry.  Please always properly quote
+your emails, and don't use a LLM to write them :(
