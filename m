@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511943;
-	b=TwY0ogk3HQUMYx5eTZv88Ss7vv6zTePJrKzfrguVL/zg4Cl2/h+DBAUVjwd0JLnSTtRz
-	 Af8dt5rGr7X8G0vAgaItp8Jha4HIZq+7H6K+2FrMhrnQ19hfoEL+DQTLEby+bt3yX25rg
-	 XDJmpuSgz7wsLQsSfXroGrLvjyrzQBzQPXYtRhqpTvnmWbY1zAsnqLODB9SQ7n8Cu+CIf
-	 1vuQTJn8daymmjrfvU9mrk6iTgC1mfynDDlI80QccBWFp/XiqUY7wPF7t5IOFaEb/vsD9
-	 iKS93m4InUD1/ZgCvwfeUaRcF2fz6+UiuWEmb7RyCDs/MTz+3vjEeqKOI1xKRxZtwaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511943;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=kUBxOFgcRuAiqpv4CpQyDI1W8xVJ+K/S2W+xbsY687M=;
-	b=ICmuqm4TQKZZaY9SVeJ4r7avyWaR3Camq1oolTQu62O6Vg4uNOvD2wRyGgw5Js1Fncbx
-	 P1RFYT7/whWExSMALG7NWzUgtBQko2EOKhL/QPEH2IIwenhgr6YIu7AETNHlX+uxNkWQ3
-	 MJ6N5CQVvSs/MP6k/6VclRhIjUsQ+w0cyA+r7dqqKnMhx1ekY7a97vqaMMl6NR5zF60dw
-	 SP/9drs711pJIXbpaXSJIi1djKa4NPga8nDBBUcQBJtQ+iPGywSMHJpHJFp3Hbr2j87pL
-	 GTHurwmnlcJSUM/iq7w7i4JrrpQ36EXZ6WJdYMSJ/az4ux540CyF7cl1E+86iK7E2dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pZGjOXL0;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Fm37Z3nd;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797512277;
+	b=aiEDBMRz1tUBix7mLe8YTnx0w/mvmg+aSHemF9j2PZqqXeLGa8aC1BaqqemGrdcKIrQj
+	 ztYoNpe620bjWxhCYnHDsMqr9tvxuLeBeqT7rzLn456qjdXaUT41PzxqTSSD/fDLyD6Dd
+	 LEb3uObwqSprIn5kESB2WIHVU9/xDr3/VF3nrM+145CBh6PIGr01DEXbaR+k0RjI+BF0N
+	 LimBdt/Jh0TXTsLZ5J00HXRB9OQrbVIKW+iW/hTBddRn51atES5E4CiW4btSBn9k7ZXoH
+	 wGjAFnooRwhOdPCxPyt1Crv3xfmiuTzTcswYI826d2eSeq2CC7N8b576WRjk3oM3oxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512277;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+	b=mq5bomNAyY0f6E5qBfUo53FRS/SE+RXyKwYHA3xfS9oPR0wTZNfnAyj5LIFBdYqxj5dG
+	 voxlOTYLTvCRBQvif15xxpdlAhEO8LxXKpHNTnRg5cywj1M574dzVlvBTaOX2a4tTEuZx
+	 hmP1DorvM6pk3Pu8wzQS9gwfHhpVnKmKNAuoaerK0CqiKs8amHn5sPjgxelONC6vunUMT
+	 zVMVAhvhHAFG/diy+lVLAbo6tjXQMQKQhMOl4/NU14LX+sNgDnJT3/N2OF0qQ7S2eO8Lp
+	 6m1zxY2qE4x+jU94fV2qcV7eDx0TTYuW35xGHmGcv9wNIYmvpnDVuuSzK9AY5Obu2Hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AGfMlLK4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012012.outbound.protection.outlook.com [52.101.48.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B3A606A31D;
-	Thu, 17 Dec 2026 12:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B3A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43AA4606A32C;
+	Thu, 17 Dec 2026 12:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43AA4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pZGjOXL0;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Fm37Z3nd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797511933;
-	bh=iANoawxQfAVoY4LhzFCwcVDWQFXqURpfoqzdj3ItjMY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=pZGjOXL0bWULWIOm+5DXW8awxS+GPsZc1iSYSN5vXYV1vhJdi2SXPyuzo/WVtLxvF
-	 lKT23CQACA62OEokJuT4dxjPQP389rJf8MCRNNOMpxUbgzDSY2cNFfGeqb6gAknqiq
-	 wGE//1JO5ExWbpIde1l5c2W8C7dNgUhy7Ka94A30RQeJPDWNmimpNa1MqjDSqdrJRt
-	 /umQDUKovljyXtbHv7x1FcKmmu4GlIIZdgCUIBzk2Sg3uTmz1zdhKYS3bS3fK4r3sV
-	 zhCzoKxk6W4xSSEx75NsrDrn8d9VkRTadzxH1U05fEGYJdAJAmj2ESNwgu5Gu3Ss6l
-	 ABgzEz6BxiwcQ==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id D5DDF4A1DF; Thu, 17 Dec 2026 12:52:13 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797511931;
-	bh=iANoawxQfAVoY4LhzFCwcVDWQFXqURpfoqzdj3ItjMY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=Fm37Z3ndGiUn8KPL8dc+rXulLvvm19Wt4O51Szf++wugdh+DSjr3dnDzffA0mPX5z
-	 714WMDTxfU+sqUlT0zNmiNiIQZCId+iu5lGim1r5YAneGjztTg1/jp7H5lJvWQJHa0
-	 mGahIgg7+cK5PpjDxyM1bK2ErJ9VwUB4KBrUrEdMinKonCNoCDwsrqTgC9DdntxwyP
-	 rbUusVHaf9aT07guC46a2DRTgmmZEy1yhaP3fpaiBSyeB0s/LvtBOX4YX4/Kaec3MY
-	 nKpdysApQJzKnVzCwkahFvTFhtQS2tTupPqRn4Hf2jSZbpX3OXYzM24E1WBZb9YGSY
-	 mIXifbrsRTGrQ==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id C26534A1D0;
-	Thu, 17 Dec 2026 12:52:10 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Subject: [PATCH net-next v8 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
-Date: Thu, 17 Dec 2026 13:51:55 +0100
-Message-Id: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AGfMlLK4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YGjwyGzTv+X8aWZSoy7wixNRDK9PR52GBihgLF8jBYb+tnTGkJ53yVixOWMxDe7rEbmcrrXQFkbCjFEBCOODjKlm185gerZVMlDxdL7bfghCOlMXo4S020MFsUll9+35BmWqpcvwy5J4jw28kLCQGIQFSrMzUx7TIPSGEFf1tyxy0HBIC/4CE9PajEDoy4NsgNVut8o6EL/TUbrWKpGdEXcsbseiVT9jnz3xNb3HKqYmftHBPk/CgO7HvZMaMjcP3+R0OIU95dU2wcflSEPxx5aAZMf3RGG4LrxUNDGjKcwSgiTEqfmsqphiepm+S6K8FLTxbHExaXTLph59efNMjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+ b=WM1gu2VKeskZQXB6IANw58QGteSn3QCEyFBM2jJqLoKwZo/rG4cg/9dnaePFNed//mwWwz5txGWTT5tz5NAmDbm+gh532sz9hZHb09Y2PUUgn9p4PpWIdmU0yu5WJTk+1T0C4TSxVI3XYT6NBE3H6UqfDyGf0j6FqAeZJLNiJZrC2XTEYaWlB4oXL0nO3vOD4jlAPQc/7lUwOa/BfF/DOJMpPRy5I3K7KzN8Z9Y1xmOKWfDOg+n0fIodX1mFPwd/Knnvpm+VLs3e94a/bs7l4x5q5ee4GbrUdBFbP3MWs87kiruZ3LBz8VnrngcyT2ht4FUaIc52GfXc61TyGY5xEA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+ b=AGfMlLK4C8/MydBOA2DVtITH6OcAbxHsdEBeb+KlGZawC4xAZjpjgduIgBuCQAN/NCbbZajZxbK6u2ELsrrfRbTgK8r2M1GmGOSdA6QzoiDG7Nhas+eQGxtGXwUGj93dYvJQEOCi3Jr7AY6P8/cvTg/QvRQGBYCvbGbqlSFVJ8ZfAzUmCfywfz2Ciyk52jrFmecM+0TUjWR6maW4AyweSvyGVRAwfQflINDCCXPUVeYb9QsOibaj/G9voCski6ZqhfleiTBu8d1GEjoJbIyMSLoYaYtZxHRINS4/cEbT2NB2v4tEmthe8mbkfSWtsv3oHpttTvDxbqE8PYp9EHv0rQ==
+Received: from MW4PR04CA0085.namprd04.prod.outlook.com (2603:10b6:303:6b::30)
+ by SAVPR12MB999146.namprd12.prod.outlook.com (2603:10b6:806:4e8::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 12:57:54 +0000
+Received: from MW3PEPF00001652.namprd21.prod.outlook.com
+ (2603:10b6:303:6b:cafe::7f) by MW4PR04CA0085.outlook.office365.com
+ (2603:10b6:303:6b::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 12:57:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ MW3PEPF00001652.mail.protection.outlook.com (10.167.249.196) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 12:57:53 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 04:57:35 -0800
+Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 04:57:33 -0800
+From: Jon Hunter <jonathanh@nvidia.com>
+Date: Thu, 17 Dec 2026 12:56:57 +0000
+Subject: [PATCH 1/3] usb: gadget: tegra-xudc: Check current device-mode on
+ suspend
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -78,108 +107,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOvaI2sC/3XRy27DIBAF0F+JWJeK4THgrvofVRc8hgS1siNsW
- Wkj/3upHale1MthOPdKcGcj1UIjezndWaW5jGXo2+CeTixefH8mXlKbmRQSASTyHEfuc4xBe4s
- pAWs3r5Vyua0pb6ynifd0m9h721zKOA31a42fYd0/kuyaNAMXXERNiQSYkM1rKPVMlX8M4bNM3
- 8+J1pxZ7m23WdlsRpEwgDAeDq36s1LAZlWzGJUxHdgAlo6s3lu9Wd2sktaq0A6jgyNr9nZ7udk
- 0G5x21nl0Ossji3vrNou/vVYJqbIEhYe9dmfh0Wub9eg1Kdu1b/T/2WVZfgAI3PK7EAIAAA==
-X-Change-ID: 20261126-fcs-afccb4a76dd1
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+Message-ID: <20261217-tegra-usb-v1-1-a6a357e33dd9@nvidia.com>
+References: <20261217-tegra-usb-v1-0-a6a357e33dd9@nvidia.com>
+In-Reply-To: <20261217-tegra-usb-v1-0-a6a357e33dd9@nvidia.com>
+To: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, Thierry Reding <thierry.reding@kernel.org>,
+	Felipe Balbi <felipe.balbi@linux.intel.com>, Nagarjuna Kristam
+	<nkristam@nvidia.com>
+CC: Thierry Reding <treding@nvidia.com>, <linux-usb@vger.kernel.org>,
+	<linux-tegra@vger.kernel.org>, Jon Hunter <jonathanh@nvidia.com>
+X-Mailer: b4 0.16.1-dev
+X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001652:EE_|SAVPR12MB999146:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0a8f371-925e-4456-2846-08df5c3d5d26
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|1800799024|36860700016|23010399003|56012099006|11063799006|261009223027099003|18002099003|22082099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	ItFOmrd3tlpFXt2K6Mtv0lGghWBSAC4CUEU1q8+GprGzbJPCau5hOvwkUiQXC7TclyodsQj8IN7RS6b4hhRKmjY6jEzyVRPrbpOTBGkB+7ifMa8plz19olvZgTq+nQJoXiO/M7ni7A4nNlYdnLvV5qZiJ2d4NC2bQqGuDqMNr/SW7eletggC6i6q5wTGpKsARf9+kRqrHJHNoFPfzz6bu+fbb0dY7npkCaUU9sxYcYq1pCw1noap62pcoWiCQNy69M4PwnsbmrbEwvWsmDUiZrgkJOuMp1mOMT6cTqvm9PRth6kULq2mqBQsvHXk32an8np2qkQp0aJKO7jG66BdY89pjMzLodmNIvGHLlwRV2+5Eom7W+cgS5aUh79XpngR0FvturceClauGeS+320EAvtIMFkhN3+2Lyqs67BcLg+SAMhGPOig0beq/UH5lnvq/uhLjffAWy/J3ohDMOZS8yQBHjEjSW7XM18Hm1PZTafheD/Lh44UlMT4Ojq+vHtEQGTOZOh+CHUvSgckllJ6+0SOQJ3Dus06V/ekKi01hBzO1rtEMIDeyjjVyOdOn4jJl3vsI0Ia4U+Z0z7/gQPfgSBDNMBlAIFVYHNhi6pCA3nAyAeR5dBXktnDcdCAKEt/Da/f4toXqLifPGPB/OAxqmpHSqYex0WT0G/dxiKm3VkhsMu3i6hPyPmL/toV1stX2u5Yt771wNBd9fAeVNxU3Q==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(23010399003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vxStKftyB/28eXHOX2yyGhgF153rZ4xZHvZPD+jBYCh0PvtpsG5A+xAQ3DBNmCiHCMSveTxwjdQR7QHpfqAuLl3pbDYgdZF0XHbj5Gg56KmjOYt32+gwkME9xJpAKaC+11v/v63yQU7ijrWimg2QwZaDnP3a0iYej8ES9BpaJQ+LQYdHI2CJp13Y7UOLvavu3b+ANSKN1zfxY+euBPOiirWwPFgNDPt8o86OlYJHbooRswjnx3QUfEnG2viDYwhuz2mvEd9Cbpn9DKadTOam/SZCi5XpLXe+KmhAmNQiUAM+UloT64SSr4LOcorkbJh503N1XC/VVeJniGPckNUg4lYfbum6PjL7pGV1SbshXsG/UX+ehfAHsAbUtB8pb0rAVxjQ9hFDos4DstA8Y7KUCQLW4+iVb8K1A8obiz/1w6xUO4J9Qw2k+6Rn+3EehDx9
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:57:53.4374
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0a8f371-925e-4456-2846-08df5c3d5d26
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MW3PEPF00001652.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999146
 
-The AX88179A-Chip family supports reception of the FCS
-at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
-flag in the USB-adapters RX-controls. For AX88279-based adapters,
-the flag has already been always set in order to receive
-complete frames, however, the FCS is not necessarily usable, as it
-is only part of the transferred up-to 8-byte padding area, and for
-some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-to the host.
-    
-Note, that the AX_RX_CTL_DROPCRCERR flag has no influence on dropping
-of corrupt frames already by the USB adapter, even corrupt frames
-are always transferred to the host.
+A role change can race with system suspend:
 
-Add Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-the AX88179A and take a trailing FCS into account for MTU
-verification when checking packet length in rx_fixup().
+1. The PM core takes a prepare reference while XUDC is runtime-active
+   and device mode holds its own runtime PM reference.
+2. Before the system suspend callback runs, the role worker exits
+   device mode and drops its reference with pm_runtime_put(). XUDC
+   stays runtime-active because the prepare reference is still held.
+3. The suspend callback flushes the worker and sees that XUDC is still
+   runtime-active. It calls tegra_xudc_device_mode_off() again, dropping
+   the prepare reference. This can queue runtime suspend while the
+   system suspend callback is deactivating the controller.
 
-Also add code rx_fixup() in order to Count dropped packets and those
-with incorrect checksum.
-    
+Fix this by only calling tegra_xudc_device_mode_off() if
+current_device_mode is set when suspending.
 
-Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
+Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 ---
-Changes in v8:
-- Use mutext private to driver instead of RTNL for the synchronization
-  of USB writes to AX_RX_CTL and AX_MCAST_FLTSIZE to prevent deadlocks
-- Link to v7: https://lore.kernel.org/r/20261216-fcs-v7-0-a6a4e379126a@birger-koblitz.de
+ drivers/usb/gadget/udc/tegra-xudc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Changes in v7:
-- Prevent autosuspend in ax88179_deferred_multicast_write()
-- Add cancel-work in ax88179_stop()
-- Use RTNL to have consistency between rxctl-shadow writes
-  register writes
-- Comments updated to be more clear
-- Link to v6: https://lore.kernel.org/r/20261208-fcs-v6-0-373023f21361@birger-koblitz.de
+diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
+index e24450bf9550..9d16cccedddd 100644
+--- a/drivers/usb/gadget/udc/tegra-xudc.c
++++ b/drivers/usb/gadget/udc/tegra-xudc.c
+@@ -4238,7 +4238,8 @@ static int __maybe_unused tegra_xudc_suspend(struct device *dev)
+ 
+ 	if (!pm_runtime_status_suspended(dev)) {
+ 		/* Forcibly disconnect before powergating. */
+-		tegra_xudc_device_mode_off(xudc);
++		if (xudc->current_device_mode)
++			tegra_xudc_device_mode_off(xudc);
+ 		tegra_xudc_deactivate(xudc);
+ 	}
+ 
 
-Changes in v6:
-- Do not recalculate AX_RX_CTL_DROPCRCERR based on features in ax88179_set_multicast()
-- Correctly initialize set_multicast work and rx_ctl_lock on AX88179A
-- Cancel set_multicast work before stop()/suspend() stop RX
-- In ax88179_deferred_multicast_write() use locking to prevent buffer tearing
-- Use spin_lock_bh() instead of spin_lock() in ax88179_set_multicast
-- Also count packets without AX179A_RX_PD_RX_OK as errors when they are not dropped
-- Link to v5: https://lore.kernel.org/r/20261206-fcs-v5-0-b84878a684f2@birger-koblitz.de
-
-Changes in v5:
-- Put all fixes regarding AX_RX_CTL_DROPCRCERR into first patch
-- Protect AX_RX_CTL writes via spinlock
-- Defer multicast register updates into ax88179_deferred_multicast_write()
-  work so that they can sleep
-- Link to v4: https://lore.kernel.org/r/20261204-fcs-v4-0-32773b612c81@birger-koblitz.de
-
-Changes in v4:
-- Add locking for changes in rxctl
-- Include read-modify-write changes to rxctl in commit message
-- Add comment to explain AX_RX_CTL_DROPCRCERR behaviour
-- Link to v3: https://lore.kernel.org/r/20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de
-
-Changes in v3:
-- In ax88179_set_multicast() make sure the behaviour for the older
-  AX88179 devices is not changed
-- Improve error checking in set_features()
-- Improve lower packet length check to take FCS into account
-- Link to v2: https://lore.kernel.org/r/20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de
-
-Changes in v2:
-- Do not clobber rxctl in ax88179_set_multicast(): read and update it
-- Use netdev_features_t for features in rx_fixup()
-- Do not include FCS trailer when NETIF_F_RXFCS not set
-- Count rx_errors together with crc_errors as per definition
-- Link to v1: https://lore.kernel.org/r/20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de
-
----
-Birger Koblitz (2):
-      net: usb: ax88179: Make AX_RX_CTL_DROPCRCERR setting chip dependent
-      net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
-
- drivers/net/usb/ax88179_178a.c     |  9 +++++
- drivers/net/usb/ax88179_lib.c      | 66 ++++++++++++++++++++--------------
- drivers/net/usb/ax88179_lib.h      |  7 ++--
- drivers/net/usb/ax88179a_devices.c | 74 ++++++++++++++++++++++++++++++++++----
- 4 files changed, 120 insertions(+), 36 deletions(-)
----
-base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
-change-id: 20261126-fcs-afccb4a76dd1
-
-Best regards,
 -- 
-Birger Koblitz <mail@birger-koblitz.de>
+2.43.0
 
