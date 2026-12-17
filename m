@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497257;
-	b=4taxbdFmAZXIlv0Qhr9Rr1ivc0Xd66QxRjQxggVSL6FqYFvMOLczgmlt8iJnmvjs4oft
-	 bmHhHxq60SX4JTaNrJGKk4roG0c96KYg07UQaVexMKAz8OIewleQlpLdzY59DjxzUDrgh
-	 Wa8+Dzlo4hxtc/5b0ARIHOILYOaDTxQAbwgudOFhLFN0mYeTMLeDPyXkZ01jyTk6g+2tr
-	 +7yoJMuXMFWVGZOQKS8rvb1rXYQAlsa/uCSbH6uiXsUDTfMprSzpun9SstMv7aOX2BVjQ
-	 SCsjBGJtMys+atXGdKtcWAaHPeA7SSyeGKZugOqiqMciR/RRJRRX/qWMPkGoeYtnr3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497257;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKhahlkvxa8=;
-	b=pFZAD3LCquucvP1/WCt6L+aqX8r+5uwbCNxc0TqLUjxpT49v4r9iDElH7Ebq8gTt08dL
-	 0dDmyQ3vzqs210wxYphYmh0ZYVkvwwlRYwbykBs7tevYMN0bR3y9wmNaOyl6WCMmkEDEm
-	 RDwVKEoqNVBYKV/ea3FFJe6mu6eisUqO55BGBvVn1H3nxP7SdJxUgkasd4q9bjnqVb9VX
-	 N7+GV0fcJclZPAWRKsZnd8BixmQ2UT/A5u3xbUgM5NRkbIN1oKYRNmgiS9aZLkp5WtfH6
-	 nFKKZnh/owO9mvUAfABrJlb5BquCPkNFrjXF9+6IgLztl8GW0MXfrsJjLLNbsD/t8Ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797497567;
+	b=A1tCHxccT73R3l+yUiZekjcp11Fvztp08F7aWv+9aZws9lmLal2myX0v/uZuNUfgnjqx
+	 x2OnMbBGI8PYCFQlnSiD/pgywpbevskihoTDIAQJU184uZslzH6w+0fxJqjH+L+/HzMS/
+	 7KyFhrA4dyc4npZMf4d5JQjEaTuenw6PG9cadwTfLEYFb1YEg3LZPYEnSZgD7zfvUvO0T
+	 WzmMsEjzpEVQpHBBeOaYWMgtFZqESdBhajBYECzPr3dXEfAXKQxNdc1KjX9qx9dnWSQZ/
+	 zNb5fGsxf8/Ql8gs/POmNUsW393S40PDtCmcKGXB3DLHmGYjgrK0XbK6tsrHkG8BAQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497567;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RkYZWcnGyPcJcJ8LCBFQJQIKFmQujNe0ZIneUitbe6o=;
+	b=Fk0yVKfKG6hwBPLjV4aBjAynGrV7IPdUR0zfdmT+0OGEeWAYklMAwZD6zRD/+LRw4hIf
+	 os2tQbK41X59wFfJA3TH9WBTwfn02IKiBArSq4Dyr8tl3HA5f8abV/9BSjoVozaQsoW5d
+	 xyPxrzQqMh/0k0fnZmG9lZxYJegOz38or4RZIPHS414kzmrt0019uPet4X+T4MoKmuuSS
+	 I4GS4VJk2gtlzxNodWZjo0dTRrdJKhkpIHHe/mMCnj/nCvDkhr+s19i0GlU2VFPxX2GCz
+	 3hG0UE8Lqj1jZm0/UFrZ4LK1/B2xRLWsYLvI21fyD0211WiqMR89DnJOvP05QKHjb9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=moxa.com;
+	spf=pass smtp.mailfrom=moxa.com;
+	dkim=pass header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=aRH2XXDr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.51
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11013051.outbound.protection.outlook.com [52.101.127.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2C4606A695;
-	Thu, 17 Dec 2026 08:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C2C4606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA42606A329;
+	Thu, 17 Dec 2026 08:52:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA42606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=moxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=moxa.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVeoj3Yi
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3c5806589;
-	Thu, 17 Dec 2026 08:47:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=uKwV0zLCfy0pShzxL3hkUrLCDMWuqcRTFKh
-	ahlkvxa8=; b=nVeoj3YiRUKTrSlibmBMeMBJHabOd1uzDxtyJLV+RbnlrZWxfPU
-	glOW3/TK9aEGY64Sg5B/fSZztbtvXfudwwiTUNn1cUxBvpVahXE7lTNtkgtDPwJF
-	JQr0QsTmUrEeUW6tAqkYmjbdnoyP4IljlZuGjOK40GugFPwrTIuda3RQYEEQUk/w
-	/vDe1HBk4sjVu9XnLz5EA3/JncVyIEW/naHh2A6i/HyEIuUAHRVdWo3yp/D4DYol
-	JzVJ5V+L/K07oHiWFDK6aowfQehGIslcUG/UBO1QKO/GQqvStX2dZSUX/q0crLuT
-	8SGo2ifUL55hxURTK8TY0K/EAb4wAIbJCeQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cv4np-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:47:35 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH8j8Mc305283;
-	Thu, 17 Dec 2026 08:47:32 GMT
-Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BH8lWt6309592
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:47:32 +0000 (GMT)
-Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
-	id 25EBA21CB5; Thu, 17 Dec 2026 14:17:32 +0530 (+0530)
-From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        prostitisgabriel@gmail.com,
-        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-Subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
-Date: Thu, 17 Dec 2026 14:17:15 +0530
-Message-ID: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=aRH2XXDr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WpVhrhFoCsWeDigIhfI429fyX6lqdsaD3ChIOY6avmQPqdT6+SWKatm5gZTXK5UaKbzO2JRdRvCK7j5SVRabuNKrdYtNGZNnkg+e6SaJIL3F+DN735Po3OA/0jmfPr2vwTGFsCxyUNSq86wNbeVlufHK3IT3WgCSn+6oFvDR2evJFxuJ5qu15xAn56TawoMLqgx3KvRrHa0hoF5v6c8/M5ODjYqaSCjN8T8h4dGsGNQJQ19MZOPF5iRVmFWLIfQBuKPNRwTPX2jjSRtBDcajKhP8mO+jnlBwQFmeX+86NMATSXUXx/Ax6LxRWXu4dcPLqmpBLFmXkvE4C7MSlWMZ7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RkYZWcnGyPcJcJ8LCBFQJQIKFmQujNe0ZIneUitbe6o=;
+ b=iPsZJ7P8AeW7H/GGDMfl7nojjm5YuYrqTo3FBZ1Dvg+4gC3jCzWVkdfaIzmZ7IICLpnzngSckiPcFSYLo2vK9w/Nq6h95AQxYUUUyQIVg84jvYH8Syivlex5LZyIcFlyTEitw+Q/2dXFlKMw3Ao6JXes7lNYQv6/dnbnoSSj4kAteYJ9Fq2/cwzdj7JKrK/TT0UywDwTlFYDro0iq8f7lHkql26Mv42AAmtYGRlXuCZKA0R9dbhnCBsr/4kdeZR+QY5htjH2wPQap0Dq/fAemEwLwbHwszZgp5fJQjT/lK6CUgbxWPaSrG/OnYLrlc1BMvTlPPjjGnG/cQdXsDI5fQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=moxa.com; dmarc=pass action=none header.from=moxa.com;
+ dkim=pass header.d=moxa.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=moxa.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RkYZWcnGyPcJcJ8LCBFQJQIKFmQujNe0ZIneUitbe6o=;
+ b=aRH2XXDr0nYHWmiJdaENw2ywcXTMh3s8eV3cnI8VbaYFV78ZvCUBBZT+Wab+gBUd266Z/flNJw8jLyiA83bj0BukyDQwDgXxEamRFk7x6H7M1ss8pheBi3KwCBbphW+NzXcHij2pq18LOr1UUHPCALjuDM4s6eZIKVuYpavHCmE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=moxa.com;
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8) by SEZPR01MB5674.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Thu, 17 Dec 2026 08:52:43 +0000
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f]) by SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 08:52:43 +0000
+Date: Fri, 18 Dec 2026 00:52:32 +0800
+From: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Fangping Cheng <FangpingFP.Cheng@moxa.com>,
+	Epson Chiang <Epson.Chiang@moxa.com>,
+	Eddie Lin <EddieSY.Lin@moxa.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/7] USB: serial: mxuport: initialize modem status on
+ open
+Message-ID: <ayQTUCHXE2gMggYp@moxa-ThinkCentre-M90t>
+References: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
+ <20261216170013.11132-3-crescentcy.hsieh@moxa.com>
+ <b9d4aaf4-571d-4344-ba9d-b6fc327eaf72@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b9d4aaf4-571d-4344-ba9d-b6fc327eaf72@suse.com>
+X-ClientProxiedBy: TP0P295CA0055.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:3::11) To SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -80,86 +99,83 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b23a1a7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=tfFCo6DTah99csKg0gsA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX7CzU9yAbenLW
- 9sAZdyBnArXGT9KIfkMZHg1TaRZpFevGur0bdUpEgNalu92vnuquw7PtRJI3gimop3F4RFt+uPj
- R3ylb+lz/Ghn8OnNhjDd+OCviXCGSvk=
-X-Proofpoint-ORIG-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNCBTYWx0ZWRfX+yYFzrBiK55/
- Op6BU2c7OzyP0vB6AzxgPduyJyb12/lJwrjKIrkiAUIKdbfmkXk0b3VdpxhGT2SKGVWpOdGNiTz
- QiC8B1lvJiuwH9moKpC7w6f+KrHtILGGGVZGf3YWqv0/XP4Zgg06gpBvgCDyGHhuZrbaheICsr1
- oKir1sxzyr3inHm/oa5I84vce9KD9yYmuJDg/sybVgBC51D2m62oQZYE+KDkamORMLS04SpRkLa
- bCIW/LgDertZquMzcATrV7k5CNSZ3+90eVXeyTeP47712XkqhLpR1+xaW9NZuFIHWy68pSncjkP
- 5F/j3CNqONuVsWAVyBueQa+T3/EakZ/IuQ63mE+dLbfw8z4p7SYtYa7QmXKszoeFgN0hvFLa6IR
- yKKypqWQJAl4B5W/cdAbZ7M9G62zB0n9GWChZ4txadeAoXR7lc/5S2zHaYtBStk7CV58yApNne0
- 3Py6jsMyHTcGpaMTJjw==
-X-Proofpoint-GUID: 4HmxC7qM800ubn_qo4jAN08UL39PM0FU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1011 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170034
+X-MS-TrafficTypeDiagnostic: SEZPR01MB7265:EE_|SEZPR01MB5674:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 42bce4e6-e7e9-4081-b277-2bc6a37bf912
+request-id: f2a39d33-65b5-4f4a-c6bd-08df5c1b1d2d
+X-MS-Office365-Filtering-Correlation-Id: f2a39d33-65b5-4f4a-c6bd-08df5c1b1d2d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|52116014|1800799024|56012099006|4143699003|22082099003|18002099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021123027099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	yaJfj/zv8ZEPbyX+1z3kd4kEnm7UNcznUuX662btDLyCKQHd2mB2lGsZ6WxrW7EzzIXqATC8dDeZPiXNcYtOcFs/6BPgu757kaRZAeOkN3PPnWHDGDuPJoEXLITZsXqdJxznnibxUvt8u8ORoP0uIIKDwFpXWBUnz6WA2TGUuWQoEsypMDQ6nkjn5QNwlm0HVDjkP203PzlatYHH2y7BsARZtv3D82k+r4CeVessyO+r9KgKowOvDAE8YsakUwAUwZyKF8tjsLUhaTdbZw9cKGswaEV51VvQCWNzu7Iiv/ARzDhAyfKs96spgveaKNxJCH0JLvMJrPKRHZmKc+WLn6SdjRcXr80OZ9zpAxHMt7UvbhgGrlcSpKLg2w0QFnXQzdzuDwg/Bufp2isC0HouzrcCN5fqaW19W7Kcm9qFvZRIeNdaZrVPTSerOKA6XiUGIx4qqOOlhctTLCPuYX4g51BMyG3pE4D4SMJdhjXKaWXnUvMlOdXcqKbk0jikJNd+18vTz2znQ8IMlLgfdO64bt/LZ/+64sVlwQ6xrMlNDjdUV8klZtvoUMbB39FHuITHWG1GGYkrRYmUKfgY3SgGO6U8wv+ym9euTJCjMq06fkdGHl//ll1bsx8mxqTN8CIi5sOpA+IJHH1Xymy/RFPXENrXo8eNOkkj7jAxx557JFz8Hc8OajU+FOqVieMxVyC7fk+06YpAahLAQ3Nuta3M/A==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(52116014)(1800799024)(56012099006)(4143699003)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021123027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?6EuNPfbuAXtL9MCv12wcCTpPe9TPbmxqtD+AXz+pmjY0wFI3ZvAz2z+pOFF5?=
+ =?us-ascii?Q?5Ci1VIS6pyC8vTbfyRxNFi7O59fm6U5uoSs5Y/nMYUMKld8052O/ZI/c2h4k?=
+ =?us-ascii?Q?2A4ZACJDTx6PTjUXqVGkAeTzS3Ar+eQ5YPc+30Yv80l7cQ1zc4OWkFPKhomQ?=
+ =?us-ascii?Q?/rVkZk572mdJNp/J2k7YsV1DVkqsuOabkGWw0i2WoZF7h+bEkjfzaLwZ07a8?=
+ =?us-ascii?Q?2+O+nw7CNDoBud0EU7DIdLj7XZOIwacf1XgxMr8jGrMSzodTKe+U1RDRm8RJ?=
+ =?us-ascii?Q?iXYJPrj4gOTJIgaw8Qmq8d+3v3/2gaM0ecevj604oF5VIrK9dVVaQG+umrEE?=
+ =?us-ascii?Q?i+p5EEJtdlM/eyTtolrc2JVPSAvnMUrU20d6MNx1IJGnS3bubrDZAboAAZ7e?=
+ =?us-ascii?Q?Kvd46wRncVCVpo4mMHMtNjNbtmylgfPBx2fqWL3xGC/b/zoxOq9T3vgUIu1c?=
+ =?us-ascii?Q?gRdO1qH1PqMwr/b0v0pLcADjm/RqiGA+utgfqAdMwrucLZMt6GWJzXLv+rHq?=
+ =?us-ascii?Q?FPF/NuI9IbxqaxyOtr16Sqv7wJxrn3ml2OpT+WE5BKhQ6hRqayGnHdyLPUCL?=
+ =?us-ascii?Q?P+mXfoLjOjfzt0yAPaIkjSMPsONYQlpyQPYm9kd46zoboUXLOOBmeJY01nam?=
+ =?us-ascii?Q?wTaMWR4mQc0YPSVEjIdJzyjYgm6d5ljBTJKSD4/ASX37WQtzGL7Ar0MPYliF?=
+ =?us-ascii?Q?pkY0sNC3pypVFqD4nXGZjhQlD74X7IHmhi2AoQ4YSVb8NKUyxSajIDZpqB0g?=
+ =?us-ascii?Q?cQBJ4GhzctFrVquVqttUTDLskne6YoX1PUaWRAfOHWFQVR9IX+yyJLvozTL7?=
+ =?us-ascii?Q?8yoSeljMe6Y2rnw0M6KDI+fZLJe85anY2HB/RnpdXSyaKvrGCBWeBuTj0CdL?=
+ =?us-ascii?Q?0QKXcjr//aDPQQyEz68QmLvM8gmmgDnVRP/lEpaqHS5VWYUHwUrjrTbtUhJt?=
+ =?us-ascii?Q?i6iGnLLNqtVIbrkzxKTQAE1tEc/dwC25BTB3a5APCYtG1A175BxlaYp57xud?=
+ =?us-ascii?Q?xk0paIiFBYiplo62/vzf7QKXcGgQVCrDatt+nQ6dQWy14955CYIEfn31SqU/?=
+ =?us-ascii?Q?EivIdWPj+8+sv+V7uVTZxmTvHMdrBulX3PH+Lv4QO5ofAHmm/mdYeg3G6iVB?=
+ =?us-ascii?Q?1UOo7OanPiAS0vazAV/DhSKWIYMp/JG7n7i9lBINmmMqlQs/bp27LG8DG22V?=
+ =?us-ascii?Q?hbZVEZYhEXeEFW4HY7q6PUzfNWwpW01QdkrqX6sOBkUztBaBcYfnOMeLmly9?=
+ =?us-ascii?Q?LBGAjYw7iO9Y+LQRnf6loR6wLcB9YHYIGVNgh8/L/odFReknuPBQJcxWRhCt?=
+ =?us-ascii?Q?UOFzoS6ccM6ieaRzeOMNRrEPKkqx4qnNRPM9PRWBxK3GRCbp5YjWPlf5sDTM?=
+ =?us-ascii?Q?Szb+onzcPmAIASDW3wvCOzBMMkdkAwDeAQrVPARa2kcJvp8PWabIzS0Ffj62?=
+ =?us-ascii?Q?06tqkIMzLjTjcdH3Q5tyixDv+IR8uNn1bEwwHeovJx2RDRqUTQulYxQjsZ++?=
+ =?us-ascii?Q?1ge1QcIZrI345SSDip2rBNcfTMCeBasirDTmlJep+EID59JBxVKKTYdScpq7?=
+ =?us-ascii?Q?2IYzRwTnUaGesrVXCx5Fc/n3b0AvXmzNQ70OryY3i+nBEn/GErTnyNCHynsE?=
+ =?us-ascii?Q?YClQeWq8nr9K7TFhm1gmBd34RT6wrMvQTJSIilmOoU7/vuv6oY8/PeFEtUyM?=
+ =?us-ascii?Q?5Khr97sFGGdiO9Jy5U5l8c6KGdUDgMxeHnHifSxFDaje/Q5yAP20V+wkIthF?=
+ =?us-ascii?Q?TquDChLmTNP/d/OdPqVgSFKCUiBs1LE=3D?=
+X-OriginatorOrg: moxa.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f2a39d33-65b5-4f4a-c6bd-08df5c1b1d2d
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:52:43.4920
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5571c7d4-286b-47f6-9dd5-0aa688773c8e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7imYWV/tWkLgkM423+zHGrkC0YKYrvUINbzMMv81JPcezaCtfE6yXJ/Cl8Cu7pI2sskNgKZ7SWlOvw3nSH+gQlgo0dn4QU3Y2GKqVby0/M0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR01MB5674
 
-FunctionFS supports asynchronous I/O requests that are completed
-through ffs_user_copy_worker(). For asynchronous reads, the worker
-temporarily accesses the submitting task's memory context to copy
-received USB data into the userspace buffer.
+On Wed, Dec 16, 2026 at 01:21:26PM +0100, Oliver Neukum wrote:
+> On 16.12.26 18:00, Crescent Hsieh wrote:
+> 
+> > +	err = mxuport_recv_ctrl(serial, RQ_VENDOR_GET_MSR, 0,
+> > +				port->port_number, &msr_state,
+> > +				sizeof(msr_state));
+> > +	if (err)
+> > +		msr_state = 0;
+> > +	else
+> > +		msr_state &= ~UART_MSR_ANY_DELTA;
+> > -	return err;
+> > +	spin_lock_irqsave(&mxport->spinlock, flags);
+> > +	mxport->msr_state = msr_state;
+> 
+> Do you really want to overwrite an old state with the reaction
+> to an IO error?
 
-The FunctionFS memory-lifetime handling keeps the mm_struct valid
-while asynchronous requests are pending. During completion,
-mmget_not_zero() acquires an active reference to the address
-space, which is subsequently released using mmput() after the
-userspace copy operation.
+You're right, I'll leave the cached modem status unchanged if GET_MSR
+fails.
 
-If mmput() releases the final active reference, it can trigger
-synchronous memory teardown through __mmput(). This teardown
-calls exit_aio(), which may wait for outstanding asynchronous
-I/O operations to complete.
-
-If these operations require completion processing on the same
-ordered FunctionFS workqueue, the worker can become blocked
-waiting for work that cannot execute. During USB gadget teardown,
-ffs_func_unbind() waits for the FunctionFS workqueue to drain,
-potentially resulting in a deadlock.
-
-This condition was observed during USB gadget teardown, where
-ffs_user_copy_worker() was blocked in exit_aio() while
-ffs_func_unbind() was waiting for the workqueue to drain.
-
-Replace mmput() with mmput_async() in ffs_user_copy_worker()
-to defer final memory teardown to a separate kernel workqueue
-context. This allows the FunctionFS worker to continue processing
-AIO completions without synchronously waiting for memory teardown.
-
-Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
 ---
- drivers/usb/gadget/function/f_fs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index fb485cbaa495..ae429f6479b7 100644
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -867,7 +867,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
- 			kthread_use_mm(io_data->mm);
- 			ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
- 			kthread_unuse_mm(io_data->mm);
--			mmput(io_data->mm);
-+			mmput_async(io_data->mm);
- 		} else {
- 			ret = -EFAULT;
- 		}
--- 
-2.43.0
-
+Sincerely,
+Crescent Hsieh
