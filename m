@@ -1,76 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504278;
-	b=oypJyGEyrYpJLko6DgU1cP2SnJUvo84TlQpnRMuN0aCrWl9Jw86I8vTtBEgeTr4secGV
-	 jN25efzk6YpjyctNNnix0I+Ba2N3pndDZNS3SXS/2BRSWL5lw9y22UekVF+E61C3GRNiJ
-	 ZPyKxVl8khlWTTWci7grSUJr7WIm06l+Ud8l5e3PFi33RAatg3d1L/10GYuHOF9kSQ6ZB
-	 8qBm0cpWh2hfenZG8Im1xKecumUwKanBECQY3Ua+8hvj6ubQZoA7w6GS3GaB5x12sQT7b
-	 7DOVzT/1R8HpuFEEKqkpOEnMWLDWZjw4CRvQ44naVDm5nmMFzLP8etqVZ7rdMBowLwQ==
+	t=1797505785;
+	b=RK5zov/abJEas4KxidMWoQqbLIQAheommSo+r+I0tpNSzDWc53gjSckGgC+PnUAmkTfF
+	 mpBaFe4LefXp8PjEecAt/pc2XQn+ITl97lPT7DvQoAiXWNoSvnup7ys0cT+kWUz1mfEVU
+	 BD0lQ2rA3a+IvAvUmiDHJCiimh0qpx7No7zA9Ev6bNc4MjQHDjpGfP1FfYtpbD+9GdAi2
+	 2m1sA0rUd88UERB6zyRxPrNxKbVQfpjgmjzCXQBO5JkEOf8OWCtwv2GLMoYMqIzB8VYYI
+	 mbsvaFsF4Dd8aTyJl6YDFm+Ghin7zCULmtPQqlIYTjJr299029l6NclAzgTRdfYzWuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	b=ToD3sXzHMpUZ3baOBL4b54FojSZFtYDXqxJ8COyE29y4JCvh67Ml1xj8ApshAfQVrE9l
-	 t5ToscgfQYOUXO3ru7FTJeT34ETftrjwTcA4LhqL0dIMRvUo7TEcnCAancFIeGHfJgp0L
-	 ryQvJ9QGJoKIrhzJRdkhA/ts4VzW86UdxoQQzrbXy3wtkVlCS3HO+rUFa2Amgz2/VnY9T
-	 bW4iesAdR8u2nyXIKujIkv591notTL20YbCUxRSi41byk59VT2rP4dpCE7wUj/LEJmKBd
-	 F6ENANYjtOLCBaXeizjllKtivyztts9HO0Ra1K8qagVRWtPzfe0y11WXCfMpN/ogSMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505785;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=DU+Y0lox0JmztGrpj7v4ZAz3SG7SEDmB1gGPA8d336g=;
+	b=ILFaJptKdmZUc18M3Qv2tyX/UUjZxNRE1kzcWZc712cjET8z/9CswhWsmXHwByw0887D
+	 uBqEMv582MxNUqKRftoBDAQM6r/4emB5Gt/q2Chehyyb4a5ZgT5oCNV2XzoAQz/a0LU7i
+	 xZ9mZi4E/PO/Vuq+5ECDUsKjvUIKJy7FoLeZ3jUoCYdB8OgzyP0E8aPr5BAJ5Nj/FqRvS
+	 1LBVM4m2GYMdZgOwhumXBEfQXPZXJWo3Uqy3GFw8GIrhzyOjJi3hkvRfrFb1s7OfEqwpW
+	 myg59EPlEqmnZqxB79Jc+nqGRM9lzd547wCyRVgU4yyAtCDX/thmqLU4JcrjsqxXBuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wSgw5k/Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klTZ083u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE60A2626;
-	Thu, 17 Dec 2026 10:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36168606A31D;
+	Thu, 17 Dec 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSgw5k/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7797B1F01570;
-	Thu, 17 Dec 2026 10:44:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504278;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wSgw5k/Y2Pp+EUMejXal0S3812U+XfYca46ABIF2P957NaOKJluqYTRL32eSeez/R
-	 6gtZEvFQf1BZsBo9w0HO3OLEeXSBoSuzItamkgSBF6rPscdBpQAYQJr8yzfsgA7PsL
-	 tTa+udPOGLA5wLRPQFvytPDeiNZtTF4fujQcELNQ=
-Date: Thu, 17 Dec 2026 11:44:17 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
-Message-ID: <2026121701-random-unwrapped-2f0a@gregkh>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <2026121743-estimator-selected-a209@gregkh>
- <20261217093727.GO32164@unreal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klTZ083u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18951F00936;
+	Thu, 17 Dec 2026 11:09:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505784;
+	bh=DU+Y0lox0JmztGrpj7v4ZAz3SG7SEDmB1gGPA8d336g=;
+	h=Date:From:To:Cc:Subject;
+	b=klTZ083uvc1ejBTiVg+KXZRv7cmFeds19VUGs9MjLAMHHR4LJr80e8kyAh5hH9BP4
+	 zZc0c25ENxNECZNX7BVDr2ALpR90DGcIr8fyBYHV09kdmve6Pg6ccHo4kQDeyfSjzh
+	 mag6W6LP+8z2UGIkmvrFh6PehzEBxayVNB/tKRd7DKQKK4dbTxZ6MrH9Qbn0BMRdGn
+	 a6xNLCUgVKLLsQot4Gg6W0l++3ALEVFijsEUEvTbkIZFXFvgbEeiZrf6TzSSBpE7FA
+	 MW2ubU7GgEEFMiA6BMmQG+7yrEJgdz+zelu5boAkuP2Ju6T7XGmWCyXHeSDXfKiXwC
+	 DtrBaOzkbdZKA==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xe9Mk-0000000Cptm-02sJ;
+	Thu, 17 Dec 2026 12:09:42 +0100
+Date: Thu, 17 Dec 2026 12:09:42 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] USB serial updates for 7.5-rc1
+Message-ID: <ayPC9mJ_MkcjXEwE@hovoldconsulting.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,48 +60,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217093727.GO32164@unreal>
 
-On Thu, Dec 17, 2026 at 11:37:27AM +0200, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
-> > On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
-> > > This is subset of the fixes collected and two changes
-> > > during development of driver trust functionality in
-> > > driver core [1].
-> > 
-> > Ok, I took 13 of these patches:
-> > 
-> > f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
-> > 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
-> > ddd257237420 USB: Add helpers to release unpublished interface claims
-> > 63d12322789a USB: Pin modules for unregistered interface claims
-> > caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
-> > 7f4755776330 USB: Reject claims after interface registration failure
-> > b7dcea1144fc USB: Release interface claims according to binding state
-> > 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
-> > aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
-> > b88bb9ec35ce USB: serial: Register USB drivers with their owning module
-> > 7dc5d8849a38 USB: Lock interfaces during manual driver binding
-> > f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
-> > fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
-> > 
-> > into my usb-testing branch for now.  Given the lateness of the
-> > development cycle, odds are a tagged branch isn't needed, let's just get
-> > these into 7.5-rc1 and then you can build the rest of the work on top of
-> > that (and take the remaining patches through the driver core tree then.)
-> 
-> Thanks, Greg.
-> 
-> Could you please consider taking these two patches as well?
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
-> 
-> It will allow me to send phy (for netdev CI) and input patches separately
-> in next cycle.
+The following changes since commit f11fe7603df07fbb9fa02b0d385c1696c87a6dab:
 
-I've responded to the second patch above for why I don't think that's a
-good idea.
+  Merge tag 'usb-7.3-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb (2026-11-16 07:55:02 -0800)
 
-thanks,
+are available in the Git repository at:
 
-greg k-h
+  https://git.kernel.org/pub/scm/linux/kernel/git/johan/usb-serial.git tags/usb-serial-7.5-rc1
+
+for you to fetch changes up to f5fd97d3c99ff17af9ab045d5a007fea4e922767:
+
+  USB: serial: oti6858: restart polling after TX allocation failure (2026-11-27 14:15:40 +0100)
+
+----------------------------------------------------------------
+USB serial updates for 7.5-rc1
+
+Here are the USB serial updates for 7.5-rc1, including:
+
+ - io_edgeport: improve DTR/RTS handling
+ - io_edgeport: switch to synchronous (bulk) commands
+ - oti6858: restart interrupt URB after unlikely allocation failure
+ - sierra: fix runtime pm usage count leak on resume failure
+ - usb_wwan: fix NULL-deref after unlikely allocation failure
+
+Included are also various clean ups.
+
+All have been in linux-next with no reported issues.
+
+----------------------------------------------------------------
+Haowen Tu (1):
+      USB: serial: oti6858: restart polling after TX allocation failure
+
+Johan Hovold (8):
+      USB: serial: garmin_gps: explicitly stop read urb on unbind
+      USB: serial: usb_wwan: handle urb allocation failure
+      USB: serial: sierra: fix runtime pm leak on resume failure
+      USB: serial: io_edgeport: drop redundant sanity checks
+      USB: serial: io_edgeport: drop redundant open sanity checks
+      USB: serial: io_edgeport: deassert DTR/RTS on close() and B0
+      USB: serial: io_edgeport: replace atomic command allocations
+      USB: serial: io_edgeport: switch to synchronous commands
+
+Thorsten Blum (1):
+      USB: serial: console: use isdigit() in usb_console_setup()
+
+ drivers/usb/serial/console.c     |   3 +-
+ drivers/usb/serial/garmin_gps.c  |   1 +
+ drivers/usb/serial/io_edgeport.c | 183 +++++++++++----------------------------
+ drivers/usb/serial/oti6858.c     |  19 ++--
+ drivers/usb/serial/sierra.c      |   2 +
+ drivers/usb/serial/usb_wwan.c    |   9 +-
+ 6 files changed, 71 insertions(+), 146 deletions(-)
