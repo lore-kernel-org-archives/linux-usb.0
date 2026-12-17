@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519432;
-	b=NWcOcziKtd1RgUzaNm41M9a8U1secqi0C1YHf+WZW9UuLQhx7M43u0jGlWeIa34SiSgF
-	 gBYtI3vH/LyZvnAmV3REtvaiUKOU3o56oRKVvDGqrQ3uOAuL+VWUGY7mnrgvbs52x7x/1
-	 FelCss+KZ/wdVNxS/IL6XbylKYbav5QZ7Fojz08zJ0E/8IOCiQelDr5ppnsmI4J/TBmSs
-	 BhBbGgPcvTb4J2ECbWobNFFXk66+1EIFDJxodj/hoNC0kO9meb6cAUASevFzDLrwURO+y
-	 PvID/XPrsT1ZqGFMAS2A8LlwAaGXganWS2nyD4cJpCqYvnFw8wI5fTLEq6TjXRuhpoA==
+	t=1797519529;
+	b=iPlLWtJ1y1c4slCeEijHgROyrPYgSLuK+IoonjBjQchL23RTIo37mpuyPK/ES9lVquPp
+	 2gjJ8eYuY7UC714AtwIIz9xo0uPzp6YKrJQazchiHU+7zMT7vTTh07GiGDN/bRilNIaN4
+	 tbj+rOEvcNOe/PiXofltHDQRFhVJNF4UaQBkNXgHOzJZwh7eeXXavRJYxm+HIPfW6tUcT
+	 yCmArFgOgRq0PtJWRxuZ4OMHx8Y81bCiqYGYJcqxMFObLYy5lnWl8KfIy9ev/DhGCFySd
+	 lB4HZ/ywCdNtts2tm7j62M37cxwZbenGVOHP9P/ygeR9Lt/30VsochjdCXWoOueGqCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519432;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xMmeuPcIMURei48VK7xYRmrHeB1dYptoptpHUk0GdzM=;
-	b=tM+gmrrnhT9W/Sq0W5sprLBCXQzcv4obs49vTdgfR5c51M1GS8sXLeuhMTJp5Xo4gxTJ
-	 RRPWAo03sNNO1sD+bKPYGyQbTZ/5ht+aawW/JxacA75VrZYkwZF3CYExKU99S/WxmkQWb
-	 0jZ8gW3t2YOkfpGgp6mKymqcRTIX1AeF/hXl/0KFFvEWqCFsL8J2TFI8fCy7kzKoLlHAd
-	 PaxiUA7ZXIz+JMEcd5bBPGJN8TqIZ2gBtie85lWTHBvXW7B3i2lAC+94JoJjir8JrpIuw
-	 GHXgFoaCLb2hw5OEejQ43dFLcg5GyZraLDcJpLo2eArVnGpyMv7W7w8ML0aKubQm0Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
+	b=TIPArM69l8xebMro7rb5edQPj00AnNmShXpolJ53xmWCPtv0oC1xdtKBdmozu4DPqIFl
+	 ucBeNw507BUK4dfHa/FEuIj850bMWdnHLx0pKGemghPSCv9YNJbjq3avU660CQWFG27lO
+	 DaTZ6QnzG+SZ8EjOA/SrjKUPTTNIHEPvnglbg3JNtPTT45H4zaiJDFJ6hPUYzfvlmkfNg
+	 1ZPjR0d+Dp4Qg5VEhTTFfX3An4LiXfLAc3tZuhxLf08DTzdhAuUI3/d2/sETqtrEgUC0D
+	 +6CaDlN7O4GOE/GuTWupPSes/eJ055moZHwP1FIL62eM+dxhBr5qPKI683Hzgy+T7ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SAfmFXi+;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4129C606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 14:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4129C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD080606A32D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 14:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD080606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SAfmFXi+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=xM
-	meuPcIMURei48VK7xYRmrHeB1dYptoptpHUk0GdzM=; b=SAfmFXi+gKo2m2sE2o
-	eq+CkSetb9RTizu95IiqIDvkNxvg8I3nvWeKFaeXFyXocLeEkOmcYAuKz/xwXz7b
-	JqEzWk5n+l9soaKPyY+oH2l0AJ0EAdATTyddaHM0c1P6sh66lx6wnxpO5cug/hC/
-	rcIk+k4Qe4/gSZo568LKOmyqg=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCXhDYh+CNrMyqYPg--.17108S2;
-	Thu, 17 Dec 2026 22:56:34 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: Pawel Laszczak <pawell@cadence.com>,
-	Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org
-Subject: [PATCH] usb: cdns2: fix bulk IN scatterlist request handling
-Date: Thu, 17 Dec 2026 14:56:33 +0000
-Message-Id: <20261217145633.3923488-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=fjeGmus3
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921cf98f9e4so3224286d6.3
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 06:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1797519527; x=1798124327; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
+        b=fjeGmus3+2efYejDZhE3Yshhlxr69nofcm8TzlQ654y78uTcxcFv21wGm0IGkJm1f1
+         ysMrobFH1AHwJbeFhYgfHtzpOpwUA3aiyIlIVhr4Or5tZ5K4l4ioUggXhJyAaIdz1Iiz
+         PGjMLsGKEaQyt9dGK1q/loWgnC9OE96qLJoe+80RCw4XASEYuF7KIrtcYieClvSCp/wn
+         oZsEBEJNi+LF7FKvPhfr1VgEaL2ysOu7+1i0tZiym7v7cd8IJiLO5zqNiUUXS4qEmI0P
+         lAKDvSVapqGJq4ZPtuK133QbB3SlCgJzmHIvNAtzqYoP+ptM0ZHj1wPeiwdmPce6Btnd
+         yRSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519527; x=1798124327;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mAxCEyUUyB1G+Q9L6MnOcdkgmt/m/fJladmmjcaRhZg=;
+        b=Ca4A6t0aFh3gnjPmZ7h2JHHE2rJ1Wy1h5X+/HNBLMW0CdCLyeNKV4DQXc766tNE9xE
+         MKgoN/otu39RGPZ84RHaL0WPEJAWRpoSH8raoxTQLspoqkWsOu05VpnHwwSxDV+CV6/d
+         B2zMnPasAsH8HsrxZzlmxFY4Lu0sHBz0eP16RDLXkp+66O0jsLUirEcm6Xf8fU2I4LlR
+         ztPFBor9rESwuQ9XPKrk2bdwtmkYQNuVG4V+pYmHmbGYFgs02IBBs7aY0m7jR/HWLRKH
+         aB67qgNFBzJ9qAUP+tYY4IanymdoJa84jQrikszaQ1T+bxdiSgY4ry+5QThb07ghjVDL
+         zSgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFAP2AOjQegRcGTBIP3f9ZqwKzd7w0tLdcDZAbhWTNznvmvHy7RFs/oT543e1KKddMAtHSwNcE8uGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIN9RbcgkZ/MQsbIj9KVWbe2LrjxQ20FLibcvfRvLi+MaZSoRK
+	OezQNQVUT3dJlc28wgCGAz4fcri92aK18czltHkm8wl8R4BFatrKi0AKD/M2gXzR1A==
+X-Gm-Gg: AZFdTZfQF00MzV+wCzB27iit2JPKWSdFWL97aQ8WnWAL0TV6tXWBvh5QH/arJNzAl4D
+	x8Nc9Aj7yX6UJQfigX4jgsiuoOKG4aR8GSC80T008p0aycM5/Hl/rODigPAMTp/CYzf4Ksw/nsa
+	4yr7aouqeExorCQsjaeqW/LzkERf1F9GpRgaJxcI15yCNA5zcaMkT5v+PXdP7b7MnGCzKJN5/HK
+	idzkutf6PHbPE9mH3399k5vct5gqnx3w8EW5kaYM3E1fgx2WFKxPLb5DOahX02YbqDb4+0KOKU8
+	TTtJYCdRClEdw4BFUUkd1nI7wvzbrgxu3HOuUaccOAZ2zm4UHwJjyFrkNZBEQhMB54LYh1FDDjU
+	6XEVxchXtNcgPHDQhTPk5duz2L57deBjCatcgy0a3gnTBCOskxmddnUCq9veFs8gMRrkSZ+w45A
+	25rk6LS6YsqOpM4mXXZcrm7/UvhgWnE7Y2GZtSs2I+g1H5aFJFg8eIE+5QiIkvF8iqZNWf2dFiP
+	3w1jK4WcYPd2jC2m3HkGHsWH/B9Z9JTnmn7tE+hGML9fW9yL2mZxKssNyZkiHXl/ZMdfRuO0mF9
+	Yn0RGeVr6sxhU3ljCEJrcQFeSMqreaGibgHVeeGZAIaq1JLHPi9yDztgHtOvJODfjXDEMC7L00Q
+	+sU2n+DlCNDACUA==
+X-Received: by 2002:a05:6214:5344:b0:921:91b0:b6b5 with SMTP id 6a1803df08f44-924533a6863mr36954996d6.50.1797519525665;
+        Thu, 17 Dec 2026 06:58:45 -0800 (PST)
+Received: from rowland.harvard.edu ([140.247.181.15])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841e7asm46156526d6.34.2026.12.17.06.58.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:58:44 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:58:42 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-bugs@googlegroups.com,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
+	linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
+Message-ID: <1e27dfcd-a8b0-447e-9396-6ae4add72e7d@rowland.harvard.edu>
+References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,97 +102,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXhDYh+CNrMyqYPg--.17108S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw4DGFykWryrAF1ktryftFb_yoW5Cw43pa
-	ykJayayF45ZFyUurs7KrW7Aan8ArZakF9rtrW8Kw1YvFn3XF4DZF1UGFyYqFWUAF95XF1Y
-	yr4qgayUuayq9rDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uv-erUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gLp92sj+CLnDAAA3X
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 
-FunctionFS can queue large endpoint writes as SG-backed requests when the
-gadget advertises SG support, which the CDNS2 UDC does. For a bulk-IN request
-with multiple scatterlist entries, the driver counts an extra Link TRB for
-each entry. The request builder emits only one Link TRB, so the excess count
-makes it advance past the final SG entry and dereference a NULL pointer while
-building the transfer ring.
+On Thu, Dec 17, 2026 at 09:05:10AM +0000, syzbot wrote:
+> From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+> 
+> When a user writes a file path to a configfs attribute (such as the
+> lun.0/file attribute of the USB mass storage gadget) and the path resolves
+> to the same configfs filesystem, lockdep reports a recursive acquisition of
+> the sb_writers lock on the same superblock. Because configfs attributes are
+> regular files, vfs_write() acquires sb_writers via file_start_write() for
+> the configfs superblock before invoking the store handler. The call chain
+> vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
+> filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
+> on the same superblock. Because configfs and sysfs cannot be frozen, this
+> report is a lockdep violation rather than an actual hang.
+> 
+> Fix this in fsg_lun_open() by resolving the filename up front with
+> kern_path() and validating that the target inode is a regular file or block
+> device before opening it. The resolved path is then opened with
+> file_open_root() instead of filp_open() and released with path_put(), and
+> rc is explicitly set to -EINVAL if the opened file is not readable.
+> 
+> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
+> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+> 
+> ---
+> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+> index 75831f2c7..aa0b70f7f 100644
+> --- a/drivers/usb/gadget/function/storage_common.c
+> +++ b/drivers/usb/gadget/function/storage_common.c
+> @@ -24,6 +24,7 @@
+>  #include <linux/file.h>
+>  #include <linux/fs.h>
+>  #include <linux/kstrtox.h>
+> +#include <linux/namei.h>
+>  #include <linux/usb/composite.h>
+>  
+>  #include "storage_common.h"
+> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+>  {
+>  	int				ro;
+>  	struct file			*filp = NULL;
+> -	int				rc = -EINVAL;
+> +	int				rc;
+>  	struct inode			*inode = NULL;
+> +	struct path			path;
+>  	loff_t				size;
+>  	loff_t				num_sectors;
+>  	loff_t				min_sectors;
+>  	unsigned int			blkbits;
+>  	unsigned int			blksize;
+>  
+> +	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
+> +	if (rc) {
+> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
+> +		return rc;
+> +	}
+> +
+> +	inode = d_backing_inode(path.dentry);
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
+> +		LINFO(curlun, "invalid file type: %s\n", filename);
+> +		path_put(&path);
+> +		return -EINVAL;
+> +	}
+> +
+>  	/* R/W if we can, R/O if we must */
+>  	ro = curlun->initially_ro;
+>  	if (!ro) {
+> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
+> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+>  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
+>  			ro = 1;
+>  	}
+>  	if (ro)
+> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
+> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
+> +	path_put(&path);
+>  	if (IS_ERR(filp)) {
+>  		LINFO(curlun, "unable to open backing file: %s\n", filename);
+>  		return PTR_ERR(filp);
+> @@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+>  		ro = 1;
+>  
+>  	inode = filp->f_mapping->host;
+> -	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
+> -		LINFO(curlun, "invalid file type: %s\n", filename);
+> -		goto out;
+> -	}
 
-Count one Link TRB per request and advance through SG entries only while
-request data remains. Limit each data TRB to the remaining request length so
-the final SG entry cannot extend the transfer beyond the requested data.
+This leaves the driver vulnerable to a TOCTOU failure.  The first check 
+of whether the file is regular or block gets made before the file is 
+opened, so in between a malicious user could change it.
 
-Fixes: 3eb1f1efe204 ("usb: cdns2: Add main part of Cadence USBHS driver")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: KUnit on x86-64/QEMU; the baseline Oopses in
-cdns2_ep_tx_bulk(), and the patched test passes.
-Reproducer: https://gist.github.com/shaos26/4c8655d9a1b26a7a536c2962655f7f8b
+There's very little overhead in doing this second check.  You might as 
+well keep it.
 
- drivers/usb/gadget/udc/cdns2/cdns2-gadget.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
-index 8719f1f86e610..22b42d94c2c29 100644
---- a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
-+++ b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
-@@ -416,12 +416,14 @@ static unsigned int cdns2_count_sg_trbs(struct cdns2_endpoint *pep,
- 	unsigned int i, len, full_len, num_trbs = 0;
- 	struct scatterlist *sg;
- 	int trb_len = 0;
-+	bool add_link = pep->dir && pep->type != USB_ENDPOINT_XFER_ISOC;
- 
- 	full_len = req->length;
- 
- 	for_each_sg(req->sg, sg, req->num_sgs, i) {
- 		len = sg_dma_len(sg);
--		num_trbs += cdns2_count_trbs(pep, sg_dma_address(sg), len);
-+		num_trbs += cdns2_count_trbs(pep, sg_dma_address(sg), len) -
-+			add_link;
- 		len = min(len, full_len);
- 
- 		/*
-@@ -454,7 +456,7 @@ static unsigned int cdns2_count_sg_trbs(struct cdns2_endpoint *pep,
- 			break;
- 	}
- 
--	return num_trbs;
-+	return num_trbs + add_link;
- }
- 
- /*
-@@ -620,6 +622,7 @@ static void cdns2_ep_tx_bulk(struct cdns2_endpoint *pep,
- 	struct cdns2_ring *ring;
- 	struct cdns2_trb *trb;
- 	dma_addr_t trb_dma;
-+	u32 remaining_len = preq->request.length;
- 	int sg_iter = 0;
- 	u32 control;
- 	u32 length;
-@@ -627,7 +630,7 @@ static void cdns2_ep_tx_bulk(struct cdns2_endpoint *pep,
- 	if (preq->request.num_sgs) {
- 		sg = preq->request.sg;
- 		trb_dma = sg_dma_address(sg);
--		length = sg_dma_len(sg);
-+		length = min(sg_dma_len(sg), remaining_len);
- 	} else {
- 		trb_dma = preq->request.dma;
- 		length = preq->request.length;
-@@ -674,11 +677,13 @@ static void cdns2_ep_tx_bulk(struct cdns2_endpoint *pep,
- 		trb->length = cpu_to_le32(TRB_BURST(pep->trb_burst_size) |
- 					   TRB_LEN(length));
- 		trb->control = cpu_to_le32(control);
-+		remaining_len -= length;
- 
--		if (sg && sg_iter < (trbs_per_td - 1)) {
-+		if (sg && remaining_len &&
-+		    sg_iter + 1 < preq->request.num_sgs) {
- 			sg = sg_next(sg);
- 			trb_dma = sg_dma_address(sg);
--			length = sg_dma_len(sg);
-+			length = min(sg_dma_len(sg), remaining_len);
- 		}
- 
- 		preq->end_trb = ring->enqueue;
--- 
-2.34.1
-
+Alan Stern
