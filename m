@@ -1,47 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519857;
-	b=R+PfhQzT1n57g2gXtAHtQC+e40O9My0N+ECiUeJjMHntKQRjwe7Rwc1XF5FU9U4izAYp
-	 RK4hdgsuOYtMOcBTsFIWx80UXBDNjIQNWsHdluqmebCwuA0PLP8A0NtK1AoNo0UsrLoaq
-	 TRuBAd54Y6s0x7rYMPdhJ5CNEzone4cn7SybCcmraecWL72kALIIoiA8H4bnbYKt0nWCp
-	 c/lrOQ7H1VxHbWOGEI8525YZlJtV1V9MJw8jsj6+M677HFudjamG3evr8Epeo2yVXLUws
-	 3d9j5NmeeiiEPL6HcdyXiODsAnih4A4qyTNwtlJlvYCR3VRzJDwx9B2yKd0H0ALIzAg==
+	t=1797519988;
+	b=rvOCOrf+IXdRnSKLe8z3eOrowdo4bTSIgxKCpIZ6V3cXycCppGQLFar0nYKt15KezXIC
+	 5iug/OttIJNSswhzhH75X5bW1YDmumeutPw8znNUVJXmpLTcBMq1cnurdA9jPjxSP/IRb
+	 1bJaeXZLr03b/o299/PO4nbCvK8squf+IPfn0+YUlCfYDpqd5aCcfZcuVkqVg90+RYcYy
+	 ezYIPp3giMP0PyHxrONVNDqJ+q0cokPfyqPUKv78wZQz8YFxqTIE3P/Pp56ofYVh2Twj4
+	 +wntbZyr3FiuYWALM15nwy+Ht3coalwvfRhrc17JFs9GX0iJvzAgA6d+SInQKgTwORA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519857;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UE9xjIpIW6TsdNH6YlXSRXeTovwxr2MSo4K6fy1NTcE=;
-	b=0Q7OoG8LmQEhfLhNv+Lhh1raKfaikuCmX2m8xfZUriGyiy956Teffd0kznDxnylf/aP5
-	 nVuaM+k60nBQYHoymQjHoO2nQMTwW692I89ltsw/GAVxKyjx5uqa8Y0HCnuTZOoBiCDjn
-	 w5jpj2m080fNvVcUXda3Ev4oZBXz5rxqpIc502d2VlriPFgLixK7dki2giQ+NyO10R7d2
-	 L94/SuZVilCMrMMlICV42vHCKbX22lohQOWdqqTATNkAcyKa+t9Tks+OJsO3CAPFad/xC
-	 ocK3+5nBU4oj1WVZ/wDEjLMqXmgvG5s6o7TN3FZQMk+DUQ1M2kI5jNxn0xk1gSJpidQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519988;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Fcu4pSVru0D3/TmkZEFwJiwK5pyiDXUnQJCJe3uOsmw=;
+	b=xr9Jwzf4teYbvLZQLcmgocw0xEgqarVsEcstO5VnUSoRg08s0AP8nkXbWupXOyPuSOdd
+	 toHO1Q7bY9RDUkOiN6ZVyCza6dggUeXvTgOGqkhajSBEKWGhr5STxnlDsD/d9hUZH0U9Y
+	 ekIhmJvBpaJc+ntjVNyPN844Ra9mahFEPCwmEV/b5aG9CjTP6yoVvL5nhwEGnRaiR3TE5
+	 ikn1rHPfR83vG6A5vnDAix73MzuyqCgfdQjlWxqFu2CHoyeQrA5Uhhw0kOMpJ645/jzti
+	 0+UNT93z6/M5gJtgjuOjLrZEXCXQ5GknPTZXcDJnynGKNWDEeyHqdotX+PVPogkh9bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr+bXNH0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=naX7sioi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF4606A323;
-	Thu, 17 Dec 2026 15:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DF8606A332;
+	Thu, 17 Dec 2026 15:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr+bXNH0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FAEA1F00936;
-	Thu, 17 Dec 2026 15:04:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519857;
-	bh=UE9xjIpIW6TsdNH6YlXSRXeTovwxr2MSo4K6fy1NTcE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nr+bXNH0LVgwCqXiVkZ0AVfeYy8A/GNVBvgpDhWxLKTZO9jkycMWPpvvQNpoOfvJg
-	 cjOFxBmmtmH+ygoUiV/ckCqiIQYBUF5iase978O4+n0dLqX9/NDZIE4PjAg6Mu77k1
-	 1HoT3nZvbMSiQnmjj3RsiksWDx2pxgz11y805AFiKqzDh4jKu5p5VSlpsNRoWS42nq
-	 gWv/KvH8VLdJjWGYncc3Y4EJfJxPL3uBVdNBpMK0x6kruz6fhLw8i06BtJD71+N9fn
-	 TTkP3LKSCbue0GeWKTLuFkYsSUiX0lFEBUnSu3IXdEj+xq0xI3t7YLTzvAHpR4UO7H
-	 dUCR2GtawhYoQ==
-Message-ID: <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
-Date: Thu, 17 Dec 2026 09:04:12 -0600
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=naX7sioi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0981F01565;
+	Thu, 17 Dec 2026 15:06:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797519988;
+	bh=Fcu4pSVru0D3/TmkZEFwJiwK5pyiDXUnQJCJe3uOsmw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=naX7sioicw1CdMk5ueYiIZ5WMlbnik10MzvSotDuON+Fxjx/ULVi7csNe5OVddPeT
+	 lVwQT+myatHaSIbSt5mgTSDaARB48MR6zrRyI7B7IKHkbRv9gyWSNNLWKH8JAvxbWB
+	 9zD0gqqrmPLATciyngAyzMsh2HG6nWsBpFQScwuw=
+Date: Thu, 17 Dec 2026 15:49:24 +0100
+From: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
+To: Keisuke Tsukuda <tkdkei@outlook.jp>
+Cc: "nkapron@google.com" <nkapron@google.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Dan Scally <dan.scally@ideasonboard.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH] usb: gadget: uvc: handle SEND_RESPONSE from 32-bit tasks
+Message-ID: <2026121724-brought-edginess-0104@gregkh>
+References: <20261215010028.65069-1-tkdkei@outlook.jp>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -51,69 +56,64 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Content-Language: en-US
-To: Michal Pecio <michal.pecio@gmail.com>,
- "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: Philipp Plocke <philipp.plocke@delta4.net>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261217122801.636af6bb.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215010028.65069-1-tkdkei@outlook.jp>
 
-++
-
-On 12/17/26 05:28, Michal Pecio wrote:
-> On Thu, 17 Dec 2026 12:39:46 +0200, Neronin, Niklas wrote:
->> Could you test one more thing? This checks whether firmware reacts
->> to OS Owned already at boot, or only looks at it when entering S5.
+On Tue, Dec 15, 2026 at 01:00:32AM +0000, Keisuke Tsukuda wrote:
+> UVCIOC_SEND_RESPONSE uses ioctl type 'U'. When a 32-bit task calls it on
+> a 64-bit kernel, v4l2_compat_ioctl32() forwards the command to the
+> driver's compat_ioctl32 callback. The UVC gadget has no such callback,
+> so the ioctl fails with -ENOTTY and userspace cannot answer control
+> requests.
 > 
-> That's not exactly what this patch tests and we have already tried
-> clearing OS-Owned in xhci_shutdown(), but without touching USBCTLSTS.
-> The patch is still worth trying, even for its side effect of logging
-> the state of USBCTLSTS registers at shutdown.
+> Add a compat callback for UVCIOC_SEND_RESPONSE. struct uvc_request_data
+> contains a 32-bit length and a 60-byte array, so it has the same
+> 64-byte layout in both ABIs. The ioctl command value is therefore
+> unchanged, and the compat pointer can be passed to video_ioctl2().
 > 
-> Another possibly interesting test would be to see what happens if we
-> set OS-Owned and then immediately write the original value back and
-> thus clear the bit, long time before shutting down. If, by any miracle,
-> this turns out to work, maybe we could get away with setting the bit
-> on suspend and clearing it on resume.
+> On a Raspberry Pi Compute Module 4 (dwc2) with an arm64 kernel, a
+> 32-bit uvc-gadget process answered a Linux host's GET_CUR request. A
+> 32-bit call with an invalid pointer returned -ENOTTY before the change
+> and -EFAULT afterward.
 > 
-> And I don't understand how unbinding the driver makes any difference.
-> What happens then that doesn't happen during shutdown? Is it just
-> a matter of timing (see above)?
+> Fixes: cdda479f15cd ("USB gadget: video class function driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
+> ---
+>  drivers/usb/gadget/function/uvc_v4l2.c | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
 > 
-> Regards,
-> Michal
+> diff --git a/drivers/usb/gadget/function/uvc_v4l2.c b/drivers/usb/gadget/function/uvc_v4l2.c
+> index cad86c356f21..2623e7c91b90 100644
+> --- a/drivers/usb/gadget/function/uvc_v4l2.c
+> +++ b/drivers/usb/gadget/function/uvc_v4l2.c
+> @@ -6,6 +6,7 @@
+>   *	    Laurent Pinchart (laurent.pinchart@ideasonboard.com)
+>   */
+>  
+> +#include <linux/compat.h>
+>  #include <linux/device.h>
+>  #include <linux/errno.h>
+>  #include <linux/kernel.h>
+> @@ -741,11 +742,25 @@
+>  }
+>  #endif
+>  
+> +#ifdef CONFIG_COMPAT
+> +static long uvc_v4l2_compat_ioctl32(struct file *file, unsigned int cmd,
+> +				    unsigned long arg)
+> +{
+> +	if (cmd != UVCIOC_SEND_RESPONSE)
+> +		return -ENOIOCTLCMD;
 
-Maybe this points that the problem is Linux resetting the controllers to 
-D0 on shutdown.  This is the major reason that my series for "S4 at S5" 
-was being developed.
+I don't understand why you are only handling one of the cmd options
+here.  Either handle them all or none please, don't let userspace be
+confused as to what is happening.
 
-With patch in place can you apply this series?
+And as this has never worked before, why add it now?  What 32bit-only
+userspace code needs this?
 
-https://lore.kernel.org/linux-pm/20261102-superm1-s4-at-s5-v1-0-313e0012dd39@kernel.org/
+thanks,
 
-Does issue still happen?  If not; it's another strong reason we probably 
-shouldn't be putting controllers into D0 at shutdown.
+greg k-h
