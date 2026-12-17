@@ -1,68 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547585;
-	b=iGBNwKy3IW+jWJh8MXjPD7JQB0yS4rLBd1VdxBp69Vt8pPu6DPWD50j5LyLVTgFDKVTb
-	 swaRataVEkzb96xanc0VkD5Yew0BKGb5pYCdLq9CDwPP67p5nif3KTo0Gs2oN8YLDxu/H
-	 MBs8IfAnUsW27PAQRCp90yWDFS6vfexL/iZcghMIjoL8/yaWR5JwjMXhesE/vCFO6wh/Z
-	 Hr0roepwzoAf9Pwt7VQG9t2z8keKTvDHpowBIIYbWpc9nlU7A3iNgtaNFu8OsGWCJysQt
-	 bZ8CFVjr0HycOo+Bz1OEvG7L2CBlPtdlsdJ7UeGJIGjUn/67HWwQBsk12iJeXULJ8aQ==
+	t=1797549923;
+	b=yIpodiHsFxc7uOnQ2SSU7tl706b7b0H/ggnH3BwuhQyjh1Qtpb8GZKArPx7TtHnUvg6D
+	 laNp5jFEGIWpsdUVVNRJPClVBIpkua8EXrYyZWcX2n5nCokwuyNGgdnpGSEA/a8/G7Vv6
+	 hDBNyvK7KxvatArcHoN6m6i9kj4C0OjXd+b4o33r2ASU8NW/nwlKDwUCLgYL/uT6JwS1h
+	 Uhup246ak+CfLWhce+xGfPVpwGo5rkD9MfcGVjdnC47xF7UDksgrPmgXxvVQoaaRYsll5
+	 38QId6HeBsPDBayuXo6wy9GzY/inKircNutNbjVCWdroYGc/sN+5nJ1jApiCTX8e3OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547585;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t2GhmksBJMaI3MxLxSRUjJg0i2M44i8ZlAHBG69ZlzQ=;
-	b=oSUmQ8334YwbG3DutwAAK8ZaJj23GNFXbIL7ZctlS7ssFCBIVQ8uYdOAqjE2tx6u2YXP
-	 A/kPCdofGYh/qgryrC/K+Ey3iiK4OtVJX4QsyUIcrwvHBCH4B6G02JdZoeXlJm0LEd+k5
-	 uhcDpFw32/mWS/JDe6viqG9HONSCJ8zwnLXF95h+NHZjXnqZ09J8Xt13oDm6sdyu7tMth
-	 Ya/ZFtO+Yk6fGiP4KzVEASooI4wk/pc9akX3ieWrsj2ueOCGvxl6xjowZA0KkuZcf+e/U
-	 DVveWipT2UfcNtWc/+ou+rf719+st3IGFeIr8OsMVwSlg+5Qe2DV9Y1PMzDD+r6GAVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+	b=bojXa2979aKR/FgI75ubPhYvQZv+HhWYJ7thU2gqlgxaXVl1SyDp6ahtTky/AfsPFu5a
+	 X24n7VQUrHXGhGwyL8hvuOUhDDyq46xQRFNKFZHTwAwGIhe5OZCp1+Vpz+2ufDmWri4iV
+	 UrQZ8jPk4B/VlLMiIPKs+dEe29eplp02gLfIsDLkTDsipe5C7QXQHM9JYWzA1cRgtwxof
+	 ewPSwgwv6iOIwfsbOxKFaQfkuDU4lOwpRFSe96opIFwjm7s+kkPsUEDk9jJXWfPKp3sHM
+	 PGqKtXvk+1oNqLmayi8lhck3cwp2hCuQyWv2WHH/FEVZHwhzHWCoMa8XWFjnEXd9IZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lBn/ZW1S";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ao2P0XOx;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207D3606A31D;
-	Thu, 17 Dec 2026 22:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E2B606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 23:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E2B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBn/ZW1S
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ao2P0XOx
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd999df950so10317905e9.3
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 15:25:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797547586; x=1829083586;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=t2GhmksBJMaI3MxLxSRUjJg0i2M44i8ZlAHBG69ZlzQ=;
-  b=lBn/ZW1SjCZPMxQoTnDY9lb+UhjZqV4yhOI1/nYfH6oFbq7cp8EJ1K7Q
-   7G6nqvroYuCLd2vF5ZDyB+YTJeMmDiZ6ogkBUxh71T8qah7671YhZ/udF
-   UfuQdLIraoeJhYp9QTdLc8AnjuGpsZnuJ1p/AnANw4qbsRXt/3tl2MDGJ
-   tVrExCxLCcDg6vVGO0ve9lT6NnZ6eA78t5Xqgu3vdk9Bjn7Nz6juLL3wT
-   zw/Yb8Fy0vuFbfjyzYmxrzBC2zuwZAQIndcCx/0mYAhB6bZGFkB6ubB9J
-   SigbSMyTL2Doy6F22STQbVjHByPLYls57CKy5O0SPaDI0BS6LrSNyrYsc
-   Q==;
-X-CSE-ConnectionGUID: G68rP+HtRXepv47NgQZFhg==
-X-CSE-MsgGUID: /OZwqFDXQqGC7bylpv0StQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6712777"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6712777"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:46:25 -0800
-X-CSE-ConnectionGUID: u+2oMAvGQceOoJYKaU9opg==
-X-CSE-MsgGUID: Sq5ZrmmJRkKaQO1wrlzLvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18105446"
-Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.185]) ([10.245.245.185])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:46:23 -0800
-Message-ID: <c073fdd2-478a-4a2d-8186-586d9f05d7df@linux.intel.com>
-Date: Fri, 18 Dec 2026 00:46:19 +0200
+        d=linaro.org; s=google; t=1797549921; x=1798154721; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+        b=Ao2P0XOxwa7NAgxJ3iqapW589ImNK+CobM01CozkbSBURwrbU7jCpaeN1iJWqQH4j1
+         +L1AyM1hkLLa0bSrrnBQtk9OKzvKvwyBgP86d3K2kCQvoTociBfa1P5ABQAMVH/ucMwB
+         OoKY6nJO2Lbf1mk3s9qAwDiYXuWJM7jNFwn3Oj53NHhAD/MvVQwi1Ld57/CDkaYpOCZY
+         HK40Bl8cuOQVEUmgU8a7hPnKXsb90d+F4FN5fdd3YmC96ewrTMCwooDVh6QjPetqAZer
+         HcKHaaKoQF1lXnt21IVPeBHM/6IfLosHkUnwowdcVAzzX9G6KyPH9NMkmGzRwElaotK0
+         oPJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797549921; x=1798154721;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+        b=JYxwANcxxUhHy/zD4craRbSpAmQHjF06nxzPPJPcj5Ay1UxSwdZEAWyvNh7Z1uBwec
+         +xYodXymmfFk1zwkYA6g4Qb8cn1tMhFPfep7mXaJVgzBdeKdIzboSTrv4zoJzOZ4IWig
+         az9IR3yVrdcMgidRlXhBWkiW6HLP2Y/GuDw5y5kFLr/V26aXhPBK3Kggn9QYb5b9XswT
+         Hjjqlvb3hoaS+dlD95Cfz86mXaUEpfn6rZr7n1UR/pUnCU1ORX/MT48OICGXNxp8DAyB
+         oKpPFkz4l7bXMOhJ+WkT/hPVVJ3t8u6/gdV3Y88CJvlb6fTJHiDahztuBaQr/Jh1HTIt
+         2rzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEChEAxqb6lKAOmKpp2q+LnnfhRcAnkvRRb2OdTGzkvIhsw5Tu2iulNrtorWRNvaezAzCa4bORtvj4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEY06YOcuvyDV89uN9e8XPrs62+GpKSQdjPCFb5u5ZKQPkoa9gV
+	v5OKmvqtryxcIfjw4Aoy+dfcKJmXfSnoLPzJYVlLQOnabiuc0GzN/bNO15z1FroFxGM=
+X-Gm-Gg: AZFdTZfkJUnCrrsgNn9TIqYcwFlZf+J2GXeD40widRhr5YPicqqB81sBt25MYzshcCh
+	0WwEnjKefNaRsPdaI1VfWMf2gxijGQxOR5BBIRdeLmmITvAFTUcieX/CPEDnErrX9lIbNnMpAez
+	MPzEmtC04modrJ7FA9Ri34ptHKitvPZrbuZcq3ey5x0udqi9PmO/GUOMceosOUverIpQaP8OMb4
+	0Ejw4vDs6Ki5rTx9weCBSWzW203i+e07Fg6LZI3wjlvH0k3kDKGpuQ3sTKQxmcHosCUuQU5gqcw
+	JKnvCztUqcOb0hhLhiNx+8npTAh5p4enfwysOBStBy97qzJ9aiCyTL1roiWHnoOyIhmrimRxDRN
+	Dkjaus55EiBOPIZzlGgACwwxxsbIoiUTMInRRqeFYBohVAbwbBEfZ2r7qi8eM7PYKu8aDUyst8c
+	EODE50TJHpNXbM7l0XLcXNUSoq3RKoTkJuUhM3VS+VYmMKB7l8XrwDNndACs67H9kyQRc6edEHu
+	JCBaZm1a+DkBq3i4LcV6xYO4KYY1gNq1Ch2Nnd0tqf10SCV9vbqAe2gvQrJhj9yc3DoEL6P9n/w
+	R0+Un+trFfuO/gxnoyKROO2XrO/JjEr3AXkPU23PQdvbkxNZoUN7Hdq9PE0i1CLVpg==
+X-Received: by 2002:a05:600c:470d:b0:4bc:2433:520c with SMTP id 5b1f17b1804b1-4bd9e0cc8b4mr58359525e9.25.1797549921011;
+        Thu, 17 Dec 2026 15:25:21 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.163.176])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm4187990f8f.48.2026.12.17.15.25.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:25:19 -0800 (PST)
+Message-ID: <8f9ec7fd-2580-4237-9aea-b69ec0054751@linaro.org>
+Date: Thu, 17 Dec 2026 23:25:19 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -73,74 +91,45 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
- 6.18.67
-To: Michal Pecio <michal.pecio@gmail.com>,
- Andriy Nesterenko <nesterenko.andre@gmail.com>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev, superm1@kernel.org, leungantoine@gmail.com
-References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
- <20261217164910.7e56bb68.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261217164910.7e56bb68.michal.pecio@gmail.com>
+Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in
+ get_cc()
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
+ <ddc2c343-78f1-4728-a847-51a14ec2334a@linaro.org>
+ <f6a287f5-a924-4051-bf74-275dc1ed97f7@linaro.org>
+ <179753245627.66258.7390731142033341851@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <179753245627.66258.7390731142033341851@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 17:49, Michal Pecio wrote:
-> Hi,
+On 17/12/2026 18:34, Vladislav Poplavskiy wrote:
+>> In fact logically the debounce_cc flag and the workqueue should be
+>> unnecessary.
 > 
-> On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
->> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
->> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
->> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
->> error, no handoff warning and no "HC died" message. The controllers
->> probe identically on both kernels, e.g.:
->>
->> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
->> 0x000000000000b930
->>
->> The only difference in the USB part of the boot log is that the dongle
->> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
->>
->> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
->> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
->> 2.00
+> I dropped both and kept the get_cc() checks from v2. With no charger
+> connected, the Xiaomi Pad 6 powered the hub at boot and on two
+> replugs, one in each orientation.
 > 
-> A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
-> cause any sort of trouble, I guess.
+> When I unplugged a charger from the tablet, CC_ATTACHED was still
+> set. Both TYPEC_DEBOUNCE_DONE and TYPEC_ATTACH_DETACH_STATE were
+> clear, so get_cc() reported both pins open and TCPM detached.
+> I didn't hit the -EBUSY path.
 
-This is probably one of those early intel USB3 systems where OS wasn't
-guaranteed to have a xhci driver, so USB ports were routed to EHCI
-by default. xHCI driver quirk would then route the ports to xHC.
+I'm finding this response a bit hard to parse - it sounds to me like you 
+are saying TYPEC_DEBOUNCE_DONE isn't reliable ?
 
-see  usb_enable_intel_xhci_ports() in pci-quirks.c
+> I also saw an intermittent data role mismatch when plugging the charger
+> into the hub. I reproduced it twice in four attempts with the old timer
+> in place.
 
-> 
->> Between 6.12.118 and 6.12.121, the only changes to
->> drivers/usb/host/pci-quirks.c that I could find are:
->>
->> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
->> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
->>
->> Given the reports in this thread, 555040535119 looks like the more
->> likely cause, but I have not bisected or tested a revert yet.
->>
->> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
->> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
->> cannot easily build and boot test kernels on it right now, but I can
->> boot a Debian kernel that carries a fix or a revert and report back.
+OK right this sounds like a no.
 
-555040535119 "usb: pci-quirks: always assert xHCI OS ownership" is the likely cause
-
-After that change we write the xHC OS owned bit, and poll for BIOS owned bit
-to clear on many systems that didn't do it previously.
-
-It may skip the usb_enable_intel_xhci_ports() call if polling
-for the xHCI BIOS owned bit to clear fails with -ENODEV.
-
-I acked Mario's patch that reverts  555040535119
-
-Thanks
-Mathias
-
+---
+bod
