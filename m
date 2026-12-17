@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492377;
-	b=A2x3A9iScDiMSr16miDH44ioPRIvALa4aPb+fJGxyje7L6FlBka4bdY6y9MCWr9UQy13
-	 qaYGdHnW2F1VM6YmuwzJPr9Ex41vFAO6OuMgKnDvJnvKtSdNzCQ36pMDFtQv8rxmrKCSR
-	 bciTbOBP1gDqvAhLWOLsi3QFUPeav3NXyFelA4FcMUA46CrOrLNsRNy7wXk9VQtkFr7Xh
-	 EIeutja6vMATW1Qwn+M1E/72ExGwNP7tgv0txN+lYIMd/wYofuBZO+lMcAKlTZmUVzJt4
-	 bQb8m1pgZqsGhIO0w/7KUzdkH1KrT7LUo7KwbrcgP271gWI4bpjWrudHN35OV6lmHJw==
+	t=1797492421;
+	b=G9txxsqt453Uz2vJDBbRjd1qemMBPyx3WXTfvpqacjYFAEYz6bY/IPLghr78AruCU6qC
+	 0P60EIHLGpfEe/sUiUWI4ubIQi1M+vQx8cXOcXDPxMKwNDSWg/vJJX3/h15pb0/s4XeV2
+	 U2Q+LJauDJtJX6/KA8KikjsYDMrnlrprGdNMVKb51XAq25SMu1B4fxBtxEctHBypbUBXi
+	 QgZG1VT0SSz9IVJ0VZ8Nc3bCR106kSlmVfKACGPV7TDYWc4OUcLaeFL0Uuskg8u+mvLlZ
+	 2IogU6NvLr4N47i9MUSeUVnGqsFv68C2MqAiBKttoQOUcd0D2nNRJdTzAPugSp44QSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492421;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Jo3tVF8WrPJeI5qPASndsluTdHhN7GMucxTU5a8cvcA=;
-	b=AEwW1Xq7IPdlO/SHVLdNaxOzdir1dXZhUtrL623TW6G5nX2ptX1O6/6LtDzSlk0B0byZ
-	 nqalR3zl2zebTjIi0lo//PUzHoJlFaCk+XaOghL448pVZcMo08A60v8uF5yIMTkLHmSfb
-	 Ej/kGyT4lNmHeg3W6tRRb2Umerfjuh2CmDcjw5V3XjdS6ajMI4M4bg8uScsuLEOIllpCE
-	 rcQaazmuTYVts4i8wSGcaot6q9PN2cX+p0/oUj+x2cv8D4QtuRMqk3iYN6xu3As/1i4yz
-	 Owi/li9tmEfL+chGgVBrOFmdRTISiWvuG6BdoOzoLCSG1xh+ckd26KHOxTN6b37sL+g==
+	bh=ux0EGHPV4GtKSsrenZ/RW9iQRm12VI2P6Lagc8070uw=;
+	b=16kKWmIG8hKVz00FisvsjdxMR0I8d67nt7+jP8f8xH/YEQhYIUr6S73BST/FIB4E/dRM
+	 GlFsaZyPtz2w7Gzs5VZT4ukZSO43W/nZ5umuquSgWPcJb87r7IX2Dajamwj177He8zOV+
+	 v2hENH3JMlwBp3U94D6sjO6KtST1bw6tZIgrj0MYDEaDX4Gr/PSiRqyGddbnsC9pmxfxI
+	 EXlNA0BWhv2I68cUf0zwO/vz75Y3xF95qt4hFxlqLhwCBK1G0Ifh8ZLDPVxXZBTLSHlN/
+	 BB8xxn1b2+bUSMOEc+1daktjOUU6TuSbTNz8zKU20zSpmjk4Z0fmlLLmJQCTFzkPWyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiEuG7uc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkpTHAC1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEF4606A31D;
-	Thu, 17 Dec 2026 07:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7F1606A31D;
+	Thu, 17 Dec 2026 07:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiEuG7uc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E201F00936;
-	Thu, 17 Dec 2026 07:26:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkpTHAC1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C391F00936;
+	Thu, 17 Dec 2026 07:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492376;
-	bh=Jo3tVF8WrPJeI5qPASndsluTdHhN7GMucxTU5a8cvcA=;
+	s=k20260515; t=1797492421;
+	bh=ux0EGHPV4GtKSsrenZ/RW9iQRm12VI2P6Lagc8070uw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UiEuG7ucXPPKq3uASBN8aNxsxNJz7dJX+CCu9DsRK/M+Il56KJYHE85GfGebPFJqw
-	 BcrSJWv0tOjxT/4JrhqNSLDpyeJzmFEmdh7JXt7V8Pn0a54czYEA/7MhHskNsQBUsA
-	 329mwv9D3DSVp1uJ2Wdn61pl3o+XfjbAbsHHE00l6F3pS/tGuvjaCaXmwqzcsri/MT
-	 KJ1iwtKp5Y46UXiivK4joyme2FZyGDtgDI/v3hrgA9F4EzggUJPjxNh8eJ5yyGenxo
-	 fP2tSSx9VQ9pZKAf/M0Ql4f04SAu9EyNob0OoHDU9u3HpJZeT80QNfy9C5k/UoHQai
-	 xyor9J1CJQl1w==
-Date: Thu, 17 Dec 2026 08:26:13 +0100
+	b=SkpTHAC1Y98xcZrQBsw9nJ/AXXeaPkqaHPmZFgZBc16uXjkYAhNW5f6x9zgIvld8h
+	 E9pBNQFjhHx1DtWU2pGLNTRmWZmDu1CpRNBkgKgv1yb+KyXXnghrbQwsqsWnDjEO/z
+	 jSP2JvGpTp34f9Rb01Oviu5ggn6L4JLDTM/IVTuDl47UHt4ZFU8zILrZ98FdEBhYwv
+	 tvxsy+IbPkqtEorNCFANco92lAQlTakS8twBOrOeoxnRhNvOu4Z8DgnDuNzM9G6g0b
+	 Xo6I2Y5IT9sySYD9BOqd/3jYULZzVv5wgJstIhbvLRfcuQlbdRqBKlwA+uK0iMKAZ3
+	 PPjUrINtUeeEw==
+Date: Thu, 17 Dec 2026 08:26:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+To: Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, 
-	linux-usb@vger.kernel.org, Peter Chen <peter.chen@kernel.org>
-Subject: Re: [PATCH v2 2/8] dt-bindings: clock: qcom,gcc-msm8974: allow a
- power domain
-Message-ID: <20261217-outstanding-amphibian-wrasse-8fb685@quoll>
-References: <20261215-msm8974-usb-hsic-v2-0-f0ecf46d43bb@oss.qualcomm.com>
- <20261215-msm8974-usb-hsic-v2-2-f0ecf46d43bb@oss.qualcomm.com>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Anand Moon <linux.amoon@gmail.com>, 
+	Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Icenowy Zheng <uwu@icenowy.me>
+Subject: Re: [PATCH v2 2/4] dt-bindings: usb: vialab,vl817: Limit the port
+ numbers to four
+Message-ID: <20261217-intelligent-burrowing-tanuki-459b7e@quoll>
+References: <20261215-h64-usb-fault-leds-v2-0-2ec9f8eb7b14@iav.lv>
+ <20261215-h64-usb-fault-leds-v2-2-2ec9f8eb7b14@iav.lv>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,21 +64,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-msm8974-usb-hsic-v2-2-f0ecf46d43bb@oss.qualcomm.com>
+In-Reply-To: <20261215-h64-usb-fault-leds-v2-2-2ec9f8eb7b14@iav.lv>
 
-On Tue, Dec 15, 2026 at 08:51:39PM +0200, Dmitry Baryshkov wrote:
-> The GDSCs of this clock controller sit in the VDDCX power domain:
-> consumers of the GDSCs express corner requirements (the HSIC USB
-> controller requires nominal or above) that must be translated into
-> CX votes. Allow describing the CX power domain on the clock
-> controller so the GDSCs become its subdomains.
+On Tue, Dec 15, 2026 at 07:22:00PM +0000, Igor Velkov wrote:
+> VL815 and VL817 have at most four downstream ports. Limit the reg of
+> the port nodes to 1-4, as genesys,gl850g and terminus,fe11 do.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Signed-off-by: Igor Velkov <iav@iav.lv>
 > ---
->  Documentation/devicetree/bindings/clock/qcom,gcc-msm8974.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
+>  Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
