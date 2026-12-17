@@ -1,108 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506875;
-	b=PBuYp6VrxJBILbFFl9587BknX8qOmOqM2XbKvP2W5cIT16Ebg4Q1d4scUVgZxls73VPa
-	 2BZAY6uIMRJCmtcs6qxgvn6ukgTIIe6b89/RSfrxNbl1PzVfj2TRA7pl693kr020OSJ4j
-	 LTkgD/JSFSU+1LBGgASXFxEc116OBn9A8ARb62wlT6aRYkD+JjqgA/gqKcYemBmC/0eEM
-	 ONQgUejHK1LaCE4MextIq1BsEyJRb0WRNl+tB0ile3YyRoCeV+jifLRXN+ayngrVvlose
-	 YHZ1JPbjjZTGIaDiM5gPAg1yX0V1fqjfkdmQCfd5EngJ6CSWlA741Ez8Zh7A/GsCYGw==
+	t=1797506887;
+	b=AaBUrtkOehwy9n/YhsKsMDWZsf3w7bc2Ce2kj0uRepEr3mcZd5hTXvVmUwcowjxzcx+b
+	 GSMAHpnnoK+aCQ34ppmcWEBVLhk1C56YEFSzzIlIu7uwhrUlv0UJsjX7DDZJmBRra1GEu
+	 rdP71N8QEy88JdTj7UuGlf0I9vBy7NgIGnX1Ni+xf4z5HKB5wwI3Ets78nwsqHy/Na640
+	 NauyKI3MOlZpN1dbxk5MZ/OqYeBdGO+5E4WqUD+dyETMAdn2AJ0u0YsPbUly8+9DOg6fL
+	 xcsIMOpESWtya4cS0K6buWuCtSstyJ56olGynUFGCesTOmQbaYxrcovV3mbeOG4AYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506875;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mJ0tMYB39pYv80Aari2Mwzr13PzSjMhSMawcpGwFsIw=;
-	b=RO+5hT5UDBnlaJqWl/w0kirvYnUQx/oiNNh8z9sDbQLn0e+P83unpJuE9yBMQo6VXGTg
-	 FQJ/+ig9MzI2+1ZRDoRjDbQO7hU/mmgtkEnIzPueDiPY4fmUv4SqyqRklRNx/jrG5bJNY
-	 as88091Yf5p4i9tr+8TfKJ84xA1YPD/DHY1LY4OIqXbIG509P3ZvfKeCb1jnVlpnPoqGy
-	 kiLExbHPpNQDwoxUYfYyEcwHYHTfcw3/TCMHOSqqgEfvplXOFoaIZLHHQwcEyayd98eWN
-	 QoT++SfG7q4qn+O6pdDk6sEdvc+YxWqi6eLrisLy7+cpDQ4Q1MhIkMMPwbuhZUiBDdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506887;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=i+P7RmOU5Hmvpya44dWF9iT6gamJFwz2g0q2MuAbNCY=;
+	b=yVOJ8dlpEwub9OhX8/vj8lEOLv38pRR7YICOpJSHBQFpz2nAKKgFWR7+IR3XWITouO1Q
+	 lDY0XBnyEyfwM3qMUuzG61mogS4ZU04BpfPfSsGuU5BlDz2ft1ppX75diSF7ZjiawKu9g
+	 pCUbvcfqs4M/5Y2kB4h6+6m9Yw9jAsNrAberfq67Clu+SYF9CrTARpOLtPZwXhBEhI3XU
+	 NActMBzSVsdKitwe3LtJ+WD5QYsecezWFf4/73f+yLzvWcRyoaBUmBaWQnlxMpojCRXJm
+	 iZuV3Kks0zbXusQNZgy5ieebNUUej3daASSKqDf9wKvN5YA15JX74urtQVnsh3y3QZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mozo0A2p;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZmefEX0;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDCC606A32C
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDCC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7F0606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mozo0A2p
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso70453f8f.0
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 03:27:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZmefEX0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506873; x=1798111673; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mJ0tMYB39pYv80Aari2Mwzr13PzSjMhSMawcpGwFsIw=;
-        b=mozo0A2pRE7sA4WHKyGwlTmw7830G4kB5gbIUBQNbYpfvK+JtRhc6cr/FjduQcWQuE
-         kDkWH0BljRUWFz5VzdYvCW5GPhUecKhoWzlrCduXE70Z/QgKhIlOvwzT4EjVQZqr+ISg
-         0F9IcyiGIY/L62qxu9MYqTZngtych6sgxmiciS1/Z5PK7Zs4mXxgZVQ+Xk0y5mEchCbG
-         q7FDLRBLyFs752CV6+mNibWC2qjNkBkJaOoiWcPHu+A0NZA+PI7JH9R993nQWPrsshrt
-         d0gDhmAIPCpaeWXkkC8DrOnlTGTzZUnIy0y2Oc/HMLe4FG5i4DEbQzxYks6xnjRuFuBD
-         aJGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506873; x=1798111673;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mJ0tMYB39pYv80Aari2Mwzr13PzSjMhSMawcpGwFsIw=;
-        b=h7Vfz1ZKdkO407R7d+ETR4L1Cr3P9716QD245ZcMomavTGfcotnO5yPK/sogGm9wbU
-         rLTGnn7m6APtQoEmv3LaSBLXZ8uhVCOAGco6X1dBmy20Rr5LLwTDZTvs4Qt6DLuzVCnJ
-         a3uSsikB2L/FB2tbOVhwdXGj4ojTHXMc2C9BhXwYj2iYxOzGtMTOPKwdESqdzBjcY94N
-         W7IaVdLb8czoVSH1rUu4WqmTyS1GZceAGlEQZKaP3vh1Xb9hRn1owa8aHGXbX0gs8Im2
-         8FtYWWyETClrJ3tZj9cHcGEuLJhEvVf8dfWDWFmggggZmiqE7EIhVFB74AxFSIzFi9b9
-         Tn4A==
-X-Forwarded-Encrypted: i=1; AL+hErE1tgUwf78YWhv3XOpFMPbDikNBgSjBtjKClaY37R/rG4OzKJWs+xeeA2NROM4vU4CFCE9JMjx7Pto=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuqiuSo+c9FpJEWDst3rifflXXkEIw1pKJgdY2dE1uTnObloXl
-	093IKIOJw+ydIew/vhLxpADV3y2R9mZCP3Z4+cbScvH/Ol8CR2ZHL2Oe
-X-Gm-Gg: AZFdTZfcQ/4jJ6SbYRlycMQ8XJJ7dawNQxEcR2KE4ZfpzWh12SD2v3Vj2XvKBlDUF32
-	rxC/OfkQcE3jwqlUhvd6I4v1pYtxGR2iMuv11/X5opM8mlaP23vQoAFPXX/st7VCVYLAtSDrW4q
-	9lm3GiNqk7MZPlkSmTGFEaOOQbp4vpwdw6EEOHME+Fw6KJkoP575YFQyXf77BmHaSkyLoj3iN5h
-	+3lMNHOx7eFMNNqPcRLYE9UARi6HTwm7NYgd438T0emi4ncX+VXXW3bNrvoIN30xS66xcIjUBCp
-	SAMnLHVn5mZ0ipUPkxIFe3a5d8APtrmYnC7YNDYaVzJWo+Cpue5LZWu3AJ0X1CRBlpVbwG4orjm
-	yyb5TVANYBeh49Wb9xNgtWSDN+0CvRhgXAEFDOKnoElcmqgN7x98U45xfpEK5g4X8j8/greRhBP
-	1YZ9MuiIeenNFFjF4KPboawHDZF9d0LEH/U+L5YohqAGS3vfVE3tGHgheVI6w520D8Jw4IoOqnZ
-	0RloXLRefDrQSXT3YMMIiu412lBO3BoyDiIFMl9QHxhsrBsQKa/NZWWFJfvACj6QZbWnMjvwxG8
-	USusLZBr12QC+dhFa0kxLBrtkbV3ymyAIBscunJc6mURDtYVr36eBYGJjQz/VVc=
-X-Received: by 2002:a05:6000:2882:b0:4a5:ba8b:e00e with SMTP id ffacd0b85a97d-4ec1e800ee8mr2728575f8f.45.1797506872834;
-        Thu, 17 Dec 2026 03:27:52 -0800 (PST)
-Received: from foxbook (bfj127.neoplus.adsl.tpnet.pl. [83.28.47.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm7038203f8f.25.2026.12.17.03.27.51
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Thu, 17 Dec 2026 03:27:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:28:01 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: "Neronin, Niklas" <niklas.neronin@linux.intel.com>
-Cc: Philipp Plocke <philipp.plocke@delta4.net>, Mathias Nyman
- <mathias.nyman@linux.intel.com>, Mario Limonciello <superm1@kernel.org>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261217122801.636af6bb.michal.pecio@gmail.com>
-In-Reply-To: <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
-	<20261211194613.1558106-1-acaringi@redhat.com>
-	<e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
-	<4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
-	<01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
-	<32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
-	<45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
-	<b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
-	<83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
-	<c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
-	<5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
-	<eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
-	<cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797506886; x=1829042886;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=i+P7RmOU5Hmvpya44dWF9iT6gamJFwz2g0q2MuAbNCY=;
+  b=eZmefEX03777Pjol6XQpb8qwydJ+sBvdXu7wOtYDzYIfQy9Xf4r3ZBMr
+   VkPICGGHLPBoSABPkbLUyJDVS5ygdhqm0emTAfKpt5dbxh2eaQ4EpT13h
+   lhHpgDXE8MndizNRNW8mi3w+pag7BauXl4eVUm/h1xA2m2Ks+5EbzMASJ
+   eELgMALHzCK0w9/c/yFfoRkaeeCpmMeE7WoB7uA7imjq9A4I/aHSHDH8d
+   6BDIy4pIvsXp4JO0KG/MWSqb6R30DqGqr2GMgiTUP7hDj8oSXR1qgJBaV
+   jFjy/lnvx5j2jqWGU0m/Xif4KoxvGBBUDaihw1pgR2UulPnaHBkh0vAwJ
+   A==;
+X-CSE-ConnectionGUID: mcoQNycLRY2Kks7z5Y3dRw==
+X-CSE-MsgGUID: lm0Ue4mvSsG0GN9ygUTKZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633037"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6633037"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:28:05 -0800
+X-CSE-ConnectionGUID: P4b2FnC8QzCsToOCK43q/w==
+X-CSE-MsgGUID: 23cZDAMdT46sOWOTRBpzwg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17888012"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa007.fm.intel.com with ESMTP; 17 Dec 2026 03:28:04 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 25CE199; Thu, 17 Dec 2026 12:28:03 +0100 (CET)
+Date: Thu, 17 Dec 2026 12:28:03 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
+Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
+	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
+Subject: Re: thunderbolt: host-to-host link does not come back after replug
+ on JHL9580; delaying the retimer scan avoids it
+Message-ID: <20261217112803.GN210128@black.igk.intel.com>
+References: <CAKj1K6E9UxygDsHDzv5vpKoSCtG2xhzj1keKWN37Na0hd+R9kw@mail.gmail.com>
+ <20261215110406.GE210128@black.igk.intel.com>
+ <CAKj1K6E77oY4FX__6nt0-=YZ4YefVQT3Uc-DvfBFzM3DoeADZQ@mail.gmail.com>
+ <20261216072201.GJ210128@black.igk.intel.com>
+ <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
+ <20261216121328.GL210128@black.igk.intel.com>
+ <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
+ <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -112,27 +88,40 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
 
-On Thu, 17 Dec 2026 12:39:46 +0200, Neronin, Niklas wrote:
-> Could you test one more thing? This checks whether firmware reacts
-> to OS Owned already at boot, or only looks at it when entering S5.
+Hi,
 
-That's not exactly what this patch tests and we have already tried
-clearing OS-Owned in xhci_shutdown(), but without touching USBCTLSTS.
-The patch is still worth trying, even for its side effect of logging
-the state of USBCTLSTS registers at shutdown.
+On Thu, Dec 17, 2026 at 07:43:06AM +0900, 全開スロットル wrote:
+> Hi Mika,
+> 
+> We ran the "boot with nothing connected, then plug" case again with one
+> change: a 1000 ms delay before tb_retimer_scan() in the XDomain path, on
+> both machines. Two machines, 80 Gb/s cable, rear port to rear port.
+> 
+> The first plug worked (80 Gb/s, XDomain found). unit1:
+> 
+> 00:07:12.376543 hot plug event on 0:1
+> 00:07:12.377671 host scan: delay 1000 ms
+> 00:07:12.939435 hot unplug event on 0:1     <- during the delay
+> 00:07:13.103418 hot plug event on 0:1
+> 00:07:13.430402 reading NVM authentication status of retimers
+> 00:07:13.734449 hotplug: no switch found
+> 00:07:13.735169 host scan: delay 1000 ms
+> 00:07:14.773401 reading NVM authentication status of retimers
+> 00:07:16.310595 0-1: new host found
+> 
+> unit2 shows the same sequence.
+> 
+> So the link drops once about 560 ms after the plug even though the driver
+> has not started the retimer scan yet, and comes back 160 ms later. With
+> the stock driver, the unplug came 85-150 ms after "reading NVM
+> authentication status of retimers" and the link never came back. This
+> looks to us like the sideband access colliding with the link while it is
+> still settling, but you know this much better than we do.
 
-Another possibly interesting test would be to see what happens if we
-set OS-Owned and then immediately write the original value back and
-thus clear the bit, long time before shutting down. If, by any miracle,
-this turns out to work, maybe we could get away with setting the bit
-on suspend and clearing it on resume.
-
-And I don't understand how unbinding the driver makes any difference. 
-What happens then that doesn't happen during shutdown? Is it just
-a matter of timing (see above)?
-
-Regards,
-Michal
+If you simply comment out tb_retimer_scan() and drop the delay, I would
+expect the same link drop happens?
