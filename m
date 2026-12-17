@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522545;
-	b=daS99xTVz1d0UFn8r54Ye661OwqnDQfmuKmJoq8UhUlbqkussWErN6EsLOvRbtAEEWBM
-	 uCvKG2LeVx0J1ZpnVhe3ec44LAnWJLLv0CEUyYfeIhdoafdJnPWoStyEzGqFLjAk1able
-	 qG/uQOtoFOsBAzDf61FnBAZZ6WL7R4E1uY5ovtYWOD4hx25m2P2y5PjK1Majo2M2LBCBD
-	 YvNSJU9LJcypZ881lebhapUAqgn7bQVRAccTqd2ImMBsJenr0f3F+6ZxUjKtzx16nfVRq
-	 w/RfCkqYHDHlixRO6BzArwNywGDT/ZuPssUXgTKWqETAPw/sSoRtefVViAS1BGksY/A==
+	t=1797523568;
+	b=ttA8EKdxSQxEU9HClTykG0+WJwei/532vzYT5cSIimlwJiHpRexAdAMTi7Zr8juhmCqz
+	 yIsheDfsqrJETPjK1B5mbwN5wnrccT6PuLoTQakkJeHiq5vwRFVgpcHZEKTAAf3opgqOz
+	 lWiRl355FjDiOqb7cxI0pcD0+v/t2cpOGni/a73zXRrCF52EB7pFotOuAqZCgAPMG2qOX
+	 Y2jry2t0aOLqjf4sXa4hU6ZJCVV5KcZp54HgJxiw63eJWC7jN3dTm3qlSXiMm2BoYV0yw
+	 77hW8Mnw/fRxU52Vu5EfVWrP97hGjhC1fJnDM7fHetUFZhp8zt3L2SPXEfdIojfB4vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-	b=P7S70jU7er9v4EsYy3Z/G/LXUj1eLUIrR7a5Vo6iKOl/YrFSfi0oIzfo+lncajutrfOi
-	 YVqqrYk8FcOxQGg+8h5y+CkL8nfvTJLgxPetv1xKAYKjwxQsa5GNV+3l6k5xbWlByrTcj
-	 OrhZuRdAYloD1YBQXa/+bUgHMi4GN3eVtc4UxU8D0SAaqz7YNbyFf0Un1Y5CyDGIUMPZb
-	 0BcLo56A7n/mqEwa6Uc2oEhBI/hfMgtbPe67DSOmafei1WhkurhYK9uBTk7pJTOMfQ+F0
-	 OzUDRw9Y8lm9M3SIiwQVHbU4LlUyMBo/Y1k1mN2aFgg7qUf4ywbjEXaOsztCKy1G4ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523568;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=u9pgDVB3gGd/fTiEJkNL+CB3dW+ztr01f3Y0FYzHCro=;
+	b=JO8irUqpxbhuLdbzo943Nmb/RPmkbHP97kDJx5nxlOYRZKOODSR88oZHSRquhFnTKbQu
+	 7UfsAUKMdBuArGuMbI2vywts7NmDUSuDhojtkbATtBw3WWjIKn4nQGQenZ5cBu5ndzbZx
+	 Xn3RXuimr28cQJ1VZiUKNd5tHz3Iaa8Ydzh/YGbhyOYBV8m8yQhSuX9E234LPJpmIAGrx
+	 SHYM+tKHhcKSCw+PujOIWPm2mfkQgRfq6lYlx1SoK5wmOMgZnM+y0V34H9B+wGgc65SzH
+	 wAb+qCLoqyQuUHXuaG1wz0fDu498d5V8jvUWxVubxbdv7fR9fIENE+0v4kIybh595+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569F3606A329
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 15:49:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 569F3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so4772165e9.1
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 07:49:05 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09F0C606B7EA;
+	Thu, 17 Dec 2026 16:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F0C606B7EA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522544; x=1798127344; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-        b=AJ2D54ZUo6WUFnWL6Y5TdLBKxNj0Q3MDSiRS1K5e1LT3ZOA6qCmBtjBOpuZvnk6MDV
-         hsxrZx1UN+/CjNu/nJRKZ0f3V1Eglao21Pbi1ptEBSK1K7CWMcD5KQpUV/FQfyD6DG/z
-         hmjx7nNVkBwnP3T+xBWFEyqHHgMP2wOQnJohntqqYooFVpy6faCn3zxr99jdTXcxufVe
-         +M5ARD9JswIuIzRNce4LuOnvUl25cQV5Gf848rsJNH6Y1o/kH9Vlrql91eSxCaakwy97
-         TCrZPksoWwjrRk3Lubyft7gZLv83CrSeqSS1VoKiIJk879bApxIWUb1Dt/TbzGC5fYnh
-         B2xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522544; x=1798127344;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-        b=SYO+sTO7JlrEhrKwbG60LNDaKBqNW6rMM/sGU/VN/IrwG2jMMznqhBde6X/KlT3emA
-         gziWf2hwW8qN2l3vFzyxutYtSH5vzRLedKQ4OQ0tlK+qmrc0DUqJPDjHSnEHElVC4qk4
-         8fBj5oHCWvG3flEnOAMGODaJVuc7QuCVD7t8eXXFc56aPimJLQTtX0YZSaxSBK4NAGtp
-         GqIXye9VFcB6fXuyVUMh6qcFT/lxcgyVedwWf/dFMl+Ffosj4j9tknknAVFT9N5l0nzx
-         bEQHZCm2TVGsjN/52fkgdh4phz8d+RgzzF73wUjPBSQj4k76suZ/Y9DuKkfv+XVZmS2U
-         cqoA==
-X-Forwarded-Encrypted: i=1; AL+hErF4boHbp0dlF00s2C0VWSF1e/Mg35pwfDCuCM8IAmaYnJLawCIRRQr+8uIvJEAoWNwyasH3gHP7JA8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZP6ulF8kIx/kypZyqUIjx2AeYAVaKyzpN+ewiI1NuEpKQI3Bq
-	/Dpk82mTo78WbgezUmVYEqXEqY3tQ2ha0v3VlBhjmTd0qqSpBXuaeCLj
-X-Gm-Gg: AZFdTZcHPgCXKEYQueN9unkoUkMecpP8tl8U+GMZkZ11tzGJjbotq2oBAZ+qfqU1wX6
-	X8O9iAxd+uUJBLXsMYhsmtXtSFzebRoV8SmrKmlw6u6PgYPyFL0w6SAFmgRiV0RgashzpOkuEvZ
-	jOUF83LpnD2r7U/ALIUjp3GBD8ltffeSq0KJhkRZQ8+MTN5woW5mQ6eSdEoYkr+ay7TCCuFLc1s
-	PwQGejKOKTW0QS6llLkoGgE7AgZ6+IDGLtyQySf9vyLcgQhTnaSNi3aZSY5X+uvSo5ICKHbo6jp
-	zf3p2qCR0gOBuclK87p7E0BF9VHfo9qEg1NaGX2tc5DYOx3OrvZK2tRIm2YHLnSaCwtX21/a7aC
-	Xb+3t32IDGK/er6pveeaVBFxOvjjia7522kn77+JtHZwsZA99tlO3muXWis8Er6NKgU92V2UlGp
-	16cNWDC7yi1/gjdXWNcs9YP5yIPBOlAb5zJeNkke6B83uwa0wMFnjKyDFleMRiIC2pigXVFkvsm
-	9csCH7YV7tO3VfZWMzs39l9wWD1SFOFrZXe7i1SwtFlAFHt6eSm44vsZmvVP0azeUGj6pk5wJac
-	hJfJMfQnWV3BictLU6P/XyoaDgEaMUBePBpMEV2hlg04nMzJcGg3+/o/sJOTavjFDNrsffSpBkH
-	nGFZObfAy
-X-Received: by 2002:a05:600c:4f4d:b0:4bd:9129:6750 with SMTP id 5b1f17b1804b1-4bd9e0dbf05mr42355955e9.23.1797522543552;
-        Thu, 17 Dec 2026 07:49:03 -0800 (PST)
-Received: from foxbook (bgt136.neoplus.adsl.tpnet.pl. [83.28.83.136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm252936985e9.8.2026.12.17.07.49.02
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Thu, 17 Dec 2026 07:49:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:49:10 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Andriy Nesterenko <nesterenko.andre@gmail.com>
-Cc: mathias.nyman@linux.intel.com, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, regressions@lists.linux.dev, superm1@kernel.org,
- leungantoine@gmail.com
-Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
- 6.18.67
-Message-ID: <20261217164910.7e56bb68.michal.pecio@gmail.com>
-In-Reply-To: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
-References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=u9pgDVB3gGd/fTiEJkNL+CB3dW+ztr01f3
+	Y0FYzHCro=; b=cvZek9nlCk6VrIDNBd3OuIac0bQ1RvWkE8uX5gfXWpRobldRHs
+	Be3yGVplh641JWDnZudQj7pEWWbyHSRZCG/hgEIW5HxLGgyBnJ0TRCQcRnvXEM+N
+	tbe4GmamkURgsfieSbMkHg16bS0JM1AtiSSu5Gtm4Q9f5j5Y0khDgsJ5o=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4410:2581:ada3:73bc:bdef:7644])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGb6JSCCRref0CAA--.9812S2;
+	Fri, 18 Dec 2026 00:05:39 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: vineet789thakran@gmail.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tkdkei@outlook.jp,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: Re: [PATCH v4 0/2] usb: gadget: protect configfs strings across bind and teardown
+Date: Fri, 18 Dec 2026 00:00:56 +0800
+Message-Id: <20261217160056.402407-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216135805.479819-1-26031212468@stu.xidian.edu.cn>
+References: <20261216135805.479819-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,47 +61,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:BrQMCkDGb6JSCCRref0CAA--.9812S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYE7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
+	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2z280aVAFwI0_Jr
+	0_Gr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r1j6r4UM2vYz4IE04k24VAvwVAKI4IrM2AI
+	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
+	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
+	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkIecxEwVAC3wCF04k20xvY0x
+	0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
+	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
+	0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
+	0xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZE
+	Xa7xRMXdbUUUUUU==
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUKEWsj9gESeAAAsK
 
-Hi,
+Hi Vineet,
 
-On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
-> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
-> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
-> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
-> error, no handoff warning and no "HC died" message. The controllers
-> probe identically on both kernels, e.g.:
-> 
-> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
-> 0x000000000000b930
-> 
-> The only difference in the USB part of the boot log is that the dongle
-> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
-> 
-> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
-> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
-> 2.00
+Thank you for reviewing the series and for agreeing that it should replace =
+your v2 series. I agree to credit your UVC string-ID lookup contribution in=
+ patch 2/2 with a Co-developed-by tag and the matching Signed-off-by tag.
 
-A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
-cause any sort of trouble, I guess.
+Could you please send me the exact Signed-off-by line you would like includ=
+ed, with the full name and email address you use for your sign-off?
 
-> Between 6.12.118 and 6.12.121, the only changes to
-> drivers/usb/host/pci-quirks.c that I could find are:
-> 
-> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
-> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
-> 
-> Given the reports in this thread, 555040535119 looks like the more
-> likely cause, but I have not bisected or tested a revert yet.
-> 
-> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
-> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
-> cannot easily build and boot test kernels on it right now, but I can
-> boot a Debian kernel that carries a fix or a revert and report back.
+I will also carry the two Fixes tags you provided and Cc stable@vger.kernel=
+.org on patch 2/2.
 
-If your distribution offers such packages, you could also test .119 and
-.120 releases to narrow down the range of suspects.
+Thanks,
+Haoli=0D
 
-Regards,
-Michal
