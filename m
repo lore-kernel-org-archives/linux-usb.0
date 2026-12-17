@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497789;
-	b=Wsz6youVttvUgj8ySvMcY4KEC+lAHhVZO399a5GxxZ1+ie036g8rNrh3c/tJuExKLbzk
-	 p4VD3uFhRiXqyDCqpml+ORksj+fQ4ka3lIMM/3h+nFxyKTOjsXbGzh4A9KGtmjeCTjnwU
-	 C39ABy5pMYWmimZPFDL1+hn9C3o/VYdOW478+rlug56xKn6O+0tzzKsKERyfWgkJJfG8z
-	 4QSPlWrW4WsfkTD1czcKxTj6AY2n/EdWxMcTRfGuP1ngzd4/u4WokH1NU5aUsqhQTfoV6
-	 syBVG4WAP4uGYBKQJ87ywD7gwkWcDbBBpEgXJ+ALgTveO22L6DWmzZRNc8P1VRU3xYw==
+	t=1797498311;
+	b=d4rykJIQKbNJm3Qrt3fbuOzUwqtcZ9J61SPC7d77lO0DFLB48qz3T9wJKMIoxqv10XtA
+	 d5IwtwcI0HlDcKCYqPfuFmJj8A8Uq0s880ADFh3FcpANzg2ZRxOSetT+zRXAg4AErJjZr
+	 yizQSDx3XWt42G7q3YKzsY7QyuDtHMZTi4bYvHS28GY3UEzUCYrCbvOJnNNXSY6v3NEjW
+	 bGGvPhhX4HSHVBYFRiP8zyw4KF3ZYF/mb9KY3HzftplCaBA3DcxD7hHxFuNDSum106dYY
+	 lzx1cK3KJ8iqXmcDL3oQxABhPVNavRT7Q4qwEGIGnD4uvZpgUhMyzpwKQrrSvlRGIzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497789;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KdrJMtLU8XgbRpoCSjZ8zMMO9Uw3tUklXY5Vsikoy0I=;
-	b=GCzpulP06fC9oOp2Dzj7+ufM/SFPXuhEE1IjDh1KzxFzHIo3Z8cIPnBPPWcvzoJFCc7+
-	 r9M8T8M1JhBCpTqKCj5oA3B/EYkCIvpSA5g551akBIkPs3qXcCixCnrX4CF1ZnHVae0KN
-	 UdGxCmbRZ0cPUxiPKIQqhgF3hqJ+xLLiZAQl+ejE/BWA6xWHGIfQTN0BGOpQqRLid+hBp
-	 Gvxv++0YbsuDbMnYqfDkspSQby33K7vYu5mh4bJ5Cmsl5hVrHzO0qRlIGnubSeTzlnRF5
-	 qPFSzjM2yrLIWmrlN+Fwwxtd83QG2iaSPuKZvr+bNvkCKg8fL1hU0GdhhXIll4XeapQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498311;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
+	b=YMJTrgcLWS7WfeOn+fVTVjqDeNoZx9dvNq0AbXTkJrxhobS25zOGpoDJ7i41Kg9EMlsp
+	 VKHkoQ9BlmjIz2DehbGD1Gf99Z2tK8ZBtHpeS+TeIEmnQO6cQ765aKChd7uAMWEJsazaf
+	 683taYQd34NGQtL5qZygoFHt63LA9paRyRqS5D1xK0pmO8veDq/uVdDzN9zemowt2OUls
+	 m5TGOQwryz5A7EHDZZNwHCkqkYtjsIZxY84l/HiJmTc9wV8vubUvq5mpY44Tv1ZNsuFpL
+	 aCM7KYFB1d9LQbYdVbQdsH4Tnj1XA6hUqxLyVmq8hKd81HuNOW+C8KO6Foi5tGmgmsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ygabk5oV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1BB606A33F
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 08:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AACE9606A329;
+	Thu, 17 Dec 2026 09:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ygabk5oV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8751F00936;
-	Thu, 17 Dec 2026 08:56:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E82CD1F00936;
+	Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497789;
-	bh=KdrJMtLU8XgbRpoCSjZ8zMMO9Uw3tUklXY5Vsikoy0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ygabk5oVKxsR/WkE8taBUhjQnOHNb5PXQ3jfI6zM77taUCZRvg1SL4p5O/FotH0/O
-	 Cj7s4jSGhb2ih1tSn/gce8dBc31WmphsobmbmeAt/X3xw4xBiTWKzc4GBmJwbfhEui
-	 1cqeLvgBHL7Qg+8cMIXT9T8usici4glL+elJSE11fmc5I5bQHkkrdnGNapobfA32TD
-	 SDLk15hy5T94I3Ovz9K4GKlSTas/mbZf9hALjsmhz5tNZWjLm7Z641QXkSnW4wD0Vb
-	 Skmwvnjf5Jf0ALQC4IKfsAEC6hJOEt1eQfTcRUzaHPIe+o9RlYhtXIUt96VbzmKMDJ
-	 mBpDZ1CubVwdA==
-Message-ID: <sashiko-outbox-274835@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO
- completion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeff Thomas Pampackal" <jeff.pampackal@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
-References: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797498311;
+	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
+	h=From:To:Cc:Subject:Date;
+	b=k3PDdiiEwFaG8b+V/IZUa3JKrUA/SGanzXl7ODmXZxt+lc+U+FVg0i6ZSuAcM++2A
+	 STbjKE6eq7IbuhOqGwCzilTrkvcyItSo7AbxJg//4g7nR416p4Dp4CVsfyJJSxhGxe
+	 9LtBrB3sU8GFgOq1GNX/uCu2O3tQe4rPRxMbg8jqYOnLizqJ/GZbtc2ybuvNj6Zv2k
+	 Y7YXtUFO+SXPumluH9xfBHHzZOwIqrSXkFbfDvpJAqfsZQdZLkgdiTghWZ6m7Lr4Lf
+	 tq2SXbsv2zOD85qJQcNxG5RAiNhSNZack1kCThjkyr5lbhO3tnWik+OHZKici0ux8b
+	 hTnj1zhGwintQ==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>, "Andrzej Pietrasiewicz" <andrzej.p@samsung.com>
+Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Message-ID: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,88 +53,115 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:56:28 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: gadget: f_fs: mmput_async() breaks !CONFIG_MMU builds
-- [Low] usb: gadget: f_fs: missing Fixes trailer for mmput() deadlock
---
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-commit 02bdce29c562305e3eb0f387731539c9a1325c00
-Author: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+When a user writes a file path to a configfs attribute (such as the
+lun.0/file attribute of the USB mass storage gadget) and the path resolves
+to the same configfs filesystem, lockdep reports a recursive acquisition of
+the sb_writers lock on the same superblock. Because configfs attributes are
+regular files, vfs_write() acquires sb_writers via file_start_write() for
+the configfs superblock before invoking the store handler. The call chain
+vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
+filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
+on the same superblock. Because configfs and sysfs cannot be frozen, this
+report is a lockdep violation rather than an actual hang.
 
-> usb: gadget: f_fs: defer mm teardown during AIO completion
->
-> FunctionFS supports asynchronous I/O requests that are completed
-> through ffs_user_copy_worker(). For asynchronous reads, the worker
-> temporarily accesses the submitting task's memory context to copy
-> received USB data into the userspace buffer.
->
-> The FunctionFS memory-lifetime handling keeps the mm_struct valid
-> while asynchronous requests are pending. During completion,
-> mmget_not_zero() acquires an active reference to the address
-> space, which is subsequently released using mmput() after the
-> userspace copy operation.
->
-> If mmput() releases the final active reference, it can trigger
-> synchronous memory teardown through __mmput(). This teardown
-> calls exit_aio(), which may wait for outstanding asynchronous
-> I/O operations to complete.
->
-> If these operations require completion processing on the same
-> ordered FunctionFS workqueue, the worker can become blocked
-> waiting for work that cannot execute. During USB gadget teardown,
-> ffs_func_unbind() waits for the FunctionFS workqueue to drain,
-> potentially resulting in a deadlock.
->
-> This condition was observed during USB gadget teardown, where
-> ffs_user_copy_worker() was blocked in exit_aio() while
-> ffs_func_unbind() was waiting for the workqueue to drain.
->
-> Replace mmput() with mmput_async() in ffs_user_copy_worker()
-> to defer final memory teardown to a separate kernel workqueue
-> context. This allows the FunctionFS worker to continue processing
-> AIO completions without synchronously waiting for memory teardown.
->
-> Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+Fix this in fsg_lun_open() by resolving the filename up front with
+kern_path() and validating that the target inode is a regular file or block
+device before opening it. The resolved path is then opened with
+file_open_root() instead of filp_open() and released with path_put(), and
+rc is explicitly set to -EINVAL if the opened file is not readable.
 
-[Severity: Low]
-This fixes a deadlock in the mm lifetime handling introduced by
-5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling").  Should
-this include:
+Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-  Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
+---
+diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+index 75831f2c7..aa0b70f7f 100644
+--- a/drivers/usb/gadget/function/storage_common.c
++++ b/drivers/usb/gadget/function/storage_common.c
+@@ -24,6 +24,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/kstrtox.h>
++#include <linux/namei.h>
+ #include <linux/usb/composite.h>
+ 
+ #include "storage_common.h"
+@@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ {
+ 	int				ro;
+ 	struct file			*filp = NULL;
+-	int				rc = -EINVAL;
++	int				rc;
+ 	struct inode			*inode = NULL;
++	struct path			path;
+ 	loff_t				size;
+ 	loff_t				num_sectors;
+ 	loff_t				min_sectors;
+ 	unsigned int			blkbits;
+ 	unsigned int			blksize;
+ 
++	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
++	if (rc) {
++		LINFO(curlun, "unable to open backing file: %s\n", filename);
++		return rc;
++	}
++
++	inode = d_backing_inode(path.dentry);
++	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
++		LINFO(curlun, "invalid file type: %s\n", filename);
++		path_put(&path);
++		return -EINVAL;
++	}
++
+ 	/* R/W if we can, R/O if we must */
+ 	ro = curlun->initially_ro;
+ 	if (!ro) {
+-		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+ 		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
+ 			ro = 1;
+ 	}
+ 	if (ro)
+-		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
++	path_put(&path);
+ 	if (IS_ERR(filp)) {
+ 		LINFO(curlun, "unable to open backing file: %s\n", filename);
+ 		return PTR_ERR(filp);
+@@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ 		ro = 1;
+ 
+ 	inode = filp->f_mapping->host;
+-	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
+-		LINFO(curlun, "invalid file type: %s\n", filename);
+-		goto out;
+-	}
+ 
+ 	/*
+ 	 * If we can't read the file, it's no good.
+@@ -217,6 +229,7 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ 	 */
+ 	if (!(filp->f_mode & FMODE_CAN_READ)) {
+ 		LINFO(curlun, "file not readable: %s\n", filename);
++		rc = -EINVAL;
+ 		goto out;
+ 	}
+ 	if (!(filp->f_mode & FMODE_CAN_WRITE))
 
-> diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/func=
-tion/f_fs.c
-> index d003f85156b0e..6507be3e262ab 100644
-> --- a/drivers/usb/gadget/function/f_fs.c
-> +++ b/drivers/usb/gadget/function/f_fs.c
-> @@ -883,7 +883,7 @@ static void ffs_user_copy_worker(struct work_struct *=
-work)
->  			kthread_use_mm(io_data->mm);
->  			ret =3D ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
->  			kthread_unuse_mm(io_data->mm);
-> -			mmput(io_data->mm);
-> +			mmput_async(io_data->mm);
->  		} else {
->  			ret =3D -EFAULT;
->  		}
 
-[Severity: Medium]
-Does calling mmput_async() here break !CONFIG_MMU builds?
-
-mmput_async() is only declared in include/linux/sched/mm.h and defined
-in kernel/fork.c under CONFIG_MMU || CONFIG_FUTEX_PRIVATE_HASH (which
-depends on MMU), with no stub when disabled.  Because CONFIG_USB_F_FS
-does not depend on MMU, !CONFIG_MMU builds will fail to compile and link.
-
-Since CONFIG_AIO does not depend on MMU and struct mm_struct already
-contains async_put_work unconditionally, making mmput_async() available
-on !CONFIG_MMU kernels would resolve the build failure while keeping
-this deadlock fix there as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217084715.2146=
-163-1-jeff.pampackal@oss.qualcomm.com?part=3D1
+base-commit: 075b74841bd0065a3bda3440873c747938e69b68
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
