@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530407;
-	b=x7Iy93H3w5xQPwahdajkB30jXXEbhz0+WlAv+ObS9O3yQpkRumZHL/poOmPeRCp9PrgQ
-	 U5PXeh9kiQ6W+PyzaK8RYmvmvjY3tCRTDQDzqpdOmQ1vclYZBpSzlzyhdA7f28MH0AHQO
-	 v/UWxJOlAWFLaVO2aS7ppy1+eDllJGa9UHarh8GWYaSb9d9Zj6f6IYogWvexlFbG2WRYr
-	 LAbtfDDRhk5R+wZ1z8Ejbdtj/7WBpgWSR6Zca+UPLmTxqmf9TvDaCLKzPIhST/noddKo2
-	 Xz+daAmVIqNHWQ5XLMaSkWmbdtAitfWOu5aPwgEfBUSRBK8xXj8fiM62nUIxsmrDgCQ==
+	t=1797531072;
+	b=DA9AoneDZose9J88AqOveomAs3WO2x32TcxyM6fOEzhD4VtarqxWDSv2JRnFvZcGwVGQ
+	 9j5rC6IS0pQ6Vdr3w+9Za8TJU1a4jf/Ojlp17j/ee5IR5uHw6PAdWdOKUNe5PAGypQ6tl
+	 yOopPxx1k+Y5Hvz3StIodyl2G4vN6RC/noM4Gb7gkVuKDXqIHqTJYjb24/ilrENBFnrwT
+	 7ZoMaUS3mltp3gT0h+KwOdjSMyNV0LJtKOAkn0POy1kzkwJ89fgF8fT6ctfpzoBOeJ7oq
+	 mFaDHlrnbgOyvjQVQY28qIqzdX8kEVOymCNcxo4D3HugAU9JMXunOKhXd+lrBj6iJPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
-	b=Zb4jIWDuwPrhxdATn7pCvsOBkcM2p7S3LhACwNxheFI578vOAzI8KTHC6S7Hap4G6opv
-	 TaXWW84Ty9WBbOMEd/9dFJpZqkSJWByHgpZ1EqD0NTugCWe+LFhZ1yee2DxLujBmmI/8/
-	 R1UQUhW3ALZ+/STepNJdLN49m/9y/TAwfDpysLi9GH3EG5YSZcJ0Yp3QwXanUUhEJUuGg
-	 HeewRHOhDW/s6v6ksUaYN/NEzdf08SdGxA4ar4h5NHxUhH9mwAPlwRMfX1UKrxSr+L9nn
-	 8C8XqYbb3AoSDXN5HBI92NraurQ39+zxiSgBN3ildwqnoFOMGT5GfVsZugQqiNX2+xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531072;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gah3GoA+8SiNWn40RLglZtg/6McJF6w6tCot82Pcbx8=;
+	b=FYBvcPJS3sHSXrwP2eI7iM5LPLy9d2Uw/eTXF98YqV1d2HB4RcnOgc/O3IM44u3Lf4bI
+	 1qacmvV3XRnjxZ6v5/PguVHQyyjWj/Lu496RVbLEr0juCEqNutOii/JKoBXwD8V5quNvQ
+	 5s7h5HiTMYBzJeQyE0XfF8brrZ9c49Y86AkdIWIK2mIQTx9WDSxycEghMxjwtI5AcDlJP
+	 IgInKMUGZtrt+zFJNLYDTKfd7jxHmyXvySFkXf3Iwvl2zhEPvSUCUu5lRTWbwnk6r3jHT
+	 w3zs7c4ApbztYUv8SFfnzXBG8GLdDJoBWyfBNwPFvTItMQWkGyw8bkeNlHj7GFToAfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7Mbi0Ka;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIqa3HKI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A14606A690
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 18:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A14606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B02606A323
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 18:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7Mbi0Ka
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so457505a91.0
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 10:00:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530406; x=1798135206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
-        b=X7Mbi0KaHDSj/FzFLuJ3Y/oc7OWx5jLBxIYAg6qPQBPUH3RWezgINBzHvN32CakPUE
-         fIk/3wZQkNneEMEhpypJqvF4q9yx2VObdtDGGqq1l0oYzMj0B1bcZFSMsUX0vG1yTshr
-         zxvdiusm7QXH3i2iwE41AKJSdh+cwuTpFqoATpdNdpY1/bKz47FWSpe4l8OKo06aRunA
-         +MVPRWPwB5fEfqBqazS2eRIIARu0sjV92aDsklz5BFn96C7UYzSyb/lw12tCMRToozo4
-         lN96NDNeX2GrW11f2Y7gk5C96H2Eg12K8P+mpPx6A+4nBeSZBGc1HNyNJnYo9MQstCF2
-         fpxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530406; x=1798135206;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zyiTC7zuqPpp/XCGOg6QpOu+1NmFXAjenCaIQl/GxDM=;
-        b=eUx20kJ9pDIXW66VxLhYOsLPCCMlWuH9vqlG1bVydzTSX8OPu0BIjIPgzncF7eq1AX
-         XUAGsz83RCf9dQqeQ4lQzJ1xDXajlE2Fner7dpU9aBXSuBKFs9g4GE70S3ddFWv2a1J6
-         RlercupnfzIj7RTOXTMZr1DxRXAGUbEo2VnyxtYAlLFRBROrKBnpEa9NO9XfuXSTZVjP
-         VEHyDbJm6SLI//rpfMz/zJdc0bwGwV8fML0f2efbvmgrGymZKWGUzdHHnvhJK/Kxazyc
-         tXG3yy8ybYIOkGeONYCwLzmGoykjTzuGH9BmYr4EUxdfvMT3gUn1xAjz2conwDUtkvQj
-         CHhw==
-X-Forwarded-Encrypted: i=1; AL+hErE6kKUJAWx8DpmdNqvanblT8xbD7dr6W7nOF46K3RgWkOX9K09D1Gr0xZLbmUzUUwvw45geLbqT7H4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtK5Y72yg7C+d/DtcJSFzXspYhkYdG/hHzin2GYfpVhRB2086/
-	2sAZr41gnhiCi7rCJLn7zRZx/kqthughS5lC1n8s7izLTJthXXIoDMfB
-X-Gm-Gg: AZFdTZf3ECZ2kBa5jcuLAH8O1Z5/n7TZ7TCtJkCZ964xzLOYToS8ebjDwK0kQ5mrX8C
-	S1w/HOf7/bhjwKip8y/Uv5on1nP0ZMUHBvbb9CDYaCHj9jB6+ZIyi0zoM18g2EJ4SChgsN0+SgK
-	ra2tt4BMhznNDtMZFD134AaRuJe6LznLIWc2VitGGbL1977xeMiHxOGztCdNq9FhTsKk22xfXM8
-	QsI7rZZ1O+E24fvzmOa7T7yTVhxyLpTOd8gUNwqnXPnnIqyTndZMxmFa4xNH5va6/4jf6rAnagm
-	YP/8N5N99QBMy5X8F20iEFCy7v+L9UffF/6hM70Dhp5WrOO3zLtSvJ+DPL/dL8pmxF/cZfdO6qq
-	TDfxDI4ntg+ePBdIsdvRDRqOXPkMM0KLyApt7uc4tkdxyU58IHcVAMlB8xTj9LRBDeZZBBbugVd
-	60/Vq6ifyp+O2UoBEKhv4RBetjt8vV8nJTcU30DCw4UEwr4CUP6SAE7I8cHJsBSCcz9WoZ/nhhk
-	H8Fz6zyRqArtF7LVc9ND0Fv4DC5wSaMYrRcgSi6iiHyrJ8SZ/mm8mGGQNtQvOpODnCoZ2oufn3R
-	iEXTzM+szflMJ7IYDhS5mlaZMdVitWoUdYBh7sTLy0vI0zKc08YyAm/B7Cltxg==
-X-Received: by 2002:a17:90b:55cb:b0:3a4:9dd7:296f with SMTP id 98e67ed59e1d1-3b96ff9b10amr1922709a91.40.1797530406043;
-        Thu, 17 Dec 2026 10:00:06 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b951712b8esm11370852a91.1.2026.12.17.10.00.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:00:05 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH] usb: gadget: f_hid: free the previous IN request on repeated set_alt
-Date: Thu, 17 Dec 2026 17:59:38 +0000
-Message-ID: <20261217175938.485373-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIqa3HKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71BB31F000D9;
+	Thu, 17 Dec 2026 18:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531072;
+	bh=gah3GoA+8SiNWn40RLglZtg/6McJF6w6tCot82Pcbx8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iIqa3HKIXBQjF5t+VFW7X70srZK3zaUptYB/ql4i6j6+NNBeN8XchEDfpBOFsHsT1
+	 GV7ZYmRfhnjZb9wbuelwMIkVNP6tC7VdnfgzNK34pN1N9u3Wi20sC4Lqw9e9XZM9zB
+	 emy0ZDfx3uhB8kj6CumpldFG2/pbdzWTwt+XJ108G4ohGdw11iF3Y/3E3zsyyyCB3Z
+	 nwj413XeoWAEOnrRQ9GOgU+V12xH2BZMYu2HEiBubgz0HnHLloIcoYE5Q12V79C7SU
+	 n68tCqL7/5dlIAj2nmVzSm8XnaubfcdbfAQKknEz8QmRvd0dbDCU45VqZZ4Cu4JUfz
+	 omibOipbRq31Q==
+Message-ID: <sashiko-outbox-275875@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: f_hid: free the previous IN request on
+ repeated set_alt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vineet Thakran" <vineet789thakran@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261217175938.485373-1-vineet789thakran@gmail.com>
+References: <20261217175938.485373-1-vineet789thakran@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,62 +60,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 18:11:12 +0000
 
-hidg_set_alt() allocates a new IN request and stores it in hidg->req
-without looking at the old one. composite_setup() calls ->set_alt()
-directly for SET_INTERFACE, without ->disable() in between, so a host
-that sends SET_INTERFACE for the HID interface again while the function
-is active loses the previous request and its buffer. hidg_disable() is
-the only place that frees hidg->req.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: gadget: f_hid: UAF and leak in hidg_set_alt() when
+  write_pending is set
+--
 
-Free the old request before replacing it, under write_spinlock and with
-the same condition hidg_disable() uses: not while write_pending is set,
-because a writer may still own the request.
+commit 8f5b06d22287fb19a2a6bd5fb1021fa9713abd0a
+Author: Vineet Thakran <vineet789thakran@gmail.com>
 
-Fixes: 749494b6bdbb ("usb: gadget: f_hid: fix: Move IN request allocation to set_alt()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
----
+usb: gadget: f_hid: free the previous IN request on repeated set_alt
 
-Notes:
-    Tested in QEMU (arm64, KASAN + kmemleak + lockdep) with a hid function bound to
-    dummy_hcd (report_length 8, no_out_endpoint=1). The host side detaches usbhid and
-    sends USBDEVFS_SETINTERFACE(interface 0, alt 0) 200 times in a row, then unbinds
-    the UDC and scans kmemleak twice:
-    
-      before: 200 of 200 succeeded, 266 kmemleak reports with hidg_set_alt() in the
-              backtrace (usb_request from dummy_alloc_request() and its buffer,
-              both allocated by alloc_ep_req() in hidg_set_alt())
-      after:  200 of 200 succeeded, 0 kmemleak reports, no KASAN, BUG or WARNING
-              output, and a write to /dev/hidg0 after the SET_INTERFACE loop still
-              succeeds (the new request is usable)
-    
-    Not covered: a SET_INTERFACE that arrives while a write() to /dev/hidg0 is in
-    flight (write_pending set). That case is deliberately left alone, as in
-    hidg_disable(), because the writer owns the request.
+This commit frees the previous hidg->req in hidg_set_alt() before replacing
+it with a newly allocated IN request, provided write_pending is not set.
 
- drivers/usb/gadget/function/f_hid.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/fun=
+ction/f_hid.c
+> index efc2e024b3fbe..1bb60ec2234c3 100644
+> --- a/drivers/usb/gadget/function/f_hid.c
+> +++ b/drivers/usb/gadget/function/f_hid.c
+> @@ -1121,6 +1121,13 @@ static int hidg_set_alt(struct usb_function *f, un=
+signed intf, unsigned alt)
+> =20
+>  	if (hidg->in_ep !=3D NULL) {
+>  		spin_lock_irqsave(&hidg->write_spinlock, flags);
+> +		/*
+> +		 * A repeated SET_INTERFACE reaches us without hidg_disable()
+> +		 * in between, so the request from the previous call is still
+> +		 * here. Free it unless a writer owns it, like hidg_disable().
+> +		 */
+> +		if (hidg->req && !hidg->write_pending)
+> +			free_ep_req(hidg->in_ep, hidg->req);
+>  		hidg->req =3D req_in;
+>  		hidg->write_pending =3D 0;
+>  		spin_unlock_irqrestore(&hidg->write_spinlock, flags);
 
-diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 8f8247ac69e95..dd6caf3e7cf9f 100644
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -1121,6 +1121,13 @@ static int hidg_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
- 
- 	if (hidg->in_ep != NULL) {
- 		spin_lock_irqsave(&hidg->write_spinlock, flags);
-+		/*
-+		 * A repeated SET_INTERFACE reaches us without hidg_disable()
-+		 * in between, so the request from the previous call is still
-+		 * here. Free it unless a writer owns it, like hidg_disable().
-+		 */
-+		if (hidg->req && !hidg->write_pending)
-+			free_ep_req(hidg->in_ep, hidg->req);
- 		hidg->req = req_in;
- 		hidg->write_pending = 0;
- 		spin_unlock_irqrestore(&hidg->write_spinlock, flags);
--- 
-2.43.0
+[Severity: High]
+Can skipping free_ep_req() when write_pending is set still leak the old
+hidg->req and cause a use-after-free on the new request?
 
+Unlike hidg_disable(), which sets hidg->req =3D NULL while keeping
+write_pending set so f_hidg_write() frees its orphaned request,
+hidg_set_alt() installs a non-NULL req_in and resets write_pending to 0.
+
+CPU0 (f_hidg_write)                 CPU1 (SET_INTERFACE)
+req =3D req_1; write_pending =3D 1
+copy_from_user(req_1->buf, ...)
+                                    hidg_set_alt()  /* 2nd */
+                                      write_pending =3D=3D 1, skip free
+                                      hidg->req =3D req_2
+                                      hidg->write_pending =3D 0
+if (!hidg->req)  /* false */
+usb_ep_queue(..., req_1)
+/* next write() */
+req =3D req_2; write_pending =3D 1
+copy_from_user(req_2->buf, ...)
+                                    hidg_set_alt()  /* 3rd */
+                                      usb_ep_disable(in_ep)
+                                        f_hidg_req_complete(req_1)
+                                          hidg->write_pending =3D 0
+                                      !write_pending -> free_ep_req(req_2)
+req_2->status =3D 0;  <-- use-after-free
+
+Because f_hidg_write() only checks !hidg->req, req_1 is submitted and
+leaked.  When f_hidg_req_complete() runs for req_1, it clears
+hidg->write_pending =3D 0 without checking req =3D=3D hidg->req, so the next
+hidg_set_alt() frees req_2 while f_hidg_write() is still using it.
+
+Checking req !=3D hidg->req in f_hidg_write() and f_hidg_req_complete() to
+free a superseded request without clearing write_pending for the current
+one would close both the leak and the use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217175938.4853=
+73-1-vineet789thakran@gmail.com?part=3D1
