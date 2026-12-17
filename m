@@ -1,52 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528190;
-	b=xnWt73NGM1yqnGgAgqDaM79lYwiqyYPZkIhYrLP4eVWlpFafRSFWulXkXOV9u4Q4GKfF
-	 IxsgMYZwbQJCpxZaGAJirQ8oh+qBllLB9mLBdq7mRggGQ4PW6XFowa1+dtx/okI0toLzm
-	 T3ySQsPwwc8taVzmdRNOX8vYuofX8rlZjxWoPZgN2blnMNCiKqMNyT5VFuSdlZZp49NI/
-	 OtA+unOgvF8CGdbWYTI/N17Uecvtxt0huSV2h7mfZLb3WU2phMgKtDiAxGfXC9yGoSJ3G
-	 eyPYAcvE1FUhMC4NuNF89cK0D867SOnDBfT3KVRUyLp9YbqqDsPJgFOnATfWoG1aplA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528190;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=9h20mix06ISMRRCD3Ok65p8VLc/ibOWEpzmzuqFE2i0=;
-	b=wmZfTid8oqs8+eL7Eo5aaBfk0iGrPduOrywW2EDAD88anpOP8uAn1t8MAFk3TyefKzwn
-	 VbS5OJtB76CV6pbABA2Heb3P0UKmHJ4m+SR2uZBVSJJatMqrClmltagSruMkG9Z1Pr13v
-	 tHG90wgnKcRgpT4lStc7RrMiUvplNMWOUmn9ashdfX6qCeQLGL0uZazO8zP7C8pibMB/a
-	 7iTByNOeWf+YGypDaua4ndu8epOyNOFebdMJiDAs7J8yo4tqI6TdKwryXTDa8M0X5XyQI
-	 qXZ/liuGoqIJdqNEdXe4EGgpg97uUajZ37+7PbfJwvU4av8TBLCgj/McaOWvSb3pE8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=O0skHgp8;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797528989;
+	b=A8DYeR4VmLFWuhtwVRxph/KpFRAp5NPnDGmJ0T5jG1k0iQ2R5muksqHIlNi+yvklFBJU
+	 SKcodNQD3FHXNJRqouZZknBnNeuaeuRFR7nqcxtHqrOrWWihxqBEJZ3pkE3r1BtSd46xG
+	 Un/TtOeIm8cR7cY1QYQa8SUmMZ7IFiUFS8n2fgracOQo31lZ1To3C0sYhN9ctT0S4kTeU
+	 8QtPewkesls0+9nkd9/V1LE+ckP8iT5naWUjJnj8nAqh+J3cwSXEDr6xzVWLZwODCyXBq
+	 AHzBOk/SqroGUBfH3SexafM1lo12ojWvw3REM+7PvyIqWyQbSmHATDYvPWGO3Tl0olA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528989;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
+	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+	b=Rxv7UXUEy+5tb8NF3kbW/vf3vNp6gPqMFnk3GI/EHDmUf2MZSqGQswQYCZgwIu/fRy6W
+	 tET+cr/UZrDd9CCjPrjSRxCL+BNwtDdvye4YZRqt7V+6Qq/l9lxvC2bxMxhJfO73wTV/e
+	 l1gS7WfRxkJNZ8g/6p3izYD4dwiKlsC8Q2wUuDtqj6Y0ta1yiNQ9svwi7ZxfYOlQqdV/z
+	 JSaiejie18NGQaokkravptJ573BqUiSh1+LHUJ/6Tp9ctvSdKqAnUzY9T4sTqCAxlVNh8
+	 36OQX4hMek3lth7s+3DIzMyK/lBRRVVovl/d8YpP2nC7gcYn/O0iMCKPTbqLrRXO8nQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83967606A339;
-	Thu, 17 Dec 2026 17:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83967606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F32606A329
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 17:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F32606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=O0skHgp8
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BDC34608E7;
-	Thu, 17 Dec 2026 18:23:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797528186; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=9h20mix06ISMRRCD3Ok65p8VLc/ibOWEpzmzuqFE2i0=;
-	b=O0skHgp8qMu73P8ABpI7ux+nZ9sKe2q9W+LVV9sXppqbcjjXMdYCcLY2f3m8kSLJ1hXzHZ
-	vA/8kqq1WF1ertqQzkacVPA+kAImK+jwvvKIdxH865aRPi5N39uVzFOwsKInyx+JyCTYbL
-	uXSsL/r+xwb4mL2cCJjqkoC1zIzpbuprZ2IsQEBDcOWvGRuYW51yEK4yt3LTMd1Rq7SNL1
-	Z/wO3ep41A5KffdVppu3haTCTIxRCqdN5wOYtJQH5n64fBoCl37P6KoDoAzp4jjADIVjH+
-	yOZV9jjkRnQDjFyO/cgv2Hie+kUc6vop8a1yzhvVDQG6hM3q4oZq0K58HmPCEg==
-Message-ID: <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
-Date: Thu, 17 Dec 2026 18:23:03 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EG18vGVN
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71ec031ae62so700627eaf.0
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 09:36:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797528988; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Zkg24Rov1qcIx2MMHbfe0sf6CmKRXx+HuSJ6c4hl+jqe3ENwcHuFgbg2chulorpseQ
+         OHx7SSum4s12P08Tg0fQ8re7nmW5Qv07ZGc4ZlwVTqVJQeDpTLgbcUaXqx2cbwriLGjy
+         5LdexDXrxLkP8ukN4fsxhgZVnUhh8dF1qK3FAvoqRQ/RmjkApdCAPH17kFo+aQC6GcXE
+         Q2L9Pw73x7+UUGcGzmrHa3J2vjKfUfWXO22WTkMco2/FbBltNCiuT4dTdlNJaV+KoPaJ
+         FMI8g6RiFxd73NdA+HNfB+CAjosVHeM2+jY/Nn66HozXHdY6sKIYGuQIy+qE/pVyCUVO
+         KM+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        fh=SDH5koaFlI07y4N3mVlkrKGphBoOoUYmLfsdHYuf72o=;
+        b=EWoL4L89D2IBsTQx48EOw9oYusaaOvx8tUZEEcBpk4WyQOfTAaKrNt5Xgh2S+X7inZ
+         o7kSGMeEU6cNQiydBGBGKPCw3QqYllOaGdewqodkFlizkq/ddDBpwaUejeGOUeOF0ijp
+         rFrzjhSYirBuFdOSureljS1YoMqdZVNi6SXWPEk9p7UrxL66ngG7K6oFL29fdEjHc/V4
+         iHa27Fow8/kJb0HGNspCE5fGxsBg7mSkRYqwhGFUFluZ7+vMZokcCDtkTpKLDIAeBYGH
+         WnYlDuIkukVKdfxZEXRE5ZhuaW5e0lPDGijpRR7QrVbL/jKwpMgTO0NaGMk+2s+T+8Rf
+         XtpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797528988; x=1798133788; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        b=EG18vGVNTUSf3Bt4GCG9QCs/cC95YeFiFPcKLS+p+Wqg5T8BgeZLEqNa1c/a1kDk4g
+         bBIBkRz2F+O1RGd6PKO6w+rXkmFIDbWxLZH8X1pyWv9oqHGZgbu4+qehF9Sh0rWPI9Mh
+         caK63eWdkiVhyJJCw7eyCWOPyRKxPZvq0bj+9yhCEJcC7rVz28Dkk/Q95vdR+1VT5BUH
+         vfQQuj34fjSdD6XB2o7uotKeKUS1wu+ipguj1zh0dc/fxcOVXXz0+4Y3mxFUu8RKddOS
+         yBefX5EJ7f7z+rhvFInn+6TsyeqWYcqjP49Fnhz4kVPZYGHEdZ5KZWQqc7Y76x3SYspQ
+         /QXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797528988; x=1798133788;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OCSWviZxIqNEoZ3hYV5Dxt9ajSrz7GyFEhWKkf4dL18=;
+        b=oxk0R3TzKTn+VJtAoFVlm7LlciPa9l08h6azeJFM4VHL+MN9chSFo5A6ZIonf0EEzd
+         8FMs8+iHWo10BDREOwD/xjoZ6DlQaZSYf6R1/BUYWfoPMMMqGOWCyI5i2edqB4LzZboM
+         WhZMBTapIBSOICg4uaqFURg9nC4Tuw8ErGktxJExHBsCc7PkoBa/MMqJz45ees+g6Y3p
+         CLMMRMWKvcFesqDeYI3/21n/w2ca8RTrmvYnsrmFxHaERidN/LZGZAK2rUSqh7wJKCQS
+         gKM0PiMf/FrnOqHeikpP6N10PKjcN/U8buaUFcMPb2GdVpUBkBfrvRiAUtiWlcaD9UnL
+         ziIw==
+X-Gm-Message-State: AB4q+uG4KDZwFGF81OV1250j6VnWO4NH8CevNCWPwViovclFFGBXdFAd
+	Rvsa5p1ck6IOs8LoavDsu/sRhUsO8EZcpE5TrSDcUMPgjaDe3BVrLdFcmk3abYLDxphGoTbt8M5
+	MzLUxgHH1Sd2+vSiJz93DXjnHIsV17kk=
+X-Gm-Gg: AZFdTZdwyUpsiDBGqh/LvmuE7t4Tbzb3vkAz4TJ5my7l7wXqvY5pHl/4ZKMejIgBGGj
+	jX7gEMbh7HIry9Zua5awrHjZkShofesE3lEbBZxqXfzhEPK6oT4eDxZSDjAtyUNFJxLxAsqKxdh
+	DnyowJBXdQgXU4eEVRGlENvxVxJOvs16KvkcSjh3csCULEYLnEjOJ/046eZZYcSb4CBYvap6aGZ
+	K1T6FCJMUK8gkTWk8mwXvsurVAWPIRTd/qswM1GYt/5tI8ko/yn+yO/e5wwIR1ODKiD0tfx47il
+	FXQqwTuG0xxFjFTu/NJouMDO9X0rcdAYFZpFcmx5Rpbatt1+XHqjkuwkbwbbJyZFuUX/6JeFdMe
+	MyFbuZ6+16/o5C7zRq+gT8BpjCq9JyTTbmVDLTYB61MQmadkquiV4U8YRemALoW0uOG2QAguQg2
+	L11SWOCkmh1NhQBIf00DmCvdebORpxQNmSMjwVsP0EPejHUdjGjDEB+dfh2oPTEgCNFUBd6R4Or
+	I2qc+aeEdVWdIuVfO71j2R77tQzkJO1sKQIsbORtT7K7DljNhP+uj8Uvkmj0AfWpWBEtScYh62z
+	PQ==
+X-Received: by 2002:a05:6820:2913:b0:71a:ee76:d7cf with SMTP id
+ 006d021491bc7-725d55312cemr1703844eaf.20.1797528988054; Thu, 17 Dec 2026
+ 09:36:28 -0800 (PST)
+Received: from 1069041636629 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 09:36:27 -0800
+From: matti.paksula@gmail.com
+In-Reply-To: <ax_IN3a8rwffYnWP@black.igk.intel.com>
+References: <20261206100349.15-1-matti.paksula@gmail.com> <ax_IN3a8rwffYnWP@black.igk.intel.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,124 +110,88 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Mario Limonciello <superm1@kernel.org>,
- "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
- <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
- <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
- <20261217181101.62faeb4e.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-In-Reply-To: <20261217181101.62faeb4e.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 17 Dec 2026 09:36:27 -0800
+X-Gm-Features: Aa3M54o4H1nK78jJKyDOEhDAMxJIQvhXww8mKw6fqVw2IftSfFUPO-QTXUf8g7E
+Message-ID: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+Subject: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return value to
+ buffer size
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Michal, Mario,
+From: Matti Paksula <matti.paksula@gmail.com>
 
- > What's the runtime PM state of this controller when bound and
- > unbound?
+On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
+UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
+16-byte buffer. Because ->read_message_in() only reads size bytes,
+ucsi_run_command() ends up returning a length larger than the data
+actually read into the caller's buffer.
 
-On Debian 6.12.122 (OS owned commit included):
+ucsi_get_pdos() then counts six PDOs from the first request. If the
+second request returns two more, con->num_pdos becomes 8 on the 7-entry
+con->src_pdos array and the power supply driver reads past the end:
 
-   bound:    control=auto runtime_status=suspended power_state=D3hot
-   unbound:  control=auto runtime_status=suspended power_state=D0
-   rebound:  control=auto runtime_status=suspended power_state=D3hot
+  UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
+  index 7 is out of range for type 'u32 [7]'
 
-So with the driver unbound the controller is in D0, and unbinding it
-before poweroff avoids the warm reboot. In an earlier test, keeping
-it bound with power/control=on did not.
+ucsi_register_altmodes() trusts the return value the same way over its
+2-entry alt array.
 
- > In such case we could try setting the bit on suspend and clearing
- > it on resume
+Limit the length returned by ucsi_run_command() to size when a buffer
+was passed, and log a debug message when the CCI length is larger. Use
+dev_dbg() rather than a warning because a longer reply is not always a
+firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
+ucsi_read_error() intentionally reads only the first 2.
 
-This machine is a KVM host, so I can't easily run suspend cycles on
-it. I'll leave that one to someone else.
+Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
+of just the first 4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+---
+Changes in v2:
+Use dev_dbg() in ucsi_run_command() when a reply is larger than the
+buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
+2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
+in the subject, and rewrite the commit message more plainly without the
+incorrect EPR > 7 claim.
 
-Mario, your series fixes it here. Both patches applied cleanly on
-top of v7.4-rc6 with the OS owned commit still in place,
-CONFIG_HIBERNATE_CALLBACKS=y, and my local workaround (unbinding
-xhci_hcd from a shutdown hook) disabled. Same kernel image for all
-runs:
+ drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-- default (hibernation callbacks): 2 of 2 clean power-offs, the
-   machine stayed off until woken via WOL. Reboot is normal.
-- shutdown=legacy: 2 of 2 warm reboots, back after about 30 s.
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216..430348caf 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -130,6 +130,7 @@ static int ucsi_run_command(struct ucsi *ucsi, u64
+command, u32 *cci,
+ 			    void *data, size_t size, void *msg_out,
+ 			    size_t msg_out_size, bool conn_ack)
+ {
++	size_t len;
+ 	int ret, err;
 
-Since the fallback path behaves like shutdown=legacy, the clean runs
-did use the hibernation callbacks.
+ 	*cci = 0;
+@@ -163,7 +164,18 @@ static int ucsi_run_command(struct ucsi *ucsi,
+u64 command, u32 *cci,
+ 	if (ret)
+ 		return ret;
 
-I didn't combine it with Niklas' patch: with your series
-device_shutdown() is skipped, so xhci_pci_shutdown() and the code
-Niklas added there never run.
+-	return err ?: UCSI_CCI_LENGTH(*cci);
++	if (err)
++		return err;
++
++	len = UCSI_CCI_LENGTH(*cci);
++	if (data && len > size) {
++		dev_dbg(ucsi->dev,
++			"Command 0x%02x returned %zu bytes, using %zu\n",
++			(unsigned int)UCSI_COMMAND(command), len, size);
++		return size;
++	}
++
++	return len;
+ }
 
-Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
-
-Thanks,
-Philipp
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+-- 
+2.56.1
