@@ -1,84 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506887;
-	b=AaBUrtkOehwy9n/YhsKsMDWZsf3w7bc2Ce2kj0uRepEr3mcZd5hTXvVmUwcowjxzcx+b
-	 GSMAHpnnoK+aCQ34ppmcWEBVLhk1C56YEFSzzIlIu7uwhrUlv0UJsjX7DDZJmBRra1GEu
-	 rdP71N8QEy88JdTj7UuGlf0I9vBy7NgIGnX1Ni+xf4z5HKB5wwI3Ets78nwsqHy/Na640
-	 NauyKI3MOlZpN1dbxk5MZ/OqYeBdGO+5E4WqUD+dyETMAdn2AJ0u0YsPbUly8+9DOg6fL
-	 xcsIMOpESWtya4cS0K6buWuCtSstyJ56olGynUFGCesTOmQbaYxrcovV3mbeOG4AYlw==
+	t=1797507404;
+	b=wGTXo6DLraDlfP3qVDiUqYGvnPPKawk9sZRoHlcqbgeFZq0rOEWt6Y3FFHiUnzNFQok5
+	 sofkmcd8s3hcQsh1Su8PpGEQH2OaSPQr62gHrBVmVv1pc+2R7V9ZpJnhHv0ctzyd+5fnv
+	 Ls3tTNGNgfXWZ/Xf92IsBM5dsRB0H2nAHICpH3Hb6SSDXKro+JyTCo1mpvPi4I9rgcTjj
+	 1v4e74HhhQMBJgbJu6bfHN5XO09INdGDduOlk3toK+QpIPz8pg+OfNKFUTk9spOq1S93j
+	 ZVPEefgyvMLo1aMz3lmuV4ZyTOdljxUx3ExfGN6wWRzkN0vInZvDDHbtSHQUmmcl9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506887;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=i+P7RmOU5Hmvpya44dWF9iT6gamJFwz2g0q2MuAbNCY=;
-	b=yVOJ8dlpEwub9OhX8/vj8lEOLv38pRR7YICOpJSHBQFpz2nAKKgFWR7+IR3XWITouO1Q
-	 lDY0XBnyEyfwM3qMUuzG61mogS4ZU04BpfPfSsGuU5BlDz2ft1ppX75diSF7ZjiawKu9g
-	 pCUbvcfqs4M/5Y2kB4h6+6m9Yw9jAsNrAberfq67Clu+SYF9CrTARpOLtPZwXhBEhI3XU
-	 NActMBzSVsdKitwe3LtJ+WD5QYsecezWFf4/73f+yLzvWcRyoaBUmBaWQnlxMpojCRXJm
-	 iZuV3Kks0zbXusQNZgy5ieebNUUej3daASSKqDf9wKvN5YA15JX74urtQVnsh3y3QZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fhqfbKzO1+v3AhPGylMFC65t2xWn0Qr4wvqaeiPpZlY=;
+	b=L4x0R9MFXQMM7BODKfNLS9LAkQHWsYxFWHT5r0SSU+UgZfN52adsJHeTS5naK3FQCIGy
+	 Qmjjrf2IlcYRXogmbFDWNE/L6zcVraxFI+ywC/c1FZ1lf6yHvC7LOwvUn9UO7GfSHUdux
+	 UV1XGQMrUMUJ4qm/nrT6n2CzN2loUpfl3TwCQGtxsKFBWvxVuAK9anabmpSMmEoyWkfnh
+	 WkA5WOk131rTGsHLpTU8M0OCZV4ZaEfAtXubh/FMhnMEOTqJ4PgPjkioys4Fl3zjnAYqW
+	 wIXzK3MFyn+DAQJ7NqMO96l5IFbovS9f0gznoBmuJufKUl1uSyMz2zjf6c0fcklD/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZmefEX0;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwDqXMAJ;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7F0606A31D
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064A6606A31D
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 11:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 064A6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZmefEX0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwDqXMAJ
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso377439f8f.0
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 03:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797506886; x=1829042886;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=i+P7RmOU5Hmvpya44dWF9iT6gamJFwz2g0q2MuAbNCY=;
-  b=eZmefEX03777Pjol6XQpb8qwydJ+sBvdXu7wOtYDzYIfQy9Xf4r3ZBMr
-   VkPICGGHLPBoSABPkbLUyJDVS5ygdhqm0emTAfKpt5dbxh2eaQ4EpT13h
-   lhHpgDXE8MndizNRNW8mi3w+pag7BauXl4eVUm/h1xA2m2Ks+5EbzMASJ
-   eELgMALHzCK0w9/c/yFfoRkaeeCpmMeE7WoB7uA7imjq9A4I/aHSHDH8d
-   6BDIy4pIvsXp4JO0KG/MWSqb6R30DqGqr2GMgiTUP7hDj8oSXR1qgJBaV
-   jFjy/lnvx5j2jqWGU0m/Xif4KoxvGBBUDaihw1pgR2UulPnaHBkh0vAwJ
-   A==;
-X-CSE-ConnectionGUID: mcoQNycLRY2Kks7z5Y3dRw==
-X-CSE-MsgGUID: lm0Ue4mvSsG0GN9ygUTKZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633037"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6633037"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:28:05 -0800
-X-CSE-ConnectionGUID: P4b2FnC8QzCsToOCK43q/w==
-X-CSE-MsgGUID: 23cZDAMdT46sOWOTRBpzwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17888012"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa007.fm.intel.com with ESMTP; 17 Dec 2026 03:28:04 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 25CE199; Thu, 17 Dec 2026 12:28:03 +0100 (CET)
-Date: Thu, 17 Dec 2026 12:28:03 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
-	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
-Subject: Re: thunderbolt: host-to-host link does not come back after replug
- on JHL9580; delaying the retimer scan avoids it
-Message-ID: <20261217112803.GN210128@black.igk.intel.com>
-References: <CAKj1K6E9UxygDsHDzv5vpKoSCtG2xhzj1keKWN37Na0hd+R9kw@mail.gmail.com>
- <20261215110406.GE210128@black.igk.intel.com>
- <CAKj1K6E77oY4FX__6nt0-=YZ4YefVQT3Uc-DvfBFzM3DoeADZQ@mail.gmail.com>
- <20261216072201.GJ210128@black.igk.intel.com>
- <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
- <20261216121328.GL210128@black.igk.intel.com>
- <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
- <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797507402; x=1798112202; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fhqfbKzO1+v3AhPGylMFC65t2xWn0Qr4wvqaeiPpZlY=;
+        b=NwDqXMAJ+FqjedH/KZZXqHMsnCgfavEAvgIqxDiDIMFdB5SZDaqtIZGM/kb0LKjx4H
+         EZrKaPpHYW0quYhXqh+SfY89kPIdgfKIHeVrGY77KstnkaZog5IrEFh07b51m5snmaup
+         ZIOwAMPmFeJA/tdN5E1BRDrWaIvuV5yax11EKHEpvd9LqLLNoOpnvzKcCyyZgG6mWTcK
+         Fqgn1ICT2tjnK2bczZFBxPQgHCKvIshQSl6vT9cKfP7k4JkzeGzxzafU0O5roSXWA8PG
+         PYpEHaSLiyLvcvkWFuhdcm3kmBK24Bpumoqnj6fVZQVgMq4WEnQWppT+nMyF5/Q8Xch6
+         lkjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507402; x=1798112202;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fhqfbKzO1+v3AhPGylMFC65t2xWn0Qr4wvqaeiPpZlY=;
+        b=MImcxvQrjkE3VZ/ZscnMO7Lpgv1B6VMtiu0XvUmQKRrRS4Ul/dYFa8nvvEcNm0rkP8
+         9D6Gbq/7vUDneBGIHl0VMxaukAOE7tiPZM1UIhySSAe53KnDuTGw1mpHncvCT6x0blxd
+         RGO7jvLg+EfOSs251qLaRwqXxHNFBq6UzPUxK+lkbCiR8Rkx+oD6klRW9vT6x5kngrma
+         hKTPQREWPiMHvYSrY0MLT9yzcjMJJ+UrRsABYfhA5wAl7fyiiP8tEO92je2y4Ni1vDu2
+         zRbZSCU1ZiztgdItnPXa4/Iw190o2HvRI+t+gCA7hB4mcvMVRgMzOvYms5aAXl5t+N3P
+         aB3A==
+X-Forwarded-Encrypted: i=1; AL+hErE0i91+n1Z0T45UDvtQteLCDj/DkTIAKl02OIzUfI0R5IVAwAXWkKmQtBMlZOP7MSW0+7MfNRq8EjU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqqVtTRDXclzSjJochcM4K2omATMNQtasSKj1IDXn9dtQW4o6q
+	98degtro+fXTjZWTARp9HBWL4gx2BuXzzRgpTsKZ4rSB/m7jqvPM8Na8
+X-Gm-Gg: AZFdTZfx3wmCrIyPoBJvraj6rQAbUgoQsimVqA1H/7ahxSXaJVSu+SmTU6zBxoMgnt5
+	5BFlaXTxNW8aXKn1pGgFNHpslPGC0/iu6FSgma4/aXewSsi2O7TSwVoH4V3+nhRsKNPKD25ecSh
+	5or09aJzDvG8vqADSYsItNvWVF9kbYQSK4ZIjACCADzqFoV5Ds2J3ZHaQ2cNq17YKE/idPm0t3a
+	Q2uYyyrnKoq6dxh1A6/cYifyUb5seWCnAp9CmIPSVsqZB2vkMCG0SQyCSIf3KyCLRNBCMByLNAG
+	20LnhSOdZL1JijdL3lFSgK1MFNPPDEndawDoVsbkzUtk1UI8wT58v4dv75NtuQsathyQl4qagBG
+	vdzr6NOrJ4ANQIo++BDhjBac44d2zN8hSFll9BUV71V21nGXRK4ckcd52+/92m+qnb3l2EU1HkT
+	02DCrS/ojf4+UZYaFp6PV+hToNKtFXst8BHuM2c4fliI81uQhRx7qIiw6V+aQ54s7rsdTaS8TUT
+	ru9E8eJY+H8wQ6lUsnqjVF0Ws1rNQ+9+w+/8EM0WFYfkcfsk4G8N+fHeovhAZ0wkFV4D+io/2xK
+	JvlFoMHTfbG1m00j5alug+f4U97VNjIBozHn+aK0dVU35pXdodKCyBJeSbPndw==
+X-Received: by 2002:a05:6000:1788:b0:4e5:1d33:66b9 with SMTP id ffacd0b85a97d-4ec1eec4c6fmr3145623f8f.57.1797507402481;
+        Thu, 17 Dec 2026 03:36:42 -0800 (PST)
+Received: from foxbook (bfj127.neoplus.adsl.tpnet.pl. [83.28.47.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm14672853f8f.29.2026.12.17.03.36.41
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 17 Dec 2026 03:36:42 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:36:51 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: hi@yasunobu.dev
+Cc: Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Hans de Goede
+ <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Mathias
+ Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH] media: uvcvideo: Batch StreamCam unlinks on ASUS
+ ASM2142
+Message-ID: <20261217123651.4e17f168.michal.pecio@gmail.com>
+In-Reply-To: <179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
+References: <20261119-streamcam-batched-unlink-v1-1-076bc02866c1@yasunobu.dev>
+	<CANiDSCsdaokL_2u_74b3ADT+U8TXskK53+k+hVA8D+PtttYEZQ@mail.gmail.com>
+	<20261119141956.2f320b1e.michal.pecio@gmail.com>
+	<8OGwIX2InBIZLL0RsWH226msVLPVT_WeZX97FkNQlcT6-tIFRIfbaRk3oz3T6HL94zMzJN8SPqRaL7tlQdpunveTxdM32YD1sNjzena0cO4=@proton.me>
+	<20261122235325.3526f7bb.michal.pecio@gmail.com>
+	<179743844206.7.17114872811555218692.1866939845@yasunobu.dev>
+	<20261217105429.0507d8b1.michal.pecio@gmail.com>
+	<179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -88,40 +107,28 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Thu, 17 Dec 2026 11:20:34 +0000, hi@yasunobu.dev wrote:
+> Hi Michal,
+> 
+> The hang still occurs on Linux 7.3.5.
+> My November test did not reach the affected stop path: 720p30 MJPEG
+> worked, but the 1080p30 modes produced no frames.
+> 
+> After applying the last-burst split, stopping 1080p30 YUYV with
+> unmodified uvcvideo hung the controller and timed out in xhci_halt().
+> The same test completed without a hang after batching the URB unlinks.
 
-On Thu, Dec 17, 2026 at 07:43:06AM +0900, 全開スロットル wrote:
-> Hi Mika,
-> 
-> We ran the "boot with nothing connected, then plug" case again with one
-> change: a 1000 ms delay before tb_retimer_scan() in the XDomain path, on
-> both machines. Two machines, 80 Gb/s cable, rear port to rear port.
-> 
-> The first plug worked (80 Gb/s, XDomain found). unit1:
-> 
-> 00:07:12.376543 hot plug event on 0:1
-> 00:07:12.377671 host scan: delay 1000 ms
-> 00:07:12.939435 hot unplug event on 0:1     <- during the delay
-> 00:07:13.103418 hot plug event on 0:1
-> 00:07:13.430402 reading NVM authentication status of retimers
-> 00:07:13.734449 hotplug: no switch found
-> 00:07:13.735169 host scan: delay 1000 ms
-> 00:07:14.773401 reading NVM authentication status of retimers
-> 00:07:16.310595 0-1: new host found
-> 
-> unit2 shows the same sequence.
-> 
-> So the link drops once about 560 ms after the plug even though the driver
-> has not started the retimer scan yet, and comes back 160 ms later. With
-> the stock driver, the unplug came 85-150 ms after "reading NVM
-> authentication status of retimers" and the link never came back. This
-> looks to us like the sideband access colliding with the link while it is
-> still settling, but you know this much better than we do.
+What about the Event Data patch, would that still hang?
 
-If you simply comment out tb_retimer_scan() and drop the delay, I would
-expect the same link drop happens?
+Timing out in xhci_halt() looks like a new problem; normally I was able
+to unbind xhci-hcd and bind again to restore operation. Are you forced
+to reboot to recover from this?
+
+What are the altsettings which work and hang?
+(modprobe uvcvideo trace=0x400)
+
+Regards,
+Michal
