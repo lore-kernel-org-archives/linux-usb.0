@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517668;
-	b=EOa9bMZ03cjNMTjwc+ZdWYwF9aRmoi/JArKXgpUm65cs0uF5FFjPKI1Us5yCT1j7LcVE
-	 dd587rLxbW02D/SMJSVWtLeW93A5Frxzk/F6RqsTb3jAh9u2PoPAIQlPiGaw6M7EIvy8X
-	 ocGSr4q27SNYB14HeX9u5vOBxrRTSPsAcUk5fNImI3zibE3YWROhklF+7wNfZ9+JJ00Kv
-	 3s/zaoFS/o+GzjUwB3aBFYeDmGXIzyXsmwxm64Z0DjM1uRLbn12vMLs9Cto0uEU1NfVNl
-	 5gjaPLhY11bskn/IkUiYV1GXnyYIzq5hxboyHIki6cvFBWWg9fj3COY1KGEysZVBWvA==
+	t=1797517765;
+	b=u9GyUMmq5+gYEqSOGfbbhfnPyhrkiL93gMP/EdMWvNfaDqI5Q4+ADs3xbHX7fZV2zWg3
+	 rukhKYLX4Lh5SORizzstRbdZkuRm/pMs9O6xaep7gx2dv0zk0cTyyvln4ZDvHcCI8ZAEp
+	 lg5ml63mbw7uJ9x2RsFoTHGjfT7muE4kbCKYl5k8ci/UbiKAWBSJH6euM5ORRIfB94u1Q
+	 2U2zTbYrC6OlS3kBExjoLn/KWxNv/65FQGLmAiBKtvHPK4UMTfSZ5SFGyRLTkjSZLNVii
+	 vB6Riyo5xkbqmPEP/uIn7RPZWgEdSgX4nayedFHtNVqVMuVeyP/Y38vPZYOiZjmyH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517668;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xGdaOlo54pq5hJyBolZvoLbllxMYEYo6RAmUJfHC+N8=;
-	b=qlodtJ5BykFC7aBKqJ1X57dMWETmkZNfdVdIS8YLfqJ/SKHmmP0XV5+JT6f7bv2cq5SR
-	 U5FpnevOjXgI+7Wr9oDE91MDNh8J7uF8cfaUHBEHSd2brtqDfLs2sBii9nDgYpsHOmLfO
-	 8x2n9zXVxQTcgft5pD5j36fgOQmSAdCBjuzgy5F5K5oSjilxM9QFjjJTK2GX1z4D79C22
-	 ANtr4XLP/umFb1wERQ9KCBjBmioqeBETOz+uJ2cJWujXdFCE6eZpba/k/cHWJGKTpZeiL
-	 uedBU1fiP8gDhXxi4pfLoJnjgzhVaOa745vfV8cqQetUGVbcIt0GkTKekW5vaFakxqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517765;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZasCb9nhskl69Wl58+PInlif0AshUVIbUJlHd0h3VH8=;
+	b=sHEqruMsf09ieaTGXHpNG9Jzk9GNDmsV5Io0ZIY16cPLQfbMCtJgj5bU/EE1T+s1WUR6
+	 bWy+QDtf0/CPC4XY6V3EifcfWafFpB6QeAzYcm/BrgEvUQK5Jix/YAqeqUsK9gjBsQ9ED
+	 WyrZq9oQFA/sPfy/b93WVcxNVRrAg4dZ78jCGxuvFYTqFHaAOzvRMHwoxp6ZDfLMhnhEV
+	 KdeJhKG5g5FN0XJd4hn4TX1E0psXYbmPLIATubxYbVup/Z0JcgTT3N59XepQENHsN0LL5
+	 TP/oQ4JMysmxnDYHTAQMlaDt4gAqVyEA46AEVn8YTanqTK0CudozIwUP8ScW5ilWfUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgy5FW9r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BopP3tjs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB085606A32C
-	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 14:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B458606A31D;
+	Thu, 17 Dec 2026 14:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgy5FW9r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8541F0156B;
-	Thu, 17 Dec 2026 14:27:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517668;
-	bh=xGdaOlo54pq5hJyBolZvoLbllxMYEYo6RAmUJfHC+N8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dgy5FW9r0AcIrebd3P57RLWP+rlPGQIFOYVCRv36YoKjFpgXjs8bqCHTZlXbJCiNN
-	 HQwYtGIZEDaLJ7FURsHliZdyg2SGLjAFt9g8bXIKgjq24RF/2VZO7tFQEJSb9NRtEG
-	 B3tE7TPW5YpadRpl2uOxK0FAxst8TegAsn8S90khfZT2jnDnCN5q5Wqf8nzlfOCNwN
-	 qhAnyj4RcZlQ7NKKY/hbr3w6dmoEQIkACUO3NQhKfMjekdMi50r+5s6KdY5jgKjlpU
-	 WqMQc6CT6OzexEeATeiqv7LvwDdXaNNOwSTm49rXhO1hB/mCiqFe7WPRKs7YPIVJEJ
-	 DiycN7Trfg7Kg==
-Message-ID: <sashiko-outbox-275486@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: universal-pidff: reject non-USB HID devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yangxi Xiang" <xyangxi5@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261217141919.3926208-1-xyangxi5@gmail.com>
-References: <20261217141919.3926208-1-xyangxi5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BopP3tjs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 691221F01564;
+	Thu, 17 Dec 2026 14:29:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797517764;
+	bh=ZasCb9nhskl69Wl58+PInlif0AshUVIbUJlHd0h3VH8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BopP3tjszyW5jN0vhMwZzICYHT2qrwTHpJSVEg/Z0EROPJz+3PcTUvIQFLQOSwLRr
+	 U1lEHY9/CFIhnf23U57+oN2BrmbhN13MC1WGQZ9j9QDZJGWB7/ICzBvzfCSdKBcAV1
+	 hNZKLE6keDq2xDfPgtmxC7qUvyvaJaLNmgDrFPf8=
+Date: Thu, 17 Dec 2026 15:08:53 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] usb: misc: cytherm: check the length of replies before
+ using them
+Message-ID: <2026121711-reseller-clever-ee29@gregkh>
+References: <20261213105451.241517-1-vineet789thakran@gmail.com>
+ <2026121437-giddy-blinked-79c9@gregkh>
+ <20261217140423.171408-1-vineet789thakran@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,37 +55,37 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 14:27:47 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217140423.171408-1-vineet789thakran@gmail.com>
 
-> A /dev/uhid device advertising BUS_USB can match universal_pidff_devices[]
-> and bind hid-pidff without being backed by usbhid.
->=20
-> hid-pidff relies on usbhid's non-sleeping ll_driver->request callback when
-> pidff_playback() is called under spin_lock_irq(&dev->event_lock). With
-> uhid, ll_driver->request is NULL and hid_hw_request() falls back to
-> __hid_request() -> uhid_hid_raw_request(), which sleeps in atomic context:
->=20
->   BUG: scheduling while atomic: repro_uhid_pidf/93/0x00000002
->   Call Trace:
->    __schedule_bug+0x58/0x70
->    schedule_timeout+0x7a/0x110
->    __uhid_report_queue_and_wait+0x152/0x1c0
->    uhid_hid_raw_request+0xcd/0x280
->    __hid_request+0xbd/0x140
->    pidff_playback+0x71/0xb0 [usbhid]
->    erase_effect+0x77/0xf0
->    input_ff_erase+0x41/0x60
->=20
-> Reject non-USB devices with -EINVAL in universal_pidff_probe() and
-> hid_pidff_init_with_quirks().
->=20
-> Fixes: f06bf8d94fff ("HID: Add hid-universal-pidff driver and supported d=
-evice ids")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+On Thu, Dec 17, 2026 at 02:04:23PM +0000, Vineet Thakran wrote:
+> On Mon, Dec 14, 2026 at 03:08:39PM +0100, Greg KH wrote:
+> > This can be made a lot simpler if you let vendor_comand() call
+> > usb_control_msg_recv(), right?
+> 
+> It would be simpler, but I'm worried that it could break real devices.
+> usb_control_msg_recv() fails unless all 8 bytes arrive, while the driver
+> only uses the second one. I don't have the hardware, so I don't know how
+> many bytes it really sends.
+> 
+> This patch accepts any reply that contains the byte the driver uses.
+> cypress_cy7c63 does the same check.
+> 
+> I tested both in QEMU with an emulated device, reading temp, button,
+> port0 and port1:
+> 
+>   reply     unpatched      this patch    usb_control_msg_recv()
+>   0 bytes   heap garbage   -EIO          -EREMOTEIO
+>   2 bytes   works          works         -EREMOTEIO
+>   8 bytes   works          works         works
+> 
+> Is it OK to keep the patch as it is, or do you still prefer
+> usb_control_msg_recv()?
 
-Sashiko has reviewed this patch and found no issues.
+I have no patch context here, sorry :(
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217141919.3926=
-208-1-xyangxi5@gmail.com?part=3D1
+If you don't have hardware for this, then why make this patch at all?
+Worst case, you read a 0 value, right?
+
+greg k-h
