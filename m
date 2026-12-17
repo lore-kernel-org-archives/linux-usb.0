@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492421;
-	b=G9txxsqt453Uz2vJDBbRjd1qemMBPyx3WXTfvpqacjYFAEYz6bY/IPLghr78AruCU6qC
-	 0P60EIHLGpfEe/sUiUWI4ubIQi1M+vQx8cXOcXDPxMKwNDSWg/vJJX3/h15pb0/s4XeV2
-	 U2Q+LJauDJtJX6/KA8KikjsYDMrnlrprGdNMVKb51XAq25SMu1B4fxBtxEctHBypbUBXi
-	 QgZG1VT0SSz9IVJ0VZ8Nc3bCR106kSlmVfKACGPV7TDYWc4OUcLaeFL0Uuskg8u+mvLlZ
-	 2IogU6NvLr4N47i9MUSeUVnGqsFv68C2MqAiBKttoQOUcd0D2nNRJdTzAPugSp44QSQ==
+	t=1797494234;
+	b=0aui7brWkAq08x8iM8mKmaSLWmJLVPgo/4hq5HEgR5F29RoCVqcSWToAb5+BJIMvU3T4
+	 JxPzLRXbdNVAcbz1G8f3Dwms73mQG3r+fa8mK11Pllh1Xd7LN06Esdm4aUvBufKaDbgpX
+	 OdyJvkK7wQ58HIjabUZqA+bTm9/gWfvveaJfeIQ6633WjGlR5qFVlgRsu/H16ycK9SujE
+	 3EwdeEouuLW7QA6YrVNzg+LqnhmAdUCuo90SU4QA6mibAN6IrnObJ6/hvLUGnDR7lzXyd
+	 A5WhHYJprkBpSvjNGGLk/FyY9UJGFgZU5kfdrYpvhhLrrIy9WyA+OeuOkrAyXmKVubA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492421;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ux0EGHPV4GtKSsrenZ/RW9iQRm12VI2P6Lagc8070uw=;
-	b=16kKWmIG8hKVz00FisvsjdxMR0I8d67nt7+jP8f8xH/YEQhYIUr6S73BST/FIB4E/dRM
-	 GlFsaZyPtz2w7Gzs5VZT4ukZSO43W/nZ5umuquSgWPcJb87r7IX2Dajamwj177He8zOV+
-	 v2hENH3JMlwBp3U94D6sjO6KtST1bw6tZIgrj0MYDEaDX4Gr/PSiRqyGddbnsC9pmxfxI
-	 EXlNA0BWhv2I68cUf0zwO/vz75Y3xF95qt4hFxlqLhwCBK1G0Ifh8ZLDPVxXZBTLSHlN/
-	 BB8xxn1b2+bUSMOEc+1daktjOUU6TuSbTNz8zKU20zSpmjk4Z0fmlLLmJQCTFzkPWyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494234;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Virus-Scanned;
+	bh=LU9LH2O9S4dlI0cF9X6eRizE9dL1utZEdj1RBMuKD8A=;
+	b=uejOJHjnRaroeStwj1pQUlRP6n8JnvjChG+AzvDCbRvgcgvHD49kBvpv6rfSces+KPk5
+	 rsXAxfhL3CqRjOIBHLXolMSj5TimFzTGdRcnptGQEZ8pKuA8GFKQ7TQPHgoDZ5f6nqm21
+	 eym/j0eOxNaADqyG+I5kExAEgSWCJTDdLEcRuL9Dbnj3X300Mo6y3JYqy8SK3GdUut+kD
+	 gcucv75sVL+1Nd33On0rRzqGKa0uXArBbC7NHvfdafj3NOk9NMXHuYQfzdw6KV6tf2H0g
+	 8/iG0xqg48uLgCK0uuNLmi/ItHpox2wNmP3uUYS46+KsZhaZOm2704RH46Hok2D+WLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkpTHAC1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=OiQvJSXx;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7F1606A31D;
-	Thu, 17 Dec 2026 07:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B84606A329;
+	Thu, 17 Dec 2026 07:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B84606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkpTHAC1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C391F00936;
-	Thu, 17 Dec 2026 07:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492421;
-	bh=ux0EGHPV4GtKSsrenZ/RW9iQRm12VI2P6Lagc8070uw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SkpTHAC1Y98xcZrQBsw9nJ/AXXeaPkqaHPmZFgZBc16uXjkYAhNW5f6x9zgIvld8h
-	 E9pBNQFjhHx1DtWU2pGLNTRmWZmDu1CpRNBkgKgv1yb+KyXXnghrbQwsqsWnDjEO/z
-	 jSP2JvGpTp34f9Rb01Oviu5ggn6L4JLDTM/IVTuDl47UHt4ZFU8zILrZ98FdEBhYwv
-	 tvxsy+IbPkqtEorNCFANco92lAQlTakS8twBOrOeoxnRhNvOu4Z8DgnDuNzM9G6g0b
-	 Xo6I2Y5IT9sySYD9BOqd/3jYULZzVv5wgJstIhbvLRfcuQlbdRqBKlwA+uK0iMKAZ3
-	 PPjUrINtUeeEw==
-Date: Thu, 17 Dec 2026 08:26:57 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Anand Moon <linux.amoon@gmail.com>, 
-	Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Icenowy Zheng <uwu@icenowy.me>
-Subject: Re: [PATCH v2 2/4] dt-bindings: usb: vialab,vl817: Limit the port
- numbers to four
-Message-ID: <20261217-intelligent-burrowing-tanuki-459b7e@quoll>
-References: <20261215-h64-usb-fault-leds-v2-0-2ec9f8eb7b14@iav.lv>
- <20261215-h64-usb-fault-leds-v2-2-2ec9f8eb7b14@iav.lv>
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=OiQvJSXx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=LU9LH2O9S4dlI0cF9X6eRizE9dL1utZEdj1RBMuKD8A=; b=OiQvJSXxC+WYAJTmgoxWJ6GpMS
+	xRYRGLKu2CEA0mXch2Zr6aKtf0SUzDHl63/UDWf0vvFmTZLu7JOtxxXheVXi370tfttFaFmohhUvw
+	2s/v92Tvgih32YSkDZloWXdnqFFro/m6zEj9/3ryv9XXiWQIbsheZzt3eJMnNfdKaQfxi2c/1WS2u
+	vaDDpNgdcyXqpJk2xHzH16XYwAQ7zYwOniyYS0txcKbT5VsMkHrVHLCOSqoaUrAAK01VXb+z2GmKi
+	XqX+jgma1GctqEZCdNEmMRvuD+QMwl29zWUPL5r3vB8iMNEq1FpZAbwqBhtxGYAemyjNOZPhyOMoM
+	76Cb5cdw==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xe6MS-000FFg-0J;
+	Thu, 17 Dec 2026 08:57:12 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xe6MR-000H1a-3A;
+	Thu, 17 Dec 2026 08:57:11 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>
+Cc: Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Alexander Stein <alexander.stein@ew.tq-group.com>
+Subject: [PATCH v3 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744: increase reset-us time
+Date: Thu, 17 Dec 2026 08:57:04 +0100
+Message-ID: <20261217075706.3505976-4-alexander.stein@ew.tq-group.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
+References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -62,21 +84,46 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-h64-usb-fault-leds-v2-2-2ec9f8eb7b14@iav.lv>
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28214/Thu Dec 17 07:29:34 2026)
 
-On Tue, Dec 15, 2026 at 07:22:00PM +0000, Igor Velkov wrote:
-> VL815 and VL817 have at most four downstream ports. Limit the reg of
-> the port nodes to 1-4, as genesys,gl850g and terminus,fe11 do.
-> 
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
->  Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
+From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+While there is no requirement for a delay between
+power on and reset the reset pulse shall be at least 5 usec per RM
+if handled after powering up. Increase the reset-us time to
+10 usec.
 
-Best regards,
-Krzysztof
+The value is documented in the RM for both types:
+
+https://ww1.microchip.com/downloads/en/DeviceDoc/USB5744-Data-Sheet-DS00001855G.pdf
+Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
+https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB5734-Data-Sheet-DS00001854H.pdf
+Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
+
+Fixes: 6972b38ca052 ("usb: misc: onboard-hub: add support for Microchip USB5744")
+Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+---
+Changes in v3:
+* Remove blank line bewteen tags
+
+ drivers/usb/misc/onboard_usb_dev.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
+index 5061a0e97bf20..51f18b40f3793 100644
+--- a/drivers/usb/misc/onboard_usb_dev.h
++++ b/drivers/usb/misc/onboard_usb_dev.h
+@@ -38,7 +38,7 @@ static const struct onboard_dev_pdata microchip_usb4604_data = {
+ };
+ 
+ static const struct onboard_dev_pdata microchip_usb5744_data = {
+-	.reset_us = 0,
++	.reset_us = 10,
+ 	.power_on_delay_us = 10000,
+ 	.num_supplies = 2,
+ 	.supply_names = { "vdd", "vdd2" },
+-- 
+2.55.0
 
