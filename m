@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536298;
-	b=qjPXfBquELpRSKuIAZ+yHSvi930oUwHDXgEUefW84LIpGBaHnWRwQyqVPp7BwBM2nIL5
-	 kTWCp0lktMCFQ7xWHfANIss7Gj8KS//h8TAUhmbc/kK//dOvisPjon5C/SNZGKOaxQanH
-	 uJ9BnyaujVu8kf9eiGQruRtSNRjD3sYTSkYT9XcMp7oHT+YBtAn0xcKWvcs1dKMFgeFm/
-	 C/DI+8LOPJ/u8zatR92BxVoYMKAnyLbIHgb08q7X700OKzpasPleZWzo8500sf1MugdK2
-	 zGOoaVGvN5tu3nIwbItUDAxh60rZ/1Juk8zl5xj8Tm7wwPBF4yJCnyhOsGTP/apdatQ==
+	t=1797536466;
+	b=oTELPPO3WIvyF+5wcy2T+9tiyLQ6Zi+Fwb4E9zyIvM1s4m/odVeoYj+f0QAzdL9XDxLv
+	 5E2L/bHmCC7b8A3OhwtT3IIf4v2L33s729f6+hNP6Egcr22cuQwEC2CRchYw7o+FV/Fqz
+	 NTJJVcfL2UZlIIPB2KfvGF1X0u3pie69IGn/bh4xTXcH+EkF4gGfTLxSA2PaAjSO9mOx9
+	 91sH/OlSmZebx29ykF8y3Zg3DGmD1PKlfw8CCxcXkdj0/mx2phzZ0Gj8KvR7EPbBixCHW
+	 RCbdOztROn6T5jUS2CQeiBarwfOovWUs3t5pXGjGcPGWfI1erQ6aqInc7iz2RUrJ4Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536466;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LtbzTeICdf+YZmGKUsRuApiewzdd9QX8PH3Myz392M4=;
-	b=bo6D7n1AEk153GhVtFlp08R6tm0v6RhDkyvrTNEDjOloV/LikdiYH2ohDbSn9WMzBidv
-	 lj87D9yxJhD8iXKvAGrvISvMhAY2i+atW8U/kcp5DmMrxsHy1YdmYvWN/Uu0KYqr8OZFu
-	 ptcToWC/IUWjb0NLs9GH5gWpwC7oQv9u2vVhvMKidL3FqmCrdMrv2aAiO5KCzlJ9+ket2
-	 jP0q9997z7sF+7/pflXuqBu/d/D4kfzMq5J+ae75EkbulpkndRpsGfO9K6tHUoyYo4bXv
-	 p4pSLMR/wSSDJ728Tv17gvJnB/Og6uX0VQcX5nH/h/AgQzc5THjxBJfEYTByfnzVlXg==
+	bh=/2yUpCXqEjk9KRHi1tKUwFyP+XiEF76HAkSviqXcCKw=;
+	b=JS4PkXb2SvGrb+OQDeg+pZ0eXkMWfNgXWMxp6TDSItrRGbjmjbGdKzua/lxkbqkOImDx
+	 XLo5DnLAf1f0e8hkNPEh/bZxfTgX/Z0J915KuulcKeTR9Dc5m0/8JRZIE7W2idLeFjlyE
+	 BQdCABRu3Pv3LO7z00Czi0s5GuXTbpWw9QvuiJRXSx3Mv23dyz+wI67e+RcgpzOWxlzI4
+	 o8r7ZmjUWVeyFPXhZytXZRrU+5PN59UeqkFUh8SDbK3wiqtbPRYl1hRPUb5gSzSztY3il
+	 dokQyDICx98XEqP65y09cuPjkBzVmC//Y+7T+qIVw0fKdiJgd0uyiPrJwpzTzWY1Mnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlWPQlo8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDdXz4vB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578AB606A31D;
-	Thu, 17 Dec 2026 19:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138E8606A323;
+	Thu, 17 Dec 2026 19:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlWPQlo8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFF691F000D9;
-	Thu, 17 Dec 2026 19:38:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDdXz4vB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25E61F000D9;
+	Thu, 17 Dec 2026 19:41:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536298;
-	bh=LtbzTeICdf+YZmGKUsRuApiewzdd9QX8PH3Myz392M4=;
+	s=k20260515; t=1797536465;
+	bh=/2yUpCXqEjk9KRHi1tKUwFyP+XiEF76HAkSviqXcCKw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YlWPQlo8ZXlwQiRU4100I/BpvA8B2LVOYTf3XRcxvV9uF95nlMf929vcFh2yL8eFz
-	 ffO5alYrXafOn+rl+WxAej7wFwmYgciZiyHbRQkQZb4Q5gy1I7DKPuDt74hjCTN2GZ
-	 bowYlYK4BpWTGD8CqUNS1lJ1eKJQhpLEQVeXKBgxdBtgr/35QWYjY9+0p7mXfAUhSy
-	 vq8Glppdd4xpLG6VQOS9VnhBwqfEQpDcWyfa+y5SipjmMrracH4Dv22lhOUJSh8yX0
-	 vGYXj/o07+QqMA3Z2lEEuvJjALAl7bbq1+JN9Eg9xmSj73v0C4/dOxvFaidyoHcZDw
-	 8B6ZBM7e5pRMg==
-Message-ID: <sashiko-outbox-276058@kernel.org>
+	b=hDdXz4vBsTUPAGHdckfzVrNjyiuKPUIoWAO4XQRfYfv/qxioV98nY426xvooARqVb
+	 v4oq97Fz/FWXGbVyed7rP7MvE+hKrxZwYhfv2oX4E4usv5lCICdvOqhqzuKz0xtVWW
+	 DGI7ahDW+wed6wU1apeWx0XMKOklnNyMPzTp0sSxu04uXCG05780oPefmKIAMG+WWJ
+	 9V1uU9/J7wHRycVoWgqDw+6Dxq05h4HRMC9mpxqEIJl+Q69s0CaXws9GvrnsTXyijo
+	 BOflgtE7oA9sRNttYVtwmHwVVHABpqT1SxwV4iBSQzk5u/RgKGo0YAcO0UN37/8P8X
+	 tb2zlsVKrqpag==
+Message-ID: <sashiko-outbox-276062@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] usb: xhci: avoid unnecessary ERDP register read
- when clearing EHB
+Subject: Re: [PATCH 2/2] MIPS: dts: ralink: mt7621: set xHCI
+ imod-interval-ns to 0
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Herman Semenoff" <germanaizek0@gmail.com>
 Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217193026.24565-2-GermanAizek@yandex.ru>
+In-Reply-To: <20261217193026.24565-3-GermanAizek@yandex.ru>
 References: <20261217193026.24565-1-GermanAizek@yandex.ru>
- <20261217193026.24565-2-GermanAizek@yandex.ru>
+ <20261217193026.24565-3-GermanAizek@yandex.ru>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,45 +61,62 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:38:17 +0000
+Date: Thu, 17 Dec 2026 19:41:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: xhci: Author and Signed-off-by email addresses do not
-  match
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mips: dts: ralink: disabling xHCI IMOD risks IRQ storms on
+  MT7621
+- [Low] mips: dts: ralink: hardcoding xHCI OS imod policy in mt7621.dtsi
 --
 
-commit fdcf3aa32da0c82ff0338835be5ef91d9738f878
+commit de5cb360bc38277ed633691ce5a10ccf677a1f25
 Author: Herman Semenoff <germanaizek0@gmail.com>
 
-> usb: xhci: avoid unnecessary ERDP register read when clearing EHB
->
-> In xhci_update_erst_dequeue(), xhci_read_64(&ir->ir_set->erst_dequeue)
-> is currently performed unconditionally at function entry. However, when
-> clear_ehb is true, the early-return check ((temp_64 & ERST_PTR_MASK) =3D=
-=3D
-> (deq & ERST_PTR_MASK) && !clear_ehb) can never trigger and temp_64 is
-> immediately overwritten before writing ERDP.
->
-> Skip reading ERDP when clear_ehb is true, avoiding two redundant
-> uncached MMIO reads on every xHCI interrupt handler exit.
->
-> Measured on a Xiaomi Mi Router 3G v1 (MediaTek MT7621, MIPS 1004Kc)
-> with a 64 GB USB 3.1 flash drive (SuperSpeed BOT) on top of
-> imod-interval-ns=3D0 (with 6.6.119 xhci-hcd/xhci-mtk-hcd):
->   - Raw sequential read (256 MiB, bs=3D1M): 107.07 -> 111.87 MB/s
->   - Direct file read (64 MiB, bs=3D64k):    92.21 -> 98.13 MB/s
->   - Direct file read (16 MiB, bs=3D4k):     12.51 -> 13.39 MB/s
->   - Direct file write (64 MiB, bs=3D64k):   17.52 -> 18.54 MB/s
->
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+MIPS: dts: ralink: mt7621: set xHCI imod-interval-ns to 0
 
-[Severity: High]
-The Author email address (germanaizek0@gmail.com) does not match the
-Signed-off-by email address (GermanAizek@yandex.ru), which triggers a
-checkpatch.pl warning and fails kernel patch submission checks.  Should
-the Author header or Signed-off-by trailer be updated so both match?
+This commit sets imod-interval-ns to 0 on the MT7621 xHCI node in
+mt7621.dtsi to disable hardware interrupt moderation.
+
+> diff --git a/arch/mips/boot/dts/ralink/mt7621.dtsi b/arch/mips/boot/dts/r=
+alink/mt7621.dtsi
+> index 0704eab4a80ba..c6ebdeff65719 100644
+> --- a/arch/mips/boot/dts/ralink/mt7621.dtsi
+> +++ b/arch/mips/boot/dts/ralink/mt7621.dtsi
+> @@ -333,6 +333,8 @@ usb: usb@1e1c0000 {
+> =20
+>  		interrupt-parent =3D <&gic>;
+>  		interrupts =3D <GIC_SHARED 22 IRQ_TYPE_LEVEL_HIGH>;
+> +
+> +		imod-interval-ns =3D <0>;
+
+[Severity: Medium]
+Can setting imod-interval-ns to 0 trigger interrupt storms on high-rate or
+concurrent USB workloads?
+
+xhci_set_interrupter_moderation() writes IMODI =3D 0, removing the 25 kHz
+interrupt-rate cap on all MT7621 boards with no runtime override.  With a
+level-triggered GIC IRQ (ip_autoclear is false), every uncoalesced
+completion takes xhci->lock and adds MMIO overhead in xhci_irq().
+
+On a USB Gigabit Ethernet adapter or queued UAS storage, this per-TRB
+interrupt amplification and lock contention degrades CPU headroom on this
+dual-core MIPS1004Kc SoC.  A small non-zero moderation floor or a
+runtime-tunable driver policy would keep an interrupt-rate cap in place.
+
+[Severity: Low]
+Does this interrupt-moderation policy belong in the shared SoC devicetree?
+
+xhci_mtk_probe() already accounts for MediaTek's 8x tick period by
+defaulting xhci->imod_interval to 5000 ns (40 us effective), matching the
+40 us default in xhci_pci_setup() and xhci_plat_probe().  The 40 us delay
+is the standard Linux xHCI policy rather than an MT7621 hardware quirk.
+
+Hardcoding imod-interval-ns =3D <0> in mt7621.dtsi bakes a single-workload
+tuning choice into the Devicetree ABI for all MT7621 boards with no
+runtime override in xhci.c.  Tuning moderation for synchronous BOT mass
+storage belongs in the xHCI driver or a runtime interface instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217193026.2456=
-5-1-GermanAizek@yandex.ru?part=3D1
+5-1-GermanAizek@yandex.ru?part=3D2
