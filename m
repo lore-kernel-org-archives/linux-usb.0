@@ -1,52 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522167;
-	b=P8pSGtjNrDEc6aRrzH8y8aBAhOA+ym5PtjeEoQ6geOxrckABmO9RE0L1L6RSsLZK1KxD
-	 2sXcfPVvzgzBTaGYPvtEyXQfk8Wg3BGOECd6fLAEJ1mfU0bkBjQm8+NWD1TyImyAOfaoB
-	 ghA+MSmtIyyu8XqCgtvNoDGrzov2TDy62ljejl90YdLgo8TOjzFfNSAXRqAFlR4l4uBNb
-	 E7MWoBQTP865ZOpBKAvaQu1/rncCDrKvmgGi6Xhyg+cgg6vpdtdCGSKxpnOx/BpHhXOVq
-	 Ymv9Bta4rI5lquZPJB6+nyLF4nysnhsY0Tea7AXrxZpzYcPwpUCNsEK+vg5xkYkePDw==
+	t=1797522545;
+	b=daS99xTVz1d0UFn8r54Ye661OwqnDQfmuKmJoq8UhUlbqkussWErN6EsLOvRbtAEEWBM
+	 uCvKG2LeVx0J1ZpnVhe3ec44LAnWJLLv0CEUyYfeIhdoafdJnPWoStyEzGqFLjAk1able
+	 qG/uQOtoFOsBAzDf61FnBAZZ6WL7R4E1uY5ovtYWOD4hx25m2P2y5PjK1Majo2M2LBCBD
+	 YvNSJU9LJcypZ881lebhapUAqgn7bQVRAccTqd2ImMBsJenr0f3F+6ZxUjKtzx16nfVRq
+	 w/RfCkqYHDHlixRO6BzArwNywGDT/ZuPssUXgTKWqETAPw/sSoRtefVViAS1BGksY/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522167;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=5yIaB84AY52rNZltPMuAG2XMoTLxXbdZrPuNpiAix0k=;
-	b=Whg8c9uxo1r4PBMXa4aWWHQ6hOaeZvZiKItMyj6qodDqn0P+ICWWYthHZXqc2CNmUj6k
-	 9GDr3Mypa1o4J+xzD7H024AlB3ML6/9lyVlKtqk/DlYujOcps3juMhoSvLs2Qb5n+GmW9
-	 UA+OH+EW2wCsU/y3Sxn07wI/Yi/A6U+5+v3N13uy7iQ0FRUAPP/MaEX1tDC6AQIeIsF6s
-	 c31PjtUpsQfcm0/zl8OROjv8TQ3223SjKT0zhaaFYloI0bESs+ElY+9uUqGB2Gq2NOoAA
-	 VM+wDp3yQJsrQzF3U3L7ee6IrYVC1N1IdVofrDDW5PL2nuMFw10F/aOkSdjjIif3PQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+	b=P7S70jU7er9v4EsYy3Z/G/LXUj1eLUIrR7a5Vo6iKOl/YrFSfi0oIzfo+lncajutrfOi
+	 YVqqrYk8FcOxQGg+8h5y+CkL8nfvTJLgxPetv1xKAYKjwxQsa5GNV+3l6k5xbWlByrTcj
+	 OrhZuRdAYloD1YBQXa/+bUgHMi4GN3eVtc4UxU8D0SAaqz7YNbyFf0Un1Y5CyDGIUMPZb
+	 0BcLo56A7n/mqEwa6Uc2oEhBI/hfMgtbPe67DSOmafei1WhkurhYK9uBTk7pJTOMfQ+F0
+	 OzUDRw9Y8lm9M3SIiwQVHbU4LlUyMBo/Y1k1mN2aFgg7qUf4ywbjEXaOsztCKy1G4ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=jDRDtcAo;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676DB606A31D;
-	Thu, 17 Dec 2026 15:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 676DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569F3606A329
+	for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 15:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 569F3606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=jDRDtcAo
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CFB2A60E2F;
-	Thu, 17 Dec 2026 16:42:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797522162; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
-	bh=5yIaB84AY52rNZltPMuAG2XMoTLxXbdZrPuNpiAix0k=;
-	b=jDRDtcAoiBtdvisIWdKjXNUUXBmRZJVm4JTVhJQzf5PdrjoYIsdviu3zamd/x3EaCF4U4C
-	7EFW4SxZtp5QgstxorUVkLI5SODE7cVEL86heWZojXAnm3hntjyR+W+y1dzXxZxh3Wwyed
-	a9R8v63Mcaw/W/WsNigQ2sphm+6Irmqdsgub0lIbHe/tj6DZBxc4zRSAuErnWQEt8xA6Ex
-	KRiEGeVEuLkv6we4uEsH6YTdyKD2OZ2s/vpo4sFyXjtBw2tKWrwLwVg8VKjHEpiojKY6L+
-	Pf2PCXYwFJeqTpFX2DSg4M4O6IsRZMthzX7tr7stZwtR0XUMKd90PnAeIBpokw==
-Message-ID: <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
-Date: Thu, 17 Dec 2026 16:42:38 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so4772165e9.1
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 07:49:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797522544; x=1798127344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+        b=AJ2D54ZUo6WUFnWL6Y5TdLBKxNj0Q3MDSiRS1K5e1LT3ZOA6qCmBtjBOpuZvnk6MDV
+         hsxrZx1UN+/CjNu/nJRKZ0f3V1Eglao21Pbi1ptEBSK1K7CWMcD5KQpUV/FQfyD6DG/z
+         hmjx7nNVkBwnP3T+xBWFEyqHHgMP2wOQnJohntqqYooFVpy6faCn3zxr99jdTXcxufVe
+         +M5ARD9JswIuIzRNce4LuOnvUl25cQV5Gf848rsJNH6Y1o/kH9Vlrql91eSxCaakwy97
+         TCrZPksoWwjrRk3Lubyft7gZLv83CrSeqSS1VoKiIJk879bApxIWUb1Dt/TbzGC5fYnh
+         B2xQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797522544; x=1798127344;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+        b=SYO+sTO7JlrEhrKwbG60LNDaKBqNW6rMM/sGU/VN/IrwG2jMMznqhBde6X/KlT3emA
+         gziWf2hwW8qN2l3vFzyxutYtSH5vzRLedKQ4OQ0tlK+qmrc0DUqJPDjHSnEHElVC4qk4
+         8fBj5oHCWvG3flEnOAMGODaJVuc7QuCVD7t8eXXFc56aPimJLQTtX0YZSaxSBK4NAGtp
+         GqIXye9VFcB6fXuyVUMh6qcFT/lxcgyVedwWf/dFMl+Ffosj4j9tknknAVFT9N5l0nzx
+         bEQHZCm2TVGsjN/52fkgdh4phz8d+RgzzF73wUjPBSQj4k76suZ/Y9DuKkfv+XVZmS2U
+         cqoA==
+X-Forwarded-Encrypted: i=1; AL+hErF4boHbp0dlF00s2C0VWSF1e/Mg35pwfDCuCM8IAmaYnJLawCIRRQr+8uIvJEAoWNwyasH3gHP7JA8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZP6ulF8kIx/kypZyqUIjx2AeYAVaKyzpN+ewiI1NuEpKQI3Bq
+	/Dpk82mTo78WbgezUmVYEqXEqY3tQ2ha0v3VlBhjmTd0qqSpBXuaeCLj
+X-Gm-Gg: AZFdTZcHPgCXKEYQueN9unkoUkMecpP8tl8U+GMZkZ11tzGJjbotq2oBAZ+qfqU1wX6
+	X8O9iAxd+uUJBLXsMYhsmtXtSFzebRoV8SmrKmlw6u6PgYPyFL0w6SAFmgRiV0RgashzpOkuEvZ
+	jOUF83LpnD2r7U/ALIUjp3GBD8ltffeSq0KJhkRZQ8+MTN5woW5mQ6eSdEoYkr+ay7TCCuFLc1s
+	PwQGejKOKTW0QS6llLkoGgE7AgZ6+IDGLtyQySf9vyLcgQhTnaSNi3aZSY5X+uvSo5ICKHbo6jp
+	zf3p2qCR0gOBuclK87p7E0BF9VHfo9qEg1NaGX2tc5DYOx3OrvZK2tRIm2YHLnSaCwtX21/a7aC
+	Xb+3t32IDGK/er6pveeaVBFxOvjjia7522kn77+JtHZwsZA99tlO3muXWis8Er6NKgU92V2UlGp
+	16cNWDC7yi1/gjdXWNcs9YP5yIPBOlAb5zJeNkke6B83uwa0wMFnjKyDFleMRiIC2pigXVFkvsm
+	9csCH7YV7tO3VfZWMzs39l9wWD1SFOFrZXe7i1SwtFlAFHt6eSm44vsZmvVP0azeUGj6pk5wJac
+	hJfJMfQnWV3BictLU6P/XyoaDgEaMUBePBpMEV2hlg04nMzJcGg3+/o/sJOTavjFDNrsffSpBkH
+	nGFZObfAy
+X-Received: by 2002:a05:600c:4f4d:b0:4bd:9129:6750 with SMTP id 5b1f17b1804b1-4bd9e0dbf05mr42355955e9.23.1797522543552;
+        Thu, 17 Dec 2026 07:49:03 -0800 (PST)
+Received: from foxbook (bgt136.neoplus.adsl.tpnet.pl. [83.28.83.136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm252936985e9.8.2026.12.17.07.49.02
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 17 Dec 2026 07:49:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:49:10 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Andriy Nesterenko <nesterenko.andre@gmail.com>
+Cc: mathias.nyman@linux.intel.com, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev, superm1@kernel.org,
+ leungantoine@gmail.com
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+Message-ID: <20261217164910.7e56bb68.michal.pecio@gmail.com>
+In-Reply-To: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,129 +100,47 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mario Limonciello <superm1@kernel.org>,
- Michal Pecio <michal.pecio@gmail.com>,
- "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
- <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-Autocrypt: addr=philipp.plocke@delta4.net; keydata=
- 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
- u3N7n07B
-In-Reply-To: <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Mario, Niklas, Michal,
+Hi,
 
-On 12/17/26 16:04, Mario Limonciello wrote:
- > With patch in place can you apply this series?
- >
- > 
-https://lore.kernel.org/linux-pm/20261102-superm1-s4-at-s5-v1-0-313e0012dd39@kernel.org/
+On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
+> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
+> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
+> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
+> error, no handoff warning and no "HC died" message. The controllers
+> probe identically on both kernels, e.g.:
+> 
+> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
+> 0x000000000000b930
+> 
+> The only difference in the USB part of the boot log is that the dongle
+> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
+> 
+> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
+> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
+> 2.00
 
-Yes. I'll apply it on top of v7.4-rc6 with the OS owned commit still
-in place, once on its own and once together with Niklas' patch, and
-report back.
+A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
+cause any sort of trouble, I guess.
 
-Results of today's tests on top of plain v7.4-rc6 (OS owned gets set
-at boot), two poweroff runs each, checked against the boot journal:
+> Between 6.12.118 and 6.12.121, the only changes to
+> drivers/usb/host/pci-quirks.c that I could find are:
+> 
+> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
+> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
+> 
+> Given the reports in this thread, 555040535119 looks like the more
+> likely cause, but I have not bisected or tested a revert yet.
+> 
+> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
+> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
+> cannot easily build and boot test kernels on it right now, but I can
+> boot a Debian kernel that carries a fix or a revert and report back.
 
-- Niklas' patch (release OS owned in xhci_pci_shutdown()): 2 of 2
-   warm reboots. Reboot is normal.
-- Michal's idea (set OS owned in the handoff, then immediately write
-   the original USBLEGSUP byte 3 back): 2 of 2 clean power-offs, the
-   machine stayed off until woken via WOL. Reboot is normal.
-- Debian 6.12.122, unbind 01:00.0 from xhci_hcd, rebind after 10 s,
-   wait more than 10 minutes, then poweroff: 2 of 2 warm reboots.
+If your distribution offers such packages, you could also test .119 and
+.120 releases to narrow down the range of suspects.
 
-Niklas' patch, shutdown output for 06:00.4 and 06:00.3, the same in
-every run:
-
-   Before: USBLEGSUP 01000401 USBLEGCTLSTS c0000000
-   After:  USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-
-The lines for 01:00.0 never reached netconsole, the network
-interface was already shut down by then. I'll try to capture them
-from the screen in the next round.
-
-Michal's variant, boot output, identical on every boot:
-
-   01:00.0 before: USBLEGSUP 01000801 USBLEGCTLSTS e0000000
-           after:  USBLEGSUP 00000801 USBLEGCTLSTS e0000000
-   06:00.x before: USBLEGSUP 01000401 USBLEGCTLSTS e0000000
-           after:  USBLEGSUP 00000401 USBLEGCTLSTS e0000000
-
-On the unbind question: in an earlier single run, unbinding only
-01:00.0 before poweroff was enough to avoid the warm reboot,
-unbinding only the two APU controllers was not. Unbinding and
-rebinding long before shutdown does not help, so the controller has
-to be unbound at poweroff. I have not tried unbinding early and
-leaving it unbound.
-
-Thanks,
-Philipp
+Regards,
+Michal
