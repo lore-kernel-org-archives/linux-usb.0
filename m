@@ -1,87 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582254;
-	b=3pcBVg4FxoSwQzDu5pshBz0A930+rE2NCrgdbyTRYZycFXawH/6Qkj5feDPi6wm9PeBr
-	 D34o6zZCGgdmsKitUTI4Mu2tymUGVhDiTZTs4HP7fvYZXor8+nm7qxiVp/89Jc/sud07L
-	 /Nke9HQ0rKB+VkN3gm13H0Rmwc5Ry79ibnEG5hzr1iZqOK4pmqhNEdXUZNbpPoDlhP/X9
-	 UGBfAzqLm2vuzVD5W6IIVTAh9LQqqVsNIzVkO51FyS1aqklxl1CN2unnYmLqmMp0vB//H
-	 W7fku+uy8/n8ILEgjIj6zdbRQj7cmjVAbUu55dg/YF8Wg8W3kX87skCmN+cuKMfqzLQ==
+	t=1797582297;
+	b=KI3XP3QFxnkWNZwhxm5/xlkoz1ETzL1qfNZTF9wMx2M8lWsGdFw1uMAidIpy1A1eBfPm
+	 h9I8q2sdd6Jsj77d2/0cQCsk4Yrpc22zL+e1XgN48h5LoeFuUkh/ty8xqcPifSSiePThL
+	 D6RgVreEWQ7sqryBSP7RqLxNgA5B3TbR4n/iPLkEQN1/IGg3fQc315PeW6UFyyMLZDhLA
+	 oGBpxeSP6M01IAW7sKtLuIkn21+zkszb627PEdjfIHPJfaXUYVEN2yaHesQWZtFmJYMUN
+	 QNUMwLuuuai5JC2n5aI3YALH58EqLlD3J2sTxJyg1QkssfobQ2ru767GUDB/AqlGBdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582254;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=vZsUNLk5FQkbos3MVOkoupuOesFdKfLDm0YbTgfnOaQ=;
-	b=5k83Ntouu2FK9Gy+/a1MWeuCUAqM5I38oUnRijEAxPbhtBvbo7zOKigrBxqu0H9K7QL9
-	 Q88iBi/HPoFJB+o1tqJwUW4Ma1NyePxuRz6+13NnJd6ohgYMCual5ZiaGGZu/8XBxxb7z
-	 rdZBZPhAnbusDPVj0dLwUumVWqi+FQoJtQcMmCNKbz2WhKYVg3xNuurifisGBa4SyKsRq
-	 HW+4piRyO3XLdOJCHNFyxWhMnJjgVTuLwEMQb8+PzIB9e8A2jqeZiRoJiEjijp5gUhfHh
-	 DOnziA/XXr9N4gzLZarnlM+ZXAjN3D30trqexV8Vp4LijCakTPQ++2IEMC2sBGeTB8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582297;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	b=ltZ9LNw2n3/BVbJKb11mYilpZ52ZJEbvL5gHTkQ7QG0ar5vyxvc833FGNFhGkqQG45UX
+	 KO1Z7K1SDk5G+6h84XvxhtjdEvc5GzBjAE+rJmXRGgziFbjKW32+BIfwDjEmo+8lbiUo6
+	 cV6/KOoKFcPWMOiiKu+NP+jLiNCF0psrxnSrMuMGcjQXpER+s6oKjarsk/Vui7XwMBMYx
+	 5pl+YJexy7ORYRyvpDmLDXVjW2HXo5kkRLtaCUd8wdtoXGG7PEL8UTVhB3hXzfMqGl2nV
+	 AkYe9xe95lP4gyxffZxJ2UkV/1WL8tYfymHfPvcX24L/n0GGMJ1WU6jE4CyqCM8dmyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IQrg5yIa;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FAA606A687
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 08:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FAA606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBCA606A32E;
+	Fri, 18 Dec 2026 08:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IQrg5yIa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797582254; x=1829118254;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=vZsUNLk5FQkbos3MVOkoupuOesFdKfLDm0YbTgfnOaQ=;
-  b=IQrg5yIa5Zo9z5rNYtkPP+pCD06VT/pwPDiQVy+a1Cihinc2cLxUD5rK
-   NUfLGWARMNnKQVyTTfG3Jok5Ieg+wgeagOmAUrIa4lMBS+q9vjuhKDu1V
-   kQQYy2xD9s//T5dVrvm+x804AQ1GW2K4IheYofo9IgJyegAI0Pwg2uIBy
-   aGvFLPkbMDorJPUxHOHJje1LyevJGxWVfYwMVfLW/8q4P38zh94Pstmrg
-   a+BanBnaph7o8rAtROSqeb8/wtoDhKNQJC8GK9UVRJICw4OW2WMxm2HGB
-   YZJ7UjU8Puw2pFzbu+Gij8xFObVzffBMFR2o8n9/1S+qNSvo/sBEWuIFg
-   w==;
-X-CSE-ConnectionGUID: Yrv53zYVQoGMmDQlorASug==
-X-CSE-MsgGUID: R17+KX4ZQny12TIpmX5WdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6738514"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6738514"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:23:40 -0800
-X-CSE-ConnectionGUID: 2GmNdt1/S5qYJ9B+kzfn7w==
-X-CSE-MsgGUID: Pc4auswiQrmoFSCUk6Bkow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17689608"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 18 Dec 2026 00:23:38 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 86A8099; Fri, 18 Dec 2026 09:23:36 +0100 (CET)
-Date: Fri, 18 Dec 2026 09:23:36 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
-	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
-Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
- host-to-host link does not come back after replug on JHL9580; delaying the
- retimer scan avoids it
-Message-ID: <20261218082336.GA167635@black.igk.intel.com>
-References: <CAKj1K6E77oY4FX__6nt0-=YZ4YefVQT3Uc-DvfBFzM3DoeADZQ@mail.gmail.com>
- <20261216072201.GJ210128@black.igk.intel.com>
- <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
- <20261216121328.GL210128@black.igk.intel.com>
- <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
- <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
- <20261217112803.GN210128@black.igk.intel.com>
- <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
- <20261217135535.GA2780@qnap.lan>
- <CAKj1K6FtPeB9SZyBhAE0y-rsjizNUC5pZ3OVhCCRMTHW2m3M5g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087241F000D9;
+	Fri, 18 Dec 2026 08:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797582297;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n8W20tRnWO9274gDTkzkPtUp8Tfw6BzcTvndUYtyx0cUfKfSXvi5dg1dZM6iGls2l
+	 umPi9usB1BpGcLENqPkWd3jGgDDI52eM5S0VmZNKFHwfuocGe++bMgzydgPRUgecaX
+	 ksKh2QzjgYbiqmqkhyLcwv7fe37RnPiRLgbOGVdobsPTQCH7BlFn3IpT/dHf9+TIhu
+	 yGaxuLrQ6pJ/9dd2JNo6JXzjW4+YFjIl1EFwXnqOdW6fCUcgorw5DMjANbIz9+Pwjp
+	 h5tXHh1+mtC8Y3N5AhzMHy89kuanocVJss0X9KcWPl/TIu9Toq7IjQyw11uQ+ExSyV
+	 BoHi+cPgzQG5Q==
+Date: Fri, 18 Dec 2026 09:24:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -93,139 +69,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKj1K6FtPeB9SZyBhAE0y-rsjizNUC5pZ3OVhCCRMTHW2m3M5g@mail.gmail.com>
+In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 
-Hi,
-
-On Thu, Dec 17, 2026 at 11:24:05PM +0900, 全開スロットル wrote:
-> Hi Mika,
+On Sun, Dec 13, 2026 at 10:20:55PM +0530, Venkat Yadlapati wrote:
+> The MediaTek MT6375 is an I2C power management IC for single cell
+> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
+> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
 > 
-> > What we can do still in your case is to check the traces if there is
-> > something we are missing. You can take tbtrace from [1].
+> Add its binding, with the ADC described inline as it has no properties
+> of its own, and the header with the ADC channel numbers.
 > 
-> Here they are. Stock 7.3.0-1004-oem driver, both machines booted with
-> nothing connected, tracing enabled on both, then one plug. It failed on the
-> first plug. unit1 (ms after the hot plug; unit2 is the same within about
-> 2 ms):
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
+>  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
+>  2 files changed, 173 insertions(+)
 > 
->      0.0  Hot Plug Event
->      0.6  ENUM
->      2.2  PORT_CS_1 0x80120408  read, retimer index 1
->    103.1  PORT_CS_1 0x02120008  No Response
->    103.1  LAST (PORT_CS_2 0x5453414c), PORT_CS_1 0x81120408
->    121.9  Hot Plug Event with UPG (unplug), while 0x81120408 is pending
->    604.0  still pending; "disabling sideband transactions"
->           (PORT_CS_1 0x81220408, retimer index 2)
->   1104    that one is still pending too; "no switch found"
-> 
-> There is no further Hot Plug Event after the unplug, on either machine.
-> 
-> In the runs where the link came back, the second hot plug arrived about
-> 165 ms after the unplug. Here the sideband transaction that was cut by the
-> drop is still pending at that point, and stays pending for about 480 ms. So
-> our guess is that the pending transaction keeps the port from seeing the
-> reconnect, but the trace does not prove it.
+> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> new file mode 100644
+> index 000000000000..fe35df90ac02
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mfd/mediatek,mt6375.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: MediaTek MT6375 SubPMIC
+> +
+> +maintainers:
+> +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> +
+> +description:
+> +  The MT6375 is an I2C power management IC for single cell battery devices,
+> +  with a switching battery charger and its USB OTG boost, a coulomb counter
+> +  fuel gauge, a USB Type-C and Power Delivery port controller with BC1.2
+> +  charger detection, and an ADC monitoring the system.
+> +
+> +properties:
+> +  compatible:
+> +    const: mediatek,mt6375
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-controller: true
+> +
+> +  "#interrupt-cells":
+> +    const: 1
 
-Thanks for the trace. Indeed it shows that the "pending" bit does not clear
-as it should. The actual issue is the unexplained unplug that your board
-sees and for that I would check if the PD firmware is up-to-date and if not
-try to upgrade it.
+Why do you need to represent internal device routing - like ADC channels
+and interrupts in DT? We don't do this for I2C devices.
 
-We can also try bail out faster if we detect that the pending bit does not
-clear during retimer scanning but not sure if this helps in you case if the
-sideband is stuck.
 
-Can you try also the below hack patch? Please take traces again and you can
-use the loopback no need to connect another host. If the problem still
-happens check the pending bit with:
+> +
+> +  wakeup-source: true
+> +
+> +  adc:
+> +    type: object
+> +    additionalProperties: false
+> +    description:
+> +      ADC monitoring the battery, charger input, system and USB Type-C
+> +      voltages and currents, and the battery and die temperatures. The
+> +      channel numbers are in dt-bindings/iio/adc/mediatek,mt6375-adc.h.
+> +
+> +    properties:
+> +      compatible:
+> +        const: mediatek,mt6375-adc
+> +
+> +      "#io-channel-cells":
+> +        const: 1
 
-  # tbdump -r 0 -a 1 -N 1 -vv PORT_CS_1 
+No resources here, so this should be folded into the parent node.
 
-and also the adapter state:
+> +
+> +    required:
+> +      - compatible
+> +      - "#io-channel-cells"
+> +
+> +  charger:
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-charger.yaml#
+> +
+> +  gauge:
 
-  # tbdump -r 0 -a 1 -N 1 -vv LANE_ADP_CS_1
+fuel-gauge
 
-diff --git a/drivers/thunderbolt/retimer.c b/drivers/thunderbolt/retimer.c
-index 9be0fd7fbe01..bf66075e9ed4 100644
---- a/drivers/thunderbolt/retimer.c
-+++ b/drivers/thunderbolt/retimer.c
-@@ -191,10 +191,10 @@ static ssize_t nvm_authenticate_show(struct device *dev,
- 	return ret;
- }
- 
--static void tb_retimer_nvm_authenticate_status(struct tb_port *port, u32 *status,
-+static int tb_retimer_nvm_authenticate_status(struct tb_port *port, u32 *status,
- 					       size_t status_len)
- {
--	int i;
-+	int i, ret = 0;
- 
- 	tb_port_dbg(port, "reading NVM authentication status of retimers\n");
- 
-@@ -204,9 +204,12 @@ static void tb_retimer_nvm_authenticate_status(struct tb_port *port, u32 *status
- 	 * device instance.
- 	 */
- 	for (i = 1; i <= status_len; i++) {
--		if (usb4_port_retimer_nvm_authenticate_status(port, i, &status[i]))
-+		ret = usb4_port_retimer_nvm_authenticate_status(port, i, &status[i]);
-+		if (ret)
- 			break;
- 	}
-+
-+	return ret;
- }
- 
- static void tb_retimer_set_inbound_sbtx(struct tb_port *port)
-@@ -528,7 +531,10 @@ int tb_retimer_scan(struct tb_port *port, bool add)
- 	 * Immediately after sending enumerate retimers read the
- 	 * authentication status of each retimer.
- 	 */
--	tb_retimer_nvm_authenticate_status(port, status, ARRAY_SIZE(status));
-+	ret = tb_retimer_nvm_authenticate_status(port, status,
-+						 ARRAY_SIZE(status));
-+	if (ret == -ETIMEDOUT)
-+		return ret;
- 
- 	/*
- 	 * Enable sideband channel for each retimer. We can do this
-@@ -543,10 +549,13 @@ int tb_retimer_scan(struct tb_port *port, bool add)
- 		 * port).
- 		 */
- 		ret = usb4_port_retimer_is_last(port, i);
--		if (ret > 0)
-+		if (ret > 0) {
- 			last_idx = i;
--		else if (ret < 0)
-+		} else if (ret < 0) {
-+			if (ret == -ETIMEDOUT)
-+				return ret;
- 			break;
-+		}
- 
- 		max = i;
- 
-@@ -562,9 +571,13 @@ int tb_retimer_scan(struct tb_port *port, bool add)
- 	/* Add retimers if they do not exist already */
- 	for (i = 1; i <= max; i++) {
- 		struct tb_retimer *rt;
-+		int cable;
- 
- 		/* Skip cable retimers */
--		if (usb4_port_retimer_is_cable(port, i))
-+		cable = usb4_port_retimer_is_cable(port, i);
-+		if (cable == -ETIMEDOUT)
-+			return cable;
-+		if (cable)
- 			continue;
- 
- 		rt = tb_port_find_retimer(port, i);
-@@ -572,6 +585,8 @@ int tb_retimer_scan(struct tb_port *port, bool add)
- 			put_device(&rt->dev);
- 		} else if (add) {
- 			ret = tb_retimer_add(port, i, status[i], i <= last_idx);
-+			if (ret == -ETIMEDOUT)
-+				return ret;
- 			if (ret && ret != -EOPNOTSUPP)
- 				break;
- 		}
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-gauge.yaml#
+> +
+> +  tcpc:
+> +    type: object
+> +    $ref: /schemas/usb/mediatek,mt6375-tcpc.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
+
+Best regards,
+Krzysztof
+
