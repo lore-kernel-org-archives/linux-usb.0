@@ -1,77 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572310;
-	b=c4Qclzjh1lKk2nPRrxu+5BM13iBcE7h5zi5Ibk3nqvohKgtUvbmTbWVol4tT7ajsZnOm
-	 BcLLdhUUK64ziolLioIjMmA8MQwk+Q5OejgTo3be9lJNc2ggOCl+lPEewrT/2xgAkJTVr
-	 w9dtijm0chLt3zB19XX6sC7nxGdWA4XCeLzYuLK1PyQni8wAIZYu/V6wX2NfVD0KB8OnO
-	 bPJb4mRaqkwT1yqRmfE9WLrn2zP1VVLlMRo0nRZyoz8rFVSV+e1JqXsrpmP22ahnlIz1D
-	 SGUoh2jewrgK97vJdZug6OLEEZrHahDtNlR7aeuvhZWNkDlLsz2ZLsuXBSjAsHr3kjA==
+	t=1797572312;
+	b=gp4Sl0LiWzuGhJ6Tms66m9pVSI5UQbmkKqgaBkD50Or92z9NXRVgpIHawyEhaR9pHQQ+
+	 GN8DIxYAfMWvKFzhfGR1xx8lGua+q+J5Ru8+11YJ2XAE8Bxc4RbbEmM9ddHlljRmor6II
+	 fA5Q4cCRA0Um/RsekraO47hoIL7Y5A3DyqaERYKWVr3cPI3CkwnTYseA3Y7LJrB6BNOf9
+	 0gmQRdiBaTGyvifgWVQ7wTtDZnizl86DL5qfrbXBg11X9gLbWR4+CDITH6EXg8wMJjFbz
+	 tRg9NvV+cuIv07MREHOCdHvJgOiuZBoCgfaHdfmCyfQXs6bF2+7Wj9Z8ikKkwBZhW+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572312;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=cRKRVS/YadnUDm5uMWlSn8kfHcyYgZ8+kYyjnwfAybI=;
-	b=sEMnPI/5+I1GljQoQFJIs+LzfJ303SdAGhx4XU6Q4tGD6ZZmkGTIs5w9NrVdRALEuCRV
-	 7vV2ZZ5xHInUQIWFKhHT5iaBdMWdmdY/Y/VvyQYuUbGPaTZTWlpKYuKpyOASGlSMhnWwg
-	 4eXs/8gBhkjgyWfOsj2jZoIoBiAjMotBuSXDMulyx43FWfT3bjAdaVBTzXlIdXazvZmxu
-	 8ljdHnBIw8IX5FmlZrZaiBjVt+wEMbJ+fPHCAPWpgiyu+8fGqJNrHlhsyDNC/1vXmXHM+
-	 5ttWfS/lPpvGBT8EbRpryyV2odHqvABwixCgnB72vT63G0/chc70YWD5qrMg9KTgV8A==
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=6lMYxRmA2Nt5n+W0/PtGfNN0VpTUhi1wnLGqsNzyZaA=;
+	b=WzZdY1MwCjum3viuhNrLtrEp3HFFnVTi+BoJadC8nJtjjo6O7okGuZXgDMKZvQuv7GJz
+	 FskHEKdvZxCn6eIarsNyzijmmHOltmJ791n4Q2uET8F7HbrtjZZ+DgZPEIpaqRYfiK3Cu
+	 5TWcC3Wa9bm2RsdCnADhjKI825n6m76T2os2FTR6A6b4RE609JvWuibgaezdXLgYGu+vG
+	 8Zh2laxVF2B7fZYV4KNp41Qp1/n0ph9pe8vtbMN0/yoeQwqU1tsbqBw/8zukfUGLm3vH4
+	 gJjunc+L9LR3dWOBx6ugNr8Lfv02B/XQDHov+m15tqqr7KPEWDfxIiSuvzdyt2EROOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="Cc/TI6nO";
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pmn6MQyJ;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1D3606A336;
-	Fri, 18 Dec 2026 05:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1D3606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9172760A3808;
+	Fri, 18 Dec 2026 05:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9172760A3808
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Cc/TI6nO
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5brYmB2271114, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pmn6MQyJ
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5bp5F32271102, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797572273; bh=cRKRVS/YadnUDm5uMWlSn8kfHcyYgZ8+kYyjnwfAybI=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=Cc/TI6nOMh9CI3XmIj0OHItFRu9XMHnCzKBZddWLYCmIq3q8pQDj/dByupLSB5u/y
-	 dfRcBBnWFEef50eX6IHqJyi80O6UO2rTjq1GW6wVjPNOT11VUR8etu6Aa7ns5Y78m/
-	 4+IwKwKlSrPMtsHaB7sKxGwpf6iLo3FHNUvOViPQxEmcI988IOq5g/nACBETvsfyz3
-	 CdBN8M0vQdgU8JQL/hHHgqX1OJ9uqzNRklP/9yQJ8u0kaObhHFUx9+C2iLjK34spab
-	 CiP7Atj3a9bFF4OQfw6zsTT71VWV1m2q0PkWCzHcJwSPs7yTbOeRmonQG+Nv2feJiI
-	 UmC7d9ylxKwAg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5brYmB2271114
+	t=1797572271; bh=6lMYxRmA2Nt5n+W0/PtGfNN0VpTUhi1wnLGqsNzyZaA=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=pmn6MQyJyjM6WKIpRKobwKThBiBYfL07+TH5WrWMxi5s6yi4c9h+WZhFsG9fD7DwO
+	 Exaxmkx6kHBRAeyJGoePhvOsjSzMWBIKf75yIMWo2vkUSPQx6Prjc0LYSPZraX+iRv
+	 rtnzRszy4cZoaIYrU3dWiFlW3Jv/tgdZGNLaw9RNFPhuopGdV2DrMREaiQ0Me2TLu9
+	 hDX1gSmIPeK+jYfpN3XHbZBVeN56jVceAN4DJk0tMdV1SGjaHVfw/hFsKJje3jasrs
+	 MKGI7yLlWp43NUXcFOr+3M7/IzflvdOClL1K9J/mIdHFIy8ZBTInU/T+BQ0pqztr6E
+	 J8rpmNvey2zHw==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5bp5F32271102
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 13:37:53 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:53 +0800
+	Fri, 18 Dec 2026 13:37:51 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:52 +0800
+ 15.2.2562.58; Fri, 18 Dec 2026 13:37:51 +0800
 Received: from fc44.realtek.com.tw (172.22.241.7) by
  RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:52 +0800
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:51 +0800
 From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 To: <davem@davemloft.net>, <kuba@kernel.org>
 CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v12 06/12] r8152: add new init writes for RTL8156/8156B/8157/8159
-Date: Fri, 18 Dec 2026 13:37:43 +0800
-Message-ID: <20261218053749.45769-7-nic_swsd@realtek.com>
+Subject: [PATCH net-next v12 00/12] r8152: refactor and extend RTL8157/8159 support
+Date: Fri, 18 Dec 2026 13:37:37 +0800
+Message-ID: <20261218053749.45769-1-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
-References: <20261218053749.45769-1-nic_swsd@realtek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,197 +77,356 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Bring the per-generation init functions in line with the vendor init
-sequence by adding writes the shared r8156_init() never performed.
+RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
+and PHY access sequences from RTL8156. This series first fixes the
+up/down, unload, change_mtu and flow control settings that these chips
+shared with RTL8156 but need to be different, then separates the shared
+callbacks by chip generation and adds the missing RTL8157/RTL8159
+functionality: TGPHY register access via phy_read/phy_write pointers in
+struct rtl_ops, and UPS support via r8157_ups_en().
 
-- Clear PREBOOT_OPTION and RMT_WAKE_EN in r8156_init() and
-  r8157_init() to drop stale values.  RMT_WAKE_EN is the device's USB
-  remote wakeup enable.  The firmware sets it on the host's
-  SET_FEATURE(FUNCTION_SUSPEND) or SET_FEATURE(DEVICE_REMOTE_WAKEUP)
-  and clears it itself, so the driver never sets it.
+v12:
+- Patch #4: clear SLOT_EN in PLA_RCR only when a known speed is
+  programmed, just before PLA_PAUSE_LIMIT is written.  The link-down
+  and unknown-speed path that disables the pause limit leaves it
+  alone.
 
-- Add r8156b_u2phy_backup() for RTL8156B (VER_13/15).
+- Patch #8:
+  - Explain the QFN100 firmware change: QFN100 no longer requests
+    rtl8159-1.fw, the QFN68 image, and has no fallback to it.  Note
+    that rtl8159-2.fw is not in linux-firmware yet, so QFN100 devices
+    log "unable to load firmware patch" and run without the PHY patch
+    until it is installed.
+  - Add a Fixes tag.
 
-- Clear AUTO_SPEEDUP in r8157_init().
+- Patch #11: replace the error propagation through the PHY accessors,
+  the helpers built on them and their callers with the existing void
+  PHY accessor behaviour.  A TGPHY busy timeout now marks the device
+  inaccessible and abandons the access; a write is dropped and a read
+  returns 0xffff, as a failed OCP read does, and the rest of a register
+  stream ends early instead of each access waiting for the timeout.
+  Propagating the errors is left to a separate series.
 
-- Disable interrupt mitigation (0xcf04) in r8157_init().
+- Patch #12:
+  - Explain in the commit message that the backup-restore wait applies
+    on runtime resume only: r8157_init() clears PCUT_STATUS before
+    calling r8157_ups_en(), and hw_phy_work configures the PHY after
+    init.
+  - Fold the USB_MISC_0 read into the PCUT_STATUS test and drop the
+    inaccessible check before it; the check after the poll still exits
+    at once when the device is marked inaccessible.
 
-- Clear the Warm RST / Bus RST event flag (0xcd06 BIT(11)) in
+v11:
+- Patch #11:
+  - set_carrier() no longer retries when the BMSR read fails; v10's
+    retry is removed. A busy bit that stays set for the whole poll
+    means the hardware is in error, so a retry would only time out
+    again. The interrupt transfer reports the link state on every
+    completion, so a later one sets RTL8152_LINK_CHG again if the
+    carrier is still out of step.
+  - Document that a dropped write inside an SRAM stream is not
+    detected, and that rtl8152_apply_firmware() ignores the errno of
+    rtl_pre_ram_code(). Both are left to a follow-up series.
+  - Shorten and clean up the commit message.
+
+v10:
+- Patch #8:
+  - Reword the commit message: an unknown package or a failed read of
+    the package register yields RTL_VER_UNKNOWN, which rtl8152_probe()
+    and the configuration selector reject with -ENODEV, so a chip whose
+    package cannot be identified no longer binds to r8152.  Explain why
+    skipping only the firmware is not enough, and that the package
+    register is read independently by the configuration selector,
+    rtl8152_probe() and r8153_ecm_probe().
+  - Log an unknown package with dev_err() instead of dev_info(), as the
+    device is rejected.
+
+- Patch #10: fix the indentation of EN_ALDPS_PLLOFF.
+
+- Patch #11:
+  - Document in the commit message that a TGPHY access returns -ENODEV
+    only when the device is marked inaccessible, so a failure that does
+    not mark it (-ENOMEM, an unplug not yet reported by the USB core)
+    is not detected, as in the OCP accessors.
+  - Document that a TGPHY write only waits for the busy bit before it
+    posts the command, so success means the command was issued.
+  - Document the effect of read_mii_word() returning 0 on a failed read
+    on mii_nway_restart(), rtl_ethtool_set_eee() and
+    mii_ethtool_get_link_ksettings(), and that -ENODEV is returned only
+    when the device is already inaccessible on entry.
+  - Document the control-flow changes on the older chips: the 0xd068
+    read in r8156_hw_phy_cfg(), the BMCR read in
+    rtl8152_set_pauseparam(), and the errno of rtl_pre_ram_code() and
+    the PATCH_REQUEST release in rtl_phy_patch_request().
+  - In rtl8152_set_speed(), keep waiting for BMCR_RESET to clear when a
+    read fails, as r8153_phy_status() does, and stop early only when the
+    device is inaccessible.
+  - set_carrier() sets RTL8152_LINK_CHG again and retries after 100 ms
+    when the BMSR read fails, so that a link change is not lost.  The
+    retry is skipped when the device is inaccessible.
+  - Remove inline from r8152_mdio_write().
+
+- Patch #12:
+  - Explain in the commit message why USB_FW_USB_VER is cleared in the
+    r8157_ups_en() disable path: a power cut clears the PLA firmware
+    version but not the USB one, while the USB patch is lost.
+  - Fix the indentation of USB_FW_USB_VER.
+
+v9:
+- Patch #4 (was v8 #4):
+  - Explain in the commit message why SLOT_EN in PLA_RCR is cleared.
+  - With no rate bit set, i.e. link down or a rate the driver does not
+    advertise (500 or 1250 Mbit/s), disable the pause limit quietly
+    with dev_dbg() instead of logging an error.
+  - Update the commit message.
+
+- Patch #6 (was v8 #6): explain in the commit message that RMT_WAKE_EN
+  is managed by the firmware, and that the driver only clears a stale
+  value.
+
+- Patch #7 (new): accept the PLA and USB firmware blocks for RTL8157
+  and RTL8159 in rtl8152_is_fw_mac_ok(), which rejected the whole image
+  for these chips. Add a Fixes tag.
+
+- Patch #8 (was v8 #7):
+  - Select rtl8159-2.fw for QFN100 and keep rtl8159-1.fw for QFN68.
+  - A failed read of the package register is logged and yields
+    RTL_VER_UNKNOWN, since guessing a package could load the wrong
+    firmware. __rtl_get_pkg_det() returns an errno.
+  - Split the VER_17 cases added by patch #7 into QFN68 and QFN100.
+
+- Patch #11 (was v8 #10):
+  - rtl8152_set_speed() updates the cached speed/duplex, the UPS
+    speed/duplex and force_media only once the final BMCR write
+    succeeds, and keeps a pending PHY reset if that write fails.
+    A failed read while waiting for the PHY reset to finish is
+    not reported.
+  - set_carrier() keeps the current link state when the BMSR read
+    fails.
+  - rtl8153_in_nway() reports the PHY as negotiating when the read
+    fails, so that runtime suspend is delayed.
+  - Update the commit message.
+
+- Patch #12 (was v8 #11): explain in the commit message that the
+  backup-restore wait in r8157_ups_en() also applies to RTL8157.
+
+v8:
+- Move the fixes to the front of the series, so that they can be
+  backported without the refactoring, and add Fixes tags:
+  - Patch #1 (was v7 #5): fix up and down register settings, now
+    applied to the shared rtl8156_up()/rtl8156_down() before they are
+    split.
+  - Patch #2 and #3 (were v7 #7): split rtl8157_unload() and
+    rtl8157_change_mtu() into separate patches. Reword the commit
+    messages.
+  - Patch #4 (was v7 #9): fix flow control for
+    RTL8156/RTL8156B/RTL8157/RTL8159. It is now applied to the shared
+    rtl8156_init() and rtl8156_enable(), and goes ahead of the
+    refactoring. Rework the commit message: describe what was missing
+    on each chip, and note that the 500 and 1250 Mbit/s rates the
+    hardware can report disarm the pause limit.
+
+- Patch #5 (was v7 #1): the RTL8156B-only part of r8156_init() is now
+  the AUTO_SPEEDUP clear, as the flow control setup moved to patch #4.
+  Update the commit message.
+
+- Patch #6 (was v7 #2): RTL_VER_12 no longer gets
+  r8156b_u2phy_backup().
+
+- Patch #7 (was v7 #3): rebase on the new order, with the VER_17 cases
+  in rtl_fc_pause_pkt_en(), rtl8156_up() and rtl8156_down() split into
+  QFN68 and QFN100.
+
+- Patch #8 (was v7 #4): rebase on the new order. The register fixes
+  and rtl8157_change_mtu() now come from patches #1 to #3, so this
+  patch is a pure split with no functional change intended. Add
+  rtl8156b_enable() for RTL8156B (VER_12/13/15), so that
+  rtl8156_enable() serves RTL8156 only and neither needs version
+  checks.
+
+- Patch #9 (was v7 #6): rebase on the new order.
+
+- Patch #10 (was v7 #8):
+  - Log a TGPHY busy timeout ratelimited, so that a stuck busy bit does
+    not flood the log.
+  - Propagate the PHY access failure also in
+    rtl8152_get_link_ksettings(), r8153_get_eee() and
+    r8152_mdio_read(), and stop on a failed read in rtl8153_in_nway(),
+    r8156_mdio_force_mode(), r8156_eee_en() and rtl8152_fw_phy_fixup().
+  - rtl8152_get_pauseparam() reports no flow control, and
+    r8153_phy_status() keeps polling, when a read fails.
+  - rtl8152_set_speed() leaves the cached advertising and a pending PHY
+    reset untouched when a write fails.
+  - read_mii_word() reports a failed read as 0, as the MII library
+    takes the return value for register content.
+  - rtl_phy_patch_request() returns the errno of a failed write and
+    releases PATCH_REQUEST when a later step fails.
+  - Rewrite the commit message and list what is left to a follow-up
+    series.
+
+- Patch #11 (was v7 #10): in r8157_ups_en(), stop waiting for the
+  backup restore, and return, as soon as the device is marked
+  RTL8152_INACCESSIBLE.
+
+v7:
+- Patch #1: split r8156_init() by chip generation rather than per
+  chip. RTL8156 and RTL8156B share r8156_init(), and RTL8157 and
+  RTL8159 share r8157_init(), since their sequences are near-identical.
+  The few differences are selected with switch (tp->version).
+  r8156b_init() and r8159_init() are gone.
+
+- Patch #2: apply the new init writes to the merged r8156_init() and
   r8157_init().
 
-- Clear the FW u1u2 patch option (0xb9a6 BIT(0)) and enable the u3phy
-  patch backup (0xb9a2) for RTL8159 (VER_17) only.
+- Patch #3:
+  - The RTL8159 QFN68/QFN100 differences become cases of the version
+    switches in r8157_init(), and the QFN68-only u2phy backup restore
+    write falls through to the common u3phy backup write.
+  - Report the number of retries (i - 1) in the "Needed %d retries to
+    read package" warning.
+  - Update the commit message.
 
-- Clear RX_END_TRANSFER_EN (0xd406 BIT(11)) for RTL8157 (VER_16), too.
-  While it is set, incoming packets are buffered in the RX FIFO and
-  Bulk-in transfers are suspended. The bit is zero by default and
-  isn't used now. Clear it unconditionally for safety.
+- Patch #4:
+  - Share the exit-OOB and enter-OOB sequences of RTL8156, RTL8156B,
+    RTL8157 and RTL8159 through r8156_exit_oob() and r8156_enter_oob(),
+    as RTL8152B and RTL8153 do.
+  - Serve RTL8156 and RTL8156B (VER_10/11/12/13/15) with a single
+    rtl8156_enable() instead of adding rtl8156b_enable(). The
+    r8156_fc_parameter() call stays behind a version check, so it is
+    no longer dropped.
+  - Retitle and update the commit message.
 
-Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
----
- drivers/net/usb/r8152.c | 76 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 63 insertions(+), 13 deletions(-)
+- Patch #5: adapt to the shared r8156_exit_oob() and r8156_enter_oob().
+  Update the commit message.
 
-diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index aa07659a30544..b2c41dd04629e 100644
---- a/drivers/net/usb/r8152.c
-+++ b/drivers/net/usb/r8152.c
-@@ -78,6 +78,7 @@
- #define PLA_EEE_TXTWSYS_2P5G	0xe058
- #define PLA_EEEP_CR		0xe080
- #define PLA_MAC_PWR_CTRL	0xe0c0
-+#define PLA_RMT_WAKE		0xe0c8
- #define PLA_MAC_PWR_CTRL2	0xe0ca
- #define PLA_MAC_PWR_CTRL3	0xe0cc
- #define PLA_MAC_PWR_CTRL4	0xe0ce
-@@ -376,6 +377,9 @@
- #define MCU_CLK_RATIO_MASK	0x0f0f0f0f
- #define ALDPS_SPDWN_RATIO	0x0f87
- 
-+/* PLA_RMT_WAKE */
-+#define RMT_WAKE_EN		BIT(0)
-+
- /* PLA_MAC_PWR_CTRL2 */
- #define EEE_SPDWN_RATIO		0x8007
- #define MAC_CLK_SPDWN_EN	BIT(15)
-@@ -422,6 +426,7 @@
- 
- /* PLA_INDICATE_FALG */
- #define UPCOMING_RUNTIME_D3	BIT(0)
-+#define PREBOOT_OPTION		BIT(1)
- 
- /* PLA_MACDBG_PRE and PLA_MACDBG_POST */
- #define DEBUG_OE		BIT(0)
-@@ -547,6 +552,7 @@
- #define RX_AGG_DISABLE		0x0010
- #define RX_ZERO_EN		0x0080
- #define RX_DESC_16B		0x0400
-+#define RX_END_TRANSFER_EN	BIT(11)
- 
- /* USB_U2P3_CTRL */
- #define U2P3_ENABLE		0x0001
-@@ -8469,6 +8475,15 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 	set_bit(PHY_RESET, &tp->flags);
- }
- 
-+static void r8156b_u2phy_backup(struct r8152 *tp)
-+{
-+	ocp_write_word(tp, MCU_TYPE_USB, 0xd3ce, 0x181b);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d0, 0x616ccd99);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d4, 0x08fc8101);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d8, 0x159b1100);
-+	ocp_write_word(tp, MCU_TYPE_USB, 0xd3dc, 0x0a00);
-+}
-+
- static void r8156_init(struct r8152 *tp)
- {
- 	u16 data;
-@@ -8533,11 +8548,24 @@ static void r8156_init(struct r8152 *tp)
- 	/* U1/U2/L1 idle timer. 500 us */
- 	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
- 
-+	switch (tp->version) {
-+	case RTL_VER_13:
-+	case RTL_VER_15:
-+		r8156b_u2phy_backup(tp);
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	r8153b_power_cut_en(tp, false);
- 	r8156_ups_en(tp, false);
- 	r8153_queue_wake(tp, false);
- 	rtl_runtime_suspend_enable(tp, false);
- 
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, PREBOOT_OPTION);
-+
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_RMT_WAKE, RMT_WAKE_EN);
-+
- 	if (tp->udev->speed >= USB_SPEED_SUPER)
- 		r8153b_u1u2en(tp, true);
- 
-@@ -8647,6 +8675,10 @@ static void r8157_init(struct r8152 *tp)
- 
- 	r8157_u2p3en(tp, false);
- 
-+	/* Disable Interrupt Mitigation */
-+	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
-+			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
-+
- 	/* MSC timer = 0xfff * 8ms = 32760 ms */
- 	ocp_write_word(tp, MCU_TYPE_USB, USB_MSC_TIMER, 0x0fff);
- 
-@@ -8658,11 +8690,30 @@ static void r8157_init(struct r8152 *tp)
- 	r8153_queue_wake(tp, false);
- 	rtl_runtime_suspend_enable(tp, false);
- 
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, PREBOOT_OPTION);
-+
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_RMT_WAKE, RMT_WAKE_EN);
-+
-+	/* Clear Warm RST / Bus RST event flag */
-+	ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(11));
-+
-+	switch (tp->version) {
-+	case RTL_VER_17:
-+		/* Disable FW u1u2 patch option */
-+		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xb9a6, BIT(0));
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	if (tp->udev->speed >= USB_SPEED_SUPER)
- 		r8153b_u1u2en(tp, true);
- 
- 	usb_enable_lpm(tp->udev);
- 
-+	/* Disable Auto Speed up */
-+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_FW_CTRL, AUTO_SPEEDUP);
-+
- 	r8156_mac_clk_spd(tp, true);
- 
- 	if (rtl8152_get_speed(tp) & LINK_STATUS)
-@@ -8674,19 +8725,9 @@ static void r8157_init(struct r8152 *tp)
- 
- 	set_bit(GREEN_ETHERNET, &tp->flags);
- 
--	/* RX aggregation / 16 bytes RX descriptor
--	 * BIT(11) is specific to RTL8159, with unknown meaning
--	 */
--	switch (tp->version) {
--	case RTL_VER_17:
--		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
--				  RX_AGG_DISABLE | RX_DESC_16B | BIT(11));
--		break;
--	default:
--		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
--				  RX_AGG_DISABLE | RX_DESC_16B);
--		break;
--	}
-+	/* RX aggregation / 16 bytes RX descriptor / Bulk In End transfer */
-+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
-+			  RX_AGG_DISABLE | RX_DESC_16B | RX_END_TRANSFER_EN);
- 
- 	/* Disable Rx Zero Len */
- 	rtl_bmu_clr_bits(tp, 0x2300, BIT(3));
-@@ -8694,6 +8735,15 @@ static void r8157_init(struct r8152 *tp)
- 	/* TX descriptor Signature */
- 	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
- 
-+	switch (tp->version) {
-+	case RTL_VER_17:
-+		/* Enable u3phy patch backup */
-+		ocp_write_word(tp, MCU_TYPE_USB, 0xb9a2, 0x0448);
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	r8156_mdio_force_mode(tp);
- 	rtl_tally_reset(tp);
- 
+- Patch #7: r8156_exit_oob() now calls tp->rtl_ops.change_mtu() instead
+  of rtl8156_change_mtu(), so that rtl8157_up() gets
+  rtl8157_change_mtu(). Update the commit message.
+
+- Patch #9: apply rtl_fc_pause_pkt_en() in the merged r8156_init().
+  AUTO_SPEEDUP is still cleared there for RTL8156B only. Update the
+  commit message.
+
+- Patch #10: replace r8156_ups_en() with r8157_ups_en() in the merged
+  r8157_init() only. Update the commit message.
+
+v6:
+- Patch #1: make it a pure split of r8156_init() per chip, plus the
+  wait_autoload_done() helper, with no functional change. The new
+  init writes it used to carry move to patch #2. Also convert
+  r8152b_init() to wait_autoload_done().
+
+- Patch #2 (new): add the new init writes for RTL8156B/8157/8159,
+  taken out of patch #1.
+
+- Patch #3:
+  - Fix the "Needed %d retries" warning in __rtl_get_pkg_det() to
+    trigger only when a retry was actually needed (i != 1).
+  - Reword the commit message.
+
+- Patch #6:
+  - r8159_hw_phy_cfg() ends with rtl_eee_enable(tp, tp->eee_en) so
+    that the configured state is applied in both directions.
+  - Reword the commit message.
+
+- Patch #8:
+  - A TGPHY busy timeout no longer sets RTL8152_INACCESSIBLE.
+    wait_tgphy_cmd_ready() logs and returns the poll error, as the
+    ADV command channel does, and returns -ENODEV only if the device
+    is already marked inaccessible.
+  - Drop the RTL8152_INACCESSIBLE exceptions from the LAN_ON
+    WARN_ON_ONCE() checks in hw_phy_cfg, which are no longer needed.
+  - Narrow the commit message to what the patch does and list what is
+    left to a follow-up series: the remaining callers, the MII library
+    callbacks, and the recovery from a TGPHY timeout.
+
+- Patch #9:
+  - Explain the symptom, that RTL8157/RTL8159 could keep sending pause
+    frames indefinitely, and add Fixes tags for RTL8156, RTL8157 and
+    RTL8159.
+  - Keep the FC patch in r8156b_init() split from the AUTO_SPEEDUP
+    clearing, and call rtl_fc_pause_pkt_en() right before it.
+
+- Patch #10: note in the commit message that a backup-restore timeout
+  in r8157_ups_en() follows what r8159_init() does for the same wait
+  (mark the device inaccessible and log, without queuing a reset), and
+  that recovery is left to a follow-up series.
+
+v5:
+- Patch #1: in r8157_init()/r8159_init(), call
+  r8156b_wait_loading_flash() before wait_autoload_done(). Document
+  in the commit message that the "Bulk In End" bit is cleared in
+  r8157_init(), and drop the claim about the FC-timer block.
+
+- Patch #2: accept the package read only if the full word was returned,
+  warn when a retry was needed, and print an unknown package as
+  0x%04x. Say "firmware" instead of "PHY tuning" in the commit
+  message.
+
+- Patch #3: make it a pure split with no functional change. Its
+  register fixes move to the new patch #4.
+
+- Patch #4 (new): fix up and down register settings for
+  RTL8156/8156B/8157/8159.
+
+- Patch #5: document the new RTL8159 PHY tuning parameters in the
+  commit message.
+
+- Patch #6: add Fixes tags.
+
+- Patch #7:
+  - A TGPHY busy timeout now sets RTL8152_INACCESSIBLE and returns
+    -ENODEV.
+  - sram_write() returns the data-write result.
+  - The PHY firmware version checks, the BMCR reset poll,
+    rtl8152_set_speed(), the pause parameters and the PHY patch
+    handshake handle PHY access failures.
+  - SIOCGMIIREG returns 0 with val_out set on success, or the error.
+  - Commit message rewritten.
+
+- Patch #8: drop the "no link" case, since the caller checks the link.
+  An unknown speed now disarms the pause limit. Commit message
+  rewritten.
+
+- Patch #9: wait for the backup-restore flag with a timeout in
+  r8157_ups_en(). Rename USB_FW_USE_VER to USB_FW_USB_VER.
+
+v4:
+- Patch #1: make wait_autoload_done() bail out immediately on
+  RTL8152_INACCESSIBLE instead of waiting out the full 10 second
+  timeout.
+- Patch #6: propagate PHY access failures instead of ignoring them.
+  ocp_reg_read()/ocp_reg_write() and every helper built on top of them
+  (sram_read/write, sram2_read/write, the ocp_reg_*_bits and MDIO bit
+  helpers) now return int and stop silently operating on stale data
+  when a TGPHY access times out.
+
+v3:
+Rebase on top of latest net-next to resolve merge conflicts.
+
+v2:
+- For patch #1, use read_poll_timeout() to replace the manual
+  for-loop polling.
+- For patch #2 and #3, rewrite the commit message.
+
+Chih Kai Hsu (12):
+  r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+  r8152: add rtl8157_unload() for RTL8157 and RTL8159
+  r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
+  r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
+  r8152: split r8156_init by generation and factor out
+    wait_autoload_done
+  r8152: add new init writes for RTL8156/8156B/8157/8159
+  r8152: accept PLA and USB firmware blocks for RTL8157 and RTL8159
+  r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
+  r8152: split rtl8156_enable/up/down into per-generation functions
+  r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
+  r8152: add TGPHY register access for RTL8157 and RTL8159
+  r8152: enable UPS for RTL8157 and RTL8159 QFN68
+
+ drivers/net/usb/r8152.c | 1270 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 989 insertions(+), 281 deletions(-)
+
 -- 
 2.34.1
 
