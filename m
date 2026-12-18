@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579666;
-	b=wsoDRkQvWHh5wsSGFxh0iAsHXvJtmZy6sv43ftWk1uhT333VkOVYdaqc2BtVtZr/7FY3
-	 x7fUom7DazVoz8jAyh1hi7YcoCzxRsZ4kozp3QTw6Copxg3ejdDXTDqYN0rStyftpKous
-	 krHPAdAfq7N2n0QRu1BnM73eCqxSFTqigAdOGynoRsciqXnRTsVc1287/O7t1KDtRxjWo
-	 95fl5SvE5F6YwnnNrS/yMO2/fUczrf1DHKtdjKictSaQkM1Ijt2LnHFhfo/BKjDOCg2gh
-	 JMktXar4VyHUvojeyad4UqrkCcX0ZOtwNeYRr/xXlsV+SSf3CpKXe1eeoVAvLDCHUew==
+	t=1797580003;
+	b=lPPzIfdHSZXwSbZTI9s2yU71HNPCfI1QGEhJbQmo5Tg4O3XJBYFg48OK4HAzF7HTRTqa
+	 Zb26gjyqGYhIb5VGWdir0QmAdt9jJ4ii/hN1PfgoJ5IyQLwfsGNGOVnnqUof3br9lpSIW
+	 aSwKlusEHCpbF5jlty6V9vQ0oQJyv201LjSdYUJ5MTU/XMn4h81YRi/RqtSPk7+Emmf0i
+	 rXFkijTGcaZxAT8JIRO2SZGzTQtuTpF4/qzAwzmPjXB8lUPqPTu7WX4QbUXa4QHxB7VFI
+	 59GOzUpNlGlU28svWi+xK99LOyKexeS7lNa/iqlXf2tnY/Ut1VAc2wfV7Mb6MFJhlhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579666;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XDcJuwI3XlLuvsYb6L8TaLzKZQ8TrjfYS0K9FmKrSjU=;
-	b=yAWBLZbRxR6dwxmEOUBWizeGpUFYGQU1uXY7Abz1opI8fvKDxZwkab0QP9harEvr/M6B
-	 XCafjMATBuAQJimoXL5zUShuWQgFxsb+t0XLSfnt2yb3GpT3On0O52NUpw4h6U4fHUVIL
-	 PjWBTQzu+En6F9CoYogLsg2VpHVGUSkjDAn4Gdsk1aVb1LltntUUjZDFtXM+G7uZWGdVW
-	 Gz/Sy4Vr1hdFnvZ/XfM/OyTODzs7ApyuXRfmmOfznAkDjsbAQ67yEjcIgYNyJlzGJXPDr
-	 XW5MmwJ+v22du62YW9b7fAfV4j+26QmESKmThaOkieTcfXV7A8yYOOafV3NoDZPe0fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580003;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c7jxIrUkBaTIucdhSDE8NIlzQEs+P2ZJPTlr5w70Mp4=;
+	b=bDo2FTW68rYXx6impcu+Gq2CX/gKskhhnA9pQpl/uLCW1WHcU1AeGdb8TITBEeZeichB
+	 bx5egm9vlWot8NwvlhliM2eeAGlHeb2LT4UoKqEQCCy1Inw1UvzRVsTG7tLp5Q3Q4BLSW
+	 qmxYhjpKZxN6RNEVTf/aF6cVImuzS8MwQSnJ48wDamrs4gypFw0L2CKlyZVubZge4iPT3
+	 oS/BiAPHafBmqdE6M7xENGiR4+3PZfPJS1382jfYOP0m5BTphrhvBqHexCyAy88Ez8zYu
+	 N9Ca+SCPPWTPGwiaSy3uGsy+4xGQIaXtyVsCVxztt6rmjGk7AYx4xe2Pw5tW+jayidQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5x0Qw3x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMuYpuj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E68606A333
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 07:41:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B21C606A33E;
+	Fri, 18 Dec 2026 07:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5x0Qw3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5758B1F000D9;
-	Fri, 18 Dec 2026 07:41:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579666;
-	bh=XDcJuwI3XlLuvsYb6L8TaLzKZQ8TrjfYS0K9FmKrSjU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n5x0Qw3xM5F5+DerMYg1Lq9yxwdnLF+NJRYclqvvFIyETbiEEKqwkGSODjQqLjbzM
-	 uqC9A/RSWOntQN8IfLAD81HeA8tPewdW4jDHcvS1Jm/jpGyJ1sy20EvhzENkSWJ5Gk
-	 yKo4rtsV9wjM6PInkdnlYQvf1cV7nBDbzw9gX/BIRDD4YLrm7OUpw2eRWLlx0/KUPI
-	 Rvcj1RmvsFylyZet0KhyD2UgDfyPYQZNqk1R/wLKWCr3iHupHrWuStk263CrAZshLG
-	 9CM/lfk3uzqts80uUECgCv42qMaRjeIrnqh5IhTtnRidAFNpl7fWoW21UZjVZGt1cf
-	 hzHrlE2lxRCyA==
-Message-ID: <sashiko-outbox-276936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: chipidea: udc: avoid use-after-free in
- isr_tr_complete_low()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218072732.3477471-1-william@wkennington.com>
-References: <20261218072732.3477471-1-william@wkennington.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMuYpuj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8339F1F000DC;
+	Fri, 18 Dec 2026 07:46:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797580003;
+	bh=c7jxIrUkBaTIucdhSDE8NIlzQEs+P2ZJPTlr5w70Mp4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=tMuYpuj7w5F9tyopNeQnpw6hEVmCqR6470HFcdXoQnJW+RI2KyZBwnvslxhs11ETV
+	 ZVuIVJnFtNF8GIB6Vyh36h23RpTGsNhK7zFHvkUV8TSRbtoZc1P/MtiIL7jdSP0CIE
+	 H98MDEDJsBwODP9c78Rj5FXOMjgtMlZyiCzHvX9U=
+Date: Fri, 18 Dec 2026 08:38:48 +0100
+From: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>
+To: Keisuke Tsukuda <tkdkei@outlook.jp>
+Cc: Neill Kapron <nkapron@google.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Dan Scally <dan.scally@ideasonboard.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH] usb: gadget: uvc: handle SEND_RESPONSE from 32-bit tasks
+Message-ID: <2026121845-scoured-education-da15@gregkh>
+References: <20261215010028.65069-1-tkdkei@outlook.jp>
+ <2026121724-brought-edginess-0104@gregkh>
+ <20261218034002.33549-1-tkdkei@outlook.jp>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,34 +58,27 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:41:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218034002.33549-1-tkdkei@outlook.jp>
 
-> isr_tr_complete_low() walks hwep->qh.queue with list_for_each_entry_safe(=
-),
-> which caches the next request pointer (hwreqtemp) before releasing
-> hwep->lock around usb_gadget_giveback_request().
->=20
-> While hwep->lock is dropped, a concurrent ep_disable() (for example from
-> driver->disconnect() during gadget_unbind_driver(), which runs before
-> synchronize_irq()), ep_dequeue(), or the completion callback itself can
-> unlink and free hwreqtemp. Once hwep->lock is reacquired, the next
-> iteration dereferences the freed request in list_for_each_entry_safe() and
-> _hardware_dequeue().
->=20
-> Re-read the head of hwep->qh.queue on each iteration with
-> while (!list_empty(&hwep->qh.queue)) and list_first_entry(), matching
-> _ep_nuke(). Every completed request is unlinked via list_del_init() before
-> dropping hwep->lock, and incomplete or failed requests break out on a
-> negative _hardware_dequeue() return. Also reset hweptemp to hwep on each
-> iteration so a zero-length control request cannot reuse ep0in from a prior
-> iteration.
->=20
-> Fixes: 0e6ca1998e4c ("USB: gadget: Implement hardware queuing in ci13xxx_=
-udc")
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
+On Fri, Dec 18, 2026 at 03:40:05AM +0000, Keisuke Tsukuda wrote:
+> On Thu, Dec 17, 2026 at 03:49:24PM +0100, Greg Kroah-Hartman wrote:
+> > And as this has never worked before, why add it now?  What 32bit-only
+> > userspace code needs this?
+> 
+> It affects any UVC gadget application built for a 32-bit userland
+> running on a 64-bit kernel. 32-bit Raspberry Pi OS on BCM2711 devices,
+> including the CM4, uses that combination. From kernel 6.18, Raspberry
+> Pi no longer supports 32-bit kernel builds for those devices [1].
+> A 2019 commit in Android's Qualcomm kernel tree describes the same
+> uvc_gadget failure and fixes it in the V4L2 compat layer [2].
 
-Sashiko has reviewed this patch and found no issues.
+But that change is long gone from Android supported kernels, right?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218072732.3477=
-471-1-william@wkennington.com?part=3D1
+Again, why not just use 64bit userspace on these systems, what prevents
+that?
+
+thanks,
+
+greg k-h
