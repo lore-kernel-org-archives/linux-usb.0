@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592618;
-	b=3sOpQ+FkN8bbquSNbE8FuNTXXljNc6a0eIClmdP0xPZxgeecR0i7jf+JtjjrB8YlkePr
-	 gZJt+dazyDBC7HwcnxeFwq46baQwU8OfTaKmg7dk5azC8b91CMp+J8n574VMPf3WW7cAc
-	 pIPO+p6bFG4/VI8GCSUBl+mECEXLFOC8gGy+or7t/WUfouLS+JWz/Gvjrm3r4F1yyylEG
-	 Ec6gLmhkjDR+D6bkJ0lIBZkPRh3/Xz5NvGUTi6vFvzkzmfuN7ALL5hU2PvI/0qnPtd2cu
-	 ChoyeRR7/9+yBGBmoGgBrGiL6Tgz3G98GSE/jvFwYFxNa3zHHN49rvd9qcU8HMQf7cw==
+	t=1797592692;
+	b=ECVVtTJOwOCKJShnkcyGYNUQ3NdpNK7KW7LIy1Ou1ugrqWr+wnUre30hGaHd807TTm+E
+	 keJb8uyumJrVxiKwgrTzbJN27smVadj8DfWDrrCKFSwub/mbMIAC44GO1vi5yOAN7S++B
+	 v9HPa1t+wIQ2m28huc2sT0e3KGTmxP92DRo9B0yILzsOyQWr2MZQo8m9rcsLkpCYnRUJe
+	 LSUNSIHLR7DkOGB8VXRNYR64vxAl4H6nekyMfXvQBcHcir7igo3A40h89yd5rqHuWQD0j
+	 L/jxbUQUmj9a5dZ48cQhUWb98vhEyUZb5hdfS8mvp7mCgxA0Y635nYUNbP53amfxv9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592692;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IXyiJld6/sjqoxzkr6fThHKASX6Tyudk48Rob6ICfTg=;
-	b=Ys/Hj2vYH+4PX6r7cFT0MMhCc7P5BmMcxFTbwm3e2yNmJ5V39c6FXqIsVb1hdXIBRMro
-	 Q1C2M5OrhtzcL57xX2Aeh95mvRR3N8m0jdC2OswY43z8wTcqYWAdNQJdKg29I75yHBjLb
-	 nlp7X3/6yHJq/pEg/9nW+ilQ/vsJrTuhx3EOAQRXUeqOUL4PZea1tPZ0bECbQ/8b5wlu1
-	 um6KLr0Ba3e7DST2gsnoa/m1mAVsa1HceotCXx25PqLShtGbUT/5guGozAW/UN40Pw3Kb
-	 CtiQKgy48JpfzOz6QZHYKJb2Fv/c19CMKA6Lqez87icW4hg98o6MC+q2AyTgfI92lCg==
+	bh=91dDWVuTU2RmlQ1UboClFC1iAi3zEm1h38c6stHJOas=;
+	b=OieGy8nEtz7ANK8oNKCM/7NUVKYzY38Ag5ATOK+CKbfTxYzcwQiS/KIY2EYmkovJ9Sw0
+	 IV2TSOE6rXRwFKRP7wxJdECBZ2xqmpBZENt3jXpLtuqYfC0bytAHkHrfbIR/q6wv+hiix
+	 NUzV6svneGTZZ+x6Jtok/6fviSw/JGr14SWNf8IdWJ4Dz5L4M4+nJES6Orpi0AnABsZGP
+	 X2/rOaA1oJDSBZ3Z9iGCrX1GBM0hfvlv8TxTnXieutuC80ksk/0x45oJE1OXNJT+q8v+9
+	 XyIZ8ezq/ExnonwfYJuvG3OOuIcSdDtMWB4lBYfp8V1GzAr7cIe/9Pqsp0B+hPysCdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AM+UF7XP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzDAKYU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201A5606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBE0606A32F
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:18:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AM+UF7XP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B651F000D9;
-	Fri, 18 Dec 2026 11:16:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzDAKYU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583361F000E8;
+	Fri, 18 Dec 2026 11:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592617;
-	bh=IXyiJld6/sjqoxzkr6fThHKASX6Tyudk48Rob6ICfTg=;
+	s=k20260515; t=1797592692;
+	bh=91dDWVuTU2RmlQ1UboClFC1iAi3zEm1h38c6stHJOas=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AM+UF7XPi4PTxF4//uTwOxDzO9QfihInToHVYZqls2jTWy318po8dsvNVV+2fvG/p
-	 +4pygathVus/CGc+OuTG3QMdyBsmvGH83fVkV24aqlspBCpxcKGzRX4/h8Zxkex+0B
-	 8BVCl2gjVVsEjVhToAzVS6BeLCYPtl3VEsIEOlw4ANNLfNVAlOKA9K8Q13hk1IbhC7
-	 4YZgpc7Up2OvluapFUGZCgK7QxMGHF8H68V5hFq62x7FItsS7hIpnKvdIpBdGsXSGq
-	 72F27AU8i4ZSqlTgXOz016lxOJtmeewYmfur8FHVKk3wMqf684bJBqeFgjODvSFWhr
-	 2BsMiEgMtD1/A==
-Message-ID: <sashiko-outbox-277424@kernel.org>
+	b=IzDAKYU1k2reXnqLo6k2n0VCN5IMO8tY/DhoR+EF3t+vfB8wGMYMuWnr/Rx+QE4nU
+	 4gcAZV1ix3hJrPPCX9BjalEf+GEHs7THcpDUK1bD9KJvBf3rqVNxXXss8GDtwqx/cD
+	 51KUkoPzFzwpEQYLwlNRae5PT4TF/dzIy3hQbYcuE6Nq15w5de73+H3qT/XDk4gLw5
+	 C6E5yyBJCZFTQ9VOCFJnU3AuGmayNIoH+rzxYDvYwPXfEOl8weWN/8/perG1K9Fm40
+	 O2W/IDd1cHZ+SkzIsegqdR1v12Koob2oR9ZefWToDWJuIF6ep/cB3lH+pL9+1xRam1
+	 ewW5A4p7owAGQ==
+Message-ID: <sashiko-outbox-277426@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 09/14] usb: dwc2: keep legacy USB PHY suspend calls
- balanced
+Subject: Re: [PATCH v9 02/14] usb: dwc2: hcd: don't disable external vbus in
+ system suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-9-3569e5ea52a0@foss.st.com>
+In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-2-3569e5ea52a0@foss.st.com>
 References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
- <20261218-dwc2-low-power-fixes-stm32-v9-9-3569e5ea52a0@foss.st.com>
+ <20261218-dwc2-low-power-fixes-stm32-v9-2-3569e5ea52a0@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,122 +61,60 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:16:57 +0000
+Date: Fri, 18 Dec 2026 11:18:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: dwc2: unchecked uphy resume failure before shutdown
-  leaves state stale
-- [Medium] usb: dwc2: unsynchronized TOCTOU race on uphy_suspended
-  across IRQ and PM
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc2: hcd: vbus_supply enable refcount leak until patch
+  3
 --
 
-commit 21901a3d2db510bd03cff98601870316ad9d64b6
+commit d7a58b6996d6f6772369f91d903183edda729984
 Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-usb: dwc2: keep legacy USB PHY suspend calls balanced
+usb: dwc2: hcd: don't disable external vbus in system suspend
 
-This commit adds a dwc2_uphy_set_suspend() helper that tracks
-hsotg->uphy_suspended so only state transitions are forwarded to
-usb_phy_set_suspend().  It also resumes the legacy USB PHY before
-usb_phy_shutdown() in __dwc2_lowlevel_hw_disable().
+This commit removes the dwc2_vbus_supply_exit() call from _dwc2_hcd_suspend=
+()
+so external vbus is not disabled during system suspend.
 
-> diff --git a/drivers/usb/dwc2/core.c b/drivers/usb/dwc2/core.c
-> index 7b98c3e1338a8..c6eb1bd4aacf4 100644
-> --- a/drivers/usb/dwc2/core.c
-> +++ b/drivers/usb/dwc2/core.c
-> @@ -600,6 +600,23 @@ void dwc2_force_dr_mode(struct dwc2_hsotg *hsotg)
+> diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
+> index 2d1ae507f0cea..e01011c172753 100644
+> --- a/drivers/usb/dwc2/hcd.c
+> +++ b/drivers/usb/dwc2/hcd.c
+> @@ -4400,10 +4400,6 @@ static int _dwc2_hcd_suspend(struct usb_hcd *hcd)
+>  		goto skip_power_saving;
 >  	}
->  }
 > =20
-> +/**
-> + * dwc2_uphy_set_suspend() - Suspend or resume the legacy USB PHY
-> + * @hsotg: Programming view of the DWC_otg controller
-> + * @suspend: True to suspend the PHY, false to resume it
-> + *
-> + * Only forward state changes, as some PHY drivers don't track their sus=
-pend
-> + * state and would otherwise unbalance their clock and regulator referen=
-ces.
-> + */
-> +void dwc2_uphy_set_suspend(struct dwc2_hsotg *hsotg, bool suspend)
-> +{
-> +	if (IS_ERR_OR_NULL(hsotg->uphy) || hsotg->uphy_suspended =3D=3D suspend)
-> +		return;
-> +
-> +	if (!usb_phy_set_suspend(hsotg->uphy, suspend))
-> +		hsotg->uphy_suspended =3D suspend;
-> +}
-> +
->  /*
->   * dwc2_enable_acg - enable active clock gating feature
->   */
+> -	spin_unlock_irqrestore(&hsotg->lock, flags);
+> -	dwc2_vbus_supply_exit(hsotg);
+> -	spin_lock_irqsave(&hsotg->lock, flags);
+> -
+>  	/* Ask phy to be suspended */
+>  	if (!IS_ERR_OR_NULL(hsotg->uphy)) {
+>  		spin_unlock_irqrestore(&hsotg->lock, flags);
 
 [Severity: Medium]
-Can dwc2_uphy_set_suspend() race on hsotg->uphy_suspended between hardirq
-and process context?
+Does removing dwc2_vbus_supply_exit() here leak a regulator enable reference
+on hsotg->vbus_supply across suspend and resume?
 
-dwc2_handle_usb_suspend_intr() calls dwc2_uphy_set_suspend() in hardirq
-context under hsotg->lock, while _dwc2_hcd_suspend(), _dwc2_hcd_resume(),
-and __dwc2_lowlevel_hw_disable() call it with IRQs enabled and hsotg->lock
-not held.
+_dwc2_hcd_resume() still calls dwc2_vbus_supply_init() when resuming from
+partial power down or hibernation, and at this commit dwc2_vbus_supply_init=
+()
+calls regulator_enable() directly without tracking enable state.  Each such
+cycle increments regulator->enable_count without a matching disable.
 
-During dwc2_suspend() in device mode, when hsotg->lx_state is not DWC2_L0
-(for example DWC2_L1, where uphy_suspended is still false),
-dwc2_hsotg_suspend() returns early without disconnecting the gadget, and
-dwc2_suspend() calls enable_irq(dwc2->irq) before
-__dwc2_lowlevel_hw_disable():
+Once enable_count exceeds 1, single dwc2_vbus_supply_exit() calls on port
+power-off, peripheral role switch, or teardown can no longer turn off
+hsotg->vbus_supply, and unbinding the driver triggers a warning in
+_regulator_put().
 
-CPU0 (dwc2_suspend)               CPU1 (<hardirq>)
-                                  dwc2_handle_usb_suspend_intr()
-                                    dwc2_uphy_set_suspend(hsotg, true)
-                                      uphy_suspended =3D=3D false
-                                      usb_phy_set_suspend(uphy, true)
-__dwc2_lowlevel_hw_disable()
-  dwc2_uphy_set_suspend(..., false)
-    uphy_suspended =3D=3D false -> skip
-  usb_phy_shutdown(uphy)  <-- double-disables clock/regulator
-                                      uphy_suspended =3D true  <-- stale
-
-This double-disables the PHY clock and regulator and leaves
-hsotg->uphy_suspended stuck true across shutdown and the next
-usb_phy_init(), inverting future suspend/resume tracking.  The same race
-also exists in the window between dwc2_uphy_set_suspend(hsotg, false) and
-usb_phy_shutdown() in __dwc2_lowlevel_hw_disable().
-
-[ ... ]
-
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index 89777cd4c5468..41e65363bb851 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
-> @@ -180,6 +180,7 @@ static int __dwc2_lowlevel_hw_disable(struct dwc2_hso=
-tg *hsotg)
->  	int ret =3D 0;
-> =20
->  	if (hsotg->uphy) {
-> +		dwc2_uphy_set_suspend(hsotg, false);
->  		usb_phy_shutdown(hsotg->uphy);
->  	} else if (hsotg->plat && hsotg->plat->phy_exit) {
->  		ret =3D hsotg->plat->phy_exit(pdev, hsotg->plat->phy_type);
-
-[Severity: Medium]
-What happens here if usb_phy_set_suspend(hsotg->uphy, false) fails?
-
-dwc2_uphy_set_suspend() discards the error and leaves hsotg->uphy_suspended
-set to true.  If resuming a suspended PHY fails (for instance,
-nop_set_suspend() in drivers/usb/phy/phy-generic.c failing on
-regulator_enable()), __dwc2_lowlevel_hw_disable() still calls
-usb_phy_shutdown(hsotg->uphy), which calls regulator_disable() on the
-already-disabled regulator and underflows its enable count.
-
-On the next __dwc2_lowlevel_hw_enable(), usb_phy_init() re-activates the
-PHY without clearing hsotg->uphy_suspended, leaving the tracked state
-permanently inverted so later suspends are skipped and resumes leak clock
-and regulator references.  Should dwc2_uphy_set_suspend() propagate the
-error from usb_phy_set_suspend() and __dwc2_lowlevel_hw_enable() reset
-hsotg->uphy_suspended?
+Commit "usb: dwc2: hcd: fix possible successive vbus supply enables" later =
+in
+this series makes dwc2_vbus_supply_init() idempotent, so ordering it before
+this patch would avoid a bisection regression and keep a standalone stable
+backport self-contained.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dwc2-low-p=
-ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D9
+ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D2
