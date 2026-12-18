@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587379;
-	b=p36dpXvdprxO3iWF7lscEBlwYl2XMow1+NEa1N9kuHd+7MzneyVFn/FDz3/UUpUtklBu
-	 nbzb8m/NZpteEdLebEsUvUSo9RtLAE20UwZxRKbi/qR7bT0VIFX/nb35LILjuIvjd9I0v
-	 ewZqu8DxIfrp0hWT5m0rYQev16kHzr172tJZUvTnzw1bjsbX48accNSslxCgQJNgcXbfX
-	 cprq5enNcAZ2veneAa/4e/1vWYtK6eAWbvlu10TfF3oILNikiZKWYMlAW1puCXuqOliai
-	 XXJy/OfbeqSLO8Zk9IBLLRwOoECb9bqllKJdyryEW5vmJICYwxAh9lWWnmOwUBogIiw==
+	t=1797587412;
+	b=RDBFC+g+H2ps9vDKDCuNMzqnblZxV4F8lqm6aE2tER4Mk/WikudrtVgeSJjJCvtssR+r
+	 v4XvS6yIoVw+Gl3H0f0/S18AXAUGsXUi7GchkJb/74sXWxylLVDVrpnhuRUk+sibEDIj1
+	 s5dbQGx+iEDRaz6qGeope7sTqJTsDsEVWETpbgFuWNDp8q/8tmFPhkT5ZF2DqsO7guO/e
+	 bcQS5igins0wi+1L8R5JCHzGlFQQkRoUvqQPYxH+jeez0bfs4XrXq7aLCKdIcaQfthrh/
+	 /OfDfAUF4AaTU1I8gJ02mdq/qWlSMaDzXIk0AHf3kSu7MmoAKRPkGC11pCQGMbfgcgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NY374fqalU5CI3HAqq/4il7zL+R6GggHqz7PIEbQ5YI=;
-	b=Ed4HwrElkoANT+Db5Bl+0ots8MpRHvzP3e4k9HNafZj92sZFKrbUQJa17qQnPdQ8w76R
-	 4jdIa3IjteGPzPU0XWdZ7sQ4ml3AWOn6AaAkOOhONMzIvxZyQHtIshoWKNHaPhb45u/OY
-	 2NtV8YckUmCS6sflpyL69YbAUfZL+PPSHICQdjS+Nt0o1JU2Z2Z1MFNPmf7qtQ4mxVJTO
-	 aIAc99dpK/bJklO2Ql43CriUOKLdwbfRtSprdTeKm8ok9pM9Ssusw7Qr09i10a3Uwvy+/
-	 3wiPYFD0qlGDzvNFKXCHrjDDQO7dSLwabBtpqr57dmmtOQqtrw4JchcyeEjDERvGOkw==
+	bh=sDWMeE6ebB1bYtSXfx5uwmCEDn53fjNuysTIYJ2BsBU=;
+	b=Mzhh1K2UwH9SlC9Xx7PyvH3aMFXFRb/lKWzLsBiQEN5+muO4T+HxQ+7JrIYhH41x7bvh
+	 PxHVoWClWCiov3bmUyMYrJ99P+T1wnR2KU5fKPobBlKZVZT/A6lPRqoZVtZ72OcwMwxau
+	 J4LheeYGbidozWIUhtjneHd4Bw3krNcZSzHxNb7mUQDBBQTFwsCcKZpusGNHnSRWHao/Y
+	 3S3uFJ4a2r5oZoMLc49KtLsb1XsqXahJzCGe1DLc3X2qE37gYrqmA+NQlC+6HgLogKu+V
+	 OEj/1VN1QADLtWIqpI/vkxSEcjZDUO5UDvl2O/Sp3b2Dm6C5KO/Qbaw7cVpm1PfUbxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfOO4Qpn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtDxRxzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D01606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D85606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfOO4Qpn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB1A1F000D9;
-	Fri, 18 Dec 2026 09:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtDxRxzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802321F000D9;
+	Fri, 18 Dec 2026 09:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587379;
-	bh=NY374fqalU5CI3HAqq/4il7zL+R6GggHqz7PIEbQ5YI=;
+	s=k20260515; t=1797587412;
+	bh=sDWMeE6ebB1bYtSXfx5uwmCEDn53fjNuysTIYJ2BsBU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AfOO4Qpngerg5iVZmt3r1rX7yjECBnCiE5wgPOsb1M0Nqont8jsdIHzVyCyjOn0xp
-	 7wPU37GAHawi1dVzpCGR2KaRPlE5T3tZ7O7rkknKMA9zdpVXPuc/jmvFfB3mj1mONC
-	 uHywCXPmDMX+OLaNX0M7JMKFNooL4yTLzIDV8Urm9P/hYxtzUAKuXN6xm9v0aLklql
-	 5VH1wfc5sUTvEObjDsVVupcBtF+6IrAmXTVue9evYiwFlT0g7dmHxxZqZqIljNgpeA
-	 OXUMyAuWlvz66G8DI544NbMGYLaw6D2peSbZ63Z1No/2aM0235qa+1W2YhTLU4tpHY
-	 j5IERuQ6ooz5Q==
-Message-ID: <sashiko-outbox-277230@kernel.org>
+	b=BtDxRxzsZ5J14993yCAAHAptx6j+tGpBJhYvuuL0aIt+WNXbdpt3pyAb5GyLwr4UW
+	 N8QLWX3nlX0JQKqI+7FZLMG5JwEZyYpSZavBcD7JL7Kd54OO8UFzBW7oyR3wz/L1aT
+	 n5UlN0eBd4Ac1GGTQRbUidbGcA21utVBGHZCwRVDh5lEXI6ok0lLVRtd4M9+PLICSv
+	 u/aPKqy2MFFu5EFypwyNkMGmEoRZ+vcXGARmMZnYALO2LlNBey77Pl7mRpToaEPzO5
+	 kNunaL6Zbyb4YpjkE6ltseba7f9p8LrFLQTMk4F6OzD5VKv1LT0V9zI8TCvNnw4fEF
+	 WNY1hwqkJ8GTg==
+Message-ID: <sashiko-outbox-277232@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mt76 3/3] wifi: mt76: mt792x: reset the USB device when
- an MCU command gets -EPROTO
+Subject: Re: [PATCH mt76 2/3] wifi: mt76: mt792x: mark the bus hung after
+ -EPROTO on a vendor request
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bryam Vargas" <hexlabsecurity@proton.me>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-b4-disp-1d164c1d-v1-3-3e4a4e9c9e3a@proton.me>
+In-Reply-To: <20261218-b4-disp-1d164c1d-v1-2-3e4a4e9c9e3a@proton.me>
 References: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
- <20261218-b4-disp-1d164c1d-v1-3-3e4a4e9c9e3a@proton.me>
+ <20261218-b4-disp-1d164c1d-v1-2-3e4a4e9c9e3a@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,114 +61,67 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:49:38 +0000
+Date: Fri, 18 Dec 2026 09:50:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] wifi: mt76: mt792x: race on bus_hung and usb_reset_pending
-  double-resets USB
-- [Low] wifi: mt76: mt792xu_reset_on_bus_error() open-codes
-  mt792xu_bus_error()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mt76: mt792xu_dma_init() falsely succeeds on hung bus after
+  -EPROTO
 --
 
-commit fc4cc961e8c724da3d95b4bf64b613d795d6a53d
+commit 33fc6c2c058a4b0f38124330251b11e2a4be9f8f
 Author: Bryam Vargas <hexlabsecurity@proton.me>
 
-wifi: mt76: mt792x: reset the USB device when an MCU command gets -EPROTO
+wifi: mt76: mt792x: mark the bus hung after -EPROTO on a vendor request
 
-This commit marks the USB bus hung and queues a USB device reset when a
-bulk MCU command transfer fails with -EPROTO in mt7921u and mt7925u, and
-exports mt792xu_bus_error() for that purpose.
+This commit changes __mt76u_vendor_request() so that mt792x-usb devices
+treat -EPROTO as a hung bus and queue a USB reset instead of marking the
+device removed.
 
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt7921/usb.c
-> index eb1038925ee5e..d507b86ac0484 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-> @@ -59,6 +59,14 @@ mt7921u_mcu_send_message(struct mt76_dev *mdev, struct=
- sk_buff *skb,
->  			     1000, ep);
->  	dev_kfree_skb(skb);
+> diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wirel=
+ess/mediatek/mt76/usb.c
+> index 6e0c783f59c48..402fb28b43cce 100644
+> --- a/drivers/net/wireless/mediatek/mt76/usb.c
+> +++ b/drivers/net/wireless/mediatek/mt76/usb.c
+> @@ -36,6 +36,19 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 re=
+q, u8 req_type,
 > =20
-> +	/* No command times out on this error, so no chip reset starts, and
-> +	 * a chip reset would send its commands over this endpoint too. Ask for
-> +	 * a USB reset, but not again from a command that was in flight when
-> +	 * the bus was marked hung.
-> +	 */
-> +	if (ret =3D=3D -EPROTO && !atomic_read(&dev->mt76.bus_hung))
-> +		mt792xu_bus_error(dev, ret);
-> +
->  	return ret;
->  }
+>  		ret =3D usb_control_msg(udev, pipe, req, req_type, val,
+>  				      offset, buf, len, MT_VEND_REQ_TOUT_MS);
+> +		if (ret =3D=3D -EPROTO && dev->usb.ctrl_eproto &&
+> +		    dev->usb.ctrl_timeout) {
+> +			/* The device may still be attached. Stop the register
+> +			 * access and let the driver reset it, as after a
+> +			 * timeout.
+> +			 */
+> +			atomic_set(&dev->bus_hung, true);
+> +			dev_info(dev->dev,
+> +				 "vendor request req:%02x off:%04x: %d, marking bus hung\n",
+> +				 req, offset, ret);
+> +			dev->usb.ctrl_timeout(dev, ret);
+> +			return ret;
+> +		}
+>  		if (ret =3D=3D -ENODEV || ret =3D=3D -EPROTO) {
+>  			if (!test_and_set_bit(MT76_REMOVED, &dev->phy.state) &&
+>  			    ret =3D=3D -EPROTO)
 
 [Severity: Medium]
-Can this race with a concurrent vendor request in __mt76u_vendor_request()
-and trigger a second USB device reset?  mt7925u_mcu_send_message() has the
-same check.
+Can this cause mt792xu_dma_init() to falsely succeed during probe after an
+-EPROTO error?
 
-Bulk MCU commands run under dev->mcu.mutex while vendor requests run under
-dev->mt76.usb.usb_ctrl_mtx, so both can fail concurrently.  Once
-mt792xu_reset_work() clears dev->usb_reset_pending back to 0, an in-flight
-vendor request (or a preempted MCU command that already passed the
-bus_hung check) can queue dev->usb_reset_work a second time:
+Previously, -EPROTO set MT76_REMOVED and register reads kept returning ~0,
+so mt792xu_dma_rx_evt_ep4() timed out polling MT_WFDMA0_GLO_CFG_RX_DMA_BUSY
+for 0 and failed probe.  Now mt792xu_ctrl_timeout() switches to
+mt792xu_bus_hung_ops, whose .rr callback returns 0.
 
-CPU0                  CPU1                    kworker
-mt7921u_mcu_send_message()
-  mt76u_bulk_msg()    __mt76u_vendor_request()
-  -> -EPROTO            usb_control_msg() ...
-  !atomic_read(bus_hung)
-  mt792xu_bus_error()
-    queue_delayed_work()
-                                              mt792xu_reset_work()
-                                                usb_queue_reset_device()
-                                                usb_reset_pending =3D 0
-                                              __usb_queue_reset_device()
-                                                usb_reset_device()
-                        -> -EPROTO
-                        ctrl_timeout()
-                          mt792xu_bus_error()
-                            queue_delayed_work()  <-- queues 2nd reset
+Because neither mt792xu_dma_rx_evt_ep4() nor mt792xu_dma_init() checks
+dev->mt76.bus_hung, the poll succeeds immediately and mt7921u_probe() or
+mt7925u_probe() returns 0 on a hung or unplugged device, leaving
+usb_reset_work armed and queuing init_work with unconfigured DMA.
 
-While __usb_queue_reset_device() is running, usb_intf->reset_ws is no
-longer pending, so a second usb_queue_reset_device() re-schedules it.
-Because reset_ws is not cancelled on unbind, that second reset runs right
-after the first reset re-probes a healthy driver instance, disrupting
-Wi-Fi and any combo Bluetooth function without waiting for
-mt792xu_reset_wait.
-
-Leaving dev->usb_reset_pending set after usb_queue_reset_device() (or
-claiming the bus_hung transition with atomic_xchg() in
-mt792xu_bus_error()) would prevent the duplicate reset.
-
-[ ... ]
-
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt792x_usb.c
-> index 7997cd4655eeb..8361448e48f29 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-> @@ -272,13 +272,17 @@ static void mt792xu_set_bus_hung(struct mt792x_dev =
-*dev)
->  	WRITE_ONCE(dev->mt76.bus, &mt792xu_bus_hung_ops);
->  }
-> =20
-> -static void mt792xu_ctrl_timeout(struct mt76_dev *mdev, int err)
-> +void mt792xu_bus_error(struct mt792x_dev *dev, int err)
->  {
-> -	struct mt792x_dev *dev =3D container_of(mdev, struct mt792x_dev, mt76);
-> -
->  	mt792xu_set_bus_hung(dev);
->  	mt792xu_queue_usb_reset(dev, err);
->  }
-> +EXPORT_SYMBOL_GPL(mt792xu_bus_error);
-
-[Severity: Low]
-Should mt792xu_reset_on_bus_error() in the same file also call
-mt792xu_bus_error() instead of open-coding mt792xu_set_bus_hung() followed
-by mt792xu_queue_usb_reset()?  Routing all USB bus-error escalation
-through one helper avoids the two paths diverging if mt792xu_bus_error()
-changes later.
+Checking atomic_read(&dev->mt76.bus_hung) in mt792xu_dma_init() and
+returning -EIO would preserve the probe failure path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-disp-1d=
-164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=3D3
+164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=3D2
