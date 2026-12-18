@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592984;
-	b=dohlSnVC+aDYH8ZsVc1O7+CpPYY6JJygLQbw4/qZVh8V+ozueyDbMzW2G7xNFazxaefl
-	 mWpzGc1znhyt5H1sBNxYpm3RAoc0pT4hMo3sfNoaq/kTLbBX2UTEYMLd2GKdmWpeTUK3Y
-	 0I0btNkW9eEzPL84ivUldAnYt6ASky/I9M3BvFIIzPiRfW86/sc+SPlkS3Wi95CmYItel
-	 yKrsHAF1DT1mn8BOuLEUl1FXDESvUv01HOtuXUacYvFYX3lRcdPv0CohwoElVXREUDuc9
-	 CHcculii5MC0EuQ4zFk+OYdJpmEi64IOkcPa9JQdcwfw0LG5idPP/4KPJX55RbYNvsw==
+	t=1797593326;
+	b=ut6Mi8fszH5y5K4dzQdzFalrz/xvOKGC5uQ9PotOS2piWrujLlJw2DZjdA5cMPeJZBrN
+	 VPEMXWKewxerYXVTKINN7yL8wh+zSWaA2fr/I8QBkoa08qlr1ywbDpdawTq42Q9nfaBs/
+	 RS7wpPzINlB1VYwDI8DdjW82Ox+EEWUOdmGiiN9lSGT6fr/WhPV9Xq8JO5igYH8S4RjxR
+	 zuwzqVDcl5zyKJBf7MMDsVNfNpraVX3lTeY4+H/+dr0Pptyy434cCxU0GYMTk3XaflZBS
+	 d48TDExC7rxbbkrip5gbxWIKF7PS1OLezj+TJv+GuvpTo95i6r+h1rQff65XjRpDm3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592984;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=O5U6/gKVg8vPk6NjX4OHn31Wey70otrDqGaWVRE/OeE=;
-	b=WMaszI4ivIZFQjfOdvrLlPYXN5jjzgniUU/hjy9szyvSTWm//+GN+0PXKLYlJGmis75p
-	 i1phmrAF/D4npo1lk2Gg+uNLOajWXT7a8DwZf+TuzLqL2rljuGElkRH3mVUldep+qETfP
-	 pM3+uJjiiWzmTn8ZlOcHqX+HL6Oz80Fr9yicmblKWGrzn1wsOucNcgRZTUHofupzAXIUC
-	 UV8axasThPRKZ1DfXRMMl5yVkUaFEx+JPWWlfwhurMvXg0c0oLahhHgEvkqb346wFPELB
-	 ovjyVnFDfQlYmXIb1vD4YXWY8O55+r7rQriv8qyXOPG3QYAXTjdzInixGbXQBxbLYwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+	b=k/vF7MNDPSsoUgktV3o3dkdY4TnTWHdJRGHwXuO4SPsjKp4sfghSsOoAHhNzwB4AxrtE
+	 gHcaoNF84Ma7evaRoRRREMBkLmE7vs8qbztV9RrEkUt1CfFlOxcQGpeJiCNb4Kf2FUXmk
+	 XYmtgO/rRfeAbD/0LzOOJ2SKIVu2hr1R4LmRBjlFYeQWydymYl0UOF2HPDW3hwFVtFeGZ
+	 inqClDTc6tGyb8N2Qhet990WqTeae+EblD0Da/CslY043/4lv7iAz73aMupXBIEqjX1Cq
+	 aZxJsOiNMEEfjGEpIWbDjC/KTFM3f94rrxxRWSEaJjJrF6HtihJcfw1WVNZ9PgemoRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6HGDQpl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=lDuIAyQ3;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC2F606A683
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005AF606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 005AF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6HGDQpl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 104501F000DA;
-	Fri, 18 Dec 2026 11:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592984;
-	bh=O5U6/gKVg8vPk6NjX4OHn31Wey70otrDqGaWVRE/OeE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c6HGDQplB7tLhs6ydWCOloTeDM/GO6TOIpL+rpJ70nO45erNa4qrO+2W3pqrwmmpz
-	 UemdQMJjRKae+AG/VsWlqmwXi4RKe2MrlAMmabmr2urTmec23fCDUMhjG5uv8qTsia
-	 sGxZkUQ2t3q4tbkkqNHG1RGjkfzJoPeCp4urQhvrqy/Ry1kf+gmNDTQhHBapzIsPcP
-	 i/4Qx0Z4whFQAQ1UteMHsfc/45ed1pzEvgw2PN/PIIneeGAP1nZ/eXTv6V7xP6dcRG
-	 SHBn2dEl+zlEPalR5tjwLsfnOq1/iaFEYYrHCIFCLWyMTYfm2Dsl7zUfnxxWJywMWD
-	 UmJ9RVLklK3MQ==
-Message-ID: <sashiko-outbox-277436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 05/14] usb: dwc2: fix a possible interrupt storm on
- stm32mp1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-5-3569e5ea52a0@foss.st.com>
-References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
- <20261218-dwc2-low-power-fixes-stm32-v9-5-3569e5ea52a0@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=lDuIAyQ3
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so3348937eec.0
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 03:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797593325; x=1798198125; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+        b=lDuIAyQ3Vk3DPRCd3lsRmo2yy0t1a32+tW6upgidSYpTPbixP44t1BJqQVJipuIMuv
+         qy36z8QrsTiIs6uPHXEijr8zUXJP/+lvjkDh4FTXMlETrGPtJlPs1EfYcp9uPV3dnIYl
+         eF3vTiTcwlF3JVN1G71j+wez+XIJRTHYRVaS8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797593325; x=1798198125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+        b=ONCPMouBoxND7fwqKZcCUx7OOHeI8nnEYgImZJvatrMU5EZjhONtKuYw+yC6vuQsVV
+         jz/r3ElR0uZQyGBGB9J7XKf9SI6lXJ32vXgqUO+8ffrmRlsbweVwbzf09Z0mk+FNDVRg
+         Os/jRm1umPzoQWSlktL19mhGkffsdZ1LDBRwLFs0jpjdOY9ldZe63a8ZWMgv8yWUuB9r
+         lkYjDAKRniqw7XkvkMVqfppdPpWtJCNzJkv71IuBdL8eSDqoMlJROPnu36LhD5l7lApK
+         Y4+vVTWo9LG9GxpfQouhCbt8TkfS4cM4nA8/zGUDqE/J6Q8bwotAgurJVh7YG+OMgSDf
+         /+zQ==
+X-Gm-Message-State: AB4q+uGwqx6FAkDr0PN4ZT0h6lyAwqfqxFdmSNGVtmhFXXkgfyCyG5Yb
+	aLLlXz6R6Gfs4/y8d8IDiRBT6uwpYu+0CA0JSuLXUA29xe0k3nrK0iFN86gbtPjWFQ==
+X-Gm-Gg: AZFdTZeOJm+kRpQ7vTXjTH3uJEqLP6OjhxaC2DHMasEaVS/a7DkSwEfkKlv+x4eC3yv
+	xaB03qfJiYw1zhuuwaHjrg9qMuMJDFybQP42vVb49bKW1/5m+puiiCFNV7g9uNi9k27WBw6aKLl
+	E7QxhT49RdGKpLNtzHBDBi0rRfoOvyuiSyEL6fcH6JZtAAY88XQQ+mMZPV7zzZfzl3Ns3MVcLhw
+	skEs5qG65mIr+P4onNFC/ngf9yJ8AxmqACdRzkVQh82PT1JjV/jL86ayHLLYLJc9Wu6AfxlMYd1
+	ysmeevnsUxeLrynFdDVR+SwpxM5zHJk7pj36KGO51EhZYZJaXMT/4ugWwmX7ZzqnRtGGzPzsRTd
+	75cMZp+L9u6ft5ruYuQ3zEoa+MC6hAwnk8ktQ1S9SQRZbVJm5gu/W/ZnMTPL4X/On18KARticZr
+	rvpspBCGnJQhO5AQbvQFe5+p9wvfg+F6AZqpKS+M5GL6mYYD476soIZt0+CW2VIIt8qJ+fEkDIZ
+	0m40FpXa0P5OX7JUw7Nm04YyvwPv0kpQF7fdii3IbMxvA6ooHt0YVmIwtLukqF6aTH9pVgT+1Hf
+	VuNXJl7qmy5fcMe5kUfJEJM28Vx9iI0vxlGU9nggqOiCS6dmJsG+p75rF98c4p2mjKLVPq7bUZ7
+	8BiTnSnJ6haIBb5qCwC/GM7UQh8MjZStNnSOnhpsS3cU=
+X-Received: by 2002:a05:7300:a286:b0:387:4975:eb1a with SMTP id 5a478bee46e88-38a7266475dmr6622348eec.29.1797593325021;
+        Fri, 18 Dec 2026 03:28:45 -0800 (PST)
+Received: from localhost (224.57.158.34.bc.googleusercontent.com. [34.158.57.224])
+        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b7841d8409sm24393273c88.12.2026.12.18.03.28.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:28:44 -0800 (PST)
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Oliver Neukum <oneukum@suse.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shivakumarmar@chromium.org,
+	shivakumarmar@google.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/1] usb: core: sysfs: return -ERESTARTSYS when device lock is interrupted
+Date: Fri, 18 Dec 2026 11:28:38 +0000
+Message-ID: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,87 +96,156 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:23:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: dwc2: clock-gating wakeup races HCD IRQ with unlocked
-  dwc2_core_init()
---
+USB sysfs attribute callbacks that acquire the device lock via
+usb_lock_device_interruptible() or device_lock_interruptible()
+currently return -EINTR when interrupted.
 
-commit 42feb7b35716ed4ec59d6f6e76ccbe32877fc9cd
-Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+When a userspace process (such as usbguard-daemon) is blocked waiting
+for the device lock while another thread (such as hub_event()) holds
+it, entering suspend freezes userspace and interrupts
+mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
+restarting the syscall after resume, causing userspace to fail with
+EINTR instead of transparently retrying on thaw.
 
-usb: dwc2: fix a possible interrupt storm on stm32mp1
+Return -ERESTARTSYS so interrupted sysfs reads and writes can be
+restarted automatically on resume (or converted to -EINTR on syscall
+exit if an un-restarted user signal is pending).
 
-This commit sets HCD_FLAG_HW_ACCESSIBLE in dwc2_handle_wakeup_detected_intr=
-()
-when exiting partial power down or clock gating in host mode.
+Fixes: 7dd9cba5bb90 ("usb: sysfs: make locking interruptible")
+Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+---
+v1 -> v2:
+- Include all 13 -EINTR -> -ERESTARTSYS changes (v1 accidentally only
+  exported the follow-up macro backslash alignment commit).
+  
+ drivers/usb/core/sysfs.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-> diff --git a/drivers/usb/dwc2/core_intr.c b/drivers/usb/dwc2/core_intr.c
-> index 6af790acc1a2d..1381b2a6b1e82 100644
-> --- a/drivers/usb/dwc2/core_intr.c
-> +++ b/drivers/usb/dwc2/core_intr.c
-> @@ -463,18 +463,25 @@ static void dwc2_handle_wakeup_detected_intr(struct=
- dwc2_hsotg *hsotg)
->  		}
->  	} else {
->  		if (hsotg->lx_state =3D=3D DWC2_L2) {
-> +			struct usb_hcd *hcd =3D hsotg->priv;
-> +
->  			if (hsotg->in_ppd) {
->  				ret =3D dwc2_exit_partial_power_down(hsotg, 1,
->  								   true);
->  				if (ret)
->  					dev_err(hsotg->dev,
->  						"exit partial_power_down failed\n");
-> +				else if (hcd)
-> +					set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
->  			}
-> =20
->  			if (hsotg->params.power_down =3D=3D
->  			    DWC2_POWER_DOWN_PARAM_NONE && hsotg->bus_suspended &&
-> -			    !hsotg->params.no_clock_gating)
-> +			    !hsotg->params.no_clock_gating) {
->  				dwc2_host_exit_clock_gating(hsotg, 1);
-> +				if (hcd)
-> +					set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
-> +			}
+diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
+index d22dc78457d79..9afea42726fe0 100644
+--- a/drivers/usb/core/sysfs.c
++++ b/drivers/usb/core/sysfs.c
+@@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,				\
+ 	udev = to_usb_device(dev);					\
+ 	rc = usb_lock_device_interruptible(udev);			\
+ 	if (rc < 0)							\
+-		return -EINTR;						\
++		return -ERESTARTSYS;					\
+ 	actconfig = udev->actconfig;					\
+ 	if (actconfig)							\
+ 		rc = sysfs_emit(buf, format_string,			\
+@@ -59,7 +59,7 @@ static ssize_t bMaxPower_show(struct device *dev,
+ 	udev = to_usb_device(dev);
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	actconfig = udev->actconfig;
+ 	if (actconfig)
+ 		rc = sysfs_emit(buf, "%dmA\n", usb_get_max_power(udev, actconfig));
+@@ -78,7 +78,7 @@ static ssize_t configuration_show(struct device *dev,
+ 	udev = to_usb_device(dev);
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	actconfig = udev->actconfig;
+ 	if (actconfig && actconfig->string)
+ 		rc = sysfs_emit(buf, "%s\n", actconfig->string);
+@@ -101,7 +101,7 @@ static ssize_t bConfigurationValue_store(struct device *dev,
+ 		return -EINVAL;
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	value = usb_set_configuration(udev, config);
+ 	usb_unlock_device(udev);
+ 	return (value < 0) ? value : count;
+@@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,				\
+ 	udev = to_usb_device(dev);					\
+ 	retval = usb_lock_device_interruptible(udev);			\
+ 	if (retval < 0)							\
+-		return -EINTR;						\
++		return -ERESTARTSYS;					\
+ 	retval = sysfs_emit(buf, "%s\n", udev->name);			\
+ 	usb_unlock_device(udev);					\
+ 	return retval;							\
+@@ -280,7 +280,7 @@ static ssize_t avoid_reset_quirk_store(struct device *dev,
+ 		return -EINVAL;
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	if (val)
+ 		udev->quirks |= USB_QUIRK_RESET;
+ 	else
+@@ -335,7 +335,7 @@ static ssize_t persist_store(struct device *dev, struct device_attribute *attr,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	udev->persist_enabled = !!value;
+ 	usb_unlock_device(udev);
+ 	return count;
+@@ -461,7 +461,7 @@ static ssize_t level_store(struct device *dev, struct device_attribute *attr,
+ 
+ 	rv = usb_lock_device_interruptible(udev);
+ 	if (rv < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (len == sizeof on_string - 1 &&
+ 			strncmp(buf, on_string, len) == 0)
+@@ -503,7 +503,7 @@ static ssize_t usb2_hardware_lpm_store(struct device *dev,
+ 
+ 	ret = usb_lock_device_interruptible(udev);
+ 	if (ret < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	ret = kstrtobool(buf, &value);
+ 
+@@ -580,7 +580,7 @@ static ssize_t usb3_hardware_lpm_u1_show(struct device *dev,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (udev->usb3_lpm_u1_enabled)
+ 		p = "enabled";
+@@ -602,7 +602,7 @@ static ssize_t usb3_hardware_lpm_u2_show(struct device *dev,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (udev->usb3_lpm_u2_enabled)
+ 		p = "enabled";
+@@ -906,7 +906,7 @@ bos_descriptors_read(struct file *filp, struct kobject *kobj,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	bos = udev->bos;
+ 	if (bos) {
+ 		desc = bos->desc;
+@@ -1195,7 +1195,7 @@ static ssize_t supports_autosuspend_show(struct device *dev,
+ 
+ 	s = device_lock_interruptible(dev);
+ 	if (s < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	/* Devices will be autosuspended even when an interface isn't claimed */
+ 	s = (!dev->driver || to_usb_driver(dev->driver)->supports_autosuspend);
+ 	device_unlock(dev);
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
-[Severity: Medium]
-Can setting HCD_FLAG_HW_ACCESSIBLE here let usb_hcd_irq() ->
-dwc2_handle_hcd_intr() race with unlocked dwc2_core_init() in
-_dwc2_hcd_resume()?
-
-Unlike partial power down, dwc2_host_exit_clock_gating(hsotg, 1) leaves
-hsotg->lx_state at DWC2_L2 and hsotg->bus_suspended set until wkp_timer
-fires 71 ms later.
-
-If _dwc2_hcd_resume() runs in that window (for example after a disconnect
-during suspend), it drops hsotg->lock in the DWC2_POWER_DOWN_PARAM_NONE
-path without clearing HCD_FLAG_HW_ACCESSIBLE or disabling interrupts:
-
-CPU0                              CPU1
-----                              ----
-                                  <hardirq>
-                                  dwc2_handle_wakeup_detected_intr()
-                                    dwc2_host_exit_clock_gating(hsotg, 1)
-                                    set_bit(HCD_FLAG_HW_ACCESSIBLE, ...)
-_dwc2_hcd_resume()
-  spin_unlock_irqrestore(...)
-  dwc2_host_exit_clock_gating(hsotg, 0)
-  dwc2_core_init(hsotg, false)
-    dwc2_core_reset(hsotg, false)
-                                  <hardirq>
-                                  usb_hcd_irq()
-                                    dwc2_handle_hcd_intr() <-- races reset
-
-Previously HCD_FLAG_HW_ACCESSIBLE stayed clear until _dwc2_hcd_resume()
-re-acquired hsotg->lock after dwc2_core_init().  With the flag already set,
-dwc2_handle_hcd_intr() can access HPRT0, GINTSTS, and host channel registers
-during the unlocked port resume and core soft reset, risking corrupted stat=
-e.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dwc2-low-p=
-ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D5
