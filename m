@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592894;
-	b=zHJ5ufMpwUapiAGD3hugOXJND94tHRT2G23F7UKlem1DwxCrMcWkeOqzplPPJxDuvQ5a
-	 YHfZN6FHujUdWOCZfzuOUwghUwJUapGwjCiJG3RFjsx91bLnyH9uHbLw+TeqsKIk8aViq
-	 u3mYApjbPHg32awOFskisX0zQDSjrObRXQGPnBVH0wJmZfww5gJi+BjUuuxBN6l3OyX5G
-	 GUAlhm/mC/ExevJiTVRnEUUjL/VyLR+PSGnRq4xBnFprPlTEZDdZWkBZSeNtXTLrjZeDN
-	 BAqWcdbW2BvUBNLeRJ6m+Qk4JIlurR1AgHFG5v728FrfscXrGwT8Lt1VORneZUTTRbg==
+	t=1797592984;
+	b=dohlSnVC+aDYH8ZsVc1O7+CpPYY6JJygLQbw4/qZVh8V+ozueyDbMzW2G7xNFazxaefl
+	 mWpzGc1znhyt5H1sBNxYpm3RAoc0pT4hMo3sfNoaq/kTLbBX2UTEYMLd2GKdmWpeTUK3Y
+	 0I0btNkW9eEzPL84ivUldAnYt6ASky/I9M3BvFIIzPiRfW86/sc+SPlkS3Wi95CmYItel
+	 yKrsHAF1DT1mn8BOuLEUl1FXDESvUv01HOtuXUacYvFYX3lRcdPv0CohwoElVXREUDuc9
+	 CHcculii5MC0EuQ4zFk+OYdJpmEi64IOkcPa9JQdcwfw0LG5idPP/4KPJX55RbYNvsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592984;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sIoGWNeAnEKfXVCc/iC95tM3WlFyoo3jXTvEYPiOPDg=;
-	b=FsY6Por99CzXNjxVPY+PujYU3ipq+qiL0AZLnqOkvbv3QbhDjW2PM0ETscaFjoun5NNw
-	 Xb75WrRT9xpGr0q/nUJZ208ATULKpzv4zKMLUgXe0fJ0GBWdScai7Ugioz6YuBswKPc5R
-	 O96IgqTqSdU6VlaAGUQbM9t14LGwannHr0slDe2UaLM5IOybmAZ3DxNGex0VHFd1QpGMm
-	 CSCsxPX7hUF9zagQUe0rQfY9kFh2nvYFnyGybo4GtiDyAcEyg9q7G0FPgAQkiHhUXv0m9
-	 A+d4JgJiDCknMlDzMzsvQfmAKbmpGgvCdKC2+m+r+V2iiF7KKOh/L0QsNPyihUeT2PQ==
+	bh=O5U6/gKVg8vPk6NjX4OHn31Wey70otrDqGaWVRE/OeE=;
+	b=WMaszI4ivIZFQjfOdvrLlPYXN5jjzgniUU/hjy9szyvSTWm//+GN+0PXKLYlJGmis75p
+	 i1phmrAF/D4npo1lk2Gg+uNLOajWXT7a8DwZf+TuzLqL2rljuGElkRH3mVUldep+qETfP
+	 pM3+uJjiiWzmTn8ZlOcHqX+HL6Oz80Fr9yicmblKWGrzn1wsOucNcgRZTUHofupzAXIUC
+	 UV8axasThPRKZ1DfXRMMl5yVkUaFEx+JPWWlfwhurMvXg0c0oLahhHgEvkqb346wFPELB
+	 ovjyVnFDfQlYmXIb1vD4YXWY8O55+r7rQriv8qyXOPG3QYAXTjdzInixGbXQBxbLYwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+3YIp99;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6HGDQpl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579E6606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC2F606A683
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+3YIp99
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5E81F000D9;
-	Fri, 18 Dec 2026 11:21:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6HGDQpl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 104501F000DA;
+	Fri, 18 Dec 2026 11:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592894;
-	bh=sIoGWNeAnEKfXVCc/iC95tM3WlFyoo3jXTvEYPiOPDg=;
+	s=k20260515; t=1797592984;
+	bh=O5U6/gKVg8vPk6NjX4OHn31Wey70otrDqGaWVRE/OeE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A+3YIp9947Z+tTEP59fy7VvIzOwHmRUSiB1DqTrs+jTLVBR9mESzsKGYc7eU42LL/
-	 yXTvG0rTH5EbDhoey4aEVL36wqU+oCu6wtxms8J+DxjJI/a87dAOLilAISFQhZ92Kk
-	 T4bJWuDLU8pIGYUrYSopXzPbdM/TAByIRdpE3+TSZayjhCkJ1895xrnZ5sk7LB/w6v
-	 gSX2bMZCCejs43e/HIVDNbP7iJFoSPqPF9/s3mjJrlG1jRneloVazUaKDzQp/Q5wW7
-	 xPo2pK+EomOTYPcV7ATT5zz+OLSxA4Jb83Z37hZXRniVwy2qcQWU6ojbf0lOqxwjW8
-	 pAxPOELpsiYoQ==
-Message-ID: <sashiko-outbox-277431@kernel.org>
+	b=c6HGDQplB7tLhs6ydWCOloTeDM/GO6TOIpL+rpJ70nO45erNa4qrO+2W3pqrwmmpz
+	 UemdQMJjRKae+AG/VsWlqmwXi4RKe2MrlAMmabmr2urTmec23fCDUMhjG5uv8qTsia
+	 sGxZkUQ2t3q4tbkkqNHG1RGjkfzJoPeCp4urQhvrqy/Ry1kf+gmNDTQhHBapzIsPcP
+	 i/4Qx0Z4whFQAQ1UteMHsfc/45ed1pzEvgw2PN/PIIneeGAP1nZ/eXTv6V7xP6dcRG
+	 SHBn2dEl+zlEPalR5tjwLsfnOq1/iaFEYYrHCIFCLWyMTYfm2Dsl7zUfnxxWJywMWD
+	 UmJ9RVLklK3MQ==
+Message-ID: <sashiko-outbox-277436@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 08/14] usb: dwc2: fix resume with retained internal
- power-down
+Subject: Re: [PATCH v9 05/14] usb: dwc2: fix a possible interrupt storm on
+ stm32mp1
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-8-3569e5ea52a0@foss.st.com>
+In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-5-3569e5ea52a0@foss.st.com>
 References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
- <20261218-dwc2-low-power-fixes-stm32-v9-8-3569e5ea52a0@foss.st.com>
+ <20261218-dwc2-low-power-fixes-stm32-v9-5-3569e5ea52a0@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,242 +61,87 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:21:33 +0000
+Date: Fri, 18 Dec 2026 11:23:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: dwc2: dwc2_resume() enables clocks/PHY before
-  disable_irq()
-- [Medium] usb: dwc2: dwc2_suspend() re-enables IRQ before suspend
-  finishes
-- [Medium] usb: dwc2: dwc2_suspend()/resume() lack hsotg->lock and
-  wq_otg sync
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc2: clock-gating wakeup races HCD IRQ with unlocked
+  dwc2_core_init()
 --
 
-commit c8dafffb244e83a3ae00188bf11388b228882457
+commit 42feb7b35716ed4ec59d6f6e76ccbe32877fc9cd
 Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-usb: dwc2: fix resume with retained internal power-down
+usb: dwc2: fix a possible interrupt storm on stm32mp1
 
-This commit adds dwc2_in_power_down() and disables dwc2->irq around the
-power-down checks in dwc2_suspend() and dwc2_resume() so retained
-hibernation or partial power-down is left to the normal USB resume paths.
+This commit sets HCD_FLAG_HW_ACCESSIBLE in dwc2_handle_wakeup_detected_intr=
+()
+when exiting partial power down or clock gating in host mode.
 
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index c2c32815c24ea..89777cd4c5468 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
-
-[ ... ]
-
-> @@ -91,6 +92,18 @@ static int dwc2_get_dr_mode(struct dwc2_hsotg *hsotg)
->  	return 0;
->  }
-> =20
-> +static bool dwc2_in_power_down(struct dwc2_hsotg *hsotg)
-> +{
-> +	if (hsotg->hibernated &&
-> +	    (dwc2_readl(hsotg, GPWRDN) &
-> +	     (GPWRDN_PWRDNSWTCH | GPWRDN_PWRDNCLMP)))
-> +		return true;
+> diff --git a/drivers/usb/dwc2/core_intr.c b/drivers/usb/dwc2/core_intr.c
+> index 6af790acc1a2d..1381b2a6b1e82 100644
+> --- a/drivers/usb/dwc2/core_intr.c
+> +++ b/drivers/usb/dwc2/core_intr.c
+> @@ -463,18 +463,25 @@ static void dwc2_handle_wakeup_detected_intr(struct=
+ dwc2_hsotg *hsotg)
+>  		}
+>  	} else {
+>  		if (hsotg->lx_state =3D=3D DWC2_L2) {
+> +			struct usb_hcd *hcd =3D hsotg->priv;
 > +
-> +	return hsotg->in_ppd &&
-> +	       (dwc2_readl(hsotg, PCGCTL) &
-> +		(PCGCTL_RSTPDWNMODULE | PCGCTL_PWRCLMP));
-> +}
+>  			if (hsotg->in_ppd) {
+>  				ret =3D dwc2_exit_partial_power_down(hsotg, 1,
+>  								   true);
+>  				if (ret)
+>  					dev_err(hsotg->dev,
+>  						"exit partial_power_down failed\n");
+> +				else if (hcd)
+> +					set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
+>  			}
+> =20
+>  			if (hsotg->params.power_down =3D=3D
+>  			    DWC2_POWER_DOWN_PARAM_NONE && hsotg->bus_suspended &&
+> -			    !hsotg->params.no_clock_gating)
+> +			    !hsotg->params.no_clock_gating) {
+>  				dwc2_host_exit_clock_gating(hsotg, 1);
+> +				if (hcd)
+> +					set_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
+> +			}
 
 [Severity: Medium]
-Can non-IRQ contexts race with dwc2_in_power_down() because
-dwc2_suspend() and dwc2_resume() only call disable_irq(dwc2->irq) without
-taking hsotg->lock or flushing hsotg->wq_otg?
+Can setting HCD_FLAG_HW_ACCESSIBLE here let usb_hcd_irq() ->
+dwc2_handle_hcd_intr() race with unlocked dwc2_core_init() in
+_dwc2_hcd_resume()?
 
-hsotg->wq_otg is allocated without WQ_FREEZABLE, so
-dwc2_conn_id_status_change() can still run during system suspend and
-resume while holding only hsotg->lock:
+Unlike partial power down, dwc2_host_exit_clock_gating(hsotg, 1) leaves
+hsotg->lx_state at DWC2_L2 and hsotg->bus_suspended set until wkp_timer
+fires 71 ms later.
 
-CPU0 (dwc2_resume)                CPU1 (wq_otg)
-disable_irq(dwc2->irq)
-                                  dwc2_conn_id_status_change()
-                                    dwc2_port_resume()
-                                      spin_lock_irqsave(&hsotg->lock)
-dwc2_in_power_down()
-  reads hibernated / GPWRDN  <-- data race on bitfield & registers
-                                      dwc2_exit_hibernation()
-                                      spin_unlock_irqrestore(&hsotg->lock)
+If _dwc2_hcd_resume() runs in that window (for example after a disconnect
+during suspend), it drops hsotg->lock in the DWC2_POWER_DOWN_PARAM_NONE
+path without clearing HCD_FLAG_HW_ACCESSIBLE or disabling interrupts:
 
-dwc2_hsotg_vbus_session() can likewise exit partial power-down under
-hsotg->lock from non-IRQ context.  This creates a data race on the
-hibernated/in_ppd bitfield word and can misclassify power-down state or
-race with register recovery and clock/PHY teardown.
+CPU0                              CPU1
+----                              ----
+                                  <hardirq>
+                                  dwc2_handle_wakeup_detected_intr()
+                                    dwc2_host_exit_clock_gating(hsotg, 1)
+                                    set_bit(HCD_FLAG_HW_ACCESSIBLE, ...)
+_dwc2_hcd_resume()
+  spin_unlock_irqrestore(...)
+  dwc2_host_exit_clock_gating(hsotg, 0)
+  dwc2_core_init(hsotg, false)
+    dwc2_core_reset(hsotg, false)
+                                  <hardirq>
+                                  usb_hcd_irq()
+                                    dwc2_handle_hcd_intr() <-- races reset
 
-Later commit "usb: dwc2: fix recovery after PM domain off" adds
-role_sw_lock in dwc2_resume() and removes
-dwc2_restore_critical_registers(), but still does not protect
-dwc2_in_power_down() with hsotg->lock or flush hsotg->wq_otg.
-
-[ ... ]
-
-> @@ -651,17 +664,33 @@ static int dwc2_driver_probe(struct platform_device=
- *dev)
->  static int __maybe_unused dwc2_suspend(struct device *dev)
->  {
->  	struct dwc2_hsotg *dwc2 =3D dev_get_drvdata(dev);
-> -	bool is_device_mode;
-> +	bool is_device_mode, power_down;
->  	int ret =3D 0;
-> =20
->  	if (!dwc2->ll_hw_enabled)
->  		return 0;
-> =20
-> -	is_device_mode =3D dwc2_is_device_mode(dwc2);
-> +	/*
-> +	 * Keep IRQ-driven power-down transitions out of the checks below.
-> +	 * Re-enable the IRQ before the clocks are turned off, so a pending
-> +	 * interrupt can still be handled.
-> +	 */
-> +	disable_irq(dwc2->irq);
-> +
-> +	power_down =3D dwc2_in_power_down(dwc2);
-> +	if (power_down)
-> +		/* GINTSTS is not reliable in hibernation, use the saved mode. */
-> +		is_device_mode =3D !(dwc2->gr_backup.gintsts & GINTSTS_CURMODE_HOST);
-> +	else
-> +		is_device_mode =3D dwc2_is_device_mode(dwc2);
->  	if (is_device_mode)
->  		dwc2_hsotg_suspend(dwc2);
-> =20
-> -	dwc2_drd_suspend(dwc2);
-> +	/* dwc2_resume() skips dwc2_drd_resume() in retained power-down. */
-> +	if (!power_down)
-> +		dwc2_drd_suspend(dwc2);
-> +
-> +	enable_irq(dwc2->irq);
-> =20
->  	if (dwc2->params.activate_stm_id_vb_detection) {
->  		unsigned long flags;
-> @@ -694,13 +723,16 @@ static int __maybe_unused dwc2_suspend(struct devic=
-e *dev)
->  		regulator_disable(dwc2->usb33d);
->  	}
-> =20
-> -	if (is_device_mode)
-> -		ret =3D dwc2_gadget_backup_critical_registers(dwc2);
-> -	else
-> -		ret =3D dwc2_host_backup_critical_registers(dwc2);
-> +	/* Keep the backup taken when entering power-down. */
-> +	if (!power_down) {
-> +		if (is_device_mode)
-> +			ret =3D dwc2_gadget_backup_critical_registers(dwc2);
-> +		else
-> +			ret =3D dwc2_host_backup_critical_registers(dwc2);
-> =20
-> -	if (ret)
-> -		return ret;
-> +		if (ret)
-> +			return ret;
-> +	}
-> =20
->  	if (dwc2->ll_hw_enabled &&
->  	    (is_device_mode || dwc2_host_can_poweroff_phy(dwc2))) {
-
-[Severity: Medium]
-Can an IRQ firing right after enable_irq(dwc2->irq) invalidate the cached
-power_down state before dwc2_suspend() finishes?
-
-If power_down was true, dwc2_hsotg_suspend() returns early and
-dwc2_drd_suspend() is skipped.  A pending wakeup IRQ can then exit
-power-down before suspend completes:
-
-dwc2_suspend()
-  disable_irq(dwc2->irq)
-  power_down =3D true;           /* skips dwc2_drd_suspend() */
-  enable_irq(dwc2->irq)
-  <hardirq>
-    dwc2_exit_hibernation()    /* clears gr_backup.valid, sets DWC2_L0 */
-  if (!power_down)             <-- stale: skips register backup
-  __dwc2_lowlevel_hw_disable() <-- clocks/PHY off while active in DWC2_L0
-
-If the PM domain then powers off, dwc2_restore_critical_registers() fails
-with -EINVAL because gr_backup.valid was cleared, and clocks/PHY are
-turned off while the gadget is active in DWC2_L0.
-
-In the opposite direction, if power_down was false in DWC2_L1, a pending
-GINTSTS_USBSUSP IRQ can enter power-down after enable_irq(), causing
-dwc2_suspend() to overwrite the power-down backup and leaving
-GINTSTS_CONIDSTSCHNG masked when dwc2_resume() returns early.
-
-Later commit "usb: dwc2: fix recovery after PM domain off" removes the
-register backup block here, but enable_irq(dwc2->irq) still runs before
-__dwc2_lowlevel_hw_disable(), leaving the unpaired suspend and
-active-DWC2_L0 power-off race.
-
-[ ... ]
-
-> @@ -744,17 +776,31 @@ static int __maybe_unused dwc2_resume(struct device=
- *dev)
->  	}
->  	dwc2->phy_off_for_suspend =3D false;
-> =20
-> +	/*
-> +	 * Keep IRQ-driven power-down transitions out of the checks below.
-> +	 * Re-enable the IRQ once the register state is recovered, so pending
-> +	 * interrupts (e.g. a role change) are handled before resuming.
-> +	 */
-> +	disable_irq(dwc2->irq);
-> +
-> +	/* Leave retained power-down state to the normal USB resume paths. */
-> +	if (dwc2_in_power_down(dwc2)) {
-> +		enable_irq(dwc2->irq);
-> +		return 0;
-> +	}
-> +
->  	/*
->  	 * During suspend it's possible that the power domain for the
->  	 * DWC2 controller is disabled and all register values get lost.
->  	 * In case the GUSBCFG register is not initialized, it's clear the
->  	 * registers must be restored.
->  	 */
-> -	if (!(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK)) {
-> +	if (!(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK))
->  		ret =3D dwc2_restore_critical_registers(dwc2);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +
-> +	enable_irq(dwc2->irq);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Does calling __dwc2_lowlevel_hw_enable() before disable_irq(dwc2->irq)
-let a wakeup IRQ exit power-down before dwc2_in_power_down() runs?
-
-resume_device_irqs() has already re-enabled dwc2->irq before
-dwc2_resume() runs.  Once clocks and PHY are turned back on, a pending
-wakeup interrupt can exit power-down and resume the gadget before
-disable_irq() is reached:
-
-dwc2_resume()
-  __dwc2_lowlevel_hw_enable()
-  <hardirq>
-    dwc2_handle_wakeup_detected_intr()
-      dwc2_exit_partial_power_down() /* in_ppd =3D 0, lx_state =3D DWC2_L0 =
-*/
-      call_gadget(hsotg, resume)
-  disable_irq(dwc2->irq)
-  dwc2_in_power_down()               /* false: skips early return */
-  ...
-  dwc2_hsotg_resume()                <-- reinitializes active gadget
-
-Because lx_state is now DWC2_L0 instead of DWC2_L2, dwc2_hsotg_resume()
-no longer returns early and tears down the already-resumed gadget session
-via dwc2_hsotg_core_init_disconnected().  If the power domain was off
-during suspend, IRQs can also run against unrecovered registers before
-dwc2_restore_critical_registers() executes.
-
-Calling disable_irq(dwc2->irq) before __dwc2_lowlevel_hw_enable() would
-close this window.
+Previously HCD_FLAG_HW_ACCESSIBLE stayed clear until _dwc2_hcd_resume()
+re-acquired hsotg->lock after dwc2_core_init().  With the flag already set,
+dwc2_handle_hcd_intr() can access HPRT0, GINTSTS, and host channel registers
+during the unlocked port resume and core soft reset, risking corrupted stat=
+e.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dwc2-low-p=
-ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D8
+ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D5
