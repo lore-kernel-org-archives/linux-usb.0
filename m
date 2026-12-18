@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566328;
-	b=sledY4VA8wG2z2RqOoaRDmjnshllkkqORRkgwrqbI3xesvjiPyCMcNkK+Y91Cs7AN4QU
-	 jzGsuCEdriTkJ8QEE+/soFnyf3Wjk44Z47NU7LC5mYKcxDZTpCsi9EoclBlxcr6xnTRZF
-	 lH+sFcwePs7ELTEqi6/99QMZikXCf9t8Ck3+xu6ACEmGB4vU3Y7OIgbUQ3nT2tn89n8pC
-	 qrydwI/uhGNZB0aDAjGsmotjdbpUMjv8hiTwBjGUak0Mw28qrPdyg+fevPPa1ONEEtrZd
-	 V+E5Oy69zV93FtFT9WGfnNlEHYx/DfiYv7jxZNJ4Toh9yFYJ1xb0EfgAAvVg44jlkiQ==
+	t=1797567160;
+	b=F6Ds3ecFD8pZyA9f1LzjgQrZyCrnGFnM15dpAJFa7eEhmp37WPEx2vaiAlDIcq+YLuVm
+	 dLTgeWXAxN/srX07EV1S7plFBI6F9KftOkXjIzwnbBvZ+5DDdG9pTTExYojvW05E2gnwa
+	 fkQOULwMGVONNxFqQa7tGzTrf7anIREOmnezorYCYSMNxNk0XKtD0OPOALK0lkppkPSYQ
+	 lCCMLmai1ihWpwcnvk9uRyyLPoR/pcd1gi8LNAuB61WIhKflqAErezzMbtIq5dOpVYue9
+	 siSQ365iaZGXy0+H1GuR23TZIgQF4041e72lY+67tpJhjJufi1EmpD7fkKA0TJQ5GCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
-	b=oZ7l3qnGuTbHvPKXxlihm2VlobxGl4QSUEwE28WNAhhRc8AwwlGZdmCYChf3PjXRXCZe
-	 YOmvvXqUut1P4e7RcHQnNq6/IHM+fIJon6wCarbaCMSP9wE0LCgu0tyFoB5p+ztP0pmct
-	 qNR3wHk2Vy/+36HPJeHeLVnCFzBnoRFxDcg8VtRUkfH9xyG2+MTmYPezjZu1BvLVsazKg
-	 9ORnZKBT5X2vrAVjSJcqDf6Ts/JbZzyW9ZGuN17Aht6IE0tES/X+HC1SID51wTdKTlmrz
-	 E7ivhx5d26ta1kNdsMSApADIIt3siiCPtdLa/7eF4Neak63uKCf2Gs4tMqrftlRZ9Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797567160;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pf5P4fnl2FYiTPEYKdBbANz8Bbb7SsrH6tzb+zFUM08=;
+	b=fGlSeCNqTmUTZ6U8YUtPOYqABuZ/zQn/iiLGYUEtoW/mWCbtMjBqw+2W4E/NjF2n0N8Y
+	 Q68rDeOywTr6s7MKwxyKRHy4ME0xpINpF+euhlX1u6vuarnRcW+jjWsw+9IrnazAbTDpZ
+	 v6HI0S7bO5NXorUzfhdIy6vnT1vDBVd4QY85G4rznaiqb3UgoMlbDlAdPzMdg6viFDQs+
+	 UTMen8OueOBJtSfu9vffvxEC3odypzEki0TLno1DQKQ2Zcr0LS/pBWhVIbxBeyqb49tar
+	 R0hFqX69ppb9Pr+lBU8r81x2hzqAYg2qR1KK6B0bWPjQj7xP8muLrQvKDt1Vb3oj+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLDr9VDq;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoDgoHT+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A2606A31D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 03:58:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92132606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 04:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLDr9VDq
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so3787453eec.0
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 19:58:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797566326; x=1798171126; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
-        b=uLDr9VDqg4PhYXCiPfCe18EJQxj6ipv0edJcE7B2iH7xeovoAtSvQztAGah5rhl4IM
-         rVFpbz8ux7wJi42cn0wkKdxJOQXg+lgiSw9vDs21s+qUHc77oX92OwV5FNt4Y/GsDwiy
-         NFa3Rs9eRPDRNtN2EgE1vYqzJGjOXol/cF1xnEKmQD9lLwhyPf1gmeypU7/eOQlH0iPV
-         x2RWVAYJfEsLnZxqT5RAwil0jL2AtWtSQg2QdzY77Cg3Yz667NfrBN0X+FAceBygqMxF
-         Um2c9rVUB+paEJUpeR0eQoQq6FOfFwIEdWuhPVrERsUZdLtU1iibWh164F3bDj3B8jGV
-         76Mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797566326; x=1798171126;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
-        b=Y2KWroguMHFX1+zA1yHMYUU9ydUCQfL3sGf8LpjBDUSIVMnntB8Twjb0ndzNcxpcn6
-         i8aEMmbmaa0AHJGkopgJP2zkGLiX/zPQl+nbddxcw/Admq9ux8qaWDEEzL8FmCZ7uRov
-         XjA2fW9apNOxOMkbVNTYXQJwvy0V5sp2K5bOcxy1wyd6TfZ8UxRexf1TAPNnvLCXOT53
-         fikCDHedHz8rWQ7NSyAJ8EgtGc6K7ImItdsKDot24149ZjFHhBinZnt5HuR2PS1hYI7T
-         huX6Xd0SKTHiodlHUPQxJeeBgZqVmHU0VIvawf+AtUvAYqEcdPmJPhIYNHORgqvfZAxy
-         se8A==
-X-Forwarded-Encrypted: i=1; AL+hErHX4xEQtRm/a+/K6/pHMmqHA0e40BOlDJDITCCZqy6CWlMnZ3wj7CNn+jdDmycJwpv/tZzv6P4A4NI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYv7BcZ9X3Mi9suHbzb9GTpUGFYHRQaAILeEFxfwNnYJBjf3GH
-	KOhFS2ZUDAFaGXuVPu48S1n02QQstrfveSxt7QvP4xRSkKTooMc5pSh60cqNx2+9JaM=
-X-Gm-Gg: AZFdTZcjFGbF43a26cHZqgDVJhIy3Sx9V3ga0lUMPfaT6FugXcamV+K2GlikpP7ChQO
-	xl41C+b4dBjmNlAx6Ho1/ATxdjA56SlsmqVtJHMiO1EuSooBZqNVCaX2PK/9cjJuG2NWvR/scuy
-	k61kgkcxNPhv7Cq51OPOxuzbKrEaBECOHdmAGAyHqsB86VKl+ye0sC96+5zISy/fyuKhaRPMLOk
-	1kzqxhS1MSCkqS23APDKqCx4LUoC7mAs3w8IPq+QnBxF+nGGYfBbYI2PH4WKvv6yCHpr+/Sb9lU
-	WoAb3C9OCZ/U4cwnQvWGGejNCwpr3goOZq7GwKC9af6+SoRZWSPYDFXp6VPbfzizQjv5HARxKLP
-	Tl7E+C4jN3bvWLEmCTTssKcvnFBtM3Ljv7b2gHaNLTiWisCucEuxFyUILrAOpuvw/lzZzyXntD8
-	+wbBIqy5YYQCGzSWJ05M50PvtkqynjK/qHPpfVODSYKTLW3qpUnV9oI+Az6MJirWyfTu57OIlf/
-	6cSEiG06FMO4/KELg1yUNT3P4ptel7zvtR2xUZp3bV8IC/Md0Ziyp+s85vtFbXZIiLkCzJGxLQO
-	zvhCqLDSEsFGdoUKCyq522RtBVXMm4hUz4oXr701KU2xd9u9ZzTbumS6hn4=
-X-Received: by 2002:a05:7301:2f85:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-38a725f2a67mr6321548eec.20.1797566326019;
-        Thu, 17 Dec 2026 19:58:46 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm15128381eec.16.2026.12.17.19.58.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:58:45 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Peter Chen <peter.chen@kernel.org>,
-	Pawel Laszczak <pawell@cadence.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Roger Quadros <rogerq@ti.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] usb: cdns3: call cdns_resume() outside cdns->lock
-Date: Fri, 18 Dec 2026 11:58:37 +0800
-Message-Id: <20261218035837.1345-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoDgoHT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0822B1F000D9;
+	Fri, 18 Dec 2026 04:12:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797567160;
+	bh=Pf5P4fnl2FYiTPEYKdBbANz8Bbb7SsrH6tzb+zFUM08=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BoDgoHT+zKLFPla9Tu1uyEs+vXLFIRsZBgQ3vkRG7JgizqvYPa7WXdq3rQtexsnpn
+	 wAz4jea+6pnZ9k2Ysat+ZxWlkaCot0CcIgCdpAfEMRrAYXqHzKbO16iFCO7ljCtqCV
+	 Nza/AHHJMQD+IXUcXP4eW/Qhb2QGonsLcM+CyUVNVTiFwqZ8eTti1zpxSiRUOFJMgV
+	 +ytpEJ6XwohdTuT2ewkj55jh/WQLFQ/j3UaGl43P9U0dHx0xTuPunYcrFvLn4hR/c+
+	 Tk3qDwZZWrAC3lj6bX2akoKXhv7VwLkq7qpnLONPyXw/KP943jkdV4uhvfEoXf8lns
+	 7WI500ESH2+AQ==
+Message-ID: <sashiko-outbox-276683@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: cdns3: call cdns_resume() outside cdns->lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yangxi Xiang" <xyangxi5@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261218035837.1345-1-xyangxi5@gmail.com>
+References: <20261218035837.1345-1-xyangxi5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,56 +59,102 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 04:12:39 +0000
 
-cdns3_controller_resume() calls cdns_resume(cdns) while holding
-spin_lock_irqsave(&cdns->lock, flags). When power was lost during
-suspend and !cdns->role_sw, cdns_resume() can call cdns_hw_role_switch(),
-which calls sleeping functions including pm_runtime_get_sync(),
-cdns_role_stop()/cdns_role_start() (acquiring cdns->mutex), and
-pm_runtime_put_sync(), triggering:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] usb: cdns3: IRQ storm or masking while cdns_resume() runs with
+  in_lpm true
+- [High] usb: cdns3: use-after-free of host_dev in cdns_wakeup_irq() on
+  resume
+--
 
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 102, name: busybox
-  preempt_count: 1, expected: 0
-  ...
-   #6: (&cdns->lock){....}-{3:3}, at: cdns3_controller_resume.isra.0+0xc4/0x130
-  Call Trace:
-   <TASK>
-   __might_resched+0x13f/0x250
-   __mutex_lock+0x62/0x1090
-   cdns_role_stop+0x3e/0x80
-   cdns_hw_role_switch.part.0+0x32/0xa0
-   cdns3_controller_resume.isra.0+0xcf/0x130
-   dpm_run_callback+0x92/0x270
+commit 1f29a106394473c6fcf017b1ef54df9612f7ff05
+Author: Yangxi Xiang <xyangxi5@gmail.com>
 
-Move cdns_resume(cdns) before spin_lock_irqsave(&cdns->lock, flags) so
-only the cdns->in_lpm update runs under cdns->lock, matching
-cdns3_controller_suspend(). None of the role resume callbacks
-(cdns3_gadget_resume(), cdnsp_gadget_resume(), cdns_host_resume())
-expect cdns->lock to be held.
+usb: cdns3: call cdns_resume() outside cdns->lock
 
-Fixes: 2cf2581cd229 ("usb: cdns3: add power lost support for system resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/usb/cdns3/cdns3-plat.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This patch moves cdns_resume() ahead of spin_lock_irqsave(&cdns->lock, flag=
+s)
+in cdns3_controller_resume() so that only the cdns->in_lpm update runs under
+cdns->lock.
 
-diff --git a/drivers/usb/cdns3/cdns3-plat.c b/drivers/usb/cdns3/cdns3-plat.c
-index af67e8bc160c83..c33ec853a5a03b 100644
---- a/drivers/usb/cdns3/cdns3-plat.c
-+++ b/drivers/usb/cdns3/cdns3-plat.c
-@@ -292,8 +292,8 @@ static int cdns3_controller_resume(struct device *dev, pm_message_t msg)
- 
- 	cdns3_set_platform_suspend(cdns->dev, false, false);
- 
--	spin_lock_irqsave(&cdns->lock, flags);
- 	cdns_resume(cdns);
-+	spin_lock_irqsave(&cdns->lock, flags);
- 	cdns->in_lpm = false;
- 	spin_unlock_irqrestore(&cdns->lock, flags);
- 	cdns_set_active(cdns, !PMSG_IS_AUTO(msg));
--- 
-2.34.1
+> diff --git a/drivers/usb/cdns3/cdns3-plat.c b/drivers/usb/cdns3/cdns3-pla=
+t.c
+> index af67e8bc160c8..c33ec853a5a03 100644
+> --- a/drivers/usb/cdns3/cdns3-plat.c
+> +++ b/drivers/usb/cdns3/cdns3-plat.c
+> @@ -292,8 +292,8 @@ static int cdns3_controller_resume(struct device *dev=
+, pm_message_t msg)
+> =20
+>  	cdns3_set_platform_suspend(cdns->dev, false, false);
+> =20
+> -	spin_lock_irqsave(&cdns->lock, flags);
+>  	cdns_resume(cdns);
+> +	spin_lock_irqsave(&cdns->lock, flags);
+>  	cdns->in_lpm =3D false;
+>  	spin_unlock_irqrestore(&cdns->lock, flags);
+>  	cdns_set_active(cdns, !PMSG_IS_AUTO(msg));
 
+[Severity: High]
+Can running cdns_resume() while cdns->in_lpm is still true trigger an
+unhandled IRQ storm or mask the USB IRQ?
+
+Inside cdns_resume(), cdns3_gadget_resume() -> cdns3_gadget_config() unmasks
+peripheral interrupts (ep_ien and usb_ien), and on power loss
+cdns_hw_role_switch() can start a new role.  Because local IRQs are now
+enabled while cdns->in_lpm remains true, any interrupt raised before
+cdns_resume() returns hits handlers that still treat the controller as
+suspended.
+
+On platforms with separate level-triggered IRQs and no wakeup IRQ (such as
+TI K3), cdns3_device_irq_handler() and cdns_drd_irq() return IRQ_NONE witho=
+ut
+clearing the interrupt status when cdns->in_lpm is true, causing an interru=
+pt
+storm until the IRQ core disables the line.  On platforms sharing an IRQ wi=
+th
+cdns_wakeup_irq() (such as i.MX8), cdns_wakeup_irq() sees cdns->in_lpm set,
+flags wakeup_pending, and masks the shared line via disable_irq_nosync()
+while resume is still running.
+
+Should cdns->in_lpm be cleared under cdns->lock before calling cdns_resume(=
+)?
+
+[Severity: High]
+Can cdns_wakeup_irq() use cdns->host_dev after it is freed during a role
+switch in cdns_resume()?
+
+When power was lost during suspend without cdns->role_sw and the controller
+switches away from USB_ROLE_HOST, cdns_host_exit() unregisters and frees
+cdns->host_dev before clearing the pointer, while cdns->role is still
+USB_ROLE_HOST and cdns->in_lpm is still true:
+
+CPU0                             CPU1 (<hardirq>)
+cdns3_controller_resume()
+  cdns_resume()
+    cdns_hw_role_switch()
+      cdns_role_stop()
+        cdns_host_exit()
+          platform_device_unregister(cdns->host_dev)
+                                 cdns_wakeup_irq()
+                                   if (cdns->in_lpm)
+                                     pm_request_resume(&cdns->host_dev->dev)
+                                       <-- use-after-free
+          cdns->host_dev =3D NULL
+
+Because cdns->wakeup_irq is neither disabled nor synchronized before
+cdns_host_exit(), cdns_wakeup_irq() can run concurrently on a shared IRQ li=
+ne
+(or on the resuming CPU now that local IRQs are enabled) and call
+pm_request_resume() on the freed platform_device in hardirq context.
+
+Similarly, if __cdns_host_init() fails after setting cdns->host_dev =3D xhc=
+i,
+its err1 path drops the platform_device without clearing cdns->host_dev,
+leaving a dangling pointer that cdns_wakeup_irq() can dereference the same
+way.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218035837.1345=
+-1-xyangxi5@gmail.com?part=3D1
