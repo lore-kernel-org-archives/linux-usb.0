@@ -1,112 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.78.192.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585548;
-	b=SBzAW9wZ+B3ywFDuZ4M5G5Gw4DH6eIDcCcqPuZV7JaeEj+/UjrpNnzZOomraEYGNcvnZ
-	 4z2D/GxlmF8edHG5dkyKce1sKUZGzZ2m/rMAHV6ddT9m9Bgt1XIvaAuo0pjADRLbsC3fI
-	 bcMtslLogksT85ItCOd5918muY27X2UN/jMYF6gN9f/tcr5CBqo+VEsrfF7v5CIq4vvl7
-	 QtuFpS67yFlQT4CR6WImrDqnicK1XbNkA69Rvq5DAolqsyzMII5UkQ1KA6SvPvaUw+Vng
-	 8dTC6AcucQrkII22bOY6Dq/O4ar6an4XV5EpiL/ZVimqrMeH2TYYuGO9WtATbLs98fQ==
+	t=1797585934;
+	b=knCNASYc9KKp5xNakT1REOcUZs/FL4JW/Y7al6iRih+mXEJhoKgImT4t2Xkb0rarCLWF
+	 JRVkf9OGLa50GOa/Fsgn6DZVzqBxHRVjlwvgNUHiQS08pH6JmmiOUTrIxq9LgZ1MlNmPi
+	 q7fDiyzijBWOceSqfXIwq1RQu6YYEvGXm+vdBqb6QNxGrtTVZBsy+oJRpfuFy4iOjYpjj
+	 RFIqm8LWZCqjRz0HGed7ac7dnuix/5JzBQu/NAVT2yAH1MtGfUNCYAVhw3k4Mb29tondd
+	 uXYXws2rE1l004OYhbiXWJQU0K2g00uIjOVYAM/9gL5tJspmrTZ1pGGH2YMJX5hR23Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585548;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UbvN/n1uWPG9QWzPbIvfZpaeycARwYoXmFYoMNkeVHI=;
-	b=N20WEB5Qivw//PNt1B3kl8SlZZUGD17EvJ/mS8UYaooUwyy7bPHch0JqRKgpASjmOUSf
-	 Z9NaWuYuBIxU5+J+e68OJsXKVLHuRSZs3I44e3zLua24ADH/UTf5Pjm+2X4kJmfWxBGBD
-	 Jbn9MjcxyCFRTmMqcLwVNZjEWBllqAIllFz1R4mQcWFUbk0GX8f44lWI0NTu18y/Dk8kB
-	 T/QDb/qWsewjMXP2ipTWKh4Zbc/c6QMtgdTnv6u7Meh3sa4Uc2fdSLW4+bFJd14n9GQuh
-	 GEE9LBydra/tJvafk0mh1jn+aLcaLvPlTs9y+tehVkSQ+R1PfkFecvP4D+V/Qncpf7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585934;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=GARf70RhLIdydoQNuhunIreUbQWPIluvHCXPelVZpB0=;
+	b=bVH8dVEhXabCrPuqZso9M5ouoaz7aeuLjMC4L8RxX38tfUddo0JMHGl8RV4bVLaYvRKZ
+	 ALxmBrCIe2xK2IXanUJoWBiWQTvEns02BeRhkgzPoW9AENd3Qzq6EOenQNLMa9STdZnmr
+	 W85X5cJS/XsL5l1gffb2ySzsTDTOnzasmN9vBWPc9tqDMHNMSr+PuKgqbOGY7mywZbgE8
+	 q1PKqF/rckWVFKK7ltXT8wBYtfQkRnv/YSPBCRrlRMu/yt7HJ51O28Z3mfxAt/rw/ZfF0
+	 67yoIWDJkRanmSGzJRN+/rVxIQDb+YGaUiombPuMH0gEK5WU5b6Kfh8Q/zJBVOCd7rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XiWAIO4o;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dL3gu4r2;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=queercoded.lgbt;
+	spf=pass smtp.mailfrom=queercoded.lgbt;
+	dkim=pass header.d=queercoded.lgbt header.i=@queercoded.lgbt header.a=rsa-sha256 header.s=dkim header.b=E7Ds6CDd;
+	arc=none smtp.remote-ip=5.78.192.140
+Received: from mail.queercoded.lgbt (mail.queercoded.lgbt [5.78.192.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187A3606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187A3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D9C606A336
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D9C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=queercoded.lgbt
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queercoded.lgbt
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XiWAIO4o;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dL3gu4r2
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QBmj1837228
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:19:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UbvN/n1uWPG9QWzPbIvfZpaeycARwYoXmFYoMNkeVHI=; b=XiWAIO4oKoRoCf6G
-	q2Hw7kUz16rTbs9KdV83ImoylRz5vplV4VToEkEMtD8/bW5tf5/+dm0BLgQkeov3
-	Ahq3PjO4pFzS+jdy3iLv2GWSUwd8SST9d3qmd6nqktt/HHlYmnMEYvCS3uilPhje
-	xqLpJa9NhBGfySBM20ezxuX0uMLuUrki6HZ1qUIVsZtvly5z+eH6XVVPphkkiE7X
-	g+MfQJr7G9ya6Ha+8D0CaAnNtBqgcKbuRNIDrieBGs2ID0EpTdUSPlE7aCBqTLZ3
-	Mnx4CV9ECzGEXuxo6qXL+qLaWmyU1yJ58aEkrMP1h6zXt8JD6Ohb1f0kFzt6SZF0
-	xhI6Bg==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a1uvq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:19:07 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-56060db8da9so564111cf.0
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 01:19:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797585545; x=1798190345; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UbvN/n1uWPG9QWzPbIvfZpaeycARwYoXmFYoMNkeVHI=;
-        b=dL3gu4r2/oztRLYRZnbD+HF/T0HpFG1lkAQsXvQ7d/Z9j575SHgaIOfpg/U4UUfXvY
-         a26Eznay9BN9laRpSbmHy9On+lYLJgScmEAlFPGUSJfY5WqpCe4QDh2W1c6WmflJPUPH
-         BlBWxLb7JWN4yaT8GCSKBLWLCtV0ciMn3O8Ho5EMEgjK0Ep1yBoDy51DobZSem2Tmile
-         Ahszwp2AnVp3UdVvE+ZopizTakghDjJ+HYQn0nYeqMG3dHU3gD1kk/dwyET9NgDBMX4p
-         F9+j0TROWQRKM5BJncqNRKNFZWya/wn+6DvdDO8qDBr2TYrmpIwUtoJolBA1xzoZRpGp
-         83gQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585545; x=1798190345;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UbvN/n1uWPG9QWzPbIvfZpaeycARwYoXmFYoMNkeVHI=;
-        b=hLKXaAiwKZmEYI2jzFKrMiO43zduG9XOXvkUDz+6qGur/WiT0t0hW12NRp9shKZ/bZ
-         o5EI7YZZiayB+uDhz1yUtNntsOdqG4HMMZRIlEeLWgvEjFR2ZOPzu/EompFwgl9jOLUd
-         S7noJjp3unzu6Qug2Ckc4yxa8SQNA1Jg+wcZwotpnx9Q3OVIqsJsnHRhI/QuWyZqzh1s
-         OqAbSVSMuu4LVyS2yeOLgDBr8VGX/7vBGSyQ1dVi/yJIKZGXmq04V/fnBZmkI/r94Vhj
-         zxxKVpQ5X0b+DZt3UbQWGSQs2mxW94JdcljzwLIkK/GCSV8wKrpZTfV5mppUIH3Tr2nm
-         uClg==
-X-Forwarded-Encrypted: i=1; AL+hErFoTZKjvEKLT6XbnvMxpdHeb7giH1r3oflY4Ypw/nRuELnQucu/zpCRdjtnBRe5aCmw49eqQP7Z2eg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf91J4S7x0zfosSulRSBN1P7O3KYfpAiAEH2VekEzUtoUS1EZI
-	uKC15Pl3tQHNngX0+ZaoDIqajWpbD379UoTvM5LR0LeP7ELna47YcW8uo7Uy07JV6WkGwQf7RSg
-	6ecXb0b07UOlUPhNi8wYQevnCfwU9Ls0ai4Bt4gZ30ta2slpxMw/KwyokUrNBt+k=
-X-Gm-Gg: AZFdTZfxyczNaRd0SOm6Vm4wRrAKYuwkqYJ0uvijAmnw2GGZOtVDUqRdkJxYoH/Tdv3
-	PRuHOI/sHO2L3r+n5qp5We3IEvEjuvgoLv7yCQPvMh12EzLjQJucYVzGn9xyKat6Ogn7nMYj831
-	G7Sh4OOND8/qq+gTHqT303Onel9Nct3Uz2BwsP3WLZ+bUFgShdPj7mjw9TQcZLsjFAxyzuAimEk
-	mkIhXYLdhf3kWsN/pvg7BWAyBPjxtC+GyV6SXs+RrUVBjOcbd5slZGRE83vkbzsVntXyAgkX9EF
-	xjm5viwZ8Ly9mg1yGQ/YOF50O1jBLbamDZ85qnChhKyIRH07/JVEeLlbLhKRINEBUydPgY6C1Xo
-	OrXdzbaZd3eS17HABk9LHvlcWXsWttwSvTw12cBdYLdb/AWKU1wB9VDlYcM8Dq9fXcIz7kZSvO5
-	DpRgroVg==
-X-Received: by 2002:a05:622a:a8c6:10b0:55f:fe2c:92ed with SMTP id d75a77b69052e-560508a1882mr75176781cf.1.1797585545351;
-        Fri, 18 Dec 2026 01:19:05 -0800 (PST)
-X-Received: by 2002:a05:622a:a8c6:10b0:55f:fe2c:92ed with SMTP id d75a77b69052e-560508a1882mr75176411cf.1.1797585544845;
-        Fri, 18 Dec 2026 01:19:04 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb19desm242812166b.37.2026.12.18.01.19.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:19:04 -0800 (PST)
-Message-ID: <686a9d8b-598f-43c9-8a34-e86a453fb9c2@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 10:19:02 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=queercoded.lgbt header.i=@queercoded.lgbt header.a=rsa-sha256 header.s=dkim header.b=E7Ds6CDd
+Received: from mail.queercoded.lgbt (unknown [100.65.40.31])
+	by mail.queercoded.lgbt (Postfix) with ESMTP id 1DC5F1F537;
+	Fri, 18 Dec 2026 09:25:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6CC701CB64;
+	Fri, 18 Dec 2026 03:25:24 -0600 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queercoded.lgbt;
+	s=dkim; t=1797585926; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=GARf70RhLIdydoQNuhunIreUbQWPIluvHCXPelVZpB0=;
+	b=E7Ds6CDd8R47Si/K30zxQgMCJdi6ZpesJyCU0VOFNUuzf04LJduAvb2ugVfLaiyiai6IEL
+	m/yVK+/EjU/NCyodP5uK1x5WsTV4k104RaZZA6BXgpPS1OlIuP7Dya4daBfk90y3QtFSRf
+	e2bcNTh4uxDXTwlquCkvE9BqRv1Jch0b1hi3yAwSCBRJXBwOyRy2RxES0fyAZaUrDFX0H6
+	qlphce39kE+OwIzQoKktYeRUhYY2U4tpjLmioi2diWkQScdxrgCERuFVnVa8CeXHJLlZU0
+	LRLOOQ67T5PtW8nE9Mau4GtI9i2zmBYLr3lZFVhnAXflkzIl3RWRX9blmm6aHQ==
+From: Kassie Frisk <kassie@queercoded.lgbt>
+To: stern@rowland.harvard.edu
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	usb-storage@lists.one-eyed-alien.net,
+	Kassie Frisk <kassie@queercoded.lgbt>
+Subject: [RFC PATCH] usb-storage: Fix MODE SENSE response truncation on TEAC UF000x
+Date: Fri, 18 Dec 2026 03:25:12 -0600
+Message-ID: <20261218092512.13167-1-kassie@queercoded.lgbt>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -116,81 +65,111 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 03/11] thunderbolt: Encapsulate router device type
- checks in switch.c
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
- <20261218061406.2269472-4-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218061406.2269472-4-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b24fa8b cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=mpaa-ttXAAAA:8 a=nUA600qFW2n1PCYsR7EA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX3U5yApM9rSAh
- VmNmwwZYofFufpHGcDhGxxmmACi3loSy2wg4yoO2g0o+SgqUs+x7oEI4UcadbyDiNU+b5nJ77mm
- 69H+ZFGVZM/Lj6Ae7rrym3dfA9MOpxEyjE7RRI443hhVVl5ynkodkL5GifVK0nRYP26xQuuchzM
- NaTSCI5Q/U63o6xoy5FGiF/Stcl/A4HrnWlKMoKxhF30QPgEPtWkWUGeHo8v4JU7MOsfwuBKAzV
- qEbDGIA6BlwconVNIBPDZIAVE24bf5oalkSv0q8gjwS53BuRcBlOGk5kw7EpLgCwuNnKXG4f42g
- N4wdBB9Rd2HgxbqSR59fYgyC7Wx+W/pDa2hE3ku9LAo1UpsRef7+JojDENz28chXDKn1th6RMan
- tzpv6gq7nOiI8oPqpZmPNCgb6DAC8YBjDK2baJuFF8QUczXE/e4i5MOWF3GjH0O3LuIaHoo2tiW
- bH0kL6qAC45KeUSH82A==
-X-Proofpoint-ORIG-GUID: zhkB2uKzpl2Ad9eV2nY0vq3aP8j03PHq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXwR3mc8qBv/iu
- ZT/yaOTVCPuwxlSaBfqllCrd0DR1qTA7bxLdJLc/662MoTV3zwuesqpQd5ek2xF2zPZVqEo/5EV
- tadlfU+D9i4k+kxv0BfkNIoxJPdqPL0=
-X-Proofpoint-GUID: zhkB2uKzpl2Ad9eV2nY0vq3aP8j03PHq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180036
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/18/26 7:13 AM, Chunfeng Yun wrote:
-> Currently, tb_is_switch() and tb_to_switch() are inline functions in
-> tb.h that directly inspect dev->type == &tb_switch_type. In addition,
-> pci.c has an open-coded child router lookup in
-> icl_nhi_is_device_connected() that calls tb_is_switch().
-> 
-> This directly exposes the internal struct device_type tb_switch_type to
-> outside files. In preparation for modularizing PCIe NHI and ICM support
-> into a separate module, make tb_switch_type static, and remove it from
-> tb.h.
-> 
-> In addition, move the child device check from pci.c to switch.c as
-> tb_switch_has_children(), and also account for connected XDomains.
-> Without checking for XDomains, icl_nhi_suspend() would incorrectly assume
-> no device is connected and force-power down the controller during suspend,
-> breaking active peer-to-peer XDomain networking connections.
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
+While experimenting with a TEAC USB floppy disk drive to archive old
+software and create a CP/M disk for my Bondwell Model 2, I discovered
+that MODE SENSE requests were returning truncated responses.
 
-My LLM points out that acpi.c still refers to tb_switch_type:
+I initially suspected an issue with sg_modes, but the problem persisted
+when issuing commands directly using sg_raw. Further testing using
+libusb bypassed the USB storage driver and successfully retrieved the
+complete 40-byte response for mode page 0x05.
 
-static struct acpi_dev_type tb_switch_acpi_dev_type = {
-        .dev_type = &tb_switch_type,
-        .find_companion = tb_acpi_switch_find_companion,
-};
+The cause was identified in drivers/usb/storage/protocol.c, where
+usb_stor_ufi_command() unconditionally reduces the MODE_SENSE_10
+allocation length to eight bytes, regardless of the requested length.
 
-- this came around in November, are you on a recent base?
+Removing this restriction revealed that the device appears to ignore
+the upper byte of the allocation length, causing requests of 256 bytes
+or more to exhibit wraparound behavior.
 
-Konrad
+Preserve allocation lengths up to 255 bytes and clamp larger requests
+to 255 bytes. Restrict this change to the tested device (0644:0000,
+revision 0200) to preserve existing behavior for other UFI devices.
+
+Verify the fix by rebuilding and loading the USB storage module
+natively on Linux 7.3.8. Further verify the change by building upstream
+Linux 7.4-rc7 and booting it in QEMU with physical USB passthrough.
+
+USB captures confirm that an 8192-byte request previously resulted in
+an eight-byte allocation and response. With the change applied, the
+transmitted allocation is 255 bytes and the complete 40-byte response
+is returned.
+
+Full disk reads before and after the change produce identical SHA-256
+checksums. The modified source also passes sparse, compilation with
+KCFLAGS=-W, and checkpatch without warnings.
+
+Signed-off-by: Kassie Frisk <kassie@queercoded.lgbt>
+---
+
+Reproducer:
+
+  sg_modes --page=0x05 --hex -vv /dev/sg0
+
+Expected response: 40 bytes
+Original response: 8 bytes
+Patched response: 40 bytes
+
+I would appreciate feedback on whether device-specific matching
+is the preferred approach for handling this issue.
+
+Runtime testing was performed on x86-64 with physical hardware.
+Other UFI devices and architectures have not been tested.
+
+The all-pages response (0x3f) exhibited a separate apparent
+firmware anomaly that is not addressed by this patch.
+
+ drivers/usb/storage/protocol.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/usb/storage/protocol.c b/drivers/usb/storage/protocol.c
+index 0cff54ad9..b9182d50f 100644
+--- a/drivers/usb/storage/protocol.c
++++ b/drivers/usb/storage/protocol.c
+@@ -29,8 +29,10 @@
+ 
+ #include <linux/highmem.h>
+ #include <linux/export.h>
++#include <linux/usb.h>
+ #include <scsi/scsi.h>
+ #include <scsi/scsi_cmnd.h>
++#include <asm/byteorder.h>
+ 
+ #include "usb.h"
+ #include "protocol.h"
+@@ -85,10 +87,24 @@ void usb_stor_ufi_command(struct scsi_cmnd *srb, struct us_data *us)
+ 		srb->cmnd[4] = 36;
+ 		break;
+ 
+-		/* again, for MODE_SENSE_10, we get the minimum (8) */
++		/* Handle MODE SENSE allocation length compatibility. */
+ 	case MODE_SENSE_10:
+-		srb->cmnd[7] = 0;
+-		srb->cmnd[8] = 8;
++		if (le16_to_cpu(us->pusb_dev->descriptor.idVendor) == 0x0644 &&
++		    le16_to_cpu(us->pusb_dev->descriptor.idProduct) == 0x0000 &&
++		    le16_to_cpu(us->pusb_dev->descriptor.bcdDevice) == 0x0200) {
++			/*
++			 * TEAC UF000x ignores the upper byte of
++			 * the MODE SENSE allocation length.
++			 */
++			if (srb->cmnd[7]) {
++				srb->cmnd[7] = 0;
++				srb->cmnd[8] = 0xff;
++			}
++		} else {
++			/* Preserve legacy UFI behavior. */
++			srb->cmnd[7] = 0;
++			srb->cmnd[8] = 8;
++		}
+ 		break;
+ 
+ 		/* for REQUEST_SENSE, UFI devices only ever return 18 bytes */
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+-- 
+2.56.1
+
