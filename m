@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619063;
-	b=G+SR6j2JKQOnWwulPTk0N4iV8DJp6LoqerO9ktwuckz79/Lv+K9IihPVJdnD2hUFWZVY
-	 cByhaxWSu9jHpCvttZ5r3ZzaW/iquIYqo6twgiMxdE+CXmNDaKsPf1AHqlhvqFnmcue8A
-	 T0kP//ZRTKMCbqWWCj0ZenMW5lNRQYo5/IicHPqPuauSbDxyT2HmzQw+CRVc5E2D5uERv
-	 Rf8w3ciANfN+R4jo5Zcoeu/K9KuKyKe3lM6GDJe14wZzeTcE68gT3l9psfDOuwpbtyd5m
-	 lH9G9V8t+aV8rLviR/lc2IC9bruiiVFkWLmdekGdVGWQ/RnLemCrhTzQHSGPfznrfwA==
+	t=1797619069;
+	b=XnpymQu6/kQR9ac5zT4oGqgrFFm6nkUVW+x2EYtV7vvwtTRBCPdsLEeKxNejvazwhNVJ
+	 fa/m2Y0SNunCz8uh4GwGUIlIBj4T9saMkp5KCugiZHVs+egotA2wKh4cYdIabCrnJG7tv
+	 l1OH93mmPnEOTlDUz/3teO5kEBOikB7DLEmfv2YTMxizd02gLAiSFFWlRNV8/aec4/0RO
+	 /EIrxT0Sd1bkkwRzZMe3tJWCH3fQ+oS5e0RWV3Sicd3ai5wcGqt6XSWBLQZmaKUWSPWHG
+	 s3d2z3e/QUmLVzeApLR97W6qEc0a3WDwEZBTXI8Q7eO1C0TdHiYsZUrXAEzYG6lH7AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619069;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=85WODb7mtXRCx1AftswVAXzN4X39Df2/CHg1jx4G+no=;
-	b=yv+0pdhScmWWm0ZjptEbYUeaWC3JaEp0nL5K85z54udKgIVILx6ioAT3ei0m3CpXyPya
-	 JoSH9xbL/V6qaHM1ZIJ8oSOeYQE5LmnQcbfFU8kVMANOYpVavJz/xPDpH4u2SA535+Smw
-	 z2NMDxe76OIkRsaS39eQb2v5V3B9jLY5WuQMhMbodyYzN0JvuUjAfQxFXy1qplmrILSJV
-	 +bJ++6q0YixJuPbHXzc2jU3naMnBvPj2MNYpc+ZsJME026g7sHCW/c7KCPr8e49VgNJ/K
-	 T3jHlEhzJO/M1rxiSl1pRbnQ0dVq2R9kqKP+xLa8OreaxJ9OMWhvTfD9L28t9Raxl5Q==
+	bh=OQ5nW1B7weo5qDQEALKwAS8l94w/HOkV0lwQKDxEfwQ=;
+	b=5NIy6Bsbd8rA+N+YECyhJUatnYQ+D6biEMMthtw8JahilkdxUgqOuA05rvKE0QGj07lW
+	 Iv3IeQTPsNhLvDvuu/nDbnbRGMj+84ZKtQZzTqwSGrZ5rCIKczihmwtv4vuMEi6YZLNB0
+	 UZhzooKY/EjoZ62sUnMLcFfrR6k1fAND22w+AbF0uCTCOe0V2IlF9wLPeCZS2XJhNVmR6
+	 Pu5+za9aPaGtHQwiVR6sKAa9jsuhZQ0dCrn9jwiPGOVRsbDPOZfzg4omwVoK2pWyOSWCv
+	 6Y7aJZaIRV4a/m/9WId/Fhudz3Wz30kW1qqIumXPPjnM9anN2BokCjoBKxg2MaoodVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZi9GMFn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0Wwedzb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D645606A33B
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 18:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF94606A32D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 18:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZi9GMFn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6F51F00AE8;
-	Fri, 18 Dec 2026 18:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0Wwedzb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3726D1F000D9;
+	Fri, 18 Dec 2026 18:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619063;
-	bh=85WODb7mtXRCx1AftswVAXzN4X39Df2/CHg1jx4G+no=;
+	s=k20260515; t=1797619069;
+	bh=OQ5nW1B7weo5qDQEALKwAS8l94w/HOkV0lwQKDxEfwQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DZi9GMFnCZhn0kZSVuB9t34nk1U/1LoN9sI8HKtpUipAFJ+eRdylTErnP5gJ/VkdL
-	 h9D9J63jq2ryx90FDAE2Rertknu0DRJk5GRjd45CLg4jhGW2e4eoMPdBpoGq5K4YOt
-	 9Rt9ekzbWDtjZ+Q6GpJwqyQeP4arU9ZguyVaLph+4QG+6mM4hCzHclcwE6Nr7yjFV+
-	 tCko+gK0nr6t5bwdMLNzTjxKvlRcDGPopS4T0RgOdjN1MLwqSdvMol7xSkLWi8vbrD
-	 mEUoj4AYyLl0BZpuv3OLqkB72Yfy+LQfwAvVnwYSMgHMzHgdPsZf/s4388SKaFAw2S
-	 LBlgkXgiTLTJw==
-Message-ID: <sashiko-outbox-278403@kernel.org>
+	b=E0WwedzbceODx6quE19cPvSZb44YqFES5ix6U7+vhffuSD4OBiDCzi8mTBWDggSjw
+	 1rT4cyqNcoY/IxOfGhBXk9G1a/huegdYxvF7tX0cGiIzzKmneEQD86I4gZrR5anQyq
+	 Oq11t9iqxD9f7Numta9huiM0hfGKA6B3IjO4Z+9FJmilu3Kva2D3ak8X206dE2lrmQ
+	 d7IbXGLY1Tjz1xsB7Fs7hSyh0/ZLJQ84plxetiu+nquWK0+9K9PO/Hc3bXOHJnX2mO
+	 8KoELuQvgVY1W/THi8YhYObV0ME+ndbLm6r/kuE5BD5Q68pOylr/guwR31qa/r28CT
+	 7X7pVtxCTflnA==
+Message-ID: <sashiko-outbox-278404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/5] usb: dwc2: gadget: mark completed isoc OUT
- descriptors host busy
+Subject: Re: [PATCH v5 1/5] usb: dwc2: gadget: write isochronous descriptor
+ status in one store
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vadim Yuzifovich" <vadim@yuzi.co>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218182422.49650-4-vadim@yuzi.co>
+In-Reply-To: <20261218182422.49650-2-vadim@yuzi.co>
 References: <20261218182422.49650-1-vadim@yuzi.co>
- <20261218182422.49650-4-vadim@yuzi.co>
+ <20261218182422.49650-2-vadim@yuzi.co>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,39 +61,45 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:37:42 +0000
+Date: Fri, 18 Dec 2026 18:37:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] usb: dwc2: missing Fixes tag for commit 729cac693eec
+- [Low] usb: dwc2: gadget: missing Fixes trailer for commit 729cac693eec
 --
 
-commit 7344c3c509269669443c10c3d373cc6a16043fb8
+commit 132e0ff9ab152750af74be4a85afe3e026f9195c
 Author: Vadim Yuzifovich <vadim@yuzi.co>
 
-> usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+> usb: dwc2: gadget: write isochronous descriptor status in one store
 >
-> dwc2_gadget_complete_isoc_request_ddma() walks the ring from
-> compl_desc while descriptors read DMA done, and leaves them that way.
-> A descriptor is written again only when a request is queued into it, so
-> after a lap of the ring the loop can reach a descriptor still marked
-> done from the previous lap. Today that happens when the queue has run
-> empty, and the loop stops with "ISOC EP queue empty". Once a request
-> can be queued while the chain is stopped, as the next patch does for a
-> BNA restart, the loop would give that request back with the status of
-> an old packet.
+> dwc2_gadget_fill_isoc_desc() builds the status word of a descriptor in
+> place, starting from 0. Buffer status 0 is "host ready", so until the
+> last step the descriptor reads host ready with a partial length and
+> flags. The core can read a descriptor of a running chain at any time,
+> and after a BNA it keeps polling descriptor 0 of an OUT endpoint.
 >
-> Mark an OUT descriptor host busy before its request is given back.
-> Isochronous IN is left as it is.
+> Build the status in a local variable and store it once, after the
+> buffer address, with dma_wmb() in between. Do the same for the host
+> busy initialisation of the chain in dwc2_gadget_start_isoc_ddma().
+>
+> Clearing L on the previous descriptor stays a read-modify-write, a race
+> that predates this series and is left alone here.
+>
+> No change in behaviour otherwise; this prepares for restarting an
+> isochronous OUT endpoint after a BNA, later in the series.
 >
 > Signed-off-by: Vadim Yuzifovich <vadim@yuzi.co>
 
 [Severity: Low]
-This looks like a bug fix for the single-ring isochronous completion loop
-in dwc2_gadget_complete_isoc_request_ddma().  Should this include:
+This fixes a live descriptor publication race introduced when commit
+729cac693eec ("usb: dwc2: Change ISOC DDMA flow") switched isochronous
+transfers to a single concurrently filled chain and added the two-store
+host busy initialization loop in dwc2_gadget_start_isoc_ddma().  Should
+this include:
 
   Fixes: 729cac693eec ("usb: dwc2: Change ISOC DDMA flow")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182422.4965=
-0-1-vadim@yuzi.co?part=3D3
+0-1-vadim@yuzi.co?part=3D1
