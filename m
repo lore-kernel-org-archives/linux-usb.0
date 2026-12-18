@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797567160;
-	b=F6Ds3ecFD8pZyA9f1LzjgQrZyCrnGFnM15dpAJFa7eEhmp37WPEx2vaiAlDIcq+YLuVm
-	 dLTgeWXAxN/srX07EV1S7plFBI6F9KftOkXjIzwnbBvZ+5DDdG9pTTExYojvW05E2gnwa
-	 fkQOULwMGVONNxFqQa7tGzTrf7anIREOmnezorYCYSMNxNk0XKtD0OPOALK0lkppkPSYQ
-	 lCCMLmai1ihWpwcnvk9uRyyLPoR/pcd1gi8LNAuB61WIhKflqAErezzMbtIq5dOpVYue9
-	 siSQ365iaZGXy0+H1GuR23TZIgQF4041e72lY+67tpJhjJufi1EmpD7fkKA0TJQ5GCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797567160;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Pf5P4fnl2FYiTPEYKdBbANz8Bbb7SsrH6tzb+zFUM08=;
-	b=fGlSeCNqTmUTZ6U8YUtPOYqABuZ/zQn/iiLGYUEtoW/mWCbtMjBqw+2W4E/NjF2n0N8Y
-	 Q68rDeOywTr6s7MKwxyKRHy4ME0xpINpF+euhlX1u6vuarnRcW+jjWsw+9IrnazAbTDpZ
-	 v6HI0S7bO5NXorUzfhdIy6vnT1vDBVd4QY85G4rznaiqb3UgoMlbDlAdPzMdg6viFDQs+
-	 UTMen8OueOBJtSfu9vffvxEC3odypzEki0TLno1DQKQ2Zcr0LS/pBWhVIbxBeyqb49tar
-	 R0hFqX69ppb9Pr+lBU8r81x2hzqAYg2qR1KK6B0bWPjQj7xP8muLrQvKDt1Vb3oj+vQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoDgoHT+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797568173;
+	b=i53Q+NWwO1L9gy4NQKuMVN0uqkmYZtSG33x3bpZLJ4qvddCGxyWQ/EsewCmAlGfy3NED
+	 2ALLvFTwRVa+jIgSDmmDfZMOWji17e0HZ8mCBrAjHSsYCC3UarB/Zc+wul6GkFlZRL7zO
+	 HzrUsVwo1YM5WEZ2a+/Qa5vVvFo2DzzM3Y/PxdVVEC1Fj1C9PG8k1GbempS/jO5KCqx3N
+	 7ZaLQNLeK/vYZN8yF3Tcc/bz94vzvW/J/NLG4srSIEt0C82YqQZKbgewuaQ7niksMwmyM
+	 +8uogP1pxgJjZk1HdSNriNnTvqAfg2E9MkKNOUQfZKHkL7P+f/O+wTH2VYsOUyfTWDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
+	b=3EOYj60pYvzNokt/kpe3jIE2iT+E71Ex/F+uqisMLVH/ZWkFEKFkZiC6le5XkfDpDoVS
+	 St3VrLSZzvgpUnPEE+hmcBSsHt5bgMZFT9i6sLkblwVe+mVCyvV2U2eMXIfF09ZM6sn/v
+	 b1YYhp11sLmE2bDaDfumnIYnZhnJ4c9g3gUhJt/vHpRcd4qHX1f6LivKeg0gMbMPFNl60
+	 9syAmNJDuy0o0pC1SBslKQpexLw7voPNdgax67H3XXv+7mx25rYJzH87etfPy0mgJ9xjd
+	 CRvkLoWC/l9iykqJoJP047aB06dApSefWIOSUh6DYuNQGrL7hEodzw3LpULANXOsL/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvpyTL0S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92132606A31D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 04:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF2F606A32F
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 04:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF2F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoDgoHT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0822B1F000D9;
-	Fri, 18 Dec 2026 04:12:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797567160;
-	bh=Pf5P4fnl2FYiTPEYKdBbANz8Bbb7SsrH6tzb+zFUM08=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BoDgoHT+zKLFPla9Tu1uyEs+vXLFIRsZBgQ3vkRG7JgizqvYPa7WXdq3rQtexsnpn
-	 wAz4jea+6pnZ9k2Ysat+ZxWlkaCot0CcIgCdpAfEMRrAYXqHzKbO16iFCO7ljCtqCV
-	 Nza/AHHJMQD+IXUcXP4eW/Qhb2QGonsLcM+CyUVNVTiFwqZ8eTti1zpxSiRUOFJMgV
-	 +ytpEJ6XwohdTuT2ewkj55jh/WQLFQ/j3UaGl43P9U0dHx0xTuPunYcrFvLn4hR/c+
-	 Tk3qDwZZWrAC3lj6bX2akoKXhv7VwLkq7qpnLONPyXw/KP943jkdV4uhvfEoXf8lns
-	 7WI500ESH2+AQ==
-Message-ID: <sashiko-outbox-276683@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: cdns3: call cdns_resume() outside cdns->lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yangxi Xiang" <xyangxi5@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218035837.1345-1-xyangxi5@gmail.com>
-References: <20261218035837.1345-1-xyangxi5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvpyTL0S
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so953942f8f.3
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 20:29:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797568171; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sBKX0FrIfasN/Ry1mhTWdOsykava6WO6V4dmFnJAd7dZUj+zTF7VPK6u/B22HHDyRo
+         nbYfh18VvtZvr4tNa1gCGLJXJkoPYoE1hhf1CO2kjDXnvi5s3QGRYiB6JQVle1CsakMq
+         m6VdfZ11QNkw/ZhwZfjllY4ik2Q3/qmhl1dUlktpl7s8/+wxAITZKOaAfHxVfgOydNcp
+         mQKpqCZb7QZ1dEmCo1VD/j5LH93RH8l6s0T3Nh2oePNRQolkWjkj27rEoqxS59nRHMpt
+         6xPzcIfAZfYypQ/O/RDbHf0NiVBZDe31ZKrR5P558HJNRTVJuAVfKZRJeSL2+O33U4iL
+         W1/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
+        fh=8//+ILj9rCqrexlVKScB0uIbNIDCjlQjUomfqc6sFXY=;
+        b=NY9m+HrFkG+eyttlbdWWj0YRKaLzUFovtJeZIz81EryREZnTzvKp2rQZGFpz3xlFDP
+         WGPpTf7Cy85+CZ+SnKQKcPgQ5sI32w8qG21/szTgpX87cN5PAqtB8S46P4brQULxrWO2
+         kWAK22H7tz7laADTzcu4ZUguLfneM2VQELmcQ0HdmyEfXSQn4MwSJeyTPwlS1baelBYg
+         EmoD+aPBivdulPLbZGxXLhO8tkFYwsCKhX7LbXrtWfm2lcqxGPzH+lLW8+7FM8o74m67
+         7GI668PCjXIAplNXdyQ6SGbpswMdnh0XnY/u8o2Bee27PRgoRvwlRTCFEgzKMyVsKi0w
+         n+Hg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797568171; x=1798172971; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
+        b=PvpyTL0SF1pE9wqvSktCoBj5Et7VOwVGiUczTI1/TMb1A6KKhoIzZ7UxZYn8J3o4wr
+         hRBSEdLzU0Pi9tC24q360sMo7pd7t/xfGnfIxAPLsjRQEbHTyxg0EvD08Cm6AFpRm+iR
+         bplUwo5G6XTx7hIRWnBurjZUoi6yKjuYJuINCZwz0tvIOwU80DV63GuPanPL05A705Xu
+         pEmUX0p2mBlQneVxkPAV/nIfSP2oAytMsQJj3jAOXmrkfzYt9HRpMO5V86bXloIa67T3
+         SxsuMuQqrA+S10ZIc7uWQd2CI4+LFrpWaJF91xOi/RhEXG3lJXEstLcRakF31YMj7zbs
+         2wZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797568171; x=1798172971;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
+        b=IV3q1YzfEY+YKRPuef7ZQN4kwO1pWJ/Kqr+l7cgBKTir/pShu6eCoVLvuKBAB4Mhwv
+         iDfoSPxmtfM8k4Cuy7FmTo+NWFOtI93ynNg/NTl5rXXvVBTRCQ82BVVWswKL3HDTcTUP
+         WZmeWjpba9NLHTJZe6u+A1e0LjV7rqpkIP8liFuaRfGH5Kcwep7sE5yRqcO5JAMFIk2X
+         MKsI/uF+hoef/yEjFtrjhwOfL9b9zaKac56xBEpEDDjKMe1lHOXl+AIh8eQ9E24HYzah
+         PQT5X5nb9M6U8B6sxOs0kHLy2RkhN9VXhKrD0wiUtCCIVT3QsYD/v/w/QtnpD82lvIvt
+         AjyA==
+X-Forwarded-Encrypted: i=1; AL+hErFDyDeyc/oixtzzfO1ARisJefGE/xN0ksujSvW2M4NZqSHJVrit/J7DP5Lj7qgKfPfSNuBbW+2Igpg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH4ugUYb0wk/5p+2N4h9e+51+G5woOAxTNKnWJ9oHleD8CgH/7
+	VzxEDf4p44agRZj4MXDHd6TpWAOBlLH7aznUn8Iu2Bo7mxKTw+gsRJ5vPvD1u8nkePtII6kKPaM
+	mY5sfnQf98BtFh/nnbqsubej65LZ3q5U=
+X-Gm-Gg: AZFdTZcN9gs+83sBxjTkhVOk5xx96HIKSJG22y1LmplpgPPXp5FIdmRu4MRo22fJ/BF
+	s9oTixWQEZuZ5FpbYu//FtS1/r62z0AQWaFN6RSygiFJLHCRMiYdnwLB86HDCD5rgOj+mNGiAFl
+	gQGgDjPM0s1+AaMxMpu827+f9mXMv9SOTEqF2V+6iKY2vyFgtgDgmsR950mbzMMBdbR00bHrJ+3
+	yFqU9+ofnx/6iORFlGeH08Zv7ytM1otdGtwb6a4vjhadbn+SjwN79yGIByipvt4M94JKTGfX3Kf
+	X5RhEq5M4nF5nzSG4rgy+KfzIG3AT/kx8/KQyp/an+eSY8M1mFNP0S2E4GnJ1TXmPGTViWRV3UB
+	0GolpVRTzkVoIpy3BjXO46V0gLsaof3pkFJhQW4SGoemVDYCmyxBCtKl7u9s=
+X-Received: by 2002:a05:6000:2311:b0:4a7:518f:bea6 with SMTP id
+ ffacd0b85a97d-4ec1edcba8bmr6632739f8f.28.1797568170817; Thu, 17 Dec 2026
+ 20:29:30 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,102 +104,215 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:12:39 +0000
+References: <20261207115609.384-1-charlesyeh522@gmail.com> <sashiko-outbox-253985@kernel.org>
+ <CAAZvQQ7iUa7bWGfxcFJ2OuBw3O1xRWOtOq2-NfFgfKHVabF72g@mail.gmail.com> <20261217002821.6c89442a.michal.pecio@gmail.com>
+In-Reply-To: <20261217002821.6c89442a.michal.pecio@gmail.com>
+From: Charles Yeh <charlesyeh522@gmail.com>
+Date: Fri, 18 Dec 2026 12:29:17 +0800
+X-Gm-Features: Aa3M54oaTm9RyFLOziwGpTKqrLjaAfPuOO2U0f3oep99opgiwS0Q74wCUZ9s0SM
+Message-ID: <CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
+Subject: Re: [PATCH] USB: serial: pl2303: limit HXN bulk-out transfers at 1.5 Mbps
+To: Michal Pecio <michal.pecio@gmail.com>, 
+	=?UTF-8?B?WWVoLkNoYXJsZXMgW+iRieamrumRq10=?= <charles-yeh@prolific.com.tw>
+Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: cdns3: IRQ storm or masking while cdns_resume() runs with
-  in_lpm true
-- [High] usb: cdns3: use-after-free of host_dev in cdns_wakeup_irq() on
-  resume
---
+Thank you for your questions.
 
-commit 1f29a106394473c6fcf017b1ef54df9612f7ff05
-Author: Yangxi Xiang <xyangxi5@gmail.com>
+First, I would like to clarify that I am an R&D engineer at Prolific
+Technology.
 
-usb: cdns3: call cdns_resume() outside cdns->lock
+Both of the following email addresses belong to me:
 
-This patch moves cdns_resume() ahead of spin_lock_irqsave(&cdns->lock, flag=
-s)
-in cdns3_controller_resume() so that only the cdns->in_lpm update runs under
-cdns->lock.
+    charles-yeh@prolific.com.tw
+    charlesyeh522@gmail.com
 
-> diff --git a/drivers/usb/cdns3/cdns3-plat.c b/drivers/usb/cdns3/cdns3-pla=
-t.c
-> index af67e8bc160c8..c33ec853a5a03 100644
-> --- a/drivers/usb/cdns3/cdns3-plat.c
-> +++ b/drivers/usb/cdns3/cdns3-plat.c
-> @@ -292,8 +292,8 @@ static int cdns3_controller_resume(struct device *dev=
-, pm_message_t msg)
-> =20
->  	cdns3_set_platform_suspend(cdns->dev, false, false);
-> =20
-> -	spin_lock_irqsave(&cdns->lock, flags);
->  	cdns_resume(cdns);
-> +	spin_lock_irqsave(&cdns->lock, flags);
->  	cdns->in_lpm =3D false;
->  	spin_unlock_irqrestore(&cdns->lock, flags);
->  	cdns_set_active(cdns, !PMSG_IS_AUTO(msg));
+Due to our corporate email firewall restrictions, I submit all patches
+using Gmail rather than my Prolific email account.
+My Prolific email address is also included in this patch.
 
-[Severity: High]
-Can running cdns_resume() while cdns->in_lpm is still true trigger an
-unhandled IRQ storm or mask the USB IRQ?
+Reproducing this issue requires a specific MCU, a specific USB hub
+(VID: 05E3, PID: 0610), and a specific firmware update application
+running at 1500000 baud. The issue is only observed after 2-3 days
+of continuous stress testing.
 
-Inside cdns_resume(), cdns3_gadget_resume() -> cdns3_gadget_config() unmasks
-peripheral interrupts (ep_ien and usb_ien), and on power loss
-cdns_hw_role_switch() can start a new role.  Because local IRQs are now
-enabled while cdns->in_lpm remains true, any interrupt raised before
-cdns_resume() returns hits handlers that still treat the controller as
-suspended.
+The stress test procedure is as follows:
 
-On platforms with separate level-triggered IRQs and no wakeup IRQ (such as
-TI K3), cdns3_device_irq_handler() and cdns_drd_irq() return IRQ_NONE witho=
-ut
-clearing the interrupt status when cdns->in_lpm is true, causing an interru=
-pt
-storm until the IRQ core disables the line.  On platforms sharing an IRQ wi=
-th
-cdns_wakeup_irq() (such as i.MX8), cdns_wakeup_irq() sees cdns->in_lpm set,
-flags wakeup_pending, and masks the shared line via disable_irq_nosync()
-while resume is still running.
+1. Open the serial port and set the baud rate to 1500000.
+2. Update the MCU with a test firmware image of approximately 2 MB.
+3. Wait for the firmware update to complete.
+4. Close the serial port.
+5. Wait for 60 seconds.
+6. Repeat steps 1 through 5.
 
-Should cdns->in_lpm be cleared under cdns->lock before calling cdns_resume(=
-)?
+During step 2, a USB protocol analyzer is placed between the USB hub
+and the HXN device.
 
-[Severity: High]
-Can cdns_wakeup_irq() use cdns->host_dev after it is freed during a role
-switch in cdns_resume()?
+The following USB bulk-out (host -> device) DATA packet payload sizes
+are normally observed:
 
-When power was lost during suspend without cdns->role_sw and the controller
-switches away from USB_ROLE_HOST, cdns_host_exit() unregisters and frees
-cdns->host_dev before clearing the pointer, while cdns->role is still
-USB_ROLE_HOST and cdns->in_lpm is still true:
+    64, 64, 64, 64, 64, 64, ...
 
-CPU0                             CPU1 (<hardirq>)
-cdns3_controller_resume()
-  cdns_resume()
-    cdns_hw_role_switch()
-      cdns_role_stop()
-        cdns_host_exit()
-          platform_device_unregister(cdns->host_dev)
-                                 cdns_wakeup_irq()
-                                   if (cdns->in_lpm)
-                                     pm_request_resume(&cdns->host_dev->dev)
-                                       <-- use-after-free
-          cdns->host_dev =3D NULL
+When the issue occurs, the USB protocol analyzer shows an abnormal
+bulk-out (host -> device) DATA packet with a payload of 65 bytes
+among the normal 64-byte DATA packets, for example:
 
-Because cdns->wakeup_irq is neither disabled nor synchronized before
-cdns_host_exit(), cdns_wakeup_irq() can run concurrently on a shared IRQ li=
-ne
-(or on the resuming CPU now that local IRQs are enabled) and call
-pm_request_resume() on the freed platform_device in hardirq context.
+    64, 64, 64, 64, 65, 64, 64, 64, 64, 64, ...
 
-Similarly, if __cdns_host_init() fails after setting cdns->host_dev =3D xhc=
-i,
-its err1 path drops the platform_device without clearing cdns->host_dev,
-leaving a dangling pointer that cdns_wakeup_irq() can dereference the same
-way.
+The HXN endpoint descriptor is as follows:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218035837.1345=
--1-xyangxi5@gmail.com?part=3D1
+    bLength                  : 0x07 (7 bytes)
+    bDescriptorType          : 0x05 (Endpoint Descriptor)
+    bEndpointAddress         : 0x02 (Direction=3DOUT, EndpointID=3D2)
+    bmAttributes             : 0x02 (TransferType=3DBulk)
+    wMaxPacketSize           : 0x40 (64 bytes)
+    bInterval                : 0x00 (ignored)
+
+As shown above, wMaxPacketSize is 0x0040 (64 bytes).
+According to Section 5.8.3 of the USB 2.0 specification, the host
+must not send a DATA packet with a payload larger than 64 bytes
+to this bulk-out endpoint.
+
+It has not yet been determined whether the abnormal 65-byte DATA
+packet originates from the USB hub or the USB host controller.
+
+This is because reproducing the issue requires a specific MCU,
+a specific USB hub, and a specific firmware update application
+running at 1500000 baud, together with 2-3 days of continuous
+stress testing. All of these conditions have been required to
+reproduce the issue in our tests.
+
+When the abnormal 65-byte DATA packet is observed, the transfer
+is interrupted, resulting in a failed firmware update.
+
+The following test results are currently known:
+
+A: Specific firmware update application (1500000 baud)
+   + specific USB hub
+   + specific MCU
+   Result: The issue was observed.
+
+B: Specific firmware update application at baud rates other than
+   1500000 (e.g. 1000000, 1400000, 1600000, 2000000, 6000000,
+   or 12000000 baud)
+   + specific USB hub
+   + specific MCU
+   Result: The issue was not observed.
+
+C: Specific firmware update application (1500000 baud)
+   + a different USB hub
+   + specific MCU
+   Result: The issue was not observed.
+
+D: Similar general-purpose application (1500000 baud)
+   + specific USB hub
+   Result: The issue was not observed.
+
+E: Specific firmware update application (1500000 baud)
+   + specific USB hub
+   + a different MCU
+   Result: The issue was not observed.
+
+As shown by the above test results, using the specific USB hub
+(VID: 05E3, PID: 0610) at 1500000 baud alone is not sufficient
+to reproduce the issue. The issue was not observed even after
+one month of continuous stress testing without the full set of
+reproduction conditions.
+
+The issue was first reported by the customer approximately two years
+ago in their Windows application.
+
+After modifying the Windows driver to reduce the maximum bulk-out
+payload size from 64 bytes to 60 bytes, the customer performed
+continuous stress testing for one month without observing the
+issue again.
+
+Furthermore, the customer's customers have not reported any related
+issues during the past two years.
+
+The customer and their customers have now encountered the same issue
+on Linux. The customer therefore requested that the same workaround
+used in the Windows driver be applied to the Linux driver, reducing
+the maximum bulk-out payload size from 64 bytes to 60 bytes.
+
+Before submitting this patch, we provided the same patch to the
+customer for validation. The customer performed continuous stress
+testing on Linux for one month without observing the issue again.
+
+Regarding the potential reduction in throughput, both the customer
+and Prolific evaluated the transfer performance before and after
+the modification, on Windows two years ago and on Linux recently.
+
+The evaluations were performed using USB protocol analyzers and
+statistical comparisons of the time required to complete each
+firmware update cycle (steps 1 through 4 of the stress test
+procedure).
+
+The results showed that the reduction in transfer performance
+was negligible.
+
+I hope the above answers your questions.
+
+Charles
+
+Michal Pecio <michal.pecio@gmail.com> =E6=96=BC 2026=E5=B9=B412=E6=9C=8817=
+=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=887:28=E5=AF=AB=E9=81=93=EF=BC=
+=9A
+>
+> Hi,
+>
+> I'm not the pl2303 maintainer, but I think that some information about
+> the bug and its impact would be in order if you want a change there.
+>
+> On Wed, 16 Dec 2026 18:48:32 +0800, Charles Yeh wrote:
+> > The original issue was reported by a customer using PL2303 HXN devices
+> > at 1500000 baud with certain USB hubs.
+>
+> Why 1500000 baud? Are other rates known to work properly?
+>
+> Any chancee you can disclose what are those "certain" hubs?
+>
+> > Although the bulk-out endpoint has a wMaxPacketSize of 64 bytes,
+> > occasional abnormal 65-byte USB data packets were observed during
+> > transmission, resulting in data corruption.
+> >
+> > Both the customer and Prolific independently captured and confirmed
+> > these individual 65-byte USB data packets on the USB bus using USB
+> > protocol analyzers.
+> >
+> > Normal packet sequence:
+> >     64, 64, 64, 64, ...
+> >
+> > Abnormal packet sequence:
+> >     64, 64, 65, 64, ...
+> >
+> > After limiting the bulk-out payload to 60 bytes:
+> >     60, 60, 60, 60, ...
+> >
+> > The abnormal 65-byte packets were no longer observed.
+>
+> At which place are the abnormal packets observed, what is sending them
+> and in which direction? Is the OUT endpoint causing the device to send
+> wrong IN packets, or is the host sending them or perhaps the hub?
+>
+> > This workaround was implemented in the Prolific Windows driver at
+> > least two years ago and was tested and validated by both the customer
+> > and Prolific using HXN devices at 1500000 baud.
+>
+> Is this a silicon erratum acknowledged by Prolific?
+> Do they believe it to be unique to HXN and 1.5Mbaud specifically?
+>
+> Has the proposed patch been tested on affected systems?
+>
+> > Both parties evaluated the throughput before and after the
+> > modification using USB protocol analyzers and actual data transfer
+> > time measurements. The results confirmed that the throughput
+> > reduction was negligible.
+>
+> It may be OK if enough URBs are submitted in advance, but the Linux
+> driver only submits two AFAIK, which is less than 1ms worth of queued
+> data at this line speed and URB size. Seems potentially sensivite.
+>
+> Regards,
+> Michal
