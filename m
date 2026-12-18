@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603701;
-	b=vWV8h6j+PPeXotA+rpmLgDdlYHmrdJ2Uq7TM0GL60y9vlOYQpUTXpB8ByEt7a+xH3zA0
-	 4Lzt8CrJSuOix7t6r5RrpSrZfmgwzikkOm2XC/nXt17oMbz0la689udnR2lQWSGDlozZP
-	 jqcSaZ0WMIpHiDGeeAhPPbVQstUxEVs365quAJdQBoPBjhViJQMDT/3SUEz4byd+8Q609
-	 GVYA029OlFlAm57N/fGsCjf9s1JF8FmXIm5BArB9kQlOQpk18mPp3v2UwlQ6BdJIeBCBp
-	 IFxt7SOxWWxJTteHEivFntSRipdEh52HX4MfX0FgAsYjJQv9ChDFLfoD7kCJ5ZmeviQ==
+	t=1797603703;
+	b=JM2zE130hpPp7DKII8C4HY16rbP5cRZKc3NWy58HvPg6BHbUVKmoKQ75QEmCU/9cpg4t
+	 P7wlRxxsgJcTQ8pyKwBESSInssw+swQanz+SESJ1DJ4676P9Q+CzdMtorm6rVqRxTDyjU
+	 7ULmU4vwgGIGP8ZLQd68Oz9qeANVgI9uex9zsnS/KbGvxBV5sFW2kCEuZW4E8awk73VqZ
+	 fHuZGigcQv58/HOfIhQy/uqKoHQgL24aZGpABVklXY1BKw5mTPvrAG8wzix8d4FHb1u3E
+	 ++W5CL0/yY21lHkR3jj0myGbbV1Y3JdZYV+1jpVHSuYeYuUm3ZVHDZcOXneiWQwz23g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603703;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DsAgV7XIUDPGzJ2z4bm8sObMDITbXr3qZ3A1fzvYeDg=;
-	b=v50gvOmIRAEEI79cDfVaUi1yGQawe7iSP6K0yq3MLbW+uMHU7ea+N0Zy0c/78106DUAh
-	 aQ4ipAWLFxTJHm92lCv8iFSCekDY82ZOiabuLX9dIAloE00LwB49fRR22FXLiQAjDzHHs
-	 4HDfEkCoGf1Im2PYd+DHkqlVci99WAzJWcgik+wN+kbVIZrLjTi4Do1Wghpp0mGIe/Xje
-	 iyap8ogn8E0Qc+eyGMMQhVzO/CXrU06HKZ2crO6SBCJdOEdwOgG06bI1XgZ8vPdVamu9P
-	 UWrAU+6iw3JhkIkOJdWYhMYAaUihulyem7Oz5ZMo7n3IhfJMd+bVJNt1/nRJnXqs9gg==
+	bh=bWaGYRbPu3b1XEEPlZKV6+Ywaa5N86qlgVJ99wZg1ng=;
+	b=EWL02yZgmqoKQuBB+TfRo0v1FxjcOVouahvdtvXhRPhJCc45BAFrSRpxQgga3ewWYWvn
+	 1yzCu1bPpZ58xaimK39oxUXl46bl7YO5PnQg4tICV+tdHbwPpGAlMKOjXISo7/695jsWB
+	 ebLL6FGWK4RRukl87nsmpLyBcS34QhMS0+BLwJndrL0GH8FLV3GBJFhSdPx8ukvszizjt
+	 rXxKpmLtArG+LGYCgKdXWFtI0UFKpqHXKrzG0W90ET79Jm5umzus+5MwVAcAOITLdwWGB
+	 DNLZxUu15KLgU34jneFRNZzx4GC6vIzUy3E+0zxjzV4VpUsDmlF7b/BcBqy17SBok/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYgvp+CT;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P9SHFVSu;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71871606A333
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 14:21:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71871606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D86606A32D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 14:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D86606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYgvp+CT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P9SHFVSu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797603701; x=1829139701;
+  t=1797603702; x=1829139702;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=DsAgV7XIUDPGzJ2z4bm8sObMDITbXr3qZ3A1fzvYeDg=;
-  b=AYgvp+CTZjT5i6JiiVFaw4q1GBaVix0pqALNqPypsVlFD+JA0UEzVsAn
-   FefxrNmr6ctUtKJatqjS1PsnSY6p+z8a8qN0eiJJdZs7YElP0hAJNaR96
-   xI/QG5Q3GktdSlNgWcyYfyHeiK+Xf6TGuM8aYNdQjr4pc7vYGryOi3wpb
-   gQdzRim+oohg6K/WVSn/qwTAER8Sz0x8B13Vq7FEYKCyIuo8Efkpv23SY
-   BLcM0odFE3mFpznXV1rnAXxokCb9D6y1csAGBT9VGNuaeH3GxZspTVwXz
-   8poON/6brielpkePwyvslWbScvMk4ZDbxO1SiN3E7oYEw6/EPU045ltg0
+  bh=bWaGYRbPu3b1XEEPlZKV6+Ywaa5N86qlgVJ99wZg1ng=;
+  b=P9SHFVSuMqhHzMJdkoWwUf8ppYBTMeByRPF276wvKeTniNy3chq9CtJa
+   4rxDlGvoPX1lia2ap7fXGnpm4fDRJZG23hHFYMSujvrGJ24+FcQoc6z1C
+   VmoHShxduWftJCH0Mc8oq/ewjf1oTbu7saG0oIHq9w7Yl4Na5CUmcklJP
+   g+hvsS1WlmpH7DrskDUDg7bnFw5SresRYab9FLRBldWFdNm2IwgrKO8iy
+   j49kGSnCD/JLSnmW+cu3mJjN7SPZf6HTNbiu8hiG2cOmJexvP/7u2VxHI
+   SjxVn0d01w2DvKXnxM5H8EJbw/7bH3ncJgvoFitOFZm+osxd1QgU0VBWH
    Q==;
-X-CSE-ConnectionGUID: zxbqJ3IuS1u4bL/y5WvYLg==
-X-CSE-MsgGUID: IC3FavhgT0i4uqXcL0Sqpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6773120"
+X-CSE-ConnectionGUID: P3at5HFNS1Kmff/VzN75Qg==
+X-CSE-MsgGUID: dQphXRB6SlezV0nCB2AdyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6773123"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6773120"
+   d="scan'208";a="6773123"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:21:41 -0800
-X-CSE-ConnectionGUID: gEl4XJciTI+xXUpTAXG2Tg==
-X-CSE-MsgGUID: P4GUCT/AQ6OrouT2/pxODg==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:21:42 -0800
+X-CSE-ConnectionGUID: /pdgrzfXRIik4+Xyh7fvIQ==
+X-CSE-MsgGUID: 67Q3Zx1jR1yHAkT7nAlzlA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18767100"
+   d="scan'208";a="18767104"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO mnyman-desk.intel.com) ([10.245.244.174])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:21:41 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:21:42 -0800
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 To: <linux-usb@vger.kernel.org>
 Cc: mathias.nyman@linux.intel.com,
 	peter.ujfalusi@linux.intel.com
-Subject: [PATCH 5/7] xhci: sideband: support xHC controlled audio sideband endpoint handover
-Date: Fri, 18 Dec 2026 16:21:19 +0200
-Message-ID: <20261218142122.512612-6-mathias.nyman@linux.intel.com>
+Subject: [PATCH 6/7] xhci: sideband: add endpoint property query to sideband API
+Date: Fri, 18 Dec 2026 16:21:20 +0200
+Message-ID: <20261218142122.512612-7-mathias.nyman@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218142122.512612-1-mathias.nyman@linux.intel.com>
 References: <20261218142122.512612-1-mathias.nyman@linux.intel.com>
@@ -82,193 +82,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Support handing endpoints over to xHC sideband control for the hardware
-controlled XHCI_SIDEBAND_AUDIO sideband type.
+An XHCI_SIDEBAND_AUDIO sideband user, such as an audio DSP that streams
+data for an offloaded endpoint directly with the xHC, needs to know
+which xHC, USB device and xHC resource the endpoint maps to before it
+can set up the data path.
 
-These endpoints need to have a valid unique resource ID allocated by
-calling xhci_sideband_alloc_resource_id() before handing the endpoint
-over to the sideband by calling xhci_sideband_add_endpoint().
+Add xhci_sideband_get_ep_properties() to provide this. It returns:
+ - the PCI bus, device and function of the xHC
+ - the slot ID of the USB device
+ - the resource ID reserved for the endpoint with
+   xhci_sideband_alloc_resource_id()
 
-Endpoint control is handed over to the sideband with a Set Extended
-Property command that includes the allocated unique resource ID.
-See xHCI specification 7.9.2.1 "Set Extended Property: Set Resource
-Assignment Command".
+If a resource ID is reserved, the function also queries the xHC with a
+Get Extended Property command, subtype Get Endpoint Properties
+(xHCI 7.9.1.2), and returns the root hub port, the resource ID used by
+the xHC, the port speed, and whether the endpoint is behind a TT.
+Comparing the xHC resource ID with the reserved one shows whether the
+endpoint has been handed over to the sideband.
 
-Add a synchronous Set Resource Assignment helper to xhci-sideband.c.
-It validates the virt device and endpoint under the same xhci->lock that
-queues the command, and only sets or clears ep->sideband once the
-command completed successfully and the virt device has been validated
-again. If giving an endpoint back fails it stays assigned to the
-sideband, and xhci_sideband_unregister() clears what is left.
+Get Endpoint Properties refers to a device slot, so the virt device is
+checked, and the slot ID read, under the same xhci->lock that queues
+the command.
 
+Tested with Intel USB Audio Offload Link (UAOL), where the audio DSP
+uses these properties to set up streaming for an offloaded USB audio
+endpoint.
+
+Partially based on work by Peter Ujfalusi.
+
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 ---
- drivers/usb/host/xhci-sideband.c | 115 +++++++++++++++++++++++++++++--
- 1 file changed, 111 insertions(+), 4 deletions(-)
+ drivers/usb/host/xhci-sideband.c  | 90 +++++++++++++++++++++++++++++++
+ include/linux/usb/xhci-sideband.h | 37 +++++++++++++
+ 2 files changed, 127 insertions(+)
 
 diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index fac629609269..29e4e5517904 100644
+index 29e4e5517904..52b4cf52afa0 100644
 --- a/drivers/usb/host/xhci-sideband.c
 +++ b/drivers/usb/host/xhci-sideband.c
-@@ -338,6 +338,87 @@ sideband_host_supports_type(struct xhci_sideband *sb)
- 	return false;
- }
+@@ -10,6 +10,7 @@
  
-+/*
-+ * Hand an endpoint over to the xHC audio sideband using resource @res_id, or
-+ * give it back to xhci if @res_id is 0 (xHCI 7.9.2.1). The vdev is validated
-+ * under the same xhci->lock that queues the command. ep->sideband and
-+ * sb->eps[] are only updated once the command completed successfully and the
-+ * vdev has been validated again.
+ #include <linux/usb/xhci-sideband.h>
+ #include <linux/dma-direct.h>
++#include <linux/pci.h>
+ 
+ #include "xhci.h"
+ 
+@@ -156,6 +157,7 @@ sideband_supported_subtype(struct xhci_sideband *sb, u32 eci, u32 subtype)
+ 
+ 		switch (subtype) {
+ 		case PROP_SUBTYPE_GET_RES:
++		case PROP_SUBTYPE_GET_EP_PROP:
+ 			return true;
+ 		}
+ 	}
+@@ -181,6 +183,15 @@ sideband_submit_get_ext_property(struct xhci_sideband *sb, u32 ep_id, u32 eci,
+ 
+ 	spin_lock_irqsave(&sb->xhci->lock, flags);
+ 
++	/* validate vdev for commands that refer to a slot */
++	if (subtype == PROP_SUBTYPE_GET_EP_PROP) {
++		if (!sideband_to_vdev(sb)) {
++			ret = -ENODEV;
++			goto err_unlock;
++		}
++		slot_id = sb->udev->slot_id;
++	}
++
+ 	ret = xhci_queue_get_ext_property(sb->xhci, cmd, slot_id, ep_id,
+ 					  eci, subtype);
+ 	if (ret)
+@@ -457,6 +468,85 @@ __xhci_sideband_remove_interrupter(struct xhci_sideband *sb)
+ 
+ /* sideband api functions */
+ 
++/**
++ * xhci_sideband_get_ep_properties - query xHC properties for an endpoint
++ * @sb: sideband instance for this usb device
++ * @host_ep: usb host endpoint
++ * @properties: returned properties.
 + *
-+ * Caller must hold sb->mutex
++ * Return: 0 on success, negative error otherwise
 + */
-+static int
-+sideband_set_ep_resource_sync(struct xhci_sideband *sb, unsigned int ep_index,
-+			      u32 res_id)
++int
++xhci_sideband_get_ep_properties(struct xhci_sideband *sb,
++				struct usb_host_endpoint *host_ep,
++				struct xhci_sideband_ep_properties *properties)
 +{
++	struct xhci_extprop_ep_ctx *ctx;
 +	struct xhci_command *cmd;
-+	struct xhci_virt_ep *ep;
-+	unsigned long flags;
++	unsigned int ep_index;
++	struct device *dev;
++	u32 ep_id;
 +	int ret = 0;
 +
-+	lockdep_assert_held(&sb->mutex);
++	if (!sideband_endpoint_belongs(sb, host_ep))
++		return -EINVAL;
 +
-+	cmd = xhci_alloc_command(sb->xhci, true, GFP_KERNEL);
-+	if (!cmd)
-+		ret = -ENOMEM;
++	if (sb->type != XHCI_SIDEBAND_AUDIO || !properties)
++		return -EINVAL;
 +
-+	spin_lock_irqsave(&sb->xhci->lock, flags);
++	guard(mutex)(&sb->mutex);
 +
-+	/* validate that xhci didn't free or reallocate vdev */
-+	ep = sideband_to_ep(sb, ep_index);
-+	if (!ep) {
-+		ret = -ENODEV;
-+		goto out_unlock;
++	memset(properties, 0, sizeof(*properties));
++	ep_index = xhci_get_endpoint_index(&host_ep->desc);
++	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
++	ep_id = ep_index + 1;
++
++	/* get the PCI B:D:F data of parent xHC */
++	if (dev_is_pci(dev)) {
++		struct pci_dev *pdev = to_pci_dev(dev);
++
++		properties->bus = pdev->bus->number;
++		properties->device = PCI_SLOT(pdev->devfn);
++		properties->function = PCI_FUNC(pdev->devfn);
 +	}
 +
-+	/* fail add if ep is already in sideband use, or uses streams */
-+	if (res_id) {
-+		if (ep->sideband)
-+			ret = -EBUSY;
-+		else if (ep->ep_state & EP_HAS_STREAMS)
-+			ret = -EINVAL;
-+	} else if (ep->sideband != sb) {
-+		/* fail remove if endpoint isn't part of this sideband */
-+		ret = -ENODEV;
++	scoped_guard(spinlock_irqsave, &sb->xhci->lock) {
++		/* vdev and its slot must still belong to this sideband */
++		if (!sideband_to_vdev(sb))
++			return -ENODEV;
++		properties->slot_id = sb->udev->slot_id;
 +	}
 +
-+	if (ret)
-+		goto out_unlock;
++	properties->reserved_res_id = sb->eps_res_id[ep_index];
 +
-+	ret = xhci_queue_set_ext_property(sb->xhci, cmd, sb->udev->slot_id,
-+					  ep_index + 1, PROP_ECI_AUDIO,
-+					  PROP_SUBTYPE_SET_RES, res_id);
-+	if (ret)
-+		goto out_unlock;
++	/* no resource id set for endpoint, don't query ep property */
++	if (properties->reserved_res_id == 0)
++		return 0;
 +
-+	xhci_ring_cmd_db(sb->xhci);
-+	spin_unlock_irqrestore(&sb->xhci->lock, flags);
++	cmd = sideband_submit_get_ext_property(sb, ep_id, PROP_ECI_AUDIO,
++					       PROP_SUBTYPE_GET_EP_PROP);
++	if (IS_ERR(cmd))
++		return PTR_ERR(cmd);
 +
 +	wait_for_completion(cmd->completion);
 +
-+	spin_lock_irqsave(&sb->xhci->lock, flags);
-+	ep = sideband_to_ep(sb, ep_index);
-+	if (!ep) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
++	if (cmd->status == COMP_SUCCESS) {
++		ctx = (struct xhci_extprop_ep_ctx *)cmd->in_ctx->bytes;
 +
-+	if (cmd->status != COMP_SUCCESS) {
++		properties->rh_port = XHCI_EXTPROP_EP_RH_PORT(ctx);
++		properties->res_id = XHCI_EXTPROP_EP_RES_ID(ctx);
++		properties->port_speed = XHCI_EXTPROP_EP_PORT_SPEED(ctx);
++		properties->tt = XHCI_EXTPROP_EP_TT(ctx);
++	} else {
 +		ret = -EIO;
-+		goto out_unlock;
 +	}
 +
-+	ep->sideband = res_id ? sb : NULL;
-+	sb->eps[ep_index] = res_id ? ep : NULL;
-+
-+out_unlock:
-+	spin_unlock_irqrestore(&sb->xhci->lock, flags);
-+	if (cmd)
-+		xhci_free_command(sb->xhci, cmd);
++	xhci_free_command(sb->xhci, cmd);
 +
 +	return ret;
 +}
++EXPORT_SYMBOL_GPL(xhci_sideband_get_ep_properties);
 +
- /* Caller must hold sb->mutex */
- static int
- __xhci_sideband_remove_endpoint(struct xhci_sideband *sb, unsigned int ep_index)
-@@ -346,10 +427,17 @@ __xhci_sideband_remove_endpoint(struct xhci_sideband *sb, unsigned int ep_index)
+ /**
+  * xhci_sideband_alloc_resource_id - reserve a resource id to offload an endpoint
+  * @sb: sideband instance for this usb device
+diff --git a/include/linux/usb/xhci-sideband.h b/include/linux/usb/xhci-sideband.h
+index 82b3ee10197c..6ad43324a899 100644
+--- a/include/linux/usb/xhci-sideband.h
++++ b/include/linux/usb/xhci-sideband.h
+@@ -36,6 +36,39 @@ struct xhci_sideband_event {
+ 	void *evt_data;
+ };
  
- 	lockdep_assert_held(&sb->mutex);
- 
--	if (sb->type == XHCI_SIDEBAND_VENDOR)
-+	if (sb->type == XHCI_SIDEBAND_VENDOR) {
- 		ret = sideband_stop_endpoint_sync(sb, ep_index, true);
-+		sb->eps[ep_index] = NULL;
-+	}
- 
--	sb->eps[ep_index] = NULL;
-+	if (sb->type == XHCI_SIDEBAND_AUDIO) {
-+		ret = sideband_set_ep_resource_sync(sb, ep_index, 0);
-+		/* removed on success or when the endpoint is no longer ours */
-+		if (ret == 0 || ret == -ENODEV)
-+			sb->eps[ep_index] = NULL;
-+	}
- 
- 	return ret;
- }
-@@ -545,6 +633,7 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
- {
- 	struct xhci_virt_ep *ep;
- 	unsigned int ep_index;
-+	unsigned int res_id;
- 	unsigned long flags;
- 	int ret = 0;
- 
-@@ -558,8 +647,17 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
- 	if (sb->eps[ep_index])
- 		return -EBUSY;
- 
--	if (sb->type == XHCI_SIDEBAND_AUDIO)
--		return -EINVAL;
-+	if (sb->type == XHCI_SIDEBAND_AUDIO) {
-+		res_id = sb->eps_res_id[ep_index];
-+		if (res_id == 0) {
-+			dev_dbg(&sb->udev->dev,
-+				"Can't offload endpoint %u, missing resource id\n",
-+				ep_index);
-+			return -EINVAL;
-+		}
++/**
++ * struct xhci_sideband_ep_properties - controller properties of an endpoint.
++ * @bus: PCI bus number if xHCI is on a PCI bus
++ * @device: PCI device number if xHCI is on a PCI bus
++ * @function: PCI function number if xHCI is on a PCI bus
++ * @slot_id: xHCI slot_id of the usb device this endpoint is part of
++ * @reserved_res_id: driver reserved resource number for this endpoint
++ * @rh_port: root hub port number
++ * @res_id: xHCI sideband resource number in use by offloaded endpoint
++ * @port_speed: PORTSC protocol speed ID
++ * @tt: endpoint is behind a USB 2.0 transaction translator
++ *
++ * reserved_res_id is set after calling xhci_sideband_alloc_resource_id(),
++ * res_id is set after offloading the endpoint when xhci_sideband_add_endpoint()
++ * is called, and should match reserved_res_id at that point.
++ */
++struct xhci_sideband_ep_properties {
++	/* PCI bus, device and function */
++	u8 bus;
++	u8 device;
++	u8 function;
 +
-+		return sideband_set_ep_resource_sync(sb, ep_index, res_id);
-+	}
- 
- 	/*
- 	 * Note, we don't know the DMA mask of the audio DSP device, if its
-@@ -864,6 +962,7 @@ void
- xhci_sideband_unregister(struct xhci_sideband *sb)
- {
- 	struct xhci_virt_device *vdev;
-+	struct xhci_virt_ep *ep;
- 	struct usb_device *udev;
- 	struct xhci_hcd *xhci;
- 	int res_id;
-@@ -895,6 +994,14 @@ xhci_sideband_unregister(struct xhci_sideband *sb)
- 	__xhci_sideband_remove_interrupter(sb);
- 
- 	spin_lock_irq(&xhci->lock);
++	/* xHCI usb device slot_id */
++	int slot_id;
++	u8 reserved_res_id;
 +
-+	/* clear endpoint sideband pointers for endpoints that failed removal */
-+	for (i = 0; i < EP_CTX_PER_DEV; i++) {
-+		ep = sideband_to_ep(sb, i);
-+		if (ep && ep->sideband == sb)
-+			ep->sideband = NULL;
-+		sb->eps[i] = NULL;
-+	}
- 	vdev = sideband_to_vdev(sb);
- 	if (vdev)
- 		vdev->sideband = NULL;
++	/* Properties queried with Get Endpoint Properties Command */
++	u8 rh_port;
++	u8 res_id;
++	u8 port_speed;
++	bool tt;
++};
++
+ /**
+  * struct xhci_sideband - representation of a sideband accessed usb device.
+  * @xhci: The xhci host controller the usb device is connected to
+@@ -106,6 +139,10 @@ xhci_sideband_alloc_resource_id(struct xhci_sideband *sb,
+ int
+ xhci_sideband_free_resource_id(struct xhci_sideband *sb,
+ 			       unsigned int res_id);
++int
++xhci_sideband_get_ep_properties(struct xhci_sideband *sb,
++				struct usb_host_endpoint *host_ep,
++				struct xhci_sideband_ep_properties *properties);
+ 
+ #if IS_ENABLED(CONFIG_USB_XHCI_SIDEBAND)
+ void xhci_sideband_notify_ep_ring_free(struct xhci_sideband *sb,
 -- 
 2.43.0
 
