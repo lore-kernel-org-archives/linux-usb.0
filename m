@@ -1,55 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599418;
-	b=wa0ZzY6A4EEZGNygr1OcsxNxQmaW3gQRH7fDAecbXSGI2gWHQ0D9EEotGZObLIH1kgIo
-	 QHS2iIaH5gogg4Pxus9xjA0gFDawmZDzkptWrsB6FHcI9QWaTnvoNU3Bqot5HUuBcMfQk
-	 BwopEDKocEHgu6FYwpGzMiFoSKbNLpdL2XtmErC+B6i/xspsL5M8wCwvuD/tXX6esmMTk
-	 gb4Et06MPUeurp7CPPJ59x9GzJwJMPMYBHzRBC52A/oOTpYKxYBpZ9Rf/mufR4IAwy4kW
-	 Ws8moSxhpq+n//H4vWaQog8mRZ2UweBur5CcQwz/SW5EaLkSRvKI8tWp41xQ86imyqA==
+	t=1797599825;
+	b=kn3hHMAvXSiw1X0YLpW/cRZ5vxoz3RG6myWgiiwThgoLDedLvsRaz7fh64nbzprN6GwG
+	 hVWMdAul/WjIMOGcQDdFHqVAEWTUEUmtt1b2bAmopiMCJGXuyyYKGSKdlwGzRFyxjugLx
+	 nqTbZUHSgcLG4zQOJ/6eMFADC/L/7f0aatLUfaXpPoaa0vE1asjRfoRjuxsm9SHJcKJxB
+	 p6jKK/kSzu8q1Ciu8Fwq715IxXc0AMRg/JUciMHY8x2GEJYg2MvndVKFfxJqePceBRFNJ
+	 XdJ+wciIovNdHQucuw+hMkJsrvbLASnRRk/oE3pRTHO9Xm66QNf5uGuRj/SVFJlpvJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599418;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=r6D0iX4A+85n0c0jdCasanPJ2/eVRO8ELsxE3pcJYzA=;
-	b=Z3DZjpBClnIqVzTIchPEdhauE5Ai3a6wXU2uzP39qiYboS+N6mAxICZw1PL5UjbrIw7n
-	 RXBdXE5ppIF/OsFCqv3yksxUUSrntd3yGCWv1c00Cu0Bg8qsZVjE+MMQ/lJbMgKKgVNb5
-	 M3wVhy99DMXRYEjsmvpvfFAnFaFe4QnwrmrTnP1ujS3iudqScRELW1cYKepExSKqxHFu2
-	 5lk5EoKG/LAXRolSPR5OdDYNq+LwcgQajcEzTD5NnhA4uSiLWxoIH77IdFsnwR+1O2dqH
-	 XHhgPyoUnbCbESYEZ748Th5MP3XcpCBf6I/Te/TwtR6TKyZiUnW8jN6vKgr7XMwvbQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599825;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+	b=quT37pP5P+9u+qhEAtS4JRaSEHOVAufGkEmmILjKcjulSFyGLjP563rCWwHBaz8EQCb7
+	 mr5+RoNTS+WWqBYD8KhfE1CTCdOPvxuiPnlcRLLs5A21so7qhdkyjPve+ajQOoQxVezdk
+	 cLY5quxmdVILYQii6p0AGGRRnOxLN5+9mGn/4hFzt95ym2bpr+6UqlISuE4zHx5NXSQHo
+	 ZnxaEO50wZgC080+3IBDt0Ytrl6snxnX620T6+lg3vUFdGCKHQ8HWowAC5DDIaTNpqlXg
+	 wVxPHkGQjVPO63VVL6my2TscjQe/jxaBwBBBoqW99fCqv6xtIiQxL22n/zLVNbuGn5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSMC7NCL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ds1PeqzX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8763606A685
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB544606A334
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB544606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSMC7NCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A291F000DD;
-	Fri, 18 Dec 2026 13:10:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599418;
-	bh=r6D0iX4A+85n0c0jdCasanPJ2/eVRO8ELsxE3pcJYzA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VSMC7NCL2V5k0NtXuSRvrxoOvQSA7QhIQhOL3PCX2p62Q2oWxZYrkj6uKz6ef3dTi
-	 NUG2lxSuB0xA45xHguPyRCHM3n+DALpQzHKU2elesKyFPXQ3VlYj7DM8BGk7tL/KWv
-	 7hyB74C8NdrNXlJH7zfjAY3i8wqtNBpyrBm+LAuwaqWNmZCTVvsU+xFquq1vJwYA03
-	 xVcXVOMMlGktrJpukfHvwNcdPGGpVX2InjrOxwUq7fz3DezMhTyo5BUBb+LyWb0mmV
-	 umvKMQsi9F4H/jduyiUAFPkkCpt6Y1TrxkNK3NhrdMKkSlOYs6jSrP76cCcBL2676b
-	 /jHAt9qWyunrw==
-Message-ID: <sashiko-outbox-277717@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: chipidea: host: Do not bounce pre-mapped URBs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com>
-References: <20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DW2E7Ufj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ds1PeqzX
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg0cR1084112
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:17:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=; b=DW2E7UfjW5Las4I/
+	HTCUkvFr576TXAXD1cQ1bpwwg6uC4inM3wkrScM3fhofJscM9DU1wFFn2rwuv11h
+	rs1v04pQBstgDAzHXU9mEvx6VFGO6sw8zc8FcAdIjnqjkW6/kEnpr84HTnLLTpL6
+	7+V049q8DafDCvXkD4vOLFDMTQNKXGkNjcTPBeDwKPNmhmR6V3FqxihgxjS4bNMo
+	KMWwsTCQkuzDG7R/zwJtJYvVCWW/8qviKUBuSoCKlPWmCykPPBpDoIf1EJZxgCuz
+	ds2KpYAWa2lj5z3DzqP1TWiOBucgKn9glavMDAbBkiLWigU/f3/Dg2D3L3p7jq7v
+	uOqV8Q==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbv04-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:17:02 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1c686e60dso84944e0c.1
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 05:17:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797599822; x=1798204622; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+        b=ds1PeqzXNzoc7B7K99T3+wSE4W7OoIIebUjLh49kKUAcH5BX/DiVHXhAu3nPkV/MIA
+         l/nj9wDr5FzkFRNxVibL3FP0Yr4JlViNCMKDZPwsV2Me2IsDFslcsQMeYVxLkOxEtTCM
+         VLwflfs+0V1+qblxHEeBlM83lMxKc1+t+rZ/YbXaUYh4oBFljIsI48y3PEExVEIGX+1Q
+         NY/bF2BPC7xVjakfGSa71gb5wnKDAaGIeWPQWnc9BHusHjyjl2Z82bfoQ9ET0sRrNtpW
+         OWbtkOWBecgznMkSZXd7jq3Y9Funxq5Yowd4TE7kQqmN1LqhBDsPyeTxiuS/NccJDiPk
+         boUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797599822; x=1798204622;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bycG7Tj7suBvZp1gso/Ccxx6IK7jH7vZHuOhkIyxQqk=;
+        b=wmbmqUCk9C/vrwX1VsZjP3aAP0r7wiGWdW0Ks1Z3Sco+HXTmFPwBIYswWLmZfU824E
+         RLPdcf1XcrUpB8VEIzBggnYLXoKpZ6dwrbn5346ntfHLZtdB66RrRoXaO+lYbQS1gFBO
+         vbyMRZOg1swDBRcOMD6bD7bOfDRmuor/aiR+VQNflO8c2sA4ckrzY8iLJ3SGQ4AD8uog
+         yuxqRgGmliXJt4Yy0ij3sJQQQUTxWMFe/10/rRiPCqmS1gkdpvu/EsCCGn2AIX0Lu7ZO
+         6zNlSpJCMxOnyzolIo3yhjAFe3eBTTKZhjYIiJqarDlv7WBcIeIXFi1f5X7w07jkQdzh
+         uU9w==
+X-Forwarded-Encrypted: i=1; AL+hErF+KyoJiSyesBvCi/onzgk/Dp6EahEGpxeExCLP18gHg3SmmOIFg5xKF+iGN9eWl7V9TGFuWM6uJCM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOVW4qEbLgqJXaqmgQsANuENAptqTejepNKN9t0rT0/b2G84ge
+	EP4ZXgMWGHNOlfkdgIxeSl2wO5EcSg0ANkO6qFbswUwviz6fbqU8/wVKZPJWtkmeutIfjODJIXu
+	sJid+PEwfWMMJ4Sgg7ts8WVNg1oCmltvt8MuEj/6zHCb1zSN3gc5wCeOCvntl+Z0=
+X-Gm-Gg: AZFdTZc8ms9n2FaXqDTyUvLMaN+RmetxVog0pRykmQpC1EWcbElkw3qibISe6MkyNHZ
+	FIJ1F7J4P5jRroyyG+P94rFS9HnOiITB/W8lRVWXQODFDQwvalHaFR01DZIx3wrSNdKaGHAyjqp
+	CfH9ZvooOJb2bnl9rRepO9LIUEIwrd7I5idr5eVlcKncwzv0NXU9ZU8xbdGFCRUS9aqiXodQhcS
+	S8bDWfXLEF3n6SeY039pMhma1TrubMwOeVVclZS6pPgDXzIEVNCrlCodph9fEs1knU7+GIYrSwt
+	dJGSRaKBjvKzNCqVBMrUz0tWShJ7B8ubice9w3INXZkYwt9Y6LTVfOHOCe0kSQF2JvbqH9AjrXi
+	5JLXD+GqILoBgW7/04741eT9Gk2bvxH2jHbvHnV9CNsgVQT029Y0175MxLF2L8wP6Pxo+hQT7B6
+	SIJ6pSEA==
+X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr633025e0c.2.1797599822096;
+        Fri, 18 Dec 2026 05:17:02 -0800 (PST)
+X-Received: by 2002:a05:6122:e01a:20b0:5f1:cb96:9a1c with SMTP id 71dfb90a1353d-5f1cb969cd2mr632942e0c.2.1797599821507;
+        Fri, 18 Dec 2026 05:17:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm262393666b.54.2026.12.18.05.16.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:17:00 -0800 (PST)
+Message-ID: <abb0f816-c827-4734-92d6-40fe7b28558b@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 14:16:56 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,86 +116,112 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:10:17 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 22/23] arm64: dts: qcom: Add initial Camano dtsi
+To: Aditya Choudhury <mail@inferno0230.in>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>,
+        Srinivas Kandagatla
+ <srini@kernel.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Krzysztof Kozlowski
+ <krzk@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+        linux-mmc@vger.kernel.org
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX/moc6oWjInrj
+ BaOCktK/u7BgSRHXu844zebc2HzoL/zKoEme6ZQ2KKGKSqi8bw2dQpTx9UG3zTwqxN44O0JFjdZ
+ U/7AVF/krKhAOZPQkwYXLiX83mbcIW8TmtJdKU5Q20x72Jy9+jB8h9kpq48I679HVAJe8epsYUq
+ Zeavu2Wf/PawhvUwwURFEsTQ0qqFMpIX1hOUEex/yUKKT1jucmAdcKMDMmJOquD90hz8QxJfF9a
+ ykNdnTLMCmpqNYfsVYf0gkuR2bcJ4WPf/1Ic9vDzdRVa3+C8HHmSY+0PRLn1GPbHCYfSybwdjGa
+ wDHB9hUWm0AprSP+7R8JxA4qqovR5ikjIbDL+CJuG7PaB5qCPXQIRCictKxvi4bky3RpIHQsyYD
+ hI4qENwtf6j+pPk3PNgB/iKza96s3z8j0TIkkU1hybnf1iLY2UWM+OS+ORLXQHFL2mIbaCODszi
+ iY3gPbFze8/odaCVYPg==
+X-Proofpoint-ORIG-GUID: n_vWBcxk6mmFZzLEMjZO5p4StuvVGT7Y
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b25324e cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=qMWoSTNsDcoQiBdHuD8A:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX1czW0M1bY0FS
+ ZIG2Z6gNIDGHje8mGjzxqPCptmMUct0odoY/DFrdaGFRyrwn1H8zhq6sGImlMr5b6Tf8Ddd7HYT
+ wSW+hLWHtGTjCUfosnAguwm8cWjZa2w=
+X-Proofpoint-GUID: n_vWBcxk6mmFZzLEMjZO5p4StuvVGT7Y
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180052
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: chipidea: host: skipping URB_NO_TRANSFER_DMA_MAP misses
-  unaligned URBs
-- [Low] usb: chipidea: host: Fixes tag cites 7ab8716713c9 instead of
-  fc53d5279094
---
+On 12/18/26 1:25 PM, Aditya Choudhury wrote:
+> Add a devicetree description for the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-commit 5d33ea7cd0786deb745a59e919fe4b59b27fcc13
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+[...]
 
-> usb: chipidea: host: Do not bounce pre-mapped URBs
->
-> With URB_NO_TRANSFER_DMA_MAP the controller writes to urb->transfer_dma,
-> not to the bounce buffer, which is then copied over the received data.
->
-> This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-> reports never change.
->
-> Pre-mapped buffers are aligned and at least 32 bytes long, so skip them.
->
-> Fixes: 7ab8716713c9 ("usb: chipidea: Fix DMA overwrite for Tegra")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> +		tsens0: thermal-sensor@c271000 {
+> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
+> +			reg = <0 0x0c271000 0 0x1000>,
+> +			      <0 0x0c222000 0 0x1000>;
+> +			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 640 IRQ_TYPE_LEVEL_HIGH 0>;
 
-[Severity: Low]
-Should the Fixes tag point to fc53d5279094 ("usb: chipidea: tegra: Support
-host mode") instead?
+Sashiko suggests we should wire these up to the wakeup-capable
+PDC interrupts: 26 for tsens0 uplow and 27 for tsens1 uplow
 
-That commit introduced ci_hdrc_alloc_dma_aligned_buffer() without checking
-URB_NO_TRANSFER_DMA_MAP, so pre-mapped URBs not 32-byte aligned (such as
-sync URBs in sound/usb/endpoint.c) already hit this overwrite before
-7ab8716713c9 ("usb: chipidea: Fix DMA overwrite for Tegra").
+> +			interrupt-names = "uplow", "critical";
+> +			#thermal-sensor-cells = <1>;
+> +			#qcom,sensors = <16>;
+> +		};
+> +
+> +		tsens1: thermal-sensor@c272000 {
+> +			compatible = "qcom,camano-tsens", "qcom,tsens-v2";
+> +			reg = <0 0x0c272000 0 0x1000>,
+> +			      <0 0x0c223000 0 0x1000>;
 
-With Cc: stable@vger.kernel.org, citing the later commit excludes older
-LTS branches like 6.1 that already carry the bug:
+Please use '0x0' instead of '0' for reg
 
-  Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
+With that:
 
-> diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-> index 3862aebccb231..597ea1283a052 100644
-> --- a/drivers/usb/chipidea/host.c
-> +++ b/drivers/usb/chipidea/host.c
-> @@ -416,7 +416,8 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct ur=
-b *urb, gfp_t mem_flags)
->  {
->  	struct ci_hdrc_dma_aligned_buffer *temp;
-> =20
-> -	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length =3D=3D 0)
-> +	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length =3D=3D 0
-> +	    || (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP))
->  		return 0;
->  	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
->  	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[Severity: Medium]
-Can unconditionally skipping URB_NO_TRANSFER_DMA_MAP leave unaligned or
-unpadded pre-mapped URBs unbounced on CI_HDRC_REQUIRES_ALIGNED_DMA hosts?
-
-In drivers/usb/core/devio.c, proc_do_submiturb() sets
-URB_NO_TRANSFER_DMA_MAP with transfer_dma offset by the user buffer
-address inside the mmap'd region, while find_memory_area() checks only
-byte-granularity bounds.
-
-On Tegra, where DMA writes full 32-bit words, an unaligned offset or
-non-4-byte-multiple length at the end of a sub-buffer or page can fail DMA
-or overwrite adjacent memory.
-
-The commit message claim that pre-mapped buffers are aligned and at least
-32 bytes long also does not hold in general; for example,
-sync_ep_set_params() in sound/usb/endpoint.c submits 4-byte pre-mapped
-URBs.
-
-Checking urb->transfer_dma alignment and either bouncing unaligned
-pre-mapped URBs (saving/restoring urb->transfer_dma and temporarily
-clearing URB_NO_TRANSFER_DMA_MAP when urb->transfer_buffer is valid) or
-rejecting them would avoid bypassing the hardware alignment requirement.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-chipidea-p=
-remapped-urb-v1-1-cfc615372085@gmail.com?part=3D1
+Konrad
