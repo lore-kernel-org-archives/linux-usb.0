@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797572309;
-	b=NF5SxadK/Fn8NJVI/4KbwflUKK1lyZKhBiivsZDKIK92UfjaMkgBO0O4PVPFNIPbBGls
-	 jKWqJCQ4vV4cTC6upIeMYUlHT7g+CIt0eiCFYWxbWh8XSu0DcD9YODzmrumA/g3fD7FQf
-	 WMP/7bjD9GstWTMQPjB16lV4tIFylbJoeedoxQUprEfqd7b4zBHXwv8StQeGPU//iKXBx
-	 89HkbyAhSo3B8oQewcq779prmzF52sNzrW8Y+FYpGoa0sb4ndN9GcyZwHvgL3CBXhYMhB
-	 xmx0rWjL/CtNsc2h/VwDzSn2AB42Yp+WJFjgf/DxsWqBgiuuIvSh3NNhw6o23B9rcMQ==
+	b=IreoxRxeo1nkWMR9UwcfQjQn9yzYDds6ooibxbcbPF1WiISvZDoqbLixDvi1J6eYUX47
+	 RzqAG5bwC94s1bL2/ambG9YLx5E1ya4LHVwEokcjbz+sDpGJO73C5pZRJaIzYWDC97ufN
+	 5PbAg6BC/e+PqsjYH9VeM3JaxkstvX6UpDa5MyEhuc9aZdTc23InR5ppavP/IrLY2ftyT
+	 VDPBKlP8asITxPZRUmKtyPFz/pkaunAFaWX7ajcCiK37fGY+rTutoWWhCIalJYFvFuUD8
+	 ftkI8Nz9CoJwwfXtpm3ZgwsRasTMYKuPWHdFhAAZGhcmd5OPqZOkzMe8+nlxKA1l/xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797572309;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=PHJ2mCc5KRYrq7RqHyksSy5j/BoANmu/wbIDJbQ313U=;
-	b=LVqX5Pe5L/zOovF14ZHqw5dwSyyBzHmSYjLRWi8rCo+pEiPFuyW+jsXqjciTN3Y7yul3
-	 t79iwjHgjobxP44DQF93IxlCxN+1E4nc7EiVNWS/TdrFuqBat8jtUmx03xfSbJNPkRMVP
-	 C3jf/kSoESrz4nqmhrqYIJkiyBXhvSKQCXxoFh32pOciQBBwX+viPnyM3Wm6kCtllPCgG
-	 S830zN7E6wDCmRcFRxWNt0+xNVaChH5vOXNU5LrciufWswM2Hlnu6bNTDBhX/EujkKCRO
-	 V/hBIihqwWBt3tf3CIiwRyLNqPnsIZ+V0IO2AFyhhoynvsjTiet8gL3RJidXJV5+2Kw==
+	bh=agsgHr1JFz7+ReYPgY4VcenicpzjYfTpIMN2X0jl7Jg=;
+	b=SGxa7VM5+xgwk7n3QE70nN7nGl9fw8w+voTMALAUVkcMTNSYEF4Ue3nQGHVcWn/eGtPM
+	 +YgAz7ao2aIkP7Ku9wVrw2QZwRtX4VExcU4jjha4o5H65khGggP22yFA/BJh6BtMm4AhS
+	 7VryF9MzwlJAjFfS/u8YP1KIBy+XOXCwevnXEeMw+lnAK4oQcK+BaKCAB+dTzbXpJ42bp
+	 Zw2Q1MwlqMPf69mr5O5SW6TW9s1ufYuKB8fdDeD//4vnlB176kFZBkaK03lIneEBMZOtS
+	 0CmEQ8IlXLDF8sAeP5735kcZsJEn3B5y25mhbWtI4qKjLwe9coJwSTA6D34kmFRdXsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=T7LXlqcM;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Z9OqACte;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7CD606A32D;
-	Fri, 18 Dec 2026 05:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7CD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECBF606A331;
+	Fri, 18 Dec 2026 05:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECBF606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=T7LXlqcM
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5bsw472271122, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Z9OqACte
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5btzY72271132, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797572274; bh=PHJ2mCc5KRYrq7RqHyksSy5j/BoANmu/wbIDJbQ313U=;
+	t=1797572276; bh=agsgHr1JFz7+ReYPgY4VcenicpzjYfTpIMN2X0jl7Jg=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=T7LXlqcMk4nNjZ14yYXRI5LRo22QgaWODlvtFeLD335Vr61UTiCQ1fVUBwF7SW3Sk
-	 WnPzn/GcRuH04C/Dq35myq3gNDqSePMDCI1Zx+HbyJehd2DHRkxXF5dBgH4AZyfsTv
-	 YBWjW8eJKKRrjFUIYGEpPykrJmP3jDSeCUsaARXG2EbV+y9XQLegyfpnZMCETHCi97
-	 EZuOCH9SwgAcjMbylxz4gre9FXgR7YV58Rb8BwJzy9qdtYF61hIXWXt0vQQ5b/qj8h
-	 ShcTDT2cmAMnX4+ZuCfpZqhO7NmEoX0VQ6paC5LBZw0LoD/8jPdz1DVZK0lur1BXwG
-	 NYTjlsEAgvGEA==
+	b=Z9OqACtelCFgnVL9l1p3oXM1+sHsQLO2g/C/zuOTleHOY+ft6A9S9alluVZAeb/QT
+	 dkohBHW+p8VDSJFFeHMKj5XLkgxRVsyGS+5plDkz3HYPfdunhMJHrB1upSSF90SiRg
+	 C2D7l194QzrKPA1G8d6hjpT2Rgm/U3tyCchzCOPdOm9eb0JyaToFTyPBEr6TSyInP7
+	 Z5cCq8RHiJwvRj8np8TLx6ZBmStspbsUvFAspbVy178B2wINOXvn5E0bzDpzhQINt7
+	 lmz8h3jjJ7dC30OCoE0VwQtw4Nf16NxXWVcnR4KJaQdFSWSfF395dhBLj0AflKZCh9
+	 EApvUOL4Th7/Q==
 Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5bsw472271122
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5btzY72271132
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 13:37:54 +0800
+	Fri, 18 Dec 2026 13:37:56 +0800
 Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
  RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:53 +0800
+ 15.2.2562.58; Fri, 18 Dec 2026 13:37:56 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
  RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:53 +0800
+ 15.2.2562.58; Fri, 18 Dec 2026 13:37:55 +0800
 Received: from fc44.realtek.com.tw (172.22.241.7) by
  RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:53 +0800
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:55 +0800
 From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 To: <davem@davemloft.net>, <kuba@kernel.org>
 CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v12 08/12] r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
-Date: Fri, 18 Dec 2026 13:37:45 +0800
-Message-ID: <20261218053749.45769-9-nic_swsd@realtek.com>
+Subject: [PATCH net-next v12 12/12] r8152: enable UPS for RTL8157 and RTL8159 QFN68
+Date: Fri, 18 Dec 2026 13:37:49 +0800
+Message-ID: <20261218053749.45769-13-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
 References: <20261218053749.45769-1-nic_swsd@realtek.com>
@@ -84,391 +84,236 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-RTL8159 is sold in QFN68 and QFN100 packages, and only QFN68 needs
-the u2phy backup-restore patch and enables UPS (in a later patch).
-There was previously no way to tell the two apart at runtime, since
-both used the same RTL_VER_17.
+RTL8157 and RTL8159 QFN68 support UPS, but rtl8157_runtime_enable()
+never toggled it on runtime suspend/resume, and r8156_ups_flags()
+used the older per-chip EEE/lite_mode encoding instead of the
+per-speed EEE flags their UPS firmware expects. RTL8159 QFN100 does
+not support UPS.
 
-Split RTL_VER_17 into RTL_VER_17_QFN68 and RTL_VER_17_QFN100 and
-update every switch/case on RTL_VER_17 in the driver to handle both.
-Detect the package by reading the new PLA_PKG_DET register
-(0xdc48, masked with PKG_MASK = 0x1e) via a new __rtl_get_pkg_det()
-helper, called from __rtl_get_hw_ver() when the chip ID is 0x2020:
-pkg_det value 0x1e/0x1c selects QFN68 and 0x18/0x1a selects QFN100.
-A genuine RTL8159 reports one of these, so any other value is a part
-the driver does not know and logs "Unknown package".  A failed read
-of the register is logged separately.  Both yield RTL_VER_UNKNOWN,
-which rtl8152_probe() and the configuration selector reject with
--ENODEV.  Before this patch every 0x2020 chip became RTL_VER_17, so a
-chip whose package cannot be identified no longer binds to r8152.
+Add r8157_ups_en(), mirroring r8156_ups_en(), and call it from
+rtl8157_runtime_enable() for VER_16/QFN68 only; QFN100 keeps its
+existing no-UPS behaviour there. Use r8157_ups_en(tp, false) in
+r8157_init() in place of r8156_ups_en(tp, false).
 
-Skipping only the firmware would not be enough, as the package also
-selects the QFN68-only u2phy backup-restore write in r8157_init() and,
-in a later patch, whether UPS is enabled.  Guessing could apply them
-to a part that does not support them.
+Extend r8156_ups_flags() with per-speed EEE flags
+(UPS_FLAGS_EN_100M_EEE/1000M_EEE/2500M_EEE/5000M_EEE/10G_EEE) and
+skip the lite_mode bits[6:5] encoding for VER_16/QFN68. Add
+ups_flags_speed() entries 10 and 11 for NWAY_5000M_FULL and
+NWAY_10000M_FULL, previously unmapped.
 
-The package register is read independently by the configuration
-selector, rtl8152_probe() and r8153_ecm_probe().  If the selector's
-read succeeds and the one in rtl8152_probe() fails after its retries,
-the device is left in vendor mode without a driver.  A genuine RTL8159
-can only be treated as unknown through such a read failure, which
-means the device is in trouble anyway.
+Add the USB_FW_USB_VER register (0xcfd7), used by the new
+r8157_ups_en() disable path.  A power cut clears the PLA firmware
+version register along with the patch, but the USB one survives while
+the USB patch is lost.  rtl8152_fw_mac_apply() skips a block whose
+version register is already current, so the disable path clears the USB
+version before hw_phy_cfg() applies the firmware again.
 
-QFN100 uses a different firmware image from QFN68, so rtl_fw_init()
-selects rtl8159-2.fw for it and keeps rtl8159-1.fw for QFN68.  QFN100
-no longer requests rtl8159-1.fw, which it did before this patch, and
-there is no fallback to it.  That image is the QFN68 one, and it is not
-known whether its PLA/USB blocks, which the previous patch now accepts,
-are safe on QFN100.
+On runtime resume, the disable path waits for the backup-restore to
+finish after a power cut on RTL8157 as well as RTL8159, before
+reconfiguring the PHY.  r8157_init() clears the power cut status before
+calling r8157_ups_en(), so this wait does not run at init; the PHY is
+configured by hw_phy_work after init instead.  If the wait in
+r8157_ups_en() times out, it marks the device inaccessible and logs,
+without queuing a reset, as r8157_init() does for RTL8159.  The
+interface then stays unusable until a replug or an unrelated reset,
+since r8157_ups_en() returns void and the error is not passed back.
+Recovery for these timeouts is left to a follow-up series.
 
-rtl8159-2.fw is meant to be distributed through linux-firmware, but has
-not been released yet.  Until it is installed, QFN100 devices log
-"unable to load firmware patch" and run without the PHY patch.  They
-still probe and link up, but connection speeds above 5GBit may not work.
-
-r8157_init() gains a QFN68-only write ("Enable u2phy backup restore
-patch", 0xb99c BIT(0)) that does not apply to QFN100.
-
-Fixes: a51e171e176c ("r8152: Add firmware upload capability for RTL8157/RTL8159")
 Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 ---
- drivers/net/usb/r8152.c | 122 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 100 insertions(+), 22 deletions(-)
+ drivers/net/usb/r8152.c | 128 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 117 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index 4da26472af9ac..d5a86c8a9a335 100644
+index 20402ab8d4caf..4d6772272d005 100644
 --- a/drivers/net/usb/r8152.c
 +++ b/drivers/net/usb/r8152.c
-@@ -64,6 +64,7 @@
- #define PLA_MACDBG_POST		0xd38e	/* RTL_VER_04 only */
- #define PLA_EXTRA_STATUS	0xd398
- #define PLA_GPHY_CTRL		0xd3ae
-+#define PLA_PKG_DET		0xdc48
- #define PLA_POL_GPIO_CTRL	0xdc6a
- #define PLA_EFUSE_DATA		0xdd00
- #define PLA_EFUSE_CMD		0xdd02
-@@ -291,6 +292,9 @@
- #define IFG_144NS		BIT(9)
- #define IFG_96NS		(BIT(9) | BIT(8))
+@@ -132,6 +132,7 @@
+ #define USB_BURST_SIZE		0xcfc0
+ #define USB_FW_FIX_EN0		0xcfca
+ #define USB_FW_FIX_EN1		0xcfcc
++#define USB_FW_USB_VER		0xcfd7
+ #define USB_LPM_CONFIG		0xcfd8
+ #define USB_ECM_OPTION		0xcfee
+ #define USB_CSTMR		0xcfef	/* RTL8153A */
+@@ -619,6 +620,11 @@
+ #define UPS_FLAGS_250M_CKDIV		BIT(2)
+ #define UPS_FLAGS_EN_ALDPS		BIT(3)
+ #define UPS_FLAGS_CTAP_SHORT_DIS	BIT(4)
++#define UPS_FLAGS_EN_100M_EEE		BIT(9)
++#define UPS_FLAGS_EN_1000M_EEE		BIT(10)
++#define UPS_FLAGS_EN_2500M_EEE		BIT(11)
++#define UPS_FLAGS_EN_5000M_EEE		BIT(12)
++#define UPS_FLAGS_EN_10G_EEE		BIT(13)
+ #define UPS_FLAGS_SPEED_MASK		(0xf << 16)
+ #define ups_flags_speed(x)		((x) << 16)
+ #define UPS_FLAGS_EN_EEE		BIT(20)
+@@ -4152,8 +4158,27 @@ static void r8156_ups_flags(struct r8152 *tp)
+ 	if (tp->ups_info.aldps)
+ 		ups_flags |= UPS_FLAGS_EN_ALDPS;
  
-+/* PLA_PKG_DET */
-+#define PKG_MASK		0x1e
-+
- /* PLA_MTPS */
- #define MTPS_JUMBO		(12 * 1024 / 64)
- #define MTPS_DEFAULT		(6 * 1024 / 64)
-@@ -1259,7 +1263,8 @@ enum rtl_version {
- 	RTL_VER_14,
- 	RTL_VER_15,
- 	RTL_VER_16,
--	RTL_VER_17,
-+	RTL_VER_17_QFN68,
-+	RTL_VER_17_QFN100,
- 
- 	RTL_VER_MAX
- };
-@@ -3424,7 +3429,8 @@ static void rtl8152_nic_reset(struct r8152 *tp)
- 		break;
- 
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_CR, CR_RE | CR_TE);
- 		break;
- 
-@@ -3464,7 +3470,7 @@ static void rtl_eee_plus_en(struct r8152 *tp, bool enable)
- 
- static void rtl_set_eee_plus(struct r8152 *tp)
- {
--	if (tp->version == RTL_VER_17)
-+	if (tp->version == RTL_VER_17_QFN68 || tp->version == RTL_VER_17_QFN100)
- 		return rtl_eee_plus_en(tp, false);
- 
- 	if (rtl8152_get_speed(tp) & _10bps)
-@@ -3652,7 +3658,8 @@ static void r8153_set_rx_early_timeout(struct r8152 *tp)
- 	case RTL_VER_13:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EARLY_TIMEOUT,
- 			       640 / 8);
- 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EXTRA_AGGR_TMR,
-@@ -3697,7 +3704,8 @@ static void r8153_set_rx_early_size(struct r8152 *tp)
- 			       ocp_data / 8);
- 		break;
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		ocp_write_word(tp, MCU_TYPE_USB, USB_RX_EARLY_SIZE,
- 			       ocp_data / 16);
- 		break;
-@@ -3813,6 +3821,8 @@ static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
- 	case RTL_VER_13:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 	default:
- 		if (enable)
- 			ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_RCR1,
-@@ -4493,6 +4503,8 @@ static void r8153_teredo_off(struct r8152 *tp)
- 	case RTL_VER_14:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 	default:
- 		/* The bit 0 ~ 7 are relative with teredo settings. They are
- 		 * W1C (write 1 to clear), so set all 1 to disable it.
-@@ -4547,7 +4559,8 @@ static void rtl_clear_bp(struct r8152 *tp, u16 type)
- 		break;
- 	case RTL_VER_14:
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 	default:
- 		ocp_write_word(tp, type, USB_BP2_EN, 0);
- 		bp_num = 16;
-@@ -4659,7 +4672,8 @@ static bool rtl8152_is_fw_phy_speed_up_ok(struct r8152 *tp, struct fw_phy_speed_
- 	case RTL_VER_13:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 	default:
- 		break;
- 	}
-@@ -4906,7 +4920,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
- 			break;
- 		case RTL_VER_14:
- 		case RTL_VER_16:
--		case RTL_VER_17:
+-	if (tp->ups_info.eee)
+-		ups_flags |= UPS_FLAGS_EN_EEE;
++	if (tp->ups_info.eee) {
++		switch (tp->version) {
 +		case RTL_VER_17_QFN68:
-+		case RTL_VER_17_QFN100:
- 			fw_reg = 0xf800;
- 			bp_ba_addr = PLA_BP_BA;
- 			bp_en_addr = USB_BP2_EN;
-@@ -4936,7 +4951,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
- 		case RTL_VER_14:
- 		case RTL_VER_15:
- 		case RTL_VER_16:
--		case RTL_VER_17:
-+		case RTL_VER_17_QFN68:
-+		case RTL_VER_17_QFN100:
- 			fw_reg = 0xe600;
- 			bp_ba_addr = USB_BP_BA;
- 			bp_en_addr = USB_BP2_EN;
-@@ -5823,7 +5839,8 @@ static void rtl_eee_enable(struct r8152 *tp, bool enable)
- 	case RTL_VER_13:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		if (enable) {
- 			r8156_eee_en(tp, true);
- 			ocp_reg_write(tp, OCP_EEE_ADV, tp->eee_adv);
-@@ -6014,7 +6031,8 @@ static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
- 		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
++			if (tp->eee_adv & MDIO_EEE_10GT)
++				ups_flags |= UPS_FLAGS_EN_10G_EEE;
++			fallthrough;
++		case RTL_VER_16:
++			if (tp->eee_adv & MDIO_EEE_100TX)
++				ups_flags |= UPS_FLAGS_EN_100M_EEE;
++			if (tp->eee_adv & MDIO_EEE_1000T)
++				ups_flags |= UPS_FLAGS_EN_1000M_EEE;
++			if (tp->eee_adv2 & MDIO_EEE_2_5GT)
++				ups_flags |= UPS_FLAGS_EN_2500M_EEE;
++			if (tp->eee_adv2 & MDIO_EEE_5GT)
++				ups_flags |= UPS_FLAGS_EN_5000M_EEE;
++			break;
++		default:
++			ups_flags |= UPS_FLAGS_EN_EEE;
++			break;
++		}
++	}
+ 
+ 	if (tp->ups_info.flow_control)
+ 		ups_flags |= UPS_FLAGS_EN_FLOW_CTR;
+@@ -4204,20 +4229,33 @@ static void r8156_ups_flags(struct r8152 *tp)
+ 	case NWAY_2500M_FULL:
+ 		ups_flags |= ups_flags_speed(9);
  		break;
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		num_pause_pkts = 0xa;
- 		ratio = 10000;
- 
-@@ -6513,7 +6531,7 @@ static int rtl8156_enable(struct r8152 *tp)
- 	set_tx_qlen(tp);
- 	rtl_set_eee_plus(tp);
- 
--	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_17)
-+	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_17_QFN100)
- 		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_RX_AGGR_NUM, RX_AGGR_NUM_MASK);
- 
- 	r8153_set_rx_early_timeout(tp);
-@@ -7009,7 +7027,8 @@ static void rtl8156_up(struct r8152 *tp)
- 		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
- 		break;
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		/* Enable Clear_SDR */
- 		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
- 		/* Clear SDR bit */
-@@ -7053,7 +7072,8 @@ static void rtl8156_down(struct r8152 *tp)
- 
- 	switch (tp->version) {
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_RMS, 1526);
- 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_MTPS, 10 * 1024 / 64);
- 		break;
-@@ -8261,7 +8281,8 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write_w0w1(tp, 0x809d, 0xff00, 0x5000);
- 		break;
- 
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		/* Disable bypass turn off clk in ALDPS */
- 		ocp_byte_clr_bits(tp, MCU_TYPE_PLA, 0xd3c8, BIT(0));
- 
-@@ -8655,7 +8676,8 @@ static void r8157_init(struct r8152 *tp)
- 		return;
- 
- 	switch (tp->version) {
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		if (r8159_wait_backup_restore(tp)) {
- 			rtl_set_inaccessible(tp);
- 			dev_err(&tp->intf->dev,
-@@ -8702,7 +8724,8 @@ static void r8157_init(struct r8152 *tp)
- 	ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(11));
- 
- 	switch (tp->version) {
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		/* Disable FW u1u2 patch option */
- 		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xb9a6, BIT(0));
- 		break;
-@@ -8740,7 +8763,11 @@ static void r8157_init(struct r8152 *tp)
- 	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
- 
- 	switch (tp->version) {
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+		/* Enable u2phy backup restore patch */
-+		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xb99c, BIT(0));
-+		fallthrough;
-+	case RTL_VER_17_QFN100:
- 		/* Enable u3phy patch backup */
- 		ocp_write_word(tp, MCU_TYPE_USB, 0xb9a2, 0x0448);
- 		break;
-@@ -10134,7 +10161,8 @@ static int rtl_ops_init(struct r8152 *tp)
- 		r8157_desc_init(tp);
- 		break;
- 
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		tp->eee_en		= true;
- 		tp->eee_adv		= MDIO_EEE_100TX | MDIO_EEE_1000T | MDIO_EEE_10GT;
- 		tp->eee_adv2		= MDIO_EEE_2_5GT | MDIO_EEE_5GT;
-@@ -10175,6 +10203,7 @@ static int rtl_ops_init(struct r8152 *tp)
- #define FIRMWARE_8156B_2	"rtl_nic/rtl8156b-2.fw"
- #define FIRMWARE_8157_1		"rtl_nic/rtl8157-1.fw"
- #define FIRMWARE_8159_1		"rtl_nic/rtl8159-1.fw"
-+#define FIRMWARE_8159_2		"rtl_nic/rtl8159-2.fw"
- 
- MODULE_FIRMWARE(FIRMWARE_8153A_2);
- MODULE_FIRMWARE(FIRMWARE_8153A_3);
-@@ -10185,6 +10214,7 @@ MODULE_FIRMWARE(FIRMWARE_8156A_2);
- MODULE_FIRMWARE(FIRMWARE_8156B_2);
- MODULE_FIRMWARE(FIRMWARE_8157_1);
- MODULE_FIRMWARE(FIRMWARE_8159_1);
-+MODULE_FIRMWARE(FIRMWARE_8159_2);
- 
- static int rtl_fw_init(struct r8152 *tp)
- {
-@@ -10226,9 +10256,12 @@ static int rtl_fw_init(struct r8152 *tp)
- 	case RTL_VER_16:
- 		rtl_fw->fw_name		= FIRMWARE_8157_1;
- 		break;
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
- 		rtl_fw->fw_name		= FIRMWARE_8159_1;
- 		break;
-+	case RTL_VER_17_QFN100:
-+		rtl_fw->fw_name		= FIRMWARE_8159_2;
++	case NWAY_5000M_FULL:
++		ups_flags |= ups_flags_speed(10);
++		break;
++	case NWAY_10000M_FULL:
++		ups_flags |= ups_flags_speed(11);
 +		break;
  	default:
  		break;
  	}
-@@ -10236,9 +10269,40 @@ static int rtl_fw_init(struct r8152 *tp)
- 	return 0;
- }
  
-+static int __rtl_get_pkg_det(struct usb_device *udev, u32 *pkg_det)
-+{
-+	__le32 *tmp;
-+	int ret, i;
-+
-+	tmp = kmalloc_obj(*tmp);
-+	if (!tmp)
-+		return -ENOMEM;
-+
-+	for (i = 0, ret = 0; i < 3 && ret != 4; i++)
-+		ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
-+				      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
-+				      PLA_PKG_DET, MCU_TYPE_PLA, tmp,
-+				      sizeof(*tmp), USB_CTRL_GET_TIMEOUT);
-+
-+	if (ret == sizeof(*tmp)) {
-+		if (i != 1)
-+			dev_warn(&udev->dev,
-+				 "Needed %d retries to read package\n", i - 1);
-+
-+		*pkg_det = __le32_to_cpu(*tmp) & PKG_MASK;
-+		ret = 0;
-+	} else if (ret >= 0) {
-+		ret = -EIO;
-+	}
-+
-+	kfree(tmp);
-+	return ret;
-+}
-+
- static u8 __rtl_get_hw_ver(struct usb_device *udev)
- {
- 	u32 ocp_data = 0;
-+	u32 pkg_det = 0;
- 	__le32 *tmp;
- 	u8 version;
- 	int ret;
-@@ -10321,7 +10385,20 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
- 		version = RTL_VER_16;
+-	switch (tp->ups_info.lite_mode) {
+-	case 1:
+-		ups_flags |= 0 << 5;
+-		break;
+-	case 2:
+-		ups_flags |= 2 << 5;
++	switch (tp->version) {
++	case RTL_VER_16:
++	case RTL_VER_17_QFN68:
  		break;
- 	case 0x2020:
--		version = RTL_VER_17;
-+		ret = __rtl_get_pkg_det(udev, &pkg_det);
-+		if (ret < 0) {
-+			version = RTL_VER_UNKNOWN;
-+			dev_err(&udev->dev, "Failed to read package: %d\n",
-+				ret);
-+		} else if (pkg_det == 0x1e || pkg_det == 0x1c) {
-+			version = RTL_VER_17_QFN68;
-+		} else if (pkg_det == 0x18 || pkg_det == 0x1a) {
-+			version = RTL_VER_17_QFN100;
-+		} else {
-+			version = RTL_VER_UNKNOWN;
-+			dev_err(&udev->dev, "Unknown package 0x%04x\n",
-+				pkg_det);
+-	case 0:
+ 	default:
+-		ups_flags |= 1 << 5;
++		switch (tp->ups_info.lite_mode) {
++		case 1:
++			ups_flags |= 0 << 5;
++			break;
++		case 2:
++			ups_flags |= 2 << 5;
++			break;
++		case 0:
++		default:
++			ups_flags |= 1 << 5;
++			break;
 +		}
  		break;
- 	default:
- 		version = RTL_VER_UNKNOWN;
-@@ -10480,7 +10557,8 @@ static int rtl8152_probe_once(struct usb_interface *intf,
- 	case RTL_VER_13:
- 	case RTL_VER_15:
- 	case RTL_VER_16:
--	case RTL_VER_17:
-+	case RTL_VER_17_QFN68:
-+	case RTL_VER_17_QFN100:
- 		netdev->max_mtu = size_to_mtu(16 * 1024);
- 		break;
- 	case RTL_VER_01:
+ 	}
+ 
+@@ -4390,6 +4428,55 @@ static void r8156_ups_en(struct r8152 *tp, bool enable)
+ 	}
+ }
+ 
++static void r8157_ups_en(struct r8152 *tp, bool enable)
++{
++	u32 ocp_data;
++	int ret;
++
++	if (enable) {
++		r8156_ups_flags(tp);
++
++		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
++				  UPS_EN | USP_PREWAKE | PHASE2_EN);
++
++		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_MISC_2,
++				  UPS_FORCE_PWR_DOWN);
++	} else {
++		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
++				  UPS_EN | USP_PREWAKE);
++
++		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_MISC_2,
++				  UPS_FORCE_PWR_DOWN);
++
++		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
++			ret = read_poll_timeout(ocp_read_word, ocp_data,
++						test_bit(RTL8152_INACCESSIBLE,
++							 &tp->flags) ||
++						(ocp_data & BACKUP_RESTRORE),
++						200, 20000, false, tp,
++						MCU_TYPE_USB, USB_GPHY_CTRL);
++
++			if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
++				return;
++
++			if (ret) {
++				rtl_set_inaccessible(tp);
++				dev_err(&tp->intf->dev,
++					"backup-restore timed out\n");
++				return;
++			}
++
++			/* clear USB fw_ver_reg */
++			ocp_write_byte(tp, MCU_TYPE_USB, USB_FW_USB_VER, 0);
++
++			tp->rtl_ops.hw_phy_cfg(tp);
++
++			rtl8152_set_speed(tp, tp->autoneg, tp->speed,
++					  tp->duplex, tp->advertising);
++		}
++	}
++}
++
+ static void r8153_power_cut_en(struct r8152 *tp, bool enable)
+ {
+ 	if (enable)
+@@ -4548,9 +4635,28 @@ static void rtl8157_runtime_enable(struct r8152 *tp, bool enable)
+ 		r8153b_u1u2en(tp, false);
+ 		r8157_u2p3en(tp, false);
+ 		rtl_runtime_suspend_enable(tp, true);
++
++		switch (tp->version) {
++		case RTL_VER_16:
++		case RTL_VER_17_QFN68:
++			r8157_ups_en(tp, true);
++			break;
++		default:
++			break;
++		}
+ 	} else {
+ 		r8153_queue_wake(tp, false);
+ 		rtl_runtime_suspend_enable(tp, false);
++
++		switch (tp->version) {
++		case RTL_VER_16:
++		case RTL_VER_17_QFN68:
++			r8157_ups_en(tp, false);
++			break;
++		default:
++			break;
++		}
++
+ 		r8157_u2p3en(tp, true);
+ 		if (tp->udev->speed >= USB_SPEED_SUPER)
+ 			r8153b_u1u2en(tp, true);
+@@ -8961,7 +9067,7 @@ static void r8157_init(struct r8152 *tp)
+ 	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
+ 
+ 	r8157_power_cut_en(tp, false);
+-	r8156_ups_en(tp, false);
++	r8157_ups_en(tp, false);
+ 	r8153_queue_wake(tp, false);
+ 	rtl_runtime_suspend_enable(tp, false);
+ 
 -- 
 2.34.1
 
