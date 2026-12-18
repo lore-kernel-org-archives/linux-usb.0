@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628945;
-	b=G8dKJn1a2lkIEGQTpQU5jR3aR1ABaq3E7taHmEQtpuYC3EHiXKHt9hOW+bJ7/pI/lfH+
-	 v01sH3zRfNNazt7QU9snB0a4+u61CqYYwxRkaHTigC4mjbj12Xq+FTdSVCtoawxVTAXHA
-	 mZhYQW0dZHs3rGJD99gd9NRKBnVLUaxiC2LtiUgBIalvnYER5gQIBlAubDSFIn3La5mTK
-	 a2xdb7DsqMfKOwC/fQ6dFQ38RwyBjJjuCZswtVcbBSqv72E2ECKd/xUDJkqvfZWnq97pJ
-	 47XmVjl3qcYzp95aBJPCn7PDhFiLn1PQiCM8qsNvCTbj4u9vCBsnAQwBCaOFi6fAQoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628945;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.134
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797630007;
+	b=ztfSm161F2+4lW9NBF8Lo4Uvd5YGQTVvgIIoR0E061XaXu20ZhnDtDGXutfTDFfaKgxn
+	 NBGWAPcwOiwACzpJd6H1vMn6fLxgS9YIR1MfwGSQmwklCuQn9t6OrXPrhpcL+gWj2wUvV
+	 EP61sdGesRnaixze4lSC5+RLNwf009LhJ7NPbTseu0C/86veYb5BRVMgtIE+9/s28iP94
+	 ihGn/lo7U59Btd/P0LiOneqiJ/taVp6DS8n0adJr/PomLu/56PTEBip0Pn63pn6HIssoK
+	 VqcAZ4716fALhmatC3RgZj6RYsGGSCqg4tUWRuppXH4jC7yo5ZVlMgN5Ydvdw/h9bxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630007;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-	b=LaRzFyWceAe6C6AEi1CvO9Z44Wyp+6S35KYjUeHQKNE7GOF4ofgm62ZramUOBJ0Cevlh
-	 frrFcWSRjolmW+hZg6gGm7X7kpevhG8xN/qqFqhtTN/zt9pnybwZBpTXZmDDmcOXKrqBH
-	 ML7IhZIz4B8JXMVZSoAvCp2sSQ299RgBqet+wtWZWSdzBCtOaMlXiYEvbROmCJ3UWDzYn
-	 vCrdpRmi7I8wXPe0Cp1+9zIff9lz2uB9zwRF4SsJMdDdKTK2vwVOJ9VJwTF/cZiT7swHM
-	 bzt5ZpTi8uhxZoAmWqLP7qVAQ6NTbSW7P7RVMMFWjxTGr2pfOy7bki28jcMDbyiDtpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="QKc7BjA/";
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=q/THdwgyG8sEP4RaIN6gjd0Z9DHvw/aiminUt6vZlMk=;
+	b=4DLD3DgmwEY3Pl2Dy05B1Y9aCdXOM6eVB0T6p3EBWwLQ7jgXT+iV2m9Yb5dZM78F7QdZ
+	 FJsjAKg0oFrAQ1pGYHBQjtBcNCZCUjEdKdXx+PVId1I46hO33cg7fhi3g+fkEGw4dMIC6
+	 eane+Zu3NW2jFcffh2F0r42+u3eaZJ3hmcVrUJpLhEkQrRu69ZepODTrioHxMb82if2Cz
+	 LxntEkrzdSjx601WHDTzuF2XD1BvKdSBRJKLMO/M/VefVWS+7xW29CCjziINpIOJjvS9P
+	 mMIXDtJQ5lyijfeUGF24nrKStwP4Qmltkzg3K8dvwf50/JsYJaIEhTHicvxxsw+p0Aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwpA4dg+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.134
+Received: from mail-ej2-f6.google.com (mail-ej2-f6.google.com [74.125.228.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B12606A32F
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 21:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1117B606A32D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 21:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1117B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=QKc7BjA/
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56026665960so31175881cf.2
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:22:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwpA4dg+
+Received: by mail-ej2-f6.google.com with SMTP id a640c23a62f3a-c557c2960aeso138428866b.0
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:40:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630005; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WR5hKYLajI0me4v/+4upwi7czg9/DCtqe3/Kk8JqVTeUvEMQf3wxcRQahlM98iE3QX
+         rc2u27Ovs6hDx/iWipGJgokTzmUBAPuCV99tcd3YKahtHwi8zAp2ObFGVO+2r/5YtBIb
+         NGaPtFmb+vRNCeUfZgd2A9sIHialzN6EFY/kMUrXyhdhOOqeACenVRz9Uy2ZI/DNEbfb
+         4WVoVfWrTwH4oN0QHtYQ6TEZAdlqcVkT/Ct1t+LNbUphkUWaQl/BIcqokAFgn9ctOIv1
+         GtJk80/MYPpc83UQdTIEUGQxn8ZhemAjjvdd8c6D6ZAnHwtEPSjrMl2NxpvkQYG0Gxyg
+         qStA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=q/THdwgyG8sEP4RaIN6gjd0Z9DHvw/aiminUt6vZlMk=;
+        fh=9pD3jTTaUBdbCP1iU3lsfRC+UDED3/C88DFNfnFNxCs=;
+        b=k/GB3ALnYUtTPA/777wEWMctE7pSS4YIQE1iXaMF7ve2ed43j+APXa2muXyR9EkwOo
+         HqHac0UhMgCE44m8QcsU4QPp1EdqrY/+GuGTM3l6AQHrzbyodlDBqNDuu7PqTpwstTxS
+         zqpZOwO/6FITaBvGmZxgV+XERvuJQYeiz05eYJ1qT3JpPY9+WwQcIBeUp/ZEZsLRLzgM
+         qYIUz8glgUO0EA/WJtSLs856Mxoz1HvA8gtrCozRb9N/OgMBA8IauYMt1vnIBXpT7DoQ
+         gGaTUWCEgPmfP8BaQm4K1Hn3b+L3+RrhlzRAPyhJKFCicgmnXSGezUxBLOZnjkxxEP5y
+         gOBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797628943; x=1798233743; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797630005; x=1798234805; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-        b=QKc7BjA/HSoSZwnNtQSNrGKwa+scJlMVEKROiCB7V/NSxo5zctEyWoNTH5cB5anlMV
-         L9wqOhg3OlQfOQ9X2iUCDn29bLjVJxIAes9TNRjVHvxqrf14c0uY1WmHgjSvKM9VfUFw
-         JCEvYQqRpXZM1PLXAP5qNBPYuwOl9e3bkByN7y7UqDgRDrwcBylwrxUARxSpmx09famQ
-         FSL8XpB+9vAFG/9KiZKOiE8Tj7ndhG/Vf2c0Y8xz3/EcWsPCrbaOg2AHm5Is0SAJfEtg
-         +Yc4n4nWzILnVxvlTS5qlvvqHH8DIPUKu8nNYitC8q03SV+bosvJRUHYJlu4Cxis2+jj
-         kvAQ==
+        bh=q/THdwgyG8sEP4RaIN6gjd0Z9DHvw/aiminUt6vZlMk=;
+        b=NwpA4dg+xn2FUlb5RsEnOy6lx5F71dE6TmHC5ukdTpgCWwWGQWTixfDSopNNKUhQPs
+         zzYyQthCQEdUgsTn+iBeZcX6EWppHYgz9gH4n8rdaIWiwPtbUL5Glrz+MgxL3M4fcq+E
+         Cn6NKed+gQ+40GNAKC+0gB6i3MR3yMxGR5iz+50iQR+JwkfyexQvHsQ388/ODj+Vlesw
+         M5jS4uhaP4G8B7gJTvlyYkAxgjVWxI37UkxW+nhd6lle1BFCCjBQEWmwZzT4vyZeP1a4
+         xKN41LFMFKz7mrRLfUil0phpmHDqkvi4PjQzPmxoQ5ktKOKQ30IOSjMnPM0qHPEJHlGT
+         5J/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797628943; x=1798233743;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797630005; x=1798234805;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-        b=sc0QtRojMEFGIN9hxj1wUfAEuzrlr0g9eQT38WFHtV6ulYSEmfb4X7yU1KW2hfPuoN
-         F+Zqj/EUTstjOx1eJgIZ8oTNbJPA4zidLIu/3s8gNNXeHWez/84vg0nU6zd9C+U4/xoA
-         iV2Zm3HjTHmSqjeLNs1zvmCfJ2lM0wcmCndsVV1b+Y4OuXI3aFrqQOvGnbHmxMtO0Ac2
-         kVgXpWb1+l8IJK2/8jyOPNDperRBXKlTNH/VLY/PaPkCtGuuhe6ls1sKbgfEjTBAxIjf
-         t/D8O69yUSffsiQbF0kbmjUBB+466/el5Q/NjE5PUFhLq5bjLDJcvY8lqXQ9DEIYET4E
-         ETCw==
-X-Forwarded-Encrypted: i=1; AL+hErFQM6xLEvbbWty1P0H8Z63J4ZXy+ku36PBKJJNSlhxjt19fOnRl18EoBcpWDpmnv3T4rC3fk7UweV8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlzHz+oZ0KaJzY5cms0F3BBJW28cF9DYBafUtRGd+rzDfOrwyG
-	O/AJ+WLOyNpD695kuEiFZP0FYDjXIa7RiMY6DgoX5JVZJB4ifYEkpvSlO8d67YIGJg==
-X-Gm-Gg: AZFdTZeB0wVJDwvamGfrvTnUfw8mjSwwjC4FqvWuSP8BKaVPQCEMIiT7wb6nz1t1IhR
-	MnhYvqa3P1D7i5iNhDpA/0T0augbhuAGEJjIcwFxU3BAzC16K4QwdTBcoPLfY8yRPK5TrgnED6D
-	VV0pIFFt+XIjwOLSsVsuq6kUS6jHxLh+VmwnafBWWE44aIo2EbdfUnbjXdK95GnzPh/vMYA3q5J
-	bVdjqMBHKneimoF6TKx1FvMgtZhw3ZYGT5ySM6Z/JNBZri4QWgdWZKbjgqQ0uo06Dk76Sdd8dNX
-	zNwLBol3VJ1uxyaJ2wNlHoBW/nJPUniNh7r30Z0U5nNR1Cm5Q5fJSiaJu/ZNkQOLYLyYr176fjT
-	yCXcRyoHf/lN9kJp1A4Qr10EuAfr8o31GvtjnxTKNEWnToPMG1JaXzwu2uu42xvymV5PfZsJjL4
-	dDcDqjrZAFot1b1kSI4hgqQTY60P8oroInINoy6XOghX6vn0SCb+Dp4JBEqmMawsYp6QrywAy4c
-	GKJf8TMf2Rv2xoSIj8NwiWeRQCMZMbDejMQEeDQIdRYViL+lV1w1MXRVNN0KNYMa+YyzuD9s3Hd
-	RBTx8s4pqt/agbhlkKiDm8HpP1cDNxcXL8aJcFLPAZ13z+nhY/Y=
-X-Received: by 2002:a05:622a:8d05:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-56050b4a5bcmr99467421cf.67.1797628943260;
-        Fri, 18 Dec 2026 13:22:23 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8060sm79232151cf.3.2026.12.18.13.22.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:22:22 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:22:19 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 1/6] usb: gadget: gadgetfs: fix ep0 request lifetime
- on unbind
-Message-ID: <8bcbbeae-e2f5-4523-9bd3-f618d2ef3157@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
+        bh=q/THdwgyG8sEP4RaIN6gjd0Z9DHvw/aiminUt6vZlMk=;
+        b=UZNOb2PKFo83WrxzgCQWhMz5giWnkQsx3WreCMLVXmiuWj4rEe1uygbnVpFYZKVnu3
+         zEUIm6CjDCLXlI6uPw+vRCqEVIc5HZw8wJ3iZ0G2EaG60tkmH4y1IJhvu9tutglkn1dY
+         c+Ic0zDkhv0UdlEKpo1LaOcNEmYnT6UsLkijhXDq4PqM9Y8tSEHlyDTlccqUrTp5MGaP
+         T1c8PkC+vX8LLyJrNNPLXneiau5FAnsSOm1GWsI3IZSCcU2eeVdHB/jIZD1MTv0yhiNK
+         qNfWgBWtu05RGqW2Alr16TmUFjo6QeQX0s+QLvYXWXKSDJpCkhqSye4Ze+xAuoi5KAL+
+         +GOw==
+X-Forwarded-Encrypted: i=1; AL+hErEcja0VAxXohVAboH27JoPLsJmF1g0TVhj6kxGY/IRLIeZuTidKU6TOIcA97I99n6walsA2emhUW7Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaszhUF0IxnASaPtrCEDUh2egWbsu07h1p3f51A7DOqa5MBVBQ
+	bDN3Mty99d6c3Pu+clbNMFBRZupFpDDApMz5NnO0eqCwV+WjvCDuBApSkRLaNxYpcxPaWX9QbGw
+	WdwfvWYWWi6IQ6GRqXGFlzkpDaUrX+M4=
+X-Gm-Gg: AZFdTZe10EpnqRjBU+TtgwB2LGoQhoUfU5+o57mxnzuQFJ6kZwML08sq7RbUgmO9QgP
+	p90YxnUkEn9a/nYpHIoWPWydjjsfWApoG1P7W4UygxRpZMthBZ5hsb2pngO0DZ/mnemtPVAxUde
+	g2XG2n48kSPZNspWTZas/tfyMxVzHaqH2lsYkfJkBhjn71CHyEWpR+ZDZW7fdFJUKj2GWVTPTuN
+	V5cdOV6iYqn7YBcSoVjn737l/6ZZ4Y7ny6o2UCfsPro2imLOvrEep0IpYN6v6dYaHMe0ZmXlMtf
+	qthIxjrIXJJj58nnJTIlwlcxisEWRYxKT9hUdrpqDg/j8HghFQ2KE2EfJcnWHiQmSOS0zIgfVSj
+	Ws9Wh79dAoVyMgWwHFFb4Bv3xrirB1o+k++0pIcjDDEvu8U0gQoI5Nb6XEV6AtZ7VTVJ0moR8ba
+	/Rc2iuUynBQUenUL3v
+X-Received: by 2002:a17:907:9405:b0:c56:40cf:dbf0 with SMTP id
+ a640c23a62f3a-c598a49c011mr178506866b.7.1797630005018; Fri, 18 Dec 2026
+ 13:40:05 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,296 +105,205 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
+References: <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
+ <20261216121328.GL210128@black.igk.intel.com> <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
+ <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
+ <20261217112803.GN210128@black.igk.intel.com> <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
+ <20261217135535.GA2780@qnap.lan> <CAKj1K6FtPeB9SZyBhAE0y-rsjizNUC5pZ3OVhCCRMTHW2m3M5g@mail.gmail.com>
+ <20261218082336.GA167635@black.igk.intel.com> <CAKj1K6FVVjDhfLTjR==R1O-EEt6FKjDjYS_gdYcrXko__jWQeg@mail.gmail.com>
+ <20261218132643.GB167635@black.igk.intel.com>
+In-Reply-To: <20261218132643.GB167635@black.igk.intel.com>
+From: =?UTF-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
+Date: Sat, 19 Dec 2026 06:39:48 +0900
+X-Gm-Features: Aa3M54qF2OvH3IaHbyqndp4gBUrKJ1jjdl0BFttAsQGBW9HpoZTyFu4ukZCCDXo
+Message-ID: <CAKj1K6EiFkP6pu_=Fpzvd1fLNhZsu2uJMuP5xdcLyNnrtcPdug@mail.gmail.com>
+Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
+ host-to-host link does not come back after replug on JHL9580; delaying the
+ retimer scan avoids it
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com, YehezkelShB@gmail.com, 
+	linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 11:41:15PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
-> 
-> gadgetfs_unbind() frees the preallocated ep0 request after disconnecting
-> the gadget, assuming that no I/O remains active.
-> 
-> With controllers such as dummy_hcd, disconnecting does not necessarily
-> drain ep0, so a delayed userspace response can leave dev->req queued
-> when it is freed.  This triggers the warning in dummy_free_request() and
-> a use-after-free when dummy_udc_stop() subsequently drains the endpoint
-> queue.
-> 
-> Complete all ep0 requests through ep0_complete(), using
-> dev->setup_out_pending to distinguish delegated control-OUT data stages,
-> and submit them through a shared queue_ep0_req() helper that tracks
-> dev->ep0_req_queued under dev->lock and wakes dev->wait whenever the
-> flag clears.  Track dynamically allocated ep0 buffers separately in
-> dev->ep0_req_buf so clean_req() never frees descriptor storage inside
-> dev->buf.
-> 
-> In gadgetfs_unbind(), tear down non-ep0 endpoints first, then dequeue
-> any active ep0 request and wait under dev->lock with
-> wait_event_lock_irq() for completion to finish before freeing dev->req.
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=c73e1942197af9f54ca3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
-> ---
+Hi Mika,
 
-Here are my reactions to the patch, plus comments on the Sashiko review.  
-Overall it looks like relatively little remains to be done.
+> I don't see these, did you forgot to attach?
 
-Perhaps the most disturbing comment Sashiko made was that some UDC 
-drivers don't ever call the completion routine for certain 0-length ep0 
-requests (the ones signalling the delayed-status stage for a 0-length 
-OUT transfer).  This certainly should be considered a bug in those 
-drivers, but we have to live with it for now.  This means we can't rely 
-on ep0_complete() being called for these requests, nor clean_req().
+Sorry, they were not attached (the mail client dropped them). The same file=
+s
+(redacted the same way) are here:
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/logs/mi=
+ka-patch-20261218
+A short reproduction page is here:
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/blob/main/REPRODU=
+CE.md
 
-The simplest way to make this work seems to be this: Have clean_req() do 
-nothing but deallocate the transfer buffer.  In particular, don't touch 
-setup_out_pending or setup_out_ready.  Those flags will have to be 
-handled somewhere else.  Then it won't matter that clean_req() isn't 
-called, because 0-length requests don't use a separately allocated 
-buffer.
+> What if you do: tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=3D1; sleep 1; ... LD=
+=3D0
+> does it revive?
 
-Similarly, ep0_complete() won't be able to handle setup_out_pending, 
-setup_out_ready, or ep0_req_queued.  Nor will it be able to call 
-ep0_readable() or wake_up().  I don't think we need to worry about 
-setup_out_pending and setup_out_ready; since the request length is 0 
-these flags don't need to be set at all.  Likewise, there's no reason to 
-call ep0_readable() after one of these transfers completes, because the 
-final result of the status stage request doesn't get sent to the user 
-program anyway.
+Yes, it revived the port. Stock driver (no patch) on one machine, rear port
+0:1 to rear port 0:3, booted with nothing connected. The first plug left bo=
+th
+ports dead (link=3Dnone, adapter state 1, PORT_CS_1 =3D 0x00000000, "no swi=
+tch
+found" and "is unplugged (state: 7)" on 0:3). Then:
 
-As for ep0_req_queued, its purpose is to prevent the driver from 
-deallocating a request buffer while it is still in use.  That doesn't 
-matter in this case, since 0-length transfers don't have a buffer to 
-deallocate.  So it doesn't need to get set; queue_ep0_req() can set 
-ep0_req_queued to 0 whenever req->length == 0 (and there should be a 
-comment explaining why this is done).
+   LANE_ADP_CS_1.LD=3D1 on adapter 1, 1 s, LD=3D0
 
-Finally, the wake_up() call matters only during unbinding.  As discussed 
-below, this isn't critical because (for other reasons) the wait added to 
-gadgetfs_unbind() has to have a timeout.
+About 0.17 s later: "0:1: hotplug: scanning", "link is up (state: 2)", the
+retimer read ("disabling sideband transactions", "no switch found" at about
+0.3 s as before), and about 1.9 s after the LD=3D0 write "new host found" o=
+n
+both 0-1 and 0-3. Both ports link=3Dusb4, LANE_ADP_CS_1 =3D 0x4822001e (CL0=
+,
+Gen 4, x2), PORT_CS_1 =3D 0x03220008. No reboot.
 
->  drivers/usb/gadget/legacy/inode.c | 181 ++++++++++++++++++++++++--------------
->  1 file changed, 117 insertions(+), 64 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index cc059a6ee..f2047e9c0 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -135,11 +135,14 @@ struct dev_data {
->  	unsigned			usermode_setup : 1,
->  					setup_in : 1,
->  					setup_can_stall : 1,
-> +					setup_out_pending : 1,
->  					setup_out_ready : 1,
->  					setup_out_error : 1,
->  					setup_abort : 1,
-> -					gadget_registered : 1;
-> +					gadget_registered : 1,
-> +					ep0_req_queued : 1;
->  	unsigned			setup_wLength;
-> +	void				*ep0_req_buf;
+We then repeated it over more boots (8 boots in total; each: reboot with
+nothing connected, first plug, and if the link came up, unplug one end and
+plug it again after 6-9 s). Two kinds of dead port:
 
-Sashiko's observation that gadget_registered is written without holding 
-the spinlock is a good point, even though the problem is in the original 
-code and not in the patch.  There are two obvious ways to fix it: 
-acquire the spinlock in the two places where gadget_registered is 
-written, or move the flag to its own word in the structure.  The first 
-seems safer.
+  A) dead after the FIRST plug after boot:            LD=3D1, 1 s, LD=3D0
+revived it 3 of 3
+  B) dead after a REPLUG (the link had been up):      revived 1 of 8
 
->  static void ep0_complete (struct usb_ep *ep, struct usb_request *req)
->  {
-> -	struct dev_data		*dev = ep->driver_data;
-> +	struct dev_data		*dev = req->context;
->  	unsigned long		flags;
-> -	int			free = 1;
->  
->  	/* for control OUT, data must still get to userspace */
->  	spin_lock_irqsave(&dev->lock, flags);
-> -	if (!dev->setup_in) {
-> +	if (dev->setup_out_pending) {
->  		dev->setup_out_error = (req->status != 0);
-> -		if (!dev->setup_out_error)
-> -			free = 0;
-> +		if (dev->setup_out_error)
-> +			clean_req(req);
-> +		else
-> +			dev->setup_out_pending = 0;
->  		dev->setup_out_ready = 1;
->  		ep0_readable (dev);
-> +	} else {
-> +		clean_req(req);
->  	}
-> -
-> -	/* clean up as appropriate */
-> -	if (free && req->buf != &dev->rbuf)
-> -		clean_req (ep, req);
-> -	req->complete = epio_complete;
-> +	dev->ep0_req_queued = 0;
-> +	wake_up(&dev->wait);
->  	spin_unlock_irqrestore(&dev->lock, flags);
->  }
+The first plug itself came up in 5 of the 8 boots (no LD needed there). In
+the B cases PORT_CS_1 on adapter 1 was 0x00000000 in two and 0x81220408
+(Pending=3D1) in six. The one B case that revived had Pending=3D1 and read
+0x03220008 afterwards, so the toggle can clear it. For the first B case we
+also tried a second identical toggle, a toggle on adapter 3, and both
+adapters with LD=3D1 for 3 s: no effect. Small numbers, one machine; we do =
+not
+know why A and B differ.
 
-As Sashiko pointed out, ep0_readable() already calls wake_up() so you 
-don't need to call it again.  This region could be rearranged to be 
-cleaner.  For example:
+(The distro kernel has CONFIG_USB4_DEBUGFS_WRITE off, and with Secure Boot
+lockdown a debugfs file that is writable cannot even be opened for reading,
+so tbset could not be used. We wrote the same read-modify-write of
+LANE_ADP_CS_1 from a small sysfs file in the module instead. The diff,
+the logs and the table are here:
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/blob/main/lane-di=
+sable-sysfs.diff
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/logs/ld=
+-20261219)
 
-	dev->ep0_req_queued = 0;
-	if (dev->setup_out_pending) {
-		if (req->status == 0) {
-			dev->setup_out_error = 0;
-		} else {
-			dev->setup_out_error = 1;
-			clean_req(req);
-		}
-		dev->setup_out_pending = 0;
-		dev->setup_out_ready = 1;
-		ep0_readable (dev);
-	} else {
-		clean_req(req);
-		wake_up(&dev->wait);
-	}
+> You may be able to check it from the BIOS. Sometimes it's part of the BIO=
+S
+> image itself so upgrading the BIOS may also upgrade the PD.
 
-> @@ -1072,14 +1108,10 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
->  			struct usb_ep		*ep = dev->gadget->ep0;
->  			struct usb_request	*req = dev->req;
->  
-> -			if ((retval = setup_req (ep, req, 0)) == 0) {
-> -				++dev->udc_usage;
-> -				spin_unlock_irq (&dev->lock);
-> -				retval = usb_ep_queue (ep, req, GFP_KERNEL);
-> -				spin_lock_irq (&dev->lock);
-> -				--dev->udc_usage;
-> -			}
-> +			retval = setup_req(ep, req, 0);
->  			dev->state = STATE_DEV_CONNECTED;
-> +			if (retval == 0)
-> +				retval = queue_ep0_req(dev, true);
+Thanks, we will check the BIOS versions. Both boxes fail with BIOS 1.09 and
+1.12, so a plain BIOS difference between them does not explain it, but we
+will ask the vendor whether a newer BIOS (or a separate PD update) exists.
 
-It would be better to put this call before the change to dev->state, so 
-as to maintain the ordering in the original code.
+> Okay, I suggest also to try the mainline kernel just in case.
 
-> @@ -1483,6 +1513,15 @@ gadgetfs_setup (struct usb_gadget *gadget, 
-const >struct usb_ctrlrequest *ctrl)
->  	}
-> 
->  	spin_lock (&dev->lock);
-> +	if (dev->ep0_req_queued) {
-> +		/*
-> +		 * An earlier ep0 request is still being submitted or
-> +		 * completing; leave ep0 unqueued so the controller NAKs
-> +		 * rather than reusing dev->req or halting the endpoint.
-> +		 */
-> +		spin_unlock(&dev->lock);
-> +		return w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
-> +	}
+We will. Which version would you like, the latest tag (v7.x-rcN) or the
+current mainline head? With Secure Boot we have to build and sign it
+ourselves, so a tag is easier for us.
 
-What if dev->setup_out_ready is set?  You need to return early in that 
-case too.
+Thanks,
 
-Also, it's notable that this routine doesn't call setup_req() in the 
-non-delegated pathway.  (In fact, it was by comparing the code here with 
-the code in setup_req() that I noticed the missing test.)  You might 
-want to add such a call at the start of the routine (assume the length 
-is 0).
-
-> @@ -1509,7 +1548,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  		dev->setup_abort = 1;
->  
->  	req->buf = dev->rbuf;
-> -	req->context = NULL;
->  	switch (ctrl->bRequest) {
-
-Here and below there won't be any need to set req->buf if you add a call 
-to setup_req().
-
-> @@ -1664,20 +1696,17 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
-
-The line just preceding this hunk is:
-
-	if (value >= 0 && dev->state != STATE_DEV_SETUP) {
-
-Is the second part of that test really needed?  If dev->state is 
-STATE_DEV_SETUP at this point, it means the user has already read the 
-setup information for an old control transfer but the data hasn't been 
-written or transferred yet, and so dev->setup_abort must have gotten 
-set.  In this situation, don't we want to go ahead and send the response 
-for the current control transfer?
-
->  		req->length = value;
->  		req->zero = value < w_length;
->  
-> -		++dev->udc_usage;
-> -		spin_unlock (&dev->lock);
-> -		value = usb_ep_queue (gadget->ep0, req, GFP_KERNEL);
-> -		spin_lock(&dev->lock);
-> -		--dev->udc_usage;
-> -		spin_unlock(&dev->lock);
-> +		value = queue_ep0_req(dev, false);
->  		if (value < 0) {
->  			DBG (dev, "ep_queue --> %d\n", value);
->  			req->status = 0;
->  		}
-> +		spin_unlock(&dev->lock);
->  		return value;
->  	}
->  
->  	/* device stalls when value < 0 */
-> +	req->buf = dev->rbuf;
-
-Should be unnecessary.
-
-> @@ -1784,12 +1814,32 @@ gadgetfs_unbind (struct usb_gadget *gadget)
->  	spin_unlock_irq (&dev->lock);
->  
->  	destroy_ep_files (dev);
-> +
-> +	spin_lock_irq(&dev->lock);
-> +	req = dev->req;
-> +	dev->req = NULL;
-> +	if (req) {
-> +		if (dev->ep0_req_queued) {
-> +			spin_unlock_irq(&dev->lock);
-> +			usb_ep_dequeue(gadget->ep0, req);
-> +			spin_lock_irq(&dev->lock);
-> +			/*
-> +			 * usb_ep_dequeue() may return before the completion
-> +			 * routine runs; wait until completion finishes.
-> +			 */
-> +			wait_event_lock_irq(dev->wait, !dev->ep0_req_queued,
-> +					    dev->lock);
-
-Sashiko mentioned that some UDC drivers won't dequeue requests on ep0.  
-IMO that behavior is a bug, but you can work around it here easily 
-enough.  Just add a 1-second timeout to the wait.
-
-> +		}
-> +		clean_req(req);
-> +	}
-> +	spin_unlock_irq(&dev->lock);
-> +
-> +	if (req)
-> +		usb_ep_free_request(gadget->ep0, req);
-> +
->  	gadget->ep0->driver_data = NULL;
->  	set_gadget_data (gadget, NULL);
->  
-> -	/* we've already been disconnected ... no i/o is active */
-> -	if (dev->req)
-> -		usb_ep_free_request (gadget->ep0, dev->req);
->  	DBG (dev, "%s done\n", __func__);
->  	put_dev (dev);
->  }
-
-Sashiko mentioned two other things.  The matter of setup packets getting 
-dropped should be addressed in one of the later patches in the series, 
-so we can ignore it for now.
-
-The other was the matter of unnecessary wake_up() calls.  Sashiko's 
-suggestion that the new calls be made only when dev->state is 
-STATE_DEV_UNBOUND sounds like a good solution.
-
-Alan Stern
+2026=E5=B9=B412=E6=9C=8818=E6=97=A5(=E9=87=91) 22:26 Mika Westerberg <mika.=
+westerberg@linux.intel.com>:
+>
+> Hi,
+>
+> On Fri, Dec 18, 2026 at 08:58:58PM +0900, =E5=85=A8=E9=96=8B=E3=82=B9=E3=
+=83=AD=E3=83=83=E3=83=88=E3=83=AB wrote:
+> > Hi Mika,
+> >
+> > Thanks for the patch. Your hack applies to 7.3.0-1004-oem with one chan=
+ge:
+> > tb_retimer_nvm_authenticate_status() has no status_len argument in this
+> > tree, so I kept the same logic (return -ETIMEDOUT from the status read,
+> > retimer_is_last, retimer_is_cable and retimer_add and bail out of
+> > tb_retimer_scan()). Everything else is as in your diff.
+> > Setup: one machine only (loopback), rear port 0:1 to rear port 0:3 with=
+ one
+> > 80 Gb/s cable, booted with nothing connected, tbtrace enabled, then plu=
+gged.
+> > First plug after boot: the link came up and stayed up (both ports Gen 4=
+,
+> > x2, CL0, PORT_CS_1 pending =3D 0). "disabling sideband transactions"
+> > appeared about 200 ms after the retimer read started and "no switch
+> > found" at about 300 ms, but the XDomain was found about 1.5 s later.
+> > No unplug event this time. I cannot say whether this is the patch or
+> > whether loopback simply does not trigger the drop; the stock-driver
+> > control is below.
+>
+> Okay, I suggest also to try the mainline kernel just in case (although I
+> suspect it changes nothing).
+>
+> > Unplug one end, plug it again 6.6 s later: failed.
+> > 0     Hot Plug Event (both ports)
+> > ~1    reading NVM authentication status of retimers
+> > ~92    Hot Plug Event (unplug) on 0:1, ~95 on 0:3
+> > ~500    0:1: "no switch found"
+> > 0:3: "link is not up (state: 1), retrying..." x7
+> > ~1230    0:3: "is unplugged (state: 7)"
+> > Afterwards both ports stay at link=3Dnone, adapter state 1 (Training).
+> > So the unexplained unplug also happens without a second host.
+> > Registers read about 40 s after the failure (the same values about a mi=
+nute
+> > later):
+> > tbdump -r 0 -a 1 -N 1 -vv PORT_CS_1  -> 0x80120408  Pending=3D1, Target=
+ 2,
+> > retimer index 1, No Response 0
+> > tbdump -r 0 -a 3 -N 1 -vv PORT_CS_1  -> 0x03220008  Pending=3D0, No Res=
+ponse=3D1
+> > tbdump -r 0 -a 1|3 -N 1 -vv LANE_ADP_CS_1 -> 0x4822001e,
+> > Adapter State 1 (Training), Gen 4, x2
+> > So the pending bit on adapter 1 still does not clear.
+>
+> What if you do:
+>
+>   # tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=3D1
+>   # sleep 1
+>   # tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=3D0
+>
+> does it revive?
+>
+> > Control with the stock driver, same machine, same loopback (booted with
+> > nothing connected):
+> > first plug: came up, same as with your patch (so the loopback does not
+> > show the drop on the first plug either way).
+> > replug after ~9 s: failed the same way. Unplug event ~107 ms after the
+> > plug, "disabling sideband transactions" at ~604 ms, "no switch found" a=
+t
+> > ~1.10 s, both ports link=3Dnone, adapter state 1. PORT_CS_1 on adapter =
+1 is
+> > 0x81220408 (Pending=3D1, retimer index 2) and stays that way.
+> > So with the patch the scan gives up earlier (~500 ms instead of ~1.1 s)=
+ but
+> > the port does not recover in either case; one run each, so this is not
+> > statistics.
+> > Attached (gzip; MAC addresses, UUIDs, serial numbers, router UIDs and h=
+ost
+> > names redacted, UFW lines removed; times are seconds since boot):
+> > dmesg-patched-first-plug.txt.gz     your patch, first plug (came up)
+> > dmesg-patched-replug-fail.txt.gz    your patch, replug (failed), full b=
+oot log
+> > trace-patched-replug-fail.txt.gz    tbtrace dump -vv of that replug
+> > dmesg-stock-first-plug.txt.gz       stock driver, first plug (came up)
+> > dmesg-stock-replug-fail.txt.gz      stock driver, replug (failed)
+> > trace-stock-replug-fail.txt.gz      tbtrace dump -vv of that replug
+>
+> I don't see these, did you forgot to attach?
+>
+> > The replug dmesg files were taken after the replug and also contain the
+> > earlier first plug of the same boot. The trace of the first plug is
+> > not attached because I
+> > drained its beginning by mistake (the replug traces are complete; traci=
+ng was
+> > disabled before dumping).
+> > PD firmware: we do not know how to read or update it on this board. We =
+will
+> > ask the board vendor and report back. If you know a way to read its ver=
+sion
+> > from Linux (UCSI or similar), please tell us.
+>
+> You may be able to check it from the BIOS. Sometimes it's part of the BIO=
+S
+> image itself so upgrading the BIOS may also upgrade the PD. Other times i=
+t
+> may be separate.
