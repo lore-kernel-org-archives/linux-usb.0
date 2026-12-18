@@ -1,54 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597136;
-	b=NooparTRKxBPAz3Kc87ik0lNNRMpa8sqzCBfT7C5WoGa9fcTXsfUDqJr4JQi+CUmYAeV
-	 sDb3n+slcsJAh17RJNpswxQ9yQVuD1kwj1hBP3iR98uKM4ER1wlrxBpBtEvfSqoOatWW2
-	 tWeNSLc33viSpXRV0Kr/cg2PJRJKRle9RwCBLzqedLSIAmCKmIfhG7TW8hZUvl/HKpTZP
-	 IvCKscSpe7Yq5njT9cUl5ZK+Z9bah+n+9qpXBeM9A21A2ujIDqaCvZRMe6HFFsR++UxED
-	 9Nsh+xxfgvxIXB9KViVu5WAMwBmi7GrBRztNKutpPmSBC9EnylkfhGCU+K6shCV6M/g==
+	t=1797597260;
+	b=YjebNIIP6Q3hNR/M+GGRGHFf80somFN7iDjt2nihOBXjBvqxxloL1z//Xf34zCkAEbwa
+	 mBOOZmRT7d4zogrD1dlQE8GZJPSxG0Xv0pQFL9H+V8V7fKMgk5Iugg59imPhGIXr2xCDW
+	 0YDM4XlTiv3KaHe3KNTfWp4noGXRCP7ysHJGyHsC/254wTNs1jl9/+xELUdQMmqYgTWgV
+	 Ln9F+9SXXMCJh+sbZfpU3cjS7I2fTz/O5p1vU6NyGYwJsV6PHxm9yMsdT/0HU2uDe7wla
+	 8v9IbG7DHfIFF7hsZPOxE9YxXdmCIazNL4UxSGGuvbkzieCbRxC35hsHQmO92HL+Drg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597260;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xyEfXdw45+EAU7onvK5/exSk9/wjMZSGZUKemsEWvaQ=;
-	b=IJ2riqPTp8bHUC4Uky/888yvhHZ+umNc08OHwhZOnTCOSB4B5KJQWaHUAxDb3Ejbfdio
-	 qQg1jvn0C5kMvsOUTTEWvvwsuuLkeD59AomKyNOvZKSfn/CvO4KOO/i9UPS31L4O7TvuP
-	 41JIAnrTSYCP/Sxt+k79c3NJ32cBZaNt4qM0E2aZzEw49qCe80UH1K4dBX6/fM0TAqUPE
-	 t3u2wCJ1ukBm5zu6HemE4x/Yon2e56uTRn5ZxBSfAy6OK09O21GTTZRCYY1ElRUtP4Qq+
-	 wOIiKX7pQER2ncr3+J69m0OS8UrRxhYzxdZhQIz3K0lESkSdjfjQPMGGj1UYbDjb2Dw==
+	bh=N6OaQBNsrwT6rSjf3180qgRtULAuHhfeNS3GVJFtDwA=;
+	b=TcgQLaAqJ+2Bo2UlRIrgR9yZQgEqkfVt523DqHyzj9YWsGCyFQCqVPyXAemOjxh0XTSG
+	 15iA/iw6SeZhloCJd6b47SANbX+JgYDSe/s+SaLSQmwqofnZc0hNglnRTl/wy2aKO61Wn
+	 vGQuSGYIh04brkKPZnvwuyLryG0h3wfWdAZsONm5YaLR4eh5LC+1JxMc9NmrmHtdCr4Kr
+	 b8rWmjfrXp3+yh928VeqtaPPbA7Hfp3qgwew95tPNtxSHVySe/AqyEVX/Rz1wAPHeoC8I
+	 5gKncQxrWzzwfw8UveafLQxQz7oLJavbnpiSmWxes9AvKvNJXhEjE4CTd05IIOw3khA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFfV34xL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIQuRoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C4A606AADF
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 12:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C461606A333;
+	Fri, 18 Dec 2026 12:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFfV34xL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABA31F000E4;
-	Fri, 18 Dec 2026 12:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIQuRoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01961F000D9;
+	Fri, 18 Dec 2026 12:34:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597136;
-	bh=xyEfXdw45+EAU7onvK5/exSk9/wjMZSGZUKemsEWvaQ=;
+	s=k20260515; t=1797597259;
+	bh=N6OaQBNsrwT6rSjf3180qgRtULAuHhfeNS3GVJFtDwA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HFfV34xLDCQ77MqN1sOvTmLnR8riYzyulIZRWIYgWInl0tmOYpuv0757loP0iV0uo
-	 GhuBfGbQKigbIs4NF3bfmUqolVgmQ6dhD5uFn6hbWVYz5u1bnMNNZuqszd97D4MaTE
-	 KlZPCJJ1bIYgB2TjApn4pCK+DxLxSGFa1197dNYR5XBPE7krDpziakkELTgwRPtNmh
-	 lFO15MiCjj7TKgLddTZp6l17WUDnRYNNecY3ES85GgGUPBvzeC00s7gOJwpSWaPn5B
-	 wp66KCkxGWTcJhEw14Io6NQxP59XwFx08sTsPmIjF+pFij85xvhbjwRbyDVg92UWZn
-	 IXtVkkxGjHJTA==
-Message-ID: <sashiko-outbox-277631@kernel.org>
+	b=DWIQuRozn2blycLlomMIAGYJkd53tALuY655P2TqZ5fy8e+f1sdowaQFAQvJp3TyL
+	 ritQnL/TgAshugQWlvmmaJ3qmZ/n8XLaiYeMuoAUYPS9X5PqA4uBi1T2hVZo42NGFG
+	 z3s7e4VXqpuIcxx0wmOpTu9r2WMn/Sq3NZia+jEZROpEL6ueDRr3AR1cbCYDCil9Ux
+	 0+88lNzmSp4eck5pkbYAR70P0CJ6NrYRIp0yzZub2Jc0BClbR682Vc/P3eh5RCW67D
+	 e/VsvrKD/u+W8nMzz3nTO8NN6nkrKT7IkhtTIhzkwWFIxTvHflrYpMqg1CMtV/Uvgu
+	 iW8k1GbjQmgdg==
+Message-ID: <sashiko-outbox-277637@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: u_audio: fix use-after-free and leaks in
- stream start path
+Subject: Re: [PATCH v3 15/23] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Crofts" <crofts@kernel.org>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-usb-gadget-audio-fix-v1-1-dbb900f597ab@kernel.org>
-References: <20261218-usb-gadget-audio-fix-v1-1-dbb900f597ab@kernel.org>
+To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
+ Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
+ Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
+ Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
+ Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
+ Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
+ Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
+ Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
+ Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
+ Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-15-33971f121835@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-15-33971f121835@inferno0230.in>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,88 +77,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:32:15 +0000
+Date: Fri, 18 Dec 2026 12:34:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] usb: gadget: u_audio: usb_ep_dequeue() on unqueued req_fback
-  on OOM unwind
+- [Low] dt-bindings: usb: over-permissive interrupt constraint for
+  qcom,camano-dwc3
 --
 
-commit 7707ced4536b66df9c3896e30aaeb14ca9932eef
-Author: Joshua Crofts <crofts@kernel.org>
+commit a484e47907849ca570843c457a5224d1a04d9c23
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-usb: gadget: u_audio: fix use-after-free and leaks in stream start path
+dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
 
-This commit stops an already active stream before restarting it in
-u_audio_start_capture() and u_audio_start_playback(), sets prm->ep_enabled
-only after usb_ep_enable() succeeds, and adds cleanup paths for allocation
-failures.
+This commit adds the qcom,camano-dwc3 compatible string to the Qualcomm
+SuperSpeed DWC3 USB controller binding, placing it in the 6-clock group
+and in the shared interrupt constraint block with qcom,milos-dwc3.
 
-> diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/f=
-unction/u_audio.c
-> index 83019d359c8d1..d01d843376f84 100644
-> --- a/drivers/usb/gadget/function/u_audio.c
-> +++ b/drivers/usb/gadget/function/u_audio.c
+> diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/=
+Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> index dcc60562c5854..a12eba9008957 100644
+> --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
 
 [ ... ]
 
-> @@ -660,8 +666,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
->  	req_len =3D ep_fback->maxpacket;
-> =20
->  	req_fback =3D usb_ep_alloc_request(ep_fback, GFP_ATOMIC);
-> -	if (req_fback =3D=3D NULL)
-> -		return -ENOMEM;
-> +	if (!req_fback) {
-> +		ret =3D -ENOMEM;
-> +		goto err_fback_ep;
-> +	}
-> =20
->  	prm->req_fback =3D req_fback;
->  	req_fback->zero =3D 0;
-> @@ -670,8 +678,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
->  	req_fback->complete =3D u_audio_iso_fback_complete;
-> =20
->  	req_fback->buf =3D kzalloc(req_len, GFP_ATOMIC);
-> -	if (!req_fback->buf)
-> -		return -ENOMEM;
-> +	if (!req_fback->buf) {
-> +		ret =3D -ENOMEM;
-> +		goto err_fback_ep;
-> +	}
-> =20
->  	/*
->  	 * Configure the feedback endpoint's reported frequency.
-> @@ -688,6 +698,8 @@ int u_audio_start_capture(struct g_audio *audio_dev)
-> =20
->  	return 0;
-> =20
-> +err_fback_ep:
-> +	free_ep_fback(prm, ep_fback);
->  err_out_ep:
->  	set_active(prm, false);
->  	free_ep(prm, ep);
+> @@ -550,6 +552,7 @@ allOf:
+>          compatible:
+>            contains:
+>              enum:
+> +              - qcom,camano-dwc3
+>                - qcom,glymur-dwc3
+>                - qcom,milos-dwc3
+>                - qcom,x1e80100-dwc3
 
-[Severity: Medium]
-Can jumping to err_fback_ep on kzalloc() failure pass an unqueued req_fback
-to usb_ep_dequeue()?
+[Severity: Low]
+As reported by Krzysztof Kozlowski on v2 [1], is this interrupt constraint
+block too permissive for qcom,camano-dwc3?
 
-When kzalloc() fails for req_fback->buf, prm->req_fback is already assigned
-and prm->fb_ep_enabled is true, so free_ep_fback() calls usb_ep_dequeue() on
-a request that was never queued.
+This allOf block sets interrupts to minItems 4 / maxItems 5 and allows
+hs_phy_irq or ss_phy_irq as the fifth interrupt-names entry, whereas
+Camano has a single SuperSpeed controller with all five interrupts and no
+hs_phy_irq.  As written, dtbs_check would accept Camano device trees that
+omit ss_phy_irq or specify hs_phy_irq instead.
 
-On renesas_usb3, renesas_usb3_ep_dequeue() unconditionally completes the
-request with -ECONNRESET, which runs u_audio_iso_fback_complete() ->
-u_audio_set_fback_frequency() with req->buf =3D=3D NULL and triggers a NULL
-pointer dereference.
+Should qcom,camano-dwc3 have a strict 5-interrupt conditional with
+minItems 5, maxItems 5, and const ss_phy_irq as the fifth interrupt name?
 
-On cdns2, cdns3, and cdnsp, ep_dequeue() returns 0 for an unqueued request
-without calling the completion callback, so free_ep_fback() skips
-usb_ep_free_request() and leaks req_fback.
-
-Allocating req_fback->buf before assigning prm->req_fback and freeing
-req_fback directly on failure would avoid dequeuing an unqueued request.
+[1] https://lore.kernel.org/r/20261218-cobra-of-therapeutic-chivalry-51d71e=
+@quoll
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-usb-gadget=
--audio-fix-v1-1-dbb900f597ab@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sm7550-soc=
+-id-v1-v3-0-33971f121835@inferno0230.in?part=3D15
