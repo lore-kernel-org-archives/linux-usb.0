@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606334;
-	b=oIkmDHD1qgkz9JmTjE9V9OffrbY8P9P9lDPyaLvKGYizob462gqMxdlGr5dX66MSll2G
-	 CMek3f6bEH+cyGoRX9mgbnUR5eJyfoGwBOmzj1DLN7RDYDulpgB5F8uI3+QQqbMfYFu2Y
-	 0XZMrNTW6bMAr+HpwTtwsfYZ5Knv6M3v25FpjHX6/S59MEMwFPO3/NQ+ZanKYojOYsJz8
-	 8BdSsJrp7NjXyHN/jLsTiW1J2S2LW/Lh+ZrNUmcp7mZRHPtZ7CYW4F436fsxkYPdUVWxx
-	 bsBCNgs/iAqrNOKJrOkZAS3Pj3M3MJcp0ZwX/d2eWLnG6NY3X+6niiYXWWiwc4VEaOQ==
+	t=1797606335;
+	b=5Dx5hR0KWxESkGW3wOpDlav5/4ifdfCrrpfOWNDkl/iEubn45wy49xzrGq2dmQfH6LSp
+	 2XpBVxBDen9nYntGXLDuean4QRgspqbjRQD6OQ+0SBlyrF4Rqnc96iGYgxcVGS84Bu+jp
+	 uA2PXrmJ4ABzPoX6VFjpVZ9V2NoDIJZm5UVt+4XFD9H9mCreMoeZnHeeQDO0/uX5QRTya
+	 OW8shdopDMt8VnyvzBRaDsTKHFXA4TuQckSUMIV+XOhtKTDubTVYhMSl05zH8J74C7zeW
+	 gre6GqwzFm5qYVcWHEnLfPYIs3Nh7SDmoa1k1bxpsUrqv/Ew33mHgWjKdOubfGOmGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606335;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+QVHT1kZ9QOH0KNaD1O2NOpAPlTqcy/S9br0yubm+3E=;
-	b=dO+RpILGW6CFJsn5Wk+G0JmUx4D80bHpOp72KFKojhjjGluuQyaNEPelaIfhaHi9dUTX
-	 eVMUIWoojMF9m6r9eNiFnG08QDHPPcdvsva/qlFurJKqwJ0xCgtwk55X3bhcKylu/hxb/
-	 qVdJ5t4s91EEk4wplabQqHZiyc/Y4t3V7gOYzaRl7q1vtB/ukq1ZK55LK/6x6Fayy9w+F
-	 vlMM7j4s/e5cxrn9A7VBuqZLVTQsTutHwe72ycoNI4eKF4wstZMusvIbUymzQfkEHuodl
-	 B4MQT4iI9/YIG52yWf9v2yzPgi1S56dpV0mWvJpItG9W5E2MozfS0hKrLqm8eKEptbg==
+	bh=/Bz2G7e0zz2+ZcBLmm6ZwM4EeNWNA9lPQBb5EN8cP2U=;
+	b=SSMUOsnUN0f+sTvVZEAVJedkrRMC+gVIVxwsPZfnbyGMgyXgQfkMwMEKz6Mu3qlH+jCO
+	 3stxHQob5o0bOJ0ZUJk9KFqkJxOC5//Ev/Q5zLgZCL5DHq/BBC661CogyMDMtxJhslGWm
+	 p9GaFL72ZdcGlfPcSweDgN3bxNn2FdeG9cb5T8f7vz3+7T5wWdWypJ6oikk5T5G8gbYtZ
+	 nXBQvi+JCECQjQLx3OD1TyI3A3znBBOhF4BtRl3o241h4GCsLmbnoPYSrSf/3mBJ4/M/e
+	 bwCTXYJIaBdCfOQIxO1vwg5Dhv6wCIBnMr65X2GnBCW2OM2zvq5A3eHekBSeJQYdMcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npr3+VPH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDIqNsbr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7D5606A32E
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 15:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407AD606A333
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 15:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npr3+VPH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56EDF1F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDIqNsbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF881F000DD;
 	Fri, 18 Dec 2026 15:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606334;
-	bh=+QVHT1kZ9QOH0KNaD1O2NOpAPlTqcy/S9br0yubm+3E=;
+	s=k20260515; t=1797606335;
+	bh=/Bz2G7e0zz2+ZcBLmm6ZwM4EeNWNA9lPQBb5EN8cP2U=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=npr3+VPHMBPGFYT7711A3UOWft/zqotJJ1k/9QtEdgxxtuD571bECYZmSqdDAxAi7
-	 bab9xzPwp7N/4oIc2Q8moeM1Eo678Wr+F+IiZdrc6G+YuqKTJq7KpptIL0OGuhEvAu
-	 lTkTlZb1L4q7SzhHqmjw04KAOFWsp7ZQVq4cEkEL5lSA3fKC3F4qPuLvpxuoxzd7X1
-	 mw2RKqWp24UYfL4hAvoeKoa1G31nZt5JusYtNnU3dI4ZoEHOKOhwSV9qa7CZBrJBLg
-	 M88Jp6KUSU8uLiUvStFk8ZgJU1zvim7lenlmMBFGNnk16npVBWvW//4Kb69+eWiAzc
-	 baTPX5hYHkr5g==
-Message-ID: <sashiko-outbox-277981@kernel.org>
+	b=QDIqNsbrHOkgUyjASM5LWeoW0j5GwZXQ6pD0OtqgUJ6A6pxljn4UB5CQAvj37+YQ0
+	 2w6bu3ehVYsvQ+3V7UVpxxqzPmfffuHcerfbn1DIM4Q6yIPucb1tiFDt5/bq7qql4H
+	 Nd8CeS1x2nQhJQm/BI4gmjcw+lcIn6aGAVeooigFPColO0Crg4qopW2kLq6FTSNN1q
+	 tvZ3BMC3xjWJwpLvDO+YdFRVbd0WBUqgiR85sFgS1UE1zvcMLL0C/PhNDL3g8bA0O3
+	 6+lhy/gkHO5n1RJGhx53lMVM6FCbDteIr7pcULAZ3NB4k1GIEvzNOyJUwS2+CgRH3s
+	 dMJkEvBhcu4Vg==
+Message-ID: <sashiko-outbox-277982@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] xhci: sideband: add xhci_sideband_start_endpoint()
+Subject: Re: [PATCH 0/7] xhci: sideband: support xHC controlled audio
+ sideband
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathias Nyman" <mathias.nyman@linux.intel.com>, linux-usb@vger.kernel.org
-In-Reply-To: <20261218142122.512612-8-mathias.nyman@linux.intel.com>
+In-Reply-To: <20261218142122.512612-1-mathias.nyman@linux.intel.com>
 References: <20261218142122.512612-1-mathias.nyman@linux.intel.com>
- <20261218142122.512612-8-mathias.nyman@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,86 +61,19 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 18 Dec 2026 15:05:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xhci: sideband: missing ep state checks in
-  xhci_sideband_start_endpoint()
-- [Medium] xhci: sideband: missing xhc state checks in
-  xhci_sideband_start_endpoint()
---
+Sashiko has finished reviewing this 7-patch series:
 
-commit b6eb334fc14321802b8b1a72abc643eae1e897d3
-Author: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+- Patches 1-3 and 6: no issues found.
+- Patch 4 ("xhci: sideband: reserve and track sideband endpoint..."): 2
+  potential issues (2 Low)
+- Patch 5 ("xhci: sideband: support xHC controlled audio sideban..."): 2
+  potential issues (2 Medium)
+- Patch 7 ("xhci: sideband: add xhci_sideband_start_endpoint()"): 2
+  potential issues (2 Medium)
 
-xhci: sideband: add xhci_sideband_start_endpoint()
-
-This commit adds xhci_sideband_start_endpoint() so sideband clients can
-ring the doorbell of a stopped endpoint and transition it back to the
-running state.
-
-> diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sid=
-eband.c
-> index 52b4cf52afa01..0cbf05bbd07c6 100644
-> --- a/drivers/usb/host/xhci-sideband.c
-> +++ b/drivers/usb/host/xhci-sideband.c
-> @@ -817,6 +817,42 @@ xhci_sideband_stop_endpoint(struct xhci_sideband *sb,
-
-[ ... ]
-
-> +int
-> +xhci_sideband_start_endpoint(struct xhci_sideband *sb,
-> +			     struct usb_host_endpoint *host_ep)
-> +{
-> +	struct xhci_virt_ep *ep;
-> +	unsigned int ep_index;
-> +
-> +	/* the same locking as stopping the endpoint: sb->eps[] is sb->mutex's =
-*/
-> +	guard(mutex)(&sb->mutex);
-> +
-> +	ep_index =3D xhci_get_endpoint_index(&host_ep->desc);
-> +
-> +	guard(spinlock_irqsave)(&sb->xhci->lock);
-
-[Severity: Medium]
-Should this check xhc_state (XHCI_STATE_DYING | XHCI_STATE_HALTED) and
-HCD_HW_ACCESSIBLE() before touching xhci->devs[] or ringing the doorbell?
-
-Unlike other sideband helpers that go through queue_command(), this calls
-sideband_to_ep() and xhci_ring_ep_doorbell() directly. During xhci_suspend(=
-),
-HCD_FLAG_HW_ACCESSIBLE is cleared while vdev and ep->sideband stay intact,
-so ringing the doorbell does MMIO to a halted controller and returns 0.
-
-Checking XHCI_STATE_HALTED before sideband_to_ep() is also needed because
-xhci_resume() halts the host and then frees all virtual devices without
-xhci->lock when resetting registers, which can otherwise race with
-sideband_to_ep() and cause a use-after-free.
-
-> +
-> +	/* validate that xhci didn't free or reallocate vdev and its endpoint */
-> +	ep =3D sideband_to_ep(sb, ep_index);
-> +	if (!ep || ep->sideband !=3D sb)
-> +		return -ENODEV;
-> +
-> +	xhci_ring_ep_doorbell(sb->xhci, sb->udev->slot_id, ep_index, 0);
-> +
-> +	return 0;
-
-[Severity: Medium]
-Can xhci_sideband_start_endpoint() return 0 here without actually starting
-the endpoint?
-
-Unlike sideband_stop_endpoint_sync(), this does not check ep->ring or
-GET_EP_CTX_STATE(ctx) in vdev->out_ctx. xhci_discover_or_reset_device()
-frees ep->ring and disables the endpoint without clearing ep->sideband,
-and the xHC ignores doorbells on disabled, halted, or errored endpoints.
-
-In addition, xhci_ring_ep_doorbell() returns void and silently skips the
-doorbell write whenever ep->ep_state has EP_STOP_CMD_PENDING,
-SET_DEQ_PENDING, EP_HALTED, EP_CLEARING_TT, or EP_DROP_PENDING set. In
-either case the caller gets 0 while the sideband stream stays stalled.
+Detailed reviews have been sent as separate replies to patches 4, 5, and
+7.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218142122.5126=
-12-1-mathias.nyman@linux.intel.com?part=3D7
+12-1-mathias.nyman@linux.intel.com
