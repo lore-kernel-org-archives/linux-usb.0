@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604757;
-	b=slzysSm2Jy7ZYVVJUUqSuyKKFNoZyyK9l+eRtA2l601hWeONMdCeKA/cNoWfZYRxTHhc
-	 LLG5K/KeFV7ZaTbh3+j75Pqhe84QbaJdsxMlA6NU73CcsO+mb7uSayFplw3mJhNX/23FM
-	 oS+UW2zmjRvUbsh8Ufh6SxsIee43GKVt2mfav2QBOyDxV/nYeg4yv5dHy69XUGGg9vGFr
-	 qzqf2O1MRdNJ5BsHKsq3yaBJsovWSc7lsUMq0rYbFI32+1l9OTVPj5xk1/ic1WxRoyOtM
-	 t8cQDO1vCydbi0YLaAAHHS5d29TcpQcUYg2hrNC2wKxNvLVXXTCi0EiWRfoVF3ASVsQ==
+	t=1797605008;
+	b=OVIYi7a5YdNs4IGbw8iLk2zdD3ZkNulgAa1YMvWgtIz/8ytJHGudqKbEV5//MvmrOon5
+	 abFdHzm/oCOWUh7txQGtmFGW1xQQuEgmE7ZQUb47gjvcntoy+XgR6oQZwEPgc+Qep57Fz
+	 JyPKd+GzY+I6FzOYSpvqrr4tcO3/gkocf8FpH2QZAjpLi+cUG3m0QIyJQK0sNy5X1UPJn
+	 BB7TIq1mtC8ZZG42lEV+KEJtPh53ymuVnRdUX8HoqT7Q0TO38UHfKVRg5/6Xdd6pS8deU
+	 13CnhlDFd3h9/3dJ+0coJ5EfnwT8NE7J6vuV420rS8G+zHPj4Sof+GCytdyLqyMxWQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-	b=cRS0jW+iNZZ1MbU0ShOSu3AtbD3Yrwj6q9gdoMprXsNIctMA1YxP0AZRJiJt9o49cenv
-	 8UaKAt7ai6E5D+sGRDTG90bx1Qbpg0yWgMadnPIgas0/aJm0Rf66QZRgj/RByu/94Q5SQ
-	 QBftcrjGHLGLLVZds8Bc0q/hacb8S4WOYhXBOohe+VgWKiIu1gGFqWvP5SqPdgaOEX1Jt
-	 tnMe8pGNSNetKVXKvyHZDsGUbIlP3cwPrbewfXmWYOn5QSO6XJy0YUOWsHlJUws2gfD2V
-	 udfgbuHEzSGLbrqQCnuTd8aKlYEls+rT8lhp11docW8qQedPgczkNWYN/pjMRvqZ94A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605008;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sdXPrrIlkMsGNAdfG8w55rIdmErjiEKrrLIVdjZDIJY=;
+	b=MW+OMteeQoQY8Dyw+vnhtjivOhiSnT7B5BO0la6633+itOEVjwAhCuzpXip1lGlegwXo
+	 XQvEAOxyD2JPCeTM6P8P1sHl20nnyD7hOkp/t0+9hO3sGkA1UzAB9fTAu0ciUf4nU+kgN
+	 Sy9z60UxRY5lu9e+3pFJ2GoK7can1t/E0sWniLOyR0iPbMkc1ooKBOD1kpsHeQhO7TA8H
+	 4tRGWFONi8mRu73LYFCYBKaIwwJa4hPUrwUlAaQG3286Y29zvPaVC7TTZ4yRmlYbMDlBD
+	 4HqXrlu6LbjSlEkusSDbZosOAsxrA+Mzr/s75I3rfX3XcHJLn8eY8XVYGnjAQycqiWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZjKHIuN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE97606A32E
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 14:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE97606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82AC606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 14:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd81927addso16435335e9.2
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 06:39:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604755; x=1798209555; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-        b=GGZkhbdfXsnuTNBIWDkKXY1erb+M7q6TyITWALQl+Q0pUV/vSNqCWAMb6iPkoj4Uca
-         rUz5FbCQU2J1OGxOyopW1RfBdR+AxsxYqnJh9PCcm+9jNw4u9/dpAn/2EbggeQxsPu4Y
-         9jnNBGAzpF3TT8kzDzYaVlVluD0+Gut3oTkDfFrgRVqzKGxMS2v5/ChCIduvoc87VIAD
-         tlDTbDzXySVuFOwJZ3bg2PJX/Pho6J87DyluJzmek20n3y1lN84S8CFAT2QAWEFlmHC8
-         b4zSlO6v+/QM9Y2PrRXQfl3nhXbLdym2GklYJ9xM2nsfn+Twjy9UbSYEtUbOqySu5sNd
-         mKCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604755; x=1798209555;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-        b=d5uCtIUv9ANlF98rNjzh86zfnzMAfcHn8j4MH7HJCVVngNWEVJv9PCfUMstUpTkI9+
-         c3Op8IqGkj0YVyQ72r2DJ56f1lFeyZuyNekrQ9+URJyYBR9VYV9E5ZazRQNCZWfFuWqx
-         mTFFIHMkEpH8IZiFVDVCt/Ia+6xAXprZgFDPXfnFYTHpLkydiL9CsCkKzsNPc+xkSvM+
-         GU66dDsOhgjd3ViAwpC83/qsoGjHCKQJaA3yLvSIadpjG9Ux61iZP63g1PIj6XDVMxrk
-         twudLvBtg02O/STIgppA+EHz+k0wL870/rnc14H5/39/HYU+jXJ/vrd6Fw3nJX3GQkQJ
-         5fog==
-X-Forwarded-Encrypted: i=1; AL+hErG8W+W3QTCdacunvo/iEbfHdIFQ0GZavrIJ4VAU/ENY4If8fQimUQzX1ZIGwj3Y/1mhf8yAyuR0nIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqvG9JTutRHi8Pvno5CQBUbJ0FFNCKPza3eS1cFM1rWNUgMhJa
-	WMgCKGjvvIEpbFDk3a9E7va64Uhdn185QioXdbrvCnBUyu0KjbZaUSRK
-X-Gm-Gg: AZFdTZenjfy0MmFy1azby59nMEHrMZpo9EVGs30eb+3VDrsh59mrrJyHnRtSj9KsQAp
-	x/UYvBDceQPRoU/NbjqNMyqcepl+IUvKRi1UibGSm4Q+WrE2wFKyxPHA0z/eB3OX+D5lMA0XV44
-	PZb8zk+DgEhYdoTHT4zuuk1GDyZau2OoDh6GLdAcjz/Jd8pzcabbOjCxeiP+rPVO/a54wdJ7wkw
-	E3ZmQ644FWnkRAzuTDMDlbcR08/5xLlKaTjUFCJD5GHYXkalFa38FW8bG76dwwmhNIybUqu4EZP
-	I0QSpWiX/IjuN0O6WOGKVOtOZXHKzhu/P8OPq0t7J8YJtH540YN8H44O43WanwyPkPeYIYc1bKL
-	hAp0c7nIub72SqDnLtoTrN2gbatJRQIg4nvUxyiAX/d79BDPLM8+Z16rDQGZk9mes6VxdU9Fpcc
-	34ovbv5RFbgx+TP+j+yehnpSI9nnwbXYzQV5J36wrpZ6HZg0h4fUOEbF+RpguZ2sktydX6EjY3R
-	LSdWgg/R49FJmKXyFX+kr9swN4/m3c12ZR5ZxnAincKI2/zovVbHpd1QIAaoEjreMVHE4qXyWX9
-	MPQdddw8iZ7JJvvdBjk9RzXLyAcdTfGNRanP7OAbP8M4coByBCJNAkXWmw==
-X-Received: by 2002:a05:600c:8b32:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bda5f440f0mr41675125e9.7.1797604754770;
-        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
-Received: from foxbook (bff8.neoplus.adsl.tpnet.pl. [83.28.43.8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm15139965e9.1.2026.12.18.06.39.13
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:39:22 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Colin Miller <jearil@gmail.com>
-Cc: superm1@kernel.org, acaringi@redhat.com, bhelgaas@google.com,
- gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
- niklas.neronin@linux.intel.com, philipp.plocke@delta4.net,
- rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261218153922.7c9ce73c.michal.pecio@gmail.com>
-In-Reply-To: <20261218014519.33726-1-jearil@gmail.com>
-References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
-	<20261218014519.33726-1-jearil@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZjKHIuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424B31F000DB;
+	Fri, 18 Dec 2026 14:43:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605008;
+	bh=sdXPrrIlkMsGNAdfG8w55rIdmErjiEKrrLIVdjZDIJY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OZjKHIuNzw69Uix/C+XxMkD4wk+gU7DWmy13lGY/LcoyCZd9+XRFW+3SjvAt0+5j8
+	 ODxw1CDEprvNpnhXPgxNPkNf3x76KW7U/AOT8FaTx0bMim7WQE7mb86DEsyuTEOB01
+	 AM8Qem3T9xRoio3qvU5jJQta2/G2uRGumbBTp3NUwXNjaRfeBuC32mXfpOFxryf4xz
+	 r/au2xm99q+H2A7RZITj8pLMV/MgHUF1uFwbacM0OdVNMR3WL1Vj/1yDNyP0Ijb9Ew
+	 aq8h+D+VqQLYq99lnw7C51DykN9H5VEqUiQBFSozJCZzGo8Hxo2N4Oipx556KZOcJZ
+	 pLxI2GIz7GwoQ==
+Message-ID: <sashiko-outbox-277954@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/7] xhci: sideband: reserve and track sideband endpoint
+ use with resource IDs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathias Nyman" <mathias.nyman@linux.intel.com>, linux-usb@vger.kernel.org
+In-Reply-To: <20261218142122.512612-5-mathias.nyman@linux.intel.com>
+References: <20261218142122.512612-1-mathias.nyman@linux.intel.com>
+ <20261218142122.512612-5-mathias.nyman@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,83 +60,116 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 14:43:27 +0000
 
-On Thu, 17 Dec 2026 17:45:19 -0800, Colin Miller wrote:
-> Before this comes back, here is a problem with it that isn't about
-> shutdown: on AMD 800 Series chipset xHCI [1022:43fd], UVC webcams
-> stop receiving any frames while the system is running. Reverting
-> 5550405351199 on top of 7.3.9 fixes it, so a fix that only changes
-> the shutdown path would leave this broken.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] xhci: xhci_sideband_free_resource_id() overwrites -EINVAL with
+  -ENODEV
+- [Low] xhci: sideband: data race on sideband_res_ids.lim.max
+--
 
-Hi,
+commit 0112bba83d07a26d5a5e260fb69c764918d658df
+Author: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-This is absolutely bizarre, OS-owned bit was never supposed to have
-any effect on transfers. Are these controllers functioning normally
-except for USB 3.0 cameras?
+xhci: sideband: reserve and track sideband endpoint use with resource IDs
 
-If 5550405351199 has any effect on your system, it means that the bit
-is initially clear and we set it. Could you check what happens if the
-bit is cleared again after setting it during suspend? We want this bit
-to be set *at least* during suspend on some AMD systems.
+This commit tracks xHCI audio sideband endpoint resource IDs in a per-host
+xarray, queries the controller's resource count via Get Extended Property,
+and adds xhci_sideband_alloc_resource_id() and
+xhci_sideband_free_resource_id() to the sideband API.
 
-If possible, please try this alternative patch on top of the revert:
-https://lore.kernel.org/linux-usb/20261217181101.62faeb4e.michal.pecio@gmail.com/
+> diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sid=
+eband.c
+> index 8c45729f1ba6d..fac6296092695 100644
+> --- a/drivers/usb/host/xhci-sideband.c
+> +++ b/drivers/usb/host/xhci-sideband.c
 
-Will the cemare still work after a suspend cycle?
+[ ... ]
 
-> The camera enumerates and VIDIOC_STREAMON succeeds, but VIDIOC_DQBUF
-> keeps returning EAGAIN and no frame ever completes. With uvcvideo
-> trace=0xc98, the driver selects alt setting 8, allocates 5 URBs of
-> 32x9216 bytes, and then logs nothing else. dmesg fills with about
-> 1000 lines per attempt (stock 7.3.9, Razer Kiyo Pro on 0e:00.0):
-> 
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068670 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068680 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe0686a0 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
-> 
-> The same happens with a Logitech BRIO on the second chipset
-> controller, 10:00.0. Kiyo Pro: directly on a root port, 5000M.
-> BRIO: behind two hubs, 5000M.
+> @@ -242,6 +369,140 @@ __xhci_sideband_remove_interrupter(struct xhci_side=
+band *sb)
+> =20
+>  /* sideband api functions */
+> =20
 
-This looks like a known bug of ASMedia controllers, discussed here:
-https://lore.kernel.org/linux-usb/179751008263.7.15277554674109182992.1869300770@yasunobu.dev/T/#m46b22cd10fd593d3389cac5536aaf18e15b45a53
+[ ... ]
 
-I'm shocked that it would have anything to do with USBLEGSUP.
+> +int
+> +xhci_sideband_alloc_resource_id(struct xhci_sideband *sb,
+> +				struct usb_host_endpoint *host_ep,
+> +				unsigned int min, unsigned int max)
+> +{
+> +	struct xhci_sideband_res_ids *res;
+> +	unsigned int ep_index;
+> +	unsigned int res_id;
+> +	struct xa_limit lim;
+> +	int ret;
+> +
+> +	if (!sideband_endpoint_belongs(sb, host_ep))
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&sb->mutex);
+> +
+> +	if (sb->type !=3D XHCI_SIDEBAND_AUDIO)
+> +		return -EINVAL;
+> +
+> +	ep_index =3D xhci_get_endpoint_index(&host_ep->desc);
+> +	res =3D &sb->xhci->sideband_res_ids;
+> +	lim =3D res->lim;
 
-A quick test shows that clearing the bit on my ASM3142 and ASM3242
-doesn't solve the problem (the bit is already set by BIOS). I will
-later retest in an old machine whose BIOS lacks xHCI support.
+[Severity: Low]
+Can this plain struct copy race with sideband_host_supports_type()?
 
-> No boot logged "xHCI BIOS handoff failed", so HC BIOS Owned is
-> presumably already clear at handoff here, as on Philipp's machine.
-> I can't read USBLEGSUP/USBLEGCTLSTS from user space (lockdown under
-> Secure Boot), but I can run a debug patch that prints them.
+xhci_sideband_register() calls sideband_host_supports_type() without a
+host-level lock, so two audio devices registering concurrently while
+sideband_res_ids.lim.max is still 0 can both miss the READ_ONCE()
+fastpath:
 
-That could potentially be useful to know.
+CPU0 (device 1)                     CPU1 (device 2)
+xhci_sideband_register()            xhci_sideband_register()
+  sideband_host_supports_type()       sideband_host_supports_type()
+    READ_ONCE(...lim.max) =3D=3D 0          READ_ONCE(...lim.max) =3D=3D 0
+    sideband_get_resource_count()       sideband_get_resource_count()
+    WRITE_ONCE(...lim.max, count)
+xhci_sideband_alloc_resource_id()
+  guard(mutex)(&sb1->mutex)
+  lim =3D res->lim;                       WRITE_ONCE(...lim.max, count)
+                                          <-- data race
 
-Has the BIOS enabled SMI on ownership request, or is it purely xHCI
-chip firmware madness?
+Because xhci_sideband_alloc_resource_id() only holds the per-device
+sb->mutex, the unmarked read of res->lim.max races with the concurrent
+WRITE_ONCE() from the second device, forming a KCSAN data race.  Reading
+res->lim.max with READ_ONCE() (or serializing the one-time limit
+initialization with a host-level lock) would avoid it.
 
-Did you see logs about quirk_usb_early_handoff taking long time?
+[ ... ]
 
-> One more observation, which I can't attribute: on the revert kernel,
-> the first Kiyo Pro capture after boot timed out on SET_CUR probe
-> control (-110). About 30 seconds later 0e:00.0 died ("xHCI host
-> controller not responding, assume dead"). After a PCI remove/rescan
-> and re-plugging the camera, it worked as above and hasn't happened
-> again. This camera is known for firmware hangs, so it may be
-> unrelated.
+> +int
+> +xhci_sideband_free_resource_id(struct xhci_sideband *sb,
+> +			       unsigned int res_id)
+> +{
+> +	struct xhci_sideband_res_ids *res;
+> +	int ep_index;
+> +
+> +	if (!sb)
+> +		return -EINVAL;
+> +
+> +	res =3D &sb->xhci->sideband_res_ids;
+> +
+> +	guard(mutex)(&sb->mutex);
+> +
+> +	ep_index =3D sideband_res_id_to_ep_index(sb, res_id);
+> +	if (ep_index < 0)
+> +		return -ENODEV;
 
-ASMedia controllers are flakey like that, probably unrelated. But if
-you still have a log of that glitch, please post it.
+[Severity: Low]
+Should this return ep_index instead of hardcoding -ENODEV?
 
-> During all of these runs the kernel was
-> tainted (P, O) by the NVIDIA 620.85.02 module. I can retest untainted,
-> or with a vanilla or mainline build, if that would help.
+sideband_res_id_to_ep_index() returns -EINVAL when res_id is 0 and
+-ENODEV when no endpoint owns res_id, so returning -ENODEV here
+unconditionally discards the -EINVAL.
 
-I sincerely *hope* that NVIDIA drivers would have no effect...
-
-Regards,
-Michal
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218142122.5126=
+12-1-mathias.nyman@linux.intel.com?part=3D4
