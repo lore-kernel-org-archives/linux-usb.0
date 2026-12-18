@@ -1,81 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570759;
-	b=EveAufJhzFaAKquyrVWSq8KRYqKWa0H42HCSIW/RAKJcuobR1PK/b7cztlQkIYDUOdlN
-	 gvrkngAzYSOhR/eTBjbjO4HbUEsD1vW28LhFG2oIfP1tl5tJ0qr9z2aJ/lobD+1UmsP6x
-	 QaPzxYYgfd+yi/Qx4XOs/u4hxxG8YsV3iwErFnnxOGCIg7DQSj2X05rZlWd7Pgq8uyLwM
-	 3z2swuz/C8E/VGjzR5Yrn92YT4hY/Rdjoiay0SwnidE03AUKKsXTtR55bwo1LP8cQpyiI
-	 pQh4+wCI7157fE6D/2Q9esWWao3zOMxJO+kLkZrZZPYJWBdrxPyn2ti+Wm455OosCzA==
+	t=1797570846;
+	b=OKV7Rr+bwRLED2LYe+mka/ey4TLoLpNPxw+iEkMOO2eEmuAnqBTuDXpbeFepobiLZHED
+	 8idAarJ43OI8blNQ8rYZwngIefnaPQ7wS8dMSymMusdGd8Z2TsFkFolstu0uIQOoysdYb
+	 MqR9fElEqzFaTACGNwAXYKFHf7/NPB6WwUuwJp/J+/m3a0MYjf4RpHiNFeGSogEdSISCw
+	 M/C5XfL3HlgugfA3XfslmaCM543HC7YeYpc60NT5R5tE0KBzr6jsoOzM6t98UAYjbeUwj
+	 GjwIDUXkHnbNGhO+GUcB3xGKXoY7wNySgNRwBIkVvP7ErGnS8dN5SwivcS7Dt8RRuvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570759;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
-	b=gvcVBTtVXnAQIqFtF3d2+BqQ+2+drNxGq25Rvf2FYJoWCtk/NN/gLZGmKynIBUPDl3hJ
-	 LOV/psrErX2aLUO7BLTRwPDCsknyay0Tc4RRyhPR/ejHno/1zeejLj/7pmDXHUFpZMCpR
-	 F9DTSq4A2QYhuO1v8fyob55eRcRfyX+aA6PxpIov+/20KzjRCXXbfu+WEXfNks6kLC4Ft
-	 fRU5awiP5kvQ9+G9PJUivGk8grkerEKPAJBPA8Syqw5Us5nYvR5zio4OeJJPRlTzA2G2p
-	 B3Mj/UZpV5+/u+J+r5aR2mrz9OV8oA16cJC/EtzfFymc/jTGB2P2nrhY/HEkZZGq3Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 From:To:Cc:Subject:In-Reply-To:References;
+	bh=50xMEk1C5lrTqAw+0AheF4TZ/PxNumRbjrpYXs97L7A=;
+	b=PQSIlk35dSZxlynl0Fept0trO8MOO1pzpwOpauy5ot9U3sEf4j2rFhEQfMv0hE/l2cvH
+	 im09O+A2BWhkR75l2axAVqdwjwv1zL8V8b28vxpm/hAwMApk/KUm+Geb0tdCHSOfxOu+2
+	 Dye8kBK9nIyLVRUVoTVGIZL70oKiY1m0BMbU7nmi3F+jxLCalIZEuBGGEuVkAQPjqEMO/
+	 ijmo6eymOAiZ62yp8SHtvdBmBLttXCfI/8OrXVyL6cGzgRHMCXZl4tSO+B7X3tgMeYqdx
+	 TxBMav6uMMLayLkmo/xRAutR6STAOHu69dRwLCxNpx6aZXWcrdieDKJTM4jrzGboDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rytTA/zJ";
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F9C606A31D;
-	Fri, 18 Dec 2026 05:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F9C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC50606A31D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 05:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC50606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WrA6IeXK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rytTA/zJ
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1960331a12.2
+        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 21:14:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797570758; x=1829106758;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iivY41ck9MsQhyJzXRi0qn7+RH6A/esKu0FjfthwGbU=;
-  b=WrA6IeXK3yBnFOcF7K7w3x2JoLWPSWPHaWOw8EfUevK9NOVSoWCwwDaI
-   N6dAMnwhAdl9T7GHCbZU2nNfBV5+CyynKqFxuM2vnVomSGxkPALaTzAZ+
-   2yxRREGuYs85ACryH7fxjfZ0F4bfhu21uYPjSJlKtlcn+nXkuRowAiXkY
-   zpi9UK6qCY+1kzIWxTx9V97kDRtu7ybsTL/TSycTnMC7QYxQVZnDUW2ig
-   Avue0m/JaY20Nf9kWfFoQA5u1k+rJwdbNnWGMXVXgyIHHqIBXipQtvahe
-   8DE4BhQMDR8azXhUH6/XPC/dr1rDCcO3Yrf+zG+gN6+jd+s2Mc1ui+6A/
-   Q==;
-X-CSE-ConnectionGUID: ojf5vZyCTWyHdAQzVYnNNQ==
-X-CSE-MsgGUID: ablIs3/cQra5/W8qNR23+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6852971"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6852971"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:12:38 -0800
-X-CSE-ConnectionGUID: F2s0si0BQpeTfg9Mp/qiPw==
-X-CSE-MsgGUID: 1cB37ZVpRgysQpPGqItQYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18660518"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 21:12:37 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeQGf-000000004RN-3wTw;
-	Fri, 18 Dec 2026 05:12:33 +0000
-Date: Fri, 18 Dec 2026 06:12:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>,
-	gregkh@linuxfoundation.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, prostitisgabriel@gmail.com,
-	Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
-Subject: Re: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO
- completion
-Message-ID: <20261218060851.SEHCN9F0-lkp@intel.com>
-References: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1797570844; x=1798175644; darn=vger.kernel.org;
+        h=references:in-reply-to:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=50xMEk1C5lrTqAw+0AheF4TZ/PxNumRbjrpYXs97L7A=;
+        b=rytTA/zJI5SGF3r7bHjld+Ob7mcDxfm1fBpMOjd6NJ7VQ9Ys0g8bhANzCbdwmqXXjX
+         +XjM6nE9xXsklZWlav8lfMbHuQYS1vn4Q4rDgO4d7jj8giBNnY8XwL8M9xvMZd7XQYpF
+         n6s/J+EclHQZWboiaYVOjJvs/oXck40FpnxmOeHxmgIyARrKzFpeiv8VdQQjUAzjChVZ
+         Y4UC5cBEzdVW/B0CK2C6VzAnM24Wo4SKYkNm84y1ug2X8uVXIprrMllsmA0dciVd+5jA
+         ayhOEnvxUA47/c7x/9Q7naKJg2lJ37jQaJEqw94r3ATcHiqwInaHQ1DjXOAd1hm0R8qg
+         6gNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797570844; x=1798175644;
+        h=references:in-reply-to:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50xMEk1C5lrTqAw+0AheF4TZ/PxNumRbjrpYXs97L7A=;
+        b=b66JmDahZDA33HuykGhnc4UU6rzsMPrGNQ6PdM+RCXsx7dX9EGyPNyjKerheDuDTXP
+         Ov1sPohwfQIHDHiXNDWORbBn+EXYwUOxVSHDkJJmj1sDQw1pj07U8OiUHZ4p5P0tAjF3
+         gCOzckivVt4C17fpTDyq7ZikSW6mv68VcWeVRbOyyGlgJjadxCjSwuLDn0PUaYBmy6Fy
+         Ordl5CDJ+BhVTom6p7EZ/qv4Ug86mHDDPa9rbh+DR7sMC+YX70PsV1amN8UbNCLO5t+i
+         nnq95h+oEYySkrJ6SgHMGgRd9Gl4Gcr6l7Yepc3eIkq1fQwZCVAPQKRkeBq2nQBS1p7O
+         dbhA==
+X-Forwarded-Encrypted: i=1; AL+hErFbb27Mj3IzTTFlW9mbJE/J2GePN5A7awa0aC98JpYb2tobnArCRIowLeY5vYIQkA0j/7CbKDuEuQ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5KpYIg6KHseBSt+YQmCQpTXzmtG6KMQPQkT9lRfMnv3Kww6g7
+	0IYzk/KL+nB0gV3yX1+WLHB4Op9auFwbg/JJDgWJfQu566UrHfMa8oAz
+X-Gm-Gg: AZFdTZeIRPuXHCGUYI5ZCR7j0FZlB9rLV0RRVzVEyaN583sA/9GkzdBbykdT1220CjC
+	ZL3wHopG0jmGixWw3xTLdVvhy0iXR5RLDVpdM+Rgh8FQBEY+zpsFzGdA2WfXJIYtQlxuqMTDRja
+	q2Up//5M35dHf1FUp61iMyCI/u39MLXKNfo27AUeWc1USxXKYRRBBV5XVxZYNJEnOUwc0LnbKkh
+	+yEX9LaFWoYq9tg9kDYMmoU6CBjGxUR66SFzCej/OBMQodfPCksYp8iUqSDIdqtAQdzYd7MxPKx
+	OUR6HRQ+NBbgU0REpYxzG0AZfShx9WH9ljU3GFB3hy7uoqaEfi8QEv2LYsTr7u9O7CTzseQ3IOD
+	xcRN8Fm4RBhLx6o/Kkwixq7FycGBokZdTUKG1AfnPrt0vYUizD/1WaPbliZ1Oql2ApPrk5XlJeM
+	NN89DBgLxUc8nAJmixIwKDg9l4uWg7ZeuoHe1ky/u/qARqX3OtdkCCxwfba03+ErFl35JDemBU9
+	ziZMrU5AahlbYD5Ug1AzROZ/Ot3e+PKcXVP0nZ/3hGHLb1enp30ADf8+v03dA5ZIUclHX+7hPkh
+	TzbF9MJEv9nto9OHR9B7NLZW2iBoqqElnRoEFM7TeuqReOffXz5MAENbcx4vWvUz9ex3+Q2nPV9
+	ouCVWFEY=
+X-Received: by 2002:a05:6402:2346:b0:6bb:1516:8738 with SMTP id 4fb4d7f45d1cf-6cb3557d81dmr2543571a12.43.1797570843944;
+        Thu, 17 Dec 2026 21:14:03 -0800 (PST)
+Received: from [127.0.0.1] ([188.0.140.52])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d7f8bsm3587636a12.31.2026.12.17.21.14.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 21:14:02 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:13:57 +0500
+Message-ID: <179757083785.32226.793999971765487776@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -86,81 +92,47 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217084715.2146163-1-jeff.pampackal@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+    Neil Armstrong <neil.armstrong@linaro.org>,
+    linux-usb@vger.kernel.org,
+    linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in get_cc()
+In-Reply-To: <b187b1d1-abc0-421a-a96e-4625deef782c@linaro.org>
+References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
+ <b187b1d1-abc0-421a-a96e-4625deef782c@linaro.org>
 
-Hi Jeff,
+> Does the unpatched driver show
+>
+> "unexpected snk status 00"
 
-kernel test robot noticed the following build errors:
+Yes. I unplugged the charger from the hub three times and saw the
+warning each time on my Xiaomi Pad 6. I used the 7.3.8 driver with
+only IRQ logging added.
 
-[auto build test ERROR on usb/usb-testing]
-[also build test ERROR on usb/usb-next usb/usb-linus westeri-thunderbolt/next linus/master v7.4-rc7 next-20261217]
-[cannot apply to peter-chen-usb/for-usb-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+I removed debouncing_cc and the delayed work as you suggested.
+With that change on top of v2 and my Hard Reset and wakeup series,
+the tablet powered the hub both times I unplugged the charger.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jeff-Thomas-Pampackal/usb-gadget-f_fs-defer-mm-teardown-during-AIO-completion/20261217-141715
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
-patch link:    https://lore.kernel.org/r/20261217084715.2146163-1-jeff.pampackal%40oss.qualcomm.com
-patch subject: [PATCH] usb: gadget: f_fs: defer mm teardown during AIO completion
-config: riscv-randconfig-2002-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218060851.SEHCN9F0-lkp@intel.com/reproduce)
+Thanks, the register dump helped narrow this down. I got the same
+readings on all three attempts with the stock driver.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218060851.SEHCN9F0-lkp@intel.com/
+  debouncing_cc=0 SNK_STATUS=00 SRC_STATUS=00 STATE_MACHINE_STATUS=01
+  SM_STATUS=19 MISC_STATUS=83 LEGACY_CABLE_STATUS=04
 
-All errors (new ones prefixed by >>):
+TYPEC_DEBOUNCE_DONE was clear each time, but get_cc() still read
+SNK_STATUS as zero and reported default Rp. On the failed attempt
+the last "Debounce cc complete" was 8.8 seconds earlier.
 
-   drivers/usb/gadget/function/f_fs.c: In function 'ffs_user_copy_worker':
->> drivers/usb/gadget/function/f_fs.c:885:25: error: implicit declaration of function 'mmput_async'; did you mean 'input_sync'? [-Werror=implicit-function-declaration]
-     885 |                         mmput_async(io_data->mm);
-         |                         ^~~~~~~~~~~
-         |                         input_sync
-   cc1: some warnings being treated as errors
+The first two times TCPM saw Rp in SNK_READY, then handled VBUS loss and
+resumed toggling. The third time it handled VBUS loss first and saw
+Rp in SNK_UNATTACHED. By the time Rd appeared 319 ms later, TCPM
+was stuck in SNK_DEBOUNCED waiting for VBUS.
 
+> Do you have a protocol analyser ?
 
-vim +885 drivers/usb/gadget/function/f_fs.c
-
-   872	
-   873	static void ffs_user_copy_worker(struct work_struct *work)
-   874	{
-   875		struct ffs_io_data *io_data = container_of(work, struct ffs_io_data,
-   876							   work);
-   877		int ret = io_data->status;
-   878		bool kiocb_has_eventfd = io_data->kiocb->ki_flags & IOCB_EVENTFD;
-   879	
-   880		if (io_data->read && ret > 0) {
-   881			if (mmget_not_zero(io_data->mm)) {
-   882				kthread_use_mm(io_data->mm);
-   883				ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
-   884				kthread_unuse_mm(io_data->mm);
- > 885				mmput_async(io_data->mm);
-   886			} else {
-   887				ret = -EFAULT;
-   888			}
-   889		}
-   890		mmdrop(io_data->mm);
-   891	
-   892		/* Make sure kiocb_set_cancel_fn() was already called. */
-   893		smp_cond_load_acquire(&io_data->aio_active, VAL == true);
-   894		io_data->kiocb->ki_complete(io_data->kiocb, ret);
-   895	
-   896		if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
-   897			eventfd_signal(io_data->ffs->ffs_eventfd);
-   898	
-   899		usb_ep_free_request(io_data->ep, io_data->req);
-   900	
-   901		if (io_data->read)
-   902			kfree(io_data->to_free);
-   903		ffs_free_buffer(io_data);
-   904		kfree(io_data);
-   905	}
-   906	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+No, just the register dumps and the TCPM log.
