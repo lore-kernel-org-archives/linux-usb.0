@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600407;
-	b=k3BYK+FpPGQac/Z78Taq2t7zHc2DSoMRoAKf0/z2GIniH+yefwg3PgoZA8E0VGV/cO8d
-	 4uQ5piIqmcL5mkBYffRbKWIkwSkd+PWWAoNTdHjEcB+bODU/7y384rsJUa4MLZk1jpl7r
-	 ugDVdnrls5QK1y8ydll5bvUInxkluV6uTVKmkkDrxiMuNuYo3NSr4EPSRhamFZTZUjmfF
-	 lH5Ag6uTHBgqqrjTw2WRtOKHbIT/+qVnc5pWTmok+RALRB19Gsn5k2fIIYS99ETltA01F
-	 8J/5D64Z/rJaqzMOIa/ViN3DTf2cVsICgAg3M7gSuyzYN++eGkeyvKWLg94jJWw7mzg==
+	t=1797601152;
+	b=KvmVKOOERvNiEPSANrAyjeo9+a9ywehWX0ntxVcEU4UUFIrrsdYLxxfvmTu2P8xIicjv
+	 x/POjWDD0FYM5avXyeqKgzVO+t4C22ETjBAlUKkSa8qaHpWoXs5yRCD70pMwB4KdBRM2Z
+	 VNaJAStz7xxGHGLtG9mwDHTg7DilE/pNLm2Yvnelqyz3wBlJ7aAzpHRldNWhPudagMgSt
+	 ZTA8xGX6KV6Mj0rnMYrnLsxgbAuzQWM+N2vOGGj1u7A/2M7MJi+iZgOlF1fMGwhtvoJLM
+	 eJOL3bSg/QEvSQc78Flk6ZcMUrxIEfPeZNOGXv350k8gfDHkXgW0aq9eOslxs4tIitg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600407;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=K7yGcJ8PEyYerRYX6dIn7guARPj33Vt7huenffj2ELE=;
-	b=Y+4cUnwsV/OHvIWFWm2PyQIiA8nieWbXbrvWGRR5yQr8F7B4lowXYYx/GrGpLSVLKvVF
-	 E0AMyph1cdHcVot8x4R0kqpoG/nMM0b23Ar8iYzNWUWeuDIQ7xrMSg2oUUWNbkIV6ZLUh
-	 QcoKlo+0EQuxnE3l9ZmCJJrX1H0GwirqJTgurLI2VWSwf5mUNXEBePi2gIt7OC0WRUxcP
-	 0vL226yF4M/Ltk6PPaayOyEEH3mdMnLMkG9TAEcxrQTiTLDGMJac0nCA1XwlHAzovMcfw
-	 BBOxu90gcJPGjHLFmAgi8AFu67DjgchIrP0u8HA6DJxA8MiNhuK6GJ7qdHSp5aGAZHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601152;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
+	b=W18WPtLlVhHK5wZ2i85mZMRgtuqhvYkG8F8UL/xdfJ5eXezS5whY53By0ttTgkPaGcZM
+	 rfmQbFSxIFtbJ9svsvLYCoKBT1ijDDcB3paiHiVlmCdrKHTNbC5aMM1sVc9CN2Ef+7pSY
+	 nOHrtBFd/91gLonfKb9sF4jDb+CLzBVp6MQz6fdANiZBNRvkAA201mYf3K9HJ/gS+WnVn
+	 KIzW9jl9xnhJd8waEcSgX6YgrpOindU2icpyDOosm2LLyRqnQcghHEt1fKbZyB6QKTJbJ
+	 OirHZRfi8QjgxAPoBhsBhhG2ilGfm8beWJCKLxDvN79f97Up7ca8t1q2GwrlOZ/UpOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YX5ozTzf;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP;
+	arc=none smtp.remote-ip=217.72.192.74
+Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654B5606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 654B5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC44606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC44606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YX5ozTzf
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP
+DKIM2-Signature:  i=1; m=1; t=1797601149;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGxpbnV4LXVzYkB2Z2VyLmtlcm5lbC5vcmc+;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:ynatt3HZ0dzP8fT3suIwK/1AZjXA
+   s5KBGPlIvEHMaD0REjvnQL7qFoUv66auO5TD8nBpjGJjqbFu1+eOAc8UW21Gxm8m+fxPnJs5huL
+   OU6CD9MfuxFMtIWFaP2HiFBj+ietUdcs02nR2BsDqkL1Uripk+L2SZVW3etkQERfCyFMVRCqkP0
+   vagzLszJZsQilEYFWeazhlfLc0QnlZ1778XaxBn0pbpiOFvDu5S9tZMO5xqiJz1XU3jgx3IxKUE
+   5whBfXTkW3nCWVtO7INA5ddpYFCQDx4POCTbDACmIQ7VnO6XCXVL+01/xv24wl+vL8L/DfX8EDI
+   FUNWbbTnyqpXlQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   MMyziVfT/rUOpa3SRFYSROgb5AHYtAjPaVeqLw5OVJo=:
+   NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=,
+  sha512:
+   4IQwzTvJ4CTTuew6QCpSuDNTwDrWRfI4vDaKkQpSd91DHk0TOu8odG1s6QwzlHUvBLVOBa85qnWNYw7p09890g==:
+   cKUg+5YvzV6HdrrtpswOJ7iSlEm0Z1hDW4snFXjtkwFAaHWoT7CGul/6lNWty0NpIJaEwtJVf8uU0R+6KtW/zA==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797600407; x=1829136407;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=K7yGcJ8PEyYerRYX6dIn7guARPj33Vt7huenffj2ELE=;
-  b=YX5ozTzfQmeRXjvPy5KP1ugW7tQLzhSbHTzWehrpFkzD4Jns/d7L6Q6C
-   JAQTxobgW7rp07s0PN785itzgO7o/UO239nttdJ2kC7EYHbdm8774I7xb
-   +4vRdMZm4nI3T90NVwKsHljXHH1MSKZY5z5BMzVEYo+a5aavTmiGTTt5K
-   m4+HH62RZqR1rAsPb4ar/jKEctTETHJVb8AL+WOZhcNb6PVyhHhnIW5j6
-   plhlIEWY/S+P3iqx3Swj8uv3r98bzJk3dAEWSz+AlYORz9vw4otsTlW/9
-   1RVWUPKdegpgYyTgqFd3fIzizAqDOC3dvmu8gNuIlfmrDQFiUPoTc9hCS
-   g==;
-X-CSE-ConnectionGUID: 6Rch0hvHQwiZmtrdV9M2ug==
-X-CSE-MsgGUID: JOyTli02T92jvVtE4DTbOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6764455"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6764455"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 05:26:46 -0800
-X-CSE-ConnectionGUID: F5397s/rQ+i5iS8TXBzIWA==
-X-CSE-MsgGUID: /gFMt4fXQuGUFDOZqPLXHQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17906781"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 18 Dec 2026 05:26:44 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 4AF5899; Fri, 18 Dec 2026 14:26:43 +0100 (CET)
-Date: Fri, 18 Dec 2026 14:26:43 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com,
-	YehezkelShB@gmail.com, linux-usb@vger.kernel.org
-Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
- host-to-host link does not come back after replug on JHL9580; delaying the
- retimer scan avoids it
-Message-ID: <20261218132643.GB167635@black.igk.intel.com>
-References: <CAKj1K6HQ-fcEh6v+7hfvfpKSE1-zqkONFkvsRTa0pN-pKXJabw@mail.gmail.com>
- <20261216121328.GL210128@black.igk.intel.com>
- <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
- <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
- <20261217112803.GN210128@black.igk.intel.com>
- <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
- <20261217135535.GA2780@qnap.lan>
- <CAKj1K6FtPeB9SZyBhAE0y-rsjizNUC5pZ3OVhCCRMTHW2m3M5g@mail.gmail.com>
- <20261218082336.GA167635@black.igk.intel.com>
- <CAKj1K6FVVjDhfLTjR==R1O-EEt6FKjDjYS_gdYcrXko__jWQeg@mail.gmail.com>
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1797601131; x=1798205931;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=jKxSUKGPuIxFSkIpj7iNzCvZwSJgD6jPiUcADhZWaR4wtrkSknUxefse7JSST/xi
+	 X6G/7/CW1HJIhhwHRlLKMIZWRVEXHHf3sqOPUduz7ZpmS+BI8MOvrhztdEPImogqu
+	 1TfTckyS2oLBk/MEidIfJ2JUHF8QJsTgo3A/PR11taaF6WvRrDTBmGSRsN+LGVYpa
+	 JNyvzSo0wIr7SlY9cQWduHq6oNWeJke3z90/2E2yDktOkF7ClfWsqXGm61WMTe8yg
+	 O4yVOR6NIsBnXtAC+9fGhG+neP/1Oium6jTwrxVauVxnbsaZS8yad+AWiAPntUbbh
+	 kggTDsYDQcKunYawUg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1MPosX-1y0s7E04Y7-00Otno; Fri, 18
+ Dec 2026 14:38:51 +0100
+Message-ID: <2275554e-14f8-425e-96e5-039c477dbe91@oldschoolsolutions.biz>
+Date: Fri, 18 Dec 2026 14:38:48 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -91,91 +82,100 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKj1K6FVVjDhfLTjR==R1O-EEt6FKjDjYS_gdYcrXko__jWQeg@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: typec: ucsi: Leave the mux to the altmode driver for
+ alt mode partners
+To: Joonhoe Kim <26rote@gmail.com>, heikki.krogerus@linux.intel.com,
+ gregkh@linuxfoundation.org
+Cc: neil.armstrong@linaro.org, dmitry.baryshkov@oss.qualcomm.com,
+ tvlad744@gmail.com, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261103135046.1654-1-26rote@gmail.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <20261103135046.1654-1-26rote@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:GI0F0EGuPRIk28oiZpxw0MWPgBbAu1wcNyIRntfYRzkwcpErE9T
+ KCjz4bjJYH97+ahwG8IAdbbUREZxlARcDqpB0My8OlkIBF5GzWb98ZPsIh/Tchssp9P6A3z
+ ASI2K3IVVJqTlKscSNufJA3eC5nBwHhn6Ji7OABuriQBMFZqPxiX+f3b/LQfO5B+/l37zWz
+ //z0xJ/aI8Jgu4lV60g3w==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:fiXUShe6WW0=;afcC2rwaoWxNy3XEYsz+tsoxf5d
+ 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
 
-Hi,
+Hi Joonhoe,
 
-On Fri, Dec 18, 2026 at 08:58:58PM +0900, 全開スロットル wrote:
-> Hi Mika,
-> 
-> Thanks for the patch. Your hack applies to 7.3.0-1004-oem with one change:
-> tb_retimer_nvm_authenticate_status() has no status_len argument in this
-> tree, so I kept the same logic (return -ETIMEDOUT from the status read,
-> retimer_is_last, retimer_is_cable and retimer_add and bail out of
-> tb_retimer_scan()). Everything else is as in your diff.
-> Setup: one machine only (loopback), rear port 0:1 to rear port 0:3 with one
-> 80 Gb/s cable, booted with nothing connected, tbtrace enabled, then plugged.
-> First plug after boot: the link came up and stayed up (both ports Gen 4,
-> x2, CL0, PORT_CS_1 pending = 0). "disabling sideband transactions"
-> appeared about 200 ms after the retimer read started and "no switch
-> found" at about 300 ms, but the XDomain was found about 1.5 s later.
-> No unplug event this time. I cannot say whether this is the patch or
-> whether loopback simply does not trigger the drop; the stock-driver
-> control is below.
+On 03.11.26 14:50, Joonhoe Kim wrote:
+> Set TYPEC_STATE_USB only when the partner does not report alt mode.
+> USB4 partners keep TYPEC_STATE_USB, as they do now.
+>
+I tested this on a Microsoft Windows Dev Kit 2023 (SC8280XP) with a 4K@60
+DisplayPort monitor on the front Type-C port (8903000.phy / ae98000 DP).
 
-Okay, I suggest also to try the mainline kernel just in case (although I
-suspect it changes nothing).
+Before this patch, on hotplug `qmp_combo_mux_set()` would enter DP mode
+(mode=3D4) and get flipped back to USB (mode=3D1) ~5 ms later when UCSI
+processed the connector change.
 
-> Unplug one end, plug it again 6.6 s later: failed.
-> 0     Hot Plug Event (both ports)
-> ~1    reading NVM authentication status of retimers
-> ~92    Hot Plug Event (unplug) on 0:1, ~95 on 0:3
-> ~500    0:1: "no switch found"
-> 0:3: "link is not up (state: 1), retrying..." x7
-> ~1230    0:3: "is unplugged (state: 7)"
-> Afterwards both ports stay at link=none, adapter state 1 (Training).
-> So the unexplained unplug also happens without a second host.
-> Registers read about 40 s after the failure (the same values about a minute
-> later):
-> tbdump -r 0 -a 1 -N 1 -vv PORT_CS_1  -> 0x80120408  Pending=1, Target 2,
-> retimer index 1, No Response 0
-> tbdump -r 0 -a 3 -N 1 -vv PORT_CS_1  -> 0x03220008  Pending=0, No Response=1
-> tbdump -r 0 -a 1|3 -N 1 -vv LANE_ADP_CS_1 -> 0x4822001e,
-> Adapter State 1 (Training), Gen 4, x2
-> So the pending bit on adapter 1 still does not clear.
+With this patch applied, when `pmic_glink_altmode` switches the mux to
+DP (mode=3D4) and UCSI receives the `connector_change` with
+`partner_flags=3D0x3` (`usb=3D1`, `alt_mode=3D1`) a few ms later, the mux =
+is
+left untouched in DP mode and the display trains cleanly:
 
-What if you do:
+[=C2=A0 371.588378] pmic_glink_altmode: notify port=3D1 svid=3D0xff01 mux_=
+ctrl=3D2=20
+orientation=3D1 pin_assignment=3D3 hpd_state=3D0 hpd_irq=3D0
+[=C2=A0 371.590659] 8903000.phy-mux: qmp_combo_mux_set() enter mode=3D4, a=
+ltmode=3D0
+[=C2=A0 371.590979] 8903000.phy-mux: qmp_combo_mux_set() exit mode=3D4,=20
+new_mode=3D1, altmode=3D0
+[=C2=A0 371.595406] ucsi_glink: connector_change con=3D2 connected=3D1=20
+change=3D0x800 partner_flags=3D0x3 usb=3D1 alt_mode=3D1 partner_type=3D2 p=
+wr_opmode=3D3
+[=C2=A0 371.595439] 8903000.phy-switch: qmp_combo_switch_set() enter=20
+new_orientation=3D2, altmode=3D0, orientation=3D2
+(no mode=3D1 overwrite from UCSI)
 
-  # tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=1
-  # sleep 1
-  # tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=0
-
-does it revive?
-
-> Control with the stock driver, same machine, same loopback (booted with
-> nothing connected):
-> first plug: came up, same as with your patch (so the loopback does not
-> show the drop on the first plug either way).
-> replug after ~9 s: failed the same way. Unplug event ~107 ms after the
-> plug, "disabling sideband transactions" at ~604 ms, "no switch found" at
-> ~1.10 s, both ports link=none, adapter state 1. PORT_CS_1 on adapter 1 is
-> 0x81220408 (Pending=1, retimer index 2) and stays that way.
-> So with the patch the scan gives up earlier (~500 ms instead of ~1.1 s) but
-> the port does not recover in either case; one run each, so this is not
-> statistics.
-> Attached (gzip; MAC addresses, UUIDs, serial numbers, router UIDs and host
-> names redacted, UFW lines removed; times are seconds since boot):
-> dmesg-patched-first-plug.txt.gz     your patch, first plug (came up)
-> dmesg-patched-replug-fail.txt.gz    your patch, replug (failed), full boot log
-> trace-patched-replug-fail.txt.gz    tbtrace dump -vv of that replug
-> dmesg-stock-first-plug.txt.gz       stock driver, first plug (came up)
-> dmesg-stock-replug-fail.txt.gz      stock driver, replug (failed)
-> trace-stock-replug-fail.txt.gz      tbtrace dump -vv of that replug
-
-I don't see these, did you forgot to attach?
-
-> The replug dmesg files were taken after the replug and also contain the
-> earlier first plug of the same boot. The trace of the first plug is
-> not attached because I
-> drained its beginning by mistake (the replug traces are complete; tracing was
-> disabled before dumping).
-> PD firmware: we do not know how to read or update it on this board. We will
-> ask the board vendor and report back. If you know a way to read its version
-> from Linux (UCSI or similar), please tell us.
-
-You may be able to check it from the BIOS. Sometimes it's part of the BIOS
-image itself so upgrading the BIOS may also upgrade the PD. Other times it
-may be separate.
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
