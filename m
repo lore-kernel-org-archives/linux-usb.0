@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797586635;
-	b=0hcMnrsAo4KJFM5rwq9w5EIGxvN1DurTUaBxe2xcN/krH061v9ZhZ1p3iBm2mssgoZtd
-	 L99HnlQGzzY1n2npUIQf+2Sn29kthGfzc3ioTVSwWMlw782AOOAV2CISYFqRKYOzbemrn
-	 DEs2fk9ZDSYVmXml4rMJNaUSo1eqC4nK/RFa/mLZz1eyovmKT16VXJaqlD+UCj2POgnvs
-	 gFxvzG4Q7feB/wH3aLIzQRn1S9YvbNgxC13PDYfSqKUimJmdk8h5EtWZ5jZ010rNqFOnJ
-	 i2/GO5+gZinttdY/9RQmX5kojzcshkP1olm7nuWhGp4CqVRfEJtAYplmzCER12/AK7A==
+	b=XNpu3I/yv0pYeB/RHQ50zP+Yyci+hr+LOEIqtPIadtvK8/RMBfhMvJ+Oa3k1WmaU4+OP
+	 Xmh0DOU2z9obRVAN2IZWXZ4CHO8ZX6LOIU4viInPC94He25gZcatDqn4sEYTGbCjrB9vR
+	 p8hI+9Moub1mbjwF6GkvHgBSBHjg4WmPvY7diLrnwGsciEfxEAAcKSgAl7ViFgjI7MO5B
+	 N38igHBRM33j8ty8UzdyO9NNGsnZQ94P4dK8G9NdMJadLT4al2DvZ/ZMl5lkktjk6Conz
+	 r+hqOcWNIq2Ui87jGSgZ26aj80zUz4t+OZlMh0PQcQtK5swP+27rmJd7Wq3KJ4Zf+Fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797586635;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
-	b=XKK7ZPLZz9UdCBqxzOs0Nk6JBGTFpydp3RnCQ+dA4g/zLxgFqhK26/Whd+xAGMsyZiM7
-	 G9SXt1MBow0GzsW6Ueqm9eYr1eRIBw8+Wo38xyBtjqq/eph0DzkUJfzrBMNb6+eppMy5j
-	 TOrlVlfzQhxPgKWvj9z7XOYzYlwtZTxdhWmJ22ARj9Lmw16oBx9A29nvkm/1fGKTaOikl
-	 Wqx8pjdHwv2YcCrgq2OrA5+nesiFejDlXF3nQqzDoj+54IO49KpwYIcZQfN7k/YcfgwSI
-	 L5reqM31ZR6zpHBptnEyMBV5o+2vsVYqdIWtddicWt2jlzTh7iR+I9ERy4dEqU6bgYA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6GXn0uRZDXj0z4iuWGU8tDSSkHveFnt9iIzqpKp2JyE=;
+	b=JJeln1IrmrQNO+4gfT4IKQ/UKqv0vbo0uG+uH6nEzbVS1G+9pV77q515K0yBk0plw/si
+	 W834NnktZU4QPrvjUlFh8fdzQb+p4lDUhg25hd5h9u+p07geM4JIAdKkRF25LNMYxbbTx
+	 2f4CyCKTwuWm7yJJ0cinjvJiRftbnB6wpASHWgny1YXvXNWypE79AAXH2ra0VMEgii/5c
+	 j23zXGy5aoZFHTVpKSdamRTwPnAYsQXHVEmxqkA31j8DEHS2VqStnCzeAMSHgd0PWGWYR
+	 wRwU9Bt6vJjQ+sJws4J2cPcZ1xcFB5cLxW7szTS0mLnqhOQOhH6rztvZmVZQRdEHj0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ho0+YW7d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaUupYMa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234F1606A32D;
-	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C2F606A33A;
+	Fri, 18 Dec 2026 09:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ho0+YW7d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaUupYMa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797586634;
-	b=C9A8oF5IzNesc5HJ5jDSRKGsfQtQXpD9xQpmCVag0BvTor4HIMrMzyVpzmL42tykgw7S
-	 ZivgDi8OsLDG7+eEChHe1FDtsuBtlHB6OgIjqjS/B8WsL2ExKtSCqMeS2SX/LDzvZQ8V8
-	 UJ9u8+foC4Zg96ArLKvsIRNIcBdqFqWvxRXJhm/fW1zjzgZ9JubWerYiwyCUdwaQbD61K
-	 d6n17KMQG6GHfe8rT1cSx+sIcA+ltI4gPcOjxzO4wJv6QfOMeUoZZkkx8WKdm4Y8gPyhq
-	 pTfKjnnc0rQd3lvitIoMeALhFE3Ed4fC1Lu3v+lGM7784jtqxZTy/Tc+PJzcMM+QqAA==
+	t=1797586635;
+	b=W9n4/wxye5Bwu32MD+eq6Tg7chrl5AAV6IBCqogfTIiaeFxX3CC7AfGxaU6+0l1v6pCa
+	 IJOsKhujinispred8HA8BnMGkC49U8C68aO2t0nrFL+YHUOjdfrOfoTqnd7TPdcNfUBPf
+	 30zMy1PHwf0FQ2EF+lo4Xx2DPmOYY6D73uxuNFhxx8nCwg1XPnzdw9dingjXnbiXyQoeu
+	 BLb40W2lPa+3l0o+8YNioFvRcRjyVQynIm2lRFPRkVbjkgfohzif1QVcnBZfeXKuu53IR
+	 Lbofj4B1Rb5dJ37x3hjfr4/MbHxNAniiGtnxhm4KFfN7eDvBnH2/sD+TUJXnBWq6Jig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797586634;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
-	b=s6K/scXwQDlhzBALnl7kDDjmcxurObfcKuliX6tTLhbJr7MSyXZd1bis8e0XevUtjfEF
-	 jJriQfzLqnCo+gpfjjRXZZmHIF0DoB5nlCBL8QOEA/z4PhSH3PUDkWOWwo1Vo/O56QARk
-	 LmX3LYeiJKJwAdbcTcpo67hnoPn5xYunmCitok+f2a734u73dy5zSkEHEJLa7OsBxgBBy
-	 gqUv6E64x/mEK2dxGjKvBynnyZ2IwDWQoRV74zRmOzQ7H7WjfnimX2SjSL4tkurB3i44K
-	 2sycJAoLiCZGMILgXi75zveEr/qNRV38G6J441IXJ7RXn7SGjjzdd5gHiSG5e4GrLlw==
+	c=relaxed/relaxed; t=1797586635;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6GXn0uRZDXj0z4iuWGU8tDSSkHveFnt9iIzqpKp2JyE=;
+	b=cx0xYwLt+258og8QuN/BuM1rcv1vkgM7NbSWp3UwlW1nTBA6MXGpPkTK83p2sq+8IN7H
+	 Dn7xmsCprTaeFVxV7vnfNfYA//H7t5Wxfv2eA2fgxo7g/bL49ERosf49ODjz88L+eM2M8
+	 x3HCTkz9dp9vz4xfIlrwGg3QbD99/pV3ufRcq+lR6HXkzk/seWM3/gBNl0f1m01sHcnq8
+	 8aCWNxPCnW5lDFJztSx49rxr44sx1fmdgNxB1bxMijzScelH2h+FKanbCDCB1ijmNS9nJ
+	 hQKXbeMONPFTSYIyehRNiF9i/NMyNWxVbvHnY/kaH/8k2yorio7g5f3sRAnfchbc59w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1D1341F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A8781F000DA;
 	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586634;
-	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ho0+YW7dgMYx5EuCz2LIpA888jgLrkFwgroL19iNLab0gJgdx4hx6pDZNpyiUYBkp
-	 dILzMZUewz8LfEIT0FTZDFH0W9V+8GT+2WcNW5aWeijLlRqbqjH1oqIuKZFEAJSOZo
-	 9uArfklXXSFh5hLu25a1lNT97XQLzCZUgxeFysTldVyLnXtWslo5U3msgU9ohqQLax
-	 p1C98pMHknhoAz7tUGRV6U1plJ2SSXgiPo8EAueG+D0+BkAhloxjvdOxVXkiG3RQEp
-	 iNOG8I56BSWYn4YsG+Im0OVg5TSxz0lFA82349fgoFgXWPyIzlpy3BjKVQOkExH82z
-	 IK8yRxiT321zA==
+	s=k20260515; t=1797586635;
+	bh=6GXn0uRZDXj0z4iuWGU8tDSSkHveFnt9iIzqpKp2JyE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IaUupYMackVgaShfQKV2BQBlIMjoAalukUR01ya2fiJcWQKTxPvEmL3tlPOXpk4aW
+	 X+jEczcGtgwnZodyZ5lD2BVgz26sDipHYx301WDbbKS9o+vgdwk1UrT51tRbrV7Aza
+	 RKp/sFwq/2P5UinC3hCtpyE6OofbMpji0FMnkvRj8uy+wTw08RDxChdVBd9yxvFbcv
+	 6w97geKvixtguW8Mcn5eDMLpnysZRBBnMgdOs1AzDG2TugCd0c6TaGIXFpRwcC1pVI
+	 qq1JtNVNINk4FTeo6JCLIVSnu1qrRV7SwkN8KpRglKVfyMYNYGpT1u737N6hbODqiH
+	 gYIoDYJap3NIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7175754606;
-	Fri, 18 Dec 2026 09:37:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 191D954D78;
+	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH mt76 0/3] wifi: mt76: mt792x: limit the USB resets, recover
- from -EPROTO
-Date: Fri, 18 Dec 2026 04:37:12 -0500
-Message-Id: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
+Date: Fri, 18 Dec 2026 04:37:14 -0500
+Subject: [PATCH mt76 2/3] wifi: mt76: mt792x: mark the bus hung after
+ -EPROTO on a vendor request
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIDpStX9ytiDbaJmMCeNGwPx3
- 9fNxzu428Akqxhcqg2yvNX0ORegUwVp6udRULkwuNoFctRi9MhqCxJT8IkYQ9c3tecuxnMLJVu
- yDPr5L6/wWJsAt8PaK94lrb8b7PsXQSdbLnoAAAA=
-X-Change-ID: 20261218-b4-disp-1d164c1d-69a704d9bb38
+Message-Id: <20261218-b4-disp-1d164c1d-v1-2-3e4a4e9c9e3a@proton.me>
+References: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
+In-Reply-To: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
  Lorenzo Bianconi <lorenzo@kernel.org>
 Cc: linux-kernel@vger.kernel.org, Sean Wang <sean.wang@mediatek.com>, 
@@ -100,127 +97,215 @@ Cc: linux-kernel@vger.kernel.org, Sean Wang <sean.wang@mediatek.com>,
  Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
  Xu Rao <raoxu@uniontech.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586632; l=5717;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586632; l=9631;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=PjdYA85gxYHyvLntwupG12bRZWDWxwYGFX2PGczaLnI=;
- b=URz98wEfu7IztLCQoe4jNKCLqMLiwFEiqD6w5cZ7vOXHv94QJax51NB02w/igZGmTI4imbQkQ
- Q4jVvBJqXENAs95QZcDYbseoJkG5hsNAy45IaCyl21OPj5hNWrlE64Y
+ bh=o/CQYdcNkUVZlx1OqNB9MRUFkm7RvNas1LGY1xxBEzI=;
+ b=8lDA06OsY5jWxM0fVOGBLrUZGkCOp/oHQbeYW8hySBFFCUNRflqBgEog969gYbJkdffHi8twY
+ adbB+HYt6dUBwJJsHoSXy/8L3hOzsUbimWyCWz15oc5ZyZiqBtPMKlF
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-In mt792x-usb, a control request that times out marks the bus hung and
-queues a USB reset of the device. Two things are missing:
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-  - Nothing limits the resets. A device that fails again after every
-    probe is reset every time: 58 resets in 240 s on the MT7921U
-    software model below, and they keep coming. Each one also resets
-    the Bluetooth function of a combo device.
-  - A transfer that fails with -EPROTO on a device that stays attached
-    gets no reset. A vendor request that fails this way marks the
-    device removed: no register access after that, and nothing resets
-    it. An MCU command that fails this way returns the error at once,
-    and so does every command after it while the endpoint keeps
-    failing.
+Since commit f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not
+print error messages when -EPROTO"), __mt76u_vendor_request() handles
+-EPROTO as -ENODEV and marks the device removed: an unplug can end a
+control transfer with -EPROTO, and the retries used to fill the log.
+But a transfer can also fail with -EPROTO on a device that stays
+attached. Then every register access is dropped, a chip reset does
+nothing and nothing resets the USB device, until the driver is bound
+again.
 
-  1/3  limits the resets. A device that keeps failing gets three.
-       Before the first and the second reset, the driver waits until
-       the device has been bound for 10 s; before the third, for 60 s.
-       Then the driver gives up: it prints one line, closes the
-       interfaces and does not reset the device again. The count
-       starts from zero when the USB core removes the device (at an
-       unplug, for example), when mt792x-usb is loaded again, and when
-       an error comes 10 minutes or more after the last reset.
-  2/3  -EPROTO on a vendor request marks the bus hung and queues the
-       reset
-  3/3  -EPROTO on an MCU command does the same
+For mt792x-usb, handle -EPROTO as a hung bus, the same way as a request
+that times out: stop register access and queue a USB reset. The request
+is not tried again, so an unplug still does not fill the log. mt76x0u,
+mt76x2u and mt7663u keep marking the device removed on -EPROTO.
 
-The limit comes first because 2/3 and 3/3 add new paths to the reset:
-with them and no limit, a device whose error comes back after every
-probe would be reset every time, as it is today after a control
-timeout. So 2/3 and 3/3 need 1/3.
-
-Outside a test, I have not seen -EPROTO on an mt792x device that stays
-attached. In every run with the patches here the error is injected: by
-the modified dummy_hcd below, or, on one real MT7921AU, by a kretprobe
-that replaced the return value of a request that worked. On real
-adapters, -EPROTO on the command endpoint showed up twice, each time
-after a test changed the state of the endpoint from the host side
-(3/3's notes). The case for 2/3 and 3/3 is what the driver does when
-the error does happen: no register access, or no command that works,
-and nothing in the driver recovers from it. Today the log has one
-line, or none.
-
-The series needs two fixes that are posted on their own, because it
-makes the faults they fix easier to reach:
-
-  https://lore.kernel.org/all/20261217-b4-disp-38642e5c-v1-1-b15c52eff956@proton.me/
-    wifi: mt76: mt7925: fail the hardware init when it stops on a
-    hung bus
-    (2/3 and 3/3 give mt7925u two more ways to mark the bus hung
-    during the init)
-  https://lore.kernel.org/all/20261218-b4-disp-4fdc6d7c-v1-1-1cd87a461e15@proton.me/
-    wifi: mt76: mt7921, mt7925: do not fail a scheduled scan stop
-    (1/3 closes the interfaces when it gives up, on a hung bus)
-
-Tested with software models of the MT7921U and the MT7925U (raw_gadget
-on dummy_hcd), under KASAN and lockdep. I built the mt76 directory
-from the mt76 tree (github.com/nbd168/wireless, branch mt76) at
-5b05cc15b1f4, with and without the patches, as modules for a 7.4-rc5
-kernel made from wireless-next at cf8d283d5db6. USB core, cfg80211
-and mac80211 are from wireless-next. A modified copy of dummy_hcd
-fails chosen transfers with -EPROTO while the model stays attached.
-Each patch's notes, below its --- line, give the before and after
-results. W=1 and sparse print no compiler or sparse warning for the
-mt76 directory, with or without the patches.
-
-The "after" runs have the series and the two fixes above. The
-scheduled-scan fix was there in an earlier form, which returned 0 only
-for a device that was gone or whose bus was hung. The one run with a
-scheduled scan has the posted form.
-
-The runs marked (-) in the notes were made in earlier rounds, on
-earlier versions of the series or on the tree without it, some under
-KASAN without lockdep. What changed in the code after them: how 1/3
-keeps its count and when it clears it, what the driver does when it
-gives up (it now closes the interfaces), the type of the time since
-the bind (64-bit jiffies), the log level of 2/3's line, and one more
-check in the branch that 2/3 adds to __mt76u_vendor_request(). A (-)
-run is given only where its result does not depend on that code. The
-other runs on the models are on the patches as posted, under lockdep.
-
-An earlier version of 2/3 was also run on one MT7921AU through QEMU
-USB passthrough, on the mt76 tree at b46b0a6506b6, without lockdep.
-2/3's notes say what was seen.
-
-Not tested: the series on a real adapter. A 32-bit kernel. WoWLAN.
-
-mt76x0u, mt76x2u and mt7663u keep their current handling of -EPROTO.
-The RX path is not changed in any driver: an RX URB that completes
-with -EPROTO is still dropped.
-
+Fixes: f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not print error messages when -EPROTO")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Bryam Vargas (3):
-      wifi: mt76: mt792x: limit the USB resets of a device that keeps failing
-      wifi: mt76: mt792x: mark the bus hung after -EPROTO on a vendor request
-      wifi: mt76: mt792x: reset the USB device when an MCU command gets -EPROTO
+Test setup as in the cover letter. "Before" is the mt76 tree at
+5b05cc15b1f4; "after" is that tree with the series and the two fixes
+it needs. One vendor request fails with -EPROTO after 15 s of work,
+and the MT7921U model stays attached:
 
- drivers/net/wireless/mediatek/mt76/mt76.h       |   1 +
- drivers/net/wireless/mediatek/mt76/mt7921/usb.c |   8 +
- drivers/net/wireless/mediatek/mt76/mt7925/usb.c |   8 +
- drivers/net/wireless/mediatek/mt76/mt792x.h     |   6 +-
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 246 ++++++++++++++++++++++--
- drivers/net/wireless/mediatek/mt76/usb.c        |  13 ++
- 6 files changed, 267 insertions(+), 15 deletions(-)
+  before:  "device marked removed". No USB reset. No vendor request
+           reaches the model again, and a chip reset through debugfs
+           does nothing. A scan started 5 s after the error had not
+           returned after 120 s (-)
+  after:   "marking bus hung", and the port is reset 0.2 s later. The
+           driver probes again, a new interface is there 0.7 s after
+           the error, and 200 frames pass on it
+
+A test build of "after" that does not turn the new handling on for
+mt792x gives the "before" result (-).
+
+The same on the MT7925U model: before, "device marked removed" and no
+reset (-); after, the port is reset 0.2 s after the error, a new
+interface is there 0.9 s after it, and a scan on it ends.
+
+With 1/3, the reset waits if the device was bound less than 10 s ago,
+and the resets stop if the error comes back:
+
+  error 0.5 s after the bind:  the reset comes 10.2 s after the bind.
+                               No vendor request reaches the model
+                               in between (-)
+  error about 15.6 s after     the first two resets come at once, the
+  each bind (MT7925U model):   third 60.7 s after its bind, then 1/3's
+                               line at the fourth error, once
+
+An error inside the init work of mt7925u. The unpatched tree continues
+the init after a bus hang, which is the fault that the init fix named
+in the cover letter repairs. With this patch and without that fix, an
+-EPROTO on a vendor request during the init reaches that fault: no
+"hardware init failed", the WARNING in wiphy_register() and "register
+device failed", then the reset 10.2 s after the bind. With both:
+"hardware init failed", nothing is registered while the bus is hung,
+the reset comes 10.1 s after the bind, and the next probe comes up.
+
+At an unplug:
+
+  no error before it:          the disconnect returns in 0.08 s (-)
+  -EPROTO 29 ms before it,     one "marking bus hung" line. The
+  while the reset waits:       disconnect returns in 0.08 s and
+                               cancels the reset. No probe (-)
+  -EPROTO 0.6 ms and 150 ms    the reset was queued or running. The
+  before it, with the reset    USB core's "USB disconnect" line came
+  not waiting:                 6 ms and 0.70 s after the unplug. No
+                               reset later, and the next plug works
+
+So an unplug that ends a vendor request with -EPROTO prints up to two
+lines (this patch's dev_info() line and "queueing device reset"),
+while the unpatched tree prints one. If the device had already used
+its three resets, the second line is 1/3's give-up line.
+
+Other paths that can get the error:
+
+  a chip reset's bus check:    one USB reset and one probe, not two
+                               (-)
+  the first request in a       the resume callback returns -5 and
+  resume (pm_test "devices"):  mac80211 prints its two WARNINGs for
+                               hardware that does not come back
+                               (ieee80211_reconfig() and drv_stop()).
+                               The reset runs once when tasks are
+                               thawed, and a new interface is there.
+                               On the mt76 tree at b46b0a6506b6
+                               without the patch: "device marked
+                               removed", the resume returns 0, no
+                               reset, and no WARNING: mac80211 goes
+                               on with a device that has no register
+                               access (-)
+  a request in the probe:      the probe fails with -5, as on that
+                               tree without the patch. It prints
+                               "queueing device reset", but its error
+                               path cancels the reset. The next plug
+                               works (-)
+
+No kernel report in these runs except the WARNINGs named above; no
+lockdep report in the runs on the models not marked (-).
+
+On real hardware the error has only been injected. One MT7921AU,
+associated to an AP, through QEMU USB passthrough: a kretprobe on
+usb_control_msg() replaced the return value of one vendor request with
+-EPROTO; the request itself ran. These runs were on the mt76 tree at
+b46b0a6506b6, with an earlier version of this patch, without 1/3 and
+without lockdep:
+
+  before:  the link stays up and traffic passes, but every register
+           reads 0xffffffff, a chip reset through debugfs does
+           nothing, and "iw scan" did not return in 198 s
+  after:   in the first run (btusb not loaded) the new interface was
+           associated again 6.6 s after the error. In the second:
+           port reset 1.5 s after the error, new interface at 3.3 s,
+           associated again at 14.2 s; btusb, on the same USB device,
+           set Bluetooth up again in 138 ms
+
+These runs show that the reset path works on an adapter in working
+order. They do not show what a real -EPROTO looks like, nor that a
+reset is what it needs. On that adapter, the patch costs the link, for
+about 7 s in the first run and 14 s in the second, and, in the second,
+a new Bluetooth setup. Before, the link stayed up with a chip that
+could no longer be reset or scanned. With 1/3, the reset for an error
+in the first 10 s after a bind waits until 10 s.
+
+Why only -EPROTO: it is the error that the driver turns into
+"removed" today. -EILSEQ and -ETIME, which host controllers can report
+for the same faults, are retried, and a request that still fails after
+its retries is handled as one that timed out: the bus is marked hung
+and the device is reset.
 ---
-base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
-change-id: 20261218-b4-disp-1d164c1d-69a704d9bb38
+ drivers/net/wireless/mediatek/mt76/mt76.h       |  1 +
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c |  6 +++++-
+ drivers/net/wireless/mediatek/mt76/usb.c        | 13 +++++++++++++
+ 3 files changed, 19 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
+index 215e8456219b..fecbd240032b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76.h
+@@ -723,6 +723,7 @@ struct mt76_usb {
+ 	u8 out_ep[__MT_EP_OUT_MAX];
+ 	u8 in_ep[__MT_EP_IN_MAX];
+ 	void (*ctrl_timeout)(struct mt76_dev *dev, int err);
++	bool ctrl_eproto;
+ 	bool sg_en;
+ 
+ 	struct mt76u_mcu {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+index e30caa3f7773..7997cd4655ee 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+@@ -291,6 +291,7 @@ void mt792xu_reset_work_init(struct mt792x_dev *dev)
+ 		mt792xu_reset_rec_get(interface_to_usbdev(usb_intf));
+ 	atomic_set(&dev->usb_reset_pending, 0);
+ 	dev->mt76.usb.ctrl_timeout = mt792xu_ctrl_timeout;
++	dev->mt76.usb.ctrl_eproto = true;
+ }
+ EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
+ 
+@@ -544,7 +545,10 @@ static void mt792xu_wait_udma_idle(struct mt792x_dev *dev)
+ 
+ 	mt76_set(dev, MT_UDMA_WLCFG_0, MT_WL_RX_FLUSH);
+ 
+-	/* after mt76_set() above, a device that is gone is marked removed */
++	/* After mt76_set() above, a device that is gone is marked removed.
++	 * One that got -EPROTO has its bus marked hung: the poll below then
++	 * reads 0 and returns at once.
++	 */
+ 	if (test_bit(MT76_REMOVED, &dev->mphy.state))
+ 		return;
+ 
+diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
+index 6e0c783f59c4..402fb28b43cc 100644
+--- a/drivers/net/wireless/mediatek/mt76/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/usb.c
+@@ -36,6 +36,19 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 req, u8 req_type,
+ 
+ 		ret = usb_control_msg(udev, pipe, req, req_type, val,
+ 				      offset, buf, len, MT_VEND_REQ_TOUT_MS);
++		if (ret == -EPROTO && dev->usb.ctrl_eproto &&
++		    dev->usb.ctrl_timeout) {
++			/* The device may still be attached. Stop the register
++			 * access and let the driver reset it, as after a
++			 * timeout.
++			 */
++			atomic_set(&dev->bus_hung, true);
++			dev_info(dev->dev,
++				 "vendor request req:%02x off:%04x: %d, marking bus hung\n",
++				 req, offset, ret);
++			dev->usb.ctrl_timeout(dev, ret);
++			return ret;
++		}
+ 		if (ret == -ENODEV || ret == -EPROTO) {
+ 			if (!test_and_set_bit(MT76_REMOVED, &dev->phy.state) &&
+ 			    ret == -EPROTO)
+
+-- 
+2.56.1
 
 
