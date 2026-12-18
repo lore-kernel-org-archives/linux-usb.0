@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797584348;
-	b=xqGHJ1ezLTmIRW3bKVUEhVs3x0RQGrSnmqjr+bZKPbdDJi01iHjavLDQOdtiaug4nuNT
-	 GJuU4ajvkt7J1a7hrK4cm0+o85zVbAme9actE9t3v0tJ8fR4BMpoAUlx/yqSey7/I3dOe
-	 XDJqjdqBFvN3H3DMMzqdXD/o35t6JRUNIHN7jRqMXjAlCCQmlJKuww5tSdykasxMXW0Ix
-	 n9Z99Na8DbIJuiG+3O435L933qcCGi66gbkL+rKp6Zv+cjYV7mf3cEPsYqwReNti7Ep2K
-	 QqtQb7g4avz8BVRGDmktrG6Ux/BWnVctw00V9vB4MYbFDxkRsDTDKHpUA6pfMQKbguw==
+	b=GHR1XYzEUtw3X8SVD8AkTkhOM60pZiQpUUSnsB6dWPY8h3tL6a2mIUHf6zADGw5kiRAs
+	 AgehkJbR0r6mmmcFTYCojTeG1AmZqq9iideROuPxLIsFT2ATTHPL+rWSDK28woWJUzPvY
+	 mYk8zQWdHsh9I+pIveqTApfQbExslEUF6vNaAQM7uMemse8fcYiO9ESLn9fE3KSxlz2X6
+	 Y550qbGuexWOsZEOPR2NFxWq7wtJu2NhMnggFWkzfLJiRXZlfw5rfXDmACqx/5CnLHZ5p
+	 x430PgrSjuoajX/xMUG7Yeya9KDE4ZtbzEEvha5Wq1xsPN3HeyPT8/fucq16KWboZtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797584348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=6hcQqCHo0Y3gxzdN2znvzjPtTL/NV04WSaS+5mKx0UA=;
-	b=iW88YF6Oo+G+zNTtfMaxVa5mpEHvir/crSkUz+vWN2rUMB9kVzit0z+BbIZh7zCyeXX+
-	 98sWq2VO5mpk0Sev2fkG6hD4zVK3SvY6c0W6JVIHJtksWp093nsgBDgIRDG8IjmaGOOuf
-	 tQ2HRYfZ1/3q3L/T2zuI2QRJ22Wz0fUCdZmcX1GqAfwrJe4IWvDbNj+UqkY8S9kcjlLo2
-	 H0WRb3QUH4axgC+geDRkzL9L6q0TFsk96mL7SJec+qXRVaS71ML+0tHfYKt05+zeJFn5R
-	 ZxssKd+r1cfFkhZClroVOp75wa/Mpvw1WvNIr0rJd7mCumbjvI/5KA2mIj4G4de58rA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
+	b=xcHu5nHsMLyQdfVHSnIw+1BrMJxO65mpT/Y4qE9anZtL/mtj912lTPPWzdGMtep7XsRT
+	 vAMHEA4HstCq4v38S5pElGe39vtI6LnjmMb72dwHSpATfpREpepEakE6xouk8U+P/3iUg
+	 2zO55dVLlPL/iuJUbLLGaHHYl3pHu14b6UKgaS1CQCu9uSwdHn77qFI8xuSRDWxJCLAYn
+	 cIcoMCCNI6m3HY6SIHQasjfuWauJ9xehJbdgyPQWh5CLMClkZaJxo6X9KOCBVvI7iLZnN
+	 1bSBh3cPQjAxKmWMP1FhIzblQV2ir+RdN+u9EMVtCdkJK1F8xvWKA7GBW2Y5G5L7qJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d484Rpc8;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UtI9beH0;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB841606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 08:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB841606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852A6606A339
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 08:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 852A6606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d484Rpc8
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c50f64df7fso1364016e87.3
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 00:59:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UtI9beH0
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so3749771fa.0
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 00:59:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797584346; x=1798189146; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6hcQqCHo0Y3gxzdN2znvzjPtTL/NV04WSaS+5mKx0UA=;
-        b=d484Rpc82nXYuGFcI7nEzQ1dZb9Cyjy3h0FtM50A1+SpM3i9G3bcJ0uTJPLYXYkzlk
-         uCcanYv3w9lJSuqgTuFGYMTEdbasAEze9G7DGMd/UZw5Vw5H8wEsrhD/O5ipu+iIOYMc
-         mCl5irnrQSP8rAc2cNKf/PJ2mQN9VnUNxxG6Q=
+        d=chromium.org; s=google; t=1797584347; x=1798189147; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
+        b=UtI9beH0KeBPajiMEI5ruEnNREwUrqU2rhASfmdIXG0v1tiwKXpseoozJ4R3va0y5I
+         QTyujfrpj6CrQt7pV8VPBpfmp4eyRhwJShRCxG/3GvyU9sghqsROy0/IXvZalYggfKLA
+         HaTEAn3iMsXC5O6bUa30ZG2tYxVE9JVjS/ZyE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584346; x=1798189146;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6hcQqCHo0Y3gxzdN2znvzjPtTL/NV04WSaS+5mKx0UA=;
-        b=xHWVcBnFTV3Db3GKFaUTn4F9bMbtkt9R2NjxQAhxn/Hb4dPAcYDazWQPzp901N6yRr
-         sj8tsH3oZSW/2c/VClGvdPDbSEOgo9rDVj5hUDUn/HfB1sBq6Z+5lQ7rtRsjUDXT+dR0
-         2rZSFrGlv/bPNFFrzuS+PUWDLzHApbCcul/XNy9y8H1svccAM/455xtKG73wZmyJvxnL
-         RQv/8WSy4ut/u2XkravpI4QId84GOdbA2vOc9c38sYzUNJrsE3QhlGWlzRMCkPFu66+D
-         pX2BdiTnqkCKI4JCgK4ddfsjPcTOCgGwVNbYMuUHJIEQtcbeNFXpB+g501bUqb98QMj7
-         vHTw==
-X-Gm-Message-State: AB4q+uH2pPuEFUfY/CqXCs1S+eKCFjy1vA+bPMmVjbHESM/ik5+5Z+ge
-	PoCVSlGwBZxCyfx5BTO1SKIWSJC/PTOsaWMy6f4RpU2h18kKzrgFNukLuDX9G1thfQ==
-X-Gm-Gg: AZFdTZfTESdRWAQHwdBaHfWTmT73L7svMciWDwFDcXxa9Tk3nA9WbrUyQ/HkjLpsFh8
-	ifM44S45TFZxgHZqHi0EI3hzKXXSyVaeCaitlh75qZLM3wj8k413RY86eo6MvRWPDKjSvoA5IQQ
-	rvhxRlXG5XoQbG1ceQKaJo8GeBjWix4ySebLtExVj+qGcP71gL0d49K5jl0joDrxob/TX2LlnVk
-	CRO0Dl/HZ1FKYKtzhsTe4X+WqSu5LOXGlOOTNhIjrhw9mg+VTh2vKWK63eMhLr98tjDXSlmrnoJ
-	cHQmfxfPd848EMR8C981wSyXi51VhxJ9D4iCehos8Hrzfj6NNyL14mr+kmKwRQr1PkYkw7/kRlA
-	K4MDI86c0uAiPLUUJb9OJUviO04ZCMUu0r1ilM2kZ1j0+VgFUlraDxXO0YtwNJgBFOmov5liE/j
-	6MpWAMiq/Nma2NRRM1bsoiZkdmoDIt9zh9NG61PD4an8lnHLrBheejZYIj03JYUd84EFitLE4T4
-	hP2L/hBu2JiuqlqXCdeLdGAgktktYsA1VleYZGbZCAZPa61bB2b4zUo8Uy922Ma0rF53xUOgfU0
-	mXhV61rydfPAHkGbqQaMhSgjeLIZ/ZT3b7K+uRzZvOQ5MKzO1pwpWwGhYnPAJd/F5ryXIN0xpvp
-	wBm8iuhabEQlcVbrNFdee5WS2ERpoQWk=
-X-Received: by 2002:a05:6512:108b:b0:5c3:8fd0:4b09 with SMTP id 2adb3069b0e04-5c55ad8b70emr1232125e87.17.1797584345974;
-        Fri, 18 Dec 2026 00:59:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797584347; x=1798189147;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
+        b=PXTUMH4VACjlfXBfgEyzo2Z041pLqx8k0hVOS4zr3bzYi4KDsTVYYVecph0tJlGq3I
+         adr3/XLEGHubE8j8MvXCbqoG5Qd3kT2fhL7Q1Ubn8ccajucJ55c6fuMsZA7RJFWiz8Rt
+         Sh7DLTJwaBZnNUalesPejpfWylpNmj/T+5YpfIvOXFjvg5xXmJvcMZlMhflY3e+TW7HD
+         2sEqiUb3fnQXxD/vAgxV3yTRV5JXzhupO4b+fmCfVUsrka3D/34gRha9b5z2f0dFdqxV
+         UXqpbMFgS4E1ZQltisUc6/v11DuUuHy2ktuDB47tNglVSuqKGv8Ur/e70GzSv4+ifhjm
+         nvzg==
+X-Gm-Message-State: AB4q+uFDqVw9uJGZVJp19/Eex91wl4EhRe2c3GW4CBwpwTxSzEO0+hr9
+	O3g4WznTXp2MpcMUqXVdYWvby4jiAG+LTOxJ32ZPGY3HZ4whYZ9/HduT89JcsYth8ZXKz9H44JJ
+	erUuvbkAi
+X-Gm-Gg: AZFdTZfDuv3d72LBsH7pq/Hvowma0KThLjUCQNmWtpGJfBidkcKy85iCIHdBa/98EZi
+	krDxOT/1KUltXzFPYGnkxQ+J3h8gFiXCPYx4W/0tiCU9KSHEcG75oODpnCwXKz3TS+OI9ro9G+P
+	e8ilDp23r8KLha1BFNX7k0hTVanydoTOWVb3wI9+RLGYVNyJpLD/bzaLDEbFhkX0Iv9CHAxAOm+
+	WuepL3owqBtsQwPbATD7QR2bBLKFD7azLmLbrmK4VAwp5+kiN4vVJZfq4M0QDZfY1H5Yc2NzfD1
+	+37g/epuHFBHAuK5jTfA+SNX3e0KnPe5YS4P0mIMyeMbedHO/wldKYOQP/20iPSR6KiDsTG9e6c
+	5Drv4oDH769t4wq5n/AE9s5XuLWtLVH0hOs4y5crMO4laJwnAbHZQufuY2afTSajU6bOPu6urgh
+	yhEfFUzxhPLQNAK8ixWD2OHLl9o9rUlOUaPwaAF/j8XeqbpJDCdZH8fEv6YPyiQtNfv8JvGQ8dm
+	mi8CwMGJv8V7UrhOaKT4RU/LVzzzmL5IGLrLzIApAhEvELp+vrbp/jiR1Dxq+plIX71J/ENrHCn
+	Bh6/Juh7FtbhdGKhOG6EiMZFaIQLFh2AxvTgBvS9/9JKlbe6zp5Kmjapwt/A67rF8+XO8iJFGjc
+	C1jOgfXLNtqL0JBaePogWGD8pEQydIVKl6WTeCoonp6re3BPCu5wf
+X-Received: by 2002:a05:651c:b21:b0:3ad:fd26:fd2a with SMTP id 38308e7fff4ca-3bb02caf203mr13087181fa.7.1797584346747;
+        Fri, 18 Dec 2026 00:59:06 -0800 (PST)
 Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e34csm18725641fa.33.2026.12.18.00.59.05
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e34csm18725641fa.33.2026.12.18.00.59.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:59:05 -0800 (PST)
+        Fri, 18 Dec 2026 00:59:06 -0800 (PST)
 From: Ricardo Ribalda <ribalda@chromium.org>
-Subject: [PATCH v2 0/2] usb: don't build of_usb_get_phy_mode() into every
- DT kernel
-Date: Fri, 18 Dec 2026 08:59:03 +0000
-Message-Id: <20261218-usb-common-v2-0-d8265afd3cfc@chromium.org>
+Date: Fri, 18 Dec 2026 08:59:04 +0000
+Subject: [PATCH v2 1/2] usb: common: move of_usb_get_phy_mode() into
+ usb-common
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -91,11 +92,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANf1JGsC/22NwQ6DIBAFf8XsuTSClZCe+h/GA+Cq2wRpQEgb4
- 78X7bXHSebN2yBiIIxwrzYImCmSXwqISwV21suEjIbCIGohueAtS9Ew653zCzNDKxt1qxulJZT
- BK+BI7zPW9T+OyTzRrkfhMGaKqw+f8y3zw/sbzpzVzCg7tkpqVFo87By8o+SuPkzQ7/v+BTItI
- kq5AAAA
-X-Change-ID: 20261215-usb-common-bd56384038a6
+Message-Id: <20261218-usb-common-v2-1-d8265afd3cfc@chromium.org>
+References: <20261218-usb-common-v2-0-d8265afd3cfc@chromium.org>
+In-Reply-To: <20261218-usb-common-v2-0-d8265afd3cfc@chromium.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
@@ -104,62 +103,111 @@ Cc: linux-usb@vger.kernel.org, Hidenori Kobayashi <hidenorik@chromium.org>,
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Make of_usb_get_phy_mode() build with CONFIG_USB_COMMON instead of
-CONFIG_USB_SUPPORT like the rest of the usb of helpers.
+Currently drivers/usb/phy/of.c is built into the kernel image when
+CONFIG_USB_SUPPORT and CONFIG_OF are enabled. Since CONFIG_USB_SUPPORT
+defaults to y whenever HAS_IOMEM is enabled, drivers/usb/phy/of.c is
+built in unconditionally by default on every DT-enabled kernel, even
+when the USB stack is disabled or built as modules.
 
-Now that we have an of.c file in common, move the rest of the of
-helpers there. This does not give us much besides nicer code... so feel
-free to skip completely.
+Move the file to drivers/usb/common/of.c and build it as part of the
+CONFIG_USB_COMMON tristate, like the other of_usb_*() helpers. Fold
+of_usb_get_phy_mode() into the main CONFIG_OF guard in
+include/linux/usb/of.h alongside the other usb-common OF helpers, and
+drop the now-obsolete obj-$(CONFIG_OF) += usb/ entry from
+drivers/Makefile that commit 3d6159640da9 ("usb: Make sure usb/phy/of
+gets built-in") added specifically for drivers/usb/phy/of.c.
 
-Testing
--------
-
-I have tested the following configs (on x86 with gcc):
-
-1. USB disabled, DT enabled (allnoconfig base)
-2. All modular, DT enabled (defconfig + COMPILE_TEST=y base)
-3. All built-in, DT enabled (defconfig + COMPILE_TEST=y base)
-4. Built-in, DT disabled (defconfig + COMPILE_TEST=y base)
-5. PHY-only modular, USB=n & USB_GADGET=n, DT enabled (defconfig +
-   COMPILE_TEST=y base)
+Every caller of of_usb_get_phy_mode() already selects CONFIG_USB_COMMON
+or depends on USB or USB_GADGET (which select it).
 
 Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 ---
-Changes in v2:
-- Add drivers/usb/common/of.c kernel-doc directive to
-  Documentation/driver-api/usb/usb.rst in patch 2 so the moved OF
-  helpers remain in the generated USB API documentation (reported by
-  Sashiko).
-- Link to v1: https://patch.msgid.link/20261215-usb-common-v1-0-b8cf586ae8a2@chromium.org
+ drivers/Makefile                 |  1 -
+ drivers/usb/common/Makefile      |  1 +
+ drivers/usb/{phy => common}/of.c |  0
+ drivers/usb/phy/Makefile         |  1 -
+ include/linux/usb/of.h           | 15 +++++----------
+ 5 files changed, 6 insertions(+), 12 deletions(-)
 
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847..129f7eb8bbc0 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -108,7 +108,6 @@ obj-$(CONFIG_USB)		+= usb/
+ obj-$(CONFIG_USB_SUPPORT)	+= usb/
+ obj-$(CONFIG_PCI)		+= usb/
+ obj-$(CONFIG_USB_GADGET)	+= usb/
+-obj-$(CONFIG_OF)		+= usb/
+ obj-$(CONFIG_SERIO)		+= input/serio/
+ obj-$(CONFIG_GAMEPORT)		+= input/gameport/
+ obj-$(CONFIG_INPUT)		+= input/
+diff --git a/drivers/usb/common/Makefile b/drivers/usb/common/Makefile
+index 8ac4d21ef5c8..99f2c6932ac7 100644
+--- a/drivers/usb/common/Makefile
++++ b/drivers/usb/common/Makefile
+@@ -5,6 +5,7 @@
+ 
+ obj-$(CONFIG_USB_COMMON)	  += usb-common.o
+ usb-common-y			  += common.o
++usb-common-$(CONFIG_OF)		  += of.o
+ usb-common-$(CONFIG_TRACING)	  += debug.o
+ usb-common-$(CONFIG_USB_LED_TRIG) += led.o
+ 
+diff --git a/drivers/usb/phy/of.c b/drivers/usb/common/of.c
+similarity index 100%
+rename from drivers/usb/phy/of.c
+rename to drivers/usb/common/of.c
+diff --git a/drivers/usb/phy/Makefile b/drivers/usb/phy/Makefile
+index ceae46c5341d..b6fe807970a7 100644
+--- a/drivers/usb/phy/Makefile
++++ b/drivers/usb/phy/Makefile
+@@ -3,7 +3,6 @@
+ # Makefile for physical layer USB drivers
+ #
+ obj-$(CONFIG_USB_PHY)			+= phy.o
+-obj-$(CONFIG_OF)			+= of.o
+ 
+ # transceiver drivers, keep the list sorted
+ 
+diff --git a/include/linux/usb/of.h b/include/linux/usb/of.h
+index de42f14bd280..510aeb96db06 100644
+--- a/include/linux/usb/of.h
++++ b/include/linux/usb/of.h
+@@ -15,6 +15,7 @@ struct usb_device;
+ 
+ #if IS_ENABLED(CONFIG_OF)
+ enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0);
++enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np);
+ bool of_usb_host_tpl_support(struct device_node *np);
+ int of_usb_update_otg_caps(struct device_node *np,
+ 			struct usb_otg_caps *otg_caps);
+@@ -30,6 +31,10 @@ of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
+ {
+ 	return USB_DR_MODE_UNKNOWN;
+ }
++static inline enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
++{
++	return USBPHY_INTERFACE_MODE_UNKNOWN;
++}
+ static inline bool of_usb_host_tpl_support(struct device_node *np)
+ {
+ 	return false;
+@@ -64,14 +69,4 @@ static inline struct device *usb_of_get_companion_dev(struct device *dev)
+ }
+ #endif
+ 
+-#if IS_ENABLED(CONFIG_OF) && IS_ENABLED(CONFIG_USB_SUPPORT)
+-enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np);
+-#else
+-static inline enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
+-{
+-	return USBPHY_INTERFACE_MODE_UNKNOWN;
+-}
+-
+-#endif
+-
+ #endif /* __LINUX_USB_OF_H */
 
----
-Ricardo Ribalda (2):
-      usb: common: move of_usb_get_phy_mode() into usb-common
-      usb: common: move remaining OF helpers from common.c into of.c
-
- Documentation/driver-api/usb/usb.rst |   5 +-
- drivers/Makefile                     |   1 -
- drivers/usb/common/Makefile          |   1 +
- drivers/usb/common/common.c          | 160 +---------------------------
- drivers/usb/common/common.h          |   4 +
- drivers/usb/common/of.c              | 196 +++++++++++++++++++++++++++++++++++
- drivers/usb/phy/Makefile             |   1 -
- drivers/usb/phy/of.c                 |  43 --------
- include/linux/usb/of.h               |  15 +--
- 9 files changed, 213 insertions(+), 213 deletions(-)
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261215-usb-common-bd56384038a6
-
-Best regards,
---  
-Ricardo Ribalda <ribalda@chromium.org>
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
