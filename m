@@ -1,57 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599188;
-	b=5Vn0z2SI+pRDucXqSuL7PcZgnCyU8/8Ic6VX3uBVZq5GA8WbLwn4wyjzv1tmK0HTWhGy
-	 ShYKdQfp1AqzNBaCJZiYrn4bXOutlbuhyPy+jkILQ7rg/R21mylqv609Epnsox6NR7Fdp
-	 2609dnVtxBQAQ+vF7w30c1k7byYyIBqR8Qxcs5uzw/MNwa2gijmNXGstvR7BWkcKDqjig
-	 1FFxfB5ZKdpP6m6Gg+gnBuWYnrKFvi3sndmZ8zslnVIEiyqkOSjo8eTyGRKuCWl/hhzl0
-	 t8kuUjquBJw49yaaNfFtsSIqz8Xrqdn4Du9mHHZ4ePZnW8U3404L0+Z7ty5cjvEnETQ==
+	t=1797599194;
+	b=sKVixWyO7C5HM2LoSkvsNmNvyie6EKM0v2tsUsJWLb9aDs7USPh3CLryrnZV5FoVpIL1
+	 GX3swVodaGuf3q9Rt5ADVGIE/xyDEzzivS7tL33qmOv6AnI8IYZHy3qwYo5QPyeebOprF
+	 CZCPjJ2MWI/ihCPiaD0JfdeawApwGx7yse0oLOK4Y0jSlxciVD/6W/W9si4xDhg4382s0
+	 8FJYXXE4eemsMay5okh17/VVzE/P8y6sluJUqn6iAwZTvMWE/ijHrZ8cnSrvVBIEvW18b
+	 rppnlq9VEDIu4vogsULs5qclANO2jHydNeM/Y9Vtufoe3kkkbDNBUR27Zyae7+jXlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599194;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EVvCMP3OkzIozBqs0WHgvt2CgCTTd2qdPjW6P9KKfTA=;
-	b=e9CxI3xEqcBj38Lxd+rv4IXY5xSTqCcnGP0CwOHmXAJZdKpwIc9Lyc0VwhPV3K8v/rGQ
-	 CCkPgifwLUeiAlGV35GHiJhsRCDDvXvWGxQzf1y3BbI+bz6n6O3jg45DYMhVVXZE7vtZ/
-	 xWFdehgIqasQ7iMbzFqIaW+gZWvAxyGKyYCOuoJWGQummk/lFsHNJf005lFUXrCxHJOH8
-	 3cCh4I6mlPUUV5u4RRjKDrYSMmPv+E+k3F13Q4NgBFOwjxeNgDG98Uu2cyh/MZQE5B4Li
-	 qvPMLrYygKt+13e8ERwdYTCREq+bVY+07v2VGbH6TWlrgpcGhWUFwdpZhOLyZA22a7A==
+	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
+	b=hg9kSZvzlL9SFMkCKNPKi49a00zb7xgsrALBOsM0w2kdivbv52uOiqd7w6xr+YVHkwou
+	 H47roqKuzcYsErJlZO4OFUxzVdWSLVcHWTxqSUWcuf/6NRvjIhnu9Y4lEQoxmADWxE8Vo
+	 c7R+fFz/ecSabRgOxHHF4EsW05nUFmgAXCePStgXrejjgtU2h4AtHBOe8pDtLG6HYhGkt
+	 ZHtLeZXKKV+yy/EGCYxHgYucrt4vQkfXSqHzGdXF+hJQ0nU+RKrSDVRSBg3m3IKqHDF+g
+	 CkdArcV27SkCU+IIIPTVfSCxCgGBNvwP2AdDmftt2kM8pqyo5EmZCIj3pgbPRoulqfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvU+MQEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/xS1TU4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2845606A691
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 13:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DD2A0606A684;
+	Fri, 18 Dec 2026 13:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvU+MQEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FAB1F000DB;
-	Fri, 18 Dec 2026 13:06:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/xS1TU4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F83B1F000E8;
+	Fri, 18 Dec 2026 13:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599188;
-	bh=EVvCMP3OkzIozBqs0WHgvt2CgCTTd2qdPjW6P9KKfTA=;
+	s=k20260515; t=1797599194;
+	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FvU+MQEhzSlNvUj+7kb6ScaUQH9W+EqLBgL4w3fRzfwAtz2e9/zPvHJ8sqr9K+IY2
-	 oyJaI1UssEYoo0IKvv9n1izsPGe7kvDvvxbdL0gnAiQQHbQRBQd+1y0tT8PbPemzii
-	 Xy2w5vZw2wzpgPtPuludCIkRm1vAl7HfliqxHXX3OvsVWiXVGXwVnSDI0j/IMwnFQs
-	 w+Q/T6+YtQ2zfb0nX4IIg3wqBfL5dW+IG3EHowtVnJV7ubZ/G9oZH6/PiONoHjcPSC
-	 vLh7qyNBY6mkrGVeEhz5eBOsFIBPFRTzsvkeGzCSN83AVdt+ChUVKmKtsVj7GRLh2k
-	 zKnfwOjtQedaA==
-Date: Fri, 18 Dec 2026 15:06:23 +0200
-From: "westeri@kernel.org" <westeri@kernel.org>
-To: "Hu, Yuran (CW)" <yuran.hu@hp.com>
-Cc: "andreas.noever@gmail.com" <andreas.noever@gmail.com>,
-	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"chunfeng.yun@mediatek.com" <chunfeng.yun@mediatek.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"Gagniuc, Alexandru" <alexandru.gagniuc@hp.com>,
-	"Yu, Zhiwei (Thin Client Linux)" <zhiwei.yu@hp.com>
-Subject: Re: [PATCH] thunderbolt: Allow link retraining on system resume
-Message-ID: <20261218130623.GA13546@qnap.lan>
-References: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+	b=N/xS1TU4pWUBLU4EbYqdHwgjs353H2EGAitHLOaZoFse/qL2z3Jp/XC1jw60unlnr
+	 GgtgQhDe5VNO0eXrOvlw0BVcOKJ/j+rIRsgD614k0PKEPO5UwT6Is+n2ofKshU5+J0
+	 dFTjJNTMCeozvSRIs55ftLP2G4baRGR2Wjo+9yPjiaRedyjt6Kv7cIH2vO2GYnB+X9
+	 SbZCit30eLmZTqupBGXluK4zCdPRWsoZqsz8ZGXbXVHpqfzijBrnPp9icQB0rfy3Hl
+	 NO9zc2t4a2KpDxq5uSajbmrsDUDzyzNek0LLpVJVQsFrooTdbcndl//DxYyiE6xWWX
+	 cJx4yr/jZ3B2w==
+Date: Fri, 18 Dec 2026 14:06:31 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v3 06/23] dt-bindings: arm-smmu: document the support on
+ Camano
+Message-ID: <psuo2wrskpnjizpmmcwcs3ksocfpxjteh5obi4e52jzd76hylw@2gumsjbk4ubi>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,32 +76,15 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
 
-Hi,
+On Fri, Dec 18, 2026 at 12:25:03PM +0000, Aditya Choudhury wrote:
+> Add the compatible string for the APPS SMMU (MMU-500) present on the
+> Qualcomm Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-On Thu, Dec 17, 2026 at 08:56:00AM +0000, Hu, Yuran (CW) wrote:
-> Resuming from s2idle can disconnect a USB4 dock that is still attached.
-> This was reproduced on three AMD hosts spanning two SoC generations and
-> with two HP Thunderbolt 4 G6 dock models. The affected links enumerate
-> 0x1da0:0x8835 retimers at both the host and dock ends.
-
-Did you use the same cables or you varied them?
-
-> On the first resume after retimer enumeration, the port reports
-> CONNECTING, drops back to UNPLUGGED for about 2.4 seconds, then reports
-> CONNECTING again before reaching UP at about 4.1 seconds. After ten
-> 100 ms polls, tb_switch_resume() has already reported "lost during
-> suspend, disconnecting" and torn down the dock's USB3 tunnel. When the
-> dock is rediscovered, the retimers are scanned again, so the next resume
-> repeats the disconnect.
-
-This is not normal. Rather it points to link instability, due to bad
-cable or something. Also could be PD/retimer related. Does the same
-happen if you put the domain into D3cold runtime (aka runtime suspend)
-and then plug in the device?
-
-Can you share full dmesg with the issue reproduced so that you have
-"thunderbolt.dyndbg=+p" in the kernel command line?
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
