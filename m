@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593973;
-	b=UmRnB5GV1p+vQT+pt9Da4AyTLuusvGJ/tL4H6GNQGBnBGGYEyzuEDvV9eL8EdaPW3XDL
-	 wkFnaG6l3ZBGQlh4qYpkFIUiXbE1Rib9hB/tnkGvon/HAXXmylIIWAnO+odffuKcqQp8s
-	 n5C8uVku9sSQa1fhzMsruTKPQnOeGVRusTlw1/rHbEToPFjcIHk2SAEu7cS6BXj8T2co0
-	 ZhNoglTnCr6kG1bnx+4JmG5odrn9guW+DG05pCdZIVZx2cv07VbcXHqedoEgGZwKqvW3h
-	 yOCS8PGLLTqx7fKwi7/cvzJE5RIFmNvMC4/x2s08Qkv1yGTMtdzlCmEB5zQ+4Ww0Amw==
+	t=1797594963;
+	b=gkginKxh25Gwo+B3/JrB9Q/ro+4lNG4oF962l0MLP+es5VxVMs2EJx3z8/0WfmWxgxN/
+	 lKci/BQ+jEHDRdKldG1UuhuFUeG8e0Hw1UvYmPXWbgTkj4dvu54VjubX7xFD41+0ac/lD
+	 76RJOLgk8LLLSvdZsyChTDWKcH12aQL8m1gBE64gpSn7XiHtj2X/KbhqM9QS1oe8sly+2
+	 yxr1UxLcrqNv2mnbCj4Iae8RfjbI4clN5w0eKj2SRSqCsJHKJrvXupPhMl0VWQvy7U25t
+	 26WlvbUWl165QYn25bE14yvJ/J+UEdftUGcC3HJ4sfpOClNfi9zBo9/os81wx2108Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593973;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
-	b=pnijh9GUIFiNgtwJpWBYVyZpetkrN0nVyjsvN19vuj8MiMUnHe9Q8ybc3+N/UmaNSc3L
-	 Sw2NLKUlyseRRHNj5MHatdWJR/aAWl4x3+Wdlj4YGw1ufMyBwa2yfRTlHIV6xQTesCpUD
-	 OBonWFZ+S/6oSbB5cZLKwP+UZC4t+asj1c5+GdmWhI7jMo4Fmo+cTniEds0l/lyoy1H9C
-	 qylOeHafE1OUO5c+g7sB7ji7/TduaCmJs869Xg2IIueYwPdLvKpnBaBzH5qSqTW69QFyW
-	 BihTQYXE1UzNLjTjQeLUOR6M7Vy1Xig7heBeD9YVeDUrmJVRnl6S5bStqZYQHksh4sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594963;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-CO-INDEX;
+	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
+	b=zJR/W8iLaMdsXwFyfeczge1umHLHQd9gwXvNzSB+hYoAhSucCCO7OP1BbVOPa1Js95Nk
+	 PIPeLfbNrUFflsC37dLaxKt+QtZxPO+rFIf6D5Cl8WNoCwIPEWpaL7wWUvXcagwzCWsIi
+	 fB1SSagpyeL5AmotKveRfBbvsPQ1v8eY3GeRtaHfh68yTDfmRSxX7VOgpboBfi0Kxyt2H
+	 cMSlKzEmGejLERAiSrDGKEnjaO42QnWVs11L+OR27klJwgyiWJLegY2uWu2FlY+m93bog
+	 23DpEl50SK2kpf4augfXkcSdFOE/CuINE6doA9oL47FId/xU36IQJaen7kIRDXqscHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=krc.cc;
+	spf=pass smtp.mailfrom=krc.cc;
+	dkim=pass header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F20E606A334;
-	Fri, 18 Dec 2026 11:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F33C606A68E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F33C606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krc.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krc.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D041F000D9;
-	Fri, 18 Dec 2026 11:39:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797593973;
-	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UXw89VO9sAJZEWHPxY3QT71DzNIfPsHIbF6mi4oPy9QPx8RKayO2MCOyw5P5VMY7D
-	 slGWYHR392RnBSMGkPqtdLREMta3YMranPpRf1VP/x38CFu6x7VatZR6VF+IqqFrtQ
-	 e/lsihIix6i/nckJQ3xkEqnLpRxj9IO+0QAnkvGE=
-Date: Fri, 18 Dec 2026 12:37:52 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shivakumarmar@google.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/1] usb: core: sysfs: return -ERESTARTSYS when device
- lock is interrupted
-Message-ID: <2026121834-dinghy-rentable-c0b4@gregkh>
-References: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+	dkim=pass (2048-bit key) header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P
+Received: from smtpauth1.co-bxl (smtpauth1.co-bxl [10.2.0.15])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DC87DD75;
+	Fri, 18 Dec 2026 12:55:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797594950;
+	s=20250425-j9c1; d=krc.cc; i=christoph@krc.cc;
+	h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID;
+	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
+	b=LC2QiR2P/MX/9tuMpnYmeP0qiOcnPsgNXAx4kRBYpXi8hU5KxIZcj8PbSY745lD0
+	jnNUXwaGt5QL0imuLIrZOZ20rLYF1Y/gOHlz6a9veFD1+bjM+rjHfonLVpNo29rHFOR
+	sDmiTuk4jOg6KJB/U5Gvxn+fWOQwXkN5SDzhh5Za8yS185BQKLUA6WDp0kPJoxdxudL
+	SEQm3O52sh6F1yC5FaeFX1ecpNek6z4w0UeoYjeDuLoRbwoy/wUHbWG3l5oGu9g5vfJ
+	rdC8Pw4JJD7rWtX5PrgmlMbtVyEoCbOI4CLfhuu5ZOVanQVeR0gzBiMsolI9hGL8BPo
+	M6hj60AsCQ==
+Received: by smtp.mailfence.com with ESMTPSA ; Fri, 18 Dec 2026 12:55:49 +0100 (CET)
+Message-ID: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
+Date: Fri, 18 Dec 2026 12:55:50 +0100 (CET)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -57,35 +58,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-usb@vger.kernel.org, regressions@lists.linux.dev
+Cc: Rishabh Jain <rishabh.jain1198@gmail.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Christoph Krc <christoph@krc.cc>
+Subject: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset since
+ "usb: pci-quirks: always assert xHCI OS ownership"
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CO-INDEX: ovEb4rsAiQEUdpCQcx8SwnAvPKIaSuiGnsVHvAu9sN8=
 
-On Fri, Dec 18, 2026 at 11:28:38AM +0000, Shiva kumar Martalu Gachanti wrote:
-> USB sysfs attribute callbacks that acquire the device lock via
-> usb_lock_device_interruptible() or device_lock_interruptible()
-> currently return -EINTR when interrupted.
-> 
-> When a userspace process (such as usbguard-daemon) is blocked waiting
-> for the device lock while another thread (such as hub_event()) holds
-> it, entering suspend freezes userspace and interrupts
-> mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-> restarting the syscall after resume, causing userspace to fail with
-> EINTR instead of transparently retrying on thaw.
-> 
-> Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-> restarted automatically on resume (or converted to -EINTR on syscall
-> exit if an un-restarted user signal is pending).
-> 
-> Fixes: 7dd9cba5bb90 ("usb: sysfs: make locking interruptible")
-> Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-> ---
-> v1 -> v2:
-> - Include all 13 -EINTR -> -ERESTARTSYS changes (v1 accidentally only
->   exported the follow-up macro backslash alignment commit).
+Hi,
 
-Please slow down, at most do a new patch every other day or so.
+commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
+assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
+800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
+Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
+USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
+Same report from other users: 
+https://github.com/CachyOS/linux-cachyos/issues/1159
 
-greg k-h
+#regzbot introduced: 5550405351199fe78f4a3cd606c07f5ad7220e1b
+
+BR
+Christoph Krc
