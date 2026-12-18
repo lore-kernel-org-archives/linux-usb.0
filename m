@@ -1,64 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590592;
-	b=uSu/CjYmw7FZYfc5c27UqBk/KHsk+DkLCRK81XGyPVroW76TrdbQhCKm7z/Emlz5x5X3
-	 hnFytU+DX8V64LIALMMn01/MetO6gqHdZlFu6CWKP8D2dADgYYOwEV+Q+CDXNQMJGyAxx
-	 j0kZeeDgSbYFSAXXJ5xN0PTCfyBCATRh75ma43VqUUb4ZhHGQzVLjTKs/hs9v06g52WK5
-	 c6Md1wVrLNmfg/PXIU1I5oUjMeVV/1+wb1nYU6eo2hypNW6zdeytZjXd0QAsE/cgqdvGN
-	 Cgar7Q2YKYJvTrw9lumPLpOSnWuESh8PMKQv3ElsQr04gGTJ0FDaxV20oZre0aCMARQ==
+	t=1797591562;
+	b=sIXSIX8gmP8mkmZbKfzWEbpa7yuSxv+dffU/LLgo9NsCl+eJKCeapD9ztsAJG/q1pQT7
+	 DnB4r19a5WzaWxcZN2oMJuNCMP5MM1m3MfXL4Du7bt8YDSb+J1rQfSAlCWH9BXaB0nl1+
+	 t+ozpzGQrBs3HZQJh4wtVC2xQOp+gNxxzinuW3P1cTqctF9oOCHa/8SZg6gxuGc203gmB
+	 OnUwm/ChxR7evnwbosNBqR4SohUyClMm4OgzPR70sQ5tzg9qLXVlfnRpWrofzQl8klJzU
+	 hjeLputqcaeczmXrwFq3iycWyhxXkGXw2+m3EJeSnvkcY21PPCJcE/+nkKcstM0+1jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590592;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=96M6dlPrTGpm5Y3MDzpwYqxwWJfJHghTZPauXjmXcUc=;
-	b=ia/AntaPzxvlq9+v7av5qLMxqaJrUNNtfhMUQaD3RgjjLNJ+Z6TNdNwMLydRPYp9hKIG
-	 SpuI8udnWBbsZMe7/+cSXHdZVvzTT2aUPTIM8+KwIuwjH8NLmBMCG6bLjSNK4IuDn091S
-	 qdjVvTiMmMUpL3guzxKic/CHu+79vpOu5EWXhp6GnIIhEA+1+iDzlrDYCRWHZC6gQfhEF
-	 QJmWlC22YfXQvjONxYuUrLB++eZYmn5xlfo13sjNCNTdrYnD5Z7BfmLUIO/Mm4Iyjhwxj
-	 9n/RS85LrMdMRIrhbSJI6ITmo5XiHwlqsAIa+fzEBGoC7Z2dK6pplfq++sl7snVa6Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
+	b=krHNWSw5q4a8qaSo/rxDv1htl+DNNCg8RNvzk95JZ3P9+3UaJSnNp3rRuSC9RjTvaGBG
+	 wlQJiS17Lz1VIcWAYmo2u/8n5QsCZMMnMPmTCCe9F/McepHbMhV23Rf/1uQC2uLGqel14
+	 SbNZE15mmuobSAkh2fPP7b+pgPHDvxhAi/J8GlaHCfFVLyQCK6HHdiDl3XLPWBYQcEQXm
+	 MzeXmbyE/LDvc58FP08Lt88Ag/YvwQ+v/1PLEXqFf/r18Orai/eSpW0Q7grNP1nVLwaGJ
+	 yY6yJVwGsFqG5rcd2yUoyHWDhjeOsNSPguxee2x3Slxa5bgP74sbXtCu3XmjTP2cTQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="G/6fHkBK";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKgJ8yFI;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6738E606A32D;
-	Fri, 18 Dec 2026 10:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6738E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BA0606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 10:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BA0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=G/6fHkBK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=96M6dlPrTGpm5Y3MDzpwYqxwWJfJHghTZPauXjmXcUc=; b=G/6fHkBKjLY/ZVmqyyyjKinz2L
-	7oWkLf+VaPRJVJ8/dYucAEvx/pVambSuV0xbAlgiHS4zFVL6Pv5C0trwP5i1AxLXisdsQs45DztbW
-	ob+Zf5swP6vy4AvdW8qhYGTXdtpPOSDpuPVuofQ5lOKQDmbF8kygLuj8U+gGdDiB29Yc=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeVQQ-005sHc-Va; Fri, 18 Dec 2026 11:42:58 +0100
-Date: Fri, 18 Dec 2026 11:42:58 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: mail@thms.de
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Hayes Wang <hayeswang@realtek.com>,
-	Chih Kai Hsu <hsu.chih.kai@realtek.com>,
-	Birger Koblitz <mail@birger-koblitz.de>, linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net-next] r8152: Add MAC passthrough support for RTL8156
- behind Lenovo hubs
-Message-ID: <0997d455-d138-4ead-b221-2799f6bb7bf7@lunn.ch>
-References: <20261217-r8152-rtl8156-macpassthru-v1-1-91a888678c7e@thms.de>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKgJ8yFI
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so17190385e9.1
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 02:59:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797591560; x=1798196360; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
+        b=jKgJ8yFIOWIE1pc3vWBRvvNAm6sPKf8qQRCGfymY6XwQYilh7hex5Jhd1Gt3ScXvt5
+         ggA6imB3lIlwZ6YigULpFLAl1/RT2SIYzmsZN9yHQ6G7EoKh/S7Tb7hgCVhjG+UiIqdw
+         JdHiA6eLitHIPLds/gOSQn63aZ2W4UT72u1iJSur6xUMoC60Nx4B4vF2F3Jk6KoDt62U
+         ELdAKi/2XvJXZovaoc+tnVDolJuWYxOBmvXEkK9JYZCjCy4SSFc4bRS/oKo7e1Xt8i1O
+         snBL24SyHAhCwucg/h3GLXMecv6XP/TiWVuDGKWk0wa13z3XZgnU21FQUqO/plm0FNa5
+         eRgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591560; x=1798196360;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
+        b=qdzn0kVpEI1RUBkyPUx9zfi4LZ5gyyICtIjqQeFKOZdrUkBEdlHA+0JXY4QXIgCaKd
+         vpH9dIqBM+JoSlHd1NwJXTP3RtHAb6jQhjwzGRDem0/Hp/Ybmt+jqXtx077Z0/tRVwZZ
+         awZQzgYEcFrwYxWvC4xTZBSKlIXG7xAOGW/bezLeigZAeJKiEwiTf+xJ3+btI3pnyjQP
+         BrWh9g8c7MCuW6IUjO8SJA2+1Z+6kHr+mx0dUi9vhSkqnw0DetnZRpCskNXSIYeRSWTL
+         9uqrUQ3zteS4WmFo5DkjLqqnyuV6WcxGNBbXUHEoEt+bosS9pyvRLtic5Lk07hVy2TSs
+         dfkA==
+X-Forwarded-Encrypted: i=1; AL+hErHAuvi5gFfrvKK6vKZxp2OP/ieKNF5KVzmIN0eufd/rLMCdyFekRYdz6ArtGLD3nNt8tKUA0Paj/Yo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2RyFFOFOxSZYcqc3RB+xfW1ZsH2xJnsw4sF4dZLGqCNoeEIO8
+	CHkKe/yqWPSFeUexDpXvsDIp5FETR7qDial8TD++t4HbhzJCkjgKbnWiX4K1VH6lhDo=
+X-Gm-Gg: AZFdTZfs7gi1RyV2c5FsB/c75UGbkZwL17RqMv+HCErecwny+dgomPx8M8gDalvhSxR
+	UwNbbpY12ukhyOjFnDtGJEAACVAwtN0tbWwxlWAmA/wa1M2cMe34VRw1YlgV+GY/SoG722v9oqc
+	ubodSW0v0h7+eY/T2oldsfcZoHnHztmegcRC3VOl9hZBjUAMgqUQmXLbhxMleBBEh0Bxa7wWXYk
+	twoMr54nYBeg8d8wMt+DM2NohDnmQmQTF2Yyu7YsGslCTWxbA2Wlx8aREcGU1NPr8XB9T3nHIDG
+	DVgJTE12Bupur0AW4q7/x0nsWKZ5HTtcWGV6hhFhHarZEdbP63+db5aJI7oSAaU2Kv7RiJY9bQE
+	pGkq0/gScX8SDVHk3R3qrIaGlfBvrzpIMKUk0T4oIBNvrI0oIR0/U9xLJXn929ArXapniKq5Dwt
+	bcOAjAYCwwy5TourMkL10D3gUvPpLQnIJ8fvIDHvv2tM4XN5dvRlfQv5mdx+DETm8zbnJQHsk81
+	BtXFGAps5L4cHwdLVP/X/kyyspEccAUCugPJ76wE0VF/NuRXyrIjjwFFpM1qQCrktxtCb6W2cAk
+	Ivz2qsGtla232+zlaUgmTetVxLPi9KAU+vGeZRHQ/0pptOjwxehZyrqqQ6zYZA==
+X-Received: by 2002:a05:600d:82e5:b0:4bd:9759:e0d with SMTP id 5b1f17b1804b1-4bd9e0baff6mr85187195e9.16.1797591560165;
+        Fri, 18 Dec 2026 02:59:20 -0800 (PST)
+Received: from [192.168.0.167] ([109.79.27.44])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd95e5dfbesm163925505e9.8.2026.12.18.02.59.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 02:59:19 -0800 (PST)
+Message-ID: <3cefe543-a9f6-4d4a-ba50-dd2ae1cd5c32@linaro.org>
+Date: Fri, 18 Dec 2026 10:59:18 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,23 +90,58 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-r8152-rtl8156-macpassthru-v1-1-91a888678c7e@thms.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in
+ get_cc()
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
+ <b187b1d1-abc0-421a-a96e-4625deef782c@linaro.org>
+ <179757083785.32226.793999971765487776@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <179757083785.32226.793999971765487776@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Add product ID 0x8156 to rtl8152_supports_lenovo_macpassthru() to
-> extend the existing Lenovo MAC passthrough check to RTL8156 devices.
-> As with 0x8153, this also affects standalone RTL8156 USB adapters
-> plugged into a Lenovo hub: they then use the laptop's MAC address
-> instead of their own.
+On 18/12/2026 05:13, Vladislav Poplavskiy wrote:
+>> Does the unpatched driver show
+>>
+>> "unexpected snk status 00"
+> 
+> Yes. I unplugged the charger from the hub three times and saw the
+> warning each time on my Xiaomi Pad 6. I used the 7.3.8 driver with
+> only IRQ logging added.
+> 
+> I removed debouncing_cc and the delayed work as you suggested.
+> With that change on top of v2 and my Hard Reset and wakeup series,
+> the tablet powered the hub both times I unplugged the charger.
 
-Which is a problem. MAC passthrough nearly always causes
-regressions. All it needs is for somebody to report that their network
-has stopped working because of this, and the patch will get reverted
-because it broken somebodies system.
+Don't you rely on the delayed work in that series ?
 
-The only true way you can avoid regressions is have mac pasthrought
-enabled when support for the device is first added. If it never worked
-before, you cannot break anybodies systems.
+https://lore.kernel.org/linux-usb/20261217064441.54496-5-vladislav.poplavskiy2004@gmail.com/
 
-	Andrew
+> Thanks, the register dump helped narrow this down. I got the same
+> readings on all three attempts with the stock driver.
+> 
+>    debouncing_cc=0 SNK_STATUS=00 SRC_STATUS=00 STATE_MACHINE_STATUS=01
+>    SM_STATUS=19 MISC_STATUS=83 LEGACY_CABLE_STATUS=04
+> 
+> TYPEC_DEBOUNCE_DONE was clear each time, but get_cc() still read
+> SNK_STATUS as zero and reported default Rp. On the failed attempt
+> the last "Debounce cc complete" was 8.8 seconds earlier.
+> 
+> The first two times TCPM saw Rp in SNK_READY, then handled VBUS loss and
+> resumed toggling. The third time it handled VBUS loss first and saw
+> Rp in SNK_UNATTACHED. By the time Rd appeared 319 ms later, TCPM
+> was stuck in SNK_DEBOUNCED waiting for VBUS.
+> 
+>> Do you have a protocol analyser ?
+> 
+> No, just the register dumps and the TCPM log.
+
+=
