@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617920;
-	b=Dd3BBiJKzTKjMyh+9Aqn+F5SrbvZWE1ala0675bq/eu8TUadSFOWi6rxACiNE3aUiU30
-	 /XrsHpD/VyOoj/sMyXwkLSeSmtKq9MP627xcwyYQearUEznBvZwtOkRJ9yoaM7zkOYdjt
-	 5W1l12V1SFYqW9BxcPxJmCQa4oiHVh71hI3MCDra4kLEoPrZNkqt+y4IeGymOunep9NJB
-	 yz0nuqDbDNjIYERBmZRxLhZyIMEygLSCT66vC9Gq1p4rDP6pSDEeKFfyuaejPPqa8iwdb
-	 rehYQ85HHiNEgGOu1vlPAjfsR5ooxPRcvHfYkzQNt+ONNndUBn6fBUUOpe3oZ1pg4WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617920;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	b=BxGNkE0T1732eG6hb/Hi57wk0BtTdN2AlyTvAQAmMWPYhqRE0egH/ulc/1Q46pvatS+X
-	 JuVGkcdVx62CdX/Gi9itYtvXcJxeZ3lB4vz/shsd3w8QZCx4LIJnM/0jAfPqqGd/m4twS
-	 C3yflXve2DPOuVKmAqcCnRt7pzeIgFZpEG0qtgevNar6tEBCcu1aWTcruceV3FtnguOFQ
-	 RA6HpyU/00qKzNfFFV91JNKlafIA7f14so/dquVKS0v1fEOaTf+QZHDCNvsCe7H9m4nAq
-	 b/JS4syWejvogC1PVmppaGub8+fz1NO7uC83JTDxHAe26b4pJ1jCtPdxPDnWSBM76Sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F14E606A32D;
-	Fri, 18 Dec 2026 18:18:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617920;
-	b=GKLFkWDCt0F+kOyM1oy77ZwW595ACYlBMA7Ua62SA1hRnyOFNZVafRL3n2KyCoqedqWh
-	 hEHgWGZNwynd0jPZAc3Ggm4FPemjCit8ZoiyRoPx5zci9lZ/NwnhkpHu+rPcZveiVOgP3
-	 3o8iYAIRiSXxzXgodPgaetD4R0HAGpQNKG6r5DInd4+O442PTAVbIqSWV2dpfAZsrEaz9
-	 Mm656Tbv2Q7KpfZvxorodomU1lT3rTg+3UoqnVQ+mDA9FXYQUmVGgxsYdxmYMXaiD4psp
-	 G2L/5qCBehRKqpk49H0N7CygCSGH2EHH4sNGyINhDBmEfH5vudxjIFaHlREBfU0Emmw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617920;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	b=I1vY4jsm2VvP9cvootoIRKyieCZg8UttEp+OkdycRaYr1fEl1loelilBriOHqBrNZone
-	 2xq1M4Fi4eQX52eS3Iv5EpAi93OJu5Zyr3E4KeMLfd2EoAziHOAOQlaWsDuX5NjAknblC
-	 JaUTQOvNTMSOl/PkTsNRqvPkQqKGSxUycGsm9cpdVMJqHNjNJBD8Ta0WVIxXTXSOul+uK
-	 UNLCDXVSftdc2wJoVArREs1+exFkiCU6K/Img4/8fsbXn8S5nr2RKpQKGecRs05kNWrfd
-	 oBdJmE9e6k8A8bJaioj3mEluHiyOnPi54a9ClQePbt4x5u9W0NcPK6MYA7nbhG65VCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797618267;
+	b=BL/Wkl6Yx7aujcYVE1CLKNQ6YdUDoUXtNakk8zmwoWrgRNB35YiqQVtWL+YW68ZMzcNT
+	 GraUPNJFYLS81jgrRAdRUVTFJsIMjtd6LGku2/wBgSpZyRrZbNnx392RLF+DwGWFuaLHN
+	 TZo2JDmF0QBjTxFqqVjTRNlj+chEu0dSWDpsGwpCWg8BFrksG6VPRgyB0Xqveso9MvcRn
+	 Cl38iEOdVNr741SRjMo/2gMCIlemLu6sSWO/Yaox03/4+LL+9QeLW6LeIF1QAmkhQrLAf
+	 jsNkece/k88amfowypdbTJfSHTFB9KZYDNCUz1uu3oNcg6tj8D2hqpcbX9ICxaDL49Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+	b=ZiyTrg+lIHTL4r3ywVDA1MM7aAiJOymoEYqUBZpKyeJjW7O5nmAwZzYqk9xI1b61FwKc
+	 MDwLNDAYYXKUH1vpU/tp/nw9wSkkgomx8wlQeYe+7oWua0ucfr40xglojDaAarH05DnAs
+	 GtbqmR1PHpm9cXVIn9C4bNVsvgolFoIz5b0mAmbP6PYPa553MD9cwK/2LcXrLTa2fDWjz
+	 2+mm7s1X8bI3MqBeAMYswK0bW27hhXkTBf8XKjGVA+ai57uRgz0wa5XWIIDIbhlzCdiV0
+	 NcMsr1OBpyxuZHAUcdnorWjf5B0IDxg5cF743SCFC3NXW1Zs0RRem8sqC9CO0H60CeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yuzi.co;
+	spf=pass smtp.mailfrom=yuzifovich.name;
+	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=e2u8uxxx;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82F2B1F000D9;
-	Fri, 18 Dec 2026 18:18:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617920;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GCDGsf+riUqqJP3P1UVr7BNZpahzedkd0z0JtFNdg6o8IA3qlq/GYmkLIfJybvaaP
-	 TVBoL5pKeDQ9dg3gLEsJJn9LrXxXpkXJi6B6Vpdbv8TXBIAln2ifN5CZjAQhZYNXnk
-	 447knL3bdAxmoUFAXpoRBL+vqV5FwiNhTpKQy57ovTlJJ8Ur4/jY0IueTFMH1Rp+8w
-	 iO8w+kkSwA/A5H7kKmhpAThnX2dVjrsaA83/i7CZdl6H78M6IFOGb8FYoqZ15nRHbI
-	 mRJ369hlNUtKlphq3rYnKsMLgDAM4Mx3pAzsrVAO8cj3DORpvSdQOwrbhc74KZ2ygc
-	 fPJp2FWc73+Nw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D39BC55446;
-	Fri, 18 Dec 2026 18:18:38 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:18:38 +0700
-Subject: [PATCH v2] usb: chipidea: host: Bounce pre-mapped URBs properly
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4419B606A32E
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 18:24:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4419B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yuzi.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yuzifovich.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=e2u8uxxx
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so17981505e9.0
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 10:24:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=yuzi.co; s=google; t=1797618265; x=1798223065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=e2u8uxxx+rtLmyJHNw6EGe1P05YMxJeQf3YpjOMpj/2PIWGHvwAu+73JIG5eGVxvt1
+         dv625p6KUBjgUpaqfJLbtsybiMfH70fL40c/bRiu4z2LeQbbqQgkdNVFok7lclQGmUN4
+         w3kTYHZVyXC4Ywd0m49lJX7mjYiMshIJ1X9iI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618265; x=1798223065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6NLxj5vgW0CwiPQf+9XPm84pJhty4WlYBIn0VMPAaY=;
+        b=a2WbLZ4uylBJbX0hopbDki5rgwFrsPGIkPHT+zYLwnae7AHvH7NqPnmghiXRAg04CD
+         mDfrhEhLWJAQYxO3A5rgZsIz4kKvXekjVMIBi/D1kR2R5TV0yducD5okHA1qGKf6zARk
+         wykgn6FWwrt8ZemimEViOBOz3pt0Q0tCBHFLeHzldbamRPl74YtpiYQGWBvWLGkFZl1Y
+         8TWjZPaoMm8CNkCs4VCdmaiksSN2VWfZlDeoeTZ1fh464gYy3ERKnMD8dfotjzXu5RLC
+         nb++4VcgbpjwF9wxppDRLjqCfHBTnkvYM/jxaRF7ALHwHFCQVsmGtN1ex8mCMT/JBZPI
+         T1wQ==
+X-Gm-Message-State: AB4q+uFm2GzTv4lag+4/W3/6+iIEIqjm6LqZMnajDhb5ac8S01LgELyZ
+	1t29h2pf+XkbD+lIZm0iLW0E+1zPNUQ7elTssORsMWCBZbXTLjSpZoOlt3eEzXNx968=
+X-Gm-Gg: AZFdTZfgiWtT1FrNEg0UDHIaLCt0lTyo9fFt8IGOEiGOQ42A9LaBrgrF+iXIpbvploK
+	bWs/aFvdAiA2ZXWLwBNRm/dDCSnHqP8xItl3B1dnu/rGs7OGAn/VYs9Ykb76LIJ5gx4nFTwv4Bg
+	j3sV2VrF16Dlch7XMS0rG9YKbW6gQi9BHpOREeul1mpstCb+uWHQ5NKLZZ5XR6htuWlUFxOy9Tg
+	kfm6Mqb5C4jzGSiKJyAHWTf18aIiEMbte6xcVfOp1Df1wP/FE/JJi8c7+7bh4u7bcDvyI7pgsfc
+	gwFBnTllxKap23tokudFGZTQX1Yln1tLy+QFOL45er/1lXYqeSAu8ASqyq/priz1Is+PVFEk/Fy
+	ZTSlkLIS0srbvibUUXbGmam8QckFkYu6g2Ioc/OG+YVszPIY1Qt/mCWd7AeYwGX2I6cXrXCx2aI
+	o25k4jryXL5glHxo2cqF8GWxKMGEyDoL2Plt1mNDyQOW4TzQa3y0rkDvj6XJo5RWnKDzFOWv1AQ
+	3sOP9jQ4yV4YJX+IapT8e3GdABtEl/lf+wZacf/Ri0pFIzjvBVB2A0nNJxPRCku/6QjyjMpuk3d
+	Y+ynQ5q89A9OC5HOjv9bc/AOm7IaBvjjMBNRlBS4arpR4k8RpXDJF/qVauce+1sSzqe9Ja36Qd6
+	RvviWQ80LRJD9GpT1hU4erBKyRLthxW3o3CcL1Jup3LD3r7qzaHEi+JZ2yZgM9DmWfpfau92JDX
+	yeaNF2BLlgl/vEgLKU4YtBA+1JnPO2C5qOYcspEYi81Pg=
+X-Received: by 2002:a05:600c:3f0b:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd9e0efa5amr95607805e9.10.1797618265061;
+        Fri, 18 Dec 2026 10:24:25 -0800 (PST)
+Received: from terra ([78.83.170.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:24:24 -0800 (PST)
+From: Vadim Yuzifovich <vadim@yuzi.co>
+To: Thinh.Nguyen@synopsys.com,
+	gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	chenyou910331@gmail.com,
+	inochiama@gmail.com,
+	sophgo@lists.linux.dev
+Subject: [PATCH v5 0/5] usb: dwc2: gadget: descriptor DMA fixes for BNA
+Date: Fri, 18 Dec 2026 20:24:16 +0200
+Message-ID: <20261218182422.49650-1-vadim@yuzi.co>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -82,134 +95,100 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WNQQqDMBAAvxL27BYT0Yqn/kM8xM2qW6qGRKVF/
- HvRPqDHgWFmh8hBOEKldgi8SZR5gkqZRAENduoZxUGlwKSm0EaXSIN4cWzRBx6t9+xwDS22BZH
- N0syZjiBR4AN38r7CdfPjuLZPpuWsncYgcZnD5zpv+vT+TjaNGqmjQufZ3aRl/uhHK68bzSM0x
- 3F8AUPF6rPOAAAA
-X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
-To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
- Peter Geis <pgwipeout@gmail.com>
-Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617918; l=3779;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=WWJSDnbUyIw6p+VXOiNEakzJDVR5uTt3v/BpTRtGEkY=;
- b=tdj2UMKA9leR8MfIuhqnt/JGjWsCogtfj0lsZrH/j+w5G/DCQ3qBXQEs/F0EpseOQSrYICzwz
- rjNunKbhr7LC/mf8O4g8guK0ET4W1Br5bumcLBhSX7B4aYqqajj30AX
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+On a Sophgo SG2002 (DWC_otg 4.20a) running as a composite gadget with
+descriptor DMA, a BNA on an isochronous OUT endpoint (UAC1) never
+recovers. The core holds the packet that met the BNA and raises BNA
+again and again. The Rx FIFO that all OUT endpoints share stays
+blocked, so EP0 and bulk OUT stall until the host resets the port.
 
-With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
-replacing urb->transfer_buffer with a bounce buffer changes nothing: the
-transfer still goes to the original buffer, and for IN the untouched
-bounce buffer is then copied over the received data.
+Patches 1-3 are small fixes that patch 4 relies on. Patch 4 restarts the
+endpoint after a BNA. It drops the packets the core holds and builds the
+chain again. Patch 5 does the same drain when the endpoint is disabled.
 
-This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-reports never change.
+Mainline turns gadget DMA off on these SoCs, so to try the series there:
 
-Check the alignment of transfer_dma for these URBs and drop the flag
-while the bounce buffer is in place, so the core maps it. transfer_dma
-and the flag are restored afterwards. Pre-mapped URBs without a CPU
-address or with an sg table are left alone.
+  --- a/drivers/usb/dwc2/params.c
+  +++ b/drivers/usb/dwc2/params.c
+  @@ static void dwc2_set_cv1800_params(struct dwc2_hsotg *hsotg)
+   	p->host_dma = false;
+  -	p->g_dma = false;
+  -	p->g_dma_desc = false;
 
-Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
-the built-in gamepad reports stick and button state again.
+I tested exactly that on the SG2002: drivers/usb/dwc2 from usb-next at
+9357829ac604 with this series, the change above and test hooks that hold
+interrupts off or hold back the function's requests, in a 7.4-rc5
+kernel. UAC1 playback ran from the host throughout. The series applies
+unchanged to today's usb-next; the dwc2 commits since then do not touch
+the isochronous OUT paths.
 
-I wrote v1. The v2 rework was written by the Claude AI assistant after
-the Sashiko review; I reviewed it and tested it on the device.
----
-Changes in v2:
-- Bounce unaligned pre-mapped URBs instead of skipping all of them
-- Fixes tag points at the commit that added the bounce code
-- New subject, was "Do not bounce pre-mapped URBs"
-- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
----
- drivers/usb/chipidea/host.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+- 100 rounds of holding back every request (empty queue), 200 interrupt
+  holds of 3 to 40 ms and 5 holds of 3 s. The stream came back at about
+  1009 completions/s after each. The host sent TEST UNIT READY and
+  GET_STATUS on EP0 throughout: 79787 and 47739, none failed, slowest
+  57 ms and 40 ms. 179 of the restarts came from the OUT token handler,
+  after a BNA seen with the endpoint still enabled.
+- 30 stream closes, 3 USB resets and 5 gadget unbinds while the endpoint
+  was stopped, and 15 unbinds with the restart's drain skipped, so that
+  ep_disable found the packet held and drained it. The gadget came back
+  each time.
+- 50 interrupt holds with the drain limited to 1 us: the drain hit the
+  limit 79 times, and the stream came back each time.
+In all, 1206 BNAs, 1061 restarts and 1113 drains. No drain took more
+than one packet or 46 us, and the core always wrote the packet it took.
 
-diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-index 3862aebccb23..8c50c486b0e0 100644
---- a/drivers/usb/chipidea/host.c
-+++ b/drivers/usb/chipidea/host.c
-@@ -32,6 +32,8 @@ struct ehci_ci_priv {
- 
- struct ci_hdrc_dma_aligned_buffer {
- 	void *original_buffer;
-+	dma_addr_t original_dma;
-+	unsigned int original_flags;
- 	u8 data[];
- };
- 
-@@ -397,6 +399,10 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- 	temp = container_of(urb->transfer_buffer,
- 			    struct ci_hdrc_dma_aligned_buffer, data);
- 	urb->transfer_buffer = temp->original_buffer;
-+	if (temp->original_flags) {
-+		urb->transfer_dma = temp->original_dma;
-+		urb->transfer_flags |= temp->original_flags;
-+	}
- 
- 	if (copy_back && usb_urb_dir_in(urb)) {
- 		size_t length;
-@@ -415,11 +421,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- {
- 	struct ci_hdrc_dma_aligned_buffer *temp;
-+	bool aligned;
- 
- 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
- 		return 0;
--	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
--	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
-+
-+	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
-+		if (!urb->transfer_buffer || urb->sgt)
-+			return 0;
-+		aligned = IS_ALIGNED(urb->transfer_dma, 4);
-+	} else {
-+		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
-+	}
-+
-+	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
- 		return 0;
- 
- 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
-@@ -431,7 +446,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- 		       urb->transfer_buffer_length);
- 
- 	temp->original_buffer = urb->transfer_buffer;
-+	temp->original_dma = urb->transfer_dma;
-+	temp->original_flags = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_buffer = temp->data;
-+	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
- 
- 	return 0;
+Chen-Yu tested v2 on a Milk-V Duo 256M and plans to run this version
+there in late January.
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+Known limits:
+- Only tested on one core. A completion that disables its own endpoint
+  during the restart's giveback is not handled.
+- The drain cannot see a packet the core has fetched descriptor 0 for
+  but not yet written back. If that happens just as the drain ends, the
+  write-back can land on the rebuilt chain, or at ep_disable the packet
+  stays held. I never saw it on the board.
+- A BNA seen while the endpoint still reads enabled is left to the next
+  BNA or OUT token interrupt.
+- Patch 4 no longer flushes the Rx FIFO at a BNA. It relies on the core
+  writing a held packet to descriptor 0 while the endpoint is disabled,
+  as the SG2002 does. I have no other core to check this on.
 
-Best regards,
---  
-Azkali Manad <azkali.limited@gmail.com>
+Changes in v5, after Thinh's review and Sashiko's review of v4 [1]:
+- Patch 1 of v4 split into patches 1-5; changelogs trimmed.
+- Patch 2 of v4 (bulk and interrupt IN restart) left out. It works
+  around descriptors the core reads before the CPU's stores land, and
+  that needs its own look.
+- Isochronous OUT: the packets held at a BNA are dropped, not delivered
+  to the first request. That removes the held-packet wait, the second
+  chain build, the stopped/masked state, the drain retry and
+  disable_count, where most of Sashiko's findings were.
+- The drain uses a ktime deadline and read_poll_timeout_atomic(), and
+  wmb() orders the DOEPDMA write before descriptor 0 is made ready.
+- ep_disable drains an active endpoint that is not enabled, not on a
+  software flag.
+- OUT token handler: check EPENA before restarting.
 
+[1] v4: https://lore.kernel.org/r/20261205130225.341741-1-vadim@yuzi.co
+
+An AI coding assistant (Claude) was used for debugging and for drafting
+the code and the changelogs. The tests ran on real hardware, and I have
+reviewed the patches.
+
+Vadim Yuzifovich (5):
+  usb: dwc2: gadget: write isochronous descriptor status in one store
+  usb: dwc2: gadget: skip per-frame completion on EPDISBLD for DDMA isoc
+    OUT
+  usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+  usb: dwc2: gadget: restart descriptor DMA isoc OUT endpoints after BNA
+  usb: dwc2: gadget: drain a disabled isoc OUT endpoint on ep_disable
+
+ drivers/usb/dwc2/core.h   |   6 +
+ drivers/usb/dwc2/gadget.c | 235 ++++++++++++++++++++++++++++++++++----
+ 2 files changed, 218 insertions(+), 23 deletions(-)
+
+
+base-commit: e6fe05cfad675ef3c025519e6e5981f7273c6afe
+-- 
+2.56.1.windows.1
 
