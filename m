@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587540;
-	b=OiTfpqRDTyn24iwPZAQz4ds+54GTL1TfL/h3lbPR2Ql+jOjQzE4x7UhdqavoVuyVD8/m
-	 geXGlN0LlLpQ4yEFvhQ7HV+JLQCDzTAiJSGmLCMkKCyws1mwh5k0qomnxlhynNjPl9hnR
-	 1iV1iIhDktda7l9YtrdA9Bkvm5IbA5Jpl5PmI9nT08Rux05u1+MoZotcuuktcPjrn8zyb
-	 lHFk10OQ+1VE46OMSmidprRSEOWJ6mGN35RN/f+1KtoUDxbQCmrvhGYijFcIaKOu+Zqoo
-	 1VOfh2tAi7tbQ5/EHgM5/TsF4hutbK4QrWYoV9nw5NQkXJbZX1Jj53cWP8xUrei/45w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587540;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rsbUJoplgx1xhQ/oGN1Pu1K+qY8z0Wq8HlB5zveiQbs=;
-	b=jPI0P/YIBOeupu8s+qhb2RSlflDfZyWUbXhcBzYjbdp2aGoFMxfcFiqjGrUst6K/4AGU
-	 2yDLJTHRzJoFW0S976pmwWmyKmoh3WrRI7Xjk44Ch6adwrxHxIpHqffwStINnxCuZJsTx
-	 9va92QKnhq7dPQX4wGTRWqQhS3o+tXByC4PrWUflqnkq7y9rImjpmhrJ5cnoHG7foA5O8
-	 BTAVQRiMUIQPQv1NlrOzcCvQeuM7HZRP0qgM9fI4JTSn0er6vJA3lGgNi1Iufkzvlib9n
-	 Aqn3DnasxrsHcUUn0vfu1Sov7EwBqJmXtzrqoSORc6U06LrthLmaGW8cUiY19lKfJcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLiIMUPY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797587656;
+	b=mqDZJVnhVJVTFjGxglaMYHLunOpr5xMQrO8ChGfuskO5cXDsb5HsHz6v0yUR0fqagqpU
+	 EeKpXukgs4cLpltJlp1yLewR7CX19UsZ+ycZmPBsgOFLDPqEvn2xG2wNx3vfimrtZuHu7
+	 FhbEhyGOmq/h/NShCTZGYPX9t6LKP01uLo0+tIjLY/XeNzvnIZH+aLjC9HxHxMsG9+L4t
+	 6CzFSv/GH0JGags0g1laHziWjeig8Vs8OlNJ4TpUWaMN5jdy71W4op4GNe60Yc6DPkdz1
+	 Jy6AuCWiZ3ZQ6iU8E8yG9wid5Z1sauLOIk1qbEu/cEU6EZzm9rAJvommcMSiUXOXgdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587656;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=;
+	b=Giw3UhaybTcMiyzICHyEAOTV4ADPNZAnisUfEwBORJalwYcTZHygOA6N4FK6YImfbPHY
+	 AWe/Xb9+WYRP4PSzYkbzx7WUFcjXrHuEOcqGSzXx0FC31bST8IdRlm+BKbQmdnwqbZPdD
+	 vDUcOqlkL4M4jq8Sdu3g3EUjPUFUT60bWEqm5WM5UmYAbgAuPETZ/oKt7IUESMUn1rfKk
+	 G0fqfONWdq/EYocMLIlsSjFdAENo5hPjg3s5YiDFN1DEqbE7gowVJlno12Y3io3rTmbtZ
+	 Tv5SjVKPG14w446B+RI+zaknFGbcGM407meDqV6r/MeTcxdkK4Wvuh0CG5hImEZ5EUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="dc/VLyaP";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DBC606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 09:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3355D606A32D;
+	Fri, 18 Dec 2026 09:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3355D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLiIMUPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1331F000D9;
-	Fri, 18 Dec 2026 09:52:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587540;
-	bh=rsbUJoplgx1xhQ/oGN1Pu1K+qY8z0Wq8HlB5zveiQbs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MLiIMUPYsJrq4nPh1c3+Fe7GFjwNfFGnd2FGZWev5SD4v3PTTk6zfrQID/hu1WRA5
-	 rtBuVVBLkQ3uYjxnXegSBLkxbjwEe0hyzY4re1ooHV2OVoV9THpAXdgYz3QIHi8RKP
-	 bnxkij+AvRwSP4Yq+cH4aLo1kI+gj/VL5OPHtzAA/FA4tBBeh1jAbshykd/GvTXOp+
-	 W+FVhuL17PdheJEkIgUm47bgbb48mIGKOChNWghIq//28E5W/5zkBODT0jBMt/1t/8
-	 QMK4RVHyMXHJZ5tCobXlhZuyhLCKBQoSbgP6R3rejNC57mD0HD/7C9UwCQ0k4Lhns+
-	 zCTO4Y2o4B8dg==
-Message-ID: <sashiko-outbox-277237@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH mt76 1/3] wifi: mt76: mt792x: limit the USB resets of a
- device that keeps failing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bryam Vargas" <hexlabsecurity@proton.me>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-b4-disp-1d164c1d-v1-1-3e4a4e9c9e3a@proton.me>
-References: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
- <20261218-b4-disp-1d164c1d-v1-1-3e4a4e9c9e3a@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=dc/VLyaP
+ARC-Seal: i=1; a=rsa-sha256; t=1797587580; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=JfSwQaemBMCklntx+CaWoJDRvwgLXQCTiqSm6MFybf38mqJDdt7uBIZO6uBA0hXIQfdeRj9sejUV646cflEPbRAI8eJytwKb+JFdk3Msnzp1i7CeItleUPGdh2WlqUr59QHchl2yL6oLxTK6EERidlzASvjCJM3ekJpMH2qokss=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797587580; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; 
+	b=GJ4/xddNPEmNe+UYy/ykMEH/k9ac2S1E5oEJq9KSEROyQWeow3qruRiMHVEp4KY7EW77mqa89r+K1RrTLfYEJWTVeopYMr0xdiLgmuHq+b1gurJkfZBtKVMNFwyRGrvkQ7L+i/gvy1IOnqSE/hksqZxkpODWUGBVFanMfKuL47Q=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=dc/VLyaPofppOIwNRaRnYH41JH81iqzY5c2sSubZF1p3YUALvsj5i6MOteB5xoqz52ZM7TnPykUlXD4j4opQmc/eLaBoRkEmxpHT5nJ1V31T399gxqBzyCVPtxbmCmwzfUaxfxkCryKuTvhQZR7V3aUzafd7aogAdHQYPjJ88yo=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797587577949750.4349189749543;
+	Fri, 18 Dec 2026 15:22:57 +0530 (IST)
+Date: Fri, 18 Dec 2026 09:52:49 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
+Message-ID: <ayUCca1J2XC93gQS@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
+ <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,158 +99,63 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:52:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.557.5
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] wifi: mt76: disconnect waits on works before
-  mt792xu_reset_work_cleanup()
-- [Low] wifi: mt76: mt792xu_reset_work() races with USB_DEVICE_REMOVE
-  notifier
-- [Low] wifi: mt76: unconditional giving-up dev_err() in
-  mt792xu_queue_usb_reset()
---
+On Fri, Dec 18, 2026 at 09:46:37AM +0100, Krzysztof Kozlowski wrote:
+> On Mon, Dec 14, 2026 at 11:06:32AM +0000, Aditya Choudhury wrote:
+> > Document the Camano dwc3 compatible.
+> > 
+> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> > ---
+> >  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > index dcc60562c585..a12eba900895 100644
+> > --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > @@ -24,6 +24,7 @@ properties:
+> >    compatible:
+> >      items:
+> >        - enum:
+> > +          - qcom,camano-dwc3
+> >            - qcom,eliza-dwc3
+> >            - qcom,glymur-dwc3
+> >            - qcom,glymur-dwc3-mp
+> > @@ -364,6 +365,7 @@ allOf:
+> >          compatible:
+> >            contains:
+> >              enum:
+> > +              - qcom,camano-dwc3
+> >                - qcom,eliza-dwc3
+> >                - qcom,milos-dwc3
+> >                - qcom,nord-dwc3
+> > @@ -550,6 +552,7 @@ allOf:
+> >          compatible:
+> >            contains:
+> >              enum:
+> > +              - qcom,camano-dwc3
+> >                - qcom,glymur-dwc3
+> 
+> You have more instances with difference in interrupts?
+> 
+I'm not sure I get the question. If you mean other USB instances with
+different interrupts (like the USB 2.0 only ones this block was
+relaxed for), then no, Camano only has the one controller. It's a
+USB 3 capable one, the Nord CE 4 just doesn't wire up the SS lanes,
+so the board caps it at high-speed.
 
-commit 0ec34bb1cdd72231d7fd225b03979aaf0b1e551d
-Author: Bryam Vargas <hexlabsecurity@proton.me>
+I put it here because its interrupts are the same as Milos: dwc_usb3,
+pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and ss_phy_irq. Downstream
+has no hs_phy_irq for it, so the sm8550 block didn't fit.
 
-wifi: mt76: mt792x: limit the USB resets of a device that keeps failing
-
-This commit limits consecutive USB resets of a failing mt792x-usb device
-by tracking reset counts per USB device name across unbinds, delaying
-resets before giving up after three attempts, and shutting down the
-wireless interfaces when it stops retrying.
-
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt792x_usb.c
-> index 32ab9139527d9..e30caa3f7773b 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-
-[ ... ]
-
-> @@ -25,25 +156,72 @@ static int mt792xu_read32(struct mt76_dev *dev, u32 =
-addr, void *buf)
->  static void mt792xu_reset_work(struct work_struct *work)
->  {
->  	struct mt792x_dev *dev =3D
-> -		container_of(work, struct mt792x_dev, usb_reset_work);
-> +		container_of(work, struct mt792x_dev, usb_reset_work.work);
->  	struct usb_interface *usb_intf =3D to_usb_interface(dev->mt76.dev);
-
-[ ... ]
-
-> +	if (usb_intf && usb_get_intfdata(usb_intf) =3D=3D dev) {
-> +		if (dev->usb_reset_rec) {
-> +			mutex_lock(&mt792xu_reset_lock);
-> +			dev->usb_reset_rec->reset_time =3D
-> +				ktime_get_boottime_seconds();
-> +			dev->usb_reset_rec->issued =3D true;
-> +			mutex_unlock(&mt792xu_reset_lock);
-> +		}
->  		usb_queue_reset_device(usb_intf);
-> +	}
-
-[Severity: Low]
-Can mt792xu_reset_work() set rec->issued back to true after
-mt792xu_usb_notify() has already cleared it?
-
-When the USB generic driver is unbound without a physical disconnect
-(for example via sysfs unbind), usb_generic_driver_disconnect() sends
-USB_DEVICE_REMOVE before calling usb_set_configuration(udev, -1) to
-unbind the interface driver:
-
-CPU0                              CPU1
-usb_generic_driver_disconnect()
-  usb_notify_remove_device()
-    mt792xu_usb_notify()
-      rec->count =3D 0
-      rec->issued =3D false
-                                  mt792xu_reset_work()
-                                    rec->issued =3D true  <-- stale flag
-  usb_set_configuration(udev, -1)
-    ... -> mt792xu_disconnect()
-      mt792xu_reset_work_cleanup()
-
-Because usb_get_intfdata(usb_intf) =3D=3D dev is still true until
-mt792xu_disconnect() finishes, a queued reset work firing in that window
-leaves rec->issued set without another USB_DEVICE_REMOVE to clear it.
-The next device bound under the same USB device name then starts with
-rec->count =3D=3D 1 instead of 0.
-
-[ ... ]
-
->  static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
->  {
-
-[ ... ]
-
-> +	count =3D mt792xu_reset_count(dev);
-> +	if (count >=3D ARRAY_SIZE(mt792xu_reset_wait)) {
-> +		dev_err(dev->mt76.dev,
-> +			"USB transport access failed (%d) after %u device resets, giving up; =
-replug the device to try again\n",
-> +			err, count);
-> +		/* Close the interfaces from the work: this caller may hold
-> +		 * the wiphy lock or the device mutex.
-> +		 */
-> +		dev->usb_reset_stop =3D true;
-> +		queue_delayed_work(system_freezable_wq, &dev->usb_reset_work,
-> +				   0);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this dev_err() be gated on queue_delayed_work() succeeding, like
-the dev_warn() below?
-
-mt792xu_reset_work_cleanup() disables usb_reset_work before setting
-usb_reset_pending to 1.  A control timeout racing in that window while
-usb_reset_pending is 0 passes atomic_xchg() and logs the giving-up error
-for a device that is already disconnecting, even though
-queue_delayed_work() rejects the work.
-
-[ ... ]
-
-> @@ -512,6 +696,12 @@ void mt792xu_disconnect(struct usb_interface *usb_in=
-tf)
->  	if (!dev)
->  		return;
-> =20
-> +	/* The USB reset may still be waiting to run. Do not let it run while
-> +	 * this function waits for the other works: it could reset the device
-> +	 * that is probed next.
-> +	 */
-> +	mt792xu_reset_work_cleanup(dev);
-
-[Severity: Medium]
-Does calling mt792xu_reset_work_cleanup() here still leave a window
-where a delayed reset fires during disconnect?
-
-Both mt7921u_disconnect() and mt7925u_disconnect() synchronously wait on
-other works (scan_work, roc_timer, and roc_work in mt7921u;
-nan_deferred_work and clear_airtime_work in mt7925u) before calling
-mt792xu_disconnect().  While they wait, usb_reset_work is still armed
-and usb_get_intfdata(usb_intf) =3D=3D dev is still true:
-
-CPU0                              CPU1
-mt7921u_disconnect()
-  cancel_delayed_work_sync(...)
-                                  mt792xu_reset_work()
-                                    rec->issued =3D true
-                                    usb_queue_reset_device(usb_intf)
-  mt792xu_disconnect()
-    mt792xu_reset_work_cleanup()
-... interface rebound ...
-                                  __usb_queue_reset_device()
-                                    usb_reset_device()  <-- resets new bind
-
-usb_unbind_interface() does not cancel iface->reset_ws, so if the
-interface is rebound before __usb_queue_reset_device() runs, it resets
-the newly probed device (and its combo Bluetooth function).  Calling
-mt792xu_reset_work_cleanup() before those work waits in
-mt7921u_disconnect() and mt7925u_disconnect() would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-disp-1d=
-164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=3D1
+> Best regards,
+> Krzysztof
+> 
+Best Regards,
+Aditya Choudhury
