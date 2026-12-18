@@ -1,121 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559864;
-	b=AKSVBJEAPre/gGGZn432acHa0bYOK5hQMiipWr6WZDWyqs447En2YyxZEisJI/K8gV6u
-	 eWSPPwO46Le4BOwmXEtX2MY7ZS3mLjqa04Id7dEQrUTHJiEOELub6qnvdavNxkP+Vm2el
-	 Jdy1lgi7XHTYPKV9TFJEdMLrJL37if7WUMJ/oCFfPes2t8wX6WFIbXX4sRPFDkLA0i62U
-	 e2ABZ0DKRWQTXHCKjMsLBgGPc48ca4LroyY8mz/uPMfpKNr/lnhqL2cro6W2O5ZuYA6oM
-	 3tmBVF33p4Pq6eaBAo11RrNgqY4Y4jsV3ZlR+iW+qh8Zla9ih4/6VOjd9qYb9HeK6VA==
+	t=1797560941;
+	b=UCtiiJW1skJiHwmxqHIcsJp2eMHfpR3qYs/+zNgNpuVHhEkEiG9UWbp1KhqhDXBA3mdX
+	 91cpfOCQ1KVU6xIzarmJvHCcB7Vhb4nOBD/K0WIiO89ykm/fYwETCOCCK61SKkrNqwC82
+	 YW6Sp2VywD22jPdkYmqiHGAz/dWQ/nW5BnoCp8NcRMFDPt3IJpa+nzsR1WMd8g1vDMnTb
+	 UVzOdhmqF4onrC17KWaK6uit+ix8O/auuUNy7/YHySN+eXBYQJTy0+bLAMkInrUHNWkHi
+	 aaB1sMuk82BGLapYdjdVbLTrZG49ZXv8QRaZjthiRtoNMNCiarZthMeewCuwCaUQ5zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559864;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=;
-	b=VnKKWm+//9yQBgev8lQlLdVR+yJ4E6fCsIbaTSREXGMPKdmOI8Ql7NSjrbnOM4IXdmNS
-	 6M3lgR69rCqIQ5AkLNYeyEhrt1ei5+VFgd0fw4yqBG7S4WPgGJ4D/X2TjopwUgaYDXba2
-	 gYtwpeTLBZ0If1mpDnzNi1rjGbbo5cIAqhzqEqPLz8YFlZnQJAO2cb2iQ7qUem/yX2f9/
-	 zSexMAJAPMxJ9VwLhdzfWe1ehYQNmalB029/N5StTcF/6v9mzMJHWxCcLfpt8+ugKcnRz
-	 Iiv+G3qIF2BxJwg62Ihk0seQkdqgzNReqrdfVR4q0aO/qdLOyKqPYZa6mdnGD2clcjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560941;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0lUmggApGvUbsQQuTHKyKtMiToPdUEkn1uDxYIbn/wk=;
+	b=It/16lJTm0Y1EtKgGjnlYd1sVuaye6g2x/nkYhnCn8jBgnUwj+rOVDwvlaoKlu2lDqLL
+	 NtPDUPYnh48ViaCGVe/39hc8qW/Yy4F1tSbFgV/bkJnZUkM5CY6jYMacSSwZ/GAVAXpt1
+	 pC0gwui0lmd3MPNq3aFNYpUjFsrzFYy6NbJbH/lb+DhUyXngaArtbfqlMp1Nbg3FSqzzE
+	 5Z3gIuh2nH/X/ZSsu43oab3bOqGG+tgK3eKx7T2YsggIymq8ziXtPiatmfgbSQdSQ+lJn
+	 SJBfAHx1Ur936xuy1/NF63CVoCqBR3AI102enpMwi87flO5Zsw1PJzO8sCGKRZ/C9DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QRbwp52g;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="YBQ/CNOv";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFWta4ry;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAEA606A32C
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 02:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAEA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4AD606A32C;
+	Fri, 18 Dec 2026 02:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QRbwp52g;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YBQ/CNOv
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHNu6JK2729622
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 02:11:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=J9w/h+F/VOGZawA49iQZx7jC
-	S2EHxXlcr6htLw+1cNo=; b=QRbwp52g6Q6V7rmKapBK6/V3M6hTz8ONCPYj8kP6
-	1Pm4ITlqhURpEgrxRljWDq8jvUwy6PneuqJTZW1XqGBKeaSqfmLf3JSQETmi+eDI
-	WbkEVvA1vMLcL/QlmMyi8KcJtZYtjyNolPr15k6L3AYFo/xzA4fukVaMFTiZ1e/E
-	jF9vNs5l1d+dVmsv3PNCZlG08JXKa4vWb+2TroSYFhpt6qRZT74/98Ny+h63G5Cv
-	ja9gekq/rZZuO839RNgz6gmcC3tc3r+pcN9YPYwd8Yx3XN0uLbnPnUW/FH/H3NLn
-	Q4k3kPoQGqSA87upr/SADYlGt/cYL9EEPznSADJ6qIRCGw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90tf7m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 02:11:03 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so1984265eec.0
-        for <linux-usb@vger.kernel.org>; Thu, 17 Dec 2026 18:11:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797559862; x=1798164662; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=;
-        b=YBQ/CNOvzt113bDYxoxA33nPIT1JQcHEvHgGySyVzZV9yW5fTzYqY1EUHuzvDhXkMM
-         h1NcfOHOF5GmXu5mVqhELLRf5sqhkr8eRRlc2ZZPwYGF3sHOqJXJEk+bYEjOmolkW2i6
-         iRwHaUcqTGFfaBoGWAHfHfwE4snKQPAHO55sM0IFJ5ios8yx77WUceoly+RzliqPBv4M
-         PhOP+U6cKzeLWOIui7g5uCh55UXEUm3pCBbO4gZS88ooYEe7ucYLDN95pqlu78Z4u/Ln
-         VrWRHu812XdISJCL8gJny3rB/AoRIzZ0+jyAx+Fe9kF4EDNP2Qm5kfKQOkgjR5S+hJmP
-         Cv9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559862; x=1798164662;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=;
-        b=Qph+pkzl/yyerSxOfzqCbJmNhDR1HrDC6nv96/67rc+qYmYkA9j4Ftbg5WbTvrUmUx
-         Ax83oIpAZIvdr8iJTwuN1foavwI1NWQ56g57w4/yhLeLrGFeYPpObTzmlfIpv8I/GvIa
-         ZN8XiNHSjj/3lCzgE91h/OyqkRINnllbnOpoJzaWrKDtUF7wi2aDj7TvSVOvnnSI62rn
-         oMjs790FoOsa0nmC0y/1JtcD/aUO7X8ZswTkIF69+9NuSyosOrZWccqM1Lri0iOGk6nM
-         IWvonfqi2vaNeX4JTkmRk9Xu5LiCItGn++FqbTxREkNWN9NhzZmfFt5LLtJo73RnhAOm
-         aHoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKJxZRIv2uJRoVY75OM3n2RdUcroEDQ72iho/y0M5Khp3MtPtGwbag/3XyZrTyc7bkBwdhqrzLKYI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjv+YltD7B4+f4fNXH6Wtxs/km/z32l/rik/Irn6k5uqU/9CIV
-	j2LMQ8yeMALj7weoIMuwR5OqMVILw3uuXq5EEbhLmPq5t8DP+tBf5BG4326rSALWBmwBZJWYZKh
-	C7tx87sH4sDLMalvZwTLO8z+gmYfXG87DRZFJbg6Y+cCfiA5P7UN+4bCWr34bCuM=
-X-Gm-Gg: AZFdTZesN5D80jcarJv3i14heeVLVGQrLlFGeFhxuEprmRXzDKVatpsAoS4DMGEYjmX
-	t21QOfE5YLnJEmQqCeZwM1Ahvz99AeMT0ezS2rGK34zCa4qGWnKLmc5uvFi9Ix5/Pxwq6KpdAVg
-	xQkvoz/1t3WliROujQAj/Il0ygDOLOzitmYC4toXuUght/SX8DX3pj/Wb/oLax806QXVmMCv0L4
-	d87VsycugHil7/WYENrzATjdokCU0f9Yry3yHix0MvUDUSOOaRb7FlGWUWYoaw4CwXAR75lfzy6
-	PsKoKN2vvgqS88draF/InsSRbKK8Ef5PfQZbE7MECm45oPvO8Jc5meWTGSJl/FWULPnqAGUlVD6
-	8Pgl4UK0zU4UKiXAiEbuzC+TDaIv93i7rdgnHSarpgyN2d4CumkCIakAPy/WyPXKQpFMbOBKnJg
-	S07iMwiW1rMHQBDRB5qEzlT1d0/92ayYGy
-X-Received: by 2002:a05:7300:f60b:b0:389:f672:a6af with SMTP id 5a478bee46e88-38a726a8166mr4532200eec.25.1797559862250;
-        Thu, 17 Dec 2026 18:11:02 -0800 (PST)
-X-Received: by 2002:a05:7300:f60b:b0:389:f672:a6af with SMTP id 5a478bee46e88-38a726a8166mr4532170eec.25.1797559861665;
-        Thu, 17 Dec 2026 18:11:01 -0800 (PST)
-Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm14722764eec.3.2026.12.17.18.10.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 18:11:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:10:58 -0800
-From: Peter Chen <peter.chen@oss.qualcomm.com>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, Frank.Li@nxp.com,
-        s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-        linux-usb@vger.kernel.org, imx@lists.linux.dev,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        jun.li@nxp.com, advaitd@mechasystems.com
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Message-ID: <aySWMp653s5Pm9Kh@hu-petche-lv.qualcomm.com>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
- <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
- <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFWta4ry
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C0B1F000DD;
+	Fri, 18 Dec 2026 02:29:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797560940;
+	bh=0lUmggApGvUbsQQuTHKyKtMiToPdUEkn1uDxYIbn/wk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IFWta4ryhCPybVY2rBkHeZuzuEba1x3ruyzqzZ+i3eGjvzzWDOoxqnWjH77+qQIWE
+	 j8CYx57+MeJjah1tcSYtMAVWBKT+mzsfbHxgGfUuZQQ3yhfjdNGmoS0QdE5SNmhZEZ
+	 Ik3igfZq7vYbd40ePaC5iurgibXisWqZj64C3b3/bWtzx/VlWgnyxw9Mn+wsEmLhnd
+	 O6BIY7BCPu7C2cQs+X1PrQfha/O4v1y5pzuU5HQHwUv7LDgvg6jzQTANAtFH0ZFCqG
+	 bwPm4TAw51sf55OmCJChMcUqjGGNbBSIRvwIdAiXashZwEfHmLNzZ+KWKeG2If+eD1
+	 jsXwHeCOKR4Yw==
+Date: Thu, 17 Dec 2026 18:28:58 -0800
+From: "Peter Chen (Qualcomm)" <peter.chen@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Xu Yang <xu.yang_2@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>, linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/4] usb: chipidea: msm: keep the glue device from
+ runtime-suspending
+Message-ID: <aySaaqEWl0H1JlDc@hu-petche-lv.qualcomm.com>
+References: <20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com>
+ <20261215-msm8974-hsic-chipidea-v2-3-0e15b4f3ce6c@oss.qualcomm.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -127,95 +65,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
-X-Proofpoint-ORIG-GUID: buwqBhAc8uUwtb3ugR52x_ETFNjq8GFf
-X-Proofpoint-GUID: buwqBhAc8uUwtb3ugR52x_ETFNjq8GFf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAwOCBTYWx0ZWRfX46MRob5nT6Ct
- /81v+ix2UU2Rls1NXxs+yKbXHGoyMsTOYdb2HEJ9fZCgiXp1r6ualtILPmgQfs3s9eCMoyB0y+M
- 0s8N1tFd9JpzuXepXRik3JrGn9WbNIWbnw3Yt43N+mbV8V91oZGjf+74wGLdhdFF8dUaQuBljya
- RyqRdSChsQO4Vs1N3/gN+J+Xrw1Zz9Uygdlh/PG1w1RiJ5RxuhsqM/grvCs0r5DxZSs5IQ2x66Y
- b3NMSovN7tRTP38zGrq6JikLs5BInjO6Jkfwtf7yiT3cS/677bm3gWPqxhAgkR92V+v0o7zFiNx
- 39qLxkj1XTtgOHfiz/QxQnHyduoGUhN0YXeA8tIohf5uTVOQTsAtKfttPx1JgdX8ZvcHYRqjvVS
- s1yiMFD4m9g3koeZj1rYPjJ5+pnA5nLtwTeE3jOIVw/Cr9bwwBWqzmEeM+RLerjEkHpYjK4gFwy
- nVOSPalvVXLkeK+BwoQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAwOCBTYWx0ZWRfX3Gc8lLEIjqno
- JXUxMdaazKWQe00kJCSP/ml+wlWI4zRZKRwEdGZjYYI6jFjd/9lcLK4ph6WvyrAqRAZ5q3GGZAB
- TKFL/FbIBLEEEX4t0wrBKi/LvBzse8g=
-X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b249637 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=hEdfcAjkDTFuX0a5:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=8AirrxEcAAAA:8 a=6lb1Hac2r3ysAUP6TZ4A:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22 a=ST-jHhOKWsTCqRlWije3:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180008
+In-Reply-To: <20261215-msm8974-hsic-chipidea-v2-3-0e15b4f3ce6c@oss.qualcomm.com>
 
-On 26-12-17 19:18:33, Xu Yang wrote:
-> Hi Peter,
+On 26-12-15 20:45:06, Dmitry Baryshkov wrote:
+> The msm chipidea glue enables runtime PM with pm_runtime_no_callbacks()
+> and nothing holding a usage count. The ci core child does not enable
+> runtime PM, as the glue does not set CI_HDRC_SUPPORTS_RUNTIME_PM, so it
+> never keeps its parent resumed either. Right after a successful probe
+> the driver core's pm_request_idle() runtime-suspends the glue, and when
+> the glue sits in a power domain - the HSIC instances live in the
+> USB_HS_HSIC GDSC on msm8974 - genpd then powers the domain off
+> underneath the running controller. The EHCI register file reads back
+> zeroes, an onboard hub's connect is never seen, and subsequent bus
+> accesses into the unpowered block wedge the interconnect, eventually
+> taking the whole SoC down.
 > 
-> On Wed, Dec 16, 2026 at 11:01:16PM -0800, Peter Chen wrote:
-> > On 26-12-16 17:57:03, Xu Yang wrote:
-> > > From: Xu Yang <xu.yang_2@nxp.com>
-> > > 
-> > > When the host controller loses power during system suspend, the port
-> > > state is not retained. After power is restored, the port starts in the
-> > > Disconnected (RxDetect) state instead of its previous Enabled (U3)
-> > > state.
-> > > 
-> > > After the controller is switched back to host mode, testing on an i.MX8/9
-> > > SoC shows that it takes about 2 ms for the port to leave RxDetect and
-> > > enter Polling.
-> > 
-> > It may depends on controller's status. I think the state machine is at
-> > Polling after it has run (RUN_STOP = 1) and there is a USB3 device on
-> > the port.
+> Take a runtime PM usage count on the glue for the lifetime of the
+> controller, so that the domain stays powered.
 > 
-> After restoring PRTCAPDIR to host mode, I observed that the port remained
-> in the Disconnected (RxDetect) state instead of transitioning to Polling
-> within 2 ms, even though HCRST and RUN_STOP had been set to 1.
+> Implementing runtime PM for the controller (CI_HDRC_SUPPORTS_RUNTIME_PM)
+> would let the domain be turned off while the bus is idle, but it
+> requires low power handling for the PHYs, the HSIC asynchronous wakeup
+> interrupt and restoring the controller state after the domain is powered
+> off, none of which the glue supports. Keep the domain powered for now
+> and leave runtime PM to be implemented separately.
+> 
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-It is strange that the xHCI register bits HCRST & RUN_STOP are 1 without
-software intervention, especially it is from power loss. I dumped the
-related registers at qcom platform for power loss situation:
+Reviewed-by: Peter Chen <peter.chen@kernel.org>
 
-[before fsleep] USBCMD=0x00000004 HCRST=0 RUN_STOP=0 USBSTS=0x00000011 HCH=1 CNR=0
-
+Peter
+> ---
+>  drivers/usb/chipidea/ci_hdrc_msm.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> I confirmed with Synopsys support that this approximately 2 ms delay is
-> caused by negotiation between the USB controller and PHY, potentially
-> involving power and clock initialization.
+> diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
+> index cec8474d7a95..f7a8005ed39d 100644
+> --- a/drivers/usb/chipidea/ci_hdrc_msm.c
+> +++ b/drivers/usb/chipidea/ci_hdrc_msm.c
+> @@ -262,6 +262,7 @@ static int ci_hdrc_msm_probe(struct platform_device *pdev)
+>  	ci->ci = plat_ci;
+>  
+>  	pm_runtime_set_active(&pdev->dev);
+> +	pm_runtime_get_noresume(&pdev->dev);
+>  	pm_runtime_no_callbacks(&pdev->dev);
+>  	pm_runtime_enable(&pdev->dev);
+>  
+> @@ -279,6 +280,7 @@ static void ci_hdrc_msm_remove(struct platform_device *pdev)
+>  	struct ci_hdrc_msm *ci = platform_get_drvdata(pdev);
+>  
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_put_noidle(&pdev->dev);
+>  	ci_hdrc_remove_device(ci->ci);
+>  	clk_disable_unprepare(ci->iface_clk);
+>  	clk_disable_unprepare(ci->core_clk);
 > 
-> If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
-> will not exit the suspended state because it expects either a GoToU0 or
-> a Warm Reset.
-
-I suspect imx8/imx9's controller and phy's power are not really lost,
-otherwise the link should be at disconnection state during system suspend.
-
-> > 
-> > It makes all vendor's dwc3 controllers wait 2ms after power loss, and the xhci_resume()
-> > will do full reset later, the reason for waiting port status to leave from
-> > RxDetect may not convince me. Thinh, what's your opinion?
+> -- 
+> 2.47.3
 > 
-> Yes, it will apply to all. The issue is timing-dependent and not always reproducible
-> due to the relatively short ~2 ms window. It is easily reproducible on i.MX8MP, but
-> on i.MX95, I can only reproduce it by deliberately adjusting the timing.
-> 
-> Based on my discussion with Synopsys support, it seems that the same behavior applies
-> to other DWC3 controllers. However, I'm fine with limiting the change to i.MX SoCs if
-> needed.
-> 
-
-Like above, I still suspect it is i.mx USB specific power state requires
-this timing, besides, if there is no device on the port, you may not need
-this delay.
 
 -- 
 
