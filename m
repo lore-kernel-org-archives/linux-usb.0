@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593716;
-	b=WjtqPl2zY8kMbfLn6GTGF8UHkExxk5OweDMKIh+U7KhMxYaHdh6hl9dhN5klzcw2REri
-	 5YgJUBbXvpENIqZphCZjI/aLHWH0qo0whvYi0Dm59oGqymNO9KV7GoIgc+un8qE3TY+gW
-	 B9CZwafTzsO+uxG4bdcaVWgRIVir4DLzLGPCDM5g/h/59zSud7ObcOsVc8JODMv4Vr5Nz
-	 nSO5AS+5RW9GhDjODxeqqxJLvigNONZWO0U5gMAeTlbWYhaRX2YcnZskEmH5eoWCZIB70
-	 XspcqJPt0X+dI/aTwXkEiU/0sbR3BWx+oqJhKN76oSXvOvsUXXPxjLM9l0IOYYGULWA==
+	t=1797593803;
+	b=jELbf/AWM9HrYCreKnDafBF/N8NHnF2k1yCDGyK5g3g3d5/3o4xDahhrl0VTTAZjA9Y4
+	 hTj1jXhtDQ16gNqNFcR1rvFqfadvpLcGAv0HLu8YlIfsI4Kpp8n+HCLv/pnh550xlMpmz
+	 cZEeW1p7a0W4SsmTppjjEWAIVXVan/foGvqccKr1gGnc+WMY8cj9C7nEm/L+bT7PEsx3L
+	 fuzleYQMKS5LGRlACkSTr254EPBOFM+RXaXIrZ2gA890wsCKe6qZK3QI5KKbP1u7lEK4w
+	 5m0lM31Qg/OnWzsiyWbOUtMZ8QYr+/NXSCtEmMWk2+5Ke8WBGuqGTKBG6Af9+PsH4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593803;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Tu2gGpnRPWIK42AZbJAREz1vzFhDwGPIDDteWtBKsLI=;
-	b=TFHzNawwjUfUmvsis/7g3YQdWz1F/jQK1ctj8Ir8EbEDHpEC+Gk+L0w5dWM8cQtwpWjs
-	 fwYH7MEZHTzA1pnFpAWYIdxpGPq0oLapMQSUd4rx0tdSxAwBFWaQTGQyq6Kcp13IFQC9P
-	 ErVFuSelZ2yMZPehwxz1/amB6PUSyM0FbWEXcSXqR8Kbb+h5cEgxhqcbkPBf9WSBiM8u1
-	 1eJoSouURstKGCnNMsPPMtvq+EVS9FiSxxVMkAyqv9wv9mY9xEUdN1eM156MMX9wD3azO
-	 X3P9a7BpnJsFyWoNca7S2TTkvf1jWg/J/ur9Aov5l+K3/Jc/j41Ynr/u3sAVPMOkitA==
+	bh=OjmXLYPQS598zKT0oONCz1+vQym42sEpPvPw96osFNU=;
+	b=s3tOti0XdVu7/h4ImAsJZ9Bi4wPou0KsHoJFHiaZMxqPcBFf97a883Q3hr6O868/yknl
+	 ZCav4HCsRz6z2wYI0LVXCYbH4Kd8zgR+6vfqhFUjK/1Mj6+kyxSN2u2mbP37btwdaUDzI
+	 Lto9uTRVuJ9wTwfuPprnYTuz3lRkQOKozCueD/8s6nXm4jGqTZHvV3LIeE/KYFDeU1hxt
+	 FVXLBc26/TNScqk1Ly9GXTGbZWYAkx2cqmrT2f75NWJrLkvRiXL8953wVTKEjYyvCZeVm
+	 sLnc2g+aTsuklhpad04D0zUtqUrkmFg0ejDkZf4+3mMe+JuLoLPdYE+toxuvK9Am6Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ9M7TmO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT1gWf48;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A606606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A63606A32D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:36:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ9M7TmO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15BC1F000D9;
-	Fri, 18 Dec 2026 11:35:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT1gWf48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0BD1F000D9;
+	Fri, 18 Dec 2026 11:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593715;
-	bh=Tu2gGpnRPWIK42AZbJAREz1vzFhDwGPIDDteWtBKsLI=;
+	s=k20260515; t=1797593803;
+	bh=OjmXLYPQS598zKT0oONCz1+vQym42sEpPvPw96osFNU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NJ9M7TmOOPNylhtePWFzS/9ezmFUoWm2rDIEBDVrSwGg7HUMJAFXEQJgT858Blf0E
-	 e1u3WHpF2aWgbu+SVJz7C5i3/T1Wu97kFBzizH9dII9N8bOsG1w8Ka95zzm6SugP+8
-	 KRIwRC7qhsk6DQPNO3laLQQ5FAZWZn0+JAmWgjCthyEyxWyl9qxz6/YCWHAPYl/GEC
-	 RPhBpNmutDLyh0kWERgNbtcRa4lUCSrkj8pWne3sEMajgFhDW9QHSNtWwPqRBIZ5E6
-	 YgHkXbsSFTVSkHdBBjejOWRj4NbNZNwjEPhb6hmX9BJcMUrjPxRAUPlXH6pBD50a9f
-	 dOv4fOl0lFhTg==
-Message-ID: <sashiko-outbox-277453@kernel.org>
+	b=QT1gWf48c1ffAlgsj5HSxyip9NeDaXDpXmDZGyta5OM02eOfii551u+9H0U+O2rQG
+	 GaVSuNgaWFye6VCQURkUWAjdCOserm/nQii1NSDigMbcdZ9sWs+GuJZmFBqu9Lt5Xv
+	 JgkMVmuWD7BTLDy7E0v0hkNgHvg9XfHgpbftUPrjhLj8l181l/lVE4cki1shIOYUpV
+	 /ab/dMOlwN7tlEQR4fg4UrDuU5TKa3IVXMotm1RqHJrrToJ1kiseR+aB2trXqXSo0q
+	 GakLw+8O9fY4xzPJRmsxv6HyJ7OZmos+SQUZAoeF0pwYRdszf2gprrWenIrgNmea0/
+	 RwXvhJ/2gs5Lg==
+Message-ID: <sashiko-outbox-277456@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 13/14] usb: dwc2: platform: fix stm32mp15 detection
- logic power management
+Subject: Re: [PATCH v9 11/14] usb: dwc2: clean up old role on mode change
+ during suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-13-3569e5ea52a0@foss.st.com>
+In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-11-3569e5ea52a0@foss.st.com>
 References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
- <20261218-dwc2-low-power-fixes-stm32-v9-13-3569e5ea52a0@foss.st.com>
+ <20261218-dwc2-low-power-fixes-stm32-v9-11-3569e5ea52a0@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,281 +61,202 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:35:15 +0000
+Date: Fri, 18 Dec 2026 11:36:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] usb: dwc2: dwc2_resume() enables STM32 detection before lock
-  and disable_irq()
-- [Medium] usb: dwc2: ignoring dwc2_stm32_hw_disable() error leaks
-  usb33d and skips restore
-- [Medium] usb: dwc2: host wakeup suspend skips usb33d disable and GGPIO
-  loss recovery
-- [Medium] usb: dwc2: __dwc2_lowlevel_hw_disable() lacks STM32 rollback
-  on PHY error
-- [Medium] usb: dwc2: dwc2_stm32_hw_disable() races on mode read and
-  lacks role_sw_lock
-- [Low] usb: dwc2: dwc2_stm32_hw_disable() rollback clobbers role-switch
-  overrides
+- [Medium] usb: dwc2: gadget ep ops ignore state_lost and op_state in
+  host mode
+- [Medium] usb: dwc2: repeated unlatched GINTSTS mode reads in
+  dwc2_resume()
+- [Medium] usb: dwc2: missing role_sw_lock serialization in
+  dwc2_suspend()
 --
 
-commit ba55862f716fbbcbc8dfe1dc7f4d6c63babdf2ac
+commit 68b59de2174d1d3b17e0308a454654c98df32b3a
 Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-usb: dwc2: platform: fix stm32mp15 detection logic power management
+usb: dwc2: clean up old role on mode change during suspend
 
-This commit moves STM32 ID/VBUS detection enable and disable handling into
-dwc2_stm32_hw_enable() and dwc2_stm32_hw_disable() called from
-__dwc2_lowlevel_hw_enable() and __dwc2_lowlevel_hw_disable(), and tracks
-enablement state in stm32_id_vb_detection_enabled.
+Save the controller mode at suspend and, when PM domain power loss occurs
+alongside an OTG role change, clean up the previous host or gadget state
+before reinitializing the new role.  Mark non-control gadget endpoints as
+having lost state so deferred endpoint disables can clean up software state
+without touching device registers in host mode.
 
-> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-> index 93e1f604dff1e..d66d0da4a0931 100644
-> --- a/drivers/usb/dwc2/platform.c
-> +++ b/drivers/usb/dwc2/platform.c
+> diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+> index 9133df359a631..1d0f66850be4d 100644
+> --- a/drivers/usb/dwc2/gadget.c
+> +++ b/drivers/usb/dwc2/gadget.c
 
 [ ... ]
 
-> @@ -92,6 +92,95 @@ static int dwc2_get_dr_mode(struct dwc2_hsotg *hsotg)
+> @@ -5273,6 +5279,46 @@ int dwc2_hsotg_resume(struct dwc2_hsotg *hsotg, bo=
+ol lost)
 >  	return 0;
 >  }
 > =20
-> +static void dwc2_stm32_hw_activate_id_vb_detection(struct dwc2_hsotg *hs=
-otg)
+> +static void dwc2_hsotg_invalidate_ep(struct dwc2_hsotg_ep *ep)
 > +{
-
-[ ... ]
-
-> +static int dwc2_stm32_hw_disable(struct dwc2_hsotg *hsotg)
+> +	if (!ep)
+> +		return;
+> +
+> +	ep->state_lost =3D 1;
+> +	ep->fifo_index =3D 0;
+> +	ep->fifo_size =3D 0;
+> +}
+> +
+> +/**
+> + * dwc2_hsotg_role_lost - drop gadget state after a role change in suspe=
+nd
+> + * @hsotg: Programming view of the DWC_otg controller
+> + *
+> + * The core came back from register loss in host mode while the gadget w=
+as
+> + * active at suspend. Disconnect the gadget and clear stale software sta=
+te
+> + * without touching the endpoint registers, which are not usable in host=
+ mode.
+> + * Invalidate non-control endpoints before calling the gadget driver, wh=
+ich
+> + * may disable them later as well as from its disconnect callback.
+> + */
+> +void dwc2_hsotg_role_lost(struct dwc2_hsotg *hsotg)
 > +{
 > +	unsigned long flags;
-> +	u32 ggpio, gotgctl;
-> +	int ret;
-> +
-> +	if (!hsotg->stm32_id_vb_detection_enabled)
-> +		return 0;
-> +
-> +	/*
-> +	 * Need to force the mode to the current mode to avoid Mode
-> +	 * Mismatch Interrupt when ID detection will be disabled.
-> +	 */
-> +	dwc2_force_mode(hsotg, !dwc2_is_device_mode(hsotg));
+> +	int ep;
 > +
 > +	spin_lock_irqsave(&hsotg->lock, flags);
-> +	gotgctl =3D dwc2_readl(hsotg, GOTGCTL);
-> +	/* bypass debounce filter, enable overrides */
-> +	gotgctl |=3D GOTGCTL_DBNCE_FLTR_BYPASS;
-> +	gotgctl |=3D GOTGCTL_BVALOEN | GOTGCTL_AVALOEN;
-> +	/* Force A / B session if needed */
-> +	if (gotgctl & GOTGCTL_ASESVLD)
-> +		gotgctl |=3D GOTGCTL_AVALOVAL;
-> +	if (gotgctl & GOTGCTL_BSESVLD)
-> +		gotgctl |=3D GOTGCTL_BVALOVAL;
-> +	dwc2_writel(hsotg, gotgctl, GOTGCTL);
-> +	spin_unlock_irqrestore(&hsotg->lock, flags);
-
-[Severity: Medium]
-Can re-reading dwc2_is_device_mode() here race with an OTG ID change after
-dwc2_suspend() re-enables dwc2->irq?
-
-Previously dwc2_suspend() passed its captured is_device_mode to
-dwc2_force_mode().  Now dwc2_suspend() records suspended_in_device_mode,
-runs dwc2_hsotg_suspend() conditionally, and calls enable_irq(dwc2->irq)
-before __dwc2_lowlevel_hw_disable() reaches dwc2_stm32_hw_disable().  If
-the ID pin flips in that window, GUSBCFG is forced to the opposite mode
-from suspended_in_device_mode.
-
-In addition, on st,stm32mp15-fsotg where dwc2_set_stm32mp15_fsotg_params()
-sets activate_stm_id_vb_detection unconditionally even with usb-role-switch,
-these GUSBCFG and GOTGCTL updates run without holding hsotg->role_sw_lock
-and can race with concurrent dwc2_drd_role_sw_set() calls.
-
-> +	ggpio =3D dwc2_readl(hsotg, GGPIO);
-> +	ggpio &=3D ~GGPIO_STM32_OTG_GCCFG_IDEN;
-> +	ggpio &=3D ~GGPIO_STM32_OTG_GCCFG_VBDEN;
-> +	dwc2_writel(hsotg, ggpio, GGPIO);
-> +
-> +	ret =3D regulator_disable(hsotg->usb33d);
-> +	if (ret) {
-> +		dwc2_stm32_hw_activate_id_vb_detection(hsotg);
-> +		dwc2_force_dr_mode(hsotg);
-> +		return ret;
+> +	hsotg->op_state =3D OTG_STATE_A_HOST;
+> +	for (ep =3D 1; ep < hsotg->num_of_eps; ep++) {
+> +		dwc2_hsotg_invalidate_ep(hsotg->eps_in[ep]);
+> +		dwc2_hsotg_invalidate_ep(hsotg->eps_out[ep]);
 > +	}
+> +	dwc2_clear_fifo_map(hsotg);
+> +	/* Not drained by the disconnect before SET_ADDRESS. */
+> +	kill_all_requests(hsotg, hsotg->eps_out[0], -ESHUTDOWN);
+> +	dwc2_hsotg_disconnect(hsotg);
+> +	hsotg->gadget.speed =3D USB_SPEED_UNKNOWN;
+> +	hsotg->lx_state =3D DWC2_L0;
+> +	spin_unlock_irqrestore(&hsotg->lock, flags);
+> +}
 
-[Severity: Low]
-Does this rollback clobber active role-switch overrides on
-st,stm32mp15-fsotg when usb-role-switch is configured?
+[Severity: Medium]
+Can gadget endpoint ops other than dwc2_hsotg_ep_disable() still touch
+device registers in host mode during the deferred-disable window?
 
-On regulator_disable() failure, dwc2_stm32_hw_activate_id_vb_detection()
-clears the GOTGCTL session override bits and dwc2_force_dr_mode() clears
-the forced mode instead of restoring the role via dwc2_resume_mode() under
-hsotg->role_sw_lock.  Restoring through dwc2_resume_mode() would also
-require clearing hsotg->role_sw to NULL in dwc2_drd_exit(), which runs
-before dwc2_lowlevel_hw_disable() during remove and probe unwind.
+dwc2_hsotg_role_lost() resets lx_state to DWC2_L0 and marks endpoints
+state_lost with fifo_index zeroed, so a deferred-disable gadget driver such
+as raw_gadget (which leaves endpoints enabled across disconnect until
+userspace disables them) can still call usb_ep_queue() and usb_ep_dequeue().
+dwc2_hsotg_ep_queue() only checks lx_state !=3D DWC2_L0, so it maps DMA,
+queues the request, and writes device endpoint registers in host mode.  If
+that request is later cancelled via dwc2_hsotg_ep_dequeue(),
+dwc2_hsotg_ep_stop_xfr() busy-waits on device interrupts under hs->lock and
+flushes TX FIFO 0 because fifo_index was zeroed, corrupting the active host
+non-periodic TX FIFO.
+
+For EP0, usb_ep_queue() also bypasses the !ep->enabled check and
+dwc2_hsotg_udc_stop() does not drain eps_out[0], so a request queued after
+dwc2_hsotg_role_lost() can stay linked across unbind and cause a
+use-after-free when the gadget driver frees it.  Likewise,
+dwc2_hsotg_ep_sethalt() and dwc2_hsotg_ep_enable() still access device
+registers in host mode, and dwc2_hsotg_ep_enable() clears state_lost and
+allocates from fifo_map.
 
 [ ... ]
 
-> @@ -203,6 +306,9 @@ static int __dwc2_lowlevel_hw_disable(struct dwc2_hso=
-tg *hsotg)
->  	struct platform_device *pdev =3D to_platform_device(hsotg->dev);
->  	int ret =3D 0;
-> =20
-> +	if (dwc2_stm32_hw_disable(hsotg))
-> +		dev_warn(hsotg->dev, "failed to disable ID/VBUS detection\n");
-> +
-
-[Severity: Medium]
-Does ignoring the error from dwc2_stm32_hw_disable() leak the usb33d
-regulator enable count and break GGPIO restore after standby?
-
-When regulator_disable(hsotg->usb33d) fails, dwc2_stm32_hw_disable() rolls
-back GGPIO and GOTGCTL and leaves stm32_id_vb_detection_enabled true while
-usb33d stays enabled, yet __dwc2_lowlevel_hw_disable() powers off the PHY,
-clocks, and supplies and returns 0.  After standby register loss, the next
-dwc2_stm32_hw_enable() returns early because stm32_id_vb_detection_enabled
-is still true, leaving GGPIO ID/VBUS detection disabled until rebind or
-reboot.
-
-Because __dwc2_lowlevel_hw_disable() returns 0, dwc2_lowlevel_hw_disable()
-also clears ll_hw_enabled to false.  On a later dwc2_driver_remove(),
-dwc2_lowlevel_hw_disable() is skipped and devres hits
-WARN_ON(regulator->enable_count) in _regulator_put().
-
->  	if (hsotg->uphy) {
->  		dwc2_uphy_set_suspend(hsotg, false);
->  		usb_phy_shutdown(hsotg->uphy);
-
-[Severity: Medium]
-If phy_power_off(), phy_exit(), or plat->phy_exit() returns an error later
-in __dwc2_lowlevel_hw_disable(), should dwc2_stm32_hw_disable() be rolled
-back?
-
-Returning early on a PHY teardown failure leaves usb33d disabled, GGPIO
-detection cleared, GOTGCTL session overrides enabled, and GUSBCFG mode
-forced while clocks, supplies, and ll_hw_enabled stay active (or while
-dwc2_suspend() aborts system suspend and leaves the controller running).
-
-[ ... ]
-
-> @@ -718,37 +808,6 @@ static int __maybe_unused dwc2_suspend(struct device=
- *dev)
-> =20
->  	enable_irq(dwc2->irq);
-> =20
-> -	if (dwc2->params.activate_stm_id_vb_detection) {
-> -		unsigned long flags;
-> -		u32 ggpio, gotgctl;
-> -
-> -		/*
-> -		 * Need to force the mode to the current mode to avoid Mode
-> -		 * Mismatch Interrupt when ID detection will be disabled.
-> -		 */
-> -		dwc2_force_mode(dwc2, !is_device_mode);
-> -
-> -		spin_lock_irqsave(&dwc2->lock, flags);
-> -		gotgctl =3D dwc2_readl(dwc2, GOTGCTL);
-> -		/* bypass debounce filter, enable overrides */
-> -		gotgctl |=3D GOTGCTL_DBNCE_FLTR_BYPASS;
-> -		gotgctl |=3D GOTGCTL_BVALOEN | GOTGCTL_AVALOEN;
-> -		/* Force A / B session if needed */
-> -		if (gotgctl & GOTGCTL_ASESVLD)
-> -			gotgctl |=3D GOTGCTL_AVALOVAL;
-> -		if (gotgctl & GOTGCTL_BSESVLD)
-> -			gotgctl |=3D GOTGCTL_BVALOVAL;
-> -		dwc2_writel(dwc2, gotgctl, GOTGCTL);
-> -		spin_unlock_irqrestore(&dwc2->lock, flags);
-> -
-> -		ggpio =3D dwc2_readl(dwc2, GGPIO);
-> -		ggpio &=3D ~GGPIO_STM32_OTG_GCCFG_IDEN;
-> -		ggpio &=3D ~GGPIO_STM32_OTG_GCCFG_VBDEN;
-> -		dwc2_writel(dwc2, ggpio, GGPIO);
-> -
-> -		regulator_disable(dwc2->usb33d);
-> -	}
-> -
->  	if (dwc2->ll_hw_enabled &&
->  	    (is_device_mode || dwc2_host_can_poweroff_phy(dwc2))) {
->  		ret =3D __dwc2_lowlevel_hw_disable(dwc2);
-
-[Severity: Medium]
-Can host-mode wakeup suspend now leave usb33d enabled across suspend and
-skip GGPIO restoration if registers are lost?
-
-Gating STM32 detection teardown on is_device_mode ||
-dwc2_host_can_poweroff_phy(dwc2) keeps usb33d and ID/VBUS detection powered
-when a wakeup-enabled USB descendant is attached in host mode, which is not
-documented in the commit message itself.  If the controller loses register
-state while phy_off_for_suspend is false, dwc2_resume() skips
-__dwc2_lowlevel_hw_enable() and its register-loss recovery never re-enables
-GGPIO_STM32_OTG_GCCFG_IDEN or GGPIO_STM32_OTG_GCCFG_VBDEN, leaving
-detection disabled.
-
-> @@ -790,33 +849,6 @@ static int __maybe_unused dwc2_resume(struct device =
+> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
+> index 69a0ab9ce6723..974767a709c24 100644
+> --- a/drivers/usb/dwc2/platform.c
+> +++ b/drivers/usb/dwc2/platform.c
+> @@ -684,6 +684,7 @@ static int __maybe_unused dwc2_suspend(struct device =
 *dev)
->  		return 0;
->  	}
+>  		is_device_mode =3D !(dwc2->gr_backup.gintsts & GINTSTS_CURMODE_HOST);
+>  	else
+>  		is_device_mode =3D dwc2_is_device_mode(dwc2);
+> +	dwc2->suspended_in_device_mode =3D is_device_mode;
+>  	if (is_device_mode)
+>  		dwc2_hsotg_suspend(dwc2);
+
+[Severity: Medium]
+Should dwc2_suspend() hold dwc2->role_sw_lock while snapshotting the mode
+and tearing down the hardware?
+
+dwc2_drd_role_sw_set() and dwc2_resume() both synchronize with
+role_sw_lock, but dwc2_suspend() does not.  A role-switch callback from a
+non-freezable workqueue or threaded IRQ can flip the role right after
+suspended_in_device_mode is saved:
+
+CPU0                                  CPU1
+dwc2_suspend()
+  is_device_mode =3D dwc2_is_device_mode()
+  suspended_in_device_mode =3D ...
+                                      dwc2_drd_role_sw_set()
+                                        guard(mutex)(&hsotg->role_sw_lock)
+                                        dwc2_force_mode() (host mode)
+  dwc2_hsotg_suspend()  <-- writes device regs in host mode
+  dwc2_drd_suspend()    <-- clears/masks GINTSTS_CONIDSTSCHNG
+  __dwc2_lowlevel_hw_disable()  <-- gates clocks while CPU1 polls
+
+On clock-gated SoCs, disabling clocks and the PHY while dwc2_force_mode()
+is still polling GUSBCFG/GINTSTS risks a bus error or hang, and clearing
+GINTSTS_CONIDSTSCHNG in dwc2_drd_suspend() drops the role switch on a
+retained-register resume.  Taking guard(mutex)(&dwc2->role_sw_lock) in
+dwc2_suspend() would serialize the snapshot, teardown, and hardware disable
+against dwc2_drd_role_sw_set().
+
+[ ... ]
+
+> @@ -806,6 +807,8 @@ static int __maybe_unused dwc2_resume(struct device *=
+dev)
+>  	 * controller must be reinitialized.
+>  	 */
+>  	lost =3D !(dwc2_readl(dwc2, GUSBCFG) & GUSBCFG_TOUTCAL_MASK);
+> +	role_changed =3D lost && dwc2->dr_mode =3D=3D USB_DR_MODE_OTG &&
+> +		       dwc2->suspended_in_device_mode !=3D dwc2_is_device_mode(dwc2);
+>  	if (lost) {
+>  		/* Drop stale low-power state before any sleeping recovery step. */
+>  		scoped_guard(spinlock_irqsave, &dwc2->lock)
+> @@ -814,6 +817,14 @@ static int __maybe_unused dwc2_resume(struct device =
+*dev)
+>  		/* The PHY may have been suspended in host or device mode. */
+>  		dwc2_uphy_set_suspend(dwc2, false);
 > =20
-> -	if (dwc2->params.activate_stm_id_vb_detection) {
-> -		unsigned long flags;
-> -		u32 ggpio, gotgctl;
-> -
-> -		ret =3D regulator_enable(dwc2->usb33d);
-> -		if (ret) {
-> -			enable_irq(dwc2->irq);
-> -			return ret;
-> -		}
-> -
-> -		ggpio =3D dwc2_readl(dwc2, GGPIO);
-> -		ggpio |=3D GGPIO_STM32_OTG_GCCFG_IDEN;
-> -		ggpio |=3D GGPIO_STM32_OTG_GCCFG_VBDEN;
-> -		dwc2_writel(dwc2, ggpio, GGPIO);
-> -
-> -		/* ID/VBUS detection startup time */
-> -		usleep_range(5000, 7000);
-> -
-> -		spin_lock_irqsave(&dwc2->lock, flags);
-> -		gotgctl =3D dwc2_readl(dwc2, GOTGCTL);
-> -		gotgctl &=3D ~GOTGCTL_DBNCE_FLTR_BYPASS;
-> -		gotgctl &=3D ~(GOTGCTL_BVALOEN | GOTGCTL_AVALOEN |
-> -			     GOTGCTL_BVALOVAL | GOTGCTL_AVALOVAL);
-> -		dwc2_writel(dwc2, gotgctl, GOTGCTL);
-> -		spin_unlock_irqrestore(&dwc2->lock, flags);
-> -	}
-> -
->  	dwc2_resume_mode(dwc2);
+> +		if (role_changed) {
+> +			/* Clean up the old role before initializing the new one. */
+> +			if (dwc2->suspended_in_device_mode)
+> +				dwc2_hsotg_role_lost(dwc2);
+> +			else
+> +				dwc2_hcd_role_lost(dwc2);
+> +		}
+> +
+>  		if (dwc2->dr_mode =3D=3D USB_DR_MODE_PERIPHERAL)
+>  			ret =3D dwc2_phy_init(dwc2, true);
+>  		else if (dwc2_is_host_mode(dwc2))
 
-[Severity: High]
-Can re-enabling STM32 detection in __dwc2_lowlevel_hw_enable() trigger
-premature interrupts and race with dwc2_resume()?
+[Severity: Medium]
+Can a hardware mode change between the three live GINTSTS.CURMODE reads in
+dwc2_resume() leave role cleanup, core init, and gadget resume out of sync?
 
-Previously dwc2_resume() enabled usb33d and cleared the GOTGCTL overrides
-only after acquiring dwc2->role_sw_lock and calling disable_irq(dwc2->irq).
-Now __dwc2_lowlevel_hw_enable() clears the overrides before either of those
-and before dwc2_resume_mode() clears the suspend-forced mode in GUSBCFG:
+In OTG mode without role_sw, a physical ID pin transition or legacy PHY
+settling during dwc2_uphy_set_suspend() or the sleeping recovery steps can
+flip GINTSTS.CURMODE between the check for role_changed, the
+dwc2_is_host_mode() check, and the final dwc2_is_device_mode() check after
+enable_irq().  Both dwc2_core_init() and dwc2_hsotg_core_init_disconnected()
+write 0xffffffff to GINTSTS, discarding any GINTSTS_CONIDSTSCHNG event from
+that window.
 
-CPU0 (dwc2_resume)                CPU1 (hardirq / wq_otg)
-__dwc2_lowlevel_hw_enable()
-  dwc2_stm32_hw_activate_id_vb_detection()
-    clear GOTGCTL overrides
-                                  dwc2_handle_common_intr()
-                                    dwc2_handle_conn_id_status_change_intr()
-                                      queue_work(wq_otg, &wf_otg)
-guard(mutex)(&role_sw_lock)
-disable_irq(dwc2->irq)
-dwc2_resume_mode()                dwc2_conn_id_status_change()
-  ...                               dwc2_core_init()  <-- races with resume
-
-When registers are retained across suspend (such as STM32MP15 Stop mode),
-wq_otg is not WQ_FREEZABLE, so disable_irq() does not stop an already
-queued dwc2_conn_id_status_change() from running concurrently with
-dwc2_resume() recovery.  In the same IRQ-enabled window,
-GINTSTS_SESSREQINT or GINTSTS_OTGINT can also run against the stale forced
-mode in GUSBCFG (driving HPRT0_PWR and dwc2_hcd_connect(), or changing
-lx_state and disconnecting the gadget before dwc2_hsotg_resume()).
-
-On st,stm32mp15-fsotg with usb-role-switch, clearing GOTGCTL overrides
-outside role_sw_lock also races with dwc2_drd_role_sw_set().
+For example, if the mode flips from device to host between the
+dwc2_is_host_mode() check and the dwc2_is_device_mode() check after
+enable_irq(), dwc2_core_init() runs without setting GAHBCFG_GLBL_INTR_EN
+and dwc2_hsotg_resume() is skipped, leaving global interrupts permanently
+disabled.  A flip between the first and second reads can likewise skip
+dwc2_hcd_role_lost() or dwc2_hsotg_role_lost(), leaving VBUS enabled in
+device mode or stale gadget state in host mode.  Sampling the mode once
+after dwc2_uphy_set_suspend() and reusing it across all three branches
+would keep them consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dwc2-low-p=
-ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D13
+ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D11
