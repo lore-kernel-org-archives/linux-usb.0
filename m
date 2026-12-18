@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797591933;
-	b=pdNcDZ6fQX8dRB7tnLfqRJjXMgiZ1L5IgZ3+d+VgtPYrbohRQWO2nyPDthlEgWLG9ui3
-	 9L5x/8PetxsAcruLKlx95DvPmzNKQB3ET6cH6HmksFtvidnLvLAz8+ySrftNZIQ1DxaSZ
-	 0v9EwjLJJZ5dWkga0fiv6ZLQWpMFju2HjpEYoruN5p9hUiXJ9RkHwgQ4sra/Ag8g0YEv0
-	 BXc/vT+LLLUuO8XmYwgbVybEDYCm/2x0ovkH1lsgBzxltdVD0VpHovcdTBSAMricYhyxI
-	 NfTPxEFKxENjBoJtZYkft+yhwQT1p90c/qRmS60uddpG5+QuuAGdHHNbqAuRnjNT+zA==
+	b=ER6M/vcf+FwIhIZSCfWtyGr+evhkjzJLDexAHMLrbHV7j9Ou5WVz/qo49mwN6u4h4veo
+	 JTJp6kqxLbY317a5PZh4JMVT0sYoY5/m33DbT6RP1qWEtrQIH3Xt7GB0sJh+WwlOslhcQ
+	 s2mhaXjyIpESLGVwfg1ET55DWmRAWoS0q2/KxezUM5nArrtGro7dEsErzWyiIHMQPkmL8
+	 NC9ELRrQljSfFbU+ItEAxV13JZrs6D6/l8BI5MKfYXLia4CTtYibrLcWyQx2D5oKuLd2B
+	 s+DKJhYzcg6eWoRwB1BnmSzfAAP9jWqKDkyGNxjzfb4qDxEcuIFWmCWI+wfx8wDrYYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797591933;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -26,76 +26,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZAGdGp3Si7iqeS4tGGUhv7Mu88Hr03KchgXFJOdWBlM=;
-	b=m2xxwWnJEW1G/wH3gzHux27SM1F6ZLgtkJfmBY8Q9QwaafVtgI0haczSJdrreEfrANQz
-	 bt9gbqSaPiRTNVBkyclErjmbd45tXh6FdB+L9reGUeLfmG3elSrtIIHCuKNtDDhw+DDBL
-	 71xCZO8V4Us+hOPDaQ2V9CeGa+8AWAFTcJxHlfSYd2OmbgyRsx5wvjUWj/0LplbV/J7AE
-	 kYzmdWHoT0t2sK98XQ9MdpvcDUIJM86TtgUtlFsF4lIZMBr0Urvw3RGoCjEJgoA7UWJxF
-	 K8thr0UwN2shLOOy5d0iohTnTuWjn0nLtrWZOm6llrlDK1XIdbQY5Gn2VJaM/ALpOGw==
+	bh=//jUU37fgkkugV6FMJeXu9XhN7bd0GhWleGm3OzC9cw=;
+	b=a3Q97fFXVrxMcdmJxU3F7JZwkvU7W/LnC1T+A+YqelydCUVTaQKNBoVek1HfcllzRouk
+	 93xFglCcMECg1KFTXao4vDvqH7eBnFQGdxGHsXcu57f5Vw7J0V9ttWt7DR1NDxsEvLnt7
+	 aT3ne2TgnMQqjqgX/oxBU59BXjuYfFuZNlB7QkASmBG+vid4TXfWJxr1UnbNQb1kivJZf
+	 zy/9cXX5gq1KxE3XuPqjQiO8mXm0N/5c8DQfzLA5IvMuVz7+iN5DJOd4DJw/CGE9EmjtS
+	 hcHhAHGd+HmTGQKr6xx7VvwZJ8efaL7gv45rxcSey7mZnecTirrSggcbc3rRK+/j8GA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=VSeWTgRb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.49
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010049.outbound.protection.outlook.com [52.101.69.49])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FuIYOXh7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.7
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010007.outbound.protection.outlook.com [52.101.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AA4606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148E4606A332;
 	Fri, 18 Dec 2026 11:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AA4606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148E4606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=VSeWTgRb
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FuIYOXh7
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OqRfuc10kP59T+4ktokJE1g9Q/1WmEa3RV7VJxKV5pquOY74DTUeJOevZb4XakAI15frb42FdAklRwO/ZfPt3qyHIbgzWsrnYlRL41QfFQj3yCvg1GgsoHKG/EcQsBERfpMSk7jSXZoaYj8iu45hqgo1EL+PUwiVe6XuafAvYTAoK/7tRfRPgqLFwlNTdXb5wbzpvQ+k6ARr+uvDhF03CF5VC7WklZI/IFW5bgZS0AhkLq8aJ/Tu3B4L4ckOlbQ5HXUhuHOz9XFLWbbpjduefAj1C5oCj7zHs3+cVAsM9glQQauGbNLBjwir8tpMgoGwQ6Dhu9OqSJuvuJhMEdEF9g==
+ b=nvTgM+XOBqpfIj/UqFWbCMordAlmGtfhgLysT8gEquMdu5+kH/uMYTvbd0eLx1VUIwIjPxcxvL2DhpNDdwjXFS53irxp3o5v7IOyalL70E5oQipqT9E5WIpPLjZFX0MxpMT+yQfzTZDNTcM0g3Cgabg4/w13XGy1Oc710W0g9HDlAplxbjYeTxPnaZDOKDTyMrwP/3uMmrPsmAvnl7KUc/3W1AQuCrDihbw+CLKS5P8omMqzFeCdCjb9WxidSWnk3i+ReirqD51mrrzGa4VYqVCQQIzray9wmg2ZvNrkZfKZDk51L+S06cG9iw+rK3xvDIuOb71peYBNp2tifHG2Cg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZAGdGp3Si7iqeS4tGGUhv7Mu88Hr03KchgXFJOdWBlM=;
- b=XQo7R/68u6ET8LH06Amn1Grf/+QRYBA2wleQfv17VZ3zCxORfj10koOrMbhhNEZ5MLYJMaIeaE7GdT4sV/Nv6D7+17oylaiRDURI3nXCinAsg47qY136HudP1x7QKGShm7VIdB37y16Sp1V8jnEzOo429EfaHPf78R53dtY3T53RPuIxIWScO1Ha+KLLYsCPxKWJ3QAegAf0ee+3fvTmXtRwIDaNClb24TMoyXEK+XQ3juLlVsxTmd+ZVZ0RGnNwHEdiTSXtZfvzT1m0FVG5ci7K3tsAyHBaZDerlb2BRSXzc+jN+qmMQFDt6mmwxn7clGSRl3l3HSanSX+hgw11+Q==
+ bh=//jUU37fgkkugV6FMJeXu9XhN7bd0GhWleGm3OzC9cw=;
+ b=wfHzxl17bjfJW3RJb4go4xaJnyEv+gjQkVoNPpj+5TgJ1CGwWDWeLuoJhntMgbIE+qPA1Yn1pdh0MRHdXYVUs5QMvOVHYxp0E78CSRzKqnCvZdM0UCD7Vjj8nD11Sg1xWKbxAUhCsClV/UqqxnxR9DqDSUnaedoTiSqkbs2ThsIfTHTa1t3ZcIvfgmNdoNVVZ0QZk2htDQAiQ3aogiKmaeoXuOILB3iZNE6nCTMdg0LXQb49u0wpH8wHHEIDu1iiCykSndfrS5MSeCZsVFc87I4Q5WHibejKazWG8VNQXculSX/OeCEN1L8qM1+K+Ifzvco1b92FsCdRarUPssL9SA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZAGdGp3Si7iqeS4tGGUhv7Mu88Hr03KchgXFJOdWBlM=;
- b=VSeWTgRb5Ucps7HEGHsifJYyE8rGRRhcJJhV6NIR8vTN6ap17rDlp3RK9F0OtxUKw5tabkMYfcZat6oUpXTGLXs6+TKcYYDUaf8B4HQAHBQX3etcJdE9mlrGWHSAx/5qf7+KPMMaOfaoVLTMPys1x0JSN4W0Hqbho8DCpOet39EmYVojqjsqyi8nxzGc+veMyyyp87hoJsl6bLTdYQ5Cm/Cd+nGz8r0LZlTPAtqgxxghPcn4ocbaUzmqJv/i+Jj0t8oOtXuLjsinpuBmKAcEr+FezCfxXOaMOeJ31fSNLqHhKYbkXKE6t2/TS345NYicIz0bRtS5eGuduhOQ+wZTmw==
-Received: from AM9P192CA0019.EURP192.PROD.OUTLOOK.COM (2603:10a6:20b:21d::24)
- by AS4PR10MB6038.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:575::13) with
+ bh=//jUU37fgkkugV6FMJeXu9XhN7bd0GhWleGm3OzC9cw=;
+ b=FuIYOXh7N6TsC9OrNxooKJX5/4pghAG3t0n4kWz+dtoiyod2EO5Cz+L9lPF7h0dNz+SjsMooRHBnBYhd3q2bR08SB62up3aZmCRNwbHGus1JQAo34MSK82xzDQmeMUsiCP/ge6DlJh6ZnZAWdEQniTM7Da13F427CfPHjyPxsGHTYmn3kaHZm+woIAC6X8YX85UUqY84n2f46bIV/YvxzxG3ANVZPVlF82UgB9DRwB2KL4hSi23rGvNmbzRZff8b6L095g+Kf0Y6m6cKK6BX+ka6P8Z6616CSynBXPbn8ZJrRTH1ikVvSd9n9mlZQdjy7ZqKpN0hplwh5c9TwLnteQ==
+Received: from AM8P251CA0013.EURP251.PROD.OUTLOOK.COM (2603:10a6:20b:21b::18)
+ by GV1PR10MB5986.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:5d::9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Fri, 18 Dec
- 2026 11:05:25 +0000
-Received: from DB1PEPF000509F6.eurprd02.prod.outlook.com
- (2603:10a6:20b:21d:cafe::54) by AM9P192CA0019.outlook.office365.com
- (2603:10a6:20b:21d::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 11:05:23 +0000
+Received: from AMS1EPF00000090.eurprd05.prod.outlook.com
+ (2603:10a6:20b:21b:cafe::2c) by AM8P251CA0013.outlook.office365.com
+ (2603:10a6:20b:21b::18) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 11:05:25 +0000
+ 18 Dec 2026 11:05:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DB1PEPF000509F6.mail.protection.outlook.com (10.167.242.152) with Microsoft
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ AMS1EPF00000090.mail.protection.outlook.com (10.167.242.87) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 11:05:25 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 11:05:23 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 12:06:49 +0100
+ 2026 12:06:58 +0100
 Received: from localhost (10.48.86.251) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 12:05:24 +0100
+ 2026 12:05:22 +0100
 From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Fri, 18 Dec 2026 12:05:18 +0100
-Subject: [PATCH v9 03/14] usb: dwc2: hcd: fix possible successive vbus
- supply enables
+Subject: [PATCH v9 00/14] usb: dwc2: fix low power issues found on stm32mp1
+Date: Fri, 18 Dec 2026 12:05:15 +0100
+Message-ID: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -107,9 +107,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-dwc2-low-power-fixes-stm32-v9-3-3569e5ea52a0@foss.st.com>
-References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
-In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
+X-B4-Tracking: v=1; b=H4sIAGwTJWsC/4XS0U7DIBQG4FdZuJblAOUUvPI9jBdQDq7GrUupr
+ Wbpu0tnzBq74OUJ8P0/gQtL1LeU2OPuwnoa29R2pzzYhx1rDu70SrwNeWYSJAqAmoepkfy9m/i
+ 5m6jnsf2kxNNwVJJDI0gTGi+1ZBk493RdzuefX37m9OHfqBkWcdlxaNPQ9V/X9FEs+36DTCloF
+ By49gpUiDVKwqfYpbRPw77pjmyJGuUKE6qI5eK8tga1q6LwqLaYumECsIipjKEJ0gFZ7/ydZtU
+ K+6dZlTEwzjQWM2hpi+k1VnycUS9YFLYmIFQotxiuMKmLGGYs6BCV8laRi1usvmGy/G3GOmMx5
+ E7gtNVwBzNrzBYxszQz0blKEED8c815nr8B3mfnmfMCAAA=
+X-Change-ID: 20261007-dwc2-low-power-fixes-stm32-0c1e5e68b252
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
 	<gregkh@linuxfoundation.org>, Douglas Anderson <dianders@chromium.org>,
 	Stefan Wahren <wahrenst@gmx.net>, Artur Petrosyan
@@ -123,293 +127,169 @@ X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F6:EE_|AS4PR10MB6038:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3c28e0d1-fd01-4ecc-74ff-08df5cf6d18e
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000090:EE_|GV1PR10MB5986:EE_
+X-MS-Office365-Filtering-Correlation-Id: 366eb205-ab6f-4c6a-b598-08df5cf6d036
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|7416014|376014|18002099003|22082099003|261021121427099003|10067099003|261022105027099003|261102123227099003|56012099006|261028144727099003|261026140227099003|261022075727099003|261021123027099003|261026121527099003|5023799004|11063799006|13003099007|261009223027099003;
+	BCL:0;ARA:13230040|23010399003|7416014|376014|36860700016|82310400026|1800799024|6133799003|18002099003|10067099003|3023799007|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261022105027099003|261022075727099003|261102124527099003|261102123227099003|261021121427099003|261009223027099003|11063799006|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	v4IwPeaYXTMTZv3ius850Cfs1Bq27r+oYFXCYw9/tsHWvhn8DicSqOjR2el2wfk0fwfbrGV12HodQ/DdXOZO/zUQl2kDEzb8ZyAXFS9nCvys15qv1IaDshBa0i/2ZIkWWipxPZfgOn3fyu9H9ExeU8xpJSuFofesqAHCunt5i9C0PfgWkxXPe6ALAyL+sOyS1GRaJPxJV6f5mOWqaAwUI7kWEe+IgwpCJfSmV7wFxN61RFm8DiK8dTxj20EcbiclhGdODa4hMBC6I70g5CzMn0naG+fbvSqBXvUxCzDzJKMUKmWWyuqIiCI4nn1IlZL8CAbhRzTal7QTwlWUGwFCUIzzbRVfWXYZJR9/9Bsa4PZCoJ44KjPrb4Kl4XtyPbhvJwX2xpJU8OFabZUj0DB8tI+hPvmLvcf+AMmU8qFsAx9ng7Z0Br13c3ZUhgu6GnB5ZpTjn/vOfndmBJeK7pONWyWeT+GwLcCB07Q5pxGYzzJmELPLXnbO6bUpkJLl/q+9BtDPCOMauL0VnCgC9fRvc22piX7NCFiG3/PBURYNMyxvUN6TGoMIZriK7vAaxc9J+mFCHZG88rgd8Lwr3RxINlTyVsSDLDK1ZfrrK6FTRPR7fhMAV2a5AExFykgeTTHMVyKuwvcn8Sk5PWfUex7DYA==
+	v/8u6EsXLXym5j/AhaG1uX4byxfFjQKc/kBpXqOs5HDN65dWljkqGWFEy9R8MAol1wNRLhxyd/UsHAXWgqjQJdl7oB85kGdEX7WQK0ibddF4sPG2SDc1fZHZe0eU09dLPbR3EhQwfLerjiobTb3fJZGPAMGdKOxVXM19Fk19weffEZllFRXnOEwtfvu4yS1QeQY9xLS4NNHCmSejAi18x2Kp6x7CoAnoV1GTcdZaH1AdGxickxBN52iaPjvFoOBu5Oqx6bkgA6MAP1abmeidvExQCbncqULGWhdOLixzlNf60XN1VqGM7rAvlANu5qlsqW3PHyf7Nrc6upab1QhaL1lxAU+bO9r8wfWRNpJPqB9cl2oOtRBc71AdXCXqqYmUE35lg/N4avSNut+tbBTuU7uR1YXpsSIeJTo/36ayNfjct+Hx6vETWuIuZhz/qwgpdFQIQZTDHHE4FVIsdeNjhJ4i1ZFaZq4tLbdFpQeTyY/57rDJMX5DmgzDEl5U3sWJ6Bqt82a99OHnKXfXe8brk+O4tEzkrhTeWJY3iow67rjYtANFSHlf1iAAWgFrnTQVx+Wu5m0zgnIT5ewRbQnH6AdO8XE9eTPffCgOptOzt6rS15wXkjV1W1uUy5PaKN7DREyCjEk3Fq1EwSlIqo6cAg==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(7416014)(376014)(18002099003)(22082099003)(261021121427099003)(10067099003)(261022105027099003)(261102123227099003)(56012099006)(261028144727099003)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(5023799004)(11063799006)(13003099007)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(36860700016)(82310400026)(1800799024)(6133799003)(18002099003)(10067099003)(3023799007)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102124527099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	vo6kJddYZw3IDgW6DkQ/dIr5fSeEfS2uHsCXmER7FuZ0k0FoM65tF8JQ3f0vu0RFpXO8NORn5ziPsTo825qZBBIvd32gni53mG5gQ0o2wguHey2v2wyVFDZMXIgfZhRMPuDnXDR6sW/2unGUBj4sndi/aOumuR0WE7+581yX+cnlA/L6jocuOaD9fX6sIX/OE59hvvRGVh2wMe3TTW2Lhf6yoeipMtee5bF90+tZ+X8dwXJpll+1Yku4UdyZXcoweNHvZNQDxGSxfwkP75Cz4HDnsjP4gSQ1nl/WlFl8gETHI3p39KQxDRQg9iIXHop/KIr5HuQrusbQ79sZ9YsHMJufa6mLluH8Mdf/RYtpKeYI821k83C1p/5LbuEGCsqUAYVT00jTzRAmn6AHa1dWESVW1omVgmL8eci7IpJD3BncbuJDVBopwLxI79SbZYoE
+	y+wLEyN/05WbWCdmmzoPl92+8dHnCngLA+YShuOQCoZMyFyN5ysw8O3FNGQukVChbr5YOlTGdnbrBQ31HliRQKtOhRPNKKROFrwCXpQqR1Hx/HipKJaXeuGPRNS7J2F4QLO1MNVA2n879Pe3suodswjYONrzEEKF04A63SYbBVm/7SAX+Z7F8SznAxR1DBfrqhCIbDAA24cbTN0QFRtEUReM7r6C85ysIJsBBi/qFHb6RYKui9MFl/5V/Ao0vP4IiKKP0CYQL8p4Cuo/DxunQNrTzuSFxlN4N0wf6qJMj/BJzjZevvCET04UD7qLhlL0nRLSFTZPiZ4oeiZw79zKI+niLInMWcl9i2SdMVsirt9t1wLHCCsDMfyYeUVgGUI375AO+C/LndTNG4qXp8A4+SuPO3+OVrBdEfRIPsYxnAAE9PJf1F3AXq+s/hlQYZFK
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:05:25.6144
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:05:23.3964
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3c28e0d1-fd01-4ecc-74ff-08df5cf6d18e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 366eb205-ab6f-4c6a-b598-08df5cf6d036
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509F6.eurprd02.prod.outlook.com
+	AMS1EPF00000090.eurprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB6038
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB5986
 
-Relying on HPRT0_PWR value to call dwc2_vbus_supply_init() shows some
-corner case resulting in vbus enable count to increase.
-As consequence, dwc2_vbus_supply_exit call done when clearing
-PWR bit won't disable vbus (for example upon suspend request).
+This series addresses several hang, bad_irq or re-initialisation issues
+found on stm32mp1 when going to system low power (stop mode):
+- Most issues can be reproduced on stm32mp13 DK, stm32mp15 DK and EVAL
+  boards.
+- Issues related to the stm32 dedicated ID/VBUS detection logic and to
+  an external VBUS regulator are visible on the stm32mp15 EVAL board.
 
-Address two case that has been seen:
-- In _dwc2_hcd_start(), external VBUS supply may have already been enabled,
-  before entering dwc2_hcd_reinit (e.g. the controller is in host mode,
-  without any device plugged).
-- Upon resume from low power in case registers have been lost. In clock
-  gating mode PM suspend flow doesn't disable vbus while in host mode:
-  - dwc2_port_suspend() enters clock gating (it sets lx_state to DWC2_L2)
-  - _dwc2_hcd_suspend() nothing more to do as already in L2.
-  - _dwc2_hcd_resume() - checks HPRT0_CONNSTS. If it's not set (register
-    loss) it sets HPRT0_PWR and call dwc2_vbus_supply_init().
+Several patches have been added along the revisions to address Sashiko
+review findings, as requested by Thinh. Some of these issues pre-exist
+this series and are fixed in dedicated patches.
 
-Track VBUS enable state with a mutex-protected flag to keep regulator
-calls balanced. Hold the mutex across HPRT0_PWR updates and the related
-VBUS supply calls, so they can't race and leave HPRT0_PWR and VBUS out of
-sync. Retain the HPRT0_PWR checks on hub POWER and RESET requests
-to avoid introducing VBUS enables racing with role changes.
-
-Fixes: cd7cd0e6cedf ("usb: dwc2: fix unbalanced use of external vbus-supply")
-Cc: stable@vger.kernel.org
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 ---
 Changes in v9:
-- Hold vbus_supply_lock across HPRT0_PWR updates and VBUS supply calls,
-  addressing Sashiko's HPRT0_PWR/VBUS desync finding.
-  https://sashiko.dev/#/patchset/20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com?part=5
+- Reorder the patches.
+- Squash the three role-switch override restore fixes into a single
+  patch: restore overrides through a helper shared with probe instead
+  of a force parameter, serialize role restoration with role-switch
+  updates, and initialize overrides before registering the role switch.
+- Add a patch to keep legacy USB PHY suspend calls balanced.
+- Hold the role-switch mutex across resume mode restoration and register
+  loss recovery, addressing Sashiko findings on concurrent role switches.
+- Clear stale low-power state as soon as register loss is detected, and
+  keep the gadget disconnected on driverless recovery.
+- Drain EP0 and reset the lost endpoint state on role change cleanup.
+- Restore the peripheral mode from dwc2_lowlevel_hw_enable(), so
+  dwc2_resume() restores it in all modes.
+- Keep disabling low-level resources when STM32 ID/VBUS detection
+  disable fails.
+- Link to v8: https://patch.msgid.link/20261209-dwc2-low-power-fixes-stm32-v8-0-d8faa41e00f2@foss.st.com
 
 Changes in v8:
-- Retain HPRT0_PWR guards on hub POWER and RESET enables to avoid adding
-  a VBUS re-enable race with role-change work, as reported by Sashiko.
+- Add two patches: preserve retained hibernation/partial power-down state
+  on resume, and restore role-switch overrides even when session status
+  already matches.
+- Harden PM-domain recovery error handling and avoid sleeping under the
+  gadget spinlock.
+- Move recovery interrupt enables under the lock and clear stale gadget
+  state before disconnect callbacks.
+- Track lost endpoint state for deferred disable after a role change.
+- Protect resume override updates with the spinlock.
+- Enable STM32 detection before restoring role-switch overrides.
+- Retain the HPRT0 power guards to avoid introducing a VBUS race.
+- Update the STM32MP1 interrupt-storm Fixes tags.
+- Link to v7: https://patch.msgid.link/20261207-dwc2-low-power-fixes-stm32-v7-0-fd6360a5950f@foss.st.com
+
+Changes in v7:
+- Reorder independent pre-existing fixes before the PM domain recovery
+  patch to ease review and backporting.
+- Return to v5-style register-loss reinitialization instead of platform
+  register backup/restore; keep normal low-power restore paths unchanged.
+- Resume the host PHY and disconnect pending URBs before HCD
+  reinitialization; clear stale state before enabling interrupts.
+- Squash stale-state cleanup into the PM domain recovery fix.
+- Drop redundant global interrupt disables after register loss.
+- Factor dwc2_resume_mode() in the peripheral-mode restore patch.
+- Avoid device FIFO register access in host mode in a new patch.
+- Clean up endpoints in software during gadget role-loss recovery.
+- Restore role-switch overrides for USB_ROLE_NONE in a new patch.
+- Link to v6: https://patch.msgid.link/20261125-dwc2-low-power-fixes-stm32-v6-0-d5df33b93eaf@foss.st.com
+
+Changes in v6:
+- Instead of reworking the PM off recovery, rather add registers backup
+  when in clock gating mode, and rely on already bakc'ed up registers
+  upon recovery, as discussed with Stefan.
+- Split PM off recovery fix into several patchs to ease the review.
+- Address Sashiko findings seen in v5.
+- Link to v5: https://patch.msgid.link/20261117-dwc2-low-power-fixes-stm32-v5-0-0f197e0e6362@foss.st.com
+
+Changes in v5:
+- Address Sashiko comments on first and last patch
+- Added one separate patch as last issue raised by Sashiko appears in
+  current patchset but pre-exists.
+- Link to v4: https://patch.msgid.link/20261113-dwc2-low-power-fixes-stm32-v4-0-08a8c962a09e@foss.st.com
 
 Changes in v4:
-- drop previous vbus_was_off boolean. Introduce vbus_supply_enabled flag
-  instead and vbus_supply_lock.
-- remove checks on pwr when possible as now replaced by this flag to keep
-  balanced calls.
+- Address Sashiko feedback on register-loss recovery: add
+  dwc2_hcd_restore() to reinitialize the host and clear stale state;
+  disconnect the gadget and clear stale endpoint and low-power state.
+- Fix the HCD resume race by holding hsotg->lock with interrupts disabled
+  across global interrupt enable and dwc2_hcd_reinit().
+- Rework VBUS handling: track the regulator enable reference with
+  vbus_supply_enabled and a mutex, keep external VBUS enabled across
+  system suspend, and drop dwc2_vbus_supply_restore().
+- Track STM32 ID/VBUS detection enablement with
+  stm32_id_vb_detection_enabled.
+- Link to v3: https://patch.msgid.link/20261106-dwc2-low-power-fixes-stm32-v3-0-68d2a0e9bab6@foss.st.com
+
+Changes in v3:
+- Update since Sashiko comments
+- Add a paramter (need_restore) to gadget resume function based on
+  canary detection to avoir possible race on lx_state as raised by
+  Sashiko
+- Add a dwc2_vbus_supply_restore() to check regulator enable state
+  during hcd resume, to enforce it gets restored along with PWR bit
+  if it has been turned off earlier.
+- Introduced a new patch for a possible race in hcd resume, with
+  HCD_FLAG_HW_ACCESSIBLE not being set, but host interrupts are active.
+- Refactor stm32 vb/id detection, to rool back in case of regulator
+  disable fails.
+- Link to v2: https://patch.msgid.link/20261013-dwc2-low-power-fixes-stm32-v2-0-79865a4f1b63@foss.st.com
 
 Changes in v2:
-- Add a vbus_was_off boolean to check explicitly an off-on transition
-  on port power, to enable vbus supply, instead of relying an XOR check
-  that would be symmetric, e.g. wrongly enable it in case it gets switched
-  off (1 to 0) as reported by Sashiko.
+- Several fixes or commit messages updates since Sashiko review (see
+  changelog in each patch).
+- Add Thinh instead of Minas to the recipients
+- Link to v1: https://patch.msgid.link/20261008-dwc2-low-power-fixes-stm32-v1-0-5b303df762e6@foss.st.com
+
 ---
- drivers/usb/dwc2/core.h     |  7 +++++
- drivers/usb/dwc2/hcd.c      | 74 +++++++++++++++++++++++++++++++--------------
- drivers/usb/dwc2/platform.c |  1 +
- 3 files changed, 59 insertions(+), 23 deletions(-)
+Fabrice Gasnier (14):
+      usb: dwc2: avoid device FIFO access in host mode
+      usb: dwc2: hcd: don't disable external vbus in system suspend
+      usb: dwc2: hcd: fix possible successive vbus supply enables
+      usb: dwc2: fix a possible interrupt storm in hcd resume
+      usb: dwc2: fix a possible interrupt storm on stm32mp1
+      usb: dwc2: drd: fix role and overrides restore on resume
+      usb: dwc2: keep TOUTCAL canary valid after PHY init
+      usb: dwc2: fix resume with retained internal power-down
+      usb: dwc2: keep legacy USB PHY suspend calls balanced
+      usb: dwc2: fix recovery after PM domain off
+      usb: dwc2: clean up old role on mode change during suspend
+      usb: dwc2: restore peripheral mode on low-level enable
+      usb: dwc2: platform: fix stm32mp15 detection logic power management
+      usb: dwc2: drop redundant ll_hw_enabled checks in suspend/resume
 
-diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
-index 1495bc75447d..4efe67148871 100644
---- a/drivers/usb/dwc2/core.h
-+++ b/drivers/usb/dwc2/core.h
-@@ -10,6 +10,7 @@
- 
- #include <linux/acpi.h>
- #include <linux/device-id/pci.h>
-+#include <linux/mutex.h>
- #include <linux/phy/phy.h>
- #include <linux/regulator/consumer.h>
- #include <linux/usb/gadget.h>
-@@ -894,6 +895,10 @@ struct dwc2_hregs_backup {
-  *                      removed once all SoCs support usb transceiver.
-  * @supplies:           Definition of USB power supplies
-  * @vbus_supply:        Regulator supplying vbus.
-+ * @vbus_supply_lock:	Serializes HPRT0_PWR updates with vbus_supply state
-+ *			and regulator operations.
-+ * @vbus_supply_enabled: True if this driver holds an enable reference to
-+ *			vbus_supply.
-  * @usb33d:		Optional 3.3v regulator used on some stm32 devices to
-  *			supply ID and VBUS detection hardware.
-  * @lock:		Spinlock that protects all the driver data structures
-@@ -1087,6 +1092,8 @@ struct dwc2_hsotg {
- 	struct dwc2_hsotg_plat *plat;
- 	struct regulator_bulk_data supplies[DWC2_NUM_SUPPLIES];
- 	struct regulator *vbus_supply;
-+	struct mutex vbus_supply_lock;
-+	bool vbus_supply_enabled;
- 	struct regulator *usb33d;
- 
- 	spinlock_t lock;
-diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index e01011c17275..9c30f1462083 100644
---- a/drivers/usb/dwc2/hcd.c
-+++ b/drivers/usb/dwc2/hcd.c
-@@ -131,20 +131,38 @@ static void dwc2_gusbcfg_init(struct dwc2_hsotg *hsotg)
- 	dwc2_writel(hsotg, usbcfg, GUSBCFG);
- }
- 
-+/* Caller must hold vbus_supply_lock, also across the related HPRT0_PWR update. */
- static int dwc2_vbus_supply_init(struct dwc2_hsotg *hsotg)
- {
--	if (hsotg->vbus_supply)
--		return regulator_enable(hsotg->vbus_supply);
-+	int ret;
- 
--	return 0;
-+	lockdep_assert_held(&hsotg->vbus_supply_lock);
-+
-+	if (!hsotg->vbus_supply || hsotg->vbus_supply_enabled)
-+		return 0;
-+
-+	ret = regulator_enable(hsotg->vbus_supply);
-+	if (!ret)
-+		hsotg->vbus_supply_enabled = true;
-+
-+	return ret;
- }
- 
-+/* Caller must hold vbus_supply_lock, also across the related HPRT0_PWR update. */
- static int dwc2_vbus_supply_exit(struct dwc2_hsotg *hsotg)
- {
--	if (hsotg->vbus_supply)
--		return regulator_disable(hsotg->vbus_supply);
-+	int ret;
- 
--	return 0;
-+	lockdep_assert_held(&hsotg->vbus_supply_lock);
-+
-+	if (!hsotg->vbus_supply || !hsotg->vbus_supply_enabled)
-+		return 0;
-+
-+	ret = regulator_disable(hsotg->vbus_supply);
-+	if (!ret)
-+		hsotg->vbus_supply_enabled = false;
-+
-+	return ret;
- }
- 
- /**
-@@ -3166,7 +3184,8 @@ static void dwc2_conn_id_status_change(struct work_struct *work)
- 
- 	/* B-Device connector (Device Mode) */
- 	if (gotgctl & GOTGCTL_CONID_B) {
--		dwc2_vbus_supply_exit(hsotg);
-+		scoped_guard(mutex, &hsotg->vbus_supply_lock)
-+			dwc2_vbus_supply_exit(hsotg);
- 		/* Wait for switch to device mode */
- 		dev_dbg(hsotg->dev, "connId B\n");
- 		if (hsotg->bus_suspended) {
-@@ -3447,12 +3466,12 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
- 		case USB_PORT_FEAT_POWER:
- 			dev_dbg(hsotg->dev,
- 				"ClearPortFeature USB_PORT_FEAT_POWER\n");
--			hprt0 = dwc2_read_hprt0(hsotg);
--			pwr = hprt0 & HPRT0_PWR;
--			hprt0 &= ~HPRT0_PWR;
--			dwc2_writel(hsotg, hprt0, HPRT0);
--			if (pwr)
-+			scoped_guard(mutex, &hsotg->vbus_supply_lock) {
-+				hprt0 = dwc2_read_hprt0(hsotg);
-+				hprt0 &= ~HPRT0_PWR;
-+				dwc2_writel(hsotg, hprt0, HPRT0);
- 				dwc2_vbus_supply_exit(hsotg);
-+			}
- 			break;
- 
- 		case USB_PORT_FEAT_INDICATOR:
-@@ -3655,12 +3674,14 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
- 		case USB_PORT_FEAT_POWER:
- 			dev_dbg(hsotg->dev,
- 				"SetPortFeature - USB_PORT_FEAT_POWER\n");
--			hprt0 = dwc2_read_hprt0(hsotg);
--			pwr = hprt0 & HPRT0_PWR;
--			hprt0 |= HPRT0_PWR;
--			dwc2_writel(hsotg, hprt0, HPRT0);
--			if (!pwr)
--				dwc2_vbus_supply_init(hsotg);
-+			scoped_guard(mutex, &hsotg->vbus_supply_lock) {
-+				hprt0 = dwc2_read_hprt0(hsotg);
-+				pwr = hprt0 & HPRT0_PWR;
-+				hprt0 |= HPRT0_PWR;
-+				dwc2_writel(hsotg, hprt0, HPRT0);
-+				if (!pwr)
-+					dwc2_vbus_supply_init(hsotg);
-+			}
- 			break;
- 
- 		case USB_PORT_FEAT_RESET:
-@@ -3694,6 +3715,7 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
- 			/* ??? Original driver does this */
- 			dwc2_writel(hsotg, 0, PCGCTL);
- 
-+			mutex_lock(&hsotg->vbus_supply_lock);
- 			hprt0 = dwc2_read_hprt0(hsotg);
- 			pwr = hprt0 & HPRT0_PWR;
- 			/* Clear suspend bit if resetting from suspend state */
-@@ -3712,6 +3734,7 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
- 				if (!pwr)
- 					dwc2_vbus_supply_init(hsotg);
- 			}
-+			mutex_unlock(&hsotg->vbus_supply_lock);
- 
- 			/* Clear reset bit in 10ms (FS/LS) or 50ms (HS) */
- 			msleep(50);
-@@ -4269,6 +4292,9 @@ static int _dwc2_hcd_start(struct usb_hcd *hcd)
- 
- 	dev_dbg(hsotg->dev, "DWC OTG HCD START\n");
- 
-+	/* Keep HPRT0_PWR set by dwc2_hcd_reinit() in sync with VBUS. */
-+	guard(mutex)(&hsotg->vbus_supply_lock);
-+
- 	spin_lock_irqsave(&hsotg->lock, flags);
- 	hsotg->lx_state = DWC2_L0;
- 	hcd->state = HC_STATE_RUNNING;
-@@ -4312,7 +4338,6 @@ static void _dwc2_hcd_stop(struct usb_hcd *hcd)
- {
- 	struct dwc2_hsotg *hsotg = dwc2_hcd_to_hsotg(hcd);
- 	unsigned long flags;
--	u32 hprt0;
- 
- 	/* Turn off all host-specific interrupts */
- 	dwc2_disable_host_interrupts(hsotg);
-@@ -4320,8 +4345,10 @@ static void _dwc2_hcd_stop(struct usb_hcd *hcd)
- 	/* Wait for interrupt processing to finish */
- 	synchronize_irq(hcd->irq);
- 
-+	/* Keep HPRT0_PWR cleared by dwc2_hcd_stop() in sync with VBUS. */
-+	guard(mutex)(&hsotg->vbus_supply_lock);
-+
- 	spin_lock_irqsave(&hsotg->lock, flags);
--	hprt0 = dwc2_read_hprt0(hsotg);
- 	/* Ensure hcd is disconnected */
- 	dwc2_hcd_disconnect(hsotg, true);
- 	dwc2_hcd_stop(hsotg);
-@@ -4330,9 +4357,7 @@ static void _dwc2_hcd_stop(struct usb_hcd *hcd)
- 	clear_bit(HCD_FLAG_HW_ACCESSIBLE, &hcd->flags);
- 	spin_unlock_irqrestore(&hsotg->lock, flags);
- 
--	/* keep balanced supply init/exit by checking HPRT0_PWR */
--	if (hprt0 & HPRT0_PWR)
--		dwc2_vbus_supply_exit(hsotg);
-+	dwc2_vbus_supply_exit(hsotg);
- 
- 	usleep_range(1000, 3000);
- }
-@@ -4422,6 +4447,9 @@ static int _dwc2_hcd_resume(struct usb_hcd *hcd)
- 	u32 hprt0;
- 	int ret = 0;
- 
-+	/* Keep the HPRT0_PWR update below in sync with VBUS. */
-+	guard(mutex)(&hsotg->vbus_supply_lock);
-+
- 	spin_lock_irqsave(&hsotg->lock, flags);
- 
- 	if (dwc2_is_device_mode(hsotg))
-diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
-index 3df9b198d1b2..1476dcdf259d 100644
---- a/drivers/usb/dwc2/platform.c
-+++ b/drivers/usb/dwc2/platform.c
-@@ -471,6 +471,7 @@ static int dwc2_driver_probe(struct platform_device *dev)
- 		return retval;
- 
- 	spin_lock_init(&hsotg->lock);
-+	mutex_init(&hsotg->vbus_supply_lock);
- 
- 	hsotg->vbus_supply = devm_regulator_get_optional(hsotg->dev, "vbus");
- 	if (IS_ERR(hsotg->vbus_supply)) {
+ drivers/usb/dwc2/core.c      |  33 +++++
+ drivers/usb/dwc2/core.h      |  35 ++++-
+ drivers/usb/dwc2/core_intr.c |  12 +-
+ drivers/usb/dwc2/drd.c       |  50 ++++---
+ drivers/usb/dwc2/gadget.c    |  85 ++++++++++-
+ drivers/usb/dwc2/hcd.c       | 166 +++++++++++++++++----
+ drivers/usb/dwc2/platform.c  | 341 ++++++++++++++++++++++++++++---------------
+ 7 files changed, 534 insertions(+), 188 deletions(-)
+---
+base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
+change-id: 20261007-dwc2-low-power-fixes-stm32-0c1e5e68b252
 
--- 
-2.43.0
+Best regards,
+--  
+Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
