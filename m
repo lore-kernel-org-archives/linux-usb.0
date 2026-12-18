@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618989;
-	b=0zL3qc5RfH2b1r3Jr5OKPo4A4Loo4ozTGgZCsMnMkql9lCdP+ttl+6WKwwCyzooiIk/A
-	 dcRBAqpP/1tFFxlBdK+UbKSIeK4GSeXXhxiwOyK6qPX6Yl/eg0AvrkbAwWA3cmNMCQTHU
-	 jEiuN+A3YUO8E4zOL9G4+KJ3c+kxCdcvuanGNxnNt+F1hhY13VjvQVrugdazA0vXczzsn
-	 cFfU/5O1PtjntvaPSUEVcjmwVJYuQLskeH4y6YROTNWimg3JhjV2YDxCkj8rD7LxG3vYZ
-	 WNVmVOEccOKrEZpyWwjlEJ2o/FVGBelVOvrGJ+ma4fAtMrZ8p2J/VkOYLs76aJEqjQQ==
+	t=1797619063;
+	b=G+SR6j2JKQOnWwulPTk0N4iV8DJp6LoqerO9ktwuckz79/Lv+K9IihPVJdnD2hUFWZVY
+	 cByhaxWSu9jHpCvttZ5r3ZzaW/iquIYqo6twgiMxdE+CXmNDaKsPf1AHqlhvqFnmcue8A
+	 T0kP//ZRTKMCbqWWCj0ZenMW5lNRQYo5/IicHPqPuauSbDxyT2HmzQw+CRVc5E2D5uERv
+	 Rf8w3ciANfN+R4jo5Zcoeu/K9KuKyKe3lM6GDJe14wZzeTcE68gT3l9psfDOuwpbtyd5m
+	 lH9G9V8t+aV8rLviR/lc2IC9bruiiVFkWLmdekGdVGWQ/RnLemCrhTzQHSGPfznrfwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619063;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LNq6zLONHTT6c6res22b8r6fzkemaBeCQs7+10VSffU=;
-	b=k4IpH3NbA4FWnIBv5sQ768yOfOv3QvrGOrexureWBMts8QuhqQ6o07/1O7nAqWU/XeRa
-	 O8OCE61XV9cvwLkydHnviBdcEHw7i/yonMABB6Ofz9RS+YbIaQnpM/6yi5Qyl+5srwGKb
-	 qQwE1XyVBoRa0w0qAcyFsmzkabM/IYeCYI7zgymH4scAjIsMxHnfQa3kSf6zaXphBwFht
-	 qo4ZQWsNkTJjvc8a3woDJbgQjWGwfeuUKdoAZfubrNC6c6HDGAZT0Xd7sW9H/lbWR6huC
-	 JXqD/cA54JlAMmviSqW/m8GhI/fnQBKSZUjLp2hpQv/CdCqxgmcvS/OMu2ySfEV9X4Q==
+	bh=85WODb7mtXRCx1AftswVAXzN4X39Df2/CHg1jx4G+no=;
+	b=yv+0pdhScmWWm0ZjptEbYUeaWC3JaEp0nL5K85z54udKgIVILx6ioAT3ei0m3CpXyPya
+	 JoSH9xbL/V6qaHM1ZIJ8oSOeYQE5LmnQcbfFU8kVMANOYpVavJz/xPDpH4u2SA535+Smw
+	 z2NMDxe76OIkRsaS39eQb2v5V3B9jLY5WuQMhMbodyYzN0JvuUjAfQxFXy1qplmrILSJV
+	 +bJ++6q0YixJuPbHXzc2jU3naMnBvPj2MNYpc+ZsJME026g7sHCW/c7KCPr8e49VgNJ/K
+	 T3jHlEhzJO/M1rxiSl1pRbnQ0dVq2R9kqKP+xLa8OreaxJ9OMWhvTfD9L28t9Raxl5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goJnjfov;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZi9GMFn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00282606A32D
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 18:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D645606A33B
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 18:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goJnjfov
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F501F000D9;
-	Fri, 18 Dec 2026 18:36:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZi9GMFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6F51F00AE8;
+	Fri, 18 Dec 2026 18:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618988;
-	bh=LNq6zLONHTT6c6res22b8r6fzkemaBeCQs7+10VSffU=;
+	s=k20260515; t=1797619063;
+	bh=85WODb7mtXRCx1AftswVAXzN4X39Df2/CHg1jx4G+no=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=goJnjfovfCirpca/eI2h/RnzAGrWM/GtckgeZpkzmNzOfhcSVnf/miLPLG+QpxKFp
-	 2uAnwqqPsdRQPHno/LWfaawF21CKFX4+xAZ8oumDR8o3GVd/b9L2dA4uUbmAyIq2XV
-	 oibdikP5o19TPJ04MobF427By+Z0ChZWZYakIrK7Y8kPVfkd6+0yg0O1envJoxb2W/
-	 C5fc00OotM4I5sQ/GTq4PEI1F5w8HxsKRExBQZ4yyg8aEJiRFzPtjPx4iEhTKYhuOH
-	 QgUVVaehGfsISEEUuHrlPNBZ5E+OpRqJf0cCF9DX/GAtqFJJ3aCnfP02oMBYMKR6FD
-	 tJjdWFFoH/wfg==
-Message-ID: <sashiko-outbox-278398@kernel.org>
+	b=DZi9GMFnCZhn0kZSVuB9t34nk1U/1LoN9sI8HKtpUipAFJ+eRdylTErnP5gJ/VkdL
+	 h9D9J63jq2ryx90FDAE2Rertknu0DRJk5GRjd45CLg4jhGW2e4eoMPdBpoGq5K4YOt
+	 9Rt9ekzbWDtjZ+Q6GpJwqyQeP4arU9ZguyVaLph+4QG+6mM4hCzHclcwE6Nr7yjFV+
+	 tCko+gK0nr6t5bwdMLNzTjxKvlRcDGPopS4T0RgOdjN1MLwqSdvMol7xSkLWi8vbrD
+	 mEUoj4AYyLl0BZpuv3OLqkB72Yfy+LQfwAvVnwYSMgHMzHgdPsZf/s4388SKaFAw2S
+	 LBlgkXgiTLTJw==
+Message-ID: <sashiko-outbox-278403@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: chipidea: host: Bounce pre-mapped URBs properly
+Subject: Re: [PATCH v5 3/5] usb: dwc2: gadget: mark completed isoc OUT
+ descriptors host busy
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+To: "Vadim Yuzifovich" <vadim@yuzi.co>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
-References: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
+In-Reply-To: <20261218182422.49650-4-vadim@yuzi.co>
+References: <20261218182422.49650-1-vadim@yuzi.co>
+ <20261218182422.49650-4-vadim@yuzi.co>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -59,29 +61,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:36:28 +0000
+Date: Fri, 18 Dec 2026 18:37:42 +0000
 
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->=20
-> With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
-> replacing urb->transfer_buffer with a bounce buffer changes nothing: the
-> transfer still goes to the original buffer, and for IN the untouched
-> bounce buffer is then copied over the received data.
->=20
-> This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-> reports never change.
->=20
-> Check the alignment of transfer_dma for these URBs and drop the flag
-> while the bounce buffer is in place, so the core maps it. transfer_dma
-> and the flag are restored afterwards. Pre-mapped URBs without a CPU
-> address or with an sg table are left alone.
->=20
-> Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: dwc2: missing Fixes tag for commit 729cac693eec
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 7344c3c509269669443c10c3d373cc6a16043fb8
+Author: Vadim Yuzifovich <vadim@yuzi.co>
+
+> usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+>
+> dwc2_gadget_complete_isoc_request_ddma() walks the ring from
+> compl_desc while descriptors read DMA done, and leaves them that way.
+> A descriptor is written again only when a request is queued into it, so
+> after a lap of the ring the loop can reach a descriptor still marked
+> done from the previous lap. Today that happens when the queue has run
+> empty, and the loop stops with "ISOC EP queue empty". Once a request
+> can be queued while the chain is stopped, as the next patch does for a
+> BNA restart, the loop would give that request back with the status of
+> an old packet.
+>
+> Mark an OUT descriptor host busy before its request is given back.
+> Isochronous IN is left as it is.
+>
+> Signed-off-by: Vadim Yuzifovich <vadim@yuzi.co>
+
+[Severity: Low]
+This looks like a bug fix for the single-ring isochronous completion loop
+in dwc2_gadget_complete_isoc_request_ddma().  Should this include:
+
+  Fixes: 729cac693eec ("usb: dwc2: Change ISOC DDMA flow")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-chipidea-p=
-remapped-urb-v2-1-c7b1aff636d2@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182422.4965=
+0-1-vadim@yuzi.co?part=3D3
