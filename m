@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591983;
-	b=MREyI/WEA+ar8jrAfcLOL5aoxq3noMRN3GeWX6B8C9/3H+gSSG3Mr850kSCBjb3h0ybA
-	 Zor8gr18CGs1hubV6l6tBHMm84GZc5vN9lfk2ecJVpuCu5wgFel+iBbshZwzklRtyKyY3
-	 N9NTdVHMaoCaC+yZP8YDWJpZHCTeLLnayDcMf3uu7k0ZdB0cBscTwPZT8dNepExnplZg7
-	 mrjnQTOcSlHZRyKG1vyDuShfb6y6OGCUYRGlpLWT5gZUF1Ho6AezPmkJ8B1HylUi6M/aD
-	 qIpMu7ZZsl4ZdluiectRqPyS2ugGC7272BZR1G2UJOMoLM9KMHaON2cp1MeTxw5xXtw==
+	t=1797592618;
+	b=3sOpQ+FkN8bbquSNbE8FuNTXXljNc6a0eIClmdP0xPZxgeecR0i7jf+JtjjrB8YlkePr
+	 gZJt+dazyDBC7HwcnxeFwq46baQwU8OfTaKmg7dk5azC8b91CMp+J8n574VMPf3WW7cAc
+	 pIPO+p6bFG4/VI8GCSUBl+mECEXLFOC8gGy+or7t/WUfouLS+JWz/Gvjrm3r4F1yyylEG
+	 Ec6gLmhkjDR+D6bkJ0lIBZkPRh3/Xz5NvGUTi6vFvzkzmfuN7ALL5hU2PvI/0qnPtd2cu
+	 ChoyeRR7/9+yBGBmoGgBrGiL6Tgz3G98GSE/jvFwYFxNa3zHHN49rvd9qcU8HMQf7cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-	b=j0P1f5A0bz8a7D7hm48n2vMh2qjw0NAGt1jIs762pZsruUTScy8jVYcDSaQmoQjGbi8E
-	 53ZlIkY8Q6cbmpWP3Ls5JqfecJCnWvfsaRpuAbcbLbeenTVCWkxV5bDuKJiLviwT6P+OD
-	 PBy5j9E8RM7IH4MWqEZi7qxydFJaDsxG+RsetRYdLIrNd1pXxCZPc89gMspZAE2wM8SYB
-	 0JF/h1Nk/3VufJBxG9T3MuMDtj47/iDzKqPqbTlAXQYYMW00E1ysLMCXwZbbD5R10BDo5
-	 1ydbhtw2XlOWPH8k9JwMPsNZjHcPBu/L7rF+0NfE23fwFljtHHd742elkmgGuQeZViA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592618;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IXyiJld6/sjqoxzkr6fThHKASX6Tyudk48Rob6ICfTg=;
+	b=Ys/Hj2vYH+4PX6r7cFT0MMhCc7P5BmMcxFTbwm3e2yNmJ5V39c6FXqIsVb1hdXIBRMro
+	 Q1C2M5OrhtzcL57xX2Aeh95mvRR3N8m0jdC2OswY43z8wTcqYWAdNQJdKg29I75yHBjLb
+	 nlp7X3/6yHJq/pEg/9nW+ilQ/vsJrTuhx3EOAQRXUeqOUL4PZea1tPZ0bECbQ/8b5wlu1
+	 um6KLr0Ba3e7DST2gsnoa/m1mAVsa1HceotCXx25PqLShtGbUT/5guGozAW/UN40Pw3Kb
+	 CtiQKgy48JpfzOz6QZHYKJb2Fv/c19CMKA6Lqez87icW4hg98o6MC+q2AyTgfI92lCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SjFPb1y5;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AM+UF7XP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288E6606A32E
-	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288E6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201A5606A32D
+	for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 11:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SjFPb1y5
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so2744981c88.0
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 03:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797591982; x=1798196782; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-        b=SjFPb1y5a4cr62Rp0sIpoL0MtPdu6uHTXBG7ZIrYKsDyxsmxBqSRTbg8/DSSb7Zh2p
-         TynrnQno1tmLE0KXdT66tAt41YaOO4K4U7Y7nvqBfhkQSIS4GyDL2NFiMauDtCW53lkl
-         /Uzj8phmFhJGhK424/TG4jvtH6KHht20ZShs0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591982; x=1798196782;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-        b=sxczz5wnbdPumq3dw/pc/vubqZZa3L58Pl3gfBBS9joSKqPAxIxMcvc7iIVHRsPYvb
-         tVLUrG67ZmMDztBvMDqLLGdJ9xkBh52eDNQBnwKCTcafycDKk/HgMyoSjTz4rsyjgLW2
-         AxTuzTvC4LYtNZYBhHqGVw64swZxc5OS0wQhgKTj50elLzZrw2apSvzJT0YfMq2f3F0I
-         7WRK16TJsn+Bo86RsoOh6iYhaTLG9XjARmH/cs6WTAp++OtDj0C36AUWqbDNne7Nh9tD
-         pJZbtZQ9TYtx12XXApRX+NtaGv9sr9F4m6uOC0dhekpmmt5KBr+nhiD6oGsYz0GEHdMt
-         plMA==
-X-Gm-Message-State: AB4q+uG9fCgDmFJE3W6HVHBHnDLdkwIsFNS9QBASx+Y64IqLEmODVGi8
-	/WFooyQ53xabYzEEqa+ffOkql4jQHr+N61Qf0xw1sykqifgzucTBX931NwTlz3NiJg==
-X-Gm-Gg: AZFdTZctfAG20DWK6rF3+MRE9QBw3NZ671A1HznUPpGP3OmCofP7SRXkr1QnpuY84tb
-	ezksALeXmdrwrfb5tnXjswLy8hTz99rND7DgfNKAwA1E5OW0PtfIWIyW7X4JIV5wJcfNkWwDk5G
-	ctpw6iJa3uk84xDKtDBkVnXeMKBviIjNSCnH/0t6o0Ru7DGHSEFnr4C0E17ZC/sik4FIdub85AX
-	kWBcSzEtZ77vYwnECs0aTBpLZ1mtWwBEROvb6c3qjx2F1xL+43ZeygGNFgWVyKKyj8olFDoAo6P
-	9yQL5yjQnqx2wUvFcppgHIIhITkMfeTcnxMBJr3rSMqTRq3AYKBlEa5Ly5+lyZcw+V7W9+l/bhU
-	MnEH+IflePLYyK4a3oslHaUcQGuRde915Y/TjnkjsyEP3D+Bo7gAMmvkJuyLRsfxE7x62rr1nV/
-	kcC0y/fGMSK5AlZC4/PTw6LR8LyKo9CNr07BuavMyiqj/Lc/aPQiwtQH8Wf7PBVjhR3MD8yPLbP
-	FCqTK7H224PoNUA75yZ06C74aFAeHOQ74knyTxnHGuocgToRHjtuH8QrsNcGDmB8pO7CsQvZVTl
-	6Kszt2dp5Kw0wPtrY1dKA6kKIL9C/eutm8sZmw9PP388YU3Q2C4Jk12KLAZn7vdRkGXDDWL6uxV
-	NBrNmn3HZX7IQ3hugWZ1y6W1nXQ==
-X-Received: by 2002:a05:7300:748e:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a84d4fabbmr2358983eec.5.1797591982052;
-        Fri, 18 Dec 2026 03:06:22 -0800 (PST)
-Received: from localhost (158.137.197.35.bc.googleusercontent.com. [35.197.137.158])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a41a682d0sm30879382eec.27.2026.12.18.03.06.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:06:21 -0800 (PST)
-From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Oliver Neukum <oneukum@suse.com>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	shivakumarmar@chromium.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1 1/1] usb: core: sysfs: return -ERESTARTSYS when device lock is interrupted
-Date: Fri, 18 Dec 2026 11:06:15 +0000
-Message-ID: <20261218110615.3324913-1-shivakumarmar@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AM+UF7XP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B651F000D9;
+	Fri, 18 Dec 2026 11:16:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797592617;
+	bh=IXyiJld6/sjqoxzkr6fThHKASX6Tyudk48Rob6ICfTg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AM+UF7XPi4PTxF4//uTwOxDzO9QfihInToHVYZqls2jTWy318po8dsvNVV+2fvG/p
+	 +4pygathVus/CGc+OuTG3QMdyBsmvGH83fVkV24aqlspBCpxcKGzRX4/h8Zxkex+0B
+	 8BVCl2gjVVsEjVhToAzVS6BeLCYPtl3VEsIEOlw4ANNLfNVAlOKA9K8Q13hk1IbhC7
+	 4YZgpc7Up2OvluapFUGZCgK7QxMGHF8H68V5hFq62x7FItsS7hIpnKvdIpBdGsXSGq
+	 72F27AU8i4ZSqlTgXOz016lxOJtmeewYmfur8FHVKk3wMqf684bJBqeFgjODvSFWhr
+	 2BsMiEgMtD1/A==
+Message-ID: <sashiko-outbox-277424@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/14] usb: dwc2: keep legacy USB PHY suspend calls
+ balanced
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabrice Gasnier" <fabrice.gasnier@foss.st.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261218-dwc2-low-power-fixes-stm32-v9-9-3569e5ea52a0@foss.st.com>
+References: <20261218-dwc2-low-power-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com>
+ <20261218-dwc2-low-power-fixes-stm32-v9-9-3569e5ea52a0@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,54 +61,122 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 11:16:57 +0000
 
-USB sysfs attribute callbacks that acquire the device lock via
-usb_lock_device_interruptible() or device_lock_interruptible()
-currently return -EINTR when interrupted.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: dwc2: unchecked uphy resume failure before shutdown
+  leaves state stale
+- [Medium] usb: dwc2: unsynchronized TOCTOU race on uphy_suspended
+  across IRQ and PM
+--
 
-When a userspace process (such as usbguard-daemon) is blocked waiting
-for the device lock while another thread (such as hub_event()) holds
-it, entering suspend freezes userspace and interrupts
-mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-restarting the syscall after resume, causing userspace to fail with
-EINTR instead of transparently retrying on thaw.
+commit 21901a3d2db510bd03cff98601870316ad9d64b6
+Author: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-restarted automatically on resume (or converted to -EINTR on syscall
-exit if an un-restarted user signal is pending).
+usb: dwc2: keep legacy USB PHY suspend calls balanced
 
-Fixes: 7dd9cba5bb90f ("usb: sysfs: make locking interruptible")
-Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
-Cc: stable@vger.kernel.org
+This commit adds a dwc2_uphy_set_suspend() helper that tracks
+hsotg->uphy_suspended so only state transitions are forwarded to
+usb_phy_set_suspend().  It also resumes the legacy USB PHY before
+usb_phy_shutdown() in __dwc2_lowlevel_hw_disable().
 
-Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
----
- drivers/usb/core/sysfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/drivers/usb/dwc2/core.c b/drivers/usb/dwc2/core.c
+> index 7b98c3e1338a8..c6eb1bd4aacf4 100644
+> --- a/drivers/usb/dwc2/core.c
+> +++ b/drivers/usb/dwc2/core.c
+> @@ -600,6 +600,23 @@ void dwc2_force_dr_mode(struct dwc2_hsotg *hsotg)
+>  	}
+>  }
+> =20
+> +/**
+> + * dwc2_uphy_set_suspend() - Suspend or resume the legacy USB PHY
+> + * @hsotg: Programming view of the DWC_otg controller
+> + * @suspend: True to suspend the PHY, false to resume it
+> + *
+> + * Only forward state changes, as some PHY drivers don't track their sus=
+pend
+> + * state and would otherwise unbalance their clock and regulator referen=
+ces.
+> + */
+> +void dwc2_uphy_set_suspend(struct dwc2_hsotg *hsotg, bool suspend)
+> +{
+> +	if (IS_ERR_OR_NULL(hsotg->uphy) || hsotg->uphy_suspended =3D=3D suspend)
+> +		return;
+> +
+> +	if (!usb_phy_set_suspend(hsotg->uphy, suspend))
+> +		hsotg->uphy_suspended =3D suspend;
+> +}
+> +
+>  /*
+>   * dwc2_enable_acg - enable active clock gating feature
+>   */
 
-diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-index cf4ef7fccbe18..9afea42726fe0 100644
---- a/drivers/usb/core/sysfs.c
-+++ b/drivers/usb/core/sysfs.c
-@@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,				\
- 	udev = to_usb_device(dev);					\
- 	rc = usb_lock_device_interruptible(udev);			\
- 	if (rc < 0)							\
--		return -ERESTARTSYS;						\
-+		return -ERESTARTSYS;					\
- 	actconfig = udev->actconfig;					\
- 	if (actconfig)							\
- 		rc = sysfs_emit(buf, format_string,			\
-@@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,				\
- 	udev = to_usb_device(dev);					\
- 	retval = usb_lock_device_interruptible(udev);			\
- 	if (retval < 0)							\
--		return -ERESTARTSYS;						\
-+		return -ERESTARTSYS;					\
- 	retval = sysfs_emit(buf, "%s\n", udev->name);			\
- 	usb_unlock_device(udev);					\
- 	return retval;							\
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+[Severity: Medium]
+Can dwc2_uphy_set_suspend() race on hsotg->uphy_suspended between hardirq
+and process context?
 
+dwc2_handle_usb_suspend_intr() calls dwc2_uphy_set_suspend() in hardirq
+context under hsotg->lock, while _dwc2_hcd_suspend(), _dwc2_hcd_resume(),
+and __dwc2_lowlevel_hw_disable() call it with IRQs enabled and hsotg->lock
+not held.
+
+During dwc2_suspend() in device mode, when hsotg->lx_state is not DWC2_L0
+(for example DWC2_L1, where uphy_suspended is still false),
+dwc2_hsotg_suspend() returns early without disconnecting the gadget, and
+dwc2_suspend() calls enable_irq(dwc2->irq) before
+__dwc2_lowlevel_hw_disable():
+
+CPU0 (dwc2_suspend)               CPU1 (<hardirq>)
+                                  dwc2_handle_usb_suspend_intr()
+                                    dwc2_uphy_set_suspend(hsotg, true)
+                                      uphy_suspended =3D=3D false
+                                      usb_phy_set_suspend(uphy, true)
+__dwc2_lowlevel_hw_disable()
+  dwc2_uphy_set_suspend(..., false)
+    uphy_suspended =3D=3D false -> skip
+  usb_phy_shutdown(uphy)  <-- double-disables clock/regulator
+                                      uphy_suspended =3D true  <-- stale
+
+This double-disables the PHY clock and regulator and leaves
+hsotg->uphy_suspended stuck true across shutdown and the next
+usb_phy_init(), inverting future suspend/resume tracking.  The same race
+also exists in the window between dwc2_uphy_set_suspend(hsotg, false) and
+usb_phy_shutdown() in __dwc2_lowlevel_hw_disable().
+
+[ ... ]
+
+> diff --git a/drivers/usb/dwc2/platform.c b/drivers/usb/dwc2/platform.c
+> index 89777cd4c5468..41e65363bb851 100644
+> --- a/drivers/usb/dwc2/platform.c
+> +++ b/drivers/usb/dwc2/platform.c
+> @@ -180,6 +180,7 @@ static int __dwc2_lowlevel_hw_disable(struct dwc2_hso=
+tg *hsotg)
+>  	int ret =3D 0;
+> =20
+>  	if (hsotg->uphy) {
+> +		dwc2_uphy_set_suspend(hsotg, false);
+>  		usb_phy_shutdown(hsotg->uphy);
+>  	} else if (hsotg->plat && hsotg->plat->phy_exit) {
+>  		ret =3D hsotg->plat->phy_exit(pdev, hsotg->plat->phy_type);
+
+[Severity: Medium]
+What happens here if usb_phy_set_suspend(hsotg->uphy, false) fails?
+
+dwc2_uphy_set_suspend() discards the error and leaves hsotg->uphy_suspended
+set to true.  If resuming a suspended PHY fails (for instance,
+nop_set_suspend() in drivers/usb/phy/phy-generic.c failing on
+regulator_enable()), __dwc2_lowlevel_hw_disable() still calls
+usb_phy_shutdown(hsotg->uphy), which calls regulator_disable() on the
+already-disabled regulator and underflows its enable count.
+
+On the next __dwc2_lowlevel_hw_enable(), usb_phy_init() re-activates the
+PHY without clearing hsotg->uphy_suspended, leaving the tracked state
+permanently inverted so later suspends are skipped and resumes leak clock
+and regulator references.  Should dwc2_uphy_set_suspend() propagate the
+error from usb_phy_set_suspend() and __dwc2_lowlevel_hw_enable() reset
+hsotg->uphy_suspended?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dwc2-low-p=
+ower-fixes-stm32-v9-0-3569e5ea52a0@foss.st.com?part=3D9
