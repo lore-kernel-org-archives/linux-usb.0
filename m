@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702187;
-	b=rcbXk7ZE+gwLilKtmTffDQdHLXxEgTPzzOthZ7RJ9o36bn+JXLBxWSa+hNQNawMVoNbg
-	 E+HDaa+CV/xFmkEkd0N9QSGNQ/9b9Ao/R1BstWAy8Ll+fXKeQ8vlVLaXDVBi1YbRiTYPo
-	 LkyD9eY2Co43oVH2Qs42FRQfVGfZgyzKePmufv27Tmrj/M81y+hzSbSWtPd1ckiqnCPxO
-	 yLsuib8AonZicsq96UBCw2Py6CjnDpZbT+1/sD5U7N+6I+ugaVY8q8zGstQOy8qIp+2dN
-	 6LFIDltn3IxhkWzEXTU0ZoDAuIKWgqaUFxlI0XOFz4hNFl78++EDoFYVRp2l36xbvgA==
+	t=1797702662;
+	b=Y410eT4saRYhn+lDp8UK8FR1k8Lw6z3F8/fXT8aoUb8BTOE/BeOlFDoShw/OFQR4PYJC
+	 +kF6KYDHKIuR1sKgcRN6WypoaH4itAd72ZURvtjD/PoHcmy7QxI/mIrbgjB/tIdD8e33b
+	 kF2Z1XnHzaOchsbssGFYOxx0Zj3Ll5tMqTjDcmfedfevZdTXUyF2TmF/Z6yjv/cYAOmQK
+	 9TQXRC73RN/OBmMqSz4p0cyjthXFhDH+9K1pXdDEA/GOaWVYFtJo72BpDlchsN6zVU3eB
+	 lsuo2e7Le/GxrZfczzjdJbpHYSm36Kz8Xiti9b6WJaLgve5HD+kJtK7TugxXhOd3eCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702187;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DHf93peeHVXGVjh+0ZJuQTTCouo/eiJ3fQ/4sibBFPE=;
-	b=sGKrd8b3oG0vD2tQ+Aidc4fmSDSYNkCGEFOrL2JqyR9m4MigwwYf7OXE6t4tGYiiaUlT
-	 5AfhAYbT1tyGXKLOFgW7RrB7Z4J2CYUFPdK6znrdONkCEGfrbaooATjzzXqGkn4cAW4+z
-	 lfRUjk4zhVwKlxr7yDuGS08LEvIjrCBeFSVDxbluiaWYz3fUB19Z3QJDHIF+vUQxqWIO1
-	 gCaGWFzdFpGd+xAt/yqrjZ4amh+4UDTiZBjOZTa/I2TmEXeBT8Nm/N5DSrgNWV3Cgi+Nz
-	 nOX6a+TlV9XN2CmSF/JaxLVvelnKAwwH5s5dAV43c144hSw0cgCB+rHGBIX7/j4wHRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702662;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cFPceMcPZ9FalkXLm05XmNHuklVCCrgGzhrlp/yx8Rg=;
+	b=JgyZ6HylmwK58h/buYAAcJ9aJcfZmcIz1E0LQsZCB2KoqsqOlm8le5zWPqTLOhA+dTg1
+	 uXREg6SjC+FrAjnPh/zKOstBTR1o32yJpfgYQVW8+LknqvQkl74HobGSz0/93glb2v87k
+	 PUUYJMvw+pwHy+DjoFQlESpGgVcoiexCRy/59iCYnYTF/cC4vlc3bn0Nek3UHn45eAC4B
+	 AHzJNhZxD9fvwBbAUteluLFXneAmI5TECgl1ZERtkIBtIs268MVYf+++2uBeCU3mHSBps
+	 PZ1byd5Vse4ZMAh5h49REtkJgtCyjwZvFGdUuVuUG7MZ4kvzp02QhxpILJYiaQWku1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmq0ahnb;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ4sMxcj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E267F606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 17:43:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E267F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825D6606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 17:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmq0ahnb
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5216006eec.0
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 09:43:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797702186; x=1798306986; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DHf93peeHVXGVjh+0ZJuQTTCouo/eiJ3fQ/4sibBFPE=;
-        b=pmq0ahnbXAZF4yZjT35QeAs7zFGSHOeDahSy8XwRDKXvopTZOmRbJC+vrFWPZCZqMu
-         IlmChCp57oBfMwj4n+zaHNnAUh1f5or8Tc9gjM0wXoYW2mTJ7i/QxaVQXV6yyS3jPdd+
-         G/xwG7T3AMehj4EddjpUJNoZwI39LVCqcqZFpw4d+R1Yctm2uIm8JGBR/h3PhELboZqh
-         MdYg8lBdp6psKbI3fcpfzvGB0FYipjaJRD0fIJjLE73z3vO1pArhr4xXjcg81i/8z7hK
-         PykEKP3GLb1QcBhAh+vMeUs/0Xlfakd16k2eKP2pv3Dv6wAIPfbxk8BM59GM6Snl3F+F
-         AvLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702186; x=1798306986;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DHf93peeHVXGVjh+0ZJuQTTCouo/eiJ3fQ/4sibBFPE=;
-        b=gk5Dz2ulrft1mTDj6DHHGx51d7vAHyGjz0bez8mek/TzCR/TIElL00a6t1iqAjJ5pE
-         dZ6xdq0K3gsb5KmueVhuyaHl5EUzH0nITkrkMvaU9vqumQ1Ns1cBgBnKuxBewDvA8KCE
-         RPn8e/EyYrQ6su8zdw14Fa78WfgcA8qRShQlY2Pr0GNOc8aC8AHpZT1o9B0wVTVYZoON
-         WUpA6IpLELRIZbJIEahmTM5w4uEEfLCSpUd4YAEu3HL51eLvI7/dwTKAJ34vyd2o2R7y
-         hQ96Cmm5eskuVKsixZ7n/NHFwv8b8ZhBfEU2fLzvKMle7l9ObaNaStmMQVVuJHxocJch
-         xYEg==
-X-Forwarded-Encrypted: i=1; AL+hErFrCuKAoRAyP0nxaR+PU74MAeVoSy+nJYQI38mpkNfL5xuIv/SOErHVEg8ijVMkZvp2v15ly7LV8YE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0b7vNBJpx1x+mi7QF6XunKQkTU2EsiNueBN0TtKNnLfHAObmv
-	SkmY8Wb//Fe+qdsJfnDSy+idoaWkoBPzP2vJ3nlOmdNrddOJ4CRMfCdm
-X-Gm-Gg: AZFdTZdu9CHG1sHTtTYBbLdOCPNNCKUPetV6PHJckfYCWTVtxMMOA04La895IxRrQoo
-	1iv++ND+CuLSQk/IJdULtjpO0jWxwla553RpVCfTkjZZstegdqyeOX5s9sHygrGHZWPXlh0Rczv
-	/YymUxaIZKh4yVxRo3TH9O3sPxR/vDFOoNEwIJBJ035H6JtbRz8IowABllz6Op2CkhpDPA9C5eB
-	hgT+868hTdmArxgotR/dBOgeXq+HlWsFSe4k6/8A+JbRxwbT6boWU0tODrP9Cy5v5nEXgCvWf2Y
-	aGx9oJ7tc+R5h7NJGSHoVtktm6SAXr6w1TZ2tJYUBwNWlMqLSPefrcU+dW5zDhWOWAcfF9ujcp0
-	M0wu/VKsAHQpPFHZaGbe8hhVbxsnUCyV0HPCC30ElnNKrAHByMsZC/XpNaaSr5NukQunnYEQvFL
-	sYU2AUmCtXBwuF7tijztyH3CMm4WWkx3algh+0ozNOYr8hBNPOIwnf8ZLBsuS+VItPTgEr91xFZ
-	6nSQ9fuvjBEB89McCIQ3npXDmob4LLRLd4d9fNZ5uRXwEpZFShYCGyNK9yfmh2PNoSMH1+H6g2P
-	IC/wk7/Ce5+40GztHrmeqXAUgyWZ/eXkesuNI387/JjNRq2hQVGZL/A0tv0A2a0=
-X-Received: by 2002:a05:7300:cd9a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-38a9cfc4f57mr2602381eec.24.1797702185930;
-        Sat, 19 Dec 2026 09:43:05 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm7458332eec.23.2026.12.19.09.43.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:43:05 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: rafael@kernel.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	driver-core@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org,
-	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH v2] driver core: bind an already claimed device even if drivers_autoprobe is 0
-Date: Sat, 19 Dec 2026 17:42:43 +0000
-Message-ID: <20261219174243.288845-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ4sMxcj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD711F000D9;
+	Sat, 19 Dec 2026 17:51:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702662;
+	bh=cFPceMcPZ9FalkXLm05XmNHuklVCCrgGzhrlp/yx8Rg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kZ4sMxcjkuFyk7MebU6CZpkD2oW5Nli1E+rSEuVgCFlR4dgaUUPbYFLSlVqFH3uU0
+	 O3a+5YCA1e6AqWj5NrHSKN2M/PMtcBh+8KuOt+mdqX7StblYy6MVx0oAiMuf9SJnDJ
+	 Notoh5n9I04u0R1lwI/JSPYhYOxYtuiaBxz5PVzl8PaN9csZDDjHN1bH0907swK+9j
+	 NVlKhzQawW77u/D66Khr0u8FAt7BddpRnVN4btRtmJP6NhGXAAQlLq5wCfc0HkMPMQ
+	 JG8lBloBAsYb7MvP+VS2r3BiA15CpaGNuWaIxJhbaPsHB4TUV4SwwQeETa0fb+c3if
+	 +LZ80yl+DzXvQ==
+Message-ID: <sashiko-outbox-279714@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: typec: ucsi_acpi: Correct the connector count
+ on Acer Predator Atlas 8
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Melikidze" <mezigore@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261219174009.240284-1-mezigore@gmail.com>
+References: <20261216184651.81383-1-mezigore@gmail.com>
+ <20261219174009.240284-1-mezigore@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,136 +61,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 17:50:59 +0000
 
-usb_driver_claim_interface() can be called on an interface that has not
-been registered yet. cdc_ncm does this for the data interface from the
-probe of the control interface. In that case it only sets dev->driver
-and leaves the bind to the later device_add() of that interface.
+> The Acer Predator Atlas 8 (PA08-I51, BIOS V1.05) has two USB Type-C
+> ports, ACPI devices CR01 and CR02 under the UCSI device, but its PPM
+> reports bNumConnectors 1 in GET_CAPABILITY. It answers GET_CONNECTOR_
+> CAPABILITY and GET_CONNECTOR_STATUS for connector 2 like for a real
+> port (the same capability value, 0x03e7, as for connector 1), and
+> raises Connector Change events for it.
+>=20
+> With one connector registered, the events for connector 2 are rejected
+> by ucsi_notify_common() since commit d2d8c17ac01a ("usb: typec: ucsi:
+> validate connector number in ucsi_notify_common()"), and nothing reads
+> or acknowledges them. The PPM repeats them from 10 s after boot, with
+> nothing plugged in: "bogus connector number in CCI: 2" was logged 2119
+> times in 10 minutes (212 per minute, 12,700 per hour). While it does,
+> nothing registers a charger plugged into connector 2's port, and port0,
+> the only port, does not follow a charger in the other port either.
+> [ ... ]
+> Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
+> the device.
+>=20
+> Link: https://lore.kernel.org/linux-usb/CAPv=3DdGA4maJEzJ1mt6udD71WFD8Sbx=
+GFfun5Hg8PpvGEb038HA@mail.gmail.com/
+> Signed-off-by: David Melikidze <mezigore@gmail.com>
 
-device_add() ends in device_initial_probe(), which does nothing at all
-when drivers_autoprobe of the bus is 0. device_bind_driver() is then
-never called for the claimed interface: it has dev->driver set, but it
-is not on the klist of the driver and has no sysfs links. When the
-device is disconnected, cdc_ncm_unbind() releases the interface with
-usb_driver_release_interface(), klist_remove() is called for a
-knode_driver that was never added, and klist_put() dereferences the
-NULL n_klist.
+Sashiko has reviewed this patch and found no issues.
 
-A device that already has a driver was chosen explicitly, not matched by
-autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
-test dev->driver in device_initial_probe() for that: it is read without
-the device lock, and a concurrent manual bind through sysfs can set it
-and clear it again on a failed probe before __device_attach() takes the
-lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
-
-Always call __device_attach() instead, and let it apply drivers_autoprobe
-under the device lock, in the branch that looks for a driver. A device
-that already has a driver is only bound with device_bind_driver(), and a
-device without one still honours drivers_autoprobe.
-
-Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
-Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
-Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
----
-
-Notes:
-    Changes in v2 (sashiko review):
-     - v1 tested dev->driver in device_initial_probe() without the device
-       lock. A manual bind through sysfs can set dev->driver and clear it
-       again on a failed probe before __device_attach() takes the lock, and
-       __device_attach() would then autoprobe the device although the bus has
-       drivers_autoprobe == 0 (it is also an unlocked read of a WRITE_ONCE()
-       field). __device_attach() now gets the drivers_autoprobe value and
-       applies it under the device lock, in the branch that scans the drivers.
-    
-    v1: https://lore.kernel.org/r/20261219171711.234455-1-vineet789thakran@gmail.com
-    
-    Testing, QEMU arm64, KASAN, lockdep, next-20261211 base:
-    
-    A. The race the review describes
-       There is no way to hit it on stock code, the window is a few
-       microseconds. So a TEST-ONLY patch (not part of this series) widens it:
-       bus_probe_device() sleeps 2 s for one platform device, and a test
-       platform driver has a probe that sleeps 5 s and fails with -ENODEV.
-       The test writes 0 to /sys/bus/platform/drivers_autoprobe, waits for the
-       device, and does "echo ptest > drivers/ptest/bind". The manual probe
-       holds the device lock and has dev->driver set when the delayed
-       device_initial_probe() runs, then fails and clears it. The number of
-       probe calls is counted, 1 is correct.
-       - base (no fix):   1 probe
-       - v1:              2 probes in 3 runs out of 3, the second one is an
-                          autoprobe with drivers_autoprobe == 0
-       - v2:              1 probe in 3 runs out of 3
-    
-    B. The syzbot case, same test as in v1 (raw-gadget CDC MBIM emulation,
-       drivers_autoprobe written while the data interface is claimed but not
-       registered), on v2: 3 runs out of 3 without KASAN/lockdep/WARNING,
-       1-1:1.1 is linked to cdc_mbim and listed by the driver, the
-       disconnect is clean. Control run (autoprobe left at 1) unchanged, and
-       with drivers_autoprobe = 0 before the device is connected nothing is
-       bound and nothing crashes, as before.
-    
-    Not covered: KCSAN (not run, the unlocked read is gone by construction),
-    other buses, real USB hardware.
-
- drivers/base/dd.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 06ebe7ee8b8f3..268d947890fe1 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -1099,7 +1099,7 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
- 	put_device(dev);
- }
- 
--static int __device_attach(struct device *dev, bool allow_async)
-+static int __device_attach(struct device *dev, bool allow_async, bool autoprobe)
- {
- 	int ret = 0;
- 	bool async = false;
-@@ -1119,7 +1119,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			device_set_driver(dev, NULL);
- 			ret = 0;
- 		}
--	} else {
-+	} else if (autoprobe) {
- 		struct device_attach_data data = {
- 			.dev = dev,
- 			.check_async = allow_async,
-@@ -1175,23 +1175,23 @@ static int __device_attach(struct device *dev, bool allow_async)
-  */
- int device_attach(struct device *dev)
- {
--	return __device_attach(dev, false);
-+	return __device_attach(dev, false, true);
- }
- EXPORT_SYMBOL_GPL(device_attach);
- 
- void device_initial_probe(struct device *dev)
- {
- 	struct subsys_private *sp = bus_to_subsys(dev->bus);
-+	bool autoprobe;
- 	int ret;
- 
- 	if (!sp)
- 		return;
- 
--	if (sp->drivers_autoprobe) {
--		ret = __device_attach(dev, true);
--		if (ret == 2)
--			__device_attach(dev, false);
--	}
-+	autoprobe = sp->drivers_autoprobe;
-+	ret = __device_attach(dev, true, autoprobe);
-+	if (ret == 2)
-+		__device_attach(dev, false, autoprobe);
- 
- 	subsys_put(sp);
- }
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219174009.2402=
+84-1-mezigore@gmail.com?part=3D1
