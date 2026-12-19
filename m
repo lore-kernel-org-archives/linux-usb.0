@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797690689;
-	b=yadOleogFstIeI6QFKuMi28txY5ZFjs0skobSaPhFnFn+hk97unXOtCxaO0AeAlFQ5pw
-	 U/Jlt2wOKi9Az5EZnf1x1dFvpuA297jRP5nI2Yybf+iXC4Z38rtiwFeLZhjtvIjclv9IP
-	 u/lXpe2TA3xGjlaq/tsmoC0Nk+zbF2txQVCrsgIwjrUF/SCkx3kyZCvayy/KC98RW4XDP
-	 vb48cvYJda2ED9Dk1Nf84TVTtEDuAKXuHpVPIwO977ePdATbO+p7zDgQafqaJ2M3K94PZ
-	 WX/Tddo37cIyqFOowZDvs/Q+RD5qXCyhXJ1JGPt+XVYOxQrAFhIHZPWMvgdhJtmA9Sw==
+	t=1797691141;
+	b=Oc3euL2abqGp61T2DbP3fMeDc5bukGVONzyMtOAe3bFso+4eJXuIAaPgZ3/Hpx6CSMOO
+	 2MtU890Y0TAnk+U2ibnYQljlHEG0hcbIQ/3pf+VAvveVVREnygtYvpG2zJ+n1FcXCFZ9g
+	 Y10jYU7whJhtwTUVgfjfAM8ykC3dnuwgFKFp5s6Xow5Iv+scet89L4rD0SXKoSzoq4e89
+	 Vq+0WTkGjMQzwqfGkFbLh52e8hlmWNLU3VME2mPcRsuQpsugTlnilm6Yhtsik2Hg9XDrV
+	 JimtmuwZpI9ok3gfyOlmWBquPw2SOUJMvnwjRtz6PLzlp+jQHCGnjfPtZklTmMVHGMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VIgBmVSYsi1IC98ZaPDeJEcitJzEfWbfDAyQ94hhgZw=;
-	b=HkO4JYKmrLhUCB4Rw9ODqf/5RdyEJnIzljkw/Zj7pnKOLfcJ8fZQLASR/HZoSJvzupOZ
-	 3mVyvw2mcTAvhQiB54xdyM1aK7WiFaqWa74M+5GPUhy+y9AGhnIcz796vLgMNLiyfyxi6
-	 dREVx54oRsCdjrEtHgHJwfXSRqsZJJMDfQiNEU/wL7IrUYUB/x/iDxgtoF7soUx+mgtjB
-	 4tl38TRG6qdCoacbp1dWC9tdV/532b3B282SReJ+4haLi+pmO2TF64x8qHbAmABXESE7R
-	 /6OlBeuPN0iu3Xy9SV4AMent31ZIpc9uG2NYjYtCN9lWL4KQI4Wvm7EnI9RXKd7Im/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691141;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aXntgoAl+RQshsngI2Ze+p55sHL11yc/cfKT7UG5/xI=;
+	b=XgXe2eL+chYmujW7/BN8Y9znPuEjFk6qFBk+cpe3wE3U3P1VsaYtM0FExcaSYwHrs5Bn
+	 p5vF7rfzlQoMSzhJIuYXSNE2JvtYotBEwVkwwIHiuUOXRl6LER/GABBPoSnmqUOdhlUn8
+	 xVTJP9I8DSD+h3IJtR68EAxKZNB4ONibADXCj0mutqF+yDBbsVKaJDNqwa3MpgT9i0YtR
+	 LslXS3pvjw/vTX37PcY9rjgHOg5SYJRRN6Ct2ry3dwQvFms558HhFJYIUZytVIBLAyc9f
+	 aQPRyLtxvtsq0p5pa/0N2BhBGs79lx0nHd5Jv3C6oHOIhf4/GVHH0cLmXLJKIvO6NeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KRZd3AV2;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3Y3PF1H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1279606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 14:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1279606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B98606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 14:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KRZd3AV2
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso249479eec.1
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:31:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797690688; x=1798295488; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VIgBmVSYsi1IC98ZaPDeJEcitJzEfWbfDAyQ94hhgZw=;
-        b=KRZd3AV2ItxyY0sNS+k6vDNhQzS/+BUA7vHl7l6JVPb5mVQLMtBlXA+GgGqfcwc2Bi
-         tkCrLvi/n5KU2QKYS6XG2luyRlSq8cp7owEt5OY9xbHfYzddQY2Zx6H43Pva5KebUe6h
-         /3l9qCRUn4nvkkbjCAgVoroEGvasv9yCv0tETsLCcvRCkV5CbQ+C+34nLXIMsveg2G6u
-         K8BRRuwjARwyeNxyiFGFg0Zm4CPhLMQ9MkF/PKt1WJWqjVtyDbbV6HTYVTPDiME/43gz
-         ubOacTygnFTPiX00AAq215DPoKw4Uf3EscvlmXNukNI8Zfb1BGTumkbFZqNL4SCnChOe
-         L2pQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797690688; x=1798295488;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VIgBmVSYsi1IC98ZaPDeJEcitJzEfWbfDAyQ94hhgZw=;
-        b=qnbmVZImgO7G2IpBbixn8cuCi7h1GZj83CralIKorHdyF/P6XkIe8ZJFn91XYq1gBe
-         qmMxAtkbziq9cXIUlIhU3zRrahH5gNcwJbEQa4RC98M1xpWxutI5TvkrW+etVPsBNw0E
-         gb77zoVMIeAV3KBjjDiT7yTy+5OeaLgZydD1KTGDbgx02u0fcpiSY6Htvzw3zI3C3BjR
-         Jyp8Pg5JegzCo2leHqYf4Kl8KAqbfO9wtGxhANk6GudG60NiFKn7f2yV5OcKB0lCnvmm
-         nkR1WWyxjXdmqTLuKcu5X0mt+2SS0lbK1nuHA7Ql3YRvyEH+LhBfEaSPFaUxPU3WRljn
-         gWSw==
-X-Gm-Message-State: AB4q+uHnspjTEroe8RhGiV/hNh9Q2aBI0PnhElGDYJ9QquiTR/0rAkZM
-	mMtAgG0sWZACqHCxlBnGdobCd8egh/Vq7ZMal7KPCpsguLZWa2SYISq7
-X-Gm-Gg: AZFdTZeD+xZGZOTwRsNT9AHa9zSvbZKduNjipZboyj6WsLwQFjKPLLDEV9hOMqUTr+5
-	65Co/gLVmQzEH7a0R5S6G4cRAKYBhTRy4cvF1epuuPNot0K943epCzdDFyRJfDwzeYPnBWlusmZ
-	3KmRwxuK5cg6sf7dlc+GbRnEzkHijuALIrhK8Bq4Z7IWAyzN24LVMwRmYKXpeAUDnrbKkkBtYU+
-	fLuNki4dD3IicOgnSN5jp4XPJ7PyBQvGwL9IqC8Fz5bmHbUI4DU3NksB8+MrHIyli+qPV/OyPbK
-	2f+1rP4Gsl6x0t5Vo1vIQNpA8P1aVPgjGPQ9PhXOlb2Ckv9JeyKbfPlEOaMBKoHngIF9royZs05
-	zeKwN/ralgGPYtqwcYr/ZCaV36xj+/I4mcHc5OzYbLhLMYoKXOphzziot0orNC5v+o77hQmKDDu
-	Tp9MrXLMPxR6+NO5t64fYxy9acTuiDZ9pjyR/jfLk/jNRzv8iAZIm/aPUzQc1DTZw6L2Vqnb0oy
-	gd4XF2qdMxGR6xFw2dbh2TRk8WUGm8BH/trMuQV5h9js4R6XZwNlISyBXlFdxlivQVdbd21MLqD
-	WZF6HGxXlLtD/62RYSGLAM1EURFAyAIcbyttPQWNiqw=
-X-Received: by 2002:a05:7300:8b2b:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38a9a55758cmr2785815eec.27.1797690687811;
-        Sat, 19 Dec 2026 06:31:27 -0800 (PST)
-Received: from toolbx ([2404:c0:ba03:be99:946a:86f9:457e:34c9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm6690393eec.19.2026.12.19.06.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 06:31:27 -0800 (PST)
-From: Hafidh Musyafa <j5musyaf@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>
-Cc: linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net,
-	Hafidh Musyafa <j5musyaf@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: storage: Ignore UAS for Initio INIC-3639 (13fd:3961)
-Date: Sat, 19 Dec 2026 21:30:46 +0700
-Message-ID: <20261219143046.8405-1-j5musyaf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3Y3PF1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064661F000D9;
+	Sat, 19 Dec 2026 14:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797691141;
+	bh=aXntgoAl+RQshsngI2Ze+p55sHL11yc/cfKT7UG5/xI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V3Y3PF1HtzTmWFBtvSpfKsw6qq8+HZucHxC890ykuyZjNeJ7CiUYFewJp4zcMBJhs
+	 ukGRMuExO2D3wucp68WhwXS7mGysg0xFSvoR0M73MrLCaiYz3tRTmpw+Re6/WdZQ41
+	 0BZXvuqj07VMS3fa0dQFhvQqVVVg2SwlSHMR4vaI/w4nQPmf3a+QAky6D0AiFqEPsL
+	 VGE6VRSpBEv+FDANgHpWM6hZNjtKXmH7nmyFSuPuCi0jfLjuoC/CfjcDKQ1qVSmNy+
+	 npF7QXXKZgMK/ni8yEAM5zjMiLY94fjnKEmtgZt6MJGzafwXn59/+Fq1VKIVppvKHX
+	 Hmo2TiFd7A+3A==
+Message-ID: <sashiko-outbox-279532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: storage: Ignore UAS for Initio INIC-3639
+ (13fd:3961)
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hafidh Musyafa" <j5musyaf@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261219143046.8405-1-j5musyaf@gmail.com>
+References: <20261219143046.8405-1-j5musyaf@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -95,51 +60,60 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 14:39:00 +0000
 
-The Initio INIC-3639 USB 3.0 to SATA bridge (13fd:3961, bcdDevice 2.00)
-does not work reliably with the uas driver when used with an ADATA
-SU900 SSD (SM2258 controller). Commands time out and the host is reset;
-during early boot the partitions cannot be read and the root filesystem
-is not found:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: storage: overbroad US_FL_IGNORE_UAS for Initio INIC-3639
+  (13fd:3961)
+--
 
-  sd 0:0:0:0: [sda] tag#13 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
-  scsi host0: uas_eh_host_reset_handler start
-  usb 2-1: reset SuperSpeed USB device number 2 using xhci_hcd
-  scsi host0: uas_eh_host_reset_handler success
+commit 8b43018bfb4a5957810fb6b5aa117bdb06886b70
+Author: Hafidh Musyafa <j5musyaf@gmail.com>
 
-Booting with usb-storage.quirks=13fd:3961:t (US_FL_NO_ATA_1X) alone is
-not enough, the same aborts and resets still occur. With
-usb-storage.quirks=13fd:3961:u the device binds to usb-storage and works
-without errors. A different SSD (PNY) worked in the same enclosure, so
-the failure may depend on the attached drive.
+usb: storage: Ignore UAS for Initio INIC-3639 (13fd:3961)
 
-Add an unusual_uas entry with US_FL_IGNORE_UAS for this bridge.
+This commit adds an unusual_uas.h entry with US_FL_IGNORE_UAS for the
+Initio INIC-3639 USB 3.0 to SATA bridge (13fd:3961) across bcdDevice
+0x0000..0x9999.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Hafidh Musyafa <j5musyaf@gmail.com>
----
- drivers/usb/storage/unusual_uas.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unus=
+ual_uas.h
+> index d6f86d5db3bf2..4f02bc63c53c3 100644
+> --- a/drivers/usb/storage/unusual_uas.h
+> +++ b/drivers/usb/storage/unusual_uas.h
+> @@ -104,6 +104,13 @@ UNUSUAL_DEV(0x13fd, 0x3940, 0x0000, 0x0309,
+>  		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
+>  		US_FL_NO_ATA_1X | US_FL_IGNORE_RESIDUE),
+> =20
+> +/* Reported-by: Hafidh Musyafa <j5musyaf@gmail.com> */
+> +UNUSUAL_DEV(0x13fd, 0x3961, 0x0000, 0x9999,
+> +		"Initio Corporation",
+> +		"INIC-3639",
+> +		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
+> +		US_FL_IGNORE_UAS),
 
-diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
-index d6f86d5db..4f02bc63c 100644
---- a/drivers/usb/storage/unusual_uas.h
-+++ b/drivers/usb/storage/unusual_uas.h
-@@ -104,6 +104,13 @@ UNUSUAL_DEV(0x13fd, 0x3940, 0x0000, 0x0309,
- 		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
- 		US_FL_NO_ATA_1X | US_FL_IGNORE_RESIDUE),
- 
-+/* Reported-by: Hafidh Musyafa <j5musyaf@gmail.com> */
-+UNUSUAL_DEV(0x13fd, 0x3961, 0x0000, 0x9999,
-+		"Initio Corporation",
-+		"INIC-3639",
-+		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
-+		US_FL_IGNORE_UAS),
-+
- /* Reported-by: Tom Arild Naess <tanaess@gmail.com> */
- UNUSUAL_DEV(0x152d, 0x0539, 0x0000, 0x9999,
- 		"JMicron",
--- 
-2.56.1
+[Severity: Medium]
+Is an unconditional US_FL_IGNORE_UAS entry across 0x0000..0x9999 too broad
+for the generic 13fd:3961 bridge?  The failure was only seen on bcdDevice
+2.00 with an ADATA SU900 SSD, while another SSD worked under UAS in the
+same enclosure.
 
+Because uas_use_uas_driver() rejects UAS whenever US_FL_IGNORE_UAS is set,
+every working INIC-3639 enclosure and future firmware revision falls back
+to usb-storage with .can_queue =3D 1, losing concurrent command queueing and
+SATA NCQ.
+
+Only US_FL_NO_ATA_1X was tested before disabling UAS completely.
+uas_log_cmd_state() logs the timed-out CDB via scsi_print_command() right
+after the uas_eh_abort_handler line, which could show whether a narrower
+UAS-preserving quirk suffices.
+
+If US_FL_IGNORE_UAS is still required, bounding bcdDeviceMax to the
+observed revision (like the adjacent 13fd:3940 entry) or scoping it by
+enclosure descriptors in uas_use_uas_driver() would avoid regressing
+working devices.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219143046.8405=
+-1-j5musyaf@gmail.com?part=3D1
