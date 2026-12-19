@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684032;
-	b=GKeHf6iYDezt04Xj1M+g4k2W9N0pq3GUsf9XdN023gMA97yGoV5lkpZcbde7LCapCwZR
-	 jaL0QpXWNrEeo+TFKz/TpN4/va+UmOzULE5FJCpunmD0rb1440AHZfCJN/WDpi4B8nMjF
-	 LWeyo9d3SyinYz9UF8Q6fcleGFzmHUUQydIpyRGtlN5qPHN7LeWL1pTDlhpKgdZvJ3j7y
-	 UV0VH/+7QC8TAhUedUT8xsS6dDfoymw0Wp1wbg8wpxUoyCUytqFKlwa8zluzSYi9XNkSs
-	 YfJaRwKJE7Nk2IVhhkaBcOZsjSVYK0/RikfEX5RwI1uta+2viFr9Bax0thVFG9Yf9ng==
+	t=1797685785;
+	b=QPlisHV0Hifz9djb8Um0LSH/MTZYMwyemd5AqrNbaXdswhhd5GbZV/h39YOQhkNxlBVn
+	 fFCeVgkfCqs8vOQuK7yl4iKxj1eNNuyngd9Kkh6BjztD/RcLq2w5MZFRfxCgRx9Z0895Y
+	 GXq4M8PfWKsChjC9yDlx6kMFkTujJt6g/FdORwJTQ4hreqszcStKVMBx/9NTwQCwyzfX5
+	 9MFEFgSKSvtKN1XQ7HJHo/AzSF4bXJKaR2mry8kgDEhxFbdScr5gb6TZJGHP+LGG7zm2N
+	 tklgjyr+NVT3KGhEwGzU61dtUQsUbJN1y5Rcy7v9NUA0UNvxmggWa+wIuA3SbvRCT/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684032;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cmVHRws/HJ1LD+4PDXZjrpNqbmUC4E4cYnIKw9yTUFc=;
-	b=tMq4XT3/LVJ7ZO3g7YhNNpnxJlbCC3LvDAW1VJ2Ux2Mnx/KOhJEYRlP/0IGS0R/C/Qn2
-	 YS2NZJCFINkZ3OmDdY0Vj2Wve0eFYu4qhjAsV11jWJl0+pigbOhRZrLkEB4Tjn1Sdo5Vw
-	 D+FO3TRBF5d6y9cr82VmS1I4dTdTR6rL4LDkcbs1N/6XhbkkwgWet35IJnZ7Nb+oZGJ16
-	 3Mp2Eq8NTQmK90FGjGtUpWebOQPKZCXo65qbjSR4f4YT4hQ43F/JPq7ydF/RTrH5XHg0p
-	 w6Cp4tjcPGTfGxnVMvIUUms7mjDP4SZVzeImEz3Ux12lZACSy9SauKXA4NYfW4mxIIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685785;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gQ0m+LoX2zT2n22bDmSpeRGTW1KesMpydpycbE0Vw7g=;
+	b=bO1bA96Y4+K+QXgsLILYTH8LWBNK0iMWexWPkntu4+CkIA/IjS96tT7HeIDxSOa2VzFz
+	 giRKMzOz6qNMXuHh5HyfOWf5NiTJytOJDoTjb0OW3nRdHC1P+lyKAu4L35sd0dltXowoz
+	 P1JuiF3PAtM9Qbiffn25acZeWmd/Shb+NPaiJFkJAlN4b02rkH3a8D284ckfamP59+qkG
+	 z2Nz4ToqMTR1gPyS1gnJrd1j/pwLgOuRCekZvSfXDJKAtZcbU+G1Z4QUZ3SXbq/kTmoVj
+	 w1MhoM4m/PJDe1IsEsNZpvkvqaGpBIrU0kWxVpAdZEiRZAR4SyeWzCttASciaYfz3BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTx52tFj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZVcm+Ik;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF21606A333
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 12:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C38606A333;
+	Sat, 19 Dec 2026 13:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTx52tFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE021F000D9;
-	Sat, 19 Dec 2026 12:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZVcm+Ik
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14B71F000D9;
+	Sat, 19 Dec 2026 13:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797684031;
-	bh=cmVHRws/HJ1LD+4PDXZjrpNqbmUC4E4cYnIKw9yTUFc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RTx52tFjhLoPOtnYaZ5DReaRO0Y3vjOltCqNEDk9G1C1M9HrG6Do004x/gPL2sDae
-	 Dbk6Eor4YadnPD5q4WEAeK4gaTKkSOpLTNrGWKyP5wwQjAC2gmko1OIm2k7u9cUFTg
-	 tZSowZbKLE4HF8q05DkaDOYHFWExkwUrxVESt2IUPWd8V6eRaBq+lyhk+HJG7VClNB
-	 5xrrmzxAZDKPm7s9ePCop/72hOWNk+DkcJc3JfY3r7L6i4VdN8M9p8X5pzh8vKZ6Ni
-	 qOkk4ZpTL9hL+bpZs+6q2qNi1L5+Mr54bfwl+uaeJmvfQ2a2JaONWmyarpPBFOI09M
-	 1tVsmgZQGzj+Q==
-Message-ID: <sashiko-outbox-279461@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: phy: twl6030-usb: disable usb3v3 before
- releasing it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoran Wang" <wanghr2026@mail.zgclab.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179768314819.672.16318086955629464168@mail.zgclab.edu.cn>
-References: <179767994211.20068.17367957203254547627@mail.zgclab.edu.cn>
- <179768314819.672.16318086955629464168@mail.zgclab.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797685785;
+	bh=gQ0m+LoX2zT2n22bDmSpeRGTW1KesMpydpycbE0Vw7g=;
+	h=From:Date:Subject:To:Cc;
+	b=CZVcm+IkZAd6Ypsweoa0UqYYiXC7KnlWQrjng3u2eDpTRoSftoCgDKHPIBrpcyMMv
+	 FLL4OD1mv5IEO04nVSTz/oItgBLe+TuG8xfp0vW7rlReAwqoPDfD1WWiMATN/Rtl4b
+	 00r3df/sLPVBAT7PAJf/N38KC3R0K3lKojxMolDhTf7mmxFlQhmI/7pIRB6b4hsLjR
+	 tGTu5UtWiwKRTMSOZsP9gDKJu1G1RFLtx6v6fByYvS/9owgBcgKKr6oOpTHTycJKFs
+	 xBE0dVkPgUL9uNayj6DETVzD4oh79kY3dCR5+QiNxccpAEqt0Ar+BwMLmStMkU/GBc
+	 MJz010g/i/Ryg==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Sat, 19 Dec 2026 14:09:40 +0100
+Subject: [PATCH] usb: gadget: f_rndis: prevent double-free of OS descriptor
+ table
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,97 +53,65 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 12:40:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-usb-rndis-double-free-v1-1-820c88ed226f@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDQAwF0KuErA04IwrOVUoXTedbA2UsCRZBv
+ Huh7wDv5IAbggud7Pha2Na4UOqIn+ujvSBWuRDnPk8pp1n2UPFWLaRuu74hiwPSDzqOAzTpBO6
+ IP47Fjv97u1/XD34GdrlnAAAA
+X-Change-ID: 20261219-usb-rndis-double-free-03b553eb1b6e
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Felipe Balbi <balbi@ti.com>, Michal Nazarewicz <mina86@mina86.com>, 
+ Andrzej Pietrasiewicz <andrzej.p@samsung.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797685783; l=1449;
+ i=crofts@kernel.org; s=20261015; h=from:subject:message-id;
+ bh=+flNtGMjQYCRkxtIP2UYE3iJ+Z3HeiOnjFQuIJLnjco=;
+ b=eNGxg4Ig9UpDV9+VIl6cV87PZqsizFrKwHPWulH7nlflbz3y0Jx3JHW7hO9HM81J4nfvttui7
+ pkL2KBH/RaDC/Sy4fdSFySiUKGefnTUlxFFm9qKc3SpQJmFJ8UNbb7V
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=RTDOoVwgeL4oFdASj9U+cxJuIjXuXk73zkjnGOJKbEo=
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: phy: twl6030-usb: masking shared CHRG_CTRL IRQ breaks
-  twl6030_charger
-- [Low] usb: phy: twl6030-usb: vbus_show() reads linkstat without
-  regulator_lock
-- [Low] usb: phy: missing requested real-hardware test evidence on
-  twl6030-usb v4
---
+rndis_bind() only allocates f->os_desc_table when cdev->use_os_string is
+enabled, while rndis_unbind() frees it and resets f->os_desc_n to 0
+without clearing f->os_desc_table.
 
-commit 0726d5140e0d138c6a3b05080b82290b51b23aa6
-Author: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Because ConfigFS reuses the same usb_function across bind/unbind cycles,
+if os_desc/use is toggled from enabled to disabled between binds,
+rndis_bind() skips the allocation and leaves f->os_desc_table dangling.
+A subsequent rndis_unbind() then frees the stale pointer again, causing
+a double-free.
 
-usb: phy: twl6030-usb: disable usb3v3 before releasing it
+Set f->os_desc_table to NULL after freeing it in rndis_unbind().
 
-This commit serializes twl6030_usb_irq() and twl6030_usbotg_irq() with a
-new regulator_lock mutex, guards regulator_enable() with !twl->asleep,
-and disables usb3v3 on teardown when enabled.  It also drops the
-twl->asleep =3D 0 reset in probe and masks TWL6030_CHARGER_CTRL_INT_MASK in
-twl6030_usb_remove().
+Fixes: de7a8d2d534f ("usb: gadget: f_rndis: OS descriptors support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+ drivers/usb/gadget/function/f_rndis.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/drivers/usb/phy/phy-twl6030-usb.c b/drivers/usb/phy/phy-twl6=
-030-usb.c
-> index e6b027c2c514b..d8f7c40155095 100644
-> --- a/drivers/usb/phy/phy-twl6030-usb.c
-> +++ b/drivers/usb/phy/phy-twl6030-usb.c
+diff --git a/drivers/usb/gadget/function/f_rndis.c b/drivers/usb/gadget/function/f_rndis.c
+index 7de1c5f8e326..b9e4dff9a12c 100644
+--- a/drivers/usb/gadget/function/f_rndis.c
++++ b/drivers/usb/gadget/function/f_rndis.c
+@@ -949,6 +949,7 @@ static void rndis_unbind(struct usb_configuration *c, struct usb_function *f)
+ 	rndis_opts = container_of(f->fi, struct f_rndis_opts, func_inst);
+ 
+ 	kfree(f->os_desc_table);
++	f->os_desc_table = NULL;
+ 	f->os_desc_n = 0;
+ 	usb_free_all_descriptors(f);
+ 
 
-[ ... ]
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261219-usb-rndis-double-free-03b553eb1b6e
 
-> @@ -94,6 +95,7 @@ struct twl6030_usb {
->  	int			irq2;
->  	enum musb_vbus_id_status linkstat;
->  	u8			asleep;
-> +	struct mutex		regulator_lock; /* serializes asleep, linkstat and usb3v3=
- */
->  	bool			vbus_enable;
->  };
+Best regards,
+-- 
+Joshua Crofts
 
-[Severity: Low]
-Does vbus_show() still read twl->linkstat without holding
-twl->regulator_lock?
-
-vbus_show() takes twl->lock, which is unused elsewhere, leaving a data
-race with the IRQ handlers and contradicting the regulator_lock comment.
-A sysfs reader can also see a transient linkstat value before a failing
-musb_mailbox() resets it to MUSB_UNKNOWN.
-
-Since vbus_show() runs in sleepable sysfs context, taking
-twl->regulator_lock there would serialize linkstat reads and allow the
-unused twl->lock spinlock to be dropped.
-
-[ ... ]
-
-> @@ -417,8 +437,14 @@ static void twl6030_usb_remove(struct platform_devic=
-e *pdev)
->  		REG_INT_MSK_LINE_C);
->  	twl6030_interrupt_mask(TWL6030_USBOTG_INT_MASK,
->  			REG_INT_MSK_STS_C);
-> +	twl6030_interrupt_mask(TWL6030_CHARGER_CTRL_INT_MASK,
-> +			       REG_INT_MSK_LINE_C);
-> +	twl6030_interrupt_mask(TWL6030_CHARGER_CTRL_INT_MASK,
-> +			       REG_INT_MSK_STS_C);
-
-[Severity: Medium]
-Can masking TWL6030_CHARGER_CTRL_INT_MASK here break twl6030_charger?
-
-In drivers/mfd/twl6030-irq.c, this bit maps to CHARGER_INTR_OFFSET and is
-shared with twl6030_charger_interrupt().  twl6030_interrupt_mask() writes
-the hardware mask register directly without refcounting, and
-twl6030_charger never unmasks it itself.
-
-On boards that bind both ti,twl6030-usb and a TWL6030/TWL6032 charger
-(such as omap4-epson-embt2ws.dts), unbinding this driver silences
-charger plug/unplug interrupts until phy-twl6030-usb is rebound.
-
->  	free_irq(twl->irq1, twl);
->  	free_irq(twl->irq2, twl);
-> +	if (twl->asleep)
-> +		regulator_disable(twl->usb3v3);
->  	regulator_put(twl->usb3v3);
-
-[Severity: Low]
-As reported by Greg Kroah-Hartman on v3 [1], this patch needs proof from
-real-hardware testing before being resent, along with details of how it
-was tested and verified.  Neither the commit message nor the v4
-changelog includes any hardware testing or verification information.
-
-[1] https://lore.kernel.org/r/2026121918-clutch-setback-7f9a@gregkh
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179768314819.672.16=
-318086955629464168@mail.zgclab.edu.cn?part=3D1
