@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661884;
-	b=l/o5uWTvf7WEws+Q+Yn5ggyFLCJkEjTc5ldvJaqHo+8BVwrTT9VBTj+Lmqn/eZ9KB8M/
-	 jnFdDvl2691yf6xbN6rohPg6HKPNhmGRmlPbG604MPy1kQaoh2p6c7hEEfZ28SYYdsxt6
-	 zbSow9MngcekTCqlGsz/KZ7vHgxKzBTjv+fYpWm81pkWuzhZHyLysDn9QE8bW39yaRysI
-	 tSjMv5pvjlSsJCWuGnW/P54/S9FS1hJox1krKTF8H3c4zn6Fls/GvHTvsZZClWG785bQk
-	 mEKimMqF4vUAb7J6JtPXR9nNp+s5chM8jt4ER+vwiRULbg4kIVS8GR/jrs+xXI2WdUA==
+	t=1797661955;
+	b=eJ4pdpcTVIZf7vCo39KCoGjkAHnLf/vU6yIYUzHZu8Nhrbm/C6FsRSzPuchgfZzITifG
+	 bU5CYPHy7OXUqCfxQ9ZCC7tZbSY6NYvflwjwOuUKa9blTHhwQ4Uf6gmHjGHhbnXhJWCgh
+	 TBL2xu2p0eOCNIFgGXXCwxi42bvCksn4E+Gk5hMVT4qoKsdmNCMq2Ru79RqrfWrNWoq9B
+	 ukbdQoSgPD0/tItJuTaqlohbetu7JdkAdBanJA+kJQ9W5K4xCpwSD0sLYwG2v+ov2anQ/
+	 YZF+e8lp4xSbp6bgLrrwTivnjlMUKrGVvlCZBMcDYCkCA8D1W/UnZEwVJHkAG3vzSog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661955;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mud39IOQauDwaekh/4pX0MgLsIZwjNSFknRyh8icqgU=;
-	b=PM6vfPecQB0Q1/Cxyaf8BtFANtjoJ8RhaTNUyZDyfeRpEaXk4PFlkVUYHI3IRoEEm8Ag
-	 O/ezU/omP8k7yo7Q3DqA1iGLn2o74Lg61soalrQQKkjTPthinl4w96FzIFNG3fe46m5pi
-	 Y7kEpDloULPwZeIxR+8nMkjF5ymB2nS/K4d7OaIcoJTtKsL31tuha1vibQ9gdySDwuDKt
-	 MKMO1JfW7A73d3Y1ddYanpsrUxXh/4A7pxwUfnsiG1WGTtyGjRbvE+apQCiAIPlLVfomg
-	 xh6aLX1Nb1iFBX0a33ib/sIfGzvNXwFWXnjSGmzM4LwnHH597HGN+eYJvImLySkFsng==
+	bh=q8Ag+X2YJzCeyHf23CXrmUNHFntNcYR7pRoSdhYEobs=;
+	b=g6Uz4NGAtnPASRS+JsbUROzqUdnPscYVDeFNWMAcyx0fMy8zAgS+pS7tEVz4PFAOPWJY
+	 AKZvQOOqTWOYVRzHZK+QlLGK86BQoVI4L2rpkPoMo18DeCdrhu39m20wkTQxv5Vk8+vTJ
+	 jp2nzcV0zDKacqk1KPBfK3zs/GWDHZITphfsahXw6BEIJnblx5jXDT/6mKS9NjMAKXzft
+	 jUfpUeyj9PaQAz16wq+TGjs4oMv5A1At1j0FZZCPA10dy68QKvnOCx+p6rNHV+GPBBt0B
+	 /t6QTrhZH3JYCoRMqUUJNLYcK2I0CWVE8ZehxPBeyKRaAMPMYeTGqEQRw53fG37NBkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOTOtufQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InSVwOBL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FAD606A32D
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:31:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7984B606A32D
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOTOtufQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509311F000D9;
-	Sat, 19 Dec 2026 06:31:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InSVwOBL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC54C1F000D9;
+	Sat, 19 Dec 2026 06:32:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797661883;
-	bh=mud39IOQauDwaekh/4pX0MgLsIZwjNSFknRyh8icqgU=;
+	s=k20260515; t=1797661955;
+	bh=q8Ag+X2YJzCeyHf23CXrmUNHFntNcYR7pRoSdhYEobs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cOTOtufQholesrtWHW8xO/u7dcKy8kGquef7PP8VQ7R+S9u5OdRSzzx2ilE4uQZvP
-	 nuBCl23DFENyGpf4DCHfvo1g16dRY2fWMivxif+yMSS7Cs6RfHDBw7x1NEKxBa2NYT
-	 AL4Qhcdaoh1BkfxPfAd2srXAHXeO6S4GIO2ViSind70S5xy2wmnt7/PWKyJoqnhwJ8
-	 RAgqo1vVy/wcUaUeBI5RGmmG9huxBQKQ1AupkjWwVXPeiuzlNGSwf2MZu6ZvGsMZSN
-	 98ZOJ2dg/EpOF6FCNO3FsKeeUvIS8UceX/KpkS8mp9hqgq7LNz851bdLJfaTbOJ2i1
-	 XY7qyPSUFPdiw==
-Message-ID: <sashiko-outbox-279107@kernel.org>
+	b=InSVwOBL76eI586uqvwhQuHMwKuoEKsNqr4CJBzfwEpz+KkILPOtMDwW7xGQo0+iR
+	 IEgMROI4GMgSOzeZhl0QmqYf8LZxV4ca2FzrNef+fKE2ch6TBi7vxjvs90i9E11EPJ
+	 W+dkSZm4ZNOI01xzpCyk94hIU14LtWUlZgfsXbsssTvIEuOMDM3FNwovdY8freai9y
+	 w3NqukM4Cs7EFWeOJ00KEkyCNhESKT97Gc2v0usy4gTVIir8OBHMZxWZe3SmsgM7ib
+	 4f8b3NQP8nsU/ovppVEWmjm9Ql9mETFGJkav0VVYRoE5rIJw//fUtSfcUv92C32wrO
+	 KGwq6bcrXcyQg==
+Message-ID: <sashiko-outbox-279110@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] usb: dwc3: Add glue hooks around the core soft
- reset
+Subject: Re: [PATCH 1/7] usb: xhci: Add platform hooks around the host
+ controller reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "RD Babiera" <rdbabiera@google.com>
 Cc: linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261219062115.3928958-11-rdbabiera@google.com>
+In-Reply-To: <20261219062115.3928958-10-rdbabiera@google.com>
 References: <20261219062115.3928958-9-rdbabiera@google.com>
- <20261219062115.3928958-11-rdbabiera@google.com>
+ <20261219062115.3928958-10-rdbabiera@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,52 +61,58 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 06:31:22 +0000
+Date: Sat, 19 Dec 2026 06:32:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] usb: dwc3: missing DWC3_DCTL readback before
-  dwc3_soft_reset_asserted()
+- [Medium] usb: xhci: unflushed posted CMD_RESET write before
+  xhci_reset_asserted()
 --
 
-commit c4a05b356f48bebe5bb4dcdd74a9b00cafbaa95b
+commit 1035bf87e2299849834dfcfc7faed3c017c34b28
 Author: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-usb: dwc3: Add glue hooks around the core soft reset
+usb: xhci: Add platform hooks around the host controller reset
 
-This commit adds soft_reset_prepare, soft_reset_asserted, and
-soft_reset_done callbacks to struct dwc3_glue_ops and calls them around
-DCTL.CSFTRST in dwc3_core_soft_reset().
+This commit adds optional reset_prepare, reset_asserted, and reset_done
+platform hooks around USBCMD.HCRST in xhci_reset(), and wires them up for
+xhci-plat drivers via xhci_plat_priv.
 
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index 46d793d20576c..504f266f1af48 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-
-[ ... ]
-
-> @@ -381,11 +382,15 @@ int dwc3_core_soft_reset(struct dwc3 *dwc)
->  	if (dwc->current_dr_role =3D=3D DWC3_GCTL_PRTCAP_HOST)
->  		return 0;
+> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+> index 6a2716de0f1b6..3e954b961bbd9 100644
+> --- a/drivers/usb/host/xhci.c
+> +++ b/drivers/usb/host/xhci.c
+> @@ -198,11 +198,15 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_u=
+s)
+>  		return -EBUSY;
+>  	}
 > =20
-> +	dwc3_soft_reset_prepare(dwc);
+> +	xhci_reset_prepare(xhci);
 > +
->  	reg =3D dwc3_readl(dwc, DWC3_DCTL);
->  	reg |=3D DWC3_DCTL_CSFTRST;
->  	reg &=3D ~DWC3_DCTL_RUN_STOP;
->  	dwc3_gadget_dctl_write_safe(dwc, reg);
+>  	xhci_dbg_trace(xhci, trace_xhci_dbg_init, "// Reset the HC");
+>  	command =3D readl(&xhci->op_regs->command);
+>  	command |=3D CMD_RESET;
+>  	writel(command, &xhci->op_regs->command);
 > =20
-> +	dwc3_soft_reset_asserted(dwc);
+> +	xhci_reset_asserted(xhci);
 
-[Severity: Low]
-Should dwc3_core_soft_reset() read back DWC3_DCTL before calling
-dwc3_soft_reset_asserted()?
+[Severity: Medium]
+Does writel(command, &xhci->op_regs->command) need a readback flush before
+calling xhci_reset_asserted()?
 
-dwc3_gadget_dctl_write_safe() issues a posted writel() to dwc->regs, mapped
-via devm_ioremap_resource().  Without a readback to flush the write, a delay
-in soft_reset_asserted() can start early or a glue/PHY write can reach the
-PHY before DCTL.CSFTRST hits the core, defeating the reset workaround.
+On buses with posted writes (such as arm64 Device-nGnRE mappings used by
+xhci-plat, where writel() has no post-write barrier), delays or writes to a
+separate phy or clock block in reset_asserted() are not ordered after
+CMD_RESET reaches the controller.
+
+That can shorten the post-reset settle window or let phy clock restoration
+overtake the reset write, defeating hardware workarounds that rely on
+reset_asserted() running after reset is asserted.
+
+On non-Intel hosts (since XHCI_INTEL_HOST needs a 1 ms delay before reading
+HC registers), a dummy readl(&xhci->op_regs->command) when reset_asserted
+is set would flush the posted write, matching xhci_enable_interrupter().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219062115.3928=
-958-9-rdbabiera@google.com?part=3D2
+958-9-rdbabiera@google.com?part=3D1
