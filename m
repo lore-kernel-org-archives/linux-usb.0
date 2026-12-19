@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662129;
-	b=0gdsaW+QIxGwY+QdhZO/QL8HcYPxwHm0iWblKWwz9bnjqqy+aBVHT6f10IuA5DJdfL+j
-	 cqVNrjn6be/HbDJCi48PBxP1DUNROriy6M5rPt/56PN3bYxsqID6La0lWUMzJ+uTHS6XD
-	 u6KDb0p9O/q6iMGG1uY/CSOTQcz5jfNj6pEIaMkbyoEku31SbTAhVoHIkvnyx/FVJ3IDW
-	 E+SQDImO2lJB0cUfYWnr+D+pdEI6Yo68UwS4Mxx/16NIeC/vquHbM+g0/QM+xRtQubYID
-	 QSTIXEQAq+j/bRmzOhU3zcjZaWH5RmAV3dReNrAhCSm3z6suR/rh0TDFidB16blViyw==
+	t=1797662267;
+	b=rKyedW2P9hy7Oaic9y6k5iV0jM4ze1J1BVP9houyxhZqpkrKgltwj3TqRlo10DOjsWCY
+	 ue9rj/UUDCEAGdt/bbz9catrMeAq0yYti8KVygC1jZqgNPJY9vX6/XThm4G+c6TVSo/Mm
+	 jm3s3jBrsQpChH8MGOGKqEl1wOMUvUxo5yJ1h+yg2mQ55pgpDM0r0XcdjD9+XUg2zQB1T
+	 OKunySVfpdKoV1TlAKrSPAZNeohkLsVKxJQFS9g3XQNUvdfl0UcP110QHalS4Rq/XoSnU
+	 QtFLDBe6sBNNhkeDvQ6tT3jau0oJDah68DHgwWWxAjN/0Repa+TfoKLDqnF0pA3+o/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662267;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cLo3JZOs8wIAsUO9PTPfqTARBrOCsv0ghIRb9f2Wm2s=;
-	b=iQQ7ONqwVTBv9gvdG+TMsPraecwTsvL2uNa8GLePjZd9Xg/7ml/G7EjGlmvHzgFaMiBT
-	 URTMinrsfqMJKwJfT+jJkwkFH6b0Cf8sZJ4bGOM9tkjCr9KBIpB4IbejxLPJ9EPkVx75d
-	 613GVVVN/4zDezOjm0vLYmipUNUPQpg3h5p2z+jLI0oll0ai4dUfqhJNdLc2yByM7SABa
-	 HWDH37+4BvuLgUeBNATMX1h/DA7zWrTEXvq3+vDk9RPlH5vwHqN5jx2m7bds1FSlPloLO
-	 fDRioCMPSlFPcShHV1l4i8mSzyUu5rL/WRN3koVqQ+lx9o9y7u4W75Ut23UIFB8f+jw==
+	bh=cgukV41hzAfoGm/xUsjgKwmAaI8TbpO+nIapNBYtk+A=;
+	b=oDwtblKVC3y82bZx/HDG/fniRQACgcSL80sqco61DU4rsa2P+J2ovVxv147mg8cNbD8n
+	 03c7xUYeqAPrXN9hEOv2l+w7mVum+himUXleQKW1E//YKIjSx+TBFdZ0tPNx0OPoSwsu0
+	 6pgOn9btCPSlYnmejL6YWxMOruEBMSGKCqIfVxAcSAdxLCeNsfUx/qbBIfGak/YlLsirP
+	 s6dJyGIkYxb+DY/CgMURxs/Rnx8BVWdJpUz6MkoWOdDGSaCkyOy8lRAUVForqeuq+bdRc
+	 sSJJITqvVzf2+vBm2hs2Gua8+u/02STvTZ6QB0oNQ1SEc5n+oZt1y/xfY7SLSJrD3dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAb2yU2F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOTTFQ77;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED3D606A32D
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5435A606A32D
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAb2yU2F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7BA1F000DA;
-	Sat, 19 Dec 2026 06:35:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOTTFQ77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C069F1F000D9;
+	Sat, 19 Dec 2026 06:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662129;
-	bh=cLo3JZOs8wIAsUO9PTPfqTARBrOCsv0ghIRb9f2Wm2s=;
+	s=k20260515; t=1797662267;
+	bh=cgukV41hzAfoGm/xUsjgKwmAaI8TbpO+nIapNBYtk+A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EAb2yU2F5iZ6lWdjmDjll1FL1zFZGRs/wIjdmBKKw1MGzePGcH0SNh6BHWRV8NAfz
-	 b7jtCY6HCKfFRseipyIcfh/2vGiqo6jUrKZH5/81aapuFKk5QtzFhjoGFz3wRhxvMR
-	 A0UKxHpJDRxBAQOXL6S56RaZRCdlxRuX1MHf6we09NpuXya7BALOmm2XDn/DYsAIH9
-	 r3HJd06/WPEEMBQkaJ2+OvlFv1RwJKkruPH1flr3ZQ0pJ3sXCZ0xm0fS08Q8edcL41
-	 OPvK5xMOxmk5uTEc/wcScyeUWZQgVgyzIwNE5eHxkAEFW5kM0oPucknqJjvgTB+MeC
-	 gNEGVwFzlPs3w==
-Message-ID: <sashiko-outbox-279117@kernel.org>
+	b=GOTTFQ77KkShqhSLSbrX8ts5aE5K5Z9oBo0QVbui58IPpbzEnB4DyZUu4gxj1Bkm2
+	 /ZqtdcrPW55zZcww+ByoUeOo6bT23XIA55HTdEkvjMJWlUSFOjLk5cIy9SaweJK9nf
+	 M1M+v+Fny4CP77RRAFliwhABqGyENffEuvNg8xQ8UjXp8HNOToOvbqf4YI2gGbeW26
+	 VGg+jSDSRVcyiQQGEMtSmrDphdrdvdsOLkOajketqIhNsYSn4F8S5cnSgjlLcJe9EA
+	 B15z9NzY5thnCVjXZS5yZ3y7383C3XpVyACJQ2hRs4IYXz+5EXqErsB+wWOTEy22Vk
+	 yoBvNB1WPLVjg==
+Message-ID: <sashiko-outbox-279120@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/7] phy: google: Add USB3 API for the STAR 6887553 DWC3
- soft reset workaround
+Subject: Re: [PATCH 5/7] usb: dwc3: gadget: Serialize SUSPHY in exit against
+ the soft connect
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "RD Babiera" <rdbabiera@google.com>
 Cc: linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261219062115.3928958-15-rdbabiera@google.com>
+In-Reply-To: <20261219062115.3928958-14-rdbabiera@google.com>
 References: <20261219062115.3928958-9-rdbabiera@google.com>
- <20261219062115.3928958-15-rdbabiera@google.com>
+ <20261219062115.3928958-14-rdbabiera@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,259 +61,69 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 06:35:28 +0000
+Date: Sat, 19 Dec 2026 06:37:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] phy: google: google_usb3_phy_init() leaves ss_rxdet_disable
-  override masked
-- [Medium] phy: google: missing ss_rxdet_disable override unwind on init
-  error and exit
-- [Medium] phy: google: exported USB3 helpers access MMIO without RPM or
-  init state check
-- [Medium] phy: google: lockless USB3 helpers race with
-  google_usb_set_orientation()
-- [Medium] phy: google: unlocked MMIO RMW in USB3 helpers races with
-  phy_exit()
-- [Low] phy: google: disabled stubs return -EOPNOTSUPP instead of 0 for
-  NULL phy
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: dwc3: dwc3_host_exit() SUSPHY write races with
+  xhci_reset()
 --
 
-commit 1b3324bab1758de7989854ba55df5757dcf15f47
-Author: RD Babiera <rdbabiera@google.com>
+commit 0cc1a78500f72e4cf4db147a7b7e3baae8acd5a9
+Author: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-phy: google: Add USB3 API for the STAR 6887553 DWC3 soft reset workaround
+usb: dwc3: gadget: Serialize SUSPHY in exit against the soft connect
 
-This commit maps the usb3_core register region, enables the
-ss_rxdet_disable override during USB3 PHY init, and exports three
-lockless helpers for the DWC3 glue to mask TCA requests and force the
-MPLLA off across controller soft resets.
+This commit takes dwc->connect_mutex around dwc3_enable_susphy(dwc, true)
+in dwc3_gadget_exit() so SUSPHY is not enabled while a concurrent pullup is
+in soft reset.
 
-> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-> index 2acdb2b0e5344..d441c4c4a985b 100644
-> --- a/drivers/phy/phy-google-usb.c
-> +++ b/drivers/phy/phy-google-usb.c
-
-[ ... ]
-
-> @@ -392,6 +425,12 @@ static int google_usb3_phy_init(struct phy *_phy)
->  	set_pmgt_ref_clk_req_n(gphy, true);
->  	struct google_usb_phy *pmgt_ref_clk_req_dev __free(pmgt_ref_clk_req_n) =
-=3D gphy;
+> diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> index 9164698fffd8a..c902e759ab5bf 100644
+> --- a/drivers/usb/dwc3/gadget.c
+> +++ b/drivers/usb/dwc3/gadget.c
+> @@ -5017,7 +5017,12 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+>  		return;
 > =20
-> +	/*
-> +	 * STAR 6887553: mask Type-C requests until the first controller soft
-> +	 * reset has completed
-> +	 */
-> +	set_ss_rxdet_disable_override(gphy, true);
-
-[Severity: High]
-Can this leave the ss_rxdet_disable override stuck enabled and break
-USB3 TCA mode switching?
-
-At this commit, nothing in the tree clears the override, so
-google_usb3_phy_power_on() and google_usb_set_orientation() run with TCA
-requests permanently masked.
-
-Even with commit "usb: dwc3: google: Add STAR 6887553 soft reset
-workaround", host-mode resume runs dwc3_core_init() in host role.
-dwc3_core_soft_reset() returns early without calling
-dwc3_soft_reset_done(), leaving TCA masked during dwc3_phy_power_on().
-
-Controllers where dwc3_google_needs_reset_wa() is false also never clear
-the override that google_usb3_phy_init() unconditionally set.
-
-> =20
->  	ret =3D clk_bulk_prepare_enable(inst->num_clks, inst->clks);
->  	if (ret)
->  		return ret;
+>  	cancel_work_sync(&dwc->err_recovery_work);
+> +
+> +	/* Don't set SUSPHY while a concurrent pullup is in soft reset */
+> +	mutex_lock(&dwc->connect_mutex);
+>  	dwc3_enable_susphy(dwc, true);
+> +	mutex_unlock(&dwc->connect_mutex);
+> +
+>  	usb_del_gadget(dwc->gadget);
+>  	dwc3_gadget_free_endpoints(dwc);
+>  	usb_put_gadget(dwc->gadget);
 
 [Severity: Medium]
-Should set_ss_rxdet_disable_override() be unwound on google_usb3_phy_init()
-failure and in google_usb3_phy_exit()?
+Does dwc3_host_exit() in drivers/usb/dwc3/host.c have the same race against
+xhci_reset()?
 
-The other setup steps in google_usb3_phy_init() attach __free() guards and
-are undone in google_usb3_phy_exit(), but CTRL_IF_OVRRD_SS_RXDET_DISABLE is
-left set if clk_bulk_prepare_enable() or a later step fails, or if
-google_usb3_phy_exit() runs before a soft reset clears it.
+dwc3_host_exit() calls dwc3_enable_susphy(dwc, true) before
+platform_device_unregister(dwc->xhci).  While dwc->xhci is still
+registered, a concurrent child xHCI runtime resume can run xhci_reset(),
+which invokes the glue soft-reset hooks without holding dwc->lock:
 
-Because TCA registers are written before inst->rsts is deasserted,
-asserting inst->rsts during unwind or exit does not clear the override.
+CPU0                              CPU1
+dwc3_host_exit()                  xhci_resume()
+                                    xhci_reset()
+                                      xhci_reset_prepare()
+                                        dwc3_soft_reset_prepare()
+  dwc3_enable_susphy(dwc, true)
+                                      writel(CMD_RESET, ...)
+                                      xhci_reset_asserted()
+                                        dwc3_soft_reset_asserted()
+                                          <-- PHY access while suspended
+  platform_device_unregister(...)
 
-[ ... ]
+If dwc3_host_exit() enables SUSPHY between xhci_reset_prepare() and
+xhci_reset_done(), the USB3 PHY suspends mid-reset before the glue hooks
+finish accessing PHY registers, causing the same fabric timeout.
 
-> @@ -472,6 +511,107 @@ static const struct phy_ops google_usb3_phy_ops =3D=
- {
->  	.power_on	=3D google_usb3_phy_power_on,
->  };
-> =20
-> +/**
-> + * google_usb3_phy_set_ss_rxdet_disable_override - control ss_rxdet_disa=
-ble override
-> + * @_phy: initialized USB3 PHY
-> + * @ovrd_en: true to override ss_rxdet_disable to 0, false to release it
-> + *
-> + * Part of the Synopsys STAR 6887553 workaround. Hold enabled across a
-> + * controller soft reset to mask TCA requests.
-> + *
-> + * Context: Any context.
-> + * Return: 0 on success or if @_phy is NULL.
-> + */
-> +int google_usb3_phy_set_ss_rxdet_disable_override(struct phy *_phy, bool=
- ovrd_en)
-> +{
-> +	struct google_usb_phy_instance *inst;
-> +	struct google_usb_phy *gphy;
-> +
-> +	if (!_phy)
-> +		return 0;
-> +
-> +	inst =3D phy_get_drvdata(_phy);
-> +	gphy =3D inst->parent;
-> +
-> +	set_ss_rxdet_disable_override(gphy, ovrd_en);
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(google_usb3_phy_set_ss_rxdet_disable_override);
-
-[Severity: Medium]
-Can the lockless USB3 helpers race with google_usb_set_orientation()?
-
-google_usb_set_orientation() holds gphy->phy_mutex while
-program_tca_locked() polls wait_tca_xa_ack() for up to 110 ms.  Because
-the exported helpers do not synchronize with it, a Type-C orientation
-change can interleave with a controller soft reset:
-
-CPU0                                CPU1
-dwc3_core_soft_reset()
-  ..._set_ss_rxdet_disable_override(phy, true)
-  google_usb3_phy_mplla_force_off()
-  /* asserts DCTL.CSFTRST */
-                                    google_usb_set_orientation()
-                                      mutex_lock(&gphy->phy_mutex)
-                                      program_tca_locked()  <-- mid-reset
-  google_usb3_phy_mplla_override_release()
-  ..._set_ss_rxdet_disable_override(phy, false)
-
-The reverse interleaving can also mask ss_rxdet_disable and force MPLLA
-off while program_tca_locked() is waiting for xa_ack, causing TCA
-timeouts or wedging the TCA block.
-
-> +int google_usb3_phy_mplla_force_off(struct phy *_phy)
-> +{
-> +	struct google_usb_phy_instance *inst;
-> +	struct google_usb_phy *gphy;
-> +	u16 reg;
-> +	int ret;
-> +
-> +	if (!_phy)
-> +		return 0;
-> +
-> +	inst =3D phy_get_drvdata(_phy);
-> +	gphy =3D inst->parent;
-> +
-> +	reg =3D readw(gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-
-[Severity: Medium]
-Can the exported helpers access usb3_core_base and usb3_tca_base while
-the PHY is runtime-suspended or uninitialized?
-
-None of the three exported helpers check gphy->phy_state or ensure
-gphy->dev is runtime-active before touching MMIO.  In dwc3_core_init(),
-phy_init() drops its runtime PM reference before returning, and
-phy_power_on() does not take one until after dwc3_core_soft_reset().
-
-During dwc3_core_soft_reset(), gphy->dev holds no runtime PM reference
-and has no autosuspend delay.  Touching usb3_core_base or usb3_tca_base
-with the PHY power domain off or clocks gated can trigger a bus fault or
-hang.
-
-[ ... ]
-
-> +int google_usb3_phy_mplla_override_release(struct phy *_phy)
-> +{
-> +	struct google_usb_phy_instance *inst;
-> +	struct google_usb_phy *gphy;
-> +	u16 reg;
-> +
-> +	if (!_phy)
-> +		return 0;
-> +
-> +	inst =3D phy_get_drvdata(_phy);
-> +	gphy =3D inst->parent;
-> +
-> +	reg =3D readw(gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-> +	reg &=3D ~SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_EN;
-> +	writew(reg, gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(google_usb3_phy_mplla_override_release);
-
-[Severity: Medium]
-Can the unlocked MMIO read-modify-writes in these helpers race with each
-other and with google_usb3_phy_exit()?
-
-google_usb3_phy_exit() holds only gphy->phy_mutex while asserting
-inst->rsts and disabling inst->clks.  Meanwhile, DWC3 error recovery is
-not serialized against gadget suspend:
-
-CPU0                                CPU1
-dwc3_err_recovery_work()
-  dwc3_gadget_soft_connect()
-    dwc3_core_soft_reset()
-      ...
-                                    dwc3_suspend_common()
-                                      dwc3_gadget_suspend()
-                                      dwc3_core_exit()
-                                        google_usb3_phy_exit()
-                                          reset_control_bulk_assert()
-                                          clk_bulk_disable_unprepare()
-      google_usb3_phy_mplla_override_release()
-        readw(usb3_core_base + ...)   <-- clocks off / reset asserted
-
-Concurrent callers of the Any-context helpers can also lose bits during
-unlocked RMWs on TCA_CTRLSYNCMODE_DBG2_OFFSET and
-SUP_DIG_MPLLA_OVRD_IN_0_OFFSET.  An atomic-safe spinlock protecting the
-RMWs and phy_state transitions would prevent both races.
-
-> diff --git a/include/linux/phy/phy-google-usb.h b/include/linux/phy/phy-g=
-oogle-usb.h
-> new file mode 100644
-> index 0000000000000..323616715f6ae
-> --- /dev/null
-> +++ b/include/linux/phy/phy-google-usb.h
-
-[ ... ]
-
-> +#else
-> +static inline int google_usb3_phy_set_ss_rxdet_disable_override(struct p=
-hy *phy,
-> +								bool ovrd_en)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline int google_usb3_phy_mplla_force_off(struct phy *phy)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline int google_usb3_phy_mplla_override_release(struct phy *phy)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-
-[Severity: Low]
-Should these stubs return 0 when phy is NULL?
-
-The real implementations return 0 for a NULL phy, matching
-include/linux/phy/phy.h stubs.  With CONFIG_PHY_GOOGLE_USB=3Dn and a NULL
-usb3_phy, dwc3_google_soft_reset_prepare() in commit "usb: dwc3: google:
-Add STAR 6887553 soft reset workaround" logs spurious -EOPNOTSUPP errors.
+Calling dwc3_enable_susphy(dwc, true) after
+platform_device_unregister(dwc->xhci) would avoid racing with xhci_reset().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219062115.3928=
-958-9-rdbabiera@google.com?part=3D6
+958-9-rdbabiera@google.com?part=3D5
