@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797658729;
-	b=PSVITditA3uEvvG060lNPEFVhVAbPtYL4MMz5IyLOrjiB6WzKbfZtwdsfC6h2bWRQvBi
-	 8eqUrFK4DfbX2HRd1C/JP0FEyT7WT8kn8DAbpquQa4mJMl9Bzk5w3qKC6uZnHPX3q8vVv
-	 tPcUIeq31UaSlalc4ZMgCr6XdOnt7wrFWl05fXQD9FBH9Ad7NPAvqhbLQcxiPuWhSJX77
-	 WPn9J17NOkFjfml8VX15poroZfAS1bMSsmpfNs9Dj7QSXGGeCwnxAkECv/riNkUodV0qX
-	 G2PDFITAo6QYSZjHX2K131uG4tiu2DfRsw4jIbUeAhL2IS1XIHTtzHslg7UT99S3JSA==
+	b=kBSQ+hLucRyYwokNGqPEecDGVvq59PBYSeNYEh4OnfDQQSHsF0VfVii/RMzYjG+Ip+ER
+	 Yve/J++DXjAxBkPw9SVDDad5t+PgwKgC/Ws2XiRlGRXNI9wlEZyTRO7ldPqYU1/ToT3iW
+	 LoORlu2QapLEJz7sTeVenvQHn4SS0GtyCKLfrd1kxsN+xRyNH7kIJHPGkW8aEv6GdddOp
+	 0u/5Wg1J4nNdyoRBxQaKAJAQJ+qRiIvYwmnFzZHB40ZifUb0l9AOTo7MZm6hxv/40qK9S
+	 uBv4qFakaCLXPw4UjiP7Z8DS+99Ovn/8+IMnEkjp/zc+zCDRZ2RbKyyaZvaQd/yxbyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797658729;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0OrUxt5KXytc9O/fBVHFpgPGygv/smM1qItQkqIzAcQ=;
-	b=LlIv9kW/9L7pMrQ6pqGGpD4tY3hYoxe4SaGI6aNEVNAqn+bpMYkUGY1/RWRgiln5O/Pk
-	 yU4AC5kAPzrRDrKJQZGBHCgQb4TsK6shRK2TkviFFRlp61LBh477dHwLeQ9paV1rmfkXh
-	 vkBTz0SvcZNg9QOynOakxXOdBah5VLo4uCDC2EvkuuPsc02WjrXW2MTDxzKR/GNaquPyS
-	 MThDsUA99r7FfFRx/4REKImuJLjGt40cB8P7YdQVPClRIyuEga9m0NAB1b376fRDkJFdz
-	 5MZt3XIjBcnkWllj6DcZN3D7WWDOg510kXlJoBJ7ZhUj0Px853IuFTd8YVjdCqKbvNg==
+	bh=s/WlsaIJ7MuvqBpYbiOe6snCDIVUtOqgseXlidRTTSI=;
+	b=KM6Nmfnqb6Mn1uBDUVnsCzJvU1DChId1R9Fm7b+M/ZAI2EawmWTq/x5uXqpixWSocxNT
+	 l3GIntcHE75WHnE6iBz3VPmf4LTMdd/IbstGLpyyiu2kPzrdAJIITGEwnzTYxnCrlMuYL
+	 8qJISFC4hwJsDDh7gcAMpKDgaseVHSbCbAyosWt9jGgKJyz5ZqkZr5Z9a3cF2MaU4dW/U
+	 WcAmo1X1xV/gmm0ULcYWs5dw6cjeo7FVmkUYM7XO7RhznOREkuIiRTxp/pI7TeWrGSiqb
+	 11iNSaPlyhHq0/0Ux/oSpRMLeN+guF2ffp88E8p0z4nojnbcU5zEEYZ4ZXGplNgJQKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFPhFOgI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KW4S7WtB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40B8606A339
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A86E606A681
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:38:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFPhFOgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC65E1F000D9;
-	Sat, 19 Dec 2026 05:38:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KW4S7WtB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 546A01F000D9;
+	Sat, 19 Dec 2026 05:38:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797658728;
-	bh=0OrUxt5KXytc9O/fBVHFpgPGygv/smM1qItQkqIzAcQ=;
+	s=k20260515; t=1797658729;
+	bh=s/WlsaIJ7MuvqBpYbiOe6snCDIVUtOqgseXlidRTTSI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SFPhFOgIheGqGzxydP8aQqL6Cnj/AloN/wKH8s0NlaMzVcJHNXbze+ObXnvgTf9/Q
-	 OxCt/3kF7UrHydFmPYQGMeUm7hwrmMttzFWeTIIZaeXPTtZQLOlL/A2k9Vdbje5Niz
-	 0ou+vW3Fi98in0GG2ZFAJkfMJpK3DOSGd5y89TCw2KLOu/IaLjUZMIjWCNAT9aSSKS
-	 jGU6aHPRBpUcms5PZ1VsGs14LdU9S4ZNkQTaGE8UNG3s4ChlQQHGPqRjUqVZb5iH8y
-	 Lm3LzG3+En706L7Pkfd9dZ7lAVGj49eqs1ki2mpqVz6H+0jalQ0USfBBaCCGPoc2D4
-	 xVG4RljbMr8CA==
-Message-ID: <sashiko-outbox-279057@kernel.org>
+	b=KW4S7WtBUtonhPqtVXAMAWfD0RFRbu2ZUCtkvY3P8mCNropMNWgjIlEfcsyMD034R
+	 DgNmfgUmTtXzHCOB+9MCgL33tcxBdKu+/ZwadnuN8lZfiluXXtlpxFAQbgBAtCbJGY
+	 5p5U64vZiHSOaF+r80F8yr3ayRCug7L5oJYNs5NeKAgEVI57rxRdInk9zj8LEt8n4c
+	 aAy7w3nJfkUL5HR52Lm780kk/a5W2Jnfkes8B+sMZLNJgkAGG/iK5o8kca9/BHfPox
+	 fsG0DygMzHW5dGb5CEbHfYxp7oEOGTN1IQnUelZQ+YJjKxCX5gM0fzLyt8HlVIgeMv
+	 ML5todanSP9zQ==
+Message-ID: <sashiko-outbox-279058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v12 11/12] r8152: add TGPHY register access for
- RTL8157 and RTL8159
+Subject: Re: [PATCH net-next v12 12/12] r8152: enable UPS for RTL8157 and
+ RTL8159 QFN68
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chih Kai Hsu" <hsu.chih.kai@realtek.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218053749.45769-12-nic_swsd@realtek.com>
+In-Reply-To: <20261218053749.45769-13-nic_swsd@realtek.com>
 References: <20261218053749.45769-1-nic_swsd@realtek.com>
- <20261218053749.45769-12-nic_swsd@realtek.com>
+ <20261218053749.45769-13-nic_swsd@realtek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -63,103 +63,189 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 19 Dec 2026 05:38:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] r8152: uninit stack reads in wait_tgphy_cmd_ready() and
-  r8157_phy_read()
-- [Medium] r8152: wait_tgphy_cmd_ready() wedges NIC and leaks TX skbs
-  without recovery
+- [Medium] r8152: r8157_init() skips USB_FW_USB_VER clear and RTL_VER_16
+  restore wait
+- [Medium] r8152: unrecoverable RTL8152_INACCESSIBLE latch in
+  r8157_ups_en()
+- [Medium] r8152: rtl8157_runtime_enable() writes PLA registers before
+  r8157_ups_en()
+- [Medium] r8152: inconsistent BACKUP_RESTRORE wait for RTL8157 in
+  r8157_ups_en()
+- [Low] r8152: missing RTL8152_INACCESSIBLE guard in r8157_ups_en()
+- [Low] r8152: r8157_ups_en() duplicates r8159_wait_backup_restore()
+  poll
+- [Low] r8152: r8157_ups_en() clears hardcoded USB_FW_USB_VER instead of
+  fw_ver_reg
 --
 
-commit 92414415915dd1ef484ad0cbaff0c99d35298d0e
+commit edf36509a58ff9109546a99015528c2ec370ca72
 Author: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 
-r8152: add TGPHY register access for RTL8157 and RTL8159
+r8152: enable UPS for RTL8157 and RTL8159 QFN68
 
-This commit routes PHY register accesses through per-chip rtl_ops.phy_read
-and phy_write hooks and adds a TGPHY command channel implementation for
-RTL8157 and RTL8159.
+This commit adds r8157_ups_en() and enables UPS on runtime suspend and
+resume for RTL8157 (RTL_VER_16) and RTL8159 QFN68 (RTL_VER_17_QFN68).
+It also extends r8156_ups_flags() with per-speed EEE flags and 5G/10G
+speed entries, and switches r8157_init() to call r8157_ups_en(tp, false).
 
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index c00168f7145af..20402ab8d4caf 100644
+> index 20402ab8d4caf..4d6772272d005 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
 
 [ ... ]
 
-> @@ -1672,6 +1681,60 @@ static void ocp_reg_write(struct r8152 *tp, u16 ad=
-dr, u16 data)
->  	ocp_write_word(tp, MCU_TYPE_PLA, ocp_index, data);
+> @@ -4390,6 +4428,55 @@ static void r8156_ups_en(struct r8152 *tp, bool en=
+able)
+>  	}
 >  }
 > =20
-> +static int wait_tgphy_cmd_ready(struct r8152 *tp)
+> +static void r8157_ups_en(struct r8152 *tp, bool enable)
 > +{
-> +	u16 ocp_data;
-> +	int ret;
-> +
-> +	ret =3D read_poll_timeout(ocp_read_word, ocp_data,
-> +				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
-> +				!(ocp_data & TGPHY_CMD_BUSY),
-> +				2000, 20000, false, tp,
-> +				MCU_TYPE_USB, USB_TGPHY_CMD);
-> +	if (ret) {
-> +		rtl_set_inaccessible(tp);
-> +		dev_err(&tp->intf->dev, "TGPHY cmd busy timed out\n");
-> +		return ret;
-> +	}
+
+[ ... ]
+
+> +		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+
+[Severity: Low]
+As reported by Jakub Kicinski on v7 [1], can this check test uninitialized
+stack bytes when RTL8152_INACCESSIBLE is already set?
+
+generic_ocp_read() returns -ENODEV without writing to the caller's buffer
+when RTL8152_INACCESSIBLE is set, and ocp_read_word() ignores that return
+value and returns its uninitialized stack variable.  Even if the USB_MISC_0
+read itself fails and sets RTL8152_INACCESSIBLE, get_registers() fills the
+buffer with 0xff so the branch is taken and read_poll_timeout() reads
+uninitialized stack bytes on the first USB_GPHY_CTRL read.  Checking
+RTL8152_INACCESSIBLE before reading USB_MISC_0 and before entering
+read_poll_timeout() would avoid this.
+
+> +			ret =3D read_poll_timeout(ocp_read_word, ocp_data,
+> +						test_bit(RTL8152_INACCESSIBLE,
+> +							 &tp->flags) ||
+> +						(ocp_data & BACKUP_RESTRORE),
+> +						200, 20000, false, tp,
+> +						MCU_TYPE_USB, USB_GPHY_CTRL);
+
+[Severity: Low]
+Does this open-code the same PCUT_STATUS check and 200 us / 20 ms
+BACKUP_RESTRORE poll already implemented in r8159_wait_backup_restore()?
+
+The two copies have already diverged in how they handle
+RTL8152_INACCESSIBLE, since r8159_wait_backup_restore() does not abort
+early when the flag is set.  Sharing a single helper would keep both
+paths consistent.
 
 [Severity: Medium]
-Can latching RTL8152_INACCESSIBLE here without recovery leak TX skbs on
-tp->tx_queue?
+Should RTL8157 (RTL_VER_16) wait for BACKUP_RESTRORE here?
 
-Once RTL8152_INACCESSIBLE is set while the link is up, bottom_half() returns
-early without draining tp->tx_queue or consuming tp->tx_free.  With
-tp->tx_free non-empty, rtl8152_start_xmit() never calls netif_stop_queue(),
-so TX skbs accumulate unboundedly and rtl8152_tx_timeout() never fires.
-
-Unlike r8159_wait_backup_restore(), wait_tgphy_cmd_ready() runs during
-active runtime.  During probe it also leaves PROBE_SHOULD_RETRY unset, so
-rtl8152_probe_once() registers a dead netdev instead of retrying.  Matching
-r8152_control_msg() (retry on probe, USB reset at runtime) would avoid both.
+r8157_init() restricts r8159_wait_backup_restore() and the u2phy/u3phy
+backup-restore patch writes to RTL_VER_17_QFN68 and RTL_VER_17_QFN100, and
+commit "r8152: split r8156_init by generation and factor out
+wait_autoload_done" describes that wait as RTL8159-only.  If RTL8157 does
+not assert BACKUP_RESTRORE after a UPS power cut (or when optional PHY
+speed-up firmware is absent), every runtime resume after a power cut will
+time out here and latch RTL8152_INACCESSIBLE; conversely, if RTL8157 does
+need the wait, r8157_init() is missing it on reset-resume.
 
 > +
-> +	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
-> +}
+> +			if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+> +				return;
 > +
-> +static u16 r8157_phy_read(struct r8152 *tp, u16 addr)
-> +{
-> +	if (wait_tgphy_cmd_ready(tp))
-> +		return 0xffff;
-> +
-> +	ocp_write_word(tp, MCU_TYPE_USB, USB_TGPHY_ADDR, addr);
-> +	ocp_write_word(tp, MCU_TYPE_USB, USB_TGPHY_CMD, TGPHY_CMD_BUSY);
-> +
-> +	if (wait_tgphy_cmd_ready(tp))
-> +		return 0xffff;
-> +
-> +	return ocp_read_word(tp, MCU_TYPE_USB, USB_TGPHY_DATA);
-> +}
+> +			if (ret) {
+> +				rtl_set_inaccessible(tp);
+> +				dev_err(&tp->intf->dev,
+> +					"backup-restore timed out\n");
+> +				return;
+> +			}
 
 [Severity: Medium]
-As reported by Jakub Kicinski on v7 [1], can ocp_read_word() here return two
-uninitialized stack bytes instead of 0xffff?
+As reported by Jakub Kicinski on v7 [1], can this timeout leave the
+interface permanently unusable after a runtime resume?
 
-ocp_read_word() leaves its local tmp uninitialized and ignores errors from
-generic_ocp_read().  If RTL8152_INACCESSIBLE is set concurrently by
-rtl8152_disconnect(), or if get_registers() returns -ENOMEM, tmp is never
-written and callers like rtl8152_ioctl() copy those stack bytes to userspac=
-e.
+Because rtl8152_resume() skips usb_reset_device() on runtime resume and
+r8152_control_msg() short-circuits once RTL8152_INACCESSIBLE is set,
+nothing ever queues a USB reset.  In addition, rtl8157_runtime_enable()
+and rtl8152_runtime_resume() continue running after the flag is latched:
+r8157_u2p3en() -> wait_cmd_ready() and rtl8152_get_speed() read
+uninitialized stack bytes from ocp_read_word(), and if carrier stays up,
+rtl8152_start_xmit() can queue TX skbs into tp->tx_queue without bound
+because bottom_half() bails out on RTL8152_INACCESSIBLE so tp->tx_free
+never empties.
 
-wait_tgphy_cmd_ready() hits the same issue because read_poll_timeout() calls
-ocp_read_word() before checking RTL8152_INACCESSIBLE, reading uninitialized
-stack memory on every subsequent TGPHY access and branching on an
-uninitialized bit on -ENOMEM.
+> +
+> +			/* clear USB fw_ver_reg */
+> +			ocp_write_byte(tp, MCU_TYPE_USB, USB_FW_USB_VER, 0);
 
-Initializing tmp to 0xffffffff in ocp_read_word() and checking
-RTL8152_INACCESSIBLE before entering read_poll_timeout() would prevent both.
+[Severity: Low]
+Should this clear the fw_ver_reg declared by the loaded RTL_FW_USB block,
+or validate mac->fw_ver_reg =3D=3D USB_FW_USB_VER in rtl8152_is_fw_mac_ok()?
 
-[1] https://lore.kernel.org/r/20261021005213.1255035-1-kuba@kernel.org
+rtl8152_fw_mac_apply() uses mac->fw_ver_reg from the firmware header
+rather than USB_FW_USB_VER, and rtl8152_is_fw_mac_ok() does not check that
+they match.  If a firmware image uses a different version register, this
+writes 0 to the wrong address and leaves the real version register set so
+the lost USB patch is skipped.
+
+[ ... ]
+
+> @@ -4548,9 +4635,28 @@ static void rtl8157_runtime_enable(struct r8152 *t=
+p, bool enable)
+
+[ ... ]
+
+>  	} else {
+>  		r8153_queue_wake(tp, false);
+>  		rtl_runtime_suspend_enable(tp, false);
+> +
+> +		switch (tp->version) {
+> +		case RTL_VER_16:
+> +		case RTL_VER_17_QFN68:
+> +			r8157_ups_en(tp, false);
+> +			break;
+> +		default:
+> +			break;
+> +		}
+
+[Severity: Medium]
+Should r8157_ups_en(tp, false) run before r8153_queue_wake(tp, false) and
+rtl_runtime_suspend_enable(tp, false)?
+
+Here PLA wake, link-change, and WoL registers are updated while UPS bits
+are still set and before r8157_ups_en() waits for BACKUP_RESTRORE, reloads
+the PLA patch, and resets the PHY via rtl8152_set_speed().  That risks
+racing with hardware backup-restore and leaves post-PHY-reset link-change
+flags uncleared; rtl8153b_runtime_enable(), rtl8153c_runtime_enable(), and
+r8157_init() all disable UPS first.
+
+[ ... ]
+
+> @@ -8961,7 +9067,7 @@ static void r8157_init(struct r8152 *tp)
+>  	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
+> =20
+>  	r8157_power_cut_en(tp, false);
+> -	r8156_ups_en(tp, false);
+> +	r8157_ups_en(tp, false);
+
+[Severity: Medium]
+Does r8157_power_cut_en(tp, false) prevent r8157_ups_en(tp, false) from
+clearing USB_FW_USB_VER after a UPS power cut?
+
+r8157_power_cut_en(tp, false) unconditionally clears PCUT_STATUS right
+before r8157_ups_en(tp, false) checks it, and r8157_ups_en() is the only
+place that clears USB_FW_USB_VER.  When waking from a UPS power cut via
+rtl8152_reset_resume() -> r8157_init(), hw_phy_work later runs
+rtl8152_fw_mac_apply(), sees the surviving USB_FW_USB_VER, and skips
+reapplying the lost USB firmware patch.
+
+In addition, r8157_init() only calls r8159_wait_backup_restore() for
+RTL_VER_17_QFN68 and RTL_VER_17_QFN100, so RTL_VER_16 skips waiting for
+BACKUP_RESTRORE before accessing PHY registers in r8157_init().
+
+[1] https://lore.kernel.org/r/20261021005214.1255071-1-kuba@kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218053749.4576=
-9-1-nic_swsd@realtek.com?part=3D11
+9-1-nic_swsd@realtek.com?part=3D12
