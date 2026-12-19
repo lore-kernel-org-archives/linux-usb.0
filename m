@@ -1,103 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661266;
-	b=xBQNptYErdcKffIZS7yj/MY+uD3Zd+yW4c3KkcYosRlwmedfzk8rqKe4GxyquMx5hczj
-	 VWFc5v+3EaFrYwNU/ZKkx/ReRu9Pj04AlEF3meZqOSusZlDAygnPldU1/cEBVZRE5K8l0
-	 d3aIrFwjYwPKks9M7dP+V4tP+xtqbCw7n25SUKkKI5K1hVYwbjzvO04W/1VmEnKEHhH4d
-	 9Lf+tuhhx9oOIZjC3zY4fptGsKYbKCOpodXK/D/PVNQGSlJ7Wbblbj3XyLNkev7Nq3gq1
-	 zV7U0JGZyxWnxr7Ew5PD4K0x55d+dOsNWHDhA1VeisuBcbxsNQhpa9tdQNKnLahE1+A==
+	t=1797661286;
+	b=fwO51xyyy7g0K+dR2Ti2b829DIgrst+iCoGAO/fC1Up/1vqD36zOiIvwm9YyRBHmKFZk
+	 8BuofGZIOvJV7e62X+p+hvFmOhKWgLpKX0myyAhHqfzEjuDbmW0XvAUGRh1WFrjIWz2bS
+	 t/IW9N8GqpVLdb7SHAtgapFUSfb0yJ8rQtFwKNB2934KSzubPn3tJECsfaSgIy9ubom2U
+	 sGDcp3x5Byj+K0AUa+pZRqN94NYvWFtT7g2UOhk6bLxfvYHms3cKMKHAb/pe6FVngtMIX
+	 bztN5nSrx/4AgtdgA7BpfWGguAXvOyhJibwRAahJTI2A2o/UkL2RoIOJN/Gp3tSCJdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m109FG90C4ktLWnHrRx5u6dVJff9nA3hBNgqvA1R8h0=;
-	b=Td0pS7BnBY6qLn4yAtRyyobELBDhnEj3ksPESKGPAtcefrWsr+MQHRU7riHTVJA7MFPu
-	 ZrcLxZh2bZMx1TBWvtS0Q1eZnd/h+lunOv1u+YLU9fyIuuoG5jvA2MQYyHHQ11WrlpPoT
-	 zB22NujDwH+asB+SWIlJG/qIakeD4iQ9zibN0x1CIKgHlThpbbw6kzQd0QL8kLKqWeIwB
-	 xgMejNgHaPN8+YFlMdlfWPeE7m0CysDYj/XWx12aGz1tE/clzedQ0XcVcOXxeh870wLCc
-	 hgLrhwfgdHfCWW3S/5beuQpmOvuHlqUrL4SlEdh0nBEFeIsfbkGkJtHTZC9yZr/maEg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
+	b=XAcuRN1h4Zac1KCKquHBpBzHHwpiHuWlM3zU8n4QtVdQqfntzTGrOq+x30d1o0VdF4iP
+	 +B2+ounAjfyAPpU5K5moleacWoTqJmsy7wiNWsB2ksJxk7Dd5eSB5BeKg9DTt30ZIoycT
+	 J81JylNlMNpAFsGkpsKiQNjzIZcNMYwt0PogkP2DNkJMHDytmPl3my30HnihC7h9bof3r
+	 1KiHssSBwSfop742vOlA7oGFDidtNHIVJ+3oap9p5itQJFPKvHySdba8t00uaevCslTqU
+	 5JxdIVec6giFvIMgTXVwNIzHsaFcbo84dXk253EcAUI++4ZufaaOrut7+Ylul8yEwrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZlkAkTf;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEkxSmM8;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED3D606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ED3D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC3C606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC3C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZlkAkTf
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so710868b3a.0
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 22:21:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEkxSmM8
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f398eed127so44992945ad.1
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 22:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797661265; x=1798266065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m109FG90C4ktLWnHrRx5u6dVJff9nA3hBNgqvA1R8h0=;
-        b=YZlkAkTfh/t46JKM6NsDFN1ssPpSRwhc/E19wYx86v8B48nAwCPuF9/668gmxIeXdj
-         I31yw/mYq1b/2pwT/iq3N8sRdMy5In/hhrzdiMK87as5iI56atspUAZq7tiUxYOwUuWW
-         WEu+asCvfcECizeVwKUpL8LUKif1keSyVSeN6ymXN4Polw2cVu/sJrI4HyYkVd/R6zze
-         GLFFcEVtSs1fAhlyZ998kD+jsaJIvfH3BqptUzAVIaPA4Nwxgi47qWX5Bv6j32rLmHP2
-         ImA3zZZXmos72FydbJ+/mdRKMnN70VjU+Q5Arj4X87w+Da7uWjB5t4LrEqML3uoEbgF5
-         U7IQ==
+        d=google.com; s=20260707; t=1797661285; x=1798266085; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
+        b=hEkxSmM82DAfpxgwFCmt1nnvHzA0Wx/Geut3vCjzijDlK3WGnY82gUouRvwiNc/0X+
+         ZiwunFQH+mDciiEvlr9Uimw+u3YBlztHhEbrX4hS7EBD1QiITW4Z0mMwqC9tPblrPWjv
+         n3wb3RqT+fDQPeOgrr8fR8hMY/WB1xWi52UEKD8PsbH5TpA88CQTcAdelxPnnYyniGSg
+         NIWKDhI43bVYiZNcN9guhPPAP1B0McpXF9cdWtP90S40Ex3w3d13mNv+y/1YXC2RtMOr
+         P8wxNETiSem1CPYBeeP8Q/N0IRqVhCIzmBCFwhTw0FkkzJl3UDFTvVDRxLyhuWmZADXO
+         zpxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661265; x=1798266065;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m109FG90C4ktLWnHrRx5u6dVJff9nA3hBNgqvA1R8h0=;
-        b=BDRp6SY150cm6U274DHS+FKDIr6B7/dxiGFtgXkpKFdj3vJ/YOCR1tsq1O42r7+OOh
-         shco3fEKdHYE+/yungFSWMJ0iSpE7Wokc8y401/BxEdytiYVfhgvENMo/XvYAbz1SC7a
-         VG4D9fJz50RakuQxYj1Yvd+EVujGLxOxjo6/toIMarrBOkutwULGbiU94i9SLnmmfvMJ
-         JQoCH3C2CpWR7dU9VzSJU4JGdczlT9l3t6PxWyqyPUAdWBj5f/ewgd/eSHKJ0/xekSyG
-         LI0Frp7KytVyS/IQZs3eC02vW6hWc1eyAEBT7LoDXl0VAc6WC2ycSAX+Dpsj9AuQC/gL
-         VOHg==
-X-Forwarded-Encrypted: i=1; AL+hErGqeZ9F/PNtsxcGVM+HhBfvBLTXb1yh/OiF9dLYLrRHsosbi49OCV9oYO0eZXP+kTUkr5RXdlhn9C0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRpz712Y0ry+W7rRTgMVr41QDYFtVR134RP4pCLL2Z8eFVKGi4
-	9RLVwLno3iEZe/7XVkWEmEotRMEH769GioonUgohNDvtuJnUDXDaodtr
-X-Gm-Gg: AZFdTZfnF/BA4gqM+U4dN44uKqTArHaUD9Cg5PKSEEry6yD5KQT2XEGYPyJ4ODBQGtv
-	6s+yM9z+ltYUo5aH6cmp698ZR6QbtxaKieqYyTg8ydcox6NVsTyHiRONBj9pOXnFeISyMWJfqj9
-	RaT4+A0uxdjaANVbOoQaLQZYKh6eRVmaFjwA6dgCkobPAv36Ihdj5edkbM8wkR9ipSUWIw7GmHF
-	MMSHzoP2t6g2TYSY+rceYBdVT97HByM+CGR6Hf0raIYw9u0VdQfvF1c2oW2bG0Bp1+Yw5QqPKj7
-	LG2w0wySM86wFWgvv/61mtrW+NUpjotieHJysilPTXwxa7nOx5r9AY9MOdixDEY8EeueSwDUJ8j
-	ObsaTKqOOa6Bai9LZBSv4Ufq8vMw5DbmBoiE1HoadMVOyF5IOjtOSSWXF/Ap5ChKATtuw9s+NhV
-	XE2bHny0g9Epa0xoxQthWsZCJOXpT438kaTCzVL9NzKQrrf3nZOJYtishxstkTvJGmwENMVUs3y
-	JE+QdDg9TZVIUTEzl18ACjBr267RdctEC1dSRgFQblcYrUgeNmtptQmo15X8zwKuranCfoOwvcy
-	Z2BwQE9AWJKPWgmMdlJvZ/VIvq+5nJuRVNRr1u20ivNVrCYf07ipluJ2NKB9vZH+br1IhfDHGI9
-	b
-X-Received: by 2002:a05:6a00:9511:b0:8b7:6ffa:f201 with SMTP id d2e1a72fcca58-8f240b8e872mr1161205b3a.29.1797661265233;
-        Fri, 18 Dec 2026 22:21:05 -0800 (PST)
-Received: from localhost (220-135-95-34.hinet-ip.hinet.net. [220.135.95.34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm507426b3a.21.2026.12.18.22.21.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:21:04 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Amber Kao <amber.kao@ite.com.tw>,
-	Jeson Yang <jeson.yang@ite.com.tw>,
-	Yaode Fang <Yaode.Fang@ite.com.tw>
-Cc: Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	Pooja Katiyar <pooja.katiyar@intel.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v6 1/2] usb: typec: ucsi: stop connector change dispatch before unregistering ports
-Date: Sat, 19 Dec 2026 14:20:50 +0800
-Message-ID: <20261219062051.2858761-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797661285; x=1798266085;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
+        b=uLiyJzbEW0bUTvQvWh0x4RhhYRf9vR0uLC8i/H95I711gN2qxfBl9TEK+TASFlizC+
+         dkENU7eZMeVtvuQOf9DPj5PVq1/qFr7SHHVknoUvaMuVuq6JKUDhmC0mSOgwSovKSWQk
+         u0y6+q4knYTbbjHJvY+tXweUfke2kfvcTII5oQHFfWZ7iB7Qy+/nV8vxJS/xPGtbys+6
+         Uj+jDWy8oPfc4wmUCQNzkFLUDx1KDPn0pMKETL06ybz9VDlbJ3fybWk2H2YNh6Cd4ynb
+         bjg3oWFcstYdHA0yNj4XEQ/TxwMO3cgdTKSQk2EAZ0xA2PiHwHHQ5pNY1mfSFrMMGlOp
+         HGSg==
+X-Forwarded-Encrypted: i=1; AL+hErGb4uWcnF2n5SqMRDQS4jmGa7/08ExsxK1S1hAo3vDQjrxstbkfO6pQi2g8wFW6Peg2ecBPazII1fg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1as8S+WS1kOeKSklDqCEO0AkLCukgcKednnO5FtMJmFPU+qIe
+	WjamMMSJuX5zu9gMzGAwgM/FZO6F1225LJ5NX1W9guXtvMaqafOxE9rkZsH2sWhTueIFLy+c0J2
+	vzJEGSl7qBkPaaRebSA==
+X-Received: from plfu10.prod.google.com ([2002:a17:902:e5ca:b0:2f5:963e:e977])
+ (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:d503:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f590d8ad89mr6495715ad.38.1797661285056;
+ Fri, 18 Dec 2026 22:21:25 -0800 (PST)
+Date: Sat, 19 Dec 2026 06:21:16 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -106,100 +76,93 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3241; i=rdbabiera@google.com;
+ h=from:subject; bh=tHljeCPNMmHb+X62L3WYtjSGqVHBj6c4sOMb3FAt/3A=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlKKXmEzc+vfmIkemslXzfEyipt+SuKJyUn4BWyOnX
+ MZcs/THHaUsDGJcDLJiiizcJZekT4XvdeCwKl4AM4eVCWQIAxenAExE6D8jw7SJi+RE7fcu+u+R
+ UNTwd9kh9+Upc3Xia141+s5g47ljkMfwP0FK7HHpQ5tff9rcM0JFj5me99yh8Fl+T+2S/ZNFqj/ 1cQMA
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261219062115.3928958-9-rdbabiera@google.com>
+Subject: [PATCH 0/7] usb: dwc3: Synopsys STAR 6887553 soft reset workaround
+ for Google Tensor
+From: RD Babiera <rdbabiera@google.com>
+To: gregkh@linuxfoundation.org, Thinh.Nguyen@synopsys.com, 
+	mathias.nyman@intel.com, vkoul@kernel.org, peter.griffin@linaro.org
+Cc: andre.draszik@linaro.org, tudor.ambarus@linaro.org, 
+	neil.armstrong@linaro.org, mani@kernel.org, badhri@google.com, 
+	linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+Synopsys STAR 6887553 ("Potential Type-C and PIPE Interface misbehavior
+during Soft-Reset assertion") affects DWC_usb31 2.10a and earlier. A
+core soft reset (DCTL.CSFTRST or USBCMD.HCRST) is asserted
+asynchronously to the controller's pipe_pclk domain and can corrupt the
+DisRxDetU3RxDet_ack output, causing it to assert toward the ComboPHY's
+Type-C Assist (TCA) block while the PIPE power state is still P2 rather
+than P3 or lower. This causes TCA mode switch failures.
 
-ucsi_unregister() disables notifications with a fire-and-forget
-async_control() and then, for each connector, cancels con->work,
-unregisters the port (draining and destroying con->wq), and finally
-frees ucsi->connector.  ucsi->ntfy keeps UCSI_ENABLE_NTFY_CONNECTOR_CHANGE
-set throughout, so a connector change notification delivered before
-the disable takes effect still makes ucsi_connector_change() queue
-con->work.  If that happens after cancel_work_sync() for the target
-connector, ucsi_handle_connector_change() runs against a port being
-torn down and, once ucsi->connector is freed, takes con->lock in freed
-memory:
+To work around this, the ComboPHY MPLLA is forced off to stop pipe_pclk
+before soft reset assertion, and released after assertion and the
+controller's internal handshake. The controller also prevents USB3 PHY
+suspend, and the TCA ss_rxdet_disable signal is overridden to 0 to mask
+Type-C requests until reset completion.
 
-  CPU0                              CPU1
-  ucsi_unregister()
-    async_control(disable ntfy)
-    cancel_work_sync(&con->work)    <backend notification handler>
-    ucsi_unregister_port(con)         ucsi_notify_common(cci)
-                                        ucsi_connector_change()
-                                          schedule_work(&con->work)
-    kfree(ucsi->connector)
-                                    ucsi_handle_connector_change()
-                                      mutex_lock(&con->lock)  <-- UAF
+These steps must be interleaved between the controller's own reset
+writes, motivating the following requirements for the dwc3 glue:
+- Hooks around USBCMD.HCRST in xhci_reset() and matching soft_reset_*
+  ops around DCTL.CSFTRST in dwc3_core_soft_reset()
+- API exports from the Google Tensor USB3 PHY helpers to override the
+  MPLLA and ss_rxdet_disable signal
 
-Clear ucsi->ntfy before cancelling the connector work, so that
-ucsi_connector_change() ignores the event like it already does before
-the Connector Change notification is enabled.
+Merge strategies:
+Patch 6 and Patch 7 should land in the same release, since Patch 6
+enables the ss_rxdet_disable override in google_usb3_phy_init() that
+Patch 7 releases.
+1. The series is carried through usb-next, with Mathias's ACK on Patch 1
+   and Vinod's ACK on Patch 6.
+2. Vinod provides an immutable branch with Patch 6, and USB merges that
+   branch to apply Patch 7 (with Mathias's ACK on Patch 1).
 
-Do it under ppm_lock.  Every command the UCSI core sends runs under
-that lock, and ucsi_notify_common() dispatches a connector change before
-it completes the command, so a connector change reported with the
-completion of a command in flight is queued before the work is
-cancelled below.  This also stops the disable command from overwriting
-CONTROL in the middle of a running command.
+Testing done on Google Tensor hardware. Validated 800+ TCA transitions,
+including power-on reset to no connect (PoR->NC) as well as no connect
+to USB (NC->USB). The soft reset sequence was verified in both host and
+device modes.
 
-Backend notification handlers do not take ppm_lock, so a handler that
-already passed the check can still queue the work.  This patch only
-narrows that window; closing it needs the backend to quiesce its
-notification source before ucsi_unregister().
+RD Babiera (2):
+  phy: google: Add USB3 API for the STAR 6887553 DWC3 soft reset
+    workaround
+  usb: dwc3: google: Add STAR 6887553 soft reset workaround
 
-Clearing ucsi->ntfy also matters when the same ucsi is registered
-again (ucsi_glink after a PD restart, ucsi_ccg after a firmware update):
-until ucsi_init() enables the notifications again, an early connector
-change is ignored instead of indexing the ucsi->connector array freed by
-ucsi_unregister().
+Thinh Nguyen (5):
+  usb: xhci: Add platform hooks around the host controller reset
+  usb: dwc3: Add glue hooks around the core soft reset
+  usb: dwc3: host: Forward the xhci reset hooks to the glue
+  usb: dwc3: Split out and export dwc3_enable_usb3_susphy()
+  usb: dwc3: gadget: Serialize SUSPHY in exit against the soft connect
 
-Fixes: 74ce3e412748 ("usb: typec: ucsi: Optimise ucsi_unregister()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/linux-usb/sashiko-outbox-269739@kernel.org/
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ MAINTAINERS                        |   1 +
+ drivers/phy/phy-google-usb.c       | 146 +++++++++++++++++++++++++++++
+ drivers/usb/dwc3/Kconfig           |   1 +
+ drivers/usb/dwc3/core.c            |  40 ++++++--
+ drivers/usb/dwc3/core.h            |  28 ++++++
+ drivers/usb/dwc3/dwc3-google.c     |  64 +++++++++++++
+ drivers/usb/dwc3/gadget.c          |   5 +
+ drivers/usb/dwc3/glue.h            |  10 ++
+ drivers/usb/dwc3/host.c            |  23 +++++
+ drivers/usb/host/xhci-plat.c       |  32 +++++++
+ drivers/usb/host/xhci-plat.h       |   3 +
+ drivers/usb/host/xhci.c            |   5 +
+ drivers/usb/host/xhci.h            |  34 +++++++
+ include/linux/phy/phy-google-usb.h |  38 ++++++++
+ 14 files changed, 424 insertions(+), 6 deletions(-)
+ create mode 100644 include/linux/phy/phy-google-usb.h
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 863cd6f0fccd..fa8d5a2d6e1a 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -1583,8 +1583,8 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num)
- {
- 	struct ucsi_connector *con;
- 
--	if (!(ucsi->ntfy & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE)) {
--		dev_dbg(ucsi->dev, "Early connector change event\n");
-+	if (!(READ_ONCE(ucsi->ntfy) & UCSI_ENABLE_NTFY_CONNECTOR_CHANGE)) {
-+		dev_dbg(ucsi->dev, "Early or late connector change event\n");
- 		return;
- 	}
- 
-@@ -2178,7 +2178,7 @@ static int ucsi_init(struct ucsi *ucsi)
- 	if (ret < 0)
- 		goto err_unregister;
- 
--	ucsi->ntfy = ntfy;
-+	WRITE_ONCE(ucsi->ntfy, ntfy);
- 
- 	mutex_lock(&ucsi->ppm_lock);
- 	ret = ucsi->ops->read_cci(ucsi, &cci);
-@@ -2467,8 +2467,11 @@ void ucsi_unregister(struct ucsi *ucsi)
- 
- 	ucsi_debugfs_unregister(ucsi);
- 
--	/* Disable notifications */
-+	/* Disable notifications and stop connector change dispatch */
-+	mutex_lock(&ucsi->ppm_lock);
-+	WRITE_ONCE(ucsi->ntfy, 0);
- 	ucsi->ops->async_control(ucsi, cmd);
-+	mutex_unlock(&ucsi->ppm_lock);
- 
- 	if (!ucsi->connector)
- 		return;
+
+base-commit: e6fe05cfad675ef3c025519e6e5981f7273c6afe
 -- 
-2.53.0
+2.98.0.rc1.299.g237ac43ce3-goog
 
