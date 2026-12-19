@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797688171;
-	b=i+ud+mJ94Rz3fWCUB15XNUY7snP1c/wwL2O+0mvTpD4BLCbCMm86cZs/Qy4se4VubKrj
-	 +70iKOXHziAd/ys/EwTWwC+nnz5/5iC1TNyewy58EoaNbr8Pz73T8UBK3kgPLOsf9hot0
-	 0/32GmBwReJX5XgljMVS3j0+v7wjZgfdp0hOw3DEONCOwB8A35zQ8AJojfwsHG2kx5giR
-	 F+PpU57w6Q5HMvbSgZsgykEB8L2yr3xFwYuJtLLQC5eIjSr5ltgc7sTdyo+l9f2hkplAw
-	 lVXYn9bhnl5blYP7gmS7OmykFul3ExxSsQDZuZovp6F0RdfPS4n0dh2P/cKUF5kUujg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MZIBxaAR5ynvxmqJNGM7VZZ8+Nx/yoFSzMoRXINNwMc=;
-	b=GZfDJXdmL06353qCB9XrzEkGwjGETX4QZaSmbkpxoZSNsisgtNAY/u3/rM8zdBnx+qx8
-	 ENbyw3b2xSFs8fvePrjQk+c1PJH5yEQxm2QfdNKeLKNK7mqQmg9GlwI+/PR68GBYiJP5d
-	 /thj/JF+BQl3b/yfnq/+30S7zg1mQeZkI2tI/AfVnAknsuAAJ+sWBR/VXhtoOR7qjMq8X
-	 jLx128jPinL9uYd6j9fEVM4D1IxGJb4M9IS4tOnRsx9mY2K1SqbAulKDAkhvK8xybqbot
-	 WXe5qsN07bCDeohlthv+gSmmlix47c6GadiY/h64P9sv84t5UuS4LXkrnaaonddUSpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="bhwv/QV0";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797688434;
+	b=tTsOgPZUt8o9JRu2SsPTp8afHa7bgI9O0yxqXQ59eECtQjichBE+SUlzviItDc4ZHYxA
+	 vZ1JUb6cbTKSngYSnbMW23ve0Ta6ayyAtj79Gfy1seskhxA48/HDtm8+45pPqh9eoFXCR
+	 VWe9trUyuE8fhMdnnRttOv3MTkCCnfveG9e8c26F5qWrPjuRu2pzgefsfjVXtyOy/JPy4
+	 aLT6iFL4VOEYwOv+Gh5eCy7h+hNkRvz2+aCbwVxAGxFUYob9JkvGoaBknwCrPq417JT1g
+	 gJVGGX8jZzIk9eVfCign+z4IywReyW83t2tjp2UgPdFYJjOVjPXUJD/yWgpqsHIGvqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688434;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9o2mBIM8gjBuO3e4hdGwFdF2xtZ7VG+2GRBVZeIMk+s=;
+	b=Z6Pl9y2xVvzMPIZAL4CxMYtJ7kqaLw76pYLq7BR/lt6/YT5YLT0Q8zJnglhvxZKAFlc3
+	 NBQuaEixI48ZBeT1qRuPMdbq8UZcPHcWmPxqUN/ydpCdiiV3ExZG9nLJBXX822oQIi9vQ
+	 kUpNLF1LVgieJ0OZ8b+kEW+lfaEudHVyarjuQB4Aa2SsABbax7S2P78hxOi8aOXz4p/D2
+	 wPgfavY74baTlwIrQYFR+z0P+skaiecih2l0/1LA/YHMwPXTZjiL5hoNvYrtAtIuPCgkp
+	 /vkYrsUrl1lO2pGF/E7Af1wPucFfbcboBZktB0dos8ZnMmEkBUcAoPxY0wkshFQcGOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYLZFOAO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F36606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F36606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C083E606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bhwv/QV0
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c568b2e475so4199e87.1
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:49:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797688169; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cASi2M9pK5gKqVv9rbTopFaqA7fEIRJvq0gCBlrv0qEGWDPVyyIvfyt8yb5Y83ME1K
-         ihSZJ9kua+f1viyR8it9MyY5yGMePf1/xSWqbd9u92Qwu9ZhT3xOegK8o7PEsGipVaOz
-         02m8k/9+RUZD0Q7jM7j4j60QAVDmI0v61wmBn2FWaZtWFcWRj1p1VVpzAtHMw+c8JaQO
-         EhF1LTqBrfreMhkTwOlwLZYXwFdNZjp/1FkjAK1+Hi+A2XE2qflP2klfdIx7lxOQxlaf
-         nv6sg0WILgN62hqwxeNc5Xg7S4OqdO4iHjXDMVG0RY84Y66LdObD251whfeg3XJr9LT7
-         PEkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=MZIBxaAR5ynvxmqJNGM7VZZ8+Nx/yoFSzMoRXINNwMc=;
-        fh=SkXzQBlSIis1y8BOuq704XETBUleN7nN6AE4P84ZbP8=;
-        b=It2g5LcSdI22fwG+1HJwbP3Kukqdabmg8N++3elnGLbdjdgTW9Npad3TgKZNX4POoN
-         M5Vfht2TiFpSqpmKuOB7/13U6eJOinwsaFUzqNAlu2zAweYbscXdjNAY6IPmk52AmYi/
-         6hkdtN5fiNJoCgzIdK+xfZqKYkm7ayzBaWxa+TnpGcWvE0vPR/69y2itAVMVgJlsbTD/
-         HejPBGOrZVPWrBTn1WFdRKJj2VhG4bbXXMQwPiLUQXDAbcxx9vSdTgUmmpN84Sdpz3o0
-         Vy9Fdn+ohs10y5TZKMX3ZwMUXoJVzxJ7zh7sK5uSDO7RVZMTjO9hgheTFclV8qp4tppJ
-         WNZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797688169; x=1798292969; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MZIBxaAR5ynvxmqJNGM7VZZ8+Nx/yoFSzMoRXINNwMc=;
-        b=bhwv/QV0t5PlfhM3zZx0Dqi2taQzVlwm1Vwt7dAlETAqHaUW3lXnnstDgJ1UIcnOGM
-         Ilp4lEMRoztZ0Aq6wCzeD5NQHYMgXpD+AwvtQ1dbKF+q9EsX3DltGl8pf9tc6OlnUkSL
-         xO62LozV7ufVKkVHfhp5XmUx7nC8+xpO3kwSgAXr2b089F/Q+pqPNZw7C5MqjrJWeoRN
-         ceb3Zmry2Koj2p6zEfTT/p3NbLhIqVCGWQTIeVmb7rILzk0MVwKhT1e+Rb+obAOVXabQ
-         QETQQCm4HnpyQJj3VaAJ8tWI7Bag0ItlKhHJ4Zr2bdzdAb0+pRDmpQyUr66HazHTZ4Gt
-         PYww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797688169; x=1798292969;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MZIBxaAR5ynvxmqJNGM7VZZ8+Nx/yoFSzMoRXINNwMc=;
-        b=xMVyMnKylU/SoTulJ5tZEtkQBC5bf5TwNlcR7WzKF8M1JUcYvlkQWEkvqraTrmJ6D2
-         5XDNNiGAnO5RrdHbVVleTLLuaosJ1UODYCIdQgofSufAYsEg/43dgORuhqgyV+987CI2
-         AtWsXo9mofh3RwrRh3IDu1t+hlEqs4rYefTR394uSsXsidrK93gFojLXIf00NSkuYrjW
-         uxsQiWg/4UNLtn7KPb6y4rGoPcS4YXJiZ2qrgzZmyvW+ROqV+8euqpzAFfiXjkkIkQ6s
-         5gvOIX8amR5DMC+xXokjvARoIsAZIyWuUUfyZMPVsZxsRBjoojqcAd7EO5rQeLEa0e2i
-         0igQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9Jlmi+/lvxreE84azeunZjmNw34q6Ltg84o/3HozQ+2l6UUKb1dtyNpCAo65bNsNsFxkqFXUgC7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEd4sLo7anpz1MQBZpQAb8yVl5dISLWL5KmZDTXYSGEwXqPYf/t
-	Y5lMAJoN7AbqGy3r8ny02dl6MK+Vpf/s+FuEPzrlcmTKhlWGiqZQfidoXUzh+GwZNnZWfnMRg5u
-	mF2t8qff4ThYrsUSF/6kJWls78ciRDisSX9bbHYeis0iPKlrEc56NZ1tC
-X-Gm-Gg: AZFdTZd2OagF+GeaEMpS4xDYUt5UbTSx7W8E2P9wOF2YNX6t7Z7qpx7bjcdcMSd9Wzi
-	JeWTeP0LzmJ9SL/x/ubpsND0+pwSdGQCWCPhSngsGKCgdO2neVzOLPHCAx7dpW1kGW9meaWdfVx
-	abD1LURvIITaosYXLO3KDZl9GkZinnP6zgbPwr0SVMG77Ju7cxVUGZ/j4OcNyckioPo2ZK7LwAB
-	7o7oeocD8MtOdkYmR3lic3zbDqC2KiZwEF+nVFT6V2fEMPVN9DmbBFNHVuDlq/y1H7amQFSU9/0
-	AjbSIHudGG+7l2tn7eRqMoxNKFNxgfVNjyHIbUa/a7DprCuq/VKTT/j1WUEOEKw45Cb4jkZoZW1
-	ydmwtMAgmsSiO7xs1VHShdAPHZT8s9grZ0KvU2QXqX/UeKUSNUkA6Cx02IuM=
-X-Received: by 2002:a05:6512:61a6:b0:5c1:4f9f:1ae6 with SMTP id
- 2adb3069b0e04-5c57e565944mr31890e87.15.1797688168901; Sat, 19 Dec 2026
- 05:49:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYLZFOAO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812501F000DA;
+	Sat, 19 Dec 2026 13:53:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797688434;
+	bh=9o2mBIM8gjBuO3e4hdGwFdF2xtZ7VG+2GRBVZeIMk+s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nYLZFOAO9ueUUcLqaOSB0juvLP2HYrxHQQuQeOp7Qi0ORRwhh3HNZF5N4dBo1SYgV
+	 vcyCLcUFw69GwFTYeC2BJoRsSNnFID9sJxmsLsmPZZcyHt9eayxQHRnoRvsn7Xyx4w
+	 kL1kiAcwt0xBs54PIWZj/1pd8gcgw59NTQxB3RfFZZ6FpcQ9sDMk1bSfReSR1dIXpR
+	 AvocKydz82jHl2pTQ909KFBAFeqC9ppciIp5B4nA1BIhVjuGCYkwrk64EKnQv972w+
+	 3uj4lJ2IdPqM5YLiLyC2aIC6f36p59AAHzCCRBpAmEsxF+xHsYv1dld+S2Z4G+gThA
+	 zU3Au4kaY3nmQ==
+Message-ID: <sashiko-outbox-279511@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: typec: ucsi: glink: stop device events from
+ aborting system suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Ray" <rayalexs@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <8d0905f1-da52-41af-9844-e7a704850819@gmail.com>
+References: <8d0905f1-da52-41af-9844-e7a704850819@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,36 +60,362 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219094902.2250467-1-gabin278@gmail.com>
-In-Reply-To: <20261219094902.2250467-1-gabin278@gmail.com>
-From: Kyle Tso <kyletso@google.com>
-Date: Sat, 19 Dec 2026 21:49:11 +0800
-X-Gm-Features: Aa3M54qETaZu7E1uv0-J8z-oTEF-F3h20nuFLLNsD7GKs-unlU-bWSoCk04RR1Y
-Message-ID: <CAGZ6i=1P6Xm8ZbzLYeq50Tzv-FzCUeayw8mpXJGUZzh2t_naXQ@mail.gmail.com>
-Subject: Re: [PATCH] usb: typec: tcpm: Wait for SinkTxOk instead of polling
- for it
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Badhri Jagan Sridharan <badhri@google.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, 
-	linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 19 Dec 2026 13:53:54 +0000
 
-On Sat, Dec 19, 2026 at 11:49:02AM +0200, Andrey Derkach wrote:
-> A Sink that finds Rp at SinkTxNG cannot start Discover Identity, and the
-> discovery work is re-armed to try again 100 ms later. Nothing ends this
-> if the Source keeps Rp at SinkTxNG for the whole contract. One USB-C hub
-> that offers only 5 V does, and the port then logs "Sink TX No Go" and
-> gives up again ten times a second until it is detached.
->
-> Remember instead that Discover Identity waits for SinkTxOk, and arm the
-> discovery work when the CC change to SinkTxOk is reported in SNK_READY.
-> Arming or cancelling the work clears the wait, so detach, hard reset and
-> a return to SNK_READY work as before.
->
-> Fixes: c34e85fa69b9 ("usb: typec: tcpm: Send DISCOVER_IDENTITY from dedicated work")
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] usb: typec: ucsi: glink: suspend tears down UCSI instead of
+  ucsi_suspend()
+- [High] usb: typec: ucsi: glink: dangling ucsi->connector
+  UAF/double-free on resume
+- [High] usb: typec: ucsi: glink: resume enables notify before UCSI
+  re-registration
+- [High] usb: typec: ucsi: glink: suspend silences notify_work before
+  ucsi_unregister()
+- [High] usb: typec: ucsi: suspend unregister leaves EVENT_PENDING and
+  work_count stale
+- [High] usb: typec: ucsi: suspend/resume ucsi_unregister() leaks
+  usb_role_sw refcounts
+- [High] usb: typec: ucsi: glink: pdr_notify() drops PDR flips and races
+  ucsi_registered
+- [Medium] usb: typec: ucsi: suspend/resume ucsi_register() leaks
+  devm_kasprintf() memory
+- [Medium] usb: typec: ucsi: glink: TOCTOU race between suspended check
+  and schedule_work
+- [Medium] usb: typec: ucsi: glink: failed ucsi_register() on resume has
+  no retry path
+- [Medium] usb: typec: ucsi: glink: open-coded dev_pm_ops omits
+  hibernation callbacks
+--
 
-Acked-by: Kyle Tso <kyletso@google.com>
+commit 40796b68f696132aaa0075d240122f740623b33f
+Author: Alex Ray <rayalexs@gmail.com>
 
-thanks,
-Kyle
+usb: typec: ucsi: glink: stop device events from aborting system suspend
+
+This commit adds suspend and resume callbacks to the PMIC Glink UCSI
+driver to track suspend state under state_lock, drop UCSI notifications
+and defer PDR-driven registration while suspended, unregister UCSI on
+suspend, and re-register it on resume.  It also checks the return value
+of ucsi_register() before setting ucsi_registered.
+
+> diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi=
+/ucsi_glink.c
+> index 2696e0b978f66..7f9982100f34b 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_glink.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+
+[ ... ]
+
+> @@ -315,14 +332,21 @@ static void pmic_glink_ucsi_register(struct work_st=
+ruct *work)
+>  	struct pmic_glink_ucsi *ucsi =3D container_of(work, struct pmic_glink_u=
+csi, register_work);
+>  	unsigned long flags;
+>  	bool pd_running;
+> +	int ret;
+> +
+> +	if (pmic_glink_ucsi_is_suspended(ucsi))
+> +		return;
+> =20
+>  	spin_lock_irqsave(&ucsi->state_lock, flags);
+>  	pd_running =3D ucsi->pd_running;
+>  	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+> =20
+>  	if (!ucsi->ucsi_registered && pd_running) {
+> -		ucsi_register(ucsi->ucsi);
+> -		ucsi->ucsi_registered =3D true;
+> +		ret =3D ucsi_register(ucsi->ucsi);
+> +		if (ret)
+> +			dev_err(ucsi->dev, "failed to register UCSI: %d\n", ret);
+> +		else
+> +			ucsi->ucsi_registered =3D true;
+>  	} else if (ucsi->ucsi_registered && !pd_running) {
+>  		ucsi_unregister(ucsi->ucsi);
+>  		ucsi->ucsi_registered =3D false;
+
+[Severity: Medium]
+What happens if ucsi_register() fails transiently on resume?
+
+pmic_glink_send() and pmic_glink_ucsi_read() can return -ECONNRESET or
+-ETIMEDOUT during resume, leaving ucsi->ucsi_registered false with no
+retry.  Because pmic_glink_state_notify_clients() only notifies on state
+transitions, register_work will not run again while the PD service stays
+up, stranding UCSI until the next sleep cycle or aDSP restart.
+
+Also, the commit message says ucsi_register() failures are propagated, but
+pmic_glink_ucsi_register() is a void work handler that only logs and drops
+the error.
+
+> @@ -342,7 +366,8 @@ static void pmic_glink_ucsi_callback(const void *data=
+, size_t len, void *priv)
+>  		pmic_glink_ucsi_write_ack(ucsi, data, len);
+>  		break;
+>  	case UC_UCSI_USBC_NOTIFY_IND:
+> -		schedule_work(&ucsi->notify_work);
+> +		if (!pmic_glink_ucsi_is_suspended(ucsi))
+> +			schedule_work(&ucsi->notify_work);
+>  		break;
+>  	}
+>  }
+
+[Severity: Medium]
+Can notify_work or register_work still be queued after cancel_work_sync()
+in pmic_glink_ucsi_suspend() returns?
+
+pmic_glink_ucsi_callback() drops state_lock inside
+pmic_glink_ucsi_is_suspended() before calling schedule_work(), and
+pmic_glink_ucsi_pdr_notify() does the same before scheduling register_work.
+Because pmic_glink_ucsi_suspend() uses cancel_work_sync() instead of
+disable_work_sync(), a concurrent callback can race like this:
+
+CPU0                              CPU1
+pmic_glink_ucsi_callback()
+  pmic_glink_ucsi_is_suspended()
+    -> returns false
+                                  pmic_glink_ucsi_suspend()
+                                    ucsi->suspended =3D true
+                                    cancel_work_sync(&notify_work)
+                                    ucsi_unregister(ucsi->ucsi)
+  schedule_work(&notify_work)     <-- queued after suspend drained
+
+Calling schedule_work() under state_lock, or pairing disable_work_sync()
+in suspend with enable_work() in resume, closes this window.  Separately,
+pmic_glink_ucsi_register() acquires state_lock twice in a row to read
+suspended and pd_running instead of reading both in one critical section.
+
+> @@ -351,11 +376,16 @@ static void pmic_glink_ucsi_pdr_notify(void *priv, =
+int state)
+>  {
+>  	struct pmic_glink_ucsi *ucsi =3D priv;
+>  	unsigned long flags;
+> +	bool pd_running, registered, schedule;
+> =20
+>  	spin_lock_irqsave(&ucsi->state_lock, flags);
+>  	ucsi->pd_running =3D (state =3D=3D SERVREG_SERVICE_STATE_UP);
+> +	pd_running =3D ucsi->pd_running;
+> +	registered =3D ucsi->ucsi_registered;
+> +	schedule =3D !ucsi->suspended && pd_running !=3D registered;
+>  	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+> -	schedule_work(&ucsi->register_work);
+> +	if (schedule)
+> +		schedule_work(&ucsi->register_work);
+>  }
+
+[Severity: High]
+Can pmic_glink_ucsi_pdr_notify() drop a PDR state transition that arrives
+while pmic_glink_ucsi_register() is running?
+
+pmic_glink_ucsi_register() updates ucsi->ucsi_registered only after the
+blocking ucsi_register() or ucsi_unregister() call finishes, and does not
+re-check ucsi->pd_running:
+
+CPU0                              CPU1
+pmic_glink_ucsi_register()
+  /* ucsi_registered =3D=3D true */
+  ucsi_unregister(ucsi->ucsi)
+    /* blocks on GLINK I/O */
+                                  pmic_glink_ucsi_pdr_notify(STATE_UP)
+                                    pd_running =3D true
+                                    registered =3D ucsi->ucsi_registered
+                                    /* true !=3D true -> false */
+                                    /* skips schedule_work() */
+  ucsi->ucsi_registered =3D false   <-- UCSI stays unregistered while PD up
+
+The symmetric race happens if PDR goes down during ucsi_register(),
+leaving UCSI registered against a dead PD service.  In addition,
+ucsi->ucsi_registered is read under state_lock here and in
+pmic_glink_ucsi_resume(), but read and written without state_lock in
+pmic_glink_ucsi_register(), pmic_glink_ucsi_suspend(),
+pmic_glink_ucsi_remove(), and pmic_glink_ucsi_read_ack(), creating a data
+race.
+
+[ ... ]
+
+> @@ -482,6 +512,47 @@ static void pmic_glink_ucsi_remove(struct auxiliary_=
+device *adev)
+>  	}
+>  }
+> =20
+> +static int pmic_glink_ucsi_suspend(struct device *dev)
+> +{
+> +	struct pmic_glink_ucsi *ucsi =3D dev_get_drvdata(dev);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&ucsi->state_lock, flags);
+> +	ucsi->suspended =3D true;
+> +	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+> +
+> +	cancel_work_sync(&ucsi->notify_work);
+> +	cancel_work_sync(&ucsi->register_work);
+
+[Severity: High]
+Does silencing notify_work before ucsi_unregister() stall suspend for
+UCSI_TIMEOUT_MS whenever a UCSI command is in flight?
+
+pmic_glink_ucsi_ops.sync_control uses ucsi_sync_control_common(), which
+waits up to UCSI_TIMEOUT_MS (10 seconds) on ucsi->complete.  Only
+ucsi_notify_common(), called from notify_work, completes it.  Because
+ucsi->suspended is set and notify_work is canceled before ucsi_unregister()
+drains ucsi->work and con->work, any running command or ucsi_acknowledge()
+loses its completion and times out (doubling to 20 seconds when ucsi_init()
+retries UCSI_SET_NOTIFICATION_ENABLE on -ETIMEDOUT).
+
+> +
+> +	if (ucsi->ucsi_registered) {
+> +		ucsi_unregister(ucsi->ucsi);
+> +		ucsi->ucsi_registered =3D false;
+> +	}
+
+[Severity: High]
+Should pmic_glink_ucsi_suspend() and pmic_glink_ucsi_resume() use
+ucsi_suspend() and ucsi_resume() instead of ucsi_unregister() and
+ucsi_register()?
+
+Calling ucsi_unregister() on every sleep tears down all Type-C ports,
+partners, altmodes, power_supply devices, and connector workqueues, and
+forces typec_set_mode(con->port, TYPEC_STATE_SAFE) on active mux hardware.
+It also sends an unacknowledged UCSI_SET_NOTIFICATION_ENABLE write over
+GLINK inside .suspend(), and forces a full ucsi_reset_ppm() polling loop
+and port re-enumeration on every resume.  Using ucsi_suspend() and
+ucsi_resume(), as ucsi_acpi and cros_ec_ucsi do, avoids port teardown and
+suspend-time firmware traffic while restoring notifications with retries
+on resume.
+
+[Severity: High]
+Does reusing the same struct ucsi across ucsi_unregister() and
+ucsi_register() leave ucsi->connector as a dangling pointer?
+
+drivers/usb/typec/ucsi/ucsi.c:ucsi_unregister() {
+	...
+	if (!ucsi->connector)
+		return;
+
+	for (i =3D 0; i < ucsi->cap.num_connectors; i++) {
+		cancel_work_sync(&ucsi->connector[i].work);
+		ucsi_unregister_port(&ucsi->connector[i]);
+		lockdep_unregister_key(&ucsi->connector[i].lock_key);
+	}
+
+	kfree(ucsi->connector);
+}
+
+ucsi_unregister() frees ucsi->connector without clearing the pointer,
+ucsi->ntfy, or ucsi->cap.num_connectors.  After resume, if a second
+ucsi_unregister() runs before ucsi_init() reallocates ucsi->connector (for
+example on rapid re-suspend, PDR down, or early ucsi_init() failure), it
+dereferences and double-frees ucsi->connector.  The same dangling pointer
+also causes a use-after-free in ucsi_connector_change() on early
+notifications and in debugfs readers such as ucsi_peak_curr_show() right
+after ucsi_register() recreates debugfs.
+
+[Severity: High]
+Can canceling con->work inside ucsi_unregister() permanently wedge
+connector change events after resume?
+
+ucsi_connector_change() sets EVENT_PENDING in ucsi->flags before queueing
+con->work, and neither ucsi_unregister() nor ucsi_register() clears it.
+If con->work is pending when pmic_glink_ucsi_suspend() calls
+ucsi_unregister(), EVENT_PENDING stays set and every future
+ucsi_connector_change() after resume skips scheduling con->work, dropping
+all subsequent plug and unplug events.  In addition, ucsi->work_count is
+never reset across registrations, so retries in ucsi_init_work() accumulate
+across sleep cycles until future resumes abort PPM initialization.
+
+[Severity: High]
+Does tearing down and re-registering UCSI on every sleep cycle leak
+con->usb_role_sw references?
+
+ucsi_register_port() acquires con->usb_role_sw via
+fwnode_usb_role_switch_get(), taking both a device reference and a module
+reference, while ucsi_unregister_port() never calls usb_role_switch_put().
+Calling ucsi_unregister() and ucsi_register() on every suspend/resume
+turns this into an unbounded refcount leak per connector on every sleep
+cycle.
+
+[Severity: Medium]
+Does re-registering ports on every resume also leak the devm_kasprintf()
+buffer allocated in ucsi_register_port_psy()?
+
+ucsi_register_port_psy() attaches the psy_name allocation to con->ucsi->dev
+with devm_kasprintf(), and ucsi_unregister_port_psy() does not free it.
+Because the auxiliary device stays bound across suspend and resume, each
+sleep cycle leaks one string buffer and devres node per connector.
+
+> +
+> +	return 0;
+> +}
+> +
+> +static int pmic_glink_ucsi_resume(struct device *dev)
+> +{
+> +	struct pmic_glink_ucsi *ucsi =3D dev_get_drvdata(dev);
+> +	unsigned long flags;
+> +	bool schedule;
+> +
+> +	spin_lock_irqsave(&ucsi->state_lock, flags);
+> +	ucsi->suspended =3D false;
+> +	schedule =3D ucsi->pd_running && !ucsi->ucsi_registered;
+> +	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+> +	if (schedule)
+> +		schedule_work(&ucsi->register_work);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Can clearing ucsi->suspended before register_work runs dispatch
+ucsi_notify_common() on an unregistered struct ucsi?
+
+pmic_glink_ucsi_callback() and pmic_glink_ucsi_notify() only check
+pmic_glink_ucsi_is_suspended(), not ucsi->ucsi_registered:
+
+CPU0                              CPU1
+pmic_glink_ucsi_resume()
+  ucsi->suspended =3D false
+  schedule_work(&register_work)
+                                  pmic_glink_ucsi_callback()
+                                    schedule_work(&notify_work)
+                                  pmic_glink_ucsi_notify()
+                                    ucsi_notify_common(ucsi->ucsi, cci)
+                                      ucsi_connector_change()
+                                        schedule_work(&con->work)
+                                        <-- use-after-free
+
+Because ucsi_unregister() left ucsi->connector dangling with stale
+ucsi->ntfy and ucsi->cap.num_connectors, any connector change notification
+arriving before ucsi_init() reallocates ucsi->connector (or while
+pd_running is false) schedules work inside freed memory.
+
+> +
+> +static const struct dev_pm_ops pmic_glink_ucsi_pm_ops =3D {
+> +	.suspend =3D pmic_glink_ucsi_suspend,
+> +	.resume =3D pmic_glink_ucsi_resume,
+> +};
+> +
+>  static const struct auxiliary_device_id pmic_glink_ucsi_id_table[] =3D {
+>  	{ .name =3D "pmic_glink.ucsi", },
+>  	{},
+> @@ -492,6 +563,9 @@ static struct auxiliary_driver pmic_glink_ucsi_driver=
+ =3D {
+>  	.name =3D "pmic_glink_ucsi",
+>  	.probe =3D pmic_glink_ucsi_probe,
+>  	.remove =3D pmic_glink_ucsi_remove,
+> +	.driver =3D {
+> +		.pm =3D &pmic_glink_ucsi_pm_ops,
+> +	},
+>  	.id_table =3D pmic_glink_ucsi_id_table,
+>  };
+
+[Severity: Medium]
+Should pmic_glink_ucsi_pm_ops use DEFINE_SIMPLE_DEV_PM_OPS() with
+pm_sleep_ptr()?
+
+Open-coding only .suspend and .resume leaves the hibernation callbacks
+(.freeze, .thaw, .poweroff, .restore) as NULL, so hibernation bypasses
+the driver's PM handling.  Referencing pmic_glink_ucsi_pm_ops without
+pm_sleep_ptr() also keeps the callbacks compiled in when CONFIG_PM_SLEEP
+is disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8d0905f1-da52-41af-=
+9844-e7a704850819@gmail.com?part=3D1
