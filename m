@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715049;
-	b=09rMcAbw74QzlUUtTM5diF5XeqVZrDwKvSm6kO23SRD6jqlASBt5BPb1M5XStsgb4YXA
-	 ndhQw2SNgxIyXZ4JlPiuZ4K1g/W70wTBdzNitJb60hv+MKTwShI6rWS5EMphvLv9pyRCz
-	 EG5l9PmLFgrDuRbPIFEeFPCvrQ79mnNNMHsdhp8dYy5RQiHRyqo70bPjTm+vvVl4U2Qvs
-	 WMsuSes0afPcnpa7sbK6x8LmF9SN1aCEvOGxs5trkb4Pz9MOBsf96Skh5nGPAnQAVZcvR
-	 1v9kDfbY8OOnbppeSxEGJK858IQhvY9qC3tsA2Gdazu6vjYneSHjuEuUCuiIOAELs3g==
+	t=1797715830;
+	b=emAeChPyc8uOVqfaV5vKMmR3ZOCwg/3AQYQMyvSkA6txAVMGydzNniFONLBZgwYmhh+z
+	 waLD+e7+rU2hFAEQQe08D2U5JhEb0sCJYl7/iiun13Ea+TNLldw2jFjr/HZ+aVKxWVM+9
+	 HY0Gp4jYiVHzH18fRLqcZey69RgVuTjOm3tfYTN8CEQePVc5G5zmYoLsnfqOKY/LCfwNQ
+	 bCfQ9qPxeih7jQUsjJT3VKIMo8hpGPz6Osl9Ds8pvGR6O25LiMIJt2kBgfNKGjJGNJobg
+	 DLEoR5BW0KCj7+5h5uYDSGxDU7Au+xBoEpehNnVC+9UngIcmtcb87jiOf+y7zIgz6hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715830;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dAfPjXO0OlsQ62h0c5eHGKUCTEplsX9JFMI3S5YfCVg=;
-	b=Zn+BDNPZ8s97djfQD5Ste18QEZizQdZTP+dmGNvFostlUnyJ64fN/eARBH5NRfzfM9i8
-	 zg6bUzrYRSn4bCWEu9UUZA6epy5FVUoTQ6mKiteWH3wJiWOv3fiSAQU3oJHW1zwhSCpIl
-	 D46V0it9E/xO/PARzNU/ofh7U/s/1JCpl1ybhSTeCm43pzR9ib91BscndRazFnv5uJxyp
-	 h8Rt6bWkr6uM6mTfbaV5x7EmtCeuPnmrS/JCXJHFtr82vhbOroLd9oIUvSJ1+VVW7Thec
-	 hFO2zO428yQeCdiqjic1dkjAnLne9kho8+0vxhM7Ir/QVkD/XRcXUY/+USXCg34H1vQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pnI5OdDza2cJqDsw3ZH563h40+GJJ2Z+7t6cZu1v05k=;
+	b=qMH8viWOXaLXc3V7H6eEvTmJQLGFpm5nHN4GNy+4ZruBLG3/OUKWCN3tYM2T27TGGHmL
+	 Q8I5jg365xywqOKQYWl8q3EdoNarn4gjUoFrndTU6xPmQMBqsHE2C/JMcEddU7ZNK2Vhf
+	 qyPk2571ZvK1wx75L02+4g3MYNCsszbknwpnM9WAuGM97x3PoSFB1wtuSBm6Vq2I1UnN/
+	 uBYCS0DOLmEWRNBC5JbR8xzgtuB9jGoMqGb/H5ocYauORCkU9MxKEfcQatcBcDa62zGIp
+	 12lhLf+FGZbVZjO5AZVTpM5ysUblj/8b440uRM7z195n5cI7lECtSfhKC5QTLvHBY6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpDMaM7T;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pI6PZbQj;
+	arc=none smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B386606A332
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 21:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B386606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD363606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 21:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD363606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpDMaM7T
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so16981715e9.1
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:17:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pI6PZbQj
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7dd7e1487c8so533688137.1
+        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:30:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797715048; x=1798319848; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797715829; x=1798320629; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dAfPjXO0OlsQ62h0c5eHGKUCTEplsX9JFMI3S5YfCVg=;
-        b=mpDMaM7Tz22pvNlmkL15eXBZKJR2FQBFbzuqIoXCxVe36PHctu8qVqbGkf76tBH+yU
-         +ODbitf0yIZ9QnoIa9//j6nujlgg3Q+PXuSalArZO7kLF8tEMXDXR8VJEb2pBoBP3GxS
-         J/g0yHN+R5gPHN0bmS1ErVJxNynVAf4F3kqzBdaRBAJlXWnRnlELXRb8CNuorR6EWjkO
-         fK/tVs+9rdgwJYb6GgrW7D7oHRn9xjI42O0/2S+K8RvJmdkvhkS06G7WUMGWCzucekax
-         qaiibfcbFhJofN8ufVdmEx28RFR1T3tE9PvFnUjKRlx5262qGOiWcJ7LKOJ66wd0LK5c
-         TqHw==
+        bh=pnI5OdDza2cJqDsw3ZH563h40+GJJ2Z+7t6cZu1v05k=;
+        b=pI6PZbQjPLPUfhkVZ+t5NBh75Uxn4+JAS0YyzNzRFO2ZNMEKz0FJ59pzfHMHGOeGje
+         aLMwL5MkNpgpdCGIEypnBdPeuGiWAXnzmpXbhLVvLfSP9XtK9/aEfEM/Oix1/qPHDf3D
+         spJg6MporaCSzkI/Ffzxt7B+g7Zh3YeAx+zVMunS68e4mECX+G5nZKeA7iQr3ldhW43w
+         Guv1/xh8+DqW8h2+S+ev52lXehqS/SmvaDMccMlLo8/H3EBBJM0GgMUgoCHU2FC9Vky6
+         862ghSeuqQDljErg+/5jrqX5vtaBm3ZxO3H2d4PRYpO4y+QzXuuiChr3kS0qfluSy/YF
+         h4Yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715048; x=1798319848;
+        d=1e100.net; s=20260707; t=1797715829; x=1798320629;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dAfPjXO0OlsQ62h0c5eHGKUCTEplsX9JFMI3S5YfCVg=;
-        b=Pv5NqfB+0nV4860+VDmaY30iAD8I4c1HoX792WHmodb3an29ns/iUkIP44zm5LH+L/
-         n+z4T1I04OQSask74GkBhayx7681DgCKgCjV47w2dfXCu25L0tu79VkKXHaIiqbkoSXS
-         4+5qH0/hBE21Wl4jezgH3rchxrYaf9ZOlwwEiPkoP2cWfpR7uFJ00gG9AORgWSgAEGkz
-         qh4D3jt4cfGUPVQSv1tRBmQ9H7lbLZItVdV6/bRbarFs9oyMaDIGzpEatE12dqLVyGZq
-         sGcRPfuzDdCIAXQGLnOwMZQoFggH+LuI4c+7lG7tKvDekx9be7YDRCtnMtWvzmbTeSo1
-         DMaA==
-X-Forwarded-Encrypted: i=1; AL+hErEOYjq8RPO0P2qrZMno07vizd55yVnt8iDZdVW5ZNC8go1hNhgdIPZlLEN4N1OslkFdLw2FHZi/hbY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7DiqekjsNgbpKsnLedgO1Mln75qcj3a+3Q8ujJM6P/vlYru2w
-	RWXu0Apyfmua/r6vpip+NU6e5MBj6FEBu2rUVkOu0FTJ/c+h787/3Nuj
-X-Gm-Gg: AZFdTZfkM8ouFJ311NFvIdA+zd+NWV+k+PdkXKl1DpVJGH8qP7Ilcti5jAmmV/5eN7W
-	oZsYaCLCmnuoZ8yvGMA8zO2vvv8+2Zn2r776nZnL6ZglAIqKOqNLLnHoJ45iQ0ScYakHA9uxAPn
-	jBhTOJDj9LCH+bSG/MEkagYXSL4Pak9yyQZMJHTHTn1Nxn63cJoYJnDk2qXaK5wrShbDRbstQyD
-	2gTVypeRzWvYJZ+wrx+tPZwyeWO+za/f2ovuYKlunGPKeuZDVsQAVp9oKYT8Sx6KHNbdosqgZNh
-	PwWSA+0ZMIlNSxy8xOzFAWSlY6JrKwLB3IAoNQhCmMOgOzz718UIllMOQ8Evv8VmEsryYA4isdy
-	MFGNggGHYhYC879/4g+KbXI3fG4wWh9BdIWy+Tv/8EtjwSQQcGweS7d17kmWLxuluI2TtrujDlm
-	0IXKbzEuBAOUeuHMsfufA8OhAr5oQOnz59DZ6TwwB89UHfGkp94o24Q6pJqRoCNqHfnjHUVfcRi
-	O6SudZVkvJALmvbXvd67MvJLrHf07AhS28Lx4Z3gAbSwKENl/h9nZMtlW4BnTJ00L51gE8HZPzR
-	FX0DTC5sPrrfIAc9vhv3FbXJS6vzC/i/D4g96Z/ahp2DuMeIk8BlZQ2Z92tUTk9kGDRqI6W1rqS
-	rZys1zSXhrWJt
-X-Received: by 2002:a05:600c:8b22:b0:4bd:895e:519d with SMTP id 5b1f17b1804b1-4bdb258fff2mr46104085e9.17.1797715047395;
-        Sat, 19 Dec 2026 13:17:27 -0800 (PST)
-Received: from cachyos-x8664.local ([188.127.103.167])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm91622035e9.14.2026.12.19.13.17.25
+        bh=pnI5OdDza2cJqDsw3ZH563h40+GJJ2Z+7t6cZu1v05k=;
+        b=F7UU6qiXLr3JZwgxbWeDEYKAIh8Pu55W9x8dEe2TxTNSGTFOQX3DofC9Q4Y2l+/noK
+         MXPFC70jYsk5Srt/VtnJ9f29KiV9Ny7fHECz+1PRyrEen96Egbd5t1VxwHdcAA4479NC
+         8RrX2+6jSobl+5m4enc+pzy+b+gngeQfBJkdIshJ/5q3xxtPOUHfj0cOf/EqdD5C/RsD
+         aRyBJrfAsJWc981JNCLDsKTKtcw6/I2+8GSmDwkmrE6hVgYBn6Onp1s9x/tuxyTeGCw0
+         7vlTTL8k6gK57rF/FibP7mSYsTUFXblG91kJkO5qgiZucgfZNuLvkNoow86fryHltVbW
+         ci5Q==
+X-Gm-Message-State: AB4q+uGBp75+bHiYuf2mhsAQKcekFRKeWmXSp2/mDDUBIJuLGeS4ALIb
+	6bXVsYQMjkkmHUUl9EpRC+0wvtQfpgX1JTtRXE18RLGwVV9VM9vNHhvA0u3HCyTmuF5t8A==
+X-Gm-Gg: AZFdTZflqBnUDTSIhjApVBya5hOxq8+H3bdcQ9ZGwUC1gcFg9PD7roO1UecjpJ0ABJZ
+	ZM3Xu2JbSPhXcRQs2cYLRcbgTxRRttWJyKXyqJCJtxi/zXF+rSCqjChD72hy2tGqTlUTq/+EHhq
+	G1HoDUspKoMR1U35zJg/NSBKcSSVoFxh9wxgVhqgCFwrTjeUVoGSzIZuIiZ/q0kPjDh8NenV7QY
+	4yllh8X8cfWkx4BXrMwpr/a7Oe5HoQgSJFYHk4UAEWvg7UMVCGLk3tQG/lH5+B1/FkeQQ/X7FOm
+	CfEKZHQTccZhc1lgCBrA7Y79noXUguoPGqcwlxo09beOtsHj2OoGP5WjmFD3aulMpY3/xGV2A73
+	4LIxM+RArdD0TaSK0nYHSMa7J2RGV0Fn2ngAnonvQTXDR9ZYwD2dmgl5GJEVD02m3WtUOUXCoc8
+	EJtRehP6wkAxkR7aP69LULXcaYWHLG63fZ6CzUYnfDYt/uvw/v8p1QugMDZQZXMjpTJ4bSDeDRw
+	DXHUrwHTaRcBbvQc6E/CvSZbqITtsVdGZfZ7XM8hY6YTDfzUpdCkNZ7i42zqV5cBb9mNIrMUhiD
+	n1JzCrVu4Oc6jRAKkvvJ+QEgcL1Us32gGVBUL9xPoh4/OdFmUX5GMZpIA7xYICBgHX6Nj01lScK
+	dolb/K0nRXaLFbv/6l+jRbjffJHHo+EeLn36CDQY9Eg6xxGs6U8H+NgB9/VNz9a5pedNRrvoxzU
+	//P0ZwJoGeGiFxKIcKcQXtgo8=
+X-Received: by 2002:a05:6102:5804:b0:7d8:edcb:5f57 with SMTP id ada2fe7eead31-7dd9302be68mr541066137.9.1797715828688;
+        Sat, 19 Dec 2026 13:30:28 -0800 (PST)
+Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9092c4besm769343137.11.2026.12.19.13.30.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:17:26 -0800 (PST)
-From: Aico <igotmysoul@gmail.com>
-To: Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: [BUG] AMD Strix Halo: PCIe tunnel link-up too slow while USB4 Root Port is runtime suspended, ASM2464PD enclosure falls back to USB in a loop
-Date: Sat, 19 Dec 2026 22:17:16 +0100
-Message-ID: <20261219211716.211218-1-igotmysoul@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sat, 19 Dec 2026 13:30:28 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH] usb: xhci: sideband: fix OOB write and unchecked dma_get_sgtable()
+Date: Sat, 19 Dec 2026 21:30:03 +0000
+Message-ID: <20261219213003.21882-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,78 +98,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+In xhci_ring_to_sgtable(), the pages array is sized to
+PAGE_ALIGN(ring->num_segs * TRB_SEGMENT_SIZE) >> PAGE_SHIFT entries,
+where TRB_SEGMENT_SIZE is 4096 bytes. On kernels configured with a
+larger PAGE_SIZE (e.g., 16K or 64K) and rings with multiple segments,
+n_pages is smaller than ring->num_segs, so the loop writing
+pages[i] = sg_page(sgt->sgl) overflows the allocated pages array.
 
-A UGREEN USB4 NVMe enclosure (ASMedia ASM2464PD) never gets a working
-PCIe tunnel on an ASUS ROG Flow Z13 (Strix Halo). The software CM
-activates the tunnel, but the Root Port above it does not report Link
-Up within the ~10 s the enclosure waits. The enclosure then drops USB4,
-enumerates as a USB mass storage device, and retries USB4 a few seconds
-later. This repeats until it happens to win the race.
+In addition, the return value of dma_get_sgtable() is ignored. If it
+fails, sgt->sgl may be NULL and sg_page(sgt->sgl) will dereference it.
 
-Keeping the Root Ports in D0 fixes it. Link Up then follows tunnel
-activation within the same second:
+Ensure n_pages is at least ring->num_segs when allocating the pages
+array, and check both the return value of dma_get_sgtable() and
+sgt->sgl before dereferencing it.
 
-  echo on > /sys/bus/pci/devices/0000:00:01.1/power/control
-  echo on > /sys/bus/pci/devices/0000:00:01.2/power/control
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+ drivers/usb/host/xhci-sideband.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Hardware:
-  ASUS ROG Flow Z13 GZ302EA, BIOS GZ302EA.314 (latest listed by ASUS)
-  Root Ports 00:01.1, 00:01.2  [1022:150a] (ACPI GPP0, GPP1)
-  USB4 host routers c6:00.5 [1022:158d], c6:00.6 [1022:158e]
-  Retimers 1da0:8833 on both ends
-  Enclosure: thunderbolt vendor 0xb8 device 0x2463, USB 174c:2463,
-  bridge ASM2464PD [174c:2463 PCI], NVMe Micron 2500
-
-Kernels: 7.3.9 and 7.4-rc7 (CachyOS builds). Both ports behave the same.
-
-State of the Root Ports with nothing attached and power/control=auto:
-  power_state=D3cold, runtime_status=suspended, d3cold_allowed=1,
-  power/wakeup=enabled, GPP0/GPP1 enabled in /proc/acpi/wakeup.
-  Device links c6:00.5 -> 00:01.1 and c6:00.6 -> 00:01.2 exist.
-  pciehp: Slot #0 ... HotPlug+ Surprise+ ... NoCompl+ LLActRep+
-
-One failing cycle with thunderbolt dyndbg on (power/control=auto):
-
-  19:39:50 thunderbolt 0000:c6:00.6: 0:2: is connected, link is up (state: 2)
-  19:39:50 thunderbolt 0000:c6:00.6: 2: link width set to symmetric, dual lanes
-  19:39:51 thunderbolt 0000:c6:00.6: 0:5 <-> 2:3 (PCI): activating
-  19:39:51 thunderbolt 0000:c6:00.6: PCIe Up path activation complete
-           (no pciehp or pcieport messages for 00:01.2)
-  19:40:01 thunderbolt 0000:c6:00.6: acking hot unplug event on 0:2
-  19:40:01 thunderbolt 0000:c6:00.6: 0:2: switch unplugged
-  19:40:02 usb 7-1: new high-speed USB device number 10 using xhci_hcd
-
-The first eleven plug cycles on this boot failed the same way. The
-twelfth got Link Up 8 s after activation, just inside the window:
-
-  19:40:44 thunderbolt 0000:c6:00.6: 0:5 <-> 2:3 (PCI): activating
-  19:40:52 pcieport 0000:00:01.2: pciehp: Slot(0-1): Link Up
-  19:40:52 nvme nvme1: pci function 0000:63:00.0
-
-With power/control=on:
-
-  19:57:26 thunderbolt 0000:c6:00.6: 0:5 <-> 2:3 (PCI): activating
-  19:57:26 pcieport 0000:00:01.2: pciehp: Slot(0-1): Link Up
-
-I also saw these on the same boot, but not on every failed cycle:
-
-  19:38:17 pcieport 0000:00:08.3: PME: Spurious native interrupt!
-  19:56:05 pcieport 0000:00:01.2: PME: Spurious native interrupt!
-
-The second one came at unplug. It may be the same kind of erratum as
-commit 86ac6bb68 ("PCI/PME: Resume Catlow Lake Root Ports on PME with
-PME Status clear") in pci/next, where the Root Port signals PME for its
-own hotplug event without the status the PME service needs to resume
-it. I have not confirmed that.
-
-The tunnel setup in tb_tunnel_pci() does not resume the PCIe down
-port's Root Port. It depends on that port waking itself through PME or
-ACPI wake. On this machine the wake does not arrive or arrives too late.
-
-I'm happy to test patches or collect more data (pme/pciehp dyndbg,
-/proc/interrupts and GPE counters across a plug event). The full
-thunderbolt debug log is available on request.
-
-Thanks,
-Aico
+diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
+index 6f7712f..a7df686 100644
+--- a/drivers/usb/host/xhci-sideband.c
++++ b/drivers/usb/host/xhci-sideband.c
+@@ -28,6 +28,9 @@ xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
+ 	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
+ 	sz = ring->num_segs * TRB_SEGMENT_SIZE;
+ 	n_pages = PAGE_ALIGN(sz) >> PAGE_SHIFT;
++	/* Ensure one page entry per segment even when PAGE_SIZE > TRB_SEGMENT_SIZE */
++	if (n_pages < ring->num_segs)
++		n_pages = ring->num_segs;
+ 	pages = kvmalloc_objs(struct page *, n_pages);
+ 	if (!pages)
+ 		return NULL;
+@@ -48,8 +51,12 @@ xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
+ 	 * that page links are created.
+ 	 */
+ 	for (i = 0; i < ring->num_segs; i++) {
+-		dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
+-				TRB_SEGMENT_SIZE);
++		int ret;
++
++		ret = dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
++				      TRB_SEGMENT_SIZE);
++		if (ret || !sgt->sgl)
++			goto err;
+ 		pages[i] = sg_page(sgt->sgl);
+ 		sg_free_table(sgt);
+ 		seg = seg->next;
+-- 
+2.39.5
