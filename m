@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668211;
-	b=yUalKYLCVFVtgTl7kWb6LMEbhNFUJQqwKZQtA+hBHqgllxJm3qRz5Z7OV6if5xX1Itmq
-	 fImn6/fDaYAC2dE6sZeeXvcO5MrXE0TLBTCWxP8Ickb737XcUkk2gZMdmnyXct4s3MeD6
-	 CEvxbjzhxndus2waGcZlIsHxPfd7s9/H86H64b2gv2POq5YSlQRQ+38R2dBPQFttrYi0L
-	 opijcfYX97tecJKA7aAa77r0Q/KMUgIrwqPYOdOCEzwQtBDKjdLbRuWZQ9xgteYvABC29
-	 zDk4R26lwKo2A+vbHx1xzpU0Gcfm0jVWo5c+PkSHSeahPF0tZz8R4MZctqMhzTvRH6g==
+	t=1797668527;
+	b=n4GWucdYKAJj79aLIytPIuQ9caP6RXnXSefqUhhXmqDrCZ3MXQJvafM8oIUZ4goR2+Fi
+	 72zn+2aCRkV9WpqQRuuIaYtSmhwIqPDtrmmbWIv1vvVIInxQpop0ncyuL4g8WxmUcV4by
+	 BKuGfCZCInvHmwzVJ3lSx0hszSSEwi5K8blFhkSyo3Op+ad9EVt2Qg2d1DVEVvotAG1Vj
+	 znFDGBmZfmrwZ2afvu0EPXVZX77svAZ7M8RxB/5LUhMjM+1pWeCqMyV2HF9ktoPG9qYGl
+	 QKP8s1p0GINTCFNzvVtN7BGc+tpyjSIpmVg2rF1mgSWYYdg4F8LiBoOqACAz9FPOPdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668211;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IaMWeAlr6ayMg1Uze5WAvYuhKFQlDoHk5aKW/TYUOpM=;
-	b=vqmfNWbowWyf07sFAFzyj0Jn9bgvUnBmjC9TjDi5nKOJQAHfNeDT5gbD2ZRpJgsTkCWg
-	 gPB6cSThcIZBZPlmVUn3CnvnYn36niDic8C2cdEF+Xnqs8rjxLriibuIau9/Lk1Xm5aOK
-	 JiID0cl61XPeUKM6BnogYZRnV4zFJBEdD3OomaQaRX2y7fYo3FtBJF+W3nC0silQqXv3h
-	 KW32ih8jckTgmEcCs0I/ppG3xAkUxH6XMEFiCRF16WNbm4rRFABNEQ3gejLl5OyrGcyhg
-	 YFZx3Zsu+2twbO6JiWh1yJsyo1PKAh9g3FzyQb1xUwaSGS8TBOYwW6/6D0YzYg05wug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668527;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=U9zgeeGheOtKtjOT5qPqq5cgPSnJip3202Jx7STsLvI=;
+	b=u3jeowPr4SgTQFvuiSWZqp5hvGWtUhYghGAlSsM/ufZdtAd+O2z5MU5zzzouHCeO7Nf5
+	 5pIvfii+yCr8szdJMJRMmlUud9WsWaJWO/fBN7rwlXPVhuPPrXpUnijYbQIqOHpiCH1hy
+	 7EXrEUK20orRiEUrhQUX61VoT4ZunG4ID5YdExQcsECOpRXbum3MDyH0Jw0veYzhRTkY8
+	 4vMSQryX/fV599aJoziTOZWTYyl7K5TgL7NdgvKaA5YKu8FPIo/OsrlNnIwy1ViyTA8WT
+	 31ae1kCxM0lL5rog4CKY9/6g5WX4zCx7/dCtgp/9rHBwJKMHnL4hlkQkK1X6KzQITsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQQVC1xF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK9g4sjr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F44C606A331;
-	Sat, 19 Dec 2026 08:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1429606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 08:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQQVC1xF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E4E41F000DA;
-	Sat, 19 Dec 2026 08:16:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797668211;
-	bh=IaMWeAlr6ayMg1Uze5WAvYuhKFQlDoHk5aKW/TYUOpM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=qQQVC1xFrO0/+UE9VCAzAwGtinLhoJxwrHu0GOh1UtFsv0DL72Pwnu9uH2wPmV5VS
-	 dwLW4+CKen2qOLIDIfmK+9+RtvwSkJ9jsSHbK0ZnT0NDAhcRQOPxyvavZcE3xq3GfW
-	 UzDN1h+cLB7QenU8sJpIZb12xzfuaPWmLVvpEpRo=
-Date: Sat, 19 Dec 2026 09:16:43 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>,
-	Linux kernel regressions list <regressions@lists.linux.dev>,
-	LKML <linux-kernel@vger.kernel.org>, linux-usb@vger.kernel.org
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Philipp Plocke <philipp.plocke@delta4.net>,
-	Augusto Caringi <acaringi@redhat.com>,
-	Mario Limonciello <mario.limonciello@amd.com>
-Subject: [PATCH] Revert "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <2026121915-grant-food-0328@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK9g4sjr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786CF1F000D9;
+	Sat, 19 Dec 2026 08:22:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797668527;
+	bh=U9zgeeGheOtKtjOT5qPqq5cgPSnJip3202Jx7STsLvI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=FK9g4sjrmcZKCubx9UCoVBrH3X5vxg1OSu3OOpPlKdMDx1TSUNCOtA/GIiHLaLSDm
+	 GQmYLDO/UV3R5prw/hkjcOWkMcbA7OFcxti72hZZQ5hiGXjXSSvR9/biUKXSIjtkzH
+	 ebFuaFo2kmd0L/DOLw4rw6c7oMxhcmK2a1fAaj1owwxiIs3X/lyI09beluwksiFinQ
+	 zkIMdAwH9xfeQLUJro365eSLKqYUF+/kHRgzSieTDTFlnSsVHx13Q6wyeAaSvAAhN6
+	 sfxt+j9ttg+yS/Z98SM4fNe1ztLRaQEO5tm1RukmH6GQA49Ub9AihPK1QBvidECeR7
+	 /ZJdt98Bn29yw==
+Message-ID: <sashiko-outbox-279225@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] Revert "usb: pci-quirks: always assert xHCI OS
+ ownership"
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Greg KH" <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org
+In-Reply-To: <2026121915-grant-food-0328@gregkh>
 References: <c18c2bfd-3a97-4abe-a098-c8bf105e9c7a@leemhuis.info>
  <2026121910-collapse-unbeaten-104d@gregkh>
+ <2026121915-grant-food-0328@gregkh>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,66 +61,30 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026121910-collapse-unbeaten-104d@gregkh>
+Date: Sat, 19 Dec 2026 08:22:07 +0000
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+> From: Mario Limonciello <mario.limonciello@amd.com>
+>=20
+> This has caused some unexplainable cases that the system warm
+> resets from S5.
+>=20
+> This reverts commit 5550405351199fe78f4a3cd606c07f5ad7220e1b.
+>=20
+> Cc: stable@kernel.org
+> Fixes: 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
+> Reported-by: Philipp Plocke <philipp.plocke@delta4.net>
+> Closes: https://lore.kernel.org/linux-usb/323f7fe3-6fbf-45ed-8665-313753e=
+45dd6@delta4.net/
+> Reported-by: Augusto Caringi <acaringi@redhat.com>
+> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596433
+> Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> Link: https://patch.msgid.link/20261215-usb-xhci-handoff-smi-v1-1-3588c43=
+3ee8f@amd.com
+> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-This has caused some unexplainable cases that the system warm
-resets from S5.
+Sashiko has reviewed this patch and found no issues.
 
-This reverts commit 5550405351199fe78f4a3cd606c07f5ad7220e1b.
-
-Cc: stable@kernel.org
-Fixes: 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
-Reported-by: Philipp Plocke <philipp.plocke@delta4.net>
-Closes: https://lore.kernel.org/linux-usb/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
-Reported-by: Augusto Caringi <acaringi@redhat.com>
-Closes: https://bugzilla.redhat.com/show_bug.cgi?id=2596433
-Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Link: https://patch.msgid.link/20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
-Linus, can you take this directly for 7.4-final, it fixes a reported
-regression from many and has been in linux-next for a while in the
-branch that was for 7.5-rc1, I didn't realize it was needed now.
-
- drivers/usb/host/pci-quirks.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
-index 6a40d3ab43b5..efcada0a0ea3 100644
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1202,11 +1202,10 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 			 && pdev->device == 0x0014)) {
- 		val = (val | XHCI_HC_OS_OWNED) & ~XHCI_HC_BIOS_OWNED;
- 		writel(val, base + ext_cap_offset);
--	} else {
--		/*
--		 * Perform the standard handoff and leave OS ownership set to
--		 * keep the BIOS at bay during subsequent suspends.
--		 */
-+	}
-+
-+	/* If the BIOS owns the HC, signal that the OS wants it, and wait */
-+	if (val & XHCI_HC_BIOS_OWNED) {
- 		writel(val | XHCI_HC_OS_OWNED, base + ext_cap_offset);
- 
- 		/* Wait for 1 second with 10 microsecond polling interval */
-@@ -1221,9 +1220,7 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 			dev_warn(&pdev->dev,
- 				 "xHCI BIOS handoff failed (BIOS bug ?) %08x\n",
- 				 val);
--			writel((val | XHCI_HC_OS_OWNED) &
--			       ~XHCI_HC_BIOS_OWNED,
--			       base + ext_cap_offset);
-+			writel(val & ~XHCI_HC_BIOS_OWNED, base + ext_cap_offset);
- 		}
- 	}
- 
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2026121915-grant-fo=
+od-0328@gregkh?part=3D1
