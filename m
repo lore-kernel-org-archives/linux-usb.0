@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689262;
-	b=c7avy7I8KH2LPqsV7p6ljwaXJQhC8u1jcfuZuQCkUlSI/iuyOPlf75u0VY4Ut6ufNi/N
-	 GUwt5/hYTYbXtf3jjt85dflClVt9nZhEAJMKsHnVwSz3qRs1RCU5FODBG4wFkYowqFEUj
-	 JUoWmH7VODtdguTorxljvJjRNGEuUo4+criBRzu/JcC4VZqIyJigmD11Y06V2ciNPLc6y
-	 cjtf5IF8a37FNSPiPbXryyGKriXQoKY6uZizNtZDhpuOdhGvmVYyuKEbDRtlWIcTTo6R5
-	 SseD9fDTJQqXZFObczp+idl3BBCTKsHxg6K6G6pzJv59YkjKI6tDR0cbDqS7wnBa8dg==
+	t=1797689391;
+	b=5Z/F4bPvXVyQzwjEC1wsV5iW5ks0mc5+FvGu+auFaLoiQ3ObmXNKyKAls+LyQoYcPvvb
+	 uEe8p0kVCACmeleP4P8OZB911hz82dLMFDxuSUZR7iinJTwMowda8soL6AErDssfA7mzM
+	 N582RVIQEiGQ4khtqmohceyUS3ECch7sg65EPW/I8KiQImXM/h/xZoigTohu2ORjgF/TC
+	 cU600zCSZhvKln7jHdL6qnFjEyzdvv0cxjJXlOsXoxpMHS3+k15myasgsDqn/TGIp+VJT
+	 ab8OJVH+nbPkPlJJOD+z82mxbsVotvgO4nBj0uRuG9zSm3VXA0vbbmz9HYWhAkFhZDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689262;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Message-ID:Subject:To:Cc:
-	 Date:MIME-Version:Content-Type:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=W4Bk/zdnxZMgtoxOiGienLVKW7FJbobpHiOXRMufP1c=;
-	b=R74ch49jnCvmmcXT1XbyXsVavS9fq2Lyo5Jw+HHzR/4X16SVDGSwwNk7qdi/NVoBW1i+
-	 qJ2XJ2qORBYun1gM2vyCzumOAb1xUIGM12IMpcoqIi3AgxY8yx0Zs6jn2OWNcY+w5MORQ
-	 /3TyXBP9ARCsBXODWbALXWtnwzwoncLwI7++dct/nvPsMfXEPgN2XS0bzwdOoAe49B2Ph
-	 QLP6BcjT4lLaha2rskN0T9x5f+rKf1qvnvILCo7eCKyHKWI8E+qCSw8L8Zk6UBgo4DiRO
-	 Z2sqNmmkELX0MWpsA85zGc3h9OvcsO3U90w3aFkRi4l0WKkOoDLx1gXH6xNzlfEO7Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+	b=WKqcdW9bNMTrZPPdzpuADOnQ0HwhB5Xh8EqxpNmlORjpedL06kdTWxUiSiYDzG1ccIpK
+	 PWrO092i88FIM4pwkp+kja1S2shfmc6I/MP7boOWjpPHycE9CTTmuk0EG12z7S3TQW1Ab
+	 Gk9u1dKivVNmLadADhDq87ZPygTfLh/W7//trGEt10Mo6TaCafQWWzVufF+wrObqTir5m
+	 O/bvy3D1Y6wQ3OBZnLtG4PYkyGsNHA0Z3u30C2lp0RwWPv1ThgdYb7wWHb3M4eMh/JyXx
+	 KkWlpnI6qqrRzGaVoC0/KYQeSy1NzfqxUeXTgpcUrZwi6SuyBv3c8+EYuy3JDxpkJ9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YlB7NLW8;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=mina86.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s9BI3SpJ;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D093606A32F;
-	Sat, 19 Dec 2026 14:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D093606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33F3606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 14:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33F3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mina86.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YlB7NLW8
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4js5vG6Q9NzMlhc;
-	Sat, 19 Dec 2026 15:07:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797689258;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=W4Bk/zdnxZMgtoxOiGienLVKW7FJbobpHiOXRMufP1c=;
-	b=YlB7NLW8DFIOLA5mVZ9gpZR8grTc3fQlZpDeALmzwT+/lcr95BAm6XuBi86rz53+2RjfCe
-	SJ86Dub4JpNbmvwsjIRQhUelY2pNQCil3pU6pDzTz1y5ZvOayQWupHpehl7sp02L8/Mr7o
-	zXQY9apKD1/Qbj+FP0F33LOCecqcKKbaXCmGlgzn524flIEhGsJpBv/8sJdI3mWnWXjiU2
-	dnbWTJGYaV0T1erw90lMY3LmGzIE9cMx29Edcf3SegAIGBMy+NoB/lC6qa62m6mgFvWUE4
-	0luCLOjcIHz3E3+E81rdd4Rv/yz9kiWn+N7nR7Qj+PFdx/R8iG8Caw5RIA2iBg==
-From: "Occam" <occam@mailbox.org>
-Message-ID: <db829221-b918-4186-9600-d4198c637891@mailbox.org>
-Subject: =?us-ascii?Q?Re:_[PATCH_v4]_thunderbolt:_Call_SXFP()_on_Apple_s?=
-	=?us-ascii?Q?ystems_with_Alpine_Ridge_when_suspending?=
-To: <fbeltranmillalen@gmail.com>
-Cc: <mika.westerberg@linux.intel.com>, <andreas.noever@gmail.com>, 
-	<westeri@kernel.org>, <YehezkelShB@gmail.com>, 
-	<linux-usb@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<helgaas@kernel.org>, <bhelgaas@google.com>, 
-	<linux-pci@vger.kernel.org>, <lukas@wunner.de>, 
-	<d@rrell.co>
-Date: Sat, 19 Dec 2026 14:07:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s9BI3SpJ
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c559e9bf774so409129866b.2
+        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797689389; x=1798294189; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+        b=s9BI3SpJk2BsqFdE/kjpU3cDvDm45GGpfXTlOFKg0VOC/h0BUDxs6kE89UZZzc/3xg
+         TbZHzh9IvncSX9icVqGqn3q40tEOenB3ULPwEQqaBQAMUrvOftQF7Bmm6VipfupMa9l5
+         /DnOdyF5kqALLxH5oNiDg1+h2u0YbAqSg1hg82JC/uPDO9EOrfPWSM5YFnP6C7IFOWKd
+         DHxMvdtqTTAP+rLM3eBHe3kcRztIhKS7bat0NIWMEXdDvbxexHjrUUpwBltIKPTHQSv1
+         L5RvPGuF3VZmbULtlGDNxgJRT0lHsSlIvtLEd5i1L+UKBBdzWDmDiMzwKQOSvkrCBRBN
+         pvwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797689389; x=1798294189;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+        b=Uic4AW2knE5IWIjXcpz2+lqHfnHJDVm2I5Ov1DiInCeMcJRK0ZC1LmT1SXx4Fej91i
+         BsqMoOixvmxj+qUZRMrjyzyoaG1sG15PCMAl9RJbfxIc/DfSu33sRd1Oo+eBlEXTIHfL
+         p2GFGQMiu2Xy3w4Sj/S1nCmFwimkvZMZ9aHjsaGFc6TcSbhOzyjfQc7G1J7yAHqfOIE/
+         Kid2eKEWEel3WO5SKfuYNyDObATTFpegeIaFY9DB/dv0adaI97y43BwpXBxxE6Ubv/VF
+         o7FR24LRiQa57K53dtzQuAKMxZl/X+vax7IDimA94+Ebc+QsuVg1TXCTAWc0ZmeV2y0d
+         1+7g==
+X-Gm-Message-State: AB4q+uEm11TFNgljM1py8+J40jynV6rLqfZ89tFBYQKcmcbG65NDxyog
+	qFbTWaJvG8H3S7+y4x9LTxWgwaJtfEcvfln3YCYPFrebJTgtTh1e1J7r
+X-Gm-Gg: AZFdTZfvhM0HgL4ewfGccyaAziF/TLkXnT66eIA/Wnx+c2I7ror6/C59nac8GKfwYi5
+	iyy4DBDltjy82QWX6DZYNa76G+0P8FhpkIFRGP0KAdlnSOOIgwZ5PCwAPgj1UleDcYvf5x9zhs5
+	mQsebMFYmXdov5vZNWeBWaCT7DAIT3GtHwgFPSy3mJVkiZpdZ6FnEzH1Hvh9kBVT0I3zrUq9l3L
+	ptIZgeIvBIUy76UtnLIczOlRNTSqyRDXjTPEe+aCP5ThBIWLqKiIZmGXZT9XU4Oc8cG7/Jpkd1V
+	vRsIkJOU3VNno4/fi8TlnrWiuTsrrasXDmlTAh426hSjR1Hygv+lsjX6I8k0lJnGJHfx5fR9r2M
+	tAEk0+/xkaqXL/dg5qlP4dSUj5qm9JOAGMeCqRwjqK9AQ3DhiAXYjVHYrA6d82nP0UvnWV5vB3y
+	fHq1dL7VzdhSAgANxWKPAz9yx+E5dpDiHbkUL6i4fxxnbhdIXhBISAtUIeNIqTwD2Yr7rcOcPFL
+	G/CGqCXPkEXAc+V27J+Iokc7WxIA1jRMtecS/h0fahhOT5vvVFXhpaUUKGm1mdxwJoLMMffBqEf
+	Vk1SFRbgqQzS2hZPzTqV2ClqeV9QBwxZbTl3RI6/T9oGt1YFb+ENKf+I0mcuby0DH1OML8UWpSM
+	0
+X-Received: by 2002:a17:907:f496:b0:c3f:c878:7c1d with SMTP id a640c23a62f3a-c599c55aa45mr92904766b.9.1797689388943;
+        Sat, 19 Dec 2026 06:09:48 -0800 (PST)
+Received: from erwin (109241130011.warszawa.vectranet.pl. [109.241.130.11])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65f07esm41875066b.82.2026.12.19.06.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 06:09:48 -0800 (PST)
+Sender: =?UTF-8?Q?Micha=C5=82_Nazarewicz?= <mnazarewicz@gmail.com>
+From: =?utf-8?Q?Micha=C5=82?= Nazarewicz <mina86@mina86.com>
+To: Joshua Crofts <crofts@kernel.org>, Neill Kapron <nkapron@google.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Felipe Balbi
+ <balbi@ti.com>, Andrzej Pietrasiewicz <andrzej.p@samsung.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, Joshua Crofts
+ <crofts@kernel.org>
+Subject: Re: [PATCH] usb: gadget: f_rndis: prevent double-free of OS
+ descriptor table
+In-Reply-To: <20261219-usb-rndis-double-free-v1-1-820c88ed226f@kernel.org>
+References: <20261219-usb-rndis-double-free-v1-1-820c88ed226f@kernel.org>
+Date: Sat, 19 Dec 2026 15:09:47 +0100
+Message-ID: <4wj09psc73rie80nn96i6gw1@mina86.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -69,53 +101,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="f34df5f6-4192-4b2c-ba63-9545c784cfcd"
-X-MBO-RS-ID: bd6e9103c2c0087415c
-X-MBO-RS-META: 7ecx91ec84ribq43bjoomsdiwwf5ny5q
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---f34df5f6-4192-4b2c-ba63-9545c784cfcd
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+On Sat, Dec 19 2026, Joshua Crofts wrote:
+> rndis_bind() only allocates f->os_desc_table when cdev->use_os_string is
+> enabled, while rndis_unbind() frees it and resets f->os_desc_n to 0
+> without clearing f->os_desc_table.
+>
+> Because ConfigFS reuses the same usb_function across bind/unbind cycles,
+> if os_desc/use is toggled from enabled to disabled between binds,
+> rndis_bind() skips the allocation and leaves f->os_desc_table dangling.
+> A subsequent rndis_unbind() then frees the stale pointer again, causing
+> a double-free.
+>
+> Set f->os_desc_table to NULL after freeing it in rndis_unbind().
+>
+> Fixes: de7a8d2d534f ("usb: gadget: f_rndis: OS descriptors support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
 
-Hi Francisco,
+Acked-by: Micha=C5=82 Nazarewicz <mina86@mina86.com>
 
-Thanks for SXFP v4. I tested a port to Fedora 45's
-7.3.9-300.fc45.x86_64 on a MacBookPro14,3. The Fedora port
-uses its Apple platform header, retains the older NHI ops API,
-and omits the newer add_links callback. It keeps the v4
-pre_suspend_noirq ordering and the CS_20 update before SXFP(0).
+> ---
+>  drivers/usb/gadget/function/f_rndis.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/usb/gadget/function/f_rndis.c b/drivers/usb/gadget/f=
+unction/f_rndis.c
+> index 7de1c5f8e326..b9e4dff9a12c 100644
+> --- a/drivers/usb/gadget/function/f_rndis.c
+> +++ b/drivers/usb/gadget/function/f_rndis.c
+> @@ -949,6 +949,7 @@ static void rndis_unbind(struct usb_configuration *c,=
+ struct usb_function *f)
+>  	rndis_opts =3D container_of(f->fi, struct f_rndis_opts, func_inst);
+>=20=20
+>  	kfree(f->os_desc_table);
+> +	f->os_desc_table =3D NULL;
+>  	f->os_desc_n =3D 0;
+>  	usb_free_all_descriptors(f);
+>=20=20
+>
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> change-id: 20261219-usb-rndis-double-free-03b553eb1b6e
+>
+> Best regards,
 
-Both Alpine Ridge domains were affected. In the Fedora control,
-two external xHCI controllers reached the 65,535 ms timeout and
-disappeared. With the port, both controllers stayed available.
-The ACPI wake marker to PM: suspend exit fell from 101.652 s to
-2.361 s, and dpm_resume_noirq from 100.342 s to 1.027 s.
-These are kernel source timestamps. Both PEG links reached
-0xc74=0x1e3 after resume.
-
-Across the runs, I verified USB data transfer at all four USB-C
-ports. On the paired run, I read 16 MiB at SuperSpeed from the
-same device before and after suspend, with an identical checksum
-and no disconnect in between.
-
-The left controller still logged USBSTS 0x401, Reinit, and
-remained functional. The relative save-state ordering varied.
-In the paired trace, the right NHI began SXFP(0) about 312 us
-before the right xHCI's PCI save callback. The saved header was
-still valid. This demonstrates that the callbacks can overlap;
-it leaves the save-state race open.
-
-Thanks for the fix and for describing the ordering issue.
-
---f34df5f6-4192-4b2c-ba63-9545c784cfcd
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS7Iq0kiPIWsgkyLJJeVVR0Hme20gUCayaPqAAKCRBeVVR0Hme2
-0v5RAP9I5tEl57jnHnC1XkekJlGcBYOHtXoZQVCbYtq7HojfAQEApdpqTFEJcCMc
-bOfFvKdHmV/Clct/xi/BKZXfXPBKhAQ=
-=DQhB
------END PGP SIGNATURE-----
-
---f34df5f6-4192-4b2c-ba63-9545c784cfcd--
+--=20
+Best regards
+=E3=83=9F=E3=83=8F=E3=82=A6 =E2=80=9C=F0=9D=93=B6=F0=9D=93=B2=F0=9D=93=B7=
+=F0=9D=93=AA86=E2=80=9D =E3=83=8A=E3=82=B6=E3=83=AC=E3=83=B4=E3=82=A3=E3=83=
+=84
+=C2=ABIf at first you don=E2=80=99t succeed, give up skydiving=C2=BB
