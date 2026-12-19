@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668571;
-	b=lrFX3mO1ztMzfOvVVzoiq3ndwTCLudFHzRsWrN57zTZ8q0bdPuajWbFj7Hv/6Pj/1G24
-	 /M4+ecZ4973maWkdm97nC6tIrKTXdUwgnoAhRVo+xsT1cxwJKHveFLvxJ1PiGTmjT1ljB
-	 2JiR3Xh1EZ2wdtcdcSuPJjzHTeOo4nKJy4917Uo5+t+aD0PlbKtstWUaXP6PV8xoUH7Os
-	 TJ1SkgRH0J9UPxeYAbhEUuI7ADq3nRz37ZWOMaB7XhDEBpY5rFsTICgqejPPQDB683+kV
-	 VbRduwelKJsK2ZyeIpZFBT8987zjrb33f5lVyndAcIdsOvxzSk177mje5XIIhON2AYg==
+	t=1797668655;
+	b=xoHw27WNGysztZHia7mYMkhHoGjaE3JmLEvs2icZiLDIctgzAIccPvk6ldYM4Z6TJNhY
+	 tnX89XIv4MG7PZY86jtTazk+GHW5dH/u1vVgBNHwbsnxWY4g7+nYf/DukQH97PwnxBEnU
+	 wgCL1lYEqNTiZdkGhGdDW+GTMO24c30Q8AW8tWd6+4mnSHvMiFyZanh4I0zyl7LaS8KEt
+	 HHyfhXzF2u0N7c+TvbuD9ojvtDrvO3ipNcmVXUZIW1Lkjf710R5m94kQMPWKn07LjGFQJ
+	 a4IyEXJdVcN1thOOhx/zfw/mSdh5cXXUd5FRjCBY3cYtRnc5WKYzF00bR9DDyEeNvaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jX5mVDWXK3iaXvRFcEGySfRRsKkeGI3jNlYZ/4+4nCc=;
-	b=5kpJSuJsXrYFoFRNZR6bIomKZPEuPKdRauhYBr0MUZRjmz/JqgQU1xKE/iiEPD3A8jSl
-	 KdZezlzHSRF0rknU3UsgTrirEw8E63BbJxS9yFBvWid4IhQ0fTF9MnfUNH5Z2qkqpfrd7
-	 l0v4Z+BokRWSEz48XiKC43Cn4aztlz5n5vDC0KjZEER4E71AIsG6/wkCQQDGRzuDEptN/
-	 zibc/tMjQu09v+XFEFDauroHaBAOGUCbaJZySGAgMDwXdbWUWdRmoQg9QeOFBXHpA5iKf
-	 MtC5hS3xg1PqXQHlpm4v6/mNxccbpXmVZdvZLbruflDkZVNY9ynYhwm5IZ1rrVUkjYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668655;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9pbDnB8fhEtWsgIC9L6OhJCVTmpdWCCrzM43wN3APOw=;
+	b=oqef7y/k+N7tCNA8i5QWykHh8uliMQytTBpOWI2q1tcBOk7KOHb1j7YaR1ltc676PBPv
+	 f+Th3iDycAoy2g4Lv1SFfugUC0i5G9lOiygPRAjCP7/JwTd5dUwG6dLn73lFxkbaarL3I
+	 VqsWb8DbNxM8xjf2lxCTvpAyyaMPmn8WSLwgrU8tIwWtKDFN0LIziTyA7IRSGlbdZgluf
+	 S7fvyrbB1cmrLzmL9/b1m7DKKP6My4MbZf7DK7Ecgmn21ci5+nbB3GXI7XRmm7Ke6HP9j
+	 WYU1Nr8kaAt/Y3Uk0y5v6/FiLbePWiKo/XdyanSciFeZrRJVOLV4bj9FFvSgSbHgP1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLWI7OcZ;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e3/k1LGR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC413606A332
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 08:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC413606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD30606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 08:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLWI7OcZ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd999df950so19569645e9.3
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 00:22:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668569; x=1798273369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jX5mVDWXK3iaXvRFcEGySfRRsKkeGI3jNlYZ/4+4nCc=;
-        b=DLWI7OcZhfUvYd3UaN+Eqt3Wwh/SEGloY0xXJ9wYfTXy6Q4rc21idFovwcDVQlLWgb
-         7cDEhAEmuaVaitNK3hEdl7CxL+KZ3lm42++gP3Bp9hHVp79PgB+IQcrnpJ/itKjY9JiU
-         xsaXrTxaxu57up45KI4qw+rgdGwfOj3Y2z5L/2MnpUTvPhoby/LOY95jSROyM2hpFXs4
-         /GiU5SdBKIZEFT3Nd90TBuuZ/5oDV1sWVfdK9h13HZdFfs2D8D/rbeOfVo7o2lwhQnkL
-         ncNPtCOeuCh36AnnS+1rQA4NsN4jC9mxWzdujwewjH+fSqpMWpUlrxH+vzYLaZYJaxTw
-         wdeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668569; x=1798273369;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jX5mVDWXK3iaXvRFcEGySfRRsKkeGI3jNlYZ/4+4nCc=;
-        b=knc20CjmNnKl6HNJt6coFlVkvCeQAZaVyoSejydqF+LeerpPy4Fr87BeBCqAWEVZ7D
-         8EacEJiVXfFHSf52azncX0DP6BqfAuz9fETNEyJEZQOHF2BfEQggUNacu2AMHogK2+mH
-         WSYReY7lporR/OKtrrd7/u0WAfzkdtqSYDW2SpAib/m+F2rViTd9dv02L6KmpDrnmeLC
-         Ow3hgw4DLGJXVVR7xE7ldiNpJGH905yDyfXRCLPhX9/yqKw8+GeNiXWgvqkLzNvfGlAC
-         ei5Sq+JGmlqQDObqpV1ufkHqH029ul9+bTiFVrPq5N0+uPoAHYF9UtvApVU+mhSyVcUm
-         MQ8w==
-X-Gm-Message-State: AB4q+uFHyfTtTAzCnPdKn1E6VZD7DYgC0RikFmKIfEbAb/8zv4b1ambD
-	m2y39KiP1FipbydVd1beOZwloq16bm53q0mpIHclV6b7y2mIp/KRZ+0H
-X-Gm-Gg: AZFdTZeCgHdCql41N2/Rg9d3CoVZwstQs/GnM8ZXGILP6QdhwOK7VEpxFSO+kfZjpmQ
-	T9iPN/PdaU7q52rntxcTPoXtRPPsLAVfLNP0DsYpuAUr17BV8pEP0BqvGikz2s3x23lPtHZc6EP
-	Jpxz65HbtOflulKKgjeuvDMG4Wzfobrag8e6PzBQ7MYYqHXL8t8FfVw9Pxeg0rRfut3zi5OXPp9
-	H0nxz935/HGUzxtEs8Ilvf5PlnJ+JxCQH7jYCQ/pKp6KmmNu2CoXjCAIh9yuobRfAJC31PLVCSi
-	bagKCd4qtch0TSev6Sgp1bZ7RxO9Kdc0YSqjlWDkyfKgJEZioPcoKbhWcogBL+uyEteAmm7dOP1
-	e5qhdCyCl/WUDgw5HD3zu+Vx4RnAzqjQIy70IxABmclwlE5VLwRhx8i4CXdPZwLAW3PKgB1bqPq
-	aglvqqUaEJQWHG1f/K2Phf/7dHVMmw+N9gpWbUPo7WgDa60L/KbLKsPwOrNUosCIypwplt751Zq
-	iZPqN+qwFM/L8Hy7u2EC5sIwYvk1SaWVcxr2WbdTukNgwLyaVPLRujTVx3yqh17Ziq/xbFmT+j5
-	cDgW4FjxLVbvBibRXsJzmg4Yz7xTRWWTFS+2Jmxgj+gvDM5tbjChC5fvtcBoTroO
-X-Received: by 2002:a05:600c:3e05:b0:4bc:450:d973 with SMTP id 5b1f17b1804b1-4bdb253ca07mr13359395e9.13.1797668568953;
-        Sat, 19 Dec 2026 00:22:48 -0800 (PST)
-Received: from foxbook (bez169.neoplus.adsl.tpnet.pl. [83.28.37.169])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm24804165e9.7.2026.12.19.00.22.48
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Sat, 19 Dec 2026 00:22:48 -0800 (PST)
-Date: Sat, 19 Dec 2026 09:22:56 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Christoph Krc <christoph@krc.cc>
-Cc: linux-usb@vger.kernel.org, regressions@lists.linux.dev, Rishabh Jain
- <rishabh.jain1198@gmail.com>, Mathias Nyman
- <mathias.nyman@linux.intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>
-Subject: Re: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261219092256.35e07fe7.michal.pecio@gmail.com>
-In-Reply-To: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
-References: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3/k1LGR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2611F000D9;
+	Sat, 19 Dec 2026 08:24:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797668654;
+	bh=9pbDnB8fhEtWsgIC9L6OhJCVTmpdWCCrzM43wN3APOw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e3/k1LGRoJR04ZI0U23237IQK/DRgwa5jdQQvWZ+I4HdFjB1LHs++lVirfob7jJxf
+	 RbqAhbuux9dTNDnzDk6OffLZfsQgGF3bXPkOZc0qj2A4bxFda+fobJy3/D4uNb7Ri7
+	 qltxTfrtjMBbETCoaiwqOiKdcQh0FOjAM8UuB4fEce6DTNWpmUPhw7JZE4xVlmLtXt
+	 z+NcYdDpkwq/fJjijVCyfNOjGnUeDC1op3/aog67Y9f3gGGB/vp5SzO2qNf+KanjCH
+	 9xWVyNIFE7ExDuxYs9Tzyb+7s58T6C788f1kpQv+GgY1X+xg/LbYl3seY9t4ZwfEgw
+	 gSxVQ95wSo7UA==
+Message-ID: <sashiko-outbox-279228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] usb: gadget: f_fs: defer mm teardown during AIO
+ completion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jeff Thomas Pampackal" <jeff.pampackal@oss.qualcomm.com>, gregkh@linuxfoundation.org, david@kernel.org, nkapron@google.com
+Cc: linux-usb@vger.kernel.org, linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org, peterz@infradead.org, prostitisgabriel@gmail.com
+In-Reply-To: <20261218082340.3402819-3-jeff.pampackal@oss.qualcomm.com>
+References: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
+ <20261218082340.3402819-3-jeff.pampackal@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,33 +61,48 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Sat, 19 Dec 2026 08:24:13 +0000
 
-On Fri, 18 Dec 2026 12:55:50 +0100 (CET), Christoph Krc wrote:
-> Hi,
-> 
-> commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
-> assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
-> 800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
-> Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
-> USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
-> Same report from other users: 
-> https://github.com/CachyOS/linux-cachyos/issues/1159
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: gadget: f_fs: stable backport missing NOMMU mmput_async()
+  prerequisite
+--
 
-Hi,
+commit a8478b6854dc75b1ccaf00cf91b6838773eca573
+Author: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
 
-Thanks for the report. It seems you have applied some debug patch to
-study the effects of 555040535119, have you also tried reverting it?
-That's the usual way to be 100% sure which commit is to blame.
+> usb: gadget: f_fs: defer mm teardown during AIO completion
+>
+> FunctionFS AIO completion may release the last active mm
+> reference from ffs_user_copy_worker().
+>
+> Synchronous mmput() can enter exit_aio() and wait for
+> outstanding AIO completion work, potentially blocking
+> the ordered FunctionFS workqueue during gadget teardown.
+>
+> Use mmput_async() to defer final mm teardown outside the
+> FunctionFS completion worker.
+>
+> This patch depends on the preceding mmput_async() NOMMU
+> compatibility change.
+>
+> Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
 
-It's incredibly weird that this would happen, but we have already
-received a similar report so it must be possible somehow.
+[Severity: Low]
+Will stable backports of this patch break CONFIG_MMU=3Dn builds?
 
-And the symptoms look like a known bug that was always present on some
-machines with older AMD chipsets. Could you check if low-bandwidth
-video modes (minimum resolution, compression if available) still work
-even on the "bad" kernel?
+This commit carries Cc: stable@vger.kernel.org, while the preceding
+commit "mm: make mmput_async() available without MMU" does not.  Since
+CONFIG_USB_F_FS does not depend on CONFIG_MMU, backporting this patch
+alone will break CONFIG_MMU=3Dn builds because mmput_async() is absent.
 
-Regards,
-Michal
+Marking commit "mm: make mmput_async() available without MMU" with
+Cc: stable@vger.kernel.org (or annotating it on the Cc: stable trailer
+here) would ensure both patches are picked up together.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218082340.3402=
+819-1-jeff.pampackal@oss.qualcomm.com?part=3D2
