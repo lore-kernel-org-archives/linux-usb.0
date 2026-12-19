@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661286;
-	b=fwO51xyyy7g0K+dR2Ti2b829DIgrst+iCoGAO/fC1Up/1vqD36zOiIvwm9YyRBHmKFZk
-	 8BuofGZIOvJV7e62X+p+hvFmOhKWgLpKX0myyAhHqfzEjuDbmW0XvAUGRh1WFrjIWz2bS
-	 t/IW9N8GqpVLdb7SHAtgapFUSfb0yJ8rQtFwKNB2934KSzubPn3tJECsfaSgIy9ubom2U
-	 sGDcp3x5Byj+K0AUa+pZRqN94NYvWFtT7g2UOhk6bLxfvYHms3cKMKHAb/pe6FVngtMIX
-	 bztN5nSrx/4AgtdgA7BpfWGguAXvOyhJibwRAahJTI2A2o/UkL2RoIOJN/Gp3tSCJdQ==
+	t=1797661287;
+	b=b5X7NPoKKLlY9AqkymDYvuScIivcPuLBQtlhVm2rN+5CpgG07sAVVFLPNGx+G+kOT8P8
+	 KKH7UOZ02oYiQ4pq6rLUJhvwQmHQ5IqdmiPQEWgNJYSA+fv0ZSi+31hrmAKePffuxsmMV
+	 tWajxW/Ca1ZH7HYg3rwdIvgONhc7KFCbnQly83qosp6latzCPAMqChOVRQSjDzd9MKa6C
+	 z/jkVr3qYiF3b68GzE+jFd5+4zbTsyi99EZpty/BtJBGz8+2bcvk3LIWtR0ztR6mVJUwD
+	 rI0U3nX+AqpA3gE0+Jf1UWhOCrrRWPhLLmNfkrVVkpK1dZQaKYTxwAd2mWCARUzT5Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
-	 From:To:Cc:Content-Type;
-	bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
-	b=XAcuRN1h4Zac1KCKquHBpBzHHwpiHuWlM3zU8n4QtVdQqfntzTGrOq+x30d1o0VdF4iP
-	 +B2+ounAjfyAPpU5K5moleacWoTqJmsy7wiNWsB2ksJxk7Dd5eSB5BeKg9DTt30ZIoycT
-	 J81JylNlMNpAFsGkpsKiQNjzIZcNMYwt0PogkP2DNkJMHDytmPl3my30HnihC7h9bof3r
-	 1KiHssSBwSfop742vOlA7oGFDidtNHIVJ+3oap9p5itQJFPKvHySdba8t00uaevCslTqU
-	 5JxdIVec6giFvIMgTXVwNIzHsaFcbo84dXk253EcAUI++4ZufaaOrut7+Ylul8yEwrQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9ozxeR2iwYvqWTdCro0aEzHgzQ+0twB8B96uBvD57Ig=;
+	b=gDVeR/QkNsQehrHOXXFOTktqfffgSBkDwOq7iHAELBG8IxHIewoY4IakcnfYVtnXwzIX
+	 zyt+EmtlY04KJH4fYa6oaFwhe8ybHKkz0a1S5dfH9ZHJ01EUdSLbq+YEgHShVpRdi/59p
+	 sL/tgI6Sk0MSTTYr2QDCKQyqu88DDaccaG7BETLvsmIXgn490ts9lyLzisRsBxSPH3IUZ
+	 10BWt1vSyqX2IffuDnAjKefw58tL9Be76fKLPk86nvWKPv+XoO7pBu/KhsXSoRJSCAFR+
+	 XuYY6efDIOIClV05dZfN5cdXfk1wXH6Ac6+lX+FSWs6Z5dbyxdyTjlZH6jsJRBbIJAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEkxSmM8;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f+L6QKs3;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC3C606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC3C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FE2606A338
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FE2606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hEkxSmM8
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f398eed127so44992945ad.1
-        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 22:21:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f+L6QKs3
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce13e2bc8efso1511918a12.3
+        for <linux-usb@vger.kernel.org>; Fri, 18 Dec 2026 22:21:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797661285; x=1798266085; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
-        b=hEkxSmM82DAfpxgwFCmt1nnvHzA0Wx/Geut3vCjzijDlK3WGnY82gUouRvwiNc/0X+
-         ZiwunFQH+mDciiEvlr9Uimw+u3YBlztHhEbrX4hS7EBD1QiITW4Z0mMwqC9tPblrPWjv
-         n3wb3RqT+fDQPeOgrr8fR8hMY/WB1xWi52UEKD8PsbH5TpA88CQTcAdelxPnnYyniGSg
-         NIWKDhI43bVYiZNcN9guhPPAP1B0McpXF9cdWtP90S40Ex3w3d13mNv+y/1YXC2RtMOr
-         P8wxNETiSem1CPYBeeP8Q/N0IRqVhCIzmBCFwhTw0FkkzJl3UDFTvVDRxLyhuWmZADXO
-         zpxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661285; x=1798266085;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797661286; x=1798266086; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nddoAaDRiFfxTeh+GQ8yhYRc6g9MyQVBsFu1HPjBIt4=;
-        b=uLiyJzbEW0bUTvQvWh0x4RhhYRf9vR0uLC8i/H95I711gN2qxfBl9TEK+TASFlizC+
-         dkENU7eZMeVtvuQOf9DPj5PVq1/qFr7SHHVknoUvaMuVuq6JKUDhmC0mSOgwSovKSWQk
-         u0y6+q4knYTbbjHJvY+tXweUfke2kfvcTII5oQHFfWZ7iB7Qy+/nV8vxJS/xPGtbys+6
-         Uj+jDWy8oPfc4wmUCQNzkFLUDx1KDPn0pMKETL06ybz9VDlbJ3fybWk2H2YNh6Cd4ynb
-         bjg3oWFcstYdHA0yNj4XEQ/TxwMO3cgdTKSQk2EAZ0xA2PiHwHHQ5pNY1mfSFrMMGlOp
-         HGSg==
-X-Forwarded-Encrypted: i=1; AL+hErGb4uWcnF2n5SqMRDQS4jmGa7/08ExsxK1S1hAo3vDQjrxstbkfO6pQi2g8wFW6Peg2ecBPazII1fg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1as8S+WS1kOeKSklDqCEO0AkLCukgcKednnO5FtMJmFPU+qIe
-	WjamMMSJuX5zu9gMzGAwgM/FZO6F1225LJ5NX1W9guXtvMaqafOxE9rkZsH2sWhTueIFLy+c0J2
-	vzJEGSl7qBkPaaRebSA==
-X-Received: from plfu10.prod.google.com ([2002:a17:902:e5ca:b0:2f5:963e:e977])
+        bh=9ozxeR2iwYvqWTdCro0aEzHgzQ+0twB8B96uBvD57Ig=;
+        b=f+L6QKs3RatLFOm8S1KkCDJxO9UvTE4b2WAezOUDq24Vml9WoOB90C1to+GC8PuuQG
+         U/lRbFYYAMVW9XoCubTvczNAheUr8WPaB0CYHGaM2fysC0wTlEhOKUSuc8juh+QxRH+2
+         7IxGL3AEN8bKkrVrBUmMnpBeQZcTqXb3iJHYFuuXa1bd6+NJzeQ3oOfu8H5k/wbj11nJ
+         /+2YcsJBRB0J6KSQCI0nVwPJj1exXi9rijL1Z91caolNGPlBe2zBLKDxc/VAf+Q/0XVb
+         t0562fd7LOhMdNcDEa9NYzhPqHG8sXMRgj5t/WklJsTD0v1NFw7YMTreBLwLdY/IIcKY
+         Rz8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797661286; x=1798266086;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ozxeR2iwYvqWTdCro0aEzHgzQ+0twB8B96uBvD57Ig=;
+        b=NzJFK8DqTZI/eKA5cfzDMI16YkMmmxwkS+Nz9/TBZrDFFZGmnvBLpjIf4iFAvvv666
+         3lD5ph2twM+5/V1nA7RaMZMbRlifavO+Yfgr46FJydqb1/sCqr69moSVNsMFwo4JEG7h
+         GRkMOL80aA405jSovR19AwYvAUyHbCPulorPZOjmt7zAK/n1zNjgdvWoeAr3BsCzWhie
+         KUz5TskDk0COMAoVp+suO2THxWtjezmsQ4rHHWIpbDn6SP0TuHFnjabSm7l681bZFMDL
+         f82WfKHN3ugbMCufuEALJxQ5YTIL90Bwg6aVzXMo/PFtSX/ctuN4ILaYHyhczLRG6o2i
+         lShg==
+X-Forwarded-Encrypted: i=1; AL+hErFnIrciu0Au345laxUzx3RQuvgTkCS/oeVYewDMoa1wgtTp7WFTh5ce64G0yzASYv3VE9Yd/9vNDXE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgB8pzoonV9Jcpo4dLO3vHQI/uHOm/edpz0G8RES/G324V9jne
+	g535Y2GdsNbNS0O3gvE+oTx5RJRY+SnwnUhS3BlBjGIeBNrNa7+AaWq1CSUR203QOT8/N2uZXVz
+	PJOYCMe7p0/dS7ZFEwQ==
+X-Received: from pgcga19.prod.google.com ([2002:a05:6a02:6693:b0:ce1:cd5c:2b87])
  (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d503:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f590d8ad89mr6495715ad.38.1797661285056;
+ 2002:a05:6a20:7f91:b0:3eb:a7ca:4d71 with SMTP id adf61e73a8af0-42cd04d544fmr683806637.43.1797661285852;
  Fri, 18 Dec 2026 22:21:25 -0800 (PST)
-Date: Sat, 19 Dec 2026 06:21:16 +0000
+Date: Sat, 19 Dec 2026 06:21:17 +0000
+In-Reply-To: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -77,16 +79,16 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3241; i=rdbabiera@google.com;
- h=from:subject; bh=tHljeCPNMmHb+X62L3WYtjSGqVHBj6c4sOMb3FAt/3A=;
- b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlKKXmEzc+vfmIkemslXzfEyipt+SuKJyUn4BWyOnX
- MZcs/THHaUsDGJcDLJiiizcJZekT4XvdeCwKl4AM4eVCWQIAxenAExE6D8jw7SJi+RE7fcu+u+R
- UNTwd9kh9+Upc3Xia141+s5g47ljkMfwP0FK7HHpQ5tff9rcM0JFj5me99yh8Fl+T+2S/ZNFqj/ 1cQMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5915; i=rdbabiera@google.com;
+ h=from:subject; bh=XpTBYnpi6YdFbuqldTdYFtBwh8UIOQTt76Qwy+PrAoA=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlKIL9/YGv5ityJ/n0KVg/fKNy8llxnVOzTq9xcc2t
+ v6Jj1rZUcrCIMbFICumyMJdckn6VPheBw6r4gUwc1iZQIYwcHEKwESMfRkZ5j1LmJi85PrRzXWm
+ xn8axUO4w39GPwpx/Rjdxv7V5/NuN4b/CXHafQW3wgsYt/4Xlr1geZvX4GbAid2si3/5F+stO/i NDwA=
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261219062115.3928958-9-rdbabiera@google.com>
-Subject: [PATCH 0/7] usb: dwc3: Synopsys STAR 6887553 soft reset workaround
- for Google Tensor
+Message-ID: <20261219062115.3928958-10-rdbabiera@google.com>
+Subject: [PATCH 1/7] usb: xhci: Add platform hooks around the host controller reset
 From: RD Babiera <rdbabiera@google.com>
 To: gregkh@linuxfoundation.org, Thinh.Nguyen@synopsys.com, 
 	mathias.nyman@intel.com, vkoul@kernel.org, peter.griffin@linaro.org
@@ -97,72 +99,177 @@ Cc: andre.draszik@linaro.org, tudor.ambarus@linaro.org,
 	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Synopsys STAR 6887553 ("Potential Type-C and PIPE Interface misbehavior
-during Soft-Reset assertion") affects DWC_usb31 2.10a and earlier. A
-core soft reset (DCTL.CSFTRST or USBCMD.HCRST) is asserted
-asynchronously to the controller's pipe_pclk domain and can corrupt the
-DisRxDetU3RxDet_ack output, causing it to assert toward the ComboPHY's
-Type-C Assist (TCA) block while the PIPE power state is still P2 rather
-than P3 or lower. This causes TCA mode switch failures.
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-To work around this, the ComboPHY MPLLA is forced off to stop pipe_pclk
-before soft reset assertion, and released after assertion and the
-controller's internal handshake. The controller also prevents USB3 PHY
-suspend, and the TCA ss_rxdet_disable signal is overridden to 0 to mask
-Type-C requests until reset completion.
+Some platforms must act on their phy around USBCMD.HCRST. For example,
+a workaround for DWC_usb31 2.10a and earlier stops the phy pipe_pclk
+before the reset and restarts it right after.
 
-These steps must be interleaved between the controller's own reset
-writes, motivating the following requirements for the dwc3 glue:
-- Hooks around USBCMD.HCRST in xhci_reset() and matching soft_reset_*
-  ops around DCTL.CSFTRST in dwc3_core_soft_reset()
-- API exports from the Google Tensor USB3 PHY helpers to override the
-  MPLLA and ss_rxdet_disable signal
+Add optional reset_prepare, reset_asserted and reset_done hooks to
+xhci_reset(), and let xhci-plat users provide them through
+xhci_plat_priv. reset_done is called even if the reset times out. The
+hooks may run under xhci->lock, so they must not sleep.
 
-Merge strategies:
-Patch 6 and Patch 7 should land in the same release, since Patch 6
-enables the ss_rxdet_disable override in google_usb3_phy_init() that
-Patch 7 releases.
-1. The series is carried through usb-next, with Mathias's ACK on Patch 1
-   and Vinod's ACK on Patch 6.
-2. Vinod provides an immutable branch with Patch 6, and USB merges that
-   branch to apply Patch 7 (with Mathias's ACK on Patch 1).
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Signed-off-by: RD Babiera <rdbabiera@google.com>
+---
+ drivers/usb/host/xhci-plat.c | 32 ++++++++++++++++++++++++++++++++
+ drivers/usb/host/xhci-plat.h |  3 +++
+ drivers/usb/host/xhci.c      |  5 +++++
+ drivers/usb/host/xhci.h      | 34 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 74 insertions(+)
 
-Testing done on Google Tensor hardware. Validated 800+ TCA transitions,
-including power-on reset to no connect (PoR->NC) as well as no connect
-to USB (NC->USB). The soft reset sequence was verified in both host and
-device modes.
-
-RD Babiera (2):
-  phy: google: Add USB3 API for the STAR 6887553 DWC3 soft reset
-    workaround
-  usb: dwc3: google: Add STAR 6887553 soft reset workaround
-
-Thinh Nguyen (5):
-  usb: xhci: Add platform hooks around the host controller reset
-  usb: dwc3: Add glue hooks around the core soft reset
-  usb: dwc3: host: Forward the xhci reset hooks to the glue
-  usb: dwc3: Split out and export dwc3_enable_usb3_susphy()
-  usb: dwc3: gadget: Serialize SUSPHY in exit against the soft connect
-
- MAINTAINERS                        |   1 +
- drivers/phy/phy-google-usb.c       | 146 +++++++++++++++++++++++++++++
- drivers/usb/dwc3/Kconfig           |   1 +
- drivers/usb/dwc3/core.c            |  40 ++++++--
- drivers/usb/dwc3/core.h            |  28 ++++++
- drivers/usb/dwc3/dwc3-google.c     |  64 +++++++++++++
- drivers/usb/dwc3/gadget.c          |   5 +
- drivers/usb/dwc3/glue.h            |  10 ++
- drivers/usb/dwc3/host.c            |  23 +++++
- drivers/usb/host/xhci-plat.c       |  32 +++++++
- drivers/usb/host/xhci-plat.h       |   3 +
- drivers/usb/host/xhci.c            |   5 +
- drivers/usb/host/xhci.h            |  34 +++++++
- include/linux/phy/phy-google-usb.h |  38 ++++++++
- 14 files changed, 424 insertions(+), 6 deletions(-)
- create mode 100644 include/linux/phy/phy-google-usb.h
-
-
-base-commit: e6fe05cfad675ef3c025519e6e5981f7273c6afe
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index 36227f038d4d..c64ea227a1bf 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -63,6 +63,36 @@ static void xhci_priv_plat_start(struct usb_hcd *hcd)
+ 		priv->plat_start(hcd);
+ }
+ 
++static void xhci_priv_reset_prepare(struct usb_hcd *hcd)
++{
++	struct xhci_plat_priv *priv = hcd_to_xhci_priv(hcd);
++
++	if (priv->reset_prepare)
++		priv->reset_prepare(hcd);
++}
++
++static void xhci_priv_reset_asserted(struct usb_hcd *hcd)
++{
++	struct xhci_plat_priv *priv = hcd_to_xhci_priv(hcd);
++
++	if (priv->reset_asserted)
++		priv->reset_asserted(hcd);
++}
++
++static void xhci_priv_reset_done(struct usb_hcd *hcd)
++{
++	struct xhci_plat_priv *priv = hcd_to_xhci_priv(hcd);
++
++	if (priv->reset_done)
++		priv->reset_done(hcd);
++}
++
++static const struct xhci_reset_ops xhci_plat_reset_ops = {
++	.reset_prepare	= xhci_priv_reset_prepare,
++	.reset_asserted	= xhci_priv_reset_asserted,
++	.reset_done	= xhci_priv_reset_done,
++};
++
+ static int xhci_priv_init_quirk(struct usb_hcd *hcd)
+ {
+ 	struct xhci_plat_priv *priv = hcd_to_xhci_priv(hcd);
+@@ -272,6 +302,8 @@ int xhci_plat_probe(struct platform_device *pdev, struct device *sysdev, const s
+ 	/* imod_interval is the interrupt moderation value in nanoseconds. */
+ 	xhci->imod_interval = 40000;
+ 
++	xhci->reset_ops = &xhci_plat_reset_ops;
++
+ 	/* Iterate over all parent nodes for finding quirks */
+ 	for (tmpdev = &pdev->dev; tmpdev; tmpdev = tmpdev->parent) {
+ 
+diff --git a/drivers/usb/host/xhci-plat.h b/drivers/usb/host/xhci-plat.h
+index 91333605c46b..5530454b9fc6 100644
+--- a/drivers/usb/host/xhci-plat.h
++++ b/drivers/usb/host/xhci-plat.h
+@@ -24,6 +24,9 @@ struct xhci_plat_priv {
+ 	int (*resume_quirk)(struct usb_hcd *);
+ 	int (*post_resume_quirk)(struct usb_hcd *);
+ 	int (*update_device)(struct usb_hcd *hcd, struct usb_device *udev);
++	void (*reset_prepare)(struct usb_hcd *hcd);
++	void (*reset_asserted)(struct usb_hcd *hcd);
++	void (*reset_done)(struct usb_hcd *hcd);
+ };
+ 
+ #define hcd_to_xhci_priv(h) ((struct xhci_plat_priv *)hcd_to_xhci(h)->priv)
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 6a2716de0f1b..3e954b961bbd 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -198,11 +198,15 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 		return -EBUSY;
+ 	}
+ 
++	xhci_reset_prepare(xhci);
++
+ 	xhci_dbg_trace(xhci, trace_xhci_dbg_init, "// Reset the HC");
+ 	command = readl(&xhci->op_regs->command);
+ 	command |= CMD_RESET;
+ 	writel(command, &xhci->op_regs->command);
+ 
++	xhci_reset_asserted(xhci);
++
+ 	/* Existing Intel xHCI controllers require a delay of 1 mS,
+ 	 * after setting the CMD_RESET bit, and before accessing any
+ 	 * HC registers. This allows the HC to complete the
+@@ -214,6 +218,7 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
+ 		udelay(1000);
+ 
+ 	ret = xhci_handshake(&xhci->op_regs->command, CMD_RESET, 0, timeout_us);
++	xhci_reset_done(xhci);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 09fb48780cd5..475d639df0b7 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1504,6 +1504,20 @@ struct xhci_hub {
+ 	u8			min_rev;
+ };
+ 
++/**
++ * struct xhci_reset_ops - platform hooks around USBCMD.HCRST
++ * @reset_prepare: called before the reset is asserted
++ * @reset_asserted: called right after the reset is asserted
++ * @reset_done: called once the reset has completed or timed out
++ *
++ * All hooks are optional and must not sleep.
++ */
++struct xhci_reset_ops {
++	void (*reset_prepare)(struct usb_hcd *hcd);
++	void (*reset_asserted)(struct usb_hcd *hcd);
++	void (*reset_done)(struct usb_hcd *hcd);
++};
++
+ /* There is one xhci_hcd structure per controller */
+ struct xhci_hcd {
+ 	struct usb_hcd *main_hcd;
+@@ -1679,6 +1693,8 @@ struct xhci_hcd {
+ 	struct dentry		*debugfs_slots;
+ 	struct list_head	regset_list;
+ 
++	const struct xhci_reset_ops *reset_ops;
++
+ 	void			*dbc;
+ 	/* platform-specific data -- must come last */
+ 	unsigned long		priv[] __aligned(sizeof(s64));
+@@ -1792,6 +1808,24 @@ static inline bool xhci_link_chain_quirk(struct xhci_hcd *xhci, enum xhci_ring_t
+ 	       (type == TYPE_ISOC && (xhci->quirks & (XHCI_AMD_0x96_HOST | XHCI_NEC_HOST)));
+ }
+ 
++static inline void xhci_reset_prepare(struct xhci_hcd *xhci)
++{
++	if (xhci->reset_ops && xhci->reset_ops->reset_prepare)
++		xhci->reset_ops->reset_prepare(xhci_to_hcd(xhci));
++}
++
++static inline void xhci_reset_asserted(struct xhci_hcd *xhci)
++{
++	if (xhci->reset_ops && xhci->reset_ops->reset_asserted)
++		xhci->reset_ops->reset_asserted(xhci_to_hcd(xhci));
++}
++
++static inline void xhci_reset_done(struct xhci_hcd *xhci)
++{
++	if (xhci->reset_ops && xhci->reset_ops->reset_done)
++		xhci->reset_ops->reset_done(xhci_to_hcd(xhci));
++}
++
+ /* xHCI debugging */
+ char *xhci_get_slot_state(struct xhci_hcd *xhci,
+ 		struct xhci_container_ctx *ctx);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
