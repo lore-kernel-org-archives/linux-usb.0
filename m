@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702662;
-	b=Y410eT4saRYhn+lDp8UK8FR1k8Lw6z3F8/fXT8aoUb8BTOE/BeOlFDoShw/OFQR4PYJC
-	 +kF6KYDHKIuR1sKgcRN6WypoaH4itAd72ZURvtjD/PoHcmy7QxI/mIrbgjB/tIdD8e33b
-	 kF2Z1XnHzaOchsbssGFYOxx0Zj3Ll5tMqTjDcmfedfevZdTXUyF2TmF/Z6yjv/cYAOmQK
-	 9TQXRC73RN/OBmMqSz4p0cyjthXFhDH+9K1pXdDEA/GOaWVYFtJo72BpDlchsN6zVU3eB
-	 lsuo2e7Le/GxrZfczzjdJbpHYSm36Kz8Xiti9b6WJaLgve5HD+kJtK7TugxXhOd3eCg==
+	t=1797702817;
+	b=PQu8eYg7dnviEFHPSNVLtRdLJFcBSQ0K1DQfLN01CsiJZhJgJZxMIjeD1YiS4WuE2AMa
+	 lpmU06MkVWGE2gSTEzWFFn6TuXPOBYfChdnqHGgBKjCM3JsYI+9eI2zjgGFGF+p1cXYzO
+	 tyRO4RY1bYQc+Mwkg6vY4C08SZTsG/ajVYyOW6IsLRakkvdKVm0Z9xYJQAWuzeR4+EyAU
+	 7XMFYphJ4oNS2wH3gb+JGCLM0Wnxkh4Ew5V9V5HiW7gRg6+Fvqvd1A+uxk6mv/YGa5+aj
+	 /rUwYvvG57itveRXCe7vkWGYV9cVkPDuUyfZ7ShjmrJOd/nZM2q1lnOUQz/g3GHM8Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702817;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cFPceMcPZ9FalkXLm05XmNHuklVCCrgGzhrlp/yx8Rg=;
-	b=JgyZ6HylmwK58h/buYAAcJ9aJcfZmcIz1E0LQsZCB2KoqsqOlm8le5zWPqTLOhA+dTg1
-	 uXREg6SjC+FrAjnPh/zKOstBTR1o32yJpfgYQVW8+LknqvQkl74HobGSz0/93glb2v87k
-	 PUUYJMvw+pwHy+DjoFQlESpGgVcoiexCRy/59iCYnYTF/cC4vlc3bn0Nek3UHn45eAC4B
-	 AHzJNhZxD9fvwBbAUteluLFXneAmI5TECgl1ZERtkIBtIs268MVYf+++2uBeCU3mHSBps
-	 PZ1byd5Vse4ZMAh5h49REtkJgtCyjwZvFGdUuVuUG7MZ4kvzp02QhxpILJYiaQWku1g==
+	bh=sMvVdEuR5Qh+Ek84yOpo5/qWwpA7y6fQ1ZWE72FOAF0=;
+	b=tfgSwjbnqPy41d8ffR5awdUye99AT+cRJTGhuFT/+V1QyrBvJvraXFQ4O/oRxLiv9k1F
+	 Oh3fos7o9o+w1V54iiF+rhWJP6KjzFbZIUp+odUYfTmwQ9BQ4aa/o8Uv4AeWNYtOsPP2b
+	 ln6P5hx5dPb3StEoZEQz2Qw1dHP0Y2Cvb96hv6WcCvCvgT7aJX5oRGji2RnEtwfwB8e93
+	 +9Ioqqzb5+A/R1jzxg7lkpBPseCkWsguXtc2NhF0flNStiWb7CSqerTVc4zulAbsLJABO
+	 R1i7dWqwERycVn3xE7HGgg6nUsOGkTOmuOoqqTYIdlVfKGz7d1yZnqzMnb3bB+3VNSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ4sMxcj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biFG83MO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825D6606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 17:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B277606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 17:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ4sMxcj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD711F000D9;
-	Sat, 19 Dec 2026 17:51:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biFG83MO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5CD91F000D9;
+	Sat, 19 Dec 2026 17:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797702662;
-	bh=cFPceMcPZ9FalkXLm05XmNHuklVCCrgGzhrlp/yx8Rg=;
+	s=k20260515; t=1797702816;
+	bh=sMvVdEuR5Qh+Ek84yOpo5/qWwpA7y6fQ1ZWE72FOAF0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kZ4sMxcjkuFyk7MebU6CZpkD2oW5Nli1E+rSEuVgCFlR4dgaUUPbYFLSlVqFH3uU0
-	 O3a+5YCA1e6AqWj5NrHSKN2M/PMtcBh+8KuOt+mdqX7StblYy6MVx0oAiMuf9SJnDJ
-	 Notoh5n9I04u0R1lwI/JSPYhYOxYtuiaBxz5PVzl8PaN9csZDDjHN1bH0907swK+9j
-	 NVlKhzQawW77u/D66Khr0u8FAt7BddpRnVN4btRtmJP6NhGXAAQlLq5wCfc0HkMPMQ
-	 JG8lBloBAsYb7MvP+VS2r3BiA15CpaGNuWaIxJhbaPsHB4TUV4SwwQeETa0fb+c3if
-	 +LZ80yl+DzXvQ==
-Message-ID: <sashiko-outbox-279714@kernel.org>
+	b=biFG83MODEL83NGZTrRPw7Ik0QevRux/CIsCo8Ba3+6WoPHZwwigK7QYpxS6kkvM6
+	 KygIiVFTto5Ak0EKlo/fr9fBHUybp5ceEgOFkNnCzjUzfcRLHielmqAZ/v7bOpLlVq
+	 Vdaa7FxHLyNQek5CQD0H0LiuRjhY0EgjrSWolwh1gZrFK+42f9/ttd47/pnjWn3Y/v
+	 FOwQMMeSuv4u4CzhprnTsthW9chAYA9fNjjj7XMbI7hUagt6K0vnB/M6KCcAA5z7W6
+	 Zn2HP1fs5/2hHfQR50eJzUbVJ9UJCZYl3H7T1w7HMOCUiVWNuIaVEYQIfYNuGEMtbh
+	 wkQLDxRCAhhLA==
+Message-ID: <sashiko-outbox-279716@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: typec: ucsi_acpi: Correct the connector count
- on Acer Predator Atlas 8
+Subject: Re: [PATCH v2] driver core: bind an already claimed device even if
+ drivers_autoprobe is 0
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Melikidze" <mezigore@gmail.com>
+To: "Vineet Thakran" <vineet789thakran@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261219174009.240284-1-mezigore@gmail.com>
-References: <20261216184651.81383-1-mezigore@gmail.com>
- <20261219174009.240284-1-mezigore@gmail.com>
+In-Reply-To: <20261219174243.288845-1-vineet789thakran@gmail.com>
+References: <20261219174243.288845-1-vineet789thakran@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,33 +60,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 17:50:59 +0000
+Date: Sat, 19 Dec 2026 17:53:36 +0000
 
-> The Acer Predator Atlas 8 (PA08-I51, BIOS V1.05) has two USB Type-C
-> ports, ACPI devices CR01 and CR02 under the UCSI device, but its PPM
-> reports bNumConnectors 1 in GET_CAPABILITY. It answers GET_CONNECTOR_
-> CAPABILITY and GET_CONNECTOR_STATUS for connector 2 like for a real
-> port (the same capability value, 0x03e7, as for connector 1), and
-> raises Connector Change events for it.
+> usb_driver_claim_interface() can be called on an interface that has not
+> been registered yet. cdc_ncm does this for the data interface from the
+> probe of the control interface. In that case it only sets dev->driver
+> and leaves the bind to the later device_add() of that interface.
 >=20
-> With one connector registered, the events for connector 2 are rejected
-> by ucsi_notify_common() since commit d2d8c17ac01a ("usb: typec: ucsi:
-> validate connector number in ucsi_notify_common()"), and nothing reads
-> or acknowledges them. The PPM repeats them from 10 s after boot, with
-> nothing plugged in: "bogus connector number in CCI: 2" was logged 2119
-> times in 10 minutes (212 per minute, 12,700 per hour). While it does,
-> nothing registers a charger plugged into connector 2's port, and port0,
-> the only port, does not follow a charger in the other port either.
+> device_add() ends in device_initial_probe(), which does nothing at all
+> when drivers_autoprobe of the bus is 0. device_bind_driver() is then
+> never called for the claimed interface: it has dev->driver set, but it
+> is not on the klist of the driver and has no sysfs links. When the
+> device is disconnected, cdc_ncm_unbind() releases the interface with
+> usb_driver_release_interface(), klist_remove() is called for a
+> knode_driver that was never added, and klist_put() dereferences the
+> NULL n_klist.
+>=20
+> A device that already has a driver was chosen explicitly, not matched by
 > [ ... ]
-> Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
-> the device.
->=20
-> Link: https://lore.kernel.org/linux-usb/CAPv=3DdGA4maJEzJ1mt6udD71WFD8Sbx=
-GFfun5Hg8PpvGEb038HA@mail.gmail.com/
-> Signed-off-by: David Melikidze <mezigore@gmail.com>
+> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding=
+")
+> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dcea0030a649d7f1f8039
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219174009.2402=
-84-1-mezigore@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219174243.2888=
+45-1-vineet789thakran@gmail.com?part=3D1
