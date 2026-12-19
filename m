@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797687484;
-	b=QB4vKwNaw1n2tdiBrd78V5MuzmX1pLk70tz9g3NcA5f1c0ZAjgbelV/9vyCwt1lONMOE
-	 54myge7BeLmMFmDbbn6Lb8dDAlFI1NQrbM/gbl24HYIojk6sIjYsQWmKsWIKoWLLKuBWK
-	 cglATRixeSC3g1uNY4EOZnmz24OoSVDLqpleCacDEzVbMKXPo8pQYE8n4DsrpAab9Gxx8
-	 cQyLepLo58BXSez/lEdzkY/hGo7OJf0EiOrfi9A8w8TVuQUTdv5/7x7mLirufr3JhdhHZ
-	 p1wCKdxjdSrFYmX3rxMyjiw+mcWrsaiTlq8CcBBWV5bIQdiN+/oftxNbhNWksbVowNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687484;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797687714;
+	b=zogVKIl/VvrJOLVnA1NmYH6towaRhTXtNW5mOmGmvntj0NOrMnmL6807Le61lW3/+eX1
+	 V/8ySvQHycZ12uIN8Ht1EOoB4GXHl7LQCqWNaTOkN7uk3mqy34lVx/p8gZY2fr89404fI
+	 WVKN0FX15r7kox8NlLelfjY5ryNFfpY1BXnUSBKZ0AdYKUfAN5iDNbbaA0pG/of+ZB4U6
+	 4QbrZJ0/aNiIbD9Vnnd1IiXc1It25dao/QogNtZkbOJLccN0aSLvXTJcZuZOlipMh7wuU
+	 4w20oLlZO6IAHJnu4Yl+AY/9Hiw/wvYw4CfL7plecIlSxs1zOjUol9OAWyJb9zPQ9fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
-	b=o4tqYQDztbARcK+d0igVJ7JG+h+YxeyzrZR4Ku74FNlWRQ5H1o0OoblP9LQG1xDZCobd
-	 hSOrI+jK4YTeGDz14Tw61ZlDNLTjyEmbi4++NiOy5aacR/4IAf0yTMCVL+c0TBufBPAyC
-	 ZGgLeljmWSa8pkECZAg5ATNLQjNwO1+E9/uhuI/6btv/HDP/5pTRZ02tp8NtTrwqslN1i
-	 Isy7uYknjJFBzAA/T2c27uXg3r/lFXQ85EpCMSgNZ1xCWFUHLDkH9nekSuk2wB22o6hQS
-	 PP2I48xxGh2gERktbuPMlXypnf/XENp69mzc8/E3K+R95oC/nV9XCmX/9ju+ODEWoZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=k1Xyx4st;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:To:
+	 Cc:Reply-To:Message-ID;
+	bh=E7ebLlJo0Hnmb+u7NGjcvT27r2BoGhesP2d53zA5yJM=;
+	b=zHPCCf+Qx4Ym1H2zBjZKg9eppxgLdNnRjlgcugcqu9AREq+W5xJ+2xLfPvDrZ2IDMAr1
+	 3q3BmlKn0S5xRGPA18opWItpiokmAibK5jVWGasslP0oYMCej4MAuk78wQevHb2IY3Rb2
+	 qIZeT1a8NLJPe9F0BtcumEQWS+1SD1zEF8+qQ+DczCh6nOAYvD4ELbPZykRPGQdg75Ftl
+	 gRhOAPRtP2cERteZskrVWTr5fCuCMpDN+Sl8btxjpTtG0S2sMMWdaZr40aZPU4LxdTzqb
+	 QH9QQ5JnaU+/B+uvh+6FBUKak8Prrg6EmrEERFsM/s14H+sGcle4se1Fnqj9j2J5REA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zLLOqSRe;
+	arc=none smtp.remote-ip=74.125.227.199
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14D5606A332
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14D5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC68606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC68606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=k1Xyx4st
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f1c5dd24fcso740694e0c.3
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:38:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797687483; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YjfdeEfCz5eIVQFLYeCMRrY1QqxydLfPslejgf/qaAzjxIwcRPQXBWKfmS5nb/9Zd8
-         Y7KQUy/sUwX6fOJOcW9J/Zx5mPN9NCrQpAlS8jHf4T7AMqSUaWGEWuVyYh6rsOyCEsYN
-         YMePxIYG6zYy082G1ZTHMKqlFDHTaNZb4pY0Clk9Bn6nlbSL+0Toe/bRhYKnb1gs1Vl3
-         Axum57AbZku1D7XpUpHToqkqfdtFfoDXMB2hhgmpTAjRqIsBN1UWTyv32Mm5L6wTwstq
-         eQX9zpPTQCKa7INa6bL9CcHEP7b3XaXiX4Kdji0aeTnLeF5d7prn+yeJeHCXTph+UnR/
-         SYuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
-        fh=bNPLmbXrugeBddxXJB8DJIyj+aMl01frmPDlGHFfUa4=;
-        b=enj1MxQirCeIkbYWbalGnBFhOf9vx2/Ug3RkR/A7haT78Q5aWXunccJp1MAJpN2hIQ
-         9y/NRzwHmrHfvMsgQv+sEU1auTnMo/xiF9MMWbIQNhkCWyS+06bFn5qJrd5+d3CsmSdQ
-         F3jcdtX5KQFHGsGNOv2UOCy7wvOw4xcVfaeUDOb1f/9QtnzWlOy7GlO+CkSOTRe6QCBN
-         RxEMKSc1NZB9TTpXqlDi5eHfTeg/dEoiQbDF5iVPlS6KFoKR3JVU7YaqDegIPpmjzymd
-         qZVfPKJKAJVRusAenGocC4Jrw/mrw2rJtbBS6NNrsfeLyLzihq19KhQdiL3/2lkuR6et
-         pmcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zLLOqSRe
+Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce1ded15ffaso722682a12.0
+        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:41:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797687483; x=1798292283; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
-        b=k1Xyx4stmoRSGFf/bTzFi9fuvbDGMQwSCv8JAHt1JeNd03qh6fHC4MUhVVHyjozIDt
-         4MbGxeAq798XAEz3TbZVG653zia3LMVozKNq410Tc/Dim6QSVzeGDlsN1WDmfM8oEJNX
-         VFf77jL60xRm7/1yaqhyH5xMIbeHMjJynddDs=
+        d=gmail.com; s=20260707; t=1797687713; x=1798292513; darn=vger.kernel.org;
+        h=message-id:reply-to:cc:to:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E7ebLlJo0Hnmb+u7NGjcvT27r2BoGhesP2d53zA5yJM=;
+        b=zLLOqSReY5ZvnUV1ICXmUSF5Z6yO9p8XsBsJZtjnDRGVuRURfWDWD2DZGskYz1ewyh
+         zrBGYeeFzAhs7BSuMPKNAYim9W+rAeU21NyNgo5gKEPUe1svpvIdop1E2mwYDoMQbFWw
+         tKqeHjzORsIcq+O9vwVxIT8HN45mziqGiAgFKV2zbgA87Qdr0KL7gcT+U4sLXo7Kbfej
+         pxiBkyR3vWIrqdiqw1wVljwLcG7VffnznD+GRO4J5+PhLj68Pga3wfSiF6e/KSipFUTp
+         L0euluWael5tUXz+dxngpEcs9vd6fwVQkWxGKrWpKkoOChPSGjfqtr3onDBKZkrRV340
+         bzew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687483; x=1798292283;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797687713; x=1798292513;
+        h=message-id:reply-to:cc:to:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
-        b=D01QC/V65BKcOKjIQpvhASMUvmqnOiNhNcX9DfysrjEthD3quKfxuglDk2dOSJdkUB
-         mCqvkh3AjL9Lik1JcIkkL/FudnRqbG4lA8gvRfkXqKDyn68N+pj0a5cquh2SFbfkFoQl
-         zj9eh0PTv4RDu019ihcGS07yaZVbrdotvaXb6NrlUUVFkmH0xC1cGbZKQB4GBNC7xPGE
-         3u9MoTEOctOpCGVfXqF2+Te5w4txQhQ8zgnatP4A7wIsY2q9g44KxCSRRN9RD3Ij3Vdq
-         TTPpjy5nRF3958rrXfwUExgGkFxXtW8UE8El9NGUAeUafIj4Wtw5SvQYmC9jZkZofmQx
-         WH+g==
-X-Forwarded-Encrypted: i=1; AL+hErEIPk5qCAhQkWZ3lxegpsFoxGcKhdrHPRarVghNPUxs5KS8Ywq5Z7wq4bIrBJzp+/8J42ltJX32cAE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8aHMSQgDrDc5J8Ur3g+/ObUxZgmGDVuB/zpwWxqClVneiuRVa
-	98L8sSS90FCTFQWH8ONko1pu/iFTYPCySVZjR6O1NaGrMyBRM9XWPZQ2Jd7m9MV42XP8fS+juM5
-	0bRzY1FO/BmYbJD3W18LNs5FuqzoUIYkxEKqrwnN4
-X-Gm-Gg: AZFdTZdkCqadDJJtcvHL6zlLWLxViNpOx6fLDCNJgzzf3dUcr/NW7tScRmeI7SACpAS
-	FvR5+LuTzy+tmz00DYNHKVLItWgxF9C1c7zoPeRqp9/rvcInh6xFrHAvrUBH1H5E5xAzWtnXw4F
-	1cy78S9mhXyX8IOGFMB9HPzDkfhpdETddEpZNEiYvZyGI7MpX+OVYpeFlqm90lCBV8boyS/p8jO
-	jSSDzr9QiYKnNev+BTvOcKTVKKNm7sNJ7bnUTCeDNj7bGI8u5qcVDQS73NDbELdsUKYOAwiV0uW
-	KLMeX3Re6qiamBsbEqzgb7LkiJBczxL7Udcohgur2CV1dgrIQB+YJFsooty0eqekPygATd8Yl4F
-	f0F+0TptzRxRBMh9EOaivuS1n1pCUql/wvxJ4eSqEOEB2LWSzFtR3Kj1w2gBTACYO83NJzCIl/5
-	igqNUBdmSWXO22TMM=
-X-Received: by 2002:a05:6102:3ca6:b0:7db:2e75:9da2 with SMTP id
- ada2fe7eead31-7dd908eac94mr396995137.26.1797687482709; Sat, 19 Dec 2026
- 05:38:02 -0800 (PST)
+        bh=E7ebLlJo0Hnmb+u7NGjcvT27r2BoGhesP2d53zA5yJM=;
+        b=nGCsxm+fw6nLiH4Aqd0MnupfGX2FKPvQZTJPO0fcuzD59croq9WzIh/dUz/MbOzNfP
+         Ym/p+XTB3m9hqE8f9c13tNwyFYQj/F44/rof7iun2fSEVB6sWyxriIQKcNdkDy9U4vOe
+         zwHGzdAqtEB2L+pcnyW8N2/u2F62ASaR+9yeaiFtdaLL4VNT2Er90xNxddRptWp7Rtiw
+         Pylhe6PnlBy2ZM3t0Vt4xwz/zWWDsW7ksZsuXiTSz4LmgBZddF04pQtoJgPGx3oFdgOe
+         yVXO39A2wjCSfPtg8+ieWxyYtl0crfFrayuAfwcnvSZYj4yW03uSEEmTWMT+Ttj3f/dQ
+         jlBw==
+X-Gm-Message-State: AB4q+uHQXgKN73JOoTT5OC30CNn9oa7X67ubSdFcHjZer28ez9zyrsnW
+	3SgRKPmGGKFwf6Klqpeqbxpc+MFDOiyBNknQL01iJ+k/C3CSnkcSXPRt1NgLQShuYx3dgQ==
+X-Gm-Gg: AZFdTZfgUJU2Im6+wNEy8QPnWP4N0SSNtTqvnFJ1u/dYDGgnsLojM4MZ7WdfPsXWS17
+	khelzpD+i0L/8ETpSeJADhNRh3TJnt7+YIW4cqLbFOp0YgeP4yM6D9NhoHpwKMZrfYACxrXXJNT
+	lLoHVbVM9NaHaIZq43tvp6ZJD9Ds6+TtNseL9l+ceB80zOm7Wi8VDnZkHahBcK99CKRWOXIvnYc
+	Mbp8nivPJR9dYZtjMbPCVImfNJ5uudJga6GQpltTpQuJMKvkaxK03WoM4HvyOfF3DVcTAs0J182
+	Ah5O1g4qZZrke+kd6Ae8QhFeVJwXnwvQbBY50eYaqlGyG0slYY+7a0n3Pc34OH9IG4R29sNv0Q9
+	yKd9V7ulrdWBNnzncEcbvvQO01sMCgODxP3yQ6bFgBwS60M8opIpJkYc97VcIe/rjDCqqYFvVA4
+	05D4zm10E19OmrfAB4aFUcyxStswDu7zShLVkRzrAzwwx3G/tsBmfQtcM8tu5FQiDwrmLQasv8S
+	sSYJQD7E89Ou7lg9L+svle64U+5fcpbOU+B2YbuQYwnRiund9kxOz5BIb5+stn75noDuJd28Ywf
+	U1Q1aI2IzDsb2wQ2JK10FGia1er1yLAq
+X-Received: by 2002:a05:6a00:1254:b0:8e3:8263:7cd0 with SMTP id d2e1a72fcca58-8f2460ac6a8mr1578095b3a.14.1797687713102;
+        Sat, 19 Dec 2026 05:41:53 -0800 (PST)
+Received: from [10.31.1.2] ([2408:824e:4509:a8f0::34e])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm1377700b3a.44.2026.12.19.05.41.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 05:41:52 -0800 (PST)
+From: Alex Ray <rayalexs@gmail.com>
+Date: Sat, 19 Dec 2026 21:39:28 +0800
+Subject: [PATCH] usb: typec: ucsi: glink: stop device events from aborting
+ system suspend
+To: gregkh@linuxfoundation.org, heikki.krogerus@linux.intel.com
+Cc: linux-usb@vger.kernel.org
+Reply-To: Alex Ray <knightac@live.com>
+Message-ID: <8d0905f1-da52-41af-9844-e7a704850819@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,99 +91,194 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261218110615.3324913-1-shivakumarmar@chromium.org> <2026121817-scooter-unworn-7e06@gregkh>
-In-Reply-To: <2026121817-scooter-unworn-7e06@gregkh>
-From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Date: Sat, 19 Dec 2026 19:07:50 +0530
-X-Gm-Features: Aa3M54oIWvn13zGTsLZ709-kePY1y39kgMPMjsKer38Uz960piQiLg9HxTXG4cA
-Message-ID: <CAJnA-v4PmK0PqDYXjpjgmntNHpdhR9EPod5sMAcUXnLFhT2_6w@mail.gmail.com>
-Subject: Re: [PATCH v1 1/1] usb: core: sysfs: return -ERESTARTSYS when device
- lock is interrupted
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Greg,
+The pmic_glink UCSI device keeps receiving notifications and PDR state
+changes while the system is entering suspend. The notify and register
+workers then issue GLINK traffic during suspend entry, which aborts
+s2idle about a second after it starts, so the machine never stays
+asleep.
 
-> This change doesn't actually do anything, are you sure you tested it?
+Track suspend state in a flag guarded by the existing state_lock:
+drop UCSI notifications and defer PDR-driven (un)registration while
+suspended, cancel pending work and unregister UCSI in the suspend
+callback, and re-register on resume if the PD daemon is running.
 
-Sorry for the noise -- v1 accidentally exported only a follow-up formatting
-commit. The full diff is in v2, and I build/boot-tested it on a ChromeOS
-6.6 device.
+While here, propagate ucsi_register() failures instead of marking the
+UCSI device as registered unconditionally.
 
-Best regards,
-Shiva
+Tested on a Lenovo TB710FU (SM8650): s2idle entry no longer aborts and
+Type-C plug events are handled correctly after resume.
 
-On Fri, Dec 18, 2026 at 5:02=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Fri, Dec 18, 2026 at 11:06:15AM +0000, Shiva kumar Martalu Gachanti wr=
-ote:
-> > USB sysfs attribute callbacks that acquire the device lock via
-> > usb_lock_device_interruptible() or device_lock_interruptible()
-> > currently return -EINTR when interrupted.
-> >
-> > When a userspace process (such as usbguard-daemon) is blocked waiting
-> > for the device lock while another thread (such as hub_event()) holds
-> > it, entering suspend freezes userspace and interrupts
-> > mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-> > restarting the syscall after resume, causing userspace to fail with
-> > EINTR instead of transparently retrying on thaw.
-> >
-> > Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-> > restarted automatically on resume (or converted to -EINTR on syscall
-> > exit if an un-restarted user signal is pending).
-> >
-> > Fixes: 7dd9cba5bb90f ("usb: sysfs: make locking interruptible")
-> > Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_rea=
-d()")
-> > Cc: stable@vger.kernel.org
-> >
-> > Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org=
->
->
-> Again no blank line please.
->
-> > ---
-> >  drivers/usb/core/sysfs.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-> > index cf4ef7fccbe18..9afea42726fe0 100644
-> > --- a/drivers/usb/core/sysfs.c
-> > +++ b/drivers/usb/core/sysfs.c
-> > @@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,      =
-                       \
-> >       udev =3D to_usb_device(dev);                                     =
- \
-> >       rc =3D usb_lock_device_interruptible(udev);                      =
- \
-> >       if (rc < 0)                                                     \
-> > -             return -ERESTARTSYS;                                     =
-       \
-> > +             return -ERESTARTSYS;                                    \
-> >       actconfig =3D udev->actconfig;                                   =
- \
-> >       if (actconfig)                                                  \
-> >               rc =3D sysfs_emit(buf, format_string,                    =
- \
-> > @@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,    =
-                       \
-> >       udev =3D to_usb_device(dev);                                     =
- \
-> >       retval =3D usb_lock_device_interruptible(udev);                  =
- \
-> >       if (retval < 0)                                                 \
-> > -             return -ERESTARTSYS;                                     =
-       \
-> > +             return -ERESTARTSYS;                                    \
->
-> This change doesn't actually do anything, are you sure you tested it?
->
-> thanks,
->
-> greg k-h
+Fixes: 62b5412b1f4a ("usb: typec: ucsi: add PMIC Glink UCSI driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alex Ray <rayalexs@gmail.com>
+---
+
+Note: this patch was developed with the assistance of an AI coding
+agent (root-cause analysis and patch preparation) under my direction.
+I reviewed the code, cross-built it and verified the fix on my own
+Lenovo TB710FU (SM8650) hardware as described above.
+ drivers/usb/typec/ucsi/ucsi_glink.c | 82 +++++++++++++++++++++++++++--
+ 1 file changed, 78 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
+index 1c64b3a3c..700097d20 100644
+--- a/drivers/usb/typec/ucsi/ucsi_glink.c
++++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/of_device.h>
++#include <linux/pm.h>
+ #include <linux/property.h>
+ #include <linux/soc/qcom/pdr.h>
+ #include <linux/usb/typec_mux.h>
+@@ -77,6 +78,7 @@ struct pmic_glink_ucsi {
+ 	spinlock_t state_lock;
+ 	bool ucsi_registered;
+ 	bool pd_running;
++	bool suspended;
+ 
+ 	u8 read_buf[UCSI_BUF_V2_SIZE];
+ };
+@@ -295,12 +297,27 @@ static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *
+ 	complete(&ucsi->write_ack);
+ }
+ 
++static bool pmic_glink_ucsi_is_suspended(struct pmic_glink_ucsi *ucsi)
++{
++	unsigned long flags;
++	bool suspended;
++
++	spin_lock_irqsave(&ucsi->state_lock, flags);
++	suspended = ucsi->suspended;
++	spin_unlock_irqrestore(&ucsi->state_lock, flags);
++
++	return suspended;
++}
++
+ static void pmic_glink_ucsi_notify(struct work_struct *work)
+ {
+ 	struct pmic_glink_ucsi *ucsi = container_of(work, struct pmic_glink_ucsi, notify_work);
+ 	u32 cci;
+ 	int ret;
+ 
++	if (pmic_glink_ucsi_is_suspended(ucsi))
++		return;
++
+ 	ret = pmic_glink_ucsi_read(ucsi->ucsi, UCSI_CCI, &cci, sizeof(cci));
+ 	if (ret) {
+ 		dev_err(ucsi->dev, "failed to read CCI on notification\n");
+@@ -315,14 +332,21 @@ static void pmic_glink_ucsi_register(struct work_struct *work)
+ 	struct pmic_glink_ucsi *ucsi = container_of(work, struct pmic_glink_ucsi, register_work);
+ 	unsigned long flags;
+ 	bool pd_running;
++	int ret;
++
++	if (pmic_glink_ucsi_is_suspended(ucsi))
++		return;
+ 
+ 	spin_lock_irqsave(&ucsi->state_lock, flags);
+ 	pd_running = ucsi->pd_running;
+ 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+ 
+ 	if (!ucsi->ucsi_registered && pd_running) {
+-		ucsi_register(ucsi->ucsi);
+-		ucsi->ucsi_registered = true;
++		ret = ucsi_register(ucsi->ucsi);
++		if (ret)
++			dev_err(ucsi->dev, "failed to register UCSI: %d\n", ret);
++		else
++			ucsi->ucsi_registered = true;
+ 	} else if (ucsi->ucsi_registered && !pd_running) {
+ 		ucsi_unregister(ucsi->ucsi);
+ 		ucsi->ucsi_registered = false;
+@@ -342,7 +366,8 @@ static void pmic_glink_ucsi_callback(const void *data, size_t len, void *priv)
+ 		pmic_glink_ucsi_write_ack(ucsi, data, len);
+ 		break;
+ 	case UC_UCSI_USBC_NOTIFY_IND:
+-		schedule_work(&ucsi->notify_work);
++		if (!pmic_glink_ucsi_is_suspended(ucsi))
++			schedule_work(&ucsi->notify_work);
+ 		break;
+ 	}
+ }
+@@ -351,11 +376,16 @@ static void pmic_glink_ucsi_pdr_notify(void *priv, int state)
+ {
+ 	struct pmic_glink_ucsi *ucsi = priv;
+ 	unsigned long flags;
++	bool pd_running, registered, schedule;
+ 
+ 	spin_lock_irqsave(&ucsi->state_lock, flags);
+ 	ucsi->pd_running = (state == SERVREG_SERVICE_STATE_UP);
++	pd_running = ucsi->pd_running;
++	registered = ucsi->ucsi_registered;
++	schedule = !ucsi->suspended && pd_running != registered;
+ 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+-	schedule_work(&ucsi->register_work);
++	if (schedule)
++		schedule_work(&ucsi->register_work);
+ }
+ 
+ static void pmic_glink_ucsi_destroy(void *data)
+@@ -482,6 +512,47 @@ static void pmic_glink_ucsi_remove(struct auxiliary_device *adev)
+ 	}
+ }
+ 
++static int pmic_glink_ucsi_suspend(struct device *dev)
++{
++	struct pmic_glink_ucsi *ucsi = dev_get_drvdata(dev);
++	unsigned long flags;
++
++	spin_lock_irqsave(&ucsi->state_lock, flags);
++	ucsi->suspended = true;
++	spin_unlock_irqrestore(&ucsi->state_lock, flags);
++
++	cancel_work_sync(&ucsi->notify_work);
++	cancel_work_sync(&ucsi->register_work);
++
++	if (ucsi->ucsi_registered) {
++		ucsi_unregister(ucsi->ucsi);
++		ucsi->ucsi_registered = false;
++	}
++
++	return 0;
++}
++
++static int pmic_glink_ucsi_resume(struct device *dev)
++{
++	struct pmic_glink_ucsi *ucsi = dev_get_drvdata(dev);
++	unsigned long flags;
++	bool schedule;
++
++	spin_lock_irqsave(&ucsi->state_lock, flags);
++	ucsi->suspended = false;
++	schedule = ucsi->pd_running && !ucsi->ucsi_registered;
++	spin_unlock_irqrestore(&ucsi->state_lock, flags);
++	if (schedule)
++		schedule_work(&ucsi->register_work);
++
++	return 0;
++}
++
++static const struct dev_pm_ops pmic_glink_ucsi_pm_ops = {
++	.suspend = pmic_glink_ucsi_suspend,
++	.resume = pmic_glink_ucsi_resume,
++};
++
+ static const struct auxiliary_device_id pmic_glink_ucsi_id_table[] = {
+ 	{ .name = "pmic_glink.ucsi", },
+ 	{},
+@@ -492,6 +563,9 @@ static struct auxiliary_driver pmic_glink_ucsi_driver = {
+ 	.name = "pmic_glink_ucsi",
+ 	.probe = pmic_glink_ucsi_probe,
+ 	.remove = pmic_glink_ucsi_remove,
++	.driver = {
++		.pm = &pmic_glink_ucsi_pm_ops,
++	},
+ 	.id_table = pmic_glink_ucsi_id_table,
+ };
+ 
+-- 
+2.56.1
+
