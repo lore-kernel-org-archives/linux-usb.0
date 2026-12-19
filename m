@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.165
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686113;
-	b=PniOQ668xieVKTPLf3YCBe3NijSA4gfjYt9La+DJP5VmDKHn9pWS9ptisABU4dvbp+wF
-	 /LHuhQuVRmW10WfjRfp+O6v73YM4XV2GAqr8Tn8zaWuESAEXFVtXleghEKFjq7KVXFokK
-	 67/PrvNCxeKddX7IhNCToHIjY+Zjl1VQwsTBq1CYYjrgvbp4K7PpmiMAA+IwWnfSdrxyt
-	 9nMfV3xKGrpX1BbOc+ASc3coFrvjDlv3J52tmfhYC/RX+88+5o3+sDrB99vjzZ9/RG4v4
-	 ljj1g4VnnauRicG1hrXcv2zdM0HOO1NfqsabuCHE4beLCHUf9XTEsB7+li/3nnXihxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686113;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-purgate-server:X-purgate-type:
-	 X-purgate:X-purgate-size:X-purgate-ID;
-	bh=CnISrz67yUIZINnCy03OxE3UPlmeYFUWTBrGEEYsJxk=;
-	b=qlemG8kBrJ01phFshno0JPqOZBdBCxis6TRK6zvRG6Rlgp4n/ld34wwwtWcQebovrJYw
-	 /EczwE7L3g0yKs13sLVLq4Y4j4Uj8CjZhj6eb0sMK+fR2JnAhAmXDV3qn7ys2CHNk0eSh
-	 EeAB6vYtS3ICCmUiWyscBJwjLqJtQ/lr4IPR+QauEFM+N/hDZ1gelL8FPsDYDOlTzs8CK
-	 p4AQEbW35jJOV9cMBYngVl/N45Ss8Zs4EwQc1p2SKQyMrgx1bAFOb4+2IgkM3xw4uVap8
-	 zI+FP+N1xJGNl4Fv73xV0kY6MO7+xMhighvJkwRM7RnT1LkZ6ZWc7GeDOU3/8ZQOz6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arcor.de;
-	spf=pass smtp.mailfrom=arcor.de;
-	dkim=pass header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=ei9TwS1q;
-	arc=none smtp.remote-ip=145.253.228.165
-Received: from mr5.vodafonemail.de (mr5.vodafonemail.de [145.253.228.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797687484;
+	b=QB4vKwNaw1n2tdiBrd78V5MuzmX1pLk70tz9g3NcA5f1c0ZAjgbelV/9vyCwt1lONMOE
+	 54myge7BeLmMFmDbbn6Lb8dDAlFI1NQrbM/gbl24HYIojk6sIjYsQWmKsWIKoWLLKuBWK
+	 cglATRixeSC3g1uNY4EOZnmz24OoSVDLqpleCacDEzVbMKXPo8pQYE8n4DsrpAab9Gxx8
+	 cQyLepLo58BXSez/lEdzkY/hGo7OJf0EiOrfi9A8w8TVuQUTdv5/7x7mLirufr3JhdhHZ
+	 p1wCKdxjdSrFYmX3rxMyjiw+mcWrsaiTlq8CcBBWV5bIQdiN+/oftxNbhNWksbVowNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
+	b=o4tqYQDztbARcK+d0igVJ7JG+h+YxeyzrZR4Ku74FNlWRQ5H1o0OoblP9LQG1xDZCobd
+	 hSOrI+jK4YTeGDz14Tw61ZlDNLTjyEmbi4++NiOy5aacR/4IAf0yTMCVL+c0TBufBPAyC
+	 ZGgLeljmWSa8pkECZAg5ATNLQjNwO1+E9/uhuI/6btv/HDP/5pTRZ02tp8NtTrwqslN1i
+	 Isy7uYknjJFBzAA/T2c27uXg3r/lFXQ85EpCMSgNZ1xCWFUHLDkH9nekSuk2wB22o6hQS
+	 PP2I48xxGh2gERktbuPMlXypnf/XENp69mzc8/E3K+R95oC/nV9XCmX/9ju+ODEWoZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=k1Xyx4st;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988AD606A333;
-	Sat, 19 Dec 2026 13:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 988AD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arcor.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arcor.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14D5606A332
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 13:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14D5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=ei9TwS1q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arcor.de;
-	s=vfde-mb-mr2-23sep; t=1797686103;
-	bh=CnISrz67yUIZINnCy03OxE3UPlmeYFUWTBrGEEYsJxk=;
-	h=Date:From:To:Subject:Message-ID:References:Content-Type:
-	 In-Reply-To:From;
-	b=ei9TwS1q9mfCgHRhCd86NilogOT1S9ZS3XYNDLf5vAFDvhZePi8GWTKxP6vKhh4p2
-	 mT2a8LZ3+S9V5VnWKfNO6cgBYIdRPnobIYnSwtuy4tVSmy6B4bR+gOSBW1zIjIPVCH
-	 jy0PVyY9UU5viRDIu0ZXndT+koVuB6D0nIrDjp9w=
-Received: from smtp.vodafone.de (unknown [10.5.0.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by mr5.vodafonemail.de (Postfix) with ESMTPS id 4js4kb0vJRz3sTqw;
-	Sat, 19 Dec 2026 13:15:02 +0000 (UTC)
-Received: from arcor.de (p3ee2cb09.dip0.t-ipconnect.de [62.226.203.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.vodafone.de (Postfix) with ESMTPSA id 4js4k51Thdz99MX;
-	Sat, 19 Dec 2026 13:14:34 +0000 (UTC)
-Date: Sat, 19 Dec 2026 14:14:26 +0100
-From: Reinhard Speyerer <rspmn@arcor.de>
-To: Marek Figielski <marek@vanilla.pl>
-Cc: =?iso-8859-1?Q?Bj=F8rn?= Mork <bjorn@mork.no>, netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] net: usb: qmi_wwan: add ASKEY WWHC050 with Qualcomm
- ID
-Message-ID: <ayaDMm8I1B2PKNU7@arcor.de>
-References: <20261218234326.2473304-1-marek@vanilla.pl>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=k1Xyx4st
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f1c5dd24fcso740694e0c.3
+        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:38:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797687483; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YjfdeEfCz5eIVQFLYeCMRrY1QqxydLfPslejgf/qaAzjxIwcRPQXBWKfmS5nb/9Zd8
+         Y7KQUy/sUwX6fOJOcW9J/Zx5mPN9NCrQpAlS8jHf4T7AMqSUaWGEWuVyYh6rsOyCEsYN
+         YMePxIYG6zYy082G1ZTHMKqlFDHTaNZb4pY0Clk9Bn6nlbSL+0Toe/bRhYKnb1gs1Vl3
+         Axum57AbZku1D7XpUpHToqkqfdtFfoDXMB2hhgmpTAjRqIsBN1UWTyv32Mm5L6wTwstq
+         eQX9zpPTQCKa7INa6bL9CcHEP7b3XaXiX4Kdji0aeTnLeF5d7prn+yeJeHCXTph+UnR/
+         SYuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
+        fh=bNPLmbXrugeBddxXJB8DJIyj+aMl01frmPDlGHFfUa4=;
+        b=enj1MxQirCeIkbYWbalGnBFhOf9vx2/Ug3RkR/A7haT78Q5aWXunccJp1MAJpN2hIQ
+         9y/NRzwHmrHfvMsgQv+sEU1auTnMo/xiF9MMWbIQNhkCWyS+06bFn5qJrd5+d3CsmSdQ
+         F3jcdtX5KQFHGsGNOv2UOCy7wvOw4xcVfaeUDOb1f/9QtnzWlOy7GlO+CkSOTRe6QCBN
+         RxEMKSc1NZB9TTpXqlDi5eHfTeg/dEoiQbDF5iVPlS6KFoKR3JVU7YaqDegIPpmjzymd
+         qZVfPKJKAJVRusAenGocC4Jrw/mrw2rJtbBS6NNrsfeLyLzihq19KhQdiL3/2lkuR6et
+         pmcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797687483; x=1798292283; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
+        b=k1Xyx4stmoRSGFf/bTzFi9fuvbDGMQwSCv8JAHt1JeNd03qh6fHC4MUhVVHyjozIDt
+         4MbGxeAq798XAEz3TbZVG653zia3LMVozKNq410Tc/Dim6QSVzeGDlsN1WDmfM8oEJNX
+         VFf77jL60xRm7/1yaqhyH5xMIbeHMjJynddDs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687483; x=1798292283;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PfSAm/uQf2lHf57eIdKHrr3i7lrAqcF8NrsqctJgvQM=;
+        b=D01QC/V65BKcOKjIQpvhASMUvmqnOiNhNcX9DfysrjEthD3quKfxuglDk2dOSJdkUB
+         mCqvkh3AjL9Lik1JcIkkL/FudnRqbG4lA8gvRfkXqKDyn68N+pj0a5cquh2SFbfkFoQl
+         zj9eh0PTv4RDu019ihcGS07yaZVbrdotvaXb6NrlUUVFkmH0xC1cGbZKQB4GBNC7xPGE
+         3u9MoTEOctOpCGVfXqF2+Te5w4txQhQ8zgnatP4A7wIsY2q9g44KxCSRRN9RD3Ij3Vdq
+         TTPpjy5nRF3958rrXfwUExgGkFxXtW8UE8El9NGUAeUafIj4Wtw5SvQYmC9jZkZofmQx
+         WH+g==
+X-Forwarded-Encrypted: i=1; AL+hErEIPk5qCAhQkWZ3lxegpsFoxGcKhdrHPRarVghNPUxs5KS8Ywq5Z7wq4bIrBJzp+/8J42ltJX32cAE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8aHMSQgDrDc5J8Ur3g+/ObUxZgmGDVuB/zpwWxqClVneiuRVa
+	98L8sSS90FCTFQWH8ONko1pu/iFTYPCySVZjR6O1NaGrMyBRM9XWPZQ2Jd7m9MV42XP8fS+juM5
+	0bRzY1FO/BmYbJD3W18LNs5FuqzoUIYkxEKqrwnN4
+X-Gm-Gg: AZFdTZdkCqadDJJtcvHL6zlLWLxViNpOx6fLDCNJgzzf3dUcr/NW7tScRmeI7SACpAS
+	FvR5+LuTzy+tmz00DYNHKVLItWgxF9C1c7zoPeRqp9/rvcInh6xFrHAvrUBH1H5E5xAzWtnXw4F
+	1cy78S9mhXyX8IOGFMB9HPzDkfhpdETddEpZNEiYvZyGI7MpX+OVYpeFlqm90lCBV8boyS/p8jO
+	jSSDzr9QiYKnNev+BTvOcKTVKKNm7sNJ7bnUTCeDNj7bGI8u5qcVDQS73NDbELdsUKYOAwiV0uW
+	KLMeX3Re6qiamBsbEqzgb7LkiJBczxL7Udcohgur2CV1dgrIQB+YJFsooty0eqekPygATd8Yl4F
+	f0F+0TptzRxRBMh9EOaivuS1n1pCUql/wvxJ4eSqEOEB2LWSzFtR3Kj1w2gBTACYO83NJzCIl/5
+	igqNUBdmSWXO22TMM=
+X-Received: by 2002:a05:6102:3ca6:b0:7db:2e75:9da2 with SMTP id
+ ada2fe7eead31-7dd908eac94mr396995137.26.1797687482709; Sat, 19 Dec 2026
+ 05:38:02 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -75,92 +102,98 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218234326.2473304-1-marek@vanilla.pl>
-X-purgate-server: smtpa05
-X-purgate-type: clean
-X-purgate: clean
-X-purgate-size: 3491
-X-purgate-ID: 155817::1797686102-208DBC4E-DDE76F44/0/0
+References: <20261218110615.3324913-1-shivakumarmar@chromium.org> <2026121817-scooter-unworn-7e06@gregkh>
+In-Reply-To: <2026121817-scooter-unworn-7e06@gregkh>
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Date: Sat, 19 Dec 2026 19:07:50 +0530
+X-Gm-Features: Aa3M54oIWvn13zGTsLZ709-kePY1y39kgMPMjsKer38Uz960piQiLg9HxTXG4cA
+Message-ID: <CAJnA-v4PmK0PqDYXjpjgmntNHpdhR9EPod5sMAcUXnLFhT2_6w@mail.gmail.com>
+Subject: Re: [PATCH v1 1/1] usb: core: sysfs: return -ERESTARTSYS when device
+ lock is interrupted
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 12:43:26AM +0100, Marek Figielski wrote:
-> Add the ASKEY WWHC050 (Qualcomm MDM9635) LTE module as built into the
-> ASUS 4G-AC53U router. This variant enumerates with the generic Qualcomm
-> 0x9026 product ID instead of the ASKEY 1690:7588 ID that is already
-> supported, using this composition:
-> 
-> DIAG + ADB + MODEM + MODEM + RMNET
-> 
-> The RMNET interface needs DTR set. Without it the data call connects
-> and ARP and DHCP towards the module work, but no traffic is forwarded
-> to or from the network.
-> 
-> The existing QMI_FIXED_INTF(0x05c6, 0x9026, 3) entry belongs to another
-> composition using this product ID. It does not match this module, where
-> interface 3 is a CDC data interface.
+Hi Greg,
 
-Hi Marek,
+> This change doesn't actually do anything, are you sure you tested it?
 
-this is yet another case where the device vendor modified the original
-Qualcomm composition without also changing VID/PID.
+Sorry for the noise -- v1 accidentally exported only a follow-up formatting
+commit. The full diff is in v2, and I build/boot-tested it on a ChromeOS
+6.6 device.
 
-According to the .inf files available from
-https://github.com/qualcomm/qcom-usb-kernel-drivers the original
-composition has no interface 6 so the patch should not cause any
-problems with devices using the original Qualcomm composition.
+Best regards,
+Shiva
 
-Regards,
-Reinhard
-
-> 
-> T:  Bus=01 Lev=01 Prnt=01 Port=00 Cnt=01 Dev#=  2 Spd=480  MxCh= 0
-> D:  Ver= 2.10 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
-> P:  Vendor=05c6 ProdID=9026 Rev=ff.ff
-> S:  Manufacturer=Android
-> S:  Product=Android
-> S:  SerialNumber=xxxxxxxxxxxx
-> C:* #Ifs= 7 Cfg#= 1 Atr=80 MxPwr=500mA
-> A:  FirstIf#= 2 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
-> A:  FirstIf#= 4 IfCount= 2 Cls=02(comm.) Sub=02 Prot=01
-> I:* If#= 0 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=ff Prot=ff Driver=(none)
-> E:  Ad=81(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> I:* If#= 1 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=42 Prot=01 Driver=(none)
-> E:  Ad=02(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> I:* If#= 2 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
-> E:  Ad=84(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
-> I:* If#= 3 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
-> E:  Ad=83(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> E:  Ad=03(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> I:* If#= 4 Alt= 0 #EPs= 1 Cls=02(comm.) Sub=02 Prot=01 Driver=cdc_acm
-> E:  Ad=86(I) Atr=03(Int.) MxPS=  10 Ivl=32ms
-> I:* If#= 5 Alt= 0 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_acm
-> E:  Ad=85(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> E:  Ad=04(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> I:* If#= 6 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=ff Prot=ff Driver=qmi_wwan
-> E:  Ad=88(I) Atr=03(Int.) MxPS=   8 Ivl=32ms
-> E:  Ad=87(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> E:  Ad=05(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-> 
-> Signed-off-by: Marek Figielski <marek@vanilla.pl>
-> ---
->  drivers/net/usb/qmi_wwan.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-> index e9873dc1d..ee7924d15 100644
-> --- a/drivers/net/usb/qmi_wwan.c
-> +++ b/drivers/net/usb/qmi_wwan.c
-> @@ -1126,6 +1126,7 @@ static const struct usb_device_id products[] = {
->  	{QMI_FIXED_INTF(0x05c6, 0x9022, 2)},
->  	{QMI_QUIRK_SET_DTR(0x05c6, 0x9025, 4)},	/* Alcatel-sbell ASB TL131 TDD LTE (China Mobile) */
->  	{QMI_FIXED_INTF(0x05c6, 0x9026, 3)},
-> +	{QMI_QUIRK_SET_DTR(0x05c6, 0x9026, 6)},	/* ASKEY WWHC050 (Qualcomm ID) */
->  	{QMI_FIXED_INTF(0x05c6, 0x902e, 5)},
->  	{QMI_FIXED_INTF(0x05c6, 0x9031, 5)},
->  	{QMI_FIXED_INTF(0x05c6, 0x9032, 4)},
-> -- 
-> 2.53.0
-> 
+On Fri, Dec 18, 2026 at 5:02=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Fri, Dec 18, 2026 at 11:06:15AM +0000, Shiva kumar Martalu Gachanti wr=
+ote:
+> > USB sysfs attribute callbacks that acquire the device lock via
+> > usb_lock_device_interruptible() or device_lock_interruptible()
+> > currently return -EINTR when interrupted.
+> >
+> > When a userspace process (such as usbguard-daemon) is blocked waiting
+> > for the device lock while another thread (such as hub_event()) holds
+> > it, entering suspend freezes userspace and interrupts
+> > mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
+> > restarting the syscall after resume, causing userspace to fail with
+> > EINTR instead of transparently retrying on thaw.
+> >
+> > Return -ERESTARTSYS so interrupted sysfs reads and writes can be
+> > restarted automatically on resume (or converted to -EINTR on syscall
+> > exit if an un-restarted user signal is pending).
+> >
+> > Fixes: 7dd9cba5bb90f ("usb: sysfs: make locking interruptible")
+> > Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_rea=
+d()")
+> > Cc: stable@vger.kernel.org
+> >
+> > Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org=
+>
+>
+> Again no blank line please.
+>
+> > ---
+> >  drivers/usb/core/sysfs.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
+> > index cf4ef7fccbe18..9afea42726fe0 100644
+> > --- a/drivers/usb/core/sysfs.c
+> > +++ b/drivers/usb/core/sysfs.c
+> > @@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,      =
+                       \
+> >       udev =3D to_usb_device(dev);                                     =
+ \
+> >       rc =3D usb_lock_device_interruptible(udev);                      =
+ \
+> >       if (rc < 0)                                                     \
+> > -             return -ERESTARTSYS;                                     =
+       \
+> > +             return -ERESTARTSYS;                                    \
+> >       actconfig =3D udev->actconfig;                                   =
+ \
+> >       if (actconfig)                                                  \
+> >               rc =3D sysfs_emit(buf, format_string,                    =
+ \
+> > @@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,    =
+                       \
+> >       udev =3D to_usb_device(dev);                                     =
+ \
+> >       retval =3D usb_lock_device_interruptible(udev);                  =
+ \
+> >       if (retval < 0)                                                 \
+> > -             return -ERESTARTSYS;                                     =
+       \
+> > +             return -ERESTARTSYS;                                    \
+>
+> This change doesn't actually do anything, are you sure you tested it?
+>
+> thanks,
+>
+> greg k-h
