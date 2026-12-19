@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797645479;
-	b=D+sKKCcetTASIzZRWJ5sdXDgkODG7zVZT7P05VPMY9tXkznyrkMiWyQHBPYJ11SwTdl3
-	 pXsB8ZWtk/t2Qnr0neHK6gF7SAbTZTmbjEeJrdjzkKraQEhT/XXNoOLnHV5ztlTr+Ochh
-	 0Rjo7vLb5ncWXlTyteX086BTfSWRHiETgIaoizYw+LMDXWUsx6Rfy2uKdO68/EAmvOqrl
-	 wpbR+M6hSF+DuZ6mZSxYr+hzxWf3NRkwwTih9kqXnkxD6NK6fyIMVTEdBm1tW/I38kC2T
-	 vXHidfht9TERZ13qUJSdotn+6aC0gq6w4eCGh35NHkplH4TFF/gVwn1PynPq2fGVBlA==
+	t=1797658728;
+	b=ii5V2eFJKhD9/U4RPSUE9trhfqdGXMCxAyY33sNzmG/jvFMpGsNoKSkLsVO0Opo0g7vd
+	 2/HhsWsVrgDY3bO083qJs5IzXLyUFO2gS13b0Eq13eNtK/U4178iE/sn+cEt+iJbc/YoL
+	 gKWK/Rbv5hfRlNtXCueyk1XEO9C3kY+OBTDM0CGcmDuVV58mzXtSJjo07Et8pOcj174VU
+	 gX1lz4Lf4xWhzzUuwiHTv9hrIQE1cSa+jQGZ8C5020vzVyDxSbb1v2FVUzMZZOiFbFCUw
+	 NgbMQ4IrnRiNQuUYdn3oCww9oUpj8rD/TMFvKMXEXsDVgVcomiRkhQZPsAE9RXA3Mmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658728;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=W2mp7g4Fax6DpgydnYE6WrK8X9OUksKhDKWUHK75JiI=;
-	b=ik7FQesmITCohvSSdCUIIEbty50K8gQBMGUtGp4/oU17+h0gGCaJJ3ozA7t5GWauUf/Q
-	 xBUZBG65PKDZAd5MNEZaZ9ENz+7dd34NWeSeqwfEIHT93I2HOgnPbVSxYATOdvOxslpGR
-	 OAR8a8HebJrXfmgQAEnkao+zB+ASyX4V5SOgrSqCT8r5CMphxksdqE7pujNI7/THIALYc
-	 6S5l0RggAMZny34p9wvoR86jLAAD6WWKW0syPLm4vrOS9+K1zk2FMm2eYaG+qVkccpTcR
-	 4Qfxy3aC0g0kF2fGfH7viwO5wRekOjNAlq6aEJf4Wi4CDL+gM6mYYND0HmZiR5KCi9Q==
+	bh=tNhAmI3ynJhXVYdg+0l2Rk2SXW5dirG3GLD0gu+sqkc=;
+	b=vtyIk5uQ4uG6y5EOpLbKT8u2pHgopIUGSI4xq78yWa/re3+9qPJQJtukeNZ4bZRx7f4w
+	 luj8iq+Q0iZ5X9oIrKEUAzDLCpMh93YzfYQdTJk+cbOf/JugjoZQdjR1QQhD6cLRVchbF
+	 pEO7i2i96qaqsRAPTn7ehJMRK1EQQDRMBG5LYWahUg6Fu2gTM+qV8zij8w9pR2qrxuZol
+	 mpBa5lu2ej6x2+lwtJjUSGE6g8x5cEOAc50FcSCA05WjIVs060iht6lDKlTwq94TeiBJP
+	 1kdO/buHPV2jJ5WGAqNnm8roUKEO4v+3g+63v3vio0a7wKnv6VR2wDlrZcAC5E84iMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE+duyCj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoI42xB5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E0C606A32D
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 01:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E470606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 05:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE+duyCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71A1F000D9;
-	Sat, 19 Dec 2026 01:57:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoI42xB5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992681F000D9;
+	Sat, 19 Dec 2026 05:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797645479;
-	bh=W2mp7g4Fax6DpgydnYE6WrK8X9OUksKhDKWUHK75JiI=;
+	s=k20260515; t=1797658727;
+	bh=tNhAmI3ynJhXVYdg+0l2Rk2SXW5dirG3GLD0gu+sqkc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kE+duyCjedQZzYkcDxpVFqsR4CkQXP9CI1B8adcgCbIog+a/YZV7uE0sgdmZFIJS3
-	 GcyobX0AchQS6m/5VJ7bS7VQFntjzqWs+WhVreFDH0Z0sGPghRImwGpv/kIZ6rv7Bg
-	 whh4Q213OBUEteypg6Q+WEPxuSlbaxc8JZY+ehkHde1pnIXWGWxPwvIEPZCBcercy1
-	 TnUJbLU5m1mHrbn5ZhyuvyS1ckTDiYyRfvYPZ9bfXZsTa2gnUjHwzq/j1KixdXe8ix
-	 CHDvIwbOXiTXBSzZX9nszt4ZPE6VRuYjgwXQ2f/Pv6CToAunXkb/vWSYLO+u05rRwL
-	 11Z+LNWcN8WVA==
-Message-ID: <sashiko-outbox-278902@kernel.org>
+	b=VoI42xB5C+VPW0XyUiULEfoxTs7zWSfZZFx4BLn0Jw5alBR/m0UzDRnGljXEtaqoy
+	 xzy+QGdeCi1ITfk5LgxX3n39BPP8ONyk9/IHKvswh1kw9cauEOhGhN0QHsbWazb6v6
+	 oEXI+CKO36ksd/we4tO0twPbw+cm9L1kIKIUBHgTXIl1ho7NUaGbCDm2FEIc80pJ8v
+	 dqOn8JeCXOhwvGG9eiWJFTdGIhg81nAQlvaT3hRSOY1DHbWs2HnZg+gBlJB5/7Kvbf
+	 NlV4qrlVF+05gua/eqLvUJt4OG8exMtvsVcBya4Rtx/9PJzD1OZvpyJNIb9eSNvc8U
+	 cc4NmlOT1060Q==
+Message-ID: <sashiko-outbox-279050@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: usb: usbnet: preserve EVENT_UNPLUG and close
- disconnect teardown races
+Subject: Re: [PATCH net-next v12 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yaohan Li" <shunsheng1218@gmail.com>
+To: "Chih Kai Hsu" <hsu.chih.kai@realtek.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261218015742.2804569-1-shunsheng1218@gmail.com>
-References: <20261218015742.2804569-1-shunsheng1218@gmail.com>
+In-Reply-To: <20261218053749.45769-5-nic_swsd@realtek.com>
+References: <20261218053749.45769-1-nic_swsd@realtek.com>
+ <20261218053749.45769-5-nic_swsd@realtek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -60,118 +61,103 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 01:57:58 +0000
+Date: Sat, 19 Dec 2026 05:38:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net: usb: usbnet: usbnet_disconnect() can hang under
-  rtnl_lock() on dev->done
-- [Medium] net: usb: usbnet: single-pass cancel in usbnet_disconnect()
-  can UAF bh_work
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] r8152: simplify fixed pause packet limit lookup in
+  rtl_fc_pause_pkt_en()
 --
 
-commit c01b37f3d98eab953f4c1d89dfcceff8c70617a1
-Author: Yaohan Li <shunsheng1218@gmail.com>
+commit f9f06b296413d8eb181ba2282b36c017cd342015
+Author: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 
-net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
+r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
 
-This patch preserves EVENT_UNPLUG across usbnet_stop(), gates open,
-transmit, and URB error-handling paths on usbnet_going_away(), and expands
-usbnet_disconnect() to terminate URBs on down interfaces and cancel
-interrupt URBs and deferred work before ->unbind().
+This commit consolidates flow-control pause-packet limiting into
+rtl_fc_pause_pkt_en() for RTL8156, RTL8156B, RTL8157, and RTL8159, adding
+the missing RTL8156A setup and programming PLA_PAUSE_LIMIT per link speed
+on RTL8157 and RTL8159.
 
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 5f39e54cca87a..6036e7973fd8c 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 05ff4af9e2eb8..bca9f607e0f37 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
 
 [ ... ]
 
-> @@ -1696,8 +1717,18 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		   dev->driver_info->description);
+> @@ -5962,6 +5967,105 @@ static void r8152b_enter_oob(struct r8152 *tp)
+>  			   RCR_APM | RCR_AM | RCR_AB);
+>  }
 > =20
->  	net =3D dev->net;
-> -	unregister_netdev(net);
-> =20
-> +	rtnl_lock();
-> +	netif_device_detach(net);
-> +	if (!netif_running(net))
-> +		usbnet_terminate_urbs(dev);
-> +	unregister_netdevice(net);
-> +	rtnl_unlock();
-
-[Severity: High]
-Can usbnet_terminate_urbs() hang forever under rtnl_lock() waiting for
-dev->done to drain?
-
-On a FLAG_AVOID_UNLINK_URBS driver such as aqc111, a normal ifdown in
-usbnet_stop() skips usbnet_terminate_urbs() while bulk URBs remain active,
-and then calls cancel_work_sync(&dev->bh_work).  If an active URB completes
-before cancel_work_sync(&dev->bh_work), defer_bh() queues the skb onto
-dev->done and schedules dev->bh_work, which cancel_work_sync() then cancels
-without draining dev->done.
-
-Because defer_bh() only queues dev->bh_work on the 0-to-1 transition of
-dev->done.qlen, any later URB completions append to the non-empty dev->done
-without restarting bh_work.  When the down device is later unplugged or
-unbound, usbnet_terminate_urbs() -> wait_skb_queue_empty(&dev->done) loops
-forever in TASK_UNINTERRUPTIBLE while holding rtnl_lock(), wedging the
-networking control plane and USB hotplug.
-
-Scheduling dev->bh_work in usbnet_terminate_urbs() when dev->done is
-non-empty would avoid this.
-
+> +static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
+> +{
+> +	int log2_ratio, ratio;
+> +	u16 num_pause_pkts;
+> +	u32 ocp_data;
 > +
-> +	usb_kill_urb(dev->interrupt);
+> +	switch (tp->version) {
+
+[ ... ]
+
+> +	case RTL_VER_16:
+> +	case RTL_VER_17:
+> +		num_pause_pkts =3D 0xa;
+> +		ratio =3D 10000;
 > +
-> +	timer_delete_sync(&dev->delay);
-> +	cancel_work_sync(&dev->bh_work);
->  	cancel_work_sync(&dev->kevent);
-> =20
->  	while ((urb =3D usb_get_from_anchor(&dev->deferred))) {
-> @@ -1706,10 +1737,13 @@ void usbnet_disconnect(struct usb_interface *intf)
->  		usb_free_urb(urb);
->  	}
-> =20
-> +	usbnet_purge_paused_rxq(dev);
+> +		if (speed & _10bps) {
+> +			ratio /=3D 10;
+> +		} else if (speed & _100bps) {
+> +			ratio /=3D 100;
+> +		} else if (speed & _1000bps) {
+> +			ratio /=3D 1000;
+> +		} else if (speed & _2500bps) {
+> +			ratio /=3D 2500;
+> +		} else if (speed & _5000bps) {
+> +			ratio /=3D 5000;
+> +		} else if (speed & _10000bps) {
+> +			ratio /=3D 10000;
+> +		} else {
+> +			/* Link down, or a rate the driver does not advertise
+> +			 * (500 or 1250 Mbit/s). Disable the limit; the next
+> +			 * link up programs it again.
+> +			 */
+> +			dev_dbg(&tp->intf->dev,
+> +				"No known link speed (0x%04x), pause limit disabled\n",
+> +				speed);
+> +			ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_PAUSE_LIMIT,
+> +					  PAUSE_LIMIT_EN);
+> +			break;
+> +		}
 > +
->  	if (dev->driver_info->unbind)
->  		dev->driver_info->unbind(dev, intf);
-> =20
-> -	usb_kill_urb(dev->interrupt);
-> +	cancel_work_sync(&dev->kevent);
+> +		log2_ratio =3D ilog2(ratio);
+> +		num_pause_pkts -=3D log2_ratio;
 > +
->  	usb_free_urb(dev->interrupt);
->  	kfree(dev->padding_pkt);
+> +		/* Round ratio up to the next power of two if it is
+> +		 * more than halfway there. Floating-point is avoided
+> +		 * by rewriting ratio > 1.5 * 2^log2_ratio as
+> +		 * 2 * ratio > 3 * 2^log2_ratio.
+> +		 */
+> +		if (2 * ratio > 3 * (1 << log2_ratio))
+> +			num_pause_pkts--;
+> +
+> +		/* At most 2^num_pause_pkts pause packets would be sent.
+> +		 *
+> +		 *  10 Mbit/s -> 2^0
+> +		 * 100 Mbit/s -> 2^3
+> +		 *   1 Gbit/s -> 2^7
+> +		 * 2.5 Gbit/s -> 2^8
+> +		 *   5 Gbit/s -> 2^9
+> +		 *  10 Gbit/s -> 2^10
+> +		 */
 
-[Severity: Medium]
-Does cancelling dev->bh_work only before cancel_work_sync(&dev->kevent)
-leave a use-after-free window for dev->bh_work after free_netdev()?
-
-When a FLAG_AVOID_UNLINK_URBS interface is already down on disconnect,
-unregister_netdevice() does not run usbnet_stop(), and a lingering RX URB
-completing with -EPIPE can still schedule dev->kevent via
-rx_complete() -> usbnet_defer_kevent(dev, EVENT_RX_HALT):
-
-CPU0                              CPU1
-                                  usbnet_deferred_kevent()
-                                    if (!usbnet_going_away(dev)) // true
-usbnet_disconnect()
-  usbnet_mark_going_away(dev)
-  ...
-  cancel_work_sync(&dev->bh_work)
-  cancel_work_sync(&dev->kevent)
-                                    queue_work(..., &dev->bh_work)
-  ...
-  free_netdev(net)
-                                  usbnet_bh_work()  <-- use-after-free
-
-Neither the first cancel_work_sync(&dev->kevent) nor the one after
-->unbind() is followed by cancel_work_sync(&dev->bh_work), so
-usbnet_bh_work() can run on the freed struct usbnet.  Cancelling
-dev->bh_work again after cancel_work_sync(&dev->kevent), matching
-usbnet_stop(), would close this window.
+[Severity: Low]
+Can each speed branch assign num_pause_pkts directly to the fixed exponent
+listed in the comment below (0, 3, 7, 8, 9, or 10)?  Since the six
+supported speeds are already enumerated individually, direct assignment
+produces the same PLA_PAUSE_LIMIT values while removing ratio, log2_ratio,
+ilog2(), and the fixed-point rounding logic.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218015742.2804=
-569-1-shunsheng1218@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218053749.4576=
+9-1-nic_swsd@realtek.com?part=3D4
