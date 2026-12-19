@@ -1,98 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675242;
-	b=eLtfwoFlWTt5V/vFcVD6UofUP25+tI27kkz0OckDz7GlQ1JPouV21rRtzLQq3+W9JVAb
-	 +/J2cdupFf/xztNBM1/B5FPfe5skf5n3n1CJBHuWhaNFlV2+Gh7Ja3SDTfBcldyuYrBhT
-	 CdxmdWPr6HWGlkM81f1w6fcgfSVPxeY0RCkyDk8KtZHHwrEEYtDsl9bSVkT1loLgi81CI
-	 Z1Fard+zEOhkTfUN6wcEzkBK6byaFTjXjGOQ5uANghpucVNGyzva5AOj5irBppXAfkIH6
-	 j0RCdftdTbQAik02t7MKMhtFNS5W4ku9vKg00eqv9avffjAL9hSpcnsPU/61E7Im8zQ==
+	t=1797676130;
+	b=MHMmeATTORGqr6zQ6HUfzmlaWY7gQXHvxCE0kWFHoETjhBZ8IwrOTAdY3fJP5xNXoM3m
+	 cwWBJN6pti/SoBbK9yTIyzW3mj9hDeibwMyJDlSYksdXM8737+EaPRyD/LnDdZMLIZtbW
+	 q6RfFBoI/+7vwUdJziTBH0ckPzaDGp//ZOGyD0blXPxhQetiitVkwj+YuFu/yX/KU5Mg0
+	 eZKhzHnaXo9jG8l6Fct8ozDdcVY7F+TXbkw1vjtkiE4zgk1JFaqfcH6x4SPehHeA5Y1yh
+	 oe3Y/LgMTJtO8R2ZM/6sO324HKYjk0f0CVaQbELUwnGlVFnBwpNJQmy/imsiS+29PJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675242;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lPYb+QnIkBtZutK6Vh109usT5iSFWcujayN9a0hy628=;
-	b=oKB8dLDoIVQGvqHhQ1PNz149C2VrJrwtgGQJiYdGBDV1+rgzt3twNyKqhCcNoCdlb249
-	 DXXf8Q/pOMj2iHW8IWOnVAlzRnvDeo9aBzcFtIEXK5m6s0lz0k5lvc6b2mJhw39bpyDdU
-	 1d3FKiPZ4LWWR1oa+eJrZCMPiiPpN7mwjuYWQLmQuv5W+10IJtc6vX9Vy4JlWjzfleZiV
-	 3+QimEDE/31mEey6BlMCu3sPsewn411bRWCAHxxN+qqv7Ka74cNFTPuu330fX4TBZ4u9n
-	 WPvOuLOmB6wERgj76rEZDoNeE+sL4sjr1Lck9/gcE+8XuX+uNuK/v9E9qarpomGxY1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676130;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yyy8ZBuJ2MmIqqxPLY9+88IdbZeVmoZS/1kqqu8/GCg=;
+	b=GM5bxRP6P80J6/Ct0sG3CS+qi1eO6n5bjl1gd00oz24bdFZN6k5rZMgTyhOplkCusxmh
+	 QryVFIUpTQA6v7PMtjwbQjpjAsOh7mAEaMCxVtq60KTT+9pqbSQcpH07g03TjQrNCO7L9
+	 8z5N6eayYRv4bS6G78Y7R+gu4V3/iW2kiraBNCA1srg4ijMFDE1bcD8GvrmYVoWP9ax+I
+	 wrpkd7Ua/KyhNZy8swVTYTH3J2FGkXL9QYcgSP81vNEUftQPV1Y6eceG1DykNSfKe90C7
+	 jgAgP/QeEz0jKshj7znadIyvFHmtC8Tba3T8Hy/0BKePD1rePKvs3X0+/+uHs+7zfUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMOAHFi7;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3zjsS+P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D24D606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 10:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D24D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E9606A32F;
+	Sat, 19 Dec 2026 10:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMOAHFi7
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so21185475e9.0
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 02:14:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675240; x=1798280040; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lPYb+QnIkBtZutK6Vh109usT5iSFWcujayN9a0hy628=;
-        b=GMOAHFi7QWRJcx1H4SXGi5w/R4dviathXJPqDJlcYnH4c16DvieXGvDl8FYSeA3oQ0
-         15VJl8nEE7I7Clicynf4sIZlLQbkYpV12SYjtCn4tCkU0bcUOThqmLA9k07ri7vtiWs9
-         YtAY8dmP2ohOWdmlQeeitl3Gx0wXB1+MBi0G6gtDEOIIiaXDYBRRYy0+w3maDXDWeYL9
-         egbNQnYYYUW6tnpPKKuZX6tuYZWCORh9DkvziDmEohRwpUb5U4QiHXAUzi7kSTPyw65c
-         GhrwnZ86jJurgF9ixUf/xmnUf8SSerAGGzip8k+VwC6EBCwV2jUvBDhbhn5lyx3JfyEU
-         +jTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675240; x=1798280040;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lPYb+QnIkBtZutK6Vh109usT5iSFWcujayN9a0hy628=;
-        b=Zs3A1wU3xRgwbylqivLMV0Fc5iNG8S3vZB/8O3C6MD8z5mZJiu/BcNsB9q5Zr414ps
-         Q0gGtyUpPoyt0VJHehQpdPu5e9s9LSF0NeyYohVC/UPJ7BxNsPlMEKLeCWP1JsgiaguV
-         1Kjdm2WwXUlitUaShW19HKaQjU3I93dfKV3WO8IxPjn8H8dZbu/j3kB0KOI0FCLAnUEb
-         tUNXwUihZL7g0fKu4gRuIqQdu7ObDSRawsXKX23u3wx/oPGh0WFSmk/LKrVNfx66j7t8
-         fKv5phssWR2gOvcHCYJrtRq3LmDlFzw9uevTWDClEEJGAnbxd/yTp7J1pmwtJNEut7MT
-         TQXw==
-X-Gm-Message-State: AB4q+uFXvohtwQEzEZ86Jz7ABOQqNLk/JH6qxIYF5AsV52mvADMuG628
-	kPKnhU3Chd5xJuKoE7Ca+nIYC96oOxFCL0Y/f9cP+TB0dpJrJqCOZ3hD
-X-Gm-Gg: AZFdTZfgxv0M9250qf49PODu1xM2agTi25bTKkIBNj7U53sOChSE+najUyGHJykGrd7
-	ZYcpYGXTfR2a3YKDRg+o4rLMVKdbSEU9j7T2HCuKyr0r/vRDrq2Q18/zclbmtgJQwqyBhde7dNt
-	X/Cskp3rG0kAxjBJ3zDrPHfuVd0grq4lXPQpxE377k4x7l7N3p29XjDDIyrsy5uOUwuVUebVgpe
-	W3Q9JVyQCy6Fx78gHaszXa+HCOuhuXwmQLQgzFWdTgd0cb+YUcBgdIzkKLfKARWsXWvp1Lqjvcn
-	6O0YaqVn/5k9nVcsUtkNDDp5bz8j5MPA51fTnBv5OydEu+qjHebJzOWUTglCoKHdr5xIReB8Q6N
-	14gjUFer4jphakLgez6k4Hznxi7wd0HJSFiHTT0Xot3KWqS81fogxtwavpIGREgDNK4b/ySx/qZ
-	XwpIwDaiFHGifsx0Iv264s65NPiqasH/kk71mtAT7HohC39mJf6tOcbdWEA8smIBPwFi5jZ/Vo/
-	EuRHcuFuWdXM0gw7qjQ0pMWwpKJGSgv6ovn9mN1x90h3p20471Vx0iTkP4PVyx4zif3a5/bC8eZ
-	RlpysJeEyMYFY5KNCsKAtG4xoYX87KqNER/HnZkD48gYOqHNU55Ri6/Yo01LBz93eP4ZnNXoIrT
-	fUzHbGS8P
-X-Received: by 2002:a05:600c:621b:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bdb28d1e20mr17255975e9.32.1797675240454;
-        Sat, 19 Dec 2026 02:14:00 -0800 (PST)
-Received: from foxbook (bfi193.neoplus.adsl.tpnet.pl. [83.28.46.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm77562565e9.2.2026.12.19.02.13.59
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Sat, 19 Dec 2026 02:14:00 -0800 (PST)
-Date: Sat, 19 Dec 2026 11:14:08 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Christoph Krc <christoph@krc.cc>
-Cc: linux-usb@vger.kernel.org, regressions@lists.linux.dev, Rishabh Jain
- <rishabh.jain1198@gmail.com>, Mathias Nyman
- <mathias.nyman@linux.intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>
-Subject: Re: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261219111408.44d0eeeb.michal.pecio@gmail.com>
-In-Reply-To: <ab538216-9173-46d1-ad5d-62bd7c4fe626@krc.cc>
-References: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
-	<20261219092256.35e07fe7.michal.pecio@gmail.com>
-	<ab538216-9173-46d1-ad5d-62bd7c4fe626@krc.cc>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3zjsS+P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8301F000D9;
+	Sat, 19 Dec 2026 10:28:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797676130;
+	bh=yyy8ZBuJ2MmIqqxPLY9+88IdbZeVmoZS/1kqqu8/GCg=;
+	h=From:Date:Subject:To:Cc;
+	b=M3zjsS+PoH+cq7MbfahBAs9AocSMKrECtcYop7ta9lBvIFVIY0Qbq2/TIXV5B7gVK
+	 gcx7edSqX/GDhcw5jDnopTpyuryblEyooZT5Y5PSrp2VJhOEK3MPHR3+zOBwL69RPx
+	 LMbtNXP9Qoq66/hFotE61CMN9UgryHfCNVQ9rAVMn0TYYJLIQ+I3yfVk4UUiEIEd2S
+	 N6RZbjx4qCo1mDuRgzUweqiBLb7+/S6P7Xlr4kA97VsZ/E4nsetfVH+27O/IbbZzQo
+	 Xv1vCecMo0ZPGShkKAmi4F0C2v6xqn+5N7uVpYxxmOuPOW/iSiyqmkJcl/Y9+daLQe
+	 4QBArCbSM0f7g==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Sat, 19 Dec 2026 11:28:01 +0100
+Subject: [PATCH] usb: gadget: f_printer: clear current_rx_req on unbind
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,39 +52,78 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-gadget-printer-double-free-v1-1-2c32a4311815@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQrCMAwG4KuEPC9gUxDsVcSHdf1bA9KNdIowd
+ nfB7wDfwQNuGJzoYMfHhq2dE4WJeHnOvUGscCLWi16Dhpu0uTTssrn1HS5lfecXpDogedGiMUe
+ tIfJEvDmqff/5/XGePwTMS+xsAAAA
+X-Change-ID: 20261219-gadget-printer-double-free-bc2d23b32f13
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Felipe Balbi <balbi@ti.com>, Andrzej Pietrasiewicz <andrzej.p@samsung.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797676128; l=2088;
+ i=crofts@kernel.org; s=20261015; h=from:subject:message-id;
+ bh=2XopYIlF2ZEhmEKK9qFWRAgNI34M+pMZhFheOc2zUIk=;
+ b=OV+ZTwec704BD3FpfOl9Gh48q4K/8wWbLoqDbEkkeqhCJTc8bV12uT9czYSk2z5qy/0GW4MQS
+ QEo5Yw3FAVmCI/OnnuMvWqoErCylDSguAZLB8slyqZNLpTS0cPgfEj6
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=RTDOoVwgeL4oFdASj9U+cxJuIjXuXk73zkjnGOJKbEo=
 
-On Sat, 19 Dec 2026 10:00:15 +0100 (CET), Christoph Krc wrote:
-> No debug patch was applied. The USBLEGSUP values were read from the
-> standard debugfs file (reg-ext-legsup:00), the trace was taken with
-> the regular xhci-hcd tracepoints.
+When a partial read() on the printer gadget character device leaves
+unread data in an RX request, printer_read() saves dev->current_rx_req,
+dev->current_rx_bytes, and dev->current_rx_buf on struct printer_dev.
 
-Oh, OK, I didn't realize that debugfs shows this register.
+In printer_func_unbind(), dev->current_rx_req is freed via
+printer_req_free(), but dev->current_rx_req, dev->current_rx_bytes and
+dev->current_rx_buf are not cleared. Because ConfigFS reuses the same
+struct usb_function across UDC unbind and rebind cycles, those fields
+remain dangling after rebind:
 
-> I have not tested a revert, I couldn't get a self-built kernel to boot
-> with Secure Boot. The evidence is from Fedora kernels only: 7.3.6
-> works, 7.3.7 fails, and 555040535119 is the only xHCI change between
-> them that applies to this hardware.
+- A subsequent unbind frees dev->current_rx_req and its buffer again,
+  causing a double-free.
+- A subsequent printer_read() or printer_soft_reset() accesses the freed
+  buffer and re-adds the freed usb_request to dev->rx_reqs, causing a
+  use-after-free.
 
-Makes sense. And we do have a confirmation on other AMD machine, plus
-many other confirmed problems. This commit will be reverted.
+Clear dev->current_rx_req, dev->current_rx_bytes and dev->current_fx_buf
+after freeing dev->current_rx_req in printer_func_unbind(), matching
+printer_soft_reset().
 
-> I'm happy to test a Fedora scratch build with the revert if someone
-> can provide one.
+Fixes: b26394bd567e ("usb: gadget: f_printer: convert to new function interface with backward compatibility")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+ drivers/usb/gadget/function/f_printer.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Fedora suggested that they may revert it without waiting for upstream,
-but I don't know if it happened or will happen, and when.
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+index 10eeeedb8bcb..7cf4ddda37d1 100644
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -1468,8 +1468,12 @@ static void printer_func_unbind(struct usb_configuration *c,
+ 		printer_req_free(dev->in_ep, req);
+ 	}
+ 
+-	if (dev->current_rx_req != NULL)
++	if (dev->current_rx_req != NULL) {
+ 		printer_req_free(dev->out_ep, dev->current_rx_req);
++		dev->current_rx_req = NULL;
++	}
++	dev->current_rx_bytes = 0;
++	dev->current_rx_buf = NULL;
+ 
+ 	while (!list_empty(&dev->rx_reqs)) {
+ 		req = container_of(dev->rx_reqs.next,
 
-> Low-bandwidth modes on the bad kernel (7.3.9, 5 Gbps link, chipset xHCI):
-> - YUYV 160x120, 640x480: OK
-> - YUYV 1280x720: fails
-> - MJPEG 160x120, 640x480: OK
-> - MJPEG 1280x720, 1920x1080: fails
-> On 7.3.6 all of these work, up to MJPEG 3840x2160.
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261219-gadget-printer-double-free-bc2d23b32f13
 
-Looks similar to the known bug in old chipsets, triggered by using
-multiple bursts. Can you send 'lsusb -v' of this camera?
+Best regards,
+-- 
+Joshua Crofts
 
-Regards,
-Michal
