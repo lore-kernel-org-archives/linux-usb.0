@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708702;
-	b=TzQaAvRE338ns1/mYCFZOKTX0WR4KkD/MckwK6/AkefTn97lWGzoXHRo6ccRMK58y7X6
-	 U6cc1bpu8EZGphNU3fruAb2EFyrW/UxKLHwN9/OHrPhnqJ20bP4givOffeFtm8kRy8d2j
-	 bUjFgVxyxgLq6y22eV1gUfZ3iD4MsUzI8B/BZq8LrzMkOzm/1XUKyRLBrDIoCzmSu14CC
-	 eEoirPqi1R2+ObidELnnXD5HfSqc12IScEdOtUf8zy+FiPS696+1L8g9MfGgIN4CrfBor
-	 Gk9CyPPJUQR/mmQv7cSizVOOAdwrJ+6afwf0SCsVAxUm9arpmGgLMfs4NTFU6z1zNCA==
+	t=1797711848;
+	b=tLdWJNwQ5oxcumeJIE2gZSCPVdyCzp3UzKZo3G0NZVgudRP5vK9nExL7i3u+yQLQwBnS
+	 8fa/59OlLHJ9GZv42IFCp3QLdcP/WnXo1E7vzmzpf/fwvxF/OHbbERC1eEcEZtHA8NQv/
+	 MYwsi3bcn4OqCgBxswVTPLAbOynm4cfMIf5uX9tqeV9E71B9+V1IsICi6c9SFv8CAyDZ1
+	 f+CPmisKa6N/MUUrSXETEIGowvP+/Q2mxzRor+2uAZaCOn0Cmh4bwPAzLVOUk7cE6mD1p
+	 2CSUZGVQ35DlKEd6mrnm+GyCP1LUSqrDA0PQIBCY9SOSFWtttxvBAZG0W54eSu9z+zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708702;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fjZeFy+9LQZTTnpKfZqTHk+xKboosMuS7qg7cK5Bvuk=;
-	b=H25kcl3cmGihX1Cr5O5oL3egZ6zC9vj9OfWA5dhbu3Sj2PNTOzetPZ3yTFIv7tVXit9e
-	 BZOJetgHAz5rZTBRhof0dX0imwWT4brXS5gF50L7TCbpKcsIqwKcY0sdi9pJ3S95w9ClR
-	 WpDRu1EL5qE3QrR/60hwEKugdyHjCOR0RjvQhPvKrVoIA1R6zREElTxhUujkieXK/F/s3
-	 Yo4hXujWniqvAvVnVXsWMu1AtSNkgNjWaSFby1mVRwJ3sJ4doRDEaMSfI2JOnW/0P9BAI
-	 zowt+RARaq2AZ++spkdenvG6Owi4+BiHf0Li+6jTA7w9jh34oJosKDrZqC+zdlfphPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711848;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OXOcOe6DSqDS+XnEiJ5rOmjgXdLKoeBpUdNLUxzpTm4=;
+	b=TAJz78hpUDjycyedj6bX/Lz3626o8zcrMBupFwxdRZyu3txa/ivDymemaxDrO+1tLiAY
+	 l8zgXatMMTfTn1+LEqU5Tuc4paWtkZo5Flz3MjNtEmPqELys4uWDSrOzNxZvuWTiKS0wx
+	 lzE3T47jCB24l9dPRmv7svWdI5DdKvozHnvXypNjmmL+zABqJpj8fM6YNcV6NnLla2B/f
+	 FWAE3UklwQ3NjnONtW9AT5OfN/zZIDiYE9jHgQe8odxWkj3u0SD+gGVgHhU7yPPOQ7+UU
+	 WPfYvsI6TgfIDBe2CX8XN9YiwXsTQRuPdKNGc+w/2Lk1RCGfvBLMn9BPfThf97vFu+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5GjJ3ih;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B468606A32F
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 19:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E4A606A32F;
+	Sat, 19 Dec 2026 20:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E4A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5GjJ3ih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2610A1F000D9;
-	Sat, 19 Dec 2026 19:31:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797708702;
-	bh=fjZeFy+9LQZTTnpKfZqTHk+xKboosMuS7qg7cK5Bvuk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F5GjJ3ihBi8CTaexntcrb6qlpCYodBT2ttb4bZAePgfXbbz796JwQqL2QC0KvZ8F/
-	 aS3wL6nOj3xjL0I/bZAG4sEp9FRQCUffz8PYkAHq6gyB+Fx97HzZLafYZRXpAwemfD
-	 vaZIhENAYOnRwHGojZaXy4zg/oejz1MlNi0jUb5+ZPdMIdsn853ybwJSFrtRu3KVH4
-	 H2Ovs66ZQdJQieL4zCX71P7iTgvzs08pMzHdUQnmUgQTB1Bf1jDlp5RI+OjSXVslzp
-	 hZXJntl2HPMJs/tQOkYOC549RfzTqPhT55WBD5zzuq4FgRvbEBkVg/RXsIvn0wME8g
-	 odpRY7XQk29KQ==
-Message-ID: <sashiko-outbox-279790@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] usb: dwc3: dwc3-generic-plat: Assure PD enabled
- during probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-usb@vger.kernel.org
-Cc: wsa+renesas@sang-engineering.com
-In-Reply-To: <20261219191647.84026-1-marek.vasut+renesas@mailbox.org>
-References: <20261219191647.84026-1-marek.vasut+renesas@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 0B3CA22D4A80;
+	Sat, 19 Dec 2026 21:23:58 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id bHUW4J22B5FU; Sat, 19 Dec 2026 21:23:56 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 63F0022D4A7A;
+	Sat, 19 Dec 2026 21:23:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1797711836;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BVZEwwf77FYKmJBwHA7+vrURd97WQZYCEb/pDgj9POo=;
+	b=tX38N0Hzi15ZRqDEqWoD+sW+m07M0nMydEe9fJtVGz4Aj2xINgSvoHQCLFTGKpkM/Uas4A
+	HL231/1tRWnGMw0IJ9DEQHI/PbwhdG5L4D87aOYWC7TtooMjgAJhGHKt30pXXLCvJ5U5O2
+	7kFhCiCHy2kNBAw6lFbRyCDYDl7g1aNXJ0v+XraodzrTmX2I+lCNW+7QbpU1U+v35PHoIj
+	bd8ZH1dDXiyP/0SSJVM1gguofWyGfdjHHIGxHm5C5t6kMUkLr7E6bB5jSD2Z3jJOL0elMW
+	nPwC/CnBAKrFIosHO0X5JO2AIPDjO1YsgoXqUTgLPSEszyWo/lObxRGMjQ9oGg==
+From: Olliver Schinagl <oliver+list@schinagl.nl>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Oliver Schinagl <oliver@schinagl.nl>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: xhci-pci: Power off Apple SD card reader across system sleep
+Date: Sat, 19 Dec 2026 21:23:33 +0100
+Message-ID: <20261219202346.20176-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,208 +74,146 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:31:41 +0000
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] usb: dwc3: stale drvdata runs runtime PM on failed
-  dwc3_core_probe()
-- [Medium] usb: dwc3: async pm_runtime_put() race and devres inversion
-  on err_pm
-- [Low] usb: dwc3: asymmetric undocumented RPM ownership in
-  dwc3_core_probe()
-- [Low] usb: dwc3: commit message omits dwc3_core_probe() runtime PM
-  change
-- [Low] usb: dwc3: missing Fixes trailer for commit e0b6dc00c701
+From: Oliver Schinagl <oliver@schinagl.nl>
+
+The internal USB3 SD card reader (05ac:8406) of Broadwell-era MacBooks
+(tested on a MacBookPro12,1) does not survive S3 if it stays powered:
+its root port enters Compliance Mode on resume, a warm reset retrains
+it back into Compliance, and the reader is gone until a power cycle.
+
+The firmware switches the reader's power through the vendor ACPI
+method SPWR on the xHCI device, but only calls it from _PS3/_PS0 when
+_OSI("Darwin") is false. Linux answers _OSI("Darwin") on all Apple
+hardware, so the reader is never powered off.
+
+Call SPWR(0) after the controller is suspended for system sleep, and
+SPWR(1) before it is resumed. The reader then resumes normally.
+
+Restoring from hibernation has the same problem: the boot kernel leaves
+the reader powered when it hands over, and it does not come back after
+the restored kernel resets the controller. Power cycle it there.
+
+Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+---
+
+For years I was frustrated having to power cycle my MacBook just to get
+the card reader working again. With the help of an AI assistant I was
+finally able to fix this annoyance. The AI assistant fixed it in about
+10 minutes, and in about two days we got further than I would have in
+weeks of research on my own.
+
+I've tested this with various combinations of suspend and hibernate,
+with and without an SD card inserted, and all was well. I haven't tested
+it yet on other MacBooks that suffer from the same, but from what I
+gather this should be more or less auto-detected.
+
+If there's anything else that needs doing, please keep me in CC as I
+don't follow the mailing lists.
+
+Olliver
+
+ drivers/usb/host/xhci-pci.c | 37 +++++++++++++++++++++++++++++++++++++
+ drivers/usb/host/xhci.h     |  1 +
+ 2 files changed, 38 insertions(+)
+
+diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
+index e278db9..9684165 100644
+--- a/drivers/usb/host/xhci-pci.c
++++ b/drivers/usb/host/xhci-pci.c
+@@ -15,6 +15,7 @@
+ #include <linux/reset.h>
+ #include <linux/suspend.h>
+ #include <linux/bitfield.h>
++#include <linux/platform_data/x86/apple.h>
+
+ #include "xhci.h"
+ #include "xhci-trace.h"
+@@ -252,6 +253,26 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, st=
+ruct pci_dev *pdev)
+ 	return 0;
+ }
+
++#ifdef CONFIG_ACPI
++static bool xhci_apple_has_sdcard_power(struct pci_dev *pdev)
++{
++	return acpi_has_method(ACPI_HANDLE(&pdev->dev), "SPWR");
++}
++
++static void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on)
++{
++	acpi_status status;
++
++	status =3D acpi_execute_simple_method(ACPI_HANDLE(&pdev->dev), "SPWR", =
+on);
++	if (ACPI_FAILURE(status))
++		dev_warn(&pdev->dev, "failed to switch SD card reader %s\n",
++			 on ? "on" : "off");
++}
++#else
++static inline bool xhci_apple_has_sdcard_power(struct pci_dev *pdev) { r=
+eturn false; }
++static inline void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on=
+) { }
++#endif
++
+ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+ {
+ 	struct pci_dev                  *pdev =3D to_pci_dev(dev);
+@@ -372,6 +393,11 @@ static void xhci_pci_quirks(struct device *dev, stru=
+ct xhci_hcd *xhci)
+ 		xhci->quirks |=3D XHCI_SPURIOUS_REBOOT;
+ 		xhci->quirks |=3D XHCI_SPURIOUS_WAKEUP;
+ 	}
++	/* Apple internal SD card reader wedges if left powered across S3 */
++	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
++	    x86_apple_machine &&
++	    xhci_apple_has_sdcard_power(pdev))
++		xhci->quirks |=3D XHCI_APPLE_SDCARD_POWER;
+ 	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
+ 		(pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_LP_XHCI ||
+ 		 pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_H_XHCI ||
+@@ -856,6 +882,10 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, boo=
+l do_wakeup)
+ 	if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
+ 		xhci_ssic_port_unused_quirk(hcd, false);
+
++	if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
++	    pm_suspend_in_progress())
++		xhci_apple_sdcard_power(pdev, false);
++
+ 	return ret;
+ }
+
+@@ -895,6 +925,13 @@ static int xhci_pci_resume(struct usb_hcd *hcd, pm_m=
+essage_t msg)
+ 	if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
+ 		xhci_pme_quirk(hcd);
+
++	if (xhci->quirks & XHCI_APPLE_SDCARD_POWER) {
++		/* Left powered across hibernation, power cycle it */
++		if (power_lost)
++			xhci_apple_sdcard_power(pdev, false);
++		xhci_apple_sdcard_power(pdev, true);
++	}
++
+ 	return xhci_resume(xhci, power_lost, is_auto_resume);
+ }
+
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 6201b6b..68d826a 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1652,6 +1652,7 @@ struct xhci_hcd {
+ #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
+ #define XHCI_ETRON_HOST	BIT_ULL(49)
+ #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
++#define XHCI_APPLE_SDCARD_POWER	BIT_ULL(51)
+
+ 	unsigned int		num_active_eps;
+ 	unsigned int		limit_active_eps;
+
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
 --
-
-commit 712502e0f498cc31098550e2c67336a5f430f797
-Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
-
-> usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
->
-> The dwc3_generic_probe() currently toggles reset with controller power
-> domain and clock disabled, which means the reset has no effect on some
-> SoCs. Change the dwc3_generic_probe() function in such a way, that the
-> power domain in which the controller is located is powered on first,
-> the clock are enabled second, and finally the reset is toggled third.
->
-> Since the driver is not fully initialized when the first
-> pm_runtime_resume_and_get() is called, make sure the runtime pm
-> .suspend/.resume/.idle callbacks handle this partly initialized
-> state simply by doing nothing. A proper runtime pm behavior is
-> invoked only when the dwc3_core_probe() ran.
->
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-
-[Severity: Low]
-Should the commit message also mention the change to dwc3_core_probe() in
-drivers/usb/dwc3/core.c?  The patch alters shared core probe runtime PM
-handling when runtime PM is already enabled, while the message only
-describes dwc3_generic_probe() and its callbacks.
-
-[Severity: Low]
-This fixes a reset, clock, and power-domain ordering bug in
-dwc3_generic_probe().  Should this include:
-
-  Fixes: e0b6dc00c701 ("usb: dwc3: add generic driver to support flattened")
-
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index 46d793d20576c..05b7eca0ee331 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-
-[ ... ]
-
-> @@ -2431,11 +2432,14 @@ int dwc3_core_probe(const struct dwc3_probe_data =
-*data)
->  	mutex_init(&dwc->mutex);
->  	mutex_init(&dwc->connect_mutex);
-> =20
-> -	pm_runtime_get_noresume(dev);
-> -	pm_runtime_set_active(dev);
-> +	if (!rpm_enabled) {
-> +		pm_runtime_get_noresume(dev);
-> +		pm_runtime_set_active(dev);
-> +	}
->  	pm_runtime_use_autosuspend(dev);
->  	pm_runtime_set_autosuspend_delay(dev, DWC3_DEFAULT_AUTOSUSPEND_DELAY);
-> -	pm_runtime_enable(dev);
-> +	if (!rpm_enabled)
-> +		pm_runtime_enable(dev);
-> =20
->  	pm_runtime_forbid(dev);
-
-[Severity: Low]
-Does skipping pm_runtime_get_noresume() and pm_runtime_enable() here leave
-an undocumented cross-layer runtime PM ownership transfer?
-
-When rpm_enabled is true, dwc3_core_probe() still calls pm_runtime_put(dev)
-unconditionally on success (consuming the caller's usage reference), and
-dwc3_core_remove() unconditionally disables runtime PM.  Neither
-drivers/usb/dwc3/glue.h nor dwc3_core_probe() documents that callers
-pre-enabling runtime PM must hand off both the reference on success and
-teardown on remove.  Keeping get/put balanced locally in each layer, or
-documenting this contract in glue.h, would make the exported API clearer.
-
-> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
--generic-plat.c
-> index 506e208742782..438eb687d4ab5 100644
-> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
-> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-
-[ ... ]
-
-> @@ -184,17 +199,26 @@ static int dwc3_generic_probe(struct platform_devic=
-e *pdev)
->  	probe_data.fixup_properties =3D plat_config->fixup_properties;
->  	if (plat_config->init) {
->  		ret =3D plat_config->init(dwc3g);
-> -		if (ret)
-> -			return dev_err_probe(dev, ret,
-> -					     "failed to init platform\n");
-> +		if (ret) {
-> +			dev_err_probe(dev, ret, "failed to init platform\n");
-> +			goto err_pm;
-> +		}
->  	}
-> =20
->  core_probe:
->  	ret =3D dwc3_core_probe(&probe_data);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-> +		goto err_pm;
-> +	}
-> =20
->  	return 0;
-> +
-> +err_pm:
-> +	pm_runtime_put(dev);
-> +err_rpm:
-> +	pm_runtime_disable(dev);
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can the err_pm path either skip suspending the power domain or power it off
-before devres asserts resets and disables clocks?
-
-pm_runtime_put() queues an asynchronous RPM_REQ_IDLE request, which the
-immediately following pm_runtime_disable() -> __pm_runtime_barrier() cancels
-if it acquires dev->power.lock first, leaving runtime_status at RPM_ACTIVE
-without running genpd_runtime_suspend().
-
-If pm_wq runs first (or if pm_runtime_put_sync() is used here), the power
-domain is powered off before dwc3_generic_probe() returns and
-device_unbind_cleanup() runs devres_release_all() to assert resets via
-dwc3_generic_reset_control_assert() and disable dwc3g->clks, inverting the
-teardown order on SoCs that require power and clocks for reset.  Registering
-runtime PM teardown via devm before devm_clk_bulk_get_all_enabled() would
-preserve LIFO ordering and avoid the race.
-
-[ ... ]
-
-> @@ -238,17 +262,23 @@ static int dwc3_generic_resume(struct device *dev)
-> =20
->  static int dwc3_generic_runtime_suspend(struct device *dev)
->  {
-> -	return dwc3_runtime_suspend(dev_get_drvdata(dev));
-> +	struct dwc3 *dwc =3D dev_get_drvdata(dev);
-> +
-> +	return dwc ? dwc3_runtime_suspend(dwc) : 0;
->  }
-> =20
->  static int dwc3_generic_runtime_resume(struct device *dev)
->  {
-> -	return dwc3_runtime_resume(dev_get_drvdata(dev));
-> +	struct dwc3 *dwc =3D dev_get_drvdata(dev);
-> +
-> +	return dwc ? dwc3_runtime_resume(dwc) : 0;
->  }
-> =20
->  static int dwc3_generic_runtime_idle(struct device *dev)
->  {
-> -	return dwc3_runtime_idle(dev_get_drvdata(dev));
-> +	struct dwc3 *dwc =3D dev_get_drvdata(dev);
-> +
-> +	return dwc ? dwc3_runtime_idle(dwc) : 0;
->  }
-
-[Severity: Medium]
-Can a failed dwc3_core_probe() leave drvdata set and let runtime PM suspend
-an already torn-down dwc3 instance?
-
-dwc3_core_probe() publishes dwc via dev_set_drvdata(dev, dwc) mid-probe and
-never clears it on error.  When rpm_enabled is true, err_allow_rpm leaves
-runtime PM enabled and allowed, so pm_runtime_put(dev) at err_pm can race
-with pm_runtime_disable(dev):
-
-CPU0                              kworker (pm_wq)
-dwc3_core_probe()
-  dev_set_drvdata(dev, dwc)
-  dwc3_core_init_mode() fails
-  dwc3_phy_power_off() / exit()
-  /* returns err, drvdata set */
-dwc3_generic_probe() (err_pm)
-  pm_runtime_put(dev)
-                                  rpm_idle()
-                                    dwc3_generic_runtime_idle()
-                                      ...
-                                        dwc3_generic_runtime_suspend()
-                                          dwc3_suspend_common(dwc)
-                                            dwc3_core_exit(dwc)
-                                              <-- double PHY teardown
-  pm_runtime_disable(dev)
-
-If dwc3_core_init_mode() fails after dwc3_set_prtcap() sets
-dwc->current_dr_role to DWC3_GCTL_PRTCAP_DEVICE, dwc3_suspend_common() calls
-synchronize_irq(dwc->irq_gadget) and runs dwc3_core_exit() a second time,
-underflowing PHY power/init refcounts and regulator enables.  Clearing
-dev_set_drvdata(dev, NULL) on dwc3_core_probe() error paths (matching
-dwc3_core_remove()) would prevent the callbacks from touching failed state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219191647.8402=
-6-1-marek.vasut+renesas@mailbox.org?part=3D1
+2.56.1
