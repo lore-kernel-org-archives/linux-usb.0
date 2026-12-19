@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662031;
-	b=fFczd32+RTpVAlnAvrxNbistSkeNKEaRAfe5HHvOB0gO2kiSpuhEpdka5zPGg5ysHtAb
-	 Ofk6pyGZL3Ymb5qnrloCf/03XAU/c/LRCgE84kzQ2QeM78qs6yov+rvfeln00HoRa4GVB
-	 ng7t3/O+xWbaxMdiHRrPhTFwcWeMBaBxzTq3J+ZYW8ks9URnx52KWjisbQjE9an00G+ri
-	 7Z/VYpAyeLhd0MYhVRyLMm9q++xriCOvYQ98js/c2YEL3kIQpIDK7AxYTXOMacOJ8kCYa
-	 tlJokJ0u8HzfoUkDFvt1AfRmFZubqJslHmjAU1DmAT1sc6i7m4dEPXXrZlXLH/lDoFA==
+	t=1797662056;
+	b=rp3by1PI5Vp+QF1YBzmryiwyXh4jN2pHkDSkjMHey6b/QIKsDC1cR7mEogrSzhgyCPNb
+	 kPPVec4io4fHqi1VuzKmYrSCn+wssglrp1TYesRyq9h3XZqc/W1monMB62ZUKL8l5Pbe5
+	 7O2en0WKLbj1T3FlVujlDHwnFn6cOnzt1989by+2/1k0g/lYbnQG2kpNQ7xCHr8UWCtcJ
+	 7AaUH3iSXr33WMl8nC4iqv6drZWj5SIn0PVEWD67Lni1KMB44njfJPBj+5vf1isODPguR
+	 GA3dRytQhksCLAgRAxcuSyoqoBwP1Nw5VOUers7GzTKumk1uKxOonryV3TAaXp3eIAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662056;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rqTfM81q/9DVgMbxP060BQqhwrZjzfLDkiCNeROKjc4=;
-	b=MM8jwcHAc1izeqSYicdagEsQnj44hdYmqQUCgrZpEnQfgZODximC19fXgE15iZ7gatVt
-	 ZOMkGQfr0vR7T/ad9Gm7wkAjwfyhLYW3Dc8tlppRrForaC/TkHUMR3JIYoz9hiiC2dMJq
-	 /hheqgWWGK9ctZrORXQiubCAdqUHJBtFl/+kr+F+DaHhOHNx+nBYgj+I9N8ReqwNIZmCA
-	 23HmqVKx81W/ypAPj4LcS1s+lawrYYNHMNF13IXFjc4XrFyQ+W6YwdRfJoKsniwQRC4EY
-	 7MVvxK6lh7fE0AEemdOzig1wOXidRETsEGTUUuOt4cG0jaQRfdKdiXXUwGL/b+6814A==
+	bh=AICS3WxOtw3h8L89QhwWQOeOVJna1cUt5zQrLZzfo+c=;
+	b=tMtmV8LvZzRmyXdMFihUuCODT5zPMz0zglOp+zH+RhFGuY4G/4jPsyHNMGlusX3f0hXs
+	 ZpLzSgu871h/gfmDEEE48+YIHYNyaZmzkTbrrqqP/sVIL7/2/VSgfc7o4vhmWcpMoapS6
+	 4Yf4zBV0FshBk2v4vIRM637v2O5ySU6a6I83tdNBvR6kgMRKYChiHkmFSTCTHVtaH4ew3
+	 WrKm/4n2EufelaPaTyz6tRvrSZQhF6Ev8Mi5TecKwrWfEddP+sbsaaKgj1iWX8qzOSQIv
+	 43muTc1N4E/oYZL4ZVKNNudQkMjfi2ekY5yWQ8XEd4Irn/frF4sbPQQRw9TbBx2206g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npUqPmom;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fauz5q23;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C10606A32D
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:33:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB42606A32D
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 06:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npUqPmom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18D01F000D9;
-	Sat, 19 Dec 2026 06:33:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fauz5q23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F901F000D9;
+	Sat, 19 Dec 2026 06:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662031;
-	bh=rqTfM81q/9DVgMbxP060BQqhwrZjzfLDkiCNeROKjc4=;
+	s=k20260515; t=1797662056;
+	bh=AICS3WxOtw3h8L89QhwWQOeOVJna1cUt5zQrLZzfo+c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=npUqPmomekHNygqAgh2bsE8Ug0O7AapUaRe+4mbMw5lkunJN+0iY4ubdi58/4P86C
-	 wNr+AcA9pv7HEiOX52E+Q6W3YnLHJwtKsa4LoeGqwtgD8fTF3ptE9U+jHMgN+NGluW
-	 LVka6JDMAAeHWTrun53bS4mF6cU3tw4moy2ADQDINJDKN9YYEnZqpq/1GhUIfClICp
-	 Q0VFuihAXTPBN1LteRS12dEIpXuYCfyFyqLNEMe1B/i5IUvt52dyC7FA0UTDox83e8
-	 MnmHrZzzPvTQbzCvbW1T7vQaYAJ0M+41QYflxwPHdeo6rGMpc3gtuqHlwSazQcIumz
-	 RR6oQ3Gz3TtWA==
-Message-ID: <sashiko-outbox-279112@kernel.org>
+	b=fauz5q23DxtDaQqAtlWuKHU4BwGhj5ayuYcrlTX1MRpXtXiThppsvKTerOymrIYnJ
+	 bL7/Xqu5ZoppibBnYV94Q9YESKzWmrYZi6X9ZR+fV/KNNxSNvWKgqSYfs40ZMhamx3
+	 kWCRmmpBz6cHQZ5ymuuWOIUuionlyHC0YA/xoQww1Qt2ZeDXX3y+9FXWlxTOk7hq8W
+	 iX5KJT+Y8X4xyX4jzI59zeUnCVJa4KBbnA/TcIQ7WGzqmr0TQFnL0eKcWpKYYl3nb/
+	 W6MdZVnsPZCy/k1v9nTRuFQzedGJaFLoEoNIjKkmArOyEPR/2rz+Z8uB9Emwvoqu6h
+	 ZVpOf+c9jXM6Q==
+Message-ID: <sashiko-outbox-279114@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] usb: typec: ucsi: recover from silent PPM
- completion in sync_control
+Subject: Re: [PATCH v6 1/2] usb: typec: ucsi: stop connector change dispatch
+ before unregistering ports
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?Q2hpYS1MaW4gS2FvIChBY2VMYW4p?= <acelan@gmail.com>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261219062051.2858761-2-acelan@gmail.com>
+In-Reply-To: <20261219062051.2858761-1-acelan@gmail.com>
 References: <20261219062051.2858761-1-acelan@gmail.com>
- <20261219062051.2858761-2-acelan@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,77 +60,113 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 06:33:50 +0000
+Date: Sat, 19 Dec 2026 06:34:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ucsi: missing barrier between reinit_completion() and
-  set_bit()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: typec: ucsi: unlocked ucsi->ntfy reads race with
+  ucsi_unregister()
+- [Medium] usb: typec: ucsi: ucsi_role_cmd() sends sync
+  SET_NOTIFICATION_ENABLE with 0
 --
 
-commit bf42b76fef27cc13d26b3f37ac521cabfefc46f8
+commit 4c0de961cb8413b39eb1e25fb15a27a89d15eba9
 Author: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
 
-usb: typec: ucsi: recover from silent PPM completion in sync_control
+usb: typec: ucsi: stop connector change dispatch before unregistering ports
 
-This commit polls CCI after a timeout in ucsi_sync_control_common() to
-recover from lost PPM completion notifications, and uses
-test_and_clear_bit() with a fallback wait_for_completion() to arbitrate
-timeouts against concurrent notifications.
+This commit clears ucsi->ntfy under ppm_lock before disabling notifications
+in ucsi_unregister(), and uses READ_ONCE/WRITE_ONCE on ucsi->ntfy in
+ucsi_connector_change() and ucsi_init() so late connector change events are
+ignored during teardown.
+
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-269739@kernel.org/
 
 > diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index ce9c640317a5c..f3d6d2126f29f 100644
+> index 9d28d9d9d5c6c..ce9c640317a5c 100644
 > --- a/drivers/usb/typec/ucsi/ucsi.c
 > +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -67,14 +67,12 @@ int ucsi_sync_control_common(struct ucsi *ucsi, u64 c=
-ommand, u32 *cci,
->  			     size_t msg_out_size)
->  {
->  	bool ack =3D UCSI_COMMAND(command) =3D=3D UCSI_ACK_CC_CI;
-> +	int pending =3D ack ? ACK_PENDING : COMMAND_PENDING;
-> +	bool prev_unacked =3D false;
->  	int ret;
+
+[ ... ]
+
+> @@ -2466,8 +2466,11 @@ void ucsi_unregister(struct ucsi *ucsi)
 > =20
-> -	if (ack)
-> -		set_bit(ACK_PENDING, &ucsi->flags);
-> -	else
-> -		set_bit(COMMAND_PENDING, &ucsi->flags);
-> -
->  	reinit_completion(&ucsi->complete);
-> +	set_bit(pending, &ucsi->flags);
+>  	ucsi_debugfs_unregister(ucsi);
+> =20
+> -	/* Disable notifications */
+> +	/* Disable notifications and stop connector change dispatch */
+> +	mutex_lock(&ucsi->ppm_lock);
+> +	WRITE_ONCE(ucsi->ntfy, 0);
+>  	ucsi->ops->async_control(ucsi, cmd);
+> +	mutex_unlock(&ucsi->ppm_lock);
+> =20
+>  	if (!ucsi->connector)
+>  		return;
 
 [Severity: Medium]
-Does this need an smp_mb__before_atomic() between
-reinit_completion(&ucsi->complete) and set_bit(pending, &ucsi->flags)?
+Can clearing ucsi->ntfy here race with unlocked reads in ucsi_role_cmd() and
+ucsi_resume_work(), allowing PPM notifications to be re-enabled after
+ucsi_unregister() disables them?
 
-reinit_completion() is a plain store (x->done =3D 0) with no barrier, and
-set_bit() is unordered (on arm64 it has neither release semantics nor a
-compiler barrier).  If the store to done is reordered after set_bit(), a
-concurrent ucsi_notify_common() with a stale completion bit can race:
+ucsi_role_cmd() is called from the Type-C sysfs role-swap callbacks
+(ucsi_dr_swap() / ucsi_pr_swap()) holding only con->lock, while con->port is
+not unregistered until ucsi_unregister_port() runs later:
 
 CPU0                              CPU1
-ucsi_sync_control_common()
-  set_bit(pending, &ucsi->flags)
-    (reordered before done =3D 0)
-                                  ucsi_notify_common()
-                                    test_and_clear_bit(pending, ...)
-                                    complete(&ucsi->complete)
-  reinit_completion(...)
-    done =3D 0
-  wait_for_completion_timeout(...)
-  test_and_clear_bit(pending, ...)
-    (returns false)
-  wait_for_completion(...)        <-- blocks forever
+ucsi_dr_swap()
+  mutex_lock(&con->lock)
+  ucsi_role_cmd()
+    ucsi_reset_ppm()
+    c =3D ... | con->ucsi->ntfy
+                                  ucsi_unregister()
+                                    mutex_lock(&ucsi->ppm_lock)
+                                    WRITE_ONCE(ucsi->ntfy, 0)
+                                    async_control(disable ntfy)
+                                    mutex_unlock(&ucsi->ppm_lock)
+                                    ucsi_unregister_port()
+                                      mutex_lock(&con->lock)  [blocks]
+    ucsi_send_command(..., c)  <-- re-enables PPM notifications
 
-When wait_for_completion_timeout() expires, test_and_clear_bit() sees
-pending already cleared and enters wait_for_completion(&ucsi->complete)
-with done =3D=3D 0 and pending =3D=3D 0.  No later notification will call
-complete(), permanently deadlocking with ucsi->ppm_lock held.
+In addition to re-enabling hardware notifications during teardown, the plain
+unlocked read of the 64-bit ucsi->ntfy in ucsi_role_cmd() is a data race wi=
+th
+WRITE_ONCE(ucsi->ntfy, 0) and can tear on 32-bit architectures.
 
-Adding smp_mb__before_atomic() before set_bit() orders x->done =3D 0 before
-pending becomes visible and pairs with test_and_clear_bit() in
-ucsi_notify_common().
+ucsi_resume_work() also reads ucsi->ntfy without READ_ONCE() or ppm_lock,
+racing with WRITE_ONCE() in ucsi_init() and ucsi_unregister().
+
+[Severity: Medium]
+What happens if a concurrent sysfs role swap in ucsi_role_cmd() hits the
+timeout path after ucsi_unregister() clears ucsi->ntfy and disables PPM
+notifications?
+
+Because con->port is still registered until ucsi_unregister_port(), a
+concurrent ucsi_dr_swap() or ucsi_pr_swap() can enter ucsi_role_cmd() while
+holding con->lock.  With notifications disabled, ucsi_send_command() times
+out and enters the recovery path:
+
+drivers/usb/typec/ucsi/ucsi.c:ucsi_role_cmd() {
+	...
+	if (ret =3D=3D -ETIMEDOUT) {
+		u64 c;
+
+		/* PPM most likely stopped responding. Resetting everything. */
+		ucsi_reset_ppm(con->ucsi);
+
+		c =3D UCSI_SET_NOTIFICATION_ENABLE | con->ucsi->ntfy;
+		ucsi_send_command(con->ucsi, c, NULL, 0);
+
+		ucsi_reset_connector(con, true);
+	}
+
+With ucsi->ntfy now 0, ucsi_role_cmd() synchronously sends
+UCSI_SET_NOTIFICATION_ENABLE with UCSI_ENABLE_NTFY_CMD_COMPLETE cleared,
+followed by ucsi_reset_connector(con, true).  Neither command receives a
+command-complete notification, causing two back-to-back 10-second timeouts
+while holding con->lock and stalling ucsi_unregister_port() for 20 extra
+seconds (along with an unnecessary hard connector reset during teardown).
+Bailing out of the recovery path when ucsi->ntfy is 0 would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219062051.2858=
-761-1-acelan@gmail.com?part=3D2
+761-1-acelan@gmail.com?part=3D1
