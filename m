@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711848;
-	b=tLdWJNwQ5oxcumeJIE2gZSCPVdyCzp3UzKZo3G0NZVgudRP5vK9nExL7i3u+yQLQwBnS
-	 8fa/59OlLHJ9GZv42IFCp3QLdcP/WnXo1E7vzmzpf/fwvxF/OHbbERC1eEcEZtHA8NQv/
-	 MYwsi3bcn4OqCgBxswVTPLAbOynm4cfMIf5uX9tqeV9E71B9+V1IsICi6c9SFv8CAyDZ1
-	 f+CPmisKa6N/MUUrSXETEIGowvP+/Q2mxzRor+2uAZaCOn0Cmh4bwPAzLVOUk7cE6mD1p
-	 2CSUZGVQ35DlKEd6mrnm+GyCP1LUSqrDA0PQIBCY9SOSFWtttxvBAZG0W54eSu9z+zQ==
+	t=1797712757;
+	b=znogB3piRCxi3tVFGa+m7l7AisADfm//reV8H5XyU6xpz/gDjUS6a9knyfNTm5MBt3qR
+	 3tmRTYRtU4SqoEHJPUWoc43GzFIT11FDHjSwXWIWUJLgYd5LzfeG5mAsvfStuwQC65P+A
+	 I5dSqeBsxeKrAGIhMKhSfEYuaafyh0jkhb13qt0skcyPfQy1MJAY06xmySh5gCWrn5nu5
+	 T8OV7TjjhcIikv1pz8WXi1J5YGXn1M6an/FMXG5OqQICt0wgDYBJFZUiqi5w05p6J0kC6
+	 ELdLYJBxVMnAIUQ4mhl/8uX3h3eHukYl7lQrdF6iRDrE4TnexRGNmKxDTXgm6AsxbOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711848;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OXOcOe6DSqDS+XnEiJ5rOmjgXdLKoeBpUdNLUxzpTm4=;
-	b=TAJz78hpUDjycyedj6bX/Lz3626o8zcrMBupFwxdRZyu3txa/ivDymemaxDrO+1tLiAY
-	 l8zgXatMMTfTn1+LEqU5Tuc4paWtkZo5Flz3MjNtEmPqELys4uWDSrOzNxZvuWTiKS0wx
-	 lzE3T47jCB24l9dPRmv7svWdI5DdKvozHnvXypNjmmL+zABqJpj8fM6YNcV6NnLla2B/f
-	 FWAE3UklwQ3NjnONtW9AT5OfN/zZIDiYE9jHgQe8odxWkj3u0SD+gGVgHhU7yPPOQ7+UU
-	 WPfYvsI6TgfIDBe2CX8XN9YiwXsTQRuPdKNGc+w/2Lk1RCGfvBLMn9BPfThf97vFu+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712757;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=x8dqHEUlESH1cLptfCT/UAa0KvxehflyNMefD19EUN4=;
+	b=bbK9eBvpy6/XOVlT1zS6y982fA4RoFqAf8kT+xmv0PZO5NNfbrqGzqgFp+bOGgEiw7mM
+	 r5f1r9CDwbOcaxQnsY+d53erkwxyinCsDdwO4SP1T2zZM54Dym6taeiaf1afAJOC3PSWZ
+	 iuTuikaQEIegHC34IVqUtdCf0VqbeeCv8t5boDL4MZBjJlbyNuMkFgPlEX1kZFNLGC+e/
+	 XY3ZylSuxfRyP7PvQXCa+5E3yhyQZN9ATgq0hDJiLeqaYc0dx1ebl+fw93gZUgi1DKvjQ
+	 /qq6zp7D0l+4/tFRrDTPMAWzzTsavf9rPbcf4ecgXINbLlLRYtlgJEl7NpILVROSqwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQTZr9HI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E4A606A32F;
-	Sat, 19 Dec 2026 20:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E4A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3181E606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 20:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 0B3CA22D4A80;
-	Sat, 19 Dec 2026 21:23:58 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id bHUW4J22B5FU; Sat, 19 Dec 2026 21:23:56 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 63F0022D4A7A;
-	Sat, 19 Dec 2026 21:23:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1797711836;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=BVZEwwf77FYKmJBwHA7+vrURd97WQZYCEb/pDgj9POo=;
-	b=tX38N0Hzi15ZRqDEqWoD+sW+m07M0nMydEe9fJtVGz4Aj2xINgSvoHQCLFTGKpkM/Uas4A
-	HL231/1tRWnGMw0IJ9DEQHI/PbwhdG5L4D87aOYWC7TtooMjgAJhGHKt30pXXLCvJ5U5O2
-	7kFhCiCHy2kNBAw6lFbRyCDYDl7g1aNXJ0v+XraodzrTmX2I+lCNW+7QbpU1U+v35PHoIj
-	bd8ZH1dDXiyP/0SSJVM1gguofWyGfdjHHIGxHm5C5t6kMUkLr7E6bB5jSD2Z3jJOL0elMW
-	nPwC/CnBAKrFIosHO0X5JO2AIPDjO1YsgoXqUTgLPSEszyWo/lObxRGMjQ9oGg==
-From: Olliver Schinagl <oliver+list@schinagl.nl>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Oliver Schinagl <oliver@schinagl.nl>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: xhci-pci: Power off Apple SD card reader across system sleep
-Date: Sat, 19 Dec 2026 21:23:33 +0100
-Message-ID: <20261219202346.20176-1-oliver+list@schinagl.nl>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQTZr9HI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE79C1F000DA;
+	Sat, 19 Dec 2026 20:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797712757;
+	bh=x8dqHEUlESH1cLptfCT/UAa0KvxehflyNMefD19EUN4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NQTZr9HI4XYyVyjHvdpQgHWPwkPXPSRBmVgDH+KsQrPU5V5230JdcKEZvdkNHDG4K
+	 n4VCEZhyI86jhxOMS3DqD598HXX8CvXNTbldQPyO0ZB+RyA2dXDoILfpN3QcIHJCwx
+	 bqYocTEHrlGeFFB+315tseEX99sTguttVCCfH70Gg2sDc4gdBLHfLortQZqFVa1hql
+	 gG2F74UpjWk8nlso8vEHdjKqK0b6tt3u2Y/sjPRusvJ5nUdqbwZasjDbyt8vvCpa2E
+	 UK5OYwvwUz/dcCiwImlZIPUi+LXQ7ZiJY4RCt8bUB0XmG5zt4FPjO/IBBfG9U9P+Iv
+	 I6jefVMwBK4BA==
+Message-ID: <sashiko-outbox-279820@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: xhci-pci: Power off Apple SD card reader across
+ system sleep
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Olliver Schinagl" <oliver+list@schinagl.nl>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261219202346.20176-1-oliver+list@schinagl.nl>
+References: <20261219202346.20176-1-oliver+list@schinagl.nl>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,146 +60,132 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 19 Dec 2026 20:39:16 +0000
 
-From: Oliver Schinagl <oliver@schinagl.nl>
-
-The internal USB3 SD card reader (05ac:8406) of Broadwell-era MacBooks
-(tested on a MacBookPro12,1) does not survive S3 if it stays powered:
-its root port enters Compliance Mode on resume, a warm reset retrains
-it back into Compliance, and the reader is gone until a power cycle.
-
-The firmware switches the reader's power through the vendor ACPI
-method SPWR on the xHCI device, but only calls it from _PS3/_PS0 when
-_OSI("Darwin") is false. Linux answers _OSI("Darwin") on all Apple
-hardware, so the reader is never powered off.
-
-Call SPWR(0) after the controller is suspended for system sleep, and
-SPWR(1) before it is resumed. The reader then resumes normally.
-
-Restoring from hibernation has the same problem: the boot kernel leaves
-the reader powered when it hands over, and it does not come back after
-the restored kernel resets the controller. Power cycle it there.
-
-Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
----
-
-For years I was frustrated having to power cycle my MacBook just to get
-the card reader working again. With the help of an AI assistant I was
-finally able to fix this annoyance. The AI assistant fixed it in about
-10 minutes, and in about two days we got further than I would have in
-weeks of research on my own.
-
-I've tested this with various combinations of suspend and hibernate,
-with and without an SD card inserted, and all was well. I haven't tested
-it yet on other MacBooks that suffer from the same, but from what I
-gather this should be more or less auto-detected.
-
-If there's anything else that needs doing, please keep me in CC as I
-don't follow the mailing lists.
-
-Olliver
-
- drivers/usb/host/xhci-pci.c | 37 +++++++++++++++++++++++++++++++++++++
- drivers/usb/host/xhci.h     |  1 +
- 2 files changed, 38 insertions(+)
-
-diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index e278db9..9684165 100644
---- a/drivers/usb/host/xhci-pci.c
-+++ b/drivers/usb/host/xhci-pci.c
-@@ -15,6 +15,7 @@
- #include <linux/reset.h>
- #include <linux/suspend.h>
- #include <linux/bitfield.h>
-+#include <linux/platform_data/x86/apple.h>
-
- #include "xhci.h"
- #include "xhci-trace.h"
-@@ -252,6 +253,26 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, st=
-ruct pci_dev *pdev)
- 	return 0;
- }
-
-+#ifdef CONFIG_ACPI
-+static bool xhci_apple_has_sdcard_power(struct pci_dev *pdev)
-+{
-+	return acpi_has_method(ACPI_HANDLE(&pdev->dev), "SPWR");
-+}
-+
-+static void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on)
-+{
-+	acpi_status status;
-+
-+	status =3D acpi_execute_simple_method(ACPI_HANDLE(&pdev->dev), "SPWR", =
-on);
-+	if (ACPI_FAILURE(status))
-+		dev_warn(&pdev->dev, "failed to switch SD card reader %s\n",
-+			 on ? "on" : "off");
-+}
-+#else
-+static inline bool xhci_apple_has_sdcard_power(struct pci_dev *pdev) { r=
-eturn false; }
-+static inline void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on=
-) { }
-+#endif
-+
- static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
- {
- 	struct pci_dev                  *pdev =3D to_pci_dev(dev);
-@@ -372,6 +393,11 @@ static void xhci_pci_quirks(struct device *dev, stru=
-ct xhci_hcd *xhci)
- 		xhci->quirks |=3D XHCI_SPURIOUS_REBOOT;
- 		xhci->quirks |=3D XHCI_SPURIOUS_WAKEUP;
- 	}
-+	/* Apple internal SD card reader wedges if left powered across S3 */
-+	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
-+	    x86_apple_machine &&
-+	    xhci_apple_has_sdcard_power(pdev))
-+		xhci->quirks |=3D XHCI_APPLE_SDCARD_POWER;
- 	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
- 		(pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_LP_XHCI ||
- 		 pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_H_XHCI ||
-@@ -856,6 +882,10 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, boo=
-l do_wakeup)
- 	if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
- 		xhci_ssic_port_unused_quirk(hcd, false);
-
-+	if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
-+	    pm_suspend_in_progress())
-+		xhci_apple_sdcard_power(pdev, false);
-+
- 	return ret;
- }
-
-@@ -895,6 +925,13 @@ static int xhci_pci_resume(struct usb_hcd *hcd, pm_m=
-essage_t msg)
- 	if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
- 		xhci_pme_quirk(hcd);
-
-+	if (xhci->quirks & XHCI_APPLE_SDCARD_POWER) {
-+		/* Left powered across hibernation, power cycle it */
-+		if (power_lost)
-+			xhci_apple_sdcard_power(pdev, false);
-+		xhci_apple_sdcard_power(pdev, true);
-+	}
-+
- 	return xhci_resume(xhci, power_lost, is_auto_resume);
- }
-
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 6201b6b..68d826a 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1652,6 +1652,7 @@ struct xhci_hcd {
- #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
- #define XHCI_ETRON_HOST	BIT_ULL(49)
- #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
-+#define XHCI_APPLE_SDCARD_POWER	BIT_ULL(51)
-
- 	unsigned int		num_active_eps;
- 	unsigned int		limit_active_eps;
-
-base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] usb: xhci-pci: unconditional SPWR(1) call in
+  xhci_pci_resume()
+- [Medium] usb: xhci-pci: racy pm_suspend_in_progress() check in
+  xhci_pci_suspend()
+- [Medium] usb: xhci-pci: SPWR(0) power-off while PORT_WKDISC_E armed
+  can spuriously wake
+- [Low] usb: xhci-pci: missing power-off delay between SPWR(0) and
+  SPWR(1)
 --
-2.56.1
+
+commit ca7f609d61a26f24c2322ed5a77970843538e0ee
+Author: Oliver Schinagl <oliver@schinagl.nl>
+
+usb: xhci-pci: Power off Apple SD card reader across system sleep
+
+This commit adds an XHCI_APPLE_SDCARD_POWER quirk for Intel xHCI controllers
+on x86 Apple machines that expose the ACPI SPWR method. It calls SPWR(0)
+after xhci_suspend() during system suspend and SPWR(1) before xhci_resume(),
+power-cycling the reader on hibernation restore.
+
+> diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
+> index e278db940a583..9684165fdf1d4 100644
+> --- a/drivers/usb/host/xhci-pci.c
+> +++ b/drivers/usb/host/xhci-pci.c
+
+[ ... ]
+
+> @@ -856,6 +882,10 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, boo=
+l do_wakeup)
+>  	if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
+>  		xhci_ssic_port_unused_quirk(hcd, false);
+> =20
+> +	if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
+> +	    pm_suspend_in_progress())
+> +		xhci_apple_sdcard_power(pdev, false);
+> +
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Can pm_suspend_in_progress() race with a concurrent runtime suspend here?
+
+xhci_pci_suspend() is shared with runtime PM via hcd_pci_runtime_suspend(),
+which runs on the unbound, non-freezable pm_wq.  suspend_devices_and_enter()
+sets pm_suspend_target_state before dpm_prepare() reaches device_prepare() =
+to
+block runtime suspend:
+
+CPU0                              CPU1 (pm_wq)
+suspend_devices_and_enter()
+  pm_suspend_target_state =3D state
+  platform_suspend_begin()
+                                  hcd_pci_runtime_suspend()
+                                    xhci_pci_suspend()
+                                      pm_suspend_in_progress() =3D=3D true
+                                      xhci_apple_sdcard_power(..., false)
+                                        <-- cuts power on runtime suspend
+
+If platform_suspend_begin() or an earlier device_prepare() then aborts
+suspend, the controller stays runtime-suspended with the SD card reader
+powered off, breaking card detection.  The plain unsynchronized access to
+pm_suspend_target_state is also a data race.
+
+Passing the PM event or a runtime-suspend flag from suspend_common() into
+pci_suspend would avoid both the data race and the timing window.
+
+[Severity: Medium]
+Could powering off the SD card reader after xhci_suspend() trigger a spurio=
+us
+wakeup?
+
+When remote wakeup is enabled on the USB3 root hub, xhci_bus_suspend() arms
+PORT_WKDISC_E on connected ports.  Because usb_hcd_pci_probe() enables wake=
+up
+on the PCI xHCI controller by default, do_wakeup is true and
+xhci_disable_hub_port_wake() leaves PORT_WKDISC_E set.
+
+Cutting power to the USB3 SD card reader via SPWR(0) while PORT_WKDISC_E is
+armed drops receiver termination and asserts PORT_CSC, which can trigger PM=
+E#
+and immediately wake the system from S3 or s2idle.
+
+> @@ -895,6 +925,13 @@ static int xhci_pci_resume(struct usb_hcd *hcd, pm_m=
+essage_t msg)
+>  	if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
+>  		xhci_pme_quirk(hcd);
+> =20
+> +	if (xhci->quirks & XHCI_APPLE_SDCARD_POWER) {
+> +		/* Left powered across hibernation, power cycle it */
+> +		if (power_lost)
+> +			xhci_apple_sdcard_power(pdev, false);
+> +		xhci_apple_sdcard_power(pdev, true);
+> +	}
+> +
+>  	return xhci_resume(xhci, power_lost, is_auto_resume);
+>  }
+
+[Severity: Medium]
+Should xhci_apple_sdcard_power(pdev, true) be skipped when SPWR(0) was not
+called?
+
+hcd_pci_runtime_resume() invokes xhci_pci_resume() with PM_EVENT_AUTO_RESUME
+even though xhci_pci_suspend() skips SPWR(0) on runtime suspend.  Running
+SPWR(1) unconditionally on every runtime resume adds unnecessary ACPICA AML
+evaluation overhead and risks unintended firmware side effects on an already
+powered reader.
+
+Tracking whether SPWR(0) was called in xhci_pci_suspend() (in addition to
+checking power_lost on hibernation restore) would keep suspend and resume
+symmetric.
+
+[Severity: Low]
+Does power cycling the reader on hibernation restore need a discharge delay
+between SPWR(0) and SPWR(1)?
+
+Firmware normally separates SPWR(0) in _PS3 and SPWR(1) in _PS0 across the
+full sleep duration, so SPWR may not enforce an internal AML delay across a=
+ll
+auto-detected Intel MacBooks.  Calling them back-to-back without a sleep may
+not let the rail discharge below the reader's reset threshold, leaving it
+wedged after restore.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219202346.2017=
+6-1-oliver+list@schinagl.nl?part=3D1
