@@ -1,96 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718683;
-	b=nuIQACwiFosNL/6g3xJ6vwdaG6A80ep+l4i0Z1q0wujplnN0Q/lpugkxjOMq+xnACF54
-	 spX6wecErO7dQEx0OLNy9WNuiETi4/PNk9exrxGmyUdy3koa5uOnIZ09jT8nGrxhAL528
-	 xS/PhYu/I+KEfRki8D5lSNycp7hUiCeRHuxhpN2dmwMG9GfalJcLwPVbwHZz0g0xpaZWN
-	 2EyRqAe33c+r4bmZFD0epwnnkw6JJUOcO/3lnYmjDKocz9ufai+P1vLqdH6oD2uuOGVrZ
-	 exvbUZqI5pD0t4cx9HxkayVkCFZlpL6la8d/IIA5Gva7+PN1FNAMdkvoJtTKZFwYbaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-	b=KaCQEZUSooeG1m2kPUEH8ilTDi6Tr5SIJ0MLSmAqk88lQkiGazyOTDPxoOIN5hU+A/zN
-	 gQHXQivo4dd3WRjYltx7QbDPxaNOPDWEWg6nSrLJobNiJABQ8+lXkATDXr7MKJBtuDRV/
-	 lWKu18j4Zj58Lr3i0e3r66scIX54gF9bdlnVNg9i9RRlfHj910MNGgT9VnLznIDgt/jVw
-	 ip1tpFBlaihix9qj+C8gVFdTM4+ymM3fzXsFkhK0GA8K0MJeuAijmBNLP2IiBUDOBpE0h
-	 T31OHaY2lb28P3LR15OWnr9UAJ2fsA/F9WUCH9nXEm1cYkhqdgdKKQjNFGEag4BW3hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH9Z5gKf;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797718987;
+	b=NMcp3RXCRV7JSovni42p0djuzIrzSqs2OwvI/31mTfsIph7ftZXbf/zAizZRapUWPpsC
+	 /s63DkcbmyW+Oopf/JvNniFloem1tkfO56SU2XffO826nHhpymPwjMUWfGMf857nWrvaJ
+	 3hA7u9IiyrpgOYMLsEvdy2Y1VC9TQDiRhkzVhOp0+fxoTtsL/ndvnLSxC9hVuvlFMA2f3
+	 otg0sOIqYtiAeOueo3ERu2PDhcx2tBHg/lxCky01uweOg4SorQ775yFzoVl4q/PPqhQdS
+	 OZQaGxQycgDuSS8ahr59e3PQH4FLcEHft15KTZVI9juLEnIuA0Rn0e6SIaqzc3mH4GA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718987;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wfjfVPO+zVXBmwsfW/M1mbiTfxGOZVlxHTegrW3InYo=;
+	b=0cHnDYsPDuaS69MShgDNll3UB6ADOXrfEyaZG2sk0BG1lnbiwD/4tCbJxoMm/JRxyxiS
+	 8mWZNyDAGLCTAVzox5EY3bjw2Ao591CkalEZEhZ6WuA7mneeXe69AQp3bx2TYyOz6YrHr
+	 cKIwVzoV+E77kdzUOkisqmdalTup5ZUt5HjqQosy4IW0+2AyKCidS+XpWAfIFAVdHnoe7
+	 eETCu/dVF6i4RwkGDDSOgbCHzi61DE0arM9/tQslZXqYgjM1RSPLC461aTpA1gSFUEiV5
+	 Z7IBnhSa+eAl9RqK7604fFF1yrAHL8gaXV5ZszZRWEO0xi6NzVgWGaYDR4Ujt8yqa0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=EKLEL6e0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.21
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazolkn19010021.outbound.protection.outlook.com [52.103.32.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C47606A332
-	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 22:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C47606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EF0606A32F
+	for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 22:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51EF0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH9Z5gKf
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso1858579e0c.0
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 14:18:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797718682; x=1798323482; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-        b=EH9Z5gKfbQRYsrI07F5BM+PZBg25U3XkPGKpHMLycW9EmkuSnTJGpJESvkmzuR5EHS
-         TLcdrWAhlE+Ybs1JKVMg4mCVl3BSYYAthuvVa+Nh/yW+QXRDfW6N0N0mRZGfIQZSm5SR
-         GubaUivef6wWqEzLFU1Nx9DGywdQkymxA4mzY76z02q3nfHXHOkkjWgnO9vJEZS0lStA
-         eI15H7F9WJe8G0lj0JIZornZZLjynFGw652ogqu66MuNhVdJ4ahjJrsm0GMPhRILJ9O7
-         MnIPltdmgoxQMwvyNWbqytC4bFfazsGWAz4/NLdoo6asmlxlVZkHhOqBkPnhoobhr+xK
-         PRbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797718682; x=1798323482;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-        b=Zr2+pGp62LEbbc9O56vn3f/eLds3xRhK1d0k0uISnflld4jYq9tCiQnTWdYd/SE9Fl
-         b9GraJ0Yfdrxna0s+FepxtHYfDQ9bpSzPV/fwW0V9TvmOBgaXzgKttZB25Rbvi9M2UTX
-         H4I5q9HTq5rG05JRGobnUpGcQeYk0g0w/i0eVh6jgA0Cy2VQplqiupgzyAZpn1c2K5qp
-         +eZfq2Pqcpp0erkdZLu9vzsQf3+0HQ7iG5z/ZzAiDxCM4VY8BZe97ccIo4g8b7Yqpc/Z
-         /ywIcph0hyfkusnIEcYibIxLsRDxr3rHmg7rMdUpaxIM8FqXLxPDB78fQCHQVhWqLJli
-         ITJw==
-X-Gm-Message-State: AB4q+uEkkRtkwwY2wYEv9nm3cXRJefw2WjhPCh9PPgxFkD8Qr+OBvv5G
-	oUEs25pGLjG6pznfZRxS53TrFo7klot6xpis+se2CBsfT+Kp191L0Uhv
-X-Gm-Gg: AZFdTZfAgvwUw+7KBzPZL6eCUXH90UESaiZIg4KDGgS7Ai6QBD+mzA/kEzTO6XVebj2
-	Xk9lnWtIm4nhg1fbl+FMpucUiJDa48D1JLwhsEU7xRu8de/I/wUVbSWaTeIpLG9FbBtTJXSPtKI
-	sZ+olH0YshsasbBW6qUfm2L/cVyE+6VIoMdm0eWt5OBHsJXZaNm98KP4qt/InbwRJmaQRsMJIIp
-	bcUnl521K4+HyjWxTpIRdth/zBbKcQ8MK9DdTytoJh2t3hIGw1RQmgqR5w2lkPE9ToL8KGUxFqO
-	Sk3ekvr7N5seYgzmQ+jgSjs1GTpxgPo378Zp6zMS4RCk4rLMW72lgkdhWbDGTqYJ6W7VYkfXb9x
-	EhndJRHROT0lAqEVJK8ykCpZxo3VeEp0dfiXoKxlry0WAJ8BaiYXOECYEOqBmXfHVChXwcOj3cj
-	imqhkipYeLTFeYDOGCTnUEdHYbtjQi6WLdvfR+z5gGXcH/9HxP7xBlLv0J0ELv8axgQLwzRC44k
-	SvXsCDMph644XL2tux6AbcXGKOWRO1dPqFzRBWpyehYufFP6a0p58MVd6iNzLfjS0vg/m6Bt69I
-	/VVPqBK13Iofl9EEJqXKAUPJWQxKM3/H0VtRAZ85RTp2Gy9/1wHjwQnCBYigSUBQWHYWOn5VopK
-	E4HeX3eKRvQ0IMtcS4+et9lhCJeE7wtAtqwzR6OqPhYY3kXS7hHHQk+r9kezgU/dnc1GhG+t2GN
-	CKtw==
-X-Received: by 2002:a05:6122:f1b:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f1d8975a75mr896661e0c.14.1797718681988;
-        Sat, 19 Dec 2026 14:18:01 -0800 (PST)
-Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm662317e0c.10.2026.12.19.14.18.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:18:01 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v3] usb: xhci: sideband: build sg_table per segment and check dma_get_sgtable()
-Date: Sat, 19 Dec 2026 22:17:42 +0000
-Message-ID: <20261219221742.25540-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219215059.23525-1-davemadmaxxx@gmail.com>
-References: <20261219215059.23525-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=EKLEL6e0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wTI9Y11V22eWhLkdxf0W80S/CcAMSyyK9RkqYdvAy1Imn3KNT4af1MXFujYlTngIeUPhGfdTrEcexq/dQo2Po1GuIiHJuTw98iyEmczM9ZB2YjdxUyVgFAHKLbBfwlboKlWsQbWqtXITIkJBWObNmAy2cf3E/5TAzjtuCoR+Wr6/sPKSVEmSQoa15fEn9tJzCU0xEkmSd4i2tWIZIJQQ+Eao3eluSAmDtHt/wsfMiFjGNUVOKdAlG2D1yAklkv0kxNOYoOmBRH71hFBo0rt9TWHy7p74svoVZLfGWlTuh5wGNRjB28wSAxk1GpS3UiUEogT6N4UM+CR1Ax2zvRCC7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wfjfVPO+zVXBmwsfW/M1mbiTfxGOZVlxHTegrW3InYo=;
+ b=uvHxpyM6h0UXBVMMjDKhc1wqJIP2lODHGqyfhrd4h6heqiQhXkHcqJf8TfoOuaZKAj2+LzNfAamo63ryksdRZ7X3qBe3+gHpp8IqRgq0pfnTUNoLtuKLRfwz9dE0VLeJSaEZJbMSkZ7rEMakFs+/QSwyNJu0wraHCkm6SXrlqpe6ov81RRUnVTTCUR3ZSwuLmN6e8mFvDp9xhJrz1/yBBRbYB7qMEZCMmjxNKSkuMSEtQBfD6vRCh6FrXyR11284HoOP19OfhwtoTz82fNjRlotzrv6IEFUQKQI5dn93vDrLvHcytCbtuRkxAaNbEa5jnabmaESip24mK4H4BisIkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wfjfVPO+zVXBmwsfW/M1mbiTfxGOZVlxHTegrW3InYo=;
+ b=EKLEL6e0uZp6e2ebMqHltwcG9quh6lxtFxDP30plTKHi848/7kK8+PxPtl3ThOjXJUaw+gMUim94/Sdjsltqb6IGuoPi8bFWT8FdHDaTemt2i7SqHR320G7QXwiVhlrzmsm49msNj4h8HVhX0dUUoKpeJ13Hncj5kQ8BRG1GdHtGymaZ/lEPFhLgDJfS8yqsns6BndqzCwE2fcupZXgLcpdFHTYFmlgqJ4W64cpIjlfS8pgRmimzzDsNbe+22Xz16PQ7LqvjVrd87gYAVE8TpCiq3u+37BDUzN7PU3GoHL2L+keRERGjmXA7SrIJuEFFiEKeqEq/iR2AH/AUCgJSzA==
+Received: from AM8P193MB1172.EURP193.PROD.OUTLOOK.COM (2603:10a6:20b:367::11)
+ by AM9P193MB1412.EURP193.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 19 Dec 2026
+ 22:23:05 +0000
+Received: from AM8P193MB1172.EURP193.PROD.OUTLOOK.COM
+ ([fe80::7840:be64:c481:9dec]) by AM8P193MB1172.EURP193.PROD.OUTLOOK.COM
+ ([fe80::7840:be64:c481:9dec%3]) with mapi id 15.21.0755.011; Sat, 19 Dec 2026
+ 22:23:05 +0000
+From: Clora Selman <CloraSelman2840@hotmail.com>
+To: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+Subject: dpbjtpzibujighmuvl
+Thread-Topic: dpbjtpzibujighmuvl
+Thread-Index: AQHdkAeEK3JJ6hpEu0K0gCZR8kJGRA==
+Date: Sat, 19 Dec 2026 22:23:05 +0000
+Message-ID:
+ <AM8P193MB1172FC31CA58B4CE9C0858BCAA5B2@AM8P193MB1172.EURP193.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: AM8P193MB1172:EE_|AM9P193MB1412:EE_
+x-ms-publictraffictype: Email
+client-request-id: ec2cef54-2efa-4a0b-b22d-31dff72e0990
+request-id: c2b4702f-3065-41f3-02f6-08df5e1ea6e1
+x-ms-office365-filtering-correlation-id: c2b4702f-3065-41f3-02f6-08df5e1ea6e1
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|39105399006|6050399003|4140399003|19110799012|8060799015|8062599012|37102599003|20031999006|31061999003|38102599003|15080799012|45011099003|14065499006|40105399003|10035399007|261005200801699003|261007181701699018|11120399003|3430499035|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?OW2rUPymh4N2TH53VB5ddQV1U2zhCMDLzqJsvw/KI7l4bJgFCqGJZ2qynTvD?=
+ =?us-ascii?Q?jH7XpVKvvR7yFrfbGtVW/IoqpqQXUbZ6hRcEMxazgNc+10ywN09ruzkOVncu?=
+ =?us-ascii?Q?mD20UUPlU1W4Jj6PD55xQ1jvgwnkTJtNwd7K3Pl7F0SEuWM+UBdTR8OXTQ1O?=
+ =?us-ascii?Q?h8oLfMNZ/JGFOvnax8KbIM2wxJISIzoHWy/KL+xOR26grDNXaLwkiwhNoigP?=
+ =?us-ascii?Q?amKjcL7ndTyvC5rt4trx7KOLNgHA8MSAX0HvgIFi5Fambu2VFAnWU3cePyUE?=
+ =?us-ascii?Q?6rrmTCl1IeL3HXV77FG1EtSbam7AT9Z1FY+HZNWcea0RVYzimlDC/60LeZqA?=
+ =?us-ascii?Q?9bTu6VeMWv5DkcwcVsHmLELtJ8hOIA8n6uo76GqA5q2WIdxYQtCG8dORziVo?=
+ =?us-ascii?Q?feZtABzETwq00UImkE6ya6n0zUGb/ONts67JwQZ2D6YYFCZ3UGNlHZKQUBks?=
+ =?us-ascii?Q?ViwGizdhWmCa2P1K/IJRs8nuLRbcwe8ldqYO+2BK743ZQhQxaUEOekQm0hXV?=
+ =?us-ascii?Q?lVh1zr+zitSry8ORIXnfclEqvqIRdV0hCL+CZUrnT1AHXn/CZ1gxAJ4vLnpD?=
+ =?us-ascii?Q?tsWCwobBAy+SYqJYtVgsrttcodfw9v3KCJ0ebxTAduL+lFDZwXIXW6f2zPur?=
+ =?us-ascii?Q?HLVz4s7EqKPw8wCqIrE/qQjRZC4i38zoXQZREhYTnLvKoam/Fj3abas6700B?=
+ =?us-ascii?Q?D8FbuzclJ+6r2TjLxwpekbeWQ+8QEQTMiVf1KAQq1PeXY+HeR/BEDBf68lWg?=
+ =?us-ascii?Q?Thk/0fv3tBBJCxqYi5iAHd+XAjlrAL5pgmGPCIlaQhn+a+oS3VjShoUfZjzq?=
+ =?us-ascii?Q?9RMdCmBwN/0gGtaeFB/yzR3pHozibJb72SQXWia09HrfsonFcGghH+dTa0Vc?=
+ =?us-ascii?Q?PLZX9M5N3mWCOfisk0Pdi4r6KIa9xJzaOHoshys5y+WS4HxtaNiAywafrGy8?=
+ =?us-ascii?Q?h05Fcus/xYgCBPBqL+thRAYKZAI1Oxj6ba7j/Vst8TBeomKtSaip5WjWNlYT?=
+ =?us-ascii?Q?jJYy29sRCKdvUnXO0Hpc9WczDSVky4LJvOyWBvHj7l9Z4yutghf0maf0aFET?=
+ =?us-ascii?Q?pPnLblGmBUMsHjnAHSQo09o6NI1W5Q=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?iw+rggsZfi+feanZq3HfcJ76N3HrUgi1VbDr1QWt/5KAiunLU1XmAD/6bOpe?=
+ =?us-ascii?Q?9MrfHWUngm1Yu7KADUdk3Wvi0//pyy/PchBYduav3saykZzRxz/zuWQ3Qf7Y?=
+ =?us-ascii?Q?+SXAxgmUPf7Gxih12oKjMhXfD9Q+ZfaqNKqHKVzqE9464CJPfWxRg3yB/5eg?=
+ =?us-ascii?Q?2YHtgNC/xsqiXrgdwsOWoH+RfbItlDeZ/8tGKHPkx63+Z/DafMcUUtOaLIUs?=
+ =?us-ascii?Q?EYpMHrARt8PeIqb2aUDh1OOT/kHL9kJ1XKkZfXntn6RXprBUA0oNHrrgWij1?=
+ =?us-ascii?Q?SpLfYuAak1RJVexGZeeU5VhRdcXbZWLlN4gxp4bWkmQV57Ran2L0li7dVVuZ?=
+ =?us-ascii?Q?GINJnFlBFxZwldFAS2C5mxsj7UrEPMUgnewqFBZQeIkjlBBFIkOsH21lSKB/?=
+ =?us-ascii?Q?bTfZb7Z4CN2MaZBvt43ZQfX3AYG4lspzOwORx05FG9EwhYXd3bTQwMqSIadd?=
+ =?us-ascii?Q?oQsMEWZKOHNiyMA5B2qAreFePF45SNOlRUzAU82oTHMr+oPfNmI+GLqSbAXu?=
+ =?us-ascii?Q?BDMkB4L/Zd2Fik6qr98p+bzV98kXStfMzKQif2Fh1FfP8F2tr25Sd+00KyIe?=
+ =?us-ascii?Q?zosZxW27qkLzolfx7cIioQy7Etmp4YaellqoY0BatOWnF4ZHOuRp7kwAdwB/?=
+ =?us-ascii?Q?xh4FuFreXztKC97S6SM9IpaPvAtCA2oRh15knqFLEEb77pVLoyBoqqY2wFCL?=
+ =?us-ascii?Q?5C5pSfaScyJ8J8/qvbv2KPJdU1pT5vyvHjvcBaw797WrnQb9y3abnt102puW?=
+ =?us-ascii?Q?pIZEkFEl2S1m2660MI/NUooSyMugq5PDmFu1AKla7oOulIU68CMUYZJHxKdQ?=
+ =?us-ascii?Q?dZUI05OWlGAdNgMhvPmprO9ttdYD8ByvjtXE9Tk0/2fsI+OHWrRtgCpctVEk?=
+ =?us-ascii?Q?CJ0WSsxUl9V8UfYHdLLPjVvNRbv8XpLcf2jroYizHZTF81sy7No1v2DMw5YL?=
+ =?us-ascii?Q?KBXldGjYuacuuIaeoa/j41vIz/PnfQHD8UmHGuQHFo8CiyS/c46m0bE8RyIa?=
+ =?us-ascii?Q?KdCNFfz7DUlXCzrGib1hsoujSFHbS8jOkAQxwi9QEtYYjWZTTO4uPGNT4V+2?=
+ =?us-ascii?Q?JdvTp66yvLnocOB8ZL2TOpg3TVmtUo8wjHPpvsMtEcQXazQfQI0PprfJPGSN?=
+ =?us-ascii?Q?NJEf1v+FkrQGcnTtjbdTWgAXadEEI5fjlGt22soTrUppxUZg4H7PFTOko6xm?=
+ =?us-ascii?Q?1wx8RaXHN+nxIemKJBhKgFSGmebCSxghxdOOq5hG4doloAGZYtWx0olSWFyJ?=
+ =?us-ascii?Q?d5RYiPhamocVgmZSG3UaWvHsy+1dHRWH2a/vjwo7b7r2PDDjO4EkUZhVGPnL?=
+ =?us-ascii?Q?nHwE+Ur2kVUl0+quiqlnST9dBlJiy4DJScHxWK5kCb9D4eT7qFU+63qVvEM4?=
+ =?us-ascii?Q?RgYMbBvn9bWSy+JTsmseLFaSZYJO?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,136 +144,25 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-b2714.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM8P193MB1172.EURP193.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: c2b4702f-3065-41f3-02f6-08df5e1ea6e1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 22:23:05.1388
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P193MB1412
 
-In xhci_ring_to_sgtable(), the pages array is sized to
-PAGE_ALIGN(ring->num_segs * TRB_SEGMENT_SIZE) >> PAGE_SHIFT entries,
-where TRB_SEGMENT_SIZE is 4096 bytes. On kernels configured with a
-larger PAGE_SIZE (e.g., 16K or 64K) and rings with multiple segments,
-n_pages is smaller than ring->num_segs, causing the loop writing
-pages[i] = sg_page(sgt->sgl) to overflow the allocated pages array.
-Even if pages[] were enlarged, passing an inflated n_pages with a
-smaller byte size to sg_alloc_table_from_pages() can underflow the
-remaining size and lose per-segment page offsets within a larger page.
-
-In addition, the return value of dma_get_sgtable() is ignored. If it
-fails, sgt->sgl may be NULL and sg_page(sgt->sgl) will dereference it.
-
-Allocate the scatterlist table directly with sg_alloc_table() for
-ring->num_segs entries, check dma_get_sgtable() and seg_sgt.sgl for
-each segment, and populate each entry via sg_set_page() with the
-segment's page, offset_in_page(seg->trbs), and TRB_SEGMENT_SIZE length.
-
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
----
-Changes in v3:
-- Pass offset_in_page(seg->trbs) instead of seg_sgt.sgl->offset to
-  sg_set_page(), since dma_get_sgtable() backends hardcode offset to 0
-  and would drop sub-page dma_pool offsets on non-4K PAGE_SIZE kernels
-  (reported by Sashiko AI review).
-
-Changes in v2:
-- Replace pages[] + sg_alloc_table_from_pages() with per-segment
-  sg_alloc_table() + sg_set_page() to avoid an unsigned size underflow
-  when PAGE_SIZE > TRB_SEGMENT_SIZE (reported by Sashiko AI review).
-- Add Fixes tag.
-
-Found by static analysis; compile-tested only.
-
- drivers/usb/host/xhci-sideband.c | 60 ++++++++++++++++++++--------------------
- 1 file changed, 30 insertions(+), 30 deletions(-)
-
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index 6f7712f9..58f21f7e 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -18,48 +18,48 @@ static struct sg_table *
- xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
- {
- 	struct xhci_segment *seg;
--	struct sg_table	*sgt;
--	unsigned int n_pages;
--	struct page **pages;
-+	struct scatterlist *sg;
-+	struct sg_table *sgt;
- 	struct device *dev;
--	size_t sz;
--	int i;
-+	unsigned int i;
- 
--	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
--	sz = ring->num_segs * TRB_SEGMENT_SIZE;
--	n_pages = PAGE_ALIGN(sz) >> PAGE_SHIFT;
--	pages = kvmalloc_objs(struct page *, n_pages);
--	if (!pages)
-+	seg = ring->first_seg;
-+	if (!seg || !ring->num_segs)
- 		return NULL;
- 
-+	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
- 	sgt = kzalloc_obj(*sgt);
--	if (!sgt) {
--		kvfree(pages);
-+	if (!sgt)
-+		return NULL;
-+
-+	if (sg_alloc_table(sgt, ring->num_segs, GFP_KERNEL)) {
-+		kfree(sgt);
- 		return NULL;
- 	}
- 
--	seg = ring->first_seg;
--	if (!seg)
--		goto err;
- 	/*
--	 * Rings can potentially have multiple segments, create an array that
--	 * carries page references to allocated segments.  Utilize the
--	 * sg_alloc_table_from_pages() to create the sg table, and to ensure
--	 * that page links are created.
-+	 * Rings can potentially have multiple segments. Populate one
-+	 * scatterlist entry per segment with its page, sub-page offset, and
-+	 * TRB_SEGMENT_SIZE length so non-4K PAGE_SIZE kernels preserve
-+	 * exact segment boundaries.
- 	 */
--	for (i = 0; i < ring->num_segs; i++) {
--		dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
--				TRB_SEGMENT_SIZE);
--		pages[i] = sg_page(sgt->sgl);
--		sg_free_table(sgt);
-+	for_each_sgtable_sg(sgt, sg, i) {
-+		struct sg_table seg_sgt = {};
-+		int ret;
-+
-+		ret = dma_get_sgtable(dev, &seg_sgt, seg->trbs, seg->dma,
-+				      TRB_SEGMENT_SIZE);
-+		if (ret || !seg_sgt.sgl) {
-+			if (!ret)
-+				sg_free_table(&seg_sgt);
-+			goto err;
-+		}
-+		sg_set_page(sg, sg_page(seg_sgt.sgl), TRB_SEGMENT_SIZE,
-+			    offset_in_page(seg->trbs));
-+		sg_free_table(&seg_sgt);
- 		seg = seg->next;
- 	}
- 
--	if (sg_alloc_table_from_pages(sgt, pages, n_pages, 0, sz, GFP_KERNEL))
--		goto err;
--
--	kvfree(pages);
--
- 	/*
- 	 * Save first segment dma address to sg dma_address field for the sideband
- 	 * client to have access to the IOVA of the ring.
-@@ -69,7 +69,7 @@ xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
- 	return sgt;
- 
- err:
--	kvfree(pages);
-+	sg_free_table(sgt);
- 	kfree(sgt);
- 
- 	return NULL;
--- 
-2.43.0
+uwhdvnjisxihoojrfzqi----OUT+++>>>WORLD=0A=
+http://198.13.41.184=0A=
+npzjdvratjc=0A=
+2026/12/18~2026/12/25=0A=
+----lrjdiqmghjskfn=0A=
+[45].---swwopvpbffy=0A=
+[77].---wavveoqlqniq=0A=
+[40].---jwmncvyfeakdxt=0A=
+[60]---jmxogypznsgims=0A=
+bcmsmouyqkbffa=0A=
