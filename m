@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784974;
-	b=v+bq3/2Qh7o+9Kt6J+n7ODKXzxMfpegsZMsopTES102UcYDLXG0trnSVmVPVm0V52pHq
-	 IJRPA+R8j3drqeaT71DtIcYmAzFF2Ns8SvRg/3jG2fBSZK6SSlrT+UTCQrHPVsiAaj7xl
-	 3UPnn1wn8dL1GaVcI5IZNkkHbwahwTuokJNwuFoyOOBpkOCil95uIV+QwnLrPzYUqGhsQ
-	 16Qwpy0c/r6eClceTIH7Ic08SL036Cy4jTNY+7BT9JYHsHXd9sIrAc1Zne5htAV94tsMc
-	 kdYa+oyAqrfswveojHzMuaV5yDUPL/CpOKxlI3+h4pxYq+0NnJFJhm/Nn95RH1VXVrQ==
+	t=1797785466;
+	b=MmyPps2Thc+mDgzkARfqrRYfhvy08bp6Q8ZkeoNSmjVAO95kSchKyIfzQxvKtDbGQmac
+	 KxaeoRqC4+rIKD08c3M9JJfJfeS4xpW8lFq+utnz5EeyYL5y/D5zaexTHwgoosu5M6PEk
+	 xVrN03PHiiRMNOXuUersNGNM7dV8KXhbyaTzDwQL44/XQ/MswnkgwUkHlD4kcPS0lh5vS
+	 4FDfkSsQm0LBD0GDDvOyPQVGovs96N183b7dxxb3dRY2bL7oWunB1ZmOcWpwae2UJFUKX
+	 fQgYSaUMQurBvcUROvgzCWiFTV6o0aMNdacI9a+n5SFhgfk6GLPxsWTPMNjqB0a4nDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784974;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
-	b=O72kiRhXmmMPO+mkNYzZ4FYy8H4+M7L/IIZeknYl48O84ArfntkNGpmSD+Udt6dBeUtZ
-	 wQ0HXDJPHLq/pa+B96r1UhftXC/YL0ZCu/ThKx5rMDxsO1vEM8D4GrEpzciQteUGgZi+O
-	 W/g1J2L0XJSQ0epGOaOomeQTu91Rhu4EXrRE6kpPNgrY4OlEx62kGuonN89iqJpNlP3Go
-	 /l1eqJY5YmJjSuPdW0iW/efWtebdzz43PFKlh9YBnZ+c49Jk3NRZgv2MaDx3RG53jwT87
-	 txqj2eFKxUQXsDBevNxp9hfp7YaveNvB2g6fXfiVvue7CvaWp4tyysBdfCagUPAsNdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785466;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EfVWmciSOVGecEZDR5hBZ9Va2yrcfbJn353UpJjkOHU=;
+	b=028yMUMwZS3K4mOcH7E6fd+Qch3rv4rjxvqQz435/ywK7cPd+32hEXpeSruTffbjvBlI
+	 FmpzEdhu+F4nJ01WUWwlaQUmPxDspXT1hY8iWZZbN2pp0vWY+GAd8CKgGEKkatwFIBd5o
+	 KlU3MoKv+qE54+YKKW3EuBPdYhLWix2KC/K+TMzAy6W2dzdXo2+d69xCfWX2v5SPk4amf
+	 zpjSEBIGJ9y64vmfWGT0waic3DqPJMIpiT3ecgDmT1A0ftyoQFNlII2yRex1mrRK2NShk
+	 g/aSCX82CaO+K/BVXLIYHLk52UuJrANXaUbJkfIX1u8Gz/vPc8OlyF6hYORurCeVMKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/s6EWLD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9963E606A31A;
-	Sun, 20 Dec 2026 16:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0C0606A31A;
+	Sun, 20 Dec 2026 16:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/s6EWLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74CE1F000D9;
-	Sun, 20 Dec 2026 16:42:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784974;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y/s6EWLDKeMma+CcQEbMhgq5vBxP4UF1GGKP+tPT3aaB9AwpnLqq4mFpepCWJW1rn
-	 WTV3MRUjlx0BWUsmAMQWKAjtwxgcT2lORW+UeNasQeYTuOdA+6FdBZmGCD032hGUgu
-	 b2ubMFy8eI7998/zwmHc4fgoSn871ylCGHUVn0JXIG2sRn/cORVLI5Jon2agXd91E2
-	 LGmF3OrL/vf9hTbe2kkTLDUBagr8Q53hHBYCGq5LzMq5YaM4oSvMTLcV3f+R6ahMVH
-	 95UWGfequpSSwM4RTauUWgsUB9/TY/E5KShbUM2qQjekLqyEjZjqI3AyvIbKBDR6rs
-	 GVuHXmEnkqCxg==
-Date: Sun, 20 Dec 2026 08:42:53 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-Cc: <davem@davemloft.net>, <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
- <linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
- <edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
- <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: Re: [PATCH net-next v12 00/12] r8152: refactor and extend
- RTL8157/8159 support
-Message-ID: <20261220084253.259027ec@kernel.org>
-In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
-References: <20261218053749.45769-1-nic_swsd@realtek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797785457;
+	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
+	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
+	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
+	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
+	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
+	 C0Scz19befNrg==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id ECEBB48FCA; Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797785457;
+	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
+	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
+	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
+	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
+	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
+	 C0Scz19befNrg==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 1B64B48E25;
+	Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
+Message-ID: <f2b15206-3e24-4337-bb96-09cc40676078@birger-koblitz.de>
+Date: Sun, 20 Dec 2026 17:50:44 +0100
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,19 +73,50 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v8 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, Benjamin Larsson <benjamin.larsson@genexis.eu>
+References: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+ <20261220082831.57b7f2f8@kernel.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <20261220082831.57b7f2f8@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 13:37:37 +0800 Chih Kai Hsu wrote:
-> RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
-> and PHY access sequences from RTL8156. This series first fixes the
-> up/down, unload, change_mtu and flow control settings that these chips
-> shared with RTL8156 but need to be different, then separates the shared
-> callbacks by chip generation and adds the missing RTL8157/RTL8159
-> functionality: TGPHY register access via phy_read/phy_write pointers in
-> struct rtl_ops, and UPS support via r8157_ups_en().
+Hi Jakub,
 
-Sorry but this series didn't make it to the tree in time for the 7.5
-pull request. Please resend in 3 weeks (after net-next reopens).
--- 
-pw-bot: defer
+thanks for looking into this in person!
+
+On 20/12/2026 5:28 pm, Jakub Kicinski wrote:
+> On Thu, 17 Dec 2026 13:51:55 +0100 Birger Koblitz wrote:
+>> The AX88179A-Chip family supports reception of the FCS
+>> at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
+>> flag in the USB-adapters RX-controls. For AX88279-based adapters,
+>> the flag has already been always set in order to receive
+>> complete frames, however, the FCS is not necessarily usable, as it
+>> is only part of the transferred up-to 8-byte padding area, and for
+>> some frame-lengths only 2 of the 4 bytes of the FCS are transferred
+>> to the host.
+> 
+> Looking quickly (trying to wrap up net-next PR for 7.5) - small races
+> remain and the spinlock type/consistency is new?
+Indeed, in theory, this would be it. But...
+
+> > Earlier bot raised using ndo_set_rx_mode_async, maybe that'd be a
+> worthwhile refactor avoiding all these locking problems completely?
+> 
+Yes, that is probably the much smarter solution, but I followed the AI 
+into this rabbit hole here. I believed it was suggesting this, until it 
+didn't anymore.. I will refactor it this way and resubmit for the next 
+round.
+
+> Either way, not enough confidence to make 7.5, sorry
+Me neither ;-)
+
+Birger
