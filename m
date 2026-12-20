@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782353;
-	b=fGfcKD+L5DnWAImQSCI4LfBLhU+Y1DwStPtgnVerJZLSIeWjpzqytnbKqb0KWBr2VbTV
-	 8TSvCPjGbROqI46oa/joIyc9wMVLe/YbZrn63QgvDobMU5BkwbEKtYNzyU6RxYsdSuu5m
-	 3r4a8UAhmttaAwpZF1HEVs7tClhP7Ae+nGMSsEAU0ggS3rfW/PAAGqPzVj0Fz//BhZEVC
-	 xzAU5509eidq9Om5tfGW6hrPv78YOz2jFRhCE2Ff/3XD3hgilVg6FqX1rs+pcEzS9zUs4
-	 gHVD02OznbQByeWZJxgsRvRVBhDfv6cHfPWo4xqb3CnUTUfDfZJR8mimB3irNDSs80Q==
+	t=1797782762;
+	b=pxN3qH54HS6EFwJhYq8TN9eaZnN/u7BWoysyUTtDPrUegsprzC4fZprkPeIHD9LaBgUE
+	 5bUZpEZLDoPdJCNaX4ZaHNyr9AJVzLgqOVupGBFLJVTA3GKZ8JbWgqhmJ88LVA37yGcRg
+	 XpdhjlQZ50W0BiHq1ugPQQc9Fzv+Rpo0o5TqUNiYnKD/PCNWtuTeQMarUNJNSItmV/Xq5
+	 1KXqK0/ScccOqZkSBxkHzPUvMT6h+FghiDFK/XM3HoVWDalBdblqRjW+MsoE/wwtb4o8p
+	 4bs/kQJYztZdkeov67CdTEpvxKrdAa3pYirh2wx5DWsCMaczf8RzDtnkiBA+hIVNtLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782762;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lqpeivwIF//um4AUluyxDKFLqpquSjP4FlmyzvatEfY=;
-	b=DS90pKgieseNvHp5I5Beac5ZKg1o4kKqXC/hDlkPh9RTIQhVDdPX09M3uhE+p3OsKbCG
-	 p5TKQvBWJgzHmSnelzj5sLJlAbCYCmcwYgATgfI8cYk07m42VGyoIXzAyi9DUFsWi2lDN
-	 7SaRhbYSTeTYcuJEGZB8QjrwHfRtZ/6gsZI6Vh1pHGWPM6swDCHTXuyXAdsitA1UzptGJ
-	 tVrccPzaAH/+5gcMqXdPy7IR3prIxslT259IZGB7pIOpJ3fDP8zsfH5QvDS//MKB1Z1gD
-	 AVsMZffEt35D9uMRptbkUjkzKLQe7NXW3ws8Sh3P4/C3B2wyKpgBIWG1XSsJELoBlmQ==
+	bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+	b=e6NJocfxkUf/fUomNRPXXE0Sid1LnVdjsE5XJpZpI/qU13YMWTRmO00I253+w7LpD44q
+	 WGZy+t7sRUhZnw66QQYhDdrlDWUMxfBRXW4ObBhErYduKSn5xdBNjv7NdPQZ+gQrQcKWP
+	 IbK82ZjxN+LeAQKMQYlRarrI0gi9LZS4u0RXXvn/ZLBKBpr3C83TFR7zJzab2vHZZdT/H
+	 qM6R2tf+rmzf6RPrTe0vp0dufDCYkb2DTV0Ef8EnD16p05kWHbbh40ErIsr6PRHpoOCFB
+	 K+UDCxDxd7TaqfyioyFIhaQv2HJhP6xN8JUQY/j7h4tx/PPy9cMIiMJIsdTaVmSSwYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pAiocgXE;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="phP3/4iC";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9662F606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 15:59:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9662F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5184F606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 16:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5184F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pAiocgXE
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94b0361b7cfso355181685a.3
-        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 07:59:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phP3/4iC
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so4890055e9.0
+        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 08:06:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797782351; x=1798387151; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lqpeivwIF//um4AUluyxDKFLqpquSjP4FlmyzvatEfY=;
-        b=pAiocgXEfDwp3DW++m+zMgX0Isy6NX3oEytRyvHwvK8kBvSUrGwe5Vp6164q8bVVyw
-         oxmy8tQtG1u0h9e74LgwgXqms5QETW467ORtb0vsM4LsKS0KEhCaQeT1yhDHP2pacVj5
-         Nc5DvumfUWQ71ionSeCNXVkwT2CJRdbaahU7yFHrh0wGGUIFv9jocMm6l1PHCr/PrQpg
-         k18LzOo5WyQ5Z7Jy2gBmWu3V9eOvdZ5bp/ZT8zgbEIGC6c/vCmh0qj6NuwmEPZX4s8C/
-         4l/RRLQd+bIeSRC10l9W9OoyLgAjSs43WDFhSQXDP86fFGyeHcgH6s+I9gBfXStpMdaH
-         pTrQ==
+        d=gmail.com; s=20260707; t=1797782761; x=1798387561; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=phP3/4iC9UYsbUMdCN62c88ZeeqG2303fFsU3HcIbwFxFFlgmRN4tfyR55cgWGzE+w
+         EUmYEhXQTaNmP4UhOMZtn3BRZwXCPw2qwkveVMIq0goaPYMDAg1By9bTvha4EtPhUTaw
+         Pm4n3GJdt7qTBsCijKSDwpKKjvuvzYTAEcwa/N+D+reWUUeim3AS0ioJpTw0+krGmwJJ
+         24spHgSidh1g0fYn0F9FQhzG8qiTPyoeHalW0LGZFle3YFPyVGB5RYeFnLX63yn9AOAg
+         KLharW0WSthbrnYB9YDcO1UH/jP3WfMaUbZ0vzJGu8TLsz/7NPdU+/cAVuM5tnIfypsP
+         xsuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782351; x=1798387151;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lqpeivwIF//um4AUluyxDKFLqpquSjP4FlmyzvatEfY=;
-        b=ySLKYs3adJSY+Oc/RaTMvhFLDByrO37uPAHyB8c+a17WWSXViQHauHAfK8Zh2Mr16h
-         k3Cj/+E9Z8VINMwJXPu3s8TxKh+5PLA2zRs6rKVGJtSIFP3kLo9L9RsFDSnE8V71dSwv
-         bV9X0XwPHmSOf0jOVV4BURNJpn4xLd5lLH1/3vOPwDyNtxjgGU7tMNug7jPPFezgOl2Q
-         z605p4A2WCM+4+A3aIq2E/YppALdMA7ybDydyOmx3rM0qk/0XBxuhc6KD9OFf478+ezv
-         ZdU5eIn5cdAQREhEVn6K+Dx6c6qAOP/dZrkOC7hzK8lBfPZDcx3ibCRTB/HTUWP+YVns
-         YYFg==
-X-Gm-Message-State: AB4q+uG4LmVoCcPQ5eRkr06nB6NBqVMqEQrRW16ySgD7EPTyjgJ6QLTN
-	XBuJWjYZGMnyaKTfTDZyieCsnKKrZlJnDX5FoohVMI5xxfTNAL49iVK/co0eByS5KbM=
-X-Gm-Gg: AZFdTZfJ70YUkH7xpuzrROX8+o1he8kht8Tbj62DbJd9VA4jqhznWHilaKihaoRpc/o
-	7X+/lxgZIC0DFHHOFi2icZ9rdHCeTgC2mshvrQkNx4nsNNXJ23jQS5VK3WuoN2BvfagChADoDVh
-	+0nBLWTCK1S27Mks7CBWNUguB0wNO6bAWtncyENHzdYaMB3kLBde/c3wynfrk8SiJr5cHSknlE3
-	BkC/PaYTsfTXhj0pB7sV4VeTxhNDCyb5UZB4fOzQ5RWmabyIVUrY82yNDQHEzD3rDEx+B+/dEuX
-	F+IaoU63ZvXLRXPgGN67RQhkVDKPDUoT+K/eu3o6WshICOd3hk5qv5ZiKwgywaK76emx31JIe8r
-	XO0PFvCmNcKVVzLjbrijq9Xg3UGK0By0Lhqj76GWQ7OOSraBNw0rEn+URyz3YvnYHuji/xgTLPy
-	gXw/TsePYBsnuBhcWbX5HORWkCcfD39tMubVZeCzRM9Jaypzj7poFkaKh2nSKJdys8zrX7wbMx9
-	ouRA5omMbA8dWEk/3VKFLJKj8uIhmq1Vd1DfT2L6rVkT/gni2noDgQw4VMf/jQfUvtKMw2SJ0lR
-	1cbPliL0K5KH4c2Fr9JytJDXAVVaC33P/GZBQMa0MLhnptdF/ufjdHddka8io5hJkxl5tfK0Gfe
-	85SUxJM2Axg==
-X-Received: by 2002:a05:620a:5391:20b0:94c:9152:66c2 with SMTP id af79cd13be357-951de76c26cmr580208785a.57.1797782351322;
-        Sun, 20 Dec 2026 07:59:11 -0800 (PST)
-Received: from [127.0.1.1] ([2600:4040:5e20:f100:fdcc:ae49:a074:6f72])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm361478985a.24.2026.12.20.07.59.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 07:59:10 -0800 (PST)
-From: "Adam W. Willis" <return.of.octobot@gmail.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: linux-usb@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	konradybcio@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2] usb: dwc3: gadget: Don't let error recovery race with suspend
-Date: Sun, 20 Dec 2026 10:59:04 -0500
-Message-ID: <20261220155904.546259-1-return.of.octobot@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayXH88Zg_cQZXG-z@vbox>
-References: <20261214004703.2160692-1-return.of.octobot@gmail.com> <sashiko-outbox-267555@kernel.org> <20261214012104.2171729-1-return.of.octobot@gmail.com> <ayXH88Zg_cQZXG-z@vbox>
+        d=1e100.net; s=20260707; t=1797782761; x=1798387561;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=0IXaUTBte7pY9mOkzP1lxWmBFjLmadmmq2/OHawYbQosOwtuu+XJdKqpdiYU6IQq8Z
+         n3RPvX1W2+4AKcNjxg25VdYK30spLSAPPbZ0GgT6hf93CWiE5IfRQG3M0edFM67oiIpD
+         rml0D/qoR5BGct2ZsaaaMsqdLT5/GusZaGT6brSMDIV1qo0PruJy6dYBxRkMVoToMFFL
+         2RA0ODyrbknzLemq8RA7mreGKtRg7w5UTobMulh70VyYlDsVQJJUyN1aYrluD8lQ8GW9
+         yG6Ke+/3bCXrHB4ppDCf0tzWOL8M2j0zF0O8+wZNe0H9OGD3YnbhPX5GqFkpKHV1N2N3
+         zjDA==
+X-Forwarded-Encrypted: i=1; AL+hErE2381iRqxevYD59gsKPlWZxvkvTyth7+YpcQj4GyTgU9g+nAlQKeWIE4WhQuLXhQAZK+Ll2HsUflw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPltiBpeHkJFPn5nxKRZu+PVDrUyfNtk3GiqSam8KrnfInIFw4
+	S+38HwY2CBPaU+9AH9F/Rgh67tlgnMMVpc0APWKtYShu7zPJ+i7CD4Ja
+X-Gm-Gg: AZFdTZf/6Zkn2OrMmj4mEmA/Va2BJn3Tp+ZLIkMYJAf/GliiY4TIJnbIzxXqTv3HQ32
+	Xg2gW7qJp1B8Ikf5WEXWjV4Hj5uEBNTX72irIVfxyul8nNvlMZHfGDXVOFcVcy6VwRke4i+biyj
+	48K1L0N9+QAAtFgyE0377jh/i87YfQIDV8QcdokgA0BFck4w6hVsyjss9/mmqVdCEcvUARk2n6x
+	T+EdpdG+PiiBoPVZvG6DZhA9wRJdk8CbmweFykCFU6Ps52Wy4lXKrBefY944nf/pSYDh6wpNzFY
+	s8SV8/DspNgzmv6xxjdp8zur7l092p1uAydqSJVLA4XnWDTXqKXT8S+6+R/ERchMH8FbPKymuLQ
+	7qrxPMRELOVg2WOkfe1C2nJTtcaffxOgPIotbez3Yjw11FLJZkjEhoEWkLc8/CuWVi3PKpt0B5O
+	ttTj97nwm5HdHlvUO9fQVpGJtfxt2KVsItQCoG+a8Y47EEGQRJfYggH998elxRlF3UXyunXkxL1
+	svBYHO6v8TQXrh4U0hPdU4CC03nXMzEmmFufL3ceb4w+j+3h/UrFQy8BHc2uJWE80zcI0vPbUXE
+	OVwnUXmzB3kH1f074Y//9pTo0Y4CR+9DIHyApPfnkSR1CTt6Kbq+pHmI5a3Qm6VBWIWVzizN3u6
+	Hl8sIki+KO+Lls6ztsylfpqaR4EvUtBcs3a8=
+X-Received: by 2002:adf:e007:0:20b0:4ef:88e1:cea2 with SMTP id ffacd0b85a97d-4ef88e1cf96mr3491307f8f.2.1797782760441;
+        Sun, 20 Dec 2026 08:06:00 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd03dasm10251208f8f.55.2026.12.20.08.05.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:05:59 -0800 (PST)
+Message-ID: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+Date: Sun, 20 Dec 2026 18:05:56 +0200
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -99,48 +93,85 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 01:04:47AM +0000, Thinh Nguyen wrote:
-> Please hold off on v3. I think the whole recovery flow needs rework
-> rather than more locking. Could you give the diff below a try with your
-> setup on top of Greg's usb-testing?
+Hi Aditya,
 
-Tested, with one caveat: the phone can't boot usb-testing, so I ported the
-diff to its 6.12.122 kernel (with Google's out-of-tree dwc3-google glue) in
-place of my patch. Two hunks needed their context adjusted; the changed
-lines are yours.
+I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+board file on top of camano.dtsi (not posted yet) and your clk v2,
+pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+series, on next-20261210.
 
-Same test as before: USB data toggled off and on through the role switch,
-with adb traffic both ways and CPU load. 75 cycles, 10 of which hit the End
-Transfer timeout. No reset, and the gadget enumerated normally after every
-one of them. All ten look like this:
+It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+after 30 s resumes cleanly. I did not test perf, QCE or ICE.
 
-  [ 7179.883237] dwc3-google a200000.usb3: _dwc3_google_set_role none
-  [ 7179.885496] dwc3 a210000.dwc3: end transfer failed: -110
-  [ 7179.888649] dwc3 a210000.dwc3: end transfer failed: -110
-  [ 7183.241460] dwc3 a210000.dwc3: Unable to recover the controller
-  [ 7183.288930] google_usb_phy a1ba000.usb_phy: Google PHY teardown
-  [ 7183.289740] dwc3-google a200000.usb3: Disabling USB top power
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-So the controller stays powered until the work is done, and a failed
-recovery no longer leaves the gadget dead. That covers both failures I
-reported.
+Two things I ran into on this phone. Neither is a bug on the OnePlus:
 
-Two observations:
+1. Node labels. The Motorola bootloader applies a Gunyah device tree
+   overlay at boot that targets the labels "firmware" and "arch_timer",
+   and it refuses to start the kernel if they are missing. camano.dtsi
+   has both nodes without a label. Could you add them?
 
-- The work ran in all ten cases, so on this path the timeout is raised
-  outside the window where stopping is set. Each one still spends about
-  3.35 s polling DSTS.DEVCTRLHLT with the host gone before it gives up.
+	firmware: firmware {
+	arch_timer: timer {
 
-- The phone's screen was off this time, so it also entered system suspend
-  in many of the data-off windows, once 2.8 s after a timeout while the
-  recovery was still running. No problems there. It is also why the run
-  ended at 75 of the planned 150 cycles: my test loop stalls while the
-  phone is suspended, and the host side gave up waiting.
+   The overlay also expects the SCM node to be named "qcom_scm"; I keep
+   that part in my board file.
 
-I can rerun this or test a follow-up if that helps.
+2. Reserved memory. The stock Motorola memory map differs from
+   camano.dtsi in three places:
+     - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+     - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+     - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+       camano.dtsi
+   I override adsp_mem from the board file and that works, so nothing
+   needs to change for me. I mention it because these three look like
+   vendor choices rather than SoC properties.
 
-Thanks,
-Adam
-
+The test setup and this report were prepared with the help of an AI
+coding assistant (Claude); the results are from the device.
