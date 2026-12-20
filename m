@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784112;
-	b=W76zdGC4NBkWh/EeS+phUyxiqTSzO9p1oPGc79u+6C+1Qok+DWr1ZLXG+/oayD5Q3KqZ
-	 udNYNCJRKWbgTduTtSZqFFzjfEupK7XlCPS4RyGWU+GMHLaSTpryPJVeDjDOytK78ukPq
-	 Bmq7bHUDp8S8lcBqnc3+QWPXKvx5YwY7Ta+ViEuEwNg9o6a+eznzx8lhncVn3KOwGSNhJ
-	 RjCrKZBzsG9D460l6c3QgfFdoHRghNAB4VgBHEYNJxxeQ1MmWKgs+VsIuod0YDfdi4TzR
-	 +bkwP9MLShWI/e4gVoNqGqT+3nzff2rnHCYyKTW3Wv3DontBqtKQ+ZY1/nCaVP+3G+w==
+	t=1797784974;
+	b=v+bq3/2Qh7o+9Kt6J+n7ODKXzxMfpegsZMsopTES102UcYDLXG0trnSVmVPVm0V52pHq
+	 IJRPA+R8j3drqeaT71DtIcYmAzFF2Ns8SvRg/3jG2fBSZK6SSlrT+UTCQrHPVsiAaj7xl
+	 3UPnn1wn8dL1GaVcI5IZNkkHbwahwTuokJNwuFoyOOBpkOCil95uIV+QwnLrPzYUqGhsQ
+	 16Qwpy0c/r6eClceTIH7Ic08SL036Cy4jTNY+7BT9JYHsHXd9sIrAc1Zne5htAV94tsMc
+	 kdYa+oyAqrfswveojHzMuaV5yDUPL/CpOKxlI3+h4pxYq+0NnJFJhm/Nn95RH1VXVrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784974;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i3T6n4h5rOOZJHRvuIdAEFkEKuH6+wHK3iFAA6tXPMU=;
-	b=AJL9Q9OINbHWZ5wqdhLyY7z/6Nn6qwXKoSxMeqMHZBwRh0K2INcmiG+2rQQyu0n6NpXU
-	 rvEDjpO6JH7Jsr2OppE9xocsBATLp+QZ0yhKXXEikWKf84pBGmcjti7Zl8ueSGZYLOjsr
-	 JumSOSihXLpcbrQU2v3pjFc8etL883QJMSNGo/OLVJraAjAXhiQt+L0QztHM405mBbiAa
-	 WgkLycetIrdP/CK8A6QIIs7DaD7ksaWiVZadwkVIIaeYmoG8xkdnGTYm7oyL/6LN5d9SR
-	 vcbA3ilGtMUVjv+CbfWU/TvDpbmKz0feQDoJAaZzvWX3JJi1CTNrtyUnfhXNZwVqiiA==
+	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
+	b=O72kiRhXmmMPO+mkNYzZ4FYy8H4+M7L/IIZeknYl48O84ArfntkNGpmSD+Udt6dBeUtZ
+	 wQ0HXDJPHLq/pa+B96r1UhftXC/YL0ZCu/ThKx5rMDxsO1vEM8D4GrEpzciQteUGgZi+O
+	 W/g1J2L0XJSQ0epGOaOomeQTu91Rhu4EXrRE6kpPNgrY4OlEx62kGuonN89iqJpNlP3Go
+	 /l1eqJY5YmJjSuPdW0iW/efWtebdzz43PFKlh9YBnZ+c49Jk3NRZgv2MaDx3RG53jwT87
+	 txqj2eFKxUQXsDBevNxp9hfp7YaveNvB2g6fXfiVvue7CvaWp4tyysBdfCagUPAsNdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDzcP9Wt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/s6EWLD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7338A606A31A;
-	Sun, 20 Dec 2026 16:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9963E606A31A;
+	Sun, 20 Dec 2026 16:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDzcP9Wt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC20B1F000D9;
-	Sun, 20 Dec 2026 16:28:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/s6EWLD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74CE1F000D9;
+	Sun, 20 Dec 2026 16:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784112;
-	bh=i3T6n4h5rOOZJHRvuIdAEFkEKuH6+wHK3iFAA6tXPMU=;
+	s=k20260515; t=1797784974;
+	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BDzcP9WtoRsC2jbuy09ZOQlNTwDdvdrzY/bKp9TS0feMO9e1e4GRP6FZXiydj0FAX
-	 9VFw4eySBsj1LwoWLwWraLd1zkw1MdFBzv+07FN+2jtS9v57R0crqjs7UzjRF8XntC
-	 ujmDhQI+G0vSbhdB0AhzC81Rj8Ssna56Qclt4fkAW6lbXG8CMaQXQ1H0QHyXzC4VvM
-	 T9CNGotDv+5v7K2zswfzQdwLY3ObBw1HJ97QihfYeFMJ1p01wNe7u7RS6MFsDd4EVr
-	 yR2BtBJ3PtUEfv0b045SKQqF2kn7iFR7W2scdfjXPfNdBtH1Te+YjMwTeQC/7M4diM
-	 aFWqSXt4AOUPA==
-Date: Sun, 20 Dec 2026 08:28:31 -0800
+	b=Y/s6EWLDKeMma+CcQEbMhgq5vBxP4UF1GGKP+tPT3aaB9AwpnLqq4mFpepCWJW1rn
+	 WTV3MRUjlx0BWUsmAMQWKAjtwxgcT2lORW+UeNasQeYTuOdA+6FdBZmGCD032hGUgu
+	 b2ubMFy8eI7998/zwmHc4fgoSn871ylCGHUVn0JXIG2sRn/cORVLI5Jon2agXd91E2
+	 LGmF3OrL/vf9hTbe2kkTLDUBagr8Q53hHBYCGq5LzMq5YaM4oSvMTLcV3f+R6ahMVH
+	 95UWGfequpSSwM4RTauUWgsUB9/TY/E5KShbUM2qQjekLqyEjZjqI3AyvIbKBDR6rs
+	 GVuHXmEnkqCxg==
+Date: Sun, 20 Dec 2026 08:42:53 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Birger Koblitz <mail@birger-koblitz.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- Benjamin Larsson <benjamin.larsson@genexis.eu>
-Subject: Re: [PATCH net-next v8 0/2] net: usb: ax88179: Support
- NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
-Message-ID: <20261220082831.57b7f2f8@kernel.org>
-In-Reply-To: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
-References: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
+To: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+Cc: <davem@davemloft.net>, <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
+ <linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
+ <edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
+ <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
+Subject: Re: [PATCH net-next v12 00/12] r8152: refactor and extend
+ RTL8157/8159 support
+Message-ID: <20261220084253.259027ec@kernel.org>
+In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
+References: <20261218053749.45769-1-nic_swsd@realtek.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -64,22 +64,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 17 Dec 2026 13:51:55 +0100 Birger Koblitz wrote:
-> The AX88179A-Chip family supports reception of the FCS
-> at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
-> flag in the USB-adapters RX-controls. For AX88279-based adapters,
-> the flag has already been always set in order to receive
-> complete frames, however, the FCS is not necessarily usable, as it
-> is only part of the transferred up-to 8-byte padding area, and for
-> some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-> to the host.
+On Fri, 18 Dec 2026 13:37:37 +0800 Chih Kai Hsu wrote:
+> RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
+> and PHY access sequences from RTL8156. This series first fixes the
+> up/down, unload, change_mtu and flow control settings that these chips
+> shared with RTL8156 but need to be different, then separates the shared
+> callbacks by chip generation and adds the missing RTL8157/RTL8159
+> functionality: TGPHY register access via phy_read/phy_write pointers in
+> struct rtl_ops, and UPS support via r8157_ups_en().
 
-Looking quickly (trying to wrap up net-next PR for 7.5) - small races
-remain and the spinlock type/consistency is new?
-
-Earlier bot raised using ndo_set_rx_mode_async, maybe that'd be a
-worthwhile refactor avoiding all these locking problems completely?
-
-Either way, not enough confidence to make 7.5, sorry
+Sorry but this series didn't make it to the tree in time for the 7.5
+pull request. Please resend in 3 weeks (after net-next reopens).
 -- 
-pw-bot: cr
+pw-bot: defer
