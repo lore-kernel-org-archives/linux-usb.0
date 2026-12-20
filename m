@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797788171;
-	b=M3m/gTTIU4qNV/s9yGtKUXToYrIMm0IcncUY34mOlE6F4N0e1xdYUq8iKXq7KeNEoIed
-	 JFv7IM7U5Z9elkEJTwYXC77xq+wJ1fQI1Z28PjnYVK4ehGi0x5bC1oYW/1Xf2pQ8EK1Lb
-	 kiTZCOdYW5TscGpcqhm2lxy7ov0eUnv8+Tt8MM42/3GdYWduhY83AwPG2jfQAcKrqldNJ
-	 AT4v3Tkz6Kd6wjpxAzBWu7bsjjpmI+JOr8OURAOomdTGhH3QcYilX0L1ZFA5BAvJ7fIg/
-	 qZGhRUqdVuJgjR3xfXokGXMIlFCehE5biAGNUZIBqKHFtUeR3A/0/XK8yDgk37yAFAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788171;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=;
-	b=yKgP6Y/o7b9go4HjxD21972kMsMedbzruxrdBeBqNsSoQIqTVVDMmF/InEV95KoT7iFX
-	 VVvwGc3ferTIXo6tzdPd127AUQpXKbWd7EWoxOPsryRkbKsmFWKx5uyGbsQArRK9d1n85
-	 L4rYzAkV77FK+kkAByt+vMtrHZjWSceJqCPtNZkQNDeeIz5Npmb63maNVtk2GmGltA6zS
-	 /MfYWjMVwFr5Q12XkYUqXGSZItQVm2SSMODng+R1oOXzTozTHn19JftPImj6Wmpkyr8my
-	 jyGGt5f5ZIRVTv8bQ8G+V2anot4qdmIX9HLDec61rPJrxtTIc3A7W9h8uRzkN2RINXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797791812;
+	b=RG+U285Bsr/I7Oc9YMNm8hyhkQJGQ5fLi6WRRuPtm6Tn4KpWvrjoBj/WTDMnIjJKPDbI
+	 HOueV2Si5b0KQYnxR77lSuRRsWFVR1EZN1jbZVl1yPJulWlhVXxwj+ob56C7c/5M7ZUYC
+	 Q7NIgsrkurNxv0ClYswwkCZh70AAUdrBJFFdDqprwkD5irAXlV77ONsBkLMkzYVIbczDe
+	 3dtin6appqlwIJXnZAOM4+w/OyeCM2inkzJAT5qQag7w8bUTyh6T7J7x8Hv6IP/Ge6D8w
+	 bLCTatAYXDlxawieS4mJCSmDupbDzbpPkIGnofO343BdxbeKLgPw23d2sL6ggKpg+Ig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=h4UezYVmagTyl62Sp+mdQfDKQAlRbJG5mt3VnZls13Y=;
+	b=Eu0P6iTdGy7qhOTCNijO9k2wBGabBCay4qUrsh9G0RxZ5BZ1xEkYT16tfpJwK5MvV7jX
+	 QwougFmB1fCE6Rbzlr8aZZr3bN89M6OzsyjyfrexS6d9Z1yBs1hOVwzBcC2SflyYSF2tV
+	 j7uy+K0EtM2R/rD1GjvYoEUpRczlN4Nvod++yHsbMIQ+rwFLj9duZ5qJDn+sZx8z3L2v6
+	 l51vPWR9tAkZ6WtTUKgaxMOQMj8QehTR+W7qNXgPhhzBRtj69WyE8pvc0JZ7ruI4Co9CB
+	 I+Z+fmFR+OMW2aY6QVOef+lPhcKInzSYx/NoY5RiXOz8rUgnLbmePEEireiuD98BUkA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkD7+gow;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D8606A31A;
-	Sun, 20 Dec 2026 17:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF897606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 18:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF897606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
-ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
-	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
-	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
-Date: Sun, 20 Dec 2026 17:34:06 +0000
-From: Aditya Choudhury <mail@inferno0230.in>
-To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
- Camano and the OnePlus Nord CE 4
-Message-ID: <aygRjl37-fwrckck@inferno0230.in>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkD7+gow
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so30528605e9.3
+        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 10:36:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797791810; x=1798396610; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=h4UezYVmagTyl62Sp+mdQfDKQAlRbJG5mt3VnZls13Y=;
+        b=KkD7+gow/vKzgF5euasjAaDkpPxYhpVlSVBVMI8P8mTwZj7Gd7Jo4oJCeYJe4FSr+6
+         GZNHxRWaFRgszIU7sQ4xssTQogAw7IhCrdNlsuSS5vrV3twNV/cuBi3a8f8EOGop4rfA
+         YgzhItt80ZJH+4DelZqG2AhO2Gor77YIL7zrV+mc0gUphWP5J2AzXUOc0xCSXrKQdgD7
+         RFJzI6IOhaSX2BNzOmlKnHK+9GcDzzLJFI0UlLGwDkU+adVmOavn8ZYBqblmfX1IU665
+         0d+W/cMAwT3hDa53WMWhDFsNR2aWlnSUIZTgIzuRWV9p1wBXIZTLB+QNancCzswSCNV0
+         Egag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797791810; x=1798396610;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h4UezYVmagTyl62Sp+mdQfDKQAlRbJG5mt3VnZls13Y=;
+        b=d+3VHH/5hhInuv5QbxWCp5MYum/8YibD4JVVn06Cwq2w5bE+qBhPENJPBLl/uQilFC
+         7c15IP/N07Oir4CDK+kQJL0TufXiiW0uVQPozUmfuuNf3gRzVgNNVCJ0m+Mn5EvjEVgH
+         3gc1X52iOlMittJK7/Ulk4Uqhq0uF+EfWve7XZwBfTVcw3TGwUBbdmUJEex+BAUvy9M/
+         dg8uZLG1FhRSmZPnX1OFE6c6xlLPR4AKv6MVZeTcLd3/jE6dhIfm9Yq2/oCYVIBtS/ir
+         5Jl5N1VAMFbZC6qfi9VBlTnH9msCGAfX7YUC3itPG4o2oOHtNp0UT32EXxwYuKaXFYkO
+         4+6A==
+X-Forwarded-Encrypted: i=1; AL+hErG79la6QRJ0oGkKvw5/LihN6G5NGE5G3Fl0W4sS18uPiCYU5hvX1CYJAy32MwqHNuB3FRKkq19jKpI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZpn4YE6Mluvzujls9XxLGUzauR7zTH+W8ayaqGvLmkWxhPTaY
+	ATSLH8GjrCv1XMbniypI7FXibKgwhWAjP1iueILXybX8yyCh0jSJQOTU
+X-Gm-Gg: AZFdTZelJO0x86YgTQiMlZnYWKwReiNwVDiqQnne8IE5S75Ivpzi9C6YpfllRBCIfce
+	DRY847Dt7lAPD/wsTr0+fZSFqODTpkeHUzoxKrT3sQ4lWtSEP0vrU9xRBnM9xBsTj0ZzQ0FpxWy
+	EzVREqKCmTMm0mXyqCFhCco5SE6Bam1saO6LrXNUNUueF22TGEi1BQd6WGABUIRhxN7TzkXNC4Z
+	0MgSoX17wHIIqqmVuCLzloC52gMbUuClxbLFwHSmUD9a7IBVU78lTYpT1QNefKa2NWF6SeLzFYU
+	7l8mjJ1vl60rfrFSVJIQLLJ5NUuyzmyRiM4EnlFxTZXkkT4qvxU+RVxYsEzNb1r2lyMU7zM2mGk
+	C7Ug3rjZ5RpMJ+nU/hXOIZPfGE2Bpm0HdXI63It0eKPk0v1aisKKRTnh0pf1wRlnplasPtKbqPg
+	UDH2z8kO3pqWtdKSUIpSmnq5c1CqYGh5okkiFaBLBiuM/X/uZ1NxrYTxD3ma193ClUd8fEellzj
+	+U388c5n6buCy2RfURpJunZ+fQXemeMZzeEeir/rwIKQ34HN3hfupicQOZkN8Swo8o9BtRIM7qG
+	wjKFVttJnwezMseM3qqYN/5RvjdyFCzcDglhfovkvdGZhROHIlGVBeNF7jb46CY=
+X-Received: by 2002:a05:600c:6216:b0:4bd:9759:e0d with SMTP id 5b1f17b1804b1-4bdb254e0cemr83487885e9.16.1797791810146;
+        Sun, 20 Dec 2026 10:36:50 -0800 (PST)
+Received: from foxbook (bfi180.neoplus.adsl.tpnet.pl. [83.28.46.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cce828sm12625188f8f.45.2026.12.20.10.36.49
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Sun, 20 Dec 2026 10:36:49 -0800 (PST)
+Date: Sun, 20 Dec 2026 19:36:53 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Hee-Suk Kim <hskim@dilluti0n.com>, Augusto Caringi
+ <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
+ gregkh@linuxfoundation.org, philipp.plocke@delta4.net
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261220193653.54ee1ecd.michal.pecio@gmail.com>
+In-Reply-To: <70684c8a-f671-4088-b92f-cdaf54cf1468@kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+	<20261211194613.1558106-1-acaringi@redhat.com>
+	<e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+	<87mrq0orkr.fsf@dilluti0n.com>
+	<70684c8a-f671-4088-b92f-cdaf54cf1468@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,79 +104,39 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
-> Hi Aditya,
+On Sun, 20 Dec 2026 11:15:55 -0600, Mario Limonciello wrote:
+> I guess based on this finding really what we need when we take this
+> back is these 4 things:
 > 
-> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
-> board file on top of camano.dtsi (not posted yet) and your clk v2,
-> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
-> series, on next-20261210.
-> 
-> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
-> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
-> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
-> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
-> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
-> 
-> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-> 
-> Two things I ran into on this phone. Neither is a bug on the OnePlus:
-> 
-> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
->    overlay at boot that targets the labels "firmware" and "arch_timer",
->    and it refuses to start the kernel if they are missing. camano.dtsi
->    has both nodes without a label. Could you add them?
-> 
-> 	firmware: firmware {
-> 	arch_timer: timer {
-> 
-Nothing in camano.dtsi or the benz dts uses these labels, so I'd
-rather not add them to the SoC dtsi. You can add them from your board
-file instead, that's what qcs8550-ayntec-common.dtsi does for its
-bootloader:
+> 1. Bring back 555040535119
+> 2. Fold in my change to disable SMIs while negotiating.
+> 3. Some sort of change to adjust PCI behavior at shutdown (runtime PM 
+>    ref counting or S4 at S5 series)
+> 4. A ton of testing for all involved parties that reported
+>    regressions along this series and that the original patch helped.
 
-	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
-	arch_timer: timer { };
+Please don't forget 5 :)
 
->    The overlay also expects the SCM node to be named "qcom_scm"; I keep
->    that part in my board file.
-> 
-> 2. Reserved memory. The stock Motorola memory map differs from
->    camano.dtsi in three places:
->      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
->      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
->      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
->        camano.dtsi
->    I override adsp_mem from the board file and that works, so nothing
->    needs to change for me. I mention it because these three look like
->    vendor choices rather than SoC properties.
-> 
-I took these from the downstream sources OnePlus released [1], and made
-a few guesses along the way. I couldn't find a crow devicetree on CLO,
-and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
-made it public. That means I don't have anything to check these values
-against, and your Motorola values are just as valid as the OnePlus ones.
+Get somebody at AMD to investigate why setting OS Owned causes PROM21
+to exhibit the USB3 isochronous bug which plagues prior generations,
+but otherwise seems fixed in (at least some specimens of) PROM21: 
 
-rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
-allocates it at runtime. I used SM8550 as my reference for most of the
-bring-up, since kalama and crow share the same code downstream, and
-SM8550 gives rmtfs a fixed address instead, so I did the same.
+https://lore.kernel.org/linux-usb/815d1767-a111-4813-b01d-d0e662b3ca37@delta4.net/T/#me7fa0b2beede93085301cf9ac3b7064aa9aa7077
+https://lore.kernel.org/linux-usb/caba4f94-7995-4e11-898a-f282c76cda21@krc.cc/T/
 
-If someone from Qualcomm can share the right ADSP and camera values for
-Camano, I'll happily switch to those.
+Setting this bit clearly has some unintended side effects on internal
+operation of the HC, either by breaking things or undoing workarounds
+for known HW bugs previously applied by BIOS. It's very unclear how
+deep the rabbit hole goes and what else might break.
 
-[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
+We *do* know a workaround for the UVC problem which works on B350 and
+will likely work on PROM21 as well, but see above - it's crazy.
 
-> The test setup and this report were prepared with the help of an AI
-> coding assistant (Claude); the results are from the device.
+And it is happening on systems where no SMIs are requested through
+USBLEGCTLSTS, so clearing this register is unlikely to help.
 
-Best Regards,
-Aditya Choudhury
-
+Regards,
+Michal
