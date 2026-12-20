@@ -1,98 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795807;
-	b=HfdX94SVlxlXnHLCN7CQ2HhLdeO4d4JLUDaUGL0kwDwZcwGETjTfCUc/a5InXSGhAG5+
-	 sfRIOVJh05gReBTRpAJwu1QH702SLoUgQinaWSuAwKDQpULsZ3nE2zj2zorG+y6uxQTqG
-	 PIwV3CGxdsd2dAuPIhdg9hBja5zhq4IJmQaf8SwPUWgjvTLtIJJM+9mz1SpTxfAD0r23U
-	 9kfu6ZU+doNOw2JguCOdJJFX9ApUQHSfsNmorBxNv2lQkEfvAT2xI7taqjtEuo8YiWO76
-	 rXW8OD9HeC+VLBa6opIwV1VdAFJEzMErN4wVdb5ifjdLqJubzEMonp8oeJOK2gZHaWw==
+	t=1797805984;
+	b=kNuCi9S6pfhT4KezwPqkkj3famfl040qQ7thjtEHoE6Ym07YZ6wSy2jHh9vs7Xbgvydr
+	 RGEeo5JEbjTv1emK0ryFWzL+U4r7gnC7aRtNZbZjnFSfdb0SywQ03M1Y2ldVtJwTsff5o
+	 Rb+NIKybo2CX50M8NTdUOx6qoXwul5+blo5Y4f8Nae9JUbAaj5XEw51kUAdtI7ww5GQ81
+	 vqrAGZOxLXdv/NTGWhUpw/NYPmxKB8NuQkCz+56oN1WZsbQQatH3Dcw0dnPwbrrAV0UJr
+	 6PkeOqq3ol9a/J1NRUmZhh+gok3AvClXSk9h1SU3Sf0l5KLZC4R1Qu2QVevmveqfVpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
-	b=mB8R42/rK8rMosP58XTuhEpsRDM3/S0oNIdoc7ldQBv9Vpewjk82Wru8pXigzgxLg5BO
-	 iu5Ia+/hJmwIsMQwr67Ytb/DqDDIHzY69kUU5jUVUihffYcME6Zh50l0t6dCMcJsaDvEn
-	 zh4sr0Ht8kd+35B1lCdwLcHGqsUm9HlL+DcQKJ9pZyf8MtPShYFMePGX0/XQV8nxXrrm/
-	 94Qw8Cj8F7ISQrWiEOCvDzgNvwMgZ2cvATg7FSO81sWt6H0BRUh+CyJSgDLuNl4VORbP3
-	 1EMk/RqThzSv/jQVjLky26ZNgKsoKv70VNpEAEMHuym2Kc+yBG2FOt1ncM/d+RGDJEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797805984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o4I1uBn6m93WKvHHfY4kpHedMo/B35C3AZj/8GIXOfg=;
+	b=2Yq15ZdwhU4kOKDlmqJVWjjiTreYLWaejObzl+cmi97EBfQ+c7yRdk9q2xpnyk552rAv
+	 sepvy5E7upUe+5iAyg6M7+7ctItZ+cFBGS3ecNpYIS23meDhS7EB+G0gYoVQe6/ZnsahV
+	 PkLX3SK7wjcbwuSC2wk0jKb6gy08PJQZ+Kl0zTttKkjL/AkZ0vqzJ29tXS1YYS8EjjexR
+	 1O66kGZChsNqoA1RGwKtbS7TAgPdf6/kCm3sVAQeRDLULHIvhhBE3Ag1fMaScVKbIsi/6
+	 o6G443E/iNTVXxZ3UqnkZqRymwlov7dzOwLyHxhpe72HaG6FWNmRUlAvVvvzpo950mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHyblJD+;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="TeXn/jn0";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FE9606A32F
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 19:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FE9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F25606A31A;
+	Sun, 20 Dec 2026 22:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHyblJD+
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so1421531f8f.2
-        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 11:43:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795806; x=1798400606; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
-        b=DHyblJD+608BjUAg5NwsNaSurDrHNW7fynrM3PPRw4Df2MseO1irDSXP27u0igm3MV
-         OxpHo7/rWm2whjAzmX7J/SKRYwITqvXfMS+LHgIqYs6VE7VsrqzB5kvJPygabzBPNXAl
-         YKxpBxd52T5PkpqKk6XFbbnqNJMj1/3kc8SkXR89UrakQPPQl6zuqq7IvPcl5R0ESqfm
-         jxF3Dr0dc+IL/2Uvl1O+NPR910vdsTlMrnIvB/3iR8ipzlyeXc89x5sCLvbZLoel1+TK
-         RZuyQ3//EIsuAYBr2ZPuI+h/iuFd0j15jw++P55vzEfJtvi2XZaxCfKNUHXsKKuMfl+F
-         JpLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795806; x=1798400606;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
-        b=DuEJIelIZBILijREvGIa9n0CkBgiNzyVs5bqRUmwFSVq7nEr8P2pUnR12dN365h3gh
-         c/kYqDjHBpFrFYYcnutn/SS9BbLBTsBmznwxQAW0zZQ7GrHvFuj3pAd0aH5AAcXlFI+a
-         V4sbKInjCTPipcUpZYoLyn6xq4nMFhdQFdrYwkhWVZGW0qWIOr6G3U/klKGIggbhLx1b
-         uCP5gdZHud/73hENDt2nuEuwRDUq1hnlAZkHHfQvhbDBm7nQnZHmMjKPDmfIF65Fqxcd
-         F/mYqT6ltJ3M5iL1Tn+/tKY6rvCKrPJxeTeLygRJHAusQ76Dv/2gAiJzgOTXlw7o1I/p
-         IEhA==
-X-Forwarded-Encrypted: i=1; AL+hErGpdzkwzGdiZ3ns33OHAKkr5YmVYFnStcw/j8Nx7r+SRY1cozFC/bXp/U6a/4xe6T7rr+XmwwRqe+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXfdO5LqJRlHLb5mcyLeUAQCpBGbiv3grjNnNw+Ckj/673rbGG
-	CNl5ivG9VLXI7vzNW81cbM66DqgXanEigEwS3dCV8RwjWuR6+y3g1vVw
-X-Gm-Gg: AZFdTZevSrWZ8ePVijXYhbykKy2gO46UcxBtxcANSbwqkguf7+2oMJGZdb9FQSJNfkh
-	RUSXoycJc9+dkA6VlSkPS+5gmXvhAaHK2aV9XemSPEoH2Ht+PwuKvKpggd9ORTWddJXV5KB7OCm
-	qp9VQOpKH7M7i7lgq6GFr0/9tsbL8UeFsoRJ3CjPtGZmRI7uIiIpyYwVxyhjytZ1xA/ygy/fIqa
-	FyqlaPwPnXn/njUek7/zbdpHRtWv+co5ynp6PO7zkUR9joND3U2OA7Z233WhqX0tLVHbQvc8KOg
-	jbF05qJr3XZoW2GnvT+LeR+YakPN7j+o4FI9/lpTPXzHIyfrue+Q28zM1yNtJf0PyMRX+U4YA0E
-	tjdSc2JMA0FCPdRbmohQ1LOSaF47UTt03bsMMJzoaKgkBkrzSmEmAVQMlzb2pNKkL06R8ZIel9l
-	AGvjDyfiG7cLCkECzNbnlnH3loGnmyDw0VCctqc8H4IUdnM5Ifs6UQbOyvfupc9w/Wz7oLZHzd9
-	2C8ja1n/e4qyq5DTZgJkDaw55Mdn/9CXvu5wmCFDZOJWaZQeIqNJY3AD1UVpyETb9swDnCIJJrH
-	+g0OW8hE2+mf3svtjmqGN4evooLLHAvwSODPAj4K+OwjFzVU0kVPm0zooDogwA==
-X-Received: by 2002:a05:6000:40ce:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4eee3e77722mr8866367f8f.33.1797795805675;
-        Sun, 20 Dec 2026 11:43:25 -0800 (PST)
-Received: from foxbook (bfi180.neoplus.adsl.tpnet.pl. [83.28.46.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm11751940f8f.39.2026.12.20.11.43.23
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Sun, 20 Dec 2026 11:43:25 -0800 (PST)
-Date: Sun, 20 Dec 2026 20:43:31 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: =?UTF-8?B?VG9tw6HFoSBQcm9jaMOhemth?= <tomas.prochazka1884@seznam.cz>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
- <stern@rowland.harvard.edu>, Nikhil Solanke <nikhilsolanke5@gmail.com>,
- Ishaan Dandekar <ishaan.dandekar@gmail.com>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-usb@vger.kernel.org,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH 0/2] USB: read strings before config descriptors for
- ShanWan pads
-Message-ID: <20261220204331.6228ee1e.michal.pecio@gmail.com>
-In-Reply-To: <20261214011221.850592-1-tomas.prochazka1884@seznam.cz>
-References: <20261214011221.850592-1-tomas.prochazka1884@seznam.cz>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TeXn/jn0
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 9724540105;
+	Mon, 21 Dec 2026 09:32:54 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797805974;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=o4I1uBn6m93WKvHHfY4kpHedMo/B35C3AZj/8GIXOfg=;
+	b=TeXn/jn0pCVEIyq60QxTyGbWQZcVIn6uZqRJOy9eK7lAepqqhLIPEulFWcNNqALZAZoh60
+	ymE8yTfk1z1ZpfLg1YPjQSkEuxEZHPTL3UmizVkio/O6S65aIUswqA8kur4XiOPLodtzkJ
+	OKGgPM81yXJq1pKCVEImFTL3DlanRxVoz1kmDpmL2nMDzQJ1VmIMX/lvOSokqplXp+u7tJ
+	eWJ6ArJlxcdDkFiuq61ih07oKMex4CewnyfNjd91HOQuD3YhaRWdR4njbI4Z6CUXJsTZ5r
+	P9tbFlgxCYJUuaHCmqum2NvNTceEU6mu0QuKtIDxAouRA1gnZwJXg2DAJogrhg==
+X-GPT-Reason: Legitimate technical mail: this is a Linux kernel
+	patch series cover letter ("[PATCH v4 0/8] Add Allwinner A733 USB 2.0 host support")
+	sent from Alastair D'Silva <alastair@d-silva.org>, an address explicitly
+	listed as personal, so no brand/role mismatch applies; the body
+	contains real diffstat, base-commit SHA, prerequisite patch-ids
+	and lore.kernel.org thread links, with the only cited URL domain
+	being kernel.org/lore.kernel.org matching the claimed kernel workflow;
+	there is no marketing copy, no urgency or fear tactics, no credential/payment
+	request, and no shortener or mismatched link targets (Return-Path/Reply-To
+	anomalies not shown).
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	=?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v4 0/8] Add Allwinner A733 USB 2.0 host support
+Date: Mon, 21 Dec 2026 09:32:46 +1100
+Message-ID: <20261220223254.3478569-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,67 +87,92 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 02:12:19 +0100, Tom=C3=A1=C5=A1 Proch=C3=A1zka wrote:
-> Certain ShanWan gamepads have multiple modes, each imitating a different
-> kind of controller. Experimentation shows that they decide which mode to
-> switch to based on how the OS interacts with them. Specifically, when
-> plugged into Linux, the controller currently ends up in Android mode
-> (2563:0526, where rumble does not work) and when plugged into Windows 11,
-> it ends up in Xbox 360 mode (045e:028e, where rumble does work).
->=20
-> USB traffic captured on Windows 11 shows several differences from Linux.
-> Testing shows that the relevant one is the order of the descriptor
-> requests: Linux reads the string descriptors last, right before
-> SET_CONFIGURATION, while Windows reads the device and configuration
-> descriptors again after the strings. The rule appears to be that if a
-> string descriptor is the last descriptor read before SET_CONFIGURATION,
-> the controller falls back to Android mode.
->=20
-> I initially thought, based on USBPcap, that Windows 11 does not read any
-> strings before SET_CONFIGURATION, and delaying the string reads until
-> after SET_CONFIGURATION did make the controller switch into the right
-> mode. However, capturing Windows 11 in QEMU showed that, at least once
-> the controller has switched to 045e:028e, Windows does read the product
-> string before SET_CONFIGURATION, but also reads the device and
-> configuration descriptors again afterwards, still before
-> SET_CONFIGURATION. USBPcap does not show all of enumeration (see also
-> commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial config
-> read")). The host enumerates the controller before passing it to the VM,
-> so the 2563:0575 stage could not be captured this way. More detailed
-> testing with a custom kernel build confirmed this: the controller falls
-> back to Android mode with only one of the standard strings read between
-> the configuration descriptors and SET_CONFIGURATION, with the strings in
-> the same order as Windows reads them, and with GET_STATUS sent before
-> SET_CONFIGURATION. It ends up in Xbox 360 mode if the configuration
-> descriptor is read again after the strings, or if the strings are read
-> before it. Thus, I chose to add a quirk that reads the strings before
-> the configuration descriptors, which is the simpler option: it only
-> changes the order of the requests and does not add any extra ones.
+This series adds USB 2.0 host support (EHCI and OHCI) for the Allwinner
+A733 (sun60i-a733) SoC and enables USB1 on the Xunlong OrangePi 4 Pro
+and Radxa Cubie A7A, A7S, and A7Z. USB 3.0 (DWC3, u2phy, ComboPHY) is
+left for a separate series.
 
-Hi,
+Expected result: the A733 USB 2.0 PHY, EHCI, and OHCI host controllers
+probe without clk_ignore_unused, enable the MSI-Lite2 power domain and
+USB1 VBUS regulator where present, and enumerate USB 2.0 devices with
+full DMA transfers.
 
-Honestly, I wonder if it wouldn't be more productive to do the thing
-that Windows does, i.e. re-read descriptors before SET_CONFIGURATION.
-Seems to have more chance of being useful for other devices, similarly
-to how we made the quirky GET_CONFIGURATION length 255 and not 9.
+Tested on the Xunlong OrangePi 4 Pro with a USB 2.0 hub and a SanDisk
+Ultra Fit flash drive (32.0 MiB/s sequential reads via dd, 32 MiB
+bit-exact cmp check, 5/5 ehci1/ohci1 unbind/rebind cycles gating
+4400000.power-controller, ahb-usb-sys, bus-msi-lite2, and
+mbus-msi-lite2 off and back on cleanly). The Radxa Cubie A7A, A7S, and
+A7Z board patches are compile- and dtbs_check-tested from their
+published schematics.
 
-And I have to agree that doing something which is *not* the default
-behavior of Windows (nor Linux) for all devices by default may not
-be a good idea. In theory, devices respond to request and the order
-doesn't matter, but we have ample evidence of crazy devices that try
-to fingerprint the host or expect a particular enumeration sequence
-and simply break if a different sequence is used.
+Changes since v3 (https://lore.kernel.org/r/20261213013127.3204917-1-alastair@d-silva.org):
+- Rebase onto next-20261218 and the A733 AHB clock hierarchy and
+  MSI-Lite MBUS power domain series (Chen-Yu Tsai, Rob Herring).
+- Drop CLK_AHB_USB_SYS and CLK_MBUS_MSI_LITE2 from the EHCI and OHCI
+  bindings and dtsi nodes, and reference power-domains = <&msi_lite2>
+  instead.
+- Drop the EHCI_MAX_CLKS increase from ehci-platform.c now that A733
+  EHCI uses 3 clocks.
+- Order clocks before interrupts in the EHCI and OHCI schemas.
+- Drop v3 Reviewed-by/Tested-by tags due to the binding and dtsi
+  changes.
 
-So reordering string requests before configuration by default doesn't
-seem wise. And issuing dummy requests by default is wasteful. So it
-seems that allocating a quirk for this is unavoidable.
+Changes since v2 (https://lore.kernel.org/r/20261130011623.3475209-1-alastair@d-silva.org):
+- Rebase onto Vinicius Pedrosa's A733 USB PHY v4 series (Rob Herring,
+  Vinicius Pedrosa).
+- Add dedicated allwinner,sun60i-a733-ehci.yaml and
+  allwinner,sun60i-a733-ohci.yaml schemas and match them in
+  ehci-platform and ohci-platform (Rob Herring).
 
-A single mega-quirk to enable all the "pretend to be Windows" hacks
-at once could be considered, but then it must not include hacks which
-diverge from Windows in any way to avoid regressions.
+Changes since v1 (https://lore.kernel.org/r/20261127100808.2292229-1-alastair@d-silva.org):
+- Drop CLK_IS_CRITICAL on mbus-msi-lite2 (Daniel Golle).
+- Enable USB 2.0 host on Radxa Cubie A7A, A7S, and A7Z.
 
-Regards,
-Michal
+Prerequisites (on top of linux-next next-20261218):
+- Allwinner A733 AHB clock hierarchy and MSI-Lite MBUS power domains
+  https://lore.kernel.org/r/20261220222937.3460442-1-alastair@d-silva.org
+- arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+  https://lore.kernel.org/r/20261211085430.3084217-1-alastair@d-silva.org
+- phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
+  https://lore.kernel.org/r/20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com
+
+Alastair D'Silva (8):
+  dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
+  usb: ehci-platform: Add Allwinner A733 support
+  usb: ohci-platform: Add Allwinner A733 support
+  arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+  arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
+  arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
+
+ .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
+ .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 24 ++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 24 ++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 12 +++
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 23 ++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 78 +++++++++++++++++++
+ drivers/usb/host/ehci-platform.c              |  1 +
+ drivers/usb/host/ohci-platform.c              |  1 +
+ 9 files changed, 314 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+ create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+prerequisite-patch-id: 99904e61d4debe5d6a485667e0021722e74265d8
+prerequisite-patch-id: 9d9e2185035f17c0d300415ace1ee1d757baf484
+prerequisite-patch-id: ac57602dd864f2bdc972e2cd6e805b1a750fee9c
+prerequisite-patch-id: c4193b9a810324403c9ada701baaef2697ad427d
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 895103383353f1be4278971eeb943220a8b10000
+prerequisite-patch-id: 645cfb5a37bea2c6794e52e9219ee146a0d4254c
+prerequisite-patch-id: 9bfd06e3bbf0cc03659e71165473ff68e7a940d1
+prerequisite-patch-id: d9fd75116ce4f0311c1f34d3423305a579460144
+prerequisite-patch-id: d140b14b3e7a281653443aaa07efef2c819bb08f
+-- 
+2.53.0
+
