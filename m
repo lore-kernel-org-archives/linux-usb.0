@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797773689;
-	b=KrEU+K27KF9RlzL9I1StkB/H8w1xYM/Y3IyeFigdL2RT3nZoYMBHGY7qh67e4JrbGds2
-	 TrnzUbfey50M4D5cwzr16Wu8xlTdHN5QPl3fC9lAR+diw124pN+PmHtQVRO89ljuBGLrs
-	 tjsDPmUk2+sVMThtyWjxLbwE+tAN4oFICJUvSmEfi0t05XjY0Mz5j5N01enf7MQKolDZy
-	 WhWpDQXhYfJgUmdTVtjNhyqkPYH3r3a6hfH0AKVK3gQTqNnHZj7uvtrw0msg0hQFYtIu/
-	 T/ZHldCrnUQZIWgFYuBWdTWg818L6GMgkQysH5a1oHBQd/XDU3L8c7gCU6HqXqSth5A==
+	t=1797777622;
+	b=oNUGJCKf3he2dSOYQGMf/hmdykK8So0ggXVNs7nD6sMHiqrxZD/LkwO2rMYRf/FzMpdx
+	 W/Hcbw1Oa9shAUdAxa/UU46bGeC4T3Uy4UIvN8NAAZ261oOoUA8rjhJKJbY/y65AWv/lB
+	 JESzm4RgKdHAskx+7XE68U22SxaRJ5LRiYhtWifuY5i8OsUUGfCAngzKD07olBm7NkDdR
+	 1DV9THFJwy/QTGUhZVdi3lehrd1In7rEs3sJP4Xu+kLYo9uB57jGOSQCQTVnMDOU61Dux
+	 UH9bPxhiT5Hod3zGbPy8GRMYrBhvrYRUnugZb7ANVR4ptlikQQJkYTayJnFkywlA5vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773689;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l/F88IdteQAtk5+407F3zUZLFomlY9D2Y0aqrQ7l/m8=;
-	b=AN2SRfn+fNiQcko+3Pz4PjqWM/aV/Cx7gSn3YjPzhJRVooWvheTW0I59vv65Mymc85pM
-	 e2nQ/z/qelc4lMv6Sih+EuA0/u19cjO+ery4yI5B/QHP1GPKTlDnICY5joSAVN6NZN++T
-	 KHvp7e0VTLV8qggVRsh8K/EbyJHxLFL7iGVy3U/XHHIfgOyq0BFi7iUERjsxKGui5292W
-	 nc3AEedQmDyUFfisiK4Ro+chwldIgdDJWcvVWAYWT3E0OEz1Vq9WS6dl+kzUnTt/nJo1v
-	 V4w1AY5SnFdgQxhDSoK7aPhXnaMKvLNNDn1koXrvMYJYVOph4LRBwh6mxt0yU4GIo7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777622;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5rwZBfCjqAadyngDsE83JEn14Y4hGPnmVix4d3f6Inw=;
+	b=bCBBPuakQnms81S9tkSC9vVUcQscN+CFjF8EpEFvClIwNhEsDJZI7jiAmZ2UHuV0yVij
+	 vD3d0J+Ro4+bX1zlMqddG6EgMX1hPjLoWZ2jgJOeog8oxEcm0sK9t2P1WwMnYcLAE0LJe
+	 PKzHP+zgd4sMH7TU1AuMbTzoevwxQ4TOhgI5kHQjFolEkw2JgVC1UT738JrQywGqGpM/j
+	 RzwLTw9JVtZT+B1ajYFvvqBCO6bBdqUxVntPKcRvmZpvkSzGMOJAe0jJx+D5FmpwfCr9+
+	 eiP8nqMdCBQWYcsFth50c+Qw8rOo3GBkw7u7qv3H7Nea8kqF+7EBr5foEuhD9J9rDmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiDVW7sT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSIyz2uG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9676A606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 13:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF78606A32F;
+	Sun, 20 Dec 2026 14:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiDVW7sT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E18B1F000D9;
-	Sun, 20 Dec 2026 13:34:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSIyz2uG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F10E1F000D9;
+	Sun, 20 Dec 2026 14:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797773689;
-	bh=l/F88IdteQAtk5+407F3zUZLFomlY9D2Y0aqrQ7l/m8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LiDVW7sTO+7p+37Q1Trr5gEkv3zEz9/j8mLJ/VUh1TiQ9uds1rOG7QTMiK2dvYYW1
-	 j9T3K4BzUs2pMTPBsMHlQbBP2u07IBDDo8lWH8Mr15qLetIbakLx7LGZK0wozJ5oSy
-	 02zovSVyMPq1Dl63Kr1IFkNtH+gPcv7WlsJubYbcNw35SrGcWY8lTlEU0OTUlF/2+K
-	 Se6Pv2D98OGiGZnH1hyQzLQh2NGc5sFxBCqTzqWixGTGFqMfWi2njC9nepzeTlIXr5
-	 ztmQcrkGiIE8O7PciVdA5C6Abi+sp5+TZxgWXy6yWz5FbNIAj7KQSBVeEyYqHvhu6/
-	 9xvv2MXF8V8ww==
-Message-ID: <sashiko-outbox-280377@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: usb: amlogic,meson-g12a-usb-ctrl: Add SC2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mayank Raut" <msingh2127@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261220-sc2-usb-v1-1-e87b05065763@gmail.com>
-References: <20261220-sc2-usb-v1-1-e87b05065763@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797777622;
+	bh=5rwZBfCjqAadyngDsE83JEn14Y4hGPnmVix4d3f6Inw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LSIyz2uGm+G1BhXPE4l37pyTBWBdZlG+njnMnvXLj83Jqt1JSMxa3bP6r+rubCpWg
+	 4/UavXB6pGfA1OkAmUhppS2RBD4G/tM2/iPVhKXV10yggQk2MYz9/wjgOcLV6Wqfc6
+	 vO/czZml2edp1KRvbghisg5S4F4mcRlbFy9r60l+phgTtEhST3dV5aik8DmUTb4qHH
+	 uU0hgBHFeF6HuOtmrvkld1XPAZLWjchvHU58MhKoWFWhEiFre9YRGww4KYfTiBU7mq
+	 OBWZKfr/UWSHHjSP2lmdpQ76Tcn6WHWnt+F1PNuDzoMePEM5us6rkVw8fdXIRMUmhN
+	 PzoBKaneVQI0Q==
+Date: Sun, 20 Dec 2026 06:40:21 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: weidongw@illinois.edu, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ linux-usb@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net] r8152: Initialize the tally counters in
+ rtl8152_get_ethtool_stats()
+Message-ID: <20261220064021.0a9ba0e4@kernel.org>
+In-Reply-To: <179753226728.3147.7331571903850847054@kernel.org>
+References: <20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu>
+	<179753226728.3147.7331571903850847054@kernel.org>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -59,19 +61,11 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:34:48 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> From: Mayank Raut <msingh2127@gmail.com>
->=20
-> The USB glue of the Amlogic SC2 (S905X4) SoC has the G12A register
-> layout (two USB2 ports, port 1 OTG capable, dwc2 for device mode and
-> dwc3 for host mode) and works with the G12A driver data. Add it with
-> the G12A compatible as fallback, like S4.
->=20
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+On Thu, 17 Dec 2026 18:31:07 +0000 netdev-bot+sashiko@kernel.org wrote:
+> - [High] The patch fixes only one caller of a bug that lives in a shared
+>   helper.
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-sc2-usb-v1=
--1-e87b05065763@gmail.com?part=3D1
+AI suggestion sounds reasonable, please explore. 
