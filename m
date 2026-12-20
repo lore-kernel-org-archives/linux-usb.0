@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.228.185.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783415;
-	b=czI8UuOchdaXLP1N1OmA81jtvTXrUcCZivASy4LKZtudyaBHmfcEmM8LG0XowsBrRaoa
-	 k4Nau4WSzdIPI+MtleWCNHaHGmvkIyNxYS4bwAslBtPWiDW2zo9SFIuUoMnnxVcBE6q7k
-	 1QeurGgGe+fypwxCrXwZYYLXQJrAsG+dtHmsPfVe1WEZZdX4bGLyXsAhOxqiTlTwASY34
-	 opsExVyPSulYlEhxYB1dt2SkfZkFV2juKv/oki1wJF+G4kZYj12mthBnHLr1GfHCTh2MV
-	 pI34vmGWIe+T75kAon1pPi4BAhjDmovXsGzwUuKyL/z2SOmzYs/pEc+txcWvj5zVaLA==
+	t=1797783638;
+	b=4HqGSe7lPH8RsAxaTCDWhlabO1aN5EvXX8zKhjoU9ze/9+v1GeH7NGNknNnYBUHfTIdD
+	 mMTR19LvO9X+SkVxROFjOda/RH94IN9ZCIhd46X45t8XzdtcrF0QvetsMS7rTUxNSo3AS
+	 qQL3qSPRugiyhPZhh5VREiGAPw19rfvjpN3XjVA7NMeHxxRtZzY8KZu6MBzKnrZDIlxlj
+	 TiGlwo5PtTkmqvVExMbD3j3ZYQ/S4UbwUfxlBlvmJ4xrJ2/S/YWVUgsvHOQtKwf7mekvM
+	 EN4JAd0jjugUiKtZEnSqe2U2Gq3ZGiOEYBRA43mVSPxKcOC6BWWLFnqGiTK8mIFp3kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783415;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Received:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Smtpcorp-Track:Feedback-ID:
-	 X-Report-Abuse;
-	bh=3p24HBbbVdKZqEaksN143ZioRqU5lWXVzpKkzfIYZPQ=;
-	b=nAismc2q1vznNoomnGOIbgHHyvWnEJpQaDEgdzxME63idosaNx0KRbvD0LwmA8XaW1FW
-	 /B3Ahm9xrH8Cm66PoxtQ/q6T8JeW1Rlz7H5bD13LUuVPi5PwIi7FGRv7ygfs8SasbdtnM
-	 HtXwxceG8ymmGO6werFQYwyVep6oWmRdDvlI420+Ybs4f1Vkbb2us8W+SKN5J8F7C9BZH
-	 xfvfzm8AuKoGFNkGnhhdUee7VHSSX2gDG+f1QIrSoSR3dKc7MwMb+4mJ8yOuTJJn2Olh/
-	 YLc4a/wIpaZ+GMSCPGjNHm0yVIPHlzFtzeddzuIiRabksCJaYLuh9rdMS58K0H63WTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783638;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=ZTJqVh9ZicYTpNcfj8NNDV4IByKPaQWY5EH8rT81sjg=;
+	b=AkfDx6/afk7xQCieJQar793/q0Oc0vuSoRiyRQ5Mx62cqHmr5FNoEmv+nGWf8mAbtMhw
+	 4mZFOnXYi+S0iHdUHvV9HQQSHSBlFdQU9C21/HroXV0f47IGNZxpMAYC0K4s2Sdm6ohRj
+	 jz0tXWpPS1QjJUMyigZFpw66oZT5hHXe8pXlNnXfI+NBUciVmkEOsuvm/2iiFDjLm9NTk
+	 IKy8Rm38cGck3ybAjAFCIpwi5ZUF9Q/KcqJ53Uc0rT/uyKzw3kn33cQEaeh43wDsHwMod
+	 OYPLnq9Fo+rmyjMpezXgo7ls4oEDUQdgUNWDyMtv8PTYxnIkqeecYmfGH1Nrwd92MBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=LQlsNzED;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=Xrq1sKbB;
-	arc=none smtp.remote-ip=43.228.185.178
-Received: from a1i434.smtp2go.com (a1i434.smtp2go.com [43.228.185.178])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9rBMncw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A79F606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 16:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A79F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B7F606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 16:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=LQlsNzED;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=Xrq1sKbB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=smtpservice.net; s=mi0c40.a1-4.dyn; x=1797784314; h=Feedback-ID:
-	X-Smtpcorp-Track:Message-ID:Date:Subject:To:From:Reply-To:Sender:
-	List-Unsubscribe:List-Unsubscribe-Post;
-	bh=3p24HBbbVdKZqEaksN143ZioRqU5lWXVzpKkzfIYZPQ=; b=LQlsNzEDbshzlmmMBzTl8AUgLe
-	o5OGKzWhw7Y3jm/oLp8PQbn08ltfOM42Sq8sfL0VgxEbuQux2AtwdM9COgxSdoaBCpAcf1t7GFYMB
-	hXNwDilTRzUBhegRbbTwCXOtdO/CsNPli6lVLnrjIA2+YIqIINKzali9FQMmpRvU0YI71J/HRggnz
-	uSD7wO6NRdIGESEbVBzbxNls7zfrYwU8NVa8GG7MnxeFmlez/917svZnISFyXq6FbIPvluTnkg9wO
-	4j24bsYoCw2tTsn3YbIPaN89t3diFS0VHnv75OXnCxVGUHz/ZYjZ+blmsNoHTp//h4pV7oEnHskbQ
-	azRUi+YQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1797783414; h=from : subject
- : to : message-id : date;
- bh=3p24HBbbVdKZqEaksN143ZioRqU5lWXVzpKkzfIYZPQ=;
- b=Xrq1sKbBluvdBNlC4PHMHBthBPEVNKdJiyfj5QBJbML5thETssQQHkXLbW+WccAEeUg52
- +TEw3bIfdAi0zCBtqG4aS2cSmEadEDfOCU7Zve3MoWgjlv1LYgxh07USxvhNR+NIwwv01N7
- TDDP3W1lQ6gYV9Pk7yGPy74if/dSyMAI+AuDXRywzWRXrt8KpXLJg6RrL25SZZ4Att4w29H
- xCo/OspbqZMwe5RPRgxRA70o5UHnPcB+dRVpXV295Mpp6sj2Lp3S0ZrYv+UH6ltfyXwWE0e
- HGq0N0uswl3MekN/OlJNZPeTiUroImN6qyBQfuR0fyB/vZK0jbOen1MEIKzQ==
-Received: from [10.45.79.71] (helo=SmtpCorp) by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.94.2-S2G) (envelope-from <hskim@dilluti0n.com>)
- id 1xfJaS-bD9nX9-UM; Sun, 20 Dec 2026 16:16:40 +0000
-Received: from [10.40.244.132] (helo=dilluti0n.com)
- by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
- (Exim 4.100.3) (envelope-from <hskim@dilluti0n.com>)
- id 1xfJaS-4o5NDgruqEQ-siL7; Sun, 20 Dec 2026 16:16:40 +0000
-Received: from localhost (<unknown> [10.42.0.2])
- by dilluti0n.com (OpenSMTPD) with ESMTP id d4e07160;
- Sun, 20 Dec 2026 16:16:36 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-To: Mario Limonciello <superm1@kernel.org>, Augusto Caringi
- <acaringi@redhat.com>, linux-usb@vger.kernel.org, Michal Pecio
- <michal.pecio@gmail.com>
-Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
- gregkh@linuxfoundation.org, philipp.plocke@delta4.net
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-In-Reply-To: <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
-Date: Mon, 21 Dec 2026 01:16:36 +0900
-Message-ID: <87mrq0orkr.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9rBMncw
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 0A8111F000D9
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 16:20:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783638;
+	bh=ZTJqVh9ZicYTpNcfj8NNDV4IByKPaQWY5EH8rT81sjg=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=a9rBMncwF4rGT0x2HW07ei8pExrjaQfQg6+nNAflN2kZ2xOZvN85cBnbbK0NXTB3V
+	 8l/8H44+dpcJsbpl4uMG9J2RgXQTLtX8YN+i1i76ezbTqnwuGwu6AE2Yv/duVva9fY
+	 tj2kXqDTxl6kjiZO/gni92uT6HSNZsUtypo2htrEB/U7Sgy64pegiJQ+UEhav4vfZe
+	 T6k0wEMIU0Y3l9PzZ4mFDwBh3IMxgSD5aWjEmVS4BDfnKy9aDMDaEPEpP/h01HIFCY
+	 hl2OkyYQjRKzaUoyYfJRK3bHYaCD9rT8MQqfZOSuhIzPH2SXNG28on8f5+ppM7VVoZ
+	 ge7f7pGcRYK0g==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id F2FFF240069E; Sun, 20 Dec 2026 16:20:37 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 222453] Mbox2 firmware 1.40 not recognized in kernel 6.8.0-101
+ with Linux Mint 22.3
+Date: Sun, 20 Dec 2026 16:20:37 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: sa7cnd@pk2.se
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-222453-208809-BB5NLgBWMH@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222453-208809@https.bugzilla.kernel.org/>
+References: <bug-222453-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,114 +83,66 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Smtpcorp-Track: yVpZthTf41qk.SdLOUuLCVcAv.AGvEnQVIai5
-Feedback-ID: 840244m:840244atORciv:840244sV2hG-vkci
-X-Report-Abuse: Please forward a copy of this message, including all headers,
- to <abuse-report@smtp2go.com>
 
-Mario Limonciello <superm1@kernel.org> writes:
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222453
 
-> On 12/11/26 13:46, Augusto Caringi wrote:
->> We are seeing a related but different symptom caused by the same commit
->> (555040535119) on AMD B350/Zen+ hardware: a hard boot freeze immediately
->> after the bootloader hands off to the kernel, rather than a warm reboot
->> on poweroff.
->> [...]
->
-> Can you see if this helps?
+--- Comment #2 from Poul (sa7cnd@pk2.se) ---
+Update: root cause of silent playback identified. Capture works, playback is
+silent. MIDI works (correction to my earlier note).
 
-I hadn't noticed there was already a patch. On top of v6.12.122 (which
-still has 1ea683080998) it resolves the boot hang [1] here -- 10 of 10
-boots OK.
+DEVICE
+Digidesign Mbox 2 (USB 0dba:3000, firmware 1.40), full-speed.
+Linux 6.8.0-101-generic (Linux Mint 22.3 / Ubuntu 24.04 base).
+Workaround in use: options snd-usb-audio delayed_register=3D0dba3000:0
+(without it the composite quirk registers the card with no PCM devices).
 
-[1] https://lore.kernel.org/all/87tsk8p0tc.fsf@dilluti0n.com/
+SYMPTOM
+Playback: device registers and streams correctly (speaker-test at hw:M2,0,
+48000 Hz, S24_3BE completes, periods advance, no errors; hw_params shows
+state RUNNING) but no audio reaches any output. Hardware verified fine
+(capacitors, pots, analog output stage; knob wiggling produces hum in the
+headphones, so the DAC-to-ear path is powered and alive).
+Capture: fully functional. arecord -D plughw:M2,0 records the mic input
+correctly at 48 kHz / 24-bit. So the ADC path works while the DAC path is
+silent.
+MIDI: registers and works (arecordmidi/aconnect show "Mbox 2 MIDI 1",
+kernel client, playback and capture ports). In some earlier enumerations
+the ports did not appear; not reproducible reliably, so no separate claim.
 
->
-> If it doesn't we might just want to revert and revisit this.
-> From 2863238f73e54dd1ef72616994ee46f2803cc2f9 Mon Sep 17 00:00:00 2001
-> From: Mario Limonciello <mario.limonciello@amd.com>
-> Date: Fri, 11 Dec 2026 14:11:22 -0600
-> Subject: [PATCH] usb: pci-quirks: mask xHCI SMIs before asserting OS ownership
->
-> Since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
-> ownership"), quirk_usb_handoff_xhci() sets the HC OS Owned semaphore
-> even when HC BIOS Owned is clear. An ASUS B350-PLUS then freezes after
-> the bootloader with no kernel output, and an ASUS B550-PLUS resets
-> instead of powering off. Reverting that commit fixes both.
->
-> When the BIOS has set SMI on OS Ownership Enable in USBLEGCTLSTS, the
-> controller raises an SMI whenever OS Owned changes (xHCI spec 1.2,
-> sections 4.22.1 and 7.1.2). The spec's BIOS state machine defines a
-> response only while BIOS Owned is set: the BIOS clears it, which the OS
-> handshake waits for.
+ROOT CAUSE
+sound/usb/quirks.c, mbox2_setup_48_24_magic(): the control sequence that
+configures the device's DAC path has mismatched pipe/request directions.
+First transfer uses usb_rcvctrlpipe() with bRequestType 0x22
+(host-to-device), producing at every enumeration:
 
-That bit is set on the APU xHCI here, with BIOS Owned clear. Values
-before and after the handoff, obtained with [2]:
+    usb 3-14: BOGUS control dir, pipe 80000b80 doesn't match bRequestType 22
 
-[    0.356857] pci 0000:01:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-[    0.356865] pci 0000:01:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-[    0.357178] pci 0000:06:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0002000
-[    0.357185] pci 0000:06:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+The USB core rejects such transfers (same failure class as the usbtmc and
+plusb fixes, CVE-2022-48834 / CVE-2023-52742), so the message never reaches
+the device. Transfers 2-4 use usb_sndctrlpipe() with bRequestType 0xa2
+(device-to-host), mismatched in the opposite direction. All snd_usb_ctl_msg=
+()
+return values are ignored, so the sequence fails silently while the driver
+still logs "Digidesign Mbox 2: 24bit 48kHz". Code verified unchanged in
+current mainline sound/usb/quirks.c (same as the original 2013 merge).
 
->
-> The SMIs are masked after the OS Owned write. With BIOS Owned clear,
-> that write raises an SMI at firmware that has nothing to hand over.
->
-> A handler that never returns would fit the B350 freeze, and one that
-> leaves the controller unfit for S5 the B550 reset. The SMI is not yet
-> confirmed as the trigger on that hardware.
->
-> When BIOS Owned is clear, mask the SMIs and clear the pending events
-> before setting OS Owned. With BIOS Owned set the order is unchanged, so
-> the BIOS still gets its SMI and releases the controller. OS Owned is
-> still asserted in both cases. The masking moves into a helper.
->
-> This does not clear OS Owned at shutdown.
->
-> Fixes: 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/r/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net
-> Link: https://lore.kernel.org/r/20261211194613.1558106-1-acaringi@redhat.com
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+FIX CANDIDATE
+Correct the pipe directions in mbox2_setup_48_24_magic() (first transfer
+should use usb_sndctrlpipe if the request is an OUT write; intent of
+transfers 2-4 may need confirmation from the original reverse engineering).
+Also consider checking snd_usb_ctl_msg() return values.
 
-Tested-by: Hee-Suk Kim <hskim@dilluti0n.com>
+SECONDARY ISSUE: fwupd DFU re-probe breaks the card
+fwupd's DFU plugin claims/detaches the device's DFU interface via libusb.
+After any such probe (e.g. sudo systemctl restart fwupd), the card
+re-enumerates without PCM devices, even with the delayed_register
+workaround. Disabling the DFU plugin avoids it. Worth coordinating between
+fwupd and the kernel driver; possibly a udev/kernel re-probe ordering issue.
 
-> ---
->  drivers/usb/host/pci-quirks.c | 32 +++++++++++++++++++++++++-------
->  1 file changed, 25 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
-> index 6a40d3ab43b59..fe3f0f1c53a85 100644
-> --- a/drivers/usb/host/pci-quirks.c
-> +++ b/drivers/usb/host/pci-quirks.c
-> [...]
+IMPACT
+Every Digidesign Mbox 2 owner on kernels with the control-direction check
+gets a card that appears to work but produces no sound.
 
-[2] Add debug print on top of v6.12.122 plus the revert
-
-diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
-index ba158d63b..bd2d5a318 100644
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1187,6 +1187,8 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 		goto iounmap;
- 	}
- 	val = readl(base + ext_cap_offset);
-+	dev_info(&pdev->dev, "dbg handoff start: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
-+		 val, readl(base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET));
- 
- 	/* Auto handoff never worked for these devices. Force it and continue */
- 	if ((pdev->vendor == PCI_VENDOR_ID_TI && pdev->device == 0x8241) ||
-@@ -1220,6 +1222,8 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 	val |= XHCI_LEGACY_SMI_EVENTS;
- 	/* Disable any BIOS SMIs and clear all SMI events*/
- 	writel(val, base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET);
-+	dev_info(&pdev->dev, "dbg handoff done: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
-+		 readl(base + ext_cap_offset), readl(base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET));
- 
- hc_init:
- 	if (pdev->vendor == PCI_VENDOR_ID_INTEL)
-
-
-Thanks,
-hsk
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
