@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794702;
-	b=o8EMqqp9cDlraKJt4IUYOyyyJpn15lsW06p+krasa+A+4jRmjAn4yDOSRI5dJ3ghNxm4
-	 nHZcAi8qtXM+rN4rrnU/x0Cqmvu/Rgm1hDrL9pVYd0ZClIfpr3dknPRZOtLrA6+VP645T
-	 B/ic2kYiXjXfPfe40RvAvQ28zy4tNIfoFx25eWLJtRq8zD+cYmVJiL/8U1zgRjcsy2Peb
-	 2YJiOdozhE62pL9kofEPAZYGu+u0qWXO63JTWEsh8RD6lUucZyhKWMu1kwFpxJMPDyvKw
-	 fVxwU1OfqUIb+A1d62VtSL4WNLvtyS5XDe5sR/ve2idg4bUtUEI3DqCBebrqLGjT7IQ==
+	t=1797795807;
+	b=HfdX94SVlxlXnHLCN7CQ2HhLdeO4d4JLUDaUGL0kwDwZcwGETjTfCUc/a5InXSGhAG5+
+	 sfRIOVJh05gReBTRpAJwu1QH702SLoUgQinaWSuAwKDQpULsZ3nE2zj2zorG+y6uxQTqG
+	 PIwV3CGxdsd2dAuPIhdg9hBja5zhq4IJmQaf8SwPUWgjvTLtIJJM+9mz1SpTxfAD0r23U
+	 9kfu6ZU+doNOw2JguCOdJJFX9ApUQHSfsNmorBxNv2lQkEfvAT2xI7taqjtEuo8YiWO76
+	 rXW8OD9HeC+VLBa6opIwV1VdAFJEzMErN4wVdb5ifjdLqJubzEMonp8oeJOK2gZHaWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qougZijEDKKpBrXvtxOvd1VJ9Ah4zwCa1UDD33s3U3w=;
-	b=UgZsAcdC3ZlTMi1eM7hUV3tH+gdLEJoKO9HnXymZEc/p+MI94Vos3hkLED4iDoGRSg5o
-	 JSdO2eqnQd2VrBS/HePwrti9WCqDUSdF02AEEXbbzXZJoh1oFwVankEPFtgrUfJWHkFq8
-	 BM1rAGp/CiL1DxGPWSNMfbujCsJaB1EwVUUidv+f+a7li00rpwpkLjpCWhnDAZ29Nxn/M
-	 cSKXgvFMvshWKfeLZgHlZJt+rnvT9n6TdoJ+IpdZvMAUX+OBQLhfxzrTXL1OWWfKaPxbM
-	 Uk/LAFKJf9tlkJBFx+Isk54Zc7JyO54Bx88OcWbop9o82Fyjg3pRLQVXCqA+Avlij+A==
+	bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
+	b=mB8R42/rK8rMosP58XTuhEpsRDM3/S0oNIdoc7ldQBv9Vpewjk82Wru8pXigzgxLg5BO
+	 iu5Ia+/hJmwIsMQwr67Ytb/DqDDIHzY69kUU5jUVUihffYcME6Zh50l0t6dCMcJsaDvEn
+	 zh4sr0Ht8kd+35B1lCdwLcHGqsUm9HlL+DcQKJ9pZyf8MtPShYFMePGX0/XQV8nxXrrm/
+	 94Qw8Cj8F7ISQrWiEOCvDzgNvwMgZ2cvATg7FSO81sWt6H0BRUh+CyJSgDLuNl4VORbP3
+	 1EMk/RqThzSv/jQVjLky26ZNgKsoKv70VNpEAEMHuym2Kc+yBG2FOt1ncM/d+RGDJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGu3begj;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHyblJD+;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CEB606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 19:25:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CEB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FE9606A32F
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 19:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FE9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGu3begj
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so21302725e9.3
-        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 11:25:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHyblJD+
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so1421531f8f.2
+        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 11:43:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797794700; x=1798399500; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797795806; x=1798400606; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qougZijEDKKpBrXvtxOvd1VJ9Ah4zwCa1UDD33s3U3w=;
-        b=UGu3begjtjChRiSlnd6Rl8lO3a+vVVj24u2eGxTZLCKWD0lkIRGMyrd5z0WITa/Noz
-         Ts9j5K4/HxmJb9PGn7fEpHb9x+YH1i1mCRpYCCjOvr7CLGwBUmbH7ut/aTu9OGsl032M
-         k8X+pC6E0K0UaxJZcgObee6+zUrqz5jZHzDxzqzlVvwLI7siBFglL5CmII8AQMoruWWI
-         J4NMc5tTbfXhEdYuoqbLJ/fjN9wt1yjcCs/Xs87YbdtSQZ67zWWsB27S0OWrgnk1Iz5v
-         s1v4/iMkrESJNTmPuQjyBpDQoyb+j6fKeNkyrqWGYWU0+FDo45qRHORKfhEopvRhhsF7
-         y6fw==
+        bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
+        b=DHyblJD+608BjUAg5NwsNaSurDrHNW7fynrM3PPRw4Df2MseO1irDSXP27u0igm3MV
+         OxpHo7/rWm2whjAzmX7J/SKRYwITqvXfMS+LHgIqYs6VE7VsrqzB5kvJPygabzBPNXAl
+         YKxpBxd52T5PkpqKk6XFbbnqNJMj1/3kc8SkXR89UrakQPPQl6zuqq7IvPcl5R0ESqfm
+         jxF3Dr0dc+IL/2Uvl1O+NPR910vdsTlMrnIvB/3iR8ipzlyeXc89x5sCLvbZLoel1+TK
+         RZuyQ3//EIsuAYBr2ZPuI+h/iuFd0j15jw++P55vzEfJtvi2XZaxCfKNUHXsKKuMfl+F
+         JpLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797794700; x=1798399500;
+        d=1e100.net; s=20260707; t=1797795806; x=1798400606;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qougZijEDKKpBrXvtxOvd1VJ9Ah4zwCa1UDD33s3U3w=;
-        b=cjb3/S+ODjEHfbGYSgL3clspQZBAtBSMBm6/cXzg+zbcbrJO+RAMGNFXdXnBCmlDr0
-         +i4352SbjQdlCe3x0m3s5e97V2wOxCcQlcYt/F4tFj5+HnPaxO2k6nrSvR9oaVF1GsDn
-         HIAKuYKhrlk19NyHGm7GSgrop3Sp56sL6MyJjTSdhN4CuQfkVohQsoPgZKV1hj//fMwI
-         XETq4PlISBJqtZkaDYoV9SjCurTpb7MrHClfz0Bpn06ro0D4ZtpZoYCbLQ2R06hINcCd
-         ZpCur3JjLMgLRYlsAiWfi3H/e6CIxnhSH0xcUGpI97wXrwjZ+JWzXVlMtUZNHqoIb/H7
-         c/Xw==
-X-Forwarded-Encrypted: i=1; AL+hErGD+fqoNr0Nx3u00WyyUjKMv1DQciQKbaHQFviAKwiZ20yyqtGdWUJz2EXiLpaDkRi9HlUDk0sh1og=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELaaCz4GXFuY89tIhMReCPKAPZ711WClxniMyAyr0QX/GUKF++
-	gCDL03ef4jXEej4bhO+mHVc+zNnimWf3XQUWXUQ8vyP9glQFDxEq+vOyih/Tdq9E
-X-Gm-Gg: AZFdTZc0Li2lHpXp7xkZahK9BWFvsBOwQ9t44dFbgoF0HFaWPuQVoRPOvum4c6XUwea
-	q39qxSz7hrEa+4otWzMxUvp0/bAKEqGsQ47MsCVtgNIpcjQhloT5qsYfgC+kk3+97Ais2P5oMZk
-	QvBCsQXfPRw/8zw+1o7VBH0xZxjo/tJ27TAMNu3c5usDcw9dBgMq2bwwlY5+nU/LsJJh+j8xQNY
-	ZDYzBz6wDkVu9Xcat/apO62Ikc+4r5uGT3+C89aPu+kICSyS8yO32D34YZ7C4BRAL5GMv8wXbFK
-	/NE8lJ/EtpYDwLO0lsaB6A+Kgpn5FbAcifN9rw/Y0Q06BNakHvgQeQ9/NWCl78kVH1AaJNUW87i
-	JS4BmojzsR0FiHAL7M9Fk511RrVV/LV5GtU7UNHiqZMiS2Bd/Rq/x9i4Z4AuJI16Fq8OZgSsyZN
-	nmatic0u4P8Y8KD2YCwBI+X8dBAq22nmpfMMwgC/JahXfMh2nYkiJ2Zc2j5b5NFDsY4tR5sV1HU
-	turx0Q/McUUakakJLWWQ4B1MzUrtKgswJj8v/aNWW66OLT0WcDNL986mYra1A03XOIyTLkAsF9U
-	AgkXXrx1piwMZZcFa4cz6Ax2BofgaZrnYYVajo348wsrK0dRt4E3CsqNO34xdAmQ
-X-Received: by 2002:a05:600c:4e91:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdc114f46amr20158155e9.16.1797794700375;
-        Sun, 20 Dec 2026 11:25:00 -0800 (PST)
+        bh=I/AAs3YkvKeq6fHGPbuiRsa5OtAD/VZJflMrjPZTt4M=;
+        b=DuEJIelIZBILijREvGIa9n0CkBgiNzyVs5bqRUmwFSVq7nEr8P2pUnR12dN365h3gh
+         c/kYqDjHBpFrFYYcnutn/SS9BbLBTsBmznwxQAW0zZQ7GrHvFuj3pAd0aH5AAcXlFI+a
+         V4sbKInjCTPipcUpZYoLyn6xq4nMFhdQFdrYwkhWVZGW0qWIOr6G3U/klKGIggbhLx1b
+         uCP5gdZHud/73hENDt2nuEuwRDUq1hnlAZkHHfQvhbDBm7nQnZHmMjKPDmfIF65Fqxcd
+         F/mYqT6ltJ3M5iL1Tn+/tKY6rvCKrPJxeTeLygRJHAusQ76Dv/2gAiJzgOTXlw7o1I/p
+         IEhA==
+X-Forwarded-Encrypted: i=1; AL+hErGpdzkwzGdiZ3ns33OHAKkr5YmVYFnStcw/j8Nx7r+SRY1cozFC/bXp/U6a/4xe6T7rr+XmwwRqe+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXfdO5LqJRlHLb5mcyLeUAQCpBGbiv3grjNnNw+Ckj/673rbGG
+	CNl5ivG9VLXI7vzNW81cbM66DqgXanEigEwS3dCV8RwjWuR6+y3g1vVw
+X-Gm-Gg: AZFdTZevSrWZ8ePVijXYhbykKy2gO46UcxBtxcANSbwqkguf7+2oMJGZdb9FQSJNfkh
+	RUSXoycJc9+dkA6VlSkPS+5gmXvhAaHK2aV9XemSPEoH2Ht+PwuKvKpggd9ORTWddJXV5KB7OCm
+	qp9VQOpKH7M7i7lgq6GFr0/9tsbL8UeFsoRJ3CjPtGZmRI7uIiIpyYwVxyhjytZ1xA/ygy/fIqa
+	FyqlaPwPnXn/njUek7/zbdpHRtWv+co5ynp6PO7zkUR9joND3U2OA7Z233WhqX0tLVHbQvc8KOg
+	jbF05qJr3XZoW2GnvT+LeR+YakPN7j+o4FI9/lpTPXzHIyfrue+Q28zM1yNtJf0PyMRX+U4YA0E
+	tjdSc2JMA0FCPdRbmohQ1LOSaF47UTt03bsMMJzoaKgkBkrzSmEmAVQMlzb2pNKkL06R8ZIel9l
+	AGvjDyfiG7cLCkECzNbnlnH3loGnmyDw0VCctqc8H4IUdnM5Ifs6UQbOyvfupc9w/Wz7oLZHzd9
+	2C8ja1n/e4qyq5DTZgJkDaw55Mdn/9CXvu5wmCFDZOJWaZQeIqNJY3AD1UVpyETb9swDnCIJJrH
+	+g0OW8hE2+mf3svtjmqGN4evooLLHAvwSODPAj4K+OwjFzVU0kVPm0zooDogwA==
+X-Received: by 2002:a05:6000:40ce:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4eee3e77722mr8866367f8f.33.1797795805675;
+        Sun, 20 Dec 2026 11:43:25 -0800 (PST)
 Received: from foxbook (bfi180.neoplus.adsl.tpnet.pl. [83.28.46.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm6571955f8f.19.2026.12.20.11.24.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm11751940f8f.39.2026.12.20.11.43.23
         (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Sun, 20 Dec 2026 11:25:00 -0800 (PST)
-Date: Sun, 20 Dec 2026 20:25:08 +0100
+        Sun, 20 Dec 2026 11:43:25 -0800 (PST)
+Date: Sun, 20 Dec 2026 20:43:31 +0100
 From: Michal Pecio <michal.pecio@gmail.com>
-To: Markus Lindner <lindner.markus@outlook.at>
-Cc: mathias.nyman@intel.com, linux-usb@vger.kernel.org,
- gregkh@linuxfoundation.org
-Subject: Re: [BUG] xHCI hangs in xhci_setup_device() on AMD 1022:43ee
-Message-ID: <20261220202508.3865f5e9.michal.pecio@gmail.com>
-In-Reply-To: <DU0P195MB2144F7F02443EEFB61A1FCE2E1502@DU0P195MB2144.EURP195.PROD.OUTLOOK.COM>
-References: <DU0P195MB2144F7F02443EEFB61A1FCE2E1502@DU0P195MB2144.EURP195.PROD.OUTLOOK.COM>
+To: =?UTF-8?B?VG9tw6HFoSBQcm9jaMOhemth?= <tomas.prochazka1884@seznam.cz>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
+ <stern@rowland.harvard.edu>, Nikhil Solanke <nikhilsolanke5@gmail.com>,
+ Ishaan Dandekar <ishaan.dandekar@gmail.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-usb@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH 0/2] USB: read strings before config descriptors for
+ ShanWan pads
+Message-ID: <20261220204331.6228ee1e.michal.pecio@gmail.com>
+In-Reply-To: <20261214011221.850592-1-tomas.prochazka1884@seznam.cz>
+References: <20261214011221.850592-1-tomas.prochazka1884@seznam.cz>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -97,76 +102,67 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, 14 Dec 2026 02:12:19 +0100, Tom=C3=A1=C5=A1 Proch=C3=A1zka wrote:
+> Certain ShanWan gamepads have multiple modes, each imitating a different
+> kind of controller. Experimentation shows that they decide which mode to
+> switch to based on how the OS interacts with them. Specifically, when
+> plugged into Linux, the controller currently ends up in Android mode
+> (2563:0526, where rumble does not work) and when plugged into Windows 11,
+> it ends up in Xbox 360 mode (045e:028e, where rumble does work).
+>=20
+> USB traffic captured on Windows 11 shows several differences from Linux.
+> Testing shows that the relevant one is the order of the descriptor
+> requests: Linux reads the string descriptors last, right before
+> SET_CONFIGURATION, while Windows reads the device and configuration
+> descriptors again after the strings. The rule appears to be that if a
+> string descriptor is the last descriptor read before SET_CONFIGURATION,
+> the controller falls back to Android mode.
+>=20
+> I initially thought, based on USBPcap, that Windows 11 does not read any
+> strings before SET_CONFIGURATION, and delaying the string reads until
+> after SET_CONFIGURATION did make the controller switch into the right
+> mode. However, capturing Windows 11 in QEMU showed that, at least once
+> the controller has switched to 045e:028e, Windows does read the product
+> string before SET_CONFIGURATION, but also reads the device and
+> configuration descriptors again afterwards, still before
+> SET_CONFIGURATION. USBPcap does not show all of enumeration (see also
+> commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial config
+> read")). The host enumerates the controller before passing it to the VM,
+> so the 2563:0575 stage could not be captured this way. More detailed
+> testing with a custom kernel build confirmed this: the controller falls
+> back to Android mode with only one of the standard strings read between
+> the configuration descriptors and SET_CONFIGURATION, with the strings in
+> the same order as Windows reads them, and with GET_STATUS sent before
+> SET_CONFIGURATION. It ends up in Xbox 360 mode if the configuration
+> descriptor is read again after the strings, or if the strings are read
+> before it. Thus, I chose to add a quirk that reads the strings before
+> the configuration descriptors, which is the simpler option: it only
+> changes the order of the requests and does not add any extra ones.
 
 Hi,
 
-On Mon, 14 Dec 2026 14:47:02 +0100, Markus Lindner wrote:
-> My USB headset dongle occasionally disappears during operation
-> or fails to enumerate on boot. Replugging it usually fixes this.
-> 
-> Hardware:
->    ASUS TUF GAMING B550M-PLUS WIFI II
->    AMD xHCI controller (1022:43ee, 0000:02:00.0)
->    Razer Barracuda X 2.4 (1532:0552), connected directly via USB-C
-> 
-> I tried working around this by setting:
-> 
->      xhci_hcd.quirks=0x10000000000
+Honestly, I wonder if it wouldn't be more productive to do the thing
+that Windows does, i.e. re-read descriptors before SET_CONFIGURATION.
+Seems to have more chance of being useful for other devices, similarly
+to how we made the quirky GET_CONFIGURATION length 255 and not 9.
 
-That's XHCI_NO_SOFT_RETRY? This should be mostly harmless to apply
-on any controller and it shouldn't cause the problem below, unless
-a soft retry bug "protects" you from reaching a different bug.
+And I have to agree that doing something which is *not* the default
+behavior of Windows (nor Linux) for all devices by default may not
+be a good idea. In theory, devices respond to request and the order
+doesn't matter, but we have ample evidence of crazy devices that try
+to fingerprint the host or expect a particular enumeration sequence
+and simply break if a different sequence is used.
 
-And we have received reports that it should be applied on 1022:43ee.
-Does it make any improvement for your device?
+So reordering string requests before configuration by default doesn't
+seem wise. And issuing dummy requests by default is wasteful. So it
+seems that allocating a quirk for this is unavoidable.
 
-> With this parameter, I have encountered a hang on both
-> 7.1.8-1~bpo13+1 and 7.3.4-1~bpo13+1 from Debian backports.
-> 
-> The device enumerates, but a subsequent reset fails with:
-> 
->      usb 1-2: device descriptor read/64, error -71
->      usb 1-2: Device not responding to setup address.
->      usb 1-2: device not accepting address 5, error -71
->      usb 1-2: WARN: invalid context state for evaluate context command.
->      xhci_hcd 0000:02:00.0: ERROR unknown event type 2
-
-It's probably the bug fixed by c256b5cdbd86 ("usb: xhci: Fix ep0
-maxpacket update on enabled slots"), which seems to be propagating
-into latest stable releases like 6.18.69 and 7.3.10 (yesterday).
-
-On those kernels you should no longer be seeing that WARN, neither
-with nor without the subsequent ERROR.
-
-> The reset worker gets stuck in D state. Stack trace on 7.3.4:
-> 
->      xhci_setup_device+0x1bb/0x610 [xhci_hcd]
->      hub_port_init+0x355/0xdf0 [usbcore]
->      usb_reset_and_verify_device+0x1ae/0x480 [usbcore]
->      usb_reset_device+0x14a/0x2e0 [usbcore]
->      __usb_queue_reset_device+0x39/0x60 [usbcore]
->      process_one_work+0x1cd/0x3c0
->      worker_thread+0x1af/0x320
->      kthread+0xe5/0x120
->      ret_from_fork+0x2bc/0x350
->      ret_from_fork_asm+0x1a/0x30
->
-> On 7.1.8 the worker was still blocked after more than 20 minutes.
-> 
-> lsusb hangs, as does reading the product attribute of 1-2
-> in sysfs (in product_show()). Replugging no longer works.
-> Rebooting also hangs, requiring a REISUB.
-
-Quite a mess.
-
-Not entirely sure how that happened, maybe the command has been
-aborted successfully and event handler hasn't noticed the missing
-event and never fired the completion?
-
-Do you have full log of this event?
-Could you post it, with timestamps if possible?
+A single mega-quirk to enable all the "pretend to be Windows" hacks
+at once could be considered, but then it must not include hacks which
+diverge from Windows in any way to avoid regressions.
 
 Regards,
 Michal
