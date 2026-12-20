@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.21.191.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758737;
-	b=ObKNG2qFxAF1JR5S5Iaf4T9AP6EcNWkjPRcBMdl63Q1Mwjvm8BvnoCD17jE7upGlJMJY
-	 jbaMXoSvWXg1j1ujDCCq2elXgjvMXvf3txsbYdAkB6W6fskct9NTQV6dQQ6mqJvyix6Gj
-	 HxCCJnrmDpP9tzUJlMregQc3uTjfFbYsc/z7b8H2d+yoKKHFJ0HfHNMGnd9RB/ehx6NTB
-	 jVgL+rK1i7GdFRYESApupyhwnbk32G8yiY7MoD9m0EkrVIaFZW5c6dDw1vVMRVbmQWsA5
-	 ZhZXBaQmNIW3UDx9OhAGDXGqF922zQnI1janorQHIhIVX3iIkMKEslv5b75Xi5fFNsg==
+	t=1797763781;
+	b=ZvisR0kupLKRJqgojUnLvK0pUp5gTLtN26/bnG9iW4zoBX4Gcc/SckXGW0OZCqsOP2ay
+	 7zqwqnwqdMoinYFPqoIErBSuSO8uQFG21TRAHzuzgKwSPkS5qhwoxVjs1WT+4OZhh+v2r
+	 ZtiMRl60lqFuA6O5bdbnnv7Xql1qsz+J9NETtjsG5EDvtri20UY6l4wXb4ipZ9u3irHaN
+	 X6QZ7bipzsZP3ZJaQcJIIzQ+UfwhEAe69Mbn6dmHUuuKib+AselIQj2CHjQOp/5dESUWL
+	 VXSf3+aGw9t+WY51iTaNXEWnKT33fQCJ5rzj5rFmyfWWxJiudMJj6FWWf/kId25Or7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758737;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
-	b=BY3h/JMjbQHhNhdbElYiW4q0hALlvPk2sgCOfqMtahhzLEBbLhHNXXsvuyUuSsn4sL+i
-	 R7DGM7kRQai/1D5Olotp7top3zmgjDdRsbHosfuoE+2Sub/5M0sx75eBfDMQbZcs/utON
-	 Uy06KSQAVzWyBF1klCZFlDVi00ItYvXnf/B9RXlwx/D+zATWNJ65dx7yrQWy/SxHuxj67
-	 z+o1q+WHvfJUdExkCmWOaPyKFegZ/6y1bE3MLFu6MTFQ+RlocM6UsHtt+kwLodYm3yJOt
-	 GxP4dk5RMwoyL4pQ4z2aVwvLMXcaRqLaIZO6dpB1ooHCxZ9UzN4Qhm2j2xsIOOuJ5PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763781;
+	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=LbbnLeSK3hUhVtSPuai7DDUXN9SO37B0F5Pq3vyEuUM=;
+	b=QlUYDBKwm7nrP/5gAEeOVtxK2ljh+JiT5WsDHGrKAtHho6FrmjsS/Z0nFNFYwwonRCwx
+	 z4jTiIMu/tFKUn0/nW0DaNhg4wbFzdyByKnOTqh2/WXx5W4ivfutLALasFGITKIRcRgkU
+	 7GSjokKHycgpg3ohszYrUWlJNj2W7szUsCWbzY9qVhRNZsN5PJIpuT70V0BCQ5QLeHHOm
+	 adIQ0rOEij5TUvOerMU3dHqxNxbj6GgGIKp3RuHxPUeHrSP4cHuUW7nE784botxpbeBdZ
+	 zosavQ1Hxv0TDAeln6v1/k2iFMUpq8UJzJ0cMk/MdprCVftOVu1UUTI8Zu6zBuYbRzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=decadent.org.uk;
+	spf=pass smtp.mailfrom=decadent.org.uk;
+	arc=none smtp.remote-ip=65.21.191.19
+Received: from maynard.decadent.org.uk (maynard.decadent.org.uk [65.21.191.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D2606A31A;
-	Sun, 20 Dec 2026 09:25:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9491F000D9;
-	Sun, 20 Dec 2026 09:25:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797758737;
-	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=uvW4gRKgpO8nMNrCwu9Ha6ul0LsTy+hTQ8Ql79FNvXbQJPQzN4pJyIgskk2IZYutI
-	 dWPiVJz8gRgHfwQFQRef0j1fwL2KgSFiUmpT7voW6kWXRNhsdNT9WQ2oU/k9t3/ODx
-	 WvkOoCwDZkC8PTl+p/BvwhAGPBrv475WWBk5EhBM=
-Date: Sun, 20 Dec 2026 09:48:16 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-	driver-core@lists.linux.dev, linux-usb@vger.kernel.org,
-	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] driver core: bind an already claimed device even if
- drivers_autoprobe is 0
-Message-ID: <2026122040-flanked-outfit-346b@gregkh>
-References: <20261220083029.57763-1-vineet789thakran@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4FB606A31A;
+	Sun, 20 Dec 2026 10:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B4FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=decadent.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=decadent.org.uk
+Received: from [2a02:578:851f:1502:391e:c5f5:10e2:b9a3] (helo=deadeye)
+	by maynard with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <ben@decadent.org.uk>)
+	id 1xfETq-000Tqr-01;
+	Sun, 20 Dec 2026 10:49:29 +0000
+Received: from ben by deadeye with local (Exim 4.100.3)
+	(envelope-from <ben@decadent.org.uk>)
+	id 1xfETo-00000000UL6-2MUI;
+	Sun, 20 Dec 2026 11:49:28 +0100
+Message-ID: <5b98008e50f0da4117bd7925aad37093901431a4.camel@decadent.org.uk>
+Subject: Re: [REGRESSION] Bay Trail N2840: reboot hangs since xhci-pci
+ became built-in (25f51b76f90f)
+From: Ben Hutchings <ben@decadent.org.uk>
+To: Giovanni Aduso <giovanni.aduso@gmail.com>, Mathias Nyman
+	 <mathias.nyman@intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 11:49:24 +0100
+In-Reply-To: <CAJ9Dr-TxWKWQ3TtPmXQf+YodQAHh8cStUj2+BM7F9QQUNTUnvw@mail.gmail.com>
+References: 
+	<CAJ9Dr-TxWKWQ3TtPmXQf+YodQAHh8cStUj2+BM7F9QQUNTUnvw@mail.gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-n+6/ssQ3tCVPVc8j41zj"
+User-Agent: Evolution 3.62.2-1 
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -55,67 +64,54 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220083029.57763-1-vineet789thakran@gmail.com>
+X-SA-Exim-Connect-IP: 2a02:578:851f:1502:391e:c5f5:10e2:b9a3
+X-SA-Exim-Mail-From: ben@decadent.org.uk
+X-SA-Exim-Scanned: No (on maynard); SAEximRunCond expanded to false
 
-On Sun, Dec 20, 2026 at 08:30:29AM +0000, Vineet Thakran wrote:
-> usb_driver_claim_interface() can be called on an interface that has not
-> been registered yet. cdc_ncm does this for the data interface from the
-> probe of the control interface. In that case it only sets dev->driver
-> and leaves the bind to the later device_add() of that interface.
-> 
-> device_add() ends in device_initial_probe(), which does nothing at all
-> when drivers_autoprobe of the bus is 0. device_bind_driver() is then
-> never called for the claimed interface: it has dev->driver set, but it
-> is not on the klist of the driver and has no sysfs links. When the
-> device is disconnected, cdc_ncm_unbind() releases the interface with
-> usb_driver_release_interface(), klist_remove() is called for a
-> knode_driver that was never added, and klist_put() dereferences the
-> NULL n_klist.
-> 
-> Only root can write drivers_autoprobe, so this needs a privileged user
-> who changes it while such a device is being probed. It is a crash, not
-> a way to gain privileges, and syzbot reaches it with an emulated device.
-> 
-> A device that already has a driver was chosen explicitly, not matched by
-> autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
-> test dev->driver in device_initial_probe() for that: it is read without
-> the device lock, and a concurrent manual bind through sysfs can set it
-> and clear it again on a failed probe before __device_attach() takes the
-> lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
-> 
-> Always call __device_attach() instead. Give it a flags argument in place
-> of the allow_async boolean, and let device_initial_probe() pass
-> DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. __device_attach()
-> then skips only the branch that looks for a driver, and does so under the
-> device lock. A device that already has a driver is bound with
-> device_bind_driver(), and a device without one still honours
-> drivers_autoprobe.
-> 
-> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
-> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> ---
-> 
-> Notes:
->     Changes in v3 (Greg KH):
->      - No more boolean parameters. __device_attach() now takes a flags
->        argument, DEVICE_ATTACH_ASYNC replaces allow_async and
->        DEVICE_ATTACH_BOUND_ONLY replaces the new autoprobe bool. Callers read
->        as device_attach() -> __device_attach(dev, 0), and device_initial_probe()
->        sets DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. The logic is
->        the same as v2: the check is still made under the device lock, in the
->        branch that looks for a driver.
+--=-n+6/ssQ3tCVPVc8j41zj
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-You should split this into two, one that makes this a bit field, and one
-that adds your new change.  And don't use an unsigned int, use a field
-that you know the size of at all times (or an enum?)
 
-And this is for the next release after this one, the tree is closed for
-7.5-rc1, there is no rush here.
+Giovanni Aduso <giovanni.aduso@gmail.com> wrote:
+> on an Intel Bay Trail machine (Celeron N2840) every reboot hangs since
+> v6.12, and I bisected it to 25f51b76f90f ("xhci-pci: Make
+> xhci-pci-renesas a proper modular driver"). The functional change on
+> this machine is that CONFIG_USB_XHCI_PCI goes from m to y: with
+> xhci-pci built as a module the reboot works, with it built-in the
+> machine hangs. This is still the case on v7.4-rc7.
+[...]
 
-thanks,
+This does seem like a bug in xhci-pci, but I don't see it as a
+regression caused by the Kconfig change.  If you set
+CONFIG_USB_XHCI_HCD=3Dm then xhci-pci is still built as a module.
 
-greg k-h
+Ben.
+
+--=20
+Ben Hutchings
+It is easier to change the specification to fit the program
+than vice versa.
+
+--=-n+6/ssQ3tCVPVc8j41zj
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEErCspvTSmr92z9o8157/I7JWGEQkFAmsnsrQACgkQ57/I7JWG
+EQnJOg/9F2VAFFdxAQHWs8mvfM7BQjNNb+HOsmE1zT0itaA4llUlLMcTSuQjfNSC
+GDpRbtQLyi5xH3kN/3WWiNsB1B9OT5EnAx6Zi/Qj1dESQaG4fr/n8FrsDTOV5slw
+0JPJDPxf8Xi8JiVPoF3XfuF14Tn5y3hrE5jIRt/Ki2Z2VQBU+FtCs5reI61953ek
+CTcZH+eg3B8+KJa6eQjcb4gh8havdRwfkHqCeF1643cnOnMzoI2whrVSbvYHs5V2
+cILnn6tnVqlMZzBfzvsGGBeQOENzNLtuiHrdge+Pax4WuSSvQGiKK2yhvcx5tmF9
+MTf8BjwtPc1dg+wXh3vRsAURcUTFygeMrVVwGYYDRS7DKawWcE+PlH4ufxID+NjR
+Br9fF5L/U8LZMTcVM88l6L6MLCUi6SQFeQaycm9qC/nFr1xsTMgEJizgkRdP6QK/
+ooi/gVQxjvLkZtUsNAQLVwR9h5qg00juGFV9N3NoHnvMTtQlL0ReWhF57VjiSxb7
+HQqqQb3PMvSDALGAYLECplj1WdpWnU2DeVuVecp4n28f2Ujd1iZvT3gzOYo3lcqE
+Zx7F377B39ZO1pNAbYm46IITqX7VleHPh++9OLPh/9vNqJFLzbcllthDORB7pYnB
+gmyCuwOEjbF9utGcR8UA1bHUB3NashWakkxstgeFOEwx0juPBxE=
+=7d/1
+-----END PGP SIGNATURE-----
+
+--=-n+6/ssQ3tCVPVc8j41zj--
