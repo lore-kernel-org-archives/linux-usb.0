@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771555;
-	b=xU/O+FtjGqpM9ioqYpntqZGMXa6ZxDFk/rNpLJnj2bYRpfmEuLI0EC8BTXCUvQBwrXL+
-	 /FV8gxeHiKIoAjyjxULDGzTnPjnwZBGXLcPlQhvS9gf4shn6QFNaNB40IV4pigkAMo2hQ
-	 jred/kYhcPzIWOspOEe3whlxVCLdGtQkUC6SjJu4t5celAp8CXEX/pku1Cg15g7/yZ+X3
-	 Tir2xN/MRj+zVgSQY0B5HsfMsut6NUc/cETtxL7E7IoDwrUX5kipTZlGBFEACt4T46m0h
-	 6oEn5NFh46sZAFAo4y3Dh8KJeh9EJ2u6ZEPb4pKZSfANH9Gpy7OquinsJBGLO4O84iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771555;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=iX1s0KXGMgLAe+OeO0YLN18z9ODN9CWiuzrn8iniX9YizZedKYiZDbNiuYHFuyTTUlTj
-	 ZKvGjHWg1uHLdr/T5VLDhjLYBNrGG3ZwcmwqXsWlMrIneBkCIqfjzpBdG5IUkI/X8ZEfY
-	 hp9FOXisRocwA9yjF0FnsVekkN7LgfzRAJPKwvCVG657Y0tMetyZ1jWywFm8dHzIQ5iqD
-	 S6lbbAAj5krdYHWhzSytvq5EXTQ3Qh2xs0OIJnvq4fRXGsUaCUcIg64P8/i4ATV5BsjeK
-	 /rBm3P3pM9UIL+fiVVmef/fFh0Z+Wg6rVWuGc8kNyLdLfQu5InF21GYDksJUrjGfzSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797773441;
+	b=JN6P+EacMyr4sfpq9zbXY81Fxk6bwj78QNlThYPqvlnb01dOtEygIlIMMmjlGKt6bHdY
+	 8dzbGZxIcmPrzegILurRT8rh6b1oGiF5M5joS+bh3uRgRWf/c4JKZ5eb/nVV1sKc1QB5o
+	 rDGj7EUJ99RTKxVeWs1LsaKrf4ZJkIJjoHeIr6Azp92Wo1ly7/CxwZWjioIhVvIk4DXne
+	 wgQ93jVtQ109OaFjLhml1HiAZqheERZrbXMUPrOjlmmDYa6o3ZSpyt7mQ8tTaE06JWENp
+	 40Ksf2TBfJIX0VJDYtETvk2fseurRXEzIfwHOlD0H80rISWHkcRY/UWSff73/lgz5mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773441;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ztLZCx+vXV8BKJczGoy+EjHdzgKZsiVJldYpbw/GuE=;
+	b=SN6CrTukTSnYYVQPRbvarByfQ9o6kbnNNH5giLQhY0upgMeJ5BAP1IB2zK1dBVPZ3QBa
+	 J0gx/SK49NHk/UpgrRAk7bxmwVQWkTPvAdXOiDKc6v2BuaNBjn2pKNtDS102BoLzlihXV
+	 Ny6R8LFQKLwCY3wZvKlUTWMILLnP4xOSKcoXCNWwQ0jTy+jhVcUcMoWfgppbkNKKlICad
+	 whlkaU0bKaxsZxuBNmv3AlYiUTOINAzzoS2oUcS8M/HjIC9yY0iZBgAoSzKv+5XDo7OZl
+	 1/FfLXQwL36Ne/4sUsSWUqs1gG1oT9tP1Mf0ARgB7BuBWUgARF/nLSNaXu0CTv9FJXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7i7eAp8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F90606A31A;
+	Sun, 20 Dec 2026 13:30:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7i7eAp8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797773440;
+	b=SmBiqpA2UU85iWKMEnCW3rJeSe0AEgubIh+iCvLnpkeXFlpUZBtqNv3Dpue2QWcFAZBp
+	 tO9Tx/OPncW7uF7UEKLCU1PLeurWD5CuXraZUazvrvZxXeG/HUYVwdMUyZGNuOBK3BF1g
+	 mBObbuXuF16khvkfqMa5AQwpNDoKsihnZnPNui09f+FUm8B9YxCgs0BPpMfyTOmpqjor+
+	 nPHG6MZmnJoDpmmmVFFlC8PFf4R5Y2QxfrkZ5uNoU8ESiOa3BM2Ec+zV9C1LJ48jmW4gy
+	 qtGIBe7qSVj4kdfjMFA39afuNX9+hXztVcDTNEqbf7AX8aZhoo9HTLco/LHaeppfC1g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797773440;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ztLZCx+vXV8BKJczGoy+EjHdzgKZsiVJldYpbw/GuE=;
+	b=fSt9lA0WC7rLLRaRVBJFmaZyYWZCReNDJLyu8eJtoMobtg5k4J/HQHQS8n9Y1XTOBBFB
+	 iLOjBwiUhSo8HwJjRS0aWGM88G0n7I2zO1+36ZFtXwkQFeiHbwX3v/Llrr3BaUVdNDAlE
+	 zPO0Cu+CB8Oa7zsjjKN9ftGIAyQ+NKYljMGrK3YzzQs5LQhSyc+Lh0Hfg7cEyzluNakre
+	 HkHkmYMaOkW0h3mXdG0QA+yBLeHlcQEYtadQza31QYsSEb8dugmt78ckgBgLXC1uxk6u0
+	 g1bZzuxA6Sdzbr7X5tlemE6iZc6axWQU2t8a6365843a9kz+FBuQUu4D6JRN00ov2EA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4832E606A31A;
-	Sun, 20 Dec 2026 12:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4832E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B82C953402DF;
-	Sun, 20 Dec 2026 13:59:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797771543;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=nl7pUdvyFl8UE6mt7g6qVxj8rCTcH5qKAID5zxpCkJpByzj1LDYr5lxfs6SkukFustpRPA
-	H8wi8i+1jO0+VZL2v5Eb+QGl9Ulcn7Ln/d7laTV4mJFS48+aLBrn6d1fxANCSgJyNGs5qo
-	lJSrTef8kGn+cvVwxzOPvp5d4souTWQ=
-Message-ID: <c61636da-fc3e-430a-8846-a5f41b7cc7c8@ixit.cz>
-Date: Sun, 20 Dec 2026 13:59:03 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F6B21F000D9;
+	Sun, 20 Dec 2026 13:30:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797773440;
+	bh=1ztLZCx+vXV8BKJczGoy+EjHdzgKZsiVJldYpbw/GuE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=e7i7eAp8z+ZlP5D9jjofFINqImTeBm4+2I4c1bTuxoICbo/eIJLOChzKal3s1xKEy
+	 0X+MqLqIR0jWEr600qwOUf+tFeKNsvxyyHPNW00o5hkQPIHkFZxKnWrrJwPdcodBCI
+	 tNCKHIMOIvKl1J/jSVuEQftiGuESkcr8944PABslvlMWSEtjX6lxfj4+W6tgzpXhgX
+	 FFGGezqpA1o704h4W56M2xRMb5cJkwIrpkZBemwemAS4hgkn1ZahtH0CbFpNGx3HoZ
+	 w7j4bWNxnA4HUSPjsaFia1hFj518i+WHaB0U2iU8uBipkgwow7PW/ieO3d/ceZJM8Y
+	 onPTWeSrGQ50Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8F8B755CB5;
+	Sun, 20 Dec 2026 13:30:39 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 13:30:37 +0000
+Subject: [PATCH] dt-bindings: usb: amlogic,meson-g12a-usb-ctrl: Add SC2
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,148 +82,80 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
- <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-sc2-usb-v1-1-e87b05065763@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHzYJ2sC/yWMQQ6CMBBFr0Jm7SRtg9h4FeOi0w4wLqrpgCEh3
+ N1Wlu/n/beDchFWuHc7FP6KyjtXsJcO4hzyxCipMjjjBuucQY0OVyX0qWdPw9X45KHan8KjbP/
+ S43myrvTiuLR7MygoI5WQ49ymFqIeM28LnnV7g+P4AYY9QC2SAAAA
+X-Change-ID: 20261220-sc2-usb-8d4e8b6508d8
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797773438; l=1829;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=rL2AlTMtHPA1i9Nkwt+FJpYzW7IKr24bNcSvoqFxYzU=;
+ b=s43XbMbYUywKB3/SMwCYZaKK66bUxFdMDE2fZe7dtIhbQQNPlQYPBne4jLc7zHO1v38FtmkVI
+ VUS8Ok7oh/mBwSSLJsHJjRbJmPm+L8xIlNI/Bfi0b29/Ij7GXe9gURt
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Spam: Yes
 
-On 20/12/2026 13:05, Andrey Derkach wrote:
-> On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
->> VBUS support will be added in a follow-up series after this one is merged.
->> Supporting VBUS will likely require refactoring parts of the SMBX charger
->> support, which is why it is not included here.
-> 
-> With your PM660 VBUS regulator from linux-next (a56804a01dee and the
-> pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
-> start_toggling change from my previous mail, the gen1 port also works as
-> a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
-> pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
-> try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
-> 5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
-> 
-> - Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
->    Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
->    1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
->    is the USB host and Ethernet runs without loss (the first hub in both
->    plug orientations). The second hub also shows Ra, and TCPM turned
->    VCONN on.
-> - A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
->    reads.
-> - Unplugging while sourcing turns VBUS off at once, back to toggling.
-> - A charger plugged into the first hub while the phone powers it: the
->    hub detaches and comes back as a source with PD 5 V 3 A, the phone
->    becomes the sink and the hub's DR_Swap makes it the host again, in
->    under a second. With the charger removed from either hub, the phone
->    is the source again within 1.5 s.
-> - Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
->    boot.
-> - A power-off while sourcing stays off, and the hub's charger coming
->    back powers the phone on (PON reason USB_CHG).
-> 
-> On the SMBX side nothing was needed here. While the OTG boost drives
-> VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
-> POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
-> discharging and never reruns APSD. The regulator sets 1.5 A once at
-> probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
-> soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
-> BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
-> over-current without that.
+From: Mayank Raut <msingh2127@gmail.com>
 
-Generally if you can add this functionality and test, that would be great.
-I assume this won't get tripped by all combinations, but my guess would be some 
-devices + specific HW could cause an issue.
+The USB glue of the Amlogic SC2 (S905X4) SoC has the G12A register
+layout (two USB2 ports, port 1 OTG capable, dwc2 for device mode and
+dwc3 for host mode) and works with the G12A driver data. Add it with
+the G12A compatible as fallback, like S4.
 
-Also see [1], if you want to improve the PM660 support. I currently don't posses 
-any functional (sigh, bootloader locked xiaomi-lavender).
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
+same peripheral register map for most blocks. Mainline has no SC2
+support yet; this is part of a set of small series adding it, ending
+with the SC2 SoC and Jio JMSC200A board device trees.
 
-[1] 
-https://lore.kernel.org/linux-arm-msm/f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com/
+Testing: Built on next-20261217 with the combined SC2 series.
+The revised device tree has not yet been booted on the board.
 
-[...]
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
+---
+ .../devicetree/bindings/usb/amlogic,meson-g12a-usb-ctrl.yaml          | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
-> gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
-> than that. It's harmless here, but it may matter with hardware Try.SNK
-> also enabled in start_toggling.
+diff --git a/Documentation/devicetree/bindings/usb/amlogic,meson-g12a-usb-ctrl.yaml b/Documentation/devicetree/bindings/usb/amlogic,meson-g12a-usb-ctrl.yaml
+index 336ed64170c6..4ed59e02f80e 100644
+--- a/Documentation/devicetree/bindings/usb/amlogic,meson-g12a-usb-ctrl.yaml
++++ b/Documentation/devicetree/bindings/usb/amlogic,meson-g12a-usb-ctrl.yaml
+@@ -40,7 +40,9 @@ properties:
+           - amlogic,meson-g12a-usb-ctrl
+           - amlogic,meson-a1-usb-ctrl
+       - items:
+-          - const: amlogic,meson-s4-usb-ctrl
++          - enum:
++              - amlogic,meson-s4-usb-ctrl
++              - amlogic,sc2-usb-ctrl
+           - const: amlogic,meson-g12a-usb-ctrl
+ 
+   ranges: true
 
-Please rather generate patches addressing the problem than the "sloppy" LLM output.
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261220-sc2-usb-8d4e8b6508d8
 
-Instead of transcribing the DT, pasting the whole snippet would be easier to 
-read too.
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
 
-Reading a patch generated with a help of review-prompts [2] would be easier than 
-this elaborate :wink:wink: (don't get discouraged by the review part of the 
-prompts, it's useful for general kernel work).
-
-David
-
-[2] https://github.com/masoncl/review-prompts
-
-> 
-> Thanks,
-> Andrey
 
