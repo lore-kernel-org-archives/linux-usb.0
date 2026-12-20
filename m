@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728076;
-	b=LBw9K3QC0QLM1zwLsytE6UhMkOSl9zI6loUfAd2p5smMET9KwXQKwdxAhM2FpixfxDrw
-	 FuzSbFulxy6/fyJ/c1IZDAhlz07WzI2p9Lv4hdTe2zBNagH0K98P0uDRdNz9f1S5smK3f
-	 A0ufKGicslzG8c7hRo3BxT7vQkKlEq3TpkzkXtfi4jd3lsib4SdKu8EIDkEpYU4VzXp6S
-	 E1b0+T1nO5eK2iDgnfGpLrfBxQrJHc+BlXH+UPFl8UMpgmiPtfmOrfnUIRWFWa80VfvGe
-	 Vpj8pUjmGAvGMPzeVUbPtpnAR/hKyYG4yzjY+T8mazpCg8W6v4dYSPtwR23WFRpl8mQ==
+	t=1797728077;
+	b=tjxivNgsE7WzDwfLGt90g8t8Lr6f40rlGxJ1DBglM4s5qj+AkopiWwkvUtmcHmk2R7Jz
+	 Eral6lcakVxc34C4aqKvXVAr6vE4OSnaV5HxOMAtcIVibSNO4WxZhZ6ifz2fZRAiSYyPT
+	 Msqnc7knx9bw6BgNiuvqgLos44BuWL2TNgrEil5+N1nvFH5BTuU7fChP2/pMjzEzpc0ZO
+	 eAoj+d6PYI/R31YB6Puv+msGOdcGbDFbIOXNdxw1XXuhETEYJCaE03C1GWWKzrloBBW/n
+	 rI6mfJrD8OgdZ7upecnA+23atEfUmt6zHmxRvqNBMro411Tifmjn3IQzp9jhQVdKSfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728077;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UlRdoJYsJsoukSspOJNg8jPGK+BOvKuz4J6UR16QhqA=;
-	b=x1AFmLPjVMGJ4LC5Na+PEcPYxLO+/62EMs37aX5M8/qF+PybjPV8OZsUYOM5IcXtlCML
-	 fBe6lSQBb4z04F1lUpfonojvRmz8hZfQgKIHl4cAuT5cP9eE61nr73Y2VsEe/fF5pROm1
-	 hMWJbrrJCXNTZIzCcfvoNWB9225O1mk0ipEuDvRE9IZnKPouIEWOmH5HrOWFj9w/ipjrp
-	 1MmnKZyVjAhVBxQcw2ewhCKgCNfTczocBDOQV36FjDpCq2Vhya3WzMnhdzM12Ezdkx6ZE
-	 eCtyjPK8dSXkQhmg2Jrcr1XjDBjqH8l+Tk5tBgXzP/nxCJbVqoH8l2gn/Fs7jSbBdhQ==
+	bh=TZecqpd+nnR9go778id/MFYEC49jf3XTbLuxKKbsVCM=;
+	b=lBKW8j6ssG/2hKDMP5ntEncLntHujjWmfuPH0ArY9/mSqGPnO2wj8xOVc+X5auwskClK
+	 Ketqf1IRpP0D5Gqv7zGuADYD+kPp1Aw92o2BpsWF1PNJ/YIzzs0IGNxlzU29Mi4YYnRgK
+	 A8AgG2Dt61bC9geq6eBVKNWZRRlIUiMYKwVMIW63r+xLCUhqKMKkrul22AEr53pEA/vZA
+	 IUa+vb/Sb8FWxpUxtCFUljeY13MDSRbLeKB1zk1APMjtqjXXRJTd9GYC9m6NjWS437rrm
+	 7e2a+KpWGSJAv4QkZ6JLvu6dzu9ZM2MHCEh9EMzySr2mt1Xeo6TORr8EmCwq36+RWAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oTXK+F/o";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHXNmCyw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FF3606A332;
-	Sun, 20 Dec 2026 00:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCD9606A334;
+	Sun, 20 Dec 2026 00:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTXK+F/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DB291F000DC;
-	Sun, 20 Dec 2026 00:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHXNmCyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849591F000D9;
+	Sun, 20 Dec 2026 00:54:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728075;
-	bh=UlRdoJYsJsoukSspOJNg8jPGK+BOvKuz4J6UR16QhqA=;
+	s=k20260515; t=1797728077;
+	bh=TZecqpd+nnR9go778id/MFYEC49jf3XTbLuxKKbsVCM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oTXK+F/oy8R7+YieoQseZPiEv8NY2cpmJN0C62MXsKa4D3FFhSVhMiznpH5Hwiaps
-	 /pbAbZ5teS+q599cEbzviuKqslxpdQowLb2210De+aWtuF2hbxMTJ34QLBjdM/gg3f
-	 wU69rUyDnD8D2IVMlaE0JVs18OgphbfwaZUi4F8iI9fFmZic1s1VeL1ZEzbIicSCS7
-	 QMKrG7Iusn6OvvuOpClUpUDwcTI8b/k1yYpkmEyKRp9RkyIXqOII9bt8ZoocSn9Lh8
-	 g2ZT5KhL3owcdO2NAvj3cMh//cfyiIqZ8mIxb2qgFtIMy2bKnQLtPewLGPYJFZOY7x
-	 llfyPBdzW2yzw==
-Subject: Re: [PATCH net-next v12 04/12] r8152: fix flow control for
- RTL8156/RTL8156B/RTL8157/RTL8159
+	b=EHXNmCywYkRM52hrGgP3/5ZbU2NeSBzE3dA54tk0WtrdP9Z3+Q7nYgCMnm1IM2XMh
+	 j7JYmTqpKirhuBGNFjyJPVjKDL1AqLDHHZgW95NprSOe17yniHysbkgP14rxfidMuU
+	 xVIl2rCSxhjcfJTagladuomWGaVUEkALYYR1/F5DL7oLMJqhuh3lJPVs49MmiefDc2
+	 ssK24GW17yn9U0dBP+IEkpV1l6XeUtbh3BERc733hjmyapWkvXjnEk2npgl2jcF2r6
+	 IO0kwoWKWRmSHQTZB7WuO2DJRCIX/mXdAAnQNxqYAmaHKNeZXmW0F6jsLL1Ra+hrp6
+	 u0L2/9n9P8vbA==
+Subject: Re: [PATCH net-next v12 05/12] r8152: split r8156_init by generation
+ and factor out wait_autoload_done
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sun, 20 Dec 2026 00:54:34 +0000
-Message-ID: <179772807488.3147.15644956210438450509@kernel.org>
-In-Reply-To: <20261218053749.45769-5-nic_swsd@realtek.com>
-References: <20261218053749.45769-5-nic_swsd@realtek.com>
+Date: Sun, 20 Dec 2026 00:54:36 +0000
+Message-ID: <179772807605.3147.10148015770102186832@kernel.org>
+In-Reply-To: <20261218053749.45769-6-nic_swsd@realtek.com>
+References: <20261218053749.45769-6-nic_swsd@realtek.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,164 +71,89 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] For RTL_VER_16/17, rtl_fc_pause_pkt_en() decodes the raw
-  PLA_PHYSTATUS word from rtl8152_get_speed() without checking…
-- [Low] For RTL_VER_10/11 (RTL8156A), rtl_fc_pause_pkt_en() is called
-  from r8156_init().
-- [Low] r8152: simplify fixed pause packet limit lookup in
-  rtl_fc_pause_pkt_en()
+- [Low] The commit message says "No functional change intended", but the
+  new wait_autoload_done() helper in drivers/net/usb/r8152.c does not…
 
 --
 
-r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
+r8152: split r8156_init by generation and factor out wait_autoload_done
 
-This commit moves the per-family flow-control setup into a new helper,
-rtl_fc_pause_pkt_en(), and extends it to RTL8156A (VER_10/11). For
-RTL8157/RTL8159 (VER_16/17), rtl8156_enable() now uses the negotiated
-link speed to program a new PLA_PAUSE_LIMIT register. AUTO_SPEEDUP
-clearing in r8156_init() is split out and still applies only to
-VER_12..15.
+This splits r8156_init() into r8156_init() for RTL8156/RTL8156B and
+r8157_init() for RTL8157/RTL8159. It also moves the repeated
+PLA_BOOT_CTRL AUTOLOAD_DONE polling loop into a new wait_autoload_done()
+helper built on read_poll_timeout(). The r8153 init and UPS paths are
+converted to use the helper too.
 
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index 05ff4af9e2eb8..bca9f607e0f37 100644
+> index bca9f607e0f37..aa07659a30544 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
-
-[ ... ]
-
-> @@ -5962,6 +5967,105 @@ static void r8152b_enter_oob(struct r8152 *tp)
->  			   RCR_APM | RCR_AM | RCR_AB);
+> @@ -4178,6 +4178,23 @@ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
+>  	return data;
 >  }
 >  
-> +static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
+> +static int wait_autoload_done(struct r8152 *tp)
 > +{
-> +	int log2_ratio, ratio;
-> +	u16 num_pause_pkts;
-> +	u32 ocp_data;
+> +	u16 ocp_data;
+> +	int ret;
 > +
-> +	switch (tp->version) {
-> +	case RTL_VER_10:
-> +	case RTL_VER_11:
-> +		ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER,
-> +			       CTRL_TIMER_EN | (1000 / 8));
+> +	ret = read_poll_timeout(ocp_read_word, ocp_data,
+> +				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
+> +				(ocp_data & AUTOLOAD_DONE),
+> +				20000, 10 * USEC_PER_SEC, false, tp,
+> +				MCU_TYPE_PLA, PLA_BOOT_CTRL);
 > +
-> +		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_CTRL,
-> +				  FLOW_CTRL_PATCH_OPT);
+> +	if (ret)
+> +		dev_err(&tp->intf->dev, "autoload done timeout\n");
 > +
-> +		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
-> +		break;
+> +	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
+> +}
 
 [Severity: Low]
-The commit message describes this as "the FC timer +
-FLOW_CTRL_PATCH_OPT sequence that RTL8153B (VER_09) already runs from
-its pre_fw/post_fw hooks, applied directly instead."
+The commit message says "No functional change intended". Does
+wait_autoload_done() keep the timing of the loops it replaces?
 
-On RTL8153B, r8153b_post_firmware_1() sets FLOW_CTRL_PATCH_OPT and
-FC_PATCH_TASK, so this only happens after the USB firmware has loaded:
+The removed loops in r8153_init(), r8153b_init(), r8153c_init(),
+r8156_init(), r8153b_ups_en() and r8153c_ups_en() were bounded by an
+iteration count:
 
-r8153b_post_firmware_1() {
-    ...
-	ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_CTRL, FLOW_CTRL_PATCH_OPT);
+	for (i = 0; i < 500; i++) {
+		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+		    AUTOLOAD_DONE)
+			break;
 
-	ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
-    ...
-}
+		msleep(20);
+		...
+	}
 
-Here, r8156_init() sets the same bits through rtl_fc_pause_pkt_en(tp, 0).
-That runs before hw_phy_work calls rtl8152_apply_firmware(). RTL_VER_10
-has no fw_name in rtl_fw_init(), and RTL_VER_11 loads FIRMWARE_8156A_2.
+That gives a worst case of 500 synchronous USB control reads plus 500
+msleep(20) calls. This is at least 10 seconds plus the read latency, and
+longer with msleep() jiffy rounding (roughly 12 to 15 seconds with HZ=250
+or HZ=100).
 
-Does the FC patch task on RTL8156A depend on code in the downloaded USB
-firmware? If so, the VER_10 part of this fix would have no effect. On
-VER_11, the task would also be armed while rtl8152_fw_mac_apply() clears
-the USB breakpoints and rewrites patch RAM.
+With sleep_us = 20000 and timeout_us = 10 * USEC_PER_SEC,
+read_poll_timeout() uses a fixed 10 second ktime deadline. Between reads
+it sleeps with usleep_range(5001, 20000). So the maximum wait is shorter,
+and polling can run up to about four times as often.
 
-This may well be fine. Before this patch, rtl8156_enable() already
-toggled FC_PATCH_TASK on every link-up for VER_10..15, VER_10 included.
-r8156_init() also already armed it for VER_12, which has no firmware,
-and for VER_13/15 before their firmware loaded.
+A plain timeout still returns 0. Suppose a chip's autoload takes longer
+than 10 seconds but would have finished within the old bound:
 
-Could the commit message say that this task does not need downloaded
-firmware on the RTL8156 family?
+  - r8153b_ups_en() and r8153c_ups_en() now go on to
+    tp->rtl_ops.hw_phy_cfg() before autoload is done.
+  - The init paths go on to r8153_phy_status() and the rest of bring-up
+    before autoload is done.
 
-[ ... ]
+Before this patch, both kept waiting.
 
-> +	case RTL_VER_16:
-> +	case RTL_VER_17:
-> +		num_pause_pkts = 0xa;
-> +		ratio = 10000;
-> +
-> +		if (speed & _10bps) {
-> +			ratio /= 10;
-> +		} else if (speed & _100bps) {
-> +			ratio /= 100;
-> +		} else if (speed & _1000bps) {
-> +			ratio /= 1000;
-> +		} else if (speed & _2500bps) {
-> +			ratio /= 2500;
-> +		} else if (speed & _5000bps) {
-> +			ratio /= 5000;
-> +		} else if (speed & _10000bps) {
-> +			ratio /= 10000;
-> +		} else {
-> +			/* Link down, or a rate the driver does not advertise
-> +			 * (500 or 1250 Mbit/s). Disable the limit; the next
-> +			 * link up programs it again.
-> +			 */
+The "autoload done timeout" dev_err() is also new. None of the old loops
+printed anything on timeout.
 
-[Severity: Low]
-For VER_16/17 the if/else chain already decodes each supported rate
-one by one. The comment further down lists the six results (2^0,
-2^3, 2^7, 2^8, 2^9, 2^10).
+wait_autoload_done() still uses the same read_poll_timeout() parameters
+at the end of the series.
 
-The code still reaches them indirectly. It starts from
-num_pause_pkts = 0xa and ratio = 10000, and divides ratio by the
-speed in each branch. It then subtracts ilog2(ratio) and applies the
-2 * ratio > 3 * (1 << log2_ratio) rounding step.
-
-Working it through, this does give 0, 3, 7, 8, 9 and 10, so
-PLA_PAUSE_LIMIT gets the right value. But a reader has to redo that
-arithmetic to confirm that the rounding matches the datasheet. The
-ratio and log2_ratio locals, the divisions and the ilog2() call only
-exist to recompute constants.
-
-The commit message says the datasheet gives a fixed count per link
-speed. Could each branch assign num_pause_pkts directly, for example
-num_pause_pkts = 7 for _1000bps? The existing comment would then be
-the only explanation needed, and the fixed-point rounding would go
-away.
-
-Is there a reason to keep the formula, such as future rates that are
-expected to follow it?
-
-[Severity: Low]
-For VER_16/17, speed is the raw PLA_PHYSTATUS value that
-rtl8152_get_speed() returns, and this code never checks LINK_STATUS.
-The comment and the commit message assume link down means no rate bit
-is set.
-
-Can the rate bits stay set while LINK_STATUS is clear? The
-is_speed_*() helpers mask with LINK_STATUS for that reason:
-
-#define is_speed_2500(_speed)	(((_speed) & (_2500bps | LINK_STATUS)) == (_2500bps | LINK_STATUS))
-
-As far as I can tell, every caller of rtl8156_enable() is gated on
-link-up. set_carrier() checks BMSR_LSTATUS, and rtl8152_post_reset(),
-rtl8152_set_coalesce() and rtl8152_change_mtu() check
-netif_carrier_ok().
-
-That leaves only a link drop between the BMSR read and the PHYSTATUS
-read. The next link-up reprograms PLA_PAUSE_LIMIT anyway.
-
-The decode also assumes only one rate bit is set, since it checks from
-the lowest rate up. That matches how rtl_set_ifg() and the rest of
-rtl8156_enable() test these bits.
-
-Would it make sense to check speed & LINK_STATUS first, so that the
-disable branch also covers this case? It would only be a defensive
-change.
-
-[ ... ]
+Could the commit message describe these timing and logging changes? Or
+should the helper keep a bound equivalent to the old 500 x msleep(20)?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218053749.45769-1-nic_swsd%40realtek.com
