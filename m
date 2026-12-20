@@ -1,92 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806041;
-	b=VR+UW58PsF1poJXSgmMlAPkcPBXmkBLOIBlnUZ3enbpWkUR3EXVelSPwS5uWzjZ+N2hd
-	 CM5wEL7NC78W1PzcOFS+hkhQbgT4cDXyq7z2HIXPw9lYkqvSlWly5VVXjEoTFieu0P0QC
-	 8HqWQ11NYmosE9Ycz57l7P7oNWQKUmvyx7VTgr0To5S3JCnpka2tu/oSkaXEFDDrIIbex
-	 IBCNLknRF+XruR+sFZda2D9n1RR9+RjYMx0ZjZy4IMMTjuRgQ58L9rqtYUH8vfCbvPeZ3
-	 5kKX9FrAnpHTwymDRQJd6Boo153wunfXvf0+zqf2GQs0EVNgu3TerJ9Mj78KtIEml9Q==
+	t=1797806114;
+	b=S138yBGeBu9PK9y5EoSNitX/OIIBWeqDsNIZjymKvTXpUj67R1tH7r0Q/y2g0y9ID7ZP
+	 vzvypPCFY+7uiCywleF5N7v5HalLg44OAtcn6Fa1bjTrk+KBBtKHJPJynlGPsg25BIGH3
+	 TIbLs8wFP3kS1+Qnmo05MWMbJsNO/S2aH7CMRrUb/eUF7CP2q57NmK3rbevijMTZf1Ocd
+	 3uX8/byO+naCSp+noZkAuwoOboYO5eLwwsw63F1bWD+HD8sNxK181xnzELySNgEYEsy1U
+	 fJe2ew8EIc4tZtxD/AJ9GRWORHwEXOIH1a+KDmAK+6vpEZJMG/Qmg0zztGm/R+3oyVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=01uGxdtxlXTgA2RS4EHbuto/EjLQ4Oi+gIZoB1FoKH9SF/b8YrvMHciSRKkHTIp8yi3g
-	 kSur0648tEtgbnah7CRp0JzZdscdHmTDsZ4jO42Tx6XDymSh9BVVrd6l7oZFeXnJj0Gp3
-	 x8PHjMg5bewvgi11fnxykDLvvKcainOPlV7IEDRrtI/t/xsZ6XJg2vi0AKQ+gqAxp17Ne
-	 cKHcY6x4OynGNUszPEnDAysuAlWH+1h0p/RNJ4Hcn48c6iiYb6tG9r43eDxk0njhYduF+
-	 UQTsihG1drR/g6vWbw8w8l4iKhydxuL3kXf+fwbLuHO47u/kWjvnCDtOpWGI091ByZA==
+	bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
+	b=LRHAnapNIqd4I9YaorvmCoSAs3EGQbSPiRwyHSc+sLiLUdKovm8ek1Hf6HZRMqeZiMPi
+	 anHlJWOhp82SHuslUBSKH7u74tQsHouewZo8fHPuGzJucNE0HXDmqqGiTRpOAjPbFUEv7
+	 +ATjoSNkAZLpfIStjwjpnRTRbLtSuwaJbdHP0+JjtR3IwlEAsFOhQlCZYCLPCVVJac9P8
+	 KXuGpyqWqXV8krn9lnOlnFqGWtR3MVf4Ph/eRH4Kzhjk1MSwZdx2409rzNH58Gcvdbntz
+	 VyG+614Qh+iQ13o8xku8NfZeOAk32DkPhJ259nzXyd+cbw8IP/i9avfFa9hHNf8Mwhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oca4JBq8;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8D3606A31A;
-	Sun, 20 Dec 2026 22:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633A0606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 22:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 633A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id E5A3F44A23;
-	Mon, 21 Dec 2026 09:33:50 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797806030;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=AOmwi8FLHBOZ6cVXiPRAtes95WmCq6R6Z1vDhjB1Vq7PkN2uIghgkX0PkUpswyx82eOmBC
-	rlQDZJqVz87DaBxlBdVDNpNSOmfee8VY9IPXSr2+O7ciDz9DoZH9WSTMcWKw2Wp9QDl4mK
-	cBw+Vce/NNLR8H2Gqfe33712cKc+0ch+sru3I1IHJyCqZhWuQ947rBVgmjVbWzw4yLzJ01
-	VdY2z0bXCO1GQlh0F7CRCpOpNlV8H+DPiu8wkhyX/GYWyoS18TDp0WMQ8c5fejZ64q9whG
-	n5xPvcj+g0sSfa6VZl0unM5aPRF9RdSq1uIF1nD2S5uLvU+g0DVBmfs8jtBcvw==
-X-GPT-Reason: Legitimate technical email: the message is a kernel
-	patch submission ("[PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host")
-	with a Signed-off-by trailer, which is typical developer/mailing-list
-	traffic rather than marketing. The sender domain d-silva.org matches
-	the listed personal addresses (alastair@d-silva.org is one of
-	them), and From and the sign-off identity are consistent with no
-	brand impersonation. There are no URLs at all, so no link-domain
-	mismatch or shortener can be flagged, and there are no credential,
-	payment, or bank-detail requests. No urgency, countdown, or fear-tactic
-	language ("act now", "device infected", "subscription expiring")
-	appears, and no marketing copy about health, supplements, crypto,
-	or gambling. Authentication results (SPF/DKIM/DMARC) are not shown
-	in the provided headers, but nothing in the content suggests a
-	spoofed or low-reputation promotional send, so spam probability
-	is very low.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	=?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Mon, 21 Dec 2026 09:32:54 +1100
-Message-ID: <20261220223254.3478569-9-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220223254.3478569-1-alastair@d-silva.org>
-References: <20261220223254.3478569-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oca4JBq8
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd81927addso28423605e9.2
+        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 14:35:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797806113; x=1798410913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
+        b=Oca4JBq8cPDp+uF6S+51TUHF/T3Hk5iGrtrIgjwPAW/z6NwtkgnEDyI9JWDwnnsmc1
+         oAdhI41dIAA+mElS6jzGdIX6KV++7pEfIeBZQyewtqff3iwBtvhFGzhBYjJGTWYDffve
+         EIPTXObOrkBDeJRN4/WDCyTUpzD+XoEyIS9bV7Goe751+PNoxTXAGINUobKmuPeiWDQG
+         i3XRmdwpGQtVheSlwEBj+rw5x/BhMHoTUcIc8FS7iQomT4wtHPYQ5Xlpg16t+P2u8VwL
+         BA2O8sCdVhW0BJjPTyabCk8gaUC4iQ0N4r51j27rvrndDQA9GsbuNHOdunFa0xZalSZM
+         NZ+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797806113; x=1798410913;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
+        b=q2RExkdiaNWYSE47Zcm7SOWAkw2ea9hpGAUlyOZHF3j36BC1s3vYAfMvWJf0Vciau1
+         UvPj2uAaNhkkaN73t2QTRweS1ftaKf3SCiQDkpduli5BxKsjSwxk5YE1ahMYg1JWDDdh
+         A2iyJ0/Z3wm/B0mwHlwbNXvfaesP+CgVAnu/jCAVFfVH0110sjeWN6TNfOWKFOA+fbvI
+         KTKykhDml+Tb+L6I/hYqEiKoGkeixlQxA6hzXQrOOrwXqmlleu0idzDfWqIMV2y5RZh5
+         Oq+jnvv35FsZ0uh0RIYLQ3CZOL5cgj0qUP1UpTQAFwYIyCB6B5ZfA3R6QLjjbPSJ4ecj
+         Z7fg==
+X-Gm-Message-State: AB4q+uHbdtDUVKfiP30AgDD28OYv8VH0+6qndcKg8jeiySfHoPlMmbOR
+	U4ckeRy2tITjCu8pSGw4yvOleNpH98551KOx7n+naN/GciiiXtzVwLGI
+X-Gm-Gg: AZFdTZe80jo5vEcyRgGrGT7Ma38cXWSiPcPIRwmZ/E6i5NN4xdc/6rs3KOwMJv3SWg3
+	9cIEllCSEI3i6HVBwLaUoCVY3R59hL+ym6hWkPtSGgOZOaK2Z824i3snzcEeBwf+qh5liaS1rqu
+	txaDhT284PK/Ryj0FX6iDn3vd277gw2apdPBjBeeOP9Te+icqAjq/YTup8qgWjIY7ivrn3CBVVM
+	Cg/gFO1IsA4Nl4/XhncA1zcNFfcfBBPY4dd+qS+dt2/XFEuTkNO0UcLKVlk1iiPQCl3HEzwvTag
+	fKI1Cm21wMpZXpa8recLlUp7D90BTMXxOFz8wZxIn5VFJkihIWcPlNWn7fJtDICz7j5Xd6wUFlW
+	o4BHMjWrKrS58Jfk6k0uN82tGCX52fVnuCBn8S6OOSM0iU+6cTn/0PKp9jeXlhcMFkGgtTyucRn
+	Nr8jltzO3Jnik5j8wCP6yEEMCAi3+Xjr94UHqbx1T9/3LCHmXV34iO3tG5uzpz547Azted/6RmW
+	SqYdxO/VyjjnQVDlmbM2LV2Ingk1vpfu2ONRhaA/fOoS3XO8irL/DJUf3JYEGrrjAy7MKM60pDs
+	Ce+6+F3lkSpZHekSLeub8WPReZ8XDDWs4gra9H387/CMcpKH7RvMLbv1QUvFEJc=
+X-Received: by 2002:a05:600c:5395:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdb7cfb252mr52595715e9.20.1797806112550;
+        Sun, 20 Dec 2026 14:35:12 -0800 (PST)
+Received: from foxbook (bfi180.neoplus.adsl.tpnet.pl. [83.28.46.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm168885935e9.13.2026.12.20.14.35.11
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Sun, 20 Dec 2026 14:35:12 -0800 (PST)
+Date: Sun, 20 Dec 2026 23:35:19 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Michal Gawronski-Kot <michal@gawronskikot.com>
+Cc: linux-usb@vger.kernel.org
+Subject: Re: xhci_hcd: AMD Matisse [1022:149c] dies during S3 suspend entry
+ ("not responding to stop endpoint command")
+Message-ID: <20261220233519.1d3081ad.michal.pecio@gmail.com>
+In-Reply-To: <CAHLUh98x3wMb7nPv7DaKisOAhkZEzXp-ezKdfBOsHji8fSpe-Q@mail.gmail.com>
+References: <CAHLUh984ekPUaovVqrUaC7=6Uzf6kbRoYHqf26sj2m6raqGWOQ@mail.gmail.com>
+	<CAHLUh98X+CsOfJ+GPsPQb_VF8hPyrxfsJUTqQq4J1-SK=rErdQ@mail.gmail.com>
+	<CAHLUh98x3wMb7nPv7DaKisOAhkZEzXp-ezKdfBOsHji8fSpe-Q@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -96,50 +98,62 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+Hi,
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+On Wed, 16 Dec 2026 16:42:58 +0000, Michal Gawronski-Kot wrote:
+> I captured xhci dynamic debug + trace events across one failing S3
+> entry on 7.3.8. Sequence on 0000:56:00.3 [1022:149c]:
+> 
+> - 7-4 is the USB2 half of a Lexar Workflow HR2 hub (05dc:ba08). Its
+> USB2 side has nothing active behind it, so it is runtime-suspended
+> (U3, remote wakeup on). Its USB3 peer 8-4 is put in U3 during system
+> suspend.
+> - 7-4 is then autoresumed for system suspend (power/wakeup is
+> disabled, so the wakeup setting changes): port goes Resume -> U0, PED
+> set.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 7db69cb83ddc..eba5d0d49631 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -99,6 +99,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -114,6 +118,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -338,3 +346,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.53.0
+Makes sense so far.
 
+> - GET_STATUS (bmRequestType 0x80, bRequest 0, wLength 2) is queued on
+> slot 3 ep0 and the doorbell rung. No transfer event ever comes.
+
+IIRC, that's the first thing core does after resuming a port. No good
+reason to fail. Is there no extra Stop Endpoint before the 5s timeout
+elapses and the URB is unlinked?
+
+Does resume only fail during system suspend, or also with
+
+  true < /dev/bus/usb/007/<num>
+
+where num is the device number (see lsusb) of the 7-4 hub?
+
+> - After the 5 s control timeout the URB is cancelled: Stop Endpoint
+> (slot 3, ep 1) is queued and never completes:
+>     Command timeout, USBSTS: 0x00000010 PCD
+>     xHCI host not responding to stop endpoint command
+>     HC died; cleaning up
+>     Refused to change power state from D0 to D3hot
+> 
+> Hubs on the other controller (07:00.1) go through the same
+> autoresume-during-suspend on every cycle without problems.
+> 
+> Also on the same root hub: port 7-3 has a low-speed device stuck with
+> PR set (descriptor read error -71); it never enumerates.
+
+Probably unrelated.
+
+> I have the full trace (~130 MB) and dyndbg kernel log and can
+> reproduce on demand, so I'm happy to test patches or collect anything
+> else.
+
+That 7-4 resume sholudn't be 130 MB. How much is left after removing
+anything before and after? Can you reduce this size by stopping other
+devices, praticularly anything audio and video?
+
+Is the dynamic debug log also horribly long? Or can you send it?
+
+Regards,
+Michal
