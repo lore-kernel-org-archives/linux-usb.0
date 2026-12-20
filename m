@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.228.185.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779881;
-	b=MvThpZY7StsxoZW5G5q5yXkg3RcBn0XXbBWetngUNrxe0wbYnhV5A2v4WEbV3nO0n830
-	 aXKvF5UTA0jZ2tZ5q0TW/qgzqFkq1pfb0PntQ5k6j+FOTeD0LNM87NbKNEsOIOtB4/JcX
-	 GZZbfoBLpEpmqq//z0r2wzS+NTRbzdfZ2GY7C2kXZS3lW3t2ihL1Ggtlqj2/o4l/N/ejM
-	 HtB/IPeccUKjmgPPLFFDnJQVfn9438oPZSXH8rU7kiE8mCiGA9EQZzPaFVOLhS4jydDKD
-	 KsDtHjkaG0raFhFbcCCCNe46alK9m+ZrKpxlh1kyCkcHU4t2e26Whcpvadf7+5yfOTw==
+	t=1797780641;
+	b=yy5WTzTD7V6cKovLN5SQ3sTVOcGqo6S3TMNa9K5+lPUkZ13Wc7mXn5kXsfPyyo67zQJA
+	 7ozsaSaA0Ra7m3trJRIUxJOp6bvIlw0MODVe/tda0+d7cH9pVAy5EIZ8CAYhkoIfe+XaM
+	 H4NNhDW0sv9VlUn9KFxHkNnRV9uIm2+7FiBri5RiTbTSIcm5Sn9K4vWIwAdBd8W6O2ouW
+	 1BFp0T+bi0+cwY4lT6gsjlVm6Fj9cblByk8o6WZxfryKsoHlQr/8IMY382656w5x8Q6xG
+	 KIRui0VNrgQZnpQQE2xq8AysaCH6pKA519sqvib1wHjgxe/q7qKUNkycquiCrd4YjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779881;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Received:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Smtpcorp-Track:Feedback-ID:
-	 X-Report-Abuse;
-	bh=E16T80/qcBKAOEGKytR4ts4CxvBBeOUQn/mOOP3uzoI=;
-	b=L1pBTPEnjMt6GflMnzHI/OqAkzyr+C0fJ8nTavXg/flEzeaUOis2/+Tt73kdov88pBAd
-	 7dnz4aAGiGJrzljB4QB7GdVqazfipHLFe7BcPCmgfCpI2eqU9n0gY5obExfGFkSfeZw/G
-	 ctWOf3rCSHGvceDHO7uxK6AUSCCENrJi2xW9l5aWdKCg3WVN93z5Y3vvng9b7YIi+K6dH
-	 NyWbbo0WVurji8gvHwJQ6n008H++L2styfWJuBYePugKElprhq0+KqjXHgK1VXOYhMv44
-	 vaPaUvyJ34r85ybE8A5ld8MhuDu6m23MojGf2bdZFyryhZRsknZu4F8d6HAgw9C3cbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780641;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=7zWb/ffvdXvFHuPqAZ+bFEMU49wkAb6zrvwjghEtchU=;
+	b=WijaFpwbwWW/Bd0iB8O+ak8/ph7sEKl3shiToGxl9TWdGQsuuNVRrHxQUtNSR1EhjLMT
+	 U7wFwF0jNEULzF9L6XN1VE6I1cfK59NT7YXn3Lx2d9F2cPfy2I6XNKIjt/kkw75ALOtpr
+	 OC5HDk48NtRRSLoR6SgRzEo4ZnJ8QK6uE0BHKB1lJQZGKECHsRkgDK9Enfm/8aoKv0jgz
+	 bjsum0ALTnqq8XqSwJjFw+LbpOholoozyGNy7l7S+QIuCxmHLXNjqzILnlkoomN+p+GYJ
+	 wUcYhsCD1eq6fwbDghG53HMP9dDZboNwD/3x4CFR9Na7vi/KDO3lO8JL8VP/GpS7jjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=IJ+JIS2h;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=antwJqvV;
-	arc=none smtp.remote-ip=43.228.185.178
-Received: from a1i434.smtp2go.com (a1i434.smtp2go.com [43.228.185.178])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LLu4/AI7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C955606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 15:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C955606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72360606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 15:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=IJ+JIS2h;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=antwJqvV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=smtpservice.net; s=mi0c40.a1-4.dyn; x=1797780781; h=Feedback-ID:
-	X-Smtpcorp-Track:Message-ID:Date:Subject:To:From:Reply-To:Sender:
-	List-Unsubscribe:List-Unsubscribe-Post;
-	bh=E16T80/qcBKAOEGKytR4ts4CxvBBeOUQn/mOOP3uzoI=; b=IJ+JIS2hjKdkVOR3brn5+XPYj/
-	diYCICpp/t/vBWA+muZEOwQ37zKzM2YBfw+uPsjhz0lGLxQ73Z/oQ23l0AzbAw8lEw4sneEnL8nJg
-	f6cq11um8llZ3H4c34Ykfur/uFWW+ZZxL6JFKrZZgZqceba6dq/tSCMtZxYQ0g6nMMQt2Ugn7Eo8s
-	2VXUYMrXSqZLKMP6Qgzk5c3hy6myqvvUxgsSlVihascFra7r0cAiaOFLoKZkvUGmo2huzZDE6lop9
-	z6WGY3hDIY28UqaOdfwJV/QM5VLoKBPCjv6bncr0eRd4D73ov1FSdNoGedTx/jD0Bo5/hmBUrg3FO
-	jzehXazw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1797779881; h=from : subject
- : to : message-id : date;
- bh=E16T80/qcBKAOEGKytR4ts4CxvBBeOUQn/mOOP3uzoI=;
- b=antwJqvVtQ2SZOZo20Y8bbtWGCkALFd7cd/0Jwp9Vn6v3RDevzjm59/eUvnq2ns4q6M7Q
- wgp5g7m8l2SkI6JPQ94wacxq73WvPsa0QPKUq+viNS1hzxRWrDISe5QoFqCOBkEuW6up7wo
- TsJuXZ3A2psufyXfwG3D2OM/IWlma+ls726r3QdWxTCxYDw5UD9yoP0r5yIaTpzIpbUjmPF
- S0zsU/PnM/EmfYvD6bQZCXan9K7ZFRQNrlEnYEnoYhV89uyshehYZq1E8wthurNGWrbAkGk
- /djzyNyL+p2Ag95BEzSmPkW8aVubjxkzZdk7q6am+MMDm8UiJSnf9gbb54MA==
-Received: from [10.173.255.218] (helo=SmtpCorp) by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.94.2-S2G) (envelope-from <hskim@dilluti0n.com>)
- id 1xfIfP-bD9dSd-7I; Sun, 20 Dec 2026 15:17:43 +0000
-Received: from [10.40.244.132] (helo=dilluti0n.com)
- by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
- (Exim 4.100.3) (envelope-from <hskim@dilluti0n.com>)
- id 1xfIfO-FnQW0hPr3Sf-9Bjz; Sun, 20 Dec 2026 15:17:42 +0000
-Received: from localhost (<unknown> [10.42.0.2])
- by dilluti0n.com (OpenSMTPD) with ESMTP id 65dba706;
- Sun, 20 Dec 2026 15:17:35 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-To: Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org
-Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
- superm1@kernel.org, gregkh@linuxfoundation.org, philipp.plocke@delta4.net,
- Augusto Caringi <acaringi@redhat.com>, Michal Pecio
- <michal.pecio@gmail.com>, Niklas Neronin <niklas.neronin@linux.intel.com>,
- regressions@lists.linux.dev
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-In-Reply-To: <20261211194613.1558106-1-acaringi@redhat.com>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
-Date: Mon, 21 Dec 2026 00:17:35 +0900
-Message-ID: <87pkuwoub4.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLu4/AI7
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 0595B1F000D9
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 15:30:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797780641;
+	bh=7zWb/ffvdXvFHuPqAZ+bFEMU49wkAb6zrvwjghEtchU=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=LLu4/AI7FN+aM5I3cJ4lxPRKOv7Jqn0E6ul4CrvUO+EkljAAWrMZpkkQdKJnEzVPl
+	 YILbPqS7DFBrbXn6m03jkczvlXCieehVXVo/AC3VjTtHVNnlc7A9/pPhlfKjxJIKFM
+	 JQyuMSwnz4J8C4OUBAzRh3Qbs/aQ/y+9Sbqk/CK3aFNHzFDOCYXUhjec0HuTPlc60l
+	 /Yj3sm5UnwZUlULNSclwHeCXgRsYfM4HRqI9J3agXIVUbuRiYsfQPBnk3Qihoqov2m
+	 t1RlSBx24bX5NIYNIvk7/ovZwcXkN7ELgLJr+sm5P3Pcs5GUnMvaEL1UsH6kcITKpU
+	 SHEgLJQcdgG9g==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id EFA73240069E; Sun, 20 Dec 2026 15:30:40 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: linux-usb@vger.kernel.org
+Subject: [Bug 222453] Mbox2 firmware 1.40 not recognized in kernel 6.8.0-101
+ with Linux Mint 22.3
+Date: Sun, 20 Dec 2026 15:30:40 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: USB
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: sa7cnd@pk2.se
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_usb@kernel-bugs.kernel.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-222453-208809-6GZZdoyTCf@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222453-208809@https.bugzilla.kernel.org/>
+References: <bug-222453-208809@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -90,41 +83,56 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Smtpcorp-Track: Hqdy9lvv3KE9.kPdXGbN85PKC.50YhHQpjTTa
-Feedback-ID: 840244m:840244atORciv:840244sV2hG-vkci
-X-Report-Abuse: Please forward a copy of this message, including all headers,
- to <abuse-report@smtp2go.com>
 
-Hi,
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222453
 
-Augusto Caringi <acaringi@redhat.com> writes:
+--- Comment #1 from Poul (sa7cnd@pk2.se) ---
+After further investigation:
 
-> Hi,
->
-> We are seeing a related but different symptom caused by the same commit
-> (555040535119) on AMD B350/Zen+ hardware: a hard boot freeze immediately
-> after the bootloader hands off to the kernel, rather than a warm reboot
-> on poweroff.
->
-> Affected hardware:
->  - ASUS PRIME B350-PLUS (BIOS 6232, latest available), AMD Ryzen 3 3200G (Zen+/Picasso)
->  - Also reported on ASUS PRIME B450-PLUS + Ryzen 2400G
->
-> Symptoms:
->  - System freezes completely right after the bootloader; no kernel output at all
->  - USB keyboard loses power at the freeze point
->  - Alt+SysRq+B is unresponsive (consistent with the CPU being stuck in
->    SMM, which masks NMIs)
->  - Requires a hard reset to recover
->
+ALSA: usb-audio: Digidesign Mbox 2: playback silent, control transfers in
+mbox2_setup_48_24_magic have wrong pipe direction
 
-Adding to this, ASUS TUF B450M-PLUS (BIOS 4622, Athlon 3000G, xHCI
-[1022:43d5] and [1022:15e5]) also has a similar freeze. Details:
+Update: root cause of silent playback identified.
 
-    https://lore.kernel.org/all/87tsk8p0tc.fsf@dilluti0n.com/
+SYMPTOM
+Device registers and streams correctly (speaker-test at hw:M2,0, 48000 Hz,
+S24_3BE completes with no errors, /proc/asound/.../hw_params shows state
+RUNNING)
+but no audio reaches the outputs. Hardware verified fine (caps, pots, analog
+stage live; knob wiggling produces hum in headphones, so DAC-to-ear path
+works).
 
-If a reworked version of the original change comes up, please Cc me --
-happy to test it on this board.
+ROOT CAUSE
+sound/usb/quirks.c, mbox2_setup_48_24_magic(): the control sequence that
+configures the device's DAC path has mismatched pipe/request directions.
+The first transfer uses usb_rcvctrlpipe() with bRequestType 0x22
+(host-to-device), producing at boot:
 
-hsk
+    usb 3-14: BOGUS control dir, pipe 80000b80 doesn't match bRequestType 22
+
+The USB core rejects such transfers (same failure class as the usbtmc and
+plusb fixes, CVE-2022-48834 / CVE-2023-52742), so the message never reaches
+the device. Transfers 2-4 use usb_sndctrlpipe() with bRequestType 0xa2
+(device-to-host), i.e. mismatched in the opposite direction. All return
+values of snd_usb_ctl_msg() are ignored, so the whole sequence fails
+silently while the driver still logs "Digidesign Mbox 2: 24bit 48kHz".
+Verified present in current mainline sound/usb/quirks.c, not an
+Ubuntu-specific regression.
+
+FIX CANDIDATE
+Correct the pipe directions in mbox2_setup_48_24_magic() (first transfer
+should use usb_sndctrlpipe if the request is genuinely an OUT write; the
+intent of each transfer may need confirmation from the original reverse
+engineering). Also consider checking snd_usb_ctl_msg() return values.
+
+SECONDARY ISSUES (same device)
+- No rawmidi port registers (arecordmidi -l shows only Midi Through), despi=
+te
+  the Mbox 2 quirk listing a MIDI interface.
+- Card breaks after fwupd probes its DFU interface via libusb: any
+  claim/detach of interface 0 leaves the card without PCM devices, even with
+  delayed_register workaround. Reproduce: sudo systemctl restart fwupd.
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
