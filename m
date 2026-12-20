@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785466;
-	b=MmyPps2Thc+mDgzkARfqrRYfhvy08bp6Q8ZkeoNSmjVAO95kSchKyIfzQxvKtDbGQmac
-	 KxaeoRqC4+rIKD08c3M9JJfJfeS4xpW8lFq+utnz5EeyYL5y/D5zaexTHwgoosu5M6PEk
-	 xVrN03PHiiRMNOXuUersNGNM7dV8KXhbyaTzDwQL44/XQ/MswnkgwUkHlD4kcPS0lh5vS
-	 4FDfkSsQm0LBD0GDDvOyPQVGovs96N183b7dxxb3dRY2bL7oWunB1ZmOcWpwae2UJFUKX
-	 fQgYSaUMQurBvcUROvgzCWiFTV6o0aMNdacI9a+n5SFhgfk6GLPxsWTPMNjqB0a4nDQ==
+	t=1797786962;
+	b=dXXelGtR/cSXMpSJrSYs3fvo/juzNHBts0P87nLspsg0ScxlyBsN0r/jDNvOGG1RRega
+	 rNGPjjuUEZ4OuZXo6L0mL0KDxltHKU4peCzqshrujRQ6AG2XTKXndzR9Gv1GoHaYdYorU
+	 YRJRUuGPjSQJKaBIh+yY4CQDPBpKz7Y4YBw7vy+2cOj+92HG4qjH5pEJhr0Zo6xTgEyic
+	 ISA5+4Izz/M9OuMvlIhb1BWwRsZYgwt5j6Jlzwfxtn/LCM2xNRzttWGxZpSRYXfweAcHF
+	 YdwczopkkGufNiUH+lNZPbqsD/K8pgZNTJRqi2VV+2VuTdqOcFigMM/GFcd+0/EtApg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785466;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EfVWmciSOVGecEZDR5hBZ9Va2yrcfbJn353UpJjkOHU=;
-	b=028yMUMwZS3K4mOcH7E6fd+Qch3rv4rjxvqQz435/ywK7cPd+32hEXpeSruTffbjvBlI
-	 FmpzEdhu+F4nJ01WUWwlaQUmPxDspXT1hY8iWZZbN2pp0vWY+GAd8CKgGEKkatwFIBd5o
-	 KlU3MoKv+qE54+YKKW3EuBPdYhLWix2KC/K+TMzAy6W2dzdXo2+d69xCfWX2v5SPk4amf
-	 zpjSEBIGJ9y64vmfWGT0waic3DqPJMIpiT3ecgDmT1A0ftyoQFNlII2yRex1mrRK2NShk
-	 g/aSCX82CaO+K/BVXLIYHLk52UuJrANXaUbJkfIX1u8Gz/vPc8OlyF6hYORurCeVMKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786962;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mOvAv2u0LkYc8+vi7iVxrnO79dJqfwogzdckiOteHDs=;
+	b=xhlcSadICEy2Gl3yIw0ooX7VoOh4z7R5IWzrevZSIpRO4KTBVm62khdHJA9deK0bv2xs
+	 slsSI674cuimvC0zSvjEP0mwfEKitxHVEw6Z0iLk2T61k2OSWJ1uZldy1umD9GLOE3D9i
+	 h3hBPYcMHzAOj4p+YHgpHjoF7iEsaaS3Zx1kJODSH7D5eatzXpxvGMEZEKMT07tY7czVV
+	 dxuvXTTeBu/0mX/szl450WPdy1OCCbYYZ+kRQJBdk22bR6ynzFtwvOrXCbkPR8K7g5Blb
+	 eE0iBFV2ap/hlJ6BTRMDxoJB/Hdtt53+PyosO85BzbzfS8DkDg4Dlx415/Vd60VjbAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyFwa+KR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0C0606A31A;
-	Sun, 20 Dec 2026 16:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9E1606A31A
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 17:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Ikg9dVzB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797785457;
-	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
-	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
-	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
-	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
-	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
-	 C0Scz19befNrg==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id ECEBB48FCA; Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1797785457;
-	bh=fr4eUufJH1tY0Dzf/vS6aA6vkvMUeQGt8ew6Ha2I3ks=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ikg9dVzBjNnQ4fQ10+elpqizRY2KitBF2kHXAEWkuSkFRwMsV1+QvPDQQwjpjdjgw
-	 noS7AaS+c+c+HEkSmwebF3ChYG0JmOIQuc4GYj/TZqcqpyceZNRaFieQlf05jB/MH8
-	 oZ+KMd5g3vzEKp/gfW0STQjRlyWNworh7YQlQGU2QFOhCA2kBsO18Cog313MJEY5qu
-	 v0/A1Bf1ALp2XiK2U0G+Hrs0zWJ/tYk6iCzRHGiY0OtLARAFZEddY+rlMO6dF6EjLT
-	 Bgazrrhif63lnjQtFHtoNPLxo3tbL483JUyuF11cqp4GWvA/zMyik2lMjOReD6ff3w
-	 C0Scz19befNrg==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 1B64B48E25;
-	Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
-Message-ID: <f2b15206-3e24-4337-bb96-09cc40676078@birger-koblitz.de>
-Date: Sun, 20 Dec 2026 17:50:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyFwa+KR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCF81F000DA;
+	Sun, 20 Dec 2026 17:16:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797786962;
+	bh=mOvAv2u0LkYc8+vi7iVxrnO79dJqfwogzdckiOteHDs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nyFwa+KR98Eiibq9soSKEBYj28Ytb1i+mVMaZM0geP124gfY61rt9QHbHP2KQz+pG
+	 p6AKusiaIadegfQFd9p5KgVYpsvwOeoQc9B7eR2uwHV/ipOxLdj2mr3LwH0g+dE9EM
+	 P5vKY27T1MN+2/6CNHN4nIErZV2Q5rjtXUwuw/nd2iBrSrYWr6xjPuPk2156GBYLZz
+	 +kFsAMU/1uXKGKh+EqC5s3qOWPbQFGsZ0Jx9mKAdTsRidEIUWYi+nPOC1vZS0B+yd0
+	 0TH+jAqu+lW/21Hrb2UgazDg4F3fcL+yQkA5WlxTt/ebWz5zR1YkXpipsCbkmNuV+0
+	 rAwHKf80kCblQ==
+Message-ID: <70684c8a-f671-4088-b92f-cdaf54cf1468@kernel.org>
+Date: Sun, 20 Dec 2026 11:15:55 -0600
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -74,49 +52,135 @@ List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v8 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, Benjamin Larsson <benjamin.larsson@genexis.eu>
-References: <20261217-fcs-v8-0-ff94e9fd3421@birger-koblitz.de>
- <20261220082831.57b7f2f8@kernel.org>
-From: Birger Koblitz <mail@birger-koblitz.de>
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
 Content-Language: en-US
-In-Reply-To: <20261220082831.57b7f2f8@kernel.org>
+To: Hee-Suk Kim <hskim@dilluti0n.com>, Augusto Caringi <acaringi@redhat.com>,
+ linux-usb@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
+Cc: mathias.nyman@linux.intel.com, rishabh.jain1198@gmail.com,
+ gregkh@linuxfoundation.org, philipp.plocke@delta4.net
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <87mrq0orkr.fsf@dilluti0n.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <87mrq0orkr.fsf@dilluti0n.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Jakub,
-
-thanks for looking into this in person!
-
-On 20/12/2026 5:28 pm, Jakub Kicinski wrote:
-> On Thu, 17 Dec 2026 13:51:55 +0100 Birger Koblitz wrote:
->> The AX88179A-Chip family supports reception of the FCS
->> at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
->> flag in the USB-adapters RX-controls. For AX88279-based adapters,
->> the flag has already been always set in order to receive
->> complete frames, however, the FCS is not necessarily usable, as it
->> is only part of the transferred up-to 8-byte padding area, and for
->> some frame-lengths only 2 of the 4 bytes of the FCS are transferred
->> to the host.
+On 12/20/26 10:16, Hee-Suk Kim wrote:
+> Mario Limonciello <superm1@kernel.org> writes:
 > 
-> Looking quickly (trying to wrap up net-next PR for 7.5) - small races
-> remain and the spinlock type/consistency is new?
-Indeed, in theory, this would be it. But...
-
-> > Earlier bot raised using ndo_set_rx_mode_async, maybe that'd be a
-> worthwhile refactor avoiding all these locking problems completely?
+>> On 12/11/26 13:46, Augusto Caringi wrote:
+>>> We are seeing a related but different symptom caused by the same commit
+>>> (555040535119) on AMD B350/Zen+ hardware: a hard boot freeze immediately
+>>> after the bootloader hands off to the kernel, rather than a warm reboot
+>>> on poweroff.
+>>> [...]
+>>
+>> Can you see if this helps?
 > 
-Yes, that is probably the much smarter solution, but I followed the AI 
-into this rabbit hole here. I believed it was suggesting this, until it 
-didn't anymore.. I will refactor it this way and resubmit for the next 
-round.
+> I hadn't noticed there was already a patch. On top of v6.12.122 (which
+> still has 1ea683080998) it resolves the boot hang [1] here -- 10 of 10
+> boots OK.
+> 
+> [1] https://lore.kernel.org/all/87tsk8p0tc.fsf@dilluti0n.com/
+> 
+>>
+>> If it doesn't we might just want to revert and revisit this.
+>>  From 2863238f73e54dd1ef72616994ee46f2803cc2f9 Mon Sep 17 00:00:00 2001
+>> From: Mario Limonciello <mario.limonciello@amd.com>
+>> Date: Fri, 11 Dec 2026 14:11:22 -0600
+>> Subject: [PATCH] usb: pci-quirks: mask xHCI SMIs before asserting OS ownership
+>>
+>> Since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
+>> ownership"), quirk_usb_handoff_xhci() sets the HC OS Owned semaphore
+>> even when HC BIOS Owned is clear. An ASUS B350-PLUS then freezes after
+>> the bootloader with no kernel output, and an ASUS B550-PLUS resets
+>> instead of powering off. Reverting that commit fixes both.
+>>
+>> When the BIOS has set SMI on OS Ownership Enable in USBLEGCTLSTS, the
+>> controller raises an SMI whenever OS Owned changes (xHCI spec 1.2,
+>> sections 4.22.1 and 7.1.2). The spec's BIOS state machine defines a
+>> response only while BIOS Owned is set: the BIOS clears it, which the OS
+>> handshake waits for.
+> 
+> That bit is set on the APU xHCI here, with BIOS Owned clear. Values
+> before and after the handoff, obtained with [2]:
+> 
+> [    0.356857] pci 0000:01:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+> [    0.356865] pci 0000:01:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+> [    0.357178] pci 0000:06:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0002000
+> [    0.357185] pci 0000:06:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+> 
+>>
+>> The SMIs are masked after the OS Owned write. With BIOS Owned clear,
+>> that write raises an SMI at firmware that has nothing to hand over.
+>>
+>> A handler that never returns would fit the B350 freeze, and one that
+>> leaves the controller unfit for S5 the B550 reset. The SMI is not yet
+>> confirmed as the trigger on that hardware.
+>>
+>> When BIOS Owned is clear, mask the SMIs and clear the pending events
+>> before setting OS Owned. With BIOS Owned set the order is unchanged, so
+>> the BIOS still gets its SMI and releases the controller. OS Owned is
+>> still asserted in both cases. The masking moves into a helper.
+>>
+>> This does not clear OS Owned at shutdown.
+>>
+>> Fixes: 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
+>> Cc: stable@vger.kernel.org
+>> Link: https://lore.kernel.org/r/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net
+>> Link: https://lore.kernel.org/r/20261211194613.1558106-1-acaringi@redhat.com
+>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> 
+> Tested-by: Hee-Suk Kim <hskim@dilluti0n.com>
+> 
+>> ---
+>>   drivers/usb/host/pci-quirks.c | 32 +++++++++++++++++++++++++-------
+>>   1 file changed, 25 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
+>> index 6a40d3ab43b59..fe3f0f1c53a85 100644
+>> --- a/drivers/usb/host/pci-quirks.c
+>> +++ b/drivers/usb/host/pci-quirks.c
+>> [...]
+> 
+> [2] Add debug print on top of v6.12.122 plus the revert
+> 
+> diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
+> index ba158d63b..bd2d5a318 100644
+> --- a/drivers/usb/host/pci-quirks.c
+> +++ b/drivers/usb/host/pci-quirks.c
+> @@ -1187,6 +1187,8 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
+>   		goto iounmap;
+>   	}
+>   	val = readl(base + ext_cap_offset);
+> +	dev_info(&pdev->dev, "dbg handoff start: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
+> +		 val, readl(base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET));
+>   
+>   	/* Auto handoff never worked for these devices. Force it and continue */
+>   	if ((pdev->vendor == PCI_VENDOR_ID_TI && pdev->device == 0x8241) ||
+> @@ -1220,6 +1222,8 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
+>   	val |= XHCI_LEGACY_SMI_EVENTS;
+>   	/* Disable any BIOS SMIs and clear all SMI events*/
+>   	writel(val, base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET);
+> +	dev_info(&pdev->dev, "dbg handoff done: USBLEGSUP %08x USBLEGCTLSTS %08x\n",
+> +		 readl(base + ext_cap_offset), readl(base + ext_cap_offset + XHCI_LEGACY_CONTROL_OFFSET));
+>   
+>   hc_init:
+>   	if (pdev->vendor == PCI_VENDOR_ID_INTEL)
+> 
+> 
+> Thanks,
+> hsk
 
-> Either way, not enough confidence to make 7.5, sorry
-Me neither ;-)
+I guess based on this finding really what we need when we take this back 
+is these 4 things:
 
-Birger
+1. Bring back 555040535119
+2. Fold in my change to disable SMIs while negotiating.
+3. Some sort of change to adjust PCI behavior at shutdown (runtime PM 
+ref counting or S4 at S5 series)
+4. A ton of testing for all involved parties that reported regressions 
+along this series and that the original patch helped.
