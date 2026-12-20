@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797752644;
-	b=lirt54Y/GX1+TNFsN9RSbFlIXHaJfEjkSItR+fwczOXReP3c/l/27PK/lWKbuf9Toet0
-	 mhXS/h2boaatPTUj65itMpfEdCQE6aWNSTcZ21vvKNLqczm3UDmOgmb2M//SjsAQ8hdRe
-	 ksisnll7/n3qXKCvuTTq+tBGga4v+v1rJOSPB1pzZhKPnBh9+w5TY5NmkUQWk+HZ875y5
-	 wLiM8gHqWlh6agGZYpPs5g362ejJ2/gY5c5fY+mphgCMbjjlEzOUZCRndhlhd4JMOQGGH
-	 Gx+WutQ//mGY7nOtYXrPOBKuBGdpK/1IRhiRqMCjAKuR7vMYJgC3aBdqw2wblGmiP5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797752644;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797755466;
+	b=1XWf9OoiMxnP4Hx9zkmD/xmnqdr/z90kyv92xvFGjVzVf8+ASZqCwNlU9/AxfHFq3gIL
+	 zYUvOioCj+YJmLlmG/Kbh6XeX+E3XnwfL/yBUxSST9ZqXXdqU9EjrkaabQiWv35+n/VMc
+	 2ZsiS4ivAj88hsEhw5QPCJxhbs0xf0SAKW1rMzzjpM/nLpiPTADCCY4IzMrnKcZSFqPEa
+	 6hIuxnyaJR2gasN0NgY8JTdUNdux6v5w+nrTBHybX4kOt+CKv2VaUA+brTOx55Ou726UL
+	 AKEqcHRbjMSf1vjmRTw781RwHCM5zZwm3sW/njLocwmedZD0mxq65O5hTKpmr8iUcCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-	b=GeLLbpNMcgOIS+Z0Oimnf2nkQC9/I6XXbEENkKaUvBxROQiZjqnBa6JhlAea6EQVkNRF
-	 a5xse49Nu3SHN36XFyy9SA3BUS9u2dr+7gH8RiNj+/MpjV2xceUQUHPTIoz7wy1xgBHKs
-	 XhLVjPbRwCGzBcd3uGHAW03LUIdbsa+Vbw0b75x6/isBN5ynMVYuH2jPNU0i8ru6DBdju
-	 famNoOtOfjaUo9IfVIp4rSDZankmn9gI607Vkog9kL/G75fzTGyjX4rw0gUn3N+Pzr65l
-	 EPIFeXDXKWEeQ7k2F/vsJJxC9zBFGN6p1snLMruhGb40BWrj2CGmIQUJ8qAyFw2VrGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+	b=unL1ZtFdtutH38QQY/igsLsqFrsvSIUnmuJ0bUouG7YgNhTdn0yJh7boo+yB7PHaupT8
+	 fZ6389N1ucrnqb49Yui7s22pP0KLM4kgsDg2qEXIXTtidQf0gn5EgEKN/wX9wZNyoY0CW
+	 k+tEoLe9rf1jofl/tAgHPErytTtzzTCc+sPOeKhQUZ346iQPlrl0xoPiBK4Sp7Xjb9oJV
+	 gSVPzxMBVYS6LWANB6r81EVvJR0d6MhKG3Sl2wzKDSk0mOOSRGv/UJd2e8ELBMULfYTB/
+	 xqt7xJFSiEhMk4GURlj0XdNbfhPa8HyHFy765QQTt/wMwcZwG92iaYesHqp6nMw2WBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG6ZzvrS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOGJ9ijr;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FAB606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 07:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FAB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E210606A325
+	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 08:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E210606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG6ZzvrS
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-5135e1fcd25so513732fac.3
-        for <linux-usb@vger.kernel.org>; Sat, 19 Dec 2026 23:44:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797752643; cv=none;
-        d=google.com; s=arc-20260327;
-        b=arUAyywKx6EiNqOzA2PGLPhtHi2RITbVXarM36IY1T9l4JfWHdFnctSrNRgptYey8g
-         UmK9F14QBn415qykQE0ufmKAi/4TSxaVmNqvBh0tgmNqTQxPmcZwz45MenZLgM90gyhm
-         LLcuPWVSjqBr3crKWcEdOQ3U/v52fJs6PDMpZ9uLkmgljibJqy5DmsXeUc/SZtuem+Dw
-         +waQUYfI8HQodL+iS4kpumyduDA8FmvnJVXLeVeK/KSlJCc9Iyx/hZCchvWmi+MMVgv9
-         KDxYI3JcVfo2DcK3y8jlY1XHaFazhSc/XrSSI3vRPUyRVFBN3lsPSpOCc1OVjhJ7qyFY
-         6Mcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        fh=Og88tTK/8xK+yi8Z74NpVMkV5phd+Fi7Kr5xuIqVAuI=;
-        b=OsRhZbUiSUAsBeNMj4V81ubYyUHTrvKwIaiIiVc8XgzPGksR2F/SjX7sk29ySyZtf0
-         Ga3TR/x3HVpWneg8ipUaRI9D+ZywDlSQ36jkYmF6ZsZ/NTXe/FVQlNTXSA2KmZa8xZFq
-         ly8Mb7ANEeSAlJX5FuiC6leOt1yI4avAvlsu/9NVPNW0hASYjXOY+qdDSblhT5c40pVx
-         OU3V8roYhj504nCv4JSJIjNwzoYdFj6iD+CuCWvLVaiwQTHhj3X8c1LZzTlf92Ck968q
-         XATT8DQtXJrNiUBUf7NCTDKKOJydzax0HrqnwO6KGEr4iiKSdEEVikABFoxum038HHKT
-         jBuw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VOGJ9ijr
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1164905eec.1
+        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 00:31:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797752643; x=1798357443; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        b=yG6ZzvrSIhy7XwqMax/krtPUu+5fsYiRAKfHNzSCluY/t2t19EOs/HzIdAVgj5Lm42
-         Ln4cK8yw2j2UDmaTIA4VYTwTwpRfXgoXSnNY8hEcZ5jZe1O0SJ3lNN/cIu/fR3lqhzo6
-         ZRaylyBQ/9H2x5STdS3yBj6Lew3TLZvUu4rBlSuzTreZomop553QD2wkwVZurkHd8Yvn
-         cqh8zU8BOKIVLZ+SYx48Ifw7au2qpPiNxT5lm/J3JFRBWUqP0l/DgYkpLDuUZ6UV/T8V
-         c8aUWmg9iBGNyAr/l4IGag1bavXdL33tuPfrYaPjJzj611whbyppz1YK7q+3dUCodgNY
-         ZmHQ==
+        d=gmail.com; s=20260707; t=1797755464; x=1798360264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+        b=VOGJ9ijrQVhLp9FsUCalyzBsunyx4U8msCJopiXBGQiIIF6+diT9Trs5UjXN1pcHc5
+         WaVL99AIT3H0uDfNj5tw+QJIEvIi8GVeWSbhPwouepYPlZ6nBhdIVz9nIJ8/CsC74MeF
+         GLobAqrvuEjOmzDB8VdNlbc3OIZZqf0gtg8QmY1mkJQUiZmmaEyX+ImP+8h1Myjl01F7
+         SihJU05cDhVwW+vS9cHcayR1yAKJ04MYVfo8fOuBlltu8BxTOaO5qbuunRYvy33Cpbei
+         SDnnjdQHK2hcbYSFPwlbFgZc4c5gXBCHAMdEINsE3K5s3stUI6kyKcugIR5HugnCr90S
+         HGcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797752643; x=1798357443;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        b=ISCeImB0rA+7he454whDEOyNjJKkWkYzDWqG3pC4lDggNAyhi71OZ1kmbMXuhjgJ6Y
-         2nKcosDGK/wmUaw8VZNCpN6zbc4XgVNcvMU2xN4zBUJGLTTr5fngv7kOvLufULWThmI6
-         8YMzxjb382fMnCLYgBX7D9QQW1sA3WnSmelFKTUrLGLSZd01JKXhM8b7A2NuBciQlTM7
-         oV+CSK3zQvEpQWV3U8QsuDmgA1W+0EbuYYCMzbkVKUMYru3rc899bdbrX0KecS5LXxoh
-         QsfRXmFz5XHRzn22Ai9VTvo8i7hJpKWLXxiQ7KB7/zkCuaK4usMFlK+G7h0rSGRBxjMO
-         3ktA==
-X-Forwarded-Encrypted: i=1; AL+hErFixURYdcDpOUM6OK82RDsafzLPpKIc/yWzgWdHi+Oh7tSKscRSsqDLA65T1JyEirNKA5dl8GXBR8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfSxMdtzX9KtzXkAe+aQLwTbav0daCsLzsXNE9+i/JJuvfBH8k
-	2Y6reaK0QPOVkA6WmcnCSsocfipadtAbZYk0gm+96umHKAMDmkdyWe/SDU6KSMUy+w+JEjZH3pQ
-	A6x/WNEzBq4e4gGNayPURvlnmD7MBV5A=
-X-Gm-Gg: AZFdTZck/mUvPKBSizhc9018JVhscdrqOfVJoVFZMzcIxWxoueK26gPi9EZPHyltCaM
-	4F5FUA3RmngkigAz1zIb/79b6O0dyUN5MZl28R8AIJo8ErWZPpvk5zVcWYcNau2mRE+QoeViUld
-	2s0BUZKJzvFjXHX93PhzSF0NJDrYm2COIYDjv95LFiCdBtfNeu7XXvEbl5GEyG/qKEEbLEquF5h
-	NcB7JliiN+COfwsadaSb575pB4hJjXYwq5RIRkVAy2wNQ+gNcHzntbmnxYQzegbuWDjT1xDF2l0
-	lKTZlKqqAUrxUO8wx3YfiYSRC7S+B0O94XmzC5VEKs5g5UxlRMJvko9yKPSg3bhK7reg+5sSUm8
-	7jppKwDFMlHeOGq7tPuDnA8mb2LXYpuNZfLCwbPJIIZT5WVOs5FbXnKKUQlDt9dMC82GYV4uIcv
-	lDikmWGfXpeS/K
-X-Received: by 2002:a05:6808:c3d8:b0:573:7a6b:f33d with SMTP id
- 5614622812f47-58542f1ea42mr3181530b6e.42.1797752643188; Sat, 19 Dec 2026
- 23:44:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797755464; x=1798360264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+        b=whTGTdyQF90HB7TgtYldvqXlR6et+hHjcn5wVuO7RC6iZEJgw7UrIYf1jIuquVMfBr
+         Yljnf4MGldDN+VpFiDLlrnfRIruoRPKRmemIRbQ8sRWtvD/TPdrDrqOhWzJe1TiF2CZD
+         G5/qAGIITUGO2njfQZ70N5zELcb95CIyt6Hpa6eT0MPzJZ2Q7CvbJ4E/RW79KWAs81vJ
+         x2xIXidgWLKAJ3tQL242/I1+2uDZf6ESxyFKKgccKZuVuyQJxwQeyiBTSLOYN19fQA9h
+         5PZ0cYbXVsJUQoCeqXlLFi4I6WiPVMkKawPVZYaNvMSqh9IPox3D1az96ShKaRGJ0rJN
+         mz5g==
+X-Forwarded-Encrypted: i=1; AL+hErEGE3F+RgiZyUUZ77HLPr1v6DuNXJ7I5rNOczVBlLfCYIz+rmb1pUYm3UU682/LqANhFYqAtSrpybc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFU4WW85wfQ0waHAi33CXJSVwx2e1OkSOZVXcEh0qiApNeJVyS
+	1CAvz28eqk/bAk+EQZzO5RWU4qI2T500bPm62EvX9Zf1+UsiPjmI5j6M
+X-Gm-Gg: AZFdTZeqHJUwVaPvNPUmb89uESBixU1csDasjXHwvNnkora/P007GvzHM8VoZEoyqmx
+	gw/tIuuZbRMGsBvNDUHrZ9/QOWb28s2keNuzIDtUyCC7UYkv2GbbBwnPBVOIRPTiqF5LhUC4Xax
+	pujM9lv/0d6BngHvjOpRk4J6EdzWrGOgKI+dTZ42fTDlCuuqt3dawpOz9tDO7UtuDEly/V7O/4o
+	srCjKxzDUzE65WTmQQvBrr+0j4tMsycB3Va0LOHywu4FMOD+vKa+kqIBPXmdbQOrvG98/gBG137
+	Xv9d/PXs2qMdw8PnqxgkPCt7XFGzRKq6iV8y4tRxvjta4E7cJRURbiqcm9vQwzKunjjMfmZ7xpG
+	SjJ/0r5l8oQ60okWTMrYmhluAMnseudQO6N2GbV5rPI6fG3ZXi0cPzfYl8SlPPJ4poU7cm6V9C6
+	dXUbGMQ8oH+sVnboX1cUlKhkgEYGz595Uk3hSnbpuNf5Bxc9YVfby8TBliR7tsr5k8+wZzXcUMD
+	3OIM8rGiTr6c5u/tj1+oblQFN6o0niRiepL6SqRPbPkmdCiiCP2BJqopd4grYYtqv0iJ+9W/eVg
+	n+uxLElYhnp3qMgEahWLz1WaGMi5A9+2+elCHGgZ6Mtq6yeMJH8TXCLRYmBeUG0D
+X-Received: by 2002:a05:7300:546:b0:386:a728:6c11 with SMTP id 5a478bee46e88-38a9a111bb2mr5605957eec.17.1797755464034;
+        Sun, 20 Dec 2026 00:31:04 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm14116111eec.7.2026.12.20.00.30.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:31:03 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH v3] driver core: bind an already claimed device even if drivers_autoprobe is 0
+Date: Sun, 20 Dec 2026 08:30:29 +0000
+Message-ID: <20261220083029.57763-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -102,124 +99,184 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Giovanni Aduso <giovanni.aduso@gmail.com>
-Date: Sun, 20 Dec 2026 08:43:52 +0100
-X-Gm-Features: Aa3M54qkJbtZxTaWnYkb-CXodLwepDT3fmThVNvzzxwMax2_T3EhESMv1L4cLsU
-Message-ID: <CAJ9Dr-TxWKWQ3TtPmXQf+YodQAHh8cStUj2+BM7F9QQUNTUnvw@mail.gmail.com>
-Subject: [REGRESSION] Bay Trail N2840: reboot hangs since xhci-pci became
- built-in (25f51b76f90f)
-To: Mathias Nyman <mathias.nyman@intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ben Hutchings <ben@decadent.org.uk>, linux-usb@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+usb_driver_claim_interface() can be called on an interface that has not
+been registered yet. cdc_ncm does this for the data interface from the
+probe of the control interface. In that case it only sets dev->driver
+and leaves the bind to the later device_add() of that interface.
 
-on an Intel Bay Trail machine (Celeron N2840) every reboot hangs since
-v6.12, and I bisected it to 25f51b76f90f ("xhci-pci: Make
-xhci-pci-renesas a proper modular driver"). The functional change on
-this machine is that CONFIG_USB_XHCI_PCI goes from m to y: with
-xhci-pci built as a module the reboot works, with it built-in the
-machine hangs. This is still the case on v7.4-rc7.
+device_add() ends in device_initial_probe(), which does nothing at all
+when drivers_autoprobe of the bus is 0. device_bind_driver() is then
+never called for the claimed interface: it has dev->driver set, but it
+is not on the klist of the driver and has no sysfs links. When the
+device is disconnected, cdc_ncm_unbind() releases the interface with
+usb_driver_release_interface(), klist_remove() is called for a
+knode_driver that was never added, and klist_put() dereferences the
+NULL n_klist.
 
-Symptom: the system boots and runs normally. On reboot the shutdown
-sequence completes (the journal ends with "Journal stopped"), then the
-machine hangs forever and never resets; only a power cycle recovers
-it. A kexec reboot hangs as well, and reboot=pci / reboot=kbd make no
-difference. It happens on every reboot.
+Only root can write drivers_autoprobe, so this needs a privileged user
+who changes it while such a device is being probed. It is a crash, not
+a way to gain privileges, and syzbot reaches it with an emulated device.
 
-Hardware: mini PC, DMI "To be filled by O.E.M.", BIOS 5.6.5
-(05/06/2019), legacy BIOS boot, CPU Intel Celeron N2840 (Bay Trail-M).
-00:14.0 USB controller [0c03]: Intel Corporation Atom Processor
-Z36xxx/Z37xxx, Celeron N2000 Series USB xHCI [8086:0f35] (rev 0e)
-00:1d.0 USB controller [0c03]: Intel Corporation Atom Processor
-Z36xxx/Z37xxx Series USB EHCI [8086:0f34] (rev 0e)
-No device is attached to the xHCI root hub; a USB Wi-Fi card and a
-Genesys hub sit on the EHCI bus.
+A device that already has a driver was chosen explicitly, not matched by
+autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
+test dev->driver in device_initial_probe() for that: it is read without
+the device lock, and a concurrent manual bind through sysfs can set it
+and clear it again on a failed probe before __device_attach() takes the
+lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
 
-Distribution kernels: Ubuntu 6.8.0-147 and 6.11.0-29
-(CONFIG_USB_XHCI_PCI=m) reboot fine; Ubuntu 7.0.0-48 (=y) hangs.
-Booting it with module_blacklist=xhci_pci did not help, as expected
-for a built-in driver.
+Always call __device_attach() instead. Give it a flags argument in place
+of the allow_async boolean, and let device_initial_probe() pass
+DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. __device_attach()
+then skips only the branch that looks for a driver, and does so under the
+device lock. A device that already has a driver is bound with
+device_bind_driver(), and a device without one still honours
+drivers_autoprobe.
 
-Bisection: mainline v6.11 (good) .. v6.12 (bad), with a config reduced
-via localmodconfig from the Ubuntu one; each step = boot the test
-kernel, then reboot from it. With the same .config, olddefconfig gives
-CONFIG_USB_XHCI_PCI=m on the parent f35860242548 and =y on
-25f51b76f90f: USB_XHCI_PCI has no prompt and defaults to y, while
-before the commit it was capped at m by USB_XHCI_PCI_RENESAS=m.
+Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
 
-A/B tests with the same reduced config, the only change being "default
-y" -> "default m" for USB_XHCI_PCI in drivers/usb/host/Kconfig:
-- v7.0, =m: 3 reboots out of 3 completed (53-61 s), xhci_pci loaded as
-a module, USB working
-- v7.4-rc7, =y: hangs on reboot
-- v7.4-rc7, =m: 3 reboots out of 3 completed (53-60 s), xhci_pci
-loaded as a module, USB working
+Notes:
+    Changes in v3 (Greg KH):
+     - No more boolean parameters. __device_attach() now takes a flags
+       argument, DEVICE_ATTACH_ASYNC replaces allow_async and
+       DEVICE_ATTACH_BOUND_ONLY replaces the new autoprobe bool. Callers read
+       as device_attach() -> __device_attach(dev, 0), and device_initial_probe()
+       sets DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. The logic is
+       the same as v2: the check is still made under the device lock, in the
+       branch that looks for a driver.
+     - Dropped Cc: stable. The commit message now says that only root can
+       change drivers_autoprobe, so this is a crash in a privileged corner
+       case and not a security issue. The Fixes tag is kept.
+    
+    Changes in v2 (sashiko review):
+     - v1 tested dev->driver in device_initial_probe() without the device
+       lock. A manual bind through sysfs can set dev->driver and clear it
+       again on a failed probe before __device_attach() takes the lock, and
+       __device_attach() would then autoprobe the device although the bus has
+       drivers_autoprobe == 0 (it is also an unlocked read of a WRITE_ONCE()
+       field). __device_attach() applies drivers_autoprobe under the device
+       lock, in the branch that scans the drivers.
+    
+    v2: https://lore.kernel.org/r/20261219174243.288845-1-vineet789thakran@gmail.com
+    v1: https://lore.kernel.org/r/20261219171711.234455-1-vineet789thakran@gmail.com
+    
+    Testing, QEMU arm64, KASAN, lockdep, next-20261211 base, v3 applied.
+    Everything ran on dummy_hcd with a software emulated device, no real
+    hardware, no other bus than USB and platform.
+    
+    A. The syzbot case (raw-gadget CDC MBIM emulation, drivers_autoprobe
+       written to 0 while the data interface is claimed but not registered):
+       - v3, 3 runs out of 3: no KASAN, no lockdep, no WARNING, no oops.
+         1-1:1.1 has a driver link to cdc_mbim and is listed by the driver,
+         "cdc_mbim bound devices: 1-1:1.0 1-1:1.1", and the disconnect is
+         clean.
+       - base (no fix), same test, 3 runs out of 3: KASAN null-ptr-deref in
+         cdc_ncm_unbind() on disconnect, 1-1:1.1 has no driver link.
+       - control, drivers_autoprobe left at 1, on v3: bound and clean, same as
+         before the patch.
+       - drivers_autoprobe = 0 before the device is connected, on v3: no
+         interface is bound (driver link NONE) and nothing crashes, same as
+         before the patch.
+    
+    B. The race that the sashiko review of v1 describes. There is no way to hit
+       it on stock code, the window is a few microseconds. So a TEST-ONLY
+       patch (not part of this series) widens it: bus_probe_device() sleeps
+       2 s for one platform device, and a test platform driver has a probe
+       that sleeps 5 s and fails with -ENODEV. The test writes 0 to
+       /sys/bus/platform/drivers_autoprobe, waits for the device, and does
+       "echo ptest > drivers/ptest/bind". The manual probe holds the device
+       lock and has dev->driver set when the delayed device_initial_probe()
+       runs, then fails and clears it. The number of probe calls is counted,
+       1 is correct.
+       - base (no fix):   1 probe
+       - v1:              2 probes, 3 runs out of 3, the second one is an
+                          autoprobe with drivers_autoprobe == 0
+       - v3:              1 probe, 3 runs out of 3
+    
+    The v3 runs use the same scripts and the same test-only patch as the
+    base, v1 and v2 runs, only the kernel under test changed. The base and v1
+    numbers above are from the earlier runs of these scripts.
+    
+    Not covered: KCSAN, other buses, real USB hardware.
 
-So the trigger seems to be xhci-pci being built-in, not the Renesas
-code itself. My guess is the shutdown order of the xHCI and EHCI
-controllers, which share the ports on Bay Trail; there was a similar
-EHCI reboot hang on Bay Trail in 2014 (linux-usb thread "About the
-reboot hang issue with EHCI driver on the Baytrail platform"). This is
-not verified.
+ drivers/base/dd.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-I can test patches or boot parameters on this machine; it is a small
-production server, so tests have to wait for evenings or weekends.
+diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+index 06ebe7ee8b8f3..94f8636b2512c 100644
+--- a/drivers/base/dd.c
++++ b/drivers/base/dd.c
+@@ -1099,7 +1099,10 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+ 	put_device(dev);
+ }
+ 
+-static int __device_attach(struct device *dev, bool allow_async)
++#define DEVICE_ATTACH_ASYNC		BIT(0)
++#define DEVICE_ATTACH_BOUND_ONLY	BIT(1)
++
++static int __device_attach(struct device *dev, unsigned int flags)
+ {
+ 	int ret = 0;
+ 	bool async = false;
+@@ -1119,10 +1122,10 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 			device_set_driver(dev, NULL);
+ 			ret = 0;
+ 		}
+-	} else {
++	} else if (!(flags & DEVICE_ATTACH_BOUND_ONLY)) {
+ 		struct device_attach_data data = {
+ 			.dev = dev,
+-			.check_async = allow_async,
++			.check_async = flags & DEVICE_ATTACH_ASYNC,
+ 			.want_async = false,
+ 		};
+ 
+@@ -1131,7 +1134,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 
+ 		ret = bus_for_each_drv(dev->bus, NULL, &data,
+ 					__device_attach_driver);
+-		if (!ret && allow_async && data.have_async) {
++		if (!ret && (flags & DEVICE_ATTACH_ASYNC) && data.have_async) {
+ 			/*
+ 			 * If we could not find appropriate driver
+ 			 * synchronously and we are allowed to do
+@@ -1175,23 +1178,25 @@ static int __device_attach(struct device *dev, bool allow_async)
+  */
+ int device_attach(struct device *dev)
+ {
+-	return __device_attach(dev, false);
++	return __device_attach(dev, 0);
+ }
+ EXPORT_SYMBOL_GPL(device_attach);
+ 
+ void device_initial_probe(struct device *dev)
+ {
+ 	struct subsys_private *sp = bus_to_subsys(dev->bus);
++	unsigned int flags = DEVICE_ATTACH_ASYNC;
+ 	int ret;
+ 
+ 	if (!sp)
+ 		return;
+ 
+-	if (sp->drivers_autoprobe) {
+-		ret = __device_attach(dev, true);
+-		if (ret == 2)
+-			__device_attach(dev, false);
+-	}
++	if (!sp->drivers_autoprobe)
++		flags |= DEVICE_ATTACH_BOUND_ONLY;
++
++	ret = __device_attach(dev, flags);
++	if (ret == 2)
++		__device_attach(dev, flags & ~DEVICE_ATTACH_ASYNC);
+ 
+ 	subsys_put(sp);
+ }
+-- 
+2.43.0
 
-#regzbot introduced: 25f51b76f90f
-
-git bisect log:
-# bad: [adc218676eef25575469234709c2d87185ca223a] Linux 6.12
-# good: [98f7e32f20d28ec452afb208f9cffc08448a2652] Linux 6.11
-git bisect start 'v6.12' 'v6.11'
-# good: [de848da12f752170c2ebe114804a985314fd5a6a] Merge tag
-'drm-next-2024-09-19' of https://gitlab.freedesktop.org/drm/kernel
-git bisect good de848da12f752170c2ebe114804a985314fd5a6a
-# bad: [4965ddb166992557a25848049f1a70e56050eb7a] Merge tag
-'usb-6.12-rc1' of
-git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb
-git bisect bad 4965ddb166992557a25848049f1a70e56050eb7a
-# good: [18ba6034468e7949a9e2c2cf28e2e123b4fe7a50] Merge tag
-'nfsd-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux
-git bisect good 18ba6034468e7949a9e2c2cf28e2e123b4fe7a50
-# good: [abf2050f51fdca0fd146388f83cddd95a57a008d] Merge tag
-'media/v6.12-1' of
-git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media
-git bisect good abf2050f51fdca0fd146388f83cddd95a57a008d
-# good: [fa8380a06bd0523e51f826520aac1beb8c585521] Merge tag
-'bpf-next-6.12-struct-fd' of
-git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next
-git bisect good fa8380a06bd0523e51f826520aac1beb8c585521
-# good: [b2149f948c2d60880f94a68cc784eeefe1e78b77] Merge tag
-'rtc-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/abelloni/linux
-git bisect good b2149f948c2d60880f94a68cc784eeefe1e78b77
-# bad: [7de106b768e299400798f995bd7a50b43d4bdd6b] Merge tag
-'usb-serial-6.12-rc1' of
-ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/johan/usb-serial
-into usb-next
-git bisect bad 7de106b768e299400798f995bd7a50b43d4bdd6b
-# bad: [1d05c382ddb4e43ce251a50f308df5e42a2f6088] usb: typec: ucsi:
-Don't truncate the reads
-git bisect bad 1d05c382ddb4e43ce251a50f308df5e42a2f6088
-# good: [260126159200c2724dab14dd332f79282ff9721a] usb: gadget:
-u_audio: Use C99 syntax for array initializers
-git bisect good 260126159200c2724dab14dd332f79282ff9721a
-# bad: [c26cee817f8bd9a22bfade20f739ec2fc6f20221] usb: gadget: f_fs:
-add capability for dfu functional descriptor
-git bisect bad c26cee817f8bd9a22bfade20f739ec2fc6f20221
-# bad: [82c7a8166ccc5762e4b8f786c3ac90c379465d3e] usb: phy: mxs: keep
-USBPHY2's clk always on
-git bisect bad 82c7a8166ccc5762e4b8f786c3ac90c379465d3e
-# bad: [25f51b76f90f10f9bf2fbc05fc51cf685da7ccad] xhci-pci: Make
-xhci-pci-renesas a proper modular driver
-git bisect bad 25f51b76f90f10f9bf2fbc05fc51cf685da7ccad
-# good: [f358602425486fce2eac1a9592444c9840557754] usb: dwc3: Use
-of_property_read_variable_u32_array() to read "power"
-git bisect good f358602425486fce2eac1a9592444c9840557754
-# first bad commit: [25f51b76f90f10f9bf2fbc05fc51cf685da7ccad]
-xhci-pci: Make xhci-pci-renesas a proper modular driver
-
-Thanks,
-Giovanni Aduso
