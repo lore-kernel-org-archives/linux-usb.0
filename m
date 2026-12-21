@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875053;
-	b=LQbDPc6X78LlxKp+CECGqJKgoZuszi1MJmS2Cb6ylHk8KALzA3dPopSQ62UAH0x1iCos
-	 +hfTFMgK6FL81YVT+ag6/KQbwQP3AtP59ubrzgX5qcx0DqVdLGG4CUWaCFaRWplf+Z33d
-	 7WDHLZOZpqH5ilUe4v11JV1avDlGQ/tr7dEG87mRDhpftmNjn6o/P0sOJ5mIBlvsWUjMt
-	 LVMlB6ytaiyflDNryni+T53bzOqusOdTin4gIRjmjKRihnvc5C8pMGZ7EOUC9ANtCYIFD
-	 bPfSrNAmIFkoI3082KfO8tknXz7hyZjyCW9CVx0rcmw/EQPKtt5KDSKdC+lKAqS5bNQ==
+	t=1797875110;
+	b=owtQSmeHic9lnaK6RqqJ3jd5M1cN5CQM1R3oOwxh8U7/zSnpxgijOTzqBXMQ8slxFxka
+	 PRSmyG/ppRyaCdcpYwZ5DT8oOhicH3IVFAH/aIXw4Jk9wnbz0+aOSEGUCPtfQiBlqKdEq
+	 pJbRvUMLpi7mdVkpa2Bm/DSa0oFP91qM3jmmxUhHwE9btCVnLjN9jt+bsK5R2lcsxNkwR
+	 3rTbq9x+wcHJpoLcbXV360/afV1M3BEIRisJa0i4WAW+s0SIVu75AKujfUCJRuyAsWDo1
+	 TtUDyIaCdcJ6DDr4P17iLAoQhU15EQPTscnZ5sLoeCWrSi0jxB+ZBPGg6VAo3/VqQog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9Pvs7bdVdX13jMzDXjs4x/noxpMPOyDP4WtjPaagkQ4=;
-	b=gW6yhdbH+ycsagj58PZzHROlTmIbQKQbDhZxAUDv9Wnv5WfLOSJAOXYN7HF0BdbaQonK
-	 QA+gjZx1+avB/YC1SFIzLhUxlSAPRGZp14pUoY8xwkdaUB8qL/VsKhmzFCdDaKQi1B8VD
-	 rB3q403jbSTgGOL2uU58MH6HfGhbB72aB+YOJ4zm7VjM6y2PuPMT46r8WiWud5Bh1HdqM
-	 4ZiuhMeK212KlwrItgB1O02SVA3yqTlGkN0keGmGelXgecZAWj5Z1e5YoyUjSTkQwTnxE
-	 sKHG/gSSmiUvgnljI1SfKf+V3nMKgQBDqhCsiWkhxkDXd5paVS8lNN8cyZcDcyD0eSw==
+	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
+	b=Jpt/0JvdI7b42XpV7Zky/9Ji/cVujmPOcsxELc9R+qh7a84pM0v3L1d72SodG4g60CIv
+	 2B4yoCvUMh7l7dL0jiWdhL6BRkfkY/dzF3zaqJdvGYd4cP9Au6VBYpPkRq6pRwWHJoM2Y
+	 gmokOuac4bOPddp4EgDBzte3OsibgqnFZl8i0P/ovdj+HhxhtGZGhK4YOhtmzYhecBN/7
+	 EqZquRZiabZ/FItfnOLX9ywhUeMJqRG3N65eXXUFredmjfo6upyPGCVUeGMeLnKGsYFDm
+	 PsXcflzyGkiR714ztG2yJMWfopLbCnlyz5Q6+S5NhKvqF4ikmRQDdgc5WDnSVb+aHVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNe71Pe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6EA60C9C7C;
-	Mon, 21 Dec 2026 17:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40CF60894C1;
+	Mon, 21 Dec 2026 17:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNe71Pe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4611F000DB;
-	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918F31F00AEB;
+	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875052;
-	bh=9Pvs7bdVdX13jMzDXjs4x/noxpMPOyDP4WtjPaagkQ4=;
+	s=k20260515; t=1797875109;
+	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HKNe71PeefUycJ2pxEEimzpi/5kliqEnmgqZxD3S3JHTG+o/hSt1IA3oxeNMOcaum
-	 RqobSowU1XAj+ackmZTJcCbOAInM90OVst3Ri77QKv325GklYW85C5tyv+8d7FiucN
-	 CRf2YCSGAC9/b5YgjgR8fbjotFMG3jtn7+7OFH0Je0W6PAg3XLumOCmemd7p2efIUY
-	 5mYn8JM9RnvI8Q11YnPDDC0RYiffIGdUaQuiwcAskN5QzANEofDbLHuUN7XUvFoIpY
-	 OOpsns+SZ3aMNf7XNleEh2yCy3HgRfUC9wNsg2x67xvV4A7I+ffwTgmIEwoxIMaGBr
-	 luMdFujLsdilA==
+	b=QZB8baUqxILeRsiWX+bmLRB3F5iaZaUyDTJM47pEMe4Zhv+Rxb3YRncI/jwqDlmbc
+	 zZfQBZRsYgUTgSY4/lztHxml/0VAu7dgIz4Rh393GP3/N51kM8fiqcungn2MDGrqzL
+	 3xoALqoHXhU5US1ywdYGoHzK96f9NgE5H+mZ7qCwwNRrcvXWOs6TnSpwcGXlyKRRJF
+	 h6WInviyccRu2TmQHNLE9SXMCO1TN+sMxMLC1tY85DvaIYoEhV5PjUv7nifulAfCR4
+	 nUEsmGm2KHOXRxzTv+YDjiyCMAtuO7QqvO1XjDFF5Ot3uMwlDH1SPFO9GgXdWJZqoH
+	 Z4guPxHrZYEvQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	"Dr. David Alan Gilbert" <dave@treblig.org>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] usb: typec: mux: ps883x: add a delay after writing config regs
-Date: Mon, 21 Dec 2026 12:05:29 -0500
-Message-ID: <20261221171316.1184659-1014-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: disable USB4 on incomplete USB4 platforms
+Date: Mon, 21 Dec 2026 12:06:01 -0500
+Message-ID: <20261221171316.1184659-1046-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,259 +73,425 @@ Content-Transfer-Encoding: 8bit
 
 From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-[ Upstream commit d9eadbba6663a5361699310959422a85e128e416 ]
+[ Upstream commit 647f31f34d4010fa565de284ef4a5bbd099f6575 ]
 
-The connection-status registers need time to propagate through the
-analog front-end (PLLs, lane training) after they are written. A 30 ms
-delay after ps883x_configure() brings DisplayPort Alt Mode hotplug on
-the Lenovo 40B0 to a reliable success rate.
+On Qualcomm X1E80100 / X1P42100 platforms using the Parade PS883x
+retimer, hotplugging USB4-capable docks such as the Lenovo 40B0 can
+result in working USB but no DisplayPort output.
 
-Tested with T14s G6 and IdeaCentre Mini with the 40B0 dock on the HDMI
-port with a Type-C host cable. Qualcomm firmware that programs this
-retimer from an MCU uses a similar post-config delay.
+When the dock negotiates USB4, the retimer receives TYPEC_MODE_USB4
+and forwards it via typec_mux_set(). The qmp-combo PHY then selects
+USB3-only because no classic DP altmode SVID is present in the state,
+leaving the DP transmitter and AUX channel disabled.
+
+Reject USB4 with -EOPNOTSUPP on platforms whose USB4 / DP-tunneling
+stack is not ready yet. The Type-C stack then falls back to USB3 + DP
+Alt Mode. DP altmode configuration continues to use the existing
+ps883x_set() path.
+
+Use a machine-compatible table rather than a DT property so the quirk
+stays inside the kernel and can be removed later without creating ABI.
 
 Assisted-by: Grok(xAI):4.6
+Tested-by: Dr. David Alan Gilbert <dave@treblig.org>
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-2-02c0414978e6@oldschoolsolutions.biz
+Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-3-02c0414978e6@oldschoolsolutions.biz
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ps883x: 30 ms delay after the config register writes (d9eadbba6663a):
-backport to 7.3.6?
-
-**Verdict: YES.** The patch is a 10-line hardware timing workaround. It
-applies cleanly to this tree. Without it, DisplayPort over USB-C on
-Snapdragon X laptops sometimes fails when a dock is plugged in.
+I recommend backporting this to 7.3.y. The patch applies cleanly to
+v7.3.6, and the USB4 code it guards has been in the driver since v6.19.
+One caveat: for the Lenovo 40B0 dock named in the commit message, it
+also needs its two sibling patches from the same series (details under
+Concerns).
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem is `usb: typec: mux: ps883x`. The verb is
-  "add a delay", so this is a hardware settle-time workaround.
-- **1.2 Tags.**
-  - Present: `Assisted-by: Grok(xAI):4.6`, Acked-by Heikki Krogerus
-    (Type-C maintainer), the author's SoB (Jens Glathe), `Link:` to the
-    v5 2/3 posting, Greg KH's SoB.
-  - Absent: no Reported-by, Tested-by or Fixes:.
-  - The v5 cover letter Cc'd stable@vger.kernel.org, but no patch
-    carries a `Cc: stable` tag.
-- **1.3 What the body says.**
-  - The connection-status registers need time to propagate through the
-    analog front end (PLLs, lane training).
-  - Without the delay, DP Alt Mode hotplug on the Lenovo 40B0 dock is
-    unreliable.
-  - Tested on a ThinkPad T14s G6 and an IdeaCentre Mini.
-  - Qualcomm's MCU firmware, which programs this chip on other
-    platforms, uses a similar delay.
-- **1.4 Hidden fix?** No. It is openly a workaround for unreliable
-  hardware timing that shows up to the user.
+**Step 1.1. Subject**
+- Record: [usb: typec: mux: ps883x] [disable] Reject USB4 mode in the
+  PS883x retimer on Snapdragon X platforms, whose USB4 support isn't
+  finished, so the link falls back to USB3 + DP Alt Mode.
 
-## Phase 2: The diff
+**Step 1.2. Tags**
+- Record:
+  - Tested-by: Dr. David Alan Gilbert.
+  - Acked-by: Heikki Krogerus, the Type-C maintainer.
+  - Signed-off-by: Jens Glathe (author) and Greg Kroah-Hartman.
+  - Link: patch.msgid.link/…-v5-3-….
+  - Assisted-by: Grok.
+  - No Fixes:, Reported-by: or Cc: stable tag on the commit itself.
+    However, the v3, v4 and v5 cover letters all Cc'd
+    stable@vger.kernel.org, so the author meant the series for stable.
 
-- **2.1 Size.** One file, +10 lines: `#include <linux/delay.h>` and
-  `fsleep(30000)` with a comment, at the end of `ps883x_configure()`.
-- **2.2 Behaviour change.**
-  - Before: the function writes CONN_STATUS_0/1/2 and returns straight
-    away.
-  - After: it writes them, sleeps 30 ms, then returns.
-  - The reset path (`reset == true`) returns earlier and is not
-    affected.
-- **2.3 Category.** Hardware workaround (timing adjustment).
-- **2.4 Quality.** The change is trivially correct as code. The only
-  cost is 30 ms of extra latency on each retimer mode change.
+**Step 1.3. Commit body**
+- Record: On X1E80100/X1P42100 with the PS883x retimer, hotplugging a
+  USB4-capable dock can negotiate USB4. The retimer then forwards
+  TYPEC_MODE_USB4 to the qmp-combo PHY. The PHY sees no DP SVID and
+  selects USB3-only, so DP is dead: USB works but there is no display
+  output.
+
+**Step 1.4. Hidden fix?**
+- Record: This is a platform workaround (quirk) for a user-visible
+  failure. It isn't a feature removal: USB4 cannot work on these
+  platforms in this tree anyway (see Phase 6).
+
+## Phase 2: Diff analysis
+
+**Step 2.1. Scope**
+- Record: One file, +37/−0 lines. It adds:
+  - a compatible table;
+  - a `disable_usb4` bool;
+  - the helper `ps883x_should_disable_usb4()`;
+  - an early `-EOPNOTSUPP` in the `TYPEC_MODE_USB4` case of
+    `ps883x_set()`;
+  - a probe-time `dev_info`.
+- The change is surgical and limited to one driver.
+
+**Step 2.2. Behaviour change**
+- Record: Before, USB4 mode programmed `CONN_STATUS_2_USB4_CONNECTED`,
+  and `ps883x_retimer_set()` forwarded the state to the PHY mux. After,
+  on the listed machines, `ps883x_set()` returns `-EOPNOTSUPP` before
+  touching registers. `ps883x_retimer_set()` then returns early without
+  forwarding, and `pmic_glink_altmode_enable_usb4()` only logs the
+  error.
+- The DP and TBT altmode paths and the USB2/USB3/SAFE paths are
+  unchanged.
+
+**Step 2.3. Bug category**
+- Record: (h) hardware/platform quirk. It works around software support
+  that hasn't been written yet, which leaves docks and Thunderbolt
+  cables without DP output or USB networking.
+
+**Step 2.4. Fix quality**
+- Record: Obviously correct, and it only affects machines matching the
+  four root compatibles. Regression risk is small: a USB4 link can't
+  carry USB or DP traffic on these SoCs in 7.3 anyway, and USB4 devices
+  are required to fall back to USB3 or Alt Mode.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** `ps883x_configure()` dates from 257a087c8b520 (driver
-  added in v6.15). Later reworks: 21b1aea451b27, f83cb615cb7a6, and
-  b38fa168a848b (v7.1, power-off when unused).
-- **3.2 Fixes: tag.** None. No delay has ever followed the config
-  writes, so the timing problem has existed since the driver was added
-  in v6.15.
-- **3.3 Series.** This is patch 2 of a 3-patch v5 series:
-  - 1/3: 42411ff1a7bbd, handle `TYPEC_DP_STATE_F`.
-  - 3/3: 647f31f34d401, reject USB4 on X1E/X1P.
+**Step 3.1. Blame**
+- Record: The USB4 case comes from 832c8d3fce77c ("usb: typec: ps883x:
+  Add USB4 mode and TBT3 altmode support", 2025-10-14, first released in
+  v6.19). It is present in v7.3.6.
 
-  Neither sibling is in this tree. Patch 2 does not depend on either: it
-only touches `ps883x_configure()`, they touch `ps883x_set()` and probe.
-- **3.4 Author.** Jens Glathe is a regular X1E platform contributor, not
-  the maintainer.
-- **3.5 Prerequisites.** None. `fsleep()` and `linux/delay.h` already
-  exist in this tree.
+**Step 3.2. Fixes: tag**
+- Record: None. Heikki asked whether it fixes 0c8ee850572b
+  ("UCSI_USB4_IMPLIES_USB quirk for X1E80100"). The author said it does
+  not; that reference was only "semi-related" and was dropped in v4.
+
+**Step 3.3. File history**
+- Record: Upstream the commit is 647f31f34d401. It is patch 3/3 of a
+  series; the other two are:
+  - 42411ff1a7bbd: support `TYPEC_DP_STATE_F` (one line);
+  - d9eadbba6663a: 30 ms delay after the config writes.
+- Neither is in v7.3.6, and patch 3/3 does not need either of them to
+  compile or apply.
+
+**Step 3.4. Author**
+- Record: Jens Glathe is a regular contributor of X1/Hamoa board DTs and
+  ps883x/typec fixes, not the maintainer. Heikki (Type-C maintainer)
+  acked it.
+
+**Step 3.5. Dependencies**
+- Record: Only `of_machine_is_compatible()`, which exists in
+  `include/linux/of.h`. The patch applies cleanly here with offsets
+  (checked with `git apply --check` and `-3`).
 
 ## Phase 4: Mailing list
 
-- **4.1 Revisions.** b4 dig shows v1 (2026-07-18, 5 patches including a
-  DT property) through v5 (2026-09-22, 3 patches). The applied version
-  is v5.
-- **4.2 Reviewers.**
-  - On v1, Heikki objected that "20ms - 30ms is a bit more than a few
-    ms" and asked for `fsleep()` plus a comment explaining the delay.
-    Both were done in v2.
-  - Konrad Dybcio (Qualcomm) gave R-b on v1 and noted: "I learned our
-    firmware (which drives the retimer on Glymur, instead of the OS)
-    does that as well". That is independent confirmation that the
-    hardware needs it.
-  - Abel Vesa (original driver author) gave R-b on v1.
-  - Heikki Acked v3 and v4.
-  - No NAKs or objections to the delay.
-- **4.3 Bug report.** There is no separate report. The cover letter and
-  the v1 thread describe the 40B0 dock on X1E giving "working USB but no
-  DisplayPort output". On v1 the author said the delay brought the
-  hotplug success rate "to 100%".
-- **4.4 Series context.** The series as a whole fixes the 40B0 dock.
-  Patch 2 is the generic piece: it affects every DP alt-mode
-  configuration through this retimer, not just that dock.
-- **4.5 Stable list.** No stable discussion of this series. An earlier
-  fix to this driver (b229b22b0a945, "Fix DP+USB3 configuration") went
-  to 7.1 stable ("[PATCH 7.1 329/518]").
+**Step 4.1. Discussion and revisions**
+- Record: v1 (5 patches, 2026-07-18) used a DT property,
+  `parade,disable-usb4`.
+  - Sebastian Reichel, Krzysztof Kozlowski and the sashiko bot objected
+    that DT shouldn't encode a software limitation.
+  - Reichel proposed the `of_machine_is_compatible()` approach, which
+    became v2.
+  - v3 reduced the STATE_F patch to one line after Konrad Dybcio's
+    review.
+  - v4 dropped the stray link.
+  - v5 is the version that was applied. No NAKs.
 
-## Phase 5: Code reach
+**Step 4.2. Reviewers**
+- Record: Heikki Krogerus, Greg, Abel Vesa, Bjorn Andersson, Konrad
+  Dybcio and Sebastian Reichel were on To. linux-usb, linux-arm-msm and
+  stable were on Cc.
+- Heikki acked v3, v4 and v5. Konrad and Abel reviewed v1 parts.
 
-- **5.1 Function changed.** `ps883x_configure()`.
-- **5.2 Callers.**
-  - Its only caller is `ps883x_set()`, called from
-    `ps883x_retimer_set()` with `retimer->lock` (a mutex) held.
-  - That is reached through `typec_retimer_set()`, called from the
-    `pmic_glink_altmode` worker (a workqueue, so sleeping is allowed).
-  - The same path already sleeps 60 ms after taking the chip out of
-    reset.
-- **5.3 Callees.** `regmap_write` over I2C; it already sleeps.
-- **5.4 Trigger.** Plugging in any USB-C device that changes mode (DP,
-  USB3, TBT, USB4) on an X1E/X1P laptop.
-- **5.5 Similar delays.** The probe and power-on paths already have
-  `msleep(60)` and `usleep_range`, so delays are an established pattern
-  in this driver.
+**Step 4.3. Bug report**
+- Record: There is no bugzilla entry. Dr. Gilbert reported on the list
+  that a Thunderbolt-capable C-to-C cable could not carry USB networking
+  between two Snapdragon laptops while an older cable worked. He tested
+  the fix on a pair of Zenbook A14s ("Seems to work here"). The author
+  reproduced the no-DP failure with a Lenovo 40B0 dock.
 
-## Phase 6: This tree (v7.3.6)
+**Step 4.4. Series context**
+- Record: Patch 1/3 is needed for docks that request DP pin assignment
+  F, which includes the 40B0. Patch 2/3 makes hotplug reliable. Patch
+  3/3 has standalone value for the Thunderbolt-cable USB-networking
+  case, which doesn't involve DP at all.
 
-- **6.1** The code being changed is present. This tree has every ps883x
-  commit up to b229b22b0a945.
-- **6.2** `git apply --check` of the upstream patch: clean, rc=0.
-- **6.3** No other or earlier delay fix is present.
+**Step 4.5. Stable list**
+- Record: stable@ was Cc'd on the cover letters. No stable-specific
+  objections were found, and no post-merge regressions or follow-up
+  fixes turned up on lore or upstream.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1. Functions**
+- Record: `ps883x_set()`, `ps883x_retimer_probe()`, and the new
+  `ps883x_should_disable_usb4()`.
+
+**Step 5.2. Callers**
+- Record: `ps883x_set()` is called via `ps883x_retimer_set()`
+  (`typec_retimer_set`) from `pmic_glink_altmode_enable_usb4()`
+  (`drivers/soc/qcom/pmic_glink_altmode.c:267`, called at line 382 when
+  `mux_ctrl == MUX_CTRL_STATE_TUNNELING`).
+
+**Step 5.3. Callees**
+- Record: `of_machine_is_compatible()` at probe only. Nothing new on the
+  hot path except a bool test.
+
+**Step 5.4. Reachability**
+- Record: Plugging in a USB4-capable dock or a Thunderbolt/USB4 cable
+  makes the ADSP firmware send a tunneling notification, which reaches
+  this code. It happens on ordinary hotplug.
+
+**Step 5.5. Similar patterns**
+- Record: `qmp_combo_typec_mux_set()` maps any non-DP SVID to
+  `QMPPHY_MODE_USB3_ONLY` (`phy-qcom-qmp-combo.c:4835-4837`). That is
+  the reason DP is lost on USB4.
+
+## Phase 6: Local tree (v7.3.6)
+
+**Step 6.1. Is the buggy code here?**
+- Record: Yes. The `TYPEC_MODE_USB4` handling (from v6.19) and
+  `pmic_glink_altmode_enable_usb4()` are both present.
+- `drivers/thunderbolt` has no platform/OF host-router driver. USB4
+  tunneling therefore cannot work on these SoCs in this tree, and
+  disabling USB4 costs nothing.
+- All ps883x DT users are X1E, X1P, Hamoa or Purwa boards (T14s, XPS 13
+  9345, Yoga Slim 7x, Zenbook A14, Vivobook S15, IdeaCentre Mini, CRD,
+  and others). I found 29 DTS files carrying the matched root
+  compatibles.
+
+**Step 6.2. Backport difficulty**
+- Record: Clean apply with offsets.
+
+**Step 6.3. Related fixes already here?**
+- Record: None for this issue. 0c8ee850572b (the UCSI quirk) is present
+  but unrelated.
 
 ## Phase 7: Subsystem
 
-- **7.1** USB Type-C retimer driver; peripheral, but used by every
-  Snapdragon X Elite/Plus laptop.
-- **7.2** In this tree, 15 DT files instantiate the chip: T14s, XPS 13
-  9345, Yoga Slim 7x, Zenbook A14, Vivobook S15, Omnibook X14, Surface
-  devices, CRD, devkit, IdeaCentre Mini and others.
-- The driver is actively developed, with roughly 12 commits since v6.15.
+**Step 7.1. Subsystem and criticality**
+- Record: USB Type-C retimer driver. Peripheral, but it is on every
+  Snapdragon X Elite/Plus laptop running Linux.
+
+**Step 7.2. Activity**
+- Record: Actively developed. Several fixes landed in 2025–26 (unbind
+  Oops, mutex_unlock, DP+USB3 config).
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Users of X1E/X1P laptops.
-- **8.2 Trigger.** Hotplugging a DP alt-mode dock or monitor. This is
-  common, but whether it fails depends on timing.
-- **8.3 Severity.** MEDIUM. External display output fails, with no crash
-  and no data loss.
-- **8.4 Benefit vs. risk.**
-  - Benefit: moderate. External displays on a popular laptop platform
-    work reliably.
-  - Risk: very low. One sleep in a context that can already sleep, plus
-    30 ms of latency on mode changes.
+**Step 8.1. Who is affected**
+- Record: Users of X1E/X1P laptops and desktops whose boards use the
+  PS883x retimer.
 
-## Phase 9: Decision
+**Step 8.2. Trigger**
+- Record: Plugging in a common USB4/Thunderbolt 4 dock or a Thunderbolt
+  cable. Ordinary usage, no special privileges needed.
 
-**Stable rules checklist:**
+**Step 8.3. Severity**
+- Record: Functional failure with no crash: no external display, and no
+  USB networking over Thunderbolt cables. MEDIUM, but very visible to
+  laptop users.
 
-| # | Rule | Result | Basis |
-|---|------|--------|-------|
-| 1 | Obviously correct and tested | PASS | Trivial code; tested on two
-machines; R-b from Konrad and Abel on v1, Ack from Heikki |
-| 2 | Fixes a real bug | PASS | DP output unreliable on hotplug |
-| 3 | Important issue | Borderline PASS | Functional hardware failure;
-covered by the hardware quirk/workaround exception |
-| 4 | Small and contained | PASS | +10 lines, one function |
-| 5 | No new features or APIs | PASS | |
-| 6 | Applies to this tree | PASS | Clean apply |
+**Step 8.4. Risk vs. benefit**
+- Record: Benefit is medium-high, since it makes docks and Thunderbolt
+  cables usable on popular hardware. Risk is very low: 37 lines,
+  platform-gated, and it only rejects a mode that can't work yet.
 
-**Exception category:** hardware timing workaround.
+## Phase 9: Synthesis
 
-**For backporting:**
-- It is a simple workaround for real hardware, and Qualcomm's own
-  firmware does the same thing.
-- The Type-C maintainer and two Qualcomm engineers reviewed it.
-- It applies cleanly, has no prerequisites, and carries almost no risk.
-- Stable already takes functional fixes for this driver.
+**Step 9.1. Evidence**
+- For:
+  - A real, reproduced failure on widely used laptops, tested by a third
+    party.
+  - Acked by the Type-C maintainer.
+  - The author Cc'd stable.
+  - Small, contained, and applies cleanly.
+  - The affected code is in v7.3.6.
+  - Nothing is lost, because USB4 host support doesn't exist here.
+- Against:
+  - It is patch 3/3; the 40B0 dock case also needs 1/3 (STATE_F) and
+    benefits from 2/3 (delay).
+  - The "falls back" behaviour depends on PD firmware renegotiating
+    after the `-EOPNOTSUPP`. That was confirmed empirically by two
+    testers, not from documentation.
+- Unresolved: I could not independently confirm how the firmware
+  renegotiates after the retimer refuses USB4.
 
-**Against:**
-- Only one dock model is cited.
-- The 30 ms figure was found empirically.
-- Greg did not add `Cc: stable` even though the cover letter Cc'd
-  stable.
-- The full 40B0 fix needs patches 1/3 and 3/3 as well, but this delay
-  helps on its own because it applies to every mode change.
+**Step 9.2. Stable rules**
+1. Obviously correct and tested: PASS (Tested-by, maintainer ack).
+2. Fixes a real bug: PASS (no DP, no networking on USB4/Thunderbolt
+   links).
+3. Important issue: PASS, through the hardware-quirk exception. The
+   severity on its own is moderate (a functional failure with no crash).
+4. Small and contained: PASS (+37 lines, one driver).
+5. No new features or APIs: PASS (a kernel-internal quirk table, no DT
+   ABI).
+6. Applies to this tree: PASS.
 
-**Open questions:**
-- I could not quantify how often the failure happens without the patch.
-  The 100% figure is the author's claim on v1, and the v5 changelog says
-  only "reliable".
+**Step 9.3. Exception category**
+- Record: Hardware/platform quirk.
+
+**Step 9.4. Decision**
+- YES. Backport alongside 42411ff1a7bbd and d9eadbba6663a, so the 40B0
+  example from the commit message is fully fixed.
+
+## Explanation
+
+- **Problem:** On Snapdragon X laptops, a USB4-capable dock or cable
+  negotiates USB4. Linux has no USB4 host support for these SoCs, so DP
+  output (and USB networking with Thunderbolt cables) silently fails.
+  Rejecting USB4 at the retimer makes the link fall back to USB3 + DP
+  Alt Mode, which works.
+- **Stable rules:** It is small and platform-gated, adds no API, and was
+  tested and maintainer-acked.
+- **Risk vs. benefit:** It disables only a mode that cannot work in 7.3,
+  so there is essentially no downside.
+- **Concerns:**
+  - On its own this patch fully fixes the Thunderbolt-cable USB-
+    networking case.
+  - The 40B0 dock also needs 42411ff1a7bbd. Without it, `ps883x_set()`
+    handles STATE_F through the `default: /* MODE_E */` branch, so after
+    falling back the retimer is not set up for that dock's requested pin
+    mode.
+  - For reliable hotplug the delay patch d9eadbba6663a is also
+    recommended.
 
 ## Verification
 
-- [Phase 1] Read the full upstream commit d9eadbba6663a; all tags listed
-  as above.
-- [Phase 2] Diff: +10 lines in `ps883x_configure()`, sleep after the
-  three `regmap_write`s; the reset path returns before it.
-- [Phase 3] `git blame`: the function comes from 257a087c8b520 (v6.15)
-  plus later reworks, all in this tree. `git merge-base --is-ancestor`
-  shows 42411ff1a7bbd (patch 1/3) is not in the tree, and the patch does
-  not need it. The commit is in v7.4-rc1.
-- [Phase 4] `b4 dig -a` found v1–v3. `lei q` pulled the v5 thread (8
-  messages, no replies) and all 83 ps883x mails since July. I read
-  Heikki's, Konrad's and Abel's replies on the delay patch, and the
-  cover-letter discussion with Sebastian Reichel, Dmitry Baryshkov and
-  David Gilbert. No NAKs.
-- [Phase 4] Stable history: the only stable hit is the 7.1 review of
-  b229b22b0a945. ~/stable-queue has no ps883x patch queued for 7.3.
-- [Phase 5] `git grep`: `typec_retimer_set` is called from the
-  `pmic_glink_altmode` worker functions (lines 204, 262, 300) and from
-  cros_ec. `ps883x_retimer_set` holds a mutex around `ps883x_set`, so
-  the context can sleep.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  format-patch: rc=0.
-- [Phase 7] `git grep 'parade,ps88'` in the arm64 dts: 15 board files.
-- UNVERIFIED: how often DP fails without the delay on docks other than
-  the 40B0.
+- [Phase 1] Read the upstream commit 647f31f34d401 (`git show`): tags
+  confirmed, including Tested-by Gilbert, Acked-by Heikki, and Assisted-
+  by Grok; no Fixes:.
+- [Phase 2] Diff: +37/−0, one file. The early return in the USB4 case
+  skips both `ps883x_configure()` and the forward to the PHY in
+  `ps883x_retimer_set()` (local lines 316-333).
+- [Phase 3] `git blame` lines 251-258: from 832c8d3fce77c (2025-10-14,
+  released in v6.19), which is in this tree.
+- [Phase 3] Upstream `git log origin/master` on the file: the siblings
+  42411ff1a7bbd and d9eadbba6663a exist upstream and are absent here
+  (`merge-base --is-ancestor`).
+- [Phase 3] `git apply --check` on v7.3.6: applies cleanly with offsets.
+- [Phase 4] `b4 dig -a`: v1 (DT property), then v2 (compatible table),
+  then v3/v4/v5. The applied version is v5.
+- [Phase 4] Thread via `b4 dig -m` and lei: Reichel proposed this
+  approach; Heikki acked; Gilbert's TB-cable networking report and
+  Tested-by; the v3/v4/v5 cover letters Cc stable@; no NAKs.
+- [Phase 4] Upstream grep for 647f31f34d40 and a lore search: no follow-
+  up fix or revert found.
+- [Phase 5] `pmic_glink_altmode.c:267-302,378-382,495`: the USB4 path is
+  entered on tunneling notifications, and the DP mode is derived from
+  the pin assignment, so docks requesting pin F produce STATE_F.
+- [Phase 5] `phy-qcom-qmp-combo.c:4813-4838`: a non-DP SVID gives
+  USB3_ONLY mode, confirming the mechanism described in the commit.
+- [Phase 6] `git describe`: v7.3.6. No OF/platform driver in
+  `drivers/thunderbolt`. All ps883x DT users are X1/Hamoa/Purwa boards.
+  `of_machine_is_compatible()` is in `include/linux/of.h`.
+- UNVERIFIED: exactly how the ADSP firmware renegotiates after the
+  retimer refuses USB4. I am relying on the two testers' results, not on
+  documentation.
+- UNVERIFIED: I did not build or boot-test this in the local tree.
 
 **YES**
 
- drivers/usb/typec/mux/ps883x.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/usb/typec/mux/ps883x.c | 37 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
 diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index a5696aef054ee..15aee1d613b1a 100644
+index 15aee1d613b1a..2ec57cfe748a9 100644
 --- a/drivers/usb/typec/mux/ps883x.c
 +++ b/drivers/usb/typec/mux/ps883x.c
-@@ -7,6 +7,7 @@
- 
- #include <drm/bridge/aux-bridge.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
+@@ -13,6 +13,7 @@
  #include <linux/kernel.h>
-@@ -184,6 +185,15 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
- 		return ret;
- 	}
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/usb/pd.h>
+@@ -42,6 +43,22 @@
+ #define CONN_STATUS_2_TBT_UNIDIR_LSRX_ACT_LT	BIT(4)
+ #define CONN_STATUS_2_USB4_CONNECTED		BIT(7)
  
-+	/*
-+	 * The retimer needs time after the connection-status registers are
-+	 * written for the analog front-end (PLLs, lane training) to settle.
-+	 * Without this, DisplayPort Alt Mode hotplug is unreliable on some
-+	 * docks (e.g. Lenovo 40B0). Qualcomm firmware on platforms that
-+	 * program this chip from an MCU uses a similar post-config delay.
-+	 */
-+	fsleep(30000);
++/*
++ * Platforms where the USB4 / DP-tunneling stack is not ready yet. Rejecting
++ * USB4 here lets the Type-C stack fall back to USB3 + DP Alt Mode instead of
++ * negotiating USB4 and then failing to drive DisplayPort.
++ *
++ * This is a temporary, kernel-contained quirk (not DT ABI). Drop the entries
++ * once the corresponding USB4 support is complete.
++ */
++static const char * const ps883x_disable_usb4_compats[] = {
++	"qcom,x1e80100",
++	"qcom,x1p42100",
++	"qcom,hamoa",
++	"qcom,purwa",
++	NULL,
++};
 +
- 	return 0;
- }
+ struct ps883x_retimer {
+ 	struct i2c_client *client;
+ 	struct gpio_desc *reset_gpio;
+@@ -63,8 +80,21 @@ struct ps883x_retimer {
  
+ 	enum typec_orientation orientation;
+ 	bool in_reset;
++	bool disable_usb4;
+ };
+ 
++static bool ps883x_should_disable_usb4(void)
++{
++	const char * const *compat;
++
++	for (compat = ps883x_disable_usb4_compats; *compat; compat++) {
++		if (of_machine_is_compatible(*compat))
++			return true;
++	}
++
++	return false;
++}
++
+ static int ps883x_enable_vregs(struct ps883x_retimer *retimer)
+ {
+ 	struct device *dev = &retimer->client->dev;
+@@ -260,6 +290,9 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+ 			cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
+ 			break;
+ 		case TYPEC_MODE_USB4:
++			if (retimer->disable_usb4)
++				return -EOPNOTSUPP;
++
+ 			eudo_data = state->data;
+ 
+ 			cfg2 |= CONN_STATUS_2_USB4_CONNECTED;
+@@ -389,6 +422,10 @@ static int ps883x_retimer_probe(struct i2c_client *client)
+ 
+ 	retimer->client = client;
+ 
++	retimer->disable_usb4 = ps883x_should_disable_usb4();
++	if (retimer->disable_usb4)
++		dev_info(dev, "USB4 disabled until platform USB4 support is complete\n");
++
+ 	mutex_init(&retimer->lock);
+ 
+ 	retimer->regmap = devm_regmap_init_i2c(client, &ps883x_retimer_regmap);
 -- 
 2.53.0
 
