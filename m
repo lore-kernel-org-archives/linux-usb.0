@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855377;
-	b=CJ34QJ7T9k1dhZXNn5k6MO7NEVm7jayoIhESBi0Y8X2WvUf7qIn2myIK5RX4n78fNJHi
-	 Kn3jvR5WRWp7mUd8PfBxrw4f3+5sALxVV0rUCs12yt6BgwWDDLqf892B43rbZAsP05soc
-	 ujnv1gQkPHrptbvvWgvkx/vlL63Nv/qbRmkfAGEOS0gf4GlAUi/kuzvMCdeeEXp+eMFJF
-	 hITG1pBlMkvkOLX9CdO7YBbOSexrCBZMnA2c892OrhGR1/fVHlJG+EuVV5hruhiHg6R9r
-	 BMr8XXakUMOMHoKoqo+taTxTcJcnXy7QvYhqJMCyfoolmx/zjDdi+0dtzPlPIeJjrUA==
+	t=1797855428;
+	b=rsETV9ttCjbPODvUr1J9N0902urvHlFyQqJqABTkInG0cBjoFaUNLbBRu8q0iHhuQSak
+	 3ySoyPuqyR+4cgRz1HKwRvzhugS5szr7Gvu6ZvFAiZ4n4wGELcfRn7QkcbNC7FQeNmRp9
+	 gM1PTWzeDBnTnm72R+fLxlPZe1nCgMPwZDA2WwQqAeHJ68X+oyfjLnYfTgVQLJQUzrwTh
+	 DqT66hrur1VnLgPvS2MC9HT0m0NX9V8cmJc5+8kQKNznucfeyBeOBPbuH+aKiXTGyiYfP
+	 I9i3zqRFmFkzrCu7UsvjF3YruQIPMjS5p7zvFDK6jYGXn1Svfv99BdqeUgyxahOkc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855428;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=5+G3aMAMF+gZkgJ3bTMJwO5IjLwIV4LrStEjH4Os72U=;
-	b=dX26duiRujVbkoYiqGpPqoztamis0RmnEkORmrisFum2GrykEHw+a8m+q1KBHcNzJRyj
-	 pq+wsWXnFtQaFXqu53yiPyGaYFknTwzifQjb55pqCPjjghYoODBydszHq8pywqdBQXx8k
-	 EOjeEQyACd6CmxE4aZLaRAjWX9tO9eub1MU/9lBt5Iiw18XIFwNUbEu9PrQ8HqV9MX+Vu
-	 LVd8CkNYfipNgrSrJlIy3ZmW7bzbu/7hR2+JbQD2FfWps9H2qbiv4bxiudP7/4OOqsgnN
-	 Ywbnp7WAOD82JazQ8gXKstxNkFAiGUpNeyRVk9T3d3Y4EnK8CbtyaGfV4kMZ+TR+B/Q==
+	bh=+GR3fnWlyQ0WRlUlKlfAe9ryaz8uhPnTh2QxH9b8e4w=;
+	b=H53LAe1xKye7692n6cdory4312MX2rzGZYfswFN34ASVc1GmiBrdqmzERM8T+pGXBm4R
+	 Bp+6cVlWXLdPZFiw015pZVuMciHKjY5qpAO65QG3UCOwfvbPq3X0bnKSeyq6UXNw2Peon
+	 SmwJQlfllhlXO/zxA+YgUZa4ung4Idg+PSCJxe/IRYA/vBNSDNt1HYlmnaBxc9aeoS61S
+	 uqZpOAs3d3zeQ7Ryzw/fWQabfxmfJmRI9h7H7NiPkP5sKmpV0z3PpcyqL8qiCKiIpBd5a
+	 tET6C9E8iljfGTzYqLPDWfSSfgiUVUYC9RGG6eKxHflUEB3wIthy22xeJKZ03GsGh4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPplKuJk;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VV8OipBo;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F7D606A31A;
-	Mon, 21 Dec 2026 12:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F7D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381BA606A31A;
+	Mon, 21 Dec 2026 12:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381BA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPplKuJk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VV8OipBo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797855377; x=1829391377;
+  t=1797855428; x=1829391428;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=MkE/AzwZaQP7c7E3Re1gz5SXTHyaU+Ei7uZlt6aFgg0=;
-  b=JPplKuJkYND0D5J/+3C7S6j8fqdlvj+U5bGqhZxpESOXnm9NKPoM3sPa
-   plgjAmuSZZqR/mCKBZ4NQ+EGG3SDaXxkONG3lbJ5uRbs4SJsNK0rTqgqe
-   xbnxoX09gI907IElt2u4HVycBm5OxuKTTS7bZwtCB0zCqXnBDLVF41mK+
-   J7xoCQuEqu8Fxb+b/XRUKd6B4dIoSLKjI54j14RKfyUh4XrTHj5nVWppE
-   qHSBm5hVR/z/Vhl1pXz1gotAKxhsdhy6W3KanI4oO4bA9Hj7nHB9Cxvh9
-   LM9jKmskFWN6Omx23N2OGTphjMllQgLmbswUshLrmpSUi3Am8qyhg8UY0
+  bh=T5/fSp1sLZgaeFwC1wZSXVi6jTZ6/cWrNu3Pb9f27lw=;
+  b=VV8OipBokeCPvGrMt8jWzFmpCur/4b8gQTW1pCpa0cwSqLPZOkQf4bRH
+   AIgIX+51zeN0OVlBFVco8l5Sw/Z27+7CzRgMF8apHlUKLdijHRj36vfgp
+   v2n6vUrL11WmU7fPP1lDukyx0aQwXWsDv2RF/eoAC5tILizEIlPBjzm8Q
+   zdnn7kaxtLRdMRXQVGakzZKv1Za33cxcF/qlp1lJNLtHl7Mj800lixTAV
+   JtioSh9esTyEBNkM1p6PrWl6oWQDS0fhYpwzVwOhNoXAhKcjoGCiHRvj0
+   VLlJ+XIXAUxgChr+2R5dhLvkUeUBuxZjq1PtjQg/mapdZblAfZljKo5VO
    Q==;
-X-CSE-ConnectionGUID: ZMtTLYKRR2etalyIVb1XZg==
-X-CSE-MsgGUID: I0fxOBgTRTK9y0gHH7+RGg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="214422"
+X-CSE-ConnectionGUID: 1d8ETYFGR42e3/qjfkaEXg==
+X-CSE-MsgGUID: zj7RxdNQQYKCps8Huo9KyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="214457"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="214422"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:16:16 -0800
-X-CSE-ConnectionGUID: Ukq5JxYzR3ySprTsKH2y/w==
-X-CSE-MsgGUID: 7NAUgEegTDqSDAFkG0ojqg==
+   d="scan'208";a="214457"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:17:07 -0800
+X-CSE-ConnectionGUID: qZuotluST2SoZb0W2fqFkw==
+X-CSE-MsgGUID: 0wMf0GZOTBG7MPp6IvrWKg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20422401"
+   d="scan'208";a="20371150"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa011.fm.intel.com with ESMTP; 21 Dec 2026 04:16:15 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 04:17:06 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 84D3E9B; Mon, 21 Dec 2026 13:16:13 +0100 (CET)
-Date: Mon, 21 Dec 2026 13:16:13 +0100
+	id DEBD59B; Mon, 21 Dec 2026 13:17:04 +0100 (CET)
+Date: Mon, 21 Dec 2026 13:17:04 +0100
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 To: Lee Youngjoon <getfeus@gmail.com>
 Cc: Pengyu Luo <mitltlatltl@gmail.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: gaokun: Forward HPD low on
- physical detach
-Message-ID: <aykYjdPm7GUN2jLg@black.igk.intel.com>
+Subject: Re: [PATCH v3 2/2] usb: typec: ucsi: gaokun: Forward HPD low on a
+ switch to USB only
+Message-ID: <aykYwM56KLuVtcww@black.igk.intel.com>
 References: <179720998844.513.1797595033302301904.gaokun-hpd-v3@gmail.com>
- <179720998845.513.5825495359366609789.gaokun-hpd-v3-1@gmail.com>
+ <179720998845.513.9107295685391571966.gaokun-hpd-v3-2@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -85,73 +85,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179720998845.513.5825495359366609789.gaokun-hpd-v3-1@gmail.com>
+In-Reply-To: <179720998845.513.9107295685391571966.gaokun-hpd-v3-2@gmail.com>
 
-On Mon, Dec 14, 2026 at 09:59:49AM +0900, Lee Youngjoon wrote:
-> Unplugging a USB-C to DisplayPort cable on the Huawei MateBook E Go
-> can leave DRM reporting a connected display with its old EDID even
-> after the Type-C partner has gone away.
+On Mon, Dec 14, 2026 at 09:59:50AM +0900, Lee Youngjoon wrote:
+> The EC can describe a USB-only port with a valid CC orientation. If
+> such an update carries HPD low immediately after a DP high, the SVID
+> has already changed to USB_SID_PD, but the port is still attached.
+> Neither the DP nor the physical detach path informs the HPD bridge.
 > 
-> The embedded controller can report no CC orientation, no mux and HPD
-> low in a single update. gaokun_ucsi_port_update() then clears the SVID
-> before gaokun_ucsi_handle_usb_mode() checks it. The DP-only check
-> therefore drops the disconnect notification.
+> Replaying 09 19 followed by 05 09 as the two EC bytes for one port
+> leaves the bridge connected. Both reports have been seen separately
+> on hardware. The transition between them was simulated.
 > 
-> Remember the last HPD level reported to each bridge. If it was high,
-> also report low when the same port reports a physical detach with no
-> CC orientation and no mux. This avoids a second disconnect if the
-> bridge already received HPD low while DP was still selected.
+> Forward an explicit low in USB-only mode with a valid orientation
+> if the bridge last saw high. Remember that low until the next DP high
+> or detach so a subsequent DP low cannot repeat the disconnect. Keep
+> forwarding the first DP low on a new attachment and repeated DP highs,
+> including HPD IRQs.
 > 
-> Fixes: 1c2b66a7d725 ("usb: ucsi: huawei_gaokun: support mode switching")
-> Cc: stable@vger.kernel.org
+> Leave a USB report with HPD high and an attached port with no mux
+> alone. Neither provides the explicit disconnect used here.
+> 
 > Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
 
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
 > ---
-> No code change since v2. This is the independently applicable fix.
+> This is the preventive follow-up to patch 1. The EC report alone
+> does not tell us how long USB-only mode will last. A return to
+> DP high after a USB-only low therefore reports a new connection.
 > 
-> On the MateBook E Go, unplugging the USB-C end gave 02 00 in the
-> right port's 0xd3 data. Without the fix, DRM still reported a
-> connected display with a 256-byte EDID about 42 seconds later.
-> With the fix, the bridge saw one low, the EDID cleared and the
-> link clock stopped in both plug orientations. The fixed kernel
-> also included a separate orientation change.
+> The test sequence 09 19 -> 05 09 -> 09 09 -> 09 19 models DP high,
+> USB-only low, DP low and DP high. The expected bridge notifications
+> are high, low, high. The mux and PAN acknowledgement still run
+> for each update. No USB 3 speed or PHY recovery claim is made.
 > 
 > OpenAI Codex assisted with code, testing, log analysis and writing.
 > 
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+>  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 41 +++++++++++++++------
+>  1 file changed, 30 insertions(+), 11 deletions(-)
 > 
 > diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> index 6a9d50c1c11fbb16d1e36f063d2e5857f043140f..1fe3a18a5311ead711853531c7d0a38d5ef4b070 100644
+> index 1fe3a18a5311ead711853531c7d0a38d5ef4b070..56f6e73510fa631194897673521d7f9c00ca0c7b 100644
 > --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
 > +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> @@ -103,6 +103,7 @@ struct gaokun_ucsi_port {
->  	u16 svid;
+> @@ -104,6 +104,7 @@ struct gaokun_ucsi_port {
 >  	u8 hpd_state;
 >  	u8 hpd_irq;
-> +	bool hpd_connected;
+>  	bool hpd_connected;
+> +	bool hpd_low_in_usb;
 >  };
 >  
 >  struct gaokun_ucsi {
-> @@ -326,12 +327,17 @@ static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
+> @@ -305,6 +306,33 @@ static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
+>  	return idx + 1;
+>  }
+>  
+> +static void gaokun_ucsi_notify_hpd(struct gaokun_ucsi_port *port)
+> +{
+> +	bool detached, usb_only;
+> +
+> +	detached = port->ccx == USBC_CCX_NONE && port->mux == USBC_MUX_NONE;
+> +	usb_only = port->mux == USBC_MUX_USB_2L &&
+> +		   (port->ccx == USBC_CCX_NORMAL || port->ccx == USBC_CCX_REVERSE);
+> +
+> +	/* A new partner must still get its first DP report, even if low. */
+> +	if (detached)
+> +		port->hpd_low_in_usb = false;
+> +
+> +	if (port->svid == USB_TYPEC_DP_SID) {
+> +		/* A DP low may follow the same disconnect reported in USB mode. */
+> +		if (!port->hpd_state && port->hpd_low_in_usb)
+> +			return;
+> +	} else if ((!detached && !usb_only) || port->hpd_state || !port->hpd_connected) {
+> +		return;
+> +	}
+> +
+> +	port->hpd_connected = port->hpd_state;
+> +	port->hpd_low_in_usb = usb_only;
+> +	drm_aux_hpd_bridge_notify(&port->bridge->dev,
+> +				  port->hpd_state ? connector_status_connected :
+> +				  connector_status_disconnected);
+> +}
+> +
+>  static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
+>  {
+>  	struct gaokun_ucsi *uec = port->ucsi;
+> @@ -327,17 +355,8 @@ static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
 >  	if (ret)
 >  		dev_err(uec->dev, "failed to set mux %d\n", ret);
 >  
-> -	/* UCSI callback .connector_status() have set orientation */
-> -	if (port->bridge && port->svid == USB_TYPEC_DP_SID)
-> +	/* A physical detach can clear the DP SVID together with HPD. */
-> +	if (port->bridge &&
-> +	    (port->svid == USB_TYPEC_DP_SID ||
-> +	     (port->hpd_connected && port->ccx == USBC_CCX_NONE &&
-> +	      port->mux == USBC_MUX_NONE && !port->hpd_state))) {
-> +		port->hpd_connected = port->hpd_state;
->  		drm_aux_hpd_bridge_notify(&port->bridge->dev,
->  					  port->hpd_state ?
->  					  connector_status_connected :
->  					  connector_status_disconnected);
-> +	}
+> -	/* A physical detach can clear the DP SVID together with HPD. */
+> -	if (port->bridge &&
+> -	    (port->svid == USB_TYPEC_DP_SID ||
+> -	     (port->hpd_connected && port->ccx == USBC_CCX_NONE &&
+> -	      port->mux == USBC_MUX_NONE && !port->hpd_state))) {
+> -		port->hpd_connected = port->hpd_state;
+> -		drm_aux_hpd_bridge_notify(&port->bridge->dev,
+> -					  port->hpd_state ?
+> -					  connector_status_connected :
+> -					  connector_status_disconnected);
+> -	}
+> +	if (port->bridge)
+> +		gaokun_ucsi_notify_hpd(port);
 >  
 >  	gaokun_ec_ucsi_write_pan_ack(uec->ec, BIT(idx));
 >  }
