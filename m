@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874135;
-	b=XLe8v2Z9D+fY1P12nJVi46dCPJ8rcxwVFNhVrLa1VhhBXR7bJ0DNXM9aJTvWECi6lVb5
-	 mbHCvvUEsXXIBVUNrthGmGkZuj2Jp2tUmgqxWqp9aMSmaKGyk4UvUhHsjl6XgT5k0G3CN
-	 8C4FtEijnMUwVOFxtaERfJKkSUhQKxMWQdcUhnX5uhSd0l9ISPNfl7KKonxomPf0zxxmd
-	 PD+k90r4jc6Ku7ku1bXMALvXS2+N9TWn7XwCnsjHfEGXLjYYmIouDxLSqEbTjVUjg6bUV
-	 7/8p6x6W6PlN4I1Anxv9iEkR2C4dEYZAjDeUMHhODY5+npEAM8zOt/itlfp49HWR9pg==
+	t=1797874348;
+	b=0XrivckG2gm77fGeoztx6COvUeEPNpiTUkW2ZUvIc9OAaLAwFZRLMzPneRTRZrNUcgYa
+	 FkmCsM4vRY4w16bz1bkUhZkhC5fmZTugmniQH4bIjG2DzDA1i42JWnwOTDgUWn6FYkfqg
+	 V1VfpzsVnJsjcJUPaWZWUl5DTznC6uh/5oowPDxH1o3EsNuG+emo64bKRg7BRBgI79EJW
+	 pYuzf+EmovyTu1CzLQtGehA6hGRPBidOb1B4IVZK8SUNsCvYnrSjhqrOuM+/HLat+1a7E
+	 xO77m+euPvjSGRZRpjJVUkPLqY8XUMxzdfFQ5P/Hn4nSGk6yNQAC/aWkkK5xZxQPhUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
-	b=LGGoC6og2JnNx9HQplcE1KuwrAIA3PGt1eg4lvrI5Dp2fG/RPmSiGULL7NBWc7ZgwYwR
-	 PsoAdISMZuTl/uYUisrYhzoFMfgpuyI/VkJXLgHlK1j3J/5mMhk2CmhL253CqSzB5859O
-	 qaf9pMJfBDBN5iZ9lroZKA97EPZEkcuKBBcJt5acPI6GY/aLniN8R8GxvsSH+OttB6DmN
-	 QombfYSWzwvJ6nksFqnTsWrCn49VpatGTppZ6JHh3FckhhkvTzjLdmzG9sCnJeJfhXK4h
-	 jDpdC0XDFr21XAoeGmR92nzust2Z6JC4zU7ZPc6TCzVdfUKbVlH0gXtL136yQSOaHfQ==
+	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
+	b=cQXPJLiXTulCRTI/AOJXA7zYIjcaptoZ3cLPLQBjtqQ6eXiu2aPDCqP66gt8Kd1mULoa
+	 84y9W6XP36dZXAlWUcULvhKYqO9i1J2Uns8TloimUUIffKyyf+BnRFYtUKoliZCBYk8kt
+	 Vhlp7wilxqWuCcmXUaDkGnoR2jwCeahJiLZNT0DmMBIPFH20NwJls/r6GsTxZOLfbq1IH
+	 6/9VNVfhTOR17X+/XL/jK+69xhRhaM/BZryQ4MlIFtMMqPvk7tGqRumTijyOTAwcjtLRI
+	 nER+q6jR++YaRxteijHDovny52M0H5W5C3/FTAk8rFnWnmcN6VOWAWXE39Z8bortVeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/X4EpkZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VEv0/O7V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A029606A69C;
-	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88447609CB2B;
+	Mon, 21 Dec 2026 17:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/X4EpkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573241F000DB;
-	Mon, 21 Dec 2026 17:28:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEv0/O7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563711F000DC;
+	Mon, 21 Dec 2026 17:32:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874135;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
+	s=k20260515; t=1797874348;
+	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/X4EpkZHlEGjE19C9E2iYXdSjxI8SJ4bEVuYgvwqu69HsSdeU/TmAZ74VrxpQgR9
-	 0TEcZeNurcUhh62f6qXUmwVY36dcIvF3ftWlqXzuH3T2q7BB4xi6qmsodx6GGSoqYp
-	 JUOFJqBD5qa65JMHPoXn9+pGqQ4fUTQu3RcZ4KNI61JNXZ1yws0NhSvfxRYgN/BhAA
-	 AnvbGIw6j8jwUnAqAMEpSDoIwQc1ZPHeQcoiJKkC0SKiUx+RVzjiiLpTb2GdTOrKKY
-	 egRIAWTIMjw4Aszc/Mks6eEt3qVEtbhOfJvHUVMi7vlQbdDm+POiTvy6lWfEcZx72T
-	 eNniU4CHiJp+Q==
+	b=VEv0/O7VJQLEy9iJZIZBNqLb0UXyaDDU0mGrC3uPFtT/46sBv8+T/V1ag9KMoSVLv
+	 XE5AFHseiZ4Z8L0dYsXzSr71MiWNHYFy2f6fOysGcKz2AUGWqaZPE/bSniJvP6s7II
+	 qNjiuG3QPcSx8L7AZjtmL1ojv23JymA3SBRZTfZhKETn/aKL46ceZlh0eXEO6stfEE
+	 KpAg69WQ6N2by9jxoEskOd4Uo3PSBr0Q62UtKhowGXRGU2ageVcbkPCgXYJ7JgaP8p
+	 csGoefWzHZTguLbNLKqNOkMPUJa6VsWVisgw+aRSVqQc2NnRxmREElRhd4+FEUUJbd
+	 dRMzOMQLvujsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Peter <sven@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Yousef Alhouseen <alhouseenyousef@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
 	linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: tipd: Disable mode control for CD321x
-Date: Mon, 21 Dec 2026 11:56:52 -0500
-Message-ID: <20261221171316.1184659-497-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: hiddev: set report-init policy before device registration
+Date: Mon, 21 Dec 2026 11:58:47 -0500
+Message-ID: <20261221171316.1184659-612-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,312 +72,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Peter <sven@kernel.org>
+From: Yousef Alhouseen <alhouseenyousef@gmail.com>
 
-[ Upstream commit 052024d03b263b7e649021f3e02098928aea249c ]
+[ Upstream commit 45c8ab60f8b8cbea46e8717ec548b41c0096c951 ]
 
-Apple's CD321X firmware controls which alternate mode is entered and
-cannot be influenced from Linux. Set the no_mode_control capability to
-accurately reflect this to the typec subsystem.
+usb_register_dev() publishes the hiddev character device before
+hiddev_connect() initializes the report policy. A process that opens the
+new node immediately can issue a usage ioctl while initialized is still
+false and trigger usbhid_init_reports(), bypassing
+HID_QUIRK_NO_INIT_REPORTS.
 
-Signed-off-by: Sven Peter <sven@kernel.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Set initialized before registering the character device so every opener
+observes the quirk-selected policy.
+
+Signed-off-by: Yousef Alhouseen <alhouseenyousef@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `052024d03b263` to the checked-out Linux v7.3.6 tree.** On
-Apple CD321x ports, userspace can write a DisplayPort or Thunderbolt
-`priority` and read the new value back, even though the controller
-firmware chooses the mode independently. The patch removes that
-misleading control. It applies cleanly, the patched driver object
-builds, and a focused before-and-after test confirmed that only CD321x
-loses the `priority` attribute. [Local priority write
-handler](/home/sasha/linux-cve/drivers/usb/typec/class.c:502) ·
-[Firmware behavior described by the
-author](https://lists.openwall.net/linux-kernel/2026/09/06/453)
+**Backport `45c8ab60f8b8` to the checked-out Linux v7.3.6 tree.** USB
+registration releases the lock that admits openers before
+`hiddev_connect()` stores the report policy. A usage ioctl can therefore
+see the zero-initialized flag and start USB report reads that the device
+quirk suppresses. Moving the existing assignment before registration
+closes that window. The patch applies cleanly, the patched driver object
+builds, and six focused checks passed.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `usb: typec: tipd`. Action `Disable`. The
-  subject refers to Linux control over the choice of alternate mode on
-  CD321x.
-- **1.2 Record:** `Signed-off-by: Sven Peter <sven@kernel.org>`,
-  `Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>`,
-  `Link: https://patch.msgid.link/20260906-b4-tipd-mode-
-  ctrl-v1-1-71032eaaa452@kernel.org`, `Signed-off-by: Greg Kroah-Hartman
-  <gregkh@linuxfoundation.org>`. These are the complete commit trailers.
-- **1.3 Record:** The author explains that CD321x firmware decides which
-  alternate mode to enter. The driver omits the capability that tells
-  the Type‑C core about that restriction. The message gives no affected
-  version, crash, reproduction procedure, or user report. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/06/453)
-- **1.4 Record:** This is a user-visible correctness fix. The local code
-  supplies the symptom omitted from the subject: sysfs accepts a mode
-  preference the hardware cannot honor.
+- **1.1 Record:** The subsystem is `HID: hiddev`, the verb is *set*, and
+  the intent is to establish the report-initialization policy before
+  publishing the character device.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Yousef
+  Alhouseen <alhouseenyousef@gmail.com>` and `Signed-off-by: Jiri Kosina
+  <jkosina@suse.com>`. The commit has no reporter, test, review,
+  acknowledgment, `Fixes`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author describes an early opener issuing a usage
+  ioctl while `initialized` is still false. The resulting symptom is an
+  unintended call to `usbhid_init_reports()` on hardware marked
+  `HID_QUIRK_NO_INIT_REPORTS`. The message gives no affected version,
+  hardware test, crash trace, or observed incident.
+- **1.4 Record:** This is an explicit ordering fix. The subject
+  describes the move, and the body identifies the reader that can
+  observe the wrong value.
 
-## Phase 2 — Diff
+### Phase 2 — Diff and locking
 
-- **2.1 Record:** One file, `drivers/usb/typec/tipd/core.c`, **3
-  insertions, 0 deletions**. One function changes,
-  `tps6598x_register_port()`. The other two hunks change a private
-  structure and a static device-data initializer.
-- **2.2 Record:** Hunk 1 gives `struct tipd_data` a `no_mode_control`
-  field. Hunk 2 copies it into the previously zero-initialized
-  `typec_cap` during normal port registration. Hunk 3 sets it to `true`
-  in `cd321x_data`. The other static variant initializers retain their
-  zero default.
-- **2.3 Record:** The bug is an inverted capability default. The class
-  computes `port->mode_control = !cap->no_mode_control`. The omitted
-  driver assignment therefore advertises OS control. Setting the flag
-  makes the class hide the port alternate-mode `priority` file.
-  [Capability consumer](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:2870) · [Attribute
-  visibility](/home/sasha/linux-cve/drivers/usb/typec/class.c:533)
-- **2.4 Record:** Regression risk is low. The patch adds no controller
-  command, locking, allocation, or error path. Its observable
-  compatibility effect is that software enumerating CD321x port modes
-  will no longer find `priority`.
+- **2.1 Record:** The entire change is **+2/−6** in one function,
+  `hiddev_connect()`, in `drivers/hid/usbhid/hiddev.c`. It moves one
+  executable assignment and shortens its comment.
+- **2.2 Record:** On successful connection, the old code registers the
+  device and then assigns `hiddev->initialized`. The patch assigns the
+  same expression immediately before `usb_register_dev()`. On
+  registration failure, the driver still clears `hid->hiddev`, frees the
+  allocation, and returns the registration error. [Local connection
+  code](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:895)
+- **2.3 Record:** This is a publication race. `usb_register_dev()`
+  installs the file operations and interface minor, creates the class
+  device, then releases `minor_rwsem` before returning. `usb_open()`
+  acquires the read side of that semaphore. It can therefore proceed
+  before the caller’s later policy assignment. The ioctl takes
+  `existancelock`, but the old assignment takes no such lock. [USB
+  registration](/home/sasha/linux-cve/drivers/usb/core/file.c:132) ·
+  [USB open](/home/sasha/linux-cve/drivers/usb/core/file.c:33) · [ioctl
+  locking](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:612)
+- **2.4 Record:** The move puts the policy store before the existing
+  publication barrier. A set quirk produces `true` and suppresses
+  automatic initialization. A clear quirk leaves the first usage ioctl
+  responsible for initialization. The explicit `HIDIOCINITREPORT`
+  operation remains available. Regression risk is very low. [Explicit
+  initialization](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:690)
+  · [Automatic initialization](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:789)
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the zero-initialized registration
-  helper to `8f999ce60ea3d` and CD321x DisplayPort/Thunderbolt
-  registration to `7b1d318506839`, present by v6.18. The user-visible
-  `priority` mismatch dates to the v7.0 development cycle:
-  `dfd7b082c0a22` added the mode-control capability and `027b304ca3f69`
-  exposed alternate-mode priority. Both are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target. I traced the relevant
-  commits through blame and checked their ancestry directly.
-- **3.3 Record:** Recent local changes include `e24e3370356bd`,
-  correcting CD321x Thunderbolt VDOs, and `88c7e458af53f`, initializing
-  a partner descriptor. Neither supplies the missing capability. The
-  candidate is standalone.
-- **3.4 Record:** Sven Peter is listed as an ARM/Apple maintainer. His
-  prior TIPD changes include registering the two CD321x port modes and
-  fixing their Thunderbolt VDOs. Heikki Krogerus, who reviewed this
-  patch, is the listed USB Type‑C class maintainer. [Apple
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:2620) · [Type‑C class
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
-- **3.5 Record:** The required driver match data, shared registration
-  helper, public capability field, and class consumer all exist locally.
-  No prerequisite backport is needed.
+- **3.1 Record:** Blame identifies `9143059fafd4` (“HID: remove initial
+  reading of reports at connect”) as introducing **both** the late
+  assignment and the ioctl-side test. It first appeared in mainline
+  v4.12. Ancestry checks place it outside v4.11, inside v4.12-rc1, and
+  in the checked-out tree.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspecting the
+  blame-identified commit independently confirmed the original design:
+  defer report reads until userspace needs them and preserve the
+  exemption for devices known to mishandle them.
+- **3.3 Record:** The latest local change to this file, `f214e9fe86a0`,
+  addresses object lifetime during disconnect. Earlier changes include
+  open-path and error-handling fixes. The local file history since
+  `9143059fafd4` and the current source show that the late policy
+  assignment survived those changes.
+- **3.4 Record:** Yousef Alhouseen also authored the hiddev disconnect-
+  lifetime fix and `207853d46f7e`, a HID failed-probe cleanup fix. The
+  local `MAINTAINERS` names Jiri Kosina and Benjamin Tissoires as USB
+  HID maintainers. Kosina signed this candidate. [USB HID
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:28221)
+- **3.5 Record:** The candidate needs no additional commit here. The
+  field, quirk, registration API, and surrounding code all exist in the
+  required form. The adjacent disconnect fix addresses a separate
+  lifetime issue.
 
-## Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. `-a` found one
-  standalone v1 dated September 6, 2026. The retrieved thread contained
-  the submission and Krogerus’s September 7 review. His reply gave
-  `Reviewed-by` without a change request, objection, test report, or
-  stable nomination. [Submission](https://lore.kernel.org/linux-
-  usb/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org/) ·
-  [Review reply](https://lists.openwall.net/linux-
-  kernel/2026/09/07/1667)
-- **4.2 Record:** `b4 dig -w` and the message headers showed Heikki
-  Krogerus and Greg Kroah-Hartman as direct recipients. The Asahi, Linux
-  USB, and Linux kernel lists were copied, along with the author.
-- **4.3 Record:** The `Link:` points to the patch submission. The thread
-  and subject search yielded no separate incident report, measured
-  severity, or affected-user count.
-- **4.4 Record:** The separately posted Apple USB4/Thunderbolt series
-  includes work to publish partner alternate modes. The local CD321x
-  driver already registers the **port** modes that expose `priority`, so
-  that series is unnecessary for this fix. [Separate
-  series](https://lore.landau.one/lkml/20260906-b4-apple-soc-
-  tbt-v2-0-1f80085f93fb@kernel.org/T/) · [Local port-mode
-  registration](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1287)
-- **4.5 Record:** Searches for CD321x mode control or alternate-mode
-  priority found no stable-specific nomination or objection. Direct Lore
-  web access returned HTTP 403. The stable-scoped public-inbox search
-  returned its no-match response. This establishes what the searches
-  found, not an exhaustive mailing-list history.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, posted June 30, 2026. The matched thread contains the
+  patch and Kosina’s September 11 reply confirming mainline acceptance.
+  Neither message raises an objection, requests a revision, or nominates
+  it for stable. [Original thread](https://lore.kernel.org/all/202606302
+  11845.50511-1-alhouseenyousef@gmail.com/) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/11/1865)
+- **4.2 Record:** `b4 dig -w` identified both HID maintainers, the
+  author, and the `linux-usb`, `linux-input`, and `linux-kernel` lists.
+  Kosina replied. The thread contains no independent test report or
+  formal `Reviewed-by`. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/06/30/2628)
+- **4.3 Record:** The candidate has no linked bug report or named
+  reporter. The thread gives no affected-user count or measured failure
+  rate.
+- **4.4 Record:** `b4 dig -a` identified a standalone v1. The
+  disconnect-lifetime patch from the same author has a separate
+  submission and a different failure mechanism.
+- **4.5 Record:** Stable archive searches for the subject, policy terms,
+  and commit identifier returned no matching discussion. A control query
+  for the separate disconnect fix returned messages. No stable
+  nomination or objection was verified.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `tps6598x_register_port()` is the only modified
-  function. No function is added.
-- **5.2 Record:** During I²C probe, `apple,cd321x` selects
-  `cd321x_data`. Probe calls its `register_port` callback,
-  `cd321x_register_port()`, which calls the modified helper. TPS6598x
-  and TPS66993 use the helper directly. TPS25750 has a separate
-  registration function. [Probe dispatch](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1887) · [Variant callbacks and match
-  table](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:2022)
-- **5.3 Record:** The helper reads `TPS_REG_SYSTEM_CONF`, fills
-  `typec_cap`, and calls `typec_register_port()`. The CD321x wrapper
-  then registers DisplayPort and Thunderbolt alternate modes.
-  Separately, `cd321x_typec_update_mode()` configures the mux from
-  controller-reported status. [Registration helper](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1236) · [Controller-status
-  handling](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:675)
-- **5.4 Record:** Successful port-mode registration exposes `priority`
-  through `typec_altmode_attr_is_visible()`. A valid write reaches
-  `priority_store()` and `typec_mode_set_priority()`, updates the
-  class’s stored priority, and returns the write length. The CD321x
-  mode-handling path does not consume that priority. The patch hides
-  `priority`; the visibility rule for the port’s own `active` file still
-  returns its existing permissions. [Priority update and visibility
-  logic](/home/sasha/linux-cve/drivers/usb/typec/class.c:475)
-- **5.5 Record:** UCSI provides a local precedent. It sets
-  `no_mode_control` when its firmware lacks
-  `UCSI_CAP_ALT_MODE_OVERRIDE`. [UCSI capability
-  assignment](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:1897)
+- **5.1 Record:** `hiddev_connect()` is the only modified function.
+- **5.2 Record:** `usbhid_probe()` installs it as the `hiddev_connect`
+  callback under `CONFIG_USB_HIDDEV`. The direct callback invocation is
+  in `hid_connect()`. One verified path is `hid_generic_probe()` →
+  `hid_hw_start()` → `hid_connect()` → `hiddev_connect()`, during device
+  setup. [Callback setup](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+  core.c:1395) · [Callback invocation](/home/sasha/linux-
+  cve/drivers/hid/hid-core.c:2326)
+- **5.3 Record:** `hiddev_connect()` checks device eligibility, zero-
+  allocates the state, initializes its locks and references, and calls
+  `usb_register_dev()`. On the reader side, `usbhid_init_reports()`
+  submits reads for input and feature reports and waits for I/O. Its
+  timeout path cancels pending transfers and can log `timeout
+  initializing reports`. [Report initialization](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hid-core.c:778)
+- **5.4 Record:** The userspace path is `usb_open()` → `hiddev_open()` →
+  `__hiddev_open()`, followed by `hiddev_ioctl()` on the resulting file.
+  Interface lookup uses the USB interface’s registered minor. Six usage-
+  related ioctl cases share the `!initialized` test. This establishes
+  reachability for a process with access to the node. [hiddev
+  open](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:289) ·
+  [Interface lookup](/home/sasha/linux-cve/drivers/usb/core/usb.c:401) ·
+  [Usage dispatch](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:789)
+- **5.5 Record:** A search for the flag found one quirk-derived
+  assignment in hiddev. The other assignments mark report initialization
+  complete. Nearby HID input and multitouch code also consult the quirk
+  before fetching reports. [HID input](/home/sasha/linux-
+  cve/drivers/hid/hid-input.c:1993) · [HID
+  multitouch](/home/sasha/linux-cve/drivers/hid/hid-multitouch.c:531)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`; the Makefile independently reports 7.3.6. This
-  checkout has the faulty driver default and the class code that exposes
-  `priority`.
-- **6.2 Record:** `git apply --check --verbose` passed. Two hunks moved
-  by line offsets of −2 and +1. The patch also applied to a temporary
-  copy of the driver from `HEAD`, where Kbuild produced `tps6598x.o`. No
-  backport edits were needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  TIPD fix. Direct inspection and the before-patch visibility test
-  confirmed that this checkout still exposes the attribute.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The local driver registers the device at line 906 and
+  stores the quirk-selected policy at line 918. The local configuration
+  enables `CONFIG_USB_HIDDEV`. [Local driver](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:906)
+- **6.2 Record:** The local file matches the candidate preimage,
+  `21396481995b`. `git apply --check --index` passed. Applying the diff
+  to a temporary copy produced the exact expected postimage,
+  `8430655c00fe`, and the patched `hiddev.o` compiled against the
+  configured v7.3.6 tree. No backport adjustment is needed.
+- **6.3 Record:** The candidate is outside `HEAD` ancestry. More
+  importantly, direct inspection confirms that the late store remains
+  and the ioctl can still consult the flag before that store. The local
+  lifetime fix does not serialize these operations.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  affected code is the Apple CD321x variant of the USB Type‑C TIPD
-  controller driver. The device-tree match and Apple board descriptions
-  identify the hardware population. [Driver match](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:2101) · [Example Apple
-  board](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/apple/t8112-j415.dts:79)
-- **7.2 Record:** The Type‑C subsystem is active. Its 20 most recent
-  local path-history entries include TIPD, UCSI, TCPM, and Type‑C port-
-  mapper fixes.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  affected interface is the USB HID hiddev character driver. Eligibility
+  depends on USB HID configuration and the device’s application
+  collections or a forced hiddev connection.
+  [Configuration](/home/sasha/linux-cve/drivers/hid/usbhid/Kconfig:34) ·
+  [Eligibility check](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:883)
+- **7.2 Record:** The subsystem is actively maintained. Its 20 most
+  recent local changes include November 2026 fixes for USB HID polling
+  and hiddev disconnect lifetime. Blame dates this particular ordering
+  to 2017.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have a CD321x port bound to the TIPD
-  driver, built under `CONFIG_TYPEC_TPS6598X`.
-- **8.2 Record:** The misleading attribute appears on successful
-  registration of the port modes, without a cable event or timing race.
-  Ordinary users can see it. Its default `0644` permissions restrict
-  writes to the owner. [Attribute declaration](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:522) · [Permission
-  definition](/home/sasha/linux-cve/include/linux/device.h:210)
-- **8.3 Record:** **LOW severity.** Software can report a successful
-  preference change even though firmware retains the choice. The
-  evidence establishes an incorrect control interface. It establishes no
-  crash, data loss, security impact, or failed display connection.
-- **8.4 Record:** **Modest benefit, very low regression risk.** Removing
-  a demonstrably ineffective setting is worthwhile because the change is
-  confined to the affected hardware and uses the class’s existing
-  mechanism.
+- **8.1 Record:** The quirk-bypass impact is limited to users of a
+  registered hiddev interface carrying `HID_QUIRK_NO_INIT_REPORTS`. The
+  local quirk table includes the AKAI MPKmini2 and Corsair K70 RGB,
+  among others. [Local hardware quirks](/home/sasha/linux-
+  cve/drivers/hid/hid-quirks.c:35)
+- **8.2 Record:** The trigger requires a successful open and a usage
+  ioctl during the registration window. Frequency is unmeasured. The
+  hiddev path has no capability check of its own. An unprivileged
+  process needs access granted to the node. Devtmpfs defaults to root
+  ownership and mode `0600` here. [Device-node
+  defaults](/home/sasha/linux-cve/drivers/base/devtmpfs.c:179)
+- **8.3 Record:** **MEDIUM severity.** The verified failure is
+  unintended report I/O that can delay the caller on unresponsive
+  hardware. The AKAI quirk commit `a382c30c662a` documents a ten-second
+  report-initialization timeout on the MPKmini2. That measurement
+  establishes why the quirk matters. The duration and incidence of this
+  particular race on physical hardware remain unverified.
+- **8.4 Record:** The benefit is concrete for affected devices, and the
+  regression risk is very low. The change restores an existing hardware
+  policy using the existing registration synchronization, with one moved
+  assignment and no extra work in the ioctl path.
 
-## Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting includes the observable sysfs
-  mismatch, the driver’s status-driven mode handling, subsystem-
-  maintainer review, clean application, successful compilation, and the
-  visibility test. Limiting factors are the narrow hardware population
-  and low failure severity. Physical CD321x testing and the number of
-  users who encountered the problem remain unverified.
-- **9.2 Record:** The six requested stable criteria are evaluated below.
-  The local rules expressly include hardware quirks among qualifying
-  problems. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** Evidence for backporting includes the verified
+  publication window, a documented hardware consequence of unwanted
+  report reads, an exact preimage match, a successful object build, and
+  focused policy checks. The limiting evidence is the narrow timing
+  window and the absence of a physical-device reproduction or field
+  incidence figure.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The flag matches documented
-firmware behavior. The patched object built, and the focused visibility
-test passed. |
-| Fixes a real user-visible bug | PASS | Sysfs accepts and displays a
-preference CD321x firmware cannot honor. |
-| Important enough for stable | PASS | A hardware-specific correction
-removes a false writable control. Severity is low. |
-| Small and contained | PASS | Three additions in one driver file. |
-| No new feature or API | PASS | Uses an existing Type‑C capability and
-existing visibility logic. |
-| Applies to this checkout | PASS | Clean application to v7.3.6 with
-line offsets only. |
+| Obviously correct and tested | PASS | Verified lock ordering, compiled
+the patched object, and ran six checks of the patched function with
+registration stubbed. |
+| Fixes a real user-facing bug | PASS | An ordinary usage ioctl can
+initiate report I/O that the hardware policy suppresses. |
+| Important issue | PASS | Restores a hardware workaround for documented
+report timeouts. Severity is medium. |
+| Small and contained | PASS | One file, one function, +2/−6. |
+| Preserves the existing API and feature set | PASS | Uses the existing
+flag, quirk, and registration call. |
+| Applies to this tree | PASS | Exact preimage, clean application,
+matching postimage, successful build. |
 
-- **9.3 Record:** Hardware-specific capability correction for an
-  existing controller, within the hardware-quirk exception.
-- **9.4 Record:** The demonstrated userspace benefit and narrow, tested
-  effect justify backporting to v7.3.6.
+- **9.3 Record:** The relevant exception is a **hardware workaround**.
+  The patch corrects enforcement of a quirk already used by this tree.
+- **9.4 Record:** For v7.3.6, the verified device-facing benefit and low
+  regression risk justify the backport.
 
-## Verification
+### Verification
 
-| Phase | Checks performed and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject and supplied blob IDs to `052024d03b263`. Read
-the complete Git message and trailers. |
-| 2 | Inspected `git show --numstat`, all three hunks, each variant
-initializer, and the class flag consumers. Confirmed `+3/−0` and the
-polarity of the flag. |
-| 3 | Ran line-limited blame on the driver and class, inspected the
-originating commits, checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`, and reviewed path-limited file and author
-histories. These establish the v7.0-era mismatch and local
-prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
-the archived reviewer reply. Cross-checked the separate Apple series and
-searched for reports and stable discussion. Direct web archive access
-failed; `b4` retrieved the original thread. The stable-scoped search
-yielded no match. |
-| 5 | Used local source searches and function reads to trace I²C match
-data, registration, both port modes, sysfs visibility, the priority
-setter, firmware-status handling, and the UCSI precedent. |
-| 6 | Checked the tag, Makefile, local source, and file history. Dry-ran
-the upstream patch, applied it to a temporary `HEAD` copy, and compiled
-the patched x86-64 driver object against the prepared v7.3.6 headers
-with Type‑C and role-switch support enabled for the compile. `nm`
-confirmed both registration functions in the object. The reviewed source
-files remained clean. |
-| 7 | Checked `MAINTAINERS`, the driver Kconfig and Makefile, Apple
-device trees, and the last 20 local Type‑C commits. |
-| 8 | Checked the documented `priority` ABI, the `0644` permission
-definition, and the successful write path. A host-side test using the
-source capability assignments and actual class visibility callback, with
-device objects stubbed, returned `0644` before and hidden after for
-CD321x. TPS6598x, TPS66993, and TPS25750 returned `0644` in both runs. |
-| 9 | Compared those results with the checked-out stable rules and
-confirmed upstream ancestry. No physical CD321x runtime test or
-independently reported incident was verified. |
+| 1 | Located the candidate by exact subject in path-limited history.
+`git show` confirmed the author, body, and two trailers against the
+supplied message. |
+| 2 | Inspected the actual diff, `--numstat`, Boolean field declaration,
+registration and open semaphore scopes, ioctl locking, and both report-
+initialization paths. Confirmed one executable assignment moved. |
+| 3 | Blamed the writer and reader, inspected `9143059fafd4`, checked
+release and `HEAD` ancestry, and searched path-limited file, function,
+and author history. Compared the neighboring lifetime fix and checked
+maintainer ownership. |
+| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`, and read both
+messages in the resulting mailbox. Direct archive HTML access failed,
+including an HTTP 403 on retry. The mailbox and archived correspondence
+supplied the thread. Read-only archive searches returned no stable-
+specific match, and the control search succeeded. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace callback installation, probe, interface lookup, open,
+ioctl dispatch, report submission, wait handling, and sibling quirk
+checks. |
+| 6 | Checked repository root, `HEAD`, release, configuration, file
+status, blob hashes, ancestry, and clean applicability. Built the
+patched object in a temporary directory. Disassembly confirmed the
+Boolean store precedes the call to `usb_register_dev()`. |
+| 7 | Read HID and USB HID maintainer entries, hiddev Kconfig,
+connection eligibility, and the last 20 path-limited USB HID commits. |
+| 8 | Checked device-node permissions, quirk entries, USB report
+handling, timeout code, and historical hardware reports. The AKAI commit
+ties the named device to the documented timeout. |
+| 9 | Compared the findings with the local stable rules. A temporary
+harness using the patched `hiddev_connect()` body passed six cases
+covering quirk set, clear, unrelated and combined bits, and registration
+failure. It observed the flag at registration. Physical-device behavior
+under this race and field frequency remain **unverified**. |
 
 **YES**
 
- drivers/usb/typec/tipd/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/hid/usbhid/hiddev.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 4835391851778..02539378ffeda 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -150,6 +150,7 @@ struct tipd_data {
- 	irq_handler_t irq_handler;
- 	u64 irq_mask1;
- 	size_t tps_struct_size;
-+	bool no_mode_control;
- 	void (*remove)(struct tps6598x *tps);
- 	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
- 	void (*unregister_port)(struct tps6598x *tps);
-@@ -1249,6 +1250,7 @@ tps6598x_register_port(struct tps6598x *tps, struct fwnode_handle *fwnode)
- 	typec_cap.driver_data = tps;
- 	typec_cap.ops = &tps6598x_ops;
- 	typec_cap.fwnode = fwnode;
-+	typec_cap.no_mode_control = tps->data->no_mode_control;
+diff --git a/drivers/hid/usbhid/hiddev.c b/drivers/hid/usbhid/hiddev.c
+index 21396481995b2..8430655c00fe6 100644
+--- a/drivers/hid/usbhid/hiddev.c
++++ b/drivers/hid/usbhid/hiddev.c
+@@ -903,6 +903,8 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
+ 	hid->hiddev = hiddev;
+ 	hiddev->hid = hid;
+ 	hiddev->exist = 1;
++	/* Honor NO_INIT_REPORTS before the character device becomes visible. */
++	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
+ 	retval = usb_register_dev(usbhid->intf, &hiddev_class);
+ 	if (retval) {
+ 		hid_err(hid, "Not able to get a minor for this device\n");
+@@ -911,12 +913,6 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
+ 		return retval;
+ 	}
  
- 	switch (TPS_SYSCONF_PORTINFO(conf)) {
- 	case TPS_PORTINFO_SINK_ACCESSORY:
-@@ -2025,6 +2027,7 @@ static const struct tipd_data cd321x_data = {
- 		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
- 		     APPLE_CD_REG_INT_PLUG_EVENT,
- 	.tps_struct_size = sizeof(struct cd321x),
-+	.no_mode_control = true,
- 	.remove = cd321x_remove,
- 	.register_port = cd321x_register_port,
- 	.unregister_port = cd321x_unregister_port,
+-	/*
+-	 * If HID_QUIRK_NO_INIT_REPORTS is set, make sure we don't initialize
+-	 * the reports.
+-	 */
+-	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
+-
+ 	hiddev->minor = usbhid->intf->minor;
+ 
+ 	return 0;
 -- 
 2.53.0
 
