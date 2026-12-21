@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863898;
-	b=mqiRFsm1yKME77PSWU98rvo23wP9e8CRHBDhDOjBT0B48Agr6Onpp7fTq0MEVp/lYA9+
-	 9QLRZDOmkIIqLfM6Pej2iHRUHkVPCWlbbKhO9Y/TR8D9bsHherdu2kXWZrlQqbmhN1ve6
-	 Wh6RAWPli6NHSAYkcA/SSGw8T9kbzKrQNsXaPWFFQ7GVBXBJUeBwKcG8XSnaX5dJGsJbY
-	 4ToQVGkybCgqLos2ev0Q6vUU9UqU6BTYBNdeT3WzwK675ue05nzwvAPV+xpdcPCzfu1RE
-	 H6cOR1mvq6/GQcZMk/NONbeAGFcYQ2jmL6K7yaV+3NOAzaPCx2Z7LEMuSxsd8YHmtwA==
+	t=1797864343;
+	b=PXogducdxOgLrBj+eTsAfWK8CnfPaJ454VCde6SRrg/R4Ulufhgso3S9qJxwSOsgLVpX
+	 dY9M7v4/puYrPMCoJ56l8mksZhwoJfeqRomWkCgALsVzRiqbJ38d9wI4OrDezmiJyxIW3
+	 U0QmmUqZF5mFWTIWcKUY7IQrv5PWVK6w8g7DQ1/+nTZRGuAMd2UaFlhFOQalkCUCZUxVE
+	 qKMhBOdTUiQ5KkV8/MgSVhiha8Hab6+1wymiYeaFz+iZNSZJgtD5izStYIQCYODbxP3G2
+	 VJaiKBnjK3squJ8cT+I8d73vPjZ1G81bERNko4MMUqILK1vs/rkV6lsuVU6cQfrCqZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864343;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZoKTQP79Gi4IUStY8ZkNtIIo4/o/g7x7Vqoye1dStlE=;
-	b=t97UakGIbW9EAsIBc5/TaKEJjPG/WT/XxYmS7UOxod6wVpkyFoV/+4BcxcPNZQXP1NcF
-	 Kz4rLs2Q59brhJQlVZUTH10WEAm1vWY57PT1ycLy1MYDrIJW8Zo9gB7TUNZi+pJwu4X4g
-	 gJwaiUyX7p8wFa92iDVeGJnggHy9snvbjbtq4xEnTxLDmY3VMCfw2h/mow2ZA5mgoiiti
-	 2wUwfK73KrdmeoxlmLUIFT2Ch8PKgjVL9kt2fVpSsh7v3BuxlrR3Olho6u/fmGLDXacPT
-	 TsQn5ArDr4A5wnBZsyaEcmAfMLOV8fJZDyd3KrsL+sLhLDeVJUAqe/YCFdLy2si4m3w==
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=llKc7tXrBCGaatmdQYKpM8bXUnqGcrjIB6eZXdtAM5U=;
+	b=DXLo/TT4SC1vZEIVtvjVBlU/f5bOKV/jy2jAz+M61wUl8E+5R1eIFOFXiKpSs/bOryBu
+	 CUffRLRNk9YGviYFlPLs/Zvok0f/cZ12acfshSHr3Bh+ZXPyjvE39LEcnQ1IjtsPhE6JM
+	 AfUkjx97IAbzMCNgpjlqmX19TDplAANihf8hwplIv+CkVnPVKFipi+NcWC3oF0NwnhRH5
+	 5AISb4G/gNBvPHEuljGV3p3CWUY6ATz+tILwP7p9u7tQegeXQDvHFHXgwSpJsHic6EMqv
+	 3UFIkLuGIR80gPdA6wWMMcwC32UJMonAiN4vm/6eA522QgaHlNH7kHQw42o0esfjw7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=sKFCus7W;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qEofMPhN;
+	arc=none smtp.remote-ip=43.163.128.52
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7670C606A31A;
-	Mon, 21 Dec 2026 14:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7670C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F82606A31A;
+	Mon, 21 Dec 2026 14:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F82606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=sKFCus7W
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qEofMPhN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797863892;
-	bh=ZoKTQP79Gi4IUStY8ZkNtIIo4/o/g7x7Vqoye1dStlE=;
+	s=s201512; t=1797864338;
+	bh=llKc7tXrBCGaatmdQYKpM8bXUnqGcrjIB6eZXdtAM5U=;
 	h=From:To:Cc:Subject:Date;
-	b=sKFCus7W8oVl2UrSyB2YF8TlVt2IHoZBFm+71rmLyZRmrbCbHxeTt1MO9sR3s6Ibu
-	 FPfqLFxXsdPN4Tf43nv683UnKOp4oBB3y8Wz9VqDhRAPNJFufvRdx2GHvPcArL6IDR
-	 elzQvuhp3FHcMHMFs3KsD+RqQq44T31GQoPXe1Oc=
+	b=qEofMPhNPnNbeH8bWwXxpzxitV9jRU8qb/8d/VpR1o/xUficGOexlZYxDqGchJggr
+	 aCbr30OOfqLe98bJeG6m7aV+7OLy3Cn/Www0NXMmTFSD0H6ttf++r6tMSyqEI2g7Kx
+	 JEbpc8P/8UO+4902ewgX19xsqn2lNa3eFqA62K+s=
 Received: from localhost.localdomain ([240e:3bb:302a:80a1:1c72:9185:ece:73bb])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 989B0E3C; Mon, 21 Dec 2026 22:38:09 +0800
-X-QQ-mid: xmsmtpt1797863889tb6f0lpzu
-Message-ID: <tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com>
-X-QQ-XMAILINFO: M4BaUEbNGxdpn+Oysb1cofO9rDHMORCAyJA+rqhIxJHWbboxaD3TLNL8C6BP3X
-	 GFd3iwLLuzUogDljxle+LBXtZ+5ttalDGh/EATLAbFmRtKtnUFA3IkSJXYCtLjam2oc/BWKpKaV2
-	 drJn9BCWy6MqGq/AYXTQ72oo5kBRBXy+N2gaBGb4dnTLRrfmJdIupeEqhyRzjR8eFKuRKopxGcmr
-	 VwOAIz/O99ERgxX3AuvxU6LWA8Avcilpgl10CD5eucSSsAMI7Gsjg863q8wpTKJnuEi0/h3H7IS3
-	 Yr8G8J1ZHb7ZO1pvbdJreg7eu9ja51YwqCgqVMl6J2/Kqz/jWlMLu4VJYGAseOcMiRkkcdOSMsf+
-	 3Dw3AvmdUjyrugAmR/LaM948zQLiBfIMRtiysuooTuhERg8otQgW5Q4I0wmbBQB9nxkzkXSrk7d0
-	 DuNeo/ELl4q+xggcxhekOTnlucTTIDSKNBj5TU7s56K4YxX9OLMXWHyjvHNPhbDgEtj6vZCqbjvW
-	 PIG0lUso2855WWnPyjmZR9OxcwBbRMlO0pqTAvJie5YdOX7Eq6eA8NuVe9zVq2CJ9P2nqftoRhnG
-	 af7N8CQLBGrEagxcjHjktP1Pelq0Umz1XQ5Qkc2Q9HFsOgBluRWrYqgMnSQzuAyk9PZMyo4eO+7f
-	 0YBs2C08E/0Bd8dHSmFgrclCtjlG2MQxhG2Vbu3h7xa7+ExmdsfV7l+74yRoYEBcLtwLPHf/y7l6
-	 syybysVTPzcLvvrP58aOpoimIljnhaG5jCFCg0LulioAg6/Fe4yKoLdvfEF+RS5Ucq6x3tqasqV9
-	 hoQPZBKoWW5sHHn+w59ig/bvnlCE1MjXLSy0epW95AbMzWURPG82VtBRkBdqqnx7wHF3c8rlY7ak
-	 OUKiycVvhE1zONVis8Sw1roKvKfPm/K5arDyg6zjpqKyvszNm8y2Irm2shbSnu3uoocrtHiDmgXe
-	 DAt2jqs/2TGGmWJ+elg8imFXPyGlYM7eVI/0GU1RRTUxYGcIRK3gdL/WlaoVu0hKkn0LOgZ7FgRD
-	 GRtm2OtNWCqVpRAswuDPRm3iWlKaCY/uwDsFxpQO2YZJ1T+xyBbo1cDMMGjNAOmLASnjSkEHFCVz
-	 SJ6szpyatFO3XSW1BjwMhMgxh5tg==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id B642C84C; Mon, 21 Dec 2026 22:45:36 +0800
+X-QQ-mid: xmsmtpt1797864336tf5vc2m67
+Message-ID: <tencent_210C2814C2409CD3CC4A40EB515BE8CBAF08@qq.com>
+X-QQ-XMAILINFO: MCbI8wyd6mEfj1ftCmioFpywScSwiL+JCd4eHy3Ing9uikiKkHXqB0RY1hyQYS
+	 4HNSPmYHgeqm3avH/fFZdD7SgY+cJeMrATbPPNv6XV09u3GtIDeBINJtzbUmphF6a9TSrJzSZyMo
+	 sz40tpk9GgTK270UAf6iJV4Fd+51iTzPggmHJtxJOiinpzyV/+hoxLH3aRS5S8W91P2AdXJg7fLw
+	 R/G+Jf16We7K1kkAoEs5/m4D7X7VRBvDq+8A5st4c1s27fK2od6+4HD7u8svQ14t04Ex96nvUUdG
+	 H+eiaRJiI0ZELnPSv+KfTtoY0au4KjLkEsh9HuY8/hUIBH5I/YHZ93FWz0kB/Y3YdvyTlCqQet53
+	 oJRa/2pypGiijy9eNiUB14fudY6I/ZW1c3UHqWUkaNAPmZUvNwYsGmkr7D3kZT1fiFVe3OGLfPk4
+	 Lt2t/mCpzIGoFltscNiy5d1FvgbHfvi3NepwLRAKn15PpFDkPcXO5qZQmnyyFmtP9OFZDZqsqJTT
+	 /vrdgpXLr5gWveamlIK/K32s9mHcmNNM2ELWMyxqvW0jofW5FC9MYJQW1ZxwYi6BTqWVKqmZIvrZ
+	 Z6uydR7ATiOvAokuqEAmYANgqPPtuXBZgN233elVnQ4xGf7WP140dD3c4Sk51iLDUcF7Bo/Ss+mK
+	 XqlVHUTTlqsGm7pPKV0h2JqcbkX2eLw7Zg5twH9JoqQDL8a+Epby8luxiD5XoZuevcQHlmjDGvkU
+	 PIa9A8E52qAGvY1scC2k4M/XmOelvTebhDWsKuCV3P/hUBeVQFDXYXAMbFBI5voQ1TfNMwCpKaP/
+	 wHi4YU2nBAjPWWEJeMIuUpSoBnifZAQnD6ef7UAX29/5h7hPr3FrE6MY+V0EGCrAIz4+Vwoy7b6M
+	 Qun5F/tXpqoK0W/MNYCkC3P549r5pBgDOTzqT2qDFtogq+Hn8mbqmcgLKf8sYdZSyk/weaYpneKI
+	 Qz5O6+P3NOTgDQIUViEEbwjARhu6yAMfcC/8wYBow+QSsStlgMGgItFnTUcP+c+v3YKgNzt9ctF0
+	 C7m1fd8tj8V7eXTcjE9YX9skxMr+7S6qxHo/TKZti/F130Pqb4OBOCZl90jpAw82RXsfPgsGE2LF
+	 v3eibvhCVc7PwMv7J0iUEId+NkUICZCFucDqqSxosLPt7amrX5gWoQ1z+J81cDepj7cOKMfHo2td
+	 GSfmLgD3+D9XD36A==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Zhang Hewei <memoriaru@foxmail.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Cc: linux-usb@vger.kernel.org,
-	rdbabiera@google.com,
 	badhri@google.com,
 	gregkh@linuxfoundation.org,
 	stable@vger.kernel.org
-Subject: [PATCH] usb: typec: tcpm: fix the SVID used to resume Discover Modes
-Date: Mon, 21 Dec 2026 22:38:08 +0800
-X-OQ-MSGID: <20261221143808.72759-1-memoriaru@foxmail.com>
+Subject: [PATCH usb v6 0/2] usb: typec: tcpm: fix Soft Reset handling on SOP'
+Date: Mon, 21 Dec 2026 22:45:35 +0800
+X-OQ-MSGID: <20261221144535.73533-1-memoriaru@foxmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
@@ -81,80 +81,79 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-tcpm_vdm_discovery_work() repeats the step of the Alt Mode discovery
-which was interrupted when the port enters a ready state again. Two of
-its steps build the Discover Modes Message with the SVID list of one
-entity and the index into the list of the other:
+Hi Heikki,
 
-- In VDM_DISCOVERY_PARTNER_MODES the Message goes to the port partner
-  over SOP, but the SVID is taken from modep_prime->svids[] (the list
-  reported by the cable plug) with the partner's svid_index.
-- In VDM_DISCOVERY_CABLE_MODES the Message goes to the cable plug over
-  SOP', but the index into the plug's list is the partner's svid_index.
+This is v6 of the series. It addresses the findings reported by
+sashiko-bot on the v5 resend. v5 is at
+https://patchwork.kernel.org/project/linux-usb/list/?series=1245642
 
-The SVIDs of the cable plug are only discovered once all modes of the
-partner have been enumerated, so the plug's list is still empty when
-the first case runs: the partner is asked for the modes of SVID 0x0000,
-which it did not report. The partner answers with NAK, and the NAK
-handler moves on to the next SVID, so the modes of the partner SVID
-whose discovery was interrupted are lost. In the second case, unless
-the two indexes happen to be equal, the plug is asked for a SVID other
-than the one whose discovery was interrupted. If that SVID is in the
-plug's list, the modes it returns are stored under the interrupted
-SVID, as svdm_consume_modes() takes the SVID from the local list;
-otherwise the SVID sent is one the plug did not report, and the modes
-of the interrupted SVID are lost. If the partner reported the maximum
-number of SVIDs, the index also points past the end of the svids[]
-array.
+tcpm answers a Soft Reset received on SOP' the way it answers one
+received on SOP: it enters SOFT_RESET, which resets the SOP MessageID
+counters, sends Accept on SOP and tears down the contract with the
+port partner. The cable plug that asked for the reset gets no Accept,
+and the port partner loses its contract over a reset that did not
+target it.
 
-Both cases are reached when the port returns to a ready state with
-mode discovery in progress at that step, for example after a Soft
-Reset from the partner or from the plug, or after tcpm_ams_start()
-refused to start the DISCOVER_MODES AMS because a non-interruptible
-AMS was in progress and the Message was dropped, which is the
-situation the discovery work was added for. The first attempt of each
-step is built by tcpm_pd_svdm() and tcpm_handle_discover_mode(), which
-use the list and the index of the same entity. Do the same here.
+Patch 1/2 adds the MessageID duplicate check exemption for Soft Reset
+to the SOP' path, where it was missing, and limits it on both paths to
+Control Messages.
 
-Found by code inspection.
+Patch 2/2 answers a Soft Reset on SOP' directly in
+tcpm_pd_ctrl_request(): the plug's counters are reset and the Accept
+is sent on SOP'. The port stays in its state, so an SOP transition in
+progress is no longer aborted, and the contract with the port partner
+is left alone. A VDM that was in flight is stopped, as for any other
+interrupting Message. The port then either continues with
+Source_Capabilities (in SRC_VDM_IDENTITY_REQUEST) or repeats the
+interrupted discovery step (in a ready state), so that the discovery
+is not left unfinished. The step is repeated at most once until the
+plug sends a Data Message.
 
-Fixes: 205dc9cb39f5 ("usb: typec: tcpm: implement retry mechanism for Discover Identity VDMs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
----
- drivers/usb/typec/tcpm/tcpm.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+The repeat goes through tcpm_vdm_discovery_work(). Its two Discover
+Modes steps mix up the SVID list and the index on mainline. That bug is
+separate from this series and fixed by a patch sent separately:
+https://patchwork.kernel.org/project/linux-usb/patch/tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com/
 
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index bf7fd63..0cca02c 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -7401,7 +7401,9 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
- 	case VDM_DISCOVERY_PARTNER_MODES:
- 		/* Not all modes have been discovered yet */
- 		if (modep->svid_index < modep->nsvids) {
--			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
-+			u16 svid = modep->svids[modep->svid_index];
-+
-+			msg[0] = VDO(svid, 1, svdm_version,
- 				     CMD_DISCOVER_MODES);
- 		} else if (tcpm_can_communicate_sop_prime(port) && tcpm_cable_vdm_supported(port)) {
- 			tx_sop_type = TCPC_TX_SOP_PRIME;
-@@ -7434,9 +7436,11 @@ static void tcpm_vdm_discovery_work(struct kthread_work *work)
- 	 */
- 	case VDM_DISCOVERY_CABLE_MODES:
- 		if (modep_prime->svid_index < modep_prime->nsvids) {
-+			u16 svid = modep_prime->svids[modep_prime->svid_index];
-+
- 			tx_sop_type = TCPC_TX_SOP_PRIME;
- 			svdm_version = typec_get_cable_svdm_version(typec);
--			msg[0] = VDO(modep_prime->svids[modep->svid_index], 1, svdm_version,
-+			msg[0] = VDO(svid, 1, svdm_version,
- 				     CMD_DISCOVER_MODES);
- 		} else {
- 			goto unlock;
--- 
-2.39.5 (Apple Git-154)
+Changes since v5, addressing the sashiko-bot findings on the resend:
+
+2/2 (was 1/2)
+- Does not go through SOFT_RESET and the main state machine anymore.
+  v5 stored the receive channel in a single port field and entered
+  SOFT_RESET whatever state the port was in. That aborted an SOP
+  transition in progress and, when SRC_READY was entered again,
+  reported a pending swap as successful. The channel is now taken from
+  the received Message, and the port state is not touched.
+- Does not set the port state after the Accept on SOP' anymore. In v5
+  the SOFT_RESET state finished with tcpm_ams_finish() and
+  tcpm_set_state(port, ready_state(port), 0) after
+  tcpm_pd_send_control() had dropped port->lock, so a PORT_RESET set
+  in that window was overwritten.
+- Leaves an AMS in progress on SOP alone, and keeps the Accept on SOP'
+  from marking it as started.
+- Takes care of a VDM in flight instead of relying on re-entering the
+  ready state for that.
+- Names the right function in the commit message.
+
+1/2 (was 2/2)
+- The exemption is limited to Control Messages on both paths. The
+  Message Type value of PD_CTRL_SOFT_RESET is also used by the
+  Extended Message Country_Info and by a reserved Data Message type.
+
+Testing: build-tested with CONFIG_TYPEC_TCPM=y on top of v7.4-rc7.
+1/2 also applies to and builds on 6.12.122 as is. 2/2 only applies
+to v7.3 and later; on 6.12.122 I have build-tested a variant in
+which two hunks are applied by hand and
+mod_vdm_discovery_delayed_work() is replaced with
+mod_send_discover_delayed_work(). Not tested on hardware.
+
+Not addressed here: tcpm_pd_send_control() builds the header of SOP'
+control messages with port->negotiated_rev, while tcpm_pd_transmit()
+passes port->negotiated_rev_prime to the TCPC for SOP'. That predates
+this series.
+
+Best regards,
+Zhang Hewei
 
