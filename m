@@ -1,190 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.134
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797855086;
-	b=KAOQvDCENqy8AtOz/znQGjqAHkKOgwvcWVP6bIAvUKJRAHRQJCikmwT0ZBaVIKlzqEbP
-	 FN4sjyxL8xnx938Ihe36skNp2p3ow+G52lK322YypYCZeitn3bfuog1A1iVJQEziUco3R
-	 Um98gk2GJHxmfBLU9CmSFsNkdpg0EYYIxeMAD10YPHu/rggNIzuDfHZSqw6xcpP/V1UaT
-	 lSzERobobKYVBQ8NEikVX7lV4SpY7ot38dP7uf2hMVEbtJpgcLquy/FpyAVVNgq/ru01v
-	 OCRsJgSH6NYHdv+WEJ56HU4p9OotEtDd5yQlkfEKHnhFZCjATARL6iHioOobyYiTxbA==
+	t=1797855114;
+	b=zkej9aRKx0npkeGU5SkoIMeYfy9/MwMVHEg5kqPQxntY0lrddvjiY4aeOr9hhWxYbZpi
+	 9vc6yDcTIDmU2TL0U92ID6Wo4bBMMXsmZEwlD5V2H7cgHIxUFRaljdmBGf/zQuqTTPT8P
+	 N935akmaKRhokyDDA6AMjACRGxnPuhn5GCwkcy1FOGG7uXk+P8bbet4KOka4AlKV2y/VD
+	 nnOm45jd7IaEucPnlu5WNBA6n0/AraiapbN06TXB6omCm3OWRuI4wlecIhcgURshBWz7t
+	 bKDWa1r0v3jpibjrzBKYmyIheVPpjxJl5TwK4VT5jom2esegOt3nom/Qqr5HpiMT5yQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855086;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=r9g8bFdSm6CSNc0p509F0uCmQFoDoPfQi63FtqempD8=;
-	b=j9FP92w2nweu9H+xI9NPZbllF/0ayfetA/dseTmf+1RfbDcQLlDFyPH34pG3Al9jyT8L
-	 T7ec/8n4sYEf6ntkonCOIKryMYO2zOKjtm8igvbgWJyaXdoRg7ScK5Ln6nza1RSDs5Xb+
-	 wFt1gN5GWOWUab+0mko0A9Esmk/G+ESErfYinIHsPDUgpkpknoOtudumeENDV2uwfp9Gs
-	 5TWFXHB2WoCCY/gu8OXSYuMUPFO/zYFGBMjfLiqckx04brxzfdhknL9w9AHcj6jJh+w11
-	 fvD6AslAbrR53u+l6dYi0xzRskqgK2bEjMfqk85+nCRzDpu0IbjHVMbVWLA3YgjyWjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=clO7t5NqR4UQDvxvbCsnWZKCf/uaBMMd6Z3wzFnWme8=;
+	b=cuz0TQfDFto6zsW7WDf0Fx31h8+IHmNZ7gzj0uqJrAmX9GLWv3ExO6Du+AHXwEPJJGfJ
+	 pUv6wi0xjFhSohce2IjuQ/WDceVe0GHWm2g/ftPP1XUFhduspKhzeb//ahoOn4pCu7Lyc
+	 YPJnKORKlX6LmSkQ+/63dh+ezLccb+uLb3JKcdF1hPXcvV2j3BzUu/0mFs50DPHX2dnyJ
+	 vK94cqoJzMVOvlXK6F+0yrA5ZgQtP9qQ/CHp+49ahq3sQCjmArg1nYnUpFKjhsRTXRIKh
+	 rboXJrLN3IQZmMXsxWFi41fM2YKOv/xdQ6VCgayvyw6b2m0e3nkSFm0ws62e742ppAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=RMHiGpUz;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=YoJvf76g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04cQp3Z4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.134
+Received: from mail-ej2-f6.google.com (mail-ej2-f6.google.com [74.125.228.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3AA606A31A;
-	Mon, 21 Dec 2026 12:11:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E3AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9D9606A689
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 12:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9D9606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=RMHiGpUz;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=YoJvf76g
-X-UUID: a0320c44fd3711f1b9cf3d4034dccee2-20261221
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=r9g8bFdSm6CSNc0p509F0uCmQFoDoPfQi63FtqempD8=;
-	b=RMHiGpUzGOqzDWze6CmWs6AhEmOhfxq0PStIrioIABKvNjEWFNOxjUyyIsFKH/L4djzF3AENXBlTpLYkhTestFuND2OElNZVak7Ck922W1K6IRUUY04CG32F2VKFYvuziTMI6RvmnrucZU5uVm8eIweOTtKY8xpE0mpn250CSA4=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:8a9d1410-1319-4ed0-8759-2bb79da3636d,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:0cd2b843-ec7a-49b9-a4e6-7028d19dce9f,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a0320c44fd3711f1b9cf3d4034dccee2-20261221
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
-	(envelope-from <chunfeng.yun@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 864766824; Mon, 21 Dec 2026 20:11:17 +0800
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 20:11:17 +0800
-Received: from SG2PR04CU010.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Mon, 21 Dec 2026 20:11:17 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aMOL93dcJtdBd4NpgLaMMkW3U0zAkV8cNPEsIFgejO937GTG3Gqi+HI4gzkQvHSxygUTTvu/7CkcnvZ5Oqsqv3Y4GxS/Z9QmSq0lyWFSK6OAV2OyaWaCwUXyUKel5Cu4A6W7Inhv9X3mInAcXleg2R3i1U4d0EUnqrKSfVaMujZ04UCWEFmHi9valZnz8uRZjXomMw/GL2in42jyKDYVAY/nvLu/dZocZVGJTgBU/V65EWw27rlY9O+R7eodEbOSmZmiUp/uIPb4AXVkNOnaCfxmMvbTXuNuZo8zMFTM4Dn1CDKrN/TNwvkmmijjHYKIubVElwMizhgQ0tFuwz6bQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r9g8bFdSm6CSNc0p509F0uCmQFoDoPfQi63FtqempD8=;
- b=kVRywMVuOjzcaoYkaKp/4P7ghXi9Ueks19cxMYvZdZR29HZFT2JKvvub60h8LEJl1pcsa9/QwX+gh9mPH/mq0kwcmSvwjrng69loCVwu1I88gOJZJ3BmkewmoVEBNPo0JKBbXIbV5dljcgzUjc1B3dHxDvJz3k0fC7ocNH9z8hN3vGu6g2AJVzrGCCiSjq/PfKw7czy5w/YZNYdiAtRRgcTaFr0PiXmeWovyYTLKSRBymNHfquBNnCD6uR7rOErG58ICDcHmkwi6DNabkIOgEuOot/Dg8h+x9BCOOEdGJQ4uZvysMQKzHqBoKkdHw6uynTBXx1AWD255ydL70uWgaA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04cQp3Z4
+Received: by mail-ej2-f6.google.com with SMTP id a640c23a62f3a-c557c2960aeso309738966b.0
+        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 04:11:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797855113; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DvreILSXg/IMPw7ZqWVrmoOAFLLzk3TDakTN3khrrvM2monynMX6CC7ETxrvSDNSGX
+         g1N/G3IM3XsBH3A8LETmWuWeiRL9WA/gg0sOriUDhhwbhbzWlOJrpFJKcXQG6w5dfP5a
+         e/rHwt9pETc+9ZeSLJsl90uN750I/6LjdxfALY4ee1+3oXFP6aHzc0kpnv47MO3uCxW1
+         OBHC03m4FxVaTA3gR7w6prN9oIxWhYAHektF1gELqLQxbxydYifGQN636yrWwX4rQK24
+         6OmgWNej+kJQPavTEWkbYsj2w6GiI29KAcrIcKX/hCmVfY/Olyh1OLzoLkiBcKq0Kyus
+         R32g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=clO7t5NqR4UQDvxvbCsnWZKCf/uaBMMd6Z3wzFnWme8=;
+        fh=xNqZkXCvGEDvkX6XW8x31Lb+UjOwZeLhI/HcAbVX9aM=;
+        b=px5S95LOs8+RQd3tzf2ThwXYbM48PGyA2jH2v8TZcLdEiAvFmMI2S5hNxxd7Y+z5HG
+         f5oq+HSF1sNUneR7NcYKUdYXkUn27EA8p+WtK8OjNsaVeXfjrOMI80SPhTWFYVKrvMkO
+         UsZCY/zejOpomuFAXXHdi/qHDpoxIJmGfXWijJxLCSGxpWEh816vg38g+Ish48+Uv+yD
+         4x2Awf/3Ad5rlhMt8AGou/J/19JFhr5vMp5PbHUiEWznMLV/s1joRwq71BL+tpeBgQoZ
+         AHDrkS0lwsbxStBzMlI+PGRSfxMj0dDz73F1EDu6pve5tK6KydYVu3ELofe2GgB+2X7r
+         G48w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r9g8bFdSm6CSNc0p509F0uCmQFoDoPfQi63FtqempD8=;
- b=YoJvf76gqMPq6wiPH28/Ew1cGNgh5HglS+ls1Dg8gLLk501PdXgJ2JHsc1wEfjQSjpC46IqNb8b4scb838178ovy0eJQx4hKRdCvt1VEBvd3G4EAZqvVgxviLG64jjCC5W9iziUVTtP/5BSbsD3YQmSdveLa+YNI+++/+Zw8LIo=
-Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
- by PU5PR03MB567411.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 12:11:14 +0000
-Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
- ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
- ([fe80::5af1:6974:a8f7:dc02%4]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
- 12:11:14 +0000
-From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
-To: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
-	"westeri@kernel.org" <westeri@kernel.org>
-CC: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "AngeloGioacchino
- Del Regno" <angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
-	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "sven@kernel.org" <sven@kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
-	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
-	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH v5 03/11] thunderbolt: Encapsulate router device type
- checks in switch.c
-Thread-Topic: [PATCH v5 03/11] thunderbolt: Encapsulate router device type
- checks in switch.c
-Thread-Index: AQHdjrcOqTgqIyc2L02hKCXHA+TSF7dihDYAgATnGoA=
-Date: Mon, 21 Dec 2026 12:11:14 +0000
-Message-ID: <e308b04dfe9660a68750beb1c29c00b4c2c23c83.camel@mediatek.com>
-References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
-	 <20261218061406.2269472-4-chunfeng.yun@mediatek.com>
-	 <686a9d8b-598f-43c9-8a34-e86a453fb9c2@oss.qualcomm.com>
-In-Reply-To: <686a9d8b-598f-43c9-8a34-e86a453fb9c2@oss.qualcomm.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|PU5PR03MB567411:EE_
-x-ms-publictraffictype: Email
-client-request-id: a97da3d4-18ef-4a90-a68d-02589171d51f
-request-id: 20744d22-ad82-4210-2d9c-08df5f5b8288
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|18002099003|22082099003|261102123227099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|6133799003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: 6H8ntG/Qi6ShZw1Jq0YzwlQvJ86nCqPWM54lP6mTl1FimiwA57cFFpp2lh//qdwymZTrw2UDo45UQQHRJB2ba1fnp5TNzk/lhRoJ3NxHIzG8Sl9Hi9WU3wcfy2yS+dpNFyDNyvJR8lG0+Tda8i2YwC3M2X/VtvGmYR8mRLF5AuwQFLfVmF19L/tYTiW/o4QdLwJ8FAaBEXxE3OotHSNQRMFE1KeFLTX3zSMnfQKhCTeTpLNjGUEZ7pIugMEf1pxeNJQxyHSg0WR0cBD2AHGkYSfe4p4vkLHKre5uKemXSaWlcsugXktzHcuP6VRuwJ+y/YgFF1wkiTYF5R1MSjsQeXalH18NpxS2IqGjTnWyEM/Lloj+7O4lyXoU8MLT3cn0ooN0THd6w4TzdSxsDYLWRUIGFOXF8HPZ14v/c5ZNw7+Yv80+b0uH7XMl3KKO9parTTslKHJY2PLfRui7w9hhWfD6piMI9Gt1ubCdtXlDIqaxXUDbV8ACBup9drI9mr60v4pOY7uehd+oRnv2Zfir/w3hwD4hcCkg9u0tr56WWMkmHRnnkXjoo2wH5JUs10soHVILEu/svHByTlsUkDEX0SLj9LjlEmyHYh1NJvQKxXpykk+8seaDG1oLV/bv4VzsxKY1sGNd88ST1L3K+BrEr2uNL67VkwRGQIV2sBwZV+Q=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(261102123227099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?OWFONFdyVFFVanhmUzg2MUdZUGpadE9XUDRPSEF6ZGFvdExDV3ZYRXRXWll1?=
- =?utf-8?B?QjhQQTlKcWFzV1ZZazJYLy9kZ245dmFCb2xqcjlNZHA1ZjhFMXF4a2NYaEZ3?=
- =?utf-8?B?WURGRnNPU2Q2c2w0WGhITVFYYzYyTHpNZXNGdUc5eklXNWhNR01CMVFvWHQv?=
- =?utf-8?B?bjQxeS9raXBhaml5VnhGYWo3OVZTRzQ3bmFuK1d6WTVVbDByOWF5emFiUUhr?=
- =?utf-8?B?bUVCZWdDQ2VzTmhucW5CWi9FZW14dkZBVkpuSEQ4QVFsaG10YSt6SWY3dkFn?=
- =?utf-8?B?d0RUWlp2WERhQ2NsdnZDWWxldlhNTEQxRHU4NXEvRzh3YzRLN3FPSkRPckQ5?=
- =?utf-8?B?RDBJeFdocWtuWktIczZ3aWNlNFV5SVllSkFrMVZNVWJyR3l1S2hzeENyMUxr?=
- =?utf-8?B?U2xUV0NCMW9mKzZQaVBMS1hhK1dQVTBzYkZlb0twQ05seURBN1NFNmJ5VlVR?=
- =?utf-8?B?dGk2MStRbkJsRFIwOGNFY3BGYkpaNE0rN1k1WVBvbmNPTmZwTW92M294Ty95?=
- =?utf-8?B?M2FkdnlQdW9EbjN1QXRadENvQ1B3VjJDSmZDcW9neldxdHIyeVZ6OUJPdlRW?=
- =?utf-8?B?UTZpSllpRmFpcGRJbGtwWVRKbGlEWGhDNmc1TXp1cTJsdGJNOTFvcmREdFgw?=
- =?utf-8?B?TEdGOXdXMDhEUVJ4UzdIS2VHMGNjT2JWZkhvN0dJNXNReW5mb2hNbFBmVFQ2?=
- =?utf-8?B?QkJLMDdrblluZXZIdHhLeXA1OWVUbWtBbnVRMW5vVkF6YmgyT0IzVE1jZ2VV?=
- =?utf-8?B?MEd6azVmNVNqbW0rTThLZU1NRXJsS29QQ1cwa0JyRGtzemYwYzBqWldXNk9P?=
- =?utf-8?B?VlhUK2tQcDB4VGI0YVNKcmdJZzluRk5McFZ4OG9OVExvTnI1UStNWkRjSmxT?=
- =?utf-8?B?TkJBOHExQXllVjhGeXYyUzM2SG8vYzdXYUxBaHlzV2RndTVhYjBaUE13M0lh?=
- =?utf-8?B?bXRHR2xLejFIYmd6STlGYjQ0WjgrNlZPZ1NIOTVsMThzUU9yZyswNyt1T2c2?=
- =?utf-8?B?MHUvQ2NTb1RJend2K1hvaTZHdXRuTlA4M1FUelFWSHNhRmYwcWVQOTRCVE5F?=
- =?utf-8?B?NG1lZkM2RjlJL3E2SUhrd25HSm1OcHhNVnA5azhwYjIzRC9QNkZhbDFBOFNw?=
- =?utf-8?B?YUpvSW81bGQvRnR5b0dBMTljVUtFanpsSENsRGY4NDQ0My9Xc3VWVEtjNkxT?=
- =?utf-8?B?TzJzUWJTRW9VS01UYmZjbjdnTVhrek12QmNWWGh6TFZZK1RRYTJ1di9Mb1ph?=
- =?utf-8?B?bFRTdWVCU2YvU3BQVWVSY3NEbHh6a3dyVFNNZG5wRCthZjFOSnlsZUFocDh2?=
- =?utf-8?B?bTFVcGpFclU3cE1XaFcvRFdnTGY3M3FBdDdvaUdKVlA3ZThiaGZDeGxwTGFw?=
- =?utf-8?B?N05VdjRqakxxWWtrUXVUZXFtMDcwSTZSNUVPQXYvSktSUWJTWGlZVTRxeDNr?=
- =?utf-8?B?dmNkU0xVZThXZmpSTjgvT2ZwK1NLdDJnOHdHR25pRE1vL2pRZU5WQ1NWaEk4?=
- =?utf-8?B?bGU0ZTNpRGpidE1NaGhRaDdVYVBnV0VvQm5PM25vcUdwRWRzOEp1Nlk0ZElN?=
- =?utf-8?B?eVNuNUlyVllTYmRIUENsV2VjTWZFZHNyTk1CTm1aNy80UXVPYitmS0s3WlNG?=
- =?utf-8?B?ZE1NdkJmWlZpTWFCUjNSaU1Oam13Nnp1VTFtUjFHUjZUZFlwMENncm0wRmRk?=
- =?utf-8?B?R2o2ZEJqc3BoS1pmZGNkT3JQQWQxRWlUT1NWTnpHYytZZ3BLdWh1Mzg5QzFN?=
- =?utf-8?B?bWFhQmRKUGZ1T2hGSDkxWjF4Z3M5Uzg0NG9QWTFpSzlla0UrMG5Vby94WnR3?=
- =?utf-8?B?eUFodVY1YW9GWHFaakN1emordWl4T1dUQXI2cEYwT1hNcWoycGx5L0QzVHND?=
- =?utf-8?B?d1liSUN6Z1FYYTUwejk4T3ZBQVM5RmgxenVudG5FOFVmdXhSOEZNWEdBWVla?=
- =?utf-8?B?VFdqNitrUitjV3U1dGlZVGNQOVIxNllrQ2JDcm5WL0Mwd2JBQW0yd2wyT05i?=
- =?utf-8?B?TUdoNmRrZmdQMmpvZ1VFTmxobC83SW92SFQ5TlJGVSs2MlV3Z3FrSVVzTTc4?=
- =?utf-8?B?SlpqU3BnaEoreVpjeXpMZ3V5UHV3cGVhaXRoTHhQSDNkRXdzSDJON2V3czlk?=
- =?utf-8?B?M0lpaWxwYUQ3SHpuSW5RNUZPSEFRcHkvNERJWm1aNmdhaGVxYnR0aHhyYTI2?=
- =?utf-8?B?NitZb1dwSUprOFBZbDg5dVFsT3FicVZGMlZOMkk5Mmxmd0JoVEFHbkpnbmNH?=
- =?utf-8?B?OVZ6c0tidEhHNGNocEZhd3ovdk5SZi96Wi80TmpGeWlIV1FiRnZ5WFIyQnVk?=
- =?utf-8?B?c0JrY2JYaE1zc2VTWEJIdGVYU3c4R3YrMjRacFpac09lTklIRUpDV2phTmdZ?=
- =?utf-8?Q?Ft7WrCQ6KcaXh/S4=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <2EB238CC3BAD2F4B97F571F5B86E9B40@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+        d=gmail.com; s=20260707; t=1797855113; x=1798459913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=clO7t5NqR4UQDvxvbCsnWZKCf/uaBMMd6Z3wzFnWme8=;
+        b=04cQp3Z4YN5O7rbn4zo/QF+OlfUCm9Q0w7s5hziDkJWXkJ+5GpOw7xNG/KZo2P+z72
+         761RJXGyUALHL4riAG8tPoZ8bwQkI15rYMbZSwHi9/dvqrzI2Y3dA2lA4qwDoJDqTOV6
+         4c9b8TC6oIiEGYEr2JKKhpTQQ0l9+E2fX8N2tZATidj+qoYJb8fxSG5fOCdIVxk1L3N5
+         ney++vl92G6yAjy7oLLZ0ZTAz8xo3dO9ffZtgP+Dg+Bv0B23VLP+IfWLKVm6fzYqY+as
+         95neDIWrOfRPyHW3JaCKbQzLOvYWSedhsC3Q6vMne6OykTU1/T2Rx+E1ajbv7UopFkFw
+         mMQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797855113; x=1798459913;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=clO7t5NqR4UQDvxvbCsnWZKCf/uaBMMd6Z3wzFnWme8=;
+        b=NUo/lUyyw3bFP15gCUAFnjlQzeBzTK1vl4sRpyon3azytv6mGEskbv63iwY+9aHAcR
+         Wkxr0lAvuil2Ivsy0j7FNLVycYN1Kox8OZBzZ7w34gDFM8fxfRZqajQHD6Z+IO/iUDtd
+         yzR+ucPl5z3cxGBGlW5Pv43Hgls/DzB+FqMTBbbnscarBaTl16vDElVix12WxQPkWS+E
+         /hNotnHAv9QgMO2HiPfbu/9ou/CRDxz7vbPKGRAUiGHtpfyCsGfcdSzfqTdOeyHkao0L
+         ZBgo0fxJuYCTJMSwjPLrBtOvajDYv3UG2+DAUVFxMwn2Qn0d9d8Ot5vCDTVaGQkwvATZ
+         qdsw==
+X-Forwarded-Encrypted: i=1; AL+hErHo1CjM5EpYcYScwCGSnurCZoD4TisdPC8UlnLfKTreogNoO5KML0Q2L3EL+jRBaDHfrplARYlxNuM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6a3SuLxxxgrGmYLWtv4Xs6MoXJTm89X5UAYErKqvkeiSLRwha
+	5zw3Ev/ffWfVld+FVzxvN6kgCQR9YUJ83nBZ1w6+B2M2Y6RoZNh8V3jh026bPZ7RDWdvVs5N5Hd
+	fYzrY6MZcJyqE5UmBUEviUklo26NyKH8=
+X-Gm-Gg: AZFdTZd3o2PIQMffAVz42afiRftQhySPHpcSXaajJfBKBddBrohyhNhlcdVzfixNvsS
+	x8pon7GTA08xawAbpVwV7syybaHCmD3af7uTalE018G3b6KAj3d64h9/aGrZHiRhpP32LsY+/7I
+	ugYiDxrT4zsbFbPCJUCwDhSSDKd3bnMbf5QKg69EqQ0v5fYqhM1OwKfDQ/cpxVrIau39N8PQW8j
+	q6guDZBl017xHq5itMfKHkHQC2Dtdxd8XVLiCvQcPdvFfDrhtfHVrtbSz3bqGJ45bnqL3j8PfOR
+	kuhM2ndRX9ir2wxIB4Ha/sPMmL8eeKqgCv3Fdn1yrZuPx5UzbjsWcUuhG3XkfnRtzG7o7BjB4t7
+	bLOe2GJ6J+YNSXj3GwYTJgPR/ORn7lFE4oXJBaPfz7o0FqFMyL0y+NYU4vJ0zXKOuZK2AuxpqsC
+	DhC61neyUxasj311ocIfeRHUR1MQFaZUrbCeWjvw==
+X-Received: by 2002:a17:907:dac:b0:c56:b40f:395b with SMTP id
+ a640c23a62f3a-c599c20af00mr414160166b.6.1797855112479; Mon, 21 Dec 2026
+ 04:11:52 -0800 (PST)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -194,45 +105,191 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: TcVYsLNmTqrxYujaVu76O6uS7krEFluONKpdoOfIoxeZwnlZIeyAD7w9EiZWVhUPKbnnaUYsJZXYQGWqTT5V4CgcFzetBJawLBOAbF6cl/g/uG8tQTqX9TPLdS1qFvuLeOlrRoh9fXYxNZbB2knc/lZD+P99pnMtU+bZewWy/8DUuBATpwZ6VMhVOWO6Dkkk+LKBF95yolTVQUboDHlD/NF+FnnIgPbTyOM0bdC20NNcxSo2O4gOtGdngef+gPHee9AaR/zh5mHJf06errgKvBwpM8PUSoTZLgaAf3RW3Wr3IioFBZjIdf7dRiU0JBs8SqpQjSLi+3gR43YKXv4vng==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20744d22-ad82-4210-2d9c-08df5f5b8288
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 12:11:14.6285
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nGhHnALWj5jidwut3yIt0VDvlS2j7903auPj39cnf9cHSijDuK7Mgt9eW8bEAY/RJZyjkGS0HFZYhKQzEtNwfYFDDUX7S56hueYcF6bPBhI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PU5PR03MB567411
-X-MTK: N
+References: <CAKj1K6H2qXX=W7D6Spv-ScE_hrwV_TBjTueJS9GLm1qLm3sy_w@mail.gmail.com>
+ <CAKj1K6Hd5ubrM6K_ehTBMYYoU+x0Bd5+A7=YQSZFr_p7rL2Fpg@mail.gmail.com>
+ <20261217112803.GN210128@black.igk.intel.com> <CAKj1K6Fsn--4qyT6R_1P9_bdPwcF=ER-roq-S6KAL02EKOW8sg@mail.gmail.com>
+ <20261217135535.GA2780@qnap.lan> <CAKj1K6FtPeB9SZyBhAE0y-rsjizNUC5pZ3OVhCCRMTHW2m3M5g@mail.gmail.com>
+ <20261218082336.GA167635@black.igk.intel.com> <CAKj1K6FVVjDhfLTjR==R1O-EEt6FKjDjYS_gdYcrXko__jWQeg@mail.gmail.com>
+ <20261218132643.GB167635@black.igk.intel.com> <CAKj1K6EiFkP6pu_=Fpzvd1fLNhZsu2uJMuP5xdcLyNnrtcPdug@mail.gmail.com>
+ <20261221091547.GC167635@black.igk.intel.com>
+In-Reply-To: <20261221091547.GC167635@black.igk.intel.com>
+From: =?UTF-8?B?5YWo6ZaL44K544Ot44OD44OI44Or?= <zenkaithrottle@gmail.com>
+Date: Mon, 21 Dec 2026 21:11:39 +0900
+X-Gm-Features: Aa3M54oXSOvT3dFMCxu25OAmH_BFE4D8MIe8FhEdjTJ3y57Msc7IKYR46zs016U
+Message-ID: <CAKj1K6FV=EPGMfzpTozmQ1WXDkinLVtpfHE=MH3H8CH-K8hPrw@mail.gmail.com>
+Subject: Re: [WARNING: UNSCANNABLE EXTRACTION FAILED]Re: thunderbolt:
+ host-to-host link does not come back after replug on JHL9580; delaying the
+ retimer scan avoids it
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Mika Westerberg <westeri@kernel.org>, andreas.noever@gmail.com, YehezkelShB@gmail.com, 
+	linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-T24g5LqULCAyMDI2LTEyLTE4IGF0IDEwOjE5ICswMTAwLCBLb25yYWQgRHliY2lvIHdyb3RlOg0K
-PiANCj4gRXh0ZXJuYWwgZW1haWwgOiBQbGVhc2UgZG8gbm90IGNsaWNrIGxpbmtzIG9yIG9wZW4g
-YXR0YWNobWVudHMgdW50aWwNCj4geW91IGhhdmUgdmVyaWZpZWQgdGhlIHNlbmRlciBvciB0aGUg
-Y29udGVudC4NCj4gDQo+IA0KPiBPbiAxMi8xOC8yNiA3OjEzIEFNLCBDaHVuZmVuZyBZdW4gd3Jv
-dGU6DQo+ID4gQ3VycmVudGx5LCB0Yl9pc19zd2l0Y2goKSBhbmQgdGJfdG9fc3dpdGNoKCkgYXJl
-IGlubGluZSBmdW5jdGlvbnMNCj4gPiBpbg0KPiA+IHRiLmggdGhhdCBkaXJlY3RseSBpbnNwZWN0
-IGRldi0+dHlwZSA9PSAmdGJfc3dpdGNoX3R5cGUuIEluDQo+ID4gYWRkaXRpb24sDQo+ID4gcGNp
-LmMgaGFzIGFuIG9wZW4tY29kZWQgY2hpbGQgcm91dGVyIGxvb2t1cCBpbg0KPiA+IGljbF9uaGlf
-aXNfZGV2aWNlX2Nvbm5lY3RlZCgpIHRoYXQgY2FsbHMgdGJfaXNfc3dpdGNoKCkuDQo+ID4gDQo+
-ID4gVGhpcyBkaXJlY3RseSBleHBvc2VzIHRoZSBpbnRlcm5hbCBzdHJ1Y3QgZGV2aWNlX3R5cGUN
-Cj4gPiB0Yl9zd2l0Y2hfdHlwZSB0bw0KPiA+IG91dHNpZGUgZmlsZXMuIEluIHByZXBhcmF0aW9u
-IGZvciBtb2R1bGFyaXppbmcgUENJZSBOSEkgYW5kIElDTQ0KPiA+IHN1cHBvcnQNCj4gPiBpbnRv
-IGEgc2VwYXJhdGUgbW9kdWxlLCBtYWtlIHRiX3N3aXRjaF90eXBlIHN0YXRpYywgYW5kIHJlbW92
-ZSBpdA0KPiA+IGZyb20NCj4gPiB0Yi5oLg0KPiA+IA0KPiA+IEluIGFkZGl0aW9uLCBtb3ZlIHRo
-ZSBjaGlsZCBkZXZpY2UgY2hlY2sgZnJvbSBwY2kuYyB0byBzd2l0Y2guYyBhcw0KPiA+IHRiX3N3
-aXRjaF9oYXNfY2hpbGRyZW4oKSwgYW5kIGFsc28gYWNjb3VudCBmb3IgY29ubmVjdGVkIFhEb21h
-aW5zLg0KPiA+IFdpdGhvdXQgY2hlY2tpbmcgZm9yIFhEb21haW5zLCBpY2xfbmhpX3N1c3BlbmQo
-KSB3b3VsZCBpbmNvcnJlY3RseQ0KPiA+IGFzc3VtZQ0KPiA+IG5vIGRldmljZSBpcyBjb25uZWN0
-ZWQgYW5kIGZvcmNlLXBvd2VyIGRvd24gdGhlIGNvbnRyb2xsZXIgZHVyaW5nDQo+ID4gc3VzcGVu
-ZCwNCj4gPiBicmVha2luZyBhY3RpdmUgcGVlci10by1wZWVyIFhEb21haW4gbmV0d29ya2luZyBj
-b25uZWN0aW9ucy4NCj4gPiANCj4gPiBTaWduZWQtb2ZmLWJ5OiBDaHVuZmVuZyBZdW4gPGNodW5m
-ZW5nLnl1bkBtZWRpYXRlay5jb20+DQo+ID4gLS0tDQo+IA0KPiBNeSBMTE0gcG9pbnRzIG91dCB0
-aGF0IGFjcGkuYyBzdGlsbCByZWZlcnMgdG8gdGJfc3dpdGNoX3R5cGU6DQo+IA0KPiBzdGF0aWMg
-c3RydWN0IGFjcGlfZGV2X3R5cGUgdGJfc3dpdGNoX2FjcGlfZGV2X3R5cGUgPSB7DQo+IMKgwqDC
-oMKgwqDCoMKgIC5kZXZfdHlwZSA9ICZ0Yl9zd2l0Y2hfdHlwZSwNCj4gwqDCoMKgwqDCoMKgwqAg
-LmZpbmRfY29tcGFuaW9uID0gdGJfYWNwaV9zd2l0Y2hfZmluZF9jb21wYW5pb24sDQo+IH07DQo+
-IA0KPiAtIHRoaXMgY2FtZSBhcm91bmQgaW4gTm92ZW1iZXIsIGFyZSB5b3Ugb24gYSByZWNlbnQg
-YmFzZT8NCkkgd2lsbCBkb3VibGUgY2hlY2sgaXQsIEkgc3RpbGwgYmFzZWQgb24gNy40LXJjMQ0K
-DQpUaGFua3MNCj4gDQo+IEtvbnJhZA0KDQo=
+Hi Mika,
+
+Thank you for reproducing the stuck sideband and for reporting it to the
+hardware folks.
+
+> I suggest the just released v7.4.
+
+We tried it today (kernel.ubuntu.com mainline build of v7.4, both machines,
+two crossed cables, one run each). It behaves the same:
+
+- Booted with both cables plugged: both links up. Pulling one cable and
+  plugging it again left that link dead: unplug event 164 ms after the plug=
+,
+  "no switch found", PORT_CS_1 =3D 0x81220408 (Pending) on both ends.
+- Booted with nothing connected, then plugged both: both failed, unplug
+  121-147 ms after the plug. PORT_CS_1 =3D 0x81220408 on one machine and
+  0x03220408 on the other.
+
+Logs:
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/logs/ma=
+inline-v7.4-20261221
+
+About the unexplained unplug itself, some data that may help. With the
+retimer scan skipped, the drop still came 40-128 ms after the plug, so the
+scan does not seem to cause it. We also connected two machines with two
+crossed cables (rear upper <-> rear lower, both ways, 80 Gb/s cables, stock
+7.3.0-1004):
+
+- Booted with nothing connected, then plugged both cables: both failed the
+  usual way (1 boot).
+- Booted with both cables plugged: both links came up in 5 of 5 boots. One
+  machine saw both hosts unplugged and found again a few seconds into boot.
+- Then we pulled one cable and plugged it again: that link stayed dead. The
+  other link, which we did not touch, also dropped about 1.2 s before the
+  pulled one and came back by itself (1 run; the pull may have disturbed it
+  mechanically).
+
+Logs:
+https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/logs/re=
+ar-cross-20261221
+
+The BIOS/PD question is still with the vendor.
+
+Thanks,
+
+2026=E5=B9=B412=E6=9C=8821=E6=97=A5(=E6=9C=88) 18:15 Mika Westerberg <mika.=
+westerberg@linux.intel.com>:
+>
+> Hi,
+>
+> On Sat, Dec 19, 2026 at 06:39:48AM +0900, =E5=85=A8=E9=96=8B=E3=82=B9=E3=
+=83=AD=E3=83=83=E3=83=88=E3=83=AB wrote:
+> > Hi Mika,
+> >
+> > > I don't see these, did you forgot to attach?
+> >
+> > Sorry, they were not attached (the mail client dropped them). The same =
+files
+> > (redacted the same way) are here:
+> > https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/log=
+s/mika-patch-20261218
+> > A short reproduction page is here:
+> > https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/blob/main/REP=
+RODUCE.md
+>
+> Okay thanks!
+>
+> > > What if you do: tbset -r 0 -a 1 LANE_ADAPTER_CS_1.LD=3D1; sleep 1; ..=
+. LD=3D0
+> > > does it revive?
+> >
+> > Yes, it revived the port. Stock driver (no patch) on one machine, rear =
+port
+> > 0:1 to rear port 0:3, booted with nothing connected. The first plug lef=
+t both
+> > ports dead (link=3Dnone, adapter state 1, PORT_CS_1 =3D 0x00000000, "no=
+ switch
+> > found" and "is unplugged (state: 7)" on 0:3). Then:
+> >
+> >    LANE_ADP_CS_1.LD=3D1 on adapter 1, 1 s, LD=3D0
+> >
+> > About 0.17 s later: "0:1: hotplug: scanning", "link is up (state: 2)", =
+the
+> > retimer read ("disabling sideband transactions", "no switch found" at a=
+bout
+> > 0.3 s as before), and about 1.9 s after the LD=3D0 write "new host foun=
+d" on
+> > both 0-1 and 0-3. Both ports link=3Dusb4, LANE_ADP_CS_1 =3D 0x4822001e =
+(CL0,
+> > Gen 4, x2), PORT_CS_1 =3D 0x03220008. No reboot.
+> >
+> > We then repeated it over more boots (8 boots in total; each: reboot wit=
+h
+> > nothing connected, first plug, and if the link came up, unplug one end =
+and
+> > plug it again after 6-9 s). Two kinds of dead port:
+> >
+> >   A) dead after the FIRST plug after boot:            LD=3D1, 1 s, LD=
+=3D0
+> > revived it 3 of 3
+> >   B) dead after a REPLUG (the link had been up):      revived 1 of 8
+> >
+> > The first plug itself came up in 5 of the 8 boots (no LD needed there).=
+ In
+> > the B cases PORT_CS_1 on adapter 1 was 0x00000000 in two and 0x81220408
+> > (Pending=3D1) in six. The one B case that revived had Pending=3D1 and r=
+ead
+> > 0x03220008 afterwards, so the toggle can clear it. For the first B case=
+ we
+> > also tried a second identical toggle, a toggle on adapter 3, and both
+> > adapters with LD=3D1 for 3 s: no effect. Small numbers, one machine; we=
+ do not
+> > know why A and B differ.
+> >
+> > (The distro kernel has CONFIG_USB4_DEBUGFS_WRITE off, and with Secure B=
+oot
+> > lockdown a debugfs file that is writable cannot even be opened for read=
+ing,
+> > so tbset could not be used. We wrote the same read-modify-write of
+> > LANE_ADP_CS_1 from a small sysfs file in the module instead. The diff,
+> > the logs and the table are here:
+> > https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/blob/main/lan=
+e-disable-sysfs.diff
+> > https://github.com/zenkai-throttle/ms-s1-max-usb4-hotplug/tree/main/log=
+s/ld-20261219)
+>
+> I managed to repro the sideband stuck on my side too and reported it to t=
+he
+> hardware folks. My repro is pretty much, loopback and then:
+>
+> # tbset -r 0 -a 1 "PORT_CS_2.Data[0]=3D0x5453414c"
+> # tbset -r 0 -a 1 PORT_CS_1.Address=3D0x08 PORT_CS_1.Length=3D4 \
+>         PORT_CS_1.Target=3D2 "PORT_CS_1.Re-timer Index=3D1" \
+>         PORT_CS_1.WnR=3D1 PORT_CS_1.NR=3D0 PORT_CS_1.RC=3D0 PORT_CS_1.PND=
+=3D1
+> # sleep 0.02
+> # tbset -r 0 -a 3 PORT_CS_19.DPR=3D1; sleep 1; tbset -r 0 -a 3 PORT_CS_19=
+.DPR=3D0
+>
+> Then look at the PND
+>
+> # tbdump -r 0 -a 1 -N 1 -vv PORT_CS_1
+>
+> However, this is just an unfortunate side-effect of the unexplained unplu=
+g
+> on your system.
+>
+> > > You may be able to check it from the BIOS. Sometimes it's part of the=
+ BIOS
+> > > image itself so upgrading the BIOS may also upgrade the PD.
+> >
+> > Thanks, we will check the BIOS versions. Both boxes fail with BIOS 1.09=
+ and
+> > 1.12, so a plain BIOS difference between them does not explain it, but =
+we
+> > will ask the vendor whether a newer BIOS (or a separate PD update) exis=
+ts.
+>
+> Great.
+>
+> > > Okay, I suggest also to try the mainline kernel just in case.
+> >
+> > We will. Which version would you like, the latest tag (v7.x-rcN) or the
+> > current mainline head? With Secure Boot we have to build and sign it
+> > ourselves, so a tag is easier for us.
+>
+> I suggest the just released v7.4.
