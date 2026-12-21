@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806114;
-	b=S138yBGeBu9PK9y5EoSNitX/OIIBWeqDsNIZjymKvTXpUj67R1tH7r0Q/y2g0y9ID7ZP
-	 vzvypPCFY+7uiCywleF5N7v5HalLg44OAtcn6Fa1bjTrk+KBBtKHJPJynlGPsg25BIGH3
-	 TIbLs8wFP3kS1+Qnmo05MWMbJsNO/S2aH7CMRrUb/eUF7CP2q57NmK3rbevijMTZf1Ocd
-	 3uX8/byO+naCSp+noZkAuwoOboYO5eLwwsw63F1bWD+HD8sNxK181xnzELySNgEYEsy1U
-	 fJe2ew8EIc4tZtxD/AJ9GRWORHwEXOIH1a+KDmAK+6vpEZJMG/Qmg0zztGm/R+3oyVQ==
+	t=1797813049;
+	b=yOyqYjYODaJhQoGBXW/FGzOf5t1S5HT7nBbtQp+X3HA0dWDgBMzm5u2qHAzjqsatzhUi
+	 fWIj6+t28cqpXaQAIqHtssxihgOIv1uMxTcvhs6cHvYwymiIGmeR7xL9qP8xNqnElu4+Q
+	 /uF52wswoJW5aycU/m8MTAeV2atvA3oUd6vG4yC3loFDw2k4BqQsqMuO8I0QA20ClsLN1
+	 XCfTk7J1ZT/34teERqI6/QT1R4+QTBCXqYBhzj2VzgtPbl5Yj7JxQ7IICRHBG/QC0pnFf
+	 mx9fKswk0WjDJBMbwC9DUDRU0AA6UXie6kMTkYCHqAuXyS1ucg2cSNQQ17/QyD99FGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
-	b=LRHAnapNIqd4I9YaorvmCoSAs3EGQbSPiRwyHSc+sLiLUdKovm8ek1Hf6HZRMqeZiMPi
-	 anHlJWOhp82SHuslUBSKH7u74tQsHouewZo8fHPuGzJucNE0HXDmqqGiTRpOAjPbFUEv7
-	 +ATjoSNkAZLpfIStjwjpnRTRbLtSuwaJbdHP0+JjtR3IwlEAsFOhQlCZYCLPCVVJac9P8
-	 KXuGpyqWqXV8krn9lnOlnFqGWtR3MVf4Ph/eRH4Kzhjk1MSwZdx2409rzNH58Gcvdbntz
-	 VyG+614Qh+iQ13o8xku8NfZeOAk32DkPhJ259nzXyd+cbw8IP/i9avfFa9hHNf8Mwhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813049;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cz6ABRpcVxBeOsEySJims+2iWUz4aiFzb515WQm9ZaI=;
+	b=46Wfcl94iYTfzze0KNf90E/s1hb5vciityIgS+FBZAEUVQbBjEqCr718g3whNFoYr3yo
+	 JOWoGWHL1k17l7Zm5ks+tP8CV52kD3+Mtvtm2I7co5dw9Uqy/6xQtlnehYesMdX8y7jsn
+	 DVZAaBa6JANoIGexD4c36lB9L2uK9q06LkF6tkNJh4VxeNoIUgCviNk3jCJbMI8D5R2E1
+	 5yJ5VhL/8HRxK3fknRvdeOzKJu8iVEDxB8BAyDkywq7O31gTW71SbbucGfrlguGedqF1B
+	 I36nz8sMW8F5FpR9hqmUAqLgso5/YSFVxYCdhVsAdT95GCDh2KW1U0HmYS7iiM/6A6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oca4JBq8;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633A0606A31A
-	for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 22:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 633A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BKx/yJkk";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80E7F606A31A;
+	Mon, 21 Dec 2026 00:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E7F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oca4JBq8
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd81927addso28423605e9.2
-        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 14:35:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797806113; x=1798410913; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
-        b=Oca4JBq8cPDp+uF6S+51TUHF/T3Hk5iGrtrIgjwPAW/z6NwtkgnEDyI9JWDwnnsmc1
-         oAdhI41dIAA+mElS6jzGdIX6KV++7pEfIeBZQyewtqff3iwBtvhFGzhBYjJGTWYDffve
-         EIPTXObOrkBDeJRN4/WDCyTUpzD+XoEyIS9bV7Goe751+PNoxTXAGINUobKmuPeiWDQG
-         i3XRmdwpGQtVheSlwEBj+rw5x/BhMHoTUcIc8FS7iQomT4wtHPYQ5Xlpg16t+P2u8VwL
-         BA2O8sCdVhW0BJjPTyabCk8gaUC4iQ0N4r51j27rvrndDQA9GsbuNHOdunFa0xZalSZM
-         NZ+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797806113; x=1798410913;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2YbnP9xKx4i5kTOJrlJqHdJmW+/f64C7WAGiZLnp3F8=;
-        b=q2RExkdiaNWYSE47Zcm7SOWAkw2ea9hpGAUlyOZHF3j36BC1s3vYAfMvWJf0Vciau1
-         UvPj2uAaNhkkaN73t2QTRweS1ftaKf3SCiQDkpduli5BxKsjSwxk5YE1ahMYg1JWDDdh
-         A2iyJ0/Z3wm/B0mwHlwbNXvfaesP+CgVAnu/jCAVFfVH0110sjeWN6TNfOWKFOA+fbvI
-         KTKykhDml+Tb+L6I/hYqEiKoGkeixlQxA6hzXQrOOrwXqmlleu0idzDfWqIMV2y5RZh5
-         Oq+jnvv35FsZ0uh0RIYLQ3CZOL5cgj0qUP1UpTQAFwYIyCB6B5ZfA3R6QLjjbPSJ4ecj
-         Z7fg==
-X-Gm-Message-State: AB4q+uHbdtDUVKfiP30AgDD28OYv8VH0+6qndcKg8jeiySfHoPlMmbOR
-	U4ckeRy2tITjCu8pSGw4yvOleNpH98551KOx7n+naN/GciiiXtzVwLGI
-X-Gm-Gg: AZFdTZe80jo5vEcyRgGrGT7Ma38cXWSiPcPIRwmZ/E6i5NN4xdc/6rs3KOwMJv3SWg3
-	9cIEllCSEI3i6HVBwLaUoCVY3R59hL+ym6hWkPtSGgOZOaK2Z824i3snzcEeBwf+qh5liaS1rqu
-	txaDhT284PK/Ryj0FX6iDn3vd277gw2apdPBjBeeOP9Te+icqAjq/YTup8qgWjIY7ivrn3CBVVM
-	Cg/gFO1IsA4Nl4/XhncA1zcNFfcfBBPY4dd+qS+dt2/XFEuTkNO0UcLKVlk1iiPQCl3HEzwvTag
-	fKI1Cm21wMpZXpa8recLlUp7D90BTMXxOFz8wZxIn5VFJkihIWcPlNWn7fJtDICz7j5Xd6wUFlW
-	o4BHMjWrKrS58Jfk6k0uN82tGCX52fVnuCBn8S6OOSM0iU+6cTn/0PKp9jeXlhcMFkGgtTyucRn
-	Nr8jltzO3Jnik5j8wCP6yEEMCAi3+Xjr94UHqbx1T9/3LCHmXV34iO3tG5uzpz547Azted/6RmW
-	SqYdxO/VyjjnQVDlmbM2LV2Ingk1vpfu2ONRhaA/fOoS3XO8irL/DJUf3JYEGrrjAy7MKM60pDs
-	Ce+6+F3lkSpZHekSLeub8WPReZ8XDDWs4gra9H387/CMcpKH7RvMLbv1QUvFEJc=
-X-Received: by 2002:a05:600c:5395:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdb7cfb252mr52595715e9.20.1797806112550;
-        Sun, 20 Dec 2026 14:35:12 -0800 (PST)
-Received: from foxbook (bfi180.neoplus.adsl.tpnet.pl. [83.28.46.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm168885935e9.13.2026.12.20.14.35.11
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Sun, 20 Dec 2026 14:35:12 -0800 (PST)
-Date: Sun, 20 Dec 2026 23:35:19 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Michal Gawronski-Kot <michal@gawronskikot.com>
-Cc: linux-usb@vger.kernel.org
-Subject: Re: xhci_hcd: AMD Matisse [1022:149c] dies during S3 suspend entry
- ("not responding to stop endpoint command")
-Message-ID: <20261220233519.1d3081ad.michal.pecio@gmail.com>
-In-Reply-To: <CAHLUh98x3wMb7nPv7DaKisOAhkZEzXp-ezKdfBOsHji8fSpe-Q@mail.gmail.com>
-References: <CAHLUh984ekPUaovVqrUaC7=6Uzf6kbRoYHqf26sj2m6raqGWOQ@mail.gmail.com>
-	<CAHLUh98X+CsOfJ+GPsPQb_VF8hPyrxfsJUTqQq4J1-SK=rErdQ@mail.gmail.com>
-	<CAHLUh98x3wMb7nPv7DaKisOAhkZEzXp-ezKdfBOsHji8fSpe-Q@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BKx/yJkk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3151477;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 59B0A3F85F;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797813041; bh=I0xk92/clyh4SBGApjV0gj0bD0BQAEekJR1o8HtRXb0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=BKx/yJkkmTAw9B99yCZ/EimWfsIgOxwiegFBCgpaUJRXmLrztzCSg0oy9XDsSUfYy
+	 RzHuCLsG1aQNrr4XvZUVBl8+batyAd0gCrb6/kS9LCVFbuDOlKKBK8OSgKrgf/Ea1z
+	 Ey1LKfW5GUvSSieqCJIPHgCDSQV9NeuF1HQjbABI=
+Date: Mon, 21 Dec 2026 01:29:58 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
+ <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
+ =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho <paulojjj@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+Message-ID: <20261221012958.49b9dcef@ryzen.lan>
+In-Reply-To: <20261220223254.3478569-2-alastair@d-silva.org>
+References: <20261220223254.3478569-1-alastair@d-silva.org>
+	<20261220223254.3478569-2-alastair@d-silva.org>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,59 +75,203 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
+On Mon, 21 Dec 2026 09:32:47 +1100
+Alastair D'Silva <alastair@d-silva.org> wrote:
+
 Hi,
 
-On Wed, 16 Dec 2026 16:42:58 +0000, Michal Gawronski-Kot wrote:
-> I captured xhci dynamic debug + trace events across one failing S3
-> entry on 7.3.8. Sequence on 0000:56:00.3 [1022:149c]:
+> Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> controllers.
 > 
-> - 7-4 is the USB2 half of a Lexar Workflow HR2 hub (05dc:ba08). Its
-> USB2 side has nothing active behind it, so it is runtime-suspended
-> (U3, remote wakeup on). Its USB3 peer 8-4 is put in U3 during system
-> suspend.
-> - 7-4 is then autoresumed for system suspend (power/wakeup is
-> disabled, so the wakeup setting changes): port goes Resume -> U0, PED
-> set.
-
-Makes sense so far.
-
-> - GET_STATUS (bmRequestType 0x80, bRequest 0, wLength 2) is queued on
-> slot 3 ep0 and the doorbell rung. No transfer event ever comes.
-
-IIRC, that's the first thing core does after resuming a port. No good
-reason to fail. Is there no extra Stop Endpoint before the 5s timeout
-elapses and the URB is unlinked?
-
-Does resume only fail during system suspend, or also with
-
-  true < /dev/bus/usb/007/<num>
-
-where num is the device number (see lsusb) of the 7-4 hub?
-
-> - After the 5 s control timeout the URB is cancelled: Stop Endpoint
-> (slot 3, ep 1) is queued and never completes:
->     Command timeout, USBSTS: 0x00000010 PCD
->     xHCI host not responding to stop endpoint command
->     HC died; cleaning up
->     Refused to change power state from D0 to D3hot
+> Each controller uses its peripheral clocks, resets, PHY, and the
+> MSI-Lite2 power domain for MBUS DMA access.
 > 
-> Hubs on the other controller (07:00.1) go through the same
-> autoresume-during-suspend on every cycle without problems.
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
+>  .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
+>  2 files changed, 151 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
 > 
-> Also on the same root hub: port 7-3 has a low-speed device stuck with
-> PR set (descriptor read error -71); it never enumerates.
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> new file mode 100644
+> index 000000000000..51d46b576b2c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> @@ -0,0 +1,78 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB EHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ehci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: Companion OHCI AHB bus clock
+> +      - description: EHCI AHB bus clock
+> +      - description: Companion OHCI 12 MHz module clock
 
-Probably unrelated.
+But having just three clocks would be supported by the existing generic
+binding? So in this case Rob's comment on v2 to use a separate binding
+wouldn't apply, since he was apparently aiming at not wanting to
+support more than 4 clocks?
 
-> I have the full trace (~130 MB) and dyndbg kernel log and can
-> reproduce on demand, so I'm happy to test patches or collect anything
-> else.
+The fact that patches 2 and 3 do not add anything to the driver code
+except the compatible seems to support that.
 
-That 7-4 resume sholudn't be 130 MB. How much is left after removing
-anything before and after? Can you reduce this size by stopping other
-devices, praticularly anything audio and video?
+So can't we use the existing generic binding, add the platform
+specific compatible, but keep the generic fallback? This would also
+mean no driver changes at all - as we always did in the past with new
+Allwinner SoCs, at least for the host controller part.
 
-Is the dynamic debug log also horribly long? Or can you send it?
+Cheers,
+Andre
 
-Regards,
-Michal
+> +
+> +  resets:
+> +    items:
+> +      - description: Companion OHCI AHB bus reset
+> +      - description: EHCI AHB bus reset
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200000 {
+> +        compatible = "allwinner,sun60i-a733-ehci";
+> +        reg = <0x04200000 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_BUS_EHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>,
+> +                 <&ccu RST_BUS_EHCI1>;
+> +        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> new file mode 100644
+> index 000000000000..b8f23e8e532c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> @@ -0,0 +1,73 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB OHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ohci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: OHCI AHB bus clock
+> +      - description: OHCI 12 MHz module clock
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200400 {
+> +        compatible = "allwinner,sun60i-a733-ohci";
+> +        reg = <0x04200400 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>;
+> +        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
+
