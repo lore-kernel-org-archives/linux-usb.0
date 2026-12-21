@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860312;
-	b=XtwQ3IkQ9Qbq5noJBhy0RPlvC6JwBYBWsmV6ui8uOPajLj6EqBtpid9jd3A6SyVE+y7j
-	 UoCzCdXnTRghyR+hpNVpvw+aFC541qj8pdstP7kpBHNAXKDS33zHidiWIAzczd0OrJffn
-	 htdL1990bNWVfM2X1NqpLGnGupRO+aO87E42fAMPas+5zxirlaY9THQTpxNL9STUAU9G7
-	 fXSqp4wSLEt/29q1sN3GpDNTsplmI4gUB257ov3Q/DAWlECl4ck4QRJ4b/KtTxpfjRojB
-	 sA4wRbopLDqD/IuXjFRoKV7dTELBZ3EV5IjgmaloY47qltEKcc74H9dHAf6H9yGvG+w==
+	t=1797861230;
+	b=w2olKR9c+5xV0uuS0wRbbsrKjPh/Tde+bRktR8d/Sa95fRZBoQGP3MJ7rnyFWkhgW2G8
+	 004bPPPZBq6BVZ71M235+8bykmRrxZjEfD190JPh8JUMeLlrdxZ/5x5gSXgLtxrOLKriy
+	 I8LmUsintfGxQAt2wWlRCUliwkPwmRzNEe4jA3EAPGbnxECqTy2Mh3W5x6EdrCOld4bev
+	 9M9+bKusBAoRAbp+Q00eINKLSklOxals00pkrqsjU7cFH8pASJ6ifq/vDAJzyDKk1dE1W
+	 5m8Mr8sr9Ow0RDkGtYSoNU9XNvi0kzbhzGViciWzJN+lkDDHyWy6LJ2sIq4nKA0wPvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860312;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=W29yy97/ZXKeUvR7iLTgOYGDbls4GzTyLME+GE1bTTA=;
-	b=myhk2hb8GlztkDZYICs16DYNIjoBrPkISr81r/30fD+uEv7Y1exfl94HfLBexgjGbR5X
-	 MiJw6oBJOy5D4Tmcsh592aONMBMe2jWJ/i0DKzqHWf9oMqxhypHRKQek/20EuwUaQ4ql7
-	 Jw1DR+vfUCluTOHsPNDEjcwcuEeNRCRNJy15CXaOEccc/tcfjR3mVuEjH38Tjkq1cuHZf
-	 xI42NK7xp7B5DUP1e+ma/u3yGmYUyJHmvSnJaLyiP99m+1783FELiodY7KKr22TR3lpbl
-	 R7xp/O2DCCujEzHzTpGWbytU7BAtweoKJmSIfBc2keqNs/ZZOg79eZvDIEqyvptevnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
+	b=o2W87tVP1WNV/6l47ixrrLlmXhse4/KuzXrJBHXPzYRCe52jyKwTakD7ru93yWjvMvIb
+	 /e89siBr7WfzB1rS70iQPhVmaONFuhGKru0jxiFPhbe3IfD/UA+noT7qOkQLmrGFROvHT
+	 KIN4UyEO3d2eqjD/A7j3c2oCMCsqyhyXkNoJ2OLv6eWlQyTgrbMAapMKgfPcntUqacTeJ
+	 ggCMSNn4FDzyh0VUH3liTmvFcWL9qBM46Pot7J8HuHZSti4T3G+gyUYV5JYyzzpbYoQsV
+	 AmVaFK4I06R5vGzULRrwXPGnynYr3Q867gOSdvIn7l4hdOTNfPB5qb5Wgws8gGsnXPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPdd7HGz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0558606A33B
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 13:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBD606A31A;
+	Mon, 21 Dec 2026 13:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPdd7HGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6838D1F000D9;
-	Mon, 21 Dec 2026 13:38:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860311;
-	bh=W29yy97/ZXKeUvR7iLTgOYGDbls4GzTyLME+GE1bTTA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lPdd7HGz/meef2r7ONmDJ+5TIi7lrUjNPCvQaxdhlOIQvMNOQcEru2KxD+kGQO4WH
-	 UT0SFSyFe7Pk7FPysCRFIrndIYVv5BePSQb5bxxJegWharh1uCAkwzJnwNBQTJ/Vk+
-	 /p7wz0xGysAr/QnXRH+ffNRpmWCgUT/CTbZw6+jZPGkkx0X2kjbrwjzxe5/qn/ftlR
-	 Nw6J9R9ead5rrYfKOFZikoBnd3l0iNtgc8K9snCATGd/3lVO3x9MWR2SpMs7ByPVS8
-	 cmBMbUrvSGu8d2GzuPpdPs5Uy542cD0uuiSLH0vfAgU6djTxTSEg3GWM0qZ/ULmWC2
-	 7uVjcU+b5LTUw==
-Message-ID: <sashiko-outbox-281720@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] r8152: use 32 KiB rx buffers for RTL8156 below
- SuperSpeed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S3J6eXN6dG9mIFNva2/Fgm93c2tp?= <krzysiek.sokolowski@gmail.com>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
-References: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797861230; x=1829397230;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
+  b=DDMpEOQzq05WocA+U9O+LYjEXkRAlDgOXdTnYgWRlrvqLNMm0nCN9tgm
+   xw4/qlSasp63+y22xn1qYiwZ/sEsPLDVEbRfNn9Pu//CleGsMSUuilm4U
+   5LMOwXnd1b08PkS7P+QL3tr8t3cUaCnOPRfB+//+T4lR4AXKI/1OTzEhq
+   HT6/FjDpbYg0eMiSjlyK/TJnLYKtzMQf5x29N73/bWjXUg9Tl1c/pk865
+   +fos+e711827USLD5rGp/k5rXglIAtC99OdEaIRrW0KIw+jBSwmtYKmtN
+   zoRCs/4fxmIixrUemHNAVt7NAo4eVnpp1LpGEkJx1jQbB5MZ4jBfUbSyS
+   A==;
+X-CSE-ConnectionGUID: 0Xe4C+ctQx+jMcNCxNnUzg==
+X-CSE-MsgGUID: ja9v/a0hRci9GjxwP9WBSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6812498"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6812498"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:53:49 -0800
+X-CSE-ConnectionGUID: AK+Na+ygSta9BKelPDPanw==
+X-CSE-MsgGUID: zX+7UkokQO+XQrdJH1Fh6Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18519386"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 05:53:47 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id A2A1B99; Mon, 21 Dec 2026 14:53:45 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:53:45 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Madhavadas Pottekkat <madhavadas@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Benson Leung <bleung@chromium.org>,
+	Andrei Kuchynski <akuchynski@chromium.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a
+ bitmask
+Message-ID: <aykvaZN48Yx_Ywg7@black.igk.intel.com>
+References: <20261217185756.3837321-1-madhavadas@google.com>
+ <20261217185756.3837321-2-madhavadas@google.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,34 +84,144 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:38:31 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217185756.3837321-2-madhavadas@google.com>
 
-> rtl8152_open() allocates RTL8152_MAX_RX receive aggregation buffers of
-> rx_buf_sz each. For the RTL8156 and RTL8156B that is 48 KiB, an order-4
-> allocation, above PAGE_ALLOC_COSTLY_ORDER. On a small system with
-> fragmented memory it fails quickly, open returns -ENOMEM and the link
-> never comes up.
->=20
-> Behind a USB 2.0 host the larger aggregation buffer brings nothing, and
-> commit f91a50d8b51b ("r8152: limit the RX buffer size of RTL8153A for
-> USB 2.0") already uses a smaller buffer there for the RTL8153A. Use
-> 32 KiB for the RTL8156 family below SuperSpeed. That is order 3, which
-> the page allocator does not treat as costly, and it still holds a
-> full-size jumbo frame (the RTL8156B accepts an MTU of up to 16362).
->=20
-> Found on a Powkiddy A12 (RK3128, 256 MiB, EHCI only) with an RTL8156B
-> on 7.1: after a system update NetworkManager failed to bring eth0 up
-> with "Cannot allocate memory", and the link stayed down until the
-> adapter was replugged. Fragmenting memory from userspace triggered the
-> same failure there. On 7.3 I could not trigger it that way, so the
-> 32 KiB size was tested for normal operation only: link up, repeated
-> down/up with memory fragmented, and traffic at MTU 16362.
->=20
-> Fixes: 195aae321c82 ("r8152: support new chips")
-> Signed-off-by: Krzysztof Soko=C5=82owski <krzysiek.sokolowski@gmail.com>
+On Thu, Dec 17, 2026 at 06:57:55PM +0000, Madhavadas Pottekkat wrote:
+> Per the UCSI specification, the Error Information field returned by
+> GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
+> and a PPM may set multiple error bits simultaneously (for example,
+> UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
+> 
+> ucsi_read_error() currently evaluates the returned value with a scalar
+> switch statement. When multiple error bits are set, execution falls
+> through to the default branch, logging "unknown error" and returning
+> -EIO instead of reporting each set condition and returning an
+> appropriate error code such as -ECOMM.
+> 
+> Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
+> active condition is logged, specific errno mappings (-EINVAL, -EPERM,
+> -EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
+> composite error masks, and zero or unknown error bits are logged at the
+> end before returning.
+> 
+> Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Google Gemini
+> Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
 
-Sashiko has reviewed this patch and found no issues.
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-main-v1-1-=
-bf62a9f34be7@gmail.com?part=3D1
+> ---
+>  drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
+>  1 file changed, 41 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 9e453d216c16..dbf3a80c9561 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+>  
+>  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+>  {
+> +	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
+> +				      UCSI_ERROR_UNREGONIZED_CMD |
+> +				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
+> +	const u16 known_errors = driver_bug_errors |
+> +				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
+> +				 UCSI_ERROR_CC_COMMUNICATION_ERR |
+> +				 UCSI_ERROR_DEAD_BATTERY |
+> +				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
+> +				 UCSI_ERROR_OVERCURRENT |
+> +				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
+> +				 UCSI_ERROR_HARD_RESET |
+> +				 UCSI_ERROR_PPM_POLICY_CONFLICT |
+> +				 UCSI_ERROR_SWAP_REJECTED |
+> +				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
+> +				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
+>  	u64 command;
+>  	u16 error;
+>  	u32 cci;
+> @@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	switch (error) {
+> -	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
+> -		return -EOPNOTSUPP;
+> -	case UCSI_ERROR_CC_COMMUNICATION_ERR:
+> -		return -ECOMM;
+> -	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
+> -		return -EPROTO;
+> -	case UCSI_ERROR_DEAD_BATTERY:
+> -		dev_warn(ucsi->dev, "Dead battery condition!\n");
+> -		return -EPERM;
+> -	case UCSI_ERROR_INVALID_CON_NUM:
+> -	case UCSI_ERROR_UNREGONIZED_CMD:
+> -	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
+> +	if (error & driver_bug_errors)
+>  		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
+> -		return -EINVAL;
+> -	case UCSI_ERROR_OVERCURRENT:
+> +	if (error & UCSI_ERROR_DEAD_BATTERY)
+> +		dev_warn(ucsi->dev, "Dead battery condition!\n");
+> +	if (error & UCSI_ERROR_OVERCURRENT)
+>  		dev_warn(ucsi->dev, "Overcurrent condition\n");
+> -		break;
+> -	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
+> +	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
+>  		dev_warn(ucsi->dev, "Partner rejected swap\n");
+> -		break;
+> -	case UCSI_ERROR_HARD_RESET:
+> +	if (error & UCSI_ERROR_HARD_RESET)
+>  		dev_warn(ucsi->dev, "Hard reset occurred\n");
+> -		break;
+> -	case UCSI_ERROR_PPM_POLICY_CONFLICT:
+> +	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
+>  		dev_warn(ucsi->dev, "PPM Policy conflict\n");
+> -		break;
+> -	case UCSI_ERROR_SWAP_REJECTED:
+> +	if (error & UCSI_ERROR_SWAP_REJECTED)
+>  		dev_warn(ucsi->dev, "Swap rejected\n");
+> -		break;
+> -	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
+> +	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
+>  		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
+> -		break;
+> -	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
+> +	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
+>  		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
+> -		break;
+> -	case UCSI_ERROR_UNDEFINED:
+> -	default:
+> +
+> +	if (error & driver_bug_errors)
+> +		ret = -EINVAL;
+> +	else if (error & UCSI_ERROR_DEAD_BATTERY)
+> +		ret = -EPERM;
+> +	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
+> +		ret = -EOPNOTSUPP;
+> +	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
+> +		ret = -ECOMM;
+> +	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
+> +		ret = -EPROTO;
+> +	else
+> +		ret = -EIO;
+> +
+> +	if (!error || (error & ~known_errors))
+>  		dev_err(ucsi->dev, "unknown error %u\n", error);
+> -		break;
+> -	}
+>  
+> -	return -EIO;
+> +	return ret;
+>  }
+>  
+>  static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
+
+-- 
+heikki
