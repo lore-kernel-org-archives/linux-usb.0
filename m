@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873603;
-	b=xt6Rm8JDbOn/n6vJxiENRL7/StpMy4XMra9VhSVdojYfOFkSX18nJrCLDgd/+aAEfH5H
-	 p36cOv6sjFq4u/ZUuzbrVFJAKq0WCxY8+tnc9BBFN79tYVPbkZKgC0/mXBctSyo+Q6rCo
-	 k41F6xV2jnNY8I0Q7X94Fq5wNOLBcrRdtdawxBMJyYaX1bfvSrOb89sUY7iy2H2tJbSzx
-	 4lJGl/vZ/AhlhQbQkUCZFbuB1bs+Z0O5CRKa+udTqEK8tOQdyNjwSKbnok5MqlR4HrsS1
-	 VnvRny9nnJH3yKKApibEA7rG/fluxEoaXhMtYnl8AJzaOV0m+sDmJEgSmlzFUi/+08Q==
+	t=1797873609;
+	b=k9iCFE7AMUqxeidgTbsmmNmX6Q8Mb3BRWLgzIT8MyTLIl0Bz5Z77E2gXAiUeVCSnAuGx
+	 SBqDw03VsmaNUUxvFS0knvW1VPeM2Boe3TgOUNudb0yaDdlOza9qjT1fDH3Mj+YT/oVNf
+	 HzzAEewdY3soGVFtPzFJYuzKxO0RIur0VlauyBn+MuB6JR1LtjXshnBjqRZ1DtDVPnwUP
+	 iBt2Uk3KSPgVNGIM+0Idauo4UGeAMcvbwETxnuuu8RfWdKuUJfsOKCHa/aiyuixBuipjh
+	 8aN/kJIIhbSs5/IjkZt94vHgRuncEMw/02w3uBzajztA9LUf1vm0lYXFai1g6pfPLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
-	b=m++pWWJe5nigrSF2iC1dts2JwPffJtw0mKXgwQGc1CS2wSKPaMA3dm00F72EpFgEiJ4Y
-	 HNPM8f0AwoqgquafM9evnuWkJccvKSsC0XE7AsfOYShMCPJDuWgp4ABrRaaCXMN3coBWH
-	 ztobOiYt1MNUHRtck0quOn7Ve5Vx7L7+15rDhQ8f4sblFm88x0JF5ja9z9BdEOsbELyFA
-	 qaJC4E089ojRrMQhdGAMIcUtNqWTsRWHBoEBJNOMFSm+wK5DYaOuzfyF8+0RYiU/Q+X0w
-	 8MkZxweP7nU7oOojoZXXfdeTnTvoJno4XCEp9mLv01V3KROmC+wYDvyUPhV/m7D17IA==
+	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
+	b=wNxDWW8WmPLWVNi0jsVLeQ0Vy12WVAe2ShYQnFBohzbYzrFGt6jWb42JxQj5Gv907Ght
+	 4escFd+tnbPKtq89uOWGjuEjjhXRBZqx+vCP2yh00iSXuqO6Usx6DYJgB4Yg7ZCDi3ztg
+	 IV2F7SnHLQ5tsGx+9PQHj3joy33oWVzk2gtsRbT7T+BcwvVQ2faEjvjiQT+pXSHBaawoe
+	 yHSdDOYgUv7esqr/igW+CRMxkXuS6BXiGAo2uq5T81dztT7XqtYS2G+wg7iTIoyAIwtuV
+	 XpfIfJN7j+MJhRw02H9lFgMI8FFB+iQDnkGkfclFcMZ5xoykMXk4OH/v9OHb4TXFupg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hIEfT/9c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F64C6079600;
-	Mon, 21 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4E060987C1;
+	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F501F000E8;
-	Mon, 21 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIEfT/9c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430E61F000D9;
+	Mon, 21 Dec 2026 17:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873602;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
+	s=k20260515; t=1797873609;
+	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EbUAVYiTRBU/pjpH/IIDa84a/DdbC41nVgu8lRFq4O9ewG5LeCuENSXBlehFhofas
-	 1APDB3iTg71fDuHOzl05Mmq2kGqwx7NnrFCGyIxk1WHmtxY4jsBSXTmzxzT/JOFfFo
-	 P+Q6THVCNX3d19I68yC1cmEsgHWk3VDw5+UifPiQvs4FoIAh+ffXSOe3u4DAz2+yxn
-	 0SU8bWPfUM9TlQ1e5ArM4Z8E36BNhHYbBEeMq1oMmd6iySmd9JXzJscyjZmx6LboRW
-	 ttePFLpZGfnEVTYy4xmSPa0ukQ0vJifXfGMEeXg5/8WWblEF8HHmD1fcieYMw/thaR
-	 qNeBZATIWob2Q==
+	b=hIEfT/9ciHBRI9JKJIByQDR+3yG1erAxstXyIS2NU5mmnxX6GI271ELWoGjicv4G1
+	 lnLVAsOXmH5XNHAlGTrvVc1BG1d9dtbHTj1Je32rI1zfow2ddnH6+OtQ4LDaSiVGY2
+	 Vne1APQ14F7kj6PSl4BUHM9ayTmlNZ2jkR9recjtNJWq1JuneP/QV+WeQEAJhP7Qbu
+	 yfM77shkjh7M0L9o8ajEfNoxEKaUrau5C/qAAWteXeIsa8nZBi3psiqnpT/vnC/1rE
+	 SOGBdtgfRIBZsr8l39mpYb5WsS6q6fZQkZF/f9R2VMrEACqmpZ3SWeFLCH2opPBusK
+	 Z/2tqUiLIZ24A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
+	andreas.noever@gmail.com,
+	michael.jamet@intel.com,
+	YehezkelShB@gmail.com,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: xhci: Guarantee URB giveback on Ring Underrun/Overrun
-Date: Mon, 21 Dec 2026 11:52:14 -0500
-Message-ID: <20261221171316.1184659-219-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Require complete DROM entry headers
+Date: Mon, 21 Dec 2026 11:52:18 -0500
+Message-ID: <20261221171316.1184659-223-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,311 +72,433 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 535faefca4029de000a4f76b7025e683e918f413 ]
+[ Upstream commit b946f490be576691c4c47998cf1d4e41d637fbfb ]
 
-In this case we know that the xHC has released ownership of all missed
-TDs, we only don't know which were missed and which were queued later.
+tb_drom_parse_entries() checks for one byte remaining before reading a
+DROM entry header, but the header occupies two bytes. It also accepts a
+declared length of one byte.
 
-URBs are queued atomically, so we can safely give back all TDs of the
-currently executing URB. Unlike the previous policy, this does actually
-ensure that the class driver will learn about the error and won't see
-all of its URBs still in progress when all TDs are missed on xHCI 1.0.
+A one-byte tail consequently makes the parser read entry->len outside
+the DROM. A one-byte generic string entry reaches the subtype parser and
+underflows its payload-length calculation.
 
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-7-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Require a complete entry header before reading it and require the
+declared entry length to cover that header. Use subtraction-based bounds
+checks so the firmware-provided length cannot overflow the DROM extent
+calculation.
+
+While at it, use the actual const type instead of void * to make it
+clear we only read these.
+
+Assisted-by: Codex:gpt-5
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "usb: xhci: Guarantee URB giveback on Ring
-Underrun/Overrun" for the 7.3.6 tree
+The local tree is Linux 7.3.6, and its Thunderbolt DROM parser still
+accepts a one-byte entry length. That length underflows the
+vendor/device name copy and reads past the DROM buffer when a device is
+enumerated.
 
-**Short answer:** backport it. The fix is small, applies cleanly here,
-and closes a hole where an isochronous stream (audio, webcam) on an xHCI
-1.0 host can stall for good. One counterpoint: the xHCI maintainer
-called the series "non-urgent" and sent it to usb-next without a stable
-tag. I did not build it.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1:** [thunderbolt] [Require] complete DROM entry headers before
+the parser reads or trusts them.
 
-**1.1 Subject.** Record: subsystem `usb: xhci:`; verb "Guarantee", which
-signals a fix. The claimed intent is to always give back the URB on Ring
-Underrun/Overrun ("xrun").
+**Step 1.2:** Tags present:
+- Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn> (author)
+- Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+  (Thunderbolt maintainer)
+- Assisted-by: Codex:gpt-5
+- No Reported-by, Tested-by, Reviewed-by, Acked-by, Link, Fixes, or Cc:
+  stable in the commit text that was supplied
 
-**1.2 Tags.** Record:
-- `Signed-off-by`: Michal Pecio (author), Mathias Nyman (xHCI
-  maintainer), Greg Kroah-Hartman.
-- `Link`: 20261009151624.618967-7-mathias.nyman@linux.intel.com.
-- There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
+The submitted v3 patch did carry `Fixes: cd22e73bdf5e ("thunderbolt:
+Read port configuration from eeprom.")`. Mika Westerberg dropped that
+tag when applying it, and wrote that he considered the change an
+improvement.
 
-**1.3 Body.** Record: when skipping is deferred, the host is xHCI 1.0,
-whose Missed Service Error events can have a zero TRB pointer. The xHC
-has released every missed TD, but the driver can't tell which TDs were
-missed and which were queued after the xrun. The old policy gave back
-one TD per xrun. Because URBs are queued atomically, all TDs of the
-first pending URB can safely be given back. Without that, the class
-driver "will see all of its URBs still in progress when all TDs are
-missed on xHCI 1.0". The symptom is an isoc stream that stops for good.
+**Step 1.3:** The message describes two failures in
+`tb_drom_parse_entries()`:
+- The walker treats one leftover byte as enough to read a header, but
+  `struct tb_drom_entry_header` is two bytes, so a one-byte tail is
+  claimed to read `entry->len` past the DROM.
+- A generic string entry whose declared length is one byte reaches
+  `tb_drom_parse_entry_generic()`, and `header->len - sizeof(*header)`
+  underflows.
+- The replacement check refuses to read a header unless two bytes
+  remain, refuses a declared length shorter than the header, and
+  compares lengths by subtraction.
 
-**1.4 Hidden fix?** Record: yes. The cover letter of the original series
-says: "The first two patches fix bugs, because I found another obscure
-one." This is patch 2.
+No kernel version, crash log, or reproducer is in the message.
 
-## Phase 2: Diff
+**Step 1.4:** This is a bounds fix, not a cleanup disguised as one. The
+`const` parameter changes do not alter behavior.
 
-**2.1 Scope.** Record: one file, `drivers/usb/host/xhci-ring.c`,
-+19/−13. Only `handle_tx_event()` changes, inside the isoc TD-skip
-branch. It is a single-function surgical fix.
+## Phase 2: Diff analysis
 
-**2.2 Before and after.**
-- **Before:** in the skip branch, the code dequeued the first TD. If the
-  list was not empty and this was an xrun event, it returned. So exactly
-  one TD was skipped per xrun.
-- **After:** on an xrun, the first TD's URB is recorded in `missed_urb`.
-  TDs keep being dequeued while they belong to that URB, and the code
-  returns at the first TD of a different URB.
-- **Unchanged:** non-xrun skip paths still dequeue and continue, and
-  still clear `skip` when the list empties.
+**Step 2.1:** One file, `drivers/thunderbolt/eeprom.c`. The behavioral
+edit is inside `tb_drom_parse_entries()`.
+`tb_drom_parse_entry_generic()` and `tb_drom_parse_entry_port()` only
+gain `const` on the header pointer and on the port-entry cast. Scope is
+a single-function bounds change plus type qualifiers.
 
-**2.3 Bug mechanism.** Record: a logic/liveness bug.
-- `xhci_td_cleanup()` gives back the URB only when `num_tds_done ==
-  num_tds` (checked at `xhci-ring.c:908`).
-- An isoc URB with N packets therefore needs N xrun events before it
-  completes.
-- An xrun means the ring is empty. When all of the driver's URBs were
-  missed, it never resubmits, so no new doorbell rings and no further
-  xrun comes.
-- The URBs then stay "in flight" forever.
+**Step 2.2:**
+- Before, the loop forms the header pointer, then rejects the entry only
+  when `pos + 1 == drom_size`, `pos + entry->len > drom_size`, or
+  `entry->len == 0`.
+- After, it returns `-EIO` if fewer than `sizeof(struct
+  tb_drom_entry_header)` bytes remain, and only then reads the header.
+  It also returns `-EIO` when `entry->len < sizeof(*entry)` or
+  `entry->len > drom_size - pos`.
+- Affected path: every DROM entry during router enumeration. Error path
+  stays `-EIO` plus the existing `"DROM buffer overrun"` warning.
 
-**2.4 Quality.** Record: the safety argument holds.
-- `giveback_first_trb()` publishes a whole URB at once.
-- The first TD is still always dequeued (`missed_urb` starts as NULL),
-  so the new code does a superset of what the old code did.
-- xHCI uses `HCD_BH` (`xhci.c:5610`), so completions run deferred and
-  the same URB can't be resubmitted inside this loop.
-- Regression risk is low and limited to xHCI 1.0 isoc xrun-with-skip
-  events.
+**Step 2.3:** Memory-safety / bounds fix.
+
+The header in this tree is packed and two bytes:
+
+```245:250:drivers/thunderbolt/eeprom.c
+struct tb_drom_entry_header {
+        u8 len;
+        u8 index:6;
+        bool port_disabled:1; /* only valid if type is
+TB_DROM_ENTRY_PORT */
+        enum tb_drom_entry_type type:1;
+} __packed;
+```
+
+`len` is a `u8`. A length of 0 was already rejected. A length of 1 was
+not. For vendor and device name entries the parser does:
+
+```333:336:drivers/thunderbolt/eeprom.c
+        case 1:
+                /* Length includes 2 bytes header so remove it before
+copy */
+                sw->vendor_name = kstrndup(entry->data,
+                        header->len - sizeof(*header), GFP_KERNEL);
+```
+
+`sizeof(*header)` is 2. With `len == 1`, usual arithmetic conversions
+turn that subtraction into `size_t` arithmetic. A standalone model of
+this packed struct produced `len - sizeof == 18446744073709551615`
+(`SIZE_MAX`). `kstrndup()` then calls `strnlen(s, max)` (`mm/util.c`),
+so the copy walks until a NUL, starting at `entry->data` (two bytes past
+the entry start). That is outside a one-byte entry and, when the entry
+sits at the end of the allocated DROM, past the allocation.
+
+The one-byte-tail claim in the message does not match the C `||` rules.
+`pos + 1 == drom_size` is already true when one byte remains, so
+`entry->len` is not evaluated. A model of that condition rejected the
+one-byte tail and accepted `len == 1` when two bytes remained. The new
+pre-check makes the tail case explicit; the new `len < sizeof(*entry)`
+check is what stops the underflow.
+
+`entry->len` cannot wrap `pos + entry->len` here. `data_len` is a 12-bit
+field, `TB_DROM_DATA_START` is 13, and `len` is a `u8`, so the sum stays
+far below 16 bits. The subtraction form is equivalent for those values.
+
+**Step 2.4:** The new checks match the two-byte header and the comment
+that length includes that header. They do not change the success path
+for a spec-sized entry. Parse failure already returns `-EIO`. No new
+API, lock, or data structure. Regression risk is limited to DROMs that
+contain a declared length of 1, which cannot be a valid header.
 
 ## Phase 3: Git history
 
-**3.1 Blame.** Record: the one-TD policy comes from fe1ccba52a8d9 "usb:
-xhci: Skip only one TD on Ring Underrun/Overrun" (v6.15 merge window).
-It is present here. Its own message assumes "one more TD is queued
-before any subsequent doorbell ring", which is not true when every URB
-was missed.
+**Step 3.1:** `git blame` puts the weak check at `cd22e73bdf5e` (Andreas
+Noever, 2014-06-19, “thunderbolt: Read port configuration from
+eeprom.”). The underflowing `kstrndup()` was added in `72ee33907b629`
+(Mika Westerberg, 2017-06-09, “thunderbolt: Read vendor and device name
+from DROM”). Both are ancestors of HEAD.
 
-**3.2 Fixes tag.** Record: none. The behaviour being fixed is from
-fe1ccba52a8d9, which is in this tree.
+**Step 3.2:** No Fixes tag remains on the applied commit. The original
+v3 submission used `cd22e73bdf5e`. That commit is in this tree. It
+introduced the one-byte check; the string underflow arrived later, with
+the name parser.
 
-**3.3 File history.** Record:
-- In mainline it is one of a 5-patch series:
-  - patch 1: 3d9eeb336131b "Handle bogus TRB pointers in Missed Service
-    Error events"
-  - patch 2: this commit
-  - patches 3–5: 6814c2152d5dd, f7845f604ea11, 0c6d9901ea97b (refactors)
-- Patch 1 is already in this tree. Patches 3–5 build on this one, not
-  the other way round.
-- It is standalone.
+**Step 3.3:** Recent history of `drivers/thunderbolt/eeprom.c` includes
+`d6764992f17b2` (“thunderbolt: Bound the DROM dual link port number
+before indexing sw->ports”, 2026-07-27), which is already in this tree.
+That patch is a different DROM bounds bug, marked `Fixes:` and `Cc:
+stable`, for a malicious or malformed device. No commit in this file has
+the subject “Require complete DROM entry headers”. This change is
+standalone. It was patch 1/2 of “thunderbolt: validate DROM entry
+extents”; patch 2/2 (USB4 product-descriptor size) is not part of this
+diff. The maintainer later dropped patch 2 after it failed on his
+hardware because `sizeof` the descriptor was larger than the on-wire
+entry.
 
-**3.4 Author.** Record: Michal Pecio is the main recent contributor to
-the xHCI isoc/TD-skip logic, and also wrote fe1ccba52a8d9. The patch
-went through the maintainer, Mathias Nyman.
+**Step 3.4:** Pengpeng Hou has no thunderbolt commits in this tree. Mika
+Westerberg is a listed maintainer and signed off.
 
-**3.5 Dependencies.** Record: it uses only `xhci_dequeue_td`,
-`ring_xrun_event` and `td->urb`, all of which exist here. `git apply
---check` succeeds (both hunks, offset −11).
+**Step 3.5:** The patch uses only types and helpers already in this file
+(`tb_drom_entry_header`, `tb_sw_warn`). It does not depend on patch 2/2.
+It applies to the current function body as written.
 
 ## Phase 4: Mailing list
 
-**4.1 Thread.** Record: `b4 dig -a` found the original "[PATCH 2/5]" in
-"xhci: Sort out the TD skipping business" (2026-08-04), then v2 "[PATCH
-v2 06/11] xhci features and fixes for usb-next" (2026-10-09). The patch
-is unchanged between the two.
+**Step 4.1:** The commit is not an object in this checkout, so `b4 dig
+-c <sha>` cannot be run. Lore search found the submission:
 
-Review history:
-- Mathias took patch 1 to 7.3 as a fix and called patch 4 "much needed
-  refactoring".
-- The patch 5 discussion did not touch this patch.
-- Sashiko AI review: "found no issues".
-- There were no NAKs.
+- Series: `[PATCH v3 0/2] thunderbolt: validate DROM entry extents` (13
+  Aug 2026), message `<20260813152206.28059-1-pengpeng@iscas.ac.cn>`
+- This patch: `[PATCH v3 1/2] thunderbolt: require complete DROM entry
+  headers`, `<20260813152357.32379-1-pengpeng@iscas.ac.cn>`
+- Earlier revision: `[PATCH] thunderbolt: validate DROM entry lengths`
+  (6 Jul 2026)
 
-**4.2 Reviewers.** Record: the maintainer applied it. Mathias's v2 cover
-letter says "xhci improvements and non-urgent fixes for usb-next". Two
-other patches in the same pull carry Cc: stable; this one does not.
+The cover letter says the series was reviewed statically and was not
+tested with a malformed DROM. Mika applied both patches to
+`thunderbolt.git/next` on 31 Aug 2026, dropped the Fixes tag (“more like
+improvements”), and added the `const` qualifiers that are in the commit
+under review. The same day he tested on hardware, reverted only patch 2,
+and kept this one. It was then included in the USB/Thunderbolt pull for
+7.4-rc1. No NAK of this patch showed up in the retrieved discussion.
 
-**4.3 Bug report.** Record: none for this patch. Michal found it
-himself. The reporter in the thread (Bart Nagel) tested patch 1, not
-this one.
+**Step 4.2:** v3 was sent to Mika Westerberg, Andreas Noever, Yehezkel
+Bernat, Greg Kroah-Hartman, and linux-usb. Those are the MAINTAINERS
+entries for the Thunderbolt driver.
 
-**4.4 Series.** Record: patch 1 is already here. Patches 3–5 are not
-needed.
+**Step 4.3:** No Reported-by, syzbot, or bugzilla link. The failure mode
+is from inspection of the parser, not a published crash report.
 
-**4.5 Stable list.** Record: a lore search found no stable discussion.
-There are no follow-up fixes (`--grep=535faefca402` found nothing).
+**Step 4.4:** Patch 2/2 is not required for this fix and was reverted
+upstream because it broke a real device. This commit is the patch that
+remained.
 
-## Phase 5: Semantics
+**Step 4.5:** No stable-list discussion of this subject was in the lore
+hits. The maintainer removed `Fixes:` rather than nominating it.
 
-**5.1–5.3 Functions and calls.** Record: only `handle_tx_event()`,
-called from the transfer-event handler in IRQ context. The relevant
-callees are `xhci_dequeue_td` → `xhci_td_cleanup` →
-`xhci_giveback_urb_in_irq`.
+## Phase 5: Code paths
 
-**5.4 Reachability.** Record: any isoc device (USB audio, UVC webcam) on
-an xHCI 1.0 controller whose queued TDs are all missed, for example
-under system latency. It is not something an unprivileged user can
-trigger on purpose.
+**Step 5.1:** Functions touched: `tb_drom_parse_entries`,
+`tb_drom_parse_entry_generic`, `tb_drom_parse_entry_port`.
 
-**5.5 Similar patterns.** Record: none relevant.
+**Step 5.2:** `tb_drom_parse_entries()` is called from
+`tb_drom_parse_v1()` and `usb4_drom_parse()`, both from
+`tb_drom_parse()`, from `tb_drom_host_read()` / `tb_drom_device_read()`,
+from `tb_drom_read()`. `tb_drom_read()` runs in `tb_switch_add()` during
+domain setup and device scan (`tb_scan_port()` in `tb.c`, and the ICM
+equivalents). That is device discovery, before the switch is registered
+with the driver core. A CRC32 mismatch only logs and continues
+(`tb_drom_parse_v1()` / `usb4_drom_parse()`), so a bad checksum does not
+stop the walk.
+
+**Step 5.3:** The name path calls `kstrndup()` → `strnlen()`. Names are
+later emitted by `vendor_name_show()` and `device_name_show()`.
+
+**Step 5.4:** A connected Thunderbolt or USB4 router supplies the DROM
+(bit-bang EEPROM or USB4 DROM read). Enumeration calls the parser
+without a separate userspace request. `DEVICE_ATTR_RO` is mode `0444`
+(`include/linux/device.h`), so a copied name is world-readable. An
+unprivileged process cannot inject the DROM by a normal syscall; a
+device on the bus can.
+
+**Step 5.5:** The same file already bounds `header->index` and, after
+`d6764992f17b2`, `dual_link_port_nr`, before indexing `sw->ports[]`. The
+generic index-9 product descriptor is still copied without a full-
+structure length check. That was patch 2/2, which was reverted upstream,
+and this commit does not change it.
 
 ## Phase 6: This tree
 
-**6.1 Code present?** Record: the tree is v7.3.6. The "Skipped one TD"
-code at lines 2866–2876 matches the pre-image exactly. The bug has been
-here since v6.15.
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `tb_drom_parse_entries()` still has
+the pre-patch check (`pos + 1 == drom_size || pos + entry->len >
+drom_size || !entry->len`). The bug is in this tree. The length check
+dates from 2014; the underflowing name copy from 2017.
 
-**6.2 Backport difficulty.** Record: clean apply.
+**Step 6.2:** The hunk context matches this file, including the `const`
+edits against the current non-const signatures. Expected apply result:
+clean.
 
-**6.3 Related fixes present?** Record: 3d9eeb336131b (patch 1) and
-e95ace4abebd5 (the bounce buffer fix from the same pull) are present.
-Nothing else addresses this.
+**Step 6.3:** `git log --grep="Require complete DROM" --
+drivers/thunderbolt/eeprom.c` is empty. The dual-link bounds fix is a
+different check and is already present. Nothing else in this file
+rejects `len < 2`.
 
 ## Phase 7: Subsystem
 
-**7.1 Criticality.** Record: USB host (xHCI), important; it drives the
-USB ports on nearly every x86 machine.
+**Step 7.1:** Thunderbolt driver (`drivers/thunderbolt/`). Important: it
+enumerates routers and publishes their identity, on a bus that accepts
+external devices. Not core mm/vfs, and not a staging driver.
 
-**7.2 Activity.** Record: active, with ongoing TD-skip rework.
+**Step 7.2:** The file is still actively maintained (bounds fix in July
+2026, USB4 DROM work earlier). The weak check itself has been stable
+since v3.17-era code.
 
 ## Phase 8: Impact and risk
 
-**8.1 Who is affected.** Record: users of xHCI 1.0 controllers with isoc
-devices.
+**Step 8.1:** Users with a Thunderbolt or USB4 host, when a router DROM
+is parsed (host router at setup, device router on connect). Config-
+specific to `CONFIG_USB4` / the thunderbolt driver.
 
-**8.2 Trigger.** Record: every queued isoc TD is missed, then an xrun
-event arrives with the skip flag still set. That is uncommon but
-realistic under load.
+**Step 8.2:** Trigger is a DROM entry with `len == 1`, type generic, and
+index 1 or 2, while at least two bytes remain in the buffer. A device
+can present that image; checksum failure does not skip parsing. Ordinary
+spec-compliant entries use a length that includes the two-byte header
+and never hit the new rejection. Not a timing race.
 
-**8.3 Severity.** Record: MEDIUM-HIGH. An audio or video stream stops
-for good, and only closing and reopening the device recovers it.
+**Step 8.3:** `strnlen()` with a `SIZE_MAX` cap reads past the DROM
+allocation until a NUL. That is an out-of-bounds read. If a NUL exists
+in the following heap, the bytes are stored in `vendor_name` or
+`device_name` and exposed through mode-0444 sysfs. If the read leaves
+mapped memory, the scan path faults. Severity: HIGH.
 
-**8.4 Benefit vs. risk.** Record: medium benefit, low risk. The change
-is small, the path is narrow, and it is a strict superset of the old
-giveback.
+**Step 8.4:** Benefit is stopping that over-read on device enumeration.
+Risk is low: the added conditions are a few lines, maintainer-tested on
+real hardware, and a rejected entry takes the existing `-EIO` path.
+`tb_switch_add()` already warns and continues if `tb_drom_read()` fails,
+which is the same outcome as today’s overrun return. Benefit outweighs
+risk.
 
 ## Phase 9: Synthesis
 
-**9.1 Evidence.**
-- **For:** a real liveness bug that the author identifies as a bug fix;
-  small and self-contained; clean apply; the policy it fixes is in this
-  tree; sound safety argument; no follow-up fixes in mainline.
-- **Against:** the maintainer called it "non-urgent" and sent it to
-  -next without a stable tag; no user report; the TD-skip logic has had
-  regressions before.
+**For:** Verified `len == 1` underflow to `SIZE_MAX` and an unbounded
+`strnlen` into a world-readable sysfs string; reachable from router
+enumeration of device-supplied DROM; CRC mismatch does not block
+parsing; same threat class as the DROM OOB fix already in this tree;
+small; no new ABI; maintainer kept it after a hardware test and it
+shipped toward 7.4; the buggy code is in 7.3.6 and the patch matches it.
 
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (sound reasoning, author-tested
-   series, in mainline since 7.4-rc1).
-2. Fixes a real bug: PASS.
-3. Important issue: PASS (a device-level hang of isoc streams).
-4. Small and contained: PASS (32 lines, one function).
+**Against:** No fuzzer or user report. The maintainer called it an
+improvement and removed `Fixes:`. The one-byte tail does not actually
+dereference `entry->len`, because `||` short-circuits. `pos + len`
+cannot wrap given a 12-bit `data_len` and a `u8` length. The author did
+not test a crafted DROM. Patch 2 of the same series was reverted after
+breaking hardware; this commit does not contain that check.
+
+**Unresolved:** No public crash report confirming a field oops. `b4 dig`
+was not possible without a local commit object. Lore was retrieved
+through mirrors after lore.kernel.org returned 403.
+
+Stable-rule checklist:
+1. Obviously correct and tested: PASS. The length check is direct; the
+   maintainer ran it on hardware. Malformed-DROM testing was static
+   only.
+2. Fixes a real bug that affects users: PASS. A one-byte generic string
+   entry over-reads on enumeration.
+3. Important: PASS. Out-of-bounds read, heap disclosure or fault, from
+   device-supplied firmware data. Severity HIGH.
+4. Small and contained: PASS. One function’s bounds check, plus `const`.
 5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+6. Applies to this tree: PASS. Pre-image matches 7.3.6.
 
-**9.3 Exception category.** Record: none.
+Exception category: none. This is a parser bounds fix, not a device ID,
+quirk, DT, build, or documentation change.
 
-**9.4 Decision.** Record: YES. The fix closes a permanent isoc stall
-that the one-TD policy from v6.15 left open, at low risk.
+The commit should be backported to this 7.3.6 tree. It closes a real
+DROM over-read that is still present, it is small, and the part of the
+series that broke hardware is not in this patch.
 
-## Verification
-
-- [Phase 1] Read commit 535faefca4029 in `origin/master` (v7.4-rc5).
-  Tags as listed above.
-- [Phase 2] Read `xhci_td_cleanup`. Giveback happens only when
-  `num_tds_done == num_tds`. Confirmed `HCD_BH` in `xhci.c:5610`.
-- [Phase 3] `git blame`: the one-TD code is from fe1ccba52a8d9 (v6.15),
-  and I read that commit. Confirmed patch 1 (3d9eeb336131b) is in HEAD.
-  `git apply --check` is clean.
-- [Phase 3] Sibling tags: only the bounce-buffer and sideband patches
-  have Cc: stable.
-- [Phase 4] `b4 dig -a` and `lei` fetched the v1 thread (15 messages)
-  and the v2 thread (26 messages). Read the cover letters, Mathias's
-  replies and the Sashiko verdict.
-- [Phase 4] A lore subject search found no stable discussion. Mainline
-  `--grep` for the SHA found no follow-up fixes.
-- [Phase 6] `git describe` reports v7.3.6. The local pre-image matches
-  the diff.
-- UNVERIFIED: no compile test was done. The patch applies to byte-
-  identical context and uses only existing identifiers.
-- UNVERIFIED: no real-world user report of the stall was found. The
-  impact is based on the author's analysis and the code mechanism above.
+Verification:
+- [Phase 1] Commit text parsed: no stable/Fixes/Reported-by in the
+  applied message; Assisted-by Codex; SOB from author and Mika
+  Westerberg
+- [Phase 2] Local `tb_drom_parse_entries()` still uses `pos + 1 ==
+  drom_size || pos + entry->len > drom_size || !entry->len`; header
+  struct is packed and `len` is `u8`
+- [Phase 2] `kstrndup()` in `mm/util.c` calls `strnlen(s, max)`; name
+  entries subtract `sizeof(*header)` from `header->len`
+- [Phase 2] Compiled a packed-header model: `sizeof == 2`, `len == 1`
+  yields `SIZE_MAX`; one-byte tail matches the old reject clause; `len
+  == 1` with two bytes left is accepted
+- [Phase 3] `git blame`: weak check from `cd22e73bdf5e` (2014), name
+  copy from `72ee33907b629` (2017); both `git merge-base --is-ancestor`
+  HEAD
+- [Phase 3] `git log --oneline -20` and `--grep="Require complete DROM"`
+  on `drivers/thunderbolt/eeprom.c`: fix absent; `d6764992f17b2` is a
+  different, already-applied DROM bounds fix with `Cc: stable`
+- [Phase 3] `4796efdd16a80` message confirms USB4 DROM CRC mismatch
+  warns and continues parsing
+- [Phase 4] Lore/patchew: v3 1/2 is this change; maintainer applied it,
+  dropped `Fixes:`, kept it after hardware testing, and reverted only
+  patch 2; listed in the 7.4-rc1 USB/Thunderbolt pull
+- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
+  lore.kernel.org fetch returned 403; thread content came from the
+  search index and patchew
+- [Phase 5] Call chain: `tb_scan_port` / domain init → `tb_switch_add` →
+  `tb_drom_read` → `tb_drom_parse_entries`; names shown from `switch.c`
+  `vendor_name_show` / `device_name_show`
+- [Phase 5] `__DEVICE_ATTR_RO` is mode `0444`
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; buggy
+  lines present; patch context matches
+- [Phase 7] MAINTAINERS Thunderbolt driver: Mika Westerberg, Andreas
+  Noever, Yehezkel Bernat, linux-usb
+- [Phase 8] Failure mode: `strnlen` past the DROM allocation on router
+  scan; HIGH
+- UNVERIFIED: no field crash report; malformed DROM was not executed on
+  this machine
 
 **YES**
 
- drivers/usb/host/xhci-ring.c | 32 +++++++++++++++++++-------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ drivers/thunderbolt/eeprom.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index af2190d671a17..43afaf0eaef9c 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2689,6 +2689,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	unsigned int slot_id;
- 	int ep_index;
- 	struct xhci_td *td = NULL;
-+	struct urb *missed_urb = NULL;
- 	dma_addr_t ep_trb_dma;
- 	union xhci_trb *ep_trb;
- 	int status = -EINPROGRESS;
-@@ -2909,26 +2910,31 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 					return 0;
+diff --git a/drivers/thunderbolt/eeprom.c b/drivers/thunderbolt/eeprom.c
+index 2a13fa6888ba1..2acfe83928b6d 100644
+--- a/drivers/thunderbolt/eeprom.c
++++ b/drivers/thunderbolt/eeprom.c
+@@ -324,7 +324,7 @@ int tb_drom_read_uid_only(struct tb_switch *sw, u64 *uid)
+ }
  
- 				/*
--				 * TD was missed, skip it. Core already initialized frame->status
--				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 * If skip flag is still set at xrun, we are on xHCI 1.0 and our TRB
-+				 * pointer is zero again. All missed TDs can be given back, but we
-+				 * don't know which were missed and which were queued after the xrun
-+				 * occurred. We can safely give back the first pending URB.
- 				 */
--				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+				if (ring_xrun_event) {
-+					if (!missed_urb)
-+						missed_urb = td->urb;
+ static int tb_drom_parse_entry_generic(struct tb_switch *sw,
+-		struct tb_drom_entry_header *header)
++		const struct tb_drom_entry_header *header)
+ {
+ 	const struct tb_drom_entry_generic *entry =
+ 		(const struct tb_drom_entry_generic *)header;
+@@ -360,7 +360,7 @@ static int tb_drom_parse_entry_generic(struct tb_switch *sw,
+ }
  
--				if (!list_empty(&ep_ring->td_list)) {
--					if (ring_xrun_event) {
--						/*
--						 * If we are here, we are on xHCI 1.0 host with no
--						 * idea how many TDs were missed or where the xrun
--						 * occurred. New TDs may have been added after the
--						 * xrun, so skip only one TD to be safe.
--						 */
--						xhci_dbg(xhci, "Skipped one TD for slot %u ep %u",
-+					if (td->urb != missed_urb) {
-+						xhci_dbg(xhci, "Skipped one URB for slot %u ep %u",
- 								slot_id, ep_index);
- 						return 0;
- 					}
--					continue;
- 				}
+ static int tb_drom_parse_entry_port(struct tb_switch *sw,
+-				    struct tb_drom_entry_header *header)
++				    const struct tb_drom_entry_header *header)
+ {
+ 	struct tb_port *port;
+ 	int res;
+@@ -386,11 +386,13 @@ static int tb_drom_parse_entry_port(struct tb_switch *sw,
+ 	type &= 0xffffff;
  
-+				/*
-+				 * TD was missed, skip it. Core already initialized frame->status
-+				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 */
-+				xhci_dequeue_td(xhci, td, ep_ring, 0);
+ 	if (type == TB_TYPE_PORT) {
+-		struct tb_drom_entry_port *entry = (void *) header;
++		const struct tb_drom_entry_port *entry =
++			(const struct tb_drom_entry_port *)header;
 +
-+				if (!list_empty(&ep_ring->td_list))
-+					continue;
+ 		if (header->len != sizeof(*entry)) {
+ 			tb_sw_warn(sw,
+ 				"port entry has size %#x (expected %#zx)\n",
+-				header->len, sizeof(struct tb_drom_entry_port));
++				header->len, sizeof(*entry));
+ 			return -EIO;
+ 		}
+ 		port->link_nr = entry->link_nr;
+@@ -421,9 +423,16 @@ static int tb_drom_parse_entries(struct tb_switch *sw, size_t header_size)
+ 	int res;
+ 
+ 	while (pos < drom_size) {
+-		struct tb_drom_entry_header *entry = (void *) (sw->drom + pos);
+-		if (pos + 1 == drom_size || pos + entry->len > drom_size
+-				|| !entry->len) {
++		const struct tb_drom_entry_header *entry;
 +
- 				xhci_dbg(xhci, "All TDs skipped for slot %u ep %u. Clear skip flag.\n",
- 					 slot_id, ep_index);
- 				ep->skip = false;
++		if (drom_size - pos < sizeof(*entry)) {
++			tb_sw_warn(sw, "DROM buffer overrun\n");
++			return -EIO;
++		}
++
++		entry = (const struct tb_drom_entry_header *)(sw->drom + pos);
++		if (entry->len < sizeof(*entry) ||
++		    entry->len > drom_size - pos) {
+ 			tb_sw_warn(sw, "DROM buffer overrun\n");
+ 			return -EIO;
+ 		}
 -- 
 2.53.0
 
