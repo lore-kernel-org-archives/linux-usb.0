@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859051;
-	b=Cs+YUD2W3EpI29I3sEY3lN7eflXmv3OZM2yYu/I5vj2M8s9HkLy6xrwJykv3bSnZrxBF
-	 vGrApQhhEeVY9SJ1d5Cpr06QFZQgJJLaL0b1dl4QQ8NNr9jucOUVZz4js0CFIgCte/vvw
-	 9usvrIymbOYHf6+opZhtQoX5+fIqneoJ1fmWLWvwIiVY+q4bG01izfsztcRwZKPPk9a5K
-	 n0NZlej7jJ15m7p8M75L4S0bHBcTH4tsUo33RLsGsXPiuvMD7cfOjofeS6JnrTAE/HIkX
-	 F5A5Zl4scPMbrnRbd+5CxGFOqMCcC8nMbmSTlt9pU4NAc0/ZUfDpNqcO4/7UMEjrQXg==
+	t=1797859108;
+	b=Jh8X4WxyWIm2XzteeTAishlVTTmG4xGbn56oOvWH655UzZtJw4K585NkxHwJEY8k/5gH
+	 0fOx2QhTzgANyRzDTW8LONqLY5MJWprganAQOcyZiEeYAr/uoTwCLhlTIrRIdV62cbpZn
+	 1it8ic58xt6Xcgq3UlIr5CvVV1GyOhA4bf7jMKxfLg0bn2bSLvt3JkjNuhcxeZIILnLn9
+	 rOglqWm2FpYixwMxAS9arUPM4ZMdGND7oG+cDmHFoX8Z1ZvdS38d4vs8TSJ7qxFLQoG2u
+	 C+UG7pXI6eYhRrwsTs/eKBrWcqw8zRnVMuJ1tbSUNGtagravoQYbSImikS0t4bXB2DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859051;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=eAtPjup6ODKVsYCh87SBwuTs6BNdZo6yIWUk2G/z8Uk=;
-	b=kdG3uUcPYF3chnOb/5VH7XVQN0G9I4hdhy7fxgz53V9IXVnkYly8cSnC1EnurVc3jYNF
-	 LBgI6eWhXZVwk56PK7tcttBdfbwE84F4+wGkJPI5tq+2JAoq+hKk1cqGa5so6kJkshUKT
-	 EVJO3NUnpyFk6wTCbAKdUBXrygzNJOm8HQW6LGxCyiCfog4y3LRFWcCWJIcR09KvSvavE
-	 ofO8MjkhRfqo2jgKJ9eZR+H3QGhJXr/+vxp1osb4qPb9pNCsB7ycW0WOo8L/lkQ3IyuY3
-	 c8PKr+fXtB+zj3Ep2IFE+DLNAB6IheceKydiwyhH2x1rCpbJDCE1X37OZQJwC4uXl3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=lb623TuepE/rKwKcGO3SUQbjs2A4E2m/oxwbG+xUGZM=;
+	b=JZQcDNAVKbOZRfD6IDV4Bazl+yyDv+1UoFfJGEXSu9G2/kDNDi2kA6Rmv1ZEpUbKD9Fn
+	 n588CHsOctzVnQ7gnHo+UZh0gg+0Depvl/n/3JH7gk9rmXwQ3eNGJ1CzUw39F98pimOb/
+	 qWIqwBi4MVNlKDohm7P3GW3BVHb6dr+tgUD/jcg5MUyxh97g3mPl+cp6I7GaAEBgIlVeD
+	 iXWcmxp+zZsuGh1CrtkZ7Xob8PjnN0CfvTCSCiwCTk3a38D7Y4NLjePx+IjG0NMjavrnh
+	 QFJYms9KyWvxBS/VYbkGBvh4v3hHUajT70YLnaupDiNw/FTxCEfrr0nFOd07xOejvmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBKHKaun;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+9xEj7H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A307D606A31A;
-	Mon, 21 Dec 2026 13:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A307D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C07606A333
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 13:18:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBKHKaun
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797859051; x=1829395051;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=msgR55AZZFWBqrbGRjZjdvDXksKWGLxI/olxlqdzDp8=;
-  b=SBKHKaunas69Qvvh2pAVDeqdENyvEZ/zSPxu1im1MljlGW95Uzxptbw3
-   RLArupSYBUL/h2YtlmgIeb+EstMynCCbrPvTG/KaMheuDxgpCLevclVoq
-   k2FVqzTTCkrNi+isUj0Q/Xo+VZu6JAJcFagE7hsaIi1W957FAbqGScDXW
-   tjoy3nlttOKlwC9FYB+e/4vUQ1AanNmc7YDkKqp95aWg7DmJt99CYXjI6
-   dos4giCN8zRsh4By99ruiCrMggOBnAVpEDoaXF92PEhP5MwEbw9P8gy3F
-   iN0+kR4AI3qXwlOu77P9aV0RVXqEHPE9oeKir68tWoxe4bi52xoiqvvsL
-   g==;
-X-CSE-ConnectionGUID: 82FHjZgERba1LDhXY+H71w==
-X-CSE-MsgGUID: SZICBRBXTn+63YYyoWrdIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="958363"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="958363"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:17:30 -0800
-X-CSE-ConnectionGUID: Z1qU9W+sSOOleAI/35qWiQ==
-X-CSE-MsgGUID: 4Jgeu9dXQSKqk0g42gdqdw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18811431"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 21 Dec 2026 05:17:28 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 07DB799; Mon, 21 Dec 2026 14:17:27 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:17:27 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Mingxuan Guo <gmx472@qq.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [RFC PATCH] usb: typec: ucsi: Reconcile partner state with
- CONNECTED
-Message-ID: <aykm57Xg35gnhf2z@black.igk.intel.com>
-References: <tencent_B99B5439BBCD2BA5DC4A3D23FDB420D09C07@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+9xEj7H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7290D1F000DB;
+	Mon, 21 Dec 2026 13:18:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859108;
+	bh=lb623TuepE/rKwKcGO3SUQbjs2A4E2m/oxwbG+xUGZM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F+9xEj7HqUKgcccHbeXjym60pcyPsaIwlF+zEPsek21YK6WaU7mPXTN9aF2ookTOi
+	 xX4sa1x/+B2udTCPqdutrCP87xKkYJCHGxPhjnBwW7NQMXRAFLolZxTLKFiBsb0/XI
+	 mHESJE0IqOjQfEkf5oY5fss4GJ2hfgJEeK9prP+xkG9ZwzZRFlDGrI52P0lzr+FUcp
+	 G3aPeNsOMsELpdymULVJCvKRzi1eW4TqYoQsREFvqnOKYUlHnkI+CoT3sN+NgtrnUH
+	 m3bUEe95SlpXMKcKp2mhPCt8Hxs8fCrncCYXFrBRYQh0dpMEcYFCVB30YGh7CNLOaL
+	 V+UgHktzG4GUw==
+Date: Mon, 21 Dec 2026 15:18:24 +0200
+From: "westeri@kernel.org" <westeri@kernel.org>
+To: "Hu, Yuran (CW)" <yuran.hu@hp.com>
+Cc: "andreas.noever@gmail.com" <andreas.noever@gmail.com>,
+	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"chunfeng.yun@mediatek.com" <chunfeng.yun@mediatek.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"Gagniuc, Alexandru" <alexandru.gagniuc@hp.com>,
+	"Yu, Zhiwei (Thin Client Linux)" <zhiwei.yu@hp.com>
+Subject: Re: [PATCH] thunderbolt: Allow link retraining on system resume
+Message-ID: <20261221131824.GA11385@qnap.lan>
+References: <MW4PR84MB13699F59DA73CE3786AC2162EF5D2@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
+ <20261218130623.GA13546@qnap.lan>
+ <MW4PR84MB1369EF0EA3CEE406AF8BB3A5EF592@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -81,72 +64,104 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_B99B5439BBCD2BA5DC4A3D23FDB420D09C07@qq.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <MW4PR84MB1369EF0EA3CEE406AF8BB3A5EF592@MW4PR84MB1369.NAMPRD84.PROD.OUTLOOK.COM>
 
-On Wed, Dec 16, 2026 at 11:36:56PM +0800, Mingxuan Guo wrote:
-> After resume, a Xiaomi Pad 6 Pro (SM8475) was charging but
-> /sys/class/typec/port0-partner was missing.
-> GET_CONNECTOR_STATUS reported CONNECTED with a change mask of
-> 0x0a44. CONNECT_CHANGE (bit 14) was clear.
-> 
-> Without that bit, ucsi_handle_connector_change() skips partner
-> registration. The delayed connection check cannot recover this
-> case either because ucsi_partner_task() skips ports with no partner.
-> 
-> Run the existing connect or disconnect path when CONNECTED disagrees
-> with the presence of con->partner. Keep handling explicit connection
-> changes even when the two already agree.
-> 
-> Signed-off-by: Mingxuan Guo <gmx472@qq.com>
-> ---
-> I plugged in the charger during a suspend/resume cycle on a
-> 7.4-rc7-based kernel using ucsi_glink. In our downstream tree,
-> connector work runs on a freezable workqueue. The trace shows
-> the worker reading port status after resume.
-> 
->     GET_CONNECTOR_STATUS -> OK (err=0)
->     port0 status: change=0a44, opmode=3, connected=1, sourcing=0
-> 
-> I replayed 16 combinations of partner presence, CONNECTED and change
-> mask against the 7.4-rc7 worker with mocked dependencies. With just
-> this patch, state mismatches fell from four to zero. I haven't
-> retested physical cable insertion or removal with this patch alone.
-> 
-> One consequence showed up when I made partner registration fail.
-> An unrelated status notification triggered another attempt. Is
-> that retry desirable, or should we distinguish a missed attach
-> from a failed registration?
+Hi,
 
-My guess is that your glue driver does not call ucsi_resume() in this
-case. Pleas correct me if I'm wrong.
-
-Thanks,
-
->  drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+On Mon, Dec 21, 2026 at 10:20:23AM +0000, Hu, Yuran (CW) wrote:
+> Hi,
 > 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index c605501..a9e8715 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -1492,7 +1492,13 @@ static void ucsi_handle_connector_change(struct work_struct *work)
->  			complete(&con->complete);
->  	}
->  
-> -	if (change & UCSI_CONSTAT_CONNECT_CHANGE) {
-> +	/*
-> +	 * The PPM may report a connected port without setting
-> +	 * CONNECT_CHANGE. Reconcile the partner state with the
-> +	 * current connection status in that case.
-> +	 */
-> +	if ((change & UCSI_CONSTAT_CONNECT_CHANGE) ||
-> +	    !!con->partner != UCSI_CONSTAT(con, CONNECTED)) {
->  		typec_set_pwr_role(con->port, role);
->  		ucsi_port_psy_changed(con);
->  		ucsi_partner_change(con);
+> > Did you use the same cables or you varied them?
 > 
+> The cable is captive on both dock models, so I could not replace it
+> independently. What I varied was the host and the dock model: the issue
+> reproduced on three AMD hosts spanning two SoC generations, and with two
+> HP Thunderbolt 4 G6 dock models, each with its own captive cable. I did
+> not test a separate passive cable, so I cannot rule out a cable-quality
+> or PD/retimer problem.
 
--- 
-heikki
+Do you have chance to try Intel host as well?
+
+> > Does the same happen if you put the domain into D3cold runtime (aka
+> > runtime suspend) and then plug in the device?
+> 
+> I tested this once on an HP EliteBook 6 G2a with an HP Thunderbolt 4
+> 100W G6 dock (NVM 45.83), using the unpatched stock Ubuntu
+> 7.0.0-48-generic kernel.
+> 
+> After unplugging the dock, both USB4 controllers runtime-suspended into
+> D3cold. When I plugged the dock back into the same port, the link came up
+> on the first hotplug scan, about 0.77 seconds after the controller
+> resumed. There was no UNPLUGGED/CONNECTING retrain sequence. The dock and
+> both 0x1da0:0x8835 retimers enumerated normally.
+> 
+> I then ran an s2idle cycle immediately after that enumeration. It failed
+> the same way as before: one UNPLUGGED sample, nine CONNECTING samples,
+> "lost during suspend, disconnecting" after about 1.04 seconds, and
+> link-up about 4.1 seconds after resume. That was one run on one
+> host/dock combination.
+
+Hm, okay that's essentially the same flow from USB4 perspective.
+
+> > Can you share full dmesg with the issue reproduced so that you have
+> > "thunderbolt.dyndbg=+p" in the kernel command line?
+> 
+> I don't have a way to publish the full log at the moment, so I'm
+> including the relevant lines. I enabled thunderbolt dynamic debug by
+> reloading the module with "modprobe thunderbolt dyndbg=+p" and
+> re-enumerating the dock, not on the kernel command line. The kernel is
+> the unpatched Ubuntu 7.0.0-48-generic.
+
+That's fine.
+
+> First s2idle resume after enumeration (timestamps in seconds; seven
+> identical "link is not up" polls omitted):
+> 
+>   [292.094282] PM: suspend entry (s2idle)
+>   [338.153681] 0:2: is unplugged (state: 7), retrying...
+>   [338.261141] 0:2: is connected, link is not up (state: 1), retrying...
+>   [339.093692] 0:2: is connected, link is not up (state: 1), retrying...
+>   [339.197495] 0:2: lost during suspend, disconnecting
+>   [342.223747] 0:2: is connected, link is up (state: 2)
+>   [343.732611] 2:3: is unplugged (state: 7)
+>   [343.732739] 2:5: is unplugged (state: 7)
+>   [343.732869] 2:7: is unplugged (state: 7)
+>   [344.487868] usb 8-1: USB disconnect, device number 8
+
+This one here (usb 8-1) looks to me that it's the USB 2.x that goes over
+the same wire, can you check? What I'm after is if the whole link stays
+down, including the USB 2.x and not just the USB4 part. They are
+separate and it's good indicator if there are electrical issues.
+
+>   [344.549393] PM: suspend exit
+> 
+> Plugging the dock back in after both controllers had runtime-suspended
+> into D3cold:
+> 
+>   [1605.006520] 0: resuming switch
+>   [1605.780768] 0:2: hotplug: scanning
+>   [1605.780891] 0:2: is connected, link is up (state: 2)
+>   [1605.822991] thunderbolt 1-2: new device found, vendor=0xf0 device=0xbaf
+>   [1606.557841] thunderbolt 1-0:2.1: new retimer found, vendor=0x1da0 device=0x8835
+>   [1607.396225] thunderbolt 1-2:1.1: new retimer found, vendor=0x1da0 device=0x8835
+> 
+> The next s2idle resume then failed the same way, with one UNPLUGGED
+> sample and nine CONNECTING samples before "lost during suspend,
+> disconnecting". I can send more of the log if that would help.
+
+I would like to see the whole dmesg (remove all the identification líke
+UUIDs if you don't want to share them). Full dmesg is important to see
+the whole picture and also what people have in their command lines. Most
+of the time I see pcie_aspm=off that pretty much disables native PCIe
+and causes all kinds of weird issues, I don't think it's the case here
+but wanted to mention.
+
+> I am not claiming a root cause. The patch only avoids treating the
+> retraining window as a lost downstream router on system resume. If you
+> think this points to retimer or PD behavior, I am happy to test more.
+
+I would rather figure out what is going on and hopefully fix it then in
+the correct place, not add workarounds that may hit us back later on.
