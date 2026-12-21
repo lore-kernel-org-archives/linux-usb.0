@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873660;
-	b=qizAGnqGIeiM4XlEGDowN38Abv5ArXNYRd4X/MsoFqIRRqlGobA28TqvrU/m4gKiUxoK
-	 S8yG4DTmRutBFTlr50vuQQ2Yt7ElOSy+GLG3LA1T2TmmxmvCY+kp2b/4tJGtz9wxHN+rX
-	 OxU7RLLl09IsiG4JO0U+K+yseR+QVEcibtb264MsZ5h4P6d9a5o50Pb/XJsWPtN4Z4mri
-	 KBtupcbSPNjpJ36dpflFerxtW4ZGSuK9eoDQ4msmM+GKmWmIQjghfP6+SWTDYOCIaiAMU
-	 bnawtG0WrDK7LIKPGH7P3j9wy1Ge2FMQdbFkH4HdTCMkNfNUR9LAIDq/ieKlJg6YwWg==
+	t=1797873801;
+	b=VpKkyEq+MZSHgbG7DGohJagObOhqaDmfNv08zCl0w5y97u+Um71R+ykBUb2JfZz9CKJn
+	 UkmXr6WLvloejKo+l0L1FBJNXOTdmCJLDqKXVhb2Pw8R8rJmfC/wbjFZ4TxmLHPa1GPUt
+	 Rg+lK6LClcfkiXGjQkvtDDy1t+ljHhtXU1yLOR/Br+CbgpeudzFWMuhVGhi+VDi29CaZF
+	 oNvH0Xw+ziBKshX8i+HHLtZFdvDk/Dc7rPyZsqPyvVsy4Xd7lD2xHxFe/Xsiz2Q6/hMJI
+	 IS0rXFFaGsOkXSlviRohJcHBmNEJjYELyPqc1dvI13JD1LMyQSKtqsVmUv/WEZRfzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873801;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
-	b=rbNIGyggZkR11EKh3dl6mbgnA58GpWvUDgDyxUz+3bzBWfsdtOQKOUuYMYZ85ufIBpHw
-	 6CgZ+daNwmRMOGafv5X0L4oxS9khrh6BnzHMF5hrSsB4NdZFL+Amzs5A/dybfsGk/W0M5
-	 /hhZUkYIrgAZyvbuUMVhB1Okl0IAhvJ//edZHIY638jpkPAFCKPkxuRVN3k5LNYPNVVfx
-	 oj3dd6Uwz+JRv8e2gXSNjjEz0wEgpXmJOjWeyG+MM6TCI0ULMY7QBwR9Gz5u23x3wA6AY
-	 +URVqwDCP2NGR5w3/txkjnDGyzyEesqzWk3giQ+PpCAD6Hm1irXAdL1P09A/4mCLeiA==
+	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
+	b=eqMT2DUZXJr99LHksj8jkIDpiL1rH6WdyF2735NtAPc5iik2vvqedkZ4BsEen0nht0Y4
+	 GpO13O9eOUs+IbUKvE6/xRPcQoVBDShtR4Q0Kh/Wm6uUO4BiqoKcHhownvqTUOV+efCiR
+	 Pn5I75l0iHMlOSCgYW3z3z7Vi4mkCPTLAWdD6ALmb9Z3aQmCuTuuUNXZYZOR/W8ptiqZs
+	 wicSuCDlg7VKgI3BancmL3QBfKW2t7877sBzRO/oKZJ/iNAksk9hxY8rkaV8y2iwe9Sa5
+	 ezncwkZYYlMQKu4UL4YR8PhekvIOg6SqTZs9Er85sEHIfnp50bFiLcr/iwGlai8zRUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C6607C882;
-	Mon, 21 Dec 2026 17:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8839B606CB69;
+	Mon, 21 Dec 2026 17:23:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96FE1F000DE;
-	Mon, 21 Dec 2026 17:20:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7869B1F000DC;
+	Mon, 21 Dec 2026 17:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873660;
-	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
+	s=k20260515; t=1797873801;
+	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WLOppPGIcZlVLnKru2elpk3wwPcPMrtjQS0PNSf6R42+kVORofLykmjYfcS23rVck
-	 Bo8CF/W1KQVMhSi1V4lfJjS5oSw7T89IGcYNSbt2cSh5Zw9tukQuX3Lgs5X/Fg3df5
-	 0lZS1Rdvvbo2+1tJVpss0HgzUptiMZKIHvRQBROvs43di5vbWa5nHJzEBzadiDUn6D
-	 BI/L/tUb+MSaPvqO03B9Dv7G4/33p06YFpy1Xk2nNxYC9hMXTJQjHJ1uSjEEShne/f
-	 mKylRs8aufmyDn49Biqc6H1VoldD3LI8rOQjCeVBM2GOpOoNMNiuzFpNuTiZdgxHrM
-	 STxaViQYNjeBw==
+	b=P2u9wVgA5ybvXm5aboTXu84dcw3ro/2KzIdI1Q3FhW4/d7u7BobAZQE6/EHnlfqiI
+	 82qMeiilmysq2S+YrIQ5QAqPrPJw+Ype7hXazWuHGLDUPHDAx2BeYS7OToc8n5BISU
+	 k229K6MqRkL0r/sr70NlJtP79tTmW53trPLS8pSBH2X5GxGyXbX6qwdCOLtnKlNtga
+	 9+MBw1+lSr+RtJoXCdC/dsQLoMyQdmYs7W69ARG7lMLoWRiD6Tgy2rYMOMXzMcYOVQ
+	 YAnqTSC8BoaHBDv3PcVmLigDeXH+DMiDO5K9fVjg3p4GRs2cTmbK8CxIMy7YIONn84
+	 K1vctldPoYe6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Minseo Kim <neck3922@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] thunderbolt: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:52:47 -0500
-Message-ID: <20261221171316.1184659-252-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] USB: gadgetfs: Fix races and locking in asynchronous I/O
+Date: Mon, 21 Dec 2026 11:54:04 -0500
+Message-ID: <20261221171316.1184659-329-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,327 +70,595 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Alan Stern <stern@rowland.harvard.edu>
 
-[ Upstream commit 37a78048d6161e13f61ab773dcbd6e7ba965e978 ]
+[ Upstream commit 4ea75eeaf4e55ef0447037f552abbaba4af06144 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+It has been known for a long time that the asynchronous I/O handling
+in the gadgetfs driver is subject to multiple races and locking
+issues.  Even the very first version of AIO support -- see:
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/drivers/usb/gadget/inode.c?id=75787d943ab3770270c6c3f6e154ab8e59f693ef
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Link: https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki
+-- had weird locking in ep_aio_cancel(), a tacit acknowledgment that
+it wasn't being done correctly.  (I vaguely recall some discussion
+about this on the linux-usb-devel mailing list, eventually concluding
+that the problem was too hard to solve then.  See for example these
+threads:
+
+	https://marc.info/?l=linux-usb-devel&m=118530826204776&w=2
+	https://marc.info/?l=linux-usb-devel&m=119129049420190&w=2
+
+Note: usbfs2 was an attempt to update the usbfs API.  It never went
+anywhere.)
+
+Regardless, it's well past time to fix all these issues.  Minseo Kim
+has done very thorough testing, and all the races he was able to find
+are fixed by this patch.  So are the lockdep violations.
+
+The key is keeping explicit track of the various stages of
+asynchronous URB submission/completion as well as of AIO cancellation,
+because bad interactions between those two are responsible for the
+races.  Doing this required adding a new spinlock to serialize access
+to the new state variables, as well as making local copies of values
+belonging to a private data structure that could be deallocated at
+unexpected times.
+
+Fixing the lockdep problems required moving the usb_unlink_urb()
+operation to a separate worker thread (see the comment added to
+ep_aio_cancel()).  Aside from that, the overall structure of the code
+was not changed very much, although there is quite a lot of churn in
+several of the AIO-handling subroutines.
+
+Reported-by: Minseo Kim <neck3922@gmail.com>
+Closes: https://lore.kernel.org/CAFmvuTWc880R=mw7=kixfx3Yb8u9thLHPA7D=rm6a8p9dYBBDA@mail.gmail.com/
+Tested-by: Minseo Kim <neck3922@gmail.com>
+Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/c06cb937-6872-401a-8c94-1944f2838007@rowland.harvard.edu
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `37a78048d616` to the checked-out **Linux v7.3.6** tree. Its
-Thunderbolt probe uses a physical device after dropping the lock that
-protects the lookup, without holding a device reference. The replacement
-helper already exists in this tree and takes the reference under that
-lock. The patch applies unchanged, the patched driver builds, and all
-ten mocked callback tests passed.
+# USB: gadgetfs: Fix races and locking in asynchronous I/O — backport
+review for v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport to this tree (v7.3.6).** The commit fixes a
+reproducible KASAN null-pointer dereference and use-after-free in
+`ep_aio_cancel()`, reachable through the `io_cancel()` syscall, plus a
+self-deadlock in the same cancel path. The buggy code dates from before
+git history (2005) and is present here. The patch applies cleanly to
+this tree. Upstream it is 4ea75eeaf4e55, in mainline since v7.4-rc1,
+with nothing in mainline marked as fixing it.
 
-- **1.1 Record:** Subsystem `thunderbolt`. Action verb `Switch`. The
-  stated intent is to use a reference-counted ACPI physical-device
-  lookup.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rafael J.
-  Wysocki <rafael.j.wysocki@intel.com>`, `Acked-by: Mika Westerberg
-  <mika.westerberg@linux.intel.com>`, and `Link:
-  https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki`. There
-  is no reporter, tester, `Fixes:`, or stable trailer. [Original
-  submission and acknowledgment](https://patchew.org/linux/1941270.atdPh
-  lSkOF%40rafael.j.wysocki/)
-- **1.3 Record:** The author describes a potential use-after-free if
-  removal releases the physical device after lookup. The message gives
-  no affected version, observed crash, stack trace, or reproducer.
-  [Patch submission](https://patch.msgid.link/1941270.atdPhlSkOF@rafael.
-  j.wysocki)
-- **1.4 Record:** The helper migration fixes a lifetime bug. The
-  consequential change is where the reference is acquired, while the
-  device is still protected by `physical_node_lock`.
+## Phase 1: Commit message
 
-### Phase 2 — Diff and ownership
+**Step 1.1 (subject).** Subsystem is "USB: gadgetfs:"
+(`drivers/usb/gadget/legacy/inode.c`). The verb is "Fix": it fixes races
+and lockdep-reported locking problems in the AIO submit, complete and
+cancel paths.
 
-- **2.1 Record:** One function changes, `tb_acpi_add_link()` in
-  `drivers/thunderbolt/acpi.c`. The three hunks total **3 insertions and
-  2 deletions**.
-- **2.2 Record:** The first hunk initializes `dev` to `NULL`, making
-  cleanup safe when a firmware reference points to a different host and
-  lookup is skipped. The second switches to the referenced lookup. The
-  third drops the reference at `out_put`, after PCI inspection, link
-  creation, logging, and the runtime-PM put. The two earlier direct
-  returns occur before device acquisition.
-- **2.3 Record:** Both helpers select the same first physical device.
-  The old helper returns its pointer as the mutex guard expires. The
-  replacement calls `get_device()` before the guard expires. Removal
-  unlinks the physical node under that same mutex and then drops its
-  device reference. The old caller can therefore retain a pointer past
-  final release. Even its first `dev_is_pci()` check reads `dev->bus`.
-  [ACPI lookup helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:801) ·
-  [ACPI unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [PCI
-  type check](/home/sasha/linux-cve/include/linux/pci.h:1291)
-- **2.4 Record:** The reference lasts through the final use on both link
-  success and failure. A non-PCI device also gets its reference
-  returned, and `put_device(NULL)` is safe. The patch adds no lock
-  around runtime PM or device-link creation. Regression risk is low.
-  [Callback](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:14) ·
-  [Device reference operations](/home/sasha/linux-
-  cve/drivers/base/core.c:3872)
+**Step 1.2 (tags).**
+- Reported-by and Tested-by: Minseo Kim.
+- Closes: a lore link to the KASAN bug report.
+- Author: Alan Stern. Committed by Greg Kroah-Hartman.
+- Link: patch.msgid.link/c06cb937-....
+- There is no Fixes: tag and no Cc: stable, which is expected for
+  candidates under review.
 
-### Phase 3 — Git history
+**Step 1.3 (body).** The author says gadgetfs AIO has had races and
+locking problems since AIO support was first added. The fix tracks
+submit/complete state and cancel state under a new `aio_lock` spinlock.
+It takes local copies of fields whose owning struct can be freed early.
+It moves `usb_ep_dequeue()` out of the cancel callback into a work item,
+because a synchronous giveback there deadlocks on the aio context lock.
+All races the reporter found and all the lockdep violations are fixed.
 
-- **3.1 Record:** Blame attributes today’s lookup line to
-  `f20998f23a8ce`, first released in v6.12. Reading its diff and the
-  original callback traces the unreferenced lookup back to
-  `b2be2b05cf3b1`, first released in **v5.10**. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. The introduction
-  was verified from the historical diffs and release ancestry.
-- **3.3 Record:** `4d395c5e74398` fixed a NULL parent walk,
-  `953ff25fc9fb8` refactored that walk, and `f20998f23a8ce` narrowed
-  device-link creation to PCIe ports. Each retained the unreferenced
-  lookup. The candidate was submitted in a series, but the other driver
-  conversions are independent of this callback.
-- **3.4 Record:** Rafael J. Wysocki is the listed ACPI maintainer and
-  previously changed this callback in `7f7b571becf37`. Mika Westerberg,
-  who acknowledged the candidate, is a listed Thunderbolt maintainer and
-  authored the original callback. [ACPI
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:278) · [Thunderbolt
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:27224)
-- **3.5 Record:** The functional prerequisite is `72530e1f72b05`, which
-  introduced and exported `acpi_bus_get_primary_device()`. It is an
-  ancestor of local `HEAD`. The series also included `e7280ab196ba4` to
-  expose the header with ACPI disabled. This tree lacks that commit, but
-  builds Thunderbolt’s `acpi.o` only with `CONFIG_ACPI`, where the
-  declaration is already visible. The patched build confirmed that the
-  candidate stands alone here. [Driver Makefile](/home/sasha/linux-
-  cve/drivers/thunderbolt/Makefile:8) · [Header
-  inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30)
+**Step 1.4.** This is an explicit bug fix, not a disguised one.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 09/17**.
-  The saved thread contains Mika Westerberg’s acknowledgment on
-  September 22, 2026. His reply raised no objection, requested no
-  change, and made no stable nomination. [Original thread](https://patch
-  ew.org/linux/1941270.atdPhlSkOF%40rafael.j.wysocki/)
-- **4.2 Record:** `b4 dig -w` listed Thunderbolt maintainers Andreas
-  Noever, Mika Westerberg, and Yehezkel Bernat, plus `linux-acpi` and
-  LKML. Mika supplied the acknowledgment. The recipients list did not
-  include `linux-usb`.
-- **4.3 Record:** The commit link leads to the patch discussion. A
-  separate archive search found no independent Thunderbolt crash report
-  for this lifetime issue. The number of affected users is unknown.
-- **4.4 Record:** The v1 series converted callers across subsystems and
-  ended with removal of the old helper. The later five-patch v2 was a
-  partial resend and did not revise the Thunderbolt patch. The old
-  helper can remain available to other callers when this fix is
-  backported. [V1 cover letter](https://lkml.iu.edu/2609.2/14901.html) ·
-  [V2 cover letter](https://lists.openwall.net/linux-
-  kernel/2026/09/30/2499)
-- **4.5 Record:** The stable archive mirror returned no match for the
-  exact subject or the callback-plus-lock query. I found no stable-
-  specific technical objection or nomination in the material inspected.
-  [Stable archive search](https://lore-kernel.gnuweeb.org/stable/?q=s%3A
-  %22thunderbolt%3A+Switch+to+use+acpi_bus_get_primary_device%28%29%22)
+**Step 2.1 (scope).** One file, +151/−33.
+- New: the `aio_lock` spinlock, two state enums, and
+  `ep_unlink_worker()`.
+- Rewritten: `ep_aio_cancel()`, `ep_aio_complete()`, `ep_aio()`.
+- Small change in `ep_user_copy_worker()`.
 
-### Phase 5 — Call paths and reachability
+It is a single-file fix confined to the AIO path.
 
-- **5.1 Record:** `tb_acpi_add_link()` is the only modified function.
-- **5.2 Record:** `tb_acpi_add_links()` registers it as the descending
-  callback to `acpi_walk_namespace()`. Its caller is `tb_probe()`, after
-  `tb_apple_add_links()` returns false. This is driver-probe context.
-  [Namespace walk](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:91)
-  · [Probe condition](/home/sasha/linux-
-  cve/drivers/thunderbolt/tb.c:3435)
-- **5.3 Record:** The callback resolves `usb4-host-interface`, looks up
-  the physical device, checks its PCI type, and for a matching PCIe root
-  or downstream port calls `pm_runtime_get_sync()`, `device_link_add()`,
-  and `pm_runtime_put()`. The device pointer must remain valid even on
-  paths that reject it before link creation.
-- **5.4 Record:** The verified probe chain is `nhi_pci_probe()` →
-  `nhi_probe()` → `nhi_select_cm()` → `tb_probe()` →
-  `tb_acpi_add_links()` → namespace callback. On removal,
-  `pci_destroy_dev()` calls `device_del()` and later drops the PCI
-  reference. Device deletion reaches `acpi_unbind_one()`, and final PCI
-  release frees the object. The namespace walk releases its namespace
-  mutex around the callback. No direct unprivileged trigger was
-  verified. [Connection-manager selection](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:1183) · [PCI
-  teardown](/home/sasha/linux-cve/drivers/pci/remove.c:32) · [Final
-  release](/home/sasha/linux-cve/drivers/pci/probe.c:2487) · [Namespace
-  locking](/home/sasha/linux-cve/drivers/acpi/acpica/nsxfeval.c:594)
-- **5.5 Record:** This is the only old-helper call in
-  `drivers/thunderbolt`. Local ACPI scan and platform code already pair
-  the new helper with `__free(put_device)`, confirming the same
-  ownership contract. [ACPI scan](/home/sasha/linux-
-  cve/drivers/acpi/scan.c:2213) · [ACPI platform](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:148)
+**Step 2.2 (before and after).**
+- **`ep_aio_cancel()`:**
+  - Before: it read `iocb->private` and `priv->epdata` with no lock that
+    `ep_aio_complete()` also took, then called `usb_ep_dequeue()`.
+    Meanwhile `ep_aio_complete()` could free `priv` before it cleared
+    `iocb->private`, giving either a NULL dereference or a use-after-
+    free.
+  - After: it checks `priv` and its state under `aio_lock`, and runs the
+    dequeue from a work item.
+- **`ep_aio_complete()`:** it now clears `iocb->private` under
+  `aio_lock` first. It frees `req`, `epdata` and `priv` only when no
+  unlink is in flight; otherwise the unlink worker frees them.
+- **`ep_aio()`:** it calls `kiocb_set_cancel_fn()` and `usb_ep_queue()`
+  outside `dev->lock`, with `udc_usage` raised so unbind waits. It
+  handles a cancel that arrives during submission by re-issuing it.
 
-### Phase 6 — Applicability to the checkout
+**Step 2.3 (bug type).** Race causing use-after-free and NULL
+dereference, plus a deadlock caused by lock ordering. I confirmed the
+deadlock in this tree:
+1. `io_cancel()` and `free_ioctx_users()` call `->ki_cancel` while
+   holding `ctx->ctx_lock` with IRQs off (`fs/aio.c:715-723` and
+   `2263-2269`).
+2. The old cancel callback calls `usb_ep_dequeue()`. In
+   `dummy_dequeue()` that gives the request back synchronously
+   (`dummy_hcd.c:812`).
+3. The giveback calls `ep_aio_complete()`, which calls `ki_complete`,
+   which is `aio_complete_rw()`.
+4. `aio_complete_rw()` calls `aio_remove_iocb()`, which takes `ctx_lock`
+   again (`fs/aio.c:1550`). That is a self-deadlock with IRQs off.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The unreferenced lookup is present at line 40. [Local
-  call site](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:40)
-- **6.2 Record:** The local file and the candidate’s parent have the
-  identical Git blob `53546bc477a5b`. `git apply --check` passed.
-  Applying the patch to a temporary copy produced a byte-for-byte match
-  with the upstream result. A normal Kbuild build then produced the
-  combined `thunderbolt.o` with `CONFIG_USB4=m`, `CONFIG_ACPI=y`, and
-  `CONFIG_PCI=y`.
-- **6.3 Record:** File history, helper searches, and the exact preimage
-  match establish that this checkout still lacks lifetime protection at
-  this call site.
+**Step 2.4 (quality).** The state machine is careful and was exercised
+extensively by the reporter over about three months under KASAN and
+lockdep.
 
-### Phase 7 — Subsystem context
+Risk is moderate because of the size. One detail worth noting:
+`ep_aio_complete()` reads `priv->epdata` after queueing `copy_work`. The
+resulting code is identical to mainline, so this tree would get no extra
+residual risk.
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** The affected code is
-  Thunderbolt/USB4 software connection-manager probe on systems using
-  ACPI-described host links. [Driver configuration](/home/sasha/linux-
-  cve/drivers/thunderbolt/Kconfig:2)
-- **7.2 Record:** The latest 20 local Thunderbolt history entries
-  include unplug, tunnel teardown, and reference-management fixes. The
-  latest change to this particular file was `8c3ff7c5ae15c`, which moved
-  the PCI device out of `tb_nhi`.
+## Phase 3: Git history
 
-### Phase 8 — Impact and risk
+**Step 3.1 (blame).** Most of `ep_aio_cancel()` and `ep_aio_complete()`
+is from ^1da177e4c3f41 (v2.6.12-rc2, 2005). The bug is present in every
+stable tree, including this one.
 
-- **8.1 Record:** Exposure requires a kernel built with USB4 and ACPI
-  support, a probe taking the ACPI link path, and a matching firmware
-  reference. The workspace’s saved `.config` disables USB4. The
-  successful build used a separate configuration enabling it.
-- **8.2 Record:** The lifetime failure requires removal to release the
-  looked-up physical device during the callback’s unreferenced use
-  interval. Probe and teardown paths are verified in source. The
-  frequency on hardware and unprivileged reachability are unverified.
-- **8.3 Record:** **HIGH** potential severity. Dereferencing a released
-  kernel device is a use-after-free. A crash is a possible consequence.
-  The evidence establishes the ownership defect, without an observed
-  crash or demonstrated exploit.
-- **8.4 Record:** The benefit is preventing that memory-safety failure
-  on affected systems. The cost is one temporary reference on a probe
-  path. The identical preimage, existing helper, balanced cleanup, and
-  successful build make the risk-benefit balance favorable.
+**Step 3.2 (Fixes target).** None. This is a long-standing bug.
 
-### Phase 9 — Stable decision
+**Step 3.3 (related commits).** This is patch 1/3 of a series.
+- 2/3 is 6f41c4ff394f5, which adds `is_read`. It is an independent fix:
+  AIO reads through `ITER_UBUF` have `to_free == NULL` (confirmed in
+  `dup_iter()` in this tree), so their data is never copied back to
+  userspace.
+- 3/3 is dfb7052396e35, which adds a dedicated workqueue so module
+  unload waits for work items. It depends on 1/3.
+- The dummy_hcd companion b263ff9b0fc5c is already in this tree.
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  lifetime gap, an existing local prerequisite, a maintainer
-  acknowledgment, clean application, and successful build and callback
-  tests. The limits are the narrow trigger and lack of hardware
-  reproduction or incidence data.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.4 (author).** Alan Stern is the long-time USB core and gadget
+reviewer.
 
-| Criterion | Result | Evidence |
+**Step 3.5 (dependencies).** The patch applies on its own. 2/3 and 3/3
+are not required for 1/3 to be correct.
+
+## Phase 4: Mailing list
+
+**Step 4.1.**
+- `b4 dig` failed on the patch-id search ("Server returned an error").
+  Its author+subject fallback found the series (v1 1/3 at
+  patch.msgid.link/c06cb937-...).
+- `b4 dig -a` showed only v1; the applied version is v1.
+- I fetched the thread with lei: three patch messages, no replies, no
+  objections or NAKs.
+
+**Step 4.2 (reviewers).** None appear in the thread. I did not run `b4
+dig -w`. Greg applied the series.
+
+**Step 4.3 (bug report).** "[BUG] usb: gadgetfs: KASAN null-ptr-deref
+and intermittent UAF in ep_aio_cancel()", reported on v7.2-rc1, with the
+stack running from `io_cancel` into `ep_aio_cancel`. It is a 45-message
+thread with Alan, including about two months of reproduction and testing
+with each patch. Andrey Konovalov also took part.
+
+**Step 4.4.** The series context is as in Step 3.3. The final thread
+messages confirm the fixes work, with dummy_hcd plus the gadgetfs
+patches.
+
+**Step 4.5.** Grepping both mbox files for "stable" or "backport" found
+nothing; there is no stable-specific discussion.
+
+## Phase 5: Code reach
+
+**Steps 5.1–5.4 (functions and callers).**
+- `ep_aio()` is called from `ep_read_iter()` and `ep_write_iter()`
+  (lines 635 and 697) for async kiocbs submitted through `io_submit`.
+- `ep_aio_cancel()` is reached from the `io_cancel(2)` syscall, and from
+  `free_ioctx_users()` on `io_destroy` or process exit with AIO still
+  outstanding.
+- `ep_aio_complete()` runs from UDC giveback, usually in IRQ context.
+
+The bug is reachable from userspace by any process that can open
+gadgetfs endpoint files, which in practice usually means root or the
+gadget daemon.
+
+**Step 5.5.** There are no other instances of this pattern in the file.
+
+## Phase 6: This tree
+
+**Step 6.1.** The tree is v7.3.6. The pre-image code exists here
+unchanged. The only differences between 4ea75eeaf4e55^ and HEAD in this
+file are the `__GFP_NOWARN` and `get_dev` stable backports, which are
+unrelated.
+
+**Step 6.2.** `git apply --check` passes cleanly. The
+`kiocb_set_cancel_fn()` and `ki_cancel` aio API is the same as in
+mainline.
+
+**Step 6.3.** None of 4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35 is
+in HEAD, and mainline has no follow-up commit citing 4ea75eeaf4e55.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** USB gadget, legacy gadgetfs. It is peripheral but used on
+embedded and Android-style gadget setups.
+
+**Step 7.2.** Moderately active; several recent fixes in this file have
+been backported to stable.
+
+## Phase 8: Impact
+
+**Step 8.1.** Affects systems that use gadgetfs with AIO
+(`CONFIG_USB_GADGETFS`).
+
+**Step 8.2.** Triggered by AIO cancel or io_destroy racing with
+completion, or simply cancelling an in-flight AIO write. The reporter
+reproduced it repeatedly. It needs access to gadgetfs files.
+
+**Step 8.3.** Severity is HIGH to CRITICAL: NULL dereference or use-
+after-free oops, and a hard self-deadlock with IRQs off.
+
+**Step 8.4.** Benefit is high for gadgetfs users. Risk is moderate given
+the ~180 changed lines, but it is confined to the AIO path, heavily
+tested, and has been in mainline since v7.4-rc1 with no reported
+regressions.
+
+## Phase 9: Synthesis
+
+**Step 9.1 (evidence).**
+- For: a KASAN-confirmed use-after-free and NULL dereference reachable
+  from a syscall; a self-deadlock I confirmed in this tree; a 20-year-
+  old bug; the reporter's Tested-by after long testing; a maintainer-
+  level author; a clean apply; no follow-up fixes needed.
+- Against: the diff is fairly large; the hardware and config base is
+  niche.
+- Unresolved: no explicit reviewer acks are on list.
+
+**Step 9.2 (stable rules).**
+
+| # | Criterion | Result |
 |---|---|---|
-| Obviously correct and tested | PASS | Under-lock acquisition, balanced
-release, patched driver build, and ten mocked callback cases. |
-| Fixes a real bug affecting users | PASS | A reachable probe uses a
-device whose final reference can be dropped by teardown. |
-| Important issue | PASS | Potential kernel use-after-free, rated HIGH.
-|
-| Small and contained | PASS | One function, three insertions, two
-deletions. |
-| No new feature or API | PASS | Uses an existing exported helper with
-the same device-selection semantics. |
-| Applies to this tree | PASS | Exact preimage match, clean application,
-and successful v7.3.6 driver build. |
+| 1 | Obviously correct and tested | PASS: thoroughly tested by the
+reporter, matches mainline |
+| 2 | Fixes a real bug | PASS: reproduced KASAN reports |
+| 3 | Important issue | PASS: use-after-free, oops, deadlock |
+| 4 | Small and contained | PASS, borderline: one file, AIO path only |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  reference-lifetime fix.
-- **9.4 Record:** The technical evidence supports taking this commit
-  unchanged for the local tree.
+**Step 9.3.** No exception category applies.
 
-### Verification
+**Step 9.4 (decision).** Backport. Companions 6f41c4ff394f5 (AIO reads
+with a single buffer lose their data) and dfb7052396e35 (work items can
+outlive module unload) are worth taking alongside it as separate
+candidates.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by subject in path-limited history. `git show`
-verified its hash, author, message, and complete trailers. |
-| 2 | Inspected `git show --numstat --patch`, every callback exit, both
-ACPI lookup implementations, `dev_is_pci()`, and the device get/put
-implementations. Confirmed the line counts, shared lookup, under-lock
-get, and NULL-safe put. |
-| 3 | Ran line-limited `git blame`, inspected the original and
-intervening diffs, and checked release boundaries with `git merge-base
---is-ancestor`. Path-limited file and author histories and `MAINTAINERS`
-established provenance. Ancestry checks confirmed the helper in local
-`HEAD` and the no-ACPI header patch outside it. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved messages,
-both cover letters, and the mirrored patch discussion. Some direct lore
-requests returned HTTP 403 or 503. The mirror served the bug and stable
-searches. Archive findings are limited to the material retrieved. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-traced probe, namespace callback, PCI teardown, ACPI unbind, and final
-release. A nearby-code search found the two referenced-helper examples.
-|
-| 6 | Checked `HEAD`, Makefile version fields, both Git blobs, `git
-apply --check`, and the patched file against upstream. An initial object
-build inherited USB4-disabled headers. The independent Kconfig-enabled
-build compiled and linked `drivers/thunderbolt/thunderbolt.o` without
-diagnostics. `nm` confirmed the callback and both reference-operation
-symbols. The tracked driver source was untouched. |
-| 7 | Inspected the driver Kconfig, Makefile, maintainer entry, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Ran the exact patched callback against mocked kernel operations
-for missing ACPI data, property failure, host mismatch, missing device,
-non-PCI, conventional PCI, other PCIe type, root port, downstream port,
-and link failure. After correcting a test-counter naming collision, all
-ten passed with balanced references and expected link results. Hardware
-timing, actual crashes, affected-user count, and unprivileged triggering
-remain unverified. |
-| 9 | Read the local stable rules, verified upstream ancestry, and
-assessed the six criteria against the code, archive, build, and test
-results above. |
+## Verification
+- [Phase 1] Read the full upstream message with `git show
+  4ea75eeaf4e55`; tags are as listed above.
+- [Phase 2] Compared the diff with the code in this tree (`sed -n
+  430,720p`). Confirmed the deadlock chain in `fs/aio.c` (lines 715-723,
+  2263-2269, 1550) and in `dummy_hcd.c:812`.
+- [Phase 3] `git blame`: the buggy lines come from ^1da177e4c3f41
+  (2005).
+- [Phase 3] `merge-base --is-ancestor`: none of the three series patches
+  is in HEAD. 4ea75eeaf4e55 is in v7.4-rc1.
+- [Phase 3] `git log --grep` on origin/master: nothing references
+  4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35.
+- [Phase 3] dummy_hcd companion b263ff9b0fc5c is present in HEAD.
+- [Phase 4] `b4 dig -a`: v1 only, 1/3 of a 3-patch series (patch-id
+  search failed; matched by author and subject). lei fetch: series
+  thread (3 messages, no replies); report thread (45 messages, testing
+  history, no stable mention).
+- [Phase 5] Callers checked in `inode.c` and `fs/aio.c`; the cancel
+  callback is reachable from `io_cancel` and `free_ioctx_users`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean. Diffed
+  4ea75eeaf4e55^ against HEAD for this file (only unrelated hunks).
+  `kiocb_set_cancel_fn` matches mainline. `dup_iter` returns NULL for
+  UBUF, confirming the separate is_read bug.
+- UNVERIFIED: I did not compile the patched file here. The pre-image is
+  byte-identical in the touched hunks and the patch applies without
+  fuzz, so build risk is minimal.
+- UNVERIFIED: I did not run `b4 dig -w`, so the full Cc list on the
+  submission is unchecked.
 
 **YES**
 
- drivers/thunderbolt/acpi.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/legacy/inode.c | 184 ++++++++++++++++++++++++------
+ 1 file changed, 151 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/thunderbolt/acpi.c b/drivers/thunderbolt/acpi.c
-index 53546bc477a5b..be91bc6049008 100644
---- a/drivers/thunderbolt/acpi.c
-+++ b/drivers/thunderbolt/acpi.c
-@@ -17,8 +17,8 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
- 	struct acpi_device *adev = acpi_fetch_acpi_dev(handle);
- 	struct fwnode_handle *fwnode;
- 	struct tb_nhi *nhi = data;
-+	struct device *dev = NULL;
- 	struct pci_dev *pdev;
--	struct device *dev;
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index 716c873233b28..46261bf4d0a07 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -236,6 +236,8 @@ static void put_ep (struct ep_data *data)
+ static const char *CHIP;
+ static DEFINE_MUTEX(sb_mutex);		/* Serialize superblock operations */
  
- 	if (!adev)
- 		return AE_OK;
-@@ -37,7 +37,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
- 	 * USB3 ports might not even have a physical device yet if xHCI driver
- 	 * isn't bound yet.
- 	 */
--	dev = acpi_get_first_physical_node(adev);
-+	dev = acpi_bus_get_primary_device(adev);
- 	if (!dev || !dev_is_pci(dev))
- 		goto out_put;
++static DEFINE_SPINLOCK(aio_lock);	/* Protect aio cancellation info */
++
+ /*----------------------------------------------------------------------*/
  
-@@ -74,6 +74,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
+ /* NOTE:  don't use dev_printk calls before binding to the gadget
+@@ -433,40 +435,104 @@ static long ep_ioctl(struct file *fd, unsigned code, unsigned long value)
+ 
+ /* ASYNCHRONOUS ENDPOINT I/O OPERATIONS (bulk/intr/iso) */
+ 
++enum aio_req_state {
++	AIO_SUBMITTING,
++	AIO_RUNNING,
++	AIO_COMPLETED,
++	AIO_GIVEN_BACK,
++};
++
++enum aio_cancel_state {
++	AIO_NOT_CANCELLED,
++	AIO_UNLINKING,
++	AIO_UNLINK_DONE,
++};
++
+ struct kiocb_priv {
+ 	struct usb_request	*req;
+ 	struct ep_data		*epdata;
++	struct usb_ep		*ep;
+ 	struct kiocb		*iocb;
+ 	struct mm_struct	*mm;
+-	struct work_struct	work;
++	struct work_struct	copy_work;
++	struct work_struct	unlink_work;
+ 	void			*buf;
+ 	struct iov_iter		to;
+ 	const void		*to_free;
+ 	unsigned		actual;
++	enum aio_req_state	req_state;
++	enum aio_cancel_state	cancel_state;
+ };
+ 
+-static int ep_aio_cancel(struct kiocb *iocb)
++static void ep_unlink_worker(struct work_struct *work)
+ {
+-	struct kiocb_priv	*priv = iocb->private;
++	struct kiocb_priv	*priv;
++	struct usb_request	*req;
+ 	struct ep_data		*epdata;
+-	int			value;
++	struct usb_ep		*ep;
++	enum aio_req_state	req_state;
+ 
+-	local_irq_disable();
++	priv = container_of(work, struct kiocb_priv, unlink_work);
++	req = priv->req;
+ 	epdata = priv->epdata;
+-	// spin_lock(&epdata->dev->lock);
+-	if (likely(epdata && epdata->ep && priv->req))
+-		value = usb_ep_dequeue (epdata->ep, priv->req);
+-	else
+-		value = -EINVAL;
+-	// spin_unlock(&epdata->dev->lock);
+-	local_irq_enable();
++	ep = priv->ep;
+ 
+-	return value;
++	usb_ep_dequeue(ep, req);
++
++	spin_lock_irq(&aio_lock);
++	req_state = priv->req_state;
++	priv->cancel_state = AIO_UNLINK_DONE;
++	spin_unlock_irq(&aio_lock);
++
++	/*
++	 * req and epdata are freed after unlinking and completion are both done.
++	 * priv is freed after unlinking and giveback are both done.
++	 */
++	if (req_state >= AIO_COMPLETED) {
++		/* priv may have been freed already, depending on req_state */
++		usb_ep_free_request(ep, req);
++		put_ep(epdata);
++		if (req_state == AIO_GIVEN_BACK)
++			kfree(priv);
++	}
++}
++
++static int ep_aio_cancel(struct kiocb *iocb)
++{
++	struct kiocb_priv	*priv;
++	unsigned long		flags;
++
++	spin_lock_irqsave(&aio_lock, flags);
++	priv = iocb->private;
++	if (!priv || priv->cancel_state != AIO_NOT_CANCELLED) {
++		spin_unlock_irqrestore(&aio_lock, flags);
++		return -EINVAL;		/* Already completed or cancelled */
++	}
++	if (priv->req_state == AIO_SUBMITTING) {
++		priv->cancel_state = AIO_UNLINK_DONE;
++		spin_unlock_irqrestore(&aio_lock, flags);
++		return 0;	/* ep_aio() will call us again if needed */
++	}
++
++	priv->cancel_state = AIO_UNLINKING;
++	spin_unlock_irqrestore(&aio_lock, flags);
++
++	/*
++	 * We are called with the aio core holding iocb's context lock.
++	 * usb_ep_dequeue() is allowed to run synchronously, calling the
++	 * completion handler ep_aio_complete() before it returns.
++	 * But ep_aio_complete() may call iocb->io_complete(), which
++	 * tries to acquire the context lock, leading to deadlock.
++	 * For this reason, do the dequeue operation in a work routine.
++	 */
++	INIT_WORK(&priv->unlink_work, ep_unlink_worker);
++	schedule_work(&priv->unlink_work);
++	return 0;
+ }
+ 
+ static void ep_user_copy_worker(struct work_struct *work)
+ {
+-	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, work);
++	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, copy_work);
+ 	struct mm_struct *mm = priv->mm;
+ 	struct kiocb *iocb = priv->iocb;
+ 	size_t ret;
+@@ -488,19 +554,25 @@ static void ep_user_copy_worker(struct work_struct *work)
+ 
+ 	kfree(priv->buf);
+ 	kfree(priv->to_free);
+-	kfree(priv);
++
++	spin_lock_irq(&aio_lock);
++	priv->req_state = AIO_GIVEN_BACK;
++	if (priv->cancel_state != AIO_UNLINKING)
++		kfree(priv);
++	spin_unlock_irq(&aio_lock);
+ }
+ 
+ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct kiocb		*iocb = req->context;
+ 	struct kiocb_priv	*priv = iocb->private;
+-	struct ep_data		*epdata = priv->epdata;
++	enum aio_req_state	new_req_state;
++	enum aio_cancel_state	cancel_state;
+ 
+-	/* lock against disconnect (and ideally, cancel) */
+-	spin_lock(&epdata->dev->lock);
+-	priv->req = NULL;
+-	priv->epdata = NULL;
++	/* Prevent future cancellation */
++	spin_lock(&aio_lock);
++	iocb->private = NULL;
++	spin_unlock(&aio_lock);
+ 
+ 	/* if this was a write or a read returning no data then we
+ 	 * don't need to copy anything to userspace, so we can
+@@ -510,25 +582,35 @@ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
+ 		mmdrop(priv->mm);
+ 		kfree(req->buf);
+ 		kfree(priv->to_free);
+-		kfree(priv);
+-		iocb->private = NULL;
+ 		iocb->ki_complete(iocb,
+ 				req->actual ? req->actual : (long)req->status);
++		new_req_state = AIO_GIVEN_BACK;
+ 	} else {
+ 		/* ep_copy_to_user() won't report both; we hide some faults */
+ 		if (unlikely(0 != req->status))
+-			DBG(epdata->dev, "%s fault %d len %d\n",
++			DBG(priv->epdata->dev, "%s fault %d len %d\n",
+ 				ep->name, req->status, req->actual);
+ 
+ 		priv->buf = req->buf;
+ 		priv->actual = req->actual;
+-		INIT_WORK(&priv->work, ep_user_copy_worker);
+-		schedule_work(&priv->work);
++		new_req_state = AIO_COMPLETED;
  	}
  
- out_put:
-+	put_device(dev);
- 	fwnode_handle_put(fwnode);
- 	return AE_OK;
+-	usb_ep_free_request(ep, req);
+-	spin_unlock(&epdata->dev->lock);
+-	put_ep(epdata);
++	spin_lock(&aio_lock);
++	priv->req_state = new_req_state;
++	cancel_state = priv->cancel_state;
++	spin_unlock(&aio_lock);
++
++	if (new_req_state == AIO_COMPLETED) {
++		INIT_WORK(&priv->copy_work, ep_user_copy_worker);
++		schedule_work(&priv->copy_work);
++	}
++	if (cancel_state != AIO_UNLINKING) {
++		usb_ep_free_request(ep, req);
++		put_ep(priv->epdata);
++		if (new_req_state == AIO_GIVEN_BACK)
++			kfree(priv);
++	}
  }
+ 
+ static ssize_t ep_aio(struct kiocb *iocb,
+@@ -539,11 +621,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ {
+ 	struct usb_request *req;
+ 	ssize_t value;
++	struct usb_ep *ep;
++	bool need_unlink = false;
+ 
+ 	iocb->private = priv;
+ 	priv->iocb = iocb;
+ 
+-	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
+ 	get_ep(epdata);
+ 	priv->epdata = epdata;
+ 	priv->actual = 0;
+@@ -555,10 +638,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ 	 */
+ 	spin_lock_irq(&epdata->dev->lock);
+ 	value = -ENODEV;
+-	if (unlikely(epdata->ep == NULL))
++	ep = epdata->ep;
++	if (unlikely(ep == NULL))
+ 		goto fail;
++	priv->ep = ep;
+ 
+-	req = usb_ep_alloc_request(epdata->ep, GFP_ATOMIC);
++	req = usb_ep_alloc_request(ep, GFP_ATOMIC);
+ 	value = -ENOMEM;
+ 	if (unlikely(!req))
+ 		goto fail;
+@@ -568,12 +653,45 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ 	req->length = len;
+ 	req->complete = ep_aio_complete;
+ 	req->context = iocb;
+-	value = usb_ep_queue(epdata->ep, req, GFP_ATOMIC);
++
++	priv->req_state = AIO_SUBMITTING;
++	priv->cancel_state = AIO_NOT_CANCELLED;
++
++	/* Not allowed to manipulate the aio context while holding dev->lock */
++	++epdata->dev->udc_usage;
++	spin_unlock_irq(&epdata->dev->lock);
++
++	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
++	value = usb_ep_queue(ep, req, GFP_KERNEL);
++
++	spin_lock_irq(&epdata->dev->lock);
++	--epdata->dev->udc_usage;
++
+ 	if (unlikely(0 != value)) {
+-		usb_ep_free_request(epdata->ep, req);
++		spin_lock(&aio_lock);
++		iocb->private = NULL;
++		spin_unlock(&aio_lock);
++
++		usb_ep_free_request(ep, req);
+ 		goto fail;
+ 	}
+ 	spin_unlock_irq(&epdata->dev->lock);
++
++	spin_lock_irq(&aio_lock);
++	if (iocb->private != NULL) {
++		priv->req_state = AIO_RUNNING;
++
++		/* Cancelled before or just after submission? */
++		if (priv->cancel_state == AIO_UNLINK_DONE) {
++			priv->cancel_state = AIO_NOT_CANCELLED;
++			need_unlink = true;
++		}
++	}			/* Otherwise already completed */
++	spin_unlock_irq(&aio_lock);
++
++	if (need_unlink)	/* Redo cancel that was too early */
++		ep_aio_cancel(iocb);
++
+ 	return -EIOCBQUEUED;
+ 
+ fail:
 -- 
 2.53.0
 
