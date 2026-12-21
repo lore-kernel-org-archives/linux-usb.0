@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844803;
-	b=RpiYAP3ULXu7nqM+ohYqjQ/RQEqqmEN6RbJ/ylrbwMdcbBIZQMHUFK4NiAZItb/xA3Ve
-	 8quTiUBia5xo5chWhTyzw5+OQQX4RGjxKxAIXXGMfXbQILdlZvMn5ZEr/Awn+dnQfdqfQ
-	 /4Kr7fxQBZNZxdFx224Ppksc149RKo4T/037JxjcnYjpGez+byaW9dH3HTzaWKXWpQdVS
-	 CSDaXfxN3Y8xdXHagdPbFG1kacu8+1ZSDo9PcO1hvuesxp75fU6PGoyMgnTbmq4eZkjyp
-	 q7MmT5u4aMBe003rkhbEV+4sjy5A1gjeM0OcvQWhgp9/GHdxjr0zXFzIYSQYVbJ4ScQ==
+	t=1797844919;
+	b=l8p4wcdvyokPHiz2JvGRy6SxZMN2Uad8ukXtso5N4Kukx3x4Hgcrf21PQXDH1LkwWIH6
+	 JJrBk1cCGhq+my4hnxpI8kCKmrPWmKFhzoaKbsTVT/Y886xIYJ595vH7Sp+BBzf/9QWrS
+	 Akl9mJ99pscqSTzNJpguB8omBMSlcsKbuKnLof92KrVj9l/4li5KvfIEYqeBJnZfUgKPj
+	 8gQaQGcfH11RMCe9yxPNtnSQ/vnqotTnI8Ay03HRhgtNDbRHelrtsCZuTKosZZlpqurcd
+	 NLGDnBXN+J/8/AZ/v3HIihk4wR5IXNgvqvOgngPagCJoqmNLRVuVLpNyLlyVrYWU+LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g1cJFsb7y4mRUbILNF5iZjWZiGZnXacqElKR5aZrPy0=;
-	b=HP3PaEvPyyA0sipcH0gxSSr1arlrbaDt6/h72aM6g6acSq9HRwPI/AATdwBV5yhtd7Fp
-	 SR9IKhD9R+b+BcH7sfK901VfNfVA5bH6WjvVeboi9pqNsksp3xMD4n40rak7kK1mZgfxb
-	 Zw8DBT+iR8Ai9icTPCC1ipVvBc6/rt8jyNCrciwg2v+u6Kmt/7FC+iAEnNPhg4f4jJSCz
-	 XrexqMzoLISfmtpkggwHtqN7SepcF7AZjw34eoYELUfowY0z0lvEHFxXW5XhytV3TVAD+
-	 p79wApZkWNjNC1QCPqGYTluhV7Q+U/NNhsdbgnA+RoSZTEr3HruNl5i6HQQu38G/DyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844919;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=enHlP2cNvufkQk+xInwwIW5EZPJilGTHLqVUA8Y3eqo=;
+	b=VzvlZ38hIDLg/GnnEJv+fN5RO+nFC2xQP1ME+zTGRR4ipouBKUaHfuUKXZ/b5iVpJcbr
+	 S7KMyBvddzXkvgLx0hVItCXWSO9GRBlFoMYt6Gj8znecnZiAbAPFTQVdipebVy8PSb3an
+	 k7zgv4U4kaCkLl9H+RfddKMDkM81Ct0X6MlBnIn4ozwKPpBy/UnGon8FI3g3mQL2OfF2x
+	 Ef8KVlZjpaF79hc6EKpcy7HctczgnRvV8xAbI7HTFhIPMAqycpYAEEp+syXvrrShzMIez
+	 sS+zPgG8wfa14LD7dR+YOjEkXVs8DLPRgtLGWs+9at+50UlWbIvJas7P+zH5s1NIJpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA7rY3L3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90513606A685
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 09:20:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G9C9FYle;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4976606A31A;
+	Mon, 21 Dec 2026 09:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4976606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA7rY3L3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32401F000D9;
-	Mon, 21 Dec 2026 09:20:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797844803;
-	bh=g1cJFsb7y4mRUbILNF5iZjWZiGZnXacqElKR5aZrPy0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PA7rY3L3gRAyMiPSWOddMrUWv67E5cUiXXfjTFEaNIkaR3cTLdtlBmXT0GJG8uSIa
-	 cEIO0XIO+c0GNIPQBpI1uU/oLKumbxLIJCtey2enKhj+VZKUYf7mYsf3v525bQhj8a
-	 wJFch+04m1JmYaAODOfN61VOFxAo9r7bDPs8gwzj0RJ8lQJ7rw2husXaaZf4nhGHQN
-	 xolDSOXilintR4Zr1Bw4nQMWVp94h4JWbUbQ42EPVH9lr0kv1qwNmVuaYoDPWLpiOc
-	 HOHv/4CdbiSywyovObvQGmMxaJQYVwMTdlY2kqlGYTDBQO3+QUY92X28XKvnF5Votl
-	 o0qA6zN+c+WCA==
-Message-ID: <sashiko-outbox-281326@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/1] usb: core: sysfs: reject root hub removal before
- unconfiguring
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiva kumar Martalu Gachanti" <shivakumarmar@chromium.org>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261221091449.3574914-1-shivakumarmar@chromium.org>
-References: <20261221091449.3574914-1-shivakumarmar@chromium.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G9C9FYle
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0006E1576;
+	Mon, 21 Dec 2026 01:21:54 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6CF153F85F;
+	Mon, 21 Dec 2026 01:21:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797844917; bh=enHlP2cNvufkQk+xInwwIW5EZPJilGTHLqVUA8Y3eqo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=G9C9FYlek/uGFkpyys/VTvM5O1nvXQ6UwXog+Ywthyn0n7eADTuhLnQ8s4zbiKcq3
+	 8qNRjRDoA/lKDHX6DepnFWZ5ogux+cJ0EAB1bzDidDx4dYUGOTdEOEpzTuNWT167gR
+	 VHMCC2whxL2USgzmcs00reQuZk3lw27Pz7Zc1BL0=
+Date: Mon, 21 Dec 2026 10:21:22 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern	
+ <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
+ =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho	 <paulojjj@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+Message-ID: <20261221102122.64f4fbe8@ryzen.lan>
+In-Reply-To: <86bc7221653b19ef4d6e9050cc0ba6b07ea81302.camel@d-silva.org>
+References: <20261220223254.3478569-1-alastair@d-silva.org>
+	<20261220223254.3478569-2-alastair@d-silva.org>
+	<20261221012958.49b9dcef@ryzen.lan>
+	<86bc7221653b19ef4d6e9050cc0ba6b07ea81302.camel@d-silva.org>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,31 +74,110 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:20:02 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Writing to the "remove" sysfs attribute on a root hub is supposed to be
-> rejected by usb_remove_device() with -EINVAL because root hubs cannot be
-> removed. However, remove_store() calls usb_set_configuration(udev, -1)
-> before calling usb_remove_device(udev).
->=20
-> As a result, writing to a root hub's "remove" attribute (for example,
-> when userspace such as usbguard rejects a root hub after an -EINTR read
-> error during suspend/resume) unconfigures the root hub, unbinds the hub
-> driver, sets maxchild to 0, and disconnects all downstream devices on
-> that bus before usb_remove_device() finally returns -EINVAL. Because the
-> root hub remains authorized, subsequent re-authorization attempts are
-> no-ops and the bus stays unusable until reboot.
->=20
-> Check is_root_hub(udev) before calling usb_set_configuration(udev, -1)
-> so root-hub removal fails immediately with -EINVAL without altering its
-> configuration.
->=20
-> Fixes: 253e05724f92 ("USB: add a "remove hardware" sysfs attribute")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+On Mon, 21 Dec 2026 11:41:15 +1100
+Alastair D'Silva <alastair@d-silva.org> wrote:
 
-Sashiko has reviewed this patch and found no issues.
+Hi,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221091449.3574=
-914-1-shivakumarmar@chromium.org?part=3D1
+> On Mon, 2026-12-21 at 01:29 +0100, Andre Przywara wrote:
+> > On Mon, 21 Dec 2026 09:32:47 +1100
+> > Alastair D'Silva <alastair@d-silva.org> wrote:
+> >=20
+> > Hi,
+> >=20
+> > > Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> > > controllers.
+> > >=20
+> > > Each controller uses its peripheral clocks, resets, PHY, and the
+> > > MSI-Lite2 power domain for MBUS DMA access.
+> > >=20
+> > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > > ---
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ehci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 78 +++++++++++++++++++
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ohci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 73 +++++++++++++++++
+> > > =C2=A02 files changed, 151 insertions(+)
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ehci.yaml
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ohci.yaml
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a=
+733-ehci.yaml
+> > > b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.ya=
+ml
+> > > new file mode 100644
+> > > index 000000000000..51d46b576b2c
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehc=
+i.yaml
+> > > @@ -0,0 +1,78 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.ya=
+ml#
+> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > +
+> > > +title: Allwinner A733 USB EHCI Controller
+> > > +
+> > > +maintainers:
+> > > +=C2=A0 - Alastair D'Silva <alastair@d-silva.org>
+> > > +=C2=A0 - Chen-Yu Tsai <wens@kernel.org>
+> > > +=C2=A0 - Jernej Skrabec <jernej.skrabec@gmail.com>
+> > > +=C2=A0 - Samuel Holland <samuel@sholland.org>
+> > > +
+> > > +allOf:
+> > > +=C2=A0 - $ref: usb-hcd.yaml#
+> > > +
+> > > +properties:
+> > > +=C2=A0 compatible:
+> > > +=C2=A0=C2=A0=C2=A0 const: allwinner,sun60i-a733-ehci
+> > > +
+> > > +=C2=A0 reg:
+> > > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > > +
+> > > +=C2=A0 clocks:
+> > > +=C2=A0=C2=A0=C2=A0 items:
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI AHB bus=
+ clock
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: EHCI AHB bus clock
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Companion OHCI 12 MHz =
+module clock
+> >=20
+> > But having just three clocks would be supported by the existing generic
+> > binding? So in this case Rob's comment on v2 to use a separate binding
+> > wouldn't apply, since he was apparently aiming at not wanting to
+> > support more than 4 clocks?
+> >=20
+> > The fact that patches 2 and 3 do not add anything to the driver code
+> > except the compatible seems to support that.
+> >=20
+> > So can't we use the existing generic binding, add the platform
+> > specific compatible, but keep the generic fallback? This would also
+> > mean no driver changes at all - as we always did in the past with new
+> > Allwinner SoCs, at least for the host controller part.
+> >=20
+> > Cheers,
+> > Andre
+> >=20
+>=20
+> Yup, your right.
+>=20
+> I will wait for any other review comments on v4, then switch back to the
+> generic bindings with the generic-ehci/generic-ohci fallbacks and drop the
+> driver patches in v5.
+
+Thanks, but maybe wait for a few days to see if Rob has something to
+say.
+And anyway, we have just entered the merge window, so hold back with
+sending new revisions until after -rc1 is out. That gives you a more
+solid base to rebase on, and avoids the flaky linux-next base and list
+of prerequisites.
+
+Cheers,
+Andre
