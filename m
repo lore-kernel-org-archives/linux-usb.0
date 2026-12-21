@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882251;
-	b=LXMZjypggE1uqlURBt19T1k9SCw0vxX+E9Dgme2e8GRb4jFb1LljJvUuE3gBdkBH+dEC
-	 Nd/Xd0F6H8G0sjGqlbUN9GIfYQnQah3olAfqrg401OQA7JGbDulYb7L6Kz7kg27+v83MK
-	 cBe0jbq+bXvydCwINs5qyNW8Mo46YKqAD1sCVWvad4NyHDcUtYwNB5gKZLNNpvbN/4msr
-	 c4KPz03lzj8cgSM0T8vcEqk967ywefzMHlkrii7KFF5+ixXeaiErrwKdMzzTgaG1CtG6z
-	 p/CKjb5p/H0O9c0vO1/zSMbCCoLRntA0jna4J8yYp1WgwgGZt8Y+IKkxeNOCqX61pvg==
+	t=1797882510;
+	b=WASp/U19d9PBLoFo3gZItNZ8cdFBx+Uv4OoAJvSffRuPVjhZyf+3ipiDXDf9OXtL3MWB
+	 pW3sXGwxgtGgBjEqEFD55GoXN2hMUHNUalfiwviJqM1HZkMb5z0RxNrv39XXVA0ho7GpY
+	 dLDbDu8OLkycKtvM8uN1//LChYnqt5Qi/W4rwyFQsV5x8utO6E8wtc9VecMy8sLyGl4eb
+	 vyOE/DylTZShW5Pnxwygb25g5qjr97MVBrEi7l+bCmNvh+2cOLW0gHmIPtqDhufmtv7Cc
+	 3yA/l/99eirOlcz8wLHfNzhzq3vOFU232vnBSN29QirrHYXHSqTARbR46JmjV33RUPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
-	b=fV5Hn0T7kb0MCxkf3OlTNJhMeLFT3sY+MpTf3hLbJ3YpG0jkFFuxjB+BXSDU2PW0E2mE
-	 aELmPMfabbebhmER0eNe9Cd7f4G0vFS/3f+QCwFqsdZO4XV2N1Mc3DbWXm6nqlb3Ir/IK
-	 8jC73a+sBdomgpHOG0kuR3fpz8aH/ISdtPKFIrHJekeFeQkwoQPZBThcIntNEzUF8UgJg
-	 lMJBdPHS5rx+kS7vY2PH21KaH0Q/R33ymDPtE79nqac6RtObEZOCE0PcFoqFTaYTpHJp+
-	 1PS5Y3uFS+9GeOxjiFeqFiEU+Mw5qMT6NmYunFk+2TMiu7St2bD0W8kkHdOghGXUYpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882510;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PGfnJ3ZXBNpy5d4MbPXhQ745NWa9ncbixL4S1KwjUxs=;
+	b=P9gvP3Zm72iAxVBgDjJhzvRSi6kDvNb2GAu+AZXtxFnjRzsSnvtEorgbtupVsaWvCWwP
+	 C7bt8Sv3/WPNN9xhnQ16ho9Kww4GZm8sdeenjJxnRZAQpECVYb4mvS/TRx4XQCqgSTf7A
+	 mZdOK4OwQ3fBxzbTnKf0fWrM5R2pPYQQzTGE1oCHLElTTuPlLKT5RK7k3cP7TTEqmANGS
+	 ge39L2l7Is9yY7hjd1SeSlWB78Kb9zPVdTY7da6iEOsOub1hbq1Ud8rebPgOdQmTitukP
+	 ADR9d5Fc4ohpQVxn3kfrea8tXC/XuuPzS5yabijcU78ivZyy/She2lvHnCRAzNsyUQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=agqgSiCy;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9BS7T+Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D75606A333
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 19:44:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D75606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF32606A31A
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 19:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=agqgSiCy
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56075a8ef5cso755901cf.2
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 11:44:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797882250; x=1798487050; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
-        b=agqgSiCy7QfiY3mrC0GIL9yNycAD/2lwefguHqXh///8S8HQLD9o6D6+xLNTNL5ack
-         oMr4CFoLkUVmq2u7KCMyPT/Tfxu7zZGC7XzamFcGaat7nMAV82j5ahxZORyOmCuGiNRq
-         xMgJYLGVwntjUkExhNGClFZn+3QCMco0xF7zjp6Xq0HncJ36G2RXDA/DgQ/lkS2s5urP
-         XfGiA6mGIh9P6l7G4HWh+e/eeXJMb+8Rh2lYyDO4HynMl+lK40aHka3TLoCSbCWGK+g5
-         oD13hCFBkGb5vFvUsZ9b5wVarfFT/mYGWg0vwJ3KdgMtpDlfMf+upDsRfeSdotxTPn7r
-         WhZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882250; x=1798487050;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C/149cAFvfCpePbiwB+xnfoPhdCSij4kq2LvUGcXTj8=;
-        b=jVhjAIX2xIWUAcrqk/I2A0j827gAhocz6YD/l/z98Adr5tpcR2wp0tLAGjRpKHx/+c
-         0ErzLzq/eaM/z3Z7OxvSySXci5vNq22vEwrV02Ew6DaTxkVhSencc9k63S91jYoyzBgZ
-         P0ZSx/2eWlkMMbjQcaNAdds9EoL8kAq9rlwvCypUJ82jVeixvZi8bKw6vTcgigNQHrYI
-         nJtK0KIQwI+fI+stS3J0sng/gTX+34q/JmRO27C90dvUWqqGDcmDNoyN0nUDeG+iblIr
-         y2l8R3xe8n4OtkaXPHRJqnaR/XUV5fj6MvTc6URvoHG85tqeY+kvxL/SO/cxRrwtqiGy
-         PCww==
-X-Forwarded-Encrypted: i=1; AL+hErHRi/FhzCBtu+ZhDVK8mW5Ir7vsMZyX6K9NRoyXFxOthmuQujviVh5Op+PP5XqWQc4+hnwaClLMTG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVRzitfYn5iWwTYFdCzW3xF/GG4/vg/EfGxDN/BJSiTOHubEvZ
-	391VFqTKq398qfQTqKTFuvy5WuFuh5Zsp4bGz+F71sHZHP/rjlDo12jJdfECCuv8wg==
-X-Gm-Gg: AZFdTZdp7BFNbXbf6CTLAUyarRcj579AF3Wu0N6no+BX+rRxKN4+BvlB9IvZfl9PSlv
-	gHI8VbtoyFXEEGZB4X/GaH3lW8XfdRXUA/NEJru8XL4bNYDYrttdjec2x8g1BuwHVM0DPPxkwVz
-	M3YOGpbKIL8cWQFT5zIFX/Bs38pNIyuiBedic2qizHNn04v4pzvckD6Sh5KfeN7WbOmR6PZmq3o
-	vORV1lA9MCJjQ7ZS1+oqIbmELra8hN7omOaolfb5yVOlS/zcd7ckHuJdStaNcJ4gRRdq0TQ6rLA
-	Bhc866fWSeXBJozGuRQDVxgRToAx+Dbjvu4UQWnz7Xqbj6aowaFgxuXdHGMFpZJ+M1s7IZwzzG6
-	0zetaPab8YFajP9OtSACON/FgAX/77H4AOgyoKFcvl7uH0CLh5ho2muJCZLpTOR9N8stYyQGSAD
-	wX44QuQY24htucBnDqNm027aH5Gz5KR4jDVNyQThoaKTL3Bfm4Bwej6njgGEktfojhn9AHMSoQi
-	lc/+GyaUeujxFPbb8GAVmuOrjyj3AKXd8LPNR0cxU5DydRcw80eAiz2GVbhoi+nNb6UXIxw9IpO
-	70ZfR3mI9Smvu1UToEUEwWceR+xxSOSGw+hoUzs6yMNol5NKn2Ep53AUrEIJM/goY+QZB/Yl2Zz
-	yGWXWUp3Kra6bRb+0pQ==
-X-Received: by 2002:ac8:5f13:0:b0:560:4203:6aba with SMTP id d75a77b69052e-5606c4942c9mr138984381cf.51.1797882249502;
-        Mon, 21 Dec 2026 11:44:09 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56077113824sm50865401cf.15.2026.12.21.11.44.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:44:08 -0800 (PST)
-Date: Mon, 21 Dec 2026 14:44:06 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write()
- buffer and reduce setup race
-Message-ID: <b30768cc-5623-49a1-8a42-28df5f3a9b0d@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
- <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9BS7T+Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8681F000D9;
+	Mon, 21 Dec 2026 19:48:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797882509;
+	bh=PGfnJ3ZXBNpy5d4MbPXhQ745NWa9ncbixL4S1KwjUxs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y9BS7T+ZTM/ufApDPBbSjiiIUpxGCU1kldpBhabUN3eQ0TuVNjhv5r179AJp8bopx
+	 2wTEKXSJg5FP2OnuF81GAF3HdS8tbVjQmihL9u7jfEMM9vCDYjaXsDoWlRSPYurjmz
+	 OrSObYj/PhKGu2ZSwhkG/EReXRLJTvWMagfU0Rk2EG6/zCNa/99LCGeWHEvi9nn48K
+	 P77qcMhghDHoqZ5+x/FCaaDxY1i9C8/mKTcwnZhp10reSJLNB8QRDY3XKZS3VU7QLm
+	 uMX/e1uHD8n//zF/QigJdUdT+rh7pmVT33CcMQdd0MmzQ86883k+Gti4+ZHtnyJIIg
+	 r3Qjv4iOQaH9w==
+Message-ID: <sashiko-outbox-283021@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261221171316.1184659-1074-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-1074-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -103,50 +61,29 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
+Date: Mon, 21 Dec 2026 19:48:29 +0000
 
-On Mon, Dec 21, 2026 at 02:19:41PM -0500, Alan Stern wrote:
-> On Sat, Dec 12, 2026 at 11:41:16PM +0900, Jing Lin via B4 Relay wrote:
+> From: Ian Lin <ian.lin@jetone.com.tw>
+>=20
+> [ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
+>=20
+> The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
+> "EXC-x1" as its USB product string. It exposes its QMI function on
+> interface 5.
+>=20
+> Add a fixed-interface match for the QMI function.
+>=20
+> Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
+> 5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
+>=20
+> Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
+> Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.=
+tw
+> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-> > @@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
-> >  
-> >  		len = min_t(size_t, len, dev->setup_wLength);
-> >  		if (dev->setup_in) {
-> > -			retval = setup_req (dev->gadget->ep0, dev->req, len);
-> > -			if (retval == 0) {
-> > -				dev->state = STATE_DEV_CONNECTED;
-> > -				++dev->udc_usage;
-> > -				spin_unlock_irq (&dev->lock);
-> > -				if (copy_from_user (dev->req->buf, buf, len))
-> > -					retval = -EFAULT;
-> > +			unsigned int	generation = dev->setup_generation;
-> > +			void		*kbuf = NULL;
-> > +
-> > +			if (len > 0) {
-> > +				spin_unlock_irq(&dev->lock);
-> > +				kbuf = memdup_user(buf, len);
-> >  				spin_lock_irq(&dev->lock);
-> > -				--dev->udc_usage;
-> 
-> You should keep the increment and decrement of dev->udc_usage around 
-> this memdup_user() call, just like the code does for the copy_to_user() 
-> call in ep0_read().
+Sashiko has reviewed this patch and found no issues.
 
-Forget this comment; I made a mistake.  dev->udc_usage matters only for 
-unlocked calls to a UDC function, not for copying to/from userspace.
-
-> Also, I don't really see any benefit to clearing dev->setup_abort here.  
-> That flag means a new setup packet has arrived since the user program 
-> read the one it's responding to, and this fact remains true even after 
-> the -EIDRM code is returned.  (Of course, the same reasoning applies to 
-> the code at the start of this function, and the two places should behave 
-> the same way.)  In the end, the only difference it makes is whether we 
-> return -EIDRM or -ESRCH if the user tries writing to ep0 again before 
-> reading the next setup packet, so it's not a big deal.
-
-I see that patch 3/6 uses setup_abort in a more substantial way, so 
-never mind this comment also.
-
-Alan Stern
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
+659-1074-sashal@kernel.org?part=3D1
