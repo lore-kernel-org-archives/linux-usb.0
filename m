@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867109;
-	b=lkAAxEwdeY6hEdDdCsOM9VT0zz/kbABVJEX1HKrOHIXa7INgu4nsBBU5gX8ZePRAZIOf
-	 IOn0OI6I8ynSX/DiEhSC8cU0kAlK6tGnz1rBHNAxPS3THt3ZiipCTaPguFmCG7xh1zaRH
-	 ME/K1h1rHYqaupcb9xjBhrWAJvfldmW4+1iNZ4OpsI2lnsnenMCHvz8QGI9NbTUUsT7L2
-	 hsgsdCvcNnPtwDW2t2MxyIo4StqpDhzv0E6nv6i7SxGkkNvXXR0tAe8qq/Grr73mNRJjo
-	 6Gpu5zSJ8Q56h037iqtfD7Vp2yc4FgAEjND6nBQcB9JTpYLyGiIk/tT4srkZOQmH6hQ==
+	t=1797867106;
+	b=ZpIfvNxqXPXKRJXExIvMuEKLqo6DnMdS3HFFbewUNTi02ulgquWkYb7OQ6zwk5hApmAN
+	 fN9OTy9cvynmKZaIP1TdchBV3NvT1uzNe0LOLbWHLAuKU6E+UG5NoVO7c4cEAnozRtBP1
+	 LOQ65+Kqvyv4ymM0A4YhzFkvvAuqUeommol+bY2bXNAISWj3UteFbExjAcmNGdsNSmfgv
+	 +NrzTywFHNIRhq0bALLboYgErzzF11ZlKiaoeP1/I9XCd0KztWLZvq5wz5W5D6pbzC/yC
+	 GzcAQW2xFEkqFMu6vVsNvQm38fl22rhSza3x6gfH5ZXSrfr77maIwve1QFIAI71JXkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867106;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=29G/wxNxHQRwXD6B+1PXdfvWDl5hpkX8RB+KjwkWhKI=;
-	b=dTFj4tctU5slwao7J6jfmjjovFeTiLye8p1WRAwgrJAewwvgQ0xXMAoaqAA2qJz/qmxt
-	 nXIND0KPuW/gcYVv+mT67yf3Mp3vD5+hcq8WtPzL/X3w4oiEz7kQtZ/dz4NNlSx5GnpL7
-	 vAUT1foNiWqW7wUg7CAJ2SzXPDBD/JubO7hgFNDrdB6h8lvWjvcjCi2z4HL8s2utTCyLq
-	 PFsTKU+z3szgmejkb77oPVag6Po1XjlfI2TPk2O809CzeSzbxebmSMyZLj2NKOt6+x9BC
-	 BgtwpMoBmPjfRUD6mL7GF6fh36AQtoEt9BFY4g6ds7WbsyspUWj8cGu5zcO4YjkinuA==
+	bh=97EWIKsoAeov5b+gXOhckyg29nXywJEpz1fyKROjj6c=;
+	b=WJDNOQZuAzcDrCDB9TjL/7RxbKIr3vuKPkTsOv/G83R9JoUsXiokQnVwsPM9jIDuK9xw
+	 BuBGyPAapk/plHUnpoXJJI+wsQnldfejSEybEJMa04KAfLMUz6S+CNhctI7+cTjKDpZd1
+	 thDkawSimQlifrCnbTo/Rhj2kIpe0nrLEY4SIMnH8zn6WNvMYrPmk4PO0HjOhfImAJFRU
+	 pMou6NsEWyg3j9K6T3dLBh9wLtb4Vj7/1XdXAIiC9rFbhTv5/lRQ/f5ZfmB8WC1P6/xKq
+	 bFjn5i4zIrUHm/JSfaHcqnqbwhqMQFDKV7A7Ged9K33q1S6RRDIP8vRoNducUfr+OfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=ismailbahloul.com;
 	spf=pass smtp.mailfrom=gmail.com;
@@ -26,46 +26,46 @@ Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7398F60A261D
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 15:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7398F60A261D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB674606A699
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 15:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB674606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ismailbahloul.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so6568395e9.2
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 07:31:47 -0800 (PST)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so2327615e9.1
+        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 07:31:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797867106; x=1798471906;
+        d=1e100.net; s=20260707; t=1797867103; x=1798471903;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=29G/wxNxHQRwXD6B+1PXdfvWDl5hpkX8RB+KjwkWhKI=;
-        b=TdWZ+iBUopRcR2sIqggRkjzusnUSVE3fonUUItfYhMlugdXi46t8MUTZK1OOcL3H7O
-         M39JOyr73Bvwou54ioGIFoDvdfKQYmAsUlboqEjKk5CqYAjiOagDL7DZb2kKBVBQWuMS
-         jFYayOzEijXq1lTkPpfe5MCGIBIsHCM2YRtCgJQl5kvrlMhZpfJuiukwOFBI52+/lR1X
-         CjingeCK1hm34p11nbyuTReYjwncst0ZWNAa+XlFLZ7ZH/j2rRqqKTI7GBOaCywbqmQa
-         QIGPmBf2uMIYgVVBUAPy/S2N9UPCyi0dvteYds3L/wI5U7fDhkD6S/qddOMxxKeQkqoD
-         jyLg==
-X-Forwarded-Encrypted: i=1; AL+hErHAP3UZGgJbfKkly1ZrEnuzhGXgozrxANRyQhXoTy89YnnY3kGN2m7mcsFWMf0Oi1IKbCFugVfRyMs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6tFL0v4FejiBVxdMX0OLphOrvYYikL7y4OCD0eM5CHhzxFM02
-	8bJBsBtLPpnNbTaDfyM8YgUNZWAQ0Yrm757wA/hDCuvgk9laT8GQYD6u
-X-Gm-Gg: AZFdTZfPtleq2K3o+vrN02LVDT0Fmr7G6pQRKczKTGo2j3JCMgogVbar/sin9HJcbAg
-	GspArWrH6Yt1OQazPauOYwA8lOLgwdasOJ0svyoo8PcyCE4sDcXBrM53yZY/792oLyXUTJKL0a3
-	s7N81wgHqO2/5tiOpDXkLFFq5KZ+r4eqXtWk/QLndI5rlhQpf3W73Zfy6IFcZo8VQysHkENtzqK
-	/zJZ0XGbu4g/+/ClEii7YnC2E7cmEmUvA4DWNhsl+DtgRq+TgPXFSwlqW0QwO1z1IInTN+QR560
-	PEfHPyoACqjTDxdkxU4/DHlsUvh96+unn/AHUfFT4l/YjNVK/aQCf8WST4K8zUKbUCD/FhzCiL6
-	3O52SBJ95qSvIzqTZQyxkabuMwfQPsXGf3OW/pJ6W+nNb7l1GsZgfK1n6H/HwaVrJvD3aAC49UX
-	elW25kXE0JAdEVKPamTE5Rb1astuTPjOEkX8rOMotxgpkTE9znmMVhlCtsciclqhaQpIuk0nGnx
-	AM60eGxkq+2fOkrbvtzW+blyYD0upV2mXWJUfMGYF0swt9ZH0F0sA3ySgtlHTbCbjzALDLHAPUG
-	pe9hH4fUqx4VvN25ga5hprxtYhKAZ9MHVXAwK57LhSulqv0mdhECkoO6rSt6uUnV/GMSWF0sa+3
-	11wCLThuDRIOqSod5fuwwmSuuXk6bZGe5BikLmkQYs9/hPrT1NQuPuo00FbGY50d373k7FZsUeb
-	fYfn1pSf7a79sGjMpk1esi1w==
-X-Received: by 2002:a05:600c:a41:b0:4bc:307f:e98e with SMTP id 5b1f17b1804b1-4bdb25402f3mr122950795e9.10.1797867104658;
-        Mon, 21 Dec 2026 07:31:44 -0800 (PST)
+        bh=97EWIKsoAeov5b+gXOhckyg29nXywJEpz1fyKROjj6c=;
+        b=vbJh073jR2vibs8ZqfkiXbu9szTONVQZSTGZYWvSJcUluv8NsvXZrrFgGRyi5/AxHB
+         vQ6Vz/+ZJtnBxWBwzanBkU86RWVHOaPmuiLF9LG2JvRS+u4J4SFdQh7qV+XSpWelfdDo
+         /ru5Rk/rYZiQndnecK7hQidtjMoonEHpYw7CcMSTQel9gRsG4nda+/T5TFtqKE2CuIi2
+         GSqH3d506hgNX+h0TsQTzLjQssL2r2CHQAALHE7fvFVUS/prKCpgRLt2oiLePWAat4jq
+         1LcE4+FdUGZ3gT0qE9Ro37el+IyODJ9Bw+FxEX20ecwxQMnUYfkhUxbsDjPZxZEurkjj
+         XvSw==
+X-Forwarded-Encrypted: i=1; AL+hErHykdwj/lL1rb3J8hsCn53XVTNfILYTxSPBG/HYotK252ZTE6nsspr+Doe2fXZz4+9Rk2yDlvn7qfo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQXKQifu039pvK9547iO94M3JhV7UaEgv7FEHDKmlOwGRvs1GA
+	goHOAJL27n6ftv54WVtc48nA7rYzAy02nKHe4xJJ6neaWFXCB6MLkHIp
+X-Gm-Gg: AZFdTZfidbcywz0h7PQj53XBkM7g0aRLCf7anLjugqWdZ36xdSLkDBxmucsIJzAdYap
+	Bndzmlz7uuOYTf9EayLfC8y1oU7AK1fTt1m01sQNmNbZV1hm4JbK9vLZBBgJeFQLZbP6vWtS0Ic
+	NI2VmG/zP3znvo80iKOEaHWTVRlkquXu0q6MdNUIrk7CGFhfO9uiLIVBCmd2/3G0upxeILr+GVK
+	a0kZGI0Ov3C2b5G1ekWjrCU/fMBOCO9csvnMZRL6+B3ymNS94DUO9wvvCZIkvHks8KSzy8+5dKe
+	incjL4LSYCgCHj4qJiV+B/P3NmeS2vV+KCdh8MAlgKKQRoAILktz3TLHt324zSUKBhL7V44FcH5
+	wJK+5ZqWm+hRZQqE39jLqFFv+qoe0TgAbroQIVAjhcrytsulL0SEyVi14LXJUdt3Pu8wO54SlhM
+	rqhBVwNxzChMerxuBJailZ6XOqt1SktlAT6fYggyf80QLGkRnyB2wsmLPqT6Lme5JjhY8JWmLwT
+	73AghIxJH6xkSn37Wg8Khoi3LoULQUhVH/fnvwZCPLyFYGPacQ9J5ZbeKKSKCloJmiAii9xLPdi
+	0q51ehGTFilYcT5gqXSaj6JjFOUjjuVbqXbAoSQixeM2+qC7Vog2GE516iUWogPlZEkTq3QBm9T
+	6Cijx9xDcz5mm7/I5zJntKPAldx7b0eIe90dPSPnyNVP/waYlX4ze31oI+pBL3I7QQt+T229ltt
+	gG9iZ3YxR3S0JNcCCaXDRBaA==
+X-Received: by 2002:a05:600c:4f81:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bdcce3a308mr7105985e9.16.1797867102686;
+        Mon, 21 Dec 2026 07:31:42 -0800 (PST)
 Received: from cachyos.tail5c16e2.ts.net (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr. [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm175912415e9.9.2026.12.21.07.31.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm175912415e9.9.2026.12.21.07.31.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:31:44 -0800 (PST)
+        Mon, 21 Dec 2026 07:31:42 -0800 (PST)
 From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
 To: linux-sound@vger.kernel.org
 Cc: tiwai@suse.com,
@@ -77,11 +77,10 @@ Cc: tiwai@suse.com,
 	skhan@linuxfoundation.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
-	ismail@ismailbahloul.com,
-	David Fredman <davfre@gmail.com>
-Subject: [PATCH v10 6/8] ALSA: usb: babyfacepro: add the front-panel poll and controls
-Date: Mon, 21 Dec 2026 16:31:34 +0100
-Message-ID: <20261221153136.355620-7-ismail@ismailbahloul.com>
+	ismail@ismailbahloul.com
+Subject: [PATCH v10 4/8] ALSA: usb: babyfacepro: add routing flags and varispeed pitch
+Date: Mon, 21 Dec 2026 16:31:32 +0100
+Message-ID: <20261221153136.355620-5-ismail@ismailbahloul.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221153136.355620-1-ismail@ismailbahloul.com>
 References: <20261221153136.355620-1-ismail@ismailbahloul.com>
@@ -97,1975 +96,1351 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this mode the front panel is host-driven: the device reports its
-buttons, wheel and IN/OUT/SELECT/MIX/DIM state in a 4-byte readback
-(request 0x17), and the host software is expected to act on them, as
-TotalMix does.  Poll it (every 20 ms by default, panel_poll_ms) and
-expose the decoded state as read-only controls, notified on change.
+Add loopback, AN 1>2, the sample clock source, the AN1/2 input link,
+the MS processor, DIM, the width of each stereo source, FX send and
+the varispeed pitch.  The
+clock source is not a register write: it is a bit of the host settings
+word sent with the keepalive, so bf_settings_write() now composes that
+word from the tracked state.  The optical output's format is a second
+bit of that word: "Optical Out Format" switches the port between ADAT
+(the default) and S/PDIF, and the bit follows every settings write.
 
-The driver acts on SET in IN mode (phantom power of the selected
-microphone, the host standing in for the unit's standalone function),
-MIX and the wheel:
+bf_state_apply_flags() re-applies this state on top of a restored
+crosspoint state, and probe also runs it after writing the power-on
+default, since the cold init cleared the flag registers.
 
- - With OUT selected, the firmware moves the analog output level
-   itself on each click, smoothed over about 12 ms, by a step that
-   depends on the level and on how fast the wheel turns (0.5 to 3 dB,
-   doubled below a ~62 ms gap between clicks).  The driver follows it:
-   it writes only the 16-bit (digital) master during the gesture,
-   tracks the level per side in half-dB, polls every 5 ms for 200 ms
-   after a click to tell fast clicks apart, and writes the 8-bit
-   master once the wheel has rested for 150 ms, as TotalMix does at
-   the end of a gesture.  A muted output ignores the wheel.  The
-   volume controls are notified.
- - With IN selected, the wheel moves the gain of the selected input.
- - With SELECT held, the wheel moves the balance of the selected
-   output.
- - In MIX mode, the wheel moves the monitoring level of the selected
-   input into the selected output, and the input VU display follows.
+DIM takes 20 dB off the current Phones level, as TotalMix FX does,
+and a Phones master change made while DIM is engaged moves the level
+DIM releases back to.  The MS processor mutes AN2 in the AN1/2 and
+PH3/4 mixes through the crosspoint write path, like phase and trim.
+Width belongs to a stereo source: "<source> Width" (-100..100, 100 is
+plain stereo) rewrites its four crosspoints in every output it feeds,
+each output side taking (1 + w) / 2 of that side's level from the
+source's own channel and (1 - w) / 2 from the other one.
 
-The controls these change - the output volumes, the preamp gain, the
-48V switches and the monitoring crosspoint - are notified, so that a
-mixer application follows the unit.  The "Front Panel Button" control
-is enumerated (None/IN/SET/MIX/OUT/SELECT/DIM) and holds the last
-press seen.
-
-The channel selection of SELECT (left, right, both, none) is not in the
-readback.  The unit keeps one per IN pair, across IN switches and power
-cycles; its LEDs go dark on an IN switch, and the next press only shows
-the selection again, later presses step it.  The driver follows the
-presses and exposes the selection of each pair as a "Front Panel
-Selection" control (index 0 is Ch 1/2, 1 Ch 3/4, 2 Opt), which is what
-alsactl keeps across boots.  A pair it has not been told starts
-unknown, and SET and the wheel then do nothing, with one message, rather
-than act on a channel that may not be the lit one.  After a boot, the
-values alsactl restores are what there is.  A re-probe of a unit
-already probed since the module was loaded fails them with -EAGAIN
-instead, since SELECT may have been pressed since the last store,
-and leaves the pairs unknown.
-
-A DIM press only increments "DIM Button Press Count", for a mixer
-application to act on; the driver changes no level on it.  The OUT
-selector reports 0/1/2 for Ch 1/2, Phones and Opt on both the Pro and
-the Pro FS.
-
-The poll is stopped around a system suspend and at disconnect.
-
-Co-developed-by: David Fredman <davfre@gmail.com>
-Signed-off-by: David Fredman <davfre@gmail.com>
 Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
 ---
- sound/usb/babyfacepro/babyfacepro-ctl.c | 1512 ++++++++++++++++++++++-
- sound/usb/babyfacepro/babyfacepro.c     |   71 +-
- sound/usb/babyfacepro/babyfacepro.h     |  134 +-
- 3 files changed, 1706 insertions(+), 11 deletions(-)
+ sound/usb/babyfacepro/babyfacepro-ctl.c | 933 ++++++++++++++++++++++--
+ sound/usb/babyfacepro/babyfacepro.c     | 107 ++-
+ sound/usb/babyfacepro/babyfacepro.h     |  36 +-
+ 3 files changed, 999 insertions(+), 77 deletions(-)
 
 diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyfacepro/babyfacepro-ctl.c
-index d3151cbd5..faea2916a 100644
+index 4809c31ce..d3151cbd5 100644
 --- a/sound/usb/babyfacepro/babyfacepro-ctl.c
 +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-@@ -3,7 +3,8 @@
-  * RME Babyface Pro / Pro FS - proprietary-mode USB audio driver
-  *
-  * ALSA control surface: the hardware mixer (output masters and mutes,
-- * the crosspoint matrix, preamps, routing flags, varispeed pitch).
-+ * the crosspoint matrix, preamps, routing flags, varispeed pitch),
-+ * and the front-panel poll and controls.
-  *
-  * See babyfacepro.h for the shared device state and register map,
-  * and babyfacepro.c for the core driver (protocol, PCM streaming,
-@@ -329,6 +330,17 @@ int bf_apply_masters(struct snd_usb_babyface *chip)
+@@ -10,8 +10,10 @@
+  * state persistence, card lifecycle).
+  */
+ #include <linux/log2.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/string.h>
+ #include <linux/unaligned.h>
+ #include <linux/usb.h>
+ #include <linux/workqueue.h>
+@@ -180,8 +182,13 @@ int babyface_write_default_mixer(struct snd_usb_babyface *chip)
+ 	 * and the hardware inputs off.  The addresses use the source's
+ 	 * idx_l/idx_r on the pair's block - writing the raw index on both
+ 	 * bases would put PB1 R on the L side and PB1 L on the R side (L+R
+-	 * on both = mono).
++	 * on both = mono).  The "cross" registers (L-reg idx_r / R-reg
++	 * idx_l), which the 0x16 cold-init clear (0x00-0x3D) leaves as the
++	 * last session set them, are written too: a stereo source writes
++	 * all four of its cells, the cross ones 0 at full stereo width.
+ 	 */
++	for (src = 0; src < 14; src++)
++		chip->xwidth[src] = BF_WIDTH_STEREO;
+ 	for (out = 0; out < 6; out++) {
+ 		for (src = 0; src < 14; src++) {
+ 			/* Only the playback channels are routed out of the
+@@ -203,58 +210,18 @@ int babyface_write_default_mixer(struct snd_usb_babyface *chip)
+ 			chip->xpoint[out][src][1] = level;
+ 		}
+ 
+-	/* Host settings word (clock source Internal). */
++	/* Host settings word - composed from tracked state (clock defaults
++	 * to Internal, chip->clock_optical is zero-initialized).
++	 */
+ 	return bf_settings_write(chip);
+ }
+ 
+-/* The four master registers of one output, in TotalMix's order: the
+- * 8-bit is the analog level, the 16-bit the digital one.
+- */
+-static int bf_master_write(struct snd_usb_babyface *chip, int out,
+-			   bool muted, u16 l, u16 r)
+-{
+-	int ret;
+-
+-	ret = bf_vendor_write(chip, BF_REQ_GAIN,
+-			      muted ? BF_MASTER_MUTE : bf_master_reg8(l),
+-			      BF_REG_MASTER_8 + 2 * out);
+-	if (ret < 0)
+-		return ret;
+-	ret = bf_vendor_write(chip, BF_REQ_GAIN,
+-			      muted ? BF_MASTER_MUTE : bf_master_reg8(r),
+-			      BF_REG_MASTER_8 + 2 * out + 1);
+-	if (ret < 0)
+-		return ret;
+-	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
+-			      muted ? 0 : bf_master_reg16(l),
+-			      BF_REG_MASTER_16 + 2 * out);
+-	if (ret < 0)
+-		return ret;
+-	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
+-			       muted ? 0 : bf_master_reg16(r),
+-			       BF_REG_MASTER_16 + 2 * out + 1);
+-}
+-
+ /* The cold init's 0x16 clear leaves the 8-bit masters muted: the
+  * output stays silent until a master write lands (hardware-verified
+  * 2026-08-24 - only a write un-mutes the 8-bit register).  Re-apply
+  * the six output masters + mutes from the cache; used by the state
+  * restore that follows the cold init.
+  */
+-int bf_apply_masters(struct snd_usb_babyface *chip)
+-{
+-	int out, ret;
+-
+-	for (out = 0; out < 6; out++) {
+-		ret = bf_master_write(chip, out, chip->muted[out],
+-				      chip->master[out][0],
+-				      chip->master[out][1]);
+-		if (ret < 0)
+-			return ret;
+-	}
+-	return 0;
+-}
+-
+ /* dB TLV for the output masters: 0.5 dB per step, step 0 = mute,
+  * step 1 = -90 dB, 181 = 0 dB, and the top step 193 = +6 dB, above
+  * unity as on the OUT wheel (BF_MASTER_STEP_*).  WirePlumber needs it
+@@ -286,6 +253,82 @@ static int bf_master_get(struct snd_kcontrol *kctl,
  	return 0;
  }
  
-+/* A master set by anything but the OUT wheel: the wheel starts again
-+ * from the master, not from its own tracked level (which may hold a
-+ * balance below the floor that no longer applies).  Caller holds the
-+ * mutex.
++/* DIM takes 20 dB off the current level, as TotalMix does: with the
++ * Phones master at -10 dB it writes the -30 dB pair (0xb7 / 0x0103),
++ * at -21.8 dB the -41.8 dB pair.  It never mutes: a level within 20 dB
++ * of the bottom goes to the bottom step.  Step 0 is the fader's own
++ * mute and stays muted.
 + */
-+static void bf_panel_master_set(struct snd_usb_babyface *chip, int out)
++static u16 bf_dim_step(u16 step)
 +{
-+	chip->panel_master_last[out][0] = 0xffff;
-+	chip->panel_master_last[out][1] = 0xffff;
++	if (!step)
++		return 0;
++	return step > BF_DIM_STEPS ? step - BF_DIM_STEPS : 1;
++}
++
++/* The two master registers to put on the wire.  The cache keeps the
++ * real volume and every writer derives the wire value from it the same
++ * way: mute wins, then DIM.
++ */
++static u8 bf_out_reg8(bool muted, bool dim, u16 step)
++{
++	if (muted)
++		return BF_MASTER_MUTE;
++	return bf_master_reg8(dim ? bf_dim_step(step) : step);
++}
++
++static u16 bf_out_reg16(bool muted, bool dim, u16 step)
++{
++	if (muted)
++		return 0;
++	return bf_master_reg16(dim ? bf_dim_step(step) : step);
++}
++
++/* The four master registers of one output, in TotalMix's order: the
++ * 8-bit is the analog level, the 16-bit the digital one.
++ */
++static int bf_master_write(struct snd_usb_babyface *chip, int out,
++			   bool muted, bool dim, u16 l, u16 r)
++{
++	int ret;
++
++	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, l),
++			      BF_REG_MASTER_8 + 2 * out);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, r),
++			      BF_REG_MASTER_8 + 2 * out + 1);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			      bf_out_reg16(muted, dim, l),
++			      BF_REG_MASTER_16 + 2 * out);
++	if (ret < 0)
++		return ret;
++	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			       bf_out_reg16(muted, dim, r),
++			       BF_REG_MASTER_16 + 2 * out + 1);
++}
++
++/* Replay the masters from the cache.  DIM is applied here already, so
++ * that the Phones never play 20 dB too loud while the rest of a resume
++ * is written.
++ */
++int bf_apply_masters(struct snd_usb_babyface *chip)
++{
++	int out, ret;
++
++	for (out = 0; out < 6; out++) {
++		ret = bf_master_write(chip, out, chip->muted[out],
++				      out == 1 && chip->dim,
++				      chip->master[out][0],
++				      chip->master[out][1]);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
 +}
 +
  static int bf_master_put(struct snd_kcontrol *kctl,
  			 struct snd_ctl_elem_value *ucontrol)
  {
-@@ -372,6 +384,7 @@ static int bf_master_put(struct snd_kcontrol *kctl,
+@@ -293,6 +336,7 @@ static int bf_master_put(struct snd_kcontrol *kctl,
+ 	int out = bf_master_out[kctl->private_value];
+ 	long nl = ucontrol->value.integer.value[0];
+ 	long nr = ucontrol->value.integer.value[1];
++	bool muted, dim;
+ 	u16 l, r;
+ 	int ret = 0;
+ 
+@@ -313,18 +357,26 @@ static int bf_master_put(struct snd_kcontrol *kctl,
+ 	if (l == chip->master[out][0] && r == chip->master[out][1])
+ 		return 0;
+ 
+-	ret = bf_master_write(chip, out, chip->muted[out], l, r);
++	muted = chip->muted[out];
++	dim = out == 1 && chip->dim;
++
++	ret = bf_master_write(chip, out, muted, dim, l, r);
+ 	if (ret < 0) {
+ 		/* Some registers may hold the new level: put the cached one
+ 		 * back, or writing it again would be taken as no change.
+ 		 */
+-		bf_master_write(chip, out, chip->muted[out],
+-				chip->master[out][0], chip->master[out][1]);
++		bf_master_write(chip, out, muted, dim, chip->master[out][0],
++				chip->master[out][1]);
+ 		return ret;
+ 	}
  
  	chip->master[out][0] = l;
  	chip->master[out][1] = r;
-+	bf_panel_master_set(chip, out);
- 	/* A Phones change while DIM is engaged re-bases the restore point. */
- 	if (chip->dim && out == 1) {
- 		chip->dim_saved[0] = l;
-@@ -431,6 +444,20 @@ static int bf_mute_put(struct snd_kcontrol *kctl,
-  */
- static const DECLARE_TLV_DB_LINEAR(bf_xpoint_tlv, TLV_DB_GAIN_MUTE, 600);
- 
-+/* The same level on the mono and the stereo scale (0x16a0 = 0x2000). */
-+static u16 bf_xpoint_mono_to_stereo(u16 raw)
-+{
-+	return (u16)min_t(u32, ((u32)raw * BF_FADER_STEREO_0DB +
-+				BF_FADER_0DB / 2) / BF_FADER_0DB,
-+			  BF_FADER_STEREO_TOP);
-+}
-+
-+static u16 bf_xpoint_stereo_to_mono(u16 raw)
-+{
-+	return (u16)(((u32)raw * BF_FADER_0DB + BF_FADER_STEREO_0DB / 2) /
-+		     BF_FADER_STEREO_0DB);
-+}
-+
- /* The top of a source's crosspoint control: +6 dB on its own scale. */
- static u16 bf_xpoint_top(int src)
- {
-@@ -639,6 +666,7 @@ int babyface_create_xpoints(struct snd_usb_babyface *chip)
- 			err = snd_ctl_add(chip->card, kctl);
- 			if (err < 0)
- 				return err;
-+			chip->xpoint_kctl[out][src] = kctl;
- 		}
- 	}
- 
-@@ -797,6 +825,83 @@ static int bf_phase_put(struct snd_kcontrol *kctl,
++	/* A Phones change while DIM is engaged re-bases the restore point. */
++	if (chip->dim && out == 1) {
++		chip->dim_saved[0] = l;
++		chip->dim_saved[1] = r;
++	}
  	return 1;
  }
  
-+/* MIX-mode monitoring level (fader curve).
-+ * Calibrated crosspoint-fader curve (AN1->AN1/2, cap_calib.pcap
-+ * 2026-08-22; the same table as tuxmix-core/src/usb.rs FADER_CURVE).
-+ * dB stored x2 (half-dB grid): the MIX wheel steps +/-0.5 dB per click
-+ * on this curve (cap_mix.pcap).  0x0000 = -inf (digital mute),
-+ * 0x0003 = -62 dB, ... 0x2D41 = +6 dB.  Raw values interpolate linearly
-+ * between the 1-dB points.
-+ */
-+#define BF_FADER_DB2_INF	(-130)	/* -65 dB = the wheel's -inf floor */
-+
-+static const struct bf_fader_pt {
-+	s16 db2;	/* dB x 2 */
-+	u16 raw;
-+} bf_fader_curve[] = {
-+	{ -124, 0x0003 }, { -122, 0x0004 }, { -120, 0x0005 },
-+	{ -118, 0x0006 }, { -116, 0x0007 }, { -114, 0x0008 },
-+	{ -112, 0x0009 }, { -110, 0x000a }, { -108, 0x000b },
-+	{ -106, 0x000d }, { -104, 0x000e }, { -102, 0x0010 },
-+	{ -100, 0x0012 }, {  -98, 0x0014 }, {  -96, 0x0017 },
-+	{  -94, 0x0019 }, {  -92, 0x001d }, {  -90, 0x0020 },
-+	{  -88, 0x0024 }, {  -86, 0x0029 }, {  -84, 0x002e },
-+	{  -82, 0x0033 }, {  -80, 0x003a }, {  -78, 0x0041 },
-+	{  -76, 0x0049 }, {  -74, 0x0051 }, {  -72, 0x005b },
-+	{  -70, 0x0067 }, {  -68, 0x0073 }, {  -66, 0x0081 },
-+	{  -64, 0x0091 }, {  -62, 0x00a3 }, {  -60, 0x00b7 },
-+	{  -58, 0x00cd }, {  -56, 0x00e6 }, {  -54, 0x0102 },
-+	{  -52, 0x0122 }, {  -50, 0x0145 }, {  -48, 0x016d },
-+	{  -46, 0x019a }, {  -44, 0x01cc }, {  -42, 0x0204 },
-+	{  -40, 0x0243 }, {  -38, 0x028a }, {  -36, 0x02d9 },
-+	{  -34, 0x0332 }, {  -32, 0x0396 }, {  -30, 0x0406 },
-+	{  -28, 0x0483 }, {  -26, 0x0510 }, {  -24, 0x05af },
-+	{  -22, 0x0660 }, {  -20, 0x0727 }, {  -18, 0x0807 },
-+	{  -16, 0x0902 }, {  -14, 0x0a1b }, {  -12, 0x0b57 },
-+	{  -10, 0x0cb9 }, {   -8, 0x0e47 }, {   -6, 0x1004 },
-+	{   -4, 0x11f9 }, {   -2, 0x142a }, {    0, 0x16a0 },
-+	{    2, 0x1963 }, {    4, 0x1c7c }, {    6, 0x1ff6 },
-+	{    8, 0x23dc }, {   10, 0x283d }, {   12, 0x2d41 },
-+};
-+
-+/* Fader raw -> dBx2 (linear interpolation; raw 0 = -inf). */
-+static int bf_fader_raw_to_db2(u16 raw)
-+{
-+	int i;
-+
-+	if (raw == 0 || raw < bf_fader_curve[0].raw)
-+		return BF_FADER_DB2_INF;
-+	for (i = 0; i < ARRAY_SIZE(bf_fader_curve) - 1; i++) {
-+		if (raw <= bf_fader_curve[i + 1].raw) {
-+			u32 num = (u32)(raw - bf_fader_curve[i].raw) *
-+				  (u32)(bf_fader_curve[i + 1].db2 - bf_fader_curve[i].db2);
-+			u32 den = bf_fader_curve[i + 1].raw - bf_fader_curve[i].raw;
-+
-+			return bf_fader_curve[i].db2 + (int)((num + den / 2) / den);
-+		}
-+	}
-+	return bf_fader_curve[ARRAY_SIZE(bf_fader_curve) - 1].db2;
-+}
-+
-+/* dBx2 -> fader raw (linear interpolation; below -62 dB = mute 0). */
-+static u16 bf_fader_db2_to_raw(int db2)
-+{
-+	int i;
-+
-+	if (db2 <= bf_fader_curve[0].db2)
-+		return db2 < bf_fader_curve[0].db2 ? 0 : bf_fader_curve[0].raw;
-+	for (i = 0; i < ARRAY_SIZE(bf_fader_curve) - 1; i++) {
-+		if (db2 <= bf_fader_curve[i + 1].db2) {
-+			u32 num = (u32)(db2 - bf_fader_curve[i].db2) *
-+				  (u32)(bf_fader_curve[i + 1].raw - bf_fader_curve[i].raw);
-+			u32 den = bf_fader_curve[i + 1].db2 - bf_fader_curve[i].db2;
-+
-+			return bf_fader_curve[i].raw + (u16)((num + den / 2) / den);
-+		}
-+	}
-+	return bf_fader_curve[ARRAY_SIZE(bf_fader_curve) - 1].raw;
-+}
-+
- /* Input Trim (T button, AN1-4): PROTOCOL.md "Trim (T)" (cap_trim*.pcap,
-  * hardware-verified) - the analog input's own gain-trim, applied through
-  * the crosspoint registers (there is no separate trim register).  The
-@@ -1192,6 +1297,7 @@ int babyface_create_preamp(struct snd_usb_babyface *chip)
- 		err = snd_ctl_add(chip->card, kctl);
- 		if (err < 0)
- 			return err;
-+		chip->phantom_kctl[i] = kctl;
- 	}
- 
- 	for (i = 0; i < 2; i++) {
-@@ -1244,6 +1350,7 @@ int babyface_create_preamp(struct snd_usb_babyface *chip)
- 		err = snd_ctl_add(chip->card, kctl);
- 		if (err < 0)
- 			return err;
-+		chip->gain_kctl[i] = kctl;
- 	}
- 	return 0;
- }
-@@ -1948,3 +2055,1406 @@ int babyface_create_flags(struct snd_usb_babyface *chip)
- 
- 	return 0;
- }
-+
-+/* Control indices in chip->panel_kctl[] (for snd_ctl_notify). */
-+enum {
-+	BF_PANEL_KCTL_BUTTON,
-+	BF_PANEL_KCTL_WHEEL,
-+	BF_PANEL_KCTL_IN,
-+	BF_PANEL_KCTL_OUT,
-+	BF_PANEL_KCTL_MIX,
-+	BF_PANEL_KCTL_DIM,
-+	BF_PANEL_KCTL_NUM,
-+};
-+
-+static const char *const bf_panel_in_texts[] = {
-+	"Unknown", "Ch 1/2", "Ch 3/4", "Opt", NULL
-+};
-+
-+static const char *const bf_panel_out_texts[] = {
-+	"Unknown", "Ch 1/2", "Phones", "Opt", NULL
-+};
-+
-+static const char *const bf_panel_select_texts[] = {
-+	"Left", "Right", "Both", "None", "Unknown", NULL
-+};
-+
-+/* Item i is the BF_PANEL_BTN_* value i (babyfacepro.h). */
-+static const char *const bf_panel_button_texts[] = {
-+	"None", "IN", "SET", "MIX", "OUT", "SELECT", "DIM", NULL
-+};
-+
-+/* byte3 button flash -> event code (0 = none).  The idle byte3 is 0x40;
-+ * a press flashes the value below the base for one or two poll frames.
-+ */
-+static int bf_panel_button_decode(u8 flash)
-+{
-+	switch (flash) {
-+	case BF_PANEL_FLASH_IN:		return BF_PANEL_BTN_IN;
-+	case BF_PANEL_FLASH_SET:	return BF_PANEL_BTN_SET;
-+	case BF_PANEL_FLASH_MIX:	return BF_PANEL_BTN_MIX;
-+	case BF_PANEL_FLASH_OUT:	return BF_PANEL_BTN_OUT;
-+	case BF_PANEL_FLASH_SELECT:	return BF_PANEL_BTN_SELECT;
-+	case BF_PANEL_FLASH_DIM:	return BF_PANEL_BTN_DIM;
-+	default:			return BF_PANEL_BTN_NONE;
-+	}
-+}
-+
-+/* (byte2 >> 4) & 7 = IN position 4/5/6 -> enum index (0 = not in range). */
-+static int bf_panel_in_decode(u8 nib)
-+{
-+	switch (nib) {
-+	case BF_PANEL_IN_CH12:		return 1;
-+	case BF_PANEL_IN_CH34:		return 2;
-+	case BF_PANEL_IN_OPT:		return 3;
-+	default:			return 0;
-+	}
-+}
-+
-+/* byte1 & 7 = OUT position.  0/1/2 for physical Ch 1/2 / Phones / Opt,
-+ * LED-correlated capture, hardware-verified on both an original
-+ * Babyface Pro and the Pro FS.
-+ */
-+static int bf_panel_out_decode(u8 v)
-+{
-+	switch (v) {
-+	case 0x00:
-+	case BF_PANEL_OUT_CH12:		return 1;
-+	case 0x01:
-+	case BF_PANEL_OUT_PHONES:	return 2;
-+	case 0x02:
-+	case BF_PANEL_OUT_OPT:		return 3;
-+	default:			return 0;
-+	}
-+}
-+
-+/* MIX-mode VU display law - monitoring dBx2 -> the 0x1A 0x000A display
-+ * value.  Piecewise-linear through the captured (dB, display) points
-+ * (cap_mix.pcap 2026-08-23: (-62,0) (-54,1) (-48,2) (-42.5,3)
-+ * (-35,4) (-28.4,5); cap_panel.pcap: (-7.4,10) (-6.7,11)
-+ * (-4.6,12)) - a log-ish VU scale (coarse at the bottom, ~1.4 dB/step
-+ * near 0).  The -28..-8 dB middle is interpolated: no capture covers
-+ * it yet.
-+ */
-+static int bf_mix_display(int db2)
-+{
-+	static const struct {
-+		s16 db2;
-+		u8 disp;
-+	} pts[] = {
-+		{ -124, 0 }, { -108, 1 }, {  -96, 2 }, {  -85, 3 },
-+		{  -70, 4 }, {  -57, 5 }, {  -15, 10 }, {  -13, 11 },
-+		{   -9, 12 },
-+	};
-+	int i;
-+
-+	if (db2 <= pts[0].db2)
-+		return 0;
-+	for (i = 0; i < ARRAY_SIZE(pts) - 1; i++) {
-+		if (db2 <= pts[i + 1].db2) {
-+			u32 num = (u32)(db2 - pts[i].db2) *
-+				  (u32)(pts[i + 1].disp - pts[i].disp);
-+			u32 den = pts[i + 1].db2 - pts[i].db2;
-+
-+			return pts[i].disp + (int)((num + den / 2) / den);
-+		}
-+	}
-+	/* Above -4.6 dB: keep the last slope (2 dB/step) up to +6 dB. */
-+	return pts[ARRAY_SIZE(pts) - 1].disp +
-+	       clamp((db2 - pts[ARRAY_SIZE(pts) - 1].db2) / 4, 0, 12);
-+}
-+
-+/* Tell ALSA clients that the front panel changed a mixer control. */
-+static void bf_panel_notify_kctl(struct snd_usb_babyface *chip,
-+				 struct snd_kcontrol *kctl)
-+{
-+	if (kctl)
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE, &kctl->id);
-+}
-+
-+/* The selection of the IN pair now shown, from panel_sel[]. */
-+static void bf_panel_sel_load(struct snd_usb_babyface *chip)
-+{
-+	int pair = READ_ONCE(chip->panel_in) - 1;
-+	int sel = pair >= 0 && pair < 3 ? chip->panel_sel[pair] : -1;
-+
-+	chip->panel_select_known = sel >= 0;
-+	WRITE_ONCE(chip->panel_select, sel >= 0 ? sel : 3);
-+}
-+
-+/* SET and the wheel have nothing to act on while the selection is not
-+ * known: say so once, since the cause is not visible from the unit.
-+ */
-+static void bf_panel_sel_hint(struct snd_usb_babyface *chip)
-+{
-+	if (!chip->panel_select_known)
-+		dev_info_once(&chip->dev->dev,
-+			      "front panel: the SELECT channel selection is not known (the unit keeps it, and the driver cannot read it), so SET and the wheel do nothing; press SELECT to see it, then set the \"Front Panel Selection\" control of the IN pair shown (index 0 = Ch 1/2) to match\n");
-+}
-+
-+/* Canonical output pair of the OUT selection (enum 1 = Ch 1/2,
-+ * 2 = Phones, 3 = Opt): AN1/2, PH3/4, AS1/2.  "Opt" is the first
-+ * optical pair, and the optical format does not move it: with the port
-+ * set to ADAT that pair is ADAT 1/2, with it set to S/PDIF it is the
-+ * S/PDIF pair (bf_sources), the same output register either way.  The
-+ * ADAT7/8 this used to point at was an assumption - PROTOCOL.md leaves
-+ * the optical outputs unmeasured.
-+ */
-+static int bf_panel_out_pair(struct snd_usb_babyface *chip)
-+{
-+	switch (READ_ONCE(chip->panel_out)) {
-+	case 2:
-+		return 1;
-+	case 3:
-+		return 2;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+/* Seed the MIX level from the reference crosspoint of the current
-+ * IN/SELECT selection.  Called when MIX
-+ * is engaged and whenever SELECT moves while it is on.
-+ */
-+static void bf_panel_mix_seed(struct snd_usb_babyface *chip)
-+{
-+	int out = bf_panel_out_pair(chip);
-+	int in = READ_ONCE(chip->panel_in);
-+	int sel = READ_ONCE(chip->panel_select);
-+	int ref = in == 3 ? 4 : (in == 2 ? 2 : 0) + (sel == 1 ? 1 : 0);
-+	u16 raw = chip->xpoint[out][ref][0];
-+	int db2;
-+
-+	/* The curve is the mono one: bring a stereo level onto it. */
-+	if (ref >= BF_SRC_STEREO)
-+		raw = bf_xpoint_stereo_to_mono(raw);
-+	db2 = bf_fader_raw_to_db2(raw);
-+
-+	/* A muted crosspoint reads as -inf, six steps below the curve's
-+	 * first point; seeding there would burn six clockwise clicks
-+	 * before anything is audible.  Start at the first point instead.
-+	 */
-+	if (db2 < bf_fader_curve[0].db2)
-+		db2 = bf_fader_curve[0].db2;
-+	chip->panel_mix_db2 = db2;
-+}
-+
-+/* The sources the MIX wheel moves: the SELECT-chosen channel(s) of the
-+ * IN pair (manual sec. 5.1: SELECT steps left/right/both; none =
-+ * nothing), or for Opt the AS1/2 pair, a single stereo source that
-+ * SELECT does not split.  Source indices: AN1/AN2 = 0/1, AN3/AN4 = 2/3,
-+ * AS1/2 = 4.  Returns how many, 0 when nothing is selected.  Reads the
-+ * selection once.
-+ */
-+static int bf_panel_mix_targets(struct snd_usb_babyface *chip, u8 targets[2])
-+{
-+	int in = READ_ONCE(chip->panel_in);
-+	int sel = READ_ONCE(chip->panel_select);
-+	int base = in == 2 ? 2 : 0;
-+	int n = 0;
-+
-+	if (in == 3) {
-+		targets[n++] = 4;
-+	} else if (sel != 3) {
-+		targets[n++] = base + (sel == 1 ? 1 : 0);
-+		if (sel == 2)
-+			targets[n++] = base + 1;
-+	}
-+	return n;
-+}
-+
-+/* The kernel driver plays the TotalMix role for the MIX button (the
-+ * standalone emulator is hardware-validated in tuxmix-core/src/panel.rs
-+ * + usb.rs): one wheel click in fader mode = +/-0.5 dB on the SELECT-
-+ * chosen channel(s) of the IN-selected pair, into the OUT-selected
-+ * output's crosspoint block - the STANDARD map only (cap_mix.pcap /
-+ * cap_select2.pcap, no low-map mirror).  Mirrors the change into the
-+ * xpoint cache so the ALSA controls follow the wheel.  Takes the mutex.
-+ */
-+static void bf_panel_mix_wheel(struct snd_usb_babyface *chip, int delta)
-+{
-+	int out = bf_panel_out_pair(chip);
-+	u8 targets[2];
-+	int n;
-+	int db2;
-+	u16 raw;
-+	int i;
-+
-+	/* Locked before the selection is read: a "Front Panel Selection"
-+	 * write in between would re-seed the level for another channel.
-+	 */
-+	guard(mutex)(&chip->mutex);
-+	n = bf_panel_mix_targets(chip, targets);
-+	if (!n) {
-+		bf_panel_sel_hint(chip);
-+		return;
-+	}
-+
-+	db2 = clamp(chip->panel_mix_db2 + delta, BF_FADER_DB2_INF, 12);
-+	chip->panel_mix_db2 = db2;
-+	raw = bf_fader_db2_to_raw(db2);
-+	for (i = 0; i < n; i++) {
-+		u16 v = targets[i] >= BF_SRC_STEREO ?
-+			bf_xpoint_mono_to_stereo(raw) : raw;
-+
-+		bf_xpoint_write(chip, out, targets[i], v, v);
-+		chip->xpoint[out][targets[i]][0] = v;
-+		chip->xpoint[out][targets[i]][1] = v;
-+		bf_panel_notify_kctl(chip, chip->xpoint_kctl[out][targets[i]]);
-+		/* MIX-mode VU display shadow (0x1A 0x000A+mic): TotalMix
-+		 * mirrors the monitoring level into the panel display family
-+		 * (cap_mix/cap_panel.pcap) - the input VU segments follow it.
-+		 * Written only on change (the captures show TotalMix updating
-+		 * it on segment crossings).  Law = bf_mix_display(), whose
-+		 * middle range is interpolated.
-+		 */
-+		if (targets[i] < 4) {
-+			int disp = bf_mix_display(db2);
-+
-+			if (disp != chip->panel_mix_disp[targets[i]]) {
-+				bf_vendor_write(chip, BF_REQ_GAIN,
-+						(u16)disp,
-+						BF_REG_PANEL_GAIN + targets[i]);
-+				chip->panel_mix_disp[targets[i]] = disp;
-+			}
-+		}
-+	}
-+}
-+
-+/* A muted output ignores the wheel, as it does under TotalMix.  The
-+ * firmware still moves the analog level by itself, up from the mute
-+ * code, so the output would become faintly audible while the mute switch
-+ * still reads off: put the mute back.  Caller holds the mutex.
-+ */
-+static void bf_panel_remute(struct snd_usb_babyface *chip, int out)
-+{
-+	bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
-+			BF_REG_MASTER_8 + 2 * out);
-+	bf_vendor_write(chip, BF_REQ_GAIN, BF_MASTER_MUTE,
-+			BF_REG_MASTER_8 + 2 * out + 1);
-+}
-+
-+/* Write an output's L/R masters (8-bit companions + 16-bit) and mirror
-+ * into the cache - used by the balance wheel on an unmuted output.
-+ * Caller holds the mutex.
-+ */
-+static void bf_panel_write_master(struct snd_usb_babyface *chip, int out,
-+				  u16 l, u16 r)
-+{
-+	bool muted = chip->muted[out];
-+	bool dim = out == 1 && chip->dim;
-+
-+	bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, l),
-+			BF_REG_MASTER_8 + 2 * out);
-+	bf_vendor_write(chip, BF_REQ_GAIN, bf_out_reg8(muted, dim, r),
-+			BF_REG_MASTER_8 + 2 * out + 1);
-+	bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_out_reg16(muted, dim, l),
-+			BF_REG_MASTER_16 + 2 * out);
-+	bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_out_reg16(muted, dim, r),
-+			BF_REG_MASTER_16 + 2 * out + 1);
-+	chip->master[out][0] = l;
-+	chip->master[out][1] = r;
-+	bf_panel_master_set(chip, out);
-+	/* A Phones change while DIM is engaged re-bases the restore. */
-+	if (chip->dim && out == 1) {
-+		chip->dim_saved[0] = l;
-+		chip->dim_saved[1] = r;
-+	}
-+	if (chip->master_kctl[out])
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &chip->master_kctl[out]->id);
-+}
-+
-+/* Front-panel OUT wheel, measured on hardware 2026-09-17 with a tone
-+ * looped from the headphone output into IN3/IN4:
-+ *
-+ *  - The firmware moves an analog output's level by itself when the
-+ *    wheel turns, with its own ~12 ms smoothing, even when the host
-+ *    writes nothing.  See bf_out_wheel_step() for the step size.
-+ *  - A host write to the 8-bit master (the analog gain) overrides that.
-+ *    Writing it on every poll from the host's own count made the level
-+ *    saw-tooth by 1-3 dB while turning, heard as heavy zipper noise.
-+ *  - The 16-bit master does not affect the analog level, but it is the
-+ *    digital outputs' level.  TotalMix writes only the 16-bit during a
-+ *    wheel gesture, and the 8-bit once the wheel is at rest.
-+ *
-+ * So while the wheel turns, only the 16-bit is written, and the cache
-+ * follows the firmware's own count so the ALSA controls read the real
-+ * level.  A muted output ignores the wheel (see bf_panel_remute()).
-+ * Both sides move by the louder side's step, so a balance (hold-SELECT)
-+ * is kept.  Same output mapping as the MIX wheel (Phones = canon 1,
-+ * Opt = canon 2, else AN1/2).
-+ */
-+static void bf_panel_out_wheel_write(struct snd_usb_babyface *chip, int out,
-+				     u16 l, u16 r)
-+{
-+	bool muted = chip->muted[out];
-+	bool dim = out == 1 && chip->dim;
-+
-+	bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_out_reg16(muted, dim, l),
-+			BF_REG_MASTER_16 + 2 * out);
-+	bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_out_reg16(muted, dim, r),
-+			BF_REG_MASTER_16 + 2 * out + 1);
-+	chip->master[out][0] = l;
-+	chip->master[out][1] = r;
-+	/* A Phones change while DIM is engaged re-bases the restore. */
-+	if (chip->dim && out == 1) {
-+		chip->dim_saved[0] = l;
-+		chip->dim_saved[1] = r;
-+	}
-+	if (chip->master_kctl[out])
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &chip->master_kctl[out]->id);
-+}
-+
-+/* A click that follows the previous one within this gap moves twice as
-+ * far.  In the recordings the firmware doubled clicks up to 58 ms apart
-+ * and not from 67 ms.  A normal poll every ~21 ms can't tell those
-+ * apart, so after an OUT wheel click the panel is polled every
-+ * BF_PANEL_FAST_POLL_MS for BF_PANEL_FAST_HOLD_MS, and each click is
-+ * dated at the middle of the interval it was seen in.  A wrong guess is
-+ * fixed by the resync at rest below.
-+ */
-+#define BF_OUT_WHEEL_ACCEL_MS	62
-+#define BF_PANEL_FAST_POLL_MS	5
-+#define BF_PANEL_FAST_HOLD_MS	200
-+
-+/* Quiet time after the last click before the resync write. */
-+#define BF_OUT_WHEEL_RESYNC_MS	150
-+
-+/* The device's own OUT wheel range: below -90 dB a side is muted.
-+ * BF_OUT_WHEEL_MUTED is where a muted louder side is kept.
-+ */
-+#define BF_OUT_WHEEL_FLOOR	(-180)		/* half-dB */
-+#define BF_OUT_WHEEL_MUTED	(BF_OUT_WHEEL_FLOOR - 1)
-+/* Lowest level the 8-bit master is known to take (BF_MASTER_8_MIN). */
-+#define BF_OUT_WHEEL_8BIT_MIN	(BF_MASTER_8_MIN - BF_MASTER_8_0DB)
-+
-+/**
-+ * bf_out_wheel_step - the firmware's OUT wheel step, in half-dB
-+ * @half_db: the louder side's level before the click, in half-dB
-+ *
-+ * Measured on the headphone output (a tone looped into IN3/IN4, the
-+ * driver writing nothing):
-+ *
-+ *	-9.5 dB and up		0.5 dB per click
-+ *	-10 to -25.5 dB		1 dB
-+ *	-26 to -41.5 dB		1.5 dB
-+ *	-42 to -57.5 dB		2 dB
-+ *	-58 dB and down		3 dB
-+ *
-+ * A fast click moves twice as far.  Both sides move by the step of the
-+ * louder one, so a balance is kept.
-+ */
-+static int bf_out_wheel_step(int half_db)
-+{
-+	if (half_db >= -19)
-+		return 1;
-+	if (half_db >= -51)
-+		return 2;
-+	if (half_db >= -83)
-+		return 3;
-+	if (half_db >= -115)
-+		return 4;
-+	return 6;
-+}
-+
-+/* The wheel's view of one side: its own tracked level while the master
-+ * is still what the wheel wrote, else the master's level.
-+ */
-+static int bf_out_wheel_level(struct snd_usb_babyface *chip, int out, int ch)
-+{
-+	u16 step = chip->master[out][ch];
-+
-+	if (step == chip->panel_master_last[out][ch])
-+		return chip->panel_out_hdb[out][ch];
-+	if (!step)
-+		return BF_OUT_WHEEL_MUTED;
-+	return step - BF_MASTER_STEP_0DB;
-+}
-+
-+/* One click on both sides.  They move together, so a balance is kept.
-+ * When the louder side would go below the floor, both stop there and the
-+ * louder side mutes; from mute, turning up continues from the floor
-+ * (-90 dB up one step is -87).  A quieter side below the floor is muted
-+ * but keeps its offset, so the balance comes back as the level rises.
-+ */
-+static void bf_out_wheel_click(int db[2], int step)
-+{
-+	int louder = max(db[0], db[1]);
-+	int shift = step;
-+
-+	if (louder < BF_OUT_WHEEL_FLOOR) {
-+		if (step < 0)
-+			return;
-+		shift = BF_OUT_WHEEL_FLOOR - louder + step;
-+	} else if (louder + step < BF_OUT_WHEEL_FLOOR) {
-+		shift = BF_OUT_WHEEL_MUTED - louder;
-+	} else if (louder + step > 12) {
-+		shift = 12 - louder;
-+	}
-+	db[0] += shift;
-+	db[1] += shift;
-+}
-+
-+static void bf_panel_out_wheel(struct snd_usb_babyface *chip, int delta)
-+{
-+	int out = bf_panel_out_pair(chip);
-+	int dir = delta > 0 ? 1 : -1;
-+	int clicks = abs(delta);
-+	ktime_t now = ktime_get();
-+	bool fast;
-+	int ch, i, step, louder;
-+	int db[2];
-+	u16 next[2];
-+
-+	chip->panel_fast_until = jiffies +
-+				 msecs_to_jiffies(BF_PANEL_FAST_HOLD_MS);
-+	/* The click came some time since the previous poll: take the
-+	 * middle.  Clicks after the first in this poll came within one
-+	 * interval, so only the first can be slow.  A reversal starts a
-+	 * new turn.
-+	 */
-+	if (chip->panel_poll_t)
-+		now = ktime_sub(now,
-+				ktime_divns(ktime_sub(now, chip->panel_poll_t), 2));
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->muted[out]) {
-+		bf_panel_remute(chip, out);
-+		return;
-+	}
-+	fast = chip->panel_out_wheel_t &&
-+	       dir == chip->panel_out_wheel_dir &&
-+	       out == chip->panel_out_wheel_out &&
-+	       ktime_ms_delta(now, chip->panel_out_wheel_t) <
-+	       BF_OUT_WHEEL_ACCEL_MS;
-+	for (ch = 0; ch < 2; ch++)
-+		db[ch] = bf_out_wheel_level(chip, out, ch);
-+	for (i = 0; i < clicks; i++) {
-+		/* Muted, the louder side counts as the floor. */
-+		louder = max3(db[0], db[1], BF_OUT_WHEEL_FLOOR);
-+		step = dir * bf_out_wheel_step(louder);
-+		if (fast || i)
-+			step *= 2;
-+		bf_out_wheel_click(db, step);
-+	}
-+	for (ch = 0; ch < 2; ch++)
-+		next[ch] = db[ch] < BF_OUT_WHEEL_FLOOR ? 0 :
-+			   db[ch] + BF_MASTER_STEP_0DB;
-+	bf_panel_out_wheel_write(chip, out, next[0], next[1]);
-+	for (ch = 0; ch < 2; ch++) {
-+		chip->panel_master_last[out][ch] = next[ch];
-+		chip->panel_out_hdb[out][ch] = db[ch];
-+	}
-+	chip->panel_out_wheel_t = now;
-+	chip->panel_out_wheel_dir = dir;
-+	chip->panel_out_wheel_out = out;
-+	chip->panel_out_resync = true;
-+}
-+
-+/* Once the wheel has rested, write the wheel's level to the 8-bit (and
-+ * 16-bit) master, as TotalMix does at the end of a gesture.  The level
-+ * already follows the firmware's step rule, so this normally changes
-+ * nothing audible.  It fixes the rare click whose speed the driver
-+ * guessed wrong: one zone step per such click, smoothed by the
-+ * firmware.  Nothing is written below -64 dB, where the 8-bit codes the
-+ * device takes are unknown, nor after a mixer application has set the
-+ * master since (that write already set the device).
-+ */
-+static void bf_panel_out_resync(struct snd_usb_babyface *chip)
-+{
-+	int out, ch;
-+	int db[2];
+@@ -347,6 +399,7 @@ static int bf_mute_put(struct snd_kcontrol *kctl,
+ 	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
+ 	int out = bf_master_out[kctl->private_value];
+ 	bool muted = !ucontrol->value.integer.value[0];
 +	bool dim;
-+
-+	if (!chip->panel_out_resync ||
-+	    ktime_ms_delta(ktime_get(), chip->panel_out_wheel_t) <
-+	    BF_OUT_WHEEL_RESYNC_MS)
-+		return;
-+
-+	guard(mutex)(&chip->mutex);
-+	chip->panel_out_resync = false;
-+	out = chip->panel_out_wheel_out;
+ 	int ret = 0;
+ 
+ 	guard(mutex)(&chip->mutex);
+@@ -355,13 +408,15 @@ static int bf_mute_put(struct snd_kcontrol *kctl,
+ 	if (muted == chip->muted[out])
+ 		return 0;
+ 
 +	dim = out == 1 && chip->dim;
-+	for (ch = 0; ch < 2; ch++) {
-+		if (chip->master[out][ch] != chip->panel_master_last[out][ch])
-+			return;
-+		/* The level on the wire: 20 dB lower under DIM. */
-+		db[ch] = chip->panel_out_hdb[out][ch] -
-+			 (dim ? BF_DIM_STEPS : 0);
-+		if (db[ch] < BF_OUT_WHEEL_8BIT_MIN)
-+			return;
-+	}
-+	if (!chip->muted[out])
-+		bf_master_write(chip, out, false, dim, chip->master[out][0],
-+				chip->master[out][1]);
-+}
 +
-+/* IN-mode wheel: the gain of the SELECT-chosen channel(s) of the
-+ * IN-selected pair, +/-1 dB per click (manual sec. 5.1: SELECT steps
-+ * left/right/both, then the wheel changes the gain).  Writes the PANEL
-+ * gain registers 0x1A 0x000A+mic (cap_select.pcap 2026-08-24 - the
-+ * "ADC gain" family, which drives the same preamp as the GUI
-+ * 0x0000+mic; the cache tracks the raw either way).  Opt has no
-+ * preamp and SELECT None = no target.
+ 	/* TotalMix keeps the pre-mute fader value host-side, so unmute
+ 	 * restores it; mute is the 8-bit mute code and a zero 16-bit.
+ 	 */
+-	ret = bf_master_write(chip, out, muted, chip->master[out][0],
++	ret = bf_master_write(chip, out, muted, dim, chip->master[out][0],
+ 			      chip->master[out][1]);
+ 	if (ret < 0) {
+-		bf_master_write(chip, out, !muted, chip->master[out][0],
++		bf_master_write(chip, out, !muted, dim, chip->master[out][0],
+ 				chip->master[out][1]);
+ 		return ret;
+ 	}
+@@ -382,8 +437,17 @@ static u16 bf_xpoint_top(int src)
+ 	return src < BF_SRC_STEREO ? BF_FADER_TOP : BF_FADER_STEREO_TOP;
+ }
+ 
++/* (1 + w) / 2 of a level, w in hundredths (-100..100), rounded: 0x2000
++ * at w = 98 gives 0x1fae and its complement 0x0052, as TotalMix writes.
 + */
-+static void bf_panel_gain_wheel(struct snd_usb_babyface *chip, int delta)
++static u16 bf_width_part(u16 level, int w)
 +{
-+	int in, sel, base;
-+	u8 mics[2];
-+	int n = 0;
-+	int i;
-+
-+	guard(mutex)(&chip->mutex);
-+	in = READ_ONCE(chip->panel_in);
-+	sel = READ_ONCE(chip->panel_select);
-+	base = in == 2 ? 2 : 0;
-+	if (in == 3)
-+		return;
-+	if (sel == 3) {
-+		bf_panel_sel_hint(chip);
-+		return;
-+	}
-+	mics[n++] = base + (sel == 1 ? 1 : 0);
-+	if (sel == 2)
-+		mics[n++] = base + 1;
-+
-+	for (i = 0; i < n; i++) {
-+		int mic = mics[i];
-+		int db = clamp((int)chip->gain[mic] + delta,
-+				0, bf_gain_max_db(mic));
-+		u8 raw = bf_gain_raw(mic, db);
-+
-+		bf_vendor_write(chip, BF_REQ_GAIN, raw, BF_REG_PANEL_GAIN + mic);
-+		if (db != chip->gain[mic]) {
-+			chip->gain[mic] = db;
-+			bf_panel_notify_kctl(chip, chip->gain_kctl[mic]);
-+		}
-+	}
++	return (u16)(((u32)level * (u32)(100 + w) + 100) / 200);
 +}
 +
-+/* OUT-balance wheel (hold SELECT + wheel - manual sec. 5.1 "Output
-+ * Balance"): moves the stereo image of the OUT-selected output by
-+ * attenuating one side.  The louder side stays where it is; the other
-+ * moves by the OUT wheel's step for its distance below the louder one
-+ * (bf_out_wheel_step()), so the image moves in 0.5 dB steps near the
-+ * centre and faster towards one side, and that side mutes below the
-+ * wheel's floor.  The balance is read from the L/R masters, so the
-+ * gesture needs no state of its own, and the OUT wheel above moves both
-+ * sides by the same step, which keeps it.
+ /* What a mono input's (AN1-4) crosspoint carries on the wire for the
+  * level the mixer set, on side `left` (the L register) or not:
++ *  - an engaged MS processor mutes AN2 in the AN1/2 and PH3/4 blocks;
+  *  - the pair's Trim scales the level in every output's mix (the DSP
+  *    applies it globally, PROTOCOL.md "Trim"), as TotalMix's
+  *    fader x trim;
+@@ -391,7 +455,7 @@ static u16 bf_xpoint_top(int src)
+  *    cell staying zero (cap_ms2 writes 0x0000, not 0xffff).
+  * The cache (chip->xpoint) keeps the mixer's own level either way.
+  * Every write of a mono input's cell goes through here (the crosspoint
+- * write, the panel wheel), so faders, Trim, phase and the state
++ * write, the panel wheel), so faders, Trim, MS, phase and the state
+  * restore all agree, and nothing is written behind the cache.
+  *
+  * The cells are linear (0x16a0 = 0 dB), so the trim is the master
+@@ -406,7 +470,9 @@ static u16 bf_mono_cell(struct snd_usb_babyface *chip, int out, int src,
+ 
+ 	if (src >= BF_SRC_STEREO)
+ 		return level;
+-	if (chip->trim[src]) {
++	if (chip->ms_proc && src == 1 && out <= 1) {
++		v = 0;
++	} else if (chip->trim[src]) {
+ 		v = (v * bf_master_16bit(chip->trim[src] * 2) +
+ 		     BF_MASTER_0DB / 2) / BF_MASTER_0DB;
+ 		v = min_t(u32, v, BF_FADER_TOP);
+@@ -438,15 +504,38 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
+ 	const struct bf_source *s = &bf_sources[src];
+ 	u16 base_l = BF_REG_XPOINT_BASE_L + BF_REG_XPOINT_STRIDE * out;
+ 	u16 base_r = BF_REG_XPOINT_BASE_R + BF_REG_XPOINT_STRIDE * out;
+-	int ret;
++	int w, ret;
+ 
+-	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
+-			      bf_mono_cell(chip, out, src, l, true),
++	if (src < BF_SRC_STEREO) {
++		ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++				      bf_mono_cell(chip, out, src, l, true),
++				      base_l + s->idx_l);
++		if (ret < 0)
++			return ret;
++		return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++				       bf_mono_cell(chip, out, src, r, false),
++				       base_r + s->idx_r);
++	}
++
++	/* A stereo source's width, as TotalMix FX writes it: each output
++	 * side takes that side's level, (1 + w) / 2 of it from the source's
++	 * own channel and (1 - w) / 2 from the other one.  At +1.00 the
++	 * cross terms are 0.  In the order TotalMix sends them.
++	 */
++	w = chip->xwidth[src];
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(l, w),
+ 			      base_l + s->idx_l);
+ 	if (ret < 0)
+ 		return ret;
+-	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
+-			       bf_mono_cell(chip, out, src, r, false),
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(r, -w),
++			      base_r + s->idx_l);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(l, -w),
++			      base_l + s->idx_r);
++	if (ret < 0)
++		return ret;
++	return bf_vendor_write(chip, BF_REQ_CROSSPOINT, bf_width_part(r, w),
+ 			       base_r + s->idx_r);
+ }
+ 
+@@ -607,20 +696,15 @@ int babyface_create_masters(struct snd_usb_babyface *chip)
+ 	return 0;
+ }
+ 
+-int bf_preamp_state_write(struct snd_usb_babyface *chip)
++/* Boost's 0x21 commit value (bit 0 IN3, bit 1 IN4) is NOT a persisted register bit -
++ * PROTOCOL.md's "Ref level" section found it only in the one-shot 0x21
++ * value alongside the 0x17 state write, so it has to be re-sent
++ * alongside EVERY preamp write (phantom/PAD toggles, AN 1>2, link and
++ * the state replay included), or Boost would silently degrade to plain
++ * -10dBV the next time anything else touches this shared byte.
 + */
-+static void bf_panel_balance_wheel(struct snd_usb_babyface *chip, int delta)
++int bf_preamp_commit(struct snd_usb_babyface *chip)
+ {
+-	int ret;
+-
+-	ret = bf_vendor_write(chip, BF_REQ_PREAMP, chip->preamp, BF_REG_PREAMP);
+-	if (ret < 0)
+-		return ret;
+-	/* Boost's 0x21 commit value (0x0003) is NOT a persisted register
+-	 * bit - PROTOCOL.md's "Ref level" section found it only in the
+-	 * one-shot 0x21 value alongside the 0x17 state write, so it has
+-	 * to be re-sent alongside EVERY preamp write (phantom/PAD toggles
+-	 * included), or Boost would silently degrade to plain -10dBV the
+-	 * next time anything else touches this shared byte.
+-	 */
+ 	u16 boost = 0;
+ 	int i;
+ 
+@@ -630,6 +714,16 @@ int bf_preamp_state_write(struct snd_usb_babyface *chip)
+ 	return bf_vendor_write(chip, BF_REQ_PREAMP_COMMIT, boost, 0x0000);
+ }
+ 
++int bf_preamp_state_write(struct snd_usb_babyface *chip)
 +{
-+	int out = bf_panel_out_pair(chip);
-+	int db[2], ch, i, louder, bal, lim;
++	int ret;
 +
-+	guard(mutex)(&chip->mutex);
-+	if (chip->muted[out]) {
-+		bf_panel_remute(chip, out);
-+		return;
-+	}
-+	/* Read under the lock so the L/R pair is consistent with the
-+	 * master/mute/dim writers (they update chip->master[] under the
-+	 * same mutex).
-+	 */
-+	for (ch = 0; ch < 2; ch++)
-+		db[ch] = chip->master[out][ch] ?
-+			 chip->master[out][ch] - BF_MASTER_STEP_0DB :
-+			 BF_OUT_WHEEL_MUTED;
-+	louder = max(db[0], db[1]);
-+	if (louder < BF_OUT_WHEEL_FLOOR)
-+		return;
-+	/* bal > 0: the left side is the quieter one, the image is right. */
-+	bal = db[1] - db[0];
-+	for (i = 0; i < abs(delta); i++)
-+		bal += (delta > 0 ? 1 : -1) * bf_out_wheel_step(-abs(bal));
-+	lim = louder - BF_OUT_WHEEL_MUTED;
-+	bal = clamp(bal, -lim, lim);
-+	db[0] = bal > 0 ? louder - bal : louder;
-+	db[1] = bal < 0 ? louder + bal : louder;
-+	for (ch = 0; ch < 2; ch++)
-+		db[ch] = db[ch] < BF_OUT_WHEEL_FLOOR ? 0 :
-+			 db[ch] + BF_MASTER_STEP_0DB;
-+
-+	bf_panel_write_master(chip, out, db[0], db[1]);
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP, chip->preamp, BF_REG_PREAMP);
++	if (ret < 0)
++		return ret;
++	return bf_preamp_commit(chip);
 +}
 +
-+/* SET press (byte3 0x42 flash): toggle 48V phantom on the
-+ * SELECT-chosen mic(s) of the IN-selected pair.  The hardware only
-+ * does this in standalone mode (online, TotalMix ignores SET - no USB
-+ * write in the captures), but the driver IS the host: it writes the
-+ * preamp state itself and the P48 LEDs follow (the tuxmix-core
-+ * emulator, hardware-verified).  Restricted to IN mode + Ch1/2 (the
-+ * phantom-capable pair); Opt/Ch3/4 and SELECT None = no target.
-+ */
-+static void bf_panel_set_phantom(struct snd_usb_babyface *chip)
-+{
-+	int sel;
-+	u16 bits = 0;
-+	u16 old;
-+	int m;
+ /* Phase (polarity) invert (AN1-4 only, PROTOCOL.md "Phase toggle",
+  * hardware-verified 2026-08-23): NEGATE (bitwise NOT, not two's
+  * complement) the L crosspoint register on every output pair's block.
+@@ -1153,3 +1247,704 @@ int babyface_create_preamp(struct snd_usb_babyface *chip)
+ 	}
+ 	return 0;
+ }
 +
-+	guard(mutex)(&chip->mutex);
-+	sel = READ_ONCE(chip->panel_select);
-+	if (READ_ONCE(chip->panel_mix) || READ_ONCE(chip->panel_in) != 1)
-+		return;
-+	if (sel == 3) {
-+		bf_panel_sel_hint(chip);
-+		return;
-+	}
-+	if (sel != 1)
-+		bits |= BF_PREAMP_48V_MIC1;
-+	if (sel != 0)
-+		bits |= BF_PREAMP_48V_MIC2;
-+
-+	old = chip->preamp;
-+	/* One channel selected: toggle it.  Both selected: ALIGN both to
-+	 * the same state, so repeated SET presses cycle all-on <-> all-off
-+	 * (a mixed phantom state cannot persist with both selected).
-+	 */
-+	if (sel == 2) {
-+		if ((chip->preamp & bits) == bits)
-+			chip->preamp &= ~bits;
-+		else
-+			chip->preamp |= bits;
-+	} else {
-+		chip->preamp ^= bits;
-+	}
-+	if (bf_preamp_state_write(chip) < 0)
-+		chip->preamp = old;
-+	if ((chip->preamp ^ old) & BF_PREAMP_48V_MIC1)
-+		bf_panel_notify_kctl(chip, chip->phantom_kctl[0]);
-+	if ((chip->preamp ^ old) & BF_PREAMP_48V_MIC2)
-+		bf_panel_notify_kctl(chip, chip->phantom_kctl[1]);
-+	for (m = 0; m < 4; m++)
-+		chip->panel_mix_disp[m] = 0;
-+}
-+
-+static void bf_panel_notify(struct snd_usb_babyface *chip, int ctl)
-+{
-+	if (chip->panel_kctl[ctl])
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &chip->panel_kctl[ctl]->id);
-+}
-+
-+/* One 0x17 read + decode.  Called from the poll work.  The decoded state
-+ * (panel_button/wheel/in/out/select/mix/dim) is also read by the control
-+ * get callbacks, and panel_select is written by the SELECT control's
-+ * put(): those fields are shared between the worker and the ALSA control
-+ * layer, so every access to them goes through READ_ONCE()/WRITE_ONCE(),
-+ * which keeps the lock-free access defined and tear-free rather than a
-+ * plain data race (the worker is the only writer of the other fields).
-+ */
-+/* A SELECT press: the first one after an IN switch only shows the
-+ * selection, the next ones step it.  Returns the control to notify.
-+ * Caller holds chip->mutex, as bf_panel_select_put() does for the same
-+ * state.
-+ */
-+static struct snd_kcontrol *bf_panel_select_press(struct snd_usb_babyface *chip)
-+{
-+	int pair = READ_ONCE(chip->panel_in) - 1;
-+	int sel;
-+
-+	if (!chip->panel_select_known || pair < 0)
-+		return NULL;
-+	if (!chip->panel_select_armed) {
-+		/* Disarmed (IN switch since the last step): the press only
-+		 * shows the selection - the device steps it on the NEXT
-+		 * press (user-verified 2026-08-28).
-+		 */
-+		chip->panel_select_armed = true;
-+		return NULL;
-+	}
-+	sel = (READ_ONCE(chip->panel_select) + 1) & 3;
-+	WRITE_ONCE(chip->panel_select, sel);
-+	chip->panel_sel[pair] = sel;
-+	if (READ_ONCE(chip->panel_mix))
-+		bf_panel_mix_seed(chip);
-+	return chip->panel_select_kctl[pair];
-+}
-+
-+/* SELECT held long enough to be the OUT-balance gesture, not a tap. */
-+#define BF_PANEL_SEL_HOLD_MS	200
-+
-+static bool bf_panel_sel_held(struct snd_usb_babyface *chip)
-+{
-+	return chip->panel_sel_down &&
-+	       time_after_eq(jiffies, chip->panel_sel_t +
-+			     msecs_to_jiffies(BF_PANEL_SEL_HOLD_MS));
-+}
-+
-+/* byte2's mode class: 0 = fader (0x0x), 1 = OUT, 2 = IN (0x4x/0x5x/0x6x).
-+ * The OUT counter is a full byte (cap_set2.pcap) that starts at 0x80:
-+ * every value with bit 7 is OUT, including a carry past 0x9f, and none
-+ * of them is an IN position.
-+ */
-+static u8 bf_panel_cls(u8 b2)
-+{
-+	if (b2 & 0x80)
-+		return 1;
-+	return (b2 >> 4) == 0x0 ? 0 : 2;
-+}
-+
-+/* The IN position in byte2, 0 when byte2 holds none (fader or OUT). */
-+static int bf_panel_in_pos(u8 b2)
-+{
-+	if (b2 & 0x80)
-+		return 0;
-+	return bf_panel_in_decode((b2 >> BF_PANEL_IN_SHIFT) & 0x7);
-+}
-+
-+static void bf_panel_tick(struct snd_usb_babyface *chip)
-+{
-+	u8 st[4];
-+	int delta, in, out;
-+	bool dim;
-+	u8 cls, pcls;
-+	int btn;
-+	bool mix_flash, fader_now;
-+
-+	if (bf_vendor_read(chip, BF_REQ_PREAMP, BF_REG_PANEL_READ, st) < 0)
-+		return;	/* device gone / busy - retry next tick */
-+
-+	if (!chip->panel_seen) {
-+		chip->panel_seen = true;
-+		memcpy(chip->panel_prev, st, sizeof(st));
-+		/* Seed the state controls from the first snapshot. */
-+		in = bf_panel_in_pos(st[2]);
-+		scoped_guard(mutex, &chip->mutex) {
-+			if (in)
-+				WRITE_ONCE(chip->panel_in, in);
-+			/* The IN pair is only known from here on: pick up its
-+			 * selection (kept across a suspend, or set by alsactl).
-+			 */
-+			bf_panel_sel_load(chip);
-+			out = bf_panel_out_decode(st[1] & 0x07);
-+			if (out)
-+				WRITE_ONCE(chip->panel_out, out);
-+			WRITE_ONCE(chip->panel_mix, !!(st[0] & 0x80));
-+			/* Already in MIX: start the wheel from the crosspoint,
-+			 * as a MIX press does, not from 0 dB.
-+			 */
-+			if (chip->panel_mix)
-+				bf_panel_mix_seed(chip);
-+		}
-+		WRITE_ONCE(chip->panel_saw_fader, (st[2] >> 4) == 0x0);
-+		WRITE_ONCE(chip->panel_dim, !!(st[1] & 0x20));
-+		/* The card is registered before the first poll: tell the
-+		 * clients that read the state before it was known.
-+		 */
-+		bf_panel_notify(chip, BF_PANEL_KCTL_IN);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_OUT);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_MIX);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_DIM);
-+		return;
-+	}
-+
-+	/* Button flash (byte3 over the 0x40 idle base).  Notify on the
-+	 * edge, as the other flash-driven controls do, so a subscriber sees
-+	 * each press once rather than on every poll while it is held.
-+	 */
-+	btn = bf_panel_button_decode(st[3]);
-+	if (btn && chip->panel_prev[3] != st[3]) {
-+		WRITE_ONCE(chip->panel_button, btn);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_BUTTON);
-+	}
-+
-+	/* Wheel: signed 4-bit wrap delta of the byte2 low nibble - only
-+	 * while the mode class is unchanged.  A mode switch (IN 0x4x ->
-+	 * fader 0x0x on a MIX press, or the OUT counter carrying 0x8F ->
-+	 * 0x90 - the OUT counter is a full byte, cap_set2.pcap) must not
-+	 * be read as a wheel jump (see bf_panel_cls()).
-+	 */
-+	cls = bf_panel_cls(st[2]);
-+	pcls = bf_panel_cls(chip->panel_prev[2]);
-+	delta = (int)(st[2] & 0x0f) - (int)(chip->panel_prev[2] & 0x0f);
-+	if (delta > 8)
-+		delta -= 16;
-+	else if (delta < -8)
-+		delta += 16;
-+	/* A SELECT released in this same poll no longer holds. */
-+	if (st[3] != BF_PANEL_FLASH_SELECT)
-+		chip->panel_sel_down = false;
-+	/* Nor is a click read as a turn when the IN pair or the output
-+	 * changed in the same poll: it would go to the one left behind.
-+	 */
-+	if (bf_panel_in_pos(st[2]) != bf_panel_in_pos(chip->panel_prev[2]) ||
-+	    (st[1] & 0x07) != (chip->panel_prev[1] & 0x07))
-+		delta = 0;
-+	if (delta && cls == pcls) {
-+		WRITE_ONCE(chip->panel_wheel,
-+			   clamp(READ_ONCE(chip->panel_wheel) + delta,
-+				 SHRT_MIN, SHRT_MAX));
-+		bf_panel_notify(chip, BF_PANEL_KCTL_WHEEL);
-+		/* Wheel by mode (LINUX-VALIDATION sec. 12, the TotalMix
-+		 * emulator): MIX -> monitoring level, OUT (0x8x/0x9x) -> the
-+		 * selected output master (or its balance while SELECT is
-+		 * held), IN (0x4x/0x5x/0x6x) -> the SELECT-chosen preamp
-+		 * gain.
-+		 */
-+		if (READ_ONCE(chip->panel_mix))
-+			bf_panel_mix_wheel(chip, delta);
-+		else if (bf_panel_sel_held(chip) && cls == 1)
-+			bf_panel_balance_wheel(chip, delta);
-+		else if (cls == 1)
-+			bf_panel_out_wheel(chip, delta);
-+		else if (cls == 2)
-+			bf_panel_gain_wheel(chip, delta);
-+	}
-+	bf_panel_out_resync(chip);
-+
-+	/* Selections - keep the previous when the field is not in range
-+	 * (the fader-mode readback drops the IN position bits).
-+	 */
-+	in = bf_panel_in_pos(st[2]);
-+	if (in && in != READ_ONCE(chip->panel_in)) {
-+		scoped_guard(mutex, &chip->mutex) {
-+			WRITE_ONCE(chip->panel_in, in);
-+			/* The unit keeps one SELECT selection per IN
-+			 * pair, and an IN switch does not clear it
-+			 * (hardware-verified 2026-10-02: back on Ch 1/2
-+			 * after a trip through Ch 3/4, the first SELECT
-+			 * press showed the L it had left, while Ch 3/4
-+			 * showed nothing).  Switch to the new pair's.
-+			 */
-+			bf_panel_sel_load(chip);
-+			/* The LEDs go dark on an IN switch: the next
-+			 * SELECT press only shows the selection again (no
-+			 * step), the one after that steps it
-+			 * (user-verified 2026-08-28).
-+			 */
-+			chip->panel_select_armed = false;
-+		}
-+		bf_panel_notify(chip, BF_PANEL_KCTL_IN);
-+	}
-+	out = bf_panel_out_decode(st[1] & 0x07);
-+	if (out && out != READ_ONCE(chip->panel_out)) {
-+		WRITE_ONCE(chip->panel_out, out);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_OUT);
-+	}
-+
-+	/* Back from OUT mode to IN: the LEDs went dark, and the next SELECT
-+	 * press only shows the selection again, as after an IN switch
-+	 * (checked on the unit 2026-12-09: Left, OUT, a SELECT tap, IN,
-+	 * then SELECT showed Left).
-+	 */
-+	if (pcls == 1 && cls == 2) {
-+		guard(mutex)(&chip->mutex);
-+		chip->panel_select_armed = false;
-+	}
-+
-+	/* SELECT press cycles the channel selection L -> R -> both -> none
-+	 * -> L (manual sec. 5.1).  The state is NOT in the readback
-+	 * (panelprobe 2026-08-24), so it is tracked host-side.  Not in OUT
-+	 * mode: there SELECT starts the balance gesture and the unit keeps
-+	 * its selection (same check).
-+	 */
-+	if (st[3] == BF_PANEL_FLASH_SELECT &&
-+	    chip->panel_prev[3] != BF_PANEL_FLASH_SELECT && cls != 1) {
-+		struct snd_kcontrol *kctl;
-+
-+		scoped_guard(mutex, &chip->mutex)
-+			kctl = bf_panel_select_press(chip);
-+		if (kctl)
-+			snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+				       &kctl->id);
-+	}
-+	/* SELECT hold (the OUT-balance gesture, manual sec. 5.1 "Output
-+	 * Balance"): a tap flashes byte3 0x50 for ~2-3 frames at 20 Hz
-+	 * (~100-150 ms - selhold_probe2), a hold keeps it sustained, and
-+	 * byte0 does NOT gain the 0x80 engaged bit - so the duration is
-+	 * the only discriminator, timed rather than counted in polls: the
-+	 * poll interval is a module parameter and drops to 5 ms after an
-+	 * OUT wheel click.
-+	 */
-+	if (st[3] != BF_PANEL_FLASH_SELECT) {
-+		chip->panel_sel_down = false;
-+	} else if (!chip->panel_sel_down) {
-+		chip->panel_sel_down = true;
-+		chip->panel_sel_t = jiffies;
-+	}
-+
-+	/* SET (A) press: host-side 48V phantom toggle on the
-+	 * SELECT-chosen mic(s) (see bf_panel_set_phantom).  In IN mode
-+	 * only: panel_in keeps the last IN pair through OUT mode, and a SET
-+	 * there must not switch 48V on a mic nobody is looking at.
-+	 */
-+	if (st[3] == BF_PANEL_FLASH_SET &&
-+	    chip->panel_prev[3] != BF_PANEL_FLASH_SET && cls == 2)
-+		bf_panel_set_phantom(chip);
-+
-+	/* DIM is a software-assignable button. Report presses without
-+	 * choosing a monitor output or changing any gain in the driver.
-+	 */
-+	if (st[3] == BF_PANEL_FLASH_DIM &&
-+	    chip->panel_prev[3] != BF_PANEL_FLASH_DIM) {
-+		chip->dim_press_count = (chip->dim_press_count + 1) & 0x7fffffff;
-+		if (chip->dim_press_kctl)
-+			snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+				       &chip->dim_press_kctl->id);
-+	}
-+
-+	/* MIX (fader mode) - HOST-latched, like TotalMix (cap_mix.pcap,
-+	 * cap_select2.pcap): the raw press readback is `0D 0D 41 44` -
-+	 * byte3 flash 0x44, NO engaged bit, byte2 still in the current
-+	 * mode.  The host acks the flash with `0x17 0x8480 0x8C80` -> the
-+	 * device latches fader mode (byte0/1 gain the 0x80 bit, byte2 =
-+	 * 0x00+n counter) and STAYS there after the physical release; the
-+	 * SECOND 0x44 flash exits it (`0x17 0x0400 0x8000` + `0x8080`).
-+	 * A mode button (IN/OUT/SET) pressed during MIX makes the device
-+	 * leave fader mode by itself -> same exit writes (the user: IN
-+	 * must return to gain control).  `panel_saw_fader` gates the
-+	 * device-driven exit so a pre-ack readback (byte2 still 0x4x
-+	 * while the 0x44 flash shows) never ends MIX before it started.
-+	 */
-+	mix_flash = st[3] == BF_PANEL_FLASH_MIX &&
-+		    chip->panel_prev[3] != BF_PANEL_FLASH_MIX;
-+	fader_now = (st[2] >> 4) == 0x0;
-+
-+	/* The 0x17 writes below go under the mutex, like every other 0x17
-+	 * write: a preamp write and its 0x21 commit must not have one of
-+	 * these in between.
-+	 */
-+	if (mix_flash) {
-+		if (READ_ONCE(chip->panel_mix)) {
-+			scoped_guard(mutex, &chip->mutex) {
-+				bf_vendor_write(chip, BF_REQ_PREAMP, 0x0400,
-+						0x8000);
-+				bf_vendor_write(chip, BF_REQ_PREAMP, 0x0400,
-+						0x8080);
-+			}
-+			WRITE_ONCE(chip->panel_mix, false);
-+			WRITE_ONCE(chip->panel_saw_fader, false);
-+		} else {
-+			u8 targets[2];
-+			int disp, m, n;
-+
-+			guard(mutex)(&chip->mutex);
-+			bf_vendor_write(chip, BF_REQ_PREAMP, 0x8480, 0x8c80);
-+			WRITE_ONCE(chip->panel_mix, true);
-+			/* Seed the monitoring level at the reference
-+			 * crosspoint's current value so the first wheel
-+			 * click doesn't jump from -inf (the reference =
-+			 * the first SELECT-chosen channel of the IN pair;
-+			 * Opt = the AS1/2 pair).
-+			 */
-+			bf_panel_mix_seed(chip);
-+			/* Seed the VU display shadow at the CURRENT level
-+			 * (cap_panel.pcap: TotalMix writes the display value
-+			 * of the current fader on engage - 10 in that
-+			 * session - not a hard 0; cap_mix's 0 was because the
-+			 * fader sat at the bottom).  Only the channels the
-+			 * wheel moves, the same ones it writes on a click.
-+			 */
-+			for (m = 0; m < 4; m++)
-+				chip->panel_mix_disp[m] = 0;
-+			disp = bf_mix_display(chip->panel_mix_db2);
-+			n = bf_panel_mix_targets(chip, targets);
-+			for (m = 0; m < n; m++) {
-+				if (targets[m] >= 4)
-+					continue;
-+				bf_vendor_write(chip, BF_REQ_GAIN, (u16)disp,
-+						BF_REG_PANEL_GAIN + targets[m]);
-+				chip->panel_mix_disp[targets[m]] = disp;
-+			}
-+		}
-+		bf_panel_notify(chip, BF_PANEL_KCTL_MIX);
-+	}
-+	if (fader_now) {
-+		/* Do not re-arm the gate on a tick that just left MIX:
-+		 * the device's byte2 can still show fader mode for a
-+		 * frame or two after the exit writes.
-+		 */
-+		if (READ_ONCE(chip->panel_mix))
-+			WRITE_ONCE(chip->panel_saw_fader, true);
-+	} else if (READ_ONCE(chip->panel_mix) && READ_ONCE(chip->panel_saw_fader) &&
-+		   st[3] != BF_PANEL_FLASH_MIX) {
-+		/* device left fader mode by itself (IN/OUT/SET press) */
-+		scoped_guard(mutex, &chip->mutex) {
-+			bf_vendor_write(chip, BF_REQ_PREAMP, 0x0400, 0x8000);
-+			bf_vendor_write(chip, BF_REQ_PREAMP, 0x0400, 0x8080);
-+		}
-+		WRITE_ONCE(chip->panel_mix, false);
-+		WRITE_ONCE(chip->panel_saw_fader, false);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_MIX);
-+	}
-+
-+	dim = !!(st[1] & 0x20);
-+	if (dim != READ_ONCE(chip->panel_dim)) {
-+		WRITE_ONCE(chip->panel_dim, dim);
-+		bf_panel_notify(chip, BF_PANEL_KCTL_DIM);
-+	}
-+
-+	memcpy(chip->panel_prev, st, sizeof(st));
-+}
-+
-+void babyface_panel_work(struct work_struct *work)
-+{
-+	struct snd_usb_babyface *chip = container_of(work,
-+			struct snd_usb_babyface, panel_work.work);
-+	unsigned int ms;
-+
-+	if (READ_ONCE(chip->shutdown))
-+		return;
-+	bf_panel_tick(chip);
-+	chip->panel_poll_t = ktime_get();
-+	if (chip->panel_restore &&
-+	    time_after_eq(jiffies, chip->panel_start + 3 * HZ))
-+		WRITE_ONCE(chip->panel_restore, false);
-+	/* Poll fast for a moment after an OUT wheel click.  Once the window
-+	 * is over, keep its end at "now": left alone it would fall 2^31
-+	 * jiffies behind and test as in the future again on 32-bit.
-+	 */
-+	if (time_before(jiffies, chip->panel_fast_until)) {
-+		ms = BF_PANEL_FAST_POLL_MS;
-+	} else {
-+		chip->panel_fast_until = jiffies;
-+		ms = chip->panel_poll_ms;
-+	}
-+	schedule_delayed_work(&chip->panel_work, msecs_to_jiffies(ms));
-+}
-+
-+void babyface_panel_start(struct snd_usb_babyface *chip)
-+{
-+	chip->panel_seen = false;
-+	/* The SELECT channel selection is not in the readback, so the
-+	 * driver follows it from the presses.  The unit keeps one per IN
-+	 * pair across a driver reload and even a power cycle, with the LEDs
-+	 * dark until the next SELECT press, which shows it again instead of
-+	 * stepping (hardware-verified 2026-09-29: after an unplug, the
-+	 * first press lit both channels).  What panel_sel[] holds comes
-+	 * from before a suspend, from alsactl after a boot, or is not
-+	 * known, and an unknown selection targets nothing: SET, the IN
-+	 * wheel and the MIX wheel then do nothing rather than act on the
-+	 * wrong channel, until "Front Panel Select" is set to what the LEDs
-+	 * show.
-+	 */
-+	bf_panel_sel_load(chip);
-+	chip->panel_select_armed = false;
-+	chip->panel_fast_until = jiffies;
-+	chip->panel_poll_t = 0;
-+	/* No master holds 0xffff: the wheel starts from the masters. */
-+	memset(chip->panel_master_last, 0xff, sizeof(chip->panel_master_last));
-+	schedule_delayed_work(&chip->panel_work, 0);
-+}
-+
-+void babyface_panel_stop(struct snd_usb_babyface *chip)
-+{
-+	cancel_delayed_work_sync(&chip->panel_work);
-+}
-+
-+/* The button/wheel controls hold the LATEST state and are NOT consumed
-+ * on read: wireplumber subscribes to every notifying control and reads
-+ * it, so a clear-on-get would let another reader eat the event.  Each
-+ * consumer tracks its own baseline and acts on changes (the button is a
-+ * last-press code, the wheel an accumulated signed delta).  VOLATILE
-+ * keeps alsactl from caching them.
-+ */
-+static int bf_panel_button_info(struct snd_kcontrol *kctl,
-+				struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, BF_PANEL_BTN_DIM + 1,
-+					 bf_panel_button_texts);
-+}
-+
-+static int bf_panel_button_get(struct snd_kcontrol *kctl,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.enumerated.item[0] = READ_ONCE(chip->panel_button);
-+	return 0;
-+}
-+
-+static int bf_panel_wheel_info(struct snd_kcontrol *kctl,
-+			       struct snd_ctl_elem_info *uinfo)
++static int bf_pitch_info(struct snd_kcontrol *kctl,
++			 struct snd_ctl_elem_info *uinfo)
 +{
 +	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
 +	uinfo->count = 1;
-+	uinfo->value.integer.min = SHRT_MIN;
-+	uinfo->value.integer.max = SHRT_MAX;
-+	uinfo->value.integer.step = 1;
++	uinfo->value.integer.min = -50;		/* -5.0 % */
++	uinfo->value.integer.max = 50;		/* +5.0 % */
++	uinfo->value.integer.step = 1;		/* 0.1 % */
 +	return 0;
 +}
 +
-+static int bf_panel_wheel_get(struct snd_kcontrol *kctl,
-+			      struct snd_ctl_elem_value *ucontrol)
++static int bf_pitch_get(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] = READ_ONCE(chip->panel_wheel);
-+	return 0;
-+}
-+
-+static int bf_panel_in_info(struct snd_kcontrol *kctl,
-+			    struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, 4, bf_panel_in_texts);
-+}
-+
-+static int bf_panel_in_get(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.enumerated.item[0] = READ_ONCE(chip->panel_in);
-+	return 0;
-+}
-+
-+static int bf_panel_out_info(struct snd_kcontrol *kctl,
-+			     struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, 4, bf_panel_out_texts);
-+}
-+
-+static int bf_panel_out_get(struct snd_kcontrol *kctl,
-+			    struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.enumerated.item[0] = READ_ONCE(chip->panel_out);
-+	return 0;
-+}
-+
-+static int bf_panel_select_info(struct snd_kcontrol *kctl,
-+				struct snd_ctl_elem_info *uinfo)
-+{
-+	return snd_ctl_enum_info(uinfo, 1, 5, bf_panel_select_texts);
-+}
-+
-+static int bf_panel_select_get(struct snd_kcontrol *kctl,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	s8 sel;
 +
 +	guard(mutex)(&chip->mutex);
-+	sel = chip->panel_sel[kctl->private_value];
-+
-+	ucontrol->value.enumerated.item[0] = sel >= 0 ? sel : 4;
++	ucontrol->value.integer.value[0] = chip->pitch;
 +	return 0;
 +}
 +
-+/* Writable so software (or the user, after a driver reload) can
-+ * re-sync the host-tracked SELECT state to the physical card - the
-+ * L/R/both/none state is NOT in the 0x17 readback, and the unit keeps
-+ * one per IN pair across reloads and power cycles, so the driver cannot
-+ * know it after a load.  Writing what the LEDs show for the pair now
-+ * selected tells it (TotalMix parity: it also lets software select
-+ * channels directly).
-+ */
-+static int bf_panel_select_put(struct snd_kcontrol *kctl,
-+			       struct snd_ctl_elem_value *ucontrol)
++static int bf_pitch_put(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	unsigned int v = ucontrol->value.enumerated.item[0];
-+	int pair = kctl->private_value;
-+	/* alsactl restores the values of its last store shortly after
-+	 * every probe.
-+	 */
-+	bool restore = READ_ONCE(chip->panel_restore);
-+	s8 sel = v < 4 ? v : -1;
++	long np = ucontrol->value.integer.value[0];
++	int p, ret = 0;
 +
-+	if (v > 4)
++	if (np < -50 || np > 50)
 +		return -EINVAL;
-+	/* After a boot they are what there is.  After a re-probe the unit
-+	 * may have taken SELECT presses since that store, and a wrong
-+	 * selection makes SET and the wheels act on a channel that is not
-+	 * the lit one: leave the pair unknown, as for a never-seen pair.
-+	 * Fail the write instead of dropping it silently, so the caller
-+	 * (alsactl restoring a stale store) sees it did not take; writes
-+	 * succeed once the restore window is over.
-+	 */
-+	if (restore && chip->reprobe)
-+		return -EAGAIN;
++	p = np;
 +
 +	guard(mutex)(&chip->mutex);
 +	if (chip->shutdown)
 +		return -ENODEV;
-+	if (pair == READ_ONCE(chip->panel_in) - 1 && !restore && sel >= 0)
-+		/* Set while the LEDs show the selection: the next press steps
-+		 * it.
++	if (p == chip->pitch)
++		return ret;
++
++	/* The DDS quad is a ratio on top of the family rate, the same at
++	 * every sample rate; bf_pitch_write() sends it with the settings
++	 * keepalive that commits it.
++	 */
++	ret = bf_pitch_write(chip, p);
++	if (ret < 0)
++		return ret;
++	chip->pitch = p;
++	return 1;
++}
++
++static int bf_loopback_get(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int out = kctl->private_value;
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->loopback[out];
++	return 0;
++}
++
++/* Write the full 30-channel loopback map: pair (2*out, 2*out+1) at
++ * `on` (0x0001/0x0000), all other channels cleared - exactly what
++ * TotalMix sends on every loopback toggle (cap_loopback2.pcap).  The
++ * full-map write is also the reliable OFF (the old per-pair write
++ * sometimes failed to disengage on the hardware).
++ */
++int bf_loopback_write_map(struct snd_usb_babyface *chip, int out,
++			  bool on)
++{
++	int ch, ret;
++
++	for (ch = 0; ch < BF_LOOPBACK_CHANNELS; ch++) {
++		u16 val = (on && (ch == out * 2 || ch == out * 2 + 1))
++			  ? 0x0001 : 0x0000;
++
++		ret = bf_vendor_write(chip, BF_REQ_LOOPBACK, val, ch);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
++}
++
++static int bf_loopback_put(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int out = kctl->private_value;
++	bool on = ucontrol->value.integer.value[0];
++	int prev = -1, notify = -1;
++	int i, ret = 0;
++
++	scoped_guard(mutex, &chip->mutex) {
++		if (chip->shutdown)
++			return -ENODEV;
++		if (on == chip->loopback[out])
++			return 0;
++		for (i = 0; i < 6; i++)
++			if (chip->loopback[i])
++				prev = i;
++		ret = bf_loopback_write_map(chip, out, on);
++		if (ret < 0)
++			return ret;
++		/* Single-active model (TotalMix writes one pair at 0x0001,
++		 * the rest 0x0000): toggling one output clears the others.
++		 * The cleared one did not get its own put(), so tell user
++		 * space.
 +		 */
-+		chip->panel_select_armed = true;
-+	if (sel == chip->panel_sel[pair])
++		memset(chip->loopback, 0, sizeof(chip->loopback));
++		chip->loopback[out] = on;
++		if (on && prev >= 0 && prev != out)
++			notify = prev;
++		ret = 1;
++	}
++	if (notify >= 0 && chip->loopback_kctl[notify])
++		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
++			       &chip->loopback_kctl[notify]->id);
++	return ret;
++}
++
++static int bf_an12_get(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->an12;
++	return 0;
++}
++
++static int bf_an12_put(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	bool an12 = ucontrol->value.integer.value[0];
++	u16 v;
++	int ret = 0;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (an12 == chip->an12)
 +		return 0;
-+	chip->panel_sel[pair] = sel;
-+	if (pair == READ_ONCE(chip->panel_in) - 1) {
-+		bf_panel_sel_load(chip);
-+		if (READ_ONCE(chip->panel_mix))
-+			bf_panel_mix_seed(chip);
++	v = (chip->linked ? 0x0400 : 0x0000) | (an12 ? 0x1000 : 0x0000);
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP, v, 0x1000);
++	if (ret < 0)
++		return ret;
++	ret = bf_preamp_commit(chip);
++	if (ret < 0)
++		return ret;
++	chip->an12 = an12;
++	return 1;
++}
++
++/* Clock source (PROTOCOL.md "Clock source / no-lock state",
++ * hardware-verified 2026-08-22, clktest.c): NOT a register write at
++ * all - only the BF_REG_KEEPALIVE_SETTINGS word changes (bit 2 =
++ * Optical). Matches the naming TuxMix's ALSA backend already looks
++ * for ("Sample Clock Source", the same name found on the stock
++ * snd-usb-audio Class-Compliant driver) so it picks this control up
++ * with zero changes on that side.
++ */
++static const char *const bf_clock_texts[] = {
++	"Internal", "Optical In", NULL
++};
++
++static int bf_clock_info(struct snd_kcontrol *kctl,
++			 struct snd_ctl_elem_info *uinfo)
++{
++	return snd_ctl_enum_info(uinfo, 1, 2, bf_clock_texts);
++}
++
++static int bf_clock_get(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.enumerated.item[0] = chip->clock_optical ? 1 : 0;
++	return 0;
++}
++
++static int bf_clock_put(struct snd_kcontrol *kctl,
++			struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	unsigned int item = ucontrol->value.enumerated.item[0];
++	bool optical;
++	int ret = 0;
++
++	if (item > 1)
++		return -EINVAL;
++	optical = item;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (optical == chip->clock_optical)
++		return 0;
++	chip->clock_optical = optical;
++	ret = bf_settings_write(chip);
++	if (ret < 0) {
++		chip->clock_optical = !optical;
++		return ret;
 +	}
 +	return 1;
 +}
 +
-+/* Shared boolean get - private_value selects mix (0) / dim (1). */
-+static int bf_panel_bool_get(struct snd_kcontrol *kctl,
-+			     struct snd_ctl_elem_value *ucontrol)
++/* Optical Out format: bit 10 of the same BF_REG_KEEPALIVE_SETTINGS
++ * word (PROTOCOL.md, LINUX-VALIDATION.md section 7).  The single optical
++ * port carries ADAT by default; S/PDIF mode uses only AS1/2.  Like the
++ * clock source, this is not a register write of its own.
++ */
++static const char *const bf_optical_texts[] = {
++	"ADAT", "S/PDIF", NULL
++};
++
++static int bf_optical_info(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_info *uinfo)
++{
++	return snd_ctl_enum_info(uinfo, 1, 2, bf_optical_texts);
++}
++
++static int bf_optical_get(struct snd_kcontrol *kctl,
++			  struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
 +
-+	ucontrol->value.integer.value[0] =
-+		kctl->private_value ? READ_ONCE(chip->panel_dim) : READ_ONCE(chip->panel_mix);
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.enumerated.item[0] = chip->optical_spdif ? 1 : 0;
 +	return 0;
 +}
 +
-+static int bf_dim_press_info(struct snd_kcontrol *kctl,
-+			     struct snd_ctl_elem_info *uinfo)
++static int bf_optical_put(struct snd_kcontrol *kctl,
++			  struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	unsigned int item = ucontrol->value.enumerated.item[0];
++	bool spdif;
++	int ret = 0;
++
++	if (item > 1)
++		return -EINVAL;
++	spdif = item;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (spdif == chip->optical_spdif)
++		return 0;
++	chip->optical_spdif = spdif;
++	ret = bf_settings_write(chip);
++	if (ret < 0) {
++		chip->optical_spdif = !spdif;
++		return ret;
++	}
++	return 1;
++}
++
++static int bf_link_get(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->linked;
++	return 0;
++}
++
++static int bf_link_put(struct snd_kcontrol *kctl,
++		       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	bool linked = ucontrol->value.integer.value[0];
++	u16 v;
++	int ret = 0;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (linked == chip->linked)
++		return 0;
++	v = (linked ? 0x0400 : 0x0000) | (chip->an12 ? 0x1000 : 0x0000);
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP, v, 0x1000);
++	if (ret < 0)
++		return ret;
++	ret = bf_preamp_commit(chip);
++	if (ret < 0)
++		return ret;
++	chip->linked = linked;
++	return 1;
++}
++
++/* AN2's cells in the AN1/2 and PH3/4 blocks, from the cache. */
++static int bf_ms_write(struct snd_usb_babyface *chip)
++{
++	int out, ret;
++
++	for (out = 0; out <= 1; out++) {
++		ret = bf_xpoint_write(chip, out, 1, chip->xpoint[out][1][0],
++				      chip->xpoint[out][1][1]);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
++}
++
++static int bf_ms_get(struct snd_kcontrol *kctl,
++		     struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->ms_proc;
++	return 0;
++}
++
++/* MS-proc: engage per the cap_ms2.pcap ON pattern - 0x0000 in the
++ * four AN2 (side) crosspoints, AN1/2 0x0001/0x001B and PH3/4
++ * 0x0035/0x004F - the side path is muted (ear-verified 2026-08-26
++ * with the mic on AN2: MS ON = silence); release restores each
++ * block's cached fader values (host-side, like TotalMix).  The mute
++ * lives in bf_mono_cell(), so a fader write while engaged stays muted
++ * and the state restore replays it from the cache.
++ * (The 0x1000/0x0004 writes are the DISENGAGE restore values seen in
++ * cap_ms2 - the driver had them inverted on the engage path.)
++ */
++static int bf_ms_put(struct snd_kcontrol *kctl,
++		     struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	bool on = ucontrol->value.integer.value[0];
++	int ret;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (on == chip->ms_proc)
++		return 0;
++	/* The flag first: bf_xpoint_write() mutes AN2 in the AN1/2 and
++	 * PH3/4 blocks while it is set (bf_mono_cell), and writes each
++	 * block's cached level back, phase and trim included, when it is
++	 * cleared.  On a failed write the old state goes back, on the wire
++	 * too as far as it goes.
++	 */
++	chip->ms_proc = on;
++	ret = bf_ms_write(chip);
++	if (ret < 0) {
++		chip->ms_proc = !on;
++		bf_ms_write(chip);
++		return ret;
++	}
++	return 1;
++}
++
++/* DIM: 20 dB off the Phones master (out 1, both registers, see
++ * bf_dim_step()), plus the 0x17 wVal=0x2000 wIdx=0x2000 flag; release
++ * restores the pre-DIM master.  The master cache keeps the real volume.
++ * TotalMix dims whichever output its Main Out names; that setting lives
++ * on the host only (reassigning it writes nothing), and Phones is what
++ * it names on a Babyface Pro out of the box.
++ */
++static int bf_dim_get(struct snd_kcontrol *kctl,
++		      struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->dim;
++	return 0;
++}
++
++/* Apply DIM on the wire.  chip->mutex must be held by the caller, the
++ * "Dim Switch" put.
++ */
++int bf_dim_apply(struct snd_usb_babyface *chip, bool on)
++{
++	bool old = chip->dim;
++	bool muted = chip->muted[1];
++	u16 step_l, step_r;
++	int ret;
++
++	lockdep_assert_held(&chip->mutex);
++	if (on) {
++		chip->dim_saved[0] = chip->master[1][0];
++		chip->dim_saved[1] = chip->master[1][1];
++	}
++	chip->dim = on;
++	step_l = on ? chip->master[1][0] : chip->dim_saved[0];
++	step_r = on ? chip->master[1][1] : chip->dim_saved[1];
++	ret = bf_vendor_write(chip, BF_REQ_GAIN,
++			      bf_out_reg8(muted, on, step_l),
++			      BF_REG_MASTER_8 + 2 * 1);
++	if (ret < 0)
++		goto out;
++	ret = bf_vendor_write(chip, BF_REQ_GAIN,
++			      bf_out_reg8(muted, on, step_r),
++			      BF_REG_MASTER_8 + 2 * 1 + 1);
++	if (ret < 0)
++		goto out;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			      bf_out_reg16(muted, on, step_l),
++			      BF_REG_MASTER_16 + 2 * 1);
++	if (ret < 0)
++		goto out;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
++			      bf_out_reg16(muted, on, step_r),
++			      BF_REG_MASTER_16 + 2 * 1 + 1);
++	if (ret < 0)
++		goto out;
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP,
++			      on ? 0x2000 : 0x0000, 0x2000);
++	if (ret < 0)
++		goto out;
++	return 0;
++out:
++	chip->dim = old;
++	return ret;
++}
++
++static int bf_dim_put(struct snd_kcontrol *kctl,
++		      struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	bool on = ucontrol->value.integer.value[0];
++	int ret = 0;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (on == chip->dim)
++		return 0;
++	ret = bf_dim_apply(chip, on);
++	if (ret == 0)
++		ret = 1;
++	return ret;
++}
++
++/* Width of a stereo source (TotalMix FX's width knob, -1.00..+1.00 in
++ * hundredths): +1.00 is plain stereo, 0 is mono, -1.00 swaps the sides.
++ * It is a property of the source, so it applies to the source's
++ * crosspoints into every output; see bf_xpoint_write().
++ */
++static int bf_xwidth_info(struct snd_kcontrol *kctl,
++			  struct snd_ctl_elem_info *uinfo)
++{
++	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
++	uinfo->count = 1;
++	uinfo->value.integer.min = -BF_WIDTH_STEREO;
++	uinfo->value.integer.max = BF_WIDTH_STEREO;
++	uinfo->value.integer.step = 1;
++	return 0;
++}
++
++static int bf_xwidth_get(struct snd_kcontrol *kctl,
++			 struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->xwidth[kctl->private_value];
++	return 0;
++}
++
++static int bf_xwidth_put(struct snd_kcontrol *kctl,
++			 struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	int src = kctl->private_value;
++	long w = ucontrol->value.integer.value[0];
++	int out, ret;
++	s8 old;
++
++	if (w < -BF_WIDTH_STEREO || w > BF_WIDTH_STEREO)
++		return -EINVAL;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (w == chip->xwidth[src])
++		return 0;
++	old = chip->xwidth[src];
++	chip->xwidth[src] = w;
++	for (out = 0; out < 6; out++) {
++		ret = bf_xpoint_write(chip, out, src, chip->xpoint[out][src][0],
++				      chip->xpoint[out][src][1]);
++		if (ret < 0) {
++			chip->xwidth[src] = old;
++			return ret;
++		}
++	}
++	return 1;
++}
++
++int babyface_create_xwidths(struct snd_usb_babyface *chip)
++{
++	struct snd_kcontrol *kctl;
++	int src, err;
++
++	for (src = BF_SRC_STEREO; src < 14; src++) {
++		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++			.name = "Width",
++			.info = bf_xwidth_info,
++			.get = bf_xwidth_get,
++			.put = bf_xwidth_put,
++			.private_value = src,
++		}, chip);
++		if (!kctl)
++			return -ENOMEM;
++		/* "AS1/2 Width", "PB1 Width"... */
++		strscpy(kctl->id.name, bf_sources[src].name,
++			sizeof(kctl->id.name));
++		strlcat(kctl->id.name, " Width", sizeof(kctl->id.name));
++		err = snd_ctl_add(chip->card, kctl);
++		if (err < 0)
++			return err;
++	}
++	return 0;
++}
++
++static int bf_fx_send_info(struct snd_kcontrol *kctl,
++			   struct snd_ctl_elem_info *uinfo)
 +{
 +	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
 +	uinfo->count = 1;
 +	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = 0x7fffffff;
++	uinfo->value.integer.max = 0x1000;
++	uinfo->value.integer.step = 1;
 +	return 0;
 +}
 +
-+static int bf_dim_press_get(struct snd_kcontrol *kctl,
-+			    struct snd_ctl_elem_value *ucontrol)
++static int bf_fx_send_get(struct snd_kcontrol *kctl,
++			  struct snd_ctl_elem_value *ucontrol)
 +{
 +	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
 +
-+	ucontrol->value.integer.value[0] = READ_ONCE(chip->dim_press_count);
++	guard(mutex)(&chip->mutex);
++	ucontrol->value.integer.value[0] = chip->fx_send;
 +	return 0;
 +}
 +
-+int babyface_create_panel(struct snd_usb_babyface *chip)
++static int bf_fx_send_put(struct snd_kcontrol *kctl,
++			  struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++	long nv = ucontrol->value.integer.value[0];
++	u16 v;
++	int ret = 0;
++
++	/* Check before narrowing (a value >= 0x10000 would wrap to a
++	 * passing u16); see bf_master_put().
++	 */
++	if (nv < 0 || nv > 0x1000)
++		return -EINVAL;
++	v = nv;
++
++	guard(mutex)(&chip->mutex);
++	if (chip->shutdown)
++		return -ENODEV;
++	if (v == chip->fx_send)
++		return 0;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, v, 0x0138);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, v, 0x0153);
++	if (ret < 0)
++		return ret;
++	chip->fx_send = v;
++	return 1;
++}
++
++int babyface_create_flags(struct snd_usb_babyface *chip)
 +{
 +	struct snd_kcontrol *kctl;
-+	int err, pair;
-+
-+	memset(chip->panel_kctl, 0, sizeof(chip->panel_kctl));
++	int i, err;
 +
 +	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel Button",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = bf_panel_button_info,
-+		.get = bf_panel_button_get,
++		.name = "Varispeed Pitch",
++		.info = bf_pitch_info,
++		.get = bf_pitch_get,
++		.put = bf_pitch_put,
 +	}, chip);
 +	if (!kctl)
 +		return -ENOMEM;
 +	err = snd_ctl_add(chip->card, kctl);
 +	if (err < 0)
 +		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_BUTTON] = kctl;
 +
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel Wheel",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = bf_panel_wheel_info,
-+		.get = bf_panel_wheel_get,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_WHEEL] = kctl;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel In",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = bf_panel_in_info,
-+		.get = bf_panel_in_get,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_IN] = kctl;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel Out",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = bf_panel_out_info,
-+		.get = bf_panel_out_get,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_OUT] = kctl;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel Mix",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_panel_bool_get,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_MIX] = kctl;
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Front Panel Dim",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = snd_ctl_boolean_mono_info,
-+		.get = bf_panel_bool_get,
-+		.private_value = 1,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
-+	if (err < 0)
-+		return err;
-+	chip->panel_kctl[BF_PANEL_KCTL_DIM] = kctl;
-+
-+	/* One per IN pair (index 0 = Ch 1/2, 1 = Ch 3/4, 2 = Opt): the
-+	 * unit keeps one selection per pair, and a plain control, not a
-+	 * volatile one, is what alsactl keeps across boots.  Named apart from
-+	 * the single volatile "Front Panel Select" this replaces, whose stored
-+	 * value alsactl must not apply.
-+	 */
-+	for (pair = 0; pair < 3; pair++) {
++	for (i = 0; i < 6; i++) {
 +		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Front Panel Selection",
-+			.index = pair,
-+			.info = bf_panel_select_info,
-+			.get = bf_panel_select_get,
-+			.put = bf_panel_select_put,
-+			.private_value = pair,
++			.name = "Loopback Switch",
++			.index = i,
++			.info = snd_ctl_boolean_mono_info,
++			.get = bf_loopback_get,
++			.put = bf_loopback_put,
++			.private_value = i,
 +		}, chip);
 +		if (!kctl)
 +			return -ENOMEM;
 +		err = snd_ctl_add(chip->card, kctl);
 +		if (err < 0)
 +			return err;
-+		chip->panel_select_kctl[pair] = kctl;
++		chip->loopback_kctl[i] = kctl;
 +	}
 +
 +	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
 +		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "DIM Button Press Count",
-+		.access = SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info = bf_dim_press_info,
-+		.get = bf_dim_press_get,
++		.name = "AN 1>2 Switch",
++		.info = snd_ctl_boolean_mono_info,
++		.get = bf_an12_get,
++		.put = bf_an12_put,
 +	}, chip);
 +	if (!kctl)
 +		return -ENOMEM;
 +	err = snd_ctl_add(chip->card, kctl);
 +	if (err < 0)
 +		return err;
-+	chip->dim_press_kctl = kctl;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "Sample Clock Source",
++		.info = bf_clock_info,
++		.get = bf_clock_get,
++		.put = bf_clock_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "Optical Out Format",
++		.info = bf_optical_info,
++		.get = bf_optical_get,
++		.put = bf_optical_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "AN1/2 Link Switch",
++		.info = snd_ctl_boolean_mono_info,
++		.get = bf_link_get,
++		.put = bf_link_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "MS Processor Switch",
++		.info = snd_ctl_boolean_mono_info,
++		.get = bf_ms_get,
++		.put = bf_ms_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "Dim Switch",
++		.info = snd_ctl_boolean_mono_info,
++		.get = bf_dim_get,
++		.put = bf_dim_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
++
++	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
++		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name = "FX Send Volume",
++		.info = bf_fx_send_info,
++		.get = bf_fx_send_get,
++		.put = bf_fx_send_put,
++	}, chip);
++	if (!kctl)
++		return -ENOMEM;
++	err = snd_ctl_add(chip->card, kctl);
++	if (err < 0)
++		return err;
 +
 +	return 0;
 +}
 diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
-index 2446787e8..bf8d19072 100644
+index f27860fae..e474e56b3 100644
 --- a/sound/usb/babyfacepro/babyfacepro.c
 +++ b/sound/usb/babyfacepro/babyfacepro.c
-@@ -268,14 +268,40 @@ int bf_cold_init(struct snd_usb_babyface *chip)
- 	return 0;
+@@ -100,14 +100,26 @@ int bf_vendor_read(struct snd_usb_babyface *chip, u8 req, u16 idx, u8 *buf)
+ 				    0, idx, buf, 4, BF_CTL_TIMEOUT, GFP_KERNEL);
  }
  
--/* Units probed since the module was loaded.
-+/* The last few units probed since the module was loaded.
-  * The SELECT selection is not in the readback, and the values alsactl
-  * restores right after a probe are the ones of the last alsactl store.
-  * After a boot that is the last shutdown, the newest there is.  A later
-  * probe of the same unit (a usbfs claim released, an unbind, a replug)
-  * may follow SELECT presses made since, so bf_panel_select_put() needs
-- * to tell the two apart.
-+ * to tell the two apart.  The table is fixed, so it cannot grow with the
-+ * number of units seen: one that has been pushed out by BF_SEEN_MAX newer
-+ * ones is taken for a first probe again.
+-/* Sends the BF_REG_KEEPALIVE_SETTINGS word (PROTOCOL.md: "keepalive
+- * 0x10 0x05CF wVal = host settings-state register" - a single shared
+- * word, not independent per-setting writes).  The clock source is
+- * Internal.
++/* Composes and sends the BF_REG_KEEPALIVE_SETTINGS word from every
++ * currently-tracked flag together (PROTOCOL.md: "keepalive 0x10 0x05CF
++ * wVal = host settings-state register" - a single shared word, not
++ * independent per-setting writes).  Clock source and Optical Out format
++ * are tracked today; the single call site this replaces (which used to
++ * hardcode 0x0001, i.e. "always Internal") is why this exists as its own
++ * function rather than an inline write at each call site - the next
++ * flag added to this word (EQ for Record, this driver's own upstream
++ * follow-up list) just OR's in here too, instead of every caller needing
++ * to remember every other bit.
   */
-+#define BF_SEEN_MAX	8
-+#define BF_SEEN_KEYLEN	64
+ int bf_settings_write(struct snd_usb_babyface *chip)
+ {
+-	return bf_vendor_write(chip, BF_REQ_KEEPALIVE, BF_SETTINGS_CLOCK_INTERNAL,
++	u16 w = chip->clock_optical ? BF_SETTINGS_CLOCK_OPTICAL :
++				       BF_SETTINGS_CLOCK_INTERNAL;
 +
-+static char bf_seen_keys[BF_SEEN_MAX][BF_SEEN_KEYLEN];
-+static unsigned int bf_seen_next;
-+static DEFINE_MUTEX(bf_seen_mutex);
++	if (chip->optical_spdif)
++		w |= BF_SETTINGS_OPTICAL_SPDIF;
 +
-+/* Record the unit and return whether it was probed before. */
-+static bool bf_seen_before(struct usb_device *dev)
++	return bf_vendor_write(chip, BF_REQ_KEEPALIVE, w,
+ 			       BF_REG_KEEPALIVE_SETTINGS);
+ }
+ 
+@@ -193,6 +205,7 @@ int bf_pitch_write(struct snd_usb_babyface *chip, int pitch)
+ int bf_cold_init(struct snd_usb_babyface *chip)
+ {
+ 	const struct bf_rate *r;
++	u16 w;
+ 	int ret, i;
+ 
+ 	for (i = 0; i <= 0x3d; i++) {
+@@ -225,8 +238,12 @@ int bf_cold_init(struct snd_usb_babyface *chip)
+ 	r = bf_rate_lookup(chip->rate);
+ 	if (!r)
+ 		return -EINVAL;
+-	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE,
+-			      (bf_rate_family(r) << 4) | BF_SETTINGS_CLOCK_INTERNAL,
++	w = (bf_rate_family(r) << 4) |
++	    (chip->clock_optical ? BF_SETTINGS_CLOCK_OPTICAL :
++				   BF_SETTINGS_CLOCK_INTERNAL);
++	if (chip->optical_spdif)
++		w |= BF_SETTINGS_OPTICAL_SPDIF;
++	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE, w,
+ 			      BF_REG_KEEPALIVE_INIT);
+ 	if (ret < 0)
+ 		return ret;
+@@ -297,6 +314,63 @@ int babyface_restore_state(struct snd_usb_babyface *chip)
+ 	return bf_pitch_write(chip, chip->pitch);
+ }
+ 
++/* Re-apply the state that sits on top of the masters and crosspoints
++ * (the routing flags, DIM) after a state restore.  MS,
++ * Trim and phase invert ride on the crosspoints themselves.  The write
++ * patterns mirror the corresponding _put() handlers.  Caller holds
++ * chip->mutex.
++ */
++int bf_state_apply_flags(struct snd_usb_babyface *chip)
 +{
-+	const char *key = dev->serial && *dev->serial ? dev->serial :
-+			  dev_name(&dev->dev);
-+	unsigned int i;
++	int out, ret, on_out = -1;
 +
-+	guard(mutex)(&bf_seen_mutex);
-+	for (i = 0; i < BF_SEEN_MAX; i++) {
-+		if (!strncmp(bf_seen_keys[i], key, BF_SEEN_KEYLEN - 1))
-+			return true;
++	/* Loopback: the full 30-channel map from the cached state (the
++	 * single-active invariant keeps at most one pair at 0x0001).
++	 */
++	for (out = 0; out < 6; out++) {
++		if (chip->loopback[out]) {
++			on_out = out;
++			break;
++		}
 +	}
-+	strscpy(bf_seen_keys[bf_seen_next], key, BF_SEEN_KEYLEN);
-+	bf_seen_next = (bf_seen_next + 1) % BF_SEEN_MAX;
-+	return false;
++	ret = bf_loopback_write_map(chip, on_out, on_out >= 0);
++	if (ret < 0)
++		return ret;
++
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP,
++			      (chip->linked ? 0x0400 : 0x0000) |
++			      (chip->an12 ? 0x1000 : 0x0000), 0x1000);
++	if (ret < 0)
++		return ret;
++	ret = bf_preamp_commit(chip);
++	if (ret < 0)
++		return ret;
++
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, chip->fx_send, 0x0138);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, chip->fx_send, 0x0153);
++	if (ret < 0)
++		return ret;
++
++	/* An engaged MS processor, Trim and phase invert come back with
++	 * babyface_restore_state()'s crosspoint loop (bf_mono_cell), and at
++	 * probe all three are off: nothing is written behind the cache.
++	 */
++
++	/* Re-apply an engaged DIM.  bf_dim_apply() rebuilds dim_saved
++	 * from the Phones master, which is still zero on a fresh chip,
++	 * and keeps the mute state on top of the -20 dB step.
++	 */
++	if (chip->dim) {
++		ret = bf_dim_apply(chip, true);
++		if (ret < 0)
++			return ret;
++	}
++
++	return 0;
 +}
 +
- /* Re-apply the whole cached mixer state after a resume (the device
-  * lost its registers across a system suspend - TotalMix does the same
-  * re-apply).  Caller holds chip->mutex.
-@@ -1447,6 +1473,7 @@ static DECLARE_BITMAP(bf_slots, SNDRV_CARDS);
- static int frames_per_urb = BF_FRAMES_PER_URB_DEFAULT;
- static int urb_frames_min = 32;
- static int nurbs = BF_NURBS_DEFAULT;
-+static int panel_poll_ms = BF_PANEL_POLL_MS_DEFAULT;
- 
- module_param_array(index, int, NULL, 0444);
- MODULE_PARM_DESC(index, "Index value for the Babyface Pro sound card.");
-@@ -1458,6 +1485,8 @@ module_param(urb_frames_min, int, 0444);
- MODULE_PARM_DESC(urb_frames_min, "Smallest URB in audio frames, 8..1024 (32 = default, 16 = low-latency floor).");
- module_param(nurbs, int, 0444);
- MODULE_PARM_DESC(nurbs, "Most URBs in flight per direction, 2..16 (8 = default).");
-+module_param(panel_poll_ms, int, 0444);
-+MODULE_PARM_DESC(panel_poll_ms, "Front-panel poll interval in ms, 10..1000 (20 = default, matches Windows' ~50 Hz).");
- 
- /* Kill and free the stream URBs and their coherent buffers.  The buffers
-  * come from the host controller, which can go away (an unbound or
-@@ -1615,13 +1644,10 @@ static int babyface_probe(struct usb_interface *intf,
- 	card->private_free = babyface_private_free;
- 
- 	chip->dev = usb_get_dev(dev);
--	/* USB autosuspend is untested: babyface_suspend()/_resume() don't
--	 * check PMSG_IS_AUTO, and nothing in this driver holds a PM
--	 * reference while streaming, so an autosuspend request could race
--	 * a live stream.  Disable it explicitly rather than ship an
--	 * untested code path - full autosuspend support (correct
--	 * autopm_get/put pairing around the stream) is a deliberate
--	 * follow-up, not an oversight.
-+	/* No autosuspend while the interface is bound: the driver does not
-+	 * set supports_autosuspend, so the USB core holds the device awake
-+	 * for as long as it is claimed.  The device's power/control setting
-+	 * is left as it is; it belongs to the whole device, MIDI included.
- 	 */
- 	chip->iface = intf;
- 	chip->nurbs = clamp(nurbs, 2, 16);
-@@ -1635,10 +1661,13 @@ static int babyface_probe(struct usb_interface *intf,
- 	chip->alt = BF_ALT_1;
- 	chip->frame_bytes = 56;
- 	chip->preamp = BF_PREAMP_BASE;
-+	memset(chip->panel_sel, -1, sizeof(chip->panel_sel));
-+	chip->panel_poll_ms = clamp(panel_poll_ms, 10, 1000);
- 	mutex_init(&chip->mutex);
- 	spin_lock_init(&chip->lock);
- 	atomic_set(&chip->urb_err, 0);
- 	INIT_WORK(&chip->stream_work, babyface_stream_work);
-+	INIT_DELAYED_WORK(&chip->panel_work, babyface_panel_work);
- 
- 	/* Model-neutral on purpose.  The FS and the original (2015)
- 	 * Babyface Pro share VID:PID 2a39:3fc0, report the same bcdDevice
-@@ -1822,12 +1851,32 @@ static int babyface_probe(struct usb_interface *intf,
+ static bool babyface_capture_copy(struct snd_usb_babyface *chip,
+ 				  struct snd_pcm_substream *subs,
+ 				  const u8 *data, unsigned int frames)
+@@ -1644,6 +1718,13 @@ static int babyface_probe(struct usb_interface *intf,
+ 		dev_err(&intf->dev, "default mixer restore failed: %d\n", err);
+ 		goto error;
+ 	}
++	/* The cold init cleared the flag registers as well. */
++	scoped_guard(mutex, &chip->mutex)
++		err = bf_state_apply_flags(chip);
++	if (err < 0) {
++		dev_err(&intf->dev, "flag restore failed: %d\n", err);
++		goto error;
++	}
+ 	/* Keep the allocation size independent of the active USB mode. */
+ 	urbsize = BF_WORDS_PER_FRAME * sizeof(u32) * chip->frames_per_urb;
+ 	chip->urbs_in = kcalloc(chip->nurbs, sizeof(*chip->urbs_in), GFP_KERNEL);
+@@ -1705,6 +1786,12 @@ static int babyface_probe(struct usb_interface *intf,
  		goto error;
  	}
  
-+	err = babyface_create_panel(chip);
++	err = babyface_create_xwidths(chip);
 +	if (err < 0) {
-+		dev_err(&intf->dev, "front-panel control creation failed: %d\n", err);
++		dev_err(&intf->dev, "width creation failed: %d\n", err);
 +		goto error;
 +	}
 +
-+	/* Set before the card is visible: the "Front Panel Selection"
-+	 * restore that alsactl issues right after probe must see it.
-+	 */
-+	chip->reprobe = bf_seen_before(dev);
-+	/* The "Front Panel Selection" restore window opens here, once: a
-+	 * resume does not reopen it, since alsactl does not restore then.
-+	 */
-+	chip->panel_start = jiffies;
+ 	err = babyface_create_trim(chip);
+ 	if (err < 0) {
+ 		dev_err(&intf->dev, "phase/split/trim control creation failed: %d\n", err);
+@@ -1717,6 +1804,12 @@ static int babyface_probe(struct usb_interface *intf,
+ 		goto error;
+ 	}
+ 
++	err = babyface_create_flags(chip);
++	if (err < 0) {
++		dev_err(&intf->dev, "flag control creation failed: %d\n", err);
++		goto error;
++	}
 +
  	err = snd_card_register(chip->card);
  	if (err < 0) {
  		dev_err(&intf->dev, "snd_card_register failed: %d\n", err);
- 		goto error;
- 	}
- 
-+	/* The panel poll mirrors the physical buttons/wheel into the
-+	 * Front Panel controls; it runs for the whole card lifetime.
-+	 */
-+	babyface_panel_start(chip);
-+
- 	usb_set_intfdata(intf, chip);
- 	dev_info(&intf->dev,
- 		 "Babyface Pro: card %i, %u frames/URB, %u URBs/direction\n",
-@@ -1870,6 +1919,7 @@ static void babyface_disconnect(struct usb_interface *intf)
- 			babyface_stream_kill(chip);
- 	}
- 	cancel_work_sync(&chip->stream_work);
-+	babyface_panel_stop(chip);
- 	/* Wake apps blocked in read/write: the card is going away. */
- 	dev_info(&chip->dev->dev, "disconnect: stopping PCM substreams\n");
- 	babyface_pcm_stop_both(chip, SNDRV_PCM_STATE_DISCONNECTED);
-@@ -1904,6 +1954,7 @@ static int babyface_suspend(struct usb_interface *intf, pm_message_t message)
- 			babyface_stream_kill(chip);
- 	}
- 	cancel_work_sync(&chip->stream_work);
-+	babyface_panel_stop(chip);
- 	return 0;
- }
- 
-@@ -1946,6 +1997,8 @@ static int babyface_resume(struct usb_interface *intf)
- 	 */
- 	scoped_guard(mutex, &chip->mutex)
- 		err = bf_resume_locked(chip);
-+	if (!err)
-+		babyface_panel_start(chip);
- 	/* Back to D0 even on an error, so a control or PCM call fails
- 	 * instead of sleeping until the next resume.
- 	 */
 diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/babyfacepro.h
-index 2f2402d4b..b67f62463 100644
+index 3dd4c12a0..ab9ea2352 100644
 --- a/sound/usb/babyfacepro/babyfacepro.h
 +++ b/sound/usb/babyfacepro/babyfacepro.h
-@@ -14,7 +14,7 @@
-  * babyfacepro.c holds the card lifecycle, the PCM stream and the
-  * mixer-state persistence across re-probes and resume;
-  * babyfacepro-ctl.c holds the ALSA control surface - the hardware
-- * mixer.
-+ * mixer and the front panel.
-  *
-  * The protocol (vendor requests + 14x32-bit frame layout) was
-  * reverse-engineered from Windows captures and validated on hardware -
-@@ -54,6 +54,7 @@
- #ifndef __BABYFACEPRO_H
- #define __BABYFACEPRO_H
+@@ -120,9 +120,17 @@
  
-+#include <linux/ktime.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/unaligned.h>
-@@ -208,6 +209,53 @@
+ /* Host settings-state word carried by the BF_REG_KEEPALIVE_SETTINGS
+  * keepalive (PROTOCOL.md "keepalive 0x10 0x05CF wVal = host settings-
+- * state register", hardware-verified 2026-08-22/23).
++ * state register", hardware-verified 2026-08-22/23): clock source is
++ * NOT a register write at all, only this flag word changes.  Bit 2 =
++ * clock Optical (bit clear = Internal, the default); bit 10 = Optical-Out
++ * S/PDIF (bit clear = ADAT, the default).  Bit 6 (EQ for Record) is next
++ * in the driver's own upstream follow-up list, not wired to a control
++ * yet - the composer below OR's in every tracked bit, structured so that
++ * one can be added the same way without another flag-stomping rewrite.
   */
- #define BF_LOOPBACK_CHANNELS		30
+ #define BF_SETTINGS_CLOCK_INTERNAL	0x0001
++#define BF_SETTINGS_CLOCK_OPTICAL	0x0004
++#define BF_SETTINGS_OPTICAL_SPDIF	0x0400
  
-+/* Front-panel poll interval default - Windows polls the 5-register
-+ * status set at ~50 cycles/s (20 ms); match that.  Tunable via the
-+ * panel_poll_ms module param for reviewers/distros who want a slower
-+ * (or faster) rate than the Windows-matching default.
-+ */
-+#define BF_PANEL_POLL_MS_DEFAULT	20
+ /* Preamp state byte (0x17, wIdx 0x003F - full state, verified).  This
+  * is the write index; the state reads back at BF_REG_PREAMP_READ (a read
+@@ -191,6 +199,15 @@
+ #define BF_REG_XPOINT_BASE_R		0x001a	/* + 0x34*pair + idx_r */
+ #define BF_REG_XPOINT_STRIDE		0x0034
+ 
++#define BF_REQ_LOOPBACK			0x15	/* per-output-channel flag */
 +
-+/* Front-panel readback (babyfacepro-ctl.c): 0x17 read at wIdx 0x0000 - the index
-+ * the Windows driver polls (cap_buttons2.pcap).  byte0 = preamp 48V/PAD,
-+ * byte1 = OUT sel + DIM/MIX bits, byte2 = IN sel + wheel counter,
-+ * byte3 = button flash (see babyfacepro-ctl.c for the full layout).
++/* Loopback map width (captured 2026-08-25, cap_loopback2.pcap):
++ * TotalMix writes the FULL 30-channel 0x15 map on every toggle (ON =
++ * the pair at 0x0001 + the other 28 at 0x0000; OFF = all 0x0000).
++ * wIdx = 2xout_index: AN1/2 = 0/1, PH3/4 = 2/3, AS1/2 = 4/5, ...
 + */
-+#define BF_REG_PANEL_READ		0x0000
-+#define BF_PANEL_IN_SHIFT		4
-+#define BF_PANEL_IN_CH12		0x04
-+#define BF_PANEL_IN_CH34		0x05
-+#define BF_PANEL_IN_OPT			0x06
-+/* OUT selection - the gain-display-mode encoding (cap_dim.pcap);
-+ * babyfacepro-ctl.c also accepts the base-mode 0x01/0x02 (cap_buttons.pcap).
-+ */
-+#define BF_PANEL_OUT_CH12		0x04
-+#define BF_PANEL_OUT_PHONES		0x05
-+#define BF_PANEL_OUT_OPT		0x06
-+#define BF_PANEL_FLASH_IN		0x41
-+#define BF_PANEL_FLASH_SET		0x42
-+#define BF_PANEL_FLASH_MIX		0x44
-+#define BF_PANEL_FLASH_OUT		0x48
-+#define BF_PANEL_FLASH_SELECT		0x50
-+#define BF_PANEL_FLASH_DIM		0x60
-+#define BF_PANEL_BTN_NONE		0
-+#define BF_PANEL_BTN_IN			1
-+#define BF_PANEL_BTN_SET		2
-+#define BF_PANEL_BTN_MIX		3
-+#define BF_PANEL_BTN_OUT		4
-+#define BF_PANEL_BTN_SELECT		5
-+#define BF_PANEL_BTN_DIM		6
-+
-+/* The front-panel gain/display family (0x1A, wIdx 0x000A + mic 0-3;
-+ * cap_panel/cap_mix.pcap): in gain mode the wheel writes the "ADC
-+ * gain" here (drives the same preamp as the GUI 0x0000+mic); in MIX
-+ * (fader) mode the same registers carry the VU DISPLAY shadow -
-+ * TotalMix writes the monitoring level display value (0..~31) and the
-+ * card lights the input VU segments accordingly (hardware-verified
-+ * 2026-08-26 live: sweeping 0x1A values moved the input VU).
-+ */
-+#define BF_REG_PANEL_GAIN		0x000a
++#define BF_LOOPBACK_CHANNELS		30
 +
  /* Calibrated master value: 0 dB = 0x2000 (+6 dB = 0x4000).  See
   * CALIBRATION.md.  The crosspoint fader curve is DIFFERENT (0 dB =
   * 0x16a0, top 0x2d41 - see below).
-@@ -328,6 +376,12 @@ struct snd_usb_babyface {
- 	u16 master[6][2];		/* cached masters, in BF_MASTER_STEP_* */
- 	bool muted[6];
- 	u16 xpoint[6][14][2];		/* cached crosspoints (out, src, L/R) */
-+	/* The controls the front panel changes on its own (the MIX wheel,
-+	 * the IN wheel, SET), for snd_ctl_notify.
-+	 */
-+	struct snd_kcontrol *xpoint_kctl[6][14];
-+	struct snd_kcontrol *gain_kctl[4];
-+	struct snd_kcontrol *phantom_kctl[2];
- 	u16 preamp;			/* 48V/PAD bits, base 0x0c */
- 	u8 gain[4];			/* preamp gain in dB 0-65/9 (raw derived
- 					 * at write: mic packed coarse/fine,
-@@ -361,6 +415,80 @@ struct snd_usb_babyface {
- 	u16 fx_send;			/* FX send level 0..0x1000 */
- 	u16 dim_saved[2];		/* pre-DIM Phones master (out 1 L/R) */
- 	bool dim;			/* DIM engaged (-20 dB on Phones) */
-+
-+	/* front panel (babyfacepro-ctl.c) - 0x17 readback poll */
-+	struct delayed_work panel_work;
-+	unsigned int panel_poll_ms;	/* front-panel poll interval, module param */
-+	u8 panel_prev[4];		/* last 0x17 snapshot */
-+	bool panel_seen;		/* first snapshot taken */
-+	bool panel_select_armed;	/* the LEDs show the selection: the next SELECT
-+					 * press steps it (an IN switch clears this)
-+					 */
-+	bool panel_select_known;	/* panel_select matches the unit */
-+	s8 panel_sel[3];		/* the SELECT selection of each IN pair (Ch 1/2,
-+					 * Ch 3/4, Opt): -1 not known, else as
-+					 * panel_select.  The unit keeps one per pair,
-+					 * across IN switches and power cycles; the
-+					 * "Front Panel Select" controls expose them
-+					 * so that alsactl can keep them across boots.
-+					 */
-+	unsigned long panel_start;	/* jiffies at probe: the alsactl restore
-+					 * window of "Front Panel Selection"
-+					 */
-+	bool panel_restore;		/* still in that window; the panel work
-+					 * clears it, so that a jiffies wrap on
-+					 * 32-bit cannot reopen it
-+					 */
-+	bool reprobe;			/* the unit was probed before since the
-+					 * module was loaded
-+					 */
-+	int panel_button;		/* latched button event (consumed on get) */
-+	int panel_wheel;		/* running wheel count, clamped to s16 */
-+	int panel_in;			/* enum: 0 unknown, 1 Ch1/2, 2 Ch3/4, 3 Opt */
-+	int panel_out;			/* enum: 0 unknown, 1 Ch1/2, 2 Phones, 3 Opt */
-+	bool panel_mix;			/* MIX engaged - HOST-latched (like TotalMix):
-+					 * set by the 0x44 flash ack, NOT by the readback
-+					 * 0x80 bit (the raw press has none)
-+					 */
-+	bool panel_dim;			/* DIM sticky (byte1 bit 0x20) */
-+	bool panel_saw_fader;		/* device observed in fader mode (byte2 0x0x)
-+					 * - gates the device-driven MIX exit
-+					 */
-+	int panel_select;		/* SELECT state of the IN pair shown: 0 L, 1 R,
-+					 * 2 both, 3 none (3 too when not known);
-+					 * host-tracked, not in the readback
-+					 */
-+	bool panel_sel_down;		/* byte3 = 0x50 (SELECT flash) on the last
-+					 * poll
-+					 */
-+	unsigned long panel_sel_t;	/* jiffies when that flash was first seen:
-+					 * held 200 ms = the OUT-balance gesture
-+					 * (a tap flashes only ~100-150 ms,
-+					 * selhold_probe2 - no engaged bit)
-+					 */
-+	/* The OUT wheel's own level per side, in half-dB, valid while the
-+	 * master still holds the value the wheel last wrote (a muted side
-+	 * below the floor keeps its offset here, which the master can't
-+	 * hold).  0xffff = nothing written yet.
-+	 */
-+	u16 panel_master_last[6][2];
-+	s16 panel_out_hdb[6][2];
-+	/* OUT wheel acceleration and resync at rest (babyfacepro-ctl.c) */
-+	ktime_t panel_out_wheel_t;	/* estimated time of the last count */
-+	ktime_t panel_poll_t;		/* when the previous poll ran */
-+	unsigned long panel_fast_until;	/* jiffies: poll fast until then */
-+	int panel_out_wheel_dir;	/* its direction, +1 or -1 */
-+	int panel_out_wheel_out;	/* the output it moved */
-+	bool panel_out_resync;		/* 8-bit write due once at rest */
-+	int panel_mix_db2;		/* MIX-mode monitoring level (dB x2) */
-+	u8 panel_mix_disp[4];		/* MIX-mode VU display shadow per mic
-+					 * (0x1A 0x000A+mic - written on change
-+					 * so the input VU follows the wheel)
-+					 */
-+	struct snd_kcontrol *panel_kctl[6]; /* for snd_ctl_notify */
-+	struct snd_kcontrol *panel_select_kctl[3]; /* per IN pair, likewise */
-+	struct snd_kcontrol *dim_press_kctl;
-+	u32 dim_press_count;		/* front-panel DIM presses, wraps */
+@@ -333,6 +350,17 @@ struct snd_usb_babyface {
+ 					 * (0 = +4dBu, the default)
+ 					 */
+ 	struct snd_kcontrol *trim_kctl[4]; /* for snd_ctl_notify */
++	bool loopback[6];
++	struct snd_kcontrol *loopback_kctl[6]; /* for snd_ctl_notify */
++	bool an12;			/* AN 1>2 copy */
++	bool linked;			/* AN1/2 input link */
++	bool ms_proc;			/* MS processor engaged */
++	bool clock_optical;		/* clock source: false = Internal (default) */
++	bool optical_spdif;		/* Optical Out: false = ADAT (default) */
++	s8 xwidth[14];			/* stereo sources' width, -100..100 */
++	u16 fx_send;			/* FX send level 0..0x1000 */
++	u16 dim_saved[2];		/* pre-DIM Phones master (out 1 L/R) */
++	bool dim;			/* DIM engaged (-20 dB on Phones) */
  };
  
  struct bf_rate {
-@@ -410,5 +538,9 @@ u8 bf_gain_raw(int mic, int db);
- int bf_loopback_write_map(struct snd_usb_babyface *chip, int out, bool on);
- int bf_dim_apply(struct snd_usb_babyface *chip, bool on);
- int babyface_create_flags(struct snd_usb_babyface *chip);
-+int babyface_create_panel(struct snd_usb_babyface *chip);
-+void babyface_panel_start(struct snd_usb_babyface *chip);
-+void babyface_panel_stop(struct snd_usb_babyface *chip);
-+void babyface_panel_work(struct work_struct *work);
+@@ -361,6 +389,7 @@ extern const struct snd_pcm_hw_constraint_list bf_rates_constraint;
+ 
+ /* Mixer-state persistence across interface re-probes. */
+ int babyface_restore_state(struct snd_usb_babyface *chip);
++int bf_state_apply_flags(struct snd_usb_babyface *chip);
+ 
+ /* babyfacepro-ctl.c */
+ int babyface_write_default_mixer(struct snd_usb_babyface *chip);
+@@ -369,12 +398,17 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
+ 		    u16 l, u16 r);
+ int babyface_create_masters(struct snd_usb_babyface *chip);
+ int babyface_create_xpoints(struct snd_usb_babyface *chip);
++int babyface_create_xwidths(struct snd_usb_babyface *chip);
+ int babyface_create_trim(struct snd_usb_babyface *chip);
+ int babyface_create_preamp(struct snd_usb_babyface *chip);
+ int bf_preamp_state_write(struct snd_usb_babyface *chip);
++int bf_preamp_commit(struct snd_usb_babyface *chip);
+ int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert);
+ int bf_trim_apply(struct snd_usb_babyface *chip, int mic);
+ int bf_gain_max_db(int mic);
+ u8 bf_gain_raw(int mic, int db);
++int bf_loopback_write_map(struct snd_usb_babyface *chip, int out, bool on);
++int bf_dim_apply(struct snd_usb_babyface *chip, bool on);
++int babyface_create_flags(struct snd_usb_babyface *chip);
  
  #endif /* __BABYFACEPRO_H */
 -- 
