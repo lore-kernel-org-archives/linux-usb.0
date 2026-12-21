@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873801;
-	b=VpKkyEq+MZSHgbG7DGohJagObOhqaDmfNv08zCl0w5y97u+Um71R+ykBUb2JfZz9CKJn
-	 UkmXr6WLvloejKo+l0L1FBJNXOTdmCJLDqKXVhb2Pw8R8rJmfC/wbjFZ4TxmLHPa1GPUt
-	 Rg+lK6LClcfkiXGjQkvtDDy1t+ljHhtXU1yLOR/Br+CbgpeudzFWMuhVGhi+VDi29CaZF
-	 oNvH0Xw+ziBKshX8i+HHLtZFdvDk/Dc7rPyZsqPyvVsy4Xd7lD2xHxFe/Xsiz2Q6/hMJI
-	 IS0rXFFaGsOkXSlviRohJcHBmNEJjYELyPqc1dvI13JD1LMyQSKtqsVmUv/WEZRfzdg==
+	t=1797873872;
+	b=CmNa3x8spcRvQB9qMdzGBeHWP17ibzuN1vECPTh9UJo+QqsPMs+ipKReUhs9o77JopGV
+	 sHDXdhJ5nLW1kSGTOSrZkZ7O5IfrKEpvwy6OxTjhxeimQ8C8ZO19FZcNCfUBBtycs1MVO
+	 57QB8nmk6a/rw9YBhOS/5SASOjrRNpX51pT9MGg560XVDYsKkBZ32Az6evHxZXofAFS4C
+	 484FRqHqmnJvTlV/Mlw7tKcGMPiLUaLMRErwYxetSbs6KRMLQNtIHqA3gY5H+zBChDgx1
+	 sAYVNrIKnQkBg/jx8YwwGDP52CaxfFIYR2XVx0OmJTcCI5kv3CMWWbCWBUzIFFcdhmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873872;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
-	b=eqMT2DUZXJr99LHksj8jkIDpiL1rH6WdyF2735NtAPc5iik2vvqedkZ4BsEen0nht0Y4
-	 GpO13O9eOUs+IbUKvE6/xRPcQoVBDShtR4Q0Kh/Wm6uUO4BiqoKcHhownvqTUOV+efCiR
-	 Pn5I75l0iHMlOSCgYW3z3z7Vi4mkCPTLAWdD6ALmb9Z3aQmCuTuuUNXZYZOR/W8ptiqZs
-	 wicSuCDlg7VKgI3BancmL3QBfKW2t7877sBzRO/oKZJ/iNAksk9hxY8rkaV8y2iwe9Sa5
-	 ezncwkZYYlMQKu4UL4YR8PhekvIOg6SqTZs9Er85sEHIfnp50bFiLcr/iwGlai8zRUA==
+	bh=dxeO8cq9yXscVWK0X2l+xnYCyEr6LOk757t8q/2fxck=;
+	b=ak32ew0t0HL54eHcIlqhtK2o6q8U5NJBH7//J5I/TsNUjhgT7qghnKO9k5ejzX/ZLDEk
+	 S2Ob/ytMG2Z603MJYLthCYKIp9Sip7ss1puFoTiHWCczZcTPNSaPgi39GXHxYnbY3Q/q4
+	 AyvCX/VsHc9/B/gWB04QIlLBmRO3t0684GevO/7++V2VCXOkOL1ub8bDFJ0u65kj0RO8d
+	 czKve0gtVgAKDZFfjXPNptSWjYWCjN4xE9y9SCktoVqbgFUsz0J8Bct57jdhg71Z+EYMx
+	 aLRN1FuoKVM988QSIEz5ShnhBa1RUADkFrc8TsjbsgB9gBm4Dr5vk9JzeZ4hFQV6REA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FYJy/Q0b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8839B606CB69;
-	Mon, 21 Dec 2026 17:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E660C6553;
+	Mon, 21 Dec 2026 17:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7869B1F000DC;
-	Mon, 21 Dec 2026 17:23:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYJy/Q0b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0E91F00AEB;
+	Mon, 21 Dec 2026 17:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873801;
-	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
+	s=k20260515; t=1797873872;
+	bh=dxeO8cq9yXscVWK0X2l+xnYCyEr6LOk757t8q/2fxck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P2u9wVgA5ybvXm5aboTXu84dcw3ro/2KzIdI1Q3FhW4/d7u7BobAZQE6/EHnlfqiI
-	 82qMeiilmysq2S+YrIQ5QAqPrPJw+Ype7hXazWuHGLDUPHDAx2BeYS7OToc8n5BISU
-	 k229K6MqRkL0r/sr70NlJtP79tTmW53trPLS8pSBH2X5GxGyXbX6qwdCOLtnKlNtga
-	 9+MBw1+lSr+RtJoXCdC/dsQLoMyQdmYs7W69ARG7lMLoWRiD6Tgy2rYMOMXzMcYOVQ
-	 YAnqTSC8BoaHBDv3PcVmLigDeXH+DMiDO5K9fVjg3p4GRs2cTmbK8CxIMy7YIONn84
-	 K1vctldPoYe6A==
+	b=FYJy/Q0bOCx9l0J/0xgnHZxpIVs86ViN/ljK4yxGIUo4eBloDY1sOh8Lq8UCYXQT7
+	 7DvzJSA5t37t3MpbgcBd/jEFn1GLoCxmCQ59Ug5VsQjcyzU0ZdH60XPCNkUpTpnTjr
+	 Gge2Wk383R0UAb4f+YjG9FMoW25E+k2SldlzYfo22kmesuTm0CcdSLh2YKCqeUYnxA
+	 iG3QppyC5JvwZBej3KYzzhW9btZkow4pMpUdq6cvmzVvPIJhTW4ubpUFKJTusG7XEh
+	 HOCK2yRpp1GnAzay5qy8SaRgWaEsls7NN0tgdJ3vZXiA6zG43n9zZ/z+Oe0+gPJN+Y
+	 olR2B7T+ihIhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Minseo Kim <neck3922@gmail.com>,
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Anton Bulakh <him@necauq.ua>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
+	mathias.nyman@intel.com,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] USB: gadgetfs: Fix races and locking in asynchronous I/O
-Date: Mon, 21 Dec 2026 11:54:04 -0500
-Message-ID: <20261221171316.1184659-329-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] xhci: Fix reporting incorrect supported speeds in roothub BOS descriptor
+Date: Mon, 21 Dec 2026 11:54:42 -0500
+Message-ID: <20261221171316.1184659-367-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,595 +71,422 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alan Stern <stern@rowland.harvard.edu>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit 4ea75eeaf4e55ef0447037f552abbaba4af06144 ]
+[ Upstream commit 1894b7bc3024accc95adc83cd07df576ddecd391 ]
 
-It has been known for a long time that the asynchronous I/O handling
-in the gadgetfs driver is subject to multiple races and locking
-issues.  Even the very first version of AIO support -- see:
+xhci driver can show incorrect supported speeds for roothub ports if the
+xHC controller lists several port protocol capabilities with the same
+revision but with different supported speeds.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/drivers/usb/gadget/inode.c?id=75787d943ab3770270c6c3f6e154ab8e59f693ef
+AMD xHCI 1022:149c lists several port protocol capabilities with the
+same USB 3.1 revision. Some of these capabilities report that a set of
+ports only support 5Gbps, while other capabilities report their ports
+support both 5Gbps and 10Gbps.
 
--- had weird locking in ep_aio_cancel(), a tacit acknowledgment that
-it wasn't being done correctly.  (I vaguely recall some discussion
-about this on the linux-usb-devel mailing list, eventually concluding
-that the problem was too hard to solve then.  See for example these
-threads:
+xhci_create_usb3x_bos_desc() builds the root hub SSP capability from one
+port capability only: the first one with the highest revision, ending up
+with a roothub BOS SSP capability descriptor claiming that roothub only
+supports 5Gbps speeds.
 
-	https://marc.info/?l=linux-usb-devel&m=118530826204776&w=2
-	https://marc.info/?l=linux-usb-devel&m=119129049420190&w=2
+Fix this by picking the port protocol capability with highest revision
+and largest unique protocol speed ID count. Prefer a capability with a
+protocol speed ID count of 0, as that means its ports support all
+default speeds of that USB revision.
 
-Note: usbfs2 was an attempt to update the usbfs API.  It never went
-anywhere.)
+This won't guarantee that the supported speeds of all protocol
+capabilities are listed in the BOS descriptor, but it's an improvement
+over the current situation.
 
-Regardless, it's well past time to fix all these issues.  Minseo Kim
-has done very thorough testing, and all the races he was able to find
-are fixed by this patch.  So are the lockdep violations.
-
-The key is keeping explicit track of the various stages of
-asynchronous URB submission/completion as well as of AIO cancellation,
-because bad interactions between those two are responsible for the
-races.  Doing this required adding a new spinlock to serialize access
-to the new state variables, as well as making local copies of values
-belonging to a private data structure that could be deallocated at
-unexpected times.
-
-Fixing the lockdep problems required moving the usb_unlink_urb()
-operation to a separate worker thread (see the comment added to
-ep_aio_cancel()).  Aside from that, the overall structure of the code
-was not changed very much, although there is quite a lot of churn in
-several of the AIO-handling subroutines.
-
-Reported-by: Minseo Kim <neck3922@gmail.com>
-Closes: https://lore.kernel.org/CAFmvuTWc880R=mw7=kixfx3Yb8u9thLHPA7D=rm6a8p9dYBBDA@mail.gmail.com/
-Tested-by: Minseo Kim <neck3922@gmail.com>
-Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/c06cb937-6872-401a-8c94-1944f2838007@rowland.harvard.edu
+Reported-by: Anton Bulakh <him@necauq.ua>
+Closes: https://lore.kernel.org/linux-usb/8a954797-4eb4-44db-b53f-6e83f4b7b03a@necauq.ua/
+Tested-by: Anton Bulakh <him@necauq.ua>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-5-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# USB: gadgetfs: Fix races and locking in asynchronous I/O — backport
-review for v7.3.6
+The xHCI root-hub BOS builder in this 7.3.6 tree picks one protocol
+capability and can advertise only 5 Gbps on controllers that also have
+10 Gbps ports. That misclassification is what this commit corrects, and
+the change belongs in this tree.
 
-**Recommendation: backport to this tree (v7.3.6).** The commit fixes a
-reproducible KASAN null-pointer dereference and use-after-free in
-`ep_aio_cancel()`, reachable through the `io_cancel()` syscall, plus a
-self-deadlock in the same cancel path. The buggy code dates from before
-git history (2005) and is present here. The patch applies cleanly to
-this tree. Upstream it is 4ea75eeaf4e55, in mainline since v7.4-rc1,
-with nothing in mainline marked as fixing it.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1**
+Record: [xhci] [Fix] [roothub BOS descriptor reports the wrong supported
+USB speeds when several port-protocol capabilities share a revision]
 
-**Step 1.1 (subject).** Subsystem is "USB: gadgetfs:"
-(`drivers/usb/gadget/legacy/inode.c`). The verb is "Fix": it fixes races
-and lockdep-reported locking problems in the AIO submit, complete and
-cancel paths.
+**Step 1.2**
+Record: Tags present:
+- Reported-by: Anton Bulakh <him@necauq.ua>
+- Closes: https://lore.kernel.org/linux-
+  usb/8a954797-4eb4-44db-b53f-6e83f4b7b03a@necauq.ua/
+- Tested-by: Anton Bulakh <him@necauq.ua>
+- Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com> (USB xHCI
+  maintainer, `MAINTAINERS` "USB XHCI DRIVER")
+- Link: https://patch.msgid.link/20261127121755.281420-5-
+  mathias.nyman@linux.intel.com (this is `[PATCH 04/10]` of the series)
+- Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+- No Fixes: tag and no Cc: stable (expected for this review)
+- Notable: one real-user report plus Tested-by from that same reporter
 
-**Step 1.2 (tags).**
-- Reported-by and Tested-by: Minseo Kim.
-- Closes: a lore link to the KASAN bug report.
-- Author: Alan Stern. Committed by Greg Kroah-Hartman.
-- Link: patch.msgid.link/c06cb937-....
-- There is no Fixes: tag and no Cc: stable, which is expected for
-  candidates under review.
+**Step 1.3**
+Record: On AMD xHCI `1022:149c`, several USB 3.1 port-protocol
+capabilities share a revision. Some ports list only 5 Gbps; others list
+5 Gbps and 10 Gbps. `xhci_create_usb3x_bos_desc()` keeps the first
+capability with the highest revision, so the root-hub SSP capability
+describes only 5 Gbps. The user-visible result is a Gen2 link reported
+as SuperSpeed. The author states the new selection is an improvement and
+still does not merge every capability's speeds into one descriptor. No
+kernel-version range is given in the message.
 
-**Step 1.3 (body).** The author says gadgetfs AIO has had races and
-locking problems since AIO support was first added. The fix tracks
-submit/complete state and cancel state under a new `aio_lock` spinlock.
-It takes local copies of fields whose owning struct can be freed early.
-It moves `usb_ep_dequeue()` out of the cancel callback into a work item,
-because a synchronous giveback there deadlocks on the aio context lock.
-All races the reporter found and all the lockdep violations are fixed.
-
-**Step 1.4.** This is an explicit bug fix, not a disguised one.
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup disguised as one. The
+subject and body both describe incorrect speed reporting and name the
+selection rule that causes it.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1 (scope).** One file, +151/−33.
-- New: the `aio_lock` spinlock, two state enums, and
-  `ep_unlink_worker()`.
-- Rewritten: `ep_aio_cancel()`, `ep_aio_complete()`, `ep_aio()`.
-- Small change in `ep_user_copy_worker()`.
+**Step 2.1**
+Record: `drivers/usb/host/xhci-hub.c` only. The submitted diff is +11/−4
+inside `xhci_create_usb3x_bos_desc()`. Single-function, single-file
+change.
 
-It is a single-file fix confined to the AIO path.
+**Step 2.2**
+Record: Before, the loop kept the first `xhci_port_cap` with the highest
+`maj_rev:min_rev`. After, a tie at that revision keeps a capability with
+`psi_count == 0` (all default speeds of that revision) or, otherwise,
+the capability with the larger `psi_uid_count`. The rest of the function
+is unchanged: `ssac`/`ssic` and the SSP sublink attributes are still
+built from that one chosen `port_cap`. This runs when the USB core reads
+the USB 3 root-hub BOS descriptor (`Get Descriptor` in
+`xhci_hub_control()`).
 
-**Step 2.2 (before and after).**
-- **`ep_aio_cancel()`:**
-  - Before: it read `iocb->private` and `priv->epdata` with no lock that
-    `ep_aio_complete()` also took, then called `usb_ep_dequeue()`.
-    Meanwhile `ep_aio_complete()` could free `priv` before it cleared
-    `iocb->private`, giving either a NULL dereference or a use-after-
-    free.
-  - After: it checks `priv` and its state under `aio_lock`, and runs the
-    dequeue from a work item.
-- **`ep_aio_complete()`:** it now clears `iocb->private` under
-  `aio_lock` first. It frees `req`, `epdata` and `priv` only when no
-  unlink is in flight; otherwise the unlink worker frees them.
-- **`ep_aio()`:** it calls `kiocb_set_cancel_fn()` and `usb_ep_queue()`
-  outside `dev->lock`, with `udc_usage` raised so unbind waits. It
-  handles a cancel that arrives during submission by re-issuing it.
+**Step 2.3**
+Record: Logic/correctness fix. The bug is selecting a narrow PSI table
+when another capability at the same revision lists more unique protocol
+speed IDs. On the reported controller the 5 Gbps-only table is first, so
+speed ID 5 (10 Gbps) never appears in the BOS. `get_port_ssp_rate()` in
+`drivers/usb/core/hub.c` then fails to match that ID, returns
+`USB_SSP_GEN_UNKNOWN`, and `hub_port_finish_reset()` stores
+`USB_SPEED_SUPER`. Downstream, `xhci_setup_addressable_virt_dev()`
+programs the slot as `SLOT_SPEED_SS` rather than `SLOT_SPEED_SSP`, and
+`usb_submit_urb()` skips the SuperSpeedPlus isochronous
+`dwBytesPerInterval` limit.
 
-**Step 2.3 (bug type).** Race causing use-after-free and NULL
-dereference, plus a deadlock caused by lock ordering. I confirmed the
-deadlock in this tree:
-1. `io_cancel()` and `free_ioctx_users()` call `->ki_cancel` while
-   holding `ctx->ctx_lock` with IRQs off (`fs/aio.c:715-723` and
-   `2263-2269`).
-2. The old cancel callback calls `usb_ep_dequeue()`. In
-   `dummy_dequeue()` that gives the request back synchronously
-   (`dummy_hcd.c:812`).
-3. The giveback calls `ep_aio_complete()`, which calls `ki_complete`,
-   which is `aio_complete_rw()`.
-4. `aio_complete_rw()` calls `aio_remove_iocb()`, which takes `ctx_lock`
-   again (`fs/aio.c:1550`). That is a self-deadlock with IRQs off.
-
-**Step 2.4 (quality).** The state machine is careful and was exercised
-extensively by the reporter over about three months under KASAN and
-lockdep.
-
-Risk is moderate because of the size. One detail worth noting:
-`ep_aio_complete()` reads `priv->epdata` after queueing `copy_work`. The
-resulting code is identical to mainline, so this tree would get no extra
-residual risk.
+**Step 2.4**
+Record: The change is small and matches the existing meaning of
+`psi_count == 0` already used later in the same function. `port_caps` is
+allocated with `kcalloc_node()`, so `psi_uid_count` starts at 0 and is
+filled in `xhci-mem.c` before this loop runs. Once a `psi_count == 0`
+capability is chosen, a later narrower table at the same revision is
+left alone. Equal `psi_uid_count` keeps the earlier capability.
+Regression risk is low: a 5 Gbps device whose speed ID is absent from
+the richer table still falls through to `USB_SPEED_SUPER`. The author is
+explicit that speeds from every capability are not unioned, so a
+controller whose 10 Gbps ID lives only in a smaller table can remain
+wrong.
 
 ## Phase 3: Git history
 
-**Step 3.1 (blame).** Most of `ep_aio_cancel()` and `ep_aio_complete()`
-is from ^1da177e4c3f41 (v2.6.12-rc2, 2005). The bug is present in every
-stable tree, including this one.
+**Step 3.1**
+Record: At `v7.3.6`, `git blame` attributes the selection loop (the pre-
+fix form) to `eb02aaf21f29e` ("usb: xhci: Rewrite
+xhci_create_usb3_bos_desc()", Thinh Nguyen, committed 2021-03-23). That
+commit is an ancestor of `v7.3.6`. `psi_uid_count` was introduced with
+that rewrite (`git log -S psi_uid_count` on the xHCI files) and is
+already consumed for `ssic`.
 
-**Step 3.2 (Fixes target).** None. This is a long-standing bug.
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `eb02aaf21f29e`, and it
+is in this tree. Its message says the hub driver matches extended port
+status to SSP sublink speed attributes and that the USB stack depends on
+that match to detect SuperSpeed Plus.
 
-**Step 3.3 (related commits).** This is patch 1/3 of a series.
-- 2/3 is 6f41c4ff394f5, which adds `is_read`. It is an independent fix:
-  AIO reads through `ITER_UBUF` have `to_free == NULL` (confirmed in
-  `dup_iter()` in this tree), so their data is never copied back to
-  userspace.
-- 3/3 is dfb7052396e35, which adds a dedicated workqueue so module
-  unload waits for work items. It depends on 1/3.
-- The dummy_hcd companion b263ff9b0fc5c is already in this tree.
+**Step 3.3**
+Record: Recent history of `xhci-hub.c` on this tree is comment and macro
+cleanup. No earlier commit changes this tie-break. `git log --grep` for
+BOS / supported-speed fixes on `v7.3.6` does not show another fix for
+this selection. The patch is item 04/10 in "xhci fixes for usb-linus";
+the cover letter lists unrelated fixes (UAF, locking, a missing
+semicolon, a warning demotion). This hunk does not depend on the others.
 
-**Step 3.4 (author).** Alan Stern is the long-time USB core and gadget
-reviewer.
+**Step 3.4**
+Record: Mathias Nyman is the xHCI maintainer and the author. Nearby
+commits from him are other xHCI fixes. This one stands alone in `xhci-
+hub.c`.
 
-**Step 3.5 (dependencies).** The patch applies on its own. 2/3 and 3/3
-are not required for 1/3 to be correct.
+**Step 3.5**
+Record: The patch uses `maj_rev`, `min_rev`, `psi_count`, and
+`psi_uid_count`, all present in `v7.3.6` `xhci.h` and filled in `xhci-
+mem.c`. The pre-fix loop in `v7.3.6` matches the patch context line for
+line. It applies on its own.
 
-## Phase 4: Mailing list
+## Phase 4: Mailing list and reports
 
-**Step 4.1.**
-- `b4 dig` failed on the patch-id search ("Server returned an error").
-  Its author+subject fallback found the series (v1 1/3 at
-  patch.msgid.link/c06cb937-...).
-- `b4 dig -a` showed only v1; the applied version is v1.
-- I fetched the thread with lei: three patch messages, no replies, no
-  objections or NAKs.
+**Step 4.1**
+Record: `b4 dig -c 47607dc354c76` found `[PATCH 04/10]` at https://patch
+.msgid.link/20261127121755.281420-5-mathias.nyman@linux.intel.com. `b4
+dig -a` shows a single v1 of the 10-patch usb-linus series (2026-11-27).
+The saved mbox has no reply on patch 04. Replies in the thread are on
+patches 02 and 09 (Michal Pecio, Alan Stern) and a series-level review
+note. No NAK and no request to change this patch. No reviewer added Cc:
+stable.
 
-**Step 4.2 (reviewers).** None appear in the thread. I did not run `b4
-dig -w`. Greg applied the series.
+**Step 4.2**
+Record: Original recipients from `b4 dig -w`: Mathias Nyman, Greg Kroah-
+Hartman, linux-usb, Anton Bulakh. Greg's Signed-off-by is on the merged
+commit.
 
-**Step 4.3 (bug report).** "[BUG] usb: gadgetfs: KASAN null-ptr-deref
-and intermittent UAF in ep_aio_cancel()", reported on v7.2-rc1, with the
-stack running from `io_cancel` into `ep_aio_cancel`. It is a 45-message
-thread with Alan, including about two months of reproduction and testing
-with each patch. Andrey Konovalov also took part.
+**Step 4.3**
+Record: The report (fetched) is from Anton Bulakh, 2026-10-30, on a
+Gigabyte X570 board, xHCI `1022:149c`, seen on 6.18.55. Four USB 3.1
+protocol capabilities: ports 7–8 have PSI ID 4 (5 Gbps) only; ports 9–10
+have ID 4 and ID 5 (10 Gbps). `PORTSC` on the Gen2 ports is
+`PortSpeed:5`, and a SATA SSD plus a flash drive on port 10 measured 849
+MB/s (above 5 Gbps). The kernel still logged "new SuperSpeed USB device"
+at speed 5000. Devices behind a VL822 hub were reported as Gen 2x1
+because that hub has its own BOS. The reporter also points at bugzilla
+218943 as a possible duplicate; that bug was not fetched.
 
-**Step 4.4.** The series context is as in Step 3.3. The final thread
-messages confirm the fixes work, with dummy_hcd plus the gadgetfs
-patches.
+**Step 4.4**
+Record: Cover letter subject is "[PATCH 00/10] xhci fixes for usb-
+linus". Mathias describes this item as "reporting current USB3 supported
+speeds correctly on a set of xHCI hosts." The other nine patches touch
+different bugs and files. This patch's diff stat in the series is only
+`xhci-hub.c`.
 
-**Step 4.5.** Grepping both mbox files for "stable" or "backport" found
-nothing; there is no stable-specific discussion.
+**Step 4.5**
+Record: No stable-list discussion was retrieved. WebFetch returned 403
+for lore.kernel.org thread pages after the bug-report page had already
+been read. The mbox from `b4` has no stable nomination.
 
-## Phase 5: Code reach
+## Phase 5: Code paths
 
-**Steps 5.1–5.4 (functions and callers).**
-- `ep_aio()` is called from `ep_read_iter()` and `ep_write_iter()`
-  (lines 635 and 697) for async kiocbs submitted through `io_submit`.
-- `ep_aio_cancel()` is reached from the `io_cancel(2)` syscall, and from
-  `free_ioctx_users()` on `io_destroy` or process exit with AIO still
-  outstanding.
-- `ep_aio_complete()` runs from UDC giveback, usually in IRQ context.
+**Step 5.1**
+Record: Modified function: `xhci_create_usb3x_bos_desc()`.
 
-The bug is reachable from userspace by any process that can open
-gadgetfs endpoint files, which in practice usually means root or the
-gadget daemon.
+**Step 5.2**
+Record: The function is static. The only caller is `xhci_hub_control()`
+for `USB_REQ_GET_DESCRIPTOR` of `USB_DT_BOS` when `hcd->speed >=
+HCD_USB3`. That is the root-hub descriptor read during USB 3 hub setup,
+so it runs for every USB 3 xHCI host.
 
-**Step 5.5.** There are no other instances of this pattern in the file.
+**Step 5.3**
+Record: The changed loop only reads `xhci->port_caps[]`. Later in the
+same function the chosen cap supplies PSI entries for
+`ssp_cap->bmSublinkSpeedAttr[]`. No new locks, allocations, or calls.
+
+**Step 5.4**
+Record: USB core stores the BOS as `hdev->bos->ssp_cap`
+(`drivers/usb/core/config.c`). `hub_is_superspeedplus()` is true when
+that SSP capability exists (it still does here, because the highest
+revision is still 3.1). `get_port_ssp_rate()` matches the port's Rx
+speed ID to those sublink attributes. A miss yields
+`USB_SSP_GEN_UNKNOWN`, then `udev->speed = USB_SPEED_SUPER`. That speed
+is what userspace reads from sysfs (`speed_show()` prints "5000" versus
+"10000") and what xHCI writes into the slot context. Reachable from
+ordinary device plug-in on the affected ports. Unprivileged users can
+observe it; triggering it needs those ports and a Gen2 device, not a
+special capability.
+
+**Step 5.5**
+Record: The same "first highest revision wins" choice is only in this
+function. No sibling copy of the bug showed up in the xHCI hub code.
 
 ## Phase 6: This tree
 
-**Step 6.1.** The tree is v7.3.6. The pre-image code exists here
-unchanged. The only differences between 4ea75eeaf4e55^ and HEAD in this
-file are the `__GFP_NOWARN` and `get_dev` stable backports, which are
-unrelated.
+**Step 6.1**
+Record: `Makefile` is `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`.
+`git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+`v7.3.6:drivers/usb/host/xhci-hub.c` contains the pre-fix loop.
+`eb02aaf21f29e` is an ancestor of `v7.3.6`. Upstream `1894b7bc3024` is
+not an ancestor of `HEAD`. The bug has been in this tree's xHCI code
+since the 2021 rewrite.
 
-**Step 6.2.** `git apply --check` passes cleanly. The
-`kiocb_set_cancel_fn()` and `ki_cancel` aio API is the same as in
-mainline.
+**Step 6.2**
+Record: `git diff v7.3.6 <parent of the xhci-hub change> --
+drivers/usb/host/xhci-hub.c` is empty. The only `xhci.h` delta in that
+range is unrelated device-notification macros. The patch context is
+present at `v7.3.6`. Expected backport: clean apply.
 
-**Step 6.3.** None of 4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35 is
-in HEAD, and mainline has no follow-up commit citing 4ea75eeaf4e55.
+**Step 6.3**
+Record: No other commit on `v7.3.6` changes this selection. No
+equivalent fix is already in the release.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** USB gadget, legacy gadgetfs. It is peripheral but used on
-embedded and Android-style gadget setups.
+**Step 7.1**
+Record: USB host controller driver (`drivers/usb/host/xhci-hub.c`).
+Criticality: IMPORTANT. xHCI is the usual USB 3 host controller on PCs,
+including AMD X570 (`1022:149c`).
 
-**Step 7.2.** Moderately active; several recent fixes in this file have
-been backported to stable.
+**Step 7.2**
+Record: `xhci-hub.c` has ongoing maintainer fixes (descriptor handling,
+port-status helpers, comment cleanups). The buggy loop itself has stayed
+in the 2021 form through 7.3.6.
 
-## Phase 8: Impact
+## Phase 8: Impact and risk
 
-**Step 8.1.** Affects systems that use gadgetfs with AIO
-(`CONFIG_USB_GADGETFS`).
+**Step 8.1**
+Record: Driver-specific and hardware-specific. Hosts whose highest-
+revision protocol capabilities disagree about PSI tables. Confirmed
+case: AMD `1022:149c` (X570). Other ports and external hubs that publish
+their own BOS are unaffected.
 
-**Step 8.2.** Triggered by AIO cancel or io_destroy racing with
-completion, or simply cancelling an in-flight AIO write. The reporter
-reproduced it repeatedly. It needs access to gadgetfs files.
+**Step 8.2**
+Record: Trigger is plug-in or reset of a Gen2 device on a root port
+whose speed ID is missing from the capability the driver happened to
+pick. On the reported board that is every device on the two 10 Gbps root
+ports. Not a timing race. Any user with that hardware hits it; no
+elevated privilege is required to observe the wrong speed.
 
-**Step 8.3.** Severity is HIGH to CRITICAL: NULL dereference or use-
-after-free oops, and a hard self-deadlock with IRQs off.
+**Step 8.3**
+Record: Failure mode is wrong device speed, not a panic. The link still
+trains at 10 Gbps (reporter measured 849 MB/s; `PORTSC` speed ID 5),
+while the kernel records `USB_SPEED_SUPER`, programs `SLOT_SPEED_SS`,
+and skips SSP isochronous sizing in `usb_submit_urb()`. Severity: HIGH
+for correct enumeration metadata and slot programming on that hardware;
+the machine stays up and bulk throughput still works.
 
-**Step 8.4.** Benefit is high for gadgetfs users. Risk is moderate given
-the ~180 changed lines, but it is confined to the AIO path, heavily
-tested, and has been in mainline since v7.4-rc1 with no reported
-regressions.
+**Step 8.4**
+Record: Benefit is high for users of this common chipset: Gen2 devices
+are classified and programmed as SuperSpeed Plus, which is what
+`get_port_ssp_rate()` exists to do. Risk is low: one function, about 15
+lines, no API or structure change, tested on the reported hardware by
+the reporter and written by the maintainer. The heuristic can still miss
+a 10 Gbps ID that lives only in a smaller table; it does not make the
+AMD tables worse, because the 5+10 Gbps capability has the larger
+`psi_uid_count` and still contains the Gen1 ID 4.
 
 ## Phase 9: Synthesis
 
-**Step 9.1 (evidence).**
-- For: a KASAN-confirmed use-after-free and NULL dereference reachable
-  from a syscall; a self-deadlock I confirmed in this tree; a 20-year-
-  old bug; the reporter's Tested-by after long testing; a maintainer-
-  level author; a clean apply; no follow-up fixes needed.
-- Against: the diff is fairly large; the hardware and config base is
-  niche.
-- Unresolved: no explicit reviewer acks are on list.
+**Step 9.1**
+For: real report on shipping AMD X570 hardware; mechanism confirmed in
+this tree (`get_port_ssp_rate()` → `USB_SPEED_SUPER` → `SLOT_SPEED_SS`);
+bug present since 2021; fix is tiny, uses fields this tree already
+maintains, applies cleanly, and was tested by the reporter and merged by
+the USB maintainer. The 10-patch series mates are separate fixes.
 
-**Step 9.2 (stable rules).**
+Against: not a crash, leak, or data corruption; the wire rate was
+already 10 Gbps for bulk; the author describes the selection as
+incomplete rather than a full merge of every PSI table. That residual
+gap is the same class of miss the old code had, limited to controllers
+where the richer table is not a superset.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS: thoroughly tested by the
-reporter, matches mainline |
-| 2 | Fixes a real bug | PASS: reproduced KASAN reports |
-| 3 | Important issue | PASS: use-after-free, oops, deadlock |
-| 4 | Small and contained | PASS, borderline: one file, AIO path only |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean |
+Unresolved: bugzilla 218943 was not opened, so it is not evidence. No
+stable-list thread was retrieved after lore returned 403.
 
-**Step 9.3.** No exception category applies.
+**Step 9.2**
+1. Obviously correct and tested? PASS. The tie-break matches the
+   reported PSI tables (uid count 1 vs 2), keeps `psi_count == 0` as
+   "all default speeds", and carries Tested-by from the reporter.
+2. Fixes a real bug that affects users? PASS. Gen2 root-port devices on
+   `1022:149c` are reported and slotted as 5 Gbps.
+3. Important issue? PASS as an "oh, that's not good" functional bug:
+   wrong speed in the USB core and the xHCI slot context on a widely
+   shipped host. It is not an oops or corruption.
+4. Small and contained? PASS. One function, +11/−4.
+5. No new features or APIs? PASS. Selection among existing capabilities
+   only.
+6. Can apply to the local tree? PASS. Pre-fix function at `v7.3.6`
+   matches the patch, and `psi_uid_count` already exists.
 
-**Step 9.4 (decision).** Backport. Companions 6f41c4ff394f5 (AIO reads
-with a single buffer lose their data) and dfb7052396e35 (work items can
-outlive module unload) are worth taking alongside it as separate
-candidates.
+**Step 9.3**
+Record: Not a device-ID, quirk-table, devicetree, build, or
+documentation exception. It qualifies as a normal bug fix.
 
-## Verification
-- [Phase 1] Read the full upstream message with `git show
-  4ea75eeaf4e55`; tags are as listed above.
-- [Phase 2] Compared the diff with the code in this tree (`sed -n
-  430,720p`). Confirmed the deadlock chain in `fs/aio.c` (lines 715-723,
-  2263-2269, 1550) and in `dummy_hcd.c:812`.
-- [Phase 3] `git blame`: the buggy lines come from ^1da177e4c3f41
-  (2005).
-- [Phase 3] `merge-base --is-ancestor`: none of the three series patches
-  is in HEAD. 4ea75eeaf4e55 is in v7.4-rc1.
-- [Phase 3] `git log --grep` on origin/master: nothing references
-  4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35.
-- [Phase 3] dummy_hcd companion b263ff9b0fc5c is present in HEAD.
-- [Phase 4] `b4 dig -a`: v1 only, 1/3 of a 3-patch series (patch-id
-  search failed; matched by author and subject). lei fetch: series
-  thread (3 messages, no replies); report thread (45 messages, testing
-  history, no stable mention).
-- [Phase 5] Callers checked in `inode.c` and `fs/aio.c`; the cancel
-  callback is reachable from `io_cancel` and `free_ioctx_users`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean. Diffed
-  4ea75eeaf4e55^ against HEAD for this file (only unrelated hunks).
-  `kiocb_set_cancel_fn` matches mainline. `dup_iter` returns NULL for
-  UBUF, confirming the separate is_read bug.
-- UNVERIFIED: I did not compile the patched file here. The pre-image is
-  byte-identical in the touched hunks and the patch applies without
-  fuzz, so build risk is minimal.
-- UNVERIFIED: I did not run `b4 dig -w`, so the full Cc list on the
-  submission is unchecked.
+**Step 9.4**
+The wrong BOS capability makes this tree treat 10 Gbps devices on
+affected xHCI root ports as SuperSpeed and program the slot that way.
+The repair is local, already tested, and the code it edits is in 7.3.6.
+It should be backported here.
+
+Verification:
+- [Phase 1] Parsed the message: Reported-by and Tested-by Anton Bulakh,
+  Closes lore report, SOB Mathias Nyman and Greg Kroah-Hartman, Link to
+  patch 04/10. No Fixes: tag.
+- [Phase 2] Diff is the `xhci_create_usb3x_bos_desc()` loop in
+  `drivers/usb/host/xhci-hub.c` only (+11/−4): same-revision tie prefers
+  `psi_count == 0` or a larger `psi_uid_count`.
+- [Phase 2] `xhci-mem.c` fills `psi_count` / `psi_uid_count`;
+  `port_caps` comes from `kcalloc_node()` at line 2265.
+- [Phase 3] `git blame -L 60,80 v7.3.6 -- drivers/usb/host/xhci-hub.c` →
+  `eb02aaf21f29e` (2021-03-23). `git merge-base --is-ancestor
+  eb02aaf21f29e v7.3.6` succeeded.
+- [Phase 3] `git log -S psi_uid_count` on the xHCI files shows
+  `eb02aaf21f29e` and the earlier PSI parser. No Fixes: tag to follow.
+- [Phase 3] `git log --oneline --grep` for BOS and "supported speed" on
+  `v7.3.6` found no earlier fix for this selection.
+- [Phase 4] `b4 dig -c 47607dc354c76` → https://patch.msgid.link/2026112
+  7121755.281420-5-mathias.nyman@linux.intel.com, `[PATCH 04/10]`.
+- [Phase 4] `b4 dig -a`: one series revision, v1 dated 2026-11-27. `b4
+  dig -w`: Greg, linux-usb, and the reporter were on the patch.
+- [Phase 4] `b4 dig -m /tmp/xhci-bos.mbox`: cover letter calls this a
+  speed-reporting fix among otherwise unrelated xHCI fixes. No reply and
+  no NAK on patch 04.
+- [Phase 4] WebFetch of the Closes URL: X570 / `1022:149c`, speed 5000
+  vs a 10 Gbps link, 849 MB/s measurement, PSI tables for caps 01–04.
+- [Phase 4] WebFetch of the lore thread URLs returned 403. Thread
+  content used here is from the b4 mbox and the earlier successful bug-
+  report fetch.
+- [Phase 5] Caller is `xhci_hub_control()` line 1241, BOS Get Descriptor
+  for USB 3 root hubs. `get_port_ssp_rate()` (`hub.c` 2832) and the
+  speed assignment at `hub.c` 3044–3057 implement the misclassification.
+  `xhci_setup_addressable_virt_dev()` writes `SLOT_SPEED_SS` vs
+  `SLOT_SPEED_SSP`. `urb.c` 463 applies SSP isoc sizing only for
+  `USB_SPEED_SUPER_PLUS`.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. Pre-fix loop is in
+  `v7.3.6:drivers/usb/host/xhci-hub.c`. `git diff v7.3.6` against the
+  parent of this change does not touch `xhci-hub.c`. Upstream
+  `1894b7bc3024` is not in `HEAD`.
+- [Phase 7] `MAINTAINERS` lists Mathias Nyman for USB XHCI DRIVER.
+- [Phase 8] Failure confirmed as wrong `udev->speed` / slot speed, with
+  the link still at Gen2 per the reporter's PORTSC and throughput
+  numbers. Not a crash.
+- UNVERIFIED: bugzilla.kernel.org bug 218943 was not fetched; it is not
+  used as evidence. Stable-list discussion was not retrieved after lore
+  403.
 
 **YES**
 
- drivers/usb/gadget/legacy/inode.c | 184 ++++++++++++++++++++++++------
- 1 file changed, 151 insertions(+), 33 deletions(-)
+ drivers/usb/host/xhci-hub.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 716c873233b28..46261bf4d0a07 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -236,6 +236,8 @@ static void put_ep (struct ep_data *data)
- static const char *CHIP;
- static DEFINE_MUTEX(sb_mutex);		/* Serialize superblock operations */
+diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
+index 55430b673f1e9..d47d1e736a378 100644
+--- a/drivers/usb/host/xhci-hub.c
++++ b/drivers/usb/host/xhci-hub.c
+@@ -59,13 +59,20 @@ static int xhci_create_usb3x_bos_desc(struct xhci_hcd *xhci, char *buf,
  
-+static DEFINE_SPINLOCK(aio_lock);	/* Protect aio cancellation info */
-+
- /*----------------------------------------------------------------------*/
+ 	/* Create the descriptor for port with the highest revision */
+ 	for (i = 0; i < xhci->num_port_caps; i++) {
+-		u8 major = xhci->port_caps[i].maj_rev;
+-		u8 minor = xhci->port_caps[i].min_rev;
+-		u16 rev = (major << 8) | minor;
++		struct xhci_port_cap *cap = &xhci->port_caps[i];
++		u16 rev = (cap->maj_rev << 8) | cap->min_rev;
  
- /* NOTE:  don't use dev_printk calls before binding to the gadget
-@@ -433,40 +435,104 @@ static long ep_ioctl(struct file *fd, unsigned code, unsigned long value)
- 
- /* ASYNCHRONOUS ENDPOINT I/O OPERATIONS (bulk/intr/iso) */
- 
-+enum aio_req_state {
-+	AIO_SUBMITTING,
-+	AIO_RUNNING,
-+	AIO_COMPLETED,
-+	AIO_GIVEN_BACK,
-+};
-+
-+enum aio_cancel_state {
-+	AIO_NOT_CANCELLED,
-+	AIO_UNLINKING,
-+	AIO_UNLINK_DONE,
-+};
-+
- struct kiocb_priv {
- 	struct usb_request	*req;
- 	struct ep_data		*epdata;
-+	struct usb_ep		*ep;
- 	struct kiocb		*iocb;
- 	struct mm_struct	*mm;
--	struct work_struct	work;
-+	struct work_struct	copy_work;
-+	struct work_struct	unlink_work;
- 	void			*buf;
- 	struct iov_iter		to;
- 	const void		*to_free;
- 	unsigned		actual;
-+	enum aio_req_state	req_state;
-+	enum aio_cancel_state	cancel_state;
- };
- 
--static int ep_aio_cancel(struct kiocb *iocb)
-+static void ep_unlink_worker(struct work_struct *work)
- {
--	struct kiocb_priv	*priv = iocb->private;
-+	struct kiocb_priv	*priv;
-+	struct usb_request	*req;
- 	struct ep_data		*epdata;
--	int			value;
-+	struct usb_ep		*ep;
-+	enum aio_req_state	req_state;
- 
--	local_irq_disable();
-+	priv = container_of(work, struct kiocb_priv, unlink_work);
-+	req = priv->req;
- 	epdata = priv->epdata;
--	// spin_lock(&epdata->dev->lock);
--	if (likely(epdata && epdata->ep && priv->req))
--		value = usb_ep_dequeue (epdata->ep, priv->req);
--	else
--		value = -EINVAL;
--	// spin_unlock(&epdata->dev->lock);
--	local_irq_enable();
-+	ep = priv->ep;
- 
--	return value;
-+	usb_ep_dequeue(ep, req);
-+
-+	spin_lock_irq(&aio_lock);
-+	req_state = priv->req_state;
-+	priv->cancel_state = AIO_UNLINK_DONE;
-+	spin_unlock_irq(&aio_lock);
-+
-+	/*
-+	 * req and epdata are freed after unlinking and completion are both done.
-+	 * priv is freed after unlinking and giveback are both done.
-+	 */
-+	if (req_state >= AIO_COMPLETED) {
-+		/* priv may have been freed already, depending on req_state */
-+		usb_ep_free_request(ep, req);
-+		put_ep(epdata);
-+		if (req_state == AIO_GIVEN_BACK)
-+			kfree(priv);
-+	}
-+}
-+
-+static int ep_aio_cancel(struct kiocb *iocb)
-+{
-+	struct kiocb_priv	*priv;
-+	unsigned long		flags;
-+
-+	spin_lock_irqsave(&aio_lock, flags);
-+	priv = iocb->private;
-+	if (!priv || priv->cancel_state != AIO_NOT_CANCELLED) {
-+		spin_unlock_irqrestore(&aio_lock, flags);
-+		return -EINVAL;		/* Already completed or cancelled */
-+	}
-+	if (priv->req_state == AIO_SUBMITTING) {
-+		priv->cancel_state = AIO_UNLINK_DONE;
-+		spin_unlock_irqrestore(&aio_lock, flags);
-+		return 0;	/* ep_aio() will call us again if needed */
-+	}
-+
-+	priv->cancel_state = AIO_UNLINKING;
-+	spin_unlock_irqrestore(&aio_lock, flags);
-+
-+	/*
-+	 * We are called with the aio core holding iocb's context lock.
-+	 * usb_ep_dequeue() is allowed to run synchronously, calling the
-+	 * completion handler ep_aio_complete() before it returns.
-+	 * But ep_aio_complete() may call iocb->io_complete(), which
-+	 * tries to acquire the context lock, leading to deadlock.
-+	 * For this reason, do the dequeue operation in a work routine.
-+	 */
-+	INIT_WORK(&priv->unlink_work, ep_unlink_worker);
-+	schedule_work(&priv->unlink_work);
-+	return 0;
- }
- 
- static void ep_user_copy_worker(struct work_struct *work)
- {
--	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, work);
-+	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, copy_work);
- 	struct mm_struct *mm = priv->mm;
- 	struct kiocb *iocb = priv->iocb;
- 	size_t ret;
-@@ -488,19 +554,25 @@ static void ep_user_copy_worker(struct work_struct *work)
- 
- 	kfree(priv->buf);
- 	kfree(priv->to_free);
--	kfree(priv);
-+
-+	spin_lock_irq(&aio_lock);
-+	priv->req_state = AIO_GIVEN_BACK;
-+	if (priv->cancel_state != AIO_UNLINKING)
-+		kfree(priv);
-+	spin_unlock_irq(&aio_lock);
- }
- 
- static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct kiocb		*iocb = req->context;
- 	struct kiocb_priv	*priv = iocb->private;
--	struct ep_data		*epdata = priv->epdata;
-+	enum aio_req_state	new_req_state;
-+	enum aio_cancel_state	cancel_state;
- 
--	/* lock against disconnect (and ideally, cancel) */
--	spin_lock(&epdata->dev->lock);
--	priv->req = NULL;
--	priv->epdata = NULL;
-+	/* Prevent future cancellation */
-+	spin_lock(&aio_lock);
-+	iocb->private = NULL;
-+	spin_unlock(&aio_lock);
- 
- 	/* if this was a write or a read returning no data then we
- 	 * don't need to copy anything to userspace, so we can
-@@ -510,25 +582,35 @@ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
- 		mmdrop(priv->mm);
- 		kfree(req->buf);
- 		kfree(priv->to_free);
--		kfree(priv);
--		iocb->private = NULL;
- 		iocb->ki_complete(iocb,
- 				req->actual ? req->actual : (long)req->status);
-+		new_req_state = AIO_GIVEN_BACK;
- 	} else {
- 		/* ep_copy_to_user() won't report both; we hide some faults */
- 		if (unlikely(0 != req->status))
--			DBG(epdata->dev, "%s fault %d len %d\n",
-+			DBG(priv->epdata->dev, "%s fault %d len %d\n",
- 				ep->name, req->status, req->actual);
- 
- 		priv->buf = req->buf;
- 		priv->actual = req->actual;
--		INIT_WORK(&priv->work, ep_user_copy_worker);
--		schedule_work(&priv->work);
-+		new_req_state = AIO_COMPLETED;
+ 		if (i == 0 || bcdUSB < rev) {
+ 			bcdUSB = rev;
+-			port_cap = &xhci->port_caps[i];
++			port_cap = cap;
++		} else if (bcdUSB == rev && port_cap->psi_count != 0) {
++			/*
++			 * Same revision: prefer psi_count 0 (all default speeds),
++			 * otherwise the highest psi_uid_count.
++			 */
++			if (cap->psi_count == 0 ||
++			    cap->psi_uid_count > port_cap->psi_uid_count)
++				port_cap = cap;
+ 		}
  	}
  
--	usb_ep_free_request(ep, req);
--	spin_unlock(&epdata->dev->lock);
--	put_ep(epdata);
-+	spin_lock(&aio_lock);
-+	priv->req_state = new_req_state;
-+	cancel_state = priv->cancel_state;
-+	spin_unlock(&aio_lock);
-+
-+	if (new_req_state == AIO_COMPLETED) {
-+		INIT_WORK(&priv->copy_work, ep_user_copy_worker);
-+		schedule_work(&priv->copy_work);
-+	}
-+	if (cancel_state != AIO_UNLINKING) {
-+		usb_ep_free_request(ep, req);
-+		put_ep(priv->epdata);
-+		if (new_req_state == AIO_GIVEN_BACK)
-+			kfree(priv);
-+	}
- }
- 
- static ssize_t ep_aio(struct kiocb *iocb,
-@@ -539,11 +621,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
- {
- 	struct usb_request *req;
- 	ssize_t value;
-+	struct usb_ep *ep;
-+	bool need_unlink = false;
- 
- 	iocb->private = priv;
- 	priv->iocb = iocb;
- 
--	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
- 	get_ep(epdata);
- 	priv->epdata = epdata;
- 	priv->actual = 0;
-@@ -555,10 +638,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
- 	 */
- 	spin_lock_irq(&epdata->dev->lock);
- 	value = -ENODEV;
--	if (unlikely(epdata->ep == NULL))
-+	ep = epdata->ep;
-+	if (unlikely(ep == NULL))
- 		goto fail;
-+	priv->ep = ep;
- 
--	req = usb_ep_alloc_request(epdata->ep, GFP_ATOMIC);
-+	req = usb_ep_alloc_request(ep, GFP_ATOMIC);
- 	value = -ENOMEM;
- 	if (unlikely(!req))
- 		goto fail;
-@@ -568,12 +653,45 @@ static ssize_t ep_aio(struct kiocb *iocb,
- 	req->length = len;
- 	req->complete = ep_aio_complete;
- 	req->context = iocb;
--	value = usb_ep_queue(epdata->ep, req, GFP_ATOMIC);
-+
-+	priv->req_state = AIO_SUBMITTING;
-+	priv->cancel_state = AIO_NOT_CANCELLED;
-+
-+	/* Not allowed to manipulate the aio context while holding dev->lock */
-+	++epdata->dev->udc_usage;
-+	spin_unlock_irq(&epdata->dev->lock);
-+
-+	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
-+	value = usb_ep_queue(ep, req, GFP_KERNEL);
-+
-+	spin_lock_irq(&epdata->dev->lock);
-+	--epdata->dev->udc_usage;
-+
- 	if (unlikely(0 != value)) {
--		usb_ep_free_request(epdata->ep, req);
-+		spin_lock(&aio_lock);
-+		iocb->private = NULL;
-+		spin_unlock(&aio_lock);
-+
-+		usb_ep_free_request(ep, req);
- 		goto fail;
- 	}
- 	spin_unlock_irq(&epdata->dev->lock);
-+
-+	spin_lock_irq(&aio_lock);
-+	if (iocb->private != NULL) {
-+		priv->req_state = AIO_RUNNING;
-+
-+		/* Cancelled before or just after submission? */
-+		if (priv->cancel_state == AIO_UNLINK_DONE) {
-+			priv->cancel_state = AIO_NOT_CANCELLED;
-+			need_unlink = true;
-+		}
-+	}			/* Otherwise already completed */
-+	spin_unlock_irq(&aio_lock);
-+
-+	if (need_unlink)	/* Redo cancel that was too early */
-+		ep_aio_cancel(iocb);
-+
- 	return -EIOCBQUEUED;
- 
- fail:
 -- 
 2.53.0
 
