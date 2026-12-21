@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862028;
-	b=OVFIKV0PBchGwfX2W7P+h0JHJ+mPBAZhJFlf4NZyeXLfSJZ9Cvky8uMvh2XlBJk6mtUr
-	 1r/CIw1udQusP23gE7D1SVQMjYvDqGNa3rJ9AtikDZEhXsTw49kBDFGPwhQJy33E0ywf4
-	 rMuHh3N2HDVKkfLOPNpiHL+1L83p33mmVo1NHT70qJBMr2hMeHAZG016ouIdWYoWYfCO7
-	 kub4mJlTNl1lTv/jaVIftFlLK6XefzLWHiEe37hZPH1FdXXNiaWWWvK6hQ9QholOxNtb4
-	 mrlt3CDJUGEA9dNfpuov5D8TLtUhaQ1y4Arp4LE6eLGnJcqG2+evyvyhB+tT61N6uKA==
+	t=1797862249;
+	b=Znt2rV0vxpZfb/aNwitkoSNZmHELQ5eOPZ9wrrtXxhOJwvPbTMVuShUsSETIa6cYu5db
+	 EEbHS9sEANQhy2CdFts2DqOXgiSfXDjYlgk1IhGbhkvJeMNMex5wlr42DCUqhB+Sb+xv3
+	 MUqNbAsXBbKYXbHGEDAualJ6vxB0kCz1eU0Jk9qVfkbOnypDB0NJTOCS6258bjAGwCGqV
+	 EOTA/8wjqrv655FPtN5zGvhLibBEqzGLoluqU8oSwOW/SQDk1kd5vIT3kVa5+MUkytTRp
+	 x+V/PPhtCADg7PTuzHWXix3k2cl4ZJawZxNU+dkwkezSmTdBmOnC8w4XLAVve8jpodQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862028;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
-	b=HtQpttMaLS39JudmEsc2mheOBTrm+JVv1UOXzeOykRzMGLSQmmXbhLq/wbPwpztPbeg6
-	 VAW1kEVhMFvRRlRj44/R2W7xmhtdZdKUsZMMPVaSLKQUJaL195lkYIJ1ZSD8rPRojliZc
-	 2mGnzU4Eufo9g53mTMZLzBnT108ENVgHX2wLIkE5sSXTap+gfV0xw2Dfiglvh/4a6A7Gr
-	 Wdt/nIuP1YUNrzNKh3+2At/5UR3i8wQdJrR+Hkxvu3n2aYTWio/FgCbibDoo57+0+sL4O
-	 pOTANcr5a2/cXi5bes17It9E4s8i50Ya2/S9Ug4hxRegk3WtgEBmgtPspMO/5bOfsRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862249;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Bem0v1cAxrq2ZN860jNntZbUAIvkAolhmEaTafAe63I=;
+	b=ho1JnKfQyPzCo9HBYpxbEUnxsWLwv/ESac1P/XFGgML7ILKfcU+bEaDitqITi01A4Fhr
+	 nXllldjyI7rDP8jV9HJJPaEXYqOsBJWS1r0g6Egi1Nimrqs4U4EA/XyJEL/Nm6PwlLULp
+	 maz/pDOGgpjQqZhl83XlP6/iIgs8lGYM2jR3CCspeJ63+1oEcn85R3HOICny671GbKzsY
+	 PjhZuxgpzGd2IFPM8CTDftgEEic1dCPg+BvNls/XT9lCodaLBOVn9r669h/pBg1jJ0jb5
+	 NHpu31jVbsStZlfaq70Mz5qgxUV4L+iZIcPd5C1Goep7Vz6YcHpcR+vxEMxrh+ggXcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkKdrERY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A3606A33B;
-	Mon, 21 Dec 2026 14:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525A3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998F2606A31A;
+	Mon, 21 Dec 2026 14:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797862028; x=1829398028;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
-  b=CeolKGESN4vhe/8lDolOsfJmHEZz8ELB/e/fipikIjJu8HsWsTM/iYC7
-   tr0Tk2Jg8Zyikgj6pIuyHipYJys/z1IdKHkS6DjTHfCpHo5svtcGfTp8x
-   2OVRr/G8Hoggu3M+ogr28suMYbjex/UGXCN0isd0XlceGPGOuIkC3VW9u
-   3muhQ6inqfg/PlePl1o93uhdTDMLlQFxHvxkPonw7jyL9k1n/bsK/fVQu
-   fwAeAKpTh14gGi58mL7DnaD3WRWYRukR3armM1VzyOSkRcy9mD6FhZVJm
-   M9rXYRpI+iDCuLn5k9DwWpOc7OqzUiM6Lcl5aeglZ8qOeymuoNmFbXvzh
-   A==;
-X-CSE-ConnectionGUID: djAph9iFQJWghI3naleobw==
-X-CSE-MsgGUID: JbUDEqZESOCxpSJhwqeoNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6883877"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6883877"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:07:07 -0800
-X-CSE-ConnectionGUID: vT58NTsCQ9+3TfUOKPlkUA==
-X-CSE-MsgGUID: BbZwhPrhQrCZm2QV0C3llQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19009714"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 21 Dec 2026 06:07:06 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id B4CB399; Mon, 21 Dec 2026 15:07:04 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:07:04 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: matti.paksula@gmail.com
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return
- value to buffer size
-Message-ID: <aykyiKewe5EaTpsn@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com>
- <ax_IN3a8rwffYnWP@black.igk.intel.com>
- <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkKdrERY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D4821F000D9;
+	Mon, 21 Dec 2026 14:10:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797862249;
+	bh=Bem0v1cAxrq2ZN860jNntZbUAIvkAolhmEaTafAe63I=;
+	h=From:To:Cc:Subject:Date;
+	b=XkKdrERY0i5dHOrKmRD4cp8mg0poQTo6yNzUhXk2hIUi64M+LVzVrUWaq7ebF5YBH
+	 PNMczK6+tseEBrMqQmrpIms1/JRCdVCEnKVSAD/8cuTDPJ21r2FBAuFTwncAcf/pgd
+	 zbo7vtXVxpg5jgeHfd50BqFTTZdIO+JpUkUgdb+80Y9WY1io9/siJq8wVn6PnfqfJa
+	 HWwKgrMRQL5JjrcBWLYfR2pDKfYtxn3lPiGEVUL07QcBKFcdqkMBrIebOPRxZ1KfgI
+	 QRpUIrscEU5Xdz9s9zfltLTW2agyiMK3v1cZLX9o8yV9hJmP75HV3m092jCxVQR2fV
+	 f20CDyvisFT9g==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Alexander Trafimchuk <atrafimchuk@google.com>
+Subject: [PATCH] HID: usbhid: Prevent buffer double-free in usbhid_stop()
+Date: Mon, 21 Dec 2026 14:10:31 +0000
+Message-ID: <20261221141045.4115916-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -83,54 +64,84 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 09:36:27AM -0800, matti.paksula@gmail.com wrote:
-> From: Matti Paksula <matti.paksula@gmail.com>
-> 
-> On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
-> UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
-> 16-byte buffer. Because ->read_message_in() only reads size bytes,
-> ucsi_run_command() ends up returning a length larger than the data
-> actually read into the caller's buffer.
-> 
-> ucsi_get_pdos() then counts six PDOs from the first request. If the
-> second request returns two more, con->num_pdos becomes 8 on the 7-entry
-> con->src_pdos array and the power supply driver reads past the end:
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
->   index 7 is out of range for type 'u32 [7]'
-> 
-> ucsi_register_altmodes() trusts the return value the same way over its
-> 2-entry alt array.
-> 
-> Limit the length returned by ucsi_run_command() to size when a buffer
-> was passed, and log a debug message when the CCI length is larger. Use
-> dev_dbg() rather than a warning because a longer reply is not always a
-> firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
-> ucsi_read_error() intentionally reads only the first 2.
-> 
-> Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
-> of just the first 4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
-> ---
-> Changes in v2:
-> Use dev_dbg() in ucsi_run_command() when a reply is larger than the
-> buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
-> 2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
-> in the subject, and rewrite the commit message more plainly without the
-> incorrect EPR > 7 claim.
-> 
->  drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
+Because struct usbhid_device persists across start and stop cycles,
+usbhid_stop() nulls out urbin, urbctrl, and urbout after freeing them so
+that subsequent calls do not operate on stale pointers.  However,
+hid_free_buffers() frees inbuf, outbuf, ctrlbuf, and cr without clearing
+those pointers to NULL, and usbhid_stop() clears HID_STARTED
+unconditionally rather than returning early when the device is not
+started.
 
-This does not apply on top of Greg's usb-next. Please rebase and
-resend.
+If a HID driver invokes hid_hw_stop() twice without an intervening
+usbhid_start(), or stops a device whose usbhid_start() failed after
+allocating buffers, hid_free_buffers() frees the same coherent DMA
+buffers and control request allocation a second time, leading to
+dma_pool freelist corruption and a slab double-free.
 
-Thanks,
+Clear inbuf, outbuf, ctrlbuf, and cr to NULL in hid_free_buffers() (both
+usb_free_coherent() and kfree() safely ignore NULL pointers), guard
+usbhid_stop() with test_and_clear_bit(HID_STARTED, &usbhid->iofl) under
+usbhid->mutex, move the HID_QUIRK_ALWAYS_POLL cleanup inside that guard
+so it cannot race on an already-stopped device, and clear HID_STARTED on
+the usbhid_start() failure path so it cannot remain set if
+usb_autopm_get_interface() fails.
 
+Fixes: 3d5afd324a4b ("HID: fix oops during suspend of unbound HID devices")
+Cc: stable@vger.kernel.org
+Reported-by: Alexander Trafimchuk <atrafimchuk@google.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/hid/usbhid/hid-core.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/hid/usbhid/hid-core.c b/drivers/hid/usbhid/hid-core.c
+index d9fd0b13710e..91c6822a0f40 100644
+--- a/drivers/hid/usbhid/hid-core.c
++++ b/drivers/hid/usbhid/hid-core.c
+@@ -984,6 +984,10 @@ static void hid_free_buffers(struct usb_device *dev, struct hid_device *hid)
+ 	usb_free_coherent(dev, usbhid->bufsize, usbhid->outbuf, usbhid->outbuf_dma);
+ 	kfree(usbhid->cr);
+ 	usb_free_coherent(dev, usbhid->bufsize, usbhid->ctrlbuf, usbhid->ctrlbuf_dma);
++	usbhid->inbuf = NULL;
++	usbhid->outbuf = NULL;
++	usbhid->cr = NULL;
++	usbhid->ctrlbuf = NULL;
+ }
+ 
+ static int usbhid_parse(struct hid_device *hid)
+@@ -1221,6 +1225,7 @@ static int usbhid_start(struct hid_device *hid)
+ 	return 0;
+ 
+ fail:
++	clear_bit(HID_STARTED, &usbhid->iofl);
+ 	usb_free_urb(usbhid->urbin);
+ 	usb_free_urb(usbhid->urbout);
+ 	usb_free_urb(usbhid->urbctrl);
+@@ -1239,15 +1244,18 @@ static void usbhid_stop(struct hid_device *hid)
+ 	if (WARN_ON(!usbhid))
+ 		return;
+ 
++	mutex_lock(&usbhid->mutex);
++
++	if (!test_and_clear_bit(HID_STARTED, &usbhid->iofl)) {
++		mutex_unlock(&usbhid->mutex);
++		return;
++	}
++
+ 	if (hid->quirks & HID_QUIRK_ALWAYS_POLL) {
+ 		clear_bit(HID_IN_POLLING, &usbhid->iofl);
+ 		usbhid->intf->needs_remote_wakeup = 0;
+ 	}
+ 
+-	mutex_lock(&usbhid->mutex);
+-
+-	clear_bit(HID_STARTED, &usbhid->iofl);
+-
+ 	spin_lock_irq(&usbhid->lock);	/* Sync with error and led handlers */
+ 	set_bit(HID_DISCONNECTED, &usbhid->iofl);
+ 	while (usbhid->ctrltail != usbhid->ctrlhead) {
 -- 
-heikki
+2.98.0.rc2.307.g244b56dba8-goog
+
