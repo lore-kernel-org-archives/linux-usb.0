@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873433;
-	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
-	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
-	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
-	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
-	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
+	t=1797873474;
+	b=Q19xcquBbY/Un5ZtYxrz+O4vy6lTw6+xuMiUiLKlV5f77Xf+lCMBZ1xRT0tdcUS/zxzY
+	 mSepg9tMQsbEJh//MX6s67bKcs33P4GqMiSZM8zPNa3XntDVRoevFEctVY8k8/JbAo+UD
+	 NbI5v/Xjl99AN3YrAJhj6Qam9ApKXZ2SD5HpZWHMzGCG7C+Hk0vfj1z/0npRZhvO19tdq
+	 55kpObLXFykPjweB0ajc8O3C79qxWyx9zY66UWDr4tHS+prLRpiNHN3/Y1cEvmCrA29iW
+	 Q08LWkYyX8Y4+TW/KcaDgNZiT9ECKQj/4BnB4bBj8LXLV5yHo9IYafgnX1IBxMLn+CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873474;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
-	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
-	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
-	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
-	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
-	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
+	b=JZfhvaiNH8fduOl0j5W5/iRuYGGCAtGFIpSIrA4o63ssWMZxh8JJmzyvVkqkJrmig/wR
+	 VtDYwLtv2NLw5znUp8jqDlen+khLfb5ruhW9zv4hIOxKZpAFGDN+BXblv8pO9UU8REmxn
+	 c6+t/Ap/hE1VVsYo9l8kWiJcyxccKc2UjTfZz77gRnUykwW/TuhbmqMqtpvR5WeexX4gu
+	 U0cxJkfcWJ0ETbyx7i3SGldyV9AIQig7LGw2ERr/i8ZP1cJYDnbDKU9eXAsd78yNpZy9+
+	 0VZi/+9ujZYDTj3LaG7R1TLxgW8sYgprjuxX/BpctVu4XeLQrmCdfDIZa/jpKoULkxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
-	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0402B6081B87;
+	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69801F000D9;
+	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873433;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	s=k20260515; t=1797873473;
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
-	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
-	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
-	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
-	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
-	 EZ+JlNO9scMWQ==
+	b=CR23m3RQQHdkbgHcVkFu1kQDf2YfgJNm7vX+FrByg8Lfml0EVBeTJo3BI0LpRRHxs
+	 Gp3WUM3o0hYlqcUfAl2AukA2CechuXezt70xO+2JKxlAXqCjdFgy6mchOZFMCRIWem
+	 aT7tMBIXVjNKJwDM92bFalPGSIe2JOegfYfdWnm3xyCBDCH5jfZGygyVDURnooKd+I
+	 NLmqXXd9dxqbkYS1eMo05ydx940CMj2CKUm62VAdpBQmuuAiX0/PkTSW2tc/aiufNM
+	 cA/d7s+Rq7C+eFXf5hdItk3ZmMdF42XkVXHoY1sPYGEJWw3V4+/5O6iWk+fTYo2eOI
+	 l969cUBrJRilw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Pedro Fonseca <pedro@fonseca.com.pt>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	mathias.nyman@intel.com,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
-Date: Mon, 21 Dec 2026 11:50:40 -0500
-Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: Unlock for command abort polling
+Date: Mon, 21 Dec 2026 11:51:03 -0500
+Message-ID: <20261221171316.1184659-148-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,356 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Neronin <niklas.neronin@linux.intel.com>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
+[ Upstream commit bbb013bc73bd32d95d2aa3f130db323336759c2a ]
 
-For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
-the default control endpoint are accounted before the virtual device is
-allocated.
+xhci_abort_cmd_ring() requests abort, waits for the CRR bit to clear,
+drops xhci->lock and waits for the Command Ring Stopped event.
 
-If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
-handled through the Disable Slot completion path. However, because no
-virtual device is installed in 'xhci->devs', the endpoint accounting
-is never released and 'num_active_eps' remains incremented.
+The CRR wait timeout is 5 seconds as suggested by xHCI 4.6.1.2, which
+means that if the xHC fails to complete the operation at all, we poll
+with the lock held and IRQs disabled for several seconds. If any other
+CPU tries to acquire the lock, it will spin likewise. IRQs get delays,
+drivers log errors, tasks freeze, it's a mess.
 
-As a result, each allocation failure leaks one endpoint from the
-driver's accounting.
+So drop the lock earlier, before waiting for the CRR bit. It should be
+safe - the sole caller sets cmd_ring_state to CMD_RING_STATE_ABORTED
+before calling us, which will prevent others from ringing the command
+doorbell and interfering with the abort. Queuing new commands during
+this time poses no danger, and if the command we try to abort actually
+completes concurrently, existing code already needs to deal with this.
+And in my testing it does - it's trivial to trigger this on ASM1042,
+where Address Device can't be aborted, but it completes as soon as the
+offending device is unplugged, including during abort attempt.
 
-Fix this by undoing the endpoint reservation when virtual device
-allocation fails.
+Note that the lock still covers reinit_completion(), so it won't race
+with complete() being called by the event handler. And works are not
+reentrant, so another timeout can't expire while the lock is dropped.
+We will configure timeout anew when restarting the ring.
 
-Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
+One other difference is that now we also drop the lock if abort fails.
+This too should be harmless. Commands queued during this time will be
+released like any other pending commands. If the aborted command does
+complete before we regain the lock, it's a waste, but not regression.
+
+Reported-by: Pedro Fonseca <pedro@fonseca.com.pt>
+Link: https://lore.kernel.org/linux-usb/16f65081-5a3c-4c30-9811-9017796a3373@fonseca.com.pt/
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261009151624.618967-3-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
-tree. A failed virtual-device allocation leaves one endpoint charged
-against the controller’s limit of 64. That can make the driver reject a
-later USB device even when hardware capacity is available. The five-line
-fix applies cleanly, the patched driver object builds, and all 260
-isolated accounting checks passed. [Reservation and failure
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
-limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
+# usb: xhci: Unlock for command abort polling (mainline bbb013bc73bd3),
+checked against v7.3.6
 
-## Phase 1 — Commit message
+**Verdict: backport to this tree.** It fixes a hard lockup that a user
+hit twice, caused by a 5-second busy-wait with a spinlock held and IRQs
+off. The change is 12 lines added and 10 removed in one function, it
+applies cleanly, and every function involved is byte-identical to the
+upstream pre-image.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
-is to balance `num_active_eps` when virtual-device allocation fails. |
-| 1.2 Tags | `Signed-off-by: Niklas Neronin
-<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
-<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
-· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
-These are all four trailers. [Linked submission](https://patch.msgid.lin
-k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
-| 1.3 Body | The driver reserves the default control endpoint, EP0,
-before allocating its virtual device. If allocation fails, there is no
-new virtual device for Disable Slot completion to use when releasing
-that reservation. The message identifies one leaked accounting unit per
-failure. It gives no version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject and body explicitly describe a resource-
-accounting bug. The consequence for users is that the incorrect count
-feeds a real admission check. |
+## Phase 1: Commit message
 
-## Phase 2 — Diff
+- **1.1 Subject.** Record: subsystem is `usb: xhci:`. Action verb is
+  "Unlock". It claims to drop `xhci->lock` before the command-abort CRR
+  polling, so the driver no longer spins for up to 5 s with IRQs
+  disabled.
+- **1.2 Tags.** Record:
+  - Reported-by: Pedro Fonseca (a real user).
+  - Link: to the lore bug report.
+  - Signed-off-by: Michal Pecio (author), Mathias Nyman (xHCI
+    maintainer), Greg Kroah-Hartman.
+  - Link: to the patch.msgid of v2 02/11 in Mathias's usb-next series.
+  - No Fixes:, no Cc: stable, no Tested-by: or Reviewed-by:.
+- **1.3 Body.** Record:
+  - Bug: if the xHC never clears CRR after an abort request,
+    `xhci_handshake()` polls for 5 s while holding `xhci->lock` with
+    IRQs disabled. Other CPUs spin on the lock, including from hard IRQ.
+  - Symptom, in the author's words: "IRQs get delays, drivers log
+    errors, tasks freeze, it's a mess".
+  - The author argues the change is safe: `cmd_ring_state` is ABORTED,
+    so nobody else can ring the doorbell; `reinit_completion()` stays
+    under the lock; the delayed work cannot re-enter.
+- **1.4 Hidden fix?** Record: this is plainly a fix. The reporter got
+  NMI watchdog hard-LOCKUP splats.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, one function, one file.
-`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
-`xhci_alloc_dev()`. |
-| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
-code warns and jumps to `disable_slot`. The patch first subtracts one
-under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
-same exit. |
-| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
-by exactly one on success. A rejected reservation jumps directly to
-`disable_slot` and bypasses the new decrement. A successful device
-allocation retains its charge. [Reservation and
-branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
-| 2.4 Quality | The guard, amount and lock match the reservation. The
-allocator publishes `xhci->devs[slot_id]` only after its allocations
-succeed. For an empty slot, Disable Slot completion returns before
-releasing endpoints, so it cannot release this reservation a second
-time. Regression risk is low. [Allocator](/home/sasha/linux-
-cve/drivers/usb/host/xhci-mem.c:969) · [Completion
-handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
+## Phase 2: Diff analysis
 
-## Phase 3 — Git history
+- **2.1 Scope.** Record: one file (`drivers/usb/host/xhci-ring.c`), one
+  function (`xhci_abort_cmd_ring()`), +12/-10. A surgical single-
+  function fix.
+- **2.2 Behaviour.** Record:
+  - Before: write CMD_RING_ABORT, then `xhci_handshake()` up to 5 s with
+    the lock held and IRQs off. On failure, halt and `hc_died` under the
+    lock. On success, unlock, wait up to 2 s for completion, relock.
+  - After: the unlock moves to just before `xhci_handshake()`. The
+    completion wait runs only if the handshake succeeded. The lock is
+    re-taken once, and then the failure path (halt + `hc_died`) or the
+    success path (cleanup or restart the ring) runs under it.
+- **2.3 Bug class.** Record: synchronization. The lock was held across a
+  long atomic busy-wait, which produces hard lockups on other CPUs
+  spinning in `xhci_irq`.
+- **2.4 Quality.** Record:
+  - The result is correct by inspection. `completed` is only read on the
+    `ret >= 0` path, where it is always set.
+  - The new unlocked window is the same kind of window that already
+    existed for the 2 s `wait_for_completion_timeout()` since
+    1c111b6c3844a (v4.10).
+  - The doorbell is gated by `xhci_ring_cmd_db()` checking
+    `CMD_RING_STATE_RUNNING`.
+  - `xhci_hc_died()` returns early if DYING is already set, so a
+    concurrent death is harmless.
+  - Risk is low.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
-active endpoints to 64*, introduced both the reservation and the failure
-jump in 2011. Its first mainline release was v3.0. It is an ancestor of
-local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
-Cao’s separate submission identified the same commit. [Independent submi
-ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 3.3 Related changes | Two nearby upstream changes matter.
-`2f2fe3201029` corrects the slot ID passed on allocation failure.
-`d1ec1859f3b8` clears stale accounting after hibernation. Neither
-supplies the per-allocation rollback. |
-| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
-contributor, including changes to device-context allocation and endpoint
-structures. The local maintainers file names Mathias Nyman for xHCI and
-Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
-| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
-error label still passes `udev->slot_id`, which is assigned only after
-successful allocation. The candidate returns this invocation’s EP0
-charge **before** reaching that label. The sibling fix independently
-corrects which hardware slot is disabled. [Local error
-label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
-patch](https://lore.kernel.org/linux-
-usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
+## Phase 3: Git history
 
-## Phase 4 — Mailing-list evidence
+- **3.1 Blame.** Record: the handshake-with-lock-held lines come from
+  b92cc66c047ff7 (2012), d9f11ba9f107aa (2017) and 7aed15379db9c
+  (v6.16-rc5, a revert that restored `xhci_handshake`). The lock drop
+  around the completion wait comes from 1c111b6c3844a (v4.10-rc3). The
+  bug has existed for many years and is present in 7.3.6.
+- **3.2 Fixes: tag.** Record: none. Not applicable.
+- **3.3 Related changes.** Record:
+  - The commit is patch 02/11 of Mathias's "xhci features and fixes for
+    usb-next" v2. Siblings include 24d2a690fb83c and 535faefca4029.
+  - None of the siblings touches `xhci_abort_cmd_ring()`, so the patch
+    stands alone.
+  - `git apply --check` on v7.3.6 succeeds.
+- **3.4 Author.** Record: Michal Pecio has 46 commits under
+  `drivers/usb/host` in mainline and is a regular xHCI contributor. The
+  maintainer, Mathias Nyman, applied the patch.
+- **3.5 Dependencies.** Record: none. `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` are all
+  byte-identical between HEAD and bbb013bc73bd3~1.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
-November 2 v2, and November 5 maintainer submission. All three produce
-the same patch ID. Michal Pecio initially questioned the leak, then
-confirmed it was reproducible. He suggested allocating the virtual
-device first and identified the separate slot-ID bug. Neronin discussed
-deferring the change, then resubmitted the five-line fix with a clearer
-explanation. The November 5 submission was the latest matching version
-found. [Pecio’s follow-up](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
-reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
-aeaa-c12354261dc1@linux.intel.com/) ·
-[v2](https://lore.kernel.org/linux-
-usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
-| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
-Hartman, Neronin and `linux-usb`. The final thread contains an automated
-Sashiko review reporting no issues. The commit carries no formal
-`Reviewed-by:` or `Tested-by:`. [Final
-thread](https://lore.kernel.org/linux-
-usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
-| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
-bug is reproducible. Cao also independently described the leak and the
-resulting enumeration failure. Neither discussion establishes field
-frequency or an affected-user count. [Reproduction
-confirmation](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
-ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
-Patch 2/5 corrects the slot ID. The other patches address port-state
-flags, PCI ownership and hibernation accounting. The local source and
-standalone apply check establish that none is required for this counter
-change. [Series cover](https://lore.kernel.org/linux-
-usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
-| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
-on his equivalent proposal. He withdrew it after learning that Neronin
-had submitted the same fix. The discussion identifies duplication as the
-reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
-able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
-[Withdrawal](https://lore.kernel.org/linux-
-usb/179251153301.11928.2472677014573396901@gmail.com/) |
+## Phase 4: Mailing list
 
-## Phase 5 — Code semantics
+- **4.1 Discussion.** Record:
+  - `b4 dig` traced v1 (2026-08-24, standalone patch) to v2 02/11
+    (2026-10-09, in Mathias's pull).
+  - Michal pinged on 2026-10-02 ("worked for me… solves an annoying
+    bug"). Mathias replied that he had added it to for-usb-next.
+  - The sashiko-bot review raised one Medium point: the 5 s wait is
+    still an atomic busy-wait (`readl_poll_timeout_atomic`). Michal
+    answered that it is still an improvement and that converting it is
+    out of scope. This is not a regression, because the same spin
+    happened before with IRQs off.
+  - No NAKs.
+- **4.2 Reviewers.** Record: Mathias Nyman, Greg KH and linux-usb were
+  on the thread.
+- **4.3 Bug report.** Record:
+  - Pedro Fonseca's report, "xhci: hard lockup on ASM2142 when Address
+    Device command times out", on Fedora 7.1.8.
+  - Two occurrences in three days. Both times the NMI watchdog reported
+    "Watchdog detected hard LOCKUP".
+  - One trace caught the lock holder (kworker in `xhci_handshake` ←
+    `xhci_abort_cmd_ring` ← `xhci_handle_command_timeout`). The other
+    caught a CPU spinning in `native_queued_spin_lock_slowpath` from
+    `xhci_irq` in hard IRQ context.
+  - USB input was lost and the machine was power-cycled.
+  - Michal called it "a known bug when command abort fails", and said in
+    the cover note it "has been annoying me and various others for
+    years".
+- **4.4 Series.** Record: the other patches in the series are unrelated
+  and not required.
+- **4.5 Stable discussion.** Record: none found. The commit is not in
+  `~/stable-queue`. The `lei` search timed out after 90 s, but the
+  partial results it returned had no stable-specific discussion of this
+  patch.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
-| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
-`usb_alloc_dev()` for non-root devices. Direct callers are
-`xhci_discover_or_reset_device()` during reallocation and
-`xhci_setup_device()` during transaction-error recovery. The ordinary
-enumeration path runs in hub workqueue context. [USB core
-callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
-recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
-| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
-calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
-contexts, or its EP0 ring can fail before publication. Normal endpoint
-release counts rings belonging to an installed virtual device.
-[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
-mem.c:979) · [Release helper](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:3881) |
-| 5.4 Reachability | A port connection goes through `hub_port_connect()`
-→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
-device, USB core returns `NULL` and the hub reports `couldn't allocate
-usb_device`. A permitted userspace USB reset can also enter reset
-handling. An unprivileged user’s ability to force the allocation failure
-is unverified. [Hub failure path](/home/sasha/linux-
-cve/drivers/usb/core/hub.c:5488) · [USB reset access
-checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
-| 5.5 Sibling pattern | The Configure Endpoint path already returns
-reserved endpoints under the same lock when bandwidth reservation,
-command queuing, or command completion fails. That provides a local
-precedent for the proposed rollback. [Configure Endpoint
-rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
+## Phase 5: Semantic analysis
 
-## Phase 6 — Local applicability
+- **5.1 Functions.** Record: only `xhci_abort_cmd_ring()` changes.
+- **5.2 Callers.** Record: the only caller is
+  `xhci_handle_command_timeout()`, the `cmd_timer` delayed work. It sets
+  `CMD_RING_STATE_ABORTED` before the call.
+- **5.3 Callees.** Record: `xhci_handshake()`
+  (`readl_poll_timeout_atomic`, 1 µs step, 5 s timeout),
+  `wait_for_completion_timeout()`, `xhci_halt()`, `xhci_hc_died()`,
+  `xhci_cleanup_command_queue()` and `xhci_handle_stopped_cmd_ring()`.
+- **5.4 Reachability.** Record:
+  - Any xHCI command timeout on a running ring triggers the path. The
+    reported case is an Address Device during fast plug/unplug behind a
+    hub.
+  - A user with physical access can trigger it, and so can flaky devices
+    or firmware.
+  - Code that may run concurrently in the now-unlocked window is the
+    event handler (`complete_all`, normal completion), `queue_command`
+    (which only appends, because the doorbell is blocked) and `hc_died`
+    (idempotent). All of these could already run during the existing 2 s
+    window.
+- **5.5 Similar patterns.** Record: other `xhci_handshake()` callers are
+  still atomic. Michal noted this and it is out of scope.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-allocation-failure branch goes directly from the warning to `goto
-disable_slot`. [Local branch](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:4279) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a two-line offset. The unchanged upstream diff also applied to a
-temporary copy of the local source, and Kbuild compiled the resulting
-`xhci.o`. No edit to the backport was needed. |
-| 6.3 Equivalent fixes | Local history and inspection of the counter’s
-writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
-resets the counter during controller teardown, which does not restore
-capacity while that controller continues serving devices. [Controller
-cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
+## Phase 6: Local tree
 
-## Phase 7 — Subsystem
+- **6.1 Buggy code present?** Record: yes. Tree is v7.3.6, and lines
+  516–548 hold the handshake with the lock held.
+- **6.2 Applies?** Record: `git apply --check` passes cleanly.
+- **6.3 Related fixes already here?** Record: none. There are no commits
+  in v7.3..HEAD that touch this function.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
-controls device enumeration. The affected accounting branch is hardware-
-specific. |
-| 7.2 Activity | The latest 20 local USB host commits include November
-fixes for xHCI registration, sideband cleanup and bounce buffers. The
-driver is actively maintained. Blame separately establishes the age of
-this particular defect. |
+## Phase 7: Subsystem
 
-## Phase 8 — Impact and risk
+- **7.1 Criticality.** Record: USB host (xHCI) is IMPORTANT. Almost
+  every x86 and arm64 machine uses it.
+- **7.2 Activity.** Record: the subsystem is very active. This code has
+  been mature since 2017.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
-The local PCI driver explicitly sets it for Intel Panther Point
-`8086:1e31`, with a 64-endpoint limit. The local configuration enables
-both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
-cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
-cve/include/linux/pci_ids.h:2784) |
-| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
-virtual-device allocation must fail. Each such failure costs one unit of
-usable capacity. Timing between concurrent operations is unnecessary for
-the imbalance. Its frequency in production is unknown. |
-| 8.3 Severity | **MEDIUM** — a functional loss on the affected
-controller. Once the inflated count reaches the cap, a later device can
-fail enumeration. Endpoint configuration checks the same counter and can
-also reject otherwise valid requests. [EP0 admission
-check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
-configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
-|
-| 8.4 Risk versus benefit | The benefit is concrete for affected users
-because a transient allocation failure can impair later devices.
-Regression risk is low because the patch reverses exactly one successful
-charge, under its existing lock, on one failure branch. |
+## Phase 8: Impact and risk
 
-## Phase 9 — Synthesis
+- **8.1 Who is affected.** Record: every xHCI user whose controller
+  fails a command abort. ASMedia (ASM1042, ASM2142) is named, and the
+  author says others hit it too.
+- **8.2 Trigger.** Record: a command timeout followed by a failed abort.
+  It is intermittent, but there is a concrete real-world trigger:
+  plugging and unplugging a device behind a hub.
+- **8.3 Severity.** Record: CRITICAL. Hard lockups with IRQs off for 5 s
+  on several CPUs, which panics with `hardlockup_panic`. USB input is
+  lost and the user may need to power-cycle.
+- **8.4 Benefit vs risk.** Record:
+  - Benefit is high: it removes multi-second IRQs-off spins and hard
+    lockups.
+  - Risk is low: about 20 lines in one function, and the concurrency
+    window it widens already existed in the same function.
+  - The commit has been in mainline since next-20261014 and 7.4-rc1, now
+    at 7.4-rc5. No follow-up fix references it.
 
-**9.1 Record:** The evidence for backporting is the independently
-confirmed defect, the verified enumeration impact, the longstanding
-local code, the clean application, and the build and accounting-test
-results. The limiting factors are the hardware-specific trigger, unknown
-field incidence, and lack of a physical-controller test of the patched
-kernel. The separate slot-ID bug does not prevent this rollback from
-working.
+## Phase 9: Synthesis
 
-**9.2 Record:** Applying the requested criteria to the local tree gives
-the following results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Exact inverse of the
-reservation. The patched object built and an isolated test of the actual
-patched accounting code passed all 260 cases. |
-| Fixes a real user-affecting bug | **PASS** | Independent reproduction
-confirmation and a verified path from a false limit check to failed
-enumeration. |
-| Important issue | **PASS** | Loss of usable controller capacity can
-prevent later devices from functioning. |
-| Small and contained | **PASS** | Five added lines in one existing
-error branch. |
-| No new feature or API | **PASS** | Only an internal counter update
-under the existing controller lock. |
-| Applies to the local tree | **PASS** | Clean application and
-successful compilation against v7.3.6. |
-
-**9.3 Record:** No exception is needed. This fixes accounting in an
-existing hardware-quirk path.
-
-**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
+- **9.1 Evidence.**
+  - For: a real user report with two hard-LOCKUP traces; a long-standing
+    bug present in 7.3.6; a small single-function fix; maintainer-
+    applied; about 6 weeks in mainline with no fixups; clean apply with
+    byte-identical context.
+  - Against: it went through usb-next rather than usb-linus and carries
+    no Cc: stable. It is also an incomplete improvement, since the 5 s
+    busy-wait still burns a CPU, just with IRQs enabled and no lock
+    held.
+  - Unresolved: I did not compile-test locally.
+- **9.2 Stable rules.**
+  1. Obviously correct and tested: PASS. The author tested on ASM1042
+     and it has been in mainline since rc1.
+  2. Fixes a real bug: PASS. User-reported hard lockups.
+  3. Important issue: PASS. Hard lockup or hang.
+  4. Small and contained: PASS. +12/-10, one function.
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS. Clean `git apply --check`.
+- **9.3 Exception category.** Record: none applies. This is a regular
+  bug fix.
+- **9.4 Decision.** Record: YES.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` and trailer extraction verified the author, message, link and
-three sign-offs. |
-| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
-`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
-and placement before the error jump. |
-| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
-the candidate parent. Inspected `2cf95c18d506` and checked ancestry
-against the release boundary and `HEAD`. Read the latest 20 file
-commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
-and hibernation commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
-diffs with `git patch-id --stable`. Direct web opens failed, and some
-auxiliary `b4` lookups returned HTTP 503. The saved final thread,
-downloaded original and v2 mailboxes, and `lei` searches provided the
-cited messages. A stable-list body search found Cao’s differently titled
-proposal. |
-| 5 | Traced callers using `git grep` and direct source reads across USB
-core, xHCI allocation, slot completion and resource release. Checked the
-virtual-device publication point, the empty-slot return, USB reset
-access checks and sibling rollback paths. |
-| 6 | Verified the tag, commit and Makefile version. Compared the local
-file with the candidate parent, searched local related-fix history,
-checked ancestry, and ran the clean-apply check. Compiled a patched
-temporary copy and confirmed the resulting object contains
-`xhci_alloc_dev`. The tracked checkout remained clean. |
-| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
-latest 20 path-limited USB host commits. |
-| 8 | Checked the PCI quirk, numeric ID, local configuration, both
-admission checks, hub failure handling and teardown reset. These
-establish the hardware scope and user-visible consequence. |
-| 9 | Read the local stable rules. Ran the extracted patched reservation
-helper and allocation branch over initial counts 0–64, with the quirk on
-and off and allocation set to succeed or fail. All 260 cases passed
-checks on the final count, allocation attempt, return value and balanced
-mock lock. **Unverified:** patched-kernel behavior on physical Panther
-Point hardware, field incidence, and deliberate triggering by an
-unprivileged process. |
+- [Phase 1] Read the full upstream message via `git show bbb013bc73bd3`.
+  Tags: one Reported-by, two Link:, three SoBs; no Fixes: or Cc: stable.
+- [Phase 2] Read the diff. `completed` is used only when `ret >= 0`. The
+  lock is dropped before `xhci_handshake()` and re-taken before the
+  halt, `hc_died` and restart paths.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on lines
+  518–548 shows the code dates from 2012/2017 and 2025 (7aed15379db9c,
+  v6.16-rc5). `git describe --contains 1c111b6c3844a` gives v4.10-rc3.
+- [Phase 3] The upstream commit is in origin/master (7.4-rc5). `git
+  describe --contains` gives next-20261014.
+- [Phase 3] `git log --grep=bbb013bc73bd` on origin/master under
+  `drivers/usb` finds no follow-up fixes.
+- [Phase 3] Series siblings were identified from the patch.msgid grep.
+  None touches `xhci_abort_cmd_ring`.
+- [Phase 3] `sha1sum` of `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` matches
+  between HEAD and bbb013bc73bd3~1.
+- [Phase 4] `b4 dig -a` shows v1 at 20260824095944.1c8335fa and v2 02/11
+  at 20261009151624.618967-3.
+- [Phase 4] Read the original thread: Michal's ping, and Mathias's
+  "added … for-usb-next".
+- [Phase 4] Read the bug report thread: two hard-LOCKUP traces, one on
+  the holder side (`xhci_handshake` in kworker) and one on the waiter
+  side (`xhci_irq` spinning in hard IRQ).
+- [Phase 4] Read the sashiko-bot review and Michal's reply: the
+  remaining atomic busy-wait is acknowledged and is not a regression.
+- [Phase 4] `~/stable-queue` grep: the commit is not queued anywhere.
+- [Phase 5] Checked `xhci_ring_cmd_db()`: it refuses unless
+  `CMD_RING_STATE_RUNNING`.
+- [Phase 5] Checked `queue_command()`: it only appends while `cmd_list`
+  is non-empty.
+- [Phase 5] Checked `xhci_hc_died()`: it returns early if DYING.
+- [Phase 5] Checked `handle_cmd_completion()`: it calls `complete_all`
+  on RING_STOPPED.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- UNVERIFIED: no local compile test. The context is byte-identical to
+  upstream, so the result should match mainline builds.
+- UNVERIFIED: the `lei` lore search timed out, so stable-list coverage
+  is incomplete. The partial results showed no prior stable request or
+  rejection.
 
 **YES**
 
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/host/xhci-ring.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index e1d13f800c3c0..e2d173eba5e4b 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 43afaf0eaef9c..8f390984b1f49 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -495,7 +495,7 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	struct xhci_segment *new_seg	= xhci->cmd_ring->deq_seg;
+ 	union xhci_trb *new_deq		= xhci->cmd_ring->dequeue;
+ 	u64 crcr;
+-	int ret;
++	int ret, completed;
+ 
+ 	xhci_dbg(xhci, "Abort command ring\n");
+ 
+@@ -522,25 +522,27 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	 * In the future we should distinguish between -ENODEV and -ETIMEDOUT
+ 	 * and try to recover a -ETIMEDOUT with a host controller reset.
  	 */
- 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
- 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
-+		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
-+			spin_lock_irqsave(&xhci->lock, flags);
-+			xhci->num_active_eps -= 1;
-+			spin_unlock_irqrestore(&xhci->lock, flags);
-+		}
- 		goto disable_slot;
- 	}
- 	vdev = xhci->devs[slot_id];
++	spin_unlock_irqrestore(&xhci->lock, flags);
+ 	ret = xhci_handshake(&xhci->op_regs->cmd_ring,
+ 			CMD_RING_RUNNING, 0, 5 * 1000 * 1000);
+-	if (ret < 0) {
+-		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
+-		xhci_halt(xhci);
+-		xhci_hc_died(xhci);
+-		return ret;
+-	}
+ 	/*
+ 	 * Writing the CMD_RING_ABORT bit should cause a cmd completion event,
+ 	 * however on some host hw the CMD_RING_RUNNING bit is correctly cleared
+ 	 * but the completion event in never sent. Wait 2 secs (arbitrary
+ 	 * number) to handle those cases after negation of CMD_RING_RUNNING.
+ 	 */
+-	spin_unlock_irqrestore(&xhci->lock, flags);
+-	ret = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
++	if (ret >= 0)
++		completed = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
+ 					  msecs_to_jiffies(2000));
+ 	spin_lock_irqsave(&xhci->lock, flags);
+-	if (!ret) {
++
++	if (ret < 0) {
++		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
++		xhci_halt(xhci);
++		xhci_hc_died(xhci);
++		return ret;
++	}
++	if (!completed) {
+ 		xhci_dbg(xhci, "No stop event for abort, ring start fail?\n");
+ 		xhci_cleanup_command_queue(xhci);
+ 	} else {
 -- 
 2.53.0
 
