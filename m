@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870388;
-	b=HERZXQ/Wto5pjC5G/EpO16ptczR/phZFB4lFiads2lh8W061i9gmreIzQ5kCvQfGhZsJ
-	 pzi6nOhxoWwGiABURCYYoOa1h9JvrOU1kXwz/RW8V7sRLLgoK2B0DIBrjD02J5NxtMhsg
-	 rhMyT/pmjG2V72+1QFLp6mztLR5Bpnvzy5c4bs+wBfLj3Qmg9fufVxTHZ42UK41qv4Xid
-	 e3wuAMDssFlxG3dbKMO5bIB03f3V9K0a1656tTZCphBvXOoc2+geHIm7je3ymBlU5J40J
-	 tVbXUeEPaewS681/DuqH2hqxb9F4Z10nH/JUZkaK8eB9BbySzfHVd6K76xyJogoQiMw==
+	t=1797871319;
+	b=jc/75+BICI/7IPQhgMKB2gCPpYqyvzNc3bjKFXlOJxOQf93PSk4wepc2DoriMYqT4+rP
+	 i3DLNAzXKWjVcW7yXVg/AX3ygaX0ZnGHdssOi7ooqiz2M9+Xhb1vTZNY6l4anVQrLnLUJ
+	 59FLgIwhKWN7pCyQBNHYFnft+VxBRrtAxpV6r4oSC6sSxOI37vwcbenY0/FjWXNWj//AK
+	 wNYSUuKhvAVw8NR7QuFDte+HM2+tKvO1dyqVMbYGdtIJfw5esfTfFkYJxg7lChWDyoaME
+	 1LbiHycf5WvJMMtwNsgyghYQYJ76Jwk98sjx3YNHb6tdMvGS3nZNFLeU8PTYpSF0TKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=f+k7dZ4s1baByZQeB0Abz1V5buIeHZEaLOxf+Ip8ns4=;
-	b=PUVwNJ/RwUGubrBIjEoEUfR/J+zd7TR3Uh5zWKpe43RdlvL+1irj3oLtm1+Zre9Cc43G
-	 y3DNREXauXQGnap5Qe8/kktajMnZChC7xW8e0bF2JVHiU1AeM5HiI5kYweCIxmHrrDeRm
-	 9wYYpWbHkMya9zCoI79X0EILrptAI0MykFc20vpl+4w9zJL8AUPwgKxubej698yBWjeab
-	 K4JipFIShn/mpO8ATNbfgc+Je3wIi+AzKN4KwYVlA6uD2qV+j6+o3iVRneRCJStv396do
-	 U4TxgBAPcti06SFCufKr3gljMMK1IPB3DUDe8FkvfeZv9qSyrRa3mjw2D0+03vJthyA==
+	bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
+	b=5LMcbVO9Z3z41ow2ZfihN+AAUhGK9GSSJNHGG1Mh7T2b/z7FnF2Q8bHJs2H+gBvElPKf
+	 O+JjM2Y2HBQf5aG0ZKAz4SBgav0Ajbdus0JAqfdsrGauNHTxk+CAwphqbXMJcZAVftx09
+	 R3NAwavK+n2YoguWDGIh9X8ERdKRWPaxvkmKj+5KtIe24bl916gs+0T0T5wBOYoEy9Z8S
+	 48Z/yb4zW2WY5mhgOyiP3MtIS+09dx+dmS2H3xnrCNOw4LUaTIK4FW9x14/GX1Ai/hX8T
+	 LkfU1gvbOvCTGtloCpUfqgPU9HmMIw7mKbccs0whAzHwcVxlwUCaRFgdcK1MQYuZt9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rowland.harvard.edu;
 	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Mx4DlfI0;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=CbTI+y7v;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F9E606A333
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 16:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F9E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09DC606A31A
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 16:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Mx4DlfI0
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94c71ef500aso338311685a.2
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 08:26:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=CbTI+y7v
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55ade1de0b4so41481331cf.3
+        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 08:41:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797870387; x=1798475187; darn=vger.kernel.org;
+        d=rowland.harvard.edu; s=google; t=1797871318; x=1798476118; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=f+k7dZ4s1baByZQeB0Abz1V5buIeHZEaLOxf+Ip8ns4=;
-        b=Mx4DlfI0s4kigVqeK0HUXN/9xbARWjqlxexsMi9wUpuzNpWH+mRtahh3CA0ftxqOoU
-         PXR2V9ZFJMk80Qdza1FR7ulrFN560s6OGUBBySL5GO5rnl9zuQfI/iy+rvbw1lNs15j6
-         2+Voos0BmC5+CMwFw0x9Fd5KFvKFgCumyTAuDKT8ed4Elmw8fKAAQ1u0M5deIqQeTJ98
-         owBYTk/1yh7DJZBEQZtpnz/vBk7IflJHAYDgcCeBjcM3spcU1CUn58oD2xGTU1w5uy2Q
-         uBPKAyL+J5GAf7wE3met1+3rHHuQd3/B+REAgcINvfm7zjFLr2bbY7HuNXDKrwhk3HJw
-         ty/A==
+        bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
+        b=CbTI+y7vgZCNkbM2asaD0vBt5hqR6e5K9tb1uoi47il3w+FMpf1PlMchbH/tPxKAmG
+         oEIWztrzi+UDn1182zsgvZ/X+RpD/SO2K0QltP0GxDhs9jtft1CaqeNERFfU9QtVcUuD
+         Z+qaAYvBD76rMeiWonSDC/zjswNW4bl1Ly6gd6sRUH+PgcrYd1CHnawt1LYYXqCYExB4
+         EkaT4YJ0sAIt9EHx/RDjfU/AY3RmgURsk2H7+HZq79YzhYj2bZrc+HvJAuqkwgyPW8ta
+         Szw3LX1xb+66wCreFK1iihp8VFb8nqpWiX2zgSdeg2CQ2SwJW4SloVEfC1iL7emIU1jE
+         VMNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797870387; x=1798475187;
+        d=1e100.net; s=20260707; t=1797871318; x=1798476118;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f+k7dZ4s1baByZQeB0Abz1V5buIeHZEaLOxf+Ip8ns4=;
-        b=LK5uRQ3a0zx1EW9n6M8LauKLiG8OGvPf8aj+qUMkblakiYdMJjUuhHB+obK+vXofVN
-         v8XkO3jlA844tMPQdeHVtxgHnpbcDqdqM1OS9MvEKvz+Xo91yXj9JHDwWATPMRoK6ZnD
-         g+VlWBUK/yqpO/OJwpxFKJjIenph6qug5Yz3wzxKeO5wTc1hkcHuYqe7vFYcqa51PJ2D
-         UN7ILv7ecdKMAGMIjebPAYO+PkYtxJ/+mdVtS0pdjfH3gc2IUVfHgRgciDcsazk6+hnS
-         4iSFlYV767os2/c8HpRU+XHfNTDvqOpejBVf16rTEB2fjOwM9G8cFiPzKb3M4dDjohRe
-         V3bg==
-X-Forwarded-Encrypted: i=1; AL+hErHmCx95xveBdWQrn4s5bemrDC404km0527HXXwrrEHKJj0Ra2VewO1+IXxqmQ7wf0VsvYMGDQvjv+A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6Zh5NstmkD8dIzOlzxy2XyxQKSyiH14UOXJXJgb8DEcdMuHAm
-	kAKLXqtjRmTpkqS5hj7HU8/QbwMPZkiHX692kAgbGby/Iepn21MwgMHmCcnOWA4+xw==
-X-Gm-Gg: AZFdTZcbYpybPX+eegKfz1N0KxgQIkwmHZ2gjZg4w++w4iWicTYiWAHoq1yArla6B4V
-	MEhTy8P1llY48qEURZFLvGz4DR56gNRnhCMMGPYK5MPjfCIpA/IWhhwrXe/9BgRGkubFttnOOLt
-	3+cAPGYu6XyBbjyW1A3BQNO3+NqS6R/QoVRsNxuiAYZCjN1h/qmtlycsaFrMuMVG+pMvGCnIhAK
-	glA6qF1OEhW1vXUsvqMJ91v15FoQrnYymUP+JYpK0P68ia0GbhvzRcfBN9nrbRzpfT8Pd0X3Xo+
-	wIWfR7vfrU93Geey6BrafJsD+PmVzFnoAZaMIykRYE4VBwyxfkDtr5xllQYzLsK8R+ZoXkDoAtA
-	laXIvd/+r+fBsiS7uUjvYa8Dp84MD3u85Zxbd6UAP5Th/SKJZRjBmLPUN/GWsbU9dF1kCjQX51U
-	eXwQhXNkPjnOQ9kwh9OIedM3krdLIjjo97escrtzwdsQPQ0/jv4v/M4SydUbWIo4XC2L6LfgCs4
-	fn7YkicxILFeTr/jPNrq8lRZM4Z9ng6Pxa3Z321tbshdRUQjezKJXBanxyfqDcXZDzQegLIYw/B
-	R27U6Xswq2GPOuCmUZdTOAKiHv1LtdhfbMXIacl8jlvDIR9shnl0ohwCFIOaH+lBgrIEoXpBH/Y
-	wtjgYaDtx0ExjurKhLw==
-X-Received: by 2002:a05:620a:414f:b0:94a:c232:5bf3 with SMTP id af79cd13be357-951dd4bc941mr1482786285a.48.1797870386452;
-        Mon, 21 Dec 2026 08:26:26 -0800 (PST)
+        bh=dtoPf/hypTRrggGz1BDTeWn7cSMomovsQ27M65XfpHk=;
+        b=BIRsth/s3kX+4aD9LoHWTbvG7Ryjk5pugmDL7X+0+zE+s2UyN+uoPuSY0waAjWcQ4Q
+         p9IgA4ZBQuAYSLEcLzdVlNOl6AQcgsAAbYsZLFYtuDUdVElY/i4sev5IDml57rR+7xd1
+         hsKfonoGLp9s4IVmZbHAqtrgxJUdEO8RA5vNQ8IoDuU2usBJ6BYurj9AdQZK9GB44Vgw
+         P0VE8DsMx7P7a39r0Fir6ohxAxzagWgMBx6CEufPrANRn3hVXFaR9NoOqwV9++lffOd1
+         p/kclkn46fQSvgSior3ckIHeOlerafuBWTrB+RckfyvnJq9SHxvDXKIgZLe/n8mvTxDS
+         hjrg==
+X-Forwarded-Encrypted: i=1; AL+hErH/Z3SHCN07mYpCyCsycypAUKknDPbOVO8sfLZrfGSrEbDl+VCYOe/gySQCmXIkRBOvrOywpZvZ2lk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFs3lDPVX+aNexzKhzW+mBcJXbH32qptmrs/J9czNCldNhH342m
+	HxjclyVyj2qDesfzLyEb43wUVhG75Mj2ieIfHpt8LyEBYePs6u8Qi45HqapF1BTuxA==
+X-Gm-Gg: AZFdTZc/dAXaUxSD8h1xRrDwUARXv7g14/aLRmGCOLRUwo+0jtXiwrnRqYAIKQei31q
+	huM2AWAe0v5Cq2mNNp1mxZrrDaaCbCjbF2/4HiEFrelEDroMtcLoKd/R85M3hol485D9o7yICQZ
+	9RP3HXA+TfjWtvLEvjfmXpHemCCfOrH3HhANXqYsCU/gGOvOJlEluD4dTp1sW6FoZrQu4XUOjNq
+	JJ5WN0X01MKGDyWnkrc9m7HCmFrqKMJzEubJikfon5/N9VoQMu4+dYiN1uGL5kr5KAohqZQWsrm
+	8si65rxLJjt7uM/6eeb1cyGZOxiPjDXDk3/Vt3wkiGAI1M+oaUVEJSmL7DnUmzcy8Mf1FCrs6qA
+	zsxKkz8fNVtM06MJNIsnLadjdQLX+ERKTlJa3ep8rC+NLc9y5H84b4ATjRGTufcCn8fP9eeVRw+
+	dXm0tg8UfWjAdcn9jq/r3W2Msu7L1wAowPiAxgDgmYWvk0SUJJRFD9YrGOfvQI5PQKETfUDef9s
+	7BzdV+m+pvZaztzp8mwT6iXoZ5jv6nmnOAeQrH1flvpcJvv4YQSjY3gFu2OX65NLa1I7Y+FbZnu
+	GrOkvCfkKIvcWMOijCojnokU3RiLNNQ9H0Zppqc1HyJuJCWOrLSkeICUt93rR6Gi+7JA/KwkwZb
+	//2d0A9JvPvU+j0FfUA==
+X-Received: by 2002:ac8:5ccf:0:b0:560:8c73:a767 with SMTP id d75a77b69052e-5608c73aafemr10933791cf.40.1797871317574;
+        Mon, 21 Dec 2026 08:41:57 -0800 (PST)
 Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9527177d31bsm511601485a.9.2026.12.21.08.26.25
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63cc22sm66945441cf.9.2026.12.21.08.41.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:26:25 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:26:23 -0500
+        Mon, 21 Dec 2026 08:41:57 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:41:54 -0500
 From: Alan Stern <stern@rowland.harvard.edu>
-To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Hafidh Musyafa <j5musyaf@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
-	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev
-Subject: Re: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
-References: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
+	linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
+	stable@vger.kernel.org
+Subject: Re: [usb-storage] [PATCH v2] usb: storage: Ignore UAS for Initio
+ INIC-3639 (13fd:3961)
+Message-ID: <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
+References: <20261221104316.7654-1-j5musyaf@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -106,110 +101,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
+In-Reply-To: <20261221104316.7654-1-j5musyaf@gmail.com>
 
-On Mon, Dec 21, 2026 at 03:55:14PM +0100, Krystian Kaniewski wrote:
-> When a user writes a file path to a configfs attribute (such as the
-> lun.0/file attribute of the USB mass storage gadget) and the path resolves
-> to the same configfs filesystem, lockdep reports a recursive acquisition of
-> the sb_writers lock on the same superblock. Because configfs attributes are
-> regular files, vfs_write() acquires sb_writers via file_start_write() for
-> the configfs superblock before invoking the store handler. The call chain
-> vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
-> filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
-> on the same superblock. Because configfs and sysfs cannot be frozen, this
-> report is a lockdep violation rather than an actual hang.
+On Mon, Dec 21, 2026 at 05:43:16PM +0700, Hafidh Musyafa wrote:
+> The Initio INIC-3639 USB 3.0 to SATA bridge (13fd:3961, bcdDevice 2.00)
+> does not work reliably with the uas driver when used with an ADATA
+> SU900 SSD (SM2258 controller). Plain READ(10) commands time out and the
+> host is reset; during early boot the partitions cannot be read and the
+> root filesystem is not found:
 > 
-> Fix this in fsg_lun_open() by resolving the filename up front with
-> kern_path() and validating that the target inode is a regular file or block
-> device before opening it. The resolved path is then opened with
-> file_open_root() instead of filp_open() and released with path_put(). The
-> type check of the opened file is kept as before.
+>   sd 0:0:0:0: [sda] tag#13 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
+>   sd 0:0:0:0: [sda] tag#13 CDB: Read(10) 28 00 00 00 00 00 00 00 01 00
+>   scsi host0: uas_eh_host_reset_handler start
+>   usb 2-1: reset SuperSpeed USB device number 2 using xhci_hcd
+>   scsi host0: uas_eh_host_reset_handler success
+>   sd 0:0:0:0: [sda] tag#5 uas_eh_abort_handler 0 uas-tag 1 inflight: CMD IN
+>   sd 0:0:0:0: [sda] tag#5 CDB: Read(10) 28 00 00 00 00 01 00 00 07 00
 > 
-> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-> Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> ---
+> Booting with usb-storage.quirks=13fd:3961:t (US_FL_NO_ATA_1X) alone is
+> not enough, the same aborts and resets still occur. Since even a single
+> sector READ(10) of LBA 0 times out, the UAS quirks that only filter
+> specific commands do not help here. With usb-storage.quirks=13fd:3961:u
+> the device binds to usb-storage and works without errors. A different
+> SSD (PNY) worked in the same enclosure, so the failure may depend on the
+> attached drive.
+> 
+> Add an unusual_uas entry with US_FL_IGNORE_UAS, limited to the tested
+> bcdDevice 2.00.
 
-I don't understand how this change improves the locking situation.  The 
-original code called filp_open(), which has to go through the steps of 
-resolving the filename and opening the file, requiring the sb_writers 
-lock.  Your new code splits these two steps into kern_path() and 
-file_open_root(), but the same operations as before are carried out.  
+It's not clear why this should be solved with an unususal_devs entry, 
+given that the USB-SATA bridge works with some drives and not with 
+others.  Adding the quirk entry would prevent people from using UAS with 
+drives where there aren't any problems, forcing them to do a manual 
+override to get improved performance (instead of you doing the 
+override).
 
-Why doesn't the new code also require the sb_writers lock, given that 
-it's doing basically the same thing as the old code?
+Limiting the bcdDevice value doesn't change this, it merely restricts 
+the quirk to the particular type of bridge you've got.
 
 Alan Stern
 
-> Changes in v2:
-> - Restore the file type check after opening the backing file, as requested
->   by Alan Stern.
-> - Keep rc initialized to -EINVAL and use a separate variable for the
->   kern_path() error.
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hafidh Musyafa <j5musyaf@gmail.com>
+> ---
+> v2:
+> - Limit the entry to bcdDevice 0x0200, the only revision tested
+> - Add the timed out READ(10) CDBs and explain why no narrower quirk helps
+> ---
+>  drivers/usb/storage/unusual_uas.h | 7 +++++++
+>  1 file changed, 7 insertions(+)
 > 
-> v1: https://lore.kernel.org/all/f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org/
-> 
->  drivers/usb/gadget/function/storage_common.c | 21 ++++++++++++++++++--
->  1 file changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-> index f026cb714ee1..4251108e5109 100644
-> --- a/drivers/usb/gadget/function/storage_common.c
-> +++ b/drivers/usb/gadget/function/storage_common.c
-> @@ -24,6 +24,7 @@
->  #include <linux/file.h>
->  #include <linux/fs.h>
->  #include <linux/kstrtox.h>
-> +#include <linux/namei.h>
->  #include <linux/usb/composite.h>
+> diff --git a/drivers/usb/storage/unusual_uas.h b/drivers/usb/storage/unusual_uas.h
+> index d6f86d5db..b0cfc5ae7 100644
+> --- a/drivers/usb/storage/unusual_uas.h
+> +++ b/drivers/usb/storage/unusual_uas.h
+> @@ -104,6 +104,13 @@ UNUSUAL_DEV(0x13fd, 0x3940, 0x0000, 0x0309,
+>  		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
+>  		US_FL_NO_ATA_1X | US_FL_IGNORE_RESIDUE),
 >  
->  #include "storage_common.h"
-> @@ -182,21 +183,37 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
->  	struct file			*filp = NULL;
->  	int				rc = -EINVAL;
->  	struct inode			*inode = NULL;
-> +	struct path			path;
->  	loff_t				size;
->  	loff_t				num_sectors;
->  	loff_t				min_sectors;
->  	unsigned int			blkbits;
->  	unsigned int			blksize;
-> +	int				err;
+> +/* Reported-by: Hafidh Musyafa <j5musyaf@gmail.com> */
+> +UNUSUAL_DEV(0x13fd, 0x3961, 0x0200, 0x0200,
+> +		"Initio Corporation",
+> +		"INIC-3639",
+> +		USB_SC_DEVICE, USB_PR_DEVICE, NULL,
+> +		US_FL_IGNORE_UAS),
 > +
-> +	err = kern_path(filename, LOOKUP_FOLLOW, &path);
-> +	if (err) {
-> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
-> +		return err;
-> +	}
-> +
-> +	inode = d_backing_inode(path.dentry);
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-> +		LINFO(curlun, "invalid file type: %s\n", filename);
-> +		path_put(&path);
-> +		return -EINVAL;
-> +	}
->  
->  	/* R/W if we can, R/O if we must */
->  	ro = curlun->initially_ro;
->  	if (!ro) {
-> -		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
->  		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
->  			ro = 1;
->  	}
->  	if (ro)
-> -		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-> +		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-> +	path_put(&path);
->  	if (IS_ERR(filp)) {
->  		LINFO(curlun, "unable to open backing file: %s\n", filename);
->  		return PTR_ERR(filp);
-> 
-> base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+>  /* Reported-by: Tom Arild Naess <tanaess@gmail.com> */
+>  UNUSUAL_DEV(0x152d, 0x0539, 0x0000, 0x9999,
+>  		"JMicron",
 > -- 
-> 2.53.0
+> 2.56.1
 > 
+> -- 
+> You received this message because you are subscribed to the Google Groups "USB Mass Storage on Linux" group.
+> To unsubscribe from this group and stop receiving emails from it, send an email to usb-storage+unsubscribe@lists.one-eyed-alien.net.
+> To view this discussion visit https://groups.google.com/a/lists.one-eyed-alien.net/d/msgid/usb-storage/20261221104316.7654-1-j5musyaf%40gmail.com.
