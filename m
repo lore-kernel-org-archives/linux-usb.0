@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875160;
-	b=hVK6AvqoDN40Gu9O7eonSoYJ/Ox9HOGvr7y+OK+uWZBTkV/G2RcSgGOWwIb7v9SAU9hm
-	 fIt3gSTVz23rvYsizEcj1vtMhmWtbWdqd3/J9gWp2PzK0KbQR3E2jCak4dHC16At4P13l
-	 YnYG85VreUHNfKOx1UGwO0CQseuEEwc+QdZnkWkruKB6T4XJ0g6ymHbwiJqhtM33d/nrm
-	 kMWUGPqyWSGxfcG9sITwpJzWMSO7y67aKtmfffggV1vgp8OBGaNz4RLQ+6xWSQcTpMyPR
-	 HqUtg+rwvkFiL5J7dGXzcQjVUdoacGcyC20gGWA1TBccFOE7MnkcKPNN82JYMCfb+BQ==
+	t=1797875294;
+	b=GYRVo6XX6mrhshv4LbUejUFyFlYXiSBKKaLMDo81JzILDh4ZE4Mr+QXmNNjwF1Y8dHtl
+	 XGT5u7NMCMyH4OZt1ep70owEJesGN42DEHFATdsmup8A75fjj6Y+6pQzrEbakZ0eGLNHx
+	 OvosHBnSU9fp1H5pPKnOKZCnzCkGBysvqvbuaBVgQjW6+u0Ki98m08iHyh05bWevRfYw0
+	 N4F1lL7WTBKvTXvY2V6HraJex4YD29Ew9BNOAeD3RbtZFxXboATKHoZMWtM+4nQP+MVvX
+	 ABSow8FL3Eo53DY4Mt2Hs3tWJVWECqCbRxCfgiZ2xZPfTMxF2HLGBNYc1bxUuomRIWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
-	b=kEvKkXXVCSaAoSR0O6FaeuECioaAIpJsqpHk/IQcBFG9RCZq2HoHM277K2p5qP56wCrH
-	 D2CGyLpd/MjGDKJuc6QNOFVgHr6Niv9JUP4ISOt5+a5w9sWBp5Nug4EhUqNxFjUvfuPgs
-	 QYSPIx1GCgwlnalq7ykwboDvehoH+LhsgXrmBz3oF6ZpAHea4HQW575XQJNT9YfYb9RF/
-	 +GUUSDJ1GTlCJDiL2qhDRBTiobRwA5vG6RJmQ6Z+0poeZvDHlTYBHzAVxukBP8RTkUr1y
-	 OSZXKo1sTAMwtK8oiNenpXwrZiSaHeUbSW3H2oKkrDM66KTMZYIq8mj3lER/2s/Lecw==
+	bh=xNuetUpItdjfAbkEuOvwxLjcjDJ3lZHfLlMnjPY5AH4=;
+	b=NR77vjn+ZlZfSySfVmCr3m1HA+EdA1lx3Yojcc9fqZgsYa8+hDWpyGMpUQXpUWzmVcpE
+	 bRzmmDBlY/aXzwmGmR++ZT8v3lyp8s5YGtlaTNgL/NS48fct901BB0cGZW2FCtXfH9GlN
+	 89NEAxEUuzkBh4NbewAHlDEygBRA53P+gS18t+5c437NYqdzoQPGjk6dAPbU6TGjOtG58
+	 THsedg2Md+/7wJLVV4yBhjYmsMIEnEilOkBpqME+GLiB1qwiu7lbCxKoW7WigtA2fiytq
+	 N2Mpn8uOwwdkqG9JtPuTt54vnnKWypzZXCpioP9Bnbs6h1HMEscic0T7TP79cgB5Atw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Im0HtdqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5372B6186080;
-	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB13619BA1E;
+	Mon, 21 Dec 2026 17:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EB1F000E4;
-	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Im0HtdqM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4652B1F00AE7;
+	Mon, 21 Dec 2026 17:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875160;
-	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
+	s=k20260515; t=1797875294;
+	bh=xNuetUpItdjfAbkEuOvwxLjcjDJ3lZHfLlMnjPY5AH4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etdKGuGedhnNgqeL1nJJDuOkUqnHdKftClYHvao348ZFuwGPD9vxXOYbs3Q5XRCy9
-	 Z7h7jbUrMQmBbZn98lsg/Ue9PIo7RVUqpNf0NSmsRNAbt8VYDnz1hWNYoks9jNTeG2
-	 q44mCLdmsDS/vGISgjuJIxGWJV8/plSrsH3He0+vlVbDCnkR9f4bk4sSjK0g+Yudxe
-	 YWpB+/kyan3Ikv4Wt6d6NRJ5jWAi86HG0N0T7kXcemjnAPBZ8IY72AroRubDAjwprO
-	 cjBlU1BrwMocpouOkqoe3izXSOrvikWO75Mef5DTClvXMy4pslstlskRxRxOL3sMPs
-	 5V8dyYCYS5mTQ==
+	b=Im0HtdqMqlj/DI7F90SejHkGRbcebxVjqE6G3NXBS6CXnUipoyXKzgkX7C1BsjaU5
+	 MYZYdStW8PAsghAssP/YYSqlFWqf5Lgr57qm7gHoL1kd5AVwk1YPbE7H+G1sxL/fO1
+	 dJpmyfusaayuTnkCcsEjMa4HKHso2NpwvpUbddh7USbzpNtE/T7Ao7GRYgIiqt3H/X
+	 8OK3AFtjUq6YM4G85TvqcRJ3IRoY5T+zA4BiIcPNJajhhvUbRn4hFM4Hc9BJZsMGvV
+	 Zmuq7ZVBxjtCjzbp/XEqRKB1y9ulLrCW1DOAmvSOsv3QZQ5n31scBDxU4hXiDRAFMf
+	 mWLq64f1onE2A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ian Lin <ian.lin@jetone.com.tw>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bjorn@mork.no,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1 support
-Date: Mon, 21 Dec 2026 12:06:29 -0500
-Message-ID: <20261221171316.1184659-1074-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] usb: typec: mux: gpio-sbu: enable when only used for orientation
+Date: Mon, 21 Dec 2026 12:07:35 -0500
+Message-ID: <20261221171316.1184659-1140-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,288 +70,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ian Lin <ian.lin@jetone.com.tw>
+From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-[ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
+[ Upstream commit 40a050c1bca6ddad5546feb88950b03b87dc8fc6 ]
 
-The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
-"EXC-x1" as its USB product string. It exposes its QMI function on
-interface 5.
+When used as orientation-switch only (no mode-switch, e.g. no altmode),
+the optional enable gpio remains disabled.
+Enable it from the switch_set() routine, in this case, when the
+orientation is set and the enable-gpios property has been provided.
+Move enable GPIO configuration after the swapped configuration has
+been done, to avoid possible glitches in case both signals are changed.
 
-Add a fixed-interface match for the QMI function.
-
-Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
-5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
-
-Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
-Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20260826-usb-fusb340-v1-v3-2-11927682504d@foss.st.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3bfa48d011fb` to the checked-out Linux 7.3.6 tree.** I
-tested the local `qmi_wwan` ID table against all six USB interfaces
-reported for the Compal EXC-T1. Before the patch, none matched. After
-applying the upstream patch unchanged, only interface 5 matched. The
-author tested that interface on the modem and observed both `cdc-wdm2`
-and `wwan1`. This meets the local stable rules’ explicit device-ID
-exception. [Hardware test and submission](https://patch.msgid.link/20260
-904075741.55778-1-ian.lin@jetone.com.tw) · [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+The orientation-only enable path is missing from this v7.3.6 tree, and
+the patch turns the mux on for boards that already describe that setup.
+It should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `net: usb: qmi_wwan`. Action `add`. The
-  intent is to bind the existing QMI driver to the EXC-T1’s QMI
-  interface.
-- **1.2 Record:** The commit has exactly three trailers, in order:
-  `Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>`, `Link: https://patch
-  .msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The hardware test
-  is in the body. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Upstream commit](https:/
-  /kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
-  next.git/+/3bfa48d011fbf41b50480a12efa0e26990c43b36)
-- **1.3 Record:** The author identifies an MDM9207-based modem with
-  product string `EXC-x1` and QMI on interface 5. The stated remedy is a
-  fixed-interface match. The Ubuntu test gives the resulting device
-  names, but no kernel version, pre-patch trace, or data-session result.
-  [Original submission](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw)
-- **1.4 Record:** The subject accurately describes device recognition.
-  The practical problem is that the local static table cannot bind
-  `qmi_wwan` to this modem automatically.
+**Record:** [usb: typec: mux] [enable] [drive the optional enable GPIO
+from the orientation switch when the device is not a mode-switch]
 
-### Phase 2 — Diff
+Tags present:
+- `Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>` (Type-C
+  maintainer)
+- `Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>`
+- `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`
+- `Link: https://patch.msgid.link/20260826-usb-
+  fusb340-v1-v3-2-11927682504d@foss.st.com`
 
-- **2.1 Record:** `drivers/net/usb/qmi_wwan.c`, **+1/−0**, one hunk in
-  `products[]`. No function changes.
-- **2.2 Record:** The added row is `QMI_FIXED_INTF(0x04b7, 0x4d22, 5)`.
-  During normal USB probing, it selects the existing `qmi_wwan_info` for
-  that vendor, product, and interface number. The product string plays
-  no part in matching. [QMI macro](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:951) · [USB match
-  fields](/home/sasha/linux-cve/include/linux/usb.h:1077)
-- **2.3 Record:** This is a missing USB device ID. The existing Compal
-  entry has product `8217`. The existing MeiG entry has product `4d22`
-  and interface 5, but vendor `2dee`. Neither matches the EXC-T1. [Local
-  ID table](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:1451)
-- **2.4 Record:** Regression risk is very low. The new row matches only
-  one interface of one VID/PID pair. The existing probe also requires a
-  vendor-specific class for fixed-number matches and rejects two-
-  endpoint interfaces. The reported interface 5 is vendor-specific and
-  has three endpoints. [Probe checks](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1537) · [Reported USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
+No `Fixes:`, `Reported-by:`, `Tested-by:`, or `Cc: stable`. That absence
+is expected for this review.
 
-### Phase 3 — Git history
+The body describes a real failure: with orientation-switch only (no
+mode-switch / no altmode), `enable-gpios` stays at the probe default
+(inactive). The fix asserts it from `gpio_sbu_switch_set()` when
+orientation is normal or reverse, and programs the select GPIO before
+the enable GPIO so both edges do not glitch the switch.
 
-- **3.1 Record:** Blame attributes the fixed-interface macro to
-  `03304bcb5ec4` in 2012 and the neighboring Compal EXM-G1x row to
-  `08710f033e3e`. Neither introduced a regression in EXC-T1 support.
-  There is no identified first-bad release for this missing ID.
-- **3.2 Record:** No `Fixes` target exists to trace.
-- **3.3 Record:** The local file history includes the EXM-G1x addition
-  and the analogous MeiG SRM825L entry, `1ca645a2f74a`. The candidate is
-  a standalone table addition.
-- **3.4 Record:** Ian Lin also authored the EXM-G1x entry. The checkout
-  lists Bjørn Mork as QMI WWAN maintainer and Jakub Kicinski as a
-  networking-drivers maintainer. [QMI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:28343) · [Networking
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 Record:** The candidate uses an existing macro, driver-info
-  object, and probe path. It requires no prerequisite code change.
+This is a hidden functional fix. "Enable" here means the switch was left
+off.
 
-### Phase 4 — Mailing lists
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. The retrieved thread contains the patch and a
-  Patchwork bot reply confirming upstream application. It contains no
-  reviewer objection, change request, or stable nomination. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.2 Record:** The patch went to Bjørn Mork and copied Andrew Lunn,
-  David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, `netdev`,
-  `linux-usb`, and `linux-kernel`. Kicinski signed the commit. The
-  thread contains no independent review or test reply. [Original
-  thread](https://lore-
-  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
-  patchwork-notify%40kernel.org/T/)
-- **4.3 Record:** The linked message is the submission and first-hand
-  hardware test. I found one tester. The same author supplied the six-
-  interface `usb-devices` output in the companion serial submission.
-  [Hardware test](https://patch.msgid.link/20260904075741.55778-1-
-  ian.lin@jetone.com.tw) · [USB
-  descriptors](https://lkml.iu.edu/2609.0/09638.html)
-- **4.4 Record:** The serial patch is a separate submission. Local
-  commit `b51faf3f2e307` matches the EXC-T1’s serial protocols `01`
-  through `04` in `option`. The reported QMI interface uses protocol
-  `05`, so the two drivers’ entries do not compete for it. [Local serial
-  table](/home/sasha/linux-cve/drivers/usb/serial/option.c:2439)
-- **4.5 Record:** The stable archive mirror returned seven EXC-T1
-  subject matches, all for the serial driver. I found no stable-specific
-  nomination or objection for the QMI change in those results. [Stable
-  archive search](https://lore-
-  kernel.gnuweeb.org/stable/?q=s%3A%22EXC-T1%22)
+**Record:** `drivers/usb/typec/mux/gpio-sbu-mux.c`, +10/−3. Functions:
+`gpio_sbu_switch_set()`, `gpio_sbu_mux_probe()`. Single-file surgical
+change.
 
-### Phase 5 — Code semantics
+Before: `enabled` is copied from the saved flag.
+`TYPEC_ORIENTATION_NONE` forces it false. Normal/reverse only update
+`swapped`. The enable GPIO is written only when that flag changes, so it
+stays low unless `gpio_sbu_mux_set()` later sets it for a DisplayPort
+state. Enable is written before select.
 
-- **5.1 Record:** `products[]` is the only modified object.
-  `qmi_wwan_driver` references it as `.id_table` and registers
-  `qmi_wwan_probe` as `.probe`. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1611)
-- **5.2 Record:** USB core consults the table in `usb_device_match()`
-  and `usb_probe_interface()`. On a successful static match, the latter
-  invokes the driver’s probe callback. [USB matching](/home/sasha/linux-
-  cve/drivers/usb/core/driver.c:906) · [Probe
-  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399)
-- **5.3 Record:** `qmi_wwan_probe()` calls `usbnet_probe()`, which
-  invokes `qmi_wwan_bind()`. The bind path registers the QMI control
-  interface through `usb_cdc_wdm_register()`. On success,
-  `usbnet_probe()` registers the net device. [QMI control
-  registration](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:711) ·
-  [Network registration](/home/sasha/linux-
-  cve/drivers/net/usb/usbnet.c:1906)
-- **5.4 Record:** The path runs when USB core configures the device and
-  adds its interfaces. A user encounters the issue by connecting the
-  modem with the driver available. No userspace command or timing race
-  is required for automatic matching. [USB interface
-  registration](/home/sasha/linux-cve/drivers/usb/core/message.c:2275)
-- **5.5 Record:** The MeiG SRM825L uses the same fixed-interface
-  pattern. Testing the complete local table against the reported
-  interface descriptors confirmed that the new row selects interface 5
-  alone. [Comparable entry](/home/sasha/linux-
-  cve/drivers/net/usb/qmi_wwan.c:1459)
+After: probe stores `device_property_read_bool(dev, "mode-switch")`
+before `typec_switch_register()`. If that property is absent,
+normal/reverse set `enabled = true`. Select is written first, then
+enable.
 
-### Phase 6 — Local applicability
+Bug class: logic/correctness on the cable-orientation path. Devices that
+are not mode-switches never reach the altmode path that turns the switch
+on.
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned
-  **`v7.3.6`**, commit `1a0388846138`. The driver and macro exist. The
-  unmodified local table matched none of the six EXC-T1 interfaces.
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream patch with a two-line offset. It also applied cleanly to a
-  temporary copy of the local file. No backport edits are needed.
-- **6.3 Record:** Local file history and the complete-table match test
-  show no equivalent QMI entry. The local `option` entries provide the
-  modem’s serial functions only.
+Quality: the new assignment is gated on `!mode_switch`, so altmode
+boards keep enable under `gpio_sbu_mux_set()`.
+`gpiod_set_value_cansleep(NULL, …)` is a silent no-op (`validate_desc()`
+returns 0 for NULL), so orientation-only nodes without `enable-gpios`
+stay safe. The property is read before registration, which closes the
+probe race called out on v1. No new API, no lock-order change, no public
+structure change.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **PERIPHERAL** for this change. The affected path is
-  USB WWAN device recognition for a specific modem. The build option is
-  `CONFIG_USB_NET_QMI_WWAN`, which depends on `USB_USBNET` and selects
-  `USB_WDM`. [Kconfig](/home/sasha/linux-
-  cve/drivers/net/usb/Kconfig:530)
-- **7.2 Record:** The local USB networking history is active. Its latest
-  20 commits include November `usbnet` fixes. The QMI driver’s recent
-  history includes Rolling Wireless and Quectel device additions.
+**Record:** The enable-stays-low behavior comes from `065ded319d39c`
+(2023-01-24, "usb: typec: mux: Introduce GPIO-based SBU mux"), which is
+an ancestor of HEAD. `df1c5d55abc11` (2024-06-04) made the enable GPIO
+optional for orientation-only use and did not start driving it. Recent
+history of this file is that introduction, the optional-GPIO change,
+sleep-capable GPIO access, and the platform-remove conversion. No
+prerequisite series is missing. `device_property_read_bool()` is already
+in `include/linux/property.h`. The patch is standalone; patch 1/2 of the
+same series only adds an `onnn,fusb340` compatible and is not required
+for this driver change.
 
-### Phase 8 — Impact and risk
+Fabrice Gasnier is a long-time STM32/USB contributor, not the gpio-sbu
+author. Heikki Krogerus maintains the Type-C mux core.
 
-- **8.1 Record:** The affected population is EXC-T1 users running the
-  QMI WWAN driver.
-- **8.2 Record:** The trigger is normal enumeration of the reported USB
-  configuration. The static match result is deterministic. There is no
-  privilege-sensitive syscall trigger to evaluate.
-- **8.3 Record:** **MEDIUM severity**, with loss of automatic QMI
-  control and network-device availability for the affected modem. The
-  evidence establishes interface binding and registration. It does not
-  establish a crash, data loss, or an end-to-end LTE session.
-- **8.4 Record:** **High benefit for affected owners, very low
-  regression risk.** The author observed both expected interfaces on
-  hardware. The local before-and-after check confirms that the other
-  five interfaces acquire no QMI match.
+## Phase 4: Mailing list
 
-### Phase 9 — Synthesis
+**Record:** Thread `20260826-usb-
+fusb340-v1-v3-2-11927682504d@foss.st.com` (9 messages). Series is
+`[PATCH v3 0/2]`, and this commit is patch 2/2. Cover letter: FUSB340 on
+STM32MP25 DK is an orientation-only SuperSpeed switch whose enable pin
+is a SoC GPIO, so the switch never turns on. v1 was acked by Heikki.
+v2/v3 moved the property read before `typec_switch_register()` and the
+enable write after the select write, matching the v1 review notes. v3 is
+the applied version. Greg took the series. Xu Yang questioned putting a
+SuperSpeed switch compatible in the SBU binding (patch 1/2 only); no NAK
+of the driver change. No `Cc: stable` in the thread. A lore stable
+search page did not mention this subject.
 
-- **9.1 Record:** The hardware report, local descriptor-match test,
-  clean application, and existing driver support favor inclusion. The
-  benefit is confined to one model. Independent hardware testing and
-  end-to-end traffic remain unverified.
-- **9.2 Record:** The six requested stable checks are below.
+## Phase 5: Call chain
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Author’s hardware test and
-local before-and-after match test agree on interface 5. |
-| Real user-visible issue | **PASS** | The local driver has no static
-match for the modem’s QMI function. |
-| Important issue | **PASS under the device-ID exception** | The modem
-gains automatic access to its QMI function. The local rule explicitly
-admits a device ID on its own. |
-| Small and contained | **PASS** | One line added to one existing table.
-|
-| No new feature or API | **PASS** | The entry selects the existing QMI
-driver behavior and interfaces. |
-| Applies to this tree | **PASS** | The exact upstream hunk applies
-unchanged to `v7.3.6`. |
+**Record:** Modified functions are `gpio_sbu_switch_set` and
+`gpio_sbu_mux_probe`.
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. [Local stable rule](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Include the commit in this tree. The missing match and
-  the scope of the fix are both verified locally.
+`gpio_sbu_switch_set` is the `typec_switch_desc.set` callback. Callers:
+`typec_switch_set()` → `typec_set_orientation()`. That is reached from
+TCPM (`tcpm_mux_set()`, used by the PTN5110/TCPCI ports on the i.MX
+boards), UCSI, and TI TPS6598x. It runs when a cable orientation is
+detected, which is a normal plug-in path, not an error path.
 
-### Verification
+`gpio_sbu_mux_set` runs only if a consumer found the device via the
+`mode-switch` property (`fwnode_typec_mux_get()`). Without that property
+the mux callback is never invoked, which is why enable stayed false.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the commit by path-limited subject search. Read `git show
---format=fuller` and checked its subject, body, author, committer, and
-three trailers against the supplied candidate. |
-| 2 | Read the upstream patch and `--numstat`, local table, match
-macros, and probe guards. Confirmed one insertion, exact
-vendor/product/interface matching, and default QMI driver info. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, macro-name history search, and ancestry checks. Confirmed the
-named historical commits and maintainer roles. The upstream commit is
-reachable from `origin/master`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
-the saved thread. Direct lore web requests returned HTTP 403 and a
-narrowly filtered mirror query timed out. The mirror’s device-subject
-search succeeded, as did retrieval of the original discussion through
-`b4`. Wider stable correspondence is unverified. |
-| 5 | Semcode was unavailable. Traced the callbacks with `git grep`,
-`rg`, and source reads through USB core, `qmi_wwan`, `usbnet`, and CDC
-WDM. Compared the local serial entries with the descriptor dump in
-`b51faf3f2e307`. |
-| 6 | Checked the exact tag, Makefile version, file history, index, and
-working file. Dry-ran the upstream diff against the index and applied it
-to a temporary copy. Compiled the local USB match functions and both
-versions of the table in a host test. The first compile encountered
-unexported-header errors. The retry with exported USB descriptor headers
-passed: **before `0x00`, after `0x20`**, with bit 5 representing
-interface 5. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
-20 path-limited USB networking commits to verify ownership,
-configuration, and activity. |
-| 8 | Compared the author’s test, the six reported descriptors, probe
-checks, and host-test results. I did not run a full kernel build, a
-physical-modem test, or an LTE traffic test. |
-| 9 | Read the checked-out `stable-kernel-rules.rst` and applied its
-device-ID provision to the verified one-line change. |
+No sibling driver in this tree has the same missing orientation-enable
+assignment.
+
+## Phase 6: This tree (v7.3.6)
+
+**Record:** `git describe HEAD` is `v7.3.6`. `Makefile` is `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`. `drivers/usb/typec/mux/gpio-sbu-mux.c`
+matches the pre-patch blob `1834f1a2dd9d`. `mode_switch` is absent. The
+patch applies cleanly.
+
+In-tree users of `gpio-sbu-mux` with `enable-gpios` and `orientation-
+switch` and without `mode-switch`, wired to USB-C `port@1` (SuperSpeed):
+
+- `arch/arm64/boot/dts/freescale/imx8qxp-mek.dts` (since
+  `2faf4ebcee2e5`, 2023-04-06)
+- `arch/arm64/boot/dts/freescale/imx8qm-mek.dts` (since `b237975b2cd58`,
+  2024-09-04)
+- `arch/arm64/boot/dts/freescale/imx8mp-ultra-mach-sbc.dts` (since
+  `d1c1400bd3b8b`, 2025-08-20)
+
+Binding `5220d8b04a840` already allows a missing `mode-switch` for the
+i.MX8QXP CBDTU02043. Qualcomm boards that also have `mode-switch` keep
+the old altmode enable path. Orientation-only nodes with no enable GPIO
+(Huawei Gaokun, Aquila) hit the NULL-GPIO no-op. `onnn,fusb340` and the
+STM32MP25 DT are not in this tree; the same bug is already present on
+the three i.MX boards. No earlier fix for this behavior is in the file
+history.
+
+## Phase 7: Subsystem
+
+**Record:** USB Type-C mux, `CONFIG_TYPEC_MUX_GPIO_SBU`. Criticality:
+IMPORTANT for boards that route SuperSpeed through this GPIO switch;
+peripheral relative to the whole kernel. The driver has been stable
+since 2023 with only small follow-ups.
+
+## Phase 8: Impact and risk
+
+**Record:** Affected population is config- and board-specific
+(`CONFIG_TYPEC_MUX_GPIO_SBU` plus an orientation-only node that has
+`enable-gpios`). Trigger is plugging a USB-C cable so TCPM/UCSI sets
+orientation. Not an unprivileged software trigger. Failure mode: the
+enable GPIO stays inactive, so the SuperSpeed switch stays off and the
+port falls back to USB 2.0. Severity HIGH for those boards (link does
+not come up at SuperSpeed), not a panic or memory-safety bug.
+
+Benefit: those boards get a working SuperSpeed mux; altmode laptops are
+unchanged. Risk: low. About ten lines, maintainer-acked, behavior change
+limited to `!mode_switch`.
+
+## Phase 9: Synthesis
+
+For backporting: the enable pin is never asserted on a real plug-in
+path; three in-tree boards hit it; the fix is small, correct, and acked
+by the Type-C maintainer; altmode users keep the old enable policy; NULL
+enable GPIOs stay safe; the patch applies to this file as-is.
+
+Against: not a crash, leak, or CVE; the series was written for STM32MP25
+hardware whose DT is not here yet; no `Tested-by` on the i.MX boards; no
+stable nomination. Those do not outweigh a broken SuperSpeed switch on
+boards this tree already ships.
+
+Stable checklist:
+1. Obviously correct and tested: PASS (code matches the DT model; Heikki
+   acked v1 and v3; v3 includes the probe-order and glitch fixes)
+2. Fixes a real bug that affects users: PASS (i.MX8QM/QXP MEK and
+   Ultratronik i.MX8MP)
+3. Important issue: PASS (SuperSpeed path left disabled)
+4. Small and contained: PASS (+10/−3, one file)
+5. No new features or APIs: PASS (uses the existing `mode-switch`
+   property)
+6. Applies to this tree: PASS (blob `1834f1a2dd9d` is the current file)
+
+Not a device-ID, quirk-table, DT-only, build, or documentation
+exception. It is a driver logic fix for hardware that is already
+described.
+
+## Verification
+
+- [Phase 1] Parsed subject and tags from the supplied message; Acked-by
+  Heikki Krogerus, SOB Fabrice Gasnier and Greg KH, Link msgid
+  `20260826-usb-fusb340-v1-v3-2-11927682504d@foss.st.com`. No
+  Fixes/Reported-by/Tested-by/Cc stable.
+- [Phase 2] Diff is +10/−3 in `gpio_sbu_switch_set` and
+  `gpio_sbu_mux_probe`. Current file matches that pre-image.
+- [Phase 2] `gpiod_set_value_cansleep()` uses `VALIDATE_DESC()`;
+  `validate_desc()` returns 0 for NULL with no warning
+  (`drivers/gpio/gpiolib.c`).
+- [Phase 3] `git blame`: switch logic from `065ded319d39c` (2023-01-24);
+  optional enable from `df1c5d55abc11` (2024-06-04). Both are ancestors
+  of HEAD.
+- [Phase 3] `git log --oneline -- drivers/usb/typec/mux/gpio-sbu-mux.c`:
+  no `mode_switch` commit. `device_property_read_bool` exists in
+  `include/linux/property.h`.
+- [Phase 4] `b4 mbox` on the msgid: v3 2/2, cover letter describes
+  STM32MP25 FUSB340 SuperSpeed enable stuck off. Heikki Acked-by. v1→v3
+  fixed probe ordering and GPIO order. Xu Yang's comment is about the
+  FUSB340 compatible in patch 1/2.
+- [Phase 4] Stable lore search page had no hit for this subject. No
+  stable nomination in the thread.
+- [Phase 5] `typec_set_orientation()` calls `typec_switch_set()`; TCPM
+  calls it from `tcpm_mux_set()`. `fwnode_typec_mux_get()` matches only
+  nodes with `mode-switch`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. File blob
+  `1834f1a2dd9dd082648050c6aace4124ed70fd38`. `mode_switch` absent.
+- [Phase 6] DT: `imx8qxp-mek.dts`, `imx8qm-mek.dts`, `imx8mp-ultra-mach-
+  sbc.dts` have `enable-gpios` + `orientation-switch` and no `mode-
+  switch`, linked to connector `port@1`. Binding says `port@1` is
+  SuperSpeed. `onnn,fusb340` is not in `gpio-sbu-mux.yaml`.
+- [Phase 8] Failure is a disabled SuperSpeed switch on cable
+  orientation, not an oops. Altmode nodes keep `mode_switch == true`, so
+  enable stays under `gpio_sbu_mux_set()`.
+- UNVERIFIED: no runtime test on i.MX hardware, and the CBTU02043 pin
+  datasheet was not fetched. The DT `enable-gpios` flags plus the driver
+  treating logical 1 as "enabled" are what the code and bindings say.
 
 **YES**
 
- drivers/net/usb/qmi_wwan.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/typec/mux/gpio-sbu-mux.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index a44d1b9756a1d..e9873dc1d531e 100644
---- a/drivers/net/usb/qmi_wwan.c
-+++ b/drivers/net/usb/qmi_wwan.c
-@@ -1448,6 +1448,7 @@ static const struct usb_device_id products[] = {
- 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0316, 3)},	/* Quectel RG255C */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
- 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0112, 0)},	/* Fibocom FG132 */
-+	{QMI_FIXED_INTF(0x04b7, 0x4d22, 5)},	/* Compal EXC-T1 */
- 	{QMI_QUIRK_SET_DTR(0x04b7, 0x8217, 8)},	/* Compal EXM-G1x */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b4, 0)},	/* Foxconn T77W968 LTE */
- 	{QMI_FIXED_INTF(0x0489, 0xe0b5, 0)},	/* Foxconn T77W968 LTE with eSIM support*/
+diff --git a/drivers/usb/typec/mux/gpio-sbu-mux.c b/drivers/usb/typec/mux/gpio-sbu-mux.c
+index 1834f1a2dd9dd..b1aa976aca240 100644
+--- a/drivers/usb/typec/mux/gpio-sbu-mux.c
++++ b/drivers/usb/typec/mux/gpio-sbu-mux.c
+@@ -17,6 +17,7 @@ struct gpio_sbu_mux {
+ 
+ 	struct typec_switch_dev *sw;
+ 	struct typec_mux_dev *mux;
++	bool mode_switch;
+ 
+ 	struct mutex lock; /* protect enabled and swapped */
+ 	bool enabled;
+@@ -40,19 +41,24 @@ static int gpio_sbu_switch_set(struct typec_switch_dev *sw,
+ 		enabled = false;
+ 		break;
+ 	case TYPEC_ORIENTATION_NORMAL:
++		if (!sbu_mux->mode_switch)
++			enabled = true;
+ 		swapped = false;
+ 		break;
+ 	case TYPEC_ORIENTATION_REVERSE:
++		if (!sbu_mux->mode_switch)
++			enabled = true;
+ 		swapped = true;
+ 		break;
+ 	}
+ 
+-	if (enabled != sbu_mux->enabled)
+-		gpiod_set_value_cansleep(sbu_mux->enable_gpio, enabled);
+-
+ 	if (swapped != sbu_mux->swapped)
+ 		gpiod_set_value_cansleep(sbu_mux->select_gpio, swapped);
+ 
++	/* If both enabled and swapped transition, set enable GPIO after to avoid glitches */
++	if (enabled != sbu_mux->enabled)
++		gpiod_set_value_cansleep(sbu_mux->enable_gpio, enabled);
++
+ 	sbu_mux->enabled = enabled;
+ 	sbu_mux->swapped = swapped;
+ 
+@@ -120,6 +126,7 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
+ 	sw_desc.fwnode = dev_fwnode(dev);
+ 	sw_desc.set = gpio_sbu_switch_set;
+ 
++	sbu_mux->mode_switch = device_property_read_bool(dev, "mode-switch");
+ 	sbu_mux->sw = typec_switch_register(dev, &sw_desc);
+ 	if (IS_ERR(sbu_mux->sw))
+ 		return dev_err_probe(dev, PTR_ERR(sbu_mux->sw),
 -- 
 2.53.0
 
