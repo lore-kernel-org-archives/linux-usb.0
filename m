@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874446;
-	b=vhqDPRPIpRdL8CfI5SQ07Me9yCC6ZsKYGu1Hx5fIiOAHj9q0bKiDE3H1Wtp2iJL4cmKQ
-	 8SPaZt9PJmz84ALwC8zhO0BdPWZ6PZDGvngwah2WwRznGNuENlypW2kvc6cHpVeGufjBo
-	 702eLZYff3t7iLj1gijWnNThoS0p2oCxNCQyEnDtemZvx2xRDyAB6mIQRHO5zwC7LPvVO
-	 q73DP5gI6MACY10XuIDD3IdvZeelZCzN+ydUJB1Vdkl++kwJAO3ZE5avffMaBG+ersItk
-	 ymuFopAdS3GTv4oGcyWfeHM3I2c9tmJZ5p7dWHuL6GEnxPEH0BL4c5P2i5fy3h7xzHw==
+	t=1797874456;
+	b=DDZJqU2qcXzPYZirlmSe1j3+MnGCKDx1qcblIP/dSAUU1NVzUoDJ6MgXNPftuVJsTWly
+	 QrLIgj0+LqMWoldJ5PJB4cl/ldSfp9cbUPW/aSC8qXIDgKzIBxHRMB2y2laJVDg3QPIQa
+	 R4+jU/cXm7FirlIxHQougPA0Fur76hAqMPhVWxmFEhe8k5CjnDBS+IM9Izns/DK5Ah7Ci
+	 IeHSZ1wl3CqjpjnaxdEFHvpsKATvhEYcXQ9mV0VUmSZACmiYtmyYA4Ox7CTVp88igRNBy
+	 MJrTF62+qQPe2TyVMCH6pmX2BgCTA+07Uti7V2qB/WvCMEQV/JuLnmptiFQbMdE7H8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
-	b=rVYwpvYztN+VPjoqt1vKoI0lyWmqPVC1+DxEvIkHVfrcpWwd2On+WFurfi6jyqD0epIb
-	 WfE9YHc3dDABtq02NbYv5XauYqh3G3qL/NBN4+2mFGND+2cAtWg13EBIalvevXTiOUa9G
-	 azJnjllECAdcxNWZPKPEhOnlkJCjXOX2dcqdMr/moKTThq7Asykue/mzrPjXHWw27g8lW
-	 yghRJrPAiClQBPfb433RiLeXRGJwiappFi8CxKT7IidYt8gFK5xiDg/x6Y6JZzrbp3pr+
-	 UJE07JcVx1r3okhjmYD/BRqJhFTjTMkkAag+c/ke43RZZRXRPgClZP0Jd58HcaJl/ow==
+	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
+	b=wgLScZGoS0P0ouZTs4idYPYt98+1+x2PA5Yn90B/0NY84KOkvGQNCs5PPEqMbjMBqbb0
+	 MZywTE62XM49pvx/luYRw8RWxc+8Gjj2pga3G3zgshLF6w94p42PCjCFi666WWCoHbpBp
+	 wTc98ol3vPGwUwl2olNhQ0BDVe1l6P+XbBzLxe2nJR71u0AW2HlyucjYX6WainJqWWnc5
+	 Ejlo/FHnglpgCyGa9UGA/IZqpzRYZvgDmrw48FQ/Ja7QBbxIzWI5r2PfdLGEbhnSgjGlo
+	 A+XfwN5mii68caZmcdBH6IJXX6wc59RpYkoxhpYNAlc1usQZ+YzWdYNAsf+YglvuHXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB56118497;
-	Mon, 21 Dec 2026 17:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C610606F16C;
+	Mon, 21 Dec 2026 17:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85791F000DB;
-	Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F008B5;
+	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874446;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
+	s=k20260515; t=1797874456;
+	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaAvyMa60sfnmq7Zq1TOZfGq52NhX0cQGprSQhFrgQBS1PrCy13k7sAOgc+ThHGvX
-	 XsyjrQQd6qNtesls8flEazIkzmKZNMvshKTDfXDfpPRaGtfdXdP1ppy4f21rYmP4pZ
-	 BwKgN4njm1bl8swXBfAcLVXADfgiUrc998mhIPfokuE+ID0dNfNtRIOjH6YFZ0Ub5G
-	 5MmbkK7NznTNGH/O8E4lTAVAmzJ8WB0kcuHrjHFprGdCRzC3B8ei3HN3G/zcGOX64d
-	 Kbc70KErkdTkRWXFnHpCumSWWzKP3VAXXQrjvB/NDzbfTfgHYbehDNpb+/i6Y3dfTX
-	 rQpsKgQreHyOA==
+	b=ndXE55VmePdAeH4zhQ4CY8A9/7yX6C3GfJZz3x0B+aEPrAvb1ndqbO0W6o8SfLE9e
+	 PB+5fYvwBEYIM+702eN0Ct4ImWvYkGQ6luSGrPxXkAhk2kM8ws3u1T2hwxRbKJ8sEi
+	 hIfawPsNCwHZQIQ0oMV3HT2MxB92NIXSKumlaVUA3OSXfBInZzPB03mBZkj4ZmWA1c
+	 VcJ71Z9KbTkvkyzRIxuZ6fFXw2L6qYP2tJX5sgzScqXLxC2Y/tqzt5ahJ7C2XWM9K1
+	 BsoNhXYncnD/IwepbSfmBGDMEJ8/cmIrvUbSBDznnZtL6bkKlP0rHmA3+f0sPaeddI
+	 bimjW6sO2GAgw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Fan Ye <fy15309206903@gmail.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	andreas.noever@gmail.com,
+	michael.jamet@intel.com,
+	YehezkelShB@gmail.com,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: support TYPEC_DP_STATE_F
-Date: Mon, 21 Dec 2026 11:59:43 -0500
-Message-ID: <20261221171316.1184659-668-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Stop waiting on a path pending bit that never clears
+Date: Mon, 21 Dec 2026 11:59:49 -0500
+Message-ID: <20261221171316.1184659-674-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,209 +72,486 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+From: Fan Ye <fy15309206903@gmail.com>
 
-[ Upstream commit 42411ff1a7bbd1da609cdc18c0f2c43cd39d2b31 ]
+[ Upstream commit ae35035da9dace0557ae61f4d4b8e7b720735954 ]
 
-Several docks, including the Lenovo 40B0 and SSK SC220, still send the
-legacy TYPEC_DP_STATE_F mode request (deprecated since DisplayPort Alt
-Mode spec version 1.0b).
+__tb_path_deactivate_hop() waits up to 500 ms for a hop's pending bit to
+read back clear. On an ASMedia ASM4242 host router the host interface
+adapter latches it once enough frames have gone through the DMA ring and
+never clears it again: the teardown finds it already set, seconds after
+the last frame and with the path still up. USB4 v2 table 8-23 has the
+field read only and zero unless packets belonging to the path are waiting
+to be dequeued, so the wait is right and this adapter is not.
 
-Group it with TYPEC_DP_STATE_D.
+Make the wait a per-adapter length and quirk those routers to zero, which
+leaves the loop reading the bit exactly once. A hop that does drain still
+says so on that read, and one that does not answers -ETIMEDOUT without
+burning the timeout: bringing the interface down takes 6 ms where it took
+506.
 
-Assisted-by: Grok(xAI):4.6
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-1-02c0414978e6@oldschoolsolutions.biz
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Fan Ye <fy15309206903@gmail.com>
+Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I have all the evidence I need; writing up the analysis.
+The ASM4242 pending-bit stall is still present in this 7.3.6 tree, and
+the patch is a small hardware quirk that removes a wait which cannot
+succeed on that adapter.
 
-## Analysis: usb: typec: mux: ps883x: support TYPEC_DP_STATE_F (upstream
-42411ff1a7bbd, in v7.4-rc1)
+## Phase 1: Commit message forensics
 
-**Local tree:** v7.3.6 (`Makefile` 7.3.6).
+**Step 1.1.** Subsystem `thunderbolt`, action "stop waiting". Intent: do
+not poll a hop Pending Packets bit that an ASMedia ASM4242 host
+interface adapter never clears.
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem: `usb: typec: mux: ps883x` (Parade PS8830/PS8833
-  Type-C retimer). Verb: "support". The patch makes the retimer handle
-  the DP pin assignment F request that some docks still send.
-- **1.2** Tags: `Assisted-by: Grok(xAI):4.6`, `Acked-by: Heikki
-  Krogerus` (Type-C subsystem maintainer), author SoB Jens Glathe,
-  `Link:` to the v5 1/3 posting, SoB Greg Kroah-Hartman. The patch
-  itself has no Fixes:, Reported-by: or Tested-by:. The v5 cover letter
-  was Cc'd to `stable@vger.kernel.org`.
-- **1.3** Body: several docks (Lenovo 40B0, SSK SC220) still request the
-  legacy DP Alt Mode pin assignment F, which was deprecated after spec
-  v1.0b. The cover letter gives the symptom: on X1E80100/X1P42100
-  laptops with this retimer, these docks on a plain Type-C cable "often
-  results in working USB but no DisplayPort output".
-- **1.4** This is a hidden bug fix and a hardware-compatibility fix.
-  Real hardware sends a valid request that the driver ignores.
+**Step 1.2.** Tags present:
+- `Assisted-by: Claude:claude-opus-5`
+- `Signed-off-by: Fan Ye <fy15309206903@gmail.com>`
+- `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
+  (Thunderbolt maintainer)
 
-### Phase 2: Diff analysis
-- **2.1** One file, +1 line, in `ps883x_set()`. A surgical change.
-- **2.2** Before: `TYPEC_DP_STATE_F` fell into `default: /* MODE_E */`.
-  Only `DP_CONNECTED | HPD_LEVEL` got programmed: no
-  `DP_SINK_REQUESTED`, no `PIN_ASSIGNMENT_C_D`, no `USB_3_1_CONNECTED`.
-  After: F is handled like D (DP plus USB3), so it gets USB3 in cfg0 and
-  the DP sink and pin-assignment bits in cfg1.
-- **2.3** Category: hardware workaround / logic fix. In this tree
-  `drivers/phy/qualcomm/phy-qcom-qmp-combo.c:4827-4828` already groups
-  `TYPEC_DP_STATE_D` with `TYPEC_DP_STATE_F` (DP+USB). So for pin F the
-  PHY was set up for DP+USB while the retimer in front of it was not set
-  up for DP sink or USB3. That mismatch is why there is no display
-  output.
-- **2.4** The fix follows the same D+F grouping used by fsa4480,
-  nb7vpq904m, ptn36502 and wcd939x in this tree. It only changes
-  behaviour for `STATE_F`, which did not work before. The regression
-  risk is very low.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Cc: stable`,
+or `Link:` on the committed message. That absence is expected for this
+review. The maintainer sign-off is the notable tag.
 
-### Phase 3: Git history
-- **3.1** The driver was added in 257a087c8b520 (v6.15 cycle). The
-  switch statement in its current form comes from 6bebd9b77726a ("Rework
-  ps883x_set()") and from b229b22b0a945 ("Fix DP+USB3 configuration",
-  v7.2-rc3, Cc stable). b229b22b0a945 is in this tree.
-- **3.2** No Fixes: tag. STATE_F has never been handled since the driver
-  was added.
-- **3.3** This is 1/3 of a series. 2/3 (d9eadbba6663a, settle delay) and
-  3/3 (647f31f34d401, reject USB4 on X1E) are separate changes. Patch 1
-  does not need them: it only adds a case label.
-- **3.4** The author is a regular contributor on X1E platforms and
-  tested the earlier b229b22b0a945.
-- **3.5** No dependencies. The pre-image blob in the patch
-  (`64e0a61b776a1`) is identical to
-  `HEAD:drivers/usb/typec/mux/ps883x.c`.
+**Step 1.3.** `__tb_path_deactivate_hop()` waits up to 500 ms for
+`hop.pending` to read back clear. On ASM4242 the host interface adapter
+latches that bit after enough DMA frames and never clears it, even
+seconds after the last frame and while the path is still up. USB4 v2
+table 8-23 defines the field as read-only and zero unless packets for
+that path are waiting to be dequeued, so the wait is correct for
+compliant adapters and wrong for this one. The fix makes the wait per
+adapter and sets it to 0 on these routers, so the loop reads the bit
+once. A hop that has drained is reported on that read; one that has not
+returns `-ETIMEDOUT` without the 500 ms. Measured result: bringing the
+interface down takes 6 ms instead of 506 ms.
 
-### Phase 4: Mailing list
-- **4.1** v5 thread `20260922-ps883x-disable-
-  usb4-v5-0-02c0414978e6@oldschoolsolutions.biz`; revisions v1 (5
-  patches) through v5.
-  - In v2, Konrad Dybcio objected to the broader version, which also
-    grouped E with C. He noted that E must not set `PIN_ASSIGNMENT_C_D`,
-    and was unsure whether F should ("possibly").
-  - The author cut the patch down to the F→D line only and said he
-    tested that on hardware.
-  - Heikki acked v3, v4 and v5. No NAKs.
-- **4.2** Recipients: Heikki, Greg, Abel Vesa, Bjorn Andersson, Konrad
-  Dybcio, Sebastian Reichel, linux-usb, linux-arm-msm and stable.
-- **4.3** User reports: the Lenovo 40B0 and SSK SC220 docks, plus David
-  Gilbert's testing on a Zenbook A14 (his Tested-by is on other patches
-  in the series).
-- **4.4** The series patches are independent of each other.
-- **4.5** The stable list has no discussion beyond the cover-letter Cc.
+**Step 1.4.** This is an explicit bug fix, not a cleanup. It is also a
+hardware quirk for a non-compliant host router.
 
-### Phase 5: Semantic analysis
-- `ps883x_set()` is called through `typec_retimer_set()`. On X1E,
-  `drivers/soc/qcom/pmic_glink_altmode.c:495` sets `mode =
-  pin_assignment - DPAM_HPD_A`. `DPAM_HPD_F` therefore becomes
-  `TYPEC_MODAL_STATE(5)` = `TYPEC_DP_STATE_F`, which is passed to the
-  retimer at line 204. Plugging in a dock that requests pin F reaches
-  this path directly.
-- Sibling mux drivers all treat F like D.
+## Phase 2: Diff analysis
 
-### Phase 6: Local tree
-- The buggy code is present, and 15 arm64 DTS files in this tree use
-  ps8830/ps8833.
-- The patch applies cleanly (`git apply --check` passed, and the blob
-  matches).
-- No other fix for STATE_F is in the tree.
+**Step 2.1.** Four files, about +26/−1:
+- `drivers/thunderbolt/path.c` — one line in
+  `__tb_path_deactivate_hop()`
+- `drivers/thunderbolt/quirks.c` — `quirk_stuck_pending()` and one table
+  entry
+- `drivers/thunderbolt/switch.c` — `TB_PORT_PENDING_TIMEOUT` (500) and
+  the port initializer
+- `drivers/thunderbolt/tb.h` — `struct tb_port.pp_timeout_msec`
 
-### Phase 7: Subsystem
-- USB Type-C retimer on Snapdragon X Elite/X Plus laptops. Peripheral,
-  but these are widely sold consumer laptops. The driver is actively
-  maintained.
+Scope: single-subsystem, surgical.
 
-### Phase 8: Impact and risk
-- **Affected users:** X1E/X1P laptops with PS883x retimers that use
-  docks requesting pin F.
-- **Trigger:** plugging in such a dock. It is deterministic, not a race.
-- **Failure mode:** no external display, and USB3 lanes not configured
-  on the retimer. MEDIUM severity (functional hardware breakage, no
-  crash).
-- **Benefit:** medium, because it makes real docks work.
-- **Risk:** very low. One case label, only reached for a state that was
-  already broken, matching the PHY and sibling drivers.
+**Step 2.2.**
+- `path.c`: the drain deadline changes from a hard-coded 500 ms to
+  `port->pp_timeout_msec`. The do-while still reads at least once.
+  Timeout 0 means one read, then `-ETIMEDOUT` if `pending` is set.
+  `usleep_range(10, 20)` is microseconds, so the extra sleep is not
+  another 500 ms wait.
+- `switch.c`: every port starts at 500 ms, including the early return
+  for the control adapter, which is set first.
+- `quirks.c`: for router config vendor `0x174c` device `0x2428`, NHI
+  ports (`tb_port_is_nhi()`) get timeout 0.
+- `tb.h`: documents that 0 means a single read. The field is internal to
+  the Thunderbolt driver.
 
-### Phase 9: Synthesis
-**For backporting:**
-- Fixes real hardware (named docks) on shipping laptops.
-- One line, matches how the QMP combo PHY and four sibling mux drivers
-  handle F.
-- Acked by the Type-C maintainer, and the series was Cc'd to stable.
-- Applies cleanly here; the code is in 7.3.y.
+**Step 2.3.** Hardware quirk plus a logic change. The hop is still
+disabled before the wait. Flow-control clearing still happens only when
+`pending` reads clear. On ASM4242 the stuck bit still yields
+`-ETIMEDOUT`; the driver just stops blocking for a clear that will not
+come. Every other adapter keeps 500 ms.
 
-**Against:**
-- Not a crash or security issue.
-- Konrad was unsure whether `PIN_ASSIGNMENT_C_D` is right for F. The
-  author tested the final form on hardware, but the commit carries no
-  formal Tested-by.
+**Step 2.4.** Obviously equivalent for non-matching hardware: the
+constant 500 moves into a field initialized to 500. On ASM4242, author
+measurements (below) show that once the bit is set it does not clear in
+30 s or across module reload, and when a hop will drain it is already
+clear on the first read. Outcome of success versus timeout does not
+change; only the failure latency does. No new API, no lock, no change to
+the hop programming sequence. Regression risk is low and confined to
+that router’s host interface adapter.
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (author tested; the change mirrors
-   existing drivers).
-2. Fixes a real bug: PASS (named docks give no DP output).
-3. Important issue: PASS (marginal; a hardware-enablement quirk class).
-4. Small and contained: PASS (+1 line).
-5. No new features or APIs: PASS (handles an existing enum value).
-6. Applies to this tree: PASS.
+## Phase 3: Git history
 
-**Exception category:** hardware quirk/workaround for non-compliant
-(legacy) devices.
+**Step 3.1.** `git blame` of `drivers/thunderbolt/path.c` line 401: the
+500 ms wait comes from `4944269305df09` (`thunderbolt: Properly disable
+path`, 2019-04-18), which is an ancestor of `HEAD`. The pending check
+itself is from `44242d6c9703` (2018). This tree still has the hard-coded
+timeout. `pp_timeout_msec` and `quirk_stuck_pending` are absent.
 
-### Verification
-- [Phase 1] Read the commit message and tags in `/home/sasha/linux`
-  42411ff1a7bbd. The patch has only an Acked-by; the cover letter Cc'd
-  stable.
-- [Phase 2] Read `ps883x_set()` in the local tree: STATE_F hits
-  `default`, which sets only DP_CONNECTED|HPD_LEVEL.
-- [Phase 2] `phy-qcom-qmp-combo.c:4827-4828` treats D and F together.
-  fsa4480.c:106, nb7vpq904m.c:208, ptn36502.c:151 and
-  wcd939x-usbss.c:263 all group F with D.
-- [Phase 3] `git describe --contains`: driver 257a087c8b520 (2025, v6.15
-  cycle); b229b22b0a945 (v7.2-rc3) is in this tree; the upstream commit
-  is in v7.4-rc1.
-- [Phase 3] `git rev-parse HEAD:drivers/usb/typec/mux/ps883x.c` =
-  64e0a61b776a1, which matches the patch's pre-image.
-- [Phase 4] Read v1–v5 threads with `lei q`: Konrad's v2 review, the
-  author's reduced and tested v3, and Heikki's acks on v3/v4/v5. No
-  NAKs.
-- [Phase 4] Stable list search found no specific discussion of this
-  patch.
-- [Phase 5] `pmic_glink_altmode.c:495,198-204`: firmware pin assignment
-  F becomes TYPEC_DP_STATE_F, which is passed to `typec_retimer_set()`.
-- [Phase 6] `git apply --check` succeeded. 15 DTS files in this tree
-  reference ps8830/ps8833.
-- UNVERIFIED: whether `CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D` is the exact
-  register setting the PS883x datasheet wants for pin F. I relied on the
-  author's hardware testing and the maintainer's ack.
+**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the 2019
+drain wait, which is in this tree.
 
-This is a one-line fix for real docks that get no display output on X1E
-laptops. It matches how the PHY and the sibling mux drivers already
-handle pin F, it applies cleanly to this tree, and it can only change
-behaviour for a state that was already broken.
+**Step 3.3.** Related commits already in this tree:
+- `68bf02b6b4ad3` (`net: thunderbolt: Tear down DMA paths before
+  stopping the rings`, 2026-08-06). Stops the rings only after path
+  teardown. On ASM4242, stopping the rings first left in-flight frames
+  with nowhere to drain, the pending bit never cleared, and repeated
+  teardowns could take down the XDomain control channel until a power
+  cycle. That ordering bug is already fixed here.
+- `7e49bb89df860` and `1881f2efbf7f7` are also present. The author’s
+  test base included all three and still saw the latch.
+- `395e9f2967a7a` (Anker Prime TB5 CLx quirk, 2026-09-28) is in
+  `quirks.c` and is not in the patch context.
+
+This commit is standalone. It does not depend on the companion series
+patch that propagated teardown errors; `tb_path_deactivate()` is still
+`void` here, and the committed diff does not touch that.
+
+**Step 3.4.** Mika Westerberg is the Thunderbolt maintainer and signed
+off. Fan Ye is the author. A maintainer reply on the earlier draft
+pointed at `68bf02b6b4ad3` as a possible existing fix; the landed quirk
+was signed off two days later, after the author had already measured
+with that commit applied.
+
+**Step 3.5.** Symbols the diff uses all exist here: `tb_port_is_nhi()`,
+`tb_switch_for_each_port()`, `tb_init_port()`, `tb_check_quirks()`,
+`TB_TYPE_NHI`. Ports are allocated with `kzalloc_objs()`.
+`tb_switch_add()` calls `tb_init_port()` and then `tb_check_quirks()`,
+so the default 500 ms is installed before the quirk overrides NHI ports.
+No missing prerequisite.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** `b4 dig` was not usable: the commit is not in this
+checkout. Lore search returned HTTP 403; OpenWall returned 504. The
+thread was recovered from the lkml archive and a mirror.
+
+Message `<20260809-b4-tb-teardown-v1-0-c88bbfe5c127@gmail.com>` (9 Aug
+2026) was a two-patch series. Patch 2/2 was a different implementation:
+a `no_drain_status` flag that, after one timeout on any NHI, skipped the
+wait and returned success. The author called that patch the one they
+were least sure of, and wrote that they could not show skipping the wait
+is safe. Controllers sometimes stop answering config space (`-110`, cold
+boot to recover); that happened on unmodified kernels at the same rate
+and did not fall inside the link-cycle runs.
+
+The committed patch is not that draft. It is a vendor quirk, still
+returns `-ETIMEDOUT` when the bit is set, and does not disable the wait
+for any other adapter that happens to time out once. Commit date 12 Aug
+2026, maintainer `Signed-off-by`. No NAK of the landed form was found.
+No later revert showed up in the current mainline copies of `quirks.c` /
+`switch.c` / `tb.h`.
+
+Measured on two ASM4242 hosts, `hw_vendor_id 0x174c`, `hw_device_id
+0x2428`, NVM `200011.250708`, on a base that already contained
+`68bf02b6b4ad`:
+- Ring 128: 100 frames, 0/5 teardown failures; 120 frames, 5/5. Ring
+  256: 240 frames 0/5, 260 frames 5/5. The bit read before the disable
+  write matched the outcome.
+- Bit still set after 30 s (237528 reads), after 60 s idle, and across
+  module reload. The lane-adapter hop of the same tunnel drained on the
+  first read (~125 µs).
+- 200 up/down cycles: 213 and 206 timeouts without the change. Traffic
+  still ran at full rate, so the stuck bit is not a queue of real
+  packets.
+- Wall clock dropped by about 110 s over those 200 cycles, matching a
+  500 ms timeout per cycle. The committed message’s 506 ms to 6 ms is
+  the same measurement on one interface down.
+
+**Step 4.2.** Recipients were Andreas Noever, Mika Westerberg, Yehezkel
+Bernat, `linux-usb`, `linux-kernel`. Mika replied.
+
+**Step 4.3.** No separate bugzilla or syzbot report. The report is the
+author’s two-host measurement, with device IDs that match the quirk
+entry.
+
+**Step 4.4.** The original 1/2 ("report DMA path teardown failures") is
+not in this commit and is not required for it. Netdev patches 1 and 2
+from that investigation (`2f1463554d056`, `3c8b26ebf525b`) are already
+in this tree. The author said 3 and 4 wanted them only so that a warning
+splat would not drown the test runs, not for correctness of the timeout
+change.
+
+**Step 4.5.** No stable-list discussion was retrieved (lore stable
+search was not available). Not used as a negative signal.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Functions touched: `__tb_path_deactivate_hop()`,
+`tb_init_port()`, `quirk_stuck_pending()`, `tb_check_quirks()` table.
+
+**Step 5.2.** `__tb_path_deactivate_hop()` callers in this tree:
+- `tb_path_deactivate_hop()` → `tb_switch_reset_host()` (lane, USB3, DP,
+  and PCIe adapters only; not NHI)
+- `__tb_path_deactivate_hops()` → `tb_path_deactivate()` and the
+  activation error path
+- `tb_path_activate()`, which ignores the return value and only waits if
+  the hop is still enabled
+
+`tb_path_deactivate()` is reached from `tb_tunnel_deactivate()` /
+`tb_deactivate_and_free_tunnel()`, used for DMA, USB3, DP, and PCIe
+tunnels, including resume-from-hibernate teardown (`tb.c` around the
+discovered-tunnel walk).
+
+DMA TX paths use the NHI as `hops[0].in_port` (`tb_tunnel_match_dma()`).
+That is the hop this quirk changes. Thunderbolt-net reaches it via
+`tbnet_tear_down()` → `tb_xdomain_disable_paths()` →
+`tb_disconnect_xdomain_paths()`, which holds `tb->lock` across the
+deactivate.
+
+**Step 5.3.** The function reads and writes hop config space
+(`tb_port_read` / `tb_port_write`) and sleeps. It does not take its own
+lock.
+
+**Step 5.4.** Reachable from userspace by taking a Thunderbolt
+networking interface down (`CAP_NET_ADMIN`), and from unplug, suspend,
+and hibernate restore when a DMA tunnel is torn down. Ordinary dock
+tunnels (PCIe, USB3, DP) do not ingress on the NHI, so they keep the 500
+ms wait and are unaffected by the quirk.
+
+**Step 5.5.** The same 500 ms pattern exists in `tunnel.c`, `nhi.c`, and
+`stream.c`. Those are different waits. This patch only changes hop drain
+in `path.c`. The lane adapter on the same router was measured to drain
+on the first read, which is why the quirk is limited to NHI ports.
+
+## Phase 6: This tree
+
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL
+3`, `SUBLEVEL 6`). The buggy code is here: `path.c` line 401 is
+`ktime_add_ms(ktime_get(), 500)`. `struct tb_port` ends with `redrive`,
+the exact insertion point. ASMedia routers are already supported
+(`nvm.c` vendor `0x174c`). The bug has been in-tree since 2019; the
+ASM4242 latch shows up as soon as that router is used with the current
+driver.
+
+**Step 6.2.** `path.c`, `switch.c`, and `tb.h` match the patch context.
+`quirks.c` does not: this tree has the Anker Prime TB5 entry
+(`395e9f2967a7a`) between the Barlow Ridge bandwidth quirk and the
+runtime-PM quirk, so that hunk will not apply cleanly. The change itself
+is adding a function and one table row at the end of `tb_quirks[]`.
+Backport difficulty: trivial context fix in `quirks.c` only.
+
+**Step 6.3.** Nothing in this tree sets a per-port drain timeout or
+matches `0x174c:0x2428`. `68bf02b6b4ad3` fixes a different, necessary
+ordering bug and is already present. The author’s runs with that commit
+still hit a full timeout on every later teardown. No equivalent fix is
+here.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Thunderbolt / USB4 connection manager. Important, not
+core: it affects hosts with that controller, and this particular failure
+only the host-interface hop of DMA tunnels (Thunderbolt networking and
+similar host-to-host DMA).
+
+**Step 7.2.** Actively maintained. Recent history on these files
+includes quirks, path-activation fixes, and the August 2026 teardown
+reorder. The quirk table is the established place for this class of
+workaround.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Driver-specific and device-specific. ASM4242 host routers
+(`config.vendor_id 0x174c`, `config.device_id 0x2428`) during DMA path
+teardown. Other routers keep today’s behavior.
+
+**Step 8.2.** After on the order of 100–260 frames (threshold moves with
+ring size), every subsequent teardown of an enabled NHI hop waits the
+full 500 ms. That includes `ip link set down` and any tunnel deactivate
+that holds `tb->lock` (`tb_disconnect_xdomain_paths()`). Not an
+unprivileged security bug. Trigger is normal use of Thunderbolt
+networking on this controller, not a rare race.
+
+**Step 8.3.** Failure mode is a 500 ms stall and a `hop deactivation
+failed` warning. The hop enable bit is already cleared; callers of
+`tb_path_deactivate()` ignore `-ETIMEDOUT` and still mark the path
+inactive. `tb_xdomain_disable_paths()` still returns 0. Severity is
+medium: it bothers users and blocks the domain lock for half a second,
+and it is not an oops, hang, or corruption. The power-cycle failure mode
+described in `68bf02b6b4ad3` is the ordering bug, already fixed in this
+tree.
+
+**Step 8.4.** Benefit: removes a wait that this adapter will not
+complete, on every later teardown, under the connection-manager mutex.
+About 500 ms per interface down, confirmed on two hosts. Risk: very low
+for every other controller. On ASM4242 the success/failure result of the
+poll stays the same, because a hop that drains is already clear on the
+first read and a latched bit does not clear inside the old window. The
+landed quirk does not have the v1 draft’s failure mode of permanently
+disabling the wait on a healthy adapter after one spurious timeout.
+
+## Phase 9: Synthesis
+
+**For.** Real, measured hardware bug on a supported USB4 host
+controller. Hardware quirks are explicitly in
+`Documentation/process/stable-kernel-rules.rst` ("a hardware quirk") and
+in the stable exception list. Fix is ~26 lines, keeps 500 ms for
+everyone else, maintainer-signed, and the code it changes is in this
+tree. The earlier teardown-order fix is present and is not sufficient.
+
+**Against.** It does not stop the `-ETIMEDOUT` warning; it only stops
+paying 500 ms for it. Impact is Thunderbolt networking / DMA on one
+router, not dock tunnels. `quirks.c` needs a trivial context adjustment
+because of the Anker quirk. The author’s safety caveat applied to the
+broader dynamic-flag draft, not to this vendor-specific form, but it is
+still the same wait being shortened.
+
+**Unresolved.** Full lore thread HTML was not fetched (403/504). Follow-
+up discussion between Mika’s "try the reorder commit" reply and the 12
+Aug sign-off was not read in full. No evidence of a revert was found in
+current mainline copies of these files.
+
+**Stable checklist.**
+1. Obviously correct and tested: PASS. Non-quirked path is the same 500
+   ms. Author measured 506 ms to 6 ms and the 200-cycle runs; maintainer
+   signed off the quirk form.
+2. Fixes a real bug that affects users: PASS. Every DMA teardown on this
+   host router stalls half a second for a bit that does not clear.
+3. Important issue: PASS as a hardware quirk. Not a crash or corruption.
+   The stall holds `tb->lock`.
+4. Small and contained: PASS. About 26 lines, four files, one subsystem.
+5. No new features or APIs: PASS. Internal field, no userspace change.
+6. Applies to this tree: PASS with a trivial `quirks.c` context fix.
+   `path.c`, `switch.c`, and `tb.h` match.
+
+**Exception category.** Hardware quirk for a non-compliant device, in
+the existing Thunderbolt quirk table.
+
+This should be backported to 7.3.6. The controller latches a status bit
+the driver is required to poll, the poll cannot succeed, and the
+workaround does not change drain behavior for any other adapter.
+
+Verification:
+- [Phase 1] Parsed the committed message: no `Fixes:`/`Reported-
+  by:`/`Cc: stable`; maintainer SOB Mika Westerberg; symptom is a 500 ms
+  teardown wait on ASM4242, 506 ms down to 6 ms
+- [Phase 2] Diff is +26/−1 across `path.c`, `quirks.c`, `switch.c`,
+  `tb.h`; timeout becomes `port->pp_timeout_msec`, default 500, quirk
+  sets NHI to 0 for `0x174c:0x2428`
+- [Phase 2] Confirmed the do-while reads once when the deadline is
+  already expired; `usleep_range(10, 20)` is microseconds
+- [Phase 3] `git blame` path.c:401 → `4944269305df09` (2019), ancestor
+  of HEAD; `pp_timeout_msec` absent
+- [Phase 3] `68bf02b6b4ad3`, `7e49bb89df860`, `1881f2efbf7f7` are
+  ancestors of HEAD; Anker quirk `395e9f2967a7a` is in `quirks.c` and
+  breaks patch context
+- [Phase 3] `tb_switch_add()` calls `tb_init_port()` then
+  `tb_check_quirks()`; ports come from `kzalloc_objs()`
+- [Phase 4] Archive of `<20260809-b4-tb-
+  teardown-v1-2-c88bbfe5c127@gmail.com>`: v1 was a dynamic flag; Mika
+  asked the author to try `68bf02b6b4ad3`; author’s base already
+  included it and still timed out; landed commit is the vendor quirk
+  dated 12 Aug 2026
+- [Phase 4] Author measurements: device `0x174c:0x2428`, bit stuck for
+  30 s and across reload, ring-size threshold, 213/206 timeouts over 200
+  cycles
+- [Phase 4] UNVERIFIED: full post-reply lore thread (WebFetch 403/504).
+  No revert found in current mainline `quirks.c` text
+- [Phase 5] Callers: `tbnet_tear_down` → `tb_xdomain_disable_paths` →
+  `tb_disconnect_xdomain_paths` (holds `tb->lock`) →
+  `tb_tunnel_deactivate` → `__tb_path_deactivate_hop`; NHI is the TX
+  path ingress (`tunnel.c`)
+- [Phase 5] `tb_switch_reset_host()` does not walk NHI ports
+- [Phase 6] `git describe HEAD` = `v7.3.6`; hard-coded 500 ms still at
+  `path.c:401`; `struct tb_port` ends at `redrive`
+- [Phase 8] Failure mode is a 500 ms stall plus the existing warning,
+  not an oops; ordering-induced controller death is the already-merged
+  `68bf02b6b4ad3` fix
 
 **YES**
 
- drivers/usb/typec/mux/ps883x.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/thunderbolt/path.c   |  2 +-
+ drivers/thunderbolt/quirks.c | 18 ++++++++++++++++++
+ drivers/thunderbolt/switch.c |  4 ++++
+ drivers/thunderbolt/tb.h     |  3 +++
+ 4 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 64e0a61b776a1..a5696aef054ee 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -207,6 +207,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+diff --git a/drivers/thunderbolt/path.c b/drivers/thunderbolt/path.c
+index b2c322e76b8ad..05249eed3f644 100644
+--- a/drivers/thunderbolt/path.c
++++ b/drivers/thunderbolt/path.c
+@@ -398,7 +398,7 @@ static int __tb_path_deactivate_hop(struct tb_port *port, int hop_index,
+ 		return ret;
  
- 			switch (state->mode)  {
- 			case TYPEC_DP_STATE_D:
-+			case TYPEC_DP_STATE_F:
- 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
- 				fallthrough;
- 			case TYPEC_DP_STATE_C:
+ 	/* Wait until it is drained */
+-	timeout = ktime_add_ms(ktime_get(), 500);
++	timeout = ktime_add_ms(ktime_get(), port->pp_timeout_msec);
+ 	do {
+ 		ret = tb_port_read(port, &hop, TB_CFG_HOPS, 2 * hop_index, 2);
+ 		if (ret)
+diff --git a/drivers/thunderbolt/quirks.c b/drivers/thunderbolt/quirks.c
+index 96b7fe0386e38..2722918e0e095 100644
+--- a/drivers/thunderbolt/quirks.c
++++ b/drivers/thunderbolt/quirks.c
+@@ -52,6 +52,19 @@ static void quirk_block_rpm_in_redrive(struct tb_switch *sw)
+ 	tb_sw_dbg(sw, "preventing runtime PM in DP redrive mode\n");
+ }
+ 
++static void quirk_stuck_pending(struct tb_switch *sw)
++{
++	struct tb_port *port;
++
++	tb_switch_for_each_port(sw, port) {
++		if (!tb_port_is_nhi(port))
++			continue;
++
++		port->pp_timeout_msec = 0;
++		tb_port_dbg(port, "pending bit does not clear, reading it once\n");
++	}
++}
++
+ struct tb_quirk {
+ 	u16 hw_vendor_id;
+ 	u16 hw_device_id;
+@@ -117,6 +130,11 @@ static const struct tb_quirk tb_quirks[] = {
+ 	{ 0x0438, 0x0209, 0x0000, 0x0000, quirk_clx_disable },
+ 	{ 0x0438, 0x020a, 0x0000, 0x0000, quirk_clx_disable },
+ 	{ 0x0438, 0x020b, 0x0000, 0x0000, quirk_clx_disable },
++	/*
++	 * ASMedia ASM4242 never clears the Pending Packets bit of its host
++	 * interface adapter.
++	 */
++	{ 0x174c, 0x2428, 0x0000, 0x0000, quirk_stuck_pending },
+ };
+ 
+ /**
+diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+index cf571a7c98d09..d22d8db8f8906 100644
+--- a/drivers/thunderbolt/switch.c
++++ b/drivers/thunderbolt/switch.c
+@@ -19,6 +19,9 @@
+ 
+ #include "tb.h"
+ 
++/* How long a hop is given to drain when a path is deactivated */
++#define TB_PORT_PENDING_TIMEOUT		500 /* ms */
++
+ /* Switch NVM support */
+ 
+ struct nvm_auth_status {
+@@ -712,6 +715,7 @@ static int tb_init_port(struct tb_port *port)
+ 	int cap;
+ 
+ 	INIT_LIST_HEAD(&port->list);
++	port->pp_timeout_msec = TB_PORT_PENDING_TIMEOUT;
+ 
+ 	/* Control adapter does not have configuration space */
+ 	if (!port->port)
+diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+index 5b3bf280bbf79..da8ee1abf68a0 100644
+--- a/drivers/thunderbolt/tb.h
++++ b/drivers/thunderbolt/tb.h
+@@ -273,6 +273,8 @@ struct tb_bandwidth_group {
+  * @max_bw: Maximum possible bandwidth through this adapter if set to
+  *	    non-zero.
+  * @redrive: For DP IN, if true the adapter is in redrive mode.
++ * @pp_timeout_msec: How long a hop of this adapter is given to drain when a
++ *		     path is deactivated. %0 means a single read.
+  *
+  * In USB4 terminology this structure represents an adapter (protocol or
+  * lane adapter).
+@@ -302,6 +304,7 @@ struct tb_port {
+ 	struct list_head group_list;
+ 	unsigned int max_bw;
+ 	bool redrive;
++	unsigned int pp_timeout_msec;
+ };
+ 
+ /**
 -- 
 2.53.0
 
