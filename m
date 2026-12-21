@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875411;
-	b=UK0wQ6HZPFJ0axeuMY0YOfmS8chr4Ti07ez6Wd3Mvz0OzDPff/ms7Tl2uBqYOEO3XnML
-	 lUEGRpy8SIT5aIIctf8WW09PHzZbFuFOTFCcuUsCFrfjDDme9Uk6/5ycCsg+1fOscGFrz
-	 xAKKbcq8Tm5z3uG1wlC4re4mrHxSNsnH8uHMZHaL0r3sIAKkfzAoxPmd9+lez8nhFCt0e
-	 L48xj3Z9SiZABRWaxW4xtT6VSE4P047vsGeys0Vak5n3PVh9LybjuNTfNqRjHxuUb0Ckv
-	 pUZaQPMipzBbKB+cFlrKDR/tVyLl4wJ9jGZR0WuxPUmHRetgWkDE4gRe6n3a0L18MvQ==
+	t=1797875722;
+	b=lNi2hvGPY+2yMPQ5afJP/uquHmNJhZ0JzLiu9+pg2260Z6Oc83j7Y1tI//kfFpIKEorj
+	 11rtzt8LmzLZ7fuDJk9gPAI/DrzvBzrASmE3KsqV5LB367aqPJw8kE4XcLPVSBezWSqW/
+	 mMuzQVELphWrc2l/B6Xvqx8t1pobY6QmdQIQiD6LJAd6Wt1t+A0PUCMkMiQeG3jlhj3Zy
+	 2VsLsZe4MLHkMXKvgXzqC/45vpoP8CAtHKqfPkogJaAGK1EnZP5QwkxJVY/EsT2dZRLFg
+	 VLnl2bI6DcSYKNZVV5RB/Z9mOJ4QNOIsxhh5xBTsKzw42xvK25SkbDxw1nwLPcB6FrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875411;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
-	b=wxpTHJhvKpgLLIM42PHPire3SnJvyUj2P9QYWbdvXXQUhnEf2PfPlhLnUkrBD+8ywYUH
-	 9End46xz4kVV9eu5hVX3ffZxZHWKXYq813a9opf4ifWR5JvoB10LKNYmX9h9uRkPeCoxV
-	 xqIEwlhHuTnzLpcsA9uW+5v8Oz/smO9sz4K8oyXlk28QDx1xaXWkdCoqeTrnw+L6h20hb
-	 QLTp6yXz9GR4pALYjLQ6D4s1shHurKsT883TjXlebPc1h9bgKffO9f5h3098jf1EmbCBM
-	 NeT1RYDGmHM9lAVMSFiCbKyOMHmY0GZb78tECOsLbjkNxms1VmsAPbjFb8rP2qEWjTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875722;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=4Qr95rJ2kmVHqGTjtUhUe1yQLmOIFvLiMy5dqopObfg=;
+	b=vVJv34pWaDP6pQMLZsOg4dxpWcR/zVXybwUADosJPhrrSSYyMCkVCTqIaUKLOZW4BC7Z
+	 O9t7r+Xc9unRlKsMzgL84TM4dmC69PQuGBT+sTS+XWUGO7RTIpCw6f0IXKMdeLvLNhHAN
+	 S3JoNarZsIWiNeVqYI+pqWlvUNWLHe61PdKPaT2jWRZxgYUv+Cd/XG16/vQFpR5rNbS6x
+	 WyFhBcfb7tRLXjaVXpmvsW/6zCpM3KivTiYjZQzFkYGQY8RilMBF6tIEzyvAwfDP1RyZd
+	 kbLqQj6x7Y1cMvB13diDV1p8ugBaXOw4pv9JkMJLIYrIaLL8zQY4iqHJ4VufQY+MWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73751608EBFD
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73751608EBFD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so305985e9.0
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 09:50:11 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797875410; x=1798480210;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
-        b=rpFY17U2nsVjht+VA2q9Udu39EsGN+t91JZKllrnhlCRktd4SzFxOoZEUa52KBdPZn
-         /8rxs6cMV/GItPc1wxYcHrN+gTL07xJP9ccUBLdsk6kBBE+E1XQPwA1y3amPbO7fp4HS
-         cUTt3yYC9slgorrDrb71OubvZWlSrILFqWJRostzxcCDwahVkmYPEzok3mTInEJvszm0
-         nWkrbIv+6XsJjftC95YaXSeE6D5KOYEpVNSNEkCtz/retwhCAQC5FCbyyhFQQvis4jnL
-         oa1slkoeTO9QzeAFMILNvnXIZrLPG6mIn/ERFUzysHyO8axtJm1MXCrKBBPrPTWXzGon
-         nm1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEvM3BQ3B6CapWnP55NzLFHFzTiAm5QIexT3zqrtUZHX3iqKRncJGIDyI0u30c34BepWh7FgEJ5VuY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFo3tr/YyzO6gwHBZkofjw0ahPL9y0jElPejbz/tznB9J6Q+Sj+
-	5YgZv2MH3Ba7vYgvQaLUFzL1PbiAgGIWu1QmnkHGaVepvC8ts9mDhTPZ
-X-Gm-Gg: AZFdTZdotQ2e0ZhihykM33aAUmGFnPCDMX/r2w3wrFGoJVfolg7nHZ+rlqofPLb8NvG
-	6Q0hZ7kVHOXQLKn4QffYbznTcF9YqflhowsdKSZQfbBU9W9U8DoZdwCj4cDwgyQn9nTRewxTglt
-	rIHda/vTvEBgC8iv8PX/ebhdKLxZO15dEpRcjaezGyWwakHnGzsoYEKQ8twLUlbuRY8+blQbf/l
-	YsNotJub9rBj3lXNR/Olsga8lvnZyVnC7jlEz5buf9zlpQm65ejxMIrR5xjuZeZ5yAFeBt3FI2R
-	lnAYaScQsah2us54VlJGQYlFcsi41Zvfct2wRstc74wJZ8fmfrIQNEePjB6FaVwJ1JVWurpMW3D
-	4ai3xKlKm9rxv52P4Zp03hzm+QARWV4o2/NRXm/GIXunMUpbt5Y4wRa7qkvk6HyjMxrSsHJcLbQ
-	uXBleBkd5J4LAx0dIFV569f25WXvNeQ4WhowPe+J5Crlk3pCs20hxbJc+2kpUlWNi3sM0NJrR42
-	f3VewnTwlIeVJQmsAqnZpVEpgz3FrfdaAkWufiiRDeI0nQZshbwRqz1oqp1DMojzT6NWHNR6Y8f
-	az1cVkGJJCIJXs93N7jzo+KdF3SugKTjozyGh6hSkl1iZIIgy9isO9uDaSgXiIERYi7MsZCiyIi
-	9HBLg/sh3wIHPpcg+g4vcpw63f/qmBfzhW5ZGLCynrGZ/hQ==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:8aea:160d with SMTP id 5b1f17b1804b1-4bdb24ece4cmr139962265e9.4.1797875409759;
-        Mon, 21 Dec 2026 09:50:09 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm72973945e9.13.2026.12.21.09.50.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:50:09 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Vinod Koul <vkoul@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/10] Add USB support for the Amlogic T7
-Date: Mon, 21 Dec 2026 17:50:07 +0000
-Message-ID: <20261221175007.478937-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266737@kernel.org>
-References: <20261213112510.961141-1-tanure@linux.com> <sashiko-outbox-266737@kernel.org>
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="QYc/BIT4";
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6116E606A6B5;
+	Mon, 21 Dec 2026 17:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6116E606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QYc/BIT4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=4Qr95rJ2kmVHqGTjtUhUe1yQLmOIFvLiMy5dqopObfg=;
+	b=QYc/BIT430chhqZOEQcOr8uFg7CZ08gOANtW4bBY2NEXei1Q2FPU0sZdvGTzLV
+	2X0b+4X0ql7S67OyQui9wRUIvutfEanbMXMTewEERZQbNxK1vrXa6pI0j8qciCzX
+	Id94NrOXpgY91CiqH1nAFV6XlsNu4jIbklGObJJdgUi9k=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBcFaClr_JeLAA--.29780S2;
+	Tue, 22 Dec 2026 01:55:17 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.153])
+	by mtasvr (Coremail) with SMTP id _____wCHcuoDaClrzXUyAQ--.49515S2;
+	Tue, 22 Dec 2026 01:55:16 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] usb: renesas_usbhs: deadlock and atomic-context
+ dmaengine_terminate_sync() in usbhs_pkt_pop()
+Date: Tue, 22 Dec 2026 01:55:16 +0800
+Message-ID: <179787571613.243262.2098244453874417388@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,42 +61,106 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bw4BCgDXzBcFaClr_JeLAA--.29780S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXryDXF18ur45WFWktr18Zrb_yoWrWFyfpr
+	93JasrAw1vqr1qgFW7Wr1UZ34rGr4rGrW7Aws7Ga1rXFyFy3W8Zr40qr4FvFW3A3srJwn0
+	9w1ktF4ruFnrCrDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lYx0Ec7CjxVAajc
+	xG14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl
+	42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJV
+	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
+	1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
+	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
+	x4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
+	DU0xZFpf9x07jGCJQUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUDlAAAsy
 
-Hi all,
+Hi,
 
-On 13/12/26 11:43, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+deadlock and sleeping-in-atomic bug in the renesas_usbhs driver when
+usbhs_pkt_pop() terminates an active DMA transfer with
+dmaengine_terminate_sync().
 
-I checked the 8 comments on a Khadas VIM4, with v3 on next-20261215. I do
-not plan a v4 for them.
+I am sending this as a bug report rather than a patch because simply
+dropping priv->lock or switching back to dmaengine_terminate_async()
+would either still run in atomic/hard-IRQ context or reintroduce a
+use-after-free against usbhsf_dma_complete().
 
-Patches 4 and 5, the controller restarts before the USB 2 PHY on resume:
-the order is as described, but it works on the board. In a suspend test
-with pm_test=platform the USB power domain was switched off, and the
-devices on the USB 2, USB 3 and USB-C ports came back. With runtime PM
-the domain was switched off too, and the on-board USB 2 hub was found
-again. I did not test system suspend with wakeup enabled.
+1. Deadlock and atomic-context hazard in usbhs_pkt_pop()
+---------------------------------------------------------
+In drivers/usb/renesas_usbhs/fifo.c:106, usbhs_pkt_pop() acquires
+priv->lock via usbhs_lock(priv, flags) (spin_lock_irqsave) and calls
+dmaengine_terminate_sync(chan) at line 126:
 
-Patch 10, CLKID_SYS_PCIE_PHY: I restarted usb0 with this gate off. The
-USB 3 PHY init passes, and it returns an error if the PHY control
-registers do not answer. The port state is the same as with the gate on.
-No USB 3 device was connected in this test.
+  usbhs_pkt_pop() (drivers/usb/renesas_usbhs/fifo.c:106)
+  -> usbhs_lock(priv, flags) (fifo.c:113)
+  -> dmaengine_terminate_sync(chan) (fifo.c:126)
 
-Patch 2, exit and timeout paths: the next init holds the PHY in reset and
-sets the port registers again, so it does not depend on the old state.
-Unbind and bind of usb0 works.
+Meanwhile, the DMA completion callback usbhsf_dma_complete()
+(drivers/usb/renesas_usbhs/fifo.c:1376) calls usbhsf_pkt_handler()
+(fifo.c:1386), which acquires priv->lock via usbhs_lock(priv, flags)
+(fifo.c:167).  If a DMA callback is running or pending synchronization
+during dmaengine_terminate_sync(), it blocks on priv->lock held by
+usbhs_pkt_pop(), causing a deadlock.
 
-Patches 4 and 6, dr_mode: only the host role is supported, and the VIM4 is
-the only board that enables these controllers. This can change when device
-mode is added.
+In addition, dmaengine_terminate_sync() may sleep and cannot safely be
+called from any of usbhs_pkt_pop()'s callers even if priv->lock were
+dropped around it:
 
-Patch 9, missing Fixes tag: this one is right. The commit is 140f074c3127
-("clk: meson: t7: add support for the T7 SoC PLL clock"). I will add the
-tag if there is a v4, or it can be added when the patch is applied.
+  - Gadget dequeue / disable:
+    usbhsg_ep_dequeue() (drivers/usb/renesas_usbhs/mod_gadget.c:701)
+    and usbhsg_ep_disable() (mod_gadget.c:636) hold
+    spin_lock_irqsave(&uep->lock, flags) across usbhs_pkt_pop()
+    (mod_gadget.c:711, :562).
+  - Host URB dequeue:
+    usbhsh_urb_dequeue() (drivers/usb/renesas_usbhs/mod_host.c:1038)
+    calls usbhs_pkt_pop() (mod_host.c:1047) from USB core .urb_dequeue,
+    which may be invoked in atomic context.
+  - Host detach interrupt:
+    usbhs_interrupt() (drivers/usb/renesas_usbhs/mod.c:228) is a hard
+    IRQ handler that calls irq_dtch (mod.c:290) -> usbhsh_irq_dtch()
+    (mod_host.c:1345) -> usbhsh_queue_force_pop_all() (mod_host.c:1372)
+    -> usbhsh_queue_force_pop() -> usbhs_pkt_pop() (mod_host.c:715).
 
-Patch 9 is new in v3 and has no review yet. Jerome, could you take a look?
+2. Why a simple change is unsafe
+--------------------------------
+Commit b26fa800c537 ("usb: renesas_usbhs: use proper DMAENGINE API for
+termination") replaced dmaengine_terminate_all() with
+dmaengine_terminate_sync() specifically because the driver lacks
+synchronization for async DMA termination.
 
-Thanks,
-Lucas
+Switching back to dmaengine_terminate_async() without synchronizing
+with in-flight callbacks would leave a use-after-free: right after
+usbhs_pkt_pop() returns, usbhsg_ep_dequeue() / usbhsg_pipe_disable()
+call usbhsg_queue_pop() (mod_gadget.c:717, :566) and
+usbhsh_urb_dequeue() / usbhsh_queue_force_pop() call
+usbhsh_queue_done() (mod_host.c:1048, :724), giving back or freeing
+the request/pkt while usbhsf_dma_complete() may still access pkt->pipe
+and write pkt->dma_result (fifo.c:1380, :1385) before taking priv->lock.
+
+3. Possible fix directions
+--------------------------
+1) Use dmaengine_terminate_async(chan) inside usbhs_pkt_pop() and defer
+   DMA unmap / request giveback / pkt freeing to a workqueue (or helper
+   that calls dmaengine_synchronize(chan) outside spinlocks) before
+   completing the request, or gate usbhsf_dma_complete() with a
+   refcounted/in-flight state tracked per channel or packet.
+2) Alternatively, move usbhsf_dma_complete() synchronization and host
+   detach cleanup out of hard IRQ and spinlock-held contexts, though
+   usbhsg_ep_dequeue() and usbhsh_urb_dequeue() still require
+   non-sleeping cancellation semantics.
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.  Maintainer guidance on the preferred synchronization
+design would be appreciated.
+
+Thanks.
+
