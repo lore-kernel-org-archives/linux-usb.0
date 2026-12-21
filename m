@@ -1,115 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845736;
-	b=MTPdcQCspyd0N4lOSo2ynGu8HSTY8Ok3hWSI/rdK8FEUuCR+wEokZy8mjmGqBbW7zHEC
-	 wEF45G5VRX74SrHunhHdKL03T8aQ4wkQ4beH/lJ/5SeMXdiLF7ZMEQAq6s4fML32kkDYi
-	 sl55F7/2W91uDccAehjcpoqS6ZLuxuz0J+87lh3FIPmEqXyRKOR/QQSgebvO2TcruoRHr
-	 vqmHTFaVG/uggICQ/XaEZ1ALV4PzotdCb3K3JdMPlTxTDlBHRW5UxMNOa+3LY0ayDNtUc
-	 F0FzI1F9b40iQGY4KUbN4iuIoNTR+3+2Fhs0/BgJs6/g0wallCap3Eg2roLVImSc/8g==
+	t=1797847036;
+	b=QtN3wA9bmXS4PDKE4lQW15CsMVF+kOUjIhhXlkgQn1onYMbz4Hg54nTFAUf+ZGxJBNMI
+	 faEuoxr4+Avbzr/Sqt4PjRWZQDVuHUbLtGMVhwn61Xu8r9bAQNvWLV8QJZ3jjhSxmb3at
+	 DlPEzAniAhDxjfBeVYRXA1/F9YxWXizNNkD6btgguCfB2euCstK5Lr6xm2EboQ5KCGh/z
+	 K5WsNxU0iap2OhliaGqmAwx+aetFr8d2KKKCdqsK867ofvIBOMPICI1O5TCFwI87QC70v
+	 tKkOvLHeGOtJdQDBReSsDeq73wn1Ve2bZ011IHFt7S2C0KYblnuUw2FynCRbN3Xq9tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
-	b=dJ08lQ8bC3scQ0lQy5PbckeePtOs0frcfIZ3eCciMuZO17ditjc7Lj18JeXFiFRNOAcb
-	 n+llZptAQ7cngTFYfsxiup7MTmP7mcymgMvuSy1m/3dAdNZJeke6huqLLWIcFx92EsgV+
-	 3Sh1NKL3BmVnrIf0zMH+LiVPwKcw5kUqVCqGEWqBD5hv58BM/94NyF71GT0hcM3Ha84Td
-	 6q+AMLp8q1QKjx9Ok6HzhcaFLrbmY6nnWfKBWHJeqWQtjSEvGuQACmBn9sEozVSjTHViw
-	 3ECW8ELWCU7wDdNOhd1fxb3WlnH8stM/5CtXaY/Zzd/qQQMKnkvr2Hk3G8PTuf+g3xg==
+	bh=mQsHDvDx5KAur65dCfdoQXu7Y1t0SyCZzJUA7qzz428=;
+	b=HeucLvZ2VeTClKHob2aATKcQjOndSszqCcNgFlsPRsJoB7tT/E7gceYronuize9G+vHP
+	 Y80AmfQMlUPL65hnCxkZP+qG0anxcnt/B6XCWHj5yomrXwbNw4fuo+MHqxV1hKESM5hqQ
+	 3k4CC3tdrC41wX+q20Z5Eh340O7PRoZUl7uPRMvusAMU0YKzP5wSNQ/clINe6n+VABaN3
+	 y69jf5C9oNU4vP+WWBDVnGHDqfBaH+2XndCL7hX/7c35x6Eco6TYOczDVr+uoeOgPPaUZ
+	 wFbfSKj6Nk549twi2RikqoA69uyCOshb4Jl/VEEzzWCKYG0FKOXlSqWBLDxFX1xPr1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO3tTyw1;
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8GusbkA;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CAB606A69C
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 09:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CAB606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B75B606A332
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 09:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B75B606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO3tTyw1
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c052d47e9aso6923701fa.0
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 01:35:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D8GusbkA
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso1436644a12.1
+        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 01:57:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797845735; x=1798450535; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797847035; x=1798451835; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
-        b=UO3tTyw18fU5nkWJIZtmh+QpZ3DGTpENnD04uC6aWVHkC17VEI7+vhjx/NyxbHYIk7
-         j7zPHY3ST+P+Sqsx5prJ6RrF+dCA0WK8/Bnpz8AqKljGxL3xryOSUITGxaHkFkNdIij6
-         4qM60L1uglvcFvPsptsdh65LwiB4vtOCzThhp6Lm7wpyBS2RiOyNg/i+5GDShH5VvsaC
-         srr7Ntd68hIkNX2jYEddq1ns7gFJlkoag3hWnWF8z801HCF/f6AyJltuyc8PnfmiJJFI
-         pVlcJk5068U6++PowKW3tsx22CZb+Sx+7iXjYWikEkuwajJKuqEHVsmGqXRieEcBEIaf
-         QDVA==
+        bh=mQsHDvDx5KAur65dCfdoQXu7Y1t0SyCZzJUA7qzz428=;
+        b=D8GusbkAoVcgoxKof0QywqIFBqr1XB/tRxNgMTegSRQ8RTB6r0eIoD4WWCWU3414pY
+         QZshJg6iQ7DHe8qZQaCOGAQcvvaWgfh2eJPq4AC/tGhDgArfiDS3ZPsSKX3RXNvmXS0S
+         Qk994FAk2N3hB0hsg5E/wmDliep71TXFXNifTeYdgROgaS3JW0nRSQtuK99R+Z1hJ00n
+         L2We30NeN/sZxxNeDKdN8fRyTKZ6ST8pNrZBS2bT18eH4tK2LrtQe4eLNMY5FeepkqGC
+         coCPzGcGvT/XqlKRAEmuySL73gHn+EFRpRANGo1yBA4mIyHOtf9yrdK42g+RbrclIIjr
+         iXJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797845735; x=1798450535;
+        d=1e100.net; s=20260707; t=1797847035; x=1798451835;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
-        b=2jQoUE8itFk/pmsv1l5dTdXQGFWBa2OnEqKmKjMpg7YORglINrLkdh8dRjZA5pUpie
-         swJB+s1orIbwM2DtJK31DHwptnT+Xt1sAG8k7XlNeyJZOrc2RNY0e7myG8VZ0dcX+iOg
-         wsx6m3ntGUxqD2pm2iTA/id4yvlDUA4kNixM0e3PtQ0BOSqZhMw4YxB80jUtinS7/C9b
-         LUwCJOj9CyM9N3zv9b0Hvgrd8e744VX93Tb+MUTaG1zYeMyBpMckWeaM2IsYSC1iJELU
-         aqXMQGs1MeGHXglYtg7+vKpfwebFq19WpZxJGokW9L14MhPxunmq1Bl7GyKuyx8ietBe
-         cUJg==
-X-Forwarded-Encrypted: i=1; AL+hErGsxVVLkcpXTNzni6GjEtaDV4cSH/0496eatxRGLWHm14+1ybX0aM07SjC5biqzBgEe2OifrazlsCs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5w5uHi3kAie5CnVV01uYYr/HuGYSmIGPrKJ2lMe3Oj2Uy4DUg
-	mN+N96uj5jeTxzZSsgIEF6Jq0tAt+YIa20IoKstjDy7umtNoHhre6GVc
-X-Gm-Gg: AZFdTZdFnGZBFQZS9SwKBq7uh8U3B7DPupV2X6VbjI2GevPzDcqniOINsLKUdPP/QVI
-	jOgttlkdF5hwZrwKBd5wvorW1YpPQmYk6W2uOCKkaDhahMF+TpGj91sk22/xEvoaJ/sF9VeaQvL
-	nXvlp8GtWBkcrFx/uo7Xduj3dx/O3EAV4rrLjfi4Itn1YCImMIGf4TbYiDKsmHtyqhICrECcMK3
-	IhL4vocHWF3F3Ym3WpOb66aPoBDjWJfgmQ2ROVuQK2Yv5bgrKnnwrYMRavCazdDL1bVRb7IKhYX
-	Xy4oqYRe09KA7IVvgWefXJzanppaco9iby/Q7zRAQI3Mh/NN0GHbsqjsfbmnsHT8Ahe8He4wXmp
-	IPJy1l+SlnfQZcOQ70mDOYLq8JemnVOQHDV2DVIztMmfYknw9hbgSbge4/b8j6zx9Qtjeh9IAOE
-	yjVIWQCmAHiYO5bhHiKDRwdUeNrGyyioXHmgFN1uJ+75Tgp+d5CNQA7PdY5+LSDyEO1CREj7d9g
-	5h64rVyiVvUXiSzo6lfGUvU9T0KJLBG8k2Q/QV6ZDoYAguX2negjgPpN/QEP8ao4DyJzkt/HlKI
-	dGJVkv+i3/8MWwzuCdpgUGRdSwAS2j/NiFUmZ+sTbY1amaJ8kCt4dGuXUF0GnjoK2wNp6yo9hZP
-	yoN/AEceFbchjr9Gl+jI7u0SsoKTWI2b4gntBkSZMF4K2rQanny6SxDNYq2QhhrpxpqKk7iWbIx
-	IVCfiDm8qyzDydto8eC5JAG8eikNwxkNIvS1AcAWFYhp0/QGjBXnRl
-X-Received: by 2002:a05:651c:a336:b0:3ae:7d51:5e5a with SMTP id 38308e7fff4ca-3be7e60ce34mr15145491fa.26.1797845734401;
-        Mon, 21 Dec 2026 01:35:34 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm17744891fa.7.2026.12.21.01.35.33
+        bh=mQsHDvDx5KAur65dCfdoQXu7Y1t0SyCZzJUA7qzz428=;
+        b=Q5250B07IPiR0Nmd1vDb4tXSA4GtAc1nOG2QO1sEpt6qOGZt2f5sx9omoSk9fVGbFn
+         NZkc3yYr1DEWtQWezl+5JW/O4/ZfcIoUqdEUYsBbEBhzNSpizMMeQDvm3s1xKDkijIof
+         hVltucBCvtBBmRSpJO7Bq0dc2urzUfCdL0QiRxK2GgoIWvP1FPh9bNUz2A6jMubgfid+
+         ShfeWmeeIAC3zWoClrkO4aSpYbZHtCEAQbwYGjExEfvmiQdfhKHeC6vzHpf6H1Q9ozn4
+         agldmX+zeUSiJuIZwGl0y6XYyn2oMkppOJBqQY6jr5NVKmyn7p0gqe6c96yLtWmLqA4a
+         aWHQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6N8wTqpbpkBa0LpXlvJenu537wBFXEFd5uCpvA8nwm438rz+xPIF9Y2AGR7wY1OpspG91Uf/6ynI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2I1skOoGcZLy7agEQvv+K4c/6jGqwu5soNv5Bs3++8AtaLyrZ
+	+Rv8xlovDtU7uJt/WX/Ysq+W77QkQ1DTbvJn6h/0VVpZsyJhPihuH+Bc
+X-Gm-Gg: AZFdTZdBvv04crjLWDxe+xtLXLmwXEeiOVWB0cRGzdII2AtK9RQmQIi8x/kgj+mfDR8
+	97QmCuiIpfQ6GZub3nU17C3Fzpt6UA6EhRLTOy41PgHIvFxyV1teP1oU8/2pNhjd2fpAS6YXir9
+	yYbvUjpypbQmONiMxyIOzrstPX2Y7GpA2kJYWWxFo+BP0O0xovnGzHGEXBcnf8wp0s2UCVggrH1
+	Nck/byKcCm+iBpM9QGAStQtqX2/rL7f0/ZrbGf3PUrB2G1wmgbo+6pjI3noA0sOB7Q+xK8abIfO
+	7OR0ioBUqo6VEnrJQZk1GB/eqqzUafoWPEHg1i4Z5qrw+BVrePkOP06nwdjzh6FM868gKj0gbWU
+	lyQwJdHQ4D8/WVPT5we87OilkKsFlSURnHyjvLK3MyDYiwEiYesBcYn8fSgLh05nh1HyU7CrO2Z
+	UQAVe97XyRozF94sMKh5x8NQb4KFxCRslS6114J99/dqjTcAbQd0/j7UN+ekCNlqmaMktKLHnGs
+	k8SZd5gH/O+FU48yp9D4z9RqRKjAJ54WuApcV63G/pEciTdvnSk/xJ0EPxyajKxdrrbxLQK/10n
+	WlsSIL4UEhHaE4xeyDTP6FY2uKwQ1wANUHeKvDHNjpB276fDG19UBtWa90qoNKPI
+X-Received: by 2002:a05:6a21:1bc7:b0:42e:8e41:387f with SMTP id adf61e73a8af0-42e8e4147dbmr1856116637.28.1797847035527;
+        Mon, 21 Dec 2026 01:57:15 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a10bsm5446900a12.9.2026.12.21.01.57.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:35:34 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
+        Mon, 21 Dec 2026 01:57:15 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Cc: Greg KH <gregkh@linuxfoundation.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH 3/3] usb: typec: qcom: gen1: Use the 20 ms hardware tCCDebounce
-Date: Mon, 21 Dec 2026 11:35:20 +0200
-Message-ID: <20261221093520.3310571-3-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221093520.3310571-1-gabin278@gmail.com>
-References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
- <20261221093520.3310571-1-gabin278@gmail.com>
+	Keisuke Tsukuda <tkdkei@outlook.jp>,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH v4 0/2] usb: gadget: protect configfs strings across bind and teardown
+Date: Mon, 21 Dec 2026 09:49:03 +0000
+Message-ID: <20261221094903.73682-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217160056.402407-1-26031212468@stu.xidian.edu.cn>
+References: <20261217160056.402407-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -121,62 +104,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The gen1 Type-C block reports an attach after 120 ms of stable CC by
-default. In TryWait.SRC TCPM waits only tDRPTry (100 ms) for Rd, so a
-sink is reported too late and TCPM goes back to toggling instead of
-attaching.
+Hi Haoli,
 
-TCPM debounces CC itself. Select the 20 ms hardware debounce, which
-the downstream driver uses during power role swaps.
+Thank you, and sorry for the late reply. For patch 2/2, please add:
 
-Signed-off-by: Andrey Derkach <gabin278@gmail.com>
----
-Tested on top of RFC 06/12 on the Xiaomi Mi 9 SE (PM660), connector
-with power-role "dual" and try-power-role "sink", with a bus-powered
-USB-C hub (Rd only). Attach report to VBUS on:
+Co-developed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-  06/12 + 1/3          1.0 s   TryWait.SRC times out, second toggle
-  + 3/3 only           0.95 s  PMIC leaves DFP mode in TryWait.SRC
-  + 2/3 only           0.63 s  attach reported after tDRPTry
-  + 2/3 and 3/3        0.54 s  hub reported 41 ms into TryWait.SRC
+with the Co-developed-by line directly above my Signed-off-by, as
+Documentation/process/submitting-patches.rst asks.
 
-Charger hand-over behind the hub and a PC port (sink) work as before.
-Not tested with a dual-role partner.
+The two Fixes tags and Cc: stable@vger.kernel.org on 2/2 are as in my
+earlier mail. Note that the address is stable@vger.kernel.org, with a
+single dot before "org".
 
- .../usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-index 9f473175b100..8c722ae9a406 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-@@ -76,6 +76,9 @@
- #define TM_IO_DTEST4_SEL				0xe9
- #define PBS_CRUDE_SENSOR_ENABLE				0xa5
- 
-+#define MISC_CFG_REG					0x52
-+#define  TCC_DEBOUNCE_20MS				BIT(5)
-+
- /* Interrupt numbers */
- #define PMIC_TYPEC_CHANGE_IRQ				0x0
- 
-@@ -515,6 +518,16 @@ static int gen1_typec_port_start(struct pmic_typec *tcpm,
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * TCPM debounces CC itself. With the default 120 ms hardware
-+	 * tCCDebounce, an attach in TryWait.SRC is reported after tDRPTry.
-+	 */
-+	ret = regmap_update_bits(port->regmap, port->base +
-+				 MISC_BASE_OFFSET + MISC_CFG_REG,
-+				 TCC_DEBOUNCE_20MS, TCC_DEBOUNCE_20MS);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * GEN1 exposes a single aggregate type-c-change interrupt, the
- 	 * handler re-reads TYPEC_STATUS_4 to find out what changed.
--- 
-2.53.0
-
+Thanks,
+Vineet
