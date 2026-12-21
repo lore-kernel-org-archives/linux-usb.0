@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873517;
-	b=s9XyBRSUTpZD8LlIfawUezsiKjGcDjhXvBUFfqD/bmAc+HkOGK6VpbsOlOvWIYrXUL7C
-	 oMe3zmxd6i2TPWExKD+TK89UPVaUon3Qz4Oy6sCDEWWA3/8MnYZX/w3wfwnROclcUciBu
-	 WtY5Tfc8CC62K/OrqHUvFqaHnrrtvYOpmVsH6iUGKOsKtP2KaDRFxTh3IpR9qdG/2p+2q
-	 nrCeTHhhD+2k2Jdcnhua2Kv35jAZWRLcTvMB0gLBRekceqOxrbjpoP5JR3z/1Yvnig9vu
-	 W1fh2TlQWWmTWSpnZdEIYl5eQAgIJygzlOaGoFtzHIVhIFWGHQuTq1Kg3B8ZQBFpvvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873517;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
-	b=zk9EL8RoaV2XAszm5vKLRY9CVKs9jA7tOfoxjq/IPB+ehyM/0TJZVW0B+rhemDE8Ts8l
-	 2Hc8l1Iy9SV1ZPz3uzarNJnnO2GL/BZ3KMc6BEjwlV3YCtkes1axj5PK1yzzJZAIb/gZU
-	 Kj9xlP5UwwxraUk6ycMwvsNVRAA9OQx8CP7aK5y0c4IJNyB03ufO1yV7nPEYEC4mgf+W4
-	 bla9xYBpK31OXyjml2PDMWuEgtUX3IqJR6EmT5zH7B6W+ohPqtsieSsG42HawnRE7oke1
-	 jFhmQ8OoA4//LYqXWcjO1dwlz+iy1SGe3CHJKwwNMisym+Lod80eif/MBdcQrEPPg0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873523;
+	b=o/BD8Pg2twnhh2OBbY9oKKUV52X9pXnwdB0X6mu/P96JJ9KT46ZVHfygRmtWn+Wv2+9K
+	 41eM+Cr8fugAKEbtMU1cR4zm7qBJzinCNTyY5ykCV/k35RKvy9oSXo/LAVGvpsf2rGMz5
+	 15plHw18oW2rsruxCjLGgZb2/4o98qCGAXgnWVDEo48iE7+scIlGxW8y0Lc+m1iQDsdQG
+	 JAOaqVfQ4WzwTxs/pDk6btnllQS2frQEyVK8ZF0fis5rguIaP1gETVbQ03z4sOWHdcJ01
+	 6dJDieXrBj1khZGAlHLjp//ZBfY5trBLxlCZlL8pDAjNwSgOrBRSkkZY5HDcWghG2IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873523;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xyLJD+paXs5x3ck0T5YenQQIqplWDRHQWDNdf5gNglU=;
+	b=0cIi69eo3sAx+SiABbDmxQOTShNHVV/Y6kUFkFpeCeo2n96vwM4RcxwG9RmurHX9q6Za
+	 mcwwd+83VmVCgQpnD2g8J0hXIlNiRe7CZloU/XSRZg7Usw7JCJu4LSPwUapKcoua1AMHj
+	 NAZU20f59qdHn1agzRixc8ng1X1Te1anS8eOpLWfcguTPWovd5KKJjmvgelBvQAatuKbs
+	 gZ6dT6sGQEzG9L8T2OjH4tJAtZyAPSbmeYhTybs5lhxtfw/hf4GaKRKpyYRAwqWjGFXer
+	 wJn+BgSilWfsgTwsDWg0Zse+FvYzrvGh5NHX2IB7wjsO461Ra/oUfWKt59VbdE6Tikw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg+JEs1H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95876606BA42;
-	Mon, 21 Dec 2026 17:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C106074F8A;
+	Mon, 21 Dec 2026 17:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F105F1F000DA;
-	Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jg+JEs1H
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797873522;
+	b=o5sDinKe0/OVqZgnJzs9NUt2pz/q6KoqEyHm/r2PoTiizfbxRwXk53SQGqVz/LtxRaSr
+	 vb/ws88ob3Dr0Hn3yf/rMogr75jiZYDGYY76hIQYn0PWPAXr9LGQG7fkL+g8rgMuxBqHg
+	 5DQgEOc5++uD60MInQW6dU+TT7IboMQ2UYZs/cO/Pt5GPQ9X9C0DUOV4mPnNP3kg66THC
+	 QU+5mYkrsAUqkZYGu43orDncltJwa+1TelS5tDvGVgKeUgCCQ5wSRUEiWvPFfKVI4Tjxy
+	 DLeCxah2am0jeA3F+VaT1eRwghHrQ6lYSDfVMfNWvBGUSkFMjrMExWFn7EUY+5wX2kQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797873522;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xyLJD+paXs5x3ck0T5YenQQIqplWDRHQWDNdf5gNglU=;
+	b=pV0zeMINvbILui043/06vfCVEn6wKXCOlKWMO5tlXjjXRoSPoEG8kpXrMm35YYv/jThK
+	 Vn4VFSc/YGEAJG0P9hfBJueHtuO7x4AvVYBoVZu/Bq1Yy2io6gp9rMPGel/0A+vradRii
+	 YyDQm6WCOxdsQLeEex6OrqRIpHo7PMcE3WbnSKDn9QqxRdR7+9MdzTJtXb8X7mkweI38T
+	 6a5qXVs7UyzZ6f2a9ehDqnFUhr3LI0TOXDNX8swwjNAsSxsirIiU8FrJ09SBdGHcVlHnQ
+	 NYaSV6GjWockUmV6/1UB4nr2TrIv4ehRkIWwtnJOe9fPTv8tmW8LPagXeyhDWtnIZkg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3E4841F00AE8;
+	Mon, 21 Dec 2026 17:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873517;
-	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGvZBPVOY44sgG6ge+dPh4xecKXYBVFxEKC0aZ5juPd/LU8n2pskc0GKpn45SQmc/
-	 V8SJSjQ//fC0DyHrjvsI2s8zLge6ttCxFibTQjQpsy7HIqfrvB0lyRGZwpNoj6FoWs
-	 4CdeTyy7iaEUCfwwqiXrxM0pTpqS3Lf0/WuSllW+KzrOgMkYtEpT2YFEUV+lpD+dFP
-	 Lzp7xG8o+PETY1QFPIdQg5Ao23NafE5v0deonyedqPvXxSAXBKlS39fK4WOK692Max
-	 oW1FqE2iyZy4dWTWVn6uQJSv8QCXAthWgmYGY5uqy6Ohv10WqEzD4aLfazkcKqOG9k
-	 WNlmD7IywUxrQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Hanson Wang <hanson.wang@ugreen.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: usb: aqc111: fix set_mac_address return value
-Date: Mon, 21 Dec 2026 11:51:28 -0500
-Message-ID: <20261221171316.1184659-173-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	s=k20260515; t=1797873522;
+	bh=xyLJD+paXs5x3ck0T5YenQQIqplWDRHQWDNdf5gNglU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Jg+JEs1Ho6c/T7iDrAwfzyuw0qSTgGcE3hBd8TPnUiIBiIaLVEHSjB03TUPXzyp8M
+	 xEo3i2CSZ/xPRoO0DQNjyKAJlLW2+ArewMW3y9H/9D973M5srlkuGlBr5V1Uv4QUvm
+	 IijvwQNYS1O97a7ETxJenSo6oQ9Gs2qLDWRffn7tNszJZtutsaSsdk+jR81JJYOJCH
+	 jmpMu3euCFYy/ITUEzpAScs3nbuwWtSbvUNVnemdhz3o5LcsYlVFxAdJASuDb1aBO9
+	 LGAT6lt1LDWOVykZJzd7JRTA+C4EoDdC8FDsDK7Qac57GdaIiLLekx4m7JQNyaG8Nj
+	 6KjhbHqXMfwdQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E90F563AB;
+	Mon, 21 Dec 2026 17:18:41 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Mon, 21 Dec 2026 11:18:42 -0600
+Subject: [PATCH net v2] r8152: Initialize the read buffer in
+ generic_ocp_read()
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -68,175 +83,100 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAHFfKWsC/22NwQ6CMBBEf4Xs2ZpuQVo9+R+Ggy0LrJLWtEA0h
+ H8X8OpxJm/ezJAoMiW4ZDNEmjhx8GtQhwxcd/ctCa7XDEqqEhUW4mnHVvTKaC1QSVueylrmiLA
+ OXpEafu+yG3gaoPqVabQPcsOm2bCO0xDiZ7+ccIf/2ScUKIw7W5NrbGSBV+579oHTkeoRqmVZv
+ pkqBO2+AAAA
+X-Change-ID: 20261214-kbug-l2877-120b656d0311
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org, 
+ netdev@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797873521; l=2446;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=9VZ6Ubo2rT+oRZFM1/3YxsyMUkxg8V8kZ5SgyOXsTsU=;
+ b=V+Xh1ZjXklCI1lHVP922xSILuwf6YQ7C+2XI71G7FK7hJNK0esHozOpj/EZDwn/h/i6UnV7YA
+ irdR6VEf/knAdmmp+y0vAoP6U7Zp7zCyQ5wVf33pFqgw86skvXjTsKT
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-From: Hanson Wang <hanson.wang@ugreen.com>
+From: Weidong Wang <weidongw@illinois.edu>
 
-[ Upstream commit c3a1ddd5e116540912441606a2cd4b944be1622a ]
+generic_ocp_read() returns without writing the caller's buffer when
+the device is inaccessible, the arguments are invalid or kmalloc()
+fails, and get_registers() copies uninitialized memory after a short
+transfer. Callers such as ocp_read_word() and
+rtl8152_get_ethtool_stats() ignore the result, so stack or heap
+contents reach user space, for example via ethtool -S.
 
-aqc111_set_mac_addr() returns the result of aqc111_write_cmd() on
-success. That function wraps usb_control_msg(), which returns the
-number of bytes transferred (6 for ETH_ALEN) rather than zero.
+Zero the buffer before reading and allocate the bounce buffer with
+kzalloc(). Zero is what kernels with INIT_STACK_ALL_ZERO see today.
+The 0xff used for failed transfers since commit f53a7ad18959 ("r8152:
+Set memory to all 0xFFs on failed reg reads") would make busy-bit
+polls time out on an inaccessible device.
 
-Callers such as netif_set_mac_address() and bonding treat any
-non-zero return value as failure when setting the MAC address.
+Found by a static analysis tool.
 
-Return 0 on success and propagate negative error codes on failure.
-
-Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261016124858.1939743-1-hanson.wang@ugreen.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
+Changes in v2:
+- Zero the buffer in generic_ocp_read() and use kzalloc() for the
+  bounce buffer in get_registers(), instead of initializing only the
+  ethtool stats buffer, so every caller is covered (Sashiko review)
+- v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
 
-LLM Generated explanations, may be completely bogus:
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-## Should c3a1ddd5e1165 ("net: usb: aqc111: fix set_mac_address return
-value") go to v7.3.6?
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): drivers/net/usb/r8152.o;
+  no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/usb/r8152.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Yes. Changing the MAC address on any aqc111 USB adapter has been broken
-since the driver gained MAC support in v5.0. Every change is reported as
-a failure even though the address was actually set. The fix is 5 lines,
-it applies cleanly to this tree, and it went in through the netdev fixes
-tree.
-
-### What the bug is
-- `aqc111_set_mac_addr()` (`drivers/net/usb/aqc111.c:464`) returns
-  whatever `aqc111_write_cmd()` returns.
-- That ends up as the result of `usb_control_msg()`, which on success is
-  the number of bytes written. For a MAC address that is 6, not 0.
-- `netif_set_mac_address()` (`net/core/dev.c:10135`) treats any non-zero
-  value from the driver as an error and returns early. By then
-  `eth_mac_addr()` has already changed `dev->dev_addr` and the hardware
-  has been programmed. Because of the early return:
-  - the `NETDEV_CHANGEADDR` notifier never runs, so bridge, IPv6
-    addrconf, ARP and other listeners never learn about the new address;
-  - `addr_assign_type` is not set to `NET_ADDR_SET`.
-
-What users see:
-- **`ip link set dev X address ...`**: `do_setlink()` jumps to its error
-  exit and netlink acks with error = 6, so iproute2 reports a failure.
-- **Bonding**: when the adapter is enslaved, `bond_enslave()`
-  (`bond_main.c:2077`) logs "Error 6 calling set_mac_address" and the
-  enslave fails. As far as I can tell from reading `bond_enslave()`,
-  this happens in the default `fail_over_mac` mode, so these adapters
-  can't be bonded.
-- **Bond MAC changes**: `bond_set_mac_address()` (`bond_main.c:4857`)
-  unwinds the change.
-- **`SIOCSIFHWADDR` ioctl**: returns 6, which userspace counts as
-  success, but the notifier is still skipped. The new address is half-
-  applied.
-
-### The fix
-Store the return value, pass on anything negative, and return 0
-otherwise. It is obviously correct: the error path is unchanged, the
-success path now returns 0, and the function's only caller is the
-`ndo_set_mac_address` hook. I see no regression risk.
-
-### History and tree checks
-- **Origin of the bug:** `git blame` puts all of `aqc111_set_mac_addr()`
-  in df2d59a2ab6c9 ("Add support for getting and setting of MAC
-  address", merged for v5.0). It is unchanged in v7.3.6.
-- **Upstream:** c3a1ddd5e1165 is on origin/master and was applied to
-  netdev/net. No other commit in this tree has fixed the same thing.
-- **Applying here:** `git format-patch | git apply --check` returns 0,
-  so it applies cleanly with no prerequisites.
-- **Hardware covered:** Aquantia AQC111U/AQC112U adapters, plus the
-  ASIX, TRENDnet and QNAP device IDs in this driver.
-
-### Review on the list
-- **v1 (2026-07-03):** At Andrew Lunn's request, the author checked the
-  other `drivers/net/usb` drivers and found aqc111 was the only one with
-  this bug. Andrew Lunn gave his Reviewed-by.
-- **Jakub Kicinski** asked for an indentation fix only.
-- **v2 (2026-10-16):** Simon Horman gave his Reviewed-by. The sashiko
-  bot found no issues. There were no objections or NAKs, and nobody
-  discussed stable either way.
-- **Who hit it:** the author works at UGREEN, which sells adapters, so
-  this was apparently found by a vendor on real hardware. There is no
-  separate user bug report.
-
-### Stable rules checklist
-| Rule | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Trivial return-value
-normalization; two netdev reviewers |
-| Fixes a real bug | PASS | `ip link` reports failure, enslaving to a
-bond fails, the notifier is skipped |
-| Important enough | PASS (medium) | MAC configuration and bonding are
-broken on this hardware; no crash or data loss |
-| Small and contained | PASS | +6/−2 lines in one function of one driver
-|
-| No new features | PASS | Nothing added |
-| Applies to this tree | PASS | Clean apply |
-
-Weighing it up: the benefit is moderate, since it affects users of this
-hardware rather than everyone, but the bug breaks a common operation
-completely. The risk is about as low as it gets. None of the exception
-categories (device IDs, quirks and so on) apply; it qualifies as a plain
-bug fix.
-
-### Verification
-- [Phase 1] Read the subject, tags and body: Reviewed-by Simon Horman,
-  Link to the v2 posting, no Fixes: tag or Reported-by.
-- [Phase 2] Diff: one hunk in `aqc111_set_mac_addr()`, +6/−2 lines. Read
-  `__aqc111_write_cmd()` and `aqc111_write_cmd()` (lines 83–138) and
-  confirmed they pass the `usb_control_msg()` result straight back.
-- [Phase 2] `drivers/usb/core/message.c:147` documents that
-  `usb_control_msg()` returns the number of bytes transferred.
-- [Phase 3] `git blame` on lines 464–475 shows df2d59a2ab6c9; `git
-  describe --contains` puts it in the v5.0 merge window.
-- [Phase 3] Upstream commit is c3a1ddd5e1165 (`git describe --contains`:
-  next-20261026). The only earlier upstream change to the file,
-  069c8f5aebe4d, is already in HEAD.
-- [Phase 4] `b4 dig -a` found v1 (2026-07-03) and v2 (2026-10-16).
-  Pulled all 13 messages with `lei q`: Andrew Lunn's R-b and driver
-  audit, Jakub's indentation nit, Simon's R-b, sashiko clean, patchwork-
-  bot confirms netdev/net.
-- [Phase 5] Callers: `net/core/dev.c:10135`, `rtnetlink.c:3227` and its
-  error exit (netlink ack check at `af_netlink.c:2592`), `dev_api.c:96`,
-  `dev_ioctl.c:561`, `bond_main.c:2077` and `4857`. Each one treats non-
-  zero as failure.
-- [Phase 6] Tree is v7.3.6 (Makefile 7.3.6); the buggy code is present
-  and `git apply --check` returns 0.
-- [Phase 7] PERIPHERAL: one USB Ethernet driver. Device IDs read from
-  lines 1472–1476.
-- [Phase 8] Failure mode: MAC change reported as failed, bond enslave
-  fails, notifier skipped. Severity MEDIUM, functional rather than a
-  crash.
-- UNVERIFIED: how other userspace tools handle a positive netlink ack
-  error. Only the kernel side was traced.
-- UNVERIFIED: any end-user bug reports beyond the author's own.
-
-**YES**
-
- drivers/net/usb/aqc111.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/usb/aqc111.c b/drivers/net/usb/aqc111.c
-index dd53f413c38f6..12a99df77f0d3 100644
---- a/drivers/net/usb/aqc111.c
-+++ b/drivers/net/usb/aqc111.c
-@@ -471,8 +471,12 @@ static int aqc111_set_mac_addr(struct net_device *net, void *p)
- 		return ret;
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index d3bb7ee9c9bf..c2892b33b482 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
+ 	int ret;
+ 	void *tmp;
  
- 	/* Set the MAC address */
--	return aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID, ETH_ALEN,
--				ETH_ALEN, net->dev_addr);
-+	ret = aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID,
-+			       ETH_ALEN, ETH_ALEN, net->dev_addr);
-+	if (ret < 0)
-+		return ret;
+-	tmp = kmalloc(size, GFP_KERNEL);
++	tmp = kzalloc(size, GFP_KERNEL);
+ 	if (!tmp)
+ 		return -ENOMEM;
+ 
+@@ -1421,6 +1421,10 @@ static int generic_ocp_read(struct r8152 *tp, u16 index, u16 size,
+ 	u16 limit = 64;
+ 	int ret = 0;
+ 
++	/* Most callers ignore errors, so do not hand them stack contents */
++	if (data)
++		memset(data, 0, size);
 +
-+	return 0;
- }
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return -ENODEV;
  
- static int aqc111_vlan_rx_kill_vid(struct net_device *net,
--- 
-2.53.0
+
+---
+base-commit: d473c03dba772d3e88a4f522dea2e954adaace0a
+change-id: 20261214-kbug-l2877-120b656d0311
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
