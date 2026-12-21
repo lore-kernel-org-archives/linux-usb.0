@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874120;
-	b=rZOCPu941eBIHvi/762Vpaucf0hmEgRBZhE472Yp8Z4RNz++f0bbMjhvJFX22ywd3LSG
-	 NoMO2xgLtLFQNjQX0lL2g7+vGvszBg9O9IiAEfNl68EAJBsGQXjOI/FmSXQLVR5BBQYua
-	 akQbYqCEPinP3rkFAXuANBq4NT5TeALgE5vwEoqibtyCnm/Kq79q9hmgE7Q0hYKqpcsSY
-	 4xig9cq8kAtVRjhpuQ3u2rrave70wejrsGLJ5E/joUOtphyESR7XtWu3wX8ncw7/C8h6Z
-	 az638lbGYOjgOji+adZo78HbPy/s4pIRTEWwi579RuGF0dZEWkEhARwbq3KQP9016PA==
+	t=1797874135;
+	b=XLe8v2Z9D+fY1P12nJVi46dCPJ8rcxwVFNhVrLa1VhhBXR7bJ0DNXM9aJTvWECi6lVb5
+	 mbHCvvUEsXXIBVUNrthGmGkZuj2Jp2tUmgqxWqp9aMSmaKGyk4UvUhHsjl6XgT5k0G3CN
+	 8C4FtEijnMUwVOFxtaERfJKkSUhQKxMWQdcUhnX5uhSd0l9ISPNfl7KKonxomPf0zxxmd
+	 PD+k90r4jc6Ku7ku1bXMALvXS2+N9TWn7XwCnsjHfEGXLjYYmIouDxLSqEbTjVUjg6bUV
+	 7/8p6x6W6PlN4I1Anxv9iEkR2C4dEYZAjDeUMHhODY5+npEAM8zOt/itlfp49HWR9pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874135;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
-	b=aT/uj4TN1eXV3p7lvs+7g9Xvlu4tnZ7+IvPu57iFWuDdechrjt3i8d2vCYGPSBDJJEqY
-	 cXnZkLY+a8Q+UftJBYaY8ZfaX+GtKShvQ5O/ugqpOR7Z/1razvHwK82JxZrtJTOXWO1nL
-	 1CFrwqXhf5SfFyukvfkGwjWMp7jymax8LGAeQMl82FxAIrnx/0JtFeTVP6gNQPVCqGc7i
-	 vjB+dtbG/H845qcnnP3cOKi/spv6pSYpSe6PXGyDGe+SMkq2P0YS39PBXijDzRN3PsH6r
-	 rkZg5G20FDIOY5drX1qb44HCu/FnV0NhZg68yNJFITu4J8GOR0r0UPe18hTDt/JdbZQ==
+	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
+	b=LGGoC6og2JnNx9HQplcE1KuwrAIA3PGt1eg4lvrI5Dp2fG/RPmSiGULL7NBWc7ZgwYwR
+	 PsoAdISMZuTl/uYUisrYhzoFMfgpuyI/VkJXLgHlK1j3J/5mMhk2CmhL253CqSzB5859O
+	 qaf9pMJfBDBN5iZ9lroZKA97EPZEkcuKBBcJt5acPI6GY/aLniN8R8GxvsSH+OttB6DmN
+	 QombfYSWzwvJ6nksFqnTsWrCn49VpatGTppZ6JHh3FckhhkvTzjLdmzG9sCnJeJfhXK4h
+	 jDpdC0XDFr21XAoeGmR92nzust2Z6JC4zU7ZPc6TCzVdfUKbVlH0gXtL136yQSOaHfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/X4EpkZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2760929F2;
-	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A029606A69C;
+	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B761F000DB;
-	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/X4EpkZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573241F000DB;
+	Mon, 21 Dec 2026 17:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874120;
-	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
+	s=k20260515; t=1797874135;
+	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SA88RnOSAmuuINnmJdK2hGHUtHt7QXsdHz9oJYVD9LMVd349eXJKL0PHIGxIN9s1E
-	 9QHlSSMZI9y8AVVK+lnST9c8arfslbRgWL0rfhQ8PwkMSeQhxJ34MqzAUNrAWpd28A
-	 0SOFPWZKTgqV7cyFkh54MYYvCBaIsL1Nf5I6EJfcwwFYUzA1/C5fmeJOb8jRAGNkg7
-	 or/4S51yqrM8M0DdQZmctJUJcsi4sjA4NCe5q/cpBkdugN039WikiNre4k3KKEfCv9
-	 qSgcfo7pw/vv9ULpfTEJ+jx/+1I6hPnkMopc1y1UNa5Cvrs0H2rOBRxYQeCnhBeF9g
-	 v3av7t6CFEmPA==
+	b=P/X4EpkZHlEGjE19C9E2iYXdSjxI8SJ4bEVuYgvwqu69HsSdeU/TmAZ74VrxpQgR9
+	 0TEcZeNurcUhh62f6qXUmwVY36dcIvF3ftWlqXzuH3T2q7BB4xi6qmsodx6GGSoqYp
+	 JUOFJqBD5qa65JMHPoXn9+pGqQ4fUTQu3RcZ4KNI61JNXZ1yws0NhSvfxRYgN/BhAA
+	 AnvbGIw6j8jwUnAqAMEpSDoIwQc1ZPHeQcoiJKkC0SKiUx+RVzjiiLpTb2GdTOrKKY
+	 egRIAWTIMjw4Aszc/Mks6eEt3qVEtbhOfJvHUVMi7vlQbdDm+POiTvy6lWfEcZx72T
+	 eNniU4CHiJp+Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Divyanshu Jha <divyanshuj2006@gmail.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Sven Peter <sven@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oliver@neukum.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: usb: cdc_ncm: add Apple Silicon MacBook Air (05ac:1903) device ID
-Date: Mon, 21 Dec 2026 11:56:46 -0500
-Message-ID: <20261221171316.1184659-491-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] usb: typec: tipd: Disable mode control for CD321x
+Date: Mon, 21 Dec 2026 11:56:52 -0500
+Message-ID: <20261221171316.1184659-497-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,371 +70,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Divyanshu Jha <divyanshuj2006@gmail.com>
+From: Sven Peter <sven@kernel.org>
 
-[ Upstream commit a8d0451967fc0a34c4b0c21368986a81b4e14862 ]
+[ Upstream commit 052024d03b263b7e649021f3e02098928aea249c ]
 
-The Apple Silicon MacBook Air exposes a CDC-NCM interface (05ac:1903)
-when connected host-to-host over USB-C.
+Apple's CD321X firmware controls which alternate mode is entered and
+cannot be influenced from Linux. Set the no_mode_control capability to
+accurately reflect this to the typec subsystem.
 
-The device tested is an Apple MacBook Air (13-inch, M1, 2020), Model A2337
-(MacBookAir10,1) with an Apple M1 chip. Unlike
-commit a5148bc2fa27 ("net: usb: cdc_ncm: add Apple Mac USB-C direct networking quirk")
-which hypothesized all Apple Silicon Macs share PID 0x1905 ("Mac"), this
-M1 MacBook Air exposes PID 0x1903 with iProduct string "MacBook Air".
-
-Like other Apple CDC-NCM peripherals (0x1902 and 0x1905), Apple's
-firmware omits the CDC status interrupt endpoint. This causes the
-standard cdc_ncm probe to fail with a missing endpoint error:
-
-  cdc_ncm 1-7:1.0: bind() failure
-  cdc_ncm: probe of 1-7:1.0 failed with error -22
-
-Add device ID 05ac:1903 to cdc_devs binding to
-apple_private_interface_info so the driver bypasses the interrupt
-check and initializes host-to-host networking successfully:
-
-  cdc_ncm 1-7:1.0 usb0: register 'cdc_ncm' at usb-...,
-  CDC NCM (Apple Private), ...
-
-Relevant 'lsusb -v' descriptor output:
-
-  Device Descriptor:
-    bcdUSB               2.10
-    idVendor           0x05ac Apple, Inc.
-    idProduct          0x1903 MacBook Air
-    bcdDevice           10.01
-    iManufacturer           1 Apple Inc.
-    iProduct                2 MacBook Air
-    Configuration Descriptor:
-      Interface Descriptor:
-        bInterfaceNumber        0
-        bInterfaceClass         2 Communications
-        bInterfaceSubClass     13 CDC NCM
-        bNumEndpoints           0
-      Interface Descriptor:
-        bInterfaceNumber        1
-        bInterfaceClass        10 CDC Data
-        bNumEndpoints           2
-      Interface Descriptor:
-        bInterfaceNumber        2
-        bInterfaceClass         2 Communications
-        bInterfaceSubClass     13 CDC NCM
-        bNumEndpoints           0
-      Interface Descriptor:
-        bInterfaceNumber        3
-        bInterfaceClass        10 CDC Data
-        bNumEndpoints           2
-
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Signed-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>
-Link: https://patch.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sven Peter <sven@kernel.org>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Link: https://patch.msgid.link/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a8d0451967fc` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). Its CDC-NCM driver has the Apple private-interface
-profile, but the M1 MacBook Air’s `05ac:1903` interfaces fall through to
-a generic profile that requires a status endpoint the device does not
-provide. The six-line patch applies cleanly. The author documented
-successful network-interface registration on the affected hardware.
-[Hardware report and
-patch](https://lists.openwall.net/netdev/2026/10/24/83)
+**Backport `052024d03b263` to the checked-out Linux v7.3.6 tree.** On
+Apple CD321x ports, userspace can write a DisplayPort or Thunderbolt
+`priority` and read the new value back, even though the controller
+firmware chooses the mode independently. The patch removes that
+misleading control. It applies cleanly, the patched driver object
+builds, and a focused before-and-after test confirmed that only CD321x
+loses the `priority` attribute. [Local priority write
+handler](/home/sasha/linux-cve/drivers/usb/typec/class.c:502) ·
+[Firmware behavior described by the
+author](https://lists.openwall.net/linux-kernel/2026/09/06/453)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** Subsystem `usb: typec: tipd`. Action `Disable`. The
+  subject refers to Linux control over the choice of alternate mode on
+  CD321x.
+- **1.2 Record:** `Signed-off-by: Sven Peter <sven@kernel.org>`,
+  `Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>`,
+  `Link: https://patch.msgid.link/20260906-b4-tipd-mode-
+  ctrl-v1-1-71032eaaa452@kernel.org`, `Signed-off-by: Greg Kroah-Hartman
+  <gregkh@linuxfoundation.org>`. These are the complete commit trailers.
+- **1.3 Record:** The author explains that CD321x firmware decides which
+  alternate mode to enter. The driver omits the capability that tells
+  the Type‑C core about that restriction. The message gives no affected
+  version, crash, reproduction procedure, or user report. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/06/453)
+- **1.4 Record:** This is a user-visible correctness fix. The local code
+  supplies the symptom omitted from the subject: sysfs accepts a mode
+  preference the hardware cannot honor.
+
+## Phase 2 — Diff
+
+- **2.1 Record:** One file, `drivers/usb/typec/tipd/core.c`, **3
+  insertions, 0 deletions**. One function changes,
+  `tps6598x_register_port()`. The other two hunks change a private
+  structure and a static device-data initializer.
+- **2.2 Record:** Hunk 1 gives `struct tipd_data` a `no_mode_control`
+  field. Hunk 2 copies it into the previously zero-initialized
+  `typec_cap` during normal port registration. Hunk 3 sets it to `true`
+  in `cd321x_data`. The other static variant initializers retain their
+  zero default.
+- **2.3 Record:** The bug is an inverted capability default. The class
+  computes `port->mode_control = !cap->no_mode_control`. The omitted
+  driver assignment therefore advertises OS control. Setting the flag
+  makes the class hide the port alternate-mode `priority` file.
+  [Capability consumer](/home/sasha/linux-
+  cve/drivers/usb/typec/class.c:2870) · [Attribute
+  visibility](/home/sasha/linux-cve/drivers/usb/typec/class.c:533)
+- **2.4 Record:** Regression risk is low. The patch adds no controller
+  command, locking, allocation, or error path. Its observable
+  compatibility effect is that software enumerating CD321x port modes
+  will no longer find `priority`.
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the zero-initialized registration
+  helper to `8f999ce60ea3d` and CD321x DisplayPort/Thunderbolt
+  registration to `7b1d318506839`, present by v6.18. The user-visible
+  `priority` mismatch dates to the v7.0 development cycle:
+  `dfd7b082c0a22` added the mode-control capability and `027b304ca3f69`
+  exposed alternate-mode priority. Both are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target. I traced the relevant
+  commits through blame and checked their ancestry directly.
+- **3.3 Record:** Recent local changes include `e24e3370356bd`,
+  correcting CD321x Thunderbolt VDOs, and `88c7e458af53f`, initializing
+  a partner descriptor. Neither supplies the missing capability. The
+  candidate is standalone.
+- **3.4 Record:** Sven Peter is listed as an ARM/Apple maintainer. His
+  prior TIPD changes include registering the two CD321x port modes and
+  fixing their Thunderbolt VDOs. Heikki Krogerus, who reviewed this
+  patch, is the listed USB Type‑C class maintainer. [Apple
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:2620) · [Type‑C class
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
+- **3.5 Record:** The required driver match data, shared registration
+  helper, public capability field, and class consumer all exist locally.
+  No prerequisite backport is needed.
+
+## Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. `-a` found one
+  standalone v1 dated September 6, 2026. The retrieved thread contained
+  the submission and Krogerus’s September 7 review. His reply gave
+  `Reviewed-by` without a change request, objection, test report, or
+  stable nomination. [Submission](https://lore.kernel.org/linux-
+  usb/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org/) ·
+  [Review reply](https://lists.openwall.net/linux-
+  kernel/2026/09/07/1667)
+- **4.2 Record:** `b4 dig -w` and the message headers showed Heikki
+  Krogerus and Greg Kroah-Hartman as direct recipients. The Asahi, Linux
+  USB, and Linux kernel lists were copied, along with the author.
+- **4.3 Record:** The `Link:` points to the patch submission. The thread
+  and subject search yielded no separate incident report, measured
+  severity, or affected-user count.
+- **4.4 Record:** The separately posted Apple USB4/Thunderbolt series
+  includes work to publish partner alternate modes. The local CD321x
+  driver already registers the **port** modes that expose `priority`, so
+  that series is unnecessary for this fix. [Separate
+  series](https://lore.landau.one/lkml/20260906-b4-apple-soc-
+  tbt-v2-0-1f80085f93fb@kernel.org/T/) · [Local port-mode
+  registration](/home/sasha/linux-
+  cve/drivers/usb/typec/tipd/core.c:1287)
+- **4.5 Record:** Searches for CD321x mode control or alternate-mode
+  priority found no stable-specific nomination or objection. Direct Lore
+  web access returned HTTP 403. The stable-scoped public-inbox search
+  returned its no-match response. This establishes what the searches
+  found, not an exhaustive mailing-list history.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** `tps6598x_register_port()` is the only modified
+  function. No function is added.
+- **5.2 Record:** During I²C probe, `apple,cd321x` selects
+  `cd321x_data`. Probe calls its `register_port` callback,
+  `cd321x_register_port()`, which calls the modified helper. TPS6598x
+  and TPS66993 use the helper directly. TPS25750 has a separate
+  registration function. [Probe dispatch](/home/sasha/linux-
+  cve/drivers/usb/typec/tipd/core.c:1887) · [Variant callbacks and match
+  table](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:2022)
+- **5.3 Record:** The helper reads `TPS_REG_SYSTEM_CONF`, fills
+  `typec_cap`, and calls `typec_register_port()`. The CD321x wrapper
+  then registers DisplayPort and Thunderbolt alternate modes.
+  Separately, `cd321x_typec_update_mode()` configures the mux from
+  controller-reported status. [Registration helper](/home/sasha/linux-
+  cve/drivers/usb/typec/tipd/core.c:1236) · [Controller-status
+  handling](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:675)
+- **5.4 Record:** Successful port-mode registration exposes `priority`
+  through `typec_altmode_attr_is_visible()`. A valid write reaches
+  `priority_store()` and `typec_mode_set_priority()`, updates the
+  class’s stored priority, and returns the write length. The CD321x
+  mode-handling path does not consume that priority. The patch hides
+  `priority`; the visibility rule for the port’s own `active` file still
+  returns its existing permissions. [Priority update and visibility
+  logic](/home/sasha/linux-cve/drivers/usb/typec/class.c:475)
+- **5.5 Record:** UCSI provides a local precedent. It sets
+  `no_mode_control` when its firmware lacks
+  `UCSI_CAP_ALT_MODE_OVERRIDE`. [UCSI capability
+  assignment](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:1897)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`; the Makefile independently reports 7.3.6. This
+  checkout has the faulty driver default and the class code that exposes
+  `priority`.
+- **6.2 Record:** `git apply --check --verbose` passed. Two hunks moved
+  by line offsets of −2 and +1. The patch also applied to a temporary
+  copy of the driver from `HEAD`, where Kbuild produced `tps6598x.o`. No
+  backport edits were needed.
+- **6.3 Record:** The path-limited history search found no equivalent
+  TIPD fix. Direct inspection and the before-patch visibility test
+  confirmed that this checkout still exposes the attribute.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  affected code is the Apple CD321x variant of the USB Type‑C TIPD
+  controller driver. The device-tree match and Apple board descriptions
+  identify the hardware population. [Driver match](/home/sasha/linux-
+  cve/drivers/usb/typec/tipd/core.c:2101) · [Example Apple
+  board](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/apple/t8112-j415.dts:79)
+- **7.2 Record:** The Type‑C subsystem is active. Its 20 most recent
+  local path-history entries include TIPD, UCSI, TCPM, and Type‑C port-
+  mapper fixes.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users have a CD321x port bound to the TIPD
+  driver, built under `CONFIG_TYPEC_TPS6598X`.
+- **8.2 Record:** The misleading attribute appears on successful
+  registration of the port modes, without a cable event or timing race.
+  Ordinary users can see it. Its default `0644` permissions restrict
+  writes to the owner. [Attribute declaration](/home/sasha/linux-
+  cve/drivers/usb/typec/class.c:522) · [Permission
+  definition](/home/sasha/linux-cve/include/linux/device.h:210)
+- **8.3 Record:** **LOW severity.** Software can report a successful
+  preference change even though firmware retains the choice. The
+  evidence establishes an incorrect control interface. It establishes no
+  crash, data loss, security impact, or failed display connection.
+- **8.4 Record:** **Modest benefit, very low regression risk.** Removing
+  a demonstrably ineffective setting is worthwhile because the change is
+  confined to the affected hardware and uses the class’s existing
+  mechanism.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the observable sysfs
+  mismatch, the driver’s status-driven mode handling, subsystem-
+  maintainer review, clean application, successful compilation, and the
+  visibility test. Limiting factors are the narrow hardware population
+  and low failure severity. Physical CD321x testing and the number of
+  users who encountered the problem remain unverified.
+- **9.2 Record:** The six requested stable criteria are evaluated below.
+  The local rules expressly include hardware quirks among qualifying
+  problems. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The flag matches documented
+firmware behavior. The patched object built, and the focused visibility
+test passed. |
+| Fixes a real user-visible bug | PASS | Sysfs accepts and displays a
+preference CD321x firmware cannot honor. |
+| Important enough for stable | PASS | A hardware-specific correction
+removes a false writable control. Severity is low. |
+| Small and contained | PASS | Three additions in one driver file. |
+| No new feature or API | PASS | Uses an existing Type‑C capability and
+existing visibility logic. |
+| Applies to this checkout | PASS | Clean application to v7.3.6 with
+line offsets only. |
+
+- **9.3 Record:** Hardware-specific capability correction for an
+  existing controller, within the hardware-quirk exception.
+- **9.4 Record:** The demonstrated userspace benefit and narrow, tested
+  effect justify backporting to v7.3.6.
+
+## Verification
+
+| Phase | Checks performed and results |
 |---|---|
-| 1.1 Subject | Subsystem `net: usb: cdc_ncm`. Action `add`. The intent
-is to match the MacBook Air’s USB product ID to the existing Apple
-profile. |
-| 1.2 Tags | `Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>` · `Signed-
-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>` · `Link: https://patch
-.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com` · `Signed-
-off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identified a 13-inch M1 MacBook Air, model A2337
-(`MacBookAir10,1`). Its descriptors show zero endpoints on NCM control
-interfaces **0 and 2**, and two endpoints each on data interfaces **1
-and 3**. The author reported bind failure before the patch and `usb0`
-registration afterward. The test kernel version was unspecified.
-[Original submission](https://lists.openwall.net/netdev/2026/10/24/83) |
-| 1.4 Hidden fix | The subject describes a device-ID addition. The body
-explicitly documents its user-visible purpose: recovering a USB network
-interface that fails to register. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/net/usb/cdc_ncm.c`, **6
-additions, 0 deletions**. Only the `cdc_devs[]` table changes. |
-| 2.2 Before and after | During normal USB probe, the generic NCM match
-selects `cdc_ncm_info`. The two new entries take precedence for
-`05ac:1903` interfaces 0 and 2 and select
-`apple_private_interface_info`. [Local ID table and generic
-fallback](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
-| 2.3 Mechanism | `cdc_ncm_bind_common()` requires bulk IN and OUT for
-both profiles. It requires a status endpoint only when `FLAG_LINK_INTR`
-is set. The generic profile sets that flag. The Apple private profile
-omits it. [Endpoint check](/home/sasha/linux-
-cve/drivers/net/usb/cdc_ncm.c:937) · [Profile
-definitions](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:1918) |
-| 2.4 Quality | The USB match macro checks vendor, product, and
-interface number. Both entries correspond to control interfaces in the
-descriptor dump. The patch reuses the full Apple profile, including its
-existing `FLAG_SEND_ZLP` behavior. Regression exposure is confined to
-those matches. [Match definition](/home/sasha/linux-
-cve/include/linux/usb.h:1077) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The original driver, `900d495a189d` (first released in
-v2.6.38), required a status endpoint. `3ec8d7572a69` (v6.11) introduced
-the conditional check and Apple private profile. `a5148bc2fa27` (v7.1)
-added Mac PID `1905`, and `746fc0787f61` (v7.3) added `1902`. This is a
-missing hardware ID. The first kernel on which someone observed the
-`1903` failure is unknown. |
-| 3.2 Fixes target | No `Fixes:` target. I inspected the body’s
-reference, `a5148bc2fa27`, and verified it is an ancestor of local
-`HEAD`. It added entries specifically for `1905`. |
-| 3.3 File history | The relevant follow-up was the analogous `1902`
-addition. The latest local file change, `8b70445ba6d5`, concerns
-transmit-side netpoll handling. The candidate is a standalone patch. |
-| 3.4 Author | The scoped `drivers/net/usb/` author search found this
-candidate upstream and no earlier commit by Divyanshu Jha in the local
-history. `MAINTAINERS` names Oliver Neukum for USB CDC Ethernet and
-Jakub Kicinski among the networking maintainers. [USB CDC
-maintainership](/home/sasha/linux-cve/MAINTAINERS:28189) · [Networking
-maintainership](/home/sasha/linux-cve/MAINTAINERS:18896) |
-| 3.5 Prerequisites | The conditional endpoint check, Apple profile,
-match macro, and neighboring Mac entries all exist locally. No
-prerequisite patch is needed. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found v1 by patch ID. Nicolai
-Buchwitz requested the exact model, descriptors, probe logs, and a
-correction to the table name in the message. Jakub Kicinski invited
-resubmission to `net` and explicitly identified pure ID additions as
-acceptable for stable. V2 supplied the evidence and retained the same
-six-line change. V2 is the revision linked to the commit. I found no
-technical NAK. [V1 discussion](https://lore.landau.one/lkml/aee715a0295e
-51cf132e8897459ebb19@tipi-net.de/T/) · [V2 thread](https://lore-
-kernel.gnuweeb.org/linux-
-usb/179323440682.1500896.2425926317481165612.git-patchwork-
-notify@kernel.org/T/) |
-| 4.2 Reviewers and recipients | `b4 dig -w` confirmed Oliver Neukum and
-`netdev` were addressed, with Buchwitz, the networking maintainers,
-`linux-usb`, and `linux-kernel` included. Buchwitz supplied the review
-tag. Kicinski participated directly. [Review exchange](https://lore.land
-au.one/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
-| 4.3 Bug report | The submission itself contains the hardware report
-and before-and-after logs. It documents one tested machine. The success
-excerpt establishes registration on interface 0. Independent testing,
-registration on interface 2, and packet transfer were not separately
-demonstrated. [Hardware
-report](https://lists.openwall.net/netdev/2026/10/24/83) |
-| 4.4 Series | V1 and v2 are revisions of one patch. The posted diff and
-the upstream commit contain the same two table entries. [V2 submission
-and changelog](https://lore-kernel.gnuweeb.org/linux-
-usb/179323440682.1500896.2425926317481165612.git-patchwork-
-notify@kernel.org/T/) |
-| 4.5 Stable discussion | Kicinski’s stable-suitability comment is
-verified. Searches of the stable archive did not establish a separate
-nomination or objection. Direct archive access was intermittent, so that
-search is inconclusive. [Maintainer’s reply](https://lore.landau.one/lkm
-l/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions changed | None. The changed object is the static
-`cdc_devs[]` table. |
-| 5.2 Callers and context | `cdc_ncm_driver.id_table` references the
-table. During interface probe, USB core’s `usb_match_id()` returns the
-first matching static entry and passes it to the driver’s `usbnet_probe`
-callback. [USB probe](/home/sasha/linux-
-cve/drivers/usb/core/driver.c:345) · [First-match
-lookup](/home/sasha/linux-cve/drivers/usb/core/driver.c:817) · [Driver
-registration](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2136) |
-| 5.3 Callees | `usbnet_probe()` takes `driver_info` from the matched
-entry and calls its bind callback. Both profiles use `cdc_ncm_bind()`,
-which calls `cdc_ncm_bind_common()`. That function finds the endpoints
-and enforces the profile’s requirements. A bind error exits probe before
-`register_netdev()`. [Bind dispatch](/home/sasha/linux-
-cve/drivers/net/usb/usbnet.c:1822) · [NCM bind](/home/sasha/linux-
-cve/drivers/net/usb/cdc_ncm.c:1067) · [Network
-registration](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1906) |
-| 5.4 Reachability | Connecting the Mac in the reported USB-C networking
-mode reaches the driver through ordinary USB enumeration and interface
-probe. No userspace networking command is needed to reach the failing
-check. [USB interface creation](/home/sasha/linux-
-cve/drivers/usb/core/message.c:2275) · [Observed
-probe](https://lists.openwall.net/netdev/2026/10/24/83) |
-| 5.5 Similar patterns | The local `1902` and `1905` entries select the
-same private profile for interfaces 0 and 2. The iPhone and iPad entries
-also distinguish private from tethering interfaces. [Existing Apple
-matches](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
-the Makefile. The local table lacks `1903`, and the generic profile
-still requires the missing status endpoint. |
-| 6.2 Backport difficulty | **Clean apply.** The local `cdc_ncm.c` and
-the candidate’s upstream parent have the identical Git blob
-`3bd7cb66f3fc`. `git apply --check --index` succeeded on the upstream
-diff. No adjustment is needed. |
-| 6.3 Equivalent fixes | A local USB-network-driver ID search found no
-`0x1903`. The scoped file-history search found no MacBook Air fix. The
-existing Mac matches specify different product IDs. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The change affects
-a hardware-specific match in the USB CDC-NCM network driver. |
-| 7.2 Activity | The latest 20 local `drivers/net/usb/` commits include
-USB-network fixes through November 23, 2026. The most recent CDC-NCM
-change addressed netpoll. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Linux hosts using `CONFIG_USB_NET_CDC_NCM` with a
-Mac presenting `05ac:1903` in the reported USB-C mode. The driver
-depends on `USB_USBNET`. [Local Kconfig](/home/sasha/linux-
-cve/drivers/net/usb/Kconfig:258) |
-| 8.2 Trigger | Ordinary probe of the authorized device with the
-reported endpoint layout. The failure follows from the descriptor and
-selected flags, without a timing window. A user with physical access can
-initiate the connection. |
-| 8.3 Severity | **MEDIUM overall, with complete loss of this networking
-function on the reported device.** The local missing-endpoint path logs
-`bind() failure` and returns `-ENODEV` (`-19`). The author’s log gives
-`-22`. I could verify the bind failure mechanism, but could not
-reconcile that numeric difference with this checkout. [Local error
-return](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:987) · [Reported
-log](https://lists.openwall.net/netdev/2026/10/24/83) |
-| 8.4 Risk–benefit | **High benefit for the affected hardware, very low
-regression risk.** The change enables interface registration using an
-established profile, with the match limited to one vendor/product pair
-and two interface numbers. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the documented probe
-failure and successful registration, the descriptor-to-table match, two
-local Mac precedents, maintainer review, and exact applicability. The
-limits are one documented hardware test, no independent packet-transfer
-result, and the unexplained errno difference. The local code establishes
-the endpoint rejection independently of the reported error number.
-
-**9.2 Record:** The checked-out stable rules explicitly admit device-ID
-additions and hardware quirks. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — both entries match the
-submitted descriptors, and the author documented successful registration
-on the A2337. |
-| 2. Real user-visible bug | **PASS** — bind failure prevents the USB
-network device from appearing. |
-| 3. Important issue | **PASS** — complete loss of the affected USB
-networking function, covered by the hardware exception. |
-| 4. Small and contained | **PASS** — six added lines in one static
-table. |
-| 5. No new feature or API | **PASS** — the entries select an existing
-driver profile. |
-| 6. Applies to the local tree | **PASS** — identical preimage and
-successful index-aware dry run. |
-
-**9.3 Record:** The exception is a **new USB device ID in an existing
-driver**, selecting an existing hardware workaround.
-
-**9.4 Record:** The technical evidence supports taking the upstream
-change verbatim for the checked-out v7.3.6 tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `HEAD`, the version tag, and Makefile. Located the exact
-candidate with path-limited Git searches. Read its full message, author,
-commit metadata, and trailers. |
-| 2 | Inspected the complete diff, file list, numstat, USB match macro,
-profile flags, and endpoint guard. A descriptor-to-table comparison
-verified that the added entries are exactly `05ac:1903` interfaces 0 and
-2 and precede the generic match. |
-| 3 | Blamed the endpoint guard, Apple profile, and adjacent IDs. Read
-the original driver and three Apple commits. Checked release-tag and
-local ancestry with `git merge-base --is-ancestor`. Searched the file
-and author histories and checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Intermittent HTTP 503 responses
-interrupted the first revision lookup. A retry identified v2. Direct
-lore fetches were unavailable, so I verified both revisions, review
-comments, recipients, and the hardware report through archived copies of
-the original mail. Web and `lei` stable-list searches established no
-separate stable-specific discussion. [V1 thread](https://lore.landau.one
-/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) · [V2
-thread](https://lore-kernel.gnuweeb.org/linux-
-usb/179323440682.1500896.2425926317481165612.git-patchwork-
-notify@kernel.org/T/) |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace USB enumeration, ID lookup, bind dispatch, endpoint validation,
-error propagation, and netdev registration. Compared the neighboring
-Apple entries. |
-| 6 | Compared local and upstream-parent blob IDs, searched local driver
-IDs and history for an equivalent fix, and ran `git diff --check` and
-`git apply --check --index`. Both checks passed. The driver file was
-left untouched. |
-| 7 | Checked the USB CDC and networking maintainer entries and read the
-20 most recent local USB-network-driver commits. |
-| 8 | Checked Kconfig, the module build rule, USB probe authorization,
-and local errno definitions. Compared the local failure and registration
-paths with the author’s reported logs. The numeric discrepancy remains
-unverified. |
-| 9 | Checked the six criteria against the local stable rules and the
-evidence above. Verification here was source analysis and a patch-
-application dry run. I did not perform a local kernel build, hardware
-test, or traffic test. |
+| 1 | Matched the subject and supplied blob IDs to `052024d03b263`. Read
+the complete Git message and trailers. |
+| 2 | Inspected `git show --numstat`, all three hunks, each variant
+initializer, and the class flag consumers. Confirmed `+3/−0` and the
+polarity of the flag. |
+| 3 | Ran line-limited blame on the driver and class, inspected the
+originating commits, checked release and `HEAD` ancestry with `git
+merge-base --is-ancestor`, and reviewed path-limited file and author
+histories. These establish the v7.0-era mismatch and local
+prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
+the archived reviewer reply. Cross-checked the separate Apple series and
+searched for reports and stable discussion. Direct web archive access
+failed; `b4` retrieved the original thread. The stable-scoped search
+yielded no match. |
+| 5 | Used local source searches and function reads to trace I²C match
+data, registration, both port modes, sysfs visibility, the priority
+setter, firmware-status handling, and the UCSI precedent. |
+| 6 | Checked the tag, Makefile, local source, and file history. Dry-ran
+the upstream patch, applied it to a temporary `HEAD` copy, and compiled
+the patched x86-64 driver object against the prepared v7.3.6 headers
+with Type‑C and role-switch support enabled for the compile. `nm`
+confirmed both registration functions in the object. The reviewed source
+files remained clean. |
+| 7 | Checked `MAINTAINERS`, the driver Kconfig and Makefile, Apple
+device trees, and the last 20 local Type‑C commits. |
+| 8 | Checked the documented `priority` ABI, the `0644` permission
+definition, and the successful write path. A host-side test using the
+source capability assignments and actual class visibility callback, with
+device objects stubbed, returned `0644` before and hidden after for
+CD321x. TPS6598x, TPS66993, and TPS25750 returned `0644` in both runs. |
+| 9 | Compared those results with the checked-out stable rules and
+confirmed upstream ancestry. No physical CD321x runtime test or
+independently reported incident was verified. |
 
 **YES**
 
- drivers/net/usb/cdc_ncm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/typec/tipd/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
-index 3c6ac561fe863..e92dc7f011ea7 100644
---- a/drivers/net/usb/cdc_ncm.c
-+++ b/drivers/net/usb/cdc_ncm.c
-@@ -2022,6 +2022,12 @@ static const struct usb_device_id cdc_devs[] = {
- 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1902, 2),
- 		.driver_info = (unsigned long)&apple_private_interface_info,
- 	},
-+	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 0),
-+		.driver_info = (unsigned long)&apple_private_interface_info,
-+	},
-+	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 2),
-+		.driver_info = (unsigned long)&apple_private_interface_info,
-+	},
- 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1905, 0),
- 		.driver_info = (unsigned long)&apple_private_interface_info,
- 	},
+diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+index 4835391851778..02539378ffeda 100644
+--- a/drivers/usb/typec/tipd/core.c
++++ b/drivers/usb/typec/tipd/core.c
+@@ -150,6 +150,7 @@ struct tipd_data {
+ 	irq_handler_t irq_handler;
+ 	u64 irq_mask1;
+ 	size_t tps_struct_size;
++	bool no_mode_control;
+ 	void (*remove)(struct tps6598x *tps);
+ 	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
+ 	void (*unregister_port)(struct tps6598x *tps);
+@@ -1249,6 +1250,7 @@ tps6598x_register_port(struct tps6598x *tps, struct fwnode_handle *fwnode)
+ 	typec_cap.driver_data = tps;
+ 	typec_cap.ops = &tps6598x_ops;
+ 	typec_cap.fwnode = fwnode;
++	typec_cap.no_mode_control = tps->data->no_mode_control;
+ 
+ 	switch (TPS_SYSCONF_PORTINFO(conf)) {
+ 	case TPS_PORTINFO_SINK_ACCESSORY:
+@@ -2025,6 +2027,7 @@ static const struct tipd_data cd321x_data = {
+ 		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
+ 		     APPLE_CD_REG_INT_PLUG_EVENT,
+ 	.tps_struct_size = sizeof(struct cd321x),
++	.no_mode_control = true,
+ 	.remove = cd321x_remove,
+ 	.register_port = cd321x_register_port,
+ 	.unregister_port = cd321x_unregister_port,
 -- 
 2.53.0
 
