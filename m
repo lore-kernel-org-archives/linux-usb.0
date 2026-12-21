@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797823352;
-	b=NDlprLBH9k6wMigRbREOV0ARSSFNG78ZFCQ8llOtO7GwERNWMhE+xGSACJsxl36KWW+S
-	 sy7TJV985q5ceMaH+febXJjh0uxwr0W52n8uCo2v3CFa4oZHJIuAu5t3bs1FeCQn9qvE+
-	 r0kxIOWtkRA6uLrCAgeWw2ThlZhr+abyca7j8qhpVhOQZ4G9oLD0q9E/IPqHJe9JGQY7K
-	 gUWBwMs0dbSKCVlLX2Cf02eeqhbCBaltn2k625VhOs6tJzG2iYAJnrSCTNKDHcEkP7C0X
-	 fZTqt/1ST9M4yNBqDaisAKsYtuIJD7wLP04CpYMpSkw+cMipy7Z+Hus++JcwkzTsKTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
-	b=A8pjYcw5lq92XP8FXg9J47eEBhX/p/XUsjN4Vgn1SRg4ZqSACfkXzwV6ybDKztIiL98y
-	 m5WfxMJj8y4eatFkZcn3pAJic3YESR7jwzNFbhETUfhU8MDndRxrYqQKPp+EYwm+5sqTj
-	 GZFIYt9tSj97P7AUnL0jhLjXrVA21ek868xymMJz7gN+LEqKQxhcCHXEZKLuQk7ODVId+
-	 Qi4CF/gbZiVZmXJrPPvqsQPYfCCrbfJyOPpVhiHBeb/+xWkL7E24GIli3cJKmZltJtACo
-	 9wBC5c0rquCLHxTBmZ1ibZBIHQaayX7CXB5RlIj04kSAldjf8R5wjxeQOQfqKVHElWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIlpeaPq;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797823450;
+	b=3bnI06H+CySQqhuRkbBsxFPwxR4QQPT+2lbsXNqhFJiIXAPZ4u/u5/HATRHp9JJgkCro
+	 nrm9qlW474sWmDR++npez3ANhXkyLjin/8tZ6/nlwf7tXeKgyZTXcEboGC+3HCBbJFXrs
+	 00FOXFnSjkE+xZgLYRAuWVk7cSi36KGp14fh7ZfYY8By0bGS7jWnipSwWroKo3N7OQNTU
+	 VcC+zupZTyi2J3miO4xTkQz2tHwmpjYEjHEqxizNOI5qT/8JiJLHiWaxXxhxtt+F0lUSx
+	 PTpsPnfjEAkCKQ507GBYxtotpub6pPfxbUN6Xu5i3SE4aOUVpe2qRnStz6w8xoDyvpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823450;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
+	b=IxY9TQwXI5h7FXcAL6MOwDyUHpEujth3Z+rZ5jmxT4bh6Blm8JSqV94WQ3r6AQws+90n
+	 jWOiVFQdjF7w6DC5w1IKeuKHt0jEaWyJ2qv43q1EkTr2T0Kd1j09MVfjxxTFq3B8184Np
+	 3MC2rjgH9z94HG2bSd3tn+r87bsDbKXMEJAh04sZOf5Yl3FMmnK4jEIiZ6QLr2ky30Jy9
+	 jCIlmNnDhyXS36fV2b7uBkUoWi3l/YX+fee2S7OPoBMQcPwEmsGRDug4TSRS2g3lGf/xa
+	 bob4oygje9r045kArSfv7UbtlKgeEWLaGOEGErkBO5MrVOJXvLcrPY5a4BQHCni0SVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AADRCLNk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.3
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013003.outbound.protection.outlook.com [52.101.72.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85870606A332
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 03:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85870606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE73606A31A;
+	Mon, 21 Dec 2026 03:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIlpeaPq
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1636399b3a.1
-        for <linux-usb@vger.kernel.org>; Sun, 20 Dec 2026 19:22:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797823351; x=1798428151; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
-        b=PIlpeaPqbtU4nx5SApdm/76oMBLRpKqpf4du3f28ogyQIEM418BNC1jGcG1hSmhmsr
-         Q3akzimIPpd2mvO/vD74txDTr52axStbi6qTTcqQuVkTHb3ICNsa/wbqZ+5rUrIBOPX1
-         NXUDoeULA003zlsmPrSNDVFIhWIhl/N+RWIuHQ2rhzv44DIaCIOb5/kVNq6xCW2Vvzi/
-         If4FGMT5mcSRw9jRpWLiiN1wg5pKftG93FSW75wi/ham7/mBH2Fn/qUmUzKe+OY8RAi9
-         9LBtM48/UCGIoyWAkVw7aK9leKWkjL9DxRuLDVhM609+MyLvZ3CmSMInuRaN87ozM1tJ
-         /Z9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797823351; x=1798428151;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=foW9/OhVH1A3w5uB1hwQlyv7KCRPdYS8wBzItGvcrjo=;
-        b=rWlksRBQaui+9MiSpLMJm6iVnLhx6URDsHbzwJcWugvvzFBy7zds1FLnYP3dVGDY83
-         vV/D4uc11AstuTnbv+yghNPUqfvqiWvGL9eszVvopvKKWR/pD/ae5DBcf3LaDTcwoAw3
-         hHDtk25aaZTpCbyY4rRDczD8iBJ/JIaqmDwY0nxOArE+BJAAVhp3wk0KKylDOio6q9SI
-         AwsFoGOi6M925yDdoLDtyU00YFyRyBbMkhy/vvuUqudYRdTKYC83Iy6qMxECvqEQpm6h
-         r8oBYH3CTM9BVsJeYTzIJanS1Karypopm32QgB1FF8zAOp+HQSjiGbiaPO1TN6cBk89z
-         LDHw==
-X-Forwarded-Encrypted: i=1; AL+hErGj6JDkzOgP9gxmWxatHWD0myCqndJyXCBIuMxsZwcnHU96F6GLXbgNrYUhqNOafr43+z7xCqUTYFs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6rBq45y+ZrcPS61pPQ0f4GXIA2VorOMWGZyINkz293mq87RiU
-	yhUC4HlUEQEOf+ZIP3qevxoUsgW1Wpoo6+Maus14jdZKGZ2DNufKorCy
-X-Gm-Gg: AZFdTZcBXu5tJCDCcoZ+YdiC3bu/p5zMvoA65nnZpYqq3C9IhCb9Wa9NzvuB3iWmEbv
-	BXu/FAafmmsHp/I+dA90rrbIWXiAvt/trmiwfmKqhDQavMONbKQOkna7FRDepWisJAhWNVSnBwV
-	8ylFqzZVJ41iDr3HsFRxFxuhCswWOCluEit5y/HIl0JRy8OA9h7U8qvLmnGmFjDbFea2vrBJRIU
-	4PMwxS1QByt6JBXPq6TraFWjxNNnxrtAUgbxeCXBF/uG1soZNrCaKCC5xhnvudFG2m6gvPyBSvC
-	Y0sJoJoVnUTP5WoGgbkWNWSOuhOpCY7Nk6jnLrbR+P//tPnErAu8moipDgGts7zxcIBi2oJulTx
-	a5pp5iwdr4BTMIQ7rGkHm8xPgwo0xvgzHUFmStN/3GaMcXi7cQaM24J2sVz9sfy2L29X9anFtWM
-	XdQGqvVL2XQvCKCrzlGOU0Wg2bK5OG18cSeLGrWTz4NbDj0Xeu5eJWia2ady9q/QTGQv1gC7uD5
-	gH3XI1/NSYosE/jbXPHnhJBWz379pEwqztFHD2jWoRS/D70LsBmUTqRe/FDgXic2uumvYB2CWzd
-	7CwCoHMQ2uf6WGunqDH8mwwE82J1kLAww5QOhq674mIKFOuuUTnAKfxGvCKLNQ8cvuFyxxNKcWc
-	BFUGIHXYKg5AfmPGOZ7P3wQ5WPoI9n91+1GDxt46d11UswHmczsCAlF1hu3FDxAaYWgQk
-X-Received: by 2002:a05:6a00:908b:b0:8e2:70c5:683 with SMTP id d2e1a72fcca58-8f24611c8e6mr4331222b3a.45.1797823350628;
-        Sun, 20 Dec 2026 19:22:30 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm4029494b3a.3.2026.12.20.19.22.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:22:30 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net: usb: usbnet: preserve EVENT_UNPLUG and close disconnect teardown races
-Date: Mon, 21 Dec 2026 11:22:25 +0800
-Message-Id: <20261221032225.43089-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AADRCLNk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oMl8rMH8kSx6YfkTiGuZfUzf7vNbpWRgAfBhuKmMnuLZMKWz6pweU90LpEJCMkqJyclKaGvYsnx69/yKj/n8Q7vm0UMpX2MDausjI56P3TpAKMsihJM9aV8VhvGsUBxqqBRft0aI8fBPGxwk4KE3k4DzDJ/QSdyWjUBL9CJEd6FSMVRAsbjhQ+oWpaU+v78AKmSRe9qPklmYO4ewf2bHzEsc/QhrqKZwPa2cHYjq7tQrEaSu9MlgdtMq6ipMYOqGjNG54EIQ5UHwudP9HFBwQl8q6wqmT2LRl6UuDQd45pCc7pDuTA7s+vuhg3/rMqysz4IoPopqcSMvTFkhruPh2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
+ b=nEmB3uEH0m816k0MiIk27ucv9N4xnA1PqhuFIi0Gp1Y86QD2jWsyrYIeo2+Een7T+Q+7V1+S/I/GvZr9wFIKk3APDQYnatybb53aE30hdcBTySzTKcOmJU5O3AKmZVz4Ccz2mSSReDKFvv1vvmJiwuwIYBk+u6LftCgvrwDErQgBSUDHUth5cOyvUemBI9b/D4u5J3G5CVPF58WQjQgwFhnPxae1CplbrR01osO5o0rSMzoMclXk8jQGYSr5b3GKKjSOYHMaZbUNKgdw/aQyzJ4OeCirnYk2PpoQ3HmvABX+06xATNjgd2vaAvDf/To30bGlyMnAM1nKrcdWyzbjgg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sPEQ8I47FQsDn9ud+IEFUWrxeN6CxKyOlQFti+UXcM0=;
+ b=AADRCLNkrdncV4CjFROE+UFzUewP8YH6G31gOFrn24sUZZZGz6xGqTHw5HCSPqVHRwStRvnHjJUY6u22a5/doxP3NYTKvgvRp+VPNntQkrj5y8TaoP/byEzSPlMZcPOW3OOMJ6Ts5NguKv/Tmjc5CFm6fxKmKZfH7KjTH9qsoDYL7DptFH2HTS//RqV+7E3fwYcQ2uZVKrpmHGUQ/3De77E+h7vx2fEgMQv8dCmdnDdrEnTbB8udODbNyCYqTC3IxKe4IwWR7HQ9hrY1Y6mjCaOcl8+1x99oseh5/a2V8S4fmFNKZ5iO2vMjXiwFCk8U4ZlhE701CbNF+BEd+5oXFw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
+ by DU4PR04MB10458.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 03:24:06 +0000
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
+ 03:24:06 +0000
+Date: Mon, 21 Dec 2026 11:20:45 +0800
+From: Xu Yang <xu.yang_2@oss.nxp.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Peter Chen <peter.chen@oss.qualcomm.com>, 
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "Frank.Li@nxp.com" <Frank.Li@nxp.com>, 
+	"s.hauer@pengutronix.de" <s.hauer@pengutronix.de>, "kernel@pengutronix.de" <kernel@pengutronix.de>, 
+	"festevam@gmail.com" <festevam@gmail.com>, "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"jun.li@nxp.com" <jun.li@nxp.com>, "advaitd@mechasystems.com" <advaitd@mechasystems.com>
+Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
+ xHCI reset
+Message-ID: <nn6jn6vpsrijgi5zymbanbdjfmsnj7npsbwsmb235bj6rcuq6v@7eswvxwussba>
+References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
+ <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
+ <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
+ <aySWMp653s5Pm9Kh@hu-petche-lv.qualcomm.com>
+ <aySaHgoSU8lkr-cz@vbox>
+ <ayS4hLRyk2pFNQ-s@hu-petche-lv.qualcomm.com>
+ <hror6dprmssoxjiqwzri377cxxl4t2ghkvqwyzjzd4ee6wxjen@be2xaztlcvgm>
+ <ayW3viC4hHZVKLi4@vbox>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayW3viC4hHZVKLi4@vbox>
+X-ClientProxiedBy: SI1PR02CA0050.apcprd02.prod.outlook.com
+ (2603:1096:4:1f5::12) To PAXPR04MB9422.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b4::21)
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -101,239 +106,177 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|DU4PR04MB10458:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1a2de25c-a426-47bd-acf0-54142637659a
+request-id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
+X-MS-Office365-Filtering-Correlation-Id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|19092799006|7416014|376014|23010399003|366016|4143699003|11063799006|56012099006|22082099003|18002099003|6133799003|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	S0RXeM6csAkI3IbryQj9ozB7JwcZrpPanM2XKVfuzA2wSLpNTixvvH9w5SpgzOHmZYvba0+GzPJCEHsubCFJM4zcMEKkUbuHLX07zl7Iu0MS+NKvBTLI5S/W1uu28KZWinpxxBsVe92wdsJ7QnO9YW2tGDJMhbeuBkHCH2896fXElJT+eUCZ3HL+zC3auVgfvWJOh8UFlr27eL82dYY/VYrvNKTJ7BFfl6rRaXM0tgdAZ9vdRfiizqSWSSrtCSe/1VNxzEUcc22tGIozhAmICqLTK7vRkRQM32SJA2w1snp05joiogJvAITAW6ikJf0MZG+IRYyQBn+svAtbmqFv09tZOorxtGI7zAjKdWPXtMaL9rfYJu+bUrLj3pnJw5Xbf2lTNafHZKoAEpXGhyvJEz07dd8SxCaUGM68EkhRhNqRauDHOTSbhSRpbkVnmvB32kT1vE1J2OnsKR/+VTH/WNVFUEme2o/CTnmZBJNjujs/bF9g0mscqwfEoUigAPhnrKqPTxkMAIiDEvihJ4RGuOTJ0D+1hhoe2zLib2uw0IYD7AI0vRKf0FJRp4UylAlo+juP6uetykl8Q7ySGucdatZBlkkjD3FlV5gnYhS6rdtZvLCykeWW0k/Ktaz0PxPUqoZ/54cNbJMNlRuZhbTFzrLsLD0bBtUY5/AzmJ6niSI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(7416014)(376014)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(6133799003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?GHKCdIpC4usDubRC2GryCspFoHWJRqM68IWZpYy3K4/bMGRTFNRxUzwETKL8?=
+ =?us-ascii?Q?8VGXs5MKxgrdfykG2Y5Ldh+YgYewsf4Dd41wfN+RKqV5Mt465NAWYT4gxZw2?=
+ =?us-ascii?Q?NF1SSWpsuiYUDYAcj3FEemUKp0A+/Ll3UlkIFuLLVrE1hp5mR7Ds5jEmEbSS?=
+ =?us-ascii?Q?uq7R0X3+Teubn6L0NROCd3ONFYE1Kewl6/hdv7vuQih7c+HtkXzFMrPVIYrP?=
+ =?us-ascii?Q?+01JDaP1FyPoc4nXsHx2U23em+NXkE2T2SG/hCgSfEMGiFpG6FmaSlST08B4?=
+ =?us-ascii?Q?QqSz/6834u9YGH/TYV6wKt7pfxF6fsk8i0f963On4atYw1Iasp4iD70kCQDc?=
+ =?us-ascii?Q?bFtGO9Sg/iKkFZnjOJLv6wt9rLjhKsbyLPZ2YcTmwJU6OKoVUYjFEJ+XlW1f?=
+ =?us-ascii?Q?6eSNwFd/Cal7Llw/CJVDdUXlFvnIzWsWzjqJz69N9Y98Q26TF4PtdqMWTdRL?=
+ =?us-ascii?Q?SaxHhhigZDfKGqczPY1/ph/FTyXqx2097h6QvALBOFUQA5ySu7pJgX6BM0OR?=
+ =?us-ascii?Q?NfelZPmQh912wDFgJqHteXbMclGxSYM0ZIF4Sli5G+ALL1PW79P11fXqjxQ4?=
+ =?us-ascii?Q?zGUPNweWPnN4SMZtRAB5R2i+hml8Mort4o57FBOZkcxn0k+HNhsUZcWomOmm?=
+ =?us-ascii?Q?8NreMO0iGu6Jk6bTcJYnfYqbPSoKb4iS1qAdFWwHWY3mNir9pjI1wGPaYgAC?=
+ =?us-ascii?Q?hPkeyXG0lZF8y0f7jI0jzD7oUOiaQ//zlm1hBNMxdzIjTBwkcpGGnjtOPRyi?=
+ =?us-ascii?Q?1O3bO5rKIQfZ5c9daw4FeXZ75T4IJg4E0tSgk9tMjMIcIZ+/B8zX+Fea6ye9?=
+ =?us-ascii?Q?hzhs9EA1SbPrxE97n07PY+vpQ0MOQQ7DgmIys18hlMyfK78NEEtEzxrWmJ5t?=
+ =?us-ascii?Q?kOdy0sgAPnkSwXroB/DWhLXouExSDMWBmMyn155L0jcVg0kvCPepGZgrrR0j?=
+ =?us-ascii?Q?5/cR4ksFIuwLm69tgfJP0nMJ/CCgXQa1O3+VmTbvrPW/wZxj13XN0EmhiuXr?=
+ =?us-ascii?Q?2Ck9a+DOgfKgutl1DXvC9yhR8/UBQClLSyBtKfngNjJPhqMTfqdYXaqPqoGU?=
+ =?us-ascii?Q?YIS3sFK3Ei3zAz3RVNUZzHAyLDNy4QhPMZ1G8iPOAwlMSLlNVlrDp5YiMSiL?=
+ =?us-ascii?Q?hmRlIHHN2YcReQ2fVvVNLpjfIJ+wxdaJFVkZAHEQqeHoXf0J5kTgWMgooTwc?=
+ =?us-ascii?Q?aEaQpeO8X8r2b009QwYrN1TyzPIZBRqjezXdk3stL7/RLgzgTYgfXGdcl3o4?=
+ =?us-ascii?Q?KX/ttCD/s4xlRoM3e+JsEgFcGdeQ3OUWjHjf8ns8nXkwF8bCvyl1ftzsCB21?=
+ =?us-ascii?Q?yysWoz0UXMOqUFpRy+9fbqunc6ZFrLcHtSHlUM95lLZ/9k2iRsCV7555gpCn?=
+ =?us-ascii?Q?1Gd2NcWo/kftkEQvdlEG1lcffOj58sy5l3JDhWri0rNdHLuInn0kKChfFZBx?=
+ =?us-ascii?Q?A5TYMiDvZhBdC3E5/Dh77ViwiRZ0kSjDDpe/yiUzAwyBts+GaNIhPcnNBvwW?=
+ =?us-ascii?Q?7av/EcXG2nKUrFaN1FQ4qNjVvausTI4LDWaNZkgti+7OL2lDarWej9O/yVTG?=
+ =?us-ascii?Q?C+TLl2FPGNUOMJ3IvOfDAbrNOICSzZACcRS1lT6Wp9bXSPuRwhDH0aYzFiLr?=
+ =?us-ascii?Q?POnZAUb/3jIfRMIQ0+WYTWE1mMoAt68y77eFLrX4VOFcWim44MBwY/DRF1M1?=
+ =?us-ascii?Q?vgfHa5UudKK9K0yMWdelStXsYUqY0c2IA57JjLYsZX7EOAoyVFF9vASxXBjO?=
+ =?us-ascii?Q?1fYlqdTG0aOWkqyJS5Q8IP3lOANIM6upCE6U75D0yipeQTbdzZ90?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9e5d168-c400-4f0d-4a04-08df5f11de9a
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:24:06.4816
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sSgynCXgmnJvY94FGgkWwy5HEl7SmJatWBH7bPqxQ7FQeWvMKCwupi4uBSFuVokF7GKoaKytAxlgdJLeeThC0g2oUKXsYCDiaQdSLVcKCd9nPoG2aQeVdq40RgzivGv7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10458
 
-Commit 04e906839a05 ("usbnet: fix cyclical race on disconnect with work
-queue") introduced EVENT_UNPLUG (usbnet_going_away()) and a two-pass
-work/timer cancellation sequence in usbnet_stop(), but disconnect
-lifetime protection remains incomplete:
+Hi Thinh,
 
-1. usbnet_stop() still assigns dev->flags = 0 right before cancelling
-   work and timers, wiping EVENT_UNPLUG set by usbnet_disconnect() and
-   allowing concurrent callbacks to re-queue kevent or bh_work.
-2. usbnet_start_xmit() does not check usbnet_going_away() under
-   dev->txq.lock, usbnet_open() does not reject new opens once unplug
-   begins, and rx_submit(), rx_complete(), and tx_complete() can still
-   schedule bh_work or arm dev->delay while closing or unplugging.
-3. For FLAG_AVOID_UNLINK_URBS drivers (which skip
-   usbnet_terminate_urbs() in usbnet_stop() and may already be down when
-   unplugged), bulk URBs and completed skbs on dev->done can remain
-   active across disconnect.  If usbnet_stop() cancels bh_work while an
-   skb is already queued on dev->done, subsequent completions will not
-   hit the 0-to-1 qlen transition in defer_bh() to restart bh_work.
-4. usbnet_disconnect() cancels dev->interrupt only after ->unbind(),
-   leaving intr_complete() able to invoke ->status() and resubmit
-   dev->interrupt concurrently with subdriver teardown when the status
-   endpoint stays active entering disconnect, and does not repeat
-   cancel_work_sync(&dev->bh_work) after draining dev->kevent.
+On Fri, Dec 18, 2026 at 11:06:28PM +0000, Thinh Nguyen wrote:
+> On Fri, Dec 18, 2026, Xu Yang wrote:
+> > On Thu, Dec 17, 2026 at 08:37:24PM -0800, Peter Chen wrote:
+> > > On 26-12-18 02:37:57, Thinh Nguyen wrote:
+> > > > > > 
+> > > > > > After restoring PRTCAPDIR to host mode, I observed that the port remained
+> > > > > > in the Disconnected (RxDetect) state instead of transitioning to Polling
+> > > > > > within 2 ms, even though HCRST and RUN_STOP had been set to 1.
+> > > > > 
+> > > > > It is strange that the xHCI register bits HCRST & RUN_STOP are 1 without
+> > > > > software intervention, especially it is from power loss. I dumped the
+> > > > > related registers at qcom platform for power loss situation:
+> > > > > 
+> > > > > [before fsleep] USBCMD=0x00000004 HCRST=0 RUN_STOP=0 USBSTS=0x00000011 HCH=1 CNR=0
+> > > > 
+> > > > The xhci_resume() sets them. The problem is that it does so while the
+> > > > port is still in RxDetect.
+> > > 
+> > > Yang, after you add 2ms delay, when you see the PLS changes to polling?
+> > > Just after 2ms delay before xhci_resume() or after set RUN_STOP=1 at xhci_resume()?
+> > > I had thought before xhci_resume is called, so was I wrong?
+> > 
+> > The PLS transitions from RxDetect to Polling during fsleep(). Then xhci_resume() starts
+> > to run.
+> > 
+> > > 
+> > > > > > If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
+> > > > > > will not exit the suspended state because it expects either a GoToU0 or
+> > > > > > a Warm Reset.
+> > > > > 
+> > > > > I suspect imx8/imx9's controller and phy's power are not really lost,
+> > > > > otherwise the link should be at disconnection state during system suspend.
+> > > > 
+> > > > The device stays powered by vbus and remains in U3 either way. If HCRST
+> > > > lands while the host port is still in RxDetect, no Warm Reset is issued,
+> > > > so the device stays stuck.
+> > > > 
+> > > 
+> > > If both of controller and phy are powered off, who powers rx/tx, how could link
+> > > is at U3?
+> > 
+> > On i.MX8/9 SoCs, the PHY analog circuitry remains powered during system suspend,
+> > while the controller and PHY digital circuitry are powered down. An isolation
+> > module between the controller and PHY preserves certain signal states before they
+> > are powered down.
+> 
+> Can we capture this info in the commit message?
 
-Complete the disconnect teardown protection:
-- Preserve EVENT_UNPLUG atomically via set_mask_bits() in usbnet_stop(),
-  reject new opens and drop TX submissions under dev->txq.lock when
-  going away, bail out of intr_complete() before ->status() and before
-  resubmitting when going away, and gate error retries/throttling on
-  EVENT_DEV_OPEN and !usbnet_going_away().
-- Terminate URBs in usbnet_stop() when unplugging (even for
-  FLAG_AVOID_UNLINK_URBS) and under rtnl_lock() before
-  unregister_netdevice() when disconnecting an already-down interface;
-  in usbnet_terminate_urbs(), queue dev->bh_work if dev->done is
-  non-empty before wait_skb_queue_empty(&dev->done) so queued skbs
-  always drain.
-- Kill dev->interrupt and drain delay, kevent, and bh_work (repeating
-  cancel_work_sync(&dev->bh_work) after each kevent cancellation) before
-  ->unbind() and again before free_netdev().
+OK, sure.
 
-Found by code inspection with AI assistance and verified in QEMU over
-dummy_hcd (KASAN + lockdep + DEBUG_OBJECTS; no physical USB Ethernet
-hardware tested).
+> 
+> <snip>
+> 
+> > > > 
+> > > > We can't know whether a device is attached until Rx detection has run.
+> > > > 
+> > > > I'm fine with keeping this generic. But we should move the delay to
+> > > > dwc3_resume_common() right after PRTCAPDIR is restored to host, since
+> > > > that's where the window starts. Also skip it if there's no usb3 port.
+> > > 
+> > > If the delay is for waiting PHY stable, we may need it after PHY is active,
+> > > after below code at dwc3_resume_common().
+> > > 
+> > > 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
+> > > 		for (i = 0; i < dwc->num_usb2_ports; i++) {
+> > > 			reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
+> > > 			if (dwc->dis_u2_susphy_quirk)
+> > > 				reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
+> > > 
+> > > 			if (dwc->dis_enblslpm_quirk)
+> > > 				reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
+> > > 
+> > > 			dwc3_writel(dwc, DWC3_GUSB2PHYCFG(i), reg);
+> > > 		}
+> > > 
+> > > 		for (i = 0; i < dwc->num_usb2_ports; i++)
+> > > 			phy_pm_runtime_get_sync(dwc->usb2_generic_phy[i]);
+> > > 		for (i = 0; i < dwc->num_usb3_ports; i++)
+> > > 			phy_pm_runtime_get_sync(dwc->usb3_generic_phy[i]);
+> > > 		break;
+> > 
+> > In power lost case, the dwc3_resume_common() won't go to above code.
+> > And dwc3_core_init_for_resume() has already completed necessary PHY setup before
+> > restore PRTCAPDIR to host.
+> > 
+> 
+> By generic, I meant something like this instead of the delay in
+> dwc3_xhci_resume_quirk() (not tested):
 
-Fixes: 04e906839a05 ("usbnet: fix cyclical race on disconnect with work queue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-v2:
-- Kick dev->bh_work in usbnet_terminate_urbs() when dev->done is non-empty
-  before wait_skb_queue_empty(&dev->done), preventing a hang under
-  rtnl_lock() when unplugging (or suspending) a down FLAG_AVOID_UNLINK_URBS
-  device with an orphaned dev->done skb left by usbnet_stop() (reported by
-  Sashiko AI review).
-- Repeat cancel_work_sync(&dev->bh_work) after each
-  cancel_work_sync(&dev->kevent) in usbnet_disconnect() so a kevent
-  running during disconnect cannot leave dev->bh_work pending across
-  ->unbind() or free_netdev() (reported by Sashiko AI review).
-- Refine commit message to focus on the upstream issues and fix; move v2
-  changelog and v1 negative-control notes below the '---' line.
+OK, I will rework a v4 later.
 
-Link: https://lore.kernel.org/netdev/20261218015742.2804569-1-shunsheng1218@gmail.com/
+> 
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index 46d793d20576..18a9529192b3 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -2713,6 +2713,15 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+>  			if (ret)
+>  				return ret;
+>  			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
+> +
+> +			/*
+> +			 * Give the usb3 port some time to leave RxDetect before
+> +			 * the xhci driver issues HCRST so a connected device in
+> +			 * U3 can receive a warm reset.
+> +			 */
+> +			if (dwc->num_usb3_ports)
+> +				fsleep(2000);
+> +
+>  			break;
+>  		}
+>  		/* Restore GUSB2PHYCFG bits that were modified in suspend */
 
-Tested in QEMU over dummy_hcd with KASAN, lockdep, DEBUG_OBJECTS, and
-kprobes on usb_submit_urb() and free_netdev():
-- v1 negative controls reproduced both the rtnl_lock() hang on a down
-  FLAG_AVOID_UNLINK_URBS device with an orphaned dev->done skb and a KASAN
-  slab-use-after-free when kevent re-queues dev->bh_work during disconnect;
-- v2 passed both targeted regressions, multi-threaded TX + unplug, TX
-  error injection, reopen cycles, FLAG_AVOID_UNLINK_URBS down-state
-  unplug, synthetic status/work/ep0-shutdown unbind tests under both
-  soft_unbind=0 and soft_unbind=1, and runtime PM autosuspend/auto-resume
-  (UP TX-triggered resume, DOWN with an orphaned dev->done skb, and unplug
-  while autosuspended); no physical USB Ethernet or Sierra hardware tested.
-
- drivers/net/usb/usbnet.c | 52 ++++++++++++++++++++++++++++++++++------
- 1 file changed, 45 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 5f39e54cca87a..e6d9a1cbd6b24 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -20,7 +20,9 @@
- #include <linux/module.h>
- #include <linux/hex.h>
- #include <linux/init.h>
-+#include <linux/bitops.h>
- #include <linux/netdevice.h>
-+#include <linux/rtnetlink.h>
- #include <linux/etherdevice.h>
- #include <linux/ctype.h>
- #include <linux/ethtool.h>
-@@ -193,6 +195,9 @@ static void intr_complete(struct urb *urb)
- 	struct usbnet	*dev = urb->context;
- 	int		status = urb->status;
- 
-+	if (usbnet_going_away(dev))
-+		return;
-+
- 	switch (status) {
- 	/* success */
- 	case 0:
-@@ -214,6 +219,9 @@ static void intr_complete(struct urb *urb)
- 		break;
- 	}
- 
-+	if (usbnet_going_away(dev))
-+		return;
-+
- 	status = usb_submit_urb(urb, GFP_ATOMIC);
- 	if (status != 0)
- 		netif_err(dev, timer, dev->net,
-@@ -553,7 +561,9 @@ static int rx_submit(struct usbnet *dev, struct urb *urb, gfp_t flags)
- 		default:
- 			netif_dbg(dev, rx_err, dev->net,
- 				  "rx submit, %d\n", retval);
--			queue_work(system_bh_wq, &dev->bh_work);
-+			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+			    !usbnet_going_away(dev))
-+				queue_work(system_bh_wq, &dev->bh_work);
- 			break;
- 		case 0:
- 			__usbnet_queue_skb(&dev->rxq, skb, rx_start);
-@@ -643,7 +653,9 @@ static void rx_complete(struct urb *urb)
- 	case -ETIME:
- 	case -EILSEQ:
- 		dev->net->stats.rx_errors++;
--		if (!timer_pending(&dev->delay)) {
-+		if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+		    !usbnet_going_away(dev) &&
-+		    !timer_pending(&dev->delay)) {
- 			mod_timer(&dev->delay, jiffies + THROTTLE_JIFFIES);
- 			netif_dbg(dev, link, dev->net,
- 				  "rx throttle %d\n", urb_status);
-@@ -827,6 +839,8 @@ static void usbnet_terminate_urbs(struct usbnet *dev)
- 	/* maybe wait for deletions to finish. */
- 	wait_skb_queue_empty(&dev->rxq);
- 	wait_skb_queue_empty(&dev->txq);
-+	if (!skb_queue_empty_lockless(&dev->done))
-+		queue_work(system_bh_wq, &dev->bh_work);
- 	wait_skb_queue_empty(&dev->done);
- 	netif_dbg(dev, ifdown, dev->net,
- 		  "waited for %d urb completions\n", temp);
-@@ -862,7 +876,7 @@ int usbnet_stop(struct net_device *net)
- 				   info->description);
- 	}
- 
--	if (!(info->flags & FLAG_AVOID_UNLINK_URBS))
-+	if (!(info->flags & FLAG_AVOID_UNLINK_URBS) || usbnet_going_away(dev))
- 		usbnet_terminate_urbs(dev);
- 
- 	usbnet_status_stop(dev);
-@@ -872,7 +886,7 @@ int usbnet_stop(struct net_device *net)
- 	mpn = !test_and_clear_bit(EVENT_NO_RUNTIME_PM, &dev->flags);
- 
- 	/* deferred work (timer, softirq, task) must also stop */
--	dev->flags = 0;
-+	set_mask_bits(&dev->flags, ~BIT(EVENT_UNPLUG), 0);
- 	timer_delete_sync(&dev->delay);
- 	cancel_work_sync(&dev->bh_work);
- 	cancel_work_sync(&dev->kevent);
-@@ -911,6 +925,9 @@ int usbnet_open(struct net_device *net)
- 	int			retval;
- 	const struct driver_info *info = dev->driver_info;
- 
-+	if (usbnet_going_away(dev))
-+		return -ENODEV;
-+
- 	if ((retval = usb_autopm_get_interface(dev->intf)) < 0) {
- 		netif_info(dev, ifup, dev->net,
- 			   "resumption fail (%d) usbnet usb-%s-%s, %s\n",
-@@ -1343,7 +1360,9 @@ static void tx_complete(struct urb *urb)
- 		case -ETIME:
- 		case -EILSEQ:
- 			usb_mark_last_busy(dev->udev);
--			if (!timer_pending(&dev->delay)) {
-+			if (test_bit(EVENT_DEV_OPEN, &dev->flags) &&
-+			    !usbnet_going_away(dev) &&
-+			    !timer_pending(&dev->delay)) {
- 				mod_timer(&dev->delay,
- 					  jiffies + THROTTLE_JIFFIES);
- 				netif_dbg(dev, link, dev->net,
-@@ -1493,6 +1512,10 @@ netdev_tx_t usbnet_start_xmit(struct sk_buff *skb, struct net_device *net)
- 	}
- 
- 	spin_lock_irqsave(&dev->txq.lock, flags);
-+	if (usbnet_going_away(dev)) {
-+		spin_unlock_irqrestore(&dev->txq.lock, flags);
-+		goto drop;
-+	}
- 	retval = usb_autopm_get_interface_async(dev->intf);
- 	if (retval < 0) {
- 		spin_unlock_irqrestore(&dev->txq.lock, flags);
-@@ -1696,9 +1719,20 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		   dev->driver_info->description);
- 
- 	net = dev->net;
--	unregister_netdev(net);
- 
-+	rtnl_lock();
-+	netif_device_detach(net);
-+	if (!netif_running(net))
-+		usbnet_terminate_urbs(dev);
-+	unregister_netdevice(net);
-+	rtnl_unlock();
-+
-+	usb_kill_urb(dev->interrupt);
-+
-+	timer_delete_sync(&dev->delay);
-+	cancel_work_sync(&dev->bh_work);
- 	cancel_work_sync(&dev->kevent);
-+	cancel_work_sync(&dev->bh_work);
- 
- 	while ((urb = usb_get_from_anchor(&dev->deferred))) {
- 		dev_kfree_skb(urb->context);
-@@ -1706,10 +1740,14 @@ void usbnet_disconnect(struct usb_interface *intf)
- 		usb_free_urb(urb);
- 	}
- 
-+	usbnet_purge_paused_rxq(dev);
-+
- 	if (dev->driver_info->unbind)
- 		dev->driver_info->unbind(dev, intf);
- 
--	usb_kill_urb(dev->interrupt);
-+	cancel_work_sync(&dev->kevent);
-+	cancel_work_sync(&dev->bh_work);
-+
- 	usb_free_urb(dev->interrupt);
- 	kfree(dev->padding_pkt);
- 
--- 
-2.34.1
-
+Thanks,
+Xu Yang
