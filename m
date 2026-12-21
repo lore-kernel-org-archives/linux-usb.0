@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861519;
-	b=x0Y6gDjrUuc03oKfqrANjPKEGhxPrbXr3Y5NG2a3V6EQ8oF/25gW3pqSBn7UlCoAJ0RI
-	 GZ9l0oUg3mVbPCbJvEvZZH2pg68ssXmS/OR3OeDZcJOQ563DuzqK6uF11wyhraecomcJb
-	 sDJsDl0Qa7dKXsVooW/Gb5NOB8WGTwVyrPj9GXTcBodZUVorj1NMXaYudrhLo3wxtoTGP
-	 IZF9nvwYsTIPXpkHiNmrj+c99n6ztK9+XMMEKUJ1u5ZfTuBz9/Nnp0e8ywG6iP6gsMz3b
-	 yyMFTrCenJ0vq9ZeLTBhmAWToRDOLThZufA9LPDpohcQ/NngeAO6XBnJQNhJUetgiug==
+	t=1797862028;
+	b=OVFIKV0PBchGwfX2W7P+h0JHJ+mPBAZhJFlf4NZyeXLfSJZ9Cvky8uMvh2XlBJk6mtUr
+	 1r/CIw1udQusP23gE7D1SVQMjYvDqGNa3rJ9AtikDZEhXsTw49kBDFGPwhQJy33E0ywf4
+	 rMuHh3N2HDVKkfLOPNpiHL+1L83p33mmVo1NHT70qJBMr2hMeHAZG016ouIdWYoWYfCO7
+	 kub4mJlTNl1lTv/jaVIftFlLK6XefzLWHiEe37hZPH1FdXXNiaWWWvK6hQ9QholOxNtb4
+	 mrlt3CDJUGEA9dNfpuov5D8TLtUhaQ1y4Arp4LE6eLGnJcqG2+evyvyhB+tT61N6uKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861519;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CEOX0YGIzfw4/LT6adw9Mr5n58QxWi+j0iLVLIYQW14=;
-	b=eKD67ZH4D5vMDUFLKQkDe3pr/4cyYN/mbk765UjHeYP9O0yZylgQIyKK2pG4ouBefgeS
-	 k96nDLvmqzYl0IUiIjPPd+bMUkcelhrIVdCShvg3UfDtFvOwO4Y3sgqt2xJBXdechO8R/
-	 aIduPDp9i14CrS+g7vevdfmmFGJRAun/E4kcdETk09oEoWu/CYvkoAOzg7pLEDOFz9oJ2
-	 R8fWW5E1/rd2ESY8/bxIvkbgSzaaTMvT7YT58BFAf3Fl3NeS5DMlwVJcyH2Urztk8BDHO
-	 F9qrA0suh/EMDaMOvd9L5sx51t9wIJr6rqjDms7mJGD8J42jT76qmYinzFwHSUp/38A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862028;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
+	b=HtQpttMaLS39JudmEsc2mheOBTrm+JVv1UOXzeOykRzMGLSQmmXbhLq/wbPwpztPbeg6
+	 VAW1kEVhMFvRRlRj44/R2W7xmhtdZdKUsZMMPVaSLKQUJaL195lkYIJ1ZSD8rPRojliZc
+	 2mGnzU4Eufo9g53mTMZLzBnT108ENVgHX2wLIkE5sSXTap+gfV0xw2Dfiglvh/4a6A7Gr
+	 Wdt/nIuP1YUNrzNKh3+2At/5UR3i8wQdJrR+Hkxvu3n2aYTWio/FgCbibDoo57+0+sL4O
+	 pOTANcr5a2/cXi5bes17It9E4s8i50Ya2/S9Ug4hxRegk3WtgEBmgtPspMO/5bOfsRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=VsbYLD0q;
-	arc=none smtp.remote-ip=93.77.172.65
-Received: from forward101e.mail.yandex.net (forward101e.mail.yandex.net [93.77.172.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B575606A685;
-	Mon, 21 Dec 2026 13:58:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B575606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A3606A33B;
+	Mon, 21 Dec 2026 14:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525A3606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=VsbYLD0q
-Received: from mail-nwsmtp-smtp-production-main-85 (unknown)
-	by forward101e.mail.yandex.net (postfix) with ESMTPS id F286510116B;
-	Mon, 21 Dec 2026 16:58:26 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-85 with ESMTPSA id KweUFEmeTiE0-cWJ32wZ4;
-	Mon, 21 Dec 2026 16:58:25 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797861505; bh=CEOX0YGIzfw4/LT6adw9Mr5n58QxWi+j0iLVLIYQW14=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=VsbYLD0qy7AdX5NcdiDhXTKfaYJFtD/P+IgoQhiYN5wttqjA5w/fcVN9nnJi8w+eh
-	 AseQgwqRBb+8BXcU1GBhl66rE9e6mt29t0BAxuUlvsPdutpWJsgr2XfCOPxKYWc1V8
-	 aTUNfgRWN1E38rY2d0faa9+4293ceLOKZoIzIlCI=
-Authentication-Results: mail-nwsmtp-smtp-production-main-85; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: David Heidelberg <david@ixit.cz>
-Cc: Jinning Zhang <25031212117@stu.xidian.edu.cn>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Haoli Zhang <26031212468@stu.xidian.edu.cn>,
-	oe-linux-nfc@lists.linux.dev,
-	lvc-project@linuxtesting.org,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Dmitry Antipov <dmantipov@yandex.ru>,
-	syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
-Subject: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in nfcmrvl_usb_nci_send()
-Date: Mon, 21 Dec 2026 16:57:56 +0300
-Message-ID: <20261221135756.427301-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797862028; x=1829398028;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
+  b=CeolKGESN4vhe/8lDolOsfJmHEZz8ELB/e/fipikIjJu8HsWsTM/iYC7
+   tr0Tk2Jg8Zyikgj6pIuyHipYJys/z1IdKHkS6DjTHfCpHo5svtcGfTp8x
+   2OVRr/G8Hoggu3M+ogr28suMYbjex/UGXCN0isd0XlceGPGOuIkC3VW9u
+   3muhQ6inqfg/PlePl1o93uhdTDMLlQFxHvxkPonw7jyL9k1n/bsK/fVQu
+   fwAeAKpTh14gGi58mL7DnaD3WRWYRukR3armM1VzyOSkRcy9mD6FhZVJm
+   M9rXYRpI+iDCuLn5k9DwWpOc7OqzUiM6Lcl5aeglZ8qOeymuoNmFbXvzh
+   A==;
+X-CSE-ConnectionGUID: djAph9iFQJWghI3naleobw==
+X-CSE-MsgGUID: JbUDEqZESOCxpSJhwqeoNw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6883877"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6883877"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:07:07 -0800
+X-CSE-ConnectionGUID: vT58NTsCQ9+3TfUOKPlkUA==
+X-CSE-MsgGUID: BbZwhPrhQrCZm2QV0C3llQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19009714"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 21 Dec 2026 06:07:06 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id B4CB399; Mon, 21 Dec 2026 15:07:04 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:07:04 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: matti.paksula@gmail.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return
+ value to buffer size
+Message-ID: <aykyiKewe5EaTpsn@black.igk.intel.com>
+References: <20261206100349.15-1-matti.paksula@gmail.com>
+ <ax_IN3a8rwffYnWP@black.igk.intel.com>
+ <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -70,121 +83,54 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
 
-In nfcmrvl_usb_nci_send(), an absence of bulk endpoint or urb
-allocation/submission failure means that nfcmrvl_tx_complete()
-completion handler is never called and so context skb is never
-freed. Fix this leak by using kfree_skb() on error, and adjust
-nfcmrvl_tx_complete() to use the convenient consume_skb() to
-denote successful completion as well. To simplify the whole
-thing, drop nfcmrvl_inc_tx() and embed critical section in
-nfcmrvl_usb_nci_send() itself, thus making sure that in-flight
-counter is incremented only if usb_submit_urb() has succeeded.
+On Thu, Dec 17, 2026 at 09:36:27AM -0800, matti.paksula@gmail.com wrote:
+> From: Matti Paksula <matti.paksula@gmail.com>
+> 
+> On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
+> UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
+> 16-byte buffer. Because ->read_message_in() only reads size bytes,
+> ucsi_run_command() ends up returning a length larger than the data
+> actually read into the caller's buffer.
+> 
+> ucsi_get_pdos() then counts six PDOs from the first request. If the
+> second request returns two more, con->num_pdos becomes 8 on the 7-entry
+> con->src_pdos array and the power supply driver reads past the end:
+> 
+>   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
+>   index 7 is out of range for type 'u32 [7]'
+> 
+> ucsi_register_altmodes() trusts the return value the same way over its
+> 2-entry alt array.
+> 
+> Limit the length returned by ucsi_run_command() to size when a buffer
+> was passed, and log a debug message when the CCI length is larger. Use
+> dev_dbg() rather than a warning because a longer reply is not always a
+> firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
+> ucsi_read_error() intentionally reads only the first 2.
+> 
+> Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
+> of just the first 4")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+> ---
+> Changes in v2:
+> Use dev_dbg() in ucsi_run_command() when a reply is larger than the
+> buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
+> 2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
+> in the subject, and rewrite the commit message more plainly without the
+> incorrect EPR > 7 claim.
+> 
+>  drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
 
-Reported-by: syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
----
-v2: drop nfcmrvl_inc_tx() and handle all errors in nfcmrvl_usb_nci_send()
----
- drivers/nfc/nfcmrvl/usb.c | 44 ++++++++++++++++++---------------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+This does not apply on top of Greg's usb-next. Please rebase and
+resend.
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c9a6b59606cf..383b6d1385d0 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -39,20 +39,6 @@ struct nfcmrvl_usb_drv_data {
- 	struct nfcmrvl_private *priv;
- };
- 
--static int nfcmrvl_inc_tx(struct nfcmrvl_usb_drv_data *drv_data)
--{
--	unsigned long flags;
--	int rv;
--
--	spin_lock_irqsave(&drv_data->txlock, flags);
--	rv = test_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags);
--	if (!rv)
--		drv_data->tx_in_flight++;
--	spin_unlock_irqrestore(&drv_data->txlock, flags);
--
--	return rv;
--}
--
- static void nfcmrvl_bulk_complete(struct urb *urb)
- {
- 	struct nfcmrvl_usb_drv_data *drv_data = urb->context;
-@@ -159,7 +145,7 @@ static void nfcmrvl_tx_complete(struct urb *urb)
- 	spin_unlock_irqrestore(&drv_data->txlock, flags);
- 
- 	kfree(urb->setup_packet);
--	kfree_skb(skb);
-+	consume_skb(skb);
- }
- 
- static int nfcmrvl_usb_nci_open(struct nfcmrvl_private *priv)
-@@ -220,16 +206,21 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 				struct sk_buff *skb)
- {
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
--	struct urb *urb;
-+	struct urb *urb = NULL;
-+	unsigned long flags;
- 	unsigned int pipe;
--	int err;
-+	int err = 0;
- 
--	if (!drv_data->bulk_tx_ep)
--		return -ENODEV;
-+	if (!drv_data->bulk_tx_ep) {
-+		err = -ENODEV;
-+		goto done;
-+	}
- 
- 	urb = usb_alloc_urb(0, GFP_ATOMIC);
--	if (!urb)
--		return -ENOMEM;
-+	if (!urb) {
-+		err = -ENOMEM;
-+		goto done;
-+	}
- 
- 	pipe = usb_sndbulkpipe(drv_data->udev,
- 				drv_data->bulk_tx_ep->bEndpointAddress);
-@@ -237,11 +228,12 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 	usb_fill_bulk_urb(urb, drv_data->udev, pipe, skb->data, skb->len,
- 			  nfcmrvl_tx_complete, skb);
- 
--	err = nfcmrvl_inc_tx(drv_data);
--	if (err) {
-+	spin_lock_irqsave(&drv_data->txlock, flags);
-+
-+	if (test_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags)) {
- 		usb_anchor_urb(urb, &drv_data->deferred);
- 		schedule_work(&drv_data->waker);
--		err = 0;
-+		spin_unlock_irqrestore(&drv_data->txlock, flags);
- 		goto done;
- 	}
- 
-@@ -255,10 +247,14 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 		kfree(urb->setup_packet);
- 		usb_unanchor_urb(urb);
- 	} else {
-+		drv_data->tx_in_flight++;
- 		usb_mark_last_busy(drv_data->udev);
- 	}
- 
-+	spin_unlock_irqrestore(&drv_data->txlock, flags);
- done:
-+	if (err)
-+		kfree_skb(skb);
- 	usb_free_urb(urb);
- 	return err;
- }
+Thanks,
+
 -- 
-2.56.1
-
+heikki
