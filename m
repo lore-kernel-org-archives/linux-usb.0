@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879510;
-	b=c73VevgxkX32w2djBZuk2QLfEOyzXjLR1t1DM532eeDmwzdbq/G4X/8JpuAXMmCUWijI
-	 bZZy/a3UAy8EyIDrmDobF2An2RvpA7ZQXFhm92cD37oYktaFLcVjLmBlVK2z3hKktPMDD
-	 4XHCvTIb2rDTpLG3Xx+oU0fZbZUXaHX4GxIVhX08uknp9oKSYqs+mWha8vusWLeyDatir
-	 iQK6+qIe2FUVl8a1eSW4y1HHOkHRQ9bDUvGcpXwGVByJxSJV9C39LIYHzwY3ijmR+Pukr
-	 TOX2qsHJmNHGXqMf3i9B4D+RNEX9Y4JCWAWLI+7k62Pz365ghuV0T8ZGbhjt1hJZ6SA==
+	t=1797879644;
+	b=b9oEwCVuuNGX8J615PUeywyznkrK6HF4ylg+YchqSrRK10sQMb/JQIGV3bYJPRgD0v9a
+	 gzLvTBfsq4oXb6ILhj3KRDWH4oZsuB9JPE6lmnfnsvxwiXuTPrE+Lf4TM7nDIBfbv8pD3
+	 JvHPH6++4GPJ4wUVv91ScC9QiGNtEJCgBNDZLBPkMMm/IfFcIhzyqWmwajwQ6FvTpbx/w
+	 g0iWyGjKgIOD15UMz1dD4oq2635P7FGoZaq+NL9Tv98+z2bdCooQktZANOI9/b4KhYMrn
+	 /VYmWgOhdlxACIjw+3IBbGfsxUJeTNLyB0vuh/fHYCHHsEFYBkCNyhH0ZE3S5k2Sdgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879644;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SgJLvIULNwlSu34l9pJZCmfCyzn+PoWMzMXJax1qoZ0=;
-	b=R+qUzFj95A+UAapOhgzWW/Q+wIi/IRg1HF4UbGdoVNmzpw80TCsyX3DzV4loeYZHZAgM
-	 /Of5HNLDK8d52wgKtidJHOpAZziPRcJEzC//xos3ocgOkuhECvZ5AUc9NhfnjA79jKGB+
-	 3ZKCxm13rdRf63BR/ay4+MYVdWIWdYEy47jFlzEcP03BUhRKJAvh4AQwy2Zk0xZHyMid2
-	 CN6Xp5+ByaZMr8TtGz37Yq6Mc7NShnzqAjNkzscnWapI5Z78fuBCXnck/FNSfte0YABI+
-	 zMW4jqKtn0jGOIGDHzt/HXu2EuHXeL3ZAZIofYDM1MeYu9yUt0gX+VNu0opRUkGoJkA==
+	bh=kG2e2ZJzKweAJ6dlpB/GXfXn9Dvs0RSeDWzZht/lDjg=;
+	b=oiHXIgxt2yVtMhkspKafOn6wuOgzPP4RYm25FL0sVc6nwcoZhcg7du9TqiuT4ZcgjZeX
+	 e8QsEf5uQXd7DBJNTdMiQpRwR7vsJ8HIlU26+7aG5ni0/zVCkz3zIZjNvAXeSlsEoFsps
+	 O6BsVMRuxakZh6tcJAG+Vaai/buNcH+3a9g7o9amBcmcLfzz7d4XxpNqV09LEAh7hOnDv
+	 9IYV7RAOsU8ghgS1s306RcPsfxC2FsErM6RbYQqu3CeyrOqvdMbfj0yUNFFCkOnSwATfB
+	 h+6SHcBCbNJ2N0RR4u6lNA8xfnJ4YmInUTXg12bVlhI1+BIq1u6R3QRf5oi+aBIptWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLeQm0NR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZPxgmLw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A963606AF0B
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 18:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DC5606AB1D
+	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 19:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLeQm0NR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 106591F000D9;
-	Mon, 21 Dec 2026 18:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZPxgmLw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80A631F000DE;
+	Mon, 21 Dec 2026 19:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879510;
-	bh=SgJLvIULNwlSu34l9pJZCmfCyzn+PoWMzMXJax1qoZ0=;
+	s=k20260515; t=1797879643;
+	bh=kG2e2ZJzKweAJ6dlpB/GXfXn9Dvs0RSeDWzZht/lDjg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WLeQm0NR5DBBsQ1y/387JyoctMyd2dEYVxfWegTgVdT+5+Usm91Wy1IHp4dZVljEa
-	 CqGpseFbTjvvhwXN1jRkZASfeM+4oFSb4Ru5yu30gFtuanFWYOsN+1gwoRlOB0APP5
-	 nyXzoYXgcMDD5X+3tCO6zhpDfTrp7YiWNK71Ed99vIRFExXSAa3wakgBIUBbO3DS7f
-	 0BMeYesLY/7bTs9xfvi8F0U3Sq2vVPF9zrv2knLanH6bT4f6u5JEzIKoErDOmFVogI
-	 M59+YTuO65IiBKptzkfbVI/ZrSOTvqC6Ne3U1iGkH/act+35RoiWkt19njGbvfknQz
-	 4+m9nC16XWxiA==
-Message-ID: <sashiko-outbox-282636@kernel.org>
+	b=bZPxgmLwhXiJxW6GLnMHng5THz/XR2F7J8BwRjypd4ZGtZmXfMNiOPFBl0lcDWIpD
+	 GzDG+BPrP5Lg/fm3lF3azNDB5oiAvFVVx1TOaXQofhCPwHcFKKmQKLSrP4NvZd1XHB
+	 vTTz8piBZTwbzk7wTFd4SgDVfO4s2zWj4RjbIgDmF2rVWIIMwo4UiWOoNrjt2wDIBY
+	 ozBoa1lvYCmCIVFiZrxrOfF4E5/pHgjHizZJ5q3AR+3DVSZifFOQBLSfIN5B6kyHmm
+	 DadHSXEx7VzAU3NVRNmP4Sr1Zu8HTrwR+YabIy2loujvM8IVo1t9kOeE+0fbxoVQkW
+	 aZWTHXhxOvDzw==
+Message-ID: <sashiko-outbox-282658@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: support
- TYPEC_DP_STATE_F
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Stop waiting on a path
+ pending bit that never clears
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-668-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-674-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-668-sashal@kernel.org>
+ <20261221171316.1184659-674-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
@@ -61,28 +61,33 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:58:29 +0000
+Date: Mon, 21 Dec 2026 19:00:43 +0000
 
-> From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+> From: Fan Ye <fy15309206903@gmail.com>
 >=20
-> [ Upstream commit 42411ff1a7bbd1da609cdc18c0f2c43cd39d2b31 ]
+> [ Upstream commit ae35035da9dace0557ae61f4d4b8e7b720735954 ]
 >=20
-> Several docks, including the Lenovo 40B0 and SSK SC220, still send the
-> legacy TYPEC_DP_STATE_F mode request (deprecated since DisplayPort Alt
-> Mode spec version 1.0b).
+> __tb_path_deactivate_hop() waits up to 500 ms for a hop's pending bit to
+> read back clear. On an ASMedia ASM4242 host router the host interface
+> adapter latches it once enough frames have gone through the DMA ring and
+> never clears it again: the teardown finds it already set, seconds after
+> the last frame and with the path still up. USB4 v2 table 8-23 has the
+> field read only and zero unless packets belonging to the path are waiting
+> to be dequeued, so the wait is right and this adapter is not.
 >=20
-> Group it with TYPEC_DP_STATE_D.
+> Make the wait a per-adapter length and quirk those routers to zero, which
+> leaves the loop reading the bit exactly once. A hop that does drain still
+> says so on that read, and one that does not answers -ETIMEDOUT without
+> burning the timeout: bringing the interface down takes 6 ms where it took
+> 506.
 >=20
-> Assisted-by: Grok(xAI):4.6
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-1-02c04149=
-78e6@oldschoolsolutions.biz
-> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Fan Ye <fy15309206903@gmail.com>
+> Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-668-sashal@kernel.org?part=3D1
+659-674-sashal@kernel.org?part=3D1
