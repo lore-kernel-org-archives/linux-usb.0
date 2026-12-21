@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874086;
-	b=E9o9pTCasn5V4aTVEe5JsrwKWbvmcmi+qM6R88UukDtVmh9aiZOsIBkcVripLoLJnMJj
-	 oMrKQTYNKj/7O/NuV/I7vS4BT+r5Aov1E3ZzwYk2EUfF4JP5Qm5xS5PR/IayFH1zq4nqy
-	 grvI5FWw27iG0j5WjDm9wXBK7Le9XC0absAx7tdt0cl3gagC4zd2/KoEjztf3kbzy/3YS
-	 FGp2p7l+nGK6MMYzqaPMPsCk76xCNm6OP2DiQXVApeLMgG7ByQX8J8G2vOwGccJM9d+s2
-	 ZnRP0dj54VFiwLhlOXefh3l3mi2NLZ4hKMFU22NXXT+uzOwdMh7XG69OdiL/EAfLmPw==
+	t=1797874120;
+	b=rZOCPu941eBIHvi/762Vpaucf0hmEgRBZhE472Yp8Z4RNz++f0bbMjhvJFX22ywd3LSG
+	 NoMO2xgLtLFQNjQX0lL2g7+vGvszBg9O9IiAEfNl68EAJBsGQXjOI/FmSXQLVR5BBQYua
+	 akQbYqCEPinP3rkFAXuANBq4NT5TeALgE5vwEoqibtyCnm/Kq79q9hmgE7Q0hYKqpcsSY
+	 4xig9cq8kAtVRjhpuQ3u2rrave70wejrsGLJ5E/joUOtphyESR7XtWu3wX8ncw7/C8h6Z
+	 az638lbGYOjgOji+adZo78HbPy/s4pIRTEWwi579RuGF0dZEWkEhARwbq3KQP9016PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gGw+5AzvVXv9UeMmsg12HtQCxM0i9nHo1sB8AaPrQp4=;
-	b=sWh8FBLhDewJFR3vOi0a4zDwKZ5AnG5uRqUe4UORVt0ZAZiQnb3r0L5/rKKZUmBZ7JEy
-	 TR6TBqvlMrstu9psEtGrTNWd+UID9fxAo8g6iA4ob44yNh1WfTb5QgaDgzxGi5ry65/rE
-	 GI3uyAgv75T5mkUDIobCYPVuGg5iEeLvuhfJCvG4tsua0ABoRhQqryTe+p8EkPv+Wypbm
-	 OUMNc5s2IUIsNOcjJ/7v4JGK258d5/UcKCB4g6jMe3v/YgmrSWkyiG9FIs+kLsyl8Nqwf
-	 Mikw0MQqDooKo2lfsMt6evhIg5isJt2VnOVp1VB3VUAGowT1oyWHBGAZ+wEu1x4500Q==
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
+	b=aT/uj4TN1eXV3p7lvs+7g9Xvlu4tnZ7+IvPu57iFWuDdechrjt3i8d2vCYGPSBDJJEqY
+	 cXnZkLY+a8Q+UftJBYaY8ZfaX+GtKShvQ5O/ugqpOR7Z/1razvHwK82JxZrtJTOXWO1nL
+	 1CFrwqXhf5SfFyukvfkGwjWMp7jymax8LGAeQMl82FxAIrnx/0JtFeTVP6gNQPVCqGc7i
+	 vjB+dtbG/H845qcnnP3cOKi/spv6pSYpSe6PXGyDGe+SMkq2P0YS39PBXijDzRN3PsH6r
+	 rkZg5G20FDIOY5drX1qb44HCu/FnV0NhZg68yNJFITu4J8GOR0r0UPe18hTDt/JdbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SluTPHQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D0660E0E59;
-	Mon, 21 Dec 2026 17:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2760929F2;
+	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SluTPHQo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 225221F000DD;
-	Mon, 21 Dec 2026 17:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA88RnOS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B761F000DB;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874086;
-	bh=gGw+5AzvVXv9UeMmsg12HtQCxM0i9nHo1sB8AaPrQp4=;
+	s=k20260515; t=1797874120;
+	bh=W9iCpPVSjxgdXqoaaHiPp25QLXt+v2C7QyoCamRB1rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SluTPHQoNdU7EQ6D1kTQBHS3l0LNYYMdJNqm6zLFlDNV0mNjubNc2OyubZsmG0o70
-	 V7WBjSvtCQirszqUTfSti0VMiHcsO2OkkgzEZmmAiGgYIU8F5Toku6gQnc5+Tfmu7T
-	 kysHOXjIHpxD7gf/qvzCGzCQ46tA+qTATv3kyxGv81w7N4wbv+usHnVRnXOCD7a1lx
-	 8CAgrKkrqKsWDCRYaFiWdm8jYG/hesp7CVXUXhcHH4vDonOtYIGNAmh0yEP6qxiVZC
-	 yKRc5YEle/x3GFVRzDv3fGhCbs/IGVmeDVN3eHVIBHmJHg6MnlSRL3IHCJ26VQsd5y
-	 4Mpqz5Tk4FVfQ==
+	b=SA88RnOSAmuuINnmJdK2hGHUtHt7QXsdHz9oJYVD9LMVd349eXJKL0PHIGxIN9s1E
+	 9QHlSSMZI9y8AVVK+lnST9c8arfslbRgWL0rfhQ8PwkMSeQhxJ34MqzAUNrAWpd28A
+	 0SOFPWZKTgqV7cyFkh54MYYvCBaIsL1Nf5I6EJfcwwFYUzA1/C5fmeJOb8jRAGNkg7
+	 or/4S51yqrM8M0DdQZmctJUJcsi4sjA4NCe5q/cpBkdugN039WikiNre4k3KKEfCv9
+	 qSgcfo7pw/vv9ULpfTEJ+jx/+1I6hPnkMopc1y1UNa5Cvrs0H2rOBRxYQeCnhBeF9g
+	 v3av7t6CFEmPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Divyanshu Jha <divyanshuj2006@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
+	oliver@neukum.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] thunderbolt: Do not WARN about already disabled interrupt on polled rings
-Date: Mon, 21 Dec 2026 11:56:27 -0500
-Message-ID: <20261221171316.1184659-472-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: cdc_ncm: add Apple Silicon MacBook Air (05ac:1903) device ID
+Date: Mon, 21 Dec 2026 11:56:46 -0500
+Message-ID: <20261221171316.1184659-491-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,353 +75,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
+From: Divyanshu Jha <divyanshuj2006@gmail.com>
 
-[ Upstream commit ea958a19076769ed2bc82efccc0168819e437d57 ]
+[ Upstream commit a8d0451967fc0a34c4b0c21368986a81b4e14862 ]
 
-With ->start_poll it is possible that the ring is actually already
-disabled before tb_ring_stop() is called. This is expected behaviour so
-there is no point warning about that.
+The Apple Silicon MacBook Air exposes a CDC-NCM interface (05ac:1903)
+when connected host-to-host over USB-C.
 
-Assisted-by: LLM
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+The device tested is an Apple MacBook Air (13-inch, M1, 2020), Model A2337
+(MacBookAir10,1) with an Apple M1 chip. Unlike
+commit a5148bc2fa27 ("net: usb: cdc_ncm: add Apple Mac USB-C direct networking quirk")
+which hypothesized all Apple Silicon Macs share PID 0x1905 ("Mac"), this
+M1 MacBook Air exposes PID 0x1903 with iProduct string "MacBook Air".
+
+Like other Apple CDC-NCM peripherals (0x1902 and 0x1905), Apple's
+firmware omits the CDC status interrupt endpoint. This causes the
+standard cdc_ncm probe to fail with a missing endpoint error:
+
+  cdc_ncm 1-7:1.0: bind() failure
+  cdc_ncm: probe of 1-7:1.0 failed with error -22
+
+Add device ID 05ac:1903 to cdc_devs binding to
+apple_private_interface_info so the driver bypasses the interrupt
+check and initializes host-to-host networking successfully:
+
+  cdc_ncm 1-7:1.0 usb0: register 'cdc_ncm' at usb-...,
+  CDC NCM (Apple Private), ...
+
+Relevant 'lsusb -v' descriptor output:
+
+  Device Descriptor:
+    bcdUSB               2.10
+    idVendor           0x05ac Apple, Inc.
+    idProduct          0x1903 MacBook Air
+    bcdDevice           10.01
+    iManufacturer           1 Apple Inc.
+    iProduct                2 MacBook Air
+    Configuration Descriptor:
+      Interface Descriptor:
+        bInterfaceNumber        0
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        1
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+      Interface Descriptor:
+        bInterfaceNumber        2
+        bInterfaceClass         2 Communications
+        bInterfaceSubClass     13 CDC NCM
+        bNumEndpoints           0
+      Interface Descriptor:
+        bInterfaceNumber        3
+        bInterfaceClass        10 CDC Data
+        bNumEndpoints           2
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Divyanshu Jha <divyanshuj2006@gmail.com>
+Link: https://patch.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ea958a190767` to the checked-out v7.3.6 tree.** Its
-Thunderbolt networking driver already uses a polled RX ring. During
-normal teardown, that ring can still be running with its interrupt
-legitimately masked. The current code issues a false `dev_WARN()` in
-that state. The patch applies cleanly and suppresses exactly that
-warning. This matters particularly on systems configured with
-`panic_on_warn=1`, where the warning can turn a network-interface
-shutdown into a kernel panic. [Local interrupt
-handler](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:404) · [Local
-teardown path](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:996)
-· [Kernel warning policy](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893)
+Backport `a8d0451967fc` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its CDC-NCM driver has the Apple private-interface
+profile, but the M1 MacBook Air’s `05ac:1903` interfaces fall through to
+a generic profile that requires a status endpoint the device does not
+provide. The six-line patch applies cleanly. The author documented
+successful network-interface registration on the affected hardware.
+[Hardware report and
+patch](https://lists.openwall.net/netdev/2026/10/24/83)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `thunderbolt`. Action “Do not WARN.” The
-  stated intent is to suppress the already-disabled interrupt warning
-  when stopping a polled ring.
-- **1.2 Record:** The complete trailer list is `Assisted-by: LLM` and
-  `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`.
-  The commit carries no other trailers.
-- **1.3 Record:** The author explains that `start_poll` can leave the
-  interrupt disabled before `tb_ring_stop()` runs. The symptom
-  identified in the message is the warning. The message gives no
-  affected version, crash trace, reproducer, or independent test result.
-  [Original submission and thread](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **1.4 Record:** This is an explicit diagnostic correctness fix. The
-  distinction is between the **ring running** and its **interrupt being
-  enabled**. The former can hold while polling has cleared the latter.
-  [Polling path](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:404) ·
-  [Ring stop](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:769)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: usb: cdc_ncm`. Action `add`. The intent
+is to match the MacBook Air’s USB product ID to the existing Apple
+profile. |
+| 1.2 Tags | `Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>` · `Signed-
+off-by: Divyanshu Jha <divyanshuj2006@gmail.com>` · `Link: https://patch
+.msgid.link/20261024122051.14427-1-divyanshuj2006@gmail.com` · `Signed-
+off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identified a 13-inch M1 MacBook Air, model A2337
+(`MacBookAir10,1`). Its descriptors show zero endpoints on NCM control
+interfaces **0 and 2**, and two endpoints each on data interfaces **1
+and 3**. The author reported bind failure before the patch and `usb0`
+registration afterward. The test kernel version was unspecified.
+[Original submission](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 1.4 Hidden fix | The subject describes a device-ID addition. The body
+explicitly documents its user-visible purpose: recovering a USB network
+interface that fails to register. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/thunderbolt/nhi.c`, with 13
-  insertions and 4 deletions. The single hunk changes
-  `ring_interrupt_active()`.
-- **2.2 Record:** Previously, `new == old` always warned. The hunk adds
-  the guard `active || !ring->start_poll`. An already-enabled interrupt
-  still warns on enable. An already-disabled interrupt still warns on
-  disable for a ring without a polling callback. A disable on an
-  already-masked callback-polled ring is the sole case whose warning
-  changes.
-- **2.3 Record:** The bug is an incorrect state check on the normal stop
-  path. The interrupt handler deliberately clears the same enable bit
-  that stop later reads. Applying the disable mask again therefore
-  produces `new == old`. [Mask operation](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:388) · [Register
-  comparison](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:132)
-- **2.4 Record:** The change is narrow and the predicate is correct for
-  the documented polling contract. The residual diagnostic risk is that
-  an interrupt disabled for some *other* reason on a callback-polled
-  ring also becomes quiet at stop. The separate warning for stopping an
-  already-stopped ring still fires. [RX allocation
-  contract](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:636) ·
-  [Double-stop check](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:775)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/net/usb/cdc_ncm.c`, **6
+additions, 0 deletions**. Only the `cdc_devs[]` table changes. |
+| 2.2 Before and after | During normal USB probe, the generic NCM match
+selects `cdc_ncm_info`. The two new entries take precedence for
+`05ac:1903` interfaces 0 and 2 and select
+`apple_private_interface_info`. [Local ID table and generic
+fallback](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
+| 2.3 Mechanism | `cdc_ncm_bind_common()` requires bulk IN and OUT for
+both profiles. It requires a status endpoint only when `FLAG_LINK_INTR`
+is set. The generic profile sets that flag. The Apple private profile
+omits it. [Endpoint check](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:937) · [Profile
+definitions](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:1918) |
+| 2.4 Quality | The USB match macro checks vendor, product, and
+interface number. Both entries correspond to control interfaces in the
+descriptor dump. The patch reuses the full Apple profile, including its
+existing `FLAG_SEND_ZLP` behavior. Regression exposure is confined to
+those matches. [Match definition](/home/sasha/linux-
+cve/include/linux/usb.h:1077) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the equality check to `16603153666d`,
-  first released in v3.17. `4ffe722eefcb` introduced callback polling.
-  Its original handler mistakenly unmasked the interrupt, and
-  `74657181e7c4` corrected that operation to mask it. Both polling
-  commits first appeared in the v4.15 release, which also had the
-  networking RX callback and teardown path. This dates the relevant
-  interaction to v4.15. All three commits are ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspecting the
-  historical masking correction directly established when the expected
-  already-disabled state became possible.
-- **3.3 Record:** Recent local NHI history includes `f5cb175ed728`,
-  which made interrupts optional, and `96ff396e6e0e`, which changed ring
-  lock classes. Neither corrects this warning. Upstream submitted the
-  candidate as patch 1 of 4. [Series thread](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **3.4 Record:** Mika Westerberg is a listed maintainer of both the
-  Thunderbolt and Thunderbolt networking drivers. He authored the
-  polling implementation, its masking correction, and the recent
-  optional-interrupt change. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:27224)
-- **3.5 Record:** The patch references no prerequisite commit. The
-  polling callback, interrupt mask helper, and stop path all exist
-  locally. The later series patches are unnecessary for this fix.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The original driver, `900d495a189d` (first released in
+v2.6.38), required a status endpoint. `3ec8d7572a69` (v6.11) introduced
+the conditional check and Apple private profile. `a5148bc2fa27` (v7.1)
+added Mac PID `1905`, and `746fc0787f61` (v7.3) added `1902`. This is a
+missing hardware ID. The first kernel on which someone observed the
+`1903` failure is unknown. |
+| 3.2 Fixes target | No `Fixes:` target. I inspected the body’s
+reference, `a5148bc2fa27`, and verified it is an ancestor of local
+`HEAD`. It added entries specifically for `1905`. |
+| 3.3 File history | The relevant follow-up was the analogous `1902`
+addition. The latest local file change, `8b70445ba6d5`, concerns
+transmit-side netpoll handling. The candidate is a standalone patch. |
+| 3.4 Author | The scoped `drivers/net/usb/` author search found this
+candidate upstream and no earlier commit by Divyanshu Jha in the local
+history. `MAINTAINERS` names Oliver Neukum for USB CDC Ethernet and
+Jakub Kicinski among the networking maintainers. [USB CDC
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28189) · [Networking
+maintainership](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Prerequisites | The conditional endpoint check, Apple profile,
+match macro, and neighboring Mac entries all exist locally. No
+prerequisite patch is needed. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` returned archive errors for the normal,
-  revision, and recipient lookups. I recovered the September 3
-  submission through `lei` and the public archive mirror. Its Git patch
-  ID exactly matches the commit. I found one posted revision, no direct
-  replies to patch 1, and a September 10 series reply from Westerberg
-  confirming upstream application. The thread contains no NAK, request
-  for changes, or stable nomination. [Archived discussion](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **4.2 Record:** The patch went to `linux-usb`, with Yehezkel Bernat,
-  Lukas Wunner, Andreas Noever, and Mika Westerberg copied. Bernat and
-  Noever are listed Thunderbolt maintainers. The thread records no
-  independent review or test endorsement for patch 1. [Mail
-  headers](https://lore-kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) ·
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:27224)
-- **4.3 Record:** There is no linked bug report. A separate report about
-  an already-disabled interrupt describes an AMD host-interface
-  **reset**. It does not establish an occurrence of this polling case. I
-  could not verify a field incident or affected-user count for the
-  candidate. [Reset-related report](https://lists.openwall.net/linux-
-  kernel/2026/09/02/1474)
-- **4.4 Record:** Patches 2–4 clean up register indexing, introduce a
-  shadow interrupt mask, and enable RX callback polling in USB4STREAM.
-  The cover letter identifies Thunderbolt networking as an existing
-  consumer. Local source confirms that distinction. [Cover
-  letter](https://lore-kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) ·
-  [Local networking RX allocation](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/main.c:975) · [Local USB4STREAM RX
-  allocation](/home/sasha/linux-cve/drivers/thunderbolt/stream.c:604)
-- **4.5 Record:** The stable-archive subject search for `thunderbolt`,
-  `polled`, and `rings` returned zero matches. I found no stable-
-  specific nomination or objection. Discussions under unrelated subjects
-  remain unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found v1 by patch ID. Nicolai
+Buchwitz requested the exact model, descriptors, probe logs, and a
+correction to the table name in the message. Jakub Kicinski invited
+resubmission to `net` and explicitly identified pure ID additions as
+acceptable for stable. V2 supplied the evidence and retained the same
+six-line change. V2 is the revision linked to the commit. I found no
+technical NAK. [V1 discussion](https://lore.landau.one/lkml/aee715a0295e
+51cf132e8897459ebb19@tipi-net.de/T/) · [V2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.2 Reviewers and recipients | `b4 dig -w` confirmed Oliver Neukum and
+`netdev` were addressed, with Buchwitz, the networking maintainers,
+`linux-usb`, and `linux-kernel` included. Buchwitz supplied the review
+tag. Kicinski participated directly. [Review exchange](https://lore.land
+au.one/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
+| 4.3 Bug report | The submission itself contains the hardware report
+and before-and-after logs. It documents one tested machine. The success
+excerpt establishes registration on interface 0. Independent testing,
+registration on interface 2, and packet transfer were not separately
+demonstrated. [Hardware
+report](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The posted diff and
+the upstream commit contain the same two table entries. [V2 submission
+and changelog](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 4.5 Stable discussion | Kicinski’s stable-suitability comment is
+verified. Searches of the stable archive did not establish a separate
+nomination or objection. Direct archive access was intermittent, so that
+search is inconclusive. [Maintainer’s reply](https://lore.landau.one/lkm
+l/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The sole modified function is
-  `ring_interrupt_active()`. No function is added.
-- **5.2 Record:** It has two direct callers. `tb_ring_start()` passes
-  `true` and `tb_ring_stop()` passes `false`. Both hold the NHI and ring
-  locks and skip the helper for `RING_FLAG_NO_INTERRUPT`.
-  [Start](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:659) ·
-  [Stop](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:769)
-- **5.3 Record:** The helper obtains the bit from
-  `ring_interrupt_index()`, reads the register with `ioread32()`, checks
-  the warning condition, then uses `iowrite32()` to enable or
-  `nhi_mask_interrupt()` to disable. The patch changes only the decision
-  to call `dev_WARN()`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:77)
-- **5.4 Record:** Both the MSI-X handler and the MSI work path reach
-  `__ring_interrupt()`. For networking RX, it masks the interrupt before
-  `tbnet_start_poll()` schedules NAPI. `tbnet_poll()` can return on
-  budget exhaustion before reaching `tb_ring_poll_complete()`, which
-  unmasks the interrupt. On interface shutdown, `tbnet_stop()` disables
-  NAPI and calls `tbnet_tear_down()`, which stops the connected RX ring.
-  That establishes a local path to the warning without assuming
-  concurrent unsynchronized register writes. [IRQ
-  path](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:452) · [MSI
-  work](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:938) · [NAPI
-  completion](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:919)
-  · [Connected teardown](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/main.c:378)
-- **5.5 Record:** The local control, DMA-test, and USB4STREAM RX
-  allocations pass a null polling callback. TX allocation also supplies
-  a null callback. Their duplicate-disable diagnostics are preserved.
-  [Control](/home/sasha/linux-cve/drivers/thunderbolt/ctl.c:677) · [DMA
-  test](/home/sasha/linux-cve/drivers/thunderbolt/dma_test.c:176) ·
-  [USB4STREAM](/home/sasha/linux-cve/drivers/thunderbolt/stream.c:604) ·
-  [TX](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:620)
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The changed object is the static
+`cdc_devs[]` table. |
+| 5.2 Callers and context | `cdc_ncm_driver.id_table` references the
+table. During interface probe, USB core’s `usb_match_id()` returns the
+first matching static entry and passes it to the driver’s `usbnet_probe`
+callback. [USB probe](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:345) · [First-match
+lookup](/home/sasha/linux-cve/drivers/usb/core/driver.c:817) · [Driver
+registration](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2136) |
+| 5.3 Callees | `usbnet_probe()` takes `driver_info` from the matched
+entry and calls its bind callback. Both profiles use `cdc_ncm_bind()`,
+which calls `cdc_ncm_bind_common()`. That function finds the endpoints
+and enforces the profile’s requirements. A bind error exits probe before
+`register_netdev()`. [Bind dispatch](/home/sasha/linux-
+cve/drivers/net/usb/usbnet.c:1822) · [NCM bind](/home/sasha/linux-
+cve/drivers/net/usb/cdc_ncm.c:1067) · [Network
+registration](/home/sasha/linux-cve/drivers/net/usb/usbnet.c:1906) |
+| 5.4 Reachability | Connecting the Mac in the reported USB-C networking
+mode reaches the driver through ordinary USB enumeration and interface
+probe. No userspace networking command is needed to reach the failing
+check. [USB interface creation](/home/sasha/linux-
+cve/drivers/usb/core/message.c:2275) · [Observed
+probe](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 5.5 Similar patterns | The local `1902` and `1905` entries select the
+same private profile for interfaces 0 and 2. The iPhone and iPad entries
+also distinguish private from tethering interfaces. [Existing Apple
+matches](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:2001) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. The checked-out source contains both the unconditional
-  warning and the deliberate polling mask. [Warning](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:142) · [Polling mask](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:409)
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream patch with a one-line offset. No edit was required. The
-  patched local `nhi.c` also compiled to an x86-64 kernel object in a
-  temporary build.
-- **6.3 Record:** Local history contains `9f9666e65359`, which corrected
-  Intel hardware masking after an **already-enabled** warning. The local
-  source still contains the unconditional **already-disabled** check
-  addressed here. No equivalent local fix was found.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
+the Makefile. The local table lacks `1903`, and the generic profile
+still requires the missing status endpoint. |
+| 6.2 Backport difficulty | **Clean apply.** The local `cdc_ncm.c` and
+the candidate’s upstream parent have the identical Git blob
+`3bd7cb66f3fc`. `git apply --check --index` succeeded on the upstream
+diff. No adjustment is needed. |
+| 6.3 Equivalent fixes | A local USB-network-driver ID search found no
+`0x1903`. The scoped file-history search found no MacBook Air fix. The
+existing Mac matches specify different product IDs. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** This affects the USB4/Thunderbolt
-  native host interface. The verified local consumer is networking over
-  a Thunderbolt or USB4 cable. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/thunderbolt/Kconfig:2) · [Networking
-  Kconfig](/home/sasha/linux-cve/drivers/net/thunderbolt/Kconfig:2)
-- **7.2 Record:** The subsystem is active. The latest 20 local subsystem
-  history entries include ring locking, USB4STREAM, XDomain, tunnel
-  teardown, and device-specific changes. The warning and polling
-  behavior themselves predate this recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The change affects
+a hardware-specific match in the USB CDC-NCM network driver. |
+| 7.2 Activity | The latest 20 local `drivers/net/usb/` commits include
+USB-network fixes through November 23, 2026. The most recent CDC-NCM
+change addressed netpoll. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified affected population is users of connected
-  Thunderbolt networking with `CONFIG_USB4_NET`, which depends on `USB4`
-  and `INET`. The `.config` in this workspace disables USB4. The
-  backport decision concerns the configurations supported by the
-  checked-out source. [Networking Kconfig](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/Kconfig:2)
-- **8.2 Record:** The trigger is stopping a running callback-polled RX
-  ring while its interrupt bit is clear. This depends on ordering and is
-  not inevitable on every shutdown. Administrative interface-down is a
-  verified userspace entry point and requires `CAP_NET_ADMIN` through
-  rtnetlink. Trigger frequency and an unprivileged trigger are
-  unverified. [Link permission check](/home/sasha/linux-
-  cve/net/core/rtnetlink.c:7068) · [Network device stop
-  callback](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:1288)
-- **8.3 Record:** **MEDIUM** under default warning policy: a false
-  kernel warning and backtrace. **CRITICAL** when `panic_on_warn=1`:
-  `dev_WARN()` expands to `WARN(1, ...)`, and the warning handler calls
-  `panic()` under that policy. This is a verified conditional
-  consequence. No field panic was verified. [Warning
-  macro](/home/sasha/linux-cve/include/linux/dev_printk.h:271) · [Panic
-  check](/home/sasha/linux-cve/kernel/panic.c:528)
-- **8.4 Record:** Benefit is meaningful for affected networking users
-  and high on panic-on-warning systems. Regression risk is very low. The
-  change narrows one diagnostic, and the tests below verified the same
-  register operation in every case.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Linux hosts using `CONFIG_USB_NET_CDC_NCM` with a
+Mac presenting `05ac:1903` in the reported USB-C mode. The driver
+depends on `USB_USBNET`. [Local Kconfig](/home/sasha/linux-
+cve/drivers/net/usb/Kconfig:258) |
+| 8.2 Trigger | Ordinary probe of the authorized device with the
+reported endpoint layout. The failure follows from the descriptor and
+selected flags, without a timing window. A user with physical access can
+initiate the connection. |
+| 8.3 Severity | **MEDIUM overall, with complete loss of this networking
+function on the reported device.** The local missing-endpoint path logs
+`bind() failure` and returns `-ENODEV` (`-19`). The author’s log gives
+`-22`. I could verify the bind failure mechanism, but could not
+reconcile that numeric difference with this checkout. [Local error
+return](/home/sasha/linux-cve/drivers/net/usb/cdc_ncm.c:987) · [Reported
+log](https://lists.openwall.net/netdev/2026/10/24/83) |
+| 8.4 Risk–benefit | **High benefit for the affected hardware, very low
+regression risk.** The change enables interface registration using an
+established profile, with the match limited to one vendor/product pair
+and two interface numbers. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** In favor are a reachable local false warning, a
-  conditional panic, an exact upstream patch match, a clean apply, and
-  successful build and predicate tests. The counterweights are the
-  limited hardware population and reduced diagnostic coverage if a
-  polled ring’s interrupt was cleared for some unrelated reason.
-  Hardware reproduction, field frequency, and independent runtime
-  testing remain unverified.
-- **9.2 Record:** The six requested criteria assess as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+**9.1 Record:** The evidence for backporting is the documented probe
+failure and successful registration, the descriptor-to-table match, two
+local Mac precedents, maintainer review, and exact applicability. The
+limits are one documented hardware test, no independent packet-transfer
+result, and the unexplained errno difference. The local code establishes
+the endpoint rejection independently of the reported error number.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The polling contract explains
-the state. The patched object compiled, and all eight warning-state
-combinations passed a focused test. |
-| Fixes a real user-visible bug | PASS | Connected network teardown
-reaches the erroneous warning check. |
-| Important issue | PASS | A normal teardown can issue a kernel
-backtrace and can panic a system configured to panic on warnings. |
-| Small and contained | PASS | One hunk, one function, 13 additions and
-4 deletions. |
-| No new feature or API | PASS | Only the warning predicate changes. |
-| Applies to this tree | PASS | The upstream diff applied to v7.3.6
-without edits. |
+**9.2 Record:** The checked-out stable rules explicitly admit device-ID
+additions and hardware quirks. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  diagnostic correctness fix with a concrete runtime consequence.
-- **9.4 Record:** Backport this commit on its own to the checked-out
-  tree. The other three patches in the USB4STREAM series are
-  unnecessary.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — both entries match the
+submitted descriptors, and the author documented successful registration
+on the A2337. |
+| 2. Real user-visible bug | **PASS** — bind failure prevents the USB
+network device from appearing. |
+| 3. Important issue | **PASS** — complete loss of the affected USB
+networking function, covered by the hardware exception. |
+| 4. Small and contained | **PASS** — six added lines in one static
+table. |
+| 5. No new feature or API | **PASS** — the entries select an existing
+driver profile. |
+| 6. Applies to the local tree | **PASS** — identical preimage and
+successful index-aware dry run. |
+
+**9.3 Record:** The exception is a **new USB device ID in an existing
+driver**, selecting an existing hardware workaround.
+
+**9.4 Record:** The technical evidence supports taking the upstream
+change verbatim for the checked-out v7.3.6 tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | A path-limited subject search located
-`ea958a19076769ed2bc82efccc0168819e437d57` on `origin/master`. `git
-show` verified the author, message, two trailers, and diff against the
-supplied candidate. |
-| 2 | Compared the supplied preimage and postimage blobs, examined the
-hunk and local register operations, and ran `git diff --check`. The
-count was `+13/−4`, with one warning guard and no whitespace errors. |
-| 3 | Used line-limited blame, `git show`, path-limited file and author
-history, `MAINTAINERS`, and `git merge-base --is-ancestor`. Release-
-boundary checks distinguished the original v3.17 warning from the v4.15
-polling interaction. The v4.15 networking source independently confirmed
-a callback-polled RX consumer. |
-| 4 | `b4 dig -c`, `-a`, and `-w` returned server errors. Direct archive
-access also failed, and an initial `lei` search timed out. A narrower
-`lei` query and the mirrored six-message thread recovered the
-submission, recipients, series, and maintainer reply. `git patch-id
---stable` returned `e596e0a50cb31fabea46fda23ddf3898cae460e8` for both
-the email and commit. The stable-only subject search returned zero
-matches. [Series archive](https://lore-kernel.gnuweeb.org/linux-
-usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
-both direct helper callers, both interrupt dispatch paths, all
-identified RX allocation sites, NAPI completion, and connected teardown.
-|
-| 6 | `git describe`, the Makefile, and the generated release string
-identified v7.3.6. Checked the indexed file against `HEAD`, dry-ran the
-patch, and applied it to a temporary copy. Kbuild produced `nhi.o` with
-USB4 enabled for that isolated module compilation. The repository’s
-`nhi.c` remained clean. |
-| 7 | Read both Kconfigs, the driver Makefiles, the maintainer entries,
-and 20 path-limited subsystem history entries to verify scope,
-configuration, and activity. |
-| 8 | Read the network-core interface-down path, rtnetlink capability
-check, `dev_WARN` definition, warning handler, and `panic_on_warn`
-documentation. These establish administrative reachability and the
-conditional panic consequence. |
-| 9 | Compiled and ran the original and patched register-update blocks
-with mocked MMIO and warning counters. After correcting an unused-
-parameter warning in the test harness, each version passed all eight
-combinations of initial bit, requested state, and polling callback.
-Assertions checked warning counts, write-versus-mask selection, and
-resulting register bits. This was a logic test and object build;
-hardware execution remains unverified. |
+| 1 | Checked `HEAD`, the version tag, and Makefile. Located the exact
+candidate with path-limited Git searches. Read its full message, author,
+commit metadata, and trailers. |
+| 2 | Inspected the complete diff, file list, numstat, USB match macro,
+profile flags, and endpoint guard. A descriptor-to-table comparison
+verified that the added entries are exactly `05ac:1903` interfaces 0 and
+2 and precede the generic match. |
+| 3 | Blamed the endpoint guard, Apple profile, and adjacent IDs. Read
+the original driver and three Apple commits. Checked release-tag and
+local ancestry with `git merge-base --is-ancestor`. Searched the file
+and author histories and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Intermittent HTTP 503 responses
+interrupted the first revision lookup. A retry identified v2. Direct
+lore fetches were unavailable, so I verified both revisions, review
+comments, recipients, and the hardware report through archived copies of
+the original mail. Web and `lei` stable-list searches established no
+separate stable-specific discussion. [V1 thread](https://lore.landau.one
+/lkml/aee715a0295e51cf132e8897459ebb19@tipi-net.de/T/) · [V2
+thread](https://lore-kernel.gnuweeb.org/linux-
+usb/179323440682.1500896.2425926317481165612.git-patchwork-
+notify@kernel.org/T/) |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace USB enumeration, ID lookup, bind dispatch, endpoint validation,
+error propagation, and netdev registration. Compared the neighboring
+Apple entries. |
+| 6 | Compared local and upstream-parent blob IDs, searched local driver
+IDs and history for an equivalent fix, and ran `git diff --check` and
+`git apply --check --index`. Both checks passed. The driver file was
+left untouched. |
+| 7 | Checked the USB CDC and networking maintainer entries and read the
+20 most recent local USB-network-driver commits. |
+| 8 | Checked Kconfig, the module build rule, USB probe authorization,
+and local errno definitions. Compared the local failure and registration
+paths with the author’s reported logs. The numeric discrepancy remains
+unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+evidence above. Verification here was source analysis and a patch-
+application dry run. I did not perform a local kernel build, hardware
+test, or traffic test. |
 
 **YES**
 
- drivers/thunderbolt/nhi.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/net/usb/cdc_ncm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
-index be18f7b6595a6..b0c78fd4bb086 100644
---- a/drivers/thunderbolt/nhi.c
-+++ b/drivers/thunderbolt/nhi.c
-@@ -139,10 +139,19 @@ static void ring_interrupt_active(struct tb_ring *ring, bool active)
- 		"%s interrupt at register %#x bit %d (%#x -> %#x)\n",
- 		active ? "enabling" : "disabling", reg, interrupt_bit, old, new);
- 
--	if (new == old)
--		dev_WARN(ring->nhi->dev, "interrupt for %s %d is already %s\n",
--			 RING_TYPE(ring), ring->hop,
--			 str_enabled_disabled(active));
-+	if (new == old) {
-+		/*
-+		 * Rings that are polled mask the interrupt using while
-+		 * the completions are being advanced (see
-+		 * __ring_interrupt()) so for those it can already be
-+		 * disabled by the time the ring is stopped.
-+		 */
-+		if (active || !ring->start_poll)
-+			dev_WARN(ring->nhi->dev,
-+				 "interrupt for %s %d is already %s\n",
-+				 RING_TYPE(ring), ring->hop,
-+				 str_enabled_disabled(active));
-+	}
- 
- 	if (active)
- 		iowrite32(new, ring->nhi->iobase + reg);
+diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
+index 3c6ac561fe863..e92dc7f011ea7 100644
+--- a/drivers/net/usb/cdc_ncm.c
++++ b/drivers/net/usb/cdc_ncm.c
+@@ -2022,6 +2022,12 @@ static const struct usb_device_id cdc_devs[] = {
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1902, 2),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 0),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1903, 2),
++		.driver_info = (unsigned long)&apple_private_interface_info,
++	},
+ 	{ USB_DEVICE_INTERFACE_NUMBER(0x05ac, 0x1905, 0),
+ 		.driver_info = (unsigned long)&apple_private_interface_info,
+ 	},
 -- 
 2.53.0
 
