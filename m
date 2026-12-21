@@ -1,80 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861230;
-	b=w2olKR9c+5xV0uuS0wRbbsrKjPh/Tde+bRktR8d/Sa95fRZBoQGP3MJ7rnyFWkhgW2G8
-	 004bPPPZBq6BVZ71M235+8bykmRrxZjEfD190JPh8JUMeLlrdxZ/5x5gSXgLtxrOLKriy
-	 I8LmUsintfGxQAt2wWlRCUliwkPwmRzNEe4jA3EAPGbnxECqTy2Mh3W5x6EdrCOld4bev
-	 9M9+bKusBAoRAbp+Q00eINKLSklOxals00pkrqsjU7cFH8pASJ6ifq/vDAJzyDKk1dE1W
-	 5m8Mr8sr9Ow0RDkGtYSoNU9XNvi0kzbhzGViciWzJN+lkDDHyWy6LJ2sIq4nKA0wPvQ==
+	t=1797861385;
+	b=zRivUpeO/tni2YE/i8MHpM2privP4+YIGG6TyX6MTKksO0CMPi9mGVIQMHprMk7O2Lpd
+	 FPMLkZjrol8XUC7GFX9/e/Z055EEpEXM//OxAA/zk9i/yVOsaKBpM/ANtj+KJhiCy7xZX
+	 PxskOgeQ/9dn62plk95qyO04jOsKPISXIOJfscJKUnc9HA3WTxIBixEDOepG/8zCGMR4t
+	 6pCQHPxBfyWtsOzgFFndqJdG/unWhWHfImsi59n8tshbLS3T8WsR2vCjTN0P5HC5WDixg
+	 PTIxZPDbqv9R6m0S1JjGNfjfoqx0kP4PP6q8y1jnlZU58NhEpy7Yndnuk5Ffg/1Z90g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-	b=o2W87tVP1WNV/6l47ixrrLlmXhse4/KuzXrJBHXPzYRCe52jyKwTakD7ru93yWjvMvIb
-	 /e89siBr7WfzB1rS70iQPhVmaONFuhGKru0jxiFPhbe3IfD/UA+noT7qOkQLmrGFROvHT
-	 KIN4UyEO3d2eqjD/A7j3c2oCMCsqyhyXkNoJ2OLv6eWlQyTgrbMAapMKgfPcntUqacTeJ
-	 ggCMSNn4FDzyh0VUH3liTmvFcWL9qBM46Pot7J8HuHZSti4T3G+gyUYV5JYyzzpbYoQsV
-	 AmVaFK4I06R5vGzULRrwXPGnynYr3Q867gOSdvIn7l4hdOTNfPB5qb5Wgws8gGsnXPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861385;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QgA18pWsq18UOY/1NxWB6gXJ3ZZ2BxhZzFVfIkmjNuk=;
+	b=M/B+CjDdI/477BxL0geJtOA+AWIz8sPVLeylnAyy38ohY1WG74YBN5mXjdyiZghsBh0I
+	 rwbQMeDDa/uaSBQeOyzKy7S3nu5A+Mv4ToSidvSpvamvbtLsicVb27IaD7OHRCK8n2gzu
+	 1eISruR1gEAi3BT/TOVX2v9FgW6on5zidNsPCpo++nnbCJ3YS/qeFHT79ISyOMCIFowVL
+	 //dJQEelu9ZfzD+sQRmoISDuoj35IBIUbKshHPiLlPhBR2KGqszh0N9G1HQtyJvmaaWi4
+	 2Af9EKezjXL+I9NzrecWM+UBmpAthafTGvPoyUjasmXDE2xGXJKCIIFQUeYyQqt43Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=dc8t71r3;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBD606A31A;
-	Mon, 21 Dec 2026 13:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820DC606A31A;
+	Mon, 21 Dec 2026 13:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797861230; x=1829397230;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-  b=DDMpEOQzq05WocA+U9O+LYjEXkRAlDgOXdTnYgWRlrvqLNMm0nCN9tgm
-   xw4/qlSasp63+y22xn1qYiwZ/sEsPLDVEbRfNn9Pu//CleGsMSUuilm4U
-   5LMOwXnd1b08PkS7P+QL3tr8t3cUaCnOPRfB+//+T4lR4AXKI/1OTzEhq
-   HT6/FjDpbYg0eMiSjlyK/TJnLYKtzMQf5x29N73/bWjXUg9Tl1c/pk865
-   +fos+e711827USLD5rGp/k5rXglIAtC99OdEaIRrW0KIw+jBSwmtYKmtN
-   zoRCs/4fxmIixrUemHNAVt7NAo4eVnpp1LpGEkJx1jQbB5MZ4jBfUbSyS
-   A==;
-X-CSE-ConnectionGUID: 0Xe4C+ctQx+jMcNCxNnUzg==
-X-CSE-MsgGUID: ja9v/a0hRci9GjxwP9WBSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6812498"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6812498"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:53:49 -0800
-X-CSE-ConnectionGUID: AK+Na+ygSta9BKelPDPanw==
-X-CSE-MsgGUID: zX+7UkokQO+XQrdJH1Fh6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18519386"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 05:53:47 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id A2A1B99; Mon, 21 Dec 2026 14:53:45 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:53:45 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Madhavadas Pottekkat <madhavadas@google.com>
+	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=dc8t71r3
+Received: from email.seznam.cz
+	by smtpc-mxd-64cc55b57b-5nwbq
+	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
+	id 48c35298f8b560c84ed462c5;
+	Mon, 21 Dec 2026 14:56:07 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1797861367; bh=QgA18pWsq18UOY/1NxWB6gXJ3ZZ2BxhZzFVfIkmjNuk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=dc8t71r3AEnPAluYfQpx1aqLPZaYbc7sy6d6CCcbDNqiI9geeZJx2Bcuyxy0xo5rh
+	 BQ5C33A4gK0tUFGLmA9iAq/uSyhbAFPx1szu1NbgQeIPP8EwlXYYVPNHLAipIn0O3q
+	 kJkCLjZ2bo9svc4jweZmIWdqUaMfsxKMq9W1zT0d7PMlFNc3Nhf/pQtaOFPC5uqphO
+	 nms6h65q18RKxDj3FocOR1fYmxOgmVHlzVPUS38xhKRil3hpMPBuwLtTbm1y2ZH71j
+	 IHw+jojEKfyxd9xN/jceTguYGs2oNmVro3E9PxtBZp4UdJTvi+q/SxtWDawmSxxspL
+	 ANeUkB5ynoSDQ==
+Received: from NETHERITE-LOPATA ([5.104.23.254])
+	by smtpd-relay-5dfd47847-m8lsd (szn-email-smtpd/2.1.9) with ESMTPSA
+	id b749ce86-c1d3-4692-b8fc-d328b1f2e897;
+	Mon, 21 Dec 2026 14:56:05 +0100
+From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
+To: Michal Pecio <michal.pecio@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Benson Leung <bleung@chromium.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a
- bitmask
-Message-ID: <aykvaZN48Yx_Ywg7@black.igk.intel.com>
-References: <20261217185756.3837321-1-madhavadas@google.com>
- <20261217185756.3837321-2-madhavadas@google.com>
+	Alan Stern <stern@rowland.harvard.edu>,
+	Nikhil Solanke <nikhilsolanke5@gmail.com>,
+	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-usb@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 0/2] USB: read strings before config descriptors for ShanWan pads
+Date: Mon, 21 Dec 2026 14:55:54 +0100
+Message-ID: <20261221135554.86912-1-tomas.prochazka1884@seznam.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221112511.3c2bf8bd.michal.pecio@gmail.com>
+References: <20261221112511.3c2bf8bd.michal.pecio@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -84,144 +78,32 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217185756.3837321-2-madhavadas@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 06:57:55PM +0000, Madhavadas Pottekkat wrote:
-> Per the UCSI specification, the Error Information field returned by
-> GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
-> and a PPM may set multiple error bits simultaneously (for example,
-> UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
-> 
-> ucsi_read_error() currently evaluates the returned value with a scalar
-> switch statement. When multiple error bits are set, execution falls
-> through to the default branch, logging "unknown error" and returning
-> -EIO instead of reporting each set condition and returning an
-> appropriate error code such as -ECOMM.
-> 
-> Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
-> active condition is logged, specific errno mappings (-EINVAL, -EPERM,
-> -EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
-> composite error masks, and zero or unknown error bits are logged at the
-> end before returning.
-> 
-> Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Google Gemini
-> Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
+On Mon, Dec 21, 2026 at 11:25 AM +0100, Michal Pecio wrote:
+> Windows reads 255, not 9, and then everything, only if it exceeds 255.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+I just triple-checked with QEMU to make sure, and I see 255 in the
+first read, but in the second read, Windows 11 asked for 9 bytes and
+then wTotalLength. This is what it sent to the pad in 045e:028e mode,
+the same on all three plugs, except that 0xEE was only requested on
+the first one:
 
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
->  1 file changed, 41 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216c16..dbf3a80c9561 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
->  
->  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  {
-> +	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
-> +				      UCSI_ERROR_UNREGONIZED_CMD |
-> +				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
-> +	const u16 known_errors = driver_bug_errors |
-> +				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
-> +				 UCSI_ERROR_CC_COMMUNICATION_ERR |
-> +				 UCSI_ERROR_DEAD_BATTERY |
-> +				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
-> +				 UCSI_ERROR_OVERCURRENT |
-> +				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
-> +				 UCSI_ERROR_HARD_RESET |
-> +				 UCSI_ERROR_PPM_POLICY_CONFLICT |
-> +				 UCSI_ERROR_SWAP_REJECTED |
-> +				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
-> +				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
->  	u64 command;
->  	u16 error;
->  	u32 cci;
-> @@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  	if (ret < 0)
->  		return ret;
->  
-> -	switch (error) {
-> -	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
-> -		return -EOPNOTSUPP;
-> -	case UCSI_ERROR_CC_COMMUNICATION_ERR:
-> -		return -ECOMM;
-> -	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
-> -		return -EPROTO;
-> -	case UCSI_ERROR_DEAD_BATTERY:
-> -		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> -		return -EPERM;
-> -	case UCSI_ERROR_INVALID_CON_NUM:
-> -	case UCSI_ERROR_UNREGONIZED_CMD:
-> -	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
-> +	if (error & driver_bug_errors)
->  		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
-> -		return -EINVAL;
-> -	case UCSI_ERROR_OVERCURRENT:
-> +	if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> +	if (error & UCSI_ERROR_OVERCURRENT)
->  		dev_warn(ucsi->dev, "Overcurrent condition\n");
-> -		break;
-> -	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
-> +	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
->  		dev_warn(ucsi->dev, "Partner rejected swap\n");
-> -		break;
-> -	case UCSI_ERROR_HARD_RESET:
-> +	if (error & UCSI_ERROR_HARD_RESET)
->  		dev_warn(ucsi->dev, "Hard reset occurred\n");
-> -		break;
-> -	case UCSI_ERROR_PPM_POLICY_CONFLICT:
-> +	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
->  		dev_warn(ucsi->dev, "PPM Policy conflict\n");
-> -		break;
-> -	case UCSI_ERROR_SWAP_REJECTED:
-> +	if (error & UCSI_ERROR_SWAP_REJECTED)
->  		dev_warn(ucsi->dev, "Swap rejected\n");
-> -		break;
-> -	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
-> +	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
->  		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
-> -		break;
-> -	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
-> +	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
->  		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
-> -		break;
-> -	case UCSI_ERROR_UNDEFINED:
-> -	default:
-> +
-> +	if (error & driver_bug_errors)
-> +		ret = -EINVAL;
-> +	else if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		ret = -EPERM;
-> +	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
-> +		ret = -EOPNOTSUPP;
-> +	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
-> +		ret = -ECOMM;
-> +	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
-> +		ret = -EPROTO;
-> +	else
-> +		ret = -EIO;
-> +
-> +	if (!error || (error & ~known_errors))
->  		dev_err(ucsi->dev, "unknown error %u\n", error);
-> -		break;
-> -	}
->  
-> -	return -EIO;
-> +	return ret;
->  }
->  
->  static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+  GET_DESCRIPTOR device         64
+  GET_DESCRIPTOR device         18
+  GET_DESCRIPTOR config        255
+  GET_DESCRIPTOR string 0xee    18
+  GET_DESCRIPTOR string 0      255
+  GET_DESCRIPTOR string 2      255
+  GET_DESCRIPTOR qualifier      10
+  GET_DESCRIPTOR device         18
+  GET_DESCRIPTOR config          9
+  GET_DESCRIPTOR config         48
+  GET_STATUS                     2
+  SET_CONFIGURATION
 
--- 
-heikki
+It's only one device though, so other devices or Windows versions
+might do it differently.
+
+Tomáš
