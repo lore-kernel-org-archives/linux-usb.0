@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879735;
-	b=Nc8Nn0t5SKNNAekWJ3h4Dg9YfmFWhOBQjTffqrvQ/UhSJgvBhyiNU58se4m/Fd7ZMVR/
-	 SphmpKXWYNXKRqxD4KZ2QcRDrcwTUiFIvh68dYOInhlzgVas2v9CAfMVjyLosRl6du/MW
-	 VZeEllpbpFoDwnyqgqYXeooy0IeLIJ9j/IuR8UrznHOvEDgmmPV/ZprAwRAMY8DuRyZWI
-	 ejQM1tdc6bBS1Zjp6PzqSVcuhplmKeG6M/uPdhr591T+fWNMW0GSCT6ULd7HOmqd4pMTQ
-	 SxlnAwmdmgWx6cinON24oLgyNDjT4MVIfAiKzhi+C3FtXAhJkyj2yVqcXQlCza1oP/A==
+	t=1797879877;
+	b=Xvy+1Ew9/Yx5qjUzeKvFDLVVVU0STFJ8N1Q2EaeCxy/iMupliLM31iRw8nAvPzSPOgZz
+	 XceUBPZ2plbPqDKttYJbkOcJEb3xJYVIKFEOO6NEsvzUgM+k7jWUtEB56MqA7u0E4gbtb
+	 aLbMM1s/+bNVq5MZZlA3DXYyG/8HEGTid0SWcS3QW2c0e/T+7uLLgr3LDqoaY5z4wsFJl
+	 8tz5nAsoPJN1R/p3Hrgm+r24pkgoUvCwoeEV3SohDrmg43ylSXvaOHOAgUYTN2KhejeqT
+	 YZEgDOn+RAE4Odb6AbNeZ4RiNhwLkfHTaiSQLk0UHpWFtgQf9GjSyXdLufUjRbalqqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-	b=U1jEVXMLdawL2DBjIP+dfRhj1IAsjIyCKL9/UPJlQnt66N8DX58+ODQ1OVIWYXfTPZuH
-	 DDCcQA9gyBUG0lCjXCGaC7HnpRue8C59KKiMRN7056GOH0/NVsh1SRnSx0UEV01J2gacV
-	 gZX5Bb3YLO1RYj5MrS/eIhNCRJ6ahcfGZjS9glWYZAmnIUzM2EyCBqgsQyb37Dt00pYmM
-	 Qy0ZgafN1mR0sjzW0hNqg8zotASS1yq5B6SRQDfZYfKs8nrTUW/ZNDtwdBsZ3xz8Zf6xg
-	 Yt45iWP4ssT1lp8ix/A/FBCMAG21CJ8G6+Gzhg3dKsCTfPQ1iQ0aYB+wJp0NE8PORVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879877;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
+	b=BZrUbQFqeqAzEcNAn7s98hQszdAmqAugFqyfeV7nW3PqvKzZyeCRCBTNaLf/ab6mk8+D
+	 nzFVL1loJzc91k65ZolGUpJGEDzVgMeZoavUkjxGhZOvv3Tg9Ai31crupFiTzwt5VNW8t
+	 kJ0vv537uaYP2dtp15bf0DFhkCG6F3Qsk7LQoBSKH+8ELPm+fz3dQaPz9L/OhqKUZfJbG
+	 7cA2sfSra6HiEbjnuUBqT6gbpswjkGloYoT6mc1a4GugQmhvbCVUJjoH9XksOCRarVJHY
+	 fOROOJP0oIi1AkfrxSgHieOsQfHz4zPIPP+iSWWRLx5c0tUahLqVm2Txg8TvOifSjUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981DF606A6AF
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 19:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981DF606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C959606AB39;
+	Mon, 21 Dec 2026 19:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C959606AB39
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K1ahiEk6
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso2371a12.0
-        for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 11:02:14 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797879734; x=1798484534; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-        b=K1ahiEk6rgoVorxDtrx5URu0e9gaMLlDHqcY3hMgOpoidjCgr1tQkn5iZVkKG3WMzJ
-         p+pGX86Q3DGCTBcU/jyQIMcMN/FDX1gxwot128CR59lZSrOhsBDdnPqWQb+OETT9sR8I
-         4PiTxh5xzW1wi65a/oRPWSgqSyh1whmirhH+L2XZ92fbjmmLnSbvIVeCFhWxwweN5NR0
-         Lxr2zJuXPo8u2kbxiGIeuhxl5OoDM8Xmj0usrVZvpyVgKYA+fM+xI+3WGTDiht+WSJLX
-         a6OC73nI5IRnbhqNEn5gK1dyxVJKq0EGpm5fjb6jT0DC92hp0bznVxam4RZKQSA6Jnr2
-         9EoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797879734; x=1798484534;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=O2ygErNXOIXwMDXgc9IiqzW4lMJako9KxY0HOtXKXnA=;
-        b=dt5K4cgGsDYYXY0yJiJaeqY/Z5eRXlEOa5MJLnAAWv5gJVz5aqyv7l10bTdd9PiQmI
-         lKAFHCou2hVMH+hjaV6J3XHsLhAutCaHW/ZAkuIXn1i7kNql7Ucd0B3+cPH9E71PWg6H
-         BbT7tpnbr9ssKVuRdxM26oawtSI18TzRzVg9B5xQLEm9RxIM8p3jeH5j+A6BkhJPOw7L
-         7SE/kbQ8yDjn1P0o8SpeMvpouWmIiqSLNlKWdZOKvu8vs08DbJ4UCupD2R9aEN1oK0l7
-         4kYhX7hJzRuJrHWLgjfhK2Z6d6kLi3cvpLAEJfCTBBIaiPrLNGUaEH0sSaKyMgxj8Yf9
-         P64w==
-X-Forwarded-Encrypted: i=1; AL+hErFUOm9p0vcMjyV0HguWI0N4uYVkrE4yOX5OSAj1Adf6I7YDhcu9MsohI6AEXPZSm7pun7ldzOYG2mk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlvo7aQL7elukGN1mMS1060womfiKm7vEdGH5lMyExw8Cn2Y4P
-	qLK9sm9gcX6MpzQALuhSMhFbWvrU2cBRg1rPWrd1t2HByIZVzdQ7nKpmg+DhYSqMpts=
-X-Gm-Gg: AZFdTZfqkIyLbX54gryKJf0oGch9Wqny8Xuk8gaa6MjdtDyvxQqHGRq0pI9B6KSVDPJ
-	+SS4rs1RsCQJn2Fu4j25xt6ss2MmxGjl5zFTYkDhnQXqUIr82X7A/gfMEV+AESjk/24XrvWhQLu
-	lJpKXFlFcMzZQUPcKuHRYrsBr7BsHjwyKWTRzA9swCl8kiaW0WF9JHgwB92aFxKNPown63sVSTu
-	QVC6qd2v54Us6KNMGpsznw8YIu0Lp6xdWXKnV/Yi5QnGhvL5gkONcuo+JtKUf4vEb6IuGDSTWrV
-	IINvkgTujLmnRZBIlOhMYcIDygta5aKftCAUtqH11j2eRwMmi3/H7OBNMUbmjAPP3/QCPQKn4hq
-	3niex7jyJnd3gkQa1t+ibtg0tshpu7mKxO7cpqDYaDYkgjv7Yin7CbR8DBit1gDyeC+g/rYdeYD
-	C39iLnZPZRgX51LS1wtTOMEWXjS1hL45hsEd4EEHb6iBfPp57ExRsscjKs1cqL+0CcZcNduCgiC
-	76ZKkw7BxRrT0zNB4RdOVw0L0h6hQzdFloF6rb5l2v91BYzVWrVp5i+mJU6w+LAIikBBGiRR54e
-	MZfqIdTcwGpHg9mSKSNDRZgxh5zDh68UQzf8ykWVxF6p0fVbZcutmfoZS0oSG/Oq
-X-Received: by 2002:a17:90a:d2c6:b0:3bb:a2f5:60e9 with SMTP id 98e67ed59e1d1-3bba2f56149mr1644304a91.13.1797879732377;
-        Mon, 21 Dec 2026 11:02:12 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:46::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12c3e7sm1238826a12.4.2026.12.21.11.02.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:02:11 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:02:10 -0800
-From: Joe Damato <joe@dama.to>
-To: weidongw@illinois.edu
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] r8152: Initialize the read buffer in
- generic_ocp_read()
-Message-ID: <ayl3stOSLVqHdcxW@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, weidongw@illinois.edu,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	hayeswang <hayeswang@realtek.com>, linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-References: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
+	b=OK20s6N4GlhVdSF+eUq/dQAprTm+AYy1dc8A/aak6TIY+8mV1b8syINtzdOTJ/
+	4aIkgkmK52ukk/f1CeLYBXw/jegOwSDQi6G5S/9Xk6Ww3+5EQ53gC4Y5Q2ZlGJUD
+	I2jWCq9IHnNkrG4wPaLoze0FSKAaadKIzvORqGC3nF2Cw=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBHPRg6eClrOaiLAA--.36537S2;
+	Tue, 22 Dec 2026 03:04:26 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wD3_1s3eClriq8yAQ--.47680S2;
+	Tue, 22 Dec 2026 03:04:24 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Neill Kapron <nkapron@google.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] usb: gadget: max3420_udc: do not hold udc->lock across kthread_stop()
+Date: Tue, 22 Dec 2026 03:04:23 +0800
+Message-ID: <179787986387.243262.892579999336965583@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -108,75 +62,80 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221-kbug-l2877-v2-1-ec21f8d8e4fb@illinois.edu>
+X-CM-TRANSID:Bw4BCgBHPRg6eClrOaiLAA--.36537S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7WrWkWFyfKr4xtF1UKw4xtFb_yoW8Zw4kpF
+	WxG3yrJr48Zryv9a1xGw4DZr48G397WryDGFy3KayI9w15uay3JryxAF9avF40kFW3ArsF
+	qF1aqrWrAr4vkFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUEbAAAsc
 
-On Mon, Dec 21, 2026 at 11:18:42AM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> generic_ocp_read() returns without writing the caller's buffer when
-> the device is inaccessible, the arguments are invalid or kmalloc()
-> fails, and get_registers() copies uninitialized memory after a short
-> transfer. Callers such as ocp_read_word() and
-> rtl8152_get_ethtool_stats() ignore the result, so stack or heap
-> contents reach user space, for example via ethtool -S.
-> 
-> Zero the buffer before reading and allocate the bounce buffer with
-> kzalloc(). Zero is what kernels with INIT_STACK_ALL_ZERO see today.
-> The 0xff used for failed transfers since commit f53a7ad18959 ("r8152:
-> Set memory to all 0xFFs on failed reg reads") would make busy-bit
-> polls time out on an inaccessible device.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: ac718b69301c ("net/usb: new driver for RTL8152")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> Changes in v2:
-> - Zero the buffer in generic_ocp_read() and use kzalloc() for the
->   bounce buffer in get_registers(), instead of initializing only the
->   ethtool stats buffer, so every caller is covered (Sashiko review)
-> - v1: https://lore.kernel.org/all/20261214-kbug-l2877-v1-1-8c9b8371f041@illinois.edu/
-> 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): drivers/net/usb/r8152.o;
->   no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/net/usb/r8152.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index d3bb7ee9c9bf..c2892b33b482 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-> @@ -1372,7 +1372,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
->  	int ret;
->  	void *tmp;
->  
-> -	tmp = kmalloc(size, GFP_KERNEL);
-> +	tmp = kzalloc(size, GFP_KERNEL);
->  	if (!tmp)
->  		return -ENOMEM;
->  
-> @@ -1421,6 +1421,10 @@ static int generic_ocp_read(struct r8152 *tp, u16 index, u16 size,
->  	u16 limit = 64;
->  	int ret = 0;
->  
-> +	/* Most callers ignore errors, so do not hand them stack contents */
+max3420_remove() acquires udc->lock with spin_lock_irqsave() and calls
+kthread_stop(udc->thread_task) while holding that spinlock.  Calling
+kthread_stop() in atomic context is invalid because it sleeps waiting for
+the kthread to exit, and it deadlocks whenever max3420_thread() attempts
+to acquire udc->lock (in max3420_start(), spi_max3420_rwkup(), or when
+re-enabling IRQs).
 
-Yea I dunno about this patch.
+Remove the spin_lock_irqsave(&udc->lock, flags) and
+spin_unlock_irqrestore(&udc->lock, flags) around kthread_stop().
+usb_del_gadget_udc() has already unregistered the gadget before
+kthread_stop() is called, and udc->thread_task is set once during probe
+and never modified afterward.
 
-I looked and all of the callers of generic_ocp_read pass in valid data (unless
-I missed something), so it seems like the failure case in the commit message
-is hypothetical; a future caller could pass in an invalid argument and cause
-corruption (?)
+Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-I dunno.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-The patch is technically correct, but it seems like this more like making this
-code path more "robust" and I'm not sure it's really worth it tbh.
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/usb/gadget/udc/max3420_udc.c | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
+index 6dbea43022a7..4779d9c74d55 100644
+--- a/drivers/usb/gadget/udc/max3420_udc.c
++++ b/drivers/usb/gadget/udc/max3420_udc.c
+@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
+ static void max3420_remove(struct spi_device *spi)
+ {
+ 	struct max3420_udc *udc = spi_get_drvdata(spi);
+-	unsigned long flags;
+ 
+ 	usb_del_gadget_udc(&udc->gadget);
+ 
+-	spin_lock_irqsave(&udc->lock, flags);
+-
+ 	kthread_stop(udc->thread_task);
+-
+-	spin_unlock_irqrestore(&udc->lock, flags);
+ }
+ 
+ static const struct of_device_id max3420_udc_of_match[] = {
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
