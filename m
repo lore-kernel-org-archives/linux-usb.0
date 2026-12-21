@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884355;
-	b=cqRNiQz+A3BHE5xQWz+DdBhdrlVTK4D7CVg9dTjODVa8/ZbO0NUm/TyWINGnDzPuyzW5
-	 FXk+BeAulFta/rLJo6uijgk7K0fBC+mDG042rmmPigO7N0aOlyGwbFiBJzHAAmbsihJ7d
-	 JjeQqSTLnvuhcmuvxO8oQIwUxhO5+ebt2TsbGEUmCi0DiVDYFlEGEM+FG5ZUK0IlQWaAe
-	 4wlUl49gLR8ETgRfTSuw9wr8QlD6BeAe4NY5u64OMhSh/1zFDgp/zFd9Ikb2dPYmCUuu6
-	 EuHCNxX/PG6JC3C9TIxSkzD5Ht/FTMJsIphSQz4wlx40kECflzrtRVSpfqGgGk5FjCw==
+	t=1797884612;
+	b=vPOuyaNJyz4lmjQ0WxtL/rsKIsghF0XV7Q2NuN1A01MbpZSZwKPf7XJKs88w1O4p8Tz2
+	 2w7xzoiFVGsoa0iFXXICChNBdA+GvZaH3LX4BKjWmvAuL7qnHER/tDiSGSEQwaNX8kX8D
+	 7Bymmf12GV4m+NhmSryz9Wh76yeGr0hPkj6BrTad+jiI0EbOeXVf07bvgO6fixf5bl+Ng
+	 fq4fuWJToHMtUOalgYKax3N11yxGe4KiwoU4kSAZrtIrZ5iiFzQnTj/eup0Sn6A/8seqP
+	 3fgBEhLIt1bLA7IqC/fm2MgCEoYyJa5q+WTQN3SasYUjwvNkmc8rF26P+3QRbe2dNjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3HAcLzkAF8ypD0LeWViCCwxXo5Tq7SJpdG3JSD0hNlg=;
-	b=42ihTIOphcnNRWDzraVSwC0RZFBO1SycMXt4x2Beo2xzPkneVNxmcZUJkUTFxC1ALjVJ
-	 PrK0tCNeq3m+WE9y4qmKELvQ29GAS4paoBCcPokA8+4QVYp4BVJwrgx7f15amhToQXpab
-	 RbNgHg4CkIncLjCGVz7SHaDkEB8fK+8GwOJpY6ukB4IFIl9ZdOfFBlr3NO8W1W7AMgHEB
-	 NAjHts9jpnARqGO21uSSNC0Bh2MzziTtf+y8gOufDdNGf5ekOi18kaiE/haS0bBDepFaJ
-	 nxPh7uqQB2/HdNPEn336q29yyF9df1x+MF7kYND+5SUQPesMsODqYFQCnjAPLIYnN5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884612;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ax7GKRBEEWEKZtY8jMjt5CEuw9FIiW+6G04buku9II4=;
+	b=nVB3oACjD+ASiGa0xUCvXPdkiZo5MpkX4UUoljZGjioUGrxwt4vI5JRXxwUwC+G0UHoR
+	 h2HrevDk/+tZdzz0iId9SIU5pW5/6+PEEpp5nOrwd6Lfnghk5RWZCGNZCpemGNI9qY1l3
+	 134EidhuYo94BiyVg8/i8DM8PwfrrxCRrUZTCIt0f9EFm0RoZGDqUW24L8uO0u1JFsc6c
+	 6gLGL26twYLi5qFA9+tt+msD4SXE9OfkpPLhFF7pgjuxAMSmoGPC8C+jqZZALYuFFvxv/
+	 nCNE9+6X1XKQcEWTtw7IypEJxBqyH6DBAqwyZPgOHN83TV/WRdkn13nQKpCEDvCypDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Utqn4Hen;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4XQO1Eu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFEC606A334
-	for <linux-usb@vger.kernel.org>; Mon, 21 Dec 2026 20:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7054B606A31A;
+	Mon, 21 Dec 2026 20:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Utqn4Hen
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874331F000E7;
-	Mon, 21 Dec 2026 20:19:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4XQO1Eu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593871F000D9;
+	Mon, 21 Dec 2026 20:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884355;
-	bh=3HAcLzkAF8ypD0LeWViCCwxXo5Tq7SJpdG3JSD0hNlg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Utqn4Hengcp8tuLM4Nu+ANfJBmD8GPRKMz6gy8FhS//f/YFLeA7X74pAPyKYp6IXf
-	 ND2jAbzOE/9FsWlFGen3mhNC+5vzZM3IwNIVHDHf6fHaK+/scLNVXJ+K5AKh+woPV+
-	 LV8CR5r7C66HlaR0zCiONjPABCW6kN8xXIUiLBal2OJWE/QfewwP4W1wyRvUdOGs7O
-	 sPF/T6Vg0NVdemFKQfcfQbRsJzymv1wsaihQnAwCbmcR0Cm+OvCgiZayWXUoB8PmBx
-	 j9Oco4AqfGG9UMK5vA0jihcUHJkZAlMXK0kLg4w4rsMoKTPIGXVvN3JQAjFs7QuR/G
-	 82Eeod4i7uNTQ==
-Message-ID: <sashiko-outbox-283224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: max3420_udc: do not hold udc->lock across
- kthread_stop()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Keqin Zhang" <2024302183046@whu.edu.cn>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <179787986387.243262.892579999336965583@whu.edu.cn>
-References: <179787986387.243262.892579999336965583@whu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797884612;
+	bh=Ax7GKRBEEWEKZtY8jMjt5CEuw9FIiW+6G04buku9II4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J4XQO1EupryjgzjKu2VT6syyiSVVQZOAc5ZpRd7YD1jdY3U/W2LLP86ughPR49tuA
+	 5RpJsuIuJiyDmaBEWEMCkn5hEU7h9Xqyna7odGozY+0Q8fYrcCRPthXFt7z5+4V3ZT
+	 kJw27Xsk34+LFCZVB/I3kf2ZSjGXqx2e+S9NQhboGuJcaPV7sGqYVq853fgMua5OIH
+	 NtHwhgFxfmnSC8pPLn01KVZXl3FanHJiXK7tz72hvXfUGh9qh06KMmg0xtIF28Hd0J
+	 Uch/KjWOsU0kf7srw8bRNxaTAUqD6+Yx59IDpYVyPtePsOUhqN8C/MFC4aw/nyAH7r
+	 ft40nD5OX7VfQ==
+Date: Mon, 21 Dec 2026 20:23:28 +0000
+From: Conor Dooley <conor@kernel.org>
+To: azkali.limited@gmail.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Kaehlcke <mka@chromium.org>, linux-tegra@vger.kernel.org,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: usb: Add the NVIDIA SHIELD Portable
+ controller
+Message-ID: <20261221-skeptic-tarantula-1549b5f8848a@spud>
+References: <20261219-shield-portable-controller-v1-0-3cd2ef619009@gmail.com>
+ <20261219-shield-portable-controller-v1-1-3cd2ef619009@gmail.com>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -60,27 +63,27 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:19:15 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OtMG5RegtJ/CT9ZZ"
+Content-Disposition: inline
+In-Reply-To: <20261219-shield-portable-controller-v1-1-3cd2ef619009@gmail.com>
 
-> max3420_remove() acquires udc->lock with spin_lock_irqsave() and calls
-> kthread_stop(udc->thread_task) while holding that spinlock.  Calling
-> kthread_stop() in atomic context is invalid because it sleeps waiting for
-> the kthread to exit, and it deadlocks whenever max3420_thread() attempts
-> to acquire udc->lock (in max3420_start(), spi_max3420_rwkup(), or when
-> re-enabling IRQs).
->=20
-> Remove the spin_lock_irqsave(&udc->lock, flags) and
-> spin_unlock_irqrestore(&udc->lock, flags) around kthread_stop().
-> usb_del_gadget_udc() has already unregistered the gadget before
-> kthread_stop() is called, and udc->thread_task is set once during probe
-> and never modified afterward.
->=20
-> Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+--OtMG5RegtJ/CT9ZZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Sashiko has reviewed this patch and found no issues.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179787986387.243262=
-.892579999336965583@whu.edu.cn?part=3D1
+--OtMG5RegtJ/CT9ZZ
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymKwAAKCRB4tDGHoIJi
+0mZyAP99iaiROA0QeK5WAP20uP2ipIyg91VaIgz7WkWJ4C9R7wEA5JB4z53+9NRe
+pfihlTr5iiK7uH5gw1WSY4VravqxbA8=
+=Q9TG
+-----END PGP SIGNATURE-----
+
+--OtMG5RegtJ/CT9ZZ--
