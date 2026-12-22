@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797966815;
-	b=XrS1F/sS6lIpP9pC/ZKDueq5oikSSFc+y1gKbPjAcqsMQQA0QZG0at6OWiKg88+fNaZb
-	 mWzx0PiDuzmvtqhcR67u/P9h0CeQmHll9aXu0K6GOcGv3gnU4vN/G0q3d3uxqdmGQbcOW
-	 TOL85cLhErpa01fZpQlu850oJYfkclU4ndkVk9T1fX1whdXu2KgKagxYM/Gge1HwY4Y1j
-	 qV41x8jpKGIGqvX93LsOexcpHe+4s/eqfbF7Dvn9ZHlQcKwgjdodcYxtX5fjLk67wZ+OI
-	 osQ/gEqDG5AKl6o2Ji8PTw10o4oEQ+SyICKv54FkUoEQyGenu7FjqhZcNdge4kybT8w==
+	b=NAQ3c0fWry4SizLKxzleJ6uIiFsHNaZUXSKf4/5wlvW6rYugNzTJaHgi+GfaNC9SKwCc
+	 K6pJ7Nva0sNBWDunb+2MmaJ6d3Xv83IJ/EW4lOzzt5515+yiFd3VPYkCm2KNiNhvADd2P
+	 qF6iwBMvCnQmEpXSovabPLwVhO0oBx9h1fE+kV2A1e/737B5mBWdqhuv6Jkit+bi6ocwy
+	 LiVBbnaP69A5Y3OI/8DJisWfuuVk5vIhljYrKt7VxW7dg3l6u92X1m/2n1n53RVgO0DhQ
+	 E3Bobto1Cg2DGSKfeBoGarA+MTcMvlXCWIKU4g3uQ+EkAQKeFX/kQy3nWaviZ0RY53g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797966815;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hNXVZf+dzDkM96K6QlkqaNMtmrlxgVBeEPf5hdMykzg=;
-	b=kCjZMTdHGkdPfzmA5T7F7Qg+zroXzgM+Q6MO24EcfFtpmrdcMd4x7N88pa09txO7SX0g
-	 wtRVYgM3ffQJEg23wxIz1s9zSUOX7tbUsWroGVQsFZVtoCgXIe8hlftXyIxoQ1st5ymC4
-	 Uw1c2qCR5k3RVCD0Og4e9UZR6Z1TSMPwh3DFfhB/rfIJ6cvAECnUZK4LYMAlEpFk6iSpI
-	 EfFdRWPKs2OALraVdIBgfti3BPBf862yGC3VxVFbdYJT9sOYg6E5Efm+WJw5OcDGe8wdE
-	 dHkJfQzJ8wMeB/iz9Is9GzNsstl3q6TNIkulH0M2WrkBx/hq5DhAFF/4FnDFOjB95MA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+	b=IHUY7cNRLyRz1mXgNOc1HmwMs3UpTliw7P9Y+yjSKZDVSDogmjwx78IsQTGjTQ7sIAig
+	 tnn6VygcyPKBgAKcLw0DH1tsY+/a86XNud30fh+7zrB5Wpt0zyFYoe4KjOdjggrCcxW31
+	 yR5P4o/I5bSoDa3m9Mwt6xwaJaSjCmWJ1JQTNrzVWY6iK4XcSe7HChLT/RRPdfGPXllMQ
+	 iYoC18gseYqTivxzSy0uyj/1SGtOzZyiSFJDfGdGCUmgn+ENzKcPSpFUOiLf7LC0j3/oh
+	 lw94kLsM0vcoY35EIm/NWqpgxdnhPhcFURAl7mzroI9/x41eriedrlu0b0yA3Ikog/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFw7RRBZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w6/XCE2/";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E9D606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24F2606A339
 	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 19:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E24F2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFw7RRBZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB431F000D9;
-	Tue, 22 Dec 2026 19:13:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966814;
-	bh=hNXVZf+dzDkM96K6QlkqaNMtmrlxgVBeEPf5hdMykzg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YFw7RRBZhK7TESr+KXBsVqIeZIhOMarUmzUWEkFIwfOQp9pWGBCRdO5HHJKF9iqSH
-	 khLYkSGHzfeOYznzTL4KdJRw59wSz/UR+68bLFFymeSVou2J1pMZc5uGnEnMgov+Id
-	 3/SogonSPDW9Z/bCIqS0LzY2xiy7ODifSbp94tGLlmfgEl8ZogJKHakqIIQ7cq38KH
-	 u78aP87aV0e7Y47f04xCnFt9G3/9A2p/aXTwZZVgzjbEku/ufcY6v92K1+Syq6kQCh
-	 bIZj+ZZ8bMt16MCT3yJVqvmmXG2wZopowtnFg1ZbORvh1JoZJHJZm50n80q4tIEmSo
-	 VQtNU0OmLzDjw==
-Message-ID: <sashiko-outbox-284866@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] usb: typec: mux: ps883x: Fix unbalanced
- regulator disable on cleanup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261222-ps883x_probe_cleanup-v2-2-170db63202e2@oldschoolsolutions.biz>
-References: <20261222-ps883x_probe_cleanup-v2-0-170db63202e2@oldschoolsolutions.biz>
- <20261222-ps883x_probe_cleanup-v2-2-170db63202e2@oldschoolsolutions.biz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6/XCE2/
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso529983f8f.2
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 11:13:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797966813; x=1798571613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+        b=w6/XCE2/kH/V8Esn5n73DKDrlwtBKnsZ3B5IlKbTSaOFBSt/kgzr8uIM/e7Zfk83oq
+         OEJsWBVK+Mq/JLqq1HT/eDFctPTJkhEWUGrDGKFEkHDi+NYOPmEW0B9Yl9T0bCI4i8IF
+         q2H1zrQY6CD3niXBrac8EkVh8457ePFjKpZL5B6EoLO6JKpeTSNYcm0XjudOGNUiDGfT
+         ROafld2cwvwjppdXSgwQgk0GFuZl0Hy9xNabLuV8qdp2TUuqkCPzfA+YWTn6yow+7qpU
+         Ujz9Oxxa/Ib+t5BtgbSe7q06X1dMgf0n+CoDJwxurepEJtM2UASbTt0xSDtM3QN5kb/R
+         JCRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797966813; x=1798571613;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xJ6ljSDf1kna4sgSxPM+D26s1rDh1ueesQr3VmBXquk=;
+        b=xlo//hfMgjBJiK+/ohPhp5NzDkq3rPRtJskN3GbkG5iewqq11wxJlFiBaeVLURJEf3
+         srZmP0s6F/CWxFzeFdYOhKXTUD16Pdpzn8Z4nbIO8gRuYOYaucFQ0EZkhpaRlrbXQ+/Z
+         b9SojAl8d5+ChNaG/lcT25ZZ38fm7BUyVyCydk8cj8V/Bn2AvS8fw4S+GaY/0f0t/+Gi
+         y4SCQFqt0qZ8I1bh6AWZcOvBAI1EuSiH6FqAIhGcPG8X6JA811sVmlH5BA6cZXJMN5Z5
+         sF6ublaFmTsqUiFmDYHNRbkJfHvETyf0v2pluGdb0YoNLDUTUuT/5XoVM3jAETwGVn7n
+         OWQA==
+X-Forwarded-Encrypted: i=1; AL+hErHsVOUzw6cGzLhlYqLR9ixOzxALNp5Dzv1w8bVCEpsUc2ZHBIZ3Rln847VSX3zsehZ8rM9tn0LR+jU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqOnJyvtqS9ly8YZhgwgW7AN7tq0GhegPnmJs2cTaK7/E1ucal
+	aH4r4G3if0ddFtDjicW1rLAYK61aqY4PhaKu+aPPHiaZ7jmmkXlAsrj2
+X-Gm-Gg: AZFdTZcOBFviRKUyEXngvWwfwXoR1wWNOjhmhsUhrlq/rQqDC+0D4OVxtrPLtDL8Azn
+	Tp9c+axSWuzjXGM/U7Vms/rnQNytU6H+PNQWG7gLjJjUvHxA0oSIVHLFI0jqwi5ytCCwxXquo9A
+	Flt7kGKSevP0aBl4WeZm27QGeKiUYZPv1tjtYdtthQet/JuSsSJdEa9OyBLGjT3UOL/JeDKC2H7
+	2Q0EfjAi8axgbEqmsnRLVG/EgH2I4yZB4pjkqReWp98yckOutyGLXd0uUR4wLPCkbCvh2QT6Kw0
+	HQvbTG1hpZIinYh0RUq3Lt/BwozfA7dMhrP7t2NBjF2Kp2VbdDjY0YBBP2vZ0rqHKVgu03vC0tP
+	ajYg1hP7SgJ1qCVReK/OJfUY7qk471cV60TyoAqE8pmnYXXJ15m599pv6TBwh01AwkxiY5xu8Nz
+	qlE+U59vyBYqNVs6kOtZKvvC49jcfl20kd+bAYY4k2wrz0XtUyPFxy+YBwk9+KgaSHfElrlkDP0
+	z1IB7ZJpTxDuExsttOKiad5n9Dkq6d3hHjOPtPppCmcuzVWpFuaBBeK9GwpSRwO0oX/WpiWzH0p
+	AGpyhq5SXJM1Lys/XoFarTm+lMujgDI92fB/MFNDotrS6IAyR8RTjGhyimp9PZBedN5SrKUrBRD
+	QCZux8gjOoFUaJNRUAVqlCkO62lKGN6hnY1/lsKQUgPQOKuziAoVrqk8tPXfUQ93yujk6kImCDq
+	iF/+MI02quHAx2cawUbRNPq+Du1ZlxwBv9dg==
+X-Received: by 2002:a05:600c:8709:b0:4bd:cf90:1525 with SMTP id 5b1f17b1804b1-4bdcf9018eamr58696265e9.13.1797966813201;
+        Tue, 22 Dec 2026 11:13:33 -0800 (PST)
+Received: from kali (adsl-218.176.58.241.tellas.gr. [176.58.241.218])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46fbcbdsm148840555e9.4.2026.12.22.11.13.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 11:13:32 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Rosen Penev <rosenp@gmail.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Subject: [PATCH v2] usb: fsl-mph-dr-of: don't fail probe without a vbus-supply
+Date: Tue, 22 Dec 2026 14:13:22 -0500
+Message-ID: <20261222191322.89219-1-lefteris.koutrakis@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -61,109 +100,59 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:13:34 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: typec: ps883x: unlocked retimer->in_reset race in
-  ps883x_retimer_remove()
-- [Low] usb: typec: ps883x: unlocked ps883x_reset() race in
-  ps883x_retimer_probe()
---
+Since commit babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+the probe calls devm_regulator_get_enable_optional() and gives up on any
+error. That function returns -ENODEV when the device tree has no
+vbus-supply, and none of the PowerPC device trees in the kernel have
+one. So with CONFIG_REGULATOR=y, USB stops working on these boards:
 
-commit 4deb503c63cbf5e69bcb3ed03513ea0d89d6a98b
-Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+  fsl-usb2-mph-dr ffe22000.usb: error -ENODEV: failed to get vbus regulator
 
-usb: typec: mux: ps883x: Fix unbalanced regulator disable on cleanup
+The supply is optional, so just ignore -ENODEV and carry on, the same
+way dwc3-generic-plat handles its vbus.
 
-This commit switches the probe error path in ps883x_retimer_probe() to call
-ps883x_reset() and guards ps883x_disable_vregs() in ps883x_retimer_remove()
-with !retimer->in_reset so already-disabled supplies are not disabled again.
+I ran into this on a WatchGuard Firebox T30 running OpenWrt, which
+carries the same regulator patch on 6.18.
 
-> diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883=
-x.c
-> index 7557905de7fa6..709172e061cef 100644
-> --- a/drivers/usb/typec/mux/ps883x.c
-> +++ b/drivers/usb/typec/mux/ps883x.c
-> @@ -569,8 +569,7 @@ static int ps883x_retimer_probe(struct i2c_client *cl=
-ient)
->  err_clk_disable:
->  	clk_disable_unprepare(retimer->xo_clk);
->  err_vregs_disable:
-> -	gpiod_set_value(retimer->reset_gpio, 1);
-> -	ps883x_disable_vregs(retimer);
-> +	ps883x_reset(retimer);
+Fixes: babf965320a6 ("usb: fsl-mph-dr-of: add regulator support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+---
 
-[Severity: Low]
-Can this ps883x_reset() race on retimer->in_reset with a concurrent
-ps883x_sw_set() call?
+Notes:
+    Sorry for the quick v2, the Sashiko review pointed out a cleaner way
+    to do this.
+    
+    Changes in v2:
+    - Keep devm_regulator_get_enable_optional() and ignore -ENODEV instead
+      of switching to devm_regulator_get_enable(). The latter falls back to
+      a dummy regulator and warns on every board without a vbus-supply
+      (Sashiko review).
+    - Dropped Suggested-by, since the fix is now done differently.
+    
+    v1 used devm_regulator_get_enable() and was tested on the T30. v2 is
+    build-tested only, I don't have the board in use anymore.
+    
+    v1: https://lore.kernel.org/r/20261222184937.70785-1-lefteris.koutrakis@gmail.com
 
-If typec_retimer_register() fails after typec_switch_register() succeeds,
-typec_switch_unregister() only calls device_unregister() and does not wait
-for an in-flight ps883x_sw_set() callback.
+ drivers/usb/host/fsl-mph-dr-of.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-CPU0                              CPU1
-ps883x_retimer_probe()
-  typec_switch_register()
-  typec_retimer_register() fails
-                                  ps883x_sw_set()
-                                    mutex_lock(&retimer->lock)
-  typec_switch_unregister()
-  ps883x_reset()
-    !retimer->in_reset
-    ps883x_disable_vregs()
-                                    ps883x_reset()
-                                      !retimer->in_reset
-                                      ps883x_disable_vregs()
-                                        <-- double disable
+diff --git a/drivers/usb/host/fsl-mph-dr-of.c b/drivers/usb/host/fsl-mph-dr-of.c
+index 7d46586e2e21..f8d44a011ba2 100644
+--- a/drivers/usb/host/fsl-mph-dr-of.c
++++ b/drivers/usb/host/fsl-mph-dr-of.c
+@@ -248,7 +248,7 @@ static int fsl_usb2_mph_dr_of_probe(struct platform_device *ofdev)
+ 	}
+ 
+ 	err = devm_regulator_get_enable_optional(&ofdev->dev, "vbus");
+-	if (err)
++	if (err && err != -ENODEV)
+ 		return dev_err_probe(&ofdev->dev, err, "failed to get vbus regulator\n");
+ 
+ 	for (i = 0; i < ARRAY_SIZE(dev_data->drivers); i++) {
+-- 
+2.53.0
 
-Because err_vregs_disable does not hold retimer->lock, a concurrent
-ps883x_sw_set() can either double-disable all six regulators or issue
-regmap_assign_bits() while the retimer is being powered down.  Taking
-retimer->lock around ps883x_reset() here would serialize the unwind.
-
-[ ... ]
-
-> @@ -590,7 +589,9 @@ static void ps883x_retimer_remove(struct i2c_client *=
-client)
-> =20
->  	clk_disable_unprepare(retimer->xo_clk);
-> =20
-> -	ps883x_disable_vregs(retimer);
-> +	/* Already disabled by ps883x_reset() if the retimer is powered off */
-> +	if (!retimer->in_reset)
-> +		ps883x_disable_vregs(retimer);
-
-[Severity: Medium]
-Can reading retimer->in_reset without retimer->lock here race with an
-in-flight ps883x_retimer_set() or ps883x_sw_set() callback?
-
-Cyclic OF-graph links between consumers such as pmic_glink_altmode and the
-retimer are marked sync-state-only by fw_devlink, so consumers are not
-unbound before remove(), and typec_retimer_unregister() and
-typec_switch_unregister() do not wait for active callbacks to finish.
-
-CPU0                              CPU1
-                                  ps883x_retimer_set()
-                                    mutex_lock(&retimer->lock)
-                                    ps883x_configure()
-                                      ps883x_enable_vregs()
-                                      ps883x_release_reset() /* 80 ms */
-ps883x_retimer_remove()
-  typec_retimer_unregister()
-  typec_switch_unregister()
-  if (!retimer->in_reset)  <-- still true, skips ps883x_disable_vregs()
-                                      retimer->in_reset =3D false
-
-During the 80 ms sleep in ps883x_release_reset(), the six supplies are
-already enabled while retimer->in_reset is still true, so remove() skips
-ps883x_disable_vregs() and leaves the regulators enabled after unbind.
-
-Conversely, racing with ps883x_reset() before it sets retimer->in_reset to
-true causes remove() to disable all six supplies a second time.  Holding
-retimer->lock around the reset and regulator teardown in
-ps883x_retimer_remove() would serialize cleanup against active callbacks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ps883x_pro=
-be_cleanup-v2-0-170db63202e2@oldschoolsolutions.biz?part=3D2
