@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962262;
-	b=peeHGX/6xn4xfLn1dYh7QKqgchXlTMxxDL5BCKEOgAZNQYqP7beLek7+dK/A5MgEDVnj
-	 DLfpboZPaYZynMHfrcj64ay6SnvF4SKrecaYGKUEeI/qUOg+LOzUD59AESn4H9F/LgB0o
-	 L9/z6cfOp0DLNJDoDGjUOfKQvKZlGXjPjdAeKttyVWofEN35TnuywCD6HILCRF2NppYvj
-	 pfCqK+n2tJ+OqHBHfkgrhOZnldmKigUpbUp+Ec/GEp7asn1WFJYsl/3LulLoCWD+L1yrE
-	 XfzTqulyoXL6LvuzfwIlKsvGw2QGVg6PtEUJ6Khgs1e39yzCSMFXIKQSjyYzPnWJ40A==
+	t=1797962263;
+	b=ry1XCkoO4R+y2jPb/gRYg7yh9AyFJYNG7YFgfleJ48ESChnE5gs8YT70Q8Z6rUgp6Iwt
+	 unE/8J6jqWTzy2gVyBKLAo9FugBdg73qCCaT1TuNSoPwuRs93kUHHBrCVk0ikA5FjA8CE
+	 N8XBepr8JxNZw+n7Wb9lZ5tRI/R+gaOmYzxsmpQ1lq1csD6jhhXxp3yuk/JU69VgDV+dM
+	 eCs3nhLhBH1ikhsP7zniKXi2xlBZ6QzfB+dx7rMV/ulx3J/phwKmsnKSi6ZvbWY7nWqt0
+	 ffvUSLHfaP/Z4MyvsPsxgnr7p5YNz/pjWg5cs7gIGkpmcIT3+LF2A9uksv/coLxsEIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xe92A/fM/hbBR0jUl5e0jYKJ9cAmqKnqsSgpPD05sCU=;
-	b=ZFBF0DxNHrkrDB1SGsDBHMri8BUcE6bPh5Kml3eA95aT+Ha1cWhHttUSr2rMVpOsCbTw
-	 Ogbpiprq9udDkFJdbSfwTEOLLwV63EHl14GVTvCao3sqb4Pd/qJt6169pKKXHGzL0JUg4
-	 it5zMwzO5q+A+LEmwEh9uox3MOBM0qnyJU00lyhxwucpdGjq2gjUDi5B4i5ZrO3Ml5hCJ
-	 Jz3BgJxQuouJDtCo2G95hkZIK7ZUSufNpuDb1yzDLs6k5l/gGyT/BD0S5gv37oq7fADkI
-	 pRU53RcTFLcd3xqTXNg1ZnX+ti5/JNkoK3Ky/09JKt8RVviMIdCctzGY/Xzp4kkkVmQ==
+	bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
+	b=xpPno+ZgkOmp+oc3c5oHfQzuShm0LUZtm/qzBjYL47oeFMl9aGY4b+QMwAiQDXuyXfpO
+	 CH2F9fQVIOkN5YNQ5c1cNWHuJMb6/ngKxHUvtm50eGqyamUc8UpB524qQN6WVI872U37R
+	 iAQt+FBhAo9TKtsKVrYJE7LMldh3WwquS7Rv7x6Pq6mO5+tUFg4mfU0c7Z1LgW0uwBhji
+	 v86dcIaqd9RbjcZrOxxVX2Asociyb79loKtrGSu6urpbn9/e04or/bctUUhTsKeuyNygg
+	 vWsFfYFF9TZzoOagcHqI/JHW5ndXz5/SViw7Rm2gekfppRjlyICkYbObZs7SQ3/llBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MyWKK5fS;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tx9M9GPx;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860FC606A6B7
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 17:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860FC606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87522606A6BC
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 17:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87522606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MyWKK5fS
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so681649f8f.3
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 09:57:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tx9M9GPx
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso651788f8f.0
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 09:57:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962261; x=1798567061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797962262; x=1798567062; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xe92A/fM/hbBR0jUl5e0jYKJ9cAmqKnqsSgpPD05sCU=;
-        b=MyWKK5fSKeNzuM+q3/nBOGmkUAB3mWDXcvdoYWZptJHIOvEiGkBof13/Od1SMUd/RU
-         YtAA/TIqx8f2gmbKuJemnP7txt8Si3czIAmGu6zKwVH/BJwIpIp8ULH3WB0rf1jZMHbu
-         lhfYLSjFRnNLAVUDaEg3s8hBvUDfY0KpqtLEz34K8rPkDa9ar1YJ0jaLR6BPpQKfcLVk
-         sfzS9XmBhUd3fdOaEAXAaHdMR2WTjLH6lIY+VJp8NYkxC1wiSZIv2Ea00GIVNexYDIgZ
-         JRl/NEi3eMGNW8PjloaENKdcqZ2h/9zFiRgxEo9i8QPcoPUoCI1jKOU8bdzFLJl4P12M
-         QjpA==
+        bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
+        b=tx9M9GPxRH1r9bEYGZqTGj13WIX9bbXATB9iUCIQI/px9mrrytQbd9uWsOfdBR4GL9
+         oMCrLpXn5gOhWwtGbI61Fsydn+wEnu/1ihbOn6G432W2n4IV7jiOSv6mqlK1vrCkplaj
+         qSxjM2wldi6g5itRNG72n2g49ScOLPTqtT/RobWdDS2ggx2pWUm2NCto3DNCi/g18YA6
+         4yJo7eWcYaQEO2/4Z5EIHzRG9wvA7F6vgm74SrDM6yMdLFf7ycYKHCpR4icFWKt5Sqps
+         Q7nroRQdqNZD0ldSXjtUNY4NUJ/l+qPPzuni9Pm+YMo5WvTGUFO8vGwvLaO3jwDoZisZ
+         5pqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962261; x=1798567061;
+        d=1e100.net; s=20260707; t=1797962262; x=1798567062;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xe92A/fM/hbBR0jUl5e0jYKJ9cAmqKnqsSgpPD05sCU=;
-        b=bZYOTL57kn7wqW8U1Ws3RJozmPLiLjkyhi6cgU4JugnU5u+4KpE5aMcLmCw9f3usco
-         vsJjIsVGicqxzKcFnntHEG565mgXUuihGLSOvcjJ38MVvSdgishCxJBYuD5OLcSZkplP
-         RVNZxgLQD+iKD8RiYk4vqQUoLguhiVjBBQFJ0xhw6JzwfTt1PPumpCyNY64uhiNnZfhX
-         Aaatdzqy8RpNUjKqHNX0OIUhHWk40PTc/9T8EaX5eA6CWgn91yzM1QHXjraiwvBGsi7C
-         ZOa0gUy5fPQzNu2WIGf5gEAiYGZxDNn/E97VsNOOwb9a4lTYqv2qLn3pijv8dQILnfJ/
-         C+tg==
-X-Forwarded-Encrypted: i=1; AL+hErFFoafyC3SFEVNBZa3sXy/SUAcC173by2LahWOek2N5YN3kaceEN63Al50Ffdlbt513Hx3bG2u3PRc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/K0wXZZMF9CDQN0+E5gnbqjmVB8Q1sJQeGpjJZ8JM4eHZKcX0
-	y3QWph3VuRLwasN3qPl3SvhXcj/9lxWkJXy779nFf8BrMjA8WgAI0YgQ
-X-Gm-Gg: AZFdTZchMgaRXIt+oXjKqCgPRhZflqj1w7jlhvUfwYTyV98AGhi9tZDMcfavWdp5Kda
-	pm2W9tHyVBh+VxfIzZfefHOZ5/+rApTGRCLCoN6ZLSiktnHb5YIjRNOxCtjcuF4DXQDgVxqwzgX
-	FS2z0VDo7h93V2rqqZbWsuNvDD7JLcrA5mcZYR30AwYIjlVjiDFq0ywwWaMojlTQ+Ins/sT/0/B
-	bGpzo2yY5tAUKrGvlBFsecQspRKve8kfFY/155jAs7mVa4oYnX1JrnCmkFOENHENMv/i3d4jkbK
-	CLrr1dNmtcCRa4BvJyTykiyV56xbtmPBo9kculDK2gEIolCvfFrbaW0lFYun2xii71WQlT19XmB
-	MVH9A+aNtag2jZ3p3iKYsDkoI1wqGA3tfnDz9K8amh0ad4hx8MSSsnrfDaaym37g2efHCKgj/jI
-	UpsR+EkVqAdM39U59/2GdmIEs+208cn5GUjvm20oZ4r2FT+XFwH5fVhE62zKB8qv2AMyH5r0EaM
-	Q8mYQvuNwKrk5by6jAqeZUHLhoK7oIrMNAHKpLuAeKtGUWiz5llAdZKtRCcLXbKvx8SMKMACTd8
-	eq+6m0TUiWnLFjOxSjCVeaopG67JQi5ewNleQwU71cyU1A5wkGvHd/ur4MhiuR3UH/s8AE9ORvd
-	Tfogs8xwW0zntvpWR1skNOmfm06YZ+EKf6LZKL+8ZjDWwi6rfH/nuiSKu8QxUkiDC0hxmv7QvtI
-	vO//e6GImVlgU01Rl1v6v9sf0TaTvTNQXkEYzIrjabqPsDeULjhYGP+zMxlVD3
-X-Received: by 2002:a5d:5f86:0:b0:4ef:eee0:245e with SMTP id ffacd0b85a97d-4effe7bc613mr5683413f8f.37.1797962260924;
-        Tue, 22 Dec 2026 09:57:40 -0800 (PST)
+        bh=v/zAPwvVgY+F5LHHMP6PczquvTcikfZnF0qO5nYlyK0=;
+        b=HYltrU5QIqyzwWQYnesDW+9H1PSv9WrJPCh1ifva7hPHAMHiZUbE77RgMw9YgrpCHX
+         RuYMspJcpBiBXng9tHcE8IUB1BDhjR0Fx3FavnrTdMcQlsi/TX+QqbyczeWXKXxsxWmZ
+         f0Gg6kJYyGfHhdAXe+9Hg3MsNbgC6GJcLGLU60RehaaWqvBeC0RDHsWSqnptzwt6V9+R
+         Go5hYkByN4nMlLBrXwRPhXLppgO/c44Vv/rCkd7xntvG48Aevma7551ygAGkLKXwS5gF
+         cWfC67MOsrnToT9sK3EmGW7KYrXW6RFe+/Wol/ZFTLmwLjJhm/0GUP6d9i1U70LvgFOf
+         8x+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGV5IPSQdVWzS/WVpgbQ+1WnqSyrr5eA77Lj1mXlPrNthfBuMdL1j4G0S0QqpeeWv4ucT6lGuL7A6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBPSVRJ7703vR+hGkeRGQ56k2s2o14S2TFfWXLeXhpoMr6/XPi
+	PXn32BOFOS4/T+I/VjDF/1gV+PsgeB0QA40myw98dgP2OogJ+oD+kEE5
+X-Gm-Gg: AZFdTZc6DUvsaOtRcUckMhuDfMZJICrlmbBiTeHH93T21+C1+KIhRLiKdcZq1qijU3N
+	ATnZLls0gMadbVRE97eLqik0hYNPPEbTxmVLSJUHiaSi/a9bDbKF9sOF7xt6uHoV6cYGad7/5my
+	DU9cx64aiKGTyIAb9QIBVzqPfQDI+oajIt+wN2SWHEzjb4d7BoXrVAMVpc1XQMNp9737RI9wLjU
+	I7Adgd65/bLLrLkdehwK/FqZkT3ItvK0Z/253IcWtE5F7WkBY5yo5vJHdOc5yjf4kCPVg1IEQVW
+	DEXkzVX3D88+BtF8Iq7HQdJRnLS9P7zvUTsCvw42qrk20mmQv+PN/bW1ayDg9h0BBYAoAaGOLif
+	1+wE7y3n+ijnMnBJYW0upLSFyQEQHRVyaIKcjqQ8xnAes796FwRpI775OOKLL4u0lW0yP4Z8dg1
+	kh8qUb1qmxt7T1XP6kUVlGQSybVB2j261BQS8SeFyxs80xkzFKutZdoimCVWaxfCcFI2KJ5/+d8
+	wXPS/jU0APPW9YqzEM9jTKHgo5pF/2QaTrO/PF7sb7MnAL6MkPWaEZ1GgEwVvTbaOEt40QPj7or
+	tWYKBupPlNQEL5CPFQ39k9HffWNGgadE7SevWbZmh51QKjWkFa8PJ85Xh8XYFr0AppjLw3Y6tm1
+	M8SsDFEFKYnHyFxl1sc7iLNDUUFoGJWqmJer2+qs+iGii0NaU77I888yLpPyRny82SAJJ1y8Ill
+	+38SG1vf2RsHo0J0Zizt2ICjpHZ7GqvnjpLxmHOo5Kk2p3OZY6IT6LkXjHemcK
+X-Received: by 2002:a05:6000:3113:b0:4ef:f876:986a with SMTP id ffacd0b85a97d-4f00dbfa038mr5624976f8f.49.1797962262005;
+        Tue, 22 Dec 2026 09:57:42 -0800 (PST)
 Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm8663347f8f.26.2026.12.22.09.57.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm8663347f8f.26.2026.12.22.09.57.41
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 09:57:40 -0800 (PST)
+        Tue, 22 Dec 2026 09:57:41 -0800 (PST)
 From: Mateusz Sikora <ms1qaz@gmail.com>
 To: Johan Hovold <johan@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -88,10 +88,11 @@ Cc: Oliver Neukum <oneukum@suse.com>,
 	Michal Pecio <michal.pecio@gmail.com>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Mateusz Sikora <ms1qaz@gmail.com>
-Subject: [PATCH v5 6/7] USB: serial: ch341: do not log -EPERM on interrupt urb resubmission
-Date: Tue, 22 Dec 2026 18:57:31 +0100
-Message-ID: <20261222175732.58496-7-ms1qaz@gmail.com>
+	Mateusz Sikora <ms1qaz@gmail.com>,
+	Willy Tarreau <w@1wt.eu>
+Subject: [PATCH v5 7/7] USB: serial: ch341: use more read urbs
+Date: Tue, 22 Dec 2026 18:57:32 +0100
+Message-ID: <20261222175732.58496-8-ms1qaz@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261222175732.58496-1-ms1qaz@gmail.com>
 References: <20261222175732.58496-1-ms1qaz@gmail.com>
@@ -106,44 +107,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ch341_read_int_callback() logs every error from resubmitting the
-interrupt urb, including the -EPERM that usb_submit_urb() returns when
-the urb is being killed or poisoned, as on close and on suspend:
+The CH340 has 32-byte bulk endpoints so with two read urbs only 64
+bytes can be in flight, which is less than 0.7 ms worth of data at
+921600 baud. Characters are lost whenever the completion of a read urb
+is delayed for longer than that.
 
-  usb 1-1: ch341_read_int_callback - usb_submit_urb failed: -1
+This was first observed on a Raspberry Pi 4 where heavy network traffic
+through a Docker bridge delayed the softirq that gives back completed
+bulk-in urbs, on the CPU handling the xHCI interrupt, by up to 1.1 ms.
+With six devices receiving at 921600 baud while Docker networks and
+containers were created and removed in a loop for 150 seconds, the two
+CH340 devices lost 392 and 398 lines of output in about 220 seconds of
+recording, while a CH343 (cdc-acm) and three USB-Serial/JTAG devices on
+the same hub lost nothing.
 
-That is not an error; cdc-acm and cypress_m8 do not log it either.
+It can also be reproduced on x86 (Intel Sunrise Point xHCI) with the
+same kind of load during 135 seconds of a 180 second recording. A CH340
+receiving 24-byte lines then lost 335 to 436 lines per run at 921600
+baud, and 681 to 703 lines at 1500000 baud. The largest gaps there
+correspond to about 7 ms of data.
 
-It is logged when the interrupt urb completes with data just as it is
-being killed. That has always happened now and then, and it tends to
-happen more often with 32 read urbs (as ch341 will use), though it
-varies a lot between boots: opening a CH340 while it kept receiving at
-921600 baud, reading for 0.3 s and closing it logged the error in 2 and
-0 of 60 closes in two boots with two read urbs, and in 12, 1 and 0 of
-60 in three boots with 32 read urbs. With nothing being received, none
-of the 60 closes in any of these boots logged it.
+Using 512-byte buffers instead also avoids the loss but had to be
+reverted as these devices do not send a zero-length packet when a
+transfer is a multiple of the endpoint size, which could leave received
+data stuck until more data arrived. See commit df7b16d1c00e ("Revert
+"USB: serial: ch341: fix character loss at high transfer rates"").
 
-This patch and its description were drafted with an AI assistant
-(Claude) and reviewed and tested by me.
+Use 32 endpoint-sized read urbs instead, which gives 1 KiB of buffering
+(about 11 ms at 921600 baud and 7 ms at 1500000 baud) without waiting
+for short packets. This is what cdc-acm keeps queued for a device with
+32-byte endpoints, 16 urbs of twice the endpoint size.
 
+With bursts of 32 to 128 bytes followed by a pause, 512-byte buffers
+held the data back for 200 to 800 ms, until a burst ended with a short
+packet, while endpoint-sized urbs delivered every burst as quickly as
+the stock driver.
+
+With this, nothing was lost in the setups above, in two runs on the
+Raspberry Pi and in five runs on x86 (two at 921600 baud and three at
+1500000 baud), nor in three x86 runs with continuous traffic through the
+bridge at 1500000 baud. With 16 urbs the x86 setup still lost 6 to 13
+lines at 921600 baud and 237 to 279 lines at 1500000 baud. Note that at
+1500000 baud the buffering is about the same as the largest gaps seen,
+so there is little margin left at that rate.
+
+On OHCI the host controller reports completed transfers once per 1 ms
+frame, so two 32-byte urbs limit the stock driver to 64 kB/s, less than
+a continuous stream at 921600 baud. Reading such a stream from an ESP32
+on an idle Allwinner A20 for 0.3 s at a time, the stock driver received
+19.3 kB and this patch 27.0 kB, close to the 27.6 kB sent at that rate.
+
+An AI assistant (Claude) helped track down the cause and draft this
+patch and its description, which I reviewed and tested.
+
+Cc: Willy Tarreau <w@1wt.eu>
 Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
 ---
- drivers/usb/serial/ch341.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/serial/ch341.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/usb/serial/ch341.c b/drivers/usb/serial/ch341.c
-index 569f4aede..e1b417c80 100644
+index e1b417c80..976fbe8c1 100644
 --- a/drivers/usb/serial/ch341.c
 +++ b/drivers/usb/serial/ch341.c
-@@ -799,7 +799,7 @@ static void ch341_read_int_callback(struct urb *urb)
- 	ch341_update_status(port, data, len);
- exit:
- 	status = usb_submit_urb(urb, GFP_ATOMIC);
--	if (status) {
-+	if (status && status != -EPERM) {
- 		dev_err(&urb->dev->dev, "%s - usb_submit_urb failed: %d\n",
- 			__func__, status);
- 	}
+@@ -868,6 +868,7 @@ static struct usb_serial_driver ch341_device = {
+ 	},
+ 	.id_table          = id_table,
+ 	.num_ports         = 1,
++	.num_read_urbs     = 32,
+ 	.open              = ch341_open,
+ 	.dtr_rts	   = ch341_dtr_rts,
+ 	.carrier_raised	   = ch341_carrier_raised,
 -- 
 2.54.0 (Apple Git-157)
 
