@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797981250;
-	b=d9PNW92TNWINYYmQPDpvxKO45k49gpScYJvzl2mzgMNUKTwoI+ZrCjH8XNgacqq1q10+
-	 EZJreSLcsiipEeYSdNYQpv95ZYeCqkS4YPFDUk7V8dun9HNqszH3ZiLj/xiyfmJfWxcYC
-	 5Q56R6hCwNtrwuLjf5Aw0kjLTUIBKm/HuQt0CS8JusBXXnxrqR605/MJ1oUZUoVGdnoBX
-	 RjTtYq4I2ou3TsnaQTybQmBJNQc0zownUs5eGINj6tKsThs5uzfjohf/ddn5GIGJAWOpU
-	 iWktgmOIPYFLNZDrx7ydEmRklYe3bwAfbwvxJBOTZL0wDoCbklliOaOikE23iXTmRmg==
+	t=1797983145;
+	b=vBq4xrjqYCMoO/xsgd5fd+PB0aswUT48/tRGr3t+c2nffWawCNYaQhRbz4JPG6qkXGYL
+	 gk8ByHXsDmkJ3CVDE/Q6RUqs5jSdrJ58EJKMei/o+Uiti+xuYXeJINvlmQja225m4Dk6U
+	 zecEE+U743bcsPYpM4KoeGh4Q9FtxbYMIVI1zWScdwriekYREj7HvAtvOu846T3yHaOwC
+	 089Oqh/Cr7uBKznPljOy6xQdesHtEsbb5hpdEC24oAqUXizcn8QiFVWcGbRyCL4WJNV9D
+	 wsRD6c0+HdS+kjGOAyUAVtoXtmkGrcdyy3PKmqhy06Wunw4DhK1TVHTm9+OPqO4lSAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797981250;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QrdEJ/R96W72ajBjyH0W6Pz9jiWwxJ+njlRxeXtB/us=;
-	b=qSBXY+Z/HK9/swti4eR/XmLJq4Bv9p3LX95oGk1Bbh8BwlOOiAcMs8DHD5WftNUSalhC
-	 MMT8aTTYSqZgPic5EmnaWowhCi280Py5o6nGpXVKyjFjW+yD9eyDzzuDOmjSkhSi6yN+S
-	 FSAV0+2yaZWfmogrS8/yuKwYmLQF5sR7u67EYhoAaws5AFncKN2RLe9O8xwTknNLs5L3S
-	 Cka49uUg5ogu9D8Totbk3P+e9tzMVTKbae+jyRQGZLKhHxwY8GsU13sdxxgA6HxRZB13f
-	 it2iB93rIDKEV1GQI0ZS5Tn6gM6TU4wwWFrK7jhec4YKGn7xkZ1rG0xWs4/7NTGJ38w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983145;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=7gxyM11zyVy0440k7W9kxg1b8IGDudZ7WiBi0iPjVew=;
+	b=V6XS17R23gkBkwpeggd0mW4ifdP0UF6nMxOSIxAoP7/8FMWdzTDLJHAPvoSMrt/OkI5+
+	 gr6pJhkEaSGc+RohMzV0hlI6UomGDMAvOBblsZtipFW7/l+Ivp2Ec4c9Xc26lMAV3rLZo
+	 GOBAsmp1gJjEQTU5pbO8ZEHpYQ9hQv9B7fHoZswDOfYK1GV4M7yEFFSjrxqOZq7mWpyb/
+	 2Rr+5eFs7QGf4DDHhssrNR6deETTzX0cpsSuunXkpN7Y5b8sNj7MaJEpGRgLBXNVxGr9W
+	 gS17UECV5mxN8Szy4FqKfPskiet50Q3l1cBgSF1jy04KPgyHL1Y+9dICjGyEamy/rxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9y7pIO3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kWOSkvDr;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC180606A31A
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 23:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C13D606A31A
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 23:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C13D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9y7pIO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4C71F000D9;
-	Tue, 22 Dec 2026 23:14:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797981250;
-	bh=QrdEJ/R96W72ajBjyH0W6Pz9jiWwxJ+njlRxeXtB/us=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=l9y7pIO3tvTojeihm6as2JmbGwVm19x9q/BSDNmQmk/ytAvHNHFYDJvCqU966Ndty
-	 VAzxmM3URMLSqfbXsf4RNnlMcdpJ6yoS7uegcvmlJCOZ6XQ1hFPOV7sXYh2pBGlOES
-	 L7uaGMxlxWcppnbSEzVI59jRVMv40dk4zu+rPBKuU7bUQUd3VeUD0qqyZu/Ierw3T+
-	 wCKH6FFAkcq/9LwDzhQAJDxdFlngR3B/k7hyakoM7xIvvyvtGZHXLLnvW0dMQcDhpO
-	 sU5eCzNCz7s56kRZfYaXZ3SvTmsWsQpPmZLPa0A10RSBZtWAi92Ovuavahq3kFYJKy
-	 D+YrGpGJ/Jm0g==
-Message-ID: <sashiko-outbox-285131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] USB: usblcd: fix use-after-free of the interface on
- release
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-usb@vger.kernel.org
-In-Reply-To: <20261222230810.3578421-1-zhenwenliang@google.com>
-References: <20261222230810.3578421-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kWOSkvDr
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4b37620eb73so1389993b6e.1
+        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 15:45:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797983144; x=1798587944; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7gxyM11zyVy0440k7W9kxg1b8IGDudZ7WiBi0iPjVew=;
+        b=kWOSkvDrc4FP5GIwLKohVx6NMpRI81G0bK374avWkT4eu5gtTL5Uy5xBs3OZhocweh
+         LSvHIJfx5vMYzWhbrZKZEbILNhdJ4MWYohHVHwuJyV9fvhurRobmIMXXA4Ar6oy5dt1r
+         rTIEtT+pQFkrkdOhWdLdlOMDXGisuGRv+JTc+z3+oHho4LYLj9txmjE2dvD+jxqhxBqo
+         rhjyAfXap/XyIRTM8qcS0VZh+yQjFkJCwZZB1gW4e3HI05uKiOCz3iFvGilSYaLwUIQx
+         0yMlkMrlmytKixMm6HJaeTdChQz5E/wknHh6l28SJaeQyF1yd3ve1Ve2/eRwX91PrM7V
+         NWmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797983144; x=1798587944;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7gxyM11zyVy0440k7W9kxg1b8IGDudZ7WiBi0iPjVew=;
+        b=DK+eUj/7kVfYI9Ziwr3WBCpAlvARJEKHwapGt7X31Eb5gmdX3AboTCsyzcxmrAC1M3
+         4+VuLgXKbwAf8mjK47fzhumLxTjXzTgUzq5V/aBNK6UopU9exsBnk3tOrqwQElYrjEZI
+         ejKfr+oFY1525jvhhQB/ni3m/cYOdcwuUMkO3NA1z6oO9BIuuspyWgFe+w4gIruwISlt
+         51kU0funHIFdkwZLNDO9fxavioNce3ho+GwpF90uDB/pEQ6UyBeKaA/bOCEkpG6aH644
+         2ZrXDzgbkWPPOv6BjwFP+16cbhcBXef+tI60IyhRQ1Lt6jgWeFGAnvaxt9DAguMPROc+
+         MJlA==
+X-Gm-Message-State: AB4q+uHdaHT1E0uQO3U/y0Bi0TeaMEJ4pKn2L6O0PdBzWuqICwiEn0mi
+	VPwCWbdGp1O+oK7WC130HoOtx97JwrD7jNLlt4z3J8UAM1a+cbXHxkvCnoC++54zjYHSue75GdG
+	lYsx3CKnDbl93rgaEiafANW2gL8LBwxiESnLfuFGCZcQbyJDO6lkXVofpE4b8g4ydQDxTn5MDpk
+	IVP5lolPuIyb4NoVP+CbN24EjDl1zbH9wdLiClO/qzOKF8C01tTggcJouW27nBt+UT799RKCRu
+X-Received: from jagi5-n1.prod.google.com ([2002:a05:6639:45:10b0:61b:4440:6db8])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:470b:b0:582:5eb0:324c with SMTP id 5614622812f47-589a31499b8mr3545082b6e.34.1797983143899;
+ Tue, 22 Dec 2026 15:45:43 -0800 (PST)
+Date: Tue, 22 Dec 2026 23:45:40 +0000
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -58,33 +75,31 @@ List-Subscribe: <mailto:linux-usb+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 23:14:09 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222234542.3626363-1-zhenwenliang@google.com>
+Subject: [PATCH 0/2] USB: usbmon: don't let a blocked text reader hang bus removal
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: linux-usb@vger.kernel.org, driver-core@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Johannes Berg <johannes@sipsolutions.net>
+Content-Type: text/plain; charset="UTF-8"
 
-> lcd_release() calls usb_autopm_put_interface() on dev->interface, but
-> the driver holds no reference to the interface, which is freed when the
-> device is unplugged. So closing /dev/lcdN after the device has been
-> disconnected is a use-after-free.
->=20
-> Take a reference to the interface in probe and drop it in lcd_delete(),
-> as usb-skeleton does since commit 5c290a5e42c3 ("USB: usb-skeleton: fix
-> runtime PM after driver unbind").
->=20
-> Reproduced on next-20261210 with KASAN and a USBLCD emulated by a gadget
-> on dummy_hcd: closing the device after unplugging it gave a
-> slab-use-after-free in usb_autopm_put_interface() from lcd_release() in
-> 4 of 4 runs; with this patch, the close is clean (6 of 6). Not tested on
-> hardware.
->=20
-> This problem was found with AI-assisted search for siblings of recent fix=
-es; I have reviewed the analysis and the patch.
->=20
-> Fixes: 7bbe990c989e ("USB: autosuspend for usblcd")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+A read() blocked on a usbmon text file keeps debugfs_remove() from
+finishing when the bus goes away, so removing the host controller hangs
+(e.g. "cat /sys/kernel/debug/usb/usbmon/1u" on an idle dummy_hcd bus,
+then "rmmod dummy_hcd"). Patch 2 fixes this with the debugfs cancellation
+API; patch 1 adds the stubs it needs when CONFIG_DEBUG_FS=n.
 
-Sashiko has reviewed this patch and found no issues.
+Zhenwen Liang (2):
+  debugfs: add stubs for the cancellation API when DEBUG_FS is disabled
+  USB: usbmon: don't let a blocked text reader hang bus removal
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222230810.3578=
-421-1-zhenwenliang@google.com?part=3D1
+ drivers/usb/mon/mon_text.c | 32 +++++++++++++++++++++++++++-----
+ include/linux/debugfs.h    | 34 ++++++++++++++++++++++------------
+ 2 files changed, 49 insertions(+), 17 deletions(-)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
