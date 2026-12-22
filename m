@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797962837;
-	b=q/aJkesAJOFsB27acZ5+Hu8gHiL9D4tqdIX+q4DEQQSmIdRNtLMVrQVDJx5gPZaepsMy
-	 gguGKHdn2maut5+0ixXqCQd7moxUVm5wZ/uSLukI3nsC9X6ibWrnn3ka3cs8ao6Z+r5m/
-	 NYIy1IUI3KiE4TWhLp8hEHQukXeyayRStHsYOZ4/e0jqklmmCh/c7dBhusq6OhkDwESCo
-	 fKeGOx7DUivo5ZaqYf3H4yHmPprI8PjCICk1TuFCF6Oky4guF/1SiWY/YjmIvnuoFuCJE
-	 siHd6JEopHmHXRBJ/S9kGI4/wjPBbu5EjMXRpqpb0JBHbg783qk1WxkSJoPx+2qpnAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=wxn9rUne12rASJ8rZBGMKuI0RWdcs6e48bVtaGKZZ18=;
-	b=3bE0zGQm35uUSDhww5gC29JLysqlNRfnsxBgKBQDd4X14+MpZT4fJSCpkPKZX9k1US2C
-	 JcvnpXApPMlbavbfTgyGkUeb+Vlr2hxJevhRCV4HiSvYbkyb+OGq7vo6uNbFqmi276495
-	 UoHTcee/2Cc0lgpWxOYXuLAhK76GTP5OijTw9X6MKuRlOBRdbuRoVMKHr7d/nPGrtBmfc
-	 V0TzN4DtnGuAzHV2sfaPs0LcONcZhPdQyS51/qx+KH5SH3VB1zi+I4KrcZtxO96A3hbDN
-	 SnYOSKOBxIfSdqA+KQSAjvDoHzuRlX2WAHKtkIzgHj+KKhRGu5JG7rcxwjKx4hKsH8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnArXb4H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797962910;
+	b=BTTXCbQ1vnscz1XmUBDIcl5SKgj2KNgXj/9v8xkn/sZ72Fyri+4VSwPvkw4fOcq2+vcY
+	 CgGchh5N0BHQqZkd1i8gFn67cU1yQ2WVcw+coASZ/iHO19bkcv0NL0vWTPEYdqARjYXRJ
+	 5hWS+bRbUbjTa1SJA7pwadBxkrzfyR37E0lahYagKzsHijepv8W9DCXhJScn1ldrg37GT
+	 4SmAHuxjPHidJDzMWa/wEFvxdnqMouZKZRnggTkdr4kCgTG7BR9y4C8zxWcipEQuXCbYo
+	 ed17ygVRfq3IMAdZtcPeRZfp9Sg9ZBVn7Y7Ky5Uwe/jNfxWPGfnVDPI7/EirXQL3wzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962910;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=z1bbbXp2fOLxXEThVwWVrpvxP88An+9NKqYjdwTKFIc=;
+	b=C7/mnxzpxogMbE+La2a5l29vPpMBa4r/DcuYzgihPnX23fz+wUKDEuHW5RU8tP50yuvw
+	 4/hWj3JD1Jwk/CRwNRpBblkgdkJ6Tth8wefIfkz7sl81jAZc/pzmQOnRfw37LG8/10VCg
+	 Zx6UT+jjc23wBvaJISPHfbmbCKTeyWtu38oS+AhyVAyn+c06RNjmRrX0UDNOENA0Zh+kp
+	 NI6XyWENh92/zdzKUZ4oc5Fh/6wvaK4iydgy2UYtDPEgNc98KcCkoql0zCjWUwmOYimIP
+	 q16lf8D443vKA7/mbEhIHYdcLSvql/7FCo9vno0zoBks7u+FB4DzRqqPOFC9rCNszMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyfbjYX1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689E3606A336
-	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 18:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689E3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA33606A31A
+	for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 18:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NnArXb4H
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56c8410f28so228813866b.0
-        for <linux-usb@vger.kernel.org>; Tue, 22 Dec 2026 10:07:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797962836; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BM/PMzeH1bVvBXigaYzQqcGhcUEMfm97GDqGH2CAHpKJ8Po9Jq4XT5l4InVhUomm7J
-         oOojHzHBj/qNj7TBdWolZbxzikGQbv+GxOkEp0jVqXnLbOg1mRaEKzvCRymMnGXhBSj6
-         NdU7Y+p/t1Vo4lCQkxLU6KCYAU5BkfCl+adYeO6OulGRn23IApesA/YJRoTidKjIQ6QD
-         ECCCWLhFeIpBekh4aYsCiAAyuvXpeR1tTK6YfEeqbj31JhBtld7AXTPCwYEfh8jzyoYR
-         P3cM1UJSSlUOJpLYkkpNY2BW2MtYEkNaW7jF2N/KGCyetj/1N5bG6wr7s0KdMxdSN7Al
-         Ibww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=wxn9rUne12rASJ8rZBGMKuI0RWdcs6e48bVtaGKZZ18=;
-        fh=VimqKRrJCN9rdcfuq5onff2+63396vNbthBTDDSyxg0=;
-        b=ewNiw9hHl0nobzF/a1TuENp/0tD1GtYhSIeH9rR1CEgAyfeqgyKjkxNuHgpGYaavpp
-         uwysm8rv5JhyQNk63HMysTJQrFwtYVNmxXC/ICBEuLTh5Rh8/HDEykM/5EqSVS2mvXEY
-         LYUmb4etCZ1VnEuoCGGBzMw/PqrfYEbVlr4qN8YqilI4yOR09zXDfuxDsK+QK8akzk8R
-         Sl8G84rIAy+bQq5Uod9N1uokZfJfPH/2nT0HHk/H4k7rsG0z+lV44YmvoLFEByMNbnpH
-         kKBDA6wTsdOHuZh0gOq0g0urjSZOBw90wGecmSgFcK+x75xdyDv8uyP/1MPSSqowgsjd
-         w/bw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962836; x=1798567636; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=wxn9rUne12rASJ8rZBGMKuI0RWdcs6e48bVtaGKZZ18=;
-        b=NnArXb4HSMGbyAO5uCRftWYcw9wemkOTbb3AWWocIcna538FNywu/11ZEfPQUn2USv
-         CDFUQLpVsf6KpAoZU9ZxgVD9kxz9LBRGsPm9e80RO4GQUhpXkyJoNwDmrulw+n9LWsYa
-         225sBeozeH0r2vca4SEHvsZZQGGUrziaMMwK6a7WByde8BvW3wZBxtMSDLZ/ybvMN1vY
-         o1KYglXzKsMLZUQmAZONi+hv2vx3ZnfVc5ZphHsw9/VExMF1wfly9fo7j8ayMQrgE2Xe
-         gRh+t+w693wZEt1llFwDc/QTHCZa4ryeHOgIARsHsvde2P0o+XeRUUP3nNG3xUQ8QVLR
-         uykw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962836; x=1798567636;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wxn9rUne12rASJ8rZBGMKuI0RWdcs6e48bVtaGKZZ18=;
-        b=Fib5i6G6kjc1BhTNMYoJS2NIWG5hcxMyAaOJ9EinYswSqBh5SaUazAKjZXwGPyB4mv
-         QvbxwunM9VBd67T+N4/6wFz6Vk1V9XiuJOz3QZ5dzhXuaPH9ihwjvuZqr6w89FBsFe/Z
-         aFJQ+emcSNbEGkdSwrjcvWybl9UExMtfJISSGNEZutMLIUzR1yhMRKQ4eYkzdKgo+tfA
-         AX8VllGqg4uTEmVrR117vjzFGDcie565fZKwMmi8bALpfAbbm1E9QkyrxGqtDSaWCU/0
-         FrzfqPQW1dx5r0dcZre9JORl5yWfV3Tn74GZKmgkwq+n+YJsmKhMwpgOO96RilLhjBR6
-         HNOg==
-X-Gm-Message-State: AB4q+uEslnQB+kvuUwz2eGYKueWtzN6baaWx2NktVLBW2tNdNjp8Unup
-	56XPLpBCvn8mQXbIwoh5QkSZ2wO01hOqir9ipyPJn/tzhKa4MGLpE3PMQd1/bwiE64hF06DJ5HJ
-	R0y0Qc63H3ZmGD9fUMxWn/m69rbEJtCvsnDz1QD0=
-X-Gm-Gg: AZFdTZeZf3v4XPlqLFqet2/Ge1ai3z8XaUeLk2oXBweZbic6nS4WervDy1NLrhFXGP4
-	uAhZ2fPnV8LiItyUsrT7FBFBFZp0SthHl3GNFNH3PoFKwJeXayxzrMmZ3oot1fXDVzV3d4dEqB8
-	a3ENLygSpK4DjQZxl0U958RzS2h/P6d88vN2vJpQ4/epr6KpaLk/4qey+BgmAehuhcybXFDdiTD
-	/ANErWIV39mF9qGdtN2I3T1Tt5trYCTtSorJ4HRokoIIViaakq/5N2YrVODU0nJfVh2TPI7SnFH
-	39pzL5YttvsmDDfiqcSNjFkaD+P47I9hS/P575hUJ7/YG64Cs2XrX1qW6aPXeWaH+aADGx/M5yY
-	Y9ktMoaEzfEvjjMZHeaoPcfl+fYrRpozQqtyNcVLj68iIPUMmyl4UhGsDoUUQoEzSdgkWAw1wom
-	IQrA==
-X-Received: by 2002:a17:907:960e:b0:c59:ac30:8d34 with SMTP id
- a640c23a62f3a-c59e126cfc1mr277703366b.9.1797962835739; Tue, 22 Dec 2026
- 10:07:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyfbjYX1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1574F1F000D9;
+	Tue, 22 Dec 2026 18:08:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797962910;
+	bh=z1bbbXp2fOLxXEThVwWVrpvxP88An+9NKqYjdwTKFIc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fyfbjYX1I1frQ5p+71BYGuBpM7M33c9aOS0qcTVmCHVQ1BEFyuOyXSKMFN7e9JkoH
+	 Kor3TRMvUq++eIVUMnQsPRowiER/AkIQj7DwHrtwY3WrGi9zqNnU+XuCGCPEyK3qGl
+	 qQ+Z8sL748R/Kc1SrgfLwQnGpOcOB+6CZM+tRce2Zm09xmbBt4MlDAlZJkhy8io7gf
+	 mqLnk/eeBvwYCTf+4AQ1z5JziJUc/gOlcELHs6RI2wVTf8lpQwQW6wFBHGhwbfNXOr
+	 P/4vglQ//39AvB03ppC5Upw+LF7dLEx6V8xJXuE6DTb37ruV+Ytzc0SCZpsxYJ8Hft
+	 /EEv02IBr7vZg==
+Message-ID: <sashiko-outbox-284777@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 5/7] USB: serial: allow drivers to use more read urbs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mateusz Sikora" <ms1qaz@gmail.com>
+Cc: linux-usb@vger.kernel.org
+In-Reply-To: <20261222175732.58496-6-ms1qaz@gmail.com>
+References: <20261222175732.58496-1-ms1qaz@gmail.com>
+ <20261222175732.58496-6-ms1qaz@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -100,43 +60,102 @@ List-Unsubscribe: <mailto:linux-usb+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-usb+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Tristen Pierson <tristen.pierson@gmail.com>
-Date: Tue, 22 Dec 2026 13:07:03 -0500
-X-Gm-Features: Aa3M54qLFWtz1vF6FUx4HBs58p0OjsLmivmnKrhRC0f5f6aa2yHhjppHULayoHg
-Message-ID: <CAEKTbU=HF-6AGWr+pfiGk9m96pWS_hXL61V-mi7YHdBF9MM0=A@mail.gmail.com>
-Subject: usbtmc: poll() never reports readable
-To: linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 22 Dec 2026 18:08:29 +0000
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] usb: serial: 30 wasted atomic RMWs in
+  usb_serial_generic_submit_read_urbs()
+- [Low] usb: serial: linear read_urbs scan and 4-cacheline split in
+  generic RX path
+--
 
-I ran into this with an Agilent DSO5054A (0957:1785) on /dev/usbtmc1
-and traced it with usbmon. If a program waits on poll() or select()
-before reading, which is the normal pattern for instrument I/O, it
-waits the full timeout even when the response is already there. A
-blocking read() issued right after returns the response instantly. As
-far as I can tell the bulk-IN URB is only submitted inside read(), so
-poll() has no way to ever report the fd readable.
+commit 99a04c014b196bee4448986d7f3b7b046970aa0c
+Author: Mateusz Sikora <ms1qaz@gmail.com>
 
-Repro is simple. Write *IDN? and watch both OUT transfers complete on
-the wire. select() with a 3 second timeout returns not readable after
-the full 3 seconds. read() immediately after returns the full ID
-string at once.
+USB: serial: allow drivers to use more read urbs
 
-The false timeout is not just an annoyance. A program that treats it
-as a dead device and closes, or gets killed while the read request is
-outstanding, leaves this scope with its bulk-IN endpoint halted, and
-from there every transfer stalls until something issues
-USBTMC_IOCTL_CLEAR. The poll behavior turns a recoverable wait into a
-wedged instrument, and the application never gets the chance to learn
-it needs the clear.
+This commit adds a num_read_urbs field to struct usb_serial_driver and
+expands the read_urbs and bulk_in_buffers arrays in struct
+usb_serial_port to 32 entries so drivers can request more than the
+default two bulk-in URBs per port.
 
-To be clear about scope: I am not asking for device clear on open. The
-ioctl exists, session software can issue it, and we do now. This is
-only about poll() never signaling readable.
+> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-ser=
+ial.c
+> index 60da5fc838f37..91ea2eae4f6e7 100644
+> --- a/drivers/usb/serial/usb-serial.c
+> +++ b/drivers/usb/serial/usb-serial.c
+> @@ -888,19 +888,25 @@ static void find_endpoints(struct usb_serial *seria=
+l,
 
-Kernel is 7.2.15 (Pop!_OS build, mainline usbtmc.c). I have usbmon
-traces and a small test log if anyone wants them.
+[ ... ]
 
-Thanks,
-Tristen Pierson
+>  static int setup_port_bulk_in(struct usb_serial_port *port,
+>  					struct usb_endpoint_descriptor *epd)
+>  {
+>  	struct usb_serial_driver *type =3D port->serial->type;
+>  	struct usb_device *udev =3D port->serial->dev;
+>  	int buffer_size;
+> +	int num_urbs;
+>  	int i;
+> =20
+>  	buffer_size =3D max_t(int, type->bulk_in_size, usb_endpoint_maxp(epd));
+>  	port->bulk_in_size =3D buffer_size;
+>  	port->bulk_in_endpointAddress =3D epd->bEndpointAddress;
+> =20
+> -	for (i =3D 0; i < ARRAY_SIZE(port->read_urbs); ++i) {
+> +	num_urbs =3D type->num_read_urbs ?: USB_SERIAL_DEFAULT_READ_URBS;
+> +
+> +	for (i =3D 0; i < num_urbs; ++i) {
+>  		set_bit(i, &port->read_urbs_free);
+
+[Severity: Low]
+Does usb_serial_generic_submit_read_urbs() now execute 30 wasted atomic
+bitops per call for default two-URB drivers?
+
+usb_serial_generic_submit_read_urbs() still loops over
+ARRAY_SIZE(port->read_urbs) and calls
+usb_serial_generic_submit_read_urb(), which runs test_and_clear_bit() on
+port->read_urbs_free for every slot.
+
+During usb_serial_generic_unthrottle(), those 30 extra atomic operations
+on zero bits contend on the read_urbs_free cacheline with
+usb_serial_generic_read_bulk_callback() in softirq.  Bounding the loop
+to the allocated URB count (or breaking on NULL) would avoid this.
+
+[ ... ]
+
+> diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
+> index 5866f19d3c7b8..4135519649c85 100644
+> --- a/include/linux/usb/serial.h
+> +++ b/include/linux/usb/serial.h
+
+[ ... ]
+
+> @@ -85,8 +89,8 @@ struct usb_serial_port {
+>  	struct urb		*read_urb;
+>  	__u8			bulk_in_endpointAddress;
+> =20
+> -	unsigned char		*bulk_in_buffers[2];
+> -	struct urb		*read_urbs[2];
+> +	unsigned char		*bulk_in_buffers[USB_SERIAL_MAX_READ_URBS];
+> +	struct urb		*read_urbs[USB_SERIAL_MAX_READ_URBS];
+>  	unsigned long		read_urbs_free;
+
+[Severity: Low]
+Does expanding read_urbs[] inline in front of read_urbs_free split them
+across four cachelines on the RX completion path?
+
+For default two-URB drivers, 240 bytes of permanently NULL slots now sit
+between read_urbs[1] and read_urbs_free on 64-bit, separating fields
+that are touched together on every bulk-in completion and submission.
+Moving read_urbs_free immediately before read_urbs[] would avoid this
+split.
+
+For drivers that request 32 URBs, usb_serial_generic_read_bulk_callback()
+also linearly scans port->read_urbs[] across up to four cachelines on
+every softirq completion to find the URB index.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222175732.5849=
+6-1-ms1qaz@gmail.com?part=3D5
