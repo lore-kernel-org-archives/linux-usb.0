@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926507;
-	b=CzdF/Ns71/aF2/mA351YB45F2jHQZ+MjSnJ/+EMQFgo6hISLCkXoKq59C8r2FEdJ6SDv
-	 zDC0LUSvOpomjzBxtnhpc15OOsekVbe/IasNqgeyCjQhEwN94Xa2oCjPjMB1SHPDTiDop
-	 7YSiB2M/+qlwUMxVHgbZufBFrPKD5eHWtlEUN7EqyY/tx3u8dEeSBjQ33Pu7UgLXq/TnQ
-	 OZl54Mn0NMEs7FR5/U2fogw1lBppm4B21zSZZ17a3bKHSy/+HgPigX1hs4RJObLyRjv1S
-	 E+wROEQLSgb0kAFe27//1/vvJScx++I+SKGFG+RsKWsnmugkv707533tdwHy2BfjxIQ==
+	t=1797926505;
+	b=K1PFGVp8olXPZtpyJwmx6xA5mIU4wM+nl/bdAwc/WFBk2WUzEKalKERgvw28rmJ2dHSx
+	 jpL8Kke4izDu848HaG23QVeq8GfwpS9lHLcZOGL2Q1itrBQkXmy0RTU/sEx0kUW8bJYf9
+	 Z5C3MdKpyEqsVymqDbE4QBKrYGG7rzmCpEgxwoHMpBJdFwTUFEc1dl6Bpwax/RENdz1Z7
+	 6qe+mUmtcWpFE1GADR/xPRG8H4+qcQIdTrQM7rZjfJSD7gHhTQe1H+8mR+KnJYZEVDBbM
+	 xRsVkOCykgKzrGdCpSI0St0ZojUCwDSbBxHptw4Ld1qhMc7IC101BQ9ht3ni/0ZemmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926505;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UO1PZB5F7s4t/WBhnQhhpeIzHmq3jVhti9Uq6xHDOC4=;
-	b=O4QNN0mWNIpgSMSAP1I0yez+Ma9x6sWqoNvqlvMkGSFma5n5RgBfOvlkhWG6fb8v/AsA
-	 NMiJYsDGIDeCnlcyOCmou3utmJ8XD3OFTnMDZuIeMOhnTTGuPMjb8N1ojZJ9gAkj0TDNe
-	 vBWcs0QDfvAQCgZ6yq4GtPoVEXw7CpAOwP/OKHRgetcXx8YRlnInPk5BVNSINlOd9gHam
-	 f/DHqWHJ/3kueueqZRK8d6mK30O3X31vRkcT1eV2Ngd/D/yLrmHyeR1Qg1eem/ebVxuQy
-	 G2dlKn54LwFd852Jc2QbWRFF60v4m+hX4snHbN4xZIEzmuRpSyXQy+NGS7XEubviHHQ==
+	bh=24j/Q62VP1Ru0FmbvlplrrU1AfuW0ILkqo3E/WVf7Jc=;
+	b=Ru8UKDGfdgwoQajXhqr412Ai4uQ926grGM8wvtmAtjEj01+f+AoUfFoRdLqJ7lESLjGi
+	 8SMX/glMLrukvw35kukDonLIaDzlTUCG3sdSwEsQXJ5tCIuT/Xpl5yyB42gDFBf5AQ/NC
+	 3oBPldT57fpwOkaQ9CofovwIp0WFQonidrhpAySgQyUWzhgor/rPLYnN609wqIBOUooy1
+	 0zTf0YZE4kfWMCMl9vdnl4n2ARvl7Ci1WDj4wrqGMjHveHorPykJM0T6/P9tkmQnGRUPI
+	 xZq+14FxINVcUsOx+Ltx1PUyTuq5pfzcyC/xfaFz51u+1sD9bBCW/X8ZC6TYOtxVWwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gN/3jf8W";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HSk+4lG8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D089606A337;
-	Tue, 22 Dec 2026 08:01:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DC2606A336;
+	Tue, 22 Dec 2026 08:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gN/3jf8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC0F1F000DA;
-	Tue, 22 Dec 2026 08:01:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HSk+4lG8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3941F000DA;
+	Tue, 22 Dec 2026 08:01:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797926507;
-	bh=UO1PZB5F7s4t/WBhnQhhpeIzHmq3jVhti9Uq6xHDOC4=;
+	s=korg; t=1797926504;
+	bh=24j/Q62VP1Ru0FmbvlplrrU1AfuW0ILkqo3E/WVf7Jc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gN/3jf8W8GSAuD7QgaD0utM+yER4DtQGy3nUBrqWZwwLYQ4Sw1CIyNhdZvgNYkgah
-	 2ARZkO26hFOIiW8xOsCdhPI0R8W03B5/DyYwwjk+iQSPOs2vTmHsDl1RuqwrIBq//M
-	 cRNQOL4bkRvw4z7DRuH5/2j8P3WuxX7vTW9D2vgg=
-Date: Tue, 22 Dec 2026 08:52:30 +0100
+	b=HSk+4lG8lilL4jNs99JUAPdxJdhRMvfVsT4qX/6lDl/+EpkmUmE0CNdAGZOGKTkd3
+	 BeCcFfub+mfzorLYlADD0Q0xEd9fpz6FSRfyhaUtEYWlvxMk460Uw7CynRsRMI+8Zn
+	 p9jySqeISuRWSbJK0B0tLyWsteRo32lrdVa4qv2A=
+Date: Tue, 22 Dec 2026 08:51:40 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Keqin Zhang <2024302183046@whu.edu.cn>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: misc: uss720: release asynclock before unlinking
- URBs
-Message-ID: <2026122208-handprint-awning-77f3@gregkh>
-References: <179789966362.243262.3902460585785971597@whu.edu.cn>
- <179792231622.288180.12695664051143732518@whu.edu.cn>
+Subject: Re: [BUG] usb: renesas_usbhs: deadlock and atomic-context
+ dmaengine_terminate_sync() in usbhs_pkt_pop()
+Message-ID: <2026122254-filled-penknife-e865@gregkh>
+References: <179787571613.243262.2098244453874417388@whu.edu.cn>
 X-Mailing-List: linux-usb@vger.kernel.org
 List-Id: <linux-usb.vger.kernel.org>
 List-Post: <mailto:linux-usb@vger.kernel.org>
@@ -56,15 +55,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179792231622.288180.12695664051143732518@whu.edu.cn>
+In-Reply-To: <179787571613.243262.2098244453874417388@whu.edu.cn>
 
-On Tue, Dec 22, 2026 at 02:51:56PM +0800, Keqin Zhang wrote:
-> Hi Greg,
+On Tue, Dec 22, 2026 at 01:55:16AM +0800, Keqin Zhang wrote:
+> Hi,
 > 
-> Please ignore and drop this v1 patch; I am withdrawing it after catching
-> two lifetime/race issues in the proposed fix:
+> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+> deadlock and sleeping-in-atomic bug in the renesas_usbhs driver when
+> usbhs_pkt_pop() terminates an active DMA transfer with
+> dmaengine_terminate_sync().
+> 
+> I am sending this as a bug report rather than a patch because simply
+> dropping priv->lock or switching back to dmaengine_terminate_async()
+> would either still run in atomic/hard-IRQ context or reintroduce a
+> use-after-free against usbhsf_dma_complete().
 
-I'm just dropping all of your patches from the queue.  Please test on
-real hardware first for everything.
+Sorry, but we don't deal with hypothetical issues like this when you
+can't duplicate the issue and don't have a patch as we are flooded with
+real patches for real issues right now.
+
+Please test on hardware and provide a working patch, your LLM can
+easily create one if needed.
 
 greg k-h
